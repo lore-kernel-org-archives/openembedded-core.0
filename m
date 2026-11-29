@@ -1,119 +1,118 @@
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9778.1795937561066743320
+Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10490.1795942959872009554
  for <openembedded-core@lists.openembedded.org>;
- Sat, 28 Nov 2026 23:32:41 -0800
+ Sun, 29 Nov 2026 01:02:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Ol9oFdId;
- spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386cf1041cdso7585709eec.0
-        for <openembedded-core@lists.openembedded.org>; Sat, 28 Nov 2026 23:32:41 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=vwrdobCV;
+ spf=pass (domain: gmail.com, ip: 209.85.222.49, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-99e0db26c4bso2709085241.2
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 01:02:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795942959; cv=none;
+        d=google.com; s=arc-20260327;
+        b=M6TdoNCGpAhKRTtnP7LZqSXqC9AX/83dLdCR+CclX95NleqYjezDOf1OszkpEqPK1v
+         jOIdT39TJMXKeD7BaAr+itJSxFfekELW5ubdpmxF22jtPchSJV190R/zP0w1R+rIurel
+         MByY3+tGdlYJZ3rrsqGXDzFu6EcmmeTIV0Fl7yjpWwQnAeVspYMgf1bVjsb1KLPRwsCI
+         zNpqNsW4ak3dDhd/LJZ9FzEDJu/Toc4udAP2x10+OnJ+dpEtpfsGl7at1uQI/yIksk0q
+         jtfs6bW3AlkWEluOxVwTjqz15hS9kh3E/eYlyYiLp5rNYRjXs9X+m05brgg2IFNTxpb4
+         dnbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Lctc+7C8hkheEgEYdGVFf1khdPNK7hs+hbqCZ8ccph8=;
+        fh=IIGSP5ttPxX7XJ64L4z1vyaY/NOPbSfkk2ig8BCb4Ag=;
+        b=huMBwU/UzrWGSq4AjvTWEE/sYZLy9SAs7x0bUlRTUhYMZuVFmkbnD8kg1wgBe/Gg2B
+         ARhMSfj129ZQalNRTz/7hjH0kC/xq16Db2zuEoSawaHVR0K7gHcTzDkz5Q52MU1aQe/P
+         pXohpGfgjotDbZ5nICwQgvtEe7EUFZm0RQIVrTlMaTGM0q6vVB8dJg7QyvG6kZdnMOxK
+         OOipUAefXAwpv9Gz61fD8reA90jPXHD2sBE8U4HAz3D3uPjq1ZyIGS+hbEk/+AjnaygZ
+         I05OMNqFp19tlzAUbIxixP/5IlBUFJc5MGqBxjS10qINAORF7xAGoyvvMoehaNRrbxI4
+         Pmsg==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795937560; x=1796542360; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xducDYhfmRCPMKAsQJIYSJtH7TUurh6CsuKqs+SliJM=;
-        b=Ol9oFdIdw7JMMjsg5rwuHJ5vygxekNM7cUQmKwZ4tdj7Ak2XAJtYeMIa5gBmcpxfzt
-         5stgRJ8eohuNzSylsYnlyvEFu9r23fva7C3TlypBufoFpjGuAduYuBX8qdL68ik2BfcZ
-         ezC9HGbuo4mkCfvi00CD31fi6W9qsZNcYVJEyRXVfpVaLF6f15rE6PXQOMWKxk/pSyNw
-         tZyHVmM5SNU7GXp/AGfm5mDsjLaOWQCm4eMKiq00NWpNTG5LwTri5xHDPsHF9SGJCh9Z
-         AuQQWUTdAC1yxJASuAEADQ0bRPmaBZjlEXTUg/MzA4yG5ZWiVzg7oERnn2RAPLjbJ1kp
-         I9SQ==
+        d=gmail.com; s=20260707; t=1795942959; x=1796547759; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lctc+7C8hkheEgEYdGVFf1khdPNK7hs+hbqCZ8ccph8=;
+        b=vwrdobCVIjVh3QNjTokyx7WGxCsF5dnaF66HATc/5ghTUmrCBLcjPuSEHGyt6RywVS
+         n2anCyZIgnndtkYhDWvgczBu7FZUzObiXcZpfl7yhHvIZdUVe9CdWue8VoBM0Tq3oiqH
+         oiqkWez5aOveSK9InY3bsGW2dMJdCjrOrUIHk6LbRndpeLAPQ54FEsJFV4eVTS18iODY
+         BVZzVnGXN1CiUqXiXKqGRG/a4PXK7+8J14gocxuuuxR8BAmm/LSmirpmIARaKjTXfvpb
+         MjuUSkfZfXKvxjUaPnxmkFm8qle6VoGXAOlY3Jui2dX2/cRZ8hFXd00buxewavW1boU7
+         31Pw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795937560; x=1796542360;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xducDYhfmRCPMKAsQJIYSJtH7TUurh6CsuKqs+SliJM=;
-        b=tydu0Y8x+LGlzdBsqXMzMi+APoKJSFWxWHkFtPsbizwLk80P3f2dC0vK6fg1JyB5IF
-         p818SyNyht3SJra+fu5L4bAynhXmKIGj9DUDZH3u64bPdlBUQ3gWAZz2FQivnRJdK4Hz
-         PfwG+stAgl5nezPE+iKIu7Cec8Yr7tnOTnyoGWbUFWJStKNvpz67CWSh3LcpKE0gJ9pA
-         uH43s58QtNxdHwtvGuWCWhnxGLxDFd2eey1vJZW0j1Oo8OvuuWf9DW1yCr0RZuvyF1hB
-         5m/Uw1kVCpQa0fU9+VUpdfBayjW8u7SNPCQObSLZuC/RfdKN7JlsydMam+9sSDltLj7t
-         fwug==
-X-Gm-Message-State: APuU4Z89HuQxQQppAB5avC9k56YvfuGs1pP2QpP7pIsdA+0gaVuOj2HS
-	wrulyw2ZnniPPzCPZWTTopsT1WqJf0NRAUtjPXelwQvJfF7WJfwNPa8DFt2SjiBb
-X-Gm-Gg: AZFdTZcQEDdclSjj/gN9BE2zxw1jyWZxEWqHfxFy8f0ph/nqZJeNBhNqzdV6zJpAjIR
-	vSNSNjaVh2+IsRn3DG7qqsOnd66QqDaWZPVKYyrNuheEabifr1mNwxrC/+hQxZKtjoo/Xna9EsB
-	8DIPfE63goMSPMSwnC9FJ6bF2Pf48ZPBocq4PELFOU4vhcIxLsqlxdzvqBlc0G0fIVbc90DLlS/
-	wxAqTAoy1Lv1buRU7H8iLVq0fUfCnAhKDGZnEbTv8eaxMDk/AHzoCITYL18CXdMbh4CyT8P/jOR
-	QBqlRmepEfmVUC06vSdRtkrZog+X8x/v0tH2llLB63VCdEfyTSNVD+zGHGhqdgru2LfE97Osd9C
-	L7OTt1+djRgfgYZS3osid5FYNq7czVgGhwWCX2QLj+im2eM/bh+dMr7Z1ML3t3lD8+KP4W2lPZ6
-	lMcubKneDIYSozSbpPyb+DkUTsBCGFVFvZ4Fy9dHVlV5LUP4aSO588Agqbzbm5DuQInAprIt27a
-	I7M6jBcUtnSBpqwmXEPniO8cHf3cEGaA5WukQsHy+qjvObEaeLbN1ZnM+BD3hNEv+GwPjTT8XOZ
-	zlk4/fDOd1HJVA0ezgrlrk1cmAf274xuN/dpXxvt1GPcqeaTWkHu3yUNaKF9RsZhbh78/s0/JXQ
-	czZrJm7Tbl2J3GBl40uFkNi0gE3GPLjjWYqEVI0nUho44RxQkcdMFGMhq8SSfQ+7ZeS4PD8S1Xj
-	09ymzmsxHlh7M0soVNiI7tFOMAQSMxpBeZFU0tsWVOX4yphdHpn6ow3MgcXVoHCV3xj0WV/AuyT
-	SPOgfkyoi6qnHhHx1MiQPskiPrvhDTVhy1aB6v7L/tyUWccpZzPZJrImyEjG8fVaeTBts3ASre9
-	bKg1
-X-Received: by 2002:a05:7301:2108:b0:386:b99:8ff9 with SMTP id 5a478bee46e88-3860b999354mr26014451eec.40.1795937560140;
-        Sat, 28 Nov 2026 23:32:40 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm98718864eec.21.2026.11.28.23.32.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 23:32:39 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [PATCH] python3-flit-core: upgrade 3.12.0 -> 4.2.0
-Date: Sat, 28 Nov 2026 23:32:35 -0800
-Message-ID: <20261129073235.3077566-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1795942959; x=1796547759;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Lctc+7C8hkheEgEYdGVFf1khdPNK7hs+hbqCZ8ccph8=;
+        b=xT+2ka90ccrtkMl60qqfSi3AQJ8Ga+4gyw9AdXYHcPuGT/BSd0Udr5P+f2AOPZmmvy
+         lYQeh9fOP5knqBHPCdum8ER8ePh2EITgXICoa2ARBvFwQSXCT5wBxlZsy1oAoLQveL1Y
+         /4r40Z1UVptM5qgmhMROeZkupNFWC4AYxnqjLQygpeRxeXWbFk2D6wOsiQV/hRcK9fri
+         NW+ZApaTpjdrrXen8eY7Dh7B+Nk7WeBB9xqT7tV+6t9BL8LmdWUvJ+kN85yaxe+DcuMv
+         8QzEWQBBjxG9bdSoRtX5td6Z7LM2owi7s7otbpzmai6gLs4dO1Sv5lRfgP2kLCtcDTG5
+         cQ4w==
+X-Gm-Message-State: APuU4Z8GGc1rFuXeni8jRRu7Y/iLDA/zkj2BqwiZTwYfwYHZWI3gJacL
+	zvcTH9iM+XHD1XvFHE4NtHaRPcNNabDeckICUpXPReH2SxwOGl+B96xS+8oB1DjxcqaCeRkoUpe
+	fOxDCnVQuQDx2Fs3qkEZAjD9OmQaaTEY=
+X-Gm-Gg: AZFdTZeMdoUkVjZvO5rDcsIAZrHV7Ky+c5zzCVKUpeQQEmHyfCFTogdRx3EfcZCSztI
+	fO1wb1HdxL6VQPqxetGFDVI5BXgvyg8kSopbXYahFy27EpdaAVKP9lMmYTaWK5lp+GuVdP839t4
+	ibf/JhoSGnwmnGxw4HNiReMnVg/fktlkOgr+IobSb35OENDUSI5zgMJqGqp1FO+HU3anvSf78HG
+	H4wp1l4KgKXQdc6k5bcEkiebQUUDNWZQ91w576NbKSw4l4f2VWIOwI4neJhIXxhg6au3QxKoMVT
+	rgegsUukSHenFWrlcKzJSgNyEB3Wr7NfWIc+Zz7CY8uWtmd+h/Wnz+YqLSh6c4vCiq42X5XuErT
+	0+PM/umr8LZAgup1lHy72PGIQP34sTtC3IhZeBhpdMgG5s+DXB9WfcbtyyMze/mJc1+XA0sk=
+X-Received: by 2002:a05:6102:4414:b0:7c3:68c9:d24b with SMTP id
+ ada2fe7eead31-7d739459e90mr14509703137.17.1795942958513; Sun, 29 Nov 2026
+ 01:02:38 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261128175629.1475352-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261128175629.1475352-1-khem.raj@oss.qualcomm.com>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Sun, 29 Nov 2026 10:02:27 +0100
+X-Gm-Features: Aa3M54qd4BxBnjoe0gpya-aCjtMVB6UCmnqMmte3p2UjawCRAa4wzd2nh0prHyk
+Message-ID: <CANNYZj_+Sn25n6of91V+4rX9bJYkCF6vzRF9_s7MQMbm+SccGA@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH 1/2] libtoml11: Add upstream version check
+To: raj.khem@gmail.com
+Cc: openembedded-core@lists.openembedded.org, 
+	Khem Raj <khem.raj@oss.qualcomm.com>
+Content-Type: multipart/alternative; boundary="0000000000001443a30661668e95"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 07:32:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251518
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 09:02:50 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251519
 
-4.0 is a major release with breaking changes:
-- The [tool.flit.metadata] table is no longer read; projects must use
-  the standard [project] table (or keep building with flit_core <4).
-- flit_core requires Python 3.8 or later.
-- The --setup-py option, which generated a setup.py in sdists, is gone.
-- flit build and flit publish no longer pick sdist files from git or
-  Mercurial; they follow the sdist include/exclude patterns, as the PEP
-  517 backend already did (--use-vcs restores the old behaviour).
-- Metadata 2.5 Import-Name/Import-Namespace fields are generated,
-  -stubs packages work, NOTICE* and AUTHORS* are default license file
-  patterns, and license-files patterns may contain spaces.
-- RECORD files are correct for file names with commas, and sdists are
-  extracted with the tarfile 'data' filter on Python 3.12+.
+--0000000000001443a30661668e95
+Content-Type: text/plain; charset="UTF-8"
 
-4.0.2 and 4.0.3 fix invalid Import-Name metadata and wheels created
-with 0600 instead of 0644 permissions. 4.1 accepts license expressions
-with the WITH syntax.
+On Sat, 28 Nov 2026 at 18:56, Khem Raj via openembedded-core <raj.khem=
+gmail.com@lists.openembedded.org> wrote:
 
-4.2 hardens builds: sdist include/exclude patterns match regardless of
-Unicode normalisation (a sensitive file could slip into an sdist), and
-sdists and wheels with symlinks pointing outside the project, or a
-README from outside it, are refused. It also accepts environment
-markers starting with a parenthesised clause, only normalises extras
-names in requirements, and improves error messages.
+> Only consider vX.Y.Z release tags.
+>
+> +UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
 
-Projects that pin flit_core <4 are handled by the python_flit_core
-class change before this commit.
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../{python3-flit-core_3.12.0.bb => python3-flit-core_4.2.0.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-flit-core_3.12.0.bb => python3-flit-core_4.2.0.bb} (90%)
+What issue prompted this patch? Upstream has only vx.y.z tags, and the
+existing default check is working fine.
 
-diff --git a/meta/recipes-devtools/python/python3-flit-core_3.12.0.bb b/meta/recipes-devtools/python/python3-flit-core_4.2.0.bb
-similarity index 90%
-rename from meta/recipes-devtools/python/python3-flit-core_3.12.0.bb
-rename to meta/recipes-devtools/python/python3-flit-core_4.2.0.bb
-index 786906b4b4..5f490ca303 100644
---- a/meta/recipes-devtools/python/python3-flit-core_3.12.0.bb
-+++ b/meta/recipes-devtools/python/python3-flit-core_4.2.0.bb
-@@ -8,7 +8,7 @@ BUGTRACKER = "https://github.com/pypa/flit/issues"
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=41eb78fa8a872983a882c694a8305f08"
- 
--SRC_URI[sha256sum] = "18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2"
-+SRC_URI[sha256sum] = "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
- 
- inherit pypi python_flit_core
- 
+https://github.com/ToruNiina/toml11/tags
+
+Alex
+
+--0000000000001443a30661668e95
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr">On Sat, 28 Nov 2026 at 18:56, Khem Raj vi=
+a openembedded-core &lt;raj.khem=3D<a href=3D"mailto:gmail.com@lists.openem=
+bedded.org">gmail.com@lists.openembedded.org</a>&gt; wrote:</div><div class=
+=3D"gmail_quote gmail_quote_container"><blockquote class=3D"gmail_quote" st=
+yle=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padd=
+ing-left:1ex">Only consider vX.Y.Z release tags.<br><br>
++UPSTREAM_CHECK_GITTAGREGEX =3D &quot;^v(?P&lt;pver&gt;\d+(\.\d+)+)$&quot;<=
+/blockquote><div><br></div><div>What issue prompted this patch? Upstream ha=
+s only vx.y.z tags, and the existing default check is working fine.=C2=A0=
+=C2=A0</div><div><br></div><div><a href=3D"https://github.com/ToruNiina/tom=
+l11/tags">https://github.com/ToruNiina/toml11/tags</a></div><div><br></div>=
+<div>Alex</div></div></div>
+
+--0000000000001443a30661668e95--
