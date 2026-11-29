@@ -1,234 +1,119 @@
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18714.1795982873566614444
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.19089.1795983307190355093
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 12:07:53 -0800
+ Sun, 29 Nov 2026 12:15:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=idKNMFp3;
- spf=pass (domain: gmail.com, ip: 209.85.167.42, mailfrom: ticotimo@gmail.com)
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c148d4dbfbso8025746e87.3
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 12:07:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795982871; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B8Uqyms8UN/A9jiHVV2nay2mtbfoZgHL+W1I4rp4TlE4FB6StrKoRHMxcUkMoSXPxv
-         jsQxtfJuI7WzzEoadV4iNcMQaXgjK8MhvHF7zO376CNSMSNlwpnqbT5Vvv/qH8moqgky
-         J7sf3vnttOVmQDV/Mc44WG3rBOYb+5QBnYPgesFevPxiC+YneJwml48aiz2x/FFAhkRo
-         FStzc7WhJUh4QHMGZbczpHPP6GBnYRovu0YuvuVv0x/lxGJn7FgCmgcfarT8FmvmyoCD
-         NmudJtTOcXOIYmsGe+DHwH4hIpw3xkH+vRYCDAAKx4Y+uNfubTXUOgUHevKhsTuNWgWF
-         5wwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=DFCx9rUIJKHupxgwtvCftxevpelcAjqkXlskP7OafnE=;
-        fh=/20gkeHi/tMNmh/Y/w48S8+kELOBJMp+iH/e5iNb8No=;
-        b=mAK+hF2K3joS/4vInWqehG8IdyPMt+ONtu/rtjR7IKjM5sOyvYgK/Iawvc2BhldFmN
-         KeUnEUJkgGpfGwaUbMXr5NWvtmOPixYmaJoIu4oPquaRyD3FZjt5D4w/75JM8vx22SB5
-         a2EmNAS/rw0/XtUVhdwFcYcqcd8Zt5Y/2xJbBQvwFZvKQI68dM81rq4/k8ZomzIqxrIh
-         +VPEquRizCfDb77ioLkuPUvRXVNNU6gTp4uo1a0A0pB69y20Rfruy8/E5P3mcXYJdhSX
-         ZNuRBRZan389Hb+a1WZHIr6x9h3tMSBidsddmaPWhwSWUWqZ5BEsxB25cEU8PmdRWjE9
-         Qfgw==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795982871; x=1796587671; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DFCx9rUIJKHupxgwtvCftxevpelcAjqkXlskP7OafnE=;
-        b=idKNMFp34LzOHdKSAd9AgH+WUH2lkYHrlg41EJlQ5PSu5w5d4mwa4EmfKa0iy+wh1+
-         CFlOFGmOAn/eEmUtBr0/d718Tm+fkp3Vpp+hJ+DCvebhLrketUhDUmVTPnj+QgfWcNGm
-         uVcWTEq0FNzjms+YMo1jXAzi6DD5H4c0T6QLW1eemofj7+P5qxF+H4GdPD5qnA6ndImv
-         cZuKVhP3oaK8VPk4gnwwvMdEGUIRSb6gjvCsUAOppoF1MKKRnq42OX3WWB/PZIHhcy+0
-         juFlmvc14lJFYW1RcurWTH1Zu8EX12PAdADzWwBu4epbBk5BLk4YZEkxfT3r0OiB/VoE
-         y/3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795982871; x=1796587671;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DFCx9rUIJKHupxgwtvCftxevpelcAjqkXlskP7OafnE=;
-        b=i3FYVE1+HtAoU1SeVHUdUscfHwepMWD2xjR3K5U5Wpaavyxy9XVMlhoLMu6/2KU88/
-         I38etisyVm1cZg3c2QtSFBp+HptZNUzem4Sa6FXC7fsv3CI1+ZTtZXbAuZzaAVjiyGb7
-         i8ebtPQn2rzdxSGUSvhul8jyqxjAMswoGL37lGuhfRrT4kJ2z937OSEpJtCa/l1MrQ6u
-         yP7BrjYDEiiOhUY0u5nPzN7lfS7mBfBwIwD8811w7Mvu4zh3seA7qeXS3Y7og6t/xqkT
-         cdk6wkyRBuJJ9ICyL/4c4fpPOK8CHFaXEsW2hKQlrKD/6L/5Ne0t1SaAY9a04Ld66R6B
-         b92w==
-X-Forwarded-Encrypted: i=1; AL+hErHqMPvO3Z28rFjDQSxCGQzOIt/WLLbv7chNTG3goMhfpSheumSdqqI0exHHgcU3hlSsjnf7Cph3cDWpUSJqiIhZKw==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z+we5+vvuhuEUCQQrz5k1RMof7o4i137rYAizUkHvj9tbJ4MaGg
-	SgaZEtyAJTMMgmqkTXv/zPixSOmWXQyCRE4rhWZuZymptbYbo/pl0DSaHPXvOx7ESFCeKB5Yn7x
-	Fo6+X0+rmmwySPSYwSE+W8//YlAPfk7a3rpOHurA=
-X-Gm-Gg: AZFdTZd6vqBsijnAAllebDDaL4DkbkgGCkLjbQF1cXnfaSbGbpGObEVTHxxDvG81wpz
-	nAovvN2+ZAj/W0JijG94i1xwVCJImr2Oozetx1zvzQdWOS4lWxR+rn16ZgwZ03GqsPi6XC+9oOp
-	/TcmfGK4Zo3ZIUIFB4UmMHf8LE2gQpTi1rBcfMJXJygN2YvassHIRC3kBiktz4hLPVOLrHbTOab
-	FCODPayGtVECYsTyzntmQvEhoopPHaH5CdmPZO87EAvGGbe/1LoOdMsYILoI1a2OPy2lzWdSQqP
-	uhiVSpB5N+9pvrw2uqysmrVwbqLIU6ICq08ZkUHavL+/1uQ/lAvbXWQCTMPF+eTt8DIS3e0D3Ci
-	HIbP4tgUWfGN5DIVrJlNQjf/TwLdVE280+nf7
-X-Received: by 2002:a05:6512:85ca:20b0:5c1:5970:ae1f with SMTP id
- 2adb3069b0e04-5c1bc863452mr6720412e87.63.1795982871014; Sun, 29 Nov 2026
- 12:07:51 -0800 (PST)
-MIME-Version: 1.0
-References: <20261129070552.3072212-1-khem.raj@oss.qualcomm.com>
- <CANNYZj-qZ4fNpKzY43OXY_Pv0nbnM4TO5-g4-A1yAGFHeEMsOw@mail.gmail.com>
- <CAMKF1srpsARVKh9VE+X-5ySTz0u7jeBcG=oULDpK8yjFen=VPA@mail.gmail.com>
- <CANNYZj88T40VtCacwAGP6_=RoyHhC1E5OV7aQCZaoguZM_h-Kg@mail.gmail.com> <CAMKF1sqtwd_-4StwgR_Fn+sYNsMq-epJJO7Z9sGYhE2JRKynxA@mail.gmail.com>
-In-Reply-To: <CAMKF1sqtwd_-4StwgR_Fn+sYNsMq-epJJO7Z9sGYhE2JRKynxA@mail.gmail.com>
-From: Tim Orling <ticotimo@gmail.com>
-Date: Sun, 29 Nov 2026 12:07:38 -0800
-X-Gm-Features: Aa3M54qFud2ZNMyVBO-sbF5-uXP3oe5H0kR4HmUCDVjDXoLPuGGpyElh9vMIi80
-Message-ID: <CANx9H-DTBBmfYrQqEb4Ua50z6eo6HrwUf2SExNz+NE6scAKhQw@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] python_flit_core: Drop upper bounds on
- flit_core in build requires
-To: raj.khem@gmail.com
-Cc: Alexander Kanavin <alex.kanavin@gmail.com>, openembedded-core@lists.openembedded.org, 
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Content-Type: multipart/alternative; boundary="0000000000000cb46006616fd9e0"
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=AQSPpzav;
+ dkim=pass header.i=@messagingengine.com header.s=fm3 header.b=IN64vQLV;
+ spf=pass (domain: pbarker.dev, ip: 103.168.172.151, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfout.phl.internal (Postfix) with ESMTP id 23CAFEC0A63
+	for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 15:15:06 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Sun, 29 Nov 2026 15:15:06 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
+	cc:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1795983306;
+	 x=1796069706; bh=Jgi8f313uFulNkOfnJM71vBeBefFftTSiUCsLcyknYk=; b=
+	AQSPpzavmk+ZYCGGiwe4y7KyluQ0K1O6nFrUadbWCTXJha4ewVvOHQg8g6KArUoj
+	ZeNmFvFjeSYXjFZYs6+ZwfPx0oxKBchpfkN/L19nqCp+QHLnbr0aUIgxOJYiYZf8
+	cDNbAOM3SsE0MnPWktxNZiORhp7gumJ78rBuzSl/fZeldNP+qsWm3JRVkU2QxePl
+	EP1kPm1uN31Bd4KG0YWiTKCk8E3STwM2mYVWNJsYuyLkELu6IiQjaN2ZX312X4l1
+	uP3wUhrB1Khy3k4hRgtNUe8HWlxpqYrBPpe+xVGVmObLgZXO8Ddz4xD03ENKZm8f
+	H8WtlvU/VpRd1l1iZG1wRg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795983306; x=1796069706; bh=J
+	gi8f313uFulNkOfnJM71vBeBefFftTSiUCsLcyknYk=; b=IN64vQLVsDjnAlkMf
+	JIRchGJfs9ndiP+gX4XOUGF74IKaTwA8PrEdlNZpx2mgC41Eakrgsm4o4aquX4Mc
+	xGCyK+hRzAV2kIZUUJepUlZQBC7Y5XB+5PyyVZ3p9Y5tI2tzvlhzD2PW2JX+4k1Q
+	wrPd6gZanpd50pM/00kJqoEVvD4M0rUGoCZhW+TUYeSL1bpRdeaSNSFRAZ4dLfm5
+	6MkP9BHISXON7W0rT1zu4O2YaAv2u96d72RWUDluVnOpm2qfvtCtYxS31hSXl6se
+	BdMPK7ERPpWi33bHS7HsNh/Mj8ZCF/InrPaZWwAB7wijUhNSXPfgcy7YbLPiHuRk
+	SU/Sg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pbarker.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795983306; d=pbarker.dev;
+	mf=PHBhdWxAcGJhcmtlci5kZXY+;
+	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
+	s=fm2:rsa-sha256:O1BjjR63tTdsUeujSxXnshLF3G+6PQw6KwrO9p6y0Isp2Xv
+	wQcpKd5aC/5c4QHLfUQYo7/S4yX2JE45zR//cjlBI5kQnnKpq8hizNVlW1cz5DUu
+	NcvN4XH9DE62gXxHL8RW0US3EDTLa4HtanoeKeIEIQzdklAPlrXRytH0bHKeTQgd
+	VuOXNZsFCYCObiXKOjz91j2HXcN8HBuLL12xFtUhv6zN+WvFlFgnBF5g9AvXZjz3
+	Inl45B7x/myw/FTR3m1abIekUrrQUdurSaZZFkdp3KRh0D1E6FhDGWyz9mW3OKoi
+	9bGzcXqsF/5gIy8g6+aNDEhXSPGzlB4k1y0lBuA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=content-transfer-encoding,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Mwm1A2IET+k3JjGBwSoF/bdoEbuiq/hLVqwHlZ2KeR4=:Jgi8f313uFulNkOfnJM71vBeBefFftTSiUCsLcyknYk=;
+X-ME-Sender: <xms:yYcMawtVsvjwVostxqxfO-f1UhZB2mqaGeWj2uQyq9lJhBWQixovhA>
+    <xme:yYcMa7ZgVDRsOcqxI54bZfnXwoS8gmu38tQcfiJu6OeTRMwaMLBgnLcyQf_oVt0AL
+    wE4EC85N5Qtu4M3B-CGAqpAtTuW7YW1y8rfpFE6v1DVuIPxc26kLUsR>
+X-ME-Received: <xmr:yYcMazUvX_xhWE7Zs153lPxN0_K-_TBNHRcESkzpaOU7RA0s18nUlnnJwIoaKpXnD74YBARN105vN08877SmihbsA-Zf>
+X-ME-Proxy-Cause: dmFkZTF4Qh88FA+2kkHHoIFCtNa+X63X8qEkzkeD71IIZMbSzr7no8L7WgIBv0616viEDM
+    dZWwjyXzglkjC+EKyjOYpDrrvtzvepzlMG6WSXkohowdXASfxS1Dwb+VxosPQij17ixKhu
+    a70+uEabogedooVU+dt8qEs+0EAyqLq7lPe1MRvLVR+2/xclknT/sB1148Nzu+OrCcdSsG
+    Y2SAwmx00B22/zhKDjUVoogYdlErQmXwVMSiHxBSC98NZoMt/grdJZN0P2c1OMS3zNAFht
+    ZtkY6GnJRFOMwH4++IvFdFt0szdkliZH1Ru4GZNntQp9r5KuLX4f8z84HoMglioNwDrzEe
+    cmOBbqMaWSE6GuwqI5OdrA4OSQw0p6EiNv+pbB+1ql3yBT9u5eDfUORGJTEiIz/aBOU5LC
+    jhOsTkmomaKIJXue5NjgriDsqb9Q3IEpYzj3oNwLKIOkQEt6WZOwTgIqTbvttHQdPYDimT
+    F1qELdmGWoN5xdpn+jNGuLk66ENDOQZO/J3wzeJ0ezoPT0W+Wnelo9xkC2TVZCxc5hmSvW
+    +A8PfacVZ+I7Yvh2wqo3eJ8Wo3ySi1BN8J/uPDX8pgM6tOVnMsRSFy5w52aJ/LEu22FHdF
+    IHHJl8EV7rx4C0UPRIrb6Hwu8xvHXiGLmg7j9/mbGO7pq2i1rRLK3yiokjlw
+X-ME-Proxy: <xmx:yYcMa_6iZBFy4ZM6RiNXzd54UQ4Io1rIw1DUUyhSbbkI1dS5YWWtSA>
+    <xmx:yYcMa-hMBjQnfaQ6eyc72pESm_du-ImbLv4yOQ_Ck0UyNNtEcqEjRQ>
+    <xmx:yYcMa2cmeZfyJc2SsE_3ThTC--ceP2QpF261il54wVX1LEkEIP3diA>
+    <xmx:yYcMazfsh0Q6-eAOdnuEPY6UqwA6OVQ7f97J_r7Gy_LOQQpyGMxgBQ>
+    <xmx:yocMa4xS6rENa2JxORXM7lgHBP47-EhNjFnm3I0ji4gPACS8Ge-xu4wm>
+Feedback-ID: i51494658:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 15:15:05 -0500 (EST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 29 Nov 2026 20:15:03 +0000
+Message-Id: <DN7YY3PX9S7P.36PORXG5844CD@pbarker.dev>
+Subject: Re: [PATCH] uki.bbclass: allow overriding the embedded os-release
+From: "Paul Barker" <paul@pbarker.dev>
+To: "Ricardo Salveti" <ricardo.salveti@oss.qualcomm.com>,
+ <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.22.0
+References: <20261129165751.1606210-1-ricardo.salveti@oss.qualcomm.com>
+In-Reply-To: <20261129165751.1606210-1-ricardo.salveti@oss.qualcomm.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 20:08:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251547
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 20:15:14 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251548
 
---0000000000000cb46006616fd9e0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, Nov 29, 2026 at 8:53=E2=80=AFAM Khem Raj via openembedded-core <raj=
-.khem=3D
-gmail.com@lists.openembedded.org> wrote:
-
+On Sun Nov 29, 2026 at 4:57 PM GMT, Ricardo Salveti wrote:
+> systemd-boot orders type #2 entries by the version fields of the
+> os-release in their .osrel section before their file names. A layer
+> that names the UKIs to set the boot order therefore needs an os-release
+> without those fields in the UKI, while the rootfs keeps the full one.
+> UKI_CONFIG_FILE cannot provide it, as the class always passes
+> --os-release and ukify prefers the command line over its configuration
+> file. Add UKI_OS_RELEASE, defaulting to the os-release from the recipe
+> sysroot.
 >
->
-> On Sun, Nov 29, 2026 at 8:45=E2=80=AFAM Alexander Kanavin <alex.kanavin@g=
-mail.com>
-> wrote:
->
->> On Sun, 29 Nov 2026 at 16:57, Khem Raj <raj.khem@gmail.com> wrote:
->>
->>> Wait.
->>>>
->>>> flit-core 4.x is a major release with incompatible changes (as listed
->>>> in the next patch), so brute-forcing removal of build time version
->>>> restrictions is asking for trouble. Have you verified that these 35 re=
-cipes
->>>> do not break at runtime?
->>>>
->>>
->>>
->>> They built ok and I thought it's a build time dependency mainly, I am
->>> running
->>> ptests too but they do not cover all the recipes it's affecting.
->>>
->>
->> Still, the correct way is to fix the upstream code. Yes there's a lot of
->> it, but we always go the hard way, or wait for upstreams to catch up,
->> carrying two versions meanwhile if necessary. Maybe you could try to see=
- if
->> AI can do most of the grunt work?
->>
->
-> Yes, I think, it will be a better outcome as well.
->
+> AI-Generated: Uses Claude Code (Claude Opus 5.5)
+> Signed-off-by: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
 
-I had already gone this route a month ago, but held back because I was on
-the
-fence about sending patches upstream so they aren't "all Pending". The two
-series have been built and ptests have been run where supported [1][2].
+Hi Ricardo,
 
-[1]
-https://lore.kernel.org/openembedded-core/20261129192114.12997-1-tim.orling=
-@konsulko.com/T/#t
-[2]
-https://lore.kernel.org/openembedded-devel/20261129192919.14731-1-tim.orlin=
-g@konsulko.com/T/#t
+Claude may understand this commit message, but sadly I don't. It's worth
+remembering that reviewers of patches to openembedded-core probably
+don't have the full context of an upstream project and aren't
+immediately familiar with what a "type #2 entry" is for example. Please
+re-work the commit message.
 
+Best regards,
 
+--=20
+Paul Barker
 
->
->
->>
->> Alex
->>
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#251531):
-> https://lists.openembedded.org/g/openembedded-core/message/251531
-> Mute This Topic: https://lists.openembedded.org/mt/122496350/924729
-> Group Owner: openembedded-core+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [
-> ticotimo@gmail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
->
-
---0000000000000cb46006616fd9e0
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29,=
- 2026 at 8:53=E2=80=AFAM Khem Raj via openembedded-core &lt;raj.khem=3D<a h=
-ref=3D"mailto:gmail.com@lists.openembedded.org">gmail.com@lists.openembedde=
-d.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:=
-1ex"><div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_qu=
-ote"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29, 2026 at 8:45=E2=
-=80=AFAM Alexander Kanavin &lt;<a href=3D"mailto:alex.kanavin@gmail.com" ta=
-rget=3D"_blank">alex.kanavin@gmail.com</a>&gt; wrote:<br></div><blockquote =
-class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px sol=
-id rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr">On =
-Sun, 29 Nov 2026 at 16:57, Khem Raj &lt;<a href=3D"mailto:raj.khem@gmail.co=
-m" target=3D"_blank">raj.khem@gmail.com</a>&gt; wrote:</div><div class=3D"g=
-mail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0=
-.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"l=
-tr"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"m=
-argin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left=
-:1ex"><div dir=3D"ltr"><div class=3D"gmail_quote"><div>Wait.=C2=A0</div><di=
-v><br></div><div>flit-core 4.x is a major release with incompatible changes=
- (as listed in the next patch), so brute-forcing removal of build time vers=
-ion restrictions is asking for trouble. Have you verified that these 35 rec=
-ipes do not break at runtime?</div></div></div></blockquote><div><br></div>=
-<div><br></div><div>They built ok and I thought it&#39;s a build time depen=
-dency mainly, I am running</div><div>ptests too but they do not cover all t=
-he recipes it&#39;s affecting.=C2=A0</div></div></div></blockquote><br></di=
-v><div class=3D"gmail_quote">Still, the correct way is to fix the upstream =
-code. Yes there&#39;s a lot of it, but we always go the hard way, or wait f=
-or upstreams to catch up, carrying two versions meanwhile if necessary. May=
-be you could try to see if AI can do most of the grunt work?</div></div></b=
-lockquote><div><br></div><div>Yes, I think, it will be a better outcome as =
-well.</div></div></div></blockquote><div><br></div><div>I had already gone =
-this route a month ago, but held back because I was on the</div><div>fence =
-about sending patches upstream so they aren&#39;t &quot;all Pending&quot;. =
-The two</div><div>series have been built and ptests=C2=A0have been run wher=
-e supported [1][2].</div><div><br></div><div>[1]=C2=A0<a href=3D"https://lo=
-re.kernel.org/openembedded-core/20261129192114.12997-1-tim.orling@konsulko.=
-com/T/#t">https://lore.kernel.org/openembedded-core/20261129192114.12997-1-=
-tim.orling@konsulko.com/T/#t</a></div><div>[2]=C2=A0<a href=3D"https://lore=
-.kernel.org/openembedded-devel/20261129192919.14731-1-tim.orling@konsulko.c=
-om/T/#t">https://lore.kernel.org/openembedded-devel/20261129192919.14731-1-=
-tim.orling@konsulko.com/T/#t</a>=C2=A0<br>=C2=A0</div><blockquote class=3D"=
-gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(20=
-4,204,204);padding-left:1ex"><div dir=3D"ltr"><div class=3D"gmail_quote"><d=
-iv>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0p=
-x 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=
-=3D"ltr"><div class=3D"gmail_quote"><br></div><div class=3D"gmail_quote">Al=
-ex</div></div>
-</blockquote></div></div>
-<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#251531): <a href=3D"https://lists.openembedded.org/g/op=
-enembedded-core/message/251531" rel=3D"noreferrer" target=3D"_blank">https:=
-//lists.openembedded.org/g/openembedded-core/message/251531</a><br>
-Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122496350/924=
-729" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/mt=
-/122496350/924729</a><br>
-Group Owner: <a href=3D"mailto:openembedded-core%2Bowner@lists.openembedded=
-.org" target=3D"_blank">openembedded-core+owner@lists.openembedded.org</a><=
-br>
-Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-core/=
-unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/=
-g/openembedded-core/unsub</a> [<a href=3D"mailto:ticotimo@gmail.com" target=
-=3D"_blank">ticotimo@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-<br>
-</blockquote></div></div>
-
---0000000000000cb46006616fd9e0--
