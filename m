@@ -1,93 +1,80 @@
-Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.21606.1795992560911566650
+Received: from gate.crashing.org (gate.crashing.org [63.228.1.57])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.21731.1795993157356140151
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 14:49:21 -0800
+ Sun, 29 Nov 2026 14:59:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=sEDgxPLO;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=43LQ7zAg;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a2297fa103-cadcdb5d-3098-462d-9899-f04581cdfce0-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1795992560; i=@automation.yoctoproject.org;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=NAVAal5kPi2BBB5eINWcLAlANtTYpEhn7TGWGglSB28=;
-	b=sEDgxPLOpXmjxpr2JSWpV7ZupqdPqWaY3vXkxENHlncp4sUlHRGNL3bWmaFsLnvc
-	9lbdp0kvcHX4vZKhJktTGV7Qw7CMk/np+7/rWnLAVa0++EtWMJD1AdJ6qRyJtb3fRV4
-	4Y0F6lNNaZuH+U+xmWcbKKoTAQIHQE+kjp1nK2nQ=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1795992560;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=NAVAal5kPi2BBB5eINWcLAlANtTYpEhn7TGWGglSB28=;
-	b=43LQ7zAg5WD6nuXbkJ6lFqplW6Y60/EKSkhW/VbRIWqVmx7SWX6XckcvIHTPDBm2
-	yyuY+gXek+sCVS0Y8qnM+ZkTrTn7tbHwG2Vkr+6hxvy6Yzx8q2hrSZhtr2VkILCrDyo
-	YUKfYoT5My/uXi5HdTWXzbKq0wtCoKtkCXxlkpSg=
-From: patchtest@automation.yoctoproject.org
-To: Richard Purdie <richard.purdie@linuxfoundation.org>
-CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [PATCH 2/5] bitbake.conf/base: Add recipe hosttools warning to the
- start of builds
-In-Reply-To: <20261129223407.2976672-2-richard.purdie@linuxfoundation.org>
-References: <20261129223407.2976672-2-richard.purdie@linuxfoundation.org>
-MIME-Version: 1.0" +         "
-Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a2297fa103-cadcdb5d-3098-462d-9899-f04581cdfce0-000000@us-west-2.amazonses.com>
-Date: Sun, 29 Nov 2026 22:49:19 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.11.29-54.240.27.30
+ dkim=none (message not signed); spf=pass (domain: kernel.crashing.org, ip: 63.228.1.57, mailfrom: mark.hatle@kernel.crashing.org)
+Received: from kernel.crashing.org (70-99-78-136.nuveramail.net [70.99.78.136] (may be forged))
+	by gate.crashing.org (8.18.1/8.18.1/Debian-2) with ESMTP id 6ATMx0mR1873762;
+	Sun, 29 Nov 2026 16:59:00 -0600
+Received: from [192.168.2.97] ([192.168.2.97])
+	by kernel.crashing.org (8.14.7/8.14.7) with ESMTP id 6ATMwxMV002300;
+	Sun, 29 Nov 2026 16:58:59 -0600
+Message-ID: <5f780189-2b01-4519-8aab-4050f67a1a4f@kernel.crashing.org>
+Date: Sun, 29 Nov 2026 16:58:59 -0600
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [OE-core] [PATCH v3] pseudo: Update to 1.99.2 version
+To: mathieu.dubois-briand@bootlin.com, mark.hatle@amd.com,
+        =?UTF-8?Q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
+Cc: openembedded-core@lists.openembedded.org
+References: <20261126021504.2712290-1-mark.hatle@amd.com>
+ <DN5SYWCJICB9.I7N9C1C4DHZI@bootlin.com>
+ <8e691720-8af7-37ce-efb7-bfd1fbbbdba2@est.tech>
+ <b88fee85-9692-4641-ba5a-db63b5bf5fa0@amd.com>
+ <18EC379618CDAB37.2026940@lists.openembedded.org>
+ <DN742O06SVED.HYJBF91PHJG6@bootlin.com>
+Content-Language: en-US
+From: Mark Hatle <mark.hatle@kernel.crashing.org>
+In-Reply-To: <DN742O06SVED.HYJBF91PHJG6@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 22:49:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251559
-
---NextPart
-Content-Type: text/plain
-
-Thank you for your submission. Patchtest identified one
-or more issues with the patch. Please see the log below for
-more information:
-
----
-Testing patch /home/patchtest/share/mboxes/2-5-bitbake.conf-base-Add-recipe-hosttools-warning-to-the-start-of-builds.patch
-
-FAIL: test commit message presence: Please include a commit message on your patch explaining the change (test_mbox.TestMbox.test_commit_message_presence)
-
-PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
-PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
-PASS: test author valid (test_mbox.TestMbox.test_author_valid)
-PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
-PASS: test max line length (test_metadata.TestMetadata.test_max_line_length)
-PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
-PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
-PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
-PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
-PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
-
-SKIP: pretest pylint: No python related patches, skipping test (test_python_pylint.PyLint.pretest_pylint)
-SKIP: pretest src uri left files: Patch cannot be merged (test_metadata.TestMetadata.pretest_src_uri_left_files)
-SKIP: test CVE check ignore: No modified recipes or older target branch, skipping test (test_metadata.TestMetadata.test_cve_check_ignore)
-SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
-SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
-SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
-SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
-SKIP: test lic files chksum modified not mentioned: No modified recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
-SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
-SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
-SKIP: test pylint: No python related patches, skipping test (test_python_pylint.PyLint.test_pylint)
-SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
-SKIP: test src uri left files: Patch cannot be merged (test_metadata.TestMetadata.test_src_uri_left_files)
-SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
-
----
-
-Please address the issues identified and
-submit a new revision of the patch, or alternatively, reply to this
-email with an explanation of why the patch should be accepted. If you
-believe these results are due to an error in patchtest, please submit a
-bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
-under 'Yocto Project Subprojects'). For more information on specific
-failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
-you!
-
---NextPart
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 22:59:20 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251560
 
 
---NextPart--
+
+On 11/28/26 2:03 PM, Mathieu Dubois-Briand via openembedded-core wrote:
+> On Sat Nov 28, 2026 at 2:11 PM CET, Mathieu Dubois-Briand via openembedded-core wrote:
+>> On Fri Nov 27, 2026 at 4:28 PM CET, Mark Hatle via openembedded-core wrote:
+>>> Ya, I had no idea about strtol.  I've updated master-next with this version, but I don't have a way to run it across the build system.
+>>>
+>>> @Mathieu Dubois-Briand is this something you can run as a test?
+>>>
+>>> The branch is 'master-next', commit is '3a6fc1521198fd2cbbb63e607e379a653872ca6b'
+>>
+>> Thanks, I just launched a build with the master-next branch.
+> 
+> Yes, it does look better!
+> 
+> https://autobuilder.yoctoproject.org/valkyrie/#/builders/29/builds/5214
+
+I see the reported issue poky qa for meta-arm / sbsa-ref.  However I don't 
+(directly) see anything that says it is pseudo.  There is the reference to ssh 
+failing, with a timeout, and connection reset.  However, I don't think we're 
+doing in pseudo that should be related to this.
+
+If it's believed this is pseudo, we will need to back out changes or try to come 
+up with an external reproducer.
+
+> https://git.yoctoproject.org/poky-ci-archive/commit/?h=oecore/autobuilder.yoctoproject.org/valkyrie/a-full-5214&id=be162acb12c5043373ba80e04983664627c3bf1b
+
+I verified, your change looks like what I expected.
+
+--Mark
+
+> 
+> Thanks,
+> Mathieu
+> 
+> 
+> 
+> -=-=-=-=-=-=-=-=-=-=-=-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#251509): https://lists.openembedded.org/g/openembedded-core/message/251509
+> Mute This Topic: https://lists.openembedded.org/mt/122456464/3616948
+> Group Owner: openembedded-core+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [mark.hatle@kernel.crashing.org]
+> -=-=-=-=-=-=-=-=-=-=-=-
+> 
