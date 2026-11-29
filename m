@@ -1,172 +1,160 @@
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14845.1795967846880030567
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.15257.1795967995617645335
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 07:57:27 -0800
+ Sun, 29 Nov 2026 07:59:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ot4qYTrV;
- spf=pass (domain: gmail.com, ip: 74.125.224.48, mailfrom: raj.khem@gmail.com)
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67db6d4054eso10405103d50.1
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 07:57:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795967846; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=DGDgtXzx;
+ spf=pass (domain: gmail.com, ip: 74.125.224.54, mailfrom: raj.khem@gmail.com)
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67db23d8892so10081076d50.2
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 07:59:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795967995; cv=none;
         d=google.com; s=arc-20260327;
-        b=abewO7hIGdrg4DXvSTCwU+UBgqMdpr61c+wRYLstn2sKwBFvE+/ZfUh68qrDrGRozx
-         8Kbm6XustlumzQ5StfPvqFluNPie2HLldlk35atW15/H/GNZ7UJeZsbzC2jjVyNRal8x
-         YBbhd0WByZy69w8YCY2fgcvEmu4gjRCWhq73WK3SSWN0/TBGdr9K28O4z1zH2J/UDxxH
-         e65SKmGbw8EVPh6lPX+wrNdBqZaYtLoWOud3NYaY+vuXiSPPKnwY/netOrwNhYw1acy5
-         4PIDdSbshd6rIhOhvngwD7YVgYY2YwHrPlKU+4fWA3C2LkZ0/1/jM49VYr5XALi9z3MN
-         /cGQ==
+        b=YLRn/mjvOiEKYNkKsgXHe9d84HxTQQARpfslzWBSXKM9Sj1aVhyqM2nqmspDx0IeYS
+         LmZ776l1EFf9uhDtb8kNAKH74QJ4BoO4cith1ylzT5Xez5LK52ftFddvYMg7amXvZ5LJ
+         C4Eb9yc/lgvCaWGEbX0JmkHTP7SwhUAib1k3V+D3QoZyKOfjEWYRxiyZLYMSq26pHNDb
+         +Of+3bkgDU7bnECaJPouRxDniZnr2t8kvgdhjduMjMD6f9VzjsyXEXaVqmOBbh/+vP4T
+         yfU07KdJBTkt+wzvsNX4fofECllv5jO5yI5/jcmGRYcxnpbjWepAS2K/XUQpXxiF8h8Q
+         mBHg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=UdYDFISNk//1735BFciartuvcg2RcILdF8PHJbh0Ojg=;
-        fh=n/jYWVuQ8NLGcE3Bom6SI8sdLTUAM1X3oOAqOCp12/I=;
-        b=Ws+DlBQJOXPv3HKwz+ZJJkiQmt2xJKRAE9gRKriAgix6WAK9VnTVgrKx0/HAUuPihe
-         tXI+KOwqZ/xqd6E1rtsFjOYMxItoZESJogZyUNaWRxnNKZelY+y/THpKYyVJPTI00cNf
-         ajLWMlcfBLS/O1JDndjSgGcbnY1FXTN+YjihIE+cZPRvjyUGwLtDJS9gLi1KVFFB71Ht
-         wUFfsidhQ1/EhSSipdXQg9tED1oc/6orz38Oxbz35YwSqYxR0ogHDq0LGrjaKoSpLOOr
-         LRgZdkvIKz0KrozBUi4ARYNyRytpNjN7nogVU1PIVWdE/lrvtYa9mzK0AaGZ6OzD/fb5
-         FOOg==;
+        bh=M2bA4mgZpNFXVhOOAdj/dP6wTdi3vOCp53C0o2cTcYI=;
+        fh=irwgZzVwH/rjPVhzB5DKIFTu12ZkbeQTySwEEox59rM=;
+        b=c0SDm4sZ9xb7piab4clrbUwhZKS//B8eFJ5BZASbiK3NnfvWSazLRPfSOTfvBAOcY2
+         CXvWmzX0k+Xxc80Q6FfQvbtaiE9ljdFOzcun4XcTvrvGe42GiJinU2yLifv1orJPBV0g
+         ho7NSKzgRoU79tcazTJpButwyg1oa9iowAkeUSSpEn6+PVTMd7kGJAvTFf3ytT4f0R3U
+         xu1d5WuA07bKjskuv6teai4Hgl9m6ui1MUCLW7eJvj4AvuZx0wLkuUQDYed1VY7NlydZ
+         FY7AHyNhfqVtQxx7NnE6TAdQ6PmgIkygC/6117y5xp9PST5dE18t48mh2jEK0QgapyX/
+         h10A==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795967846; x=1796572646; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1795967995; x=1796572795; darn=lists.openembedded.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UdYDFISNk//1735BFciartuvcg2RcILdF8PHJbh0Ojg=;
-        b=ot4qYTrVYKsURrL1ty+t7+vc4Ii3jVTKMjXsXMbge3bJCD/nPGdZmeqoKFtSHVgHoE
-         NTqv7S1BeWciRLuJsFFyXS2Y0+dh/Po4/sh/xJHQd2SZ7EbN/RWTjDmQ631F+VGa/d76
-         mBHGIv0a6Tr+D4jG7NFRAJG8NsSs8vi8w5y1RXqpb6Pl6o7MBU0MaA2wlC0vey/oE81D
-         SyQ8Yu0a/uT9bwwUMtdhfFW5u+PkJSfrD9sEHIB79GgwwvAdVjvX7dKc6RaSjMlMQfpU
-         UqYkud7gH/yvCBSzfAPu/tST3KoqnPN/D51boxWCA0UCiFAw+8AZOXYo5Oe/JH8+KmjV
-         nFSw==
+        bh=M2bA4mgZpNFXVhOOAdj/dP6wTdi3vOCp53C0o2cTcYI=;
+        b=DGDgtXzxTSSc+Lszr49hyZv0/8xITKliAfEyjtxyTfD5LWONgH7FxDoAG2VvLEfH/t
+         dxQltq5jmLQ14U84d2hFusHZN41UoOhGX5+xnv+c7M6NXHjwDicSL9FFaMcAr2xJi+Bw
+         MgvdTeAlhgip9SEAOI4kx2nihEFklhNK5l2/VHoOmWubgkz/fn8MrCGiqNNVUJYGgd8W
+         78S5zcP3Ow9iLBkGhfjmdFNxUiouBuV3EQq/XD/rxdIMRjapnQ9Rm2orseO6sPRfzTJd
+         zXTwoxvfXgQPqu1i8S27XKCCGl+MC5upuoIBjlUQ712UYz96FfX7ZtgE1n/DIJWITPzm
+         w/NQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795967846; x=1796572646;
+        d=1e100.net; s=20260707; t=1795967995; x=1796572795;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=UdYDFISNk//1735BFciartuvcg2RcILdF8PHJbh0Ojg=;
-        b=lP03AcPhkkIao5Z0z202SrG0+CGod1Yfon4OldSpUywd36USSZOzUFcizJ7uplVtaV
-         b/ILWcMJZ4dSYF5kGI9+fmcWxgMf8JABmqV+D5pWp0Z5hjORmY2mJtXEnaJqgCJQ9mwn
-         hfdpMWkRTbJShY2yAb6zBkm5M+IZ6iM7MfD8Mz8XKr7D08RWY/obTmYHzhAIWgLY0TSR
-         x1zhHgqkf8/QGwjVhZc+06hIb+RknxvvSfWsbiF3zeO//7TgTwnmStbTKYwWn5RunNRN
-         pcO82eaBS4UN+lwVYKGes5s8FNnwQ1E2HbWW+7z1F6tLllO8xgXh31CnTKboqht/Uh60
-         xgpQ==
-X-Gm-Message-State: APuU4Z+f00B0rEc7OEsbqFQlwHzo5iyzKOiGHwdO/gblkOyR+FEhWhvs
-	EUc0inMKCMf+1Zwlp8qOxh7EK9IA8ISEKRQE2d86+u6AXot8wtKkuG8F6YFnKLdIJdP9h+fSs1/
-	cPKKvdpIfkMfMksInsD36EcHfVympJ98=
-X-Gm-Gg: AZFdTZczY2YHc32Edq/d9w0gms0w6MgTwb7gAMmmT3D8CH6tPk12qC0Ay2h1QWjdVn9
-	Yen7w/5rJFU2ztMio0rcUVm7GIHEo0ODYkoFM4CEi8q7G8UBemLjoHpFD9iHK69Ca7yYVGjT2at
-	+AkK/Q9B+UfFVUtVHI0e8IycGXxFPHfmn+PH0x5qFpakWdzaI42EHVcXD3T9vZOfrivv77zxujX
-	MJUzu5Zw+M3m55pyFN3uKgDINPqA7/GstgfNNMKexaXevFUeujMdByIr4Zy+m79U6Lq7QjNKUEi
-	tu0r6q7rfoBLRdkGp5yLvtidwdMMU2bpITR6Y/HlqDE4Zay59gELM3qHg4+V81zMZAdu1ZAnsqw
-	1XYVfC3BA3EeNf+i7utxmHeAj0ahMBPm+W2glgVlDcnX70EY0czH/a0jQdzqjeYQsMjLhTm7tSP
-	z8gAzP7Wt2q7T4NoCQOZlqWaiswla6Vf0h2uA2n+FSdvvdwGFkctgPfcrOavNUXQrhdI7c7VrfW
-	E31LHmYGB3UiFGPz0jFfoBBdge3hKGpj0ukBOJOemiAXdIjJh0mhiWd1PkrbijEjgQo0G8iEGNk
-	V4zt4pvhb2BvGUNxxYIKbC+RTjifoEcPd+1kzjkvV9ShcfFiRqsOMT/V3VjK/FGDKAshXB/UZ8m
-	0xkSt456rc0kaQ0jOC30+84k=
-X-Received: by 2002:a05:690e:e8e:b0:67d:ab75:a924 with SMTP id
- 956f58d0204a3-67df43fbb1cmr12086597d50.45.1795967845869; Sun, 29 Nov 2026
- 07:57:25 -0800 (PST)
+        bh=M2bA4mgZpNFXVhOOAdj/dP6wTdi3vOCp53C0o2cTcYI=;
+        b=EEaBsOf6Q83JETI8ORJ+wNvcQ5mQalfVjjtpzE/Ik/Pk/cvOc10vU9ARXhmdjhuURH
+         Xqj0ckDmmBDxuA9mt/LbrkdBi4CiwJTMj6xraBmCoHBR7XU4nhRONbbxXEDneLaUhkPJ
+         wyVQLT3g3BoR6g9UWvYxGiJpMYIr7IxlDKo+r04dYQ70F/XINuUBSNZ7sFsG3aixhBQC
+         lUUTS++K24Y+ohxgCraFtf7XCvYW5hh/vU806SxfuuhPTY/LG5P1uNACT6CWZ+/FMzm/
+         9totB3vrXru7cjMmAZykDYVDIoMTbhKK/ZbtbAwd9w+bYZZ9FFE6/G1Bi5k/TS9JlDmr
+         X1xw==
+X-Forwarded-Encrypted: i=1; AL+hErF2nhUPXYCmIy46rrpGpLQB9e1rWDLO9tT4HiSQQRHr8YklJuJFFZGiUuL4YWa6jaMWLZP8/wUo7PTmjiyYiaCjGw==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z9u/5gwoZ+txo8UZ9MGp9GR4X32yUMuiVgh7QfqA8lTcUoYCybU
+	a7x7hKv7Ic2zliPe4O8r8PfWad09oQPlkSqa3Gilz4r9b3RSVDsDhLwPQx50GN+yxfEpHkxCqm5
+	jUsMoYgOASkTnBtvWEgYi+Ltgei+9NzbeUg==
+X-Gm-Gg: AZFdTZdUbLN0e5dFBdEC3B4kpPDmfP/6cwe/U38SdYklMs6aI0qe64Uz/nW/qi5K8wc
+	jspl3LVytxhAKKFAb9qqfFhCX4EPLkwwPMVAjdWEZ5UDk5A4eT7ytT9PfeO/v8KBxfP1omtp+RX
+	79BZLE8RNMNESOTh9mDztkwDH2ZEQreswJ3jYezD+O4gaNtn/UFtt76fSoWBKY0LDbBKWenBoHq
+	7uVr5xZvTRFSBgO0BSSxxkRiw8hXaGOXTdYzQXG/mwIPqrFnhq91s3/WKzdU1yWLW5NjlAL9hd7
+	KW+jA/sABL3qIof8u36mI3oDxtsvTD8I7gs4hVlSwLGE/59NWAQJQLGRKOM9tkWjjo1fgnJ6+uS
+	11S1GAKp5QxzDxdJaY5G2sqLIpOFGdaogAMx64KRt10Ec+T4NxV2d27nTSJj24gHLFwfHgvpVvw
+	Lv7CQDy8g9Z5LfhnM3CGTLbFFWuaGL07963l63CL9B98B77nY0/2ExItnwvvs59i39Go57i096j
+	wkNv3gkcEeBnKiEqCHQf1aIepp/+rvajfMJFZ8Dx0EXeoQXFAc22N7Gw4uAOju+y5HNQVVu8KLi
+	ylkzVnHKYhfisXyjKhvZ2EmHrUAO3vQ1IM9+GhD6zn4+3VzKG1YF4rAkJeHVspVJ1nOhfx+eZVF
+	nG39VFeHNkXFuaVCpYo4JFg==
+X-Received: by 2002:a05:690e:b84:b0:67b:e4a0:30b with SMTP id
+ 956f58d0204a3-67df43f26c6mr16106160d50.31.1795967994624; Sun, 29 Nov 2026
+ 07:59:54 -0800 (PST)
 MIME-Version: 1.0
-References: <20261129070552.3072212-1-khem.raj@oss.qualcomm.com> <CANNYZj-qZ4fNpKzY43OXY_Pv0nbnM4TO5-g4-A1yAGFHeEMsOw@mail.gmail.com>
-In-Reply-To: <CANNYZj-qZ4fNpKzY43OXY_Pv0nbnM4TO5-g4-A1yAGFHeEMsOw@mail.gmail.com>
+References: <20261128174750.1470765-1-khem.raj@oss.qualcomm.com> <CANNYZj_Og04TCsh2AHu4a5iTvi4FTtU-05FjfT+N1BEDp2uPXQ@mail.gmail.com>
+In-Reply-To: <CANNYZj_Og04TCsh2AHu4a5iTvi4FTtU-05FjfT+N1BEDp2uPXQ@mail.gmail.com>
 From: Khem Raj <raj.khem@gmail.com>
-Date: Sun, 29 Nov 2026 07:56:59 -0800
-X-Gm-Features: Aa3M54po1S37Z5RRFMdwQGghAskxt5vdIt6LA7I3PRjFmIwPNI0ImTmaWKRhi4Y
-Message-ID: <CAMKF1srpsARVKh9VE+X-5ySTz0u7jeBcG=oULDpK8yjFen=VPA@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] python_flit_core: Drop upper bounds on
- flit_core in build requires
+Date: Sun, 29 Nov 2026 07:59:28 -0800
+X-Gm-Features: Aa3M54rV9IkVmsUOIYiTvSG-zGbjfbQPzvUL22jN9jGi0YbG1PMRdO3cOGt960Q
+Message-ID: <CAMKF1spaJRopSSXPAxQrRid4+N3j7f-PQzDtjNsFYDS-OT9ruQ@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH] avahi: Mark the upstream version as unknown
+ until 0.9 is released
 To: Alexander Kanavin <alex.kanavin@gmail.com>
-Cc: openembedded-core@lists.openembedded.org, 
+Cc: Ross Burton <ross.burton@arm.com>, openembedded-core@lists.openembedded.org, 
 	Khem Raj <khem.raj@oss.qualcomm.com>
-Content-Type: multipart/alternative; boundary="0000000000007b2df506616c595a"
+Content-Type: multipart/alternative; boundary="00000000000059005906616c628a"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 15:57:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251524
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 15:59:58 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251525
 
---0000000000007b2df506616c595a
+--00000000000059005906616c628a
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Nov 29, 2026 at 1:07=E2=80=AFAM Alexander Kanavin <alex.kanavin@gma=
-il.com>
+On Sat, Nov 28, 2026 at 11:29=E2=80=AFAM Alexander Kanavin <alex.kanavin@gm=
+ail.com>
 wrote:
 
-> On Sun, 29 Nov 2026 at 08:05, Khem Raj via openembedded-core <raj.khem=3D
+> On Sat, 28 Nov 2026 at 18:47, Khem Raj via openembedded-core <raj.khem=3D
 > gmail.com@lists.openembedded.org> wrote:
 >
->> Most projects pin the flit_core build backend below its next major
->> version (flit_core <4 or <5) in pyproject.toml. With flit-core 4.2.0,
->> pyproject-build rejects 35 recipes in oe-core and meta-openembedded,
->> including python3-typing-extensions, python3-docutils, python3-jinja2
->> and python3-click, before flit_core is even called.
+>> avahi is built from the v0.9-rc5 tag. The git upstream check ignores
+>> tags that contain "rc", so the newest version it finds is 0.8, older
+>> than PV, and check-upgrade-status reports UNKNOWN_BROKEN. Set
+>> UPSTREAM_VERSION_UNKNOWN; once 0.9 is tagged the check reports
+>> KNOWN_BROKEN, which shows that the recipe can move to the release.
 >>
->> Remove the upper bound on flit_core from pyproject.toml before
->> configure, so the flit-core we ship satisfies these requirements.
->> Projects that still use the [tool.flit.metadata] table, which
->> flit_core 4 removed, need their own fix.
+>
+>
+>> +# The git tag check skips -rc tags and there is no 0.9 release yet
+>> +UPSTREAM_VERSION_UNKNOWN =3D "1"
 >>
->> AI-Generated: Uses Claude Code
 >
->
-> Wait.
->
-> flit-core 4.x is a major release with incompatible changes (as listed in
-> the next patch), so brute-forcing removal of build time version
-> restrictions is asking for trouble. Have you verified that these 35 recip=
-es
-> do not break at runtime?
+> The patch is technically correct, but avahi is notorious for not
+> committing to a release schedule and spending years in release candidate
+> hell. Should we rather adjust the upstream check to include rc tags, and
+> tell us when a new rc is tagged?
 >
 
-
-They built ok and I thought it's a build time dependency mainly, I am
-running
-ptests too but they do not cover all the recipes it's affecting.
+Hmm, that is an exception but perhaps ok to create here.
 
 
 >
 > Alex
 >
 
---0000000000007b2df506616c595a
+--00000000000059005906616c628a
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 <div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29,=
- 2026 at 1:07=E2=80=AFAM Alexander Kanavin &lt;<a href=3D"mailto:alex.kanav=
-in@gmail.com">alex.kanavin@gmail.com</a>&gt; wrote:<br></div><blockquote cl=
-ass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid=
- rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr">On Su=
-n, 29 Nov 2026 at 08:05, Khem Raj via openembedded-core &lt;raj.khem=3D<a h=
-ref=3D"mailto:gmail.com@lists.openembedded.org" target=3D"_blank">gmail.com=
-@lists.openembedded.org</a>&gt; wrote:</div><div class=3D"gmail_quote"><blo=
-ckquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left=
-:1px solid rgb(204,204,204);padding-left:1ex">Most projects pin the flit_co=
-re build backend below its next major<br>
-version (flit_core &lt;4 or &lt;5) in pyproject.toml. With flit-core 4.2.0,=
-<br>
-pyproject-build rejects 35 recipes in oe-core and meta-openembedded,<br>
-including python3-typing-extensions, python3-docutils, python3-jinja2<br>
-and python3-click, before flit_core is even called.<br>
-<br>
-Remove the upper bound on flit_core from pyproject.toml before<br>
-configure, so the flit-core we ship satisfies these requirements.<br>
-Projects that still use the [tool.flit.metadata] table, which<br>
-flit_core 4 removed, need their own fix.<br>
-<br>
-AI-Generated: Uses Claude Code</blockquote><div><br></div><div>Wait.=C2=A0<=
-/div><div><br></div><div>flit-core 4.x is a major release with incompatible=
- changes (as listed in the next patch), so brute-forcing removal of build t=
-ime version restrictions is asking for trouble. Have you verified that thes=
-e 35 recipes do not break at runtime?</div></div></div></blockquote><div><b=
-r></div><div><br></div><div>They built ok and I thought it&#39;s a build ti=
-me dependency mainly, I am running</div><div>ptests too but they do not cov=
-er all the recipes it&#39;s affecting.=C2=A0</div><div>=C2=A0</div><blockqu=
-ote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px=
- solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div class=3D"gm=
-ail_quote"><div><br></div><div>Alex</div></div></div>
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sat, Nov 28,=
+ 2026 at 11:29=E2=80=AFAM Alexander Kanavin &lt;<a href=3D"mailto:alex.kana=
+vin@gmail.com">alex.kanavin@gmail.com</a>&gt; wrote:<br></div><blockquote c=
+lass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px soli=
+d rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr">On S=
+at, 28 Nov 2026 at 18:47, Khem Raj via openembedded-core &lt;raj.khem=3D<a =
+href=3D"mailto:gmail.com@lists.openembedded.org" target=3D"_blank">gmail.co=
+m@lists.openembedded.org</a>&gt; wrote:</div><div class=3D"gmail_quote"><bl=
+ockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-lef=
+t:1px solid rgb(204,204,204);padding-left:1ex">avahi is built from the v0.9=
+-rc5 tag. The git upstream check ignores<br>
+tags that contain &quot;rc&quot;, so the newest version it finds is 0.8, ol=
+der<br>
+than PV, and check-upgrade-status reports UNKNOWN_BROKEN. Set<br>
+UPSTREAM_VERSION_UNKNOWN; once 0.9 is tagged the check reports<br>
+KNOWN_BROKEN, which shows that the recipe can move to the release.<br></blo=
+ckquote><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:=
+0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">
++# The git tag check skips -rc tags and there is no 0.9 release yet<br>
++UPSTREAM_VERSION_UNKNOWN =3D &quot;1&quot;<br></blockquote><div><br></div>=
+<div>The patch is technically correct, but avahi is notorious for not commi=
+tting to a release schedule and spending years in release candidate hell. S=
+hould we rather adjust the upstream check to include rc tags, and tell us w=
+hen a new rc is tagged?</div></div></div></blockquote><div><br></div><div>H=
+mm, that is an exception but perhaps ok to create here.</div><div>=C2=A0</d=
+iv><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bord=
+er-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div =
+class=3D"gmail_quote"><div><br></div><div>Alex=C2=A0</div></div></div>
 </blockquote></div></div>
 
---0000000000007b2df506616c595a--
+--00000000000059005906616c628a--
