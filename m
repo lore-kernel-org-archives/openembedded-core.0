@@ -1,59 +1,59 @@
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.18252.1795980100856121946
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.18257.1795980106711379848
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 11:21:40 -0800
+ Sun, 29 Nov 2026 11:21:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=AiUU0YUz;
- spf=pass (domain: konsulko.com, ip: 209.85.215.180, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdb628232d2so5319516a12.0
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 11:21:40 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=tpYY8VWQ;
+ spf=pass (domain: konsulko.com, ip: 209.85.216.46, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so1928790a91.1
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 11:21:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795980100; x=1796584900; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1795980106; x=1796584906; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zzO6mm/YEdeREAMLfmjP9esh5wNAv6hZfNzQzf75ZHA=;
-        b=AiUU0YUz7wK9rN2Q9anGh2lH8xrfeEsPuuPyRZhpgJ8ZLJMQuC1LCjSyC28YVY/pw2
-         AL3zUALSJodF5wSN2uQj6p2lmLVIpbWXJ8fgZ2WRQDR4d8Wb5FMVOl1K1G3McWpUIL76
-         E+jBfrWCa+skb6u/XMX6b9AFbUgybUqWjTmzo=
+        bh=8uzPdERN6tPh4zyY27IZsWtiM3jZd0IUqBbYb47FiUI=;
+        b=tpYY8VWQBF3DMtYxiS//oFLtXOoGicQ2qCBGsY7UDSF1r9UKsr5mP1bxaW1hE7c/E4
+         rO1En99EiQl0N2BMagQPDL0BCTRkOV5U8N6A/XWzUFmZWpdUKxGKUMiKGlStV0oh5r3b
+         2GK5Mol7nMetXkiYL2YK1k2etXBLjXJ1BjY/o=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980100; x=1796584900;
+        d=1e100.net; s=20260707; t=1795980106; x=1796584906;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zzO6mm/YEdeREAMLfmjP9esh5wNAv6hZfNzQzf75ZHA=;
-        b=Z0pHRS2ZYf9uJ93DJZMXyll4xRox0fpqPszNNKpW3DTuKH0THawmqeQyB1GnsTCrbW
-         ZfC4LO28HHASOGUlVYPB9F5jbC79N0DbREJ8A18vHCjtCMCwvXM20iuI9o1qwu5GkXbX
-         HNjKJTjzlqKu76zCyb/+XbzAtbqcajO+LmZNcHAw1DOL9CLHNlUrft13VkVTjx0kUrDS
-         yfhCUMcT49MQ2l1zzZB/KqHsUCBU2S+iqz7fC8bDBk7gq7OcnFOEJMd7UpEV8TMyPNi9
-         PBZAq/xSapGyUz08Z3CNFvM/+2I6FJ6WAXSm71zEB+7VlLhZkJUqTRaP05w8DOm+xFRS
-         kdVg==
-X-Gm-Message-State: APuU4Z+OwzokT14So7l1U2SobqveyiNsFNDbmWiNiansX0uxgP3KB8zU
-	/JlGDlycOP1NAcpF2ZU0ScJAVmmlC52X9/RBv3g69BKE1rrsgd7D932QqU7F1ECy5aqN+q+peaf
-	EPhXiFJY=
-X-Gm-Gg: AZFdTZdhua3G1P1wtm0F3aG/UR1I/8u0nQF8YD+l4wBifiPLjXYk5IVZhaL7vTy8ckC
-	v+adQuHDIjFiGShwgLBF0RY4wC34Zg1BKY03VnrQHDtVxd7VEbu324iAYIoaYs53ePvMFk5D/U3
-	6dflMHyqCbaFsyHWC3cD1oPJ9WAP50WIM5pBiQQfaGVHJKEZVYprv5TVoQgjFW+bnPYEGfhWIrv
-	eJXyasYU8cxDNqlX79vTR96/rHEmWiSO4kEe83rZ/raGgEbQk2UJD7YBmWlDBUyF16hZfbcoBoK
-	S6vN19xnjaW052uOa58QOBOivdpj5o/YZ15SGLaVkOWhDH4yra3jfdJYej52vjKhINHKZ4BhpAb
-	BAu3OaE6wFD/ddDbxEaOVOvUbPNBRVuVCuslqKZY+LyKZndnd0CoYoWg7NaJZc3d9g2mdngYjCb
-	rDENs6aswfGR0eHr0YgpUp/JkAYTsBjOrsO7hEsiIC74Jlv9FPabwXfFFqc2QecDrzS8Cs028Y1
-	3iZgVJGTClTNdDN72DpKC9+p5UJH+hdfkUBZHO+vYRww9COTrL5ZVMwDht55gb0/TY+LQ4zv8a6
-	n0jRwQIfazCVZelZDBwOLWyCRcrAZIVrkzgqUwhV+KCmRXBG46M0XzaEJO3JRD4qbtf3HVdWkEA
-	z/VVBvLrAHlTrIGGrm+6RK/gGCcoFcQLeDcOUwU3nWOeaoNa0h7A1GEBzA6My180okTE=
-X-Received: by 2002:a05:6a21:4849:b0:3fa:5900:6e51 with SMTP id adf61e73a8af0-4014d4559e4mr25544822637.31.1795980100240;
-        Sun, 29 Nov 2026 11:21:40 -0800 (PST)
+        bh=8uzPdERN6tPh4zyY27IZsWtiM3jZd0IUqBbYb47FiUI=;
+        b=1ceu3t3xPTa1jmZPDZh9t6YnrEMAOMQXkkrWttylMwfeXmKhP8XgjEkldH2p+NykJY
+         tRssXCWmrpMJT1wcH6GUaKuDukhcy9LE8kMcJ2GdQX/i5wiTR6dfS6eYKq+CibPnVrh5
+         Q1D1Ors25m9WD18yxe5jO35xygkroyicHQE7TLDLrTx9ni9jAhCSxv8d153+sLhUJ3DF
+         pAsC1GW+o49uVhBF1RJv+DW6kFpf+Kc4cBPU4H9RAXJK1oeYQMLlD2bapkrf/9I5evjg
+         i5t5OM/vDzvVG1RGMGqvMpzdTLw+qhOo5+1/A49cX6+/F/IR3dmJqxvF3JaLoIivkedR
+         E/9w==
+X-Gm-Message-State: APuU4Z+LRSsQCJVX/Gz6Dk6uzP5dv8uE6Tbl5BOSGjmeTC7o6iNscqh8
+	IqWDigd6ElaQFsCz3ayGbrxeZQMX1yW+ZnKLnEVCVINCwUl9uXTFhab2kkTYaAeXT4XMbEQTPeb
+	UlppU
+X-Gm-Gg: AZFdTZeg0I03VA5+uytawkHguB0tJdzJMZUzBu72nb7vneGolu2sM+VYS+B2nqg0Eoq
+	IuCdnJlosh0OGYqibcrmmGLp1cmKu/gsQWxauJgSA3+pi70MF2gW24GLTVjW3ZjoO/yCx3+2+v5
+	qSC4e32PKHrBa+pfOJvp8jRiXPe/Y4o1M2Ci7HJzpUexYnOQ0KYrQEEaOaRMgJADtG2nu9Zbf//
+	MlyuzRYp6M4X3SG/ru4ZUnBSVDxvpuwr/A5v/GA6gHn0rRrF06MebtP+iYf0vLnNMDYPkbIFR2p
+	ZpmYY11WrI62eMmrDmOGPf1Zzpdu0+KahLVWj882ZXUACOrPifjjoDRVpN6tK0g4WR3x2r1Nv8J
+	aBOcD59qx1KXaVF2rkCeOyUf7+M3qsEG8A34Hva9vgfG08lDp7cSfAvBuh2V7b/FExldSKCLB10
+	Sb6NgOTrPMmVoxsIwQ8MdL1wwM6noT+19JWFBUMVW5q3JCArYdz/eG7kERll3MubE1Urzf7P4LT
+	sSd/jpSTbylxwiXwMwssYUOwPU4ao7gT9r3rZxd2a1ZUqjg4+RijG/PHdpmymleq3rOaryQVwoK
+	C3MMSghlyfGITaEYxLJ8uumMRfR4td6jtDPU7Fnv8q2lgCdUpduQowE3RRdcm2bXbOe9IHLdS/i
+	p8B9ZYuSjZFtPrlAkUptpI+g6mY8431pmtQt46yQSeBaDhvfzFKMpQ6SQ5o6zChmZhg==
+X-Received: by 2002:a17:90b:224e:b0:3a0:d265:3647 with SMTP id 98e67ed59e1d1-3b41c7d6084mr28521053a91.8.1795980106055;
+        Sun, 29 Nov 2026 11:21:46 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from localhost (c-24-20-171-118.hsd1.or.comcast.net. [24.20.171.118])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077944bsm16429825b3a.2.2026.11.29.11.21.39
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde7f91c6f5sm13704311a12.27.2026.11.29.11.21.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:21:39 -0800 (PST)
+        Sun, 29 Nov 2026 11:21:45 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH 08/11] python3-unittest-automake-output: allow building with flit_core 4
-Date: Sun, 29 Nov 2026 11:21:11 -0800
-Message-ID: <20261129192114.12997-9-tim.orling@konsulko.com>
+Subject: [PATCH 11/11] python3-more-itertools: upgrade 11.1.0 -> 11.2.1
+Date: Sun, 29 Nov 2026 11:21:14 -0800
+Message-ID: <20261129192114.12997-12-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261129192114.12997-1-tim.orling@konsulko.com>
 References: <20261129192114.12997-1-tim.orling@konsulko.com>
@@ -61,64 +61,59 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 19:21:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251543
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251546
 Content-Type: text/plain; charset="utf-8"
 
-Relax the flit_core <4 build requirement to <5. The project already uses
-the [project] table, so nothing flit_core 4 removed affects it. There is
-no upstream change yet.
+11.2.0 adds random_ordered_range() and subfactorial(), fixes several
+edge cases and drops official Python 3.10 support. It requires
+flit_core 4 to build, which is why the AUH runs for 11.2.0 and 11.2.1
+failed. 11.2.1 only fixes the source distribution.
 
-Tested by building with flit_core 3.12.0 and 4.2.0.
+A new test uses tracemalloc, so add python3-misc to the ptest RDEPENDS.
+
+https://more-itertools.readthedocs.io/en/stable/versions.html
+
+Tested with core-image-ptest-python3-more-itertools on qemux86-64.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.5)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- ...toml-allow-building-with-flit_core-4.patch | 23 +++++++++++++++++++
- .../python3-unittest-automake-output_0.4.bb   |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 meta/recipes-devtools/python/python3-unittest-automake-output/0002-pyproject.toml-allow-building-with-flit_core-4.patch
+ ...ols_11.1.0.bb => python3-more-itertools_11.2.1.bb} | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+ rename meta/recipes-devtools/python/{python3-more-itertools_11.1.0.bb => python3-more-itertools_11.2.1.bb} (71%)
 
-diff --git a/meta/recipes-devtools/python/python3-unittest-automake-output/0002-pyproject.toml-allow-building-with-flit_core-4.patch b/meta/recipes-devtools/python/python3-unittest-automake-output/0002-pyproject.toml-allow-building-with-flit_core-4.patch
-new file mode 100644
-index 0000000000..7afe1bb908
---- /dev/null
-+++ b/meta/recipes-devtools/python/python3-unittest-automake-output/0002-pyproject.toml-allow-building-with-flit_core-4.patch
-@@ -0,0 +1,23 @@
-+From: Tim Orling <tim.orling@konsulko.com>
-+Subject: [PATCH] pyproject.toml: allow building with flit_core 4
-+
-+flit_core 4 only drops features this project does not use (the
-+[tool.flit.metadata] table, sdists from VCS and --setup-py), so
-+raise the upper bound to <5, as the flit 4.0 release notes suggest:
-+https://flit.pypa.io/en/stable/history.html#version-4-0
-+
-+Upstream-Status: Pending
-+AI-Generated: Uses Claude Code (Claude Opus 5.5)
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+---
-+diff --git a/pyproject.toml b/pyproject.toml
-+index a3eebf8..8454a66 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -1,5 +1,5 @@
-+ [build-system]
-+-requires = ["flit_core >=3.2,<4"]
-++requires = ["flit_core >=3.2,<5"]
-+ build-backend = "flit_core.buildapi"
-+ 
-+ [project]
-diff --git a/meta/recipes-devtools/python/python3-unittest-automake-output_0.4.bb b/meta/recipes-devtools/python/python3-unittest-automake-output_0.4.bb
-index 07ce70531d..f16cda97c3 100644
---- a/meta/recipes-devtools/python/python3-unittest-automake-output_0.4.bb
-+++ b/meta/recipes-devtools/python/python3-unittest-automake-output_0.4.bb
-@@ -5,6 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=f6f16008d9fb7349f06609329f1ab93b"
+diff --git a/meta/recipes-devtools/python/python3-more-itertools_11.1.0.bb b/meta/recipes-devtools/python/python3-more-itertools_11.2.1.bb
+similarity index 71%
+rename from meta/recipes-devtools/python/python3-more-itertools_11.1.0.bb
+rename to meta/recipes-devtools/python/python3-more-itertools_11.2.1.bb
+index a291074daf..131c064814 100644
+--- a/meta/recipes-devtools/python/python3-more-itertools_11.1.0.bb
++++ b/meta/recipes-devtools/python/python3-more-itertools_11.2.1.bb
+@@ -3,18 +3,19 @@ HOMEPAGE = "https://github.com/erikrose/more-itertools"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=3396ea30f9d21389d7857719816f83b5"
  
- SRC_URI = "git://gitlab.com/rossburton/python-unittest-automake-output;protocol=https;branch=main;tag=${PV} \
-            file://0001-pytest-use-hookimpl-trylast-True-instead-of-mark.try.patch \
-+           file://0002-pyproject.toml-allow-building-with-flit_core-4.patch \
-            "
+-SRC_URI[sha256sum] = "48e8f4d9e7e5878571ecf6f2b4e57634f93cd474cc8cfbd2376f2d11b396e30d"
++SRC_URI[sha256sum] = "cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63"
  
- SRCREV = "4d64324a8910ad28b3157f902c35f19fcb479bc0"
+ SRC_URI += "file://run-ptest"
+ 
+ inherit pypi python_flit_core ptest-python-pytest
+ 
+ RDEPENDS:${PN} += " \
+-        python3-asyncio \
+-        "
++    python3-asyncio \
++"
+ 
+ RDEPENDS:${PN}-ptest += " \
+-	python3-statistics \
+-        "
++    python3-misc \
++    python3-statistics \
++"
+ 
+ BBCLASSEXTEND = "native nativesdk"
 -- 
 2.47.3
 
