@@ -1,75 +1,97 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2558.1795896213326731710
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5747.1795910848595209428
  for <openembedded-core@lists.openembedded.org>;
- Sat, 28 Nov 2026 12:03:34 -0800
+ Sat, 28 Nov 2026 16:07:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=sB4ZWWBU;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C16494E417BC;
-	Sat, 28 Nov 2026 20:03:30 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 82979604C0;
-	Sat, 28 Nov 2026 20:03:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A336E11EA018F;
-	Sat, 28 Nov 2026 21:03:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1795896210; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=g152S4QIXD7Ip/0NS4wdl1KxVMsjKOBVdC18StkD4mw=;
-	b=sB4ZWWBUkRJLhxEKRa4+MaKyu31Rbnie6Q/VLfQyVkT0yXNBBeHSmUlKnh2kBPNykQQEqa
-	tfj61qv2v4NjqU2y1aKrUIZEpGWn0eukZzuz6YA+iy1mBs1LFcrjf6oEj1ZO8jidoYz9Mj
-	CkotKVyj4OGV50mQHmyH6K9X0eDG8+8kodPI8z72+v6sY51uCEal3Y2vBWRAsLDPvOPy3f
-	iN7pj0oc87uMIYYcnYHHDZwyh9cwNxZX18ZWk+5ZGGnQ8d7cYF2J9JZK7XKuQVNmDW6IQX
-	NbHPCCSogMJVAI/vD83OYj/hUen6UPpFdNiORVDJusCKTbgl4JD13b0Ngjc7VA==
-Mime-Version: 1.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@mailbox.org header.s=mail20150812 header.b=k6bUTujM;
+ spf=pass (domain: mailbox.org, ip: 80.241.56.161, mailfrom: marek.vasut@mailbox.org)
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jcSC10x5KzKmxW;
+	Sun, 29 Nov 2026 01:07:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1795910845;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=HsDbgUaLnW9y33SoEF+ARRM6HHhYuQhe+FdZmq5EU10=;
+	b=k6bUTujMjv8YzKM5jY/mmaTfxuJT2ptZ8iwfJOlMF9Z058cGyTHGxRxSDVm3W5qnSQNGZ8
+	msoPk4lP90lNuGVEbzNrYvqQuxQM7+dN2WD+ez9uAPFhtNWL8ZX/cP0A8ADiePhgzUvwu6
+	8TvkaJnnkQJV5gCghLhvqhnYONhBJCVzkc1AsCJhg+qxyY212HQ19zdvGM5rnAFTeYJdJX
+	/7Kddsncml83gtaKKz+z1L/WSMVv7uqILT6g9XkMYhTBVZ0aECoKgXs6nbT2aSxQW2KkEE
+	ZsxBkv1z2pPdaR5c6rk/q2JK37mos6DNQ9MtGlxv/JQsr25TGudK1qERmr/aqg==
+From: Marek Vasut <marek.vasut@mailbox.org>
+To: openembedded-core@lists.openembedded.org
+Cc: Marek Vasut <marek.vasut@mailbox.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Ross Burton <ross.burton@arm.com>,
+	Ryan Eatmon <reatmon@ti.com>,
+	Yoann Congal <yoann.congal@smile.fr>
+Subject: [PATCH 1/2] selftest: uboot: Test UBOOT_ELF
+Date: Sun, 29 Nov 2026 01:07:08 +0100
+Message-ID: <20261129000720.272757-1-marek.vasut@mailbox.org>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+X-MBO-RS-ID: a6b97758b0c507fdc81
+X-MBO-RS-META: du1b6z8c43511swx1sb4rrcwddsfykjf
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 28 Nov 2026 21:03:27 +0100
-Message-Id: <DN742O06SVED.HYJBF91PHJG6@bootlin.com>
-To: <mark.hatle@amd.com>, =?utf-8?q?David_Nystr=C3=B6m?=
- <david.nystrom@est.tech>
-Subject: Re: [OE-core] [PATCH v3] pseudo: Update to 1.99.2 version
-Cc: <openembedded-core@lists.openembedded.org>
-From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261126021504.2712290-1-mark.hatle@amd.com>
- <DN5SYWCJICB9.I7N9C1C4DHZI@bootlin.com>
- <8e691720-8af7-37ce-efb7-bfd1fbbbdba2@est.tech>
- <b88fee85-9692-4641-ba5a-db63b5bf5fa0@amd.com>
- <18EC379618CDAB37.2026940@lists.openembedded.org>
-In-Reply-To: <18EC379618CDAB37.2026940@lists.openembedded.org>
-X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 28 Nov 2026 20:03:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251509
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 00:07:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251510
+Content-Type: text/plain; charset="utf-8"
 
-On Sat Nov 28, 2026 at 2:11 PM CET, Mathieu Dubois-Briand via openembedded-=
-core wrote:
-> On Fri Nov 27, 2026 at 4:28 PM CET, Mark Hatle via openembedded-core wrot=
-e:
->> Ya, I had no idea about strtol.  I've updated master-next with this vers=
-ion, but I don't have a way to run it across the build system.
->>
->> @Mathieu Dubois-Briand is this something you can run as a test?
->>
->> The branch is 'master-next', commit is '3a6fc1521198fd2cbbb63e607e379a65=
-3872ca6b'
->
-> Thanks, I just launched a build with the master-next branch.
+Test handling of UBOOT_ELF , which is a configuration that ships
+u-boot.elf alongside U-Boot build artifacts. The u-boot.elf may not
+be built by default, so build it explicitly via UBOOT_MAKE_TARGET.
+Test for the u-boot.elf file existence after the build.
 
-Yes, it does look better!
+Signed-off-by: Marek Vasut <marek.vasut@mailbox.org>
+---
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Ross Burton <ross.burton@arm.com>
+Cc: Ryan Eatmon <reatmon@ti.com>
+Cc: Yoann Congal <yoann.congal@smile.fr>
+---
+ meta/lib/oeqa/selftest/cases/uboot.py | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/29/builds/5214
-https://git.yoctoproject.org/poky-ci-archive/commit/?h=3Doecore/autobuilder=
-.yoctoproject.org/valkyrie/a-full-5214&id=3Dbe162acb12c5043373ba80e04983664=
-627c3bf1b
-
-Thanks,
-Mathieu
-
+diff --git a/meta/lib/oeqa/selftest/cases/uboot.py b/meta/lib/oeqa/selfte=
+st/cases/uboot.py
+index 847fa205a13..fc2aea7d03a 100644
+--- a/meta/lib/oeqa/selftest/cases/uboot.py
++++ b/meta/lib/oeqa/selftest/cases/uboot.py
+@@ -98,6 +98,26 @@ QB_DRIVE_TYPE =3D "/dev/vd"
+             # with KVM enabled
+             self.assertTrue("KVM: hypervisor services detected" in outpu=
+t, msg=3Doutput)
+=20
++    def test_uboot_elf_binary(self):
++        """
++        Tests building the U-Boot u-boot.elf file.
++        """
++
++        self.write_config(textwrap.dedent("""
++            UBOOT_MAKE_TARGET =3D "u-boot.elf"
++            UBOOT_ELF =3D "u-boot.elf"
++        """))
++
++        bitbake("u-boot")
++
++        bb_vars =3D get_bb_vars(["DEPLOYDIR", "UBOOT_ELF_BINARY"], "u-bo=
+ot")
++
++        uboot_elf_binary_path =3D os.path.realpath(os.path.join(
++            bb_vars["DEPLOYDIR"], bb_vars["UBOOT_ELF_BINARY"]
++        ))
++
++        self.assertExists(uboot_elf_binary_path)
++
+     def test_uboot_initial_env_binary(self):
+         """
+         Tests building the initial U-Boot environment in binary format w=
+ith
 --=20
-Mathieu Dubois-Briand, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.53.0
 
