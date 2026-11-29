@@ -1,149 +1,137 @@
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.15548.1795970497767552021
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.15603.1795970747565609889
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 08:41:37 -0800
+ Sun, 29 Nov 2026 08:45:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=KY8AbrPt;
- spf=pass (domain: gmail.com, ip: 209.85.219.46, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9215934a14cso76750566d6.0
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 08:41:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795970497; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=gapvYbIA;
+ spf=pass (domain: gmail.com, ip: 209.85.219.47, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-91f0274f88cso130745286d6.0
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 08:45:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795970746; cv=none;
         d=google.com; s=arc-20260327;
-        b=LMVJ53YLNZsn2N1/mLI3rFYekEawySvanmMJiJg7m6cNITTxOw+6f2zw+jmKnayL5b
-         hW/uja4bIyOA3cLyEEqYPl0Kcc6QbDHQWwziEAmfqZBlS3YS/yKNeHKoqGZZAH5TRY+4
-         0OpXuyDuIiAqAG7fbhRCZ8IS3DXpgMxKlDh6QHHM+iX1t0B47qonFY5MHLMqBlyYP3/7
-         gqGSu/05V5KtTp5YDxWXEgOppIE4t6DuLtmIfZXwuQpe2M2xgB3lG0XviVO16p7FYkBL
-         EZdAsEe5y4f2YYmvmU79xYX8ereI4Qy0QmlnArcmpFhnqu3GrKHQRm0KIDwiDA42o+99
-         DIHA==
+        b=SlzioRuffa429EcU4UQWXVIlL6GnxybrkbHk/HYa9P7/zDGAg47W/JZ1Nxa7e/r99T
+         1jZnyokPW1HNIMDdVQSB9iOmyEFWueNmRErz+k+BJ7hv3iY5dB1KIKGFuicl3BFflJFt
+         Vo42LK2hVRiHnaj+miK3G3ffpYaVXKH2ifSfBTx7hB7I/6NJ1p9NYZrSBh1RGiOLMTAX
+         wdkA2eGm+LsmdX7GtWnLRKYDncPkRnhBMbavy8G/MhZMFJzbOjWd7CuyBzNqiQziFUn3
+         Fpi6Nbr0s9ZTFs7F5krh5Pn6LMesCrv3jAX0tk4mlx3t/jShd3R1fvMUWpuMO+LKqjqg
+         7FLw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=i+5yG7PBRDhSjjFIc+drAgyXXFNHN9LqNRbBRpYq5Z4=;
+        bh=G/MHOYJzFCQSGHPVwPEAAHQH9swsYlX0+ChBX9Sx3uo=;
         fh=5WqXRqI6ug1yACSoa6PHrWl4WohnUzPE95rEea745qs=;
-        b=p07goFrUvLeYxvbVO3PYbKOt3jh4unrOs/Ta2AMvg5F+EN2Ck/vlndiyPEGsP+qJbF
-         X1GU1WF7dYO/eHFWrCd9dRCzZCSpjDvV0zl41IjvUfmkuqnNYkl4Nt5kBHyyoqBYXRrz
-         eoEy0G5PDNNpHOt02gt87ju9PFoZrca+mFSQRz7oKoAF1bQ6KZ7bRv7FqNR3PmOCAEJw
-         n8cif+MqVGMtvOVgZe5px6bbVPJwFcZW/DTD6KtqPSu/4OvnuTlwaaexOUR+jUMhDSCe
-         aClaEfW2auuzIh5m/jNI5/D6QSHegUq9VFf8W9CbhUg+/XIITmFsfkAKel9oqUQyv3V6
-         o6tg==;
+        b=h49vwAt8DQy6liTwW3vqBtixjSchatnHHjvGkdvTy1NxQjcR4+fPAqjlK6jSNZ3fss
+         VXJNMPTTYNiSbF8UrCCUmYvokj6YKQ1tRBWiKMuwnSEeRT1pbOvR3b0SCYuuDYmgDb8m
+         pl1gPxV+Vg7Vgi6tiU/i0RJfhLYifqZdhrpeP4X6LTcGPJSIWUvVcJW5VWkbdKTcPCag
+         erABBo5+SHu3qxN3fi2jkny0B5Je9UbAhvMUE57qECFeOf+FlqKQoJ457L2CRitJt3iA
+         8mr6PGJm/fEEGQnMJx+0Gm74Pxsm/brm1dej4UYO/V8q2YdpTknT+TCLhwwxYwzgCqFn
+         JVXA==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795970497; x=1796575297; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1795970746; x=1796575546; darn=lists.openembedded.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=i+5yG7PBRDhSjjFIc+drAgyXXFNHN9LqNRbBRpYq5Z4=;
-        b=KY8AbrPt719RpBtJjXcyD14NJgtwhMWzNDGxJahfC9blegdQdgH9z92YrfeJ83PEHU
-         cRChVmh0jQW0hLcKmY7DrGWGqcsJ7BQaosf+fPRD9SCqQgiLAidUkpOI0JbV1jvbEq3g
-         gVpCcWbJ1EDNbjyU/U6wEtHc5cmWnTee2ZiKK/EdnNmzgeSuOMYk7pmnXwcSYJXrBQUH
-         sXlauEMrbOWQSyC1FOpqzimYaBMkr/E50cl4eqOAp1oZwQXSnhqckuuUgtEn8/ILGQE0
-         Xfh3xcLYx01cmssSJc7VvRs9l6abE4LdlIH8g+nkp/PzmgYVOI5bSA1MUAbM9QBHCaEr
-         3C+w==
+        bh=G/MHOYJzFCQSGHPVwPEAAHQH9swsYlX0+ChBX9Sx3uo=;
+        b=gapvYbIAENchQMeHwPDdesDgfmxBpjo/NnteYv764qB6oeki+MUmhzrCZWWWmrnE8y
+         pREzk/PDJdoxP8Y9NzGKNto8cuB7iqhxHU2xXU1uG7zu3Z2l4jlPeVazT0U9R08BsJZ4
+         si0jHDNnfHhUsN66CsCWUFk7vsBbSz3jIulU16GUykSVWWc2KfiuLuu621c0waEUQr7J
+         jLXj+OQHem9KEWvACyJUTdDPS4rYc/1AMH0+ara8gXvOTnSLHYw0AZSGiLJTEBXK9gzS
+         68IlptuSs/tyNnApZloOjbkRSt98hYS4XtmonzEmAKAzVc7xLvEgknmRFUsBICksh259
+         WQSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795970497; x=1796575297;
+        d=1e100.net; s=20260707; t=1795970746; x=1796575546;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=i+5yG7PBRDhSjjFIc+drAgyXXFNHN9LqNRbBRpYq5Z4=;
-        b=lyQvgQTPLCDnaLBPcDP55AUkCdON2IpaFFGqROum5jgmt2W+pXwzQJw11LSvyvIc35
-         noscB82bl6jQ35MJpb9mUMsvqSvmbSTDviunO5MZbErTlqNXhoucgYPtK0kYG7r2UJ2v
-         r5rAI76g6+AtSbccY3ZBd5jb8avNZeBby9wt63NhP5Dh4Jq3FxvwDUS3Yxk7wMSy7KqS
-         D4JHCO5Szr1WoTPW1S4gU1wRfiYgBlKj+z4MGs4Xdc5QdTVCOSRgdJry61TUGE+Wzpy8
-         9EqG6O0yMiX6JgMxwrZ60lKS10rz3yj0hiYM6dfdi3+TPa+wsZLhXH74bnf8ienOd4K5
-         F4Ng==
-X-Gm-Message-State: APuU4Z/xinDZ8QRbhhEhcBPW1reiQYQe5nT4heB/CoZ0KKDvx+UByJW+
-	R0SVElpLgpEWEgnSM9TxMQgR46gYNQMeivBACSG1rhyc9xanD4ASZ5KxUPzqmhJekvLlqCrc3mn
-	dymZgPaEFic039yFVTHqbD868I8mNgb0=
-X-Gm-Gg: AZFdTZcfnPj1F/0DoPqEsU3/gpdv8i66LqKy34A6OWh1RgU39pvZsIjwzYAl95a29Zv
-	lyKtj7KwEcj4RDj52usMAWOJEfC5GfQkj2qGPyiZkjEka/jdx9P57sHKpbWGmXtIrlvKJ3uI0hX
-	6tvFrvG4UNzqVDDv1g1s4LecckaD+AJEzjc3/3WlHb60ADOn4ykFSXRDiXh9wk4g+WizulUGdUB
-	aW9sybxa0zL5KT5Wg/Vgl9Cg/6hQDRRnY06vUMXtiVwqUt0Pt+Fdnq26jD/9cPlswX0NgLK6ZJu
-	xBO3IvKobcV/nkc9CjNQAYT1XsrCBftRgZoWa1pjvIaicrgAKBJn6BqdYfuWDZ5g8fK2Vc4oAIG
-	t9iPw4tNdxGLNZ8Pu5fcBfxsnOs/cObVpGeLlaXJxdp/SzJyA8ahppx8YdHD3ef+On3BHtyE=
-X-Received: by 2002:a05:6214:76c:b0:921:19b3:4c2e with SMTP id
- 6a1803df08f44-921349698afmr604986916d6.3.1795970496666; Sun, 29 Nov 2026
- 08:41:36 -0800 (PST)
+        bh=G/MHOYJzFCQSGHPVwPEAAHQH9swsYlX0+ChBX9Sx3uo=;
+        b=H3MXP9Zw/YIUWPQNrF323ht7+UsmtQvP1k80lz5EM72iG/Y644YLAs6IW9cNHz4fss
+         w7od/7j+43BCP84MNf4gepKVlL/HemOs+G75nYzLX3ifms+a2KncBSfBUoM9UhmaYsxl
+         6dsesN7fUXtriByef9dJsatFphJnsxdcrdDVdAXVZJmQGNE8RRBRuHyzWMuO9biXaTVw
+         HlqoE1cYphYgCVHAWL+9S0mM0aenAEiGy+o5bVRTMKGd5jfFfAwl/B6YwsYDu4j2KOAt
+         D1JOHS8kuHq+mhBRwIbTYoq8Lw58nv0N/tkW/nXBMr3ngFRe12hBaNDdpEqzEGGNwupk
+         BmoQ==
+X-Gm-Message-State: APuU4Z/OhxdjdDDix0Z0Noa/XuQ2fxNKqb188Px+y53zMdsOJojNDJUD
+	65x527whAk8mkebW14wjUSFRTVrv5YmU2SjJz1cS3R9Qr1QqOSfeQhYbLzx9Vw50fBPYbuLMcCP
+	JleexKMACBC6We9lvjNhrkkdI4aqFvIc=
+X-Gm-Gg: AZFdTZe7KRXO4iFQ8PgkU0XCCjfACLx3BzZ1NO5hzkV4H1R2fVpPtLwEcUCgNxhrbSO
+	dDpf8WVdBisx/CNc+csjNJU0kgSaKrw2z//LLIAyeY3jZrwz519Jw/G1po0WjW2PG9Ey7kBA/FM
+	SEVmwtdL7vUZZveOyb2zSw9Jywv4IcUGuQgmzMPdCl0pEUQBYrXbJr3lltU2Ber+O1MVeam1WXp
+	2MhowAGnDFThANxbZ3QGnrqrkNBdPEZ/vrXLqVRZGLmqAwDx8nWSdqax6Pqycp8L1pHNe1xsNxH
+	KvAr99qlOoN9K1Y2Fg6uPWhVZxe8HDA0Hbq1pinkiEVC50Wg80yCoxwAk/fBJcNPmhvB3QXRTvg
+	nd/DjPoDLtp45Sz8EvxEkuDeqtEf8hLIc6pu6xIRuZEmxD2ImzNiC7/IsRiTF1bOIdsR1fwI=
+X-Received: by 2002:a05:6214:20a2:b0:921:9186:7a25 with SMTP id
+ 6a1803df08f44-92191867ac7mr200601526d6.2.1795970746410; Sun, 29 Nov 2026
+ 08:45:46 -0800 (PST)
 MIME-Version: 1.0
-References: <20261128175629.1475352-1-khem.raj@oss.qualcomm.com>
- <20261128175629.1475352-2-khem.raj@oss.qualcomm.com> <CANNYZj-wwiDCRvbSVZcN_mn_Xsj1cbBMmiXZzzxXL42H5d-dfw@mail.gmail.com>
- <CAMKF1soMAWm9UbX3QntDER2J1DcvpRY73JeEHPORb1b+MKHvig@mail.gmail.com>
-In-Reply-To: <CAMKF1soMAWm9UbX3QntDER2J1DcvpRY73JeEHPORb1b+MKHvig@mail.gmail.com>
+References: <20261129070552.3072212-1-khem.raj@oss.qualcomm.com>
+ <CANNYZj-qZ4fNpKzY43OXY_Pv0nbnM4TO5-g4-A1yAGFHeEMsOw@mail.gmail.com> <CAMKF1srpsARVKh9VE+X-5ySTz0u7jeBcG=oULDpK8yjFen=VPA@mail.gmail.com>
+In-Reply-To: <CAMKF1srpsARVKh9VE+X-5ySTz0u7jeBcG=oULDpK8yjFen=VPA@mail.gmail.com>
 From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Sun, 29 Nov 2026 17:41:25 +0100
-X-Gm-Features: Aa3M54pQKag219jnpFwkQNnYjCWvDPVgdG-8S21cI7jue4S_a6k9Gb2xPv_kIyw
-Message-ID: <CANNYZj-sksN7PyXphCzn1zczYnCL99w93fRSGL36QeNV-Yw9wQ@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH 2/2] p11-kit: Add upstream version check
+Date: Sun, 29 Nov 2026 17:45:35 +0100
+X-Gm-Features: Aa3M54rR0r3UuQYpLtM0sUJBecPuZgu0Bj24qNlb4DITic6R5np5tK1hY27eAm8
+Message-ID: <CANNYZj88T40VtCacwAGP6_=RoyHhC1E5OV7aQCZaoguZM_h-Kg@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH] python_flit_core: Drop upper bounds on
+ flit_core in build requires
 To: Khem Raj <raj.khem@gmail.com>
 Cc: openembedded-core@lists.openembedded.org, 
 	Khem Raj <khem.raj@oss.qualcomm.com>
-Content-Type: multipart/alternative; boundary="0000000000007b221b06616cf739"
+Content-Type: multipart/alternative; boundary="0000000000005deb6406616d0601"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 16:41:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251529
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 16:45:49 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251530
 
---0000000000007b221b06616cf739
+--0000000000005deb6406616d0601
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, 29 Nov 2026 at 16:55, Khem Raj <raj.khem@gmail.com> wrote:
+On Sun, 29 Nov 2026 at 16:57, Khem Raj <raj.khem@gmail.com> wrote:
 
->
->
-> On Sun, Nov 29, 2026 at 1:04=E2=80=AFAM Alexander Kanavin <alex.kanavin@g=
-mail.com>
-> wrote:
->
->> On Sat, 28 Nov 2026 at 18:56, Khem Raj via openembedded-core <raj.khem=
-=3D
->> gmail.com@lists.openembedded.org> wrote:
+> Wait.
 >>
->>> Only consider the X.Y[.Z] release tags.
->>>
->>> AI-Generated: Uses Claude Code
->>>
->>> +UPSTREAM_CHECK_GITTAGREGEX =3D "^(?P<pver>\d+(\.\d+)+)$"
->>
->>
->> Same. Existing upstream check works fine, so why is this needed?
+>> flit-core 4.x is a major release with incompatible changes (as listed in
+>> the next patch), so brute-forcing removal of build time version
+>> restrictions is asking for trouble. Have you verified that these 35 recipes
+>> do not break at runtime?
 >>
 >
-> Same reason as libtom11.
+>
+> They built ok and I thought it's a build time dependency mainly, I am
+> running
+> ptests too but they do not cover all the recipes it's affecting.
 >
 
-Here I don't even see what the problematic tag was, and when it happened,
-so this is a hallucinated problem too.
+Still, the correct way is to fix the upstream code. Yes there's a lot of
+it, but we always go the hard way, or wait for upstreams to catch up,
+carrying two versions meanwhile if necessary. Maybe you could try to see if
+AI can do most of the grunt work?
 
 Alex
 
---0000000000007b221b06616cf739
+--0000000000005deb6406616d0601
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div dir=3D"ltr">On Sun, 29 Nov 2026 at 16:55, Khem Raj &l=
+<div dir=3D"ltr"><div dir=3D"ltr">On Sun, 29 Nov 2026 at 16:57, Khem Raj &l=
 t;<a href=3D"mailto:raj.khem@gmail.com">raj.khem@gmail.com</a>&gt; wrote:</=
 div><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"g=
 mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
-,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr"><br></div><br=
-><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, N=
-ov 29, 2026 at 1:04=E2=80=AFAM Alexander Kanavin &lt;<a href=3D"mailto:alex=
-.kanavin@gmail.com" target=3D"_blank">alex.kanavin@gmail.com</a>&gt; wrote:=
-<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8=
-ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr=
-"><div dir=3D"ltr">On Sat, 28 Nov 2026 at 18:56, Khem Raj via openembedded-=
-core &lt;raj.khem=3D<a href=3D"mailto:gmail.com@lists.openembedded.org" tar=
-get=3D"_blank">gmail.com@lists.openembedded.org</a>&gt; wrote:</div><div cl=
-ass=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0px 0=
-px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Only =
-consider the X.Y[.Z] release tags.<br>
-<br>
-AI-Generated: Uses Claude Code<br><br>
-+UPSTREAM_CHECK_GITTAGREGEX =3D &quot;^(?P&lt;pver&gt;\d+(\.\d+)+)$&quot;</=
-blockquote><div><br></div><div>Same. Existing upstream check works fine, so=
- why is this needed?</div></div></div></blockquote><div><br></div><div>Same=
- reason as libtom11.</div><div></div></div></div></blockquote><div><br></di=
-v><div>Here I don&#39;t even see what the problematic tag was, and when it =
-happened, so this is a hallucinated problem too.</div><div><br></div><div>A=
-lex</div></div></div>
+,204,204);padding-left:1ex"><div dir=3D"ltr"><div class=3D"gmail_quote"><bl=
+ockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-lef=
+t:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div class=
+=3D"gmail_quote"><div>Wait.=C2=A0</div><div><br></div><div>flit-core 4.x is=
+ a major release with incompatible changes (as listed in the next patch), s=
+o brute-forcing removal of build time version restrictions is asking for tr=
+ouble. Have you verified that these 35 recipes do not break at runtime?</di=
+v></div></div></blockquote><div><br></div><div><br></div><div>They built ok=
+ and I thought it&#39;s a build time dependency mainly, I am running</div><=
+div>ptests too but they do not cover all the recipes it&#39;s affecting.=C2=
+=A0</div></div></div></blockquote><br></div><div class=3D"gmail_quote gmail=
+_quote_container">Still, the correct way is to fix the upstream code. Yes t=
+here&#39;s a lot of it, but we always go the hard way, or wait for upstream=
+s to catch up, carrying two versions meanwhile if necessary. Maybe you coul=
+d try to see if AI can do most of the grunt work?</div><div class=3D"gmail_=
+quote gmail_quote_container"><br></div><div class=3D"gmail_quote gmail_quot=
+e_container">Alex</div></div>
 
---0000000000007b221b06616cf739--
+--0000000000005deb6406616d0601--
