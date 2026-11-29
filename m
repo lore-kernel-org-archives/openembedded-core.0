@@ -1,60 +1,59 @@
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.18253.1795980102755839657
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.18255.1795980104719975181
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 11:21:42 -0800
+ Sun, 29 Nov 2026 11:21:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=NtL4/3/G;
- spf=pass (domain: konsulko.com, ip: 209.85.210.172, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so6887700b3a.0
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 11:21:42 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=bWaqeVgH;
+ spf=pass (domain: konsulko.com, ip: 209.85.214.178, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0634667aaso36092055ad.0
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 11:21:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795980102; x=1796584902; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1795980104; x=1796584904; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FxlamtDSUWEmdQV5TMxpF/zTMomGqS2CMi7Xrye1vUo=;
-        b=NtL4/3/GYiEZdZEPfYLuKKfcz5wK16kUf/UDazfY08H4ztmtPQ3r/qzOGQQS7wTHGk
-         Jux62bI7o+YTh0e/2xCklqaj01TKahwWjyVLLluj27K6Qnx8fhHMDZVtU3qR0gIU3pzf
-         RkQCmeY8uXHNDGajrlEllSm9SHD1/y5krt//8=
+        bh=W9w5WmAdbBtoZZ0GtxAIoVN4JfHAokbykag6qo+l/2E=;
+        b=bWaqeVgH+txVrU8d9AxBI0CyEenVkJfRT67LbGyrQJke0kmYSnThFbM6+Sm1F1l5QN
+         dM+bEV+a0+DFhcfxHQRS4kJ6dWypsmgv3gCXypNECiSK5eeQK6UOT5yEsN5Wm3DogP5y
+         ka5XVyc0SnuS1GUQXSF108IcVHKTWu3PqH2/A=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980102; x=1796584902;
+        d=1e100.net; s=20260707; t=1795980104; x=1796584904;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FxlamtDSUWEmdQV5TMxpF/zTMomGqS2CMi7Xrye1vUo=;
-        b=C7xY1z3llilyychAArYQZ0N3x0Swdm2rke/VITjIRVqR7plQyumkzkpZ7zbhf0kour
-         9pfdkK2FDHmbGCosGNVNp+fxbuM0WqPoQposbXhdGE2zCD//4BnRHgeF6gDO7dL577YQ
-         3AeThlpl0Kb7J0E3FpGkJAzWjXOjkEtZntNt6mwe1gGbYBcce+Jl1EBBgDCJEpDg84YS
-         aVhzK2LRKzeAbaO/xvml+r2dhIhA512enF1Tr5g5LV6aDc/+/R5UxRvfPQ+dAhfooUFC
-         uZ9z7o/QTP4mFrjssWptv/pv60W7j5K9ZciYEDZTBMsswDQvWBeEMlieNF5DyXfXzVMD
-         kLdA==
-X-Gm-Message-State: APuU4Z/lANCmwmWBA3Dg6qwW4PTdFisqhzHh6Dki102D30GIkMdNMV8D
-	L8OnjhDk16YrLED+14lowptyeVs5WgWgF0/Kze0wnQE4S4twCh3sTR2rWoY422zZEzYCcc09PsZ
-	I90wjI0g=
-X-Gm-Gg: AZFdTZcp2RxYn9xVhwDJ1yTUUyh269sQAuU6Zmr/xgBY96PjCu2Af96m7Wpy/ogaNov
-	w/sVa9wNCPUVJ66tkTw5pSTGEMr8oZpKwh/JDRneVEhhtdeTHV4R+T0hSincoScn0NEJXQMQmqH
-	bKf+XgqyE6Yzyn/o266/hBvC0CJe3lRgERTCh/iwaC51dv9BwvQarzmqRkWk18vcYGyVcKUwJWj
-	PX4hA9y8U2ajsvehxSYnbmkF4V5+A5WsiigYFBuO9sBBtN0NFyiysArXKMdsacnyV7m7TyPM+v8
-	eflXZJAyfKwrLJdxU7Bq/yEaNUKomPQxpSOJhiFZIFt1GISBke5/wbrwhCOJOGL1oXyAWPxNcdG
-	KFdm5M27kt5appeWcnKrno2K40Qa6bbkyymQNjGoFuxU3etCvj0YVe6kDhbwPhjTguD4RobXsgV
-	FApCqaSf0YCwV7BkQKOiOn0oMtB+zrosqehV7MX5oGq2mVVfjMCMbfjFg8LhTVA03e1awWz/HUS
-	Z8/lRox2DXLkZ2Evm+FEwxu3cuCLZgJKKuHMAR4zsnGqwfLq7VbtdoQylH+Ev9OfziYHBQFlF4h
-	wZ7FY8hjP4aaxXRkmLhz5Qa/qNISvCGy8Sg6x0GcMDHjQSjO0d7kYZlwY9F4BdLyU5iS32MghDG
-	qhZ6KuO4Thizis34nayqghxehQ7nzUA6VCGcQUj5ooBa6YGYLilLsnGD2pl4mxfE4W8XZmJJFC2
-	NUei6nn9gWPPw=
-X-Received: by 2002:a05:6a21:7d05:b0:3e2:13d6:812c with SMTP id adf61e73a8af0-4014c94a647mr32722000637.32.1795980102163;
-        Sun, 29 Nov 2026 11:21:42 -0800 (PST)
+        bh=W9w5WmAdbBtoZZ0GtxAIoVN4JfHAokbykag6qo+l/2E=;
+        b=Hd4jCALoF3gzTiqtNeUNdn0vRacLgO7qdUTSrQMRLxO3FbO08slCgMW44RV1VsN5oo
+         Q4ssZFmbsKuX3chLJPXBTY+AGhHWblIPXb/87eMlgNtck3RkSfrnmXnri4PuzipVGHMT
+         dQcSSXdq7rExCgk14FwHFcOcP5KuJMywPD47BE3mOqkiVvOL2+LKjgwZw+8x+iKPdn7T
+         lvoC4HZXqXNSfyt1FZ0cGWDBodaNX0g8e9JuiUMrxCBF0aNSWSmB0A4mpWBAXOfZsUQA
+         ZS9o1pEHdvTqSnl4WWkDjtBdp+AQKBcOr+90uLAcE4YXS2ETU3Qak4L/KB1nlN1xRSyg
+         5Xzw==
+X-Gm-Message-State: APuU4Z+hFS8GufnFVZR6/GHQs4+WRWPIo4ZNomV26qwipi+LJ193bWxR
+	f8jp+LxAi8P43v2/UoOcHM4YJ7M6NoeFXXw52Q5Y5Db3UaCjefG5Zv2f4QQU6UvHsmr6dDTcSbr
+	zoiJw1EQ=
+X-Gm-Gg: AZFdTZfiuFy75MloRlWjwBy9wa2gxac7BJZZp5gJ3rWzehcLcAtBvBWP63H4QM7DVKc
+	zbxshEMXDiam3+aoZTWLYDFKVW5jtAxjNUnlV+AjEbqNTozbjM5mRJmiiZ6hu4AYBsiY3qsk9zK
+	0/hpem/ewCdtrMUefIRyt1MtfHdLyfS2fuhW4rwCRF6kt3LqgPd9OF0p3519hXimFruKJ+0jhv4
+	vzk8O/ggrkXR9eqzk7iPsYuEFVzRK7rDtC0JTr5Epy2hcr3kWz3hyrLj2z8Y2WHLsefw16cF7z0
+	GbJTqDXE1czgMJs0+M5ir6V87mnVIuvZpIgGR/2AgVjcKpsjy5fgRkcqJQlzQwm2ywAAjPhfnmJ
+	rJniYQksqtXISYVAEOkpuZTCw78TkkUpGNMBCMccKqMbSXh32UYzZOPfG0AlTxvQ4h/QnaKGJEe
+	SgAbvgXMlSm5K36ehgTeptnTD9pl2KakOcd8OovJQeCjk88ajhjYKH6/IczttnJawI3JamQ9A5H
+	DMkNGShZtu/+pfk5ad1MWpKXOk2CcOsdscK8NJXuoDwcCvrYtFkp26+WBRfZRYVQd16qwm7Npx8
+	SptNCBcSnq0D9JaqUcawQizSKR7iMFGWBLPDc3DXWgQF/Nuqet42z3kIsKiUn9VaLev1OdRcNqO
+	Xzb21XvvugmzoZ9g5fjQ4C8T1RUKKClJWWTwP6FNZTUTz3Ci/gac+SvcEkxsS2UtOYg==
+X-Received: by 2002:a17:902:e948:b0:2df:b510:cebb with SMTP id d9443c01a7336-2f03efa4028mr228948035ad.6.1795980104070;
+        Sun, 29 Nov 2026 11:21:44 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from localhost (c-24-20-171-118.hsd1.or.comcast.net. [24.20.171.118])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce0ea2f49a2sm783957a12.0.2026.11.29.11.21.41
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee848c1sm152078545ad.10.2026.11.29.11.21.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:21:41 -0800 (PST)
+        Sun, 29 Nov 2026 11:21:43 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH 09/11] python3-sphinx-tags: allow building with flit_core 4
-Date: Sun, 29 Nov 2026 11:21:12 -0800
-Message-ID: <20261129192114.12997-10-tim.orling@konsulko.com>
+Subject: [PATCH 10/11] python3-flit-core: upgrade 3.12.0 -> 4.2.0
+Date: Sun, 29 Nov 2026 11:21:13 -0800
+Message-ID: <20261129192114.12997-11-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261129192114.12997-1-tim.orling@konsulko.com>
 References: <20261129192114.12997-1-tim.orling@konsulko.com>
@@ -62,64 +61,46 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 19:21:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251544
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251545
 Content-Type: text/plain; charset="utf-8"
 
-Relax the flit_core <4 build requirement to <5. The project already uses
-the [project] table, so nothing flit_core 4 removed affects it. There is
-no upstream change yet.
+flit_core 4 stops reading the [tool.flit.metadata] table and drops
+--setup-py and VCS-based sdists. 4.1 accepts license expressions with
+WITH, and 4.2 matches sdist include/exclude patterns regardless of
+Unicode normalisation and refuses symlinks that point outside the
+project.
 
-Tested by building with flit_core 3.12.0 and 4.2.0.
+The previous commits let the oe-core recipes that pinned flit_core <4
+build with it; meta-python needs the matching meta-openembedded series.
+
+https://flit.pypa.io/en/stable/history.html
+
+Tested by building every flit_core recipe in oe-core and meta-python,
+for target and native.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.5)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- ...toml-allow-building-with-flit_core-4.patch | 23 +++++++++++++++++++
- .../python/python3-sphinx-tags_0.4.bb         |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 meta/recipes-devtools/python/python3-sphinx-tags/0001-pyproject.toml-allow-building-with-flit_core-4.patch
+ .../{python3-flit-core_3.12.0.bb => python3-flit-core_4.2.0.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-devtools/python/{python3-flit-core_3.12.0.bb => python3-flit-core_4.2.0.bb} (90%)
 
-diff --git a/meta/recipes-devtools/python/python3-sphinx-tags/0001-pyproject.toml-allow-building-with-flit_core-4.patch b/meta/recipes-devtools/python/python3-sphinx-tags/0001-pyproject.toml-allow-building-with-flit_core-4.patch
-new file mode 100644
-index 0000000000..bf8b4b734c
---- /dev/null
-+++ b/meta/recipes-devtools/python/python3-sphinx-tags/0001-pyproject.toml-allow-building-with-flit_core-4.patch
-@@ -0,0 +1,23 @@
-+From: Tim Orling <tim.orling@konsulko.com>
-+Subject: [PATCH] pyproject.toml: allow building with flit_core 4
-+
-+flit_core 4 only drops features this project does not use (the
-+[tool.flit.metadata] table, sdists from VCS and --setup-py), so
-+raise the upper bound to <5, as the flit 4.0 release notes suggest:
-+https://flit.pypa.io/en/stable/history.html#version-4-0
-+
-+Upstream-Status: Pending
-+AI-Generated: Uses Claude Code (Claude Opus 5.5)
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+---
-+diff --git a/pyproject.toml b/pyproject.toml
-+index a9fea10..b25d9f1 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -1,5 +1,5 @@
-+ [build-system]
-+-requires = ["flit_core >=3.2,<4"]
-++requires = ["flit_core >=3.2,<5"]
-+ build-backend = "flit_core.buildapi"
-+ 
-+ [project]
-diff --git a/meta/recipes-devtools/python/python3-sphinx-tags_0.4.bb b/meta/recipes-devtools/python/python3-sphinx-tags_0.4.bb
-index fad627e64d..663f69384c 100644
---- a/meta/recipes-devtools/python/python3-sphinx-tags_0.4.bb
-+++ b/meta/recipes-devtools/python/python3-sphinx-tags_0.4.bb
-@@ -3,6 +3,7 @@ HOMEPAGE = "https://sphinx-tags.readthedocs.io/"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=05c148fce9144d129e885beada2a6c94"
+diff --git a/meta/recipes-devtools/python/python3-flit-core_3.12.0.bb b/meta/recipes-devtools/python/python3-flit-core_4.2.0.bb
+similarity index 90%
+rename from meta/recipes-devtools/python/python3-flit-core_3.12.0.bb
+rename to meta/recipes-devtools/python/python3-flit-core_4.2.0.bb
+index 786906b4b4..5f490ca303 100644
+--- a/meta/recipes-devtools/python/python3-flit-core_3.12.0.bb
++++ b/meta/recipes-devtools/python/python3-flit-core_4.2.0.bb
+@@ -8,7 +8,7 @@ BUGTRACKER = "https://github.com/pypa/flit/issues"
+ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=41eb78fa8a872983a882c694a8305f08"
  
-+SRC_URI += "file://0001-pyproject.toml-allow-building-with-flit_core-4.patch"
- SRC_URI[sha256sum] = "3065219bacf47567c706f2237d5665b22f3a5167367b4c4568bcda4371a5359d"
+-SRC_URI[sha256sum] = "18f63100d6f94385c6ed57a72073443e1a71a4acb4339491615d0f16d6ff01b2"
++SRC_URI[sha256sum] = "84e4e4d8fdd45ba2613800a3ebc6834de26d47ec9746efc3719f94181137b460"
  
  inherit pypi python_flit_core
+ 
 -- 
 2.47.3
 
