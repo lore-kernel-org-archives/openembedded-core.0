@@ -1,119 +1,149 @@
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.15528.1795970385666029454
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.15548.1795970497767552021
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 08:39:45 -0800
+ Sun, 29 Nov 2026 08:41:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=e2foON2Y;
- spf=pass (domain: gmail.com, ip: 209.85.219.47, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921318b2eb8so121361316d6.1
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 08:39:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795970384; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=KY8AbrPt;
+ spf=pass (domain: gmail.com, ip: 209.85.219.46, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9215934a14cso76750566d6.0
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 08:41:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795970497; cv=none;
         d=google.com; s=arc-20260327;
-        b=V2gDNfCa86lud5wdpgSqQNDWH+n2dSlTSNO/7O7PPvXCb/I7q+V3s6x6GRuceuv82x
-         kVfcOpryy/HakE5ukRi+CYHT/giSsjY+VtOAEW0S4bhyKOaorAjU+XkJ32kGGha3H/RV
-         Tqd7lyViskJuO4FV4Pdq0zNM3F6yE4d6FIUGIkx0Y+uPCEctil8f5BR45Itj2PoN7qzf
-         ty54Z/jZ0Q5u7tAcsJZZ0jtg7+/UiiVGFjZMZtjf14yQw0IA66NcJwXldYN4c1aeCGVk
-         pTh/lniSXEEmbVq9ZGflKsn/1U2dMhUuGaL1Y4BnCWagZ/brBEBpcQo5jJIpbFWKdtUG
-         7z2w==
+        b=LMVJ53YLNZsn2N1/mLI3rFYekEawySvanmMJiJg7m6cNITTxOw+6f2zw+jmKnayL5b
+         hW/uja4bIyOA3cLyEEqYPl0Kcc6QbDHQWwziEAmfqZBlS3YS/yKNeHKoqGZZAH5TRY+4
+         0OpXuyDuIiAqAG7fbhRCZ8IS3DXpgMxKlDh6QHHM+iX1t0B47qonFY5MHLMqBlyYP3/7
+         gqGSu/05V5KtTp5YDxWXEgOppIE4t6DuLtmIfZXwuQpe2M2xgB3lG0XviVO16p7FYkBL
+         EZdAsEe5y4f2YYmvmU79xYX8ereI4Qy0QmlnArcmpFhnqu3GrKHQRm0KIDwiDA42o+99
+         DIHA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=7Dpmv63N+4PvtSxX/z4OUyHOXn1kDc9vLSeuDaIWnJ8=;
+        bh=i+5yG7PBRDhSjjFIc+drAgyXXFNHN9LqNRbBRpYq5Z4=;
         fh=5WqXRqI6ug1yACSoa6PHrWl4WohnUzPE95rEea745qs=;
-        b=rIpgq+TSAc/PEwlDLLBey792ETnA022cNZz0EB7z7tsGKaOP3gwb8D6jxXKaAdkdLA
-         jelgi2GMWcsB11ZG9id5OgqIG4Dsam/4AytciuCSBKCpZukulH1w/Q9H4Di+FH2aSyBt
-         y1fukn4r4HaOhljtbyM6SyXJ5AzXW+tqhKR96TCwGqBoejUx1ygpRGzzPfP9K1h9ei5n
-         03UETGJ4MKKIjyTlibI56lAi7vwcmuQfGt2Rmql8IwY2wNt87hQc3KiBbj4cfSMJbsmw
-         0Cm5Rj/ELsv2jA7TAFe2LKBWqsuA/FrQ1Thon8yFB2PzDNrfERdhfmPi5fbOg5I3sehL
-         P88g==;
+        b=p07goFrUvLeYxvbVO3PYbKOt3jh4unrOs/Ta2AMvg5F+EN2Ck/vlndiyPEGsP+qJbF
+         X1GU1WF7dYO/eHFWrCd9dRCzZCSpjDvV0zl41IjvUfmkuqnNYkl4Nt5kBHyyoqBYXRrz
+         eoEy0G5PDNNpHOt02gt87ju9PFoZrca+mFSQRz7oKoAF1bQ6KZ7bRv7FqNR3PmOCAEJw
+         n8cif+MqVGMtvOVgZe5px6bbVPJwFcZW/DTD6KtqPSu/4OvnuTlwaaexOUR+jUMhDSCe
+         aClaEfW2auuzIh5m/jNI5/D6QSHegUq9VFf8W9CbhUg+/XIITmFsfkAKel9oqUQyv3V6
+         o6tg==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795970384; x=1796575184; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1795970497; x=1796575297; darn=lists.openembedded.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7Dpmv63N+4PvtSxX/z4OUyHOXn1kDc9vLSeuDaIWnJ8=;
-        b=e2foON2Ym1z6Npr14H2/9okXrZ1a8qdyQ28CuxaPTnCo5ZEuhKX6l/EYPuHeRp3L+A
-         9l1+we7T4d3c5x70g8MxWQwwQCulg07cBnrMZgZ0SZT1K8vDWOwVZ35tLbksAuX0Vmig
-         rZASf0PEqnhP0f31kWHfZbOkbjZFbJTLniCL4EYT5dFENuPdUUptyxCnGFk4DFosA0bq
-         XFxGpYSGB9DB0iPGp6F5YS0DZDm28SBCHfoY9DLHHo11GO9cRzZC145YX2CNflXOZ77U
-         cumsP0k7alCgbe4t74MuFcPbfe+XogIJV3euQQ5oSA6HW9DR0OadmE/dQpe7J56u3Siy
-         DPiQ==
+        bh=i+5yG7PBRDhSjjFIc+drAgyXXFNHN9LqNRbBRpYq5Z4=;
+        b=KY8AbrPt719RpBtJjXcyD14NJgtwhMWzNDGxJahfC9blegdQdgH9z92YrfeJ83PEHU
+         cRChVmh0jQW0hLcKmY7DrGWGqcsJ7BQaosf+fPRD9SCqQgiLAidUkpOI0JbV1jvbEq3g
+         gVpCcWbJ1EDNbjyU/U6wEtHc5cmWnTee2ZiKK/EdnNmzgeSuOMYk7pmnXwcSYJXrBQUH
+         sXlauEMrbOWQSyC1FOpqzimYaBMkr/E50cl4eqOAp1oZwQXSnhqckuuUgtEn8/ILGQE0
+         Xfh3xcLYx01cmssSJc7VvRs9l6abE4LdlIH8g+nkp/PzmgYVOI5bSA1MUAbM9QBHCaEr
+         3C+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795970384; x=1796575184;
+        d=1e100.net; s=20260707; t=1795970497; x=1796575297;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=7Dpmv63N+4PvtSxX/z4OUyHOXn1kDc9vLSeuDaIWnJ8=;
-        b=FryglgpIihYV+G1RrFDxO1Lka4BCkTW3D7Xobob9xdtSw84PyvprdhkBgR/j8Ep9Po
-         T8lgq+wS3BlojCjzQAX8fH5LF3ucdCxgQ0XH5gTGUXbcpoFx+1K/Sp4hWHrDYZ9Q6CsS
-         8+N0XqKs9cGdoZgnomD4W3CsenEad+zJ3S/3Z021x/VMml/w/8Bk+cTkg+0svRiPrNve
-         rDiebDMIJwO6GNEgVKKyu4djW4YSZqMm/8KU+h0HOID6miLtrWimoen0fiqz9th1RGW5
-         t8hpj3Vonm2D6vi5lWXxazGfepq0uwpNIBKUT10bp9fW/WJ46EnI5yODTV1dQ6iFtgJm
-         vEGg==
-X-Gm-Message-State: APuU4Z+rEIm42XSmf3b2q0BhrIrGDOvaNhhujciuMU2Aebs+LxXcrf0p
-	/1Fd1HAb9UEXMFjhASBFO3HAKj/WcCVaT1s9EI5ViVsHFJP/JTCN4IMryK5xKkzLvI4KGKq0B7H
-	8oh+9GAqq58XWdC58UL2JHl5Dwf2t6fJIxw==
-X-Gm-Gg: AZFdTZfx9Z1BCOATCvYZV/wMJlnMchWt89pCO3HFa7ZtlrBrdBxNBRnMlGEcXysSXLi
-	5e1aRlX4OqcgSDyravZ61ILNPVwmFQKSIJ3Kz89RJhvTM4bUB/R4v4JlOU+TNA6mm1PoDyQNhCK
-	+5242YTu1cwoO0e2azKpl9jsNoEkItMJ7lMueJbZi/nmoThnB6jCPFMylqhURXY2qn42UTiv66u
-	zzk42NfXkwpRMVvINflRYrwB1hdYESx4Mc6mqjXoe9HTw8AkpyYahxJCTsioQDUl7SOoyLczNLl
-	VW5ZiljBr61pKFD0KwudLqOs156PQ1cQQS1kp/vCPqt9OChDSnvGjcGbr70L/7S6dpHcybMF608
-	sLJDqycjcVcDxtm7irYrXdl6oX8AvgqW1LwSmcbpsV7c+kT466E5w9Up182ZLeqIkUOsGuoA=
-X-Received: by 2002:a05:6214:4a84:b0:91c:7c53:152d with SMTP id
- 6a1803df08f44-92134a60bdemr550198786d6.29.1795970384533; Sun, 29 Nov 2026
- 08:39:44 -0800 (PST)
+        bh=i+5yG7PBRDhSjjFIc+drAgyXXFNHN9LqNRbBRpYq5Z4=;
+        b=lyQvgQTPLCDnaLBPcDP55AUkCdON2IpaFFGqROum5jgmt2W+pXwzQJw11LSvyvIc35
+         noscB82bl6jQ35MJpb9mUMsvqSvmbSTDviunO5MZbErTlqNXhoucgYPtK0kYG7r2UJ2v
+         r5rAI76g6+AtSbccY3ZBd5jb8avNZeBby9wt63NhP5Dh4Jq3FxvwDUS3Yxk7wMSy7KqS
+         D4JHCO5Szr1WoTPW1S4gU1wRfiYgBlKj+z4MGs4Xdc5QdTVCOSRgdJry61TUGE+Wzpy8
+         9EqG6O0yMiX6JgMxwrZ60lKS10rz3yj0hiYM6dfdi3+TPa+wsZLhXH74bnf8ienOd4K5
+         F4Ng==
+X-Gm-Message-State: APuU4Z/xinDZ8QRbhhEhcBPW1reiQYQe5nT4heB/CoZ0KKDvx+UByJW+
+	R0SVElpLgpEWEgnSM9TxMQgR46gYNQMeivBACSG1rhyc9xanD4ASZ5KxUPzqmhJekvLlqCrc3mn
+	dymZgPaEFic039yFVTHqbD868I8mNgb0=
+X-Gm-Gg: AZFdTZcfnPj1F/0DoPqEsU3/gpdv8i66LqKy34A6OWh1RgU39pvZsIjwzYAl95a29Zv
+	lyKtj7KwEcj4RDj52usMAWOJEfC5GfQkj2qGPyiZkjEka/jdx9P57sHKpbWGmXtIrlvKJ3uI0hX
+	6tvFrvG4UNzqVDDv1g1s4LecckaD+AJEzjc3/3WlHb60ADOn4ykFSXRDiXh9wk4g+WizulUGdUB
+	aW9sybxa0zL5KT5Wg/Vgl9Cg/6hQDRRnY06vUMXtiVwqUt0Pt+Fdnq26jD/9cPlswX0NgLK6ZJu
+	xBO3IvKobcV/nkc9CjNQAYT1XsrCBftRgZoWa1pjvIaicrgAKBJn6BqdYfuWDZ5g8fK2Vc4oAIG
+	t9iPw4tNdxGLNZ8Pu5fcBfxsnOs/cObVpGeLlaXJxdp/SzJyA8ahppx8YdHD3ef+On3BHtyE=
+X-Received: by 2002:a05:6214:76c:b0:921:19b3:4c2e with SMTP id
+ 6a1803df08f44-921349698afmr604986916d6.3.1795970496666; Sun, 29 Nov 2026
+ 08:41:36 -0800 (PST)
 MIME-Version: 1.0
 References: <20261128175629.1475352-1-khem.raj@oss.qualcomm.com>
- <CANNYZj_+Sn25n6of91V+4rX9bJYkCF6vzRF9_s7MQMbm+SccGA@mail.gmail.com> <CAMKF1spCf6DkzZ-OZRPxRe3GFDtUjxdPXgbuZqJvv1JF-_N5-w@mail.gmail.com>
-In-Reply-To: <CAMKF1spCf6DkzZ-OZRPxRe3GFDtUjxdPXgbuZqJvv1JF-_N5-w@mail.gmail.com>
+ <20261128175629.1475352-2-khem.raj@oss.qualcomm.com> <CANNYZj-wwiDCRvbSVZcN_mn_Xsj1cbBMmiXZzzxXL42H5d-dfw@mail.gmail.com>
+ <CAMKF1soMAWm9UbX3QntDER2J1DcvpRY73JeEHPORb1b+MKHvig@mail.gmail.com>
+In-Reply-To: <CAMKF1soMAWm9UbX3QntDER2J1DcvpRY73JeEHPORb1b+MKHvig@mail.gmail.com>
 From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Sun, 29 Nov 2026 17:39:31 +0100
-X-Gm-Features: Aa3M54rTl9Jwv3-7n_9EGomFcqvdnr_XIlH2hBiBbUiwRn7qe9e2_PVBKIsD8p8
-Message-ID: <CANNYZj9Qv4zbObhNogYyWiJHRLP1vQj6YXqp9TqV7y=f6+0J3g@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH 1/2] libtoml11: Add upstream version check
+Date: Sun, 29 Nov 2026 17:41:25 +0100
+X-Gm-Features: Aa3M54pQKag219jnpFwkQNnYjCWvDPVgdG-8S21cI7jue4S_a6k9Gb2xPv_kIyw
+Message-ID: <CANNYZj-sksN7PyXphCzn1zczYnCL99w93fRSGL36QeNV-Yw9wQ@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH 2/2] p11-kit: Add upstream version check
 To: Khem Raj <raj.khem@gmail.com>
 Cc: openembedded-core@lists.openembedded.org, 
 	Khem Raj <khem.raj@oss.qualcomm.com>
-Content-Type: multipart/alternative; boundary="000000000000cc1ba806616cf0cd"
+Content-Type: multipart/alternative; boundary="0000000000007b221b06616cf739"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 16:39:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251528
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 16:41:39 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251529
 
---000000000000cc1ba806616cf0cd
+--0000000000007b221b06616cf739
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 29 Nov 2026 at 16:54, Khem Raj <raj.khem@gmail.com> wrote:
+On Sun, 29 Nov 2026 at 16:55, Khem Raj <raj.khem@gmail.com> wrote:
 
-> It's preventative since there is a v3.0.0-beta tag which is not marked
-> pre-release so this does prevent the check to
-> fail. But re-looking at it.  I am not too hung up on getting it in, we can
-> address it when it happens again in future.
+>
+>
+> On Sun, Nov 29, 2026 at 1:04=E2=80=AFAM Alexander Kanavin <alex.kanavin@g=
+mail.com>
+> wrote:
+>
+>> On Sat, 28 Nov 2026 at 18:56, Khem Raj via openembedded-core <raj.khem=
+=3D
+>> gmail.com@lists.openembedded.org> wrote:
+>>
+>>> Only consider the X.Y[.Z] release tags.
+>>>
+>>> AI-Generated: Uses Claude Code
+>>>
+>>> +UPSTREAM_CHECK_GITTAGREGEX =3D "^(?P<pver>\d+(\.\d+)+)$"
+>>
+>>
+>> Same. Existing upstream check works fine, so why is this needed?
+>>
+>
+> Same reason as libtom11.
 >
 
-This beta tag happened once in 2019, and not before or since. AI invented a
-problem first, and then made a fix for it.
+Here I don't even see what the problematic tag was, and when it happened,
+so this is a hallucinated problem too.
 
 Alex
 
---000000000000cc1ba806616cf0cd
+--0000000000007b221b06616cf739
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div dir=3D"ltr">On Sun, 29 Nov 2026 at 16:54, Khem Raj &l=
+<div dir=3D"ltr"><div dir=3D"ltr">On Sun, 29 Nov 2026 at 16:55, Khem Raj &l=
 t;<a href=3D"mailto:raj.khem@gmail.com">raj.khem@gmail.com</a>&gt; wrote:</=
 div><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"g=
 mail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204=
-,204,204);padding-left:1ex"><div dir=3D"ltr"><div class=3D"gmail_quote"><di=
-v>It&#39;s preventative since there is a v3.0.0-beta tag which is not marke=
-d pre-release so this does prevent the check to</div><div>fail. But re-look=
-ing at it.=C2=A0 I am not too hung up on getting it in, we can address it w=
-hen it happens again in future.</div><div></div></div></div></blockquote><b=
-r></div><div class=3D"gmail_quote gmail_quote_container">This beta tag happ=
-ened once in 2019, and not before or since. AI invented a problem first, an=
-d then made a fix for it.</div><div class=3D"gmail_quote gmail_quote_contai=
-ner"><br></div><div class=3D"gmail_quote gmail_quote_container">Alex</div><=
-/div>
+,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr"><br></div><br=
+><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, N=
+ov 29, 2026 at 1:04=E2=80=AFAM Alexander Kanavin &lt;<a href=3D"mailto:alex=
+.kanavin@gmail.com" target=3D"_blank">alex.kanavin@gmail.com</a>&gt; wrote:=
+<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8=
+ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr=
+"><div dir=3D"ltr">On Sat, 28 Nov 2026 at 18:56, Khem Raj via openembedded-=
+core &lt;raj.khem=3D<a href=3D"mailto:gmail.com@lists.openembedded.org" tar=
+get=3D"_blank">gmail.com@lists.openembedded.org</a>&gt; wrote:</div><div cl=
+ass=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0px 0=
+px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Only =
+consider the X.Y[.Z] release tags.<br>
+<br>
+AI-Generated: Uses Claude Code<br><br>
++UPSTREAM_CHECK_GITTAGREGEX =3D &quot;^(?P&lt;pver&gt;\d+(\.\d+)+)$&quot;</=
+blockquote><div><br></div><div>Same. Existing upstream check works fine, so=
+ why is this needed?</div></div></div></blockquote><div><br></div><div>Same=
+ reason as libtom11.</div><div></div></div></div></blockquote><div><br></di=
+v><div>Here I don&#39;t even see what the problematic tag was, and when it =
+happened, so this is a hallucinated problem too.</div><div><br></div><div>A=
+lex</div></div></div>
 
---000000000000cc1ba806616cf0cd--
+--0000000000007b221b06616cf739--
