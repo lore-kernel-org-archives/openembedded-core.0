@@ -1,165 +1,153 @@
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.15719.1795971218182178048
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.16094.1795971483328280676
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 08:53:38 -0800
+ Sun, 29 Nov 2026 08:58:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=yr6xwQ5I;
- spf=pass (domain: gmail.com, ip: 74.125.224.47, mailfrom: raj.khem@gmail.com)
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67583c777abso9899409d50.1
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 08:53:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795971217; cv=none;
-        d=google.com; s=arc-20260327;
-        b=P2ZFC5z/6pqLzuH2uQe8yTWJIesfLGHOR+EQt+d0sKW6pVG48XAT6erO3EXVFAqeDp
-         Ryq9zOsKBitAXt4NeJ2wpF9fG7Kna9Ckw7DXEfyMgkSGwy4Q/CSOZrrXx76oat4JaUu1
-         OPU9kCMSsVDQF0OqBJw6VdVsktDMunYOoUMpqHxK6guNhE4OZ+Qa2FALi7pt+KjtfLub
-         RuCiEwKeXP9lGBcoDB/Pc1mQlXE6YAlI1NVj6o9JdTg4AYCZ2XxLlIRCFohEEcXFAqs4
-         85C9f7hlgcwBX37r46cFqpR8NB/umy2AAvpDq+agHwWc/oKRxzA+bli6SCBTdqUt79Y4
-         WELg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=CTuARfECBhFpeFT0+dknvoIaTtFshYdTMoiIzCkUAbU=;
-        fh=n/jYWVuQ8NLGcE3Bom6SI8sdLTUAM1X3oOAqOCp12/I=;
-        b=RdcuEcGhUQrJZp0OelGMyngr7wO1Hpl2xK7Gm8b/Ap95cA4h1A0ljduvSdLSIGLgel
-         pvLpzGQlnMTimWGv+BXUNHAHaQRzD3BHuTF56FMoWkvW5l9jcCNqCGbJAL2GrvspIuQx
-         Fq9DBzPGmQ4FHhIBijXC36F3BCKpYWNU4dTzNEb7YCGeLAsQEWqy7DBsrWObKDlIZZFV
-         4oNfUbdelwVWiWTKztdA6HoiZXWUypdEt49FJiDwUmzSnelMDiY10sdnm2qE5KxjVrcx
-         u8GpDutx0rjAkeo2GP0fT6n5D0edpZLGMLhK1ku8flrSY7xitYOQNrPwr+dU2/8i6eCR
-         F7KA==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=bo/zSWSx;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=HrdsfLwt;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: ricardo.salveti@oss.qualcomm.com)
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATANSeJ1050207
+	for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 16:58:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=oCo9I3J4d6VzzgHt0FDS/Wp/mNVdiZpC40a
+	Myj/3MRQ=; b=bo/zSWSxcn6J1qgJ9Ohv6/36IsAqCdbjvCRiC0jPh2ix4dCmiFq
+	Lht1L6Kk1RYXQD1KVKaWiHKqOOmLvMIhk32BG9I445UfE60aVI/WjqsCc/nOTS8Z
+	cVmUEICenClGR40MPBUsIJB90UY9BWGgJYft9JhZgl1HObS+5iXnO3xl8RVJi76Q
+	yTq13tzIKm8lgHUaLLn2rkxnduEFn69YV1x/cuq0wXftGful2eo9PGHl24Hx5VmL
+	tQm8kGVg3WDjb5zL+ghuDVvDNmAq8qhMcEE2zXH4R16awpeG8jPryRUxlJ6WLK+V
+	37U+rLzeOJQIoxDMx2YNgbhGeg0blgg68Mg==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7pj2uh2y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 16:58:01 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b3f3e256e8so8756047a91.2
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 08:58:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795971217; x=1796576017; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CTuARfECBhFpeFT0+dknvoIaTtFshYdTMoiIzCkUAbU=;
-        b=yr6xwQ5IfPPLAxyM6YFf9ZSyRseu6kg6e/0S73oivaSTHmuBPs1+xxOerHlcnrAJRm
-         FeA6HZB6DgHCz4TTheccRUK9Os2gXGIXxAsGxbLdwfAZSCGM7gqsvyki3gScDYYyIXXE
-         mXCxT4d2YHcPpgQ6h6kRDMW3l/aD667k21xGBMt42PCBnKPkwkcPAWJluZuQ7S042mii
-         oL7VaAfTjqvejZyzUwB0X6tASVClKlpbZP5DN+lOkMM48m9Qx7YaZYp+DM0htHOehKWb
-         8/xEktQr15oaNoY3Nf4/AiuYhLorDbs3G/g7ziKCOQNU6XrCvTqbXrCUWRZmEVSTcFYk
-         ZjVQ==
+        d=oss.qualcomm.com; s=google; t=1795971481; x=1796576281; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oCo9I3J4d6VzzgHt0FDS/Wp/mNVdiZpC40aMyj/3MRQ=;
+        b=HrdsfLwtWrRLQoTO8kUx9/EvHq/XaEST2cBkQa+s+NGRi5RRuA9uWL5Ck9OchMmUhE
+         AkIhIFzOrhgJd4mxMZZmwEZS3UT5NG6O2svJyfcS12S2anDXDI1TV92OJwzNWkPmyhet
+         bLKoMQdE2wARVUUeU06mqh80ltMhTSVcSTtenRXPIzIExfClbE09u5qc3UCwVY8o6SHY
+         FAygCsFyA4MZmO1Zvpe2D7wHAxjJECMRyjED/l6cj1MVqe7CChsfFd5P1aunPwn8K67v
+         fsOWigah8f1kRBf5nMv5NYNwYJcPhxX0vRO7qLAtC2GOqdxwaQTJ1BtAxCOowEeuEIKR
+         IAcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795971217; x=1796576017;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CTuARfECBhFpeFT0+dknvoIaTtFshYdTMoiIzCkUAbU=;
-        b=LZ6+LVItRGNKCKSWlMUAVazE7+Gu3TAtJ7UukUwezuKVmnrcvacg23pHGilDXHMl3+
-         GuD7sqEbNyJ8UEh19N8/dj8cEwqQxVWny5sUPmDK8zGFc9V0LrGsfuqq0WmquscdARLg
-         Ny04EbLZ9ugpUI9HqgaOgiQEQy99G36IyT9ZyifgfroSQbKDaNtnYs2YxRilmOk3UgVx
-         XXbUMED3gQ042CKfXEgPNrZSJr997Bfci7mwTGSe/C5JpyDN7/oOQ6/YCqdCknuXuqQQ
-         elX6DkgzSfUbDk5kA9JkI+EvrMuXQw07PdEoUNC4kbh20XqU+FtQl+zKCbmq41+g/1Ek
-         40Ag==
-X-Gm-Message-State: APuU4Z/mOlGHn0oTfm7DOa5WGLWJCpLGZ2xrWPSioVk4P3R3cpyEVr9p
-	3Xgp5NwJ8DnKI4IHBbOwYMr+BSizgLja8zd/X7idwMJ06okcuOXYdsbJlW4CrNZaxIvcN4EgMlY
-	XhEjD62iBpS+kAGWTemaTSuo19yHBupg=
-X-Gm-Gg: AZFdTZdtWaoYIF96HYASKSz/z59JZhjDjUg5ggcGforQcMPVH8ax9ubDGYZO1GO/j6O
-	TP3iTq8H6xcfwhE/vLFxsGC8y31LHtyK/ThO8eTPqTwiQy4N+wQkJFJfJmkX6HdPrOYsZr/DJAn
-	eG3s5ibSp5dmubL/5RCooY0W9Sl/hPKZnX7572HnP+L7GORWQpQ1lvaUJsXCE+tNxOw2WxLtasW
-	YFk5B51GsY+qEMlHljBFsfI+W0zZTUnFe/a9SAgazWIFb1Vw1L0zBakTsGS/St9XoSPGtEUZAMU
-	i6s3uXqURDJRGZ2bKbiCt2ESklmWCdqy8tL94AEW+g2ZNmIp1cI/qmsPZaLlWB7QqgYW8TkW6Jl
-	i+UbO4oJXTpsGArygjJ8qhxakrMnC89TsKjBtHhedsorULmWEC9KRKNmzHTgw17/vOFVf6HSm0S
-	Km6OlqHmPXGVx5lw4p1k3C+gv1UO5VMSHMNFLs61YmoMdJdJqt+WLHZ/l/N9S8RNTfklUSvmrIE
-	y/w4NyGCfv9eHBs9JxTEff8mgJ6OAUP2mD9wcV/B2C1ncrLEjc6ieygjHaRHDteKU9NmVlg4U2e
-	a1JVvyDyf/FhQDipC9bmdh8lEx4QEVqUxzkcWvMRPasJzdCyQXWyFaz8vg56ifcMYOxHsUoYqA0
-	pVOLFkffZlRAOSah4qSlHMCU5jsPVCYzM1xYjZnf1BNHx
-X-Received: by 2002:a05:690e:191b:b0:67d:c184:8fa1 with SMTP id
- 956f58d0204a3-67dec4fb71amr11807331d50.50.1795971217209; Sun, 29 Nov 2026
- 08:53:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795971481; x=1796576281;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oCo9I3J4d6VzzgHt0FDS/Wp/mNVdiZpC40aMyj/3MRQ=;
+        b=saKWB+oox2vIXHFBwgLzyCabZgomAuvvxXtFXGz8lev+AFXLGYQKq0CNd8s/eFKhaN
+         K2dv1iO3/u5II0x1S2l/XbEuF4s+Di7crRyHQaXT4Rm+CC5dfpmyPfm6dhIVwssNWblW
+         j7h4Cw4nhWX3o7hvnjpwQQVkdhxYV75lUJPOL5C2Wd4Xbh2pVgifyeWVCKT77H3lMXQZ
+         ZO8QsOB037iaE+h6ZmqehYhbpwITeRVpBxt0FCtXAs7VQ45yKw7C6Sjd+d8XQIF6f1TY
+         aEEy3uZ6+dA5zolH2buNCpyYlql0lAmL9U/cP5xNx64keXZjcAZ3ubipC4O02sqQFYZO
+         3j4w==
+X-Gm-Message-State: APuU4Z/1AI7eI6hZs5JHSIVjv0e8qw23Z61bj+oyZMSnvs/wIGZo5NK7
+	gj4fWEnDLs2QqNn/SYntm8GZgMeKlcGo3dIp7Y9y0/5Ayj/y9JqwCFrZSLB1ATDPE1LryPhLUcN
+	9cdWs9TMj0f5ck5bVCFByXlSA8swAHb0QCS/jWwJcDHhgqteTXPPJJwhNprmQh5GdgxQn9csiwp
+	4U8AUEMkTR4wajRU4=
+X-Gm-Gg: AZFdTZcl1GyMHCsqrxUX2HQfxtg4xamS4cH/xnB2oe7vsaXhbq/QwGkVbnirsahH+4i
+	cM2G0H0rHjVpP7nK1HQ19ni5ImOL4RWSezsp9JSGUuhbIkSCXofwdTAGiL8y/Lva4QZojngINtI
+	3EQlqSM3GE9CB5mkCzrM5qtPeI1IaooycoL6/VlqPwdI52GfyTCjiFkh9KviTSXPIKPjKJE8LAB
+	ziAjt503WXh6PojrITYLtQ8odH0Ag4TApR1NhEs0Xt9k86wdRLKttIdtNKTj2wVPxqEMljKT6YQ
+	Am4O/ONpn2jlwsBGruuCda/XL9MWvQOCZmgJCedoB1j6itvSE8k24igUYAZXLFGFZ0cdgYWazMU
+	wkAG+dYBoBLmooz4U5XQUd8HWQdKc2HB2FnxSDuBJQcutXOs5TLEytHL06wNvJyAJVUR6el5Qfz
+	j4ScD8h0nEbgR0A7q+gvDcV+9jUlG9UYloFovuiCyc0/tkBLRO1SZn3sG+36HdXPNCssGPq+l98
+	MW/hfu01uVksXtS
+X-Received: by 2002:a17:90b:35c3:b0:3b0:9782:8721 with SMTP id 98e67ed59e1d1-3b41c946374mr27630857a91.36.1795971480422;
+        Sun, 29 Nov 2026 08:58:00 -0800 (PST)
+X-Received: by 2002:a17:90b:35c3:b0:3b0:9782:8721 with SMTP id 98e67ed59e1d1-3b41c946374mr27630825a91.36.1795971479561;
+        Sun, 29 Nov 2026 08:57:59 -0800 (PST)
+Received: from ip-172-31-25-255.us-west-2.compute.internal (ec2-35-83-207-173.us-west-2.compute.amazonaws.com. [35.83.207.173])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0b2c4sm48196413a91.4.2026.11.29.08.57.59
+        for <openembedded-core@lists.openembedded.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 08:57:59 -0800 (PST)
+From: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH] uki.bbclass: allow overriding the embedded os-release
+Date: Sun, 29 Nov 2026 16:57:51 +0000
+Message-ID: <20261129165751.1606210-1-ricardo.salveti@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-References: <20261129070552.3072212-1-khem.raj@oss.qualcomm.com>
- <CANNYZj-qZ4fNpKzY43OXY_Pv0nbnM4TO5-g4-A1yAGFHeEMsOw@mail.gmail.com>
- <CAMKF1srpsARVKh9VE+X-5ySTz0u7jeBcG=oULDpK8yjFen=VPA@mail.gmail.com> <CANNYZj88T40VtCacwAGP6_=RoyHhC1E5OV7aQCZaoguZM_h-Kg@mail.gmail.com>
-In-Reply-To: <CANNYZj88T40VtCacwAGP6_=RoyHhC1E5OV7aQCZaoguZM_h-Kg@mail.gmail.com>
-From: Khem Raj <raj.khem@gmail.com>
-Date: Sun, 29 Nov 2026 08:53:11 -0800
-X-Gm-Features: Aa3M54q_GJXCOjPBHEBNPoaMacplWr9vy8f2uYpRUrrXqbmyHRIxvO1C6AOq5n4
-Message-ID: <CAMKF1sqtwd_-4StwgR_Fn+sYNsMq-epJJO7Z9sGYhE2JRKynxA@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] python_flit_core: Drop upper bounds on
- flit_core in build requires
-To: Alexander Kanavin <alex.kanavin@gmail.com>
-Cc: openembedded-core@lists.openembedded.org, 
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Content-Type: multipart/alternative; boundary="0000000000006dbd3c06616d22b8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: xH89BcviORvx3YDbTYDsdNvh764jTsGB
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA2NyBTYWx0ZWRfX7HP7KihMHitT
+ /J1uIy1XFQA3SuxYvda+urXzM6Oy5D2kA2dZIJrQf7e10VFiJn5fQ6CXdj/57/8l4xp3wN5/5oy
+ /apdPI4P+MDef7T+s1arBwi+d8y0WSnt5ZtCupF99lRBRzb+ZIwLC/8KkSpLOy0aP8B0Wr1BkJO
+ wXRiLyTejPHen8Lix0tzHpMEZutA8GcLe7A6nWC0HBzv4kbRQikG6+t/AnTWBuONK1CR6Fvo3fV
+ cK1XQyZ5qyR0CcKx2iUW8fTxmzDiOAf4fLHM5XWNcBm1pM1gVs29o4KMVD21f+ny4sRX/Ieq7F9
+ rTgtMUzeRJzwtFD0jJBEdB1zCDoaG20dCGDlgvv7M/bgh7HqfMEdemL7IfjTOnOy8qahEwqqz6I
+ WiFlvJSLehSrPF9v4ConcvCqS3iTu/9Qup40s0HQHeExbaMlW4TPBRL6VP3LofwwlE5yhGr9HWC
+ rC+9uB8CJHYWeT/lRiA==
+X-Proofpoint-GUID: xH89BcviORvx3YDbTYDsdNvh764jTsGB
+X-Authority-Analysis: v=2.4 cv=VI5IDNPX c=1 sm=1 tr=0 ts=6b0c5999 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=P2/bgbqRawb6I1+7fxbs5g==:17
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=DxITHynxKi9H3DzlY-EA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA2NyBTYWx0ZWRfXzY8mkqVssVtR
+ ScpcmL+ISwEPmpIqDADl5wtHz/FmNG2PiLlM9NrESG5ibcp064MPT2F+OvTN6x5xz5TmtdHyvx4
+ q674C3fasFgoDo5SZKVbbKYWwLWtA2k=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 impostorscore=0 phishscore=0 bulkscore=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611290067
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 16:53:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251531
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 16:58:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251532
+Content-Type: text/plain; charset="utf-8"
 
---0000000000006dbd3c06616d22b8
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+systemd-boot orders type #2 entries by the version fields of the
+os-release in their .osrel section before their file names. A layer
+that names the UKIs to set the boot order therefore needs an os-release
+without those fields in the UKI, while the rootfs keeps the full one.
+UKI_CONFIG_FILE cannot provide it, as the class always passes
+--os-release and ukify prefers the command line over its configuration
+file. Add UKI_OS_RELEASE, defaulting to the os-release from the recipe
+sysroot.
 
-On Sun, Nov 29, 2026 at 8:45=E2=80=AFAM Alexander Kanavin <alex.kanavin@gma=
-il.com>
-wrote:
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
+---
+ meta/classes-recipe/uki.bbclass | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-> On Sun, 29 Nov 2026 at 16:57, Khem Raj <raj.khem@gmail.com> wrote:
->
->> Wait.
->>>
->>> flit-core 4.x is a major release with incompatible changes (as listed i=
-n
->>> the next patch), so brute-forcing removal of build time version
->>> restrictions is asking for trouble. Have you verified that these 35 rec=
-ipes
->>> do not break at runtime?
->>>
->>
->>
->> They built ok and I thought it's a build time dependency mainly, I am
->> running
->> ptests too but they do not cover all the recipes it's affecting.
->>
->
-> Still, the correct way is to fix the upstream code. Yes there's a lot of
-> it, but we always go the hard way, or wait for upstreams to catch up,
-> carrying two versions meanwhile if necessary. Maybe you could try to see =
-if
-> AI can do most of the grunt work?
->
+diff --git a/meta/classes-recipe/uki.bbclass b/meta/classes-recipe/uki.bbclass
+index bcccf824c7..faad496f1b 100644
+--- a/meta/classes-recipe/uki.bbclass
++++ b/meta/classes-recipe/uki.bbclass
+@@ -80,6 +80,7 @@ UKI_CONFIG_FILE ?= "${UNPACKDIR}/uki.conf"
+ UKI_FILENAME ?= "uki.efi"
+ UKI_KERNEL_FILENAME ?= "${KERNEL_IMAGETYPE}"
+ UKI_CMDLINE ?= "rootwait root=LABEL=root"
++UKI_OS_RELEASE ?= "${RECIPE_SYSROOT}${prefix}/lib/os-release"
+ KERNEL_DEVICETREE ??= ""
+ UKI_DEVICETREE ?= "${KERNEL_DEVICETREE}"
+ # secure boot keys and cert, needs sbsign-tools-native (meta-secure-core)
+@@ -171,8 +172,10 @@ python do_uki() {
+         (d.getVar("RECIPE_SYSROOT_NATIVE"), d.getVar("prefix"))
+ 
+     # version
+-    ukify_cmd += " --os-release=@%s%s/lib/os-release" % \
+-        (d.getVar("RECIPE_SYSROOT"), d.getVar("prefix"))
++    os_release = d.getVar('UKI_OS_RELEASE')
++    if not os_release or not os.path.exists(os_release):
++        bb.fatal("ERROR: cannot find os-release %s" % (os_release))
++    ukify_cmd += " --os-release=@%s" % (os_release)
+ 
+     # TODO: tpm2 measure for secure boot, depends on systemd-native and TPM tooling
+     # needed in systemd > 254 to fulfill ConditionSecurity=measured-uki
+-- 
+2.43.0
 
-Yes, I think, it will be a better outcome as well.
-
-
->
-> Alex
->
-
---0000000000006dbd3c06616d22b8
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29,=
- 2026 at 8:45=E2=80=AFAM Alexander Kanavin &lt;<a href=3D"mailto:alex.kanav=
-in@gmail.com">alex.kanavin@gmail.com</a>&gt; wrote:<br></div><blockquote cl=
-ass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid=
- rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr">On Su=
-n, 29 Nov 2026 at 16:57, Khem Raj &lt;<a href=3D"mailto:raj.khem@gmail.com"=
- target=3D"_blank">raj.khem@gmail.com</a>&gt; wrote:</div><div class=3D"gma=
-il_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8=
-ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr=
-"><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"mar=
-gin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1=
-ex"><div dir=3D"ltr"><div class=3D"gmail_quote"><div>Wait.=C2=A0</div><div>=
-<br></div><div>flit-core 4.x is a major release with incompatible changes (=
-as listed in the next patch), so brute-forcing removal of build time versio=
-n restrictions is asking for trouble. Have you verified that these 35 recip=
-es do not break at runtime?</div></div></div></blockquote><div><br></div><d=
-iv><br></div><div>They built ok and I thought it&#39;s a build time depende=
-ncy mainly, I am running</div><div>ptests too but they do not cover all the=
- recipes it&#39;s affecting.=C2=A0</div></div></div></blockquote><br></div>=
-<div class=3D"gmail_quote">Still, the correct way is to fix the upstream co=
-de. Yes there&#39;s a lot of it, but we always go the hard way, or wait for=
- upstreams to catch up, carrying two versions meanwhile if necessary. Maybe=
- you could try to see if AI can do most of the grunt work?</div></div></blo=
-ckquote><div><br></div><div>Yes, I think, it will be a better outcome as we=
-ll.=C2=A0</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"=
-margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-lef=
-t:1ex"><div dir=3D"ltr"><div class=3D"gmail_quote"><br></div><div class=3D"=
-gmail_quote">Alex</div></div>
-</blockquote></div></div>
-
---0000000000006dbd3c06616d22b8--
