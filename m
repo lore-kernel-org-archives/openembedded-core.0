@@ -1,58 +1,58 @@
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.21078.1795991656048377279
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.21079.1795991658193821683
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 14:34:16 -0800
+ Sun, 29 Nov 2026 14:34:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=FPfZHp/l;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.45, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492f0a1b685so7087254f8f.0
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 14:34:15 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=YojtHXqO;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.42, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5806412f8f.3
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 14:34:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1795991654; x=1796596454; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1795991656; x=1796596456; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=54MVDpx7fm0e7uT6daJ/4dE7+kmLzZP7lvXK7thPzg8=;
-        b=FPfZHp/lzw4WtU/b5eqATXjhLM39b6faDn/LA9yLUt03HxprYOuitqiUt8luC8XxSJ
-         lZMDMd+aWs1j28MsIYzccd9yxHDhoMRoeVfWLUq6QojTK9BraR9Doh2vKKD9xpQW8h0e
-         2UjLMIM7PpvHTATjTjemMTodE+jKfQpZ0UDuY=
+        bh=irfj7HHuWVM0l6EtUHw6Krbg+KczgXsAkd99N7N8DrA=;
+        b=YojtHXqOX7LvseMda8B06Qp98WzA4r/uTcmKZyb99C7DtCB0iU8oCJcc4WRhRD0ATK
+         dWG8eB2eVgYu+SnbCWIkkZOuACRkh+y3B5puApG6ZE3Ktz8eC4RrWwmPDU2mjzd0yT+K
+         yw05eA4NAXZQVpEGj0k9WdHd2eFkfodyR0omI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795991654; x=1796596454;
+        d=1e100.net; s=20260707; t=1795991656; x=1796596456;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=54MVDpx7fm0e7uT6daJ/4dE7+kmLzZP7lvXK7thPzg8=;
-        b=tXdrmJOR32VaxgNa7wum52Bz5QLzf6Vxl5+njM9bmx+CRVaJLKH78pRjnDlnul+dQ0
-         Cj+q/yx1TgaR+mkzEIUgZ5yJxOv4D/ksgl6Pd6Lb1bHzkBQVULoVo1rSgnT4Kt/2JNz+
-         zrtjxaOXX6+AZPzqjtihLZF030CwXXcmwYqoA19BCwtNYCQVDJRMdXN5jZeDUeKzYt/n
-         fT6dwUoB+ue5bPc94kUyoXDfwv97shHX7YPAGHhGHNXM4pKvkycys0iWsNo6rtvwTJ3T
-         4muA+9G7suwsMzev5UGGVlqjVWivKLy11OhG9h3u09E7feNkI9CCOyHtUjvlXbAezNeB
-         Qn/w==
-X-Gm-Message-State: APuU4Z8e5G1nxPlb832BP3YMPeFQu7PigoKR0mZxHr2rNfz/PTih8VgK
-	1aNWZMzav8IIw0eONKkvc1IrGT99NIyxOalTFd+V3cwZXF2BmZYVGSuelVnMIHHulA3k3it7Idm
-	kwoQZs0A=
-X-Gm-Gg: AZFdTZelxYMvCc1mtxWL1ZjrUhoFl0o+BwZ7eIzV1GdaL9J+SORk/CkaNq3sPChYxtk
-	XdH5UXlFrvjEaCU3vB5GO7sA//yO8w1QcU018qB+iDEqHs2iTSFn1lTUyZZl7VNf8Ik3taQSEs3
-	qYLrnigqA4Sy5l4dRlfT0LLDR37i2whFkV6L+VAQircfBygGzw7H7q/wghGJfrOJtdvZLhmo7KI
-	wyy4qwdXnWhzQ3UJhF7uZOWQZBcLwyzLFiDNEBx07rAHbyQ1BiwE5CnGgROo0/7roWHst4Nz5Nn
-	DoujAVqouB5F1wV6D+gwtjXp2P2e4xZbrDp2TvW5Tr2vQgXHyCL0Ab8n91u9QKcGworlqdyzH1q
-	h4PbS9cEna8qH+fXWGxuQjeuWK7u8rETA2xB4MAc9KSN5MC7rGFJzqs9RZN7dJnpfqEeew9zAbF
-	H9h8Wyn/l/o2JEcgf0U3qpJ9C8EL8Wu7QMN6PM1o+jsjaIjuj1qq84qKRdg+Ksk74WZ7hHXQf1w
-	a7HLSR0ydgcztobaph+BE6sxPvMUqyQkEHWsp71m6WOl3ivanORsxwDiQQ2JjZwaenskdJ2pAbB
-	qsUS9jopaUQjOF17jGDfL9ijeNlOlVEjmFk1+0+MGF9wqnkGCXclnFf0ug==
-X-Received: by 2002:a5d:5f08:0:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4abf5b0a8fcmr56073573f8f.4.1795991654366;
-        Sun, 29 Nov 2026 14:34:14 -0800 (PST)
+        bh=irfj7HHuWVM0l6EtUHw6Krbg+KczgXsAkd99N7N8DrA=;
+        b=VJz1OnsnMXHBMVgFWnuaD5S38U+c2HggXlXHla3gst/uhsWIB5RlpHvTXMSqqhhrNs
+         CYfy7ld1jZ7/58m5Y9l95Jy3tTzZgG8Vdu6Hq+/h/l4V4+1l223cKgdpwb1bpO+i1Pd8
+         v0tgvjIcSaMfFlJlrOgzvL9jk1uyvjyUVJjvQ73FhRM8v6f6fVopBpzHmI7foNOv4Jkv
+         Zzj+HeWRjbmoLK4HMd7kMDHv7J3u11dxK6kwA3nz1uMyj0FD/mc9Ku9Q/ifm/dE56ith
+         +FyYBc52mXGllxqsFoPZWunpaaNtEBRR1ghUoclWEkk+skHMK0/d2SUuy0Zyi+2xptof
+         bglA==
+X-Gm-Message-State: APuU4Z81hMm2hbS4553Q9mx48xUQml6p2CvDhNQYc5IE+cX1neg1ejG3
+	jRwG14hE+IxLHScq/HguZni7K84DF55+wOCExIWJtpsi4Ad6e0h3ZEDaOZv1srVC1yJQlR0f/Ya
+	Myp8InPQ=
+X-Gm-Gg: AZFdTZcWgWd3lhETbzz8ez0oAXAaeHUPsojAv+HIvvo4pPV0x1ZfrYL1ZMlxivHxXhO
+	PpvTwzwoKMtuBSsVksBDnQSBtq09Dnt3qAYkZFNaKZVd+MBPpZV/N500xiKX55suhhchdY2C2jt
+	RFxV8Ufno8w6oKahEe0NfXyDDftUPGyR3bnRUegisHS2xc+wSJpVJqq2dwJrl2Tqg82ESJp4FAa
+	rh0p4A1PptWvInNnYCMpZBnIJbj13H8WPkevCzHTL4rnl5ug9+y1X3FXbFvF4sSe6WmEqzl7/oa
+	VlAricnsV3mzNSovexyF6iwD7pdqyZUdFtfK49nnymKjnHQFXDBj8MSrDvPEz7nz0Nj0//IeKUD
+	rM6JCBPRwsM570crVxSfaIjYfdbK4+I6kY8zeTlNRSlsERHniimEeRvUb9d/vDYckpA4z+NGL4V
+	ZfcwEFFbCDLbrj5yqAgQ8anMhzEGv2LbB1uaga9xhFnJXnb9gdzbwaoZI6WvRPBiNupS9WGV8dE
+	NnDS2AQpd05aPfsB9bBK2hoGmnpQmw57VhwfYx3qN0S1QgUucTYx3GuwjyGFaa6TazCfAO51Qn7
+	iHjLqVmnd5bQImU0FDiwSgeKl8jqjs6Ve3AZs+ndYbkS79siucAFVTs9yg==
+X-Received: by 2002:a05:6000:4908:b0:4bc:38c7:aad6 with SMTP id ffacd0b85a97d-4be43dbd129mr17496484f8f.36.1795991656365;
+        Sun, 29 Nov 2026 14:34:16 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:ae29:e6c2:9d28:81a7])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm46002844f8f.19.2026.11.29.14.34.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm46002844f8f.19.2026.11.29.14.34.14
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 14:34:13 -0800 (PST)
+        Sun, 29 Nov 2026 14:34:15 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 3/5] nfs-utils/bitbake.conf: Drop rpcgen from HOSTTOOLS
-Date: Sun, 29 Nov 2026 22:34:05 +0000
-Message-ID: <20261129223407.2976672-3-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 4/5] bitbake.conf: Merge basic HOSTTOOLS from coreutils/gzip
+Date: Sun, 29 Nov 2026 22:34:06 +0000
+Message-ID: <20261129223407.2976672-4-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261129223407.2976672-1-richard.purdie@linuxfoundation.org>
 References: <20261129223407.2976672-1-richard.purdie@linuxfoundation.org>
@@ -60,53 +60,45 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 22:34:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251553
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251554
 Content-Type: text/plain; charset="utf-8"
 
-rpggen can be built and provided by rpcsvc-proto-native so we no longer
-need to have it from the host (where it used to be part of glibc).
+We may as well just list things from coreutils in HOSTTOOLS out the box.
+Since we have and need gzip, zcat is also effectively free too.
 
-Drop from HOSTTOOLS, add a DEPENDS and switch to using it form the
-native sysroot.
+Therefore merge the lists for cleanliness.
 
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta/conf/bitbake.conf                                 | 2 +-
- meta/recipes-connectivity/nfs-utils/nfs-utils_3.2.1.bb | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ meta/conf/bitbake.conf | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
 diff --git a/meta/conf/bitbake.conf b/meta/conf/bitbake.conf
-index 795c220a8e5..6fce0bf41b6 100644
+index 6fce0bf41b6..4cb4f9f9c6e 100644
 --- a/meta/conf/bitbake.conf
 +++ b/meta/conf/bitbake.conf
-@@ -534,7 +534,7 @@ HOSTTOOLS += " \
+@@ -532,20 +532,17 @@ HOSTTOOLS += " \
+     [ ar as awk basename bash bunzip2 bzip2 cat chgrp chmod chown chrpath cmp comm cp cpio \
+     cpp cut date dd diff diffstat dirname du echo egrep env expand expr false \
      fgrep file find flock g++ gawk gcc getconf getopt git grep gunzip gzip \
-     head hostname iconv id install ld ldd ln ls make md5sum mkdir mkfifo mknod \
-     mktemp mv nm objcopy objdump od patch perl pr printf pwd \
--    python3 pzstd ranlib readelf readlink realpath rm rmdir rpcgen sed seq sh \
-+    python3 pzstd ranlib readelf readlink realpath rm rmdir sed seq sh \
+-    head hostname iconv id install ld ldd ln ls make md5sum mkdir mkfifo mknod \
+-    mktemp mv nm objcopy objdump od patch perl pr printf pwd \
+-    python3 pzstd ranlib readelf readlink realpath rm rmdir sed seq sh \
++    head hostname iconv id install join ld ldd ln ls make md5sum mkdir mkfifo mknod \
++    mktemp mv nl nm objcopy objdump od patch perl pr printf pwd \
++    python3 pzstd ranlib readelf readlink realpath rm rmdir sed seq size sh \
      sha1sum sha224sum sha256sum sha384sum sha512sum \
      sleep sort split stat strings strip tail tar tee test timeout touch tr true truncate uname \
-     uniq unzstd wc wget which xargs zstd xz \
-diff --git a/meta/recipes-connectivity/nfs-utils/nfs-utils_3.2.1.bb b/meta/recipes-connectivity/nfs-utils/nfs-utils_3.2.1.bb
-index 63d68d63769..dbbd93eeda6 100644
---- a/meta/recipes-connectivity/nfs-utils/nfs-utils_3.2.1.bb
-+++ b/meta/recipes-connectivity/nfs-utils/nfs-utils_3.2.1.bb
-@@ -8,7 +8,7 @@ LICENSE = "BSD-3-Clause AND GPL-2.0-or-later AND MIT"
- LIC_FILES_CHKSUM = "file://COPYING;md5=95f3a93a5c3c7888de623b46ea085a84"
+-    uniq unzstd wc wget which xargs zstd xz \
++    uniq unzstd wc wget which xargs xz yes zcat zstd \
+ "
  
- # util-linux for libblkid
--DEPENDS = "libcap libevent util-linux sqlite3 libtirpc libxml2 libnl"
-+DEPENDS = "libcap libevent util-linux sqlite3 libtirpc libxml2 libnl rpcsvc-proto-native"
- RDEPENDS:${PN} = "netbase ${PN}-client"
- RRECOMMENDS:${PN} = "kernel-module-nfsd"
+ # Link to these if present
+ HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
  
-@@ -49,7 +49,7 @@ EXTRA_OECONF = "--with-statduser=rpcuser \
-                 --enable-uuid \
-                 --with-statdpath=/var/lib/nfs/statd \
-                 --with-pluginpath=${libdir}/libnfsidmap \
--                --with-rpcgen=${HOSTTOOLS_DIR}/rpcgen \
-+                --with-rpcgen=${STAGING_BINDIR_NATIVE}/rpcgen \
-                "
+-# Temporary add few more detected in bitbake world
+-HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+-
+ # Used by bzr fetcher
+ HOSTTOOLS_NONFATAL += "bzr"
  
- LDFLAGS += "-lsqlite3 -levent"
