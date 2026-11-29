@@ -1,68 +1,216 @@
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5906.1795911631872613588
+Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8622.1795929124106261272
  for <openembedded-core@lists.openembedded.org>;
- Sat, 28 Nov 2026 16:20:32 -0800
+ Sat, 28 Nov 2026 21:12:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@mailbox.org header.s=mail20150812 header.b=Dvw88+M6;
- spf=pass (domain: mailbox.org, ip: 80.241.56.172, mailfrom: marek.vasut@mailbox.org)
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jcSV36Y9ZzMlvp;
-	Sun, 29 Nov 2026 01:20:27 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1795911627;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PCBXERTm+uUSIyJI3Bzrliz3RBpIQV1WNsC5CJisJlA=;
-	b=Dvw88+M6bgl411BXpgsPefDmLdzbTAKyZiYtdO3y6qsxAyWtlYu/TtKKPEqQtwKukb1svx
-	Stgv9s2sqZAtdIpBiVyoMCOjTv0eZqs7b0X3KZkqpbbvrqLOfd5viPFPOxNuiaya5Hjq8U
-	0BLRziOgcTcFMrDQ2G5uG5y79hPZSI0Uf7EHwVq3x1J88lLH75S9FIgjH9FFn/N/yXkeQA
-	m4f8IM7pjFon/LqYe217x404tTmaXaQCUZAz2l99v0n94KLwZrYP8EyfqLOgkvqciDEvBg
-	bdzQfCe+Qd/AYlMjO2zqsHmR50SO13wdwxpfRdNeXC/ijDh2obr2DPZf0Ykk2g==
-Message-ID: <63a45c32-411b-495b-8a01-54f8dfa18ffd@mailbox.org>
-Date: Sun, 29 Nov 2026 01:09:04 +0100
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=TeHe7oYt;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=reZu510S;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a225b7a8e6-dc2ddb0a-2ba3-4188-bf40-b40593baa589-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1795929123;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=49axRKBxLlXJOC8NsaSt02XOEPclvcGpW6vNb4la8pY=;
+	b=TeHe7oYtjHGQPi3rMf+fWkU0zIi7+W2/4/HBJjFLAK8BNmNTOFrN/fFmZi7anTMG
+	+f8bb+F/5jDcNqjZFu/CsLxufWjbltIQlF2Fl1bhG9j5tPx2BVXHEjvb9VPT9n3XFV1
+	MpBzBe8PTxKrm6/IA3pt2syEYIxad9Y2iv7WxmMs=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1795929123;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=49axRKBxLlXJOC8NsaSt02XOEPclvcGpW6vNb4la8pY=;
+	b=reZu510SZF4NcxHPYKD1Q8VRY4ftJiJhTjCiVamoDEP+k3eCMx6OGiYhMNZ7OBOO
+	a8MUNhD/fahSwYuIVGx8SiK9GokFx0fdChhJEFTqabKNogFfPCrNzSls/AxF9akVz/f
+	XcOui99N+QOIW5JTaRZKPhW/VHQ+EUJB0+dQydW0=
+Content-Type: multipart/mixed; boundary="===============2688813506505102636=="
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [OE-core] [PATCH] u-boot: Add U-Boot ELF SREC install and deploy
-To: Ross Burton <Ross.Burton@arm.com>
-Cc: "openembedded-core@lists.openembedded.org"
- <openembedded-core@lists.openembedded.org>,
- Fabio Estevam <festevam@gmail.com>
-References: <20261116011833.2775540-1-marek.vasut@mailbox.org>
- <0281650D-6E7B-4184-94A4-BBC754225C68@arm.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <0281650D-6E7B-4184-94A4-BBC754225C68@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-META: bs48r5xffigwd1385k3ungzrwe78zj5r
-X-MBO-RS-ID: 3b70aafae7f55a30295
+From: auh@yoctoproject.org
+To: =?utf-8?q?Juhandr=C3=A9_Knoetze_=3Cjuhandre=2Eknoetze=40windriver=2Ecom?=@yoctoproject.org, 
+	=?utf-8?q?=3E?=@yoctoproject.org
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] dbus-glib: upgrading to 0.116 SUCCEEDED
+Message-ID: <010101a225b7a8e6-dc2ddb0a-2ba3-4188-bf40-b40593baa589-000000@us-west-2.amazonses.com>
+Date: Sun, 29 Nov 2026 05:12:03 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.11.29-54.240.27.33
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 00:20:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251512
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 05:12:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251514
 
-On 11/23/26 2:19 PM, Ross Burton wrote:
-> On 16 Nov 2026, at 01:17, Marek Vasut via openembedded-core <marek.vasut=mailbox.org@lists.openembedded.org> wrote:
->>
->> Add support for U-Boot recipes to install and deploy the generated ELF
->> converted into SREC files for each config. The U-Boot ELF converted to
->> SREC are useful for SCIF loader booting.
->>
->> This additional feature is disabled by default, machines/etc that want
->> to use it need to set UBOOT_ELF_SREC to the corresponding ELF SREC file
->> (generally u-boot-elf.srec).
-> 
-> As this is disabled by default, can you add a test case to oe-selftest to verify that the right files are generated?
+--===============2688813506505102636==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
 
-Done, posted as patches [1] and [2].
+SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
+ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
+KHMpICpkYnVzLWdsaWIqIHRvICowLjExNiogaGFzIFN1Y2NlZWRlZC4KCk5leHQgc3RlcHM6CiAg
+ICAtIGFwcGx5IHRoZSBwYXRjaDogZ2l0IGFtIDAwMDEtZGJ1cy1nbGliLXVwZ3JhZGUtMC4xMTQt
+MC4xMTYucGF0Y2gKICAgIC0gY2hlY2sgdGhlIGNoYW5nZXMgdG8gdXBzdHJlYW0gcGF0Y2hlcyBh
+bmQgc3VtbWFyaXplIHRoZW0gaW4gdGhlIGNvbW1pdCBtZXNzYWdlLAogICAgLSBjb21waWxlIGFu
+IGltYWdlIHRoYXQgY29udGFpbnMgdGhlIHBhY2thZ2UKICAgIC0gcGVyZm9ybSBzb21lIGJhc2lj
+IHNhbml0eSB0ZXN0cwogICAgLSBhbWVuZCB0aGUgcGF0Y2ggYW5kIHNpZ24gaXQgb2ZmOiBnaXQg
+Y29tbWl0IC1zIC0tcmVzZXQtYXV0aG9yIC0tYW1lbmQKICAgIC0gc2VuZCBpdCB0byB0aGUgYXBw
+cm9wcmlhdGUgbWFpbGluZyBsaXN0CgpBbHRlcm5hdGl2ZWx5LCBpZiB5b3UgYmVsaWV2ZSB0aGUg
+cmVjaXBlIHNob3VsZCBub3QgYmUgdXBncmFkZWQgYXQgdGhpcyB0aW1lLAp5b3UgY2FuIGZpbGwg
+UkVDSVBFX05PX1VQREFURV9SRUFTT04gaW4gcmVzcGVjdGl2ZSByZWNpcGUgZmlsZSBzbyB0aGF0
+CmF1dG9tYXRpYyB1cGdyYWRlcyB3b3VsZCBubyBsb25nZXIgYmUgYXR0ZW1wdGVkLgoKUGxlYXNl
+IHJldmlldyB0aGUgYXR0YWNoZWQgZmlsZXMgZm9yIGZ1cnRoZXIgaW5mb3JtYXRpb24gYW5kIGJ1
+aWxkL3VwZGF0ZSBmYWlsdXJlcy4KQW55IHByb2JsZW0gcGxlYXNlIGZpbGUgYSBidWcgYXQgaHR0
+cHM6Ly9idWd6aWxsYS55b2N0b3Byb2plY3Qub3JnL2VudGVyX2J1Zy5jZ2k/cHJvZHVjdD1BdXRv
+bWF0ZWQlMjBVcGRhdGUlMjBIYW5kbGVyCgpSZWdhcmRzLApUaGUgVXBncmFkZSBIZWxwZXIKCi0t
+ID44IC0tCkZyb20gZjllY2FhMjI3ZTk4YWRmM2I3ZjI2MTM2MWI0NGNlYWJkMTc1MzkzMCBNb24g
+U2VwIDE3IDAwOjAwOjAwIDIwMDEKRnJvbTogVXBncmFkZSBIZWxwZXIgPGF1aEB5b2N0b3Byb2pl
+Y3Qub3JnPgpEYXRlOiBTdW4sIDI5IE5vdiAyMDI2IDA1OjA3OjA0ICswMDAwClN1YmplY3Q6IFtQ
+QVRDSF0gZGJ1cy1nbGliOiB1cGdyYWRlIDAuMTE0IC0+IDAuMTE2Ck1JTUUtVmVyc2lvbjogMS4w
+CkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD1VVEYtOApDb250ZW50LVRyYW5zZmVy
+LUVuY29kaW5nOiA4Yml0CgpkYnVzLWdsaWIgMC4xMTYgKDIwMjYtMDktMjcpCj09PT09PT09PT09
+PT09PT09PT09PT09PT09PT0KClRoZSDigJxUaGlzIGlzIHdyb25nIHRvb2whIE5vLiBOb3QgZ29v
+ZC4gTm8uIE5ldmVyIHVzZSB0aGlz4oCdIHJlbGVhc2UuCkJ1ZyBmaXhlczoKCuKAoiBSZW1vdmUg
+YEdfR05VQ19DT05TVGAgZnJvbSBgX2dldF90eXBlKClgIGZ1bmN0aW9ucy4KICBUaGlzIGNhbiBj
+YXVzZSBtaXNjb21waWxhdGlvbiB3aXRoIGdjYy0xNi4KICAoZGJ1cy1nbGliITcsIERhdmlkIE5v
+cnRoKQoK4oCiIERpc2FibGUgYmFzaCBjb21wbGV0aW9uIGJ5IGRlZmF1bHQuCiAgVGhpcyBpcyBh
+biB1bm1haW50YWluZWQgYmFzaCBjb21wbGV0aW9uIGZvciBkYnVzLXNlbmQoMSksCiAgd2hpY2gg
+aXMgbm90IHBhcnQgb2YgR0xpYiwgYW5kIGFwcGFyZW50bHkgZG9lc24ndCB3b3JrIGFzIGludGVu
+ZGVkLgogIEZvciBhIGRidXMtc2VuZCBlcXVpdmFsZW50IHdpdGggc2hlbGwgY29tcGxldGlvbiwg
+cGxlYXNlIHRyeSBHTGliJ3MKICBnZGJ1cygxKSBvciBzeXN0ZW1kJ3MgYnVzY3RsKDEpLiAoZGJ1
+cy1nbGliITUsIFNpbW9uIE1jVml0dGllKQotLS0KIC4uLi9kYnVzL3tkYnVzLWdsaWJfMC4xMTQu
+YmIgPT4gZGJ1cy1nbGliXzAuMTE2LmJifSAgICAgICAgICAgICB8IDIgKy0KIDEgZmlsZSBjaGFu
+Z2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1j
+b3JlL2RidXMve2RidXMtZ2xpYl8wLjExNC5iYiA9PiBkYnVzLWdsaWJfMC4xMTYuYmJ9ICg5NSUp
+CgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWNvcmUvZGJ1cy9kYnVzLWdsaWJfMC4xMTQuYmIg
+Yi9tZXRhL3JlY2lwZXMtY29yZS9kYnVzL2RidXMtZ2xpYl8wLjExNi5iYgpzaW1pbGFyaXR5IGlu
+ZGV4IDk1JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtY29yZS9kYnVzL2RidXMtZ2xpYl8wLjEx
+NC5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWNvcmUvZGJ1cy9kYnVzLWdsaWJfMC4xMTYuYmIK
+aW5kZXggYzY4MjRkNTY4OC4uNjI0NDgxNWQzMCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNv
+cmUvZGJ1cy9kYnVzLWdsaWJfMC4xMTQuYmIKKysrIGIvbWV0YS9yZWNpcGVzLWNvcmUvZGJ1cy9k
+YnVzLWdsaWJfMC4xMTYuYmIKQEAgLTE2LDcgKzE2LDcgQEAgREVQRU5EUyA9ICJleHBhdCBnbGli
+LTIuMCB2aXJ0dWFsL2xpYmludGwgZGJ1cy1nbGliLW5hdGl2ZSBkYnVzIgogREVQRU5EUzpjbGFz
+cy1uYXRpdmUgPSAiZ2xpYi0yLjAtbmF0aXZlIGRidXMtbmF0aXZlIgogCiBTUkNfVVJJID0gImh0
+dHBzOi8vZGJ1cy5mcmVlZGVza3RvcC5vcmcvcmVsZWFzZXMvZGJ1cy1nbGliL2RidXMtZ2xpYi0k
+e1BWfS50YXIuZ3oiCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiYzA5YzVjMDg1YjJhMGUzOTFiOGVl
+N2Q3ODNhMWQ2M2ZlNDQ0ZTk2NzE3Y2MxODE0ZDYxYjVlOGZjMjgyN2E3YyIKK1NSQ19VUklbc2hh
+MjU2c3VtXSA9ICJlM2YzZDQ0ODdlMjg4MzgwMDc3MGVkNTg5OWVkMTExYmRjNGJhNzA1NmFmMzRh
+MjU1YzRjNDZhZDhhMjQ4NmYzIgogCiBpbmhlcml0IGF1dG90b29scyBwa2djb25maWcgZ2V0dGV4
+dCBiYXNoLWNvbXBsZXRpb24gZ3RrLWRvYwogCi0tIAoyLjQ3LjEKCg==
 
-[1] https://lists.openembedded.org/g/openembedded-core/message/251510
-[2] https://lists.openembedded.org/g/openembedded-core/message/251511
+--===============2688813506505102636==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
--- 
-Best regards,
-Marek Vasut
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-bash-completion: FILELIST: removed all items "/usr/libexec/dbus-bash-completion-helper /etc/bash_completion.d/dbus-bash-completion.sh"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-bash-completion: RDEPENDS: removed "glibc (['>= 2.44+git0+f715e9491c']) dbus-lib (['>= 1.16.4']) expat (['>= 2.11.0']) glib-2.0 (['>= 2.90.0']) dbus-glib (['>= 0.114'])"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-bash-completion: PKGSIZE changed from 35449 to 0 (-100%)
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-dbg: PKGSIZE changed from 988224 to 883504 (-11%)
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib: FILELIST: removed "/usr/lib/libdbus-glib-1.so.2.3.6", added "/usr/lib/libdbus-glib-1.so.2.3.7"
+Changes to packages/x86-64-v3-poky-linux/dbus-glib (sysroot):
+  /usr/lib/libdbus-glib-1.so.2 changed symlink target from libdbus-glib-1.so.2.3.6 to libdbus-glib-1.so.2.3.7
+  /usr/lib/libdbus-glib-1.so changed symlink target from libdbus-glib-1.so.2.3.6 to libdbus-glib-1.so.2.3.7
+  /usr/lib/libdbus-glib-1.so.2.3.6 moved to /usr/lib/libdbus-glib-1.so.2.3.7
+
+--===============2688813506505102636==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="dbus-glib-changelog.txt"
+
+ZGJ1cy1nbGliIDAuMTE2ICgyMDI2LTA5LTI3KQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09
+CgpUaGUg4oCcVGhpcyBpcyB3cm9uZyB0b29sISBOby4gTm90IGdvb2QuIE5vLiBOZXZlciB1c2Ug
+dGhpc+KAnSByZWxlYXNlLgpCdWcgZml4ZXM6CgrigKIgUmVtb3ZlIGBHX0dOVUNfQ09OU1RgIGZy
+b20gYF9nZXRfdHlwZSgpYCBmdW5jdGlvbnMuCiAgVGhpcyBjYW4gY2F1c2UgbWlzY29tcGlsYXRp
+b24gd2l0aCBnY2MtMTYuCiAgKGRidXMtZ2xpYiE3LCBEYXZpZCBOb3J0aCkKCuKAoiBEaXNhYmxl
+IGJhc2ggY29tcGxldGlvbiBieSBkZWZhdWx0LgogIFRoaXMgaXMgYW4gdW5tYWludGFpbmVkIGJh
+c2ggY29tcGxldGlvbiBmb3IgZGJ1cy1zZW5kKDEpLAogIHdoaWNoIGlzIG5vdCBwYXJ0IG9mIEdM
+aWIsIGFuZCBhcHBhcmVudGx5IGRvZXNuJ3Qgd29yayBhcyBpbnRlbmRlZC4KICBGb3IgYSBkYnVz
+LXNlbmQgZXF1aXZhbGVudCB3aXRoIHNoZWxsIGNvbXBsZXRpb24sIHBsZWFzZSB0cnkgR0xpYidz
+CiAgZ2RidXMoMSkgb3Igc3lzdGVtZCdzIGJ1c2N0bCgxKS4gKGRidXMtZ2xpYiE1LCBTaW1vbiBN
+Y1ZpdHRpZSkK
+
+--===============2688813506505102636==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-bash-completion: FILELIST: removed all items "/etc/bash_completion.d/dbus-bash-completion.sh /usr/libexec/dbus-bash-completion-helper"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-bash-completion: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-bash-completion: PKGSIZE changed from 35449 to 0 (-100%)
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-bash-completion: RDEPENDS: removed "glibc (['>= 2.44+git0+f715e9491c']) glib-2.0 (['>= 2.90.0']) dbus-lib (['>= 1.16.4']) dbus-glib (['>= 0.114']) expat (['>= 2.11.0'])"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-bash-completion: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-dbg: FILELIST: removed "/usr/lib/.debug/libdbus-glib-1.so.2.3.6 /usr/libexec/.debug/dbus-bash-completion-helper", added "/usr/lib/.debug/libdbus-glib-1.so.2.3.7"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-dbg: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-dbg: PKGSIZE changed from 988224 to 883504 (-11%)
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-dbg: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-dev: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-dev: PKGSIZE changed from 50142 to 50051 (-0%)
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-dev: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-doc: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-doc: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-locale: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-locale: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-src: FILELIST: directory renamed /usr/src/debug/dbus-glib/0.114/dbus-gmain -> /usr/src/debug/dbus-glib/0.116/dbus-gmain, removed "/usr/src/debug/dbus-glib/0.114/dbus/dbus-binding-tool-glib.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gobject.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-gsignature.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-gparser.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-glib-lowlevel.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-gobject.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-binding-tool-glib.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-gparser.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gsignature.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gthread.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gtype-specialized-priv.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-bash-completion-helper.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gvalue-utils.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-gvalue-parse-variant.c /usr/src/debug/dbus-glib
+ /0.114/dbus/dbus-gvalue-utils.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gloader-expat.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gmarshal.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gvalue.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-gutils.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-gtest.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gproxy.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gutils.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gvalue.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-glib-tool.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-glib-tool.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-glib.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gtype-specialized.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gtype-specialized.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-glib.h /usr/src/debug/dbus-glib/0.114/dbus/dbus-gidl.c /usr/src/debug/dbus-glib/0.114/dbus/dbus-gidl.h", added "/usr/src/debug/dbus-glib/0.116/dbus/dbus-binding-tool-glib.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gobject.h /usr/src/debug/d
+ bus-glib/0.116/dbus/dbus-gsignature.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-gparser.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-glib-lowlevel.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-gobject.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-binding-tool-glib.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-gparser.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gsignature.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gthread.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gtype-specialized-priv.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-gvalue-utils.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-gvalue-parse-variant.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gvalue-utils.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gloader-expat.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gmarshal.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gvalue.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-gutils.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-gtest.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gproxy.c /usr/src/debug/dbus-glib/0.116/db
+ us/dbus-gutils.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gvalue.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-glib-tool.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-glib-tool.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-glib.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gtype-specialized.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gtype-specialized.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-glib.h /usr/src/debug/dbus-glib/0.116/dbus/dbus-gidl.c /usr/src/debug/dbus-glib/0.116/dbus/dbus-gidl.h"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-src: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-src: PKGSIZE changed from 597432 to 582099 (-3%)
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-src: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-staticdev: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-staticdev: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-tools: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib-tools: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib: FILELIST: removed "/usr/lib/libdbus-glib-1.so.2.3.6", added "/usr/lib/libdbus-glib-1.so.2.3.7"
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib/dbus-glib: PV changed from "0.114" to "0.116"
+packages/x86-64-v3-poky-linux/dbus-glib: SRC_URI changed from "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-0.114.tar.gz" to "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-0.116.tar.gz"
+packages/x86-64-v3-poky-linux/dbus-glib: PKGV changed from 0.114 [default] to 0.116 [default]
+packages/x86-64-v3-poky-linux/dbus-glib: PV changed from "0.114" to "0.116"
+Changes to packages/x86-64-v3-poky-linux/dbus-glib (sysroot):
+  /usr/lib/libdbus-glib-1.so.2 changed symlink target from libdbus-glib-1.so.2.3.6 to libdbus-glib-1.so.2.3.7
+  /usr/lib/libdbus-glib-1.so changed symlink target from libdbus-glib-1.so.2.3.6 to libdbus-glib-1.so.2.3.7
+  /usr/lib/libdbus-glib-1.so.2.3.6 moved to /usr/lib/libdbus-glib-1.so.2.3.7
+
+--===============2688813506505102636==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-dbus-glib-upgrade-0.114-0.116.patch"
+
+RnJvbSBmOWVjYWEyMjdlOThhZGYzYjdmMjYxMzYxYjQ0Y2VhYmQxNzUzOTMwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IFN1biwgMjkgTm92IDIwMjYgMDU6MDc6MDQgKzAwMDAKU3ViamVjdDogW1BBVENIXSBk
+YnVzLWdsaWI6IHVwZ3JhZGUgMC4xMTQgLT4gMC4xMTYKTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVu
+dC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5jb2Rp
+bmc6IDhiaXQKCmRidXMtZ2xpYiAwLjExNiAoMjAyNi0wOS0yNykKPT09PT09PT09PT09PT09PT09
+PT09PT09PT09PQoKVGhlIOKAnFRoaXMgaXMgd3JvbmcgdG9vbCEgTm8uIE5vdCBnb29kLiBOby4g
+TmV2ZXIgdXNlIHRoaXPigJ0gcmVsZWFzZS4KQnVnIGZpeGVzOgoK4oCiIFJlbW92ZSBgR19HTlVD
+X0NPTlNUYCBmcm9tIGBfZ2V0X3R5cGUoKWAgZnVuY3Rpb25zLgogIFRoaXMgY2FuIGNhdXNlIG1p
+c2NvbXBpbGF0aW9uIHdpdGggZ2NjLTE2LgogIChkYnVzLWdsaWIhNywgRGF2aWQgTm9ydGgpCgri
+gKIgRGlzYWJsZSBiYXNoIGNvbXBsZXRpb24gYnkgZGVmYXVsdC4KICBUaGlzIGlzIGFuIHVubWFp
+bnRhaW5lZCBiYXNoIGNvbXBsZXRpb24gZm9yIGRidXMtc2VuZCgxKSwKICB3aGljaCBpcyBub3Qg
+cGFydCBvZiBHTGliLCBhbmQgYXBwYXJlbnRseSBkb2Vzbid0IHdvcmsgYXMgaW50ZW5kZWQuCiAg
+Rm9yIGEgZGJ1cy1zZW5kIGVxdWl2YWxlbnQgd2l0aCBzaGVsbCBjb21wbGV0aW9uLCBwbGVhc2Ug
+dHJ5IEdMaWIncwogIGdkYnVzKDEpIG9yIHN5c3RlbWQncyBidXNjdGwoMSkuIChkYnVzLWdsaWIh
+NSwgU2ltb24gTWNWaXR0aWUpCi0tLQogLi4uL2RidXMve2RidXMtZ2xpYl8wLjExNC5iYiA9PiBk
+YnVzLWdsaWJfMC4xMTYuYmJ9ICAgICAgICAgICAgIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEg
+aW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWNvcmUvZGJ1
+cy97ZGJ1cy1nbGliXzAuMTE0LmJiID0+IGRidXMtZ2xpYl8wLjExNi5iYn0gKDk1JSkKCmRpZmYg
+LS1naXQgYS9tZXRhL3JlY2lwZXMtY29yZS9kYnVzL2RidXMtZ2xpYl8wLjExNC5iYiBiL21ldGEv
+cmVjaXBlcy1jb3JlL2RidXMvZGJ1cy1nbGliXzAuMTE2LmJiCnNpbWlsYXJpdHkgaW5kZXggOTUl
+CnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1jb3JlL2RidXMvZGJ1cy1nbGliXzAuMTE0LmJiCnJl
+bmFtZSB0byBtZXRhL3JlY2lwZXMtY29yZS9kYnVzL2RidXMtZ2xpYl8wLjExNi5iYgppbmRleCBj
+NjgyNGQ1Njg4Li42MjQ0ODE1ZDMwIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtY29yZS9kYnVz
+L2RidXMtZ2xpYl8wLjExNC5iYgorKysgYi9tZXRhL3JlY2lwZXMtY29yZS9kYnVzL2RidXMtZ2xp
+Yl8wLjExNi5iYgpAQCAtMTYsNyArMTYsNyBAQCBERVBFTkRTID0gImV4cGF0IGdsaWItMi4wIHZp
+cnR1YWwvbGliaW50bCBkYnVzLWdsaWItbmF0aXZlIGRidXMiCiBERVBFTkRTOmNsYXNzLW5hdGl2
+ZSA9ICJnbGliLTIuMC1uYXRpdmUgZGJ1cy1uYXRpdmUiCiAKIFNSQ19VUkkgPSAiaHR0cHM6Ly9k
+YnVzLmZyZWVkZXNrdG9wLm9yZy9yZWxlYXNlcy9kYnVzLWdsaWIvZGJ1cy1nbGliLSR7UFZ9LnRh
+ci5neiIKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJjMDljNWMwODViMmEwZTM5MWI4ZWU3ZDc4M2Ex
+ZDYzZmU0NDRlOTY3MTdjYzE4MTRkNjFiNWU4ZmMyODI3YTdjIgorU1JDX1VSSVtzaGEyNTZzdW1d
+ID0gImUzZjNkNDQ4N2UyODgzODAwNzcwZWQ1ODk5ZWQxMTFiZGM0YmE3MDU2YWYzNGEyNTVjNGM0
+NmFkOGEyNDg2ZjMiCiAKIGluaGVyaXQgYXV0b3Rvb2xzIHBrZ2NvbmZpZyBnZXR0ZXh0IGJhc2gt
+Y29tcGxldGlvbiBndGstZG9jCiAKLS0gCjIuNDcuMQoK
+
+--===============2688813506505102636==--
