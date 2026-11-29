@@ -1,129 +1,131 @@
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.16240.1795973282141813905
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.18247.1795980084953158128
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 09:28:02 -0800
+ Sun, 29 Nov 2026 11:21:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=HjTY+vBH;
- spf=pass (domain: gmail.com, ip: 209.85.219.49, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so84583176d6.0
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 09:28:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795973281; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mv9+wI9Uk758cxrBYMs4U4LeQO4rYr0d1bGN3Ezi3cvkZOma/EIm1SKkAjBPbhkpV1
-         DDhG0uiavRjajEAOQX/H7WwyPRv+WjPmE73aIb25ntmk/D59RwuOT6DcldqCtWpMsHmh
-         GVd0m+/UF3WGPSUOwVcKXqtfJd5cV8I3CTK6Pi78zcqxO133Y49Sl44W6abn1dxQMshu
-         Oql/w+Uo/Oc0tPlqrtGA8W2CHEyTBlvaKLA3whPIkQ2KsCyjSK4zY23DsMSAfwNER8aX
-         PkdQq6Pe9+o3EZuCLWAykceWiEwBQTpXf/M8ky/Ru38qzTKFaFnWlITgH5og2M+BS+9c
-         C6Mw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=mKFpOcVYNZ0f93Y2FE1S/3vh4Nit3KgbdUFlI+n1KVs=;
-        fh=5DhW9xL1ziXTsF9REZsbZ5g/4qqhvKH6kKTi1CUm2gQ=;
-        b=fNl2byEQALZGfxnLWvodR0x/ju3xkCXZDx2cilBVJ+EoIslS+E8cPLsxsSHQFdyViF
-         ZBEgl3/3JWIhpBZ4X6S9I46zuaraXzoMkR4YtGqrHYt1mJq7bUXYkEntVKlWCO9Ej6MC
-         /YaoK1enM790LexxuFfmPOSp2zpJuXn6blWakE0rltSEOFAPYCx/CfgScRhI99xKlHV6
-         DF4o3J6lsTxqcQX27svWPA/C95bIfxHBYY8qk5hjRewZ4EXtaulQfLFGJ1SY3PZN8E/J
-         5tUXKdgsgmvYMavqnJ5pjlrnbpPwwDQOMjeZn2/rvrWaIYTh2Vi1lXhnawy/U8Vf4J9n
-         UVBg==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@konsulko.com header.s=google header.b=t3a9h/vF;
+ spf=pass (domain: konsulko.com, ip: 209.85.210.182, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a594d313a3so6362358b3a.1
+        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 11:21:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795973281; x=1796578081; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mKFpOcVYNZ0f93Y2FE1S/3vh4Nit3KgbdUFlI+n1KVs=;
-        b=HjTY+vBHOqmufqP3rcaU+ibG2qWNezMHDbP1YOxy1US0wi3HnPpd65OTNcividgJZo
-         aerfodErzeuISghOtaV6dzhIs/MxuSPAJCE1IgjzdE+pA17mh99MGz0B//T/fnTPVA7g
-         9dfBSXu7lIgOrzDmjhXs5tpXkGuseOxvqx0IaZTmbXjhkhZNWxLlMu37EXAgGY9IyaHp
-         f9pH81Cfg7bQeuLXrKnMx1cqd0vNbVLqYzEZyaE1eHWwWE/oR7Ro8PaEE6lOXziRc6qZ
-         MtnhemA/fB5oJQZNQdJtE9hqRnw/AhYX26i6XFjVUyBa6L+iiU5+D8jPMjF0KYXL5pYh
-         afCA==
+        d=konsulko.com; s=google; t=1795980084; x=1796584884; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z0S9oqsmmQqiTG+3Y+rWlj+/6ttGf2CS2f6vBNNpDgM=;
+        b=t3a9h/vFVy6f7EgwHyfCPbQVu6iaURke1O3oAd+5q4OqQDkimHkBlHyn+Szmn6YRCg
+         FxhYPALEKtWpeSJ9xuMSuUnmc+1lbq6btbPGaOEbNUrSoKjb/0LypBxs6arfCN9MDZIt
+         KeihpTva5jPDjuYa62lZonPFkH1o81xTS7+Zs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795973281; x=1796578081;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mKFpOcVYNZ0f93Y2FE1S/3vh4Nit3KgbdUFlI+n1KVs=;
-        b=j7QI7RBqyc2VYaeDiO0Qv1KZygY8xXMOgWne1L1KHdaYYZV3WLlXirR4PpRTSjweMB
-         oQY67X8GOLRPtGA88CQJhUObPXTLdCq1P3f4fqMdaHv9z6QAFn/Mgf0ViV5Q22z70yTw
-         l7PMwLItFWnmmLTbuKaW96/7TEaY9OEOV2RGpY0K9Zxl8xk886BgV88kcK1DDYU+ekU/
-         d7DI+2w1JtsRTbXvLCSgRf8ey6RcN+jJwuARRDxTI8JHpFQqBEV2zT7+1Zy7xwzy0evw
-         GyT7hkZZBfnVlFSwsw7iOJZ0DEJACFNn/M2pk8amx+TYGEXPxmRGOGFC2Obz7VoO8Lsc
-         K9nA==
-X-Forwarded-Encrypted: i=1; AL+hErGEoXat/KEe4Oi3y37Ffkanzq9yBh4sHtVV4/GU4tMzTWuDLpQnV+a9l7sINYaW5JLj48TexxNDiYAADgCYj4qJ8g==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z/sb8KNrNyO0+/WyRFEMae3d5/GSc27DGOATlu/1CTOS2cH7yvv
-	qPYtCh7SHn+dwbbLO6oO7IZLrB/nHG1QqRNymrT4h5MQmtorqMrmvFFGefd0gmshtdt09bISs7M
-	Dy7N1MjyOs/aYNNOGFynQ2Nr5eHci3Rg=
-X-Gm-Gg: AZFdTZdMW1/cjO6k4PY5uX8xcLYVJVTrWR5pVtWebNl/rp0bDqnaD8zjO0cg3+ZTvfH
-	jhoI7alMtU0edEHGKe+g229qg904FuTQK6F6WUfrcI9Wyu4RsZwHxr9YxlL00hepdEVlnyHEesk
-	e/8hE2zwRI/2A/iH4oFtAEQ/mCZ4K5wQAfp8bzZ6kzQw61tMUyeXJDWjNpHK1qTX5t8xci4HuKP
-	pEWDu8IGAry+iaQThJV+JGRg75eDEF29qJcL+JUdiQloCpvXTjwIIp7ZL1JsXNGNB0jdiwcTkDA
-	+22rP68jN+NZ934Pl1fbExMTKi0i3nPHTGXEsgrdox+ReZhIHFAIgWr7yncS2KvBj69/jlz7jl4
-	pVvm2wEzNHeBx3WQueCnyj9/nreLwVWuvkqAG7PNeWKBCJ6+fZ2IWhjrAvcAoJsavzLEGbgw=
-X-Received: by 2002:a05:6214:8584:20b0:921:1829:be87 with SMTP id
- 6a1803df08f44-92134aff0d4mr433552656d6.29.1795973281141; Sun, 29 Nov 2026
- 09:28:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795980084; x=1796584884;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z0S9oqsmmQqiTG+3Y+rWlj+/6ttGf2CS2f6vBNNpDgM=;
+        b=XdD7G7cVSgkiQtQo6RmxPzhRvVee03/atFcHY0jb5Xxy09C8z04DuikifvA6MetW3B
+         FiwO8HEBXSONA6kYyDP+mq8xPo5wLFpXFfdAtFPab3hpuj8F174yOXgtAd55FNpjiEhD
+         t9Y0xkN/ulXnCf+n2qEbTqaLlmclvTgfXqnR0bSvH70BoVpjuvP+bCAPMMYTste9S5WT
+         RPQkyhV+gMqxnab9I5NxatM7xkCiZ2vi4IW8ukHKaNT2nstvxNnrsNZnWeqZeaDnJG1A
+         bgCatWKcCF0ScjOGO75jlhTpEDoO2FyNLoOdcA3UfCj8AtKbc2ugEZdMUlt9+XIC4gJH
+         asRg==
+X-Gm-Message-State: APuU4Z+RsrxgE+kcJPOMI72Wog0Yy0E6I+JS242MPsPgC65n/9nftIT7
+	j6FzAXiTkR3U9erRI0pVYdEz/zhHCYvrmTl5QqzttcDWgWUnCoV6cfp6hSUKG9iqq6nJnEYX8lD
+	p3/6xYW4=
+X-Gm-Gg: AZFdTZfvj7KzpYVmJop+PJtcoc/vViip9o0GIN4R6KVaVrzftr4WkvNtTBfkjoVgGNd
+	Mu71i5QgPQ4MKChqolONzhYnkHjCqOIlwkLwLyF+IhDbWUqW8BvBnpDvhGIhCzHe3oWi0ysifc3
+	5rl9rOyTLPJ+0Cw2i1FMnyxf/vKeIceL8X8g6oKFO/Ja0eouKJ2wtKvXSml3+Eu2mo6/Z7XdqlU
+	uJ6Yg+Q5Xs6rM3H4lx+GHrc0/C618J6cic0vNwQkYJfXW7mUftEgB68Z416N4fEo/kR6jJWFK0K
+	6vZKxAsDto8CWYFZFovy5w17cDIiGibyKvrRgCDQtKs72yLIcFMFUxgDMX/qm4PrDwrN3XAk/vt
+	ng9dnBw/+qbpsFGZNB8SFcFLIcWPdi691Xj6siRRfY5B6dtf23+AbWAQjQ2bPL2ZItoWBeHaUU9
+	iiDszxCQ9dxXP5wQ7wkbUTeUmIPc9Bx6sgXifq82O3YXZouo0/qespWTiBnw5l8vnzVEkaobOQm
+	EBXLA1Bu9WS2aQfPREEqObyRbGtfyxc/k6mBtvw7B7c1wEwxjhl4aQxFRXwK9AzfqXVx/TgcFoY
+	/9vO9BoS2gnGcvAFgDWv70nOV5ZpRwSmYCAZ03kifPELuFRz8rkKHGfTRyLyGk4NcLGPLCjylO1
+	vL+qdkiqa0L2OxgAeeXZtGSARRvqbeiZ/2xMUBDoy7wiQOiiJU502ScKtQZOTFRmwbNg9V3qfX6
+	USiapYnljpc0USlQ==
+X-Received: by 2002:a05:6a00:1791:b0:8a0:7ba9:93a8 with SMTP id d2e1a72fcca58-8c87c387ee3mr28776487b3a.23.1795980084285;
+        Sun, 29 Nov 2026 11:21:24 -0800 (PST)
+Return-Path: <tim.orling@konsulko.com>
+Received: from localhost (c-24-20-171-118.hsd1.or.comcast.net. [24.20.171.118])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873b278f0sm16268048b3a.51.2026.11.29.11.21.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:21:23 -0800 (PST)
+From: Tim Orling <tim.orling@konsulko.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Tim Orling <tim.orling@konsulko.com>
+Subject: [PATCH 01/11] python3-click: allow building with flit_core 4
+Date: Sun, 29 Nov 2026 11:21:04 -0800
+Message-ID: <20261129192114.12997-2-tim.orling@konsulko.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261129192114.12997-1-tim.orling@konsulko.com>
+References: <20261129192114.12997-1-tim.orling@konsulko.com>
 MIME-Version: 1.0
-References: <20261128174750.1470765-1-khem.raj@oss.qualcomm.com>
- <CANNYZj_Og04TCsh2AHu4a5iTvi4FTtU-05FjfT+N1BEDp2uPXQ@mail.gmail.com>
- <CAMKF1spaJRopSSXPAxQrRid4+N3j7f-PQzDtjNsFYDS-OT9ruQ@mail.gmail.com>
- <CAMKF1sr_5JLq6QnR_+y36ZPX5UkaZvuiCD_XY38MuWCsa-LYWQ@mail.gmail.com> <18EC93E16142486E.2062891@lists.openembedded.org>
-In-Reply-To: <18EC93E16142486E.2062891@lists.openembedded.org>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Sun, 29 Nov 2026 18:27:49 +0100
-X-Gm-Features: Aa3M54prW9lD94FGa72G_175aDfn5gutfKWlk1u9L9Rk517foIaII-dW50vgi1E
-Message-ID: <CANNYZj-Li-7R3UYuwWF0SeC35xL7o2m1xBxHvvSfZn2ML=2dAw@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] avahi: Mark the upstream version as unknown
- until 0.9 is released
-To: alex.kanavin@gmail.com
-Cc: Khem Raj <raj.khem@gmail.com>, Ross Burton <ross.burton@arm.com>, 
-	openembedded-core@lists.openembedded.org, 
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Content-Type: multipart/alternative; boundary="00000000000072d91506616d9d99"
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 17:28:09 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251534
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 19:21:30 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251536
+Content-Type: text/plain; charset="utf-8"
 
---00000000000072d91506616d9d99
-Content-Type: text/plain; charset="UTF-8"
+Relax the flit_core <4 build requirement to <5. The project already uses
+the [project] table, so nothing flit_core 4 removed affects it. Upstream
+declined the same change, as for the other pallets projects.
 
-On Sun, 29 Nov 2026 at 18:22, Alexander Kanavin via openembedded-core
-<alex.kanavin=gmail.com@lists.openembedded.org> wrote:
+Tested by building with flit_core 3.12.0 and 4.2.0.
 
-> So we could perhaps change that logic to have the alpha/beta/rc exclusion
-> only in the default regex (or not at all), and fix up any fallout. Avahi
-> would be the only beneficiary though, so I understand if you don't want the
-> hassle.
->
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+---
+ ...toml-allow-building-with-flit_core-4.patch | 29 +++++++++++++++++++
+ .../python/python3-click_8.5.1.bb             |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 meta/recipes-devtools/python/python3-click/0001-pyproject.toml-allow-building-with-flit_core-4.patch
 
-And even then there's a mismatch: upstream tags 'v0.9-rcN' (using dash) but
-we set PV to '0.9~rcN' (tilde, to avoid the version-going-backwards issues
-when 0.9 finally appears).
+diff --git a/meta/recipes-devtools/python/python3-click/0001-pyproject.toml-allow-building-with-flit_core-4.patch b/meta/recipes-devtools/python/python3-click/0001-pyproject.toml-allow-building-with-flit_core-4.patch
+new file mode 100644
+index 0000000000..5b87c2bcef
+--- /dev/null
++++ b/meta/recipes-devtools/python/python3-click/0001-pyproject.toml-allow-building-with-flit_core-4.patch
+@@ -0,0 +1,29 @@
++From: Tim Orling <tim.orling@konsulko.com>
++Subject: [PATCH] pyproject.toml: allow building with flit_core 4
++
++flit_core 4 only drops features this project does not use (the
++[tool.flit.metadata] table, sdists from VCS and --setup-py), so
++raise the upper bound to <5, as the flit 4.0 release notes suggest:
++https://flit.pypa.io/en/stable/history.html#version-4-0
++
++Not submitted to click: the Pallets maintainers declined this change
++for Jinja (issue #2232 closed as not planned, PRs #2231 and #2233
++closed), and click pins flit_core <4 the same way.
++
++Upstream-Status: Denied [https://github.com/pallets/jinja/issues/2232]
++AI-Generated: Uses Claude Code (Claude Opus 5.5)
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++---
++diff --git a/pyproject.toml b/pyproject.toml
++index b41d72a..0955bb2 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -60,7 +60,7 @@ typing = [
++ ]
++ 
++ [build-system]
++-requires = ["flit_core>=3.11,<4"]
+++requires = ["flit_core>=3.11,<5"]
++ build-backend = "flit_core.buildapi"
++ 
++ [tool.flit.module]
+diff --git a/meta/recipes-devtools/python/python3-click_8.5.1.bb b/meta/recipes-devtools/python/python3-click_8.5.1.bb
+index 29cf0714d0..fa511450fd 100644
+--- a/meta/recipes-devtools/python/python3-click_8.5.1.bb
++++ b/meta/recipes-devtools/python/python3-click_8.5.1.bb
+@@ -8,6 +8,7 @@ HOMEPAGE = "http://click.pocoo.org/"
+ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=1fa98232fd645608937a0fdc82e999b8"
+ 
++SRC_URI += "file://0001-pyproject.toml-allow-building-with-flit_core-4.patch"
+ SRC_URI[sha256sum] = "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4"
+ 
+ inherit pypi python_flit_core ptest-python-pytest
+-- 
+2.47.3
 
-So forget it, let's just take this patch :)
-
-Alex
-
---00000000000072d91506616d9d99
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr">On Sun, 29 Nov 2026 at 18:22, Alexander K=
-anavin via openembedded-core &lt;alex.kanavin=3D<a href=3D"mailto:gmail.com=
-@lists.openembedded.org">gmail.com@lists.openembedded.org</a>&gt; wrote:</d=
-iv><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"gm=
-ail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,=
-204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"=
-gmail_quote"><div>So we could perhaps change that logic to have the alpha/b=
-eta/rc exclusion only in the default regex (or not at all), and fix up any =
-fallout. Avahi would be the only beneficiary though, so I understand if you=
- don&#39;t want the hassle.</div></div></div></div></blockquote><div><br></=
-div><div>And even then there&#39;s a mismatch: upstream tags &#39;v0.9-rcN&=
-#39; (using dash) but we set PV to &#39;0.9~rcN&#39; (tilde, to avoid the v=
-ersion-going-backwards issues when 0.9 finally appears).</div><div><br></di=
-v><div>So forget it, let&#39;s just take this patch :)</div><div><br></div>=
-<div>Alex=C2=A0</div></div></div>
-
---00000000000072d91506616d9d99--
