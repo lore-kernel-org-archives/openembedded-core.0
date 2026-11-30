@@ -1,190 +1,100 @@
-Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.3])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.29073.1796031261635003231
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.29655.1796033335432658798
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 01:34:22 -0800
+ Mon, 30 Nov 2026 02:08:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=SSDpesJ3;
- spf=pass (domain: siemens.com, ip: 52.101.69.3, mailfrom: peter.marko@siemens.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UhLPr2C3p3I6kFeM5KclHb3cAoTsFgVrzHRRbqNCN9Az46FDVWZYapeGXj7cb1BxtqEFly1WY9/8asMO/jHf07qvSZagLh/ibiC6KpxsfZ5OOgja3M29oJdv31rhPazv6bTy1b+T1FYyLBQPX5id7N0U3tR64GdOe4ooTfI9nvqTBa78QgpxuKTUglXWdWhpAUEhat0LzTjsiVccEyIjrFQSNAvAb31T3AEoth+D4Kkd4gzAh/ihyaBmPsWagquGlWa4M/DwaMdryUTmA8NbpBYgrtn/xZkFT1BdWcGcOy7wmmKRFjVXogs2myqwpUTpIRV/SB/W61TMot4mMOqnWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sNQFqzDUrfVLMOnukD3dVBX4Ddq2U+zsqGszv/ph+vg=;
- b=vqommZU7hVUHThtF+yPxEc/AhbJAk6e89KGtHW/wq0CsMmM9HdjOSEkuQgiIOg6EbcLwDtfxMsRrLHsnogiG53AoQa4GxiTdQQH5tnqthNFCm0L3QStD4NMe+FU/S/BfF9bZhAnQJAYAFGuaYeLHqBnAgVIRPG1JtgN7KwhJ7yxZqg0skepX6Ni7cxOWbSKjA5FJax2FZGzK+wukhImCGXKs4bxurzj7uZyqA3pQF5OgwfybdNTDHr4cqneIqV/fJxp3V0CTGRJEz/q1dpftAG44BRROnHxVJEEuWyfhAhzmIF6RZ9ugi88X0XqCpsy1Y9WZxeT236An2A8AQ09Zvw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sNQFqzDUrfVLMOnukD3dVBX4Ddq2U+zsqGszv/ph+vg=;
- b=SSDpesJ3y5InJPjl97mCHiQfINr/BM/d5aeghhDmm3QUFiILw/s/ImlAeh77hbBVMMqRn/ajFBovdA6J7Xjqg+W/s5lRCLHjSMPeNY2yY4Rord5NDzHBSWIdn1au7g2E+0BZyuY+pBbpjEkYn1+U+YplI6//g09LEgE1/xQ83W/001it+EXoVmhceAzQ2YG1x2NTg3AsiJDl/4CSur5Fz9IdX0JlPsvfWbV2NbqZDgw/y4GceLJXF82DM2kpC+Lnx3e5lXWpzEIBmPsUVPSkac8p46KJ7tKStIbu8s6Bm6RkLT4MZWD7MDpKANjfawGcTeq7uKucgJWJfQboCbnKlg==
-Received: from AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:420::16)
- by PAVPR10MB7515.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:2f6::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
- 2026 09:34:14 +0000
-Received: from AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a905:57e5:8858:d008]) by AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a905:57e5:8858:d008%6]) with mapi id 15.21.0688.008; Mon, 30 Nov 2026
- 09:34:14 +0000
-From: "Marko, Peter" <Peter.Marko@siemens.com>
-To: "antonin.godard@bootlin.com" <antonin.godard@bootlin.com>,
-	"openembedded-core@lists.openembedded.org"
-	<openembedded-core@lists.openembedded.org>
-CC: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: RE: [OE-core] [PATCH v3] zstd: add bench, compress, dict, trace to
- PACKAGECONFIG
-Thread-Topic: [OE-core] [PATCH v3] zstd: add bench, compress, dict, trace to
- PACKAGECONFIG
-Thread-Index: AQHdgKymMp+pE4HeKESCp3pbl519ebdGWaDg
-Date: Mon, 30 Nov 2026 09:34:14 +0000
-Message-ID: <AS8PR10MB5073FC237375C28420C30478FD4E2@AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM>
-References: <20261130-zstd-1-6-0-v3-1-b3664570bd09@bootlin.com>
-In-Reply-To: <20261130-zstd-1-6-0-v3-1-b3664570bd09@bootlin.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_ActionId=a5bf54fa-e730-46e4-962b-f8571114a7be;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_ContentBits=0;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Enabled=true;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Method=Standard;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Name=restricted;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_SetDate=2026-11-30T09:30:50Z;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_SiteId=38ae3bcd-9579-4fd4-adda-b42e1495d55a;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Tag=10,
- 3, 0, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AS8PR10MB5073:EE_|PAVPR10MB7515:EE_
-x-ms-office365-filtering-correlation-id: 0fb13d1a-b15b-470d-6a59-08df4ec518ce
-x-ms-exchange-atpmessageproperties: SA
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|55112099003|38070700021|10067099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261026140227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261009223027099003|6133799003|18002099003|22082099003|11063799006;
-x-microsoft-antispam-message-info: hjEXe/kGHwphXAO0HxBbJ/JQY5URf4i2DVuJ+Ugo16CQtwsSOTYBoPrrLN8k2xqnx2BtvmqZHsReY9dKYkG4b5/32kxuQV36/PStF8SXgd+Va3u/582x6t+KSRtxaB8ZupPMgH2FyEvwk/PiQG1V1/ZjhvOij6CJuIoO8hX/PhaS007ciA8y1hqzNiJ7XKpuwfK9O+xOImHTgKLQrmQp0FObRuk/2ed5HTKaRhC4legq8bMxj9WutglSJE5H2muSP+frTcM7whneV7dsst0IDtORz2npGSmCJGg4ZCPYEe+izBJtoN9VYer8NFJolObkFI5mJN+A3CAZfLifJaXrTSp3rzIzpO5y4BBvpvHgrGlvI2JiQkqRKYkD1uNlMR02x6ZUbiuYEgT7rWNUFDlQlfQhf2ZQ+dgJBkX/ybW6hUQzCDBWzL/ZtEW/mJdcDfSB81FFtvhigNhzwyua0OdkRnLT+ATNTHUxgYv+B8zdG8Ges4l79oahoL4ERILChDivU8ZIUBlExOFJuawC2+hm1Majulj2/QBfW20B4LtDm5fH1nLNXuDzqkb34Fa0ACwdEz8ATZU+wZGlBwPGQzRULx0pE+OP4LCX88J7Z/3upXz4oolM+4bnC4D6nTjR0Z80S+6EGuJj3n7QvkQR3PdSlT2Pcd9aRUcl40ce6/xuzgI=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(55112099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261009223027099003)(6133799003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?MXR5alNOU1BUNWp1c1habU1NMExOUWlnOStLUnFLcFNNL09jcENsUDlmSGlj?=
- =?utf-8?B?SXZlSVY2SkU5RERDWDN6UjhyU255a3N0ZXNmRzcrUFRpRFdCN3U5akl3U3ZL?=
- =?utf-8?B?cWtNMGxSb0xJNWJPOVVUeDJ5VjRZMysvci92dTBrL01CaGJaaUtBWW5mSjZt?=
- =?utf-8?B?QUlxODF1b0pmNnJNY2dDcUVFYXVjbXVhT3BGMmxBWEQzMnBIT2NZZGIwMStZ?=
- =?utf-8?B?dkQxeGJRSlBwanVMNFJFRWVWYzNpUzEyMHhWYjNNTW02WVJJNDl0MU56Yits?=
- =?utf-8?B?REx6RjUrTkY1U2FaU2k1Tm5JeUViUmhLNVpvRU5tcGpxVzFpZm01aHpQSHhZ?=
- =?utf-8?B?cFZpa0VHM0FnS3IrcE9OQ0RkbXE5YWJ0SHBvOWhxOFZjdHkyeTVMSUFjakxO?=
- =?utf-8?B?QWNhbHJGaVMvRWlIMjdsRFJWK3U0b2hHMU9PZjJ2bWJ1WTNuMnNQK0FkQTRt?=
- =?utf-8?B?OHBMT3gwNlFXVTcwaVo0akVXb3FhNkE0MXhxQ3JNbCtyTTVIYzIrb0dLZzBz?=
- =?utf-8?B?Q2R0QjhYSXBJZlRBb2hGbmNwTFJmRjZxUXI3QU4vZ0RFRGRUdjYycm1OLzIx?=
- =?utf-8?B?V21ja2tKN1JMZUpXbEs0Q3pkdFE4Y25pcFBibDJ6QisvMisyeGU5Z1BYUmNQ?=
- =?utf-8?B?bGdJYkEvV0pTRVpNQ0hrbnFmUUZLSlZVcnhJRDViYjg2U1FFNlVDRnVPOHQv?=
- =?utf-8?B?S0plRk4ranM0bHVWSjlCSndVdWRETEUwOGFrc1kwYm9ENzFVcnBuZ0VVV0x4?=
- =?utf-8?B?MnBqSDVhS0R5cnhGLyttUFZmWU9xc2ZuVVYvL0dNKzdxVWxHNCtyU0c5NVpJ?=
- =?utf-8?B?TTNCOXZrSWpUaDhKQ08wWmdnN0ZLMlMzL2UwOHpwcmJubjF0M2ZiS2txbjFN?=
- =?utf-8?B?YjZsM21YZjY3Zzk2cUFUSFBNU3BwTmNULzJ3azErdXNzaWJkellWd1B2bW5i?=
- =?utf-8?B?VVl2YXpMV1NmeFREdzZTN0oxQTNLOC84QWJhSVhiWEIzWlpuYnJaQ3BDak1n?=
- =?utf-8?B?RU9kQm9yOTlYeldNV0J2am5nM2o2T3pQWEJUOUppMmhNUFhUSTZFVUxTbHVx?=
- =?utf-8?B?TlVVUEt5R0psQjB0bGRaSEU0SFBJc0w2YVB0OXJmbjNDSmhoMGxYamhZSEwr?=
- =?utf-8?B?dUk4ckk5VzJsNWVuSFNmN2JleXZpUEM1QlFvN3pFSzdjay9BcVRvc0ozVTJQ?=
- =?utf-8?B?bzc3WmI4YVJuVFZNL3AvYUtlQm9EWWhEMi8wc3Q3MDRkUFVabi9WbWxYZ09R?=
- =?utf-8?B?SWxNYU1HNnhZQk55OS8va2NRMVlRei9pZXN4SmxKd2kyMjcvQkx4c0ZzTnB6?=
- =?utf-8?B?VXRCV1JzcDJ4TENLbE1FUWdSaTVyUnl1dGFvdXliZnFHRysvenVRZ1crYXg1?=
- =?utf-8?B?K1Nzb21zQXJsdjZiNkp6QW1nQk9hWDhML2Z6OWZnTGxQNUQxVHVTT1FPZ0FW?=
- =?utf-8?B?c0tUTWpXeGh2Y05BSE1ZZ0ZVdmc0bXUrM2gyR0VhcXgwN1lKOTFGRWNpdUFw?=
- =?utf-8?B?TlE3UDVwaCsrSW1YMHZwR0wxWnZvb2hxOFVJMnY1cVZIdG9uellZemFxMk9s?=
- =?utf-8?B?Vm1QUXZWdmdGQ0JNUnZrdmxJdWdTZUV2MmRaaFlxY21RYnB3ZmhjS1VpemM1?=
- =?utf-8?B?ZU1pOCt1WnRXeWhJYmxGemJyTDhtb0tvZVRDVVJyWk1QTHJIY3BWYU5tclBF?=
- =?utf-8?B?ZCtSTFJDc0tDME9VcmF6ZC9XZUs2NkhsV1d5a1l4aWRQTGgvY3BjR2gyUWUy?=
- =?utf-8?B?OTZvRUNUTS90YzZqYVZSK0pwSUp3bFNCMjlvaWtUczJ1aFVJUlNDRFl4QVZm?=
- =?utf-8?B?OVRuUTROUHAzMXpuQmRndWZjWm9LQzdkUzNudHNndHZkV0JCTU9pSmFPVVZQ?=
- =?utf-8?B?R1FpanBXMGdXRmE3OFhmcVFJVXVKUC9vd2ZCQjhVV0NPT3NiempFd0UwbjZv?=
- =?utf-8?B?YjVQamFuelRJcWJLZWpDQk9nL2RSMCtJVmZnYnE2R2xNMjJpVmJKUkMySUFF?=
- =?utf-8?B?d29rQWhiV0N3TWRyMDdjS01DUnMxaGR0SDRRRDU3WDJ1Z3l0V3g0YzgrYkl0?=
- =?utf-8?B?aTRQQVhCZE02N3BlaTYvZUlNY1NYOEY5NExadjVncnR3WmdRTFcyOXBPOHBU?=
- =?utf-8?B?K2JGL3lxWitkd0NFbGZvWVp6S01HeE93VEYrS2JxQVRIbXU2bmNtNlhBZllD?=
- =?utf-8?B?Y3hDd1l6cGJFRFpCUjZMT2JpVzJJdzZjNExRZERYWnBpN3pVYlhidmVsay9i?=
- =?utf-8?B?Q1NNeXREenFycW5pWVB1VzQ4dVkwemduUEZyVXU4NSt3UHk0c2NaelRVK0cz?=
- =?utf-8?B?ZDYwaTA2ZSsxZHNSS3orT011RlVacUVxOVlHOGNwcURMNHVmcmpuQT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
-MIME-Version: 1.0
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0fb13d1a-b15b-470d-6a59-08df4ec518ce
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 09:34:14.1557
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: NygGRqqJhpJB2eoRm11YCKQETS6Ufb/t2RVZgbrtUKr0+HZNqtNoO1dmqtlcKIRY36G4k10BHcaAoG/QtDj1lQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7515
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=0LXNnp9O;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id A4E7AC2AC64
+	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 10:09:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9AE966007C;
+	Mon, 30 Nov 2026 10:08:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0BBAF11EA0120;
+	Mon, 30 Nov 2026 11:08:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796033332; h=from:subject:date:message-id:to:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=f++Wcp834IMxHEqazUDOIaAkoi0VZTBU4u6odqs79Yg=;
+	b=0LXNnp9OjUasNqUkDzV/IUYuiWXyC6dRZyOMxWvAR99W2ZXNi5rWWQtfaU7M1zOjqjy87N
+	jkUTkwBySCrIQ1FwtOLuucvw7Wtfl/mOGpjN43UdL+6uiIQRTcrtwTb3M5CPy/BZnOEUKR
+	I1n1WegwBSn/y+A+GS5CYEeHvWe4pJ2U7WxPTczeLQVqlhS7If0KOCGPjUOMDkrs8RbYG7
+	J1FMQTizpKtT+/PVEijhTp1Qj1yDNUvvrJEs1P6ANJFHEXeVTst0sbgIjNFB1uLy1kLf6f
+	kmhIFpyLG97t0XZvOhg9k4VgRvh7fQSusomnynJK0JS0NqsGJPNhQ48HY2Jm5Q==
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 11:08:50 +0100
+Message-Id: <DN8GOHF1CO3K.1E2CATFL4I80T@bootlin.com>
+Subject: Re: [OE-core] [PATCH 5/5] perl: generate perl-rdepends.txt with
+ perl.req
+From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+To: <tim.orling@konsulko.com>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261130011401.68860-1-tim.orling@konsulko.com>
+ <20261130011401.68860-6-tim.orling@konsulko.com>
+In-Reply-To: <20261130011401.68860-6-tim.orling@konsulko.com>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 09:34:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251586
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 10:09:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251587
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogQW50b25pbiBHb2RhcmQg
-dmlhIG9wZW5lbWJlZGRlZC1jb3JlDQo+IDxhbnRvbmluLmdvZGFyZD1ib290bGluLmNvbUBsaXN0
-cy5vcGVuZW1iZWRkZWQub3JnPg0KPiBTZW50OiBNb25kYXksIE5vdmVtYmVyIDMwLCAyMDI2IDEw
-OjI1IEFNDQo+IFRvOiBvcGVuZW1iZWRkZWQtY29yZUBsaXN0cy5vcGVuZW1iZWRkZWQub3JnDQo+
-IENjOiBUaG9tYXMgUGV0YXp6b25pIDx0aG9tYXMucGV0YXp6b25pQGJvb3RsaW4uY29tPjsgQW50
-b25pbiBHb2RhcmQNCj4gPGFudG9uaW4uZ29kYXJkQGJvb3RsaW4uY29tPg0KPiBTdWJqZWN0OiBb
-T0UtY29yZV0gW1BBVENIIHYzXSB6c3RkOiBhZGQgYmVuY2gsIGNvbXByZXNzLCBkaWN0LCB0cmFj
-ZSB0bw0KPiBQQUNLQUdFQ09ORklHDQo+IA0KPiBBZGQgc29tZSBQQUNLQUdFQ09ORklHIGtub2Jz
-IG1hdGNoaW5nIHpzdGQncyBjb25maWd1cmF0aW9uIGtub2JzOg0KPiANCj4gLSBiZW5jaCB0b2dn
-bGVzIHRoZSBpbnRlZ3JhdGVkIGJlbmNobWFyayBtb2R1bGUgKG5vdyBkaXNhYmxlZCBieSBkZWZh
-dWx0KQ0KPiAtIGNvbXByZXNzIHRvZ2dsZXMgenN0ZCBjb21wcmVzc2lvbiBzdXBwb3J0IChlbmFi
-bGVkIGJ5IGRlZmF1bHQpDQo+IC0gZGljdCBjb21waWxlcyB6c3RkIHdpdGggc3VwcG9ydCBmb3Ig
-dGhlIGludGVncmF0ZWQgZGljdGlvbmFyeSBidWlsZGVyDQo+ICAgKG5vdyBkaXNhYmxlZCBieSBk
-ZWZhdWx0KQ0KPiAtIHRyYWNlIGNhbiBkaXNwbGF5IGEgc3RhY2sgYmFja3RyYWNlIHdoZW4gZXhl
-Y3V0aW9uDQo+ICAgZ2VuZXJhdGVzIGEgcnVudGltZSBleGNlcHRpb24gKG5vdyBkaXNhYmxlZCBi
-eSBkZWZhdWx0KQ0KPiANCj4gVGhlIGJlbmNoIGFuZCBkaWN0IG9wdGlvbnMgYXJlIHJlcXVpcmVk
-IGZvciB0aGUgcHRlc3Qgc3VpdGU6IGVuYWJsZSB0aGVtDQo+IGZvciB0YXJnZXRzIHdoZW4gdGhl
-IHB0ZXN0IGRpc3RybyBmZWF0dXJlIGlzIGVuYWJsZWQsIG5hdGl2ZSBidWlsZCBkb24ndA0KPiBu
-ZWVkIGl0Lg0KPiANCj4gU2lnbmVkLW9mZi1ieTogQW50b25pbiBHb2RhcmQgPGFudG9uaW4uZ29k
-YXJkQGJvb3RsaW4uY29tPg0KPiAtLS0NCj4gQ2hhbmdlcyBpbiB2MzoNCj4gLSBhZGQgYmFjayBi
-ZW5jaCArIGRpY3QgZm9yIHB0ZXN0cw0KPiAtIExpbmsgdG8gdjI6IGh0dHBzOi8vcGF0Y2gubXNn
-aWQubGluay8yMDI2MTEyNy16c3RkLTEtNi0wLXYyLTEtDQo+IDM3MjEwZDJmYzA0MkBib290bGlu
-LmNvbQ0KPiANCj4gQ2hhbmdlcyBpbiB2MjoNCj4gLSBQYXRjaCAxLzIgd2FzIG1lcmdlZC4NCj4g
-LSBBZGp1c3QgUEFDS0FHRUNPTkZJRyBvcHRpb25zIG5hbWVzIGFuZCB0aGUgb25lcyBlbmFibGVk
-IGJ5IGRlZmF1bHQuDQo+IC0gTXkgbWlzdGFrZSwgYnV0IHNvbWUgb3B0aW9ucyBoYXZlIHRvIGJl
-IHBhc3NlZCBpbiBNT1JFRkxBR1Mgd2l0aCBac3RkLA0KPiAgIHNvIGRlZmluZSBpdCBhdCB0aGUg
-cmVjaXBlLWxldmVsIGFuZCBzZXQgaXQgYmFzZWQgb24gUEFDS0FHRUNPTkZJRy4NCj4gLSBMaW5r
-IHRvIHYxOiBodHRwczovL3BhdGNoLm1zZ2lkLmxpbmsvMjAyNjExMjUtenN0ZC0xLTYtMC12MS0w
-LQ0KPiA5NWY1MGM2YjlkZTZAYm9vdGxpbi5jb20NCj4gLS0tDQo+ICBtZXRhL3JlY2lwZXMtZXh0
-ZW5kZWQvenN0ZC96c3RkXzEuNi4wLmJiIHwgMTggKysrKysrKysrKysrKysrKy0tDQo+ICAxIGZp
-bGUgY2hhbmdlZCwgMTYgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkNCj4gDQo+IGRpZmYg
-LS1naXQgYS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvenN0ZC96c3RkXzEuNi4wLmJiIGIvbWV0YS9y
-ZWNpcGVzLQ0KPiBleHRlbmRlZC96c3RkL3pzdGRfMS42LjAuYmINCj4gaW5kZXggNmU0ZTA3MDUw
-YS4uNGQyN2U3OTViYSAxMDA2NDQNCj4gLS0tIGEvbWV0YS9yZWNpcGVzLWV4dGVuZGVkL3pzdGQv
-enN0ZF8xLjYuMC5iYg0KPiArKysgYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvenN0ZC96c3RkXzEu
-Ni4wLmJiDQo+IEBAIC0yMiw5ICsyMiwxNCBAQCBVUFNUUkVBTV9DSEVDS19HSVRUQUdSRUdFWCA9
-DQo+ICJ2KD9QPHB2ZXI+XGQrKFwuXGQrKSspIg0KPiANCj4gIENWRV9QUk9EVUNUID0gInpzdGFu
-ZGFyZCINCj4gDQo+IC1QQUNLQUdFQ09ORklHID8/PSAiIg0KPiArUEFDS0FHRUNPTkZJRyA/Pz0g
-ImNvbXByZXNzIg0KPiArUEFDS0FHRUNPTkZJRzphcHBlbmQ6Y2xhc3MtdGFyZ2V0ID0NCj4gIiR7
-QGJiLnV0aWxzLmNvbnRhaW5zKCJESVNUUk9fRkVBVFVSRVMiLCAicHRlc3QiLCAiIGJlbmNoIGRp
-Y3QiLCAiIiwgZCl9Ig0KDQpUaGlzIHNob3VsZCBiZSAke0BiYi51dGlscy5jb250YWlucygnUFRF
-U1RfRU5BQkxFRCcsICcxJywgLi4uDQpIYXZpbmcgcHRlc3QgaW4gZGlzdHJvIGRvZXMgbm90IG1l
-YW4gdGhhdCB0aGUgcmVjaXBlIGNvbXBpbGVzIHB0ZXN0cy4uLg0KDQoNCj4gK1BBQ0tBR0VDT05G
-SUdbYmVuY2hdID0gIiINCj4gK1BBQ0tBR0VDT05GSUdbY29tcHJlc3NdID0gIiINCj4gK1BBQ0tB
-R0VDT05GSUdbZGljdF0gPSAiIg0KPiAgUEFDS0FHRUNPTkZJR1tsejRdID0gIkhBVkVfTFo0PTEs
-SEFWRV9MWjQ9MCxsejQiDQo+ICBQQUNLQUdFQ09ORklHW2x6bWFdID0gIkhBVkVfTFpNQT0xLEhB
-VkVfTFpNQT0wLHh6Ig0KPiArUEFDS0FHRUNPTkZJR1t0cmFjZV0gPSAiIg0KPiAgUEFDS0FHRUNP
-TkZJR1t6bGliXSA9ICJIQVZFX1pMSUI9MSxIQVZFX1pMSUI9MCx6bGliIg0KPiANCj4gICMgU2Vl
-IHByb2dyYW1zL1JFQURNRS5tZCBmb3IgaG93IHRvIHVzZSB0aGlzDQo+IEBAIC0zMiw4ICszNywx
-NyBAQCBaU1REX0xFR0FDWV9TVVBQT1JUID8/PSAiNCINCj4gDQo+ICBFWFRSQV9PRU1BS0UgKz0g
-IlY9MSINCj4gDQo+ICsjIEV4dHJhIGNvbmZpZ3VyYXRpb24gdHdlYWtzIGhhdmUgdG8gYmUgcGFz
-c2VkIGluIE1PUkVGTEFHUyB3aGVuDQo+IGNvbXBpbGluZw0KPiArIyB6c3RkLCB3aGljaCB3ZSBk
-ZWZpbmUgdXNpbmcgb3VyIFBBQ0tBR0VDT05GSUcgZGVmaW5pdGlvbi4NCj4gK1pTVERfTU9SRUZM
-QUdTID0gIlwNCj4gKyAgICAke0BiYi51dGlscy5jb250YWlucygiUEFDS0FHRUNPTkZJRyIsICJi
-ZW5jaCIsICIiLCAiLURaU1REX05PQkVOQ0giLA0KPiBkKX0gXA0KPiArICAgICR7QGJiLnV0aWxz
-LmNvbnRhaW5zKCJQQUNLQUdFQ09ORklHIiwgImNvbXByZXNzIiwgIiIsICItDQo+IERaU1REX05P
-Q09NUFJFU1MiLCBkKX0gXA0KPiArICAgICR7QGJiLnV0aWxzLmNvbnRhaW5zKCJQQUNLQUdFQ09O
-RklHIiwgImRpY3QiLCAiIiwgIi1EWlNURF9OT0RJQ1QiLCBkKX0gXA0KPiArICAgICR7QGJiLnV0
-aWxzLmNvbnRhaW5zKCJQQUNLQUdFQ09ORklHIiwgInRyYWNlIiwgIiIsICItRFpTVERfTk9UUkFD
-RSIsDQo+IGQpfSBcDQoNClRoZXNlIHNob3VsZCBiZSBlbWJlZGRlZCBpbiBQQUNLQUdFQ09ORklH
-IGluc3RlYWQgb2YgYWRkaW5nIGV4dHJhIGNvZGUsIGUuZy4NClBBQ0tBR0VDT05GSUdbYmVuY2hd
-ID0gIiwtRFpTVERfTk9CRU5DSCINCg0KPiArIg0KPiArDQo+ICBkb19jb21waWxlICgpIHsNCj4g
-LSAgICBvZV9ydW5tYWtlICR7UEFDS0FHRUNPTkZJR19DT05GQVJHU30NCj4gWlNURF9MRUdBQ1lf
-U1VQUE9SVD0ke1pTVERfTEVHQUNZX1NVUFBPUlR9DQo+ICsgICAgb2VfcnVubWFrZSAke1BBQ0tB
-R0VDT05GSUdfQ09ORkFSR1N9DQo+IFpTVERfTEVHQUNZX1NVUFBPUlQ9JHtaU1REX0xFR0FDWV9T
-VVBQT1JUfQ0KPiBNT1JFRkxBR1M9IiR7WlNURF9NT1JFRkxBR1N9Ig0KPiAgICAgIG9lX3J1bm1h
-a2UgJHtQQUNLQUdFQ09ORklHX0NPTkZBUkdTfQ0KPiBaU1REX0xFR0FDWV9TVVBQT1JUPSR7WlNU
-RF9MRUdBQ1lfU1VQUE9SVH0gLUMgY29udHJpYi9wenN0ZA0KPiAgfQ0KPiANCj4gDQo+IC0tLQ0K
-PiBiYXNlLWNvbW1pdDogMzkwMTk2MjlhNGFkMjU1NTdmMTIwZWM5ODMwNWE0YTJhZDZhODU1OA0K
-PiBjaGFuZ2UtaWQ6IDIwMjYxMTI0LXpzdGQtMS02LTAtNjIxZTY2NTIwZTRkDQoNCg==
+On Mon Nov 30, 2026 at 2:14 AM CET, Tim Orling via openembedded-core wrote:
+> The egrep/sed pipeline in do_create_rdepends_inc missed many module
+> dependencies and needed a growing exclusion list, so most perl-module
+> packages lacked e.g. Carp, Scalar::Util and File::Spec. Rewrite it as a
+> python task which maps modules to packages by file path and perl.prov
+> and takes requirements from perl.req, including indented requires, which
+> in perl are mostly lazy loads. Modules shipped in perl itself (strict,
+> warnings, ...) are no longer listed, as every module package already
+> depends on perl.
+>
+> This adds 771 dependencies and drops 20; five of the dropped ones are
+> real but not detected by perl.req (e.g. "use autouse Cwd") and move to
+> the manual preamble. Tested on qemux86-64: with only oe-core in pkgdata,
+> perl-rdeps warnings for perl drop from 344 to 1 (perl-misc).
+>
+> [YOCTO #13376]
+>
+> AI-Generated: Uses Claude Code (Claude Opus 5.5)
+> Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+> ---
+
+Hi Tim,
+
+It looks like this commit is breaking libxml-sax-base-perl ptests:
+
+Failed ptests:
+{'libxml-sax-base-perl': ['t/13handlerswitch',
+                          't/09resoldriver',
+                          't/12sax2multiclass',
+                          't/01simpledriver',
+                          't/06lexhdriver',
+                          't/03chdriver',
+                          't/02simplefilter',
+                          't/05dtdhdriver',
+                          't/15parentswitch',
+                          't/08errorhdriver',
+                          't/16gethandlers',
+                          't/10dochdriver',
+                          't/04chfilter',
+                          't/11sax1multiclass',
+                          't/07declhdriver',
+                          't/14downstreamswitch']}
+
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/73/builds/5043
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/61/builds/5013
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/110/builds/1678
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/109/builds/1660
+
+Can you have a look at the issue?
+
+Thanks,
+Mathieu
+
+--=20
+Mathieu Dubois-Briand, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
