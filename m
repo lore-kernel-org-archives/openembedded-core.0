@@ -1,238 +1,208 @@
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.41946.1796070602947978312
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.41738.1796071233125456427
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 12:30:03 -0800
+ Mon, 30 Nov 2026 12:40:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=DtcqdArC;
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=AIkBaVo0;
  spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: m.felsch@pengutronix.de)
-Received: from dude06.red.stw.pengutronix.de (dude06.red.stw.4.pengutronix.de [10.17.1.27])
+Received: from dude06.red.stw.pengutronix.de (dude06.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::5c])
 	(Authenticated sender: relay-from-dude06.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 087E22020B9;
-	Mon, 30 Nov 2026 21:29:56 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 54A42205AF2;
+	Mon, 30 Nov 2026 21:40:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796070596;
+	s=20260414; t=1796071226;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=bJhswD4cFcrAqAKWuYr9mKdNznhZaGWwpGwduIZBVBw=;
-	b=DtcqdArCdWjF18jZ9SiDwQ5VP4E4sggA6pSY83/r+2z97Z7gw71L7M0uvxUvpWuRfPkK+H
-	4vNMx4dLg1swOe/XCPgufogofJo/EWNOlUfwXLvlAXViruZleUEzwUFnyDhsSAIBgPPeiO
-	quXd9u8c4u/2eSSNz+Fvvd0XEsvmk2A8AfOpKAa+M9D9YzqTJJpm6MvX71ZsCNus7CwvU8
-	LWUKSMMWuxJbmzPEV4AHVF9xfmlxQ5az8mq5mOWRy7f8dQ2tLVqeRXEjrT/01T+Tmrpl3J
-	Q1tCwlL/vsPp/HfQh9Qbs8ltyncuj+i+Yob+qVGD5hizMDFO19fHDqR8jK02SQ==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ipa7oKX4Vx87kK9XjNBp4vXQXME9dblFiAOS5Wmj6eE=;
+	b=AIkBaVo0zEWF+FEN56U/TtRJq9qEghb+GmhdZVdjDNjfVqSHfsWMp7E+qsMRjvoHqhzcau
+	sPnU8vBMjVaepC/xrRdsfjcEPPmB+cwwGew2H+Dyfm9E2vflf+tQXvTtajF2PQdu1QVTDT
+	2PefkUbKZJ1FvjSi3MXlHaubVYE3BZpfNVCEr3HhWeUCEU7ijPrhj2Y85L/nCiFVEoGJCv
+	POWnpa069rbJkaLmNGc9z0f3wbsMa1H9J086Zcb1SMyyOpCI9j/1TTytH0UemhsTK1rI6M
+	S3bIdtTqTy1dHy/nX0V4KdTjZA5TdlBA6Ua07yrvspz3YmeYJMW0n8EyLIa/RA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796070596;
+	s=20260414; t=1796071226;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=bJhswD4cFcrAqAKWuYr9mKdNznhZaGWwpGwduIZBVBw=;
-	b=Acpeln3N/tcHnPhNfcBdVW0V4GToiGx0IYdxfvBZ8trViRbd5G+myx6jPHI4+fFkRD5NwX
-	+25wYajlnpFJ8gERJkHtlk/xf1U890DLFziEBsaFIN0kRabEos6NZkun95tJNv69VxYaZ7
-	1nflU5MQekEQtnTublF6tq5a+2kPN+T30Z6KTh+IU+neKdPvau8455/VaM4Dh0wEZf9sbh
-	voYxG7vOWshMKLAiEzmvlUPXYY6ERQAxpyDy7S2EjSufrMpkKJ1Q9fIzuqCuczImJR5g9h
-	m49jb/kIiCoyHim1gRB/yzBsa3X9owmQlvsRpqY5kbvwuWl1C/gQ0QzNN5xMag==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ipa7oKX4Vx87kK9XjNBp4vXQXME9dblFiAOS5Wmj6eE=;
+	b=BigIla9QGwz9PSqByZLpoS7sZmms+zka7BQulT6Dpeu6uMpPYduMo9wyPUXeFgpgmgkC7M
+	3pVzduwlS6Km5e4uggWNKLudSV7HmDamGO8qJg0+pdsYWxpz6t/BWg9KFuFGXnSiN6ovA5
+	LduVL0Plv40s9BIDOhQqnadBS670fJutMGH35EWxb/nX9hxKyxOIiaps5a6zFVG8lAaGwS
+	yFMLyHMGnjSOVMYdlVdZ9ugmcjlIReF0n0v31wA1XWeLWlmgM5FFONLuq3A/AfGXz472cY
+	KhjzeivHTd/YlAdAxe4M8KRxXep2dCw41JsbQTZrkoAQEPUah9ucB6DGUgeZRw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude06.red.stw.pengutronix.de smtp.mailfrom=m.felsch@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796070596; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796071226; a=rsa-sha256;
 	cv=none;
-	b=C/XX19tfm3YiqAddljOLrOYv4t5PVjA1g6zZLoYS6koVV573b9Q9PQ2b43SquHZMmBRfWY
-	Zfd/BI5qVaQPI4Puz0SLJHMkDBObxe6L75E3iCxwRW8jZFqI5OWgBZjRRiqcuuTBqdKIut
-	17x2RNJOeNaKu4Weknix9UuBOJKpfwmED72Hq9oH41SL2cE+yXFEftCa5SW3gPCNRUIZyT
-	gx2QIkFJCW5+Zq8VSs5dA7qDW9YCUGbKkgv1ClfTpygKhu+VLlJh34cbKqVBhNTaYGc3MH
-	L/9iFPIRrBLpVpkabz27cPzWfjtgb1a3CAEjoui1ANsVcOng7vbrhYboVO4YqQ==
+	b=JLSuEKqEx8pFCmbSIuatqBlfbjq6kItpreTGhPrzXDHfJ7Ft1+CBLuV4rWo8VpFKh3+3b7
+	DqSlUjMtVetEfmrsB7amwZ0sPUBX2C+ZB9QiBHRM27v21DPR2/0UVkP+nBu9Yu8VLeZEin
+	2g3nz4nbNTJQbkCm3UJSUz3bwD/Zhy58cTxSTAnrvA0eYL8n19/dPB5rPtAzRaBMfefMeu
+	gLtvtQ4Zn4VQgtf0CT/H6SK+VwfInTVk9B3uoR1hDrZ79c2LsfMoB3rIcsDDRjo9kqgV+b
+	xZqpItKmeWMd/3vfahKtJMpRDaJ40/43qMjlnhAqqZZOSfS8thmtxZ93/joiHA==
 Received: from dude06.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude06.red.stw.pengutronix.de (Postfix) with ESMTP id F217B6415DC;
-	Mon, 30 Nov 2026 21:29:55 +0100 (CET)
+	by dude06.red.stw.pengutronix.de (Postfix) with ESMTP id 33A11642862;
+	Mon, 30 Nov 2026 21:40:26 +0100 (CET)
 From: Marco Felsch <m.felsch@pengutronix.de>
-Date: Mon, 30 Nov 2026 21:29:55 +0100
-Subject: [PATCH] rust: enable fully static linking with TCLIBC=glibc
+Date: Mon, 30 Nov 2026 21:40:27 +0100
+Subject: [PATCH v4 3/3] classes/cargo-update-recipe-crates: support
+ multiple Cargo.lock search directories
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-mfe-rust-static-glibc-v1-1-5c24d978d5ef@pengutronix.de>
-X-B4-Tracking: v=1; b=H4sIAMLcDWsC/x3MPQqAMAxA4atIZgNNFQevIg61phrwj6aKIN7d4
- vgN7z2gHIUV2uKByJeo7FsGlQX42W0To4zZYI1tiCqDa2CMpybU5JJ4nBYZPJrgXU3BjtwQ5Pa
- IHOT+v13/vh87MHZMZwAAAA==
-X-Change-ID: 20261130-mfe-rust-static-glibc-0fca41f2de61
+Message-Id: <20261130-mfe-multi-cargo-lock-files-v4-3-a3ebce5cc283@pengutronix.de>
+References: <20261130-mfe-multi-cargo-lock-files-v4-0-a3ebce5cc283@pengutronix.de>
+In-Reply-To: <20261130-mfe-multi-cargo-lock-files-v4-0-a3ebce5cc283@pengutronix.de>
 To: openembedded-core@lists.openembedded.org
-Cc: yocto@pengutronix.de, Marco Felsch <marco.felsch@gmail.com>, 
+Cc: peter.kjellerstedt@axis.com, paul@pbarker.dev, yocto@pengutronix.de, 
  Marco Felsch <m.felsch@pengutronix.de>
 X-Mailer: b4 0.14.2
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 20:30:13 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251645
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 20:40:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251649
 
-From: Marco Felsch <marco.felsch@gmail.com>
+Recipes using cargo's -Z build-std must also vendor the standard
+library's dependencies. The std sources staged by rust-native
+(.../rustlib/src/rust/library) ship a Cargo.lock but no vendor
+directory, so those crates need crate:// entries in SRC_URI as well.
+Until now only a single directory could be scanned (CARGO_LOCK_SRC_DIR),
+which forced the std crate list to be maintained by hand and go stale on
+toolchain upgrades, breaking do_compile with:
 
-Rust binaries built with TCLIBC=glibc and -C target-feature=+crt-static
-were still dynamically linked, because the generated target spec only set
-crt-static-respected for musl, so rustc ignored +crt-static. Upstream rustc
-sets it for all Linux targets (base/linux.rs), so do the same. No other
-change is needed: with crt-static the libc and unwind crates statically
-link libc, libm, libpthread, libdl, librt, libutil, libgcc_eh and libgcc,
-which glibc and libgcc already provide in the target sysroot.
+  error: failed to select a version for the requirement
+  `cfg-if = "^1.0"` (locked to 1.0.4)
 
-Rename rust-static-musl-test to rust-static-test and RustStaticMuslTest to
-RustStaticTest with a musl and a new glibc test, as the same check applies
-to both.
+Keep the existing CARGO_LOCK_SRC_DIR and extend it to support a
+space-separated list of directories, to allow:
+
+  CARGO_LOCK_SRC_DIR = "${S} ${STAGING_LIBDIR_NATIVE}/rustlib/src/rust/library"
+
+This way the behavior can be backported.
+
+Crates found in multiple lockfiles are listed only once, in the section
+of the first Cargo.lock containing them; conflicting checksums for the
+same crate version now fail the task. The crates.io warning now names the
+lockfile it came from. Output for recipes with a single lockfile is
+unchanged.
 
 Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
 ---
-Add the moment only musl supports static builds albeit everything is in
-place to static link against glibc as well. Of course the static linked
-binary is not as small as musl builds, but a BSP can avoid multiconfig
-setups.
+ .../cargo-update-recipe-crates.bbclass             | 53 ++++++++++++++--------
+ 1 file changed, 33 insertions(+), 20 deletions(-)
 
-I've tested this with rsinit, a Rust based initrd application which
-requires only a dm-verity params file in addition to the static linked
-Rust binary bundled as CPIO.
-
-Regards,
-Marco
----
- .../rust/rust-static-musl-test/src/main.rs           |  3 ---
- .../Cargo.lock                                       |  2 +-
- .../Cargo.toml                                       |  2 +-
- .../rust/rust-static-test/src/main.rs                |  3 +++
- ...atic-musl-test_0.1.bb => rust-static-test_0.1.bb} |  6 ++----
- meta/classes-recipe/rust-target-config.bbclass       |  4 +++-
- meta/lib/oeqa/selftest/cases/rust.py                 | 20 ++++++++++++--------
- 7 files changed, 22 insertions(+), 18 deletions(-)
-
-diff --git a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/src/main.rs b/meta-selftest/recipes-devtools/rust/rust-static-musl-test/src/main.rs
-deleted file mode 100644
-index 85dcaf9df57252777c507a923954a21d460237f4..0000000000000000000000000000000000000000
---- a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/src/main.rs
-+++ /dev/null
-@@ -1,3 +0,0 @@
--fn main() {
--    println!("static-musl-ok");
--}
-diff --git a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.lock b/meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.lock
-similarity index 58%
-rename from meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.lock
-rename to meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.lock
-index cb488024c31b58403487518daf031a456d5a9ff1..16d319cbad5ab351aeb066f4f91942a1443b15ec 100644
---- a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.lock
-+++ b/meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.lock
-@@ -1,5 +1,5 @@
- version = 3
+diff --git a/meta/classes-recipe/cargo-update-recipe-crates.bbclass b/meta/classes-recipe/cargo-update-recipe-crates.bbclass
+index 9f92f0a522979fde8f0b88abdefb9a03c0c651ee..449a1c5d81b92c686e9aea76648a55e88ec77efc 100644
+--- a/meta/classes-recipe/cargo-update-recipe-crates.bbclass
++++ b/meta/classes-recipe/cargo-update-recipe-crates.bbclass
+@@ -23,12 +23,12 @@ do_update_crates[doc] = "Update the recipe by reading Cargo.lock and write in ${
  
- [[package]]
--name = "rust-static-musl-test"
-+name = "rust-static-test"
- version = "0.1.0"
-diff --git a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.toml b/meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.toml
-similarity index 59%
-rename from meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.toml
-rename to meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.toml
-index d7071302bde25aaa3f9c669f3d39fc5c87de9817..0504567e322aa5eff43faf554bea27d10d1b2159 100644
---- a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.toml
-+++ b/meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.toml
-@@ -1,4 +1,4 @@
- [package]
--name = "rust-static-musl-test"
-+name = "rust-static-test"
- version = "0.1.0"
- edition = "2021"
-diff --git a/meta-selftest/recipes-devtools/rust/rust-static-test/src/main.rs b/meta-selftest/recipes-devtools/rust/rust-static-test/src/main.rs
-new file mode 100644
-index 0000000000000000000000000000000000000000..8f7367522333874670c83cf02cbc59f752bde4cf
---- /dev/null
-+++ b/meta-selftest/recipes-devtools/rust/rust-static-test/src/main.rs
-@@ -0,0 +1,3 @@
-+fn main() {
-+    println!("static-ok");
-+}
-diff --git a/meta-selftest/recipes-devtools/rust/rust-static-musl-test_0.1.bb b/meta-selftest/recipes-devtools/rust/rust-static-test_0.1.bb
-similarity index 66%
-rename from meta-selftest/recipes-devtools/rust/rust-static-musl-test_0.1.bb
-rename to meta-selftest/recipes-devtools/rust/rust-static-test_0.1.bb
-index 442c24c1da9246e2f0c5f2f033e9e8299ff4c6d0..c7492cf4cb4f879e948cbe77c3d987a68e5d5d8f 100644
---- a/meta-selftest/recipes-devtools/rust/rust-static-musl-test_0.1.bb
-+++ b/meta-selftest/recipes-devtools/rust/rust-static-test_0.1.bb
-@@ -1,7 +1,7 @@
- # SPDX-License-Identifier: MIT
--# Minimal Rust binary to test static musl linking (bug 16076)
-+# Minimal Rust binary to test static musl (bug 16076) and glibc linking
+ RECIPE_UPGRADE_EXTRA_TASKS += "do_update_crates"
  
--SUMMARY = "Minimal Rust binary for static musl linking regression test"
-+SUMMARY = "Minimal Rust binary for static linking regression test"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+-# The directory where to search for Cargo.lock files
++# Space-separated list of directories where to search for Cargo.lock files.
++# Crates found in multiple Cargo.lock files are listed only once, in the
++# section of the first Cargo.lock file that contains them.
+ CARGO_LOCK_SRC_DIR ??= "${S}"
  
-@@ -15,6 +15,4 @@ CARGO_SRC_DIR = ""
- 
- inherit cargo
- 
--COMPATIBLE_HOST = ".*-musl.*"
+ python do_update_crates() {
+-    cargo_lock_src_dir = d.getVar("CARGO_LOCK_SRC_DIR")
 -
- SSTATE_SKIP_CREATION = "1"
-diff --git a/meta/classes-recipe/rust-target-config.bbclass b/meta/classes-recipe/rust-target-config.bbclass
-index 89fbd19374696ef72f26568ec0b608ec785521ee..8a3ab41f8f41c450394b1821152d1303391a0992 100644
---- a/meta/classes-recipe/rust-target-config.bbclass
-+++ b/meta/classes-recipe/rust-target-config.bbclass
-@@ -438,7 +438,9 @@ def rust_gen_target(d, thing, wd, arch):
-     tspec['has-thread-local'] = True
-     tspec['position-independent-executables'] = True
-     tspec['panic-strategy'] = d.getVar("RUST_PANIC_STRATEGY")
--    if "musl" in tspec['llvm-target']:
-+    # Like upstream rustc's base Linux target, honour -C target-feature=+crt-static
-+    # for both glibc and musl
-+    if tspec['os'] == "linux":
-         tspec['crt-static-respected'] = True
-     # AArch64 AAPCS64 requires non-leaf frame pointers per
-     # https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst#the-frame-pointer
-diff --git a/meta/lib/oeqa/selftest/cases/rust.py b/meta/lib/oeqa/selftest/cases/rust.py
-index 03af98345eb9a69748e7184007396e5b56cd039b..f27ccaf81b83b2ad52579dc542f93e6de2fdf576 100644
---- a/meta/lib/oeqa/selftest/cases/rust.py
-+++ b/meta/lib/oeqa/selftest/cases/rust.py
-@@ -152,22 +152,20 @@ class RustSelfTestSystemEmulated(OESelftestTestCase, OEPTestResultTestCase):
-             for test in test_results:
-                 self.ptest_result(ptestsuite, test, test_results[test])
+     def get_legacy_checksums(crates, filename):
+         # Old (v1) Cargo.lock files do not carry a 'checksum' field per
+         # [[package]]; instead they are collected in the [metadata] table:
+@@ -48,13 +48,13 @@ python do_update_crates() {
+             checksums[(name, version, source)] = value
+         return checksums
  
--# Regression test for bug 16076 - verify static linking with TCLIBC=musl
--class RustStaticMuslTest(OESelftestTestCase):
-+# Regression test for bug 16076 - verify static linking with TCLIBC=musl and glibc
-+class RustStaticTest(OESelftestTestCase):
+-    def get_crates(filename):
++    def get_crates(filename, src_dir, seen):
+         try:
+             import tomllib
+         except ImportError:
+             import bb._vendor.tomli as tomllib
  
--    RECIPE = "rust-static-musl-test"
-+    RECIPE = "rust-static-test"
+-        c_list = '# from %s' % os.path.relpath(filename, cargo_lock_src_dir)
++        c_list = '# from %s' % os.path.relpath(filename, src_dir)
+         c_list += '\nSRC_URI += " \\'
+         with open(filename, 'rb') as fp:
+             crates = tomllib.load(fp)
+@@ -65,20 +65,31 @@ python do_update_crates() {
+         crates_candidates = list(filter(lambda c: 'crates.io' in c.get('source', ''), crates['package']))
  
--    def setUp(self):
--        super().setUp()
-+    def check_static_linking(self, tclibc):
-         self.write_config(
--            'TCLIBC = "musl"\n'
--            'RUSTFLAGS:append:pn-%s = " -C target-feature=+crt-static"\n' % self.RECIPE
-+            'TCLIBC = "%s"\n'
-+            'RUSTFLAGS:append:pn-%s = " -C target-feature=+crt-static"\n' % (tclibc, self.RECIPE)
-         )
-         result = bitbake(self.RECIPE, ignore_status=True)
-         self.assertEqual(result.status, 0,
-             msg="bitbake %s failed:\n%s" % (self.RECIPE, result.output))
+         if not crates_candidates:
+-            bb.warn("Unable to find any candidate crates that use crates.io")
++            bb.warn("Unable to find any candidate crates that use crates.io in %s" % filename)
+             return None
  
--    def test_static_musl_linking(self):
-         workdir = get_bb_var("WORKDIR", self.RECIPE)
-         cargo_target_subdir = get_bb_var("CARGO_TARGET_SUBDIR", self.RECIPE)
-         pn = get_bb_var("PN", self.RECIPE)
-@@ -180,3 +178,9 @@ class RustStaticMuslTest(OESelftestTestCase):
-         self.assertIn("statically linked", result.output,
-             msg="Binary is not statically linked. Regression of bug 16076.\n"
-                 "file output: %s" % result.output)
+         # Update crates uri and their checksum, to avoid name clashing on the checksum
+         # we need to rename crates with name and version to have a unique key
++        # Crates already emitted for a previous Cargo.lock are skipped.
+         cksum_list = ''
++        ncrates = 0
+         for c in crates_candidates:
+             rename = "%s-%s" % (c['name'], c['version'])
+             checksum = c.get('checksum')
+             if checksum is None:
+                 checksum = legacy_checksums.get((c['name'], c['version'], c['source']))
++            if rename in seen:
++                if seen[rename] != checksum:
++                    raise ValueError(f"Conflicting checksums for crate {rename}")
++                continue
+             c_list += '\n    crate://crates.io/%s/%s \\' % (c['name'], c['version'])
+             if checksum is not None:
+                 cksum_list += '\nSRC_URI[%s.sha256sum] = "%s"' % (rename, checksum)
++                seen[rename] = checksum
++            ncrates += 1
 +
-+    def test_static_glibc_linking(self):
-+        self.check_static_linking("glibc")
-+
-+    def test_static_musl_linking(self):
-+        self.check_static_linking("musl")
++        if not ncrates:
++            return None
+ 
+         c_list += '\n"\n'
+         c_list += cksum_list
+@@ -90,23 +101,25 @@ python do_update_crates() {
+     pn = d.getVar("PN")
+     crates = f"# Autogenerated with 'bitbake -c update_crates {pn}'\n\n"
+ 
++    seen = {}
+     found = False
+-    for root, dirs, files in os.walk(cargo_lock_src_dir):
+-        # ignore git and patches directories
+-        if root.startswith(os.path.join(cargo_lock_src_dir, '.pc')):
+-            continue
+-        if root.startswith(os.path.join(cargo_lock_src_dir, '.git')):
+-            continue
+-        for file in files:
+-            if file == 'Cargo.lock':
+-                cargo_lock_path = os.path.join(root, file)
+-                c = get_crates(cargo_lock_path)
+-                if c is not None:
+-                    crates += c
+-                    found = True
++    for cargo_lock_src_dir in d.getVar("CARGO_LOCK_SRC_DIR").split():
++        for root, dirs, files in os.walk(cargo_lock_src_dir):
++            # ignore git and patches directories
++            if root.startswith(os.path.join(cargo_lock_src_dir, '.pc')):
++                continue
++            if root.startswith(os.path.join(cargo_lock_src_dir, '.git')):
++                continue
++            for file in files:
++                if file == 'Cargo.lock':
++                    cargo_lock_path = os.path.join(root, file)
++                    c = get_crates(cargo_lock_path, cargo_lock_src_dir, seen)
++                    if c is not None:
++                        crates += c
++                        found = True
+ 
+     if not found:
+-        raise ValueError(f"Unable to find any Cargo.lock in {cargo_lock_src_dir}")
++        raise ValueError(f"Unable to find any Cargo.lock in '{d.getVar('CARGO_LOCK_SRC_DIR')}'")
+ 
+     target_file = d.expand("${THISDIR}/${BPN}-crates.inc")
+     with open(target_file, 'w') as f:
 
----
-base-commit: 39019629a4ad25557f120ec98305a4a2ad6a8558
-change-id: 20261130-mfe-rust-static-glibc-0fca41f2de61
-
-Best regards,
 -- 
-Marco Felsch <m.felsch@pengutronix.de>
+2.47.3
 
