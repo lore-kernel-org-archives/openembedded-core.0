@@ -1,94 +1,220 @@
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.24598.1796005318827738760
+Received: from aer-iport-7.cisco.com (aer-iport-7.cisco.com [173.38.203.69])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.24864.1796006645307069062
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 18:21:58 -0800
+ Sun, 29 Nov 2026 18:44:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=XEsywigC;
- spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38699cf08dfso13392424eec.1
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 18:21:58 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=huHgzlis;
+ spf=pass (domain: cisco.com, ip: 173.38.203.69, mailfrom: hthakar@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796005318; x=1796610118; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JLfJMKqz0KeZI6V25QqhryXpKJUfHS1woCvZtxfxeOU=;
-        b=XEsywigCXwUNEdG8N3DmCWaYgXyJuCN2URw99GDjutRYrYzxYD/xtpr3H+pu/b3TrG
-         pdJE3PmguETwx5jQlMkbUop3NhNFgolHc7zv9xx1PobVkevylA0Qp5daRPhC6QLoqDNG
-         tT/I9nB6qOHPiUSj1oK3PM/qMc1Kct7m/2PwotXEY0OBLC/UaAMUSGzOIWljwVQYmgat
-         FmDRGgc4HTE9y85xA8mdRxcjXntvBLTMBHV3bFPF8DsGD7AWD/oGfD4PJD64MhRxjwB6
-         cdZcddpTAgXdswkf36FvIpO8VSAS34ei9KBWxsj1joW0F2Px4biqqjjWMoHtqayZpIh1
-         O+fw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005318; x=1796610118;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JLfJMKqz0KeZI6V25QqhryXpKJUfHS1woCvZtxfxeOU=;
-        b=CrhDeBeNdzZrUl/EDSRvcmhjwkx9WpfXgy8uomW1N0LWGy5je4CWytgPpPE24YiPBn
-         hlW9XWbug8kV3VT0xW279LJ7JRS30vgF8z+xA2OUfcFXuba4y0PJ21Ek7TT29qC/1sZx
-         nexqcMz2CcG505oCbKMsfspV5FCi9ToCtgAQqKCVD5Pharq3v25OSH1J14ug9TVGmqEY
-         AuACb08Pw1WYFsDS7O62VrT+x0wNK1n6LlMl/WrMBNsvrob/9f/0mcT3IX3M/gx/3zcS
-         M8gkqoXFfIIXrpTHYaPXRL0NKjeX51PORAYV8LU1ckQDwAMcv4+aA06ZHcZn+tjRsGJK
-         13TA==
-X-Gm-Message-State: APuU4Z9hNs/HqGvuK+Ql29+T1mXmmRpU9N2H4pZT/YB+1y5n4+FkOHsm
-	pK6M882jDR9aaVPSxqFJGWMy5I6TiyB4gIhxk0d5bZGdfnqbKesuOSE8Ik6fH/kK
-X-Gm-Gg: AZFdTZfAlcpjA8IRrT+Xkes62WcUj2qQKHq0CNSjT4XrQIF8XINzUN6Uy+bdBREK25s
-	6ZOR8zYiSEGZqYTrma+HpsXfc76CZrSaeaiEsyiTtEte5oLUPVlnxEweF48xzI9jll4mdtbMT2a
-	trzZOKuUJoXPnJotarIIHzaUtk4nqrMrnSEN7BuaF3ld1qE2AjdQF+Cj6UtZCW0RkiJcycKIxbl
-	lEO3QmpcJSMwgk/CVR4DLLkbo4gqg/54NDdtgkyeHUp5RMdiDAECY9Ez/DhVVbLiy7MhOyFKkif
-	oVlI7TBNq0aNaLyfzTZV885HaQym4etn5Y49+UfKQe3n0c0wQ5eBfWEPDIvYKlJsRxkRLMVWsJ5
-	8OvMbrXLR60+GolR688Y0mDEEsg2nViMuZ5cMA/dVOaAVoHsW5oHe+mQMgLeDKlGOdlGNMQZglP
-	nfzTq09GJETbh0OZLfxKtnPW1NSVMej4OOrgiq2yX9c42wfVuLM/k6WFcYnC09kadSGxLXPYPwy
-	vEk+qX5F165lSG3/4Xd06yujmHljXUTs4E5IxEyrw88EjrrlVLTnsweUoxr7dpVdfpNmdesGFzW
-	NZUAPcDKJJD9UhpaYmeLOURqUGt4mwQ7yF9xeuhIPekr3xu09X5kN1c8jp8F++yblVzk8xMUfZd
-	kPzQmoa0BrQyqCCY+2CZa2Ps2kgrnNndGgpF+H88G/BjhzWiwBfV0vJAOLJheL48q5lWH3Hq/1u
-	M3RnNs0lY8MqMWGfv2bRWME/IPzZvqP/PSi6qkkoVxhAlmsFQ/q8KNZI7uRIBveeROFYwpO6fWK
-	MfD2xaeoFf9nrdttpb76jG4IBRgsSD8HOfJf1jr92M9t+VaDgmkAOBJcbO2GV86NA/5DIdrNqJY
-	NKnp
-X-Received: by 2002:a05:693c:8955:10b0:386:9cae:abef with SMTP id 5a478bee46e88-386bf39f8b9mr18156755eec.36.1796005317986;
-        Sun, 29 Nov 2026 18:21:57 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm110103069eec.5.2026.11.29.18.21.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 18:21:57 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+  d=cisco.com; i=@cisco.com; l=5602; q=dns/txt;
+  s=iport01; t=1796006645; x=1797216245;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=aG8kBeoyrTG6B12897x7NyUvtYOf7C8/e6s0qRE4IY8=;
+  b=huHgzlisVC7xk1X21s8UEpGl8VDvmlB2jo0+0iBbU7p2H/zVc1XCsHiD
+   q8O1XFda1/nOPAzaDr35gc1xi/Wa2ykapWCKDov86E6/oKXnilGbH5nHp
+   rWlH62WGmLDDDkIBMA2F68NI9gESOfhULzwjaOiOPYvnws0RoDcPTuGWf
+   GUPGqYn/Uycc4aj+1cXFhTbe54zHKaug+wm1hxnHy3a24DNKbi2EEOaPM
+   JwcfuzIeCg5YnfV81yiQTSKTdZWIa4uf4DQ7/3ptcSHop2YLyjbtumLCD
+   51dI7FGkENVYH42dhz1kntGooDjQkWC8gFzV3vG+RAJVQ1pz0GNG2/S7z
+   A==;
+X-CSE-ConnectionGUID: NW1tZo4YSoGzYoNahiooJA==
+X-CSE-MsgGUID: qYgCsDYVR/aDzozGHWedEA==
+X-IPAS-Result: =?us-ascii?q?A0BxAgCK4Qxr/9BK/pBaglmCV3VgQ0mUKoIhi2mSQ4F+D?=
+ =?us-ascii?q?wEBAQ9EDQQBAYQ/jmsCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBAQECA?=
+ =?us-ascii?q?QcFgQ4Thk8NkBIBOAEYAVkDAQJPCyMhgwIBgjoDNwMRt3sbN4IsgQGDKQE/A?=
+ =?us-ascii?q?kNQ2EwNgloBCxQBgTiFQoMAhSVdGAGEficbG4FygRWDaoEFgRpCAQGIJgSCI?=
+ =?us-ascii?q?noSgVQejHMCgUiIV0iBHgNZLAFVEw0KCwcFgWgDNRIqFW4yHYEjOxeBBxsGB?=
+ =?us-ascii?q?YEcgR6BEoEDW4ErJl4hgQaBdgKCUYIAAgFGQQ4HRVMJJUMSRyQiCBIJARMaL?=
+ =?us-ascii?q?AqBGjU8CSY/FQxnCxoFYQgCDQxyORAwHCQvBRcmPBsHgQwnHRsXDgIoBhUhC?=
+ =?us-ascii?q?0MYDUgRLDcVGQQ+bgeUEoMcMV0BExcBgX1ApWSgIHEKKIN5jCSPPoV8GjOEB?=
+ =?us-ascii?q?JQaklULmH2OCoQKkkiEaoFoPIFHCwdwFYMiCUoZD44uCwuDYIF/zCMmMgIJM?=
+ =?us-ascii?q?gEBBwIHDgMLgWiRfgEB?=
+IronPort-Data: A9a23:HvnbH629yIp3jxPkHfbD5YZwkn2cJEfYwER7XKvMYLTBsI5bpzMDy
+ 2ZMD2CEO6mLZDH1fI1+aIrn9kJT7JXWy4BmGwA63Hw8FHgiRegpqji6wuYcGwvIc6UvmWo+t
+ 512huHodZ5yEzmE4Ef3b9ANlFEkvYmQXL3wFeXYDS54QA5gWU8JhAlq8wIDqtYAbeORXUXX5
+ rsen+WFYAX7gmcuYzpOg06+gEoHUMra6WtwUmMWPZinjHeG/1EJAZQWI72GLneQauF8Au6gS
+ u/f+6qy92Xf8g1FIovNfmHTKxBirhb6ZGBiu1IOM0SQqkEqSh8ajs7XAMEhhXJ/0F1lqTzeJ
+ OJl7vRcQS9xVkHFdX90vxNwS0mSNoUekFPLzOTWXcG7lyX7n3XQL/pGKn5vIb8fptdMBk5cx
+ Ps+ITAMaRehrrfjqF67YrEEasULJcTxeYdasXZ6wHSBUrAtQIvIROPB4towMDUY35wSW6yDO
+ 4xGNXw1NESojx5nYj/7DLo+gOehhXDlWzZZs1mS46Ew5gA/ySQvjOK8aYCOI7RmQ+1Mr0mzv
+ U73wV6+Cz0IM86w6QWI/l+F07qncSTTHdh6+KeD3vlyjVuew2YeBBEbWR6wpuO0okq/QM5Eb
+ UsM9ywjqKI/+ECmQp/6RRLQnZKflhcRQZ9UVuY98gzIkvWS6AeCDW9CRTlEADA7iPILqfUR/
+ gfht7vU6fZH6dV5lVr1Gm+okA6P
+IronPort-HdrOrdr: A9a23:6zVhIazr+/u88UtSy6hxKrPwHL1zdoMgy1knxilNoHtuA66lfq
+ +V8sjzuSWYtN9zYgBCpTn/Asi9qBrnnPYfi7X5Vo3MYOCJggeVxflZjbfK8nnHBzD08PJb2O
+ NLdqhzD8C1MH1B5PyKhTVR170bsb66GGfCv5a780tQ
+X-Talos-CUID: 9a23:x9ihVmDckdWvDYT6Ew9YrVImHZwUSXry3kbXBUa4CGFuapTAHA==
+X-Talos-MUID: 9a23:BZhQyQr2BOt/v6+F6oEezyhTO+xzz5WQMgcEvYcBqeakCiF8Fh7I2Q==
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.27,241,1787011200"; 
+   d="scan'208";a="64291231"
+Received: from aer-l-core-07.cisco.com ([144.254.74.208])
+  by aer-iport-7.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 30 Nov 2026 02:44:03 +0000
+Received: from sjc-ads-5245.cisco.com (sjc-ads-5245.cisco.com [10.28.23.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aer-l-core-07.cisco.com (Postfix) with ESMTPS id B3C4F18000467
+	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 02:44:02 +0000 (GMT)
+Received: by sjc-ads-5245.cisco.com (Postfix, from userid 1887505)
+	id 1C426CC1611; Sun, 29 Nov 2026 18:44:00 -0800 (PST)
+From: "Hetvi Thakar -X (hthakar - E INFOCHIPS PRIVATE LIMITED at Cisco)" <hthakar@cisco.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [PATCH 2/2] gawk: Use SPDX operators in the pma-if-64bit LICENSE append
-Date: Sun, 29 Nov 2026 18:21:53 -0800
-Message-ID: <20261130022153.3374969-2-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130022153.3374969-1-khem.raj@oss.qualcomm.com>
-References: <20261130022153.3374969-1-khem.raj@oss.qualcomm.com>
+Subject: [OE-core][wrynose][PATCH] libical: fix CVE-2026-111269
+Date: Sun, 29 Nov 2026 18:44:00 -0800
+Message-Id: <20261130024400.3969769-1-hthakar@cisco.com>
+X-Mailer: git-send-email 2.35.6
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-5245.cisco.com [10.28.23.9];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.28.23.9, sjc-ads-5245.cisco.com
+X-Outbound-Node: aer-l-core-07.cisco.com
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 02:22:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251568
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 02:44:14 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251569
 Content-Type: text/plain; charset="utf-8"
 
-With PACKAGECONFIG pma-if-64bit, LICENSE:${PN} gained "& AGPL-3.0-or-later",
-which bitbake warns about as old syntax. Use AND instead.
+From: Hetvi Thakar <hthakar@cisco.com>
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+This patch applies the upstream fix as referenced in [2],
+using the commit shown in [1].
+
+[1] https://github.com/libical/libical/commit/d753885ce2de7c105d6b8c405aa7aee1d98ad8de
+[2] https://nvd.nist.gov/vuln/detail/CVE-2026-111269
+
+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
 ---
- meta/recipes-extended/gawk/gawk_5.4.1.bb | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libical/libical/CVE-2026-111269.patch     | 107 ++++++++++++++++++
+ .../recipes-support/libical/libical_3.0.20.bb |   1 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 meta/recipes-support/libical/libical/CVE-2026-111269.patch
 
-diff --git a/meta/recipes-extended/gawk/gawk_5.4.1.bb b/meta/recipes-extended/gawk/gawk_5.4.1.bb
-index ba28f8832a..d1a5114a4d 100644
---- a/meta/recipes-extended/gawk/gawk_5.4.1.bb
-+++ b/meta/recipes-extended/gawk/gawk_5.4.1.bb
-@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504 \
-                     file://support/pma.h;md5=bb0026ee5e8b950e67d670dd2d60cc93;beginline=8;endline=19"
+diff --git a/meta/recipes-support/libical/libical/CVE-2026-111269.patch b/meta/recipes-support/libical/libical/CVE-2026-111269.patch
+new file mode 100644
+index 00000000000..fbfc0f54453
+--- /dev/null
++++ b/meta/recipes-support/libical/libical/CVE-2026-111269.patch
+@@ -0,0 +1,107 @@
++From 5300b50982f6dea8dbb744f8783fcc4955ba7168 Mon Sep 17 00:00:00 2001
++From: Alejandro <alepacheco99@gmail.com>
++Date: Thu, 15 Oct 2026 01:13:44 +0700
++Subject: [PATCH] icalvalue.c, icallangbind_p.c - fix reads past the end of a
++ string (#1455)
++
++icalvalue_decode_ical_string(): when the input ended in a backslash,
++the loop appended the terminating NUL as the escaped character, stepped
++onto it with p++, and the loop's own p++ then moved past it, so the next
++*p read beyond the string. Stop at a trailing backslash, as
++icalmemory_strdup_and_dequote() and vcardvalue_strdup_and_dequote_text()
++already do: it escapes nothing and is dropped.
++
++icallangbind_property_eval_string_r(): the newline-removal loop skipped
++a newline with i++ and copied the next character; for a value ending in
++a newline that copied the NUL and the loop's i++ then stepped past it.
++Copy every character that is not a newline instead, which also drops
++consecutive newlines as the comment says.
++
++The regression tests decode a heap copy of "a\" and evaluate a URL
++property ending in a newline, so that a read past the terminator is
++caught by AddressSanitizer.
++
++CVE: CVE-2026-111269
++Upstream-Status: Backport [https://github.com/libical/libical/commit/d753885ce2de7c105d6b8c405aa7aee1d98ad8de]
++
++Backport Changes:
++- Apply the binding loop fix to src/libical/icallangbind.c with the
++  indentation used in 3.0.20.
++- Omit CHANGELOG.md: it describes the 4.0 release and is absent from
++  3.0.20. Both source fixes and regression tests are retained.
++
++Co-authored-by: Allen Winter <winter@kde.org>
++Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
++---
++ src/libical/icallangbind.c |  7 +++----
++ src/libical/icalvalue.c    |  4 ++++
++ src/test/regression.c      | 15 +++++++++++++++
++ 3 files changed, 22 insertions(+), 4 deletions(-)
++
++diff --git a/src/libical/icallangbind.c b/src/libical/icallangbind.c
++index 859d6c8..71c24f9 100644
++--- a/src/libical/icallangbind.c
+++++ b/src/libical/icallangbind.c
++@@ -206,11 +206,10 @@ char *icallangbind_property_eval_string_r(icalproperty *prop, const char *sep)
++                 }
++                 /* Remove any newlines */
++ 
++-                for (j = copy, i = str; *i != 0; j++, i++) {
++-                    if (*i == '\n') {
++-                        i++;
+++                for (j = copy, i = str; *i != 0; i++) {
+++                    if (*i != '\n') {
+++                        *j++ = *i;
++                     }
++-                    *j = *i;
++                 }
++ 
++                 *j = 0;
++diff --git a/src/libical/icalvalue.c b/src/libical/icalvalue.c
++index 99c7498..236090f 100644
++--- a/src/libical/icalvalue.c
+++++ b/src/libical/icalvalue.c
++@@ -1554,6 +1554,10 @@ int icalvalue_decode_ical_string(const char *szText, char *szDecText, int nMaxBu
++ 
++     for (p = szText; *p != 0; p++) {
++         if (*p == '\\') {
+++            if (*(p + 1) == 0) {
+++                /* a trailing escape character escapes nothing; stop before the terminator */
+++                break;
+++            }
++             icalmemory_append_char(&str, &str_p, &buf_sz, *(p + 1));
++             p++;
++         } else {
++diff --git a/src/test/regression.c b/src/test/regression.c
++index 1db4922..dca256b 100644
++--- a/src/test/regression.c
+++++ b/src/test/regression.c
++@@ -3814,6 +3814,12 @@ void test_langbind(void)
++            " mary@foo.org\r\n");
++ 
++     icalcomponent_free(c);
+++
+++    /* newlines are dropped from the value, including a trailing one */
+++    p = icalproperty_new_url("http://a\n\nb\n");
+++    ok("eval_string drops newlines",
+++       strstr(icallangbind_property_eval_string(p, ":"), ", 'value':'http://ab'") != NULL);
+++    icalproperty_free(p);
++ }
++ 
++ void test_property_parse(void)
++@@ -4621,6 +4627,15 @@ void test_icalvalue_decode_ical_string(void)
++     ok("Buffer not changed", (strcmp(buff, defvalue) == 0));
++     ok("Decodes into large-enough buffer", (icalvalue_decode_ical_string(value, buff, 3) != 0));
++     ok("Properly decoded", (strcmp(buff, "a\\") == 0));
+++
+++    /* Ending escape character at the very end of an allocation must not read past it */
+++    {
+++        char *heap = strdup("a\\");
+++
+++        ok("Decodes string ending in escape character", (icalvalue_decode_ical_string(heap, buff, (int)sizeof(buff)) != 0));
+++        ok("Ending escape character ignored", (strcmp(buff, "a") == 0));
+++        free(heap);
+++    }
++ }
++ 
++ void test_icalcomponent_normalize(void)
+diff --git a/meta/recipes-support/libical/libical_3.0.20.bb b/meta/recipes-support/libical/libical_3.0.20.bb
+index 7f85522e91c..b63463b5a5f 100644
+--- a/meta/recipes-support/libical/libical_3.0.20.bb
++++ b/meta/recipes-support/libical/libical_3.0.20.bb
+@@ -15,6 +15,7 @@ SECTION = "libs"
+ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/${BP}.tar.gz \
+            file://0001-cmake-Do-not-export-CC-into-gir-compiler.patch \
+            file://flags.patch \
++           file://CVE-2026-111269.patch \
+           "
+ SRC_URI[sha256sum] = "e73de92f5a6ce84c1b00306446b290a2b08cdf0a80988eca0a2c9d5c3510b4c2"
  
- LICENSE:${PN} = "GPL-3.0-or-later"
--LICENSE:${PN}:append = " ${@bb.utils.contains('PACKAGECONFIG', 'pma-if-64bit', ' & AGPL-3.0-or-later', '', d)}"
-+LICENSE:${PN}:append = " ${@bb.utils.contains('PACKAGECONFIG', 'pma-if-64bit', ' AND AGPL-3.0-or-later', '', d)}"
- 
- PACKAGECONFIG ??= "readline mpfr"
- # Make native builds lean
+-- 
+2.35.6
+
