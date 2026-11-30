@@ -1,157 +1,238 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.66])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.41222.1796068848007152247
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.41946.1796070602947978312
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 12:00:48 -0800
+ Mon, 30 Nov 2026 12:30:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=eIfnLQxP;
- spf=pass (domain: siemens.com, ip: 40.107.159.66, mailfrom: peter.marko@siemens.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AnMZwT/gW4eT2yAEyvzyyBWIXm+yXVBld5h+FpMzJtGDhVseFgvBHL/AtMh3REd3TUMItWedf8fGkWWTCUiqUZxQuC4ky1Ejs2iZIOUzxwcHo6qe+o9n58DdPhd9QoqLcVGWrVs3aD8ZfLAV5ZvlDhJbbs1ArhVs5LQ7/kvW9LvJnK3BWNfdz6Rnnl2/5ALuS/uJmqQYPIaRH6A/nUYV2p2zJACi1Rf0WaouJrHYMaLfLKjbU+DVNbo2gH8II8c2Ga9e8paTYEVwDCtIe9/NOpRNjqgLW4T3Z8uCIsJYrEZfoMtUyJLv5cUsuN+OSCtytghdYRNZQ+r5wMN+c0SpLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uq8hlN18PdtOdFbDdllnTVuitq78J2V2cs3yXh9IcZs=;
- b=D0teYXJbRszg0s0HZKqceDJKF4Z0q0IIbyWAI1BRzupkcuNL4MaQcbapcgdmfq+cR6sE1rQEnR7uRW8kWhVsQ39PEaMvBHIVEWpqebEpvTTzZuAEHBQ1lDvCr95t94X3jRp/I+GcPtFePcR3e6RNoXI5HAkGVre8WIPRBxsO5I2E5uOljF81mx8RHYVyiHfKVdRTl5GyL/SbZcLQtbqsR/WR0VHcMHO5WbKVqM9HwGzsYRFb1hmb1V1Y3U6Vbw2pYKTO/h/dRyhLk8skjKZfL6fb+oef4Y/Y7guUGeL9TjxtLyoWdfw5e+1FGwMjuQOFlxO6ga/JOEtNkZeJoHIsfQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uq8hlN18PdtOdFbDdllnTVuitq78J2V2cs3yXh9IcZs=;
- b=eIfnLQxPLGamt4bJGkf7+Ie+tmdC8F/z2uovCwlFoOhbZhRaRGj0k36OZy+QS79saiArV0cXlN3WsBhvdkp2iKcMrtOaIaQvT+lpQLuQRV9A3X1buiikXXE4sWrTlApDpGd7kTgy29sJ/45jds8Jb8mcMfAcDZNiH/b/953hCdHHQHO+l2foOCJVLMDld8w1RTmc510QJ8GFHcFx487ta9rce0KvFjHXck24XgMqqkLmEvp1YHFSL7eoA+We0PCTIF4BBShHB7++O+cTFMOXHP1r76czSktl1r+t2Anmf6pX5QeN9kzFJoYu620bOMS4AvM+Eryw6XFV7J5qsusGgw==
-Received: from AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:420::16)
- by GVXPR10MB5861.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:69::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Mon, 30 Nov
- 2026 20:00:42 +0000
-Received: from AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a905:57e5:8858:d008]) by AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a905:57e5:8858:d008%6]) with mapi id 15.21.0688.009; Mon, 30 Nov 2026
- 20:00:42 +0000
-From: "Marko, Peter" <Peter.Marko@siemens.com>
-To: Paul Barker <paul@pbarker.dev>, "openembedded-core@lists.openembedded.org"
-	<openembedded-core@lists.openembedded.org>
-Subject: RE: [PATCH] wpa-supplicant: set status for CVE-2026-137307
-Thread-Topic: [PATCH] wpa-supplicant: set status for CVE-2026-137307
-Thread-Index: AQHdfre0nOk851LGTUWL0iBNBFUDsbdHC0qAgAABC/A=
-Date: Mon, 30 Nov 2026 20:00:41 +0000
-Message-ID: <AS8PR10MB5073BAA9989DEE0F86D989A8FD4E2@AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM>
-References: <20261127213111.693625-1-peter.marko@siemens.com>
- <DN8T3JJJSXVX.3EKBZ1IP73Q6L@pbarker.dev>
-In-Reply-To: <DN8T3JJJSXVX.3EKBZ1IP73Q6L@pbarker.dev>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_ActionId=d55c56f5-f6c1-4844-8df1-fcefe8b9b719;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_ContentBits=0;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Enabled=true;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Method=Standard;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Name=restricted;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_SetDate=2026-11-30T19:56:26Z;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_SiteId=38ae3bcd-9579-4fd4-adda-b42e1495d55a;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Tag=10,
- 3, 0, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: AS8PR10MB5073:EE_|GVXPR10MB5861:EE_
-x-ms-office365-filtering-correlation-id: 840515f5-bbd0-4787-2237-08df4f1c9cf9
-x-ms-exchange-atpmessageproperties: SA
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|38070700021|10067099003|56012099006|261026140227099003|261028144727099003|261026135527099003|261026130827099003|261026121527099003|261021121427099003|261102123227099003|261021123027099003|261021130227099003|261021133027099003|261022115727099003|261022105027099003|261021135927099003|261022075727099003|261022113327099003|261009223027099003|18002099003|55112099003|22082099003|4143699003|11063799006;
-x-microsoft-antispam-message-info: wPNNSSU7CR9Gz3OIzAesTpNNW5BSH2VZCVhRoIH45BfCTJBHrVpiXriNgUwzE6GYW6cEsAVQOnUz1gKTEaQyIU6p55sQ0kTiIrE44CjVqndlN/m5ecCPgDz1Fh0PgGma5fVnM0tGg7liQU76m5/p/SVhN6DZkH3Rbhs4myUjDYC3UuyzBHkL2hO0gD7kJrlJUQGuOQfwvoDnaHupyf44hUMjkYmxcvDX6TgQeYZxpixM6tLT/ee/j0uLGnUuyMz+qG5wSKrg7PJUXRVyf/naG/JPWJFEZTRddwA3RQ0aBC0mWO4igqgG/UkExDw6MEkbMl9a7xd2qJ9sVdQIEQKqxSlnuUpjAbes10mlBX3lTlnOA9V7HvNYLuz1aSXZ/ZvoXZABTLd93uidZMNK5Gko5AeHX7Y8+sBfHEcdH4EoK8d+iXM6H5sJsEsmMsgYo3KGPrZC3bOTJ412znFRmbs7cEhAUS9JzTQ5WoF9Vh6TjfQQ8yl/ikRJ/03xUl77F6FfgBK5lI4J4S3wyhgfNPKQfrQTMSbsZRs6w7NdaUjAv/vi6i49zM6v5uAYKnorxxGcLdFS1Oc2AQYxRnyczqIDxvClt9qn8NXrIcYQtFJbYGWUhJcZAY0juZmSfTMwNnKfcYSS4pIls56AhNb3L2vIA8BDhwootNNgs49op8UfAwqgrNnGnSLaXKCisvU4/+c2KJSyhqI/1i6VhqdHjzXBZXAg8vq/JmRjuWFuMTgQWSo=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(38070700021)(10067099003)(56012099006)(261026140227099003)(261028144727099003)(261026135527099003)(261026130827099003)(261026121527099003)(261021121427099003)(261102123227099003)(261021123027099003)(261021130227099003)(261021133027099003)(261022115727099003)(261022105027099003)(261021135927099003)(261022075727099003)(261022113327099003)(261009223027099003)(18002099003)(55112099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?SEdjVUpGcTJCRWx2SVdqOWxWQ1VVcFNGekpIZHpBb2krSStFdEpqRDRHMWtn?=
- =?utf-8?B?SVozdXFDUWxYdlBRY1dnUWVyNzhpdGUrNk9pSDhsZHdsSlVxZE9ZY0FCeFcv?=
- =?utf-8?B?WGVJWFdYMGNpQkxSVGtSVXVSMXhadThIUVV4VkxnL0sxNU9sdWRPdnJOTk1l?=
- =?utf-8?B?R0JGdDZReEVhYUQ4TVVoWDIxU1N1STNtY2ZqNmNvZEY0L1IyUmd4QmQyNEhn?=
- =?utf-8?B?RXpsdDRyMzUvRHR0NmlkWTJUOGQySTVXZ2dEbXNKM2R0VVVjZk95OWZXWUVk?=
- =?utf-8?B?MWZOMkdONWN6WEJFWE9MajdDb3RoN1RJaHplZjZBNHQ4ZXJ2TUR0aFJXa1Zp?=
- =?utf-8?B?WkhwVTlwcG0xTWExejZVVVN1S2M1SXNFdWx5Y3VsTnF5c2FmK1h4VVU4bk14?=
- =?utf-8?B?eXg1SE53MHIzTnNjY0FqVUExRS9WNmJMaFBlMmRmVVFDU3JuRGZVU2V5blJs?=
- =?utf-8?B?T0pUVDZJMUcyTmwvaGZlMkwyZ3Z0Smhmd1h0Y1NkOUlxbFR2ZXJCMDdrUTdn?=
- =?utf-8?B?bXljWEhEYkx3aHVsYU5QWTkyWjQyYVpFQmRjZHF3cWFwazcxZzJFRUxXNDJ3?=
- =?utf-8?B?ZCtLS3pQL1RQNTIrN0w5Z0F0NWd2amJhcW1Tem16OGFzbVFrTFhtejdiT3hJ?=
- =?utf-8?B?bDBBT2FBT3RwWmd6SVQwV0NxK3dVVDhEYnBQbzd3THhQelRRQWpHWFdadzND?=
- =?utf-8?B?SCtwRGFZUE0rMmdSQXNjaWw3ZmNVK0tJRlBDNCsrMmd1akZXQ2hYU29XeEo4?=
- =?utf-8?B?UnV0MmZhTEJocUxkbWVPNjgvbSszNUZoOGU5c3cydGp4ZHczY1Awem9LNHJK?=
- =?utf-8?B?S0M5ZStpZUdsbHNRSWZFQ0FMS2tqTmxydWFoaTZ2dnV3SnJETlZ1ZnI2d2h2?=
- =?utf-8?B?QTNRRysyRVBGaHo4bStOaU41SmpsdEVoVDBxR3p0VEwzNU1peUdTbTd5R2Fz?=
- =?utf-8?B?bDBRQjlsdENMNmxCMlBWY2JFM0p0WTZXdHpVSXdXYVJLdWxvcWpSQU9UQmlv?=
- =?utf-8?B?NmNONWFPVGNXWXJJR1lLUi9LWnBRaGdpYUFiQVZVZkNpZDVxWExyTkZ1SG5p?=
- =?utf-8?B?c3NINDB0U3JaRkFiN0dCaXpxRE1ibFV4eTY3QjNyOHloMk50VFZuQURjakNi?=
- =?utf-8?B?T1BoajJhbWNORTlmRFpub2RYdHM2VmdHQ0ZTdnJnRkVDSit6TGQxUVhYSWpY?=
- =?utf-8?B?WFhHZldZaktjTWpOcjM0TkdHUHlDRlUzbHpBcXd2ZkF3U25qTVplQ1hTM3Nj?=
- =?utf-8?B?MlZQOC9oc3RzR3U1WEt5SXBMRWFTc1dDblFGQVJiZHQ2QWoyN1phL3ZxSnVS?=
- =?utf-8?B?TDVGY2dSZG9FSWR0OXNiUnVNZEkxVjJMWjFxMHBRVEZMdWthWno4VkhwUlM4?=
- =?utf-8?B?d2UwT2xwSGVaQTI3ekc1ZlBQY0NHUC9zNXZYUVVvcGtmbnArSVdEdGJHZUNi?=
- =?utf-8?B?dWVoeTU2ZDdLZHIwQ1dDTW84Tk1COC80RC9MNmM2Z21hRE1OVE9Ec1REM3dH?=
- =?utf-8?B?bjBGVTdTc0RUZXlQUjcrTUFYamdjVFBVaFM1SWxCeWhFN3d5Wi9FSWd4dDdD?=
- =?utf-8?B?VnJHZlBSSTJPU3BVdGpMaFhLTEhJNmIzbWVxK2NJQVR1RWlqWDFOL2c4cEVy?=
- =?utf-8?B?TWJqSEZVcnhZU1ZudGpwaCtlQUczZ3kxMWUwWU1lMWJHM3dUN3lPWFhGeS85?=
- =?utf-8?B?V21Vam5TaHhEbm8zNkR0N0pVWmF2ekcyUjNIOFE5VTltY0c1ZVdIMDJuaERZ?=
- =?utf-8?B?TzlCa1krTjBEdjJ0dmlTTWl6T0dsUFhia2hpeFRZNk15SHFOa25DMkpoU2dV?=
- =?utf-8?B?bnRQOWpNamxPQ2VMaFlOaUxDdjFDdGZTMk0vTGYrMmt5TkxzcnlmekpQVTRG?=
- =?utf-8?B?d3A4V1BIU0hlY21TcUdxcWhPRWk0T1lKN2RETnl2YitxN0xMNTB1eTVaVldl?=
- =?utf-8?B?ZmlNcTVNUERsUjhhaDFERnkzK2VIT05ZdmR0UFFHVk9YekZBTG0xTCtYRjdp?=
- =?utf-8?B?VXAzNGxzbGxzSk1NZzJoZUc5TllYaVNjTnF0ajBmakUxdEtNLzhxQ25lSk4r?=
- =?utf-8?B?VHAySnNSUjhaTTR2MW80bG5vQmFCeFRhaFdHeldvZFZNSWFhOVVhOGREQ2pW?=
- =?utf-8?B?SHIzdjUvRzFkSUwyTFhCR29WZFJ1WVU2RXc1OU9JZlNORUFxcHh6YWlOZzJy?=
- =?utf-8?B?enZYdFRBUUgzY0dTQlFrVUJSdFFnWEdSRUkrSTAyczMzTHFJWUVFc2tNeE5K?=
- =?utf-8?B?dURSTkFqM2VHM05oRUVNUWhsZnlvbnIvZjJWRlU1QUhaN3dXRGVnYVpyKzRy?=
- =?utf-8?B?YWd4NittTThZU2gvbnJCR3g2OGo3T0c3V2JDZ2FKUGlscnNWN2NRdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=DtcqdArC;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: m.felsch@pengutronix.de)
+Received: from dude06.red.stw.pengutronix.de (dude06.red.stw.4.pengutronix.de [10.17.1.27])
+	(Authenticated sender: relay-from-dude06.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 087E22020B9;
+	Mon, 30 Nov 2026 21:29:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796070596;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=bJhswD4cFcrAqAKWuYr9mKdNznhZaGWwpGwduIZBVBw=;
+	b=DtcqdArCdWjF18jZ9SiDwQ5VP4E4sggA6pSY83/r+2z97Z7gw71L7M0uvxUvpWuRfPkK+H
+	4vNMx4dLg1swOe/XCPgufogofJo/EWNOlUfwXLvlAXViruZleUEzwUFnyDhsSAIBgPPeiO
+	quXd9u8c4u/2eSSNz+Fvvd0XEsvmk2A8AfOpKAa+M9D9YzqTJJpm6MvX71ZsCNus7CwvU8
+	LWUKSMMWuxJbmzPEV4AHVF9xfmlxQ5az8mq5mOWRy7f8dQ2tLVqeRXEjrT/01T+Tmrpl3J
+	Q1tCwlL/vsPp/HfQh9Qbs8ltyncuj+i+Yob+qVGD5hizMDFO19fHDqR8jK02SQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796070596;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=bJhswD4cFcrAqAKWuYr9mKdNznhZaGWwpGwduIZBVBw=;
+	b=Acpeln3N/tcHnPhNfcBdVW0V4GToiGx0IYdxfvBZ8trViRbd5G+myx6jPHI4+fFkRD5NwX
+	+25wYajlnpFJ8gERJkHtlk/xf1U890DLFziEBsaFIN0kRabEos6NZkun95tJNv69VxYaZ7
+	1nflU5MQekEQtnTublF6tq5a+2kPN+T30Z6KTh+IU+neKdPvau8455/VaM4Dh0wEZf9sbh
+	voYxG7vOWshMKLAiEzmvlUPXYY6ERQAxpyDy7S2EjSufrMpkKJ1Q9fIzuqCuczImJR5g9h
+	m49jb/kIiCoyHim1gRB/yzBsa3X9owmQlvsRpqY5kbvwuWl1C/gQ0QzNN5xMag==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude06.red.stw.pengutronix.de smtp.mailfrom=m.felsch@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796070596; a=rsa-sha256;
+	cv=none;
+	b=C/XX19tfm3YiqAddljOLrOYv4t5PVjA1g6zZLoYS6koVV573b9Q9PQ2b43SquHZMmBRfWY
+	Zfd/BI5qVaQPI4Puz0SLJHMkDBObxe6L75E3iCxwRW8jZFqI5OWgBZjRRiqcuuTBqdKIut
+	17x2RNJOeNaKu4Weknix9UuBOJKpfwmED72Hq9oH41SL2cE+yXFEftCa5SW3gPCNRUIZyT
+	gx2QIkFJCW5+Zq8VSs5dA7qDW9YCUGbKkgv1ClfTpygKhu+VLlJh34cbKqVBhNTaYGc3MH
+	L/9iFPIRrBLpVpkabz27cPzWfjtgb1a3CAEjoui1ANsVcOng7vbrhYboVO4YqQ==
+Received: from dude06.red.stw.pengutronix.de (localhost [IPv6:::1])
+	by dude06.red.stw.pengutronix.de (Postfix) with ESMTP id F217B6415DC;
+	Mon, 30 Nov 2026 21:29:55 +0100 (CET)
+From: Marco Felsch <m.felsch@pengutronix.de>
+Date: Mon, 30 Nov 2026 21:29:55 +0100
+Subject: [PATCH] rust: enable fully static linking with TCLIBC=glibc
 MIME-Version: 1.0
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 840515f5-bbd0-4787-2237-08df4f1c9cf9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 20:00:42.0683
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: s2ZUBsp0reRs+I25vok6K5bHqqZwwHpZcjroo058U2obcsBajF8tDM3SaOhSm0k0AH3m3P1u1udocIgn1BeT/A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB5861
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-mfe-rust-static-glibc-v1-1-5c24d978d5ef@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAMLcDWsC/x3MPQqAMAxA4atIZgNNFQevIg61phrwj6aKIN7d4
+ vgN7z2gHIUV2uKByJeo7FsGlQX42W0To4zZYI1tiCqDa2CMpybU5JJ4nBYZPJrgXU3BjtwQ5Pa
+ IHOT+v13/vh87MHZMZwAAAA==
+X-Change-ID: 20261130-mfe-rust-static-glibc-0fca41f2de61
+To: openembedded-core@lists.openembedded.org
+Cc: yocto@pengutronix.de, Marco Felsch <marco.felsch@gmail.com>, 
+ Marco Felsch <m.felsch@pengutronix.de>
+X-Mailer: b4 0.14.2
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 20:00:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251644
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 20:30:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251645
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogUGF1bCBCYXJrZXIgPHBh
-dWxAcGJhcmtlci5kZXY+DQo+IFNlbnQ6IE1vbmRheSwgTm92ZW1iZXIgMzAsIDIwMjYgODo1MyBQ
-TQ0KPiBUbzogTWFya28sIFBldGVyIChGVCBEIEVVIFNLIEJGUzEpIDxQZXRlci5NYXJrb0BzaWVt
-ZW5zLmNvbT47DQo+IG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmcNCj4g
-U3ViamVjdDogUmU6IFtQQVRDSF0gd3BhLXN1cHBsaWNhbnQ6IHNldCBzdGF0dXMgZm9yIENWRS0y
-MDI2LTEzNzMwNw0KPiANCj4gT24gRnJpIE5vdiAyNywgMjAyNiBhdCA5OjMxIFBNIEdNVCwgUGV0
-ZXIgTWFya28gd3JvdGU6DQo+ID4gRnJvbTogUGV0ZXIgTWFya28gPHBldGVyLm1hcmtvQHNpZW1l
-bnMuY29tPg0KPiA+DQo+ID4gVGhlIENWRSBkZXNjcmlwdGlvbiBzYXlzOg0KPiA+IHdwYV9zdXBw
-bGljYW50IDIuNyB0aHJvdWdoIDIuMTIgd2l0aCB0aGUgd29sZlNTTCBiYWNrZW5kIC4uLg0KPiA+
-DQo+ID4gU28gaWdub3JlIHRoZSBDVkUgdW5sZXNzIHNvbW9uZSB3b3VsZCB1c2Ugd29sZnNzbCBi
-YWNrZW5kLg0KPiA+DQo+ID4gU2lnbmVkLW9mZi1ieTogUGV0ZXIgTWFya28gPHBldGVyLm1hcmtv
-QHNpZW1lbnMuY29tPg0KPiA+IC0tLQ0KPiA+ICBtZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L3dw
-YS1zdXBwbGljYW50L3dwYS1zdXBwbGljYW50XzIuMTIuYmIgfCAxICsNCj4gPiAgMSBmaWxlIGNo
-YW5nZWQsIDEgaW5zZXJ0aW9uKCspDQo+ID4NCj4gPiBkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVz
-LWNvbm5lY3Rpdml0eS93cGEtc3VwcGxpY2FudC93cGEtc3VwcGxpY2FudF8yLjEyLmJiDQo+IGIv
-bWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS93cGEtc3VwcGxpY2FudC93cGEtc3VwcGxpY2FudF8y
-LjEyLmJiDQo+ID4gaW5kZXggNTE2Njk5ZGY0NmQuLjczYTNjNTMxMmZkIDEwMDY0NA0KPiA+IC0t
-LSBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvd3BhLXN1cHBsaWNhbnQvd3BhLXN1cHBsaWNh
-bnRfMi4xMi5iYg0KPiA+ICsrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvd3BhLXN1cHBs
-aWNhbnQvd3BhLXN1cHBsaWNhbnRfMi4xMi5iYg0KPiA+IEBAIC0zMSw2ICszMSw3IEBAIFBBQ0tB
-R0VDT05GSUdbbWJvXSA9ICIsLCINCj4gPiAgQ1ZFX1BST0RVQ1QgPSAid3BhX3N1cHBsaWNhbnQi
-DQo+ID4NCj4gPiAgQ1ZFX1NUQVRVU1tDVkUtMjAyNC01MjkwXSA9ICJub3QtYXBwbGljYWJsZS1w
-bGF0Zm9ybTogdGhpcyBvbmx5IGFmZmVjdHMNCj4gVWJ1bnR1IGFuZCBvdGhlciBwbGF0Zm9ybXMg
-cGF0Y2hpbmcgd3BhLXN1cHBsaWNhbnQiDQo+ID4gK0NWRV9TVEFUVVNbQ1ZFLTIwMjYtMTM3MzA3
-XSA9ICIke0BiYi51dGlscy5jb250YWlucygnREVQRU5EUycsICd3b2xmc3NsJywNCj4gJ3VucGF0
-Y2hlZCcsICdub3QtYXBwbGljYWJsZS1jb25maWc6IGFwcGxpY2FibGUgb25seSB3aXRoIHdvbGZz
-c2wgYmFja2VuZCcsIGQpfSINCj4gDQo+IEhpIFBldGVyLA0KPiANCj4gVGhlIHdwYS1zdXBwbGlj
-YW50IHJlY2lwZSBkb2Vzbid0IGhhdmUgYW55IHdheSB0byBlbmFibGUgYnVpbGRpbmcNCj4gYWdh
-aW5zdCB3b2xmc3NsLCBlaXRoZXIgaW4gT0UtY29yZSBvciBpbiBtZXRhLW5ldHdvcmtpbmcgKHdo
-ZXJlIHRoZQ0KPiB3b2xmc3NsIHJlY2lwZXMgbGl2ZXMpLiBXZSB3b3VsZCBhbHNvIHR5cGljYWxs
-eSBtYWtlIENWRV9TVEFUVVMNCj4gY29uZGl0aW9uYWwgb24gUEFDS0FHRUNPTkZJRyByYXRoZXIg
-dGhhbiBvbiBERVBFTkRTLiBTbywgSSdtIGNvbmNlcm5lZA0KPiB0aGF0IHdlIGNhbid0IHRlc3Qg
-dGhpcyBhbmQgaXQgbWF5IG5vdCB3b3JrIGFzIGV4cGVjdGVkLg0KPiANCj4gU2hvdWxkIHdlIHVu
-Y29uZGl0aW9uYWxseSBzZXQgdGhlIHN0YXR1cyB0byAibm90LWFwcGxpY2FibGUtY29uZmlnIj8N
-Cg0KSGVsbG8gUGF1bCwNCg0KSSBjYW4gaW1hZ2luZSB0aGF0IHNvbWVvbmUgY2FuIGhhdmUgdGhp
-cyBpbiBhIGRvd25zdHJlYW0gbGF5ZXIuDQpBbHNvIGN1cmwgcmVjaXBlIGluIHNjYXJ0aGdhcCBo
-YXMgc2ltaWxhciBzdGF0dXNlcyB3aXRob3V0IG9mZmljaWFsIHN1cHBvcnQgaW4gb2UtY29yZSBv
-ciBtZXRhLW9lLg0KDQpJZiByZXF1ZXN0ZWQsIEkgY2FuIHJlc2VuZCB3aXRoIHVuY29uZGl0aW9u
-YWwgc3RhdHVzLg0KDQpQZXRlcg0KDQo+IA0KPiBCZXN0IHJlZ2FyZHMsDQo+IA0KPiAtLQ0KPiBQ
-YXVsIEJhcmtlcg0KDQo=
+From: Marco Felsch <marco.felsch@gmail.com>
+
+Rust binaries built with TCLIBC=glibc and -C target-feature=+crt-static
+were still dynamically linked, because the generated target spec only set
+crt-static-respected for musl, so rustc ignored +crt-static. Upstream rustc
+sets it for all Linux targets (base/linux.rs), so do the same. No other
+change is needed: with crt-static the libc and unwind crates statically
+link libc, libm, libpthread, libdl, librt, libutil, libgcc_eh and libgcc,
+which glibc and libgcc already provide in the target sysroot.
+
+Rename rust-static-musl-test to rust-static-test and RustStaticMuslTest to
+RustStaticTest with a musl and a new glibc test, as the same check applies
+to both.
+
+Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
+---
+Add the moment only musl supports static builds albeit everything is in
+place to static link against glibc as well. Of course the static linked
+binary is not as small as musl builds, but a BSP can avoid multiconfig
+setups.
+
+I've tested this with rsinit, a Rust based initrd application which
+requires only a dm-verity params file in addition to the static linked
+Rust binary bundled as CPIO.
+
+Regards,
+Marco
+---
+ .../rust/rust-static-musl-test/src/main.rs           |  3 ---
+ .../Cargo.lock                                       |  2 +-
+ .../Cargo.toml                                       |  2 +-
+ .../rust/rust-static-test/src/main.rs                |  3 +++
+ ...atic-musl-test_0.1.bb => rust-static-test_0.1.bb} |  6 ++----
+ meta/classes-recipe/rust-target-config.bbclass       |  4 +++-
+ meta/lib/oeqa/selftest/cases/rust.py                 | 20 ++++++++++++--------
+ 7 files changed, 22 insertions(+), 18 deletions(-)
+
+diff --git a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/src/main.rs b/meta-selftest/recipes-devtools/rust/rust-static-musl-test/src/main.rs
+deleted file mode 100644
+index 85dcaf9df57252777c507a923954a21d460237f4..0000000000000000000000000000000000000000
+--- a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/src/main.rs
++++ /dev/null
+@@ -1,3 +0,0 @@
+-fn main() {
+-    println!("static-musl-ok");
+-}
+diff --git a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.lock b/meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.lock
+similarity index 58%
+rename from meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.lock
+rename to meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.lock
+index cb488024c31b58403487518daf031a456d5a9ff1..16d319cbad5ab351aeb066f4f91942a1443b15ec 100644
+--- a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.lock
++++ b/meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.lock
+@@ -1,5 +1,5 @@
+ version = 3
+ 
+ [[package]]
+-name = "rust-static-musl-test"
++name = "rust-static-test"
+ version = "0.1.0"
+diff --git a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.toml b/meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.toml
+similarity index 59%
+rename from meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.toml
+rename to meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.toml
+index d7071302bde25aaa3f9c669f3d39fc5c87de9817..0504567e322aa5eff43faf554bea27d10d1b2159 100644
+--- a/meta-selftest/recipes-devtools/rust/rust-static-musl-test/Cargo.toml
++++ b/meta-selftest/recipes-devtools/rust/rust-static-test/Cargo.toml
+@@ -1,4 +1,4 @@
+ [package]
+-name = "rust-static-musl-test"
++name = "rust-static-test"
+ version = "0.1.0"
+ edition = "2021"
+diff --git a/meta-selftest/recipes-devtools/rust/rust-static-test/src/main.rs b/meta-selftest/recipes-devtools/rust/rust-static-test/src/main.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..8f7367522333874670c83cf02cbc59f752bde4cf
+--- /dev/null
++++ b/meta-selftest/recipes-devtools/rust/rust-static-test/src/main.rs
+@@ -0,0 +1,3 @@
++fn main() {
++    println!("static-ok");
++}
+diff --git a/meta-selftest/recipes-devtools/rust/rust-static-musl-test_0.1.bb b/meta-selftest/recipes-devtools/rust/rust-static-test_0.1.bb
+similarity index 66%
+rename from meta-selftest/recipes-devtools/rust/rust-static-musl-test_0.1.bb
+rename to meta-selftest/recipes-devtools/rust/rust-static-test_0.1.bb
+index 442c24c1da9246e2f0c5f2f033e9e8299ff4c6d0..c7492cf4cb4f879e948cbe77c3d987a68e5d5d8f 100644
+--- a/meta-selftest/recipes-devtools/rust/rust-static-musl-test_0.1.bb
++++ b/meta-selftest/recipes-devtools/rust/rust-static-test_0.1.bb
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: MIT
+-# Minimal Rust binary to test static musl linking (bug 16076)
++# Minimal Rust binary to test static musl (bug 16076) and glibc linking
+ 
+-SUMMARY = "Minimal Rust binary for static musl linking regression test"
++SUMMARY = "Minimal Rust binary for static linking regression test"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+ 
+@@ -15,6 +15,4 @@ CARGO_SRC_DIR = ""
+ 
+ inherit cargo
+ 
+-COMPATIBLE_HOST = ".*-musl.*"
+-
+ SSTATE_SKIP_CREATION = "1"
+diff --git a/meta/classes-recipe/rust-target-config.bbclass b/meta/classes-recipe/rust-target-config.bbclass
+index 89fbd19374696ef72f26568ec0b608ec785521ee..8a3ab41f8f41c450394b1821152d1303391a0992 100644
+--- a/meta/classes-recipe/rust-target-config.bbclass
++++ b/meta/classes-recipe/rust-target-config.bbclass
+@@ -438,7 +438,9 @@ def rust_gen_target(d, thing, wd, arch):
+     tspec['has-thread-local'] = True
+     tspec['position-independent-executables'] = True
+     tspec['panic-strategy'] = d.getVar("RUST_PANIC_STRATEGY")
+-    if "musl" in tspec['llvm-target']:
++    # Like upstream rustc's base Linux target, honour -C target-feature=+crt-static
++    # for both glibc and musl
++    if tspec['os'] == "linux":
+         tspec['crt-static-respected'] = True
+     # AArch64 AAPCS64 requires non-leaf frame pointers per
+     # https://github.com/ARM-software/abi-aa/blob/main/aapcs64/aapcs64.rst#the-frame-pointer
+diff --git a/meta/lib/oeqa/selftest/cases/rust.py b/meta/lib/oeqa/selftest/cases/rust.py
+index 03af98345eb9a69748e7184007396e5b56cd039b..f27ccaf81b83b2ad52579dc542f93e6de2fdf576 100644
+--- a/meta/lib/oeqa/selftest/cases/rust.py
++++ b/meta/lib/oeqa/selftest/cases/rust.py
+@@ -152,22 +152,20 @@ class RustSelfTestSystemEmulated(OESelftestTestCase, OEPTestResultTestCase):
+             for test in test_results:
+                 self.ptest_result(ptestsuite, test, test_results[test])
+ 
+-# Regression test for bug 16076 - verify static linking with TCLIBC=musl
+-class RustStaticMuslTest(OESelftestTestCase):
++# Regression test for bug 16076 - verify static linking with TCLIBC=musl and glibc
++class RustStaticTest(OESelftestTestCase):
+ 
+-    RECIPE = "rust-static-musl-test"
++    RECIPE = "rust-static-test"
+ 
+-    def setUp(self):
+-        super().setUp()
++    def check_static_linking(self, tclibc):
+         self.write_config(
+-            'TCLIBC = "musl"\n'
+-            'RUSTFLAGS:append:pn-%s = " -C target-feature=+crt-static"\n' % self.RECIPE
++            'TCLIBC = "%s"\n'
++            'RUSTFLAGS:append:pn-%s = " -C target-feature=+crt-static"\n' % (tclibc, self.RECIPE)
+         )
+         result = bitbake(self.RECIPE, ignore_status=True)
+         self.assertEqual(result.status, 0,
+             msg="bitbake %s failed:\n%s" % (self.RECIPE, result.output))
+ 
+-    def test_static_musl_linking(self):
+         workdir = get_bb_var("WORKDIR", self.RECIPE)
+         cargo_target_subdir = get_bb_var("CARGO_TARGET_SUBDIR", self.RECIPE)
+         pn = get_bb_var("PN", self.RECIPE)
+@@ -180,3 +178,9 @@ class RustStaticMuslTest(OESelftestTestCase):
+         self.assertIn("statically linked", result.output,
+             msg="Binary is not statically linked. Regression of bug 16076.\n"
+                 "file output: %s" % result.output)
++
++    def test_static_glibc_linking(self):
++        self.check_static_linking("glibc")
++
++    def test_static_musl_linking(self):
++        self.check_static_linking("musl")
+
+---
+base-commit: 39019629a4ad25557f120ec98305a4a2ad6a8558
+change-id: 20261130-mfe-rust-static-glibc-0fca41f2de61
+
+Best regards,
+-- 
+Marco Felsch <m.felsch@pengutronix.de>
+
