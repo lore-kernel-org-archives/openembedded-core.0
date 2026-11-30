@@ -1,232 +1,132 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.34823.1796052428917560839
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.34555.1796052433500548585
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 07:27:09 -0800
+ Mon, 30 Nov 2026 07:27:13 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=bsNjVk9l;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.48, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so103323775e9.3
-        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 07:27:08 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=A2ko5SHX;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.46, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so7230711f8f.3
+        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 07:27:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796052427; x=1796657227; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SnHnSM50l1mlrB6phSR8+vbbO0KRtYGZfZyEHCTqYh4=;
-        b=bsNjVk9lk+Ya9qBERYjHGIGvGTsE6oBy0F6U1NWJJrTmFJTF8/bhiNMqPO3zUcNfk2
-         sDvgrt5KylbN4iAY61FnLlDEGBPuDRC64+wG4rO/nVBGfezdUiFD/XZT5/UF4xehXTFf
-         IuLV97RmXnIuVwWhv5Y9KJvoe5GuCj0adhNtA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052427; x=1796657227;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=linuxfoundation.org; s=google; t=1796052431; x=1796657231; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=SnHnSM50l1mlrB6phSR8+vbbO0KRtYGZfZyEHCTqYh4=;
-        b=1DWN9ja+GtLirClGf0rtMsQ/GR76Sdm9/Lt8+Y0RSsQXS2WxEOdHL991cABMzMIjhx
-         KdeBm9siOzjF2P8EdRiE/daYREqufMXViiBCYQxLgkbaS+UOOETIS/px4ZmCfaxSGmo3
-         lJ85Sq+ob2lROQlM80G9K+RDqoRBArtJ3ZW6igHO85FEdUOJKpjacTifZIM1VuNds9/Q
-         sYa8WuwAEm/KvJv0BI2Hm5UsDDQIafVXDp3odnE3fWWjF9ETgcE0lZ1/o2O6hn9f1Bri
-         h32qjDXaErEo8+mTWElAiCZ0WS9bnV/WdCspJi20cl/N3qRsw17WyRSgOZ7Et4XjRdWS
-         INjg==
-X-Gm-Message-State: APuU4Z89GheqNgr73XqKueP2RyJV4zZBlziM2IufJA2HYArlq+yUOsJj
-	vsi7fPMfkcyAWOPQZAUP8iwY3AETeEMg82H868Ulue6yZI7twIn4pcqr2BZCDbcF4WZqCRU5mrj
-	WRNaRV0Q=
-X-Gm-Gg: AZFdTZdc0kJ3l+m17xXksirW1XS+fRI6GjJ0D5WuSurdzkW1JZGA2obXjGaiY3V8h0r
-	3H+Vh7BW7o97I1M9IaJvFSgqkD2/b1CAqP435Zhw53AdKT0B522R4UyjobaL0mMVfSA+dzOuI9k
-	E7ZMMMEfU2zo/o395GU5JAKv31DLIavi6Zp/MSEFt8oEVxcurUtkD2H4+2DInxmuTju1SBwvKmk
-	PLm2P7GJxotkL0BwqMQiqi/I8+efwOMBXxZ3VQRSsuuQobUKOsMpsclge4oq/i6jA6q0rQm5wEH
-	8J9nOEpWAAIjNOWBgC/AW4LPNSF0I78EfQJbr2gE2Lgj24MLgAo4EcjzUMuFCSZAU09UbLD3jUj
-	lfNRJrsUm2+6Y1duInNTKWu2vlTM6ItGTZv4+rY16SATo8fm7pnLTfMacJQYSElyUMJY4tvJJLv
-	peqDnlLoCabbkbhWOFV4ZH0/BOzPcWGkWnRQDIRbZt11SixqX7QZP/nbRcnodFRrwJsG7t28b+y
-	MwCUkXnAL2IRgYInmzwS6/PalQYTjm06JYfLh3dYwnzH+uU1IoR2JPzyeQGkQ066fZ77m/WRUbl
-	EP18amKYrHQzH6MSII9EYuzfxc5LcP2pmHMmxBYISFp3+0IED30BafBvzg==
-X-Received: by 2002:a05:600c:8b2b:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbc0b76e34mr118028385e9.2.1796052426672;
-        Mon, 30 Nov 2026 07:27:06 -0800 (PST)
+        bh=j1wOnI/G9/vJu6K1Q3n2tqVCxvtC+TuQ6QueWjN8UFg=;
+        b=A2ko5SHXhk3PnhelwNpQG1Ux5sEgMCD9oGtr9DVBCOYcGU4SKcl1WdvTxsCtMrMQIn
+         t1hzoNC37CaVWGWZOKzQnWInkm/6Ic1s68B9KG9UVwQgXIX40w0b1gLgADSm1rlvVwRH
+         oEifKdJ4sXqSq+5WbOsNwYNo1YvR7Rn5CV+lo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796052431; x=1796657231;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=j1wOnI/G9/vJu6K1Q3n2tqVCxvtC+TuQ6QueWjN8UFg=;
+        b=NooaqI6PyQCWpxlIpW38PN5TnvgPVxwsiuQhIw8+f2K/qzlc7pRkuIHMpczEc6GXYd
+         fB2ALQeYP9XBPCbk14aT/UUlRwlqIpdmcCaNAt2rd2k/FLaQ20maKROumTzT0PzQHDf1
+         ujgF25K0MNKdZnM2u4QqFZKmwttKmIiaEUFFFXorVJHSuI7lhtDZdlI19gYQK+uv6IWc
+         1AFN/wGVdb/m6uf4gC8uabigsgjzM+wKllpNyYKyn9cDsMhiUlutui/5/2CV4nBcVeer
+         WSk8hEcpTuts9uKjlHJ2J9nS6ObO1b4ItAThN+p8offN0HRPSdyrufDbybsVutObXFGM
+         9qOw==
+X-Gm-Message-State: APuU4Z9TEtnsZ2zS/b7VR0bkpjzyA5e83aOXc9BceNMw0ir+qtSXLMCc
+	HZeYw/M8VeJyujmV3BEeFvHymsXyvk+x37FPZxW2zqnQb8nozd1X8I0RSSsKC0RntxvAr/W8Asp
+	bOj3Z6Gg=
+X-Gm-Gg: AZFdTZdmyG68MzMYjgjr90U2ELeayq+hKh4DgdDXyitpCeyxPBDmM5ANoQy/CbKkPOm
+	w5qrBuJ80WTjeafI5y3PD+zMSpDOlvI6PFph0S00EaFM1RxxynWcAYAeq3kvFRCxl39zNwPN6tG
+	KjakqNYvAFqeJkzy/X0EqxooeWRYsKe1lAiU6Peqb7vf9XonmPveBgBUgHvVc52iHdAbNbzLYhe
+	2VbMvIEFYertPJWMZGs/LPjIgwq9egprBvdylCK9tNSx+ngNYPK6L5rzrwrH/YhlzM7YT4udtAu
+	A0M+Lv3eOXbiibTrTUIM4YlW0lHVEvyECgRea4aKV9lgupRyZYc/TyTPt5h3+AQ6XW7kDg018r2
+	FbUTlaGRMD+rMwYtqYOqCARIO/KokdQlpg2jih/MvSoekQSo5eSByWEvIJZH4rOzDRWm+/yIYo6
+	IC5b/Z4hVXRcc75k+YBupURbsDXBR298MsU8YZTwh1xfShSlNUmV/H/qYQa2ku+7gM7pL6mJDka
+	i9suaMX1ypT0GrrH3SifDFJKkjCAGB/0HrplGvJ9uifdP2LW4CuoBJI30dVVwgGEi3gO8xk8+Od
+	EwULaGyxJ+icLSJVXcDM0mXM7hilgKWED+ikwVaJElCRQunLaTZ7bCfvWpE=
+X-Received: by 2002:a05:600c:a085:b0:4a2:526b:d410 with SMTP id 5b1f17b1804b1-4bb8881092bmr689628585e9.13.1796052431390;
+        Mon, 30 Nov 2026 07:27:11 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2444:81bb:2aff:8d84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1704014155e9.4.2026.11.30.07.27.05
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1704014155e9.4.2026.11.30.07.27.10
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:27:05 -0800 (PST)
+        Mon, 30 Nov 2026 07:27:10 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 01/16] bitbake/base: Implement RECIPE_HOSTTOOLS
-Date: Mon, 30 Nov 2026 15:26:49 +0000
-Message-ID: <20261130152704.3471590-1-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 05/16] bitbake.conf/base: Further HOSTTOOLS cleanup
+Date: Mon, 30 Nov 2026 15:26:53 +0000
+Message-ID: <20261130152704.3471590-5-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261130152704.3471590-1-richard.purdie@linuxfoundation.org>
+References: <20261130152704.3471590-1-richard.purdie@linuxfoundation.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 15:27:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251610
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251614
 Content-Type: text/plain; charset="utf-8"
 
-Being able to have hosttools added within specific recipes would be useful rather than
-always in the global hosttools directory. Add support for this, impementing it within
-the TaskStarted event.
+Move several fetcher specific tools to become RECIPE_HOSTTOOLS
+(scp, ssh, sftp, aws, gsutil). This means errors are clearer, earlier
+for those with recipes that use them.
 
-We need to use a lockfile to ensure the function doesn't race against other tasks
-also trying to create the same thing.
+It is assumed mercurial (hg) now comes from mecurial-native.
 
-This directory builds on top of HOSTTOOLS which is left as existing so that we don't have
-to do any work for recipes which don't need specific additional tools.
+ld.gold is being removed from binutils so we can drop.
 
-Add a dependency on the HOSTTOOLS to do_configure, so when things change, things
-do get correctly rebuilt. Previously it was impractical to do this.
-
-Move the conditional tools define for testimage/testsdk into the classes as the
-first user. This also avoids a problematic dependency on BB_INCLUDED which would
-then have to be excluded.
+The bazaar fetcher (bzr) was dropped so the hosttool can be too.
 
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta/classes-global/base.bbclass      | 12 +++++++++++-
- meta/classes-global/sstate.bbclass    |  6 +++---
- meta/classes-global/staging.bbclass   |  2 +-
- meta/classes-recipe/testimage.bbclass |  2 ++
- meta/classes-recipe/testsdk.bbclass   |  2 ++
- meta/conf/bitbake.conf                |  4 +---
- meta/conf/layer.conf                  |  2 +-
- 7 files changed, 21 insertions(+), 9 deletions(-)
+ meta/classes-global/base.bbclass | 12 ++++++++++++
+ meta/conf/bitbake.conf           | 17 +----------------
+ 2 files changed, 13 insertions(+), 16 deletions(-)
 
 diff --git a/meta/classes-global/base.bbclass b/meta/classes-global/base.bbclass
-index 9553f004325..5aaa63ce505 100644
+index f814f7fec47..1c8b5102639 100644
 --- a/meta/classes-global/base.bbclass
 +++ b/meta/classes-global/base.bbclass
-@@ -153,7 +153,7 @@ def setup_hosttools_dir(dest, toolsvar, d, fatal=True):
-                 notfound.append(tool)
+@@ -670,6 +670,18 @@ python () {
+             d.appendVar("EXTRANATIVEPATH", ' python3-native ')
+             d.appendVarFlag('do_fetch', 'depends', ' mercurial-native:do_populate_sysroot ca-certificates-native:do_populate_sysroot')
  
-     if notfound and fatal:
--        bb.fatal("The following required tools (as specified by HOSTTOOLS) appear to be unavailable in PATH, please install them in order to proceed:\n  %s" % " ".join(notfound))
-+        bb.fatal("The following required tools (as specified by %s) appear to be unavailable in PATH, please install them in order to proceed:\n  %s" % (toolsvar, " ".join(notfound)))
- 
- # We can't use vardepvalue against do_fetch directly since that would overwrite
- # the other task dependencies so we use an indirect function.
-@@ -289,6 +289,15 @@ def buildcfg_neededvars(d):
-     if pesteruser:
-         bb.fatal('The following variable(s) were not set: %s\nPlease set them directly, or choose a MACHINE or DISTRO that sets them.' % ', '.join(pesteruser))
- 
-+addhandler base_task_eventhandler
-+base_task_eventhandler[eventmask] = "bb.build.TaskStarted"
-+python base_task_eventhandler() {
-+    if d.getVar('RECIPE_HOSTTOOLS'):
-+        toolsdir = d.getVar('RECIPE_HOSTTOOLS_DIR')
-+        with bb.utils.fileslocked([toolsdir + ".lock"]):
-+            setup_hosttools_dir(toolsdir, 'RECIPE_HOSTTOOLS', d)
-+}
++        elif uri.scheme == "gs":
++            d.appendVar("RECIPE_HOSTTOOLS", ' gsutil')
 +
- addhandler base_eventhandler
- base_eventhandler[eventmask] = "bb.event.ConfigParsed bb.event.MultiConfigParsed bb.event.BuildStarted bb.event.RecipePreFinalise bb.event.RecipeParsed bb.event.RecipePreDeferredInherits"
- python base_eventhandler() {
-@@ -383,6 +392,7 @@ base_do_configure() {
- 		echo ${BB_TASKHASH} > ${CONFIGURESTAMPFILE}
- 	fi
- }
-+do_configure[vardeps] += "RECIPE_HOSTTOOLS HOSTTOOLS"
- 
- addtask compile after do_configure
- do_compile[dirs] = "${B}"
-diff --git a/meta/classes-global/sstate.bbclass b/meta/classes-global/sstate.bbclass
-index c6d94591823..4f8128d3d4c 100644
---- a/meta/classes-global/sstate.bbclass
-+++ b/meta/classes-global/sstate.bbclass
-@@ -4,7 +4,7 @@
- # SPDX-License-Identifier: MIT
- #
- 
--SSTATE_VERSION = "14"
-+SSTATE_VERSION = "15"
- 
- SSTATE_ZSTD_CLEVEL ??= "8"
- 
-@@ -69,7 +69,7 @@ SSTATE_ALLOW_OVERLAP_FILES += "${DEPLOY_DIR_IMAGE}/microcode"
- 
- SSTATE_SCAN_FILES ?= "*.la *-config *_config postinst-*"
- SSTATE_SCAN_CMD ??= 'find ${SSTATE_BUILDDIR} \( -name "${@"\" -o -name \"".join(d.getVar("SSTATE_SCAN_FILES").split())}" \) -type f'
--SSTATE_SCAN_CMD_NATIVE ??= 'grep -Irl -e ${RECIPE_SYSROOT} -e ${RECIPE_SYSROOT_NATIVE} -e ${HOSTTOOLS_DIR} ${SSTATE_BUILDDIR}'
-+SSTATE_SCAN_CMD_NATIVE ??= 'grep -Irl -e ${RECIPE_SYSROOT} -e ${RECIPE_SYSROOT_NATIVE} -e ${RECIPE_HOSTTOOLS_DIR} -e ${HOSTTOOLS_DIR} ${SSTATE_BUILDDIR}'
- SSTATE_HASHEQUIV_FILEMAP ?= " \
-     populate_sysroot:*/postinst-useradd-*:${TMPDIR} \
-     populate_sysroot:*/postinst-useradd-*:${COREBASE} \
-@@ -99,7 +99,7 @@ SSTATECREATEFUNCS[vardeps] = "SSTATE_SCAN_FILES"
- SSTATEPOSTCREATEFUNCS = ""
- SSTATEPREINSTFUNCS = ""
- SSTATEPOSTUNPACKFUNCS = "sstate_hardcode_path_unpack"
--EXTRA_STAGING_FIXMES ?= "HOSTTOOLS_DIR"
-+EXTRA_STAGING_FIXMES ?= "RECIPE_HOSTTOOLS_DIR HOSTTOOLS_DIR"
- 
- # Check whether sstate exists for tasks that support sstate and are in the
- # locked signatures file.
-diff --git a/meta/classes-global/staging.bbclass b/meta/classes-global/staging.bbclass
-index 20340a16e1a..2d3edbb05ef 100644
---- a/meta/classes-global/staging.bbclass
-+++ b/meta/classes-global/staging.bbclass
-@@ -180,7 +180,7 @@ def staging_processfixme(fixme, target, recipesysroot, recipesysrootnative, d):
-     if not fixme:
-         return
-     cmd = "sed -e 's:^[^/]*/:%s/:g' %s | xargs sed -i -e 's:FIXMESTAGINGDIRTARGET:%s:g; s:FIXMESTAGINGDIRHOST:%s:g'" % (target, " ".join(fixme), recipesysroot, recipesysrootnative)
--    for fixmevar in ['PSEUDO_SYSROOT', 'HOSTTOOLS_DIR', 'PKGDATA_DIR', 'PSEUDO_LOCALSTATEDIR', 'LOGFIFO']:
-+    for fixmevar in ['PSEUDO_SYSROOT', 'RECIPE_HOSTTOOLS_DIR', 'HOSTTOOLS_DIR', 'PKGDATA_DIR', 'PSEUDO_LOCALSTATEDIR', 'LOGFIFO']:
-         fixme_path = d.getVar(fixmevar)
-         cmd += " -e 's:FIXME_%s:%s:g'" % (fixmevar, fixme_path)
-     bb.debug(2, cmd)
-diff --git a/meta/classes-recipe/testimage.bbclass b/meta/classes-recipe/testimage.bbclass
-index 0c1a55a4c98..35eadef1f6d 100644
---- a/meta/classes-recipe/testimage.bbclass
-+++ b/meta/classes-recipe/testimage.bbclass
-@@ -95,6 +95,8 @@ DEFAULT_TEST_SUITES:remove:qemumips64 = "${MIPSREMOVE}"
- 
- TEST_SUITES ?= "${DEFAULT_TEST_SUITES}"
- 
-+RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
++        elif uri.scheme == "sftp":
++            d.appendVar("RECIPE_HOSTTOOLS", ' sftp')
 +
- QEMU_USE_KVM ?= "1"
- TEST_QEMUBOOT_TIMEOUT ?= "1000"
- TEST_OVERALL_TIMEOUT ?= ""
-diff --git a/meta/classes-recipe/testsdk.bbclass b/meta/classes-recipe/testsdk.bbclass
-index b1c4fa67e65..3cecdf63dab 100644
---- a/meta/classes-recipe/testsdk.bbclass
-+++ b/meta/classes-recipe/testsdk.bbclass
-@@ -21,6 +21,8 @@ TESTSDK_CLASS_NAME ?= "oeqa.sdk.testsdk.TestSDK"
- TESTSDKEXT_CLASS_NAME ?= "oeqa.sdkext.testsdk.TestSDKExt"
- TESTSDK_CASE_DIRS ?= "sdk"
- 
-+RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
++        elif uri.scheme == "ssh":
++            d.appendVar("RECIPE_HOSTTOOLS", ' ssh scp')
 +
- def import_and_run(name, d):
-     import importlib
- 
++        elif uri.scheme == "s3":
++            d.appendVar("RECIPE_HOSTTOOLS", ' aws')
++
+         # OSC packages should DEPEND on osc-native
+         elif uri.scheme == "osc":
+             d.appendVarFlag('do_fetch', 'depends', ' osc-native:do_populate_sysroot')
 diff --git a/meta/conf/bitbake.conf b/meta/conf/bitbake.conf
-index d353a7cd2c3..99e76b704dc 100644
+index 4cb4f9f9c6e..8ff14158d9a 100644
 --- a/meta/conf/bitbake.conf
 +++ b/meta/conf/bitbake.conf
-@@ -524,6 +524,7 @@ export PATH
- 
- # Directory with symlinks to host tools used by build
- HOSTTOOLS_DIR = "${TMPDIR}/hosttools"
-+RECIPE_HOSTTOOLS_DIR = "${WORKDIR}/recipe-hosttools"
- 
- # Tools needed to run builds with OE-Core
- HOSTTOOLS += " \
-@@ -538,9 +539,6 @@ HOSTTOOLS += " \
-     uniq unzstd wc wget which xargs zstd xz \
+@@ -541,22 +541,7 @@ HOSTTOOLS += " \
  "
  
--# Tools needed to run testimage runtime image testing
--HOSTTOOLS += "${@'ip ping ps scp ssh stty' if (bb.utils.contains_any('IMAGE_CLASSES', 'testimage testsdk', True, False, d) or any(x in (d.getVar("BBINCLUDED") or "") for x in ["testimage.bbclass", "testsdk.bbclass"])) else ''}"
--
  # Link to these if present
- HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
+-HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
+-
+-# Used by bzr fetcher
+-HOSTTOOLS_NONFATAL += "bzr"
+-
+-# Used by ssh fetcher
+-HOSTTOOLS_NONFATAL += "scp"
+-
+-# Used by Mercurial fetcher
+-HOSTTOOLS_NONFATAL += "hg"
+-
+-# Used by gcp fetcher
+-HOSTTOOLS_NONFATAL += "gsutil"
+-
+-# Link to git-lfs if present
+-HOSTTOOLS_NONFATAL += "git-lfs"
++HOSTTOOLS_NONFATAL += "gcc-ar git-lfs gpg gpg-agent ld.bfd nc pigz socat sudo"
  
-diff --git a/meta/conf/layer.conf b/meta/conf/layer.conf
-index 67fef791545..04bceadddee 100644
---- a/meta/conf/layer.conf
-+++ b/meta/conf/layer.conf
-@@ -138,7 +138,7 @@ DUMMY_PACKAGE_ARCHS_TARGET += "sdk-provides-dummy-target"
- # We need to keep bitbake tools in PATH
- # Avoid empty path entries
- BITBAKEPATH := "${@os.path.dirname(bb.utils.which(d.getVar('PATH'),'bitbake'))}"
--PATH := "${@'${BITBAKEPATH}:' if '${BITBAKEPATH}' != '' else ''}${HOSTTOOLS_DIR}"
-+PATH := "${@'${BITBAKEPATH}:' if '${BITBAKEPATH}' != '' else ''}${RECIPE_HOSTTOOLS_DIR}:${HOSTTOOLS_DIR}"
+ CCACHE ??= ""
  
- # Only OE-Core should set/change this
- BB_GLOBAL_PYMODULES = "os sys time"
