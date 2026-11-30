@@ -1,199 +1,91 @@
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.31891.1796043677377917770
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.32523.1796045923237560647
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 05:01:17 -0800
+ Mon, 30 Nov 2026 05:38:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@mvista.com header.s=google header.b=Ff7aaxqY;
- spf=pass (domain: mvista.com, ip: 74.125.82.48, mailfrom: hprajapati@mvista.com)
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15ea896ddc8so17077653c88.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 05:01:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mvista.com; s=google; t=1796043677; x=1796648477; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d/aC7LmsoB6dJS7q6XJILLQp4Qn1jQWGyJjHAEWRfJE=;
-        b=Ff7aaxqYawbZwdukrPB/COcs6ADzHoPi4Pr0nedLXLTDBgfN2ZMKWo1PeN+UrRA0cX
-         Kn5brz/clXU5cNjXq3YGOVN1lnYeSwZKX73z5KgzoG8cMWyt6hxTIV37PCXVyZE9EHEC
-         rMRaS+YSWXiKD7rln22XDqZ/0fef1+GgSuAkw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043677; x=1796648477;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d/aC7LmsoB6dJS7q6XJILLQp4Qn1jQWGyJjHAEWRfJE=;
-        b=Kb6ZnBngh29IPdmBqhI68F6TiRQrghG8e2eRfJcbGreSQJqZ8E7Bh57ZL2aFD5hjam
-         3RSWm69CHvzr5jNYlY+IGCTaGaRZxNgkjEqz0dUAM86NYb2veBYYCszlC4Zwr/UjB7Bm
-         ZbE+BhogQzxs3mrZUI8AWybEcGxqrsNmpADbf1LXVUMN12+OWHH4xXdFX94XP0Ht+QTK
-         bB0rIkOzFa6mv1lEzPNg/MZXeU9lLBWvelleLHU31pDZ1eHtmosImWx2/TRbm1q3BB4A
-         43gO6/S08yRlZdNzpSty1s2KJYMuaD0Z3OyjyiKeOo6Avu3oiYB8j/n1eE3PMiIj9q7K
-         yyQQ==
-X-Gm-Message-State: APuU4Z9WWgHdQVEuFipXrsO5BmQMMpTFEmOIsTmdeuUmEQv3e/bv1iqp
-	ayGt8Tbc8UW3eAxQLRKd/JTRtEQAejeG/w55YZ3m0Fxgs4KkjCm5THNbqFCRzk87k7XISxGsSku
-	C4EZx63Q=
-X-Gm-Gg: AZFdTZfo8KxxiHIAM24AIJpqUc4RdHXBlbJ3KAiPF0vBQ5RUM8ouWOD0daUrdShQWU6
-	j1Ju1dbAjqyOPKs4zOmJ61MevTOl0/ikk2JEjmXF+JHsqW37Dv4S+UyMgqHmEDWt5B4cYvmSu3D
-	LRcY7xTkOvBD99JtnRbcDQPkFFo/H5tsC1kuqlYuTpMiy+fJ5Zl3peCGDU0fOe3JCWGxWISbNfd
-	ORoPej2lYcUAsnRj9QB4gG9oEehYLMqiu7OMjd1DaKcG3bSMMNigQk7XcZwDCqLEFAHPETgraEt
-	9xFXrB9ojhX7v98QKe1HUe6StjneDbNW5+HSehrUdVhxt4+WaxtlHjtPK76AT0vf3PYvEl6h0aS
-	rpGomUrgcoBORG/jg1O7QB/2JBaEpoxnO+3BKwhLhFbCdsck6nsxUFraMbbTlmmb/cNwNNH1lzT
-	7VejyEbf7GYb3UlKrTugDZuiuAl3DR3K+hLLikGbmOsgP6PhtDaGKkuBk+D1UW6R4Ix2PjrVGqi
-	H/weButwZ+uqfJhkVmWrvz8X7pGeoOGsWgX49Gjo9Az388cNBH3kc1VEj0UeH7XzTIhLj+NOit3
-	BZuNhsD2H57yIzuWxqHaAkHrKNBIZvFaRB3RCV3TFg==
-X-Received: by 2002:a05:7022:b056:20b0:1b3:ac53:da84 with SMTP id a92af1059eb24-1b5568e371bmr35715748c88.32.1796043672228;
-        Mon, 30 Nov 2026 05:01:12 -0800 (PST)
-Return-Path: <hprajapati@mvista.com>
-Received: from MVIN00013.mvista.com ([103.250.136.231])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm78109074c88.12.2026.11.30.05.01.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:01:11 -0800 (PST)
-From: Hitendra Prajapati <hprajapati@mvista.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=bUfPgbif;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ABA9B1650
+	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 05:38:39 -0800 (PST)
+Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 2ADAD3F86F
+	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 05:38:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796045922; bh=RkwSSqmucZp5H69a5o3AxAsjKhKhZqKPlMazqbUhJtw=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=bUfPgbifAahxiAXNfKSBHOVKvIEYXQpedCGhkRED83/gRJY1xzNFWWPohbsbgHSjh
+	 S+G+WX4J28pNP/AgxPBp8ULfrRsEKr1lRhwCvAyJviADWyaSkaXg3sfCIuq19EsNsy
+	 5Z2jdbUKJX5FemoWGrHd7kdm1FtYhvHMBAybi3FE=
+From: Ross Burton <ross.burton@arm.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Hitendra Prajapati <hprajapati@mvista.com>
-Subject: [scarthgap][PATCH 2/2] libxfont2: fix for CVE-2026-44950
-Date: Mon, 30 Nov 2026 18:30:55 +0530
-Message-ID: <20261130130055.141094-2-hprajapati@mvista.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261130130055.141094-1-hprajapati@mvista.com>
-References: <20261130130055.141094-1-hprajapati@mvista.com>
+Subject: [RFC PATCH 3/3] license-expression: use class
+Date: Mon, 30 Nov 2026 13:38:33 +0000
+Message-ID: <20261130133833.2868171-4-ross.burton@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130133833.2868171-1-ross.burton@arm.com>
+References: <20261130133833.2868171-1-ross.burton@arm.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ARM-No-Footer: NoDisclaimer
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 13:01:27 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251597
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 13:38:48 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251601
 Content-Type: text/plain; charset="utf-8"
 
-Pick the patch from [1], also referenced in the Debian report [2].
-
-[1] https://gitlab.freedesktop.org/xorg/lib/libxfont/-/commit/c2d222bb22c623d8a40f3275077fc7e6617f2c8
-[2] https://security-tracker.debian.org/tracker/CVE-2026-44950
-
-Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
 ---
- .../xorg-lib/libxfont2/CVE-2026-44950.patch   | 101 ++++++++++++++++++
- .../xorg-lib/libxfont2_2.0.6.bb               |   1 +
- 2 files changed, 102 insertions(+)
- create mode 100644 meta/recipes-graphics/xorg-lib/libxfont2/CVE-2026-44950.patch
+ .../python/python3-license-expression-python-deps.inc     | 8 ++++++++
+ .../python/python3-license-expression_30.4.4.bb           | 7 +++----
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+ create mode 100644 meta/recipes-devtools/python/python3-license-expressi=
+on-python-deps.inc
 
-diff --git a/meta/recipes-graphics/xorg-lib/libxfont2/CVE-2026-44950.patch b/meta/recipes-graphics/xorg-lib/libxfont2/CVE-2026-44950.patch
+diff --git a/meta/recipes-devtools/python/python3-license-expression-pyth=
+on-deps.inc b/meta/recipes-devtools/python/python3-license-expression-pyt=
+hon-deps.inc
 new file mode 100644
-index 0000000000..fa30c0d961
+index 00000000000..ca5cc32ccf1
 --- /dev/null
-+++ b/meta/recipes-graphics/xorg-lib/libxfont2/CVE-2026-44950.patch
-@@ -0,0 +1,101 @@
-+From b48aa50f2ba02f74167492c1c3aa312a7590991a Mon Sep 17 00:00:00 2001
-+From: Peter Hutterer <peter.hutterer@who-t.net>
-+Date: Mon, 13 Jul 2026 15:50:09 +1000
-+Subject: [PATCH] fserve: bounds-check cumulative glyph data writes in
-+ fs_read_glyphs
++++ b/meta/recipes-devtools/python/python3-license-expression-python-deps=
+.inc
+@@ -0,0 +1,8 @@
 +
-+fs_read_glyphs() copies each glyph's bitmap into a single allbits
-+buffer allocated to rep->nbytes bytes. The per-glyph guard validates
-+only that the source slice (position, length) lies within the pbitmaps
-+source buffer. It does not check whether the running destination cursor
-+has exceeded the allocation.
++# Generated by py-update-requires
++# DO NOT EDIT BY HAND
 +
-+A malicious font server can send overlapping source offsets (e.g. 1000
-+glyphs each referencing {position:0, length:64} with nbytes=64). Each
-+individual source range passes validation, but the cumulative writes
-+total 64000 bytes into a 64-byte destination buffer.
++DEPENDS +=3D "pypi-package-setuptools-native pypi-package-setuptools-scm=
+-native pypi-package-wheel-native"
 +
-+Interestingly there was an unconditional debug printf in place that
-+sort-of warned about this but didn't prevent this. Let's remove that and
-+instead use the actual check to bail out before we run OOB.
++RDEPENDS:${PN} +=3D "pypi-package-boolean-py"
 +
-+A regression test is included that sends 100 glyphs each referencing
-+the same 64-byte source slice into a 64-byte destination buffer, and
-+verifies the library rejects the overflow.
+diff --git a/meta/recipes-devtools/python/python3-license-expression_30.4=
+.4.bb b/meta/recipes-devtools/python/python3-license-expression_30.4.4.bb
+index 38db3951534..54af50f65e3 100644
+--- a/meta/recipes-devtools/python/python3-license-expression_30.4.4.bb
++++ b/meta/recipes-devtools/python/python3-license-expression_30.4.4.bb
+@@ -8,13 +8,9 @@ SRC_URI[sha256sum] =3D "73448f0aacd8d0808895bdc4b2c8e01a=
+8d67646e4188f887375398c761
+=20
+ inherit pypi ptest-python-pytest python_setuptools_build_meta
+=20
+-DEPENDS +=3D "python3-setuptools-scm-native python3-wheel-native"
+-
+ RDEPENDS:${PN} +=3D "\
+-    python3-booleanpy \
+     python3-core \
+     python3-json \
+-    python3-stringold \
+     python3-logging \
+ "
+=20
+@@ -26,3 +22,6 @@ do_install_ptest:append() {
+     ln -s ${PYTHON_SITEPACKAGES_DIR}/license_expression/ ${D}${PTEST_PAT=
+H}/src/
+     install -m644 ${S}/setup.cfg ${D}${PTEST_PATH}/
+ }
 +
-+CVE-2026-44950
-+
-+Found-by: Zhixi "Jace" Sun, independent security researcher
-+Assisted-by: Claude:claude-opus-4-6
-+Signed-off-by: Peter Hutterer <peter.hutterer@who-t.net>
-+Part-of: <https://gitlab.freedesktop.org/xorg/lib/libxfont/-/merge_requests/36>
-+(cherry picked from commit c2d222bb22c623d8a40f3275077fc7e6617f2c8a)
-+
-+Dropped test changes during the backport.
-+
-+CVE: CVE-2026-44950
-+Upstream-Status: Backport [https://gitlab.freedesktop.org/xorg/lib/libxfont/-/commit/c2d222bb22c623d8a40f3275077fc7e6617f2c8a]
-+Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
-+---
-+ src/fc/fserve.c | 23 ++++++++++++++---------
-+ 1 file changed, 14 insertions(+), 9 deletions(-)
-+
-+diff --git a/src/fc/fserve.c b/src/fc/fserve.c
-+index 027f71d..0ed79c1 100644
-+--- a/src/fc/fserve.c
-++++ b/src/fc/fserve.c
-+@@ -1923,10 +1923,7 @@ fs_read_glyphs(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
-+     fsOffset32		    local_off;
-+     char		    *off_adr;
-+     pointer		    pbitmaps;
-+-    char		    *bits, *allbits;
-+-#ifdef DEBUG
-+-    char		    *origallbits;
-+-#endif
-++    char		    *bits, *allbits, *origallbits;
-+     int			    i,
-+ 			    err;
-+     int			    nranges = 0;
-+@@ -2027,8 +2024,8 @@ fs_read_glyphs(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
-+ 	goto bail;
-+     }
-+ 
-+-#ifdef DEBUG
-+     origallbits = allbits;
-++#ifdef DEBUG
-+     fprintf (stderr, "Reading %d glyphs in %d bytes for %s\n",
-+ 	     (int) rep->num_chars, (int) rep->nbytes, fsd->name);
-+ #endif
-+@@ -2059,6 +2056,18 @@ fs_read_glyphs(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
-+ 		    (local_off.position < rep->nbytes) &&
-+ 		    (local_off.length <= (rep->nbytes - local_off.position)))
-+ 		{
-++		    /* Check that the destination buffer has enough room
-++		       for this glyph to prevent a heap overflow from
-++		       overlapping source offsets. */
-++		    if (local_off.length >
-++			rep->nbytes - (allbits - origallbits))
-++		    {
-++			ErrorF("fserve: glyph data overflow: "
-++			       "cumulative write exceeds nbytes (%u)\n",
-++			       (unsigned) rep->nbytes);
-++			err = AllocError;
-++			goto bail;
-++		    }
-+ 		    bits = allbits;
-+ 		    allbits += local_off.length;
-+ 		    memcpy(bits, (char *)pbitmaps + local_off.position,
-+@@ -2086,10 +2095,6 @@ fs_read_glyphs(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
-+ 	}
-+ 	off_adr += SIZEOF(fsOffset32);
-+     }
-+-#ifdef DEBUG
-+-    fprintf (stderr, "Used %d bytes instead of %d\n",
-+-	     (int) (allbits - origallbits), (int) rep->nbytes);
-+-#endif
-+ 
-+     if (blockrec->type == FS_OPEN_FONT)
-+     {
-+-- 
-+2.50.1
-+
-diff --git a/meta/recipes-graphics/xorg-lib/libxfont2_2.0.6.bb b/meta/recipes-graphics/xorg-lib/libxfont2_2.0.6.bb
-index 67e8c99df4..ba6fa84abf 100644
---- a/meta/recipes-graphics/xorg-lib/libxfont2_2.0.6.bb
-+++ b/meta/recipes-graphics/xorg-lib/libxfont2_2.0.6.bb
-@@ -19,6 +19,7 @@ SRC_URI += "file://CVE-2026-56001.patch \
-             file://CVE-2026-56002.patch \
-             file://CVE-2026-56003.patch \
-             file://CVE-2026-59679.patch \
-+            file://CVE-2026-44950.patch \
-            "
- 
- SRC_URI[sha256sum] = "74ca20017eb0fb3f56d8d5e60685f560fc85e5ff3d84c61c4cb891e40c27aef4"
--- 
-2.50.1
++inherit pydeps
++include ${BPN}-python-deps.inc
+--=20
+2.43.0
 
