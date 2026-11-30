@@ -1,131 +1,190 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.24])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.31524.1796042334518463466
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.31666.1796043670547818845
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 04:38:55 -0800
+ Mon, 30 Nov 2026 05:01:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=jsVKaapi;
- spf=pass (domain: est.tech, ip: 40.107.159.24, mailfrom: jaipaul.cheernam@est.tech)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hK7JKRxdi27H2srQ7UC9iSdab1ii8MLr8Uqm6LH7JQ3ZyiV8R6qlj2MSRGtEvIPjhy6RAyEA3FQKvSMNECwS0ZDlKfZtk2N4vXp3hHmTrRZEzYG4G5GgBSLW/je77oXIuD+vgzQKNj/wgmNJ7Q6P+DEGL2wCmrRCwE85Rc8w0ZtQ5bE/4t1r7MZERX4EfjfqYLA/WPFZJ4u7pNU8KjNnxCvZeliZ+JKTP7H7+WA49JOc20eKnMPVMMAm6bdE+xleF+pfrnDG/sLlFVlOiOXYtjuFz82Lo9HFtYmhJYQki2+jbVHtzbuEmVh7fGE9vDZ24oW9ebIt6KrQPbdOSmGrdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sTGLMYGS2udKinVVXOP4vrIdwwJokmeG6SgoXZThthw=;
- b=gLLJGCXBhVoEUPzKAkbw7sYBvzJXOSaPLRfLmxh/JeAvMwbjTFXfl//ob5ZkZzWQqAfr6tK2AX6KBcSrNtmPjhUswzPyTDhkJSU85n0V3MOdGIhbLDrILll5LuWQVyt4UDUKHu3/xftIPxlUahcqV2sXpJy9JvLwGLhn3KF4Ah7J7FzX9gL5XGgCwnAyNPyh82kUjNWfd68Iqn11MMLc0pMM6q5OzTyvRbeVkhjFQl+z5YNpyQsToUeIO7HIcf1jBo1CK+9kfnWXM7EC/N20EZ4ZbGxOXVgokkz1gmj/fgtASSuKyrnXqKfPCgfkx6SPN7zVziS76tGUiIap0/Z4Pw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sTGLMYGS2udKinVVXOP4vrIdwwJokmeG6SgoXZThthw=;
- b=jsVKaapiEofeR0KHj0Vi+1pu/3pXztAd5oPGQqxPfn0pUL69tU5VVJocX1cCoE7PS+SnLDQPXbPoTKG+f3w1FRrhQrPiEPNeDgRyI4H6n3AwloRzQ8WssMsm8XyM2HNp14XLxSzNb9p3OqAiyK5INzjrwEkiRtnNDu3Xkrf1EP0nhWeDS3TuPm6UpwtcEA9DL7KHyhS2V5ujSet5BAQzQVkQFNDYiTZGH0mo9cXLdBX4RzyI6ToBU5rHV6zEmXZxu+QdQLAci5Q5RlO3jGeBInTdkpIOULiu4xFTKAMkz5MD3WRBWeVHvr4Nj/f8d4aA7Wq/DkMxt19CCNdsotnd1A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by DB8P189MB0809.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:122::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 12:38:50 +0000
-Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
- ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
- ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 12:38:50 +0000
-From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+ dkim=pass header.i=@mvista.com header.s=google header.b=TMaZbjvB;
+ spf=pass (domain: mvista.com, ip: 74.125.82.49, mailfrom: hprajapati@mvista.com)
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b59dfe466bso3109091c88.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 05:01:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mvista.com; s=google; t=1796043670; x=1796648470; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k0eULE93XrIzTMAY3C27ArpPEWiICXinac5RFGNF5eU=;
+        b=TMaZbjvB0TCXJCy7INShxqZXeTJa2xEKy040NrMhqntK2RDJeFqPMEZTydyZVpbDkA
+         iBGvZzYypGK+RnxVohIQ8hjouLuNFgSjRD+WUiKFl6RYwh0AoDXsvT5b9I5c9X+KRX3w
+         YXWddmUgj3SCq8DL3lx2Zhl1Sb3TTm608Qf0k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796043670; x=1796648470;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=k0eULE93XrIzTMAY3C27ArpPEWiICXinac5RFGNF5eU=;
+        b=f2kTvjtiYwXRVBltXM08AxCpDKcUhisNPGUxY8WF5W6ZSDFEgae+tYCdupcxhw3Tl6
+         f2b2AsAvgMtcJH8PsjpPvju3rr4sWYI70MA8rcac9xBcAazcg81RtOzl7Z+jIfgXmWmS
+         aMFT/cLrkuCK1xdLGOIijiBtdKgnck22eFZxxGEXN8UvJ21KILZhHcXkna7wv7Mxneab
+         7STZLREfEvmiwys2HZNwQ5DkRmkD5FXZ6dtGLksdBZDWcEVuK2G7+h2rN77YA+S2VTkj
+         W8tZKVUbxLVWm31zNWwe/oPKrY5oDciMSMbb2nwlMbqhqO7UtwMonNFDKb3IKfs5eCbU
+         tIRA==
+X-Gm-Message-State: APuU4Z+anV9K8c8Cs3psy0vQruhyMZU/X+SA4nuuLW3+u00dE7bOLc2B
+	22YMjvHOCjWYT2bChxwyT6mhrwrMF3S1puAlsZGzj0A1s1yQZbn818PKhL6M8RqvNcF+tTZKeMm
+	ZJfpwHbY=
+X-Gm-Gg: AZFdTZflOgCODqPY8U0u22nngsmjoGEnuSZUIpMJqAZHiULIjxRU6Lg0EJwL62xp9An
+	/w3hKIKAb1VT1nsvM4SO23uB3O8ua+z+LtDDITgDLT8IT0C522dwvUZ73Fd5yee1nZqas+mMDPr
+	oDAPtSnfo5aF0ZBw4xXE9yTX3KbfFYn6gFni7vNqvPd6HHuQDUwLrkeTFb3TjrQzVNWwFp8NlvJ
+	9tzbgcJnYtjWd4zWjbEcLA2/5jWQV1oKdhN98p9x+xkf5Jd8xMKJ56EkzL79D7IsWxpOhqQm0pc
+	Kzu9SZgRc9Ig5LDVITyvwGFZr95TG+SD5vdHF1OCqg2D0Tr9V9ZhAZaWBaG+y1SF/CRgH6Cg5pp
+	T4vgnt9ikZ+sgu+uLRlGEwEbni+XPF8f3hND7stj/Lcb511QAfVlUYg7N+EWUxyrBnzpgsGtWVT
+	BlEkPnkKMQEe/6XLwmv+tNuZBxkp9Mk2qAXyy8r/apDx5fkqTnfhcbs2tVKS24KfiqLYhY7RLLE
+	OG+qKY5gI7B8zzoih6FipCvMSRgEL/aNyFt7nNkWcRm6PWuEsupn5ewmTxtYhk2GGXDKOrMLQ3h
+	+l+x1DzuHsT8Mlh2keJ1GShNRSaE/Ut5c09qwimYeQ==
+X-Received: by 2002:a05:7022:f106:b0:1b3:afa2:2d7e with SMTP id a92af1059eb24-1b5567dab3cmr26655707c88.1.1796043669465;
+        Mon, 30 Nov 2026 05:01:09 -0800 (PST)
+Return-Path: <hprajapati@mvista.com>
+Received: from MVIN00013.mvista.com ([103.250.136.231])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm78109074c88.12.2026.11.30.05.01.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:01:08 -0800 (PST)
+From: Hitendra Prajapati <hprajapati@mvista.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 5/5] github-releases: anchor default UPSTREAM_CHECK_REGEX
-Date: Mon, 30 Nov 2026 13:38:38 +0100
-Message-ID: <20261130123838.40497-6-jaipaul.cheernam@est.tech>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261130123838.40497-1-jaipaul.cheernam@est.tech>
-References: <20261130123838.40497-1-jaipaul.cheernam@est.tech>
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DB8PR06CA0056.eurprd06.prod.outlook.com
- (2603:10a6:10:120::30) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:6c0::19)
-Return-Path: jaipaul.cheernam@est.tech
+Cc: Hitendra Prajapati <hprajapati@mvista.com>
+Subject: [scarthgap][PATCH 1/2] libxfont2: patch CVE-2026-59679
+Date: Mon, 30 Nov 2026 18:30:54 +0530
+Message-ID: <20261130130055.141094-1-hprajapati@mvista.com>
+X-Mailer: git-send-email 2.50.1
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DB8P189MB0809:EE_
-X-MS-Office365-Filtering-Correlation-Id: 643b0fac-6639-4473-11d7-08df4edee280
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|12006099003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261102123227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info: xht36orRvCaeksksyX5vPmqLxxKEMx2YjXxQ70JES0En+vf4E+EO78Ly5XHM5my3+zbGAlyFn7Cysux4ixySX01ntv4E1Lreq4YKsuhIis/HHxVpebhZ+8Bd3w54HCX0nzw6S4qWSWIaYJqLDE70j3USO5WVADW27i7p5FTAMUmifpFY41hjIfmsiuGeCOG4dKF7/lnO3R9J468V/3f0051w7EhiB+cJ9dtNmtr91E3Yc1Ddb0WQuBcXm9MKpJE0Vic1YKWL3cejS0Vi/gquU+BIkTQvaDfge1+1kWpdUsTOiWrRMZb4DMg7DNTz3gSrtgWgPR3SzH9yo1tRwQWu2lq8ivLczKjPNmgg1qcbhkWlq3Imt0ZAlhtVPg9KMQGBFJvJUuPQoP8ueELT5TnBHlNiZftLXOxm8IclX2Tdg2Tzfo4gfsbEYsDGLh1O543dCJVkpflmHadiPTM3IMWmBKGNNVo315vD/pmwXn2urGy3ciHxoGthNyoZATVyu3xeHuBlSyfp6CDJrWEM/n0KF8VMlYwxF3N0ive2e4VbT8UIXYfEqka+gF+Nr+JTG6H851e6yNMqT8WJ4dn1QfNVtjoQN/Fjz8KliQtx6wPe+X9vj37vT1xbMtqFQdntFw5z
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6P189MB3107.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(12006099003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?9F9beha4FpjRCsd2a8+teDJK2pHe/UTxafXZSKY045LrVmRe4uoIOAJyiCRl?=
- =?us-ascii?Q?2r2dSZkHb5Ce1Gv3kVHheoQHyiUQ3rUj1EXFd7CyxmNcCtpOS3Fkyv2i8Hlu?=
- =?us-ascii?Q?Oe/hXTcLOfwyVTQgY5XwLlR5MgkDTdazeNSnfeiTwTZq5u+67tyLQ82VR0P1?=
- =?us-ascii?Q?sKpGUDn/8dbHEKfhglMYNJ37u7X2E7Xz6nwvWwGwcNG+Uas/IviWuWIxD3m3?=
- =?us-ascii?Q?GOHAmqsw83FaNtM8LRCQWTyx/mtv9MZA65mrw8m3Mp958DVFY4Z+yTiav4c8?=
- =?us-ascii?Q?UWKB+B03S2w5jrcbsg6ttMIoDU/Cu2KDxW9n7tFxPLeP2ujgSPXhiG8dz8VP?=
- =?us-ascii?Q?fzhld6eLGRPoA/ScbExLtjzUq6OBGEWl9QTe6ih5mISHJp6t/5O7a1eETeQR?=
- =?us-ascii?Q?CixBpBDSwl1NmeRLxkAKtfc9+WI1rGVjKr2hXFftZNn0wzr+05SvjI6FbtgR?=
- =?us-ascii?Q?ANmAasRr5wiJqVzwIMXI3ZxHQoSLUFiSS7Xu2BHx/aysG5E4+vZgzkqSrcbk?=
- =?us-ascii?Q?b3icfhkAiEuM69xJ53cSPJPUQL01ILBXy2Ue2mp4X5Gnn6JBwrl2zNYzLuDd?=
- =?us-ascii?Q?Zz6BBoGvDK494O7kqkQQW1YgEqoWZVIoDBUxP4xnw0emN0hDSTx8NgYM1u+6?=
- =?us-ascii?Q?q/nUKNzgbxDbDyIPtQvcpvz4xDXCnFsTXnS3Lnca7r8bjRbzzLZuPbzUWrY9?=
- =?us-ascii?Q?t/uKKBCllKu98b2lXnIEyDVqhuE1gyKtM4677Q9Fa+8OaoJBTQC7Yz6CqAEm?=
- =?us-ascii?Q?Rn0Uff8Ad0cOsGaSV36rN9iGob6AWxmpP5FqTX5fPDqHpBtqKD3zwWsUN//Q?=
- =?us-ascii?Q?EeoPlE1yrv7FET/5PzJg6f1SUex072+NLb9UkQlnX/p6r5Q3x41U6ijIN5yo?=
- =?us-ascii?Q?lXJ9Za+52w2qT2/lNOug/Vgfbhs9vhce3eRCniXCVCFBGD/tQdQgl058JAKj?=
- =?us-ascii?Q?XBu0q2M5L7G3Zhn58QeFKm0CUiF9e9lU8jdrm88l+63s7T+At4m3n8GyvVKw?=
- =?us-ascii?Q?ekZEIw6kd/GzmXLxTWa77I/YN/IVf6jVyAblRo3LhFr/E/48XtdBWk5+Anlv?=
- =?us-ascii?Q?FaAw4l8hkCfz3USOYPyuh3ZHHehPXNXpw1QOxTQJEzUwXNgd7D1fOjN1gIiN?=
- =?us-ascii?Q?ZAFFvbazWbF15hXm+bTKTaO6MqwMKgv2AjB+z4sKdphkbYpmb0yTv04ShNLs?=
- =?us-ascii?Q?tos4HFWK+C4u25aCyTKgL7suHWUcE+ht607YFap9VMaMYsSaiYe+GmRAlJXU?=
- =?us-ascii?Q?xbo8X2UqKJ0Zb3UyjYgVzaxeaYxvtVtISYpluZI1JthMIXbIJr1cr9ZOHvwH?=
- =?us-ascii?Q?iSx68NPXCN0gK0MxxziwBN15MosPELu2Go6j+LkcHByWgKCg8DHKZ8ceUuwy?=
- =?us-ascii?Q?QsN7TtSprCPnvcr6LfDXMTF6ZH+/wirdmEVvA7VDzK7wjEbPXnxbkrlynb2F?=
- =?us-ascii?Q?zgr1K7Rnn0EClW+dLSwZ64oIohuNLguySNtvPRpHVYgvyi9JusLoCTrK9ADP?=
- =?us-ascii?Q?60+lg6VXugbKU4h/uvj+PYyg1jzvqLNf58p+/5SpAUW0xWbJgyo96FR2Semv?=
- =?us-ascii?Q?4Ga29TbfR4HaGqtVwlpazgabk4fayqN/IBLlhjT5LtUvZgaaTQmMzzYj2Iuh?=
- =?us-ascii?Q?bmqamOtKT5lMCGlHYGKvdmlepVE3tXjq6yMQ1v7WlYHUF/4JySb2tidHHglS?=
- =?us-ascii?Q?HU1L5/FIfSJrQqyE2kuCkGNWygzors5d+Fnpndm61scfElc4ySxJr7M9QoZg?=
- =?us-ascii?Q?6zf7Zo4IKw=3D=3D?=
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 643b0fac-6639-4473-11d7-08df4edee280
-X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 12:38:50.1337
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: RWFDWiUJEUDIjuqsBvK9R+3a5ECz/vh2Rj/piljDgawrgx4ko9JkthCEHxfQzinLeRY9lSvLMTvx6eC19qSYWJjfeMeQISDIoJiCS1gIU54=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8P189MB0809
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 12:38:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251595
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 13:01:17 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251596
 Content-Type: text/plain; charset="utf-8"
 
-Example: libunwind released only rc candidate and current regex matches it.
-https://github.com/libunwind/libunwind/releases/tag/v1.10.0-rc1
+Pick the patch from [1], also referenced in the Debian report [2].
 
-without change:
-devtool check-upgrade-status -a libunwind
-.....
-libunwind                 1.8.3           1.10.0          Bruce Ashfield <b=
-ruce.ashfield@gmail.com>
+[1] https://gitlab.freedesktop.org/xorg/lib/libxfont/-/commit/668fea81f40bcb48ec67fb55d0b851049d265290
+[2] https://security-tracker.debian.org/tracker/CVE-2026-59679
 
-with change:
-devtool check-upgrade-status -a libunwind
-.....
-libunwind                 1.8.3           MATCH           Bruce Ashfield <b=
-ruce.ashfield@gmail.com>
-
-Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
 ---
- meta/classes-recipe/github-releases.bbclass | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../xorg-lib/libxfont2/CVE-2026-59679.patch   | 95 +++++++++++++++++++
+ .../xorg-lib/libxfont2_2.0.6.bb               |  1 +
+ 2 files changed, 96 insertions(+)
+ create mode 100644 meta/recipes-graphics/xorg-lib/libxfont2/CVE-2026-59679.patch
 
-diff --git a/meta/classes-recipe/github-releases.bbclass b/meta/classes-rec=
-ipe/github-releases.bbclass
-index ed83b83731..2e620cc3c0 100644
---- a/meta/classes-recipe/github-releases.bbclass
-+++ b/meta/classes-recipe/github-releases.bbclass
-@@ -1,3 +1,3 @@
- GITHUB_BASE_URI ?=3D "https://github.com/${BPN}/${BPN}/releases/"
- UPSTREAM_CHECK_URI ?=3D "${GITHUB_BASE_URI}"
--UPSTREAM_CHECK_REGEX ?=3D "releases/tag/v?(?P<pver>\d+(\.\d+)+)"
-+UPSTREAM_CHECK_REGEX ?=3D "releases/tag/v?(?P<pver>\d+(\.\d+)+)$"
+diff --git a/meta/recipes-graphics/xorg-lib/libxfont2/CVE-2026-59679.patch b/meta/recipes-graphics/xorg-lib/libxfont2/CVE-2026-59679.patch
+new file mode 100644
+index 0000000000..cee250ab6b
+--- /dev/null
++++ b/meta/recipes-graphics/xorg-lib/libxfont2/CVE-2026-59679.patch
+@@ -0,0 +1,95 @@
++From 016a21b1eea8e4aef4949e19cdf5f386f36fd978 Mon Sep 17 00:00:00 2001
++From: Peter Hutterer <peter.hutterer@who-t.net>
++Date: Mon, 13 Jul 2026 15:48:06 +1000
++Subject: [PATCH] fserve: validate num_chars against encoding array size in
++ fs_read_glyphs
++
++FS_QueryXExtents16 causes us to allocate the encoding[] array, later
++during the FS_QueryXBitmaps16 reply handling we fill in that array.
++There is no verification that the allocation is large enough, a
++malicious font server could send us a small numExtents and a
++large num_chars to force underallocation and OOB read/rwrite.
++
++A regression test is included that constructs a crafted
++FS_QueryXBitmaps16 reply with num_chars > num_encoding and verifies
++the library rejects it.
++
++CVE-2026-59679
++
++Found-by: Zhixi "Jace" Sun, independent security researcher
++Assisted-by: Claude:claude-opus-4-6
++Signed-off-by: Peter Hutterer <peter.hutterer@who-t.net>
++Part-of: <https://gitlab.freedesktop.org/xorg/lib/libxfont/-/merge_requests/36>
++
++Dropped makefile and test changes during backport.
++
++CVE: CVE-2026-59679
++Upstream-Status: Backport [https://gitlab.freedesktop.org/xorg/lib/libxfont/-/commit/668fea81f40bcb48ec67fb55d0b851049d265290]
++Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
++---
++ src/fc/fserve.c    | 22 ++++++++++++++++++++++
++ src/fc/fservestr.h |  1 +
++ 2 files changed, 23 insertions(+)
++
++diff --git a/src/fc/fserve.c b/src/fc/fserve.c
++index c676234..027f71d 100644
++--- a/src/fc/fserve.c
+++++ b/src/fc/fserve.c
++@@ -1097,6 +1097,7 @@ fs_read_extent_info(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
++ 	return AllocError;
++     }
++     fsfont->encoding = pCI;
+++    fsfont->num_encoding = numExtents;
++     if (haveInk)
++ 	fsfont->inkMetrics = pCI + numExtents;
++     else
++@@ -2003,6 +2004,17 @@ fs_read_glyphs(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
++     {
++ 	minchar = 0;
++ 	maxchar = rep->num_chars;
+++
+++	/* Reject replies where num_chars exceeds the encoding array
+++	   size allocated in fs_read_extent_info() to prevent
+++	   out-of-bounds access on encoding[]. */
+++	if (rep->num_chars > (CARD32)fsdata->num_encoding)
+++	{
+++	    ErrorF("fserve: num_chars (%u) > num_encoding (%d)\n",
+++		   (unsigned) rep->num_chars, fsdata->num_encoding);
+++	    err = AllocError;
+++	    goto bail;
+++	}
++     }
++ 
++     off_adr = (char *)ppbits;
++@@ -2024,6 +2036,16 @@ fs_read_glyphs(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
++     for (i = 0; i < rep->num_chars; i++)
++     {
++ 	memcpy(&local_off, off_adr, SIZEOF(fsOffset32));	/* align it */
+++	/* Bounds-check minchar against the encoding array size to
+++	   prevent out-of-bounds access from a malicious font server
+++	   reply with more num_chars than num_extents. */
+++	if (minchar >= (unsigned long)fsdata->num_encoding)
+++	{
+++	    ErrorF("fserve: glyph index %lu >= num_encoding (%d)\n",
+++		   minchar, fsdata->num_encoding);
+++	    err = AllocError;
+++	    goto bail;
+++	}
++ 	if (blockrec->type == FS_OPEN_FONT ||
++ 	    fsdata->encoding[minchar].bits == &_fs_glyph_requested)
++ 	{
++diff --git a/src/fc/fservestr.h b/src/fc/fservestr.h
++index 29ae46e..da95e41 100644
++--- a/src/fc/fservestr.h
+++++ b/src/fc/fservestr.h
++@@ -43,6 +43,7 @@ typedef struct _fs_glyph {
++ typedef struct _fs_font {
++     CharInfoPtr pDefault;
++     CharInfoPtr encoding;
+++    int		num_encoding;
++     CharInfoPtr inkMetrics;
++     FSGlyphPtr	glyphs;
++ }           FSFontRec, *FSFontPtr;
++-- 
++2.50.1
++
+diff --git a/meta/recipes-graphics/xorg-lib/libxfont2_2.0.6.bb b/meta/recipes-graphics/xorg-lib/libxfont2_2.0.6.bb
+index e0a951c3a4..67e8c99df4 100644
+--- a/meta/recipes-graphics/xorg-lib/libxfont2_2.0.6.bb
++++ b/meta/recipes-graphics/xorg-lib/libxfont2_2.0.6.bb
+@@ -18,6 +18,7 @@ BBCLASSEXTEND = "native"
+ SRC_URI += "file://CVE-2026-56001.patch \
+             file://CVE-2026-56002.patch \
+             file://CVE-2026-56003.patch \
++            file://CVE-2026-59679.patch \
+            "
+ 
+ SRC_URI[sha256sum] = "74ca20017eb0fb3f56d8d5e60685f560fc85e5ff3d84c61c4cb891e40c27aef4"
+-- 
+2.50.1
+
