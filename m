@@ -1,58 +1,58 @@
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34563.1796052448776789268
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34833.1796052441957860356
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 07:27:29 -0800
+ Mon, 30 Nov 2026 07:27:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=f2dJZydg;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.54, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so64748165e9.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 07:27:28 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=NFR0JLmr;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.50, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so5636734f8f.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 07:27:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796052447; x=1796657247; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1796052440; x=1796657240; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=sKUVf/QSe9ROsZzOhR+r/b16zhCikq8MCbL03BvRdsc=;
-        b=f2dJZydgjIi4xE/ceARlhaJriSH/iyJ9g92xBppDfwXSTzvr+QRPmuJYwHEcrP7umM
-         PW95S1ndST+31oO6prT0CuaN2Povj1yj//0diPD3ZGY2FpddufW0EqL/t2nr6dLP5jfk
-         IUAtTcOcQlxy6HfUIDOk4KQe23lrW2JHJV8Qg=
+        bh=77aSGDCYMJ8gDjEWKIehVmCQLGsZjZqYPnnacbYzGPo=;
+        b=NFR0JLmrFbg5u+AUWKfTsN0WOIDs4q0SbPNJkp0tkrLyi2eMtjB5woRAGGzkPg18o5
+         oRAxiR7MA313u5wQIeygAgtwaW7+M2QmH4ZeaOP5/KxggqlJNJZtdnCdyneLMwfyjIBW
+         PChULSVfI++6NbcAL/xRrO1RFXyorm+xZjttg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052447; x=1796657247;
+        d=1e100.net; s=20260707; t=1796052440; x=1796657240;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=sKUVf/QSe9ROsZzOhR+r/b16zhCikq8MCbL03BvRdsc=;
-        b=ot4jm73dNXFdQelicFMK9GcsuCmhQ8FGKkur+g/rxP29Ugy8gPtesWRYTOGzVg1ifd
-         GvbjDwdanvRYPdRWcp8iQd5ncvAiwvg4azriTdvdiR7VTRQtYZphTQoE9ZhmNuBw4WGY
-         sdFL1u7PX1yqTVAAZR8xoUQ7D1O1RmhDM2QHK0sA/lMJdLxm+WidKkd8ya2SkPHKLcs7
-         4NDzOtheK/1dxAkcJqlyCM2ZbaDHBHVquZqHBItRxt9/cYbiuVPO12rSpSKtvaOCVdxN
-         cg0kjyEggxL3H810qps7en8eTC2kCQ4oeHT0ekso+lboDttJuiOirj2nA7x9gyEB5PWO
-         muvQ==
-X-Gm-Message-State: APuU4Z8T2boj+YI+sKraDzrt7zh0afb2cWc+JvlX3OnvjjSqz/AA9U/9
-	UOJ8YDA5ztjxmX2qGPL731hdwTBn+jUxpJ0QRUbtIkFXVOTSH3+EPEaVP9xWbUZGrQabWhcoG70
-	5YYhUkto=
-X-Gm-Gg: AZFdTZe0Tw7y9Yn4ASFvbg58ilk9x5t6qagjJwhJkR5GUQlXgUFm87X9xNTOYh0w1NP
-	P1yB6YX+52jQVrVTz/eqIUyvBdBV2b2e1CoyVLB3+HpyNrbNR24VRjnujq4zVJmAL0ZP3z33fCD
-	KvaDtLHqTQWnkVBb+FP4P+32YmegPqNqgE6i9gKhvnJB/MsMSCXfpT/uDftxVmXxLXxkQFu8zjc
-	VHNDTKbJ6/TUduHGW6N8U8WBdwc9jIWREdbx8oOVX+9MMIQTn+dtqMQHoEJ42LMtKy52TgbBXGK
-	7bFmOdyBYdxbzwiLDN9lzRnV81I4iSOnu3RO+JUEnP4rP/MoGoDHdeeIhnaKhaLQlU9yp+9i8ts
-	HycDc7Qu0nLi17GaTxn/2wpBp1TR5yeW7QvYEgp4GI4BGEovbrDg9hITp1r3AFUZmn1mitfh0l5
-	Xt7LP8AxgBbmCoUOrgGcMtyQwy7wmP1lVNmioiuQOklwI6qbsjFap8Ppf8kypCB5MAewkMTG+wX
-	fMrGE0ywfHgk0/kw/Ps/e07srQXIJYDQT+kk2pONF0RJMIl2JbHHub0W4WCjn4sNE5gulRCSpdR
-	m9ZTNBbW2npvtuKulbyNb+gA9nw/u/BGJjXa0OBpkB5E9g7To0d4naGLBg==
-X-Received: by 2002:a05:600c:3547:b0:4a1:c27d:e1a8 with SMTP id 5b1f17b1804b1-4bb8880b88fmr672676625e9.10.1796052446901;
-        Mon, 30 Nov 2026 07:27:26 -0800 (PST)
+        bh=77aSGDCYMJ8gDjEWKIehVmCQLGsZjZqYPnnacbYzGPo=;
+        b=cOshPzTFYk1hVcPCs4d5AeeLjBtMZ2sLCfAqZQCBS0IC413vfEuevdxfNNrcIWxvzo
+         tT1onvHpdw31zclBGf8ttmb9UJc5przo0OJ09roQRZlb+3ZaBxtrABAFO5RmosDKCorB
+         0Ps3WvPIiBSksLscDo8Ly1XKs7/w1D+cGBGCecz1GOv+iTBbi19P6VxRrIX2yAsPVAyo
+         qXbFDzpe4Czx9D/gV9cLE1U736QVc4ry9MJ0vR57n5hSdKZV34D/7duVYuRIWsBq6Sl+
+         YXFik6CAERzgttzIOZlxhiuYPFXFxA+jgTSnqv/Rwqg9rmEeqttYJM9531dOAk776r9+
+         nxAg==
+X-Gm-Message-State: APuU4Z+nzSa2vmZTe7ztxj5RCzkGxwpsJYA1LzkpR2qTzGCJUYsb0Y+9
+	G3eF1t0WmFVRW+JqXeBUMIST/XoJ60QBW3G+zV9pL4SE9N8GZ6XhbUkMbsJ8SfKzgc2TXUxDmSC
+	khnQocxY=
+X-Gm-Gg: AZFdTZcLVp7zr551JxKK7imgTngxvjnDDUQda+nZdbTVluEv56WfrQ7BXSlc1VQgY7W
+	1Q+V0doYb35tUNgAwhzoVqilJustVroWsGw9OsXDkaFlgoD9nUUq/lvJb/FzPOMne//rvE8J0qR
+	j3SNXObvqRp6Q2ffAmYG5+aUCu6uwXNsnUARMreanhJBkchD68tH5KXcJEfk8fPohCYpKy5LFvz
+	kbX6X0Hbv60OIGzRVjN9d1YMimnq4d7NUC4DXkdtWGMPz8pDwPN8rUkabyuptYPCcs9DgxzJjnK
+	fboLVISAoPYg8RmEWGgkSVuZN18K7xRY/Fx2n3m1hgMxcPNSJO/iGll4RIhXQOKJz27k5hHI/1f
+	71XFxiaok/hDLBCaHCO9vZJG+Wa+FTFGGTJdSsxRTHl4nKhqfD0/3dvGqw8J8RsJ7/AP41+iBui
+	2Q44bBDby3TtXgvVcrNO9qrlEX24qY9l6zOpzp3wznAHwiZ6d7C58wWh0A2jXGwh/fVDDVxuFnj
+	JkiUG8AvzCFEOFhhxovJww+8PBcR9/EKMDBDFs8fqHfoMVrVZUYnz4KLTspF8mxbyzPzRvY8O9r
+	p7vz4EKJ6qFEJC/S09gt/55l6hWpaj2ybA094EzfXjX0UQHz97Z4mT29rZU=
+X-Received: by 2002:a05:600c:e549:10b0:4bb:a60a:fc8 with SMTP id 5b1f17b1804b1-4bba60a11d2mr230274375e9.35.1796052439991;
+        Mon, 30 Nov 2026 07:27:19 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2444:81bb:2aff:8d84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1704014155e9.4.2026.11.30.07.27.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1704014155e9.4.2026.11.30.07.27.17
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:27:25 -0800 (PST)
+        Mon, 30 Nov 2026 07:27:18 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 14/16] recipetool: Fix temporary fetch recipe location after layer.conf changes
-Date: Mon, 30 Nov 2026 15:27:02 +0000
-Message-ID: <20261130152704.3471590-14-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 10/16] devtool: Prefer workspace recipes now layer priorities are gone
+Date: Mon, 30 Nov 2026 15:26:58 +0000
+Message-ID: <20261130152704.3471590-10-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261130152704.3471590-1-richard.purdie@linuxfoundation.org>
 References: <20261130152704.3471590-1-richard.purdie@linuxfoundation.org>
@@ -60,79 +60,83 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 15:27:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251623
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251619
 Content-Type: text/plain; charset="utf-8"
 
-_get_temp_recipe_dir() looked for BBFILES entries ending in .bb, but
-BBFILES is now <layerdir>/recipes* globs, so recipetool create (and
-devtool add/upgrade) failed to find anywhere to put the temporary fetch
-recipe.
+The workspace layer's priority of 99 used to ensure recipes from devtool
+add and devtool upgrade were used over any other recipe with the same name.
+Without priorities an equal or higher version elsewhere now wins, for
+example devtool add of i2c-tools 3.1.2 picked up OE-Core's 4.4 in
+test_devtool_rename. Set DEFAULT_PREFERENCE in the bbappend devtool writes
+for these recipes, which only applies to the workspace's version of the
+recipe and is removed by devtool finish/reset.
 
-Use a new recipes-recipetool directory in a writeable layer from
-BBFILES, still preferring the workspace.
-
-Drop the BBFILES reference from the newappend warning.
+Tested that a lower version workspace recipe is now selected.
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- scripts/lib/recipetool/newappend.py |  2 +-
- scripts/lib/scriptutils.py          | 24 ++++++++++++++----------
- 2 files changed, 15 insertions(+), 11 deletions(-)
+ scripts/lib/devtool/__init__.py | 6 ++++++
+ scripts/lib/devtool/standard.py | 3 ++-
+ scripts/lib/devtool/upgrade.py  | 3 ++-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/scripts/lib/recipetool/newappend.py b/scripts/lib/recipetool/newappend.py
-index 08e2474dc42..3d8d22b2be1 100644
---- a/scripts/lib/recipetool/newappend.py
-+++ b/scripts/lib/recipetool/newappend.py
-@@ -48,7 +48,7 @@ def newappend(args):
-         return 1
+diff --git a/scripts/lib/devtool/__init__.py b/scripts/lib/devtool/__init__.py
+index ff32cf115f8..5a9ac5cd005 100644
+--- a/scripts/lib/devtool/__init__.py
++++ b/scripts/lib/devtool/__init__.py
+@@ -26,6 +26,12 @@ WORKSPACE_LAYERDEPENDS = 'oe-core'
+ # to match that pattern.
+ WORKSPACE_APPENDS_DIR = 'recipes-appends'
  
-     if not path_ok:
--        logger.warning('Unable to determine correct subdirectory path for bbappend file - check that what %s adds to BBFILES also matches .bbappend files. Using %s for now, but until you fix this the bbappend will not be applied.', os.path.join(args.destlayer, 'conf', 'layer.conf'), os.path.dirname(append_path))
-+        logger.warning('Unable to determine correct subdirectory path for bbappend file. Using %s for now, but it may not be applied.', os.path.dirname(append_path))
++# Written to the bbappend for recipes which live in the workspace (from
++# 'devtool add' and 'devtool upgrade'). Layers no longer have priorities so
++# without this a recipe elsewhere with the same name and an equal or higher
++# version would be used instead.
++WORKSPACE_PREFERENCE_LINES = 'DEFAULT_PREFERENCE = "99"\n'
++
+ def get_workspace_appends_dir(workspace_path):
+     """Return the directory within the workspace layer holding bbappends"""
+     return os.path.join(workspace_path, WORKSPACE_APPENDS_DIR)
+diff --git a/scripts/lib/devtool/standard.py b/scripts/lib/devtool/standard.py
+index 37ee404c176..ca90e8089ea 100644
+--- a/scripts/lib/devtool/standard.py
++++ b/scripts/lib/devtool/standard.py
+@@ -21,7 +21,7 @@ import glob
+ from collections import OrderedDict
  
-     layerdirs = [os.path.abspath(layerdir) for layerdir in rd.getVar('BBLAYERS').split()]
-     if not os.path.abspath(args.destlayer) in layerdirs:
-diff --git a/scripts/lib/scriptutils.py b/scripts/lib/scriptutils.py
-index 860415789b1..dc3ef98f175 100644
---- a/scripts/lib/scriptutils.py
-+++ b/scripts/lib/scriptutils.py
-@@ -114,16 +114,20 @@ def _get_temp_recipe_dir(d):
-     # This is a little bit hacky but we need to find a place where we can put
-     # the recipe so that bitbake can find it. We're going to delete it at the
-     # end so it doesn't really matter where we put it.
--    bbfiles = d.getVar('BBFILES').split()
-+    # BBFILES has a <layerdir>/recipes* entry for each layer, we place in a
-+    # recipes-recipetool directory under one, prefering workspace if present.
-+    layerdata = d.getVar('layerdata', False) or {}
-+    workspace = layerdata.get('workspace')
-+    if workspace and os.access(workspace.path, os.W_OK):
-+        # Prefer the workspace
-+        return os.path.join(workspace.path, 'recipes-recipetool')
-+    layerdirs = [os.path.dirname(pth) for pth in d.getVar('BBFILES').split()
-+                 if os.path.basename(pth) == 'recipes*']
-     fetchrecipedir = None
--    for pth in bbfiles:
--        if pth.endswith('.bb'):
--            pthdir = os.path.dirname(pth)
--            if os.access(os.path.dirname(os.path.dirname(pthdir)), os.W_OK):
--                fetchrecipedir = pthdir.replace('*', 'recipetool')
--                if pthdir.endswith('workspace/recipes/*'):
--                    # Prefer the workspace
--                    break
-+    for layer in layerdirs:
-+        layer = os.path.realpath(layer)
-+        if os.access(layer, os.W_OK):
-+            fetchrecipedir = os.path.join(layer, 'recipes-recipetool')
-     return fetchrecipedir
+ from devtool import exec_build_env_command, setup_tinfoil, check_workspace_recipe, use_external_build, setup_git_repo, recipe_to_append, get_bbclassextend_targets, update_unlockedsigs, check_prerelease_version, check_git_repo_dirty, check_git_repo_op, DevtoolError
+-from devtool import parse_recipe, get_workspace_appends_dir
++from devtool import parse_recipe, get_workspace_appends_dir, WORKSPACE_PREFERENCE_LINES
  
- class FetchUrlFailure(Exception):
-@@ -155,7 +159,7 @@ def fetch_url(tinfoil, srcuri, srcrev, destdir, logger, preserve_tmp=False, mirr
+ import bb.utils
  
-         fetchrecipedir = _get_temp_recipe_dir(tinfoil.config_data)
-         if not fetchrecipedir:
--            logger.error('Searched BBFILES but unable to find a writeable place to put temporary recipe')
-+            logger.error('Unable to find a writeable layer containing recipes to put the temporary recipe in')
-             sys.exit(1)
-         fetchrecipe = None
-         bb.utils.mkdirhier(fetchrecipedir)
+@@ -255,6 +255,7 @@ def add(args, config, basepath, workspace):
+         with open(appendfile, 'w') as f:
+             f.write('inherit externalsrc\n')
+             f.write('EXTERNALSRC = "%s"\n' % srctree)
++            f.write(WORKSPACE_PREFERENCE_LINES)
+ 
+             b_is_s = use_external_build(args.same_dir, args.no_same_dir, rd)
+             if b_is_s:
+diff --git a/scripts/lib/devtool/upgrade.py b/scripts/lib/devtool/upgrade.py
+index 1923b5a7b6b..3b5db4f2bf0 100644
+--- a/scripts/lib/devtool/upgrade.py
++++ b/scripts/lib/devtool/upgrade.py
+@@ -26,7 +26,7 @@ sys.path = sys.path + [devtool_path]
+ 
+ import oe.recipeutils
+ from devtool import standard
+-from devtool import exec_build_env_command, setup_tinfoil, DevtoolError, parse_recipe, use_external_build, update_unlockedsigs, check_prerelease_version, get_workspace_appends_dir
++from devtool import exec_build_env_command, setup_tinfoil, DevtoolError, parse_recipe, use_external_build, update_unlockedsigs, check_prerelease_version, get_workspace_appends_dir, WORKSPACE_PREFERENCE_LINES
+ 
+ logger = logging.getLogger('devtool')
+ 
+@@ -158,6 +158,7 @@ def _write_append(rc, srctreebase, srctree, same_dir, no_same_dir, revs, copied,
+         f.write(('# NOTE: We use pn- overrides here to avoid affecting'
+                  'multiple variants in the case where the recipe uses BBCLASSEXTEND\n'))
+         f.write('EXTERNALSRC:pn-%s = "%s"\n' % (pn, srctree))
++        f.write(WORKSPACE_PREFERENCE_LINES)
+         b_is_s = use_external_build(same_dir, no_same_dir, d)
+         if b_is_s:
+             f.write('EXTERNALSRC_BUILD:pn-%s = "%s"\n' % (pn, srctree))
