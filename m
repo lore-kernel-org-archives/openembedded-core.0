@@ -1,135 +1,112 @@
-Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.41043.1796068366491588537
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.41164.1796068702423609094
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 11:52:46 -0800
+ Mon, 30 Nov 2026 11:58:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=d1fDVLAJ;
- dkim=pass header.i=@messagingengine.com header.s=fm3 header.b=XWfFpnML;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.159, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 8C316140045E
-	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 14:52:45 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Mon, 30 Nov 2026 14:52:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796068365;
-	 x=1796154765; bh=gH5ynyLn0cCXgLqLMda/xNNIMPCoAEkMzrpvFsXRVK4=; b=
-	d1fDVLAJxOxzIhN8xSEahmyXDw22fhlWddvVX58KB5wvJOtjrY4eU2fOOWf2ramc
-	Dt3GREOy35bh40d0uxqz8zUU0xAPAeU26GYPrd2OaeW8sRyFpe8Iz3aKNdY9mqIe
-	Dh/hB4j+J54v9ia+ocoapKcSOX3YEKASgKxviTIU3XklgSCy/C6Sl3v1m4Waxzht
-	R8IXWZVbtjg5m0f+cv3D6vKMzF9Jr5VFNgibTnNJFZWhhhaOTCmDWz7oio4Vnpcp
-	VW87ZFAe59N31Q3fFxZHjbDysV6EIXNWepRLHzvIZb9SRtAqY9vQQ4NWpp19mA9F
-	am1Qijv8SE3uwxCs99NPZg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796068365; x=1796154765; bh=g
-	H5ynyLn0cCXgLqLMda/xNNIMPCoAEkMzrpvFsXRVK4=; b=XWfFpnMLm6/SvHDm7
-	AMMdRW7iLSL55FvmURTC1xKA6kwnN4qx5x/aDhykr2j6GT++zcGKjpiMF0oW+6Sr
-	+noU1JhMvLd0zEKWi8ZColqU/lwHT4g3ae+7X6flx2vHYSiyxip0+LWmXQvw2A0q
-	aEwJfnGkQGfu28YzzHf1YZM2L7ExmADLbdHPtUq487P556MIteTWMH4dXYR5wIhC
-	sfviNdtwtbpY5jyLzkeBhVJSNmARrmFwiqxjCtHAi7azpzVZzhcB4GT7Fq3xIeyD
-	NwmBRi7/RU4cheQ4iROmn8JoPU8GWanhDjDT99IfpUlRHUfkb07j8+q0/4oIGPrI
-	W/WBw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796068365; d=pbarker.dev;
-	mf=PHBhdWxAcGJhcmtlci5kZXY+;
-	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:AHSUq8cCtSTJmMd9KZLhM01vL983ZHkO1RiKeR2wxbHIoQj
-	qaS7DDEPTY0RiSgZPngdR4cI5t5i04DXHkdlNsx6sHUs9HLeKuFZSFMyw1hQX6sH
-	55b4ABKTbWU7UIMal+QkNixrPxeGGq09ZKo0fsCRfmqhpwBPfAZb0y0aTKNOWxCw
-	KPlNYUKWGwnN3A8Loh5jyKqwZ8ksjbjM4hSUpDiwH6+yp8XVzGZ7Nm/IakoroQaE
-	51TOHNFOV63+AiLo6bDyvDZRAHUBBgbTvPJ7hx5nmv+6yFRb3dyK+1k2mSB8K8uh
-	g8FN1A196AyQ9EBkMuVzzwNWo+ZRGxe1cRdJ7Ww==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:CVGQjMlX6TkBBY/2OhMLxPnkfBRzYYZZ0vmn2XriOuI=:Tr7vE0FZ9SRCgTBpUoCUdMPXXWO1LSpNnFiSOI9edak=;
-X-ME-Sender: <xms:DdQNayQkgae9_xz7eoj8HZT2cEjMorPqI9P1cFUo-oWD1m9swN32Gw>
-    <xme:DdQNa9xaOLqggYwXQdD841tv_F9z-_knCwbXvOXagRCi8GM_hcHwpKLwSUydzOL15
-    zbQl8Y4gE7I6UJGYcFHPJw1tLCBlTlwxJZS-mBhGzPhSpvN8j3bUYE>
-X-ME-Received: <xmr:DdQNa9dNuapq_h4vsY-C5gNms4MTn7B-7LQ9gukYQFs7iFfoqc88E3q8F9fPJwuHAcEvmQTcOtiHEcWrjGEKWaRiE0r0>
-X-ME-Proxy-Cause: dmFkZTEMHpJlQsvHbRgG5wSn1ZvqPKv4J8qj1AlktcbaXiA4aBI+YDYP9/pYBRaVVXECt+
-    wONM9RcpSPMuDODSPeqFcqSQ+TxOoP7tgqXKSU1M0umxkcwzrjiQNiPN3rmFJOUjd2uM7W
-    lBPZZTnTtNUhwNdXycTc9VxIyQGmYB6Ewrj+aISgWlBRhlse9H9JXOIWD23ffa8ZhWqxUY
-    HJAkSCDawZNoiEmrMp1I+l2LDSSyycT+u62X1yPVdqVgo2cEPhgIi/4+pcubpn6u9O+R8x
-    Ns13q6iiezXrzNhIPzMrB/YvHjTn3/+j/3GHd04ClI1+RABk1UdPzkeyR4I8AoIgM8pfZ1
-    G0u0wMygzdNVnDcLa8ydj19ZGB0pGUPqiGke+Hvj9eZK5+p/Q2wTIfJrLtHmpR9IjXOBVj
-    1N7WnIou9RIvV/jNUJBIY4VZu0bn1KzPJVLxZqaPsl3KHTjmGDlOsYCp8ZnPZX9cBHQaeT
-    VDEcO2puxyNhUp5lhn1NbOE/Iya9fdSRvAoW7+HTDCdJf8E56sBFXUPPCZR1i02fgcUf7Q
-    VVnE1TnSZnXM0gdA20E20KIFk+dvsCD3xcV+ButWigvMyglJk1+DL58o2fAtZEE9PX3yWi
-    7AyzVS1PHr3sT3aP0WMFtqTvgNevveYUhnBhnFCoJkrmIdG3XJAGyjaiUHsA
-X-ME-Proxy: <xmx:DdQNa5KX44gxZ2tNdFtgvLndi2ZTcUriRs7iMYTPPdGgY640muZCWA>
-    <xmx:DdQNa-EycwPfpxdmvUNuJvK_iYrJaeG3rk7QPPRFzY6lx-sl5y5TKw>
-    <xmx:DdQNazq7xpomYd34SKXyj-7rFkTcJKbdNFFKQDUD8tR-FNKzfLzW3Q>
-    <xmx:DdQNa3SG4DMzLE9eScqmFWGzFq9TbbGn3b4nISsmqLOzj9x7oGzIYw>
-    <xmx:DdQNa1oUjwItz17IQOyTpW7odS0Upc5tZKRa7LMqlgQThQzdYmB3z5Cx>
-Feedback-ID: i51494658:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 14:52:44 -0500 (EST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 19:52:43 +0000
-Message-Id: <DN8T3JJJSXVX.3EKBZ1IP73Q6L@pbarker.dev>
-Subject: Re: [PATCH] wpa-supplicant: set status for CVE-2026-137307
-From: "Paul Barker" <paul@pbarker.dev>
-To: "Peter Marko" <peter.marko@siemens.com>,
- <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.22.0
-References: <20261127213111.693625-1-peter.marko@siemens.com>
-In-Reply-To: <20261127213111.693625-1-peter.marko@siemens.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=K4Mf0OYF;
+ spf=pass (domain: gmail.com, ip: 209.85.128.44, mailfrom: alexvarming@gmail.com)
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so50855745e9.2
+        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 11:58:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796068701; x=1796673501; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JSrKNFCMp3TBr8UDDXy33LCWdNO4ruB6EEK4GXI+DLk=;
+        b=K4Mf0OYFVe84opqkLDhhkzwV1xss25xnStpRiWmUTdae9Z2qJNkrie8oG6QztYrcyG
+         BfWudBkGr/ijSqyHw4G9MxNL76Idtipao/RK6hqv2Bmitxpxzt442EP7kGGjPRdacv5B
+         XrnCYEA4aS0S22O/o0bMRdG+iLAhT9mHykniSPmq0rHxZD+h3S/caaMSt4r92vOPJTzp
+         IjaLHIe0EyFns0otdNBVkAH6ZM+ma9Hr/Tyf4Vq8sZ74sQuAKeFYdXi4D8EkZnV7ENJ2
+         6XmNxjOvu81wYSSaEH/57ezG99h0e0+ODgh9d1DzpfVMr55dv0Ozq7yiQnxnp5e3vgV3
+         eJ/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796068701; x=1796673501;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JSrKNFCMp3TBr8UDDXy33LCWdNO4ruB6EEK4GXI+DLk=;
+        b=0O0XL7nF0UxusOfHEk9/zbU/dulg+qBNW5E85FUiuvcjjseKY4SwMK9VLIuhVec17k
+         jr7SENWj8imJxT9VgHksavrKlThZ12EcwFAhqIZxZIZIVy7GNw+G+82OfHzahn2EvZaD
+         CTa/Ii+HwgKSIslvbhBV6VgdjrQgTpFNGEplnqgSgP1HwGF+Qm1NwbifJBuzQt4+XwBO
+         0pz6p7bLA1nlLsUJFCWLqF12SmCKVyxeK23mkejkkUstFwPFkA/4FaJdgJln9wVAG+Xq
+         YPuuwUfunnDJyRxwhxRZyyxSUQPXu2U4a6SIiqILOjyAo3QLEw6vSmZws9iuNbp48xiN
+         nXqw==
+X-Gm-Message-State: APuU4Z/qYeeCnsHp1FV9EfBveDdDDp50B56oA1+Fy+zRkK2u8Towda+p
+	4MPf3aWhZ8o343IYv5hLSYu19qNm0gMk8+5Set55F85EAVgO1H6pP6Feq1OfrA==
+X-Gm-Gg: AZFdTZfCb6EGRPOPcNp4hKd0MQ1/MF+sOebBzSI+64t9/9Zl2YXuMvPtEyGmlc4zF/a
+	kMSe3PC6BFsj+Psjl5Kct03la5pVQYZhtTSMaYqXPlWbNTduAk6T6RVrw4bhsxzWpeeiABEYqxd
+	m7Awyap0DmtbRGnPdLqavP2TGTQ0PZxzHzWutD24M0C+wW264Q5nR9zy9PhrwnSltMTJw05PZ/x
+	WQEo3BlJRuyTdhOMV8tv/CGlFrnzRdrV1fqu0IavC1sAz74xCOuj45gIJNFUkHOtW7CpyyNQCTv
+	xP1KVxvr5/ZXB6/7j35KpyuwibXFOIlXmdOxrpvCh3jtgjiknFUvNHpAvEXgSOeKGTdI27O6VHO
+	ePcwn4OfSjf+Gl30yKYfCDYDkeuYNitWbgHcY+XfIMdlz+LXJMGktpy6PvgnQz7khG9ryY9iUtC
+	OOaRNupNN1T9UDwedOwCcpb+oVCgjulOsbQJi/bJrJoR0zZjEc6eT+yl+DHpPsMmrcMLeWH9OOh
+	o2eoAQWjt0HJzhMuXkwEHg2qvNBx5ZFS0Xdf/T8e6m3cGCJjNBZVgwGjSXyDKTtHrBkBwPEEQc6
+	e8UqnAUA55oIfyfXeQlUvN255pHFdHUJxd2/5D0PtSiuojYyh9vlLhMnvy4SH5sU1drbtmEWReZ
+	2V100eFRF1EiYtI7qjr8Xip7wHa8Ydb4SVUiodw==
+X-Received: by 2002:a05:600d:8402:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bb88806287mr558766565e9.14.1796068700483;
+        Mon, 30 Nov 2026 11:58:20 -0800 (PST)
+Return-Path: <alexvarming@gmail.com>
+Received: from ip-172-31-9-199.king-mirach.ts.net (ec2-54-78-17-246.eu-west-1.compute.amazonaws.com. [54.78.17.246])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc98e876asm55635255e9.7.2026.11.30.11.58.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 11:58:20 -0800 (PST)
+From: Alex Varming <alexvarming@gmail.com>
+To: openembedded-core@lists.openembedded.org
+Cc: yoann.congal@smile.fr,
+	Alex Varming <alexvarming@gmail.com>
+Subject: [scarthgap][PATCH] bitbake.conf: Remove PR glob part from STAMPCLEAN
+Date: Mon, 30 Nov 2026 19:58:19 +0000
+Message-Id: <20261130195819.2184447-1-alexvarming@gmail.com>
+X-Mailer: git-send-email 2.34.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 19:52:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251642
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 19:58:33 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251643
+Content-Type: text/plain; charset="utf-8"
 
-On Fri Nov 27, 2026 at 9:31 PM GMT, Peter Marko wrote:
-> From: Peter Marko <peter.marko@siemens.com>
->
-> The CVE description says:
-> wpa_supplicant 2.7 through 2.12 with the wolfSSL backend ...
->
-> So ignore the CVE unless somone would use wolfssl backend.
->
-> Signed-off-by: Peter Marko <peter.marko@siemens.com>
-> ---
->  meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12=
-.bb b/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb
-> index 516699df46d..73a3c5312fd 100644
-> --- a/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb
-> +++ b/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb
-> @@ -31,6 +31,7 @@ PACKAGECONFIG[mbo] =3D ",,"
->  CVE_PRODUCT =3D "wpa_supplicant"
-> =20
->  CVE_STATUS[CVE-2024-5290] =3D "not-applicable-platform: this only affect=
-s Ubuntu and other platforms patching wpa-supplicant"
-> +CVE_STATUS[CVE-2026-137307] =3D "${@bb.utils.contains('DEPENDS', 'wolfss=
-l', 'unpatched', 'not-applicable-config: applicable only with wolfssl backe=
-nd', d)}"
+From: Michal Sieron <michalwsieron@gmail.com>
 
-Hi Peter,
+Since OE-Core rev: cc83e45484656a6b577ff84817131735023daad4
+the STAMP value and STAMPCLEAN glob have been mismatched. The
+issue is present since the PR part was removed from the STAMP variable
+in that comit.
 
-The wpa-supplicant recipe doesn't have any way to enable building
-against wolfssl, either in OE-core or in meta-networking (where the
-wolfssl recipes lives). We would also typically make CVE_STATUS
-conditional on PACKAGECONFIG rather than on DEPENDS. So, I'm concerned
-that we can't test this and it may not work as expected.
+An example use case that I found was broken due to this:
 
-Should we unconditionally set the status to "not-applicable-config"?
+1. Have recipes foo_A.bb and foo_B.bb
+2. Build foo-native with PREFERRED_VERSION_foo-native = "A"
+3. ${COMPONENTS_DIR}/x86_64-linux/foo-native has version A
+4. Build foo-native with PREFERRED_VERSION_foo-native = "B"
+5. ${COMPONENTS_DIR}/x86_64-linux/foo-native has version B
+6. Build foo-native with PREFERRED_VERSION_foo-native = "A"
+7. ${COMPONENTS_DIR}/x86_64-linux/foo-native still has version B
 
-Best regards,
+In my case the PREFERRED_VERSION comes from different machines.
+The issue showed itself when a bar-native compiled against foo-native
+version A was pulled from sstate-cache and foo-native in version B was
+kept in ${COMPONENTS_DIR} after previous build for a different machine.
 
---=20
-Paul Barker
+The two variables should be in sync and this patch corrects that.
 
+[RP: Tweak commit message]
+Signed-off-by: Michal Sieron <michalwsieron@gmail.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 932be19f48735d72a72de2771911119433956f4f)
+Signed-off-by: Alex Varming <alexvarming@gmail.com>
+---
+ meta/conf/bitbake.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/meta/conf/bitbake.conf b/meta/conf/bitbake.conf
+index 3fd442e..334a340 100644
+--- a/meta/conf/bitbake.conf
++++ b/meta/conf/bitbake.conf
+@@ -402,7 +402,7 @@ LOG_DIR = "${TMPDIR}/log"
+ 
+ STAMPS_DIR ?= "${TMPDIR}/stamps"
+ STAMP = "${STAMPS_DIR}/${MULTIMACH_TARGET_SYS}/${PN}/${PV}"
+-STAMPCLEAN = "${STAMPS_DIR}/${MULTIMACH_TARGET_SYS}/${PN}/*-*"
++STAMPCLEAN = "${STAMPS_DIR}/${MULTIMACH_TARGET_SYS}/${PN}/*"
+ BASE_WORKDIR ?= "${TMPDIR}/work"
+ WORKDIR = "${BASE_WORKDIR}/${MULTIMACH_TARGET_SYS}/${PN}/${PV}"
+ T = "${WORKDIR}/temp"
