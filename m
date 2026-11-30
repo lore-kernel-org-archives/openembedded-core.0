@@ -1,261 +1,198 @@
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.26204.1796014122924636488
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.26506.1796015804679175035
  for <openembedded-core@lists.openembedded.org>;
- Sun, 29 Nov 2026 20:48:43 -0800
+ Sun, 29 Nov 2026 21:16:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@mvista.com header.s=google header.b=iDrusVEs;
- spf=pass (domain: mvista.com, ip: 74.125.82.173, mailfrom: rsangam@mvista.com)
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38699cf08dfso13530409eec.1
-        for <openembedded-core@lists.openembedded.org>; Sun, 29 Nov 2026 20:48:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mvista.com; s=google; t=1796014122; x=1796618922; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dzhkKDk/bysszKFs9Yo3XGIe68SzUxoGtio+Pt7MTpg=;
-        b=iDrusVEsaPEK4FTXSzY4aJLrdEpghoFXDpnDe8wVUnh7ebCnp5KX23YzIXj5whRGZ+
-         7iWX65yNvxkXAdquwntgYJnOj9OFX8TOkaQjwh0aH60omSS5uTaMq2gs1udlAiG/XEC4
-         UGGg1wEHLwqq17w8knhsLECFGI2igYI6Xlw/s=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796014122; x=1796618922;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dzhkKDk/bysszKFs9Yo3XGIe68SzUxoGtio+Pt7MTpg=;
-        b=EDbtfRISC3LBZLLABR6QROBIn4AuRqDbMefwbvTpaEVpAN0aSXdblz5v/3jyx5OfVZ
-         o8MVILHZHqzkaJNp2ZOUg6M1DddUfMJVgmJp9d5XVZoYC0DD7frHyjBroFffmV53me5j
-         laYy9TZTV5L8FoBhMtw9DAYA0BZs7igMbab1UCLXLdHDzHtP8NUYgzQuudgN4IPbU2Yi
-         jWYT8VPjOU0WRyOq3+oo3WIdeZxWHNcZVIIAYwwMZ4O5B22zxfGeS4XVvw+o5kuF4+5f
-         Vqcjgam+ezMQ5/vcmuoDmito3IHek71Njma6W1K9KBFjl+Fho4e4EiLbBF29hJYBFpTl
-         dLPg==
-X-Gm-Message-State: APuU4Z8dv413viuvz52enNHzuV/8sUxc/bH0pt/1gNdVyn+tFW2H8InL
-	JtNNOS6MYAAiGDphexcY6PrUfLkjA4Jxpf7xjvARozVoRDlxOHgQhlNWJoy6gFMGJj9t41tb2Au
-	GDLS+AaM=
-X-Gm-Gg: AZFdTZc6ix+g1U8x+bFCpR7kzqShtKSqlUzMyBw0k3QmW56xMHffljmItjgkUNSE1JY
-	wjE9TsRVaZ+8WiFrFeGIaTNvD33Sov0wcmWSUtPge5laSlKH2zXz+z/BuApFh6Nv2lvTt73LI3F
-	h5MP/Ey4Ys2BTSmI7ksK+3dDCpv1n7c4LSlCOA030Lm5Odrzz3cJbSEhjR177p0cDxpODEJFkQI
-	vr0gqjhU/YeW05sEhiviQ/VA9lMWjGx9PWdG9R4zk7KC8mq1YhzxjwfmCjJDJ8rzkO+3eeNalHl
-	jsApvQKohoVmqwUlyWvlC3eSESdLSHEZpoibxOnoJNUVdSkFXZbP1PNt0PTyrRZQTmIgnGD8Z3P
-	vE2bsKw05NJHpFRLrm9G+Io/BWqJndqg3hfod84isrByXNv1b7GX4kBMgi87uLzvnRqalfLl5WV
-	qPBm/skjldGdCuYOVxY2TsKXFxdcyRu9SP47WDxOAUCyxseMtDffoe1MwQPfzGq6ha+BdUx0GU5
-	/GQxISYI+zlWiryUVySTsMSSc8JAE++ujpFvj1h3TvO3vVsFkNcgZDBtSLzxuJMAtOmzQysj3tZ
-	8ggFWla/t707x7F+bH/mJtdvX40u5IHxyUO/
-X-Received: by 2002:a05:7300:1909:b0:383:f646:9feb with SMTP id 5a478bee46e88-3856c4b8304mr47291570eec.2.1796014121984;
-        Sun, 29 Nov 2026 20:48:41 -0800 (PST)
-Return-Path: <rsangam@mvista.com>
-Received: from MVIN00040.mvista.com ([49.207.233.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566fdce48sm101781640eec.14.2026.11.29.20.48.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:48:40 -0800 (PST)
-From: Rohini Sangam <rsangam@mvista.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Rohini Sangam <rsangam@mvista.com>
-Subject: [OE-core][scarthgap][PATCH] sudo: Security fix for CVE-2026-96512
-Date: Mon, 30 Nov 2026 10:18:32 +0530
-Message-Id: <20261130044832.224300-1-rsangam@mvista.com>
-X-Mailer: git-send-email 2.34.1
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=fWiqmvQr;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=4bn4P5KG;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a22ae24d4c-c3af4d7c-b28d-4117-9d8f-16f86279e668-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1796015803;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=5QUSpsHD2ocMXUY+swF1KZgwGkJfhgwuKJzdxhZ5A+M=;
+	b=fWiqmvQrDSBDNcz+9Ur/aMLZXH3P1B/5xprr2N9za7NWlr4OTZyqmb+OAfsFA7Z2
+	NhoFx1s85mDSz+IMs03jrgI++upxePmSv0em3CB4vjd9cIzK7mT6ctd87cfGhIbu7B4
+	x6MlUn9H+5lFNxYV3ZmYgVTsvfgGR4d/9zPmMy2g=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796015803;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=5QUSpsHD2ocMXUY+swF1KZgwGkJfhgwuKJzdxhZ5A+M=;
+	b=4bn4P5KGUdZqnCxWNLQ/dhmJUaIVhLsTFBoqmDFDeu+UP8+sKBpyYonG9lE1BxXK
+	W6zGxYjZhxXzO3ZCgSchOuocfu961m+o1F1yNX/gkr+iKD7sHJ8xVvwgUqKvsPumRMR
+	kZ5Tjy9YYQoTB4zPl+zEsImok6FfKSwRUVJ/CgYc=
+Content-Type: multipart/mixed; boundary="===============1211183733043744842=="
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: auh@yoctoproject.org
+To: Tim Orling <tim.orling@konsulko.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] libxml-parser-perl: upgrading to 2.61 FAILED
+Message-ID: <010101a22ae24d4c-c3af4d7c-b28d-4117-9d8f-16f86279e668-000000@us-west-2.amazonses.com>
+Date: Mon, 30 Nov 2026 05:16:43 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.11.30-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 04:48:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251570
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 05:16:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251571
 
-Pick patch from [1] and [2] also mentioned at Debian tracker in [3]
+--===============1211183733043744842==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-[1] https://github.com/sudo-project/sudo/commit/db669167ca599f2a94cd8a4c5fae9e473c81a2fd
-[2] https://github.com/sudo-project/sudo/commit/1820a349687522f51023d1ae5925125f59679a8c
-[3] https://security-tracker.debian.org/tracker/CVE-2026-96512
+Hello,
 
-Signed-off-by: Rohini Sangam <rsangam@mvista.com>
----
- .../sudo/files/CVE-2026-96512-pre1.patch      | 73 ++++++++++++++++
- .../sudo/files/CVE-2026-96512.patch           | 83 +++++++++++++++++++
- meta/recipes-extended/sudo/sudo_1.9.17p2.bb   |  2 +
- 3 files changed, 158 insertions(+)
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-96512.patch
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *libxml-parser-perl* to *2.61* has Failed (devtool error).
 
-diff --git a/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch b/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch
-new file mode 100644
-index 0000000000..99d382ab04
---- /dev/null
-+++ b/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch
-@@ -0,0 +1,73 @@
-+From db669167ca599f2a94cd8a4c5fae9e473c81a2fd Mon Sep 17 00:00:00 2001
-+From: "Todd C. Miller" <Todd.Miller@sudo.ws>
-+Date: Sat, 14 Mar 2026 13:13:17 -0600
-+Subject: [PATCH] sudo: ignore user-specified TZ environment variable
-+
-+This avoids potential issues caused by a user-specified timezone
-+when running sudo, such as the parsing of NOTBEFORE/NOTAFTER values
-+in sudoers.  The TZ variable is still passed to the command being
-+run unless blocked by sudoers rules.
-+
-+Credit:
-+- XlabAI Team of Tencent Xuanwu Lab (xlabai@tencent.com)
-+- Atuin Automated Vulnerability Discovery Engine
-+- Guannan Wang, Zhanpeng Liu, Guancheng Li
-+
-+CVE: CVE-2026-96512
-+Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/db669167ca599f2a94cd8a4c5fae9e473c81a2fd]
-+
-+Signed-off-by: Rohini Sangam <rsangam@mvista.com>
-+---
-+ src/sudo.c | 22 +++++++++++++++++++++-
-+ 1 file changed, 21 insertions(+), 1 deletion(-)
-+
-+diff --git a/src/sudo.c b/src/sudo.c
-+index 0ed0538..e5ff072 100644
-+--- a/src/sudo.c
-++++ b/src/sudo.c
-+@@ -99,6 +99,7 @@ static void sudo_check_suid(const char *path);
-+ static char **get_user_info(struct user_details *);
-+ static void command_info_to_details(char * const info[],
-+     struct command_details *details);
-++static void set_time_zone(void);
-+ static void gc_init(void);
-+ 
-+ /* Policy plugin convenience functions. */
-+@@ -163,7 +164,8 @@ main(int argc, char *argv[], char *envp[])
-+     bindtextdomain(PACKAGE_NAME, LOCALEDIR);
-+     textdomain(PACKAGE_NAME);
-+ 
-+-    (void) tzset();
-++    /* Use system time zone, not user-specified. */
-++    set_time_zone();
-+ 
-+     /* Must be done before we do any password lookups */
-+ #if defined(HAVE_GETPRPWNAM) && defined(HAVE_SET_AUTH_PARAMETERS)
-+@@ -341,6 +343,24 @@ access_denied:
-+     return EXIT_FAILURE;
-+ }
-+ 
-++/*
-++ * Set the time zone using tzset(3), ignoring the user's TZ
-++ * environment variable.  The original value of TZ may still
-++ * be present in the command's environment, depending on sudoers.
-++ */
-++static void
-++set_time_zone(void)
-++{
-++    extern char **environ;
-++    char **real_environ = environ;
-++    char *empty[] = { NULL };
-++
-++    /* Use system time zone, not user-specified. */
-++    environ = empty;
-++    (void) tzset();
-++    environ = real_environ;
-++}
-++
-+ int
-+ os_init_common(int argc, char *argv[], char *envp[])
-+ {
-+-- 
-+2.44.4
-+
-diff --git a/meta/recipes-extended/sudo/files/CVE-2026-96512.patch b/meta/recipes-extended/sudo/files/CVE-2026-96512.patch
-new file mode 100644
-index 0000000000..c3d219b5a2
---- /dev/null
-+++ b/meta/recipes-extended/sudo/files/CVE-2026-96512.patch
-@@ -0,0 +1,83 @@
-+From 1820a349687522f51023d1ae5925125f59679a8c Mon Sep 17 00:00:00 2001
-+From: "Todd C. Miller" <Todd.Miller@sudo.ws>
-+Date: Fri, 28 Aug 2026 16:13:52 -0600
-+Subject: [PATCH] Remove TZ from sudo's working environment without modifying
-+ envp.
-+
-+The earlier change to prevent NOTBEFORE/NOTAFTER in sudoers from
-+being affected by a user-specified timezone was not effective since
-+the mktime() function re-reads the TZ environment variable each
-+time it is called.
-+
-+Reported by Ermenson Junior
-+
-+CVE: CVE-2026-96512
-+Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/1820a349687522f51023d1ae5925125f59679a8c]
-+
-+Signed-off-by: Rohini Sangam <rsangam@mvista.com>
-+---
-+ src/sudo.c | 31 ++++++++++++++++++++++++-------
-+ 1 file changed, 24 insertions(+), 7 deletions(-)
-+
-+diff --git a/src/sudo.c b/src/sudo.c
-+index e5ff072..e099c9b 100644
-+--- a/src/sudo.c
-++++ b/src/sudo.c
-+@@ -344,30 +344,47 @@ access_denied:
-+ }
-+ 
-+ /*
-+- * Set the time zone using tzset(3), ignoring the user's TZ
-++ * Set the time zone using tzset(3), removing the user's TZ
-+  * environment variable.  The original value of TZ may still
-+  * be present in the command's environment, depending on sudoers.
-+  */
-+ static void
-+ set_time_zone(void)
-+ {
-+-    extern char **environ;
-+-    char **real_environ = environ;
-+-    char *empty[] = { NULL };
-+-
-+     /* Use system time zone, not user-specified. */
-+-    environ = empty;
-++    unsetenv("TZ");
-+     (void) tzset();
-+-    environ = real_environ;
-+ }
-+ 
-+ int
-+ os_init_common(int argc, char *argv[], char *envp[])
-+ {
-++    extern char **environ;
-++    int envc;
-+ #ifdef STATIC_SUDOERS_PLUGIN
-+     preload_static_symbols();
-+ #endif
-+     gc_init();
-++
-++    /*
-++     * Make a copy of environ[] that is distinct from envp[].
-++     * This allows us to remove variables from sudo's environment
-++     * while still providing the original envp to the plugins.
-++     */
-++    for (envc = 0; envp[envc] != NULL; envc++)
-++	continue;
-++    if (envc != 0) {
-++	char **new_env = reallocarray(NULL, sizeof(char *), envc + 1);
-++	if (new_env == NULL || !gc_add(GC_PTR, new_env)) {
-++	    sudo_fatalx_nodebug(U_("%s: %s"), __func__,
-++		U_("unable to allocate memory"));
-++	}
-++	for (envc = 0; envp[envc] != NULL; envc++)
-++	    new_env[envc] = envp[envc];
-++	new_env[envc] = NULL;
-++	environ = new_env;
-++    }
-++
-+     return 0;
-+ }
-+ 
-+-- 
-+2.44.4
-+
-diff --git a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
-index 69bd654d08..88bcd7880b 100644
---- a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
-+++ b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
-@@ -4,6 +4,8 @@ SRC_URI = "https://www.sudo.ws/dist/sudo-${PV}.tar.gz \
-            ${@bb.utils.contains('DISTRO_FEATURES', 'pam', '${PAM_SRC_URI}', '', d)} \
-            file://0001-sudo.conf.in-fix-conflict-with-multilib.patch \
-            file://CVE-2026-35535.patch \
-+           file://CVE-2026-96512-pre1.patch \
-+           file://CVE-2026-96512.patch \
-            "
- 
- PAM_SRC_URI = "file://sudo.pam"
--- 
-2.34.1
+Detailed error information:
 
+Running 'devtool upgrade' for recipe libxml-parser-perl failed.
+NOTE: Reconnecting to bitbake server...
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 963 .bb files complete (0 cached, 963 parsed). 2014 targets, 43 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-39019629a4ad25557f120ec98305a4a2ad6a8558"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:39019629a4ad25557f120ec98305a4a2ad6a8558"
+meta-yocto-bsp       
+meta-poky            = "master:6ee74fbbe3a36dabb7f8f85ee10691eaf8aa3252"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 22 Local 22 Mirrors 0 Missed 0 Current 8 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2015 targets, 43 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-39019629a4ad25557f120ec98305a4a2ad6a8558"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:39019629a4ad25557f120ec98305a4a2ad6a8558"
+meta-yocto-bsp       
+meta-poky            = "master:6ee74fbbe3a36dabb7f8f85ee10691eaf8aa3252"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files: 100% |####################################| Time: 0:00:00
+INFO: Creating workspace layer in /srv/pokybuild/yocto-worker/auh/build/build/workspace
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Fetching https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz...
+INFO: Rebasing devtool onto 55e0380484b4ba6205100d87853d80b666d6277f
+WARNING: Command 'git rebase 55e0380484b4ba6205100d87853d80b666d6277f' failed:
+Auto-merging Makefile.PL
+CONFLICT (content): Merge conflict in Makefile.PL
+
+You will need to resolve conflicts in order to complete the upgrade.
+INFO: Using source tree as build directory since that would be the default for this recipe
+INFO: Upgraded source extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/libxml-parser-perl
+INFO: New recipe is /srv/pokybuild/yocto-worker/auh/build/build/workspace/recipes/libxml-parser-perl/libxml-parser-perl_2.61.bb
+INFO: Changelog extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/libxml-parser-perl.txt
+INFO: Changelog metadata written to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/libxml-parser-perl.json
+
+
+
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
+
+Regards,
+The Upgrade Helper
+--===============1211183733043744842==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="libxml-parser-perl-changelog.txt"
+
+2.61 2026-11-29 (by Todd Rinaldo)
+
+  Fixes:
+    - PR #307 Don't load encoding maps from the current working
+      directory. The encoding name in an XML declaration is
+      attacker-controlled; removing curdir from @Encoding_Path and
+      closing the bare-name fallback in load_encoding() prevents
+      directory-planted .enc files from being loaded
+    - PR #295 GH #277 Fix OOB heap read in convert_to_unicode via
+      crafted encoding map. Bounds-check the prefix index from the
+      bytemap before indexing enc->prefixes[]; also validate at load
+      time that every bytemap entry marked as a prefix index is less
+      than pfxsize
+    - PR #291 GH #281 Add MaxEntitySize option (default 10 MB) to
+      limit LWP external entity fetches and prevent unbounded memory
+      consumption
+    - PR #303 GH #299 Find MSVC-built libexpat.lib during expat
+      detection on Windows; fall back to probing 'libexpat' on
+      MSWin32 and propagate the name to Expat/Makefile.PL
+    - PR #292 GH #280 Use xml_escape() in Stream.pm Start handler
+      instead of manual regex substitutions to escape attribute values
+    - PR #290 GH #282 Prevent RETVAL SV leak in XML_LoadEncoding when
+      croak fires; mortalize RETVAL immediately after creation and
+      remove dead NULL checks after Newx calls
+    - PR #287 Fix escaping of CR/LF/TAB in Stream style attribute
+      value serialization so round-trip parsing cannot silently
+      corrupt whitespace
+    - PR #271 Validate PrefixMap bmap_start bounds in XML_LoadEncoding;
+      reject the encoding file if bmap_start + len exceeds bmsize
+    - PR #270 Return undef from ErrorString for unknown error codes
+      instead of passing NULL to newSVpv(), which is undefined behavior
+
+  Improvements:
+    - PR #293 GH #279 Extract _expat_options() as a shared private
+      method to eliminate duplication between parse() and parse_start()
+
+  Maintenance:
+    - PR #305 Update CI actions: actions/checkout v7, codecov-action v7,
+      perl-actions/perl-versions v2.0; fix node24 deprecation warnings
+    - PR #304 GH #300 Pin test coverage for predefined entity
+      redefinition behavior (expat ignores non-conforming declarations
+      for amp, apos, gt, lt, quot per backwards-compat decision)
+    - PR #301 GH #275 Document external entity risks for untrusted XML
+      and show how to block or ignore external entities with a custom
+      ExternEnt handler
+    - PR #302 Clarify that MaxEntitySize also applies to local file
+      entities (not just HTTP responses); document per-entity semantics
+    - PR #306 Fix unresolved setHandlers link in Parser.pm POD
+    - PR #286 Simplify xml_escape() regex escaping with quotemeta
+    - PR #288 Consolidate CallbackVector cleanup into free_cbv() to
+      eliminate duplicated inline cleanup in XML_ParserFree
+    - PR #283 Enable use warnings in Expat.pm and LWPExternEnt.pl
+    - PR #273 Add Codecov coverage thresholds (70% project, 70% patch)
+      and PR comment layout to codecov.yml
+    - Clean up MANIFEST.SKIP to use #!include_default and exclude
+      .claude/ files
+
+--===============1211183733043744842==--
