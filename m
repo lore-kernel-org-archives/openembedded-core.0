@@ -1,148 +1,135 @@
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.38197.1796061440679007185
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.41043.1796068366491588537
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 09:57:20 -0800
+ Mon, 30 Nov 2026 11:52:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=BM/T8ri7;
- spf=pass (domain: konsulko.com, ip: 209.85.214.182, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f05bc71e01so45240345ad.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 09:57:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796061440; x=1796666240; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BZ2TthawbucbupRPhyZjhXoiASygxO3e4PDWAAmez8o=;
-        b=BM/T8ri75AVitbL1fOpVyd0i6VsfXN1Gn10/J5ht3cBts2bFt4G+oMyMKwPbxL6hnS
-         +FgXKBKSYAj4BfThuj/VRFYgLQb333wL0L8AF5ZEO1ta09arO/KbaGoditKkgFVvlqi4
-         3WyJ21rr89emiNgUycLJSae2pAxaaKeAoVfQo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061440; x=1796666240;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BZ2TthawbucbupRPhyZjhXoiASygxO3e4PDWAAmez8o=;
-        b=DNE+bf48hlOaIA2j6BrUcDZlHalOXJaUZrHlpviPyfiZe1+JzGmnATD8O+2Dt6O5P4
-         Z+JZ7msf4F/tJjRNzk7+iTqdMlufX5ya6yhWFo8SwtxPvKFa6t4jGokQgOix1CQ9nmUp
-         wYJYKTd6jtBaYK13BjZxBbwBYmeJ6dp5BhNg6SMSZekAuTnHmqZqSVDY8OZcJ9fuPHTn
-         YSmla4HyCp4ot7UJ9CYVHLEciGtBmrZkDZy0eDXQWwvwLEp0w5Nw+DGoH1/FOFxrdlXK
-         Z2o+r0JeNvTv4ey0aSoVio8dd/8zvRKEucBF/oOK/Ws3KykI531XuMlp0L+LtkyYhC82
-         uuMA==
-X-Gm-Message-State: APuU4Z+clbFhrU0bTdoukal6Dx2+N5Hbh3KWfz/DQJn+IosN69fJlZkw
-	+6BaS70kteJ6KDusp8WKFW9AT2BIDtbsL5qlCwG4QFWWHuwEQTgsHarvsOOh1R1EYw6kPaIVdcs
-	G6ViI
-X-Gm-Gg: AZFdTZehysJb2+i4s7euL5BPxvClq1Dj8tfU/B8Io3C2gJYX3QOIIkKwXAnsgQ3vb8p
-	6gap9YSXv8zUtvOlOdQptnkEtoHKE6O+vKjCA5H2F1hCOUAk3eXJPEewUkXqQHyvfNKIkuiVY3w
-	RZhD8AZ3NvKPJotyGJ5VwnXo8z37rdq9mrCrRTSzZLAnOsNg9LpqlUZzxM0+SqNX1S1aYXY9div
-	rDRRMyXzUdJlQ9sY9EEGCa9BKrYPtqeWsBf6HiAJ5agUhPp12oAjZbLhRPWJQS9weVxtg2pJZfv
-	As7iZsifq6WqTYIKB0OyE6H+eDBQoStEefK4cVm8ReXMGoJpf2byfAl7z5mMvhmQRQt5hpEqTAc
-	EwswYPlA/2fmlkwtE5aSv9/CSmQocQiYDLVBSh9uQYZY/HgvnhdabkM1lSaULqhKMDF2SPFkSTm
-	jdYelVkxfjr2XfD/umDb+idF2/kKJCqgBWY3+olg0AVfHs9oRGJ+oD1fU2OTYXBs/v/2tlclNW3
-	7y+xbhKWfvKFr0V/QnkPvx05cPTR1XXMs5747D8S3t95EJUfhaHheBFjZkrVupx/pj1uEToyiJU
-	QPKKE5ZetHzY7AHPPlUtTNa4X+ey4woYpdNfFYcRIzfXgerWe1Xy+fdeipNkFEk2VVHhcIfOCs1
-	FVMLSc/9QpzdAbBfHzSUSnFWOsEPnbxltBtyBIvG0OUZq0946ynbPYc3kqyqV5p2QRg==
-X-Received: by 2002:a17:902:ea0c:b0:2f0:25ea:8faf with SMTP id d9443c01a7336-2f03f1b7784mr406819535ad.36.1796061440011;
-        Mon, 30 Nov 2026 09:57:20 -0800 (PST)
-Return-Path: <tim.orling@konsulko.com>
-Received: from localhost (c-24-20-171-118.hsd1.or.comcast.net. [24.20.171.118])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f14fc8csm166027295ad.74.2026.11.30.09.57.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:57:19 -0800 (PST)
-From: Tim Orling <tim.orling@konsulko.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Alejandro Hernandez <alejandro@enedino.org>,
-	Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH v2 2/2] picolibc-helloworld: fix qemuarm hang with a virt memory layout
-Date: Mon, 30 Nov 2026 09:55:49 -0800
-Message-ID: <20261130175714.32663-2-tim.orling@konsulko.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130175714.32663-1-tim.orling@konsulko.com>
-References: <20261130175714.32663-1-tim.orling@konsulko.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=d1fDVLAJ;
+ dkim=pass header.i=@messagingengine.com header.s=fm3 header.b=XWfFpnML;
+ spf=pass (domain: pbarker.dev, ip: 103.168.172.159, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 8C316140045E
+	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 14:52:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Mon, 30 Nov 2026 14:52:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
+	cc:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796068365;
+	 x=1796154765; bh=gH5ynyLn0cCXgLqLMda/xNNIMPCoAEkMzrpvFsXRVK4=; b=
+	d1fDVLAJxOxzIhN8xSEahmyXDw22fhlWddvVX58KB5wvJOtjrY4eU2fOOWf2ramc
+	Dt3GREOy35bh40d0uxqz8zUU0xAPAeU26GYPrd2OaeW8sRyFpe8Iz3aKNdY9mqIe
+	Dh/hB4j+J54v9ia+ocoapKcSOX3YEKASgKxviTIU3XklgSCy/C6Sl3v1m4Waxzht
+	R8IXWZVbtjg5m0f+cv3D6vKMzF9Jr5VFNgibTnNJFZWhhhaOTCmDWz7oio4Vnpcp
+	VW87ZFAe59N31Q3fFxZHjbDysV6EIXNWepRLHzvIZb9SRtAqY9vQQ4NWpp19mA9F
+	am1Qijv8SE3uwxCs99NPZg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796068365; x=1796154765; bh=g
+	H5ynyLn0cCXgLqLMda/xNNIMPCoAEkMzrpvFsXRVK4=; b=XWfFpnMLm6/SvHDm7
+	AMMdRW7iLSL55FvmURTC1xKA6kwnN4qx5x/aDhykr2j6GT++zcGKjpiMF0oW+6Sr
+	+noU1JhMvLd0zEKWi8ZColqU/lwHT4g3ae+7X6flx2vHYSiyxip0+LWmXQvw2A0q
+	aEwJfnGkQGfu28YzzHf1YZM2L7ExmADLbdHPtUq487P556MIteTWMH4dXYR5wIhC
+	sfviNdtwtbpY5jyLzkeBhVJSNmARrmFwiqxjCtHAi7azpzVZzhcB4GT7Fq3xIeyD
+	NwmBRi7/RU4cheQ4iROmn8JoPU8GWanhDjDT99IfpUlRHUfkb07j8+q0/4oIGPrI
+	W/WBw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pbarker.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796068365; d=pbarker.dev;
+	mf=PHBhdWxAcGJhcmtlci5kZXY+;
+	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
+	s=fm2:rsa-sha256:AHSUq8cCtSTJmMd9KZLhM01vL983ZHkO1RiKeR2wxbHIoQj
+	qaS7DDEPTY0RiSgZPngdR4cI5t5i04DXHkdlNsx6sHUs9HLeKuFZSFMyw1hQX6sH
+	55b4ABKTbWU7UIMal+QkNixrPxeGGq09ZKo0fsCRfmqhpwBPfAZb0y0aTKNOWxCw
+	KPlNYUKWGwnN3A8Loh5jyKqwZ8ksjbjM4hSUpDiwH6+yp8XVzGZ7Nm/IakoroQaE
+	51TOHNFOV63+AiLo6bDyvDZRAHUBBgbTvPJ7hx5nmv+6yFRb3dyK+1k2mSB8K8uh
+	g8FN1A196AyQ9EBkMuVzzwNWo+ZRGxe1cRdJ7Ww==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=content-transfer-encoding,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:CVGQjMlX6TkBBY/2OhMLxPnkfBRzYYZZ0vmn2XriOuI=:Tr7vE0FZ9SRCgTBpUoCUdMPXXWO1LSpNnFiSOI9edak=;
+X-ME-Sender: <xms:DdQNayQkgae9_xz7eoj8HZT2cEjMorPqI9P1cFUo-oWD1m9swN32Gw>
+    <xme:DdQNa9xaOLqggYwXQdD841tv_F9z-_knCwbXvOXagRCi8GM_hcHwpKLwSUydzOL15
+    zbQl8Y4gE7I6UJGYcFHPJw1tLCBlTlwxJZS-mBhGzPhSpvN8j3bUYE>
+X-ME-Received: <xmr:DdQNa9dNuapq_h4vsY-C5gNms4MTn7B-7LQ9gukYQFs7iFfoqc88E3q8F9fPJwuHAcEvmQTcOtiHEcWrjGEKWaRiE0r0>
+X-ME-Proxy-Cause: dmFkZTEMHpJlQsvHbRgG5wSn1ZvqPKv4J8qj1AlktcbaXiA4aBI+YDYP9/pYBRaVVXECt+
+    wONM9RcpSPMuDODSPeqFcqSQ+TxOoP7tgqXKSU1M0umxkcwzrjiQNiPN3rmFJOUjd2uM7W
+    lBPZZTnTtNUhwNdXycTc9VxIyQGmYB6Ewrj+aISgWlBRhlse9H9JXOIWD23ffa8ZhWqxUY
+    HJAkSCDawZNoiEmrMp1I+l2LDSSyycT+u62X1yPVdqVgo2cEPhgIi/4+pcubpn6u9O+R8x
+    Ns13q6iiezXrzNhIPzMrB/YvHjTn3/+j/3GHd04ClI1+RABk1UdPzkeyR4I8AoIgM8pfZ1
+    G0u0wMygzdNVnDcLa8ydj19ZGB0pGUPqiGke+Hvj9eZK5+p/Q2wTIfJrLtHmpR9IjXOBVj
+    1N7WnIou9RIvV/jNUJBIY4VZu0bn1KzPJVLxZqaPsl3KHTjmGDlOsYCp8ZnPZX9cBHQaeT
+    VDEcO2puxyNhUp5lhn1NbOE/Iya9fdSRvAoW7+HTDCdJf8E56sBFXUPPCZR1i02fgcUf7Q
+    VVnE1TnSZnXM0gdA20E20KIFk+dvsCD3xcV+ButWigvMyglJk1+DL58o2fAtZEE9PX3yWi
+    7AyzVS1PHr3sT3aP0WMFtqTvgNevveYUhnBhnFCoJkrmIdG3XJAGyjaiUHsA
+X-ME-Proxy: <xmx:DdQNa5KX44gxZ2tNdFtgvLndi2ZTcUriRs7iMYTPPdGgY640muZCWA>
+    <xmx:DdQNa-EycwPfpxdmvUNuJvK_iYrJaeG3rk7QPPRFzY6lx-sl5y5TKw>
+    <xmx:DdQNazq7xpomYd34SKXyj-7rFkTcJKbdNFFKQDUD8tR-FNKzfLzW3Q>
+    <xmx:DdQNa3SG4DMzLE9eScqmFWGzFq9TbbGn3b4nISsmqLOzj9x7oGzIYw>
+    <xmx:DdQNa1oUjwItz17IQOyTpW7odS0Upc5tZKRa7LMqlgQThQzdYmB3z5Cx>
+Feedback-ID: i51494658:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 14:52:44 -0500 (EST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 19:52:43 +0000
+Message-Id: <DN8T3JJJSXVX.3EKBZ1IP73Q6L@pbarker.dev>
+Subject: Re: [PATCH] wpa-supplicant: set status for CVE-2026-137307
+From: "Paul Barker" <paul@pbarker.dev>
+To: "Peter Marko" <peter.marko@siemens.com>,
+ <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.22.0
+References: <20261127213111.693625-1-peter.marko@siemens.com>
+In-Reply-To: <20261127213111.693625-1-peter.marko@siemens.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 17:57:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251641
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 19:52:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251642
 
-On qemuarm the hello-world image hung without output. Upstream's
-hello-world/arm.ld targets Cortex-M boards with RAM at 0x20000000, but
-on the QEMU "virt" board used by qemuarm that address is PCIe MMIO, not
-RAM. The startup code faults when it copies initialized data there, and
-picolibc's default exception handler loops forever, so the image hangs
-before main(). arm.ld has had this layout since it was added upstream in
-2021, so qemuarm never booted.
+On Fri Nov 27, 2026 at 9:31 PM GMT, Peter Marko wrote:
+> From: Peter Marko <peter.marko@siemens.com>
+>
+> The CVE description says:
+> wpa_supplicant 2.7 through 2.12 with the wolfSSL backend ...
+>
+> So ignore the CVE unless somone would use wolfssl backend.
+>
+> Signed-off-by: Peter Marko <peter.marko@siemens.com>
+> ---
+>  meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12=
+.bb b/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb
+> index 516699df46d..73a3c5312fd 100644
+> --- a/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb
+> +++ b/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb
+> @@ -31,6 +31,7 @@ PACKAGECONFIG[mbo] =3D ",,"
+>  CVE_PRODUCT =3D "wpa_supplicant"
+> =20
+>  CVE_STATUS[CVE-2024-5290] =3D "not-applicable-platform: this only affect=
+s Ubuntu and other platforms patching wpa-supplicant"
+> +CVE_STATUS[CVE-2026-137307] =3D "${@bb.utils.contains('DEPENDS', 'wolfss=
+l', 'unpatched', 'not-applicable-config: applicable only with wolfssl backe=
+nd', d)}"
 
-Add a 32-bit linker script with the virt memory map (RAM at 0x40000000)
-and use it for qemuarm.
+Hi Peter,
 
-Tested by building picolibc-helloworld for qemuarm, qemuarm64,
-qemuriscv32 and qemuriscv64 and running each ELF under QEMU with
-semihosting; all print "hello, world" and exit 0.
+The wpa-supplicant recipe doesn't have any way to enable building
+against wolfssl, either in OE-core or in meta-networking (where the
+wolfssl recipes lives). We would also typically make CVE_STATUS
+conditional on PACKAGECONFIG rather than on DEPENDS. So, I'm concerned
+that we can't test this and it may not work as expected.
 
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Tim Orling <tim.orling@konsulko.com>
----
-v2: add qemuarm-virt.ld to SRC_URI unconditionally (Paul Barker, RP)
+Should we unconditionally set the status to "not-applicable-config"?
 
- .../picolibc-helloworld/qemuarm-virt.ld        | 18 ++++++++++++++++++
- .../picolibc/picolibc-helloworld_git.bb        | 13 ++++++++-----
- 2 files changed, 26 insertions(+), 5 deletions(-)
- create mode 100644 meta/recipes-core/picolibc/picolibc-helloworld/qemuarm-virt.ld
+Best regards,
 
-diff --git a/meta/recipes-core/picolibc/picolibc-helloworld/qemuarm-virt.ld b/meta/recipes-core/picolibc/picolibc-helloworld/qemuarm-virt.ld
-new file mode 100644
-index 0000000000..e255c18469
---- /dev/null
-+++ b/meta/recipes-core/picolibc/picolibc-helloworld/qemuarm-virt.ld
-@@ -0,0 +1,18 @@
-+/*
-+ * Memory layout for running picolibc hello-world on the 32-bit qemuarm
-+ * MACHINE (QEMU "virt" board, Cortex-A15). Upstream's hello-world/arm.ld
-+ * targets Cortex-M boards (flash at 0x0, RAM at 0x20000000); on "virt"
-+ * 0x20000000 is PCIe MMIO, so writing .data there aborts. RAM on "virt"
-+ * starts at 0x40000000.
-+ *
-+ * AI-generated with Claude Code.
-+ *
-+ * SPDX-License-Identifier: MIT
-+ */
-+__flash =      0x40000000;
-+__flash_size = 0x00400000;
-+__ram =        0x40400000;
-+__ram_size   = 0x00200000;
-+__stack_size = 8k;
-+
-+INCLUDE picolibc.ld
-diff --git a/meta/recipes-core/picolibc/picolibc-helloworld_git.bb b/meta/recipes-core/picolibc/picolibc-helloworld_git.bb
-index 573a571c24..421d3d163b 100644
---- a/meta/recipes-core/picolibc/picolibc-helloworld_git.bb
-+++ b/meta/recipes-core/picolibc/picolibc-helloworld_git.bb
-@@ -15,16 +15,19 @@ QB_OPT_APPEND:append = " -semihosting-config enable=on"
- 
- # picolibc comes with a set of linker scripts, set the file
- # according to the architecture being built.
--PICOLIBC_LINKERSCRIPT:qemuarm64 = "aarch64.ld"
--PICOLIBC_LINKERSCRIPT:qemuarm = "arm.ld"
--PICOLIBC_LINKERSCRIPT:qemuriscv32 = "riscv.ld"
--PICOLIBC_LINKERSCRIPT:qemuriscv64 = "riscv.ld"
-+PICOLIBC_LINKERSCRIPT:qemuarm64 = "${S}/hello-world/aarch64.ld"
-+PICOLIBC_LINKERSCRIPT:qemuriscv32 = "${S}/hello-world/riscv.ld"
-+PICOLIBC_LINKERSCRIPT:qemuriscv64 = "${S}/hello-world/riscv.ld"
-+# Upstream's arm.ld is laid out for Cortex-M boards, not the QEMU "virt"
-+# board used by qemuarm, so use our own memory layout instead.
-+SRC_URI += "file://qemuarm-virt.ld"
-+PICOLIBC_LINKERSCRIPT:qemuarm = "${UNPACKDIR}/qemuarm-virt.ld"
- 
- # Simple compile function that manually exemplifies usage; as noted,
- # use a custom linker script, the GCC specs provided by picolibc
- # and semihost to be able to test via QEMU's monitor
- do_compile(){
--    ${CC} ${CFLAGS} ${LDFLAGS} --verbose -T${S}/hello-world/${PICOLIBC_LINKERSCRIPT} -specs=picolibc.specs --oslib=semihost -o ${BAREMETAL_BINNAME}.elf ${S}/hello-world/hello-world.c
-+    ${CC} ${CFLAGS} ${LDFLAGS} --verbose -T${PICOLIBC_LINKERSCRIPT} -specs=picolibc.specs --oslib=semihost -o ${BAREMETAL_BINNAME}.elf ${S}/hello-world/hello-world.c
-     ${OBJCOPY} -O binary ${BAREMETAL_BINNAME}.elf ${BAREMETAL_BINNAME}.bin
- }
- 
--- 
-2.56.1
+--=20
+Paul Barker
 
