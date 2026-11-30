@@ -1,203 +1,132 @@
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.35758.1796055455876448861
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.36025.1796055615698834704
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:17:36 -0800
+ Mon, 30 Nov 2026 08:20:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=FSyiAmto;
- spf=pass (domain: smile.fr, ip: 209.85.208.54, mailfrom: yoann.congal@smile.fr)
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so13355084a12.1
-        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 08:17:35 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FXMs+tQU;
+ spf=pass (domain: gmail.com, ip: 74.125.224.44, mailfrom: raj.khem@gmail.com)
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67c6a0abc2eso11186589d50.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 08:20:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796055615; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OitXeBYqUCJtDz5KIAXHAX0hHIzn4qzW3VPrYy0Iv01EFjCq2rW12NILKSKx3qTLTZ
+         p9tS5xyekYbhlYpuLAkmtRgifDFy6kaskFjg/9GuP+pZ40p59lvRpiiuOp+ftcSXGhUE
+         9SyG0MCwSerGrxVtFkNsDDVrGCwpr94BvlhC3BgYTcs1YVB753546+ymQZwUwf7GSMwf
+         XUvLMbbsjffjE1cds/mEN0n6Uv5yDNpwzAhqM2a/0ZP54zKOgpPGnp9+CQRMbkH2tZ7u
+         v1e7DVIbph+GGcuhGsGmPcdF4DWonNMF6EHMgGxoGTScJq4AqxkiTjFa2oL5Wc8zNHCU
+         QkPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=z1vJKqVDoufpVhv83hRs6sxmSHV6KdupayXw5PzLrfU=;
+        fh=/e1p8OWu9dX/A/q+nPEhA+jR5GpFuJgCwwElFgmOWTg=;
+        b=FpGV5RgYc+y+6JNhmBXWQ4OK80TYcv9t7jKIJZcpcRZe2rE3vwL5+V5jJ4dvWKprsy
+         QPLxU64cp7aGki0lesyXdLy+2IOvhRuFcfY75jv3OMKqOPDTmx+kcuK1eowpVVgkpXTR
+         0Yyi7k7ai595CwvAPA1SAdK4Zdo6CC8Zuw8pR9UaEnX5dNuPiUsA3aaIRs48hSoG+Hzg
+         +7FSJcpEfzW/yuBHeLCj8Wt/u5pSB1RQYJly4OCoMxKOJJdjDi8Y4I2FFgfA+Ga3UWiE
+         NnbO2wwzuDRnyLEIeEobSzU1r6cuiBWKS+FGX00eTM1mQB0IZLfpGGdNBQaUjnBDI8Py
+         8Jaw==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796055454; x=1796660254; darn=lists.openembedded.org;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f2uDR3Kcv39n04GuauSGR0poDph0sW8QMKII/XLQRgA=;
-        b=FSyiAmtoojMrzhK7BHGM8nReAnvz3MwseR7nmM0MH3jH/RWnj1fzA8L7AM2GWvv3/N
-         lIJX1ZU0Q3RwmDw/t4o6t2nU6hfetgcUomqxYBReF74rDACFYi0lZSFPqZL7f5XkEUo6
-         4bN490Kq1R32Q9Uo/KUNp855/GHznurVrPpBeAJuxlE5kf8YqIEyIFMo6W2Vglw0a1Fu
-         7kULVZ5jlopvzPv4Ckq2dpcvlMTZDzfJsi8pazCXIJ/HEc6tIppJDY2AUAkUGG4nd/bt
-         SOG9bpVzH+ickVKEDyVVcVhqYf8Jn3fdbJyDJce7YuOAHmQpM/RtaiItYYz6Pg11wjbs
-         kVcQ==
+        d=gmail.com; s=20260707; t=1796055615; x=1796660415; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=z1vJKqVDoufpVhv83hRs6sxmSHV6KdupayXw5PzLrfU=;
+        b=FXMs+tQUOLERRHXOEhftGPu5XHXsru6Qiu8FV78J1g+l3pAN/CEceWtz0nYzZhr4WZ
+         mPNyl0Zqf9Ed5Id3GvK3kQ3DEf3rNZ2Wcfs/blrXj9JyRla5WDc2n+uMqO/h1fcIuALH
+         hczX2eJrtrdZHQqI9mG3moIIRsTekSEIJ55BCloeczUIoPIVxs/d40hUW8LZggueSEns
+         32d/NrTmXvABo54ro+NmvLdb2FA8R2AznagEPg7QiFPOuZ75a8uQZHkzBFvGgo70XMR4
+         MCPQkbzWIL120lYfvvhMq1ujSgC+pTtFhAerrPklP6jhNFIMOC7sXHceFL02SnACK+da
+         dOnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796055454; x=1796660254;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f2uDR3Kcv39n04GuauSGR0poDph0sW8QMKII/XLQRgA=;
-        b=SlWZ0+mbXaY9lkh9hao0zppsLjJIq/CI/FCIe7lX1TLitv2dEw+BLa2OOaAOzw28nS
-         04jlwYdLIhNxPNzL6/Khqt5Z0LRQp44DDjkHv9WQxc8D2urVjJ08HTzqYXy241wD3GHh
-         mtmJLamIqn6GiAqlEd5JYFYB6pdkfyGQfFuMUjVL1vz3pEiHk1e1ILPu6IqIVUdKkVlK
-         WAY20xh7yaL5867GR+vOrlP8lk9mNNMowGXe63Sfs7rDFl0Hw8Rq5XYm3sN17bLDtzAb
-         CNXQbiUSGiK655R6Nz6kUCnECrb1B2gFmD8d2nWlxTAZ5d0QrRD0W1lyNL4+41RxjMGK
-         qbSw==
-X-Forwarded-Encrypted: i=1; AL+hErFWnaqLcK2qd5anwH53QpdsM0PIkbkAbn7VeVvr3At0EEwIxFJjJddqyckfSim474aUdPpQXCmKYADs7SG9wsrzAQ==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z9AakPA0pZRNLAuCu7ywIldkLWp3xe0Fp2adEoyiMIOcDCFYAnF
-	Ew0L1pVJWJM9AjvFXromi8QIvpE8H59s+YqySdkEj8WkOaq3Xd8ZGK4o/rYEauD8Pm4=
-X-Gm-Gg: AZFdTZdraNG6YX5XLiq1QBMBOX3ex5DhbbzjWz1haf1Mj2+MjOJ707KsI1rJbQhxUxK
-	cUomS16my4O1AcAeu6wkm0gTkjPRE7o2KE8zAfHVoZffh5PQjJnvXqu9knpGKvRgM/x+2zmNF2q
-	CbTg20unPW0kVV/XSA4xupOJwa4x//Qsyi6Fvkt2eYOJlUQuQ/BMzn2ATVWWcisLnZKnLR+b9Fv
-	MIsiiW/SfpvWnWr//s4cpm87ttv7/OXkyZYWFuE21VQfWLHjkRvBbdtDVFdLh6dhXHtGV9PfCk7
-	JlP/BUEAjpU9M4NQ2em48qekxvXnmWXxl/UPLzEBYQVqPmOlyQ/wGva/VFDtQdy+gtbxNonLr0N
-	ZLwYCLWvm0fU9iMlYaS6xE5x1klg/BsM9s6nOkST1H5foe2OjmElwL2Vy15grmOvN/Yr4LT2tHk
-	d6Skz4tUuDxQVmOKs730uO+4wjOKL8Sn9+plBuRcKRtC4mLNnAi2leXwOcxeIfTorWkiSxWJzBf
-	+PRkehJfLzmoeEnslQlIOyH+7pJAsYdQDouVcPWuf5wwKIsAObBTTYEYw+11RnepelOcSdaPI3D
-	kxDWIaSq9oLwgTYZay6LGBGgtv50Q6Md2csURUy6BSIGoSoPvmoXE1yfjscP4vJJRjAWOz05oI4
-	8qv39f8/bl37HFGA=
-X-Received: by 2002:aa7:d841:0:b0:6b4:2aa6:2bf7 with SMTP id 4fb4d7f45d1cf-6ba37e69ccamr17309682a12.17.1796055453829;
-        Mon, 30 Nov 2026 08:17:33 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab5ffcad11sm63690403f8f.0.2026.11.30.08.17.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 08:17:32 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 30 Nov 2026 17:17:32 +0100
-Message-Id: <DN8OIS8RCU9X.1XWVUD981O2OP@smile.fr>
-To: <qa-build-notification@lists.yoctoproject.org>, "Yocto-mailing-list"
- <yocto@lists.yoctoproject.org>, "OE-Core ML"
- <openembedded-core@lists.openembedded.org>, "Pokybuild User"
- <pokybuild@yoctoproject.org>
-Subject: Re: [qa-build-notification] QA notification for completed
- autobuilder build (yocto-6.0.5.rc1)
-From: "Yoann Congal" <yoann.congal@smile.fr>
-X-Mailer: aerc 0.20.0
-References: <010101a1f96f774d-78432ac4-7ac8-4131-a918-627d037a8112-000000@us-west-2.amazonses.com> <DS4PR11MB3523032CAEB6877482D11BD525F4432@DS4PR11MB352303.namprd11.prod.outlook.com> <SA3PR11MB9174907BC981F85BEBE4106570F44E2@SA3PR11MB917490.namprd11.prod.outlook.com>
-In-Reply-To: <SA3PR11MB9174907BC981F85BEBE4106570F44E2@SA3PR11MB917490.namprd11.prod.outlook.com>
+        d=1e100.net; s=20260707; t=1796055615; x=1796660415;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=z1vJKqVDoufpVhv83hRs6sxmSHV6KdupayXw5PzLrfU=;
+        b=Wnm/neXuykSuKJ1x9u42ELxswvgwnBfwJF6jEPXfbClJscTJhL4gngRSSYIWWgQWWK
+         m/MQQ/HXySO2VCUPf+cAFo5s8Y6jgW8PD8upGVHRxyOO4CKQbY0L0Vc3bH5Ve86zwqkA
+         A/5O0V2/o0790EI5XWJx5JhkHeAnVGTU/cuyBUtPgWvKVGJU3gJ4BqZAL/iWfdt9GQ4A
+         c9dG8ieztUFIN2sE0/RPaK5fYewTqstXIRLm/EFR96bXkH2+9BxWF4LijuBfGLCv8qGp
+         OawVCxteMVm7flHc4qnyGxw7jv6mYvYcPCsOuYkTRsoILS11UiWwmQDbWYQBAk63ySVg
+         gE2w==
+X-Gm-Message-State: APuU4Z/zNWKktKKKEFH8MBYc3mJp5wRNqKKwncU5yvrWiRe53K1lMLED
+	kylqDXLdXu94GiH2Udy5eCO55TXA6WpKQWsNjc3OEmwNnpi83EYe6+H9LDTkBlm6CEpXh1gd7se
+	rPTV/xIV0+zAfn9NI/8IOmsjsCKKDjYU=
+X-Gm-Gg: AZFdTZeeaCFiNJlwoK3yc5wZxIo7Br1iXTnESj3i+lRUd/PxLarJL50dFvgF9bN+6r+
+	kk+Cs0+tfxBxoSNd78i1YK6WFZDhg8lJabkyIxk602i4eXQe2Q9W6dJ2bOCPrqaUBH5pDSJ/Zpj
+	PhZsjOG/jsFPZkS+gvxYwUNxmvnwVTUVGQfuyUNd7X5fnxkam6kzq2tq1WkZtJ/1owx+Z1Epywc
+	LuqvxlRvm+7bbnDZHd4Fgss7t6l04Gtw2+qF8kXdnNyHMfi6dnN+Mo7xivcOzMmHxNmR/Czpoam
+	D9nX7Fft/s3Eqzbf0xu/lzWMwowuNAibrox6SUBW5XedkCMdY4X65cgqK9CgGSYusuRyXJ7ttZ+
+	vwulXljYh5IIPdrdN3x2buOud/S2EcZ0F6PcL0461unMOXXjmtSF5w3qGvtMrYfpkoGt2U9thuC
+	ZAW+6Uw6uPrC8J0tCmM0kos2+1EfcfOzENXp9n16zqRcS7ojl9JnHhxDZEbiIslI8ldgF4GBTek
+	9n/dVDZ74ikKIYhSoEIru5Mt+QqsTlTmSGWdXdfyOFSBISqxC2rmLx7jKRD31ytZtFBZZyV0Zku
+	JcjsZZjqmb/jS041pQihByM/4vjNWI1KKRs/VrxqqgGZNawKke48RHDt5EwuXnqVhW84gGzkfB6
+	i1LyrvE1zGW828iDABn9M
+X-Received: by 2002:a05:690e:13c6:b0:67b:fce3:45e8 with SMTP id
+ 956f58d0204a3-67df44e1036mr11903687d50.94.1796055614368; Mon, 30 Nov 2026
+ 08:20:14 -0800 (PST)
+MIME-Version: 1.0
+References: <20261125232959.3962552-1-khem.raj@oss.qualcomm.com> <8A28E216-E3BF-4BD5-8778-B6A9600D9FE6@arm.com>
+In-Reply-To: <8A28E216-E3BF-4BD5-8778-B6A9600D9FE6@arm.com>
+From: Khem Raj <raj.khem@gmail.com>
+Date: Mon, 30 Nov 2026 08:20:02 -0800
+X-Gm-Features: Aa3M54rWE5OYXcL8odAGKWb0kv9aNA0zzJdPYuryitNJMaFR4CCAxqONNKWaWxo
+Message-ID: <CAMKF1spb-J-C7gmaVWRjX7fFZzN4e3aSY8U8gobr67fYzgfNow@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH] gettext: Use shared libunistring on musl
+To: Ross Burton <Ross.Burton@arm.com>
+Cc: Patches and discussions about the oe-core layer <openembedded-core@lists.openembedded.org>, 
+	Khem Raj <khem.raj@oss.qualcomm.com>
+Content-Type: multipart/alternative; boundary="000000000000e432d5066180c87b"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 16:17:38 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251626
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 16:20:19 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251627
 
-On Mon Nov 30, 2026 at 12:29 PM CET, Debal via qa-build-notification Ghosh =
-wrote:
-> Hi All,
->
-> QA for yocto-6.0.5.rc1 is completed. This is the full report for this rel=
-ease:=20
-> https://git.yoctoproject.org/yocto-testresults-contrib/tree/?h=3Dintel-yo=
-cto-testresults
->
-> =3D=3D=3D=3D=3D=3D=3D Summary =3D=3D=3D=3D=3D=3D=3D=3D
-> No high milestone defects.
->
-> No new issue found.
+--000000000000e432d5066180c87b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Highlighted commits for this release:
-* dropbear: add follow-up patches for CVE-2019-6111:
-  `scp -r host:dir <existing dir>` now errors instead of doing something
-  that could be exploited.
-* python3-urllib3: Fix CVE-2026-97687: May throw a new warning in a configu=
-ration that will be unsupported in futur release.=20
-  User code will keep working but change might be needed to avoid the
-  warning.
-* rsync upgrade 3.4.1 -> 3.5.1: This is an exception to the stable rules
-  to handle the otherwise very difficult to patch CVEs.
+On Mon, Nov 30, 2026, 6:45=E2=80=AFAM Ross Burton <Ross.Burton@arm.com> wro=
+te:
 
-Regards,
+> On 25 Nov 2026, at 23:29, Khem Raj via openembedded-core <raj.khem=3D
+> gmail.com@lists.openembedded.org> wrote:
+> > Instead of patching gettext to define its own copy of the lock, which
+> > upstream considers a configuration problem
+> > (https://savannah.gnu.org/bugs/?62659), link against the shared
+> > libunistring on musl, which exports the lock, and drop the patch.
+>
+> I don=E2=80=99t see any patch being dropped?
+>
+> First solution was patching gettext for musl which was superseded by this
+> change instead. That line is bogus
+> Ross
 
+--000000000000e432d5066180c87b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> Thanks,
-> Debal Ghosh
->
-> -----Original Message-----
-> From: Ghosh, Debal=20
-> Sent: 25 November 2026 20:42
-> To: qa-build-notification@lists.yoctoproject.org; Yocto-mailing-list <yoc=
-to@lists.yoctoproject.org>; OE-Core ML <openembedded-core@lists.openembedde=
-d.org>; Pokybuild User <pokybuild@yoctoproject.org>
-> Subject: RE: [qa-build-notification] QA notification for completed autobu=
-ilder build (yocto-6.0.5.rc1)
->
-> Hi all,
->
-> Intel YP QA is planning for QA execution for YP build yocto-6.0.5.rc1. We=
- are planning to execute the following tests for this cycle:
->
-> OEQA-manual tests for following module:
->
-> OE-Core
-> BSP-hw
->
-> Runtime auto test for following platforms:
->
-> Alder Lake
-> Amston Lake
-> Arrow Lake
-> Bartlett Lake-S
-> Meteor Lake
-> Raptor Lake
->
-> ETA for completion: 27/11/2026.
->
-> Best regards,
-> Debal Ghosh
->
-> -----Original Message-----
-> From: Pokybuild User via qa-build-notification <pokybuild=3Dyoctoproject.=
-org@lists.yoctoproject.org>=20
-> Sent: 20 November 2026 20:20
-> To: yocto@lists.yoctoproject.org
-> Cc: qa-build-notification@lists.yoctoproject.org
-> Subject: [qa-build-notification] QA notification for completed autobuilde=
-r build (yocto-6.0.5.rc1)
->
->
->     A build flagged for QA (yocto-6.0.5.rc1) was completed on the autobui=
-lder and is available at:
->
->
->         https://valkyrie.yocto.io/pub/releases/yocto-6.0.5.rc1
->
->
->     Build URL: https://autobuilder.yoctoproject.org/valkyrie/#/builders/2=
-9/builds/5161
->
->     Build hash information:=20
->
->     bitbake: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
-> meta-agl: f5bae8295caf377908099079d810321d3acc2463
-> meta-arm: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
-> meta-aws: a498da240af9a9c80a8a3d4bd494c2e12165c74e
-> meta-clang: ef0d22f21910a0c30c967eeb17d8f209806e2d81
-> meta-intel: fcd2544222aa8e2f6caf100b854971cf1618a8fe
-> meta-mingw: 5876c193da3ad86b5e23012374b5350e49b0c755
-> meta-openembedded: c0fcd7cca3760ef24e087ac4a31b8f357cb204da
-> meta-qcom: baecdeaf8f7fed25f553d4cc8f6ee554f548c6b6
-> meta-virtualization: f27e2594ab43f4e596eb8e287e7e446ef4064810
-> meta-yocto: e941c69844c28fc40c4f149251f7281207525abe
-> mixin-wrynose-linux-firmware: d0fd372d1da9cacca04585f7a1b088fdfb32b77e
-> oecore: 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f
-> yocto-docs: a361ccfc75eb853805e5acd4ab32b439f6d0af06
->
->
->    =20
-> This is an automated message from the Yocto Project Autobuilder
-> Git: git://git.yoctoproject.org/yocto-autobuilder2
-> Email: richard.purdie@linuxfoundation.org
->
->
->     =20
->
->
->
->
->
->
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#772): https://lists.yoctoproject.org/g/qa-build-notif=
-ication/message/772
-> Mute This Topic: https://lists.yoctoproject.org/mt/122367495/4316185
-> Group Owner: qa-build-notification+owner@lists.yoctoproject.org
-> Unsubscribe: https://lists.yoctoproject.org/g/qa-build-notification/leave=
-/14721440/4316185/830777862/xyzzy [yoann.congal@smile.fr]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote gmail_quote_contai=
+ner"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 30, 2026, 6:45=E2=80=
+=AFAM Ross Burton &lt;<a href=3D"mailto:Ross.Burton@arm.com">Ross.Burton@ar=
+m.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"ma=
+rgin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:=
+1ex">On 25 Nov 2026, at 23:29, Khem Raj via openembedded-core &lt;raj.khem=
+=3D<a href=3D"mailto:gmail.com@lists.openembedded.org" target=3D"_blank" re=
+l=3D"noreferrer">gmail.com@lists.openembedded.org</a>&gt; wrote:<br>
+&gt; Instead of patching gettext to define its own copy of the lock, which<=
+br>
+&gt; upstream considers a configuration problem<br>
+&gt; (<a href=3D"https://savannah.gnu.org/bugs/?62659" rel=3D"noreferrer no=
+referrer" target=3D"_blank">https://savannah.gnu.org/bugs/?62659</a>), link=
+ against the shared<br>
+&gt; libunistring on musl, which exports the lock, and drop the patch.<br>
+<br>
+I don=E2=80=99t see any patch being dropped?<br>
+<br>First solution was patching gettext for musl which was superseded by th=
+is change instead. That line is bogus<br>
+Ross</blockquote></div></div></div>
 
-
---=20
-Yoann Congal
-Smile ECS
-
+--000000000000e432d5066180c87b--
