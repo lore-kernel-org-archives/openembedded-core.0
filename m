@@ -1,267 +1,203 @@
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34566.1796052452533815233
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.35758.1796055455876448861
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 07:27:32 -0800
+ Mon, 30 Nov 2026 08:17:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=TpI+btM8;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.44, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so90687715e9.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 07:27:32 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=FSyiAmto;
+ spf=pass (domain: smile.fr, ip: 209.85.208.54, mailfrom: yoann.congal@smile.fr)
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87a240de3so13355084a12.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 08:17:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796052451; x=1796657251; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=E8rxSQlkXLXzyUqqj3pYP/zM0aPsfm60fESyx9RDvJg=;
-        b=TpI+btM81ZYSDo+tvNUO+AKy0lDpm6peR12KDQueBNxAVNMqCap9pJX43j6Gwq2HXc
-         Ng6+jECQI6LyPLNbG9T9Yxr7uTT/KFW1/ZHHa5T5v4S6mYOF0Nk1bKg4zwHvY7J6+yPj
-         4ok1KrvCuhKuxD2PsXA4duv0L9rUoDKxzr8w4=
+        d=smile.fr; s=google2; t=1796055454; x=1796660254; darn=lists.openembedded.org;
+        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=f2uDR3Kcv39n04GuauSGR0poDph0sW8QMKII/XLQRgA=;
+        b=FSyiAmtoojMrzhK7BHGM8nReAnvz3MwseR7nmM0MH3jH/RWnj1fzA8L7AM2GWvv3/N
+         lIJX1ZU0Q3RwmDw/t4o6t2nU6hfetgcUomqxYBReF74rDACFYi0lZSFPqZL7f5XkEUo6
+         4bN490Kq1R32Q9Uo/KUNp855/GHznurVrPpBeAJuxlE5kf8YqIEyIFMo6W2Vglw0a1Fu
+         7kULVZ5jlopvzPv4Ckq2dpcvlMTZDzfJsi8pazCXIJ/HEc6tIppJDY2AUAkUGG4nd/bt
+         SOG9bpVzH+ickVKEDyVVcVhqYf8Jn3fdbJyDJce7YuOAHmQpM/RtaiItYYz6Pg11wjbs
+         kVcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796052451; x=1796657251;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=E8rxSQlkXLXzyUqqj3pYP/zM0aPsfm60fESyx9RDvJg=;
-        b=EtHOTM4L9mcr115BvF6TFVBif4h7+6E359zBonnTUIT92aQXWGe1uMW2lNPCH/Ewnv
-         hUMR9Vglft/mmWYpNCtCn7ux0odS8UVGNL8o49vOCJwjC83f5DQ00fnz/NbR/qszfNLD
-         rzyn7Bi2iTQZxpM2tvBjwpeVaxJMRRbDSr5AyW9OMLXoGv0bPFP3AkdKOPAePNlIkKNK
-         TyV1EuQ58X1FTlq12obGM+dZp83f2Mht14P8Ku5PUdHvK3cfYlKn08fJKqQ95dDIjlUp
-         G9vG1ivQaCMJgvHOoSQN5u4BNrIPt2yNe5HMaMxOHYAZGYdNy+d4yXmiQ04BDHuzNxJI
-         OnRg==
-X-Gm-Message-State: APuU4Z8r8zfAmTff++YtvlEqyRg8fWLFXNKkmQ5WWR7LaeP7/fHKZKQG
-	HhZ3ySqKHqP/GrNBretU8FBfYftc+Wn7EHM458XKSLTroXDbOaQuk0A7OuNPce3s5mEo+vYTxkJ
-	c0Y1+rSc=
-X-Gm-Gg: AZFdTZdca3HjbJ1rLiinCbIJNyrgUer8+cko7cZZ/tnq2mD1djeuZkdlzC6AJM2n+M7
-	FgtaOF+ppOWUPNqdEIBdUhUlliLagxhAaOxgrzZAhFSGOeHcpjGK3YZtZ8ugI7J5iJMZamR160m
-	+/sBi09Lm7Nv5GLxa8t7RG4gLOibJIlc7mnUKX7xTbodHEGWyQIqWqmOdE0O8RGes71dj4+IhuH
-	qVsWEGv4il+SMqKbxJdo+e/kp+k7wami2fWd48WfvDnAsbYM9yaegFxDVs4VyoAaqa/l/2MrAXD
-	2IQ8ClabW9Y3EEww3bgD2zYmsvFQfKlr8FukiNsQjKAr8vSS4QzER512HV5uVk6eDB7vgPyXE5E
-	2viXUA6pbmLMAjHQ9xJC/MA+vQKmJVxGtGwizA8n1KdpSdSep42KAdvhV0myPv7ZU3SSVJUyur4
-	jm2IO5EOgTOa2OF5i6vFyWqhNrvkAShN/I2n/UMjPETHpThVbCPqe1VLxSnRYpP7p2aFHjuVRQZ
-	7fpsxB/cYhPmY6rGpMyWTgRPR1Kw3B4DmcYiY4FKAY0amk18+JOVH/+rkqPSaRCg0oQSQc0FNnm
-	wt8nOSceJsNERhu4QSv1v6WyWH9823XWjnexUXmeFUNzHuP5bX2qXck1t0ErJqd5ffgaosWsKxQ
-	KFaQ=
-X-Received: by 2002:a05:600c:37c3:b0:4bb:b7a7:8377 with SMTP id 5b1f17b1804b1-4bbb7a7837cmr217259645e9.32.1796052450660;
-        Mon, 30 Nov 2026 07:27:30 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2444:81bb:2aff:8d84])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1704014155e9.4.2026.11.30.07.27.29
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:27:29 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 16/16] checklayer: Update for layer format changes and removal of collections
-Date: Mon, 30 Nov 2026 15:27:04 +0000
-Message-ID: <20261130152704.3471590-16-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130152704.3471590-1-richard.purdie@linuxfoundation.org>
-References: <20261130152704.3471590-1-richard.purdie@linuxfoundation.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796055454; x=1796660254;
+        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=f2uDR3Kcv39n04GuauSGR0poDph0sW8QMKII/XLQRgA=;
+        b=SlWZ0+mbXaY9lkh9hao0zppsLjJIq/CI/FCIe7lX1TLitv2dEw+BLa2OOaAOzw28nS
+         04jlwYdLIhNxPNzL6/Khqt5Z0LRQp44DDjkHv9WQxc8D2urVjJ08HTzqYXy241wD3GHh
+         mtmJLamIqn6GiAqlEd5JYFYB6pdkfyGQfFuMUjVL1vz3pEiHk1e1ILPu6IqIVUdKkVlK
+         WAY20xh7yaL5867GR+vOrlP8lk9mNNMowGXe63Sfs7rDFl0Hw8Rq5XYm3sN17bLDtzAb
+         CNXQbiUSGiK655R6Nz6kUCnECrb1B2gFmD8d2nWlxTAZ5d0QrRD0W1lyNL4+41RxjMGK
+         qbSw==
+X-Forwarded-Encrypted: i=1; AL+hErFWnaqLcK2qd5anwH53QpdsM0PIkbkAbn7VeVvr3At0EEwIxFJjJddqyckfSim474aUdPpQXCmKYADs7SG9wsrzAQ==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z9AakPA0pZRNLAuCu7ywIldkLWp3xe0Fp2adEoyiMIOcDCFYAnF
+	Ew0L1pVJWJM9AjvFXromi8QIvpE8H59s+YqySdkEj8WkOaq3Xd8ZGK4o/rYEauD8Pm4=
+X-Gm-Gg: AZFdTZdraNG6YX5XLiq1QBMBOX3ex5DhbbzjWz1haf1Mj2+MjOJ707KsI1rJbQhxUxK
+	cUomS16my4O1AcAeu6wkm0gTkjPRE7o2KE8zAfHVoZffh5PQjJnvXqu9knpGKvRgM/x+2zmNF2q
+	CbTg20unPW0kVV/XSA4xupOJwa4x//Qsyi6Fvkt2eYOJlUQuQ/BMzn2ATVWWcisLnZKnLR+b9Fv
+	MIsiiW/SfpvWnWr//s4cpm87ttv7/OXkyZYWFuE21VQfWLHjkRvBbdtDVFdLh6dhXHtGV9PfCk7
+	JlP/BUEAjpU9M4NQ2em48qekxvXnmWXxl/UPLzEBYQVqPmOlyQ/wGva/VFDtQdy+gtbxNonLr0N
+	ZLwYCLWvm0fU9iMlYaS6xE5x1klg/BsM9s6nOkST1H5foe2OjmElwL2Vy15grmOvN/Yr4LT2tHk
+	d6Skz4tUuDxQVmOKs730uO+4wjOKL8Sn9+plBuRcKRtC4mLNnAi2leXwOcxeIfTorWkiSxWJzBf
+	+PRkehJfLzmoeEnslQlIOyH+7pJAsYdQDouVcPWuf5wwKIsAObBTTYEYw+11RnepelOcSdaPI3D
+	kxDWIaSq9oLwgTYZay6LGBGgtv50Q6Md2csURUy6BSIGoSoPvmoXE1yfjscP4vJJRjAWOz05oI4
+	8qv39f8/bl37HFGA=
+X-Received: by 2002:aa7:d841:0:b0:6b4:2aa6:2bf7 with SMTP id 4fb4d7f45d1cf-6ba37e69ccamr17309682a12.17.1796055453829;
+        Mon, 30 Nov 2026 08:17:33 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab5ffcad11sm63690403f8f.0.2026.11.30.08.17.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 08:17:32 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 30 Nov 2026 17:17:32 +0100
+Message-Id: <DN8OIS8RCU9X.1XWVUD981O2OP@smile.fr>
+To: <qa-build-notification@lists.yoctoproject.org>, "Yocto-mailing-list"
+ <yocto@lists.yoctoproject.org>, "OE-Core ML"
+ <openembedded-core@lists.openembedded.org>, "Pokybuild User"
+ <pokybuild@yoctoproject.org>
+Subject: Re: [qa-build-notification] QA notification for completed
+ autobuilder build (yocto-6.0.5.rc1)
+From: "Yoann Congal" <yoann.congal@smile.fr>
+X-Mailer: aerc 0.20.0
+References: <010101a1f96f774d-78432ac4-7ac8-4131-a918-627d037a8112-000000@us-west-2.amazonses.com> <DS4PR11MB3523032CAEB6877482D11BD525F4432@DS4PR11MB352303.namprd11.prod.outlook.com> <SA3PR11MB9174907BC981F85BEBE4106570F44E2@SA3PR11MB917490.namprd11.prod.outlook.com>
+In-Reply-To: <SA3PR11MB9174907BC981F85BEBE4106570F44E2@SA3PR11MB917490.namprd11.prod.outlook.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 15:27:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251625
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 16:17:38 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251626
 
-Update to use the new layer format variables and the removal of collection
-support.
+On Mon Nov 30, 2026 at 12:29 PM CET, Debal via qa-build-notification Ghosh =
+wrote:
+> Hi All,
+>
+> QA for yocto-6.0.5.rc1 is completed. This is the full report for this rel=
+ease:=20
+> https://git.yoctoproject.org/yocto-testresults-contrib/tree/?h=3Dintel-yo=
+cto-testresults
+>
+> =3D=3D=3D=3D=3D=3D=3D Summary =3D=3D=3D=3D=3D=3D=3D=3D
+> No high milestone defects.
+>
+> No new issue found.
 
-AI-Generated: Uses Claude Opus 5.5
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
----
- scripts/lib/checklayer/__init__.py     | 91 +++++++++++---------------
- scripts/lib/checklayer/cases/common.py |  9 ++-
- scripts/yocto-check-layer              |  5 +-
- 3 files changed, 45 insertions(+), 60 deletions(-)
+Highlighted commits for this release:
+* dropbear: add follow-up patches for CVE-2019-6111:
+  `scp -r host:dir <existing dir>` now errors instead of doing something
+  that could be exploited.
+* python3-urllib3: Fix CVE-2026-97687: May throw a new warning in a configu=
+ration that will be unsupported in futur release.=20
+  User code will keep working but change might be needed to avoid the
+  warning.
+* rsync upgrade 3.4.1 -> 3.5.1: This is an exception to the stable rules
+  to handle the otherwise very difficult to patch CVEs.
 
-diff --git a/scripts/lib/checklayer/__init__.py b/scripts/lib/checklayer/__init__.py
-index 9d79ae9cd01..5fc2ef7058b 100644
---- a/scripts/lib/checklayer/__init__.py
-+++ b/scripts/lib/checklayer/__init__.py
-@@ -29,7 +29,11 @@ def _get_configurations(path):
-             configs.append(f[:-5]) # strip .conf
-     return configs
- 
--def _get_layer_collections(layer_path, lconf=None, data=None):
-+def _get_layer_info(layer_path, lconf=None, data=None):
-+    """
-+    Parse a layer's layer.conf and return a dict with its LAYERNAME, the names
-+    of the layers it depends upon and the release series it is compatible with.
-+    """
-     import bb.parse
-     import bb.data
- 
-@@ -49,28 +53,22 @@ def _get_layer_collections(layer_path, lconf=None, data=None):
-         raise RuntimeError("Parsing of layer.conf from layer: %s failed" % layer_path)
-     ldata.expandVarref('LAYERDIR')
- 
--    collections = (ldata.getVar('BBFILE_COLLECTIONS') or '').split()
--    if not collections:
--        name = os.path.basename(layer_path)
--        collections = [name]
--
--    collections = {c: {} for c in collections}
--    for name in collections:
--        priority = ldata.getVar('BBFILE_PRIORITY_%s' % name)
--        pattern = ldata.getVar('BBFILE_PATTERN_%s' % name)
--        depends = ldata.getVar('LAYERDEPENDS_%s' % name)
--        compat = ldata.getVar('LAYERSERIES_COMPAT_%s' % name)
--        try:
--            depDict = bb.utils.explode_dep_versions2(depends or "")
--        except bb.utils.VersionStringException as vse:
--            bb.fatal('Error parsing LAYERDEPENDS_%s: %s' % (name, str(vse)))
-+    layername = ldata.getVar('LAYERNAME') or os.path.basename(layer_path)
- 
--        collections[name]['priority'] = priority
--        collections[name]['pattern'] = pattern
--        collections[name]['depends'] = ' '.join(depDict.keys())
--        collections[name]['compat'] = compat
-+    def getVar(var):
-+        return ldata.getVar(var) or ldata.getVar('%s_%s' % (var, layername))
-+
-+    try:
-+        depDict = bb.utils.explode_dep_versions2(getVar('LAYERDEPENDS') or "")
-+    except bb.utils.VersionStringException as vse:
-+        bb.fatal('Error parsing LAYERDEPENDS for layer %s: %s' % (layername, str(vse)))
- 
--    return collections
-+    return {
-+        'layername': layername,
-+        'has_layername': bool(ldata.getVar('LAYERNAME')),
-+        'depends': ' '.join(depDict.keys()),
-+        'compat': getVar('LAYERSERIES_COMPAT'),
-+    }
- 
- def _detect_layer(layer_path):
-     """
-@@ -107,9 +105,9 @@ def _detect_layer(layer_path):
-         if distros:
-             is_distro = True
- 
--    layer['collections'] = _get_layer_collections(layer['path'])
-+    layer.update(_get_layer_info(layer['path']))
- 
--    if layer_name == "meta" and "core" in layer['collections']:
-+    if layer_name == "meta" and layer['layername'] == "oe-core":
-         layer['type'] = LayerType.CORE
-         layer['conf']['machines'] = machines
-         layer['conf']['distros'] = distros
-@@ -153,33 +151,28 @@ def detect_layers(layer_directories, no_auto):
- 
- def _find_layer(depend, layers):
-     for layer in layers:
--        if 'collections' not in layer:
--            continue
--
--        for collection in layer['collections']:
--            if depend == collection:
--                return layer
-+        if layer.get('layername') == depend:
-+            return layer
-     return None
- 
- def sanity_check_layers(layers, logger):
-     """
--    Check that we didn't find duplicate collection names, as the layer that will
--    be used is non-deterministic. The precise check is duplicate collections
--    with different patterns, as the same pattern being repeated won't cause
--    problems.
-+    Check that we didn't find duplicate layer names (LAYERNAME), as the layer
-+    that will be used is non-deterministic and bitbake will refuse to use
-+    both together.
-     """
-     import collections
- 
-     passed = True
-     seen = collections.defaultdict(set)
-     for layer in layers:
--        for name, data in layer.get("collections", {}).items():
--            seen[name].add(data["pattern"])
-+        if 'layername' in layer:
-+            seen[layer['layername']].add(layer['path'])
- 
--    for name, patterns in seen.items():
--        if len(patterns) > 1:
-+    for name, paths in seen.items():
-+        if len(paths) > 1:
-             passed = False
--            logger.error("Collection %s found multiple times: %s" % (name, ", ".join(patterns)))
-+            logger.error("Layer name %s found multiple times: %s" % (name, ", ".join(sorted(paths))))
-     return passed
- 
- def get_layer_dependencies(layer, layers, logger):
-@@ -188,8 +181,8 @@ def get_layer_dependencies(layer, layers, logger):
-                     (depends, layer['name']))
- 
-         for depend in depends.split():
--            # core (oe-core) is suppose to be provided
--            if depend == 'core':
-+            # oe-core is supposed to be provided
-+            if depend == 'oe-core':
-                 continue
- 
-             layer_depend = _find_layer(depend, layers)
-@@ -209,24 +202,14 @@ def get_layer_dependencies(layer, layers, logger):
-                 continue
- 
-             # Recursively process...
--            if 'collections' not in layer_depend:
--                continue
--
--            for collection in layer_depend['collections']:
--                collect_deps = layer_depend['collections'][collection]['depends']
--                if not collect_deps:
--                    continue
--                ret = recurse_dependencies(collect_deps, layer_depend, layers, logger, ret)
-+            if layer_depend.get('depends'):
-+                ret = recurse_dependencies(layer_depend['depends'], layer_depend, layers, logger, ret)
- 
-         return ret
- 
-     layer_depends = []
--    for collection in layer['collections']:
--        depends = layer['collections'][collection]['depends']
--        if not depends:
--            continue
--
--        layer_depends = recurse_dependencies(depends, layer, layers, logger, layer_depends)
-+    if layer.get('depends'):
-+        layer_depends = recurse_dependencies(layer['depends'], layer, layers, logger, layer_depends)
- 
-     # Note: [] (empty) is allowed, None is not!
-     return layer_depends
-diff --git a/scripts/lib/checklayer/cases/common.py b/scripts/lib/checklayer/cases/common.py
-index 812bb6e637d..67610fa36ba 100644
---- a/scripts/lib/checklayer/cases/common.py
-+++ b/scripts/lib/checklayer/cases/common.py
-@@ -146,7 +146,10 @@ class CommonCheckLayer(OECheckLayerTestCase):
-         if msg is not None:
-             self.fail('Adding layer %s changed signatures.\n%s' % (self.tc.layer['name'], msg))
- 
-+    def test_layername(self):
-+        self.assertTrue(self.tc.layer['has_layername'], "Layer %s does not set LAYERNAME in conf/layer.conf." \
-+             % self.tc.layer['name'])
-+
-     def test_layerseries_compat(self):
--        for collection_name, collection_data in self.tc.layer['collections'].items():
--            self.assertTrue(collection_data['compat'], "Collection %s from layer %s does not set compatible oe-core versions via LAYERSERIES_COMPAT_collection." \
--                 % (collection_name, self.tc.layer['name']))
-+        self.assertTrue(self.tc.layer['compat'], "Layer %s (%s) does not set compatible oe-core versions via LAYERSERIES_COMPAT." \
-+             % (self.tc.layer['layername'], self.tc.layer['name']))
-diff --git a/scripts/yocto-check-layer b/scripts/yocto-check-layer
-index 9b00bf5b8f2..d98a14c9f52 100755
---- a/scripts/yocto-check-layer
-+++ b/scripts/yocto-check-layer
-@@ -44,9 +44,8 @@ def test_layer(td, layer, test_software_layer_signatures, run_tests):
- 
- def dump_layer_debug(layer):
-     logger.debug("Found layer %s (%s)" % (layer["name"], layer["path"]))
--    collections = layer.get("collections", {})
--    if collections:
--        logger.debug("%s collections: %s" % (layer["name"], ", ".join(collections)))
-+    if "layername" in layer:
-+        logger.debug("%s layer name: %s" % (layer["name"], layer["layername"]))
- 
- def validate_layers(layers):
-     valid_layers = []
+Regards,
+
+
+> Thanks,
+> Debal Ghosh
+>
+> -----Original Message-----
+> From: Ghosh, Debal=20
+> Sent: 25 November 2026 20:42
+> To: qa-build-notification@lists.yoctoproject.org; Yocto-mailing-list <yoc=
+to@lists.yoctoproject.org>; OE-Core ML <openembedded-core@lists.openembedde=
+d.org>; Pokybuild User <pokybuild@yoctoproject.org>
+> Subject: RE: [qa-build-notification] QA notification for completed autobu=
+ilder build (yocto-6.0.5.rc1)
+>
+> Hi all,
+>
+> Intel YP QA is planning for QA execution for YP build yocto-6.0.5.rc1. We=
+ are planning to execute the following tests for this cycle:
+>
+> OEQA-manual tests for following module:
+>
+> OE-Core
+> BSP-hw
+>
+> Runtime auto test for following platforms:
+>
+> Alder Lake
+> Amston Lake
+> Arrow Lake
+> Bartlett Lake-S
+> Meteor Lake
+> Raptor Lake
+>
+> ETA for completion: 27/11/2026.
+>
+> Best regards,
+> Debal Ghosh
+>
+> -----Original Message-----
+> From: Pokybuild User via qa-build-notification <pokybuild=3Dyoctoproject.=
+org@lists.yoctoproject.org>=20
+> Sent: 20 November 2026 20:20
+> To: yocto@lists.yoctoproject.org
+> Cc: qa-build-notification@lists.yoctoproject.org
+> Subject: [qa-build-notification] QA notification for completed autobuilde=
+r build (yocto-6.0.5.rc1)
+>
+>
+>     A build flagged for QA (yocto-6.0.5.rc1) was completed on the autobui=
+lder and is available at:
+>
+>
+>         https://valkyrie.yocto.io/pub/releases/yocto-6.0.5.rc1
+>
+>
+>     Build URL: https://autobuilder.yoctoproject.org/valkyrie/#/builders/2=
+9/builds/5161
+>
+>     Build hash information:=20
+>
+>     bitbake: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
+> meta-agl: f5bae8295caf377908099079d810321d3acc2463
+> meta-arm: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
+> meta-aws: a498da240af9a9c80a8a3d4bd494c2e12165c74e
+> meta-clang: ef0d22f21910a0c30c967eeb17d8f209806e2d81
+> meta-intel: fcd2544222aa8e2f6caf100b854971cf1618a8fe
+> meta-mingw: 5876c193da3ad86b5e23012374b5350e49b0c755
+> meta-openembedded: c0fcd7cca3760ef24e087ac4a31b8f357cb204da
+> meta-qcom: baecdeaf8f7fed25f553d4cc8f6ee554f548c6b6
+> meta-virtualization: f27e2594ab43f4e596eb8e287e7e446ef4064810
+> meta-yocto: e941c69844c28fc40c4f149251f7281207525abe
+> mixin-wrynose-linux-firmware: d0fd372d1da9cacca04585f7a1b088fdfb32b77e
+> oecore: 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f
+> yocto-docs: a361ccfc75eb853805e5acd4ab32b439f6d0af06
+>
+>
+>    =20
+> This is an automated message from the Yocto Project Autobuilder
+> Git: git://git.yoctoproject.org/yocto-autobuilder2
+> Email: richard.purdie@linuxfoundation.org
+>
+>
+>     =20
+>
+>
+>
+>
+>
+>
+>
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#772): https://lists.yoctoproject.org/g/qa-build-notif=
+ication/message/772
+> Mute This Topic: https://lists.yoctoproject.org/mt/122367495/4316185
+> Group Owner: qa-build-notification+owner@lists.yoctoproject.org
+> Unsubscribe: https://lists.yoctoproject.org/g/qa-build-notification/leave=
+/14721440/4316185/830777862/xyzzy [yoann.congal@smile.fr]
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+
+
+--=20
+Yoann Congal
+Smile ECS
+
