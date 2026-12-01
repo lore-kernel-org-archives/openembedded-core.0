@@ -1,101 +1,139 @@
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.14698.1796142089386627553
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.15240.1796142353231258667
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 08:21:30 -0800
+ Tue, 01 Dec 2026 08:25:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=HbTngzSR;
- spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: m.felsch@pengutronix.de)
-Received: from dude06.red.stw.pengutronix.de (dude06.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::5c])
-	(Authenticated sender: relay-from-dude06.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CA0F2205AD1;
-	Tue, 01 Dec 2026 17:21:22 +0100 (CET)
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=apBCWnsj;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6E7B8201911;
+	Tue, 01 Dec 2026 17:25:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796142082;
+	s=20260414; t=1796142347;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=sATJQ5vCrf4gJZSYep7Q7D7neM+rnB1t0v2/CP1DGTo=;
-	b=HbTngzSRYYvJWnXtEzRh/GVi/EmFsp1VrQaDyD4ZqpSmknbjdcdCAqq+wIQ2+Y6zKUm7R6
-	ML8qfsVPrdZCUrBW1EdFzON91/1IeNrfjSzbOVGiIxj4abdC4nnW4yEwexHMZmLFjM82ka
-	DDI984uXq54YjmZFai5rXvR09lP91RB8tcIfeejQ2RNYRWomDPv4kIrGW9P7atmZWl+RJN
-	To55T0aQ8NIWfUt4Lb48bKxPKV1EjM+qTSB2pu801o2/Vec8aRcJKNuhj0eWAMz623fEAa
-	oGfbJsfqgPRQsFhsuodwRPeqFY9c25lW/WFh+KxCn+C3cwD6gjwDbjSCaPkxqQ==
+	bh=89yjTkO4SuW/rBIkzUqVNPFUjfzmoLHp1Sh28nV+eqA=;
+	b=apBCWnsjD7c4BBvxLHYFZXEAZkTMYstNemCEtxWbe8XThGIOq0THW+44yu46Udsk8GSfB5
+	X6/m7KH521eoiwvD/KdNfjyoLTdD8WRLm+hCjdenwJi9iEvUpckwSJlzud+dtrsUikzFnz
+	MoG1QDkaKf0iol8lYdD3UZVai8YseYrZ4cuXY9VU5atjiRDGcexVOeYO+yIFdTERDTYXwq
+	rjT0LnSON2ERanx+f3efGtV1qAT/FIwsi+tSdL/D1JvMBhD1fdwxA9DAjxLR8C9kTTCtwB
+	i+1bs2hZzRmID+bs/l7HLrZhXq7E2qw5A6ClsEHhCfr1kRHrHaf1Prs6o1Prbw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796142082;
+	s=20260414; t=1796142347;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=sATJQ5vCrf4gJZSYep7Q7D7neM+rnB1t0v2/CP1DGTo=;
-	b=O+BPPfo2r34S1ETEipaCGg5aRkae9XqqcxJ67V9Bq78ZwFLLPO0SX7YEFNJYt6Gb0RhX4D
-	YvxoCKSUEx0xDIpLmjl2BHLfiHDuukOHRNdTi7JWNnmPz8E4g6IkvFX3e7j0F9Wce4JGzL
-	RtnlNi7SK/siatMnRZ7cHWJ1CjXHukmwNtsmlVFELxq+sdfoxgzg2Dg/M48JNpYSCCKH50
-	7j8y+1VfkdjXD0vKnKASf+iKuv1S2ZVKqHTx756YkQ1okjc0qL4XXOGu7YHHV4jcx+r9ka
-	gWcERJFWHXi32A3ZEtA2r12w1u5dlbw1iIJ1luiy7IVbfEkZUs62xMLiFf9ctQ==
+	bh=89yjTkO4SuW/rBIkzUqVNPFUjfzmoLHp1Sh28nV+eqA=;
+	b=e/zMSZWJBF+JD40RmRTb8aKibNrdV9alZLIir3CwLyo7nlG9CLPMdHf0g36pGn7EGIpJ5f
+	BisVZ8sqxNMjEA14Ra/ShZ8o68QzDq6+cpg0lJH3PmSPhCdohsbFLbDPlnOj+uEXJZVuIB
+	LW+hAWOL6Uwve5EViF8ZvS/lubgc0Wucg+qIXGwerUVMMLKDILcVk6D4wbfoOKTbuns/uj
+	kgcxaOKerpogaUZ5pqXCu5jm/PtRmdRZ6Rlzu2Ya/nJdP3VGzShu/L94iro82h41fJBsTF
+	uF2QKLCy0/R9pi8n/4ygqt1Nc6SkS3hI9Mn9gUFREVthBK0ZVwFTGn3aDqeLgA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude06.red.stw.pengutronix.de smtp.mailfrom=m.felsch@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796142082; a=rsa-sha256;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796142347; a=rsa-sha256;
 	cv=none;
-	b=Awgjr3KvUY4EJLkdZKD3nT383eogaNktJQBgqV+TIF6jBWcaWLhrjqQIKN+Eb7fIjInxzz
-	684XONlpnZg5rng20PiqCck60E0+7tXViJ+IhiH0uit0KOinyQWCrk9odj6y90unbn+84G
-	2wEnHsU8VAgcWRJJaL7WYUnMRC5yL5Ogey1v0Ff+BOJq/k6K7A8aOhAFfzV9QSap2aWix8
-	la5G/n5TrOnIz4NXByuc5FRhUlBQAog8F9Xt+vA5rYfzrtopCZBm2m+d50tz16NLthRd1h
-	EokEvvvFoIWlzjrSepKtwYfxy7Ls7WUwM9r5wAOGKLSeg2MGIGx5QFV1vHwh9g==
-Received: from dude06.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude06.red.stw.pengutronix.de (Postfix) with ESMTP id 9970F6418D1;
-	Tue, 01 Dec 2026 17:21:22 +0100 (CET)
+	b=XrHvzM9kw9bZMlWPdhvaPr7CBaF17jKKmq7RLVme9y5a0I806rGclKzGQmoa62Lv5wj6iz
+	BhtwM7GN/0VYCDjDKRSGXosCovTTnJYIWeBNqyRz4ojW1JtcYzMybTxyQrSwbdAx13jpBl
+	NZ9IJZKmkoUaEJRfWxqaL/Gy8eaZ89Nahn9ho5bwTi7zvNh9bXaRn3HTOlX6HUZRFWk7o2
+	LMnnWSq+57suLILhpdubkFPY+h1P4+ZoeKMEJ2PPECGmn7N74YNE9u1qQNBUJznwznpAVS
+	66OXLXiwGeA/xshJdwi7yhZnjM94aqi6CrYILJAQzb5+kZLTX19gyHy5xOaoZw==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
+	id 588E81BF5C7; Tue, 01 Dec 2026 17:25:47 +0100 (CET)
+Date: Tue, 1 Dec 2026 17:25:47 +0100
 From: Marco Felsch <m.felsch@pengutronix.de>
-Date: Tue, 01 Dec 2026 17:21:18 +0100
-Subject: [PATCH v5 3/4] classes/cargo-update-recipe-crates: make Cargo.lock
- search order deterministic
+To: Paul Barker <paul@pbarker.dev>
+Cc: openembedded-core@lists.openembedded.org, peter.kjellerstedt@axis.com, 
+	yocto@pengutronix.de, antoine.lubineau@tld-robotics.com
+Subject: Re: [OE-core] [PATCH v4 3/3] classes/cargo-update-recipe-crates:
+ support multiple Cargo.lock search directories
+Message-ID: <nbgugqz5bhez2t4qf2udqfiobe6i632r5wcvgwntoqshy73fz7@t27zyzpjxuxg>
+References: <20261130-mfe-multi-cargo-lock-files-v4-0-a3ebce5cc283@pengutronix.de>
+ <20261130-mfe-multi-cargo-lock-files-v4-3-a3ebce5cc283@pengutronix.de>
+ <DN8V1YTLDUAY.175K5IM80O2V3@pbarker.dev>
+ <18ED17AB19C3015E.2226965@lists.openembedded.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-mfe-multi-cargo-lock-files-v5-3-6c4eae24ec27@pengutronix.de>
-References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
-In-Reply-To: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
-To: openembedded-core@lists.openembedded.org
-Cc: peter.kjellerstedt@axis.com, paul@pbarker.dev, 
- antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, 
- Marco Felsch <m.felsch@pengutronix.de>
-X-Mailer: b4 0.14.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <18ED17AB19C3015E.2226965@lists.openembedded.org>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 16:21:33 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251757
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 16:26:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251758
 
-os.walk() returns directory entries in filesystem order, so the order of
-the "# from ..." sections in the generated ${BPN}-crates.inc depends on
-the host the task runs on, causing spurious diffs. Sort the
-subdirectories in place to walk them in a stable order. The files list
-needs no sorting since only one Cargo.lock can exist per directory.
+On 26-12-01 10:37, Marco Felsch wrote:
+> Hi Paul,
+> 
+> On 26-11-30 21:24, Paul Barker wrote:
+> > Hi Marco,
+> > 
+> > Thanks for the v4 series, patches 1/3 & 2/3 are good, I have a couple of
+> > comments on this one.
 
-Existing -crates.inc files with multiple Cargo.lock sections may be
-reordered once when they are regenerated.
+[...]
 
-Link: https://lore.kernel.org/all/CAMPh3wqn5VMvufgZyUC3+=yzm3b0n3aciiROqnTYGDcsg2wgxg@mail.gmail.com/
-Reported-by: Antoine Lubineau <antoine.lubineau@tld-robotics.com>
-Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
----
- meta/classes-recipe/cargo-update-recipe-crates.bbclass | 3 +++
- 1 file changed, 3 insertions(+)
+> > > Keep the existing CARGO_LOCK_SRC_DIR and extend it to support a
+> > > space-separated list of directories, to allow:
+> > >
+> > >   CARGO_LOCK_SRC_DIR = "${S} ${STAGING_LIBDIR_NATIVE}/rustlib/src/rust/library"
+> > 
+> > In this example you'd need to ensure ${STAGING_LIBDIR_NATIVE} is
+> > populated before do_update_crates runs. It's probably worth modifying
+> > the `addtask` line so do_update_crates always runs after
+> > do_prepare_recipe_sysroot.
+> 
+> My rust package which uses this mechanism has the following line:
+> 
+> | do_update_crates[depends] += "rust-native:do_populate_sysroot"
+> 
+> I would still need this line with your proposed change, right? If this
+> is the case, what benefit would have a do_prepare_recipe_sysroot?
 
-diff --git a/meta/classes-recipe/cargo-update-recipe-crates.bbclass b/meta/classes-recipe/cargo-update-recipe-crates.bbclass
-index 9f92f0a522979fde8f0b88abdefb9a03c0c651ee..9db08c08f87a28c7be8f33fa98ceb1bdbec539c8 100644
---- a/meta/classes-recipe/cargo-update-recipe-crates.bbclass
-+++ b/meta/classes-recipe/cargo-update-recipe-crates.bbclass
-@@ -92,6 +92,9 @@ python do_update_crates() {
- 
-     found = False
-     for root, dirs, files in os.walk(cargo_lock_src_dir):
-+        # os.walk() order depends on the filesystem, sort to get a
-+        # reproducible output across hosts
-+        dirs.sort()
-         # ignore git and patches directories
-         if root.startswith(os.path.join(cargo_lock_src_dir, '.pc')):
-             continue
+With v5 this is fixed now. I see that {PN}:do_populate_sysroot didn't
+fixed your point. Sorry for the noise.
 
--- 
-2.47.3
+> > We should also consider what should happen if one of these directories
+> > is missing or doesn't contain a Cargo.lock file. Should that cause an
+> > error?
+> 
+> That's a good point, it should have the same behavior as it is right now
+> with the single directory use-case:
+>  - each specified path need at least one Cargo.lock file
+>  - each specified path must exist
+>  => else an error is thrown.
+> 
+> Do you agree?
 
+I've implemented exactly this beavhior in v5. Should be fine since it
+mimics the current status.
+
+> > > This way the behavior can be backported.
+> > >
+> > > Crates found in multiple lockfiles are listed only once, in the section
+> > > of the first Cargo.lock containing them; conflicting checksums for the
+> > > same crate version now fail the task. The crates.io warning now names the
+> > > lockfile it came from. Output for recipes with a single lockfile is
+> > > unchanged.
+> > 
+> > The "first" Cargo.lock file mentioning a particular crate will depend on
+> > the order in which Cargo.lock files are parsed. I don't think os.walk()
+> > explores subdirectories in a deterministic order, can we modify this so
+> > that the output is deterministic?
+> 
+> Please see the mail from Antoine:
+> https://lore.kernel.org/all/CAMPh3wqn5VMvufgZyUC3+=yzm3b0n3aciiROqnTYGDcsg2wgxg@mail.gmail.com/
+> 
+> This is already a bug in the current implementation. Seems like nobody
+> cared till now. Of course we can fix this but this for sure causes
+> changes on $someSpecificHostOs. For this reason I would like to leave
+> this discussion out of this series.
+
+I've added a deterministic fixes patch to the v5.
+
+Sorry for pushing so fast, but I wanted to get this done because other
+recipes rely on this mechanism for possible static builds.
+
+Regards,
+  Marco
