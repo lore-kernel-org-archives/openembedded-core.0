@@ -1,41 +1,41 @@
-Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5479.1796105137460492828
+Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5492.1796105134124986627
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 22:05:37 -0800
+ Mon, 30 Nov 2026 22:05:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=U88Ti2S+;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=yPasVW4D;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a230356a7a-ac88c501-8208-45e9-8d20-73adbc9775d9-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=uuZ0aIn/;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=YPCjfMuR;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a230355d66-86f08bd2-cbf1-4d08-8e28-85e574c4a648-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796105136;
+	t=1796105133;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=L9D+Ca7vQZ3PfuMO9kXASUGBtC2jfLm+uB2/X4kZVg0=;
-	b=U88Ti2S+TvtFXZzBIi9exHu/nG0YvDvwCcRM0C04936QOaLYbsAtgeyW9nZjWMQE
-	hd5SRue5x4riLzVfVebW3kkgvlCGdzIjxPm567fgbzviOaQ7MbxKE/u/MdEPUJMhCDy
-	gw6rVBjJqUIG4thgWkK/zLN/dlCBAs0n9ahKznj0=
+	bh=aYxlymSN+13cP/mgz/Jrq9DoMF20Bi0KvB6PR74m/aU=;
+	b=uuZ0aIn/yK2nSBB75TI2a2LKST6WzRPuGVbgAL6uZiPNtcEYg4HvTUxsUjoHncAR
+	uEyY1ZZ2foi6sAiAPSW1xVDbiWouah7hO/aAwCVIrcoK0hy+l/44kuqEY2sAV3G2wXm
+	nq8eBGjH2zbi7CCJ36W9G958umTwd4R9V6xULi2M=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796105136;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796105133;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=L9D+Ca7vQZ3PfuMO9kXASUGBtC2jfLm+uB2/X4kZVg0=;
-	b=yPasVW4D8LUaZPo71k/pGqMvAgb7UJJy6EbkeH533pFs5KzqF0j7HYeRJmyeq6Qk
-	bb29BABZnvj+yH9BuDGWzhtQNqDoQEFbZ0TIVKPzCZWWDe0SOhwWRV8hYi730mGodEh
-	ay1sGzvNPGCHVdwdxQdsI1DynsTpu+1MYkO+v//w=
-Content-Type: multipart/mixed; boundary="===============3936186668817965218=="
+	bh=aYxlymSN+13cP/mgz/Jrq9DoMF20Bi0KvB6PR74m/aU=;
+	b=YPCjfMuRZR/ta7bLuGrDDgNxcusCliOdqZWAB+6FhNKhNA6ANMxbEC0eZjy0rUwX
+	ykbpChOYNlKQSOygdtbHICdQdG0nHkKIHh3jWuTXlq+MI7v56hnjrTb010Jq8mL/8uC
+	xDpHuWZo3TAsyI6pPPD4A1C4/Sk1yGvuPYIMo/mo=
+Content-Type: multipart/mixed; boundary="===============9153477795221194501=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Khem Raj <raj.khem@gmail.com>
+To: Sumanth Gavini <sumanth.gavini@windriver.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] spirv-llvm-translator: upgrading to 23.1.4 FAILED
-Message-ID: <010101a230356a7a-ac88c501-8208-45e9-8d20-73adbc9775d9-000000@us-west-2.amazonses.com>
-Date: Tue, 1 Dec 2026 06:05:36 +0000
+Subject: [AUH] ccache: upgrading to 4.14.4 SUCCEEDED
+Message-ID: <010101a230355d66-86f08bd2-cbf1-4d08-8e28-85e574c4a648-000000@us-west-2.amazonses.com>
+Date: Tue, 1 Dec 2026 06:05:33 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.01-54.240.27.193
+X-SES-Outgoing: 2026.12.01-54.240.27.192
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:05:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251689
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:05:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251679
 
---===============3936186668817965218==
+--===============9153477795221194501==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,16 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *spirv-llvm-translator* to *23.1.4* has Failed(do_compile).
-
-Detailed error information:
-
-do_compile failed
-
-
+that the automatic attempt to upgrade the recipe(s) *ccache* to *4.14.4* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-spirv-llvm-translator-upgrade-23.1.2-23.1.4.patch
+    - apply the patch: git am 0001-ccache-upgrade-4.14.3-4.14.4.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -70,909 +64,305 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From ceb50a26d0ad685c15bdb1d5f11028b786e77039 Mon Sep 17 00:00:00 2001
+From 09d9360cf6fda76abe9fd9f218bf4554bb979b78 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Tue, 1 Dec 2026 06:04:02 +0000
-Subject: [PATCH] spirv-llvm-translator: upgrade 23.1.2 -> 23.1.4
+Date: Tue, 1 Dec 2026 05:28:21 +0000
+Subject: [PATCH] ccache: upgrade 4.14.3 -> 4.14.4
 
-[Backport to 23] Reject FPRoundingMode on SPV_INTEL_fp_conversions opcodes
-(#4031)
-[Backport to 23] Emit SPV_EXT_bfloat16_arithmetic instead of
-SPV_INTEL_bfloat16_arithmetic (#3966)
-[Backport to 23] Translate branch weight metadata to and from
-`OpBranchConditional` (#4010)
-[Backport to 23] Add support for SPV_INTEL_subgroup_bitcast_shuffle (#4022)
-[CI] Pin SPIRV-Tools to v2026.3 on llvm_release_230
-[Backport to 23] Rework translation of memset to restore better performance
-(#4062)
-[Backport to 23] Emit FPFastMathMode for Call (#3912)
+== Ccache 4.14.4
+Release date: 2026-11-30
+=== Bug fixes and improvements
+
+- Fixed tracking of headers included by indented MSVC include directives,
+  preventing stale direct mode hits if such headers change. +
+  [small]#_[contributed by Andreas Ringlstetter]_#
+
+- Fixed false cache hits when a macro definition changes in the source or a
+  header used to create an MSVC precompiled header with `/Yc`. +
+  [small]#_[contributed by Dirk Reinbach]_#
+- Made ccache fall back to MSVC for options that explicitly produce or consume
+  C++20 modules. Ccache also tracks IFC files in the working directory for
+  implicit imports. +
+  [small]#_[contributed by Chris Burr]_#
+
+- Made ccache fall back to the compiler for too hard MSVC option
+  `/dynamicdeopt`. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Fixed a bug where compiling with `-v` could report the include search paths
+  from an earlier compilation. This could cause CMake to detect the wrong
+  implicit include directories. +
+  [small]#_[contributed by Dmitry Sergeevich]_#
+
+- Ccache now preserves hyperlinks in GCC diagnostics. +
+  [small]#_[contributed by GitHub user Peter0x44 and Joel Rosdahl]_#
+
+- Fixed preprocessing with `prefix_command_cpp` and multiple `-arch` options. +
+  [small]#_[contributed by Andreas Ringlstetter]_#
+
+- Fixed compiler identification when ccache is used as a launcher and the
+  compiler path is itself a symlink or hard link to ccache. +
+  [small]#_[contributed by Andreas Winther and Joel Rosdahl]_#
+
+- Fixed fallback to the compiler when `DEPENDENCIES_OUTPUT`,
+  `SUNPRO_DEPENDENCIES` or the MSVC variables `CL` or `_CL_` are set. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Made ccache fall back to the compiler when converting an argument path
+  fails. Invalid character sequences count as bad compiler arguments and
+  other system errors during argument processing count as internal errors. +
+  [small]#_[contributed by GitHub user steve_cooks and Joel Rosdahl]_#
+
+- Fixed cache hits with `-o /dev/null` and `file_clone` or `hard_link` so they
+  leave the null device intact. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Ccache now updates the timestamps of files it clones or copies from the cache.
+  On Windows, it now sets file timestamps with subsecond precision. Both changes
+  help prevent unnecessary rebuilds. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Made ccache preserve successful compilations when serializing a result or
+  storing a raw file fails. This covers cases such as concurrent MSVC
+  compilations writing to the same `/sourceDependencies` output. +
+  [small]#_[contributed by Dirk Reinbach and Joel Rosdahl]_#
+
+- Fixed temporary file cleanup after failed local cache writes. +
+  [small]#_[contributed by Joel Rosdahl]_#
+
+- Made cache writes on Windows more reliable when antivirus or other software
+  briefly holds files open. Ccache replaces open files when Windows allows it
+  and retries renames on access or sharing errors. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Fixed error messages for failed renames and copies on Windows and prevented
+  a crash when Windows has no message for an error code. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+=== Test improvements
+
+- Fixed storage helper tests in working directories with long paths. +
+  [small]#_[contributed by Joel Rosdahl]_#
 ---
- ...lvm-translator_23.1.2.bb => spirv-llvm-translator_23.1.4.bb} | 2 +-
+ .../ccache/{ccache_4.14.3.bb => ccache_4.14.4.bb}               | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/spir/{spirv-llvm-translator_23.1.2.bb => spirv-llvm-translator_23.1.4.bb} (94%)
+ rename meta/recipes-devtools/ccache/{ccache_4.14.3.bb => ccache_4.14.4.bb} (93%)
 
-diff --git a/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.2.bb b/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb
-similarity index 94%
-rename from meta/recipes-graphics/spir/spirv-llvm-translator_23.1.2.bb
-rename to meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb
-index a428d559bf..f4a24a98ae 100644
---- a/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.2.bb
-+++ b/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb
-@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.TXT;md5=47e311aa9caedd1b3abf098bd7814d1d"
+diff --git a/meta/recipes-devtools/ccache/ccache_4.14.3.bb b/meta/recipes-devtools/ccache/ccache_4.14.4.bb
+similarity index 93%
+rename from meta/recipes-devtools/ccache/ccache_4.14.3.bb
+rename to meta/recipes-devtools/ccache/ccache_4.14.4.bb
+index b05058b20c..4aa27e7393 100644
+--- a/meta/recipes-devtools/ccache/ccache_4.14.3.bb
++++ b/meta/recipes-devtools/ccache/ccache_4.14.4.bb
+@@ -16,7 +16,7 @@ DEPENDS = "zstd fmt xxhash"
  
- # pattern: llvm_branch_200, currently there are no minor releases, so, no llvm_branch_201
- SPIRV_BRANCH = "llvm_release_230"
--SRCREV = "e65dde28ce8f12ef7245914fa2850260328669e4"
-+SRCREV = "0a86eddc08bf94fd7336ec4cb486aa29d27ca54b"
- SRC_URI = " \
-     git://github.com/KhronosGroup/SPIRV-LLVM-Translator;protocol=https;branch=${SPIRV_BRANCH};tag=v${PV} \
- "
+ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/${BP}.tar.gz"
+ 
+-SRC_URI[sha256sum] = "d50587abd5b787a7ba48cb1d76f7a4f09036e0181e742fc7383a8b154d73f0ba"
++SRC_URI[sha256sum] = "8363eae5113ba3d11671fc71ef12f80bcd4c7fa68b5caf9a3ac184f8b9c03da1"
+ 
+ inherit cmake github-releases
+ 
 -- 
 2.47.1
 
 
---===============3936186668817965218==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
-
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 963 .bb files complete (0 cached, 963 parsed). 2014 targets, 43 skipped, 0 masked, 0 errors.
-Removing 1 recipes from the qemux86_64 sysroot...done.
-Removing 1 recipes from the x86-64-v3 sysroot...done.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-0ddcac148dde2dbe4f0c69ffbd07d1914c2fa086"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:0ddcac148dde2dbe4f0c69ffbd07d1914c2fa086"
-meta-yocto-bsp       
-meta-poky            = "master:6ee74fbbe3a36dabb7f8f85ee10691eaf8aa3252"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 109 Local 96 Mirrors 0 Missed 13 Current 323 (88% match, 96% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Setscene tasks completed
-NOTE: Running task 998 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_recipe_qa)
-NOTE: Running task 1107 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_create_recipe_spdx)
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_recipe_qa: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_create_recipe_spdx: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 1126 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_fetch)
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_fetch: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_fetch: Succeeded
-NOTE: Running task 1127 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_unpack)
-NOTE: Running task 1128 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_prepare_recipe_sysroot)
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_unpack: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_unpack: Succeeded
-NOTE: Running task 1129 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_patch)
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_patch: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_patch: Succeeded
-NOTE: Running task 1130 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1131 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_generate_toolchain_file)
-NOTE: Running task 1132 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_populate_lic)
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_generate_toolchain_file: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_populate_lic: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_generate_toolchain_file: Succeeded
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_populate_lic: Succeeded
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: Running task 1133 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_configure)
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_configure: Started
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_configure: Succeeded
-NOTE: Running task 1134 of 1145 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_compile)
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_compile: Started
-Log data follows:
-| DEBUG: Executing shell function do_compile
-| NOTE: VERBOSE=1 cmake --build /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build --target all --
-| Change Dir: '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build'
-| 
-| Run Build Command(s): ninja -v -j 16 all
-| [1/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/ManglingUtils.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/ManglingUtils.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/ManglingUtils.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler/ManglingUti
- ls.cpp
-| [2/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/FunctionDescriptor.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/FunctionDescriptor.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/FunctionDescriptor.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mang
- ler/FunctionDescriptor.cpp
-| [3/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/ParameterType.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/ParameterType.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/ParameterType.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler/ParameterTy
- pe.cpp
-| [4/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/Mangler.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/Mangler.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/Mangler/Mangler.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler/Mangler.cpp
-| [5/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMSPIRVOpts.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMSPIRVOpts.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMSPIRVOpts.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/LLVMSPIRVOpts.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMSPIRVOpts.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMSPIRVOpts.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMSPIRVOpts.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMSPIRVOpts.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/LLVMSPIRVOpts.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/LLVMSPIRVOpts.cpp:43:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| [6/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/VectorComputeUtil.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/VectorComputeUtil.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/VectorComputeUtil.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/VectorComputeUtil.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/VectorComputeUtil.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/VectorComputeUtil.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/VectorComputeUtil.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/VectorComputeUtil.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/VectorComputeUtil.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/VectorComputeUtil.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/VectorComputeUtil.cpp:39:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [7/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerOCLBlocks.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerOCLBlocks.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerOCLBlocks.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerOCLBlocks.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerOCLBlocks.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerOCLBlocks.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerOCLBlocks.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerOCLBlocks.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerOCLBlocks.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerOCLBlocks.cpp:58:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [8/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVBuiltinHelper.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVBuiltinHelper.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVBuiltinHelper.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVBuiltinHelper.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVBuiltinHelper.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVBuiltinHelper.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVBuiltinHelper.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.cpp:40:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.cpp:42:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [9/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-trans
- lator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-
- native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerConstExpr.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerConstExpr.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerConstExpr.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerConstExpr.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerConstExpr.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerConstExpr.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerConstExpr.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerConstExpr.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerConstExpr.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerConstExpr.cpp:40:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [10/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBool.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBool.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBool.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerBool.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBool.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBool.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBool.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBool.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerBool.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerBool.cpp:40:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [11/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBitCastToNonStandardType.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBitCastToNonStandardType.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBitCastToNonStandardType.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-transla
- tor-23.1.4/lib/SPIRV/SPIRVLowerBitCastToNonStandardType.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBitCastToNonStandardType.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBitCastToNonStandardType.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBitCastToNonStandardType.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerBitCastToNonStandardType.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1
- .4/lib/SPIRV/SPIRVLowerBitCastToNonStandardType.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerBitCastToNonStandardType.cpp:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [12/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLTypeToSPIRV.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLTypeToSPIRV.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLTypeToSPIRV.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLTypeToSPIRV.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLTypeToSPIRV.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLTypeToSPIRV.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLTypeToSPIRV.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLTypeToSPIRV.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLTypeToSPIRV.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLTypeToSPIRV.h:46,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLTypeToSPIRV.cpp:42:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLTypeToSPIRV.cpp:43:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [13/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerMemmove.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerMemmove.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerMemmove.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerMemmove.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerMemmove.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerMemmove.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerMemmove.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerMemmove.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerMemmove.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerMemmove.cpp:40:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [14/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLUtil.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLUtil.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLUtil.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLUtil.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLUtil.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLUtil.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLUtil.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.cpp:39:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.cpp:42:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h: In member function 'virtual SPIRV::SPIRVCapVec SPIRV::SPIRVSubgroupBitcastShuffleINTELInst::getRequiredCapability() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4868:19: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|  4868 |     return getVec(CapabilitySubgroupBitcastShuffleINTEL);
-|       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h: At global scope:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4873:27: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope; did you mean 'SPIRVSubgroupBitcastShuffleINTELInst'?
-|  4873 |                           OpSubgroupBitcastShuffleINTEL, true, 4>
-|       |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                           SPIRVSubgroupBitcastShuffleINTELInst
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4873:65: error: template argument 2 is invalid
-|  4873 |                           OpSubgroupBitcastShuffleINTEL, true, 4>
-|       |                                                                 ^
-| [15/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMToSPIRVDbgTran.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMToSPIRVDbgTran.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMToSPIRVDbgTran.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/LLVMToSPIRVDbgTran.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMToSPIRVDbgTran.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMToSPIRVDbgTran.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMToSPIRVDbgTran.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/LLVMToSPIRVDbgTran.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/LLVMToSPIRVDbgTran.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVModule.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/LLVMToSPIRVDbgTran.h:42,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/LLVMToSPIRVDbgTran.cpp:38:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVWriter.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/LLVMToSPIRVDbgTran.cpp:40:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVWriter.h:53:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h: In member function 'virtual SPIRV::SPIRVCapVec SPIRV::SPIRVSubgroupBitcastShuffleINTELInst::getRequiredCapability() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4868:19: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|  4868 |     return getVec(CapabilitySubgroupBitcastShuffleINTEL);
-|       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h: At global scope:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4873:27: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope; did you mean 'SPIRVSubgroupBitcastShuffleINTELInst'?
-|  4873 |                           OpSubgroupBitcastShuffleINTEL, true, 4>
-|       |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                           SPIRVSubgroupBitcastShuffleINTELInst
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4873:65: error: template argument 2 is invalid
-|  4873 |                           OpSubgroupBitcastShuffleINTEL, true, 4>
-|       |                                                                 ^
-| [16/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVRegularizeLLVM.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVRegularizeLLVM.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVRegularizeLLVM.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVRegularizeLLVM.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVRegularizeLLVM.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVRegularizeLLVM.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVRegularizeLLVM.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVRegularizeLLVM.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVRegularizeLLVM.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVRegularizeLLVM.h:39,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVRegularizeLLVM.cpp:39:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [17/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLToSPIRV.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLToSPIRV.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLToSPIRV.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLToSPIRV.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLToSPIRV.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLToSPIRV.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLToSPIRV.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/OCLToSPIRV.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLToSPIRV.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLUtil.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLToSPIRV.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/OCLToSPIRV.cpp:40:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:46:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [18/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerLLVMIntrinsic.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerLLVMIntrinsic.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVLowerLLVMIntrinsic.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVLowerLL
- VMIntrinsic.cpp
-| [19/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVToLLVMDbgTran.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVToLLVMDbgTran.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVToLLVMDbgTran.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVToLLVMDbgTran.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVToLLVMDbgTran.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVToLLVMDbgTran.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVToLLVMDbgTran.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVToLLVMDbgTran.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVToLLVMDbgTran.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVDecorate.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVValue.h:46,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVBasicBlock.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVToLLVMDbgTran.h:42,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVToLLVMDbgTran.cpp:39:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h: In member function 'virtual SPIRV::SPIRVCapVec SPIRV::SPIRVSubgroupBitcastShuffleINTELInst::getRequiredCapability() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4868:19: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|  4868 |     return getVec(CapabilitySubgroupBitcastShuffleINTEL);
-|       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h: At global scope:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4873:27: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope; did you mean 'SPIRVSubgroupBitcastShuffleINTELInst'?
-|  4873 |                           OpSubgroupBitcastShuffleINTEL, true, 4>
-|       |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                           SPIRVSubgroupBitcastShuffleINTELInst
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4873:65: error: template argument 2 is invalid
-|  4873 |                           OpSubgroupBitcastShuffleINTEL, true, 4>
-|       |                                                                 ^
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVToLLVMDbgTran.cpp:44:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope; did you mean 'SPIRVSubgroupBitcastShuffleINTEL'?
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |       SPIRVSubgroupBitcastShuffleINTEL
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| [20/45] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-tran
- slator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot
- -native=  -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVReader.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVReader.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVReader.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp
-| FAILED: [code=1] lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVReader.cpp.o
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot -DLLVM_SPIRV_BACKEND_TARGET_PRESENT -D_GLIBCXX_USE_CXX11_ABI=1 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/2
- 3.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/Mangler -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build=/usr/src/debug/spirv-llvm-translator/23.1.4  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/recipe-sysroot-native=
-   -pipe -fvisibility-inlines-hidden -fPIC -fno-semantic-interposition -fvisibility-inlines-hidden -Werror=date-time -Wall -Wextra -Wno-unused-parameter -Wwrite-strings -Wcast-qual -Wno-missing-field-initializers -Wimplicit-fallthrough -Wno-nonnull -Wno-class-memaccess -Wno-dangling-reference -Wno-redundant-move -Wno-pessimizing-move -Wno-array-bounds -Wno-stringop-overread -Wno-dangling-pointer -Wno-noexcept-type -Wdelete-non-virtual-dtor -Wsuggest-override -Wno-comment -Wno-misleading-indentation -Wctad-maybe-unsupported -fdiagnostics-color -ffunction-sections -fdata-sections -std=gnu++17 -fPIC -MD -MT lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVReader.cpp.o -MF lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVReader.cpp.o.d -o lib/SPIRV/CMakeFiles/LLVMSPIRVLib.dir/SPIRVReader.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp:39:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Op; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCode.h:52:31: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope
-|    52 | #define _SPIRV_OP(x, ...) add(Op##x, #x);
-|       |                               ^~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h:581:1: note: in expansion of macro '_SPIRV_OP'
-|   581 | _SPIRV_OP(SubgroupBitcastShuffleINTEL, 6208)
-|       | ^~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:43,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVType.h:47,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVBuiltinHelper.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::vector<spv::Capability>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:230:16: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   230 |   ADD_VEC_INIT(CapabilityBFloat16ArithmeticEXT, {CapabilityBFloat16TypeKHR});
-|       |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEnum.h:156:9: note: in definition of macro 'ADD_VEC_INIT'
-|   156 |     add(Cap, V);                                                               \
-|       |         ^~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h: In member function 'virtual std::optional<SPIRV::ExtensionID> SPIRV::SPIRVCapability::getRequiredExtension() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:948:10: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   948 |     case CapabilitySubgroupBitcastShuffleINTEL:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVEntry.h:957:10: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   957 |     case CapabilityBFloat16ArithmeticEXT:
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVInternal.h:45,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h: In member function 'void SPIRV::SPIRVMap<Ty1, Ty2, Identifier>::init() [with Ty1 = spv::Capability; Ty2 = std::__cxx11::basic_string<char>; Identifier = void]':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:568:7: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|   568 |   add(CapabilitySubgroupBitcastShuffleINTEL, "SubgroupBitcastShuffleINTEL");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h:702:7: error: 'CapabilityBFloat16ArithmeticEXT' was not declared in this scope
-|   702 |   add(CapabilityBFloat16ArithmeticEXT, "BFloat16ArithmeticEXT");
-|       |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVAsm.h:20,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp:41:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h: In member function 'virtual SPIRV::SPIRVCapVec SPIRV::SPIRVSubgroupBitcastShuffleINTELInst::getRequiredCapability() const':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4868:19: error: 'CapabilitySubgroupBitcastShuffleINTEL' was not declared in this scope
-|  4868 |     return getVec(CapabilitySubgroupBitcastShuffleINTEL);
-|       |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h: At global scope:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4873:27: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope; did you mean 'SPIRVSubgroupBitcastShuffleINTELInst'?
-|  4873 |                           OpSubgroupBitcastShuffleINTEL, true, 4>
-|       |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                           SPIRVSubgroupBitcastShuffleINTELInst
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/libSPIRV/SPIRVInstruction.h:4873:65: error: template argument 2 is invalid
-|  4873 |                           OpSubgroupBitcastShuffleINTEL, true, 4>
-|       |                                                                 ^
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp: In member function 'llvm::Instruction* SPIRV::SPIRVToLLVM::transBuiltinFromInst(const std::string&, SPIRV::SPIRVInstruction*, llvm::BasicBlock*)':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp:4023:15: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope; did you mean 'SPIRVSubgroupBitcastShuffleINTEL'?
-|  4023 |         OC == OpSubgroupBitcastShuffleINTEL || OC == OpControlBarrier)
-|       |               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |               SPIRVSubgroupBitcastShuffleINTEL
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp: In member function 'llvm::Instruction* SPIRV::SPIRVToLLVM::transSPIRVBuiltinFromInst(SPIRV::SPIRVInstruction*, llvm::BasicBlock*)':
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp:4205:8: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope; did you mean 'SPIRVSubgroupBitcastShuffleINTEL'?
-|  4205 |   case OpSubgroupBitcastShuffleINTEL:
-|       |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |        SPIRVSubgroupBitcastShuffleINTEL
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/sources/spirv-llvm-translator-23.1.4/lib/SPIRV/SPIRVReader.cpp:4226:8: error: 'OpSubgroupBitcastShuffleINTEL' was not declared in this scope; did you mean 'SPIRVSubgroupBitcastShuffleINTEL'?
-|  4226 |   case OpSubgroupBitcastShuffleINTEL:
-|       |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |        SPIRVSubgroupBitcastShuffleINTEL
-| ninja: build stopped: subcommand failed.
-| 
-| WARNING: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/temp/run.do_compile.665007:152 exit 1 from 'eval ${DESTDIR:+DESTDIR=${DESTDIR} }VERBOSE=1 cmake --build '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/build' "$@" -- ${EXTRA_OECMAKE_BUILD}'
-| WARNING: Backtrace (BB generated script):
-| 	#1: cmake_runcmake_build, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/temp/run.do_compile.665007, line 152
-| 	#2: cmake_do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/temp/run.do_compile.665007, line 146
-| 	#3: do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/temp/run.do_compile.665007, line 141
-| 	#4: main, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/temp/run.do_compile.665007, line 165
-NOTE: recipe spirv-llvm-translator-23.1.4-r0: task do_compile: Failed
-NOTE: Tasks Summary: Attempted 1134 tasks of which 1123 didn't need to be rerun and 1 failed.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261201060336.txt
-You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261201060336.txt [-s server]
-NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
-
-Summary: 1 task failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_compile
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/temp/log.do_compile.665007
-Summary: There was 1 ERROR message, returning a non-zero exit code.
-ERROR: spirv-llvm-translator-23.1.4-r0 do_compile: Execution of '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/temp/run.do_compile.665007' failed with exit code 1
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-llvm-translator/23.1.4/temp/log.do_compile.665007
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.4.bb:do_compile) failed with exit code '1'
-
---===============3936186668817965218==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="spirv-llvm-translator-changelog.txt"
-
-[Backport to 23] Reject FPRoundingMode on SPV_INTEL_fp_conversions opcodes
-(#4031)
-[Backport to 23] Emit SPV_EXT_bfloat16_arithmetic instead of
-SPV_INTEL_bfloat16_arithmetic (#3966)
-[Backport to 23] Translate branch weight metadata to and from
-`OpBranchConditional` (#4010)
-[Backport to 23] Add support for SPV_INTEL_subgroup_bitcast_shuffle (#4022)
-[CI] Pin SPIRV-Tools to v2026.3 on llvm_release_230
-[Backport to 23] Rework translation of memset to restore better performance
-(#4062)
-[Backport to 23] Emit FPFastMathMode for Call (#3912)
-
---===============3936186668817965218==
+--===============9153477795221194501==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-spirv-llvm-translator-upgrade-23.1.2-23.1.4.patch"
+ filename="0001-ccache-upgrade-4.14.3-4.14.4.patch"
 
-RnJvbSBjZWI1MGEyNmQwYWQ2ODVjMTViZGIxZDVmMTEwMjhiNzg2ZTc3MDM5IE1vbiBTZXAgMTcg
+RnJvbSAwOWQ5MzYwY2Y2ZmRhNzZhYmU5ZmQ5ZjIxOGJmNDU1NGJiOTc5Yjc4IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNjowNDowMiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHNw
-aXJ2LWxsdm0tdHJhbnNsYXRvcjogdXBncmFkZSAyMy4xLjIgLT4gMjMuMS40CgpbQmFja3BvcnQg
-dG8gMjNdIFJlamVjdCBGUFJvdW5kaW5nTW9kZSBvbiBTUFZfSU5URUxfZnBfY29udmVyc2lvbnMg
-b3Bjb2RlcwooIzQwMzEpCltCYWNrcG9ydCB0byAyM10gRW1pdCBTUFZfRVhUX2JmbG9hdDE2X2Fy
-aXRobWV0aWMgaW5zdGVhZCBvZgpTUFZfSU5URUxfYmZsb2F0MTZfYXJpdGhtZXRpYyAoIzM5NjYp
-CltCYWNrcG9ydCB0byAyM10gVHJhbnNsYXRlIGJyYW5jaCB3ZWlnaHQgbWV0YWRhdGEgdG8gYW5k
-IGZyb20KYE9wQnJhbmNoQ29uZGl0aW9uYWxgICgjNDAxMCkKW0JhY2twb3J0IHRvIDIzXSBBZGQg
-c3VwcG9ydCBmb3IgU1BWX0lOVEVMX3N1Ymdyb3VwX2JpdGNhc3Rfc2h1ZmZsZSAoIzQwMjIpCltD
-SV0gUGluIFNQSVJWLVRvb2xzIHRvIHYyMDI2LjMgb24gbGx2bV9yZWxlYXNlXzIzMApbQmFja3Bv
-cnQgdG8gMjNdIFJld29yayB0cmFuc2xhdGlvbiBvZiBtZW1zZXQgdG8gcmVzdG9yZSBiZXR0ZXIg
-cGVyZm9ybWFuY2UKKCM0MDYyKQpbQmFja3BvcnQgdG8gMjNdIEVtaXQgRlBGYXN0TWF0aE1vZGUg
-Zm9yIENhbGwgKCMzOTEyKQotLS0KIC4uLmx2bS10cmFuc2xhdG9yXzIzLjEuMi5iYiA9PiBzcGly
-di1sbHZtLXRyYW5zbGF0b3JfMjMuMS40LmJifSB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGlu
-c2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1ncmFwaGljcy9z
-cGlyL3tzcGlydi1sbHZtLXRyYW5zbGF0b3JfMjMuMS4yLmJiID0+IHNwaXJ2LWxsdm0tdHJhbnNs
-YXRvcl8yMy4xLjQuYmJ9ICg5NCUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNz
-L3NwaXIvc3BpcnYtbGx2bS10cmFuc2xhdG9yXzIzLjEuMi5iYiBiL21ldGEvcmVjaXBlcy1ncmFw
-aGljcy9zcGlyL3NwaXJ2LWxsdm0tdHJhbnNsYXRvcl8yMy4xLjQuYmIKc2ltaWxhcml0eSBpbmRl
-eCA5NCUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NwaXIvc3BpcnYtbGx2bS10
-cmFuc2xhdG9yXzIzLjEuMi5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NwaXIv
-c3BpcnYtbGx2bS10cmFuc2xhdG9yXzIzLjEuNC5iYgppbmRleCBhNDI4ZDU1OWJmLi5mNGEyNGE5
-OGFlIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc3Bpci9zcGlydi1sbHZtLXRy
-YW5zbGF0b3JfMjMuMS4yLmJiCisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy9zcGlyL3NwaXJ2
-LWxsdm0tdHJhbnNsYXRvcl8yMy4xLjQuYmIKQEAgLTYsNyArNiw3IEBAIExJQ19GSUxFU19DSEtT
-VU0gPSAiZmlsZTovL0xJQ0VOU0UuVFhUO21kNT00N2UzMTFhYTljYWVkZDFiM2FiZjA5OGJkNzgx
-NGQxZCIKIAogIyBwYXR0ZXJuOiBsbHZtX2JyYW5jaF8yMDAsIGN1cnJlbnRseSB0aGVyZSBhcmUg
-bm8gbWlub3IgcmVsZWFzZXMsIHNvLCBubyBsbHZtX2JyYW5jaF8yMDEKIFNQSVJWX0JSQU5DSCA9
-ICJsbHZtX3JlbGVhc2VfMjMwIgotU1JDUkVWID0gImU2NWRkZTI4Y2U4ZjEyZWY3MjQ1OTE0ZmEy
-ODUwMjYwMzI4NjY5ZTQiCitTUkNSRVYgPSAiMGE4NmVkZGMwOGJmOTRmZDczMzZlYzRjYjQ4NmFh
-MjlkMjdjYTU0YiIKIFNSQ19VUkkgPSAiIFwKICAgICBnaXQ6Ly9naXRodWIuY29tL0tocm9ub3NH
-cm91cC9TUElSVi1MTFZNLVRyYW5zbGF0b3I7cHJvdG9jb2w9aHR0cHM7YnJhbmNoPSR7U1BJUlZf
-QlJBTkNIfTt0YWc9diR7UFZ9IFwKICIKLS0gCjIuNDcuMQoK
+CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNToyODoyMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGNj
+YWNoZTogdXBncmFkZSA0LjE0LjMgLT4gNC4xNC40Cgo9PSBDY2FjaGUgNC4xNC40ClJlbGVhc2Ug
+ZGF0ZTogMjAyNi0xMS0zMAo9PT0gQnVnIGZpeGVzIGFuZCBpbXByb3ZlbWVudHMKCi0gRml4ZWQg
+dHJhY2tpbmcgb2YgaGVhZGVycyBpbmNsdWRlZCBieSBpbmRlbnRlZCBNU1ZDIGluY2x1ZGUgZGly
+ZWN0aXZlcywKICBwcmV2ZW50aW5nIHN0YWxlIGRpcmVjdCBtb2RlIGhpdHMgaWYgc3VjaCBoZWFk
+ZXJzIGNoYW5nZS4gKwogIFtzbWFsbF0jX1tjb250cmlidXRlZCBieSBBbmRyZWFzIFJpbmdsc3Rl
+dHRlcl1fIwoKLSBGaXhlZCBmYWxzZSBjYWNoZSBoaXRzIHdoZW4gYSBtYWNybyBkZWZpbml0aW9u
+IGNoYW5nZXMgaW4gdGhlIHNvdXJjZSBvciBhCiAgaGVhZGVyIHVzZWQgdG8gY3JlYXRlIGFuIE1T
+VkMgcHJlY29tcGlsZWQgaGVhZGVyIHdpdGggYC9ZY2AuICsKICBbc21hbGxdI19bY29udHJpYnV0
+ZWQgYnkgRGlyayBSZWluYmFjaF1fIwotIE1hZGUgY2NhY2hlIGZhbGwgYmFjayB0byBNU1ZDIGZv
+ciBvcHRpb25zIHRoYXQgZXhwbGljaXRseSBwcm9kdWNlIG9yIGNvbnN1bWUKICBDKysyMCBtb2R1
+bGVzLiBDY2FjaGUgYWxzbyB0cmFja3MgSUZDIGZpbGVzIGluIHRoZSB3b3JraW5nIGRpcmVjdG9y
+eSBmb3IKICBpbXBsaWNpdCBpbXBvcnRzLiArCiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IENo
+cmlzIEJ1cnJdXyMKCi0gTWFkZSBjY2FjaGUgZmFsbCBiYWNrIHRvIHRoZSBjb21waWxlciBmb3Ig
+dG9vIGhhcmQgTVNWQyBvcHRpb24KICBgL2R5bmFtaWNkZW9wdGAuICsKICBbc21hbGxdI19bY29u
+dHJpYnV0ZWQgYnkgRGlyayBSZWluYmFjaF1fIwoKLSBGaXhlZCBhIGJ1ZyB3aGVyZSBjb21waWxp
+bmcgd2l0aCBgLXZgIGNvdWxkIHJlcG9ydCB0aGUgaW5jbHVkZSBzZWFyY2ggcGF0aHMKICBmcm9t
+IGFuIGVhcmxpZXIgY29tcGlsYXRpb24uIFRoaXMgY291bGQgY2F1c2UgQ01ha2UgdG8gZGV0ZWN0
+IHRoZSB3cm9uZwogIGltcGxpY2l0IGluY2x1ZGUgZGlyZWN0b3JpZXMuICsKICBbc21hbGxdI19b
+Y29udHJpYnV0ZWQgYnkgRG1pdHJ5IFNlcmdlZXZpY2hdXyMKCi0gQ2NhY2hlIG5vdyBwcmVzZXJ2
+ZXMgaHlwZXJsaW5rcyBpbiBHQ0MgZGlhZ25vc3RpY3MuICsKICBbc21hbGxdI19bY29udHJpYnV0
+ZWQgYnkgR2l0SHViIHVzZXIgUGV0ZXIweDQ0IGFuZCBKb2VsIFJvc2RhaGxdXyMKCi0gRml4ZWQg
+cHJlcHJvY2Vzc2luZyB3aXRoIGBwcmVmaXhfY29tbWFuZF9jcHBgIGFuZCBtdWx0aXBsZSBgLWFy
+Y2hgIG9wdGlvbnMuICsKICBbc21hbGxdI19bY29udHJpYnV0ZWQgYnkgQW5kcmVhcyBSaW5nbHN0
+ZXR0ZXJdXyMKCi0gRml4ZWQgY29tcGlsZXIgaWRlbnRpZmljYXRpb24gd2hlbiBjY2FjaGUgaXMg
+dXNlZCBhcyBhIGxhdW5jaGVyIGFuZCB0aGUKICBjb21waWxlciBwYXRoIGlzIGl0c2VsZiBhIHN5
+bWxpbmsgb3IgaGFyZCBsaW5rIHRvIGNjYWNoZS4gKwogIFtzbWFsbF0jX1tjb250cmlidXRlZCBi
+eSBBbmRyZWFzIFdpbnRoZXIgYW5kIEpvZWwgUm9zZGFobF1fIwoKLSBGaXhlZCBmYWxsYmFjayB0
+byB0aGUgY29tcGlsZXIgd2hlbiBgREVQRU5ERU5DSUVTX09VVFBVVGAsCiAgYFNVTlBST19ERVBF
+TkRFTkNJRVNgIG9yIHRoZSBNU1ZDIHZhcmlhYmxlcyBgQ0xgIG9yIGBfQ0xfYCBhcmUgc2V0LiAr
+CiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IERpcmsgUmVpbmJhY2hdXyMKCi0gTWFkZSBjY2Fj
+aGUgZmFsbCBiYWNrIHRvIHRoZSBjb21waWxlciB3aGVuIGNvbnZlcnRpbmcgYW4gYXJndW1lbnQg
+cGF0aAogIGZhaWxzLiBJbnZhbGlkIGNoYXJhY3RlciBzZXF1ZW5jZXMgY291bnQgYXMgYmFkIGNv
+bXBpbGVyIGFyZ3VtZW50cyBhbmQKICBvdGhlciBzeXN0ZW0gZXJyb3JzIGR1cmluZyBhcmd1bWVu
+dCBwcm9jZXNzaW5nIGNvdW50IGFzIGludGVybmFsIGVycm9ycy4gKwogIFtzbWFsbF0jX1tjb250
+cmlidXRlZCBieSBHaXRIdWIgdXNlciBzdGV2ZV9jb29rcyBhbmQgSm9lbCBSb3NkYWhsXV8jCgot
+IEZpeGVkIGNhY2hlIGhpdHMgd2l0aCBgLW8gL2Rldi9udWxsYCBhbmQgYGZpbGVfY2xvbmVgIG9y
+IGBoYXJkX2xpbmtgIHNvIHRoZXkKICBsZWF2ZSB0aGUgbnVsbCBkZXZpY2UgaW50YWN0LiArCiAg
+W3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IERpcmsgUmVpbmJhY2hdXyMKCi0gQ2NhY2hlIG5vdyB1
+cGRhdGVzIHRoZSB0aW1lc3RhbXBzIG9mIGZpbGVzIGl0IGNsb25lcyBvciBjb3BpZXMgZnJvbSB0
+aGUgY2FjaGUuCiAgT24gV2luZG93cywgaXQgbm93IHNldHMgZmlsZSB0aW1lc3RhbXBzIHdpdGgg
+c3Vic2Vjb25kIHByZWNpc2lvbi4gQm90aCBjaGFuZ2VzCiAgaGVscCBwcmV2ZW50IHVubmVjZXNz
+YXJ5IHJlYnVpbGRzLiArCiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IERpcmsgUmVpbmJhY2hd
+XyMKCi0gTWFkZSBjY2FjaGUgcHJlc2VydmUgc3VjY2Vzc2Z1bCBjb21waWxhdGlvbnMgd2hlbiBz
+ZXJpYWxpemluZyBhIHJlc3VsdCBvcgogIHN0b3JpbmcgYSByYXcgZmlsZSBmYWlscy4gVGhpcyBj
+b3ZlcnMgY2FzZXMgc3VjaCBhcyBjb25jdXJyZW50IE1TVkMKICBjb21waWxhdGlvbnMgd3JpdGlu
+ZyB0byB0aGUgc2FtZSBgL3NvdXJjZURlcGVuZGVuY2llc2Agb3V0cHV0LiArCiAgW3NtYWxsXSNf
+W2NvbnRyaWJ1dGVkIGJ5IERpcmsgUmVpbmJhY2ggYW5kIEpvZWwgUm9zZGFobF1fIwoKLSBGaXhl
+ZCB0ZW1wb3JhcnkgZmlsZSBjbGVhbnVwIGFmdGVyIGZhaWxlZCBsb2NhbCBjYWNoZSB3cml0ZXMu
+ICsKICBbc21hbGxdI19bY29udHJpYnV0ZWQgYnkgSm9lbCBSb3NkYWhsXV8jCgotIE1hZGUgY2Fj
+aGUgd3JpdGVzIG9uIFdpbmRvd3MgbW9yZSByZWxpYWJsZSB3aGVuIGFudGl2aXJ1cyBvciBvdGhl
+ciBzb2Z0d2FyZQogIGJyaWVmbHkgaG9sZHMgZmlsZXMgb3Blbi4gQ2NhY2hlIHJlcGxhY2VzIG9w
+ZW4gZmlsZXMgd2hlbiBXaW5kb3dzIGFsbG93cyBpdAogIGFuZCByZXRyaWVzIHJlbmFtZXMgb24g
+YWNjZXNzIG9yIHNoYXJpbmcgZXJyb3JzLiArCiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IERp
+cmsgUmVpbmJhY2hdXyMKCi0gRml4ZWQgZXJyb3IgbWVzc2FnZXMgZm9yIGZhaWxlZCByZW5hbWVz
+IGFuZCBjb3BpZXMgb24gV2luZG93cyBhbmQgcHJldmVudGVkCiAgYSBjcmFzaCB3aGVuIFdpbmRv
+d3MgaGFzIG5vIG1lc3NhZ2UgZm9yIGFuIGVycm9yIGNvZGUuICsKICBbc21hbGxdI19bY29udHJp
+YnV0ZWQgYnkgRGlyayBSZWluYmFjaF1fIwoKPT09IFRlc3QgaW1wcm92ZW1lbnRzCgotIEZpeGVk
+IHN0b3JhZ2UgaGVscGVyIHRlc3RzIGluIHdvcmtpbmcgZGlyZWN0b3JpZXMgd2l0aCBsb25nIHBh
+dGhzLiArCiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IEpvZWwgUm9zZGFobF1fIwotLS0KIC4u
+Li9jY2FjaGUve2NjYWNoZV80LjE0LjMuYmIgPT4gY2NhY2hlXzQuMTQuNC5iYn0gICAgICAgICAg
+ICAgICB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigt
+KQogcmVuYW1lIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9jY2FjaGUve2NjYWNoZV80LjE0LjMuYmIg
+PT4gY2NhY2hlXzQuMTQuNC5iYn0gKDkzJSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2
+dG9vbHMvY2NhY2hlL2NjYWNoZV80LjE0LjMuYmIgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvY2Nh
+Y2hlL2NjYWNoZV80LjE0LjQuYmIKc2ltaWxhcml0eSBpbmRleCA5MyUKcmVuYW1lIGZyb20gbWV0
+YS9yZWNpcGVzLWRldnRvb2xzL2NjYWNoZS9jY2FjaGVfNC4xNC4zLmJiCnJlbmFtZSB0byBtZXRh
+L3JlY2lwZXMtZGV2dG9vbHMvY2NhY2hlL2NjYWNoZV80LjE0LjQuYmIKaW5kZXggYjA1MDU4YjIw
+Yy4uNGFhMjdlNzM5MyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2NjYWNoZS9j
+Y2FjaGVfNC4xNC4zLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9jY2FjaGUvY2NhY2hl
+XzQuMTQuNC5iYgpAQCAtMTYsNyArMTYsNyBAQCBERVBFTkRTID0gInpzdGQgZm10IHh4aGFzaCIK
+IAogU1JDX1VSSSA9ICIke0dJVEhVQl9CQVNFX1VSSX0vZG93bmxvYWQvdiR7UFZ9LyR7QlB9LnRh
+ci5neiIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gImQ1MDU4N2FiZDViNzg3YTdiYTQ4Y2IxZDc2
+ZjdhNGYwOTAzNmUwMTgxZTc0MmZjNzM4M2E4YjE1NGQ3M2YwYmEiCitTUkNfVVJJW3NoYTI1NnN1
+bV0gPSAiODM2M2VhZTUxMTNiYTNkMTE2NzFmYzcxZWYxMmY4MGJjZDRjN2ZhNjhiNWNhZjlhM2Fj
+MTg0ZjhiOWMwM2RhMSIKIAogaW5oZXJpdCBjbWFrZSBnaXRodWItcmVsZWFzZXMKIAotLSAKMi40
+Ny4xCgo=
 
---===============3936186668817965218==--
+--===============9153477795221194501==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="ccache-changelog.txt"
+
+== Ccache 4.14.4
+Release date: 2026-11-30
+=== Bug fixes and improvements
+
+- Fixed tracking of headers included by indented MSVC include directives,
+  preventing stale direct mode hits if such headers change. +
+  [small]#_[contributed by Andreas Ringlstetter]_#
+
+- Fixed false cache hits when a macro definition changes in the source or a
+  header used to create an MSVC precompiled header with `/Yc`. +
+  [small]#_[contributed by Dirk Reinbach]_#
+- Made ccache fall back to MSVC for options that explicitly produce or consume
+  C++20 modules. Ccache also tracks IFC files in the working directory for
+  implicit imports. +
+  [small]#_[contributed by Chris Burr]_#
+
+- Made ccache fall back to the compiler for too hard MSVC option
+  `/dynamicdeopt`. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Fixed a bug where compiling with `-v` could report the include search paths
+  from an earlier compilation. This could cause CMake to detect the wrong
+  implicit include directories. +
+  [small]#_[contributed by Dmitry Sergeevich]_#
+
+- Ccache now preserves hyperlinks in GCC diagnostics. +
+  [small]#_[contributed by GitHub user Peter0x44 and Joel Rosdahl]_#
+
+- Fixed preprocessing with `prefix_command_cpp` and multiple `-arch` options. +
+  [small]#_[contributed by Andreas Ringlstetter]_#
+
+- Fixed compiler identification when ccache is used as a launcher and the
+  compiler path is itself a symlink or hard link to ccache. +
+  [small]#_[contributed by Andreas Winther and Joel Rosdahl]_#
+
+- Fixed fallback to the compiler when `DEPENDENCIES_OUTPUT`,
+  `SUNPRO_DEPENDENCIES` or the MSVC variables `CL` or `_CL_` are set. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Made ccache fall back to the compiler when converting an argument path
+  fails. Invalid character sequences count as bad compiler arguments and
+  other system errors during argument processing count as internal errors. +
+  [small]#_[contributed by GitHub user steve_cooks and Joel Rosdahl]_#
+
+- Fixed cache hits with `-o /dev/null` and `file_clone` or `hard_link` so they
+  leave the null device intact. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Ccache now updates the timestamps of files it clones or copies from the cache.
+  On Windows, it now sets file timestamps with subsecond precision. Both changes
+  help prevent unnecessary rebuilds. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Made ccache preserve successful compilations when serializing a result or
+  storing a raw file fails. This covers cases such as concurrent MSVC
+  compilations writing to the same `/sourceDependencies` output. +
+  [small]#_[contributed by Dirk Reinbach and Joel Rosdahl]_#
+
+- Fixed temporary file cleanup after failed local cache writes. +
+  [small]#_[contributed by Joel Rosdahl]_#
+
+- Made cache writes on Windows more reliable when antivirus or other software
+  briefly holds files open. Ccache replaces open files when Windows allows it
+  and retries renames on access or sharing errors. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+- Fixed error messages for failed renames and copies on Windows and prevented
+  a crash when Windows has no message for an error code. +
+  [small]#_[contributed by Dirk Reinbach]_#
+
+=== Test improvements
+
+- Fixed storage helper tests in working directories with long paths. +
+  [small]#_[contributed by Joel Rosdahl]_#
+
+--===============9153477795221194501==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/ccache/ccache-dbg: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
+packages/x86-64-v3-poky-linux/ccache/ccache-dbg: PKGSIZE changed from 42329440 to 42535976 (+0%)
+packages/x86-64-v3-poky-linux/ccache/ccache-dbg: PV changed from "4.14.3" to "4.14.4"
+packages/x86-64-v3-poky-linux/ccache/ccache-dev: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
+packages/x86-64-v3-poky-linux/ccache/ccache-dev: PV changed from "4.14.3" to "4.14.4"
+packages/x86-64-v3-poky-linux/ccache/ccache-doc: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
+packages/x86-64-v3-poky-linux/ccache/ccache-doc: PV changed from "4.14.3" to "4.14.4"
+packages/x86-64-v3-poky-linux/ccache/ccache-locale: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
+packages/x86-64-v3-poky-linux/ccache/ccache-locale: PV changed from "4.14.3" to "4.14.4"
+packages/x86-64-v3-poky-linux/ccache/ccache-src: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
+packages/x86-64-v3-poky-linux/ccache/ccache-src: FILELIST: directory renamed /usr/src/debug/ccache/4.14.3/src/third_party/cxxurl/cxxurl -> /usr/src/debug/ccache/4.14.4/src/third_party/cxxurl/cxxurl, directory renamed /usr/src/debug/ccache/4.14.3/src/third_party/tl-expected/tl -> /usr/src/debug/ccache/4.14.4/src/third_party/tl-expected/tl, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache -> /usr/src/debug/ccache/4.14.4/src/ccache, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/storage/local -> /usr/src/debug/ccache/4.14.4/src/ccache/storage/local, directory renamed /usr/src/debug/ccache/4.14.3/src/third_party/blake3/blake3 -> /usr/src/debug/ccache/4.14.4/src/third_party/blake3/blake3, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/compiler -> /usr/src/debug/ccache/4.14.4/src/ccache/compiler, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/storage -> /usr/src/debug/ccache/4.14.4/src/ccache/storage, directory renamed /usr/src/debug/ccache/4.14.3/
+ src/ccache/storage/remote -> /usr/src/debug/ccache/4.14.4/src/ccache/storage/remote, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/util -> /usr/src/debug/ccache/4.14.4/src/ccache/util, directory renamed /usr/src/debug/ccache/4.14.3/src/third_party/cpp-httplib -> /usr/src/debug/ccache/4.14.4/src/third_party/cpp-httplib, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/core -> /usr/src/debug/ccache/4.14.4/src/ccache/core
+packages/x86-64-v3-poky-linux/ccache/ccache-src: PKGSIZE changed from 1897294 to 1916155 (+1%)
+packages/x86-64-v3-poky-linux/ccache/ccache-src: PV changed from "4.14.3" to "4.14.4"
+packages/x86-64-v3-poky-linux/ccache/ccache-staticdev: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
+packages/x86-64-v3-poky-linux/ccache/ccache-staticdev: PV changed from "4.14.3" to "4.14.4"
+packages/x86-64-v3-poky-linux/ccache/ccache: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
+packages/x86-64-v3-poky-linux/ccache/ccache: PKGSIZE changed from 2132520 to 2153008 (+1%)
+packages/x86-64-v3-poky-linux/ccache/ccache: PV changed from "4.14.3" to "4.14.4"
+packages/x86-64-v3-poky-linux/ccache: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
+packages/x86-64-v3-poky-linux/ccache: PV changed from "4.14.3" to "4.14.4"
+packages/x86-64-v3-poky-linux/ccache: SRC_URI changed from "https://github.com/ccache/ccache/releases//download/v4.14.3/ccache-4.14.3.tar.gz" to "https://github.com/ccache/ccache/releases//download/v4.14.4/ccache-4.14.4.tar.gz"
+
+--===============9153477795221194501==--
