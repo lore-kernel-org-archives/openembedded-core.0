@@ -1,234 +1,190 @@
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4084.1796096969160428289
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4621.1796100354420922568
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 19:49:29 -0800
+ Mon, 30 Nov 2026 20:45:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=coLGt0oS;
- spf=pass (domain: konsulko.com, ip: 209.85.214.170, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f0634667aaso43578485ad.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 19:49:29 -0800 (PST)
+ dkim=pass header.i=@mvista.com header.s=google header.b=Tv6wzVT0;
+ spf=pass (domain: mvista.com, ip: 74.125.82.48, mailfrom: hprajapati@mvista.com)
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-170135e43c7so4018994c88.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 20:45:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796096968; x=1796701768; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vrCW14bAvd4DItom0y9dRhlmuypRJyuTd+Rj7VCJnWk=;
-        b=coLGt0oSMNA7UaY7L+GGU/IewBp9EKe6GFRUH1PqWky9BoM/InAPAZA5WqTaZgK86X
-         eesyAZgiynZYfqifA/nBgeR02EgkzkTn5FzjSgvFN9z8OB9T/60C68VuJ4pfXNl+W22G
-         1Pv3+27Iqv2p++qH2bQNrZnp2X5ihFwJJBP5k=
+        d=mvista.com; s=google; t=1796100354; x=1796705154; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t871jIB0rzQjllsIjjN5vytCRtdAyVxQWfviNt5wJeo=;
+        b=Tv6wzVT0ntrx3zMM+Hjlfh7TU/EqTkiBPGluRnqK2cSkC9+13iDH6k7nbHbB2K4SAg
+         9R7qBmY0cqw0pPie3suMAhHsOWdWzBz+DN9ib8LXqs8helqyDi2Zh/poy63gKvL0OxMg
+         nVIimv24yHC8lUns9DAKL7y8OWwjOEveFb3O4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796096968; x=1796701768;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vrCW14bAvd4DItom0y9dRhlmuypRJyuTd+Rj7VCJnWk=;
-        b=HEvpiIdz37oEVkOcWNVIQ4fXKTZi2hpuMbFuoceFwt/xkUEDTAU2CRDa3/PLVHW7EN
-         Qr34HArwuZ7iYWN/AW24c6E06cIlJ8zPmkD1vgEvcrBfGVegMRR6SKxTeK1WTtFVECgw
-         VvBqkf3x4x9/ZO36YPpZJGq4A/E8SyDxpc1uc1Ra5o7NrJphMCkemHS0FfLjoJcf7v4W
-         ZYSXw1dtMM7+E6C5JsgNRxFBcJq9+H+emdNMvMNuOJpXA/y7XE/h71iPWUBRJ5ABvh7g
-         mvROce2g3NfV+1nQi0pZNv1RcWm/GcgnEWgUBoGw6DprL8YIp6yKoJCSCgB8GKoneP1s
-         zzNA==
-X-Gm-Message-State: APuU4Z/HRDAv8+yRwcDAXIKUgYyLChpxTZMYGQHP2W7zxjORotFoa3Zc
-	s3REikgVLxRgEWf42Lfv1MDaBH0To/v/Da9RNXKSfAe9o4WuE5NUdXKAVE8nBR+WFe0fSvr+9ZG
-	qPCgD1hA=
-X-Gm-Gg: AZFdTZeGkmx6wovcKQAa4s1+cAJBCqkIhY2WHTJZpF42xv1MR2jsdc4jXCleIZy6/Mx
-	IJBwRhFxmxW2nGOo4QgkSgH99hvAYm6g2GOc1LBt9S6iBvbN3FrUzeVj4hnbwali/VCHkOWIjhP
-	0Zj5EMXqLNN9wew/npQSjSaXdvCg5cqc4eWo3roOj3SmKc31vJNauX7Ip77c+EWVMI4UcYtf493
-	v6VwPMdvNC36qVPl1u7u8/FInxKZXDqcINHUFdXzyuHGqUk6j3lwcfyPFYQYPNhjxZYlHbXtHwi
-	fAzAxt3zZxOAUTGKfU9AQ2JiqwdZhS4W6EfkcUU0FfuQRRrBhTnLqqa6X6dDfF9gqghUUBs9V7I
-	90hZNCzzMUJIdvuch+qvoNiKMfyp663MeoBDb+YMJJhOs25A0+fnkXxKKsD0g7PXbXUzrOFm4Bl
-	mQYW5+0fAggnvBDFcTwIWUnoi7NlaTeihRabPT5zEcV08XogIrT+Thd81XuttzyiR5PZ/rkZ4Xd
-	RL4MLpMFG1WfNw+cRqonXBrY8S5Mgga2QUE8tA94tb5huQucXsW74jCLrubjkGoI5snCu75qarg
-	X/ef3drHbGOwLIdopwnloz8jm7u9BAQffGN5oPNKhkXcN3AuYBzxO9l9NmGEq3njULlzuiW++/i
-	B0hrC4KmMkkh/Lhm5lKkYEm6YkxVcwg1HB2we/RW3b0TSlszVGT4IjCRYNp61hGs7Pg==
-X-Received: by 2002:a17:90b:4490:b0:3b0:a7b5:c044 with SMTP id 98e67ed59e1d1-3b41c7bbef0mr22954130a91.1.1796096968447;
-        Mon, 30 Nov 2026 19:49:28 -0800 (PST)
-Return-Path: <tim.orling@konsulko.com>
-Received: from localhost (c-24-20-171-118.hsd1.or.comcast.net. [24.20.171.118])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b420e1307csm54507177a91.7.2026.11.30.19.49.27
+        d=1e100.net; s=20260707; t=1796100354; x=1796705154;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t871jIB0rzQjllsIjjN5vytCRtdAyVxQWfviNt5wJeo=;
+        b=pErcJEIjMLfvZyk6OXd8YYwaVCSXBK1rBJ5YDgZzmXEVJRgD5VN7U7+KCBj461L2fo
+         IUiQieOYl/tuNcRrdYr/XxGBer8ndWF2vXbKFPrH9FBG91jomt0YlEsVxiMbPL+h4xBi
+         ffsFyLyPDkPGRqNLfhEznojoIUELwNsbnnF9ECdPZQacAk4QS8oT0ehYQdLvPNjcR+fv
+         oQVEtQJMi1YuOflQFJ7kQJQwZO3Pqf7LRQDIJocZrSA7MerOnEgovQYb/U/6eO0yJnW4
+         H6MfmTiVqdsqwxfQJEsHWvSj3+s01tQjJG36fhFqefQ4lmUZlaMU1ecA6+NmG337DNWU
+         0rNA==
+X-Gm-Message-State: APuU4Z/pPC5kTLRckIlemd2331frBlzv/4DZg+eaII+zi/MISLhr4GDL
+	OLtXS9cWTcy1rvYrAmApATBABo6ZHG2KEXSCPYTzqf4Kd8SM7d1s3dQEFEc9XsbA0Z3/z0D0u4+
+	d+APyoCc=
+X-Gm-Gg: AZFdTZeKVMCPRFiJNwyGVUpopUMG/uf/EMILsvOqZW80wVkqhH4Wdv2bnJTucI3E9Sn
+	b21MDj/6+4z/8reMEjiIvFITLVh2o3kYEiIRePQuaDmytoRJMQcVZl5o3pey1WibK59zpWRwA2A
+	4q6O7TId3k/sXxfjUmtjDsDhVI2BcD5L29+KZLC7q2vrgFayu3z+nx24zAcIbiZV8dbta5nmVrG
+	hhy0OVf52kYXWb2Ju93ZdiZgXpl1QfjFxkd8ehRlTCqpyloc/4gkKqXLPPphdg2stZxQ6CpHuRj
+	pW4LCy0RdZFrFcEltu5C7dh69ruo9k5sWoRk+3weetVu1p76G1uPPwwtXWugV7ZUPX/Z77JSb0c
+	LoeY/nxjCQMqb6iAq5v6BTh8v8Q1oH/goC69OHXqZueITAqvZ1w+UokmOUlNxukElz7S9+aO8lW
+	e+yXBEUL0ce2/WxpINeNTm5jufS/sU349bqaY60pv3h05ka+M3VX5Il3RV0ZsCrD56fm4XOYRXP
+	s0u2ylKLwmJeNSki+g4tZS9csZAmZCwEyZFrFeXIANtelGzlKzj8BTeePEiGUt0rSPa4YpSm8BW
+	xuVpqfyckKF4trx7rOaI01qonS2yqPf2i7fJdiHoVg==
+X-Received: by 2002:a05:701b:418c:20b0:1b5:39a3:75e5 with SMTP id a92af1059eb24-1b556901fccmr35668398c88.33.1796100353720;
+        Mon, 30 Nov 2026 20:45:53 -0800 (PST)
+Return-Path: <hprajapati@mvista.com>
+Received: from MVIN00013.mvista.com ([103.250.136.231])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm100907805c88.5.2026.11.30.20.45.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 19:49:28 -0800 (PST)
-From: Tim Orling <tim.orling@konsulko.com>
+        Mon, 30 Nov 2026 20:45:53 -0800 (PST)
+From: Hitendra Prajapati <hprajapati@mvista.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Tim Orling <tim.orling@konsulko.com>,
-	Bruce Ashfield <bruce.ashfield@gmail.com>
-Subject: [PATCH 7/7] oeqa/selftest/oelib: add tests for license_finder
-Date: Mon, 30 Nov 2026 19:49:10 -0800
-Message-ID: <20261201034910.25521-8-tim.orling@konsulko.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201034910.25521-1-tim.orling@konsulko.com>
-References: <20261201034910.25521-1-tim.orling@konsulko.com>
+Cc: Hitendra Prajapati <hprajapati@mvista.com>
+Subject: [scarthgap][PATCH 1/2] libxfont: patch CVE-2026-59679
+Date: Tue,  1 Dec 2026 10:15:45 +0530
+Message-ID: <20261201044546.29774-1-hprajapati@mvista.com>
+X-Mailer: git-send-email 2.50.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 03:49:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251663
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 04:46:01 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251664
 Content-Type: text/plain; charset="utf-8"
 
-Cover files without license text, the license files of the nearest
-directory, and how licensecheck results become SPDX expressions.
-scan_licenses() is tested with a stand-in for licensecheck, so no build
-is needed.
+Pick the patch from [1], also referenced in the Debian report [2].
 
-AI-Generated: Claude Opus 5.5
-Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+[1] https://gitlab.freedesktop.org/xorg/lib/libxfont/-/commit/668fea81f40bcb48ec67fb55d0b851049d265290
+[2] https://security-tracker.debian.org/tracker/CVE-2026-59679
+
+Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
 ---
- .../selftest/cases/oelib/license_finder.py    | 146 ++++++++++++++++++
- 1 file changed, 146 insertions(+)
- create mode 100644 meta/lib/oeqa/selftest/cases/oelib/license_finder.py
+ .../xorg-lib/libxfont/CVE-2026-59679.patch    | 95 +++++++++++++++++++
+ .../xorg-lib/libxfont_1.5.4.bb                |  1 +
+ 2 files changed, 96 insertions(+)
+ create mode 100644 meta/recipes-graphics/xorg-lib/libxfont/CVE-2026-59679.patch
 
-diff --git a/meta/lib/oeqa/selftest/cases/oelib/license_finder.py b/meta/lib/oeqa/selftest/cases/oelib/license_finder.py
+diff --git a/meta/recipes-graphics/xorg-lib/libxfont/CVE-2026-59679.patch b/meta/recipes-graphics/xorg-lib/libxfont/CVE-2026-59679.patch
 new file mode 100644
-index 0000000000..866ce8c785
+index 0000000000..cee250ab6b
 --- /dev/null
-+++ b/meta/lib/oeqa/selftest/cases/oelib/license_finder.py
-@@ -0,0 +1,146 @@
-+#
-+# Copyright OpenEmbedded Contributors
-+#
-+# SPDX-License-Identifier: MIT
-+#
++++ b/meta/recipes-graphics/xorg-lib/libxfont/CVE-2026-59679.patch
+@@ -0,0 +1,95 @@
++From 016a21b1eea8e4aef4949e19cdf5f386f36fd978 Mon Sep 17 00:00:00 2001
++From: Peter Hutterer <peter.hutterer@who-t.net>
++Date: Mon, 13 Jul 2026 15:48:06 +1000
++Subject: [PATCH] fserve: validate num_chars against encoding array size in
++ fs_read_glyphs
 +
-+import json
-+import os
-+import stat
-+import sys
-+import tempfile
-+from unittest.case import TestCase
++FS_QueryXExtents16 causes us to allocate the encoding[] array, later
++during the FS_QueryXBitmaps16 reply handling we fill in that array.
++There is no verification that the allocation is large enough, a
++malicious font server could send us a small numExtents and a
++large num_chars to force underallocation and OOB read/rwrite.
 +
-+import oe.license_finder as lf
++A regression test is included that constructs a crafted
++FS_QueryXBitmaps16 reply with num_chars > num_encoding and verifies
++the library rejects it.
 +
-+COMMON_LICENSE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "..", "..",
-+                                  "files", "common-licenses")
++CVE-2026-59679
 +
++Found-by: Zhixi "Jace" Sun, independent security researcher
++Assisted-by: Claude:claude-opus-4-6
++Signed-off-by: Peter Hutterer <peter.hutterer@who-t.net>
++Part-of: <https://gitlab.freedesktop.org/xorg/lib/libxfont/-/merge_requests/36>
 +
-+class Datastore:
-+    """Just enough of a datastore for license_finder."""
-+    def __init__(self, **values):
-+        self.values = values
++Dropped makefile and test changes during backport.
 +
-+    def getVar(self, name, expand=True):
-+        return self.values.get(name)
++CVE: CVE-2026-59679
++Upstream-Status: Backport [https://gitlab.freedesktop.org/xorg/lib/libxfont/-/commit/668fea81f40bcb48ec67fb55d0b851049d265290]
++Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
++---
++ src/fc/fserve.c    | 22 ++++++++++++++++++++++
++ src/fc/fservestr.h |  1 +
++ 2 files changed, 23 insertions(+)
 +
-+    def expand(self, s):
-+        return s
++diff --git a/src/fc/fserve.c b/src/fc/fserve.c
++index c676234..027f71d 100644
++--- a/src/fc/fserve.c
+++++ b/src/fc/fserve.c
++@@ -1097,6 +1097,7 @@ fs_read_extent_info(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
++ 	return AllocError;
++     }
++     fsfont->encoding = pCI;
+++    fsfont->num_encoding = numExtents;
++     if (haveInk)
++ 	fsfont->inkMetrics = pCI + numExtents;
++     else
++@@ -2003,6 +2004,17 @@ fs_read_glyphs(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
++     {
++ 	minchar = 0;
++ 	maxchar = rep->num_chars;
+++
+++	/* Reject replies where num_chars exceeds the encoding array
+++	   size allocated in fs_read_extent_info() to prevent
+++	   out-of-bounds access on encoding[]. */
+++	if (rep->num_chars > (CARD32)fsdata->num_encoding)
+++	{
+++	    ErrorF("fserve: num_chars (%u) > num_encoding (%d)\n",
+++		   (unsigned) rep->num_chars, fsdata->num_encoding);
+++	    err = AllocError;
+++	    goto bail;
+++	}
++     }
++ 
++     off_adr = (char *)ppbits;
++@@ -2024,6 +2036,16 @@ fs_read_glyphs(FontPathElementPtr fpe, FSBlockDataPtr blockrec)
++     for (i = 0; i < rep->num_chars; i++)
++     {
++ 	memcpy(&local_off, off_adr, SIZEOF(fsOffset32));	/* align it */
+++	/* Bounds-check minchar against the encoding array size to
+++	   prevent out-of-bounds access from a malicious font server
+++	   reply with more num_chars than num_extents. */
+++	if (minchar >= (unsigned long)fsdata->num_encoding)
+++	{
+++	    ErrorF("fserve: glyph index %lu >= num_encoding (%d)\n",
+++		   minchar, fsdata->num_encoding);
+++	    err = AllocError;
+++	    goto bail;
+++	}
++ 	if (blockrec->type == FS_OPEN_FONT ||
++ 	    fsdata->encoding[minchar].bits == &_fs_glyph_requested)
++ 	{
++diff --git a/src/fc/fservestr.h b/src/fc/fservestr.h
++index 29ae46e..da95e41 100644
++--- a/src/fc/fservestr.h
+++++ b/src/fc/fservestr.h
++@@ -43,6 +43,7 @@ typedef struct _fs_glyph {
++ typedef struct _fs_font {
++     CharInfoPtr pDefault;
++     CharInfoPtr encoding;
+++    int		num_encoding;
++     CharInfoPtr inkMetrics;
++     FSGlyphPtr	glyphs;
++ }           FSFontRec, *FSFontPtr;
++-- 
++2.50.1
 +
-+
-+def datastore():
-+    return Datastore(COMMON_LICENSE_DIR=os.path.normpath(COMMON_LICENSE_DIR), LICENSE_PATH="", BBPATH="")
-+
-+
-+class TempDirTestCase(TestCase):
-+    def setUp(self):
-+        self.tmp = tempfile.TemporaryDirectory()
-+        self.addCleanup(self.tmp.cleanup)
-+
-+    def write(self, name, text):
-+        path = os.path.join(self.tmp.name, name)
-+        os.makedirs(os.path.dirname(path), exist_ok=True)
-+        with open(path, "w") as f:
-+            f.write(text)
-+        return path
-+
-+
-+class TestCrunch(TempDirTestCase):
-+    def test_no_license_text(self):
-+        # Only a copyright line, like common-licenses/Proprietary only a title
-+        path = self.write("COPYRIGHT", "Copyright (c) 2026 Example Corp.\nAll rights reserved.\n")
-+        self.assertIsNone(lf._crunch_license(path))
-+        self.assertIsNone(lf._crunch_license(os.path.join(COMMON_LICENSE_DIR, "Proprietary")))
-+        self.assertIsNotNone(lf._crunch_license(os.path.join(COMMON_LICENSE_DIR, "MIT")))
-+
-+    def test_no_match_on_empty_text(self):
-+        path = self.write("COPYRIGHT", "Copyright (c) 2026 Example Corp.\n")
-+        self.assertNotIn(None, lf._crunch_known_licenses(datastore()))
-+        [(node, _, _)] = lf.match_licenses([path], self.tmp.name, datastore())
-+        self.assertEqual(node.to_string(), "Unknown")
-+
-+
-+class TestFindLicenseFiles(TempDirTestCase):
-+    def test_nearest_directory(self):
-+        # A module with its own license and one for code taken from Go
-+        self.write("mod/LICENSE", "MIT\n")
-+        self.write("mod/GO_LICENSE", "BSD-3-Clause\n")
-+        self.write("mod/pkg/file.go", "package pkg\n")
-+        top = os.path.join(self.tmp.name, "mod")
-+        found = lf.find_license_files(top, True, os.path.join(top, "pkg"))
-+        self.assertEqual(sorted(os.path.basename(f) for f in found), ["GO_LICENSE", "LICENSE"])
-+
-+    def test_nearest_directory_only(self):
-+        self.write("mod/LICENSE", "MIT\n")
-+        self.write("mod/pkg/LICENSE", "BSD-3-Clause\n")
-+        top = os.path.join(self.tmp.name, "mod")
-+        found = lf.find_license_files(top, True, os.path.join(top, "pkg"))
-+        self.assertEqual(found, [os.path.join(top, "pkg", "LICENSE")])
-+
-+
-+class TestLicensecheckExpression(TestCase):
-+    available = {"Apache-2.0", "BSD-3-Clause", "GPL-2.0-only", "GPL-2.0-or-later", "MIT", "MPL-2.0"}
-+
-+    def expression(self, percent, ids, text=""):
-+        result = {"percent": percent,
-+                  "matches": [{"id": i, "start": 0, "end": len(text)} for i in ids]}
-+        return lf._licensecheck_expression(result, text, self.available, 80.0)[0]
-+
-+    def test_choice(self):
-+        # As in github.com/spdx/tools-golang, the choice spans two lines
-+        text = ("may be used, at your option,\nunder either:\n* Apache\n"
-+                "* GPL version 2, or (at your option) any later version")
-+        self.assertEqual(self.expression(99, ["Apache-2.0", "GPL-2.0"], text),
-+                         "Apache-2.0 OR GPL-2.0-or-later")
-+
-+    def test_gpl_later_is_no_choice(self):
-+        text = "or (at your option) any later version"
-+        self.assertEqual(self.expression(95, ["MIT", "GPL-2.0"], text), "GPL-2.0-or-later AND MIT")
-+
-+    def test_gpl_only(self):
-+        self.assertEqual(self.expression(99, ["GPL-2.0"], "version 2 of the License"), "GPL-2.0-only")
-+
-+    def test_partial_coverage(self):
-+        # A list of third-party licenses: all of them, never a choice
-+        text = "licensed under either of the licenses below"
-+        self.assertEqual(self.expression(74, ["MIT", "Apache-2.0", "MPL-2.0"], text),
-+                         "Apache-2.0 AND MIT AND MPL-2.0")
-+
-+    def test_no_text(self):
-+        self.assertIsNone(self.expression(95, ["Zlib"]))
-+        self.assertIsNone(self.expression(0, []))
-+
-+    def test_urls_are_not_licenses(self):
-+        result = {"percent": 90, "matches": [{"id": "MIT", "start": 0, "end": 10, "url": True}]}
-+        self.assertIsNone(lf._licensecheck_expression(result, "", self.available, 80.0)[0])
-+
-+
-+class TestScanLicenses(TempDirTestCase):
-+    def licensecheck(self):
-+        """A licensecheck that finds nothing, as for texts it does not know."""
-+        path = self.write("licensecheck", "#!%s\nimport json, sys\n"
-+                          "for f in sys.argv[1:]:\n"
-+                          "    print(json.dumps({'file': f, 'percent': 0, 'matches': []}))\n"
-+                          % sys.executable)
-+        os.chmod(path, os.stat(path).st_mode | stat.S_IXUSR)
-+        return path
-+
-+    def scan(self, text):
-+        path = self.write("LICENSE", text)
-+        node, _ = lf.scan_licenses([path], self.licensecheck(), datastore())[path]
-+        return node.to_string() if node else None
-+
-+    def test_spdx_header(self):
-+        self.assertEqual(self.scan("SPDX-License-Identifier: Apache-2.0 OR MIT\n"), "Apache-2.0 OR MIT")
-+        self.assertEqual(self.scan("`SPDX-License-Identifier: MPL-2.0 AND BSD-3-Clause`\n"),
-+                         "MPL-2.0 AND BSD-3-Clause")
-+
-+    def test_public_domain(self):
-+        self.assertEqual(self.scan("All of the code has been dedicated to the public domain.\n"),
-+                         "LicenseRef-PD")
-+        self.assertEqual(self.scan("All these files have been put\ninto the public domain.\n"),
-+                         "LicenseRef-PD")
-+
-+    def test_unknown(self):
-+        self.assertIsNone(self.scan("Copyright (c) Example. See LICENSE for the full license text.\n"))
+diff --git a/meta/recipes-graphics/xorg-lib/libxfont_1.5.4.bb b/meta/recipes-graphics/xorg-lib/libxfont_1.5.4.bb
+index 5f1af82ac4..01f0521345 100644
+--- a/meta/recipes-graphics/xorg-lib/libxfont_1.5.4.bb
++++ b/meta/recipes-graphics/xorg-lib/libxfont_1.5.4.bb
+@@ -22,6 +22,7 @@ BBCLASSEXTEND = "native"
+ SRC_URI += "file://CVE-2026-56001.patch \
+             file://CVE-2026-56002.patch \
+             file://CVE-2026-56003.patch \
++            file://CVE-2026-59679.patch \
+            "
+ 
+ SRC_URI[md5sum] = "16eaf156edd79b68038b6a7c44aa9e9b"
 -- 
-2.56.1
+2.50.1
 
