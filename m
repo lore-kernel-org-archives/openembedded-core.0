@@ -1,40 +1,41 @@
-Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5475.1796105136997206428
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5476.1796105137074369578
  for <openembedded-core@lists.openembedded.org>;
  Mon, 30 Nov 2026 22:05:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=SL9mm0OD;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=kN1A3166;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a230356875-6e0ace09-774e-4e45-bda7-95e08c3e354d-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=VTXghVjE;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=INtVQynz;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a23035683e-e0bbad4f-e8c6-414b-9f80-ab926f675991-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796105136;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=kGej/4VOOFCx5/T0lMWg4XGCqUeM1T6wICaOZQh5gI8=;
-	b=SL9mm0ODHzutdzGa9SnAOaYrl6ypxJeQE6EVAC6kmuaMH/WrUhulgbYTxqVplCXz
-	GoO30bJiT3kKvswdnX92MiJDl93ottdn6L5HFrXVXSKRJatwVYIpCU3N9htxFByQ01/
-	hnDHPL+fHQKTDAA/XuyCtKlVsxkw7Qq+ap9XTAw0=
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=DeQfRqvXftU1gEY2k96I3faIuGGUBEn9WjDYX2rexMg=;
+	b=VTXghVjEkTk8NPnjEl7guRxFmyJof+keY8gDz7WDnDmSHiqnRDraxMqJeNSWQPqt
+	Py7mpyWYzZGGorgX3RRLWgN+E9SBqk104M+walLXD39eDi3FIT89ufFaIkMoPwR+Uay
+	TOasCBJlhXr7aUScnHlYBRZ6nfuQPBEdBSifyjkc=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796105136;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=kGej/4VOOFCx5/T0lMWg4XGCqUeM1T6wICaOZQh5gI8=;
-	b=kN1A3166vuKmsdLZnj/yoAmlKgGBW9im9auH+cT9quc1VLbuM1Or0rxUdfGMUndJ
-	+QKYgH9re01Pn/Zs7Vc4X02y02d2YGi43IiyW6aschXd8oXfsoa2LwrfAisW8uthKu1
-	o/h/VaeXav2oZeWuM1R5AmGUOH4utDpKEuXmslLw=
-Content-Type: multipart/mixed; boundary="===============5830824458588758051=="
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=DeQfRqvXftU1gEY2k96I3faIuGGUBEn9WjDYX2rexMg=;
+	b=INtVQynzt2Fqpdy4txfCEMs+xpNzg91DrWaqqg5WW7OJSNF/gxJvk3F/yvlugcfO
+	eyd4IRzcGi6xPE/o9b7lK8d/gpWtiqDl2E8JWWodS3COE4ph+SzQ7V626/zZpXP4HGw
+	tVFQa007M6aGsYd5lSE1D7hHvNzERsoqCFcJ4KGc=
+Content-Type: multipart/mixed; boundary="===============2394067402562806864=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] tcf-agent: upgrading to 1.11.2 SUCCEEDED
-Message-ID: <010101a230356875-6e0ace09-774e-4e45-bda7-95e08c3e354d-000000@us-west-2.amazonses.com>
+To: Anders Heimer <anders.heimer@est.tech>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] ca-certificates: upgrading to 20261130 FAILED
+Message-ID: <010101a23035683e-e0bbad4f-e8c6-414b-9f80-ab926f675991-000000@us-west-2.amazonses.com>
 Date: Tue, 1 Dec 2026 06:05:36 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.01-54.240.27.193
+X-SES-Outgoing: 2026.12.01-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:05:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251683
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251684
 
---===============5830824458588758051==
+--===============2394067402562806864==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,90 +43,103 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *tcf-agent* to *1.11.2* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *ca-certificates* to *20261130* has Failed (devtool error).
 
-Next steps:
-    - apply the patch: git am 0001-tcf-agent-upgrade-1.11.1-1.11.2.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
+Detailed error information:
 
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
+Running 'devtool upgrade' for recipe ca-certificates failed.
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 963 .bb files complete (0 cached, 963 parsed). 2014 targets, 43 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the x86_64 sysroot...done.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-0fbd7eb971959f6394ae3d564298abc29647ea00"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:0fbd7eb971959f6394ae3d564298abc29647ea00"
+meta-yocto-bsp       
+meta-poky            = "master:6ee74fbbe3a36dabb7f8f85ee10691eaf8aa3252"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 10 Local 10 Mirrors 0 Missed 0 Current 20 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2015 targets, 43 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-0fbd7eb971959f6394ae3d564298abc29647ea00"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:0fbd7eb971959f6394ae3d564298abc29647ea00"
+meta-yocto-bsp       
+meta-poky            = "master:6ee74fbbe3a36dabb7f8f85ee10691eaf8aa3252"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files: 100% |####################################| Time: 0:00:00
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Fetching http://deb.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20261130.tar.xz...
+INFO: Rebasing devtool onto 4b867fbec2817f05a5a0e8df8c85985211afbf5f
+WARNING: Command 'git rebase 4b867fbec2817f05a5a0e8df8c85985211afbf5f' failed:
+Auto-merging sbin/update-ca-certificates
+CONFLICT (content): Merge conflict in sbin/update-ca-certificates
+
+You will need to resolve conflicts in order to complete the upgrade.
+INFO: Using source tree as build directory since that would be the default for this recipe
+INFO: Upgraded source extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/ca-certificates
+INFO: New recipe is /srv/pokybuild/yocto-worker/auh/build/build/workspace/recipes/ca-certificates/ca-certificates_20261130.bb
+INFO: Changelog extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/ca-certificates.txt
+INFO: Changelog metadata written to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/ca-certificates.json
+
+
 
 Please review the attached files for further information and build/update failures.
 Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
 Regards,
 The Upgrade Helper
-
--- >8 --
-From f265f7393d17df008a333949fc0756a4adaead80 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Tue, 1 Dec 2026 05:53:21 +0000
-Subject: [PATCH] tcf-agent: upgrade 1.11.1 -> 1.11.2
-
----
- .../tcf-agent/{tcf-agent_1.11.1.bb => tcf-agent_1.11.2.bb}        | 0
- 1 file changed, 0 insertions(+), 0 deletions(-)
- rename meta/recipes-devtools/tcf-agent/{tcf-agent_1.11.1.bb => tcf-agent_1.11.2.bb} (100%)
-
-diff --git a/meta/recipes-devtools/tcf-agent/tcf-agent_1.11.1.bb b/meta/recipes-devtools/tcf-agent/tcf-agent_1.11.2.bb
-similarity index 100%
-rename from meta/recipes-devtools/tcf-agent/tcf-agent_1.11.1.bb
-rename to meta/recipes-devtools/tcf-agent/tcf-agent_1.11.2.bb
--- 
-2.47.1
-
-
---===============5830824458588758051==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-tcf-agent-upgrade-1.11.1-1.11.2.patch"
-
-RnJvbSBmMjY1ZjczOTNkMTdkZjAwOGEzMzM5NDlmYzA3NTZhNGFkYWVhZDgwIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNTo1MzoyMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHRj
-Zi1hZ2VudDogdXBncmFkZSAxLjExLjEgLT4gMS4xMS4yCgotLS0KIC4uLi90Y2YtYWdlbnQve3Rj
-Zi1hZ2VudF8xLjExLjEuYmIgPT4gdGNmLWFnZW50XzEuMTEuMi5iYn0gICAgICAgIHwgMAogMSBm
-aWxlIGNoYW5nZWQsIDAgaW5zZXJ0aW9ucygrKSwgMCBkZWxldGlvbnMoLSkKIHJlbmFtZSBtZXRh
-L3JlY2lwZXMtZGV2dG9vbHMvdGNmLWFnZW50L3t0Y2YtYWdlbnRfMS4xMS4xLmJiID0+IHRjZi1h
-Z2VudF8xLjExLjIuYmJ9ICgxMDAlKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29s
-cy90Y2YtYWdlbnQvdGNmLWFnZW50XzEuMTEuMS5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy90
-Y2YtYWdlbnQvdGNmLWFnZW50XzEuMTEuMi5iYgpzaW1pbGFyaXR5IGluZGV4IDEwMCUKcmVuYW1l
-IGZyb20gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3RjZi1hZ2VudC90Y2YtYWdlbnRfMS4xMS4xLmJi
-CnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvdGNmLWFnZW50L3RjZi1hZ2VudF8xLjEx
-LjIuYmIKLS0gCjIuNDcuMQoK
-
---===============5830824458588758051==
+--===============2394067402562806864==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+Content-Disposition: attachment; filename="ca-certificates-changelog.txt"
 
-packages/x86-64-v3-poky-linux/tcf-agent: SRC_URI changed from "git://gitlab.eclipse.org/eclipse/tcf/tcf.agent.git;protocol=https;branch=1.11;tag=1.11.1 file://tcf-agent.init file://tcf-agent.service" to "git://gitlab.eclipse.org/eclipse/tcf/tcf.agent.git;protocol=https;branch=1.11;tag=1.11.2 file://tcf-agent.init file://tcf-agent.service"
-packages/x86-64-v3-poky-linux/tcf-agent: PV changed from "1.11.1" to "1.11.2"
-packages/x86-64-v3-poky-linux/tcf-agent: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-dbg: PV changed from "1.11.1" to "1.11.2"
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-dbg: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-dev: PV changed from "1.11.1" to "1.11.2"
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-dev: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-doc: PV changed from "1.11.1" to "1.11.2"
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-doc: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-locale: PV changed from "1.11.1" to "1.11.2"
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-locale: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-src: PV changed from "1.11.1" to "1.11.2"
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-src: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-src: FILELIST: directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/ppc64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/ppc64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/riscv64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/riscv64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/x86_64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/x86_64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/microblaze64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/microblaze64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/i386/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/i386/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/sparc/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/sparc/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/riscv/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/riscv/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/arm
- /tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/arm/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/powerpc/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/powerpc/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/a64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/a64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/system/GNU/Linux/tcf -> /usr/src/debug/tcf-agent/1.11.2/system/GNU/Linux/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/microblaze/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/microblaze/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/tcf/http -> /usr/src/debug/tcf-agent/1.11.2/tcf/http, directory renamed /usr/src/debug/tcf-agent/1.11.1/tcf/framework -> /usr/src/debug/tcf-agent/1.11.2/tcf/framework, directory renamed /usr/src/debug/tcf-agent/1.11.1/tcf/services -> /usr/src/debug/tcf-agent/1.11.2/tcf/services, directory renamed /usr/src/debug/tcf-agent/1.11.1/tcf/main -> /usr/src/debug/tcf-agent/1.11.2/tcf/main
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-staticdev: PV changed from "1.11.1" to "1.11.2"
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-staticdev: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent: PV changed from "1.11.1" to "1.11.2"
-packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
+ca-certificates (20261130) unstable; urgency=medium
+  [ Andreas Beckmann ]
+  [ Julien Cristau ]
+ -- Julien Cristau <jcristau@debian.org>  Mon, 30 Nov 2026 12:24:49 +0100
 
---===============5830824458588758051==--
+--===============2394067402562806864==--
