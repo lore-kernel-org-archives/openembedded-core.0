@@ -1,239 +1,133 @@
-Received: from gate.crashing.org (gate.crashing.org [63.228.1.57])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18943.1796151241749010037
+Received: from MW6PR02CU001.outbound.protection.outlook.com (MW6PR02CU001.outbound.protection.outlook.com [52.101.48.141])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.19366.1796152323528454116
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 10:54:02 -0800
+ Tue, 01 Dec 2026 11:12:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: kernel.crashing.org, ip: 63.228.1.57, mailfrom: mark.hatle@kernel.crashing.org)
-Received: from kernel.crashing.org (70-99-78-136.nuveramail.net [70.99.78.136] (may be forged))
-	by gate.crashing.org (8.18.1/8.18.1/Debian-2) with ESMTP id 6B1Is0De2263170
-	for <openembedded-core@lists.openembedded.org>; Tue, 1 Dec 2026 12:54:00 -0600
-Received: from [192.168.2.97] ([192.168.2.97])
-	by kernel.crashing.org (8.14.7/8.14.7) with ESMTP id 6B1Is0Kd023208
-	for <openembedded-core@lists.openembedded.org>; Tue, 1 Dec 2026 12:54:00 -0600
-Message-ID: <23140841-bb03-4edf-b97a-039428d5f9d2@kernel.crashing.org>
-Date: Tue, 1 Dec 2026 12:54:00 -0600
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [OE-core] [AUH] pseudo: upgrading to 1.99.3 FAILED
-To: openembedded-core@lists.openembedded.org
-References: <010101a230355e35-901a108b-93cd-4e79-9b57-98b60b47a5fe-000000@us-west-2.amazonses.com>
+ dkim=pass header.i=@inmusicbrands.com header.s=selector2 header.b=AfPp8kE4;
+ spf=pass (domain: inmusicbrands.com, ip: 52.101.48.141, mailfrom: jkeeping@inmusicbrands.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JLDYITsch7xeYzjli4zsxOaMsQmVpVIXyTFgcuntXGq7To2AyT/TKrZa+suW8HqyJqS2jF9wwnyPJDQsKvJxqW9/SLbf3RUW3WS0ee68z15TQltlNUjduW5TfiQp8uwW5MksL5JlVmyuVGc+uo9cu11RxcwfAzsSCByvLHJutGY6mTjvjasd9r1NU92W22b876oKQqRleG6rlJG2xa/foFkTermIwXwBUSQyrMnuxGNkMpad3YSHJ/eVhrXteJH74Sf5dGK7K4x9kUDS+eFRASLAoRGLuKnM1J3KKhLk6KeTVzW6pB6OJYdfCRmEeNHwYfdoJWAp4kzk7u528cZZHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kwh7dEDZx+NCECxwtOiCH8gEpxs7bKFRADfDDd/p8LQ=;
+ b=mmK15++HDlV10/PYGK4Ld/mPJxp0cyk+cDBdIMS+zKKSttp0qvwt0w1fvhzoEHWGwI9TJSf7a7cY/CZC+E9q3g8ucR/Da3II4VIWFYu9BfCtHrfOmNpDwsGu90hJgf9Wi8WZk4E9cjrKNxXYwODCcLSvP0MSqzYOkuwS0NLcAKWws3q0d0Z1jHci12Owi5ZmSs+MlX0m0kBy6we/wxpDeOflgeGYzZEXzaC4P8fVAAOVXdMs5D3p+VHucJsyyFL3w1qydW0btId/+a9SqvcXdGjasHRR5dsKlMaKhWbn+weLbz+IjI8y1Kev94O9xlw21acOH+xLW8SqFKRBLGE3fg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=inmusicbrands.com; dmarc=pass action=none
+ header.from=inmusicbrands.com; dkim=pass header.d=inmusicbrands.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=inmusicbrands.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kwh7dEDZx+NCECxwtOiCH8gEpxs7bKFRADfDDd/p8LQ=;
+ b=AfPp8kE4WcuMLc2OWQWvK4GgK45Dv9CTfl25bUNm4n2YZh/QGBqvGh5dc5HPGzScb5dc3C2BUrpTZnIZfgATfsg/9rZ4EDVgyEg+PuHs0NW/ze5aKe0mRoAWIUx6EHisIDDYGSzM5AOd2fe9nmszU0cLSrizsVtpXu9orGPQ8u8=
+Received: from IA3PR08MB10274.namprd08.prod.outlook.com
+ (2603:10b6:208:537::11) by SJ0PR08MB7831.namprd08.prod.outlook.com
+ (2603:10b6:a03:3d8::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 19:12:00 +0000
+Received: from IA3PR08MB10274.namprd08.prod.outlook.com
+ ([fe80::fa40:1ea3:1e72:703b]) by IA3PR08MB10274.namprd08.prod.outlook.com
+ ([fe80::fa40:1ea3:1e72:703b%3]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 19:11:58 +0000
+From: "Keeping, John" <jkeeping@inmusicbrands.com>
+To: "openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>
+CC: "Keeping, John" <jkeeping@inmusicbrands.com>
+Subject: [PATCH] classes/archiver: sort entries in tarballs
+Thread-Topic: [PATCH] classes/archiver: sort entries in tarballs
+Thread-Index: AQHdgcfV0Sk9P4SVak6bVWSjUnMikw==
+Date: Tue, 1 Dec 2026 19:11:57 +0000
+Message-ID: <20261201191155.1516034-1-jkeeping@inmusicbrands.com>
+Accept-Language: en-GB, en-US
 Content-Language: en-US
-From: Mark Hatle <mark.hatle@kernel.crashing.org>
-In-Reply-To: <010101a230355e35-901a108b-93cd-4e79-9b57-98b60b47a5fe-000000@us-west-2.amazonses.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=inmusicbrands.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: IA3PR08MB10274:EE_|SJ0PR08MB7831:EE_
+x-ms-office365-filtering-correlation-id: 511d467f-9c91-4cc8-5257-08df4fdef882
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|38070700021|10067099003|56012099006|261026121527099003|261021123027099003|261022075727099003|261021121427099003|261102123227099003|18002099003;
+x-microsoft-antispam-message-info: oU2Vn6Iwglv/9YpyXaKVAGS4alCflLMNsiu/U0GVmMgf8o1LF1UUn1yQmsm3/tfLjVDo1kD9tZ8GJx0ZxGlHIAq+N6RemwSroodIEjX8Z34FXGViWtsyy7gaSHhLKOVOkGRiRfS1sNCTOq+UXXvRCVM+fnlVWwUDt+TqIBxL5in9VyHXYFSfgDO4fuFbs2qckZ+npnIMVXn/LTxbs4L+B7vnUhbd9Npvfl/rHMgUJ8eoj68VojnjL9Sp5MuI/b4J2oO8znKDHvp3VZ9CAIhqD81ug+/cMFo5QSX8RjfXkXb6tx5VEkA995Nlj8RZ0YoUgCH37lib2g7hVqfEtMCYiGzFe32wj+02zJ4AgMtmaR65F1yNN1GA3XdkXgWcZqSClSNTauO8YnhEX72Hn+/OwJojIALIrewD9Zg28t+VS//6wXFiGdMRIbbDBCyzTtY2XUZuKew5mLIN+uDMdF1HzGNLKRO4jpfhV8L6u8sJZ8w6WqlC7zYZmUvWnKRQZurlza/2gP/GlylG5grJPbNcN/lAFETi8LneZZ/ZODZWaYCvrQrROxfqbhaMaOJWy4oaGa92olfn/VlYjzWLEfO6+7edkRCSDNKprwtZM/PaXlQc0PSsfhNdt9a5q/o4ea7pSQAokUYCDrDULm2KbZMAg0oKtwyrd8jrp1nSY3QZjlnK2VoGaLpxZ11oAXVWqLNAlEivHgsFFeMAjo/aHSlfMiF5avMzonWaOUHgzus2ZHs=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3PR08MB10274.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(38070700021)(10067099003)(56012099006)(261026121527099003)(261021123027099003)(261022075727099003)(261021121427099003)(261102123227099003)(18002099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?GNTsqo2Zfug94aBl2QIIrkXsVtj7zEN1cTUm9daytRLk5UBimJrBnhFQVe?=
+ =?iso-8859-1?Q?hEEvnMyl9p87hJWNjVlkEulsu95xA+98fwIrtyEtzNLsNDI5EZwnxKZeqO?=
+ =?iso-8859-1?Q?eGskRLdZV5jjtcCRggf4PJTI0ue9pzhGbLKdBhmlzhfyxnf7ZOW79POABF?=
+ =?iso-8859-1?Q?lezuVWQCMqcqi/kU5Fk0GyD0DwA4XmXaIRFzLq1rI7AqfYhWFGYFOMWseU?=
+ =?iso-8859-1?Q?P/QkU8SRiOSUH9IoSPOS7wudreZAUnP9CyKTDZd/TWdPgYFL8teARniESu?=
+ =?iso-8859-1?Q?F0zVC+VTlHPvmppAwqXOU4Q2N2TosfbZmyTEC4e4lHJo1Uhm7k8v7pCwCC?=
+ =?iso-8859-1?Q?74ix4fMqd/ucJrLwfVduEke/eKrRub4iw2X31QlozAgK2onWiZL3lSKk7y?=
+ =?iso-8859-1?Q?plcIfTy2zUBX/g/TgA2/ipTB27t7yKMJ4wCXlvfbfCWil83YnxPGP8HFo4?=
+ =?iso-8859-1?Q?aqEg3YL6zh3D7ZGgZfJGcDNBG/xRdNdf0y18InnrsajhXCZCYYSpwgJRKE?=
+ =?iso-8859-1?Q?HkQBg+3VnOdOzO8Gji/nYm8ZUiLmo3fzqGbxtE/jxJz3tEhh1zYEKXbotR?=
+ =?iso-8859-1?Q?AZbu9SkeKiFbAUn5x1OVON9pI828Ar9NvkZMPyLFUDW2jua/nt+spDhwRu?=
+ =?iso-8859-1?Q?PAiixhqViKhqYyJFVPFIph2H5022thUxGWED6m8STIh+5QaeS/IXLcpq3g?=
+ =?iso-8859-1?Q?/181/6yu3g0jx/wqK/YKHwJhbbXNzWvSMDdXfy3Gc1pYcmOSCaMBe++8fB?=
+ =?iso-8859-1?Q?9MkfK3tSUcvhgCVIUrCsUoyQhgmBOL3teRaOiCaqgx2uWp8pMm+4BJVU8E?=
+ =?iso-8859-1?Q?VcmHAqGAsI4sb0rzm+K8N6Tex8t3V6PUtYdWti+qHyyF9sqsBIGEkcsxuc?=
+ =?iso-8859-1?Q?1sEXCP9Hggq3yWy0X0uONP2MPl2zLPA8Zjji1ZYli7ft1/YkLuVfqmu8SZ?=
+ =?iso-8859-1?Q?qgZcKsqHOK34/zSgVts89UdH8ghR2rwPjYRu9gOYIKcrFj2LERT1Cr27U8?=
+ =?iso-8859-1?Q?+ErG43uM6t4stWjFGSwCipP9I73fzU7f/kdOiORCc2k9qA8EoFNwFYK6uw?=
+ =?iso-8859-1?Q?2qm4p2vrKejGZjAVP6M3h1z93BvGSLzRcaSFq+jgUO5qmQ5FE7KIMW9oNe?=
+ =?iso-8859-1?Q?ClrEEeHn34KPmYV/vDikQw2O5wK4khoNp1ibdReCdjinUTqERIkIr9+Ut8?=
+ =?iso-8859-1?Q?eiYZuNu4T5msh2vlug5qXI4R+KQRk7FUx7yuwFPNuVOVMXNlTUH1nJ5CAI?=
+ =?iso-8859-1?Q?26j8hfjEP+ntQWQp1qYOb9RH69EsisNlOXEkCkCHJwHmFjl+vsIxtuv4TR?=
+ =?iso-8859-1?Q?wz6548DvKyfFBTVezTcEOLeAyoYshhImczZVzxe49ZfdBtzqr3T4PKrA5I?=
+ =?iso-8859-1?Q?3eIpCwCej+ycoeQ+6PMPwQMcvzsKNCBm0MVpIbvvGY1C+sh5ssd6kLWO39?=
+ =?iso-8859-1?Q?EIB7TtzGsyiSaiiuNuogmrr/g+Y3pOAKFPU1mRcOvFNFV3sbd6LQz/I7M8?=
+ =?iso-8859-1?Q?icXzWIlamkAiLUbyakMQ68BoTzHI8wwyySpd2YuOr1zD2eihr0JH3XYKv9?=
+ =?iso-8859-1?Q?dBbO1J/GKWNxUx26v5it6YVuBlRVYi1qtUba7XqlYO1E3vsxFi/br72+/i?=
+ =?iso-8859-1?Q?Up6CAsFtI1/r9elgn8Zyk1pmByqdtefBVM6mFw/cxNS6F93NYRMKVFRVyT?=
+ =?iso-8859-1?Q?CGNRZ3mZ7rcC+IjlOEKmWvFTXTD24nO+Dv18yslSSB8XMsp4gAQYbeNtcC?=
+ =?iso-8859-1?Q?lN7CTpFHFYtI7HNzgSjlJCBgqtk30gusm1X3jvRm7ORLdKaGH0DakEABp3?=
+ =?iso-8859-1?Q?o683//MXng=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-OriginatorOrg: inmusicbrands.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR08MB10274.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 511d467f-9c91-4cc8-5257-08df4fdef882
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 19:11:58.0060
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 24507e43-fb7c-4b60-ab03-f78fafaf0a65
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: gMmTIwQMlARsIPFT4vGNwRZsW6MeyAPL8MI8D6sAa9H1t4kcpsMDwh4zTgkH3Rxc/J8AvPVo8UovHBSTL4I1VeCpkIj4g2fu95aZJqAobvs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR08MB7831
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 18:54:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251772
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 19:12:08 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251773
 
-A pull request to upgrade pseudo to 1.99.3 has already been sent.
-
---Mark
-
-On 12/1/26 12:05 AM, Auto Upgrade Helper via openembedded-core wrote:
-> Hello,
-> 
-> this email is a notification from the Auto Upgrade Helper
-> that the automatic attempt to upgrade the recipe(s) *pseudo* to *1.99.3* has Failed(do_compile).
-> 
-> Detailed error information:
-> 
-> do_compile failed
-> 
-> 
-> 
-> Next steps:
->      - apply the patch: git am 0001-pseudo-upgrade-1.99.0-1.99.3.patch
->      - check the changes to upstream patches and summarize them in the commit message,
->      - compile an image that contains the package
->      - perform some basic sanity tests
->      - amend the patch and sign it off: git commit -s --reset-author --amend
->      - send it to the appropriate mailing list
-> 
-> Alternatively, if you believe the recipe should not be upgraded at this time,
-> you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-> automatic upgrades would no longer be attempted.
-> 
-> Please review the attached files for further information and build/update failures.
-> Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
-> 
-> Regards,
-> The Upgrade Helper
-> 
-> -- >8 --
->>From a7c76d2a2d74d4877423d931025c6430921e061e Mon Sep 17 00:00:00 2001
-> From: Upgrade Helper <auh@yoctoproject.org>
-> Date: Tue, 1 Dec 2026 05:33:31 +0000
-> Subject: [PATCH] pseudo: upgrade 1.99.0 -> 1.99.3
-> 
-> Makefile.in: call this 1.99.3
-> test-glibc-symver: Add test for glibc version deps
-> ports/linux: pseudo_io_uring_seccomp: Fix strtol usage
-> AGENTS.md: Add rules around __isoc23_* funcs
-> Makefile.in: call this 1.99.2
-> Replace FASTOP with requests that don't wait for a reply
-> Send client requests over one shared datagram socket
-> pseudo_server: Log when running in a confined SELinux domain
-> ports/linux: Report SELinux as disabled under pseudo
-> README.security: Describe io_uring refusal and the host fallback
-> ports/linux: Refuse io_uring in the kernel rather than be bypassed by it
-> ports/linux/pseudo_wrappers: Report io_uring as unsupported in syscall()
-> openat2: Look at dirfd for an empty path
-> ports/linux: Pass an empty openat() path to the kernel
-> ports/linux: Wrap name_to_handle_at() and open_by_handle_at()
-> pseudo_client: Fail when the local state directory isn't writable
-> ports/linux/pseudo_wrappers: Fake seccomp strict mode in syscall()
-> ports/linux/pseudo_wrappers: Fake seccomp filters set by prctl()
-> test-seccomp: Check that seccomp is never really enabled
-> ports/linux/pseudo_wrappers: Report Landlock as unsupported
-> pseudo_client: Connect to the server without changing directory
-> test-landlock: Add a Landlock sandbox test
-> Wrap execvpe(), fexecve() and execveat()
-> wrappers: Don't re-block signals in nested wrapper calls
-> pseudo_util: Skip unneeded lstat calls when canonicalizing paths
-> configure: Fix the --enable-profiling default
-> doc: Update README and doc/ to match the code
-> configure: Require GCC 5 or later
-> ports/linux: Don't require <linux/mount.h>
-> pseudo.1: Update to match the current code
-> pseudo_util: Write the event log to PSEUDO_EVLOG_FILE
-> pseudo: List -p in the usage message
-> pseudo_util: Fix the date format in the event log dump
-> AGENTS.md: Add to assist future developers
-> pseudo_util: Make -v and numeric PSEUDO_DEBUG add debug flags
-> pseudo: Fix the -k severity option
-> pseudo_util: Store PSEUDO_SEVERITY as severity names
-> pseudo_server: Set highest_client to the new client when growing
-> pseudo_server: Lower highest_client when the highest client closes
-> configure: Fix --disable-* options
-> pseudo_server: Always use epoll
-> pseudo_server: Drop an idle client when out of file descriptors
-> pseudo_server: Skip events for clients closed earlier in the batch
-> ports/linux: Drop redundant PSEUDO_LINK_SYMLINK_BEHAVIOR override
-> ports/common/subports: Show the unknown OS name in the error
-> pseudo_util: Remove stale with_libpseudo() comment
-> Replace #if 0 strerror() debug messages with a comment
-> Remove unused #if 0 debug code
-> patches/yocto-older-glibc-symbols.patch: Update to latest YP version
-> ports: Let the port define how pseudo stats files
-> ports/unix: Remove guts overridden by the Linux port
-> ports: Remove PSEUDO_NO_REAL_AT_FUNCTIONS
-> test-parallel-ops: Add a parallel create/rename/link/chmod test
-> ports: check created files under the path lock before recording them
-> ports: hold the path lock in create and metadata wrappers
-> pseudo_client: serialize path changes across clients
-> Makefile.in: Declare 1.99.1
-> README.security: Add information specific to file/process security
-> test-chroot-proc-dev: Add /proc and /dev within a chroot test
-> test-proc-fd: Add a stale directory descriptor case
-> pseudo_client.h: remove dangling pseudo_client_fdpath declaration
-> pseudo_client: resolve /proc/<pid>/fd/<n> to the descriptor
-> makewrappers: Allow the wrapper architecture to be set for cross builds
-> makewrappers: Change 'Warning' to 'Info'
-> makewrappers: Don't generate unused _int paths with noignore_path
-> ports: Remove Darwin (macOS) support
-> test: Skip open_tree tests when the function or syscall is unavailable
-> ports/linux/guts: Fix uninitialized pseudo_path in open_tree wrappers
-> ---
->   .../pseudo/files/older-glibc-symbols.patch    | 57 -------------------
->   meta/recipes-devtools/pseudo/pseudo_git.bb    |  5 +-
->   2 files changed, 3 insertions(+), 59 deletions(-)
->   delete mode 100644 meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-> 
-> diff --git a/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch b/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-> deleted file mode 100644
-> index f42b32b8d9..0000000000
-> --- a/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-> +++ /dev/null
-> @@ -1,57 +0,0 @@
-> -If we link against a newer glibc 2.34 and then try and our LD_PRELOAD is run against a
-> -binary on a host with an older libc, we see symbol errors since in glibc 2.34, pthread
-> -and dl are merged into libc itself.
-> -
-> -We need to use the older form of linking so use glibc binaries from an older release
-> -to force this. We only use minimal symbols from these anyway.
-> -
-> -pthread_atfork is problematic, particularly on arm so use the internal glibc routine
-> -it maps too. This was always present in the main libc from 2.3.2 onwards.
-> -
-> -Yes this is horrible. Better solutions welcome.
-> -
-> -There is more info in the bug: [YOCTO #14521]
-> -
-> -Upstream-Status: Inappropriate [this patch is native and nativesdk]
-> -Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-> -
-> -Tweak library search order, make prebuilt lib ahead of recipe lib
-> -Signed-off-by: Hongxu Jia <hongxu.jia@windriver.com>
-> ----
-> - Makefile.in       | 2 +-
-> - pseudo_wrappers.c | 5 ++++-
-> - 2 files changed, 5 insertions(+), 2 deletions(-)
-> -
-> -diff --git a/Makefile.in b/Makefile.in
-> ---- a/Makefile.in
-> -+++ b/Makefile.in
-> -@@ -120,7 +120,7 @@ $(PSEUDODB): pseudodb.o $(SHOBJS) $(DBOBJS) pseudo_ipc.o | $(BIN)
-> - libpseudo: $(LIBPSEUDO)
-> -
-> - $(LIBPSEUDO): $(WRAPOBJS) pseudo_client.o pseudo_client_scanf.o pseudo_ipc.o $(SHOBJS) | $(LIB)
-> --	$(CC) $(CFLAGS) $(CFLAGS_PSEUDO) -shared -o $(LIBPSEUDO) \
-> -+	$(CC) $(CFLAGS)  -Lprebuilt/$(shell uname -m)-linux/lib/ $(CFLAGS_PSEUDO) -shared -o $(LIBPSEUDO) \
-> - 		pseudo_client.o pseudo_client_scanf.o pseudo_ipc.o \
-> - 		$(WRAPOBJS) $(SHOBJS) $(LDFLAGS) $(CLIENT_LDFLAGS)
-> -
-> -diff --git a/pseudo_wrappers.c b/pseudo_wrappers.c
-> ---- a/pseudo_wrappers.c
-> -+++ b/pseudo_wrappers.c
-> -@@ -100,10 +100,13 @@ static void libpseudo_atfork_child(void)
-> - 	pseudo_mutex_holder = 0;
-> - }
-> -
-> -+extern void *__dso_handle;
-> -+extern int __register_atfork (void (*) (void), void (*) (void), void (*) (void), void *);
-> -+
-> - static void
-> - _libpseudo_init(void) {
-> - 	if (!_libpseudo_initted)
-> --		pthread_atfork(NULL, NULL, libpseudo_atfork_child);
-> -+		__register_atfork (NULL, NULL, libpseudo_atfork_child, &__dso_handle == NULL ? NULL : __dso_handle);
-> -
-> - 	pseudo_getlock();
-> - 	pseudo_antimagic();
-> ---
-> -2.27.0
-> -
-> diff --git a/meta/recipes-devtools/pseudo/pseudo_git.bb b/meta/recipes-devtools/pseudo/pseudo_git.bb
-> index f8903dbb63..7bcefc0204 100644
-> --- a/meta/recipes-devtools/pseudo/pseudo_git.bb
-> +++ b/meta/recipes-devtools/pseudo/pseudo_git.bb
-> @@ -4,6 +4,7 @@ SRC_URI = "git://git.yoctoproject.org/pseudo;branch=master;protocol=https \
->              file://fallback-passwd \
->              file://fallback-group \
->              file://0001-makewrappers-Allow-the-wrapper-architecture-to-be-se.patch \
-> +           http://downloads.yoctoproject.org/mirror/sources/pseudo-prebuilt-2.33.tar.xz;subdir=${BB_GIT_DEFAULT_DESTSUFFIX}/prebuilt;name=prebuilt \
->              "
->   SRC_URI:append:class-native = " \
->       http://downloads.yoctoproject.org/mirror/sources/pseudo-prebuilt-2.33.tar.xz;subdir=${BB_GIT_DEFAULT_DESTSUFFIX}/prebuilt;name=prebuilt \
-> @@ -13,8 +14,8 @@ SRC_URI:append:class-nativesdk = " \
->       file://older-glibc-symbols.patch"
->   SRC_URI[prebuilt.sha256sum] = "ed9f456856e9d86359f169f46a70ad7be4190d6040282b84c8d97b99072485aa"
->   
-> -SRCREV = "75222afce8836d12e58b7e85c2dd6057518257a1"
-> -PV = "1.99.0+git"
-> +SRCREV = "c8277d3b5a2021e642b385c9a09c9f78c37a9c18"
-> +PV = "1.99.3"
->   
->   # largefile and 64bit time_t support adds these macros via compiler flags globally
->   # remove them for pseudo since pseudo intercepts some of the functions which will be
-> 
-> 
-> 
-> -=-=-=-=-=-=-=-=-=-=-=-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#251678): https://lists.openembedded.org/g/openembedded-core/message/251678
-> Mute This Topic: https://lists.openembedded.org/mt/122530334/3616948
-> Group Owner: openembedded-core+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [mark.hatle@kernel.crashing.org]
-> -=-=-=-=-=-=-=-=-=-=-=-
-> 
+Make source archives more reproducible by sorting tar entries by name.=0A=
+This provides a predictable sort order which does not depend on=0A=
+iteration order of any particular filesystem or system.=0A=
+=0A=
+Signed-off-by: John Keeping <jkeeping@inmusicbrands.com>=0A=
+---=0A=
+ meta/classes/archiver.bbclass | 2 +-=0A=
+ 1 file changed, 1 insertion(+), 1 deletion(-)=0A=
+=0A=
+diff --git a/meta/classes/archiver.bbclass b/meta/classes/archiver.bbclass=
+=0A=
+index 792e85445f..8353bfb061 100644=0A=
+--- a/meta/classes/archiver.bbclass=0A=
++++ b/meta/classes/archiver.bbclass=0A=
+@@ -422,7 +422,7 @@ def create_tarball(d, srcdir, suffix, ar_outdir):=0A=
+     bb.note('Creating %s' % tarname)=0A=
+     dirname =3D os.path.dirname(srcdir)=0A=
+     basename =3D os.path.basename(srcdir)=0A=
+-    tar_cmd =3D ["tar", "--exclude=3Dtemp", "--exclude=3Dpatches", "--excl=
+ude=3D.pc", '-cf', tarname, basename, '-I', compression_cmd]=0A=
++    tar_cmd =3D ["tar", "--exclude=3Dtemp", "--exclude=3Dpatches", "--excl=
+ude=3D.pc", '--sort=3Dname', '-cf', tarname, basename, '-I', compression_cm=
+d]=0A=
+     subprocess.check_call(tar_cmd, cwd=3Ddirname)=0A=
+ =0A=
+ # creating .diff.gz between source.orig and source=0A=
+-- =0A=
+2.56.1=0A=
+=0A=
