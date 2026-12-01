@@ -1,135 +1,150 @@
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20051.1796154998817600542
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.21040.1796157790726931166
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 11:56:39 -0800
+ Tue, 01 Dec 2026 12:43:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@baylibre.com header.s=google header.b=HSEOssnc;
- spf=pass (domain: baylibre.com, ip: 209.85.222.181, mailfrom: tgamblin@baylibre.com)
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f3c616c84so928380185a.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 11:56:38 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=VEryJUiH;
+ spf=pass (domain: gmail.com, ip: 74.125.82.43, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a3c08d6928so18792217c88.0
+        for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 12:43:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796154997; x=1796759797; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796157790; x=1796762590; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:to
          :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QAaIRi1I0Gw8DDEhBtzdNyNrd7+Nsvmex2PFyO0iarA=;
-        b=HSEOssncRkEgfYDvH5AI0S1ZWjPbBMLcwwW2J9+ylRAX/iVJbUve4rN6SG4Qb4871d
-         GTawjuTO9odqJKodo5nSoB1ggx9c7PCFySFCm54tCzWAjgCyZ0JtliyXfZNfM12eNMeG
-         hQWC8R7C+uEKA8i+uZdLVUnJHeYISnCHuxH0+FgAHqJY3pNT1+Ug0SWa+LRayqeO3bzA
-         QslYu2c0uwO+8yfra5c3pVNPcgpwkb1QR3jrmCUU+HaUaHuJucG47WOLIl92S82Yby5L
-         Rm0Ksa2I3yzfL+pA+0t02wp4VPCIrzXD+sZoEb0yNanJKgsl9h6bFlr0O4dEadN+k2Uz
-         bGPQ==
+        bh=OTRtL2f3IqyeFRQUv9vLsQ4171ZMKB44CncoJDkDrNw=;
+        b=VEryJUiHWiguowAMmmPRqliTCt/OWNxF6slqpo08hHP1FxO1Uyoq7le4qlBECMVbv/
+         smUCpY8RVuHtoWt6W2RdCxKIaNFxvwckt2311K2BBk4uVuq1GBgV2LSN4FKHY6zTYpBb
+         Q6uO2NASHaN7i+2FKc4bf4ZZtFrp0CbH7SkjKF7APdqjt/Ze2c6Fr4GgW84JMsWRAfDi
+         KjqJpPCmDeTQkI+eMlIWB9YXXNDktyCS3DZBgVU1P4mf6LsacvveAEzTd6cJb5XjbYSu
+         wZaLYubLb30/eq2F6wG5YIgiO66IkJ7LQLxDcPSjGmHVXrx47vSEPq/DOdFQLX9hcenx
+         pomQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796154997; x=1796759797;
+        d=1e100.net; s=20260707; t=1796157790; x=1796762590;
         h=content-transfer-encoding:mime-version:message-id:date:subject:to
          :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=QAaIRi1I0Gw8DDEhBtzdNyNrd7+Nsvmex2PFyO0iarA=;
-        b=jHll+tCTM+vWLJKKPwDoAQvzpih3tzM8Zwd5VzWhOdg12GPfsM6rzFulKCOmYREx6C
-         qC+LC7W9P3XOVzDRWGP0uBiiBPbruPUEgNLyYUUvEIAE+4+8AxXRY9m82mNO4uOLZVjg
-         Pq3U6s1Mu9X5BYRY6CVWeJlPz8axZmlEElZnIhA4IV25Tu/oWYBSStiCbnKEc5IjwZTT
-         r803OLi+xcI4sfwFFvhFgnbe0kky5FDgNdUWrvNK4C8aF9zC5+uw8jB+uDYVM1WIeMab
-         Ca1XC8YTK+WRtguagdmPqkhriz8KYZYg92/pVdjRzeg+qf6coFkTNKBQDvQcY9gvW5rF
-         SMYw==
-X-Gm-Message-State: APuU4Z819tPJjB7IpxHmcTW35qH3WZ/QlGKT64gf9QamFB/sHquFmzCu
-	KYvMps2BRR7diR++RBzFPjXMzqmE/KFZcy1jRq3Rcr+pU1c9uEuOV0PIS+zG6nAPiDzGQK6fcte
-	2fuXc
-X-Gm-Gg: AZFdTZdnNJ+xLsSlQT9R61N9/RGyu3jKMYmqKmo8siVbZQnikIBhlIOoS0fXgOtqdy0
-	JhtoAozfb16MLAJEFTIWcwPg5i/vTYkyQVAQyFfHVbZSIghYJiVhMiVaKXYD9zzvYVehmfElmeo
-	hY1ykcJSA2vUBZ0DV4wyQZeMJoojm8PqfjK2nKKKnNCLAiJvmwtskOybdQT31DmqXh/nbZ23FPr
-	RSBvx+ZvXHLxgPsNJ5ngd/HDrVfA7QadaKf8KJAKnTf9NGnZspIZjFxNXGgsX2vOzt8X1CzLbD9
-	qCQzd5AFKilbD3Xd4bTt9NWj2B5UmQNCKDQDP4nspHHApVc1QmOvDrV/KZlK6WLo3O+PCYhh//V
-	xZ/T93n5roH+4LlJfCjeJP7BslFTMd7mEHp2pyx06ejGw5h716ubjk+zhgUx0w0UbY+31aE5I3f
-	+vSclObo+mCBNrHUFoG9FPmMkHzYt9BmmisORii5kMVZ4CWuyVyIRybADxnQJ7ORzTHaOcSIiig
-	xseJDmPoYR6sEuq36jFmG4uVNXs5q6Urj2N4SNwgHDObBKOMasp7M9dWr54fX7iNSnNvozwLdyT
-	lHTguWwlT6X/8jY3WjjSdWyhxpWXPuWe/Vydhzjbh2OhKW9mDPQ0itYLbkGFiT2jDjryPSq//dN
-	6cf6NZANoe+TT54QghSBmlowxmOa5G8E=
-X-Received: by 2002:a05:620a:2949:b0:949:7de2:fe29 with SMTP id af79cd13be357-949bab0fbb9mr6445731585a.62.1796154997233;
-        Tue, 01 Dec 2026 11:56:37 -0800 (PST)
-Return-Path: <tgamblin@baylibre.com>
-Received: from megalith.oryx-coho.ts.net ([2001:1970:3847:e000:e8bd:ca0f:c232:9f10])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb4219c4sm2912886985a.41.2026.12.01.11.56.36
+        bh=OTRtL2f3IqyeFRQUv9vLsQ4171ZMKB44CncoJDkDrNw=;
+        b=BATtJQ/CALcU2klOH9jlkyrm9B9upNRs5sV1XIfk0DpGZvL2SmkBFQGWrsbsnfHu/o
+         YY2eegzzcPvDHbH55MOCTFJNxFIDqtiy8EhH1xsNwpMuYel7gJ4f35NqCfz09ClwKVag
+         L27bmMI1k+nqiqVYGijLaIJSp0Utpkxig8E/MmSUA+LUFgTSAM9K/q+mhMj28L8iHl6g
+         StMwlHs9DWk5U9Zeuoa1JjswdBri7CvhlyHaG/8KueT9lBhnchCtKz8Lp2tmyXPKwcXv
+         k4M0DhXUKvSEjjHhGcpD7DNArZTHgNMIKAA/XTfNc8jdPry42FpVGztwsWedE6y28lAD
+         VFaA==
+X-Gm-Message-State: APuU4Z+40Cw1ELy1hag5qaLxIQxbFl4jdlkAW+fnORbDBkhsB8sxwkBm
+	sCvPNLJbBw4pnc87gPDvkU7ul7r+kZDcXtrbsf6u6PmW1GkirrZCP6E4AcpAMeob
+X-Gm-Gg: AZFdTZcS9uE6vaU5mvRP4fMcGFUxjxbTpmA7JNbTZ/hjmM2pDHxdELKagPXjB8TITDd
+	jfvpQNZYfJWi1/XIZWeUwBQf5YJ1zZtob+gwVwm5IxUL6QvlvRj1PF1ByPKaC8jI20JQURIE74c
+	wqPF9/jEcpyqR85sZ37WTHhjaaZnAKCA3ZHNnoOSp7Hcs3/9T0/OrnQfWNdremSt9mhE3wqI4gI
+	EhqNyZHYCq9mb49jLUIOmIwxlm5ZPRF4EhiiJgn+wOjTWGtiSlncNNo/0/0mEwBkzd3jt/Dt5CB
+	lwBeCmk2hRF/BkIckL0JKb/TfDDn00R2jid60oYRhxEY73auYe8VXt7vMAI8L9IzJsETD33bmYl
+	D9x+SuG8b1wmIfFOJuG+tNt3O0cXYS6lOrjVn77ZXhKWF93K5OjxH2yzXLYrzTI/WdY2x/k7ppF
+	P9e1NG6CWAT2N9UxRBgyBoUxGmuQdKQF1njZ3rn0rbdtKokHXmzZtPEyaLZ/HxfjzxzijQBnu2p
+	v2Y843mH2A/R8OJ+ikzjNWjee15qv+58TlOFO/3etBH0G3fuhnb3cOK8rbx4GEN8UIkhdZXk8hs
+	faZGVHiIP2eyzJZiFqQwF+TlBKX9obUYREsjTGedO8MBiUSXTg384mqlSEsqpBy6Qojq9iwg64O
+	eRdQ9s2UwKxxkpQa5y7k3SFzqbWySZwLClANWO+LtX8h235OnoNzJ9LXea/NlGpBjFaPVf3JXaV
+	TeBkmTClOVtmB16REXog5sevrMAxMaiQdK+WKHNa7f0HRgEyhuQ0dp3xUXw2qXHK3DV71ME4Ubc
+	inVV1XxIyhxqV/tZ8ugPCkbuaDKrHLqCWjC6zcgyL3hPSVt/wCwbBsLeym33MHMlSkxL0Nml5Am
+	dza2
+X-Received: by 2002:a05:693c:8211:b0:36f:202c:48 with SMTP id 5a478bee46e88-3857045092emr39354066eec.14.1796157789425;
+        Tue, 01 Dec 2026 12:43:09 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm105444981eec.16.2026.12.01.12.43.08
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 11:56:36 -0800 (PST)
-From: Trevor Gamblin <tgamblin@baylibre.com>
+        Tue, 01 Dec 2026 12:43:08 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][PATCH] python3-more-itertools: skip test_primes()
-Date: Tue,  1 Dec 2026 14:56:35 -0500
-Message-ID: <20261201195635.91132-1-tgamblin@baylibre.com>
+Subject: [PATCH] libarchive: Fix intermittent bsdcpio test_option_c ptest failure
+Date: Tue,  1 Dec 2026 12:43:07 -0800
+Message-ID: <20261201204307.161117-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 19:56:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251774
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 20:43:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251775
 Content-Type: text/plain; charset="utf-8"
 
-test_primes() is an order of magnitude slower than the next slowest test
-we run (test_roundtrip()), making it vulnerable to timeouts when testing
-under heavy load. This test is using the more-itertools sieve() function
-to test primes between 1 and 100,000, working out to a little over 9500
-asserts. Skip it in run-ptest.
+test_option_c samples time(NULL) after creating its files and then
+asserts that their archived mtimes are not later than that. On
+qemuarm64 the file, symlink and directory can carry an mtime in the
+next second, so bsdcpio_test failed with three failed assertions in
+test_option_c. Backport the upstream fix that allows one second of
+skew, as test_format_newc already does.
 
-Example times for qemuriscv64 run (using a custom conftest.py to collect
-durations):
-
-|# 178.367s tests/test_recipes.py:PrimeFunctionTests.test_primes
-|# 12.819s tests/test_more.py:DiscreteFourierTransformTests.test_roundtrip
-|# 12.184s tests/test_recipes.py:PolynomialFromRootsTests.test_large
-|# 10.472s tests/test_more.py:ExtractTests.test_all_orderings
-|# 10.408s tests/test_recipes.py:RunningMedianTests.test_vs_statistics_median
-
-Results before:
-
-|============================================================================
-|Testsuite summary
-|# TOTAL: 20617
-|# PASS: 20617
-|# SKIP: 0
-|# XFAIL: 0
-|# FAIL: 0
-|# XPASS: 0
-|# ERROR: 0
-|DURATION: 261
-|END: /usr/lib/python3-more-itertools/ptest
-|2026-12-01T17:51
-
-and after:
-
-|============================================================================
-|Testsuite summary
-|# TOTAL: 11024
-|# PASS: 11024
-|# SKIP: 0
-|# XFAIL: 0
-|# FAIL: 0
-|# XPASS: 0
-|# ERROR: 0
-|DURATION: 85
-|END: /usr/lib/python3-more-itertools/ptest
-|2026-12-01T18:55
-
-[YOCTO #16422]
-
-Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/python3-more-itertools/run-ptest                 | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ ...e-second-of-mtime-skew-in-the-odc-te.patch | 48 +++++++++++++++++++
+ .../libarchive/libarchive_3.8.11.bb           |  1 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 meta/recipes-extended/libarchive/libarchive/0006-bsdcpio-allow-one-second-of-mtime-skew-in-the-odc-te.patch
 
-diff --git a/meta/recipes-devtools/python/python3-more-itertools/run-ptest b/meta/recipes-devtools/python/python3-more-itertools/run-ptest
-index b03a09d746..24989827c2 100644
---- a/meta/recipes-devtools/python/python3-more-itertools/run-ptest
-+++ b/meta/recipes-devtools/python/python3-more-itertools/run-ptest
-@@ -1,5 +1,7 @@
- #!/bin/sh
+diff --git a/meta/recipes-extended/libarchive/libarchive/0006-bsdcpio-allow-one-second-of-mtime-skew-in-the-odc-te.patch b/meta/recipes-extended/libarchive/libarchive/0006-bsdcpio-allow-one-second-of-mtime-skew-in-the-odc-te.patch
+new file mode 100644
+index 0000000000..923e0e9ea2
+--- /dev/null
++++ b/meta/recipes-extended/libarchive/libarchive/0006-bsdcpio-allow-one-second-of-mtime-skew-in-the-odc-te.patch
+@@ -0,0 +1,48 @@
++From dd64c2f9d2421bca6061ade4f7887245f27655ab Mon Sep 17 00:00:00 2001
++From: azhovan <azhovan@outlook.com>
++Date: Thu, 19 Nov 2026 17:21:26 +0100
++Subject: [PATCH] bsdcpio: allow one second of mtime skew in the odc test
++
++On Yocto qemuarm64, the file, symlink and directory in test_option_c
++can have mtimes later than the sampled time(NULL). The odc archive
++contains their on-disk mtimes, but all three upper-bound checks fail.
++
++Use the same one-second upper bound as test_format_newc.
++
++Upstream-Status: Backport [https://github.com/libarchive/libarchive/commit/dd64c2f9d2421bca6061ade4f7887245f27655ab]
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
++---
++ cpio/test/test_option_c.c | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++diff --git a/cpio/test/test_option_c.c b/cpio/test/test_option_c.c
++index 2414a4658b..537fa5cc58 100644
++--- a/cpio/test/test_option_c.c
+++++ b/cpio/test/test_option_c.c
++@@ -120,7 +120,7 @@ DEFINE_TEST(test_option_c)
++ 	    (unsigned int)dev);
++ 	assertEqualMem(e + 42, "000000", 6); /* rdev */
++ 	t = from_octal(e + 48, 11); /* mtime */
++-	assert(t <= now); /* File wasn't created in future. */
+++	assert(t <= now + 1);
++ 	assert(t >= now - 2); /* File was created w/in last 2 secs. */
++ 	assertEqualMem(e + 59, "000005", 6); /* Name size */
++ 	assertEqualMem(e + 65, "00000000012", 11); /* File size */
++@@ -146,7 +146,7 @@ DEFINE_TEST(test_option_c)
++ 		    from_octal(e + 6, 6));
++ 		assertEqualMem(e + 42, "000000", 6); /* rdev */
++ 		t = from_octal(e + 48, 11); /* mtime */
++-		assert(t <= now); /* File wasn't created in future. */
+++		assert(t <= now + 1);
++ 		assert(t >= now - 2); /* File was created w/in last 2 secs. */
++ 		assertEqualMem(e + 59, "000010", 6); /* Name size */
++ 		assertEqualMem(e + 65, "00000000004", 11); /* File size */
++@@ -182,7 +182,7 @@ DEFINE_TEST(test_option_c)
++ #endif
++ 
++ 	t = from_octal(e + 48, 11); /* mtime */
++-	assert(t <= now); /* File wasn't created in future. */
+++	assert(t <= now + 1);
++ 	assert(t >= now - 2); /* File was created w/in last 2 secs. */
++ 	assertEqualMem(e + 59, "000004", 6); /* Name size */
++ 	assertEqualMem(e + 65, "00000000000", 11); /* File size */
+diff --git a/meta/recipes-extended/libarchive/libarchive_3.8.11.bb b/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
+index 8300164df1..59863eb679 100644
+--- a/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
++++ b/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
+@@ -34,6 +34,7 @@ SRC_URI = "https://libarchive.org/downloads/libarchive-${PV}.tar.gz \
+            file://0003-archive_read-register_bidder-Allow-ARCHIVE_STATE_HEADER.patch \
+            file://0004-Convert-RPM-reader-into-a-proper-format.patch \
+            file://0005-Disable-RPM-filter-auto-bidding.patch \
++           file://0006-bsdcpio-allow-one-second-of-mtime-skew-in-the-odc-te.patch \
+            "
+ UPSTREAM_CHECK_URI = "https://www.libarchive.org/"
  
- # test_concurrent_consumers is a 100-thread stress test that times out under
--# qemu TCG emulation (~1700s on riscv), skip it
--pytest --automake -k 'not test_concurrent_consumers'
-+# qemu TCG emulation (~1700s on riscv), skip it.
-+# test_primes has a very long duration as well (~172s vs next closest
-+# test_roundtrip at ~12s on a 12-core Ryzen 7900), so disable it
-+pytest --automake -k 'not test_concurrent_consumers and not test_primes'
--- 
-2.56.1
-
