@@ -1,41 +1,40 @@
-Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5492.1796105134124986627
+Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5477.1796105137284215443
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 22:05:34 -0800
+ Mon, 30 Nov 2026 22:05:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=uuZ0aIn/;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=YPCjfMuR;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a230355d66-86f08bd2-cbf1-4d08-8e28-85e574c4a648-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=teE6kDat;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=W9JozUbQ;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a230356951-6b9f1044-69ac-44d5-a755-23ec78c7f27e-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796105133;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=aYxlymSN+13cP/mgz/Jrq9DoMF20Bi0KvB6PR74m/aU=;
-	b=uuZ0aIn/yK2nSBB75TI2a2LKST6WzRPuGVbgAL6uZiPNtcEYg4HvTUxsUjoHncAR
-	uEyY1ZZ2foi6sAiAPSW1xVDbiWouah7hO/aAwCVIrcoK0hy+l/44kuqEY2sAV3G2wXm
-	nq8eBGjH2zbi7CCJ36W9G958umTwd4R9V6xULi2M=
+	t=1796105136;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=nGVYOgKHtQbL/3XnNMo+bHebzhdBuAIqMxmbMwdOUA8=;
+	b=teE6kDatkbJyKODSQubsy3pinPbu3ToWIGYqH6S00OTYQkwP0Xvy9uWyY1B707jz
+	cOKMMNGqDQS19HIP1VG8t52TqWHRTIIVvvWtkXml8eNx2cZrOdg+sM1wgusze8R0pxx
+	fJQMeY+NDDlUdYn8eg3Pa2NQGgfIM6dlqmgPi83s=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796105133;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=aYxlymSN+13cP/mgz/Jrq9DoMF20Bi0KvB6PR74m/aU=;
-	b=YPCjfMuRZR/ta7bLuGrDDgNxcusCliOdqZWAB+6FhNKhNA6ANMxbEC0eZjy0rUwX
-	ykbpChOYNlKQSOygdtbHICdQdG0nHkKIHh3jWuTXlq+MI7v56hnjrTb010Jq8mL/8uC
-	xDpHuWZo3TAsyI6pPPD4A1C4/Sk1yGvuPYIMo/mo=
-Content-Type: multipart/mixed; boundary="===============9153477795221194501=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796105136;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=nGVYOgKHtQbL/3XnNMo+bHebzhdBuAIqMxmbMwdOUA8=;
+	b=W9JozUbQRXao/u4LmcmaSkhfw94rCa58Z8Q/G8HiAXBavi7e59B9Pv4NGLMLs9+7
+	B+hOG8W4xN/U/rlpzBci5lMASLa3CP4txHBcbsjYcLbFUIt1xiXSbX6OAyXyHgNeiXY
+	XbHmUh/jgTXPDNF/KQon9I4tdTX9wNBgRLMOHG4g=
+Content-Type: multipart/mixed; boundary="===============7846104555202318681=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Sumanth Gavini <sumanth.gavini@windriver.com>
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] ccache: upgrading to 4.14.4 SUCCEEDED
-Message-ID: <010101a230355d66-86f08bd2-cbf1-4d08-8e28-85e574c4a648-000000@us-west-2.amazonses.com>
-Date: Tue, 1 Dec 2026 06:05:33 +0000
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] gtk-doc: upgrading to 1.37.1 SUCCEEDED
+Message-ID: <010101a230356951-6b9f1044-69ac-44d5-a755-23ec78c7f27e-000000@us-west-2.amazonses.com>
+Date: Tue, 1 Dec 2026 06:05:36 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.01-54.240.27.192
+X-SES-Outgoing: 2026.12.01-54.240.27.30
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:05:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251679
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251685
 
---===============9153477795221194501==
+--===============7846104555202318681==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +42,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *ccache* to *4.14.4* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *gtk-doc* to *1.37.1* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-ccache-upgrade-4.14.3-4.14.4.patch
+    - apply the patch: git am 0001-gtk-doc-upgrade-1.37.0-1.37.1.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,305 +63,178 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 09d9360cf6fda76abe9fd9f218bf4554bb979b78 Mon Sep 17 00:00:00 2001
+From bab142bdf5fde9e60908a60d4287b7ff9f1692d0 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Tue, 1 Dec 2026 05:28:21 +0000
-Subject: [PATCH] ccache: upgrade 4.14.3 -> 4.14.4
+Date: Tue, 1 Dec 2026 06:01:52 +0000
+Subject: [PATCH] gtk-doc: upgrade 1.37.0 -> 1.37.1
 
-== Ccache 4.14.4
-Release date: 2026-11-30
-=== Bug fixes and improvements
-
-- Fixed tracking of headers included by indented MSVC include directives,
-  preventing stale direct mode hits if such headers change. +
-  [small]#_[contributed by Andreas Ringlstetter]_#
-
-- Fixed false cache hits when a macro definition changes in the source or a
-  header used to create an MSVC precompiled header with `/Yc`. +
-  [small]#_[contributed by Dirk Reinbach]_#
-- Made ccache fall back to MSVC for options that explicitly produce or consume
-  C++20 modules. Ccache also tracks IFC files in the working directory for
-  implicit imports. +
-  [small]#_[contributed by Chris Burr]_#
-
-- Made ccache fall back to the compiler for too hard MSVC option
-  `/dynamicdeopt`. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Fixed a bug where compiling with `-v` could report the include search paths
-  from an earlier compilation. This could cause CMake to detect the wrong
-  implicit include directories. +
-  [small]#_[contributed by Dmitry Sergeevich]_#
-
-- Ccache now preserves hyperlinks in GCC diagnostics. +
-  [small]#_[contributed by GitHub user Peter0x44 and Joel Rosdahl]_#
-
-- Fixed preprocessing with `prefix_command_cpp` and multiple `-arch` options. +
-  [small]#_[contributed by Andreas Ringlstetter]_#
-
-- Fixed compiler identification when ccache is used as a launcher and the
-  compiler path is itself a symlink or hard link to ccache. +
-  [small]#_[contributed by Andreas Winther and Joel Rosdahl]_#
-
-- Fixed fallback to the compiler when `DEPENDENCIES_OUTPUT`,
-  `SUNPRO_DEPENDENCIES` or the MSVC variables `CL` or `_CL_` are set. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Made ccache fall back to the compiler when converting an argument path
-  fails. Invalid character sequences count as bad compiler arguments and
-  other system errors during argument processing count as internal errors. +
-  [small]#_[contributed by GitHub user steve_cooks and Joel Rosdahl]_#
-
-- Fixed cache hits with `-o /dev/null` and `file_clone` or `hard_link` so they
-  leave the null device intact. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Ccache now updates the timestamps of files it clones or copies from the cache.
-  On Windows, it now sets file timestamps with subsecond precision. Both changes
-  help prevent unnecessary rebuilds. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Made ccache preserve successful compilations when serializing a result or
-  storing a raw file fails. This covers cases such as concurrent MSVC
-  compilations writing to the same `/sourceDependencies` output. +
-  [small]#_[contributed by Dirk Reinbach and Joel Rosdahl]_#
-
-- Fixed temporary file cleanup after failed local cache writes. +
-  [small]#_[contributed by Joel Rosdahl]_#
-
-- Made cache writes on Windows more reliable when antivirus or other software
-  briefly holds files open. Ccache replaces open files when Windows allows it
-  and retries renames on access or sharing errors. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Fixed error messages for failed renames and copies on Windows and prevented
-  a crash when Windows has no message for an error code. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-=== Test improvements
-
-- Fixed storage helper tests in working directories with long paths. +
-  [small]#_[contributed by Joel Rosdahl]_#
+GTK-Doc 1.37.1, 2026-11-30
+==========================
+- mkdb: Escape <> characters in annotations.
+- Translation updates.
 ---
- .../ccache/{ccache_4.14.3.bb => ccache_4.14.4.bb}               | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/ccache/{ccache_4.14.3.bb => ccache_4.14.4.bb} (93%)
+ .../0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch | 2 +-
+ meta/recipes-gnome/gtk-doc/files/no-clobber.patch               | 2 +-
+ meta/recipes-gnome/gtk-doc/files/pkg-config-native.patch        | 2 +-
+ .../gtk-doc/{gtk-doc_1.37.0.bb => gtk-doc_1.37.1.bb}            | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+ rename meta/recipes-gnome/gtk-doc/{gtk-doc_1.37.0.bb => gtk-doc_1.37.1.bb} (94%)
 
-diff --git a/meta/recipes-devtools/ccache/ccache_4.14.3.bb b/meta/recipes-devtools/ccache/ccache_4.14.4.bb
-similarity index 93%
-rename from meta/recipes-devtools/ccache/ccache_4.14.3.bb
-rename to meta/recipes-devtools/ccache/ccache_4.14.4.bb
-index b05058b20c..4aa27e7393 100644
---- a/meta/recipes-devtools/ccache/ccache_4.14.3.bb
-+++ b/meta/recipes-devtools/ccache/ccache_4.14.4.bb
-@@ -16,7 +16,7 @@ DEPENDS = "zstd fmt xxhash"
+diff --git a/meta/recipes-gnome/gtk-doc/files/0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch b/meta/recipes-gnome/gtk-doc/files/0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch
+index 1203b7e6ce..89cf8c3a2e 100644
+--- a/meta/recipes-gnome/gtk-doc/files/0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch
++++ b/meta/recipes-gnome/gtk-doc/files/0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch
+@@ -1,4 +1,4 @@
+-From e069b394874be4a8ce55ee0e50b08deb5633b358 Mon Sep 17 00:00:00 2001
++From 3b9a6874883807bb4158040ed36dc8bcbcb95cb4 Mon Sep 17 00:00:00 2001
+ From: Alexander Kanavin <alex.kanavin@gmail.com>
+ Date: Wed, 31 Aug 2016 16:44:46 +0300
+ Subject: [PATCH] Do not hardocode paths to perl/python in scripts.
+diff --git a/meta/recipes-gnome/gtk-doc/files/no-clobber.patch b/meta/recipes-gnome/gtk-doc/files/no-clobber.patch
+index 6c92920b55..f4c33132fb 100644
+--- a/meta/recipes-gnome/gtk-doc/files/no-clobber.patch
++++ b/meta/recipes-gnome/gtk-doc/files/no-clobber.patch
+@@ -1,4 +1,4 @@
+-From b2607b8ed3a3468fe3bae3b24577406feca1004f Mon Sep 17 00:00:00 2001
++From 900451504bbc149ec0ed5d9c1dce9bb8dd575b65 Mon Sep 17 00:00:00 2001
+ From: Ross Burton <ross.burton@intel.com>
+ Date: Wed, 21 Mar 2018 14:47:29 +0000
+ Subject: [PATCH] gtk-doc: don't regenerate gtk-doc in do_install
+diff --git a/meta/recipes-gnome/gtk-doc/files/pkg-config-native.patch b/meta/recipes-gnome/gtk-doc/files/pkg-config-native.patch
+index a3bef8af8e..b07f313676 100644
+--- a/meta/recipes-gnome/gtk-doc/files/pkg-config-native.patch
++++ b/meta/recipes-gnome/gtk-doc/files/pkg-config-native.patch
+@@ -1,4 +1,4 @@
+-From 2d704126396de04b99a4090e1f36ef7479748a81 Mon Sep 17 00:00:00 2001
++From 6fca33f17ee461c58f8954da9d9fcd0d315821bf Mon Sep 17 00:00:00 2001
+ From: Ross Burton <ross.burton@intel.com>
+ Date: Mon, 5 Sep 2016 22:25:44 +0100
+ Subject: [PATCH] Use native pkg-config when looking for gtk-doc.
+diff --git a/meta/recipes-gnome/gtk-doc/gtk-doc_1.37.0.bb b/meta/recipes-gnome/gtk-doc/gtk-doc_1.37.1.bb
+similarity index 94%
+rename from meta/recipes-gnome/gtk-doc/gtk-doc_1.37.0.bb
+rename to meta/recipes-gnome/gtk-doc/gtk-doc_1.37.1.bb
+index 52746a01f1..af17353927 100644
+--- a/meta/recipes-gnome/gtk-doc/gtk-doc_1.37.0.bb
++++ b/meta/recipes-gnome/gtk-doc/gtk-doc_1.37.1.bb
+@@ -15,7 +15,7 @@ PACKAGECONFIG[tests] = "-Dtests=true,-Dtests=false,glib-2.0"
  
- SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/${BP}.tar.gz"
+ EXTRA_OEMESON = "-Dyelp_manual=false -Dcheck_runtime_deps=false"
  
--SRC_URI[sha256sum] = "d50587abd5b787a7ba48cb1d76f7a4f09036e0181e742fc7383a8b154d73f0ba"
-+SRC_URI[sha256sum] = "8363eae5113ba3d11671fc71ef12f80bcd4c7fa68b5caf9a3ac184f8b9c03da1"
- 
- inherit cmake github-releases
- 
+-SRC_URI[archive.sha256sum] = "2facfb530ddcd20c03ed4758ef934e832626c393e2cacd23fc1249b7ed0e4246"
++SRC_URI[archive.sha256sum] = "2dfab35ba4568b979590af2a7694714ed964bffff0ae0e22a1b64e8d73ddbae0"
+ SRC_URI += "file://0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch \
+            file://no-clobber.patch \
+            "
 -- 
 2.47.1
 
 
---===============9153477795221194501==
+--===============7846104555202318681==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="gtk-doc-changelog.txt"
+
+GTK-Doc 1.37.1, 2026-11-30
+==========================
+- mkdb: Escape <> characters in annotations.
+- Translation updates.
+
+--===============7846104555202318681==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-ccache-upgrade-4.14.3-4.14.4.patch"
+ filename="0001-gtk-doc-upgrade-1.37.0-1.37.1.patch"
 
-RnJvbSAwOWQ5MzYwY2Y2ZmRhNzZhYmU5ZmQ5ZjIxOGJmNDU1NGJiOTc5Yjc4IE1vbiBTZXAgMTcg
+RnJvbSBiYWIxNDJiZGY1ZmRlOWU2MDkwOGE2MGQ0Mjg3YjdmZjlmMTY5MmQwIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNToyODoyMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGNj
-YWNoZTogdXBncmFkZSA0LjE0LjMgLT4gNC4xNC40Cgo9PSBDY2FjaGUgNC4xNC40ClJlbGVhc2Ug
-ZGF0ZTogMjAyNi0xMS0zMAo9PT0gQnVnIGZpeGVzIGFuZCBpbXByb3ZlbWVudHMKCi0gRml4ZWQg
-dHJhY2tpbmcgb2YgaGVhZGVycyBpbmNsdWRlZCBieSBpbmRlbnRlZCBNU1ZDIGluY2x1ZGUgZGly
-ZWN0aXZlcywKICBwcmV2ZW50aW5nIHN0YWxlIGRpcmVjdCBtb2RlIGhpdHMgaWYgc3VjaCBoZWFk
-ZXJzIGNoYW5nZS4gKwogIFtzbWFsbF0jX1tjb250cmlidXRlZCBieSBBbmRyZWFzIFJpbmdsc3Rl
-dHRlcl1fIwoKLSBGaXhlZCBmYWxzZSBjYWNoZSBoaXRzIHdoZW4gYSBtYWNybyBkZWZpbml0aW9u
-IGNoYW5nZXMgaW4gdGhlIHNvdXJjZSBvciBhCiAgaGVhZGVyIHVzZWQgdG8gY3JlYXRlIGFuIE1T
-VkMgcHJlY29tcGlsZWQgaGVhZGVyIHdpdGggYC9ZY2AuICsKICBbc21hbGxdI19bY29udHJpYnV0
-ZWQgYnkgRGlyayBSZWluYmFjaF1fIwotIE1hZGUgY2NhY2hlIGZhbGwgYmFjayB0byBNU1ZDIGZv
-ciBvcHRpb25zIHRoYXQgZXhwbGljaXRseSBwcm9kdWNlIG9yIGNvbnN1bWUKICBDKysyMCBtb2R1
-bGVzLiBDY2FjaGUgYWxzbyB0cmFja3MgSUZDIGZpbGVzIGluIHRoZSB3b3JraW5nIGRpcmVjdG9y
-eSBmb3IKICBpbXBsaWNpdCBpbXBvcnRzLiArCiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IENo
-cmlzIEJ1cnJdXyMKCi0gTWFkZSBjY2FjaGUgZmFsbCBiYWNrIHRvIHRoZSBjb21waWxlciBmb3Ig
-dG9vIGhhcmQgTVNWQyBvcHRpb24KICBgL2R5bmFtaWNkZW9wdGAuICsKICBbc21hbGxdI19bY29u
-dHJpYnV0ZWQgYnkgRGlyayBSZWluYmFjaF1fIwoKLSBGaXhlZCBhIGJ1ZyB3aGVyZSBjb21waWxp
-bmcgd2l0aCBgLXZgIGNvdWxkIHJlcG9ydCB0aGUgaW5jbHVkZSBzZWFyY2ggcGF0aHMKICBmcm9t
-IGFuIGVhcmxpZXIgY29tcGlsYXRpb24uIFRoaXMgY291bGQgY2F1c2UgQ01ha2UgdG8gZGV0ZWN0
-IHRoZSB3cm9uZwogIGltcGxpY2l0IGluY2x1ZGUgZGlyZWN0b3JpZXMuICsKICBbc21hbGxdI19b
-Y29udHJpYnV0ZWQgYnkgRG1pdHJ5IFNlcmdlZXZpY2hdXyMKCi0gQ2NhY2hlIG5vdyBwcmVzZXJ2
-ZXMgaHlwZXJsaW5rcyBpbiBHQ0MgZGlhZ25vc3RpY3MuICsKICBbc21hbGxdI19bY29udHJpYnV0
-ZWQgYnkgR2l0SHViIHVzZXIgUGV0ZXIweDQ0IGFuZCBKb2VsIFJvc2RhaGxdXyMKCi0gRml4ZWQg
-cHJlcHJvY2Vzc2luZyB3aXRoIGBwcmVmaXhfY29tbWFuZF9jcHBgIGFuZCBtdWx0aXBsZSBgLWFy
-Y2hgIG9wdGlvbnMuICsKICBbc21hbGxdI19bY29udHJpYnV0ZWQgYnkgQW5kcmVhcyBSaW5nbHN0
-ZXR0ZXJdXyMKCi0gRml4ZWQgY29tcGlsZXIgaWRlbnRpZmljYXRpb24gd2hlbiBjY2FjaGUgaXMg
-dXNlZCBhcyBhIGxhdW5jaGVyIGFuZCB0aGUKICBjb21waWxlciBwYXRoIGlzIGl0c2VsZiBhIHN5
-bWxpbmsgb3IgaGFyZCBsaW5rIHRvIGNjYWNoZS4gKwogIFtzbWFsbF0jX1tjb250cmlidXRlZCBi
-eSBBbmRyZWFzIFdpbnRoZXIgYW5kIEpvZWwgUm9zZGFobF1fIwoKLSBGaXhlZCBmYWxsYmFjayB0
-byB0aGUgY29tcGlsZXIgd2hlbiBgREVQRU5ERU5DSUVTX09VVFBVVGAsCiAgYFNVTlBST19ERVBF
-TkRFTkNJRVNgIG9yIHRoZSBNU1ZDIHZhcmlhYmxlcyBgQ0xgIG9yIGBfQ0xfYCBhcmUgc2V0LiAr
-CiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IERpcmsgUmVpbmJhY2hdXyMKCi0gTWFkZSBjY2Fj
-aGUgZmFsbCBiYWNrIHRvIHRoZSBjb21waWxlciB3aGVuIGNvbnZlcnRpbmcgYW4gYXJndW1lbnQg
-cGF0aAogIGZhaWxzLiBJbnZhbGlkIGNoYXJhY3RlciBzZXF1ZW5jZXMgY291bnQgYXMgYmFkIGNv
-bXBpbGVyIGFyZ3VtZW50cyBhbmQKICBvdGhlciBzeXN0ZW0gZXJyb3JzIGR1cmluZyBhcmd1bWVu
-dCBwcm9jZXNzaW5nIGNvdW50IGFzIGludGVybmFsIGVycm9ycy4gKwogIFtzbWFsbF0jX1tjb250
-cmlidXRlZCBieSBHaXRIdWIgdXNlciBzdGV2ZV9jb29rcyBhbmQgSm9lbCBSb3NkYWhsXV8jCgot
-IEZpeGVkIGNhY2hlIGhpdHMgd2l0aCBgLW8gL2Rldi9udWxsYCBhbmQgYGZpbGVfY2xvbmVgIG9y
-IGBoYXJkX2xpbmtgIHNvIHRoZXkKICBsZWF2ZSB0aGUgbnVsbCBkZXZpY2UgaW50YWN0LiArCiAg
-W3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IERpcmsgUmVpbmJhY2hdXyMKCi0gQ2NhY2hlIG5vdyB1
-cGRhdGVzIHRoZSB0aW1lc3RhbXBzIG9mIGZpbGVzIGl0IGNsb25lcyBvciBjb3BpZXMgZnJvbSB0
-aGUgY2FjaGUuCiAgT24gV2luZG93cywgaXQgbm93IHNldHMgZmlsZSB0aW1lc3RhbXBzIHdpdGgg
-c3Vic2Vjb25kIHByZWNpc2lvbi4gQm90aCBjaGFuZ2VzCiAgaGVscCBwcmV2ZW50IHVubmVjZXNz
-YXJ5IHJlYnVpbGRzLiArCiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IERpcmsgUmVpbmJhY2hd
-XyMKCi0gTWFkZSBjY2FjaGUgcHJlc2VydmUgc3VjY2Vzc2Z1bCBjb21waWxhdGlvbnMgd2hlbiBz
-ZXJpYWxpemluZyBhIHJlc3VsdCBvcgogIHN0b3JpbmcgYSByYXcgZmlsZSBmYWlscy4gVGhpcyBj
-b3ZlcnMgY2FzZXMgc3VjaCBhcyBjb25jdXJyZW50IE1TVkMKICBjb21waWxhdGlvbnMgd3JpdGlu
-ZyB0byB0aGUgc2FtZSBgL3NvdXJjZURlcGVuZGVuY2llc2Agb3V0cHV0LiArCiAgW3NtYWxsXSNf
-W2NvbnRyaWJ1dGVkIGJ5IERpcmsgUmVpbmJhY2ggYW5kIEpvZWwgUm9zZGFobF1fIwoKLSBGaXhl
-ZCB0ZW1wb3JhcnkgZmlsZSBjbGVhbnVwIGFmdGVyIGZhaWxlZCBsb2NhbCBjYWNoZSB3cml0ZXMu
-ICsKICBbc21hbGxdI19bY29udHJpYnV0ZWQgYnkgSm9lbCBSb3NkYWhsXV8jCgotIE1hZGUgY2Fj
-aGUgd3JpdGVzIG9uIFdpbmRvd3MgbW9yZSByZWxpYWJsZSB3aGVuIGFudGl2aXJ1cyBvciBvdGhl
-ciBzb2Z0d2FyZQogIGJyaWVmbHkgaG9sZHMgZmlsZXMgb3Blbi4gQ2NhY2hlIHJlcGxhY2VzIG9w
-ZW4gZmlsZXMgd2hlbiBXaW5kb3dzIGFsbG93cyBpdAogIGFuZCByZXRyaWVzIHJlbmFtZXMgb24g
-YWNjZXNzIG9yIHNoYXJpbmcgZXJyb3JzLiArCiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IERp
-cmsgUmVpbmJhY2hdXyMKCi0gRml4ZWQgZXJyb3IgbWVzc2FnZXMgZm9yIGZhaWxlZCByZW5hbWVz
-IGFuZCBjb3BpZXMgb24gV2luZG93cyBhbmQgcHJldmVudGVkCiAgYSBjcmFzaCB3aGVuIFdpbmRv
-d3MgaGFzIG5vIG1lc3NhZ2UgZm9yIGFuIGVycm9yIGNvZGUuICsKICBbc21hbGxdI19bY29udHJp
-YnV0ZWQgYnkgRGlyayBSZWluYmFjaF1fIwoKPT09IFRlc3QgaW1wcm92ZW1lbnRzCgotIEZpeGVk
-IHN0b3JhZ2UgaGVscGVyIHRlc3RzIGluIHdvcmtpbmcgZGlyZWN0b3JpZXMgd2l0aCBsb25nIHBh
-dGhzLiArCiAgW3NtYWxsXSNfW2NvbnRyaWJ1dGVkIGJ5IEpvZWwgUm9zZGFobF1fIwotLS0KIC4u
-Li9jY2FjaGUve2NjYWNoZV80LjE0LjMuYmIgPT4gY2NhY2hlXzQuMTQuNC5iYn0gICAgICAgICAg
-ICAgICB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigt
-KQogcmVuYW1lIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9jY2FjaGUve2NjYWNoZV80LjE0LjMuYmIg
-PT4gY2NhY2hlXzQuMTQuNC5iYn0gKDkzJSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2
-dG9vbHMvY2NhY2hlL2NjYWNoZV80LjE0LjMuYmIgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvY2Nh
-Y2hlL2NjYWNoZV80LjE0LjQuYmIKc2ltaWxhcml0eSBpbmRleCA5MyUKcmVuYW1lIGZyb20gbWV0
-YS9yZWNpcGVzLWRldnRvb2xzL2NjYWNoZS9jY2FjaGVfNC4xNC4zLmJiCnJlbmFtZSB0byBtZXRh
-L3JlY2lwZXMtZGV2dG9vbHMvY2NhY2hlL2NjYWNoZV80LjE0LjQuYmIKaW5kZXggYjA1MDU4YjIw
-Yy4uNGFhMjdlNzM5MyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2NjYWNoZS9j
-Y2FjaGVfNC4xNC4zLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9jY2FjaGUvY2NhY2hl
-XzQuMTQuNC5iYgpAQCAtMTYsNyArMTYsNyBAQCBERVBFTkRTID0gInpzdGQgZm10IHh4aGFzaCIK
-IAogU1JDX1VSSSA9ICIke0dJVEhVQl9CQVNFX1VSSX0vZG93bmxvYWQvdiR7UFZ9LyR7QlB9LnRh
-ci5neiIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gImQ1MDU4N2FiZDViNzg3YTdiYTQ4Y2IxZDc2
-ZjdhNGYwOTAzNmUwMTgxZTc0MmZjNzM4M2E4YjE1NGQ3M2YwYmEiCitTUkNfVVJJW3NoYTI1NnN1
-bV0gPSAiODM2M2VhZTUxMTNiYTNkMTE2NzFmYzcxZWYxMmY4MGJjZDRjN2ZhNjhiNWNhZjlhM2Fj
-MTg0ZjhiOWMwM2RhMSIKIAogaW5oZXJpdCBjbWFrZSBnaXRodWItcmVsZWFzZXMKIAotLSAKMi40
-Ny4xCgo=
+CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNjowMTo1MiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGd0
+ay1kb2M6IHVwZ3JhZGUgMS4zNy4wIC0+IDEuMzcuMQoKR1RLLURvYyAxLjM3LjEsIDIwMjYtMTEt
+MzAKPT09PT09PT09PT09PT09PT09PT09PT09PT0KLSBta2RiOiBFc2NhcGUgPD4gY2hhcmFjdGVy
+cyBpbiBhbm5vdGF0aW9ucy4KLSBUcmFuc2xhdGlvbiB1cGRhdGVzLgotLS0KIC4uLi8wMDAxLURv
+LW5vdC1oYXJkb2NvZGUtcGF0aHMtdG8tcGVybC1weXRob24taW4tc2NyaXB0cy5wYXRjaCB8IDIg
+Ky0KIG1ldGEvcmVjaXBlcy1nbm9tZS9ndGstZG9jL2ZpbGVzL25vLWNsb2JiZXIucGF0Y2ggICAg
+ICAgICAgICAgICB8IDIgKy0KIG1ldGEvcmVjaXBlcy1nbm9tZS9ndGstZG9jL2ZpbGVzL3BrZy1j
+b25maWctbmF0aXZlLnBhdGNoICAgICAgICB8IDIgKy0KIC4uLi9ndGstZG9jL3tndGstZG9jXzEu
+MzcuMC5iYiA9PiBndGstZG9jXzEuMzcuMS5iYn0gICAgICAgICAgICB8IDIgKy0KIDQgZmlsZXMg
+Y2hhbmdlZCwgNCBpbnNlcnRpb25zKCspLCA0IGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVj
+aXBlcy1nbm9tZS9ndGstZG9jL3tndGstZG9jXzEuMzcuMC5iYiA9PiBndGstZG9jXzEuMzcuMS5i
+Yn0gKDk0JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZ25vbWUvZ3RrLWRvYy9maWxlcy8w
+MDAxLURvLW5vdC1oYXJkb2NvZGUtcGF0aHMtdG8tcGVybC1weXRob24taW4tc2NyaXB0cy5wYXRj
+aCBiL21ldGEvcmVjaXBlcy1nbm9tZS9ndGstZG9jL2ZpbGVzLzAwMDEtRG8tbm90LWhhcmRvY29k
+ZS1wYXRocy10by1wZXJsLXB5dGhvbi1pbi1zY3JpcHRzLnBhdGNoCmluZGV4IDEyMDNiN2U2Y2Uu
+Ljg5Y2Y4YzNhMmUgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1nbm9tZS9ndGstZG9jL2ZpbGVz
+LzAwMDEtRG8tbm90LWhhcmRvY29kZS1wYXRocy10by1wZXJsLXB5dGhvbi1pbi1zY3JpcHRzLnBh
+dGNoCisrKyBiL21ldGEvcmVjaXBlcy1nbm9tZS9ndGstZG9jL2ZpbGVzLzAwMDEtRG8tbm90LWhh
+cmRvY29kZS1wYXRocy10by1wZXJsLXB5dGhvbi1pbi1zY3JpcHRzLnBhdGNoCkBAIC0xLDQgKzEs
+NCBAQAotRnJvbSBlMDY5YjM5NDg3NGJlNGE4Y2U1NWVlMGU1MGIwOGRlYjU2MzNiMzU4IE1vbiBT
+ZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSAzYjlhNjg3NDg4MzgwN2JiNDE1ODA0MGVkMzZkYzhi
+Y2JjYjk1Y2I0IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogQWxleGFuZGVyIEthbmF2
+aW4gPGFsZXgua2FuYXZpbkBnbWFpbC5jb20+CiBEYXRlOiBXZWQsIDMxIEF1ZyAyMDE2IDE2OjQ0
+OjQ2ICswMzAwCiBTdWJqZWN0OiBbUEFUQ0hdIERvIG5vdCBoYXJkb2NvZGUgcGF0aHMgdG8gcGVy
+bC9weXRob24gaW4gc2NyaXB0cy4KZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1nbm9tZS9ndGst
+ZG9jL2ZpbGVzL25vLWNsb2JiZXIucGF0Y2ggYi9tZXRhL3JlY2lwZXMtZ25vbWUvZ3RrLWRvYy9m
+aWxlcy9uby1jbG9iYmVyLnBhdGNoCmluZGV4IDZjOTI5MjBiNTUuLmY0YzMzMTMyZmIgMTAwNjQ0
+Ci0tLSBhL21ldGEvcmVjaXBlcy1nbm9tZS9ndGstZG9jL2ZpbGVzL25vLWNsb2JiZXIucGF0Y2gK
+KysrIGIvbWV0YS9yZWNpcGVzLWdub21lL2d0ay1kb2MvZmlsZXMvbm8tY2xvYmJlci5wYXRjaApA
+QCAtMSw0ICsxLDQgQEAKLUZyb20gYjI2MDdiOGVkM2EzNDY4ZmUzYmFlM2IyNDU3NzQwNmZlY2Ex
+MDA0ZiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gOTAwNDUxNTA0YmJjMTQ5ZWMwZWQ1
+ZDljMWRjZTliYjhkZDU3NWI2NSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IFJvc3Mg
+QnVydG9uIDxyb3NzLmJ1cnRvbkBpbnRlbC5jb20+CiBEYXRlOiBXZWQsIDIxIE1hciAyMDE4IDE0
+OjQ3OjI5ICswMDAwCiBTdWJqZWN0OiBbUEFUQ0hdIGd0ay1kb2M6IGRvbid0IHJlZ2VuZXJhdGUg
+Z3RrLWRvYyBpbiBkb19pbnN0YWxsCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZ25vbWUvZ3Rr
+LWRvYy9maWxlcy9wa2ctY29uZmlnLW5hdGl2ZS5wYXRjaCBiL21ldGEvcmVjaXBlcy1nbm9tZS9n
+dGstZG9jL2ZpbGVzL3BrZy1jb25maWctbmF0aXZlLnBhdGNoCmluZGV4IGEzYmVmOGFmOGUuLmIw
+N2YzMTM2NzYgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1nbm9tZS9ndGstZG9jL2ZpbGVzL3Br
+Zy1jb25maWctbmF0aXZlLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1nbm9tZS9ndGstZG9jL2Zp
+bGVzL3BrZy1jb25maWctbmF0aXZlLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSAyZDcwNDEy
+NjM5NmRlMDRiOTlhNDA5MGUxZjM2ZWY3NDc5NzQ4YTgxIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAw
+MQorRnJvbSA2ZmNhMzNmMTdlZTQ2MWM1OGY4OTU0ZGE5ZDlmY2QwZDMxNTgyMWJmIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQogRnJvbTogUm9zcyBCdXJ0b24gPHJvc3MuYnVydG9uQGludGVsLmNv
+bT4KIERhdGU6IE1vbiwgNSBTZXAgMjAxNiAyMjoyNTo0NCArMDEwMAogU3ViamVjdDogW1BBVENI
+XSBVc2UgbmF0aXZlIHBrZy1jb25maWcgd2hlbiBsb29raW5nIGZvciBndGstZG9jLgpkaWZmIC0t
+Z2l0IGEvbWV0YS9yZWNpcGVzLWdub21lL2d0ay1kb2MvZ3RrLWRvY18xLjM3LjAuYmIgYi9tZXRh
+L3JlY2lwZXMtZ25vbWUvZ3RrLWRvYy9ndGstZG9jXzEuMzcuMS5iYgpzaW1pbGFyaXR5IGluZGV4
+IDk0JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZ25vbWUvZ3RrLWRvYy9ndGstZG9jXzEuMzcu
+MC5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWdub21lL2d0ay1kb2MvZ3RrLWRvY18xLjM3LjEu
+YmIKaW5kZXggNTI3NDZhMDFmMS4uYWYxNzM1MzkyNyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVz
+LWdub21lL2d0ay1kb2MvZ3RrLWRvY18xLjM3LjAuYmIKKysrIGIvbWV0YS9yZWNpcGVzLWdub21l
+L2d0ay1kb2MvZ3RrLWRvY18xLjM3LjEuYmIKQEAgLTE1LDcgKzE1LDcgQEAgUEFDS0FHRUNPTkZJ
+R1t0ZXN0c10gPSAiLUR0ZXN0cz10cnVlLC1EdGVzdHM9ZmFsc2UsZ2xpYi0yLjAiCiAKIEVYVFJB
+X09FTUVTT04gPSAiLUR5ZWxwX21hbnVhbD1mYWxzZSAtRGNoZWNrX3J1bnRpbWVfZGVwcz1mYWxz
+ZSIKIAotU1JDX1VSSVthcmNoaXZlLnNoYTI1NnN1bV0gPSAiMmZhY2ZiNTMwZGRjZDIwYzAzZWQ0
+NzU4ZWY5MzRlODMyNjI2YzM5M2UyY2FjZDIzZmMxMjQ5YjdlZDBlNDI0NiIKK1NSQ19VUklbYXJj
+aGl2ZS5zaGEyNTZzdW1dID0gIjJkZmFiMzViYTQ1NjhiOTc5NTkwYWYyYTc2OTQ3MTRlZDk2NGJm
+ZmZmMGFlMGUyMmExYjY0ZThkNzNkZGJhZTAiCiBTUkNfVVJJICs9ICJmaWxlOi8vMDAwMS1Eby1u
+b3QtaGFyZG9jb2RlLXBhdGhzLXRvLXBlcmwtcHl0aG9uLWluLXNjcmlwdHMucGF0Y2ggXAogICAg
+ICAgICAgICBmaWxlOi8vbm8tY2xvYmJlci5wYXRjaCBcCiAgICAgICAgICAgICIKLS0gCjIuNDcu
+MQoK
 
---===============9153477795221194501==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="ccache-changelog.txt"
-
-== Ccache 4.14.4
-Release date: 2026-11-30
-=== Bug fixes and improvements
-
-- Fixed tracking of headers included by indented MSVC include directives,
-  preventing stale direct mode hits if such headers change. +
-  [small]#_[contributed by Andreas Ringlstetter]_#
-
-- Fixed false cache hits when a macro definition changes in the source or a
-  header used to create an MSVC precompiled header with `/Yc`. +
-  [small]#_[contributed by Dirk Reinbach]_#
-- Made ccache fall back to MSVC for options that explicitly produce or consume
-  C++20 modules. Ccache also tracks IFC files in the working directory for
-  implicit imports. +
-  [small]#_[contributed by Chris Burr]_#
-
-- Made ccache fall back to the compiler for too hard MSVC option
-  `/dynamicdeopt`. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Fixed a bug where compiling with `-v` could report the include search paths
-  from an earlier compilation. This could cause CMake to detect the wrong
-  implicit include directories. +
-  [small]#_[contributed by Dmitry Sergeevich]_#
-
-- Ccache now preserves hyperlinks in GCC diagnostics. +
-  [small]#_[contributed by GitHub user Peter0x44 and Joel Rosdahl]_#
-
-- Fixed preprocessing with `prefix_command_cpp` and multiple `-arch` options. +
-  [small]#_[contributed by Andreas Ringlstetter]_#
-
-- Fixed compiler identification when ccache is used as a launcher and the
-  compiler path is itself a symlink or hard link to ccache. +
-  [small]#_[contributed by Andreas Winther and Joel Rosdahl]_#
-
-- Fixed fallback to the compiler when `DEPENDENCIES_OUTPUT`,
-  `SUNPRO_DEPENDENCIES` or the MSVC variables `CL` or `_CL_` are set. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Made ccache fall back to the compiler when converting an argument path
-  fails. Invalid character sequences count as bad compiler arguments and
-  other system errors during argument processing count as internal errors. +
-  [small]#_[contributed by GitHub user steve_cooks and Joel Rosdahl]_#
-
-- Fixed cache hits with `-o /dev/null` and `file_clone` or `hard_link` so they
-  leave the null device intact. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Ccache now updates the timestamps of files it clones or copies from the cache.
-  On Windows, it now sets file timestamps with subsecond precision. Both changes
-  help prevent unnecessary rebuilds. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Made ccache preserve successful compilations when serializing a result or
-  storing a raw file fails. This covers cases such as concurrent MSVC
-  compilations writing to the same `/sourceDependencies` output. +
-  [small]#_[contributed by Dirk Reinbach and Joel Rosdahl]_#
-
-- Fixed temporary file cleanup after failed local cache writes. +
-  [small]#_[contributed by Joel Rosdahl]_#
-
-- Made cache writes on Windows more reliable when antivirus or other software
-  briefly holds files open. Ccache replaces open files when Windows allows it
-  and retries renames on access or sharing errors. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-- Fixed error messages for failed renames and copies on Windows and prevented
-  a crash when Windows has no message for an error code. +
-  [small]#_[contributed by Dirk Reinbach]_#
-
-=== Test improvements
-
-- Fixed storage helper tests in working directories with long paths. +
-  [small]#_[contributed by Joel Rosdahl]_#
-
---===============9153477795221194501==
+--===============7846104555202318681==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/ccache/ccache-dbg: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
-packages/x86-64-v3-poky-linux/ccache/ccache-dbg: PKGSIZE changed from 42329440 to 42535976 (+0%)
-packages/x86-64-v3-poky-linux/ccache/ccache-dbg: PV changed from "4.14.3" to "4.14.4"
-packages/x86-64-v3-poky-linux/ccache/ccache-dev: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
-packages/x86-64-v3-poky-linux/ccache/ccache-dev: PV changed from "4.14.3" to "4.14.4"
-packages/x86-64-v3-poky-linux/ccache/ccache-doc: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
-packages/x86-64-v3-poky-linux/ccache/ccache-doc: PV changed from "4.14.3" to "4.14.4"
-packages/x86-64-v3-poky-linux/ccache/ccache-locale: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
-packages/x86-64-v3-poky-linux/ccache/ccache-locale: PV changed from "4.14.3" to "4.14.4"
-packages/x86-64-v3-poky-linux/ccache/ccache-src: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
-packages/x86-64-v3-poky-linux/ccache/ccache-src: FILELIST: directory renamed /usr/src/debug/ccache/4.14.3/src/third_party/cxxurl/cxxurl -> /usr/src/debug/ccache/4.14.4/src/third_party/cxxurl/cxxurl, directory renamed /usr/src/debug/ccache/4.14.3/src/third_party/tl-expected/tl -> /usr/src/debug/ccache/4.14.4/src/third_party/tl-expected/tl, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache -> /usr/src/debug/ccache/4.14.4/src/ccache, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/storage/local -> /usr/src/debug/ccache/4.14.4/src/ccache/storage/local, directory renamed /usr/src/debug/ccache/4.14.3/src/third_party/blake3/blake3 -> /usr/src/debug/ccache/4.14.4/src/third_party/blake3/blake3, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/compiler -> /usr/src/debug/ccache/4.14.4/src/ccache/compiler, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/storage -> /usr/src/debug/ccache/4.14.4/src/ccache/storage, directory renamed /usr/src/debug/ccache/4.14.3/
- src/ccache/storage/remote -> /usr/src/debug/ccache/4.14.4/src/ccache/storage/remote, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/util -> /usr/src/debug/ccache/4.14.4/src/ccache/util, directory renamed /usr/src/debug/ccache/4.14.3/src/third_party/cpp-httplib -> /usr/src/debug/ccache/4.14.4/src/third_party/cpp-httplib, directory renamed /usr/src/debug/ccache/4.14.3/src/ccache/core -> /usr/src/debug/ccache/4.14.4/src/ccache/core
-packages/x86-64-v3-poky-linux/ccache/ccache-src: PKGSIZE changed from 1897294 to 1916155 (+1%)
-packages/x86-64-v3-poky-linux/ccache/ccache-src: PV changed from "4.14.3" to "4.14.4"
-packages/x86-64-v3-poky-linux/ccache/ccache-staticdev: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
-packages/x86-64-v3-poky-linux/ccache/ccache-staticdev: PV changed from "4.14.3" to "4.14.4"
-packages/x86-64-v3-poky-linux/ccache/ccache: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
-packages/x86-64-v3-poky-linux/ccache/ccache: PKGSIZE changed from 2132520 to 2153008 (+1%)
-packages/x86-64-v3-poky-linux/ccache/ccache: PV changed from "4.14.3" to "4.14.4"
-packages/x86-64-v3-poky-linux/ccache: PKGV changed from 4.14.3 [default] to 4.14.4 [default]
-packages/x86-64-v3-poky-linux/ccache: PV changed from "4.14.3" to "4.14.4"
-packages/x86-64-v3-poky-linux/ccache: SRC_URI changed from "https://github.com/ccache/ccache/releases//download/v4.14.3/ccache-4.14.3.tar.gz" to "https://github.com/ccache/ccache/releases//download/v4.14.4/ccache-4.14.4.tar.gz"
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-dbg: PKGV changed from 1.37.0 [default] to 1.37.1 [default]
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-dbg: PV changed from "1.37.0" to "1.37.1"
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-dev: PKGV changed from 1.37.0 [default] to 1.37.1 [default]
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-dev: PV changed from "1.37.0" to "1.37.1"
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-doc: PKGSIZE changed from 525317 to 525535 (+0%)
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-doc: PKGV changed from 1.37.0 [default] to 1.37.1 [default]
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-doc: PV changed from "1.37.0" to "1.37.1"
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-locale: PKGV changed from 1.37.0 [default] to 1.37.1 [default]
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-locale: PV changed from "1.37.0" to "1.37.1"
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-src: PKGV changed from 1.37.0 [default] to 1.37.1 [default]
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-src: PV changed from "1.37.0" to "1.37.1"
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-staticdev: PKGV changed from 1.37.0 [default] to 1.37.1 [default]
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc-staticdev: PV changed from "1.37.0" to "1.37.1"
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc: PKGV changed from 1.37.0 [default] to 1.37.1 [default]
+packages/x86-64-v3-poky-linux/gtk-doc/gtk-doc: PV changed from "1.37.0" to "1.37.1"
+packages/x86-64-v3-poky-linux/gtk-doc: PKGV changed from 1.37.0 [default] to 1.37.1 [default]
+packages/x86-64-v3-poky-linux/gtk-doc: SRC_URI changed from "https://download.gnome.org/sources//gtk-doc/1.37/gtk-doc-1.37.0.tar.xz;name=archive file://0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch file://no-clobber.patch" to "https://download.gnome.org/sources//gtk-doc/1.37/gtk-doc-1.37.1.tar.xz;name=archive file://0001-Do-not-hardocode-paths-to-perl-python-in-scripts.patch file://no-clobber.patch"
+packages/x86-64-v3-poky-linux/gtk-doc: PV changed from "1.37.0" to "1.37.1"
 
---===============9153477795221194501==--
+--===============7846104555202318681==--
