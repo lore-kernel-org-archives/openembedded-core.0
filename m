@@ -1,220 +1,194 @@
 Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.22])
  by mx.groups.io with SMTP id smtpd.msgproc02-g2.9279.1796127078219381863
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 04:11:19 -0800
+ Tue, 01 Dec 2026 04:11:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=L47S/+2g;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=Dm9rr6qJ;
  spf=pass (domain: est.tech, ip: 52.101.69.22, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Cfh8AVcjbaeFYSDTVVd/pt4a8nsiDW51bwOI5RekGsfdoZK2eD3nslkrk/d1dqtofjUT3cMVeQlVcbjEfKI/xyq1u5wxWYkjCQqcEcOQapn030GzgxwBEbzszaHFsgG5dMQ/IYUbYn0qrKEmRHnz9hRdreFHEEPJ+fwoFGYMsrW2pUs9cc0JeBr83y7nHsg7QtXOBFcqOoR//7j0f6Zs209AmbI4fPHJ7r4AoPUD6a7g1WoZN8I2F1GuTw+obwBp8gi+2G2ck/ykPBH+Zn0j1JKMxoFGBX5EUuhW9aifsTKhaRsC0fz9XR37Jlvd8mBSeeDR6NAf70hsxwmTQsq4hg==
+ b=KtK9iJr7xdLtv/1TUZFJDnXABaBD0YS5jrEzfNlM54LnzAlJdC5aOuW2J2wsCsAn+5wl+RPGrKO+0L+hnCwSE5s1tOVDMYwKBSG9LMKG/Jo1WzF5bY4qO0g3cDi+A4o22GovsjfAmyDuzfMD0LvKwXgrZqRF/Me/cYw4iYgeMcArdQyDUdrZF7Z3bgxbJ+j6Lpueivh3FT3HBAsBztKuxbEjwrEZ3J2w0oDLRj5lGV91oOkQRJvRxCdXS13v9uyricuOtrPlVZN2oWiZUk4FRzScA58p5DvmEo1uoNl7H2X4y5riNFwXJKDvQsw8aWXe4ckcwWorGN2VzC43t7TKvQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VNcIjWL965N1c4ox+ZS6EG7QtXoV8mxv+GB7RgP6iag=;
- b=EnjVly21sMC01G35Du27z8r0zYqr/NFvJM5icsizfw/fbiVX1mJlJNXRJTgGkYbpvl1LgSmoEfMB81tM8ZXsqZrtvtgj4mjpeYd/qX1zSaNdOeXUF+7LBISeBko6PVED/qFIn/itsbSWEZnZ022MtTJ356Wxvt0RJPwIw58mkR2bAgOgamf7TBdGfHZtmd49Cim24O5Ejl9ShayOEHvN+5rk51bykZSH08XtW5xnhBBVv88D4Uo8T9Ftow3gTljMjr2cAsh3Vo7/U7LpXsSmKHaZmEXRzdFghSknI/z62gpon381JnpShuKuWYHyaLyizcVytMG7l99upfU1xSQUsw==
+ bh=BdtZZuH6oc1XNixfXLCX/Hh5Qvd4eAIwVSCX7G4OGMQ=;
+ b=kIzPHDt6XoFBH5ds4NuTF3Cn724p6oM3+bAwKG7DDaJN6PPBeVCcLkTL+zfEcIPuajrjgrFhuqvkH2UMDYDjVgGI/nZZ55Jt3h91SUEs7XEhF45cPoNd1Y2RTXKEtq+7u3i8CGdnWRhNXw7qwMczsp8nDYaZ8pJgURj+jZ/pwfikCZ8IubE94zn7OxQEwzANGGl54Dcv1uYCT7jV0BJGTgAag7t2Ubau2hA3BEXgj1HKBFdzlyOyKD3nf/vHXJeRQsEpRGv3vKAFIeyK4LszHBwE3Id4EAjRjE1bl8FVlyQzIaOIeG/xcHSo4fsCFvJRfWllzAuWdzLoI3R3JrGUZg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VNcIjWL965N1c4ox+ZS6EG7QtXoV8mxv+GB7RgP6iag=;
- b=L47S/+2glLHzx7077pTbcbDj/zBVuflNO2bE1nu/WPlJGGUsMbf+9qLbeKfY4QglXOda5v0gHRKhSkPzn8D1f0xu71e1gNFmFS5QSei2w6+gWupLAOiYHpHz8N1wqNnLCd7HtTTidXEmUDxCykqpPl8GHQlPgcWFieHd3pg11GLbhHdRMUYZrDmwlCKfb9Ho0W/ar4sVcdCmTRJce3iWgg5UKpKEdvLNpqWCOcRtB3npKwC5N5EXnA7zXqhC7w+RUu6+WvWKZyrnWz0TiUg6QGs2Ie6D/+syGJ+9/kTzK/GKzHo80hQTp37mxSjKyK09Camy6IpQMnVv+fLyCihJXA==
+ bh=BdtZZuH6oc1XNixfXLCX/Hh5Qvd4eAIwVSCX7G4OGMQ=;
+ b=Dm9rr6qJyGMhuFJibbdbD/MdeIxBwm10t3ZBciYYghu7XIN43YSDeuXEljDh47hw3IyMU1oQoWhyy8jjaBLv4Ucd92JH+muuL90s8BVZdWGxvXA+f3ldna01pGdjvuDYH0UnBjr3V/+WcNrLU5m1SylP3OkBbgEPiaX36mTfpMEucHT/043tMnL9CQCnV4xOa2WtBELOrNS0bDJF3EtEO6B0DJVCb/53mzpBWbyuXKfiwp7TTsq5pdGFepsrT84SUPmmMVbvUQqTaWDH6OCPCH8GJzatWLZz0IsQxPfMm6sPyzoun+8sSOh6/utj+IpJdHzzmoMb8mUGxv4w4W5RjQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
  by VI1P189MB2535.EURP189.PROD.OUTLOOK.COM (2603:10a6:800:1c1::9) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 12:11:11 +0000
+ 2026 12:11:14 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 12:11:10 +0000
+ 12:11:14 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 1/7] dhcpcd: upgrade 10.5.2 -> 10.5.3
-Date: Tue,  1 Dec 2026 13:11:00 +0100
-Message-ID: <20261201121106.51697-2-jaipaul.cheernam@est.tech>
+Subject: [PATCH 3/7] dhcpcd: replace INCLUDEDIR patch with CONFIGUREOPTS:remove
+Date: Tue,  1 Dec 2026 13:11:02 +0100
+Message-ID: <20261201121106.51697-4-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261201121106.51697-1-jaipaul.cheernam@est.tech>
 References: <20261201121106.51697-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DUZPR01CA0039.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:468::17) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DUZP195CA0002.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:10:5bb::32) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|VI1P189MB2535:EE_
-X-MS-Office365-Filtering-Correlation-Id: ffe31d6b-b4cb-471a-0e70-08df4fa42fec
+X-MS-Office365-Filtering-Correlation-Id: a417048c-7c1e-49f8-d419-08df4fa4322b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|56012099006|10067099003|261022075727099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261102123227099003|261009223027099003|11063799006|22082099003|18002099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: rITug/2nvpxkTy+iFLtuom1x2XdotyhFah3sR6EMF7oPXpn5j5E2Bg6AiqT+LRUA+audJWewDEZOQ45cnFoYLbCdxJY60cxNsUuo87XM9ozCJFb+FrGUDpnq2hO77/Tz6RofkMwYUa2Yg6EhzCeYNGkGVwK9RqF4wODiGxiC2rTUF2Ss/RGw7R6RthmwYf6uiEpdkY2y3WPp/igaShTG9yMVyrSquqh1sSyeDFm9YaYm7NzHjkbAaBNnel5AGkI1D/3uIlR+1zEAdwstq070dnUyOmhhuS8CJQDbWx/AfxDXf57U992PXLLnFhPvkN8JYINGaZM0DmcKOTl6TPUQlbkm1uQsqzfmqQtYuUchBIAcP5FRCf9scMHRR8pMeu7pErtoacxfFTk2f1zRl/EQpLz//ay5BlL75cjxbJlEPxsNbHp3QbpaAD908ZU3AtTjHe25ae2ThpYk5APRRq7cY+d6qT42NmGmndUQ7ksAqnSy4XwVxMKG21m9MQDJpHLReYhinbTew76SQgDnJ6shU3ZQBXE5Sb4Z5u8v1K+k8dIFbUJ89lD7ANMzZg98DykMED9V+kUIcTSNA8dueIBWQIyod4lJSPpXNnJm0nFI1ZIK8tqSDJFQAbpJ90RKMeh9gAENh1GAqs0OHXIwScJIh1fvdf76hQfRwOLfLim6ruk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6P189MB3107.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(56012099006)(10067099003)(261022075727099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|260925022911599003|260925021311599003|260925021911599003|56012099006|10067099003|261022075727099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261026140227099003|261026121527099003|261102123227099003|261009223027099003|11063799006|22082099003|18002099003|5023799004|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: w8iZIjdvvDcTCp+N7nZmqEKsjqZ3XbyUGYm9cc/NbHuYQHwyPTg8sF1SuYtHfbvFSpVaoR/2O1BKoCB+dhhhLQbTlRcWtDtvfVeNTp4wlyi3eXAKYAA1TsDe/Vyf42xD+zc8DAqDGuB0Y7tjpZgAz14XlyvdsPaNYXC2BXzg6U+AVxvz5OSHmJHPzAvVwaviL8r8VVmLKtvj5XJh67nlDP7G7xXcZYU+HMCvf6vSjCUlWUmQceGvX8tU5adxkFmM44nEb5TjuABKP2ujATjXCjpLTof6xV/Fptj8HfikH8G4zUz650yzzjbnNHjNhJyv8VRJSmdldXVejUHnAdFlHdysy6XePRMSgXH0YAUgdCRpNitKg9A7uiZ+wYvMo0ZBuBsVD/PczuZJqyU3+Dryd92by1ID1ND9H2fUtNN0+O4Lb1rjye7FjlZqY+b9irASbOPxFRIMziv0BZ/J2sAwSdDXmh5casZDh7AM/E8dBgFFH7rbY8Gj/C+Ds6uGXfyI1R559lkytNL022+V2RfZeso0BozNTmTXDb1P3bfEPHX6y1rMeLkL2lmneRvyQeFWdFGEwWFLZ9tguvm9BBgrjU7wvdzAAY+CjyRhM/xfi89PNvMwTBVclaW88bQkiVLgFdOuzQ8blzez3Sc3aYAsM/YLjuJ+uYqI+PHKFDvA8+I=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6P189MB3107.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(260925022911599003)(260925021311599003)(260925021911599003)(56012099006)(10067099003)(261022075727099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261026140227099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(22082099003)(18002099003)(5023799004)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?XScglvzv8710ASlpcyszDVdouq6DxFmxqkdwLmAl+H73LovdrcF5sjniggUO?=
- =?us-ascii?Q?JK3l76Sv33u+ZbhvVE8ts4rBwRo9LNWeyenY9/iC+GEJLyPKGYW9IDF+Zb3A?=
- =?us-ascii?Q?+qplDVEXO65zOSnjISPhd4g5pwf/uwQsHthI4jMbv3XqEOFhAsURtSaRHnC7?=
- =?us-ascii?Q?pFLxx8UE2mqWPNoBZLqhtqBdtFfcY7ytBw5IsC1NbXCaqVyQ2FznRHbwtrxK?=
- =?us-ascii?Q?3poWIFp65+dkejhKkq2ya3KHIaYLgKmmhUJzVyhQK5GZpcoDIPR0SoHoDuPi?=
- =?us-ascii?Q?C+TzJ5YIn1BARLhK7Bp0P+tbvJT7+myPE1pvHOv3xRNevUd2gwZwk9qI3EsT?=
- =?us-ascii?Q?89kYFya5eiRcg/nwWozTfPYV22OeyFFn7iX+u/PDuKJsQpyxVLi1LZ5zCUy+?=
- =?us-ascii?Q?/dq7jNAHUSHBC56zKU13Ed6Om0JNezKNJ1K2/b8U2RGo4WZDlwG9A8IczkH0?=
- =?us-ascii?Q?XAmWjuGx1HACqBXT8ZfG9dhGby7kyA5fFlhsDnlxhp0XLbR0cu0SJcii0VKt?=
- =?us-ascii?Q?zjgrGzTWee9nEXwNWrWYmcw3y4CLRP/kgAamxEjLX/3kWxc8hK5lk298+CSa?=
- =?us-ascii?Q?86kvz6Xbtym59z0IJ46fQKA4oI5bTB4hNgPBOdt6RTuFM41AHJHH6sJHmmne?=
- =?us-ascii?Q?fszMBopvutf7prS3bii+ozTp1S86q4Wfli9y4gcwXTXGNQp+vhdHcBuvWrMk?=
- =?us-ascii?Q?pSdb5aS5cL15X0nfUsIwgNrUNICdqO4gFunVjm6iu6wNQ//LUqqt/cvVchT8?=
- =?us-ascii?Q?oOgoZ6i8DhxjHY8XEGVdRLY6y1iFjUfoAQvEajToYWaDlQ5lhWgFw0Bk2GeJ?=
- =?us-ascii?Q?bAfP1HETlxHUTHTkgXSdhimVzLoNeBBuJl8HZ42bB0G+mb7q98aHg4bfZrDL?=
- =?us-ascii?Q?SEek4Kfg6xwcgmDpj1Tnfl/6Y7RIhDaQ4ZSkuAUJq8JUTia8k1SigvZMF6H7?=
- =?us-ascii?Q?EdiKUreXf7HWmHTLldgMTDrDKJxWIC6rOKEhX/62pgXBc8h4El/dYDt2xkFu?=
- =?us-ascii?Q?w5mQvuJO1REeRWTkAyNtxx/2U8CkbmVmCYJkrqgSCC5dFH4I5AKRpgPO+N3A?=
- =?us-ascii?Q?N4lPkwKqw9v8Y9xXSl04ReQzneOe/QhqUhNxgB6PyFgwIHsbFqdv2xvwcOGr?=
- =?us-ascii?Q?T11dnSTjRyzE6DnAWwfRELX4KvN6l1CBf+1GdUjJpzqFi6LnAZocbeDDZ5+M?=
- =?us-ascii?Q?Ds3IsGvwZyJQUxP1ovdNyoK5Dq8yISkvEUmuviuGJ7khsyWEqNL5TKQPE0BN?=
- =?us-ascii?Q?UujRXzmiySJ605eQuoMb1/OtXHUJzzAK3TKxB8QHxPmNxNHxc8eouQGWJKhK?=
- =?us-ascii?Q?zwNrgBcxQqPME3RM3kcQJEmpYQ+NysAhjjpvXzlMdu8A6w596wBUjkhF8YqF?=
- =?us-ascii?Q?QaOs3Jn6JUNY6dowUnoSVkjQhG0FLeJTAXCSfa4uZhSf/R0ISugVW4UYEuhS?=
- =?us-ascii?Q?qbv2QMyvUiA8MVYm5hukLUZLSWyjWtTLqQvVU3dIf7VcvfqJ3o3esYLlGd+7?=
- =?us-ascii?Q?I6LwD7rER4p/ZhQMn3ijt3kKAiSw6/PZ4hDzP/7JZtNB0zIvIURKQOne6gR7?=
- =?us-ascii?Q?g0Hi6vq+o8lFgaFjckDc2+zvv0pQAFHltLzY60vVS3yDl2jubpvLJUPVtjr2?=
- =?us-ascii?Q?7Jg+t52Y+cBRTjZFmSyvfHf7n14wiaFvcY0KI9kFqPL/atDAFlTUkY+PmJ1T?=
- =?us-ascii?Q?/eN1ctNaQUS/miVZ4ppdBkgX09m3Gld9AdNCAqgkPrAe+2pwXB+nTrlCXoW0?=
- =?us-ascii?Q?XTaIEP+lgA=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?nIIDI9LjDfry7RuI480Qw63ASVciGJcQLEih5MILyoYQICqmdKJIWQdIPTR9?=
+ =?us-ascii?Q?26/Z1p5Xxwvr5mJKr0NOnnvD4oFq7HvUD8j0eupSHH9hCRfKFdGLLstBP2YD?=
+ =?us-ascii?Q?BK9cxDBtWMpCRwzJ3jiwvoeebd3592jyzWTnrriEaYSml6DH1Cy5d0jM7WXt?=
+ =?us-ascii?Q?F3olbHHkI0fWiTDKBFUxD3KNFSUOlmAqOQ+W97QTOzh6E7d0IdwK2gCvd7ZQ?=
+ =?us-ascii?Q?jv5HuryfuR5I5SIkM+fCdkJ8lMfMeBGo7uqDhyf7KMsLEobCaRlAXYTadiF3?=
+ =?us-ascii?Q?qEju7Nt4RB+kf086M7RteocT8SFYxpjAx8/EYz8UvRvAzKgYO02wKZDZnsYv?=
+ =?us-ascii?Q?w91LFIuYFbv4Zc8FgxWcb41mYCBCpTBjxZenPgEZXbtRz+PyUrviXEsH6D37?=
+ =?us-ascii?Q?FNyDQAicfHtpuYBAqUUfNr/nxj+0i3BjH3QubmAg1odzZQC36GtKjpPOAUFD?=
+ =?us-ascii?Q?SY3cIeqGBmS/me+fMhBo5sJ6Wl5gZbw2Tk+/WfY1UfNBMstsvTu1cCCrkPeN?=
+ =?us-ascii?Q?b/8laAarPkkhgl5FnLfwuRhY2lgOhQUUANOGoIkccJz3jWNv7PBC/LRoTbWI?=
+ =?us-ascii?Q?7lypz1bBVPgyjcp52m40rb/7qwdk5VrMLAmTAt1aStfoA22ZufFX8fk3JLGo?=
+ =?us-ascii?Q?0B/ACS9RQbn0JZAgyxJL9Fi/23Zrku1KkORrzGAstxpwqHhhztxmx1OXcpjC?=
+ =?us-ascii?Q?ptfvtT+cwUx9DiWR66RAjcIviiWRmDNFdxxHx7AkP/pKB2g80JSGFoVRuduz?=
+ =?us-ascii?Q?9sAkQN+abS0P9FMcVv8mccX4atorzoDqjT5jZ8/Y8s3fuBWBVCtLvaL7Q+ub?=
+ =?us-ascii?Q?5fO746dVL4cS9XFbhpQlYw3QTzmtvINGo8n5c3IcQO8TjZWu7PjJw7ucG+10?=
+ =?us-ascii?Q?yA0kYiQQCP0dqsQeN37V0+g95KL2zIr6WcLkdbiATDUy0V52gUIHI7Jf+nCG?=
+ =?us-ascii?Q?772/zK641fASRtOp9U43C5G6YqBUJYQfWW0BHFaugTLtscYRYBHtfkkmQKHB?=
+ =?us-ascii?Q?DxgHMdkyN+E0OipHu73aBmYklu8QG/89Ecirg7UVcIKwRTp09A+YnFA7eF6c?=
+ =?us-ascii?Q?frtZnsNz0xg6PLW3PAysk6li416Lj+LLPANlhZhk1s1sqp8nE+xLyGfH5Uzs?=
+ =?us-ascii?Q?7IxAKCzBOGnF6KNcXowzW8l6M1CwwDv4+Yh43A4nlbtzYiTAS8MRzqcbzCa2?=
+ =?us-ascii?Q?Zj9chUBw0znVU4venrusm96AzTtSHcHFF1XRAz1SxczRsDj/i7Dp74odTDjf?=
+ =?us-ascii?Q?8fQLZzeECK3/x16tzfVdmyuGDBKVIB93Fkh9A6N7lnJVJ5J7QAm+faOnPxax?=
+ =?us-ascii?Q?zwNY/+O52O8EOvrdgjd6BotRAzGHdqV0IM8m8I+kKQM7d2oRxRIJp8ocOBnp?=
+ =?us-ascii?Q?s3T5b4fl13qm90gEC/AIuaM63TSjRPbhTh3hp/p7xVej4NpEiJv0TYdV9Gnj?=
+ =?us-ascii?Q?D/W2dS5X1J6PabRAr701U9cmcYcbRJhFgJacgOa9yxIYY3Gp+K59l9G7uchh?=
+ =?us-ascii?Q?06sETmbzKDTFcLCz3lA5QJq40OMjyZRvDZCFDH2XjWAa3rxddS2+WuM7Wcmn?=
+ =?us-ascii?Q?GhepeZHakQCpe94qplZvAW5DDpEuD4kbC3qknMUIPpkJV1QzK+SGKdp07hH4?=
+ =?us-ascii?Q?SWS8WAnrAo4R85mAkcK0w5Oi4uuHsU4P9GOfojmAkkBddrhVz/ZqM0GS3Zts?=
+ =?us-ascii?Q?HH7Pj1UJBLIYC4cm2aqpGqBvbhNSLIZMvH+jV9Mn9lGUgpcZrRCbegzwPTcg?=
+ =?us-ascii?Q?lau4zCtxlA=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: ffe31d6b-b4cb-471a-0e70-08df4fa42fec
+X-MS-Exchange-CrossTenant-Network-Message-Id: a417048c-7c1e-49f8-d419-08df4fa4322b
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 12:11:10.8478
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 12:11:14.6465
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tftZ74fsGxziKQK1Px41oFf+wSMcv2rPDd2eHTFfrTehqFWYKTVJfoOLEpgI8185r/AYg8gFHzI0Dmj1QVvYeW70WLJKcXs71EE2dj7e/0o=
+X-MS-Exchange-CrossTenant-UserPrincipalName: ldPllHcwiPP4ukMcoczXU25+9Og9wAmFeLtmlRmzUvR8nBfcZ48QkeTNowCPZYwkIW6R47xqdyQBDGqHj/fI9A2T72cAakZwugpe2JbMjIg=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1P189MB2535
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 12:11:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251715
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251716
 Content-Type: text/plain; charset="utf-8"
 
-ReleaseNotes: https://github.com/NetworkConfiguration/dhcpcd/releases/tag/v=
-10.5.3
+dhcpcd's configure turns --includedir into -I/usr/include in CPPFLAGS,
+pulling in host headers during the cross build.
 
-Release dhcpcd-10.5.3
-Fix 64-bit type casting and truncation issues
-Improve DHCPv6 release condition checks
-Filter route messages for tables dhcpcd ignores, so foreign-table churn can=
-'t
-overflow netlink
-
-privsep: add TCGETS2 used by glibc >=3D 2.42
-privsep: close stdout and stderr when daemonising
-privsep: avoid hangup on invalid control messages
-auth: Fix potential Reconfigure Key Leak and misc improvements
-auth: fix serial number arithmetic for replay detection
-dev: handle an empty udev receive queue
-BOOTP: Ensure vendor is always zero padded if needed
-DHCP: Improve IP/UDP validation for raw messages
-DHCP: in dhcp_handlebootp, check that the bootp struct fits
-privsep: Allow accept4(2) through SECCOMP on s390x
-if-options: fix NULL dereference on missing variable name
-DHCP6: Fix DAD decline check in dhcp6_dadcallback
-privsep: Check path separator on DBDIR and RUNDIR access
-privsep: Fix daemonising broken by RLIMIT_NOFILE of 0
-dhcpcd: size the escaped-SSID buffers for the worst case
-ipv6nd: a zero Router Lifetime must not expire Route Information routes
-ND: Don't reject messages if we are just removing options
+Replace the long-pending patch to configure with
+CONFIGUREOPTS:remove, so --includedir is never passed. dhcpcd
+installs no headers, so nothing else depends on it.
 
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- .../dhcpcd/{dhcpcd_10.5.2.bb =3D> dhcpcd_10.5.3.bb}           | 2 +-
- ...-resolv.conf-improve-the-sitation-of-working-with-.patch | 2 +-
- ...1-dhcpcd.8-Fix-conflict-error-when-enable-multilib.patch | 2 +-
- .../0001-remove-INCLUDEDIR-to-prevent-build-issues.patch    | 6 +++---
- 4 files changed, 6 insertions(+), 6 deletions(-)
- rename meta/recipes-connectivity/dhcpcd/{dhcpcd_10.5.2.bb =3D> dhcpcd_10.5=
-.3.bb} (97%)
+ .../dhcpcd/dhcpcd_10.5.3.bb                   |  4 +-
+ ...e-INCLUDEDIR-to-prevent-build-issues.patch | 42 -------------------
+ 2 files changed, 3 insertions(+), 43 deletions(-)
+ delete mode 100644 meta/recipes-connectivity/dhcpcd/files/0001-remove-INCL=
+UDEDIR-to-prevent-build-issues.patch
 
-diff --git a/meta/recipes-connectivity/dhcpcd/dhcpcd_10.5.2.bb b/meta/recip=
+diff --git a/meta/recipes-connectivity/dhcpcd/dhcpcd_10.5.3.bb b/meta/recip=
 es-connectivity/dhcpcd/dhcpcd_10.5.3.bb
-similarity index 97%
-rename from meta/recipes-connectivity/dhcpcd/dhcpcd_10.5.2.bb
-rename to meta/recipes-connectivity/dhcpcd/dhcpcd_10.5.3.bb
-index d8017693e7..7ff3bfd2fe 100644
---- a/meta/recipes-connectivity/dhcpcd/dhcpcd_10.5.2.bb
+index cbd63d38dd..2996600d30 100644
+--- a/meta/recipes-connectivity/dhcpcd/dhcpcd_10.5.3.bb
 +++ b/meta/recipes-connectivity/dhcpcd/dhcpcd_10.5.3.bb
-@@ -17,7 +17,7 @@ SRC_URI =3D "git://github.com/NetworkConfiguration/dhcpcd=
-;protocol=3Dhttps;branch=3Dma
-            file://0001-dhcpcd.8-Fix-conflict-error-when-enable-multilib.pa=
-tch \
-            "
+@@ -10,7 +10,6 @@ LICENSE =3D "BSD-2-Clause"
+ LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3D4dda5beb433a809f2e0aeffbf9da3d9=
+1"
 =20
--SRCREV =3D "7c50b51a142ca5e8cbbf8f65cd8111d6f200608a"
-+SRCREV =3D "3d62ba74108e0c84d54c3c7b2b7d34ef7c86d321"
+ SRC_URI =3D "git://github.com/NetworkConfiguration/dhcpcd;protocol=3Dhttps=
+;branch=3Dmaster;tag=3Dv${PV} \
+-           file://0001-remove-INCLUDEDIR-to-prevent-build-issues.patch \
+            file://0001-20-resolv.conf-improve-the-sitation-of-working-with=
+-.patch \
+            file://dhcpcd.service \
+            file://dhcpcd@.service \
+@@ -49,6 +48,9 @@ EXTRA_OECONF =3D "--enable-ipv4 \
+ USERADD_PACKAGES =3D "${PN}"
+ USERADD_PARAM:${PN} =3D "--system -d ${DBDIR} -M -s /bin/false -U dhcpcd"
 =20
- # Doesn't use automake so we can't do out-of-tree builds
- inherit pkgconfig autotools-brokensep systemd useradd
-diff --git a/meta/recipes-connectivity/dhcpcd/files/0001-20-resolv.conf-imp=
-rove-the-sitation-of-working-with-.patch b/meta/recipes-connectivity/dhcpcd=
-/files/0001-20-resolv.conf-improve-the-sitation-of-working-with-.patch
-index e5483c747d..4503b3caac 100644
---- a/meta/recipes-connectivity/dhcpcd/files/0001-20-resolv.conf-improve-th=
-e-sitation-of-working-with-.patch
-+++ b/meta/recipes-connectivity/dhcpcd/files/0001-20-resolv.conf-improve-th=
-e-sitation-of-working-with-.patch
-@@ -1,4 +1,4 @@
--From 5f9b3c4aa7965cf9edf7d6adc8626f50462ad979 Mon Sep 17 00:00:00 2001
-+From 3c236ba2887a4fdea9531d03425cbc303d00f69e Mon Sep 17 00:00:00 2001
- From: Chen Qi <Qi.Chen@windriver.com>
- Date: Wed, 9 Nov 2022 16:33:18 +0800
- Subject: [PATCH] 20-resolv.conf: improve the sitation of working with syst=
-emd
-diff --git a/meta/recipes-connectivity/dhcpcd/files/0001-dhcpcd.8-Fix-confl=
-ict-error-when-enable-multilib.patch b/meta/recipes-connectivity/dhcpcd/fil=
-es/0001-dhcpcd.8-Fix-conflict-error-when-enable-multilib.patch
-index 17d5685334..5ff772ff14 100644
---- a/meta/recipes-connectivity/dhcpcd/files/0001-dhcpcd.8-Fix-conflict-err=
-or-when-enable-multilib.patch
-+++ b/meta/recipes-connectivity/dhcpcd/files/0001-dhcpcd.8-Fix-conflict-err=
-or-when-enable-multilib.patch
-@@ -1,4 +1,4 @@
--From e9b462a5b3fe875effc05a246948533da1c5baaf Mon Sep 17 00:00:00 2001
-+From b5c1b4f2ecc0831c4ddb36dce09d86582e36a168 Mon Sep 17 00:00:00 2001
- From: Lei Maohui <leimaohui@fujitsu.com>
- Date: Fri, 10 Mar 2023 03:48:46 +0000
- Subject: [PATCH] dhcpcd.8: Fix conflict error when enable multilib.
++# configure adds -I${includedir} to CPPFLAGS, which breaks cross builds
++CONFIGUREOPTS:remove =3D "--includedir=3D${includedir}"
++
+ # This isn't autoconf but is instead a configure script that tries to look=
+ like
+ # autoconf, so just run it directly.
+ do_configure() {
 diff --git a/meta/recipes-connectivity/dhcpcd/files/0001-remove-INCLUDEDIR-=
 to-prevent-build-issues.patch b/meta/recipes-connectivity/dhcpcd/files/0001=
 -remove-INCLUDEDIR-to-prevent-build-issues.patch
-index ed412c3d94..e794a45c33 100644
+deleted file mode 100644
+index e794a45c33..0000000000
 --- a/meta/recipes-connectivity/dhcpcd/files/0001-remove-INCLUDEDIR-to-prev=
 ent-build-issues.patch
-+++ b/meta/recipes-connectivity/dhcpcd/files/0001-remove-INCLUDEDIR-to-prev=
-ent-build-issues.patch
-@@ -1,4 +1,4 @@
--From ab9ae52e0b7cf53266c99fd00d23d9c2f9cb308e Mon Sep 17 00:00:00 2001
-+From 02a0719e8e025ac2e922dcc48060137c9795cc3b Mon Sep 17 00:00:00 2001
- From: Stefano Cappa <stefano.cappa.ks89@gmail.com>
- Date: Sun, 13 Jan 2019 01:50:52 +0100
- Subject: [PATCH] remove INCLUDEDIR to prevent build issues
-@@ -11,7 +11,7 @@ Signed-off-by: Stefano Cappa <stefano.cappa.ks89@gmail.co=
-m>
-  1 file changed, 5 deletions(-)
-=20
- diff --git a/configure b/configure
--index 43a40a7d..71707073 100755
-+index e90c30b6..2cae67f1 100755
- --- a/configure
- +++ b/configure
- @@ -29,7 +29,6 @@ BUILD=3D
-@@ -30,7 +30,7 @@ index 43a40a7d..71707073 100755
-  	CC) CC=3D$var;;
-  	CPPFLAGS) CPPFLAGS=3D$var;;
-  	PKG_CONFIG) PKG_CONFIG=3D$var;;
--@@ -356,9 +354,6 @@ if [ -n "$CPPFLAGS" ]; then
-+@@ -358,9 +356,6 @@ if [ -n "$CPPFLAGS" ]; then
-  	echo "CPPFLAGS=3D" >>$CONFIG_MK
-  	echo "CPPFLAGS+=3D	$CPPFLAGS" >>$CONFIG_MK
-  fi
++++ /dev/null
+@@ -1,42 +0,0 @@
+-From 02a0719e8e025ac2e922dcc48060137c9795cc3b Mon Sep 17 00:00:00 2001
+-From: Stefano Cappa <stefano.cappa.ks89@gmail.com>
+-Date: Sun, 13 Jan 2019 01:50:52 +0100
+-Subject: [PATCH] remove INCLUDEDIR to prevent build issues
+-
+-Upstream-Status: Pending
+-
+-Signed-off-by: Stefano Cappa <stefano.cappa.ks89@gmail.com>
+----
+- configure | 5 -----
+- 1 file changed, 5 deletions(-)
+-
+-diff --git a/configure b/configure
+-index e90c30b6..2cae67f1 100755
+---- a/configure
+-+++ b/configure
+-@@ -29,7 +29,6 @@ BUILD=3D
+- HOST=3D
+- HOSTCC=3D
+- TARGET=3D
+--INCLUDEDIR=3D
+- DEBUG=3D
+- FORK=3D
+- STATIC=3D
+-@@ -93,7 +92,6 @@ for x do
+- 	--mandir) MANDIR=3D$var;;
+- 	--datadir) DATADIR=3D$var;;
+- 	--with-ccopts|CFLAGS) CFLAGS=3D$var;;
+--	-I|--includedir) INCLUDEDIR=3D"$INCLUDEDIR${INCLUDEDIR:+ }-I$var";;
+- 	CC) CC=3D$var;;
+- 	CPPFLAGS) CPPFLAGS=3D$var;;
+- 	PKG_CONFIG) PKG_CONFIG=3D$var;;
+-@@ -358,9 +356,6 @@ if [ -n "$CPPFLAGS" ]; then
+- 	echo "CPPFLAGS=3D" >>$CONFIG_MK
+- 	echo "CPPFLAGS+=3D	$CPPFLAGS" >>$CONFIG_MK
+- fi
+--if [ -n "$INCLUDEDIR" ]; then
+--	echo "CPPFLAGS+=3D	$INCLUDEDIR" >>$CONFIG_MK
+--fi
+- if [ -n "$LDFLAGS" ]; then
+- 	echo "LDFLAGS=3D" >>$CONFIG_MK
+- 	echo "LDFLAGS+=3D	$LDFLAGS" >>$CONFIG_MK
