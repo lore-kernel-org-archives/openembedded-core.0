@@ -1,281 +1,287 @@
-Subject: Re: [wrynose 05/17] rsync: upgrade 3.5.0 -> 3.5.1
-To: openembedded-core@lists.openembedded.org
-From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
-X-Originating-Location: Mumbai, Maharashtra, IN (151.186.177.21)
-X-Originating-Platform: Windows Edge 158
-User-Agent: GROUPS.IO Web Poster
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6429.1796110875131531682
+ for <openembedded-core@lists.openembedded.org>;
+ Mon, 30 Nov 2026 23:41:16 -0800
+Authentication-Results: mx.groups.io;
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=V5G293Sp;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=6795253471=venkatasainath.ravikanti@windriver.com)
+Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B14Z3x31872173
+	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 23:41:14 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PPS06212021; bh=KLpn7uC3ueeA0DHrsV+bx/
+	QtTv3MPVJVQtZq9unUix8=; b=V5G293Spl4FYikcMV3kt9pKBS9gTcb+QrRo7W+
+	DXTo7U3mrEcs1zAO4Fib/rhXycnpLjyAUdbtyR2jYlOP/I36B+XXXyTn2F+Nfl/f
+	CeIkxwucxQtFdcaAyCyL8BVgtQd6SAqFEfqlIql1bTtMXs/T2IMesoGAv0zmU9Qu
+	5NeFlPesXrQ1omGKUUy9cIhjuc2cUjfPxxc3TAIq+qcfLwAduKwwjU8Mc0aT4fOO
+	AeOslgPjDpgJDM0BK/TMqRPY9o1+HEmgfZ0+B0MJC8U0U4udo0YRdBtQgk7p7SOT
+	E5WbNFhpnb6hLiriH7/yjMOPRzLM0UBlb1M49DwHVz7su88g==
+Received: from ph0pr06cu001.outbound.protection.outlook.com (mail-westus3azon11021083.outbound.protection.outlook.com [40.107.208.83])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7ybhuvxd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 23:41:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lTCLwoE50U/NTMTT5RztPluNJUUoJ0VHl6o1ZSgjC9GTTvC9F55qGclfo4Dg5gh0Zq4BA2XYspq9yNDF23yTDDVhlS8j1KXo2Lf+6V62YoyZ5ExAx/R4MXYyP8pIB+OoLuDy8QyooBeK4sGmN6xj9LPTv8OGLnnvohZHBw7XukvqSNbyGn0BT1KJriYq0GxYdJJlC7Owphjzv1/IaK0vf+ysURmdwfxLtzezfdQDhTElqJ1Y9zk9jeYhb5464YNDIM841Uzj9FQN0PrCORcT2x86JJdm4RfsXzM0mzH5NwcEgiI5sIWWLZQx4AvZQ3c8VGzKtRxq4tCyEjx3REGr/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KLpn7uC3ueeA0DHrsV+bx/QtTv3MPVJVQtZq9unUix8=;
+ b=SMH+e6c4H/y4t7To9brf/Ot7hOI0eXr1XLsNCMgBF2ERtJPziv4XtxV6QGP64yBUj3Jmbxla8kmKvSSLddkaRfdU6WY+uk1h+mJl76/0XcD+tfgO82i2NCEHeRrFLF86UO3dWOBKBpu/DyXdvjym9JuENJsURiNNwsoMfDB82ivsAcA9sP6xSQVhxOkLnfovc4jdRNueEbHVnVSrjArru0PHhQMtaVTwCLTGClFXcqJL0gWw5NPy4Ah2eOqBKdjMzO8fPnZswnALkCt3JRC+gekJ8mp/fL7zEz6XnNMyiRfjq7WOKrKHVQ/+6XJFJW/0pzgyL0PmSMJQXus+IDKBsw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+Received: from CO1PR11MB4867.namprd11.prod.outlook.com (2603:10b6:303:9a::13)
+ by CH8PR11MB9483.namprd11.prod.outlook.com (2603:10b6:610:2b9::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 07:41:10 +0000
+Received: from CO1PR11MB4867.namprd11.prod.outlook.com
+ ([fe80::8dce:1914:71fa:4d6b]) by CO1PR11MB4867.namprd11.prod.outlook.com
+ ([fe80::8dce:1914:71fa:4d6b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 07:41:10 +0000
+From: "Ravikanti, Venkatasainath" <Venkatasainath.Ravikanti@windriver.com>
+To: Daniel Drake <ddrake@baylibre.com>,
+        "openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>
+CC: "MacLeod, Randy" <Randy.MacLeod@windriver.com>
+Subject: Re: [PATCH 0/2] mesa: upgrade 26.2.4 -> 26.3.1
+Thread-Topic: [PATCH 0/2] mesa: upgrade 26.2.4 -> 26.3.1
+Thread-Index: AQHdfoaTEtKGgxRM0keOoBHwoWujybdH0ZuA
+Date: Tue, 1 Dec 2026 07:41:10 +0000
+Message-ID: <efabcc1f-e2df-458d-83cd-5471e327ddb0@windriver.com>
+References: <20261127154652.253316-1-ddrake@baylibre.com>
+In-Reply-To: <20261127154652.253316-1-ddrake@baylibre.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4867:EE_|CH8PR11MB9483:EE_
+x-ms-office365-filtering-correlation-id: 968619f3-8274-4f6d-3637-08df4f7e77d7
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|5023799004|6133799003|261009223027099003|3023799007|8096899003|56012099006|10067099003|261026140227099003|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261022115727099003|261022105027099003|261022075727099003|22082099003|38070700021|18002099003;
+x-microsoft-antispam-message-info: OrkjRYCe3mNu327bOwqRyrDFW13/x8D0vH7wm3r43ltiausU2VhHy30ycaMRe50cQRYPzBHgEtvpUhgqi5EGC69b05yuiGBIQrKqdiyHncrR1Oq/HAPaolEgncWfbuYvc2nXfDzFLDUO3Yz9YnDXrZacot7CzwjJ+vUuJdqoNuPqMPCzwcPebLPW7JMjfwGjPmnm0V8BIO7hFozHHJfIW0Ig0dqbQ1LpdKQOpKLL45+UTzCgqczEMvnB7/7N9pQ5Yg42CxKXxSbRArHBcvcRzOJZp4mUeFDfKZYfdFA8rcuVtVGMx6EgDi/iI0NgjsSikIykiQ5+9Ob93zdhwRL1pOeqFSYM3X6BOdE4r2KGAkeiX8e4EhO2HqdJEV3nWiejCLAGNWYvYcuFP0rvjkQcIbTYnfEs5MhUJaIbQCZVaKKu6XLl4dckWnGJEk+wnRHMCUcG1vupLT+ms3wA3G+GYZJ3ZBDDUu1ZDJdHv/QCiq97+UsvfAgPoYAcFAWwaFXeg7dtHb9J95tsRdGx5bg8Z5BxzPMSP+6EIStNzxCJcGEEN1jB69uMAv6Rie69apXrjxp5gmOgjsddmjVGm4msb7u/kdbIurFmLuWu0mreJkQBqS8+G1QoiqcEra46BMVWzL45r5SnkAoc3f0pXl5RmOG+5LaRYXyz/SzB7VWiGxQilmQ2Ut4haJl4HDN12fOgvX+LyQ//Rrs8APa7buwlGG+T4xf0qPreCVtlQuSzswU=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4867.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(5023799004)(6133799003)(261009223027099003)(3023799007)(8096899003)(56012099006)(10067099003)(261026140227099003)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022115727099003)(261022105027099003)(261022075727099003)(22082099003)(38070700021)(18002099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?N0s2SURrSForMTdyc2hHaVhkdXM4OTRDTFNpUVVEN0tNcGhRekJlNDl2U3Fy?=
+ =?utf-8?B?UFNhQndhTUx0bW42L3phWi9acm5aY0U3Q3lLLzI4ZFBmWnJ2SWt4QzFVNzhp?=
+ =?utf-8?B?Vk1qZ0ZSUjk5blBQYWp0YVBpR09tUDkzODU4c05ZaG9PSzNYMWRvV1BYZE1z?=
+ =?utf-8?B?Z25OQXNVWm01cVRJdFpaS1hUU2l4U3FYaWI4b3NUOXdEdFBHanNjcVRaWG5v?=
+ =?utf-8?B?RHFSVnR6UVpadDArK2ZDVVpVV3BTb2M0NGFJc0U2UTg3czBiTFI1N0VzdFk0?=
+ =?utf-8?B?QlUrUXhnc0NkU0VmNkM0dTJLWDRDUTNqNVp3VExiczdVTXd2elZNcElhZGJR?=
+ =?utf-8?B?WGh0MVNub0JqQUdEeDZ1NnZJRS9qRTJrN2VkbTFSM1RVTGM3R1hYelZzSHh6?=
+ =?utf-8?B?S3JRTXAxaVpHb21nZFQ0dldMaUovZWRJT0pJM1ZQV2R0ZUIzR1dvbC9jSlZX?=
+ =?utf-8?B?c3lVS3RoZXdXcEw5eWZyWFZjQnk2UEw4dFFDVVQvcHNSRVlhUzcxbTBSQVJp?=
+ =?utf-8?B?QzcrT1BmMDQ1Z0RVc2xPMDFCMFFURVBhMVFxNDJiMlJ5aXI3ZndhQWk1Ynl6?=
+ =?utf-8?B?aEhiT09RT3huOXNDYldycmRqdE9wMGtsRzVEUngrcFlJZDQ5Q3U3Ynl6RjhU?=
+ =?utf-8?B?OGhaMWNhZFNtVGJITk1LaEJUNzB0SVJhSG04bUJHbTRObjZ1NnRUbFBhQkox?=
+ =?utf-8?B?blovTHpaNzR3WVh6Ui81NlF3VG5ZTlRuWFlBcUMwZmhOZ0dyNzBQSUxFbU93?=
+ =?utf-8?B?dnpqbC9FTXpiQ3k0Zmt3ZGNCaUN4ZmtFSXVUYS9ZUjhyWnoweXlCWng2THhz?=
+ =?utf-8?B?dWxyMjYrT1hFc0ZUV1ZDdU8reTM0T1QwWStZNyt3VDlBVG5IMVRxemJNT01Q?=
+ =?utf-8?B?OVVmaGpVMjdYYnowQUpNQ0hBQ1JMYVRTbmtNUUpvZkpxWE5ic2xMOXhFNUlZ?=
+ =?utf-8?B?U1lGcUdHbWgvYkJyK25BdzM0cDl3aVA3MGwxZ3Q3blRjb2FiWVBUNUhZSURW?=
+ =?utf-8?B?QXBnMG0raldDQkZsc3cwR0x3K0w5SkExL0pka1V4azAzRTRtMzFkZFZTZUF0?=
+ =?utf-8?B?L3dqbmdIdXl3VzBQZ0RLc1MvNEQ1c1g2anlRK1dKNW04MFdmK2ZVbWJzcXBu?=
+ =?utf-8?B?YnlhVTA3dVdsbmVWNmFoTldVa2I3QWFWRy92NmpVWlJHYUZvYU1QUVFkMWJR?=
+ =?utf-8?B?REV1M3QzVlA3VS91T3pvTjhwU01yNldubzdNNFppditqRVFHckpVbTUrY1Bp?=
+ =?utf-8?B?UERFRmcwK05jY0pNTTBLb2tRcUhkTlo2Qjd2UjJOS0VDcXkzN3BwektuSmlk?=
+ =?utf-8?B?WGFnckgwMW5jSzE5MFBwUXdzNi9rQ2tNanlpSHhBdmdmVjBzTUI0emZJTVlt?=
+ =?utf-8?B?R0VUMzBwYUFaN2owZVRxMGJjdjZvNENNMlhrMm5WeXhRaTQzK3RaV0U3YUlX?=
+ =?utf-8?B?QTFTZ1UzWGxmVkNzZWZMU1dWU3ZYRFp4R3UvMzVFY2xiNXh4anpRbkVRbmV2?=
+ =?utf-8?B?d3FOWllKVmZGTjI2SDczZ0RCRVFiMmRpRHNsZzZFZ3kwczRPTEIycFlCdVMx?=
+ =?utf-8?B?UXpORjVJRTh4Y09tSkwrSFA2czVKTHJqOGNxdnlhcmRUS3RxTUhtNTBxZEpo?=
+ =?utf-8?B?d1ZwQ2p5Wk9PSENIWHQ4cm56dWV4eW03T1hxUWQ2YVE4aTFKMG5DUU5KT2NB?=
+ =?utf-8?B?N2Y2MFBoL1NLMWFicmJnZWJ5WFBDSlF0cStPR2htcnpwUW1NWWtCV0h0U2s2?=
+ =?utf-8?B?U0FJR3BybTNIbVNaL21jdDZzZkdvZ0dVM0VDWmszTXNNTmFZNzR2dkhuUTc3?=
+ =?utf-8?B?MlNsNDNpUUszY04ralZES1VVK0cyNnFYeS95TzVvY1lIY3gvWjRUY2lDUWJP?=
+ =?utf-8?B?dXVKdVhkK3l0WW1HdUNlQkZwdS9pdDhMM3crQngwbTNHK0VIUkpjM1YrYXow?=
+ =?utf-8?B?QWI5bmpQOHpYcWJCRFdKVkZ6cHVBR3dFdWEzNG5pakgyQ1FBdjBFQ3RJOVBm?=
+ =?utf-8?B?VHp0ZGp6c0Q5bXZacUdlOEtqQm9qNElZRkRJd2xsVnBuRk12dlB6RW04N1JK?=
+ =?utf-8?B?dkJQd0xJTmN6VGZweWd6akptd3BBYXpUVUovRmZVLzU4MGVVaitLUWxOeDFr?=
+ =?utf-8?B?Y2FKK2V1Q01jYVAxSmllQWkxMGJYOS91WmVRWVNFMS9jMXhaUDNFMVc1YXZV?=
+ =?utf-8?B?anhGSHpoYnY5blk4N09tWEVPVCtrQXFxVUhQWXQyaExNRTRvSlM2Q2NXOVhH?=
+ =?utf-8?B?aUdVeUsxTTVPUys2ZFUvVGYxQXJBY0hHRlNDNnVvT2NiMjV4NTJqaFF2Rllm?=
+ =?utf-8?B?ZisyTGJ2UXpGWGFkYXlQNWlQR0QvaVJTMHFqZ1VBVUkyVFViek01diswK2Nw?=
+ =?utf-8?Q?QaN02aFvVr7i5z7JucOfpi/rdB84GI4gfbG2QWeIqRiFS?=
+x-ms-exchange-antispam-messagedata-1: P+VdppMch2mAvg==
+Content-Type: multipart/alternative;
+	boundary="_000_efabcc1fe2df458d83cd5471e327ddb0windrivercom_"
 MIME-Version: 1.0
-Date: Mon, 30 Nov 2026 22:53:14 -0800
-References: <cover.1794939400.git.yoann.congal@smile.fr> <99bf44ba0293c59b609db5bfb5fb3329536e644e.1794939400.git.yoann.congal@smile.fr>
-In-Reply-To: <99bf44ba0293c59b609db5bfb5fb3329536e644e.1794939400.git.yoann.congal@smile.fr>
-Message-ID: <1457096.1796107994491466466@lists.openembedded.org>
-Content-Type: multipart/alternative; boundary="lcgJTqMvw3iZWh4Bs61U"
+X-Exchange-RoutingPolicyChecked: KtvLH1KWcx1V+WMsMjMdOXvbe96jzcbGt6kiuHsoxzfxsBgLK1Bij6+ZK2lLKD9JQmTxAywoeqFbLIcrekQfIfMnfvJrnwkw0ieMSViEeZd8Afch2NNxt9V+YUn7UVYywniVV8dOi2DlScI/dUGWYDLelvJSx4TY+O+AkZIyqLS3kJVnkwNzjPIZxfKUph75UrT5lXmS1W/+D8q7LSHc4UbnHgn+WcQjjAKvdEKz56U38wTqg3SOLmwtMCBnVt7FdiXrp7OpUa3+GmvnyEgWJxIl6LgEeKXGCx2g+YYMAvQzaoi6h3o/pSnxTjQFLpYApglpSevMVyyzxbraVQogfA==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4867.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 968619f3-8274-4f6d-3637-08df4f7e77d7
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 07:41:10.3991
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: f6H14UBRz5QDhOmuq76bH3+Gm6TM0HlmeaIncrtLnhgtEXz1Jbx/KpZhcwoRx6rDgFV8bT5AJ4f2A6n7AWfa+ebya7+XyzkDBU8ChiixPxOpBF4Z/cNipx3aoU73zgne
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR11MB9483
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=TbEDJhQh c=1 sm=1 tr=0 ts=6b0e7a1a cx=c_pps
+ a=JzGR8r3o28cAtrGeABx37g==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=zJRp6_cAMcgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22 a=iKiJcTA2PjBS6x5JeXcw:22
+ a=t7CeM3EgAAAA:8 a=yj-aMKAYKbz0kkd27lYA:9 a=lqcHg5cX4UMA:10 a=QEXdDO2ut3YA:10
+ a=IpJZQVW2AAAA:8 a=oGqLbydDmoY5bfpf:21 a=_W_S_7VecoQA:10
+ a=FdTzh2GWekK77mhwV6Dw:22 a=IawgGOuG5U0WyFbmm1f5:22
+X-Proofpoint-ORIG-GUID: B5XFBOPWQ_eLDY9M_mYXrWCP2zhAS9Xb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzMCBTYWx0ZWRfX902lOptgFgPA
+ dOdlInC2hlG1/6KjPLFx8SlR9FKbTWSdKop29Z9Z6Gmc4n6UJwKIkwnoOQGay74rcDHvHtTP4D5
+ 8EPVwj6CbK+Y4aD9EOHhx+xTLxoCzJfkkY9BKUzAWlbPIZCHAPQ+VkLyj2X14EtevXM1La9yI6x
+ cUu8cI0om2X5AOSTqooMuOgfiStwlazzcuKJV5dVSPvPfdkwhJS+CRsl5hZLPx5per2+dMD2KhW
+ 8qKdiHojtfCdBFod0oQvPHWHNEo7hJrpXKZMeB5q85Bq+CK6+iXRKmkkvi7vimdICdl7Ne49MN6
+ 1kfdP+uuJRpMNDz+b8bQX5MMhIhXFJuOWAIQuKpO43IMB0DfEJlFkDvzaJuibmNgufzg20rjA/N
+ ODi9O+TeWGuo5qrWaZzFb8iYSXQEPTvdSHV4mfGP9JaoOqDRP0OgQ2Fh+efoPUuwbblenoKCUqa
+ lqWsk1iAx/eAMLGuCfQ==
+X-Proofpoint-GUID: 1lpfaB2oIlcawUa6JvVtv4JZ_kvKjbZ_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzMCBTYWx0ZWRfX3/6YXVuchaJi
+ 856h9GwayshselhB5oJdm4nMZCWY/tEQR0AQ88vPE7ykjuEPOIJxjR/HOskHomwte60nd30qdca
+ qWsBHHm3a0N4CCT5EJYAPuIV1fAQBlMmhbq2OepwTBjqhmNrgqeZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 priorityscore=1501 bulkscore=0 adultscore=0
+ suspectscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010030
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:53:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251691
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 07:41:19 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251692
 
---lcgJTqMvw3iZWh4Bs61U
+--_000_efabcc1fe2df458d83cd5471e327ddb0windrivercom_
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: base64
 
-Hi Yoann,
+T24gMjAyNi0xMS0yNyAxMDo0NiwgRGFuaWVsIERyYWtlIHdyb3RlOg0KDQpDQVVUSU9OOiBUaGlz
+IGVtYWlsIGNvbWVzIGZyb20gYSBub24gV2luZCBSaXZlciBlbWFpbCBhY2NvdW50IQ0KRG8gbm90
+IGNsaWNrIGxpbmtzIG9yIG9wZW4gYXR0YWNobWVudHMgdW5sZXNzIHlvdSByZWNvZ25pemUgdGhl
+IHNlbmRlciBhbmQga25vdyB0aGUgY29udGVudCBpcyBzYWZlLg0KDQpVcGdyYWRlIHRvIHRoZSBs
+YXRlc3QgcmVsZWFzZS4NCg0KTWVzYSAyNi4zIFZ1bGthbi9WaXJ0aW8gYnVpbGRzIG5vdyByZXF1
+aXJlIHRoZSBleHRlcm5hbCB2ZW51cy1wcm90b2NvbA0KcGFja2FnZSB3aGljaCBpcyBpbmNsdWRl
+ZCBoZXJlIGFzIGEgbmV3IHJlY2lwZS4NCg0KVGhlcmUgd2FzIGFsc28gYSBmYWlsZWQgQVVIIGF0
+dGVtcHQgZnJvbSAyMDI2LTExLTE5ICgiW0FVSF0NCm1lc2EtdG9vbHMtbmF0aXZlLG1lc2E6IHVw
+Z3JhZGluZyB0byAyNi4zLjEgRkFJTEVEIiksIHRoZSBwYXRjaCBpdCBnb3QNCnN0dWNrIG9uIGNh
+biBiZSBkcm9wcGVkLg0KDQpUZXN0ZWQgb24gbWFzdGVyICgzOTAxOTYyOWE0KSBvbiBGUkRNLUlN
+WDkzIGJvYXJkLCBNZXNhIE1ML05QVQ0KZnVuY3Rpb25hbGl0eSBjb250aW51ZXMgdG8gd29yay4N
+Cg0KRGFuaWVsIERyYWtlICgyKToNCiAgdmVudXMtcHJvdG9jb2w6IGFkZCByZWNpcGUNCiAgbWVz
+YTogdXBncmFkZSAyNi4yLjQgLT4gMjYuMy4xDQoNCiBtZXRhL2NvbmYvZGlzdHJvL2luY2x1ZGUv
+bWFpbnRhaW5lcnMuaW5jICAgICAgfCAgMSArDQogLi4udWlsdGluX2NwdV9zdXBwb3J0cy1mb3It
+YXZ4Mi1kZXRlY3RpLnBhdGNoIHwgNTUgLS0tLS0tLS0tLS0tLS0tLS0tLQ0KIC4uLmdhbGxpdm0t
+YWRhcHQtZm9yLUpJVExpbmstaW4tTExWTS0yMy5wYXRjaCB8IDUxIC0tLS0tLS0tLS0tLS0tLS0t
+DQogLi4uZXItamF5LWpheV9pci5oLWRvLW5vdC11c2VkLXR5cGVkLWVuLnBhdGNoIHwgMzYgLS0t
+LS0tLS0tLS0tDQogbWV0YS9yZWNpcGVzLWdyYXBoaWNzL21lc2EvbWVzYS5pbmMgICAgICAgICAg
+IHwgMTIgKystLQ0KIC4uLi9tZXNhL3ZlbnVzLXByb3RvY29sXzEuMS4zLmJiICAgICAgICAgICAg
+ICB8IDIwICsrKysrKysNCiA2IGZpbGVzIGNoYW5nZWQsIDI3IGluc2VydGlvbnMoKyksIDE0OCBk
+ZWxldGlvbnMoLSkNCiBkZWxldGUgbW9kZSAxMDA2NDQgbWV0YS9yZWNpcGVzLWdyYXBoaWNzL21l
+c2EvZmlsZXMvMDAwMS1hZGRybGliLWF2b2lkLWJ1aWx0aW5fY3B1X3N1cHBvcnRzLWZvci1hdngy
+LWRldGVjdGkucGF0Y2gNCiBkZWxldGUgbW9kZSAxMDA2NDQgbWV0YS9yZWNpcGVzLWdyYXBoaWNz
+L21lc2EvZmlsZXMvMDAwMS1nYWxsaXZtLWFkYXB0LWZvci1KSVRMaW5rLWluLUxMVk0tMjMucGF0
+Y2gNCiBkZWxldGUgbW9kZSAxMDA2NDQgbWV0YS9yZWNpcGVzLWdyYXBoaWNzL21lc2EvZmlsZXMv
+MDAwMS1zcmMtaW50ZWwtY29tcGlsZXItamF5LWpheV9pci5oLWRvLW5vdC11c2VkLXR5cGVkLWVu
+LnBhdGNoDQogY3JlYXRlIG1vZGUgMTAwNjQ0IG1ldGEvcmVjaXBlcy1ncmFwaGljcy9tZXNhL3Zl
+bnVzLXByb3RvY29sXzEuMS4zLmJiDQoNCi0tDQoyLjU2LjENCg0KDQpIaSBEYW5pZWwsIFRoYW5r
+cyBmb3IgdGhlIHVwZ3JhZGUgcGF0Y2hlcywgYW5kIGZvciBmaW5kaW5nIHRoZSB2ZW51cy1wcm90
+b2NvbCBkZXBlbmRlbmN5IGJlaGluZCB0aGUgQVVIIGZhaWx1cmUuIFNpbmNlIEknbSB0aGUgbWFp
+bnRhaW5lciBvZiBtZXNhLCBtZXNhLXRvb2xzLW5hdGl2ZSBhbmQgdGhlIHJlbGF0ZWQgcmVjaXBl
+cywgSSByZXZpZXdlZCBhbmQgdGVzdGVkIHRoZSBzZXJpZXMuIEJ1aWx0IGFuZCB0ZXN0ZWQgb24g
+cWVtdXg4Ni02NDogLSBtZXNhLCBtZXNhLW5hdGl2ZSwgbmF0aXZlc2RrLW1lc2EsIG1lc2EtdG9v
+bHMtbmF0aXZlICgyNi4zLjEgdmlhIG1lc2EuaW5jKSBhbmQgdmVudXMtcHJvdG9jb2wgLSBxZW11
+LXN5c3RlbS1uYXRpdmUgYW5kIG5hdGl2ZXNkay1xZW11LCB3aGljaCBwdWxsIGluIG1lc2EtbmF0
+aXZlIGFuZCBuYXRpdmVzZGstbWVzYSwgdG8gY2hlY2sgdmVudXMtcHJvdG9jb2wgZG9lcyBub3Qg
+bmVlZCBuYXRpdmUvbmF0aXZlc2RrIHZhcmlhbnRzIHdpdGggdGhlIHZ1bGthbit2aXJ0aW8gZGVw
+ZW5kZW5jeSBzY29waW5nIC0gY29yZS1pbWFnZS1taW5pbWFsIHdpdGggbWVzYS1kZW1vcywgbGli
+ZWdsLW1lc2EsIGxpYmdsZXMyLW1lc2EsIGxpYmdsLW1lc2EsIGxpYmdibSBhbmQgbWVzYS1tZWdh
+ZHJpdmVyIFZlbnVzIGRyaXZlciBidWlsZCBjb25maWd1cmF0aW9uOiAoLUR2dWxrYW4tZHJpdmVy
+cz1hbWQsZ2Z4c3RyZWFtLGludGVsLGludGVsX2hhc3ZrLHN3cmFzdCx2aXJ0aW8pLCBhbmQgbGli
+dnVsa2FuX3ZpcnRpby5zbyBhbmQgdmlydGlvX2ljZC5qc29uIGFyZSBwYWNrYWdlZC4gUWVtdSBi
+b290IHJlc3VsdDogbm8ga2VybmVsIG9vcHMgb3IgY2FsbCB0cmFjZSwgYW5kICJlZ2xpbmZvIC1w
+IHN1cmZhY2VsZXNzIiByZXBvcnRzIE1lc2EgMjYuMy4xLCBFR0wgMS41LCBPcGVuR0wgNC42IGNv
+cmUgcHJvZmlsZSBvbiBsbHZtcGlwZSAoTExWTSAyMy4xLjUpLiBOZWl0aGVyIG1lc2Egbm9yIHZl
+bnVzLXByb3RvY29sIGhhcyBhIHB0ZXN0LCBzbyB0aGVyZSBpcyBub3RoaW5nIHRvIHJ1biB0aGVy
+ZS4gSSBkaWQgbm90IHRlc3Qgb24gaGFyZHdhcmUsIG9yIHJ1biBhIFZ1bGthbiBhcHBsaWNhdGlv
+bi4gVGVzdGVkLWJ5OiBWZW5rYXRhc2FpbmF0aCBSYXZpa2FudGkgPHZlbmthdGFzYWluYXRoLnJh
+dmlrYW50aUB3aW5kcml2ZXIuY29tPjxtYWlsdG86dmVua2F0YXNhaW5hdGgucmF2aWthbnRpQHdp
+bmRyaXZlci5jb20+IEkgaGF2ZSBubyBvYmplY3Rpb25zIHRvIHRoZSBjb2RlLiBPbmUgbml0OiB0
+aGUgc3ViamVjdCBjb3VsZCBzYXkgIm1lc2EsbWVzYS10b29scy1uYXRpdmU6IHVwZ3JhZGUgLi4u
+IiBhcyBlYXJsaWVyIHVwZ3JhZGVzIGRpZC4NClRoYW5rcywgVmVua2F0YXNhaW50aCBSYXZpa2Fu
+dGkgKFZlbmt5KS4NCg0K
 
-Following the upgrade to rsync 3.5.1 on wrynose, do maintainers anticipate =
-a further version update, or should we plan to backport (CVE-2026-119741) s=
-ubsequent security fixes to 3.5.1?
-
-Thanks,
-Darsh
-
-On Tue, Nov 17, 2026 at 11:50 PM, Yoann Congal wrote:
-
->=20
-> From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
->=20
-> NEWS: https://download.samba.org/pub/rsync/NEWS#3.5.1
->=20
-> Compare log: https://github.com/RsyncProject/rsync/compare/v3.5.0...v3.5.=
-1
->=20
->=20
-> - Refresh existing patches
-> - ldn support added [1] and add packageconfig to support
->=20
-> [1] https://github.com/RsyncProject/rsync/commit/f0177d82a8fcbbebaac2bdf5=
-56f983160ae03988
->=20
->=20
-> Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-> (cherry picked from commit 6367a867b6a6079bf83eeffcc8bca5f5ec22b7ab)
-> Suggested-by: Darsh Kelaiya <dkelaiya@cisco.com>
-> Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
-> [YC: The Yocto Project TSC granted an exemption to the stable release
-> policy for this rsync version upgrade, see:
-> https://lists.openembedded.org/g/openembedded-core/message/248203 ]
-> ---
-> ...01-Add-missing-prototypes-to-function-declarations.patch | 4 ++--
-> meta/recipes-devtools/rsync/files/determism.patch | 6 +++---
-> meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch | 6 +++---
-> .../rsync/{rsync_3.5.0.bb =3D> rsync_3.5.1.bb} | 3 ++-
-> 4 files changed, 10 insertions(+), 9 deletions(-)
-> rename meta/recipes-devtools/rsync/{rsync_3.5.0.bb =3D> rsync_3.5.1.bb}
-> (95%)
->=20
-> diff --git
-> a/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-functi=
-on-declarations.patch
-> b/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-functi=
-on-declarations.patch
->=20
-> index 5aed93e458d..1f1fc3f3b3e 100644
-> ---
-> a/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-functi=
-on-declarations.patch
->=20
-> +++
-> b/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-functi=
-on-declarations.patch
->=20
-> @@ -1,4 +1,4 @@
-> -From 64e62c659649593239ed39ed40a3ae689bf2d593 Mon Sep 17 00:00:00 2001
-> +From 56a785a7d964f797a786b2d5b75d9cee51b530b1 Mon Sep 17 00:00:00 2001
-> From: Khem Raj <raj.khem@gmail.com>
-> Date: Mon, 29 Aug 2022 19:53:28 -0700
-> Subject: [PATCH] Add missing prototypes to function declarations
-> @@ -63,7 +63,7 @@ index 889b57b..19e5e98 100644
-> int options =3D LOG_PID;
->=20
-> diff --git a/main.c b/main.c
-> -index 6050d0e..45722c4 100644
-> +index ed6e554..b5f9448 100644
-> --- a/main.c
-> +++ b/main.c
-> @@ -250,7 +250,7 @@ void read_del_stats(int f)
-> diff --git a/meta/recipes-devtools/rsync/files/determism.patch
-> b/meta/recipes-devtools/rsync/files/determism.patch
-> index 2eea267bb2d..890275f6d7c 100644
-> --- a/meta/recipes-devtools/rsync/files/determism.patch
-> +++ b/meta/recipes-devtools/rsync/files/determism.patch
-> @@ -1,4 +1,4 @@
-> -From c4c9b52a864c3b9ff67771b9d881a78276448100 Mon Sep 17 00:00:00 2001
-> +From e784131e4ccbaf8ad7107d1f7a7f13da8c675827 Mon Sep 17 00:00:00 2001
-> From: Richard Purdie <richard.purdie@linuxfoundation.org>
-> Date: Sun, 21 Feb 2021 09:45:48 +0000
-> Subject: [PATCH] rsync: Fix a file sorting determinism issue
-> @@ -25,10 +25,10 @@ https://github.com/WayneD/rsync/commit/d3085f7add38a5=
-cf833a0b31cb0637ff46c80f8d
->=20
-> 1 file changed, 5 insertions(+)
->=20
-> diff --git a/Makefile.in b/Makefile.in
-> -index 91807d6..c18b4be 100644
-> +index de24949..bb9bb27 100644
-> --- a/Makefile.in
-> +++ b/Makefile.in
-> -@@ -27,6 +27,11 @@ MKDIR_P=3D@MKDIR_P@
-> +@@ -28,6 +28,11 @@ MKDIR_P=3D@MKDIR_P@
-> VPATH=3D$(srcdir)
-> SHELL=3D/bin/sh
->=20
-> diff --git a/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
-> b/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
-> index 4ff070ea3c6..59255d15e72 100644
-> --- a/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
-> +++ b/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
-> @@ -1,4 +1,4 @@
-> -From bab7abb3c7c1c1db8ef6c3084c1ffb5152f5bf1e Mon Sep 17 00:00:00 2001
-> +From 0e1f2aec0dbfc150013860b42b41645cebe236b7 Mon Sep 17 00:00:00 2001
-> From: Ross Burton <ross.burton@intel.com>
-> Date: Tue, 12 Apr 2016 15:51:54 +0100
-> Subject: [PATCH] rsync: remove upstream's rebuild logic
-> @@ -13,10 +13,10 @@ Signed-off-by: Ross Burton <ross.burton@intel.com>
-> 1 file changed, 54 deletions(-)
->=20
-> diff --git a/Makefile.in b/Makefile.in
-> -index 801e864..91807d6 100644
-> +index 716171d..de24949 100644
-> --- a/Makefile.in
-> +++ b/Makefile.in
-> -@@ -265,60 +265,6 @@ conf: configure.sh config.h.in
-> +@@ -267,60 +267,6 @@ conf: configure.sh config.h.in
-> .PHONY: gen
-> gen: conf proto.h man git-version.h
->=20
-> diff --git a/meta/recipes-devtools/rsync/rsync_3.5.0.bb
-> b/meta/recipes-devtools/rsync/rsync_3.5.1.bb
-> similarity index 95%
-> rename from meta/recipes-devtools/rsync/rsync_3.5.0.bb
-> rename to meta/recipes-devtools/rsync/rsync_3.5.1.bb
-> index d9a4884d96e..6b121ab1a87 100644
-> --- a/meta/recipes-devtools/rsync/rsync_3.5.0.bb
-> +++ b/meta/recipes-devtools/rsync/rsync_3.5.1.bb
-> @@ -16,7 +16,7 @@ SRC_URI =3D " https://download.samba.org/pub/ ${BPN}/sr=
-c/${BP}.tar.gz
-> \
-> file://determism.patch \
-> file://0001-Add-missing-prototypes-to-function-declarations.patch \
-> "
-> -SRC_URI[sha256sum] =3D
-> "c7ffd1ef653e99540f661e47cb00b7f9cad1ee6b972399b16f93d672656e0d33"
-> +SRC_URI[sha256sum] =3D
-> "c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb0d63724d25c37bef"
->=20
-> # Out-of-tree builds don't install the documentation currently
-> # https://github.com/RsyncProject/rsync/issues/846
-> @@ -28,6 +28,7 @@ PACKAGECONFIG ??=3D "acl attr \
->=20
-> PACKAGECONFIG[acl] =3D "--enable-acl-support,--disable-acl-support,acl,"
-> PACKAGECONFIG[attr] =3D
-> "--enable-xattr-support,--disable-xattr-support,attr,"
-> +PACKAGECONFIG[idn] =3D "--enable-idn,--disable-idn,libidn2"
-> PACKAGECONFIG[ipv6] =3D "--enable-ipv6,--disable-ipv6,"
-> PACKAGECONFIG[lz4] =3D "--enable-lz4,--disable-lz4,lz4"
-> PACKAGECONFIG[openssl] =3D "--enable-openssl,--disable-openssl,openssl"
-
---lcgJTqMvw3iZWh4Bs61U
+--_000_efabcc1fe2df458d83cd5471e327ddb0windrivercom_
 Content-Type: text/html; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-ID: <C75289D78933E9488A579E524E174DFF@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 
-<div>Hi Yoann,<br /><br />Following the upgrade to rsync 3.5.1 on wrynose, =
-do maintainers anticipate a further version update, or should we plan to ba=
-ckport (CVE-2026-119741) subsequent security fixes to 3.5.1?<br /><br />Tha=
-nks,<br />Darsh</div>
-<div>&nbsp;</div>
-<div>On Tue, Nov 17, 2026 at 11:50 PM, Yoann Congal wrote:</div>
-<div>
-<blockquote>From: Jaipaul Cheernam &lt;jaipaul.cheernam@est.tech&gt;<br /><=
-br />NEWS: <a href=3D"https://download.samba.org/pub/rsync/NEWS#3.5.1" targ=
-et=3D"_blank" rel=3D"noopener">https://download.samba.org/pub/rsync/NEWS#3.=
-5.1</a><br /><br />Compare log: <a href=3D"https://github.com/RsyncProject/=
-rsync/compare/v3.5.0...v3.5.1" target=3D"_blank" rel=3D"noopener">https://g=
-ithub.com/RsyncProject/rsync/compare/v3.5.0...v3.5.1</a><br /><br />- Refre=
-sh existing patches<br />- ldn support added [1] and add packageconfig to s=
-upport<br /><br />[1] <a href=3D"https://github.com/RsyncProject/rsync/comm=
-it/f0177d82a8fcbbebaac2bdf556f983160ae03988" target=3D"_blank" rel=3D"noope=
-ner">https://github.com/RsyncProject/rsync/commit/f0177d82a8fcbbebaac2bdf55=
-6f983160ae03988</a><br /><br />Signed-off-by: Jaipaul Cheernam &lt;jaipaul.=
-cheernam@est.tech&gt;<br />Signed-off-by: Richard Purdie &lt;richard.purdie=
-@linuxfoundation.org&gt;<br />(cherry picked from commit 6367a867b6a6079bf8=
-3eeffcc8bca5f5ec22b7ab)<br />Suggested-by: Darsh Kelaiya &lt;dkelaiya@cisco=
-.com&gt;<br />Signed-off-by: Yoann Congal &lt;yoann.congal@smile.fr&gt;<br =
-/>[YC: The Yocto Project TSC granted an exemption to the stable release<br =
-/>policy for this rsync version upgrade, see:<br /><a href=3D"https://lists=
-.openembedded.org/g/openembedded-core/message/248203" target=3D"_blank" rel=
-=3D"noopener">https://lists.openembedded.org/g/openembedded-core/message/24=
-8203</a>]<br />---<br />...01-Add-missing-prototypes-to-function-declaratio=
-ns.patch | 4 ++--<br />meta/recipes-devtools/rsync/files/determism.patch | =
-6 +++---<br />meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch |=
- 6 +++---<br />.../rsync/{rsync_3.5.0.bb =3D&gt; rsync_3.5.1.bb} | 3 ++-<br=
- />4 files changed, 10 insertions(+), 9 deletions(-)<br />rename meta/recip=
-es-devtools/rsync/{rsync_3.5.0.bb =3D&gt; rsync_3.5.1.bb} (95%)<br /><br />=
-diff --git a/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-=
-to-function-declarations.patch b/meta/recipes-devtools/rsync/files/0001-Add=
--missing-prototypes-to-function-declarations.patch<br />index 5aed93e458d..=
-1f1fc3f3b3e 100644<br />--- a/meta/recipes-devtools/rsync/files/0001-Add-mi=
-ssing-prototypes-to-function-declarations.patch<br />+++ b/meta/recipes-dev=
-tools/rsync/files/0001-Add-missing-prototypes-to-function-declarations.patc=
-h<br />@@ -1,4 +1,4 @@<br />-From 64e62c659649593239ed39ed40a3ae689bf2d593 =
-Mon Sep 17 00:00:00 2001<br />+From 56a785a7d964f797a786b2d5b75d9cee51b530b=
-1 Mon Sep 17 00:00:00 2001<br />From: Khem Raj &lt;raj.khem@gmail.com&gt;<b=
-r />Date: Mon, 29 Aug 2022 19:53:28 -0700<br />Subject: [PATCH] Add missing=
- prototypes to function declarations<br />@@ -63,7 +63,7 @@ index 889b57b..=
-19e5e98 100644<br />int options =3D LOG_PID;<br /><br />diff --git a/main.c=
- b/main.c<br />-index 6050d0e..45722c4 100644<br />+index ed6e554..b5f9448 =
-100644<br />--- a/main.c<br />+++ b/main.c<br />@@ -250,7 +250,7 @@ void re=
-ad_del_stats(int f)<br />diff --git a/meta/recipes-devtools/rsync/files/det=
-ermism.patch b/meta/recipes-devtools/rsync/files/determism.patch<br />index=
- 2eea267bb2d..890275f6d7c 100644<br />--- a/meta/recipes-devtools/rsync/fil=
-es/determism.patch<br />+++ b/meta/recipes-devtools/rsync/files/determism.p=
-atch<br />@@ -1,4 +1,4 @@<br />-From c4c9b52a864c3b9ff67771b9d881a782764481=
-00 Mon Sep 17 00:00:00 2001<br />+From e784131e4ccbaf8ad7107d1f7a7f13da8c67=
-5827 Mon Sep 17 00:00:00 2001<br />From: Richard Purdie &lt;richard.purdie@=
-linuxfoundation.org&gt;<br />Date: Sun, 21 Feb 2021 09:45:48 +0000<br />Sub=
-ject: [PATCH] rsync: Fix a file sorting determinism issue<br />@@ -25,10 +2=
-5,10 @@ <a href=3D"https://github.com/WayneD/rsync/commit/d3085f7add38a5cf8=
-33a0b31cb0637ff46c80f8d" target=3D"_blank" rel=3D"noopener">https://github.=
-com/WayneD/rsync/commit/d3085f7add38a5cf833a0b31cb0637ff46c80f8d</a><br />1=
- file changed, 5 insertions(+)<br /><br />diff --git a/Makefile.in b/Makefi=
-le.in<br />-index 91807d6..c18b4be 100644<br />+index de24949..bb9bb27 1006=
-44<br />--- a/Makefile.in<br />+++ b/Makefile.in<br />-@@ -27,6 +27,11 @@ M=
-KDIR_P=3D@MKDIR_P@<br />+@@ -28,6 +28,11 @@ MKDIR_P=3D@MKDIR_P@<br />VPATH=
-=3D$(srcdir)<br />SHELL=3D/bin/sh<br /><br />diff --git a/meta/recipes-devt=
-ools/rsync/files/makefile-no-rebuild.patch b/meta/recipes-devtools/rsync/fi=
-les/makefile-no-rebuild.patch<br />index 4ff070ea3c6..59255d15e72 100644<br=
- />--- a/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch<br />+=
-++ b/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch<br />@@ -1=
-,4 +1,4 @@<br />-From bab7abb3c7c1c1db8ef6c3084c1ffb5152f5bf1e Mon Sep 17 0=
-0:00:00 2001<br />+From 0e1f2aec0dbfc150013860b42b41645cebe236b7 Mon Sep 17=
- 00:00:00 2001<br />From: Ross Burton &lt;ross.burton@intel.com&gt;<br />Da=
-te: Tue, 12 Apr 2016 15:51:54 +0100<br />Subject: [PATCH] rsync: remove ups=
-tream's rebuild logic<br />@@ -13,10 +13,10 @@ Signed-off-by: Ross Burton &=
-lt;ross.burton@intel.com&gt;<br />1 file changed, 54 deletions(-)<br /><br =
-/>diff --git a/Makefile.in b/Makefile.in<br />-index 801e864..91807d6 10064=
-4<br />+index 716171d..de24949 100644<br />--- a/Makefile.in<br />+++ b/Mak=
-efile.in<br />-@@ -265,60 +265,6 @@ conf: configure.sh config.h.in<br />+@@=
- -267,60 +267,6 @@ conf: configure.sh config.h.in<br />.PHONY: gen<br />gen=
-: conf proto.h man git-version.h<br /><br />diff --git a/meta/recipes-devto=
-ols/rsync/rsync_3.5.0.bb b/meta/recipes-devtools/rsync/rsync_3.5.1.bb<br />=
-similarity index 95%<br />rename from meta/recipes-devtools/rsync/rsync_3.5=
-.0.bb<br />rename to meta/recipes-devtools/rsync/rsync_3.5.1.bb<br />index =
-d9a4884d96e..6b121ab1a87 100644<br />--- a/meta/recipes-devtools/rsync/rsyn=
-c_3.5.0.bb<br />+++ b/meta/recipes-devtools/rsync/rsync_3.5.1.bb<br />@@ -1=
-6,7 +16,7 @@ SRC_URI =3D "<a href=3D"https://download.samba.org/pub/" targe=
-t=3D"_blank" rel=3D"noopener">https://download.samba.org/pub/</a>${BPN}/src=
-/${BP}.tar.gz \<br />file://determism.patch \<br />file://0001-Add-missing-=
-prototypes-to-function-declarations.patch \<br />"<br />-SRC_URI[sha256sum]=
- =3D "c7ffd1ef653e99540f661e47cb00b7f9cad1ee6b972399b16f93d672656e0d33"<br =
-/>+SRC_URI[sha256sum] =3D "c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb=
-0d63724d25c37bef"<br /><br /># Out-of-tree builds don't install the documen=
-tation currently<br /># <a href=3D"https://github.com/RsyncProject/rsync/is=
-sues/846" target=3D"_blank" rel=3D"noopener">https://github.com/RsyncProjec=
-t/rsync/issues/846</a><br />@@ -28,6 +28,7 @@ PACKAGECONFIG ??=3D "acl attr=
- \<br /><br />PACKAGECONFIG[acl] =3D "--enable-acl-support,--disable-acl-su=
-pport,acl,"<br />PACKAGECONFIG[attr] =3D "--enable-xattr-support,--disable-=
-xattr-support,attr,"<br />+PACKAGECONFIG[idn] =3D "--enable-idn,--disable-i=
-dn,libidn2"<br />PACKAGECONFIG[ipv6] =3D "--enable-ipv6,--disable-ipv6,"<br=
- />PACKAGECONFIG[lz4] =3D "--enable-lz4,--disable-lz4,lz4"<br />PACKAGECONF=
-IG[openssl] =3D "--enable-openssl,--disable-openssl,openssl"</blockquote>
-</div>
+PCFET0NUWVBFIGh0bWw+DQo8aHRtbD4NCjxoZWFkPg0KPG1ldGEgaHR0cC1lcXVpdj0iQ29udGVu
+dC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgiPg0KPC9oZWFkPg0KPGJv
+ZHk+DQo8ZGl2IGNsYXNzPSJtb3otY2l0ZS1wcmVmaXgiPk9uIDIwMjYtMTEtMjcgMTA6NDYsIERh
+bmllbCBEcmFrZSB3cm90ZTo8YnI+DQo8L2Rpdj4NCjxibG9ja3F1b3RlIHR5cGU9ImNpdGUiIGNp
+dGU9Im1pZDoyMDI2MTEyNzE1NDY1Mi4yNTMzMTYtMS1kZHJha2VAYmF5bGlicmUuY29tIj4NCjxw
+cmUgd3JhcD0iIiBjbGFzcz0ibW96LXF1b3RlLXByZSI+Q0FVVElPTjogVGhpcyBlbWFpbCBjb21l
+cyBmcm9tIGEgbm9uIFdpbmQgUml2ZXIgZW1haWwgYWNjb3VudCENCkRvIG5vdCBjbGljayBsaW5r
+cyBvciBvcGVuIGF0dGFjaG1lbnRzIHVubGVzcyB5b3UgcmVjb2duaXplIHRoZSBzZW5kZXIgYW5k
+IGtub3cgdGhlIGNvbnRlbnQgaXMgc2FmZS4NCg0KVXBncmFkZSB0byB0aGUgbGF0ZXN0IHJlbGVh
+c2UuDQoNCk1lc2EgMjYuMyBWdWxrYW4vVmlydGlvIGJ1aWxkcyBub3cgcmVxdWlyZSB0aGUgZXh0
+ZXJuYWwgdmVudXMtcHJvdG9jb2wNCnBhY2thZ2Ugd2hpY2ggaXMgaW5jbHVkZWQgaGVyZSBhcyBh
+IG5ldyByZWNpcGUuDQoNClRoZXJlIHdhcyBhbHNvIGEgZmFpbGVkIEFVSCBhdHRlbXB0IGZyb20g
+MjAyNi0xMS0xOSAoJnF1b3Q7W0FVSF0NCm1lc2EtdG9vbHMtbmF0aXZlLG1lc2E6IHVwZ3JhZGlu
+ZyB0byAyNi4zLjEgRkFJTEVEJnF1b3Q7KSwgdGhlIHBhdGNoIGl0IGdvdA0Kc3R1Y2sgb24gY2Fu
+IGJlIGRyb3BwZWQuDQoNClRlc3RlZCBvbiBtYXN0ZXIgKDM5MDE5NjI5YTQpIG9uIEZSRE0tSU1Y
+OTMgYm9hcmQsIE1lc2EgTUwvTlBVDQpmdW5jdGlvbmFsaXR5IGNvbnRpbnVlcyB0byB3b3JrLg0K
+DQpEYW5pZWwgRHJha2UgKDIpOg0KICB2ZW51cy1wcm90b2NvbDogYWRkIHJlY2lwZQ0KICBtZXNh
+OiB1cGdyYWRlIDI2LjIuNCAtJmd0OyAyNi4zLjENCg0KIG1ldGEvY29uZi9kaXN0cm8vaW5jbHVk
+ZS9tYWludGFpbmVycy5pbmMgICAgICB8ICAxICsNCiAuLi51aWx0aW5fY3B1X3N1cHBvcnRzLWZv
+ci1hdngyLWRldGVjdGkucGF0Y2ggfCA1NSAtLS0tLS0tLS0tLS0tLS0tLS0tDQogLi4uZ2FsbGl2
+bS1hZGFwdC1mb3ItSklUTGluay1pbi1MTFZNLTIzLnBhdGNoIHwgNTEgLS0tLS0tLS0tLS0tLS0t
+LS0NCiAuLi5lci1qYXktamF5X2lyLmgtZG8tbm90LXVzZWQtdHlwZWQtZW4ucGF0Y2ggfCAzNiAt
+LS0tLS0tLS0tLS0NCiBtZXRhL3JlY2lwZXMtZ3JhcGhpY3MvbWVzYS9tZXNhLmluYyAgICAgICAg
+ICAgfCAxMiArKy0tDQogLi4uL21lc2EvdmVudXMtcHJvdG9jb2xfMS4xLjMuYmIgICAgICAgICAg
+ICAgIHwgMjAgKysrKysrKw0KIDYgZmlsZXMgY2hhbmdlZCwgMjcgaW5zZXJ0aW9ucygrKSwgMTQ4
+IGRlbGV0aW9ucygtKQ0KIGRlbGV0ZSBtb2RlIDEwMDY0NCBtZXRhL3JlY2lwZXMtZ3JhcGhpY3Mv
+bWVzYS9maWxlcy8wMDAxLWFkZHJsaWItYXZvaWQtYnVpbHRpbl9jcHVfc3VwcG9ydHMtZm9yLWF2
+eDItZGV0ZWN0aS5wYXRjaA0KIGRlbGV0ZSBtb2RlIDEwMDY0NCBtZXRhL3JlY2lwZXMtZ3JhcGhp
+Y3MvbWVzYS9maWxlcy8wMDAxLWdhbGxpdm0tYWRhcHQtZm9yLUpJVExpbmstaW4tTExWTS0yMy5w
+YXRjaA0KIGRlbGV0ZSBtb2RlIDEwMDY0NCBtZXRhL3JlY2lwZXMtZ3JhcGhpY3MvbWVzYS9maWxl
+cy8wMDAxLXNyYy1pbnRlbC1jb21waWxlci1qYXktamF5X2lyLmgtZG8tbm90LXVzZWQtdHlwZWQt
+ZW4ucGF0Y2gNCiBjcmVhdGUgbW9kZSAxMDA2NDQgbWV0YS9yZWNpcGVzLWdyYXBoaWNzL21lc2Ev
+dmVudXMtcHJvdG9jb2xfMS4xLjMuYmINCg0KLS0NCjIuNTYuMTxmb250IGZhY2U9IkpldEJyYWlu
+cyBNb25vIE5MIj4NCjwvZm9udD48L3ByZT4NCjwvYmxvY2txdW90ZT4NCjxkaXYgc3R5bGU9ImZv
+bnQtZmFtaWx5OiBtb25vc3BhY2U7IHdoaXRlLXNwYWNlOiBwcmU7Ij48Zm9udCBmYWNlPSJKZXRC
+cmFpbnMgTW9ubyBOTCI+SGkgRGFuaWVsLCBUaGFua3MgZm9yIHRoZSB1cGdyYWRlIHBhdGNoZXMs
+IGFuZCBmb3IgZmluZGluZyB0aGUgdmVudXMtcHJvdG9jb2wgZGVwZW5kZW5jeSBiZWhpbmQgdGhl
+IEFVSCBmYWlsdXJlLiBTaW5jZSBJJ20gdGhlIG1haW50YWluZXIgb2YgbWVzYSwgbWVzYS10b29s
+cy1uYXRpdmUgYW5kIHRoZQ0KIHJlbGF0ZWQgcmVjaXBlcywgSSByZXZpZXdlZCBhbmQgdGVzdGVk
+IHRoZSBzZXJpZXMuIEJ1aWx0IGFuZCB0ZXN0ZWQgb24gcWVtdXg4Ni02NDogLSBtZXNhLCBtZXNh
+LW5hdGl2ZSwgbmF0aXZlc2RrLW1lc2EsIG1lc2EtdG9vbHMtbmF0aXZlICgyNi4zLjEgdmlhIG1l
+c2EuaW5jKSBhbmQgdmVudXMtcHJvdG9jb2wgLSBxZW11LXN5c3RlbS1uYXRpdmUgYW5kIG5hdGl2
+ZXNkay1xZW11LCB3aGljaCBwdWxsIGluIG1lc2EtbmF0aXZlIGFuZCBuYXRpdmVzZGstbWVzYSwN
+CiB0byBjaGVjayB2ZW51cy1wcm90b2NvbCBkb2VzIG5vdCBuZWVkIG5hdGl2ZS9uYXRpdmVzZGsg
+dmFyaWFudHMgd2l0aCB0aGUgdnVsa2FuK3ZpcnRpbyBkZXBlbmRlbmN5IHNjb3BpbmcgLSBjb3Jl
+LWltYWdlLW1pbmltYWwgd2l0aCBtZXNhLWRlbW9zLCBsaWJlZ2wtbWVzYSwgbGliZ2xlczItbWVz
+YSwgbGliZ2wtbWVzYSwgbGliZ2JtIGFuZCBtZXNhLW1lZ2Fkcml2ZXIgVmVudXMgZHJpdmVyIGJ1
+aWxkIGNvbmZpZ3VyYXRpb246ICgtRHZ1bGthbi1kcml2ZXJzPWFtZCxnZnhzdHJlYW0saW50ZWws
+aW50ZWxfaGFzdmssc3dyYXN0LHZpcnRpbyksDQogYW5kIGxpYnZ1bGthbl92aXJ0aW8uc28gYW5k
+IHZpcnRpb19pY2QuanNvbiBhcmUgcGFja2FnZWQuIFFlbXUgYm9vdCByZXN1bHQ6IG5vIGtlcm5l
+bCBvb3BzIG9yIGNhbGwgdHJhY2UsIGFuZCAmcXVvdDtlZ2xpbmZvIC1wIHN1cmZhY2VsZXNzJnF1
+b3Q7IHJlcG9ydHMgTWVzYSAyNi4zLjEsIEVHTCAxLjUsIE9wZW5HTCA0LjYgY29yZSBwcm9maWxl
+IG9uIGxsdm1waXBlIChMTFZNIDIzLjEuNSkuIE5laXRoZXIgbWVzYSBub3IgdmVudXMtcHJvdG9j
+b2wgaGFzIGEgcHRlc3QsDQogc28gdGhlcmUgaXMgbm90aGluZyB0byBydW4gdGhlcmUuIEkgZGlk
+IG5vdCB0ZXN0IG9uIGhhcmR3YXJlLCBvciBydW4gYSBWdWxrYW4gYXBwbGljYXRpb24uIFRlc3Rl
+ZC1ieTogVmVua2F0YXNhaW5hdGggUmF2aWthbnRpDQo8YSBjbGFzcz0ibW96LXR4dC1saW5rLXJm
+YzIzOTZFIiBocmVmPSJtYWlsdG86dmVua2F0YXNhaW5hdGgucmF2aWthbnRpQHdpbmRyaXZlci5j
+b20iPg0KJmx0O3ZlbmthdGFzYWluYXRoLnJhdmlrYW50aUB3aW5kcml2ZXIuY29tJmd0OzwvYT4g
+SSBoYXZlIG5vIG9iamVjdGlvbnMgdG8gdGhlIGNvZGUuIE9uZSBuaXQ6IHRoZSBzdWJqZWN0IGNv
+dWxkIHNheSAmcXVvdDttZXNhLG1lc2EtdG9vbHMtbmF0aXZlOiB1cGdyYWRlIC4uLiZxdW90OyBh
+cyBlYXJsaWVyIHVwZ3JhZGVzIGRpZC4NCjwvZm9udD48L2Rpdj4NCjxkaXYgc3R5bGU9ImZvbnQt
+ZmFtaWx5OiBtb25vc3BhY2U7IHdoaXRlLXNwYWNlOiBwcmU7Ij48Zm9udCBmYWNlPSJKZXRCcmFp
+bnMgTW9ubyBOTCI+VGhhbmtzLCBWZW5rYXRhc2FpbnRoIFJhdmlrYW50aSAoVmVua3kpLjwvZm9u
+dD48L2Rpdj4NCjxwPjxicj4NCjwvcD4NCjwvYm9keT4NCjwvaHRtbD4NCg==
 
---lcgJTqMvw3iZWh4Bs61U--
+--_000_efabcc1fe2df458d83cd5471e327ddb0windrivercom_--
