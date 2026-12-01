@@ -1,84 +1,117 @@
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.15725.1796144674884235182
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.16250.1796144730606918543
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 09:04:35 -0800
+ Tue, 01 Dec 2026 09:05:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=PGM66hml;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.51, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so112989445e9.2
-        for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 09:04:34 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=k1zFTZaP;
+ spf=pass (domain: smile.fr, ip: 209.85.128.42, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso5887675e9.2
+        for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 09:05:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796144673; x=1796749473; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=azEm3+iMkjUjcfQo3stP3S5ZkdY22No9N6ymQ2+axFQ=;
-        b=PGM66hmlwhjmZKCi1Jmu/58FeNseFAQA0G8w3d4fJ8a/jMh+IGzO+5rNGq33CiKHeV
-         UGGDFqiEMV4PaF3aZUnbi2EcKAIn5aeCkkoaysxwUJ9+DmtXAKH3m7FlaxnPsEa2pbWw
-         jIUxkhE7DnIqyCzCG7EVd+OnGISLzKxA6hQlo=
+        d=smile.fr; s=google2; t=1796144729; x=1796749529; darn=lists.openembedded.org;
+        h=in-reply-to:references:cc:from:subject:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iYyJKvwZ0npMo6lIdKbejgLiTpMwO98eTt3Zo4PjzN8=;
+        b=k1zFTZaP9OUXdGK0uvaY0goGVbr6nHDzO+PIi9girXSPGt4H2zKkVEm9YOZhdlR48D
+         RZWMyrCZI7v3VMxfW2ct0rW0WoleLOmwCOQV88yh3Qz8guAlIZQ8pIvAJ6Ie4WeTyIcF
+         sWs9HsV8IoSX+JoGvhzYhkya2rjQvf0Ng5nsznPeDPD7C/NXOSFhXNXvdZNoYQJXP+cn
+         YLLNUhBk9sEe+dqKGGD5AQ7nC6knzub+E1l5zLDij5owxb7iI1YnOx+avK0PiW6lWjrh
+         N9QGMTDylW/U4RrJhbw0NB1I7ta6eney7Z2kOI4dHJmasQjVjoCmVenuMCAL+KCaXMd3
+         xc4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796144673; x=1796749473;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=azEm3+iMkjUjcfQo3stP3S5ZkdY22No9N6ymQ2+axFQ=;
-        b=2FTQW/8ayw12yqoe/+CnHtHcE9xEs8QOXAUSq1Yf9KV55PJkXjAdoLAE0g2GfmO3DI
-         XJjlhGn4ewzg4zr4enRnnRRVHKwU7+zlm9Qfxl2EyGlGwdatz0QKhR/SREx7RcEBMPGV
-         fTY6ykC0jvbvb8EqzFOJAME56DR4f1vO33OtOk/YWrQ73HJZ9UtbWL21fwhESdlbdU+Y
-         srIPcx2+A/tKV069eKFeeL8PbNwbnyGbZmuyJAwXhDSnRybxggPdlm9P/6eh7XIrOPOx
-         nOm1X8GH9ZUOOM9rFnf44FjY+hK1Qj9lRcLPx+inslr080/DVhcGIUcPA/4ShOkmGiAD
-         tZiQ==
-X-Gm-Message-State: APuU4Z+O7MsIGYmla8OJaG5rNE1ZSQkay1uEdHu0BX11Pcf+6kysY0Nd
-	4x1NlOERfxloo+YrHOm7i75/19IObvVUxUb+vPBwK8O2rBdY5bOzEn2KCsmW4cxrwIbK8M3I/Sh
-	UWMIdXnQ=
-X-Gm-Gg: AZFdTZe98q3mrH5D/mgLKGgnzG8fD4korzYPjYsmJDk2IF7ub1soQze+OqNKz+adRkX
-	2p4V0TjdybD1Bkpeo6zb0pQ1VGns+7Rt26r2e9zyRg2cZqv3jt4KMr7CI5L8xNW0VdKNLwdCZ00
-	mojOf00GKmlFsB9HUM9j0d4M3/A+rMsvIXAqnCytdrWUhtzgSo0agsWv4k/I3bQz+1BGKgznHT+
-	cIeBb0pHeOG33TPbFJ9wHZ7nQQ7mE0Zo6fdKj+1VcwROCSAqhd4CPuDy3CvfrNXTb51tumoGXZU
-	bfQTRPhA9RsZVawzvQxIeDuYjVODUCPne1muYbuPA3G7KaFkq7XEfBFtRaIKHGSu14RmKzVj+66
-	tjH9Uxlt9fffHprONLxUJd1P9wn332QBSHhwfiI2VbKyInRBLR1fsH2gkhfT6IlglhwFlQMZeTp
-	ikT9FHlKRS5udkImAUNloeQgDU8UKfl6ga5PnSO54LIgdXkWDAbwojuSq8CQnhcomwnw72UmH7N
-	ojaMEtmEbhhwjcS5Ecl53E2Ob3zoV1f+gEJKpsVTvYa4aRIaQQvHlAi1sgOLO4PPoeH03GXfo1A
-	zAMeoDAqA/vs2RfolgBWPPyIU0et3BK0fvYE5maoOapRZtFmUmjpmIrTwA==
-X-Received: by 2002:a05:600c:8b2b:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbc0b76e34mr192536475e9.2.1796144672720;
-        Tue, 01 Dec 2026 09:04:32 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:e574:34e4:fd6e:86f3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d1bsm74262334f8f.8.2026.12.01.09.04.31
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:04:31 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH] bitbake.conf: Allow fragments after the distro is included
-Date: Tue,  1 Dec 2026 17:04:30 +0000
-Message-ID: <20261201170430.315323-1-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796144729; x=1796749529;
+        h=in-reply-to:references:cc:from:subject:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iYyJKvwZ0npMo6lIdKbejgLiTpMwO98eTt3Zo4PjzN8=;
+        b=Rd3RASkLPscrKDSP/CD12gV31VnzhTZ4VoqnTqbUzKeyXFdwEdsmOjPeBChV6SbaPG
+         0mdvIvajhnMHKygnIfk4mePLB9CYjvtawRR7NwacVevpabdhuS+pmbLz5oDYw+Blac5t
+         yQ37sx8WOvz7wdgxwNFi5qZlZO6QFP8lXvF2DMEOgPgwwJwPgTmCIA0+HtA1jOT8zrAJ
+         LqN4OIBmd8hpE718AFUk7LUw4vAwCFUWEa9ASTQVruu2n75FwPlCYxLQe7aW6gpUMaI9
+         v3VwRA5N31tssyBroWJCP7tq06+UI3w3HHHSs04asfbV3uImYUk54oRlsODf1qPPlhjG
+         MoNQ==
+X-Forwarded-Encrypted: i=1; AL+hErGw1q2XYzS7KhY3Ra+Oj4o/2xjovNwHzNqscMNK4cS8jt/pdUkptzF7OwltzkKJL6vWTMDk0PUkAxWaM/N8A9K0FA==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z8GsZLbWxj9oVUILHKOvUFbcMG2BGCb9a5zzpQmePLYFqCyNypW
+	twq4yRzhOy+EcvxG7SxGSp2Pt0fzllGbpc0eLznnCKJs2IPS3EtgoDhJ5qyGofoYX00=
+X-Gm-Gg: AZFdTZeFB7P5GXGQIOzSRB+AbvTNmd0auaYwMYsnhA9vMPgVEm96u1H0ztX3EHqPpyd
+	4sd6Y8oSMEmFZiQeQjgCyw4FevhwCREH9X3gHWIJr09vw78pD+3oDw01z4AGMPP1+R1CcYOrNl+
+	cV0nzqs1H6g3z27fyg4aL8PeuhZEqbFGlLtGAIAM2giWIvS2uqdWyAshziFVU3258IavCmnTyGM
+	qKxsNAeUh10XKNO8jZh/WjHChWRWhLYY8lAxOzjufGLwXciuNbwctBiB1e9HDZ/lmibPdh0Lk1n
+	Qx3Tcm5xi4p924+s1lPoauOK/TmvvgrXC+G/j/OgdPWpDRBOmPs0Ab7/MoBro7bAdglV26rXWLC
+	kkfWtoPdIkQSWzAWFGV4wM2tI+zLKSuxfzNahzUa89dfvGNwBaFkj97An2mfqPhkmAsPpiNQFXm
+	pGC+vOphX0jQwTA2QbJ0LqC6OyHbIwlaXEPajeJTXlNSCtMEAhWwpQVgWLOTitWWY1LYiNQG/Pi
+	jinLHxg/x0scmImnn36I/U/wB3IDrarrl/czi45xyyUWxynEAQYunFZld+4mBEJDVUFUvlMS6UJ
+	LCE4aBeVOXeiVMQ1tyAfueijFhT4gGBJR5IYVtp5k5BxrTw3w7iBEPgYXXkHuttmT/N4JN3ZIxl
+	H94Mqj+VlppJfPYoDvjc=
+X-Received: by 2002:a05:600c:5303:b0:4ba:495c:2f5d with SMTP id 5b1f17b1804b1-4bb8880767amr687426835e9.9.1796144728718;
+        Tue, 01 Dec 2026 09:05:28 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa0020b0c7d5d76130ef.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:20b0:c7d5:d761:30ef])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9066f6e6sm529570105e9.3.2026.12.01.09.05.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 09:05:28 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 18:05:27 +0100
+Message-Id: <DN9K60UO13BZ.WNP24SX7K26S@smile.fr>
+To: "Karsten Meinecke" <kmeinecke@triplebit-solutions.de>,
+ <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core][scarthgap][PATCH] insane: fix unimplemented-ptest
+ error handling
+From: "Yoann Congal" <yoann.congal@smile.fr>
+Cc: "Maxin John" <maxin.john@gehealthcare.com>, "Mathieu Dubois-Briand"
+ <mathieu.dubois-briand@bootlin.com>, "Richard Purdie"
+ <richard.purdie@linuxfoundation.org>
+X-Mailer: aerc 0.20.0
+References: <20261127095135.420733-1-kmeinecke@triplebit-solutions.de>
+In-Reply-To: <20261127095135.420733-1-kmeinecke@triplebit-solutions.de>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 17:04:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251763
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 17:05:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251764
 
-Allowing the distro to add config fragments is useful. Bitbake now allows
-a second addfragments call so do this.
+On Fri Nov 27, 2026 at 10:51 AM CET, Karsten Meinecke wrote:
+> From: Maxin John <maxin.john@gehealthcare.com>
+>
+> Avoid TypeError when the unimplemented-ptest check encounters
+> a FileNotFoundError.
+>
+> Signed-off-by: Maxin John <maxin.john@gehealthcare.com>
+> Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+> (cherry picked from commit b62d5e681741394ad90501a83a1c66b0e3ab7ce3)
+> Signed-off-by: Karsten Meinecke <kmeinecke@triplebit-solutions.de>
+> ---
+>  meta/classes-global/insane.bbclass | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/meta/classes-global/insane.bbclass b/meta/classes-global/ins=
+ane.bbclass
+> index 9004a9dce2..7631d3c730 100644
+> --- a/meta/classes-global/insane.bbclass
+> +++ b/meta/classes-global/insane.bbclass
+> @@ -1357,7 +1357,7 @@ python do_qa_patch() {
+>          except FileNotFoundError:
+>              # pathlib.Path.glob() might throw this when file/directory
+>              # disappear while scanning.
+> -            bb.note("unimplemented-ptest: FileNotFoundError exception wh=
+ile scanning (disappearing file while scanning?). Check was ignored." % d.g=
+etVar('PN'))
+> +            bb.note("Recipe %s QA: unimplemented-ptest: FileNotFoundErro=
+r exception while scanning (disappearing file while scanning?). Check was i=
+gnored." % d.getVar('PN'))
+>              pass
+>          return False
+> =20
 
-Previously this was hard as the distro can also be set by a fragment.
+Hello,
 
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
----
- meta/conf/bitbake.conf | 1 +
- 1 file changed, 1 insertion(+)
+Can you send the same for wrynose?
 
-diff --git a/meta/conf/bitbake.conf b/meta/conf/bitbake.conf
-index 4a28b619c12..24a0c74c4bb 100644
---- a/meta/conf/bitbake.conf
-+++ b/meta/conf/bitbake.conf
-@@ -812,6 +812,7 @@ include conf/machine/${MACHINE}.conf
- include conf/machine-sdk/${SDKMACHINE}.conf
- require conf/cve-check-map.conf
- include conf/distro/${DISTRO}.conf
-+addfragments ${OE_FRAGMENTS_PREFIX} OE_FRAGMENTS OE_FRAGMENTS_METADATA_VARS OE_FRAGMENTS_BUILTIN
- include conf/distro/defaultsetup.conf
- include conf/documentation.conf
- include conf/licenses.conf
+Thanks!
+--=20
+Yoann Congal
+Smile ECS
+
