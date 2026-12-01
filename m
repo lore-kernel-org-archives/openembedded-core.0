@@ -1,105 +1,113 @@
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.15667.1796143487384633164
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.15392.1796143866999174727
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 08:44:48 -0800
+ Tue, 01 Dec 2026 08:51:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=XPBXiANA;
- spf=pass (domain: smile.fr, ip: 209.85.128.47, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so99754905e9.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 08:44:47 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=TZ+YdU2I;
+ spf=pass (domain: smile.fr, ip: 209.85.128.53, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so59121465e9.2
+        for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 08:51:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796143485; x=1796748285; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:cc:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9WGIEUsc+kjw87XEbG3RPzcbA8uXWC3BktxU275s3ok=;
-        b=XPBXiANAPDuCMPWU/VeX94TipcNakEPudJSmsxYSIqtSKohyscuNz4r8Jqh4ZwlJzc
-         TgPR8jHRxDJB3KsR2dxCryJPWlOetjcSsoDDsneDDq5oCo2pWqhfNHwhKzDyKtScAkRk
-         aaA79HLmp37fgYpyyBIYp1aN1SJnOlirpSY5CaJ0vkXiXWC2i5q10460CUDwUAkZwXU2
-         S+a+Hlz3h9Zck5val9YJYZiCxjMAU6S/tdF11S9OBxEhtr5eN/1XYAXuN8TFTGJ3Vraq
-         uoloMB/Fq9cEsrVhNsEgO4RkAMp9Jtl0MRMOaEM+/+DbqsaUUCnRX+U71Ua6rfAcSHAI
-         702w==
+        d=smile.fr; s=google2; t=1796143865; x=1796748665; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jMlnL+jnzqdneTwmX6geIAvJNcTGnfpKsI836/mavwc=;
+        b=TZ+YdU2IWaBgwjZUWtdAk2uGc/FQ3kIE9dBMBHcQEWEEdgr+TURGqt0gAU2wvQs383
+         vQCaIYoxZqELorvqO2Pjp5XnLmpG/JnCeEA5UsSnWdjTAD1yIpm0Se18OJrBAixTYQ60
+         qIuMjYEep1en8j7X9BfGaK/JrBc2LNIlePuoTPiQ5B/REtMbXGso3oLMwAsxEgZdten3
+         Q45s1oJqTXWGOdGCOpxKPMBSma5UtPM2J9MDgBCMF4TPY8dtsf1qF1fp0ObE0bXj1i6m
+         YROvQY1Bf0s/jU5nJisa2lT+srdN7sX8Ntjj7gpviHVKhNGAWZp7oeSydGoFUNsghyw1
+         obfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143485; x=1796748285;
-        h=in-reply-to:references:to:cc:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9WGIEUsc+kjw87XEbG3RPzcbA8uXWC3BktxU275s3ok=;
-        b=vyxEJk0fCRo6jShho5IznJZXoPYMzeRU5L9X2Pep7s3fE3Wtzmg+HoCbiEl48KD20i
-         A+JL0qlqhPcyih+OiJrYAZ2Jr9zlUO3UaxuwOxZutMDIaj+9mExuMXRtAGzOaQW5rRuP
-         eRItCNwwwH+GVb6NZqZlKzz0I6Ke0SJvlVKoaV1Om9FOFOTOuE0X8kDuHIkKpfjc13mS
-         w7FRNk8SflPHHNWW+F7wcNzu/k8y5kzOnF9v6lgltrIkWFLmqO6/78ZBhKSwhPi3SDpY
-         VnPTAxQKvGukR7YYN8WpCmeShd4JEz6eBKvZ8buobrCBY+8ALwCe83W528Kyz0tOJXf6
-         I4hw==
-X-Gm-Message-State: APuU4Z8pLnykiIN7U/UZ4RCl/fBF4CSu1gfjIfm6BKjucNL4g+1vrYRp
-	0JdpIzlQyOiu9WKqr4GdcSIGmx/Pl0x1BQXmOpElM0SQcjk6rnntqenh/gwtplQDNMD7zrWPqBd
-	jPe1RZVc=
-X-Gm-Gg: AZFdTZdG5osmbfkmseu/6kEH7zeXBDCuFgjNVVNoyHCXIEKr8bSuNHOAKD3isJggPiS
-	ZMAFRSnIudOAt1rPF8cFy3/toY3leKkgfykNSzCKE8PFcOI6ZUNvAo5pdsRcPls8M0FY6PKScC1
-	Hn10vYUIDpW/erKmg2BPeVz557uaK9j2UODzd1XkSWVPMVnwPu+byFeW4IQdB7h50rVxQ8b+4XG
-	6IO+UapZeLi8ChwUQ7GOCgpn/sR5psd+pIfngoqh5KWjpLOK33JaEuDBOPqfgfXl6cpVTIdA3pK
-	p8NszBnRuFUEkyaeOGtWrrBEwSMHRTPWBR0lN6wUmXXHTkPaxgdguDZR8UUz+6RKzv9RS7kWP45
-	VmpEu1D1tvCLWXzVpT1BXFXxrNBY5NhG0PbySKLSKw3zcyBQ8jtctJCt5STRSfAuoVs0FbYJWv8
-	T/kb3AM5rUBcDI3r7lv21eHOy+A1QkddSzCO5/OfhHptAOvLichzx2u9/32FPQkX8fA8UkIHGWh
-	KklXZlMLrsAt2xJ3XYp9xmUG27zxOlBEm9sxS8/vTUnkP/VQhrdF3FbYsnYPENRgyIQgtp7F8hk
-	Mjnb/ZQJIWrkvBRlIQI7fQ0/NubzujPEmQ12XuNjsvYu1lCPmBnOQFzuJhAmHfa9eZTYZ3e1g1L
-	kAZ+4wzIF+IyVHEywgw==
-X-Received: by 2002:a05:600c:a086:b0:4af:c210:5b3f with SMTP id 5b1f17b1804b1-4bb88817ef1mr780192575e9.24.1796143485667;
-        Tue, 01 Dec 2026 08:44:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796143865; x=1796748665;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jMlnL+jnzqdneTwmX6geIAvJNcTGnfpKsI836/mavwc=;
+        b=kybrITu5pDGhAFm+Ad+DdWhmt2PxghvKKW6Q5MEvkGqFStdupJTRmzW/S273Ng0vQJ
+         oTiVyBJEU2NG3J0HsQINHOxZZRGo6wz9+OGcG6xEy+hIYHfPhzbNWuzX1s6Qvd3Mpzl1
+         /nD16ppHlHRvmFdf82bk4N5u6RqvQDm8Gy/pBqNR3lzSkDW8V9QvsAvlB+BBEV2w8V/T
+         ZH/HE0rPZtlhMaDP25ZqM+O14xbkLVCguNCyoznu+OnuRHVexRbOfTDonxYcxNMSlwsJ
+         j4KE0Ii9AJoB/3zEj1MFqmRAZL6dO/hlhM3uBmgkzJazO532YRJX4vId1CVXgsoyWDam
+         VW6g==
+X-Forwarded-Encrypted: i=1; AL+hErFeDEbWQggs87q+mkoACHDTKvQEF7OHSLTZpXHKGnelzlyHXqTBalKxJxfSkBGnHc36QRPKG/scj7IoRIQh9om0dg==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z8CxfTnw1Au/LRLwDHfwElXxNrX7ADaFnIRkeKaTneWUXrMy+c4
+	K5FW3tG+OoJgWL40dIDAOuzjxeofiADPUfz7uPjxYawi396fRfPpMhqMk3D1DSASJu7J8KRqcn2
+	SL9zDAkQ=
+X-Gm-Gg: AZFdTZcRQiIVR3zcVeShXH6htf8cKDm+88LYBZwTRWsrWD0X/n867LQnUc3B+bplo5k
+	xG6uqTEu4rRvqVegzdXMQK3mkropiLtHJAdSFAdjkbGA8ASunRWtC0SZxKNOwD6GA9r4kuN8Zdr
+	P3jOn0Z9LIYV3l+5CbNKGlxhCJm2wcAPw+BkAPfkoD1fkCybSSCDQLTWN889hZ8myxwZXpsYnq7
+	9s6t1gxALXB61MfLi+VTPYTic3c3ugGBm2hKrrGcyWRwPtejyhErj2IPsDaNOMdrLho8E/zaKlg
+	xCju3B3CegCDrP6Y0DiZPSTNhO+28WupmGb0vY4261573ssNMqdjSWpELzi9S8iRm3rb3EBeSWp
+	YCnj5G4llBOeDFYbesj8LIx+Ss+XXquMxMfnx/Ie5b3QVzqzaF9D2IeTZhDl/i94SGbzYjJPMtv
+	+EMy0M5kzAl8zGWyOibbYs+joy1UeLW0TXqHIijVzk2BFwlNwUvZTz49tDkafhgP7YuBF3I+25L
+	8u7/XblX3rDEJFEtXNZfVkmoCym8B3QdutwsdcstNZkvlwttOLZ0W1D5NRQbChkl22BGcPbB4T8
+	MqiybKSM11L0pCJx16dQ+YEshRwoQNCy1qU+iEK7YcGa1rcGxLoAvNzhRxfxv4kdAd3TaZoxC0G
+	x5iZfNIRRNTgsdPBbJmqMDvxuLPD95u+ysA6aFFI=
+X-Received: by 2002:a05:600c:4f48:b0:4a6:44b:2593 with SMTP id 5b1f17b1804b1-4bb8893ab9cmr804991025e9.29.1796143865248;
+        Tue, 01 Dec 2026 08:51:05 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from localhost (2a01cb001331aa0020b0c7d5d76130ef.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:20b0:c7d5:d761:30ef])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc98e876asm131908275e9.7.2026.12.01.08.44.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbcf2c9e64sm23568335e9.3.2026.12.01.08.51.04
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 08:44:45 -0800 (PST)
+        Tue, 01 Dec 2026 08:51:04 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 17:44:45 +0100
-Message-Id: <DN9JQ5W84WAH.132CX8RLFW2A7@smile.fr>
-Subject: Re: [OE-core] [wrynose][PATCH] multilib: make preferred_provider
- mirroring deterministic
+Date: Tue, 01 Dec 2026 17:51:04 +0100
+Message-Id: <DN9JV07LOADU.ZNFZ8JAPAQ3@smile.fr>
+Subject: Re: [OE-core] [RFC wrynose][PATCH 0/5] yocto-check-layer runtime
+ improvements
 From: "Yoann Congal" <yoann.congal@smile.fr>
-Cc: <openembedded-core@lists.openembedded.org>, <efe.canicoz@atlascopco.com>
-To: "Otavio Salvador" <otavio.salvador@gmail.com>, "Robert P. J. Day"
- <rpjday@crashcourse.ca>
+To: <jose.quaresma@oss.qualcomm.com>,
+ <openembedded-core@lists.openembedded.org>
 X-Mailer: aerc 0.20.0
-References: <20261125142111.2917748-1-otavio@ossystems.tech>
- <42370a30-cfea-4c13-7eec-90d4a13bf0ac@crashcourse.ca>
- <CAP9ODKp=FuALjtzhWTb65Ckhoa7GZFjbXa-LAAtnvAi1Qw0Fpg@mail.gmail.com>
-In-Reply-To: <CAP9ODKp=FuALjtzhWTb65Ckhoa7GZFjbXa-LAAtnvAi1Qw0Fpg@mail.gmail.com>
+References: <20261124171356.951415-1-jose.quaresma@oss.qualcomm.com>
+In-Reply-To: <20261124171356.951415-1-jose.quaresma@oss.qualcomm.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 16:44:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251760
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 16:51:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251761
 
-On Wed Nov 25, 2026 at 3:35 PM CET, Otavio Salvador wrote:
-> Hello Robert,
+On Tue Nov 24, 2026 at 6:13 PM CET, Jose Quaresma via openembedded-core wro=
+te:
+> Recently, features have been introduced that significantly reduce the
+> execution time of the yocto-check-layer on master.
 >
-> Em qua., 25 de nov. de 2026 =C3=A0s 11:25, Robert P. J. Day
-> <rpjday@crashcourse.ca> escreveu:
->>
->> On Wed, 25 Nov 2026, Otavio Salvador via openembedded-core wrote:
->>
->> > From: Efe Can Icoz <efecanicoz@gmail.com>
->> >
->> > Sort PREFERRED_PROVIDER_ and PREFERRED_RPROVIDER_ lists before iterati=
-ng over
->> > them to make multilib mirroring deterministic. Otherwise ordering beco=
-mes
->> > random and if base version comes after overriden version, new created
->> > multilib-base version is wiping previously created multilib-overriden =
-versions
->> > in setVar function.
->>
->> ... snip ...
->>
->>   pedantically speaking, proper spelling is "overridden".
+> This is done using the new argument "--run-tests" which can take the
+> values =E2=80=8B=E2=80=8Bof: "bsp common distro" to achieve the same resu=
+lts as without
+> the argument at all. In my tests, using the argument reduces the time
+> required by half in a layer with 25 machines.
 >
-> I fully agree, however, this is a cherry-pick from the patch that has
-> been applied in master, so I'd rather prefer to not change it.
+> Otavio Salvador (3):
+>   yocto-check-layer: Add --run-tests to select the tests to run
+>   yocto-check-layer: Skip initial signatures unless test_signatures runs
+>   checklayer: Share each world signature dump between the tests needing
+>     it
+>
+> Richard Purdie (1):
+>   checklayer: Improve debug output
+>
+> Vinicius Pedrosa (1):
+>   yocto-check-layer: don't skip entries when dropping invalid layers
+>
+>  scripts/lib/checklayer/__init__.py     | 31 +++++++++--------
+>  scripts/lib/checklayer/cases/bsp.py    | 15 +++++---
+>  scripts/lib/checklayer/cases/common.py | 20 +++++++----
+>  scripts/yocto-check-layer              | 47 ++++++++++++++++----------
+>  4 files changed, 70 insertions(+), 43 deletions(-)
 
-FWIW, I agree with Otavio here.
-Meaning does not change with the typo =3D> let's keep it that way.
+Hello Jose,
+
+The exception for feature inclusion aside, this must also be in
+blacksail before being considered for wrynose.
+
+Specificaly, commit a72b58e99fc (yocto-check-layer: Add --run-tests to
+select the tests to run, 2026-10-19) is not on blacksail.
+
+Could you send the equivalent series for blacksail? (some patches are
+already there)
 
 Regards,
 --=20
