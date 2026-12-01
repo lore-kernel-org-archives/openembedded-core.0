@@ -1,136 +1,281 @@
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5655.1796106129300415464
- for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 22:22:09 -0800
-Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=RMkVg+2n;
- spf=pass (domain: gmail.com, ip: 74.125.82.54, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a2761c69fbso19034575c88.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 22:22:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796106129; x=1796710929; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SvnqVHAmsPvLFI8ntfuxpKfu4W5xeEUwzTfQnFGQX50=;
-        b=RMkVg+2n4Ik4YUXOm3wOUedovnALprBKlcTDSwgqG+tsw2woKaYVYSmUoWGrkA0bbf
-         34We8MmUlUAEc7709c3pAzGof+yNxH+dD5/3oO1qR25oCODmyKFAp/noPwV4nSGqjykb
-         1GS1TSKjIPD8nLVwLYspbG6DJHU/X0oH3s5n7RDWWeH9j6y/wYI7i6eE6aMQY/7HYED6
-         SYj3EiSkSEwWgsbIKw8MW9VIisr8JWiIVW6dGWP4I+nxoSxLLskOCfD3IkGwSZchguai
-         9AM+cIpqoYGBPrS/Fw3ksY/DZABbMUZ8sw5Z4lCm9RgC07Ioe32h8wUYOyd7QrbdEwJZ
-         5Knw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796106129; x=1796710929;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SvnqVHAmsPvLFI8ntfuxpKfu4W5xeEUwzTfQnFGQX50=;
-        b=MW31OvulhZQ6gGeMu/NExQP1jio7yVtB2OGlQRHc0V0P7vPI75OnMlsc86X4Cc/dBK
-         dOMW0QrTPZZH7/XFzuJMVHT3lxvkhDNen7FAhSemT//Wb6lATQHFN6J9YXDWpE+I8FLO
-         0T8n6dT8PQMkknU1j5bqWUOZZ8O/y/9pklr2jLXY31hPAvjxawKkiLnqF6aXlK0DvLnB
-         TPSu3WlWNDTcfqzYNXbWkOBjLAVgWwmnEQN2D4uphlT1uDrG6NSmCHlwzFMWnJX7I7P9
-         Famf4YEmdzUkKthQCrrA9BAh6jTJDeTXVSBzkv/oyLOWE/atx1nTBXtzScgRnvywjqbW
-         l5TA==
-X-Gm-Message-State: APuU4Z8IvVHZtuJp4ekUqgNKSj68B4sY/HYXMknK1KPD9cTWEa6W0zvA
-	AdDG1OlEubrrfGi3ktJVhljty5W7iqJi+1Vp7KchXqJW6hapJWVFXou8mF20XCWe
-X-Gm-Gg: AZFdTZdWOndfzTvKaRP1S6LG40wb8vSrgC4mw6SVG2nqZF6Nuc2V+Gye+7g18j/Vq+7
-	TeRs70/njH2zr4mRssXr0zS8KHdipySIrP1opsKvNPH3FE3GS9Umuda/ncSeuEGuK2VXXjUE4lo
-	LKUsIbR+tlNvj2UI4xT73gdF19jIx2fsNCfo6b3fLNr+t6rZv4H0wvgzgRCKBM8mb1tqooCGxP5
-	U5TFR3dqGjNHY6pKzP9WUnTtwJ5rAbTIU6BGfd9d4FUS2xWHdD7zBV6WACxRDLpaTvbJymQAzWK
-	MbD+ujrHbI0Wtja+PxZkLwq7JeGXpw3yKCAbr8CA8PS9E7UCF03+SVtRO9kuslQmj9+UR6A3lBf
-	xj+tEFbu7+T2Ws3zpdGz5BPMYWRsPs2Oq2uKEsbqmYkurYzBhraeg6lMsI9qd2ur/TA+epfLlf7
-	qokVUNPjILT/6J9vcaYO+6PwBveBVCq90vJnFI8lCIRWwSy4e0TI8YgiyBORkSWZgd1HJxM2Ox7
-	389z1xPnDeHxMwhy2x6uFyEU6pTVIMdtnhEGcWFw44/TrxtRRjGlYchL/yUT2gNOsPUk9II1T3y
-	7hr2qnSRpMVea/1HaO/W3OUC4/WVP/F2Pd4mnvI4iky4mKQDhDRvn+xR7/GdGxHmIGBVQninTp+
-	6RfZ1kpmArkJrwtFZLlJ7caBJn/57KioIQaHVa15pJfZYw5csPcdx1tnEBmynlulFh/qM82jR22
-	y49uNyPiLJLuaNuW3Pt8YjZ7IJluMLFuv7VkYW5zp+oZRK4Rx8LB2CcjPi8uH/gjfc4etbkrb7p
-	RMEwOjanoLICxoQ2lO73lNAP6omR3DYpp3f51FSZ/1M1H2Y9siueKHwvOSghyRsX7mhz+XeucY2
-	+u66
-X-Received: by 2002:a05:7022:321:b0:145:287:ce91 with SMTP id a92af1059eb24-1b5568cb6b6mr53550268c88.14.1796106128534;
-        Mon, 30 Nov 2026 22:22:08 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm97216293c88.6.2026.11.30.22.22.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:22:08 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: Re: [wrynose 05/17] rsync: upgrade 3.5.0 -> 3.5.1
 To: openembedded-core@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [PATCH] glib-2.0: Fix the string test build with clang on unsigned char targets
-Date: Mon, 30 Nov 2026 22:21:59 -0800
-Message-ID: <20261201062159.756717-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
+From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
+X-Originating-Location: Mumbai, Maharashtra, IN (151.186.177.21)
+X-Originating-Platform: Windows Edge 158
+User-Agent: GROUPS.IO Web Poster
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 30 Nov 2026 22:53:14 -0800
+References: <cover.1794939400.git.yoann.congal@smile.fr> <99bf44ba0293c59b609db5bfb5fb3329536e644e.1794939400.git.yoann.congal@smile.fr>
+In-Reply-To: <99bf44ba0293c59b609db5bfb5fb3329536e644e.1794939400.git.yoann.congal@smile.fr>
+Message-ID: <1457096.1796107994491466466@lists.openembedded.org>
+Content-Type: multipart/alternative; boundary="lcgJTqMvw3iZWh4Bs61U"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:22:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251690
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:53:19 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251691
+
+--lcgJTqMvw3iZWh4Bs61U
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-glib 2.90.2 adds -Werror=sign-conversion to the string and testing tests
-for every compiler with gcc-style arguments (cc.get_argument_syntax()
-instead of cc.get_id()), so clang now gets it too. Where char is
-unsigned (arm, aarch64, riscv) the string test fails to build:
+Hi Yoann,
 
-  glib/tests/string.c:351:36: error: implicit conversion changes signedness: 'int' to 'gchar' (aka 'char') [-Werror,-Wsign-conversion]
+Following the upgrade to rsync 3.5.1 on wrynose, do maintainers anticipate =
+a further version update, or should we plan to backport (CVE-2026-119741) s=
+ubsequent security fixes to 3.5.1?
 
-Backport the upstream fix, which casts the value to char. Reproduced
-and checked by building both tests with clang -funsigned-char; testing.c
-already builds.
+Thanks,
+Darsh
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- ...ng-on-arm64-OpenBSD-in-GString-tests.patch | 30 +++++++++++++++++++
- meta/recipes-core/glib-2.0/glib.inc           |  1 +
- 2 files changed, 31 insertions(+)
- create mode 100644 meta/recipes-core/glib-2.0/files/0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch
+On Tue, Nov 17, 2026 at 11:50 PM, Yoann Congal wrote:
 
-diff --git a/meta/recipes-core/glib-2.0/files/0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch b/meta/recipes-core/glib-2.0/files/0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch
-new file mode 100644
-index 0000000000..056b22695d
---- /dev/null
-+++ b/meta/recipes-core/glib-2.0/files/0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch
-@@ -0,0 +1,30 @@
-+From 29fb84735c9c1ce0c3b72d3fc21bdf9744e37f64 Mon Sep 17 00:00:00 2001
-+From: Antoine Jacoutot <ajacoutot@openbsd.org>
-+Date: Sun, 25 Oct 2026 19:33:56 +0000
-+Subject: [PATCH] -Wsign-conversion warning on arm64 OpenBSD in GString tests
-+
-+glib 2.90.2 passes -Werror=sign-conversion to the string test with clang
-+as well (cc.get_argument_syntax() instead of cc.get_id()), so it fails
-+to build where char is unsigned (arm, aarch64, riscv):
-+
-+  string.c:351:36: error: implicit conversion changes signedness: 'int' to 'gchar' (aka 'char') [-Werror,-Wsign-conversion]
-+
-+Upstream-Status: Backport [https://gitlab.gnome.org/GNOME/glib/-/commit/29fb84735c9c1ce0c3b72d3fc21bdf9744e37f64]
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ glib/tests/string.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/glib/tests/string.c b/glib/tests/string.c
-+index 3d922961692..73a125d4116 100644
-+--- a/glib/tests/string.c
-++++ b/glib/tests/string.c
-+@@ -348,7 +348,7 @@ test_string_prepend_c (void)
-+   string = g_string_new ("hi pete!");
-+ 
-+   for (i = 0; i < 10000; i++)
-+-    g_string_prepend_c (string, 'a'+(i%26));
-++    g_string_prepend_c (string, (char)('a'+(i%26)));
-+ 
-+   g_assert((strlen("hi pete!") + 10000) == string->len);
-+   g_assert((strlen("hi pete!") + 10000) == strlen(string->str));
-diff --git a/meta/recipes-core/glib-2.0/glib.inc b/meta/recipes-core/glib-2.0/glib.inc
-index 844841e88e..7258cf3170 100644
---- a/meta/recipes-core/glib-2.0/glib.inc
-+++ b/meta/recipes-core/glib-2.0/glib.inc
-@@ -237,6 +237,7 @@ SRC_URI += "file://run-ptest \
-            file://skip-monotonic-time-similar.patch \
-            file://0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch \
-            file://0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch \
-+           file://0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch \
-            "
- SRC_URI:append:class-native = " file://relocate-modules.patch \
-                                 file://0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch \
+>=20
+> From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+>=20
+> NEWS: https://download.samba.org/pub/rsync/NEWS#3.5.1
+>=20
+> Compare log: https://github.com/RsyncProject/rsync/compare/v3.5.0...v3.5.=
+1
+>=20
+>=20
+> - Refresh existing patches
+> - ldn support added [1] and add packageconfig to support
+>=20
+> [1] https://github.com/RsyncProject/rsync/commit/f0177d82a8fcbbebaac2bdf5=
+56f983160ae03988
+>=20
+>=20
+> Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+> (cherry picked from commit 6367a867b6a6079bf83eeffcc8bca5f5ec22b7ab)
+> Suggested-by: Darsh Kelaiya <dkelaiya@cisco.com>
+> Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
+> [YC: The Yocto Project TSC granted an exemption to the stable release
+> policy for this rsync version upgrade, see:
+> https://lists.openembedded.org/g/openembedded-core/message/248203 ]
+> ---
+> ...01-Add-missing-prototypes-to-function-declarations.patch | 4 ++--
+> meta/recipes-devtools/rsync/files/determism.patch | 6 +++---
+> meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch | 6 +++---
+> .../rsync/{rsync_3.5.0.bb =3D> rsync_3.5.1.bb} | 3 ++-
+> 4 files changed, 10 insertions(+), 9 deletions(-)
+> rename meta/recipes-devtools/rsync/{rsync_3.5.0.bb =3D> rsync_3.5.1.bb}
+> (95%)
+>=20
+> diff --git
+> a/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-functi=
+on-declarations.patch
+> b/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-functi=
+on-declarations.patch
+>=20
+> index 5aed93e458d..1f1fc3f3b3e 100644
+> ---
+> a/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-functi=
+on-declarations.patch
+>=20
+> +++
+> b/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-functi=
+on-declarations.patch
+>=20
+> @@ -1,4 +1,4 @@
+> -From 64e62c659649593239ed39ed40a3ae689bf2d593 Mon Sep 17 00:00:00 2001
+> +From 56a785a7d964f797a786b2d5b75d9cee51b530b1 Mon Sep 17 00:00:00 2001
+> From: Khem Raj <raj.khem@gmail.com>
+> Date: Mon, 29 Aug 2022 19:53:28 -0700
+> Subject: [PATCH] Add missing prototypes to function declarations
+> @@ -63,7 +63,7 @@ index 889b57b..19e5e98 100644
+> int options =3D LOG_PID;
+>=20
+> diff --git a/main.c b/main.c
+> -index 6050d0e..45722c4 100644
+> +index ed6e554..b5f9448 100644
+> --- a/main.c
+> +++ b/main.c
+> @@ -250,7 +250,7 @@ void read_del_stats(int f)
+> diff --git a/meta/recipes-devtools/rsync/files/determism.patch
+> b/meta/recipes-devtools/rsync/files/determism.patch
+> index 2eea267bb2d..890275f6d7c 100644
+> --- a/meta/recipes-devtools/rsync/files/determism.patch
+> +++ b/meta/recipes-devtools/rsync/files/determism.patch
+> @@ -1,4 +1,4 @@
+> -From c4c9b52a864c3b9ff67771b9d881a78276448100 Mon Sep 17 00:00:00 2001
+> +From e784131e4ccbaf8ad7107d1f7a7f13da8c675827 Mon Sep 17 00:00:00 2001
+> From: Richard Purdie <richard.purdie@linuxfoundation.org>
+> Date: Sun, 21 Feb 2021 09:45:48 +0000
+> Subject: [PATCH] rsync: Fix a file sorting determinism issue
+> @@ -25,10 +25,10 @@ https://github.com/WayneD/rsync/commit/d3085f7add38a5=
+cf833a0b31cb0637ff46c80f8d
+>=20
+> 1 file changed, 5 insertions(+)
+>=20
+> diff --git a/Makefile.in b/Makefile.in
+> -index 91807d6..c18b4be 100644
+> +index de24949..bb9bb27 100644
+> --- a/Makefile.in
+> +++ b/Makefile.in
+> -@@ -27,6 +27,11 @@ MKDIR_P=3D@MKDIR_P@
+> +@@ -28,6 +28,11 @@ MKDIR_P=3D@MKDIR_P@
+> VPATH=3D$(srcdir)
+> SHELL=3D/bin/sh
+>=20
+> diff --git a/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
+> b/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
+> index 4ff070ea3c6..59255d15e72 100644
+> --- a/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
+> +++ b/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
+> @@ -1,4 +1,4 @@
+> -From bab7abb3c7c1c1db8ef6c3084c1ffb5152f5bf1e Mon Sep 17 00:00:00 2001
+> +From 0e1f2aec0dbfc150013860b42b41645cebe236b7 Mon Sep 17 00:00:00 2001
+> From: Ross Burton <ross.burton@intel.com>
+> Date: Tue, 12 Apr 2016 15:51:54 +0100
+> Subject: [PATCH] rsync: remove upstream's rebuild logic
+> @@ -13,10 +13,10 @@ Signed-off-by: Ross Burton <ross.burton@intel.com>
+> 1 file changed, 54 deletions(-)
+>=20
+> diff --git a/Makefile.in b/Makefile.in
+> -index 801e864..91807d6 100644
+> +index 716171d..de24949 100644
+> --- a/Makefile.in
+> +++ b/Makefile.in
+> -@@ -265,60 +265,6 @@ conf: configure.sh config.h.in
+> +@@ -267,60 +267,6 @@ conf: configure.sh config.h.in
+> .PHONY: gen
+> gen: conf proto.h man git-version.h
+>=20
+> diff --git a/meta/recipes-devtools/rsync/rsync_3.5.0.bb
+> b/meta/recipes-devtools/rsync/rsync_3.5.1.bb
+> similarity index 95%
+> rename from meta/recipes-devtools/rsync/rsync_3.5.0.bb
+> rename to meta/recipes-devtools/rsync/rsync_3.5.1.bb
+> index d9a4884d96e..6b121ab1a87 100644
+> --- a/meta/recipes-devtools/rsync/rsync_3.5.0.bb
+> +++ b/meta/recipes-devtools/rsync/rsync_3.5.1.bb
+> @@ -16,7 +16,7 @@ SRC_URI =3D " https://download.samba.org/pub/ ${BPN}/sr=
+c/${BP}.tar.gz
+> \
+> file://determism.patch \
+> file://0001-Add-missing-prototypes-to-function-declarations.patch \
+> "
+> -SRC_URI[sha256sum] =3D
+> "c7ffd1ef653e99540f661e47cb00b7f9cad1ee6b972399b16f93d672656e0d33"
+> +SRC_URI[sha256sum] =3D
+> "c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb0d63724d25c37bef"
+>=20
+> # Out-of-tree builds don't install the documentation currently
+> # https://github.com/RsyncProject/rsync/issues/846
+> @@ -28,6 +28,7 @@ PACKAGECONFIG ??=3D "acl attr \
+>=20
+> PACKAGECONFIG[acl] =3D "--enable-acl-support,--disable-acl-support,acl,"
+> PACKAGECONFIG[attr] =3D
+> "--enable-xattr-support,--disable-xattr-support,attr,"
+> +PACKAGECONFIG[idn] =3D "--enable-idn,--disable-idn,libidn2"
+> PACKAGECONFIG[ipv6] =3D "--enable-ipv6,--disable-ipv6,"
+> PACKAGECONFIG[lz4] =3D "--enable-lz4,--disable-lz4,lz4"
+> PACKAGECONFIG[openssl] =3D "--enable-openssl,--disable-openssl,openssl"
+
+--lcgJTqMvw3iZWh4Bs61U
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>Hi Yoann,<br /><br />Following the upgrade to rsync 3.5.1 on wrynose, =
+do maintainers anticipate a further version update, or should we plan to ba=
+ckport (CVE-2026-119741) subsequent security fixes to 3.5.1?<br /><br />Tha=
+nks,<br />Darsh</div>
+<div>&nbsp;</div>
+<div>On Tue, Nov 17, 2026 at 11:50 PM, Yoann Congal wrote:</div>
+<div>
+<blockquote>From: Jaipaul Cheernam &lt;jaipaul.cheernam@est.tech&gt;<br /><=
+br />NEWS: <a href=3D"https://download.samba.org/pub/rsync/NEWS#3.5.1" targ=
+et=3D"_blank" rel=3D"noopener">https://download.samba.org/pub/rsync/NEWS#3.=
+5.1</a><br /><br />Compare log: <a href=3D"https://github.com/RsyncProject/=
+rsync/compare/v3.5.0...v3.5.1" target=3D"_blank" rel=3D"noopener">https://g=
+ithub.com/RsyncProject/rsync/compare/v3.5.0...v3.5.1</a><br /><br />- Refre=
+sh existing patches<br />- ldn support added [1] and add packageconfig to s=
+upport<br /><br />[1] <a href=3D"https://github.com/RsyncProject/rsync/comm=
+it/f0177d82a8fcbbebaac2bdf556f983160ae03988" target=3D"_blank" rel=3D"noope=
+ner">https://github.com/RsyncProject/rsync/commit/f0177d82a8fcbbebaac2bdf55=
+6f983160ae03988</a><br /><br />Signed-off-by: Jaipaul Cheernam &lt;jaipaul.=
+cheernam@est.tech&gt;<br />Signed-off-by: Richard Purdie &lt;richard.purdie=
+@linuxfoundation.org&gt;<br />(cherry picked from commit 6367a867b6a6079bf8=
+3eeffcc8bca5f5ec22b7ab)<br />Suggested-by: Darsh Kelaiya &lt;dkelaiya@cisco=
+.com&gt;<br />Signed-off-by: Yoann Congal &lt;yoann.congal@smile.fr&gt;<br =
+/>[YC: The Yocto Project TSC granted an exemption to the stable release<br =
+/>policy for this rsync version upgrade, see:<br /><a href=3D"https://lists=
+.openembedded.org/g/openembedded-core/message/248203" target=3D"_blank" rel=
+=3D"noopener">https://lists.openembedded.org/g/openembedded-core/message/24=
+8203</a>]<br />---<br />...01-Add-missing-prototypes-to-function-declaratio=
+ns.patch | 4 ++--<br />meta/recipes-devtools/rsync/files/determism.patch | =
+6 +++---<br />meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch |=
+ 6 +++---<br />.../rsync/{rsync_3.5.0.bb =3D&gt; rsync_3.5.1.bb} | 3 ++-<br=
+ />4 files changed, 10 insertions(+), 9 deletions(-)<br />rename meta/recip=
+es-devtools/rsync/{rsync_3.5.0.bb =3D&gt; rsync_3.5.1.bb} (95%)<br /><br />=
+diff --git a/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-=
+to-function-declarations.patch b/meta/recipes-devtools/rsync/files/0001-Add=
+-missing-prototypes-to-function-declarations.patch<br />index 5aed93e458d..=
+1f1fc3f3b3e 100644<br />--- a/meta/recipes-devtools/rsync/files/0001-Add-mi=
+ssing-prototypes-to-function-declarations.patch<br />+++ b/meta/recipes-dev=
+tools/rsync/files/0001-Add-missing-prototypes-to-function-declarations.patc=
+h<br />@@ -1,4 +1,4 @@<br />-From 64e62c659649593239ed39ed40a3ae689bf2d593 =
+Mon Sep 17 00:00:00 2001<br />+From 56a785a7d964f797a786b2d5b75d9cee51b530b=
+1 Mon Sep 17 00:00:00 2001<br />From: Khem Raj &lt;raj.khem@gmail.com&gt;<b=
+r />Date: Mon, 29 Aug 2022 19:53:28 -0700<br />Subject: [PATCH] Add missing=
+ prototypes to function declarations<br />@@ -63,7 +63,7 @@ index 889b57b..=
+19e5e98 100644<br />int options =3D LOG_PID;<br /><br />diff --git a/main.c=
+ b/main.c<br />-index 6050d0e..45722c4 100644<br />+index ed6e554..b5f9448 =
+100644<br />--- a/main.c<br />+++ b/main.c<br />@@ -250,7 +250,7 @@ void re=
+ad_del_stats(int f)<br />diff --git a/meta/recipes-devtools/rsync/files/det=
+ermism.patch b/meta/recipes-devtools/rsync/files/determism.patch<br />index=
+ 2eea267bb2d..890275f6d7c 100644<br />--- a/meta/recipes-devtools/rsync/fil=
+es/determism.patch<br />+++ b/meta/recipes-devtools/rsync/files/determism.p=
+atch<br />@@ -1,4 +1,4 @@<br />-From c4c9b52a864c3b9ff67771b9d881a782764481=
+00 Mon Sep 17 00:00:00 2001<br />+From e784131e4ccbaf8ad7107d1f7a7f13da8c67=
+5827 Mon Sep 17 00:00:00 2001<br />From: Richard Purdie &lt;richard.purdie@=
+linuxfoundation.org&gt;<br />Date: Sun, 21 Feb 2021 09:45:48 +0000<br />Sub=
+ject: [PATCH] rsync: Fix a file sorting determinism issue<br />@@ -25,10 +2=
+5,10 @@ <a href=3D"https://github.com/WayneD/rsync/commit/d3085f7add38a5cf8=
+33a0b31cb0637ff46c80f8d" target=3D"_blank" rel=3D"noopener">https://github.=
+com/WayneD/rsync/commit/d3085f7add38a5cf833a0b31cb0637ff46c80f8d</a><br />1=
+ file changed, 5 insertions(+)<br /><br />diff --git a/Makefile.in b/Makefi=
+le.in<br />-index 91807d6..c18b4be 100644<br />+index de24949..bb9bb27 1006=
+44<br />--- a/Makefile.in<br />+++ b/Makefile.in<br />-@@ -27,6 +27,11 @@ M=
+KDIR_P=3D@MKDIR_P@<br />+@@ -28,6 +28,11 @@ MKDIR_P=3D@MKDIR_P@<br />VPATH=
+=3D$(srcdir)<br />SHELL=3D/bin/sh<br /><br />diff --git a/meta/recipes-devt=
+ools/rsync/files/makefile-no-rebuild.patch b/meta/recipes-devtools/rsync/fi=
+les/makefile-no-rebuild.patch<br />index 4ff070ea3c6..59255d15e72 100644<br=
+ />--- a/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch<br />+=
+++ b/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch<br />@@ -1=
+,4 +1,4 @@<br />-From bab7abb3c7c1c1db8ef6c3084c1ffb5152f5bf1e Mon Sep 17 0=
+0:00:00 2001<br />+From 0e1f2aec0dbfc150013860b42b41645cebe236b7 Mon Sep 17=
+ 00:00:00 2001<br />From: Ross Burton &lt;ross.burton@intel.com&gt;<br />Da=
+te: Tue, 12 Apr 2016 15:51:54 +0100<br />Subject: [PATCH] rsync: remove ups=
+tream's rebuild logic<br />@@ -13,10 +13,10 @@ Signed-off-by: Ross Burton &=
+lt;ross.burton@intel.com&gt;<br />1 file changed, 54 deletions(-)<br /><br =
+/>diff --git a/Makefile.in b/Makefile.in<br />-index 801e864..91807d6 10064=
+4<br />+index 716171d..de24949 100644<br />--- a/Makefile.in<br />+++ b/Mak=
+efile.in<br />-@@ -265,60 +265,6 @@ conf: configure.sh config.h.in<br />+@@=
+ -267,60 +267,6 @@ conf: configure.sh config.h.in<br />.PHONY: gen<br />gen=
+: conf proto.h man git-version.h<br /><br />diff --git a/meta/recipes-devto=
+ols/rsync/rsync_3.5.0.bb b/meta/recipes-devtools/rsync/rsync_3.5.1.bb<br />=
+similarity index 95%<br />rename from meta/recipes-devtools/rsync/rsync_3.5=
+.0.bb<br />rename to meta/recipes-devtools/rsync/rsync_3.5.1.bb<br />index =
+d9a4884d96e..6b121ab1a87 100644<br />--- a/meta/recipes-devtools/rsync/rsyn=
+c_3.5.0.bb<br />+++ b/meta/recipes-devtools/rsync/rsync_3.5.1.bb<br />@@ -1=
+6,7 +16,7 @@ SRC_URI =3D "<a href=3D"https://download.samba.org/pub/" targe=
+t=3D"_blank" rel=3D"noopener">https://download.samba.org/pub/</a>${BPN}/src=
+/${BP}.tar.gz \<br />file://determism.patch \<br />file://0001-Add-missing-=
+prototypes-to-function-declarations.patch \<br />"<br />-SRC_URI[sha256sum]=
+ =3D "c7ffd1ef653e99540f661e47cb00b7f9cad1ee6b972399b16f93d672656e0d33"<br =
+/>+SRC_URI[sha256sum] =3D "c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb=
+0d63724d25c37bef"<br /><br /># Out-of-tree builds don't install the documen=
+tation currently<br /># <a href=3D"https://github.com/RsyncProject/rsync/is=
+sues/846" target=3D"_blank" rel=3D"noopener">https://github.com/RsyncProjec=
+t/rsync/issues/846</a><br />@@ -28,6 +28,7 @@ PACKAGECONFIG ??=3D "acl attr=
+ \<br /><br />PACKAGECONFIG[acl] =3D "--enable-acl-support,--disable-acl-su=
+pport,acl,"<br />PACKAGECONFIG[attr] =3D "--enable-xattr-support,--disable-=
+xattr-support,attr,"<br />+PACKAGECONFIG[idn] =3D "--enable-idn,--disable-i=
+dn,libidn2"<br />PACKAGECONFIG[ipv6] =3D "--enable-ipv6,--disable-ipv6,"<br=
+ />PACKAGECONFIG[lz4] =3D "--enable-lz4,--disable-lz4,lz4"<br />PACKAGECONF=
+IG[openssl] =3D "--enable-openssl,--disable-openssl,openssl"</blockquote>
+</div>
+
+--lcgJTqMvw3iZWh4Bs61U--
