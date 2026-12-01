@@ -1,41 +1,40 @@
-Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5494.1796105134450311675
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5475.1796105136997206428
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 22:05:34 -0800
+ Mon, 30 Nov 2026 22:05:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=JybBFxOq;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=eESIYiNN;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a230355d45-e3bf2942-e788-477f-9ca7-c3ef279b9b71-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=SL9mm0OD;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=kN1A3166;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a230356875-6e0ace09-774e-4e45-bda7-95e08c3e354d-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796105133;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=+TUO9iGNVkIq9faIFiFbuewsOPg7WrTKTC/sA9SgjE8=;
-	b=JybBFxOq2BODnxDj4k34HXZaY3g7RVv1oqxSS62vOS02l8SO6Cj25nUHYDvrHavc
-	9smat2KpVwCUbLgjoJHJcLsOV0Fz/Jb61bup0BtRb+3qdJjHEfki3xbb7PJbTLvav+0
-	+Q2fxPGhmjXWyydT4zNSzRu/AjWR/X2la6njp8wA=
+	t=1796105136;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=kGej/4VOOFCx5/T0lMWg4XGCqUeM1T6wICaOZQh5gI8=;
+	b=SL9mm0ODHzutdzGa9SnAOaYrl6ypxJeQE6EVAC6kmuaMH/WrUhulgbYTxqVplCXz
+	GoO30bJiT3kKvswdnX92MiJDl93ottdn6L5HFrXVXSKRJatwVYIpCU3N9htxFByQ01/
+	hnDHPL+fHQKTDAA/XuyCtKlVsxkw7Qq+ap9XTAw0=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796105133;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=+TUO9iGNVkIq9faIFiFbuewsOPg7WrTKTC/sA9SgjE8=;
-	b=eESIYiNNltnepDjP1zOcRzMMxEkNlafUylbpdzK98gJjD4AxY0C6KM9AsQIWkogD
-	mh82JOjVgb2Mq4ppOfoaFRwVn3xlH/+xSt9Jaryppc7SAcwwNesD/wbA2vXyg3jHIAs
-	J3WsPoZT69p+fXT9DVbmI9o+MlXG07eE0rGG4EL8=
-Content-Type: multipart/mixed; boundary="===============8789000027190302654=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796105136;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=kGej/4VOOFCx5/T0lMWg4XGCqUeM1T6wICaOZQh5gI8=;
+	b=kN1A3166vuKmsdLZnj/yoAmlKgGBW9im9auH+cT9quc1VLbuM1Or0rxUdfGMUndJ
+	+QKYgH9re01Pn/Zs7Vc4X02y02d2YGi43IiyW6aschXd8oXfsoa2LwrfAisW8uthKu1
+	o/h/VaeXav2oZeWuM1R5AmGUOH4utDpKEuXmslLw=
+Content-Type: multipart/mixed; boundary="===============5830824458588758051=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Markus Volk <f_l_k@t-online.de>
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] fastfloat: upgrading to 9.0.0 SUCCEEDED
-Message-ID: <010101a230355d45-e3bf2942-e788-477f-9ca7-c3ef279b9b71-000000@us-west-2.amazonses.com>
-Date: Tue, 1 Dec 2026 06:05:33 +0000
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] tcf-agent: upgrading to 1.11.2 SUCCEEDED
+Message-ID: <010101a230356875-6e0ace09-774e-4e45-bda7-95e08c3e354d-000000@us-west-2.amazonses.com>
+Date: Tue, 1 Dec 2026 06:05:36 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.01-54.240.27.45
+X-SES-Outgoing: 2026.12.01-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:05:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251682
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:05:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251683
 
---===============8789000027190302654==
+--===============5830824458588758051==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +42,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *fastfloat* to *9.0.0* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *tcf-agent* to *1.11.2* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-fastfloat-upgrade-8.4.0-9.0.0.patch
+    - apply the patch: git am 0001-tcf-agent-upgrade-1.11.1-1.11.2.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,154 +63,69 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From d1513f8ceb39770447833aa9d4e273a90a312f7b Mon Sep 17 00:00:00 2001
+From f265f7393d17df008a333949fc0756a4adaead80 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Tue, 1 Dec 2026 05:30:33 +0000
-Subject: [PATCH] fastfloat: upgrade 8.4.0 -> 9.0.0
+Date: Tue, 1 Dec 2026 05:53:21 +0000
+Subject: [PATCH] tcf-agent: upgrade 1.11.1 -> 1.11.2
 
-Version 9.0.0
-Merge pull request #434 from fastfloat/performance-hints
-short_numbers: leave hexadecimal input to the hex parser
-short_numbers: do not take the short path when the decimal point is a digit
-short_numbers: reject inputs that cannot start a number at once
-Fix narrowing conversions in performance_hints_test on 32-bit targets
-Add performance hints: unpredictable_sign, assume_round_to_nearest,
-short_numbers
-Merge pull request #441 from fastfloat/hex-float-parsing
-hex_float_test: avoid a false GCC 12 -Wrestrict error on string insert
-hex_float_test: use an exact reference instead of strtod
-Parse hexadecimal floating-point numbers with chars_format::hex
-Merge pull request #438 from fastfloat/swar-short-ints
-Merge pull request #442 from fastfloat/decimal-exponent-cutoff
-Apply clang-format to the long exponent test
-Read large decimal exponents in full
-Merge branch 'main' into swar-short-ints
-Parse integers of up to 7 digits with a single SWAR step
 ---
- .../fastfloat/{fastfloat_8.4.0.bb => fastfloat_9.0.0.bb}        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/fastfloat/{fastfloat_8.4.0.bb => fastfloat_9.0.0.bb} (90%)
+ .../tcf-agent/{tcf-agent_1.11.1.bb => tcf-agent_1.11.2.bb}        | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ rename meta/recipes-devtools/tcf-agent/{tcf-agent_1.11.1.bb => tcf-agent_1.11.2.bb} (100%)
 
-diff --git a/meta/recipes-devtools/fastfloat/fastfloat_8.4.0.bb b/meta/recipes-devtools/fastfloat/fastfloat_9.0.0.bb
-similarity index 90%
-rename from meta/recipes-devtools/fastfloat/fastfloat_8.4.0.bb
-rename to meta/recipes-devtools/fastfloat/fastfloat_9.0.0.bb
-index 11fc4889e0..669a3b454f 100644
---- a/meta/recipes-devtools/fastfloat/fastfloat_8.4.0.bb
-+++ b/meta/recipes-devtools/fastfloat/fastfloat_9.0.0.bb
-@@ -9,6 +9,6 @@ LIC_FILES_CHKSUM = " \
- 
- SRC_URI = "git://github.com/fastfloat/fast_float.git;protocol=https;branch=main;tag=v${PV}"
- 
--SRCREV = "517e6b8e008341fc4ebf80cc709d8b51610a888e"
-+SRCREV = "7b546290044a3ad1f44ca7a36f42356048cc4f57"
- 
- inherit cmake
+diff --git a/meta/recipes-devtools/tcf-agent/tcf-agent_1.11.1.bb b/meta/recipes-devtools/tcf-agent/tcf-agent_1.11.2.bb
+similarity index 100%
+rename from meta/recipes-devtools/tcf-agent/tcf-agent_1.11.1.bb
+rename to meta/recipes-devtools/tcf-agent/tcf-agent_1.11.2.bb
 -- 
 2.47.1
 
 
---===============8789000027190302654==
+--===============5830824458588758051==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-fastfloat-upgrade-8.4.0-9.0.0.patch"
+ filename="0001-tcf-agent-upgrade-1.11.1-1.11.2.patch"
 
-RnJvbSBkMTUxM2Y4Y2ViMzk3NzA0NDc4MzNhYTlkNGUyNzNhOTBhMzEyZjdiIE1vbiBTZXAgMTcg
+RnJvbSBmMjY1ZjczOTNkMTdkZjAwOGEzMzM5NDlmYzA3NTZhNGFkYWVhZDgwIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNTozMDozMyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGZh
-c3RmbG9hdDogdXBncmFkZSA4LjQuMCAtPiA5LjAuMAoKVmVyc2lvbiA5LjAuMApNZXJnZSBwdWxs
-IHJlcXVlc3QgIzQzNCBmcm9tIGZhc3RmbG9hdC9wZXJmb3JtYW5jZS1oaW50cwpzaG9ydF9udW1i
-ZXJzOiBsZWF2ZSBoZXhhZGVjaW1hbCBpbnB1dCB0byB0aGUgaGV4IHBhcnNlcgpzaG9ydF9udW1i
-ZXJzOiBkbyBub3QgdGFrZSB0aGUgc2hvcnQgcGF0aCB3aGVuIHRoZSBkZWNpbWFsIHBvaW50IGlz
-IGEgZGlnaXQKc2hvcnRfbnVtYmVyczogcmVqZWN0IGlucHV0cyB0aGF0IGNhbm5vdCBzdGFydCBh
-IG51bWJlciBhdCBvbmNlCkZpeCBuYXJyb3dpbmcgY29udmVyc2lvbnMgaW4gcGVyZm9ybWFuY2Vf
-aGludHNfdGVzdCBvbiAzMi1iaXQgdGFyZ2V0cwpBZGQgcGVyZm9ybWFuY2UgaGludHM6IHVucHJl
-ZGljdGFibGVfc2lnbiwgYXNzdW1lX3JvdW5kX3RvX25lYXJlc3QsCnNob3J0X251bWJlcnMKTWVy
-Z2UgcHVsbCByZXF1ZXN0ICM0NDEgZnJvbSBmYXN0ZmxvYXQvaGV4LWZsb2F0LXBhcnNpbmcKaGV4
-X2Zsb2F0X3Rlc3Q6IGF2b2lkIGEgZmFsc2UgR0NDIDEyIC1XcmVzdHJpY3QgZXJyb3Igb24gc3Ry
-aW5nIGluc2VydApoZXhfZmxvYXRfdGVzdDogdXNlIGFuIGV4YWN0IHJlZmVyZW5jZSBpbnN0ZWFk
-IG9mIHN0cnRvZApQYXJzZSBoZXhhZGVjaW1hbCBmbG9hdGluZy1wb2ludCBudW1iZXJzIHdpdGgg
-Y2hhcnNfZm9ybWF0OjpoZXgKTWVyZ2UgcHVsbCByZXF1ZXN0ICM0MzggZnJvbSBmYXN0ZmxvYXQv
-c3dhci1zaG9ydC1pbnRzCk1lcmdlIHB1bGwgcmVxdWVzdCAjNDQyIGZyb20gZmFzdGZsb2F0L2Rl
-Y2ltYWwtZXhwb25lbnQtY3V0b2ZmCkFwcGx5IGNsYW5nLWZvcm1hdCB0byB0aGUgbG9uZyBleHBv
-bmVudCB0ZXN0ClJlYWQgbGFyZ2UgZGVjaW1hbCBleHBvbmVudHMgaW4gZnVsbApNZXJnZSBicmFu
-Y2ggJ21haW4nIGludG8gc3dhci1zaG9ydC1pbnRzClBhcnNlIGludGVnZXJzIG9mIHVwIHRvIDcg
-ZGlnaXRzIHdpdGggYSBzaW5nbGUgU1dBUiBzdGVwCi0tLQogLi4uL2Zhc3RmbG9hdC97ZmFzdGZs
-b2F0XzguNC4wLmJiID0+IGZhc3RmbG9hdF85LjAuMC5iYn0gICAgICAgIHwgMiArLQogMSBmaWxl
-IGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNp
-cGVzLWRldnRvb2xzL2Zhc3RmbG9hdC97ZmFzdGZsb2F0XzguNC4wLmJiID0+IGZhc3RmbG9hdF85
-LjAuMC5iYn0gKDkwJSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmFzdGZs
-b2F0L2Zhc3RmbG9hdF84LjQuMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mYXN0ZmxvYXQv
-ZmFzdGZsb2F0XzkuMC4wLmJiCnNpbWlsYXJpdHkgaW5kZXggOTAlCnJlbmFtZSBmcm9tIG1ldGEv
-cmVjaXBlcy1kZXZ0b29scy9mYXN0ZmxvYXQvZmFzdGZsb2F0XzguNC4wLmJiCnJlbmFtZSB0byBt
-ZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmFzdGZsb2F0L2Zhc3RmbG9hdF85LjAuMC5iYgppbmRleCAx
-MWZjNDg4OWUwLi42NjlhM2I0NTRmIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMv
-ZmFzdGZsb2F0L2Zhc3RmbG9hdF84LjQuMC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMv
-ZmFzdGZsb2F0L2Zhc3RmbG9hdF85LjAuMC5iYgpAQCAtOSw2ICs5LDYgQEAgTElDX0ZJTEVTX0NI
-S1NVTSA9ICIgXAogCiBTUkNfVVJJID0gImdpdDovL2dpdGh1Yi5jb20vZmFzdGZsb2F0L2Zhc3Rf
-ZmxvYXQuZ2l0O3Byb3RvY29sPWh0dHBzO2JyYW5jaD1tYWluO3RhZz12JHtQVn0iCiAKLVNSQ1JF
-ViA9ICI1MTdlNmI4ZTAwODM0MWZjNGViZjgwY2M3MDlkOGI1MTYxMGE4ODhlIgorU1JDUkVWID0g
-IjdiNTQ2MjkwMDQ0YTNhZDFmNDRjYTdhMzZmNDIzNTYwNDhjYzRmNTciCiAKIGluaGVyaXQgY21h
-a2UKLS0gCjIuNDcuMQoK
+CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNTo1MzoyMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHRj
+Zi1hZ2VudDogdXBncmFkZSAxLjExLjEgLT4gMS4xMS4yCgotLS0KIC4uLi90Y2YtYWdlbnQve3Rj
+Zi1hZ2VudF8xLjExLjEuYmIgPT4gdGNmLWFnZW50XzEuMTEuMi5iYn0gICAgICAgIHwgMAogMSBm
+aWxlIGNoYW5nZWQsIDAgaW5zZXJ0aW9ucygrKSwgMCBkZWxldGlvbnMoLSkKIHJlbmFtZSBtZXRh
+L3JlY2lwZXMtZGV2dG9vbHMvdGNmLWFnZW50L3t0Y2YtYWdlbnRfMS4xMS4xLmJiID0+IHRjZi1h
+Z2VudF8xLjExLjIuYmJ9ICgxMDAlKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29s
+cy90Y2YtYWdlbnQvdGNmLWFnZW50XzEuMTEuMS5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy90
+Y2YtYWdlbnQvdGNmLWFnZW50XzEuMTEuMi5iYgpzaW1pbGFyaXR5IGluZGV4IDEwMCUKcmVuYW1l
+IGZyb20gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3RjZi1hZ2VudC90Y2YtYWdlbnRfMS4xMS4xLmJi
+CnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvdGNmLWFnZW50L3RjZi1hZ2VudF8xLjEx
+LjIuYmIKLS0gCjIuNDcuMQoK
 
---===============8789000027190302654==
+--===============5830824458588758051==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-dbg: PKGV changed from 8.4.0 [default] to 9.0.0 [default]
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-dbg: PV changed from "8.4.0" to "9.0.0"
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-dev: PKGV changed from 8.4.0 [default] to 9.0.0 [default]
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-dev: PKGSIZE changed from 194371 to 231558 (+19%)
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-dev: PV changed from "8.4.0" to "9.0.0"
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-doc: PKGV changed from 8.4.0 [default] to 9.0.0 [default]
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-doc: PV changed from "8.4.0" to "9.0.0"
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-locale: PKGV changed from 8.4.0 [default] to 9.0.0 [default]
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-locale: PV changed from "8.4.0" to "9.0.0"
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-src: PKGV changed from 8.4.0 [default] to 9.0.0 [default]
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-src: PV changed from "8.4.0" to "9.0.0"
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-staticdev: PKGV changed from 8.4.0 [default] to 9.0.0 [default]
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-staticdev: PV changed from "8.4.0" to "9.0.0"
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat: PKGV changed from 8.4.0 [default] to 9.0.0 [default]
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat: PV changed from "8.4.0" to "9.0.0"
-packages/x86-64-v3-poky-linux/fastfloat: PKGV changed from 8.4.0 [default] to 9.0.0 [default]
-packages/x86-64-v3-poky-linux/fastfloat: SRC_URI changed from "git://github.com/fastfloat/fast_float.git;protocol=https;branch=main;tag=v8.4.0" to "git://github.com/fastfloat/fast_float.git;protocol=https;branch=main;tag=v9.0.0"
-packages/x86-64-v3-poky-linux/fastfloat: PV changed from "8.4.0" to "9.0.0"
+packages/x86-64-v3-poky-linux/tcf-agent: SRC_URI changed from "git://gitlab.eclipse.org/eclipse/tcf/tcf.agent.git;protocol=https;branch=1.11;tag=1.11.1 file://tcf-agent.init file://tcf-agent.service" to "git://gitlab.eclipse.org/eclipse/tcf/tcf.agent.git;protocol=https;branch=1.11;tag=1.11.2 file://tcf-agent.init file://tcf-agent.service"
+packages/x86-64-v3-poky-linux/tcf-agent: PV changed from "1.11.1" to "1.11.2"
+packages/x86-64-v3-poky-linux/tcf-agent: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-dbg: PV changed from "1.11.1" to "1.11.2"
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-dbg: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-dev: PV changed from "1.11.1" to "1.11.2"
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-dev: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-doc: PV changed from "1.11.1" to "1.11.2"
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-doc: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-locale: PV changed from "1.11.1" to "1.11.2"
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-locale: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-src: PV changed from "1.11.1" to "1.11.2"
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-src: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-src: FILELIST: directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/ppc64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/ppc64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/riscv64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/riscv64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/x86_64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/x86_64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/microblaze64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/microblaze64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/i386/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/i386/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/sparc/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/sparc/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/riscv/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/riscv/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/arm
+ /tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/arm/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/powerpc/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/powerpc/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/a64/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/a64/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/system/GNU/Linux/tcf -> /usr/src/debug/tcf-agent/1.11.2/system/GNU/Linux/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/machine/microblaze/tcf -> /usr/src/debug/tcf-agent/1.11.2/machine/microblaze/tcf, directory renamed /usr/src/debug/tcf-agent/1.11.1/tcf/http -> /usr/src/debug/tcf-agent/1.11.2/tcf/http, directory renamed /usr/src/debug/tcf-agent/1.11.1/tcf/framework -> /usr/src/debug/tcf-agent/1.11.2/tcf/framework, directory renamed /usr/src/debug/tcf-agent/1.11.1/tcf/services -> /usr/src/debug/tcf-agent/1.11.2/tcf/services, directory renamed /usr/src/debug/tcf-agent/1.11.1/tcf/main -> /usr/src/debug/tcf-agent/1.11.2/tcf/main
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-staticdev: PV changed from "1.11.1" to "1.11.2"
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent-staticdev: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent: PV changed from "1.11.1" to "1.11.2"
+packages/x86-64-v3-poky-linux/tcf-agent/tcf-agent: PKGV changed from 1.11.1 [default] to 1.11.2 [default]
 
---===============8789000027190302654==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/fastfloat/fastfloat-dev: PKGSIZE changed from 194371 to 231558 (+19%)
-
---===============8789000027190302654==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="fastfloat-changelog.txt"
-
-Version 9.0.0
-Merge pull request #434 from fastfloat/performance-hints
-short_numbers: leave hexadecimal input to the hex parser
-short_numbers: do not take the short path when the decimal point is a digit
-short_numbers: reject inputs that cannot start a number at once
-Fix narrowing conversions in performance_hints_test on 32-bit targets
-Add performance hints: unpredictable_sign, assume_round_to_nearest,
-short_numbers
-Merge pull request #441 from fastfloat/hex-float-parsing
-hex_float_test: avoid a false GCC 12 -Wrestrict error on string insert
-hex_float_test: use an exact reference instead of strtod
-Parse hexadecimal floating-point numbers with chars_format::hex
-Merge pull request #438 from fastfloat/swar-short-ints
-Merge pull request #442 from fastfloat/decimal-exponent-cutoff
-Apply clang-format to the long exponent test
-Read large decimal exponents in full
-Merge branch 'main' into swar-short-ints
-Parse integers of up to 7 digits with a single SWAR step
-
---===============8789000027190302654==--
+--===============5830824458588758051==--
