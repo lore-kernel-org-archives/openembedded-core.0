@@ -1,106 +1,81 @@
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17435.1796147447866558939
+Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17476.1796147553165440360
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 09:50:48 -0800
+ Tue, 01 Dec 2026 09:52:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=bDbopagg;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.53, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso64255105e9.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 09:50:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1796147446; x=1796752246; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=o3ZUmPD5ripxj4x1VMZ0DS/J3u7dqWDPD67snuc7p6c=;
-        b=bDbopaggMDOEwJYfD2bx/y/QA7fL6LI4u6Zbw99JnzYGdzeC1OY6HExN2r2C+z9pwz
-         Q9dSIhjC7mnTdl934W/2Xn7xCe678HeQRmneO280MID2TJvMrmqFZlEdvul9KyEKPFo4
-         UfdS0yVRLH2m4AHkqGU28ziBC3G5749bH3E9c=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147446; x=1796752246;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o3ZUmPD5ripxj4x1VMZ0DS/J3u7dqWDPD67snuc7p6c=;
-        b=vhhLmLJtHZb4jcFncBc4JeNf05zsHDfxknfkH8UBYKIwvQlzrtME4hrSGNEigolKXa
-         SiYxltAJmMOqyd5A4nULpksA7mT6bxIH96s15k0qTSRZLtGCt9Erfn/ViFuK5DMXtKij
-         gCg7I70elzE1t54qexcaW6bqTT8M+kFogUSGo7RjHYeBZFPA5MdrTZxpfoNgBHhExzrQ
-         NXQrBTshn5kxZqYX0WxBJuUe0smhCD2GD51IZ/piTqCT/27E05k5e5sF/g2UC0xNkETl
-         usCvGhbXwyIH9l/a4nFxOFh8aTOvtwRMxrJJLa5TadJDiyVEmiGfMOQiHCJaoAjM86Iu
-         p+4g==
-X-Gm-Message-State: APuU4Z/R6hFRtF4NltZLCJ5pRzjS1gUPBLlZhetQz4BDxwCTQCOASI6y
-	Cn7mTHCGxHz2UDII3SHP1xVbdAJzMhEaEzglUAXT5GqwmT2MtaXNocKsrCVv3/Emkuk=
-X-Gm-Gg: AZFdTZfPWQTNq63P1tv5Kc4AQvwUZkl0FvcKnzZlbeYwZDFnMup5gYS+h8mZ5/HiOmj
-	cq3AB7HV+lZqCxPfWdegV1YqV1h5/wmPNmbEnl1BvJfnYkgKYbB37CRmHwyU0Vt4NNctbM3tYdI
-	723cO+2WWATAJrn8m+dolb22I3Jis3q20tiSadmOldFeaOvM7Jq00SiiXE6gIyuMcV0hVz8S3AO
-	u7Z6zODDMelG6kcc4FV0hWI4YR9vAL33Eoz0caEDsZX1fMHfI035xgvs5S81FJh7nNIsVkT1J4G
-	nmbLtRrjAE6gMpdKT9cGEcLZMN1alJzwQ+hCt5S36yY40YnAmq+HARkoa2yy1nARmYd5uSwm6G4
-	DJxl7XjKR/01858eX6jwfLZYH4kRVW4yS4gJL4o0Q9xkJuvHUYnlupLubxsltWuv75kCuYkwwib
-	oKuuXqKQyjdXhohCG4lkJIR5dU9FS1xUXT9/6MpZw5et1r08tsDR7gmstBD8ZupmEuetGyG5i3Q
-	pUejVxS6ODYqHigBcFLl7up7DfJzV6Ns8HOLhkPT+cIDnY8I7w2vKOWdvDfsLAZT3h+SGwftFrp
-	76r/0mCxq+e7TCFS06oB92Aqr9SxBlKaq5P3HCgmhNGaqgDmI4n4MYU4ExFdrZpJq69xhZNvBqL
-	/H6x+b+bQYF1DFgoUpw==
-X-Received: by 2002:a05:600c:638f:b0:4aa:2339:a375 with SMTP id 5b1f17b1804b1-4bb8880607cmr730745965e9.13.1796147445895;
-        Tue, 01 Dec 2026 09:50:45 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:e574:34e4:fd6e:86f3? ([2001:8b0:aba:5f3c:e574:34e4:fd6e:86f3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1885683695e9.4.2026.12.01.09.50.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:50:45 -0800 (PST)
-Message-ID: <9ee86b3af78ab7d9c01b13b74c4b8dd072772717.camel@linuxfoundation.org>
-Subject: Re: [OE-core] [PATCH] bitbake.conf: Allow fragments after the
- distro is included
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: Alexander Kanavin <alex.kanavin@gmail.com>
-Cc: openembedded-core@lists.openembedded.org, Peter Kjellerstedt
-	 <peter.kjellerstedt@axis.com>, Paul Barker <paul@pbarker.dev>, Mark Hatle
-	 <mark.hatle@kernel.crashing.org>
-Date: Tue, 01 Dec 2026 17:50:44 +0000
-In-Reply-To: <CANNYZj8THGrfRd9_LL9z5Uaf5kdh3PUDnCDi4MKozcLVpaw5uA@mail.gmail.com>
-References: <18ED3010F6D991D4.2226965@lists.openembedded.org>
-	 <3b335d1229c242094d84dba9bb955c0f3a37608c.camel@linuxfoundation.org>
-	 <CANNYZj8THGrfRd9_LL9z5Uaf5kdh3PUDnCDi4MKozcLVpaw5uA@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=qUoTjcoE;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-256628-20261201175221cec0e4caf4000207e1-osgh1y@rts-flowmailer.siemens.com)
+Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 20261201175221cec0e4caf4000207e1
+        for <openembedded-core@lists.openembedded.org>;
+        Tue, 01 Dec 2026 18:52:22 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=aB+Je/Dd6N8jO95G+k15VmL1pUnLoqBoe+2JddSybxA=;
+ b=qUoTjcoE+TD4mIYzhqYLDTsj7sdyKjX/fs5lPDRrYheOPxVx6at1d5Dv205Ui+oDr6Kmss
+ u1+snpD4wn5pONJFnEiZZDAT5ek6A7SjOg9J47WCyziUZpDW8bQY3HJ5NhmrAUHwsmlCksDB
+ NZdf3y/8X2VisKY1HfqqVreRoVZ7zh51fNBrvZI3vr42nDlAWqVwf7GrwHnQ+RDe9T020KVu
+ K7apvmI2/FVdkc8hjDj9/PioLsIS6f5mRbUV0uU2b1ADu0q/lWKqIqnSV3b6YIszqLMrotMF
+ JwJc9qlKAh3b7f456VNKinqAtMd9LdPApc70mQrv9L0lR9qCQdOVwedw==;
+From: Peter Marko <peter.marko@siemens.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [blacksail][PATCH] openssl: upgrade 4.0.3 -> 4.0.4
+Date: Tue,  1 Dec 2026 18:52:15 +0100
+Message-ID: <20261201175215.3527046-1-peter.marko@siemens.com>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 17:50:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251767
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 17:52:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251768
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, 2026-12-01 at 18:26 +0100, Alexander Kanavin wrote:
-> On Tue, 1 Dec 2026 at 18:08, Richard Purdie via openembedded-core
-> <richard.purdie=3Dlinuxfoundation.org@lists.openembedded.org> wrote:
-> > I'm torn on this change.
-> >=20
-> > I've sent updated patches to bitbake so that for the purposes of
-> > the
-> > layer fragment recommendation check, it doesn't matter if you
-> > "require
-> > <some-fragment>.conf" or set it to use a fragment.
-> >=20
-> > This means if a distro wants to select a fragment, it can just
-> > "include" or "require" that conf file.
-> >=20
-> > Is that enough that we should now just skip this patch?
->=20
-> There are caveats I can think of.=C2=A0
->=20
-> 'require fragment' means that it's not anymore possible to look at
-> OE_FRAGMENTS (or other variable set via addfragments) to tell that
-> something is enabled.
-> Fragments also have non-specific summary/description assignments,
-> which would step on each other if directly included?
+From: Peter Marko <peter.marko@siemens.com>
 
-Those are valid concerns. Perhaps we should:
+Release information [1]:
 
-Have a "enabled fragments" equivalent to BBINCLUDED
+OpenSSL 4.0.4 is a security patch release. The most severe CVE fixed in this release is Moderate.
+This release incorporates the following bug fixes and mitigations:
+* Fixed ECH server name verification bypass after HelloRetryRequest. (CVE-2026-120665)
+* Fixed heap buffer overflow when re-encoding cached ASN.1 items above INT_MAX. (CVE-2026-120667)
+* Fixed unbounded memory growth in ECH transcript buffer from repeated ClientHellos. (CVE-2026-123780)
+* Fixed out-of-bounds read in TLS 1.3 key-share processing with Suite B flag. (CVE-2026-35190)
+* Fixed unbounded out-of-order fragment reassembly in QUIC streams. (CVE-2026-84785)
+* Fixed possible NULL dereference in non-SMTP DANE clients. (CVE-2026-84786)
+* Fixed use of uninitialized stack data in QUIC automated peer detection. (CVE-2026-88822)
+* Fixed AES-GCM-SIV AAD forgery after a zero-length incremental AAD update. (CVE-2026-88823)
+* Fixed use-after-free on retransmitted QUIC CRYPTO frames. (CVE-2026-95691)
+* Fixed out-of-bounds read and incorrect IV length handling in AES-GCM-SIV. (CVE-2026-95692)
+* Fixed use-after-free in PEM_X509_INFO_read_bio_ex() on stack append failure. (CVE-2026-107493)
+* Fixed unbounded QUIC RETIRE_CONNECTION_ID frame sending queue. (CVE-2026-107494)
+* Fixed infinite loop in CMS_encrypt() with an EC group order of 1. (CVE-2026-107496)
+* Fixed AES-SIV silently ignoring Additional Authenticated Data supplied after plaintext. (CVE-2026-120666)
+* Fixed relative CRL distribution point names rebuilt per CRL in X.509 verification. (CVE-2026-121482)
+* Fixed unbounded memory retention in QUIC server for rejected streams. (CVE-2026-124709)
 
-Add an "enable-fragment" directive so that conf can specifically set
-one?
+[1] https://github.com/openssl/openssl/blob/openssl-4.0/NEWS.md#major-changes-between-openssl-403-and-openssl-404-1-dec-2026
 
-Cheers,
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
+---
+ .../openssl/{openssl_4.0.3.bb => openssl_4.0.4.bb}              | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-connectivity/openssl/{openssl_4.0.3.bb => openssl_4.0.4.bb} (99%)
 
-Richard
-
+diff --git a/meta/recipes-connectivity/openssl/openssl_4.0.3.bb b/meta/recipes-connectivity/openssl/openssl_4.0.4.bb
+similarity index 99%
+rename from meta/recipes-connectivity/openssl/openssl_4.0.3.bb
+rename to meta/recipes-connectivity/openssl/openssl_4.0.4.bb
+index 122bf61f595..52208bd5a0d 100644
+--- a/meta/recipes-connectivity/openssl/openssl_4.0.3.bb
++++ b/meta/recipes-connectivity/openssl/openssl_4.0.4.bb
+@@ -18,7 +18,7 @@ SRC_URI:append:class-nativesdk = " \
+            file://environment.d-openssl.sh \
+            "
+ 
+-SRC_URI[sha256sum] = "325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9"
++SRC_URI[sha256sum] = "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2"
+ 
+ inherit lib_package multilib_header ptest perlnative manpages
+ 
