@@ -1,309 +1,453 @@
-Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5478.1796105137352665271
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5480.1796105137460655572
  for <openembedded-core@lists.openembedded.org>;
  Mon, 30 Nov 2026 22:05:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=TLxDccIy;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=l1Jonzex;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a2303569d9-a3283413-6bb9-4bb8-93d5-fb5138af5688-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=ZPBl/UqL;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=acbDbhX7;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a23035691b-974fd5aa-f3a2-4b37-a9e9-532a7ef7f6a7-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796105136;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=rK0oYx5xkX9ZXE3GRgVFEP57k2/KL7EI9b644AEOFd0=;
-	b=TLxDccIyJPxUvvKzx8rSLWpzX32Cm83GyguPE6b4hWUZ0dNSsxlJ2AiyfPJUnPwZ
-	h4szfQNj37MbG5+XcEiX2NTLox8SjVBj9aK9sw6KzFCxelX7aIxqs/Vx8nAzgDKw+mi
-	jPnYZF8TNj1J8omg4OD4QbtYpFOYWxc2dXnF3SfY=
+	bh=L+W9VbocY+wZkR/5pCVN4D/N6wnHtBYjP5AZ3t1pI+U=;
+	b=ZPBl/UqLb9mvDckAYDznnXqs8g7gazwFF6XEZ3FDcyLtvV7GUeRDmZizsB5fFgV+
+	1jHDb2+8bu9gYP6me2siVkjov4fOpISyymovwSfRFYMQ2FeclkegOUQ3l5MskZFQqYh
+	HJKuAA6SHb4VEKG5GWRf2Mn5qCFVCBMTRz/F4kG4=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796105136;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=rK0oYx5xkX9ZXE3GRgVFEP57k2/KL7EI9b644AEOFd0=;
-	b=l1JonzexRvFmAMvUN3+EonR27/EfR+mcG3o0UzZ7B0wgLTmN1lCd69q27hZNBCry
-	8v7eN8MD2B+BBrI7A8CFZZMSFXeKbZfaZ5hEfa2N1BpBa1pqukP/5a2pGaHpgz61wVW
-	Mu0ILSQJYbX77SztXPNelZZd+YwpCF+ncKucKJbs=
-Content-Type: multipart/mixed; boundary="===============7099606969976859372=="
+	bh=L+W9VbocY+wZkR/5pCVN4D/N6wnHtBYjP5AZ3t1pI+U=;
+	b=acbDbhX7YfPkKEOjexsHfY2xnqUVOFimLc7fvhHZ6uWe0Agqs8dKkH2x9pKbIt59
+	gV3R82X71zB9IuycsdHYkNgjm+i5R8hscLvuJsrhaPYaoNJORmbIr8b7p7AEepE+HDV
+	+zarG7Cpy9EyTZ1Zt6WGQxLjknYTh+l6Sa5PZ1DE=
+Content-Type: multipart/mixed; boundary="===============4041848566592859779=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Tim Orling <tim.orling@konsulko.com>
+To: Khem Raj <raj.khem@gmail.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-setuptools-rust: upgrading to 1.14.0 SUCCEEDED
-Message-ID: <010101a2303569d9-a3283413-6bb9-4bb8-93d5-fb5138af5688-000000@us-west-2.amazonses.com>
+Subject: [AUH] python3-pdm: upgrading to 2.29.8 SUCCEEDED
+Message-ID: <010101a23035691b-974fd5aa-f3a2-4b37-a9e9-532a7ef7f6a7-000000@us-west-2.amazonses.com>
 Date: Tue, 1 Dec 2026 06:05:36 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.01-54.240.27.29
+X-SES-Outgoing: 2026.12.01-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 06:05:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251686
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251687
 
---===============7099606969976859372==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-Hello,
-
-this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-setuptools-rust* to *1.14.0* has Succeeded.
-
-Next steps:
-    - apply the patch: git am 0001-python3-setuptools-rust-upgrade-1.13.0-1.14.0.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
-
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
-
-Please review the attached files for further information and build/update failures.
-Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
-
-Regards,
-The Upgrade Helper
-
--- >8 --
-From b12db6500795f3835ca640d4e0508a9027952793 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Tue, 1 Dec 2026 05:47:42 +0000
-Subject: [PATCH] python3-setuptools-rust: upgrade 1.13.0 -> 1.14.0
-
-## 1.14.0 (2026-11-30)
-
-### Packaging
-- Drop support for Python 3.9. [#615]( )
-- Bump the minimum supported `setuptools` version to 83.0. [#615]( )
-
-### Changed
-
-- Stop passing `-sWASM_BIGINT` for Emscripten builds; let Rust 1.95 and newer
-  set flags automatically. [#568]( )
-
-### Fixed
-- Honor `SETUPTOOLS_EXT_SUFFIX` when replacing extension suffixes for limited-
-  API builds. [#623]( )
-- Select PyO3's ABI3T features for limited-API builds targeting free-threaded
-  Python 3.15 and newer. [#622]( )
-- Query Cargo for package and target directory metadata without resolving Rust
-  dependencies, and decode Cargo metadata as UTF-8. [#620]( )
----
- ...st-rustc_info.py-do-not-add-unstable-op.patch | 16 ++++++++--------
- ...13.0.bb => python3-setuptools-rust_1.14.0.bb} |  2 +-
- 2 files changed, 9 insertions(+), 9 deletions(-)
- rename meta/recipes-devtools/python/{python3-setuptools-rust_1.13.0.bb => python3-setuptools-rust_1.14.0.bb} (90%)
-
-diff --git a/meta/recipes-devtools/python/python3-setuptools-rust/0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch b/meta/recipes-devtools/python/python3-setuptools-rust/0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch
-index 313e7454c1..540ea65657 100644
---- a/meta/recipes-devtools/python/python3-setuptools-rust/0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch
-+++ b/meta/recipes-devtools/python/python3-setuptools-rust/0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch
-@@ -1,4 +1,4 @@
--From 8e0c0ae45a8e4274482d39ee87775ca6d8de9ccb Mon Sep 17 00:00:00 2001
-+From fe943b8291e47641edf971ab8d2853ccdb32d40d Mon Sep 17 00:00:00 2001
- From: Alexander Kanavin <alex@linutronix.de>
- Date: Tue, 30 Jun 2026 21:36:12 +0200
- Subject: [PATCH] setuptools_rust/rustc_info.py: do not add 'unstable-options'
-@@ -6,13 +6,13 @@ Subject: [PATCH] setuptools_rust/rustc_info.py: do not add 'unstable-options'
- 
- This avoids the error:
- | error: the option `Z` is only accepted on the nightly compiler
--| 
-+|
- | help: consider switching to a nightly toolchain: `rustup default nightly`
--| 
-+|
- | note: selecting a toolchain with `+toolchain` arguments require a rustup proxy; see <https://rust-lang.github.io/rustup/concepts/index.html>
--| 
-+|
- | note: for more information about Rust's stability policy, see <https://doc.rust-lang.org/book/appendix-07-nightly-rust.html#unstable-features>
--| 
-+|
- | error: 1 nightly option were parsed
- 
- Please see https://github.com/rust-lang/rust/issues/155963
-@@ -30,11 +30,11 @@ Signed-off-by: Alexander Kanavin <alex@linutronix.de>
-  1 file changed, 2 deletions(-)
- 
- diff --git a/setuptools_rust/rustc_info.py b/setuptools_rust/rustc_info.py
--index ad37249..f470e04 100644
-+index 326746c..b348358 100644
- --- a/setuptools_rust/rustc_info.py
- +++ b/setuptools_rust/rustc_info.py
--@@ -68,8 +68,6 @@ def get_rustc_cfgs(target_triple: Optional[str], env: Env) -> RustCfgs:
-- def get_rust_target_info(target_triple: Optional[str], env: Env) -> List[str]:
-+@@ -69,8 +69,6 @@ def get_rustc_cfgs(target_triple: str | None, env: Env) -> RustCfgs:
-+ def get_rust_target_info(target_triple: str | None, env: Env) -> list[str]:
-      cmd = ["rustc", "--print", "cfg"]
-      if target_triple:
- -        if _is_custom_target(target_triple):
-diff --git a/meta/recipes-devtools/python/python3-setuptools-rust_1.13.0.bb b/meta/recipes-devtools/python/python3-setuptools-rust_1.14.0.bb
-similarity index 90%
-rename from meta/recipes-devtools/python/python3-setuptools-rust_1.13.0.bb
-rename to meta/recipes-devtools/python/python3-setuptools-rust_1.14.0.bb
-index f07533793c..549dd8cf65 100644
---- a/meta/recipes-devtools/python/python3-setuptools-rust_1.13.0.bb
-+++ b/meta/recipes-devtools/python/python3-setuptools-rust_1.14.0.bb
-@@ -10,7 +10,7 @@ LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=011cd92e702dd9e6b1a26157b6fd53f5"
- 
- SRC_URI += "file://0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch"
--SRC_URI[sha256sum] = "f2afcf4baeee689910ce49cfa8aad4e08cce72f417449bcc32891b8664fdc726"
-+SRC_URI[sha256sum] = "506bcfa4431dfdc864b669e254c5573e309adce30802b2c41a736804d0450135"
- 
- inherit cargo pypi python_setuptools_build_meta
- 
--- 
-2.47.1
-
-
---===============7099606969976859372==
-Content-Type: application/octet-stream
+--===============4041848566592859779==
+Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-python3-setuptools-rust-upgrade-1.13.0-1.14.0.patch"
 
-RnJvbSBiMTJkYjY1MDA3OTVmMzgzNWNhNjQwZDRlMDUwOGE5MDI3OTUyNzkzIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNTo0Nzo0MiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
-dGhvbjMtc2V0dXB0b29scy1ydXN0OiB1cGdyYWRlIDEuMTMuMCAtPiAxLjE0LjAKCiMjIDEuMTQu
-MCAoMjAyNi0xMS0zMCkKCiMjIyBQYWNrYWdpbmcKLSBEcm9wIHN1cHBvcnQgZm9yIFB5dGhvbiAz
-LjkuIFsjNjE1XSggKQotIEJ1bXAgdGhlIG1pbmltdW0gc3VwcG9ydGVkIGBzZXR1cHRvb2xzYCB2
-ZXJzaW9uIHRvIDgzLjAuIFsjNjE1XSggKQoKIyMjIENoYW5nZWQKCi0gU3RvcCBwYXNzaW5nIGAt
-c1dBU01fQklHSU5UYCBmb3IgRW1zY3JpcHRlbiBidWlsZHM7IGxldCBSdXN0IDEuOTUgYW5kIG5l
-d2VyCiAgc2V0IGZsYWdzIGF1dG9tYXRpY2FsbHkuIFsjNTY4XSggKQoKIyMjIEZpeGVkCi0gSG9u
-b3IgYFNFVFVQVE9PTFNfRVhUX1NVRkZJWGAgd2hlbiByZXBsYWNpbmcgZXh0ZW5zaW9uIHN1ZmZp
-eGVzIGZvciBsaW1pdGVkLQogIEFQSSBidWlsZHMuIFsjNjIzXSggKQotIFNlbGVjdCBQeU8zJ3Mg
-QUJJM1QgZmVhdHVyZXMgZm9yIGxpbWl0ZWQtQVBJIGJ1aWxkcyB0YXJnZXRpbmcgZnJlZS10aHJl
-YWRlZAogIFB5dGhvbiAzLjE1IGFuZCBuZXdlci4gWyM2MjJdKCApCi0gUXVlcnkgQ2FyZ28gZm9y
-IHBhY2thZ2UgYW5kIHRhcmdldCBkaXJlY3RvcnkgbWV0YWRhdGEgd2l0aG91dCByZXNvbHZpbmcg
-UnVzdAogIGRlcGVuZGVuY2llcywgYW5kIGRlY29kZSBDYXJnbyBtZXRhZGF0YSBhcyBVVEYtOC4g
-WyM2MjBdKCApCi0tLQogLi4uc3QtcnVzdGNfaW5mby5weS1kby1ub3QtYWRkLXVuc3RhYmxlLW9w
-LnBhdGNoIHwgMTYgKysrKysrKystLS0tLS0tLQogLi4uMTMuMC5iYiA9PiBweXRob24zLXNldHVw
-dG9vbHMtcnVzdF8xLjE0LjAuYmJ9IHwgIDIgKy0KIDIgZmlsZXMgY2hhbmdlZCwgOSBpbnNlcnRp
-b25zKCspLCA5IGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRo
-b24ve3B5dGhvbjMtc2V0dXB0b29scy1ydXN0XzEuMTMuMC5iYiA9PiBweXRob24zLXNldHVwdG9v
-bHMtcnVzdF8xLjE0LjAuYmJ9ICg5MCUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRv
-b2xzL3B5dGhvbi9weXRob24zLXNldHVwdG9vbHMtcnVzdC8wMDAxLXNldHVwdG9vbHNfcnVzdC1y
-dXN0Y19pbmZvLnB5LWRvLW5vdC1hZGQtdW5zdGFibGUtb3AucGF0Y2ggYi9tZXRhL3JlY2lwZXMt
-ZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtc2V0dXB0b29scy1ydXN0LzAwMDEtc2V0dXB0b29sc19y
-dXN0LXJ1c3RjX2luZm8ucHktZG8tbm90LWFkZC11bnN0YWJsZS1vcC5wYXRjaAppbmRleCAzMTNl
-NzQ1NGMxLi41NDBlYTY1NjU3IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0
-aG9uL3B5dGhvbjMtc2V0dXB0b29scy1ydXN0LzAwMDEtc2V0dXB0b29sc19ydXN0LXJ1c3RjX2lu
-Zm8ucHktZG8tbm90LWFkZC11bnN0YWJsZS1vcC5wYXRjaAorKysgYi9tZXRhL3JlY2lwZXMtZGV2
-dG9vbHMvcHl0aG9uL3B5dGhvbjMtc2V0dXB0b29scy1ydXN0LzAwMDEtc2V0dXB0b29sc19ydXN0
-LXJ1c3RjX2luZm8ucHktZG8tbm90LWFkZC11bnN0YWJsZS1vcC5wYXRjaApAQCAtMSw0ICsxLDQg
-QEAKLUZyb20gOGUwYzBhZTQ1YThlNDI3NDQ4MmQzOWVlODc3NzVjYTZkOGRlOWNjYiBNb24gU2Vw
-IDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gZmU5NDNiODI5MWU0NzY0MWVkZjk3MWFiOGQyODUzY2Nk
-YjMyZDQwZCBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IEFsZXhhbmRlciBLYW5hdmlu
-IDxhbGV4QGxpbnV0cm9uaXguZGU+CiBEYXRlOiBUdWUsIDMwIEp1biAyMDI2IDIxOjM2OjEyICsw
-MjAwCiBTdWJqZWN0OiBbUEFUQ0hdIHNldHVwdG9vbHNfcnVzdC9ydXN0Y19pbmZvLnB5OiBkbyBu
-b3QgYWRkICd1bnN0YWJsZS1vcHRpb25zJwpAQCAtNiwxMyArNiwxMyBAQCBTdWJqZWN0OiBbUEFU
-Q0hdIHNldHVwdG9vbHNfcnVzdC9ydXN0Y19pbmZvLnB5OiBkbyBub3QgYWRkICd1bnN0YWJsZS1v
-cHRpb25zJwogCiBUaGlzIGF2b2lkcyB0aGUgZXJyb3I6CiB8IGVycm9yOiB0aGUgb3B0aW9uIGBa
-YCBpcyBvbmx5IGFjY2VwdGVkIG9uIHRoZSBuaWdodGx5IGNvbXBpbGVyCi18IAorfAogfCBoZWxw
-OiBjb25zaWRlciBzd2l0Y2hpbmcgdG8gYSBuaWdodGx5IHRvb2xjaGFpbjogYHJ1c3R1cCBkZWZh
-dWx0IG5pZ2h0bHlgCi18IAorfAogfCBub3RlOiBzZWxlY3RpbmcgYSB0b29sY2hhaW4gd2l0aCBg
-K3Rvb2xjaGFpbmAgYXJndW1lbnRzIHJlcXVpcmUgYSBydXN0dXAgcHJveHk7IHNlZSA8aHR0cHM6
-Ly9ydXN0LWxhbmcuZ2l0aHViLmlvL3J1c3R1cC9jb25jZXB0cy9pbmRleC5odG1sPgotfCAKK3wK
-IHwgbm90ZTogZm9yIG1vcmUgaW5mb3JtYXRpb24gYWJvdXQgUnVzdCdzIHN0YWJpbGl0eSBwb2xp
-Y3ksIHNlZSA8aHR0cHM6Ly9kb2MucnVzdC1sYW5nLm9yZy9ib29rL2FwcGVuZGl4LTA3LW5pZ2h0
-bHktcnVzdC5odG1sI3Vuc3RhYmxlLWZlYXR1cmVzPgotfCAKK3wKIHwgZXJyb3I6IDEgbmlnaHRs
-eSBvcHRpb24gd2VyZSBwYXJzZWQKIAogUGxlYXNlIHNlZSBodHRwczovL2dpdGh1Yi5jb20vcnVz
-dC1sYW5nL3J1c3QvaXNzdWVzLzE1NTk2MwpAQCAtMzAsMTEgKzMwLDExIEBAIFNpZ25lZC1vZmYt
-Ynk6IEFsZXhhbmRlciBLYW5hdmluIDxhbGV4QGxpbnV0cm9uaXguZGU+CiAgMSBmaWxlIGNoYW5n
-ZWQsIDIgZGVsZXRpb25zKC0pCiAKIGRpZmYgLS1naXQgYS9zZXR1cHRvb2xzX3J1c3QvcnVzdGNf
-aW5mby5weSBiL3NldHVwdG9vbHNfcnVzdC9ydXN0Y19pbmZvLnB5Ci1pbmRleCBhZDM3MjQ5Li5m
-NDcwZTA0IDEwMDY0NAoraW5kZXggMzI2NzQ2Yy4uYjM0ODM1OCAxMDA2NDQKIC0tLSBhL3NldHVw
-dG9vbHNfcnVzdC9ydXN0Y19pbmZvLnB5CiArKysgYi9zZXR1cHRvb2xzX3J1c3QvcnVzdGNfaW5m
-by5weQotQEAgLTY4LDggKzY4LDYgQEAgZGVmIGdldF9ydXN0Y19jZmdzKHRhcmdldF90cmlwbGU6
-IE9wdGlvbmFsW3N0cl0sIGVudjogRW52KSAtPiBSdXN0Q2ZnczoKLSBkZWYgZ2V0X3J1c3RfdGFy
-Z2V0X2luZm8odGFyZ2V0X3RyaXBsZTogT3B0aW9uYWxbc3RyXSwgZW52OiBFbnYpIC0+IExpc3Rb
-c3RyXToKK0BAIC02OSw4ICs2OSw2IEBAIGRlZiBnZXRfcnVzdGNfY2Zncyh0YXJnZXRfdHJpcGxl
-OiBzdHIgfCBOb25lLCBlbnY6IEVudikgLT4gUnVzdENmZ3M6CisgZGVmIGdldF9ydXN0X3Rhcmdl
-dF9pbmZvKHRhcmdldF90cmlwbGU6IHN0ciB8IE5vbmUsIGVudjogRW52KSAtPiBsaXN0W3N0cl06
-CiAgICAgIGNtZCA9IFsicnVzdGMiLCAiLS1wcmludCIsICJjZmciXQogICAgICBpZiB0YXJnZXRf
-dHJpcGxlOgogLSAgICAgICAgaWYgX2lzX2N1c3RvbV90YXJnZXQodGFyZ2V0X3RyaXBsZSk6CmRp
-ZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtc2V0dXB0b29s
-cy1ydXN0XzEuMTMuMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1z
-ZXR1cHRvb2xzLXJ1c3RfMS4xNC4wLmJiCnNpbWlsYXJpdHkgaW5kZXggOTAlCnJlbmFtZSBmcm9t
-IG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1zZXR1cHRvb2xzLXJ1c3RfMS4x
-My4wLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtc2V0
-dXB0b29scy1ydXN0XzEuMTQuMC5iYgppbmRleCBmMDc1MzM3OTNjLi41NDlkZDhjZjY1IDEwMDY0
-NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtc2V0dXB0b29scy1y
-dXN0XzEuMTMuMC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMt
-c2V0dXB0b29scy1ydXN0XzEuMTQuMC5iYgpAQCAtMTAsNyArMTAsNyBAQCBMSUNFTlNFID0gIk1J
-VCIKIExJQ19GSUxFU19DSEtTVU0gPSAiZmlsZTovL0xJQ0VOU0U7bWQ1PTAxMWNkOTJlNzAyZGQ5
-ZTZiMWEyNjE1N2I2ZmQ1M2Y1IgogCiBTUkNfVVJJICs9ICJmaWxlOi8vMDAwMS1zZXR1cHRvb2xz
-X3J1c3QtcnVzdGNfaW5mby5weS1kby1ub3QtYWRkLXVuc3RhYmxlLW9wLnBhdGNoIgotU1JDX1VS
-SVtzaGEyNTZzdW1dID0gImYyYWZjZjRiYWVlZTY4OTkxMGNlNDljZmE4YWFkNGUwOGNjZTcyZjQx
-NzQ0OWJjYzMyODkxYjg2NjRmZGM3MjYiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiNTA2YmNmYTQ0
-MzFkZmRjODY0YjY2OWUyNTRjNTU3M2UzMDlhZGNlMzA4MDJiMmM0MWE3MzY4MDRkMDQ1MDEzNSIK
-IAogaW5oZXJpdCBjYXJnbyBweXBpIHB5dGhvbl9zZXR1cHRvb2xzX2J1aWxkX21ldGEKIAotLSAK
-Mi40Ny4xCgo=
+SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
+ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
+KHMpICpweXRob24zLXBkbSogdG8gKjIuMjkuOCogaGFzIFN1Y2NlZWRlZC4KCk5leHQgc3RlcHM6
+CiAgICAtIGFwcGx5IHRoZSBwYXRjaDogZ2l0IGFtIDAwMDEtcHl0aG9uMy1wZG0tdXBncmFkZS0y
+LjI5LjQtMi4yOS44LnBhdGNoCiAgICAtIGNoZWNrIHRoZSBjaGFuZ2VzIHRvIHVwc3RyZWFtIHBh
+dGNoZXMgYW5kIHN1bW1hcml6ZSB0aGVtIGluIHRoZSBjb21taXQgbWVzc2FnZSwKICAgIC0gY29t
+cGlsZSBhbiBpbWFnZSB0aGF0IGNvbnRhaW5zIHRoZSBwYWNrYWdlCiAgICAtIHBlcmZvcm0gc29t
+ZSBiYXNpYyBzYW5pdHkgdGVzdHMKICAgIC0gYW1lbmQgdGhlIHBhdGNoIGFuZCBzaWduIGl0IG9m
+ZjogZ2l0IGNvbW1pdCAtcyAtLXJlc2V0LWF1dGhvciAtLWFtZW5kCiAgICAtIHNlbmQgaXQgdG8g
+dGhlIGFwcHJvcHJpYXRlIG1haWxpbmcgbGlzdAoKQWx0ZXJuYXRpdmVseSwgaWYgeW91IGJlbGll
+dmUgdGhlIHJlY2lwZSBzaG91bGQgbm90IGJlIHVwZ3JhZGVkIGF0IHRoaXMgdGltZSwKeW91IGNh
+biBmaWxsIFJFQ0lQRV9OT19VUERBVEVfUkVBU09OIGluIHJlc3BlY3RpdmUgcmVjaXBlIGZpbGUg
+c28gdGhhdAphdXRvbWF0aWMgdXBncmFkZXMgd291bGQgbm8gbG9uZ2VyIGJlIGF0dGVtcHRlZC4K
+ClBsZWFzZSByZXZpZXcgdGhlIGF0dGFjaGVkIGZpbGVzIGZvciBmdXJ0aGVyIGluZm9ybWF0aW9u
+IGFuZCBidWlsZC91cGRhdGUgZmFpbHVyZXMuCkFueSBwcm9ibGVtIHBsZWFzZSBmaWxlIGEgYnVn
+IGF0IGh0dHBzOi8vYnVnemlsbGEueW9jdG9wcm9qZWN0Lm9yZy9lbnRlcl9idWcuY2dpP3Byb2R1
+Y3Q9QXV0b21hdGVkJTIwVXBkYXRlJTIwSGFuZGxlcgoKUmVnYXJkcywKVGhlIFVwZ3JhZGUgSGVs
+cGVyCgotLSA+OCAtLQpGcm9tIDgxNmMxNzRmNjVlYTAxZDdmNmNkMDQyNjM0NWRmNzRjZTI0MmU0
+ZTYgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCkZyb206IFVwZ3JhZGUgSGVscGVyIDxhdWhAeW9j
+dG9wcm9qZWN0Lm9yZz4KRGF0ZTogVHVlLCAxIERlYyAyMDI2IDA1OjQ0OjUxICswMDAwClN1Ympl
+Y3Q6IFtQQVRDSF0gcHl0aG9uMy1wZG06IHVwZ3JhZGUgMi4yOS40IC0+IDIuMjkuOApNSU1FLVZl
+cnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVu
+dC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdAoKIyMgUmVsZWFzZSB2Mi4yOS44ICgyMDI2LTExLTMw
+KQojIyMgRmVhdHVyZXMgJiBJbXByb3ZlbWVudHMKCi0gUmV0YWluIGRlcGVuZGVuY3kgYGV4dHJh
+YCBtYXJrZXJzIGluIGxvY2tmaWxlcyBhbmQgZXZhbHVhdGUgdGhlbSBhZ2FpbnN0IHRoZQogIHBh
+cmVudCBwYWNrYWdlJ3MgZXh0cmFzIHdoZW4gdHJhdmVyc2luZyBkZXBlbmRlbmNpZXMuIChbIzI2
+MzhdKCApKQotIEFsbG93IHNwZWNpZnlpbmcgbG9jayB0YXJnZXRzIGluIGBweXByb2plY3QudG9t
+bGAgdmlhIGB0b29sLnBkbS5sb2NrLnRhcmdldHNgLgogIChbIzMxODhdKCApKQotIEFkZCBgcHl0
+aG9uLmF1dG9faW5zdGFsbGAgY29uZmlnIChlbnYgdmFyIGBQRE1fUFlUSE9OX0FVVE9fSU5TVEFM
+TGApIHRvCiAgZGlzYWJsZSBhdXRvbWF0aWNhbGx5IGluc3RhbGxpbmcgYSBQeXRob24gaW50ZXJw
+cmV0ZXIgd2hlbiBubyBtYXRjaGluZyBvbmUgaXMKICBmb3VuZC4gKFsjNDAyMl0oICkpCgojIyMg
+QnVnIEZpeGVzCgotIFN0b3AgdGhlIEhUVFAgY2FjaGUgZnJvbSBiZWluZyBjbGVhcmVkIGV2ZXJ5
+IHRpbWUgYSBjbGllbnQgaXMgY3JlYXRlZCwgd2hpY2gKICBtYWRlIGNvbmN1cnJlbnQgaGFzaCBm
+ZXRjaGluZyBmYWlsIGFuZCBsZWZ0IHBhY2thZ2VzIHdpdGhvdXQgZmlsZXMgaW4KICBgcGRtLmxv
+Y2tgIGFuZCBleHBvcnRlZCBgcHlsb2NrLnRvbWxgLiAoWyM0MDAwXSggKSkKLSBSZXNvbHZlIG1l
+dGFkYXRhIGZvciBuYW1lZCBQeXRob24gc2NyaXB0cyByZWxhdGl2ZSB0byB0aGVpciB0YXNrIHdv
+cmtpbmcKICBkaXJlY3Rvcnkgd2hlbiBydW5uaW5nIGZyb20gc3ViZGlyZWN0b3JpZXMuIChbIzQw
+MDJdKCApKQotIFF1b3RlIHRoZSBQeXRob24gaW50ZXJwcmV0ZXIgaW4ge3BkbX0gcGxhY2Vob2xk
+ZXJzIGZvciBXaW5kb3dzIHNoZWxsIHRhc2tzCiAgd2hlbiBpdHMgcGF0aCBjb250YWlucyBzcGFj
+ZXMuIChbIzQwMDNdKCApKQotIEZpeCBgLS1zYXZlLWNvbXBhdGlibGVgIGFuZCBgLS1zYXZlLXNh
+ZmUtY29tcGF0aWJsZWAgd3JpdGluZyBhbiBpbnZhbGlkIGB+PWAKICBzcGVjaWZpZXIgZm9yIHNp
+bmdsZS1zZWdtZW50IHZlcnNpb25zIGFuZCBkcm9wcGluZyB0aGUgZXBvY2ggZnJvbSBzYXZlZAog
+IHNwZWNpZmllcnMuIChbIzQwMDVdKCApKQotIO+7v0ZpeCByZXNvbHV0aW9uIGZhaWxpbmcgd2l0
+aCBgQ2FuZGlkYXRlTm90Rm91bmRgIGZvciBhIHRyYW5zaXRpdmUgZGVwZW5kZW5jeQogIHdoZW4g
+YW5vdGhlciBjYW5kaWRhdGUgY2FuIHNhdGlzZnkgdGhlIHJlcXVpcmVtZW50cy4gKFsjNDAwNl0o
+ICkpCi0g77u/Rml4IHRoZSBQRVAgNTgyIHNoZWxsIHNldHVwIGNvbW1hbmQgY29ycnVwdGluZyBu
+b24tQVNDSUkgYnl0ZXMgaW4gcGF0aHMgdW5kZXIKICBkYXNoIGJ5IGVtaXR0aW5nIHRoZSBwYXRo
+IGFzIG9jdGFsIGVzY2FwZXMuIChbIzQwMDddKCApKQotIFF1b3RlIHRoZSBwYXRoIHRoYXQgYHBk
+bSB2ZW52IGFjdGl2YXRlYCBwcmludHMgb24gV2luZG93cyBvdXRzaWRlIFBvd2VyU2hlbGwsCiAg
+c28gY21kLmV4ZSBubyBsb25nZXIgc3BsaXRzIGl0IGF0IGEgc3BhY2UsIGEgY29tbWEgb3IgYCZg
+LiAoWyM0MDA5XSggKSkKLSBQcmVzZXJ2ZSB2ZXJzaW9uIGV4Y2x1c2lvbnMgd2hlbiBwaW5uaW5n
+IHJlcXVpcmVtZW50cyB0byBhdm9pZCBsb2NraW5nIGFuZAogIGluc3RhbGxpbmcgZXhjbHVkZWQg
+bG9jYWwgdmVyc2lvbnMuIChbIzQwMTNdKCApKQotIEZpeCBQRVAgNTgyIHNldHVwIGZvciB0Y3No
+IHdoZW4gdGhlIGluc3RhbGxhdGlvbiBwYXRoIGNvbnRhaW5zIGFuIGFwb3N0cm9waGUuCiAgKFsj
+NDAxNV0oICkpCi0gUmVzb2x2ZSBgLmNvbXBhdF9saWJzYCBmb3IgdGhlIHRhcmdldCBQeXRob24g
+aW50ZXJwcmV0ZXIgdXNpbmcgYC0tcHl0aG9uLQogIHZlcnNpb25gIGFuZCBgLS1vbmx5LWJpbmFy
+eT06YWxsOmAgYW5kIHZhbGlkYXRlIGBSZXF1aXJlcy1QeXRob25gCiAgY29tcGF0aWJpbGl0eSBh
+Y3Jvc3MgY2FjaGVkIGRpc3RyaWJ1dGlvbnMuIChbIzQwMjRdKCApKQotIEZpeCBhIGBLZXlFcnJv
+cmAgaW4gYHBkbSBhZGRgIHdoZW4gYWRkaW5nIHRvIGEgbmV3IGdyb3VwIHdob3NlIG5hbWUgaXNu
+J3QKICBub3JtYWxpemVkLCBzdWNoIGFzIGAtRyBNeV9Hcm91cGAuIChbIzQwMjVdKCApKQotIFN0
+b3AgYHBkbSBleHBvcnRgIGZyb20gd3JpdGluZyBhIGAjZWdnPWAgZnJhZ21lbnQgb24gcmVsYXRp
+dmUgZWRpdGFibGUgcGF0aHMsCiAgd2hpY2ggcGlwIHJlamVjdHMuIChbIzQwMjZdKCApKQotIFBy
+ZXNlcnZlIFBFUCA0NDAgdmVyc2lvbiBlcG9jaHMgd2hlbiBjb21wdXRpbmcgYF5gIGFuZCBgfmAg
+dXBwZXIgYm91bmRzIGluCiAgUG9ldHJ5IGBweXByb2plY3QudG9tbGAgaW1wb3J0cy4gKFsjNDAy
+OV0oICkpCi0gRml4IGBwZG0gaW1wb3J0YCBmYWlsaW5nIG9uIGEgUG9ldHJ5IGNvbnN0cmFpbnQg
+dGhhdCBwaW5zIGEgdmVyc2lvbiB3aXRoIGEKICBzaW5nbGUgYD1gLCBzdWNoIGFzIGByZXF1ZXN0
+cyA9ICI9Mi4zMi4zImAuIChbIzQwMzFdKCApKQotIEZpeCBgcGRtIGltcG9ydGAgb2YgYSBgUGlw
+ZmlsZWAgd2hvc2UgbWFya2VyIGtleSB1c2VzIHRoZSBgaW5gIG9yIGBub3QgaW5gCiAgb3BlcmF0
+b3IsIHN1Y2ggYXMgYHN5c19wbGF0Zm9ybSA9ICJpbiAnbGludXggZGFyd2luJyJgLiAoWyM0MDMy
+XSggKSkKLSBQcmVzZXJ2ZSB3aGVlbCBVUkxzIHdpdGggcXVlcnkgc3RyaW5ncyBvciBmcmFnbWVu
+dHMgd2hlbiBleHBvcnRpbmcgdG8KICBweWxvY2sudG9tbC4gKFsjNDAzM10oICkpCi0gTm9ybWFs
+aXplIFBFUCA2ODUgZXh0cmEgbmFtZXMgaW4gYFJlcXVpcmVtZW50LmlkZW50aWZ5KClgIGFuZAog
+IGBSZXF1aXJlbWVudC5faGFzaF9rZXkoKWAuIChbIzQwMzRdKCApKQotIEEgYHBkbS50b21sYCBj
+b21taXR0ZWQgdG8gdGhlIHByb2plY3QgY2FuIG5vIGxvbmdlciBzZXQgZ2xvYmFsLW9ubHkgY29u
+ZmlnCiAgaXRlbXMgc3VjaCBhcyBgY2FjaGVfZGlyYDsgdGhleSBhcmUgaWdub3JlZCB3aXRoIGEg
+d2FybmluZy4gQmVmb3JlLCBhCiAgcmVwb3NpdG9yeSBjb3VsZCBwb2ludCBgY2FjaGVfZGlyYCBp
+bnRvIGl0c2VsZiBhbmQgaGF2ZSBpdHMgb3duIHBsdWdpbgogIGRpcmVjdG9yeSBsb2FkZWQgb24g
+c3RhcnR1cC4KCiMjIyBEb2N1bWVudGF0aW9uCgotIENvcnJlY3QgdGhlIG1pbmltdW0gUHl0aG9u
+IHZlcnNpb24gc3RhdGVkIGZvciB0aGUgaW5zdGFsbGF0aW9uIHNjcmlwdCBpbiB0aGUKICBkb2Nz
+LiAoWyM0MDA0XSggKSkKCiMjIFJlbGVhc2UgdjIuMjkuNyAoMjAyNi0xMS0wNikKIyMjIEJ1ZyBG
+aXhlcwotIFVwZ3JhZGUgaGlzaGVsIHRvIHN1cHBvcnQgdmVyc2lvbiAyIG9yIGdyZWF0ZXIuIChb
+IzM5OTVdKCApKQojIyBSZWxlYXNlIHYyLjI5LjYgKDIwMjYtMTEtMDUpCiMjIyBCdWcgRml4ZXMK
+Ci0gRml4IHRoZSB1diBtb2RlIGZhaWxpbmcgd2hlbiBgcHlwcm9qZWN0LnRvbWxgIG9yIGB1di5s
+b2NrYCBjYW5ub3QgYmUgcmVuYW1lZCwKICBhcyBoYXBwZW5zIHdoZW4gdGhleSBhcmUgYmluZCBt
+b3VudHMgaW4gYSBjb250YWluZXIsIGJ5IGZhbGxpbmcgYmFjayB0bwogIHJlc3RvcmluZyB0aGVp
+ciBjb250ZW50IGluIHBsYWNlLiAoWyMzMjkyXSggKSkKLSBQZXJjZW50LWVuY29kZSB0aGUgc291
+cmNlIHVzZXJuYW1lIGFuZCBwYXNzd29yZCBpbiB0aGUgaW5kZXggVVJMcyBwYXNzZWQgdG8KICB1
+diwgc28gYHVzZV91dmAgd29ya3Mgd2l0aCBjcmVkZW50aWFscyB0aGF0IGNvbnRhaW4gY2hhcmFj
+dGVycyBsaWtlIGAjYCwgYC9gCiAgb3IgYCVgLiAoWyMzOTc0XSggKSkKLSBIb25vciBsb2NhbCB3
+aGVlbCBhbmQgc2Rpc3QgcGF0aHMgaW4gcHlsb2NrLnRvbWwsIHByZWZlcnJpbmcgdGhlbSBvdmVy
+IFVSTHMKICB3aGlsZSBwcmVzZXJ2aW5nIGV4cGxpY2l0IGFydGlmYWN0IGZpbGVuYW1lcy4gKFsj
+Mzk3NV0oICkpCi0gRml4IHRoZSBQeXRob24gcmFuZ2UgcGRtIGRlcml2ZXMgZnJvbSBhIGBweXRo
+b25fdmVyc2lvbmAgbWFya2VyIHRoYXQgY29tcGFyZXMKICBhZ2FpbnN0IGEgdGhyZWUtcGFydCB2
+ZXJzaW9uLCBzdWNoIGFzIGBweXRob25fdmVyc2lvbiA+PSAiMy44LjEiYC4gKFsjMzk3OF0oCiAg
+KSkKLSBTYXZlIHByb21wdGVkIGNyZWRlbnRpYWxzIG9ubHkgYWZ0ZXIgYSBzdWNjZXNzZnVsIHBh
+Y2thZ2UgdXBsb2FkIHJlc3BvbnNlLgogIChbIzM5ODJdKCApKQotIEtlZXAgdGhlIHZlcnNpb24g
+ZnJvbSBgcHlwcm9qZWN0LnRvbWxgIG9yIGBzZXR1cC5jZmdgIHdoZW4gYSBsYXRlciBgc2V0dXAu
+Y2ZnYAogIG9yIGBzZXR1cC5weWAgc2V0cyBub25lLCBpbnN0ZWFkIG9mIHJlc2V0dGluZyBpdCB0
+byBgMC4wLjBgIHdoaWxlIHBhcnNpbmcKICBwcm9qZWN0IGZpbGVzLiAoWyMzOTgzXSggKSkKLSBB
+bGxvdyBgcGRtIGNvbmZpZ2AgdG8gc2V0IGFuIGV4cGxpY2l0bHkgcHJvdmlkZWQgZW1wdHkgc3Ry
+aW5nIHZhbHVlIGluc3RlYWQgb2YKICB0cmVhdGluZyBpdCBhcyBhIHJlYWQgb3BlcmF0aW9uLiAo
+WyMzOTg0XSggKSkKLSBGaXggUEVQIDU4MiBzZXR1cCBmb3IgQmFzaC1jb21wYXRpYmxlIHNoZWxs
+cyB3aGVuIHRoZSBpbnN0YWxsYXRpb24gcGF0aAogIGNvbnRhaW5zIGFuIGFwb3N0cm9waGUuIChb
+IzM5ODZdKCApKQotIFJlbW92ZSB0aGUgZG93bmxvYWRlZCBhcmNoaXZlIGFmdGVyIGBwZG0gcHl0
+aG9uIGluc3RhbGxgIGluc3RhbGxzIGFuCiAgaW50ZXJwcmV0ZXIsIGluc3RlYWQgb2YgbGVhdmlu
+ZyBpdCBpbiB0aGUgdGVtcG9yYXJ5IGRpcmVjdG9yeS4gKFsjMzk4OF0oICkpCi0gUXVvdGUgUG9l
+dHJ5IHBsYXRmb3JtIGNvbnN0cmFpbnRzIHZlcmJhdGltIGluc3RlYWQgb2YgdXNpbmcgYHJlcHIo
+KWAgd2hlbgogIGNvbnZlcnRpbmcgdGhlbSB0byBlbnZpcm9ubWVudCBtYXJrZXJzLCBzbyB0aGV5
+IHN0YXkgdmFsaWQgdW5kZXIgc3RyaWN0ZXIKICBtYXJrZXIgc3RyaW5nIHBhcnNpbmcuIChbIzM5
+OTNdKCApKQoKIyMjIERvY3VtZW50YXRpb24KLSBGaXggdHdvIGRlYWQgbGlua3MgaW4gdGhlIHBy
+b2plY3QgYW5kIHRlbXBsCgpbQ2hhbmdlbG9nIHRydW5jYXRlZCBhcyBpdCBleGNlZWRzIDUwMDAg
+Y2hhcmFjdGVyczsKdGhlIGZ1bGwgY2hhbmdlbG9nIGNhbiBiZSBmb3VuZCBpbiBhbiBhdHRhY2ht
+ZW50IHRvIHRoZSBBVUggZW1haWxdCi0tLQogLi4uL3B5dGhvbi97cHl0aG9uMy1wZG1fMi4yOS40
+LmJiID0+IHB5dGhvbjMtcGRtXzIuMjkuOC5iYn0gICAgIHwgMiArLQogMSBmaWxlIGNoYW5nZWQs
+IDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWRldnRv
+b2xzL3B5dGhvbi97cHl0aG9uMy1wZG1fMi4yOS40LmJiID0+IHB5dGhvbjMtcGRtXzIuMjkuOC5i
+Yn0gKDgwJSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhv
+bjMtcGRtXzIuMjkuNC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1w
+ZG1fMi4yOS44LmJiCnNpbWlsYXJpdHkgaW5kZXggODAlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBl
+cy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1wZG1fMi4yOS40LmJiCnJlbmFtZSB0byBtZXRhL3Jl
+Y2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtcGRtXzIuMjkuOC5iYgppbmRleCAyYTJjNmQ0
+YzgyLi40ZTMxZGMyMDQwIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9u
+L3B5dGhvbjMtcGRtXzIuMjkuNC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9u
+L3B5dGhvbjMtcGRtXzIuMjkuOC5iYgpAQCAtNCw3ICs0LDcgQEAgTElDRU5TRSA9ICJNSVQiCiBT
+RUNUSU9OID0gImRldmVsL3B5dGhvbiIKIExJQ19GSUxFU19DSEtTVU0gPSAiZmlsZTovL0xJQ0VO
+U0U7bWQ1PTJlYjMxYTJjYzFhNzU4YzM0YjQ5OWYyODdkZDA0ZWYyIgogCi1TUkNfVVJJW3NoYTI1
+NnN1bV0gPSAiNDhkMDEzYmE4NjliODU1MzhmZWEyNjgxMDdjZDdhMmMxOGZkOTFhNmFiZjc4NWZh
+NGQ3ZWQ1OTUxODA4NTgyZCIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICJiZTIyOTk4OThhNGUzZWVj
+YTg4ZmNjN2ViNWRmYTZlNmJjODgyZTYxOTkzNmNhZDgyMDU3MTBjMjNhYzQ1MzA1IgogCiBpbmhl
+cml0IHB5cGkgcHl0aG9uX3BkbQogCi0tIAoyLjQ3LjEKCg==
 
---===============7099606969976859372==
+--===============4041848566592859779==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="python3-pdm-changelog.txt"
+
+IyMgUmVsZWFzZSB2Mi4yOS44ICgyMDI2LTExLTMwKQojIyMgRmVhdHVyZXMgJiBJbXByb3ZlbWVu
+dHMKCi0gUmV0YWluIGRlcGVuZGVuY3kgYGV4dHJhYCBtYXJrZXJzIGluIGxvY2tmaWxlcyBhbmQg
+ZXZhbHVhdGUgdGhlbSBhZ2FpbnN0IHRoZQogIHBhcmVudCBwYWNrYWdlJ3MgZXh0cmFzIHdoZW4g
+dHJhdmVyc2luZyBkZXBlbmRlbmNpZXMuIChbIzI2MzhdKCApKQotIEFsbG93IHNwZWNpZnlpbmcg
+bG9jayB0YXJnZXRzIGluIGBweXByb2plY3QudG9tbGAgdmlhIGB0b29sLnBkbS5sb2NrLnRhcmdl
+dHNgLgogIChbIzMxODhdKCApKQotIEFkZCBgcHl0aG9uLmF1dG9faW5zdGFsbGAgY29uZmlnIChl
+bnYgdmFyIGBQRE1fUFlUSE9OX0FVVE9fSU5TVEFMTGApIHRvCiAgZGlzYWJsZSBhdXRvbWF0aWNh
+bGx5IGluc3RhbGxpbmcgYSBQeXRob24gaW50ZXJwcmV0ZXIgd2hlbiBubyBtYXRjaGluZyBvbmUg
+aXMKICBmb3VuZC4gKFsjNDAyMl0oICkpCgojIyMgQnVnIEZpeGVzCgotIFN0b3AgdGhlIEhUVFAg
+Y2FjaGUgZnJvbSBiZWluZyBjbGVhcmVkIGV2ZXJ5IHRpbWUgYSBjbGllbnQgaXMgY3JlYXRlZCwg
+d2hpY2gKICBtYWRlIGNvbmN1cnJlbnQgaGFzaCBmZXRjaGluZyBmYWlsIGFuZCBsZWZ0IHBhY2th
+Z2VzIHdpdGhvdXQgZmlsZXMgaW4KICBgcGRtLmxvY2tgIGFuZCBleHBvcnRlZCBgcHlsb2NrLnRv
+bWxgLiAoWyM0MDAwXSggKSkKLSBSZXNvbHZlIG1ldGFkYXRhIGZvciBuYW1lZCBQeXRob24gc2Ny
+aXB0cyByZWxhdGl2ZSB0byB0aGVpciB0YXNrIHdvcmtpbmcKICBkaXJlY3Rvcnkgd2hlbiBydW5u
+aW5nIGZyb20gc3ViZGlyZWN0b3JpZXMuIChbIzQwMDJdKCApKQotIFF1b3RlIHRoZSBQeXRob24g
+aW50ZXJwcmV0ZXIgaW4ge3BkbX0gcGxhY2Vob2xkZXJzIGZvciBXaW5kb3dzIHNoZWxsIHRhc2tz
+CiAgd2hlbiBpdHMgcGF0aCBjb250YWlucyBzcGFjZXMuIChbIzQwMDNdKCApKQotIEZpeCBgLS1z
+YXZlLWNvbXBhdGlibGVgIGFuZCBgLS1zYXZlLXNhZmUtY29tcGF0aWJsZWAgd3JpdGluZyBhbiBp
+bnZhbGlkIGB+PWAKICBzcGVjaWZpZXIgZm9yIHNpbmdsZS1zZWdtZW50IHZlcnNpb25zIGFuZCBk
+cm9wcGluZyB0aGUgZXBvY2ggZnJvbSBzYXZlZAogIHNwZWNpZmllcnMuIChbIzQwMDVdKCApKQot
+IO+7v0ZpeCByZXNvbHV0aW9uIGZhaWxpbmcgd2l0aCBgQ2FuZGlkYXRlTm90Rm91bmRgIGZvciBh
+IHRyYW5zaXRpdmUgZGVwZW5kZW5jeQogIHdoZW4gYW5vdGhlciBjYW5kaWRhdGUgY2FuIHNhdGlz
+ZnkgdGhlIHJlcXVpcmVtZW50cy4gKFsjNDAwNl0oICkpCi0g77u/Rml4IHRoZSBQRVAgNTgyIHNo
+ZWxsIHNldHVwIGNvbW1hbmQgY29ycnVwdGluZyBub24tQVNDSUkgYnl0ZXMgaW4gcGF0aHMgdW5k
+ZXIKICBkYXNoIGJ5IGVtaXR0aW5nIHRoZSBwYXRoIGFzIG9jdGFsIGVzY2FwZXMuIChbIzQwMDdd
+KCApKQotIFF1b3RlIHRoZSBwYXRoIHRoYXQgYHBkbSB2ZW52IGFjdGl2YXRlYCBwcmludHMgb24g
+V2luZG93cyBvdXRzaWRlIFBvd2VyU2hlbGwsCiAgc28gY21kLmV4ZSBubyBsb25nZXIgc3BsaXRz
+IGl0IGF0IGEgc3BhY2UsIGEgY29tbWEgb3IgYCZgLiAoWyM0MDA5XSggKSkKLSBQcmVzZXJ2ZSB2
+ZXJzaW9uIGV4Y2x1c2lvbnMgd2hlbiBwaW5uaW5nIHJlcXVpcmVtZW50cyB0byBhdm9pZCBsb2Nr
+aW5nIGFuZAogIGluc3RhbGxpbmcgZXhjbHVkZWQgbG9jYWwgdmVyc2lvbnMuIChbIzQwMTNdKCAp
+KQotIEZpeCBQRVAgNTgyIHNldHVwIGZvciB0Y3NoIHdoZW4gdGhlIGluc3RhbGxhdGlvbiBwYXRo
+IGNvbnRhaW5zIGFuIGFwb3N0cm9waGUuCiAgKFsjNDAxNV0oICkpCi0gUmVzb2x2ZSBgLmNvbXBh
+dF9saWJzYCBmb3IgdGhlIHRhcmdldCBQeXRob24gaW50ZXJwcmV0ZXIgdXNpbmcgYC0tcHl0aG9u
+LQogIHZlcnNpb25gIGFuZCBgLS1vbmx5LWJpbmFyeT06YWxsOmAgYW5kIHZhbGlkYXRlIGBSZXF1
+aXJlcy1QeXRob25gCiAgY29tcGF0aWJpbGl0eSBhY3Jvc3MgY2FjaGVkIGRpc3RyaWJ1dGlvbnMu
+IChbIzQwMjRdKCApKQotIEZpeCBhIGBLZXlFcnJvcmAgaW4gYHBkbSBhZGRgIHdoZW4gYWRkaW5n
+IHRvIGEgbmV3IGdyb3VwIHdob3NlIG5hbWUgaXNuJ3QKICBub3JtYWxpemVkLCBzdWNoIGFzIGAt
+RyBNeV9Hcm91cGAuIChbIzQwMjVdKCApKQotIFN0b3AgYHBkbSBleHBvcnRgIGZyb20gd3JpdGlu
+ZyBhIGAjZWdnPWAgZnJhZ21lbnQgb24gcmVsYXRpdmUgZWRpdGFibGUgcGF0aHMsCiAgd2hpY2gg
+cGlwIHJlamVjdHMuIChbIzQwMjZdKCApKQotIFByZXNlcnZlIFBFUCA0NDAgdmVyc2lvbiBlcG9j
+aHMgd2hlbiBjb21wdXRpbmcgYF5gIGFuZCBgfmAgdXBwZXIgYm91bmRzIGluCiAgUG9ldHJ5IGBw
+eXByb2plY3QudG9tbGAgaW1wb3J0cy4gKFsjNDAyOV0oICkpCi0gRml4IGBwZG0gaW1wb3J0YCBm
+YWlsaW5nIG9uIGEgUG9ldHJ5IGNvbnN0cmFpbnQgdGhhdCBwaW5zIGEgdmVyc2lvbiB3aXRoIGEK
+ICBzaW5nbGUgYD1gLCBzdWNoIGFzIGByZXF1ZXN0cyA9ICI9Mi4zMi4zImAuIChbIzQwMzFdKCAp
+KQotIEZpeCBgcGRtIGltcG9ydGAgb2YgYSBgUGlwZmlsZWAgd2hvc2UgbWFya2VyIGtleSB1c2Vz
+IHRoZSBgaW5gIG9yIGBub3QgaW5gCiAgb3BlcmF0b3IsIHN1Y2ggYXMgYHN5c19wbGF0Zm9ybSA9
+ICJpbiAnbGludXggZGFyd2luJyJgLiAoWyM0MDMyXSggKSkKLSBQcmVzZXJ2ZSB3aGVlbCBVUkxz
+IHdpdGggcXVlcnkgc3RyaW5ncyBvciBmcmFnbWVudHMgd2hlbiBleHBvcnRpbmcgdG8KICBweWxv
+Y2sudG9tbC4gKFsjNDAzM10oICkpCi0gTm9ybWFsaXplIFBFUCA2ODUgZXh0cmEgbmFtZXMgaW4g
+YFJlcXVpcmVtZW50LmlkZW50aWZ5KClgIGFuZAogIGBSZXF1aXJlbWVudC5faGFzaF9rZXkoKWAu
+IChbIzQwMzRdKCApKQotIEEgYHBkbS50b21sYCBjb21taXR0ZWQgdG8gdGhlIHByb2plY3QgY2Fu
+IG5vIGxvbmdlciBzZXQgZ2xvYmFsLW9ubHkgY29uZmlnCiAgaXRlbXMgc3VjaCBhcyBgY2FjaGVf
+ZGlyYDsgdGhleSBhcmUgaWdub3JlZCB3aXRoIGEgd2FybmluZy4gQmVmb3JlLCBhCiAgcmVwb3Np
+dG9yeSBjb3VsZCBwb2ludCBgY2FjaGVfZGlyYCBpbnRvIGl0c2VsZiBhbmQgaGF2ZSBpdHMgb3du
+IHBsdWdpbgogIGRpcmVjdG9yeSBsb2FkZWQgb24gc3RhcnR1cC4KCiMjIyBEb2N1bWVudGF0aW9u
+CgotIENvcnJlY3QgdGhlIG1pbmltdW0gUHl0aG9uIHZlcnNpb24gc3RhdGVkIGZvciB0aGUgaW5z
+dGFsbGF0aW9uIHNjcmlwdCBpbiB0aGUKICBkb2NzLiAoWyM0MDA0XSggKSkKCiMjIFJlbGVhc2Ug
+djIuMjkuNyAoMjAyNi0xMS0wNikKIyMjIEJ1ZyBGaXhlcwotIFVwZ3JhZGUgaGlzaGVsIHRvIHN1
+cHBvcnQgdmVyc2lvbiAyIG9yIGdyZWF0ZXIuIChbIzM5OTVdKCApKQojIyBSZWxlYXNlIHYyLjI5
+LjYgKDIwMjYtMTEtMDUpCiMjIyBCdWcgRml4ZXMKCi0gRml4IHRoZSB1diBtb2RlIGZhaWxpbmcg
+d2hlbiBgcHlwcm9qZWN0LnRvbWxgIG9yIGB1di5sb2NrYCBjYW5ub3QgYmUgcmVuYW1lZCwKICBh
+cyBoYXBwZW5zIHdoZW4gdGhleSBhcmUgYmluZCBtb3VudHMgaW4gYSBjb250YWluZXIsIGJ5IGZh
+bGxpbmcgYmFjayB0bwogIHJlc3RvcmluZyB0aGVpciBjb250ZW50IGluIHBsYWNlLiAoWyMzMjky
+XSggKSkKLSBQZXJjZW50LWVuY29kZSB0aGUgc291cmNlIHVzZXJuYW1lIGFuZCBwYXNzd29yZCBp
+biB0aGUgaW5kZXggVVJMcyBwYXNzZWQgdG8KICB1diwgc28gYHVzZV91dmAgd29ya3Mgd2l0aCBj
+cmVkZW50aWFscyB0aGF0IGNvbnRhaW4gY2hhcmFjdGVycyBsaWtlIGAjYCwgYC9gCiAgb3IgYCVg
+LiAoWyMzOTc0XSggKSkKLSBIb25vciBsb2NhbCB3aGVlbCBhbmQgc2Rpc3QgcGF0aHMgaW4gcHls
+b2NrLnRvbWwsIHByZWZlcnJpbmcgdGhlbSBvdmVyIFVSTHMKICB3aGlsZSBwcmVzZXJ2aW5nIGV4
+cGxpY2l0IGFydGlmYWN0IGZpbGVuYW1lcy4gKFsjMzk3NV0oICkpCi0gRml4IHRoZSBQeXRob24g
+cmFuZ2UgcGRtIGRlcml2ZXMgZnJvbSBhIGBweXRob25fdmVyc2lvbmAgbWFya2VyIHRoYXQgY29t
+cGFyZXMKICBhZ2FpbnN0IGEgdGhyZWUtcGFydCB2ZXJzaW9uLCBzdWNoIGFzIGBweXRob25fdmVy
+c2lvbiA+PSAiMy44LjEiYC4gKFsjMzk3OF0oCiAgKSkKLSBTYXZlIHByb21wdGVkIGNyZWRlbnRp
+YWxzIG9ubHkgYWZ0ZXIgYSBzdWNjZXNzZnVsIHBhY2thZ2UgdXBsb2FkIHJlc3BvbnNlLgogIChb
+IzM5ODJdKCApKQotIEtlZXAgdGhlIHZlcnNpb24gZnJvbSBgcHlwcm9qZWN0LnRvbWxgIG9yIGBz
+ZXR1cC5jZmdgIHdoZW4gYSBsYXRlciBgc2V0dXAuY2ZnYAogIG9yIGBzZXR1cC5weWAgc2V0cyBu
+b25lLCBpbnN0ZWFkIG9mIHJlc2V0dGluZyBpdCB0byBgMC4wLjBgIHdoaWxlIHBhcnNpbmcKICBw
+cm9qZWN0IGZpbGVzLiAoWyMzOTgzXSggKSkKLSBBbGxvdyBgcGRtIGNvbmZpZ2AgdG8gc2V0IGFu
+IGV4cGxpY2l0bHkgcHJvdmlkZWQgZW1wdHkgc3RyaW5nIHZhbHVlIGluc3RlYWQgb2YKICB0cmVh
+dGluZyBpdCBhcyBhIHJlYWQgb3BlcmF0aW9uLiAoWyMzOTg0XSggKSkKLSBGaXggUEVQIDU4MiBz
+ZXR1cCBmb3IgQmFzaC1jb21wYXRpYmxlIHNoZWxscyB3aGVuIHRoZSBpbnN0YWxsYXRpb24gcGF0
+aAogIGNvbnRhaW5zIGFuIGFwb3N0cm9waGUuIChbIzM5ODZdKCApKQotIFJlbW92ZSB0aGUgZG93
+bmxvYWRlZCBhcmNoaXZlIGFmdGVyIGBwZG0gcHl0aG9uIGluc3RhbGxgIGluc3RhbGxzIGFuCiAg
+aW50ZXJwcmV0ZXIsIGluc3RlYWQgb2YgbGVhdmluZyBpdCBpbiB0aGUgdGVtcG9yYXJ5IGRpcmVj
+dG9yeS4gKFsjMzk4OF0oICkpCi0gUXVvdGUgUG9ldHJ5IHBsYXRmb3JtIGNvbnN0cmFpbnRzIHZl
+cmJhdGltIGluc3RlYWQgb2YgdXNpbmcgYHJlcHIoKWAgd2hlbgogIGNvbnZlcnRpbmcgdGhlbSB0
+byBlbnZpcm9ubWVudCBtYXJrZXJzLCBzbyB0aGV5IHN0YXkgdmFsaWQgdW5kZXIgc3RyaWN0ZXIK
+ICBtYXJrZXIgc3RyaW5nIHBhcnNpbmcuIChbIzM5OTNdKCApKQoKIyMjIERvY3VtZW50YXRpb24K
+LSBGaXggdHdvIGRlYWQgbGlua3MgaW4gdGhlIHByb2plY3QgYW5kIHRlbXBsYXRlIHVzYWdlIGRv
+Y3MuIChbIzM5NzZdKCApKQojIyMgTWlzY2VsbGFueQoKLSBQdWJsaXNoIHJlbGVhc2VzIHdpdGgg
+YHB5cGEvZ2gtYWN0aW9uLXB5cGktcHVibGlzaGAgdG8gYXR0YWNoIFBFUCA3NDAKICBwcm92ZW5h
+bmNlIGF0dGVzdGF0aW9ucyBvbiBQeVBJLiAoWyMzOTc5XSggKSkKCiMjIFJlbGVhc2UgdjIuMjku
+NSAoMjAyNi0xMC0zMCkKIyMjIEJ1ZyBGaXhlcwoKLSBQcmVzZXJ2ZSBhcmNoaXZlIHN1YmRpcmVj
+dG9yaWVzIHdoZW4gd3JpdGluZyBvciBleHBvcnRpbmcgcHlsb2NrLnRvbWwuCiAgKFsjMzk2NF0o
+ICkpCi0gUHJlc2VydmUgZXh0cmFzIGFuZCBlbnZpcm9ubWVudCBtYXJrZXJzIG9uIGxvY2FsLCBV
+UkwsIEdpdCwgYW5kIHdvcmtzcGFjZSBmaWxlCiAgcmVxdWlyZW1lbnRzIHdoZW4gdHJhbnNsYXRp
+bmcgZGVwZW5kZW5jaWVzIGZvciB1di4gKFsjMzk2NV0oICkpCi0gUHJlc2VydmUgR2l0IHNvdXJj
+ZSBzdWJkaXJlY3RvcmllcyBhbmQgZW5jb2RlZCByZWZzIHdoZW4gZ2VuZXJhdGluZywgcmV1c2lu
+ZywKICBhbmQgcmVhZGluZyB1diBsb2NrZmlsZXMuIChbIzM5NjZdKCApKQotIEFsbG93IHNvcnRp
+bmcgaW5zdGFsbGVkIHBhY2thZ2VzIGJ5IG9wdGlvbmFsIG1ldGFkYXRhIHN1Y2ggYXMgaG9tZXBh
+Z2Ugd2hlbgogIHNvbWUgdmFsdWVzIGFyZSBtaXNzaW5nIG9yIHVua25vd24uIChbIzM5NjddKCAp
+KQotIEZpbGwgdGhlIEhvbWVwYWdlIGluIGBwZG0gc2hvd2AgZnJvbSB0aGUgYEhvbWVwYWdlYCBQ
+cm9qZWN0LVVSTCwgYW5kIHN0b3AgYHBkbQogIHNob3dgIGZhaWxpbmcgb24gYSBQcm9qZWN0LVVS
+TCB0aGF0IGNvbnRhaW5zIGEgY29tbWEuIChbIzM5NjhdKCApKQotIFF1b3RlIHRoZSBhY3RpdmF0
+aW9uIHNjcmlwdCBwYXRoIHRoYXQgYHBkbSB2ZW52IGFjdGl2YXRlYCBwcmludHMgZm9yCiAgUG93
+ZXJTaGVsbCwgc28gYEludm9rZS1FeHByZXNzaW9uIChwZG0gdmVudiBhY3RpdmF0ZSlgIHdvcmtz
+IHdoZW4gdGhlIHBhdGgKICBjb250YWlucyBzcGFjZXMgb3IgYXBvc3Ryb3BoZXMuIChbIzM5NzBd
+KCApKQotIE9uIFdpbmRvd3MsIHF1b3RlIHRoZSBleHRyYSBhcmd1bWVudHMgb2YgYSBgc2hlbGxg
+IHNjcmlwdCwgYW5kIHRoZSBge2FyZ3N9YAogIHBsYWNlaG9sZGVyIGluIGl0LCBmb3IgYGNtZC5l
+eGVgIGluc3RlYWQgb2Ygd2l0aCBQT1NJWCBzaW5nbGUgcXVvdGVzLgogIChbIzM5NzFdKCApKQot
+IE9taXQgbWlzc2luZyBwYWNrYWdlIHZlcnNpb25zIHdoZW4gZXhwb3J0aW5nIHRvIGBweWxvY2su
+dG9tbGAuIChbIzM5NzJdKCApKQotIEZpbGwgdGhlIEhvbWVwYWdlIGluIGBwZG0gbGlzdGAgZnJv
+bSB0aGUgYEhvbWVwYWdlYCBQcm9qZWN0LVVSTCB3aGVuIGBIb21lLQogIHBhZ2VgIGlzIG1pc3Np
+bmcgb3IgdW5rbm93bi4gKFsjMzk3M10oICkpCg==
+
+--===============4041848566592859779==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/python3-setuptools-rust: PV changed from "1.13.0" to "1.14.0"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust: PKGV changed from 1.13.0 [default] to 1.14.0 [default]
-packages/x86-64-v3-poky-linux/python3-setuptools-rust: SRC_URI changed from "https://files.pythonhosted.org/packages/source/s/setuptools_rust/setuptools_rust-1.13.0.tar.gz file://0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch" to "https://files.pythonhosted.org/packages/source/s/setuptools_rust/setuptools_rust-1.14.0.tar.gz file://0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-dbg: PV changed from "1.13.0" to "1.14.0"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-dbg: PKGV changed from 1.13.0 [default] to 1.14.0 [default]
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-dev: PV changed from "1.13.0" to "1.14.0"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-dev: PKGV changed from 1.13.0 [default] to 1.14.0 [default]
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-doc: PV changed from "1.13.0" to "1.14.0"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-doc: PKGV changed from 1.13.0 [default] to 1.14.0 [default]
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-locale: PV changed from "1.13.0" to "1.14.0"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-locale: PKGV changed from 1.13.0 [default] to 1.14.0 [default]
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-src: PV changed from "1.13.0" to "1.14.0"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-src: PKGV changed from 1.13.0 [default] to 1.14.0 [default]
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-staticdev: PV changed from "1.13.0" to "1.14.0"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust-staticdev: PKGV changed from 1.13.0 [default] to 1.14.0 [default]
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust: PKGSIZE changed from 200978 to 202668 (+1%)
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust: PV changed from "1.13.0" to "1.14.0"
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust: FILELIST: directory renamed /usr/lib/python3.15/site-packages/setuptools_rust-1.13.0.dist-info -> /usr/lib/python3.15/site-packages/setuptools_rust-1.14.0.dist-info, directory renamed /usr/lib/python3.15/site-packages/setuptools_rust-1.13.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/setuptools_rust-1.14.0.dist-info/licenses
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust: PKGV changed from 1.13.0 [default] to 1.14.0 [default]
-Changes to packages/x86-64-v3-poky-linux/python3-setuptools-rust (sysroot):
-  /usr/lib/python3.15/site-packages/setuptools_rust-1.13.0.dist-info moved to /usr/lib/python3.15/site-packages/setuptools_rust-1.14.0.dist-info
+packages/x86-64-v3-poky-linux/python3-pdm: PV changed from "2.29.4" to "2.29.8"
+packages/x86-64-v3-poky-linux/python3-pdm: SRC_URI changed from "https://files.pythonhosted.org/packages/source/p/pdm/pdm-2.29.4.tar.gz" to "https://files.pythonhosted.org/packages/source/p/pdm/pdm-2.29.8.tar.gz"
+packages/x86-64-v3-poky-linux/python3-pdm: PKGV changed from 2.29.4 [default] to 2.29.8 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dbg: PV changed from "2.29.4" to "2.29.8"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dbg: PKGV changed from 2.29.4 [default] to 2.29.8 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dev: PV changed from "2.29.4" to "2.29.8"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dev: PKGV changed from 2.29.4 [default] to 2.29.8 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-doc: PV changed from "2.29.4" to "2.29.8"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-doc: PKGV changed from 2.29.4 [default] to 2.29.8 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-locale: PV changed from "2.29.4" to "2.29.8"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-locale: PKGV changed from 2.29.4 [default] to 2.29.8 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-src: PV changed from "2.29.4" to "2.29.8"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-src: PKGV changed from 2.29.4 [default] to 2.29.8 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-staticdev: PV changed from "2.29.4" to "2.29.8"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-staticdev: PKGV changed from 2.29.4 [default] to 2.29.8 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PV changed from "2.29.4" to "2.29.8"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.4.dist-info -> /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info, directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info/licenses
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PKGV changed from 2.29.4 [default] to 2.29.8 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PKGSIZE changed from 2627614 to 2667435 (+2%)
+Changes to packages/x86-64-v3-poky-linux/python3-pdm (sysroot):
+  /usr/lib/python3.15/site-packages/pdm-2.29.4.dist-info moved to /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info
 
---===============7099606969976859372==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="python3-setuptools-rust-changelog.txt"
-
-## 1.14.0 (2026-11-30)
-
-### Packaging
-- Drop support for Python 3.9. [#615]( )
-- Bump the minimum supported `setuptools` version to 83.0. [#615]( )
-
-### Changed
-
-- Stop passing `-sWASM_BIGINT` for Emscripten builds; let Rust 1.95 and newer
-  set flags automatically. [#568]( )
-
-### Fixed
-- Honor `SETUPTOOLS_EXT_SUFFIX` when replacing extension suffixes for limited-
-  API builds. [#623]( )
-- Select PyO3's ABI3T features for limited-API builds targeting free-threaded
-  Python 3.15 and newer. [#622]( )
-- Query Cargo for package and target directory metadata without resolving Rust
-  dependencies, and decode Cargo metadata as UTF-8. [#620]( )
-
---===============7099606969976859372==
+--===============4041848566592859779==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/python3-setuptools-rust/python3-setuptools-rust: FILELIST: directory renamed /usr/lib/python3.15/site-packages/setuptools_rust-1.13.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/setuptools_rust-1.14.0.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/setuptools_rust-1.13.0.dist-info -> /usr/lib/python3.15/site-packages/setuptools_rust-1.14.0.dist-info
-Changes to packages/x86-64-v3-poky-linux/python3-setuptools-rust (sysroot):
-  /usr/lib/python3.15/site-packages/setuptools_rust-1.13.0.dist-info moved to /usr/lib/python3.15/site-packages/setuptools_rust-1.14.0.dist-info
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.4.dist-info -> /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info
+Changes to packages/x86-64-v3-poky-linux/python3-pdm (sysroot):
+  /usr/lib/python3.15/site-packages/pdm-2.29.4.dist-info moved to /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info
 
---===============7099606969976859372==--
+--===============4041848566592859779==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-python3-pdm-upgrade-2.29.4-2.29.8.patch"
+
+RnJvbSA4MTZjMTc0ZjY1ZWEwMWQ3ZjZjZDA0MjYzNDVkZjc0Y2UyNDJlNGU2IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IFR1ZSwgMSBEZWMgMjAyNiAwNTo0NDo1MSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMtcGRtOiB1cGdyYWRlIDIuMjkuNCAtPiAyLjI5LjgKTUlNRS1WZXJzaW9uOiAxLjAKQ29u
+dGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5j
+b2Rpbmc6IDhiaXQKCiMjIFJlbGVhc2UgdjIuMjkuOCAoMjAyNi0xMS0zMCkKIyMjIEZlYXR1cmVz
+ICYgSW1wcm92ZW1lbnRzCgotIFJldGFpbiBkZXBlbmRlbmN5IGBleHRyYWAgbWFya2VycyBpbiBs
+b2NrZmlsZXMgYW5kIGV2YWx1YXRlIHRoZW0gYWdhaW5zdCB0aGUKICBwYXJlbnQgcGFja2FnZSdz
+IGV4dHJhcyB3aGVuIHRyYXZlcnNpbmcgZGVwZW5kZW5jaWVzLiAoWyMyNjM4XSggKSkKLSBBbGxv
+dyBzcGVjaWZ5aW5nIGxvY2sgdGFyZ2V0cyBpbiBgcHlwcm9qZWN0LnRvbWxgIHZpYSBgdG9vbC5w
+ZG0ubG9jay50YXJnZXRzYC4KICAoWyMzMTg4XSggKSkKLSBBZGQgYHB5dGhvbi5hdXRvX2luc3Rh
+bGxgIGNvbmZpZyAoZW52IHZhciBgUERNX1BZVEhPTl9BVVRPX0lOU1RBTExgKSB0bwogIGRpc2Fi
+bGUgYXV0b21hdGljYWxseSBpbnN0YWxsaW5nIGEgUHl0aG9uIGludGVycHJldGVyIHdoZW4gbm8g
+bWF0Y2hpbmcgb25lIGlzCiAgZm91bmQuIChbIzQwMjJdKCApKQoKIyMjIEJ1ZyBGaXhlcwoKLSBT
+dG9wIHRoZSBIVFRQIGNhY2hlIGZyb20gYmVpbmcgY2xlYXJlZCBldmVyeSB0aW1lIGEgY2xpZW50
+IGlzIGNyZWF0ZWQsIHdoaWNoCiAgbWFkZSBjb25jdXJyZW50IGhhc2ggZmV0Y2hpbmcgZmFpbCBh
+bmQgbGVmdCBwYWNrYWdlcyB3aXRob3V0IGZpbGVzIGluCiAgYHBkbS5sb2NrYCBhbmQgZXhwb3J0
+ZWQgYHB5bG9jay50b21sYC4gKFsjNDAwMF0oICkpCi0gUmVzb2x2ZSBtZXRhZGF0YSBmb3IgbmFt
+ZWQgUHl0aG9uIHNjcmlwdHMgcmVsYXRpdmUgdG8gdGhlaXIgdGFzayB3b3JraW5nCiAgZGlyZWN0
+b3J5IHdoZW4gcnVubmluZyBmcm9tIHN1YmRpcmVjdG9yaWVzLiAoWyM0MDAyXSggKSkKLSBRdW90
+ZSB0aGUgUHl0aG9uIGludGVycHJldGVyIGluIHtwZG19IHBsYWNlaG9sZGVycyBmb3IgV2luZG93
+cyBzaGVsbCB0YXNrcwogIHdoZW4gaXRzIHBhdGggY29udGFpbnMgc3BhY2VzLiAoWyM0MDAzXSgg
+KSkKLSBGaXggYC0tc2F2ZS1jb21wYXRpYmxlYCBhbmQgYC0tc2F2ZS1zYWZlLWNvbXBhdGlibGVg
+IHdyaXRpbmcgYW4gaW52YWxpZCBgfj1gCiAgc3BlY2lmaWVyIGZvciBzaW5nbGUtc2VnbWVudCB2
+ZXJzaW9ucyBhbmQgZHJvcHBpbmcgdGhlIGVwb2NoIGZyb20gc2F2ZWQKICBzcGVjaWZpZXJzLiAo
+WyM0MDA1XSggKSkKLSDvu79GaXggcmVzb2x1dGlvbiBmYWlsaW5nIHdpdGggYENhbmRpZGF0ZU5v
+dEZvdW5kYCBmb3IgYSB0cmFuc2l0aXZlIGRlcGVuZGVuY3kKICB3aGVuIGFub3RoZXIgY2FuZGlk
+YXRlIGNhbiBzYXRpc2Z5IHRoZSByZXF1aXJlbWVudHMuIChbIzQwMDZdKCApKQotIO+7v0ZpeCB0
+aGUgUEVQIDU4MiBzaGVsbCBzZXR1cCBjb21tYW5kIGNvcnJ1cHRpbmcgbm9uLUFTQ0lJIGJ5dGVz
+IGluIHBhdGhzIHVuZGVyCiAgZGFzaCBieSBlbWl0dGluZyB0aGUgcGF0aCBhcyBvY3RhbCBlc2Nh
+cGVzLiAoWyM0MDA3XSggKSkKLSBRdW90ZSB0aGUgcGF0aCB0aGF0IGBwZG0gdmVudiBhY3RpdmF0
+ZWAgcHJpbnRzIG9uIFdpbmRvd3Mgb3V0c2lkZSBQb3dlclNoZWxsLAogIHNvIGNtZC5leGUgbm8g
+bG9uZ2VyIHNwbGl0cyBpdCBhdCBhIHNwYWNlLCBhIGNvbW1hIG9yIGAmYC4gKFsjNDAwOV0oICkp
+Ci0gUHJlc2VydmUgdmVyc2lvbiBleGNsdXNpb25zIHdoZW4gcGlubmluZyByZXF1aXJlbWVudHMg
+dG8gYXZvaWQgbG9ja2luZyBhbmQKICBpbnN0YWxsaW5nIGV4Y2x1ZGVkIGxvY2FsIHZlcnNpb25z
+LiAoWyM0MDEzXSggKSkKLSBGaXggUEVQIDU4MiBzZXR1cCBmb3IgdGNzaCB3aGVuIHRoZSBpbnN0
+YWxsYXRpb24gcGF0aCBjb250YWlucyBhbiBhcG9zdHJvcGhlLgogIChbIzQwMTVdKCApKQotIFJl
+c29sdmUgYC5jb21wYXRfbGlic2AgZm9yIHRoZSB0YXJnZXQgUHl0aG9uIGludGVycHJldGVyIHVz
+aW5nIGAtLXB5dGhvbi0KICB2ZXJzaW9uYCBhbmQgYC0tb25seS1iaW5hcnk9OmFsbDpgIGFuZCB2
+YWxpZGF0ZSBgUmVxdWlyZXMtUHl0aG9uYAogIGNvbXBhdGliaWxpdHkgYWNyb3NzIGNhY2hlZCBk
+aXN0cmlidXRpb25zLiAoWyM0MDI0XSggKSkKLSBGaXggYSBgS2V5RXJyb3JgIGluIGBwZG0gYWRk
+YCB3aGVuIGFkZGluZyB0byBhIG5ldyBncm91cCB3aG9zZSBuYW1lIGlzbid0CiAgbm9ybWFsaXpl
+ZCwgc3VjaCBhcyBgLUcgTXlfR3JvdXBgLiAoWyM0MDI1XSggKSkKLSBTdG9wIGBwZG0gZXhwb3J0
+YCBmcm9tIHdyaXRpbmcgYSBgI2VnZz1gIGZyYWdtZW50IG9uIHJlbGF0aXZlIGVkaXRhYmxlIHBh
+dGhzLAogIHdoaWNoIHBpcCByZWplY3RzLiAoWyM0MDI2XSggKSkKLSBQcmVzZXJ2ZSBQRVAgNDQw
+IHZlcnNpb24gZXBvY2hzIHdoZW4gY29tcHV0aW5nIGBeYCBhbmQgYH5gIHVwcGVyIGJvdW5kcyBp
+bgogIFBvZXRyeSBgcHlwcm9qZWN0LnRvbWxgIGltcG9ydHMuIChbIzQwMjldKCApKQotIEZpeCBg
+cGRtIGltcG9ydGAgZmFpbGluZyBvbiBhIFBvZXRyeSBjb25zdHJhaW50IHRoYXQgcGlucyBhIHZl
+cnNpb24gd2l0aCBhCiAgc2luZ2xlIGA9YCwgc3VjaCBhcyBgcmVxdWVzdHMgPSAiPTIuMzIuMyJg
+LiAoWyM0MDMxXSggKSkKLSBGaXggYHBkbSBpbXBvcnRgIG9mIGEgYFBpcGZpbGVgIHdob3NlIG1h
+cmtlciBrZXkgdXNlcyB0aGUgYGluYCBvciBgbm90IGluYAogIG9wZXJhdG9yLCBzdWNoIGFzIGBz
+eXNfcGxhdGZvcm0gPSAiaW4gJ2xpbnV4IGRhcndpbiciYC4gKFsjNDAzMl0oICkpCi0gUHJlc2Vy
+dmUgd2hlZWwgVVJMcyB3aXRoIHF1ZXJ5IHN0cmluZ3Mgb3IgZnJhZ21lbnRzIHdoZW4gZXhwb3J0
+aW5nIHRvCiAgcHlsb2NrLnRvbWwuIChbIzQwMzNdKCApKQotIE5vcm1hbGl6ZSBQRVAgNjg1IGV4
+dHJhIG5hbWVzIGluIGBSZXF1aXJlbWVudC5pZGVudGlmeSgpYCBhbmQKICBgUmVxdWlyZW1lbnQu
+X2hhc2hfa2V5KClgLiAoWyM0MDM0XSggKSkKLSBBIGBwZG0udG9tbGAgY29tbWl0dGVkIHRvIHRo
+ZSBwcm9qZWN0IGNhbiBubyBsb25nZXIgc2V0IGdsb2JhbC1vbmx5IGNvbmZpZwogIGl0ZW1zIHN1
+Y2ggYXMgYGNhY2hlX2RpcmA7IHRoZXkgYXJlIGlnbm9yZWQgd2l0aCBhIHdhcm5pbmcuIEJlZm9y
+ZSwgYQogIHJlcG9zaXRvcnkgY291bGQgcG9pbnQgYGNhY2hlX2RpcmAgaW50byBpdHNlbGYgYW5k
+IGhhdmUgaXRzIG93biBwbHVnaW4KICBkaXJlY3RvcnkgbG9hZGVkIG9uIHN0YXJ0dXAuCgojIyMg
+RG9jdW1lbnRhdGlvbgoKLSBDb3JyZWN0IHRoZSBtaW5pbXVtIFB5dGhvbiB2ZXJzaW9uIHN0YXRl
+ZCBmb3IgdGhlIGluc3RhbGxhdGlvbiBzY3JpcHQgaW4gdGhlCiAgZG9jcy4gKFsjNDAwNF0oICkp
+CgojIyBSZWxlYXNlIHYyLjI5LjcgKDIwMjYtMTEtMDYpCiMjIyBCdWcgRml4ZXMKLSBVcGdyYWRl
+IGhpc2hlbCB0byBzdXBwb3J0IHZlcnNpb24gMiBvciBncmVhdGVyLiAoWyMzOTk1XSggKSkKIyMg
+UmVsZWFzZSB2Mi4yOS42ICgyMDI2LTExLTA1KQojIyMgQnVnIEZpeGVzCgotIEZpeCB0aGUgdXYg
+bW9kZSBmYWlsaW5nIHdoZW4gYHB5cHJvamVjdC50b21sYCBvciBgdXYubG9ja2AgY2Fubm90IGJl
+IHJlbmFtZWQsCiAgYXMgaGFwcGVucyB3aGVuIHRoZXkgYXJlIGJpbmQgbW91bnRzIGluIGEgY29u
+dGFpbmVyLCBieSBmYWxsaW5nIGJhY2sgdG8KICByZXN0b3JpbmcgdGhlaXIgY29udGVudCBpbiBw
+bGFjZS4gKFsjMzI5Ml0oICkpCi0gUGVyY2VudC1lbmNvZGUgdGhlIHNvdXJjZSB1c2VybmFtZSBh
+bmQgcGFzc3dvcmQgaW4gdGhlIGluZGV4IFVSTHMgcGFzc2VkIHRvCiAgdXYsIHNvIGB1c2VfdXZg
+IHdvcmtzIHdpdGggY3JlZGVudGlhbHMgdGhhdCBjb250YWluIGNoYXJhY3RlcnMgbGlrZSBgI2As
+IGAvYAogIG9yIGAlYC4gKFsjMzk3NF0oICkpCi0gSG9ub3IgbG9jYWwgd2hlZWwgYW5kIHNkaXN0
+IHBhdGhzIGluIHB5bG9jay50b21sLCBwcmVmZXJyaW5nIHRoZW0gb3ZlciBVUkxzCiAgd2hpbGUg
+cHJlc2VydmluZyBleHBsaWNpdCBhcnRpZmFjdCBmaWxlbmFtZXMuIChbIzM5NzVdKCApKQotIEZp
+eCB0aGUgUHl0aG9uIHJhbmdlIHBkbSBkZXJpdmVzIGZyb20gYSBgcHl0aG9uX3ZlcnNpb25gIG1h
+cmtlciB0aGF0IGNvbXBhcmVzCiAgYWdhaW5zdCBhIHRocmVlLXBhcnQgdmVyc2lvbiwgc3VjaCBh
+cyBgcHl0aG9uX3ZlcnNpb24gPj0gIjMuOC4xImAuIChbIzM5NzhdKAogICkpCi0gU2F2ZSBwcm9t
+cHRlZCBjcmVkZW50aWFscyBvbmx5IGFmdGVyIGEgc3VjY2Vzc2Z1bCBwYWNrYWdlIHVwbG9hZCBy
+ZXNwb25zZS4KICAoWyMzOTgyXSggKSkKLSBLZWVwIHRoZSB2ZXJzaW9uIGZyb20gYHB5cHJvamVj
+dC50b21sYCBvciBgc2V0dXAuY2ZnYCB3aGVuIGEgbGF0ZXIgYHNldHVwLmNmZ2AKICBvciBgc2V0
+dXAucHlgIHNldHMgbm9uZSwgaW5zdGVhZCBvZiByZXNldHRpbmcgaXQgdG8gYDAuMC4wYCB3aGls
+ZSBwYXJzaW5nCiAgcHJvamVjdCBmaWxlcy4gKFsjMzk4M10oICkpCi0gQWxsb3cgYHBkbSBjb25m
+aWdgIHRvIHNldCBhbiBleHBsaWNpdGx5IHByb3ZpZGVkIGVtcHR5IHN0cmluZyB2YWx1ZSBpbnN0
+ZWFkIG9mCiAgdHJlYXRpbmcgaXQgYXMgYSByZWFkIG9wZXJhdGlvbi4gKFsjMzk4NF0oICkpCi0g
+Rml4IFBFUCA1ODIgc2V0dXAgZm9yIEJhc2gtY29tcGF0aWJsZSBzaGVsbHMgd2hlbiB0aGUgaW5z
+dGFsbGF0aW9uIHBhdGgKICBjb250YWlucyBhbiBhcG9zdHJvcGhlLiAoWyMzOTg2XSggKSkKLSBS
+ZW1vdmUgdGhlIGRvd25sb2FkZWQgYXJjaGl2ZSBhZnRlciBgcGRtIHB5dGhvbiBpbnN0YWxsYCBp
+bnN0YWxscyBhbgogIGludGVycHJldGVyLCBpbnN0ZWFkIG9mIGxlYXZpbmcgaXQgaW4gdGhlIHRl
+bXBvcmFyeSBkaXJlY3RvcnkuIChbIzM5ODhdKCApKQotIFF1b3RlIFBvZXRyeSBwbGF0Zm9ybSBj
+b25zdHJhaW50cyB2ZXJiYXRpbSBpbnN0ZWFkIG9mIHVzaW5nIGByZXByKClgIHdoZW4KICBjb252
+ZXJ0aW5nIHRoZW0gdG8gZW52aXJvbm1lbnQgbWFya2Vycywgc28gdGhleSBzdGF5IHZhbGlkIHVu
+ZGVyIHN0cmljdGVyCiAgbWFya2VyIHN0cmluZyBwYXJzaW5nLiAoWyMzOTkzXSggKSkKCiMjIyBE
+b2N1bWVudGF0aW9uCi0gRml4IHR3byBkZWFkIGxpbmtzIGluIHRoZSBwcm9qZWN0IGFuZCB0ZW1w
+bAoKW0NoYW5nZWxvZyB0cnVuY2F0ZWQgYXMgaXQgZXhjZWVkcyA1MDAwIGNoYXJhY3RlcnM7CnRo
+ZSBmdWxsIGNoYW5nZWxvZyBjYW4gYmUgZm91bmQgaW4gYW4gYXR0YWNobWVudCB0byB0aGUgQVVI
+IGVtYWlsXQotLS0KIC4uLi9weXRob24ve3B5dGhvbjMtcGRtXzIuMjkuNC5iYiA9PiBweXRob24z
+LXBkbV8yLjI5LjguYmJ9ICAgICB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigr
+KSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24ve3B5
+dGhvbjMtcGRtXzIuMjkuNC5iYiA9PiBweXRob24zLXBkbV8yLjI5LjguYmJ9ICg4MCUpCgpkaWZm
+IC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXBkbV8yLjI5LjQu
+YmIgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtcGRtXzIuMjkuOC5iYgpz
+aW1pbGFyaXR5IGluZGV4IDgwJQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0
+aG9uL3B5dGhvbjMtcGRtXzIuMjkuNC5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xz
+L3B5dGhvbi9weXRob24zLXBkbV8yLjI5LjguYmIKaW5kZXggMmEyYzZkNGM4Mi4uNGUzMWRjMjA0
+MCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXBkbV8y
+LjI5LjQuYmIKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXBkbV8y
+LjI5LjguYmIKQEAgLTQsNyArNCw3IEBAIExJQ0VOU0UgPSAiTUlUIgogU0VDVElPTiA9ICJkZXZl
+bC9weXRob24iCiBMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFO21kNT0yZWIzMWEy
+Y2MxYTc1OGMzNGI0OTlmMjg3ZGQwNGVmMiIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjQ4ZDAx
+M2JhODY5Yjg1NTM4ZmVhMjY4MTA3Y2Q3YTJjMThmZDkxYTZhYmY3ODVmYTRkN2VkNTk1MTgwODU4
+MmQiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiYmUyMjk5ODk4YTRlM2VlY2E4OGZjYzdlYjVkZmE2
+ZTZiYzg4MmU2MTk5MzZjYWQ4MjA1NzEwYzIzYWM0NTMwNSIKIAogaW5oZXJpdCBweXBpIHB5dGhv
+bl9wZG0KIAotLSAKMi40Ny4xCgo=
+
+--===============4041848566592859779==--
