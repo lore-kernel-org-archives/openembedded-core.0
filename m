@@ -1,110 +1,82 @@
-Received: from mta-65-225.siemens.flowmailer.net (mta-65-225.siemens.flowmailer.net [185.136.65.225])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7719.1796119356300405382
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8315.1796122242687600476
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 02:02:37 -0800
+ Tue, 01 Dec 2026 02:50:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.tatrai.ext@siemens.com header.s=fm1 header.b=fUHPckMT;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.225, mailfrom: fm-1328017-20261201100232325684bccf00020703-9uxbfc@rts-flowmailer.siemens.com)
-Received: by mta-65-225.siemens.flowmailer.net with ESMTPSA id 20261201100232325684bccf00020703
-        for <openembedded-core@lists.openembedded.org>;
-        Tue, 01 Dec 2026 11:02:33 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=peter.tatrai.ext@siemens.com;
- h=from:from:sender:to:to:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=XSUnx00NxSXfG5kQtt/gmDeisyQujzH50N6ya1E1aVs=;
- b=fUHPckMTvgxgmtzrqj1tw8Z8z1y68KRewuXHCU51tu7t5KSiXj2mhft2Nxu6gfJzAXFaeA
- BYuAX+O62uvDPYcRpCEriMPXsuxxjEEyFhYblF+oY5J4GelGytgW1xlyogrc10YZ2y9izOj8
- BThpk56HIh4psOI7RzQpt4tiqeE/AayiXZKgRdifU19nPs3KdDKmjlX626bvrnVuSugkG3uM
- aFPbVR5qoOMSe57RJxWbeEjphmKOskHlLHIPys1/VVDG7wZU6bk0STZxgLdMWyBvVJ8Fy52c
- SuHOITy8VoeZ4RRZvoqK3HMnXd/JcBoiNgiJkznac+6+bZR2z8mEgS6A==;
-From: "P. Tatrai" <peter.tatrai.ext@siemens.com>
-To: openembedded-core@lists.openembedded.org
-Subject: [scarthgap][PATCH v2 0/8] Scope global CVE exclusions by product
-Date: Tue,  1 Dec 2026 11:02:23 +0100
-Message-Id: <20261201100231.3119168-1-peter.tatrai.ext@siemens.com>
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=VKYD8s2S;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 53F48C2B9CB;
+	Tue,  1 Dec 2026 10:50:50 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D3AA3603CB;
+	Tue,  1 Dec 2026 10:50:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E906511EA1305;
+	Tue, 01 Dec 2026 11:50:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796122239; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=m/XVjXwe2fDyeNprHhdY8rk9Cvd0TFoCbMXgMvGx2L8=;
+	b=VKYD8s2SB39D6fTQM7TN0yHa2LlEBdt0spo4XpKbB+rLhqdbfblffIS9bSUqzzbnUT3VYD
+	799dmHSkCqJr+5cvXb1HgHELPW+5a3tMLiO1EjFP+R1dybqh2ClyBoESF6PNaekXuhEb/6
+	sd4ulMQcpedQCavsAW6tA5PB7P5kY15IHK0wgTLf/E7TzQl+rgkgw93LL58yIZcJTGU7+/
+	arah6r/cUp41eJ1vQbnnr9/l/cjc6F28ARJUalyxwepsVvAIMWjVv+OCahWSjAt66vPMrL
+	y43CTsKuNkW92XkNCe7XjPIqJMEO/uw1NPGw49OPq0C0/qKQiflyt2Adf8LyEQ==
+From: Antonin Godard <antonin.godard@bootlin.com>
+Subject: [PATCH 0/2] Refresh bblayers.conf.sample/sanity.conf wrt recent
+ layer.conf changes
+Date: Tue, 01 Dec 2026 11:50:23 +0100
+Message-Id: <20261201-refresh-bblayers-conf-sample-v1-0-eef2580c99b3@bootlin.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1328017:519-21489:flowmailer
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 10:02:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251708
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAxA0atI1g04Iyh6ldLFTIwasaMktrSId
+ ++0XT74/AOMVdigKw5QforJmjLcpQCaQhoZpc8GX/ra+dKh8qBsE8a4hDerIa1pQAv3bWF0TVX
+ 3DVFLoYK82HItr9/+evvbHnFm2r9POM8PaH6cMoAAAAA=
+X-Change-ID: 20261201-refresh-bblayers-conf-sample-1736d7cc9ca3
+To: openembedded-core@lists.openembedded.org
+Cc: Richard Purdie <richard.purdie@linuxfoundation.org>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Antonin Godard <antonin.godard@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=774;
+ i=antonin.godard@bootlin.com; h=from:subject:message-id;
+ bh=4k0FrCYuDVsjqBprYDpdP1dnX2+kcQNnAAHOaEdz2Yg=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrDqZxM5qaGPA9KvF5SSRgpKKCaSNJFz1zrA7co
+ 9jVlqjGaF+JAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaw6mcQAKCRDRgEFAKaOo
+ NkI1D/45aGo35DcB47/43ccssjw1DyPP3DTqMYvkL0EFGXiaAPoMDnJDgc1aG9M7IlvegymHkPY
+ qKyFz4zV+U3Gui9EtKgDPXdHfV1rzfZJLACnNq8ko25+P9fBAtZ1w59OcIa+xwk80yfAhcw7oKW
+ vfUdi26b3B99Vzy8TpEwuYu+9h8IB6JloQ4plWlGKh0aOp46Mbowk3mRktf+Y6GHY0aq5BZueH9
+ yCz890ICJzWOsD+0pOSBVheKAUU/9zPSRQX6cUs5AiAEyHxJrGkCCmlnwj8sM/S//4/YljB1zLX
+ G3Lsge+6nKqc5fTGtoIHGvvIgYmYgiVycrCUEJfyeWmCk8A3l0hJRm/Lthka1GU/SN5V7yr5Kty
+ 7eoHnj+cnZi+l4L3JbyWp20Qcsrx1YGqYk2JEnKSwgSDG0ochbiFrNNsbrOkrml+syYy6Pf6fmU
+ JJBi95dIPdv6TsPecYj+N5TBuC8pwNHMXweH2t8498YSAv3ZW8FLggpUZ0g/f0IKvFYlDJ7D2mc
+ BHBns5hhmYsbt3nwQH2IfwAaTb7XdQEIJB6kwbNXnP8YrasKhKNUmTShXcRmQONCFvmT1C+ygf4
+ A65pWeTPNe/FPdWUwOtTvQ80jdUDV1bYoyaYzSxIjzRldq74djT+vIw/EAVAx82gGX/FOJfJh6g
+ aTpVCRNCtJk3h+g==
+X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
+ fpr=8648725188DD401BB9A0D3FFD180414029A3A836
+X-Last-TLS-Session-Version: TLSv1.3
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 10:50:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251709
 
-From: Peter Tatrai <peter.tatrai.ext@siemens.com>
+Noticed this while refreshing the docs. This is to apply on current
+master-next, after the layer configuration format change.
 
-This series backports product-scoped CVE_STATUS entries
-("detail: cpe:vendor:product:description") from master. Without it,
-scarthgap applies every entry in cve-extra-exclusions.inc to every recipe,
-so e.g. a Berkeley DB CVE is reported as Ignored for zlib in SPDX/VEX.
+Patch 2/2: I'm not sure if this is what we want to do but this might
+make sense to do now with all the recent layer configuration format
+changes.
 
-Before/after, CVE_STATUS[CVE-2020-2981] (berkeley_db) in SPDX:
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+---
+Antonin Godard (2):
+      templates: bblayers.conf.sample: remove unneeded assignments
+      sanity.conf: bump LAYER_CONF_VERSION
 
-    recipe  before                       after
-    db      Ignored / upstream-wontfix   Ignored / upstream-wontfix
-    zlib    Ignored / upstream-wontfix   not reported
-
-Changes since v1 [1]:
-- The two squashed commits are split into separate backports of
-  abca80a716 (patch 1) and 452e605b55 (patch 2). The parser and
-  has_cve_product_match() are taken verbatim from master; the commit
-  messages list what is not picked and why.
-- The master follow-up fixes to the parser are picked as separate
-  cherry-picks (patches 3-5), together with the master selftest
-  test_product_match (patch 6), instead of being folded in.
-- Scarthgap callers (cve-check, vex.bbclass, spdx30_tasks) still use the
-  (status, detail, description) tuple API, so the master caller hunks are
-  not backported. decode_cve_status() keeps that API and applies product
-  matching. One documented difference from master: unscoped entries
-  still apply when CVE_PRODUCT is empty, where master drops them.
-- The "Skipping ... missing or unknown CVE status" bb.warn lines in
-  vex.bbclass and spdx30_tasks.py are removed in patch 2, with the
-  reason explained in the commit message.
-- No release names in code comments.
-- Patch 8 explains how it was checked that no fixed CVE is reopened.
-
-Bisect note: patches 1-2 bring master's parser as it was first merged.
-Until patch 4, a description containing ':' is truncated (for example a
-URL); until patch 5, an invalid detail raises NameError instead of a
-warning. I kept this order so that every patch can be compared with its
-master commit.
-
-Testing: "oe-selftest -r cve_check" passes on scarthgap with this series
-(9 tests, including test_image_json and the test_recipe_report_json*
-builds).
-For patch 8, the old and new cve-extra-exclusions.inc were run through
-the cve-check and SPDX helpers for the eight named products: all 43 CVE
-IDs keep their status, detail and description. Against a local NVD
-snapshot, 42 are Ignored before and after, and none becomes Unpatched.
-CVE-2011-0640 is listed under udev, not linux_kernel, in NVD, so
-cve-check does not report it for the kernel either before or after.
-This comparison used the helper functions directly, not an image build.
-
-[1] https://lists.openembedded.org/g/openembedded-core/topic/122363978
-
-Colin McAllister (1):
-  cve-check: Fix errors in log lines
-
-Marta Rybczynska (2):
-  selftest: add test_product_match
-  cve-extra-inclusions: encode CPEs of affected packages
-
-Peter Marko (2):
-  cve-check: do not skip cve status description after :
-  cve-check: fix malformed cve status description with : characters
-
-Peter Tatrai (3):
-  cve-check: decode product and vendor in CVE_STATUS
-  cve-check: only apply CVE_STATUS to matching products
-  selftest: test scoped CVE_STATUS on scarthgap
-
- meta/classes/vex.bbclass                      |   1 -
- .../distro/include/cve-extra-exclusions.inc   |  24 ++---
- meta/lib/oe/cve_check.py                      |  75 +++++++++++--
- meta/lib/oe/spdx30_tasks.py                   |   1 -
- meta/lib/oeqa/selftest/cases/cve_check.py     | 102 ++++++++++++++++++
- 5 files changed, 181 insertions(+), 22 deletions(-)
-
--- 
-2.39.5
+ meta/conf/sanity.conf                            | 2 +-
+ meta/conf/templates/default/bblayers.conf.sample | 5 +----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+---
+base-commit: 2215f1cdac2ae8d1eb7ae791ba4745b017fda721
+change-id: 20261201-refresh-bblayers-conf-sample-1736d7cc9ca3
 
