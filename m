@@ -1,27 +1,27 @@
-Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7722.1796119356300784000
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7723.1796119356481381967
  for <openembedded-core@lists.openembedded.org>;
  Tue, 01 Dec 2026 02:02:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.tatrai.ext@siemens.com header.s=fm1 header.b=Y2o0XW9y;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.226, mailfrom: fm-1328017-202612011002328dad9c4aba0002072e-muvkno@rts-flowmailer.siemens.com)
-Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 202612011002328dad9c4aba0002072e
+ dkim=pass header.i=peter.tatrai.ext@siemens.com header.s=fm1 header.b=RVX7Bjw6;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.226, mailfrom: fm-1328017-20261201100233e6d8528f7600020792-lkacaz@rts-flowmailer.siemens.com)
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261201100233e6d8528f7600020792
         for <openembedded-core@lists.openembedded.org>;
         Tue, 01 Dec 2026 11:02:33 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=peter.tatrai.ext@siemens.com;
- h=from:from:sender:to:to:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=MfUGGnRDSrfvqeM0D8zfYkN84vjpkDoTQZYpxP1w+YA=;
- b=Y2o0XW9yqQIIjN1aapGVQxZD2DABBQp74l73b+THyB0wABz/HpjYAVjCfAk/q3SfVQ6b70
- J+uUgowT9r0ztdcRN31Ei+GEfbSCe9bQ6qB5HZYYasTozDmBq/JazTV9WGeBmBP5YAYBpKKI
- 5gsVn+IREJyt8u/w3gvAZX+e79Wuq+WrNSpb6Ss7S8l+wBv5SBxuij8wAPKbRakWo0Bfg6MQ
- GpGKPedFlKLuhRkpMWA+V/1VRAunEZgYURkvUv4+tq/DGdPgQvwk6e3yPJEE6m7DoMNHZkFr
- 7ET16V8dnYAcQsCZajlfohWx6wKvxPvfe0NODvRxudJFK4cTE0Jep8nA==;
+ h=from:from:sender:to:to:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=bFX+wmqNOhlbi3WhQY9VgZZYwcuaZjqibDiLVSDGiyU=;
+ b=RVX7Bjw64rsiq0ZqmB191RVH9UHjqCGw/XJOmVl/I3l77UWbgbfyLlW4gOYxwu36LmpE2o
+ Af5Seezauh1nlMWKvEuC2Lb/LfTQc8ftog5mWLy4zs4xMDhNt+FlP2fSxHmzNI/9ScupiXHN
+ yQgmfriWnDid1bLbOyH/jhPg4QDNzJ+6FYtX5UFOsuJHcwsUsd9fRhb0tKJNGPXfpvDEaOVN
+ qtko6TTLa8rJUoqr1Z0fYa2BsBvW4vKGcckbP25PFLtendOAXiuevIWYNEs2IVyFh6nZuf+F
+ SWbM87wcheebKTW/kNvwgJ9qBdFeQLUac9EptsorUAe0F3ENP8O/SxPQ==;
 From: "P. Tatrai" <peter.tatrai.ext@siemens.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [scarthgap][PATCH v2 2/8] cve-check: only apply CVE_STATUS to matching products
-Date: Tue,  1 Dec 2026 11:02:25 +0100
-Message-Id: <20261201100231.3119168-3-peter.tatrai.ext@siemens.com>
+Subject: [scarthgap][PATCH v2 7/8] selftest: test scoped CVE_STATUS on scarthgap
+Date: Tue,  1 Dec 2026 11:02:30 +0100
+Message-Id: <20261201100231.3119168-8-peter.tatrai.ext@siemens.com>
 In-Reply-To: <20261201100231.3119168-1-peter.tatrai.ext@siemens.com>
 References: <20261201100231.3119168-1-peter.tatrai.ext@siemens.com>
 MIME-Version: 1.0
@@ -29,112 +29,88 @@ Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1328017:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 10:02:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251706
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 10:02:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251707
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Tatrai <peter.tatrai.ext@siemens.com>
 
-Without product filtering, global CVE_STATUS entries are reported for
-every recipe. The scarthgap SPDX 3.0 backport [1] and the follow-up that
-exports all CVE_STATUS entries [2] also put those entries into the
-SPDX/VEX output of unrelated recipes.
-
-This is a partial backport of master commit
-452e605b55ad61c08f4af7089a5a9c576ca28f7d. Only has_cve_product_match()
-is picked unchanged. The rest of that commit refactors cve-check.bbclass
-to pass per-CVE annotations around and changes get_patched_cves() to
-return a dict, which is not applicable to scarthgap.
-
-Master applies the match in its callers. Here it is applied once in
-decode_cve_status(), so all existing tuple users get it, including
-get_patched_cves(), cve-check, VEX and SPDX. Unlike master,
-entries without a cpe: scope still apply when CVE_PRODUCT is empty,
-so their existing behaviour does not change.
-
-An empty result from decode_cve_status() now usually means the entry
-is scoped to another product, which is not a problem. Drop the
-per-CVE "Skipping ... missing or unknown CVE status" warnings that
-exist only in scarthgap's VEX and SPDX code; they would fire for every
-scoped global entry in every recipe. Invalid status details and
-malformed cpe: scopes are still warned about by the parser.
-
-[1] https://git.openembedded.org/openembedded-core/commit/?id=9c9b9545049a
-[2] https://git.openembedded.org/openembedded-core/commit/?id=9a204670b1c0
+Cover the scarthgap-specific parts of the scoped CVE_STATUS backport:
+decode_cve_status() still returns a tuple and filters scoped entries by
+CVE_PRODUCT, unscoped entries also apply when CVE_PRODUCT is empty,
+CVE_STATUS_GROUPS can be scoped, and SPDX only exports matching entries.
 
 AI-Generated: GitHub Copilot CLI, Claude Opus 5.5
 Signed-off-by: Peter Tatrai <peter.tatrai.ext@siemens.com>
 ---
- meta/classes/vex.bbclass    |  1 -
- meta/lib/oe/cve_check.py    | 24 +++++++++++++++++++++++-
- meta/lib/oe/spdx30_tasks.py |  1 -
- 3 files changed, 23 insertions(+), 3 deletions(-)
+ meta/lib/oeqa/selftest/cases/cve_check.py | 54 +++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
 
-diff --git a/meta/classes/vex.bbclass b/meta/classes/vex.bbclass
-index 97213ea..3c44dbb 100644
---- a/meta/classes/vex.bbclass
-+++ b/meta/classes/vex.bbclass
-@@ -141,7 +141,6 @@ python do_generate_vex () {
-     for cve_id in (d.getVarFlags("CVE_STATUS") or {}):
-         mapping, detail, description = decode_cve_status(d, cve_id)
-         if not mapping or not detail:
--            bb.warn(f"Skipping {cve_id} — missing or unknown CVE status")
-             continue
-         cve_data[cve_id] = {
-             "abbrev-status": mapping,
-diff --git a/meta/lib/oe/cve_check.py b/meta/lib/oe/cve_check.py
-index c915ab8..6689d4a 100644
---- a/meta/lib/oe/cve_check.py
-+++ b/meta/lib/oe/cve_check.py
-@@ -267,13 +267,35 @@ def decode_cve_status_scoped(d, cve):
+diff --git a/meta/lib/oeqa/selftest/cases/cve_check.py b/meta/lib/oeqa/selftest/cases/cve_check.py
+index 277179d..a0d9ebc 100644
+--- a/meta/lib/oeqa/selftest/cases/cve_check.py
++++ b/meta/lib/oeqa/selftest/cases/cve_check.py
+@@ -120,6 +120,60 @@ class CVECheck(OESelftestTestCase):
+         self.assertEqual(has_cve_product_match(status, "test glibca:glibc"), True)
+         self.assertEqual(has_cve_product_match(status, "glibca:glibc test"), True)
  
- def decode_cve_status(d, cve):
-     """
--    Convert CVE_STATUS into status, detail and description.
-+    Convert CVE_STATUS into status, detail and description, ignoring
-+    entries scoped to a product not in CVE_PRODUCT.
-     """
-     status = decode_cve_status_scoped(d, cve)
-     if not status:
-         return ("", "", "")
-+    # Unscoped entries keep applying when CVE_PRODUCT is empty.
-+    unscoped = status["vendor"] == status["product"] == "*"
-+    if not unscoped and not has_cve_product_match(status, d.getVar("CVE_PRODUCT") or ""):
-+        return ("", "", "")
-     return (status["mapping"], status["detail"], status["description"])
++    def test_scoped_status(self):
++        import bb
++        from oe.cve_check import decode_cve_status, extend_cve_status, get_patched_cves
++        from unittest.mock import patch
++
++        d = bb.data.init()
++        cve = "CVE-2020-0001"
++        d.setVarFlag("CVE_CHECK_STATUSMAP", "fixed-version", "Patched")
++        d.setVarFlag("CVE_STATUS", cve, "fixed-version: cpe:oracle:berkeley_db: Fixed: see upstream")
++        for product, matches in (
++            ("oracle:berkeley_db", True),
++            ("other:berkeley_db", False),
++            ("oracle:zlib", False),
++            ("zlib:zlib oracle:berkeley_db", True),
++            ("", False),
++        ):
++            with self.subTest(product=product):
++                d.setVar("CVE_PRODUCT", product)
++                expected = ("Patched", "fixed-version", "Fixed: see upstream") if matches else ("", "", "")
++                self.assertEqual(decode_cve_status(d, cve), expected)
++                with patch("oe.patch.src_patches", return_value=[]):
++                    self.assertEqual(get_patched_cves(d), {cve} if matches else set())
++
++        # Unscoped entries still apply, also with an empty CVE_PRODUCT
++        d.setVarFlag("CVE_STATUS", cve, "fixed-version: Existing reason: unchanged")
++        for product in ("zlib", ""):
++            with self.subTest(product=product):
++                d.setVar("CVE_PRODUCT", product)
++                self.assertEqual(decode_cve_status(d, cve),
++                                 ("Patched", "fixed-version", "Existing reason: unchanged"))
++
++        d.setVar("CVE_STATUS_GROUPS", "SCOPED_GROUP")
++        d.setVar("SCOPED_GROUP", cve)
++        d.setVarFlag("SCOPED_GROUP", "status", "fixed-version: cpe:*:zlib: Matching group")
++        extend_cve_status(d)
++        d.setVar("CVE_PRODUCT", "zlib")
++        self.assertEqual(decode_cve_status(d, cve), ("Patched", "fixed-version", "Matching group"))
++        d.setVar("CVE_PRODUCT", "glibc")
++        self.assertEqual(decode_cve_status(d, cve), ("", "", ""))
++
++    def test_scoped_status_spdx(self):
++        import bb
++        import oe.spdx30_tasks
++        from unittest.mock import patch
++
++        d = bb.data.init()
++        d.setVar("CVE_PRODUCT", "zlib:zlib")
++        d.setVarFlag("CVE_CHECK_STATUSMAP", "ignored", "Ignored")
++        d.setVarFlag("CVE_STATUS", "CVE-2020-0001", "ignored: cpe:*:berkeley_db: Not zlib")
++        d.setVarFlag("CVE_STATUS", "CVE-2020-0002", "ignored: cpe:*:zlib: Matches zlib")
++        with patch("oe.patch.src_patches", return_value=[]):
++            self.assertEqual(list(oe.spdx30_tasks._get_cves_info(d)),
++                             [("CVE-2020-0002", "Ignored", "ignored", "Matches zlib")])
++
  
-+def has_cve_product_match(detailed_status, products):
-+    """
-+    Check product/vendor match between detailed_status from decode_cve_status and a string of
-+    products (like from CVE_PRODUCT)
-+    """
-+    for product in products.split():
-+        vendor = "*"
-+        if ":" in product:
-+            vendor, product = product.split(":", 1)
-+
-+        if (vendor == detailed_status["vendor"] or detailed_status["vendor"] == "*") and \
-+            (product == detailed_status["product"] or detailed_status["product"] == "*"):
-+            return True
-+
-+    #if no match, return False
-+    return False
-+
- def extend_cve_status(d):
-     # do this only once in case multiple classes use this
-     if d.getVar("CVE_STATUS_EXTENDED"):
-diff --git a/meta/lib/oe/spdx30_tasks.py b/meta/lib/oe/spdx30_tasks.py
-index 0e9c6fa..539901f 100644
---- a/meta/lib/oe/spdx30_tasks.py
-+++ b/meta/lib/oe/spdx30_tasks.py
-@@ -470,7 +470,6 @@ def _get_cves_info(d):
-     for cve_id in (d.getVarFlags("CVE_STATUS") or {}):
-         mapping, detail, description = oe.cve_check.decode_cve_status(d, cve_id)
-         if not mapping or not detail:
--            bb.warn(f"Skipping {cve_id} — missing or unknown CVE status")
-             continue
-         yield cve_id, mapping, detail, description
-         patched_cves.discard(cve_id)
+     def test_recipe_report_json(self):
+         config = """
 -- 
 2.39.5
 
