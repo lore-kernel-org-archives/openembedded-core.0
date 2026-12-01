@@ -1,34 +1,34 @@
 Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5127.1796103065233666928
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5125.1796103063013799768
  for <openembedded-core@lists.openembedded.org>;
- Mon, 30 Nov 2026 21:31:05 -0800
+ Mon, 30 Nov 2026 21:31:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=lRzMYs1O;
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=AEudAdQb;
  spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=6795445c1e=omkarabaji.patil@windriver.com)
-Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12JS8R1218320
-	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 21:31:04 -0800
+Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12J5qn1631591
+	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 21:31:02 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
 	 h=content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=PPS06212021;
-	 bh=wqygXkDCqzf9h/849Y0cqxB14yZ7N6HD2LNO7ZSwzwc=; b=lRzMYs1ORAJl
-	1F3BY6AKZ2vgaJ726U38vj9LzJBJGg/B144jK9WZ2duSOnzuUX5wEwd066d2X1zf
-	qdyF9UDWbd9v0dnZvprwtqmaCT3Q+Ei6iOAhwYIK2iZULzh4FDptyOP184MQmnmp
-	7kGQzu3QigTEyLbBLrqoYctrh20zRAEejQd/YCKtlWw0I4QBe8B0iM7Qpwqcp8GA
-	PRLSFEtf8AXZkXGhl6Swf8WIEqqpAFPneOy5wYdftPUBsCjKAyI3PzL9fmGKs8D9
-	lDsKftJW48DCphqVt85k2qVnzw6v6F1UuulgZiYyCJ2ETUUwXxLGSE3qYmOgKYSH
-	Ny5+PhMoQQ==
-Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11022138.outbound.protection.outlook.com [52.101.53.138])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7u453u9r-1
+	 bh=eFXiXbfJf0KdPK7Azc/GFi8LyYDrGh8CTg49d6/xkKo=; b=AEudAdQbiDzD
+	aPGuGLsdx6QUEyPjWg67EZazYyNLfcvtyL/cHhtqUWi4EXrqghnV4wONnKyoUzZe
+	ylgRc/TrD8OOYkIv2x9XfZh411jqb34kL4q5kQgtZcHBRO4Pmyy4h1Cq6KyN1ZOo
+	h0cHnTiqJpw3p52PSqPS057w/T7aHWVg8UmRkXef94biuvptUYqt/kDarGoac7cE
+	Mn8j+IVXTB7EiFVbWoa57nQ4OIfdyVM1egFQkkl635iPob8y6q5RO74cvgDwdZAU
+	MpsgPD2yYwIwGyUe29kw0ealw0dbipRKl384Y9f2M8/02eGfJsdaqI6+haNED0Wt
+	uyLYNeF2PQ==
+Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11022081.outbound.protection.outlook.com [52.101.53.81])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7ybhumvg-2
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 21:31:04 -0800 (PST)
+	for <openembedded-core@lists.openembedded.org>; Mon, 30 Nov 2026 21:31:02 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZHEXU/Sj3ECnuM0nDQbAwNB15RKC4bOw4CW8mP8jWKbPOpVYyXJjfxsLlCe1/sCwM/JAQMzzF3hkQplYGCxu9fENDT3uR9dTV27QsjDu2Rd9J4gWEUtKT7XRjvQhHsInLieCC9HXQM0uyK2FR+ybapW8876P5nvxoHqlkihNG94SlkulNaaKckyeA4IDvz5aGk6eax3j343kY9DezQh624zbj6YNHeNliX0xCAYntNpmLXi7zSdJ6iAgXSfsWKn51jEu/S7zLFeiRTxgJ1hBIUyJeDrKmjl8mtUzx9ZX5oYYKczUH8g3ajJB+IYci9qQiQPI7GQptixM/brZilL8rQ==
+ b=y8VkO/ZsWff7fTsHcyuEFUvJUSKPyuDItJpqZ6BctC30xrl4CVkS9jmmZ/ykZlaVksqUkILxD4l12yQ80HGx7tOXqKk8Gn70AgQl1uiINFHE89nK8y9+Mz718kPXufQ93ZvdqSbNm6byzuynPWWfAbgElXeKoSqO1Of2EgovVfcHsDS2IH6YgmiJJhfWeFvGN51jtqjey4WMihpxcUUsbD0iMR9fgTlsRctYlynW5XrLOuDFDk6qu5wwbNwwchuL9fhIAoOFGDxEOoQOPDtIcOYOM30wtR7/mpv0UzOXNtiPuWBQesBS+hkrMAVM8DhDPKZ04wqkxZHlLA0JyFFNvQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wqygXkDCqzf9h/849Y0cqxB14yZ7N6HD2LNO7ZSwzwc=;
- b=WO2vKY8WujIF5yfSai9bbS9MADBq2HWXfhF2wHoBwz52gt+q91CBiDcpk/ldbDOc0ycadw/0lTCBX0tVUMkQbfZG22UznMMjIL8wR5enRgVzdkSVs+bfOZ/S0Ck9aXNH12NgyW2mwYq4fIQw9M3HRkDTpBr8kOUPY58gJo6gASju5KwSQPrB8xqNQzWpnSBR5468eePzOIjhwZr1/UVMrudC+LvRfP3AGoIpt+6/chfsDoYgMeAP4q/0eHBpzi4KpRm38iakKYFqOHO1/KWCQul2CRFf7k/OjmPxtWadrcry3BV/1xOo8LH8Ucc2vvXZiBZ2lGmoLSUZ4ktP5YJkEQ==
+ bh=eFXiXbfJf0KdPK7Azc/GFi8LyYDrGh8CTg49d6/xkKo=;
+ b=NyLiAzBx1aG9V0DVWcNANEAzZGCbOo4EpECFTAbbSX0ZyAtwe0LUw6BEz+5xPZ57bRhX4OxX+ZvHtb/1zzGXOVhdp3N9JNtSP7TukRaRm0VzagXs2H/oW1QSC/T/So3moX8omVMDaAfpEeeTE/fcKxpy9RyrvpoGLXKFJRNbM1clHLb4OFRcuXvM8lzbnz5PlHuOgz5L8XL5NeH1W7PenVsvw47LeSbscWDUci81itMYKTNPZPjDjc2CiwCrpOovtZv6tGb34p4EZ6yeqFCXayOd/lKwgUQVcf8o2KeuYMawTmTCCOvgFokCOHTsFJmVe7rNEK5zl2LmVCvbUQKGJg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=windriver.com; dmarc=pass action=none
  header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
@@ -38,16 +38,16 @@ Received: from DM6PR11MB3243.namprd11.prod.outlook.com (2603:10b6:5:e::19) by
  SA3PR11MB7488.namprd11.prod.outlook.com (2603:10b6:806:313::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 05:31:02 +0000
+ 2026 05:30:59 +0000
 Received: from DM6PR11MB3243.namprd11.prod.outlook.com
  ([fe80::6c83:d3c:7952:3ee1]) by DM6PR11MB3243.namprd11.prod.outlook.com
  ([fe80::6c83:d3c:7952:3ee1%4]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 05:31:02 +0000
+ 05:30:58 +0000
 From: Omkar Patil <OmkarAbaji.Patil@windriver.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [blacksail][PATCH 6/8] libconvert-asn1-perl: fix CVE-2026-126956
-Date: Tue,  1 Dec 2026 11:00:29 +0530
-Message-Id: <20261201053031.3542039-7-OmkarAbaji.Patil@windriver.com>
+Subject: [blacksail][PATCH 4/8] libconvert-asn1-perl: fix CVE-2026-126682
+Date: Tue,  1 Dec 2026 11:00:27 +0530
+Message-Id: <20261201053031.3542039-5-OmkarAbaji.Patil@windriver.com>
 X-Mailer: git-send-email 2.40.0
 In-Reply-To: <20261201053031.3542039-1-OmkarAbaji.Patil@windriver.com>
 References: <20261201053031.3542039-1-OmkarAbaji.Patil@windriver.com>
@@ -58,305 +58,326 @@ X-ClientProxiedBy: SE2P216CA0205.KORP216.PROD.OUTLOOK.COM
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DM6PR11MB3243:EE_|SA3PR11MB7488:EE_
-X-MS-Office365-Filtering-Correlation-Id: cc70aed2-770e-4f88-c53e-08df4f6c4973
+X-MS-Office365-Filtering-Correlation-Id: 2ee935b9-8e1f-4b7c-ded7-08df4f6c4778
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|52116014|38350700014|10067099003|260925022911599003|260925021911599003|260925021311599003|5023799004|11063799006|56012099006|261021121427099003|261009223027099003|261021123027099003|261102123227099003|261022113327099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|22082099003|18002099003|6133799003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info: rP7pA40Nu263EkRlfK8rJFiULqo6to1i/FwV98CQif0G8db3nr0tJyyngHYp5yIqbrGdSWthfx444JFpgTqor+HTbC1X085iz3ji75UxZKdge46///mqPzEE6Nyit5PetXrpwAWMcNAPoAdc6LTMOkFdjEN9buQJw7CYLmOUPSoTxEqjUewl8/rS1igb14ONctFojdgBNBMGiPXyK4SgqYDDCdPoLYUE0U35NRhf6+weDgExQMJLHh8N8Fju0tRnH4WFDncOJ7xyrzMHrl04Q8VxGzZDfgBrdBcmKFD1RXigFQr7M2hr1wDWelKsPXs07TUXk+NsOsa4SuCaCnhJGnU6Nxx1O8TnYCWIp5ERfGZRTaorpaPJ97iMhH/G/YtvCr7PFTd53lc4uJZ2jLRkZPv0qWg+dbbSOOStdOajtqiUVLom6fE6j6kduoZdENBL0UYy1g3yzjRDseRMuAglWaN8Kq627F0jNMK9u3OzaYLNSOLiqfkp8VxgW61LfcttvMNpmhC+f6BU38sM3TzQmCHKEYcskneffiwlVKKkQjlqLjkl3z8Yys7+L674cj5vEVABtsDcaaJ61m6bYEPMi62zBw24WMHrYP2Wcy4Ijo/kGz3QlHf5pAhBv+Q7hETiQWNutk4mVuqAoXGns26ea+jQTEmfTaytbgmLNcbRq6PoGWE0liSEnlSYOoqCdPdtXJsg0XnqYlTD7kTUVm01y2Wt+8NH+3KigpMxcfzpcjY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR11MB3243.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(52116014)(38350700014)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(5023799004)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1102;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|52116014|38350700014|10067099003|260925022911599003|260925021911599003|260925021311599003|11063799006|56012099006|261021121427099003|261009223027099003|261021123027099003|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|22082099003|18002099003|6133799003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: x+vPOhXE0PMLzLLbhPP5eyv09723BPn6z3kNRhPVY0eomoP2dUWTCM1iErYJL4RV3ln8LWfwPDM0/RMdi5dCGHACsBWkJEUA2Ru5Bq+/mOKEJaZNygVBVNBpn0STQQRbf+NrvoVpNyiAMQyxULoSVhZDwB+WcpdPmeOENiD1dYfA+ycextBa1ODv1nQaafe/eVwCuRZPx5it6EcSb4bXcUQjcp32B8zAIbkrdgiaSbsMkBO2jVIm6j/v30GNCmQM+jLXmSgnToRtJBKuLo2cx6qHrMTiQStMBYDb/6wOAIaIpFHgtzD7yl9wnL5UYngGbdVhZz92dZjMLbkfOj7CieYp9ol3V+XMZfs/G7imricl4FbtmM3bCmYaBUf0Z6dHR7Mw0fbK3hvcnoss/WE/Fk/WAo7Z5MjpaN9kiWkeyxWwxVT2vL1phO9y61aJAyQk2DWm9iEzNlVp4yiYOvj90hET6n1LlpCS8gDURNyyOCOAv+1Qh8mRB5/aBaJoIWkqoas3CM0vpBtwYVAPbkuktqt+FIR2Ag6CEyZivLf5l0jz+k0Ei+CXSGPl+MZbMB2G81PJClB/P1F7ICaFVKd531JfQfIqpu6WtzXVxArzVskFzKDy2vqxgmx/vwgWdI7zDgbrlRpoHORgohXSc0qcOfa0FbzwLCKXeKNAnTDQq8tsr+7jc0mUyoXyqAwiYULSnv8GymVx8Hw0VgKGDJGrLe6IMARyh54hLjNHB8oydyY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR11MB3243.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(52116014)(38350700014)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?CBW56ovip1qvmbfskskx912a3D6bOy0q7Kqd/TqmbTezNnd+ogcJrM9wCsQU?=
- =?us-ascii?Q?EB1lddgKI5eT4TE21YUwBOenIKticjpvLh6RCtef2foqsK3SFOXp6CAvK7Lg?=
- =?us-ascii?Q?IGThRqe90bqI6n6c+WJTiYxwHuS/gE6pKgWVCgGMJUdEy3Y4x7v4IZEz4KkE?=
- =?us-ascii?Q?4a0eMg6Tp6eRlJfuauImchd7qD936vAo1B4GnGb6a2T52M0j8XMI27v+qCXN?=
- =?us-ascii?Q?2L15dCyc4dS96K2V80hGxYanfolr/3m1zGdWP/OOnseg2g3P5ioD+gGtSeyv?=
- =?us-ascii?Q?ewm3LYAPQkNWm5JUGSNz4QmwcSUVKpiRzemppAzBB3YQKThuMjHwoVTotsRU?=
- =?us-ascii?Q?yX/Sbwk5znnNxIFjpIXMOqKwBT+d6S8Ho0ic6TEf8SIkgNadon7hF6XPPRj5?=
- =?us-ascii?Q?Nc50bd7ifvrzw1sdtpvQvklvpibP1wZC6FQOMZt4Eo6LfO+h+KXuhghCTYIa?=
- =?us-ascii?Q?91mbdfMgATx91dxNev43fBD/Uai1LKQNKhhJ3jnMJwQfDYSwvwXFYzb/zZfS?=
- =?us-ascii?Q?EGrH0+QZFCEWZK4F61zyor9+9IItUxPVIBGzEmhriwwelMOuRZ6+usSbVrGr?=
- =?us-ascii?Q?JGMmlNnB4aYge+Sd8EzFnVo/vnJBwvTaa9liv0hNzMqPTcTpRqXZ/8Gv0AaZ?=
- =?us-ascii?Q?iRQpsvYq9OtU5u1Geb3xrs7j0XsbSa6oRnmp2I+E6Kk9tvYB7wdLHKbsC+DE?=
- =?us-ascii?Q?rFsyW5MfiWyUmpO6htc74mvdNsFUeKZpeg9tQZusM1AYnC0DpGZ7LZcS2wld?=
- =?us-ascii?Q?HqCvN08P3nKH47Nkjd1dMtkuYrBMlNal1K/62nHljFFRHZ1F5tZ4LWgdt2RC?=
- =?us-ascii?Q?1Zo3fbJBLftgEHH6xre6dD4teg/ed8dOCtQKbTG8PII4z1jTvIC2jKomIf7r?=
- =?us-ascii?Q?Lb3jnusToKn1GQhQ6OcGgako/BlHFMkU4/UpJaG/LO6sVI8hgToHlD3iREZ/?=
- =?us-ascii?Q?BmyOIUqmByQoq3cBObS4S+tsmk4Ba4ivdFoRywtZO97+2HypFgWgmmPySZon?=
- =?us-ascii?Q?1nVhZZLohMz3bMqApYWv3mC2ZkG2TkyQCf/Oc15y9zAjoPixItdMW2lea+yF?=
- =?us-ascii?Q?bER6FWzG8gHPnYxJ7w9JFUJx9TGAGZZwVs2WMeXD1HcJvGWs0PHd9hl6SB5W?=
- =?us-ascii?Q?yV5iRITtPUlv/m8V1yPA5IQstD/v/Q/mAy0vKxPUYnRtz0ElvetqaqIcn4CV?=
- =?us-ascii?Q?t2pyx+H2rjBBBXbVK6I33RnXWEZQEVLY2RGQs2tjbWTTyoSnL1b6OxK0amBG?=
- =?us-ascii?Q?YZJBilnV9Qmgz8pi+CmZBjYtPS2Mzy5AwGLDbrifMaWwQaZp0os5bD7qzzUm?=
- =?us-ascii?Q?XJLfUkFrHOQZ2XYGWBadcQamyCTt3YfwmzsTZS6QipuwnooyZ55a7ekoWkEM?=
- =?us-ascii?Q?yG1cDhMM9xPqt/mqzckKriwwjDLMMB1FcqIzGKSzQw6kpCLcRd03QNTHJv4v?=
- =?us-ascii?Q?kSMuuCFg51TXZz6zHLOTheqObpzI6G4inljELnUjIA1k8E3U/ZcVE/ZnYGWq?=
- =?us-ascii?Q?Iik3VUSlZp0RYhwhIDZFyog6FcSW95XcylJIGAtwaHRtxlL4SwxqcWbKwiwA?=
- =?us-ascii?Q?Q6bUFGkNKOQQvXOL2Tj2nW51uRRPCG9DYLPqTIxkRXXXZeM4dudJYqdTchC1?=
- =?us-ascii?Q?JLh5c+Wcl0g8ov9bo6/eDnqFvvS0xZ813ic5D3/kTe6GB0jI+ndAe6S87ho6?=
- =?us-ascii?Q?flon8DPJy0+4K3xX/K0VxQCGO0ikcO2508ir9E2orlWJ9ABBRx+gfAzIGOMv?=
- =?us-ascii?Q?eDa0z4nkbCxhPpa8iNWPf9AFIs/FZ3c=3D?=
-X-Exchange-RoutingPolicyChecked: B8X5QGf40O/rwxr4xIHOdfQKE6LsR6NIPwIwJ9GZoze7zut7qmw2+eSu4ddSqFVP45heOsV94lrE4lKqUJK4aBAVhVCxH/q4Dhl+MW7dgz+LNJFd3QmYi7EE2oA2ERezf8MulJKJazDZpYLQSBuJ9BiY7xK4T3iwGBLoZZ+fljb0ydjM0mnDeT9hMH70/7FTH1dje1jL4RkSbsY+f06OK3UMV2OVxz3GjM4SX5VBOK8rbcWDqDdkctEaEfUn9IYFKTOTf0oi05bffgTYRmYlBMtFp959mlwe2N3+fG5D/Hq1BVyxJpTPKjfKXXX46Wwip13pXbmwV5+Y6rLCHqspSg==
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?18DTj1S0F1LoGCIQxl30fQvCa9LFIo0oiH5h4oxC2XV7RduQpi5v2tGZJlrA?=
+ =?us-ascii?Q?5dNmgqWV45jUiIgCbokFM5GNTmUYVvRoqq41F3hLZXaT6KnvYRq3kblAhmpD?=
+ =?us-ascii?Q?4zjdngmMMk2V9G6HyXtQ36CzNCEBaO2+hgoloo5QQ3v1pumvETIc/3vO3j9i?=
+ =?us-ascii?Q?hQpKuU42JBogJt86AmX6RGXOx03z5BbrOxm0bbl5RsdPw8SpKOZUW6MMhStL?=
+ =?us-ascii?Q?ZWxF8Iob01R7sDMPpI+8VVEn5AjLnBWN1wJjRTrdaLYkJmThzC87T6MfpTNU?=
+ =?us-ascii?Q?aXm+9KEw/tSPzFzAjXvLf7lCuXwlHSokvvrT+XbYIz7tJdSua6o59Zg5zJPf?=
+ =?us-ascii?Q?/Fp7qyxs5oCh8qklZ7rn5QCeSr/SVU9f3XsEaskg2ka0PujpoHIYOcH+Mwmo?=
+ =?us-ascii?Q?WDiIdfnIkkjxXjvvM13zdPn/ehl/Ym+1VwwxFkZrcjZr1xhxCUQOfHXx2f+0?=
+ =?us-ascii?Q?enwPpSwTyw8zG17tZIho80dWmV0MCqPikbOdeUpXpGYgVjDMGduahCCIfzdD?=
+ =?us-ascii?Q?mz/8nMt3NEsJsemAbUeW3LnMi5PAhM5wv+X+hotZcLLCzYXiGZLucFaznynS?=
+ =?us-ascii?Q?E288qttGhTp7zUXmGBRjdUfl52szfrqyEbW1YhpIh3CY1jKLMSUv9oqlE8DF?=
+ =?us-ascii?Q?GVtxcWkXX3teBRooYVIcgL9gtRSoc+BU23E0mrHZrMyfqt7adfKZGVTwu4F9?=
+ =?us-ascii?Q?QzDJc7IG+RVlc27KOHczpIwdI3+hGJB+MCH7DO3RMx2qK/AHgPhjW2SZuPCC?=
+ =?us-ascii?Q?2JmLvFYHtyC9mUt6NKFOK2x6FTdyZEcmM5FpApRLm+43b/e+K6LbAyioB+eD?=
+ =?us-ascii?Q?KPp9NpF34RwNccqdhnNIWn9H6O2utcqzqKHEr1JOkJKavaA31dZjd05iStO+?=
+ =?us-ascii?Q?CgyZi+5CHrPXcqlndhUtIPuyI9Q2T3vY9umcH2Zw2tOlGuTdLtpxcB+kfxgQ?=
+ =?us-ascii?Q?vi/tGKW1u295kuoR9Drp/sXDR7HakhmKd/pLLgNAHY+glsZ0FWNFT4zvRe23?=
+ =?us-ascii?Q?MUFwhiz3bngNYZFcB5sJl/ePcJqC+C4JOe8Z6WpY44OwBUbkVE9CYsmS+mb1?=
+ =?us-ascii?Q?dAX6CMqrs597r4OFfEJ4yRm4Lp0PtlCZGx9slnIkQxVK5dsiABPbbNrcdvGR?=
+ =?us-ascii?Q?R6ouwta79YSbnwbReWVvz4nbR7M9q2iqlLFQLedAbTLjzZRTsIEgoqLB/p0l?=
+ =?us-ascii?Q?pkvK8b3WLg7RoKkgzVTLVWaSkPJrvl2tfWXznqQu4sQGrM12misbHDeCIxa2?=
+ =?us-ascii?Q?5rcwzU3HRtwLlZRvXKfYNb/mwtOpPySBERRNCMqhkMPjI704IWnThdSHmQfG?=
+ =?us-ascii?Q?PlGHPKQm/mKiJIBG0eFO4T9gBHXDvhl9m4IuNUdsaHqvqMwNYkhfScQ01TwV?=
+ =?us-ascii?Q?bEeXVUYmf1+n1GZ76/SqSHWt4xMCyZRdTC7tHskQ3/t89ve58+RpfRlv1Hkj?=
+ =?us-ascii?Q?cC57Z39luavUDFRQk+T/fUTr/LSMNqBA4LOuWqVeqk4/LbCsAMpSYVIkM8Jq?=
+ =?us-ascii?Q?KPJabC/WvIZqK9JWn8aWNEUKgrY5I5Vrtfvg4AxnYqAv4zzipP5ZYeBN5ReS?=
+ =?us-ascii?Q?2/nNrHKqi2B6COgnuopVvcJ2eDk3EeUWsyn+G0oS+qO7meUW3bV1E1w1yaDD?=
+ =?us-ascii?Q?+rWpovQG4fjrk2tgEYcTO8qQFqNQosyk8/VhluIcMK1zqeJrhZ76Rzxxl6sU?=
+ =?us-ascii?Q?7cEcpbvU4mVf8F1syXOqeM12ujooViyW+MJ09SoBHssRJd1g3znkeD/8Q3mQ?=
+ =?us-ascii?Q?XxpM1vBzj/1hK9dmo2sM3mB5zxSK3Rg=3D?=
+X-Exchange-RoutingPolicyChecked: dp7htOMoApUHZpWuGkogZ2/3yxQ7bBj4+iLpIf6k/P+7FYkun2px11OveymgPwQdzxZKR6vz+tmwIX03kX2PipELT/5V8gTv1ewxuv/1S55IjFy7pSwfc+sE7z8+AvrveCLfVkXOE7wS8fjXmS7t6rW11MznHqdPZuaZpE+/0TEQm1DYqxDizGfDvi6e0zxlYY7eU8jIB45e3UQJYioByq8yp8pqm0c6NirPEKCGHSvI9P4SGuqno79Q6xBiArLAmqfIWjQDmYwlOCEr1OMevXN93AIZzTTT+enJsWpVqsS9Bs4qn8I5AzYse5wBu/LYX2e/27vTxMU0FddWi4AFfA==
 X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cc70aed2-770e-4f88-c53e-08df4f6c4973
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2ee935b9-8e1f-4b7c-ded7-08df4f6c4778
 X-MS-Exchange-CrossTenant-AuthSource: DM6PR11MB3243.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 05:31:01.9982
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 05:30:58.8151
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zYspCjoTmYTg9EoSe4qF/aGOhGsbb79HQVzv1fV0dLs6zlzZQAUcht/7tTCsLfLwLUpvlU+4BBZ80NDst6/uBytbZxs4oapQqKoxQ0J2AwA=
+X-MS-Exchange-CrossTenant-UserPrincipalName: ooIYsE+/GtIVvjO1hgqTFpM5NsB+bL+JMrQ7nR4rsZYPZWM5UwXPFExDuxNiZzpdDCG2qYQeG5k0ZBC3YKL7xB4UpRTO0DKnGZdBsdq3JDY=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB7488
-X-Proofpoint-GUID: gM5A0drD5VvCSCftmDdt-TvVvTIAMvZd
-X-Proofpoint-ORIG-GUID: gM5A0drD5VvCSCftmDdt-TvVvTIAMvZd
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMSBTYWx0ZWRfX9FgKKyIHPI1Z
- ++cWoOdP3pgXjBQ6fwvPHZk04I7wjMhLknq6kWm4OLdb2fjrr+60gMBFSC6Hxkz2u/RIEZ8/FrG
- EOeHwhHlqEv36oHJtZYT+DkegAyGy0mM+pHOWrAHJ/fNfxyVG8kd
-X-Authority-Analysis: v=2.4 cv=NqBE4MdJ c=1 sm=1 tr=0 ts=6b0e5b98 cx=c_pps
- a=xT6463nTkSV8JPoIR211kA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+X-Authority-Analysis: v=2.4 cv=TbEDJhQh c=1 sm=1 tr=0 ts=6b0e5b96 cx=c_pps
+ a=MVTdNaybHAW3nHwJGrV5wQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22 a=PYnjg3YJAAAA:8
- a=NEAV23lmAAAA:8 a=t7CeM3EgAAAA:8 a=pGLkceISAAAA:8 a=3Dy-BMkK3IvYsCc2IQAA:9
+ a=bi6dqmuHe4P4UrxVR6um:22 a=iKiJcTA2PjBS6x5JeXcw:22 a=PYnjg3YJAAAA:8
+ a=NEAV23lmAAAA:8 a=t7CeM3EgAAAA:8 a=pGLkceISAAAA:8 a=4kGSsMWPG3EPgkU54KgA:9
  a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMSBTYWx0ZWRfX2Q3RBaLfmvFP
- RSa1dizhbNQngTuyYv0WGTSxjRl5RFYRB7gFcYBKYPM3Jo9JKHnsK3qLJZ16Sm6ljfI+lpGt3eY
- ZgNhUkDmbFgM+jjAjWs8fZnAiKhpaLZGh+orE9kZIrQncaJogH+2X8XraMJNrHu7Z8tr322NOR+
- WNuXcfQ15UI32NvHzIH9vFGG8OgvaMXwbbBSIRcrNQ8TMx7iarJjOSv2+NR46KxOKYgZ0T3CBsm
- V7kfTlnG1hizyXpPuSjfeMc8caLbgOdIdDCKVxoVpIeObbYRCb/06Z3jFlxPBSl7y2Z8YC57nS3
- w4CPHvJtZs22BGOwK3M2Gt8oCSeTUQ/iZiP6e0Y7aSEvf5eFodMO5E4lUZElV2ewEho2rQZ14nX
- RkDtvDdlAxGO96eRkupKG8fz3lOSISw4hQDv6bYd3PHS3npoX0Ow1re9/8zZK9FFACU781BwU7i
- MO3hrcNDvPnjvAWNQHQ==
+X-Proofpoint-ORIG-GUID: r742b0IP35yU6oxepBJH3eIEXw0rAJUm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMSBTYWx0ZWRfX7SWEzdRgDE88
+ Ag+myu4G47byIymPdtxXOt5TACui95FPPBB61qz84uBDGZjPfe5pZLLGwNy4EnwPzBmWdkIOMIU
+ 09c4S0AJoxNMCoPQ0fs0xcC603YlGEDrbQB4fHrH/nPGECIZ+X/46ql1Gx/t/cJNcIYKjiFdbL5
+ jpGQrWPybtOiDLZDhNlnVSlu/GqDoqfCac/V5f9DbRnK9LM2mvhTrvVDKbZElLhVeOjphAQbSnZ
+ zT1kxjNAf4vWzARfUGwu4pv8DA/9GNqTWwvJChtKvpUmVkmogExcUNMJnI8YOX+LHgjm5uKHhQ0
+ kHJrgkumAQe1IyaVOianSs0o8OmWJOj5g+TCuDu7p17xHnm/Xu7+gmYvDj0VlOpJfnvoFnnsz1l
+ aSRZSVLnHL83SyGvoRpYkauSo5hmXkYMFJA1vRC9bCmDWr/gPaaYQXaUN5wVzZdd+oZFORmLPhd
+ uJWshDHuOYT8sF699AA==
+X-Proofpoint-GUID: r742b0IP35yU6oxepBJH3eIEXw0rAJUm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMSBTYWx0ZWRfX01mvDe+HNy9z
+ B1FSu/njIzQVi4L6bDJtHXnhECerJcUicvnty6oOxcLLV9UeP8R7IN+QcqL5xanlVJZfOMRYdvV
+ dWErrgHufeDLvjQLr+4mSvlhV3ieXnv4WgHNWsX5uS05+wktQqZ3
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0
- priorityscore=1501 impostorscore=0 adultscore=0 suspectscore=0 malwarescore=0
+ impostorscore=0 phishscore=0 priorityscore=1501 bulkscore=0 adultscore=0
+ suspectscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010021
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 05:31:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251672
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251670
 Content-Type: text/plain; charset="utf-8"
 
-Convert::ASN1 versions before 0.37 contain a flaw
-in constructed-form string decoding that can lead
-to memory exhaustion (DoS). A specially crafted ASN.1
-message with deeply nested constructed strings can
-trigger unlimited recursion, causing excessive memory
-consumption and potentially crashing the application.
+Convert::ASN1 versions before 0.37 contain a flaw in INTEGER
+encoding that can lead to CPU exhaustion (DoS). A crafted
+exponent-notation value (for example, "1e8000") can trigger
+expensive Math::BigInt processing, causing excessive CPU usage
+during ASN.1 INTEGER encoding
 
 Reference:
-[https://nvd.nist.gov/vuln/detail/cve-2026-126956]
+[https://nvd.nist.gov/vuln/detail/cve-2026-126682]
 
 Upstream patch:
-[https://github.com/cpan-authors/perl-Convert-ASN1/commit/99a96139a322ba0a5183c7e40a8857f3550daace]
+[https://github.com/cpan-authors/perl-Convert-ASN1/commit/f259213110a90f38cfd1c7e7ff6789178ce9105f]
 
 Signed-off-by: Omkar Patil <OmkarAbaji.Patil@windriver.com>
 ---
- .../CVE-2026-126956.patch                     | 182 ++++++++++++++++++
+ .../CVE-2026-126682.patch                     | 204 ++++++++++++++++++
  .../perl/libconvert-asn1-perl_0.34.bb         |   1 +
- 2 files changed, 183 insertions(+)
- create mode 100644 meta/recipes-extended/perl/libconvert-asn1-perl/CVE-2026-126956.patch
+ 2 files changed, 205 insertions(+)
+ create mode 100644 meta/recipes-extended/perl/libconvert-asn1-perl/CVE-2026-126682.patch
 
-diff --git a/meta/recipes-extended/perl/libconvert-asn1-perl/CVE-2026-126956.patch b/meta/recipes-extended/perl/libconvert-asn1-perl/CVE-2026-126956.patch
+diff --git a/meta/recipes-extended/perl/libconvert-asn1-perl/CVE-2026-126682.patch b/meta/recipes-extended/perl/libconvert-asn1-perl/CVE-2026-126682.patch
 new file mode 100644
-index 0000000000..99bdc249d4
+index 0000000000..984fbad351
 --- /dev/null
-+++ b/meta/recipes-extended/perl/libconvert-asn1-perl/CVE-2026-126956.patch
-@@ -0,0 +1,182 @@
-+From a2d8d2dab891fd5e7795eb34f14e903b0c8e8795 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-extended/perl/libconvert-asn1-perl/CVE-2026-126682.patch
+@@ -0,0 +1,204 @@
++From 48ab5bee001fd6f4f03a3830c4e47496fbc00696 Mon Sep 17 00:00:00 2001
 +From: Timothy Legge <timlegge@gmail.com>
-+Date: Wed, 11 Nov 2026 22:25:08 +0000
-+Subject: [PATCH 6/8] Fix CVE-2026-126956: constructed-form strings allow
-+ unbounded recursion
++Date: Wed, 11 Nov 2026 14:26:12 +0000
++Subject: [PATCH] Fix CVE-2026-126682: cap INTEGER size on encode to
++ prevent quadratic cost
 +
-+Add a configurable nesting depth limit at the top of _decode, covering
-+all recursive call sites: constructed strings, SEQUENCE, SET, EXPLICIT
-+tags, and CHOICE. Default is 99 (below Perl's built-in deep-recursion
-+warning threshold); zero disables; negative values are rejected.
++Add a max_int_len encode option (default 1025 bytes, matching the decode
++limit) to reject oversized INTEGER/ENUMERATED values before they reach the
++bigint conversion loop. Exponent-form strings are sized from their exponent,
++so a short value like "1e100000000" is rejected before the bigint class
++expands it. Non-integer values now fail with "INTEGER value is not an
++integer" instead of a pack error. Document the option in the pod and add
++tests.
 +
-+Propagate depth counter into ANY DEFINED BY sub-decoders. The handler
-+call at _decode.pm:148 invokes a separate ASN1 object whose $optn would
-+otherwise reset the counter to zero; seeding _decode_depth and
-+decode_max_depth with local before the call closes that bypass path.
++  $asn->configure(encode => { max_int_len => 4096 });   # allow up to 32767-bit
++  $asn->configure(encode => { max_int_len => 0    });   # no limit (not recommended)
 +
-+Rethrow the depth error from the eval around untagged CHOICE
-+alternatives. Treating it as a non-match made each level retry every
-+alternative, so nested CHOICEs could cost up to 2**max_depth work.
-+
-+  $asn->configure(decode => { max_depth => N });
-+
-+CVE: CVE-2026-126956
-+Upstream-Status: Backport [https://github.com/cpan-authors/perl-Convert-ASN1/commit/99a96139a322ba0a5183c7e40a8857f3550daace]
++CVE: CVE-2026-126682
++Upstream-Status: Backport [https://github.com/cpan-authors/perl-Convert-ASN1/commit/f259213110a90f38cfd1c7e7ff6789178ce9105f]
 +Signed-off-by: Omkar Patil <OmkarAbaji.Patil@windriver.com>
 +---
-+ lib/Convert/ASN1.pod        | 13 +++++++
-+ lib/Convert/ASN1/_decode.pm | 25 ++++++++++++--
-+ t/26dec_depth_limit.t       | 67 +++++++++++++++++++++++++++++++++++++
-+ 3 files changed, 102 insertions(+), 3 deletions(-)
-+ create mode 100644 t/26dec_depth_limit.t
++ lib/Convert/ASN1.pm         |  2 +
++ lib/Convert/ASN1.pod        | 15 +++++++
++ lib/Convert/ASN1/_encode.pm | 27 +++++++++++-
++ t/24enc_integer_validate.t  | 83 +++++++++++++++++++++++++++++++++++++
++ 4 files changed, 126 insertions(+), 1 deletion(-)
++ create mode 100644 t/24enc_integer_validate.t
 +
++diff --git a/lib/Convert/ASN1.pm b/lib/Convert/ASN1.pm
++index 65b8f7d..2db922d 100644
++--- a/lib/Convert/ASN1.pm
+++++ b/lib/Convert/ASN1.pm
++@@ -372,6 +372,8 @@ sub i2osp {
++     my($num, $biclass) = @_;
++     eval "use $biclass";
++     $num = $biclass->new($num);
+++    die "INTEGER value is not an integer\n"
+++        if $num->can('is_nan') && $num->is_nan;
++     my $neg = $num < 0
++       and $num = abs($num+1);
++     my $base = $biclass->new(256);
 +diff --git a/lib/Convert/ASN1.pod b/lib/Convert/ASN1.pod
-+index 898f124..e52d8b9 100644
++index 80fea5a..8acc9ba 100644
 +--- a/lib/Convert/ASN1.pod
 ++++ b/lib/Convert/ASN1.pod
-+@@ -185,6 +185,19 @@ rejected as invalid.
-+   $asn->configure(decode => { max_int_len => 4096 });   # allow up to 32767-bit
-+   $asn->configure(decode => { max_int_len => 0    });   # no limit (not recommended)
++@@ -126,6 +126,21 @@ converted into a big integer object. This option controls the big
++ integer class into which the objects will be blessed. The default
++ is to use Math::BigInt
 + 
-++=item max_depth
+++=item max_int_len
 ++
-++Maximum number of nested C<_decode> calls permitted before decoding is aborted
-++with an error. Each SEQUENCE, SET, EXPLICIT tag, constructed string, or CHOICE
-++without a tag adds one level. Prevents a remote peer from causing unbounded
-++stack growth by sending deeply nested structures. Defaults to C<99>, which is
-++sufficient for any real-world X.509 certificate, LDAP message, or SNMP PDU,
-++and stays below Perl's built-in deep-recursion warning threshold of 100.
-++Set to C<0> to disable the limit; negative values are rejected as invalid.
+++Maximum number of content bytes permitted for an INTEGER or ENUMERATED value
+++greater than 32 bits before encoding is aborted with an error. Prevents
+++application code that forwards an untrusted integer (such as a search
+++size-limit or paged-results count) from triggering quadratic CPU usage in the
+++bigint conversion loop. Defaults to C<1025> (enough for an RSA-8192 modulus,
+++which requires a leading sign byte). Set to C<0> to disable the limit; negative
+++values are rejected as invalid. The check is applied to the final
+++two's-complement byte count, consistent with the decode-side C<max_int_len>
+++limit.
 ++
-++  $asn->configure(decode => { max_depth => 256 });   # allow deeper nesting
-++  $asn->configure(decode => { max_depth => 0   });   # no limit (not recommended)
+++  $asn->configure(encode => { max_int_len => 4096 });   # allow up to 32767-bit
+++  $asn->configure(encode => { max_int_len => 0    });   # no limit (not recommended)
 ++
-+ =item null
++ =back
 + 
-+ The value to decode ASN.1 NULL types into.
-+diff --git a/lib/Convert/ASN1/_decode.pm b/lib/Convert/ASN1/_decode.pm
-+index 3e1978d..0450471 100644
-+--- a/lib/Convert/ASN1/_decode.pm
-++++ b/lib/Convert/ASN1/_decode.pm
-+@@ -44,6 +44,13 @@ my @ctr;
++ Decode options
++diff --git a/lib/Convert/ASN1/_encode.pm b/lib/Convert/ASN1/_encode.pm
++index e9e0bb4..44852ed 100644
++--- a/lib/Convert/ASN1/_encode.pm
+++++ b/lib/Convert/ASN1/_encode.pm
++@@ -6,6 +6,7 @@ package Convert::ASN1;
++ $Convert::ASN1::VERSION = '0.34';
++ use strict;
++ use warnings;
+++use Scalar::Util 'blessed';
 + 
-+ sub _decode {
-+   my ($optn, $ops, $stash, $pos, $end, $seqof, $larr) = @_;
-++
-++  my $max_depth = exists $optn->{decode_max_depth} ? $optn->{decode_max_depth} : 99;
-++  local $optn->{_decode_depth} = ($optn->{_decode_depth} || 0) + 1;
-++  die "decode: max_depth must not be negative\n" if $max_depth < 0;
-++  die "decode error (nesting depth limit exceeded)\n"
-++      if $max_depth > 0 && $optn->{_decode_depth} > $max_depth;
-++
-+   my $idx = 0;
-+ 
-+   # we try not to copy the input buffer at any time
-+@@ -137,8 +144,16 @@ sub _decode {
-+               $handler ||= $optn->{handlers}{$op->[cVAR]}{$stash->{$op->[cDEFINE]}};
-+             }
-+ 
-+-	    ($seqof ? $seqof->[$idx++] : ref($stash) eq 'SCALAR' ? $$stash : $stash->{$var})
-+-	      = $handler ? $handler->decode(substr($buf,$pos,$len)) : substr($buf,$pos,$len);
-++	    if ($handler) {
-++	      local $handler->{options}{_decode_depth} = $optn->{_decode_depth};
-++	      local $handler->{options}{decode_max_depth} = $max_depth
-++	          unless exists $handler->{options}{decode_max_depth};
-++	      ($seqof ? $seqof->[$idx++] : ref($stash) eq 'SCALAR' ? $$stash : $stash->{$var})
-++	        = $handler->decode(substr($buf,$pos,$len));
-++	    } else {
-++	      ($seqof ? $seqof->[$idx++] : ref($stash) eq 'SCALAR' ? $$stash : $stash->{$var})
-++	        = substr($buf,$pos,$len);
-++	    }
-+ 
-+ 	    $pos += $len;
-+ 
-+@@ -206,7 +221,11 @@ sub _decode {
-+ 
-+ 		  @{$nstash}{keys %tmp_stash} = values %tmp_stash;
-+ 
-+-		} or next;
-++		} or do {
-++		  die $@ if $@ =~ /nesting depth limit exceeded/;
-++		  next;
-++		};
-++
-+ 
-+ 		$pos = $npos+$len+$indef;
-+ 
-+diff --git a/t/26dec_depth_limit.t b/t/26dec_depth_limit.t
++ BEGIN {
++   unless (CHECK_UTF8) {
++@@ -86,10 +87,34 @@ sub _enc_integer {
++ # 0      1    2       3     4     5      6
++ # $optn, $op, $stash, $var, $buf, $loop, $path
++   if (abs($_[3]) >= 2**31) {
++-    my $os = i2osp($_[3], ref($_[3]) || $_[0]->{encode_bigint} || 'Math::BigInt');
+++    my $biclass = $_[0]->{encode_bigint} || 'Math::BigInt';
+++    my $digits;
+++    if (blessed($_[3]) && $_[3]->isa($biclass)) {
+++        ($digits = "$_[3]") =~ s/^[+-]//;
+++        $digits = length $digits;
+++    }
+++    # size exponent-form strings before the bigint class expands them
+++    elsif ("$_[3]" =~ /\A\s*[+-]?0*(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?\s*\z/
+++           && (length($1) || (defined($2) && length($2)))) {
+++        $digits = length($1) + ($3 || 0);
+++    }
+++    else {
+++        die "INTEGER value is not an integer\n";
+++    }
+++    my $max = exists $_[0]->{encode_max_int_len}
+++                ? $_[0]->{encode_max_int_len}
+++                : 1025;
+++    die "encode: max_int_len must not be negative\n" if $max < 0;
+++    if ($max) {
+++        # estimate byte size 0.415 = log(10) / log(256)
+++        die "INTEGER too large\n" if int(($digits - 1) * 0.415) > $max + 1;
+++    }
+++    my $os = i2osp($_[3], blessed($_[3]) || $biclass);
++     my $len = length $os;
++     my $msb = (vec($os, 0, 8) & 0x80) ? 0 : 255;
++     $len++, $os = pack("C",$msb) . $os if $msb xor $_[3] > 0;
+++    die "INTEGER too large (length $len exceeds max_int_len $max)\n"
+++        if $max && $len > $max;
++     $_[4] .= asn_encode_length($len);
++     $_[4] .= $os;
++   }
++diff --git a/t/24enc_integer_validate.t b/t/24enc_integer_validate.t
 +new file mode 100644
-+index 0000000..dba346e
++index 0000000..1cab859
 +--- /dev/null
-++++ b/t/26dec_depth_limit.t
-+@@ -0,0 +1,67 @@
+++++ b/t/24enc_integer_validate.t
++@@ -0,0 +1,83 @@
 ++#!/usr/bin/perl
-++# Tests for _decode nesting depth limit (F7).
+++# Tests for _enc_integer exponent-string validation fix (F5).
 ++
 ++use strict;
 ++use warnings;
 ++use lib 'lib';
-++use Convert::ASN1 qw(asn_encode_length);
+++use Convert::ASN1;
+++use Math::BigInt;
 ++BEGIN { require './t/funcs.pl' }
 ++
-++print "1..12\n";
-++
-++# Build a schema with $depth levels of SEQUENCE nesting around an INTEGER.
-++sub make_schema {
-++    my $depth = shift;
-++    my $s = 'n INTEGER';
-++    $s = "x SEQUENCE { $s }" for 1 .. $depth;
-++    return $s;
-++}
-++
-++# Build matching BER input: $depth levels of SEQUENCE wrapping INTEGER value $v.
-++sub make_input {
-++    my ($depth, $v) = @_;
-++    my $buf = "\x02\x01" . chr($v);
-++    $buf = pack("C", 0x30) . asn_encode_length(length $buf) . $buf for 1 .. $depth;
-++    return $buf;
-++}
+++print "1..23\n";
 ++
 ++my ($asn, $ret);
 ++btest 1, $asn = Convert::ASN1->new;
+++btest 2, $asn->prepare('n INTEGER') or warn $asn->error;
 ++
-++# --- 2-3: 2 levels passes max_depth => 3 ---
-++$asn->configure(decode => { max_depth => 3 });
-++btest 2, $asn->prepare(make_schema(2)) or warn $asn->error;
-++btest 3, defined($asn->decode(make_input(2, 7))) or warn $asn->error;
+++# --- 3-4: non-numeric strings are rejected ---
+++btest 3, do { local $SIG{__WARN__} = sub {}; !defined($asn->encode(n => "12345678901abc")) };
+++btest 4, ($asn->error || '') =~ /not an integer/;
 ++
-++# --- 4-6: 3 levels exceeds max_depth => 3 (depth reaches 4) ---
-++btest 4, $asn->prepare(make_schema(3)) or warn $asn->error;
-++btest 5, !defined($asn->decode(make_input(3, 7)));
-++btest 6, ($asn->error || '') =~ /depth/;
+++# --- 5: plain large integer string encodes correctly ---
+++btest 5, defined($asn->encode(n => "10000000000")) or warn $asn->error;
 ++
-++# --- 7: max_depth => 0 disables the limit ---
-++$asn->configure(decode => { max_depth => 0 });
-++btest 7, defined($asn->decode(make_input(3, 7))) or warn $asn->error;
+++# --- 6: Math::BigInt object encodes correctly ---
+++btest 6, defined($asn->encode(n => Math::BigInt->new("100000000000"))) or warn $asn->error;
 ++
-++# --- 8: raising max_depth to 10 allows 3 levels ---
-++$asn->configure(decode => { max_depth => 10 });
-++btest 8, defined($asn->decode(make_input(3, 7))) or warn $asn->error;
+++# --- 7: negative large integer string encodes correctly ---
+++btest 7, defined($asn->encode(n => "-10000000000")) or warn $asn->error;
 ++
-++# --- 9: negative max_depth is a hard error ---
-++$asn->configure(decode => { max_depth => -1 });
-++btest 9, !defined($asn->decode(make_input(3, 7))) && ($asn->error || '') =~ /max_depth must not be negative/;
+++# --- 8: round-trip of a large integer ---
+++$asn->configure(decode => { bigint => 'Math::BigInt' });
+++my $big = Math::BigInt->new("1092509802939879587398450394850984098031948509");
+++my $enc = $asn->encode(n => $big);
+++btest 8, defined $enc or warn $asn->error;
+++$ret = $asn->decode($enc);
+++btest 9, defined $ret or warn $asn->error;
+++btest 10, $ret->{n} == $big;
 ++
-++# --- 10-12: depth error inside an untagged CHOICE alternative aborts the decode
-++# rather than being treated as a non-match; otherwise each level retries every
-++# alternative and the work grows as 2**max_depth ---
+++# --- 11-12: default max_int_len=1025 rejects integers > 1025 BER bytes ---
+++# 2^8200 encodes to 1026 bytes (no sign pad needed; i2osp msb is clear)
+++my $huge = Math::BigInt->new(2)->bpow(8200);
+++btest 11, !defined($asn->encode(n => $huge));
+++btest 12, ($asn->error || '') =~ /too large/;
+++
+++# --- 13: max_int_len => 0 disables the cap ---
+++$asn->configure(encode => { max_int_len => 0 });
+++btest 13, defined($asn->encode(n => $huge)) or warn $asn->error;
+++
+++# --- 14: max_int_len => 2048 allows 1026-byte integer ---
+++$asn->configure(encode => { max_int_len => 2048 });
+++btest 14, defined($asn->encode(n => $huge)) or warn $asn->error;
+++
+++# --- 15: negative max_int_len is a hard error ---
+++$asn->configure(encode => { max_int_len => -1 });
+++btest 15, !defined($asn->encode(n => Math::BigInt->new("100000000000"))) &&
+++          ($asn->error || '') =~ /max_int_len must not be negative/;
+++
+++# --- 16-23: exponent-form and '+'-signed values encode as they did before the
+++# integer check was added; huge exponents are rejected before bigint expansion ---
 ++{
-++    my $levels = 30;
-++    my $schema = "L0 ::= INTEGER\n";
-++    $schema .= "L$_ ::= CHOICE { a L" . ($_ - 1) . ", b L" . ($_ - 1) . " }\n" for 1 .. $levels;
-++    my $choice = Convert::ASN1->new;
-++    $choice->configure(decode => { max_depth => 22 });
-++    btest 10, $choice->prepare($schema) or warn $choice->error;
-++    my $top = $choice->find("L$levels");
+++    my $e = Convert::ASN1->new;
+++    $e->prepare('n INTEGER') or warn $e->error;
+++    $e->configure(decode => { bigint => 'Math::BigInt' });
+++
+++    my $r = $e->decode($e->encode(n => "1e20") || '');
+++    btest 16, $r && $r->{n} == Math::BigInt->new("100000000000000000000") or warn $e->error;
+++
+++    $r = $e->decode($e->encode(n => "+5000000000") || '');
+++    btest 17, $r && $r->{n} == 5000000000 or warn $e->error;
+++
+++    $r = $e->decode($e->encode(n => "-3e15") || '');
+++    btest 18, $r && $r->{n} == Math::BigInt->new("-3000000000000000") or warn $e->error;
+++
+++    btest 19, defined($e->encode(n => 2**64)) or warn $e->error;
+++
 ++    my $t = time;
-++    btest 11, !defined($top->decode("\x04\x01\x41")) && ($top->error || '') =~ /depth/;
-++    btest 12, time - $t < 2;
+++    btest 20, !defined($e->encode(n => "1e100000000"));
+++    btest 21, ($e->error || '') =~ /too large/;
+++    btest 22, time - $t < 2;
+++
+++    btest 23, !defined($e->encode(n => "12345678901.5")) &&
+++              ($e->error || '') =~ /not an integer/;
 ++}
-+-- 
-+2.40.0
-+
 diff --git a/meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb b/meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb
-index 0525e73e74..7a66fdc5b1 100644
+index 26fba7eeaa..b33663a51f 100644
 --- a/meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb
 +++ b/meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb
-@@ -11,6 +11,7 @@ SRC_URI = "${CPAN_MIRROR}/authors/id/T/TI/TIMLEGGE/Convert-ASN1-${PV}.tar.gz \
+@@ -9,6 +9,7 @@ SRC_URI = "${CPAN_MIRROR}/authors/id/T/TI/TIMLEGGE/Convert-ASN1-${PV}.tar.gz \
+ 	   file://CVE-2026-126540.patch \
+ 	   file://CVE-2026-126568.patch \
  	   file://CVE-2026-126576.patch \
- 	   file://CVE-2026-126682.patch \
- 	   file://CVE-2026-126819.patch \
-+	   file://CVE-2026-126956.patch \
++	   file://CVE-2026-126682.patch \
  	   "
  
  SRC_URI[sha256sum] = "a628d7c9d390568fb76359975fa03f626ce57f10dc17980e8e3587d7713e4ee7"
