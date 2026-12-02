@@ -1,91 +1,149 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.30476.1796192898622869378
+Received: from aer-iport-5.cisco.com (aer-iport-5.cisco.com [173.38.203.67])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.30618.1796193825990666725
  for <openembedded-core@lists.openembedded.org>;
- Tue, 01 Dec 2026 22:28:18 -0800
+ Tue, 01 Dec 2026 22:43:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=YsXcjXCV;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: ragaprasanth@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38692f62b22so2089991eec.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 01 Dec 2026 22:28:18 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=EO9m4x+3;
+ spf=pass (domain: cisco.com, ip: 173.38.203.67, mailfrom: dkelaiya@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796192894; x=1796797694; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ea8/c1fFTyv+SYbYH1JL3Qv58AM/zstwWFBQB1Vlgu0=;
-        b=YsXcjXCV9LQSP5QR/0RlJZFAVViG52bRcTEI17GftEKQrz3IoTlN0SW+GvdsLdN/AG
-         7UnIkzRZmR036UeTJaBmrbwM+hHPREjZNrxG9dgw5U3VE5Pc1nZK4X7xqk2YXSsK1JxT
-         GUlmmps7n/QSuNz7BlAPk/mmUbUYo62paYtEOv+FHImqyRKmpeOR/MXciMNgTY+hUET4
-         0bXH/xdKY/aD86TjjIsJaT7np+RRmkSbtkDxUjSUWYYFy4LXMIivcmHNcQkfMFfGAo0A
-         aOyXbuQmpLPSPzs1fsNsCmy91/7Ff3ZhOFfj1fYuc+hPw16nF2P4ZSgMkfC0DS9BzFhl
-         H7lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796192894; x=1796797694;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ea8/c1fFTyv+SYbYH1JL3Qv58AM/zstwWFBQB1Vlgu0=;
-        b=gHZ9xBzMxtepJ94445P5y7b9RjL5jjH129+coyprXDAfBaIouQrIy6FJaHPN56+xEr
-         a2oaJ0TydJXIVodZEnn6TdA40K2xvVsn0aYQ4Gkb2CLkd0kPpyRl4cVSh9Zbgdoz6MYX
-         RXlDrdOhkNEEnMk5+gK5iNDTCcQSlSQHCi7+PEj3h4p05bMfyxCPy6QHt9Ui7kHRG2Hs
-         DDd3Tn6DYJvQ6BdBZtZ1UeWHjUjkl5qt2NcVnjKYdxAk91Kn9MD1TYOy/C1EWfhXMsUP
-         Vhz3hk69f09QjBeR+dE/6Tg0JGIEwtluxOnem78+0acM7+i3gDN3tMB/7JUGMgwqZQLs
-         PeHQ==
-X-Gm-Message-State: APuU4Z9pK8r3zdGDBEuDBg/eadUcwNgnVQfgD8xFmmnszpwMQsoTbipo
-	ZDOUABVuiW592Wr6hPK5s9YzHUzFYrQ8GZTPpeOeVxgSPUp9JImHAo1L+22ngA==
-X-Gm-Gg: AZFdTZciRAQrfQn1KUJt2LUj1W604ReKSCaz1VPNvonEGPdrdozz/WlQB068I+QcTtw
-	O+Aj+kMXMtZnyN1/LVERjX7+zStGQ/FTu/Fr0R9ylW0e884PltkWk+iqYg6kz/S6uDcLbMME2sh
-	gKzRXJDwOk9Vr4JGach+aBkwd9WPF2edr7v0orydIBqE5jUBGikaX3pF8VLU1skQGzvrcRVVOU5
-	TmrGYTPc+BbC1J4xEeHp9+geYDfjzEQ//oDtsBtqad++bXJLKwW2kLofkOsGZerP73fz2tYu85R
-	jt3fzy2rn7SlhvGglf3yMiy3XqqyKG76OhWsZ0qV/dLhfkcVG4pYSkH9zMiHej6TxAT44zfYRc9
-	Hhb9W0XOA5nlwcOqRO8gR6Ke4VKRDWZR2o2Qnzmsh7Auy8LoIg213AtytRAj3oeDbnu2uvSnBFv
-	uP9F1uMLpFgitZmfrHFpz/cEZ4sSxJuJoCardeY6TtOdB+fbYM4SWktRdaBzNdhEbHSj0js9v67
-	Oq6YjMAsFQJQ9e8EGmStvjdcU1A8IRx9TCHhfajunqWA+RNNbi7YiQVpGcU8WuGryxPvj2vXbqY
-	SenHcvjp4l8MirplqVZvc50SSuiKwQzOAGgouv72sa/WgozKfuGPNbcRqO2sILLv
-X-Received: by 2002:a05:7301:4606:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-3856f54aecbmr39720471eec.27.1796192894227;
-        Tue, 01 Dec 2026 22:28:14 -0800 (PST)
-Return-Path: <ragaprasanth@gmail.com>
-Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm55544405eec.2.2026.12.01.22.28.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:28:13 -0800 (PST)
-From: Prasanth R <ragaprasanth@gmail.com>
+  d=cisco.com; i=@cisco.com; l=2736; q=dns/txt;
+  s=iport01; t=1796193826; x=1797403426;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=RNwtE97mY0RBij0caH28nEWw9qtm1n7jqF5VOgvmvgc=;
+  b=EO9m4x+3EM9rH8TudJ14M71un2RfEG8fo2UDklYCigQv8Hzz2HhU+Elr
+   fGMI74+XDk8Wg9OYWGSfKx1sjuxPyaXIaCSDhyYxz9P92mCO2quEFE21b
+   mN46TN12dxdkNCAmHRZ7YA9MlG5jIBE+x8gDSGRo5GbfBBfJ+ts4+Yv/r
+   pUI00Y3H1pBpWpDOOF6/VyBzIYocU222XlFOMAvls9W/DV6bS/+eqtREF
+   TvRtYozoDL6wLs9kXu4q0F1fsN12rK8MGXoisXPm2ZXrcqovKZeIMtpVi
+   XtKu+1IOSxHFfRcriabOAkCzZs/GtgB64pbrmmsGA21NgTRMDPbaCiPDU
+   A==;
+X-CSE-ConnectionGUID: 4T8rusZCT4O5do+DIEuFDA==
+X-CSE-MsgGUID: fxGRTAVNQUCQKFDL5ImdMA==
+X-IPAS-Result: =?us-ascii?q?A0BFAgD2vA9r/9NK/pA+HIJZgld1YENJlk0DniqBfg8BA?=
+ =?us-ascii?q?QEPPRQEAQGFBQKOIwImNAkOAQIEAwIDAQEBAQEBAQEBAQEBCgEBBQEBAQIBB?=
+ =?us-ascii?q?wWBDhOGTw2QEwIBAzIBGAEtECAxKysZgwIBgnQDEUm3BoIsgQGDKQHdBwELF?=
+ =?us-ascii?q?AGBOIVCiCV2hH4nGxuBcoQJdoJhBIFGZYV5BIIigQyBcmSMD4pYSIEeA1ksA?=
+ =?us-ascii?q?VUTDQoLBwWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESgQNbgSsmXQEhgQaBd?=
+ =?us-ascii?q?gKCUYIAAgFGQQ4HRVMJJUMSRyQiCBIJARMaLAqBGjU8CSY/FQxnCxoFYQgCD?=
+ =?us-ascii?q?QxyORAwHCQvBRcmPBsHgQwnHRsXDgIoBhUhC4EKGA1IESw3FRkEPm4HlEiDF?=
+ =?us-ascii?q?wdTPCuBIF0OMguTEpAmgiGBNZ9cCiiDeowllTsaM4QEgVelGJkIglmKBIEul?=
+ =?us-ascii?q?lSEa4FoPIFZcBU7gmcJCUEZD5A8hRKBaYFdx2snMgI7AQEHAgcOAwuBaJIAA?=
+ =?us-ascii?q?QE?=
+IronPort-Data: A9a23:hd2ik6pn4wPzqjq6nK0pzDIfH2xeBmIxZBIvgKrLsJaIsI4StFCzt
+ garIBmOPvjfY2ege4wlOoi39RgOvp+ExoM1TQttqXw0HioS8ePIVI+TRqvS04x+DSFioGZPt
+ Zh2hgzodZhsJpPkjk7zdOWn9T8sj/zgqoPUUIbsIjp2SRJvVBAvgBdin/9RqoNziLBVOSvV0
+ T/Ji5OZYgDNNwJcaDpOtfvZ8Ek35ZwehRtB1rAATaET1LPhvyF94KI3fcmZM3b+S49IKe+2L
+ 86r5K255G7Q4yA2AdqjlLvhGmVSKlIFFVHT4pb+c/HKbilq/kTe4I5iXBYvQRs/ZwGyojxE4
+ I4lWapc5useFvakdOw1C3G0GszlVEFM0OevzXOX6aR/w6BaGpfh660GMa04AWEX0rpLUXtT7
+ s4zFGwqMxyExM6X7a+VZsA506zPLOGzVG8eknht13TdSP0hW52GGv2M7t5D1zB2jcdLdRrcT
+ 5NFNXw1MUiGPEEJYA5OYH49tL/Aan3Xfz5VrFuUtKMf6GnIxws327/oWDbQUoLTGZQNxxfGz
+ o7A12rpLSsmHeK58Aeuy1GCqsuSvCb3fatHQdVU8dYv2jV/3Fc7DRQKVVq2vL+1l0S5WskaI
+ VYV8ywihaI181CvT9+7VBq9yFaNuhMMc95RFfAm8gaLy7qS7wvxLnIFRT5IctBgrNIsST0n/
+ luImc75CztytrGcVXOa8PGTtzzaES8NIGkPYCUJQQcI75zop5s+phbOVcp4Vqmtg9v4HDv9z
+ zyHoG45nbp7sCIQ/6y25xXDxjmrvJWMF1Zz7QTMVWXj5QR8DGK4W7GVBZHgxa4oBO6kopOp5
+ RDoR+D2ADgyMKyw
+IronPort-HdrOrdr: A9a23:dqlOUaEyOuuvTuq/pLqEyseALOsnbusQ8zAXPo5KJiC9Ffbo8P
+ xG88576faZslsssTQb6LK90cq7MBfhHOBOgbX5VI3KNGKNhILrFvAG0WKI+VPd8kPFmtK1rZ
+ 0QEJRWOZnXEUVwi9r87U2TFtYtx8TCzYWT7N2uqUuEiWpRGtldB8ATMHfjLnFL
+X-Talos-CUID: 9a23:3bEzpGNa37cdYu5DBBU37lMPKOsZLlqAwHCTD26VFEhFYejA
+X-Talos-MUID: =?us-ascii?q?9a23=3AgfZSUQy03YJOj2YORW5qo4S3GRSaqKq+J3oxuKs?=
+ =?us-ascii?q?ggvSvDA9eFxPArTG7Z6Zyfw=3D=3D?=
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.27,246,1787011200"; 
+   d="scan'208";a="61490196"
+Received: from aer-l-core-10.cisco.com ([144.254.74.211])
+  by aer-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 02 Dec 2026 06:43:43 +0000
+Received: from sjc-ads-5675.cisco.com (sjc-ads-5675.cisco.com [10.28.88.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aer-l-core-10.cisco.com (Postfix) with ESMTPS id 70171180001D1;
+	Wed,  2 Dec 2026 06:43:43 +0000 (GMT)
+Received: by sjc-ads-5675.cisco.com (Postfix, from userid 1887444)
+	id 24C5DCBF202; Tue,  1 Dec 2026 22:43:42 -0800 (PST)
+From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Fabio Estevam <festevam@gmail.com>,
-	Prasanth R <ragaprasanth@gmail.com>
-Subject: [PATCH 2/2] u-boot-tools: ignore CVE-2026-29007 and CVE-2026-29008
-Date: Wed,  2 Dec 2026 15:28:03 +0900
-Message-Id: <20261202062803.3544411-2-ragaprasanth@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202062803.3544411-1-ragaprasanth@gmail.com>
-References: <20261202062803.3544411-1-ragaprasanth@gmail.com>
+Cc: Alexander Kanavin <alex@linutronix.de>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Richard Purdie <richard.purdie@linuxfoundation.org>,
+	Darsh Kelaiya <dkelaiya@cisco.com>
+Subject: [OE-core][wrynose][PATCH 2/2] acl: restore ptest
+Date: Tue,  1 Dec 2026 22:43:31 -0800
+Message-Id: <20261202064331.184073-3-dkelaiya@cisco.com>
+X-Mailer: git-send-email 2.35.6
+In-Reply-To: <20261202064331.184073-1-dkelaiya@cisco.com>
+References: <20261202064331.184073-1-dkelaiya@cisco.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-5675.cisco.com [10.28.88.189];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.28.88.189, sjc-ads-5675.cisco.com
+X-Outbound-Node: aer-l-core-10.cisco.com
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 06:28:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251780
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 06:44:00 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251781
 Content-Type: text/plain; charset="utf-8"
 
-tools-only_defconfig disables networking, so net/tcp.c is not built
-into u-boot-tools. Same status as on wrynose.
+From: Alexander Kanavin <alex@linutronix.de>
 
-AI-Generated: Uses Claude
-Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+There was a regression in 2.4.0 version update where no tests were run anymore
+and that wasn't detected, as acl test harness (./run) returns a success code
+when passed in a bogus testcase name, and run-ptest then prints PASS: for it.
+
+Upstream has renamed tests from .test to .run, adjust accordingly.
+
+Obtain a list of tests from final Makefile, as getting them from automake
+originals also silently returns nothing.
+
+Add misc.run to the list of problematic tests as it now fails
+similarly to the other excluded tests.
+
+Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit ac4adf69751680b1f1d33c61631c76e2cc446e42)
+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 ---
- meta/recipes-bsp/u-boot/u-boot-tools_2026.10.bb | 3 +++
- 1 file changed, 3 insertions(+)
+ meta/recipes-support/attr/acl/run-ptest | 2 +-
+ meta/recipes-support/attr/acl_2.4.0.bb  | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/meta/recipes-bsp/u-boot/u-boot-tools_2026.10.bb b/meta/recipes-bsp/u-boot/u-boot-tools_2026.10.bb
-index 9e7a178310..676d5b49f8 100644
---- a/meta/recipes-bsp/u-boot/u-boot-tools_2026.10.bb
-+++ b/meta/recipes-bsp/u-boot/u-boot-tools_2026.10.bb
-@@ -2,3 +2,6 @@ require u-boot-common.inc
- require u-boot-tools.inc
+diff --git a/meta/recipes-support/attr/acl/run-ptest b/meta/recipes-support/attr/acl/run-ptest
+index f28d8c12122..88dae09fbd1 100644
+--- a/meta/recipes-support/attr/acl/run-ptest
++++ b/meta/recipes-support/attr/acl/run-ptest
+@@ -4,7 +4,7 @@ failed=0
+ all=0
  
- SRC_URI += "file://0001-tools-mkeficapsule-Detect-GnuTLS-PKCS-11-support.patch"
-+
-+CVE_STATUS[CVE-2026-29007] = "not-applicable-config: tools-only_defconfig disables networking; net/tcp.c is not compiled into u-boot-tools."
-+CVE_STATUS[CVE-2026-29008] = "not-applicable-config: tools-only_defconfig disables networking; net/tcp.c is not compiled into u-boot-tools."
+ 
+-for f in *.test; do
++for f in *.run; do
+     LD_PRELOAD=$(pwd)/libtestlookup.so ./run $f
+     case "$?" in
+         0)
+diff --git a/meta/recipes-support/attr/acl_2.4.0.bb b/meta/recipes-support/attr/acl_2.4.0.bb
+index ef9ee492a08..8a4ed77dedb 100644
+--- a/meta/recipes-support/attr/acl_2.4.0.bb
++++ b/meta/recipes-support/attr/acl_2.4.0.bb
+@@ -37,16 +37,16 @@ do_install_ptest() {
+         install -m644 ${S}/test/*.acl ${D}${PTEST_PATH}/
+ 
+         # Install the tests
+-        for t in $(makefile-getvar ${S}/test/Makemodule.am TESTS); do
++        for t in $(makefile-getvar ${B}/Makefile TESTS); do
+                 install -m644 ${S}/$t ${D}${PTEST_PATH}/
+         done
+         # Remove the tests that are expected to fail (they need a NFS server configured)
+-        for t in $(makefile-getvar ${S}/test/Makemodule.am XFAIL_TESTS); do
++        for t in $(makefile-getvar ${B}/Makefile XFAIL_TESTS); do
+                 rm ${D}${PTEST_PATH}/$(basename $t)
+         done
+         # These tests need a very specific user/group setup
+         # (https://savannah.nongnu.org/bugs/index.php?66927)
+-        rm -f ${D}${PTEST_PATH}/getfacl.test ${D}${PTEST_PATH}/permissions.test ${D}${PTEST_PATH}/restore.test ${D}${PTEST_PATH}/setfacl.test
++        rm -f ${D}${PTEST_PATH}/getfacl.run ${D}${PTEST_PATH}/misc.run ${D}${PTEST_PATH}/permissions.run ${D}${PTEST_PATH}/restore.run ${D}${PTEST_PATH}/setfacl.run
+ 
+         ${B}/libtool --mode=install install ${B}/libtestlookup.la ${D}${PTEST_PATH}/
+         rm -f ${D}${PTEST_PATH}/*.la
 -- 
-2.43.0
-
+2.35.6
