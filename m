@@ -1,208 +1,293 @@
-Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.36241.1796220275270698692
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.36505.1796220784198753346
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 06:04:35 -0800
+ Wed, 02 Dec 2026 06:13:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=wEu0Lr3X;
- spf=pass (domain: est.tech, ip: 52.101.65.52, mailfrom: pratik.farkase@est.tech)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ayu5IbJl+gMh6xtes9QJX0ohPikCx/yBtRYEYkEPPz4vQbRPybGSFJh5zzQFNHoRICRUwQBAPQuz2S4HWHp6dsaAiKXRr/UhCgoFTW5SfACQL0+EfdngfK8/WKr8vB1Y7dhdU9jJC2QaAq3fsQ2PggvVQGCSPBcjM3VOR0zFvLyHoW3U6K8kNf9n7jUduVMXrhnHCvTu10+AtSBsn1Evy7gDYwXZJWKdxSwJ8hZnsC5WzEf5w6gaA+wnmpygiN9+b2TjIypgtPO3fBq2vFpMF5I9IRn5pihItlAnwsJBR+I0q7vRDRrN2nPn8EkYe6lSGYJnXXwhGUU4T1FbrgbhHA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qWlSfb6IgN2nfxQIn9wrO3d5GdhgjowwbjDOLe2wKSI=;
- b=W2DSGvD6mGtmU24Y94LVDZ3zRUigH5rkcVPFXJW/AF0v4s48FPTT7clguz8vYi7liwGMPHWAuD9u59rfSL5aIFXZmkTy2ntyHQwl5/5pLkOLff90iL+C5hHNHqGbvZ9bH0t3xv3xn5psW/hWp+opSrJLa48/AMrCS5JZ3+nb1jLCKnjwS8rDskZSrfwFvSHud9o1aa/CAM1j6PPhvzY6j6CCa9WGSGkblW4+MJBqUzrWmACA2eeC9Wt4n5wwjyqltp6leBUsQUuw1SOnmM/5Pl6c98QlMe1FAAvxfwr6LXplcIC5Qgc5pewG3I8VeEPHdu0BEVHgGdPWYyBG+R+Vrg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qWlSfb6IgN2nfxQIn9wrO3d5GdhgjowwbjDOLe2wKSI=;
- b=wEu0Lr3XUwiYjs3ihhkQvZ5y96V12CyKo6u0PoMJTRR3/svZL6/UIOuZThgkCgye4/Uis6JjkRahCZSUirMt/vehFvDGxqGxjJKcb/iNNTVR/5o+kmUG+6dnoSckIVFfm6f9hwhjNrj13VbimJ3//EMVKGPOUdit9b9c/PdG9I6Z1SsPXrmmM4KncziL3RSwmEBdEoKtJtfFOMEbNTmNzQVM6ZywcPQCsntWEftOizIAQLkbtUHqm8kI4ApDvVi+7vjFMCUHIRsu5Iicc2qdt4LSrpHLtJ53Yx3vwJfgQ3VTAgxgdrMm6k3oSfsHDvcPtgV9axnmJs4hC7DqhjK2BA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from PA3P189MB3239.EURP189.PROD.OUTLOOK.COM (2603:10a6:102:4d4::5)
- by GVXP189MB2793.EURP189.PROD.OUTLOOK.COM (2603:10a6:150:1ff::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:04:28 +0000
-Received: from PA3P189MB3239.EURP189.PROD.OUTLOOK.COM
- ([fe80::117b:a2e5:ceb1:7a91]) by PA3P189MB3239.EURP189.PROD.OUTLOOK.COM
- ([fe80::117b:a2e5:ceb1:7a91%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 14:04:28 +0000
-From: Pratik Farkase <pratik.farkase@est.tech>
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=Q73UwbH+;
+ spf=pass (domain: smile.fr, ip: 209.85.128.45, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so69438475e9.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 06:13:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=smile.fr; s=google2; t=1796220782; x=1796825582; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZfB+V/mF2IqNspbHnMmlh5BBvWpaVEVMX9x7ju742ic=;
+        b=Q73UwbH+sbyGW0oFEC8qfGPw+ysjKz5NKvMD2W0SELP2wF13gesh3q/Ns7Kv08MSMn
+         VOS1HH/cNtqCCwDQPqgsjSKO9GnghRfbdGVLi7QSQ5UdvrrI3IwG8GNuSWtrr/oxBkya
+         CUrlL7zXWr1GfE4ivOMmnajYzAlTeIWT1GGIySsWzHeoMm5DEggHbdgPeadMtIm+XqPP
+         Cy1MW4HdTzU5WdbwFoXHLfc+bWANT4H9OsJqBpicnU4NGkqCQLFjxZw0xVyoy1JHaXt0
+         JcEh/y+jGH2Sttvy0xu5hYEaQb/lcQ6ybU/ZSmCpEtdZDSVaRUAHZpf14ZWCZJyHL7O+
+         YZfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796220782; x=1796825582;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZfB+V/mF2IqNspbHnMmlh5BBvWpaVEVMX9x7ju742ic=;
+        b=AzePsSgiyiRiDToJZRwUPnsmuDugjosa9FYFl7+R8p76PfJNCVPJCAFdsV3Uyvc10F
+         pQgrnFiaIaUTEBzAoVtWawNZ175VdOqTJWHgxosOmzRUhSvg4vqWYM6CKcxtSK1FcH6W
+         Koys8Q2E2KJCx9poTSmKdGAPyCIdSZDUQvPplvmidXaeOwhqygWsbp+FjEMBsG3HxjnE
+         PHYOZMRVaY+EJpmo9qKnE2+7jyq2ma6zI1N1StxBKvZPqV0yYcNZEZBHJKgW8qfEWj7j
+         nwFNJyGZxsmLkw44mupJh9q1wva4Z7igqIf8xQJz+wt+D0uli08+levDRyRW8TID69ax
+         eoDw==
+X-Gm-Message-State: APuU4Z+DkLtb9rtXVLwPnp8NG4Dq0RFlIuRP1meBGlwaYTNK8tWFeQj/
+	5kyvCB6nDdeFl6N0KiOjh7sIgKgWDJ5DYDe5I8AtAQtbKNIBiE3zIHZmadtLec3pBebOVdPLpNA
+	WXKmd3M4=
+X-Gm-Gg: AZFdTZeq5UpVKae5MLPv0RNKn83tF84CrtNgelcTMKgqMbkwAuynlW4+bANjqCE9sZb
+	1yg0XrG7MqafLYzk0rdW2G3o2Hf66sB4U6mkk4ibJ7t3+FO+5GFfpyd5j36ZkGHWU0psxtr06/H
+	w0EGJtgseZhFAsldhKtclOTMKVih9BG4+Ee0LA1/ucUBMu0L6FpZno8BYPjuC2lqc54io12kGIQ
+	+RBmTVxjotTlnuZjg+5OIksv1gDNbXROy592EsoyndZjJWkyGoViu02Roi+N6EWBtHn9NFmoi/r
+	2lt080xHLYk1U4RtrPD+KyXbQTOt7FK35c2H8vJwZH1ko1KIIYiqAmUt4cSFyRlgiY3RkZDi2eW
+	eJ4o5RLSATz41YREmC2pA8D4g/PLKMXyKSvwKmyb+IZK9cPIxpbVBxzaoSCGecW2xRcrNpw4n5e
+	Ij1fV/l4ey2YC9fzbKwxxmTY2iAQceFOcQTR9xVju6Rj14l4VRDRQ+K2a9RGyQzv1VJZ3xbGeJh
+	YcSZNcbq2pWTi+S/X4OlOlzr9sbgJIJwrFXgfEQPoDHxJFipbhsAC5VEOKSNBTdBkppb6wDBOFA
+	Pa6YHfCj2oAvwaDwBwjZZ86ZvyjwXCJsxHQeqQ4tmgu3Bo2u0fLfUM7cWSlMURBA4t43kW1fMOT
+	F1vJUho7CgpWQHxUx9+lOKbJD+SH2Vg==
+X-Received: by 2002:a05:600d:a:b0:4bb:aa4f:c01d with SMTP id 5b1f17b1804b1-4bbaa4fc151mr412352175e9.1.1796220782077;
+        Wed, 02 Dec 2026 06:13:02 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from FRSMI25-LASER.home (2a01cb001331aa00f9b2b638fc091846.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:f9b2:b638:fc09:1846])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm1014257455e9.1.2026.12.02.06.13.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:13:01 -0800 (PST)
+From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-CC: pratik.farkase@ericsson.com,
-	Pratik Farkase <pratik.farkase@est.tech>
-Subject: [OE-core][PATCH] libxcrypt: add ptest support
-Date: Wed,  2 Dec 2026 15:04:20 +0100
-Message-ID: <20261202140420.1557412-1-pratik.farkase@est.tech>
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DU2PR04CA0084.eurprd04.prod.outlook.com
- (2603:10a6:10:232::29) To PA3P189MB3239.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:102:4d4::5)
-Return-Path: pratik.farkase@est.tech
+Cc: Paul Barker <paul@pbarker.dev>
+Subject: [OE-core][scarthgap 00/37] Pull request (cover letter only)
+Date: Wed,  2 Dec 2026 15:12:57 +0100
+Message-ID: <cover.1796219865.git.yoann.congal@smile.fr>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PA3P189MB3239:EE_|GVXP189MB2793:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1d8e4a8f-075f-4696-e1b9-08df507d2df0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|260925021911599003|260925022911599003|260925021311599003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261022115727099003|261026121527099003|261026140227099003|261009223027099003|18002099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: lAsQqX4UFo0uWi30QGaKNu3ME1vvYw7zZF88g3d3q51HgPwgsfCURYc3FIxCNXmYd417uqTty77JCLMJjq8UHL9NxkdWBhMmASpuny8sYdUWMBbDQJBPiz1vWQJJtfaeMx70ayjddboHvUDrPLpqRrVQ8wiecoSyC3FN4ZEqECcqm7NqqHqdyR8YtWPyqEqiTNT0rRCoTCy751GdPGlznFdzUa4CZtwg+sIFSKBp7dxf1d2FeLoGNwgvCvRXuPU+XmpnFdkODBHoYFD7B1oyHC4VKRjyHINjTq/Qtr9MfkOsgaktSeWdQO+sW12rNbVVgEyKJEHDI9jbue2kkDE1OTRJVh8o5jMSdtPBISO+ov1bVwceEQBWjhAAsC5eHSkPajiq0gUoyTm4xwjBIb3hdup7LdPUi1P/7yQLFKP4bG5CKbUhxQQS+EDAtCbumhTwK6st5K1EPq04+TRQo5DljtK/kfgHq/Xtu6nH4j7lBMiExtXcOarjArj1oMmEZGfSF/0X85OD23irhl7yq9NHbqg852nLBmGGKTUeLcSLNPUFDc37kPZDzhJvJmrFxugZjlQ/H/pmavYuyNtXr4nsJvZo6fW24DcuyihdGdH0rFiJN16nWuGXaSi9V3ra7qjXCj+6T+J+56VmbU+HRB79pHHo8NsLHFTP271zKqHro1E=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA3P189MB3239.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261022115727099003)(261026121527099003)(261026140227099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?JLiElBWrVspX4NDmOHtRbWPIsYpTP9w+Y7qmwaklF3l2vFQ0oeEOt/SUptgz?=
- =?us-ascii?Q?uGhML5d97v61FkyXxZqK+jQozRdOCi0yc39BQmxJ+SfR+u2bV79My2nUnupe?=
- =?us-ascii?Q?MraY75ihsPNb0N4GUq+jS+7mCmdIifv+u3RN2hxppva5zVVNRAG4dAsZTAKl?=
- =?us-ascii?Q?87ppv6J7SiDo0MNPt+EDMQBBT7I7oczS7obOjLjGRYeCgGbyJgGWQa+RSier?=
- =?us-ascii?Q?haU0sSZpvJD+HFOYbB670nMjbJXfWqB+0PFCqeF34YxnNRVF2dOZ9wXu9Wjj?=
- =?us-ascii?Q?bnHGANdiPybDs/fIIgfvvO+u+gIbl0ZA5PIbL51L2talu+dI0zwWy2jpoVwL?=
- =?us-ascii?Q?oAjGtc0gebtTh/313nweut3sYqRs6GiRR3r02fhKg3EXuAUW6udqIzN3Nxq8?=
- =?us-ascii?Q?Cp09BriPffNXj2QuCJqciQeJmDFzmg92tP55vLca5kzyCnmQi00Q+W84cmMr?=
- =?us-ascii?Q?rQRGa8/g5KCFQjvsSvCTwOsqCA11VCDH4aYekaiqMQ2zKOq9/7br+o8LajBg?=
- =?us-ascii?Q?KI82AA1/xyxq+kX/28l6GtUstrBYV4QbNNXfJW/H/YYYpm+gHibCE627vmVd?=
- =?us-ascii?Q?Q3QBT1Uwn5SwSYzYQ6eXR2LM2sbemzNDP694aKUz/b9tFR+doK4TZagUcfsj?=
- =?us-ascii?Q?MlH7PYXWL8+ahNouNCNL2n+89U0jjsnppHdjvZXl3zSb+FJt31eKXQuMtbLJ?=
- =?us-ascii?Q?ho/OktRWFAsjFDKrQtC8PrcvgmwP/3vxo0D6MZurI0wr/bnZD4Ee+zrYAYs2?=
- =?us-ascii?Q?I4Pixrn+EHYx+4GJge8PgPL5rLKVvfkj85bmN2gUG/yw0aKNdUgexmk9RK8I?=
- =?us-ascii?Q?HS9Zi07UuN6Vcv5Rt1cskkn24DADbF4txrJlnmioTdlBVAHZTJ2IBKM/NhHU?=
- =?us-ascii?Q?03t5sry1iM5xDlhyf3K247MECS/5aXPDsd/t4pq1sKHwxuDyJGeweN56NgMR?=
- =?us-ascii?Q?xfaZhhvKDJZPvLLa8+WtUl75i0QbwWS2JBAVK5Ht4pXlRIyXs0GG4368a+cW?=
- =?us-ascii?Q?mv0tMr2u3xO1s6zT4c9nIJS9R9Z9h0/GCyPsKlxaqTEOhEb6F14RrMPOqe4A?=
- =?us-ascii?Q?De/KCQIdDtup42I4KGiVU17kw8CFufLqVOi446j/8Qyc/9nv2bP/WXV7ip5L?=
- =?us-ascii?Q?EAVWHtm289EdEe0y8VICrEMerxaCGPRL2hM8e1R3LuCGEXQ/bvJUlGe8kXwI?=
- =?us-ascii?Q?di9UK4/kDY+ge90Ll50h+hJNKDdHhO9NQJV4VfJk+wcKZhCMpD4ZnLqQFC9L?=
- =?us-ascii?Q?ZfDEjA6H+ExBdPQbkzZpfdI+QPLfXpfDRr3NYxWJhLQ9lr3cls7MdYy9Rqdj?=
- =?us-ascii?Q?2jQQiSKJE60nI2+jV7mH6AIjbv5gs/fAwY/uPD63ej/Fwuc3dtBjLT7Isomj?=
- =?us-ascii?Q?FOaea4abFqsCPH47wOeI8Z7F6KdCotRIj5NKMLHdQDYv4VwowZbZASl/67H1?=
- =?us-ascii?Q?lDTgJS+Z8m+eGkK77gY1sI0eH1ElmwRCUXwzt4SyRwLZQE07ztcKDrP+ykMq?=
- =?us-ascii?Q?Jjn+k9yfu1HSogCeRSqO1DSPVrWGCyEV2t/Xl/SNOJHCgNVGAHLXv9gbwJ5w?=
- =?us-ascii?Q?ym6CARe/xsBHqImYt6IN2lEpBdfNJoZsiePWrh+SADacvx3dKSRvNE5Q+9+p?=
- =?us-ascii?Q?QVuMmFvuDrPuy+uZ3eGaHoK9ZWwR5PgYPiRlKJMKh9cKV2S99qWMopj58SRG?=
- =?us-ascii?Q?smx6tCbmWqrRdonxYqu+kSllDOOebrd1+FFHAnbFvuF0Y/ZSds/hKmSrJfOw?=
- =?us-ascii?Q?qdbZ8IpZ2g=3D=3D?=
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d8e4a8f-075f-4696-e1b9-08df507d2df0
-X-MS-Exchange-CrossTenant-AuthSource: PA3P189MB3239.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:04:28.3075
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1Cnzt2Kg2sfbcbl32RihRxvKbuDv5CUxrnBZAoHNVDdb9ihSSDRDcc+iKmMsbHrBIadx4GjDrFU/NbpdFcTrjA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXP189MB2793
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 14:04:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251835
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 14:13:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251836
 Content-Type: text/plain; charset="utf-8"
 
-Build libxcrypt's upstream test programs and run them under ptest. The
-test list is taken from the TESTS variable of the build's Makefile, so
-tests added upstream are picked up without a recipe change. Each test's
-output is captured and printed only when the test fails, because several
-tests print their own PASS:/FAIL: lines that would otherwise be counted
-as extra results.
+This series is the last one before releasing 5.0.22.
+Those are the patches from the last patch review:
+https://lore.kernel.org/all/cover.1795798718.git.yoann.congal@smile.fr/
+I changed
+* sqlite3: fix CVE-2026-119373
+* sqlite3: fix CVE-2026-119379
+to their v3 version (addind only Backport info into the patches messages body).
+I don't think a rebuild is needed for that.
 
-Skip alg-yescrypt. It allocates about 1 GiB for its scrypt known-answer
-test and 256 MiB for its ROM test, which fail on the 1 GiB ptest image,
-and it then crashes reading the uninitialised ROM [1].
+Highlighted patches:
+* dropbear: add follow-up patches for CVE-2019-6111:
+  This might change user-visible behavior: a Remote to local "scp -r"
+  into an existing directory will now return an error.
+* Sunil Dora (2):
+  rust-llvm: build and install the LLVM shared library
+  rust: enable dynamic LLVM linking by default
+  These change how LLVM is integrated into the rust compiler but this
+  will allow us to officialy support Ubuntu 26.04 on scarthgap
+  See https://lore.kernel.org/openembedded-core/DJO58J8D7X5G.2FRK2OBFYWIDO@smile.fr/
 
-The suite takes about 7.5 minutes on qemuriscv64, which is over the
-default 450s timeout, so raise the timeout to 900s and list libxcrypt
-in PTESTS_SLOW.
+Passed a-full on autobuilder (-review version):
+https://autobuilder.yoctoproject.org/valkyrie/?#/builders/29/builds/5200
+* buildtools/5105 failed on what is most likely a NFS glitch.
+  retried in https://autobuilder.yoctoproject.org/valkyrie/?#/builders/43/builds/5108
+* oe-selftest-fedora/5159 failed with what looks like an old closed
+  AB-INT bug: https://bugzilla.yoctoproject.org/show_bug.cgi?id=13827
+  Retried in https://autobuilder.yoctoproject.org/valkyrie/?#/builders/48/builds/5162
+* qemuarm64-ptest/4991 failed with 16267 – [scarthgap] AB-INT PTEST: python3 failure (test_wrong_cert_tls13)
+  retried in https://autobuilder.yoctoproject.org/valkyrie/?#/builders/61/builds/4994
+I don't think any of those are related to this series.
 
-[1] https://github.com/besser82/libxcrypt/issues/165
+The following changes since commit d521a7d8364fe038ce5205003170e80de218a83a:
 
-Tested with testimage on qemuriscv64: 50 passed, 1 skipped
-(getrandom-fallbacks), 0 failed.
+  aspell: upgrade 0.60.8.1 -> 0.60.8.2 (2026-11-20 16:25:55 +0100)
 
-Signed-off-by: Pratik Farkase <pratik.farkase@est.tech>
----
- .../distro/include/ptest-packagelists.inc     |  1 +
- meta/recipes-core/images/core-image-ptest.bb  |  1 +
- meta/recipes-core/libxcrypt/files/run-ptest   | 12 +++++++++++
- .../recipes-core/libxcrypt/libxcrypt_4.5.2.bb | 20 +++++++++++++++++++
- 4 files changed, 34 insertions(+)
- create mode 100644 meta/recipes-core/libxcrypt/files/run-ptest
+are available in the Git repository at:
 
-diff --git a/meta/conf/distro/include/ptest-packagelists.inc b/meta/conf/di=
-stro/include/ptest-packagelists.inc
-index 6c8ff85fd0..9fe1ca062d 100644
---- a/meta/conf/distro/include/ptest-packagelists.inc
-+++ b/meta/conf/distro/include/ptest-packagelists.inc
-@@ -147,6 +147,7 @@ PTESTS_SLOW =3D "\
-     libpcap \
-     libpng \
-     libsoup \
-+    libxcrypt \
-     ${@bb.utils.contains('DISTRO_FEATURES', 'seccomp', 'libseccomp', '',d)=
-} \
-     lttng-tools \
-     lz4 \
-diff --git a/meta/recipes-core/images/core-image-ptest.bb b/meta/recipes-co=
-re/images/core-image-ptest.bb
-index 9b8af9b93a..852ea036c7 100644
---- a/meta/recipes-core/images/core-image-ptest.bb
-+++ b/meta/recipes-core/images/core-image-ptest.bb
-@@ -12,6 +12,7 @@ PTESTS =3D "${PTESTS_SLOW} ${PTESTS_FAST}"
- PTEST_RUNNER_TIMEOUT:virtclass-mcextend-python3-cffi =3D "600"
- PTEST_RUNNER_TIMEOUT:virtclass-mcextend-go =3D "4800"
- PTEST_RUNNER_TIMEOUT:virtclass-mcextend-icu =3D "2400"
-+PTEST_RUNNER_TIMEOUT:virtclass-mcextend-libxcrypt =3D "900"
-=20
- IMAGE_INSTALL:append =3D " ${MCNAME}-ptest openssh"
-=20
-diff --git a/meta/recipes-core/libxcrypt/files/run-ptest b/meta/recipes-cor=
-e/libxcrypt/files/run-ptest
-new file mode 100644
-index 0000000000..24c056ba90
---- /dev/null
-+++ b/meta/recipes-core/libxcrypt/files/run-ptest
-@@ -0,0 +1,12 @@
-+#!/bin/sh
-+
-+cd "$(dirname "$0")/test" || exit 1
-+
-+for t in *; do
-+    out=3D$(./"$t" 2>&1)
-+    case $? in
-+        0) echo "PASS: $t" ;;
-+        77) echo "SKIP: $t" ;;
-+        *) echo "FAIL: $t"; echo "$out" | sed 's/^/    /' ;;
-+    esac
-+done
-diff --git a/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb b/meta/recipes-=
-core/libxcrypt/libxcrypt_4.5.2.bb
-index 79dba2f6dc..3178e1674b 100644
---- a/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb
-+++ b/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb
-@@ -1,2 +1,22 @@
- require libxcrypt.inc
-=20
-+inherit ptest
-+
-+SRC_URI +=3D "file://run-ptest"
-+
-+do_compile_ptest() {
-+    oe_runmake check TESTS=3D
-+}
-+
-+LIBXCRYPT_PTEST_SKIP =3D "test/alg-yescrypt"
-+
-+do_install_ptest() {
-+    install -d ${D}${PTEST_PATH}/test
-+    for t in $(makefile-getvar ${B}/Makefile TESTS); do
-+        case " ${LIBXCRYPT_PTEST_SKIP} " in
-+        *" $t "*) continue ;;
-+        esac
-+        ${B}/libtool --mode=3Dinstall install -m 0755 ${B}/$t ${D}${PTEST_=
-PATH}/test/
-+    done
-+}
-+
---=20
-2.43.0
+  https://git.openembedded.org/openembedded-core-contrib stable/scarthgap-next
+  https://git.openembedded.org/openembedded-core-contrib/log/?h=stable/scarthgap-next
+
+for you to fetch changes up to 5ea06f220f7dfbdafc79f81e4904c2ddd8f9fdd8:
+
+  rust: enable dynamic LLVM linking by default (2026-12-02 14:15:21 +0100)
+
+----------------------------------------------------------------
+
+Anders Heimer (1):
+  python3-certifi: correct license to MPL-2.0
+
+Ankur Tyagi (2):
+  aspell: upgrade 0.60.8.2 -> 0.60.8.3
+  tzdata/tzcode-native: upgrade 2026e -> 2026f
+
+Arpit Patel (8):
+  sqlite3: fix CVE-2026-119374
+  sqlite3: Fix CVE-2026-119377
+  sqlite3: fix CVE-2026-119375
+  sqlite3: fix CVE-2026-119372
+  sqlite3: fix CVE-2026-119378
+  sqlite3: fix CVE-2026-119376
+  sqlite3: fix CVE-2026-119371
+  sqlite3: fix CVE-2026-119591
+
+Bruce Ashfield (2):
+  linux-yocto/6.6: update to v6.6.162
+  linux-yocto/6.6: perf cs-etm: fix a compilation issue in
+    cs_etm_decoder__set_tid()
+
+Colin Pinnell McAllister (1):
+  ffmpeg: Fix CVE-2026-40962
+
+Deepak Rathore (1):
+  ruby: Upgrade 3.3.10 -> 3.3.14
+
+Devansh Patel (1):
+  curl: Fix CVE-2026-7168
+
+Hetvi Thakar (1):
+  go: Fix CVE-2026-33814
+
+João Marcos Costa (Schneider Electric) (3):
+  glibc: fix CVE-2026-84243
+  sqlite3: fix CVE-2026-119373
+  sqlite3: fix CVE-2026-119379
+
+Peter Marko (8):
+  boost: patch CVE-2023-34399
+  popt: patch CVE-2026-18839
+  dropbear: add follow-up patches for CVE-2019-6111
+  dropbear: patch CVE-2026-35385
+  libsndfile1: patch CVE-2024-50613
+  libsndfile1: patch CVE-2025-52194
+  libsndfile1: patch CVE-2026-109828
+  speex: patch CVE-2026-116741
+
+Prasanth R (2):
+  gnupg: fix CVE-2026-57062
+  gnupg: fix CVE-2026-105712
+
+Richard Purdie (2):
+  populate_sdk_ext: Fix locale error handling in SDK
+  rust-llvm: Disable libedit
+
+Rohini Sangam (1):
+  libxml2: Security fix for CVE-2026-74860
+
+Sunil Dora (2):
+  rust-llvm: build and install the LLVM shared library
+  rust: enable dynamic LLVM linking by default
+
+Yoann Congal (1):
+  linux-yocto/6.6: update CVE exclusions (6.6.162)
+
+Yogita Urade (1):
+  bison: fix CVE-2026-56390
+
+ meta/classes-recipe/populate_sdk_ext.bbclass  |    2 +-
+ meta/lib/oeqa/selftest/cases/rust.py          |    2 +-
+ ...2019-6111.patch => CVE-2019-6111-01.patch} |    0
+ .../dropbear/dropbear/CVE-2019-6111-02.patch  |  364 +++++
+ .../dropbear/dropbear/CVE-2019-6111-03.patch  |   43 +
+ .../dropbear/dropbear/CVE-2019-6111-04.patch  |   34 +
+ .../dropbear/dropbear/CVE-2019-6111-05.patch  |   43 +
+ .../dropbear/dropbear/CVE-2026-35385.patch    |   42 +
+ .../recipes-core/dropbear/dropbear_2022.83.bb |    7 +-
+ .../glibc/glibc/CVE-2026-84243.patch          |  193 +++
+ meta/recipes-core/glibc/glibc_2.39.bb         |    1 +
+ .../libxml/libxml2/CVE-2026-74860.patch       |   35 +
+ meta/recipes-core/libxml/libxml2_2.12.10.bb   |    1 +
+ .../bison/bison/CVE-2026-56390.patch          |  230 +++
+ meta/recipes-devtools/bison/bison_3.8.2.bb    |    1 +
+ meta/recipes-devtools/go/go-1.22.12.inc       |    1 +
+ .../go/go/CVE-2026-33814.patch                |   44 +
+ .../python/python3-certifi_2026.10.19.bb      |    2 +-
+ ...x-cross-compilation-of-external-gems.patch |   11 +-
+ ...ine-REG_S1-and-REG_S2-for-musl-riscv.patch |    7 +-
+ ...doc-build-reproducible-documentation.patch |   16 +-
+ ...-list-of-object-files-in-generated-M.patch |    7 +-
+ ...eproducible-change-fixing-784225-too.patch |    7 +-
+ .../0006-Make-gemspecs-reproducible.patch     |    5 +-
+ ..._rm_r_no_permissions-test-under-root.patch |    5 +-
+ .../ruby/{ruby_3.3.10.bb => ruby_3.3.14.bb}   |    2 +-
+ .../recipes-devtools/rust/rust-llvm_1.75.0.bb |   16 +-
+ meta/recipes-devtools/rust/rust_1.75.0.bb     |    4 +
+ meta/recipes-extended/timezone/timezone.inc   |    6 +-
+ .../linux/cve-exclusion_6.6.inc               | 1322 +++++++++++++++--
+ .../linux/linux-yocto-rt_6.6.bb               |    6 +-
+ .../linux/linux-yocto-tiny_6.6.bb             |    6 +-
+ meta/recipes-kernel/linux/linux-yocto_6.6.bb  |   28 +-
+ .../ffmpeg/ffmpeg/CVE-2026-40962.patch        |   61 +
+ .../recipes-multimedia/ffmpeg/ffmpeg_6.1.4.bb |    1 +
+ .../libsndfile1/CVE-2024-50613.patch          |  348 +++++
+ .../libsndfile1/CVE-2025-52194.patch          |   27 +
+ .../libsndfile1/CVE-2026-109828-01.patch      |  234 +++
+ .../libsndfile1/CVE-2026-109828-02.patch      |   26 +
+ .../libsndfile/libsndfile1_1.2.2.bb           |    4 +
+ .../speex/speex/CVE-2026-116741.patch         |   29 +
+ meta/recipes-multimedia/speex/speex_1.2.1.bb  |    5 +-
+ ...{aspell_0.60.8.2.bb => aspell_0.60.8.3.bb} |    2 +-
+ .../boost/boost/CVE-2023-34399.patch          |   35 +
+ meta/recipes-support/boost/boost_1.84.0.bb    |    1 +
+ .../curl/curl/CVE-2026-7168.patch             |   83 ++
+ meta/recipes-support/curl/curl_8.7.1.bb       |    1 +
+ .../gnupg/CVE-2026-105712-regression.patch    |   40 +
+ .../gnupg/gnupg/CVE-2026-105712.patch         |  194 +++
+ .../gnupg/gnupg/CVE-2026-57062.patch          |   43 +
+ meta/recipes-support/gnupg/gnupg_2.4.9.bb     |    3 +
+ .../popt/popt/CVE-2026-18839-01.patch         |   89 ++
+ .../popt/popt/CVE-2026-18839-02.patch         |  419 ++++++
+ meta/recipes-support/popt/popt_1.19.bb        |    2 +
+ .../sqlite3/CVE-2026-119371-dependent.patch   |  109 ++
+ .../sqlite/sqlite3/CVE-2026-119371.patch      |  104 ++
+ .../sqlite/sqlite3/CVE-2026-119372.patch      |   56 +
+ .../sqlite/sqlite3/CVE-2026-119373.patch      |   58 +
+ .../sqlite/sqlite3/CVE-2026-119374.patch      |   78 +
+ .../sqlite/sqlite3/CVE-2026-119375.patch      |   47 +
+ .../sqlite/sqlite3/CVE-2026-119376.patch      |   75 +
+ .../CVE-2026-119377-dependent_p1.patch        |   86 ++
+ .../CVE-2026-119377-dependent_p2.patch        |   59 +
+ .../sqlite/sqlite3/CVE-2026-119377_p1.patch   |   52 +
+ .../sqlite/sqlite3/CVE-2026-119377_p2.patch   |   51 +
+ .../sqlite/sqlite3/CVE-2026-119378.patch      |   52 +
+ .../sqlite/sqlite3/CVE-2026-119379.patch      |   80 +
+ .../sqlite/sqlite3/CVE-2026-119591.patch      |   40 +
+ meta/recipes-support/sqlite/sqlite3_3.45.3.bb |   14 +
+ 69 files changed, 4951 insertions(+), 150 deletions(-)
+ rename meta/recipes-core/dropbear/dropbear/{CVE-2019-6111.patch => CVE-2019-6111-01.patch} (100%)
+ create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2019-6111-02.patch
+ create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2019-6111-03.patch
+ create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2019-6111-04.patch
+ create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2019-6111-05.patch
+ create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2026-35385.patch
+ create mode 100644 meta/recipes-core/glibc/glibc/CVE-2026-84243.patch
+ create mode 100644 meta/recipes-core/libxml/libxml2/CVE-2026-74860.patch
+ create mode 100644 meta/recipes-devtools/bison/bison/CVE-2026-56390.patch
+ create mode 100644 meta/recipes-devtools/go/go/CVE-2026-33814.patch
+ rename meta/recipes-devtools/ruby/{ruby_3.3.10.bb => ruby_3.3.14.bb} (98%)
+ create mode 100644 meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-40962.patch
+ create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2024-50613.patch
+ create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2025-52194.patch
+ create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2026-109828-01.patch
+ create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2026-109828-02.patch
+ create mode 100644 meta/recipes-multimedia/speex/speex/CVE-2026-116741.patch
+ rename meta/recipes-support/aspell/{aspell_0.60.8.2.bb => aspell_0.60.8.3.bb} (93%)
+ create mode 100644 meta/recipes-support/boost/boost/CVE-2023-34399.patch
+ create mode 100644 meta/recipes-support/curl/curl/CVE-2026-7168.patch
+ create mode 100644 meta/recipes-support/gnupg/gnupg/CVE-2026-105712-regression.patch
+ create mode 100644 meta/recipes-support/gnupg/gnupg/CVE-2026-105712.patch
+ create mode 100644 meta/recipes-support/gnupg/gnupg/CVE-2026-57062.patch
+ create mode 100644 meta/recipes-support/popt/popt/CVE-2026-18839-01.patch
+ create mode 100644 meta/recipes-support/popt/popt/CVE-2026-18839-02.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119371-dependent.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119371.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119372.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119373.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119374.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119375.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119376.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119377-dependent_p1.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119377-dependent_p2.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119377_p1.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119377_p2.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119378.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119379.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119591.patch
 
