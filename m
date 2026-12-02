@@ -1,242 +1,268 @@
 Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.36])
  by mx.groups.io with SMTP id smtpd.msgproc02-g2.34831.1796216030619788134
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 04:53:51 -0800
+ Wed, 02 Dec 2026 04:53:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=eIXU79sQ;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=SiFkot7n;
  spf=pass (domain: est.tech, ip: 40.107.130.36, mailfrom: adarsh.jagadish.kamini@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xMOj7VYYNSFJJfd4qgjqEzkb9mYi5QGB4o5PnDcsPeLgDUwomHnBFTwZevRIO10hJVYNQyF9zoBdM8UKf2GE9ct79bgT47RnqovGQsyKsuwlJLX8c0l5LZ8/Om4HVybqs9Dar7ixq+S0FX21zdK+kq6tVblWx9wLHdNnLsYqkdApMXcQLbVgOkubTs8UaCRvTrgD4CGYhW06cTDh+dKSMaj2m16K+G4BEyJDu5AF4a/D6vFoUFHEdC3GurxkHGMj5qGZN5PGXHFXZUBOJNfz/PXDG73eAi49CcbTYAAabYTOms8zd1AtDSOpI6eAVy1Umv49xkldPxTc5v6DFQ0q9w==
+ b=qnUYhNEkp4JL8z5KQtExOwGondrkOBQHPcTZZuA1yR45MRrbZdvdr31dRMunH9HxDscxy0hvysr+bqa3ZpnGgjfUGLxwrPbUT6bOnAxekkxsXbdOHZNBkpwjY4egLXLFL3/LLmlL9Hyca0sUtdpKWSdtAtOYFvsvH2Z2IQ7D7M5yNDEa72WXNJ4M3khGTT20tS34kBDXrS0zjOa3uglikWBV9XbdxN6KKVfrxSm5uOpumr3AK3JH437nr107UORLssMwQ5nEmwdx+RO/63P8bCcrceN72z3R99qnk1dMr+I/VlGSaZ2gt8y0rjBYnVk8BwEDjfC8cIdZfyP3i1/kIw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9tZM4U6hYXAoOdnnjzAHTI5Td4kbvrJRTgUn/TgNH0g=;
- b=lioPwaQAdS/0nM3gSSyV8TUFGO+mS40/DIXMb0JyIVuFd5fytoVW5kEkiDBT2Y9d2bVWqh+/AQVGVM0szSLlqTpiakna38LG+LS7bEX50Ka2MiC5QGF+2D+uCnI+u+2SnFRoaYc/HoDJBGwtnauScdck5CVeftuIi9JqUkyLvbE85qX7ZzRrJ1Y8eOkWDi7gr9bQbN/v1ed0B/cGB5Dxl+iAhHGg+D6FfMK+eeJ7Aslvlyl2xULAjAliYjC5VKtPbJElTB7IW7IWE92hIUczGcu3eJPIkPeqUOfwUIqEdlcUwBHFEoznBxH84mGQNIHfcc2I8M6pbnOZtXsLAmM3Eg==
+ bh=le+vfMQLSB5MWqqEVBHaFDtQ8WbQZEy5lJe4BvP8Bp4=;
+ b=sfTuHjnoaAAtDlPRDd/G1XfCYpZW2Yw+SDEYrVBxmAe10ZhN8x+eUpkkCaPG6yXl5ffIIQtTQLJlPkmewhEQaEfD1ZCPzqRgLJsvtBXaBUIZfGueE3u5zPvZsJe17x7sD7PX/f5iBn8PxULUoi3nRcRIBSkod4OkeWH9LrfxSwsLUz3WyNFO8VqFYSpLZbUbIF3c+Us6ynyNvvEPnLV959BX3BnHG8RS+ljeqEDFZKFZZQKPXd3OS8aB19f7j6LASquuw5dD3gILGQmtpUqmpFkT8koZFsObHbE4KqBAoLDeMyhyVc9Rh3TTVxBka8aiieZc+WRc/Ci9UPZsb6LV1w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9tZM4U6hYXAoOdnnjzAHTI5Td4kbvrJRTgUn/TgNH0g=;
- b=eIXU79sQS884GPW2v4HHZiWN7cle/FS67/FXQ3dUo+ayIajqSzG1jxb4Q9yhD/Z/yia9ZuZxVB1upD2EcAzU4rDugEuHBk1cy58ElCYpHmySo4kBTnNfiGgrCd5rvQM6E+LoeSN/5M1sVduwH87884jNKHpS5nJwANxu0XAxmd6c6izuvaFqfGgKN8C3StVrMY1wgicXW8mJBNW29w0414Lzq7zzTqJcq4GLLDXxGOF8PdDmB1u0EoyvN4NbokvGK+dUC+xxOaq+I0OfX/M9RK7kwbJ0m6JHbaGSoMm6VvVjnxLfjzWpHxoCcWlHNCstL9vRQ06VlCdIhCu/6crq/Q==
+ bh=le+vfMQLSB5MWqqEVBHaFDtQ8WbQZEy5lJe4BvP8Bp4=;
+ b=SiFkot7nhlYKhzJuNmyo7yXrFO0zQErwlLlwjaCSsfNs4IdOr5tGbE/7zQfBID0QRsSEn97UUzhgQwKykUdxgrhzqzhGpinjzq0woaEGK2q9lk/udTb8VWItd8kmS5RtBETkQqEX/0K28niyKJGFwmjjyUOJ0rhBrGy0ECENc1GykQIv2z+xbTzMUPT5Y6dmrr458qFEFQodL9ssWnrVYWL+I57VSeZzT8wrKzV3qqImSvYVuJTa4FSEF06l79pcq/olt1sVE0UwfwOPo5clBFZi1TL+jWLfArQfYpZ2hjgo1K5e22w8b8tQIlAASkXn6t7AyRXRrO1nIpzQfIH9Rg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AS8P189MB1672.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:396::9)
  by PA1P189MB3489.EURP189.PROD.OUTLOOK.COM (2603:10a6:102:4f9::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 12:53:47 +0000
+ 2026 12:53:49 +0000
 Received: from AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
  ([fe80::f147:85e5:34de:eeff]) by AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
  ([fe80::f147:85e5:34de:eeff%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 12:53:47 +0000
+ 12:53:49 +0000
 From: Adarsh Jagadish Kamini <adarsh.jagadish.kamini@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH v2 1/2] lib/oe/gpg_sign.py: serialize signing instead of passing agent options
-Date: Wed,  2 Dec 2026 13:53:42 +0100
-Message-ID: <20261202125343.310035-2-adarsh.jagadish.kamini@est.tech>
+Subject: [PATCH v2 2/2] oeqa: selftest: signing: test parallel signing and GPG_SIGN_SERIALIZE
+Date: Wed,  2 Dec 2026 13:53:43 +0100
+Message-ID: <20261202125343.310035-3-adarsh.jagadish.kamini@est.tech>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202125343.310035-1-adarsh.jagadish.kamini@est.tech>
 References: <20261202125343.310035-1-adarsh.jagadish.kamini@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DU2P250CA0011.EURP250.PROD.OUTLOOK.COM
- (2603:10a6:10:231::16) To AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DUZP195CA0012.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:10:5bb::13) To AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:396::9)
 Return-Path: adarsh.jagadish.kamini@est.tech
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: AS8P189MB1672:EE_|PA1P189MB3489:EE_
-X-MS-Office365-Filtering-Correlation-Id: 544124ac-d202-4a01-0eab-08df50734e27
+X-MS-Office365-Filtering-Correlation-Id: 98cd90a3-798b-4349-0fc1-08df50734f21
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|10070799003|22082099003|18002099003|261009223027099003|3023799007|261021121427099003|261021135927099003|261021123027099003|261022115727099003|261022075727099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|11063799006|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info: +bhlM1hFsBp1KsVLLHk4FMtZ5yfhAlOq+RzA3+a1euiVMcIxFjToYh4qyjbWZm1FQKUZ2kICmiv5LTuRG3GkyaqYumowGV4erTVlR7okZ/nHs2fObXaEZ/V7EcNWcHB4N4iaZcp1POxTccl21oi/o/FTm4sChgTgFT2MyxVAWnRl1cEDlVKpcgaskNJBEAAd2Gqzy0Z2PgikdJcau39kKS+Ldg8bjW71syg3htPitlgvszPM65tuNDZB06/n4B32xLv+FWKevIJQFStjJ1EeZBeuw4eep6HFxpazu133r6mZ0B9W8x+6vT/u0tT/vmE6FoKa5r9cf2WQTruT3M6/NXHQMUqjiQGjdVSN5i6vs+wbK6ry6resDw9gIw6kzGytGPKJlrI3mxhdqxG5/CiwaueD6BMu8rCQnKXAbXUvVoLFwGP6eAyKAS/WDvDwar1AQjQy5+/ppVnpXYOxP7REB+WY2AWSmhkpY0ALMlg39OE25WCQ/i7ywsSH3ZPAflpAzAISNpF+98H4MPSm0Xl17S3aqPWCCa/o1NRCQvKe5+uPyUkCH2Cm4EhejdvgKJpv5YScv+n9cMo1p6nV9rUSkZnfMJhdcyu1040phLmtK4dJNUJqsnDUtKi+TpRZ0IN5YS1YTzLXY2EFt7xQl53ubagtHzPFzCN3qvVxNMHGf04=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS8P189MB1672.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(10070799003)(22082099003)(18002099003)(261009223027099003)(3023799007)(261021121427099003)(261021135927099003)(261021123027099003)(261022115727099003)(261022075727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(11063799006)(56012099006)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|10070799003|17002099007|22082099003|18002099003|6133799003|261009223027099003|3023799007|261021121427099003|261021123027099003|261022075727099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|11063799006|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info: RC9c1HV5qbyKA98aRFqZKzF6+FOlyZUpDbFp4hd5d42o9eLru9nckBxl7M1C1LewgmDaHwd5Ca058G5y+YjkgSX2b9KOPrH5aw7XE9mmh99APQIY1sT7eY7zXeQEWYlGoVAJ4yGuUlbjI+PZyRrCLErFdmYTm+ruu9E2xbikUMXtc34gkwjXXZtOWQMo+Acbyqd1mrG6YG+mc1l8GS/qNrRViwZpwmkaJHAzT6o8qApVnRR86gZNYR+PBZqB7RLsnB5MLjV1CzhGWleS2KVXcPYfUNDYnE5B1h+btWVHSxggac32ZMLNni5+DOguXIcmOKxmb1M2H5gCW/ck51o+3Nyzw6ZHaOF3jhjJQ1eXkjuiXnm29vmCQcWP95a5JCieR+16g5iRgmg2p3cLbEDXEoY+2SLbBZuV0ByBS6Zz30KJUO84fFKzWCb13/x4OpLt/vRydAk8rdTxI53W0F4YMhQH+98nGPk6D0Wnjtr5BVEl+5mPnukq5KOpO1LxoQV4faaJqkim7yZnh34662/u/erLU8kyERAx92IYd/xtY1SvuwMvCSW2Da0vvuYtyBOSQFu1gRDGndG7V5UCulie+5I/6gB48R0bbn4oCW4AKLte4d5si2QrjLg9vNz0JK8RWA475+4ck0goUNlxgdviDC+5XgeSjDWSmzbvL1B89ls=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS8P189MB1672.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(10070799003)(17002099007)(22082099003)(18002099003)(6133799003)(261009223027099003)(3023799007)(261021121427099003)(261021123027099003)(261022075727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(11063799006)(56012099006)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?0L0O8xmFsEh0EaXWTN4LMT2ViEtHY6syU0n3PtWXIamsMiBCKzmIzYeuBAKm?=
- =?us-ascii?Q?6+p9tz3GZFosPBJhdHW8vG6k9Cc2m3Z2GsisSOCuCtsD4XGqDdoVrl0temm6?=
- =?us-ascii?Q?7hN3MCGaFVnUVbmVzOadX3fIj99k06T2Q+ArCdp1gcJB/+sb9b8KZtXeX/B5?=
- =?us-ascii?Q?9xF19+kIMNjJI0zpsy0JNuyEIdkVl1Wcnm+YyjTBvqzHLKab4VUQMqT25w/c?=
- =?us-ascii?Q?jNUIPS91+nmv7qca4dd0NEjQRyb7fnOfM2bCWVExsRIL05TVqMZFiOdqrdRL?=
- =?us-ascii?Q?1VCK0VGXu8XMDXT5v7e99x0CEiJr6GDZYFQzKhkwp1oUy6uAIKUKYGqOLUXQ?=
- =?us-ascii?Q?g/8IHw1/TPxQtFKH+FtxPby0lbq0Kk6pjNCDFAl1u2gEWAjFE+msB9mp6YF6?=
- =?us-ascii?Q?QPxUDmRNhdNBP788nu14b0vtaDGGSKGf13glg6gQtsCLThqssuMqJYPGQWOT?=
- =?us-ascii?Q?ga2Gtf5sk/oz7VII68O+ocvQc89TfVZDnbGPA0sgoUEW/MR/+qATR25kvar+?=
- =?us-ascii?Q?+FsXJmd2KFisLIF6mjRaxHbF9h0B0DfUcu9C5JlnZs5P3RpyZuutVrq8/qyC?=
- =?us-ascii?Q?0nBFtFDSaNCFWUsuICkyrBaFYNOoiYXtr2yV0DkMTgF3V+jTOzguhxfdF3Z2?=
- =?us-ascii?Q?TTL2vXhwo8kob25lckymFW1h6n72qQThnCUabhqTMnqJrL0ulQKSxHlIy0TP?=
- =?us-ascii?Q?2072It4PskpsIFEdmWspgfAu5KxM0wBUbJv16jkHwYRE//izLncFCDANYeny?=
- =?us-ascii?Q?4bwC/tqU/pmOvhwIHHruD+EHJRSThXb2xmv7vXk3G0HBGJMCLsxG20SYiyfv?=
- =?us-ascii?Q?C2+YPZAZ9OFUbOswAN4q/vCXOK7m3G5My8u6W0ecqQP8onfDpSZt8CEgmQxm?=
- =?us-ascii?Q?5W17tLx5pXigsWEFf1rhcnH+0C4scOSpij+QGWJemtl6sjQM2Ofpsx4axUOl?=
- =?us-ascii?Q?sltysqKb1Gh95awuEWapYV6KLAu+uD1Q94SaTcSOsuFDv73RKYWCMTnRvJ5p?=
- =?us-ascii?Q?7q7mwg5oBBErNyhO9j9gi8GhPf8pFL+qwJRl8iSTAYP1u/4dPBbb1NDL+l0f?=
- =?us-ascii?Q?0rV15/l9UXj9XkKUxBhUZuZWRhg9iNunS5QAah3XuwQ/eiVsg9Oi/R5fC+C6?=
- =?us-ascii?Q?qHszgARxXQhJSE1qeWT6wMKX5m+LEnkOYDUA7lJbpP/h6Yn04vqacSOK6NUq?=
- =?us-ascii?Q?Tb9FXG0WfZHA8VOkkGCZ/oc6MzqmkQN+06L5ijblFbKFMBOvzHgUBeIPL5FG?=
- =?us-ascii?Q?5yGuZnQSSVSbq2u+vh6aNypYL6zh8IJZsJuuujQ15r/LquREbMn5JmPpY6Gz?=
- =?us-ascii?Q?ef/Hra2sBs+9CSXl3ijFSUArZbReQHsjbQF7AGhB8OEayDHJjqW8hXhjkxj8?=
- =?us-ascii?Q?gXQDk/G/g9WAW3CIioLubrk83lL+f3DveCTjZw7KXYlDChi2OXdRIigyGfmI?=
- =?us-ascii?Q?b+QD1wbCEe3QDAinfaVD1F/Cri0IeQBB1B5nr8wysLmDlkvRdf1pDwOOjuAN?=
- =?us-ascii?Q?JdfqojWctwesN4I6YYXIJNoRAfgyMOqeYAlm20bqsF13wmA3s4TfnhQcPMBR?=
- =?us-ascii?Q?jLvCcPcpkp26DqZiWR5uP0IQSP0P3RFxMOn8eZ+chnhqINLFjs1kGmpsaqFU?=
- =?us-ascii?Q?CwVBe38PWoJW6dvxhMXaND5cVERydXwNDrAQsXMtnGJx8oMgMxnm/gqR1L8x?=
- =?us-ascii?Q?TQNeCesrZE7CO5LtT9pFiTxcNTzQGBM+J8z7ESj+fzT4k/WqOVatC6uZCYKa?=
- =?us-ascii?Q?Nor6XGbWuiWBV4nLAl6Ny/VHzgk3kLveAPTmDrSROGeFkTJSsUoYgUBefSRW?=
-X-MS-Exchange-AntiSpam-MessageData-1: Iik0/eMgQrFZ3hn8dzI7TVSlhiuKZ6Bg224=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?QYuuITG1mAdl/3rQ4iqbcNjrnGO33Pa62lx++jApWzk6HTeW2ZrRq/UaxxRn?=
+ =?us-ascii?Q?Hp4HS01Zh0S8Xp/1sNL29Tg/N5VEJ7n/Qx5uHzS5VUyfjUZULbjXu5WKmO+H?=
+ =?us-ascii?Q?B3KXQ+HMHQRpX5ow/HDqlol9YVzocxMiZvekYmIGN/ux/Ihz4XMdufrEBJrl?=
+ =?us-ascii?Q?R4Opi/3edJ2GQcnjjotmm3ikw/6sP7qngNg48gC7WJmxufZ4KOamz4WU/U+t?=
+ =?us-ascii?Q?dedUJa71WQaFfjItfHx79ELx7hHIxqqf8aR1+YgbD2SRG9pQdJmpC9vQL/Lf?=
+ =?us-ascii?Q?U18MimBsXvebX0XQ4PfiOw9dfsSyx3dhogESmnThbcoROfvKezqCYQT+Ntkn?=
+ =?us-ascii?Q?lQnryiLO9VJIFvn9vyxgaUIC6KqdgE1DUKrkbSPRnZ3iZdMKXcCEbVlV2Y3m?=
+ =?us-ascii?Q?ZEStcO+AyXppQJf9UPXI+li45BqiM2mDKYv+0nM96Z6vquMHDOPUMWHqFFmy?=
+ =?us-ascii?Q?IcrHzteqFMZ2/ACUUqiji5Gp1kWkRywS8qT+C0KtcOHqcztSnAUad5GVhmk2?=
+ =?us-ascii?Q?Kzj+L3hFNg1XoEYxLShYRSJY7rPJ9zi2jmJeOaooxSdJvmnmlPjmf/+Mx+OE?=
+ =?us-ascii?Q?lWh1gPHn/ZIon0m2I/cB5laUwZUZvqyRQo8Jba7j0QRx92B2v1bm1Plw3P5G?=
+ =?us-ascii?Q?iGM7NZI5Ou0YizQQ9C0fbFyQ3P5oosEQngnLg+GBcx+FZugSrdNoTJ7KgXyU?=
+ =?us-ascii?Q?240lBQjxqSTHXDIVObyZlVIgdgRWzlhgksUXsPU2hRfUDYZak9/yJkrHSbWb?=
+ =?us-ascii?Q?/XQgBVfAUNR7UGOJ5/JvXy4Vs3cb+fUxgZculaf3xgtB1h6oUL5/Hq/Pjjiz?=
+ =?us-ascii?Q?mNy+lutmlIWj9E/0PCCBXZ1uJmanI4fbjocR9uE8dMqGSYFWs9CfS6K4Ux+W?=
+ =?us-ascii?Q?OoJZPQdbt+wB1j1e+XZ92A8Zdwg6V2oRUz7oem0V3LoTwVi9pkiMCbKbarjP?=
+ =?us-ascii?Q?EFPt1DKvNHUSaen0uaFJIIL5aqsH5LkJzAaDrebtvaI9bpp5EOhyM9tKwAXD?=
+ =?us-ascii?Q?UMA0K7YNGQ2yLdAfCmF/RbPsDDOXike8lj0GsyVulpFqAXk2RBmAZC1AnwX6?=
+ =?us-ascii?Q?qn8GjoxZC1hGCSIlykd9LjHL5olO0zEGf7196/M/+wnghoVDJx0cAjTbNi57?=
+ =?us-ascii?Q?piAdNCk7PPkArslCPGjbImfocXmRLq0N+0cRHbvpe5e4A58qIF8mbstaLGFH?=
+ =?us-ascii?Q?H5dRKfD97U6Fglfd4dPMpEKilBRhVkx4ufZRzZx2fZjXtrZ6svzp3iCEg3/E?=
+ =?us-ascii?Q?kotlxr9H9Lsb5O1EJcun1LgU2H2/Bvi7SiPi5n1Li4NTlnDb0AdyCYPkP8a7?=
+ =?us-ascii?Q?U3Im9MXT/A4+bOs0C5HbEDC79yDuKaVRNpxhqbE0MKEf+NuyaGkJIVpqeZsQ?=
+ =?us-ascii?Q?Y1yDXnO/2m/NFCKDxCd9c2YuvHgMtwb3NPnks/UotS2TQFHC2/MaNWhfrYaC?=
+ =?us-ascii?Q?TEwYYwIZhJ/fN4cjUaajblQ5VLZfuNWPceakIrKV5t2Jt/I6t71QwsyKY8Ir?=
+ =?us-ascii?Q?Os2/fP3L9Zrh2ZfU6hxRwOrzZ6loDT9H1NXXRimqbrrg0l8/naCnAJ9v+PLm?=
+ =?us-ascii?Q?cRL+8556KV9ErKrfcpFSF98TApvu0iLhZUg2E81pGVYpEu9TcP9HPIMtYb36?=
+ =?us-ascii?Q?r5vSocr1dxaiRs/W8m22Qq5rR2WE0YROxotizi6BPfv/svYP2vysJsV70TZW?=
+ =?us-ascii?Q?qkskX3e23dp16Nykm2MsnQ7BJgZoYM+r/un2ll1lMzS987HDZh4C8avDUHig?=
+ =?us-ascii?Q?OHh1atJBNVVpSBwzLhca+l/wSzBvYUL0b5WZ0BaB7/o8kSyJZ185L/kVxjsA?=
+X-MS-Exchange-AntiSpam-MessageData-1: KMRuTYvwwtJPr6CdqJJwuAhDmnYidiTnXOw=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 544124ac-d202-4a01-0eab-08df50734e27
+X-MS-Exchange-CrossTenant-Network-Message-Id: 98cd90a3-798b-4349-0fc1-08df50734f21
 X-MS-Exchange-CrossTenant-AuthSource: AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:53:47.3505
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:53:49.0062
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xk1W/hXmWJ2WWjPf1knPoPr3BKMJrbKUPGYIRTF1IwVUFh7dw0ig2YhE3AVSRz9IIIn5HATfvG35d8JUmfvGMr/bFWi24ccmJS3VsOSQZpk=
+X-MS-Exchange-CrossTenant-UserPrincipalName: luLVmu457E5a1FV3IzsQVa1+lOKfAR5ixvRD+91RRo7FKtTfLH3n50/roUkl5jpCG8yRCLbNz98EjK5DNg3EK9tapRTGm824Ciw3XlN2prU=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1P189MB3489
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 12:53:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251830
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 12:54:02 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251831
 Content-Type: text/plain; charset="utf-8"
 
-The "--agent-program=3Dgpg-agent|--auto-expand-secmem" syntax is what the
-gpg manual calls a regression test suite hack, and it has no effect on
-an agent that is already running, in which case parallel signing fails
-with "Cannot allocate memory". Instead, take a lock in TMPDIR around
-signing, which serializes OE signing operations that share a TMPDIR,
-including sstate signing. Set GPG_SIGN_SERIALIZE =3D "0" to opt out when
-the agent runs with auto-expand-secmem.
-
-In a signed core-image-minimal build with an already running agent,
-138 of 141 do_package_write_rpm tasks failed without the lock and none
-with it, with no clear slowdown observed. The cost for sstate signing
-was not measured. Tested with oe-selftest -r signing, not with TMPDIR
-on a network file system.
+The existing tests enable auto-expand-secmem, so they can't catch
+gpg-agent running out of secure memory. Sign 64 files in parallel
+against an agent started without it; 44 failed before the previous
+commit. Also check that signing waits for a held lock by default but
+not with GPG_SIGN_SERIALIZE =3D "0".
 
 [YOCTO #16480]
 
 AI-Generated: Uses Kiro (claude-opus-5.5)
 Signed-off-by: Adarsh Jagadish Kamini <adarsh.jagadish.kamini@est.tech>
 ---
- meta/classes/sign_ipk.bbclass          |  3 +++
- meta/classes/sign_package_feed.bbclass |  3 +++
- meta/classes/sign_rpm.bbclass          |  3 +++
- meta/lib/oe/gpg_sign.py                | 22 ++++++++++++----------
- 4 files changed, 21 insertions(+), 10 deletions(-)
+ meta/lib/oeqa/selftest/cases/signing.py | 98 ++++++++++++++++++++++++-
+ 1 file changed, 96 insertions(+), 2 deletions(-)
 
-diff --git a/meta/classes/sign_ipk.bbclass b/meta/classes/sign_ipk.bbclass
-index de11b9f32f..9782bc66c2 100644
---- a/meta/classes/sign_ipk.bbclass
-+++ b/meta/classes/sign_ipk.bbclass
-@@ -24,6 +24,9 @@
- #           signing.
- # GPG_PATH
- #           Optional variable for specifying the gnupg "home" directory:
-+# GPG_SIGN_SERIALIZE
-+#           Optional variable; "1" (default) serializes signing operations
-+#           that share a TMPDIR, "0" allows parallel signing.
- #
+diff --git a/meta/lib/oeqa/selftest/cases/signing.py b/meta/lib/oeqa/selfte=
+st/cases/signing.py
+index 6269536d1d..6a86d71bfe 100644
+--- a/meta/lib/oeqa/selftest/cases/signing.py
++++ b/meta/lib/oeqa/selftest/cases/signing.py
+@@ -16,13 +16,32 @@ from contextlib import contextmanager
+ from oeqa.utils.ftools import write_file
 =20
- IPK_SIGN_PACKAGES =3D '1'
-diff --git a/meta/classes/sign_package_feed.bbclass b/meta/classes/sign_pac=
-kage_feed.bbclass
-index d33e850dbc..2077b00668 100644
---- a/meta/classes/sign_package_feed.bbclass
-+++ b/meta/classes/sign_package_feed.bbclass
-@@ -27,6 +27,9 @@
- #           signing.
- # GPG_PATH
- #           Optional variable for specifying the gnupg "home" directory:
-+# GPG_SIGN_SERIALIZE
-+#           Optional variable; "1" (default) serializes signing operations
-+#           that share a TMPDIR, "0" allows parallel signing.
- #
 =20
- PACKAGE_FEED_SIGN =3D '1'
-diff --git a/meta/classes/sign_rpm.bbclass b/meta/classes/sign_rpm.bbclass
-index 62a5e72475..ac124b8096 100644
---- a/meta/classes/sign_rpm.bbclass
-+++ b/meta/classes/sign_rpm.bbclass
-@@ -30,6 +30,9 @@
- #           invocation
- # GPG_PATH
- #           Optional variable for specifying the gnupg "home" directory:
-+# GPG_SIGN_SERIALIZE
-+#           Optional variable; "1" (default) serializes signing operations
-+#           that share a TMPDIR, "0" allows parallel signing.
++def detach_sign_worker(args):
++    import bb.data
++    import oe.gpg_sign
++
++    gpg_bin, gpg_path, tmpdir, path, serialize =3D args
++    d =3D bb.data.init()
++    d.setVar('GPG_BIN', gpg_bin)
++    d.setVar('GPG_PATH', gpg_path)
++    d.setVar('TMPDIR', tmpdir)
++    if serialize is not None:
++        d.setVar('GPG_SIGN_SERIALIZE', serialize)
++    try:
++        signer =3D oe.gpg_sign.get_signer(d, 'local')
++        signer.detach_sign(path, 'testuser', None, 'test123', armor=3DFals=
+e)
++    except Exception as e:
++        return '%s: %s' % (path, repr(e))
++    return None
++
++
+ class Signing(OESelftestTestCase):
 =20
- RPM_SIGN_PACKAGES =3D '1'
- RPM_SIGN_FILES ?=3D '0'
-diff --git a/meta/lib/oe/gpg_sign.py b/meta/lib/oe/gpg_sign.py
-index ede6186c84..c2debfa968 100644
---- a/meta/lib/oe/gpg_sign.py
-+++ b/meta/lib/oe/gpg_sign.py
-@@ -18,13 +18,13 @@ class LocalSigner(object):
-         self.gpg_bin =3D d.getVar('GPG_BIN') or \
-                   bb.utils.which(os.getenv('PATH'), 'gpg')
-         self.gpg_cmd =3D [self.gpg_bin]
--        self.gpg_agent_bin =3D bb.utils.which(os.getenv('PATH'), "gpg-agen=
-t")
--        # Without this we see "Cannot allocate memory" errors when running=
- processes in parallel
--        # It needs to be set for any gpg command since any agent launched =
-can stick around in memory
--        # and this parameter must be set.
--        if self.gpg_agent_bin:
--            self.gpg_cmd +=3D ["--agent-program=3D%s|--auto-expand-secmem"=
- % (self.gpg_agent_bin)]
-         self.gpg_path =3D d.getVar('GPG_PATH')
-+        # Concurrent signing can exhaust gpg-agent's secure memory unless =
-it
-+        # runs with auto-expand-secmem, so by default serialize signing
-+        # operations that share a TMPDIR. (AI-generated: Kiro)
-+        self.sign_lock =3D None
-+        if bb.utils.to_boolean(d.getVar('GPG_SIGN_SERIALIZE'), True):
-+            self.sign_lock =3D os.path.join(d.getVar('TMPDIR'), 'gpg-sign.=
-lock')
-         self.rpm_bin =3D bb.utils.which(os.getenv('PATH'), "rpmsign")
-         self.gpg_version =3D self.get_gpg_version()
+     gpg_dir =3D ""
+     pub_key_path =3D ""
+     secret_key_path =3D ""
 =20
-@@ -43,7 +43,7 @@ class LocalSigner(object):
-         """Sign RPM files"""
+-    def setup_gpg(self):
++    def setup_gpg(self, agent_conf=3D"auto-expand-secmem\n"):
+         bitbake('gnupg-native -c addto_recipe_sysroot')
 =20
-         cmd =3D self.rpm_bin + " --addsign --define '_gpg_name %s'  " % ke=
-yid
--        gpg_args =3D '--no-permission-warning --batch --passphrase=3D%s --=
-agent-program=3D%s|--auto-expand-secmem' % (passphrase, self.gpg_agent_bin)
-+        gpg_args =3D '--no-permission-warning --batch --passphrase=3D%s' %=
- passphrase
-         if self.gpg_version > (2,1,):
-             gpg_args +=3D ' --pinentry-mode=3Dloopback'
-         cmd +=3D "--define '_gpg_sign_cmd_extra_args %s' " % gpg_args
-@@ -59,7 +59,8 @@ class LocalSigner(object):
+         self.gpg_dir =3D tempfile.mkdtemp(prefix=3D"oeqa-signing-")
+@@ -34,7 +53,7 @@ class Signing(OESelftestTestCase):
+         nsysroot =3D get_bb_var("RECIPE_SYSROOT_NATIVE", "gnupg-native")
 =20
-         # Sign in chunks
-         for i in range(0, len(files), sign_chunk):
--            subprocess.check_output(shlex.split(cmd + ' '.join(files[i:i+s=
-ign_chunk])), stderr=3Dsubprocess.STDOUT)
-+            with bb.utils.fileslocked([self.sign_lock]):
-+                subprocess.check_output(shlex.split(cmd + ' '.join(files[i=
-:i+sign_chunk])), stderr=3Dsubprocess.STDOUT)
+         with open(os.path.join(self.gpg_dir, "gpg-agent.conf"), "w") as f:
+-            f.write("auto-expand-secmem\n")
++            f.write(agent_conf)
 =20
-     def detach_sign(self, input_file, keyid, passphrase_file, passphrase=
-=3DNone, armor=3DTrue, output_suffix=3DNone, use_sha256=3DFalse):
-         """Create a detached signature of a file"""
-@@ -96,8 +97,9 @@ class LocalSigner(object):
+         runCmd('gpg --batch --homedir %s --import %s %s' % (self.gpg_dir, =
+self.pub_key_path, self.secret_key_path), native_sysroot=3Dnsysroot)
+         return nsysroot
+@@ -176,6 +195,81 @@ class Signing(OESelftestTestCase):
+             # gpg: Good signature from "testuser (nocomment) <testuser@ema=
+il.com>"
+             self.assertIn('gpg: Good signature from', ret.output, 'Package=
+ signed incorrectly.')
 =20
-                 cmd +=3D [input_file]
++    def test_signing_parallel_existing_agent(self):
++        """
++        Summary:     Test parallel signing with an already running gpg-age=
+nt
++        Expected:    All signatures are created even though the running
++                     gpg-agent was started without auto-expand-secmem
++        Product:     oe-core
++        """
++        import multiprocessing
++
++        # No auto-expand-secmem; disable-scdaemon makes the failure reprod=
+ucible.
++        # (Test written with AI assistance: Kiro)
++        nsysroot =3D self.setup_gpg(agent_conf=3D"disable-scdaemon\n")
++        gpg_bindir =3D os.path.join(nsysroot, 'usr', 'bin')
++        self.add_command_to_tearDown('%s/gpgconf --homedir %s --kill gpg-a=
+gent' % (gpg_bindir, self.gpg_dir))
++        ret =3D runCmd('gpg-connect-agent --homedir %s --no-autostart "GET=
+INFO pid" /bye' % self.gpg_dir, native_sysroot=3Dnsysroot)
++        self.assertRegex(ret.output, r'(?m)^D \d+$', 'No gpg-agent running=
+ after key import')
++
++        datadir =3D tempfile.mkdtemp(prefix=3D"oeqa-signing-data-")
++        self.track_for_cleanup(datadir)
++        files =3D []
++        for i in range(64):
++            path =3D os.path.join(datadir, 'file%d' % i)
++            with open(path, 'wb') as f:
++                f.write(os.urandom(4096))
++            files.append(path)
++
++        gpg_bin =3D os.path.join(gpg_bindir, 'gpg')
++        tmpdir =3D get_bb_var('TMPDIR')
++        with multiprocessing.get_context('fork').Pool(32) as pool:
++            errors =3D pool.map(detach_sign_worker, [(gpg_bin, self.gpg_di=
+r, tmpdir, f, None) for f in files])
++        errors =3D [e for e in errors if e]
++        self.assertEqual(errors, [], '%d of %d parallel signatures failed'=
+ % (len(errors), len(files)))
++
++        for f in files:
++            runCmd('gpg --homedir %s --verify %s.sig %s' % (self.gpg_dir, =
+f, f), native_sysroot=3Dnsysroot)
++
++    def test_signing_serialize_option(self):
++        """
++        Summary:     Test that GPG_SIGN_SERIALIZE controls the signing loc=
+k
++        Expected:    With "0" signing completes while the lock is held; by
++                     default signing waits until the lock is released
++        Product:     oe-core
++        """
++        import multiprocessing
++
++        nsysroot =3D self.setup_gpg()
++        gpg_bindir =3D os.path.join(nsysroot, 'usr', 'bin')
++        self.add_command_to_tearDown('%s/gpgconf --homedir %s --kill gpg-a=
+gent' % (gpg_bindir, self.gpg_dir))
++        gpg_bin =3D os.path.join(gpg_bindir, 'gpg')
++
++        tmpdir =3D tempfile.mkdtemp(prefix=3D"oeqa-signing-tmpdir-")
++        self.track_for_cleanup(tmpdir)
++        args =3D {}
++        for serialize in ("0", None):
++            path =3D os.path.join(tmpdir, 'file-%s' % serialize)
++            with open(path, 'wb') as f:
++                f.write(os.urandom(4096))
++            args[serialize] =3D ((gpg_bin, self.gpg_dir, tmpdir, path, ser=
+ialize),)
++
++        # Fork the workers before taking the lock so they don't inherit it
++        with multiprocessing.get_context('fork').Pool(2) as pool:
++            lock =3D bb.utils.lockfile(os.path.join(tmpdir, 'gpg-sign.lock=
+'))
++            try:
++                optout =3D pool.apply_async(detach_sign_worker, args["0"])
++                optout.wait(timeout=3D60)
++                self.assertTrue(optout.ready(), 'Signing with GPG_SIGN_SER=
+IALIZE =3D "0" waited for the lock')
++                self.assertIsNone(optout.get(), 'Signing with GPG_SIGN_SER=
+IALIZE =3D "0" failed')
++                default =3D pool.apply_async(detach_sign_worker, args[None=
+])
++                default.wait(timeout=3D10)
++                self.assertFalse(default.ready(), 'Default signing did not=
+ wait for the lock')
++            finally:
++                bb.utils.unlockfile(lock)
++            default.wait(timeout=3D60)
++            self.assertTrue(default.ready(), 'Default signing did not fini=
+sh after the lock was released')
++            self.assertIsNone(default.get(), 'Default signing failed after=
+ the lock was released')
 =20
--                job =3D subprocess.Popen(cmd, stdin=3Dsubprocess.PIPE, std=
-err=3Dsubprocess.PIPE)
--                (_, stderr) =3D job.communicate(passphrase.encode("utf-8")=
-)
-+                with bb.utils.fileslocked([self.sign_lock]):
-+                    job =3D subprocess.Popen(cmd, stdin=3Dsubprocess.PIPE,=
- stderr=3Dsubprocess.PIPE)
-+                    (_, stderr) =3D job.communicate(passphrase.encode("utf=
--8"))
+ class LockedSignatures(OESelftestTestCase):
 =20
-                 if job.returncode:
-                     bb.fatal("GPG exited with code %d: %s" % (job.returnco=
-de, stderr.decode("utf-8")))
