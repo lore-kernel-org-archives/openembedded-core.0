@@ -1,41 +1,40 @@
-Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.31392.1796196164515531267
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.31391.1796196164493792583
  for <openembedded-core@lists.openembedded.org>;
  Tue, 01 Dec 2026 23:22:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=gKUuO1zT;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=WtjSLzbg;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a235a26040-ef1bd75b-eec4-43e5-935f-5e8c373d8501-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=oQ92YpcH;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=XA+Z+HAH;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a235a26053-ddd0900b-10c5-46c1-a737-29b7c8430913-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796196163;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=m8guzoaSLsg7VVPRicyDGBaqiVuVS1khQW4UauIuwVI=;
-	b=gKUuO1zT/doHrVTJC6PujRQIKUIq/2e5Wn0boYSZ2Qfa3fMMLPVCWhpbKK/Wu81j
-	Csshf2kkRfslEB/7a8UwVllYx4qTwYQcR1ZzQa+y+AbqkaTMh7qr6Bf/VA+umSFY2Q7
-	OCz0NQQtP+o4cW6roAo8KuJjwWh3d+FvthOHy/8M=
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=7fRdm/n9DkrqObR++aOvpYp50TEEO+enI/ebFd++k0s=;
+	b=oQ92YpcH3HKKTsvGiMk2Tb5Rx6M+TuFLDnqrrq7WlGFsdj6HtYdhevJ/MhSUg4QZ
+	giJJwdGhtxbLcs7Ai3meVmYNEeoZLnRj5SMu19dLRQ3Y9ObiAr3sMHbHFm7wdi9JgPk
+	wEH2k1VpwrvnHAOeAw3QYgbGXyq53ub7xfIC1aWo=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796196163;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=m8guzoaSLsg7VVPRicyDGBaqiVuVS1khQW4UauIuwVI=;
-	b=WtjSLzbgom17qqk9Fvtb8sV6gfk74tJ+ifsfeQHSFGFkowPVgYbCCstSF/wMJz4m
-	WHe8S+tjIM7xnIiGM/+vRKI3SYpBxUiJvG0X0Qf6DROBbqtDocM/zQLjVM3VJpMRCJQ
-	6tsb2OhA9rkkTx4GbH84UYWZ4YKZ4jzbdXyF+qGA=
-Content-Type: multipart/mixed; boundary="===============0270559889972932278=="
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=7fRdm/n9DkrqObR++aOvpYp50TEEO+enI/ebFd++k0s=;
+	b=XA+Z+HAH42+xNA0mNqfEHnFbpkZTpWw8qZiRn5aLTZ2ATHB21BuiqsAnkfz01hJg
+	K7m6j34El/Z3u+4y76TvyjZjJGX8i03v/1DXEhXdPRcWHSxiIteKHpifJg6xtjDbPD6
+	bp5zn6kXWLmaTxncl40WAhWCZ8viWvkuPwhmsFNo=
+Content-Type: multipart/mixed; boundary="===============0554798914148199225=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Tim Orling <tim.orling@konsulko.com>
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-bcrypt: upgrading to 5.1.0 SUCCEEDED
-Message-ID: <010101a235a26040-ef1bd75b-eec4-43e5-935f-5e8c373d8501-000000@us-west-2.amazonses.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] wpa-supplicant: upgrading to 2.12.1 SUCCEEDED
+Message-ID: <010101a235a26053-ddd0900b-10c5-46c1-a737-29b7c8430913-000000@us-west-2.amazonses.com>
 Date: Wed, 2 Dec 2026 07:22:43 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.02-54.240.27.192
+X-SES-Outgoing: 2026.12.02-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 07:22:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251791
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251793
 
---===============0270559889972932278==
+--===============0554798914148199225==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +42,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-bcrypt* to *5.1.0* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *wpa-supplicant* to *2.12.1* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-python3-bcrypt-upgrade-5.0.0-5.1.0.patch
+    - apply the patch: git am 0001-wpa-supplicant-upgrade-2.12-2.12.1.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,632 +63,1604 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 07bb4da15cba86ef5390fed519f1fff65247fd9d Mon Sep 17 00:00:00 2001
+From 3759ebfad10b202cdec9e87f07002222e9082f85 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 2 Dec 2026 05:55:14 +0000
-Subject: [PATCH] python3-bcrypt: upgrade 5.0.0 -> 5.1.0
+Date: Wed, 2 Dec 2026 05:50:30 +0000
+Subject: [PATCH] wpa-supplicant: upgrade 2.12 -> 2.12.1
 
-Changelog
-=========
-
-5.1.0
------
-
-5.0.0
------
-
-4.3.0
------
-
-4.2.1
------
-
-4.2.0
------
-
-4.1.3
------
-
-4.1.2
------
-
-4.1.1
------
-
-4.1.0
------
-
-4.0.1
------
-
-4.0.0
------
-
-3.2.2
------
-
-3.2.1
------
-
-3.2.0
------
-
-3.1.7
------
-
-3.1.6
------
-
-3.1.5
------
-
-3.1.4
------
-
-3.1.3
------
-
-3.1.2
------
-
-3.1.1
------
-
-3.1.0
------
-
-3.0.0
------
-
-2.0.0
------
+2026-12-02 - v2.12.1
 ---
- .../python/python3-bcrypt-crates.inc          | 144 ++++++++----------
- ...crypt_5.0.0.bb => python3-bcrypt_5.1.0.bb} |   2 +-
- 2 files changed, 67 insertions(+), 79 deletions(-)
- rename meta/recipes-devtools/python/{python3-bcrypt_5.0.0.bb => python3-bcrypt_5.1.0.bb} (87%)
+ .../{wpa-supplicant_2.12.bb => wpa-supplicant_2.12.1.bb}        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-connectivity/wpa-supplicant/{wpa-supplicant_2.12.bb => wpa-supplicant_2.12.1.bb} (98%)
 
-diff --git a/meta/recipes-devtools/python/python3-bcrypt-crates.inc b/meta/recipes-devtools/python/python3-bcrypt-crates.inc
-index bf6ee26cbf..abd0936dc9 100644
---- a/meta/recipes-devtools/python/python3-bcrypt-crates.inc
-+++ b/meta/recipes-devtools/python/python3-bcrypt-crates.inc
-@@ -2,89 +2,77 @@
+diff --git a/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb b/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb
+similarity index 98%
+rename from meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb
+rename to meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb
+index 516699df46..0692258a1c 100644
+--- a/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.bb
++++ b/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb
+@@ -15,7 +15,7 @@ SRC_URI = "http://w1.fi/releases/wpa_supplicant-${PV}.tar.gz \
+            file://wpa_supplicant.conf-sane \
+            file://99_wpa_supplicant \
+            "
+-SRC_URI[sha256sum] = "08e23937e16d0155e55cab2b51f51fbe10d80a1aa91c4e15442645059b737ef6"
++SRC_URI[sha256sum] = "0685fa6cdc89e22e0c90d94f6ae90b12c8f52dbfc41178d61336950e3c8d23da"
  
- # from src/_bcrypt/Cargo.lock
- SRC_URI += " \
--    crate://crates.io/autocfg/1.5.0 \
--    crate://crates.io/base64/0.22.1 \
--    crate://crates.io/bcrypt/0.17.1 \
--    crate://crates.io/bcrypt-pbkdf/0.10.0 \
--    crate://crates.io/block-buffer/0.10.4 \
--    crate://crates.io/blowfish/0.9.1 \
-+    crate://crates.io/base64/0.23.1 \
-+    crate://crates.io/bcrypt/0.19.3 \
-+    crate://crates.io/bcrypt-pbkdf/0.11.0 \
-+    crate://crates.io/block-buffer/0.12.1 \
-+    crate://crates.io/blowfish/0.10.0 \
-     crate://crates.io/byteorder/1.5.0 \
--    crate://crates.io/cfg-if/1.0.3 \
--    crate://crates.io/cipher/0.4.4 \
--    crate://crates.io/cpufeatures/0.2.17 \
--    crate://crates.io/crypto-common/0.1.6 \
--    crate://crates.io/digest/0.10.7 \
--    crate://crates.io/generic-array/0.14.7 \
--    crate://crates.io/getrandom/0.3.3 \
-+    crate://crates.io/cfg-if/1.0.5 \
-+    crate://crates.io/cipher/0.5.2 \
-+    crate://crates.io/cmov/0.5.4 \
-+    crate://crates.io/cpufeatures/0.3.1 \
-+    crate://crates.io/crypto-common/0.2.2 \
-+    crate://crates.io/ctutils/0.4.2 \
-+    crate://crates.io/digest/0.11.3 \
-+    crate://crates.io/getrandom/0.4.3 \
-     crate://crates.io/heck/0.5.0 \
--    crate://crates.io/indoc/2.0.6 \
--    crate://crates.io/inout/0.1.4 \
--    crate://crates.io/libc/0.2.176 \
--    crate://crates.io/memoffset/0.9.1 \
--    crate://crates.io/once_cell/1.21.3 \
--    crate://crates.io/pbkdf2/0.12.2 \
--    crate://crates.io/portable-atomic/1.11.1 \
--    crate://crates.io/proc-macro2/1.0.101 \
--    crate://crates.io/pyo3/0.26.0 \
--    crate://crates.io/pyo3-build-config/0.26.0 \
--    crate://crates.io/pyo3-ffi/0.26.0 \
--    crate://crates.io/pyo3-macros/0.26.0 \
--    crate://crates.io/pyo3-macros-backend/0.26.0 \
--    crate://crates.io/quote/1.0.40 \
--    crate://crates.io/r-efi/5.3.0 \
--    crate://crates.io/sha2/0.10.9 \
-+    crate://crates.io/hybrid-array/0.4.15 \
-+    crate://crates.io/inout/0.2.5 \
-+    crate://crates.io/libc/0.2.191 \
-+    crate://crates.io/once_cell/1.21.4 \
-+    crate://crates.io/pbkdf2/0.13.0 \
-+    crate://crates.io/portable-atomic/1.15.0 \
-+    crate://crates.io/proc-macro2/1.0.107 \
-+    crate://crates.io/pyo3/0.30.1 \
-+    crate://crates.io/pyo3-build-config/0.30.1 \
-+    crate://crates.io/pyo3-ffi/0.30.1 \
-+    crate://crates.io/pyo3-macros/0.30.1 \
-+    crate://crates.io/pyo3-macros-backend/0.30.1 \
-+    crate://crates.io/quote/1.0.47 \
-+    crate://crates.io/r-efi/6.0.0 \
-+    crate://crates.io/sha2/0.11.0 \
-     crate://crates.io/subtle/2.6.1 \
--    crate://crates.io/syn/2.0.106 \
--    crate://crates.io/target-lexicon/0.13.3 \
--    crate://crates.io/typenum/1.18.0 \
--    crate://crates.io/unicode-ident/1.0.19 \
--    crate://crates.io/unindent/0.2.4 \
--    crate://crates.io/version_check/0.9.5 \
--    crate://crates.io/wasi/0.14.7+wasi-0.2.4 \
--    crate://crates.io/wasip2/1.0.1+wasi-0.2.4 \
--    crate://crates.io/wit-bindgen/0.46.0 \
--    crate://crates.io/zeroize/1.8.1 \
-+    crate://crates.io/syn/3.0.9 \
-+    crate://crates.io/target-lexicon/0.13.5 \
-+    crate://crates.io/typenum/1.20.1 \
-+    crate://crates.io/unicode-ident/1.0.27 \
-+    crate://crates.io/zeroize/1.9.1 \
- "
- 
--SRC_URI[autocfg-1.5.0.sha256sum] = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
--SRC_URI[base64-0.22.1.sha256sum] = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
--SRC_URI[bcrypt-0.17.1.sha256sum] = "abaf6da45c74385272ddf00e1ac074c7d8a6c1a1dda376902bd6a427522a8b2c"
--SRC_URI[bcrypt-pbkdf-0.10.0.sha256sum] = "6aeac2e1fe888769f34f05ac343bbef98b14d1ffb292ab69d4608b3abc86f2a2"
--SRC_URI[block-buffer-0.10.4.sha256sum] = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
--SRC_URI[blowfish-0.9.1.sha256sum] = "e412e2cd0f2b2d93e02543ceae7917b3c70331573df19ee046bcbc35e45e87d7"
-+SRC_URI[base64-0.23.1.sha256sum] = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
-+SRC_URI[bcrypt-0.19.3.sha256sum] = "a0cd0bd35a28836d528d2b58ad499bc3c5641d59379421b1be9eeb0c2f2b912a"
-+SRC_URI[bcrypt-pbkdf-0.11.0.sha256sum] = "144e573728da132683b9488acd528274c790e07fc06ff81ee29f9d8f8b1041e0"
-+SRC_URI[block-buffer-0.12.1.sha256sum] = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+SRC_URI[blowfish-0.10.0.sha256sum] = "62ce3946557b35e71d1bbe07ec385073ce9eda05043f95de134eb578fcf1a298"
- SRC_URI[byteorder-1.5.0.sha256sum] = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
--SRC_URI[cfg-if-1.0.3.sha256sum] = "2fd1289c04a9ea8cb22300a459a72a385d7c73d3259e2ed7dcb2af674838cfa9"
--SRC_URI[cipher-0.4.4.sha256sum] = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
--SRC_URI[cpufeatures-0.2.17.sha256sum] = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
--SRC_URI[crypto-common-0.1.6.sha256sum] = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
--SRC_URI[digest-0.10.7.sha256sum] = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
--SRC_URI[generic-array-0.14.7.sha256sum] = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
--SRC_URI[getrandom-0.3.3.sha256sum] = "26145e563e54f2cadc477553f1ec5ee650b00862f0a58bcd12cbdc5f0ea2d2f4"
-+SRC_URI[cfg-if-1.0.5.sha256sum] = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
-+SRC_URI[cipher-0.5.2.sha256sum] = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
-+SRC_URI[cmov-0.5.4.sha256sum] = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
-+SRC_URI[cpufeatures-0.3.1.sha256sum] = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-+SRC_URI[crypto-common-0.2.2.sha256sum] = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
-+SRC_URI[ctutils-0.4.2.sha256sum] = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
-+SRC_URI[digest-0.11.3.sha256sum] = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
-+SRC_URI[getrandom-0.4.3.sha256sum] = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
- SRC_URI[heck-0.5.0.sha256sum] = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
--SRC_URI[indoc-2.0.6.sha256sum] = "f4c7245a08504955605670dbf141fceab975f15ca21570696aebe9d2e71576bd"
--SRC_URI[inout-0.1.4.sha256sum] = "879f10e63c20629ecabbb64a8010319738c66a5cd0c29b02d63d272b03751d01"
--SRC_URI[libc-0.2.176.sha256sum] = "58f929b4d672ea937a23a1ab494143d968337a5f47e56d0815df1e0890ddf174"
--SRC_URI[memoffset-0.9.1.sha256sum] = "488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a"
--SRC_URI[once_cell-1.21.3.sha256sum] = "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"
--SRC_URI[pbkdf2-0.12.2.sha256sum] = "f8ed6a7761f76e3b9f92dfb0a60a6a6477c61024b775147ff0973a02653abaf2"
--SRC_URI[portable-atomic-1.11.1.sha256sum] = "f84267b20a16ea918e43c6a88433c2d54fa145c92a811b5b047ccbe153674483"
--SRC_URI[proc-macro2-1.0.101.sha256sum] = "89ae43fd86e4158d6db51ad8e2b80f313af9cc74f5c0e03ccb87de09998732de"
--SRC_URI[pyo3-0.26.0.sha256sum] = "7ba0117f4212101ee6544044dae45abe1083d30ce7b29c4b5cbdfa2354e07383"
--SRC_URI[pyo3-build-config-0.26.0.sha256sum] = "4fc6ddaf24947d12a9aa31ac65431fb1b851b8f4365426e182901eabfb87df5f"
--SRC_URI[pyo3-ffi-0.26.0.sha256sum] = "025474d3928738efb38ac36d4744a74a400c901c7596199e20e45d98eb194105"
--SRC_URI[pyo3-macros-0.26.0.sha256sum] = "2e64eb489f22fe1c95911b77c44cc41e7c19f3082fc81cce90f657cdc42ffded"
--SRC_URI[pyo3-macros-backend-0.26.0.sha256sum] = "100246c0ecf400b475341b8455a9213344569af29a3c841d29270e53102e0fcf"
--SRC_URI[quote-1.0.40.sha256sum] = "1885c039570dc00dcb4ff087a89e185fd56bae234ddc7f056a945bf36467248d"
--SRC_URI[r-efi-5.3.0.sha256sum] = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
--SRC_URI[sha2-0.10.9.sha256sum] = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
-+SRC_URI[hybrid-array-0.4.15.sha256sum] = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
-+SRC_URI[inout-0.2.5.sha256sum] = "3b5cf4372d022092674a83b8febf5865f7a573cc0c5baec5e49c879b6a20978f"
-+SRC_URI[libc-0.2.191.sha256sum] = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
-+SRC_URI[once_cell-1.21.4.sha256sum] = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
-+SRC_URI[pbkdf2-0.13.0.sha256sum] = "112d82ceb8c5bf524d9af484d4e4970c9fd5a0cc15ba14ad93dccd28873b0629"
-+SRC_URI[portable-atomic-1.15.0.sha256sum] = "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
-+SRC_URI[proc-macro2-1.0.107.sha256sum] = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
-+SRC_URI[pyo3-0.30.1.sha256sum] = "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4"
-+SRC_URI[pyo3-build-config-0.30.1.sha256sum] = "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700"
-+SRC_URI[pyo3-ffi-0.30.1.sha256sum] = "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4"
-+SRC_URI[pyo3-macros-0.30.1.sha256sum] = "c46d2e5862c7bb8207e3b639f713dda3c499933444784154c11d013c5a691b60"
-+SRC_URI[pyo3-macros-backend-0.30.1.sha256sum] = "38b89f066f2ae72a2aef52d1537ca2fcd104440ebfadee06e97aa90738a25b9b"
-+SRC_URI[quote-1.0.47.sha256sum] = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
-+SRC_URI[r-efi-6.0.0.sha256sum] = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
-+SRC_URI[sha2-0.11.0.sha256sum] = "446ba717509524cb3f22f17ecc096f10f4822d76ab5c0b9822c5f9c284e825f4"
- SRC_URI[subtle-2.6.1.sha256sum] = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
--SRC_URI[syn-2.0.106.sha256sum] = "ede7c438028d4436d71104916910f5bb611972c5cfd7f89b8300a8186e6fada6"
--SRC_URI[target-lexicon-0.13.3.sha256sum] = "df7f62577c25e07834649fc3b39fafdc597c0a3527dc1c60129201ccfcbaa50c"
--SRC_URI[typenum-1.18.0.sha256sum] = "1dccffe3ce07af9386bfd29e80c0ab1a8205a2fc34e4bcd40364df902cfa8f3f"
--SRC_URI[unicode-ident-1.0.19.sha256sum] = "f63a545481291138910575129486daeaf8ac54aee4387fe7906919f7830c7d9d"
--SRC_URI[unindent-0.2.4.sha256sum] = "7264e107f553ccae879d21fbea1d6724ac785e8c3bfc762137959b5802826ef3"
--SRC_URI[version_check-0.9.5.sha256sum] = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
--SRC_URI[wasi-0.14.7+wasi-0.2.4.sha256sum] = "883478de20367e224c0090af9cf5f9fa85bed63a95c1abf3afc5c083ebc06e8c"
--SRC_URI[wasip2-1.0.1+wasi-0.2.4.sha256sum] = "0562428422c63773dad2c345a1882263bbf4d65cf3f42e90921f787ef5ad58e7"
--SRC_URI[wit-bindgen-0.46.0.sha256sum] = "f17a85883d4e6d00e8a97c586de764dabcc06133f7f1d55dce5cdc070ad7fe59"
--SRC_URI[zeroize-1.8.1.sha256sum] = "ced3678a2879b30306d323f4542626697a464a97c0a07c9aebf7ebca65cd4dde"
-+SRC_URI[syn-3.0.9.sha256sum] = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
-+SRC_URI[target-lexicon-0.13.5.sha256sum] = "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca"
-+SRC_URI[typenum-1.20.1.sha256sum] = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
-+SRC_URI[unicode-ident-1.0.27.sha256sum] = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-+SRC_URI[zeroize-1.9.1.sha256sum] = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
-diff --git a/meta/recipes-devtools/python/python3-bcrypt_5.0.0.bb b/meta/recipes-devtools/python/python3-bcrypt_5.1.0.bb
-similarity index 87%
-rename from meta/recipes-devtools/python/python3-bcrypt_5.0.0.bb
-rename to meta/recipes-devtools/python/python3-bcrypt_5.1.0.bb
-index 51b7edef8c..ea7db5a281 100644
---- a/meta/recipes-devtools/python/python3-bcrypt_5.0.0.bb
-+++ b/meta/recipes-devtools/python/python3-bcrypt_5.1.0.bb
-@@ -6,7 +6,7 @@ HOMEPAGE = "https://pypi.org/project/bcrypt/"
- DEPENDS += "python3-cffi-native python3-wheel-native"
- LDFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'ptest', '-fuse-ld=bfd', '', d)}"
- 
--SRC_URI[sha256sum] = "f748f7c2d6fd375cc93d3fba7ef4a9e3a092421b8dbf34d8d4dc06be9492dfdd"
-+SRC_URI[sha256sum] = "2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77"
- 
- inherit pypi python_setuptools3_rust cargo-update-recipe-crates ptest-python-pytest
+ S = "${UNPACKDIR}/wpa_supplicant-${PV}"
  
 -- 
 2.47.1
 
 
---===============0270559889972932278==
-Content-Type: application/octet-stream
+--===============0554798914148199225==
+Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-python3-bcrypt-upgrade-5.0.0-5.1.0.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="bitbake-output-qemuarm_musl.txt"
 
-RnJvbSAwN2JiNGRhMTVjYmE4NmVmNTM5MGZlZDUxOWYxZmZmNjUyNDdmZDlkIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgMiBEZWMgMjAyNiAwNTo1NToxNCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
-dGhvbjMtYmNyeXB0OiB1cGdyYWRlIDUuMC4wIC0+IDUuMS4wCgpDaGFuZ2Vsb2cKPT09PT09PT09
-Cgo1LjEuMAotLS0tLQoKNS4wLjAKLS0tLS0KCjQuMy4wCi0tLS0tCgo0LjIuMQotLS0tLQoKNC4y
-LjAKLS0tLS0KCjQuMS4zCi0tLS0tCgo0LjEuMgotLS0tLQoKNC4xLjEKLS0tLS0KCjQuMS4wCi0t
-LS0tCgo0LjAuMQotLS0tLQoKNC4wLjAKLS0tLS0KCjMuMi4yCi0tLS0tCgozLjIuMQotLS0tLQoK
-My4yLjAKLS0tLS0KCjMuMS43Ci0tLS0tCgozLjEuNgotLS0tLQoKMy4xLjUKLS0tLS0KCjMuMS40
-Ci0tLS0tCgozLjEuMwotLS0tLQoKMy4xLjIKLS0tLS0KCjMuMS4xCi0tLS0tCgozLjEuMAotLS0t
-LQoKMy4wLjAKLS0tLS0KCjIuMC4wCi0tLS0tCi0tLQogLi4uL3B5dGhvbi9weXRob24zLWJjcnlw
-dC1jcmF0ZXMuaW5jICAgICAgICAgIHwgMTQ0ICsrKysrKysrLS0tLS0tLS0tLQogLi4uY3J5cHRf
-NS4wLjAuYmIgPT4gcHl0aG9uMy1iY3J5cHRfNS4xLjAuYmJ9IHwgICAyICstCiAyIGZpbGVzIGNo
-YW5nZWQsIDY3IGluc2VydGlvbnMoKyksIDc5IGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVj
-aXBlcy1kZXZ0b29scy9weXRob24ve3B5dGhvbjMtYmNyeXB0XzUuMC4wLmJiID0+IHB5dGhvbjMt
-YmNyeXB0XzUuMS4wLmJifSAoODclKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29s
-cy9weXRob24vcHl0aG9uMy1iY3J5cHQtY3JhdGVzLmluYyBiL21ldGEvcmVjaXBlcy1kZXZ0b29s
-cy9weXRob24vcHl0aG9uMy1iY3J5cHQtY3JhdGVzLmluYwppbmRleCBiZjZlZTI2Y2JmLi5hYmQw
-OTM2ZGM5IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMt
-YmNyeXB0LWNyYXRlcy5pbmMKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRo
-b24zLWJjcnlwdC1jcmF0ZXMuaW5jCkBAIC0yLDg5ICsyLDc3IEBACiAKICMgZnJvbSBzcmMvX2Jj
-cnlwdC9DYXJnby5sb2NrCiBTUkNfVVJJICs9ICIgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL2F1
-dG9jZmcvMS41LjAgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL2Jhc2U2NC8wLjIyLjEgXAotICAg
-IGNyYXRlOi8vY3JhdGVzLmlvL2JjcnlwdC8wLjE3LjEgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlv
-L2JjcnlwdC1wYmtkZi8wLjEwLjAgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL2Jsb2NrLWJ1ZmZl
-ci8wLjEwLjQgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL2Jsb3dmaXNoLzAuOS4xIFwKKyAgICBj
-cmF0ZTovL2NyYXRlcy5pby9iYXNlNjQvMC4yMy4xIFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9i
-Y3J5cHQvMC4xOS4zIFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9iY3J5cHQtcGJrZGYvMC4xMS4w
-IFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9ibG9jay1idWZmZXIvMC4xMi4xIFwKKyAgICBjcmF0
-ZTovL2NyYXRlcy5pby9ibG93ZmlzaC8wLjEwLjAgXAogICAgIGNyYXRlOi8vY3JhdGVzLmlvL2J5
-dGVvcmRlci8xLjUuMCBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8vY2ZnLWlmLzEuMC4zIFwKLSAg
-ICBjcmF0ZTovL2NyYXRlcy5pby9jaXBoZXIvMC40LjQgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlv
-L2NwdWZlYXR1cmVzLzAuMi4xNyBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8vY3J5cHRvLWNvbW1v
-bi8wLjEuNiBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8vZGlnZXN0LzAuMTAuNyBcCi0gICAgY3Jh
-dGU6Ly9jcmF0ZXMuaW8vZ2VuZXJpYy1hcnJheS8wLjE0LjcgXAotICAgIGNyYXRlOi8vY3JhdGVz
-LmlvL2dldHJhbmRvbS8wLjMuMyBcCisgICAgY3JhdGU6Ly9jcmF0ZXMuaW8vY2ZnLWlmLzEuMC41
-IFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9jaXBoZXIvMC41LjIgXAorICAgIGNyYXRlOi8vY3Jh
-dGVzLmlvL2Ntb3YvMC41LjQgXAorICAgIGNyYXRlOi8vY3JhdGVzLmlvL2NwdWZlYXR1cmVzLzAu
-My4xIFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9jcnlwdG8tY29tbW9uLzAuMi4yIFwKKyAgICBj
-cmF0ZTovL2NyYXRlcy5pby9jdHV0aWxzLzAuNC4yIFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9k
-aWdlc3QvMC4xMS4zIFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9nZXRyYW5kb20vMC40LjMgXAog
-ICAgIGNyYXRlOi8vY3JhdGVzLmlvL2hlY2svMC41LjAgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlv
-L2luZG9jLzIuMC42IFwKLSAgICBjcmF0ZTovL2NyYXRlcy5pby9pbm91dC8wLjEuNCBcCi0gICAg
-Y3JhdGU6Ly9jcmF0ZXMuaW8vbGliYy8wLjIuMTc2IFwKLSAgICBjcmF0ZTovL2NyYXRlcy5pby9t
-ZW1vZmZzZXQvMC45LjEgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL29uY2VfY2VsbC8xLjIxLjMg
-XAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL3Bia2RmMi8wLjEyLjIgXAotICAgIGNyYXRlOi8vY3Jh
-dGVzLmlvL3BvcnRhYmxlLWF0b21pYy8xLjExLjEgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL3By
-b2MtbWFjcm8yLzEuMC4xMDEgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL3B5bzMvMC4yNi4wIFwK
-LSAgICBjcmF0ZTovL2NyYXRlcy5pby9weW8zLWJ1aWxkLWNvbmZpZy8wLjI2LjAgXAotICAgIGNy
-YXRlOi8vY3JhdGVzLmlvL3B5bzMtZmZpLzAuMjYuMCBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8v
-cHlvMy1tYWNyb3MvMC4yNi4wIFwKLSAgICBjcmF0ZTovL2NyYXRlcy5pby9weW8zLW1hY3Jvcy1i
-YWNrZW5kLzAuMjYuMCBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8vcXVvdGUvMS4wLjQwIFwKLSAg
-ICBjcmF0ZTovL2NyYXRlcy5pby9yLWVmaS81LjMuMCBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8v
-c2hhMi8wLjEwLjkgXAorICAgIGNyYXRlOi8vY3JhdGVzLmlvL2h5YnJpZC1hcnJheS8wLjQuMTUg
-XAorICAgIGNyYXRlOi8vY3JhdGVzLmlvL2lub3V0LzAuMi41IFwKKyAgICBjcmF0ZTovL2NyYXRl
-cy5pby9saWJjLzAuMi4xOTEgXAorICAgIGNyYXRlOi8vY3JhdGVzLmlvL29uY2VfY2VsbC8xLjIx
-LjQgXAorICAgIGNyYXRlOi8vY3JhdGVzLmlvL3Bia2RmMi8wLjEzLjAgXAorICAgIGNyYXRlOi8v
-Y3JhdGVzLmlvL3BvcnRhYmxlLWF0b21pYy8xLjE1LjAgXAorICAgIGNyYXRlOi8vY3JhdGVzLmlv
-L3Byb2MtbWFjcm8yLzEuMC4xMDcgXAorICAgIGNyYXRlOi8vY3JhdGVzLmlvL3B5bzMvMC4zMC4x
-IFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9weW8zLWJ1aWxkLWNvbmZpZy8wLjMwLjEgXAorICAg
-IGNyYXRlOi8vY3JhdGVzLmlvL3B5bzMtZmZpLzAuMzAuMSBcCisgICAgY3JhdGU6Ly9jcmF0ZXMu
-aW8vcHlvMy1tYWNyb3MvMC4zMC4xIFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby9weW8zLW1hY3Jv
-cy1iYWNrZW5kLzAuMzAuMSBcCisgICAgY3JhdGU6Ly9jcmF0ZXMuaW8vcXVvdGUvMS4wLjQ3IFwK
-KyAgICBjcmF0ZTovL2NyYXRlcy5pby9yLWVmaS82LjAuMCBcCisgICAgY3JhdGU6Ly9jcmF0ZXMu
-aW8vc2hhMi8wLjExLjAgXAogICAgIGNyYXRlOi8vY3JhdGVzLmlvL3N1YnRsZS8yLjYuMSBcCi0g
-ICAgY3JhdGU6Ly9jcmF0ZXMuaW8vc3luLzIuMC4xMDYgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlv
-L3RhcmdldC1sZXhpY29uLzAuMTMuMyBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8vdHlwZW51bS8x
-LjE4LjAgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL3VuaWNvZGUtaWRlbnQvMS4wLjE5IFwKLSAg
-ICBjcmF0ZTovL2NyYXRlcy5pby91bmluZGVudC8wLjIuNCBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMu
-aW8vdmVyc2lvbl9jaGVjay8wLjkuNSBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8vd2FzaS8wLjE0
-Ljcrd2FzaS0wLjIuNCBcCi0gICAgY3JhdGU6Ly9jcmF0ZXMuaW8vd2FzaXAyLzEuMC4xK3dhc2kt
-MC4yLjQgXAotICAgIGNyYXRlOi8vY3JhdGVzLmlvL3dpdC1iaW5kZ2VuLzAuNDYuMCBcCi0gICAg
-Y3JhdGU6Ly9jcmF0ZXMuaW8vemVyb2l6ZS8xLjguMSBcCisgICAgY3JhdGU6Ly9jcmF0ZXMuaW8v
-c3luLzMuMC45IFwKKyAgICBjcmF0ZTovL2NyYXRlcy5pby90YXJnZXQtbGV4aWNvbi8wLjEzLjUg
-XAorICAgIGNyYXRlOi8vY3JhdGVzLmlvL3R5cGVudW0vMS4yMC4xIFwKKyAgICBjcmF0ZTovL2Ny
-YXRlcy5pby91bmljb2RlLWlkZW50LzEuMC4yNyBcCisgICAgY3JhdGU6Ly9jcmF0ZXMuaW8vemVy
-b2l6ZS8xLjkuMSBcCiAiCiAKLVNSQ19VUklbYXV0b2NmZy0xLjUuMC5zaGEyNTZzdW1dID0gImMw
-ODYwNmY4YzNjYmY0Y2U2ZWM4ZTI4ZmIwMDE0YTJjMDg2NzA4ZmU5NTRlYWE4ODUzODRhNjE2NTE3
-MmU3ZTgiCi1TUkNfVVJJW2Jhc2U2NC0wLjIyLjEuc2hhMjU2c3VtXSA9ICI3MmIzMjU0ZjE2MjUx
-YTgzODFhYTEyZTQwZTNjNGQyZjAxOTlmOGM2NTA4ZmJlY2I5ZDkxZjU3NWUwZmJiOGM2IgotU1JD
-X1VSSVtiY3J5cHQtMC4xNy4xLnNoYTI1NnN1bV0gPSAiYWJhZjZkYTQ1Yzc0Mzg1MjcyZGRmMDBl
-MWFjMDc0YzdkOGE2YzFhMWRkYTM3NjkwMmJkNmE0Mjc1MjJhOGIyYyIKLVNSQ19VUklbYmNyeXB0
-LXBia2RmLTAuMTAuMC5zaGEyNTZzdW1dID0gIjZhZWFjMmUxZmU4ODg3NjlmMzRmMDVhYzM0M2Ji
-ZWY5OGIxNGQxZmZiMjkyYWI2OWQ0NjA4YjNhYmM4NmYyYTIiCi1TUkNfVVJJW2Jsb2NrLWJ1ZmZl
-ci0wLjEwLjQuc2hhMjU2c3VtXSA9ICIzMDc4Yzc2MjliNjJkM2YwNDM5NTE3ZmEzOTQ5OTZhY2Fj
-YzVjYmM5MWM1YTIwZDhjNjU4ZTc3YWJkNTAzYTcxIgotU1JDX1VSSVtibG93ZmlzaC0wLjkuMS5z
-aGEyNTZzdW1dID0gImU0MTJlMmNkMGYyYjJkOTNlMDI1NDNjZWFlNzkxN2IzYzcwMzMxNTczZGYx
-OWVlMDQ2YmNiYzM1ZTQ1ZTg3ZDciCitTUkNfVVJJW2Jhc2U2NC0wLjIzLjEuc2hhMjU2c3VtXSA9
-ICJhYzA3Y2RlY2Y5OTA1MWQ5YTUyMzhiODBmMzVhZjMyY2RlYmE1YjMzNmU1NWQ5NTdiMzE4YjUw
-MTM3ZTE4ZGE1IgorU1JDX1VSSVtiY3J5cHQtMC4xOS4zLnNoYTI1NnN1bV0gPSAiYTBjZDBiZDM1
-YTI4ODM2ZDUyOGQyYjU4YWQ0OTliYzNjNTY0MWQ1OTM3OTQyMWIxYmU5ZWViMGMyZjJiOTEyYSIK
-K1NSQ19VUklbYmNyeXB0LXBia2RmLTAuMTEuMC5zaGEyNTZzdW1dID0gIjE0NGU1NzM3MjhkYTEz
-MjY4M2I5NDg4YWNkNTI4Mjc0Yzc5MGUwN2ZjMDZmZjgxZWUyOWY5ZDhmOGIxMDQxZTAiCitTUkNf
-VVJJW2Jsb2NrLWJ1ZmZlci0wLjEyLjEuc2hhMjU2c3VtXSA9ICJkMmY2YzdkYmU5NWE2ZWQ2N2Fk
-OWYxOGU1N2RhZjkzYTJmMDM0YzUyNGI5OWZkMmI3NmQxOGZkZmViNjY2MGFhIgorU1JDX1VSSVti
-bG93ZmlzaC0wLjEwLjAuc2hhMjU2c3VtXSA9ICI2MmNlMzk0NjU1N2IzNWU3MWQxYmJlMDdlYzM4
-NTA3M2NlOWVkYTA1MDQzZjk1ZGUxMzRlYjU3OGZjZjFhMjk4IgogU1JDX1VSSVtieXRlb3JkZXIt
-MS41LjAuc2hhMjU2c3VtXSA9ICIxZmQwZjI1ODQxNDZmNmYyZWY0ODA4NTA1MDg4NmFjZjM1M2Jl
-ZmY3MzA1ZWJkMWFlNjk1MDBlMjdjNjdmNjRiIgotU1JDX1VSSVtjZmctaWYtMS4wLjMuc2hhMjU2
-c3VtXSA9ICIyZmQxMjg5YzA0YTllYThjYjIyMzAwYTQ1OWE3MmEzODVkN2M3M2QzMjU5ZTJlZDdk
-Y2IyYWY2NzQ4MzhjZmE5IgotU1JDX1VSSVtjaXBoZXItMC40LjQuc2hhMjU2c3VtXSA9ICI3NzNm
-M2I5YWY2NDQ0N2QyY2U5ODUwMzMwYzQ3MzUxNTAxNGFhMjM1ZTZhNzgzYjAyZGI4MWZmMzllNGEz
-ZGFkIgotU1JDX1VSSVtjcHVmZWF0dXJlcy0wLjIuMTcuc2hhMjU2c3VtXSA9ICI1OWVkNTgzOGVl
-YmIyNmEyYmIyZTU4ZjZkNWI1MzE2OTg5YWU5ZDA4YmFiMTBlMGU2ZDEwM2U2NTZkMWIwMjgwIgot
-U1JDX1VSSVtjcnlwdG8tY29tbW9uLTAuMS42LnNoYTI1NnN1bV0gPSAiMWJmYjEyNTAyZjNmYzQ2
-Y2NhMWJiNTFhYzI4ZGY5ZDYxOGQ4MTNjZGMzZDJmMjViOWZlNzc1YTM0YWYyNmJiMyIKLVNSQ19V
-UklbZGlnZXN0LTAuMTAuNy5zaGEyNTZzdW1dID0gIjllZDlhMjgxZjdiYzliNzU3NmU2MTQ2OGJh
-NjE1YTY2YTVjOGNmZGZmNDI0MjBhNzBhYTgyNzAxYTNiMWUyOTIiCi1TUkNfVVJJW2dlbmVyaWMt
-YXJyYXktMC4xNC43LnNoYTI1NnN1bV0gPSAiODU2NDljYTUxZmQ3MjI3MmQ3ODIxYWRhZjI3NGFk
-OTFjMjg4Mjc3NzEzZDljMTg4MjBkODQ5OWE3ZmY2OWU5YSIKLVNSQ19VUklbZ2V0cmFuZG9tLTAu
-My4zLnNoYTI1NnN1bV0gPSAiMjYxNDVlNTYzZTU0ZjJjYWRjNDc3NTUzZjFlYzVlZTY1MGIwMDg2
-MmYwYTU4YmNkMTJjYmRjNWYwZWEyZDJmNCIKK1NSQ19VUklbY2ZnLWlmLTEuMC41LnNoYTI1NnN1
-bV0gPSAiNGU3NjQ4MTc1YjQ1YTlhNDg1MzZkNjc2ZjY4ZDkxODI3MDY5OTEwMmFhOGRhYjU0OTZk
-ZjA2OTA0YzkxNDYwMCIKK1NSQ19VUklbY2lwaGVyLTAuNS4yLnNoYTI1NnN1bV0gPSAiZThjZjJh
-MmM5M2NkNzA0ODc3YzA4NTgzNTZlZDAzNDgwZmYzMDFlZTk1MGI0M2YxY2JlNDU3M2IwODhiZmE2
-YyIKK1NSQ19VUklbY21vdi0wLjUuNC5zaGEyNTZzdW1dID0gIjBjOWVhMGFjMjRiYzM5N2FiM2M5
-ODU4M2EzYzliYTc0ZmE1NmIwOWE0NDQ5YmJlMTcyYjliMWRkYjAxNjAyN2EiCitTUkNfVVJJW2Nw
-dWZlYXR1cmVzLTAuMy4xLnNoYTI1NnN1bV0gPSAiNWNhMjhiMGFlMzExNWI4ODQ2NjBkYjQxMThk
-ODAzNzkxZmQ2NzU2YjZlODhmMzljMGYzZjc4NTkwNjBkNzU2NiIKK1NSQ19VUklbY3J5cHRvLWNv
-bW1vbi0wLjIuMi5zaGEyNTZzdW1dID0gImNlNmU0Yzk2MWQ2Y2Q2YzlhODZkYjQxODM4NzQyNWU4
-YmRlYWYwNWIzYzhiYzE0MTFlNmRjYTRjMjUyZjE0NTMiCitTUkNfVVJJW2N0dXRpbHMtMC40LjIu
-c2hhMjU2c3VtXSA9ICI3ZDU1MTVhMzgzNDE0MWRlOWVhZmI5NzE3YWQzOWVlYTgyNDdiNTY3NGU2
-MDY2YzQwNGU4YzRiMzY1ZDJhMjllIgorU1JDX1VSSVtkaWdlc3QtMC4xMS4zLnNoYTI1NnN1bV0g
-PSAiZjFkZDZkYmI1ODQxOTM3OTQwNzgxODY2ZmExMjgxYTFmZjdiZDNiZjgyNzA5MTQ0MDg3OWY5
-OTk0OTgzZDVjMiIKK1NSQ19VUklbZ2V0cmFuZG9tLTAuNC4zLnNoYTI1NnN1bV0gPSAiMzAwZTg4
-M2Q3NTZiMmU0ZWM5NGUwMjc5MWYzOWIwNGI1MjIyNzYxMzg4NTJjZmM0MWQ5ZmI3ZTkwNDEwNjA5
-OSIKIFNSQ19VUklbaGVjay0wLjUuMC5zaGEyNTZzdW1dID0gIjIzMDRlMDA5ODNmODdmZmIzOGI1
-NWI0NDRiNWUzYjYwYTg4NGI1ZDMwYzBmY2E3ZDgyZmUzMzQ0OWJiZTU1ZWEiCi1TUkNfVVJJW2lu
-ZG9jLTIuMC42LnNoYTI1NnN1bV0gPSAiZjRjNzI0NWEwODUwNDk1NTYwNTY3MGRiZjE0MWZjZWFi
-OTc1ZjE1Y2EyMTU3MDY5NmFlYmU5ZDJlNzE1NzZiZCIKLVNSQ19VUklbaW5vdXQtMC4xLjQuc2hh
-MjU2c3VtXSA9ICI4NzlmMTBlNjNjMjA2MjllY2FiYmI2NGE4MDEwMzE5NzM4YzY2YTVjZDBjMjli
-MDJkNjNkMjcyYjAzNzUxZDAxIgotU1JDX1VSSVtsaWJjLTAuMi4xNzYuc2hhMjU2c3VtXSA9ICI1
-OGY5MjliNGQ2NzJlYTkzN2EyM2ExYWI0OTQxNDNkOTY4MzM3YTVmNDdlNTZkMDgxNWRmMWUwODkw
-ZGRmMTc0IgotU1JDX1VSSVttZW1vZmZzZXQtMC45LjEuc2hhMjU2c3VtXSA9ICI0ODgwMTZiZmFl
-NDU3YjAzNmQ5OTYwOTJmNmNiNDQ4Njc3NjExY2U0NDQ5ZTk3MGNlYWY0MjY5NTIwM2YyMThhIgot
-U1JDX1VSSVtvbmNlX2NlbGwtMS4yMS4zLnNoYTI1NnN1bV0gPSAiNDJmNWUxNWM5OTUzYzVlNGNj
-Y2VlYjJlNzM4MmE3MTY0ODJjMzQ1MTUzMTVmN2IwMzUzMmI4YjRlODM5M2QyZCIKLVNSQ19VUklb
-cGJrZGYyLTAuMTIuMi5zaGEyNTZzdW1dID0gImY4ZWQ2YTc3NjFmNzZlM2I5ZjkyZGZiMGE2MGE2
-YTY0NzdjNjEwMjRiNzc1MTQ3ZmYwOTczYTAyNjUzYWJhZjIiCi1TUkNfVVJJW3BvcnRhYmxlLWF0
-b21pYy0xLjExLjEuc2hhMjU2c3VtXSA9ICJmODQyNjdiMjBhMTZlYTkxOGU0M2M2YTg4NDMzYzJk
-NTRmYTE0NWM5MmE4MTFiNWIwNDdjY2JlMTUzNjc0NDgzIgotU1JDX1VSSVtwcm9jLW1hY3JvMi0x
-LjAuMTAxLnNoYTI1NnN1bV0gPSAiODlhZTQzZmQ4NmU0MTU4ZDZkYjUxYWQ4ZTJiODBmMzEzYWY5
-Y2M3NGY1YzBlMDNjY2I4N2RlMDk5OTg3MzJkZSIKLVNSQ19VUklbcHlvMy0wLjI2LjAuc2hhMjU2
-c3VtXSA9ICI3YmEwMTE3ZjQyMTIxMDFlZTY1NDQwNDRkYWU0NWFiZTEwODNkMzBjZTdiMjljNGI1
-Y2JkZmEyMzU0ZTA3MzgzIgotU1JDX1VSSVtweW8zLWJ1aWxkLWNvbmZpZy0wLjI2LjAuc2hhMjU2
-c3VtXSA9ICI0ZmM2ZGRhZjI0OTQ3ZDEyYTlhYTMxYWM2NTQzMWZiMWI4NTFiOGY0MzY1NDI2ZTE4
-MjkwMWVhYmZiODdkZjVmIgotU1JDX1VSSVtweW8zLWZmaS0wLjI2LjAuc2hhMjU2c3VtXSA9ICIw
-MjU0NzRkMzkyODczOGVmYjM4YWMzNmQ0NzQ0YTc0YTQwMGM5MDFjNzU5NjE5OWUyMGU0NWQ5OGVi
-MTk0MTA1IgotU1JDX1VSSVtweW8zLW1hY3Jvcy0wLjI2LjAuc2hhMjU2c3VtXSA9ICIyZTY0ZWI0
-ODlmMjJmZTFjOTU5MTFiNzdjNDRjYzQxZTdjMTlmMzA4MmZjODFjY2U5MGY2NTdjZGM0MmZmZGVk
-IgotU1JDX1VSSVtweW8zLW1hY3Jvcy1iYWNrZW5kLTAuMjYuMC5zaGEyNTZzdW1dID0gIjEwMDI0
-NmMwZWNmNDAwYjQ3NTM0MWI4NDU1YTkyMTMzNDQ1NjlhZjI5YTNjODQxZDI5MjcwZTUzMTAyZTBm
-Y2YiCi1TUkNfVVJJW3F1b3RlLTEuMC40MC5zaGEyNTZzdW1dID0gIjE4ODVjMDM5NTcwZGMwMGRj
-YjRmZjA4N2E4OWUxODVmZDU2YmFlMjM0ZGRjN2YwNTZhOTQ1YmYzNjQ2NzI0OGQiCi1TUkNfVVJJ
-W3ItZWZpLTUuMy4wLnNoYTI1NnN1bV0gPSAiNjljZGIzNGMxNThjZWIyODhkZjExZTE4YjRiZDM5
-ZGU5OTRmNjY1N2Q4Mzg0N2JkZmZkYmQ3ZjM0Njc1NGIwZiIKLVNSQ19VUklbc2hhMi0wLjEwLjku
-c2hhMjU2c3VtXSA9ICJhNzUwN2Q4MTk3NjlkMDFhMzY1YWI3MDc3OTRhNDA4NDM5MmM4MjRmNTRh
-N2E2YTc4NjJmOGMzZDA4OTJiMjgzIgorU1JDX1VSSVtoeWJyaWQtYXJyYXktMC40LjE1LnNoYTI1
-NnN1bV0gPSAiMjdmODY0ZjEwZGZiNTY3MjVjZTVjZTU0NzJiYzUyMjUyYzhmOTNhNGFiODYzMjcx
-MjJjZWJmNjJjNWY1OWExNyIKK1NSQ19VUklbaW5vdXQtMC4yLjUuc2hhMjU2c3VtXSA9ICIzYjVj
-ZjQzNzJkMDIyMDkyNjc0YTgzYjhmZWJmNTg2NWY3YTU3M2NjMGM1YmFlYzVlNDljODc5YjZhMjA5
-NzhmIgorU1JDX1VSSVtsaWJjLTAuMi4xOTEuc2hhMjU2c3VtXSA9ICI2NWNkODdjOWE2ZDYwNTM2
-NTgwYjMxNmFkOTg1NzI2MTA0NzMwYTUxNTFjOTk4NDVmMjQ5MDQyOGVmOTEyNDBhIgorU1JDX1VS
-SVtvbmNlX2NlbGwtMS4yMS40LnNoYTI1NnN1bV0gPSAiOWY3YzNlNGJlYjMzZjg1ZDQ1YWUzZTNh
-MTc5MjE4NTcwNmM4ZTE2ZDA0MzIzOGM1OTMzMzFjYzdjZDMxM2I1MCIKK1NSQ19VUklbcGJrZGYy
-LTAuMTMuMC5zaGEyNTZzdW1dID0gIjExMmQ4MmNlYjhjNWJmNTI0ZDlhZjQ4NGQ0ZTQ5NzBjOWZk
-NWEwY2MxNWJhMTRhZDkzZGNjZDI4ODczYjA2MjkiCitTUkNfVVJJW3BvcnRhYmxlLWF0b21pYy0x
-LjE1LjAuc2hhMjU2c3VtXSA9ICIwNWM4YjYzZThkOTYwOWRiMzg3ZjAzMjQ5MThmODFkNjhmZTI3
-NzQ4ZjA4NGVmMDkyZmIzNTk1NGQwNTM5YTg1IgorU1JDX1VSSVtwcm9jLW1hY3JvMi0xLjAuMTA3
-LnNoYTI1NnN1bV0gPSAiOTg1ZTdlYzliYjc0NWU2Y2U2NTM1YjU0NGQ4NGQ2Y2Q2ZjdhZDhiZDcx
-MWMzOTg5MzhhZTk4M2I5MWE3NjZkOSIKK1NSQ19VUklbcHlvMy0wLjMwLjEuc2hhMjU2c3VtXSA9
-ICIyMjljYTEzYjhhMTViYjBkMTQ4N2I4MWFiOTc1YmZjZDk3NTEzNDE2NDk5YTgzMTIwMTFiNjAz
-NmU0MmUwZGU0IgorU1JDX1VSSVtweW8zLWJ1aWxkLWNvbmZpZy0wLjMwLjEuc2hhMjU2c3VtXSA9
-ICI3MDEzMGUyYjZkZDFlZTU4OWE4Nzg4MDI2YTQyOTU2MWNhNWM0MGZhN2EyZmE3OTE0YzIyODJl
-ZGRhZTI0NzAwIgorU1JDX1VSSVtweW8zLWZmaS0wLjMwLjEuc2hhMjU2c3VtXSA9ICI1ZTdmZjcz
-YzU1NWMyODZkMjEyZDRjZTdlNWZiZGE4NDVhOTczYzRmNjFiZDVmMTYwZjVmMmMzYzJhMDRkMWM0
-IgorU1JDX1VSSVtweW8zLW1hY3Jvcy0wLjMwLjEuc2hhMjU2c3VtXSA9ICJjNDZkMmU1ODYyYzdi
-YjgyMDdlM2I2MzlmNzEzZGRhM2M0OTk5MzM0NDQ3ODQxNTRjMTFkMDEzYzVhNjkxYjYwIgorU1JD
-X1VSSVtweW8zLW1hY3Jvcy1iYWNrZW5kLTAuMzAuMS5zaGEyNTZzdW1dID0gIjM4Yjg5ZjA2NmYy
-YWU3MmEyYWVmNTJkMTUzN2NhMmZjZDEwNDQ0MGViZmFkZWUwNmU5N2FhOTA3MzhhMjViOWIiCitT
-UkNfVVJJW3F1b3RlLTEuMC40Ny5zaGEyNTZzdW1dID0gIjFmYmY0ZGIxNDJhNDczYThkODBjMjZi
-YmYxODQ1NGVkNDU4YmY4ZDI2YzgyMTljMzMxZGFlY2ZkYmQwNzkwMDEiCitTUkNfVVJJW3ItZWZp
-LTYuMC4wLnNoYTI1NnN1bV0gPSAiZjhkY2M5YzdkNTJhODExNjk3ZDIxNTFjNzAxZTBkMDg5NTZm
-OTJiMGUyNDEzNmNmNGNmMjdiNTdhNmEwZDliZiIKK1NSQ19VUklbc2hhMi0wLjExLjAuc2hhMjU2
-c3VtXSA9ICI0NDZiYTcxNzUwOTUyNGNiM2YyMmYxN2VjYzA5NmYxMGY0ODIyZDc2YWI1YzBiOTgy
-MmM1ZjljMjg0ZTgyNWY0IgogU1JDX1VSSVtzdWJ0bGUtMi42LjEuc2hhMjU2c3VtXSA9ICIxM2My
-YmRkZWNjNTdiMzg0ZGVlMTg2NTIzNThmYjIzMTcyZmFjYjhhMmM1MWNjYzEwZDc0YzE1N2JkZWEz
-MjkyIgotU1JDX1VSSVtzeW4tMi4wLjEwNi5zaGEyNTZzdW1dID0gImVkZTdjNDM4MDI4ZDQ0MzZk
-NzExMDQ5MTY5MTBmNWJiNjExOTcyYzVjZmQ3Zjg5YjgzMDBhODE4NmU2ZmFkYTYiCi1TUkNfVVJJ
-W3RhcmdldC1sZXhpY29uLTAuMTMuMy5zaGEyNTZzdW1dID0gImRmN2Y2MjU3N2MyNWUwNzgzNDY0
-OWZjM2IzOWZhZmRjNTk3YzBhMzUyN2RjMWM2MDEyOTIwMWNjZmNiYWE1MGMiCi1TUkNfVVJJW3R5
-cGVudW0tMS4xOC4wLnNoYTI1NnN1bV0gPSAiMWRjY2ZmZTNjZTA3YWY5Mzg2YmZkMjllODBjMGFi
-MWE4MjA1YTJmYzM0ZTRiY2Q0MDM2NGRmOTAyY2ZhOGYzZiIKLVNSQ19VUklbdW5pY29kZS1pZGVu
-dC0xLjAuMTkuc2hhMjU2c3VtXSA9ICJmNjNhNTQ1NDgxMjkxMTM4OTEwNTc1MTI5NDg2ZGFlYWY4
-YWM1NGFlZTQzODdmZTc5MDY5MTlmNzgzMGM3ZDlkIgotU1JDX1VSSVt1bmluZGVudC0wLjIuNC5z
-aGEyNTZzdW1dID0gIjcyNjRlMTA3ZjU1M2NjYWU4NzlkMjFmYmVhMWQ2NzI0YWM3ODVlOGMzYmZj
-NzYyMTM3OTU5YjU4MDI4MjZlZjMiCi1TUkNfVVJJW3ZlcnNpb25fY2hlY2stMC45LjUuc2hhMjU2
-c3VtXSA9ICIwYjkyOGYzM2Q5NzVmYzZhZDlmODZjOGYyODM4NTNhZDI2YmRkNWIxMGI3ZjE1NDJh
-YTJmYTE1ZTIyODkxMDVhIgotU1JDX1VSSVt3YXNpLTAuMTQuNyt3YXNpLTAuMi40LnNoYTI1NnN1
-bV0gPSAiODgzNDc4ZGUyMDM2N2UyMjRjMDA5MGFmOWNmNWY5ZmE4NWJlZDYzYTk1YzFhYmYzYWZj
-NWMwODNlYmMwNmU4YyIKLVNSQ19VUklbd2FzaXAyLTEuMC4xK3dhc2ktMC4yLjQuc2hhMjU2c3Vt
-XSA9ICIwNTYyNDI4NDIyYzYzNzczZGFkMmMzNDVhMTg4MjI2M2JiZjRkNjVjZjNmNDJlOTA5MjFm
-Nzg3ZWY1YWQ1OGU3IgotU1JDX1VSSVt3aXQtYmluZGdlbi0wLjQ2LjAuc2hhMjU2c3VtXSA9ICJm
-MTdhODU4ODNkNGU2ZDAwZThhOTdjNTg2ZGU3NjRkYWJjYzA2MTMzZjdmMWQ1NWRjZTVjZGMwNzBh
-ZDdmZTU5IgotU1JDX1VSSVt6ZXJvaXplLTEuOC4xLnNoYTI1NnN1bV0gPSAiY2VkMzY3OGEyODc5
-YjMwMzA2ZDMyM2Y0NTQyNjI2Njk3YTQ2NGE5N2MwYTA3YzlhZWJmN2ViY2E2NWNkNGRkZSIKK1NS
-Q19VUklbc3luLTMuMC45LnNoYTI1NnN1bV0gPSAiZDc4YzhkZWU0YzdiZjBlMTQ2NzMwOTcyNTZm
-ZWQ2MTQyY2U5ZDNiODVhNDA4MTg5ZDA3NDgyNDQyMTQ1ODIzYiIKK1NSQ19VUklbdGFyZ2V0LWxl
-eGljb24tMC4xMy41LnNoYTI1NnN1bV0gPSAiYWRiNjkzNWE2ZjVjMjAxNzBlZWNlYjFhMzgzNWE0
-OWUxMmUxOWQ3OTJmNmRkMzQ0Y2NjNzZhOTg1Y2E1YTZjYSIKK1NSQ19VUklbdHlwZW51bS0xLjIw
-LjEuc2hhMjU2c3VtXSA9ICJiNmY1ZTg3MGJlNmMzYjM3MWI3N2ZlMGVlMGJhZmI4NTlmYTQ5NjRi
-NDQwNGMyN2RlMWQzODAwNDNjNGRkYTIwIgorU1JDX1VSSVt1bmljb2RlLWlkZW50LTEuMC4yNy5z
-aGEyNTZzdW1dID0gImEyYzc1NGQ2YzMzNzk1YTFjMzI0NzI3NDI4ZTVhN2RlZGI1YjA2MTk1Zjk4
-OTBiZGJjYmE3NjBkM2UyNDY1NjMiCitTUkNfVVJJW3plcm9pemUtMS45LjEuc2hhMjU2c3VtXSA9
-ICJlMTMwODQzOTJjNWU0YmMzNzE5MDNlMjkzNWE1ZWFlZWQyNDkwNWE3NTExMzU2Yjg4MzgzNWUx
-OGE3OGY2ODc5IgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRo
-b24zLWJjcnlwdF81LjAuMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9u
-My1iY3J5cHRfNS4xLjAuYmIKc2ltaWxhcml0eSBpbmRleCA4NyUKcmVuYW1lIGZyb20gbWV0YS9y
-ZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWJjcnlwdF81LjAuMC5iYgpyZW5hbWUgdG8g
-bWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWJjcnlwdF81LjEuMC5iYgppbmRl
-eCA1MWI3ZWRlZjhjLi5lYTdkYjVhMjgxIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9v
-bHMvcHl0aG9uL3B5dGhvbjMtYmNyeXB0XzUuMC4wLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0
-b29scy9weXRob24vcHl0aG9uMy1iY3J5cHRfNS4xLjAuYmIKQEAgLTYsNyArNiw3IEBAIEhPTUVQ
-QUdFID0gImh0dHBzOi8vcHlwaS5vcmcvcHJvamVjdC9iY3J5cHQvIgogREVQRU5EUyArPSAicHl0
-aG9uMy1jZmZpLW5hdGl2ZSBweXRob24zLXdoZWVsLW5hdGl2ZSIKIExERkxBR1MgKz0gIiR7QGJi
-LnV0aWxzLmNvbnRhaW5zKCdESVNUUk9fRkVBVFVSRVMnLCAncHRlc3QnLCAnLWZ1c2UtbGQ9YmZk
-JywgJycsIGQpfSIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gImY3NDhmN2MyZDZmZDM3NWNjOTNk
-M2ZiYTdlZjRhOWUzYTA5MjQyMWI4ZGJmMzRkOGQ0ZGMwNmJlOTQ5MmRmZGQiCitTUkNfVVJJW3No
-YTI1NnN1bV0gPSAiMmFmNjYzMzgxZDVmODg0NmIwNWIwNWIzNzVlYzZmODZmNmQ0ODM5OTBmNGI5
-MDJlOTVjZjI4N2VkODZhOGU3NyIKIAogaW5oZXJpdCBweXBpIHB5dGhvbl9zZXR1cHRvb2xzM19y
-dXN0IGNhcmdvLXVwZGF0ZS1yZWNpcGUtY3JhdGVzIHB0ZXN0LXB5dGhvbi1weXRlc3QKIAotLSAK
-Mi40Ny4xCgo=
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 963 .bb files complete (0 cached, 963 parsed). 2014 targets, 66 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
 
---===============0270559889972932278==
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "arm-poky-linux-musleabi"
+MACHINE              = "qemuarm"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-40ff4872371f6f497e5459dadc86677cdd7b17ec"
+TUNE_FEATURES        = "arm vfp cortexa15 neon thumb callconvention-hard"
+meta                 = "tmp-auh-upgrades:40ff4872371f6f497e5459dadc86677cdd7b17ec"
+meta-yocto-bsp       
+meta-poky            = "master:6ee74fbbe3a36dabb7f8f85ee10691eaf8aa3252"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 454 Local 324 Mirrors 0 Missed 130 Current 310 (71% match, 82% complete)
+done.
+Removing 4 stale sstate objects for arch allarch...done.
+NOTE: Executing Tasks
+NOTE: Running setscene task 329 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_package_write_rpm_setscene)
+NOTE: Running setscene task 332 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_package_write_deb_setscene)
+NOTE: Running setscene task 341 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_package_write_ipk_setscene)
+NOTE: Running setscene task 363 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 377 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_populate_lic_setscene)
+NOTE: Running setscene task 395 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 397 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 406 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 407 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.20.4.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 409 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 410 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 428 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 431 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 434 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 442 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_package_write_rpm_setscene: Started
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_package_write_deb_setscene: Started
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_package_write_ipk_setscene: Started
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_create_spdx_setscene: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_create_spdx_setscene: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe update-rc.d-0.8+git-r0: task do_create_spdx_setscene: Started
+NOTE: recipe base-files-3.0.14-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_populate_lic_setscene: Started
+NOTE: recipe initscripts-1.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe shadow-4.20.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libpcre2-10.49-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe util-linux-2.42.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_package_write_rpm_setscene: Succeeded
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_package_write_deb_setscene: Succeeded
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_package_write_ipk_setscene: Succeeded
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe shadow-sysroot-4.6-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 447 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/wireless-regdb/wireless-regdb_2026.09.03.bb:do_packagedata_setscene)
+NOTE: recipe python3-3.15.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe update-rc.d-0.8+git-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 448 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 449 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 450 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe base-files-3.0.14-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe initscripts-1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_populate_lic_setscene: Succeeded
+NOTE: Running setscene task 451 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 452 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_create_spdx_setscene)
+NOTE: recipe shadow-4.20.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 454 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.20.4.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe libpcre2-10.49-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 455 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_create_spdx_setscene)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 457 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_recipe_qa_setscene)
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_packagedata_setscene: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe util-linux-2.42.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 458 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 459 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 460 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_create_spdx_setscene)
+NOTE: recipe base-passwd-3.6.8-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe update-rc.d-0.8+git-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 465 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.20.4.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 466 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.20.4.bb:do_packagedata_setscene)
+NOTE: Running setscene task 468 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_packagedata_setscene)
+NOTE: recipe base-passwd-3.6.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-3.15.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe initscripts-1.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 469 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_create_spdx_setscene)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe update-rc.d-native-0.8+git-r0: task do_create_spdx_setscene: Started
+NOTE: recipe shadow-4.20.4-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe acl-2.4.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe wireless-regdb-2026.09.03-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 471 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_create_spdx_setscene)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 472 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 473 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_packagedata_setscene)
+NOTE: recipe libcap-ng-0.9.6-r0: task do_create_spdx_setscene: Started
+NOTE: recipe initscripts-1.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 475 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_create_spdx_setscene)
+NOTE: recipe shadow-4.20.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe shadow-4.20.4-r0: task do_packagedata_setscene: Started
+NOTE: recipe libpam-1.7.3-r0: task do_create_spdx_setscene: Started
+NOTE: recipe initscripts-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe shadow-sysroot-4.6-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe util-linux-2.42.4-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 477 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 478 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_create_spdx_setscene)
+NOTE: recipe update-rc.d-native-0.8+git-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe xz-5.8.4-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 479 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe shadow-4.20.4-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 480 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_create_spdx_setscene)
+NOTE: recipe acl-2.4.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe update-rc.d-0.8+git-r0: task do_packagedata_setscene: Started
+NOTE: Running setscene task 482 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_create_spdx_setscene)
+NOTE: recipe zstd-1.6.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libcap-ng-0.9.6-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 483 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_create_spdx_setscene)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe util-linux-2.42.4-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 484 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe initscripts-1.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe libpam-1.7.3-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 485 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 486 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_create_spdx_setscene)
+NOTE: recipe initscripts-1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_create_spdx_setscene: Started
+NOTE: recipe xz-5.8.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 490 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe shadow-4.20.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libedit-20260512-3.1-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 491 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_create_spdx_setscene)
+NOTE: recipe zstd-1.6.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe update-rc.d-0.8+git-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 492 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe libffi-3.8.2-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 494 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 495 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe gdbm-1.26-r0: task do_create_spdx_setscene: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 496 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_packagedata_setscene)
+NOTE: recipe zlib-1.4-r0: task do_create_spdx_setscene: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 497 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe openssl-4.1.0-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 498 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_create_spdx_setscene)
+NOTE: recipe libedit-20260512-3.1-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe acl-2.4.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe shadow-4.20.4-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 500 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 501 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_spdx_setscene)
+NOTE: recipe base-files-3.0.14-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe python3-3.15.2-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe attr-2.6.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libffi-3.8.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe initscripts-1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 508 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe base-passwd-3.6.8-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 509 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe expat-2.11.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe gdbm-1.26-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 511 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe base-passwd-3.6.8-r0: task do_packagedata_setscene: Started
+NOTE: recipe zlib-1.4-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 521 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_packagedata_setscene)
+NOTE: recipe acl-2.4.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe bash-completion-2.18.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe base-files-3.0.14-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 522 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe openssl-4.1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 533 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_packagedata_setscene)
+NOTE: Running setscene task 534 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.20.4.bb:do_recipe_qa_setscene)
+NOTE: recipe libpam-1.7.3-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe ncurses-6.6-r0: task do_create_spdx_setscene: Started
+NOTE: recipe python3-3.15.2-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 537 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 538 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe base-passwd-3.6.8-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe expat-2.11.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 539 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_recipe_qa_setscene)
+NOTE: recipe acl-2.4.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe xorgproto-native-2026.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 541 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe update-rc.d-native-0.8+git-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe libcap-ng-0.9.6-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe acl-2.4.0-r0: task do_packagedata_setscene: Started
+NOTE: Running setscene task 542 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe bash-completion-2.18.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 543 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_recipe_qa_setscene)
+NOTE: recipe libpam-1.7.3-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 544 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe shadow-4.20.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe initscripts-1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe ncurses-6.6-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe util-linux-2.42.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 546 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe util-linux-2.42.4-r0: task do_packagedata_setscene: Started
+NOTE: recipe gdbm-1.26-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe update-rc.d-native-0.8+git-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe libcap-ng-0.9.6-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 547 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 548 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe acl-2.4.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe initscripts-1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 552 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_spdx_setscene)
+NOTE: recipe shadow-4.20.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 553 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe xorgproto-native-2026.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 559 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe zlib-1.4-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 561 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 563 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe gdbm-1.26-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 565 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe acl-2.4.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe openssl-4.1.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 568 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe update-rc.d-0.8+git-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 573 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 577 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_packagedata_setscene)
+NOTE: recipe xz-5.8.4-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 581 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe util-linux-2.42.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 582 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_spdx_setscene)
+NOTE: recipe libffi-3.8.2-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe zlib-1.4-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe gobject-introspection-native-1.86.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libedit-20260512-3.1-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 585 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_packagedata_setscene)
+NOTE: recipe zstd-1.6.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe openssl-4.1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 587 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe xz-5.8.4-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 593 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_recipe_qa_setscene)
+NOTE: recipe expat-2.11.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx_setscene: Started
+NOTE: Running setscene task 596 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe python3-3.15.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libffi-3.8.2-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libedit-20260512-3.1-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 597 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 601 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_recipe_qa_setscene)
+NOTE: recipe python3-3.15.2-r0: task do_packagedata_setscene: Started
+NOTE: recipe zstd-1.6.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 602 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe bzip2-1.0.8-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_packagedata_setscene: Started
+NOTE: Running task 661 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_recipe_qa)
+NOTE: recipe bash-completion-2.18.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe attr-2.6.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe expat-2.11.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 612 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_spdx_setscene)
+NOTE: Running task 716 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_write_config)
+NOTE: recipe gobject-introspection-native-1.86.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe xorgproto-native-2026.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libpcre2-10.49-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: Running task 742 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_recipe_qa)
+NOTE: Running task 746 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_recipe_qa)
+NOTE: recipe base-passwd-3.6.8-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe acl-2.4.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe bash-completion-2.18.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_recipe_qa: Started
+NOTE: Running task 748 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_recipe_qa)
+NOTE: recipe attr-2.6.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 749 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_recipe_qa)
+NOTE: recipe xorgproto-native-2026.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe libpcre2-10.49-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 615 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_recipe_qa_setscene)
+NOTE: recipe base-passwd-3.6.8-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 616 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_recipe_qa_setscene)
+NOTE: recipe acl-2.4.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 775 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_recipe_qa)
+NOTE: Running task 782 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_write_config)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_write_config: Started
+NOTE: Running task 789 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_write_config)
+NOTE: recipe libcheck-0.15.2-r0: task do_recipe_qa: Started
+NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_recipe_qa: Started
+NOTE: Running setscene task 617 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe xorgproto-2026.1-r0: task do_recipe_qa: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_write_config: Succeeded
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_recipe_qa: Started
+NOTE: Running setscene task 618 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe attr-2.6.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libpcre2-10.49-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_recipe_qa: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 619 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_spdx_setscene)
+NOTE: recipe python3-3.15.2-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_write_config: Started
+NOTE: Running setscene task 621 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_packagedata_setscene)
+NOTE: recipe python3-3.15.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_write_config: Started
+NOTE: Running setscene task 622 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_populate_sysroot_setscene)
+NOTE: recipe util-linux-2.42.4-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 623 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_packagedata_setscene)
+NOTE: recipe attr-2.6.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 624 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe libpcre2-10.49-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 625 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_write_config: Succeeded
+NOTE: Running setscene task 626 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_write_config: Succeeded
+NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 627 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 628 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_packagedata_setscene)
+NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe xz-5.8.4-r0: task do_packagedata_setscene: Started
+NOTE: recipe gdbm-1.26-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe expat-2.11.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe zstd-1.6.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libffi-3.8.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_recipe_qa: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running setscene task 629 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_recipe_qa: Succeeded
+NOTE: Running setscene task 630 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_packagedata_setscene)
+NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe xtrans-1_1.6.0-r0: task do_recipe_qa: Succeeded
+NOTE: recipe libffi-3.8.2-r0: task do_packagedata_setscene: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 631 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_packagedata_setscene)
+NOTE: Running setscene task 632 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_packagedata_setscene)
+NOTE: recipe xz-5.8.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 634 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_packagedata_setscene)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running setscene task 635 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_recipe_qa: Succeeded
+NOTE: Running setscene task 636 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe xorgproto-2026.1-r0: task do_recipe_qa: Succeeded
+NOTE: Running setscene task 637 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_packagedata_setscene)
+NOTE: recipe expat-2.11.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 638 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_packagedata_setscene)
+NOTE: recipe gdbm-1.26-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 639 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_populate_sysroot_setscene)
+NOTE: recipe libedit-20260512-3.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe zstd-1.6.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe libedit-20260512-3.1-r0: task do_packagedata_setscene: Started
+NOTE: recipe xz-5.8.4-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe openssl-4.1.0-r0: task do_packagedata_setscene: Started
+NOTE: Running setscene task 640 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe libffi-3.8.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libffi-3.8.2-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 641 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk-doc/gtk-doc_1.37.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe bzip2-1.0.8-r0: task do_packagedata_setscene: Started
+NOTE: Running setscene task 642 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe zstd-1.6.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 643 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_packagedata_setscene)
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 645 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe xz-5.8.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_packagedata_setscene: Started
+NOTE: Running setscene task 646 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe libpam-1.7.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gdbm-1.26-r0: task do_packagedata_setscene: Started
+NOTE: recipe libcap-ng-0.9.6-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe zlib-1.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libedit-20260512-3.1-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe zstd-1.6.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 647 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_packagedata_setscene)
+NOTE: recipe libcap-ng-0.9.6-r0: task do_packagedata_setscene: Started
+NOTE: Running setscene task 649 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_packagedata_setscene)
+NOTE: recipe libedit-20260512-3.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 650 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_spdx_setscene)
+NOTE: recipe bzip2-1.0.8-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 653 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_recipe_qa_setscene)
+NOTE: recipe gtk-doc-native-1.37.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe openssl-4.1.0-r0: task do_populate_sysroot_setscene: Started
+WARNING: Logfile for failed setscene task is /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/cortexa15t2hf-neon-poky-linux-musleabi/openssl/4.1.0/temp/log.do_packagedata_setscene.955095
+NOTE: recipe expat-2.11.0-r0: task do_populate_sysroot_setscene: Started
+WARNING: Setscene task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_packagedata_setscene) failed with exit code '1' - real task will be run instead
+NOTE: Running setscene task 655 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_populate_sysroot_setscene)
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 657 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 660 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_packagedata_setscene)
+NOTE: recipe libpam-1.7.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe libcap-ng-0.9.6-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 663 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 666 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 667 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_recipe_qa_setscene)
+NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libpam-1.7.3-r0: task do_packagedata_setscene: Started
+NOTE: recipe libcap-ng-0.9.6-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe gdbm-1.26-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 668 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_package_setscene)
+NOTE: recipe zlib-1.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe ncurses-6.6-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_packagedata_setscene: Started
+NOTE: recipe gtk-doc-native-1.37.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe python3-3.15.2-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe expat-2.11.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libedit-20260512-3.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe xz-5.8.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe util-linux-2.42.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe python3-3.15.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libedit-20260512-3.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe openssl-4.1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe xz-5.8.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe util-linux-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe ncurses-6.6-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 671 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 672 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 673 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 674 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 675 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_packagedata_setscene)
+NOTE: Running setscene task 676 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 681 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_packagedata_setscene)
+NOTE: Running setscene task 682 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 684 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 686 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 688 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 689 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 691 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_spdx_setscene)
+NOTE: Running setscene task 693 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_recipe_qa_setscene)
+NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe zstd-1.6.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe bash-completion-2.18.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Started
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bash-completion-2.18.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Started
+NOTE: recipe ncurses-6.6-r0: task do_packagedata_setscene: Started
+NOTE: recipe libffi-3.8.2-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe expat-2.11.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe zstd-1.6.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 694 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 695 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_recipe_qa_setscene)
+NOTE: recipe sqlite3-3_3.54.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 697 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_recipe_qa_setscene)
+NOTE: recipe bzip2-1.0.8-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libffi-3.8.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Succeeded
+NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 698 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_recipe_spdx_setscene)
+NOTE: Running task 799 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_fetch)
+NOTE: recipe expat-2.11.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe bash-completion-2.18.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running task 826 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_fetch)
+NOTE: Running task 854 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_fetch)
+NOTE: Running task 855 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_fetch)
+NOTE: Running task 856 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_fetch)
+NOTE: Running task 857 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_fetch)
+NOTE: Running task 858 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_fetch)
+NOTE: Running task 859 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_write_config)
+NOTE: recipe bash-completion-2.18.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 701 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_recipe_qa_setscene)
+NOTE: recipe libcap-ng-0.9.6-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe ncurses-6.6-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe libpam-1.7.3-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe zlib-1.4-r0: task do_recipe_qa_setscene: Started
+NOTE: Running setscene task 703 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_packagedata_setscene)
+NOTE: recipe gdbm-1.26-r0: task do_recipe_qa_setscene: Started
+NOTE: Running setscene task 705 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe libpcre2-10.49-r0: task do_fetch: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_fetch: Started
+NOTE: recipe libpcre2-10.49-r0: task do_fetch: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_fetch: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_fetch: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_fetch: Started
+NOTE: Running setscene task 708 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe libcap-ng-0.9.6-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_fetch: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_write_config: Started
+NOTE: Running setscene task 709 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe zlib-1.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gdbm-1.26-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_fetch: Succeeded
+NOTE: Running setscene task 710 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_recipe_qa_setscene)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_fetch: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_fetch: Succeeded
+NOTE: recipe bash-completion-2.18.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 711 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_recipe_qa_setscene)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_fetch: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_fetch: Succeeded
+NOTE: Running task 865 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_unpack)
+NOTE: recipe libcheck-0.15.2-r0: task do_fetch: Succeeded
+NOTE: Running task 872 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_unpack)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_fetch: Succeeded
+NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running task 878 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_unpack)
+NOTE: Running task 879 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_unpack)
+NOTE: Running task 880 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_unpack)
+NOTE: Running setscene task 712 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_recipe_spdx_setscene)
+NOTE: Running setscene task 713 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe xorgproto-2026.1-r0: task do_write_config: Succeeded
+NOTE: Running setscene task 714 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe qemu-native-11.1.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe bash-completion-2.18.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 715 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_recipe_spdx_setscene)
+NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe libpcre2-10.49-r0: task do_unpack: Started
+NOTE: recipe libpam-1.7.3-r0: task do_recipe_qa_setscene: Started
+NOTE: Running task 886 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_unpack)
+NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_unpack: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_unpack: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_unpack: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_unpack: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running setscene task 718 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_recipe_qa_setscene)
+NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Started
+NOTE: Running task 893 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_unpack)
+NOTE: recipe openssl-4.1.0-r0: task do_package_setscene: Started
+NOTE: recipe libpam-1.7.3-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_unpack: Succeeded
+NOTE: Running task 904 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_recipe_qa)
+NOTE: Running task 905 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_patch)
+NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 907 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_recipe_qa)
+NOTE: Running setscene task 720 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_recipe_qa_setscene)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe xorgproto-2026.1-r0: task do_unpack: Succeeded
+NOTE: Running task 910 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_recipe_qa)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_recipe_qa_setscene: Started
+NOTE: Running task 911 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_patch)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_unpack: Started
+NOTE: Running task 913 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_recipe_qa)
+NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
+NOTE: Running task 918 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_recipe_qa)
+NOTE: recipe xtrans-1_1.6.0-r0: task do_unpack: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_recipe_qa: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_recipe_qa: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_patch: Started
+NOTE: Running task 924 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_recipe_qa)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_recipe_qa: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_unpack: Succeeded
+NOTE: recipe xorgproto-2026.1-r0: task do_patch: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_recipe_qa: Started
+NOTE: Running task 925 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_patch)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_unpack: Succeeded
+NOTE: Running task 926 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_patch)
+NOTE: recipe libxcb-1.17.0-r0: task do_recipe_qa: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 937 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_recipe_qa)
+NOTE: recipe libice-1_1.1.2-r0: task do_recipe_qa: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_patch: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_patch: Succeeded
+NOTE: Running task 938 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_deploy_source_date_epoch)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_patch: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_recipe_qa: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_recipe_qa: Succeeded
+NOTE: recipe qemu-native-11.1.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libpcre2-10.49-r0: task do_unpack: Succeeded
+NOTE: Running task 939 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_fetch)
+NOTE: Running setscene task 721 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_populate_sysroot_setscene)
+NOTE: Running task 940 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_patch)
+NOTE: recipe libxau-1_1.0.12-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 945 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_fetch)
+NOTE: recipe xorgproto-2026.1-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_recipe_qa: Succeeded
+NOTE: recipe libice-1_1.1.2-r0: task do_recipe_qa: Succeeded
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_patch: Succeeded
+NOTE: Running task 946 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_fetch)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 947 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_fetch)
+NOTE: Running task 948 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_deploy_source_date_epoch)
+NOTE: Running task 949 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_fetch)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_fetch: Started
+NOTE: recipe libpcre2-10.49-r0: task do_patch: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_fetch: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_patch: Succeeded
+NOTE: recipe xtrans-1_1.6.0-r0: task do_patch: Succeeded
+NOTE: Running task 952 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_recipe_qa)
+NOTE: recipe libx11-1_1.8.14-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 953 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_deploy_source_date_epoch)
+NOTE: Running task 954 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_generate_toolchain_file)
+NOTE: Running task 955 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe libxau-1_1.0.12-r0: task do_fetch: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_unpack: Succeeded
+NOTE: Running task 956 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_patch)
+NOTE: recipe libxau-1_1.0.12-r0: task do_fetch: Succeeded
+NOTE: recipe glib-2.0-native-1_2.90.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_fetch: Started
+NOTE: Running task 959 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_fetch)
+NOTE: recipe libice-1_1.1.2-r0: task do_fetch: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_fetch: Succeeded
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: Running task 960 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_fetch)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_fetch: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_recipe_qa: Succeeded
+NOTE: recipe libice-1_1.1.2-r0: task do_fetch: Succeeded
+NOTE: Running task 962 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_fetch)
+NOTE: Running task 970 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_recipe_qa)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_fetch: Succeeded
+NOTE: recipe libsm-1_1.2.6-r0: task do_recipe_qa: Started
+NOTE: Running task 971 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_recipe_qa)
+NOTE: recipe libpcre2-10.49-r0: task do_patch: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_generate_toolchain_file: Started
+NOTE: Running task 973 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_unpack)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_unpack: Succeeded
+NOTE: recipe libx11-1_1.8.14-r0: task do_fetch: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_patch: Started
+NOTE: Running task 974 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_patch)
+NOTE: recipe base-files-3.0.14-r0: task do_fetch: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_fetch: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_generate_toolchain_file: Succeeded
+NOTE: Running task 975 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_unpack)
+NOTE: recipe libx11-1_1.8.14-r0: task do_fetch: Succeeded
+NOTE: recipe libxcb-1.17.0-r0: task do_fetch: Started
+NOTE: Running task 976 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_unpack)
+NOTE: Running task 977 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_unpack)
+NOTE: Running task 978 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_unpack)
+NOTE: recipe libnl-1_3.12.0-r0: task do_recipe_qa: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_fetch: Succeeded
+NOTE: recipe dbus-1.16.4-r0: task do_recipe_qa: Started
+NOTE: Running task 979 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_unpack)
+NOTE: recipe libxau-1_1.0.12-r0: task do_unpack: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_patch: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_unpack: Succeeded
+NOTE: recipe glib-2.0-native-1_2.90.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 980 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_patch)
+NOTE: Running setscene task 722 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/meson/meson_1.12.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_unpack: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_unpack: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_unpack: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_unpack: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_unpack: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_unpack: Succeeded
+NOTE: recipe libsm-1_1.2.6-r0: task do_recipe_qa: Succeeded
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 986 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_patch)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_unpack: Succeeded
+NOTE: Running task 987 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_fetch)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_unpack: Succeeded
+NOTE: Running task 991 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_patch)
+NOTE: Running task 996 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_unpack)
+NOTE: Running task 997 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_patch)
+NOTE: recipe libice-1_1.1.2-r0: task do_unpack: Succeeded
+NOTE: Running task 998 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_patch)
+NOTE: recipe libcheck-0.15.2-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe xtrans-1_1.6.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe libxcb-1.17.0-r0: task do_unpack: Succeeded
+NOTE: recipe dbus-1.16.4-r0: task do_recipe_qa: Succeeded
+NOTE: recipe libnl-1_3.12.0-r0: task do_recipe_qa: Succeeded
+NOTE: recipe libxau-1_1.0.12-r0: task do_patch: Started
+NOTE: Running task 999 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_unpack)
+NOTE: Running task 1000 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_patch)
+NOTE: Running task 1001 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_fetch)
+NOTE: Running task 1002 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_fetch)
+NOTE: Running task 1013 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_write_config)
+NOTE: recipe meson-native-1.12.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_patch: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_fetch: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_patch: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_unpack: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_patch: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_patch: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_fetch: Succeeded
+NOTE: Running task 1014 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_unpack)
+NOTE: recipe base-files-3.0.14-r0: task do_unpack: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_patch: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_fetch: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_patch: Succeeded
+NOTE: recipe libxau-1_1.0.12-r0: task do_write_config: Started
+NOTE: Running task 1015 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_deploy_source_date_epoch)
+NOTE: recipe base-files-3.0.14-r0: task do_unpack: Succeeded
+NOTE: recipe dbus-1.16.4-r0: task do_fetch: Started
+NOTE: Running task 1016 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_patch)
+NOTE: recipe libnl-1_3.12.0-r0: task do_fetch: Succeeded
+NOTE: Running task 1017 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_unpack)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_patch: Succeeded
+NOTE: Running task 1018 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_deploy_source_date_epoch)
+NOTE: recipe dbus-1.16.4-r0: task do_fetch: Succeeded
+NOTE: recipe libxau-1_1.0.12-r0: task do_write_config: Succeeded
+NOTE: Running task 1019 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_unpack)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_patch: Succeeded
+NOTE: recipe libsm-1_1.2.6-r0: task do_unpack: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_patch: Succeeded
+NOTE: Running task 1031 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_deploy_source_date_epoch)
+NOTE: Running task 1033 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1034 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe libxau-1_1.0.12-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe base-files-3.0.14-r0: task do_patch: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_unpack: Succeeded
+NOTE: recipe meson-native-1.12.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 1035 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_patch)
+NOTE: Running setscene task 723 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools_84.2.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe libnl-1_3.12.0-r0: task do_unpack: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_unpack: Succeeded
+NOTE: Running task 1040 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_patch)
+NOTE: recipe base-files-3.0.14-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_patch: Succeeded
+NOTE: recipe libice-1_1.1.2-r0: task do_deploy_source_date_epoch: Started
+NOTE: Running task 1041 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe dbus-1.16.4-r0: task do_unpack: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_patch: Succeeded
+NOTE: Running task 1042 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe libnl-1_3.12.0-r0: task do_unpack: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1043 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_patch)
+NOTE: recipe libsm-1_1.2.6-r0: task do_patch: Started
+NOTE: recipe base-files-3.0.14-r0: task do_patch: Succeeded
+NOTE: Running task 1062 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_write_config)
+NOTE: Running task 1064 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_configure)
+NOTE: recipe python3-setuptools-native-84.2.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_patch: Started
+NOTE: recipe dbus-1.16.4-r0: task do_unpack: Succeeded
+NOTE: recipe xcb-proto-1.17.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: Running task 1065 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_patch)
+NOTE: recipe libnl-1_3.12.0-r0: task do_patch: Started
+NOTE: recipe base-files-3.0.14-r0: task do_configure: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_patch: Succeeded
+NOTE: Running task 1066 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_deploy_source_date_epoch)
+NOTE: recipe dbus-1.16.4-r0: task do_write_config: Started
+NOTE: recipe base-files-3.0.14-r0: task do_configure: Succeeded
+NOTE: Running task 1067 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_compile)
+NOTE: recipe dbus-1.16.4-r0: task do_write_config: Succeeded
+NOTE: recipe libpthread-stubs-0.5-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe dbus-1.16.4-r0: task do_patch: Started
+NOTE: Running task 1074 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_create_recipe_spdx)
+NOTE: Running task 1081 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_recipe_qa)
+NOTE: recipe libsm-1_1.2.6-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe python3-setuptools-native-84.2.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libice-1_1.1.2-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 1086 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_create_recipe_spdx)
+NOTE: recipe libx11-1_1.8.14-r0: task do_patch: Succeeded
+NOTE: Running setscene task 724 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-build_1.6.1.bb:do_populate_sysroot_setscene)
+NOTE: Running task 1091 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_deploy_source_date_epoch)
+NOTE: Running task 1099 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_create_recipe_spdx)
+NOTE: recipe libxcb-1.17.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe libxau-1_1.0.12-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_patch: Succeeded
+NOTE: Running task 1113 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_create_recipe_spdx)
+NOTE: recipe base-files-3.0.14-r0: task do_compile: Started
+NOTE: Running task 1114 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_deploy_source_date_epoch)
+NOTE: Running task 1115 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_create_recipe_spdx)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe xorgproto-2026.1-r0: task do_create_recipe_spdx: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_recipe_qa: Started
+NOTE: recipe base-files-3.0.14-r0: task do_compile: Succeeded
+NOTE: recipe dbus-1.16.4-r0: task do_patch: Succeeded
+NOTE: Running task 1136 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_create_recipe_spdx)
+NOTE: Running task 1137 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_deploy_source_date_epoch)
+NOTE: Running task 1138 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_install)
+NOTE: recipe xtrans-1_1.6.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_create_recipe_spdx: Started
+NOTE: recipe python3-build-native-1.6.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_create_recipe_spdx: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_patch: Succeeded
+NOTE: Running task 1139 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_deploy_source_date_epoch)
+NOTE: recipe libnl-1_3.12.0-r0: task do_patch: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_create_recipe_spdx: Started
+NOTE: Running task 1140 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_deploy_source_date_epoch)
+NOTE: recipe dbus-1.16.4-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe base-files-3.0.14-r0: task do_install: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe python3-build-native-1.6.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 725 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-packaging_26.4.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 726 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-pyproject-hooks_1.3.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 1145 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_fetch)
+NOTE: recipe libnl-1_3.12.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_fetch: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe python3-pyproject-hooks-native-1.3.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running task 1174 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_create_recipe_spdx)
+NOTE: Running task 1175 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_create_recipe_spdx)
+NOTE: recipe python3-packaging-native-26.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_fetch: Succeeded
+NOTE: recipe libx11-1_1.8.14-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 1176 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_unpack)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe libpthread-stubs-0.5-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1177 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_create_recipe_spdx)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe xcb-proto-1.17.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe dbus-1.16.4-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 1178 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_create_recipe_spdx)
+NOTE: recipe libcheck-0.15.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1179 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_create_recipe_spdx)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_create_recipe_spdx: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_create_recipe_spdx: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_unpack: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe libice-1_1.1.2-r0: task do_create_recipe_spdx: Started
+NOTE: recipe python3-pyproject-hooks-native-1.3.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe python3-packaging-native-26.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 727 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-installer_1.1.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe base-files-3.0.14-r0: task do_install: Succeeded
+NOTE: Running task 1188 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_populate_sysroot)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_unpack: Succeeded
+NOTE: recipe python3-installer-native-1.1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running task 1189 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_patch)
+NOTE: recipe base-files-3.0.14-r0: task do_populate_sysroot: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_patch: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1190 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_create_recipe_spdx)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe libice-1_1.1.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe python3-installer-native-1.1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 1191 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_create_recipe_spdx)
+NOTE: Running task 1192 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_create_recipe_spdx)
+NOTE: Running setscene task 728 of 764 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-flit-core_3.12.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_patch: Succeeded
+NOTE: Running task 1197 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_deploy_source_date_epoch)
+NOTE: recipe libxcb-1.17.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_create_recipe_spdx: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_create_recipe_spdx: Started
+NOTE: recipe python3-flit-core-native-3.12.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe python3-flit-core-native-3.12.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 1321 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_package)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_populate_sysroot unihash changed to 8a33eb8a769d1a4df5978434c2233a97eacebab02c58947da65b8656af48f7e7
+NOTE: recipe libxcb-1.17.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_package: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1338 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_create_recipe_spdx)
+NOTE: recipe libx11-1_1.8.14-r0: task do_create_recipe_spdx: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1339 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_create_recipe_spdx)
+NOTE: recipe dbus-1.16.4-r0: task do_create_recipe_spdx: Started
+NOTE: recipe dbus-1.16.4-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1340 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_create_recipe_spdx)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_create_recipe_spdx: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe openssl-4.1.0-r0: task do_package_setscene: Succeeded
+NOTE: Running setscene task 730 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 731 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 732 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_packagedata_setscene)
+NOTE: recipe openssl-4.1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe openssl-4.1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 734 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_packagedata_setscene)
+NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 735 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 737 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 739 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_packagedata_setscene)
+NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe base-files-3.0.14-r0: task do_package: Succeeded
+NOTE: Running task 1346 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_packagedata)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Succeeded
+NOTE: Running setscene task 741 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_packagedata_setscene)
+NOTE: Running setscene task 742 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_packagedata_setscene)
+NOTE: Running setscene task 743 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_packagedata_setscene)
+NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_packagedata: Started
+NOTE: Running setscene task 745 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 746 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_recipe_qa_setscene)
+NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Started
+NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 750 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 751 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 752 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 758 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_recipe_qa_setscene)
+NOTE: recipe base-files-3.0.14-r0: task do_packagedata: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_packagedata unihash changed to 570c114e7136e01d53b00c60faf443779ca7fcdb2c2fbd405ddaba11406ca145
+NOTE: Running task 1362 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_create_spdx)
+NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe base-files-3.0.14-r0: task do_create_spdx: Started
+NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 761 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 762 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_recipe_qa_setscene)
+NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 764 of 764 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_recipe_qa_setscene)
+NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe base-files-3.0.14-r0: task do_create_spdx: Succeeded
+NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1457 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1579 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1580 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1586 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1596 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1597 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1632 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_packagedata)
+NOTE: recipe libpcre2-10.49-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe openssl-4.1.0-r0: task do_packagedata: Started
+NOTE: recipe libpcre2-10.49-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1674 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_configure)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe xtrans-1_1.6.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1675 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_configure)
+NOTE: Running task 1676 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_configure)
+NOTE: recipe openssl-4.1.0-r0: task do_packagedata: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe libpcre2-10.49-r0: task do_configure: Started
+NOTE: Running task 1681 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_configure)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_configure: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_configure: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1682 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_configure)
+NOTE: recipe libcheck-0.15.2-r0: task do_configure: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1683 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_configure)
+NOTE: recipe xorgproto-2026.1-r0: task do_configure: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_configure: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_configure: Succeeded
+NOTE: Running task 1684 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_compile)
+NOTE: recipe xorgproto-2026.1-r0: task do_compile: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_compile: Succeeded
+NOTE: Running task 1685 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_install)
+NOTE: recipe xorgproto-2026.1-r0: task do_install: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_install: Succeeded
+NOTE: Running task 1686 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_populate_sysroot)
+NOTE: Running task 1687 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_package)
+NOTE: recipe xorgproto-2026.1-r0: task do_populate_sysroot: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_package: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_configure: Succeeded
+NOTE: Running task 1688 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_compile)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_compile: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1689 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1690 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_prepare_recipe_sysroot)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_compile: Succeeded
+NOTE: Running task 1691 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_install)
+NOTE: recipe libxau-1_1.0.12-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_install: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1692 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_configure)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_configure: Succeeded
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_configure: Started
+NOTE: Running task 1693 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_compile)
+NOTE: recipe libxau-1_1.0.12-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1694 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_configure)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_compile: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_compile: Succeeded
+NOTE: recipe libxau-1_1.0.12-r0: task do_configure: Started
+NOTE: Running task 1695 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_install)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_install: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_package: Succeeded
+NOTE: recipe libpthread-stubs-0.5-r0: task do_install: Succeeded
+NOTE: Running task 1696 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_packagedata)
+NOTE: Running task 1697 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_populate_sysroot)
+NOTE: Running task 1698 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_package)
+NOTE: recipe xorgproto-2026.1-r0: task do_packagedata: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_populate_sysroot: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_package: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_install: Succeeded
+NOTE: Running task 1699 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_populate_sysroot)
+NOTE: Running task 1700 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_package)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_populate_sysroot: Started
+NOTE: recipe xorgproto-2026.1-r0: task do_packagedata: Succeeded
+NOTE: recipe xcb-proto-1.17.0-r0: task do_package: Started
+NOTE: Running task 1701 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb:do_create_spdx)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe xorgproto-2026.1-r0: task do_create_spdx: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe xorgproto-2026.1-r0: task do_create_spdx: Succeeded
+NOTE: recipe xtrans-1_1.6.0-r0: task do_configure: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_configure: Succeeded
+NOTE: Running task 1702 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_compile)
+NOTE: Running task 1703 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_configure_ptest_base)
+NOTE: recipe xtrans-1_1.6.0-r0: task do_compile: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_configure_ptest_base: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_compile: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1704 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_compile)
+NOTE: Running task 1705 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_install)
+NOTE: recipe libcheck-0.15.2-r0: task do_compile: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_install: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_configure: Succeeded
+NOTE: Running task 1706 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_compile)
+NOTE: recipe libxau-1_1.0.12-r0: task do_compile: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_install: Succeeded
+NOTE: Running task 1707 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_populate_sysroot)
+NOTE: Running task 1708 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_package)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_package: Succeeded
+NOTE: Running task 1709 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_packagedata)
+NOTE: recipe libxau-1_1.0.12-r0: task do_compile: Succeeded
+NOTE: recipe xtrans-1_1.6.0-r0: task do_populate_sysroot: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_package: Started
+NOTE: Running task 1710 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_install)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_packagedata: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_install: Started
+NOTE: recipe xcb-proto-1.17.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 1711 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-proto/xcb-proto_1.17.0.bb:do_create_spdx)
+NOTE: recipe xtrans-1_1.6.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1712 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_prepare_recipe_sysroot)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_create_spdx: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_package: Succeeded
+NOTE: Running task 1713 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_packagedata)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_packagedata: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe libxau-1_1.0.12-r0: task do_install: Succeeded
+NOTE: Running task 1714 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_configure)
+NOTE: recipe xcb-proto-1.17.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1715 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_populate_sysroot)
+NOTE: Running task 1716 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_package)
+NOTE: recipe libcheck-0.15.2-r0: task do_compile: Succeeded
+NOTE: Running task 1717 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_compile_ptest_base)
+NOTE: recipe libice-1_1.1.2-r0: task do_configure: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_populate_sysroot: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_package: Started
+NOTE: recipe libpthread-stubs-0.5-r0: task do_packagedata: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_compile_ptest_base: Started
+NOTE: Running task 1718 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb:do_create_spdx)
+NOTE: recipe libcheck-0.15.2-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1719 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_install)
+NOTE: recipe libpthread-stubs-0.5-r0: task do_create_spdx: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_install: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe libcheck-0.15.2-r0: task do_install: Succeeded
+NOTE: recipe libpthread-stubs-0.5-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1720 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_install_ptest_base)
+NOTE: recipe libcheck-0.15.2-r0: task do_install_ptest_base: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1721 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_populate_sysroot)
+NOTE: Running task 1722 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_package)
+NOTE: recipe libcheck-0.15.2-r0: task do_populate_sysroot: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_package: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_package: Succeeded
+NOTE: Running task 1723 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_packagedata)
+NOTE: recipe libcheck-0.15.2-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1724 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe xtrans-1_1.6.0-r0: task do_packagedata: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_package: Succeeded
+NOTE: Running task 1725 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_packagedata)
+NOTE: recipe libnl-1_3.12.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_packagedata: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 1726 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/xtrans_1.6.0.bb:do_create_spdx)
+NOTE: recipe libnl-1_3.12.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1727 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_configure)
+NOTE: recipe xtrans-1_1.6.0-r0: task do_create_spdx: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_packagedata: Succeeded
+NOTE: Running task 1728 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxau_1.0.12.bb:do_create_spdx)
+NOTE: recipe libnl-1_3.12.0-r0: task do_configure: Started
+NOTE: recipe libxau-1_1.0.12-r0: task do_create_spdx: Started
+NOTE: recipe xtrans-1_1.6.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe libxau-1_1.0.12-r0: task do_create_spdx: Succeeded
+NOTE: recipe libpcre2-10.49-r0: task do_configure: Succeeded
+NOTE: Running task 1729 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_configure_ptest_base)
+NOTE: recipe libpcre2-10.49-r0: task do_configure_ptest_base: Started
+NOTE: recipe libpcre2-10.49-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1730 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_compile)
+NOTE: recipe libcheck-0.15.2-r0: task do_package: Succeeded
+NOTE: Running task 1731 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_packagedata)
+NOTE: recipe libpcre2-10.49-r0: task do_compile: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_packagedata: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_packagedata: Succeeded
+NOTE: Running task 1732 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcheck/libcheck_0.15.2.bb:do_create_spdx)
+NOTE: recipe libcheck-0.15.2-r0: task do_create_spdx: Started
+NOTE: recipe libcheck-0.15.2-r0: task do_create_spdx: Succeeded
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_configure: Succeeded
+NOTE: Running task 1733 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_compile)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_compile: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_compile: Succeeded
+NOTE: Running task 1734 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_install)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_install: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_install: Succeeded
+NOTE: Running task 1735 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_populate_sysroot)
+NOTE: Running task 1736 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_package)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_populate_sysroot: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_package: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1737 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libxcb-1.17.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1738 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_configure)
+NOTE: recipe libxcb-1.17.0-r0: task do_configure: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_configure: Succeeded
+NOTE: Running task 1739 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_compile)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_package: Succeeded
+NOTE: Running task 1740 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_packagedata)
+NOTE: recipe libice-1_1.1.2-r0: task do_compile: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_packagedata: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_configure: Succeeded
+NOTE: Running task 1741 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_configure_ptest_base)
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_packagedata: Succeeded
+NOTE: Running task 1742 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxdmcp_1.1.5.bb:do_create_spdx)
+NOTE: recipe libnl-1_3.12.0-r0: task do_configure_ptest_base: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_configure_ptest_base: Succeeded
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_create_spdx: Started
+NOTE: Running task 1743 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_compile)
+NOTE: recipe libnl-1_3.12.0-r0: task do_compile: Started
+NOTE: recipe libpcre2-10.49-r0: task do_compile: Succeeded
+NOTE: Running task 1744 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_compile_ptest_base)
+NOTE: recipe libpcre2-10.49-r0: task do_compile_ptest_base: Started
+NOTE: recipe libpcre2-10.49-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1745 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_install)
+NOTE: recipe libpcre2-10.49-r0: task do_install: Started
+NOTE: recipe libxdmcp-1_1.1.5-r0: task do_create_spdx: Succeeded
+NOTE: recipe libice-1_1.1.2-r0: task do_compile: Succeeded
+NOTE: Running task 1746 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_install)
+NOTE: recipe libice-1_1.1.2-r0: task do_install: Started
+NOTE: recipe libpcre2-10.49-r0: task do_install: Succeeded
+NOTE: recipe libice-1_1.1.2-r0: task do_install: Succeeded
+NOTE: Running task 1747 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_install_ptest_base)
+NOTE: Running task 1748 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_populate_sysroot)
+NOTE: Running task 1749 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_package)
+NOTE: recipe libice-1_1.1.2-r0: task do_populate_sysroot: Started
+NOTE: recipe libpcre2-10.49-r0: task do_install_ptest_base: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_package: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1750 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libpcre2-10.49-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1751 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_populate_sysroot)
+NOTE: Running task 1752 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_package)
+NOTE: recipe libsm-1_1.2.6-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libpcre2-10.49-r0: task do_populate_sysroot: Started
+NOTE: recipe libpcre2-10.49-r0: task do_package: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1753 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_configure)
+NOTE: recipe libsm-1_1.2.6-r0: task do_configure: Started
+NOTE: recipe libpcre2-10.49-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1754 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_prepare_recipe_sysroot)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1755 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_configure)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_configure: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_package: Succeeded
+NOTE: Running task 1756 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_packagedata)
+NOTE: recipe libice-1_1.1.2-r0: task do_packagedata: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_packagedata: Succeeded
+NOTE: Running task 1757 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libice_1.1.2.bb:do_create_spdx)
+NOTE: recipe libice-1_1.1.2-r0: task do_create_spdx: Started
+NOTE: recipe libice-1_1.1.2-r0: task do_create_spdx: Succeeded
+NOTE: recipe libnl-1_3.12.0-r0: task do_compile: Succeeded
+NOTE: Running task 1758 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_compile_ptest_base)
+NOTE: recipe libnl-1_3.12.0-r0: task do_compile_ptest_base: Started
+NOTE: recipe libpcre2-10.49-r0: task do_package: Succeeded
+NOTE: Running task 1759 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_packagedata)
+NOTE: recipe libpcre2-10.49-r0: task do_packagedata: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1760 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_install)
+NOTE: recipe libpcre2-10.49-r0: task do_packagedata: Succeeded
+NOTE: Running task 1761 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_create_spdx)
+NOTE: recipe libnl-1_3.12.0-r0: task do_install: Started
+NOTE: recipe libpcre2-10.49-r0: task do_create_spdx: Started
+NOTE: recipe libpcre2-10.49-r0: task do_create_spdx: Succeeded
+NOTE: recipe libxcb-1.17.0-r0: task do_configure: Succeeded
+NOTE: Running task 1762 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_compile)
+NOTE: recipe libxcb-1.17.0-r0: task do_compile: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_configure: Succeeded
+NOTE: Running task 1763 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_compile)
+NOTE: recipe libsm-1_1.2.6-r0: task do_compile: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_compile: Succeeded
+NOTE: Running task 1764 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_install)
+NOTE: recipe libxcb-1.17.0-r0: task do_install: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_compile: Succeeded
+NOTE: Running task 1765 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_install)
+NOTE: recipe libsm-1_1.2.6-r0: task do_install: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_install: Succeeded
+NOTE: Running task 1766 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_populate_sysroot)
+NOTE: Running task 1767 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_package)
+NOTE: recipe libsm-1_1.2.6-r0: task do_populate_sysroot: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_package: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_install: Succeeded
+NOTE: Running task 1768 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_install_ptest_base)
+NOTE: recipe libnl-1_3.12.0-r0: task do_install_ptest_base: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe libnl-1_3.12.0-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1769 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_package)
+NOTE: Running task 1770 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_populate_sysroot)
+NOTE: recipe libnl-1_3.12.0-r0: task do_populate_sysroot: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_package: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe libxcb-1.17.0-r0: task do_install: Succeeded
+NOTE: Running task 1771 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_populate_sysroot)
+NOTE: Running task 1772 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_package)
+NOTE: recipe libxcb-1.17.0-r0: task do_populate_sysroot: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_package: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_package: Succeeded
+NOTE: Running task 1773 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_packagedata)
+NOTE: recipe libsm-1_1.2.6-r0: task do_packagedata: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1774 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libx11-1_1.8.14-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_packagedata: Succeeded
+NOTE: Running task 1775 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libsm_1.2.6.bb:do_create_spdx)
+NOTE: recipe libsm-1_1.2.6-r0: task do_create_spdx: Started
+NOTE: recipe libsm-1_1.2.6-r0: task do_create_spdx: Succeeded
+NOTE: recipe libx11-1_1.8.14-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1776 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_configure)
+NOTE: recipe libx11-1_1.8.14-r0: task do_configure: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_configure: Succeeded
+NOTE: Running task 1777 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_configure_ptest_base)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_configure_ptest_base: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1778 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_compile)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_compile: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_package: Succeeded
+NOTE: Running task 1779 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_packagedata)
+NOTE: recipe libnl-1_3.12.0-r0: task do_packagedata: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 1780 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libnl/libnl_3.12.0.bb:do_create_spdx)
+NOTE: recipe libnl-1_3.12.0-r0: task do_create_spdx: Started
+NOTE: recipe libnl-1_3.12.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe libxcb-1.17.0-r0: task do_package: Succeeded
+NOTE: Running task 1781 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_packagedata)
+NOTE: recipe libxcb-1.17.0-r0: task do_packagedata: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 1782 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb:do_create_spdx)
+NOTE: recipe libxcb-1.17.0-r0: task do_create_spdx: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_compile: Succeeded
+NOTE: Running task 1783 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_compile_ptest_base)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_compile_ptest_base: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1784 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_install)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_install: Started
+NOTE: recipe libxcb-1.17.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_install: Succeeded
+NOTE: Running task 1785 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_install_ptest_base)
+NOTE: recipe libx11-1_1.8.14-r0: task do_configure: Succeeded
+NOTE: Running task 1786 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_compile)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_install_ptest_base: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_compile: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1787 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_populate_sysroot)
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_populate_sysroot: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1788 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1789 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_create_spdx)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_create_spdx: Started
+NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_create_spdx: Succeeded
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1790 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_configure)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_configure: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_configure: Succeeded
+NOTE: Running task 1791 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_compile)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_compile: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_compile: Succeeded
+NOTE: Running task 1792 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_install)
+NOTE: recipe libx11-1_1.8.14-r0: task do_install: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_compile: Succeeded
+NOTE: Running task 1793 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_install)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_install: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_install: Succeeded
+NOTE: Running task 1794 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_populate_sysroot)
+NOTE: Running task 1795 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_package)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_populate_sysroot: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_package: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1796 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_prepare_recipe_sysroot)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_install: Succeeded
+NOTE: Running task 1797 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_populate_sysroot)
+NOTE: Running task 1798 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_package)
+NOTE: recipe libx11-1_1.8.14-r0: task do_populate_sysroot: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_package: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1799 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_configure)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_configure: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_package: Succeeded
+NOTE: Running task 1800 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_packagedata)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_packagedata: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_packagedata: Succeeded
+NOTE: Running task 1801 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_create_spdx)
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_create_spdx: Started
+NOTE: recipe gobject-introspection-1.86.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe libx11-1_1.8.14-r0: task do_package: Succeeded
+NOTE: Running task 1802 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_packagedata)
+NOTE: recipe libx11-1_1.8.14-r0: task do_packagedata: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_packagedata: Succeeded
+NOTE: Running task 1803 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb:do_create_spdx)
+NOTE: recipe libx11-1_1.8.14-r0: task do_create_spdx: Started
+NOTE: recipe libx11-1_1.8.14-r0: task do_create_spdx: Succeeded
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_configure: Succeeded
+NOTE: Running task 1804 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_configure_ptest_base)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_configure_ptest_base: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1805 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_compile)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_compile: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_compile: Succeeded
+NOTE: Running task 1806 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_compile_ptest_base)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_compile_ptest_base: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1807 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_install)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_install: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_install: Succeeded
+NOTE: Running task 1808 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_install_ptest_base)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_install_ptest_base: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1809 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_populate_sysroot)
+NOTE: Running task 1810 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_package)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_populate_sysroot: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_package: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1811 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_prepare_recipe_sysroot)
+NOTE: recipe dbus-1.16.4-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe dbus-1.16.4-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1812 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_configure)
+NOTE: recipe dbus-1.16.4-r0: task do_configure: Started
+NOTE: recipe dbus-1.16.4-r0: task do_configure: Succeeded
+NOTE: Running task 1813 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_configure_ptest_base)
+NOTE: recipe dbus-1.16.4-r0: task do_configure_ptest_base: Started
+NOTE: recipe dbus-1.16.4-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1814 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_compile)
+NOTE: recipe dbus-1.16.4-r0: task do_compile: Started
+NOTE: recipe dbus-1.16.4-r0: task do_compile: Succeeded
+NOTE: Running task 1815 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_compile_ptest_base)
+NOTE: recipe dbus-1.16.4-r0: task do_compile_ptest_base: Started
+NOTE: recipe dbus-1.16.4-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1816 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_install)
+NOTE: recipe dbus-1.16.4-r0: task do_install: Started
+NOTE: recipe dbus-1.16.4-r0: task do_install: Succeeded
+NOTE: Running task 1817 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_install_ptest_base)
+NOTE: recipe dbus-1.16.4-r0: task do_install_ptest_base: Started
+NOTE: recipe dbus-1.16.4-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1818 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_populate_sysroot)
+NOTE: recipe dbus-1.16.4-r0: task do_populate_sysroot: Started
+NOTE: recipe dbus-1.16.4-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1819 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_prepare_recipe_sysroot)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1820 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_configure)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_configure: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_configure: Succeeded
+NOTE: Running task 1821 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_compile)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_compile: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_package: Succeeded
+NOTE: Running task 1822 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_packagedata)
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_packagedata: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_packagedata: Succeeded
+NOTE: Running task 1823 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_package)
+NOTE: Running task 1824 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_create_spdx)
+NOTE: recipe dbus-1.16.4-r0: task do_package: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_create_spdx: Started
+NOTE: recipe glib-2.0-1_2.90.2-r0: task do_create_spdx: Succeeded
+NOTE: recipe dbus-1.16.4-r0: task do_package: Succeeded
+NOTE: Running task 1825 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_packagedata)
+NOTE: recipe dbus-1.16.4-r0: task do_packagedata: Started
+NOTE: recipe dbus-1.16.4-r0: task do_packagedata: Succeeded
+NOTE: Running task 1826 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/dbus/dbus_1.16.4.bb:do_create_spdx)
+NOTE: recipe dbus-1.16.4-r0: task do_create_spdx: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_compile: Succeeded
+NOTE: Running task 1827 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_install)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_install: Started
+NOTE: recipe dbus-1.16.4-r0: task do_create_spdx: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_install: Succeeded
+NOTE: Running task 1828 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_package)
+NOTE: Running task 1829 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_populate_sysroot)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_populate_sysroot: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package: Succeeded
+NOTE: Running task 1830 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_packagedata)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_packagedata: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_packagedata: Succeeded
+NOTE: Running task 1831 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_create_spdx)
+NOTE: Running task 1832 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_package_write_ipk)
+NOTE: Running task 1833 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_package_write_deb)
+NOTE: Running task 1834 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_package_write_rpm)
+NOTE: Running task 1835 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_package_qa)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_create_spdx: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package_write_ipk: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package_write_deb: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package_write_rpm: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package_qa: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1836 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_create_package_spdx)
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_create_package_spdx: Started
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package_write_ipk: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_create_package_spdx: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package_qa: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package_write_rpm: Succeeded
+NOTE: recipe wpa-supplicant-2.12.1-r0: task do_package_write_deb: Succeeded
+NOTE: Running noexec task 1837 of 1837 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/wpa-supplicant/wpa-supplicant_2.12.1.bb:do_build)
+NOTE: Tasks Summary: Attempted 1837 tasks of which 1547 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+
+Summary: There were 16 ERROR messages, returning a non-zero exit code.
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-src went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-dbg went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package libcrypto went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package libssl went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-conf went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-misc went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-ossl-module-legacy went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-ossl-module-fips went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-ptest went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-staticdev went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-dev went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-doc went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-locale went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-bin went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
+ERROR: openssl-4.1.0-r0 do_packagedata_setscene: Fatal QA errors were found, failing task.
+
+--===============0554798914148199225==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/python3-bcrypt: SRC_URI changed from "https://files.pythonhosted.org/packages/source/b/bcrypt/bcrypt-5.0.0.tar.gz crate://crates.io/autocfg/1.5.0 crate://crates.io/base64/0.22.1 crate://crates.io/bcrypt/0.17.1 crate://crates.io/bcrypt-pbkdf/0.10.0 crate://crates.io/block-buffer/0.10.4 crate://crates.io/blowfish/0.9.1 crate://crates.io/byteorder/1.5.0 crate://crates.io/cfg-if/1.0.3 crate://crates.io/cipher/0.4.4 crate://crates.io/cpufeatures/0.2.17 crate://crates.io/crypto-common/0.1.6 crate://crates.io/digest/0.10.7 crate://crates.io/generic-array/0.14.7 crate://crates.io/getrandom/0.3.3 crate://crates.io/heck/0.5.0 crate://crates.io/indoc/2.0.6 crate://crates.io/inout/0.1.4 crate://crates.io/libc/0.2.176 crate://crates.io/memoffset/0.9.1 crate://crates.io/once_cell/1.21.3 crate://crates.io/pbkdf2/0.12.2 crate://crates.io/portable-atomic/1.11.1 crate://crates.io/proc-macro2/1.0.101 crate://crates.io/pyo3/0.26.0 crate://crates.io/pyo3-build-config/0.26.0 
- crate://crates.io/pyo3-ffi/0.26.0 crate://crates.io/pyo3-macros/0.26.0 crate://crates.io/pyo3-macros-backend/0.26.0 crate://crates.io/quote/1.0.40 crate://crates.io/r-efi/5.3.0 crate://crates.io/sha2/0.10.9 crate://crates.io/subtle/2.6.1 crate://crates.io/syn/2.0.106 crate://crates.io/target-lexicon/0.13.3 crate://crates.io/typenum/1.18.0 crate://crates.io/unicode-ident/1.0.19 crate://crates.io/unindent/0.2.4 crate://crates.io/version_check/0.9.5 crate://crates.io/wasi/0.14.7+wasi-0.2.4 crate://crates.io/wasip2/1.0.1+wasi-0.2.4 crate://crates.io/wit-bindgen/0.46.0 crate://crates.io/zeroize/1.8.1" to "https://files.pythonhosted.org/packages/source/b/bcrypt/bcrypt-5.1.0.tar.gz crate://crates.io/base64/0.23.1 crate://crates.io/bcrypt/0.19.3 crate://crates.io/bcrypt-pbkdf/0.11.0 crate://crates.io/block-buffer/0.12.1 crate://crates.io/blowfish/0.10.0 crate://crates.io/byteorder/1.5.0 crate://crates.io/cfg-if/1.0.5 crate://crates.io/cipher/0.5.2 crate://crates.io/cmov/0.5.4 crate://crates
- .io/cpufeatures/0.3.1 crate://crates.io/crypto-common/0.2.2 crate://crates.io/ctutils/0.4.2 crate://crates.io/digest/0.11.3 crate://crates.io/getrandom/0.4.3 crate://crates.io/heck/0.5.0 crate://crates.io/hybrid-array/0.4.15 crate://crates.io/inout/0.2.5 crate://crates.io/libc/0.2.191 crate://crates.io/once_cell/1.21.4 crate://crates.io/pbkdf2/0.13.0 crate://crates.io/portable-atomic/1.15.0 crate://crates.io/proc-macro2/1.0.107 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.47 crate://crates.io/r-efi/6.0.0 crate://crates.io/sha2/0.11.0 crate://crates.io/subtle/2.6.1 crate://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/typenum/1.20.1 crate://crates.io/unicode-ident/1.0.27 crate://crates.io/zeroize/1.9.1"
-packages/x86-64-v3-poky-linux/python3-bcrypt: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-dbg: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-dbg: PKGSIZE changed from 183024 to 176480 (-4%)
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-dbg: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-dev: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-dev: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-doc: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-doc: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-locale: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-locale: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-ptest: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-ptest: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-src: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-src: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-staticdev: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt-staticdev: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt: PV changed from "5.0.0" to "5.1.0"
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt: PKGSIZE changed from 511820 to 503739 (-2%)
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt: FILELIST: directory renamed /usr/lib/python3.15/site-packages/bcrypt-5.0.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/bcrypt-5.1.0.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/bcrypt-5.0.0.dist-info -> /usr/lib/python3.15/site-packages/bcrypt-5.1.0.dist-info
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt: PKGV changed from 5.0.0 [default] to 5.1.0 [default]
-Changes to packages/x86-64-v3-poky-linux/python3-bcrypt (sysroot):
-  /usr/lib/python3.15/site-packages/bcrypt-5.0.0.dist-info moved to /usr/lib/python3.15/site-packages/bcrypt-5.1.0.dist-info
+packages/x86-64-v3-poky-linux/wpa-supplicant: SRC_URI changed from "http://w1.fi/releases/wpa_supplicant-2.12.tar.gz file://wpa-supplicant.sh file://wpa_supplicant.conf-sane file://99_wpa_supplicant" to "http://w1.fi/releases/wpa_supplicant-2.12.1.tar.gz file://wpa-supplicant.sh file://wpa_supplicant.conf-sane file://99_wpa_supplicant"
+packages/x86-64-v3-poky-linux/wpa-supplicant: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-cli: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-cli: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-dbg: PKGSIZE changed from 15350480 to 15379208 (+0%)
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-dbg: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-dbg: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-dev: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-dev: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-doc: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-doc: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-lib: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-lib: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-locale: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-locale: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-passphrase: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-passphrase: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-plugins: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-plugins: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-src: PKGSIZE changed from 12976797 to 13002650 (+0%)
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-src: FILELIST: directory renamed /usr/src/debug/wpa-supplicant/2.12/src/fst -> /usr/src/debug/wpa-supplicant/2.12.1/src/fst, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/p2p -> /usr/src/debug/wpa-supplicant/2.12.1/src/p2p, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/common -> /usr/src/debug/wpa-supplicant/2.12.1/src/common, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/radius -> /usr/src/debug/wpa-supplicant/2.12.1/src/radius, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/rsn_supp -> /usr/src/debug/wpa-supplicant/2.12.1/src/rsn_supp, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/tls -> /usr/src/debug/wpa-supplicant/2.12.1/src/tls, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/ap -> /usr/src/debug/wpa-supplicant/2.12.1/src/ap, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/utils -> /usr/src/debug/wpa-supplicant/2.12.1/src/utils, directory renamed /
+ usr/src/debug/wpa-supplicant/2.12/src/l2_packet -> /usr/src/debug/wpa-supplicant/2.12.1/src/l2_packet, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/crypto -> /usr/src/debug/wpa-supplicant/2.12.1/src/crypto, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/wps -> /usr/src/debug/wpa-supplicant/2.12.1/src/wps, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/drivers -> /usr/src/debug/wpa-supplicant/2.12.1/src/drivers, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/eapol_auth -> /usr/src/debug/wpa-supplicant/2.12.1/src/eapol_auth, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/eap_common -> /usr/src/debug/wpa-supplicant/2.12.1/src/eap_common, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/eapol_supp -> /usr/src/debug/wpa-supplicant/2.12.1/src/eapol_supp, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/eap_server -> /usr/src/debug/wpa-supplicant/2.12.1/src/eap_server, directory renamed /usr/src/debug/wpa-supplicant/2.12/s
+ rc/eap_peer -> /usr/src/debug/wpa-supplicant/2.12.1/src/eap_peer, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/pae -> /usr/src/debug/wpa-supplicant/2.12.1/src/pae, directory renamed /usr/src/debug/wpa-supplicant/2.12/src/pasn -> /usr/src/debug/wpa-supplicant/2.12.1/src/pasn, directory renamed /usr/src/debug/wpa-supplicant/2.12/wpa_supplicant -> /usr/src/debug/wpa-supplicant/2.12.1/wpa_supplicant, directory renamed /usr/src/debug/wpa-supplicant/2.12/wpa_supplicant/dbus -> /usr/src/debug/wpa-supplicant/2.12.1/wpa_supplicant/dbus
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-src: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-src: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-staticdev: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant-staticdev: PV changed from "2.12" to "2.12.1"
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant: PKGV changed from 2.12 [default] to 2.12.1 [default]
+packages/x86-64-v3-poky-linux/wpa-supplicant/wpa-supplicant: PV changed from "2.12" to "2.12.1"
 
---===============0270559889972932278==
+--===============0554798914148199225==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-wpa-supplicant-upgrade-2.12-2.12.1.patch"
+
+RnJvbSAzNzU5ZWJmYWQxMGIyMDJjZGVjOWU4N2YwNzAwMjIyMmU5MDgyZjg1IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IFdlZCwgMiBEZWMgMjAyNiAwNTo1MDozMCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHdw
+YS1zdXBwbGljYW50OiB1cGdyYWRlIDIuMTIgLT4gMi4xMi4xCgoyMDI2LTEyLTAyIC0gdjIuMTIu
+MQotLS0KIC4uLi97d3BhLXN1cHBsaWNhbnRfMi4xMi5iYiA9PiB3cGEtc3VwcGxpY2FudF8yLjEy
+LjEuYmJ9ICAgICAgICB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBk
+ZWxldGlvbigtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvd3BhLXN1cHBsaWNh
+bnQve3dwYS1zdXBwbGljYW50XzIuMTIuYmIgPT4gd3BhLXN1cHBsaWNhbnRfMi4xMi4xLmJifSAo
+OTglKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvd3BhLXN1cHBsaWNh
+bnQvd3BhLXN1cHBsaWNhbnRfMi4xMi5iYiBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvd3Bh
+LXN1cHBsaWNhbnQvd3BhLXN1cHBsaWNhbnRfMi4xMi4xLmJiCnNpbWlsYXJpdHkgaW5kZXggOTgl
+CnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvd3BhLXN1cHBsaWNhbnQvd3Bh
+LXN1cHBsaWNhbnRfMi4xMi5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS93
+cGEtc3VwcGxpY2FudC93cGEtc3VwcGxpY2FudF8yLjEyLjEuYmIKaW5kZXggNTE2Njk5ZGY0Ni4u
+MDY5MjI1OGExYyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS93cGEtc3Vw
+cGxpY2FudC93cGEtc3VwcGxpY2FudF8yLjEyLmJiCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0
+aXZpdHkvd3BhLXN1cHBsaWNhbnQvd3BhLXN1cHBsaWNhbnRfMi4xMi4xLmJiCkBAIC0xNSw3ICsx
+NSw3IEBAIFNSQ19VUkkgPSAiaHR0cDovL3cxLmZpL3JlbGVhc2VzL3dwYV9zdXBwbGljYW50LSR7
+UFZ9LnRhci5neiBcCiAgICAgICAgICAgIGZpbGU6Ly93cGFfc3VwcGxpY2FudC5jb25mLXNhbmUg
+XAogICAgICAgICAgICBmaWxlOi8vOTlfd3BhX3N1cHBsaWNhbnQgXAogICAgICAgICAgICAiCi1T
+UkNfVVJJW3NoYTI1NnN1bV0gPSAiMDhlMjM5MzdlMTZkMDE1NWU1NWNhYjJiNTFmNTFmYmUxMGQ4
+MGExYWE5MWM0ZTE1NDQyNjQ1MDU5YjczN2VmNiIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICIwNjg1
+ZmE2Y2RjODllMjJlMGM5MGQ5NGY2YWU5MGIxMmM4ZjUyZGJmYzQxMTc4ZDYxMzM2OTUwZTNjOGQy
+M2RhIgogCiBTID0gIiR7VU5QQUNLRElSfS93cGFfc3VwcGxpY2FudC0ke1BWfSIKIAotLSAKMi40
+Ny4xCgo=
+
+--===============0554798914148199225==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
+Content-Disposition: attachment; filename="wpa-supplicant-changelog.txt"
 
-packages/x86-64-v3-poky-linux/python3-bcrypt/python3-bcrypt: FILELIST: directory renamed /usr/lib/python3.15/site-packages/bcrypt-5.0.0.dist-info -> /usr/lib/python3.15/site-packages/bcrypt-5.1.0.dist-info, directory renamed /usr/lib/python3.15/site-packages/bcrypt-5.0.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/bcrypt-5.1.0.dist-info/licenses
-Changes to packages/x86-64-v3-poky-linux/python3-bcrypt (sysroot):
-  /usr/lib/python3.15/site-packages/bcrypt-5.0.0.dist-info moved to /usr/lib/python3.15/site-packages/bcrypt-5.1.0.dist-info
+2026-12-02 - v2.12.1
 
---===============0270559889972932278==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="python3-bcrypt-changelog.txt"
-
-Changelog
-=========
-
-5.1.0
------
-
-5.0.0
------
-
-4.3.0
------
-
-4.2.1
------
-
-4.2.0
------
-
-4.1.3
------
-
-4.1.2
------
-
-4.1.1
------
-
-4.1.0
------
-
-4.0.1
------
-
-4.0.0
------
-
-3.2.2
------
-
-3.2.1
------
-
-3.2.0
------
-
-3.1.7
------
-
-3.1.6
------
-
-3.1.5
------
-
-3.1.4
------
-
-3.1.3
------
-
-3.1.2
------
-
-3.1.1
------
-
-3.1.0
------
-
-3.0.0
------
-
-2.0.0
------
-
---===============0270559889972932278==--
+--===============0554798914148199225==--
