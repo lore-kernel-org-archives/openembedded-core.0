@@ -1,131 +1,237 @@
-Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.22])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.32423.1796202421784143309
+Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.32566.1796203248430891023
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 01:07:03 -0800
+ Wed, 02 Dec 2026 01:20:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@prevas.dk header.s=selector1 header.b=TT776Eez;
- spf=pass (domain: prevas.dk, ip: 52.101.65.22, mailfrom: rasmus.villemoes@prevas.dk)
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=cUasbCpK;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.178.238, mailfrom: prvs=67963735c0=abhishek.bachiphale@windriver.com)
+Received: from pps.filterd (m0250812.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26qUPB3980049
+	for <openembedded-core@lists.openembedded.org>; Wed, 2 Dec 2026 09:20:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	PPS06212021; bh=1MiCuVozMZ4Jj4y4GsPazzRUtGPb16DXeCeErZ0WUKc=; b=
+	cUasbCpKsL8Byz2nMEqmES4ew4Za64Ux1il9RWX2F+5SfoydenLQpjzzvHOQXn02
+	tpReYLXQVMAlXZQCsN8cU+qSxirx5sv6yYLK/4nVfEHYzUNVC1hzp2j08uMipgi+
+	LJXGswLTRoK3NayYp8YbJkFbXlgvaizLUXAbECchl+LvG2O1GkZQZPpvWzEnO9Zf
+	5BvxOj+Ag9Oa/9zAUaRTxZwWwcZcQ/39W8oFvxQMFMtXdjjhFsjBom1kFdJBGiNk
+	s/hFGL85iNQTQ43YTvkWsKXJjBIJ9dYt365fmKWxKR7Qh3+p3mnnjV4teCJD+uKj
+	YnxQEfhg9SfUIhiejqJaNw==
+Received: from sa9pr02cu001.outbound.protection.outlook.com (mail-southcentralusazon11023127.outbound.protection.outlook.com [40.93.196.127])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7nx76f9e-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 09:20:47 +0000 (GMT)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BMD+SchbyYl4aOP6+NjLd6tE5VYYbqNYeJZY+9d0erZlTFFKdE5ODDHNRhDgYOmIRIyLELn65UYk2gkLCSYOIRzeVVGfePRMk7PTMY26c7tn0o1CsFqbahZcoN6vfdjQKm/1vWwod3ShaXMEBZJ+41SriSWhSsVlZ2eKf+7c5TCgVJcUd+AuL/perUiQtxmOAQDz+f8UkiFWvgOO4F1EHhzgCMxEE7bMVu8EWfsDNaauWo9ztTAvPXvPnjxdiIdQzBwvMKcWPrpgvGVAlkNbrSyuB/teCGBOJX0pCJ9KSeX0NQPCpQ+LH3r2zeNbc6B8HQZRGa6AXZjSghLnH9d/lg==
+ b=GZvsemEDRz9SN1ou1kESoPAAGwVwzPruMTNJ31HbCYTSo5YzaKz0vjjXqMLxtL7s99348BlxtZ4LIh06NEPWJsWMa1dVgEvbFdTz2bDyIU6MY8ZAU75M0kq7+R+mv62fqnZOfIda3yrn1Bw2GStstoj487e02LkHhFyvhF/Rm+uebcGG8ncD3IqpjbwsacpiofYfKBghzQ8qpNbkbj8B7CCB4oqtyXcIwDMvK9ichH1ON6oTCc5fuJk89A6n+onA1bJWI5ou/8mrHwE5B+W4sMEJJYPfWKIPYTnUX+EOteGmGEYwdzvKOUPbNzVg5p1vqaR1Pl6+/zSpoOIqdXzHtQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=S3KFtcBXSC9kVIBGm/qzsVzGpcVIbdOixBjhSy+dld8=;
- b=TS2M3+ZRg/osomLJistuHnwWNB7l4hqdKzICiB29k4bB2Idc7aX9DpT8E+m/aDBqZVfFb8PKTX8+mv3rI4S4LQYvVYUko1jeRMhv3Jg4azG6602mK/hsb+nl2UXR/afzQhU7OSaS8MUg2yL0AQIi3GqRdlaw5FVbWj0RsBBY7EJtFRoIqjE9hM2NDhr//LQEzDTxRpCn0qhAajdQ+JtX81KdUZgL9Sp7MLG7lnMEhfoJsEtLhM2z6vfSoLIhg1Srd36CVKhRQkr22tq/BqIag4xjTc04osqTZ+XOCzzAloHJUldfgs4eJsPHaB0UGfkrgxawZ4tE6BSmngcHFGmbQA==
+ bh=1MiCuVozMZ4Jj4y4GsPazzRUtGPb16DXeCeErZ0WUKc=;
+ b=TbK0huy6E+v9yuU6Kvq/PgYrFgLzUTFbFu33RmU/C1vXf02117nEHo3uTZ8gtM5a6SbwMBWj/UVpNPoUwC3vTS/XFTY6NAzf7v3hylZ32aLynJxK2+CsHj+saUUVPcTBXsqnO8HImlF330tsfncmtDO0zhNDTFI0pzIMoSL3GK+m0pmD8XfdyEB3bd7sp1Eoer0qMw1ED4Q0n4voXF27CPfNZktCPxDL/Q8BgUoHLP59YuKOp/VbNmSkICPg8t2PZ3J7YEiOKn9ywNj6Y5zN668HZGY/DSH6nmRlFLiKH6SL7C+ts2KHq2L6xZi+E96ZqsnHelzXrOo/gT5gww/YFw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=prevas.dk; dmarc=pass action=none header.from=prevas.dk;
- dkim=pass header.d=prevas.dk; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=prevas.dk;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=S3KFtcBXSC9kVIBGm/qzsVzGpcVIbdOixBjhSy+dld8=;
- b=TT776EezwID0z6u6M4L+nj9tuBLrX18KGaf9B/Q2Q5ZAghRsdKonePMm2UVteqsMJfWoJIwqHeZV5SwJzz10rAXpsqUoo/1mDUsMtqu9TR9hhjTH/iVNqz4XdIxakII7164MPFFqBWqgFJM4WMqCZlIfDZ0Wg1HbS8RlK0JEjk8=
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=prevas.dk;
-Received: from AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:681::18)
- by AS4PR10MB5197.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:4b0::21) with
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from LV3PR11MB8695.namprd11.prod.outlook.com (2603:10b6:408:211::15)
+ by SA1PR11MB5804.namprd11.prod.outlook.com (2603:10b6:806:237::17) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Wed, 2 Dec 2026
- 09:06:57 +0000
-Received: from AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::ebc6:4e0d:5d6b:95d8]) by AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::ebc6:4e0d:5d6b:95d8%5]) with mapi id 15.21.0709.003; Wed, 2 Dec 2026
- 09:06:57 +0000
-From: Rasmus Villemoes <ravi@prevas.dk>
-To: Ross Burton <Ross.Burton@arm.com>
-Cc: "openembedded-core@lists.openembedded.org"
- <openembedded-core@lists.openembedded.org>,  Peter Kjellerstedt
- <peter.kjellerstedt@axis.com>,  Mathieu Dubois-Briand
- <mathieu.dubois-briand@bootlin.com>,  Richard Purdie
- <richard.purdie@linuxfoundation.org>
-Subject: Re: [OE-core] [PATCH] classes/insane: improve HOME checks
- exceptions more
-In-Reply-To: <868DA485-3940-40A7-8F96-69ABB7609956@arm.com>
-Organization: Prevas
-References: <20261127203105.2860300-1-ravi@prevas.dk>
-	<868DA485-3940-40A7-8F96-69ABB7609956@arm.com>
-Date: Wed, 02 Dec 2026 10:06:55 +0100
-Message-ID: <87tskw3vbk.fsf@prevas.dk>
-User-Agent: Gnus/5.13 (Gnus v5.13)
-X-ClientProxiedBy: CPCP307CA0003.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::12)
- To AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:681::18)
-Return-Path: rasmus.villemoes@prevas.dk
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 09:20:44 +0000
+Received: from LV3PR11MB8695.namprd11.prod.outlook.com
+ ([fe80::ccc3:3fd6:58f5:927]) by LV3PR11MB8695.namprd11.prod.outlook.com
+ ([fe80::ccc3:3fd6:58f5:927%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 09:20:44 +0000
+From: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Shiva.Komati@windriver.com
+Subject: [blacksail][PATCH 2/2] ffmpeg: Fix CVE-2026-135743
+Date: Wed,  2 Dec 2026 14:50:12 +0530
+Message-Id: <20261202092012.672164-2-Abhishek.Bachiphale@windriver.com>
+X-Mailer: git-send-email 2.40.0
+In-Reply-To: <20261202092012.672164-1-Abhishek.Bachiphale@windriver.com>
+References: <20261202092012.672164-1-Abhishek.Bachiphale@windriver.com>
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SEWP216CA0056.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2bd::18) To LV3PR11MB8695.namprd11.prod.outlook.com
+ (2603:10b6:408:211::15)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AS5PR10MB8243:EE_|AS4PR10MB5197:EE_
-X-MS-Office365-Filtering-Correlation-Id: 511b9fb2-dd2d-4f41-f070-08df50539db5
+X-MS-TrafficTypeDiagnostic: LV3PR11MB8695:EE_|SA1PR11MB5804:EE_
+X-MS-Office365-Filtering-Correlation-Id: d4513663-094f-45f4-2108-08df50558acf
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|4143699003|18002099003|22082099003|11063799006|10067099003|56012099006|261022105027099003|261028144727099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: TGZoOLKeJF9z4E2Y4Ud6U5QQubq65e60dZ3Ehi+mfjMsqrP9dW9Tr6MGro3DK4zSMBc/sTrP5PUalt8J21mDSbCq2gDL+Y4CdOmxoHi+rHd+wPB/pBWA6NXBRPTaRPc7GkcF24NCwgglXsoIAh8g9TngC4Vx0LeYtu8tZcbZ0i4BIXD6Hpg/gYVhRl3fuv1PD6ri5KQhsRaY64FEyVQcmWyTUjYb/GNewoDf647lufuA2lr2XUZfKlyuNbsIImA3Fc70EDP62r2jc9BC1diuSW9GWI3PNG/T5vnXwS+ZvXL4KHbru/13PJLMb/+m0yEALyYB8LJbqUMi2Jqs7XvD/xvJtOSKG5eHBiMqm2fWvc4Iy54oyo91A8w+m4Pk9YswN8eZg8QiNnG25ZBvH556qZ17nhmR+M5sTnj7Metd4NaUlJ8DFloLyTNEA1diErDLpJXzco+R5m46ZDpV1/dug6J3OUxkGc9RWrfiG5MxF+3JRTT9z5nHux8keWw2nREm4iNobUOLrYU+6TN0yqY820by44xtLFb2DpPWZD6fe/eWH4bhhX+KueGsaWf6hHYNcsAASQ68IJyRX/EHondrpelqZOs3nu5US9xEAEs30qHNJvx8vmt34tHqv7QXz7qbSTJYu2GgiCLQcEliVnB80qjlzH2QwqUhrGWUKMHvGas=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(4143699003)(18002099003)(22082099003)(11063799006)(10067099003)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|52116014|366016|23010399003|11063799006|18002099003|22082099003|12006099003|3023799007|13003099007|260925021311599003|260925022911599003|10067099003|56012099006|260925021911599003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|38350700014;
+X-Microsoft-Antispam-Message-Info: F1H4uXmmu/oOZ2cv6xddf1aL0KJ03N5rLywHMNr0e2X7HRpl7efiJq1hbDUzW+966Ih4Zl/uNIv45TLJwd/lI30rYhjnT9MhJ95qPpBc08e2NCHrEW0kC/ZwIr1BHw+Y3dj8YnZ7yeza/IgVI5zoRfRYLwf0Qwv0UwMmrGznQCk7oUZuATTpjApHUGsbarYhB0i/6vV/gSMPx5/IK2GP0fPTCbU8BzvTJtojd6Qvgj9QfbEwzqrGvm2VRYGANdhY7obYxYEA/AKelz4jj6HPCEJkIPeuwQm4obO0cpWjP8PYl/8JWouzWs6v11gJX2PqlkdvkI83xBnXUaNAvDf0lgWxRTAdwQlnE5bGqKUAo0gcI/8AeZizNbglQ1tegGIN4e5j4P5G8FTuHfzMs7OR2xakcCciSST8ZxU4QBPdwB46JMhH9pg0pWbx5GbWTVj4LsAiFU+NqBfArKTjcyGAjqSaebSf6rBRm/18XvqHkDCQwZCho2rC38yoSb7JFvRLkvFBAoeXuz46/QIK0xwnC31mYji//Z9x2F1PFJ+MeUoAzf+TqgMZLfUn35FXQP/PbRvQpxLjsXI18/t2kI5W1CzooFKOHTyUy/8t41HuNg9A6AoLsSwpO7516jGRjMhXCCVc+9BJ1A4E1y6a7zbEROFPSCFZAHXT3fezHz6BiXg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV3PR11MB8695.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(52116014)(366016)(23010399003)(11063799006)(18002099003)(22082099003)(12006099003)(3023799007)(13003099007)(260925021311599003)(260925022911599003)(10067099003)(56012099006)(260925021911599003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(38350700014);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fl56+tHmoAgw1Lu4gVMRtvYow3WwFLR8g8fZOAE4sNss5rfLxbs1vVM+0ZjD?=
- =?us-ascii?Q?BZCv6ihRtFt4+Sa8CsGT4W2I2mTJmx+62+oXNuoiDKrPhBbIo3soTnGjtLVH?=
- =?us-ascii?Q?BsDSXcXSm0pJZBMrxlgfAMVOZ2bujUn4/TagwZzJtwWzVhe2elMAgmpgdFEW?=
- =?us-ascii?Q?lL/phwZebpZssUMNdMqx5I3WYl0GLi3f15k8k9cchVy9xnaPha4ofSn8lNsi?=
- =?us-ascii?Q?xRDaVINHNtMzRMKV5sIGYVIx/zfiQRd9BH7MWzonoyFVZPnmE4/tKQuJUKWR?=
- =?us-ascii?Q?K8tEWMZHW8MizY40fObY9TiEgMTYAgKVIVkzPhpLZ7em8h0r0oV7tmtfRUmp?=
- =?us-ascii?Q?QnZNzuAscINwfKmNCOaL4si2+UHz2z45MICj3oQj9ingJB9xfw4J/npLQxJz?=
- =?us-ascii?Q?Xqff1lPY0jRYYeRudjPI1KV8/RrNbB9dliY6jkjAlaeAIUzl2BQ/SV3zI70I?=
- =?us-ascii?Q?qPRe+wS6tddM8mOex3Al1Xbvp6LTh6dnaOUFmtjSuQfJvO9/WA+tCvAXS+Uf?=
- =?us-ascii?Q?HlPnC1Tr2moyMECqZDc9MH7Yg2JrhX9R4eBZ3WoG2nkvB1k1YH0TZg7ObLXo?=
- =?us-ascii?Q?UW1qISiOTEsWSn1RFWo5z3kGiTwTvcTt2DGBSvd3ZU2kXiTDO9C6J95HT6W7?=
- =?us-ascii?Q?xlBwQt3YVpkaLS5uWw3vCbxU1kUCB091JufJmU3XZYQPSDF4ktn3hytKKZYg?=
- =?us-ascii?Q?lk0bqZqb+1JbWzz1WtTgKw0ksYsY7t2hyOR4DQuwVNpSl2ovbch+72tkr6ld?=
- =?us-ascii?Q?0XBvyAS804AbNaLtEMv2PjILICwmnvoFra4LUUG6D4H3v+RMOXUASAMmiiIq?=
- =?us-ascii?Q?bHnHl2x32mIAYh2vFlbeVabDpq3YTJ5UeBtgYVIpe1tpsnKO5PvZWE4TMBUT?=
- =?us-ascii?Q?oy4Y+LzZ6LEDIRjWhx5hrJJxD9q78snRdPUQCF+bnAIh3Oqd+43MIS/rhLf4?=
- =?us-ascii?Q?3pXmjbQHmtcIkveyz1/nOAy8MPhLDT0OR/y7cHfUX/BHoAyqOLx1wGy7mD0I?=
- =?us-ascii?Q?yshOB0Wrzq8HO96trSgaxR1Unjfax5HYNk2eng0zAaaXW5H0KonkZinBbqjr?=
- =?us-ascii?Q?gaZcuqXEJrH7M1o0Vi4Ed+mnm+DLSBtgB4TFdsrn2Yg97AbPnoj7fbQCHJaJ?=
- =?us-ascii?Q?vg6U755K0fwm/FjKGVVu4kMyJN9NMWO3J8qWxsF9NzWQ/MbygYCQEEIDXd0h?=
- =?us-ascii?Q?NmydnLNl5bskuYd+kUaGWkmcn6LinkqGwwjWZDCBwJ/p4MwhFsK2cOzQc5XJ?=
- =?us-ascii?Q?THzEw1Ld4FjlAufQGIRcqe8Kni0ZyQkSsNlNHWiXEtV6vas4zkbV76J3yGg/?=
- =?us-ascii?Q?YuX3MqBz+xMNxl5QTIC/6INHV+XkGbVORxE522ooxXwDZ8IuNmNWnClk9ojk?=
- =?us-ascii?Q?s++Gmmu+tXtcXa7X9Z/n5SeQ6N0NMGMK0fSYdfO03YSCYZmX1jEiSPQX3jnI?=
- =?us-ascii?Q?vdXXUNHGSe1tYHlMB70pVAd71LAjuiyal71tNRq+/WinROGx0Dfe+B9Fjf81?=
- =?us-ascii?Q?KC1MZAwhAPxZbDcxk4Ba/GMIp5rHsSg1RvvJLDhc9zSo8VrwbmF5wcrthgwj?=
- =?us-ascii?Q?dlorn2JXVaopalEO5Cthchgq+OkGPqDLJBe0876FrWtfTREv3ZKC9/PKvmwn?=
- =?us-ascii?Q?n3GMGdPyjNM01lQVs26JW8lZj6E6K0w96eXEp7RjhNkzYnrp+AKl9c1AQ/la?=
- =?us-ascii?Q?1tYb2Y+F7Ooda7UWDFuefxpvGNCXpkAfAFcNZF2O6SQKEoB6EyRJFMijyA8p?=
- =?us-ascii?Q?clWNAeXGws4UOneETFzeIyCq5Q+vOGg=3D?=
-X-OriginatorOrg: prevas.dk
-X-MS-Exchange-CrossTenant-Network-Message-Id: 511b9fb2-dd2d-4f41-f070-08df50539db5
-X-MS-Exchange-CrossTenant-AuthSource: AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?bfj8zw1z4Td6+rAXsv+hxSLDndsRwdiNCkjoHKrq3suIdumgEReQBwqsQXEt?=
+ =?us-ascii?Q?gOxEuk8FSmRmLvuJ6ipsuk60TnKum2nBb4hkb2Ie3CnGoq3efuQK/NzJnfLd?=
+ =?us-ascii?Q?AGaI4kPcLRz3GGm3xgfynh5xHosr1ZcOkD7JmEtNYLcCGqATa1Ird/uihzq+?=
+ =?us-ascii?Q?h750Dm3rLMYqHShKHUn3oWUy4cwNeKKPiAbl4DPz7g5sNNxwcM9WckFmmOZk?=
+ =?us-ascii?Q?gKh7prVcFahFdn+JJLfXyKI8Jq1KHUJbYiVQt1/N43a+h8qXWoXu8YVwK0e/?=
+ =?us-ascii?Q?O/pRslh+TuW4kgCxJYXyD2IhrlEj166bisRpdbxMvBfMkj51J/PAVb/45VNU?=
+ =?us-ascii?Q?RS+EdZFzG2pf/RrNi4wzyx8qfrLEFB1ip7HxJzlDxjPXhSmXAdovLg6mI0o4?=
+ =?us-ascii?Q?jCeeXQzL7Vta1WLUP7Lj9iAupJLRzBIU8sTV2FkBBFN7TZD1ep/FAFaC0U/S?=
+ =?us-ascii?Q?4d0T7P8afqT0ya+T7bh+WSuwKRuxieOGuMXqDHoIxxs/yKfIy7rZ0RkEUKHJ?=
+ =?us-ascii?Q?gpVS0znkD13zoBjswKGRxNyIXgvy2YIEbUlhfjO5i2G9+5WabDOTb1l1EmCI?=
+ =?us-ascii?Q?YC4pHoVL4r179X9+0bonbuWSGtWO+PiH8mS3BtdGph++HHa/C/DnEE3e/HBo?=
+ =?us-ascii?Q?mNW3vamsT0/eoJWEyB1mM8gnOW27hNZ03MU/PSFjOZ6hw8wasRkJrQl6KGic?=
+ =?us-ascii?Q?A/Bc+LrAKngp4Z1VCp6z/XuRFsbplfKtA3TRyKDpM3QsOztxU2VIcJKdWEH3?=
+ =?us-ascii?Q?3dBGKFnoPpR8b1rTLZFjkBB6eIe4TJ9xrbzK/R3n/6Xq8aN9nfFeXeUhDPtT?=
+ =?us-ascii?Q?SSB/x8z1O5rwDAW1rOuAXsXdfoiOkRVZ1LRINgQqcCG7gZavQenYLEB4GoII?=
+ =?us-ascii?Q?Cs6hJsoU38qyD4l09A1spPeUZQAfkzFHbgnPu4vLkXaCG3rMaa6IVmm6hAHe?=
+ =?us-ascii?Q?6ZqSh3dK/cr67/BPy8Qk+61G+MqvGZkXWdIoW3rQxsvktSRx/v99Sl3tO/y1?=
+ =?us-ascii?Q?P8zop24oU9skWlby2HBAjw7C5VG7XUOn0Ta3mh1ovT1nr6XuIY1nO0o+YGn9?=
+ =?us-ascii?Q?jav2MUqr6MtHvXrjmjvPhgeu6GmoYtRz/albPQNehBI4vCSfNPbJ6/tXfaq6?=
+ =?us-ascii?Q?5A0hIc5+4mF5zYPU29i8PiVToJwjzXkVpHaO9RPbOUmGZI5s2jeZJhwtmzVR?=
+ =?us-ascii?Q?CK2Vfu1BG9+52kFnTms3Saqh9jTMQ2x51++OF9cakEdl3v8kYEBDcKRGGePo?=
+ =?us-ascii?Q?U8lvYnI6QEDxftv2p/TkRyNMZ56C44i4g+AM3i9ETSgpqW5vOlwoYpW8gIxx?=
+ =?us-ascii?Q?5hu3rOPlRrEm8X1XdVRef9jfRUQw3DbIOAr9WNlljBGlQC6JjPx5HX7K9P6z?=
+ =?us-ascii?Q?KGdMFto0XFuXvp3r3HuImw5gy/R3vMoob6IPHny0MZ7Hzaf/WO0W+SN7G2AV?=
+ =?us-ascii?Q?lobhT8ZdndJ6GsbW5l7GoiwVWzhsV67iEsf1vD8kCLZRYu3FLjM87nkCo5Np?=
+ =?us-ascii?Q?L8RvQev8mkH4uL++3cVc37TyBnd+6xMnazc3O4rgtoNQyHz8tn8INWoCOuHt?=
+ =?us-ascii?Q?tifW4kmM4xHCHlFSqAq/KEayPklKYL1im8ikDAgMkK4pZ0lEuXT52EcEj6x8?=
+ =?us-ascii?Q?S/3GxBxUPRUGp6RDGABMrtekJ9cJ5Z38cQpo0GKEMkGJCVL0fJCsunIhpAg8?=
+ =?us-ascii?Q?mXKqlmOlb/iR26rKfs2Ex3ucpWDAFBqRmZ1ha7i6JKgqdnbqPpRZWgcAVyEH?=
+ =?us-ascii?Q?wyRRsfZabazzjZ72plu7OZNu/Fjkoc2yRZzU2eRFVAPjRjg2/7Km?=
+X-Exchange-RoutingPolicyChecked: SJrTB5lb9g9jloR0m/VuRsRU1/9EyZ4Hq7YHmCE+9uNMZhMfCrUKz/N8R9UlrpcsUZUveYv+g10fkBOKW61T1maa040ZPyZ251JXk5AyXiPG8yjNoOof31zsvVF2eTglLezBKoRpMlFS69sTnHfY18EXHrYOCS05xzXYUJZkw+VPEK0EKPVShv/9oz60Ya6iLfs0wi3UYaotPP6sE12UFErQ2kZmlqrr1OC9nd5nNTtLEXjMhJKQi6o+mOMeAnHH6nXVszQMaWKd2Finqjg5tVxqhBXKTSixqhjtlPi6gs/yhgp3uOx9d6MLWhhEyvxeYbNOQzWK7iIf83LSRi2IcQ==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d4513663-094f-45f4-2108-08df50558acf
+X-MS-Exchange-CrossTenant-AuthSource: LV3PR11MB8695.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:06:57.0140
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:20:44.3649
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d350cf71-778d-4780-88f5-071a4cb1ed61
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EjOr4GZdeBytmitZX2fl+AMKSaxNIMCvPT/JxvlUSvko9Sb801m+GUrSdDHrAX7CcDZj8Uqb3atexyXaiGnoFLZDfZl+MbG0Q+3b+Aliu0E=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR10MB5197
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8tQHognNY5Ic7t/nDIUzeTwSkLnXktCFBYWZlrN4n+btL9DYZ537FC9HqTAZE08LqRDx6j9yIZayhAvEou1p/yFhUNfYL3izxhc/ZbLSa4MQaNxkOEKbX4fMoHoRDrAi
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR11MB5804
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNiBTYWx0ZWRfX5ZM8z3iZ5Wmt
+ Ik/U5BBYQEZnDqqD7jk3O6xPdOV4Bb9sOPLeNkze4PLzJEkCDmoSsq8S98yac0aS6ykOBEo6k1/
+ IwyM6URNCje9XGd7e3nx2q1/oTSCUF/l5EmRQHBiGJg1Hl5ZnWvf
+X-Proofpoint-ORIG-GUID: KuKcjqSjP8ckUfwoi5nJE426ScmtjLxr
+X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b0fe2ef cx=c_pps
+ a=wzgbdcG65ZVbW594nUvNmQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=fTW__CHxibyLmBMfj2wP:22 a=PYnjg3YJAAAA:8
+ a=NEAV23lmAAAA:8 a=emhf11hzAAAA:8 a=t7CeM3EgAAAA:8 a=QVYD33iRhbENdOV3x3wA:9
+ a=HLUCug_QN4oeKp6PugZw:22 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-GUID: KuKcjqSjP8ckUfwoi5nJE426ScmtjLxr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNiBTYWx0ZWRfX+/OL8yJiKnB6
+ MTe1vt3RqbW82aaoxDy2tUVpKQwdHoUKVEMHsN/JBKToGZGRAtNSml4qsO+vZbNe5YjmYLOhTKH
+ P3kKbrG58KMaoettDuGIqf1HgYhanDUucraG/AuBUdypdfibhzWRdZqliKAJmSd9trcMTXxeWrP
+ yttJ7LoHhzlpMjgwb/HGwbkHtn/dLL9jzJiJ9wM9GMc9CLMdrwRSIujyXpsVk82HsdIWK/FdAjV
+ smkL43NrKqJhkulBqRvyeBkIEKsaPf98FzdxHBetjREPLl+bSxNRy9aVoKA5nq8L9eKEsu6+6sf
+ 6F5HTxMcJlxf7h5lRq7O5Wy2Lf9WxABsXposmlIQvxsWeB0/xJWK6vsQ0lUQ5KF0LLpSGNFblvm
+ LY/it7crglmgRvhd21hGoCkkn+LFB5wm2NGnKle0OjoMFOyvxSE8tw+rk3AzAYkHVJ5uXwf6cv1
+ Gofy+njUyrpV4jNuwBg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 malwarescore=0 bulkscore=0 suspectscore=0
+ spamscore=0 phishscore=0 lowpriorityscore=0 impostorscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020036
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 09:07:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251803
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 09:20:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251804
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30 2026, Ross Burton <Ross.Burton@arm.com> wrote:
+FFmpeg 4.3 before 9.1 contains a heap out-of-bounds read and write
+vulnerability in the dynaudnorm filter. cqueue_resize() miscalculates the
+gain history queue element counts when gausssize changes at runtime, so
+gausssize commands sent through asendcmd or the azmq filter can corrupt heap
+memory.
 
-> On 27 Nov 2026, at 20:31, Rasmus Villemoes via openembedded-core <rasmus.villemoes=prevas.dk@lists.openembedded.org> wrote:
->> 
->> We're dealing with the file as bytes, so we cannot use
->> regexp matching, but splitting on the homedir sequence and checking
->> the first byte of each following part for being non-alphanumeric works
->> just as well.
->
-> You can do Python regexes on bytes, and that might be a lot neater/faster than splitting the entire file on the buildpath.
->
+Backport patch to fix CVE-2026-135743.
 
-You can? I didn't know that. But regardless, I explicitly made sure to
-only do this after the existing simple .contains() check, and since this
-isn't something that fires very often, I don't think the performance of
-that matters too much.
+References:
+[https://nvd.nist.gov/vuln/detail/CVE-2026-135743]
 
-I will look into the re option, though, to see how much better or worse
-the code would look. I'm not really convinced that it will perform
-better, but if the code is simpler, that's justification enough.
+Upstream fix:
+[https://github.com/FFmpeg/FFmpeg/commit/3dd257f99b5cdc1bf38e1cadff1e34ec559c7b7c]
 
-Rasmus
+Signed-off-by: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
+---
+ .../ffmpeg/ffmpeg/CVE-2026-135743.patch       | 52 +++++++++++++++++++
+ .../recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb |  1 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135743.patch
+
+diff --git a/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135743.patch b/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135743.patch
+new file mode 100644
+index 0000000000..301cd636c4
+--- /dev/null
++++ b/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135743.patch
+@@ -0,0 +1,52 @@
++From 3dd257f99b5cdc1bf38e1cadff1e34ec559c7b7c Mon Sep 17 00:00:00 2001
++From: Michael Niedermayer <michael@niedermayer.cc>
++Date: Sat, 14 Nov 2026 05:14:09 +0100
++Subject: [PATCH] avfilter/af_dynaudnorm: resize the gain histories by the
++ change of the filter size
++
++Fixes: out of array access (memmove with negative size)
++Fixes: out of array write
++Fixes: ArUvqAYbevNM
++Fixes: AISLE-2026-0166-00680
++
++Found-by: Joshua Rogers (AISLE)
++The out of array write was found during triage of the security report
++
++Out of array access Replicated through UnModified FFmpeg with ASAN
++Out of array write Replicated through UnModified FFmpeg with ASAN
++no further issues found with 3000 iterations of a random gausssize command sequence generator
++
++CVE: CVE-2026-135743
++Upstream-Status: Backport [https://github.com/FFmpeg/FFmpeg/commit/3dd257f99b5cdc1bf38e1cadff1e34ec559c7b7c]
++
++Signed-off-by: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
++---
++ libavfilter/af_dynaudnorm.c | 8 ++++----
++ 1 file changed, 4 insertions(+), 4 deletions(-)
++
++diff --git a/libavfilter/af_dynaudnorm.c b/libavfilter/af_dynaudnorm.c
++index 938f99f75ccd9..9bb77d96939d9 100644
++--- a/libavfilter/af_dynaudnorm.c
+++++ b/libavfilter/af_dynaudnorm.c
++@@ -259,14 +259,14 @@ static void cqueue_resize(cqueue *q, int new_size)
++     av_assert2(q->max_size >= new_size);
++     av_assert2(MIN_FILTER_SIZE <= new_size);
++ 
++-    if (new_size > q->nb_elements) {
++-        const int side = (new_size - q->nb_elements) / 2;
+++    if (!cqueue_empty(q) && new_size > q->size) {
+++        const int side = (new_size - q->size) / 2;
++ 
++         memmove(q->elements + side, q->elements, sizeof(double) * q->nb_elements);
++         for (int i = 0; i < side; i++)
++             q->elements[i] = q->elements[side];
++-        q->nb_elements = new_size - 1 - side;
++-    } else {
+++        q->nb_elements += side;
+++    } else if (!cqueue_empty(q)) {
++         int count = (q->size - new_size + 1) / 2;
++ 
++         while (count-- > 0)
++-- 
++2.43.0
++
+diff --git a/meta/recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb b/meta/recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb
+index 00ea6ab042..81903e318a 100644
+--- a/meta/recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb
++++ b/meta/recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb
+@@ -26,6 +26,7 @@ SRC_URI = "https://www.ffmpeg.org/releases/${BP}.tar.xz \
+            file://0002-ffbuild-common.mak-ensure-target-directories-are-cre.patch \
+            file://makerace.patch \
+            file://CVE-2026-135736.patch \
++           file://CVE-2026-135743.patch \
+            "
+ 
+ SRC_URI[sha256sum] = "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
+-- 
+2.40.0
+
