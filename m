@@ -1,42 +1,41 @@
-Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.31388.1796196164122659620
+Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.31390.1796196164411565521
  for <openembedded-core@lists.openembedded.org>;
  Tue, 01 Dec 2026 23:22:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=Qnkh3qV2;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Ds9BDMIq;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a235a25ebb-c7851f5c-350a-45c2-8aeb-47c91eece692-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=ULAhguM9;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=nHzJG7jw;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a235a25ff3-ee4674c7-4a4d-4e48-90b1-de1c537b4c27-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796196163;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=kPLILMcpYsuN9emKbg7Wk+hqKKhVPDsVuWVcWD34wgM=;
-	b=Qnkh3qV2S94nyy45MeIyeIfxR58Z8ER/pYk087HTTeMZhNhlbABzYTOHJxje3Csu
-	NYBvAfTDj9gX+avYRq3A8oMDTPrPUVGxuXKiwUEEUY5tqku5J2lAygd2QTCidKGpUWV
-	/KszgQjBLYbmY/0YLXxQSBO9cr4kUBzn0Tbu0qgE=
+	bh=k1lLn439DJeYXaGSLoBg3FBxwOLA/uOuE+Mn9VsRbnA=;
+	b=ULAhguM9yvd9hImLZXX/8qaa4rrjfH6RPRwLDeP5HR5Y5Lo3phhB+Kze1WQQXph/
+	vUiB0xiarQn0SjBVOCkojxTP48XVENdL6kCnOqCMz7Y4kLPRTZ/zGV7sl/oAA6Zb7QC
+	KlhnCf3tKYYJAI6F2VgEezw76N6czr8dAPlMRryY=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796196163;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=kPLILMcpYsuN9emKbg7Wk+hqKKhVPDsVuWVcWD34wgM=;
-	b=Ds9BDMIq06NV43/O1etNnwtKxQnasAZqCvO4BLfKqyJYqdgctT02YVaz0PasQiWW
-	qJHYqdpjOvlBnXyHa771Z0ZmJlEdnE3U5kIhD13sALrwlzhEmmA8gA/Fm918AUxFAnn
-	zI5TZfsYHi98yt6eyiPrdzh+x0iRHelNYoLBLmcM=
-Content-Type: multipart/mixed; boundary="===============8204556473054400213=="
+	bh=k1lLn439DJeYXaGSLoBg3FBxwOLA/uOuE+Mn9VsRbnA=;
+	b=nHzJG7jwc4Rw6cpJf9Vy5dk6PeIMphOPriqXxPVJsS1Femy5vOpSchSl+GjqRZBy
+	n21gV/2Z0siOtuXqdU3mt1+Yp3c68v/WyduWvN6/WrP3lyPDRAM80r6+f3mMYKawx1K
+	cW1tw1Qlbuao7owscIs3IQkrH3x6V0dyZsXHB/As=
+Content-Type: multipart/mixed; boundary="===============7507542339355582064=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Kris Gavvala <kris.gavvala@windriver.com>, 
-	Kris Gavvala <kris.gavvala@windriver.com>
+To: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] libcap-ng,libcap-ng-python: upgrading to 1.0 SUCCEEDED
-Message-ID: <010101a235a25ebb-c7851f5c-350a-45c2-8aeb-47c91eece692-000000@us-west-2.amazonses.com>
+Subject: [AUH] flex: upgrading to 2.7.14 FAILED
+Message-ID: <010101a235a25ff3-ee4674c7-4a4d-4e48-90b1-de1c537b4c27-000000@us-west-2.amazonses.com>
 Date: Wed, 2 Dec 2026 07:22:43 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.02-54.240.27.31
+X-SES-Outgoing: 2026.12.02-54.240.27.192
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 07:22:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251789
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251790
 
---===============8204556473054400213==
+--===============7507542339355582064==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -44,566 +43,752 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *libcap-ng,libcap-ng-python* to *1.0* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *flex* to *2.7.14* has Failed (devtool error).
 
-Next steps:
-    - apply the patch: git am 0001-libcap-ng-libcap-ng-python-upgrade-0.9.6-1.0.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
+Detailed error information:
 
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
+Running 'devtool upgrade' for recipe flex failed.
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 963 .bb files complete (0 cached, 963 parsed). 2014 targets, 43 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the x86_64 sysroot...done.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-cbe5e6c3610769c6f13df88649246fe84bbfdb65"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:cbe5e6c3610769c6f13df88649246fe84bbfdb65"
+meta-yocto-bsp       
+meta-poky            = "master:6ee74fbbe3a36dabb7f8f85ee10691eaf8aa3252"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 10 Local 10 Mirrors 0 Missed 0 Current 20 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2015 targets, 43 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-cbe5e6c3610769c6f13df88649246fe84bbfdb65"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:cbe5e6c3610769c6f13df88649246fe84bbfdb65"
+meta-yocto-bsp       
+meta-poky            = "master:6ee74fbbe3a36dabb7f8f85ee10691eaf8aa3252"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:  23% |########                            | ETA:  0:00:00
+Adding changed files:  46% |################                    | ETA:  0:00:00
+Adding changed files:  70% |#########################           | ETA:  0:00:00
+Adding changed files:  93% |#################################   | ETA:  0:00:00
+Adding changed files: 100% |####################################| Time: 0:00:00
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Fetching https://github.com/westes/flex/releases/download/v2.7.14/flex-2.7.14.tar.gz...
+INFO: Rebasing devtool onto 0c90f3619fdc98e8fd36a06e37e91190ce4336ce
+WARNING: Command 'git rebase 0c90f3619fdc98e8fd36a06e37e91190ce4336ce' failed:
+Auto-merging configure.ac
+CONFLICT (content): Merge conflict in configure.ac
+
+You will need to resolve conflicts in order to complete the upgrade.
+INFO: Upgraded source extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/flex
+INFO: New recipe is /srv/pokybuild/yocto-worker/auh/build/build/workspace/recipes/flex/flex_2.7.14.bb
+INFO: Changelog extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/flex.txt
+INFO: Changelog metadata written to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/flex.json
+
+
 
 Please review the attached files for further information and build/update failures.
 Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
 Regards,
 The Upgrade Helper
-
--- >8 --
-From 8464345ec7d25502ab7bcf8690d52c450c17f31a Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 2 Dec 2026 05:26:27 +0000
-Subject: [PATCH] libcap-ng,libcap-ng-python: upgrade 0.9.6 -> 1.0
-
-1.0
-- fix IPv6 procfs address decoding in netcap
-- fix UTF8 text wrapping
-- Correct capng_apply_caps_fd behavior
-- Fix cap-audit command lookup when PATH is empty or unset
-- Preserve the effective flag when writing V1 file capabilities
-- Fix capng_get_caps_process reporting success after a bounding-set read failure
-- Report retained permitted capabilities consistently in pscap and netcap
-- Fix netcap skipping processes with short names
-- Fix user namespace detection in cap-audit capability checks
-- Preserve cap-audit tracing when the main thread exits or a worker calls exec
-- Fix cap-audit task cleanup on newer kernels
-- Honor supplementary group DROP precedence in capng_change_id
-- Escape terminal controls in filecap pathnames and utility output
-- Prevent false capset evidence from corrupting cap-audit recommendations
-- Detect compat-ABI capset calls and phase transitions in cap-audit
-- Fix malformed UTF-8 handling and preserve Unicode metadata in netcap JSON
-- Fail if another thread's bounding or ambient capabilities cannot be read
-- Invalidate the previous capability snapshot when capget fails
-- Fix cap-audit JSON output for executable names containing invalid UTF-8
-- Add on-demand tests to verify kernel interaction. tests/privileged/README.md
-- Fix Python capng_updatev calls that fill every optional argument
-- Prevent filecap from writing partial capability sets after a staging error
-- Preserve configured ambient capabilities in cap-audit service recommendations
-- Report incomplete cap-audit traces, return status 2, and withhold advice
-- Separate cap-audit JSON/YAML output from workload and diagnostic messages
-- Add namespace scope and recommendation eligibility to cap-audit JSON/YAML
-- Report unknown privilege state and incomplete inspections in netcap advanced
-- Use effective UID for netcap's non-root status and report both UIDs
-- Fix cap-audit YAML output for executable names with control characters
-- Mark cap-audit traces incomplete for capabilities newer than its build
-- Reject systemd specifiers and ${NAME} in cap-audit --service ExecStart
-- Keep DynamicUser in cap-audit service advice instead of naming nobody
-- Report the actual error when cap-audit aborts a target launch
-- Enforce NoNewPrivileges for DynamicUser services in cap-audit --service
-- Add capng_last_cap to report the running kernel's highest capability
-- Add capng_update_list for counted updates in C and Python
-- Add CAPNG_SET_NO_NEW_PRIVS to capng_change_id
-- Remove temporary staged capabilities when capng_change_id fails
-- Keep staged settings and apply other sets if capng_apply probing fails
-- Add cap-audit --follow-descendants to trace children after parent exit
-- Honor repeated AmbientCapabilities= directives in cap-audit --service
-- Add L2CAP and SCO socket inventory to netcap --advanced
-- Show packet sockets receiving on all interfaces as wildcards in netcap
-- List capabilities newer than the build headers in netcap --advanced
-- Distinguish absent protocols from failed socket reads in netcap --advanced
-- Fix netcap --advanced builds with Linux 3.8 kernel headers
-- Report unsupported ambient sets as empty with older kernel headers
-- Keep filecap reporting after a file with malformed capability data
-- Fix netcap --advanced attributing reuseport to the wrong socket
-- Accept cap_N capability names in capng_name_to_capability and filecap
-- Reject unrecognized flags in capng_change_id
-- Add CAPNG_SUPPORTS_NO_NEW_PRIVS to detect CAPNG_SET_NO_NEW_PRIVS
-- Fix capability names in cap-audit's Python code recommendation
-- Check capng_updatev results in cap-audit's code recommendations
-- Escape backslashes in untrusted text shown by the utilities
----
- ...ython_0.9.6.bb => libcap-ng-python_1.0.bb} | 33 +++++++++++++++++++
- meta/recipes-support/libcap-ng/libcap-ng.inc  |  7 ++--
- .../{libcap-ng_0.9.6.bb => libcap-ng_1.0.bb}  | 33 +++++++++++++++++++
- 3 files changed, 70 insertions(+), 3 deletions(-)
- rename meta/recipes-support/libcap-ng/{libcap-ng-python_0.9.6.bb => libcap-ng-python_1.0.bb} (22%)
- rename meta/recipes-support/libcap-ng/{libcap-ng_0.9.6.bb => libcap-ng_1.0.bb} (26%)
-
-diff --git a/meta/recipes-support/libcap-ng/libcap-ng-python_0.9.6.bb b/meta/recipes-support/libcap-ng/libcap-ng-python_1.0.bb
-similarity index 22%
-rename from meta/recipes-support/libcap-ng/libcap-ng-python_0.9.6.bb
-rename to meta/recipes-support/libcap-ng/libcap-ng-python_1.0.bb
-index f702056f02..9912c5a2c0 100644
---- a/meta/recipes-support/libcap-ng/libcap-ng-python_0.9.6.bb
-+++ b/meta/recipes-support/libcap-ng/libcap-ng-python_1.0.bb
-@@ -1,3 +1,36 @@
-+# FIXME: the LIC_FILES_CHKSUM values have been updated by 'devtool upgrade'.
-+# The following is the difference between the old and the new license text.
-+# Please update the LICENSE value if needed, and summarize the changes in
-+# the commit message via 'License-Update:' tag.
-+# (example: 'License-Update: copyright years updated.')
-+#
-+# The changes:
-+#
-+# --- COPYING
-+# +++ COPYING
-+# @@ -2,7 +2,7 @@
-+#  		       Version 2, June 1991
-+#  
-+#   Copyright (C) 1989, 1991 Free Software Foundation, Inc.
-+# -     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-+# +     31 Milk Street, # 960789, Boston, MA 02196, USA
-+#   Everyone is permitted to copy and distribute verbatim copies
-+#   of this license document, but changing it is not allowed.
-+#  
-+# --- COPYING.LIB
-+# +++ COPYING.LIB
-+# @@ -3,7 +3,7 @@
-+#                         Version 2.1, February 1999
-+#  
-+#   Copyright (C) 1991, 1999 Free Software Foundation, Inc.
-+# -     51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
-+# +      31 Milk Street, # 960789, Boston, MA 02196, USA
-+#   Everyone is permitted to copy and distribute verbatim copies
-+#   of this license document, but changing it is not allowed.
-+#  
-+# 
-+#
-+
- require libcap-ng.inc
- 
- FILESEXTRAPATHS:prepend := "${THISDIR}/libcap-ng:"
-diff --git a/meta/recipes-support/libcap-ng/libcap-ng.inc b/meta/recipes-support/libcap-ng/libcap-ng.inc
-index 0f3179f59f..65de06e71c 100644
---- a/meta/recipes-support/libcap-ng/libcap-ng.inc
-+++ b/meta/recipes-support/libcap-ng/libcap-ng.inc
-@@ -4,11 +4,12 @@ with POSIX capabilities much easier than the traditional libcap library."
- HOMEPAGE = "https://github.com/stevegrubb/libcap-ng"
- SECTION = "base"
- LICENSE = "GPL-2.0-or-later AND LGPL-2.1-or-later"
--LIC_FILES_CHKSUM = "file://COPYING;md5=94d55d512a9ba36caa9b7df079bae19f \
--		    file://COPYING.LIB;md5=e3eda01d9815f8d24aae2dbd89b68b06"
-+LIC_FILES_CHKSUM = "file://COPYING;md5=221fe32b39ddfe4181d4ad339c399d05 \
-+                    file://COPYING.LIB;md5=49661bf6d27e417182aec780342f41ef \
-+                    "
- 
- SRC_URI = "git://github.com/stevegrubb/libcap-ng.git;protocol=https;branch=master;tag=v${PV}"
--SRCREV = "c382c641ca5730442289c09d3c3d30cc2c8635a9"
-+SRCREV = "442be80d643ba0cb5f8d43b4588621440cc248cd"
- 
- inherit lib_package autotools pkgconfig bash-completion
- 
-diff --git a/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb b/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb
-similarity index 26%
-rename from meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb
-rename to meta/recipes-support/libcap-ng/libcap-ng_1.0.bb
-index b482368a41..2849fea131 100644
---- a/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb
-+++ b/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb
-@@ -1,3 +1,36 @@
-+# FIXME: the LIC_FILES_CHKSUM values have been updated by 'devtool upgrade'.
-+# The following is the difference between the old and the new license text.
-+# Please update the LICENSE value if needed, and summarize the changes in
-+# the commit message via 'License-Update:' tag.
-+# (example: 'License-Update: copyright years updated.')
-+#
-+# The changes:
-+#
-+# --- COPYING
-+# +++ COPYING
-+# @@ -2,7 +2,7 @@
-+#  		       Version 2, June 1991
-+#  
-+#   Copyright (C) 1989, 1991 Free Software Foundation, Inc.
-+# -     59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-+# +     31 Milk Street, # 960789, Boston, MA 02196, USA
-+#   Everyone is permitted to copy and distribute verbatim copies
-+#   of this license document, but changing it is not allowed.
-+#  
-+# --- COPYING.LIB
-+# +++ COPYING.LIB
-+# @@ -3,7 +3,7 @@
-+#                         Version 2.1, February 1999
-+#  
-+#   Copyright (C) 1991, 1999 Free Software Foundation, Inc.
-+# -     51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
-+# +      31 Milk Street, # 960789, Boston, MA 02196, USA
-+#   Everyone is permitted to copy and distribute verbatim copies
-+#   of this license document, but changing it is not allowed.
-+#  
-+# 
-+#
-+
- require libcap-ng.inc
- 
- EXTRA_OECONF += "--without-python3"
--- 
-2.47.1
-
-
---===============8204556473054400213==
+--===============7507542339355582064==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="libcap-ng-changelog.txt"
+Content-Disposition: attachment; filename="flex-changelog.txt"
 
-1.0
-- fix IPv6 procfs address decoding in netcap
-- fix UTF8 text wrapping
-- Correct capng_apply_caps_fd behavior
-- Fix cap-audit command lookup when PATH is empty or unset
-- Preserve the effective flag when writing V1 file capabilities
-- Fix capng_get_caps_process reporting success after a bounding-set read failure
-- Report retained permitted capabilities consistently in pscap and netcap
-- Fix netcap skipping processes with short names
-- Fix user namespace detection in cap-audit capability checks
-- Preserve cap-audit tracing when the main thread exits or a worker calls exec
-- Fix cap-audit task cleanup on newer kernels
-- Honor supplementary group DROP precedence in capng_change_id
-- Escape terminal controls in filecap pathnames and utility output
-- Prevent false capset evidence from corrupting cap-audit recommendations
-- Detect compat-ABI capset calls and phase transitions in cap-audit
-- Fix malformed UTF-8 handling and preserve Unicode metadata in netcap JSON
-- Fail if another thread's bounding or ambient capabilities cannot be read
-- Invalidate the previous capability snapshot when capget fails
-- Fix cap-audit JSON output for executable names containing invalid UTF-8
-- Add on-demand tests to verify kernel interaction. tests/privileged/README.md
-- Fix Python capng_updatev calls that fill every optional argument
-- Prevent filecap from writing partial capability sets after a staging error
-- Preserve configured ambient capabilities in cap-audit service recommendations
-- Report incomplete cap-audit traces, return status 2, and withhold advice
-- Separate cap-audit JSON/YAML output from workload and diagnostic messages
-- Add namespace scope and recommendation eligibility to cap-audit JSON/YAML
-- Report unknown privilege state and incomplete inspections in netcap advanced
-- Use effective UID for netcap's non-root status and report both UIDs
-- Fix cap-audit YAML output for executable names with control characters
-- Mark cap-audit traces incomplete for capabilities newer than its build
-- Reject systemd specifiers and ${NAME} in cap-audit --service ExecStart
-- Keep DynamicUser in cap-audit service advice instead of naming nobody
-- Report the actual error when cap-audit aborts a target launch
-- Enforce NoNewPrivileges for DynamicUser services in cap-audit --service
-- Add capng_last_cap to report the running kernel's highest capability
-- Add capng_update_list for counted updates in C and Python
-- Add CAPNG_SET_NO_NEW_PRIVS to capng_change_id
-- Remove temporary staged capabilities when capng_change_id fails
-- Keep staged settings and apply other sets if capng_apply probing fails
-- Add cap-audit --follow-descendants to trace children after parent exit
-- Honor repeated AmbientCapabilities= directives in cap-audit --service
-- Add L2CAP and SCO socket inventory to netcap --advanced
-- Show packet sockets receiving on all interfaces as wildcards in netcap
-- List capabilities newer than the build headers in netcap --advanced
-- Distinguish absent protocols from failed socket reads in netcap --advanced
-- Fix netcap --advanced builds with Linux 3.8 kernel headers
-- Report unsupported ambient sets as empty with older kernel headers
-- Keep filecap reporting after a file with malformed capability data
-- Fix netcap --advanced attributing reuseport to the wrong socket
-- Accept cap_N capability names in capng_name_to_capability and filecap
-- Reject unrecognized flags in capng_change_id
-- Add CAPNG_SUPPORTS_NO_NEW_PRIVS to detect CAPNG_SET_NO_NEW_PRIVS
-- Fix capability names in cap-audit's Python code recommendation
-- Check capng_updatev results in cap-audit's code recommendations
-- Escape backslashes in untrusted text shown by the utilities
+ghcr.io/westes/flex-
+ci@sha256:02f617b288bb10f5134012eb874e0631f59cd6bfbeba1e9157372fcf4c3ef354.
 
---===============8204556473054400213==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.3 to 4.39.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
 
-packages/x86-64-v3-poky-linux/libcap-ng-python: SRC_URI changed from "git://github.com/stevegrubb/libcap-ng.git;protocol=https;branch=master;tag=v0.9.6" to "git://github.com/stevegrubb/libcap-ng.git;protocol=https;branch=master;tag=v1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-bash-completion: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-bash-completion: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-bin: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-bin: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-dbg: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-dbg: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-dbg: PKGSIZE changed from 235600 to 241320 (+2%)
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-dev: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-dev: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-doc: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-doc: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-locale: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-locale: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-src: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-src: FILELIST: directory renamed /usr/src/debug/libcap-ng-python/0.9.6/bindings/python3 -> /usr/src/debug/libcap-ng-python/1.0/bindings/python3
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-src: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-src: PKGSIZE changed from 182345 to 186933 (+3%)
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-staticdev: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python-staticdev: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng-python/libcap-ng-python: PKGSIZE changed from 113016 to 114889 (+2%)
-packages/x86-64-v3-poky-linux/libcap-ng: SRC_URI changed from "git://github.com/stevegrubb/libcap-ng.git;protocol=https;branch=master;tag=v0.9.6" to "git://github.com/stevegrubb/libcap-ng.git;protocol=https;branch=master;tag=v1.0"
-packages/x86-64-v3-poky-linux/libcap-ng: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-bash-completion: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-bash-completion: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-bin: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-bin: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-bin: PKGSIZE changed from 104648 to 108744 (+4%)
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-dbg: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-dbg: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-dbg: PKGSIZE changed from 367344 to 409904 (+12%)
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-dev: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-dev: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-dev: PKGSIZE changed from 5296 to 6648 (+26%)
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-doc: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-doc: FILELIST: added "/usr/share/man/man3/capng_last_cap.3 /usr/share/man/man3/capng_update_list.3"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-doc: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-doc: PKGSIZE changed from 43133 to 49065 (+14%)
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-locale: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-locale: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-src: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-src: FILELIST: directory renamed /usr/src/debug/libcap-ng/0.9.6/src -> /usr/src/debug/libcap-ng/1.0/src, directory renamed /usr/src/debug/libcap-ng/0.9.6/utils -> /usr/src/debug/libcap-ng/1.0/utils
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-src: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-src: PKGSIZE changed from 215373 to 232923 (+8%)
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-staticdev: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-staticdev: PKGV changed from 0.9.6 [default] to 1.0 [default]
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng: PV changed from "0.9.6" to "1.0"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng: PKGV changed from 0.9.6 [default] to 1.0 [default]
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
 
---===============8204556473054400213==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-libcap-ng-libcap-ng-python-upgrade-0.9.6-1.0.patch"
+[Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211be
+fe2c739303b9a4c066...1bd86f2fdb4b86187fa4059f16f31a3202acc9ea)Updates
+`github/codeql-action/analyze` from 4.39.3 to 4.39.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
 
-RnJvbSA4NDY0MzQ1ZWM3ZDI1NTAyYWI3YmNmODY5MGQ1MmM0NTBjMTdmMzFhIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgMiBEZWMgMjAyNiAwNToyNjoyNyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGxp
-YmNhcC1uZyxsaWJjYXAtbmctcHl0aG9uOiB1cGdyYWRlIDAuOS42IC0+IDEuMAoKMS4wCi0gZml4
-IElQdjYgcHJvY2ZzIGFkZHJlc3MgZGVjb2RpbmcgaW4gbmV0Y2FwCi0gZml4IFVURjggdGV4dCB3
-cmFwcGluZwotIENvcnJlY3QgY2FwbmdfYXBwbHlfY2Fwc19mZCBiZWhhdmlvcgotIEZpeCBjYXAt
-YXVkaXQgY29tbWFuZCBsb29rdXAgd2hlbiBQQVRIIGlzIGVtcHR5IG9yIHVuc2V0Ci0gUHJlc2Vy
-dmUgdGhlIGVmZmVjdGl2ZSBmbGFnIHdoZW4gd3JpdGluZyBWMSBmaWxlIGNhcGFiaWxpdGllcwot
-IEZpeCBjYXBuZ19nZXRfY2Fwc19wcm9jZXNzIHJlcG9ydGluZyBzdWNjZXNzIGFmdGVyIGEgYm91
-bmRpbmctc2V0IHJlYWQgZmFpbHVyZQotIFJlcG9ydCByZXRhaW5lZCBwZXJtaXR0ZWQgY2FwYWJp
-bGl0aWVzIGNvbnNpc3RlbnRseSBpbiBwc2NhcCBhbmQgbmV0Y2FwCi0gRml4IG5ldGNhcCBza2lw
-cGluZyBwcm9jZXNzZXMgd2l0aCBzaG9ydCBuYW1lcwotIEZpeCB1c2VyIG5hbWVzcGFjZSBkZXRl
-Y3Rpb24gaW4gY2FwLWF1ZGl0IGNhcGFiaWxpdHkgY2hlY2tzCi0gUHJlc2VydmUgY2FwLWF1ZGl0
-IHRyYWNpbmcgd2hlbiB0aGUgbWFpbiB0aHJlYWQgZXhpdHMgb3IgYSB3b3JrZXIgY2FsbHMgZXhl
-YwotIEZpeCBjYXAtYXVkaXQgdGFzayBjbGVhbnVwIG9uIG5ld2VyIGtlcm5lbHMKLSBIb25vciBz
-dXBwbGVtZW50YXJ5IGdyb3VwIERST1AgcHJlY2VkZW5jZSBpbiBjYXBuZ19jaGFuZ2VfaWQKLSBF
-c2NhcGUgdGVybWluYWwgY29udHJvbHMgaW4gZmlsZWNhcCBwYXRobmFtZXMgYW5kIHV0aWxpdHkg
-b3V0cHV0Ci0gUHJldmVudCBmYWxzZSBjYXBzZXQgZXZpZGVuY2UgZnJvbSBjb3JydXB0aW5nIGNh
-cC1hdWRpdCByZWNvbW1lbmRhdGlvbnMKLSBEZXRlY3QgY29tcGF0LUFCSSBjYXBzZXQgY2FsbHMg
-YW5kIHBoYXNlIHRyYW5zaXRpb25zIGluIGNhcC1hdWRpdAotIEZpeCBtYWxmb3JtZWQgVVRGLTgg
-aGFuZGxpbmcgYW5kIHByZXNlcnZlIFVuaWNvZGUgbWV0YWRhdGEgaW4gbmV0Y2FwIEpTT04KLSBG
-YWlsIGlmIGFub3RoZXIgdGhyZWFkJ3MgYm91bmRpbmcgb3IgYW1iaWVudCBjYXBhYmlsaXRpZXMg
-Y2Fubm90IGJlIHJlYWQKLSBJbnZhbGlkYXRlIHRoZSBwcmV2aW91cyBjYXBhYmlsaXR5IHNuYXBz
-aG90IHdoZW4gY2FwZ2V0IGZhaWxzCi0gRml4IGNhcC1hdWRpdCBKU09OIG91dHB1dCBmb3IgZXhl
-Y3V0YWJsZSBuYW1lcyBjb250YWluaW5nIGludmFsaWQgVVRGLTgKLSBBZGQgb24tZGVtYW5kIHRl
-c3RzIHRvIHZlcmlmeSBrZXJuZWwgaW50ZXJhY3Rpb24uIHRlc3RzL3ByaXZpbGVnZWQvUkVBRE1F
-Lm1kCi0gRml4IFB5dGhvbiBjYXBuZ191cGRhdGV2IGNhbGxzIHRoYXQgZmlsbCBldmVyeSBvcHRp
-b25hbCBhcmd1bWVudAotIFByZXZlbnQgZmlsZWNhcCBmcm9tIHdyaXRpbmcgcGFydGlhbCBjYXBh
-YmlsaXR5IHNldHMgYWZ0ZXIgYSBzdGFnaW5nIGVycm9yCi0gUHJlc2VydmUgY29uZmlndXJlZCBh
-bWJpZW50IGNhcGFiaWxpdGllcyBpbiBjYXAtYXVkaXQgc2VydmljZSByZWNvbW1lbmRhdGlvbnMK
-LSBSZXBvcnQgaW5jb21wbGV0ZSBjYXAtYXVkaXQgdHJhY2VzLCByZXR1cm4gc3RhdHVzIDIsIGFu
-ZCB3aXRoaG9sZCBhZHZpY2UKLSBTZXBhcmF0ZSBjYXAtYXVkaXQgSlNPTi9ZQU1MIG91dHB1dCBm
-cm9tIHdvcmtsb2FkIGFuZCBkaWFnbm9zdGljIG1lc3NhZ2VzCi0gQWRkIG5hbWVzcGFjZSBzY29w
-ZSBhbmQgcmVjb21tZW5kYXRpb24gZWxpZ2liaWxpdHkgdG8gY2FwLWF1ZGl0IEpTT04vWUFNTAot
-IFJlcG9ydCB1bmtub3duIHByaXZpbGVnZSBzdGF0ZSBhbmQgaW5jb21wbGV0ZSBpbnNwZWN0aW9u
-cyBpbiBuZXRjYXAgYWR2YW5jZWQKLSBVc2UgZWZmZWN0aXZlIFVJRCBmb3IgbmV0Y2FwJ3Mgbm9u
-LXJvb3Qgc3RhdHVzIGFuZCByZXBvcnQgYm90aCBVSURzCi0gRml4IGNhcC1hdWRpdCBZQU1MIG91
-dHB1dCBmb3IgZXhlY3V0YWJsZSBuYW1lcyB3aXRoIGNvbnRyb2wgY2hhcmFjdGVycwotIE1hcmsg
-Y2FwLWF1ZGl0IHRyYWNlcyBpbmNvbXBsZXRlIGZvciBjYXBhYmlsaXRpZXMgbmV3ZXIgdGhhbiBp
-dHMgYnVpbGQKLSBSZWplY3Qgc3lzdGVtZCBzcGVjaWZpZXJzIGFuZCAke05BTUV9IGluIGNhcC1h
-dWRpdCAtLXNlcnZpY2UgRXhlY1N0YXJ0Ci0gS2VlcCBEeW5hbWljVXNlciBpbiBjYXAtYXVkaXQg
-c2VydmljZSBhZHZpY2UgaW5zdGVhZCBvZiBuYW1pbmcgbm9ib2R5Ci0gUmVwb3J0IHRoZSBhY3R1
-YWwgZXJyb3Igd2hlbiBjYXAtYXVkaXQgYWJvcnRzIGEgdGFyZ2V0IGxhdW5jaAotIEVuZm9yY2Ug
-Tm9OZXdQcml2aWxlZ2VzIGZvciBEeW5hbWljVXNlciBzZXJ2aWNlcyBpbiBjYXAtYXVkaXQgLS1z
-ZXJ2aWNlCi0gQWRkIGNhcG5nX2xhc3RfY2FwIHRvIHJlcG9ydCB0aGUgcnVubmluZyBrZXJuZWwn
-cyBoaWdoZXN0IGNhcGFiaWxpdHkKLSBBZGQgY2FwbmdfdXBkYXRlX2xpc3QgZm9yIGNvdW50ZWQg
-dXBkYXRlcyBpbiBDIGFuZCBQeXRob24KLSBBZGQgQ0FQTkdfU0VUX05PX05FV19QUklWUyB0byBj
-YXBuZ19jaGFuZ2VfaWQKLSBSZW1vdmUgdGVtcG9yYXJ5IHN0YWdlZCBjYXBhYmlsaXRpZXMgd2hl
-biBjYXBuZ19jaGFuZ2VfaWQgZmFpbHMKLSBLZWVwIHN0YWdlZCBzZXR0aW5ncyBhbmQgYXBwbHkg
-b3RoZXIgc2V0cyBpZiBjYXBuZ19hcHBseSBwcm9iaW5nIGZhaWxzCi0gQWRkIGNhcC1hdWRpdCAt
-LWZvbGxvdy1kZXNjZW5kYW50cyB0byB0cmFjZSBjaGlsZHJlbiBhZnRlciBwYXJlbnQgZXhpdAot
-IEhvbm9yIHJlcGVhdGVkIEFtYmllbnRDYXBhYmlsaXRpZXM9IGRpcmVjdGl2ZXMgaW4gY2FwLWF1
-ZGl0IC0tc2VydmljZQotIEFkZCBMMkNBUCBhbmQgU0NPIHNvY2tldCBpbnZlbnRvcnkgdG8gbmV0
-Y2FwIC0tYWR2YW5jZWQKLSBTaG93IHBhY2tldCBzb2NrZXRzIHJlY2VpdmluZyBvbiBhbGwgaW50
-ZXJmYWNlcyBhcyB3aWxkY2FyZHMgaW4gbmV0Y2FwCi0gTGlzdCBjYXBhYmlsaXRpZXMgbmV3ZXIg
-dGhhbiB0aGUgYnVpbGQgaGVhZGVycyBpbiBuZXRjYXAgLS1hZHZhbmNlZAotIERpc3Rpbmd1aXNo
-IGFic2VudCBwcm90b2NvbHMgZnJvbSBmYWlsZWQgc29ja2V0IHJlYWRzIGluIG5ldGNhcCAtLWFk
-dmFuY2VkCi0gRml4IG5ldGNhcCAtLWFkdmFuY2VkIGJ1aWxkcyB3aXRoIExpbnV4IDMuOCBrZXJu
-ZWwgaGVhZGVycwotIFJlcG9ydCB1bnN1cHBvcnRlZCBhbWJpZW50IHNldHMgYXMgZW1wdHkgd2l0
-aCBvbGRlciBrZXJuZWwgaGVhZGVycwotIEtlZXAgZmlsZWNhcCByZXBvcnRpbmcgYWZ0ZXIgYSBm
-aWxlIHdpdGggbWFsZm9ybWVkIGNhcGFiaWxpdHkgZGF0YQotIEZpeCBuZXRjYXAgLS1hZHZhbmNl
-ZCBhdHRyaWJ1dGluZyByZXVzZXBvcnQgdG8gdGhlIHdyb25nIHNvY2tldAotIEFjY2VwdCBjYXBf
-TiBjYXBhYmlsaXR5IG5hbWVzIGluIGNhcG5nX25hbWVfdG9fY2FwYWJpbGl0eSBhbmQgZmlsZWNh
-cAotIFJlamVjdCB1bnJlY29nbml6ZWQgZmxhZ3MgaW4gY2FwbmdfY2hhbmdlX2lkCi0gQWRkIENB
-UE5HX1NVUFBPUlRTX05PX05FV19QUklWUyB0byBkZXRlY3QgQ0FQTkdfU0VUX05PX05FV19QUklW
-UwotIEZpeCBjYXBhYmlsaXR5IG5hbWVzIGluIGNhcC1hdWRpdCdzIFB5dGhvbiBjb2RlIHJlY29t
-bWVuZGF0aW9uCi0gQ2hlY2sgY2FwbmdfdXBkYXRldiByZXN1bHRzIGluIGNhcC1hdWRpdCdzIGNv
-ZGUgcmVjb21tZW5kYXRpb25zCi0gRXNjYXBlIGJhY2tzbGFzaGVzIGluIHVudHJ1c3RlZCB0ZXh0
-IHNob3duIGJ5IHRoZSB1dGlsaXRpZXMKLS0tCiAuLi55dGhvbl8wLjkuNi5iYiA9PiBsaWJjYXAt
-bmctcHl0aG9uXzEuMC5iYn0gfCAzMyArKysrKysrKysrKysrKysrKysrCiBtZXRhL3JlY2lwZXMt
-c3VwcG9ydC9saWJjYXAtbmcvbGliY2FwLW5nLmluYyAgfCAgNyArKy0tCiAuLi4ve2xpYmNhcC1u
-Z18wLjkuNi5iYiA9PiBsaWJjYXAtbmdfMS4wLmJifSAgfCAzMyArKysrKysrKysrKysrKysrKysr
-CiAzIGZpbGVzIGNoYW5nZWQsIDcwIGluc2VydGlvbnMoKyksIDMgZGVsZXRpb25zKC0pCiByZW5h
-bWUgbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGliY2FwLW5nL3tsaWJjYXAtbmctcHl0aG9uXzAuOS42
-LmJiID0+IGxpYmNhcC1uZy1weXRob25fMS4wLmJifSAoMjIlKQogcmVuYW1lIG1ldGEvcmVjaXBl
-cy1zdXBwb3J0L2xpYmNhcC1uZy97bGliY2FwLW5nXzAuOS42LmJiID0+IGxpYmNhcC1uZ18xLjAu
-YmJ9ICgyNiUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGliY2FwLW5nL2xp
-YmNhcC1uZy1weXRob25fMC45LjYuYmIgYi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9saWJjYXAtbmcv
-bGliY2FwLW5nLXB5dGhvbl8xLjAuYmIKc2ltaWxhcml0eSBpbmRleCAyMiUKcmVuYW1lIGZyb20g
-bWV0YS9yZWNpcGVzLXN1cHBvcnQvbGliY2FwLW5nL2xpYmNhcC1uZy1weXRob25fMC45LjYuYmIK
-cmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmNhcC1uZy9saWJjYXAtbmctcHl0aG9u
-XzEuMC5iYgppbmRleCBmNzAyMDU2ZjAyLi45OTEyYzVhMmMwIDEwMDY0NAotLS0gYS9tZXRhL3Jl
-Y2lwZXMtc3VwcG9ydC9saWJjYXAtbmcvbGliY2FwLW5nLXB5dGhvbl8wLjkuNi5iYgorKysgYi9t
-ZXRhL3JlY2lwZXMtc3VwcG9ydC9saWJjYXAtbmcvbGliY2FwLW5nLXB5dGhvbl8xLjAuYmIKQEAg
-LTEsMyArMSwzNiBAQAorIyBGSVhNRTogdGhlIExJQ19GSUxFU19DSEtTVU0gdmFsdWVzIGhhdmUg
-YmVlbiB1cGRhdGVkIGJ5ICdkZXZ0b29sIHVwZ3JhZGUnLgorIyBUaGUgZm9sbG93aW5nIGlzIHRo
-ZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIG9sZCBhbmQgdGhlIG5ldyBsaWNlbnNlIHRleHQuCisj
-IFBsZWFzZSB1cGRhdGUgdGhlIExJQ0VOU0UgdmFsdWUgaWYgbmVlZGVkLCBhbmQgc3VtbWFyaXpl
-IHRoZSBjaGFuZ2VzIGluCisjIHRoZSBjb21taXQgbWVzc2FnZSB2aWEgJ0xpY2Vuc2UtVXBkYXRl
-OicgdGFnLgorIyAoZXhhbXBsZTogJ0xpY2Vuc2UtVXBkYXRlOiBjb3B5cmlnaHQgeWVhcnMgdXBk
-YXRlZC4nKQorIworIyBUaGUgY2hhbmdlczoKKyMKKyMgLS0tIENPUFlJTkcKKyMgKysrIENPUFlJ
-TkcKKyMgQEAgLTIsNyArMiw3IEBACisjICAJCSAgICAgICBWZXJzaW9uIDIsIEp1bmUgMTk5MQor
-IyAgCisjICAgQ29weXJpZ2h0IChDKSAxOTg5LCAxOTkxIEZyZWUgU29mdHdhcmUgRm91bmRhdGlv
-biwgSW5jLgorIyAtICAgICA1OSBUZW1wbGUgUGxhY2UsIFN1aXRlIDMzMCwgQm9zdG9uLCBNQSAg
-MDIxMTEtMTMwNyAgVVNBCisjICsgICAgIDMxIE1pbGsgU3RyZWV0LCAjIDk2MDc4OSwgQm9zdG9u
-LCBNQSAwMjE5NiwgVVNBCisjICAgRXZlcnlvbmUgaXMgcGVybWl0dGVkIHRvIGNvcHkgYW5kIGRp
-c3RyaWJ1dGUgdmVyYmF0aW0gY29waWVzCisjICAgb2YgdGhpcyBsaWNlbnNlIGRvY3VtZW50LCBi
-dXQgY2hhbmdpbmcgaXQgaXMgbm90IGFsbG93ZWQuCisjICAKKyMgLS0tIENPUFlJTkcuTElCCisj
-ICsrKyBDT1BZSU5HLkxJQgorIyBAQCAtMyw3ICszLDcgQEAKKyMgICAgICAgICAgICAgICAgICAg
-ICAgICAgVmVyc2lvbiAyLjEsIEZlYnJ1YXJ5IDE5OTkKKyMgIAorIyAgIENvcHlyaWdodCAoQykg
-MTk5MSwgMTk5OSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIEluYy4KKyMgLSAgICAgNTEgRnJh
-bmtsaW4gU3RyZWV0LCBGaWZ0aCBGbG9vciwgQm9zdG9uLCBNQSAgMDIxMTAtMTMwMSAgVVNBCisj
-ICsgICAgICAzMSBNaWxrIFN0cmVldCwgIyA5NjA3ODksIEJvc3RvbiwgTUEgMDIxOTYsIFVTQQor
-IyAgIEV2ZXJ5b25lIGlzIHBlcm1pdHRlZCB0byBjb3B5IGFuZCBkaXN0cmlidXRlIHZlcmJhdGlt
-IGNvcGllcworIyAgIG9mIHRoaXMgbGljZW5zZSBkb2N1bWVudCwgYnV0IGNoYW5naW5nIGl0IGlz
-IG5vdCBhbGxvd2VkLgorIyAgCisjIAorIworCiByZXF1aXJlIGxpYmNhcC1uZy5pbmMKIAogRklM
-RVNFWFRSQVBBVEhTOnByZXBlbmQgOj0gIiR7VEhJU0RJUn0vbGliY2FwLW5nOiIKZGlmZiAtLWdp
-dCBhL21ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmNhcC1uZy9saWJjYXAtbmcuaW5jIGIvbWV0YS9y
-ZWNpcGVzLXN1cHBvcnQvbGliY2FwLW5nL2xpYmNhcC1uZy5pbmMKaW5kZXggMGYzMTc5ZjU5Zi4u
-NjVkZTA2ZTcxYyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGliY2FwLW5nL2xp
-YmNhcC1uZy5pbmMKKysrIGIvbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGliY2FwLW5nL2xpYmNhcC1u
-Zy5pbmMKQEAgLTQsMTEgKzQsMTIgQEAgd2l0aCBQT1NJWCBjYXBhYmlsaXRpZXMgbXVjaCBlYXNp
-ZXIgdGhhbiB0aGUgdHJhZGl0aW9uYWwgbGliY2FwIGxpYnJhcnkuIgogSE9NRVBBR0UgPSAiaHR0
-cHM6Ly9naXRodWIuY29tL3N0ZXZlZ3J1YmIvbGliY2FwLW5nIgogU0VDVElPTiA9ICJiYXNlIgog
-TElDRU5TRSA9ICJHUEwtMi4wLW9yLWxhdGVyIEFORCBMR1BMLTIuMS1vci1sYXRlciIKLUxJQ19G
-SUxFU19DSEtTVU0gPSAiZmlsZTovL0NPUFlJTkc7bWQ1PTk0ZDU1ZDUxMmE5YmEzNmNhYTliN2Rm
-MDc5YmFlMTlmIFwKLQkJICAgIGZpbGU6Ly9DT1BZSU5HLkxJQjttZDU9ZTNlZGEwMWQ5ODE1Zjhk
-MjRhYWUyZGJkODliNjhiMDYiCitMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9DT1BZSU5HO21k
-NT0yMjFmZTMyYjM5ZGRmZTQxODFkNGFkMzM5YzM5OWQwNSBcCisgICAgICAgICAgICAgICAgICAg
-IGZpbGU6Ly9DT1BZSU5HLkxJQjttZDU9NDk2NjFiZjZkMjdlNDE3MTgyYWVjNzgwMzQyZjQxZWYg
-XAorICAgICAgICAgICAgICAgICAgICAiCiAKIFNSQ19VUkkgPSAiZ2l0Oi8vZ2l0aHViLmNvbS9z
-dGV2ZWdydWJiL2xpYmNhcC1uZy5naXQ7cHJvdG9jb2w9aHR0cHM7YnJhbmNoPW1hc3Rlcjt0YWc9
-diR7UFZ9IgotU1JDUkVWID0gImMzODJjNjQxY2E1NzMwNDQyMjg5YzA5ZDNjM2QzMGNjMmM4NjM1
-YTkiCitTUkNSRVYgPSAiNDQyYmU4MGQ2NDNiYTBjYjVmOGQ0M2I0NTg4NjIxNDQwY2MyNDhjZCIK
-IAogaW5oZXJpdCBsaWJfcGFja2FnZSBhdXRvdG9vbHMgcGtnY29uZmlnIGJhc2gtY29tcGxldGlv
-bgogCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtc3VwcG9ydC9saWJjYXAtbmcvbGliY2FwLW5n
-XzAuOS42LmJiIGIvbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGliY2FwLW5nL2xpYmNhcC1uZ18xLjAu
-YmIKc2ltaWxhcml0eSBpbmRleCAyNiUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLXN1cHBvcnQv
-bGliY2FwLW5nL2xpYmNhcC1uZ18wLjkuNi5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLXN1cHBv
-cnQvbGliY2FwLW5nL2xpYmNhcC1uZ18xLjAuYmIKaW5kZXggYjQ4MjM2OGE0MS4uMjg0OWZlYTEz
-MSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGliY2FwLW5nL2xpYmNhcC1uZ18w
-LjkuNi5iYgorKysgYi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9saWJjYXAtbmcvbGliY2FwLW5nXzEu
-MC5iYgpAQCAtMSwzICsxLDM2IEBACisjIEZJWE1FOiB0aGUgTElDX0ZJTEVTX0NIS1NVTSB2YWx1
-ZXMgaGF2ZSBiZWVuIHVwZGF0ZWQgYnkgJ2RldnRvb2wgdXBncmFkZScuCisjIFRoZSBmb2xsb3dp
-bmcgaXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgb2xkIGFuZCB0aGUgbmV3IGxpY2Vuc2Ug
-dGV4dC4KKyMgUGxlYXNlIHVwZGF0ZSB0aGUgTElDRU5TRSB2YWx1ZSBpZiBuZWVkZWQsIGFuZCBz
-dW1tYXJpemUgdGhlIGNoYW5nZXMgaW4KKyMgdGhlIGNvbW1pdCBtZXNzYWdlIHZpYSAnTGljZW5z
-ZS1VcGRhdGU6JyB0YWcuCisjIChleGFtcGxlOiAnTGljZW5zZS1VcGRhdGU6IGNvcHlyaWdodCB5
-ZWFycyB1cGRhdGVkLicpCisjCisjIFRoZSBjaGFuZ2VzOgorIworIyAtLS0gQ09QWUlORworIyAr
-KysgQ09QWUlORworIyBAQCAtMiw3ICsyLDcgQEAKKyMgIAkJICAgICAgIFZlcnNpb24gMiwgSnVu
-ZSAxOTkxCisjICAKKyMgICBDb3B5cmlnaHQgKEMpIDE5ODksIDE5OTEgRnJlZSBTb2Z0d2FyZSBG
-b3VuZGF0aW9uLCBJbmMuCisjIC0gICAgIDU5IFRlbXBsZSBQbGFjZSwgU3VpdGUgMzMwLCBCb3N0
-b24sIE1BICAwMjExMS0xMzA3ICBVU0EKKyMgKyAgICAgMzEgTWlsayBTdHJlZXQsICMgOTYwNzg5
-LCBCb3N0b24sIE1BIDAyMTk2LCBVU0EKKyMgICBFdmVyeW9uZSBpcyBwZXJtaXR0ZWQgdG8gY29w
-eSBhbmQgZGlzdHJpYnV0ZSB2ZXJiYXRpbSBjb3BpZXMKKyMgICBvZiB0aGlzIGxpY2Vuc2UgZG9j
-dW1lbnQsIGJ1dCBjaGFuZ2luZyBpdCBpcyBub3QgYWxsb3dlZC4KKyMgIAorIyAtLS0gQ09QWUlO
-Ry5MSUIKKyMgKysrIENPUFlJTkcuTElCCisjIEBAIC0zLDcgKzMsNyBAQAorIyAgICAgICAgICAg
-ICAgICAgICAgICAgICBWZXJzaW9uIDIuMSwgRmVicnVhcnkgMTk5OQorIyAgCisjICAgQ29weXJp
-Z2h0IChDKSAxOTkxLCAxOTk5IEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgorIyAtICAg
-ICA1MSBGcmFua2xpbiBTdHJlZXQsIEZpZnRoIEZsb29yLCBCb3N0b24sIE1BICAwMjExMC0xMzAx
-ICBVU0EKKyMgKyAgICAgIDMxIE1pbGsgU3RyZWV0LCAjIDk2MDc4OSwgQm9zdG9uLCBNQSAwMjE5
-NiwgVVNBCisjICAgRXZlcnlvbmUgaXMgcGVybWl0dGVkIHRvIGNvcHkgYW5kIGRpc3RyaWJ1dGUg
-dmVyYmF0aW0gY29waWVzCisjICAgb2YgdGhpcyBsaWNlbnNlIGRvY3VtZW50LCBidXQgY2hhbmdp
-bmcgaXQgaXMgbm90IGFsbG93ZWQuCisjICAKKyMgCisjCisKIHJlcXVpcmUgbGliY2FwLW5nLmlu
-YwogCiBFWFRSQV9PRUNPTkYgKz0gIi0td2l0aG91dC1weXRob24zIgotLSAKMi40Ny4xCgo=
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
 
---===============8204556473054400213==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="libcap-ng-python-changelog.txt"
+[Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211be
+fe2c739303b9a4c066...1bd86f2fdb4b86187fa4059f16f31a3202acc9ea)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.4   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.4   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
 
-1.0
-- fix IPv6 procfs address decoding in netcap
-- fix UTF8 text wrapping
-- Correct capng_apply_caps_fd behavior
-- Fix cap-audit command lookup when PATH is empty or unset
-- Preserve the effective flag when writing V1 file capabilities
-- Fix capng_get_caps_process reporting success after a bounding-set read failure
-- Report retained permitted capabilities consistently in pscap and netcap
-- Fix netcap skipping processes with short names
-- Fix user namespace detection in cap-audit capability checks
-- Preserve cap-audit tracing when the main thread exits or a worker calls exec
-- Fix cap-audit task cleanup on newer kernels
-- Honor supplementary group DROP precedence in capng_change_id
-- Escape terminal controls in filecap pathnames and utility output
-- Prevent false capset evidence from corrupting cap-audit recommendations
-- Detect compat-ABI capset calls and phase transitions in cap-audit
-- Fix malformed UTF-8 handling and preserve Unicode metadata in netcap JSON
-- Fail if another thread's bounding or ambient capabilities cannot be read
-- Invalidate the previous capability snapshot when capget fails
-- Fix cap-audit JSON output for executable names containing invalid UTF-8
-- Add on-demand tests to verify kernel interaction. tests/privileged/README.md
-- Fix Python capng_updatev calls that fill every optional argument
-- Prevent filecap from writing partial capability sets after a staging error
-- Preserve configured ambient capabilities in cap-audit service recommendations
-- Report incomplete cap-audit traces, return status 2, and withhold advice
-- Separate cap-audit JSON/YAML output from workload and diagnostic messages
-- Add namespace scope and recommendation eligibility to cap-audit JSON/YAML
-- Report unknown privilege state and incomplete inspections in netcap advanced
-- Use effective UID for netcap's non-root status and report both UIDs
-- Fix cap-audit YAML output for executable names with control characters
-- Mark cap-audit traces incomplete for capabilities newer than its build
-- Reject systemd specifiers and ${NAME} in cap-audit --service ExecStart
-- Keep DynamicUser in cap-audit service advice instead of naming nobody
-- Report the actual error when cap-audit aborts a target launch
-- Enforce NoNewPrivileges for DynamicUser services in cap-audit --service
-- Add capng_last_cap to report the running kernel's highest capability
-- Add capng_update_list for counted updates in C and Python
-- Add CAPNG_SET_NO_NEW_PRIVS to capng_change_id
-- Remove temporary staged capabilities when capng_change_id fails
-- Keep staged settings and apply other sets if capng_apply probing fails
-- Add cap-audit --follow-descendants to trace children after parent exit
-- Honor repeated AmbientCapabilities= directives in cap-audit --service
-- Add L2CAP and SCO socket inventory to netcap --advanced
-- Show packet sockets receiving on all interfaces as wildcards in netcap
-- List capabilities newer than the build headers in netcap --advanced
-- Distinguish absent protocols from failed socket reads in netcap --advanced
-- Fix netcap --advanced builds with Linux 3.8 kernel headers
-- Report unsupported ambient sets as empty with older kernel headers
-- Keep filecap reporting after a file with malformed capability data
-- Fix netcap --advanced attributing reuseport to the wrong socket
-- Accept cap_N capability names in capng_name_to_capability and filecap
-- Reject unrecognized flags in capng_change_id
-- Add CAPNG_SUPPORTS_NO_NEW_PRIVS to detect CAPNG_SET_NO_NEW_PRIVS
-- Fix capability names in cap-audit's Python code recommendation
-- Check capng_updatev results in cap-audit's code recommendations
-- Escape backslashes in untrusted text shown by the utilities
+ghcr.io/westes/flex-
+ci@sha256:e5a43387e92a1bfc965d7a87c468ffbb78b56f53b8ef1e892b9a835f1e4a6770.
 
---===============8204556473054400213==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
+ghcr.io/westes/flex-
+ci@sha256:8c03fea0348c51fd06397a7a05ae389c04f84378099718a52c231a183fc49659.
 
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-dbg: PKGSIZE changed from 367344 to 409904 (+12%)
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-dev: PKGSIZE changed from 5296 to 6648 (+26%)
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-doc: FILELIST: added "/usr/share/man/man3/capng_update_list.3 /usr/share/man/man3/capng_last_cap.3"
-packages/x86-64-v3-poky-linux/libcap-ng/libcap-ng-doc: PKGSIZE changed from 43133 to 49065 (+14%)
+ghcr.io/westes/flex-
+ci@sha256:79746b114f8033cf89f3b06b9eb0b3da52f7f5ee6bc9dcb98e93e9e051a312cf.
 
---===============8204556473054400213==--
+ghcr.io/westes/flex-
+ci@sha256:ec845185ff56c0a0ae1e9c83862d3f7bf626f63335b1cc895a7b93aed40fa8d8.
+
+ghcr.io/westes/flex-
+ci@sha256:83a5849088fb651a5cae4958c97c4de4496aeda904279fa445a71e98ad5935f0.
+
+ghcr.io/westes/flex-
+ci@sha256:8fabfd5186659b13b3c769a0b7d4b798862fabee59160c76aa22c0f0124e004b.
+
+ghcr.io/westes/flex-
+ci@sha256:89a63cd98e8c377a3041278518a1043084e0c08509100cfb9c4e651155ca5303.
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.1 to 4.39.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/9b3254085494b55a0f7c4c
+2b3d2d52cc712ce370...33d7b85da1a04171e211befe2c739303b9a4c066)Updates
+`github/codeql-action/analyze` from 4.39.1 to 4.39.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/9b3254085494b55a0f7c4c
+2b3d2d52cc712ce370...33d7b85da1a04171e211befe2c739303b9a4c066)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.3   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.3   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.37.4 to 4.39.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f205ea1c3313d32999d8d6
+a48b4f6530d4437b38...9b3254085494b55a0f7c4c2b3d2d52cc712ce370)Updates
+`github/codeql-action/analyze` from 4.37.4 to 4.39.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f205ea1c3313d32999d8d6
+a48b4f6530d4437b38...9b3254085494b55a0f7c4c2b3d2d52cc712ce370)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.1   dependency-type: direct:production   update-type: version-
+update:semver-minor   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.1   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.37.3 to 4.37.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab
+776edc8cfbe6e9fb81...f205ea1c3313d32999d8d6a48b4f6530d4437b38)Updates
+`github/codeql-action/analyze` from 4.37.3 to 4.37.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab
+776edc8cfbe6e9fb81...f205ea1c3313d32999d8d6a48b4f6530d4437b38)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.37.4   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.37.4   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`actions/checkout` from 7.0.0 to 7.0.1 - [Release
+notes](https://github.com/actions/checkout/releases) -
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/9c091bb21b7c1c1d1991bb908d
+89e4e9dddfe3e0...3d3c42e5aac5ba805825da76410c181273ba90b1)Updates
+`github/codeql-action/init` from 4.36.3 to 4.37.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/54f647b7e1bb85c95cddab
+cd46b0c578ec92bc1a...e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81)Updates
+`github/codeql-action/analyze` from 4.36.3 to 4.37.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/54f647b7e1bb85c95cddab
+cd46b0c578ec92bc1a...e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 7.0.1
+dependency-type: direct:production   update-type: version-update:semver-patch
+dependency-group: github-actions - dependency-name: github/codeql-action/init
+dependency-version: 4.37.3   dependency-type: direct:production   update-type:
+version-update:semver-minor   dependency-group: github-actions - dependency-
+name: github/codeql-action/analyze   dependency-version: 4.37.3   dependency-
+type: direct:production   update-type: version-update:semver-minor   dependency-
+group: github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.36.2 to 4.36.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/8aad20d150bbac5944a9f9
+d289da16a4b0d87c1e...54f647b7e1bb85c95cddabcd46b0c578ec92bc1a)Updates
+`github/codeql-action/analyze` from 4.36.2 to 4.36.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/8aad20d150bbac5944a9f9
+d289da16a4b0d87c1e...54f647b7e1bb85c95cddabcd46b0c578ec92bc1a)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.36.3   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.36.3   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/df4cb1c069e1874edd31b4311f
+1884172cec0e10...9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 7.0.0
+dependency-type: direct:production   update-type: version-update:semver-major
+dependency-group: github-actions ...  Signed-off-by: dependabot[bot]
+<support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/87557b9c84dde89fdd9b10
+e88954ac2f4248e463...8aad20d150bbac5944a9f9d289da16a4b0d87c1e)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.36.2   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/de0fac2e4500dabe0009e67214
+ff5f5447ce83dd...df4cb1c069e1874edd31b4311f1884172cec0e10)Updates
+`github/codeql-action` from 4.36.0 to 4.36.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/7211b7c8077ea37d8641b6
+271f6a365a22a5fbfa...87557b9c84dde89fdd9b10e88954ac2f4248e463)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 6.0.3
+dependency-type: direct:production   update-type: version-update:semver-patch
+dependency-group: github-actions - dependency-name: github/codeql-action
+dependency-version: 4.36.1   dependency-type: direct:production   update-type:
+version-update:semver-patch   dependency-group: github-actions ...  Signed-off-
+by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/9e0d7b8d25671d64c341c1
+9c0152d693099fb5ba...7211b7c8077ea37d8641b6271f6a365a22a5fbfa)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.36.0   dependency-type: direct:production   update-type: version-
+update:semver-minor   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/e46ed2cbd01164d986452f
+91f178727624ae40d7...9e0d7b8d25671d64c341c19c0152d693099fb5ba)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.35.4   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/95e58e9a2cdfd71adc6e03
+53d5c52f41a045d225...e46ed2cbd01164d986452f91f178727624ae40d7)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.35.3   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/c10b8064de6f491fea5242
+54123dbe5e09572f13...95e58e9a2cdfd71adc6e0353d5c52f41a045d225)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.35.2   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/c793b717bc78562f491db7
+b0e93a3a178b099162...c10b8064de6f491fea524254123dbe5e09572f13)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.35.1   dependency-type: direct:production   update-type: version-
+update:semver-minor   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/89a39a4e59826350b863aa
+6b6252a07ad50cf83e...c793b717bc78562f491db7b0e93a3a178b099162)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.32.5   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/08c6903cd8c0fde910a37f8832
+2edcfb5dd907a8...de0fac2e4500dabe0009e67214ff5f5447ce83dd)Updates
+`github/codeql-action` from 3.29.10 to 4.32.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/96f518a34f7a8700180577
+16cc4d7a5c014bd61c...89a39a4e59826350b863aa6b6252a07ad50cf83e)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 6.0.2
+dependency-type: direct:production   update-type: version-update:semver-major
+dependency-group: github-actions - dependency-name: github/codeql-action
+dependency-version: 4.32.4   dependency-type: direct:production   update-type:
+version-update:semver-major   dependency-group: github-actions ...  Signed-off-
+by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/11bd71901bbe5b1630ceea73d2
+7597364c9af683...08c6903cd8c0fde910a37f88322edcfb5dd907a8)Updates
+`github/codeql-action` from 3.28.18 to 3.29.10 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/ff0a06e83cb2de871e5a09
+832bc6a81e7276941f...96f518a34f7a870018057716cc4d7a5c014bd61c)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 5.0.0
+dependency-type: direct:production   update-type: version-update:semver-major
+dependency-group: github-actions - dependency-name: github/codeql-action
+dependency-version: 3.29.10   dependency-type: direct:production   update-type:
+version-update:semver-minor   dependency-group: github-actions ...  Signed-off-
+by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/1b549b9259bda1cb5ddde3
+b41741a82a2d15a841...ff0a06e83cb2de871e5a09832bc6a81e7276941f)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+3.28.18   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/6bb031afdd8eb862ea3fc1
+848194185e076637e5...1b549b9259bda1cb5ddde3b41741a82a2d15a841)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/b6a472f63d85b9c78a3ac5
+e89422239fc15e9b3c...6bb031afdd8eb862ea3fc1848194185e076637e5)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/48ab28a6f5dbc2a99bf1e0
+131198dd8f1df78169...b6a472f63d85b9c78a3ac5e89422239fc15e9b3c)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f09c1c0a94de965c15400f
+5634aa42fac8fb8f88...48ab28a6f5dbc2a99bf1e0131198dd8f1df78169)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/4f3212b61783c3c68e8309
+a0f18a699764811cda...f09c1c0a94de965c15400f5634aa42fac8fb8f88)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/eef61447b9ff4aafe5dcd4e0bb
+f5d482be7e7871...11bd71901bbe5b1630ceea73d27597364c9af683)Updates
+`github/codeql-action` from 3.26.13 to 3.27.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f779452ac5af1c261dce03
+46a8f964149f49322b...4f3212b61783c3c68e8309a0f18a699764811cda)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/d632683dd7b4114ad314bca155
+54477dd762a938...eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871)Updates
+`github/codeql-action` from 3.26.11 to 3.26.13 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/6db8d6351fd0be61f9ed8e
+bd12ccd35dcec51fea...f779452ac5af1c261dce0346a8f964149f49322b)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/e2b3eafc8d227b0241d48b
+e5f425d47c2d750a13...6db8d6351fd0be61f9ed8ebd12ccd35dcec51fea)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/692973e3d937129bcbf40652eb
+9f2f61becf3332...d632683dd7b4114ad314bca15554477dd762a938)Updates
+`github/codeql-action` from 3.26.8 to 3.26.10 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/294a9d92911152fe08befb
+9ec03e240add280cb3...e2b3eafc8d227b0241d48be5f425d47c2d750a13)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/8214744c546c1e5c8f03dd
+e8fab3a7353211988d...294a9d92911152fe08befb9ec03e240add280cb3)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/2c779ab0d087cd7fe7b826
+087247c2c81f27bfa6...8214744c546c1e5c8f03dde8fab3a7353211988d)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/429e1977040da7a23b6822
+b13c129cd1ba93dbb2...2c779ab0d087cd7fe7b826087247c2c81f27bfa6)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/eb055d739abdc2e8de2e5f
+4ba1a8b246daa779aa...429e1977040da7a23b6822b13c129cd1ba93dbb2)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/afb54ba388a7dca6ecae48
+f608c4ff05ff4cc77a...eb055d739abdc2e8de2e5f4ba1a8b246daa779aa)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/b611370bb5703a7efb587f
+9d136a52ea24c5c38c...afb54ba388a7dca6ecae48f608c4ff05ff4cc77a)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/23acc5c183826b7a8a97bc
+e3cecc52db901f8251...b611370bb5703a7efb587f9d136a52ea24c5c38c)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/a5ac7e51b41094c92402da3b24
+376905380afc29...692973e3d937129bcbf40652eb9f2f61becf3332)Updates
+`github/codeql-action` from 3.25.8 to 3.25.10 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/2e230e8fe0ad3a14a340ad
+0815ddb96d599d2aff...23acc5c183826b7a8a97bce3cecc52db901f8251)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f079b8493333aace61c814
+88f8bd40919487bd9f...2e230e8fe0ad3a14a340ad0815ddb96d599d2aff)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/9fdb3e49720b44c48891d0
+36bb502feb25684276...f079b8493333aace61c81488f8bd40919487bd9f)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/44c2b7a8a4ea60a981eaca3cf9
+39b5f4305c123b...a5ac7e51b41094c92402da3b24376905380afc29)Updates
+`github/codeql-action` from 3.25.5 to 3.25.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/b7cec7526559c32f161647
+6ff32d17ba4c59b2d6...9fdb3e49720b44c48891d036bb502feb25684276)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/0ad4b8fadaa221de15dcec353f
+45205ec38ea70b...44c2b7a8a4ea60a981eaca3cf939b5f4305c123b)Updates
+`github/codeql-action` from 3.25.3 to 3.25.5 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/d39d31e687223d841ef683
+f52467bd88e9b21c14...b7cec7526559c32f1616476ff32d17ba4c59b2d6)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/1d96c772d19495a3b5c517cd2b
+c0cb401ea0529f...0ad4b8fadaa221de15dcec353f45205ec38ea70b)Updates
+`github/codeql-action` from 3.25.1 to 3.25.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/c7f9125735019aa87cfc36
+1530512d50ea439c71...d39d31e687223d841ef683f52467bd88e9b21c14)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+https://lists.defectivebydesign.org/archive/html/help-flex/2013-01/msg00000.html
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/9bb56186c3b09b4f86b1c65136
+769dd318469633...1d96c772d19495a3b5c517cd2bc0cb401ea0529f)Updates
+`github/codeql-action` from 3.24.10 to 3.25.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/4355270be187e1b672a7a1
+c7c7bae5afdc1ab94a...c7f9125735019aa87cfc361530512d50ea439c71)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/1b1aada464948af03b9508
+97e5eb522f92603cc2...4355270be187e1b672a7a1c7c7bae5afdc1ab94a)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/05963f47d870e2cb19a537
+396c1f668a348c7d8f...1b1aada464948af03b950897e5eb522f92603cc2)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/012739e5082ff0c22ca6d6
+ab32e07c36df03c4a4...e5f05b81d5b6ff8cfa111c80c22c5fd02a384118)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/407ffafae6a767df3e0230
+c3df91b6443ae8df75...c0d1daa7f7e14667747d73a7dbbe8c074bc8bfe2)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/74483a38d39275f33fcff5
+f35b679b5ca4a26a99...407ffafae6a767df3e0230c3df91b6443ae8df75)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/8ade135a41bc03ea155e62e844
+d188df1ea18608...b4ffde65f46336ab88eb53be808477a3936bae11)Updates
+`github/codeql-action` from 2.22.3 to 2.22.5 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/0116bc2df50751f9724a2e
+35ef1f24d22f90e4e1...74483a38d39275f33fcff5f35b679b5ca4a26a99)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/ddccb873888234080b77e9
+bc2d4764d5ccaaccf9...0116bc2df50751f9724a2e35ef1f24d22f90e4e1)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/3df4ab11eba7bda6032a0b82a6
+bb43b11571feac...8ade135a41bc03ea155e62e844d188df1ea18608)Updates
+`github/codeql-action` from 2.21.7 to 2.21.9 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/04daf014b50eaf774287bf
+3f0f1869d4b4c4b913...ddccb873888234080b77e9bc2d4764d5ccaaccf9)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/00e563ead9f72a8461b248
+76bee2d0c2e8bd2ee8...04daf014b50eaf774287bf3f0f1869d4b4c4b913)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+<https://lists.gnu.org/archive/html/bug-autoconf/2018-02/msg00005.html>As a
+workaround, let's move comments out of AC_CHECK_FUNCS.  Signed-off-by: Kang-Che
+Sung <explorer09@gmail.com>
+
+--===============7507542339355582064==--
