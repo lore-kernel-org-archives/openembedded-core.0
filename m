@@ -1,390 +1,208 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.36206.1796220171954941142
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.36241.1796220275270698692
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 06:02:53 -0800
+ Wed, 02 Dec 2026 06:04:35 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=QGTBPO4o;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: joaomarcos.costa@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id AE7E31A18E1
-	for <openembedded-core@lists.openembedded.org>; Wed,  2 Dec 2026 14:02:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 78D786075F;
-	Wed,  2 Dec 2026 14:02:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6742311EA0363;
-	Wed, 02 Dec 2026 15:02:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796220168; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=BNoPAuMwAZfvqfk+4sMs3scMEbnTrlKgJ9vaEFwmR4s=;
-	b=QGTBPO4oX8lPgmH89LtMk7yc2DVqdQbBgNotpV4hp7yRse+bxVuzhC3qfoDBBMbXbF9h5a
-	sne5NVNtmQIJ2FpCFKf/3A3xk8KpAX6s1ebYOVSaWrbZWc0TZnUyOvpX9h4FDO0/8emUdk
-	Xju0LTsTUOHUATx1yqZuhnii4S+RoJSFZD4oTrCm5trZrh9yd0CQB8icDvd92ij4AyZ4RC
-	JBFAEMQDgpS01KggsuSrwB3QkzTQJQZFAsQFcFschuB3A4u8cHc+vZVkwLNqUbBQuPcKuk
-	l0WlgQX7w999ZB7ilZGQlofAiCAdkN0Cu/tsutP8c/zaqm0SEKrFcY9AWeto9Q==
-From: =?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=wEu0Lr3X;
+ spf=pass (domain: est.tech, ip: 52.101.65.52, mailfrom: pratik.farkase@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ayu5IbJl+gMh6xtes9QJX0ohPikCx/yBtRYEYkEPPz4vQbRPybGSFJh5zzQFNHoRICRUwQBAPQuz2S4HWHp6dsaAiKXRr/UhCgoFTW5SfACQL0+EfdngfK8/WKr8vB1Y7dhdU9jJC2QaAq3fsQ2PggvVQGCSPBcjM3VOR0zFvLyHoW3U6K8kNf9n7jUduVMXrhnHCvTu10+AtSBsn1Evy7gDYwXZJWKdxSwJ8hZnsC5WzEf5w6gaA+wnmpygiN9+b2TjIypgtPO3fBq2vFpMF5I9IRn5pihItlAnwsJBR+I0q7vRDRrN2nPn8EkYe6lSGYJnXXwhGUU4T1FbrgbhHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qWlSfb6IgN2nfxQIn9wrO3d5GdhgjowwbjDOLe2wKSI=;
+ b=W2DSGvD6mGtmU24Y94LVDZ3zRUigH5rkcVPFXJW/AF0v4s48FPTT7clguz8vYi7liwGMPHWAuD9u59rfSL5aIFXZmkTy2ntyHQwl5/5pLkOLff90iL+C5hHNHqGbvZ9bH0t3xv3xn5psW/hWp+opSrJLa48/AMrCS5JZ3+nb1jLCKnjwS8rDskZSrfwFvSHud9o1aa/CAM1j6PPhvzY6j6CCa9WGSGkblW4+MJBqUzrWmACA2eeC9Wt4n5wwjyqltp6leBUsQUuw1SOnmM/5Pl6c98QlMe1FAAvxfwr6LXplcIC5Qgc5pewG3I8VeEPHdu0BEVHgGdPWYyBG+R+Vrg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qWlSfb6IgN2nfxQIn9wrO3d5GdhgjowwbjDOLe2wKSI=;
+ b=wEu0Lr3XUwiYjs3ihhkQvZ5y96V12CyKo6u0PoMJTRR3/svZL6/UIOuZThgkCgye4/Uis6JjkRahCZSUirMt/vehFvDGxqGxjJKcb/iNNTVR/5o+kmUG+6dnoSckIVFfm6f9hwhjNrj13VbimJ3//EMVKGPOUdit9b9c/PdG9I6Z1SsPXrmmM4KncziL3RSwmEBdEoKtJtfFOMEbNTmNzQVM6ZywcPQCsntWEftOizIAQLkbtUHqm8kI4ApDvVi+7vjFMCUHIRsu5Iicc2qdt4LSrpHLtJ53Yx3vwJfgQ3VTAgxgdrMm6k3oSfsHDvcPtgV9axnmJs4hC7DqhjK2BA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from PA3P189MB3239.EURP189.PROD.OUTLOOK.COM (2603:10a6:102:4d4::5)
+ by GVXP189MB2793.EURP189.PROD.OUTLOOK.COM (2603:10a6:150:1ff::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:04:28 +0000
+Received: from PA3P189MB3239.EURP189.PROD.OUTLOOK.COM
+ ([fe80::117b:a2e5:ceb1:7a91]) by PA3P189MB3239.EURP189.PROD.OUTLOOK.COM
+ ([fe80::117b:a2e5:ceb1:7a91%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 14:04:28 +0000
+From: Pratik Farkase <pratik.farkase@est.tech>
 To: openembedded-core@lists.openembedded.org
-Cc: thomas.petazzoni@bootlin.com,
-	yoann.congal@smile.fr,
-	hthakar@cisco.com,
-	=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
-Subject: [scarthgap][PATCH] openssh: fix CVE-2026-106553 and CVE-2026-106555
-Date: Wed,  2 Dec 2026 14:59:53 +0100
-Message-ID: <20261202135953.1814855-1-joaomarcos.costa@bootlin.com>
-X-Mailer: git-send-email 2.55.0
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-X-Last-TLS-Session-Version: TLSv1.3
+CC: pratik.farkase@ericsson.com,
+	Pratik Farkase <pratik.farkase@est.tech>
+Subject: [OE-core][PATCH] libxcrypt: add ptest support
+Date: Wed,  2 Dec 2026 15:04:20 +0100
+Message-ID: <20261202140420.1557412-1-pratik.farkase@est.tech>
+X-Mailer: git-send-email 2.43.0
 Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: DU2PR04CA0084.eurprd04.prod.outlook.com
+ (2603:10a6:10:232::29) To PA3P189MB3239.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:102:4d4::5)
+Return-Path: pratik.farkase@est.tech
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PA3P189MB3239:EE_|GVXP189MB2793:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1d8e4a8f-075f-4696-e1b9-08df507d2df0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|260925021911599003|260925022911599003|260925021311599003|261021121427099003|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261022115727099003|261026121527099003|261026140227099003|261009223027099003|18002099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: lAsQqX4UFo0uWi30QGaKNu3ME1vvYw7zZF88g3d3q51HgPwgsfCURYc3FIxCNXmYd417uqTty77JCLMJjq8UHL9NxkdWBhMmASpuny8sYdUWMBbDQJBPiz1vWQJJtfaeMx70ayjddboHvUDrPLpqRrVQ8wiecoSyC3FN4ZEqECcqm7NqqHqdyR8YtWPyqEqiTNT0rRCoTCy751GdPGlznFdzUa4CZtwg+sIFSKBp7dxf1d2FeLoGNwgvCvRXuPU+XmpnFdkODBHoYFD7B1oyHC4VKRjyHINjTq/Qtr9MfkOsgaktSeWdQO+sW12rNbVVgEyKJEHDI9jbue2kkDE1OTRJVh8o5jMSdtPBISO+ov1bVwceEQBWjhAAsC5eHSkPajiq0gUoyTm4xwjBIb3hdup7LdPUi1P/7yQLFKP4bG5CKbUhxQQS+EDAtCbumhTwK6st5K1EPq04+TRQo5DljtK/kfgHq/Xtu6nH4j7lBMiExtXcOarjArj1oMmEZGfSF/0X85OD23irhl7yq9NHbqg852nLBmGGKTUeLcSLNPUFDc37kPZDzhJvJmrFxugZjlQ/H/pmavYuyNtXr4nsJvZo6fW24DcuyihdGdH0rFiJN16nWuGXaSi9V3ra7qjXCj+6T+J+56VmbU+HRB79pHHo8NsLHFTP271zKqHro1E=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA3P189MB3239.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(261021121427099003)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261022115727099003)(261026121527099003)(261026140227099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?JLiElBWrVspX4NDmOHtRbWPIsYpTP9w+Y7qmwaklF3l2vFQ0oeEOt/SUptgz?=
+ =?us-ascii?Q?uGhML5d97v61FkyXxZqK+jQozRdOCi0yc39BQmxJ+SfR+u2bV79My2nUnupe?=
+ =?us-ascii?Q?MraY75ihsPNb0N4GUq+jS+7mCmdIifv+u3RN2hxppva5zVVNRAG4dAsZTAKl?=
+ =?us-ascii?Q?87ppv6J7SiDo0MNPt+EDMQBBT7I7oczS7obOjLjGRYeCgGbyJgGWQa+RSier?=
+ =?us-ascii?Q?haU0sSZpvJD+HFOYbB670nMjbJXfWqB+0PFCqeF34YxnNRVF2dOZ9wXu9Wjj?=
+ =?us-ascii?Q?bnHGANdiPybDs/fIIgfvvO+u+gIbl0ZA5PIbL51L2talu+dI0zwWy2jpoVwL?=
+ =?us-ascii?Q?oAjGtc0gebtTh/313nweut3sYqRs6GiRR3r02fhKg3EXuAUW6udqIzN3Nxq8?=
+ =?us-ascii?Q?Cp09BriPffNXj2QuCJqciQeJmDFzmg92tP55vLca5kzyCnmQi00Q+W84cmMr?=
+ =?us-ascii?Q?rQRGa8/g5KCFQjvsSvCTwOsqCA11VCDH4aYekaiqMQ2zKOq9/7br+o8LajBg?=
+ =?us-ascii?Q?KI82AA1/xyxq+kX/28l6GtUstrBYV4QbNNXfJW/H/YYYpm+gHibCE627vmVd?=
+ =?us-ascii?Q?Q3QBT1Uwn5SwSYzYQ6eXR2LM2sbemzNDP694aKUz/b9tFR+doK4TZagUcfsj?=
+ =?us-ascii?Q?MlH7PYXWL8+ahNouNCNL2n+89U0jjsnppHdjvZXl3zSb+FJt31eKXQuMtbLJ?=
+ =?us-ascii?Q?ho/OktRWFAsjFDKrQtC8PrcvgmwP/3vxo0D6MZurI0wr/bnZD4Ee+zrYAYs2?=
+ =?us-ascii?Q?I4Pixrn+EHYx+4GJge8PgPL5rLKVvfkj85bmN2gUG/yw0aKNdUgexmk9RK8I?=
+ =?us-ascii?Q?HS9Zi07UuN6Vcv5Rt1cskkn24DADbF4txrJlnmioTdlBVAHZTJ2IBKM/NhHU?=
+ =?us-ascii?Q?03t5sry1iM5xDlhyf3K247MECS/5aXPDsd/t4pq1sKHwxuDyJGeweN56NgMR?=
+ =?us-ascii?Q?xfaZhhvKDJZPvLLa8+WtUl75i0QbwWS2JBAVK5Ht4pXlRIyXs0GG4368a+cW?=
+ =?us-ascii?Q?mv0tMr2u3xO1s6zT4c9nIJS9R9Z9h0/GCyPsKlxaqTEOhEb6F14RrMPOqe4A?=
+ =?us-ascii?Q?De/KCQIdDtup42I4KGiVU17kw8CFufLqVOi446j/8Qyc/9nv2bP/WXV7ip5L?=
+ =?us-ascii?Q?EAVWHtm289EdEe0y8VICrEMerxaCGPRL2hM8e1R3LuCGEXQ/bvJUlGe8kXwI?=
+ =?us-ascii?Q?di9UK4/kDY+ge90Ll50h+hJNKDdHhO9NQJV4VfJk+wcKZhCMpD4ZnLqQFC9L?=
+ =?us-ascii?Q?ZfDEjA6H+ExBdPQbkzZpfdI+QPLfXpfDRr3NYxWJhLQ9lr3cls7MdYy9Rqdj?=
+ =?us-ascii?Q?2jQQiSKJE60nI2+jV7mH6AIjbv5gs/fAwY/uPD63ej/Fwuc3dtBjLT7Isomj?=
+ =?us-ascii?Q?FOaea4abFqsCPH47wOeI8Z7F6KdCotRIj5NKMLHdQDYv4VwowZbZASl/67H1?=
+ =?us-ascii?Q?lDTgJS+Z8m+eGkK77gY1sI0eH1ElmwRCUXwzt4SyRwLZQE07ztcKDrP+ykMq?=
+ =?us-ascii?Q?Jjn+k9yfu1HSogCeRSqO1DSPVrWGCyEV2t/Xl/SNOJHCgNVGAHLXv9gbwJ5w?=
+ =?us-ascii?Q?ym6CARe/xsBHqImYt6IN2lEpBdfNJoZsiePWrh+SADacvx3dKSRvNE5Q+9+p?=
+ =?us-ascii?Q?QVuMmFvuDrPuy+uZ3eGaHoK9ZWwR5PgYPiRlKJMKh9cKV2S99qWMopj58SRG?=
+ =?us-ascii?Q?smx6tCbmWqrRdonxYqu+kSllDOOebrd1+FFHAnbFvuF0Y/ZSds/hKmSrJfOw?=
+ =?us-ascii?Q?qdbZ8IpZ2g=3D=3D?=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d8e4a8f-075f-4696-e1b9-08df507d2df0
+X-MS-Exchange-CrossTenant-AuthSource: PA3P189MB3239.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:04:28.3075
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1Cnzt2Kg2sfbcbl32RihRxvKbuDv5CUxrnBZAoHNVDdb9ihSSDRDcc+iKmMsbHrBIadx4GjDrFU/NbpdFcTrjA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXP189MB2793
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 14:02:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251834
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 14:04:39 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251835
+Content-Type: text/plain; charset="utf-8"
 
-These vulnerabilities, marked as High [1][2], were fixed upstream [3][4][=
-5] since
-v10.6p1 (tag 'V_10_6_P1'). The patches are listed under 'Patch details', =
-at
-Ubuntu's ubuntu.com/security [6][7] pages.
+Build libxcrypt's upstream test programs and run them under ptest. The
+test list is taken from the TESTS variable of the build's Makefile, so
+tests added upstream are picked up without a recipe change. Each test's
+output is captured and printed only when the test fails, because several
+tests print their own PASS:/FAIL: lines that would otherwise be counted
+as extra results.
 
-Backport the fixes to openssh v9.6p1.
+Skip alg-yescrypt. It allocates about 1 GiB for its scrypt known-answer
+test and 256 MiB for its ROM test, which fail on the 1 GiB ptest image,
+and it then crashes reading the uninitialised ROM [1].
 
-[1] https://nvd.nist.gov/vuln/detail/cve-2026-106553
-[2] https://nvd.nist.gov/vuln/detail/cve-2026-106555
-[3] https://github.com/openssh/openssh-portable/commit/670510d1e190b0f4e4=
-7066f24498c04ada1da0f0
-[4] https://github.com/openssh/openssh-portable/commit/6f9cd19af05aa828d7=
-778cfb047faaed1679e8b7
-[5] https://github.com/openssh/openssh-portable/commit/d549f99da344c178c5=
-f632a62a6aa60544d7236e
-[6] https://ubuntu.com/security/CVE-2026-106553
-[7] https://ubuntu.com/security/CVE-2026-106555
+The suite takes about 7.5 minutes on qemuriscv64, which is over the
+default 450s timeout, so raise the timeout to 900s and list libxcrypt
+in PTESTS_SLOW.
 
-Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.co=
-sta@bootlin.com>
+[1] https://github.com/besser82/libxcrypt/issues/165
+
+Tested with testimage on qemuriscv64: 50 passed, 1 skipped
+(getrandom-fallbacks), 0 failed.
+
+Signed-off-by: Pratik Farkase <pratik.farkase@est.tech>
 ---
- .../CVE-2026-106553_CVE-2026-106555_p1.patch  | 109 ++++++++++++++++++
- .../CVE-2026-106553_CVE-2026-106555_p2.patch  |  91 +++++++++++++++
- .../CVE-2026-106553_CVE-2026-106555_p3.patch  |  59 ++++++++++
- .../openssh/openssh_9.6p1.bb                  |   3 +
- 4 files changed, 262 insertions(+)
- create mode 100644 meta/recipes-connectivity/openssh/openssh/CVE-2026-10=
-6553_CVE-2026-106555_p1.patch
- create mode 100644 meta/recipes-connectivity/openssh/openssh/CVE-2026-10=
-6553_CVE-2026-106555_p2.patch
- create mode 100644 meta/recipes-connectivity/openssh/openssh/CVE-2026-10=
-6553_CVE-2026-106555_p3.patch
+ .../distro/include/ptest-packagelists.inc     |  1 +
+ meta/recipes-core/images/core-image-ptest.bb  |  1 +
+ meta/recipes-core/libxcrypt/files/run-ptest   | 12 +++++++++++
+ .../recipes-core/libxcrypt/libxcrypt_4.5.2.bb | 20 +++++++++++++++++++
+ 4 files changed, 34 insertions(+)
+ create mode 100644 meta/recipes-core/libxcrypt/files/run-ptest
 
-diff --git a/meta/recipes-connectivity/openssh/openssh/CVE-2026-106553_CV=
-E-2026-106555_p1.patch b/meta/recipes-connectivity/openssh/openssh/CVE-20=
-26-106553_CVE-2026-106555_p1.patch
-new file mode 100644
-index 0000000000..c000f39ffe
---- /dev/null
-+++ b/meta/recipes-connectivity/openssh/openssh/CVE-2026-106553_CVE-2026-=
-106555_p1.patch
-@@ -0,0 +1,109 @@
-+From b117713065b75481cba26186b6315ddfe2a6105a Mon Sep 17 00:00:00 2001
-+From: "djm@openbsd.org" <djm@openbsd.org>
-+Date: Wed, 16 Sep 2026 00:37:07 +0000
-+Subject: [PATCH] upstream: Reset GSSAPI client state before authenticati=
-on
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=3DUTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+Avoids situation where a partially-completed GSSAPI authentication attem=
-pt
-+can retain state that is subsequently used by a later attempt.
-+
-+Report and feedback Moritz Theile, also reported by several others.
-+
-+ok markus, deraadt
-+
-+OpenBSD-Commit-ID: 95758f23e358b7c19e6205ac1c979193a9145556
-+
-+CVE: CVE-2026-106553 CVE-2026-106555
-+Upstream-Status: Backport [https://github.com/openssh/openssh-portable/c=
-ommit/670510d1e190b0f4e47066f24498c04ada1da0f0]
-+
-+Backport Changes:
-+- Omit upstream OpenBSD revision-only hunks.
-+
-+Signed-off-by: Jo=C3=A3o Marcos Costa <joaomarcos.costa@bootlin.com>
-+---
-+ auth2.c    |  1 +
-+ gss-serv.c | 19 ++++++++++++-------
-+ monitor.c  |  2 ++
-+ ssh-gss.h  |  1 +
-+ 4 files changed, 16 insertions(+), 7 deletions(-)
-+
-+diff --git a/auth2.c b/auth2.c
-+index 18077d625..7d4d0901b 100644
-+--- a/auth2.c
-++++ b/auth2.c
-+@@ -338,6 +338,7 @@ input_userauth_request(int type, u_int32_t seq, stru=
-ct ssh *ssh)
-+ 	auth2_challenge_stop(ssh);
-+=20
-+ #ifdef GSSAPI
-++	ssh_gssapi_cleanup_global_client();
-+ 	/* XXX move to auth2_gssapi_stop() */
-+ 	ssh_dispatch_set(ssh, SSH2_MSG_USERAUTH_GSSAPI_TOKEN, NULL);
-+ 	ssh_dispatch_set(ssh, SSH2_MSG_USERAUTH_GSSAPI_EXCHANGE_COMPLETE, NULL=
-);
-+diff --git a/gss-serv.c b/gss-serv.c
-+index 00e3d118b..dc6d0d8e3 100644
-+--- a/gss-serv.c
-++++ b/gss-serv.c
-+@@ -354,12 +354,21 @@ ssh_gssapi_do_child(char ***envp, u_int *envsizep)
-+ 	}
-+ }
-+=20
-++void
-++ssh_gssapi_cleanup_global_client()
-++{
-++	OM_uint32 lmin;
-++
-++	gss_release_buffer(&lmin, &gssapi_client.displayname);
-++	gss_release_buffer(&lmin, &gssapi_client.exportedname);
-++	gss_release_cred(&lmin, &gssapi_client.creds);
-++	explicit_bzero(&gssapi_client, sizeof(ssh_gssapi_client));
-++}
-++
-+ /* Privileged */
-+ int
-+ ssh_gssapi_userok(char *user)
-+ {
-+-	OM_uint32 lmin;
-+-
-+ 	if (gssapi_client.exportedname.length =3D=3D 0 ||
-+ 	    gssapi_client.exportedname.value =3D=3D NULL) {
-+ 		debug("No suitable client data");
-+@@ -370,11 +379,7 @@ ssh_gssapi_userok(char *user)
-+ 			return 1;
-+ 		else {
-+ 			/* Destroy delegated credentials if userok fails */
-+-			gss_release_buffer(&lmin, &gssapi_client.displayname);
-+-			gss_release_buffer(&lmin, &gssapi_client.exportedname);
-+-			gss_release_cred(&lmin, &gssapi_client.creds);
-+-			explicit_bzero(&gssapi_client,
-+-			    sizeof(ssh_gssapi_client));
-++			ssh_gssapi_cleanup_global_client();
-+ 			return 0;
-+ 		}
-+ 	else
-+diff --git a/monitor.c b/monitor.c
-+index b3ed515ed..2d5631979 100644
-+--- a/monitor.c
-++++ b/monitor.c
-+@@ -1840,6 +1840,8 @@ mm_answer_gss_setup_ctx(struct ssh *ssh, int sock,=
- struct sshbuf *m)
-+ 	if (!options.gss_authentication)
-+ 		fatal_f("GSSAPI authentication not enabled");
-+=20
-++	ssh_gssapi_cleanup_global_client();
-++
-+ 	if ((r =3D sshbuf_get_string(m, &p, &len)) !=3D 0)
-+ 		fatal_fr(r, "parse");
-+ 	goid.elements =3D p;
-+diff --git a/ssh-gss.h b/ssh-gss.h
-+index a8af117d2..082c77bcd 100644
-+--- a/ssh-gss.h
-++++ b/ssh-gss.h
-+@@ -133,6 +133,7 @@ void ssh_gssapi_do_child(char ***, u_int *);
-+ void ssh_gssapi_cleanup_creds(void);
-+ void ssh_gssapi_storecreds(void);
-+ const char *ssh_gssapi_displayname(void);
-++void ssh_gssapi_cleanup_global_client();
-+=20
-+ #endif /* GSSAPI */
-+=20
-diff --git a/meta/recipes-connectivity/openssh/openssh/CVE-2026-106553_CV=
-E-2026-106555_p2.patch b/meta/recipes-connectivity/openssh/openssh/CVE-20=
-26-106553_CVE-2026-106555_p2.patch
-new file mode 100644
-index 0000000000..e139bf0a42
---- /dev/null
-+++ b/meta/recipes-connectivity/openssh/openssh/CVE-2026-106553_CVE-2026-=
-106555_p2.patch
-@@ -0,0 +1,91 @@
-+From f293df0c0b39e6895eafd849c73763fd51f050d5 Mon Sep 17 00:00:00 2001
-+From: "djm@openbsd.org" <djm@openbsd.org>
-+Date: Wed, 16 Sep 2026 00:37:52 +0000
-+Subject: [PATCH] upstream: Only store GSSAPI creds when authn succeeds
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=3DUTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+Issue report and patch from Moritz Theile
-+
-+ok markus, deraadt
-+
-+OpenBSD-Commit-ID: 812bbd22b8dd5a1583094ab2b6ff0045e4088467
-+
-+CVE: CVE-2026-106553 CVE-2026-106555
-+Upstream-Status: Backport [https://github.com/openssh/openssh-portable/c=
-ommit/6f9cd19af05aa828d7778cfb047faaed1679e8b7]
-+
-+Backport Changes:
-+- Omit upstream OpenBSD revision-only hunks.
-+- In gss-serv.c, when resolving the conflict in ssh_gssapi_storecreds(),
-+  keep the if (options.gss_deleg_creds =3D=3D 0) {...} block.
-+
-+Signed-off-by: Jo=C3=A3o Marcos Costa <joaomarcos.costa@bootlin.com>
-+---
-+ gss-serv.c | 18 +++++++++++++++---
-+ ssh-gss.h  |  1 +
-+ 2 files changed, 16 insertions(+), 3 deletions(-)
-+
-+diff --git a/gss-serv.c b/gss-serv.c
-+index dc6d0d8e3..d3021f3e6 100644
-+--- a/gss-serv.c
-++++ b/gss-serv.c
-+@@ -51,7 +51,7 @@ extern ServerOptions options;
-+=20
-+ static ssh_gssapi_client gssapi_client =3D
-+     { GSS_C_EMPTY_BUFFER, GSS_C_EMPTY_BUFFER,
-+-    GSS_C_NO_CREDENTIAL, NULL, {NULL, NULL, NULL, NULL}};
-++    GSS_C_NO_CREDENTIAL, NULL, {NULL, NULL, NULL, NULL}, 0};
-+=20
-+ ssh_gssapi_mech gssapi_null_mech =3D
-+     { NULL, NULL, {0, NULL}, NULL, NULL, NULL, NULL};
-+@@ -279,6 +279,7 @@ ssh_gssapi_getclient(Gssctxt *ctx, ssh_gssapi_client=
- *client)
-+=20
-+ 	gss_buffer_desc ename;
-+=20
-++	client->userok =3D 0;
-+ 	client->mech =3D NULL;
-+=20
-+ 	while (supported_mechs[i]->name !=3D NULL) {
-+@@ -331,6 +332,16 @@ ssh_gssapi_cleanup_creds(void)
-+ void
-+ ssh_gssapi_storecreds(void)
-+ {
-++	if (!gssapi_client.userok) {
-++		debug_f("GSSAPI client was not authorized, doing nothing");
-++		return;
-++	}
-++
-++	if (options.gss_deleg_creds =3D=3D 0) {
-++		debug_f("delegate credential is disabled, doing nothing");
-++		return;
-++	}
-++
-+ 	if (gssapi_client.mech && gssapi_client.mech->storecreds) {
-+ 		(*gssapi_client.mech->storecreds)(&gssapi_client);
-+ 	} else
-+@@ -375,9 +386,10 @@ ssh_gssapi_userok(char *user)
-+ 		return 0;
-+ 	}
-+ 	if (gssapi_client.mech && gssapi_client.mech->userok)
-+-		if ((*gssapi_client.mech->userok)(&gssapi_client, user))
-++		if ((*gssapi_client.mech->userok)(&gssapi_client, user)) {
-++			gssapi_client.userok =3D 1;
-+ 			return 1;
-+-		else {
-++		} else {
-+ 			/* Destroy delegated credentials if userok fails */
-+ 			ssh_gssapi_cleanup_global_client();
-+ 			return 0;
-+diff --git a/ssh-gss.h b/ssh-gss.h
-+index 082c77bcd..9d90fe45a 100644
-+--- a/ssh-gss.h
-++++ b/ssh-gss.h
-+@@ -74,6 +74,7 @@ typedef struct {
-+ 	gss_cred_id_t creds;
-+ 	struct ssh_gssapi_mech_struct *mech;
-+ 	ssh_gssapi_ccache store;
-++	int userok;
-+ } ssh_gssapi_client;
-+=20
-+ typedef struct ssh_gssapi_mech_struct {
-diff --git a/meta/recipes-connectivity/openssh/openssh/CVE-2026-106553_CV=
-E-2026-106555_p3.patch b/meta/recipes-connectivity/openssh/openssh/CVE-20=
-26-106553_CVE-2026-106555_p3.patch
-new file mode 100644
-index 0000000000..0206b388ee
---- /dev/null
-+++ b/meta/recipes-connectivity/openssh/openssh/CVE-2026-106553_CVE-2026-=
-106555_p3.patch
-@@ -0,0 +1,59 @@
-+From 14bc19ff0a2ce00561ac0f56b58ab0b5b0cf81f2 Mon Sep 17 00:00:00 2001
-+From: "robert@openbsd.org" <robert@openbsd.org>
-+Date: Wed, 7 Oct 2026 09:00:11 +0000
-+Subject: [PATCH] upstream: ssh_gssapi_cleanup_global_client() needs a
-+ prototype
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=3DUTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+ok dtucker@
-+
-+/usr/src/usr.bin/ssh/ssh/../ssh-gss.h:115:38: error: a function
-+declaration without a prototype is deprecated in all versions of C
-+[-Werror,-Wstrict-prototypes]
-+ 115 | void ssh_gssapi_cleanup_global_client();
-+     |                                      ^
-+     |                                       void
-+1 error generated.
-+
-+OpenBSD-Commit-ID: a1cf776a4fa4b2760ea51236b58b3688df685906
-+
-+CVE: CVE-2026-106553 CVE-2026-106555
-+Upstream-Status: Backport [https://github.com/openssh/openssh-portable/c=
-ommit/d549f99da344c178c5f632a62a6aa60544d7236e]
-+
-+Backport Changes:
-+- Omit upstream OpenBSD revision-only hunks.
-+
-+Signed-off-by: Jo=C3=A3o Marcos Costa <joaomarcos.costa@bootlin.com>
-+---
-+ gss-serv.c | 2 +-
-+ ssh-gss.h  | 2 +-
-+ 2 files changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/gss-serv.c b/gss-serv.c
-+index d3021f3e6..76e471675 100644
-+--- a/gss-serv.c
-++++ b/gss-serv.c
-+@@ -366,7 +366,7 @@ ssh_gssapi_do_child(char ***envp, u_int *envsizep)
-+ }
-+=20
-+ void
-+-ssh_gssapi_cleanup_global_client()
-++ssh_gssapi_cleanup_global_client(void)
-+ {
-+ 	OM_uint32 lmin;
-+=20
-+diff --git a/ssh-gss.h b/ssh-gss.h
-+index 9d90fe45a..eaae8a259 100644
-+--- a/ssh-gss.h
-++++ b/ssh-gss.h
-+@@ -134,7 +134,7 @@ void ssh_gssapi_do_child(char ***, u_int *);
-+ void ssh_gssapi_cleanup_creds(void);
-+ void ssh_gssapi_storecreds(void);
-+ const char *ssh_gssapi_displayname(void);
-+-void ssh_gssapi_cleanup_global_client();
-++void ssh_gssapi_cleanup_global_client(void);
-+=20
-+ #endif /* GSSAPI */
-+=20
-diff --git a/meta/recipes-connectivity/openssh/openssh_9.6p1.bb b/meta/re=
-cipes-connectivity/openssh/openssh_9.6p1.bb
-index 883e97f27f..38cc51e32f 100644
---- a/meta/recipes-connectivity/openssh/openssh_9.6p1.bb
-+++ b/meta/recipes-connectivity/openssh/openssh_9.6p1.bb
-@@ -48,6 +48,9 @@ SRC_URI =3D "http://ftp.openbsd.org/pub/OpenBSD/OpenSSH=
-/portable/openssh-${PV}.tar
-            file://CVE-2026-73282.patch \
-            file://CVE-2026-73281.patch \
-            file://CVE-2026-123158.patch \
-+           file://CVE-2026-106553_CVE-2026-106555_p1.patch \
-+           file://CVE-2026-106553_CVE-2026-106555_p2.patch \
-+           file://CVE-2026-106553_CVE-2026-106555_p3.patch \
-            "
- SRC_URI[sha256sum] =3D "910211c07255a8c5ad654391b40ee59800710dd8119dd536=
-2de09385aa7a777c"
+diff --git a/meta/conf/distro/include/ptest-packagelists.inc b/meta/conf/di=
+stro/include/ptest-packagelists.inc
+index 6c8ff85fd0..9fe1ca062d 100644
+--- a/meta/conf/distro/include/ptest-packagelists.inc
++++ b/meta/conf/distro/include/ptest-packagelists.inc
+@@ -147,6 +147,7 @@ PTESTS_SLOW =3D "\
+     libpcap \
+     libpng \
+     libsoup \
++    libxcrypt \
+     ${@bb.utils.contains('DISTRO_FEATURES', 'seccomp', 'libseccomp', '',d)=
+} \
+     lttng-tools \
+     lz4 \
+diff --git a/meta/recipes-core/images/core-image-ptest.bb b/meta/recipes-co=
+re/images/core-image-ptest.bb
+index 9b8af9b93a..852ea036c7 100644
+--- a/meta/recipes-core/images/core-image-ptest.bb
++++ b/meta/recipes-core/images/core-image-ptest.bb
+@@ -12,6 +12,7 @@ PTESTS =3D "${PTESTS_SLOW} ${PTESTS_FAST}"
+ PTEST_RUNNER_TIMEOUT:virtclass-mcextend-python3-cffi =3D "600"
+ PTEST_RUNNER_TIMEOUT:virtclass-mcextend-go =3D "4800"
+ PTEST_RUNNER_TIMEOUT:virtclass-mcextend-icu =3D "2400"
++PTEST_RUNNER_TIMEOUT:virtclass-mcextend-libxcrypt =3D "900"
 =20
+ IMAGE_INSTALL:append =3D " ${MCNAME}-ptest openssh"
+=20
+diff --git a/meta/recipes-core/libxcrypt/files/run-ptest b/meta/recipes-cor=
+e/libxcrypt/files/run-ptest
+new file mode 100644
+index 0000000000..24c056ba90
+--- /dev/null
++++ b/meta/recipes-core/libxcrypt/files/run-ptest
+@@ -0,0 +1,12 @@
++#!/bin/sh
++
++cd "$(dirname "$0")/test" || exit 1
++
++for t in *; do
++    out=3D$(./"$t" 2>&1)
++    case $? in
++        0) echo "PASS: $t" ;;
++        77) echo "SKIP: $t" ;;
++        *) echo "FAIL: $t"; echo "$out" | sed 's/^/    /' ;;
++    esac
++done
+diff --git a/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb b/meta/recipes-=
+core/libxcrypt/libxcrypt_4.5.2.bb
+index 79dba2f6dc..3178e1674b 100644
+--- a/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb
++++ b/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb
+@@ -1,2 +1,22 @@
+ require libxcrypt.inc
+=20
++inherit ptest
++
++SRC_URI +=3D "file://run-ptest"
++
++do_compile_ptest() {
++    oe_runmake check TESTS=3D
++}
++
++LIBXCRYPT_PTEST_SKIP =3D "test/alg-yescrypt"
++
++do_install_ptest() {
++    install -d ${D}${PTEST_PATH}/test
++    for t in $(makefile-getvar ${B}/Makefile TESTS); do
++        case " ${LIBXCRYPT_PTEST_SKIP} " in
++        *" $t "*) continue ;;
++        esac
++        ${B}/libtool --mode=3Dinstall install -m 0755 ${B}/$t ${D}${PTEST_=
+PATH}/test/
++    done
++}
++
 --=20
-2.55.0
+2.43.0
 
