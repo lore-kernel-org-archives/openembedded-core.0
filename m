@@ -1,120 +1,158 @@
-Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.46])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.39019.1796227357461073210
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.39673.1796228084175234242
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 08:02:37 -0800
+ Wed, 02 Dec 2026 08:14:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@axis.com header.s=selector1 header.b=kzKVYxJR;
- spf=pass (domain: axis.com, ip: 40.107.130.46, mailfrom: peter.kjellerstedt@axis.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mHcrMV3peUVFNinsI8wyoxqJAuql5eGY6FJUxPHP0+Mq7pGRBpwMEVMLC2EbJfPEF5V+O/HaQb0oZPVbtxLmaH+RyO/JeG7JMgZ2ENmAYbmRneCu8DBQels/aaBZI4OzVB1VBSGSIhhDOPOzgRPAqhMn3UDFR+TdEy+nAOU1vNr1YQB9uwuXKDe8snnFoL904dc1mXJ4WqXjOxzHJTSBFrspUKVBp14bKZ4s4klnKu4CQSCaIVu3CucyAXgbXKhGr6183gK0hpT0tG14K96eOie+W+gxvxeRGpE+9MhqzMOCCL63jBQ7oetKAqjgiOkhooXIbu3/Jc3JY5oc3XlIJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ID6tLpVH5G9/rG+B45JisgatJtFyeSCy5lWiJG77M9o=;
- b=a6FI57BDdIEd2vgKXueSYhIMiH/GigU2Q5GsTue+RpAUAe99wdTRI5WzKGyWFMAHov+l8WBHBaR5DOJZFaosQMruQPL35nkKlFzdtT+/UJcYhIlifJMlKn6p3DpNJni2GYfU5d7JlcOEMehA+hOYmBuqEoXM4tvil/8s9TwB4nUuQi8iJJJgr9jNbXvN2Om3r7d0ZcHtCvGEg1hu2IBkNZH8WgD7vGpzygGdwGrD5R2k6+t+MUpp6HGdFjKJ0h5WO4N1xo8a8pSUZ/3F8DcmtVTCyHajJmI+NUy05zn7Z5H1sFHNhf1rCiN5ZHRkhXVQK1tFfu3UMfaw8GQr6HvgRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
- header.from=axis.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ID6tLpVH5G9/rG+B45JisgatJtFyeSCy5lWiJG77M9o=;
- b=kzKVYxJR94ytGzHk3wzupTt4DkpRSDWpRU30wGUnNq1UmkZNVmaxx31uoFpQe15LZyOkYDVmRrQVAjTJHZu76Rgk57beydI46odfuZu/hwCZGuZER157QeiUB+bFzkMkCsIoooUc+/SzWaEqL5hJOSoyh6GMi8L4xsujfdBfrwc=
-Received: from AM5PR10CA0025.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:206::34) by
- BR0PR02MB138592.eurprd02.prod.outlook.com (2603:10a6:2c8:55::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 16:02:31 +0000
-Received: from AM2PEPF00070CF3.eurprd02.prod.outlook.com
- (2603:10a6:206:0:cafe::8b) by AM5PR10CA0025.outlook.office365.com
- (2603:10a6:206::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.639.12 via Frontend Transport; Wed, 2
- Dec 2026 16:02:31 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- AM2PEPF00070CF3.mail.protection.outlook.com (10.167.242.5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 16:02:30 +0000
-Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail11w.axis.com
- (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Wed, 2 Dec
- 2026 17:02:27 +0100
-Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
- (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Wed, 2 Dec
- 2026 17:02:27 +0100
-Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Wed, 2 Dec 2026 17:02:27 +0100
-Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
-	by se-intmail01x.se.axis.com (Postfix) with ESMTP id 6B0DD4692
-	for <openembedded-core@lists.openembedded.org>; Wed,  2 Dec 2026 17:02:27 +0100 (CET)
-Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
-	id 611AA122631; Wed,  2 Dec 2026 17:02:27 +0100 (CET)
-From: Peter Kjellerstedt <pkj@axis.com>
-To: <openembedded-core@lists.openembedded.org>
-Subject: [PATCH] libsoup: Add a package feature for zstd
-Date: Wed, 2 Dec 2026 17:02:21 +0100
-Message-ID: <20261202160221.1757731-1-pkj@axis.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=V+P1Bgeo;
+ spf=pass (domain: smile.fr, ip: 209.85.128.41, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so68501105e9.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 08:14:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796228082; cv=none;
+        d=google.com; s=arc-20260327;
+        b=I3sBxjrDvlvgAteecrq3co8ncmIwdvFrMManYppEuvshgaNFgUVnWpdVS7j0tPZLJs
+         2JYUgu/xeFr92m7hFuh7ilHDNjvCUdhRcq//caKZr+IPmdC8LSVoUowD+h9eaWU3ySvH
+         TFnbl926Hlrqzq+lBLiilpgwqGvBcJt90uHi4NJ1FIsvKlb3x9DvksgWz7n7YQDb5NEL
+         yLa1hbHIA76ociO9qxI3OhUCocvswVO+FL9OgMFJbd5SBwckOl9BVu7OGRjs0bX72Nlc
+         3wGegHqvy/lMtkd73EFBCRLAvaVXhVY5kMuFr9NYCgsus/VeVr77ZT+KyL8USk0oaHp5
+         8Z9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=J+e/fsIU4aJfrVCDehnpyAH+rcQTIKIufA//oudXwto=;
+        fh=HamUWbZ1nn6fi+ib2i1hp92CXnU0aPpkpfHYK2S+WrM=;
+        b=Y/w9sSZs3bCk59tM0EN1rAdopzf+507Z36sN/m2I5NP4WZI2+0BiDiLySq6jYgglUf
+         dSAu//0oddUOqx1Tm8h42I+fNgwGdieEXlC52Za/lU7rgbXXs0kGf3/CF1Q3Zv8Pm8/k
+         dsI0LvqtU4kCjQ96iWgh/cgT+A0tsSst3LbzNt4GaJFs1HKQj9Cs3VJGsu9RzIynt5E3
+         QNR6e+EOSB/17begiWkZfL16KddmpwinFs0T0jWwUqY5OGJUyVWGFMbvvOlONVHAEs5f
+         tjQ4N7A9INNiOazG3dqppkapx+k8UrrwepYmIJEdzbkSPQtJc90l0Pym9OWxM5YhIwEE
+         VquA==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=smile.fr; s=google2; t=1796228082; x=1796832882; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J+e/fsIU4aJfrVCDehnpyAH+rcQTIKIufA//oudXwto=;
+        b=V+P1Bgeo/A8r2FlDI2+SnAD8uJhloQKv2ThiIbsLzAlNDvmG3jOwH5rCh8p4wHAxBA
+         8uaS0fvDmbpeBYKv7kNB9oyjuYJb4WYP2WErqo13dDwGjIMlC9EyCyOUwEUp2qmdr9dD
+         Ts260rvyu1BsbumXM9txN1rIviAC4ybqU48891iDxao7K5MOdcEOd699uVu378hcLeBV
+         uQ33Pi42SbVO4fdT7acFLOIA1+sqvL6jaPzoGEZWJrCzUKKHlvgDatl0UkZ0fwsqge9H
+         YXX5YPm5rjADnFjw89f3BCUfqX4M0IN+EGiZ100qXjN65ZzpuiYOwDaEdQEttojZ1OUp
+         qt/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796228082; x=1796832882;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=J+e/fsIU4aJfrVCDehnpyAH+rcQTIKIufA//oudXwto=;
+        b=MCdk3p/JrkEqNID9guSRxBDNHoSI/BHmaXT8XTXe6h1dqMFyo5Z03L6TjvO84qW2+t
+         JqBvcS8mYlcmoVv8Pa4VU5CYMSf6uJK5E7I7zuQQTYjKSzDLgb32JXVDEevhxUHvoKk9
+         oIuIbPuVQLRpTggteIE+js7X76pTjjRZxuxSwwgVMVEktEE2Du4m5ib3FJ/K+KVYcxMc
+         DzCg398Ttg0fbUZVQyJfLXCdFuHNdQbD02fbhJ9vffyrskOwLyiqc+Y0b5ail1xC64fI
+         WljoZpBS4c1g7aISenfVysBqlXa3EoWAJBjGJk8Htqne638ZEiewnS1a2eASI23bMbxO
+         6ymA==
+X-Gm-Message-State: APuU4Z85yQ4cwH06qDPYUgH2Swk8KAw5SSOAvs4SWIA9+Ol9FzSlhmBi
+	fvuVQxcvbhL2i3uUCAqMmC/2J8WjchZwc4AYhwh0Qp9mjdL356DMiBKqSPxvTD+Br7oT+bce/bx
+	aTTKs2e5l6qXS3DSADRxlerHnxL9N3TYiBpsW66WExA==
+X-Gm-Gg: AZFdTZe9rOpFYlcKmU64eVAwsH7Utbo3SErf5jU70lJUz9C1cgCqrn3Ak2CfmGsR+6N
+	mUutAfGH5NcOvswUPO1yBQGgQfbeYsu2x9CnrC5APAP48aUnVLns32r2QZI4PfL/DyoI04NJi9g
+	PcUiOyJ244zN1CNqAFl/fmepiuFW7u+9r8pR0DhmhB6S/XG8NXx35UYOkuTgEEE5ZVTnADgjjzp
+	DDMCRXZSqTMjX3o1zHzG4xBWWbUHp3wiDbLEJVXrwUht0/NOT/tHLZBvF/+nhXU+yzfUMTUtM5o
+	v0RSSHmtDwNm4VDgXaocjnnndsr6f3cW/HDL7pq93SIkfaka8T44y0BnZt4A2jF8htO9eETqNup
+	Q5+Hx82li7Ke/Nr38QqurPsGz5ZGsxjdGiNtbGl1uC2qM/V5N7HOp2vUwpI0wVTXU1UHO2Iw=
+X-Received: by 2002:a05:600c:4f4e:b0:4bb:6c71:b268 with SMTP id
+ 5b1f17b1804b1-4bb8882672fmr839507945e9.6.1796228081245; Wed, 02 Dec 2026
+ 08:14:41 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Return-Path: peter.kjellerstedt@axis.com
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM2PEPF00070CF3:EE_|BR0PR02MB138592:EE_
-X-MS-Office365-Filtering-Correlation-Id: 91758983-e78b-4776-fe31-08df508dab92
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|56012099006|10067099003|261102123227099003|261022075727099003|261022105027099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: z4bXflbSWlN2/L1TFYVXsMwD9ZVZa+QhCug0rP+jrOh9ksKmkLN43R5o7M244trZYWlZevy3gmrKewJml8reUHV6FnkWa6m/L7218gyO3fP4fLjbV3CPT3X2EcyJU1us/bpqCnOeYxsP4tBgkhI1ZP+FIeh06cVOvY7kxOupB7in9HLeswLlW0/ifY+C5KxnM5+3d32Tb4OawaLXhzidVPO5aL5gbc1Wu8KapsxZl0Sp4DbjEziFIP2Uhsj70gUWUt32UyFO4WT7w/Dgj6Xrtd4BtB167/oC8wHpCuefIOoTv44e51Ik/Zn4DgDClY2lyp6WD44OsMBrEL+ACDb8E5NhNwlgq7wRJsQGfSgXSZEafVejTRjfJIviQAhvXVVnHa3eUoOX6vKXVuWI+UOKfBFKoMH+JyhEOjrrADCnnQQEBqoroXmMOKUJD0H6FSnU8H5XnFOPdAN8px3Un7Aekof9DLMc1XQRVnzHkCv8thRBWXnm9RPeDGk6nRhbSEch5u7jf5xVGXbdBkkMriX22JWrDCivgoI5YXxDh1D2YrCzDnqsG52nZCngO+deUATj+QVGCIsMQC7fB12DARk0V2kBZiu8yBbgrNcxK01PG883u/brM3GQtSItSRZmwaQzG8s7begbTlh1I+P4oo5z6xZvCUoTlXrY7U4hi4gdOFGrGkpqHvUKKYyYy1yXSBM6hPDCYXDqWklnolSLmIf6Gg==
-X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: cBXutyqDpglAzRyke2RhZB6OIOHcX1nDjbUn0tEfAnBlF5Bj284PK8BCDs9448+RNZDOQtTwUGTQC43Kvn/rEzPg54Sp3j79u88/tkRUq7er3gcMQ2J09mo+sHoH3FE8arIcV4StS23UAZ+2pZkW6xgBtHIXDqPvreKW3z+NLdMhz87+LUS8Omg7KahhQP+RI0NGAElvK8S10eP4r3OZ8iTCRpGzci5i1oll5IkPlEJut7/15tjlgn4Ek14x4i9AiI5GAFwh8kKIf9CVIYrus5mAw3xzQiIe4ypsY3kP/NjnelcNFjqvOsilv50Xu2S2WrzBQ8f8RCD0bIWU0OmxWeA5SvNPo6N3KDczE8qzXKPzTiHEeIhyhoQFAQY4tuQUe3H0R0x50+QNDU9DowXC43GVC5C0wAX0ULABrSqi2AzrcdkE0QKl5Z5jwvMCTc5/
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:02:30.3338
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 91758983-e78b-4776-fe31-08df508dab92
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource: AM2PEPF00070CF3.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR02MB138592
+References: <20261202114735.1577393-1-joaomarcos.costa@bootlin.com> <a3d152db-2a0c-489f-bc68-f0e9b9d40477@bootlin.com>
+In-Reply-To: <a3d152db-2a0c-489f-bc68-f0e9b9d40477@bootlin.com>
+From: Yoann Congal <yoann.congal@smile.fr>
+Date: Wed, 2 Dec 2026 17:14:15 +0100
+X-Gm-Features: Aa3M54qLNVt552e0xZWub619NYY5iyOsi81B7KNeAiADQmoTylNPJSBbtAi6rhU
+Message-ID: <CAMSfU+4_qHFLXxUxRV321Hs1h8Sd6O7fYEVh_hORNNOpp56tuA@mail.gmail.com>
+Subject: Re: [scarthgap][PATCH RESEND] zlib: fix CVE-2026-85091
+To: Joao Marcos Costa <joaomarcos.costa@bootlin.com>
+Cc: openembedded-core@lists.openembedded.org, thomas.petazzoni@bootlin.com
+Content-Type: multipart/alternative; boundary="000000000000b7f96e0661a8f0a1"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 16:02:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251843
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 16:14:46 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251844
 
-Support for zstd was introduced in 3.7.1, and was implicitly enabled in
-case zstd is in the recipe specific sysroot.
+--000000000000b7f96e0661a8f0a1
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This adds a PACKAGECONFIG for zstd. It is not enabled by default to
-match the previous behavior.
+Le mer. 2 d=C3=A9c. 2026 =C3=A0 16:40, Joao Marcos Costa <joaomarcos.costa@=
+bootlin.com>
+a =C3=A9crit :
 
-Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
----
- meta/recipes-support/libsoup/libsoup_3.8.1.bb | 1 +
- 1 file changed, 1 insertion(+)
+> Hello,
+>
+> On 12/2/26 12:47 PM, Jo=C3=A3o Marcos Costa (Schneider Electric) wrote:
+> > This vulnerability, marked as High [1], was fixed upstream [2] since
+> > v1.4.
+> >
+> > Backport the fix to zlib v1.3.1.
+> (...)
+>
+> That's actually a duplicated one...
+> Devansh P. sent this a week ago:
+> https://lists.openembedded.org/g/openembedded-core/message/250994
 
-diff --git a/meta/recipes-support/libsoup/libsoup_3.8.1.bb b/meta/recipes-s=
-upport/libsoup/libsoup_3.8.1.bb
-index c2af4d6632..073a76bd7c 100644
---- a/meta/recipes-support/libsoup/libsoup_3.8.1.bb
-+++ b/meta/recipes-support/libsoup/libsoup_3.8.1.bb
-@@ -28,6 +28,7 @@ PACKAGECONFIG[gssapi] =3D "-Dgssapi=3Denabled,-Dgssapi=3D=
-disabled,krb5"
- PACKAGECONFIG[ntlm] =3D "-Dntlm=3Denabled,-Dntlm=3Ddisabled"
- PACKAGECONFIG[sysprof] =3D "-Dsysprof=3Denabled,-Dsysprof=3Ddisabled,syspr=
-of"
- PACKAGECONFIG[tests] =3D "-Dtests=3Dtrue -Dinstalled_tests=3Dtrue,-Dtests=
-=3Dfalse -Dinstalled_tests=3Dfalse"
-+PACKAGECONFIG[zstd] =3D "-Dzstd=3Denabled,-Dzstd=3Ddisabled,zstd"
-=20
- # Tell libsoup where the target ntlm_auth is installed
- do_write_config:append:class-target() {
+
+Thanks for the heads-up :)
+
+Regards,
+
+>
+>
+> --
+> Best regards,
+> Jo=C3=A3o Marcos Costa
+>
+>
+
+--=20
+Yoann Congal
+Smile ECS
+
+--000000000000b7f96e0661a8f0a1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">Le=C2=A0mer. 2 =
+d=C3=A9c. 2026 =C3=A0=C2=A016:40, Joao Marcos Costa &lt;<a href=3D"mailto:j=
+oaomarcos.costa@bootlin.com">joaomarcos.costa@bootlin.com</a>&gt; a =C3=A9c=
+rit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0=
+px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Hello=
+,<br>
+<br>
+On 12/2/26 12:47 PM, Jo=C3=A3o Marcos Costa (Schneider Electric) wrote:<br>
+&gt; This vulnerability, marked as High [1], was fixed upstream [2] since<b=
+r>
+&gt; v1.4.<br>
+&gt; <br>
+&gt; Backport the fix to zlib v1.3.1.<br>
+(...)<br>
+<br>
+That&#39;s actually a duplicated one...<br>
+Devansh P. sent this a week ago: <br>
+<a href=3D"https://lists.openembedded.org/g/openembedded-core/message/25099=
+4" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/g/op=
+enembedded-core/message/250994</a></blockquote><div><br></div><div>Thanks f=
+or the heads-up :)</div><div><br></div><div>Regards,=C2=A0</div><blockquote=
+ class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px so=
+lid rgb(204,204,204);padding-left:1ex"><br>
+<br>
+-- <br>
+Best regards,<br>
+Jo=C3=A3o Marcos Costa<br>
+<br>
+</blockquote></div><div><br clear=3D"all"></div><br><span class=3D"gmail_si=
+gnature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_signature"><d=
+iv dir=3D"ltr"><font face=3D"Raleway, regular">Yoann Congal</font><div><fon=
+t face=3D"Raleway, regular">Smile ECS</font></div></div></div></div>
+
+--000000000000b7f96e0661a8f0a1--
