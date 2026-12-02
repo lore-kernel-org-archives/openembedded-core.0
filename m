@@ -1,35 +1,35 @@
 Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6383.1796247750538576276
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6305.1796247759243872193
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 13:42:31 -0800
+ Wed, 02 Dec 2026 13:42:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=JVMrqfGF;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-256628-202612022142272bb5dcf1d900020782-d9yfa_@rts-flowmailer.siemens.com)
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 202612022142272bb5dcf1d900020782
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=WX7g6Xs7;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-256628-2026120221423793730a10c100020753-hkqjwb@rts-flowmailer.siemens.com)
+Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 2026120221423793730a10c100020753
         for <openembedded-core@lists.openembedded.org>;
-        Wed, 02 Dec 2026 22:42:28 +0100
+        Wed, 02 Dec 2026 22:42:37 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=peter.marko@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
  bh=HF6C9tV1utl3pRSIax/4QQuKJvP5fuQlEO1T4alPIPM=;
- b=JVMrqfGFTShHgYkeUxsj6gFcEPMDlbSshOBxyu9t770vpBxaxbpcJU788At/Ne1c7SxwHy
- +irEhZb7vzzYhxOXVAYB7YYPFQbq74hEQFWVgf2hxRKZr6xk/aiwK/UaR1PAy1M1SrmzTlEH
- mczrdXS36ZscL1UULKH9gG/bW/Pqqz2VqLvl6GeuM3RzdpYR7iDwwkbshiuiCyH70lV/s3mC
- DOZ7FEcZWoqK75XJiypeXwPXTu4EvQzLYfyFOuL6uS6bkpdjxj36lx1uLKclQ4Q9AYUCPUxt
- ADqzdsVNtQAekrgGLaZT6St4HoxZ/BEJQ+D3DzA75WXFgmYcXBrEaG8Q==;
+ b=WX7g6Xs73N70rJKAxpJjQ+/URDxctnRbuKcCoinhmcb9U6cDhCpd2Y+VUQuwE5nRS2T0KA
+ Gr/utHT3j2A0qD6ukj+syIxPEY5gYI4j1CWxoE/5qRAGv5B2b6/PnC4Ss/71Kse582F0hcbV
+ 3gLOKhBzlW5pTp5bf5AQ45iakysRP/LqjG0a4WLF2wSU+R5TRg1cAz+NEywqZhko+UwAK0SJ
+ sICq61yT+lOcYIUceGl/5euBAqM0JarM+CZ0t3P3Hsc5YI8e6k8Oq/VFRPNI9oW65Mipn9yr
+ Y9J/1L/EOhrXw4fekZCalJxNOdUSF3Ntilp+bRhcs1VhCc2T6H/ydAOQ==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [PATCH v2] wpa-supplicant: set status for CVE-2026-137307
-Date: Wed,  2 Dec 2026 22:41:57 +0100
-Message-ID: <20261202214157.71813-1-peter.marko@siemens.com>
+Subject: [blacksail][PATCH v2] wpa-supplicant: set status for CVE-2026-137307
+Date: Wed,  2 Dec 2026 22:42:05 +0100
+Message-ID: <20261202214205.71865-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 21:42:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251858
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 21:42:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251859
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
