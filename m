@@ -1,95 +1,74 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.40181.1796229389634971176
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.83.1796231402564418189
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 08:36:29 -0800
+ Wed, 02 Dec 2026 09:10:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=asVT7/Q4;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 1BAE3C01336;
-	Wed,  2 Dec 2026 16:36:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 124DE6075F;
-	Wed,  2 Dec 2026 16:36:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 659F811EA1CC9;
-	Wed, 02 Dec 2026 17:36:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796229382; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=tNC2tLLzkkD94uUPFap8yC8covQpAIv/IyfXiswnLMs=;
-	b=asVT7/Q4B830M3YwhOHGR3SgHCzZSGVtToOA+rH7wNdIF/fBylqi1OQMNjyIrXd5vXtsJ7
-	wpCVlrf/0Zd9bjO1MqRtMJ6ev8HfUIo+vCJAaJWjvamtTvrJgWCcGMqUElYw3F7VWTKANx
-	EZ0ZNHjw7u4tF+vZTRgFIWwamC2HU0sg26hpvPL/n3hXYuBFklzkxYTS19QoHzE503slAU
-	xkwFwdekmUcaQPCi98lLtAJQeZ3jHaFYG28dksk4hgmFZ1MJ63THcNTd1DxFXc8igTmPqE
-	LCKqYg/xnkk0uvRg0zGzkDXBye2GNwul4Eu8vWY0P1VWdGEbjJn6uIoIWaXP/A==
-Mime-Version: 1.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=rFoReJPB;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2BE921682
+	for <openembedded-core@lists.openembedded.org>; Wed,  2 Dec 2026 09:09:59 -0800 (PST)
+Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 8589E3F7D8
+	for <openembedded-core@lists.openembedded.org>; Wed,  2 Dec 2026 09:10:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796231402; bh=jcC9+Y+jtnfRzJnvhbmsQIHQee3s+JaRWxW7mPegK9U=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=rFoReJPB6FKAI2kDJKwRdfv3+X4GJ5fTkvSbgSz4M9XFw9MgsZlqJt0ScyLW8otOb
+	 DkIEjJDLf4lmI1cTo6CbHCqn+qwiUifNjh3unC/36gnxIAzFUhRoD3dh79/bNwmRSC
+	 NXAShx3+deL2uZPZk24igzm/raHrx+zWekjDMXZ4=
+From: Ross Burton <ross.burton@arm.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH 2/2] toolchain-shar-extract: be verbose earlier
+Date: Wed,  2 Dec 2026 17:09:55 +0000
+Message-ID: <20261202170955.3531547-2-ross.burton@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202170955.3531547-1-ross.burton@arm.com>
+References: <20261202170955.3531547-1-ross.burton@arm.com>
+MIME-Version: 1.0
+X-ARM-No-Footer: NoDisclaimer
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 17:36:20 +0100
-Message-Id: <DNAE69MNKZA1.31SYCAAA91OMR@bootlin.com>
-Subject: Re: [OE-core][PATCH] libxcrypt: add ptest support
-Cc: <pratik.farkase@ericsson.com>
-From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
-To: "Pratik Farkase" <pratik.farkase@est.tech>,
- <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261202140420.1557412-1-pratik.farkase@est.tech>
-In-Reply-To: <20261202140420.1557412-1-pratik.farkase@est.tech>
-X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 16:36:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251847
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 17:10:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251849
+Content-Type: text/plain; charset="utf-8"
 
-On Wed Dec 2, 2026 at 3:04 PM CET, Pratik Farkase wrote:
-> Build libxcrypt's upstream test programs and run them under ptest. The
-> test list is taken from the TESTS variable of the build's Makefile, so
-> tests added upstream are picked up without a recipe change. Each test's
-> output is captured and printed only when the test fails, because several
-> tests print their own PASS:/FAIL: lines that would otherwise be counted
-> as extra results.
->
-> Skip alg-yescrypt. It allocates about 1 GiB for its scrypt known-answer
-> test and 256 MiB for its ROM test, which fail on the 1 GiB ptest image,
-> and it then crashes reading the uninitialised ROM [1].
->
-> The suite takes about 7.5 minutes on qemuriscv64, which is over the
-> default 450s timeout, so raise the timeout to 900s and list libxcrypt
-> in PTESTS_SLOW.
->
-> [1] https://github.com/besser82/libxcrypt/issues/165
->
-> Tested with testimage on qemuriscv64: 50 passed, 1 skipped
-> (getrandom-fallbacks), 0 failed.
->
-> Signed-off-by: Pratik Farkase <pratik.farkase@est.tech>
-> ---
+Move the 'set -x' call to immediately after the argument parsing, so as
+much as possible is ran verbosely.
 
+Signed-off-by: Ross Burton <ross.burton@arm.com>
+---
+ meta/files/toolchain-shar-extract.sh | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Hi Pratik,
-
-Thanks for your effort on adding ptests.
-
-My build was not happy about that one while using musl:
-
-ERROR: Nothing RPROVIDES 'libxcrypt-ptest' (but virtual:mcextend:libxcrypt:=
-/srv/pokybuild/yocto-worker/qemuarm64-musl-ptest/build/layers/openembedded-=
-core/meta/recipes-core/images/core-image-ptest.bb RDEPENDS on or otherwise =
-requires it)
-libxcrypt RPROVIDES libxcrypt-ptest but was skipped: PREFERRED_PROVIDER_vir=
-tual/crypt set to musl, not libxcrypt
-NOTE: Runtime target 'libxcrypt-ptest' is unbuildable, removing...
-Missing or unbuildable dependency chain was: ['libxcrypt-ptest']
-
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/109/builds/1679
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/110/builds/1695
-
-Can you have a look at that?
-
-Thanks,
-Mathieu
-
+diff --git a/meta/files/toolchain-shar-extract.sh b/meta/files/toolchain-=
+shar-extract.sh
+index c701e188fb4..cfc6cb96f65 100644
+--- a/meta/files/toolchain-shar-extract.sh
++++ b/meta/files/toolchain-shar-extract.sh
+@@ -109,6 +109,10 @@ while getopts ":yd:npDRSl" OPT; do
+ 	esac
+ done
+=20
++if [ $verbose =3D 1 ] ; then
++	set -x
++fi
++
+ payload_offset=3D$(($(grep -na -m1 "^MARKER:$" "$0"|cut -d':' -f1) + 1))
+ if [ "$listcontents" =3D "1" ] ; then
+     if [ @SDK_ARCHIVE_TYPE@ =3D "zip" ]; then
+@@ -128,10 +132,6 @@ titlestr=3D"@SDK_TITLE@ installer version @SDK_VERSI=
+ON@"
+ printf "%s\n" "$titlestr"
+ printf "%${#titlestr}s\n" | tr " " "=3D"
+=20
+-if [ $verbose =3D 1 ] ; then
+-	set -x
+-fi
+-
+ @SDK_PRE_INSTALL_COMMAND@
+=20
+ # SDK_EXTENSIBLE is exposed from the SDK_PRE_INSTALL_COMMAND above
 --=20
-Mathieu Dubois-Briand, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.43.0
 
