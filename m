@@ -1,99 +1,104 @@
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.35163.1796215713194058374
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34824.1796215998983202970
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 04:48:33 -0800
+ Wed, 02 Dec 2026 04:53:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=JZPJNHNh;
- spf=pass (domain: smile.fr, ip: 209.85.221.45, mailfrom: bastien.jauny@smile.fr)
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso8394324f8f.2
-        for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 04:48:32 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=ay3mdd7W;
+ spf=pass (domain: smile.fr, ip: 209.85.128.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so89089405e9.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 04:53:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796215711; x=1796820511; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WbfdxQXMeN7ydq9w8+c84qn282rShEWDmCPJKnO4vPU=;
-        b=JZPJNHNh0wQ+KSXkFleQUgy5caMOkbyZYNee753+wNk2BpsCwP0RPxY1gsGaHasi0R
-         QbebNcEpZEJyfkg+olFgxd8yoPYB9+LYu8YaCpNKqxB3mg3eZu5ui3OkPsTVf2Jk9mDF
-         TrVQdKvJmHzVQYQb0nM+gvD4suCoLU4dFxOd4KyUflDt1/2DkC560dzEzwQ1DDrXWml/
-         Xtpv7hAJEu2Jdn4JmFPLfF7fRIKe0xMJ/zUZmFYejzmuh0QCDMpJrwhYSk5hKlK/M3IH
-         meNoXnRhHwmbR3wwLDXrxe6QkryAYNwltttnLcVXLNHR2qGsQ6BduXIQXE6PPWn3I5e7
-         U29A==
+        d=smile.fr; s=google2; t=1796215997; x=1796820797; darn=lists.openembedded.org;
+        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=84HfWOYM6JVEl7WnasS7XH0/G24GN2FYGHuCEh8MTL4=;
+        b=ay3mdd7WYBKrq8HVMmjy8OHOoU+trIjFZv6lGJ1Xdb2EjlkJJUUnXmqxComIuNArQA
+         St3KnlT07WkNhD1sSgL0RlU2S3yZUsloskGymUBTvTeiRsiu2UZsFexPCnh6efdSKJdH
+         knkGX+SuV43ESv2p60jeX1JyY2OVvHX+yhLViCQvjUPhzHjvZvuqh97rbw+jEtYA0vYJ
+         fFFWUacIE27/QqU2Z9FGDfXQXoy6VOX3PsTaaWVKHstBwm2kyLZPVpoc5DPFwbjsj8mw
+         gsZk90RnZmdQLzkNZtBn2M3ubBnklOja+GANi8hUrCkWCyXJPGLGp+stfSFWuvqqctdY
+         4Gsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796215711; x=1796820511;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WbfdxQXMeN7ydq9w8+c84qn282rShEWDmCPJKnO4vPU=;
-        b=GoGXeK+0iWPdf0J3vMq4yQdjI5NowVFI+m/F+Pn5Ts6lCfRSsJE0tUhAGuxVbQ7N6p
-         arDW/2lmbka8LfRXWvdamR7+rPGcvFEumy4adN9GRHHuNmBPK52U+L1ZIJ/Hp2o0NQ7d
-         bGDqKmjhgpw1k9XqScNywT0n8z6exoJ0nb/QGAXTWUvO3DNtt6g8ED+6tj6Cyew3PDCE
-         /ZavPScuIpmVkuQQo5Cn8miVoBGy5SXtgxWoqEldFxfZw0vq7Rnlx26l1RuY6ilz0SM/
-         HLubre1/O1YXd3wm0BnK9O31K+2axL7wr6FDbUpAiMmon7coemhkbFxfWDcUrKbznu7u
-         WdAg==
-X-Forwarded-Encrypted: i=1; AL+hErH+hHqQmRyHGa1JuUEOUUdG7VJSBRaopXFHz2QTyiQT+YDNSRXyGoPQhPNaeOHlretyu1hxhHTOAe9cIpxEmDPV8A==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z+YleC7oe2Oa1TdATJgr3CGxgWlAT9Md7bzSbaqKqGV/gM9h53Z
-	JkvHJKeAUho2e061lGNPXaQMMqVEo1eclX4Am2L9jNk+FWja1M4hOu+c0Nuts9nzvCM=
-X-Gm-Gg: AZFdTZccAwGH8yLlq46UkUm+TlrXmZmg9FtzgA4vmHIvlZKmq48TBH7Ln+GCgbXqEpu
-	DXnOGsqJuatjlxaM2W2A3aSbwUYUsGcCDCRBhU8PuTY7M66vq/WYPbQnwGnUo371GpOhmhpwQqR
-	biOu8wweJ9QC/Jhb4cWpnEBV47Pwqb3X7St/xcbYHt2zB6UO5eB0w4Iyyqchthe4jSuD3OcwoK0
-	jFSG/Jf+zB4V1/1ncH+9g1xu23db+3cFfvgb5RrW9pmW2WY4ClkJfi1QsHumWnf27UlbNDp8G7F
-	90y+m4rjjiDsfF+0Dp2h28Wy2zJ3EnbyCwy09y1ykyGlPzZRGg6gmTtsmmYMIxkN4EULJ1gCyNs
-	+tkuUHtx8mmgW1ajGS+hzr8U5X/3oK5b/jMVy3SJMXn2jVdS4tUHvpxFVXmqQEHkHRtH7kmzj5d
-	tRByeFybcWqfRO64MHV4gGJexoQyGns3mT7rwmG7fv1kDvqko9T0dPpJoX9nvRiwAv69BcfeApz
-	K7+5zHbqubzINLMszRDi+LKlubmgcm3q0aLP5gvD8ul+lSoxR70plBmYMYay9Vk6vJO6WxEod2v
-	P5RvbVgknr4sS+5FVjcJMBZOlfPPrxqKPVTrdHXAxtWrb8qcnp0NJ2UnlTS7KfwB9/VbI13R73N
-	BMIT1FRVIhVEtk20=
-X-Received: by 2002:adf:e014:0:20b0:4a4:ee9f:a3d9 with SMTP id ffacd0b85a97d-4abb3d2c028mr57772171f8f.16.1796215711428;
-        Wed, 02 Dec 2026 04:48:31 -0800 (PST)
-Return-Path: <bastien.jauny@smile.fr>
-Received: from localhost (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b3415763f7sm46888305f8f.9.2026.12.02.04.48.30
+        d=1e100.net; s=20260707; t=1796215997; x=1796820797;
+        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=84HfWOYM6JVEl7WnasS7XH0/G24GN2FYGHuCEh8MTL4=;
+        b=LodEnBKrX7uFKR8Uis4uc0MODIDjhx2lrTvKBWh3pLc+w3nSb0Jpn3BrTzLLDZY6Cd
+         QzqzGhO1gGKUxna4/x0BJaXvrhdSEK/axE6Ykt57YGKZCXYjTDDz2tAxKZqCI/5JSm5X
+         v8pSVn9oaX7kUBwRucAy4h+LZcmeZ5kbTaj9RgZvk+kA1KWQa0C+9I7NHv4Xm25nlYp/
+         wkY9dWAMXauBa/icABqtk79FRlwlhp8nFmQuz/9eRy5nS9fGIxxhPpRto6H5lZOvkMym
+         3Ts9wnmKHWPTs2DQMhePh2kTvkz4WVD4Ca+ldIQSvKNql++RBl7zqfi1XEgvQA43SOrd
+         prGA==
+X-Forwarded-Encrypted: i=1; AL+hErFsR2z1TzdgdY5LcPlzJ9D0u21vJe21p+GXNCF8wETzh7MBlwVMnj6Q2NE3HWPZNJm00Qkn9inRQq57VlGUri54NQ==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z+yBORC5eOBPsw9v5K7qFraWHTTLVvLJrdpYGeCBpLQ2IWgKnc5
+	e+FmUI7D9N8vOGJhd9q6tnurr8ygBU/15+s670wUceM5g+omyuv9TM6O1A5hokgmDfg=
+X-Gm-Gg: AZFdTZeKeI7woQeAo9MK1cg7/psVHoiCCDpqCeQ1MkKDrN3Bz28sX94mHDv+FvEQDxG
+	tzJrUAPn2YjYdmAIoZjrGT4/bv4NLfgtn4nTc6cZnCIZRamQYPEEY87GNITGytVaTvHXwgSxLYP
+	zHsI6dJrk2mQCi/zLOyL3n9W2I0lSnKIr5lDrw1sdjaka8Fajueqges8qDKN/3cDsijUMkMr3H+
+	SqqxlocI58+c56GSo+dJopXyWERWi56qgp72xyfQ47mMYbmLuJlH/l5JFXT/MHv16qp0jfo6Hnk
+	sir5YQOniOEz8Y5gRmordFt8iqbYY3rfe9fipUWfoeuRjubNQmm9W10K/xwLYKVvwJwGTIH+dZV
+	pm4uGGNFaMVCodCZhyGCx70wBU/7EFPMAN3Y6/7ZhLnlr6tTGV29tkzAns8Sjt5VveneaXI/eII
+	XvI4vsxtaCGAsJgQ/mzNCf2tBttPP6QZC9bbf/TlXfIrK9l5X8yaTLxEeR7tLyIhZ8MsiMqIHRx
+	wZg+aBfA1t+sGeohqA4HqNiEBWKc97NvGh8vBi5BDtK2Kk0thJcEcWm5UoXnZliE2/5SK0xKvf4
+	bDeR7CInka3/2LGUDK734naE9folySmULlv45TViovRpXdYMm4WeZC0wsACNYHjVr5QdM/Mrz0A
+	y8b3BV1BZD/ME9CO7FA==
+X-Received: by 2002:a05:600c:530f:b0:4bb:68b9:f615 with SMTP id 5b1f17b1804b1-4bb88810b22mr787751825e9.17.1796215997023;
+        Wed, 02 Dec 2026 04:53:17 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00f9b2b638fc091846.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:f9b2:b638:fc09:1846])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1214219185e9.3.2026.12.02.04.53.16
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 04:48:31 -0800 (PST)
+        Wed, 02 Dec 2026 04:53:16 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 13:48:30 +0100
-Message-Id: <DNA9BTNV9LF4.2S273CUE0OJBB@smile.fr>
-Cc: <xe-linux-external@cisco.com>
-Subject: Re: [OE-Core][wrynose][PATCH 8/8] cups: Fix CVE-2026-107885
-From: "Bastien Jauny" <bastien.jauny@smile.fr>
-To: <asparmar@cisco.com>, <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.17.0
-References: <20261120105720.2197092-1-asparmar@cisco.com>
- <20261120105720.2197092-9-asparmar@cisco.com>
-In-Reply-To: <20261120105720.2197092-9-asparmar@cisco.com>
+Date: Wed, 02 Dec 2026 13:53:16 +0100
+Message-Id: <DNA9FH3ONJDV.3HW22GGBPLKM5@smile.fr>
+To: "Yoann Congal" <yoann.congal@smile.fr>,
+ <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core][scarthgap 04/37] sqlite3: fix CVE-2026-119373
+From: "Yoann Congal" <yoann.congal@smile.fr>
+X-Mailer: aerc 0.20.0
+References: <cover.1795798718.git.yoann.congal@smile.fr>
+ <107ffa6bb98cbb394bb881f60ebafdffee797922.1795798718.git.yoann.congal@smile.fr>
+In-Reply-To: <107ffa6bb98cbb394bb881f60ebafdffee797922.1795798718.git.yoann.congal@smile.fr>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 12:48:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251826
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 12:53:22 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251827
 
-On Fri Nov 20, 2026 at 11:57 AM CET, Ashishkumar Parmar X (asparmar - E INF=
-OCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
-> From: Ashishkumar Parmar <asparmar@cisco.com>
+On Fri Nov 27, 2026 at 6:48 PM CET, Yoann Congal wrote:
+> From: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.costa@bootl=
+in.com>
 >
-> This patch applies the upstream fix referenced in [2], using the commit
-> shown in [1].
+> This vulnerability, marked as High [1], was fixed upstream [2] since
+> 3.54.0.
 >
-> [1] https://github.com/OpenPrinting/cups/commit/6c61d23f5523055ec4374465e=
-85d1dec9396994f
-> [2] https://github.com/OpenPrinting/cups/security/advisories/GHSA-hhw5-qq=
-mc-p6rg
+> Backport the fix to sqlite v3.45.3.
 >
-> Signed-off-by: Ashishkumar Parmar <asparmar@cisco.com>
+> [1] https://nvd.nist.gov/vuln/detail/cve-2026-119373
+> [2] https://github.com/sqlite/sqlite/commit/e1c9934f9f11a499029abb020ea71=
+5a08970da80
 >
+> Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.co=
+sta@bootlin.com>
+> Signed-off-by: Bastien Jauny <bastien.jauny@smile.fr>
+> Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
+> ---
+>  .../sqlite/sqlite3/CVE-2026-119373.patch      | 48 +++++++++++++++++++
+>  meta/recipes-support/sqlite/sqlite3_3.45.3.bb |  3 +-
+>  2 files changed, 50 insertions(+), 1 deletion(-)
+>  create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-119373.p=
+atch
 
-Hi,
-
-The CVE mentioned here is also affecting the version of cups present
-upstream (2.4.20) so I will hold on this one for the moment.
-
-Could you submit this patch to blacksail? I see it has also been
-submitted for scarthgap, so this will allow us to unlock downstream too.
-
-Thanks,
+For my own tracking, there was review on this patch:
+https://lore.kernel.org/openembedded-core/PH0PR11MB7616D086D123CA668099DA27=
+D3422@PH0PR11MB7616.namprd11.prod.outlook.com/#t
+and a new version sent here:
+https://lore.kernel.org/openembedded-core/20261201135422.739530-2-joaomarco=
+s.costa@bootlin.com/
 --=20
-Bastien Jauny
-Smile
+Yoann Congal
+Smile ECS
 
