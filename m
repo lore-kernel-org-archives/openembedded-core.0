@@ -1,72 +1,76 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.15021.1796308207754426086
+Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.15051.1796308258669786160
  for <openembedded-core@lists.openembedded.org>;
- Thu, 03 Dec 2026 06:30:08 -0800
+ Thu, 03 Dec 2026 06:30:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=K/lRqrYI;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 84C384E41868
-	for <openembedded-core@lists.openembedded.org>; Thu,  3 Dec 2026 14:30:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5A832604ED
-	for <openembedded-core@lists.openembedded.org>; Thu,  3 Dec 2026 14:30:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A383A11EA0883;
-	Thu, 03 Dec 2026 15:30:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796308204; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=XDDQsyk9ZYG4eIadWmakMUhS0Rf7r8c9IQZK4B+mMXM=;
-	b=K/lRqrYIkFYMVDWngrgPd8xcJIIVwDoaGyQpHEtrMAjoYW3Us9LAL0+Gvvl5hOjF2zqDUh
-	BpD8/nQTJS008dsqnPfQUD1SpjHeZjdt9ntxd447vdu5hRe+8wZpQRZy8XAzvR6agoViaP
-	NRvUzme6p5gKV+yYV1zIeFN55GUN/aVBbgAVaNjAindwMj44K+ERnzw6WzfRuPZJHssa55
-	6eZOkS+IjUl6PLuUXVjZAWw77dHsBEBGyR7JXv8bklzGIELs+fHFv8PsixeQdFVwyvxLPJ
-	2WnbREB9Nd76eEW0NbkRcE6+ZOEHuejgfU0liSi60dUMZvctasCOKn+T4hF1Zg==
-From: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Date: Thu, 03 Dec 2026 15:29:49 +0100
-Subject: [PATCH] conf: fragments: Move monitor-disk-space to non yocto
- specific folder
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mathieu-move-fragments-v1-1-1b8b8c8f08de@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIANx8EWsC/x3MOw6AIBAA0auYrd2Ej1J4FWOBuMoWoAE1Joa7S
- yxfMfNCpsSUYWheSHRz5j1WyLYB523cCHmpBiWUkUpoDPb0TBeG/SZck90CxTNjp3rjjJtNJzX
- U+Ei08vOPx6mUD1N3zp9oAAAA
-X-Change-ID: 20261203-mathieu-move-fragments-4256c6cb6413
+ dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm1 header.b=F3b4iT6H;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-1329275-2026120314305688cd9be15e0002075a-vqdhha@rts-flowmailer.siemens.com)
+Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 2026120314305688cd9be15e0002075a
+        for <openembedded-core@lists.openembedded.org>;
+        Thu, 03 Dec 2026 15:30:56 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=adrian.freihofer@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=eppzsc07tf2jPLiLHcOkN9AG0xZejG1vhSQWk70LXzs=;
+ b=F3b4iT6H3cPc18427xSTc5UcU3tCu0sfETuGBLAQ8ofFjp6YTrlOOIRSpPv1Nhc3qTVo3h
+ dpPrr+wyoyr2nkY4FukYMlAszwtbO+vR0PHV5IOfrwGwyvEkrsc2MA9N3Ef4SM0gmU8tJqdI
+ vJwlgRawPGXjl8WVzBAntCiY7FSV6NmRmIY8o0dMaQyVWfm8wnCZVTJu6SDB+GuE1GiClFCy
+ ljbDhUgJEwLqYYHY0I0LUxWNtah8vahg0djHRl2EXmL7Q3FV434C5JFhg651E7KGXMNPl7KT
+ 9rrsVpMybFCz0BAd5jbNgKLeMfD4SaT6WDGn1BgdJwxRuOH6UydtXz6w==;
+From: AdrianF <adrian.freihofer@siemens.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796308203; l=779;
- i=mathieu.dubois-briand@bootlin.com; s=20241219; h=from:subject:message-id;
- bh=4fMzQsPjDpU+PphNsdd+0+AyIt6WLgsf6yEEexdJBMg=;
- b=uzExHyR/cmtt1da+DZslYU+lt8DRzTe1sR/QQ68TPx1ms1LIlll3eX+ozngc9ae4WtHwN8+S7
- M32Z4MEQexgAXU7i4+oaPl9eJuzr2UjGNs6B6e2py7GPKQwvNIiGwNk
-X-Developer-Key: i=mathieu.dubois-briand@bootlin.com; a=ed25519;
- pk=1PVTmzPXfKvDwcPUzG0aqdGoKZJA3b9s+3DqRlm0Lww=
-X-Last-TLS-Session-Version: TLSv1.3
+Cc: marex@nabladev.com,
+	Adrian Freihofer <adrian.freihofer@siemens.com>
+Subject: [PATCH 6/8] u-boot-tools: install fdt_add_pubkey
+Date: Thu,  3 Dec 2026 15:30:09 +0100
+Message-ID: <20261203143044.592073-7-adrian.freihofer@siemens.com>
+In-Reply-To: <20261203143044.592073-1-adrian.freihofer@siemens.com>
+References: <20261203143044.592073-1-adrian.freihofer@siemens.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-1329275:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 14:30:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251896
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 14:31:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251897
+Content-Type: text/plain; charset="utf-8"
 
-The yocto/ folder is meant to contain Yocto specific fragments. Oe-core
-generic fragments should go just in the fragments/ folder.
+From: Adrian Freihofer <adrian.freihofer@siemens.com>
 
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+fdt_add_pubkey adds a public key from <keydir>/<keyname>.crt to a DTB
+without signing anything. It is built by cross_tools since U-Boot
+2023.04 but was not installed. uboot-sign will use it to add the kernel
+FIT verification keys to the U-Boot DTB.
+
+Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
 ---
- meta/conf/fragments/{yocto => }/monitor-disk-space.conf | 0
- 1 file changed, 0 insertions(+), 0 deletions(-)
+ meta/recipes-bsp/u-boot/u-boot-tools.inc | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/meta/conf/fragments/yocto/monitor-disk-space.conf b/meta/conf/fragments/monitor-disk-space.conf
-similarity index 100%
-rename from meta/conf/fragments/yocto/monitor-disk-space.conf
-rename to meta/conf/fragments/monitor-disk-space.conf
-
----
-base-commit: 09ba457b9f2bcbf4e44bb9d262c0e1b7f4b8a707
-change-id: 20261203-mathieu-move-fragments-4256c6cb6413
-
-Best regards,
+diff --git a/meta/recipes-bsp/u-boot/u-boot-tools.inc b/meta/recipes-bsp/u-boot/u-boot-tools.inc
+index 738d843591..b94a360784 100644
+--- a/meta/recipes-bsp/u-boot/u-boot-tools.inc
++++ b/meta/recipes-bsp/u-boot/u-boot-tools.inc
+@@ -56,6 +56,10 @@ do_install () {
+ 	install -m 0755 tools/fit_check_sign ${D}${bindir}/uboot-fit_check_sign
+ 	ln -sf uboot-fit_check_sign ${D}${bindir}/fit_check_sign
+ 
++	# fdt_add_pubkey
++	install -m 0755 tools/fdt_add_pubkey ${D}${bindir}/uboot-fdt_add_pubkey
++	ln -sf uboot-fdt_add_pubkey ${D}${bindir}/fdt_add_pubkey
++
+ 	# mkeficapsule
+ 	install -m 0755 tools/mkeficapsule ${D}${bindir}/uboot-mkeficapsule
+ 	ln -sf uboot-mkeficapsule ${D}${bindir}/mkeficapsule
+@@ -63,7 +67,7 @@ do_install () {
+ 
+ ALLOW_EMPTY:${PN} = "1"
+ FILES:${PN} = ""
+-FILES:${PN}-mkimage = "${bindir}/uboot-mkimage ${bindir}/mkimage ${bindir}/uboot-dumpimage ${bindir}/dumpimage ${bindir}/uboot-fit_check_sign ${bindir}/fit_check_sign"
++FILES:${PN}-mkimage = "${bindir}/uboot-mkimage ${bindir}/mkimage ${bindir}/uboot-dumpimage ${bindir}/dumpimage ${bindir}/uboot-fit_check_sign ${bindir}/fit_check_sign ${bindir}/uboot-fdt_add_pubkey ${bindir}/fdt_add_pubkey"
+ FILES:${PN}-mkenvimage = "${bindir}/uboot-mkenvimage ${bindir}/mkenvimage"
+ FILES:${PN}-mkeficapsule = "${bindir}/uboot-mkeficapsule ${bindir}/mkeficapsule"
+ 
 -- 
-Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+2.56.1
 
