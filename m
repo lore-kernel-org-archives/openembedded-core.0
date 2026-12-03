@@ -1,170 +1,102 @@
-Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7756.1796275675314291003
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7895.1796276041288039690
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 21:27:55 -0800
+ Wed, 02 Dec 2026 21:34:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=QHY62qML;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=l9guKgwm;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a23a5f9d26-38014833-40a2-47af-aab5-95725abe6e1e-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796275674;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=/Sh9wMqNKHAINV3iWZtb9AcKWKKEzVmXNaFEMe5DhPc=;
-	b=QHY62qML0FexnWdoolxAXRagm30RNHyDQ9k3yGfpPFRqYyfNm1vkqChXsSTZUrgv
-	GINZ8iDSZt2d4tAxTr1Q4/O2F/oPdW315wOV102twvh0utZGxNJHlDRmZm0FNRnYXJ2
-	ChAVsVaTpznS2EXTcxQfWytrV9s3WgVFAJ5dX3yY=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796275674;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=/Sh9wMqNKHAINV3iWZtb9AcKWKKEzVmXNaFEMe5DhPc=;
-	b=l9guKgwmmmMkXspGmup4796ggVHJHhkD5kwVsEkDHOn1v1RNwbyCjIVCYyq5d9DD
-	veNUD28BoKg7P6V8KlMzzfMVQjtQITn+BGpV9L8NwtrcU8zOkMkHo7GDd3kCqJZCplC
-	tia962gzZlYrxYGGW5Aw5JJIjUeHmvbxWgSnMh+o=
-Content-Type: multipart/mixed; boundary="===============6578368513441380248=="
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=AvUWPOin;
+ spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: ragaprasanth@gmail.com)
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38747f42472so14467eec.0
+        for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 21:34:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796276041; x=1796880841; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F4QWCobdE1UGvW4V+uqRbaqh4VeCBVefARDFwOyEyJo=;
+        b=AvUWPOin8GQjO1mJcQZChr6Lf+PaiK+7dNT9xhpHOl1GUOJYEbZiJsHMQtMMUNboGw
+         I6J+kgvswVd8IzQb80MQoMnAR8hxlaLBq3Epy0xcrg7F37SIx6KL49fQXDBfvcP0rygA
+         UIVSn4A8wNGUOXjRPWzbnx75TEqoYw0s8JGInqF/gSo/oTUkq7/hVkm/CeFW+QGRQIPg
+         PLTXpWd3wjCjhMTrHCxH2CKycD8pK9YnFJPDKoECD/x/NjnkP6EwlHiVZEd2VYdJLiTn
+         1dLZG1VI186G8R3+loDjrhFVpw9Z9r6RpF+UoZNn2JikbOKNUVyZDzz67RLx1krwec06
+         ERew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796276041; x=1796880841;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F4QWCobdE1UGvW4V+uqRbaqh4VeCBVefARDFwOyEyJo=;
+        b=isVeZ3EuClB5mJus5h2kW3tcRPD+sMHCty/qRWFpxy1U/ZytoMa4ayMAnfE67CoCqQ
+         akssm8+OswI6XT9BNggMubV2bMqPY2MYlV5z3EJm9EZRzZnz5a6X7SvUvNac6/sW/xSO
+         LjrMZeRX0KhcH0skS6gVhkucSPy8QIMOpDxcPftYDOu35QKeiU07TMpevShic64tadot
+         9A45xgVSHiMIqg1IiYTDS1t78ttAZ8bPIe8y8dATiuOHkzoLTslEK3io1s9DEXehShxE
+         VAMgTr+RNnrNGq7wMEmMIR1OEzXtuoiM1rcKpU32DBNOjiknEvms6aWX+DDQ3Idf1AII
+         D/VA==
+X-Gm-Message-State: APuU4Z/yHGvK7JuhgmmS9prqtBvS7CZymSyHjKXbStZe523Zv1l5GdCs
+	ZraC+SHUkMxv6Ox7c4JL05inI623uMrTj5CHzQu157dIGXxvqbLOtptLqyoXwut3
+X-Gm-Gg: AZFdTZfwj6+HNjGmR8Tv4047Cb35Ocdd54Lle9NgG/4NWX4dcU3m6iGPkEE02os5+bx
+	zrOkiuNpIQRaSZmKYf2C28IUe9x/B+ZpAxjFPaZDFWmNhyy3yxDitT8WH1qaiU/qPsL2wFcJ0TT
+	3Bu/kmoRornb1LaM/Zu76db+nLSaWC/gjxoNo4VQB2qFfxoQbuUAckZhi9ipd3OFZi2yaQ4qdmc
+	ZsWdAKaU6j1NKrKBrzKMZvQT4Abf0xutEjqxC+j0JFYyPfW9uTPIl8/RLyzT6uioMCv0RB4ZDUx
+	0vAXTX2/6I/60p6sl8czkcVuXHlM+bzh7Zz/1xCD/RY3HJNqXleQ+G/67qeYrDSJ3VquYsjQiRc
+	lFPG9CJzhpXbXuL0AAk7cZKkaiUblskGP+nZF74ZeDwOvgTHhbp6+zYxWE6ArS1PyfmNSAia7yg
+	s9doF3gQ0QMpbx/IO+IbYq9vvqXg4S4zOcQVuk+LyHOmDCo8DJ7nRmOYcOr99XsFhqy6OJw0a7p
+	p79/oh98gaPyeEQagoxASgFCbnYCjgsvl3zyFj3ZbCFbeEpRUenWNEwJsOoWsWv7nvysBO9yc7v
+	r4cHpWCuTBcUDM5zgQQ6fko7uRnsVzqI3PxXtIDNe6b1KsyOWt8hl+C0xtnuNT++UOtL50t0T9B
+	6m+cOYUgXng==
+X-Received: by 2002:a05:7301:1402:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-3856fe564admr46968542eec.22.1796276040440;
+        Wed, 02 Dec 2026 21:34:00 -0800 (PST)
+Return-Path: <ragaprasanth@gmail.com>
+Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38744b79d1fsm2345709eec.30.2026.12.02.21.33.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 21:33:59 -0800 (PST)
+From: Prasanth R <ragaprasanth@gmail.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Daniel Turull <daniel.turull@ericsson.com>,
+	Prasanth R <ragaprasanth@gmail.com>
+Subject: [PATCH 1/2] improve_kernel_cve_report: stop when debug sources list no files
+Date: Thu,  3 Dec 2026 14:33:47 +0900
+Message-Id: <20261203053348.4024389-1-ragaprasanth@gmail.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-From: auh@yoctoproject.org
-To: Leon Anavi <leon.anavi@konsulko.com>
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-xmltodict: upgrading to 1.0.5 SUCCEEDED
-Message-ID: <010101a23a5f9d26-38014833-40a2-47af-aab5-95725abe6e1e-000000@us-west-2.amazonses.com>
-Date: Thu, 3 Dec 2026 05:27:54 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.03-54.240.27.45
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 05:28:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251870
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 05:34:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251872
+Content-Type: text/plain; charset="utf-8"
 
---===============6578368513441380248==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+A kernel built without debug info (CONFIG_DEBUG_INFO_NONE) has only empty
+entries in its debugsources file, and the script fails with an IndexError.
+Skipping them is not enough: with no compiled files left, every CVE would
+be ignored as not applicable. Skip entries without a path and stop with a
+clear message if nothing is left.
 
-Hello,
+Found with linux-fslc for imx6qdlsabresd.
 
-this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-xmltodict* to *1.0.5* has Succeeded.
-
-Next steps:
-    - apply the patch: git am 0001-python3-xmltodict-upgrade-1.0.4-1.0.5.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
-
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
-
-Please review the attached files for further information and build/update failures.
-Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
-
-Regards,
-The Upgrade Helper
-
--- >8 --
-From 42fbbc66fd74e36cc3fce70447ec7a7ca6d702d3 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Thu, 3 Dec 2026 05:27:48 +0000
-Subject: [PATCH] python3-xmltodict: upgrade 1.0.4 -> 1.0.5
-
+AI-Generated: Uses Claude
+Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
 ---
- .../{python3-xmltodict_1.0.4.bb => python3-xmltodict_1.0.5.bb}  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-xmltodict_1.0.4.bb => python3-xmltodict_1.0.5.bb} (82%)
+ scripts/contrib/improve_kernel_cve_report.py | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb b/meta/recipes-devtools/python/python3-xmltodict_1.0.5.bb
-similarity index 82%
-rename from meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb
-rename to meta/recipes-devtools/python/python3-xmltodict_1.0.5.bb
-index fae85b583f..6d588f244d 100644
---- a/meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb
-+++ b/meta/recipes-devtools/python/python3-xmltodict_1.0.5.bb
-@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/martinblech/xmltodict"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=01441d50dc74476db58a41ac10cb9fa2"
+diff --git a/scripts/contrib/improve_kernel_cve_report.py b/scripts/contrib/improve_kernel_cve_report.py
+index 41cbc1e222..76ba54d835 100755
+--- a/scripts/contrib/improve_kernel_cve_report.py
++++ b/scripts/contrib/improve_kernel_cve_report.py
+@@ -252,8 +252,14 @@ def read_debugsources(file_path):
+             # We need to remove one level from the debug sources
+             for source_list in json_data.values():
+                 for source in source_list:
++                    # entries are empty if the kernel has no debug info
++                    if "/" not in source:
++                        continue
+                     src = source.split("/",1)[1]
+                     cfiles.add(src)
++    if not cfiles:
++        sys.exit(f"{file_path} lists no compiled sources: "
++                 "is the kernel built without debug info (CONFIG_DEBUG_INFO)?")
+     return cfiles
  
--SRC_URI[sha256sum] = "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
-+SRC_URI[sha256sum] = "e5f147e905b9566c4b13d7e2fac0c86bf5d53e052103861488c3f19c561ccd08"
- 
- CVE_PRODUCT = "xmltodict:xmltodict"
- 
+ def check_kernel_compiled_files(compiled_files, cve_info):
 -- 
-2.47.1
+2.34.1
 
-
---===============6578368513441380248==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 40114 to 50904 (+27%)
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info/licenses
-Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
-  /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info
-
---===============6578368513441380248==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
-
-packages/x86-64-v3-poky-linux/python3-xmltodict: SRC_URI changed from "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.0.4.tar.gz" to "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.0.5.tar.gz"
-packages/x86-64-v3-poky-linux/python3-xmltodict: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 40114 to 50904 (+27%)
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info/licenses
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PV changed from "1.0.4" to "1.0.5"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGSIZE changed from 67129 to 68813 (+3%)
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
-Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
-  /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info
-
---===============6578368513441380248==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-python3-xmltodict-upgrade-1.0.4-1.0.5.patch"
-
-RnJvbSA0MmZiYmM2NmZkNzRlMzZjYzNmY2U3MDQ0N2VjN2E3Y2E2ZDcwMmQzIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFRodSwgMyBEZWMgMjAyNiAwNToyNzo0OCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
-dGhvbjMteG1sdG9kaWN0OiB1cGdyYWRlIDEuMC40IC0+IDEuMC41CgotLS0KIC4uLi97cHl0aG9u
-My14bWx0b2RpY3RfMS4wLjQuYmIgPT4gcHl0aG9uMy14bWx0b2RpY3RfMS4wLjUuYmJ9ICB8IDIg
-Ky0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1l
-IG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24ve3B5dGhvbjMteG1sdG9kaWN0XzEuMC40LmJi
-ID0+IHB5dGhvbjMteG1sdG9kaWN0XzEuMC41LmJifSAoODIlKQoKZGlmZiAtLWdpdCBhL21ldGEv
-cmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy14bWx0b2RpY3RfMS4wLjQuYmIgYi9tZXRh
-L3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMteG1sdG9kaWN0XzEuMC41LmJiCnNpbWls
-YXJpdHkgaW5kZXggODIlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24v
-cHl0aG9uMy14bWx0b2RpY3RfMS4wLjQuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1kZXZ0b29s
-cy9weXRob24vcHl0aG9uMy14bWx0b2RpY3RfMS4wLjUuYmIKaW5kZXggZmFlODViNTgzZi4uNmQ1
-ODhmMjQ0ZCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24z
-LXhtbHRvZGljdF8xLjAuNC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5
-dGhvbjMteG1sdG9kaWN0XzEuMC41LmJiCkBAIC0zLDcgKzMsNyBAQCBIT01FUEFHRSA9ICJodHRw
-czovL2dpdGh1Yi5jb20vbWFydGluYmxlY2gveG1sdG9kaWN0IgogTElDRU5TRSA9ICJNSVQiCiBM
-SUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFO21kNT0wMTQ0MWQ1MGRjNzQ0NzZkYjU4
-YTQxYWMxMGNiOWZhMiIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjZkOTRjOWY4MzRkZDllNDQ1
-MTQxNjI3OTlkMzQ0ZDgxNWEzYTRmYWVjOTEzNzE3YTllY2JmYTViZTFiYjhlNjEiCitTUkNfVVJJ
-W3NoYTI1NnN1bV0gPSAiZTVmMTQ3ZTkwNWI5NTY2YzRiMTNkN2UyZmFjMGM4NmJmNWQ1M2UwNTIx
-MDM4NjE0ODhjM2YxOWM1NjFjY2QwOCIKIAogQ1ZFX1BST0RVQ1QgPSAieG1sdG9kaWN0OnhtbHRv
-ZGljdCIKIAotLSAKMi40Ny4xCgo=
-
---===============6578368513441380248==--
