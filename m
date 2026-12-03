@@ -1,138 +1,188 @@
-Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.59])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.161.1796318111022857865
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.207.1796318225012426774
  for <openembedded-core@lists.openembedded.org>;
- Thu, 03 Dec 2026 09:15:12 -0800
+ Thu, 03 Dec 2026 09:17:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@arm.com header.s=selector1 header.b=gAKdEXmO;
- dkim=pass header.i=@arm.com header.s=selector1 header.b=gAKdEXmO;
- spf=pass (domain: arm.com, ip: 52.101.69.59, mailfrom: ross.burton@arm.com)
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=MoR5cjlppIWP43ezHO8By7H6B2tfYtQ/IM7AAt07hguxr1ht6lGHdG5smezUsVMzetApvHL1bfuGlnxJfjmiVBDX8mXzAnkQMcMO0srFc9mlobp1IlT88qZmtk3noeVF0gil7aY3kvhEEDNqVtLiGpixs5asPFQLHbOPdAdST/kMUb5jOHDKq0jKhD9mLloueNeQGq1Usp+07UWSsjKX+ZltUsuaPqHWrE8Bc7rpQnExs/eaq6BWezOUltO1/ZBaj8IUSlH6b2BAWm40MLSg9SOsNYkxMdCia3ISVn+hpLFRqcMApEJPP2iYkUQlDguaUToclBfY2PeZIipBHjd1mg==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j1MuNgx+a2NSgW1IXbCXZIQYxPQGMQS/pZaR7LwLTtQ=;
- b=AklvlFsgL4KQOBbMmX7OSxDpkUesgIqRiQp06g6u5yCmZe8U05ntoEoi9s5iCm0VpptSaUl7WB35qvqWY5rSUAJr1V8EFo5lSCbTMK0C6F7+Y8YMqBW3nGRKtR5CaEiA1ArNnkcF8mJ0PR4vJczd3UmsOWS3HA5p2vvUcqGVmCJHBO2DtPYxSz8L5zDUzxDaXUX4qSuhLfotzb9Zjx0X/49ZNnSsYGXTpcDmBqLkGpXDhKrREE8agSbGJcQlsWeS7MMDZQHGgWKLX5zyzBRWlXcJS+SSOn+5NcQOqRg3vv2tHZtKAGk/G0SdD8uSD+p1+wDgmnQI80r+r4KeDhwYvw==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=baylibre.com smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=j1MuNgx+a2NSgW1IXbCXZIQYxPQGMQS/pZaR7LwLTtQ=;
- b=gAKdEXmO6PPwiiVrfvtTZaRfANz4vcQ407qj2x4zHVSDRWM5lYNo7tgQ1oEYthET4pChlpy0nNZ64my2BGM8YNzOA6Q17ySttjloNc322Li3vKpWPb9BYnBMvG2FzUI72U/XxNN3umACNpf6zCPnCX4vi6ixnmRZ9+nIIugDJI0=
-Received: from AS8P250CA0019.EURP250.PROD.OUTLOOK.COM (2603:10a6:20b:330::24)
- by VI3PR08MB151736.eurprd08.prod.outlook.com (2603:10a6:800:37b::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 17:15:06 +0000
-Received: from AMS1EPF0000009B.eurprd02.prod.outlook.com
- (2603:10a6:20b:330:cafe::9c) by AS8P250CA0019.outlook.office365.com
- (2603:10a6:20b:330::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 17:15:06 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- AMS1EPF0000009B.mail.protection.outlook.com (10.167.242.72) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Thu, 3 Dec 2026 17:15:05 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CxPNFvAsWKuD1eeNddikthDB3QvGK935MG4+PvgQBZrOqcpIgciYUrJNv4jz7PzTFzjr+Pl/tgxmo91JMb5Y50SsxCLRuRWMAkOZF2OVuhKyIpjMNbVYNcmeP5vs30cF6ceGdskBIDYIRJAMlZdzGhhh4pFufr3AY4nF2uOtJve3kwC+4EjruK/qmlaKeQc3tjumcJStxSscO3d8fkVWeT3C3aLlfrUK1irTzEQ7vHR+1ak2fArqmKaJbeLA4PlD0nmX9z9z4XxSFljzPAxvUY3jifcKbljg6QwDxuDBHOZ6UzW8Uu+zCGX+QGcDRVmpgcrhlsXKr9ihmwJoYH+RBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j1MuNgx+a2NSgW1IXbCXZIQYxPQGMQS/pZaR7LwLTtQ=;
- b=kh5FXjk2a5l6c5QZcKARKMq+nx2bekW3VqReXySJEEoAu1QFA6wjlxOiGBQliCi1OxOI4aBzor/jeY6cEMKUXuw9IOoleSkRTtK4Kcn5w+s6fqbA3EDQJ4E4MT9oROIVsQE5A3PGFLpSmERu0iVafh2CcgrrHPVFBbdrDfhe5zQE7ps77PotDiGtKafAcHHQaJg6qOJhpVylemMeWTDbOkmrExPMpUU9B2pyrB7o+ef4mlHMugGq9dCyNIJdURyrtlLp9oO5K3ngEM2ra8nvPVv33W0JkCgeFyIiEF4S6horuiTfQu5569azTZC5DXw1odrGD2mRWwzjX9GOlDAobg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=j1MuNgx+a2NSgW1IXbCXZIQYxPQGMQS/pZaR7LwLTtQ=;
- b=gAKdEXmO6PPwiiVrfvtTZaRfANz4vcQ407qj2x4zHVSDRWM5lYNo7tgQ1oEYthET4pChlpy0nNZ64my2BGM8YNzOA6Q17ySttjloNc322Li3vKpWPb9BYnBMvG2FzUI72U/XxNN3umACNpf6zCPnCX4vi6ixnmRZ9+nIIugDJI0=
-Received: from AS8PR08MB9410.eurprd08.prod.outlook.com (2603:10a6:20b:5a9::13)
- by MI9PR08MB962323.eurprd08.prod.outlook.com with HTTP via P2P; Thu, 3 Dec
- 2026 17:14:32 +0000
-Received: from AS8PR08MB9410.eurprd08.prod.outlook.com
- ([fe80::1f2c:bae7:a4d3:fefb]) by AS8PR08MB9410.eurprd08.prod.outlook.com
- ([fe80::1f2c:bae7:a4d3:fefb%5]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 17:14:32 +0000
-From: Ross Burton <Ross.Burton@arm.com>
-To: "ddrake@baylibre.com" <ddrake@baylibre.com>
-CC: "openembedded-core@lists.openembedded.org"
-	<openembedded-core@lists.openembedded.org>, Venkatasainath Ravikanti
-	<venkatasainath.ravikanti@windriver.com>
-Subject: Re: [OE-core] [PATCH 2/2] mesa: upgrade 26.2.4 -> 26.3.1
-Thread-Topic: [OE-core] [PATCH 2/2] mesa: upgrade 26.2.4 -> 26.3.1
-Thread-Index: AQHdfoawAibSLPd/Aki3Jnvg/cztB7dLlmuA
-Date: Thu, 3 Dec 2026 17:14:32 +0000
-Message-ID: <CCDAB271-1CAB-4F1B-B0D4-C39645720352@arm.com>
-References: <20261127154652.253316-1-ddrake@baylibre.com>
- <20261127154652.253316-3-ddrake@baylibre.com>
-In-Reply-To: <20261127154652.253316-3-ddrake@baylibre.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-mailer: Apple Mail (2.3901.200.71.1.16)
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic: AS8PR08MB9410:EE_|MI9PR08MB962323:EE_|AMS1EPF0000009B:EE_|VI3PR08MB151736:EE_
-client-request-id: 318fe0bd-dbf5-4e85-bc77-fe5f45d529f1
-request-id: a33edb4b-f118-4dd2-433b-08df5160e5c4
-X-MS-Office365-Filtering-Correlation-Id: 90596c37-9aa4-437e-bde5-08df5160f9a3
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|4143699003|22082099003|18002099003|3023799007|56012099006|10067099003|11063799006|261026140227099003|261028144727099003|261021121427099003|261102123227099003|261022105027099003|38070700021;
-X-Microsoft-Antispam-Message-Info-Original: 42nuvasME8+ZtpNkmNfTFqjKCbtKM4a/TOtgK+XbIvHAaCM4diYU6n50JQriPU7im4B3t+76yZbkxqs+pT1qdOzjJ4xTJAsWuMEuej5BtbAIuxjwt1BcCzJvSDBHHdoNCBXw/QlqxyJwZA1VtmDq3mXObMF1wL/a8EysaLI82YPzSQP3tSJpIqKcgjDJ+4it16mX+aB15Y3xCsI1cA/1BvPiJPy6/qstAffbfUZAYTEa2eYOe/Reu9G79himT9J6wHLAJwNB+DtfsE9FkCGmPBx+GID7qGXBoOG+teul9S2yX0SrWpr1eReMW6w917jbvN+XmCVjWnJN94X4G2Uad7WEHjxhf0IMUlkwYqRD0K/UdPX265SAwD+sWaBWZiMxfJV+ieEJz7y99+P3J5ZRDPyty6oWC8TdyY+kG1GVoj5zZass76bqn4INhHWwEWirL0/LdHMP+huOvj7/iLMuhjz3wFOYjaYsQ8TY0xwmHhFAdBxgCAPj+rvDbv7cXPe6NU156QsY0Hps9UWxcX+e/qVso9T3yEzJQlOYXXnrytYPzug49g9yiq6semC+C3jKsfEwlUXRVmbnGyvGMaDaFdRtRNH6aIiCkCmQCklhFpm7CceuFjCqaIhpKAERzn2SFDCnwN6Kkx32KB2TAcX5CvyXfQk4k3XmU6dfnyUguEf4bfL9XxpjjsXkSs6CVDZ0OZZSG8tj6zMCpMc/8Bfbx6jYW9fg28oYk/HTnM2ZHAk=
-X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(4143699003)(22082099003)(18002099003)(3023799007)(56012099006)(10067099003)(11063799006)(261026140227099003)(261028144727099003)(261021121427099003)(261102123227099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <6DBE09CB6201C84E87FA175F8BF49470@eurprd08.prod.outlook.com>
-Content-Transfer-Encoding: base64
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=naTegkKf;
+ spf=pass (domain: gmail.com, ip: 209.85.128.175, mailfrom: raj.khem@gmail.com)
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4d07494b0so13525797b3.0
+        for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 09:17:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796318224; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HNguoeffjL8+w5qrjAt9cXD4i2bjlNb4jkGFEWqNLtkYM7BYmJKzhDccfkNwFtMXix
+         yD9Y3JKvq67Y464Y1qeDGhraJ27ev57E8OAg3sRjZ2kSWf5zxyccfww0sw4dHkIGE7aE
+         BDcevTymxGkpj9b4Ftmy4isfzhBCsC123WXRa/clCfZQzKGg/vbmOqkyjnLFOpzegF6u
+         c7mLrjxH9tRcNmiDBOucBO1Gxap0nATxRE1bfhFRo9yH3PTYwiCntcAvmE/r/lEuJL/u
+         IeoOtmfVM0PIZd/upk4RSP0Hp6U6EyMjrIdp6LJW58Gk+IPOr08SmiMEUaRtPT/pgRrh
+         PHLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ws7eE1EYeSixh+EgP0YhcatLZzXCTWQ7HbBrwOgq2v8=;
+        fh=uQXJSX5HQdV7Bpm/5f7E3gHiMp+QkR5hG5gig+zP85k=;
+        b=kk0Ml1hsMGBUcphbc4rFDSN+1FWJ6TJLqZH7/iPu83HGQv9D9aeUdWdTgzmeOY5LEe
+         NKAkUJJTNKN3QSnBN5YTLL32XwXrIM1Z35iIxuuC5E8AD+/mUHpS/dotPwmbaP6+SF2Y
+         CMSmkPh7xS2MKbMO8y1UwoiYAhagRt1oBaCNyakqY+wl2MsJ+R4kKAjCq6n+W+WSgYpg
+         VFaH6NYhiaBaBeiv0Zvpaw4MOrHRbCpxEfhTCsplnScr+YggGBPtVxvLACgG/5eY+Gct
+         CKoClsNYQioasdb/rtBVEjfdRYeNq7sRR1/jE7Leg+680MhC9g4Hy8E4uUnVsqq/xE31
+         m0Sw==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796318224; x=1796923024; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ws7eE1EYeSixh+EgP0YhcatLZzXCTWQ7HbBrwOgq2v8=;
+        b=naTegkKfcq4wrI1Gs82M5viOuj1GsBdcq+T3DQOwPY2bxjmvPxNlKJQGWhWIYG2nQJ
+         5FYVtgmIV49ntKCtCM3bBLB7L0uSjVLqm6SwW/SBnwC/eJuHnBmwNaDK8YVjJohSn0HK
+         C9yBWO+uakwBD7sYBTFfsdTgBeOtKmTK2GqreQxEsNuJankx+8NBF8dO/4BncOcYC5DE
+         SEZK7MG+j1IFFYQuHN3iFHIQ6oxDf2MFM9I9fvpJ708PuGDs1lS00OlinQ1KnXDjQ32B
+         3TKtDM/gZ030sLGpcZz05CVKe/nwfK4URPJeQpwMSHt0QuTFsxNQK85ElIdw3KzCw4Om
+         c6Aw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318224; x=1796923024;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ws7eE1EYeSixh+EgP0YhcatLZzXCTWQ7HbBrwOgq2v8=;
+        b=MIuyU0HnaWBJm/QQPQkNRfkA6vK9qj82SH8aHoUgvPefXE2TOwT4gAJsU8dxJtjW7y
+         5XFjZNmaLpTZ2AFuu2PU1e1/sq9Sf4t330a9XZJ7CWuAn8WliADQVXkOhhVIQbwXlGuB
+         +QXWjXbrzQjD29Jxq6w32TM7wfzekDo2c+nTQSlRxJMiFd+1oLdZ6LjrFCUBocUlwqcZ
+         mmkzT/vi8RnGE7/K3t92Gxrj+Xv/ZrpK3Ghoynfzbr6ZEx3axk08z6wF1tIVtzstoam0
+         XZOUEWf3rbwE0lQPL48mDkcOCCXqat5s6EKEeg/FDGWhSdBPR/Zp23ZAd1V9yyqKrRP0
+         glLQ==
+X-Gm-Message-State: APuU4Z8+tTiHZNVBjzD7aYD6AJIy0NqCV2sZeDNQioVOw9jtZYwT5wDL
+	CQjqDS33y2dy1RdukTBVebzkPhYrnLYT6n9n9oWZCeBgoWuZ8VnqO7g1+agfr/jCgbFQvMK1h1m
+	W0PH3X2iL05lofxIoEiQbqLAKdZFMXhGB+doD
+X-Gm-Gg: AZFdTZf0ocdxDmwjc6Z/ifdbpJzOi3IKE+zBSStFbK/4zJE0fR0uJfOpOWFPFIXT9EH
+	q0SjDuSEDhyLorfwJUWCX4+wn0t9czLDX7xXWcUNhMWlgxoUngDvN3XW515EBhuIukJZ6MPn+tT
+	ELNXJqgns3FZeMjxrRUyHFTO1NcY5oEUy83gVH9zWUQRm3f67Sezm+9L/dmRADi8FgVC2y6fZ/m
+	JxhcVPdI/I4LGqEFjPnj5X84oachaE7r3Xczbas2HBL9UDLJngcbXXtcuHNnt6UuSs7DteJjIT9
+	5z8bHWQp61SM4l5xe1YNhckO4Mx5D4JjwJ5uN1qDyUyvyEQqOYY0jKy9+YT8EtiRcpDttnbmKYU
+	tzx3YgGXEuhZo5gCflFsAvG207FiIfXg4PVvVYLe8zBnbQ5ksGaaNuqpDG8VZiEYKHygvo4UoY3
+	HnOmEqWls074zGm+XNnOlImTTGmHvNlJ60dlpzkSc64+bCfjKKVw4lhbzt4NZgTB+4MNXs6VJl8
+	Fv29bzNxFKsmffSGO0k2R+chCVc2TAW/B2hPAk4hjcK8UXSJScmjvh+o1OYJfj5ve2ljFruschd
+	7mbMP+uL2J0y6YrquhRNfcAghP9d8Armp/rDNXJmH2g/C8UHDQ8hBQsmEdD9jYyCGg==
+X-Received: by 2002:a05:690c:6813:b0:8b5:6dba:d1db with SMTP id
+ 00721157ae682-8b5f5a90321mr13748237b3.15.1796318224051; Thu, 03 Dec 2026
+ 09:17:04 -0800 (PST)
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: NNkWL3WSq82WcBQoTKTsHOyIxb2H/o/GmUrXjGMoENbaMLqhmd01FRAW2KeTxYpOHj7keZbDUfBwY8cG0RPlTWEFz6RdnFrDATJW7ZfeXe+flEl5xurGnS5QEgw1wjJzvutr92M28QjUXNxLYaF9dKJIQv17/rmQ89ZUmLYaLWdiPl8vK/6KNwYxWp1sHzp7TFUqMdER33ds6qwIS7YIEk371t/YJ++bblGkIis9MlZ9bQSSXeP1Fuor5l43DfvAEZMq1MfTeSKeHT9T2ryF8ffbyzPs0C9J1SchOfjpEL2MlI4gHlGrsQZToelNNwC1qQK9EKCxK91iqxu/k9OGUQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR08MB962323
-Return-Path: Ross.Burton@arm.com
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: AMS1EPF0000009B.eurprd02.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: a33edb4b-f118-4dd2-433b-08df5160e5c4
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|14060799003|82310400026|35042699022|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261026140227099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: wB7zRZ4b9suX6yuEzipRzhxOprowGqbE28EyRZlm23pj09SEKmPXJ/C72J7NPzeXkpyzKGNJOmCEdgZ5XcG1QGNWNYZBmyiAqO2++yVhelF3imzntp3FfZFKoJbEImXi4sMSG/S6OT3TOkgofYGVU0thjDzPArLdQtyNXre5nOvAVQ9C0d6mdJqa53c4Dgz9HFVloxKPpRmxNjVQqZjT/B3yGkTS4jrR3m6QpNN6Ymlf/J+TE8m7xkwt9sku4TFqOVktD2adr64Hq6RWoutI+lM3a2lmFS6Ooo0tnYnroaQhQIfR5HB6SbB97JSUuzIi9EefSOa2Rdgm/+eHxKq3qy/avHjc1rTKN/+y/iGwFv6IRuPM1mGqCZDHaPV/Dekh5VFTR0UpknOe5LWMuBkZ+aFrQykCRe08dUcjaMXifnbHbi1pcKwI0SXVbow+SfSdgyEfd9hOYrIGkfIBb9ijlUOvhwHLzisPzfYpmwpr0sU1a/8fs/MBXFpyFVAeXCi3RdyzGbTm4cEyI//Mo6BNdQnxVsYddE44v5bsU4gYzDnRgkK75C1Kh/4E4uFN9hD/2GdN5kqRkQDInVkzoNPKTqhEIoyOzO8PyXYwZ5RiFJmh3Zb3oFhe90fOl3RW5ABSRTsrjA62dsQrFINq5hX2RG3ct6PLYs6GnoMgnL2g4xk3J9nxyouhji2JZHSI17yWlGdhEsiicN2RMFb3YF7T4A==
-X-Forefront-Antispam-Report: CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(14060799003)(82310400026)(35042699022)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261026140227099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Z8ITsuB2s8ftBC7UdoxoDRTwTfmthTbdY6QUpjw5EKCaObVU9bV+EedFMdYYtMfgwOiOa1T1HyeUQIWYDs67x/pNKPvmtrVvqmBgexWbc90u54RKGfQjUwsqtbY3fgzec3ujV5eOVE8nDqKD1/elkhSKDfHcqxqexXxsufflz45gCkhSQLOzQpwJ0+UU2zjP+WSI+Yj408T3gi59KargwK1/FJcOFDmY3ME1fEb4enBLCqJgd4HG5rd8IhQ57GC9nDyzVVupfxYjB+sFqPzvGk6gf8F3YFAMQ5ppwcM0I3Ago8mZbSv/rVfeUWi65QpD36itslIQqF6FrObHd31LRjGB+g1xnYiRn6k5v3qUNxVTkxUxZ+Sa8WK/6oEdgqt7tgel+BKGXudSRzAij1YIUQjPrfdIenpLEwvSJkU12sTZea9QlRrsVZvsSgNsLmPg
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:15:05.6000
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 90596c37-9aa4-437e-bde5-08df5160f9a3
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: AMS1EPF0000009B.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI3PR08MB151736
+References: <20261126165819.1624670-1-khem.raj@oss.qualcomm.com> <20261126165819.1624670-2-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261126165819.1624670-2-khem.raj@oss.qualcomm.com>
+From: Khem Raj <raj.khem@gmail.com>
+Date: Thu, 3 Dec 2026 09:16:37 -0800
+X-Gm-Features: Aa3M54r6VRn2GDVIEVSrn9dcDptjrHbYkRJdOBffNmSNIsqolLZl7A8Er_cAuBc
+Message-ID: <CAMKF1srPbkycOrQYjsFa09P9nOkPS2aTM_+47p3E81NdtjZgyQ@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] packagegroup-core-buildessential: Add clang with
+ clang toolchain
+To: openembedded-core@lists.openembedded.org
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>, Ross Burton <Ross.Burton@arm.com>, 
+	Paul Barker <paul@pbarker.dev>
+Content-Type: multipart/alternative; boundary="000000000000a5f2010661bded1d"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 17:15:16 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251908
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 17:17:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251909
 
-T24gMjcgTm92IDIwMjYsIGF0IDE1OjQ2LCBEYW5pZWwgRHJha2UgdmlhIG9wZW5lbWJlZGRlZC1j
-b3JlIDxkZHJha2U9YmF5bGlicmUuY29tQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+IHdyb3RlOg0K
-PiArVlVMS0FOX0RFUFMgPSAiZ2xzbGFuZy1uYXRpdmUgdnVsa2FuLWxvYWRlciB2dWxrYW4taGVh
-ZGVycyBsaWJkcm0iDQo+ICtWVUxLQU5fREVQUzphcHBlbmQgPSAiJHtAYmIudXRpbHMuY29udGFp
-bnMoJ1BBQ0tBR0VDT05GSUcnLCAndmlydGlvJywgJyB2ZW51cy1wcm90b2NvbCcsICcnLCBkKX0i
-DQoNClBsZWFzZSByZW1lbWJlciB0aGF0IDphcHBlbmRzIGFyZSBub3QgZnJlZSAodW5saWtlICs9
-KSwgZWFjaCBvbmUgdXNlcyBhIGJpdCBvZiBtZW1vcnkgYW5kIHByb2Nlc3NpbmcgdGltZSB3aGVu
-IHRoZSB2YWx1ZSBpcyBldmFsdWF0ZWQsIGFuZCBjYW7igJl0IGJlIGVhc2lseSBhbHRlcmVkIGZy
-b20gb3V0c2lkZSB0aGlzIGFzc2lnbm1lbnQuDQoNClBsZWFzZSBlaXRoZXIgdXNlICs9LCBvciBh
-IHNpbmdsZSBhc3NpZ25tZW50IGFjcm9zcyBtdWx0aXBsZSBsaW5lcy4NCg0KQ2hlZXJzLA0KUm9z
-cw0KDQo=
+--000000000000a5f2010661bded1d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+I see this patch is still pending, any feedback, concerns ? I have tried to
+address the review comments thus far.
+
+On Thu, Nov 26, 2026 at 8:58=E2=80=AFAM Khem Raj <raj.khem@gmail.com> wrote=
+:
+
+> When the target is built with the clang toolchain, python's sysconfig
+> and perl's Config record ${TARGET_PREFIX}clang as the C compiler, so
+> anything compiling on the target through them fails when only gcc is
+> installed:
+>
+>   FileNotFoundError: [Errno 2] No such file or directory:
+> 'x86_64-yoe-linux-clang'
+>
+> The target clang package installs the ${TARGET_PREFIX}clang symlinks.
+> Add it to packagegroup-core-buildessential
+>
+> Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+> Cc: Ross Burton <Ross.Burton@arm.com>
+> Cc: Paul Barker <paul@pbarker.dev>
+> ---
+> v2: Drop anon python from ptest.bbclass, it slows things down
+>
+>  .../packagegroups/packagegroup-core-buildessential.bb            | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/meta/recipes-core/packagegroups/
+> packagegroup-core-buildessential.bb b/meta/recipes-core/packagegroups/
+> packagegroup-core-buildessential.bb
+> index 2cd67ad05f..d33af54d26 100644
+> --- a/meta/recipes-core/packagegroups/packagegroup-core-buildessential.bb
+> +++ b/meta/recipes-core/packagegroups/packagegroup-core-buildessential.bb
+> @@ -29,3 +29,4 @@ RDEPENDS:packagegroup-core-buildessential =3D "\
+>      pkgconfig \
+>      "
+>
+> +RDEPENDS:packagegroup-core-buildessential:append:toolchain-clang =3D "
+> clang"
+>
+
+--000000000000a5f2010661bded1d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">I see this patch is still pending, any feedback, concerns =
+? I have tried to address the review comments thus far.</div><br><div class=
+=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr=
+">On Thu, Nov 26, 2026 at 8:58=E2=80=AFAM Khem Raj &lt;<a href=3D"mailto:ra=
+j.khem@gmail.com">raj.khem@gmail.com</a>&gt; wrote:<br></div><blockquote cl=
+ass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid=
+ rgb(204,204,204);padding-left:1ex">When the target is built with the clang=
+ toolchain, python&#39;s sysconfig<br>
+and perl&#39;s Config record ${TARGET_PREFIX}clang as the C compiler, so<br=
+>
+anything compiling on the target through them fails when only gcc is<br>
+installed:<br>
+<br>
+=C2=A0 FileNotFoundError: [Errno 2] No such file or directory: &#39;x86_64-=
+yoe-linux-clang&#39;<br>
+<br>
+The target clang package installs the ${TARGET_PREFIX}clang symlinks.<br>
+Add it to packagegroup-core-buildessential<br>
+<br>
+Signed-off-by: Khem Raj &lt;<a href=3D"mailto:khem.raj@oss.qualcomm.com" ta=
+rget=3D"_blank">khem.raj@oss.qualcomm.com</a>&gt;<br>
+Cc: Ross Burton &lt;<a href=3D"mailto:Ross.Burton@arm.com" target=3D"_blank=
+">Ross.Burton@arm.com</a>&gt;<br>
+Cc: Paul Barker &lt;<a href=3D"mailto:paul@pbarker.dev" target=3D"_blank">p=
+aul@pbarker.dev</a>&gt;<br>
+---<br>
+v2: Drop anon python from ptest.bbclass, it slows things down<br>
+<br>
+=C2=A0.../packagegroups/<a href=3D"http://packagegroup-core-buildessential.=
+bb" rel=3D"noreferrer" target=3D"_blank">packagegroup-core-buildessential.b=
+b</a>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 | 1 +<br>
+=C2=A01 file changed, 1 insertion(+)<br>
+<br>
+diff --git a/meta/recipes-core/packagegroups/<a href=3D"http://packagegroup=
+-core-buildessential.bb" rel=3D"noreferrer" target=3D"_blank">packagegroup-=
+core-buildessential.bb</a> b/meta/recipes-core/packagegroups/<a href=3D"htt=
+p://packagegroup-core-buildessential.bb" rel=3D"noreferrer" target=3D"_blan=
+k">packagegroup-core-buildessential.bb</a><br>
+index 2cd67ad05f..d33af54d26 100644<br>
+--- a/meta/recipes-core/packagegroups/<a href=3D"http://packagegroup-core-b=
+uildessential.bb" rel=3D"noreferrer" target=3D"_blank">packagegroup-core-bu=
+ildessential.bb</a><br>
++++ b/meta/recipes-core/packagegroups/<a href=3D"http://packagegroup-core-b=
+uildessential.bb" rel=3D"noreferrer" target=3D"_blank">packagegroup-core-bu=
+ildessential.bb</a><br>
+@@ -29,3 +29,4 @@ RDEPENDS:packagegroup-core-buildessential =3D &quot;\<br>
+=C2=A0 =C2=A0 =C2=A0pkgconfig \<br>
+=C2=A0 =C2=A0 =C2=A0&quot;<br>
+<br>
++RDEPENDS:packagegroup-core-buildessential:append:toolchain-clang =3D &quot=
+; clang&quot;<br>
+</blockquote></div>
+
+--000000000000a5f2010661bded1d--
