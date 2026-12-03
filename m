@@ -1,124 +1,233 @@
 Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.1])
  by mx.groups.io with SMTP id smtpd.msgproc01-g2.14747.1796307541759927494
  for <openembedded-core@lists.openembedded.org>;
- Thu, 03 Dec 2026 06:19:05 -0800
+ Thu, 03 Dec 2026 06:19:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=W955Xkny;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=uCBt57U2;
  spf=pass (domain: est.tech, ip: 52.101.70.1, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cnwheZvTqrlW4iQ09xpkw4DAqyllV34H0u4QN3yFrOzD0uA0qHN0Q+pc6PrI60T4JV6curCs7KFp+rNJl5aGKWH0RsRJFD6N3ipKF90KotmggSA7aTJLphGxOWihbjG4CPsSAkQMM+EivcjLCud2QVe21Iv/wczgRuLldbQRQM3nclWtTxDWWI//ikAJjH7GFUr4JR5YiRbk9MJlPfzrFSgPI/g00+FJGi6FgNEAcuHges53jH/mgbJB9kbYIO5YpgIgjfHn8i/OZcO+4itpR1hOkYyvyoqVUUnKYpnusLEqZ8gxVfTuzDtQz4bH4yG+7mh/LQZZJCCQWElZ2AzZjQ==
+ b=Pz4RZq8RFf9O9ndLE2tTthcfj4aSneGO6TqkGGsSpJgldV+6XxluLQepdMcl+92ac1RfLfEjqUB/guy0P0ktbCiDAIvK5+AgdWTPX2qx0yW3P7uvQvPvUA+CitD8ys5pUtUZkbRksZoLwjkpID5TOmXLKaJti2efpQ0mkA2F55bTTCJINnjYY3Ta/46iyAy1OOKv5xwn8ZQX36LhjcPSaPw3lICnf4TBpLz9T3NBQMn7fpx0njyI4UAAozb3db874T5RjpKf+fJZ08sC25YJWr+VgEpD3HyHU++Tbm49PlcCVB+x33ATAMUfbVBF6mTawj4NkI1TGGvoOI60YhKKtQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DkYS9Sfy8SUCTptjPp6DG14GKuGb8/+o2raoTLl+MO4=;
- b=dJbpO1OZSv+1FHCX9ldGLOBWmLoPju8szZmfmS07sUtKrTHuveWxmcjNgHNCmAjrOAJ3+NfTq0X47OAuCU7HerD3X9oXKwlDIQfehisZ0zJD+miOm9XupVJsWaorZPdAFDUF24GvAAwpF2t+HjP1Ky3EC8jlapVSc7mTWxIp1fdgRjcASr2Y/YAO5rtfL6t6IyqPQ+4oZnSx3w0sLtmWpwpK+zeEtxopEyvJc59BQO02N/5vXiIaTvBY4NX/6HQ7x55OpGbEY4DuIIU7ARAO0Sto1lMN23pdtqHCKIDR/5YG2M1eERsKXLRkFNlTzqiSyySxQMbGBy6Z0Q2Z4bdBMA==
+ bh=AhuBzTgvCS1f+jCovzaLRsq1JoM05El2jbXAWcP7vvo=;
+ b=KJF54UzAgPHvlAqm2o1lmcUrr+ZOi91XeqjQkQwmxedkoBhYb1Vp9g1cvK1nxCd2st8ay8iYK5D18cmsFd+7QEZxnIw8sRUa5FwWpZIYNq3VF5HQuFUvqQs66URyrAM8KiR1Qp0+RsHVM4XlU+0zOTDq65/1kh116G19itzlKxBvdqMw9VHi6JpBptjd7h0Q/3wiWG7P5QgorueHmZStvku2BlxSUXgz0+TmrY414xtccOYQADurEolPZkEAhxUQVdfb72mHeELDuujTT6z5L2eSX//Yug6kCqo5+sBq9lNDnrnL95l+0flvi+QhHnRN/8RB7mb+YXUbtix+6dh4wQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DkYS9Sfy8SUCTptjPp6DG14GKuGb8/+o2raoTLl+MO4=;
- b=W955XknygD3rvxRJR+pZs4KizBctOggHogOjNZAo8tcJT/XkYarFjukP0k+juGrlGfLG4g3IWZQrr2SQbAqfvyb5pU01lXQ/8SLF+a0c+03S8Mj6HJgVbJ99Ic5mT4oa+jIPelq4Goi6vw9XY45/O+z26L0CmhjeSKSt5iMrml2VCgYxhVaR/OOJOF0XrdXrWwvpFj+QtqQ7lLAhNsSPOZVvpUSA3AyiY+ju3TO73hOqXcy/k1bbyWIKadaCBpnwlv38vkNcQzOezcnG0uKIXP+PFp8taa9nnrYjfobUfs8nVYbyY5y14NUyRMBeisXa5NuOfDflqh6YCxZ15vD84g==
+ bh=AhuBzTgvCS1f+jCovzaLRsq1JoM05El2jbXAWcP7vvo=;
+ b=uCBt57U2d4HaJEczhgSZcpjDPy1uMggjOSz76b0XyZYkdYhXv6poYoNOeysC6dqH+vEe3vwcCaDft52wUY6xLcYGSlVy9ZqiBP+aF7z1M1l47hgmTjo3JKObZuttNDhkj5tRk6XvbLHyiN1b7dNaZSjNOjeNIO8NotxjETujWOYMJNFie3GEkFntM8u8khplZWQAlFR6e2oT+EBKPuQ7Wta48f5OcpRYG9ynUmCzEgjGrYRgmvxfrFN8uRbcbp29UfEqCpXLjNIxLHjaoDaGAjgRmffCCneNE2exlv+l0zfJgTm17yUk2dzvN+fcOS8wLhZ9Kdb/bpPomLAzU0PgaA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
  by DBBP189MB1178.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:1ec::19) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 14:18:57 +0000
+ 2026 14:18:58 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 14:18:51 +0000
+ 14:18:58 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 0/4] ptest: common PTEST_SKIP mechanism
-Date: Thu,  3 Dec 2026 15:18:45 +0100
-Message-ID: <20261203141849.81105-1-jaipaul.cheernam@est.tech>
+Subject: [PATCH 2/4] strace: use PTEST_SKIP for the skipped ptests
+Date: Thu,  3 Dec 2026 15:18:47 +0100
+Message-ID: <20261203141849.81105-3-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261203141849.81105-1-jaipaul.cheernam@est.tech>
+References: <20261203141849.81105-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: LO4P123CA0468.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:1aa::23) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: LN2PEPF00020232.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:608:1::514) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DBBP189MB1178:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4932ace8-f20d-4fc8-5077-08df51485af8
+X-MS-Office365-Filtering-Correlation-Id: dc2a269e-7f0f-428f-7f1f-08df51485cfb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|6133799003|261009223027099003|18002099003|10067099003|56012099006|261026140227099003|261022105027099003|261028144727099003|261021123027099003|261022115727099003|261022075727099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: dslOZkFXapbEvFFAnpjFTMUaz+TJ4a4J4j4QeGFwZhUYYRvaWTKC8tIAriNr0v1uuRsFANUbaIZ5Mlw02crVMZSFzmQfOfHizLxT0AF44v24UAWdoSjiu+1k3enF/H+ttqFZHACNmiVynm8/EehINZxqz3DMgl0hEtadrD7Rz+DiW0xEsKT3xtcRfPuI3XEE8WePHV4hp1ggSkv2KSRa1dObjuP/HeinUkS01cY+KsnPkc1O692O4Pvb4pamuuSf5C4g0xLcs3bAUEfILW0tC7YdHdNaPDCEOBplvCVJPj+ilIipO4WMH1fUA5sM+akwr6w/mZzHcJiBilJTeIC6637q/OEX8sJwANui94VLZ+QWhq3WmxEhK7AqwvIzLU/I6XR7sXklH2utyg8y+L6wkV0t0e9YZP3g9gpnkWiJ6ZzMgMjMF/cs61LIUMoKk/zq4XcAwd4PPSgc+Ym+5GDuP+WadWTqANGeUZ3fILL1+/S6zF57m4n/iqtE+ICcaJ6rt4kAA1hM8PaVIQFnMORWvDX4xwmV/h4l3u8HeVkuWrnmv9G+G/DKOyvdvEPRgbDO+tMYjLOy6ry5yaWdLUYnB2fPjcG9YMqwkF9EGU0N9pGe6S+iui/84J/zTyoOort1ZNd7GbauHMbV2hsqJcaRC/ecC8IUPtWVqgBAAlUF+Bs=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6P189MB3107.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261022115727099003)(261022075727099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|6133799003|261009223027099003|3023799007|18002099003|22082099003|260925021311599003|260925021911599003|260925022911599003|10067099003|56012099006|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261021123027099003|261022075727099003|261021121427099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: +kg1L9yQydDIsH2oNDRddccRhAuAtChGOSnWVuAakAWVq8aRO0qlawy0FrjgSjb+wW/Dy6T6wjHLpQhdPCaGWHEObcDmzJqlVXXDTt6PtbHDSQGN75X16UvxicTmI5iRRaIpEl4+0bDf3F4ErGDSm79cMP5c4H4ogkyzEvJHt7juPLkOud+VMF3pFmMGlp+EzweNjMzfdmDb6pzdcvYLtfXLbCWrrEibTwmEgrTcPGb4ufTca8Ob2y/P8eL0ocU95FKcWJwVq1XFt9xc/wm+zM8dyeEf7kaDfOo/VP/VNesYYVq7G2WEKCzVZtA6Agd+xsJQtN2w3Xw0PE1XtQZFZAGh4pJmVEayOtNzgS0Iu6QSr/GJOvtTbyHtEjcyWNRzj87ZA6Uz22aHtfEcbzCKA5lsi5SpEAXB+DhnT/DR3IJsxxUvr1uMzdsSyKH8ax8t9fKz9qPReH5CvC8RGMTiCslfwvQlsjwweUvF0oN3WwNQJd//SU1xWa0p0abKHjdobiC5O6xsVXxbHAByhn/IEGeKHTIHnq+sjkgXVHit5HE8+J7LjX2hm3pqJgDKLLD4SCFrtvrXz60zTmlUHSRX+wjT699LskqZhmc2MIZhtEmMvjHGMHPDN5/6Gb/3/3wQEZgrgc4huin89j/VMUqwy9blgLuMM6RdOkDt4V/Oar0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6P189MB3107.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(260925021311599003)(260925021911599003)(260925022911599003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022075727099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?LRDARqGw2glfD+tdhRjW2oXZMeb9l93r3zoiCVSsQo3h4wCgbw+2wzoEX/LD?=
- =?us-ascii?Q?Q1EpAPk0Fz4Q1ObpsDELFFLLNgMlDa0a4wZ23QmPa0WGovtAGJV2YGvpwXsN?=
- =?us-ascii?Q?R65LcA2+lBfgZ5EIFXki+JvnmZRNFwQM/Fp/64eZHb/y3n185OliQW7M4B2P?=
- =?us-ascii?Q?OB0gzUJPVLByjmY8EHQRzybcRKyuWAd58YLivU4shodvGYhC9VK9RBb73RQK?=
- =?us-ascii?Q?A5Cl62J0o3hB/jEztH+8brgBaOF5iomW98i/lOO4PhyNYLV5uIauAkyChkYP?=
- =?us-ascii?Q?VAmELEOuS1kOiNuq6hn4WKCTG25yidQqGaIg8psFQioqsCzfUWKexvPfpRqW?=
- =?us-ascii?Q?N7YrXUEyEYE1XLgIElDxFn3oRs9T7q4jKqUQsQ0v6lASMfRm3b6gsYuIn4JC?=
- =?us-ascii?Q?iV94H9z4BsNL9cjUV4sDXBD3OklbKr2uoAbji9joPZsUrQtPF7NnAiBjHOUb?=
- =?us-ascii?Q?BidbcZfwNXXGTfjXw5eiJilQN+KQVc9YoUfsdeVwEdKfnuF2GbsN8qgljeHy?=
- =?us-ascii?Q?YIowFmg2TPHaG0u7K/uX2509jDD3bzhj5evR4i8FUsw/pdxUZizeJxG42ku9?=
- =?us-ascii?Q?zCNKiwDwJofQayxXXVpFDufNAfy1rhsrUOZc3xKmB42onHhUazBPKVNabB0e?=
- =?us-ascii?Q?qcqEX5Bd5K5NJSmXaElKdpDBNyw7cGO4/VUEPi70bTlEF+LTN0TGNZIp5SR5?=
- =?us-ascii?Q?CEAX5jROxsdyJpuMMhbS9t0vrDiFKoxOxIVSyguQXFOhc9gwCe/tk43x4J3p?=
- =?us-ascii?Q?e/gEc5dBlBX6sWoLKOJ5VAlfjOxROZdzrmrLd/oZMvpzSgH5GPVr6DjNgGJp?=
- =?us-ascii?Q?oYqT4U8dOyZhV0lIs0UKais3N0+CaVwcox4KZ0K2L3/tLd97yg5TepU3Ud12?=
- =?us-ascii?Q?ct5DTgy6tYZAdhmiJ84IhBAHtj2fUmeY+1qGHL+FpTnqZDKSIoeFH7utL0+z?=
- =?us-ascii?Q?dGvfjdoaI8tetsNdg9V9o1+4rf9F/KfrumvPTQ9qRNOhMf3Rh8VZqHZgoXiI?=
- =?us-ascii?Q?RkFxz5kN4TETE/e5huP6BRvhvK/Mlq7j4rmy3lreAGe6+TxL5sjUXGfT5kSp?=
- =?us-ascii?Q?efeJyKG2jq/rBi7FYmZoWAHQ0ZNl5KTayEMwSh4jS1oakP7JsWoju2sScZIu?=
- =?us-ascii?Q?s3vTzuLNKifiPxSUIt75qr5Z4SBiWyqCxK1QAy63/1iMio3X/m8RhuP/Ytyr?=
- =?us-ascii?Q?o9qsvICLmIzVUzoIzC4gYhQ6AoASCS6oLNH3oMyTV510VZPG1EplD9MCHRRY?=
- =?us-ascii?Q?bBnJeW35bki/V6zrPFUVjjgQ2xugu9GwFsQcJB7Qg8CRrNnvhnSaWjAS4mW4?=
- =?us-ascii?Q?gBIofAbP2p2l32R1ZQGnxXbOdloWb5oQTDuEWyrvajXfr1nX9/IAvLGBVajC?=
- =?us-ascii?Q?3f4Pf6l6UyNRiXI6ub9/7GFotH4JRJzZeOcJ1kn7Q+F7xfx/Y2JYfKym5OE3?=
- =?us-ascii?Q?rfZjv3lKA8tXJdg4LXBAdvLKTmq3f/BukcrpVEvWBrl7TC7NjKjI9HtYg0yW?=
- =?us-ascii?Q?AB1mZP4ts7nYWhx/0z+OuiUHqxXo88EiWgMaX2wIMIb0uAKsOBe56trtgL9u?=
- =?us-ascii?Q?rqP7Lcs5DVBkBjFLGMbbZFP6Ht/ugwZ7jtjUuh0Kx6l6LhLx4nN3hDUrPCIV?=
- =?us-ascii?Q?CkC+gdhUh3mtRusXrG/CQdIWHXG9MNWKs9bE7TVhTRgaV0VKNy3UmiNkIhvM?=
- =?us-ascii?Q?R6WDjgX8JepH6OxtZ2cQhBQeUGBgKVVyarXclmxOsK/tu2qFYM+HV0wfGIJe?=
- =?us-ascii?Q?FdmCBq/4Ig=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Llt1oElIMyhFc9Hjrm0i4zoCgWf+jr9UWL8Z8jOPef8nxTtBrI7xjbl86yz8?=
+ =?us-ascii?Q?UMc6gk/vP4Ng/Uk3MbAR7KgTElHBA+lg2hgjnSEC5mjoNIVlL5TxKNj+rUFQ?=
+ =?us-ascii?Q?7sl0ySkq2GT5a3U8ISP+pNlZkjBmuoJ/uk+x1NGaP4V0dJO0R3rFRZJdZ55D?=
+ =?us-ascii?Q?+xGXxgbHRbpRo5K1JaNK6QofDDe5n5BXx8WkePVEWzAHl3Y0OpjhyaxfBC8y?=
+ =?us-ascii?Q?9sMlDe6FNAmQp8xG+sig2ygmYFxX4qTHY8uTr1IMoZ/E5P99idzrO0BF2oPG?=
+ =?us-ascii?Q?yVs91ZWRm0RFNKotvHtXhKvj0UGTN6h0YTsG0pQmBK4kmS6TV9lgCJyBmfRF?=
+ =?us-ascii?Q?u3mLBiyZf8zuXcW0+slmC0XXfdJsZAVPSObYtYWfdclOGY88PvWEqG/eILcp?=
+ =?us-ascii?Q?8Qwwpm1R/1DX0TSFifq0vyX7Sac7LTL3uu0l3XWR+J4y8kzPQrMYcEtjGvXD?=
+ =?us-ascii?Q?oPx1uZU11KsBnrJgqV8Th+CHg0qpZNy1o2pMTDdpp6QwbaWjdAwWRry5hW4U?=
+ =?us-ascii?Q?u45XLhel54/V5kmtD0R5yaW82m2XEcxiFrI5cWUnM8tOnARoqzo6BAMRwzCA?=
+ =?us-ascii?Q?JM6C11QycnmJQZx3tIVf9wZXa2uDFuDTvDz8azP/6VrnfWLZpbRSg0mztvc3?=
+ =?us-ascii?Q?JW0kLnBZJCy6/fmhQXhLPXfo11cBjxmaEnfVuw3S0mNPw0rWfUG+YzuAm9HW?=
+ =?us-ascii?Q?Md7uu2G4zmw2V+Gv746Rml5zM5fdzAEFY6Vwtv8wKOVW0hAVuboUh43zJvV2?=
+ =?us-ascii?Q?ulRRsQ4/P7isDqKtgj2HRs2jsQXq2eLKYUdp3zsZVsgnDidSjnbZjGmzIpQ3?=
+ =?us-ascii?Q?QLYpWL5GF64hOEBpOJsnekm18U7F+vrGmQifGtak7wFMUv9rOhkYs1SmX/h4?=
+ =?us-ascii?Q?jDHOxFjCYx+p3OLSSdt0V4GiBRItfzLWDkYuCm8GlenyFpfNXKIUiPaN1LEl?=
+ =?us-ascii?Q?fgY1L8pOllVNiuwSKOcnxhK31u6HGOoDGjmxkuVWY59SDgm/dFEhJ7g4XnKe?=
+ =?us-ascii?Q?f/e13CiOG25XID5ApUWEO0W9u3u+JCsexKi5s+p5XmvSWvJS4gPqOEco3XNa?=
+ =?us-ascii?Q?1W/doweYVnXY5pPyCUjgs0jXga6pFaYquGmlWam96YrBFcUsLimbjvYsHNa6?=
+ =?us-ascii?Q?0TS8xhIJ8e9i5a0oQ8qaGqSQsQKbjiBuzuQpqGTDX3/pcbccyoEbEzLhruTU?=
+ =?us-ascii?Q?/StbkA+nHmakQMMNlio82Z8DZ/wTzbyQwgtEsVSQS8XYhKYtzmCuY8+cXMv1?=
+ =?us-ascii?Q?fmLIJ2Nw2Vrx1eZA7O0neiUCyQRAnazIzZYsnyr8lUTaDI/k+cF72B6DgXDX?=
+ =?us-ascii?Q?h7OOP98ny0aP/jISqy2QS9pTLf7fUQ2Y036lwMUijNC3nuhNtins8gJ86Z6Q?=
+ =?us-ascii?Q?D79GeUzKKk1Jh0PYZHeVtalsjWT34ZC4QGvANxE6JeXxNqjVn4j+2r0eRqsG?=
+ =?us-ascii?Q?EzVy2DVOi1nxqpZYYVfaIt+HAxpaLPsbj+et+ywn9yX/f6ogbzbz5maobnIu?=
+ =?us-ascii?Q?HhijdHbag1RRsDB5rQmpWhJUg5lVeP/ysj1HHcPGrpscoLhluRymWTn5vRq/?=
+ =?us-ascii?Q?aidoGIHLyqWRbApUZx+E6wlHYPEuni+UVB8dvZ+BHnGdciMV2D8RdglxmZZS?=
+ =?us-ascii?Q?3xlnQz45D4jlG3heLD/7iCpKHzaHYU9MF2wPKK4vpZIp/8rlhmEzJjD5v2Rs?=
+ =?us-ascii?Q?WOG0QzLPtN2+T6O8ZId2fNkunMhbcy6hrFf7kx0JmigKL7Lf4TlWMdWTh8Py?=
+ =?us-ascii?Q?j9bqxD8L2w=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4932ace8-f20d-4fc8-5077-08df51485af8
+X-MS-Exchange-CrossTenant-Network-Message-Id: dc2a269e-7f0f-428f-7f1f-08df51485cfb
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 14:18:51.7414
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 14:18:55.1041
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: O60BnAezxvLt4KAWBu/V6qynvqqCBQAGpT/mJUvs4MxyLlPtDoeG7zn54L/Py+mgm05nfjyyBt8Rk2IZUVFoFF1zPK+E2cXT6p0sNzZ0EWs=
+X-MS-Exchange-CrossTenant-UserPrincipalName: XiJwSca0C2dFCCEwhCFwcug7UmMKuhdAKSG+FyAe/aSMH1+qFoZTb9dNG6StVATLndm4Ki+ae7A00E3YJzYX/V45vua7pE6YQKU5gI7XxyE=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBP189MB1178
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 14:19:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251892
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251894
 Content-Type: text/plain; charset="utf-8"
 
-Recipes skip unreliable ptests each their own way (sed loops, deleting
-tests, patches); the reason is only a comment and skips silently break
-when a test is renamed. This adds PTEST_SKIP[<test>] =3D "<reason>" and
-converts strace, elfutils and libsoup. Skipped tests report SKIP with
-their reason; a missing test fails the build.
- =20
-testimage on qemux86-64:
-   strace    PASSED 1173  SKIPPED 352  FAILED 0
-   elfutils  PASSED  262  SKIPPED  46  FAILED 0
-   libsoup   PASSED   35  SKIPPED   3  FAILED 0
+ptest-summary (qemux86-64):
+  PASSED: 1173, SKIPPED: 352, FAILED: 0
+  SKIPPED: clock_nanosleep.gen.test
+  SKIPPED: delay.test
+  SKIPPED: nanosleep.gen.test
+  SKIPPED: strace-r.test
 
-Jaipaul Cheernam (4):
-  ptest.bbclass: add PTEST_SKIP to skip individual tests
-  strace: use PTEST_SKIP for the skipped ptests
-  elfutils: use PTEST_SKIP for run-stackprof-system.sh
-  libsoup: use PTEST_SKIP for the skipped ptests
-
- meta/classes-recipe/ptest.bbclass             | 43 +++++++++++++
- .../elfutils/elfutils_0.197.bb                | 11 +---
+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+---
  .../strace/strace/skip-load.patch             | 62 -------------------
  meta/recipes-devtools/strace/strace_7.3.bb    | 19 +++---
- meta/recipes-support/libsoup/libsoup_3.8.1.bb | 34 +++++-----
- 5 files changed, 68 insertions(+), 101 deletions(-)
+ 2 files changed, 9 insertions(+), 72 deletions(-)
  delete mode 100644 meta/recipes-devtools/strace/strace/skip-load.patch
 
+diff --git a/meta/recipes-devtools/strace/strace/skip-load.patch b/meta/rec=
+ipes-devtools/strace/strace/skip-load.patch
+deleted file mode 100644
+index cab890f148..0000000000
+--- a/meta/recipes-devtools/strace/strace/skip-load.patch
++++ /dev/null
+@@ -1,62 +0,0 @@
+-From 5c9048988e5000fb0f175afde05a23be2ef0fa15 Mon Sep 17 00:00:00 2001
+-From: Ross Burton <ross.burton@arm.com>
+-Date: Sat, 30 Aug 2025 00:47:03 +0200
+-Subject: [PATCH] strace: skip a number of load-sensitive tests
+-
+-Skip tests which are known to be unreliable under load, typically because =
+they
+-care about timing.
+-
+-Upstream-Status: Inappropriate
+-Signed-off-by: Ross Burton <ross.burton@arm.com>
+-Signed-off-by: Osama Abdelkader <osama.abdelkader@gmail.com>
+----
+- tests/clock_nanosleep.gen.test | 1 +
+- tests/delay.test               | 1 +
+- tests/nanosleep.gen.test       | 1 +
+- tests/strace-r.test            | 1 +
+- 4 files changed, 4 insertions(+)
+-
+-diff --git a/tests/clock_nanosleep.gen.test b/tests/clock_nanosleep.gen.te=
+st
+-index 7a6025b..f0e6dbb 100755
+---- a/tests/clock_nanosleep.gen.test
+-+++ b/tests/clock_nanosleep.gen.test
+-@@ -1,4 +1,5 @@
+- #!/bin/sh -efu
+- # Generated by ./tests/gen_tests.sh from ./tests/gen_tests.in (clock_nano=
+sleep -e trace=3Dclock_nanosleep,clock_gettime); do not edit.
+- . "${srcdir=3D.}/init.sh"
+-+skip_ "Test not reliable under load"
+- run_strace_match_diff -e trace=3Dclock_nanosleep,clock_gettime
+-diff --git a/tests/delay.test b/tests/delay.test
+-index f74e27f..1510c76 100755
+---- a/tests/delay.test
+-+++ b/tests/delay.test
+-@@ -9,6 +9,7 @@
+-=20
+- . "${srcdir=3D.}/init.sh"
+-=20
+-+skip_ "Test not reliable under load"
+- while read -r denter dexit denter_us dexit_us; do
+- 	[ -n "$denter" ] || continue
+-=20
+-diff --git a/tests/nanosleep.gen.test b/tests/nanosleep.gen.test
+-index 41928de..f8a87cb 100755
+---- a/tests/nanosleep.gen.test
+-+++ b/tests/nanosleep.gen.test
+-@@ -1,4 +1,5 @@
+- #!/bin/sh -efu
+- # Generated by ./tests/gen_tests.sh from ./tests/gen_tests.in (nanosleep =
+-a20 ); do not edit.
+- . "${srcdir=3D.}/init.sh"
+-+skip_ "Test not reliable under load"
+- run_strace_match_diff -a20=20
+-diff --git a/tests/strace-r.test b/tests/strace-r.test
+-index a85558d..9ae9677 100755
+---- a/tests/strace-r.test
+-+++ b/tests/strace-r.test
+-@@ -9,6 +9,7 @@
+-=20
+- . "${srcdir=3D.}/init.sh"
+-=20
+-+skip_ "Test not reliable under load"
+- r_opt=3D"${1:--r}"
+-=20
+- run_prog ../sleep-timing 0 "$TIMING_FILE"
+diff --git a/meta/recipes-devtools/strace/strace_7.3.bb b/meta/recipes-devt=
+ools/strace/strace_7.3.bb
+index 8f1cc5fb93..90beafae39 100644
+--- a/meta/recipes-devtools/strace/strace_7.3.bb
++++ b/meta/recipes-devtools/strace/strace_7.3.bb
+@@ -11,7 +11,6 @@ SRC_URI =3D "${GITHUB_BASE_URI}/download/v${PV}/strace-${=
+PV}.tar.xz \
+            file://run-ptest \
+            file://ptest-spacesave.patch \
+            file://0001-strace-fix-reproducibilty-issues.patch \
+-           file://skip-load.patch \
+            file://0001-configure-Use-autoconf-macro-to-detect-largefile-su=
+p.patch \
+            file://0002-tests-Replace-off64_t-with-off_t.patch \
+            file://0001-m4-Backport-ax_prog_cc_for_build.m4-macros.patch \
+@@ -56,17 +55,17 @@ do_install_ptest() {
+ 	    -i ${D}/${PTEST_PATH}/${TESTDIR}/Makefile
+ }
+=20
++PTEST_SKIP_DIR =3D "${PTEST_PATH}/tests"
++
++# These tests care about timing
++PTEST_SKIP[clock_nanosleep.gen.test] =3D "Test not reliable under load"
++PTEST_SKIP[delay.test] =3D "Test not reliable under load"
++PTEST_SKIP[nanosleep.gen.test] =3D "Test not reliable under load"
++PTEST_SKIP[strace-r.test] =3D "Test not reliable under load"
++
+ # Too long without output for ptest-runner on qemuriscv64. Keyed on riscv6=
+4, as
+ # strace is not machine-specific, so also skipped on riscv64 hardware.
+-STRACE_PTEST_SKIP ?=3D ""
+-STRACE_PTEST_SKIP:riscv64 =3D "qual_fault-syscall"
+-
+-do_install_ptest:append() {
+-	for t in ${STRACE_PTEST_SKIP}; do
+-		sed -i -e '1a . "${srcdir=3D.}/init.sh"\nskip_ "Too slow under QEMU on r=
+iscv64"' \
+-		    ${D}${PTEST_PATH}/${TESTDIR}/$t.test
+-	done
+-}
++PTEST_SKIP[qual_fault-syscall.test] =3D "${@ptest_skip_if('riscv64', 'Too =
+slow under QEMU on riscv64', d)}"
+=20
+ RDEPENDS:${PN}-ptest +=3D "make coreutils grep gawk sed locale-base-en-us"
+=20
