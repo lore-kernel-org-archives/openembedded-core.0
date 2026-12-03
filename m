@@ -1,336 +1,247 @@
 Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8938.1796282383195305804
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10085.1796288651460956636
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 23:19:43 -0800
+ Thu, 03 Dec 2026 01:04:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=NBcDZXyq;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=6797af1ae8=abinivesh.ga@windriver.com)
-Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36kXtx3019816
-	for <openembedded-core@lists.openembedded.org>; Wed, 2 Dec 2026 22:55:39 -0800
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=KOPNfzH7;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=6797917a50=kris.gavvala@windriver.com)
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36kxEc2597905
+	for <openembedded-core@lists.openembedded.org>; Thu, 3 Dec 2026 01:04:10 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PPS06212021; bh=VM2Nuga6uR7EWB6aQYCIkm
-	W/ZpzpCNnxk+SKHuBEvXg=; b=NBcDZXyqZ9ES6WRPILNp68Bxa+Z5yPhWV8kJBv
-	gaTrVJc63P6BqYvIjDbD2ysiaj9BcMpFDoExANkz+fn5WxetfQzvcaM/Lg0nOLyw
-	vUMpI4yxsvco2mzEmdN3f9h2FMhUFbII95i6BoEF6yJ0SF68MQ2sG3M1kd6Mg6bo
-	WgVSlYoswAfsCT8I5ILJaOf3XhpE9PxXpuxLqt0gOTfrMNuB8NxjG28sLi6GfnJM
-	lsYRG2uEe75NuNc7Lfu/E6fYHFtx4dsccRUDZuCGDLDxqgZmbi91FSoDIBGJVxOz
-	776Cs3LnXHY1feMF2uesG2OatRI+uhpFdBKLfxJ+aPztwMkA==
-Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11020136.outbound.protection.outlook.com [52.101.193.136])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7ybj08jh-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 22:55:38 -0800 (PST)
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=3iyUxoQDH
+	hpCTvkDByekhFaF4hbeZgmRsw5qyvw6ovQ=; b=KOPNfzH7/W9qJchaw0o5sUeuV
+	k1GKJEajncB3C10DZ9xdkb+5WDLTfhcCKaEQi5EaZZOymgyGW2yDFm1V/DRjmzAT
+	he8ynsUyybYBFqvaQaTGTDROOEZKzP4moMzguYSnz2SXLo9XaJRf1kpiyeX6a3eo
+	f4l9ZgkqY5/aCMFhzelESg3SwXOVzw4/jqOa1QVCJOg3dZp2r75mSkPc3vbEKs3I
+	/6Rm3h/kakA0qm2fK4jcf/V0u4qr+t8HAhKpmS/LUqg9oTHiBUeuiQ8WjmW65QR4
+	AUbf4dejftj/SzdP2VanOHp61EAtlmO9/RvnE1nalZiuYi/nkHWAwVqzReJWw==
+Received: from bl2pr02cu003.outbound.protection.outlook.com (mail-eastusazon11021082.outbound.protection.outlook.com [52.101.52.82])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7u458nru-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 01:04:10 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UtYe38Lw403cZQsXd2n0iYU/4MpvMermoFlFBueQ5mMKkba/7wjyhicQL4D6WjA3KNtPtySVYf6s0pQqwbCuxaV0qJelx8VM/o0m+g+Km93qvqS3iM1Pjlz8S3UYM9VmiPIvPLXjGZV3PDEFufTiMjB7W6HGRVREKJQQAVBrqkvvsTBRqW3Dmb1rxjMSV0xWCZznDrFOMQykAWpwauUq+ZfTc0SyVlz6bwqFAbihh+FOvwCKpSP9inH+tbo7UHn/xNltW+kuKUUhatpfsvhogzzO+NnUF9kJVF0Nylc7OG1n9357Udrab/+q0ES5odHUcSGdaObGXJvg+YflKMnr3g==
+ b=eQW19EQEhTsIZ0f8azKtJrM8JLMuG1ucWCUmZB3cpx00hBSf67CddtHNhrvvOQC7buvc2/iOEGBrayr+aBKt1AWwPYRJ8Vj6APNVrfcwryvlNevDwneGG+uAee6k1LopKURrxWxxrlJ06Ot5h8gpOkiLbRxf6UfsBfIpJ+SZSQ4dQKr1PzWdnJ3V2m64QdxLBGdOGSN6fayYpgmRh/XGRyRjtbGw5OW15wFX8g40T2QHS8rUSbIyVW7Q2gC6/4Fbxu2YFUNrW+L0A/zzdPZ+8BiO4QMk7CHDVjk3KX//7bMGLZzZDKrShDB79yMhWjSphf6m6vgNj+ltATvbrQyRGA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VM2Nuga6uR7EWB6aQYCIkmW/ZpzpCNnxk+SKHuBEvXg=;
- b=jOiSGJU61tQTCUj/E61CjfCr4NY0GjqelYITb9/MPgOxnwTxqs1mbjUMGSqzp1M8lz1hb18Wn2nDexGTjd9AgDxGo36uwxz9TuWweYXkVlaLdlhmmlfS3Ah3+QEVFbLMDEhQDr6aFyQjLng5mGImLEimqyS1XrCIsFjf3BCtkj2i7/gFj2xSiXiNxL3DLpfzMjgXvXs6rTpgupaYdiE0vkQaUFb/tHIiwNSUPP3JhFKlzacAwz5PbAC5o7U90cIcsFhsE52Qx32fvJ7cHkNwLizGQMO/OLo6E6cLxS2A2oKLYro82KTfB1PccsP/JtsUhAPU9YZImuuI5mSIspVi3Q==
+ bh=3iyUxoQDHhpCTvkDByekhFaF4hbeZgmRsw5qyvw6ovQ=;
+ b=Zl3YUCRK3e/jig2584kGs6u0vaLO7yKc60vMVA3UJDhGSBGc/HzFfu5nA5RysXgdi7LZDRzCKqNyyk1xMrU2bASSgLEqOBPp+7+n82e/VKILh90FMAeDPrBZdKskbzVeB3Bg0RABPVUZkWyvDx3hgHvowB+IkxTAqmYy1U4mak5XgJW15Rmutp8/W/NrHfvebvi9Io7kNdrBTSjO7zVwJmEcsqoYHPWiW9wxbNT7pkGdymugvtLecngvic/vOCCAMADwOsaTHiHDQxu/l95hrndldVdW/gcv0FcHoryltbWfR8vFQzqesvYm3l1VnuT4AUegBkStl01xtoowWJmYvQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=windriver.com; dmarc=pass action=none
  header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
-Received: from PH7PR11MB8012.namprd11.prod.outlook.com (2603:10b6:510:24b::7)
- by IA4PR11MB8915.namprd11.prod.outlook.com (2603:10b6:208:560::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 06:55:35 +0000
-Received: from PH7PR11MB8012.namprd11.prod.outlook.com
- ([fe80::71b7:7099:a6b4:4bbf]) by PH7PR11MB8012.namprd11.prod.outlook.com
- ([fe80::71b7:7099:a6b4:4bbf%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 06:55:35 +0000
-From: "G A, Abinivesh" <Abinivesh.GA@windriver.com>
-To: Yoann Congal <yoann.congal@smile.fr>,
-        "openembedded-core@lists.openembedded.org"
-	<openembedded-core@lists.openembedded.org>
-CC: "MacLeod, Randy" <Randy.MacLeod@windriver.com>
-Subject: Re: [wrynose][PATCH] ffmpeg: Fix for CVE-2026-75143
-Thread-Topic: [wrynose][PATCH] ffmpeg: Fix for CVE-2026-75143
-Thread-Index: AQHdfL7fYIe0ns467kiwmMx0NY00yLdJ6YCAgADbfd8=
-Date: Thu, 3 Dec 2026 06:55:35 +0000
-Message-ID: <BY1PR11MB8031386978451C8AB5BAB695964B2@BY1PR11MB8031.namprd11.prod.outlook.com>
-References: <20261125092501.731392-1-Abinivesh.GA@windriver.com>
- <DNACOR9LS1X4.1074TBIETFB4V@smile.fr>
-In-Reply-To: <DNACOR9LS1X4.1074TBIETFB4V@smile.fr>
-Accept-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_3ea094ce-8c76-406f-84c8-0af1663f74b7_Enabled=True;MSIP_Label_3ea094ce-8c76-406f-84c8-0af1663f74b7_SiteId=8ddb2873-a1ad-4a18-ae4e-4644631433be;MSIP_Label_3ea094ce-8c76-406f-84c8-0af1663f74b7_SetDate=2026-12-03T06:55:34.360Z;MSIP_Label_3ea094ce-8c76-406f-84c8-0af1663f74b7_Name=INTERNAL;MSIP_Label_3ea094ce-8c76-406f-84c8-0af1663f74b7_ContentBits=1;MSIP_Label_3ea094ce-8c76-406f-84c8-0af1663f74b7_Method=Standard;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=windriver.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH7PR11MB8012:EE_|IA4PR11MB8915:EE_
-x-ms-office365-filtering-correlation-id: 2f477f84-6af1-46b9-a508-08df510a6e42
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|4143699003|11063799006|13003099007|8096899003;
-x-microsoft-antispam-message-info: jxKmpp66OPvMYMCiHFU6NlkdMWQoW4j8oGZ7Sm8vkuTQe87HLlicTY0ktkZqllvqNgWFgE5/eUmtjsbSv/QTc6Wxu9SopDFbrGpqHrXILc5378KesaqHnjd3UTNs/YQ/n2Ox4KbAyb4Qm1MpJps27COb+P79uPXxAinLOkfpNwmL4pf2z2ktAetVhMkI6wnvO0A+c6ESakv1M2M2V+L7JvodsxJGMEaT1IYI/6GbLLP6SBwE3iIyGaeTC/fQiaErYscLxoXbjCRGG+KDzcRlUeqZ8KuIXZTwJh/0Y58PVeXSMBkGSgEiRBoT7jYip9EeassEBYP2MShk+ZyRjHAWXUIvq0/j2nh4OzhwqczXqPK3lE87HbZnryvRSVCI+cCBElgzE1Jle58JgLE92ZrkK46RMktIsfkMqMzrJTB80gfl8i6tm+8rAnxeSfhEqCFLPXZpgGdDd9i28XzKvZeXVXK+baFKpA0oo0Xk4GGrZsySjjiTg9E92B+jjGePV9NAzHj22/eXE7ZXwfkd8hiCP9lWJDXVDzNNsxpVSUgdln6s892LEqsPXBkgHZJnFRTr4lKLgElXlwSEPAZgmewJjhrnWA9ZQj2WIwpKDXq0vDoTChZKusF5SwYUJZjDW5BrhQ+FsmD5vCfmok4SiqOde0zZI2hY9/V2qphVdLe16SI=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR11MB8012.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(4143699003)(11063799006)(13003099007)(8096899003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?JLmR+qHuChVtIZemLJw9WqzMy3GBGZvhYbjZa5D3oXRwVKQnxwuwUpSoRZ57?=
- =?us-ascii?Q?QK19IhaCCqStpz6FS8ErQhLb0cg6BNZHfgUpOAnAzZUvTlj4TI+0jYbLZjgy?=
- =?us-ascii?Q?svzo1pJx9F6ibnQ8kEwqqiqVwHojqHCAWo7G0gexXBRb+ea5qYGHok6oRUMJ?=
- =?us-ascii?Q?WThGAXICyO8QNkcSu6wXWMeZvouIhWKuLy0Xjaqlzvc77LQ70A2p9USfLqcj?=
- =?us-ascii?Q?j5G0ZPwJDfohR6Oi0dpRY48+NHdx736SSWiGkeUI8mg0kSNg6XSllYofXAkU?=
- =?us-ascii?Q?8w2RkmGYynFWHnGPrxxa28NrVyorqRhW5sgnf5J375JfvqhaYUog7z2x89sI?=
- =?us-ascii?Q?jn8pco2OFwsn/BDKSNWqYZqiMZG0B5YMNzYbxpuEm6xS1k3R95xA1kgOE/34?=
- =?us-ascii?Q?Yp+NnLD7u722jMlWzhIUiT3SUorzosoT2aeJHrUsw5svf+q29DapRKrQX/H2?=
- =?us-ascii?Q?gvruxH9j/R75ntQvJHPcY0pm6OXXH91dVNdzur6QQr8ZNuAIlzdIIj2D5+C3?=
- =?us-ascii?Q?8ceJRq8JeMo+m5FwB6H8xTr6NBvXKEWPHmZ7/h57b3ZbynnfPdtOU+c4mMdK?=
- =?us-ascii?Q?VXSKo5y5jKHL2W8ReVPJeGrUXpr/fMEMzFR5w+CqmXsdNhs//ovcmBtMfuOG?=
- =?us-ascii?Q?eY0/ltUlGeQKCR/HaZjsz4PV+1venPglrRgdHI8Xlzxb7ddIFsI6LnJwZ0CV?=
- =?us-ascii?Q?gQPtm4rpxeo0kVqYfZC8AJCNjROetN711Xk7exRMdVT+YRr5yy6swLaNKdiq?=
- =?us-ascii?Q?tIc6gxJ57BdFdi8eRs+wXVCkyzkzZeMdnrHdNdjJOAI57l5f7wkXbFNqhUTb?=
- =?us-ascii?Q?YitG0+9Xw/4eSDP/Jyon6Z54qs8I3yA5wcGfksdFZbsZ0AaRZDgYc4qp6iAb?=
- =?us-ascii?Q?2JFpmayOiRC7PF8d8G9kD5f10foqlO4qqe7SELG1L1PtO26gSZM3zjSKqG1z?=
- =?us-ascii?Q?Fd8StlONsBxa2S8WA706F2DyLbWMl9TI+LsoMhmaDjBkeGXZ17tQg3hQsJ0q?=
- =?us-ascii?Q?afF6HqiFEfrD+2U7tbGBnOKWYUBlFZ7hTl6KIrYV0O8MSdM309KvXcib+5VC?=
- =?us-ascii?Q?HOGlMjnBzvwj3UZDA4p8vI3coQdkyspsUIer/QSX41T6E7zaYGg5hsLfRSTC?=
- =?us-ascii?Q?oOz+g+7DuGTB0zGdWfv6CfJIQg65hC2WxbBrUEwrS32eITYyrIAnDHmYJ9En?=
- =?us-ascii?Q?7d+EUqY1yF8jaZIWwrr1P+Dsg6Reyc4p7EXGwygsF8cNPX48FKBVdqcX9/Jd?=
- =?us-ascii?Q?4iu3tu/yImuGck5Brbj8OXh1YIEX9NlpT63DVV5hhF2CD9SjrDcKfTDyogbk?=
- =?us-ascii?Q?9FcrIv+Y+5BaGhyXET0xS1NdarhsX94yT58NDT4wpPQa+sDt2e2zqC594jyT?=
- =?us-ascii?Q?NJ660UkROnMTu1J9VUcvelq1iLfycBHXGbmE8YhmYJpIQ/yl/kKwmkBogXfU?=
- =?us-ascii?Q?/K0SpHuwRMNDzA6+JQ33t+FY+UI320Dzj65ODtVwDCWoVff8Din+UrRIAIOF?=
- =?us-ascii?Q?4/S3zGqzp+QOWFzXITg1c0sLvDqgGbRscQIWxfCjKfzfhWzhdYhpZ039kfae?=
- =?us-ascii?Q?UZR3a99tfop7HFZsrG5gU/hWPLnJH1qrgVIIaA/ctFIAaZRAY4jDt/6cXw+E?=
- =?us-ascii?Q?uvDw+H/PY2naqSZVG5JjMrLmvy5s5vPTE+R0gUK8oBv9KOk1YrhTWHHtP4fb?=
- =?us-ascii?Q?/GGUGvxFbG2Tpbykrc4rq3WsK+YZa7jIcRTsSJ8nMYldiBXJcQ/786k9/7ZR?=
- =?us-ascii?Q?GbWYnLvjWA=3D=3D?=
+Received: from DS6PR11MB854799.namprd11.prod.outlook.com (2603:10b6:8:4f4::8)
+ by MN2PR11MB4758.namprd11.prod.outlook.com (2603:10b6:208:260::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 09:04:07 +0000
+Received: from DS6PR11MB854799.namprd11.prod.outlook.com
+ ([fe80::18cd:5694:cf98:cafa]) by DS6PR11MB854799.namprd11.prod.outlook.com
+ ([fe80::18cd:5694:cf98:cafa%3]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 09:04:07 +0000
+From: Kris Gavvala <kris.gavvala@windriver.com>
+To: openembedded-core@lists.openembedded.org
+Cc: kris.gavvala@windriver.com
+Subject: [OE-core][PATCH] strace: skip .gen ptests after do_compile_ptest
+Date: Thu,  3 Dec 2026 03:03:46 -0600
+Message-ID: <20261203090346.1386672-1-kris.gavvala@windriver.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PH7P221CA0023.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:32a::34) To DS6PR11MB854799.namprd11.prod.outlook.com
+ (2603:10b6:8:4f4::8)
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: j0+M3Ek5b4xcyMifsgtbqCjA9G9d0xTxbb2kfDpbggYTxbiu/4MdXBpRd37pttx0vFZscOcHGDXeXReG7PG++ebDfDG6g9UmlO4vkJ2GqXNHy4MGfGe7VbjnjlVB2nCuwhF3pbI9BKVtmEbNPMHLAhLw7YsNn9fPHQc90Y+p6p1bwrV3FWuGVnmm96NrEwnczwoGYXTDk2sPVRFMZhRQW9ue0KBx9x8LQJTCFKMO7LCZHvc9x3mJh5xpEpkAdzB3+riZoovEIZzo1ZRNnRnuNO8gbq5LSzTAG1AcsCudrPuZ6Bo1vNXIFrA3nEVGG4Uy7VxG+I7QsdH6WqlqtvW2Xg==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS6PR11MB854799:EE_|MN2PR11MB4758:EE_
+X-MS-Office365-Filtering-Correlation-Id: 17e0c9d0-a50a-4a1c-d014-08df511c631f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|52116014|376014|23010399003|38350700014|10067099003|56012099006|261026121527099003|261028144727099003|261021121427099003|261022105027099003|261021123027099003|261102123227099003|261022075727099003|261026140227099003|261009223027099003|11063799006|18002099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: 4Fii+Rsc8H3GSDKw0fZ+LIezLrquv6WwHS46tKMUEUR8nwQuVEt5LAHpK+vVJbvXnowWqPCat6NnKApmc5Uw0XPcarDmFju6Qy9Frnp3BBDKSTCcpenmWxrzw/14ABDhAmGYSuKaebPoLaDfVeg+WIur3XioKGMaUMvn3WPdCclutMCAXHEnbB4UsrDyISHRw75d+IHEuQ9X63obzEWt1dPBaGdgWtsMjZCIzkSXxuQVP+M9Z//aTgf4nN1aFE682fb02gDvHqTNcipAk+rrVBnXYiE6jD8udLgLAJa6viEq+h6xE9ji+XbwIU0C2bc/Umj7zSh49QmOV763gL5dYaXv4zg0HP2XVitkhVKGg5YCo0iV8kxFJ4GXOWiDJ1RPqf+mXkxcoYVJ8fpOPQc8pWAsyHP4JeW4mhmfc9baHLZ/sbL9UaOqVNRBNWMM7L4qUQhgXCjz17+YghQiqGesPxWQPw3v1okNfArF/iTlqvknSkV0TD6iMC1Oj8Fes5Ew19zmFWgE54mfJz0a+9PDN43NmOUKbOwzT2iu9F51EesdcsPFq543KqIS570fGy+FvPkzIJgxBoDT0IBPyCLQe2S9Ms3cfWeEW6oJbIo2UxMkfJowgVggIJg+zFC0eYIwbqCvZwjd3TSDJLw7xmiG0Ffq4yXEjE3Wz3Mt5Fas7TQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS6PR11MB854799.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(52116014)(376014)(23010399003)(38350700014)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261021121427099003)(261022105027099003)(261021123027099003)(261102123227099003)(261022075727099003)(261026140227099003)(261009223027099003)(11063799006)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ZhAH+XWuF7Uhkwed2rMEi3nslAyyASz3EJ7ld03aN08jKTnA0TD1FOR2qg8S?=
+ =?us-ascii?Q?tCbT1RtVduxxjYkD+ubR8qTSBGA2rWVRbZJL38pd0ya6p6MlxMCu+8VKr81a?=
+ =?us-ascii?Q?phMyKPw3A2sGFmqsyjts7LY4wxiHgSUFAqesHlXzncIhlP7a31ukIbHDBolr?=
+ =?us-ascii?Q?d0AObT9e30gDyoVPG6b4003HQ1zbgw8VhMG2tEXF5+oStFOl3Z8bmqPN1STf?=
+ =?us-ascii?Q?g6RkNh3NetRMcOxbm1WoWb0Zv9v5RzlMjEbjkW2w9kI/v4BZVVUGYBLhL5X6?=
+ =?us-ascii?Q?TKGVJ1bHfRlS+I6YfiHeZfOLIHuCf397mEGzWGNPpMnfQkuH1cNWBv72aTni?=
+ =?us-ascii?Q?CTbSS7Toxz02LU4hXoT4RnZokXScyEOkIxpvYb/G0g9mJs+8s41Zfmoa9Urv?=
+ =?us-ascii?Q?10t2J8f63GNNGlP4vVm8i1sVV87Q7XEINHlVY4BChcDTH/allZq4i84mruPd?=
+ =?us-ascii?Q?gpgomqcJfsu7a7XCd1AMdVzS6wHU7yVnqQ3IxldR6Zw//gQVB+xVrDUNXPeQ?=
+ =?us-ascii?Q?lzExMbhVXPdBbEFdUXmmWBhHzYWvvzEJGk2fXDxOAvjB9aopadx1TOh9E2tU?=
+ =?us-ascii?Q?P+/4tM7eDBnYTjwzrDKWxGujWJ4kOTWTVDUY3/tGdjqXcofr05/yA3xIX4Rg?=
+ =?us-ascii?Q?KmQyivftICeYSpT4Ut4SvHtCQ3FTR6y93A6PZm1sGE2tpqb7oUMMjzUDFCyH?=
+ =?us-ascii?Q?r2kwtRJOzrAr+hxTmoG2y0AfRPRhrSZ3NHKg3mIe9mf7JMIB1ra54nmyJf+c?=
+ =?us-ascii?Q?pczNzFWoMm81kKF/6pS5+8lB7XIgZNa/9cdCN5b1xl96LwtMhUlqovfF3nuo?=
+ =?us-ascii?Q?itUliuMO368csF7PRSQhd7SPdK6m9YFIpEm9ACJ4OCsYXKw2sQDbf6pY08rz?=
+ =?us-ascii?Q?XX0X1CDUrTrED0RHsi0808gsG36Jxbj0r3nrz/NS/D2kJ9mb9ZdJaAscyqo0?=
+ =?us-ascii?Q?DGVnLLboL/XYxNH7tMyyyvREOQunIbohVrmp3PxqozwfO1n3X6BTbwHo+AYD?=
+ =?us-ascii?Q?hcbN/bWP8qscR0KQVGcNMw5slIRBP55ojUWdK0jakH6iL9eLizbrKOjLqyHZ?=
+ =?us-ascii?Q?NwmBl+W6yi8oHNFHfkLWv5LECrSsCxrsex5daxvAV7/OtxRftB2axxxMi19L?=
+ =?us-ascii?Q?YteDS7yRdoeuXArzgd/MU6vX9xJCRDFe26F68J2+R6EMI6Jr4m6eMFDu+muY?=
+ =?us-ascii?Q?ivaF60MwVg91tkSkThePKHJtm/F266uGJWHNqDcM9hOfDrS+7K8gWgYLUOey?=
+ =?us-ascii?Q?sCYaR4WC2XZmlO/hAKjRw1WQ/t868uCKNE8/MOCACTafxiFahZkhvYcHf3A8?=
+ =?us-ascii?Q?AFk3509/Ja0jK/7fURwgb4ooAwEjc44nYAt3k0bAD67oOWgEwWtKuzWZo6QQ?=
+ =?us-ascii?Q?4vTX5/qFrOnacCdIocBb5lzGnewPx4juxEgNCuSt9eBKnS703SNgnR1xeeCj?=
+ =?us-ascii?Q?QwEovdwNxArfpp8I6yXB7ZpSLjSj0S7HGyf4JuM2igKvOT6MfL3qaBEMddf8?=
+ =?us-ascii?Q?piYKv5CpTTBj/i3mD3EAgKES0AYlbEl7tAY0hJkXZV3L5SLlEfSurXwzc1sq?=
+ =?us-ascii?Q?tINPmBuHTOsGgTNoSqllL4bwegRETADwr1wba1yMmj+C/ifE05XlKC/gLHGB?=
+ =?us-ascii?Q?GbJkcI5EL03Tf5rovwoJEyUVJTuBA9O7lQ+13rZA1joNBTpHT/hfg7ERDX9+?=
+ =?us-ascii?Q?XZOaaQUNOGH1pAAjFV2oqHF3vYErwrBeMxfFNT1u324P4maNo1qX3KCRCzBO?=
+ =?us-ascii?Q?rK2Wf14h2pODqZEuooqVsE6iW5rzGNk=3D?=
+X-Exchange-RoutingPolicyChecked: ZYmpmWMdstx66AIt5HW/ogSP1nOZwd3+F9tGLz5cYJjXbt2f7rN1UOwIHfMoJTPsJQ+b/x1aQ9f4LZseEo3UbwAOMBj9aiRMjp6yZ6cogenhs+w4N5Ltf6upyRnjgDUTrAo5uErxu0qILTU2Bh3mOGi3AOH1Wlc1JtsSJXFGcRfTvQZEi9+1aEcRpxPMB+wBMVsZV0mb1w8V07pK1IJ6lzVRqwcmtTWY1u+LkJtIPfjEncWPIjAGZ17gO97ELpdMS3YyusPp94nLU2/QTlh2CC2tkp2oQbkbvAgOgcZ3Uh5Ykb8Zbe97pvkbe9i/NIWNyinSg1+7Blf58K+CZBNang==
 X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 17e0c9d0-a50a-4a1c-d014-08df511c631f
+X-MS-Exchange-CrossTenant-AuthSource: DS6PR11MB854799.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR11MB8012.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2f477f84-6af1-46b9-a508-08df510a6e42
-X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 06:55:35.0993
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 09:04:07.4615
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: PfkvzlJ8nBvq+Gjp3Az4wmM0P7PQv4KFaaTphMJw++BjaSFO1UEDSfnDLFT79DB3qnDeoE3gvS93li8WcADoz6MlcZ6wTqmcX7ypi6aoCbI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB8915
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=TbEDJhQh c=1 sm=1 tr=0 ts=6b11126b cx=c_pps
- a=7KKYEoKmDP67vAiH5G4Tpg==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22 a=iKiJcTA2PjBS6x5JeXcw:22
- a=emhf11hzAAAA:8 a=PYnjg3YJAAAA:8 a=VwQbUJbxAAAA:8 a=t7CeM3EgAAAA:8
- a=Q4-j1AaZAAAA:8 a=wvPkM9v7g1_ikmSEda4A:9 a=CjuIK1q_8ugA:10
- a=QU4iSr38xhXz8vZc:21 a=frz4AuCg-hUA:10 a=_W_S_7VecoQA:10
- a=HLUCug_QN4oeKp6PugZw:22 a=FdTzh2GWekK77mhwV6Dw:22 a=9H3Qd4_ONW2Ztcrla5EB:22
-X-Proofpoint-ORIG-GUID: XrERB7RODWQtJ4_f35nUpr2QR1jzTZRz
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyNyBTYWx0ZWRfX0c32wSIeOfQ6
- h2srqNQzqMovHXhjhDPODvek1WT99vqGXmF0jBB12Nv6ejdFS8FkfPITyVgNf+Za96APdkDrlRJ
- fNeiTPPIGdO0ZKtYiulN558hUH7YI8/1BlPe8sfFiH9HtSXuZLIp6YgkXWZilgV6jMzjxSLBkyN
- R4KM6QErbl1HikyZSuJzJlGcBNZ+wBH1mGmEfn8aua3EMwVNxVwC0OedTr/AGGywYHvLinFORp0
- xQOX5VYXb1A0wybape0ObgNZYxKDbACO4BxS+t6nna1wVSeaGknFXUANbtCRxGNXz1kqnUkm7Q6
- gW7VjdYA4ps4o2C8fXJ/a6ixvJ92uKbQP4BJq1ZU3n+5ITpn/QBj7hEHu6ZK9Bvta14Rl1kYe6z
- GdyjiT75Or06J+e5O5WwWP+uMX/m4rjm35oQv75CC9xLQzLNgGrbBw8qHgiRXYvJdEIj5jXRbu5
- +YPX2kEHlIjr7AQENpA==
-X-Proofpoint-GUID: vOcJjecTXqe45zyz--oGOXPpn7z_Lyy4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyNyBTYWx0ZWRfX9ZnkL2gsDXrg
- i6qX5EG4AknC/+lZpcr6assScQ0aYWs/Y87Pwrpxrj3/CiGDc4+gjdajeGtOX9QsX6UWxXhZbc3
- 1K43i7Bw2CksLBWkqeqzKFLm5sCFhI8VW1EA7MEXnuWJyCIpKVkw
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 24T/Hw9q1n07e4EKGdozL76NdnPbWNRqmETjuu9KhIzEBwP7AZnwkGShi34GNgXii+K2PNxoZ/4U0YKWAM/lJfp/I44byJiCLLfRFc1ja9E=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR11MB4758
+X-Proofpoint-GUID: sP3WCVI_9LWwvBIEtJfvhTjzBRSByFhq
+X-Proofpoint-ORIG-GUID: sP3WCVI_9LWwvBIEtJfvhTjzBRSByFhq
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAzNSBTYWx0ZWRfX1ESNjdTFWxLH
+ 7waAOO9Z/ZS6bdPAVH6D4qKQP8QQhRatra2/x0PiIUGCWb2mQ5f5AVgFbTHcRdm0/MdJ22XqSDT
+ /LYFLIqsPbIxRMdswIeFtXSAj81J7JEMV9efxmsUvKP8DMFtlcVn
+X-Authority-Analysis: v=2.4 cv=NqBE4MdJ c=1 sm=1 tr=0 ts=6b11308a cx=c_pps
+ a=+c9WoxDyotZMqfRYVVLQHg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22 a=iGHA9ds3AAAA:8
+ a=t7CeM3EgAAAA:8 a=7CQSdrXTAAAA:8 a=pGLkceISAAAA:8 a=recAO5SjGfLMyxtMsVEA:9
+ a=nM-MV4yxpKKO9kiQg6Ot:22 a=FdTzh2GWekK77mhwV6Dw:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAzNSBTYWx0ZWRfXxHZ+rBAKZ6qB
+ mADfViwQZ0nYvlBj0BHY6ujR7pOG7cfe153GKDczYThqDgYDoNj2QfvgBRfQ7GzSuDd0Y1tiKzD
+ 2G6lXZEZ860ig0BYVBR0Za++Ucs0ShXa0Ny9B82p+J5hWLidgwP1IXr2GLcZ2oTEpM7OT41Y6z8
+ GVk+rictrjqDP3C9CIVwkFeSSNKvFXwinlRNZmlvTRBZR5hX8yWMKuyBpGF9CdyBUqgiEgdsPFh
+ XVggw62pEEERWC8MOlToGOMebh8evFtNXPQ1OemVmMDw5NjMzBPuPDB1MhlF8DmpUujJo3gYWjA
+ 1Wz8OqfG/6cIp8LNVlZE+1dbUQEpCXQ8qFfMQz1Gr/+bZyz3wh6rDxRb8oBo8Y2L/Q0Mc9GI7+6
+ 0LA3wave+JbKBb0g0l2QcXRXICFw22rQ7RMzX74zmCn3kjjACWU1RYyV6VsZhekIzB5Yhs0ZqrM
+ CXsBgEWpYIR7fV+jKzA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 priorityscore=1501 bulkscore=0 adultscore=0
- suspectscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0 spamscore=0
+ spamscore=0 clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 suspectscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030027
-Content-Language: en-US
-Content-Type: multipart/alternative;
-	boundary="_000_BY1PR11MB8031386978451C8AB5BAB695964B2BY1PR11MB8031namp_"
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030035
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 08:28:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251879
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 09:04:19 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251880
+Content-Type: text/plain; charset="utf-8"
 
---_000_BY1PR11MB8031386978451C8AB5BAB695964B2BY1PR11MB8031namp_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+skip-load.patch is not sufficient to skip nanosleep.gen.test, and
+clock_nanosleep.gen.test, which fail intermittently in ptests.
 
+nanosleep.gen.test, and clock_nanosleep.gen.test, are regenerated by
+gen_tests.sh during compilation after patches are applied.
+The changes from skip-load.patch are lost and the tests on the target are not skipped.
 
-Hi Yoann,
+This fix adds the "skip_" directive to the .gen tests after do_compile
+and after any .gen test files are regenerated.
 
-Thanks for flagging this. I compared the two submissions. The backported up=
-stream patch and the recipe change are identical, so please take Abhishek's=
- patch (the earlier one) and drop mine.
+Fixes YOCTO #15524 [https://bugzilla.yoctoproject.org/show_bug.cgi?id=15524]
 
-Sorry for the duplicate.
+Signed-off-by: Kris Gavvala <kris.gavvala@windriver.com>
+---
+ .../strace/strace/skip-load.patch             | 35 +++++--------------
+ meta/recipes-devtools/strace/strace_7.3.bb    |  7 ++++
+ 2 files changed, 16 insertions(+), 26 deletions(-)
 
-Regards,
-Abinivesh
+diff --git a/meta/recipes-devtools/strace/strace/skip-load.patch b/meta/recipes-devtools/strace/strace/skip-load.patch
+index cab890f148..d545d0f29e 100644
+--- a/meta/recipes-devtools/strace/strace/skip-load.patch
++++ b/meta/recipes-devtools/strace/strace/skip-load.patch
+@@ -1,4 +1,4 @@
+-From 5c9048988e5000fb0f175afde05a23be2ef0fa15 Mon Sep 17 00:00:00 2001
++From 006dffd23c4067b12ca9c9ef3ae6b20138d646de Mon Sep 17 00:00:00 2001
+ From: Ross Burton <ross.burton@arm.com>
+ Date: Sat, 30 Aug 2025 00:47:03 +0200
+ Subject: [PATCH] strace: skip a number of load-sensitive tests
+@@ -9,23 +9,13 @@ care about timing.
+ Upstream-Status: Inappropriate
+ Signed-off-by: Ross Burton <ross.burton@arm.com>
+ Signed-off-by: Osama Abdelkader <osama.abdelkader@gmail.com>
++Signed-off-by: Kris Gavvala <kris.gavvala@windriver.com>
++
+ ---
+- tests/clock_nanosleep.gen.test | 1 +
+- tests/delay.test               | 1 +
+- tests/nanosleep.gen.test       | 1 +
+- tests/strace-r.test            | 1 +
+- 4 files changed, 4 insertions(+)
++ tests/delay.test    | 1 +
++ tests/strace-r.test | 1 +
++ 2 files changed, 2 insertions(+)
+ 
+-diff --git a/tests/clock_nanosleep.gen.test b/tests/clock_nanosleep.gen.test
+-index 7a6025b..f0e6dbb 100755
+---- a/tests/clock_nanosleep.gen.test
+-+++ b/tests/clock_nanosleep.gen.test
+-@@ -1,4 +1,5 @@
+- #!/bin/sh -efu
+- # Generated by ./tests/gen_tests.sh from ./tests/gen_tests.in (clock_nanosleep -e trace=clock_nanosleep,clock_gettime); do not edit.
+- . "${srcdir=.}/init.sh"
+-+skip_ "Test not reliable under load"
+- run_strace_match_diff -e trace=clock_nanosleep,clock_gettime
+ diff --git a/tests/delay.test b/tests/delay.test
+ index f74e27f..1510c76 100755
+ --- a/tests/delay.test
+@@ -38,16 +28,6 @@ index f74e27f..1510c76 100755
+  while read -r denter dexit denter_us dexit_us; do
+  	[ -n "$denter" ] || continue
+  
+-diff --git a/tests/nanosleep.gen.test b/tests/nanosleep.gen.test
+-index 41928de..f8a87cb 100755
+---- a/tests/nanosleep.gen.test
+-+++ b/tests/nanosleep.gen.test
+-@@ -1,4 +1,5 @@
+- #!/bin/sh -efu
+- # Generated by ./tests/gen_tests.sh from ./tests/gen_tests.in (nanosleep -a20 ); do not edit.
+- . "${srcdir=.}/init.sh"
+-+skip_ "Test not reliable under load"
+- run_strace_match_diff -a20 
+ diff --git a/tests/strace-r.test b/tests/strace-r.test
+ index a85558d..9ae9677 100755
+ --- a/tests/strace-r.test
+@@ -60,3 +40,6 @@ index a85558d..9ae9677 100755
+  r_opt="${1:--r}"
+  
+  run_prog ../sleep-timing 0 "$TIMING_FILE"
++-- 
++2.43.0
++
+diff --git a/meta/recipes-devtools/strace/strace_7.3.bb b/meta/recipes-devtools/strace/strace_7.3.bb
+index 8f1cc5fb93..a1d5187bbd 100644
+--- a/meta/recipes-devtools/strace/strace_7.3.bb
++++ b/meta/recipes-devtools/strace/strace_7.3.bb
+@@ -61,11 +61,18 @@ do_install_ptest() {
+ STRACE_PTEST_SKIP ?= ""
+ STRACE_PTEST_SKIP:riscv64 = "qual_fault-syscall"
+ 
++STRACE_PTEST_SKIP_LOAD = "nanosleep.gen clock_nanosleep.gen"
++
+ do_install_ptest:append() {
+ 	for t in ${STRACE_PTEST_SKIP}; do
+ 		sed -i -e '1a . "${srcdir=.}/init.sh"\nskip_ "Too slow under QEMU on riscv64"' \
+ 		    ${D}${PTEST_PATH}/${TESTDIR}/$t.test
+ 	done
++
++	for t in ${STRACE_PTEST_SKIP_LOAD}; do
++		sed -i -e '1a . "${srcdir=.}/init.sh"\nskip_ "Test not reliable under load"' \
++		    ${D}${PTEST_PATH}/${TESTDIR}/$t.test
++	done
+ }
+ 
+ RDEPENDS:${PN}-ptest += "make coreutils grep gawk sed locale-base-en-us"
+-- 
+2.43.0
 
-________________________________
-From: Yoann Congal <yoann.congal@smile.fr>
-Sent: Wednesday, December 2, 2026 8:56 PM
-To: G A, Abinivesh <Abinivesh.GA@windriver.com>; openembedded-core@lists.op=
-enembedded.org <openembedded-core@lists.openembedded.org>
-Cc: MacLeod, Randy <Randy.MacLeod@windriver.com>
-Subject: Re: [wrynose][PATCH] ffmpeg: Fix for CVE-2026-75143
-
-CAUTION: This email comes from a non Wind River email account!
-Do not click links or open attachments unless you recognize the sender and =
-know the content is safe.
-
-On Wed Nov 25, 2026 at 10:25 AM CET, Abinivesh G A wrote:
-> Pick the patch from [1], also referenced in the NVD report [2].
->
-> [1] https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/1c10bcc2e17255dacb717a25=
-ab3db142ce390602
-> [2] https://nvd.nist.gov/vuln/detail/cve-2026-75143
->
-> Signed-off-by: Abinivesh G A <Abinivesh.GA@windriver.com>
-> ---
->
-> Notes:
->     Build-tested: bitbake ffmpeg on qemux86-64 (poky wrynose), patch appl=
-ies without fuzz.
->     RIST support is not enabled by default (no librist PACKAGECONFIG).
->     master (ffmpeg 9.0.2) already contains the fix, so this goes directly=
- to wrynose.
->
->  .../ffmpeg/ffmpeg/CVE-2026-75143.patch        | 33 +++++++++++++++++++
->  .../recipes-multimedia/ffmpeg/ffmpeg_8.0.3.bb |  1 +
->  2 files changed, 34 insertions(+)
->  create mode 100644 meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-75143.=
-patch
-
-We received the same CVE fix a minute ealier for someone else at
-Windriver:
-https://lore.kernel.org/all/20261125092434.1291033-1-Abhishek.Bachiphale@wi=
-ndriver.com/
-Any recomendation on which patch to take?
-My default rule is to take the earlier one.
-
-Regards,
---
-Yoann Congal
-Smile ECS
-
-
---_000_BY1PR11MB8031386978451C8AB5BAB695964B2BY1PR11MB8031namp_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
->
-<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
-ttom:0;} </style>
-</head>
-<body dir=3D"ltr">
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Hi Yoann,</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-&nbsp;&nbsp;</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Thanks for flagging this. I compared the two submissions. The backported up=
-stream patch and the recipe change are identical, so please take Abhishek's=
- patch (the earlier one) and drop mine.</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-&nbsp;&nbsp;</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Sorry for the duplicate.</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-&nbsp;&nbsp;</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Regards,</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Abinivesh</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-&nbsp;&nbsp;</div>
-<div id=3D"appendonsend"></div>
-<hr style=3D"display:inline-block;width:98%" tabindex=3D"-1">
-<div id=3D"divRplyFwdMsg" dir=3D"ltr"><font face=3D"Calibri, sans-serif" st=
-yle=3D"font-size:11pt" color=3D"#000000"><b>From:</b> Yoann Congal &lt;yoan=
-n.congal@smile.fr&gt;<br>
-<b>Sent:</b> Wednesday, December 2, 2026 8:56 PM<br>
-<b>To:</b> G A, Abinivesh &lt;Abinivesh.GA@windriver.com&gt;; openembedded-=
-core@lists.openembedded.org &lt;openembedded-core@lists.openembedded.org&gt=
-;<br>
-<b>Cc:</b> MacLeod, Randy &lt;Randy.MacLeod@windriver.com&gt;<br>
-<b>Subject:</b> Re: [wrynose][PATCH] ffmpeg: Fix for CVE-2026-75143</font>
-<div>&nbsp;</div>
-</div>
-<div class=3D"BodyFragment"><font size=3D"2"><span style=3D"font-size:11pt;=
-">
-<div class=3D"PlainText">CAUTION: This email comes from a non Wind River em=
-ail account!<br>
-Do not click links or open attachments unless you recognize the sender and =
-know the content is safe.<br>
-<br>
-On Wed Nov 25, 2026 at 10:25 AM CET, Abinivesh G A wrote:<br>
-&gt; Pick the patch from [1], also referenced in the NVD report [2].<br>
-&gt;<br>
-&gt; [1] <a href=3D"https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/1c10bcc2e1=
-7255dacb717a25ab3db142ce390602">
-https://code.ffmpeg.org/FFmpeg/FFmpeg/commit/1c10bcc2e17255dacb717a25ab3db1=
-42ce390602</a><br>
-&gt; [2] <a href=3D"https://nvd.nist.gov/vuln/detail/cve-2026-75143">https:=
-//nvd.nist.gov/vuln/detail/cve-2026-75143</a><br>
-&gt;<br>
-&gt; Signed-off-by: Abinivesh G A &lt;Abinivesh.GA@windriver.com&gt;<br>
-&gt; ---<br>
-&gt;<br>
-&gt; Notes:<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp; Build-tested: bitbake ffmpeg on qemux86-64 (po=
-ky wrynose), patch applies without fuzz.<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp; RIST support is not enabled by default (no lib=
-rist PACKAGECONFIG).<br>
-&gt;&nbsp;&nbsp;&nbsp;&nbsp; master (ffmpeg 9.0.2) already contains the fix=
-, so this goes directly to wrynose.<br>
-&gt;<br>
-&gt;&nbsp; .../ffmpeg/ffmpeg/CVE-2026-75143.patch&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp;&nbsp;&nbsp; | 33 +++++++++++++++++++<br>
-&gt;&nbsp; .../recipes-multimedia/ffmpeg/ffmpeg_8.0.3.bb |&nbsp; 1 +<br>
-&gt;&nbsp; 2 files changed, 34 insertions(+)<br>
-&gt;&nbsp; create mode 100644 meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-202=
-6-75143.patch<br>
-<br>
-We received the same CVE fix a minute ealier for someone else at<br>
-Windriver:<br>
-<a href=3D"https://lore.kernel.org/all/20261125092434.1291033-1-Abhishek.Ba=
-chiphale@windriver.com/">https://lore.kernel.org/all/20261125092434.1291033=
--1-Abhishek.Bachiphale@windriver.com/</a><br>
-Any recomendation on which patch to take?<br>
-My default rule is to take the earlier one.<br>
-<br>
-Regards,<br>
---<br>
-Yoann Congal<br>
-Smile ECS<br>
-<br>
-</div>
-</span></font></div>
-</body>
-</html>
-
---_000_BY1PR11MB8031386978451C8AB5BAB695964B2BY1PR11MB8031namp_--
