@@ -1,128 +1,112 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7896.1796276042483919447
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8512.1796279920949603853
  for <openembedded-core@lists.openembedded.org>;
- Wed, 02 Dec 2026 21:34:02 -0800
+ Wed, 02 Dec 2026 22:38:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=KMSsg/ra;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: ragaprasanth@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3863db981d4so19045359eec.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 02 Dec 2026 21:34:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796276042; x=1796880842; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6lVk7EAz8guEDoqEQW/5w9yaJ+NFd6OYsGYIrQigxLY=;
-        b=KMSsg/ra+4o5hT+oBaFRnDlf6HUJ0mp1Nm9n0bqMOdUxPrfF4uW7oTBb9eWPDjkd2a
-         EOH0KqiT1YJfCFfD+LTPrIJ0sVLMT7AISlYrBEfL1h4Z1N70Wjdq6hvGJazEjgWjWtkV
-         bSdhxLrMoF3QoB1NCAh5IjYIuDhImHbql1xmnlBdtKWYuH/cOGjD7ZG53BEN333Cw8mV
-         NR/dOQ90Y01r8rVWKdobqinuXLGawcmB9QlVYTTD+jEjtkzKEQv4vS3HHt2N53R1py3R
-         ysqERTEcPigenLyRm3yyXyoxyildsjzIHBKIEFPpXn47biFL4lNKOyFK0A9Hs0xE7O4b
-         oBEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796276042; x=1796880842;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6lVk7EAz8guEDoqEQW/5w9yaJ+NFd6OYsGYIrQigxLY=;
-        b=lz5DwmztLzeZjMc78KU8uWVMGAhbPmHKo/GIJpw4xkKZ0rCRw9ve4iQ+GZMUcpZ/X9
-         Er9XBufNbbfizECyDOW+jmfNYpGHF0KI/SgehIaL9HajJkWvTE3L7w+NyOSpLrmpmaC2
-         HyG1IcTb8hyiGc0VSwMNZJsOvOIsRcD9enBv4abmx8u5GPEOBrV9xVU1ZP/DIrWPZH8F
-         dGQv+M3fpa6XJ/wkhMIQfqGEsS71V4viZy0E5SLAL2EL2R7lcw7EKkch2mwQQed1uiQb
-         zgqI8RiRsJSnkkHHkF5qJdNs1iKyPV8ppSXIM+PtlHQHE9OKo+0cm4A1CHo771SUrgNj
-         NfzA==
-X-Gm-Message-State: APuU4Z8p/6pTt/LSbu+jR8Tv9Vu3GATi4T4m//1RB34V60ifj2iwQ0Dz
-	ZtJs+65qLLc+0oFlobtK13g4macQOMBlogmrcXkt51xPxiAalgUqj8Wj/w40tWDX
-X-Gm-Gg: AZFdTZdISdiu1MIr39PmQJg3Q88Mc4J49MQcLat7qnZWuelDsX++8+1fTwBtObm3s9F
-	z4iY/PvFlM9Zld4UNil0yw82/yWOz3VP1wbQpbEGSJUCLo6c+iCtPac5Zj2FhVrYe0ntNEgpl1i
-	ZXpewe3YjqHC34AVL1dFHxXeUGCExX68I+g7raqoeUgDT+cM2wWVOmtI0xYpRLZjd2BMTO2L2SO
-	iN83ROFfAoGKPBeQpjZvig5DbhrtOIujGpm7kDiy7fZxNU/P5n6qY8LNRMxctU+IWIt2iEtGZqW
-	pvuXalOfEbAxic44s8BtMx/J/L62Mn8LCDjPSohHBPbBacG+sYYUMSTdMcO2HFr5IM8iYvrmVzf
-	uww+tcEmOjWgyiLVMph1oupOisX+I7EtmJ22sQXgikWXTJyG95wNSZglZJVG4yllnoExMMXFGO6
-	eRGjNRNcErlA98Bm0OzMZ2xXjWkhoGrxgPByLZs4nwmuLU+5mOlN+jpdY6unSOnBxpObd1iqAFh
-	xOxLR11k4A/CNzjGESPlnDPWO8gGz9O1My6fZx7gcdkG239VB6RTu5F93ajorxplib3x7zOwRf3
-	ZNAIiR4UzI1upXJDLRX1lVNEWDQR9LPrW7kX2lXNnIzZowmCl2bpIBaUQG2DoPij
-X-Received: by 2002:a05:7301:10c4:b0:386:d310:4c1c with SMTP id 5a478bee46e88-386d3104c52mr32993604eec.21.1796276041731;
-        Wed, 02 Dec 2026 21:34:01 -0800 (PST)
-Return-Path: <ragaprasanth@gmail.com>
-Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38744b79d1fsm2345709eec.30.2026.12.02.21.34.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:34:01 -0800 (PST)
-From: Prasanth R <ragaprasanth@gmail.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Daniel Turull <daniel.turull@ericsson.com>,
-	Prasanth R <ragaprasanth@gmail.com>
-Subject: [PATCH 2/2] improve_kernel_cve_report: use the zstd tool if zstandard is missing
-Date: Thu,  3 Dec 2026 14:33:48 +0900
-Message-Id: <20261203053348.4024389-2-ragaprasanth@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203053348.4024389-1-ragaprasanth@gmail.com>
-References: <20261203053348.4024389-1-ragaprasanth@gmail.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=MA7XD52S;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: mathieu.dubois-briand@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id DF4291A1909;
+	Thu,  3 Dec 2026 06:38:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A3EE7604ED;
+	Thu,  3 Dec 2026 06:38:38 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 75D9611EA1C59;
+	Thu, 03 Dec 2026 07:38:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796279918; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=rezTdHTeN49GAu4d8dsQw1vjYVvn1w0CIoWFb6XIwFk=;
+	b=MA7XD52SGgcgIxbhVwPq9ypFbL4eDw4jyZ7w7Qww3WBGzVzECZCaZ5vbeFc7GGj6ezILhf
+	kJMvDmArES3DKagwkJPA3W5O/gYCS46BeMqsZCgTmaAgzeaXZSJcYK4pa+h6ByFj/dVivc
+	urwDZaOEqbMVFzxBwGgxJ6oz6Z/OWMnpTy/oN4MXWVEN1IwzQ29o95kfyrUcaSa73bAr/+
+	257lRe0gFGE/xBumdr5isZM1aMLf4RJxMLJz10HD5m/fb4lC0LXGaOJ7+KNpcMowRO/LxP
+	L5Ui/v1MVLkJPIe0EEJq5GwYDH6wJSB117WpkKQD/v5WEmoXNAJo9bcKJg4xYA==
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 07:38:35 +0100
+Message-Id: <DNAW356KT35W.ANDV5EU04RRO@bootlin.com>
+From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+To: "Marco Felsch" <m.felsch@pengutronix.de>,
+ <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core] [PATCH] rust: enable fully static linking with
+ TCLIBC=glibc
+Cc: <yocto@pengutronix.de>, "Marco Felsch" <marco.felsch@gmail.com>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261130-mfe-rust-static-glibc-v1-1-5c24d978d5ef@pengutronix.de>
+In-Reply-To: <20261130-mfe-rust-static-glibc-v1-1-5c24d978d5ef@pengutronix.de>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 05:34:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251873
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 06:38:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251874
 
-The python zstandard module is not installed on all build hosts, but the
-zstd tool is a Yocto host requirement. Fall back to 'zstd -dc' when the
-module is not available.
+On Mon Nov 30, 2026 at 9:29 PM CET, Marco Felsch wrote:
+> From: Marco Felsch <marco.felsch@gmail.com>
+>
+> Rust binaries built with TCLIBC=3Dglibc and -C target-feature=3D+crt-stat=
+ic
+> were still dynamically linked, because the generated target spec only set
+> crt-static-respected for musl, so rustc ignored +crt-static. Upstream rus=
+tc
+> sets it for all Linux targets (base/linux.rs), so do the same. No other
+> change is needed: with crt-static the libc and unwind crates statically
+> link libc, libm, libpthread, libdl, librt, libutil, libgcc_eh and libgcc,
+> which glibc and libgcc already provide in the target sysroot.
+>
+> Rename rust-static-musl-test to rust-static-test and RustStaticMuslTest t=
+o
+> RustStaticTest with a musl and a new glibc test, as the same check applie=
+s
+> to both.
+>
+> Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
+> ---
+> Add the moment only musl supports static builds albeit everything is in
+> place to static link against glibc as well. Of course the static linked
+> binary is not as small as musl builds, but a BSP can avoid multiconfig
+> setups.
+>
+> I've tested this with rsinit, a Rust based initrd application which
+> requires only a dm-verity params file in addition to the static linked
+> Rust binary bundled as CPIO.
+>
+> Regards,
+> Marco
 
-AI-Generated: Uses Claude
-Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
----
- scripts/contrib/improve_kernel_cve_report.py | 33 +++++++++++---------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+Hi Marco,
 
-diff --git a/scripts/contrib/improve_kernel_cve_report.py b/scripts/contrib/improve_kernel_cve_report.py
-index 76ba54d835..3446527654 100755
---- a/scripts/contrib/improve_kernel_cve_report.py
-+++ b/scripts/contrib/improve_kernel_cve_report.py
-@@ -240,23 +240,28 @@ def read_debugsources(file_path):
-     '''
-     Read zstd file from pkgdata to extract sources
-     '''
--    import zstandard as zstd
-     import itertools
-     # Decompress the .zst file
-     cfiles = set()
--    with open(file_path, 'rb') as fh:
--        dctx = zstd.ZstdDecompressor()
--        with dctx.stream_reader(fh) as reader:
--            decompressed_bytes = reader.read()
--            json_data = json.loads(decompressed_bytes)
--            # We need to remove one level from the debug sources
--            for source_list in json_data.values():
--                for source in source_list:
--                    # entries are empty if the kernel has no debug info
--                    if "/" not in source:
--                        continue
--                    src = source.split("/",1)[1]
--                    cfiles.add(src)
-+    try:
-+        import zstandard as zstd
-+        with open(file_path, 'rb') as fh:
-+            with zstd.ZstdDecompressor().stream_reader(fh) as reader:
-+                decompressed_bytes = reader.read()
-+    except ImportError:
-+        # zstd is a Yocto host tool: use it if the python module is missing
-+        import subprocess
-+        decompressed_bytes = subprocess.run(["zstd", "-dc", file_path],
-+                                            check=True, capture_output=True).stdout
-+    json_data = json.loads(decompressed_bytes)
-+    # We need to remove one level from the debug sources
-+    for source_list in json_data.values():
-+        for source in source_list:
-+            # entries are empty if the kernel has no debug info
-+            if "/" not in source:
-+                continue
-+            src = source.split("/",1)[1]
-+            cfiles.add(src)
-     if not cfiles:
-         sys.exit(f"{file_path} lists no compiled sources: "
-                  "is the kernel built without debug info (CONFIG_DEBUG_INFO)?")
--- 
-2.34.1
+It looks like the added test is failing on ARM host:
+
+2026-12-02 22:03:55,845 - oe-selftest - INFO -  ... FAIL
+2026-12-02 22:03:55,845 - oe-selftest - INFO - 1: 49/54 804/840 (46.30s) (1=
+ failed) (rust.RustStaticTest.test_static_glibc_linking)
+2026-12-02 22:03:55,845 - oe-selftest - INFO - testtools.testresult.real._S=
+tringException: Traceback (most recent call last):
+  File "/srv/pokybuild/yocto-worker/oe-selftest-armhost/build/layers/openem=
+bedded-core/meta/lib/oeqa/selftest/cases/rust.py", line 184, in test_static=
+_glibc_linking
+    self.check_static_linking("glibc")
+  File "/srv/pokybuild/yocto-worker/oe-selftest-armhost/build/layers/openem=
+bedded-core/meta/lib/oeqa/selftest/cases/rust.py", line 167, in check_stati=
+c_linking
+    self.assertEqual(result.status, 0,
+  File "/usr/lib64/python3.12/unittest/case.py", line 885, in assertEqual
+    assertion_func(first, second, msg=3Dmsg)
+  File "/usr/lib64/python3.12/unittest/case.py", line 878, in _baseAssertEq=
+ual
+    raise self.failureException(msg)
+AssertionError: 1 !=3D 0 : bitbake rust-static-test failed:
+
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/23/builds/5420
+
+Can you have a look at the issue?
+
+Thanks,
+Mathieu
+
+--=20
+Mathieu Dubois-Briand, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
