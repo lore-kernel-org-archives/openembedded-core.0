@@ -1,226 +1,157 @@
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11767.1796296376824723654
+Received: from AM0PR83CU005.outbound.protection.outlook.com (AM0PR83CU005.outbound.protection.outlook.com [52.101.69.61])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11832.1796296577334355865
  for <openembedded-core@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:12:56 -0800
+ Thu, 03 Dec 2026 03:16:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@mvista.com header.s=google header.b=Tsqknt6y;
- spf=pass (domain: mvista.com, ip: 74.125.82.179, mailfrom: hprajapati@mvista.com)
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3863db981d4so19347398eec.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 03:12:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mvista.com; s=google; t=1796296376; x=1796901176; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fYI2Woq1hPJfO2FO4KjGwGI1NZLlXMCJ/qvfX9ol8Q4=;
-        b=Tsqknt6yfKiRAOCkh4dZRToRhcZ3VLjL/oPnSDp4u+INsrJPkdvQy4irVqTOZPfC/T
-         ugKw/3ZN8Fz0ukba3HhMw3tsW0VgHZ4DBVz97gSZkWzx1+i0ENT7K3ChgUvBW/eGpwRy
-         09sO+u4zrdtvvJ9Zy9gCVtUNmsVDzCWoSbAuk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296376; x=1796901176;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fYI2Woq1hPJfO2FO4KjGwGI1NZLlXMCJ/qvfX9ol8Q4=;
-        b=RO13o03x2RSWMz5FWN64khrYYqjJPZ+9+XyiLDDknYLcwfOx1BQMCq1w4BOveKP2zD
-         2QXie5h96RACIBm3Y8GsisyRBmNvemJrHws8WVhkew8KzrEFzgUZVsIaEIqn9tcjx8rn
-         Uzohak2UhW9Lqvtoy69rTvROCWMKh8ecKOZKMrgiytD+EBOmx8pcWo1SDGefWShRLmE/
-         arGE8cXiE8lgM9pqLkTb47WPsu7nchrnGpi2yo6ujrRCw+6d+b800ovFInxUuj02y9Jl
-         ORrgmoan4w13GtlmOfQ0Aur3dzbrjF75YL0I/b8CZoYvlTTZjToiLmalEIL2W2f1qwv3
-         DHsg==
-X-Gm-Message-State: APuU4Z/ViVfMRfrCGp6wjBOyO9msOSG3IdDo/jv+M74Kw4CGGzED5QMi
-	4vNe3tPJiysXdT/O+KkngRYxkyCzGhRHoNEWc2W/tlpeGGQ+FzU4DRMSEqk4us0IZk/m2ydaLbR
-	xW85x
-X-Gm-Gg: AZFdTZemGSDCXLvFwDkYhn9bLoZ8p8DSVjWR2HREHIBBSVGdrVZvB7SfX6Jwv7FTUUD
-	rWG/649wYjE95/5ShEGRTP419kqURpnfMifDcdBlRS/8indyZC3nYqB+OkFW/IrQc40a6uHn8qG
-	hI5FnjYMwx1IGjeEu/75TSETxoyNSjZJtjxpddA2hw99pa6gFrx1zlQUyfRoiAJH9m5dIyLKnmS
-	4iUvdDj8tixtu6pPOIFp3KgwSdOauyjD7GIliJKC50uwojpQWfQYtYCSZ3K7B0pBVR0HBvHNJQQ
-	Az8IOrZJGZnmJXkiiLc00dym/BXTJOqjepwxfYItdqm/g84LdpdcO0/IApc1ulemhskfQsgnNAN
-	WYKAHjsfY6xuWZbTTEUnbbIXLkkkv6isxH2L7dU+xJ1CgnFCYeoVUf7nB43tVT0hMt5TXdxrnOJ
-	7nCRfRbUw1tyTZ7QUb0IZ5HW07/aYmA/nW7BAYJGTyOoIGlNwdFu5cVd6Gq0uDQkl+vEhVDP9J2
-	P8GciZu4vP5dJ0DsSX3tZrQqhpMq+tyxB3YWJJLF/UDhEo2TDXSCc3BjDLS6ccNuS7dQQ+du9uj
-	55jxFAd3uuV615wIK+f//5e1BKAhq7lFlMe2ZsaoKQ==
-X-Received: by 2002:a05:7300:f14e:b0:386:d917:8d8a with SMTP id 5a478bee46e88-386d91794ecmr23942094eec.27.1796296375822;
-        Thu, 03 Dec 2026 03:12:55 -0800 (PST)
-Return-Path: <hprajapati@mvista.com>
-Received: from MVIN00013.mvista.com ([103.250.136.170])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38747a7067asm6226938eec.12.2026.12.03.03.12.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:12:55 -0800 (PST)
-From: Hitendra Prajapati <hprajapati@mvista.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Hitendra Prajapati <hprajapati@mvista.com>
-Subject: [scarthgap][PATCHv2] curl: fix for CVE-2026-8458
-Date: Thu,  3 Dec 2026 16:42:45 +0530
-Message-ID: <20261203111245.26313-1-hprajapati@mvista.com>
-X-Mailer: git-send-email 2.50.1
+ dkim=pass header.i=@axis.com header.s=selector1 header.b=jv3cYDXx;
+ spf=pass (domain: axis.com, ip: 52.101.69.61, mailfrom: ola.x.nilsson@axis.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Dsf5kdjGYq+r9IrCPLVpf3XRz/wGADC+meC+2Dk6GAih9F2RmuKPyK0uyGe6MMs8BNATN7hmojSh8sEHbBBN4+1NJwrWxjud1+ta90/ze0G6/xpcORlZIZ1Zw0VxFxXSucwHSDGuaZRMnWxoT8GzWi9VSJvzgtg3u7Ib1uQ7E1PYLguR4dS1SnH0SS1f/OcZxFBhPx/6TGnkP/6oAsiGE/ByFFq81gmw5hzWbw07UTPy9uE8Xp/H3tgoblKZMoJ7b89Vu5RGssc+Ii0McA2UDRm8YvncUzBbGSWoFrBuyggMXH+Z4OcyAQpqR6ACV7FAPlbWha8Sr9qaNIrOGuWwbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lyzrfGbRHrDlva++UxCj/u0+yQeJqaIpeHzqI9jVgDY=;
+ b=rTuscqKX0rgPAN0FpQhn+nmVz7p1KFPvooZgynFbjeNGpCtv6x0tJTKXGNWfwTAqtqR2wNrkR99LTDznCo8HrpcC2AoW2GVng7u1ZdinsbmcfdwmAyPRxjxT5L7l/jW47k9pA2glniWsZe1c0Pdy99LDJz98ddh48YJqxnMniq5ezPFXLyyUTU9LYpTdZp7zkCvkpSooCNEjoG2b6HxJVm1Ss765tlfPs+BcijLUHyld954diOj+ypTa3oxj95xEx8Z+trTYneqWQtlWB6GLTGLn93uXx4sPfWRRxqZ6BKsWSVYEE8R3mhZ7TxSTmk5xMYHrDGJhVo1SUg+5CwndfQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
+ smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
+ header.from=axis.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lyzrfGbRHrDlva++UxCj/u0+yQeJqaIpeHzqI9jVgDY=;
+ b=jv3cYDXxcXkTwnt77aIvc0GzPh+HYxWF5qw59fVD+1Qc7rXvMLzA7yAI4PqdgUzE5YIWgw5H0ksGAASeQc6siaf/Q3ywwzEDy4NUhR8xJsUPFjgovliCtMvrvUyi2agKRpuoP4rGJw4R3LLC6MwLmlDwycmtZXFno+j71pAOnnI=
+Received: from PR3P189CA0018.EURP189.PROD.OUTLOOK.COM (2603:10a6:102:52::23)
+ by BR0PR02MB390536.eurprd02.prod.outlook.com (2603:10a6:2c8:3f::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 11:16:12 +0000
+Received: from ZR1PEPF0000E462.eurprd04.prod.outlook.com
+ (2603:10a6:102:52:cafe::85) by PR3P189CA0018.outlook.office365.com
+ (2603:10a6:102:52::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 11:16:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ ZR1PEPF0000E462.mail.protection.outlook.com (10.167.241.52) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 11:16:10 +0000
+Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail11w.axis.com
+ (10.20.40.11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Thu, 3 Dec
+ 2026 12:16:09 +0100
+Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
+ (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Thu, 3 Dec
+ 2026 12:16:09 +0100
+Received: from se-intmail01x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Thu, 3 Dec 2026 12:16:09 +0100
+Received: from pc58073-2410 (pc58073-2410.se.axis.com [10.88.67.1])
+	by se-intmail01x.se.axis.com (Postfix) with ESMTP id A4B3E4924;
+	Thu,  3 Dec 2026 12:16:09 +0100 (CET)
+From: Ola x Nilsson <ola.x.nilsson@axis.com>
+To: <olani@axis.com>
+CC: <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core] [PATCH] gstreamer1.0-plugins-base: Set explicit
+ OpenGL Meson selectors
+In-Reply-To: <20261203095132.1758043-1-olani@axis.com>
+References: <20261203095132.1758043-1-olani@axis.com>
+User-Agent: mu4e 1.12.13; emacs 32.0.50
+Date: Thu, 3 Dec 2026 12:16:09 +0100
+Message-ID: <jwqecbywr5y.fsf@axis.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Return-Path: Ola.x.Nilsson@axis.com
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E462:EE_|BR0PR02MB390536:EE_
+X-MS-Office365-Filtering-Correlation-Id: b86c1313-fd07-4477-58bb-08df512ed586
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|4022899009|10067099003|56012099006|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261028144727099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|13003099007;
+X-Microsoft-Antispam-Message-Info: Jdchag1bhUk6mnXKK4lltPZyGTFKbdvwJmlg3UEMEdOlCCqm0r6vJcNnHmPKpDHs8L15Q9h/YcAmbX2uBJLtvrUUWw0BCLFy465M/kdXdgkJG/Xqp5WaQKJ2BVM1Vc3SMoMEDYZfP1UaD6h9whZteIwA1r6zwHbMuDCd6mKlfz4zFP3DEwMe2yK8h6SZYKINfNJQNirxd9Y8pJiSAobZfPLWPECbrj40wRCK41yaR4Hl87QE2mSuuG+8CQlvmE/ZwZ95Y9xhzKZNyLDrlLfIsbjGjOegpkP6mJ8UUUYAMfiO7dHe+zNqBlZt1BXWgaMIIJbfWJ02JLZyciHf+hMyMRal0ROqjPJa2hbnc43W0z8vizMSzQDoU2LgF8bReIV+oZgRGRSkQrMftqx6St1OSX0WyalC52puhoa4c7CK1oeXUuqTvdFQvX+K48DDDp2uMNRIRqcKXV7AAv4rdc/8nt9sdKHMSfuXp1AqQ73XpF3Wimi9TDiPWko6U0K+D0rTS4UI7uaRJ9XrJxv4WXYJ2M+87jT1YHEXSPTWn5dgl7ejnSBDIaetdgNm9Uq9VNpVr+AA7YTmTpcHbsp4UycDdn4yC3ddxdxVBbJo/RH7oPg+5vbjnB7FrBsUwA1PBrO/xhEVbOwaSw2bu/fB3C1lUQ==
+X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(4022899009)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: YUf8J+t/OJQzNdUnjkxuDVyeVulUmKRaTYYnAifBuegiAKxCag8I9Dln2KFJeSDPwmlgoapYmlKOIvem3WJVptWizxY8EPXwqBef4oTGKFYtizEV97RRai9LSBEfRZyp4q1iwOAkj0VluFdowPw35IeN1GDWXejxt2ELaVURmYFoZPWNAWQ9PC7Mzei9kGnZx0BZ7742Pmd8/0BBSigJoF73TQ2AFb+BoxVjI4Hcc6sigQ7WCkIhsvnRTeWypsTzz63Xqpay7pKImyKxc/hby+uFoavFYvQQ1r4tSQxUxJwW6Dy2Isy3CpIgiLlwarBZ3MsqJY4Ze83DlkTbIfiBByVh3E76lLyIOdDpEYSjiqFdJqnIPdIaDlMlIWJ67l/VYZemsrXkB2YfEp3HkQuGTip7QZsdEAZyzk6q2adzYAJV9L5YcYK0MnONJlK4faco
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 11:16:10.2098
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b86c1313-fd07-4477-58bb-08df512ed586
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E462.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR02MB390536
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 11:13:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251884
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 11:16:18 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251885
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-Pick the patch from [1], also referenced in the Redhat report [3] and
-Redhat fix for curl-7.76.1-44.el9_9.1.src.rpm shown in [4].
 
-[1] https://github.com/curl/curl/commit/5e99b73cf441d9c369768b9cd48b5389b9a2503d
-[2] https://security-tracker.debian.org/tracker/CVE-2026-8458
-[3] https://access.redhat.com/security/cve/cve-2026-8458
-[4] https://access.redhat.com/errata/RHSA-2026:100686
+I must admit I have not done any meaningful testing on this apart from
+building.  It should maybe have been an RFC.
 
-Remove CVE_STATUS for this CVE.
+I ran into problems where downstream recipes would not compile because
+the generated pc-files would refer to libdrm which was not included in
+their sysroot.  Not sure how that could happen.
 
-Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
----
- .../curl/curl/CVE-2026-8458.patch             | 118 ++++++++++++++++++
- meta/recipes-support/curl/curl_8.7.1.bb       |   2 +-
- 2 files changed, 119 insertions(+), 1 deletion(-)
- create mode 100644 meta/recipes-support/curl/curl/CVE-2026-8458.patch
+I'd say that having deterministic configuration is the right thing.
+gstreamer1.0-plugin-base has a lot of options that default to 'auto',
+and the PACKAGECONFIGs interact in complicated ways.
 
-diff --git a/meta/recipes-support/curl/curl/CVE-2026-8458.patch b/meta/recipes-support/curl/curl/CVE-2026-8458.patch
-new file mode 100644
-index 0000000000..97e07431bf
---- /dev/null
-+++ b/meta/recipes-support/curl/curl/CVE-2026-8458.patch
-@@ -0,0 +1,118 @@
-+From ebefa482235931dd30fb27ee1398572b2a2caf0e Mon Sep 17 00:00:00 2001
-+From: RHEL Packaging Agent <redhat-ymir-agent@redhat.com>
-+Date: Wed, 29 Jul 2026 11:59:24 +0000
-+Subject: [PATCH] creds: add sasl service name
-+
-+The SASL service name, used in authentication, is part of curl's credentials
-+when authenticating to a server/proxy. Store it on the connection and compare
-+it during connection reuse to prevent connections authenticated with one
-+service name from being reused when a different service name is requested.
-+
-+Adapted from upstream commit 5e99b73cf441d9c369768b9cd48b5389b9a2503d for
-+curl 7.76.1.
-+
-+Closes #21585
-+
-+CVE: CVE-2026-8458
-+Upstream-Status: Backport [https://github.com/curl/curl/commit/5e99b73cf441d9c369768b9cd48b5389b9a2503d]
-+Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
-+---
-+ lib/url.c     | 31 ++++++++++++++++++++++++++++---
-+ lib/urldata.h |  4 ++++
-+ 2 files changed, 32 insertions(+), 3 deletions(-)
-+
-+diff --git a/lib/url.c b/lib/url.c
-+index 9e1ca03..acc508c 100644
-+--- a/lib/url.c
-++++ b/lib/url.c
-+@@ -589,6 +589,10 @@ static void conn_free(struct Curl_easy *data, struct connectdata *conn)
-+   Curl_safefree(conn->sasl_authzid);
-+   Curl_safefree(conn->options);
-+   Curl_safefree(conn->oauth_bearer);
-++  Curl_safefree(conn->sasl_service);
-++#ifndef CURL_DISABLE_PROXY
-++  Curl_safefree(conn->proxy_sasl_service);
-++#endif
-+   Curl_safefree(conn->host.rawalloc); /* host name buffer */
-+   Curl_safefree(conn->conn_to_host.rawalloc); /* host name buffer */
-+   Curl_safefree(conn->hostname_resolve);
-+@@ -1139,7 +1143,8 @@ ConnectionExists(struct Curl_easy *data,
-+       if(Curl_timestrcmp(needle->user, check->user) ||
-+          Curl_timestrcmp(needle->passwd, check->passwd) ||
-+          Curl_timestrcmp(needle->sasl_authzid, check->sasl_authzid) ||
-+-         Curl_timestrcmp(needle->oauth_bearer, check->oauth_bearer)) {
-++         Curl_timestrcmp(needle->oauth_bearer, check->oauth_bearer) ||
-++         Curl_timestrcmp(needle->sasl_service, check->sasl_service)) {
-+         /* one of them was different */
-+         continue;
-+       }
-+@@ -1222,7 +1227,8 @@ ConnectionExists(struct Curl_easy *data,
-+        partway through a handshake!) */
-+     if(wantNTLMhttp) {
-+       if(Curl_timestrcmp(needle->user, check->user) ||
-+-         Curl_timestrcmp(needle->passwd, check->passwd)) {
-++         Curl_timestrcmp(needle->passwd, check->passwd) ||
-++         Curl_timestrcmp(needle->sasl_service, check->sasl_service)) {
-+ 
-+         /* we prefer a credential match, but this is at least a connection
-+            that can be reused and "upgraded" to NTLM if it does
-+@@ -1253,7 +1259,9 @@ ConnectionExists(struct Curl_easy *data,
-+       if(Curl_timestrcmp(needle->http_proxy.user,
-+                          check->http_proxy.user) ||
-+          Curl_timestrcmp(needle->http_proxy.passwd,
-+-                         check->http_proxy.passwd))
-++                         check->http_proxy.passwd) ||
-++         Curl_timestrcmp(needle->proxy_sasl_service,
-++                         check->proxy_sasl_service))
-+         continue;
-+     }
-+     else if(check->proxy_ntlm_state != NTLMSTATE_NONE) {
-+@@ -2455,6 +2463,15 @@ static CURLcode create_conn_helper_init_proxy(struct Curl_easy *data,
-+       goto out;
-+   }
-+ 
-++  if(data->set.str[STRING_PROXY_SERVICE_NAME]) {
-++    conn->proxy_sasl_service =
-++      strdup(data->set.str[STRING_PROXY_SERVICE_NAME]);
-++    if(!conn->proxy_sasl_service) {
-++      result = CURLE_OUT_OF_MEMORY;
-++      goto out;
-++    }
-++  }
-++
-+   /*************************************************************
-+    * Detect what (if any) proxy to use
-+    *************************************************************/
-+@@ -3533,6 +3550,14 @@ static CURLcode create_conn(struct Curl_easy *data,
-+     }
-+   }
-+ 
-++  if(data->set.str[STRING_SERVICE_NAME]) {
-++    conn->sasl_service = strdup(data->set.str[STRING_SERVICE_NAME]);
-++    if(!conn->sasl_service) {
-++      result = CURLE_OUT_OF_MEMORY;
-++      goto out;
-++    }
-++  }
-++
-+ #ifdef USE_UNIX_SOCKETS
-+   if(data->set.str[STRING_UNIX_SOCKET_PATH]) {
-+     conn->unix_domain_socket = strdup(data->set.str[STRING_UNIX_SOCKET_PATH]);
-+diff --git a/lib/urldata.h b/lib/urldata.h
-+index 4fc595a..e4293a2 100644
-+--- a/lib/urldata.h
-++++ b/lib/urldata.h
-+@@ -840,6 +840,10 @@ struct connectdata {
-+   char *options; /* options string, allocated */
-+   char *sasl_authzid;     /* authorization identity string, allocated */
-+   char *oauth_bearer; /* OAUTH2 bearer, allocated */
-++  char *sasl_service; /* SASL service name, allocated */
-++#ifndef CURL_DISABLE_PROXY
-++  char *proxy_sasl_service; /* proxy SASL service name, allocated */
-++#endif
-+   struct curltime now;     /* "current" time */
-+   struct curltime created; /* creation time */
-+   struct curltime lastused; /* when returned to the connection cache */
-+-- 
-+2.50.1
-+
-diff --git a/meta/recipes-support/curl/curl_8.7.1.bb b/meta/recipes-support/curl/curl_8.7.1.bb
-index 4f6ffbbed5..c99dde2fd5 100644
---- a/meta/recipes-support/curl/curl_8.7.1.bb
-+++ b/meta/recipes-support/curl/curl_8.7.1.bb
-@@ -50,6 +50,7 @@ SRC_URI = "https://curl.se/download/${BP}.tar.xz \
-            file://CVE-2026-92388-2.patch \
-            file://CVE-2026-87864.patch \
-            file://CVE-2026-7168.patch \
-+           file://CVE-2026-8458.patch \
-            "
- 
- SRC_URI:append:class-nativesdk = " \
-@@ -67,7 +68,6 @@ CVE_STATUS[CVE-2025-5025] = "${@bb.utils.contains('PACKAGECONFIG', 'openssl', 'n
- CVE_STATUS[CVE-2025-10966] = "${@bb.utils.contains('PACKAGECONFIG', 'openssl', 'not-applicable-config: applicable only with wolfssl','unpatched',d)}"
- CVE_STATUS[CVE-2026-8924] = "not-applicable-config: public suffix list support is disabled by the recipe with --without-libpsl"
- CVE_STATUS[CVE-2026-10536] = "${@bb.utils.contains('PACKAGECONFIG', 'nghttp2', 'unpatched', 'not-applicable-config: applicable only with HTTP/2', d)}"
--CVE_STATUS[CVE-2026-8458] = "${@bb.utils.contains('PACKAGECONFIG', 'krb5 negotiate-auth', 'unpatched', 'not-applicable-config: applicable only with GSS-API-backed Negotiate authentication', d)}"
- CVE_STATUS[CVE-2026-9547] = "not-applicable-config: vulnerable libssh backend is not enabled by the recipe"
- CVE_STATUS[CVE-2026-82209] = "not-applicable-config: public suffix list support is disabled by the recipe with --without-libpsl"
- CVE_STATUS[CVE-2026-12064] = "${@bb.utils.contains('PACKAGECONFIG', 'libssh2', 'unpatched', 'not-applicable-config: SCP/SFTP support is not enabled in PACKAGECONFIG', d)}"
--- 
-2.50.1
+I do not have access to any autobuilder instance, but any tips on how I
+can do further testing on this change would be appreciated.
 
+/Ola
+
+On Thu, Dec 03 2026, Ola x Nilsson via openembedded-core wrote:
+
+> From: Ola x Nilsson <olani@axis.com>
+>
+> The x11 and opengl PACKAGECONFIGs pulls more or less the same
+> dependencies.  When -Dgl_api, -Dgl_platform and -Dgl_winsys are left
+> unset, Meson may autodetect and enable OpenGL support even if only x11
+> PACKAGECONFIG is selected.
+>
+> Pass explicit empty selector lists for GL API, platform and winsys
+> when none are configured, so Meson does not autodetect them.
+>
+> This may disable GL integration in configurations where it was
+> previously enabled via autodetection.
+>
+> AI-Generated: Uses GitHub Copilot
+> Signed-off-by: Ola x Nilsson <olani@axis.com>
+> ---
+>  .../gstreamer/gstreamer1.0-plugins-base_1.28.9.bb            | 5 +----
+>  1 file changed, 1 insertion(+), 4 deletions(-)
+>
+> diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0-plugins-base_1.28.9.bb b/meta/recipes-multimedia/gstreamer/gstreamer1.0-plugins-base_1.28.9.bb
+> index 0f7044b7ad..66d1c0c0ca 100644
+> --- a/meta/recipes-multimedia/gstreamer/gstreamer1.0-plugins-base_1.28.9.bb
+> +++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0-plugins-base_1.28.9.bb
+> @@ -88,9 +88,6 @@ def get_opengl_cmdline_list(switch_name, options, d):
+>          for option in options.split():
+>              if bb.utils.contains('PACKAGECONFIG', option, True, False, d):
+>                  selected_options += [option]
+> -    if selected_options:
+> -        return '-D' + switch_name + '=' + ','.join(selected_options)
+> -    else:
+> -        return ''
+> +    return '-D' + switch_name + '=' + ','.join(selected_options)
+>  
+>  CVE_PRODUCT += "gst-plugins-base"
+>
+>
+> -=-=-=-=-=-=-=-=-=-=-=-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#251881): https://lists.openembedded.org/g/openembedded-core/message/251881
+> Mute This Topic: https://lists.openembedded.org/mt/122570714/3618480
+> Group Owner: openembedded-core+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [ola.x.nilsson@axis.com]
+> -=-=-=-=-=-=-=-=-=-=-=-
