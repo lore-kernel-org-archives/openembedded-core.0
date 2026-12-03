@@ -1,297 +1,162 @@
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2187.1796328382578523822
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2709.1796329865772671426
  for <openembedded-core@lists.openembedded.org>;
- Thu, 03 Dec 2026 12:06:23 -0800
+ Thu, 03 Dec 2026 12:31:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@baylibre.com header.s=google header.b=ENvD0+lj;
- spf=pass (domain: baylibre.com, ip: 209.85.128.43, mailfrom: ddrake@baylibre.com)
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso11712825e9.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 12:06:22 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=PsuKJtFj;
+ spf=pass (domain: konsulko.com, ip: 74.125.224.49, mailfrom: tim.orling@konsulko.com)
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67db35e7953so236070d50.0
+        for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 12:31:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796329865; cv=none;
+        d=google.com; s=arc-20260327;
+        b=i4oGY/4fMgItYF3LudnAD1wXG05r6jdc+pHvq0HRiJZs2hIaJ1LdZv5B+8PzBnFA31
+         h7MEQOhqXwvzwmkT5oZbrP7gJUGF/JgsDDBdBD1NfUbpaurTPvEt+1pxc7U7FioMHuQj
+         ja35NfDvy3QPJyOrH6tDm6gan5ZAoogrXYIfLjjnnRe9g2CQecPrhZRe4Qwb+wayvnWl
+         Sa2UxoxVJBsRUOFwbSqqh6t1TQ0B7IsmbTxYxZ63YBab3BU0LhL0Ptg2bfp5UDq8RtBd
+         2YlmJdGxqJbr/wqjDDJCkR4BwpNCDaqubwHYu0a/HXgBEMXSYQUlFJ0GziZMMvlo4/kt
+         bnVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=BAFki/bVF5idz60dW55PVC4e57QOC1FE6JH4D+toIDM=;
+        fh=bCrKOHXN0t5aGNtAKOcpkTbIP7KjR5hkMcIFk6QQ7I4=;
+        b=jLyhD7+PGy8jIvLipy09JeiPGBLGR6YhuaZAkhK6z5xqzjGZKQhp6hhbzOwqmhhJ0A
+         BcK3EvrrGOrEvJfw1PQ7HY2iOIppgvFhRcKBkSeHm9OPNnb4gzCUi2aIJ5NmY33IjsdF
+         vZiDEurR+K9Bq72l+sNA6ga6e9CqA5yCbu3su3xPhl5CGLqydoxqiQOPIsQZyjVZMrcs
+         epNmVOYRlo4uTMb+kfCFBgnbAN4tnn1/1xZeOEmDwQawIF5SluU3EHTBWihbu7Ro5pM3
+         OYGws5PoVoOsx5WFEyDNhJmPlK5ehAZLT7kIU/DGzZQ45It77oz8Lm06onUxk85JWADt
+         Ah6w==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796328381; x=1796933181; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ii67D5s8m+Mg8FLhROK6ClEcabJuWjEC6TDADQc6lkA=;
-        b=ENvD0+ljCRv7vobRKIwLYEFV/qlk+MqXo0XL4NUX1mZXTfY2qvOLZjXppWMB2OddIM
-         F0m0RRQU45jP132O4mWHhUbrvglfjbMBYmrp9h82ee773hwjv1YQZ6BDdJAx02D9Zasc
-         KlT9zQL98oxTPLSoju1O7WTHhud8jZ1F/5rQHc3c+cKdUGb/QCDI8ERvdWZXwdy4O9iB
-         nvs/TeSpvzNVu8Q50xlKclcqva9og24IRlKWK4ShC698KX7uHICOscRDLBTSdmMhivUT
-         7u82o3mxcZMHTbKFcsWu55AiO5uiVck1JmoH0UiEBhvojNzG26LMY5ECvOQ8Gd+VsoY0
-         eqrQ==
+        d=konsulko.com; s=google; t=1796329865; x=1796934665; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BAFki/bVF5idz60dW55PVC4e57QOC1FE6JH4D+toIDM=;
+        b=PsuKJtFjCOax8qLhitLFJ/wpQ4PNETANntSrEjSf1UuVrLxlJDSzYNQIw+DLckG2u3
+         xC1+Y6/7i1huH07lTT+gIO+bqP3FlxSDrc9LrzwnG3A7QPv3EkSVDhGDBPA04pY9GQdn
+         fgTrScMnN9G6gPM4Ynl53ptTeEQmLPNqEKX2w=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328381; x=1796933181;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ii67D5s8m+Mg8FLhROK6ClEcabJuWjEC6TDADQc6lkA=;
-        b=QgfiaMSOZtCQE8xcEDhyHc1oAjIJ5OeJMJx7s0s2B4gFSRBbhjDWkNNkdssUuSGwo+
-         xp8uWCWqfQrJNgfcQlGhavy8e3rjLqFW1CQFKd0V4bmhsNtTQ/f/YjKMLoyqPxaiTvXP
-         /47slt2FENURW1GBEtZ5ZZDgpRwhTSUq8kH8gQicPUAoFN5kkUEanrQgvpEmYupHphoA
-         SrFYehkV+S9SbuGxTn0xxNS0PTuuZUws0N2nMQ7eO1n0FCjoMPTsWTmgju9Eecex/adA
-         PYOe47+bCcFkhWFWz8F89hJ3b/+j1+AiH8E7mbEKERCfdorp/5lbu3tX8bkcqarMXsi0
-         bWMg==
-X-Gm-Message-State: APuU4Z+N6jjcaZXnj8cEeI03CNjP78iav8vNeD0vqJBPq4zSpF9gABXL
-	iIeBlhKw5cekvvOxZJYFTj0C5CJer9XAEXcwpJaMPsphuqzLOYAWhbQNJtkyYfmpNR49JfCajD7
-	T8yDfWg8=
-X-Gm-Gg: AZFdTZf/dXqlsCxj4jL8pmlH1S3aJcOezagrYEfL8piBxpF/pLTpyHoNo+0zNkFS7t7
-	+nOckeceS+6Ibi2r/9XwQQvRx3B+3z+W+jHIpc3Bcp7VRUnnH/qf7Acq6qiVvLdr5wmQV65IvSn
-	Yt+k1Qx38Y20f2k8igytBPgkYJ7uLM60xRanbr1k+EOoqVJyLTR7TVOI5NmBqvf6e63wapDcHX+
-	200e87X+0bWVvY81Gq5mB6Q9dOqTs036Can6TkbQldc/IezYCTYrF3pyLbaeCFVZMMrXUwfWq11
-	gQiwxoOztq4Lpe7et2UQxQeapIXTC9hot9FTw3C/FqXMfbd5wkdCdU74HoggsVgPmUtDTLLACuM
-	viHoKBDQ+RSca4fdXgg2o7oXrVSs0UDpUFyAUjC+i9FQzTs1bmUOXK6zqllyCYXkmgT393MI3E6
-	Ae79m0LbfZy7C+vx+jodMfW/vxu9NOlVgvWCaUmzWUm6pNLLiwEWM00SRyNG30ebl7mgal13joT
-	QwkDp367j/m49b9m6dz/U8qxUpJOO9jA7rY2BtRF8GMfoWucbg3Oys7NfR3PpHV1k8jg8TbnZEQ
-	9loqNU66/ZVk8CHpk65SLh032P5CKf+ePr9tGFVP65bkX1vl8i9qmuY97vN0spqtlwFdmxy/oRe
-	8BGE=
-X-Received: by 2002:a05:600c:5397:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bbe19647f2mr59078805e9.1.1796328380689;
-        Thu, 03 Dec 2026 12:06:20 -0800 (PST)
-Return-Path: <ddrake@baylibre.com>
-Received: from numbers.tailscale.baylibre.com ([2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm89535215e9.15.2026.12.03.12.06.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 12:06:20 -0800 (PST)
-From: Daniel Drake <ddrake@baylibre.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>,
-	Ross Burton <ross.burton@arm.com>,
-	Daniel Drake <ddrake@baylibre.com>
-Subject: [PATCH v2] mesa,mesa-tools-native: upgrade 26.2.4 -> 26.3.1
-Date: Thu,  3 Dec 2026 20:05:28 +0000
-Message-ID: <20261203200616.271000-1-ddrake@baylibre.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796329865; x=1796934665;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BAFki/bVF5idz60dW55PVC4e57QOC1FE6JH4D+toIDM=;
+        b=BLIdlABVE9zj3POlh+kmo16rxrXbDa5PeefZ5U+JTTASBxEZ7mx1c0s4uFFQMvs3Pc
+         zIBbPSRSQZrZJWJfGYNdaf9mseNWZV3qtyDeQKfRoOUNTvcGTB/ygfpLk+QQAzC7zKlR
+         TJpus9VroZQPCrL/6F+PWDURHtdHBmX2/Tmh1hNm1Hgvs5n0QTelnJbhaBwAazM1eAkP
+         DOQlQJjHY/pGuYiwzhzNw40pktu+patET0v/5xzZbO1n0aoBcEVvAFQVKwSrT3NioBPc
+         pe4V8LweBJ9rtNS0fSsvC5A7gn2Gr5T/0jr0Gs990d5xIU+X8wbcQEGAvXKvxoz8W8T6
+         Nu6Q==
+X-Gm-Message-State: APuU4Z8q+YeJbf6fvj6l87T+PfymBGXqtUOlwsLYtQyXKfuqZ2xReAtg
+	71SWoyg7eZ3TlwfjxWAnwxfImTMill8LNwG+Djfh7IIr1F6Twu7UeSihU9j7dTRhOjjS2ssid0l
+	y/v5irxKsenq+rNUCTvhia+/oExjPq5te9gvoCVEkZg==
+X-Gm-Gg: AZFdTZdwBntFMx9/U5Peh9uVbPWxkIJMKfT5+Q4h9owkHoXGdCfZ2P7V4GXfHQ2QM7J
+	IGJZaw5LG4hSiJTO01qdZAN2rDEgXrF3sWTjLQFF8VLcBrLW4U+3t+gDr4/UNlAb7IIva2w9p3I
+	vOB02NVIn7naS0vN3JvJZH2NSdARXXLbdrn5IWwMpIuqUBzCIABtDJF1+RDUHr3RiQBQ06UXBTc
+	HRMKiEwf36oxM7GCwCXu1F1pAB5jf7hhzxaKnp8EO3+/kX9/Jc3MeMAlWOtX4gw6z0IWMRpFkAR
+	ICwolOEtpJxX9pzLJMXYV22c1+q4U8zfirPuAbftbj1vePHpd2dLWONUWrQEV1WYOnPTGxkK4wv
+	O+/TJtn52IDnwKE9r3IC0ApCJL3s7bKN/4Rq6HoR4nGbFhbBVZY9BvLEUaQp1tjYiJYV1UVEtam
+	267gKkcvtJEASwaabw5g==
+X-Received: by 2002:a05:690e:bc8:b0:67e:4603:e7d5 with SMTP id
+ 956f58d0204a3-67e4603ed28mr10965738d50.104.1796329864911; Thu, 03 Dec 2026
+ 12:31:04 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201034910.25521-1-tim.orling@konsulko.com>
+ <20261201034910.25521-3-tim.orling@konsulko.com> <E28AA51F-1DA4-4C8E-8E09-37CE0FF3EF24@arm.com>
+In-Reply-To: <E28AA51F-1DA4-4C8E-8E09-37CE0FF3EF24@arm.com>
+From: Tim Orling <tim.orling@konsulko.com>
+Date: Thu, 3 Dec 2026 12:30:53 -0800
+X-Gm-Features: Aa3M54p4KITekbNyQvpG9cIwdZ8IHe5ukinCE034dIjvnGy29Z0OA_8gd5RZj2I
+Message-ID: <CAOyo-87awth=xt68zFnTHjvbanc3L4Q2t0iHuobtkndsw3fWrw@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH 2/7] licensecheck: add recipe
+To: Ross Burton <Ross.Burton@arm.com>
+Cc: "openembedded-core@lists.openembedded.org" <openembedded-core@lists.openembedded.org>, 
+	Bruce Ashfield <bruce.ashfield@gmail.com>
+Content-Type: multipart/alternative; boundary="0000000000007f76d20661c0a3d5"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 20:06:25 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251915
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 20:31:15 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251916
 
-Release notes:
-https://docs.mesa3d.org/relnotes/26.3.0.html
-https://docs.mesa3d.org/relnotes/26.3.1.html
+--0000000000007f76d20661c0a3d5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The Venus (virtio) Vulkan driver now requires venus-protocol 1.1.3
-instead of carrying the protocol headers in-tree.
+On Thu, Dec 3, 2026 at 9:21=E2=80=AFAM Ross Burton <Ross.Burton@arm.com> wr=
+ote:
 
-Removed patches, included in 26.3:
-* 0001-addrlib-avoid-builtin_cpu_supports-for-avx2-detecti.patch
-  (part of 265a2d4f0f8 "amd: import addrlib v10.9")
-* 0001-gallivm-adapt-for-JITLink-in-LLVM-23.patch
-  (aac5108bbfa "gallivm: adapt for JITLink in LLVM 23")
+> On 1 Dec 2026, at 03:49, Tim Orling via openembedded-core <tim.orling=3D
+> konsulko.com@lists.openembedded.org> wrote:
+> > Add licensecheck 0.3.1, the license detection library that pkg.go.dev
+> > uses, for go-mod-update-modules. main.go is a small front end that
+> > prints, as JSON, the licenses found in each file and how much of the
+> > file they cover.
+>
+> licensecheck 0.3.1 was released six years ago and upstream hasn=E2=80=99t=
+ had any
+> commits in four years.  Is this really the best choice here?
+>
+> This is one of the reasons I delayed sending this patch series out. I hav=
+e
+not found another tool. This series worked and allowed me to build Caddy (
+https://git.openembedded.org/meta-openembedded-contrib/log/?h=3Dtimo/caddy)
+which was my motivation. It felt wrong to add a recipe like Caddy, which is
+clearly a webserver, into meta-virtualization -- where the go tooling
+works. Not that meta-virtualization uses licensecheck, that was Claude
+"helping".
 
-Removed patches, no longer needed:
-* 0001-src-intel-compiler-jay-jay_ir.h-do-not-used-typed-en.patch
-  The jay_predication typed enum is gone and the upstream code now
-  compiles fine with gcc 12.
 
-Tested-by: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
-Signed-off-by: Daniel Drake <ddrake@baylibre.com>
----
- ...uiltin_cpu_supports-for-avx2-detecti.patch | 55 -------------------
- ...gallivm-adapt-for-JITLink-in-LLVM-23.patch | 51 -----------------
- ...er-jay-jay_ir.h-do-not-used-typed-en.patch | 36 ------------
- meta/recipes-graphics/mesa/mesa.inc           | 12 ++--
- 4  files changed, 6 insertions(+), 148 deletions(-)
- delete mode 100644 meta/recipes-graphics/mesa/files/0001-addrlib-avoid-builtin_cpu_supports-for-avx2-detecti.patch
- delete mode 100644 meta/recipes-graphics/mesa/files/0001-gallivm-adapt-for-JITLink-in-LLVM-23.patch
- delete mode 100644 meta/recipes-graphics/mesa/files/0001-src-intel-compiler-jay-jay_ir.h-do-not-used-typed-en.patch
+> If we find a tool that can do decent license detection then ideally we ca=
+n
+> use it in all the packaging tools, and delete all of our custom code.
+>
+> Agreed. I wish I knew of a good candidate. I would also say we can "write=
+"
+these tools with AI now, but that's a different flame war.
 
-v2: use += instead of :append (Ross); retitle as mesa,mesa-tools-native (Venky)
 
-diff --git a/meta/recipes-graphics/mesa/files/0001-addrlib-avoid-builtin_cpu_supports-for-avx2-detecti.patch b/meta/recipes-graphics/mesa/files/0001-addrlib-avoid-builtin_cpu_supports-for-avx2-detecti.patch
-deleted file mode 100644
-index 2b30c1b5c7..0000000000
---- a/meta/recipes-graphics/mesa/files/0001-addrlib-avoid-builtin_cpu_supports-for-avx2-detecti.patch
-+++ /dev/null
-@@ -1,55 +0,0 @@
--From b00409956cd1a58f1c676de9cbfd2c688ca3fc9f Mon Sep 17 00:00:00 2001
--From: Khem Raj <khem.raj@oss.qualcomm.com>
--Date: Thu, 13 Aug 2026 00:00:00 +0000
--Subject: [PATCH] addrlib: avoid __builtin_cpu_supports for avx2 detection
--
--__builtin_cpu_supports("avx2") lowers to a PC-relative reference to the
--libgcc/compiler-rt __cpu_model global. With clang+lld, linking that
--reference into a shared library fails because __cpu_model is treated as
--preemptible there:
--
--  relocation R_X86_64_PC32 cannot be used against symbol '__cpu_model';
--  recompile with -fPIC
--
--Check CPUID directly instead, which avoids the __cpu_model reference
--entirely and works with both GCC and Clang.
--
--Upstream-Status: Submitted [https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/43820]
--Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-----
-- src/amd/addrlib/src/core/addrswizzlersimd.h | 15 ++++++++++++++-
-- 1 file changed, 14 insertions(+), 1 deletion(-)
--
--diff --git a/src/amd/addrlib/src/core/addrswizzlersimd.h b/src/amd/addrlib/src/core/addrswizzlersimd.h
--index fd53e40..ce30204 100644
----- a/src/amd/addrlib/src/core/addrswizzlersimd.h
--+++ b/src/amd/addrlib/src/core/addrswizzlersimd.h
--@@ -57,6 +57,8 @@
-- #if ADDR_HAS_AVX2
-- #if _MSC_VER
-- #include <Windows.h>
--+#else
--+#include <cpuid.h>
-- #endif
-- #include <immintrin.h>
-- 
--@@ -85,7 +87,18 @@ static inline bool CpuSupportsAvx2() {
-- #if _MSC_VER
--     return IsProcessorFeaturePresent(PF_AVX2_INSTRUCTIONS_AVAILABLE);
-- #elif defined(__GNUC__)
---    return __builtin_cpu_supports("avx2");
--+    // __builtin_cpu_supports() lowers to a PC-relative reference to the
--+    // libgcc/compiler-rt __cpu_model global, which some clang+lld
--+    // configurations reject when linking into a shared library (the
--+    // symbol is treated as preemptible: "relocation R_X86_64_PC32 cannot
--+    // be used against symbol '__cpu_model'"). Check CPUID directly instead.
--+    unsigned int eax, ebx, ecx, edx;
--+    if (__get_cpuid_max(0, nullptr) < 7)
--+    {
--+        return false;
--+    }
--+    __cpuid_count(7, 0, eax, ebx, ecx, edx);
--+    return (ebx & bit_AVX2) != 0;
-- #else
-- #error "What platform is this?"
-- #endif
-diff --git a/meta/recipes-graphics/mesa/files/0001-gallivm-adapt-for-JITLink-in-LLVM-23.patch b/meta/recipes-graphics/mesa/files/0001-gallivm-adapt-for-JITLink-in-LLVM-23.patch
-deleted file mode 100644
-index 756b68a898..0000000000
---- a/meta/recipes-graphics/mesa/files/0001-gallivm-adapt-for-JITLink-in-LLVM-23.patch
-+++ /dev/null
-@@ -1,51 +0,0 @@
--From cda383625f5d1fd06657fb998b7d1370a7fabd8f Mon Sep 17 00:00:00 2001
--Message-ID: <cda383625f5d1fd06657fb998b7d1370a7fabd8f.1791114851.git.marcel@ziswiler.com>
--From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
--Date: Wed, 30 Sep 2026 14:10:14 +0800
--Subject: [PATCH] gallivm: adapt for JITLink in LLVM 23
--
--In LLVM 23, the ObjectLinkingLayerCreator callback now takes an
--additional memory manager argument.
--
--Adapt for this API change.
--
--This argument eliminates the need to create a InProcessMemoryManager
--by ourselves so a dedicated implementation is added.
--
--Closes: https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16325
--Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
--
--Upstream-Status: Submitted [https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16325]
-----
-- src/gallium/auxiliary/gallivm/lp_bld_init_orc.cpp | 8 ++++++++
-- 1 file changed, 8 insertions(+)
--
--diff --git a/src/gallium/auxiliary/gallivm/lp_bld_init_orc.cpp b/src/gallium/auxiliary/gallivm/lp_bld_init_orc.cpp
--index 09d56e543ee..bc9d7837ecd 100644
----- a/src/gallium/auxiliary/gallivm/lp_bld_init_orc.cpp
--+++ b/src/gallium/auxiliary/gallivm/lp_bld_init_orc.cpp
--@@ -346,6 +346,13 @@ LPJit::LPJit() :jit_dylib_count(0) {
--          .setJITTargetMachineBuilder(std::move(JTMB))
-- #ifdef USE_JITLINK
--          .setObjectLinkingLayerCreator(
--+#if LLVM_VERSION_MAJOR >= 23
--+            /* LLVM 23 added a JITLinkMemoryManager argument, use it as our
--+             * JITLinkMemoryManager. */
--+            [&](ExecutionSession &ES, llvm::jitlink::JITLinkMemoryManager &MM) {
--+               return std::make_unique<ObjectLinkingLayer>(ES, MM);
--+            })
--+#else
-- #if LLVM_VERSION_MAJOR >= 21
--             /* LLVM 21 removed the Triple argument */
--             [&](ExecutionSession &ES) {
--@@ -355,6 +362,7 @@ LPJit::LPJit() :jit_dylib_count(0) {
--                return std::make_unique<ObjectLinkingLayer>(
--                   ES, ExitOnErr(llvm::jitlink::InProcessMemoryManager::Create()));
--             })
--+#endif
-- #else
-- #if LLVM_USE_INTEL_JITEVENTS
--          .RegisterJITEventListener(
---- 
--2.52.0
--
-diff --git a/meta/recipes-graphics/mesa/files/0001-src-intel-compiler-jay-jay_ir.h-do-not-used-typed-en.patch b/meta/recipes-graphics/mesa/files/0001-src-intel-compiler-jay-jay_ir.h-do-not-used-typed-en.patch
-deleted file mode 100644
-index b923c4c1fb..0000000000
---- a/meta/recipes-graphics/mesa/files/0001-src-intel-compiler-jay-jay_ir.h-do-not-used-typed-en.patch
-+++ /dev/null
-@@ -1,36 +0,0 @@
--From ccfa5a6555f6eb035ace12cba1ce3e785a47895f Mon Sep 17 00:00:00 2001
--From: Alexander Kanavin <alex@linutronix.de>
--Date: Sun, 14 Jun 2026 17:42:19 +0200
--Subject: [PATCH] src/intel/compiler/jay/jay_ir.h: do not used typed enum
--
--This is a C23 feature and not supported by gcc < 13, which
--many host distros still have (e.g. Debian 12).
--
--Upstream-Status: Inappropriate [yocto host distro requirements]
--Signed-off-by: Alexander Kanavin <alex@linutronix.de>
-----
-- src/intel/compiler/jay/jay_ir.h | 4 ++--
-- 1 file changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/src/intel/compiler/jay/jay_ir.h b/src/intel/compiler/jay/jay_ir.h
--index 3b819cb..34b8877 100644
----- a/src/intel/compiler/jay/jay_ir.h
--+++ b/src/intel/compiler/jay/jay_ir.h
--@@ -518,7 +518,7 @@ jay_type_is_any_float(enum jay_type t)
--    return jay_base_type(t) == JAY_TYPE_F || jay_base_type(t) == JAY_TYPE_BF;
-- }
-- 
---enum jay_predication : uint8_t {
--+enum jay_predication {
--    /** No predication. */
--    JAY_NOT_PREDICATED = 0,
-- 
--@@ -592,7 +592,7 @@ typedef struct jay_inst {
--    bool decrement_dep:1;
--    uint8_t padding   :1;
-- 
---   enum jay_predication predication;
--+   uint8_t predication;
--    gen_condition conditional_mod;
-- 
--    jay_def cond_flag; /**< conditional flag */
-diff --git a/meta/recipes-graphics/mesa/mesa.inc b/meta/recipes-graphics/mesa/mesa.inc
-index 6ef725c9a7..ee12f66eb8 100644
---- a/meta/recipes-graphics/mesa/mesa.inc
-+++ b/meta/recipes-graphics/mesa/mesa.inc
-@@ -17,15 +17,12 @@ PE = "2"
- SRC_URI = "https://archive.mesa3d.org/mesa-${PV}.tar.xz \
-            file://0001-meson-misdetects-64bit-atomics-on-mips-clang.patch \
-            file://0001-freedreno-don-t-encode-build-path-into-binaries.patch \
--           file://0001-src-intel-compiler-jay-jay_ir.h-do-not-used-typed-en.patch \
-            file://0001-src-util-u_math.c-do-not-use-arm-fpu-instructions-if.patch \
--           file://0001-addrlib-avoid-builtin_cpu_supports-for-avx2-detecti.patch \
--           file://0001-gallivm-adapt-for-JITLink-in-LLVM-23.patch \
-            file://0001-meson-check-TLSDESC-support-with-a-shared-library.patch \
-            "
- 
--SRC_URI[sha256sum] = "bce5f7fbebb934373b86c999a064d52fb5065878dc57f287f95346648ec832e9"
--PV = "26.2.4"
-+SRC_URI[sha256sum] = "4e4e438eac7b840a9383988cbb7c08dad8041da544b9319fc26d319fa7348961"
-+PV = "26.3.1"
- 
- UPSTREAM_CHECK_GITTAGREGEX = "mesa-(?P<pver>\d+(\.\d+)+)"
- 
-@@ -164,7 +161,10 @@ VULKAN_DRIVERS .= "${@bb.utils.contains('PACKAGECONFIG', 'panfrost libclc', ',pa
- VULKAN_DRIVERS .= "${@bb.utils.contains('PACKAGECONFIG', 'gallium-llvm', '${VULKAN_DRIVERS_SWRAST}', '', d)}"
- VULKAN_DRIVERS .= "${@bb.utils.contains('PACKAGECONFIG', 'virtio', '${VULKAN_DRIVERS_VIRTIO}', '', d)}"
- 
--PACKAGECONFIG[vulkan] = "-Dvulkan-drivers=${@strip_comma('${VULKAN_DRIVERS}')}, -Dvulkan-drivers='',glslang-native vulkan-loader vulkan-headers libdrm"
-+VULKAN_DEPS = "glslang-native vulkan-loader vulkan-headers libdrm"
-+VULKAN_DEPS += "${@bb.utils.contains('PACKAGECONFIG', 'virtio', 'venus-protocol', '', d)}"
-+
-+PACKAGECONFIG[vulkan] = "-Dvulkan-drivers=${@strip_comma('${VULKAN_DRIVERS}')}, -Dvulkan-drivers='',${VULKAN_DEPS}"
- PACKAGECONFIG[vulkan-beta] = "-Dvulkan-beta=true,-Dvulkan-beta=false"
- 
- # mesa development and testing tools support, per driver
--- 
-2.56.1
+> Ross
 
+--0000000000007f76d20661c0a3d5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, Dec 3, =
+2026 at 9:21=E2=80=AFAM Ross Burton &lt;<a href=3D"mailto:Ross.Burton@arm.c=
+om">Ross.Burton@arm.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_=
+quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,=
+204);padding-left:1ex">On 1 Dec 2026, at 03:49, Tim Orling via openembedded=
+-core &lt;tim.orling=3D<a href=3D"mailto:konsulko.com@lists.openembedded.or=
+g" target=3D"_blank">konsulko.com@lists.openembedded.org</a>&gt; wrote:<br>
+&gt; Add licensecheck 0.3.1, the license detection library that <a href=3D"=
+http://pkg.go.dev" rel=3D"noreferrer" target=3D"_blank">pkg.go.dev</a><br>
+&gt; uses, for go-mod-update-modules. main.go is a small front end that<br>
+&gt; prints, as JSON, the licenses found in each file and how much of the<b=
+r>
+&gt; file they cover.<br>
+<br>
+licensecheck 0.3.1 was released six years ago and upstream hasn=E2=80=99t h=
+ad any commits in four years.=C2=A0 Is this really the best choice here?<br=
+>
+<br></blockquote><div>This is one of the reasons I delayed sending this pat=
+ch series out. I have not found another tool. This series worked and allowe=
+d me to build Caddy (<a href=3D"https://git.openembedded.org/meta-openembed=
+ded-contrib/log/?h=3Dtimo/caddy">https://git.openembedded.org/meta-openembe=
+dded-contrib/log/?h=3Dtimo/caddy</a>) which was my motivation. It felt wron=
+g to add a recipe like Caddy, which is clearly a webserver, into meta-virtu=
+alization -- where the go tooling works. Not that meta-virtualization uses =
+licensecheck, that was Claude &quot;helping&quot;.<br>=C2=A0</div><blockquo=
+te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px =
+solid rgb(204,204,204);padding-left:1ex">
+If we find a tool that can do decent license detection then ideally we can =
+use it in all the packaging tools, and delete all of our custom code.<br>
+<br></blockquote><div>Agreed. I wish I knew of a good candidate. I would al=
+so say we can &quot;write&quot; these tools with AI now, but that&#39;s a d=
+ifferent flame war.</div><div>=C2=A0</div><blockquote class=3D"gmail_quote"=
+ style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);p=
+adding-left:1ex">
+Ross</blockquote></div></div>
+
+--0000000000007f76d20661c0a3d5--
