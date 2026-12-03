@@ -1,157 +1,139 @@
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.292.1796318387169828270
+Received: from GVXPR05CU001.outbound.protection.outlook.com (GVXPR05CU001.outbound.protection.outlook.com [52.101.83.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.322.1796318504855978897
  for <openembedded-core@lists.openembedded.org>;
- Thu, 03 Dec 2026 09:19:47 -0800
+ Thu, 03 Dec 2026 09:21:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=C7kSEAqB;
- spf=pass (domain: gmail.com, ip: 209.85.128.180, mailfrom: raj.khem@gmail.com)
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b315dd057bso63407b3.1
-        for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 09:19:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796318386; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dYR8O0jhof+oZnVmqXrYNf4S9IQMgI2Ci2mRq9YqinKoPB3f3yDNqC22wZvzD5LSic
-         u7WLvtoDa2EoJQBYLFMU53dYEtZtQCk/1d88EHUuRNY5soEVzsLhrICzjj6zb8cxapO0
-         Zy3rkA2RwxWygjq8HmX/geIYWwHdCOlkTVkiJPKmk30+MlsZirTF63n6WxnTolzPJp9o
-         tdJ4AHO+bAt2llVM/8sz1tA5wUcmou9Fbotiw8cUWOJwAF0QoKDcO677Siboia0t2pw7
-         9+vGnkCaaLPMB8z+CYxcs3vyvRyLxSbrlVW/6REP/6vDwD9Zc0fgn+FzZ4pgJtwipK88
-         UVOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=n3xgvxE5ZyLJdgGFo9PDuektMIk3XsVqZk2BOBFUmcs=;
-        fh=o0d5YiXyM9OpnYMhI+/wHhbhl0rUXz5jLbOKsWSX+Ao=;
-        b=myi6KfIKb8rBc5wFJjFhklY6RTMf31eH2+yHHQxx40Xo1Ommx7MdHVOsQAvl8P74Yt
-         IB8tVeXzX0zSGPRGt4/I+YNdE0fTvnkCvh9/FUr3ujDNgmG61h63Ptuk86vJGy9obH+F
-         aeCk6ODIViDHaAjY8Ii+Vi0XB4tk+wJ8JKiUhqbaGp7ApxfrW+Pzffmz7MSY+pbu/22j
-         xSWwtLcYPGM0K07TQg1Zc/ZLO/yLPUCkX6MKaYoeu6OWcTtzcggQdg+QRxlJpBC8Dni5
-         bsS3GwEaxZY5vrlMtnxA6xPZ3pi+tozZH/mZ7JcdnleYPAxjFu3XvbEpKJ2x9pNf0Ldg
-         +hqQ==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796318386; x=1796923186; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n3xgvxE5ZyLJdgGFo9PDuektMIk3XsVqZk2BOBFUmcs=;
-        b=C7kSEAqBT/iU48Jik10+u2ILhen5UyRBrOEZTd9G0z8GDuRxTwXbumiMNJM9lksckN
-         7iku5iuEizNZOg4E/wSQ0bOEMvO7dYwEzeOESmE7NDmKOId0WVP3qNJgBQkwY4xcOsMS
-         UerTTDcxe964hOpb7Kgg6b1bN0SlIEBuVRpgCpou/DqNmDPewiUT+Yvlc4uoKFDghiXv
-         BVfr9957xYK4962CfiUIgSAybaaMKuAMHLA2C6VIFAj3ujOedKG8rUL7s6IW33yXOgmy
-         XcPTPnIXX3ODUqVCbKAPJIb8vH3km/t6xnbUXci2xtobog7pL3EtF7Lkl6YbFbV/zP5+
-         yZ/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796318386; x=1796923186;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=n3xgvxE5ZyLJdgGFo9PDuektMIk3XsVqZk2BOBFUmcs=;
-        b=MnpB573J7LhgC7wnkC+rzcqtovhevzsbSf8EBS9Ks7vIcg3os2h6KKf1URJ+Dsy0Fr
-         4P30h35s6zEz5etLb4OgP6a8hvmuT8mzOM9t7CSPvIn2t8lwyFDJMXo9NjsfbpEBI8I3
-         y5IEEB1urlWkkp9tUy2lZQ4Sr4HBlnsANBVopTuXb8byN8XCwle7G1jBtAelLOz11lYy
-         +bO9T2QYr4CFYA0+tjbE2Qm5IeNtl9MWP6gTpKywO9t4zOZJAetrzpLV19nh/3uO5e/p
-         cbMMuf22nq9a623aVuzIMpY/NcP4ZuW9Pi8uCaZbuY7gt3Zvg8Nd4QB+qt1Mn2X31ns3
-         C5Sg==
-X-Forwarded-Encrypted: i=1; AL+hErF+m3hLz9FxHnO9wUR78zLFioyX6kNMtneykc8R1559OLF/Na9GIWUp0OG8Ob9VlytVTITxvEcs/JO3mtftFWKILg==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z/6URi3HcVdqxnSpicsDV1NKfszobVlN+IS9XQBAyh7wox0AH+B
-	+4T0Pkz4nM+3IeUj4XUZuh7SDv1UBC1qs1vQCIpmrehGVsY1BcUqo9VdjDBfBHhDTEXyy2Nzb4b
-	naB0iCCIurcFQa7xw3NhHMb/+06m7vGRNvdFc
-X-Gm-Gg: AZFdTZdejGYSKECra9Lw/87eg539Ao4zw98YfceBs9Pw1Dm24g4Ax8l1Y82C6dfUAjY
-	womkygkOcxgw1wjNeR0Yo/94Vib5VCzSj6bgypm7Ghw5z3CXYr8kdCpluQ1ubENc5q9uDsHr3dV
-	4UWQFw34gzFydY4eLcnOLYwctXdzXCQA4D+KH1Bk1eErWoKrQuc6Rv/IIhSbEH14qXfeROQNjsq
-	CSn12P1owxkO12vK0LP1lLKjwlHZw8gOGqIAbbMZPSUDkEjYorXzgdjRyz3h0CwdLVPtqk6ap6c
-	zRbwiRU9XYwn2fT7KQim9Xhehowgn78e/Hz7Sdj/zVAdsGHNwU63/2UAa7rvP7qIyt5qfWVcYVF
-	N2aSRvv3ds2AkZxmr/mBp6SwrlENnqDuUjvymFX2i4SAmeOu18ixlockG4+njgK7WQg/GTsFiIY
-	JBzlJg6/KN6hE61VH9tfyGTO6R739vINkY078ljCLQpsGFh8zH4jqgZn+nbDPAm0c3bD025eUV/
-	s4n9yHbcT8hXaF5pwTnul7M/BHkSeFNOweCHCjw5jgBOj9HXMSDkvy8cxeN3AeXnSXBD7yPWkLP
-	dsXjJ/0+3ExhnYKdr8i1IgtuCBcZsnqLXnWTdGh9n1Y86W0CnLnBoewR6/YioyReJg==
-X-Received: by 2002:a05:690c:3010:b0:8b4:f787:a170 with SMTP id
- 00721157ae682-8b52044088dmr219190427b3.13.1796318386196; Thu, 03 Dec 2026
- 09:19:46 -0800 (PST)
+ dkim=pass header.i=@arm.com header.s=selector1 header.b=NqKRXOWN;
+ dkim=pass header.i=@arm.com header.s=selector1 header.b=NqKRXOWN;
+ spf=pass (domain: arm.com, ip: 52.101.83.48, mailfrom: ross.burton@arm.com)
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=HQqFqIKin2vcBgyf8Eh4GEy1D/sPqdb8aAh4onM3pEf08mL1nKeGFkWAm8/Q0wPNvPjKBzpQxI8L1E1RQKZDEJDxtX5+tmUI566cKdOkeUChdvV+MRN5XHzurJ2/qeyqU7E7RA5golRXeragsXK8JB+fTVktalDVKfzuyE39E2VkW+w5E6vGYMrEQVoGdC9nHgKccYVx4pSgGl/zxP413hoxdlhHEVBcjbgWHLoywDBtY357xXS9eRC/tVCZD6ffZtlVz1ZuOsL6/D3/XJIq8vLNRP3PFH0NmQFOtx7voHvtWZJQj4pbQ8QD+OzfngAyFkPlfxdi67pOK4v88mMBhg==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dh4Hcg4/FZLi2ZS+wpG8hMa6IoDiRnZU24bjRelo+cQ=;
+ b=SFBq7effB9Vgyyxdawep2Zk/9iVyawjfHkNRY7BhDnLoVKkG3keP5bsP/GgFgGG0+HZ44W+rJxFofjNrnLJQEdzFnwHRhYHyNTaDb/5jN7yAwEbasPvLKVLUSpWScayQMyHqmDCLCeE57sq5yrNexkKzJaOrW6EnmeI2Otkoin+rbPEGymM6NkkIBLRzTzV2N6qjaITMyQ4LCXnOL+OwHeldCa9HXIziGkEmvrwdKTeS1Onkrkh4onlH3k7L+DG+/JuDBxg2wjGw7osoSshhtKTAM9LG41rqQofJojTjhoUcJ0J1SB3+SBhpeI9p4VjcHLstS5/G5EzKar8xjsRGwg==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=konsulko.com smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dh4Hcg4/FZLi2ZS+wpG8hMa6IoDiRnZU24bjRelo+cQ=;
+ b=NqKRXOWNXC9LWY/5YIojv3bbEJtAeceDijozOafW1fFEwWgzL0S/fWySIJAeZpwIxF6cdaQTZgc5WbbqKdfScn3SDtlBa362GvYBRwlTu8LgKr1LqbIurFQDUbfhxE9R1/Dsklx45IkmSCQC8Zd5jy1Ih78ViIyLvSvS8bxyAk8=
+Received: from PAZP264CA0147.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:1f9::13)
+ by GV2PR08MB11467.eurprd08.prod.outlook.com (2603:10a6:150:2b0::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 17:21:39 +0000
+Received: from MI3PEPF0000847F.eurprd02.prod.outlook.com
+ (2603:10a6:102:1f9:cafe::58) by PAZP264CA0147.outlook.office365.com
+ (2603:10a6:102:1f9::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 17:21:39 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ MI3PEPF0000847F.mail.protection.outlook.com (10.167.240.166) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Thu, 3 Dec 2026 17:21:38 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Aer76maTCgXNAtc6Ge8Qb7G7oiJiECUQ+LwHIzBHKCLgokM5+M7i5kCyt7KNt4LRChcNEBi1m2AD6qEaSwXQkjMK9f990b9tqYZGN4iuRkCt/RjS6E2eso23RTRXFMyZOm1O6ICX+zcjzHetNQpfjF2kD8OuH9B62q4ShoIjb2U/amiOBXt4G4GMZG31g8a51zxACZTGX7SI0n+S98CZEADURBKdtSRVuEr2fd/AcK7GoW7Mn/s+IMHBce1qdvgC8Ug0bghnmch5AgHnJVTMqbS6IhnokOPgQ6baRCXlwEeHsnmVVhlX6/aFektUcmBv9apTHVGMAsN3giGPu8M/mA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dh4Hcg4/FZLi2ZS+wpG8hMa6IoDiRnZU24bjRelo+cQ=;
+ b=em/iHh4Zdts9MAnt1+K+57guKZibkavNXJp/t4N3AAQkzZ/H70gtdtqhDB0VRPx+XJsyeDB5MV3LbvoBfYdx6aI2x6A78MkYheh2E4nKnd9JZr9tGd6FobK25R/hjRyTymPrdHEKGvQjq6X/KX2KDn7Ubph1glMgdAt9TzRxuvxz3PtkY4/4dHzVIu4f6c3NaSV17V7SD5wGVRxuL9FQW3iCUDNPScC+b1Y1YnRQbCpvik+Ujmt0a7uL1Lx/00eSrm5jh5CSg4VYsuO7Wx2ukM8JvtV8qE1xZ8Q0Rgarf/otu1XGn4OBSI5rkzZzbZfwwX6t9QiG2et1k9omgBKkfQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dh4Hcg4/FZLi2ZS+wpG8hMa6IoDiRnZU24bjRelo+cQ=;
+ b=NqKRXOWNXC9LWY/5YIojv3bbEJtAeceDijozOafW1fFEwWgzL0S/fWySIJAeZpwIxF6cdaQTZgc5WbbqKdfScn3SDtlBa362GvYBRwlTu8LgKr1LqbIurFQDUbfhxE9R1/Dsklx45IkmSCQC8Zd5jy1Ih78ViIyLvSvS8bxyAk8=
+Received: from AS8PR08MB9410.eurprd08.prod.outlook.com (2603:10a6:20b:5a9::13)
+ by AS2PR08MB9643.eurprd08.prod.outlook.com (2603:10a6:20b:608::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 17:21:06 +0000
+Received: from AS8PR08MB9410.eurprd08.prod.outlook.com
+ ([fe80::1f2c:bae7:a4d3:fefb]) by AS8PR08MB9410.eurprd08.prod.outlook.com
+ ([fe80::1f2c:bae7:a4d3:fefb%5]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 17:21:06 +0000
+From: Ross Burton <Ross.Burton@arm.com>
+To: "tim.orling@konsulko.com" <tim.orling@konsulko.com>
+CC: "openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>, Bruce Ashfield
+	<bruce.ashfield@gmail.com>
+Subject: Re: [OE-core] [PATCH 2/7] licensecheck: add recipe
+Thread-Topic: [OE-core] [PATCH 2/7] licensecheck: add recipe
+Thread-Index: AQHdgUb/eKrxarnK+UWOvNCAJaQ2k7dLksCA
+Date: Thu, 3 Dec 2026 17:21:05 +0000
+Message-ID: <E28AA51F-1DA4-4C8E-8E09-37CE0FF3EF24@arm.com>
+References: <20261201034910.25521-1-tim.orling@konsulko.com>
+ <20261201034910.25521-3-tim.orling@konsulko.com>
+In-Reply-To: <20261201034910.25521-3-tim.orling@konsulko.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-mailer: Apple Mail (2.3901.200.71.1.16)
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic: AS8PR08MB9410:EE_|AS2PR08MB9643:EE_|MI3PEPF0000847F:EE_|GV2PR08MB11467:EE_
+X-MS-Office365-Filtering-Correlation-Id: 635c87d3-8a14-49ad-9d5f-08df5161e419
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|38070700021|56012099006|261021121427099003|261102123227099003|261028144727099003|261021123027099003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|10067099003|9063799003|18002099003|22082099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info-Original: FSLJQ1o7HRm+UGRrQGCV2k/L0815lUVqRmDCdp0pSvdP3mhr0pgaOhVsJ190qkGA7z3xWsklhLqC766mjcHKV2g8neYcvxIdyXDks1COskjfFO5wC/4gVK1uc1KZtpdCujELtD8Cro9yHUdfYEsSpK23RxUhv72PLNnAXt3QjIM6tpqQ+sZVnjhfmmVXo6abZwH0l36EQcQIPKOvHxJ1iCLsAcCr91r6N8r8hnZD8DwBfljk/zISRtb875nvM1zjs5qENEwOLshewDAucn5MK1IKwwyOkgNDl4uLxs07SW7QLGIcfhTjIXa7VCSfm/FmlMHKCP7fsq9K5rFoVd9Uzrn+97l+P+gOMwb/7Vcr5yXmOhRNmeI2cnqu/nCBktuDrH6OHbE7rsoy8o2fKL1DudboltmCoqXrqeYD/pGOjP3umE8WKQk6wY3Aq4C6KI8VYi5hNfdGBGWwpSnZkhJP37OEe+mMj+8dlDcWvMRXB0Jr6Bi3VO8CTTZIQ3OTsbhqT5Q0wcyceddFCILu4Ok2HUeNy1D2YibFozFr2REDPY0MwVmwRk5xIiQPny+J5XOEsAQ22qsx5wWhbP+vIuxRAMax+ABwYb0eihYDA7xjDpbm4P8s1dDWoo2SXhJ8pWbAgmm0HVHvDf0wg+03Lx8CLvUBcn2b8YANw3Xf6Guqb+UeissWvP6aZlMV4RMAiUYBp2ozb3MoBR0ifrCONgHnug37NMlKqVu2Mx6r45rTozY=
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS8PR08MB9410.eurprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(38070700021)(56012099006)(261021121427099003)(261102123227099003)(261028144727099003)(261021123027099003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(10067099003)(9063799003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <0BB6FD01820F944AAC38C8FD1EFB6EF5@eurprd08.prod.outlook.com>
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-References: <20261128174750.1470765-1-khem.raj@oss.qualcomm.com>
- <CANNYZj_Og04TCsh2AHu4a5iTvi4FTtU-05FjfT+N1BEDp2uPXQ@mail.gmail.com>
- <CAMKF1spaJRopSSXPAxQrRid4+N3j7f-PQzDtjNsFYDS-OT9ruQ@mail.gmail.com>
- <CAMKF1sr_5JLq6QnR_+y36ZPX5UkaZvuiCD_XY38MuWCsa-LYWQ@mail.gmail.com>
- <18EC93E16142486E.2062891@lists.openembedded.org> <CANNYZj-Li-7R3UYuwWF0SeC35xL7o2m1xBxHvvSfZn2ML=2dAw@mail.gmail.com>
-In-Reply-To: <CANNYZj-Li-7R3UYuwWF0SeC35xL7o2m1xBxHvvSfZn2ML=2dAw@mail.gmail.com>
-From: Khem Raj <raj.khem@gmail.com>
-Date: Thu, 3 Dec 2026 09:19:19 -0800
-X-Gm-Features: Aa3M54pqQUa8hSdbKAlQN-6gTou-ma3J7DPO-rjqiX2yxDPbzmxSLTx8bqWE_ao
-Message-ID: <CAMKF1srZEon6SjrrYwULUv5rSvqifRZr27dHdH5u3jDaTVpfJQ@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] avahi: Mark the upstream version as unknown
- until 0.9 is released
-To: Alexander Kanavin <alex.kanavin@gmail.com>
-Cc: Ross Burton <ross.burton@arm.com>, openembedded-core@lists.openembedded.org, 
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Content-Type: multipart/alternative; boundary="00000000000050172e0661bdf7a8"
+X-Exchange-RoutingPolicyChecked: QsEP3+ng4C9kGB+2KHrf6mJkoGtWxzb5AELtVn5GH6CnR3e1VspPe6FHlBBi1KDjX804XobSEJz3wjRXkDw4qExwh5e2WIb/oYW2Lfc36/WN5qabIWvQI2PCwHjx+z6U3SFzQT3ZQKN5baask+BYR+0Nu6qgOWBDj2XC7DY7QVtuv7tMGC1UWyhJW2smpQfsi09XGFNEC0d5mZK9MKcq3n/tRBLDPqmF9DhopnX+wA/DTe+kVS9aeEJ8Nasbgs1EuqLVVa/Iaz4Fgu+lIBnByWAUK44lR+uqIAUiAwndOeEQwentxbUXKbcrVULg77+MwLFNX0TfgS25r8DpykpOkA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR08MB9643
+Return-Path: Ross.Burton@arm.com
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: MI3PEPF0000847F.eurprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs: aa9e5fa0-bebd-4418-bae2-08df5161d064
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|14060799003|82310400026|35042699022|376014|36860700016|1800799024|4143699003|6133799003|22082099003|18002099003|9063799003|10067099003|56012099006|261102123227099003|261021121427099003|261021123027099003|261026121527099003|261022075727099003|261026140227099003|11063799006|261022105027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info: 3PgaxKZKIqI+0UnX/neAkBaBr2Az0pCj77huPfIquMX7vjt7H2DomzQEKYTIwuWCsqXMGpjgRIsDsQ5767yUs6RYwFRb0MGfDelK7hck1qoQ+etRZwE9jfEeoL/nVZMXjOrShXRp0M5k65RKwLLF80D2y4KVCr1TUjxkA6SHLt7jC5Nsn0ZR4PQ5Z9OivObY11yH765ladrAA3w27mcgRorj/6rcxCQNa20ypjtxoCEemPvhFiglmTenQO3HmKz7kJWZw1Ro05P5CNccIDGey/1pa7M22CkRFfhoT6oGLeitITl2z68GuEseujhjA12dWJpH7D4D9tIf90vpljCpiVD6S1k+OyDAxsFS/4xl6xIbA4AaK8JVaSAgIar57/Tt9ezyIdWxD4s+gCZWM8a+VF5iQI9PUqJPz9sHSQykH7DXuVZgK/MDm9Lxys6d7KCb0pA9B75U6J9YbPeeBvsicrzo/AUHj768d/ZySFVHpA7fKs9LHYi0ruU6brHotDH/kmYW57Y2eu5EB+FrlHAlfqOVVEYSLsL8jshfsOTOdk/BfpeTIAbuZydUM9wHL5291yzPAhAp6XKpTWlN6LJgv5wu1xA5vhc9tYhh+IDe6JhX9skida2TN8Hk/i0XEGdaDWXbLGmmAAKiJHEzL6QjyVwA386MdRVPr0BONqYF3sicsmCVKZ5qXxC8u0CpagHo3CxcZv1Cx944aAEpIMKxZw==
+X-Forefront-Antispam-Report: CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(14060799003)(82310400026)(35042699022)(376014)(36860700016)(1800799024)(4143699003)(6133799003)(22082099003)(18002099003)(9063799003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261022075727099003)(261026140227099003)(11063799006)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: FMS8lMdrrmAUg2u+Jzl1A0GWt+uKcF0v4vpc2WN90twfUnH4xlXPIXuiETNDiSUEqA9Yj3IL2wUyMKFZ2bZwNeHMoJUAwmnGEZmcNrPZfe1IoOSYMxTqXOLEFit9Fp5me8xymZRVT1qnvKc/2IZ3+R5UdVcs3TCTCIXFYGQl/n+kIzEbrDPX2Mvr9E4SYvetl+kRjBnUHOziMR2JbVVrLbzX8Siz6/6xaWFahcAvIo4NJ8qLZ1gXZ3ka0KvCJ1ESHIIFw8I+l0R+peazPsAsjXoeV9frqSGixq5vKnbuvmaJX4o0gnGBU7DCTpjxXuSI9Ojq2hQO1b5lf3WVJ6qBvTUnfK9FqZbke/43YMaaZnV2y2rQ2XHNxLJKbZf1xoJjAmhdhvLBQVZqws7ZcGHosc3oSn11RBSASnE0DXxYk3d7GtlNImICcHiRslltN8/3
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:21:38.8909
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 635c87d3-8a14-49ad-9d5f-08df5161e419
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF0000847F.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR08MB11467
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 17:19:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251911
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 17:21:46 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251912
 
---00000000000050172e0661bdf7a8
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, Nov 29, 2026 at 9:28=E2=80=AFAM Alexander Kanavin <alex.kanavin@gma=
-il.com>
-wrote:
-
-> On Sun, 29 Nov 2026 at 18:22, Alexander Kanavin via openembedded-core
-> <alex.kanavin=3Dgmail.com@lists.openembedded.org> wrote:
->
->> So we could perhaps change that logic to have the alpha/beta/rc exclusio=
-n
->> only in the default regex (or not at all), and fix up any fallout. Avahi
->> would be the only beneficiary though, so I understand if you don't want =
-the
->> hassle.
->>
->
-> And even then there's a mismatch: upstream tags 'v0.9-rcN' (using dash)
-> but we set PV to '0.9~rcN' (tilde, to avoid the version-going-backwards
-> issues when 0.9 finally appears).
->
-> So forget it, let's just take this patch :)
->
-
-Thanks for the review. I agree, we can take this patch and hope it gets out
-of RC phase
-
-
->
-> Alex
->
-
---00000000000050172e0661bdf7a8
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29,=
- 2026 at 9:28=E2=80=AFAM Alexander Kanavin &lt;<a href=3D"mailto:alex.kanav=
-in@gmail.com">alex.kanavin@gmail.com</a>&gt; wrote:<br></div><blockquote cl=
-ass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid=
- rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr">On Su=
-n, 29 Nov 2026 at 18:22, Alexander Kanavin via openembedded-core &lt;alex.k=
-anavin=3D<a href=3D"mailto:gmail.com@lists.openembedded.org" target=3D"_bla=
-nk">gmail.com@lists.openembedded.org</a>&gt; wrote:</div><div class=3D"gmai=
-l_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8e=
-x;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"=
-><div dir=3D"ltr"><div class=3D"gmail_quote"><div>So we could perhaps chang=
-e that logic to have the alpha/beta/rc exclusion only in the default regex =
-(or not at all), and fix up any fallout. Avahi would be the only beneficiar=
-y though, so I understand if you don&#39;t want the hassle.</div></div></di=
-v></div></blockquote><div><br></div><div>And even then there&#39;s a mismat=
-ch: upstream tags &#39;v0.9-rcN&#39; (using dash) but we set PV to &#39;0.9=
-~rcN&#39; (tilde, to avoid the version-going-backwards issues when 0.9 fina=
-lly appears).</div><div><br></div><div>So forget it, let&#39;s just take th=
-is patch :)</div></div></div></blockquote><div><br></div><div>Thanks for th=
-e review. I agree, we can take this=C2=A0patch and hope it gets out of RC p=
-hase</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D"margi=
-n:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex=
-"><div dir=3D"ltr"><div class=3D"gmail_quote"><div><br></div><div>Alex=C2=
-=A0</div></div></div>
-</blockquote></div></div>
-
---00000000000050172e0661bdf7a8--
+T24gMSBEZWMgMjAyNiwgYXQgMDM6NDksIFRpbSBPcmxpbmcgdmlhIG9wZW5lbWJlZGRlZC1jb3Jl
+IDx0aW0ub3JsaW5nPWtvbnN1bGtvLmNvbUBsaXN0cy5vcGVuZW1iZWRkZWQub3JnPiB3cm90ZToN
+Cj4gQWRkIGxpY2Vuc2VjaGVjayAwLjMuMSwgdGhlIGxpY2Vuc2UgZGV0ZWN0aW9uIGxpYnJhcnkg
+dGhhdCBwa2cuZ28uZGV2DQo+IHVzZXMsIGZvciBnby1tb2QtdXBkYXRlLW1vZHVsZXMuIG1haW4u
+Z28gaXMgYSBzbWFsbCBmcm9udCBlbmQgdGhhdA0KPiBwcmludHMsIGFzIEpTT04sIHRoZSBsaWNl
+bnNlcyBmb3VuZCBpbiBlYWNoIGZpbGUgYW5kIGhvdyBtdWNoIG9mIHRoZQ0KPiBmaWxlIHRoZXkg
+Y292ZXIuDQoNCmxpY2Vuc2VjaGVjayAwLjMuMSB3YXMgcmVsZWFzZWQgc2l4IHllYXJzIGFnbyBh
+bmQgdXBzdHJlYW0gaGFzbuKAmXQgaGFkIGFueSBjb21taXRzIGluIGZvdXIgeWVhcnMuICBJcyB0
+aGlzIHJlYWxseSB0aGUgYmVzdCBjaG9pY2UgaGVyZT8NCg0KSWYgd2UgZmluZCBhIHRvb2wgdGhh
+dCBjYW4gZG8gZGVjZW50IGxpY2Vuc2UgZGV0ZWN0aW9uIHRoZW4gaWRlYWxseSB3ZSBjYW4gdXNl
+IGl0IGluIGFsbCB0aGUgcGFja2FnaW5nIHRvb2xzLCBhbmQgZGVsZXRlIGFsbCBvZiBvdXIgY3Vz
+dG9tIGNvZGUuDQoNClJvc3M=
