@@ -1,41 +1,41 @@
-Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7755.1796275675161713494
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7756.1796275675314291003
  for <openembedded-core@lists.openembedded.org>;
  Wed, 02 Dec 2026 21:27:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=efGaEm1s;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Ird8wNkm;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a23a5f9ca5-04c9eb25-718f-489e-8ffb-effac68798c6-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=QHY62qML;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=l9guKgwm;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a23a5f9d26-38014833-40a2-47af-aab5-95725abe6e1e-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796275674;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=l6yd3k1shAsCVAuwONPg1QYv48kzEXGBYYiPwnOB6aQ=;
-	b=efGaEm1sanqJ3IR6iEmWRvU69dLx2aYaYiUYksA/3aku5EnVdLXVT7Vcv8vPD9HV
-	uCPMFF2xsOrPhYgCJlGL1BEdq1xq1OW8nRdoE8+K5rx4SqudR5R2GfqpHME2YlWB2hW
-	7/sNiFH/tJa5ohpg5os03lRGbEVDBIWyj8ls9Otg=
+	bh=/Sh9wMqNKHAINV3iWZtb9AcKWKKEzVmXNaFEMe5DhPc=;
+	b=QHY62qML0FexnWdoolxAXRagm30RNHyDQ9k3yGfpPFRqYyfNm1vkqChXsSTZUrgv
+	GINZ8iDSZt2d4tAxTr1Q4/O2F/oPdW315wOV102twvh0utZGxNJHlDRmZm0FNRnYXJ2
+	ChAVsVaTpznS2EXTcxQfWytrV9s3WgVFAJ5dX3yY=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796275674;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=l6yd3k1shAsCVAuwONPg1QYv48kzEXGBYYiPwnOB6aQ=;
-	b=Ird8wNkmd3coa2csg1Kw4knUgIqK/m8tDLQL0+bvTv4C+vNfK10pAS+OjeJmO5fr
-	K0qymS48rA9P560DqdSCPTKuqNinGG2JkAd6zo1hQ6yk5eEXQ+Xpl+kmX0l3po3DXNq
-	fy/QMS/A0WhA5qC6e5tl9in/DViYdC4SG0oYcwLw=
-Content-Type: multipart/mixed; boundary="===============5741163650136570505=="
+	bh=/Sh9wMqNKHAINV3iWZtb9AcKWKKEzVmXNaFEMe5DhPc=;
+	b=l9guKgwmmmMkXspGmup4796ggVHJHhkD5kwVsEkDHOn1v1RNwbyCjIVCYyq5d9DD
+	veNUD28BoKg7P6V8KlMzzfMVQjtQITn+BGpV9L8NwtrcU8zOkMkHo7GDd3kCqJZCplC
+	tia962gzZlYrxYGGW5Aw5JJIjUeHmvbxWgSnMh+o=
+Content-Type: multipart/mixed; boundary="===============6578368513441380248=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Benjamin Robin <benjamin.robin@bootlin.com>
+To: Leon Anavi <leon.anavi@konsulko.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-shacl2code: upgrading to 1.3.2 SUCCEEDED
-Message-ID: <010101a23a5f9ca5-04c9eb25-718f-489e-8ffb-effac68798c6-000000@us-west-2.amazonses.com>
+Subject: [AUH] python3-xmltodict: upgrading to 1.0.5 SUCCEEDED
+Message-ID: <010101a23a5f9d26-38014833-40a2-47af-aab5-95725abe6e1e-000000@us-west-2.amazonses.com>
 Date: Thu, 3 Dec 2026 05:27:54 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.03-54.240.27.192
+X-SES-Outgoing: 2026.12.03-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 05:28:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251869
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251870
 
---===============5741163650136570505==
+--===============6578368513441380248==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-shacl2code* to *1.3.2* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-xmltodict* to *1.0.5* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-python3-shacl2code-upgrade-1.1.0-1.3.2.patch
+    - apply the patch: git am 0001-python3-xmltodict-upgrade-1.0.4-1.0.5.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,114 +64,107 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 90dac86d4405f000e791b65d5d8863c7a105a696 Mon Sep 17 00:00:00 2001
+From 42fbbc66fd74e36cc3fce70447ec7a7ca6d702d3 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Thu, 3 Dec 2026 05:24:33 +0000
-Subject: [PATCH] python3-shacl2code: upgrade 1.1.0 -> 1.3.2
+Date: Thu, 3 Dec 2026 05:27:48 +0000
+Subject: [PATCH] python3-xmltodict: upgrade 1.0.4 -> 1.0.5
 
 ---
- ...{python3-shacl2code_1.1.0.bb => python3-shacl2code_1.3.2.bb} | 2 +-
+ .../{python3-xmltodict_1.0.4.bb => python3-xmltodict_1.0.5.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-shacl2code_1.1.0.bb => python3-shacl2code_1.3.2.bb} (79%)
+ rename meta/recipes-devtools/python/{python3-xmltodict_1.0.4.bb => python3-xmltodict_1.0.5.bb} (82%)
 
-diff --git a/meta/recipes-devtools/python/python3-shacl2code_1.1.0.bb b/meta/recipes-devtools/python/python3-shacl2code_1.3.2.bb
-similarity index 79%
-rename from meta/recipes-devtools/python/python3-shacl2code_1.1.0.bb
-rename to meta/recipes-devtools/python/python3-shacl2code_1.3.2.bb
-index dc98e445e0..4cc8470be7 100644
---- a/meta/recipes-devtools/python/python3-shacl2code_1.1.0.bb
-+++ b/meta/recipes-devtools/python/python3-shacl2code_1.3.2.bb
-@@ -4,7 +4,7 @@ SECTION = "devel/python"
+diff --git a/meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb b/meta/recipes-devtools/python/python3-xmltodict_1.0.5.bb
+similarity index 82%
+rename from meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb
+rename to meta/recipes-devtools/python/python3-xmltodict_1.0.5.bb
+index fae85b583f..6d588f244d 100644
+--- a/meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb
++++ b/meta/recipes-devtools/python/python3-xmltodict_1.0.5.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/martinblech/xmltodict"
  LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=0582f358628f299f29c23bf5fb2f73c9"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=01441d50dc74476db58a41ac10cb9fa2"
  
--SRC_URI[sha256sum] = "0f3a243c6482a0f95c5a793288d304908506b51b82dc6133de22be477cd75c24"
-+SRC_URI[sha256sum] = "2dd0b7a4fd50958d0783764da6ca9ede1805ccdd22b6bed3afbf89136e8962be"
+-SRC_URI[sha256sum] = "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
++SRC_URI[sha256sum] = "e5f147e905b9566c4b13d7e2fac0c86bf5d53e052103861488c3f19c561ccd08"
  
- inherit pypi python_hatchling
+ CVE_PRODUCT = "xmltodict:xmltodict"
  
 -- 
 2.47.1
 
 
---===============5741163650136570505==
+--===============6578368513441380248==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code: FILELIST: directory renamed /usr/lib/python3.15/site-packages/shacl2code-1.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/shacl2code-1.3.2.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/shacl2code-1.1.0.dist-info -> /usr/lib/python3.15/site-packages/shacl2code-1.3.2.dist-info, added "/usr/lib/python3.15/site-packages/shacl2code/lang/templates/python/_macros.j2 /usr/lib/python3.15/site-packages/shacl2code/lang/rust.py /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust/lib.rs.j2 /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust/Cargo.toml.j2 /usr/lib/python3.15/site-packages/shacl2code/lang/__pycache__/rust.cpython-315.pyc"
-Changes to packages/x86-64-v3-poky-linux/python3-shacl2code (sysroot):
-  /usr/lib/python3.15/site-packages/shacl2code-1.1.0.dist-info moved to /usr/lib/python3.15/site-packages/shacl2code-1.3.2.dist-info
-  /usr/lib/python3.15/site-packages/shacl2code/lang/__pycache__/rust.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/rust.py was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/templates/python/_macros.j2 was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust/Cargo.toml.j2 was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust/lib.rs.j2 was added
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 40114 to 50904 (+27%)
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info/licenses
+Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
+  /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info
 
---===============5741163650136570505==
+--===============6578368513441380248==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/python3-shacl2code: PV changed from "1.1.0" to "1.3.2"
-packages/x86-64-v3-poky-linux/python3-shacl2code: PKGV changed from 1.1.0 [default] to 1.3.2 [default]
-packages/x86-64-v3-poky-linux/python3-shacl2code: SRC_URI changed from "https://files.pythonhosted.org/packages/source/s/shacl2code/shacl2code-1.1.0.tar.gz" to "https://files.pythonhosted.org/packages/source/s/shacl2code/shacl2code-1.3.2.tar.gz"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-dbg: PV changed from "1.1.0" to "1.3.2"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-dbg: PKGV changed from 1.1.0 [default] to 1.3.2 [default]
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-dev: PV changed from "1.1.0" to "1.3.2"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-dev: PKGV changed from 1.1.0 [default] to 1.3.2 [default]
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-doc: PV changed from "1.1.0" to "1.3.2"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-doc: PKGV changed from 1.1.0 [default] to 1.3.2 [default]
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-locale: PV changed from "1.1.0" to "1.3.2"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-locale: PKGV changed from 1.1.0 [default] to 1.3.2 [default]
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-src: PV changed from "1.1.0" to "1.3.2"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-src: PKGV changed from 1.1.0 [default] to 1.3.2 [default]
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-staticdev: PV changed from "1.1.0" to "1.3.2"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code-staticdev: PKGV changed from 1.1.0 [default] to 1.3.2 [default]
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code: PV changed from "1.1.0" to "1.3.2"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code: PKGSIZE changed from 1611313 to 1736122 (+8%)
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code: FILELIST: directory renamed /usr/lib/python3.15/site-packages/shacl2code-1.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/shacl2code-1.3.2.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/shacl2code-1.1.0.dist-info -> /usr/lib/python3.15/site-packages/shacl2code-1.3.2.dist-info, added "/usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust/Cargo.toml.j2 /usr/lib/python3.15/site-packages/shacl2code/lang/templates/python/_macros.j2 /usr/lib/python3.15/site-packages/shacl2code/lang/rust.py /usr/lib/python3.15/site-packages/shacl2code/lang/__pycache__/rust.cpython-315.pyc /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust/lib.rs.j2"
-packages/x86-64-v3-poky-linux/python3-shacl2code/python3-shacl2code: PKGV changed from 1.1.0 [default] to 1.3.2 [default]
-Changes to packages/x86-64-v3-poky-linux/python3-shacl2code (sysroot):
-  /usr/lib/python3.15/site-packages/shacl2code-1.1.0.dist-info moved to /usr/lib/python3.15/site-packages/shacl2code-1.3.2.dist-info
-  /usr/lib/python3.15/site-packages/shacl2code/lang/__pycache__/rust.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/rust.py was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/templates/python/_macros.j2 was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust/Cargo.toml.j2 was added
-  /usr/lib/python3.15/site-packages/shacl2code/lang/templates/rust/lib.rs.j2 was added
+packages/x86-64-v3-poky-linux/python3-xmltodict: SRC_URI changed from "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.0.4.tar.gz" to "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.0.5.tar.gz"
+packages/x86-64-v3-poky-linux/python3-xmltodict: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 40114 to 50904 (+27%)
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info/licenses
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PV changed from "1.0.4" to "1.0.5"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGSIZE changed from 67129 to 68813 (+3%)
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGV changed from 1.0.4 [default] to 1.0.5 [default]
+Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
+  /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.0.5.dist-info
 
---===============5741163650136570505==
+--===============6578368513441380248==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-python3-shacl2code-upgrade-1.1.0-1.3.2.patch"
+ filename="0001-python3-xmltodict-upgrade-1.0.4-1.0.5.patch"
 
-RnJvbSA5MGRhYzg2ZDQ0MDVmMDAwZTc5MWI2NWQ1ZDg4NjNjN2ExMDVhNjk2IE1vbiBTZXAgMTcg
+RnJvbSA0MmZiYmM2NmZkNzRlMzZjYzNmY2U3MDQ0N2VjN2E3Y2E2ZDcwMmQzIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFRodSwgMyBEZWMgMjAyNiAwNToyNDozMyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
-dGhvbjMtc2hhY2wyY29kZTogdXBncmFkZSAxLjEuMCAtPiAxLjMuMgoKLS0tCiAuLi57cHl0aG9u
-My1zaGFjbDJjb2RlXzEuMS4wLmJiID0+IHB5dGhvbjMtc2hhY2wyY29kZV8xLjMuMi5iYn0gfCAy
-ICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFt
-ZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLXNoYWNsMmNvZGVfMS4xLjAu
-YmIgPT4gcHl0aG9uMy1zaGFjbDJjb2RlXzEuMy4yLmJifSAoNzklKQoKZGlmZiAtLWdpdCBhL21l
-dGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1zaGFjbDJjb2RlXzEuMS4wLmJiIGIv
-bWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXNoYWNsMmNvZGVfMS4zLjIuYmIK
-c2ltaWxhcml0eSBpbmRleCA3OSUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5
-dGhvbi9weXRob24zLXNoYWNsMmNvZGVfMS4xLjAuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1k
-ZXZ0b29scy9weXRob24vcHl0aG9uMy1zaGFjbDJjb2RlXzEuMy4yLmJiCmluZGV4IGRjOThlNDQ1
-ZTAuLjRjYzg0NzBiZTcgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24v
-cHl0aG9uMy1zaGFjbDJjb2RlXzEuMS4wLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9w
-eXRob24vcHl0aG9uMy1zaGFjbDJjb2RlXzEuMy4yLmJiCkBAIC00LDcgKzQsNyBAQCBTRUNUSU9O
-ID0gImRldmVsL3B5dGhvbiIKIExJQ0VOU0UgPSAiTUlUIgogTElDX0ZJTEVTX0NIS1NVTSA9ICJm
-aWxlOi8vTElDRU5TRTttZDU9MDU4MmYzNTg2MjhmMjk5ZjI5YzIzYmY1ZmIyZjczYzkiCiAKLVNS
-Q19VUklbc2hhMjU2c3VtXSA9ICIwZjNhMjQzYzY0ODJhMGY5NWM1YTc5MzI4OGQzMDQ5MDg1MDZi
-NTFiODJkYzYxMzNkZTIyYmU0NzdjZDc1YzI0IgorU1JDX1VSSVtzaGEyNTZzdW1dID0gIjJkZDBi
-N2E0ZmQ1MDk1OGQwNzgzNzY0ZGE2Y2E5ZWRlMTgwNWNjZGQyMmI2YmVkM2FmYmY4OTEzNmU4OTYy
-YmUiCiAKIGluaGVyaXQgcHlwaSBweXRob25faGF0Y2hsaW5nCiAKLS0gCjIuNDcuMQoK
+CkRhdGU6IFRodSwgMyBEZWMgMjAyNiAwNToyNzo0OCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMteG1sdG9kaWN0OiB1cGdyYWRlIDEuMC40IC0+IDEuMC41CgotLS0KIC4uLi97cHl0aG9u
+My14bWx0b2RpY3RfMS4wLjQuYmIgPT4gcHl0aG9uMy14bWx0b2RpY3RfMS4wLjUuYmJ9ICB8IDIg
+Ky0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1l
+IG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24ve3B5dGhvbjMteG1sdG9kaWN0XzEuMC40LmJi
+ID0+IHB5dGhvbjMteG1sdG9kaWN0XzEuMC41LmJifSAoODIlKQoKZGlmZiAtLWdpdCBhL21ldGEv
+cmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy14bWx0b2RpY3RfMS4wLjQuYmIgYi9tZXRh
+L3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMteG1sdG9kaWN0XzEuMC41LmJiCnNpbWls
+YXJpdHkgaW5kZXggODIlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24v
+cHl0aG9uMy14bWx0b2RpY3RfMS4wLjQuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1kZXZ0b29s
+cy9weXRob24vcHl0aG9uMy14bWx0b2RpY3RfMS4wLjUuYmIKaW5kZXggZmFlODViNTgzZi4uNmQ1
+ODhmMjQ0ZCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24z
+LXhtbHRvZGljdF8xLjAuNC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5
+dGhvbjMteG1sdG9kaWN0XzEuMC41LmJiCkBAIC0zLDcgKzMsNyBAQCBIT01FUEFHRSA9ICJodHRw
+czovL2dpdGh1Yi5jb20vbWFydGluYmxlY2gveG1sdG9kaWN0IgogTElDRU5TRSA9ICJNSVQiCiBM
+SUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFO21kNT0wMTQ0MWQ1MGRjNzQ0NzZkYjU4
+YTQxYWMxMGNiOWZhMiIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjZkOTRjOWY4MzRkZDllNDQ1
+MTQxNjI3OTlkMzQ0ZDgxNWEzYTRmYWVjOTEzNzE3YTllY2JmYTViZTFiYjhlNjEiCitTUkNfVVJJ
+W3NoYTI1NnN1bV0gPSAiZTVmMTQ3ZTkwNWI5NTY2YzRiMTNkN2UyZmFjMGM4NmJmNWQ1M2UwNTIx
+MDM4NjE0ODhjM2YxOWM1NjFjY2QwOCIKIAogQ1ZFX1BST0RVQ1QgPSAieG1sdG9kaWN0OnhtbHRv
+ZGljdCIKIAotLSAKMi40Ny4xCgo=
 
---===============5741163650136570505==--
+--===============6578368513441380248==--
