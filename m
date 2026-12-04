@@ -1,41 +1,41 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3059.1796407240711017781
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3176.1796407238320736170
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:00:41 -0800
+ Fri, 04 Dec 2026 10:00:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=ZKT3aMhf;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=NsEcvRQ+;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a242372851-080e1713-630e-4c2d-8199-4436145dfcf9-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=ecxxXcRb;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=cMoSfZPJ;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a2423722a0-359c68ff-3681-4f04-9e95-891978e90a00-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796407240;
+	t=1796407239;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=UbrvSohweoNiiRbUOUJzMhhDT4Ti4VP91CzAJhb9TzQ=;
-	b=ZKT3aMhfYAR3Ia6L4AGm3MSf+UpD8Sn0T6723lVYYuJ/w3xJL0+KMp6TDbK3TFSJ
-	ZrF6ASZh2nzTcNSC+ZiqLdKKQwA4j9WSI9xkgGCx9fjer5tPp50Bs2lfuT+NEHPpITk
-	6QyjuWwJjdEDpO2hANoXGe7qbuvzBgwmZsRWkEQE=
+	bh=wDYr4pduKJTE0MGrGKEc/yDOwU1SMOczgM7gy2VRNlI=;
+	b=ecxxXcRbQ4HPObvUqQtC3aqVfzIEk2aeFBoOzsK1Kga93YIN32Swqg05spsN70cH
+	qIJ3T03X3wqcRelau8An0yhf6+NNNAT/irrq2h368s+MaQ5Devuw7LA/xFvGRudtXLE
+	04Rb+5MLM2gqRNprhzNCrb+tBL1kKwTqDuy7eMZg=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407240;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407239;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=UbrvSohweoNiiRbUOUJzMhhDT4Ti4VP91CzAJhb9TzQ=;
-	b=NsEcvRQ+88pj0ZLGGKdyKHIfFTKBD4s7hkSJSTkyH6S5oWtw6fyp1SkFF/Au+Ttd
-	KHu02HtTpe1m6Xi5Wj7TEn7sUMg8G7CtbO0SdnPrD3n3ZQneEDtuEkuOsuUJvIuXmB5
-	wDeIN4wXFlwhVTBXvacMbkbzLAYgdt9HDjb6Bp7w=
-Content-Type: multipart/mixed; boundary="===============5969710614939409790=="
+	bh=wDYr4pduKJTE0MGrGKEc/yDOwU1SMOczgM7gy2VRNlI=;
+	b=cMoSfZPJApskyhjI73juD51NBMaj5MiMv0DwfDxcsermyHU2uGoqL4VQ38QLKjKk
+	Y3Q4iga5KMp4kOJ7QdeXtUmR4y4bM2LAas2N/7mBm1hzktyfGVdaMCbfTVkNZD/LGys
+	awXG9UHPeQ7LbYKhK+8a+ZuW1I7Np6aKFoqKx75o=
+Content-Type: multipart/mixed; boundary="===============7378196204995161563=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Abinav Parupudi <abinav.parupudi@windriver.com>
+To: Stefano Babic <sbabic@nabladev.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] cdrtools-native: upgrading to 3.02a09 FAILED
-Message-ID: <010101a242372851-080e1713-630e-4c2d-8199-4436145dfcf9-000000@us-west-2.amazonses.com>
-Date: Fri, 4 Dec 2026 18:00:40 +0000
+Subject: [AUH] libubootenv: upgrading to 0.3.8 SUCCEEDED
+Message-ID: <010101a2423722a0-359c68ff-3681-4f04-9e95-891978e90a00-000000@us-west-2.amazonses.com>
+Date: Fri, 4 Dec 2026 18:00:39 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.23
+X-SES-Outgoing: 2026.12.04-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252031
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252022
 
---===============5969710614939409790==
+--===============7378196204995161563==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,87 +43,186 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *cdrtools-native* to *3.02a09* has Failed (devtool error).
+that the automatic attempt to upgrade the recipe(s) *libubootenv* to *0.3.8* has Succeeded.
 
-Detailed error information:
+Next steps:
+    - apply the patch: git am 0001-libubootenv-upgrade-0.3.7-0.3.8.patch
+    - check the changes to upstream patches and summarize them in the commit message,
+    - compile an image that contains the package
+    - perform some basic sanity tests
+    - amend the patch and sign it off: git commit -s --reset-author --amend
+    - send it to the appropriate mailing list
 
-The following devtool command failed:  upgrade cdrtools-native -V 3.02a09
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2021 targets, 42 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-87c9cfa528b9cc6eac8b9c9ec39fbfea56ccd51a"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:87c9cfa528b9cc6eac8b9c9ec39fbfea56ccd51a"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 0 Local 0 Mirrors 0 Missed 0 Current 0 (0% match, 0% complete)
-done.
-NOTE: No setscene tasks
-NOTE: Executing Tasks
-NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 965 .bb files complete (0 cached, 965 parsed). 2022 targets, 42 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-87c9cfa528b9cc6eac8b9c9ec39fbfea56ccd51a"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:87c9cfa528b9cc6eac8b9c9ec39fbfea56ccd51a"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
-done.
-NOTE: Executing Tasks
-WARNING: Failed to fetch URL https://downloads.sourceforge.net/project/cdrtools/cdrtools-3.02a09.tar.bz2, attempting MIRRORS if available
-NOTE: Tasks Summary: Attempted 2 tasks of which 0 didn't need to be rerun and 1 failed.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261204132106.txt
-You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261204132106.txt [-s server]
-NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
-
-INFO: Extracting current version source...
-INFO: Extracting upgraded version source...
-INFO: Fetching https://downloads.sourceforge.net/project/cdrtools/cdrtools-3.02a09.tar.bz2...
-ERROR: Fetcher failure: Fetch command ['wget', '--tries=2', '--timeout=100', '--output-document=/srv/pokybuild/yocto-worker/auh/build/build/downloads/cdrtools-3.02a09.tar.bz2.tmp', '--continue', '--directory-prefix=/srv/pokybuild/yocto-worker/auh/build/build/downloads', 'https://downloads.sourceforge.net/project/cdrtools/cdrtools-3.02a09.tar.bz2', '--progress=dot', '--verbose'] failed with exit code 8, see logfile for output
-ERROR: Bitbake Fetcher Error: FetchError('Unable to fetch URL from any source.', 'https://downloads.sourceforge.net/project/cdrtools/cdrtools-3.02a09.tar.bz2')
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/recipetool-ydrjr48o/work/temp/log.do_fetch.949607
-ERROR: Failed to fetch URL https://downloads.sourceforge.net/project/cdrtools/cdrtools-3.02a09.tar.bz2
-
+Alternatively, if you believe the recipe should not be upgraded at this time,
+you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
+automatic upgrades would no longer be attempted.
 
 Please review the attached files for further information and build/update failures.
 Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
 Regards,
 The Upgrade Helper
---===============5969710614939409790==--
+
+-- >8 --
+From 2baed4a20065d8edc8531caf08ec746a08b961e5 Mon Sep 17 00:00:00 2001
+From: Upgrade Helper <auh@yoctoproject.org>
+Date: Fri, 4 Dec 2026 11:49:01 +0000
+Subject: [PATCH] libubootenv: upgrade 0.3.7 -> 0.3.8
+
+Prepare 0.3.8
+change default location of lock file to /run/fw_printenv.lock
+do not create lock file with access for others
+extended_config: Reject YAML configs with more than two devices
+uboot_env: Handle snprintf() truncation case in .flags serialization
+uboot_env: Reject too small configured environment sizes
+uboot_env: Fix environment read bounds check on missing NUL terminator
+uboot_env: Add comment for missing MAC / IP validation
+uboot_env: Fix libuboot_validate_flags() boolean type validation
+uboot_env: Reject empty strings in validate_int()
+uboot_env: Handle environment cannot be locked
+uboot_env: Add default FreeBSD lock file path
+uboot_env: Fix Wswitch compiler warnings
+extended_config: Remove unused STATE_NKEY
+extended_config: Fix switch-case STATE_STOP indendation
+Add ENODATA #define on FreeBSD
+libubootenv: fix UBI sysfs parsing
+---
+ .../u-boot/{libubootenv_0.3.7.bb => libubootenv_0.3.8.bb}       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-bsp/u-boot/{libubootenv_0.3.7.bb => libubootenv_0.3.8.bb} (94%)
+
+diff --git a/meta/recipes-bsp/u-boot/libubootenv_0.3.7.bb b/meta/recipes-bsp/u-boot/libubootenv_0.3.8.bb
+similarity index 94%
+rename from meta/recipes-bsp/u-boot/libubootenv_0.3.7.bb
+rename to meta/recipes-bsp/u-boot/libubootenv_0.3.8.bb
+index 854814139e..f1a77d8f8c 100644
+--- a/meta/recipes-bsp/u-boot/libubootenv_0.3.7.bb
++++ b/meta/recipes-bsp/u-boot/libubootenv_0.3.8.bb
+@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "file://LICENSES/LGPL-2.1-or-later.txt;md5=4fbd65380cdd255951
+ SECTION = "libs"
+ 
+ SRC_URI = "git://github.com/sbabic/libubootenv;protocol=https;branch=master;tag=v${PV}"
+-SRCREV = "1e3511ed77f794ee5decc0974d54c8e5af26f64c"
++SRCREV = "cee53dc417462b5ec20a328e55cd860aef70fd25"
+ 
+ inherit cmake lib_package
+ 
+-- 
+2.47.1
+
+
+--===============7378196204995161563==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="libubootenv-changelog.txt"
+
+Prepare 0.3.8
+change default location of lock file to /run/fw_printenv.lock
+do not create lock file with access for others
+extended_config: Reject YAML configs with more than two devices
+uboot_env: Handle snprintf() truncation case in .flags serialization
+uboot_env: Reject too small configured environment sizes
+uboot_env: Fix environment read bounds check on missing NUL terminator
+uboot_env: Add comment for missing MAC / IP validation
+uboot_env: Fix libuboot_validate_flags() boolean type validation
+uboot_env: Reject empty strings in validate_int()
+uboot_env: Handle environment cannot be locked
+uboot_env: Add default FreeBSD lock file path
+uboot_env: Fix Wswitch compiler warnings
+extended_config: Remove unused STATE_NKEY
+extended_config: Fix switch-case STATE_STOP indendation
+Add ENODATA #define on FreeBSD
+libubootenv: fix UBI sysfs parsing
+
+--===============7378196204995161563==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-libubootenv-upgrade-0.3.7-0.3.8.patch"
+
+RnJvbSAyYmFlZDRhMjAwNjVkOGVkYzg1MzFjYWYwOGVjNzQ2YTA4Yjk2MWU1IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxMTo0OTowMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGxp
+YnVib290ZW52OiB1cGdyYWRlIDAuMy43IC0+IDAuMy44CgpQcmVwYXJlIDAuMy44CmNoYW5nZSBk
+ZWZhdWx0IGxvY2F0aW9uIG9mIGxvY2sgZmlsZSB0byAvcnVuL2Z3X3ByaW50ZW52LmxvY2sKZG8g
+bm90IGNyZWF0ZSBsb2NrIGZpbGUgd2l0aCBhY2Nlc3MgZm9yIG90aGVycwpleHRlbmRlZF9jb25m
+aWc6IFJlamVjdCBZQU1MIGNvbmZpZ3Mgd2l0aCBtb3JlIHRoYW4gdHdvIGRldmljZXMKdWJvb3Rf
+ZW52OiBIYW5kbGUgc25wcmludGYoKSB0cnVuY2F0aW9uIGNhc2UgaW4gLmZsYWdzIHNlcmlhbGl6
+YXRpb24KdWJvb3RfZW52OiBSZWplY3QgdG9vIHNtYWxsIGNvbmZpZ3VyZWQgZW52aXJvbm1lbnQg
+c2l6ZXMKdWJvb3RfZW52OiBGaXggZW52aXJvbm1lbnQgcmVhZCBib3VuZHMgY2hlY2sgb24gbWlz
+c2luZyBOVUwgdGVybWluYXRvcgp1Ym9vdF9lbnY6IEFkZCBjb21tZW50IGZvciBtaXNzaW5nIE1B
+QyAvIElQIHZhbGlkYXRpb24KdWJvb3RfZW52OiBGaXggbGlidWJvb3RfdmFsaWRhdGVfZmxhZ3Mo
+KSBib29sZWFuIHR5cGUgdmFsaWRhdGlvbgp1Ym9vdF9lbnY6IFJlamVjdCBlbXB0eSBzdHJpbmdz
+IGluIHZhbGlkYXRlX2ludCgpCnVib290X2VudjogSGFuZGxlIGVudmlyb25tZW50IGNhbm5vdCBi
+ZSBsb2NrZWQKdWJvb3RfZW52OiBBZGQgZGVmYXVsdCBGcmVlQlNEIGxvY2sgZmlsZSBwYXRoCnVi
+b290X2VudjogRml4IFdzd2l0Y2ggY29tcGlsZXIgd2FybmluZ3MKZXh0ZW5kZWRfY29uZmlnOiBS
+ZW1vdmUgdW51c2VkIFNUQVRFX05LRVkKZXh0ZW5kZWRfY29uZmlnOiBGaXggc3dpdGNoLWNhc2Ug
+U1RBVEVfU1RPUCBpbmRlbmRhdGlvbgpBZGQgRU5PREFUQSAjZGVmaW5lIG9uIEZyZWVCU0QKbGli
+dWJvb3RlbnY6IGZpeCBVQkkgc3lzZnMgcGFyc2luZwotLS0KIC4uLi91LWJvb3Qve2xpYnVib290
+ZW52XzAuMy43LmJiID0+IGxpYnVib290ZW52XzAuMy44LmJifSAgICAgICB8IDIgKy0KIDEgZmls
+ZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1ldGEvcmVj
+aXBlcy1ic3AvdS1ib290L3tsaWJ1Ym9vdGVudl8wLjMuNy5iYiA9PiBsaWJ1Ym9vdGVudl8wLjMu
+OC5iYn0gKDk0JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtYnNwL3UtYm9vdC9saWJ1Ym9v
+dGVudl8wLjMuNy5iYiBiL21ldGEvcmVjaXBlcy1ic3AvdS1ib290L2xpYnVib290ZW52XzAuMy44
+LmJiCnNpbWlsYXJpdHkgaW5kZXggOTQlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1ic3AvdS1i
+b290L2xpYnVib290ZW52XzAuMy43LmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtYnNwL3UtYm9v
+dC9saWJ1Ym9vdGVudl8wLjMuOC5iYgppbmRleCA4NTQ4MTQxMzllLi5mMWE3N2Q4ZjhjIDEwMDY0
+NAotLS0gYS9tZXRhL3JlY2lwZXMtYnNwL3UtYm9vdC9saWJ1Ym9vdGVudl8wLjMuNy5iYgorKysg
+Yi9tZXRhL3JlY2lwZXMtYnNwL3UtYm9vdC9saWJ1Ym9vdGVudl8wLjMuOC5iYgpAQCAtMTEsNyAr
+MTEsNyBAQCBMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFUy9MR1BMLTIuMS1vci1s
+YXRlci50eHQ7bWQ1PTRmYmQ2NTM4MGNkZDI1NTk1MQogU0VDVElPTiA9ICJsaWJzIgogCiBTUkNf
+VVJJID0gImdpdDovL2dpdGh1Yi5jb20vc2JhYmljL2xpYnVib290ZW52O3Byb3RvY29sPWh0dHBz
+O2JyYW5jaD1tYXN0ZXI7dGFnPXYke1BWfSIKLVNSQ1JFViA9ICIxZTM1MTFlZDc3Zjc5NGVlNWRl
+Y2MwOTc0ZDU0YzhlNWFmMjZmNjRjIgorU1JDUkVWID0gImNlZTUzZGM0MTc0NjJiNWVjMjBhMzI4
+ZTU1Y2Q4NjBhZWY3MGZkMjUiCiAKIGluaGVyaXQgY21ha2UgbGliX3BhY2thZ2UKIAotLSAKMi40
+Ny4xCgo=
+
+--===============7378196204995161563==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/libubootenv: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv: SRC_URI changed from "git://github.com/sbabic/libubootenv;protocol=https;branch=master;tag=v0.3.7" to "git://github.com/sbabic/libubootenv;protocol=https;branch=master;tag=v0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-bin: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-bin: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-dbg: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-dbg: FILELIST: removed "/usr/lib/.debug/libubootenv.so.0.3.7", added "/usr/lib/.debug/libubootenv.so.0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-dbg: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-dbg: PKGSIZE changed from 116544 to 120824 (+4%)
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-dev: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-dev: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-doc: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-doc: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-locale: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-locale: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-src: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-src: FILELIST: directory renamed /usr/src/debug/libubootenv/0.3.7/src -> /usr/src/debug/libubootenv/0.3.8/src
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-src: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-src: PKGSIZE changed from 64685 to 66309 (+3%)
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-staticdev: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-staticdev: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv-staticdev: PKGSIZE changed from 148660 to 154276 (+4%)
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv: PV changed from "0.3.7" to "0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv: FILELIST: removed "/usr/lib/libubootenv.so.0.3.7", added "/usr/lib/libubootenv.so.0.3.8"
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv: PKGV changed from 0.3.7 [default] to 0.3.8 [default]
+Changes to packages/x86-64-v3-poky-linux/libubootenv (sysroot):
+  /usr/lib/libubootenv.so.0 changed symlink target from libubootenv.so.0.3.7 to libubootenv.so.0.3.8
+  /usr/lib/libubootenv.so.0.3.7 moved to /usr/lib/libubootenv.so.0.3.8
+
+--===============7378196204995161563==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/libubootenv/libubootenv: FILELIST: removed "/usr/lib/libubootenv.so.0.3.7", added "/usr/lib/libubootenv.so.0.3.8"
+Changes to packages/x86-64-v3-poky-linux/libubootenv (sysroot):
+  /usr/lib/libubootenv.so.0 changed symlink target from libubootenv.so.0.3.7 to libubootenv.so.0.3.8
+  /usr/lib/libubootenv.so.0.3.7 moved to /usr/lib/libubootenv.so.0.3.8
+
+--===============7378196204995161563==--
