@@ -1,211 +1,194 @@
-Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.17])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6775.1796386108302882805
+Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.70])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6776.1796386113637373529
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 04:08:30 -0800
+ Fri, 04 Dec 2026 04:08:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=OmGe0wjo;
- spf=pass (domain: est.tech, ip: 52.101.72.17, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=Y9pi9hVs;
+ spf=pass (domain: est.tech, ip: 52.101.72.70, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DV2iLpovptJheYBJmTqsQ2cUHLr6Ic5Nl1yp7IzWlG9fthNNVz7pVt0IcQRzSPUclyijjHeh1niCHMVz/ZfUSlNk09d9TcqcV5pbC8bdNiIjgz8mAS72Od48u0yeTiSEHp18Lo8GK0LrsHL1WXuCuZhMuOIlAvAJFM7kPiUEiQzOu+Ojk/tjABzZesL2iIgb4hvILrr180E2LAIz0tfbp6PAwrjrh5VBIWRnLd7HVyIdEf/6zGrvk5wR3HA+eFLfYNEvgfnLXQyQfMdalVRe5EptiNzjTPEScdSPUBP9vqF9+U54bw8NC3sNmHUCyMELIq23O9frdR534XWd1v+fWA==
+ b=ICbCj9+//bCaQDUycmECOtnpQJR9kec41hzYYqsXKCGCz3wUlviiwTtEE7nSmAoLvCc/CVjx+1RWWfONZDWJFMUttBR6J3hqhhXtueCiOYeAeV3QgS9j7jDEK/Rd60wKVSEfDU2VsaWTZ1wT5L+UncokBWSDNx/FiekxLz4CGeDDxT4NvGOJwhMLEtsNIFxZxXpuBhgkOQV0Hm6cOddOMSXJfMvMHo1xRjIKiaWjoRCg5d4as7GNlQYirSAdA5FML+Wy96BoEuwjDbHczwWcFjKE/q19rd2cBssVz93XNDrGzZWnW/lKgO/79aU2zoiRfPPQdewICwu8RMiN0c5BhA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=m+c1buWhv+A1cV9nSOZ9QFGZlYTS837rvxumakKIrEc=;
- b=FGZ/JCsWhwQ+3QXHtQ+rrsFqS6BTU1PS2qAvIwt6bpQQVXdNCqm7Cp+0coZapQ9Gzzi8BVW+mPjbkYw6I+dBMI98TwOv+4ldPAgiXBpS05YiFF/eFIf5+APGXGULBAV5EdH5v9cAAL/kmxIZYeOpGCv3WjtScvIwjVkyTCMP51DAvRcbT5pKPeaOpOy0ULmI4kdhkff3KyG2HJZl7MeLQmoSHwZOWi3UYUswEFD3Li5E4aDD9ON6y5EcpStQcR1R2y9vDB0EEhMbzhWEtsBjjBweCxIOkhE5cALoAix2c5uRg6rcg1CDJQqHd9Hyp6oaMpqKLR2jwJUYWVv80+9ZMQ==
+ bh=kRDHWuK07TtZdzqjiFdxuyHWSNPStLyUnKI0VzlBst8=;
+ b=oEu81Wj1b10v2SRbUnMDjfvqVKFY/h9Mr4aNYRf5RqXOHD1Euq+iZY8R+8KXwwT2qo8FV1wrNKZDm3CpxPls97LLeYrADqSiczTCp4tYDyxCmsiOjYpPry9qeT//bLmZhNZgZhl3q26vVEm5fl5xLMucGKDomg13jkLRD+o/MJMTUDj8O1sIJXrl1Ts9fwyNq9HtuK8ik5AH2BzZzcUvEWNkfctMs7D0rw6bivtZpDGaK/daHXCgRdrsmv1jDNZ97UuST4/WYt8k7DVPSYE/M0r+1RZWddZoA+bG7nIIdK1ywM3TJQfvdOyb/2H70JI9U46j7BEXLZizYuoCOwveww==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=m+c1buWhv+A1cV9nSOZ9QFGZlYTS837rvxumakKIrEc=;
- b=OmGe0wjowtUbA2XFW2Td3hzmaowbpv+uebr2toHEHALttawodLbgCRLWahYMM4iiQLanSpLw4a5vZqpp1n7a3lOKGA/DMvrYO7dIE21YAq/7ckzD7V/UwMGBovIGoFZsCbBBVsWZpND350b3lOFn+2V0dBFUQglP93WYCrMGcqaujdZu0/DaPmMbqWdHaLCSm4BCG8TohLm5BL3QV7plIa1D+h3Dxnx5W2yrr35jeg7x087G34NyzAl5lzWO/dBwRyNhn+keElPXh4CXCp81xYQYvQh1ryXoP643ou6QCNvwtlN3o2UJZJ5YC6Jm8VY4WwCsWauiADkv4LPUn0WmJQ==
+ bh=kRDHWuK07TtZdzqjiFdxuyHWSNPStLyUnKI0VzlBst8=;
+ b=Y9pi9hVsf3K2KBl997lMvDIhNvyLlYpCU1EpO+kegwQ/ZPByfvQvPugQr7C9YnGRxl1y+1F8KMiDITE6izU7Yj4u3sprjXIHKvfxNXx0l3llRx9xk1gmvjnI9ljq35pJS5HytpV2hNTAmgWCm+hTcwRN+p6CLlfF+ESydJba3aV7p2MKvJnrz7KiFft0arYgv2f1zYUSP3aGWhgVHhRPlfTqkg0hPXvAv6BN2enqkF4turvN9gnYSTVVBKMUUfUisSNixT5Mm3Yd8QU9pWl6Ww3Pa+ASBtcR3IwWjjB4AQlR9n+ILDfpXvE8bAkwE92zsVn5MxOM3uLiDVz9wvxyaw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
  by MI9P189MB079044.EURP189.PROD.OUTLOOK.COM (2603:10a6:290:bb::13) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 12:08:27 +0000
+ 2026 12:08:29 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 12:08:27 +0000
+ 12:08:29 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 2/5] elfutils: drop skip-the-test-when-gcc-not-deployed.patch
-Date: Fri,  4 Dec 2026 13:08:18 +0100
-Message-ID: <20261204120821.88472-3-jaipaul.cheernam@est.tech>
+Subject: [PATCH 3/5] elfutils: replace do-not-force-Werror patch with a ptest-only -Wno-error
+Date: Fri,  4 Dec 2026 13:08:19 +0100
+Message-ID: <20261204120821.88472-4-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261204120821.88472-1-jaipaul.cheernam@est.tech>
 References: <20261204120821.88472-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DUZPR01CA0155.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4bd::11) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DU2PR04CA0325.eurprd04.prod.outlook.com
+ (2603:10a6:10:2b5::30) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|MI9P189MB079044:EE_
-X-MS-Office365-Filtering-Correlation-Id: fb413e53-3f89-43bc-dc77-08df51ff4d92
+X-MS-Office365-Filtering-Correlation-Id: afc8599b-db21-425d-e277-08df51ff4e99
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|10067099003|56012099006|261022075727099003|261028144727099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|261022105027099003|261102123227099003|261009223027099003|12006099003|22082099003|29003799003|18002099003|11063799006|5023799004|6133799003|25016099003;
-X-Microsoft-Antispam-Message-Info: tFZfG8jM/7brxDh2F/sR9uQpO/WoNObxY9Vpda0Oz/9DtIamxdEd7sZtRCy5sgVFFZnmipjLni0Kp5bIWfOpkjaynFWKDONgtB3LhnOsa3e+jdpfNaiTvRUyDDxX9CTyGHseif8RzzaEo2Ev4OLjmLKc/XBC/f5JHmExnDkw0pPe5KKGIKFUrBEgRma8Bqa5KQ7WwFt2qHZ99TPiRk47EnMsD9k2d2ZyCt+opHG9OluuP6aFD3rOHIwQ+aLofc8YGxEt8lU4XJdIJqR/Wp5/iY5Y3faxgDQQMaBSA1dg0sKXCIZgHg5bDVB7vErR3f2FoXTL+fjD9efc9GVEOJOFlWIqZcCf8/sUjM/q4jwV3i71e2ss1coJtIzWR3/Bo0welFKEjMn+/wj5aobcuGJJlsQW1oj48cgP2/L7NL/luK2gYmlEAVH7BY27GEgDWJe+N8aAOe8Xh5h9OB+Wk6XlCxIuk419ftC51oYNCJiKSBcddi1I9PPWrg637cR4lwNoB95feA+Pls6yZ51PHyJkNE7p+tPbU1P3ja/4KjIXBpjN/+II572YvOBGSOweDHDoQo4OIcQhfVVqlT1237n5LoaMY6oL19N0S2RC7PGQkkI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6P189MB3107.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102123227099003)(261009223027099003)(12006099003)(22082099003)(29003799003)(18002099003)(11063799006)(5023799004)(6133799003)(25016099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|10067099003|56012099006|261022075727099003|261028144727099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|261022105027099003|261102123227099003|261009223027099003|12006099003|22082099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: R8750QVrzK4e8cS1NvfYQ0qGaebDVuPCNktBnnwnb4BzZxkvkG+zNNZWEcqGVRySo8jqLbD/kWImjqDd9yym0EFO5VHDu13UYTCPQ53KtIngRHM7GCmVr05qmN+dLFJn5OFf7+ByKE3Gm5QrDGMT5qKcJ+FH8LxC1H3cuNb1bJf568Zoh5TJ7wuyAoMagl/DH1r1iZIIu4kIYYKeVCizcK18EYscWzMU5CiujaM3gtT5NRU6zqvFivQp6iz/5+sc9V5Gcoesq+YMb5AiYEaldZ7nKV7dGzafP8/j601xLju4Eme5qF9QzGIfc9xNWYBMUSPNaSJRxfM19v7lApk8hUrTY6zjgRrSx/RC3d/XAGphzuJIVVI8pa6MpgjfrmBvmwPbjNXsB1DpJELK2RoT+b5UjH4kQQs2ZxutKeEZADw35rkZS07zNYfONmhVPy9Dflp677rG8yi23PssEm4mfLP2vR9vhSB0MBPjKPHyQZ56pUGfqisZjgTfiKTEjZiqaE+8eDiQ7tQeLZGqZwhS7D65m9OP9md5tSlU0YuARYD+bdWnVysgNF7uaYIE+BgwsXJzAGn9CO+tMM68rMc2vIhpYD2jXLuWr5hPMY2JIUX8kGA4cNI6SZ9EuvE5Fgeg
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6P189MB3107.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102123227099003)(261009223027099003)(12006099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?mq36XN7VpHLxoFp04217WxVKhLQ86lX8PPaRQ2u9StlTaQAvBIKDBoOt8Gca?=
- =?us-ascii?Q?TCz4DbljAeCuhi10d7fs7cWWKpFn0cJ7nXB+Y9LLBHOxmhuD823COpcyozgM?=
- =?us-ascii?Q?qoK147hARN61kyUpzmZcsgYCMj9zz9ukn/RX1pk3zARRmllQHPTEUvQ6kquS?=
- =?us-ascii?Q?7wK3xivTVBSFUQHFHRPcJS4lWjz5JjlvoTvDoGbtg0QslUgw7FLdKifXuFgB?=
- =?us-ascii?Q?NbsEaeNTocPzKPEOE+mlKB3wA6MjV5yvoq/+eVh2i0rux1OM3qyImHneuPLc?=
- =?us-ascii?Q?3WOG7uV5SYYW7DaFBqKPxKPFO6VJY3/GNU0m1UhHGzFZSyMwvl9lPcC/MwIE?=
- =?us-ascii?Q?NQ9+ToTE/D3JE80+aONIw4EGlU5gmzStXwihS4rP5Bo868eNRYIXePzwF60K?=
- =?us-ascii?Q?sMeTdY/ysc39UWlsJYbCV5ONvdbjb64vhUlTRxPRGmQ8AymDmmjboWLWhsgI?=
- =?us-ascii?Q?cepLjayn+GbGwAmajSjiteB4qMgR9ZSCqaBb6YXBrGbnp/owX/loJ6Cu068z?=
- =?us-ascii?Q?7jHTx3Vjzrk5Xdmot4g9CB2qbmJBHC7xbKYZrcOLe1cofD11UT/D4eMclNWy?=
- =?us-ascii?Q?guPErNBvXmsdbnaKaGmwNtppaO6B/26K2jEDs/n8TwHYMIumL+/6gAZCp4y9?=
- =?us-ascii?Q?u+3gM8e1z4ozUaQCzGvWPMiJYh32/UdwQNeMyrDRm9fg/TO9/gaj4Xh9BZzM?=
- =?us-ascii?Q?bzNZYCOuS2CuYnvjZqq+KaXSRSk2cjM6d+FY5mNhOP3anTB8IXi4J+04Smt1?=
- =?us-ascii?Q?7O5i41wtWpmEh/dTrrnXDHbUoUz7JKmRmDN5UdFDmmUIwYgeHz/CoOJ9jefy?=
- =?us-ascii?Q?v1g7bVpI3nNmoGQAhJcb7nVtR8Cqm/B9vRA9yYSyKZV8CP3/pWFTEsGFPOzU?=
- =?us-ascii?Q?gIX0e+EkHc8ZeeYNM+GqeQqIGlN5+p4yQmdniOeXoxB9aGUrErNg0CId0NqP?=
- =?us-ascii?Q?4v6K/7elM/2NYAeP3ezhlI4YLFU7XF+yry/zLFlbox5IjflLuzuGP/qlsxoq?=
- =?us-ascii?Q?Tq2XXVqrIEMq9LWcE6OlVqcoq10zggdT8mfYH2ycWsuzIp+dQ7EgYDuGjJZI?=
- =?us-ascii?Q?t88wyqGq9d/TbeYPCARewM1kLiPkhOVxunuJnIArEju34+i+3sZY5MHn7nn5?=
- =?us-ascii?Q?4Jn/rihTX4SfxfRa0crucFpYQNUFTmz0HCvT3Ob9qfUfDfd5UddaP1UfZF7I?=
- =?us-ascii?Q?xLY1WZ5Cq4EqSr/n8hdHydPSNYJGnD7QqgpzWeBHVXijqBTas+Pb1OoRhw0Z?=
- =?us-ascii?Q?BX4jDK7cccY/P+vxZZZe0dfn5eCYcvI9o0OOP7p4oxVMRxj2eJswPXaoMQLQ?=
- =?us-ascii?Q?v/8l4z2e321fxz5j9Ye9nvwmIeLl9V/CAZ3ph3q50meGaxuDyMrFYLYsJig/?=
- =?us-ascii?Q?rHrk9LYwbyVqLlMNF+fzJa9+cparFTMXQti/QlpEp2Gffg2bzDf+wGzjzdrU?=
- =?us-ascii?Q?L8amtZJEGUsYe0Vc11rlIMHsw63UtFUQt2PgDxvgAmbsSyEmqTIZXM/xR41C?=
- =?us-ascii?Q?2Yde6CYQAcbd94ALZ1l49/9yS4m6AhbaMqg24MotuDcvBXVFt+ttsKKPaqQ/?=
- =?us-ascii?Q?rV4zXqr4kmno9pf6Rby2unxh0vOIfEo3vWkYh/jrD5NCLZ6Pj/U7x9Zgkgc3?=
- =?us-ascii?Q?U7uRgB0sJHMxL8HciMHsKpAoJ/zUIi8AlxtX4WUa2GNB4NF04QbEwHgcIEZ3?=
- =?us-ascii?Q?PxXiWWjkcT3GWF1JObdOxnVJpXuYR0dPC2RpIG7LNKi31IBXQpKWRIK4b49n?=
- =?us-ascii?Q?ZUekFq+XSQ=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ekeks2toRullq5EJIugg1/5N7Hw4hR7SIzsXTiVosc6KbLrHqvv7yXw0ipWO?=
+ =?us-ascii?Q?8DLIZw/VV3Egi83srfajT6JjR6PK2HBsTCFztSyDxKuwuGq89z4x+2Um4DMu?=
+ =?us-ascii?Q?ILGQA/+MhqTVTVf2NaAAok5xv/U2MB08j8EV6gMFs7tHJvHpKDPaFohevbQD?=
+ =?us-ascii?Q?XS59trBAjRbHb5b9FWySTDDOLi0Hkbv03g7YBnHhph1DOGUFNabH8qDppOiV?=
+ =?us-ascii?Q?nK1cDep4IYdnejECxcNIA2SqioHZsWZaHFHAXIJ893KIjMPpy0xXs23z1IdA?=
+ =?us-ascii?Q?c9jLR8vo76obyGsRZZb9eytAIgmXRvGQf7nlpBSb3BfH/yD90S+ZxIVrIfPS?=
+ =?us-ascii?Q?8qUHLMeasYbqez9LzrQRZfbof/W+CXt2iP9uuQO84P1d7IzYF2Da2kX84QD9?=
+ =?us-ascii?Q?VajjxZRQEI4aKPiVIhHRoDsS/fx3VxkRkGc2HF2PAgXBJFxGnLiQEFhUkFIy?=
+ =?us-ascii?Q?3+/Bl5EHJWAABhXcAzTV2NHC/eIOljN5u4+EcbYwNTEgUpTBYenI8fNShu1C?=
+ =?us-ascii?Q?P1aBhTJR76+3y6adgfdc+p/Hc8Xw0uVjIOfYoRV1iJYXTJWYfI5sVaAnhOg8?=
+ =?us-ascii?Q?vKt8us/ZmqQrHpx25tbbatE7o1mmG5zlEL0WshOjvy9gjhpLb0s6B718ZpmA?=
+ =?us-ascii?Q?MdOz76vt3Yi9aSfrqi2I1uAwbE3KxgaXEcddSkB87y917DLBeVK2EPi/x2rZ?=
+ =?us-ascii?Q?pmEZjqf+ODMH9Ygzn4XKlDuxi0WEtGMrUdbTmkeFJ4tZbrwGxP8sjx7SUu0O?=
+ =?us-ascii?Q?nwvyj9PHorHvLDrZrEjNgfPG6xjlrgoTK4uvZ3zNJhZ9TV6oXVUTP/ksKeN/?=
+ =?us-ascii?Q?9gZcw/Oy0DeqiJlGvbCde2remYEAIoBRymQev1gtRpFSQaQdn/j0WEEDNIrs?=
+ =?us-ascii?Q?qJQhnT8PPlMP5KHWHYJpiQRiGZzn35zsifzGPmix/+zgeBAIJJPPZ+dxjPjq?=
+ =?us-ascii?Q?tRi9XQ7lncr1MISPVwUYE4EiaswQ+JWo5l01l5FXWgMGXtz16iDv7Wj4OUK5?=
+ =?us-ascii?Q?boDUtMJuZpeY4PqtUpFXro4dwZuorM49f/50UH2soR6o3ZrkuEOEY6wlpYGv?=
+ =?us-ascii?Q?F4f3v21miRcnk9SyatJvzMXh470/svb61XfOJlQFauMTAT1UVDXGHmrPhWx3?=
+ =?us-ascii?Q?dPkODZ4vz9ayh8NMHclMVb1hS/HRrpW10jxA43gZvifA4+2OMglDxXn/iDVU?=
+ =?us-ascii?Q?nNROSaEfFsPJekdvhtnod6Xoo+WW9t78NCTRtp22Pth4ibv4BU/7XU6FgQp0?=
+ =?us-ascii?Q?etuxLHP4eXZj9b3n7ZzVHdMrZzIHSXucj72738/C3JjwKwLRElt1CuZtDLIv?=
+ =?us-ascii?Q?sK9WBJHNr9Cftr4R3wL2rfeafW+ggBCWOV+G+gobHmExM/Caf8MJep8AySCe?=
+ =?us-ascii?Q?+TELh3eXOCKyXWT69/YUuQjPNH5P7/dbi/HlnFeIIxvyYyill2CPr4iMcc8P?=
+ =?us-ascii?Q?/whmoH2bQUicxw7/+9cZjLRHFLYl+QdrbpLaWpYsNhP/CawldUoPXRNkgiCW?=
+ =?us-ascii?Q?tyhkh7CigXVTXslDw6ccVx+soCD2tblMesOnDL/XZT//V8hSg3jLkEseqi+4?=
+ =?us-ascii?Q?St2pTQNyEfzZCVgJ/5yIU0asL4kni+TOkJUn4iWqnUxyUYJKNsHPWiZq5hc6?=
+ =?us-ascii?Q?j5FVNpw2D4JnBnnTrbhlWPLjtClOLdZ6Fvmzm13HBYp17yCEisa0wHCrWVTt?=
+ =?us-ascii?Q?Ha6gKoIixjM+euDfMZuQV56rpf9mtcCH3RoXPfQVZWLUnXir4wL9JcwINiad?=
+ =?us-ascii?Q?83NqXCIxBg=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: fb413e53-3f89-43bc-dc77-08df51ff4d92
+X-MS-Exchange-CrossTenant-Network-Message-Id: afc8599b-db21-425d-e277-08df51ff4e99
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:08:27.1902
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:08:28.9614
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ucdr87/rw7DEoVKypqEcfzUEeFBhbcYEObw+1cJM2nvjxqsztZaZCsWrgq/TfSL76fCO8l3XPeO7i9wFJyLsXv+QgR9jTk33aZN1zoD5jjs=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6J0O3VzouGbhhz5iNv+jUX7LYA6MduXs4vyI/5zKu+6BRPKRAoON0cZ/GIH0wB3gzCWPBoYbMfV4E2zKqWbHx/X1VKacO5PZDJkVJ1PAH5Y=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9P189MB079044
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 12:08:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251956
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251957
 Content-Type: text/plain; charset="utf-8"
 
-elfutils-ptest RDEPENDS on gcc-symlinks, so the skip never triggers; the
-four tests pass on glibc and musl.
+Only the tests trip warnings (varlocs.c with clang, musl's <error.h>),
+so keep upstream's -Werror for the library and tools.
 
+Tested with gcc on x86, arm, mips, ppc, musl, native and nativesdk, and
+clang on x86-64.
+
+AI-Generated: Uses Kiro CLI (claude-opus-5.5)
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- .../elfutils/elfutils_0.197.bb                |  1 -
- ...-skip-the-test-when-gcc-not-deployed.patch | 70 -------------------
- 2 files changed, 71 deletions(-)
- delete mode 100644 meta/recipes-devtools/elfutils/files/0001-skip-the-test=
--when-gcc-not-deployed.patch
+ .../elfutils/elfutils_0.197.bb                |  7 ++--
+ ...001-config-eu.am-do-not-force-Werror.patch | 34 -------------------
+ 2 files changed, 5 insertions(+), 36 deletions(-)
+ delete mode 100644 meta/recipes-devtools/elfutils/files/0001-config-eu.am-=
+do-not-force-Werror.patch
 
 diff --git a/meta/recipes-devtools/elfutils/elfutils_0.197.bb b/meta/recipe=
 s-devtools/elfutils/elfutils_0.197.bb
-index 253e1a65f0e..3ae0ec85e82 100644
+index 3ae0ec85e82..bccbedb0330 100644
 --- a/meta/recipes-devtools/elfutils/elfutils_0.197.bb
 +++ b/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-@@ -15,7 +15,6 @@ SRC_URI =3D "https://sourceware.org/elfutils/ftp/${PV}/${=
+@@ -17,7 +17,6 @@ SRC_URI =3D "https://sourceware.org/elfutils/ftp/${PV}/${=
 BP}.tar.bz2 \
-            file://0002-Fix-elf_cvt_gunhash-if-dest-and-src-are-same.patch =
-\
-            file://0003-fixheadercheck.patch \
             file://0001-libelf-elf_end.c-check-data_list.data.d.d_buf-befor=
 e.patch \
--           file://0001-skip-the-test-when-gcc-not-deployed.patch \
             file://ptest.patch \
             file://0001-tests-Makefile.am-compile-test_nlist-with-standard-=
 C.patch \
-            file://0001-config-eu.am-do-not-force-Werror.patch \
-diff --git a/meta/recipes-devtools/elfutils/files/0001-skip-the-test-when-g=
-cc-not-deployed.patch b/meta/recipes-devtools/elfutils/files/0001-skip-the-=
-test-when-gcc-not-deployed.patch
+-           file://0001-config-eu.am-do-not-force-Werror.patch \
+            file://0001-tests-run-stackprof-system-.sh-run-stackprof-with-t=
+i.patch \
+            "
+ SRC_URI:append:libc-musl =3D " \
+@@ -56,7 +55,11 @@ INSANE_SKIP:${PN}-ptest =3D "debug-deps dev-deps"
+=20
+ do_compile_ptest() {
+ 	cd ${B}/tests
+-	oe_runmake buildtest-TESTS oecheck
++	# config/eu.am forces -Werror; the tests trip warnings with clang and mus=
+l,
++	# so pass the configured flags plus -Wno-error, which come after AM_CFLAG=
+S
++	cflags=3D"$(makefile-getvar Makefile CFLAGS) -Wno-error"
++	cxxflags=3D"$(makefile-getvar Makefile CXXFLAGS) -Wno-error"
++	oe_runmake buildtest-TESTS oecheck "CFLAGS=3D$cflags" "CXXFLAGS=3D$cxxfla=
+gs"
+ }
+ PTEST_PARALLEL_MAKE =3D ""
+=20
+diff --git a/meta/recipes-devtools/elfutils/files/0001-config-eu.am-do-not-=
+force-Werror.patch b/meta/recipes-devtools/elfutils/files/0001-config-eu.am=
+-do-not-force-Werror.patch
 deleted file mode 100644
-index 330b0565fc8..00000000000
---- a/meta/recipes-devtools/elfutils/files/0001-skip-the-test-when-gcc-not-=
-deployed.patch
+index d145c9e820a..00000000000
+--- a/meta/recipes-devtools/elfutils/files/0001-config-eu.am-do-not-force-W=
+error.patch
 +++ /dev/null
-@@ -1,70 +0,0 @@
--From 1741d5bb8597aaeb6ef6caefc2f4091e3b2ecb2d Mon Sep 17 00:00:00 2001
--From: Mingli Yu <Mingli.Yu@windriver.com>
--Date: Tue, 21 May 2019 15:20:34 +0800
--Subject: [PATCH] skip the test when gcc not deployed
+@@ -1,34 +0,0 @@
+-From 645351e3057b76d9a76495c7e021b3449cd5cae5 Mon Sep 17 00:00:00 2001
+-From: Alexander Kanavin <alex@linutronix.de>
+-Date: Fri, 22 Nov 2024 12:50:48 +0100
+-Subject: [PATCH] config/eu.am: do not force -Werror
 -
--Skip the tests which depend on gcc when
--gcc not deployed.
+-This is undesirable when compiler versions may not be the same
+-as what upstream is using for their own testing.
 -
--Upstream-Status: Submitted [https://sourceware.org/ml/elfutils-devel/2019-=
-q2/msg00091.html]
--
--Signed-off-by: Mingli Yu <Mingli.Yu@windriver.com>
+-Upstream-Status: Inappropriate [oe-core specific]
+-Signed-off-by: Alexander Kanavin <alex@linutronix.de>
 ----
-- tests/run-disasm-x86-64.sh | 2 ++
-- tests/run-disasm-x86.sh    | 2 ++
-- tests/run-strip-g.sh       | 2 ++
-- tests/run-strip-nothing.sh | 2 ++
-- 4 files changed, 8 insertions(+)
+- config/eu.am | 2 --
+- 1 file changed, 2 deletions(-)
 -
--diff --git a/tests/run-disasm-x86-64.sh b/tests/run-disasm-x86-64.sh
--index 07b612b..7a32996 100755
----- a/tests/run-disasm-x86-64.sh
--+++ b/tests/run-disasm-x86-64.sh
--@@ -22,6 +22,8 @@ case "`uname -m`" in
--   x86_64)
--     tempfiles testfile45.o
--     testfiles testfile45.S testfile45.expect
--+    # skip the case if no gcc deployed
--+    which gcc || exit 77
--     ${CC} -m64 -c -o testfile45.o testfile45.S
--     testrun_compare ${abs_top_builddir}/src/objdump -d testfile45.o < tes=
-tfile45.expect
--     ;;
--diff --git a/tests/run-disasm-x86.sh b/tests/run-disasm-x86.sh
--index 7ac73ad..f0d4796 100755
----- a/tests/run-disasm-x86.sh
--+++ b/tests/run-disasm-x86.sh
--@@ -22,6 +22,8 @@ case "`uname -m`" in
--   x86_64 | i?86 )
--     tempfiles testfile44.o
--     testfiles testfile44.S testfile44.expect
--+    # skip the case if no gcc deployed
--+    which gcc || exit 77
--     ${CC} -m32 -c -o testfile44.o testfile44.S
--     testrun_compare ${abs_top_builddir}/src/objdump -d testfile44.o < tes=
-tfile44.expect
--     ;;
--diff --git a/tests/run-strip-g.sh b/tests/run-strip-g.sh
--index 1592121..9b8157e 100755
----- a/tests/run-strip-g.sh
--+++ b/tests/run-strip-g.sh
--@@ -24,6 +24,8 @@
--=20
-- tempfiles a.out strip.out debug.out readelf.out
--=20
--+# skip the test if gcc deployed
--+which gcc || exit 77
-- echo Create debug a.out.
-- echo "int main() { return 1; }" | ${CC} -g -xc -
--=20
--diff --git a/tests/run-strip-nothing.sh b/tests/run-strip-nothing.sh
--index 710c200..3a81d8e 100755
----- a/tests/run-strip-nothing.sh
--+++ b/tests/run-strip-nothing.sh
--@@ -22,6 +22,8 @@
--=20
-- tempfiles a.out strip.out debug.out
--=20
--+# skip the case if no gcc deployed
--+which gcc || exit 77
-- # Create no-debug a.out.
-- echo "int main() { return 1; }" | ${CC} -s -xc -
--=20
+-diff --git a/config/eu.am b/config/eu.am
+-index 4ea7251..2b688b3 100644
+---- a/config/eu.am
+-+++ b/config/eu.am
+-@@ -135,7 +135,6 @@ AM_CFLAGS =3D -Wall -Wshadow -Wformat=3D2 \
+- 	    $(NULL_DEREFERENCE_WARNING) $(IMPLICIT_FALLTHROUGH_WARNING) \
+- 	    $(USE_AFTER_FREE3_WARNING) $(MISSING_PARAMETER_NAME_WARNING) \
+- 	    $(DEPRECATED_NON_PROTOTYPE_WARNING) $(FREE_LABELS_WARNING) \
+--	    $(if $($(*F)_no_Werror),,-Werror) \
+- 	    $(if $($(*F)_no_Wunused),,-Wunused -Wextra) \
+- 	    $(if $($(*F)_no_Wstack_usage),,$(STACK_USAGE_WARNING)) \
+- 	    $(if $($(*F)_no_Wpacked_not_aligned),$(NO_PACKED_NOT_ALIGNED_WARNING=
+),) \
+-@@ -145,7 +144,6 @@ AM_CXXFLAGS =3D -std=3Dc++11 -Wall -Wshadow \
+- 	   $(TRAMPOLINES_WARNING) \
+- 	   $(LOGICAL_OP_WARNING) $(DUPLICATED_COND_WARNING) \
+- 	   $(NULL_DEREFERENCE_WARNING) $(IMPLICIT_FALLTHROUGH_WARNING) \
+--	   $(if $($(*F)_no_Werror),,-Werror) \
+- 	   $(if $($(*F)_no_Wunused),,-Wunused -Wextra) \
+- 	   $(if $($(*F)_no_Wstack_usage),,$(STACK_USAGE_WARNING)) \
+- 	   $(if $($(*F)_no_Wpacked_not_aligned),$(NO_PACKED_NOT_ALIGNED_WARNING)=
+,) \
