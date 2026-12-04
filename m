@@ -1,41 +1,41 @@
-Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2155.1796365639945228999
+Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2156.1796365640143861725
  for <openembedded-core@lists.openembedded.org>;
  Thu, 03 Dec 2026 22:27:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=mZq3+iWd;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=XGv9jwJK;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a23fbc5d80-45d2d000-8a90-4a94-927d-1f5e103e7cf2-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=szXgjbtO;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=M2cD/Nqr;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a23fbc5eb1-1704389c-df08-419a-8b93-10e06d7d22e4-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796365639;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=rTyDQvoutHeFwoQRnUhz16ruRTMoX6rAlfmjETDBSE0=;
-	b=mZq3+iWdJgDqW4aGNU/2lQSaptPgy+Tr12cZ03p6zDKl4lil/ODTtA/QqgvRoqKV
-	y2BkUC00eFqnrcqKc06rb2fTiWFu7LOC2dInZnXjv556IGZmtdFadG1YZC1SIzBC7QC
-	xMZZwm3lXt5Bvt5wwUJLOyd3LC/pUZM4Pk/bHjBY=
+	bh=DtIuSpWfvRlf8PXjf9yHb6x6dxBJ58zZmF65vFP9NX8=;
+	b=szXgjbtOGYvEzmg210814Z7vZmAwHNb3MUEkP9JnN9RXO9Bit04ml9ng6cyqRTQ2
+	aBwYYNyiwYVVkRJbBsTOGj1EcwJIAUheNP/2i5fsCia/6psMM8ImnIpN6EQksze66iU
+	owBAh9iEgbageS6EUPpxq1OFSxLZzzzSDOM/R78Q=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796365639;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=rTyDQvoutHeFwoQRnUhz16ruRTMoX6rAlfmjETDBSE0=;
-	b=XGv9jwJKF/5arY7ZEslEwNrTLFdFo9AVU9Ix8qLFmGz1aRabHLpmoBgYTDWcQ1MD
-	gNIrPHLAe73W3+znFcARSUCBpsCDgOx9z3lOmHrw1GwmMbLwUh5gyAmsU6GRad1ytuj
-	dyPjtGwjWXdlFskQYchifp8+qMoiUJwDmwwFXJC8=
-Content-Type: multipart/mixed; boundary="===============9088754538524654997=="
+	bh=DtIuSpWfvRlf8PXjf9yHb6x6dxBJ58zZmF65vFP9NX8=;
+	b=M2cD/NqrN1u7F25KZf4t7lp9VL14HWOuUDESQq2OFV4vkBnyy4a6OP79N8TKjiGO
+	gEZd9UlLUCAxNvdca59KFFSOXCCSd84VTuRSvhcfs0rwkAO06jibQArO7geOtx2aAA5
+	ZzrDmbHI7KvXKtC7eT6nd4QNkN0pV0l13ZnvEIsI=
+Content-Type: multipart/mixed; boundary="===============4474205314208708558=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Adam Duskett <adam.duskett@amarulasolutions.com>
+To: Trevor Gamblin <tgamblin@baylibre.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] dnf: upgrading to 5.4.9.0 FAILED
-Message-ID: <010101a23fbc5d80-45d2d000-8a90-4a94-927d-1f5e103e7cf2-000000@us-west-2.amazonses.com>
+Subject: [AUH] python3-dbusmock: upgrading to 0.38.2 SUCCEEDED
+Message-ID: <010101a23fbc5eb1-1704389c-df08-419a-8b93-10e06d7d22e4-000000@us-west-2.amazonses.com>
 Date: Fri, 4 Dec 2026 06:27:19 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.193
+X-SES-Outgoing: 2026.12.04-54.240.27.33
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 06:27:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251923
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251924
 
---===============9088754538524654997==
+--===============4474205314208708558==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,407 +43,124 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *dnf* to *5.4.9.0* has Failed (devtool error).
+that the automatic attempt to upgrade the recipe(s) *python3-dbusmock* to *0.38.2* has Succeeded.
 
-Detailed error information:
+Next steps:
+    - apply the patch: git am 0001-python3-dbusmock-upgrade-0.38.1-0.38.2.patch
+    - check the changes to upstream patches and summarize them in the commit message,
+    - compile an image that contains the package
+    - perform some basic sanity tests
+    - amend the patch and sign it off: git commit -s --reset-author --amend
+    - send it to the appropriate mailing list
 
-Running 'devtool upgrade' for recipe dnf failed.
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 2021 entries from dependency cache.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-bb283561492cbdf093baac01226e204a2c5ed59e"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:bb283561492cbdf093baac01226e204a2c5ed59e"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 10 Local 10 Mirrors 0 Missed 0 Current 20 (100% match, 100% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-INFO: Extracting current version source...
-INFO: Extracting upgraded version source...
-INFO: Rebasing devtool onto d196cc836b83eb86b3b344f035df042a9d1100cd
-WARNING: Command 'git rebase d196cc836b83eb86b3b344f035df042a9d1100cd' failed:
-Auto-merging libdnf5/utils/system.cpp
-CONFLICT (content): Merge conflict in libdnf5/utils/system.cpp
-
-You will need to resolve conflicts in order to complete the upgrade.
-INFO: Upgraded source extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/dnf
-INFO: New recipe is /srv/pokybuild/yocto-worker/auh/build/build/workspace/recipes/dnf/dnf_5.4.9.0.bb
-INFO: Changelog extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/dnf.txt
-INFO: Changelog metadata written to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/dnf.json
-
-
+Alternatively, if you believe the recipe should not be upgraded at this time,
+you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
+automatic upgrades would no longer be attempted.
 
 Please review the attached files for further information and build/update failures.
 Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
 Regards,
 The Upgrade Helper
---===============9088754538524654997==
+
+-- >8 --
+From 6fd69e0ab4aaa961a4272c091e7541ad2b88ee5a Mon Sep 17 00:00:00 2001
+From: Upgrade Helper <auh@yoctoproject.org>
+Date: Fri, 4 Dec 2026 05:25:35 +0000
+Subject: [PATCH] python3-dbusmock: upgrade 0.38.1 -> 0.38.2
+
+---
+ .../{python3-dbusmock_0.38.1.bb => python3-dbusmock_0.38.2.bb}  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-devtools/python/{python3-dbusmock_0.38.1.bb => python3-dbusmock_0.38.2.bb} (88%)
+
+diff --git a/meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb b/meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
+similarity index 88%
+rename from meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb
+rename to meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
+index 4b6dc0a3fe..dc9d9c8664 100644
+--- a/meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb
++++ b/meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
+@@ -4,7 +4,7 @@ HOMEPAGE = "https://pypi.org/project/python-dbusmock/"
+ LICENSE = "GPL-3.0-only"
+ LIC_FILES_CHKSUM = "file://COPYING;md5=e6a600fd5e1d9cbde2d983680233ad02"
+ 
+-SRC_URI[sha256sum] = "221b65e1c2e48de9fd11bf7e8c165adaf91648f49a11f390d086a498386f2984"
++SRC_URI[sha256sum] = "f98644bd0fab8cc542156fdc45b7f72f6c32cd59df2df6ef7c2ea5cf503b400e"
+ 
+ PYPI_PACKAGE = "python-dbusmock"
+ 
+-- 
+2.47.1
+
+
+--===============4474205314208708558==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-python3-dbusmock-upgrade-0.38.1-0.38.2.patch"
+
+RnJvbSA2ZmQ2OWUwYWI0YWFhOTYxYTQyNzJjMDkxZTc1NDFhZDJiODhlZTVhIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAwNToyNTozNSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMtZGJ1c21vY2s6IHVwZ3JhZGUgMC4zOC4xIC0+IDAuMzguMgoKLS0tCiAuLi4ve3B5dGhv
+bjMtZGJ1c21vY2tfMC4zOC4xLmJiID0+IHB5dGhvbjMtZGJ1c21vY2tfMC4zOC4yLmJifSAgfCAy
+ICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFt
+ZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLWRidXNtb2NrXzAuMzguMS5i
+YiA9PiBweXRob24zLWRidXNtb2NrXzAuMzguMi5iYn0gKDg4JSkKCmRpZmYgLS1naXQgYS9tZXRh
+L3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtZGJ1c21vY2tfMC4zOC4xLmJiIGIvbWV0
+YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWRidXNtb2NrXzAuMzguMi5iYgpzaW1p
+bGFyaXR5IGluZGV4IDg4JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9u
+L3B5dGhvbjMtZGJ1c21vY2tfMC4zOC4xLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9v
+bHMvcHl0aG9uL3B5dGhvbjMtZGJ1c21vY2tfMC4zOC4yLmJiCmluZGV4IDRiNmRjMGEzZmUuLmRj
+OWQ5Yzg2NjQgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9u
+My1kYnVzbW9ja18wLjM4LjEuYmIKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9w
+eXRob24zLWRidXNtb2NrXzAuMzguMi5iYgpAQCAtNCw3ICs0LDcgQEAgSE9NRVBBR0UgPSAiaHR0
+cHM6Ly9weXBpLm9yZy9wcm9qZWN0L3B5dGhvbi1kYnVzbW9jay8iCiBMSUNFTlNFID0gIkdQTC0z
+LjAtb25seSIKIExJQ19GSUxFU19DSEtTVU0gPSAiZmlsZTovL0NPUFlJTkc7bWQ1PWU2YTYwMGZk
+NWUxZDljYmRlMmQ5ODM2ODAyMzNhZDAyIgogCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiMjIxYjY1
+ZTFjMmU0OGRlOWZkMTFiZjdlOGMxNjVhZGFmOTE2NDhmNDlhMTFmMzkwZDA4NmE0OTgzODZmMjk4
+NCIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICJmOTg2NDRiZDBmYWI4Y2M1NDIxNTZmZGM0NWI3Zjcy
+ZjZjMzJjZDU5ZGYyZGY2ZWY3YzJlYTVjZjUwM2I0MDBlIgogCiBQWVBJX1BBQ0tBR0UgPSAicHl0
+aG9uLWRidXNtb2NrIgogCi0tIAoyLjQ3LjEKCg==
+
+--===============4474205314208708558==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="dnf-changelog.txt"
-
-#############################
- Changes between DNF and DNF5
-#############################
-
-This chapter describes the differences between `DNF5 <https://github.com/rpm-
-software-management/dnf5>`_ and `DNF <https://github.com/rpm-software-
-management/dnf>`_.
-
-Changes on the CLI
-==================
-
-Options
--------
-
-Global options scoping
-^^^^^^^^^^^^^^^^^^^^^^
-Options that cannot be applied to all commands or may be applicable but have no
-effect are removed from general options and implemented only for related
-commands.
-
-Examples: ``--best``, ``--no-best`` are only relevant to several transaction
-commands.
-
-Option placement
-^^^^^^^^^^^^^^^^
-In DNF4, all options could typically be placed either before or after the
-command name on the command line.
-In DNF5, there is a distinction between general options and command-specific
-options:
-
-For example, both of the following are valid because ``--disable-repo`` is a
-general option::
-
-    dnf5 --disable-repo=updates install netcat
-    dnf5 install --disable-repo=updates netcat
-
-However, ``--downloadonly`` is a command-specific option for the ``install``
-command, so only the first form works::
-
-    dnf5 install --downloadonly netcat
-    dnf5 --downloadonly install netcat  # error: unknown argument
-
-See the :ref:`main man page <command_ref-label>` for the list of general options
-and individual command man pages for their specific options.
-
-Options renaming
-^^^^^^^^^^^^^^^^
-Renaming boolean options to the following formats:
-
-The options with original names are retained for now as compatibility aliases.
-Examples: ``--best`` and ``--no-best``.
-
-Strict behavior
-^^^^^^^^^^^^^^^
-
-No value separator after short options
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Short options do not have a separator between the option name and the option
-value. E.g. ``dnf -x package`` is equivalent to ``dnf --exclude package`` and
-``dnf --exclude=package`` long forms. But ``dnf -x=package`` means
-``dnf --exclude =package``.
-
-Changes to individual options
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-``-4/-6``
-
-``--disableexcludes`` and ``--disableexcludepkgs``
-``--disable, --enable``
-``--downloaddir``
-``-e, --errorlevel``
-``--help-cmd``
-``--installroot``
-``--noautoremove``
-``--obsoletes``
-``-R, --randomwait``
-``--rpmverbosity``
-``--sec-severity``
-``-v, --verbose``
-``--version``
-
-Newly introduced options
-^^^^^^^^^^^^^^^^^^^^^^^^
-``--allow-downgrade``
-
-``--dump-main-config``
-``--from-repo``
-``--installed-from-repo``
-``--offline``
-``--show-new-leaves``
-``--skip-unavailable``
-``--use-host-config``
-
-Commands
---------
-
-Optional subcommands
-^^^^^^^^^^^^^^^^^^^^
-Commands cannot have optional subcommands. Optional subcommands were ambiguous,
-making it unclear whether the input was intended as a command argument or a
-subcommand. Subcommands are now mandatory if present.
-
-Examples:
-
-Changes to individual commands
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-``alias``
-
-``automatic``
-``autoremove``
-``builddep``
-``config-manager``
-``debuginfo-install``
-``downgrade``
-``download``
-``group``
-``help``
-``history``
-``info``
-``install``
-``list``
-``makecache``
-``mark``
-
-@IF WITH_MODULEMD@
-``module``
-
-``needs-restarting``
-``offline-distrosync``
-``offline-upgrade``
-``remove``
-``repoclosure``
-``repository-packages``
-      Now: ``dnf5 --repo=<REPO_ID> check-upgrade [<package-spec>...]``
-
-      The behavior is not fully replicated in DNF5. Two commands produce a
-      similar result:
-      ``dnf5 info --installed-from-repo=<REPO_ID> [<package-spec>...]`` lists
-      installed packages from ``<REPO_ID>``.
-      Then ``dnf5 --repo=<REPO_ID> info --available [<package-spec>...]`` lists
-      packages available in ``<REPO_ID>``.
-
-      Note: In DNF4, ``--available`` excluded already installed packages. In
-      DNF5, installed packages are included but color-coded to indicate they are
-      available for reinstall.
-
-      Now: ``dnf5 --repo=<REPO_ID> info --available [<package-spec>...]``
-
-      Note: In DNF4, ``--available`` excluded already installed packages. In
-      DNF5, installed packages are included but color-coded to indicate they are
-      available for reinstall.
-
-      Now: ``dnf5 repoquery --info --installed-from-repo=<REPO_ID> --extras
-      [<package-spec>...]``
-
-      Note: DNF5 ``info`` does not support combining ``--installed-from-repo``
-      with ``--extras``; ``repoquery --info`` is used instead.
-
-      Now: ``dnf5 info --installed-from-repo=<REPO_ID> [<package-spec>...]``
-      Now: ``dnf5 --repo=<REPO_ID> info --obsoletes [<package-spec>...]``
-      Now: ``dnf5 --repo=<REPO_ID> info --recent [<package-spec>...]``
-      Now: ``dnf5 --repo=<REPO_ID> info --upgrades [<package-spec>...]``
-      Now: ``dnf5 install --from-repo=<REPO_ID> '*'``
-      Now: ``dnf5 install --from-repo=<REPO_ID> <package-spec>...``
-
-      The behavior is not fully replicated in DNF5. Two commands produce a
-      similar result:
-      ``dnf5 list --installed-from-repo=<REPO_ID> [<package-spec>...]`` lists
-      installed packages from ``<REPO_ID>``.
-      Then ``dnf5 --repo=<REPO_ID> list --available [<package-spec>...]`` lists
-      packages available in ``<REPO_ID>``.
-
-      Note: In DNF4, ``--available`` excluded already installed packages. In
-      DNF5, installed packages are included but color-coded to indicate they are
-      available for reinstall.
-
-      Now: ``dnf5 --repo=<REPO_ID> list --available [<package-spec>...]``
-
-      Note: In DNF4, ``--available`` excluded already installed packages. In
-      DNF5, installed packages are included but color-coded to indicate they are
-      available for reinstall.
-
-      Now: ``dnf5 repoquery --installed-from-repo=<REPO_ID> --extras [<package-
-      spec>...]``
-
-      Note: DNF5 ``list`` does not support combining ``--installed-from-repo``
-      with ``--extras``; ``repoquery`` is used instead.
-
-      Now: ``dnf5 list --installed-from-repo=<REPO_ID> [<package-spec>...]``
-      Now: ``dnf5 --repo=<REPO_ID> list --obsoletes [<package-spec>...]``
-      Now: ``dnf5 --repo=<REPO_ID> list --recent [<package-spec>...]``
-      Now: ``dnf5 --repo=<REPO_ID> list --upgrades [<package-spec>...]``
-      Now: ``dnf5 reinstall --from-repo=<REPO_ID> '*'``
-      Now: ``dnf5 reinstall --from-repo=<REPO_ID> <package-spec>...``
-
-      There is no direct DNF5 equivalent. Try ``dnf5 reinstall --installed-from-
-      repo=<REPO_ID> --from-repo=<REPO_ID> '*'`` first.
-      If that fails, fall back to ``dnf5 reinstall --from-repo=<REPO_ID> '*'``.
-
-      There is no direct DNF5 equivalent. Try ``dnf5 reinstall --installed-from-
-      repo=<REPO_ID> --from-repo=<REPO_ID> <package-spec>...`` first.
-      If that fails, fall back to ``dnf5 reinstall --from-repo=<REPO_ID>
-      <package-spec>...``.
-
-      Now: ``dnf5 reinstall --installed-from-repo=<REPO_ID> --from-
-      repo=<REPO_ID> '*'``
-
-      Now: ``dnf5 reinstall --installed-from-repo=<REPO_ID> --from-
-      repo=<REPO_ID> <package-spec>...``
-
-      Now: ``dnf5 remove --installed-from-repo=<REPO_ID> '*'``
-      Now: ``dnf5 remove --installed-from-repo=<REPO_ID> <package-spec>...``
-
-      There is no direct DNF5 equivalent. Two commands can be used to achieve
-      the same result:
-      ``dnf5 --disable-repo=<REPO_ID> distro-sync --installed-from-
-      repo=<REPO_ID>`` synchronizes packages installed from ``<REPO_ID>`` using
-      another enabled repository.
-      Then ``dnf5 remove --installed-from-repo=<REPO_ID> '*'`` removes the
-      packages that were not found in another enabled repository and thus are
-      still installed from ``<REPO_ID>``.
-
-      There is no direct DNF5 equivalent. Two commands can be used to achieve
-      the same result:
-      ``dnf5 --disable-repo=<REPO_ID> distro-sync --installed-from-
-      repo=<REPO_ID> <package-spec>...`` synchronizes packages installed from
-      ``<REPO_ID>`` using another enabled repository.
-      Then ``dnf5 remove --installed-from-repo=<REPO_ID> <package-spec>...``
-      removes the packages that were not found in another enabled repository and
-      thus are still installed from ``<REPO_ID>``.
-
-      There is no direct DNF5 equivalent. Two commands can be used to achieve
-      the same result:
-      ``dnf5 --disable-repo=<REPO_ID> reinstall --installed-from-repo=<REPO_ID>
-      --skip-unavailable '*'`` reinstalls packages installed from ``<REPO_ID>``
-      using another enabled repository.
-      Then ``dnf5 remove --installed-from-repo=<REPO_ID> '*'`` removes the
-      packages that were not found in another enabled repository and thus are
-      still installed from ``<REPO_ID>``.
-
-      There is no direct DNF5 equivalent. Two commands can be used to achieve
-      the same result:
-      ``dnf5 --disable-repo=<REPO_ID> reinstall --installed-from-repo=<REPO_ID>
-      --skip-unavailable <package-spec>...`` reinstalls packages installed from
-      ``<REPO_ID>`` using another enabled repository.
-      Then ``dnf5 remove --installed-from-repo=<REPO_ID> <package-spec>...``
-      removes the packages that were not found in another enabled repository and
-      thus are still installed from ``<REPO_ID>``.
-
-      Now: ``dnf5 upgrade --from-repo=<REPO_ID> '*'``
-      Now: ``dnf5 upgrade --from-repo=<REPO_ID> <package-spec>...``
-``reposync``
-``repolist``
-``repoquery``
-``shell``
-``system-upgrade``
-``upgrade``
-``updateinfo``
-``versionlock``
-
-Changes on the API
-==================
-
-The differences between DNF4 and DNF5 API are not only in minor tweaks, but
-there are major architectural changes, therefore, it is not feasible to cover
-all the changes. The :ref:`tutorial_api_changes_ref-label` section describes the
-most common use cases and points out the main differences.
-
-Other notable changes on the API
---------------------------------
-
-``PackageSet::operator[]``
-``Package::get_epoch()``
-DNF: ``Package.size``, libdnf: ``dnf_package_get_size()``
-
-``dnf_sack_set_installonly``, ``dnf_sack_get_installonly``,
-``dnf_sack_set_installonly_limit``, ``dnf_sack_get_installonly_limit``
-
-``Query::filter()`` - ``HY_PKG_UPGRADES_BY_PRIORITY``,
-``HY_PKG_OBSOLETES_BY_PRIORITY``, ``HY_PKG_LATEST_PER_ARCH_BY_PRIORITY``
-
-``Query::filter()`` - ``HY_PKG_LATEST``
-``ConfigMain::proxy_auth_method()`` and ``ConfigRepo::proxy_auth_method()``
-
-Changes to configuration
-========================
-
-Deprecation of the ``strict`` option
-------------------------------------
-``strict`` configuration option is now deprecated due to its dual functionality:
-
- 1. It allows the solver to skip uninstallable packages to resolve dependency
- problems.
- 2. It permits DNF to skip unavailable packages (mostly for the ``install``
- command).
-
-To address this, the functionality has been split into two configuration
-options:
-
-Additionally, corresponding command-line options ``--skip-broken`` and ``--skip-
-unavailable`` have been introduced for commands where applicable.
-
-Deprecation of the ``metadata_timer_sync`` option
--------------------------------------------------
-The ``metadata_timer_sync`` configuration option is now obsoleted by the
-|DNF_MAKECACHE_TIMER_NAME_INLINE_LITERAL| systemd timer settings.
-
-Deprecation of the ``retries`` option
--------------------------------------
-The ``retries`` configuration option is now deprecated. In dnf4, despite being
-documented as the number of retries for downloading packages, it was only used
-to limit the number of package re-downloads due to deltarpm errors. Deltarpm
-support is currently not planned for DNF5.
-
-Deprecation of the ``deltarpm`` and ``deltarpm_percentage`` options
--------------------------------------------------------------------
-Support for delta RPMs is not planned for DNF5.
-
-Changes to individual options
------------------------------
-``best``
-
-``cachedir``
-``cacheonly``
-``disable_excludes``
-``keepcache``
-``optional_metadata_types``
-
-Newly introduced configuration options
---------------------------------------
-``allow_downgrade``
-
-``skip_broken``, ``skip_unavailable``, ``strict``
-
-Dropped configuration options
------------------------------
-``arch`` and ``basearch``
-
-``errorlevel``
-
-Changes to transaction resolving
-================================
-
-The solver setup was changed to ensure it tries to install the latest versions
-of new dependencies, even if it results in bigger transactions.
-
---===============9088754538524654997==--
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/python3-dbusmock: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
+packages/x86-64-v3-poky-linux/python3-dbusmock: SRC_URI changed from "https://files.pythonhosted.org/packages/source/p/python_dbusmock/python_dbusmock-0.38.1.tar.gz" to "https://files.pythonhosted.org/packages/source/p/python_dbusmock/python_dbusmock-0.38.2.tar.gz"
+packages/x86-64-v3-poky-linux/python3-dbusmock: PV changed from "0.38.1" to "0.38.2"
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-dbg: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-dbg: PV changed from "0.38.1" to "0.38.2"
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-dev: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-dev: PV changed from "0.38.1" to "0.38.2"
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-doc: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-doc: PV changed from "0.38.1" to "0.38.2"
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-locale: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-locale: PV changed from "0.38.1" to "0.38.2"
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-src: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-src: PV changed from "0.38.1" to "0.38.2"
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-staticdev: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-staticdev: PV changed from "0.38.1" to "0.38.2"
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: FILELIST: directory renamed /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info/licenses -> /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info -> /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: PKGSIZE changed from 500287 to 499565 (-0%)
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: PV changed from "0.38.1" to "0.38.2"
+Changes to packages/x86-64-v3-poky-linux/python3-dbusmock (sysroot):
+  /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info moved to /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info
+
+--===============4474205314208708558==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: FILELIST: directory renamed /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info/licenses -> /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info -> /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info
+Changes to packages/x86-64-v3-poky-linux/python3-dbusmock (sysroot):
+  /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info moved to /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info
+
+--===============4474205314208708558==--
