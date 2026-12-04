@@ -1,133 +1,93 @@
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8310.1796391375837501344
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8247.1796391786005316056
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 05:36:15 -0800
+ Fri, 04 Dec 2026 05:43:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=nvH1i40V;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=j6gTdYhu;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.145, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 005E3EC035B
-	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 08:36:15 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 08:36:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796391374;
-	 x=1796477774; bh=J2NTDqizemalNA+CCAlbixUXerpuTcatoEVB+/jEgHg=; b=
-	nvH1i40VSNPbH2zaR9y6wil4aZa7KAlp763Os9o4WF/XDMEcUjnygBBXgKxhGFJh
-	7WHo1BcG55N8fMN0/qZWqD7lxwAuVdYUmpH7nbxV7oGwhJ9ks/GbHNv/xRcbnmHT
-	3uJrQe4lmF8bngdvRhflV7IF+Kxw34GjGg7vcVVPqeuJIFitBZyxwXzlwgDtY9Pd
-	C19WqdolbaQBOreqW+X40hG1TfYMreImNGBCJBl1QgP9TahC1HbCiq2NgCGdYiTe
-	ppDokPqZ8SKBmwlGqWLC/Q1EMtFTTCJgNxi3k3eRJm5zE9Y3l5ZD6nhyv+Bf8xix
-	ifhKZsgMJ7p5mO/rWc7dtw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796391374; x=1796477774; bh=J
-	2NTDqizemalNA+CCAlbixUXerpuTcatoEVB+/jEgHg=; b=j6gTdYhuJeVeWmIW2
-	uvR/vChjMBTtQ0ABr355KvozmWNkpEhuoZIeHJvEPz1uZhN3K/U+bPry24TTpCID
-	0XvF9ELxWT1WJqH/oIOCsupmnofgy8GsQmShdz+SJJIby4nNq/0lgVF/lClSqE1w
-	xLyZBZEskt7qDBPeCUsPek3vQwh8RScXrxHExPxhxhfbMJWh4ePZ8h+XQR9zh28K
-	ZmfdrKrPh5Rt6uCWSZVJM49KaSbCIfZkYwKuAii5kVkmLOjEkompz4Oejt5ILB5m
-	YC/YE9r4pfCb9LD7YRN2PABorBdr8QjBoIismR51DKm0oYuYMufsDS0gKj+tHSJs
-	18fDA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796391374; d=pbarker.dev;
-	mf=PHBhdWxAcGJhcmtlci5kZXY+;
-	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:PlaxHKjGdZilClk02hLn44/rvOMXm4wnsgqqq0EhzsDatyp
-	EnYv121se63bFuPCYIzxQS0AkqEOFnpWT/P2BG5WrYZ1wm18sdapWIJfsQ8VcOuX
-	Rj89FzwP8xIHf5b6VitjBwZVTS4I5TxlJaBteGu9nhBhUHPFvija9DFTrjvg34dk
-	knEmUDcdCEV5FCyMqTtBIpqOGK4/CqzShOxkdslEKlvNVvSQDkTt8iD+hw3vhqbL
-	4In3N6N1BP5DoaZGwX3at5+m/10+OVwm8xT7Aur2BE1VLvtzFGfP+yDWBBXjAdWb
-	KAAChBsugR9sXfID3IczWPZQYcyqhjxXu7yPBlQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:h8l/2w8WyFMwabqteQs/5V2xeZfrVQBGWJenpbQEZEE=:J2NTDqizemalNA+CCAlbixUXerpuTcatoEVB+/jEgHg=;
-X-ME-Sender: <xms:zsESaxCBECuReIFvOEnb2mf7_oRcGvYEoGrW255hakSJizoPs7RCAQ>
-    <xme:zsESa9eclSzYeLgLuYb5n-h6XiEiHAZHCQCCyPL753csEzcsWQCtWUtd9lZ-fvDHF
-    qBMipXqs091jz_g4l3PIrraKZeQ4U3vd6zZpx96nvTV6MHOiAXCgpzi>
-X-ME-Received: <xmr:zsESa0Jvl1iE1iwSeT5VrgfO0z34tIoQFR1J8XVNimUzzTeOf-WqyfrNF6EyD6wPrz1HA9DGTG7IhBi-ByavAMjv8HXq>
-X-ME-Proxy-Cause: dmFkZTE4Ycy004DYdrSQqxEvFc7KlVptx4pJ5QhbeE/b0N4tle9qavGapqM5lIV5AORdPz
-    kqdICNhFtGbgnoJFUte8mXqo0+im12+RB3bRo6SFPolR64y4xm6P+awSlsObqr1VLrijkV
-    MQEZTO0FEXo8GgieCpRCqnHFnrHEc/gO6XlcLFR4NayXzTx85RNjXEjKI3b/GfsL+RXUBo
-    godGOwLZ0lg/+V8IkBuM/QpYsINwt7frkbWP/+rei4dQRJs4UrfgpM7Jb6zV70Tcgl31fn
-    dU3MSSHmDxp0ChmoaG26zc8HXnQZsLxgM8Mgh7PoP8s6eEFuetRFr6WPi/96MMCQCIFUfF
-    BZuwGsvQBDQ5hYsUrU/cnmwVtJdEF+5JJrWddJtuvNZeL49SAv4cMqyQa/RCPASld5LacA
-    L4sGstu9D1WcddKbdyeY5UpCfwNoS+Ogk3Vq2GYUkZ/SZZhffblodqwZGtbimxXcKl/JH3
-    855o7VyRb7j6Zm/QpGYyGDlWBBdAZz1Rm7pWqCoCRpW1cWum5mdTVNBr8JDXdNP/J3fxBW
-    8Co08g4KRAk/slLPsbOk6PYV9o3C0WLGmlQ3FE1DSANdSuNiOmafCMZ0ZPiB8TJl1SXWhO
-    3CkdTN5xcqW5oAuY8/kH2DU3A/VTdnur5xrQ8Y2S3e24N7oiLZ1a87Atk1oA
-X-ME-Proxy: <xmx:zsESa4eW3zCUF9G_9gmlwUn_ZhWGwMIn3W4pxZjIoAmU5usXDi7I5Q>
-    <xmx:zsESaz0UeWI7QbTLE0XZ6FZPUkQ5iHx30it1I9SO1VshumC_C1ZI_A>
-    <xmx:zsESa5hjyvVoEeNBNOxm_qiTL8GtUT3JIxLP2lVIGna9i0GmnGfXSw>
-    <xmx:zsESaxQARVGzEwq4R8TRahdRXrhmUO_QIvNTuU_iB2nXrJ8U5MmPqg>
-    <xmx:zsESa7HQW9BNhYZ_U0-eO-A_C_jyOllIOczgduQ8IFDGqyh1JO9485Uv>
-Feedback-ID: i51494658:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 4 Dec 2026 08:36:14 -0500 (EST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 13:36:13 +0000
-Message-Id: <DNBZLGBZ1K6W.2OSS4CLU1W2BP@pbarker.dev>
-To: "Ricardo Salveti" <ricardo.salveti@oss.qualcomm.com>,
- <openembedded-core@lists.openembedded.org>
-Subject: Re: [PATCH v2] uki.bbclass: allow overriding the embedded
- os-release
-From: "Paul Barker" <paul@pbarker.dev>
-X-Mailer: aerc 0.22.0
-References: <20261129165751.1606210-1-ricardo.salveti@oss.qualcomm.com>
- <20261129222605.2163613-1-ricardo.salveti@oss.qualcomm.com>
-In-Reply-To: <20261129222605.2163613-1-ricardo.salveti@oss.qualcomm.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=hDgm4EtM;
+ spf=pass (domain: gmail.com, ip: 74.125.82.179, mailfrom: ragaprasanth@gmail.com)
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386c336eab8so2658395eec.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 05:43:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796391785; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f3wV13dSz1tRsjKr7rEjXbWIiXNj3EzlGDz3c+7+StxJHnHgTEHRlUYi5G6CwbUdWy
+         AyFHyNWjXMtiqv64Qj4qTDdJU9gFH4yx/GkWWtY1WAdq2QlxNqb57A9+M9zz2FRXvzdT
+         49xpieun/Xk99b9mV6O2no/lKP07JQYC5NqAuk7tGUkfkRVNiSa5f8XGwv7yq5ey7gvv
+         U25SkCPK7d1o/BL2avhKKIZ8RMVOwgN+nC9E5djx3PX4v4rLWkpq59/F5jh7uG/AuJgH
+         P1MrxpjOSxo0uYEZBV+J1Dj7udSjy+Wn/l+imCa3dEdcCKmNYSArAN792mZsh2mBgr/h
+         U3rQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=b+I06T2y0Mukr+gfj7lqRX/TFxYRk3gbwdggypdMZHo=;
+        fh=AKHz8/sc3VQCjNsNMP7PeVUK6lZr3EWDR0vvbke7hVk=;
+        b=HmoCGqvIPBQ9uvQMLFLmPTkROCRSPotk/fISWkEsHoiw5bmHOLpU0ajrY4qB96Peza
+         MO3vc4l818oAoMY4okrfD7GF7HLEDTD7i+Qd3h3zVkYu1xhHLFdhyww34w3GFleP0Fkg
+         MHxcHodD88QuaGfCGvKfdZ0LCl5mNhIccePkVTyEMgIltf7bJdi5Nmizcg5GEefLbeVo
+         r4sNexXOddfP6UfSc2catxchv019nCLbDuyECFp7JE/Xuh6lr0MmfK1cGB5N6mZ3EdFz
+         Us3BJwNvYvP8Nc6yvcxxCDMqE26b33e/7tjuNEgqjwlem+6cgDR3CMcW+Hfhq9QKAnVi
+         xA7A==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796391785; x=1796996585; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b+I06T2y0Mukr+gfj7lqRX/TFxYRk3gbwdggypdMZHo=;
+        b=hDgm4EtMJJ2GhlBsNiWOkZWDwMBi3tWD+l4zGnORjZOAUuInMgTp0JzY1mxb7Y92/J
+         ZSPKJKWpo+gHDh/h++IZYGFqQjr0FICQ0Jaq0dHuaXaYXMus/fqJhZLLdyh9FecNDtpm
+         KT0VPymxtmcqNUkcR3GTSXjj2pUVftWqVi6Mq8+3dTT4FN+L/91u3XuXdLtZl0lXxKyv
+         lWsVzIMO/+QspD7lUzU4sm3pqmcNtJHAV0jeB0dhoJPooENld6toG0JH627zHJOJvyS4
+         kFTK8ucEJP5bPT9fa7X+I8W5pg22WF2vKHOHIHxmz8opTBjq6wa3VFRyI7C4fP/k+Wzv
+         67KA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796391785; x=1796996585;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=b+I06T2y0Mukr+gfj7lqRX/TFxYRk3gbwdggypdMZHo=;
+        b=E0j2mKQe127hm4quLmY8JtXjO22IKM52qAJ2xhVB8bb2emaA1ueCgH9sMIdiUn83Rs
+         VtndpBnYiujl2xfA8DSK4Y5A0uZ9X/WDEqP0nglBGJzO/t6IfUaJZL1/iK69uIL0OrQ+
+         7KT3G0t/rdehrmEQJeOVhCsM9GrWpqoYw06HZQzcziR7z4mgF3M4pgYpFCuwZOQD2PXa
+         W37yFCrMzmzE6eVkYPr3e/s6LGadHM3FAEeoWOQjCBA+l02LmmnCsTzvOX6oQ2emZRIo
+         2eb+t3jGFIM3+v9r0q3nnUKyIMSULFLmFKvB9EumhI29v4SNiFBwYmiOw8UWMqJFuBoq
+         /QHA==
+X-Gm-Message-State: AB4q+uH8nuGy05lT3WRbnyfFNxQ/F43tbZxTJgPzvsYZUp9E43i+EZe5
+	Sra+l1JY9VfxqmnIXaJ74SkNLDFMyIU+pUsjauZzFIm9LVDczGR6JQ5gdAsJI992kADtrJFaaBm
+	vlPqLZz6oI8rm1sxaFvdlw6/efuhSmmY=
+X-Gm-Gg: AZFdTZdRGJz9km8GOprH40xLnHinphd6XqUFRheHczLoPMOYaistCWDJmOAo/gnFRRq
+	VWlpaz94G1tp72H2cXArgZnG1PHiRwE41NQ6jAsjLT/R6AexLLyAsXEgooX2iFxpLbT64veFKy8
+	EGxDBYOuLQyI/A2w4KUklnOOVVI8Iylya8DewUyMV56xhRkMbFGQgPHYbojKGuBHf/R/PV7vm3p
+	tyF0HUyAR32+cl8BJxFuZV4Pjo4cCygCqfodOCtcnU/7lDTVFIEZVYhtylCL+xWW4K586ASX4Hy
+	qu+cpp+hFH90ix6x26+ROI2jTk9UKO6rDtFH1l1WTmV2TycK/RRs7cB0PFAQgSaOQT81xY3/7GP
+	v9+hrEe7ggApAL8SEyva3gvwReTmpmSX6Kk9l
+X-Received: by 2002:a05:7301:4d02:b0:36c:a3ae:936e with SMTP id
+ 5a478bee46e88-38742cf7cfdmr4922562eec.5.1796391785215; Fri, 04 Dec 2026
+ 05:43:05 -0800 (PST)
+MIME-Version: 1.0
+References: <20261203053348.4024389-1-ragaprasanth@gmail.com>
+ <20261203053348.4024389-2-ragaprasanth@gmail.com> <DNBZEBKREKF5.RCLVL1Q0GSCP@pbarker.dev>
+In-Reply-To: <DNBZEBKREKF5.RCLVL1Q0GSCP@pbarker.dev>
+From: Prasanth R <ragaprasanth@gmail.com>
+Date: Fri, 4 Dec 2026 22:42:32 +0900
+X-Gm-Features: Aa3M54rQKQSrxrOjUjK2kMsDSDpdCHdCY70MlAIRrIrKlFib6nRj3CUlU9ubEj4
+Message-ID: <CAG7eodFFt7+Mu30wY-1dcTba8ot_2LhBk5JnLkScCO=wAjA1qQ@mail.gmail.com>
+Subject: Re: [PATCH 2/2] improve_kernel_cve_report: use the zstd tool if
+ zstandard is missing
+To: paul@pbarker.dev
+Cc: openembedded-core@lists.openembedded.org, daniel.turull@ericsson.com
+Content-Type: text/plain; charset="UTF-8"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 13:36:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251985
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 13:43:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251986
 
-On Sun Nov 29, 2026 at 10:26 PM GMT, Ricardo Salveti wrote:
-> uki.bbclass copies the os-release file from the recipe sysroot into the
-> UKI (its .osrel section), and there is no way to use a different file:
-> the class always passes --os-release to ukify, which takes precedence
-> over UKI_CONFIG_FILE.
->
-> systemd-boot boots the UKIs placed in /EFI/Linux on the EFI system
-> partition without any loader entry file; the Boot Loader Specification
-> calls these "Type #2" entries [1]. It reads the os-release embedded in
-> each UKI to name it in the menu and to order them: UKIs of the same OS
-> are sorted by their version fields (VERSION, VERSION_ID, IMAGE_VERSION
-> or BUILD_ID), newest first, and by file name only when those are equal,
-> and the first one boots by default. A layer that installs several such
-> UKIs and sets their order through the file names therefore needs to
-> embed an os-release without the version fields, while the rootfs keeps
-> the full one.
->
-> Add UKI_OS_RELEASE, the os-release file embedded in the UKI. It
-> defaults to the os-release from the recipe sysroot, so nothing changes
-> unless a layer sets it.
->
-> [1] https://uapi-group.org/specifications/specs/boot_loader_specification=
-/#type-2-efi-unified-kernel-images
->
-> AI-Generated: Uses Claude Code (Claude Opus 5.5)
-> Signed-off-by: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
+On Fri Dec 4, 2026 at 1:26 PM GMT, Paul Barker wrote:
+> Should we always run zstd as an external command? That would give us one
+> way of doing things that should always work.
 
-Hi Ricardo,
+Hi Paul,
 
-This patch has been merged. Would it be possible to follow up with some
-test cases? We don't need to boot test the resulting UKI files, just
-ensure that they get the right data.
+Agreed. I will send v2, which always runs zstd as an external command.
 
-Best regards,
-
---=20
-Paul Barker
-
+Thanks,
+Prasanth
