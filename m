@@ -1,59 +1,59 @@
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.31.1796411973726879396
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.16.1796411969887196161
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 11:19:33 -0800
+ Fri, 04 Dec 2026 11:19:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=pMaiZl/A;
- spf=pass (domain: konsulko.com, ip: 209.85.210.173, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b5e5e64494so810739b3a.1
-        for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 11:19:33 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=RQWcJPjq;
+ spf=pass (domain: konsulko.com, ip: 209.85.216.47, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so955928a91.1
+        for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 11:19:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796411973; x=1797016773; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796411969; x=1797016769; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OdP0lR3VrKgRdQtZ9hGwFTrq/dPQtECcI5f3cUacoaE=;
-        b=pMaiZl/AwK65Jv5QvTCOgtANR26fQOr2Jqg+VC4VOegye9sAbKtFPoRl6B25LanIT2
-         /ILqQiKQZ5EIr5zxK94ZlCk8/DTQAj/0ThIFbOOJ6mrcBkAz5cGY7CtE7REA4ovpWhA4
-         BuW2+tG70o2fn7pm/0QqIRpOAFzi8mDVmC5ZQ=
+        bh=MEFbx29yNLUeGwxK/cKm5L7Gy1avxlBG4X2LF0AT0sE=;
+        b=RQWcJPjqYS5Y/edSZEW8C0jS+fdYnA03XXyOH/qsLErD826bs/sAg5KUtSBafnMAiQ
+         VarS9Chtgedi/mNvg2oS5GldhYpJlmupl2pwWclWqLSM3eNBqd5sA5gXnpYwBmF8ErU2
+         IoLbw2DV2jqi5t/ERrzYgVBkzs6l8kSGSm9Ng=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796411973; x=1797016773;
+        d=1e100.net; s=20260707; t=1796411969; x=1797016769;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OdP0lR3VrKgRdQtZ9hGwFTrq/dPQtECcI5f3cUacoaE=;
-        b=ajTM5YEs8ACOO6CW1ULVEQFgCKR+TD1YfR4n4ivha2tAznud8qnhUzbdUx1xl9Yl7x
-         BGTJIWuPc4K1CS5vwDyP/7Gzs/4d+xhY3ueL8QHqOy0QFgSVdJTzCn5P6WMfXBe+DPeN
-         fcBGt4mOwlNCnstMeyzOrSIGc5R6cRUQTQgzA02zlLCOengd6afkFZoqvm1vXWwkQUm1
-         7DLznaUo2Nup7quNi02LGWKjgWFi/XE262H8RxLEgl/8I/DHzdPBMahJzv29+/LOTdQL
-         II7dnepjjaDr9nHAv+GxMmE6YroIDANADlD5vbw5CQXiObq6Yg2w4ocjh7GVZUY7bOaC
-         cPHA==
-X-Gm-Message-State: APuU4Z/M7VMjGyXwCX9t5gIErD8JekXeDp9rL2a5AwNc09JJqGgX0i8g
-	2tbgJbp7MrDSgqVy1OnayQ2kGRhaGj4DQQJZhW/Caj5PZDTTItb/LN4RwbwbUI5tsOi/1jXuKfV
-	EGZq7
-X-Gm-Gg: AZFdTZdomca3SCNc7GrpEMaiRBBLYV1saC2Nj4kYs9kc54PVO3tC9Zvl9gOYdk6XrRw
-	A865rES8OzrtNpzhAWxAtXzWySRobmxSIqLCxtFmFeJRimpvfIekFwQN/N6sBWLfpP4xPBq2XD3
-	hRPcFRSgHYxERG46W8YOWwJrhpV+JkQg7tFG1RyyWoZx8lzlNG/L1g+R4WTSDjQ/ibk123egaqV
-	12wNMLOWLqGQ6eG+ZGY8EiwpNa7zAMc4AdKJjENE1xxR6zA376cATuAWp0Wj7DDc0s8Vywy3was
-	KgzuutCTM4q3g5M5EtIYyjhO8K3RV3hTgji6znUTb4sw8qCRBb6owOxwaCM9m6SUJzyqwRBG02l
-	UoTVANjeIBy3B3rbbfGX+pehRparwK0fDdHNkoTMppcVCNAiQOJ4d3jhK41gm26P2bj4RvkarCE
-	IRjxwJB3Cfl8FFqz8vC/pQ6ZD6Fa48vmfpG/zc6TiArRjJgT1ialugNx/k/xjMRBqnveUITssKU
-	lF4aQbmRWKe7i6m3L4u7ZbZGPxumu3tTYVjQ3i/D8bVo2lM/ZN972qRyKyLgXHLUTuE0gQVkxah
-	2tw6LIQ3vv+uMLGbM8/GvjZ6HHYuuY/OM8QmUTnI7UclfA8WawsvzbD24n62sg4Ieuq3raKIlTR
-	WbTdWHB7+FWVa5wY=
-X-Received: by 2002:a05:6a00:1f18:b0:89f:db69:1adc with SMTP id d2e1a72fcca58-8de2d03a37dmr2852449b3a.11.1796411973117;
-        Fri, 04 Dec 2026 11:19:33 -0800 (PST)
+        bh=MEFbx29yNLUeGwxK/cKm5L7Gy1avxlBG4X2LF0AT0sE=;
+        b=IbOheCUg4TsKBur7c2A43Na0sd5fPfhIepYKXNncA9YwljX6Gca7LzbvXNiOfICfdK
+         lBXTTLh8CIYS7rvHPbXI1O7L7Zewp4lwsh5TQ8/uY1I5AeJgGP3Fkgpj6PHk7MbKdTU7
+         KnoA9NeqaRbbQtuot1U2xqNcpJaxqgt0oahHuyHmUvNtsaGF8ToXuFx3D4zB+LpIvmGu
+         Ah2ShEYKVy+rsXxx9CQKayZfcA8nsFznKcKybEfpvSzaCYjxd7ILWOQS6qxFlkSadPjN
+         FemJ6297o4qFPGX72iIEUAaFxe4nnTjnG3P5m4aWM7AOIiC21PWq7XjeDiWDKHSscqzi
+         VejA==
+X-Gm-Message-State: AB4q+uFnHUGL2YgYEuOMPeCrR7gyBnzuGrFIYV+9Lp0xJWpuLDi+Fsin
+	xt6/hf8HfzeMg2IwQV0CvZI5foBrTSMCQde4TNWCwkivQ74kRS7sTKYsakvH0veoKYvgv/vrv72
+	qInZD
+X-Gm-Gg: AZFdTZcA4cLJOzVXgcs44uGaZbJz0tg/otKqCm93Vfqo6b88PlxhI73i1QOK+tiJVyS
+	itqQStQxOxZX9DEZD9JV1nKjLNRvWmRnFoZBVDV8sDmZCSA/CCocZ/EZLDPHej/zT5Olxn3fpOP
+	ys0yAWdaW4GkKZaSTT3Us7m67eIMUCs3jta92bzGETyLHD9IDWWzmyWkzPoYpOS7kwoK2b1PdRY
+	Et2+q2JXv+bZd0jMbbnDRMx1bAQa0rRRePlquvBi5Kk0Ur6GFyfYO3a3kIglIdcW1MOkHw2+bgg
+	g4xAIX25B5jnOZtsJZ1DUIxBUPZAC1zGc776Qvc5XHDG2QHrKoPlH5IrXmfObQfSaXMe3C4/9Z9
+	uEjaAtEFpKA9eSJUdcuilXSWsvzZ8tfP14mSLUlTV0u3ZSS4eDI2XvQRMMdQaJjWQhr0+AB9EZD
+	rsbhEBrzd6lGvPLfgLhmFsWFRsKAly99foCiiws00BgX0V0jfWMs9uuUoqcAbS9RuFOt5ZITh2g
+	/JrtabLv8YiEkapRIDS2ZyWinFDDmC7kHw7ktAs1bu0MGPfRvi5ybxQ6yqsKvCyzME3VhyimjRG
+	XWqv0k5TnwKSYNvbIZjiYVI2OGitdg+eOe24lCrXeyrRe97KUeMC41fMoNN3XlLy/1pU2ABuxLw
+	Fwel3NeNW8ETopHY=
+X-Received: by 2002:a17:90b:3845:b0:3ac:9669:8461 with SMTP id 98e67ed59e1d1-3b5cba74e48mr4448167a91.15.1796411969169;
+        Fri, 04 Dec 2026 11:19:29 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from localhost ([2606:c800:6024:2000:5eeb:9d70:b81f:8b6])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f0101c0sm2203250b3a.3.2026.12.04.11.19.32
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f109dbdsm2221406b3a.8.2026.12.04.11.19.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:19:32 -0800 (PST)
+        Fri, 04 Dec 2026 11:19:28 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH 4/7] python3-wcwidth: upgrade 0.9.5 -> 0.9.6
-Date: Fri,  4 Dec 2026 11:17:21 -0800
-Message-ID: <20261204191922.676542-4-tim.orling@konsulko.com>
+Subject: [PATCH 2/7] python3-setuptools-rust: upgrade 1.13.0 -> 1.14.0
+Date: Fri,  4 Dec 2026 11:17:19 -0800
+Message-ID: <20261204191922.676542-2-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261204191922.676542-1-tim.orling@konsulko.com>
 References: <20261204191922.676542-1-tim.orling@konsulko.com>
@@ -61,41 +61,64 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 19:19:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252095
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252093
 Content-Type: text/plain; charset="utf-8"
 
-Bug fixes for wrap() and libwcwidth, and faster ljust(), rjust(),
-center() and clip().
+Refresh the rustc_info.py patch, which applied with fuzz after upstream
+changed the type hints. 1.14.0 drops Python 3.9 and requires
+setuptools 83.0 or newer.
 
-Changelog: https://github.com/jquast/wcwidth/blob/0.9.6/docs/history.rst
+Changelog: https://github.com/PyO3/setuptools-rust/blob/v1.14.0/CHANGELOG.md
 
-Tested with core-image-ptest-python3-wcwidth on qemux86-64.
+Built for target and native, and used to build python3-bcrypt and
+python3-cryptography.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.5)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
 Test results:
-ptest on qemux86-64 (KVM): 2031 passed, 14 skipped, 0 failed.
+No ptest. Built for target and native; python3-bcrypt and
+python3-cryptography build with it and their ptests pass.
 
- .../{python3-wcwidth_0.9.5.bb => python3-wcwidth_0.9.6.bb}      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-wcwidth_0.9.5.bb => python3-wcwidth_0.9.6.bb} (88%)
+ ...tuptools_rust-rustc_info.py-do-not-add-unstable-op.patch | 6 +++---
+ ...ols-rust_1.13.0.bb => python3-setuptools-rust_1.14.0.bb} | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+ rename meta/recipes-devtools/python/{python3-setuptools-rust_1.13.0.bb => python3-setuptools-rust_1.14.0.bb} (90%)
 
-diff --git a/meta/recipes-devtools/python/python3-wcwidth_0.9.5.bb b/meta/recipes-devtools/python/python3-wcwidth_0.9.6.bb
-similarity index 88%
-rename from meta/recipes-devtools/python/python3-wcwidth_0.9.5.bb
-rename to meta/recipes-devtools/python/python3-wcwidth_0.9.6.bb
-index 55d2372a59..a489b5923c 100644
---- a/meta/recipes-devtools/python/python3-wcwidth_0.9.5.bb
-+++ b/meta/recipes-devtools/python/python3-wcwidth_0.9.6.bb
-@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/jquast/wcwidth"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=b15979c39a2543892fca8cd86b4b52cb"
+diff --git a/meta/recipes-devtools/python/python3-setuptools-rust/0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch b/meta/recipes-devtools/python/python3-setuptools-rust/0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch
+index 313e7454c1..015e58c893 100644
+--- a/meta/recipes-devtools/python/python3-setuptools-rust/0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch
++++ b/meta/recipes-devtools/python/python3-setuptools-rust/0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch
+@@ -30,11 +30,11 @@ Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+  1 file changed, 2 deletions(-)
  
--SRC_URI[sha256sum] = "713534e2ecb16e0fc39f19e0a5dda997da76d010953e9e8f803e7971f8accd80"
-+SRC_URI[sha256sum] = "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
+ diff --git a/setuptools_rust/rustc_info.py b/setuptools_rust/rustc_info.py
+-index ad37249..f470e04 100644
++index 326746c..b348358 100644
+ --- a/setuptools_rust/rustc_info.py
+ +++ b/setuptools_rust/rustc_info.py
+-@@ -68,8 +68,6 @@ def get_rustc_cfgs(target_triple: Optional[str], env: Env) -> RustCfgs:
+- def get_rust_target_info(target_triple: Optional[str], env: Env) -> List[str]:
++@@ -69,8 +69,6 @@ def get_rustc_cfgs(target_triple: str | None, env: Env) -> RustCfgs:
++ def get_rust_target_info(target_triple: str | None, env: Env) -> list[str]:
+      cmd = ["rustc", "--print", "cfg"]
+      if target_triple:
+ -        if _is_custom_target(target_triple):
+diff --git a/meta/recipes-devtools/python/python3-setuptools-rust_1.13.0.bb b/meta/recipes-devtools/python/python3-setuptools-rust_1.14.0.bb
+similarity index 90%
+rename from meta/recipes-devtools/python/python3-setuptools-rust_1.13.0.bb
+rename to meta/recipes-devtools/python/python3-setuptools-rust_1.14.0.bb
+index f07533793c..549dd8cf65 100644
+--- a/meta/recipes-devtools/python/python3-setuptools-rust_1.13.0.bb
++++ b/meta/recipes-devtools/python/python3-setuptools-rust_1.14.0.bb
+@@ -10,7 +10,7 @@ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=011cd92e702dd9e6b1a26157b6fd53f5"
  
- inherit pypi python_setuptools_build_meta ptest-python-pytest
+ SRC_URI += "file://0001-setuptools_rust-rustc_info.py-do-not-add-unstable-op.patch"
+-SRC_URI[sha256sum] = "f2afcf4baeee689910ce49cfa8aad4e08cce72f417449bcc32891b8664fdc726"
++SRC_URI[sha256sum] = "506bcfa4431dfdc864b669e254c5573e309adce30802b2c41a736804d0450135"
+ 
+ inherit cargo pypi python_setuptools_build_meta
  
 -- 
 2.47.3
