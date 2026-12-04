@@ -1,42 +1,41 @@
-Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3074.1796407252917648447
+Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3056.1796407240229528101
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:00:53 -0800
+ Fri, 04 Dec 2026 10:00:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=FCtYhcAC;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=AXkNrn/A;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a242375555-481c5da5-4996-4a92-ab35-c1a69c6ab65d-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=UZjiZuqE;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=B1Bq9Vq1;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a242373c4e-50a6d8f4-fd50-4740-89e4-18d7e8b6c9c6-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796407252;
+	t=1796407246;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=PAbyKxfNnFwN9Z3uLeN4lwY9eKaQnCKBtiz5Dnbuofs=;
-	b=FCtYhcAClNZIuHyCpzLm89sJxycYkRuLTBFRYaBdn5NaKxWwJfDAFxOsQZHJfFeE
-	PVylm6jgZbJCpmVugVnEm+VJizPZL98gTUjh3mcjArNiv5e6ti5Ju33VWxboFRQb4ur
-	NePiOwJxN4Rveq+hp80UY6f3Tyjoju8lcuqpDGK4=
+	bh=LAAjgTr+W21PnjdGp8Ju11K5bxwpJsz2jWny1sSNYH4=;
+	b=UZjiZuqEM9GnEqxg4bbrwFCb/pmmawT5t1uFXYuG4ZIlV7y70xvun+Q4HWL9OLl7
+	jOF+9BELiqO1SpL3mz+28L8H3y6kfLwO/dlummr5Taqb7Oq1Ka5azZhuM787DhGWFtm
+	k4Z3M4pPjU3MGFmicwKwub/lPcqNmyIX/bYmm5J4=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407252;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407246;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=PAbyKxfNnFwN9Z3uLeN4lwY9eKaQnCKBtiz5Dnbuofs=;
-	b=AXkNrn/A3EiIiaR+fQbs3j0cP4/wM1ZErSc//k2c3UvJR4noPhqgvYIQHlf3SS6/
-	IirEzrXh3H/wa4HEHMdyztRFCJJMIE2enAsW1LWFv6EMCfr5W6lFqZjGbWN3DY3Wcxd
-	ysxTPJok/0Gt6FFUMrq2hgXP901zARi4CWxLmBlw=
-Content-Type: multipart/mixed; boundary="===============7913911390877634119=="
+	bh=LAAjgTr+W21PnjdGp8Ju11K5bxwpJsz2jWny1sSNYH4=;
+	b=B1Bq9Vq1EqmCj0pvp5BeGaDKRt26QQOmPol9j1oGycj0Xnx3v8KkWOF3u0yNk1Va
+	BOmCrN6BlYy9PJoEAVYS8Ts+2YMwu3sonNV5M0dXOI5fn2KTCpAKd+chVdh38nd2i0m
+	Z4iBKgJTa1YqwqC4ecuVYd2aJwl8dnV2oDN4+HvQ=
+Content-Type: multipart/mixed; boundary="===============7968438530569182394=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
+To: Trevor Gamblin <tgamblin@baylibre.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] mesa-demos: upgrading to
- 0f757c7b016a5df22fb163d7f21a73ea7db47d5b SUCCEEDED
-Message-ID: <010101a242375555-481c5da5-4996-4a92-ab35-c1a69c6ab65d-000000@us-west-2.amazonses.com>
-Date: Fri, 4 Dec 2026 18:00:52 +0000
+Subject: [AUH] python3-pycairo: upgrading to 1.29.2 SUCCEEDED
+Message-ID: <010101a242373c4e-50a6d8f4-fd50-4740-89e4-18d7e8b6c9c6-000000@us-west-2.amazonses.com>
+Date: Fri, 4 Dec 2026 18:00:45 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.33
+X-SES-Outgoing: 2026.12.04-54.240.27.30
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252073
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252049
 
---===============7913911390877634119==
+--===============7968438530569182394==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -44,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *mesa-demos* to *0f757c7b016a5df22fb163d7f21a73ea7db47d5b* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-pycairo* to *1.29.2* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-mesa-demos-upgrade-to-latest-revision.patch
+    - apply the patch: git am 0001-python3-pycairo-upgrade-1.29.1-1.29.2.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -65,195 +64,119 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 2e6e283f85e385d0f94141f8180874638a7ff907 Mon Sep 17 00:00:00 2001
+From 57b7eedeca4036dd0db50b8c91f28ab1ab480f42 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 15:52:21 +0000
-Subject: [PATCH] mesa-demos: upgrade to latest revision
+Date: Fri, 4 Dec 2026 14:26:10 +0000
+Subject: [PATCH] python3-pycairo: upgrade 1.29.1 -> 1.29.2
 
-vulkan/wsi/wayland: fix keyboard handling on seat capability updates
-eglut/wsi/wayland: fix keyboard handling on seat capability updates
+.. _v1.29.2:
+
+1.29.2 - 2026-10-04
+-------------------
 ---
- meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb | 2 +-
+ .../{python3-pycairo_1.29.1.bb => python3-pycairo_1.29.2.bb}    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-devtools/python/{python3-pycairo_1.29.1.bb => python3-pycairo_1.29.2.bb} (90%)
 
-diff --git a/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb b/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb
-index 6c5b83f4a1..c1b0f9d28b 100644
---- a/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb
-+++ b/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb
-@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "file://src/xdemos/glxgears.c;beginline=1;endline=5;md5=2c456
+diff --git a/meta/recipes-devtools/python/python3-pycairo_1.29.1.bb b/meta/recipes-devtools/python/python3-pycairo_1.29.2.bb
+similarity index 90%
+rename from meta/recipes-devtools/python/python3-pycairo_1.29.1.bb
+rename to meta/recipes-devtools/python/python3-pycairo_1.29.2.bb
+index b70d1f177d..28c0ab0d7a 100644
+--- a/meta/recipes-devtools/python/python3-pycairo_1.29.1.bb
++++ b/meta/recipes-devtools/python/python3-pycairo_1.29.2.bb
+@@ -13,7 +13,7 @@ DEPENDS = "cairo python3"
+ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/pycairo-${PV}.tar.gz"
+ GITHUB_BASE_URI = "https://github.com/pygobject/pycairo/releases/"
  
- SRC_URI = "git://gitlab.freedesktop.org/mesa/demos.git;protocol=https;branch=main"
+-SRC_URI[sha256sum] = "4fbd26b4af24c9787d84cf5448e34eb8dca064b732479aaecd03109520eebd5f"
++SRC_URI[sha256sum] = "3e69fff74fe64f5ba2dfa31f67c6bdf26413342574047437d2ac520d35e9a489"
  
--SRCREV = "649baedafcb90313ade69909fdef1ee156ab5f8d"
-+SRCREV = "0f757c7b016a5df22fb163d7f21a73ea7db47d5b"
+ S = "${UNPACKDIR}/pycairo-${PV}"
  
- # This recipe doesn't plan to make more releases, so track upstream git commits
- PV .= "+git"
 -- 
 2.47.1
 
 
---===============7913911390877634119==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="mesa-demos-changelog.txt"
-
-vulkan/wsi/wayland: fix keyboard handling on seat capability updates
-eglut/wsi/wayland: fix keyboard handling on seat capability updates
-
---===============7913911390877634119==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
-
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2021 targets, 42 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-3f4f1744a916393fb289fd7024197aa2237568df"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:3f4f1744a916393fb289fd7024197aa2237568df"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 142 Local 136 Mirrors 0 Missed 6 Current 915 (95% match, 99% complete)
-done.
-Removing 6 stale sstate objects for arch x86-64-v3...done.
-Removing 1 stale sstate objects for arch qemux86_64...done.
-NOTE: Executing Tasks
-NOTE: Running setscene task 1053 of 1057 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_packagedata_setscene)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_packagedata_setscene: Started
-WARNING: Logfile for failed setscene task is /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/mesa-demos/9.0.0+git/temp/log.do_packagedata_setscene.279364
-WARNING: Setscene task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_packagedata_setscene) failed with exit code '1' - real task will be run instead
-NOTE: Running setscene task 1056 of 1057 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_package_setscene)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_setscene: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_setscene: Succeeded
-NOTE: Running setscene task 1057 of 1057 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_deploy_source_date_epoch_setscene)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_deploy_source_date_epoch_setscene: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_deploy_source_date_epoch_setscene: Succeeded
-NOTE: Setscene tasks completed
-NOTE: Running task 2512 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_fetch)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_fetch: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_fetch: Succeeded
-NOTE: Running task 2513 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_unpack)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_unpack: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_unpack: Succeeded
-NOTE: Running task 2515 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_patch)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_patch: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_patch: Succeeded
-NOTE: Running task 2521 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_packagedata)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_packagedata: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_packagedata: Succeeded
-NOTE: Running task 2524 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_create_spdx)
-NOTE: Running task 2525 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_package_write_ipk)
-NOTE: Running task 2526 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_package_write_deb)
-NOTE: Running task 2527 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_package_write_rpm)
-NOTE: Running task 2528 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_package_qa)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_create_spdx: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_write_ipk: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_write_deb: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_write_rpm: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_qa: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_create_spdx: Succeeded
-NOTE: Running task 2529 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_create_package_spdx)
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_create_package_spdx: Started
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_write_ipk: Succeeded
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_create_package_spdx: Succeeded
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_qa: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_package_qa unihash changed to c89d7a03f6254c94a065ed643f5251a1ef632cb7f598757b84895fa3b159ea42
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_write_rpm: Succeeded
-NOTE: recipe mesa-demos-9.0.0+git-r0: task do_package_write_deb: Succeeded
-NOTE: Running noexec task 2530 of 2530 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/mesa/mesa-demos_9.0.0.bb:do_build)
-NOTE: Tasks Summary: Attempted 2530 tasks of which 2519 didn't need to be rerun and all succeeded.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-
-Summary: There were 9 ERROR messages, returning a non-zero exit code.
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: QA Issue: Package version for package mesa-demos-src went backwards which would break package feeds (from 0:9.0.0+git0+649baedafc-r0 to 0:9.0.0+git0+0f757c7b01-r0) [version-going-backwards]
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: QA Issue: Package version for package mesa-demos-dbg went backwards which would break package feeds (from 0:9.0.0+git0+649baedafc-r0 to 0:9.0.0+git0+0f757c7b01-r0) [version-going-backwards]
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: QA Issue: Package version for package mesa-demos-staticdev went backwards which would break package feeds (from 0:9.0.0+git0+649baedafc-r0 to 0:9.0.0+git0+0f757c7b01-r0) [version-going-backwards]
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: QA Issue: Package version for package mesa-demos-dev went backwards which would break package feeds (from 0:9.0.0+git0+649baedafc-r0 to 0:9.0.0+git0+0f757c7b01-r0) [version-going-backwards]
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: QA Issue: Package version for package mesa-demos-doc went backwards which would break package feeds (from 0:9.0.0+git0+649baedafc-r0 to 0:9.0.0+git0+0f757c7b01-r0) [version-going-backwards]
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: QA Issue: Package version for package mesa-demos-locale went backwards which would break package feeds (from 0:9.0.0+git0+649baedafc-r0 to 0:9.0.0+git0+0f757c7b01-r0) [version-going-backwards]
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: QA Issue: Package version for package mesa-demos-info went backwards which would break package feeds (from 0:9.0.0+git0+649baedafc-r0 to 0:9.0.0+git0+0f757c7b01-r0) [version-going-backwards]
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: QA Issue: Package version for package mesa-demos went backwards which would break package feeds (from 0:9.0.0+git0+649baedafc-r0 to 0:9.0.0+git0+0f757c7b01-r0) [version-going-backwards]
-ERROR: mesa-demos-9.0.0+git-r0 do_packagedata_setscene: Fatal QA errors were found, failing task.
-
---===============7913911390877634119==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-mesa-demos-upgrade-to-latest-revision.patch"
-
-RnJvbSAyZTZlMjgzZjg1ZTM4NWQwZjk0MTQxZjgxODA4NzQ2MzhhN2ZmOTA3IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxNTo1MjoyMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIG1l
-c2EtZGVtb3M6IHVwZ3JhZGUgdG8gbGF0ZXN0IHJldmlzaW9uCgp2dWxrYW4vd3NpL3dheWxhbmQ6
-IGZpeCBrZXlib2FyZCBoYW5kbGluZyBvbiBzZWF0IGNhcGFiaWxpdHkgdXBkYXRlcwplZ2x1dC93
-c2kvd2F5bGFuZDogZml4IGtleWJvYXJkIGhhbmRsaW5nIG9uIHNlYXQgY2FwYWJpbGl0eSB1cGRh
-dGVzCi0tLQogbWV0YS9yZWNpcGVzLWdyYXBoaWNzL21lc2EvbWVzYS1kZW1vc185LjAuMC5iYiB8
-IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQoKZGlm
-ZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy9tZXNhL21lc2EtZGVtb3NfOS4wLjAuYmIg
-Yi9tZXRhL3JlY2lwZXMtZ3JhcGhpY3MvbWVzYS9tZXNhLWRlbW9zXzkuMC4wLmJiCmluZGV4IDZj
-NWI4M2Y0YTEuLmMxYjBmOWQyOGIgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy9t
-ZXNhL21lc2EtZGVtb3NfOS4wLjAuYmIKKysrIGIvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL21lc2Ev
-bWVzYS1kZW1vc185LjAuMC5iYgpAQCAtMTEsNyArMTEsNyBAQCBMSUNfRklMRVNfQ0hLU1VNID0g
-ImZpbGU6Ly9zcmMveGRlbW9zL2dseGdlYXJzLmM7YmVnaW5saW5lPTE7ZW5kbGluZT01O21kNT0y
-YzQ1NgogCiBTUkNfVVJJID0gImdpdDovL2dpdGxhYi5mcmVlZGVza3RvcC5vcmcvbWVzYS9kZW1v
-cy5naXQ7cHJvdG9jb2w9aHR0cHM7YnJhbmNoPW1haW4iCiAKLVNSQ1JFViA9ICI2NDliYWVkYWZj
-YjkwMzEzYWRlNjk5MDlmZGVmMWVlMTU2YWI1ZjhkIgorU1JDUkVWID0gIjBmNzU3YzdiMDE2YTVk
-ZjIyZmIxNjNkN2YyMWE3M2VhN2RiNDdkNWIiCiAKICMgVGhpcyByZWNpcGUgZG9lc24ndCBwbGFu
-IHRvIG1ha2UgbW9yZSByZWxlYXNlcywgc28gdHJhY2sgdXBzdHJlYW0gZ2l0IGNvbW1pdHMKIFBW
-IC49ICIrZ2l0IgotLSAKMi40Ny4xCgo=
-
---===============7913911390877634119==
+--===============7968438530569182394==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-dbg: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-dev: RRECOMMENDS: removed "mesa-demos (['= 9.0.0+git0+649baedafc-r0'])", added "mesa-demos (['= 9.0.0+git0+0f757c7b01-r0'])"
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-dev: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-doc: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-info: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-locale: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-src: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-staticdev: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-staticdev: RDEPENDS: removed "mesa-demos-dev (['= 9.0.0+git0+649baedafc-r0'])", added "mesa-demos-dev (['= 9.0.0+git0+0f757c7b01-r0'])"
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
+packages/x86-64-v3-poky-linux/python3-pycairo: SRC_URI changed from "https://github.com/pygobject/pycairo/releases//download/v1.29.1/pycairo-1.29.1.tar.gz" to "https://github.com/pygobject/pycairo/releases//download/v1.29.2/pycairo-1.29.2.tar.gz"
+packages/x86-64-v3-poky-linux/python3-pycairo: PKGV changed from 1.29.1 [default] to 1.29.2 [default]
+packages/x86-64-v3-poky-linux/python3-pycairo: PV changed from "1.29.1" to "1.29.2"
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-dbg: PKGV changed from 1.29.1 [default] to 1.29.2 [default]
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-dbg: PV changed from "1.29.1" to "1.29.2"
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-dev: PKGV changed from 1.29.1 [default] to 1.29.2 [default]
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-dev: PV changed from "1.29.1" to "1.29.2"
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-doc: PKGV changed from 1.29.1 [default] to 1.29.2 [default]
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-doc: PV changed from "1.29.1" to "1.29.2"
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-locale: PKGV changed from 1.29.1 [default] to 1.29.2 [default]
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-locale: PV changed from "1.29.1" to "1.29.2"
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-src: FILELIST: directory renamed /usr/src/debug/python3-pycairo/1.29.1/cairo -> /usr/src/debug/python3-pycairo/1.29.2/cairo
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-src: PKGV changed from 1.29.1 [default] to 1.29.2 [default]
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-src: PV changed from "1.29.1" to "1.29.2"
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-staticdev: PKGV changed from 1.29.1 [default] to 1.29.2 [default]
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo-staticdev: PV changed from "1.29.1" to "1.29.2"
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pycairo-1.29.1.dist-info -> /usr/lib/python3.15/site-packages/pycairo-1.29.2.dist-info
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo: PKGV changed from 1.29.1 [default] to 1.29.2 [default]
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo: PV changed from "1.29.1" to "1.29.2"
+Changes to packages/x86-64-v3-poky-linux/python3-pycairo (sysroot):
+  /usr/lib/python3.15/site-packages/pycairo-1.29.1.dist-info moved to /usr/lib/python3.15/site-packages/pycairo-1.29.2.dist-info
 
---===============7913911390877634119==
+--===============7968438530569182394==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-python3-pycairo-upgrade-1.29.1-1.29.2.patch"
+
+RnJvbSA1N2I3ZWVkZWNhNDAzNmRkMGRiNTBiOGM5MWYyOGFiMWFiNDgwZjQyIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxNDoyNjoxMCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMtcHljYWlybzogdXBncmFkZSAxLjI5LjEgLT4gMS4yOS4yCgouLiBfdjEuMjkuMjoKCjEu
+MjkuMiAtIDIwMjYtMTAtMDQKLS0tLS0tLS0tLS0tLS0tLS0tLQotLS0KIC4uLi97cHl0aG9uMy1w
+eWNhaXJvXzEuMjkuMS5iYiA9PiBweXRob24zLXB5Y2Fpcm9fMS4yOS4yLmJifSAgICB8IDIgKy0K
+IDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1l
+dGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24ve3B5dGhvbjMtcHljYWlyb18xLjI5LjEuYmIgPT4g
+cHl0aG9uMy1weWNhaXJvXzEuMjkuMi5iYn0gKDkwJSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lw
+ZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtcHljYWlyb18xLjI5LjEuYmIgYi9tZXRhL3JlY2lw
+ZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtcHljYWlyb18xLjI5LjIuYmIKc2ltaWxhcml0eSBp
+bmRleCA5MCUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24z
+LXB5Y2Fpcm9fMS4yOS4xLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9u
+L3B5dGhvbjMtcHljYWlyb18xLjI5LjIuYmIKaW5kZXggYjcwZDFmMTc3ZC4uMjhjMGFiMGQ3YSAx
+MDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXB5Y2Fpcm9f
+MS4yOS4xLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1weWNh
+aXJvXzEuMjkuMi5iYgpAQCAtMTMsNyArMTMsNyBAQCBERVBFTkRTID0gImNhaXJvIHB5dGhvbjMi
+CiBTUkNfVVJJID0gIiR7R0lUSFVCX0JBU0VfVVJJfS9kb3dubG9hZC92JHtQVn0vcHljYWlyby0k
+e1BWfS50YXIuZ3oiCiBHSVRIVUJfQkFTRV9VUkkgPSAiaHR0cHM6Ly9naXRodWIuY29tL3B5Z29i
+amVjdC9weWNhaXJvL3JlbGVhc2VzLyIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjRmYmQyNmI0
+YWYyNGM5Nzg3ZDg0Y2Y1NDQ4ZTM0ZWI4ZGNhMDY0YjczMjQ3OWFhZWNkMDMxMDk1MjBlZWJkNWYi
+CitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiM2U2OWZmZjc0ZmU2NGY1YmEyZGZhMzFmNjdjNmJkZjI2
+NDEzMzQyNTc0MDQ3NDM3ZDJhYzUyMGQzNWU5YTQ4OSIKIAogUyA9ICIke1VOUEFDS0RJUn0vcHlj
+YWlyby0ke1BWfSIKIAotLSAKMi40Ny4xCgo=
+
+--===============7968438530569182394==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-dbg: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-dev: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-dev: RRECOMMENDS: removed "mesa-demos (['= 9.0.0+git0+649baedafc-r0'])", added "mesa-demos (['= 9.0.0+git0+0f757c7b01-r0'])"
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-doc: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-info: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-locale: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-src: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-staticdev: RDEPENDS: removed "mesa-demos-dev (['= 9.0.0+git0+649baedafc-r0'])", added "mesa-demos-dev (['= 9.0.0+git0+0f757c7b01-r0'])"
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos-staticdev: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
-packages/x86-64-v3-poky-linux/mesa-demos/mesa-demos: PKGV changed from 9.0.0+git0+649baedafc to 9.0.0+git0+0f757c7b01
+packages/x86-64-v3-poky-linux/python3-pycairo/python3-pycairo: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pycairo-1.29.1.dist-info -> /usr/lib/python3.15/site-packages/pycairo-1.29.2.dist-info
+Changes to packages/x86-64-v3-poky-linux/python3-pycairo (sysroot):
+  /usr/lib/python3.15/site-packages/pycairo-1.29.1.dist-info moved to /usr/lib/python3.15/site-packages/pycairo-1.29.2.dist-info
 
---===============7913911390877634119==--
+--===============7968438530569182394==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="python3-pycairo-changelog.txt"
+
+.. _v1.29.2:
+
+1.29.2 - 2026-10-04
+-------------------
+
+--===============7968438530569182394==--
