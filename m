@@ -1,41 +1,41 @@
-Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2156.1796365640143861725
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2358.1796365640229872229
  for <openembedded-core@lists.openembedded.org>;
  Thu, 03 Dec 2026 22:27:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=szXgjbtO;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=M2cD/Nqr;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a23fbc5eb1-1704389c-df08-419a-8b93-10e06d7d22e4-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=gpYaG8nG;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=z1oAZItM;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a23fbc5e63-f7fa726f-f859-454b-9d4b-25a1c735178e-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796365639;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=DtIuSpWfvRlf8PXjf9yHb6x6dxBJ58zZmF65vFP9NX8=;
-	b=szXgjbtOGYvEzmg210814Z7vZmAwHNb3MUEkP9JnN9RXO9Bit04ml9ng6cyqRTQ2
-	aBwYYNyiwYVVkRJbBsTOGj1EcwJIAUheNP/2i5fsCia/6psMM8ImnIpN6EQksze66iU
-	owBAh9iEgbageS6EUPpxq1OFSxLZzzzSDOM/R78Q=
+	bh=VlhrTpQtppisyXjraNCC5sHYAd9lY0YZNWt/7op8JLs=;
+	b=gpYaG8nGO6PlNp43Vdxa/a8j++gZCYP7Gr+9jqXBDBZ2/9CjlK5AjrCdSZGwjzkV
+	uD6Ot75eAcvraV+uUbANqGMkquaZDadxo3Uq2ACWZq2LgQurV2TW05Y5fpTM9kQD/lk
+	SyyzI90be/aXndO7WIPhY+ifvGFUEDoYtetGeHCc=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796365639;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=DtIuSpWfvRlf8PXjf9yHb6x6dxBJ58zZmF65vFP9NX8=;
-	b=M2cD/NqrN1u7F25KZf4t7lp9VL14HWOuUDESQq2OFV4vkBnyy4a6OP79N8TKjiGO
-	gEZd9UlLUCAxNvdca59KFFSOXCCSd84VTuRSvhcfs0rwkAO06jibQArO7geOtx2aAA5
-	ZzrDmbHI7KvXKtC7eT6nd4QNkN0pV0l13ZnvEIsI=
-Content-Type: multipart/mixed; boundary="===============4474205314208708558=="
+	bh=VlhrTpQtppisyXjraNCC5sHYAd9lY0YZNWt/7op8JLs=;
+	b=z1oAZItMFDBsJcOzvPRJPfc8vV0DxCaafB3m4hYneGrL+L+YAPH5hEo45EC19UmV
+	WHR1A26ylJDmbTLIcIeqDkKyDHAkDmQJqZGY6tYGcMpUQRYtK1HkdEq/f1uXsErwzAJ
+	+4ux0VPRRuNI/GO1rz7e2TSXvIiJAPv6XWed1H98=
+Content-Type: multipart/mixed; boundary="===============1774687440439698633=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
 To: Trevor Gamblin <tgamblin@baylibre.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-dbusmock: upgrading to 0.38.2 SUCCEEDED
-Message-ID: <010101a23fbc5eb1-1704389c-df08-419a-8b93-10e06d7d22e4-000000@us-west-2.amazonses.com>
+Subject: [AUH] python3-hypothesis: upgrading to 6.170.28 SUCCEEDED
+Message-ID: <010101a23fbc5e63-f7fa726f-f859-454b-9d4b-25a1c735178e-000000@us-west-2.amazonses.com>
 Date: Fri, 4 Dec 2026 06:27:19 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.33
+X-SES-Outgoing: 2026.12.04-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 06:27:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251924
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 06:27:30 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251925
 
---===============4474205314208708558==
+--===============1774687440439698633==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-dbusmock* to *0.38.2* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-hypothesis* to *6.170.28* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-python3-dbusmock-upgrade-0.38.1-0.38.2.patch
+    - apply the patch: git am 0001-python3-hypothesis-upgrade-6.170.12-6.170.28.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,103 +64,106 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 6fd69e0ab4aaa961a4272c091e7541ad2b88ee5a Mon Sep 17 00:00:00 2001
+From a88121c013e4f46451311b0aa68b8c501c7efb72 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 05:25:35 +0000
-Subject: [PATCH] python3-dbusmock: upgrade 0.38.1 -> 0.38.2
+Date: Fri, 4 Dec 2026 05:29:21 +0000
+Subject: [PATCH] python3-hypothesis: upgrade 6.170.12 -> 6.170.28
 
 ---
- .../{python3-dbusmock_0.38.1.bb => python3-dbusmock_0.38.2.bb}  | 2 +-
+ ...n3-hypothesis_6.170.12.bb => python3-hypothesis_6.170.28.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-dbusmock_0.38.1.bb => python3-dbusmock_0.38.2.bb} (88%)
+ rename meta/recipes-devtools/python/{python3-hypothesis_6.170.12.bb => python3-hypothesis_6.170.28.bb} (91%)
 
-diff --git a/meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb b/meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
-similarity index 88%
-rename from meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb
-rename to meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
-index 4b6dc0a3fe..dc9d9c8664 100644
---- a/meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb
-+++ b/meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
-@@ -4,7 +4,7 @@ HOMEPAGE = "https://pypi.org/project/python-dbusmock/"
- LICENSE = "GPL-3.0-only"
- LIC_FILES_CHKSUM = "file://COPYING;md5=e6a600fd5e1d9cbde2d983680233ad02"
+diff --git a/meta/recipes-devtools/python/python3-hypothesis_6.170.12.bb b/meta/recipes-devtools/python/python3-hypothesis_6.170.28.bb
+similarity index 91%
+rename from meta/recipes-devtools/python/python3-hypothesis_6.170.12.bb
+rename to meta/recipes-devtools/python/python3-hypothesis_6.170.28.bb
+index 564b1d1845..ba96005d61 100644
+--- a/meta/recipes-devtools/python/python3-hypothesis_6.170.12.bb
++++ b/meta/recipes-devtools/python/python3-hypothesis_6.170.28.bb
+@@ -16,7 +16,7 @@ SRC_URI += " \
+     file://test_rle.py \
+     "
  
--SRC_URI[sha256sum] = "221b65e1c2e48de9fd11bf7e8c165adaf91648f49a11f390d086a498386f2984"
-+SRC_URI[sha256sum] = "f98644bd0fab8cc542156fdc45b7f72f6c32cd59df2df6ef7c2ea5cf503b400e"
+-SRC_URI[sha256sum] = "92b353d21a010b50b638c730ce67cb631ca78a369b146bcc28b3488f83136e35"
++SRC_URI[sha256sum] = "4569588ccbb9d30218c1674a4fa4e0060fb5ef4a975b9a3787f1b4686ebb6682"
  
- PYPI_PACKAGE = "python-dbusmock"
- 
+ RDEPENDS:${PN} += " \
+     python3-attrs \
 -- 
 2.47.1
 
 
---===============4474205314208708558==
+--===============1774687440439698633==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-python3-dbusmock-upgrade-0.38.1-0.38.2.patch"
+ filename="0001-python3-hypothesis-upgrade-6.170.12-6.170.28.patch"
 
-RnJvbSA2ZmQ2OWUwYWI0YWFhOTYxYTQyNzJjMDkxZTc1NDFhZDJiODhlZTVhIE1vbiBTZXAgMTcg
+RnJvbSBhODgxMjFjMDEzZTRmNDY0NTEzMTFiMGFhNjhiOGM1MDFjN2VmYjcyIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAwNToyNTozNSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
-dGhvbjMtZGJ1c21vY2s6IHVwZ3JhZGUgMC4zOC4xIC0+IDAuMzguMgoKLS0tCiAuLi4ve3B5dGhv
-bjMtZGJ1c21vY2tfMC4zOC4xLmJiID0+IHB5dGhvbjMtZGJ1c21vY2tfMC4zOC4yLmJifSAgfCAy
-ICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFt
-ZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLWRidXNtb2NrXzAuMzguMS5i
-YiA9PiBweXRob24zLWRidXNtb2NrXzAuMzguMi5iYn0gKDg4JSkKCmRpZmYgLS1naXQgYS9tZXRh
-L3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtZGJ1c21vY2tfMC4zOC4xLmJiIGIvbWV0
-YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWRidXNtb2NrXzAuMzguMi5iYgpzaW1p
-bGFyaXR5IGluZGV4IDg4JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9u
-L3B5dGhvbjMtZGJ1c21vY2tfMC4zOC4xLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9v
-bHMvcHl0aG9uL3B5dGhvbjMtZGJ1c21vY2tfMC4zOC4yLmJiCmluZGV4IDRiNmRjMGEzZmUuLmRj
-OWQ5Yzg2NjQgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9u
-My1kYnVzbW9ja18wLjM4LjEuYmIKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9w
-eXRob24zLWRidXNtb2NrXzAuMzguMi5iYgpAQCAtNCw3ICs0LDcgQEAgSE9NRVBBR0UgPSAiaHR0
-cHM6Ly9weXBpLm9yZy9wcm9qZWN0L3B5dGhvbi1kYnVzbW9jay8iCiBMSUNFTlNFID0gIkdQTC0z
-LjAtb25seSIKIExJQ19GSUxFU19DSEtTVU0gPSAiZmlsZTovL0NPUFlJTkc7bWQ1PWU2YTYwMGZk
-NWUxZDljYmRlMmQ5ODM2ODAyMzNhZDAyIgogCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiMjIxYjY1
-ZTFjMmU0OGRlOWZkMTFiZjdlOGMxNjVhZGFmOTE2NDhmNDlhMTFmMzkwZDA4NmE0OTgzODZmMjk4
-NCIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICJmOTg2NDRiZDBmYWI4Y2M1NDIxNTZmZGM0NWI3Zjcy
-ZjZjMzJjZDU5ZGYyZGY2ZWY3YzJlYTVjZjUwM2I0MDBlIgogCiBQWVBJX1BBQ0tBR0UgPSAicHl0
-aG9uLWRidXNtb2NrIgogCi0tIAoyLjQ3LjEKCg==
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAwNToyOToyMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMtaHlwb3RoZXNpczogdXBncmFkZSA2LjE3MC4xMiAtPiA2LjE3MC4yOAoKLS0tCiAuLi5u
+My1oeXBvdGhlc2lzXzYuMTcwLjEyLmJiID0+IHB5dGhvbjMtaHlwb3RoZXNpc182LjE3MC4yOC5i
+Yn0gfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkK
+IHJlbmFtZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLWh5cG90aGVzaXNf
+Ni4xNzAuMTIuYmIgPT4gcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcwLjI4LmJifSAoOTElKQoKZGlm
+ZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lz
+XzYuMTcwLjEyLmJiIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWh5cG90
+aGVzaXNfNi4xNzAuMjguYmIKc2ltaWxhcml0eSBpbmRleCA5MSUKcmVuYW1lIGZyb20gbWV0YS9y
+ZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWh5cG90aGVzaXNfNi4xNzAuMTIuYmIKcmVu
+YW1lIHRvIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYu
+MTcwLjI4LmJiCmluZGV4IDU2NGIxZDE4NDUuLmJhOTYwMDVkNjEgMTAwNjQ0Ci0tLSBhL21ldGEv
+cmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcwLjEyLmJiCisr
+KyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcw
+LjI4LmJiCkBAIC0xNiw3ICsxNiw3IEBAIFNSQ19VUkkgKz0gIiBcCiAgICAgZmlsZTovL3Rlc3Rf
+cmxlLnB5IFwKICAgICAiCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICI5MmIzNTNkMjFhMDEwYjUw
+YjYzOGM3MzBjZTY3Y2I2MzFjYTc4YTM2OWIxNDZiY2MyOGIzNDg4ZjgzMTM2ZTM1IgorU1JDX1VS
+SVtzaGEyNTZzdW1dID0gIjQ1Njk1ODhjY2JiOWQzMDIxOGMxNjc0YTRmYTRlMDA2MGZiNWVmNGE5
+NzViOWEzNzg3ZjFiNDY4NmViYjY2ODIiCiAKIFJERVBFTkRTOiR7UE59ICs9ICIgXAogICAgIHB5
+dGhvbjMtYXR0cnMgXAotLSAKMi40Ny4xCgo=
 
---===============4474205314208708558==
+--===============1774687440439698633==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/python3-dbusmock: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
-packages/x86-64-v3-poky-linux/python3-dbusmock: SRC_URI changed from "https://files.pythonhosted.org/packages/source/p/python_dbusmock/python_dbusmock-0.38.1.tar.gz" to "https://files.pythonhosted.org/packages/source/p/python_dbusmock/python_dbusmock-0.38.2.tar.gz"
-packages/x86-64-v3-poky-linux/python3-dbusmock: PV changed from "0.38.1" to "0.38.2"
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-dbg: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-dbg: PV changed from "0.38.1" to "0.38.2"
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-dev: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-dev: PV changed from "0.38.1" to "0.38.2"
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-doc: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-doc: PV changed from "0.38.1" to "0.38.2"
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-locale: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-locale: PV changed from "0.38.1" to "0.38.2"
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-src: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-src: PV changed from "0.38.1" to "0.38.2"
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-staticdev: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock-staticdev: PV changed from "0.38.1" to "0.38.2"
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: FILELIST: directory renamed /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info/licenses -> /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info -> /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: PKGV changed from 0.38.1 [default] to 0.38.2 [default]
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: PKGSIZE changed from 500287 to 499565 (-0%)
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: PV changed from "0.38.1" to "0.38.2"
-Changes to packages/x86-64-v3-poky-linux/python3-dbusmock (sysroot):
-  /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info moved to /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info
+packages/x86-64-v3-poky-linux/python3-hypothesis: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis: PV changed from "6.170.12" to "6.170.28"
+packages/x86-64-v3-poky-linux/python3-hypothesis: SRC_URI changed from "https://files.pythonhosted.org/packages/source/h/hypothesis/hypothesis-6.170.12.tar.gz crate://crates.io/cfg-if/1.0.4 crate://crates.io/crunchy/0.2.4 crate://crates.io/getrandom/0.3.4 crate://crates.io/half/2.7.1 crate://crates.io/heck/0.5.0 crate://crates.io/libc/0.2.186 crate://crates.io/once_cell/1.21.4 crate://crates.io/portable-atomic/1.13.1 crate://crates.io/ppv-lite86/0.2.21 crate://crates.io/proc-macro2/1.0.106 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.46 crate://crates.io/r-efi/5.3.0 crate://crates.io/rand/0.9.4 crate://crates.io/rand_chacha/0.9.0 crate://crates.io/rand_core/0.9.5 crate://crates.io/syn/2.0.118 crate://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/unicode-ident/1.0.24 crate://crates.io
+ /wasip2/1.0.4+wasi-0.2.12 crate://crates.io/wit-bindgen/0.57.1 crate://crates.io/zerocopy/0.8.53 crate://crates.io/zerocopy-derive/0.8.53 file://test_binary_search.py file://test_rle.py" to "https://files.pythonhosted.org/packages/source/h/hypothesis/hypothesis-6.170.28.tar.gz crate://crates.io/cfg-if/1.0.4 crate://crates.io/crunchy/0.2.4 crate://crates.io/getrandom/0.3.4 crate://crates.io/half/2.7.1 crate://crates.io/heck/0.5.0 crate://crates.io/libc/0.2.186 crate://crates.io/once_cell/1.21.4 crate://crates.io/portable-atomic/1.13.1 crate://crates.io/ppv-lite86/0.2.21 crate://crates.io/proc-macro2/1.0.106 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.46 crate://crates.io/r-efi/5.3.0 crate://crates.io/rand/0.9.4 crate://crates.io/rand_chacha/0.9.0 crate://crates.io/rand_core/0.9.5 crate://crates.io/syn/2.0.118 crat
+ e://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/unicode-ident/1.0.24 crate://crates.io/wasip2/1.0.4+wasi-0.2.12 crate://crates.io/wit-bindgen/0.57.1 crate://crates.io/zerocopy/0.8.53 crate://crates.io/zerocopy-derive/0.8.53 file://test_binary_search.py file://test_rle.py"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PV changed from "6.170.12" to "6.170.28"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dev: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dev: PV changed from "6.170.12" to "6.170.28"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-doc: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-doc: PV changed from "6.170.12" to "6.170.28"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-locale: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-locale: PV changed from "6.170.12" to "6.170.28"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-ptest: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-ptest: PV changed from "6.170.12" to "6.170.28"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-src: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-src: PV changed from "6.170.12" to "6.170.28"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-staticdev: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-staticdev: PV changed from "6.170.12" to "6.170.28"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGSIZE changed from 4715332 to 4735380 (+0%)
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGV changed from 6.170.12 [default] to 6.170.28 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: FILELIST: directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info/licenses -> /usr/lib/python3.15/site-packages/hypothesis-6.170.28.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info -> /usr/lib/python3.15/site-packages/hypothesis-6.170.28.dist-info
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PV changed from "6.170.12" to "6.170.28"
+Changes to packages/x86-64-v3-poky-linux/python3-hypothesis (sysroot):
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info moved to /usr/lib/python3.15/site-packages/hypothesis-6.170.28.dist-info
 
---===============4474205314208708558==
+--===============1774687440439698633==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/python3-dbusmock/python3-dbusmock: FILELIST: directory renamed /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info/licenses -> /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info -> /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info
-Changes to packages/x86-64-v3-poky-linux/python3-dbusmock (sysroot):
-  /usr/lib/python3.15/site-packages/python_dbusmock-0.38.1.dist-info moved to /usr/lib/python3.15/site-packages/python_dbusmock-0.38.2.dist-info
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: FILELIST: directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info/licenses -> /usr/lib/python3.15/site-packages/hypothesis-6.170.28.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info -> /usr/lib/python3.15/site-packages/hypothesis-6.170.28.dist-info
+Changes to packages/x86-64-v3-poky-linux/python3-hypothesis (sysroot):
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info moved to /usr/lib/python3.15/site-packages/hypothesis-6.170.28.dist-info
 
---===============4474205314208708558==--
+--===============1774687440439698633==--
