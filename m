@@ -1,180 +1,143 @@
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8239.1796391174467228228
+Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8291.1796391305908403919
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 05:32:54 -0800
+ Fri, 04 Dec 2026 05:35:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=HoICixpN;
- spf=pass (domain: gmail.com, ip: 209.85.208.171, mailfrom: martin.jansa@gmail.com)
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b0082525edso3199901fa.1
-        for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 05:32:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796391173; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EP/V2hsmsvTUQRZ+KJ03WytEWotjTJDZHyNDJ5UVSWdbOE5y4RCAgqd2oIXjDEoiVk
-         OmuVdPtRJDHJ+OlUX+rdUgeCkFl3R2m+lsua+yaKuHMGaVofAnBNV3NTPfa87m/plX9P
-         w3sDzwK0vxuZcFasyK2PBX/eTo+pYDAL/Z/DJlfhCOedfT5WHobtsGYCqa6K6a+OVFwU
-         UNgeThcFw6P0KI1lIZsojmHF7Ck2j6jN1vy3E2dHKLrl8OTm7HfjLqQ7mMdndqF4nUcy
-         VPNr7+wI+81FnuwpURalxDiIPF/o7INJU8rzuEOMf4y2px55jNDzeCpEu0akrQk+hxR7
-         6Nrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wUrcvjOug3fym0ItJPyOAbSAgRIEj0D4bcuvbcIIWGg=;
-        fh=Ab5QchtAs08eZNSFiBl6MfJNprT6k/vVQ8w3IX57Q1U=;
-        b=i56OtBKB4EOe44sNNCbFfILpPMmw2D3F1ZNUitu4KeLKe6Y+lmfF7l+xpf5oRE7LNZ
-         zsFUY3lajjDbuxq49JYCyysv7ZFxyY8+PkQNswfoVGYfNPhAEW6sQ/ETSBWwcvTCvnwg
-         Nh/bkh8QUxH7Vrrg/Z0qjnf4WH6uE0Q9snDBe54zWsIIps0V1am5NQisp7LUfV9VPTaa
-         V3pPaiQjtLY/KZwrH499gPVL/aZH322G6fJKpuo3oBoB2zDSdwCgeBbd/hj43izpZiu6
-         jPixgL9qVl6393NLl/2qocrX2gfVgvB6gUwbgUjN86rTh3mPEDa/G1xSNvuYdnBpl3R1
-         k5sw==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796391173; x=1796995973; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wUrcvjOug3fym0ItJPyOAbSAgRIEj0D4bcuvbcIIWGg=;
-        b=HoICixpNaM7Bj3gjEejstYdDIQdz9g1/S9/3TYV4EKquGuDJuzA+XYA8QLgdgQmEId
-         9A3QJBWoU+k+o3dmWc8rKzUNtdZ5b6xSdraOqumA9PUkSBmCFBQg4RNoCWOHRUdzvI0T
-         GbOAghzezhFFAqA3pA0+Wd4Lt78i/XZ4NyoBx7dwWlZpcLxl85VNLjQOyovigNriLtFS
-         OQBdfaTLhGW3H724dyk0VJzABSbfOo68ziew9+NVcO054SaYZYrXPvB5fVL9XwKv/Zyv
-         F0KKPjobE1thNLAKRWxPP73b/UNayY5GRYXEWe5R/deBBTD6+5E77iZV7W0ANeLT3Km2
-         IsSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796391173; x=1796995973;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wUrcvjOug3fym0ItJPyOAbSAgRIEj0D4bcuvbcIIWGg=;
-        b=coeh0O2kJx0fi0I5VoJpgXcoiGC32SwM7ufwCH+RN4DVAU2ulR2wJIltRbNMITY9Et
-         cV/uz4WprG6njjM0A/FL6QSElns9INTgEDGxFF6KZL34PaptkbknflReSSqNJZIN8JIp
-         Xlrw6JfctsmAfIfAX/w3sMbI3TSXiPO6U8GO4ZwzgMvV4Tuo8+kMNUdkZ0hfIlo1FCQi
-         TSBFTt6V1vfHamySZKzBdZK5cF5p7EDNFNrCL8baSmTILN/boqOxeI+FNYcn2NSHeIzH
-         GDGU3tbosQV01/zXPdALvAEqwFiNfGgGt/1lVFESblMyKiCEL6pugHP/Otv47IZH/Rrv
-         c1+Q==
-X-Gm-Message-State: APuU4Z+68QreHggKDFR1Bm/elPaM04YIEr6fxo15LAAE6T2WVnE8+3nn
-	c7sxphbf2p959RUIslVaHDRVZKAs56TUKgCPZ49kNRZyTB3LAQstPcuy08eNbRjvNyoXq179TBJ
-	74HT2R4Ts0BEDkThTZzBJgp/gzfybFAc=
-X-Gm-Gg: AZFdTZdri6eCnD//GHZO5NZ4s593qhLrpqDY5klPKFA8Y1l6XBTL5kJQnUq86yUEhcU
-	ZOuvVLMHh3LF/uxdedsqct/yhs+iJfey0847V7bxxJxi12Mmmd4BdJiZLUi4fZ1tPogLa2rcUP9
-	7x9Ki7OBlYDFX4JQa/G9kK/bPgqHgha/Utyo7eRH/nmXheHePNIZgxV9DQISESd3LBehPyzpN+A
-	i2Fr7SVK/V/o9ZcMITAcR3Q+abcvD0y6Y7KaNgEO63pOQZMl3PqPctwHgCzw9tDbZyKMon7QBUO
-	dGQOxK8lJz2kP0oTM3jDB/J0L/Z0hpTz6SsyWRvg9XyXbvV2Y6bwmhM33zTgQmj8CzbGFNlSeHj
-	oBzjnUNXbyg5m8H3U7QAMGWozj56h5KDlu/+U02I/PQGzvrkRoAdCb1lzC8CFma74q+Z7p+y3yD
-	3HUFcUlq7GYevjeo4aMg==
-X-Received: by 2002:a05:6512:3041:b0:5bf:bd7e:197a with SMTP id
- 2adb3069b0e04-5c386165481mr508278e87.16.1796391172389; Fri, 04 Dec 2026
- 05:32:52 -0800 (PST)
-MIME-Version: 1.0
-References: <20261204125546.3472805-1-ross.burton@arm.com> <20261204125546.3472805-2-ross.burton@arm.com>
-In-Reply-To: <20261204125546.3472805-2-ross.burton@arm.com>
-From: Martin Jansa <martin.jansa@gmail.com>
-Date: Fri, 4 Dec 2026 14:32:40 +0100
-X-Gm-Features: Aa3M54oVY88gtaI3gSniTepV1-CnajDNpUY8yIVREcaWNA2IZ-iBXuuAuEZrAAQ
-Message-ID: <CA+chaQftF1D5iN6ao=g2xu2o01M1pSqs-9ZtszV5q_3obF+n4Q@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH 2/4] pipewire: consolidate install task
-To: ross.burton@arm.com
-Cc: openembedded-core@lists.openembedded.org
-Content-Type: text/plain; charset="UTF-8"
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=ZkSPP1Ms;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=wmk38iaE;
+ spf=pass (domain: pbarker.dev, ip: 103.168.172.154, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 157B514001CE
+	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 08:35:05 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Fri, 04 Dec 2026 08:35:05 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
+	cc:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796391305;
+	 x=1796477705; bh=bxHVM2JSa8bpr+d2oRqpyukCz0ggGhlR6+DDV4DSK7w=; b=
+	ZkSPP1MsRlS1+v2/6sUa9nWWe/IwLpKnOUtpK+y7Hi2vIjkwjBFS5mgqVfpt8vts
+	3jVQ0fKB2ra3L/5bRPFxGe9+HWzozumFD0ulFvvt7BvBvEY5ZMex4y73uWlITYOR
+	HhKdDCSJ5uZXNYJHV3lrqBN99Nvqmccr7ZBQODy/NaU5aWq4KJw4bU+aAZh9vjAR
+	Hc30hIB+YgCuLiZP42ctsXl9TJFWualW9imEoytOCD5043rkUFYjstpZL5fD/O4h
+	Mm9xwmvGkfi2ZgJM7o9UFmrLHNRyTxfsV5/95sUlb7/AXOPCjKipsGBAADWXKWCk
+	S5TsdgwhXxxugwhiW3X+Hg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796391305; x=1796477705; bh=b
+	xHVM2JSa8bpr+d2oRqpyukCz0ggGhlR6+DDV4DSK7w=; b=wmk38iaEZWDaGn72s
+	a9IAP4ROcoC1XiBRatxXvc5mTKaDmBl0mb/0+gbWZkuQvWow5KPWKSzkXl9z0sOI
+	ORF2VBqu224UwMnjYcH9oz3LNGN+19WLu104TOqB0rGNUhxpM3tB0GN5QDFLzvhM
+	8CyK4w8Mq9lIC95I8UdaONOfHRjx6yyR63wAuhuFP/0GyGlE/GLgbxj6n+O7klGa
+	YMCujhz7OTvq5E5RaXJTSr+hYNCSkoPzxhVZE4VYT+uzz7VHc2SX8eUHazwUpBDd
+	gPrd6eBZB5+JA3cDAb/LCDDlOwCdjQEU/D/XHSLLL+u9QLHsXXkOjPmgHYMCJVbV
+	mc2GQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pbarker.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796391305; d=pbarker.dev;
+	mf=PHBhdWxAcGJhcmtlci5kZXY+;
+	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
+	s=fm2:rsa-sha256:D3fQuiA1Bwr0FbAicf09nLoiyTKLDKVm5CNcdDlMoed/KUb
+	EVT3s1V0hoaxgVilHHNPT1u80tc1zrJfA8WDc0uVqVEQMxvTpyxG4Zh6jvStzUum
+	roeuOrytewNglu1AF7Nuw+EStKRxVd3ryDLdKpulyubrwnBQsUUomaJ41ZVy2ddg
+	MGxjytGpKcRBsdQamtQKWCE+/08902ZD1nEbEzHAR+htCOpO7V5yn6wsd6+GY1yY
+	3e+ffhlF1K+EH51mSDE/39Sr7tdfWOsIjWFnKjqwbEQku0D1wP1e5AhDS6/q3hY3
+	y9tiKzCZcbmUw2aoC5iZgPYRZaE4EtDy6Np69fQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=content-transfer-encoding,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:gU/cuqGT3XV7xHfulyudQKdbwZbwZINUilvCdmUj044=:6eSjB3Qk9Yo3quHDURa9XtEusXnW8/jCYA4CWel22so=;
+X-ME-Sender: <xms:iMESa59NTWbVi34Q0IVgYmXy7DY8N_z9aTpiN-WMscNklgIJNt2qcA>
+    <xme:iMESazuGzkt1xt-LI6WVLeWIHSUzVUojU7mtBuGRsXQ5PNxRc441GWj4X6UBQj6J_
+    9kXlA-qcdH0ZGwvVYR5H9bbNm4lSGMLcI4T7ZX6eJOhb8g9rn-F5yzD>
+X-ME-Received: <xmr:iMESa0ofNfD7VZi7n4n75aMCB4iquq124ec9tjWndLPatGKFuuZNUhJQEHO220ncwqdGfi72Q-INEfXU3r9A9KNVOUaN>
+X-ME-Proxy-Cause: dmFkZTFbL+vI4oV9cxvJAR2mlC8YI0YJyrnRAVsVYRTwdSSGhvEBU7l/+RLzjkXzHeMzN2
+    T6AfoWa48fqy4FYp3wT6V7N9is8v3h7nJEoBuiSEJO0MzFtYBQHNRnKDxwPdzmlWxEM9uo
+    4eKnMJ4EcvRl0yKMB+4wZNIcsZFclmHvs4KAzSPNfZ96h1S1AoEcwJccV6VKB09V+uREOs
+    4zI+bLaK3nZzs45b1Mj1txfKtR8O4//6buaCk/srFOWaieumsCS5xfhfBGz4Sq4f21hjxJ
+    zYSxudKGJx6YqMENm9KEo+foSauS79IXU8hNkOB/2hXpDTLz47PtxUleYtnJTveaq+bTmL
+    WAhEEsVObDltinnX5lbnvzU4JC+T22ZB0dwxcDPanTQVhxkUnURwCT7vJUh/oTA4SNAh1N
+    qB+GUdeLlObu5YwqoNsPbEU/QQ78TlUOUnLUGejV+JlE6Nw0jXr9m1oabkbwIQGrbzJkUU
+    vGLbe2uNhxJ5pBm9pcnwNvyG6RRqHziLfhRh0RcoEIQjpUVvQpydFQ2wzXYvT6jYenjDdT
+    YA8kjNnj8N268/99lRejilejjRE92XRHpscDe0YCtKmjgNzcNhdLJijE6cpvCNZbyUeJfx
+    0OrxfcgwWTftelV1feVJLI7/gcsMfBN6I52ucE0hwa4EshjO0cRa1XYx9xdw
+X-ME-Proxy: <xmx:iMESa4kXzSxJLpcJ9hiJstluty3ZmMYNx5G9imsjQ4tpUxEBnwklqA>
+    <xmx:iMESawyZisDgEFG9QuB6gQUazFPkQg-sd_4aukZliS5n8k6Cnl5hNg>
+    <xmx:iMESa4ndK52L5HJh2vo0Lk-CyB42l8BChIAb9Ux43q3mBTIzKxKisg>
+    <xmx:iMESaxcclziEFGivXZbRVFfGnkHfFszIqqN_2IOGUG5SN3uYtVm4cg>
+    <xmx:icESa1hX_iJvc0Ck7IUqcqrtNP4eqIEdLxKr12MN_GcShw_cOVt9r9bD>
+Feedback-ID: i51494658:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 4 Dec 2026 08:35:04 -0500 (EST)
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 13:35:03 +0000
+Message-Id: <DNBZKJXOGF60.CX6AUK6Y1PFK@pbarker.dev>
+To: "Sean Nyekjaer" <sean@geanix.com>,
+ <openembedded-core@lists.openembedded.org>
+Subject: Re: [PATCH 0/2] rm_work: remove work directories for
+ do_populate_sdk
+From: "Paul Barker" <paul@pbarker.dev>
+X-Mailer: aerc 0.22.0
+References: <20261127124657.769093-1-sean@geanix.com>
+In-Reply-To: <20261127124657.769093-1-sean@geanix.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 13:33:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251983
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 13:35:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251984
 
-if ! ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'truw',
-'false', d)}; then
+On Fri Nov 27, 2026 at 12:46 PM GMT, Sean Nyekjaer wrote:
+> With rm_work enabled, "bitbake <image> -c populate_sdk" leaves the work
+> directories of all recipes the SDK depends on behind, as do_rm_work_all
+> only runs before do_build. Patch 1 fixes this, patch 2 documents the new
+> task.
+>
+> Before this series:
+> % du -csh sstate-cache tmp
+> 16G     sstate-cache
+> 129G    tmp
+> 144G    total
+>
+> After this series:
+> % du -csh sstate-cache tmp
+> 16G     sstate-cache
+> 31G     tmp
+> 47G     total
+>
+> [YOCTO #15824]
+>
+> Sean Nyekjaer (2):
+>   rm_work: also remove work directories for do_populate_sdk
+>   documentation.conf: add do_rm_work_populate_sdk doc
+>
+>  meta/classes-global/staging.bbclass |  3 +++
+>  meta/classes/rm_work.bbclass        | 14 ++++++++++++++
+>  meta/conf/documentation.conf        |  1 +
+>  meta/lib/oe/sstatesig.py            |  5 +++++
+>  4 files changed, 23 insertions(+)
 
-truw is also false :).
+Hi Sean,
 
-On Fri, Dec 4, 2026 at 1:55=E2=80=AFPM Ross Burton via openembedded-core
-<ross.burton=3Darm.com@lists.openembedded.org> wrote:
->
-> The recipe had grown a do_install:append, do_install:append:class-target,
-> and a do_install:postfunc over time.
->
-> These can be consolidated into a single do_install, with relative symlink=
-s
-> created to avoid absolute paths in the native build.
->
-> Signed-off-by: Ross Burton <ross.burton@arm.com>
-> ---
->  .../pipewire/pipewire_1.6.11.bb               | 22 +++++++------------
->  1 file changed, 8 insertions(+), 14 deletions(-)
->
-> diff --git a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb b/meta/r=
-ecipes-multimedia/pipewire/pipewire_1.6.11.bb
-> index c0aa4250c6e..3183ea338a1 100644
-> --- a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-> +++ b/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-> @@ -155,29 +155,29 @@ PACKAGESPLITFUNCS:append =3D " set_dynamic_metapkg_=
-rdepends "
->  SPA_SUBDIR =3D "spa-0.2"
->  PW_MODULE_SUBDIR =3D "pipewire-0.3"
->
-> -remove_unused_installed_files() {
-> +do_install:append() {
-> +    if ls ${D}${datadir}/doc/pipewire/html/dir_*html; then
-> +        sed -i "s,${WORKDIR},,g" ${D}${datadir}/doc/pipewire/html/dir_*h=
-tml
-> +    fi
-> +
->      # jack.conf is used by pipewire-jack (not the JACK SPA plugin).
->      # Remove it if pipewire-jack is not built to avoid creating the
->      # pipewire-jack package.
-> -    if ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'false', '=
-true', d)}; then
-> +    if ! ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'truw', =
-'false', d)}; then
->          rm -f "${D}${datadir}/pipewire/jack.conf"
->      fi
->
->      # minimal.conf is an example of how to minimally configure the
->      # daemon and is not meant to be used for production.
->      rm -f "${D}${datadir}/pipewire/minimal.conf"
-> -}
->
-> -do_install:append:class-target() {
->      # The pipewire-alsa plugin needs the following files in /etc/alsa/co=
-nf.d/ to
->      # be picked up by alsa.
->      install -d ${D}${sysconfdir}/alsa/conf.d
-> -    ln -sf ${datadir}/alsa/alsa.conf.d/50-pipewire.conf ${D}${sysconfdir=
-}/alsa/conf.d/50-pipewire.conf
-> -    ln -sf ${datadir}/alsa/alsa.conf.d/99-pipewire-default.conf ${D}${sy=
-sconfdir}/alsa/conf.d/99-pipewire-default.conf
-> +    ln -rsf ${datadir}/alsa/alsa.conf.d/50-pipewire.conf ${D}${sysconfdi=
-r}/alsa/conf.d/50-pipewire.conf
-> +    ln -rsf ${datadir}/alsa/alsa.conf.d/99-pipewire-default.conf ${D}${s=
-ysconfdir}/alsa/conf.d/99-pipewire-default.conf
->  }
->
-> -do_install[postfuncs] +=3D "remove_unused_installed_files"
-> -
->  python split_dynamic_packages () {
->      # Create packages for each SPA plugin. These plugins are located
->      # in individual subdirectories, so a recursive search is needed.
-> @@ -414,9 +414,3 @@ FILES:gstreamer1.0-pipewire =3D " \
->  "
->
->  BBCLASSEXTEND =3D "native nativesdk"
-> -
-> -do_install:append() {
-> -  if ls ${D}${datadir}/doc/pipewire/html/dir_*html; then
-> -    sed -i "s,${WORKDIR},,g" ${D}${datadir}/doc/pipewire/html/dir_*html
-> -  fi
-> -}
-> --
-> 2.43.0
->
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#251965): https://lists.openembedded.org/g/openembedde=
-d-core/message/251965
-> Mute This Topic: https://lists.openembedded.org/mt/122590117/3617156
-> Group Owner: openembedded-core+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [ma=
-rtin.jansa@gmail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
+We discussed these patches during the patch review call yesterday. We
+don't want to add more special cases for do_populate_sdk, and even if we
+do so there would be other tasks which need this handling - including
+some defined outside OE-Core which we can't fix in this way.
+
+Instead we plan to re-implement the way rm_work is triggered to fix this
+and other edge cases. This has been planned for a while, we wanted to
+get the layer changes completed and merged first. We'd prefer to leave
+things as-is for now until those changes are made.
+
+Hope that makes sense.
+
+Best regards,
+
+--=20
+Paul Barker
+
