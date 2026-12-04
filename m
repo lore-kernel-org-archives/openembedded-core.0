@@ -1,173 +1,195 @@
-Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.597.1796413458427697981
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.11347.1796399588560065597
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 11:44:18 -0800
+ Fri, 04 Dec 2026 07:53:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=jXffgsVL;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=giuP9a/t;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a24296046f-3d4ede6f-4972-4409-960d-c5d880b09e20-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796413457;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=IpijNVvA9E3X2/1Xv8pFr2szxOcAhRYndt+SXK4CodQ=;
-	b=jXffgsVL0ZJLB4KFFK4ft+cnn6qictlnCteyIqY+66agdn94d0I3EkeohcMFFmw3
-	COuf8G99hi/XQkN3/8faGyKPBr7SDDoRiQcR3hFrDn8cL9qVYwA0mHpw95KF4SBTQ7h
-	BKIFqukebzoIg4gB58wKM6mX+IJ2mdrzG2c23yqA=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796413457;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=IpijNVvA9E3X2/1Xv8pFr2szxOcAhRYndt+SXK4CodQ=;
-	b=giuP9a/tVWT1NRM/T/VShU0X29H0dHRj4GVXd5oJ9HCFI4G0Ov2JYlSKVThVVOJH
-	3BUlmbRUAo10T13jzNbspfSdY03WejtzYq9XPeUD3Rw10AYdUZt/nH7BHiO5oDuGtOd
-	om5nX1llQBaJDcd6vWNQBkWnh7DA2RTrdhzpplsA=
-Content-Type: multipart/mixed; boundary="===============3534622817968469138=="
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=Bk75YLlG;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qualcomm.com, ip: 205.220.168.131, mailfrom: wenwfu@qualcomm.com)
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EQdNA4096416
+	for <openembedded-core@lists.openembedded.org>; Fri, 4 Dec 2026 14:45:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=AyZCAK1Z0A8
+	osRtUqeTb16cburBy2tNhSaY6rdnT/tg=; b=Bk75YLlGZIVhhpKO/qUnOeJnY9N
+	s31rl1poL40i8H5/5PxpkXrjsz1PyEfCL132IuXVSpGAcWzUH7J/GTglYbCsXnNn
+	AOPxHf/aQlzrsXACTi232gte/KSJSl3+i5MEmKeFDU3u9xzx2tNUVesXdgON3P5k
+	rNUVVywxCa9m7RrfcACWY358H/8Bdr310T0ZdTan6/qeaY6cS4KpMXXI7PNag1Ca
+	sDgevRBopQXetSCwdDkQR6NZQop3JmKEXyz7Ya2n4EYpWBckEG+y1TGvp0k+5kmm
+	lQDY1meUMBOy6yOTR2h9Ozf4++DFf/mq2QVFdniQXyHbOkc4qzrVGD7yM8w==
+Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7qsppg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 14:45:52 +0000 (GMT)
+Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
+	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EjmPv1110087
+	for <openembedded-core@lists.openembedded.org>; Fri, 4 Dec 2026 14:45:51 GMT
+Received: from wenwfu2-gv.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
+	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B4EjoDW1110303
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 14:45:50 +0000 (GMT)
+Received: by wenwfu2-gv.qualcomm.com (Postfix, from userid 3975139)
+	id 83F003F2; Fri,  4 Dec 2026 22:45:50 +0800 (CST)
+From: Wenwen Fu <wenwfu@qti.qualcomm.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Wenwen Fu <wenwfu@qti.qualcomm.com>
+Subject: [PATCH 2/2] initramfs-module-earlyesp: add optional ESP coldplug
+Date: Fri,  4 Dec 2026 22:45:45 +0800
+Message-ID: <20261204144545.1877630-2-wenwfu@qti.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204144545.1877630-1-wenwfu@qti.qualcomm.com>
+References: <20261204144545.1877630-1-wenwfu@qti.qualcomm.com>
 MIME-Version: 1.0
-From: auh@yoctoproject.org
-To: Leon Anavi <leon.anavi@konsulko.com>
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-xmltodict: upgrading to 1.0.6 SUCCEEDED
-Message-ID: <010101a24296046f-3d4ede6f-4972-4409-960d-c5d880b09e20-000000@us-west-2.amazonses.com>
-Date: Fri, 4 Dec 2026 19:44:17 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.30
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Authority-Analysis: v=2.4 cv=Ne9zRGD4 c=1 sm=1 tr=0 ts=6b12d221 cx=c_pps
+ a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8 a=iGHA9ds3AAAA:8
+ a=pax9_ZVbSW9G7Ic5URsA:9 a=nM-MV4yxpKKO9kiQg6Ot:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1OCBTYWx0ZWRfX0TLWAMkZMy1y
+ TpHOFEpBcYeX+XcPQ19YDoCaFBeUJKohQcyxs8udKO9Ut4heWDjo+WAdQb0rISuoGoyBoR/Bi0U
+ ICQNxWHBr8Fva+0K4gyD51XCA3CwlbiyJssJcvh/JrGIiTW6zh1NqXjgoEVnaBWQjTZ1ebphlOf
+ X1B3ysIo6gu+xo7H+mKUJUc7JvsfUUhBhcVXgj/mUXtSSiJJiIQdtGO8MWJ/uRhQ8uQEC2IedcY
+ x6tDy3LE3B7MFSo4TCFQbFx/EWo2dvYBengaMh0EQtJ8uY0EpwjNDmxVzbGcvQ870FPZ3GgqvNx
+ vyFFNwXvG+UH2uNijVQdrszntt66zi1pdgqv8/kHl22+TAwCgcDkLnrPJB/DOYsUS/Eaeg5jlNL
+ 6sVqACHMAzKq3b3tznpqsGwTAcJDJKtewq4AAcV8jJaUAielxUvsMdxV7nRU6ueCI0X6BF7TZiq
+ xcp4kYdrmU1pI2yqL6A==
+X-Proofpoint-ORIG-GUID: UH4LKUlK7XEmapQQ6poK_lECW-_qMeZv
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1OCBTYWx0ZWRfXzZ20wJrq/w1M
+ m6ylSqMzDduL97p3xMoWTbnH8yx0orT8gEVkPs3oQJGHpZnK4xzzqhSG1FnWfQwVqtoUoa9UoyH
+ YhKsvlbpKaCZFayAKgZBYVT09Zk1XHM=
+X-Proofpoint-GUID: UH4LKUlK7XEmapQQ6poK_lECW-_qMeZv
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 phishscore=0 lowpriorityscore=0
+ impostorscore=0 suspectscore=0 malwarescore=0 clxscore=1015 adultscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612040058
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 19:44:27 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252101
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 20:09:07 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252105
+Content-Type: text/plain; charset="utf-8"
 
---===============3534622817968469138==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+With root-only coldplug, the ESP can remain unprocessed until the real
+root coldplug, delaying systemd units that require it. Add an optional
+module selected by initramfs.esp-partlabel that validates the GPT type
+and vfat filesystem through udev before the shared queue wait.
 
-Hello,
-
-this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-xmltodict* to *1.0.6* has Succeeded.
-
-Next steps:
-    - apply the patch: git am 0001-python3-xmltodict-upgrade-1.0.4-1.0.6.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
-
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
-
-Please review the attached files for further information and build/update failures.
-Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
-
-Regards,
-The Upgrade Helper
-
--- >8 --
-From 0c3a7342f72ade247dd75d16169b9868736f3467 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 19:24:40 +0000
-Subject: [PATCH] python3-xmltodict: upgrade 1.0.4 -> 1.0.6
-
+AI-Generated: OpenAI Codex (GPT-6)
+Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
 ---
- .../{python3-xmltodict_1.0.4.bb => python3-xmltodict_1.0.6.bb}  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-xmltodict_1.0.4.bb => python3-xmltodict_1.0.6.bb} (82%)
+ meta/conf/distro/include/maintainers.inc      |  1 +
+ .../initramfs-module-earlyesp/earlyesp        | 54 +++++++++++++++++++
+ .../initramfs-module-earlyesp_1.0.bb          | 21 ++++++++
+ 3 files changed, 76 insertions(+)
+ create mode 100644 meta/recipes-core/initrdscripts/initramfs-module-earlyesp/earlyesp
+ create mode 100644 meta/recipes-core/initrdscripts/initramfs-module-earlyesp_1.0.bb
 
-diff --git a/meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb b/meta/recipes-devtools/python/python3-xmltodict_1.0.6.bb
-similarity index 82%
-rename from meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb
-rename to meta/recipes-devtools/python/python3-xmltodict_1.0.6.bb
-index fae85b583f..7cfd7cee2c 100644
---- a/meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb
-+++ b/meta/recipes-devtools/python/python3-xmltodict_1.0.6.bb
-@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/martinblech/xmltodict"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=01441d50dc74476db58a41ac10cb9fa2"
- 
--SRC_URI[sha256sum] = "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
-+SRC_URI[sha256sum] = "396182a5be302c02b50e7bc0f82bc08e12b82c351454318813cc4f1ce2a61c39"
- 
- CVE_PRODUCT = "xmltodict:xmltodict"
- 
+diff --git a/meta/conf/distro/include/maintainers.inc b/meta/conf/distro/include/maintainers.inc
+index 9b3011e61f..8b8e691ea8 100644
+--- a/meta/conf/distro/include/maintainers.inc
++++ b/meta/conf/distro/include/maintainers.inc
+@@ -287,6 +287,7 @@ RECIPE_MAINTAINER:pn-initramfs-live-install = "Unassigned <unassigned@yoctoproje
+ RECIPE_MAINTAINER:pn-initramfs-live-install-efi = "Unassigned <unassigned@yoctoproject.org>"
+ RECIPE_MAINTAINER:pn-initramfs-live-install-efi-testfs = "Unassigned <unassigned@yoctoproject.org>"
+ RECIPE_MAINTAINER:pn-initramfs-live-install-testfs = "Unassigned <unassigned@yoctoproject.org>"
++RECIPE_MAINTAINER:pn-initramfs-module-earlyesp = "Unassigned <unassigned@yoctoproject.org>"
+ RECIPE_MAINTAINER:pn-initramfs-module-install = "Unassigned <unassigned@yoctoproject.org>"
+ RECIPE_MAINTAINER:pn-initramfs-module-install-efi = "Unassigned <unassigned@yoctoproject.org>"
+ RECIPE_MAINTAINER:pn-initramfs-module-setup-live = "Unassigned <unassigned@yoctoproject.org>"
+diff --git a/meta/recipes-core/initrdscripts/initramfs-module-earlyesp/earlyesp b/meta/recipes-core/initrdscripts/initramfs-module-earlyesp/earlyesp
+new file mode 100644
+index 0000000000..578849f2cc
+--- /dev/null
++++ b/meta/recipes-core/initrdscripts/initramfs-module-earlyesp/earlyesp
+@@ -0,0 +1,54 @@
++#!/bin/sh
++# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++# SPDX-License-Identifier: MIT
++# Enable with initramfs.esp-partlabel=<GPT partition label>.
++
++earlyesp_enabled() {
++	earlyesp_label=${bootparam_initramfs_esp_partlabel:-off}
++	# Keep the label safe to embed literally in a udev rule.
++	case "$earlyesp_label" in
++		""|off|*[!A-Za-z0-9_.-]*) return 1 ;;
++	esac
++	[ "${#earlyesp_label}" -le 36 ]
++}
++
++earlyesp_trigger() {
++	if ! udevadm trigger --type=devices --action=add "$earlyesp_path"; then
++		msg "WARNING: Could not trigger early ESP processing; continuing normal boot."
++	fi
++	return 0
++}
++
++earlyesp_run() {
++	earlyesp_path=
++	# Read the kernel PARTNAME, without needing a udev database, filesystem
++	# scan, efivarfs mount or a fixed disk name.
++	for earlyesp_candidate in /sys/class/block/*; do
++		[ -r "$earlyesp_candidate/partition" ] || continue
++		[ -r "$earlyesp_candidate/uevent" ] || continue
++		earlyesp_candidate_label=
++		while IFS='=' read -r earlyesp_key earlyesp_value; do
++			[ "$earlyesp_key" = "PARTNAME" ] && earlyesp_candidate_label=$earlyesp_value
++		done < "$earlyesp_candidate/uevent"
++		[ "$earlyesp_candidate_label" = "$earlyesp_label" ] || continue
++		# Never choose an arbitrary disk when partition labels are duplicated.
++		[ -z "$earlyesp_path" ] || return 0
++		earlyesp_path=$earlyesp_candidate
++	done
++	[ -n "$earlyesp_path" ] || return 0
++
++	# Install before udevd starts so no rule reload is needed. /etc here
++	# belongs to the initramfs; only the resulting /run/udev state survives
++	# switch_root. Let blkid validate both the GPT type and filesystem.
++	mkdir -p /etc/udev/rules.d || return 0
++	if ! printf '%s\n' \
++		'ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", \' \
++		"ENV{PARTNAME}==\"$earlyesp_label\", \\" \
++		'ENV{ID_PART_ENTRY_TYPE}=="c12a7328-f81f-11d2-ba4b-00a0c93ec93b", \' \
++		'ENV{ID_FS_TYPE}=="vfat", TAG+="systemd"' \
++		> /etc/udev/rules.d/99-early-esp.rules; then
++		return 0
++	fi
++	# Enqueue the ESP before the udev module's existing coldplug wait.
++	add_udev_trigger_hook earlyesp_trigger
++}
+diff --git a/meta/recipes-core/initrdscripts/initramfs-module-earlyesp_1.0.bb b/meta/recipes-core/initrdscripts/initramfs-module-earlyesp_1.0.bb
+new file mode 100644
+index 0000000000..c46e834bdb
+--- /dev/null
++++ b/meta/recipes-core/initrdscripts/initramfs-module-earlyesp_1.0.bb
+@@ -0,0 +1,21 @@
++SUMMARY = "Prepare an EFI System Partition for systemd in initramfs"
++DESCRIPTION = "Optional initramfs-framework module that processes an EFI \
++System Partition selected by initramfs.esp-partlabel and tags it for \
++the real-root systemd manager."
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384361b4de20420"
++
++SRC_URI = "file://earlyesp"
++S = "${UNPACKDIR}"
++
++inherit features_check
++
++REQUIRED_DISTRO_FEATURES = "systemd"
++
++RDEPENDS:${PN} = "initramfs-module-udev util-linux-libblkid"
++
++do_install() {
++    install -D -m 0755 ${S}/earlyesp ${D}/init.d/00-earlyesp
++}
++
++FILES:${PN} = "/init.d/00-earlyesp"
 -- 
-2.47.1
+2.43.0
 
-
---===============3534622817968469138==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-python3-xmltodict-upgrade-1.0.4-1.0.6.patch"
-
-RnJvbSAwYzNhNzM0MmY3MmFkZTI0N2RkNzVkMTYxNjliOTg2ODczNmYzNDY3IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxOToyNDo0MCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
-dGhvbjMteG1sdG9kaWN0OiB1cGdyYWRlIDEuMC40IC0+IDEuMC42CgotLS0KIC4uLi97cHl0aG9u
-My14bWx0b2RpY3RfMS4wLjQuYmIgPT4gcHl0aG9uMy14bWx0b2RpY3RfMS4wLjYuYmJ9ICB8IDIg
-Ky0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1l
-IG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24ve3B5dGhvbjMteG1sdG9kaWN0XzEuMC40LmJi
-ID0+IHB5dGhvbjMteG1sdG9kaWN0XzEuMC42LmJifSAoODIlKQoKZGlmZiAtLWdpdCBhL21ldGEv
-cmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy14bWx0b2RpY3RfMS4wLjQuYmIgYi9tZXRh
-L3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMteG1sdG9kaWN0XzEuMC42LmJiCnNpbWls
-YXJpdHkgaW5kZXggODIlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24v
-cHl0aG9uMy14bWx0b2RpY3RfMS4wLjQuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1kZXZ0b29s
-cy9weXRob24vcHl0aG9uMy14bWx0b2RpY3RfMS4wLjYuYmIKaW5kZXggZmFlODViNTgzZi4uN2Nm
-ZDdjZWUyYyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24z
-LXhtbHRvZGljdF8xLjAuNC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5
-dGhvbjMteG1sdG9kaWN0XzEuMC42LmJiCkBAIC0zLDcgKzMsNyBAQCBIT01FUEFHRSA9ICJodHRw
-czovL2dpdGh1Yi5jb20vbWFydGluYmxlY2gveG1sdG9kaWN0IgogTElDRU5TRSA9ICJNSVQiCiBM
-SUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFO21kNT0wMTQ0MWQ1MGRjNzQ0NzZkYjU4
-YTQxYWMxMGNiOWZhMiIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjZkOTRjOWY4MzRkZDllNDQ1
-MTQxNjI3OTlkMzQ0ZDgxNWEzYTRmYWVjOTEzNzE3YTllY2JmYTViZTFiYjhlNjEiCitTUkNfVVJJ
-W3NoYTI1NnN1bV0gPSAiMzk2MTgyYTViZTMwMmMwMmI1MGU3YmMwZjgyYmMwOGUxMmI4MmMzNTE0
-NTQzMTg4MTNjYzRmMWNlMmE2MWMzOSIKIAogQ1ZFX1BST0RVQ1QgPSAieG1sdG9kaWN0OnhtbHRv
-ZGljdCIKIAotLSAKMi40Ny4xCgo=
-
---===============3534622817968469138==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
-
-packages/x86-64-v3-poky-linux/python3-xmltodict: SRC_URI changed from "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.0.4.tar.gz" to "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.0.6.tar.gz"
-packages/x86-64-v3-poky-linux/python3-xmltodict: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict: PV changed from "1.0.4" to "1.0.6"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PV changed from "1.0.4" to "1.0.6"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PV changed from "1.0.4" to "1.0.6"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PV changed from "1.0.4" to "1.0.6"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PV changed from "1.0.4" to "1.0.6"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 40114 to 63239 (+58%)
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: FILELIST: added "/usr/lib/python3-xmltodict/ptest/tests/test_comment_short_empty_elements.py"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PV changed from "1.0.4" to "1.0.6"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PV changed from "1.0.4" to "1.0.6"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PV changed from "1.0.4" to "1.0.6"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGSIZE changed from 67129 to 75200 (+12%)
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGV changed from 1.0.4 [default] to 1.0.6 [default]
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.0.6.dist-info, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.0.6.dist-info/licenses
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PV changed from "1.0.4" to "1.0.6"
-Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
-  /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.0.6.dist-info
-
---===============3534622817968469138==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 40114 to 63239 (+58%)
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: FILELIST: added "/usr/lib/python3-xmltodict/ptest/tests/test_comment_short_empty_elements.py"
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGSIZE changed from 67129 to 75200 (+12%)
-packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.0.6.dist-info, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.0.6.dist-info/licenses
-Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
-  /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.0.6.dist-info
-
---===============3534622817968469138==--
