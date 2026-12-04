@@ -1,41 +1,42 @@
-Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3175.1796407237584779216
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3179.1796407240729767982
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:00:51 -0800
+ Fri, 04 Dec 2026 10:00:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=UQ+qZ1YR;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=LzMYAjmI;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a2423751be-18a16f31-b273-4239-9a52-c1fc5809e05d-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=heZ8Vef5;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=hGXgRqkf;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a242375ba4-30598d25-3ceb-4710-9c20-0ca7a08b51f3-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796407251;
+	t=1796407254;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=bEf6Tzkgs70PhWgyXuOIkMFzhqKXmAdfMaFQZKQTW6A=;
-	b=UQ+qZ1YRtgQA6i2a1fE5OVnlhGjVvnOUw3JZGtb5i2/k8ME18DTHTJlk84khqOlb
-	MnfBcnPAXEdtugYfjStqLd2t1yA9RbeljxDaW90v8W7maA1OP8GxiwMe2J1GfUA7Wqe
-	c5zae51+p+8qDfFVSQJUyBCO7bKIfu7hkKpqI68o=
+	bh=/L/NgJ67z76qMZI17fDms3uMGIOlIrw5LR6wQWOVnxk=;
+	b=heZ8Vef5TeEJXmeWGZkOBrAmWRaho2aTKzEw8fX/LYTutzQErLWtSAw2onlIHY/y
+	BzHpWx1LzAs0K8GK4VjxWZHusqrWVZLysg8G7PX680dnO1i37zVew6Kl3nod7cIO1QR
+	dFjFtAPdmwrPe/U6cD4o1UzwRiy7+1Z53n1LPdUM=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407251;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407254;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=bEf6Tzkgs70PhWgyXuOIkMFzhqKXmAdfMaFQZKQTW6A=;
-	b=LzMYAjmIPQRjogpPS1aR3G3Ql5IKFdR69flwDqBjakkx6Qivy5o5XxQubH4PF4ho
-	XOk5jJfRncOFhQitPSTTtSavxaZwj9UqfEHZEQeEiYimNJ2Q4i/ZtMzMnkKUbv6igfY
-	Rmui3z62HFLLWYA0vFq67Ph0My3WxTZUEbmcjMys=
-Content-Type: multipart/mixed; boundary="===============2184799393134584168=="
+	bh=/L/NgJ67z76qMZI17fDms3uMGIOlIrw5LR6wQWOVnxk=;
+	b=hGXgRqkf1FCeJYzqSzUz9gku9ugqAQTQViJg7mJzscF1iKR9nTaWXZZjnIj8lWIe
+	tdi9Aoi4IviNzzPtMZBEnn9p8MjBVM2gMfr4znU1tVWTLcL4YuE4xt4t6eNqTXgBoko
+	WedWXIjIR9GPi63HN6a63i4dI5YeEVHwNKGdi8x0=
+Content-Type: multipart/mixed; boundary="===============4047474604884059163=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Sai Sireesha T <saisireesha.t@windriver.com>
+To: Ross Burton <ross.burton@arm.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] sysstat: upgrading to 12.8.1 SUCCEEDED
-Message-ID: <010101a2423751be-18a16f31-b273-4239-9a52-c1fc5809e05d-000000@us-west-2.amazonses.com>
-Date: Fri, 4 Dec 2026 18:00:51 +0000
+Subject: [AUH] vulkan-samples: upgrading to
+ 65d2ec562c5d34ab025e208b4588be102b9f86b7 FAILED
+Message-ID: <010101a242375ba4-30598d25-3ceb-4710-9c20-0ca7a08b51f3-000000@us-west-2.amazonses.com>
+Date: Fri, 4 Dec 2026 18:00:53 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.192
+X-SES-Outgoing: 2026.12.04-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252068
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252077
 
---===============2184799393134584168==
+--===============4047474604884059163==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +44,16 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *sysstat* to *12.8.1* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *vulkan-samples* to *65d2ec562c5d34ab025e208b4588be102b9f86b7* has Failed(do_compile).
+
+Detailed error information:
+
+do_compile failed
+
+
 
 Next steps:
-    - apply the patch: git am 0001-sysstat-upgrade-12.8.0-12.8.1.patch
+    - apply the patch: git am 0001-vulkan-samples-upgrade-to-latest-revision.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,239 +71,298 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 4c537d144bd1cb054bd70d07426bf6def11b6f21 Mon Sep 17 00:00:00 2001
+From 722a12d0b7761d99d535c83268676c260e19f748 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 15:35:13 +0000
-Subject: [PATCH] sysstat: upgrade 12.8.0 -> 12.8.1
+Date: Fri, 4 Dec 2026 16:21:41 +0000
+Subject: [PATCH] vulkan-samples: upgrade to latest revision
 
-2026/11/15: Version 12.8.1 - Sebastien Godard (sysstat <at> orange.fr)
+Fix resize handling in the dynamic fragment shading rate sample
+Limit line length in framework/core to 120.
+Clean up project solution structure
+Merge pull request #1606 from gpx1000/ci/clang-format-suggestions
+Make clang-format create a formatting patch and upload it as a suggested fix in
+a comment that the contributor can simply click a button to accept edits.
+Fix two broken links in the extension sample docs
+Reduce build times: break framework/apps dependency cycle and add shared PCH
+Fix tensor and data graph documentation links
+Add descriptive alt text to the mipmap generation sample images
+Update framework sample template
+Merge pull request #1596 from ARM-software/fix/antora-node-version
+Pin Node.js version for Antora documentation CI
+Add a check for full screen exclusive support to the GPU selection
+Load spirv in ShaderModule from data or file, instead of just file.
+Fix TOSA RESCALE operands in tensor image aliasing sample
+Resolve VVL error about wrong image layout in extensions sample
+dynamic_rendering_local_read.
+Unify vkb::VulkanException and vkb::common::HPPVulkanException into
+vkb::common::VulkanException<bindingType>
+Use textureLod instead of the texture
+Fix broken links in Tensor and Data Graph examples.
+Support Vulkan Loader and VVL on iOS Simulator for SDKs >= 1.4.357
+Remove unused PostProcessingComputePass
+upgrade clang-tools for CI
+Fix disabled FIFO latest ready mode in swapchain recreation
+Limit clang-tidy CI check to C/C++ source files
+Align all general DebugUtilsMessengerCallbacks as in hpp_hello_triangle.
+Fix acquire semaphore handling for suboptimal swapchains
+Fix usage of
+vkCreateDebugUtilsMessengerEXT/vk::Instance::createDebugUtilsMessengerEXT.
+Unify vkb::ShaderModule and vkb::core::HPPShaderModule into
+vkb::core::ShaderModule<bindingType>
+Use correct compile define
+Remove C++20 requirement
+Use correct regionCount Fixes #1581
+Fix GUI buffer update with deferred allocation
+Update assets submodule to include upstream additions
+Cleanup on debug callback.
+Refactor device extension handling
+Add a Gaussian Splat and octomap rendering sample
+Add sample demonstrating VK_EXT_layer_settings usage
+Change framework.lib from object to static lib.
+Adjust wording
+Add simple API sample for VK_EXT_present_timing.
+Add new sample for VK_EXT_descriptor_heap
+Limit number of columns in framework to 120
+Add a new sample for VK_EXT_device_fault
+add shader quad control sample demonstrating VK_KHR_shader_quad_control
+features.
+Move call to ApiVulkanSample::submit_frame to after submitting both graphics
+command buffers
+Unify vkb::PipelineState and vkb::rendering::HPPPipelineState into
+vkb::rendering::PipelineState<bindingType>
+Add VK_KHR_pipeline_binary sample
+Merge pull request #1551 from KhronosGroup/contributing/add-ai-block
+chore: Fix dates and reintroduce old style copyright
+chore: Updates to CONTRIBUTING.adoc - Remove old style Apache 2.0 headers in
+favour of SPDX headers - Update example headers to use new SPDX headers - Add
+Khronos copyright for 2026
+chore: Add AI-Assisted Contributions and fix CLA pre-disclosure
 ---
- .../0001-configure.in-remove-check-for-chkconfig.patch      | 6 +++---
- .../sysstat/{sysstat_12.8.0.bb => sysstat_12.8.1.bb}        | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
- rename meta/recipes-extended/sysstat/{sysstat_12.8.0.bb => sysstat_12.8.1.bb} (98%)
+ meta/recipes-graphics/vulkan/vulkan-samples_git.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove-check-for-chkconfig.patch b/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove-check-for-chkconfig.patch
-index 3bbf769929..ab2e50de2f 100644
---- a/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove-check-for-chkconfig.patch
-+++ b/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove-check-for-chkconfig.patch
-@@ -1,4 +1,4 @@
--From 7df414e3a4919d6bc68728ea593d00098ef1fc13 Mon Sep 17 00:00:00 2001
-+From 4b2f4f912ad300a50617ae77603718ee5069a4c7 Mon Sep 17 00:00:00 2001
- From: Wenlin Kang <wenlin.kang@windriver.com>
- Date: Tue, 5 Nov 2019 16:16:44 +0800
- Subject: [PATCH] configure.ac: remove check for chkconfig
-@@ -13,10 +13,10 @@ Signed-off-by: Wenlin Kang <wenlin.kang@windriver.com>
-  1 file changed, 2 insertions(+), 1 deletion(-)
+diff --git a/meta/recipes-graphics/vulkan/vulkan-samples_git.bb b/meta/recipes-graphics/vulkan/vulkan-samples_git.bb
+index 3d965ff22e..296d3d7527 100644
+--- a/meta/recipes-graphics/vulkan/vulkan-samples_git.bb
++++ b/meta/recipes-graphics/vulkan/vulkan-samples_git.bb
+@@ -9,7 +9,7 @@ SRC_URI = "gitsm://github.com/KhronosGroup/Vulkan-Samples.git;branch=main;protoc
+            "
  
- diff --git a/configure.ac b/configure.ac
--index 17507ea9..a08d717b 100644
-+index 834ec262..d47e11e2 100644
- --- a/configure.ac
- +++ b/configure.ac
--@@ -42,7 +42,8 @@ AC_SUBST(VER_JSON)
-+@@ -44,7 +44,8 @@ AC_SUBST(VER_NDJSON)
-  AC_SUBST(VER_XML)
-  
-  AC_PATH_PROG(PATH_CP, cp)
-diff --git a/meta/recipes-extended/sysstat/sysstat_12.8.0.bb b/meta/recipes-extended/sysstat/sysstat_12.8.1.bb
-similarity index 98%
-rename from meta/recipes-extended/sysstat/sysstat_12.8.0.bb
-rename to meta/recipes-extended/sysstat/sysstat_12.8.1.bb
-index d5a9b48491..eabc87aa88 100644
---- a/meta/recipes-extended/sysstat/sysstat_12.8.0.bb
-+++ b/meta/recipes-extended/sysstat/sysstat_12.8.1.bb
-@@ -12,7 +12,7 @@ SRC_URI = "git://github.com/sysstat/sysstat.git;protocol=https;branch=master;tag
+ UPSTREAM_CHECK_COMMITS = "1"
+-SRCREV = "383471195757abdd43339c464db60449619d4f84"
++SRCREV = "65d2ec562c5d34ab025e208b4588be102b9f86b7"
  
- LIC_FILES_CHKSUM = "file://COPYING;md5=a23a74b3f4caf9616230789d94217acb"
- 
--SRCREV = "ffabe8175aa9a7aa056380c66ed3648e50c1967d"
-+SRCREV = "a0929c04249a015a924399e87a3fd06045d81846"
- 
- DEPENDS += "base-passwd xz-native"
+ UPSTREAM_CHECK_GITTAGREGEX = "These are not the releases you're looking for"
  
 -- 
 2.47.1
 
 
---===============2184799393134584168==
+--===============4047474604884059163==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
+
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2021 targets, 42 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-d6618779e99a443fe04cdd9977d05ec52646e4c0"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:d6618779e99a443fe04cdd9977d05ec52646e4c0"
+meta-yocto-bsp       
+meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 58 Local 47 Mirrors 0 Missed 11 Current 314 (81% match, 97% complete)
+done.
+Removing 8 stale sstate objects for arch x86-64-v3...done.
+Removing 1 stale sstate objects for arch qemux86_64...done.
+NOTE: Executing Tasks
+NOTE: Setscene tasks completed
+NOTE: Running task 890 of 1009 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-samples_git.bb:do_fetch)
+NOTE: recipe vulkan-samples-git-r0: task do_fetch: Started
+WARNING: vulkan-samples-git-r0 do_fetch: Failed to fetch URL gitsm://github.com/KhronosGroup/Vulkan-Samples-Assets;protocol=https;name=assets;subpath=assets;nobranch=1;lfs=0;bareclone=1;nobranch=1, attempting MIRRORS if available
+WARNING: vulkan-samples-git-r0 do_fetch: Failed to fetch URL gitsm://github.com/KhronosGroup/Vulkan-Samples.git;branch=main;protocol=https;lfs=0, attempting MIRRORS if available
+NOTE: recipe vulkan-samples-git-r0: task do_fetch: Failed
+NOTE: Tasks Summary: Attempted 990 tasks of which 989 didn't need to be rerun and 1 failed.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261204162118.txt
+You can send the errors to a reports server by running:
+  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261204162118.txt [-s server]
+NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
+
+Summary: 1 task failed:
+  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-samples_git.bb:do_fetch
+    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-samples/git/temp/log.do_fetch.452472
+Summary: There were 2 WARNING messages.
+Summary: There were 4 ERROR messages, returning a non-zero exit code.
+ERROR: vulkan-samples-git-r0 do_fetch: Fetcher failure: Unable to find revision 2e79ef91d398fc2c50f1802cf94a842a01e9f964 in branch  even from upstream
+ERROR: vulkan-samples-git-r0 do_fetch: gitsm: submodule download failed: FetchError Fetcher failure for URL: 'gitsm://github.com/KhronosGroup/Vulkan-Samples-Assets;protocol=https;name=assets;subpath=assets;nobranch=1;lfs=0;bareclone=1;nobranch=1'. Unable to fetch URL from any source.
+ERROR: vulkan-samples-git-r0 do_fetch: Fetcher failure for URL: 'gitsm://github.com/KhronosGroup/Vulkan-Samples-Assets;protocol=https;name=assets;subpath=assets;nobranch=1;lfs=0;bareclone=1;nobranch=1'. Unable to fetch URL from any source.
+ERROR: vulkan-samples-git-r0 do_fetch: Bitbake Fetcher Error: FetchError('Unable to fetch URL from any source.', 'gitsm://github.com/KhronosGroup/Vulkan-Samples.git;branch=main;protocol=https;lfs=0')
+ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-samples/git/temp/log.do_fetch.452472
+ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-samples_git.bb:do_fetch) failed with exit code '1'
+
+--===============4047474604884059163==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="vulkan-samples-changelog.txt"
+
+Fix resize handling in the dynamic fragment shading rate sample
+Limit line length in framework/core to 120.
+Clean up project solution structure
+Merge pull request #1606 from gpx1000/ci/clang-format-suggestions
+Make clang-format create a formatting patch and upload it as a suggested fix in
+a comment that the contributor can simply click a button to accept edits.
+Fix two broken links in the extension sample docs
+Reduce build times: break framework/apps dependency cycle and add shared PCH
+Fix tensor and data graph documentation links
+Add descriptive alt text to the mipmap generation sample images
+Update framework sample template
+Merge pull request #1596 from ARM-software/fix/antora-node-version
+Pin Node.js version for Antora documentation CI
+Add a check for full screen exclusive support to the GPU selection
+Load spirv in ShaderModule from data or file, instead of just file.
+Fix TOSA RESCALE operands in tensor image aliasing sample
+Resolve VVL error about wrong image layout in extensions sample
+dynamic_rendering_local_read.
+Unify vkb::VulkanException and vkb::common::HPPVulkanException into
+vkb::common::VulkanException<bindingType>
+Use textureLod instead of the texture
+Fix broken links in Tensor and Data Graph examples.
+Support Vulkan Loader and VVL on iOS Simulator for SDKs >= 1.4.357
+Remove unused PostProcessingComputePass
+upgrade clang-tools for CI
+Fix disabled FIFO latest ready mode in swapchain recreation
+Limit clang-tidy CI check to C/C++ source files
+Align all general DebugUtilsMessengerCallbacks as in hpp_hello_triangle.
+Fix acquire semaphore handling for suboptimal swapchains
+Fix usage of
+vkCreateDebugUtilsMessengerEXT/vk::Instance::createDebugUtilsMessengerEXT.
+Unify vkb::ShaderModule and vkb::core::HPPShaderModule into
+vkb::core::ShaderModule<bindingType>
+Use correct compile define
+Remove C++20 requirement
+Use correct regionCount Fixes #1581
+Fix GUI buffer update with deferred allocation
+Update assets submodule to include upstream additions
+Cleanup on debug callback.
+Refactor device extension handling
+Add a Gaussian Splat and octomap rendering sample
+Add sample demonstrating VK_EXT_layer_settings usage
+Change framework.lib from object to static lib.
+Adjust wording
+Add simple API sample for VK_EXT_present_timing.
+Add new sample for VK_EXT_descriptor_heap
+Limit number of columns in framework to 120
+Add a new sample for VK_EXT_device_fault
+add shader quad control sample demonstrating VK_KHR_shader_quad_control
+features.
+Move call to ApiVulkanSample::submit_frame to after submitting both graphics
+command buffers
+Unify vkb::PipelineState and vkb::rendering::HPPPipelineState into
+vkb::rendering::PipelineState<bindingType>
+Add VK_KHR_pipeline_binary sample
+Merge pull request #1551 from KhronosGroup/contributing/add-ai-block
+chore: Fix dates and reintroduce old style copyright
+chore: Updates to CONTRIBUTING.adoc - Remove old style Apache 2.0 headers in
+favour of SPDX headers - Update example headers to use new SPDX headers - Add
+Khronos copyright for 2026
+chore: Add AI-Assisted Contributions and fix CLA pre-disclosure
+
+--===============4047474604884059163==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-sysstat-upgrade-12.8.0-12.8.1.patch"
+ filename="0001-vulkan-samples-upgrade-to-latest-revision.patch"
 
-RnJvbSA0YzUzN2QxNDRiZDFjYjA1NGJkNzBkMDc0MjZiZjZkZWYxMWI2ZjIxIE1vbiBTZXAgMTcg
+RnJvbSA3MjJhMTJkMGI3NzYxZDk5ZDUzNWM4MzI2ODY3NmMyNjBlMTlmNzQ4IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxNTozNToxMyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHN5
-c3N0YXQ6IHVwZ3JhZGUgMTIuOC4wIC0+IDEyLjguMQoKMjAyNi8xMS8xNTogVmVyc2lvbiAxMi44
-LjEgLSBTZWJhc3RpZW4gR29kYXJkIChzeXNzdGF0IDxhdD4gb3JhbmdlLmZyKQotLS0KIC4uLi8w
-MDAxLWNvbmZpZ3VyZS5pbi1yZW1vdmUtY2hlY2stZm9yLWNoa2NvbmZpZy5wYXRjaCAgICAgIHwg
-NiArKystLS0KIC4uLi9zeXNzdGF0L3tzeXNzdGF0XzEyLjguMC5iYiA9PiBzeXNzdGF0XzEyLjgu
-MS5iYn0gICAgICAgIHwgMiArLQogMiBmaWxlcyBjaGFuZ2VkLCA0IGluc2VydGlvbnMoKyksIDQg
-ZGVsZXRpb25zKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWV4dGVuZGVkL3N5c3N0YXQve3N5c3N0
-YXRfMTIuOC4wLmJiID0+IHN5c3N0YXRfMTIuOC4xLmJifSAoOTglKQoKZGlmZiAtLWdpdCBhL21l
-dGEvcmVjaXBlcy1leHRlbmRlZC9zeXNzdGF0L3N5c3N0YXQvMDAwMS1jb25maWd1cmUuaW4tcmVt
-b3ZlLWNoZWNrLWZvci1jaGtjb25maWcucGF0Y2ggYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvc3lz
-c3RhdC9zeXNzdGF0LzAwMDEtY29uZmlndXJlLmluLXJlbW92ZS1jaGVjay1mb3ItY2hrY29uZmln
-LnBhdGNoCmluZGV4IDNiYmY3Njk5MjkuLmFiMmU1MGRlMmYgMTAwNjQ0Ci0tLSBhL21ldGEvcmVj
-aXBlcy1leHRlbmRlZC9zeXNzdGF0L3N5c3N0YXQvMDAwMS1jb25maWd1cmUuaW4tcmVtb3ZlLWNo
-ZWNrLWZvci1jaGtjb25maWcucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWV4dGVuZGVkL3N5c3N0
-YXQvc3lzc3RhdC8wMDAxLWNvbmZpZ3VyZS5pbi1yZW1vdmUtY2hlY2stZm9yLWNoa2NvbmZpZy5w
-YXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gN2RmNDE0ZTNhNDkxOWQ2YmM2ODcyOGVhNTkzZDAw
-MDk4ZWYxZmMxMyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gNGIyZjRmOTEyYWQzMDBh
-NTA2MTdhZTc3NjAzNzE4ZWU1MDY5YTRjNyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206
-IFdlbmxpbiBLYW5nIDx3ZW5saW4ua2FuZ0B3aW5kcml2ZXIuY29tPgogRGF0ZTogVHVlLCA1IE5v
-diAyMDE5IDE2OjE2OjQ0ICswODAwCiBTdWJqZWN0OiBbUEFUQ0hdIGNvbmZpZ3VyZS5hYzogcmVt
-b3ZlIGNoZWNrIGZvciBjaGtjb25maWcKQEAgLTEzLDEwICsxMywxMCBAQCBTaWduZWQtb2ZmLWJ5
-OiBXZW5saW4gS2FuZyA8d2VubGluLmthbmdAd2luZHJpdmVyLmNvbT4KICAxIGZpbGUgY2hhbmdl
-ZCwgMiBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCiAKIGRpZmYgLS1naXQgYS9jb25maWd1
-cmUuYWMgYi9jb25maWd1cmUuYWMKLWluZGV4IDE3NTA3ZWE5Li5hMDhkNzE3YiAxMDA2NDQKK2lu
-ZGV4IDgzNGVjMjYyLi5kNDdlMTFlMiAxMDA2NDQKIC0tLSBhL2NvbmZpZ3VyZS5hYwogKysrIGIv
-Y29uZmlndXJlLmFjCi1AQCAtNDIsNyArNDIsOCBAQCBBQ19TVUJTVChWRVJfSlNPTikKK0BAIC00
-NCw3ICs0NCw4IEBAIEFDX1NVQlNUKFZFUl9OREpTT04pCiAgQUNfU1VCU1QoVkVSX1hNTCkKICAK
-ICBBQ19QQVRIX1BST0coUEFUSF9DUCwgY3ApCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZXh0
-ZW5kZWQvc3lzc3RhdC9zeXNzdGF0XzEyLjguMC5iYiBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9z
-eXNzdGF0L3N5c3N0YXRfMTIuOC4xLmJiCnNpbWlsYXJpdHkgaW5kZXggOTglCnJlbmFtZSBmcm9t
-IG1ldGEvcmVjaXBlcy1leHRlbmRlZC9zeXNzdGF0L3N5c3N0YXRfMTIuOC4wLmJiCnJlbmFtZSB0
-byBtZXRhL3JlY2lwZXMtZXh0ZW5kZWQvc3lzc3RhdC9zeXNzdGF0XzEyLjguMS5iYgppbmRleCBk
-NWE5YjQ4NDkxLi5lYWJjODdhYTg4IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQv
-c3lzc3RhdC9zeXNzdGF0XzEyLjguMC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvc3lz
-c3RhdC9zeXNzdGF0XzEyLjguMS5iYgpAQCAtMTIsNyArMTIsNyBAQCBTUkNfVVJJID0gImdpdDov
-L2dpdGh1Yi5jb20vc3lzc3RhdC9zeXNzdGF0LmdpdDtwcm90b2NvbD1odHRwczticmFuY2g9bWFz
-dGVyO3RhZwogCiBMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9DT1BZSU5HO21kNT1hMjNhNzRi
-M2Y0Y2FmOTYxNjIzMDc4OWQ5NDIxN2FjYiIKIAotU1JDUkVWID0gImZmYWJlODE3NWFhOWE3YWEw
-NTYzODBjNjZlZDM2NDhlNTBjMTk2N2QiCitTUkNSRVYgPSAiYTA5MjljMDQyNDlhMDE1YTkyNDM5
-OWU4N2EzZmQwNjA0NWQ4MTg0NiIKIAogREVQRU5EUyArPSAiYmFzZS1wYXNzd2QgeHotbmF0aXZl
-IgogCi0tIAoyLjQ3LjEKCg==
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxNjoyMTo0MSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHZ1
+bGthbi1zYW1wbGVzOiB1cGdyYWRlIHRvIGxhdGVzdCByZXZpc2lvbgoKRml4IHJlc2l6ZSBoYW5k
+bGluZyBpbiB0aGUgZHluYW1pYyBmcmFnbWVudCBzaGFkaW5nIHJhdGUgc2FtcGxlCkxpbWl0IGxp
+bmUgbGVuZ3RoIGluIGZyYW1ld29yay9jb3JlIHRvIDEyMC4KQ2xlYW4gdXAgcHJvamVjdCBzb2x1
+dGlvbiBzdHJ1Y3R1cmUKTWVyZ2UgcHVsbCByZXF1ZXN0ICMxNjA2IGZyb20gZ3B4MTAwMC9jaS9j
+bGFuZy1mb3JtYXQtc3VnZ2VzdGlvbnMKTWFrZSBjbGFuZy1mb3JtYXQgY3JlYXRlIGEgZm9ybWF0
+dGluZyBwYXRjaCBhbmQgdXBsb2FkIGl0IGFzIGEgc3VnZ2VzdGVkIGZpeCBpbgphIGNvbW1lbnQg
+dGhhdCB0aGUgY29udHJpYnV0b3IgY2FuIHNpbXBseSBjbGljayBhIGJ1dHRvbiB0byBhY2NlcHQg
+ZWRpdHMuCkZpeCB0d28gYnJva2VuIGxpbmtzIGluIHRoZSBleHRlbnNpb24gc2FtcGxlIGRvY3MK
+UmVkdWNlIGJ1aWxkIHRpbWVzOiBicmVhayBmcmFtZXdvcmsvYXBwcyBkZXBlbmRlbmN5IGN5Y2xl
+IGFuZCBhZGQgc2hhcmVkIFBDSApGaXggdGVuc29yIGFuZCBkYXRhIGdyYXBoIGRvY3VtZW50YXRp
+b24gbGlua3MKQWRkIGRlc2NyaXB0aXZlIGFsdCB0ZXh0IHRvIHRoZSBtaXBtYXAgZ2VuZXJhdGlv
+biBzYW1wbGUgaW1hZ2VzClVwZGF0ZSBmcmFtZXdvcmsgc2FtcGxlIHRlbXBsYXRlCk1lcmdlIHB1
+bGwgcmVxdWVzdCAjMTU5NiBmcm9tIEFSTS1zb2Z0d2FyZS9maXgvYW50b3JhLW5vZGUtdmVyc2lv
+bgpQaW4gTm9kZS5qcyB2ZXJzaW9uIGZvciBBbnRvcmEgZG9jdW1lbnRhdGlvbiBDSQpBZGQgYSBj
+aGVjayBmb3IgZnVsbCBzY3JlZW4gZXhjbHVzaXZlIHN1cHBvcnQgdG8gdGhlIEdQVSBzZWxlY3Rp
+b24KTG9hZCBzcGlydiBpbiBTaGFkZXJNb2R1bGUgZnJvbSBkYXRhIG9yIGZpbGUsIGluc3RlYWQg
+b2YganVzdCBmaWxlLgpGaXggVE9TQSBSRVNDQUxFIG9wZXJhbmRzIGluIHRlbnNvciBpbWFnZSBh
+bGlhc2luZyBzYW1wbGUKUmVzb2x2ZSBWVkwgZXJyb3IgYWJvdXQgd3JvbmcgaW1hZ2UgbGF5b3V0
+IGluIGV4dGVuc2lvbnMgc2FtcGxlCmR5bmFtaWNfcmVuZGVyaW5nX2xvY2FsX3JlYWQuClVuaWZ5
+IHZrYjo6VnVsa2FuRXhjZXB0aW9uIGFuZCB2a2I6OmNvbW1vbjo6SFBQVnVsa2FuRXhjZXB0aW9u
+IGludG8KdmtiOjpjb21tb246OlZ1bGthbkV4Y2VwdGlvbjxiaW5kaW5nVHlwZT4KVXNlIHRleHR1
+cmVMb2QgaW5zdGVhZCBvZiB0aGUgdGV4dHVyZQpGaXggYnJva2VuIGxpbmtzIGluIFRlbnNvciBh
+bmQgRGF0YSBHcmFwaCBleGFtcGxlcy4KU3VwcG9ydCBWdWxrYW4gTG9hZGVyIGFuZCBWVkwgb24g
+aU9TIFNpbXVsYXRvciBmb3IgU0RLcyA+PSAxLjQuMzU3ClJlbW92ZSB1bnVzZWQgUG9zdFByb2Nl
+c3NpbmdDb21wdXRlUGFzcwp1cGdyYWRlIGNsYW5nLXRvb2xzIGZvciBDSQpGaXggZGlzYWJsZWQg
+RklGTyBsYXRlc3QgcmVhZHkgbW9kZSBpbiBzd2FwY2hhaW4gcmVjcmVhdGlvbgpMaW1pdCBjbGFu
+Zy10aWR5IENJIGNoZWNrIHRvIEMvQysrIHNvdXJjZSBmaWxlcwpBbGlnbiBhbGwgZ2VuZXJhbCBE
+ZWJ1Z1V0aWxzTWVzc2VuZ2VyQ2FsbGJhY2tzIGFzIGluIGhwcF9oZWxsb190cmlhbmdsZS4KRml4
+IGFjcXVpcmUgc2VtYXBob3JlIGhhbmRsaW5nIGZvciBzdWJvcHRpbWFsIHN3YXBjaGFpbnMKRml4
+IHVzYWdlIG9mCnZrQ3JlYXRlRGVidWdVdGlsc01lc3NlbmdlckVYVC92azo6SW5zdGFuY2U6OmNy
+ZWF0ZURlYnVnVXRpbHNNZXNzZW5nZXJFWFQuClVuaWZ5IHZrYjo6U2hhZGVyTW9kdWxlIGFuZCB2
+a2I6OmNvcmU6OkhQUFNoYWRlck1vZHVsZSBpbnRvCnZrYjo6Y29yZTo6U2hhZGVyTW9kdWxlPGJp
+bmRpbmdUeXBlPgpVc2UgY29ycmVjdCBjb21waWxlIGRlZmluZQpSZW1vdmUgQysrMjAgcmVxdWly
+ZW1lbnQKVXNlIGNvcnJlY3QgcmVnaW9uQ291bnQgRml4ZXMgIzE1ODEKRml4IEdVSSBidWZmZXIg
+dXBkYXRlIHdpdGggZGVmZXJyZWQgYWxsb2NhdGlvbgpVcGRhdGUgYXNzZXRzIHN1Ym1vZHVsZSB0
+byBpbmNsdWRlIHVwc3RyZWFtIGFkZGl0aW9ucwpDbGVhbnVwIG9uIGRlYnVnIGNhbGxiYWNrLgpS
+ZWZhY3RvciBkZXZpY2UgZXh0ZW5zaW9uIGhhbmRsaW5nCkFkZCBhIEdhdXNzaWFuIFNwbGF0IGFu
+ZCBvY3RvbWFwIHJlbmRlcmluZyBzYW1wbGUKQWRkIHNhbXBsZSBkZW1vbnN0cmF0aW5nIFZLX0VY
+VF9sYXllcl9zZXR0aW5ncyB1c2FnZQpDaGFuZ2UgZnJhbWV3b3JrLmxpYiBmcm9tIG9iamVjdCB0
+byBzdGF0aWMgbGliLgpBZGp1c3Qgd29yZGluZwpBZGQgc2ltcGxlIEFQSSBzYW1wbGUgZm9yIFZL
+X0VYVF9wcmVzZW50X3RpbWluZy4KQWRkIG5ldyBzYW1wbGUgZm9yIFZLX0VYVF9kZXNjcmlwdG9y
+X2hlYXAKTGltaXQgbnVtYmVyIG9mIGNvbHVtbnMgaW4gZnJhbWV3b3JrIHRvIDEyMApBZGQgYSBu
+ZXcgc2FtcGxlIGZvciBWS19FWFRfZGV2aWNlX2ZhdWx0CmFkZCBzaGFkZXIgcXVhZCBjb250cm9s
+IHNhbXBsZSBkZW1vbnN0cmF0aW5nIFZLX0tIUl9zaGFkZXJfcXVhZF9jb250cm9sCmZlYXR1cmVz
+LgpNb3ZlIGNhbGwgdG8gQXBpVnVsa2FuU2FtcGxlOjpzdWJtaXRfZnJhbWUgdG8gYWZ0ZXIgc3Vi
+bWl0dGluZyBib3RoIGdyYXBoaWNzCmNvbW1hbmQgYnVmZmVycwpVbmlmeSB2a2I6OlBpcGVsaW5l
+U3RhdGUgYW5kIHZrYjo6cmVuZGVyaW5nOjpIUFBQaXBlbGluZVN0YXRlIGludG8KdmtiOjpyZW5k
+ZXJpbmc6OlBpcGVsaW5lU3RhdGU8YmluZGluZ1R5cGU+CkFkZCBWS19LSFJfcGlwZWxpbmVfYmlu
+YXJ5IHNhbXBsZQpNZXJnZSBwdWxsIHJlcXVlc3QgIzE1NTEgZnJvbSBLaHJvbm9zR3JvdXAvY29u
+dHJpYnV0aW5nL2FkZC1haS1ibG9jawpjaG9yZTogRml4IGRhdGVzIGFuZCByZWludHJvZHVjZSBv
+bGQgc3R5bGUgY29weXJpZ2h0CmNob3JlOiBVcGRhdGVzIHRvIENPTlRSSUJVVElORy5hZG9jIC0g
+UmVtb3ZlIG9sZCBzdHlsZSBBcGFjaGUgMi4wIGhlYWRlcnMgaW4KZmF2b3VyIG9mIFNQRFggaGVh
+ZGVycyAtIFVwZGF0ZSBleGFtcGxlIGhlYWRlcnMgdG8gdXNlIG5ldyBTUERYIGhlYWRlcnMgLSBB
+ZGQKS2hyb25vcyBjb3B5cmlnaHQgZm9yIDIwMjYKY2hvcmU6IEFkZCBBSS1Bc3Npc3RlZCBDb250
+cmlidXRpb25zIGFuZCBmaXggQ0xBIHByZS1kaXNjbG9zdXJlCi0tLQogbWV0YS9yZWNpcGVzLWdy
+YXBoaWNzL3Z1bGthbi92dWxrYW4tc2FtcGxlc19naXQuYmIgfCAyICstCiAxIGZpbGUgY2hhbmdl
+ZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lw
+ZXMtZ3JhcGhpY3MvdnVsa2FuL3Z1bGthbi1zYW1wbGVzX2dpdC5iYiBiL21ldGEvcmVjaXBlcy1n
+cmFwaGljcy92dWxrYW4vdnVsa2FuLXNhbXBsZXNfZ2l0LmJiCmluZGV4IDNkOTY1ZmYyMmUuLjI5
+NmQzZDc1MjcgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2Fu
+LXNhbXBsZXNfZ2l0LmJiCisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2Fu
+LXNhbXBsZXNfZ2l0LmJiCkBAIC05LDcgKzksNyBAQCBTUkNfVVJJID0gImdpdHNtOi8vZ2l0aHVi
+LmNvbS9LaHJvbm9zR3JvdXAvVnVsa2FuLVNhbXBsZXMuZ2l0O2JyYW5jaD1tYWluO3Byb3RvYwog
+ICAgICAgICAgICAiCiAKIFVQU1RSRUFNX0NIRUNLX0NPTU1JVFMgPSAiMSIKLVNSQ1JFViA9ICIz
+ODM0NzExOTU3NTdhYmRkNDMzMzljNDY0ZGI2MDQ0OTYxOWQ0Zjg0IgorU1JDUkVWID0gIjY1ZDJl
+YzU2MmM1ZDM0YWIwMjVlMjA4YjQ1ODhiZTEwMmI5Zjg2YjciCiAKIFVQU1RSRUFNX0NIRUNLX0dJ
+VFRBR1JFR0VYID0gIlRoZXNlIGFyZSBub3QgdGhlIHJlbGVhc2VzIHlvdSdyZSBsb29raW5nIGZv
+ciIKIAotLSAKMi40Ny4xCgo=
 
---===============2184799393134584168==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="sysstat-changelog.txt"
-
-2026/11/15: Version 12.8.1 - Sebastien Godard (sysstat <at> orange.fr)
-
---===============2184799393134584168==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
-
-packages/x86-64-v3-poky-linux/sysstat: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat: SRC_URI changed from "git://github.com/sysstat/sysstat.git;protocol=https;branch=master;tag=v12.8.0 file://99_sysstat file://sysstat.service file://0001-configure.in-remove-check-for-chkconfig.patch" to "git://github.com/sysstat/sysstat.git;protocol=https;branch=master;tag=v12.8.1 file://99_sysstat file://sysstat.service file://0001-configure.in-remove-check-for-chkconfig.patch"
-packages/x86-64-v3-poky-linux/sysstat: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-dbg: PKGSIZE changed from 2842000 to 2870552 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-dbg: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-dbg: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-dev: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-dev: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-doc: PKGSIZE changed from 268643 to 271126 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-doc: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-doc: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-af: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-af: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-be: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-be: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-cs: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-cs: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-da: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-da: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-de: PKGSIZE changed from 16005 to 16232 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-de: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-de: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-eo: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-eo: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-es: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-es: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-eu: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-eu: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-fi: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-fi: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-fr: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-fr: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-fur: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-fur: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-gl: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-gl: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-hr: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-hr: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-hu: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-hu: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-id: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-id: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-it: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-it: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ja: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ja: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ka: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ka: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ko: PKGSIZE changed from 16208 to 16445 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ko: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ko: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ky: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ky: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-lv: PKGSIZE changed from 15989 to 16278 (+2%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-lv: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-lv: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-mt: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-mt: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-nb: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-nb: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-nl: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-nl: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-nn: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-nn: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-pl: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-pl: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-pt-br: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-pt-br: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-pt: PKGSIZE changed from 16367 to 16536 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-pt: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-pt: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ro: PKGSIZE changed from 16755 to 16979 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ro: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ro: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ru: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-ru: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-sk: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-sk: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-sr: PKGSIZE changed from 19185 to 19245 (+0%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-sr: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-sr: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-sv: PKGSIZE changed from 15649 to 15851 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-sv: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-sv: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-tr: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-tr: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-uk: PKGSIZE changed from 19949 to 20191 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-uk: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-uk: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-vi: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-vi: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-zh-cn: PKGSIZE changed from 15221 to 15548 (+2%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-zh-cn: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-zh-cn: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-zh-tw: PKGSIZE changed from 5504 to 15205 (+176%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-zh-tw: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-zh-tw: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-src: PKGSIZE changed from 1986033 to 2004707 (+1%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat-src: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-src: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat-src: FILELIST: directory renamed /usr/src/debug/sysstat/12.8.0 -> /usr/src/debug/sysstat/12.8.1
-packages/x86-64-v3-poky-linux/sysstat/sysstat-staticdev: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat-staticdev: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-packages/x86-64-v3-poky-linux/sysstat/sysstat: PKGSIZE changed from 1087227 to 1103611 (+2%)
-packages/x86-64-v3-poky-linux/sysstat/sysstat: PV changed from "12.8.0" to "12.8.1"
-packages/x86-64-v3-poky-linux/sysstat/sysstat: PKGV changed from 12.8.0 [default] to 12.8.1 [default]
-
---===============2184799393134584168==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/sysstat/sysstat-locale-zh-tw: PKGSIZE changed from 5504 to 15205 (+176%)
-
---===============2184799393134584168==--
+--===============4047474604884059163==--
