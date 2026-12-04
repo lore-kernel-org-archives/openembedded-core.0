@@ -1,233 +1,87 @@
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8848.1796393009269182325
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8865.1796393533678190482
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 06:03:29 -0800
+ Fri, 04 Dec 2026 06:12:13 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=oHxdTRzE;
- spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E64E814BF
-	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 06:03:25 -0800 (PST)
-Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 5BCA13F86F
-	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 06:03:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796393008; bh=OsccLzUvCaQjlKklNtBU9BmRuypbkAGkOa2diWul+Ls=;
-	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=oHxdTRzEPLyctLFjAVoDijt643JzpdNmX4eu/G6lo27IdCMamwFYlp6Mu4bai00sN
-	 aNx9iqIateDxSXLjtrmS/dHpXeo9M/OpuyOX0xN8D0Me6i+mJGQbDsahEKWBiKvymT
-	 uuI/gk4Rmg65iuk4xvqrt9pV+W15q3I7PaQ2RU70=
-From: Ross Burton <ross.burton@arm.com>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH v2 3/4] pipewire: rewrite dynamic packaging
-Date: Fri,  4 Dec 2026 14:03:24 +0000
-Message-ID: <20261204140325.593111-3-ross.burton@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204140325.593111-1-ross.burton@arm.com>
-References: <20261204140325.593111-1-ross.burton@arm.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=i4Wc1ITJ;
+ spf=pass (domain: gmail.com, ip: 209.85.221.46, mailfrom: stondo@gmail.com)
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a9be758734so856050f8f.1
+        for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 06:12:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796393532; x=1796998332; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p3LtFqd6tz82XL0wAaIO9cQMmMNz6blaF8rK9QDom3g=;
+        b=i4Wc1ITJbmEc1ZpszO8tO+/GnVIDPsfYXDUIqviov+OppMSuBnMbM2ZS+eelC+W+oz
+         k+bA2ldV959f//lgObJhOmvrQ0a+iJc/XZf9J1miv45vFpOB6YraH+RO4pgUzW7UXtWh
+         m1oZf7glVtUXkz4PlkcFvnPgkFhUiurCAwRuOAMqJsTuE2JLIiROAgawR52PpYKbkhgC
+         4PEmQV/Rx6893lcGHoAGSj8eJunVrp2LvcFB3mS78maXoTvGOR9XrPv1A4Ct0F7Z43ae
+         /ZQk/aehtm3XLdBwvRLQVf8UcwPqHZqYwU+oX14XWoeQ34fgxkMkwQ130yvsypVnctCr
+         nuPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796393532; x=1796998332;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p3LtFqd6tz82XL0wAaIO9cQMmMNz6blaF8rK9QDom3g=;
+        b=oAjh3dmF/B/e87N1cU7MStPyQMCyqS4tfmUgiQafnfdhkztQWvPYNkXtveB7INemLG
+         V//hLPWx4VhPy6AjGb74KJUiR5wI9r+KZAga6zfBQnisZ7Xq20VtDFlr93rAwGBzxp1A
+         IJj0eeYqMPX+zoEEtIMiauP0sdctmwf84olJLbp+aehkGu2kdaeoB0AIY+g2cpsuc59L
+         25YUdVyXPgcrD/l5dS3+1nfnGnvEBOLSIo3s9HzAAZthVrYwX7vTfDslsywCMdt6Mi77
+         iptEhYMhJ7kTj5NoE7P+/tu3+87vjI0328xdZvfPQWIEEubLs43DcOFXl5sDlooBSAux
+         GUlA==
+X-Forwarded-Encrypted: i=1; AL+hErFYvRct9zG+lALcaWUmxrkvq46+JQLOHdpC/wzpfyZNXu86rp/mrNmmcYqavB9A4R1VcPYZM6fwI71u4L/C3l+O8A==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGXDiek8Q8GRSlPdWMxWz3tSLjY1TSE7nckf7mn51K6f5psVfvW
+	b5u0fPMW+dyc9tw2aiObavE8+SDs+6TfJk5GayAEMI+jYaSC2uCADYUx
+X-Gm-Gg: AZFdTZeSGu0tQfGiII6rpQYNXucDHZ4CSg31LLxlD/Z2qIUvbM7ECbRdeCVpC6nwB0h
+	eUyo3nKfZyofARCxcgxCarmHcNidFrStFHqGMmExO5C8x1TTH9BEkfxQcIiuQVzrGKpvQceZsW5
+	y5l6hCO0vhRQ2ndfc4zU/UlG1lbwdlzc35QhQ3LuHxnxUOEy2OBv0Mu3It0a6sHhw2s9gd+BWcd
+	jOEJpsRl7IePhkUidcFDU0Lb9x2nic8CrUP+5YJoXSZH9LTISiiAFr3qL0WGaA26f+LKizkzPFd
+	ZQe9ofokt6V7xIIkjXuOvmqLsm39ZfwYhFsoAc9qURzc5gE7ftNINSnG+/0p9MLaDllrJ8C+WZa
+	CtEdq0vilgcLbFIv4DczeTd2VwOObNCIctqHYOg4eRn5RPb04Z18aLmAbrNv4e4Ek8pvouxJCA2
+	uX9imTkC6V7JkFRDAu0s3k9j7dzrlPFIA3Q42ZS7S9zGp8L1Wcl6pw1eRMf1z63mexyPUZ6O4b7
+	5II9EnfJ+oiA+qg/J93NGZ+vxxuy8uKmzZ8a3vCYvB2roXzh1ds6A6kNsgQsvcEC/p1qi1hTkdC
+	IO35j8IpYr43
+X-Received: by 2002:a05:6000:490b:b0:48c:7143:610c with SMTP id ffacd0b85a97d-4d1ea1d6087mr4713417f8f.36.1796393531999;
+        Fri, 04 Dec 2026 06:12:11 -0800 (PST)
+Return-Path: <stondo@gmail.com>
+Received: from fedora ([165.225.94.251])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41e06sm5657188f8f.24.2026.12.04.06.12.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 06:12:11 -0800 (PST)
+From: Stefano Tondo <stondo@gmail.com>
+To: Yoann Congal <yoann.congal@smile.fr>
+Cc: Stefano Tondo <stondo@gmail.com>,
+	openembedded-core@lists.openembedded.org,
+	jpewhacker@gmail.com,
+	peter.marko@siemens.com,
+	adrian.freihofer@siemens.com,
+	patrick.wicki@siemens.com
+Subject: Re: [blacksail][PATCH 0/3] spdx30: fix the source download enrichment
+Date: Fri,  4 Dec 2026 15:12:09 +0100
+Message-ID: <20261204141209.909697-2-stondo@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261111173526.3653122-1-stondo@gmail.com>
+References: <20261111173526.3653122-1-stondo@gmail.com>
 MIME-Version: 1.0
-X-ARM-No-Footer: NoDisclaimer
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 14:03:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251992
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 14:12:14 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251995
 Content-Type: text/plain; charset="utf-8"
 
-This recipe split the packaging dynamically using do_split_packages() as
-is idiomatic, but the author was unaware that the function returns the
-list of packages it creates.
+Hi Yoann,
 
-Thus, we can delete the manual iteration of the packages that have been
-created and set the RDEPENDS directly.
+Could you take a look at the three SPDX source download enrichment
+fixes for blacksail [1] and wrynose [2]?
 
-Also remove the redundant -meta packages, and set the dynamic recommends
-directly on pipewire-modules and pipewire-spa-plugins. There is no need
-for those packages to contain nothing but a dependency on the -meta
-packages.
+The three fixes are already in OE-Core master. The duplicate Git
+revision fix from the wrynose series has landed. Is there anything
+else you need from me to pick up the remaining patches?
 
-Signed-off-by: Ross Burton <ross.burton@arm.com>
----
- .../pipewire/pipewire_1.6.11.bb               | 98 ++++---------------
- 1 file changed, 17 insertions(+), 81 deletions(-)
+Thanks,
+Stefano
 
-diff --git a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb b/meta/r=
-ecipes-multimedia/pipewire/pipewire_1.6.11.bb
-index 3183ea338a1..2f4676a635a 100644
---- a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-+++ b/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-@@ -149,9 +149,6 @@ PACKAGECONFIG[vulkan] =3D "-Dvulkan=3Denabled,-Dvulka=
-n=3Ddisabled,vulkan-headers vulka
- PACKAGECONFIG[webrtc-echo-cancelling] =3D "-Decho-cancel-webrtc=3Denable=
-d,-Decho-cancel-webrtc=3Ddisabled,webrtc-audio-processing-2"
- PACKAGECONFIG[wireplumber] =3D ",,,wireplumber,,media-session"
-=20
--PACKAGESPLITFUNCS:prepend =3D " split_dynamic_packages "
--PACKAGESPLITFUNCS:append =3D " set_dynamic_metapkg_rdepends "
--
- SPA_SUBDIR =3D "spa-0.2"
- PW_MODULE_SUBDIR =3D "pipewire-0.3"
-=20
-@@ -179,80 +176,20 @@ do_install:append() {
- }
-=20
- python split_dynamic_packages () {
-+    pn =3D d.getVar('PN')
-+
-     # Create packages for each SPA plugin. These plugins are located
-     # in individual subdirectories, so a recursive search is needed.
-     spa_libdir =3D d.expand('${libdir}/${SPA_SUBDIR}')
--    do_split_packages(d, spa_libdir, r'^libspa-(.*)\.so$', d.expand('${P=
-N}-spa-plugins-%s'), 'PipeWire SPA plugin for %s', extra_depends=3D'', re=
-cursive=3DTrue)
-+    packages =3D do_split_packages(d, spa_libdir, r'^libspa-(.*)\.so$', =
-d.expand('${PN}-spa-plugins-%s'), 'PipeWire SPA plugin for %s', extra_dep=
-ends=3D'', recursive=3DTrue)
-+    d.setVar(f'RRECOMMENDS:{pn}-spa-plugins', ' '.join(packages))
-=20
-     # Create packages for each PipeWire module.
-     pw_module_libdir =3D d.expand('${libdir}/${PW_MODULE_SUBDIR}')
--    do_split_packages(d, pw_module_libdir, r'^libpipewire-module-(.*)\.s=
-o$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', extra_depends=3D=
-'', recursive=3DFalse)
--}
--
--python set_dynamic_metapkg_rdepends () {
--    import os
--    import oe.utils
--
--    if bb.data.inherits_class('nativesdk', d) or bb.data.inherits_class(=
-'native', d):
--        return
--
--    # Go through all generated SPA plugin and PipeWire module packages
--    # (excluding the main package and the -meta package itself) and
--    # add them to the -meta package as RDEPENDS.
--
--    base_pn =3D d.getVar('PN')
--
--    spa_pn =3D base_pn + '-spa-plugins'
--    spa_metapkg =3D  spa_pn + '-meta'
--
--    pw_module_pn =3D base_pn + '-modules'
--    pw_module_metapkg =3D  pw_module_pn + '-meta'
--
--    d.setVar('ALLOW_EMPTY:' + spa_metapkg, "1")
--    d.setVar('FILES:' + spa_metapkg, "")
--
--    d.setVar('ALLOW_EMPTY:' + pw_module_metapkg, "1")
--    d.setVar('FILES:' + pw_module_metapkg, "")
--
--    blacklist =3D [ spa_pn, spa_metapkg, pw_module_pn, pw_module_metapkg=
- ]
--    spa_metapkg_rdepends =3D []
--    pw_module_metapkg_rdepends =3D []
--    pkgdest =3D d.getVar('PKGDEST')
--
--    for pkg in oe.utils.packages_filter_out_system(d):
--        if pkg in blacklist:
--            continue
--
--        is_spa_pkg =3D pkg.startswith(spa_pn)
--        is_pw_module_pkg =3D pkg.startswith(pw_module_pn)
--        if not is_spa_pkg and not is_pw_module_pkg:
--            continue
--
--        if pkg in spa_metapkg_rdepends or pkg in pw_module_metapkg_rdepe=
-nds:
--            continue
--
--        # See if the package is empty by looking at the contents of its
--        # PKGDEST subdirectory. If this subdirectory is empty, then then
--        # package is empty as well. Empty packages do not get added to
--        # the meta package's RDEPENDS.
--        pkgdir =3D os.path.join(pkgdest, pkg)
--        if os.path.exists(pkgdir):
--            dir_contents =3D os.listdir(pkgdir) or []
--        else:
--            dir_contents =3D []
--        is_empty =3D len(dir_contents) =3D=3D 0
--        if not is_empty:
--            if is_spa_pkg:
--                spa_metapkg_rdepends.append(pkg)
--            if is_pw_module_pkg:
--                pw_module_metapkg_rdepends.append(pkg)
--
--    d.setVar('RDEPENDS:' + spa_metapkg, ' '.join(spa_metapkg_rdepends))
--    d.setVar('DESCRIPTION:' + spa_metapkg, spa_pn + ' meta package')
--
--    d.setVar('RDEPENDS:' + pw_module_metapkg, ' '.join(pw_module_metapkg=
-_rdepends))
--    d.setVar('DESCRIPTION:' + pw_module_metapkg, pw_module_pn + ' meta p=
-ackage')
-+    packages =3D do_split_packages(d, pw_module_libdir, r'^libpipewire-m=
-odule-(.*)\.so$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', ext=
-ra_depends=3D'', recursive=3DFalse)
-+    d.setVar(f'RRECOMMENDS:{pn}-modules', ' '.join(packages))
- }
-+PACKAGESPLITFUNCS:prepend =3D " split_dynamic_packages "
-=20
- PACKAGES =3D+ "\
-     libpipewire \
-@@ -261,18 +198,15 @@ PACKAGES =3D+ "\
-     ${PN}-alsa \
-     ${PN}-jack \
-     ${PN}-spa-plugins \
--    ${PN}-spa-plugins-meta \
-     ${PN}-spa-tools \
-     ${PN}-modules \
--    ${PN}-modules-meta \
-     ${PN}-alsa-card-profile \
-     ${PN}-v4l2 \
-     ${PN}-aes67 \
-     gstreamer1.0-pipewire \
- "
-=20
--PACKAGES_DYNAMIC =3D "^${PN}-spa-plugins.* ^${PN}-modules.*"
--PACKAGES_DYNAMIC:class-native =3D ""
-+PACKAGES_DYNAMIC =3D "^${PN}-spa-plugins-.* ^${PN}-modules-.*"
-=20
- SYSTEMD_SERVICE:${PN} =3D "${@bb.utils.contains('PACKAGECONFIG', 'system=
-d-system-service', 'pipewire.service', '', d)}"
- CONFFILES:${PN} +=3D "${datadir}/pipewire/pipewire.conf"
-@@ -285,9 +219,9 @@ FILES:${PN} =3D " \
-     ${bindir}/pipewire-vulkan \
- "
-=20
--RRECOMMENDS:${PN}:append:class-target =3D " \
--	pipewire-modules-meta \
--	pipewire-spa-plugins-meta \
-+RRECOMMENDS:${PN} +=3D " \
-+	pipewire-modules \
-+	pipewire-spa-plugins \
- "
-=20
- FILES:${PN}-dev +=3D " \
-@@ -366,9 +300,10 @@ FILES:${PN}-jack =3D "\
-     ${libdir}/${PW_MODULE_SUBDIR}/jack/libjack*.so.* \
- "
-=20
--# Dynamic SPA plugin packages (see set_dynamic_metapkg_rdepends).
-+# Dynamic SPA plugin meta-package
-+DESCRIPTION:${PN}-spa-plugins =3D "Pipewire SPA plugin meta-package"
- FILES:${PN}-spa-plugins =3D ""
--RRECOMMENDS:${PN}-spa-plugins +=3D "${PN}-spa-plugins-meta"
-+ALLOW_EMPTY:${PN}-spa-plugins =3D "1"
-=20
- FILES:${PN}-spa-plugins-bluez5 +=3D " \
-     ${datadir}/${SPA_SUBDIR}/bluez5/* \
-@@ -378,9 +313,10 @@ FILES:${PN}-spa-tools =3D " \
-     ${bindir}/spa-* \
- "
-=20
--# Dynamic PipeWire module packages (see set_dynamic_metapkg_rdepends).
-+# Dynamic PipeWire module meta-package
-+DESCRIPTION:${PN}-modules =3D "Pipewire modules meta-package"
- FILES:${PN}-modules =3D ""
--RRECOMMENDS:${PN}-modules +=3D "${PN}-modules-meta"
-+ALLOW_EMPTY:${PN}-modules =3D "1"
-=20
- CONFFILES:${PN}-modules-rt =3D "${datadir}/pipewire/client-rt.conf"
- FILES:${PN}-modules-rt +=3D " \
---=20
-2.43.0
-
+[1] https://patchwork.yoctoproject.org/project/oe-core/list/?series=53214
+[2] https://patchwork.yoctoproject.org/project/oe-core/list/?series=53215
