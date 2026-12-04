@@ -1,207 +1,180 @@
-Received: from DUZPR83CU001.outbound.protection.outlook.com (DUZPR83CU001.outbound.protection.outlook.com [52.101.66.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8185.1796390985280311916
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8239.1796391174467228228
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 05:29:47 -0800
+ Fri, 04 Dec 2026 05:32:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=ABXJ/tpe;
- spf=pass (domain: est.tech, ip: 52.101.66.42, mailfrom: jaipaul.cheernam@est.tech)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V0nrPkkLplNevJ408N775dMqxUmvZk7vJWzjVqDMnOPdF02DAiVKn3ihVmJWUj0xGR0gjCX4P71vviYuTRqZ6UyLNcWZ/d5ti7bNism7t1kE7sceA78QQg+PY2k3N/QRzdtQ4UdyZ51u3eKKuCDyuIxMX2hAdRHJaZhVTh2z94/8xca+CwFxFtbGIpSOVjfVmjdtlCTUWDk1rQQYzIP9pJyaoU+XAqHN79quLzc8Yd5MjeqhmT7J65kMhNJ61whnPaUN5YFnZXhU4/+0MTNm55sCVFvt2hZ8BXabG6NxsyAZQx5tD94M3xY2IBbMCu9BArLjrr67n2f2rOLeSa2PKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9BIjliWZH6iVXxDKUa3rIJyjdXpf8jXQi6vUrJfHwzA=;
- b=HlHhWoFAWrexcAac6LxvWjmLSOOPAtq6SoXwwMj50prcm/ZKcAUUl6EIIyIgdwBE2PTxzasWZ8jgcJHD4GcplGtfTXgJ/+1NDruRLPai0mak3mD5qso12YO+L0nfCdjSTWIEpWvIvIWfZyty8xvwc0D+i/y6crytoBVq/Z1jgGzuXeuxccOWrYm2i1HNo+jNSCf/qGqszSc9g+uhE3qLGj6Hw28JeOXRdcQuYUQe7vQ059uuVVlgCF0tui246kUYCBfD5NDr9BtmuEbhWgsqBxCUxtx+ohNStKhpJfrrR7lyXp96glyX6Ejf0QznG16vXia9KaFtMKVAU/4yLH1lbg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9BIjliWZH6iVXxDKUa3rIJyjdXpf8jXQi6vUrJfHwzA=;
- b=ABXJ/tpe0nxLKUsHKSA4T0UrvOsW4c48gIVssv2L6Xy5qMOOceLsI3ZvnuKOgTgYZDKZtrVXsaSawfHO0LhS51zB8Lq81nBe478O1RgCxEWgMPqrkPu3Lfs0NApgqaYKvyCYC6lwuX/iLe07/Y5UtWMxwtFc2ujCfNZmGQu0MpfSsUtXbIBFgS4tqcHHTgPejuJ9Q2rNdYRI565eCnqVFgw3M8KKVeEGyJpTNpYVdWoGkmYANt3YtzHbuBB4jB+yAaflL+ucCyZJiHuXwZqfDQUa91o/wFMB7R5FWN02mSnP92EVeH2Br7R4P2OHJRJhgwAdnuegpyNPvLe9bK0mjw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by AS8P189MB2529.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:637::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 13:29:45 +0000
-Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
- ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
- ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 13:29:45 +0000
-From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 2/3] openssh: drop banner.sh debug logging patch
-Date: Fri,  4 Dec 2026 14:29:37 +0100
-Message-ID: <20261204132938.89486-3-jaipaul.cheernam@est.tech>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261204132938.89486-1-jaipaul.cheernam@est.tech>
-References: <20261204132938.89486-1-jaipaul.cheernam@est.tech>
-Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: LO4P123CA0697.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:37b::12) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:20b:6c0::19)
-Return-Path: jaipaul.cheernam@est.tech
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=HoICixpN;
+ spf=pass (domain: gmail.com, ip: 209.85.208.171, mailfrom: martin.jansa@gmail.com)
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b0082525edso3199901fa.1
+        for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 05:32:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796391173; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EP/V2hsmsvTUQRZ+KJ03WytEWotjTJDZHyNDJ5UVSWdbOE5y4RCAgqd2oIXjDEoiVk
+         OmuVdPtRJDHJ+OlUX+rdUgeCkFl3R2m+lsua+yaKuHMGaVofAnBNV3NTPfa87m/plX9P
+         w3sDzwK0vxuZcFasyK2PBX/eTo+pYDAL/Z/DJlfhCOedfT5WHobtsGYCqa6K6a+OVFwU
+         UNgeThcFw6P0KI1lIZsojmHF7Ck2j6jN1vy3E2dHKLrl8OTm7HfjLqQ7mMdndqF4nUcy
+         VPNr7+wI+81FnuwpURalxDiIPF/o7INJU8rzuEOMf4y2px55jNDzeCpEu0akrQk+hxR7
+         6Nrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wUrcvjOug3fym0ItJPyOAbSAgRIEj0D4bcuvbcIIWGg=;
+        fh=Ab5QchtAs08eZNSFiBl6MfJNprT6k/vVQ8w3IX57Q1U=;
+        b=i56OtBKB4EOe44sNNCbFfILpPMmw2D3F1ZNUitu4KeLKe6Y+lmfF7l+xpf5oRE7LNZ
+         zsFUY3lajjDbuxq49JYCyysv7ZFxyY8+PkQNswfoVGYfNPhAEW6sQ/ETSBWwcvTCvnwg
+         Nh/bkh8QUxH7Vrrg/Z0qjnf4WH6uE0Q9snDBe54zWsIIps0V1am5NQisp7LUfV9VPTaa
+         V3pPaiQjtLY/KZwrH499gPVL/aZH322G6fJKpuo3oBoB2zDSdwCgeBbd/hj43izpZiu6
+         jPixgL9qVl6393NLl/2qocrX2gfVgvB6gUwbgUjN86rTh3mPEDa/G1xSNvuYdnBpl3R1
+         k5sw==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796391173; x=1796995973; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wUrcvjOug3fym0ItJPyOAbSAgRIEj0D4bcuvbcIIWGg=;
+        b=HoICixpNaM7Bj3gjEejstYdDIQdz9g1/S9/3TYV4EKquGuDJuzA+XYA8QLgdgQmEId
+         9A3QJBWoU+k+o3dmWc8rKzUNtdZ5b6xSdraOqumA9PUkSBmCFBQg4RNoCWOHRUdzvI0T
+         GbOAghzezhFFAqA3pA0+Wd4Lt78i/XZ4NyoBx7dwWlZpcLxl85VNLjQOyovigNriLtFS
+         OQBdfaTLhGW3H724dyk0VJzABSbfOo68ziew9+NVcO054SaYZYrXPvB5fVL9XwKv/Zyv
+         F0KKPjobE1thNLAKRWxPP73b/UNayY5GRYXEWe5R/deBBTD6+5E77iZV7W0ANeLT3Km2
+         IsSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796391173; x=1796995973;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wUrcvjOug3fym0ItJPyOAbSAgRIEj0D4bcuvbcIIWGg=;
+        b=coeh0O2kJx0fi0I5VoJpgXcoiGC32SwM7ufwCH+RN4DVAU2ulR2wJIltRbNMITY9Et
+         cV/uz4WprG6njjM0A/FL6QSElns9INTgEDGxFF6KZL34PaptkbknflReSSqNJZIN8JIp
+         Xlrw6JfctsmAfIfAX/w3sMbI3TSXiPO6U8GO4ZwzgMvV4Tuo8+kMNUdkZ0hfIlo1FCQi
+         TSBFTt6V1vfHamySZKzBdZK5cF5p7EDNFNrCL8baSmTILN/boqOxeI+FNYcn2NSHeIzH
+         GDGU3tbosQV01/zXPdALvAEqwFiNfGgGt/1lVFESblMyKiCEL6pugHP/Otv47IZH/Rrv
+         c1+Q==
+X-Gm-Message-State: APuU4Z+68QreHggKDFR1Bm/elPaM04YIEr6fxo15LAAE6T2WVnE8+3nn
+	c7sxphbf2p959RUIslVaHDRVZKAs56TUKgCPZ49kNRZyTB3LAQstPcuy08eNbRjvNyoXq179TBJ
+	74HT2R4Ts0BEDkThTZzBJgp/gzfybFAc=
+X-Gm-Gg: AZFdTZdri6eCnD//GHZO5NZ4s593qhLrpqDY5klPKFA8Y1l6XBTL5kJQnUq86yUEhcU
+	ZOuvVLMHh3LF/uxdedsqct/yhs+iJfey0847V7bxxJxi12Mmmd4BdJiZLUi4fZ1tPogLa2rcUP9
+	7x9Ki7OBlYDFX4JQa/G9kK/bPgqHgha/Utyo7eRH/nmXheHePNIZgxV9DQISESd3LBehPyzpN+A
+	i2Fr7SVK/V/o9ZcMITAcR3Q+abcvD0y6Y7KaNgEO63pOQZMl3PqPctwHgCzw9tDbZyKMon7QBUO
+	dGQOxK8lJz2kP0oTM3jDB/J0L/Z0hpTz6SsyWRvg9XyXbvV2Y6bwmhM33zTgQmj8CzbGFNlSeHj
+	oBzjnUNXbyg5m8H3U7QAMGWozj56h5KDlu/+U02I/PQGzvrkRoAdCb1lzC8CFma74q+Z7p+y3yD
+	3HUFcUlq7GYevjeo4aMg==
+X-Received: by 2002:a05:6512:3041:b0:5bf:bd7e:197a with SMTP id
+ 2adb3069b0e04-5c386165481mr508278e87.16.1796391172389; Fri, 04 Dec 2026
+ 05:32:52 -0800 (PST)
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|AS8P189MB2529:EE_
-X-MS-Office365-Filtering-Correlation-Id: cf609b34-6435-4dbe-cd1d-08df520aa929
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|12006099003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261022075727099003|261022115727099003|261021121427099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: YD2DQaMsFDmJdKuQjbN9qX+/XPuoMl+/8/Mnk/9WcyTqKlDG9Zq0vOnXc8JRztssc+bsdxPc8+ylutdWc9Q2WvrA8hiftNObSlFdTUuxHla4IhyNTW7GnZg5XAgmA51i7wkDPe8z6/8Cv7LbGZZJieGGlcXYN67ykJEL+hZTmQfiQ5G2DZIY66E1E2wT4shBOIP4Z99WFL8bV7jnCDV4yrQGaNhVm1DqWmVSn1k/uv6siEf/ghLb/Bn2PxbRY5ySlPjyEfWQ7iTnwR6hL3J6T0SWpMG/fZLEPuy3/hXhVIgzAKPNHuVVxrbSOYzwlhn0tlyTFk2dtCDrRjts8JWmdxijzAs3hp8mw14HLkpuJ9MPyAXG5SUDz7IZyPqcV//5KGDDM+gElDGZouDSJBnqH5KJlPLZNEMOHHVhM5Nn+MedfGdocR1O1PMBnTbanBNS7Zd8LzQxVXbm9mWobGFnibFixU9f1b5BSh7RzCIk9U5V4Vf52escf+PtpWW+8EXKPMBdjHgGsA8Qito+JcvnYa202aIrhjKdrmxv/gvlEDpQaCvsEFAjCsGczSklDGh0fmaEkr6kmCraa6vynyIKwoCs2e8IOwsHqsafayU6+AbvbDwDRcRigX9wGztY1A3/
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM6P189MB3107.EURP189.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(12006099003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022075727099003)(261022115727099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?0di6vZZO4aPZvk7MF7Ayp85CInZQ8kMQWJmo12KkN+6LerE8u8Ioa7lzYdAe?=
- =?us-ascii?Q?VMjHw/ULCpPyn4FDOYReu2wx+23v9F/pkDI7KaQ70e+EPLNBYtipUdMnXUTT?=
- =?us-ascii?Q?kB0VYHXhHW/MLheP9Me1VG+KrR0FXo9Kvz0vmIG521LNIIYglX72p58Km0IL?=
- =?us-ascii?Q?B/4y2icIBSL1IcLjnuLyRJLJJoNHBpJGsVCrh3qOzyv7WMq7SMUfIzj2Yzbz?=
- =?us-ascii?Q?k1jDVTQ5dmDG0LdRGay5LWMEaxkwJ5kuRHQfZJAvIlE6iX6lkZcR0r0Qd9A1?=
- =?us-ascii?Q?5dFtVflQPXMKLcCIaqpjnKEgJf7gXXcLm9kYwZ8LzO+4ocdq3wBXS+6gSKPV?=
- =?us-ascii?Q?Iltyv9i7TBw1JaRYpNJdVfjx9pp+Ucqi0PCRYavKo8g36jE5ybDbuReYoJAx?=
- =?us-ascii?Q?trSMLB5P/zsXr25JyjibcXVfViN2LRI7F5Xb3V0RBG7eq/u/BlX3g4OnCW26?=
- =?us-ascii?Q?VudgP7L8GVGKuWVhclUe95re2qixjhkhVoaTQc6hsKoyEQaBcwzybqTH2Mtj?=
- =?us-ascii?Q?1bbcpgg1+/9xYabHY9Ot+zQ5cK0SanggE9oi+36A2qnauQ28wbZxSv1bMzjd?=
- =?us-ascii?Q?qwt9w3QYPLNtxPnHMuODqxLGeX/gYegTKEFvNGYsuQ4I/svvDwpgnjNxpLxb?=
- =?us-ascii?Q?whQ+2T1E1OpP5unEqVDT6wNlGD9eKn2HLs7UsbMjs4lpooBUXkulsWNSQ7im?=
- =?us-ascii?Q?D11Mo8SJv/SDGtC19PqVOPVYcRCs8JEd1/NlcdA0ElCZn+fx0uuWh9NYshUd?=
- =?us-ascii?Q?Uq3dztFkyIJ2Dqh4ko5QBFc+7/PoB12IAsAxRoTha2zHNF6P7ClOy/qz+x1f?=
- =?us-ascii?Q?KrMOrqv3lC3IOblnw6o5RP6hAZEGK8MXg0C0+u8PjwmaVPHXdtNwRoGtphP5?=
- =?us-ascii?Q?oH984qaWeVgA9djEKuM0ccEmSt46MLM/WqReL1zi/GmyXumYEh/RAOzDm1P/?=
- =?us-ascii?Q?pcxlynpOm2erE6XlkXsnNnE+5kdZkRbNdVD47+59cn+MGflfWUyCXDrsB7GT?=
- =?us-ascii?Q?4jba8slqyo8AqEFNNR1s3SF9QoAhyEbklRma9OWVJ3OmKhzNJEnaK6U81hZE?=
- =?us-ascii?Q?atGeFxARf0owMKQ1HsX4O7Sbad0sulfFHvsqjPHTk4EVj8yIWJFbL/XywJgj?=
- =?us-ascii?Q?zC2L+kzXCGDLQUN+/2RIRokQKjYnW3tEruAoJ6Bp5Ip8ejnv99Tg4deFN8un?=
- =?us-ascii?Q?rHLwGOBckYKgRtt0QSS9H72qyP1EpV6iWM3bn1/X90RW+sYVxBBz26+6bYpF?=
- =?us-ascii?Q?SzCbxvDJqI7Iz6h4eHXwHfhyqkZDrR7oQ/XFj9dlHKN+hA7JZd3tUXKRQs5c?=
- =?us-ascii?Q?w0LJzTMgzULZ1msePXHrSca7FL4llu2UCXOUowNzpz2ivlyA3C2vyzdSeZ2s?=
- =?us-ascii?Q?5ns4Zkdm6qi/pHCXkTp5glPR9nwP4N88GM9cgmsEbppahe91PCnIGApH06Cn?=
- =?us-ascii?Q?pZgT6z24MaYpDkCC0idtv4CLn2I/XwwIDFf0D+x1TYJR8b2VsilHC+d+G0wi?=
- =?us-ascii?Q?CMeDoCw+KEQ6Bxw7P3zfKlkeVzM2JMCe1QCxRbuMpU7D6+nsf7NzsgmK0jol?=
- =?us-ascii?Q?r5YUbiCj9wdXHaMtzsNidOKYux2rTGO24AkG9Y1bIvfGGITYoKe0201E5xRJ?=
- =?us-ascii?Q?9KZhlElPAvYXiglGt+x6plH/okfW04/Fj29pQlXsOBXqqlAyok3N6ZqbXaHQ?=
- =?us-ascii?Q?+2nI2+YJRMZMQxeQD1MZcY0mRxxFzK2cD4cZXLQDlXtMKq6VJvXe/wElGMR1?=
- =?us-ascii?Q?1yitIkUM0Q=3D=3D?=
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: cf609b34-6435-4dbe-cd1d-08df520aa929
-X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:29:45.2662
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: P510NxD0K6vsFKuo02D3BPsucqW+dg62iCcWhxX07oVHMKyo16TW4GsUzQJ3IlD0tGkAl7d2bmUYcuwZyTpl+lMr06QjKlbR6O5TSePSRA0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8P189MB2529
+References: <20261204125546.3472805-1-ross.burton@arm.com> <20261204125546.3472805-2-ross.burton@arm.com>
+In-Reply-To: <20261204125546.3472805-2-ross.burton@arm.com>
+From: Martin Jansa <martin.jansa@gmail.com>
+Date: Fri, 4 Dec 2026 14:32:40 +0100
+X-Gm-Features: Aa3M54oVY88gtaI3gSniTepV1-CnajDNpUY8yIVREcaWNA2IZ-iBXuuAuEZrAAQ
+Message-ID: <CA+chaQftF1D5iN6ao=g2xu2o01M1pSqs-9ZtszV5q_3obF+n4Q@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH 2/4] pipewire: consolidate install task
+To: ross.burton@arm.com
+Cc: openembedded-core@lists.openembedded.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 13:29:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251981
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 13:33:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251983
 
-This patch was added to get more logs while debugging Yocto bug 15178.
-That bug was fixed after sudo was removed from the ptest dependencies
-[1], and run-ptest already prints the failure logs since [2], as
-upstream suggested. So there is no need to keep this patch.
+if ! ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'truw',
+'false', d)}; then
 
-Tested with core-image-ptest-openssh on qemux86-64 (glibc and musl).
+truw is also false :).
 
-[1] https://git.openembedded.org/openembedded-core/commit/?id=3D47e754f483b=
-674b207bfddcc8d4c5d9a3008e102
-[2] https://git.openembedded.org/openembedded-core/commit/?id=3D5f817f5a389=
-7bca39eb832bb910b032632f275b8
-
-Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
----
- ...h-log-input-and-output-files-on-erro.patch | 59 -------------------
- .../openssh/openssh_10.6p2.bb                 |  1 -
- 2 files changed, 60 deletions(-)
- delete mode 100644 meta/recipes-connectivity/openssh/openssh/0001-regress-=
-banner.sh-log-input-and-output-files-on-erro.patch
-
-diff --git a/meta/recipes-connectivity/openssh/openssh/0001-regress-banner.=
-sh-log-input-and-output-files-on-erro.patch b/meta/recipes-connectivity/ope=
-nssh/openssh/0001-regress-banner.sh-log-input-and-output-files-on-erro.patc=
-h
-deleted file mode 100644
-index 46bd7e8d3cb..00000000000
---- a/meta/recipes-connectivity/openssh/openssh/0001-regress-banner.sh-log-=
-input-and-output-files-on-erro.patch
-+++ /dev/null
-@@ -1,59 +0,0 @@
--From 715dcbdc4724618a4224a4ee78bdf9bef0cd26f4 Mon Sep 17 00:00:00 2001
--From: Mikko Rapeli <mikko.rapeli@linaro.org>
--Date: Mon, 11 Sep 2023 09:55:21 +0100
--Subject: [PATCH] regress/banner.sh: log input and output files on error
--
--Some test environments like yocto with qemu are seeing these
--tests failing. There may be additional error messages in the
--stderr of ssh cloent command. busybox cmp shows this error when
--first input file has less new line characters then second
--input file:
--
--cmp: EOF on /usr/lib/openssh/ptest/regress/banner.in
--
--Logging the full banner.out will show what other error messages
--are captured in addition of the expected banner.
--
--Full log of a failing banner test runs is:
--
--run test banner.sh ...
--test banner: missing banner file
--test banner: size 0
--cmp: EOF on /usr/lib/openssh/ptest/regress/banner.in
--banner size 0 mismatch
--test banner: size 10
--test banner: size 100
--cmp: EOF on /usr/lib/openssh/ptest/regress/banner.in
--banner size 100 mismatch
--test banner: size 1000
--test banner: size 10000
--test banner: size 100000
--test banner: suppress banner (-q)
--FAIL:  banner
--return value: 1
--
--See: https://bugzilla.yoctoproject.org/show_bug.cgi?id=3D15178
--
--Upstream-Status: Denied [https://github.com/openssh/openssh-portable/pull/=
-437]
--
--Signed-off-by: Mikko Rapeli <mikko.rapeli@linaro.org>
--Signed-off-by: Jose Quaresma <jose.quaresma@foundries.io>
-----
-- regress/banner.sh | 4 +++-
-- 1 file changed, 3 insertions(+), 1 deletion(-)
--
--diff --git a/regress/banner.sh b/regress/banner.sh
--index a84feb5..de84957 100644
----- a/regress/banner.sh
--+++ b/regress/banner.sh
--@@ -32,7 +32,9 @@ for s in 0 10 100 1000 10000 100000 ; do
-- 	verbose "test $tid: size $s"
-- 	( ${SSH} -F $OBJ/ssh_proxy otherhost true 2>$OBJ/banner.out && \
-- 		cmp $OBJ/banner.in $OBJ/banner.out ) || \
---		fail "banner size $s mismatch"
--+		( verbose "Contents of $OBJ/banner.in:"; cat $OBJ/banner.in; \
--+		  verbose "Contents of $OBJ/banner.out:"; cat $OBJ/banner.out; \
--+		  fail "banner size $s mismatch" )
-- done
--=20
-- trace "test suppress banner (-q)"
-diff --git a/meta/recipes-connectivity/openssh/openssh_10.6p2.bb b/meta/rec=
-ipes-connectivity/openssh/openssh_10.6p2.bb
-index 24a91029492..99b1a5a7c2a 100644
---- a/meta/recipes-connectivity/openssh/openssh_10.6p2.bb
-+++ b/meta/recipes-connectivity/openssh/openssh_10.6p2.bb
-@@ -23,7 +23,6 @@ SRC_URI =3D "https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/=
-portable/openssh-${PV}.ta
-            file://volatiles.99_sshd \
-            file://run-ptest \
-            file://sshd_check_keys \
--           file://0001-regress-banner.sh-log-input-and-output-files-on-err=
-o.patch \
-            "
- SRC_URI[sha256sum] =3D "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f9=
-9248398ae29d5b"
-=20
+On Fri, Dec 4, 2026 at 1:55=E2=80=AFPM Ross Burton via openembedded-core
+<ross.burton=3Darm.com@lists.openembedded.org> wrote:
+>
+> The recipe had grown a do_install:append, do_install:append:class-target,
+> and a do_install:postfunc over time.
+>
+> These can be consolidated into a single do_install, with relative symlink=
+s
+> created to avoid absolute paths in the native build.
+>
+> Signed-off-by: Ross Burton <ross.burton@arm.com>
+> ---
+>  .../pipewire/pipewire_1.6.11.bb               | 22 +++++++------------
+>  1 file changed, 8 insertions(+), 14 deletions(-)
+>
+> diff --git a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb b/meta/r=
+ecipes-multimedia/pipewire/pipewire_1.6.11.bb
+> index c0aa4250c6e..3183ea338a1 100644
+> --- a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
+> +++ b/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
+> @@ -155,29 +155,29 @@ PACKAGESPLITFUNCS:append =3D " set_dynamic_metapkg_=
+rdepends "
+>  SPA_SUBDIR =3D "spa-0.2"
+>  PW_MODULE_SUBDIR =3D "pipewire-0.3"
+>
+> -remove_unused_installed_files() {
+> +do_install:append() {
+> +    if ls ${D}${datadir}/doc/pipewire/html/dir_*html; then
+> +        sed -i "s,${WORKDIR},,g" ${D}${datadir}/doc/pipewire/html/dir_*h=
+tml
+> +    fi
+> +
+>      # jack.conf is used by pipewire-jack (not the JACK SPA plugin).
+>      # Remove it if pipewire-jack is not built to avoid creating the
+>      # pipewire-jack package.
+> -    if ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'false', '=
+true', d)}; then
+> +    if ! ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'truw', =
+'false', d)}; then
+>          rm -f "${D}${datadir}/pipewire/jack.conf"
+>      fi
+>
+>      # minimal.conf is an example of how to minimally configure the
+>      # daemon and is not meant to be used for production.
+>      rm -f "${D}${datadir}/pipewire/minimal.conf"
+> -}
+>
+> -do_install:append:class-target() {
+>      # The pipewire-alsa plugin needs the following files in /etc/alsa/co=
+nf.d/ to
+>      # be picked up by alsa.
+>      install -d ${D}${sysconfdir}/alsa/conf.d
+> -    ln -sf ${datadir}/alsa/alsa.conf.d/50-pipewire.conf ${D}${sysconfdir=
+}/alsa/conf.d/50-pipewire.conf
+> -    ln -sf ${datadir}/alsa/alsa.conf.d/99-pipewire-default.conf ${D}${sy=
+sconfdir}/alsa/conf.d/99-pipewire-default.conf
+> +    ln -rsf ${datadir}/alsa/alsa.conf.d/50-pipewire.conf ${D}${sysconfdi=
+r}/alsa/conf.d/50-pipewire.conf
+> +    ln -rsf ${datadir}/alsa/alsa.conf.d/99-pipewire-default.conf ${D}${s=
+ysconfdir}/alsa/conf.d/99-pipewire-default.conf
+>  }
+>
+> -do_install[postfuncs] +=3D "remove_unused_installed_files"
+> -
+>  python split_dynamic_packages () {
+>      # Create packages for each SPA plugin. These plugins are located
+>      # in individual subdirectories, so a recursive search is needed.
+> @@ -414,9 +414,3 @@ FILES:gstreamer1.0-pipewire =3D " \
+>  "
+>
+>  BBCLASSEXTEND =3D "native nativesdk"
+> -
+> -do_install:append() {
+> -  if ls ${D}${datadir}/doc/pipewire/html/dir_*html; then
+> -    sed -i "s,${WORKDIR},,g" ${D}${datadir}/doc/pipewire/html/dir_*html
+> -  fi
+> -}
+> --
+> 2.43.0
+>
+>
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#251965): https://lists.openembedded.org/g/openembedde=
+d-core/message/251965
+> Mute This Topic: https://lists.openembedded.org/mt/122590117/3617156
+> Group Owner: openembedded-core+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [ma=
+rtin.jansa@gmail.com]
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>
