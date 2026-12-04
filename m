@@ -1,167 +1,157 @@
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2258.1796365940938354590
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2481.1796365941858451690
  for <openembedded-core@lists.openembedded.org>;
- Thu, 03 Dec 2026 22:32:20 -0800
+ Thu, 03 Dec 2026 22:32:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ne7JXjyg;
- spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38692f62b22so1216702eec.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 22:32:20 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=zVPxWlzw;
+ spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso673252eec.0
+        for <openembedded-core@lists.openembedded.org>; Thu, 03 Dec 2026 22:32:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796365940; x=1796970740; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XdakuRTrpKdgMgS26uCk0sghQQXUd/79ONdt4+mtbUI=;
-        b=ne7JXjygzpq0fqNhBAhSODyjhbAw48ucuR+PCAK2ulkiKQQz341TvAKwcNEjIicrRT
-         ChFLKyHE+1CxRneTolKCa5mlKfGwnS8wD6lPjQp38KnNQejktp3JgYTzYARr3R+xEDK7
-         1Z5KbrEJin861kKHx3v50TW10Ze0uXzK7KySMXpvOA07UmjjmviM9DDOwnhqgMzWzsSI
-         PxmM+ohInTc9SoFt0wFDqpQA3RcxPY+sJhkcqE4tR0CLGftFqIx3MCSNuMOqZFsBJ8uu
-         qLCn7mIaOBKvwKspQFGZvXJjaWq+tQlEI7GQ9jPhiESt0MLpN5q8axyqdS5/f2KV8cBw
-         DXSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365940; x=1796970740;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796365941; x=1796970741; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XdakuRTrpKdgMgS26uCk0sghQQXUd/79ONdt4+mtbUI=;
-        b=Io/tDA97uaj0d9EsO+8+deibcSfpaAh3SvvKchDLZiTMaPs31EZ/RvXpXl2d0hQJe8
-         1sSCqR/rGobclS1x7+4K7bVRR6kQkFMLyWzUmBdiIuOpbxRp/5BCAYGEH81+Z2tVnEIc
-         PgXFyaqka40Xeg7txx8TxOgTbCrBvqZiemkqHgaIgQa/7Zizq9YPBM2sMlYc08NEWwdq
-         pGFF5l/YrpM8Hw1fF/AsVob9FjVxyjwidyD2ex8ykEfalzAVHshUPKL/bWAtsdWQ0Dxa
-         jQg8izENCNYO/U7BAiO0viEKvABpyL5btA4KisQg7Pc2+aYxcMJ3yrBcZAjvtVjv4juR
-         Tdzw==
-X-Gm-Message-State: APuU4Z8Q7vfRrrM3q4pQMCXzVtfTFUlfWE07oWo9hSLDsDlCqb6b3GqB
-	FOBLl+Aqsr9QSSayLzTMtMv462vrDhsf5r7b4pMnyUgrwM4m+Azti/OtpCjAxRBG
-X-Gm-Gg: AZFdTZeKI1OSrTIHAAp8OmRSp9JDmSahQtdOlxdw/zX2CTZUfcmM1CxyUVCDE0qNGLs
-	nQHfP8GnoXnkpU4iZnGPZg2x4d3hFb5GD9N32z/b1fLPu2NK2sP959XHbLIMlRbu6+SrCYamKqH
-	avMjPClkoH9S9IyMRUapTRbvfha/rfaHre1vdLwFlSwl35VI6vRLJna1dmurC7CxTO+sXs6LFd4
-	OnT2NI2VaJE/d0osnR+DTyHNBeJ8NISjlmCES9DejLxV4oocILqCw6CxQwwqTMBWEFfVpl044fa
-	jhmO+zVIddEBSnSLs4fydSGom32fMNx0F2NLMcU7xzdqnKfW9Hwayvr5OCy10qClLpRl7Dm9Bjc
-	oAD6JgcYrgLtR0Gg7THIkE+hCyVV5Ow1GXdulEdq3aT72ke7UAXUhiKpRwz9Abjn3UiO8V/1IR4
-	fo8w7xxaX6L0tyr4tjUcXJTH7r3fJrRfezTpPFTEWJDxsFVem5Mvr1MFQeVM8ojpSD6QCoYOkLU
-	nJ0a5kw85QdTXQU9rtVcOuTncx9YiK3fiB7IdlJEEf5XhWlmwb8+/yqSU3OBpVhRy4I5WB7tDVV
-	cD/ERvDTUm7FmECJLV/hcB9mJDlazcTJtoWDGQopN1wzsIn5TYuJ2KRy1YC1cyujCl4GY9Mwl4p
-	szMF3f/mdmz+72TbE2yzAfx487NcucF1y9jgmOk9UrxW0dVSqVhx7C4x1bOkiOgkmwsh/Q+/ERe
-	U/lxgwLQ9YacSTi+AG5zFSEhalk0/vZnpNgUSVvh1UWvakkuzhvdy3Vy7l/K4CKXoIzJpq/dREa
-	vb/9aCtN3xhA8gSEfOWAMiSzbqOkuDO225KyPfiOjdAcUNPFaYPvUs3/FRKkfA4xRDwrB7R25Ui
-	nQTb
-X-Received: by 2002:a05:7301:6195:20b0:387:40ef:7b4 with SMTP id 5a478bee46e88-3875221241dmr1219033eec.38.1796365939909;
-        Thu, 03 Dec 2026 22:32:19 -0800 (PST)
+        bh=u3LnmhXGUGR6ZvOGlEPgV/tGTmWsx6zbWMm0gUiyY1Q=;
+        b=zVPxWlzw2FqEv8j+XNmHvOkV4tXoftGVBuBbGqfRIcH5iIHNwLRcRJLBEthTU0hMgt
+         yvjxCeAd9sX79Vem2Ppl/Rj4To+19gJXXocifmLcek8zH50AhOHadsDkUn+FUtB+rgKm
+         O5cxChdLPqRAe+ShSb4PswdYCpLHe1Zb54A40GZLNHh4peBPldYxU6lr11hUDo/4PlD8
+         NKU/0Pb/DFF3tgKISN68Vq5dHfky6txRYcbRgxrbSULYzie5Ikp6Xtbf34wkC+tIvBFo
+         OsjUteLciSwEcpTbEvNsFILlcl66jrmyRQjcitT29Uhv19/DtaDatWOQxZ8kAXBQGzcy
+         NDEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796365941; x=1796970741;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u3LnmhXGUGR6ZvOGlEPgV/tGTmWsx6zbWMm0gUiyY1Q=;
+        b=Yu1X8rQTDeu+QZyPxQowJl8ZCfYtfo1V9BtkIuhHCIqvTpyBhNG+TGHZl1hgPcbon9
+         Hu29ZyYGdLGjUZlaGDiAfvaHUSutN9MJGbfx1esiITJ2BBtofdKbaCZeB78DO4KZG8P9
+         gltGIJSIjW0+moiPmf5zWTBko8qShCX984YP1GOgOcUGPNLXdPz/ldtwS1dCle0HqeZK
+         w8opKZiGqXwBoeYRLEP7gIPLkwD8O4bzkPEkkLa8FWiU74wqm3n/3SAMBj3FEeF313dj
+         0ommXm0sNyj3owjPJ4KNQLwinDeiu2nwhiCwXVBXvOOeqw0cJ3KhynEhNHxKCRWE4CkX
+         VDKw==
+X-Gm-Message-State: APuU4Z/MY5v5TCjfeq8MJPMae8HpbOvf6sfVD7Rjp6qTRyxiCgCTbxm5
+	l8Fm+J5r0KkXVR90jHL8Ow55ai1ZNp1iGfSV1ZebA7SfJd6gSfX1bVUpgB8dQMbW
+X-Gm-Gg: AZFdTZfWw7GW+vW7zJMsPxyZTTJYLdiXQ/6RS6zWuTAKbJ90oACxZh3BaLexn9VJBa/
+	AmA8xeo/PqRneW+EMwjK0fyg9kWlrFBPaFpw7Kn8mDSthLHnDV3Xc5+XVGjp5LRUR94GT4mfRGA
+	BuIhZXa1rrcsmfafajghnknRrqJzbbMlSGPgIQlNlEcYJcp7w+1iHatQ6i3qpQskhTZMIqEHdcG
+	V/SJiB2gYvBPcXMtiwhZK7fKHXkCRbW8w5IjDCd+MshR0aEjNdqeiI0Scgw3FWUJbCeuLSn0+MM
+	yrstUcs4r4iJQzlv2M7spDIWUGR3VWcMupAW33oqhXT9NbinpgzODuMAnaPKuNTiaC5/+2rokMa
+	5gTkX9vbi9pyEKmQ5zmaQOHeEyIOCg18yu6WHkblc7Y422a98BZevNm9/T1Jg0lENPHTvqYo8BN
+	TeZEiYKlkNYO+0SjA26qTL0VuPk363Qm0ng5IuGDZ90kRvY8uffMiCsLiIznx+vuKO387luHlIO
+	I/QYe4F1PikJ8qVFCFPwuSN90wBh4cFnmPU654/SDClcoAdEVGGm1szTXXhV9py1zej8hN9W0fU
+	hL7PTc2bPlOkVyw7b6D54u0qf42bsW/lFa9K+Oon/YSx15DWb6k4IG5m7vnqCpsUk63foq2CEol
+	5+NGdAAMT12cVm2+lbEXHpws0MYEqQ1zBBfXJCScmGn1kiIGWUUsehRP+n4zXll8tXdU9Wbvy2N
+	Yh4L7wZns1HaEQ1DivwEm1y0hImI05CUK8dt1qW0qUkHcYMfHPEi1S5l+qjBqz57BiDJcbg/A6Y
+	J5xWB5o5xrzHNbKFZoA9/UurCr7DIw6w8j9mHEFp41vzdkKnK4jkH5QpgmJ0ulGCjROjkCl/OTd
+	QQPl
+X-Received: by 2002:a05:693c:83da:20b0:386:95e7:8497 with SMTP id 5a478bee46e88-387521cb576mr1106181eec.28.1796365941100;
+        Thu, 03 Dec 2026 22:32:21 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm5480707eec.11.2026.12.03.22.32.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm5480707eec.11.2026.12.03.22.32.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:32:19 -0800 (PST)
+        Thu, 03 Dec 2026 22:32:20 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [PATCH 1/2] pipewire: upgrade 1.6.11 -> 1.6.12
-Date: Thu,  3 Dec 2026 22:32:15 -0800
-Message-ID: <20261204063216.2449490-1-khem.raj@oss.qualcomm.com>
+Subject: [PATCH 2/2] venus-protocol: Fix tests build with clang
+Date: Thu,  3 Dec 2026 22:32:16 -0800
+Message-ID: <20261204063216.2449490-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204063216.2449490-1-khem.raj@oss.qualcomm.com>
+References: <20261204063216.2449490-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 06:32:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251937
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251938
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix release:
-- pulse-server: avoid ringbuffer wrap around and ignore monitor nodes
-  when finding the default source.
-- Fix races in the data loop and thread loop, and a stream crash with
-  reliable output and no buffer I/O.
-- Improve link permission checks.
-- GStreamer, V4L2, ALSA plugin, JACK and echo-cancel fixes.
-- libcamera 0.8 compatibility.
+The generated reply sizeof helpers pass the address of an uninitialized
+return value to vn_sizeof_<type>(). Newer clang reports this with
+-Wuninitialized-const-pointer, and since the project builds with
+werror=true, the tests fail to compile:
 
-Drop 0003-spa-libcamera-device-0.8-compatibility.patch, a backport of
-upstream 15c4a92cea which is in this release.
+  error: variable 'ret' is uninitialized when passed as a const pointer
+  argument here [-Werror,-Wuninitialized-const-pointer]
+
+Initialize the value in the generator templates.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...a-libcamera-device-0.8-compatibility.patch | 50 -------------------
- ...{pipewire_1.6.11.bb => pipewire_1.6.12.bb} |  3 +-
- 2 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 meta/recipes-multimedia/pipewire/pipewire/0003-spa-libcamera-device-0.8-compatibility.patch
- rename meta/recipes-multimedia/pipewire/{pipewire_1.6.11.bb => pipewire_1.6.12.bb} (99%)
+ ...ize-ret-before-passing-it-to-vn_size.patch | 46 +++++++++++++++++++
+ .../mesa/venus-protocol_1.1.3.bb              |  4 +-
+ 2 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 meta/recipes-graphics/mesa/venus-protocol/0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch
 
-diff --git a/meta/recipes-multimedia/pipewire/pipewire/0003-spa-libcamera-device-0.8-compatibility.patch b/meta/recipes-multimedia/pipewire/pipewire/0003-spa-libcamera-device-0.8-compatibility.patch
-deleted file mode 100644
-index 1030d6aaaf..0000000000
---- a/meta/recipes-multimedia/pipewire/pipewire/0003-spa-libcamera-device-0.8-compatibility.patch
-+++ /dev/null
-@@ -1,50 +0,0 @@
--From 15c4a92ceae560a4e8c6c14b8c338db075860a57 Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Barnab=C3=A1s=20P=C5=91cze?= <pobrn@protonmail.com>
--Date: Tue, 27 Oct 2026 21:28:56 +0100
--Subject: [PATCH] spa: libcamera: device: 0.8 compatibility
--
--Version 0.8 of libcamera has incompatible changes, so adjust the code,
--while keeping compatibility with older versions as well.
--
--(cherry picked from commit 54f2f51f5233026e608f8235f5377b9b473918e3)
--
--Upstream-Status: Backport [https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/15c4a92ceae560a4e8c6c14b8c338db075860a57]
--Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-----
-- spa/plugins/libcamera/libcamera-device.cpp | 10 ++++++++++
-- 1 file changed, 10 insertions(+)
--
--diff --git a/spa/plugins/libcamera/libcamera-device.cpp b/spa/plugins/libcamera/libcamera-device.cpp
--index 0aeaed855..c6b6106bc 100644
----- a/spa/plugins/libcamera/libcamera-device.cpp
--+++ b/spa/plugins/libcamera/libcamera-device.cpp
--@@ -28,6 +28,7 @@
-- 
-- #include <libcamera/camera.h>
-- #include <libcamera/property_ids.h>
--+#include <libcamera/version.h>
-- 
-- using namespace libcamera;
-- 
--@@ -69,12 +70,21 @@ const char *cameraLoc(const Camera& camera)
-- {
-- 	if (auto location = camera.properties().get(properties::Location)) {
-- 		switch (location.value()) {
--+#if LIBCAMERA_VERSION_MAJOR > 0 || (LIBCAMERA_VERSION_MAJOR == 0 && LIBCAMERA_VERSION_MINOR >= 8)
--+		case properties::LocationFront:
--+			return "front";
--+		case properties::LocationBack:
--+			return "back";
--+		case properties::LocationExternal:
--+			return "external";
--+#else
-- 		case properties::CameraLocationFront:
-- 			return "front";
-- 		case properties::CameraLocationBack:
-- 			return "back";
-- 		case properties::CameraLocationExternal:
-- 			return "external";
--+#endif
-- 		}
-- 	}
-- 
-diff --git a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb b/meta/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-similarity index 99%
-rename from meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-rename to meta/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-index 5fe4f3cb90..f641cd7b6d 100644
---- a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-+++ b/meta/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-@@ -12,12 +12,11 @@ LIC_FILES_CHKSUM = " \
+diff --git a/meta/recipes-graphics/mesa/venus-protocol/0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch b/meta/recipes-graphics/mesa/venus-protocol/0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch
+new file mode 100644
+index 0000000000..92eb5af20f
+--- /dev/null
++++ b/meta/recipes-graphics/mesa/venus-protocol/0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch
+@@ -0,0 +1,46 @@
++From f5e47d072ac0edb18e454bbec489ecc8e1af0cf7 Mon Sep 17 00:00:00 2001
++From: Khem Raj <raj.khem@gmail.com>
++Date: Thu, 3 Dec 2026 19:54:38 -0800
++Subject: [PATCH] templates: Initialize ret before passing it to vn_sizeof_*()
++
++The generated vn_sizeof_*_reply() and vn_decode_*_args_temp() helpers
++declare the return value and pass its address to vn_sizeof_<type>()
++without initializing it. Newer clang (seen with clang 23) reports this
++with -Wuninitialized-const-pointer, and the tests fail to build because
++the project sets werror=true:
++
++  error: variable 'ret' is uninitialized when passed as a const pointer
++  argument here [-Werror,-Wuninitialized-const-pointer]
++      cmd_size += vn_sizeof_VkResult(&ret);
++
++The value is never read, only its size is used. Initialize it to 0;
++all command return types are scalars or function pointers.
++
++Upstream-Status: Submitted [https://gitlab.freedesktop.org/virgl/venus-protocol/-/merge_requests/128]
++Signed-off-by: Khem Raj <raj.khem@gmail.com>
++---
++ templates/types_command.h | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/templates/types_command.h b/templates/types_command.h
++index 7c20641..148f196 100644
++--- a/templates/types_command.h
+++++ b/templates/types_command.h
++@@ -40,7 +40,7 @@ static inline void vn_decode_${ty.name}_args_temp(struct vn_cs_decoder *dec, str
++     size_t offset = vn_sizeof_VkCommandTypeEXT(&cmd_type);
++ %   if ty.ret:
++ 
++-    ${ty.ret.to_c()};
+++    ${ty.ret.to_c()} = 0;
++     ${GEN.sizeof_command_reply(ty, ty.ret, '', 'offset')}
++ % endif
++ %   for var in ty.variables:
++@@ -64,7 +64,7 @@ static inline size_t vn_sizeof_${ty.name}_reply(${ty.c_func_params()})
++     size_t cmd_size = vn_sizeof_VkCommandTypeEXT(&cmd_type);
++ 
++ % if ty.ret:
++-    ${ty.ret.to_c()};
+++    ${ty.ret.to_c()} = 0;
++     ${GEN.sizeof_command_reply(ty, ty.ret, '', 'cmd_size')}
++ % endif
++ % for var in ty.variables:
+diff --git a/meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb b/meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb
+index e7701a76f6..80699394d7 100644
+--- a/meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb
++++ b/meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb
+@@ -12,7 +12,9 @@ LICENSE = "MIT AND (Apache-2.0 OR MIT)"
+ LIC_FILES_CHKSUM = "file://meson.build;beginline=1;endline=2;md5=7e736041c5167e57165490a93689761e \
+                     file://xmls/vk.xml;beginline=4;endline=5;md5=6784716613b13820761ca251591ef4e1"
  
- DEPENDS = "dbus"
+-SRC_URI = "git://gitlab.freedesktop.org/virgl/venus-protocol.git;protocol=https;branch=main;tag=v${PV}"
++SRC_URI = "git://gitlab.freedesktop.org/virgl/venus-protocol.git;protocol=https;branch=main;tag=v${PV} \
++           file://0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch \
++           "
+ SRCREV = "ca19b6358d7cc491bc3e4de76f04c6700876a8fa"
  
--SRCREV = "4287f31510771fc999f8a58a024c81ca10b8d55f"
-+SRCREV = "d3069f761fe7d6e54980d55d59de22ce8cdf6bb4"
- BRANCH = "${@oe.utils.trim_version('${PV}', 2)}"
- SRC_URI = "git://gitlab.freedesktop.org/pipewire/pipewire.git;branch=${BRANCH};protocol=https;tag=${PV}"
- SRC_URI += "file://0001-pipewire-compress-offload.patch"
- SRC_URI += "file://0002-spa-plugins-alsa-acp-compat.h-p-is-already-const-do-.patch"
--SRC_URI += "file://0003-spa-libcamera-device-0.8-compatibility.patch"
- 
- inherit meson pkgconfig systemd gettext useradd
- 
+ DEPENDS = "python3-mako-native"
