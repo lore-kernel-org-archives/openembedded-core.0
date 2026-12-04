@@ -1,1443 +1,656 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3178.1796407240473390774
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3180.1796407240758589123
  for <openembedded-core@lists.openembedded.org>;
  Fri, 04 Dec 2026 10:00:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=DSKkl7oN;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=aBUpDeiK;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a2423723b1-6d053608-ef4c-4786-b6df-d067aa162b81-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=lTUZUUuF;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=2zJ/SlbV;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a2423724be-0d4eda51-9396-4cdc-8158-0eba052a877d-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796407239;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=UT7J8jTL/DA2diSsmgxwlSzzXD1eT4WRQKOThrjlrKQ=;
-	b=DSKkl7oNT0dZSGXMRgGXuSyMbhiGIOi0oHdkls97r/RZQog+Rq2iUvvrNNwkXEGX
-	3GLvUe7Ac4u1iDPUw7D2IgAslNy5hUhhD6cGzSVbXGiDwafTI8IQxvLgGyrP13nkAJ+
-	89znCQgrq2DDs6AjTH7pkVjmYMxpsP8HxNIqfm2k=
+	t=1796407240;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=OgoXW1TSqdE0VUO8KHPZzUnEHOvs4nipTHJdchfk5Vk=;
+	b=lTUZUUuF6t+GN2wOqF0+EUs5Exd6bgHbixfwiEBYfEbsRVQFeNqcfdjd/lkZYS9c
+	fFPMaYg+grE/n5fSSWqK2YhTWcTptNo4cUex9AaxEdpFUsfqGxqWe/rY2fAftxB5z1a
+	Zjs/LqM/wtzsupjqeF5GKo2gIx2dgDB/TtRrBCsg=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407239;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=UT7J8jTL/DA2diSsmgxwlSzzXD1eT4WRQKOThrjlrKQ=;
-	b=aBUpDeiK7uFOqVeIk92xkwbqTAaAzschiXtf2Z1Lfa1nXBulHKmvIqM3AlW92w0u
-	ui1EHRqyrWTLw+N0/7Qkeb11vGfJPpLfwQ7Q43fzQn/Y5fo2cwH2CSOXUODAdvha5ym
-	Z5YyoLCqjsgWcbTMiyywYqHFOnjhm9/m1Eyn5ow8=
-Content-Type: multipart/mixed; boundary="===============8363878815804667289=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407240;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=OgoXW1TSqdE0VUO8KHPZzUnEHOvs4nipTHJdchfk5Vk=;
+	b=2zJ/SlbVQBP/cWTTBpgqsecZBvRmwjBaSrcHTtMOMuEhJEWGIEN78uZ6ewE7n6VT
+	WKUXPLB+ZPvnBclr9v99ifdh0p5NtGbMAhFmfAOr+72z3xHozz12QnaXZdA7bYBDVC6
+	h+zYLiHzbfWew8XAszajEwD3ICqSCykdsLy5vXy4=
+Content-Type: multipart/mixed; boundary="===============4694329789866910695=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: =?utf-8?q?Enrico_J=C3=B6rns_=3Cyocto=40pengutronix=2Ede=3E?=@yoctoproject.org
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] barebox-tools: upgrading to 2026.11.0 SUCCEEDED
-Message-ID: <010101a2423723b1-6d053608-ef4c-4786-b6df-d067aa162b81-000000@us-west-2.amazonses.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] openssl: upgrading to 4.1.1 SUCCEEDED
+Message-ID: <010101a2423724be-0d4eda51-9396-4cdc-8158-0eba052a877d-000000@us-west-2.amazonses.com>
 Date: Fri, 4 Dec 2026 18:00:39 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.23
+X-SES-Outgoing: 2026.12.04-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252026
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252029
 
---===============8363878815804667289==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-Hello,
-
-this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *barebox-tools* to *2026.11.0* has Succeeded.
-
-Next steps:
-    - apply the patch: git am 0001-barebox-tools-upgrade-2026.09.0-2026.11.0.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
-
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
-
-Please review the attached files for further information and build/update failures.
-Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
-
-Regards,
-The Upgrade Helper
-
--- >8 --
-From 9b5787443d17be66bc33b725641328a42660dad3 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 11:46:33 +0000
-Subject: [PATCH] barebox-tools: upgrade 2026.09.0 -> 2026.11.0
-
-Release v2025.01.0
-==================
-
-Layerscape
-----------
-
-Support for the NXP-specific PPA Secure Monitor has been removed in
-favor of ARM Trusted Firmware-A as the former has been long unmaintained.
-
-I2C Adapter numbering
----------------------
-
-``i2c0`` to ``i2c31`` are now reserved for I2C adapters with device tree
-aliases. Do not rely on a fixed numbering for other non-aliased adapters.
-
-OP-TEE for Rockchip
--------------------
-
-The BL32 firmware images are now called ``firmware/rk3XXX-bl32.bin``
-instead of ``firmware/rk3XXX-op-tee.bin``. Raw OP-TEE binaries without
-a header now use the load address the vendor blobs are hardcoded to
-run at instead of the previous ``0x200000``. To override, use an OP-TEE
-image with a header specifying the correct load address.
-
-TFTP
-----
-
-The default TFTP window size has been reverted to 1 as many network
-drivers couldn't cope with the increased throughput.
-This can be reverted by setting ``CONFIG_FS_TFTP_MAX_WINDOW_SIZE``
-or at runtime via the
-:ref:`global.tftp.windowsize <magicvar_global_tftp_windowsize>` variable.
-
-Release v2025.02.0
-==================
-
-Environment Auto-Probe
-----------------------
-
-A new magic variable ``global.env.autoprobe``
-now controls whether barebox
-will automatically probe known block devices for a GPT barebox environment
-partition if no environment was specified by other means.
-
-The variable defaults to ``0`` (false) if ``CONFIG_INSECURE`` is disabled.
-
-The most secure option remains disabling ``CONFIG_ENV_HANDLING`` completely
-or, starting with v2025.10.0, using the security policy support for runtime
-access control.
-
-Zynq 7000
----------
-
-The MMC controller numbering is now fixed: ``mmc0`` & ``mmc1`` for
-``&sdhci0`` and ``&sdhci1`` respectively.
-
-Release v2025.03.0
-==================
-
-OMAP console fixup
-------------------
-
-The option ``CONFIG_DRIVER_SERIAL_NS16550_OMAP_TTYS`` now controls whether
-barebox fixes up ``ttyS`` or ``ttyO`` into the kernel command line
-``console=`` option.
-
-fixed-partitions on SD/MMC
---------------------------
-
-Linux v6.13-rc1 added ``CONFIG_OF_PARTITION``, which interprets
-``fixed-partitions`` nodes in SD/MMC nodes differently to the barebox
-behavior: It ignores the GPT/MBR if fixed-partitions are specified,
-instead of allowing them to co-exist like in barebox.
-
-To accommodate both the existing barebox and the new kernel functionality,
-users should replace ``fixed-partitions``-compatible device tree subnodes
-of SD/eMMC with ``barebox,fixed-partitions``.
-
-Similarly, the default for
-:ref:`global.of_partition_binding <magicvar_global_of_partition_binding>`
-has been changed to the new ``adaptive`` option, which fixes up
-``barebox,fixed-partitions`` except for MTD.
-
-Release v2025.05.0
-==================
-
-Configuration options
----------------------
-
-  This can be customized via setting the
-  :ref:`global.linux.rootwait <magicvar_global_linux_rootwait>`
-  variable or by disabling the option.
-
-Bootloader Specification
-------------------------
-
-  Previously only the first partition with the XBOOTLDR partition type
-  was considered.
-
-  If an XBOOTLDR partition exists, barebox will no longer walk
-  all partitions to find further
-  bootloader spec entries.
-
-Board support
--------------
-
-  Users should migrate to FIP images with barebox as nontrusted firmware
-  (BL33) and the barebox device tree as hardware config.
-
-  Use of multiple device trees is not supported directly by the FIP format
-  and can be substituted by a barebox image embedding multiple device trees
-  and using the hardware config FIP slot only as dummy.
-  See the lxa-tac board for an example.
-
-Shell and magic variables
--------------------------
-
-  This does not affect users setting ``nv boot.default``, but for
-  others, barebox will look for bootloader spec on the bootsource
-  medium first.
-
-Build system
-------------
-
-Bisectability
--------------
-
-Following regressions had a wider impact and could falsify git bisect results:
-
-Release v2025.08.0
-==================
-
-W^X on ARM
-----------
-
-``CONFIG_ARM_MMU_PERMISSIONS=y`` is now the default and instructs barebox to map
-its memory regions with more restricted permissions: Data is no longer
-executable
-and code as well as read-only data is no longer writable.
-
-This can lead to breakage in code that had invalid assumptions beforehand,
-e.g. code expecting on-chip SRAMs to be executable or bogus code casting away
-const. Please report to upstream any issues that are resolved by disabling
-``CONFIG_ARM_MMU_PERMISSIONS``, so they can be properly fixed.
-
-Bootchooser
------------
-
-Bootchooser now interprets a top-level ``attempts_locked`` variable.
-For more information, see :ref:`attempts lock feature
-<bootchooser,attempts_lock>`.
-
-Board support
--------------
-
-The hardcoded Vexpress partition layout for barebox, its environment and state
-has been changed. The first 5M of the NOR flash should now be reserved for
-barebox use. barebox will, by default, fix up the new partition layout into
-the kernel device tree.
-
-Release v2025.09
-
-[Changelog truncated as it exceeds 5000 characters;
-the full changelog can be found in an attachment to the AUH email]
----
- meta/recipes-bsp/barebox/barebox-common.inc | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/meta/recipes-bsp/barebox/barebox-common.inc b/meta/recipes-bsp/barebox/barebox-common.inc
-index d94798193b..f0924e3e8e 100644
---- a/meta/recipes-bsp/barebox/barebox-common.inc
-+++ b/meta/recipes-bsp/barebox/barebox-common.inc
-@@ -3,6 +3,6 @@ SECTION = "bootloaders"
- 
- LIC_FILES_CHKSUM = "file://COPYING;md5=f5125d13e000b9ca1f0d3364286c4192"
- 
--PV = "2026.09.0"
-+PV = "2026.11.0"
- SRC_URI = "https://barebox.org/download/barebox-${PV}.tar.bz2"
--SRC_URI[sha256sum] = "491b504c8a79b5a4e30c419b824916b7329bad8abfe34987ba066bafa1fbcfc5"
-+SRC_URI[sha256sum] = "81e10862fd4178aa10d8704e98f023c47ed7d1597f15e31d04e369599e1bd160"
--- 
-2.47.1
-
-
---===============8363878815804667289==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemuarm_musl.txt"
-
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2021 targets, 65 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "arm-poky-linux-musleabi"
-MACHINE              = "qemuarm"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-460e544fc43b5595f43338f0d8fd10fece95ae01"
-TUNE_FEATURES        = "arm vfp cortexa15 neon thumb callconvention-hard"
-meta                 = "tmp-auh-upgrades:460e544fc43b5595f43338f0d8fd10fece95ae01"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 266 Local 249 Mirrors 0 Missed 17 Current 284 (93% match, 96% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Running setscene task 372 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_populate_lic_setscene)
-NOTE: Running setscene task 379 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/udev/eudev_3.3.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 385 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_deploy_source_date_epoch_setscene)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_populate_lic_setscene: Started
-NOTE: recipe eudev-3.3.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_deploy_source_date_epoch_setscene: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_populate_lic_setscene: Succeeded
-NOTE: Running task 948 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_recipe_qa)
-NOTE: recipe libusb1-1.0.30-r0: task do_deploy_source_date_epoch_setscene: Succeeded
-NOTE: Running setscene task 387 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_recipe_qa_setscene)
-NOTE: recipe eudev-3.3.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 388 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 389 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/kmod/kmod_34.3.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 390 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 391 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/udev/eudev_3.3.0.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 392 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 393 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/udev/eudev_3.3.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 394 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/udev/eudev_3.3.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_recipe_qa: Started
-NOTE: recipe update-rc.d-0.8+git-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe initscripts-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe eudev-3.3.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe kmod-34.3-r0: task do_create_spdx_setscene: Started
-NOTE: recipe eudev-3.3.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe eudev-3.3.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe util-linux-2.42.4-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe update-rc.d-0.8+git-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running task 950 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_fetch)
-NOTE: recipe initscripts-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 395 of 550 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_create_spdx_setscene)
-NOTE: recipe kmod-34.3-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe eudev-3.3.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 396 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 397 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 398 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/kmod/kmod_34.3.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 399 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 400 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe eudev-3.3.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe util-linux-2.42.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 402 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 403 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_packagedata_setscene)
-NOTE: Running setscene task 404 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/kmod/kmod_34.3.bb:do_packagedata_setscene)
-NOTE: Running setscene task 405 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_packagedata_setscene)
-NOTE: Running setscene task 406 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 407 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 408 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe libusb1-1.0.30-r0: task do_fetch: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running setscene task 409 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_create_spdx_setscene)
-NOTE: recipe eudev-3.3.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe update-rc.d-native-0.8+git-r0: task do_create_spdx_setscene: Started
-NOTE: Running setscene task 410 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_create_spdx_setscene)
-NOTE: recipe update-rc.d-0.8+git-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe initscripts-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_fetch: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe xz-5.8.4-r0: task do_create_spdx_setscene: Started
-NOTE: Running setscene task 411 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_create_spdx_setscene)
-NOTE: recipe kmod-34.3-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe update-rc.d-0.8+git-r0: task do_packagedata_setscene: Started
-NOTE: recipe initscripts-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_spdx_setscene: Started
-NOTE: recipe kmod-34.3-r0: task do_packagedata_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_create_spdx_setscene: Started
-NOTE: recipe update-rc.d-native-0.8+git-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe update-rc.d-0.8+git-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe util-linux-2.42.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_spdx_setscene: Started
-NOTE: Running setscene task 412 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 413 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_populate_sysroot_setscene)
-NOTE: recipe util-linux-2.42.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_spdx_setscene: Started
-NOTE: recipe initscripts-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 415 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_populate_sysroot_setscene)
-NOTE: recipe xz-5.8.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 416 of 550 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe libcap-ng-0.9.6-r0: task do_create_spdx_setscene: Started
-NOTE: recipe kmod-34.3-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 418 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 419 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/udev/eudev_3.3.0.bb:do_recipe_qa_setscene)
-NOTE: recipe update-rc.d-0.8+git-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 420 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/kmod/kmod_34.3.bb:do_populate_sysroot_setscene)
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe initscripts-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 422 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 423 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe update-rc.d-0.8+git-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe util-linux-2.42.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libpam-1.7.3-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running task 954 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_unpack)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 425 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 426 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe kmod-34.3-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 427 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 428 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe initscripts-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe util-linux-2.42.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 429 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_create_spdx_setscene)
-NOTE: recipe update-rc.d-native-0.8+git-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_create_spdx_setscene: Started
-NOTE: recipe eudev-3.3.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe kmod-34.3-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe xz-5.8.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe openssl-4.1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_unpack: Started
-NOTE: recipe update-rc.d-0.8+git-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: Running setscene task 431 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_packagedata_setscene)
-NOTE: recipe eudev-3.3.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libpam-1.7.3-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe bash-completion-2.18.0-r0: task do_create_spdx_setscene: Started
-NOTE: Running setscene task 432 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe update-rc.d-native-0.8+git-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 433 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_packagedata_setscene)
-NOTE: recipe initscripts-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe ncurses-6.6-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 436 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/initscripts/initscripts_1.0.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 437 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/update-rc.d/update-rc.d_0.8.bb:do_recipe_qa_setscene)
-NOTE: recipe xz-5.8.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 438 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 439 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe util-linux-2.42.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe zlib-1.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running task 966 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_fetch)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libpam-1.7.3-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe kmod-34.3-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe bash-completion-2.18.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 440 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 442 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 443 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/kmod/kmod_34.3.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 444 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_spdx_setscene)
-NOTE: recipe libcap-ng-0.9.6-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_unpack: Succeeded
-NOTE: recipe update-rc.d-0.8+git-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe initscripts-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe xz-5.8.4-r0: task do_packagedata_setscene: Started
-NOTE: Running task 972 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_patch)
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_fetch: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_fetch: Succeeded
-NOTE: recipe update-rc.d-0.8+git-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running task 973 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_unpack)
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe initscripts-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libcap-ng-0.9.6-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 445 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe xz-5.8.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe openssl-4.1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe kmod-34.3-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libusb1-1.0.30-r0: task do_patch: Started
-NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 446 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe openssl-4.1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 448 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_spdx_setscene)
-NOTE: recipe kmod-34.3-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_unpack: Started
-NOTE: recipe bash-completion-2.18.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe xz-5.8.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe util-linux-2.42.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 451 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 452 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_packagedata_setscene)
-NOTE: Running setscene task 453 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 454 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 455 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_packagedata_setscene)
-NOTE: Running setscene task 456 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_packagedata_setscene)
-NOTE: Running setscene task 457 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 458 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 459 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_packagedata_setscene)
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_patch: Succeeded
-NOTE: Running setscene task 460 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_packagedata_setscene)
-NOTE: recipe xz-5.8.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 461 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_populate_sysroot_setscene)
-NOTE: recipe bash-completion-2.18.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 462 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_packagedata_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_populate_sysroot_setscene: Started
-NOTE: Running setscene task 464 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_packagedata_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_packagedata_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_packagedata_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_packagedata_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 465 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_spdx_setscene)
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 467 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_recipe_qa_setscene)
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 470 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_recipe_qa_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 473 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_recipe_qa_setscene)
-NOTE: recipe libcap-ng-0.9.6-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe zlib-1.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe ncurses-6.6-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: Running setscene task 475 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 477 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_recipe_qa_setscene)
-NOTE: recipe libpam-1.7.3-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe ncurses-6.6-r0: task do_packagedata_setscene: Succeeded
-WARNING: Logfile for failed setscene task is /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/cortexa15t2hf-neon-poky-linux-musleabi/libcap-ng/0.9.6/temp/log.do_packagedata_setscene.998169
-NOTE: Running setscene task 478 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_recipe_spdx_setscene)
-WARNING: Setscene task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_packagedata_setscene) failed with exit code '1' - real task will be run instead
-NOTE: Running setscene task 481 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 482 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_package_setscene)
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe xz-5.8.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe util-linux-2.42.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe xz-5.8.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe util-linux-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe zlib-1.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 483 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_populate_sysroot_setscene)
-NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 484 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 485 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_spdx_setscene)
-NOTE: recipe openssl-4.1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 487 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_recipe_qa_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 488 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Started
-NOTE: recipe openssl-4.1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 493 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_recipe_qa_setscene)
-NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 495 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 496 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 497 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 498 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_spdx_setscene)
-NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 500 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 502 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_recipe_qa_setscene)
-NOTE: recipe libpam-1.7.3-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 503 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 504 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 505 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 506 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_package_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running task 1085 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_create_recipe_spdx)
-NOTE: recipe libusb1-1.0.30-r0: task do_create_recipe_spdx: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_package_setscene: Succeeded
-NOTE: Running setscene task 508 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 509 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 510 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_packagedata_setscene)
-NOTE: recipe libusb1-1.0.30-r0: task do_create_recipe_spdx: Succeeded
-NOTE: Running task 1086 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_create_recipe_spdx)
-NOTE: recipe bash-completion-2.18.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe bash-completion-2.18.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_create_recipe_spdx: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe bash-completion-2.18.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 512 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_packagedata_setscene)
-NOTE: recipe bash-completion-2.18.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 514 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 515 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_recipe_qa_setscene)
-NOTE: recipe libtool-cross-2.6.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe bash-completion-2.18.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe bash-completion-2.18.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libtool-cross-2.6.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 516 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 518 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_recipe_qa_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 520 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_packagedata_setscene)
-NOTE: recipe libtool-cross-2.6.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe libtool-cross-2.6.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 522 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_packagedata_setscene)
-NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 524 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_packagedata_setscene)
-NOTE: Running setscene task 525 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 526 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_packagedata_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 527 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 529 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_populate_sysroot_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 533 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 534 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_populate_sysroot_setscene)
-NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 536 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 537 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 539 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 541 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_recipe_qa_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 546 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 548 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_recipe_qa_setscene)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_unpack: Succeeded
-NOTE: Running task 1122 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_patch)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 550 of 550 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_recipe_qa_setscene)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_patch: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_patch: Succeeded
-NOTE: Running task 1141 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_deploy_source_date_epoch)
-NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Setscene tasks completed
-NOTE: Running task 1285 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1305 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_packagedata)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_packagedata: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe libcap-ng-0.9.6-r0: task do_packagedata: Succeeded
-NOTE: recipe libusb1-1.0.30-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1331 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_configure)
-NOTE: recipe libusb1-1.0.30-r0: task do_configure: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_configure: Succeeded
-NOTE: Running task 1332 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_configure_ptest_base)
-NOTE: recipe libusb1-1.0.30-r0: task do_configure_ptest_base: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_configure_ptest_base: Succeeded
-NOTE: Running task 1333 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_compile)
-NOTE: recipe libusb1-1.0.30-r0: task do_compile: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_compile: Succeeded
-NOTE: Running task 1334 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_compile_ptest_base)
-NOTE: recipe libusb1-1.0.30-r0: task do_compile_ptest_base: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_compile_ptest_base: Succeeded
-NOTE: Running task 1335 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_install)
-NOTE: recipe libusb1-1.0.30-r0: task do_install: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_install: Succeeded
-NOTE: Running task 1336 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_install_ptest_base)
-NOTE: recipe libusb1-1.0.30-r0: task do_install_ptest_base: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_install_ptest_base: Succeeded
-NOTE: Running task 1337 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_package)
-NOTE: Running task 1338 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_populate_sysroot)
-NOTE: recipe libusb1-1.0.30-r0: task do_package: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_populate_sysroot: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_populate_sysroot: Succeeded
-NOTE: Running task 1339 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_prepare_recipe_sysroot)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1340 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_configure)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_configure: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_configure: Succeeded
-NOTE: Running task 1341 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_compile)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_compile: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_package: Succeeded
-NOTE: Running task 1342 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_packagedata)
-NOTE: recipe libusb1-1.0.30-r0: task do_packagedata: Started
-NOTE: recipe libusb1-1.0.30-r0: task do_packagedata: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_packagedata unihash changed to 3a0cd4d674277bd346bf649ff16472865cd00955b44e016d11d75d3e425cb425
-NOTE: Setscene tasks completed
-NOTE: Running task 1343 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libusb/libusb1_1.0.30.bb:do_create_spdx)
-NOTE: recipe libusb1-1.0.30-r0: task do_create_spdx: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_compile: Succeeded
-NOTE: Setscene tasks completed
-NOTE: Running task 1344 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_install)
-NOTE: recipe libusb1-1.0.30-r0: task do_create_spdx: Succeeded
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_install: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_install: Succeeded
-NOTE: Running task 1345 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_package)
-NOTE: Running task 1346 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_populate_sysroot)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_populate_sysroot: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_populate_sysroot: Succeeded
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package: Succeeded
-NOTE: Running task 1347 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_packagedata)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_packagedata: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_packagedata: Succeeded
-NOTE: Running task 1348 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_create_spdx)
-NOTE: Running task 1349 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_package_write_ipk)
-NOTE: Running task 1350 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_package_write_deb)
-NOTE: Running task 1351 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_package_write_rpm)
-NOTE: Running task 1352 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_package_qa)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_create_spdx: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package_write_ipk: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package_write_deb: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package_write_rpm: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package_qa: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_create_spdx: Succeeded
-NOTE: Running task 1353 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_create_package_spdx)
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package_write_ipk: Succeeded
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package_write_deb: Succeeded
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_create_package_spdx: Started
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package_write_rpm: Succeeded
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_package_qa: Succeeded
-NOTE: recipe barebox-tools-2026.11.0-r0: task do_create_package_spdx: Succeeded
-NOTE: Running noexec task 1354 of 1354 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-bsp/barebox/barebox-tools.bb:do_build)
-NOTE: Tasks Summary: Attempted 1354 tasks of which 1318 didn't need to be rerun and all succeeded.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-
-Summary: There were 10 ERROR messages, returning a non-zero exit code.
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng-src went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng-dbg went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng-staticdev went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng-dev went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng-doc went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng-locale went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng-bin went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng-bash-completion went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: QA Issue: Package version for package libcap-ng went backwards which would break package feeds (from 0:1.0-r0 to 0:0.9.6-r0) [version-going-backwards]
-ERROR: libcap-ng-0.9.6-r0 do_packagedata_setscene: Fatal QA errors were found, failing task.
-
---===============8363878815804667289==
-Content-Type: application/octet-stream
+--===============4694329789866910695==
+Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-barebox-tools-upgrade-2026.09.0-2026.11.0.patch"
 
-RnJvbSA5YjU3ODc0NDNkMTdiZTY2YmMzM2I3MjU2NDEzMjhhNDI2NjBkYWQzIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxMTo0NjozMyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGJh
-cmVib3gtdG9vbHM6IHVwZ3JhZGUgMjAyNi4wOS4wIC0+IDIwMjYuMTEuMAoKUmVsZWFzZSB2MjAy
-NS4wMS4wCj09PT09PT09PT09PT09PT09PQoKTGF5ZXJzY2FwZQotLS0tLS0tLS0tCgpTdXBwb3J0
-IGZvciB0aGUgTlhQLXNwZWNpZmljIFBQQSBTZWN1cmUgTW9uaXRvciBoYXMgYmVlbiByZW1vdmVk
-IGluCmZhdm9yIG9mIEFSTSBUcnVzdGVkIEZpcm13YXJlLUEgYXMgdGhlIGZvcm1lciBoYXMgYmVl
-biBsb25nIHVubWFpbnRhaW5lZC4KCkkyQyBBZGFwdGVyIG51bWJlcmluZwotLS0tLS0tLS0tLS0t
-LS0tLS0tLS0KCmBgaTJjMGBgIHRvIGBgaTJjMzFgYCBhcmUgbm93IHJlc2VydmVkIGZvciBJMkMg
-YWRhcHRlcnMgd2l0aCBkZXZpY2UgdHJlZQphbGlhc2VzLiBEbyBub3QgcmVseSBvbiBhIGZpeGVk
-IG51bWJlcmluZyBmb3Igb3RoZXIgbm9uLWFsaWFzZWQgYWRhcHRlcnMuCgpPUC1URUUgZm9yIFJv
-Y2tjaGlwCi0tLS0tLS0tLS0tLS0tLS0tLS0KClRoZSBCTDMyIGZpcm13YXJlIGltYWdlcyBhcmUg
-bm93IGNhbGxlZCBgYGZpcm13YXJlL3JrM1hYWC1ibDMyLmJpbmBgCmluc3RlYWQgb2YgYGBmaXJt
-d2FyZS9yazNYWFgtb3AtdGVlLmJpbmBgLiBSYXcgT1AtVEVFIGJpbmFyaWVzIHdpdGhvdXQKYSBo
-ZWFkZXIgbm93IHVzZSB0aGUgbG9hZCBhZGRyZXNzIHRoZSB2ZW5kb3IgYmxvYnMgYXJlIGhhcmRj
-b2RlZCB0bwpydW4gYXQgaW5zdGVhZCBvZiB0aGUgcHJldmlvdXMgYGAweDIwMDAwMGBgLiBUbyBv
-dmVycmlkZSwgdXNlIGFuIE9QLVRFRQppbWFnZSB3aXRoIGEgaGVhZGVyIHNwZWNpZnlpbmcgdGhl
-IGNvcnJlY3QgbG9hZCBhZGRyZXNzLgoKVEZUUAotLS0tCgpUaGUgZGVmYXVsdCBURlRQIHdpbmRv
-dyBzaXplIGhhcyBiZWVuIHJldmVydGVkIHRvIDEgYXMgbWFueSBuZXR3b3JrCmRyaXZlcnMgY291
-bGRuJ3QgY29wZSB3aXRoIHRoZSBpbmNyZWFzZWQgdGhyb3VnaHB1dC4KVGhpcyBjYW4gYmUgcmV2
-ZXJ0ZWQgYnkgc2V0dGluZyBgYENPTkZJR19GU19URlRQX01BWF9XSU5ET1dfU0laRWBgCm9yIGF0
-IHJ1bnRpbWUgdmlhIHRoZQo6cmVmOmBnbG9iYWwudGZ0cC53aW5kb3dzaXplIDxtYWdpY3Zhcl9n
-bG9iYWxfdGZ0cF93aW5kb3dzaXplPmAgdmFyaWFibGUuCgpSZWxlYXNlIHYyMDI1LjAyLjAKPT09
-PT09PT09PT09PT09PT09CgpFbnZpcm9ubWVudCBBdXRvLVByb2JlCi0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0KCkEgbmV3IG1hZ2ljIHZhcmlhYmxlIGBgZ2xvYmFsLmVudi5hdXRvcHJvYmVgYApub3cg
-Y29udHJvbHMgd2hldGhlciBiYXJlYm94CndpbGwgYXV0b21hdGljYWxseSBwcm9iZSBrbm93biBi
-bG9jayBkZXZpY2VzIGZvciBhIEdQVCBiYXJlYm94IGVudmlyb25tZW50CnBhcnRpdGlvbiBpZiBu
-byBlbnZpcm9ubWVudCB3YXMgc3BlY2lmaWVkIGJ5IG90aGVyIG1lYW5zLgoKVGhlIHZhcmlhYmxl
-IGRlZmF1bHRzIHRvIGBgMGBgIChmYWxzZSkgaWYgYGBDT05GSUdfSU5TRUNVUkVgYCBpcyBkaXNh
-YmxlZC4KClRoZSBtb3N0IHNlY3VyZSBvcHRpb24gcmVtYWlucyBkaXNhYmxpbmcgYGBDT05GSUdf
-RU5WX0hBTkRMSU5HYGAgY29tcGxldGVseQpvciwgc3RhcnRpbmcgd2l0aCB2MjAyNS4xMC4wLCB1
-c2luZyB0aGUgc2VjdXJpdHkgcG9saWN5IHN1cHBvcnQgZm9yIHJ1bnRpbWUKYWNjZXNzIGNvbnRy
-b2wuCgpaeW5xIDcwMDAKLS0tLS0tLS0tCgpUaGUgTU1DIGNvbnRyb2xsZXIgbnVtYmVyaW5nIGlz
-IG5vdyBmaXhlZDogYGBtbWMwYGAgJiBgYG1tYzFgYCBmb3IKYGAmc2RoY2kwYGAgYW5kIGBgJnNk
-aGNpMWBgIHJlc3BlY3RpdmVseS4KClJlbGVhc2UgdjIwMjUuMDMuMAo9PT09PT09PT09PT09PT09
-PT0KCk9NQVAgY29uc29sZSBmaXh1cAotLS0tLS0tLS0tLS0tLS0tLS0KClRoZSBvcHRpb24gYGBD
-T05GSUdfRFJJVkVSX1NFUklBTF9OUzE2NTUwX09NQVBfVFRZU2BgIG5vdyBjb250cm9scyB3aGV0
-aGVyCmJhcmVib3ggZml4ZXMgdXAgYGB0dHlTYGAgb3IgYGB0dHlPYGAgaW50byB0aGUga2VybmVs
-IGNvbW1hbmQgbGluZQpgYGNvbnNvbGU9YGAgb3B0aW9uLgoKZml4ZWQtcGFydGl0aW9ucyBvbiBT
-RC9NTUMKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KCkxpbnV4IHY2LjEzLXJjMSBhZGRlZCBg
-YENPTkZJR19PRl9QQVJUSVRJT05gYCwgd2hpY2ggaW50ZXJwcmV0cwpgYGZpeGVkLXBhcnRpdGlv
-bnNgYCBub2RlcyBpbiBTRC9NTUMgbm9kZXMgZGlmZmVyZW50bHkgdG8gdGhlIGJhcmVib3gKYmVo
-YXZpb3I6IEl0IGlnbm9yZXMgdGhlIEdQVC9NQlIgaWYgZml4ZWQtcGFydGl0aW9ucyBhcmUgc3Bl
-Y2lmaWVkLAppbnN0ZWFkIG9mIGFsbG93aW5nIHRoZW0gdG8gY28tZXhpc3QgbGlrZSBpbiBiYXJl
-Ym94LgoKVG8gYWNjb21tb2RhdGUgYm90aCB0aGUgZXhpc3RpbmcgYmFyZWJveCBhbmQgdGhlIG5l
-dyBrZXJuZWwgZnVuY3Rpb25hbGl0eSwKdXNlcnMgc2hvdWxkIHJlcGxhY2UgYGBmaXhlZC1wYXJ0
-aXRpb25zYGAtY29tcGF0aWJsZSBkZXZpY2UgdHJlZSBzdWJub2RlcwpvZiBTRC9lTU1DIHdpdGgg
-YGBiYXJlYm94LGZpeGVkLXBhcnRpdGlvbnNgYC4KClNpbWlsYXJseSwgdGhlIGRlZmF1bHQgZm9y
-CjpyZWY6YGdsb2JhbC5vZl9wYXJ0aXRpb25fYmluZGluZyA8bWFnaWN2YXJfZ2xvYmFsX29mX3Bh
-cnRpdGlvbl9iaW5kaW5nPmAKaGFzIGJlZW4gY2hhbmdlZCB0byB0aGUgbmV3IGBgYWRhcHRpdmVg
-YCBvcHRpb24sIHdoaWNoIGZpeGVzIHVwCmBgYmFyZWJveCxmaXhlZC1wYXJ0aXRpb25zYGAgZXhj
-ZXB0IGZvciBNVEQuCgpSZWxlYXNlIHYyMDI1LjA1LjAKPT09PT09PT09PT09PT09PT09CgpDb25m
-aWd1cmF0aW9uIG9wdGlvbnMKLS0tLS0tLS0tLS0tLS0tLS0tLS0tCgogIFRoaXMgY2FuIGJlIGN1
-c3RvbWl6ZWQgdmlhIHNldHRpbmcgdGhlCiAgOnJlZjpgZ2xvYmFsLmxpbnV4LnJvb3R3YWl0IDxt
-YWdpY3Zhcl9nbG9iYWxfbGludXhfcm9vdHdhaXQ+YAogIHZhcmlhYmxlIG9yIGJ5IGRpc2FibGlu
-ZyB0aGUgb3B0aW9uLgoKQm9vdGxvYWRlciBTcGVjaWZpY2F0aW9uCi0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLQoKICBQcmV2aW91c2x5IG9ubHkgdGhlIGZpcnN0IHBhcnRpdGlvbiB3aXRoIHRoZSBY
-Qk9PVExEUiBwYXJ0aXRpb24gdHlwZQogIHdhcyBjb25zaWRlcmVkLgoKICBJZiBhbiBYQk9PVExE
-UiBwYXJ0aXRpb24gZXhpc3RzLCBiYXJlYm94IHdpbGwgbm8gbG9uZ2VyIHdhbGsKICBhbGwgcGFy
-dGl0aW9ucyB0byBmaW5kIGZ1cnRoZXIKICBib290bG9hZGVyIHNwZWMgZW50cmllcy4KCkJvYXJk
-IHN1cHBvcnQKLS0tLS0tLS0tLS0tLQoKICBVc2VycyBzaG91bGQgbWlncmF0ZSB0byBGSVAgaW1h
-Z2VzIHdpdGggYmFyZWJveCBhcyBub250cnVzdGVkIGZpcm13YXJlCiAgKEJMMzMpIGFuZCB0aGUg
-YmFyZWJveCBkZXZpY2UgdHJlZSBhcyBoYXJkd2FyZSBjb25maWcuCgogIFVzZSBvZiBtdWx0aXBs
-ZSBkZXZpY2UgdHJlZXMgaXMgbm90IHN1cHBvcnRlZCBkaXJlY3RseSBieSB0aGUgRklQIGZvcm1h
-dAogIGFuZCBjYW4gYmUgc3Vic3RpdHV0ZWQgYnkgYSBiYXJlYm94IGltYWdlIGVtYmVkZGluZyBt
-dWx0aXBsZSBkZXZpY2UgdHJlZXMKICBhbmQgdXNpbmcgdGhlIGhhcmR3YXJlIGNvbmZpZyBGSVAg
-c2xvdCBvbmx5IGFzIGR1bW15LgogIFNlZSB0aGUgbHhhLXRhYyBib2FyZCBmb3IgYW4gZXhhbXBs
-ZS4KClNoZWxsIGFuZCBtYWdpYyB2YXJpYWJsZXMKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoK
-ICBUaGlzIGRvZXMgbm90IGFmZmVjdCB1c2VycyBzZXR0aW5nIGBgbnYgYm9vdC5kZWZhdWx0YGAs
-IGJ1dCBmb3IKICBvdGhlcnMsIGJhcmVib3ggd2lsbCBsb29rIGZvciBib290bG9hZGVyIHNwZWMg
-b24gdGhlIGJvb3Rzb3VyY2UKICBtZWRpdW0gZmlyc3QuCgpCdWlsZCBzeXN0ZW0KLS0tLS0tLS0t
-LS0tCgpCaXNlY3RhYmlsaXR5Ci0tLS0tLS0tLS0tLS0KCkZvbGxvd2luZyByZWdyZXNzaW9ucyBo
-YWQgYSB3aWRlciBpbXBhY3QgYW5kIGNvdWxkIGZhbHNpZnkgZ2l0IGJpc2VjdCByZXN1bHRzOgoK
-UmVsZWFzZSB2MjAyNS4wOC4wCj09PT09PT09PT09PT09PT09PQoKV15YIG9uIEFSTQotLS0tLS0t
-LS0tCgpgYENPTkZJR19BUk1fTU1VX1BFUk1JU1NJT05TPXlgYCBpcyBub3cgdGhlIGRlZmF1bHQg
-YW5kIGluc3RydWN0cyBiYXJlYm94IHRvIG1hcAppdHMgbWVtb3J5IHJlZ2lvbnMgd2l0aCBtb3Jl
-IHJlc3RyaWN0ZWQgcGVybWlzc2lvbnM6IERhdGEgaXMgbm8gbG9uZ2VyCmV4ZWN1dGFibGUKYW5k
-IGNvZGUgYXMgd2VsbCBhcyByZWFkLW9ubHkgZGF0YSBpcyBubyBsb25nZXIgd3JpdGFibGUuCgpU
-aGlzIGNhbiBsZWFkIHRvIGJyZWFrYWdlIGluIGNvZGUgdGhhdCBoYWQgaW52YWxpZCBhc3N1bXB0
-aW9ucyBiZWZvcmVoYW5kLAplLmcuIGNvZGUgZXhwZWN0aW5nIG9uLWNoaXAgU1JBTXMgdG8gYmUg
-ZXhlY3V0YWJsZSBvciBib2d1cyBjb2RlIGNhc3RpbmcgYXdheQpjb25zdC4gUGxlYXNlIHJlcG9y
-dCB0byB1cHN0cmVhbSBhbnkgaXNzdWVzIHRoYXQgYXJlIHJlc29sdmVkIGJ5IGRpc2FibGluZwpg
-YENPTkZJR19BUk1fTU1VX1BFUk1JU1NJT05TYGAsIHNvIHRoZXkgY2FuIGJlIHByb3Blcmx5IGZp
-eGVkLgoKQm9vdGNob29zZXIKLS0tLS0tLS0tLS0KCkJvb3RjaG9vc2VyIG5vdyBpbnRlcnByZXRz
-IGEgdG9wLWxldmVsIGBgYXR0ZW1wdHNfbG9ja2VkYGAgdmFyaWFibGUuCkZvciBtb3JlIGluZm9y
-bWF0aW9uLCBzZWUgOnJlZjpgYXR0ZW1wdHMgbG9jayBmZWF0dXJlCjxib290Y2hvb3NlcixhdHRl
-bXB0c19sb2NrPmAuCgpCb2FyZCBzdXBwb3J0Ci0tLS0tLS0tLS0tLS0KClRoZSBoYXJkY29kZWQg
-VmV4cHJlc3MgcGFydGl0aW9uIGxheW91dCBmb3IgYmFyZWJveCwgaXRzIGVudmlyb25tZW50IGFu
-ZCBzdGF0ZQpoYXMgYmVlbiBjaGFuZ2VkLiBUaGUgZmlyc3QgNU0gb2YgdGhlIE5PUiBmbGFzaCBz
-aG91bGQgbm93IGJlIHJlc2VydmVkIGZvcgpiYXJlYm94IHVzZS4gYmFyZWJveCB3aWxsLCBieSBk
-ZWZhdWx0LCBmaXggdXAgdGhlIG5ldyBwYXJ0aXRpb24gbGF5b3V0IGludG8KdGhlIGtlcm5lbCBk
-ZXZpY2UgdHJlZS4KClJlbGVhc2UgdjIwMjUuMDkKCltDaGFuZ2Vsb2cgdHJ1bmNhdGVkIGFzIGl0
-IGV4Y2VlZHMgNTAwMCBjaGFyYWN0ZXJzOwp0aGUgZnVsbCBjaGFuZ2Vsb2cgY2FuIGJlIGZvdW5k
-IGluIGFuIGF0dGFjaG1lbnQgdG8gdGhlIEFVSCBlbWFpbF0KLS0tCiBtZXRhL3JlY2lwZXMtYnNw
-L2JhcmVib3gvYmFyZWJveC1jb21tb24uaW5jIHwgNCArKy0tCiAxIGZpbGUgY2hhbmdlZCwgMiBp
-bnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1i
-c3AvYmFyZWJveC9iYXJlYm94LWNvbW1vbi5pbmMgYi9tZXRhL3JlY2lwZXMtYnNwL2JhcmVib3gv
-YmFyZWJveC1jb21tb24uaW5jCmluZGV4IGQ5NDc5ODE5M2IuLmYwOTI0ZTNlOGUgMTAwNjQ0Ci0t
-LSBhL21ldGEvcmVjaXBlcy1ic3AvYmFyZWJveC9iYXJlYm94LWNvbW1vbi5pbmMKKysrIGIvbWV0
-YS9yZWNpcGVzLWJzcC9iYXJlYm94L2JhcmVib3gtY29tbW9uLmluYwpAQCAtMyw2ICszLDYgQEAg
-U0VDVElPTiA9ICJib290bG9hZGVycyIKIAogTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vQ09Q
-WUlORzttZDU9ZjUxMjVkMTNlMDAwYjljYTFmMGQzMzY0Mjg2YzQxOTIiCiAKLVBWID0gIjIwMjYu
-MDkuMCIKK1BWID0gIjIwMjYuMTEuMCIKIFNSQ19VUkkgPSAiaHR0cHM6Ly9iYXJlYm94Lm9yZy9k
-b3dubG9hZC9iYXJlYm94LSR7UFZ9LnRhci5iejIiCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiNDkx
-YjUwNGM4YTc5YjVhNGUzMGM0MTliODI0OTE2YjczMjliYWQ4YWJmZTM0OTg3YmEwNjZiYWZhMWZi
-Y2ZjNSIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICI4MWUxMDg2MmZkNDE3OGFhMTBkODcwNGU5OGYw
-MjNjNDdlZDdkMTU5N2YxNWUzMWQwNGUzNjk1OTllMWJkMTYwIgotLSAKMi40Ny4xCgo=
+SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
+ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
+KHMpICpvcGVuc3NsKiB0byAqNC4xLjEqIGhhcyBTdWNjZWVkZWQuCgpOZXh0IHN0ZXBzOgogICAg
+LSBhcHBseSB0aGUgcGF0Y2g6IGdpdCBhbSAwMDAxLW9wZW5zc2wtdXBncmFkZS00LjEuMC00LjEu
+MS5wYXRjaAogICAgLSBjaGVjayB0aGUgY2hhbmdlcyB0byB1cHN0cmVhbSBwYXRjaGVzIGFuZCBz
+dW1tYXJpemUgdGhlbSBpbiB0aGUgY29tbWl0IG1lc3NhZ2UsCiAgICAtIGNvbXBpbGUgYW4gaW1h
+Z2UgdGhhdCBjb250YWlucyB0aGUgcGFja2FnZQogICAgLSBwZXJmb3JtIHNvbWUgYmFzaWMgc2Fu
+aXR5IHRlc3RzCiAgICAtIGFtZW5kIHRoZSBwYXRjaCBhbmQgc2lnbiBpdCBvZmY6IGdpdCBjb21t
+aXQgLXMgLS1yZXNldC1hdXRob3IgLS1hbWVuZAogICAgLSBzZW5kIGl0IHRvIHRoZSBhcHByb3By
+aWF0ZSBtYWlsaW5nIGxpc3QKCkFsdGVybmF0aXZlbHksIGlmIHlvdSBiZWxpZXZlIHRoZSByZWNp
+cGUgc2hvdWxkIG5vdCBiZSB1cGdyYWRlZCBhdCB0aGlzIHRpbWUsCnlvdSBjYW4gZmlsbCBSRUNJ
+UEVfTk9fVVBEQVRFX1JFQVNPTiBpbiByZXNwZWN0aXZlIHJlY2lwZSBmaWxlIHNvIHRoYXQKYXV0
+b21hdGljIHVwZ3JhZGVzIHdvdWxkIG5vIGxvbmdlciBiZSBhdHRlbXB0ZWQuCgpQbGVhc2UgcmV2
+aWV3IHRoZSBhdHRhY2hlZCBmaWxlcyBmb3IgZnVydGhlciBpbmZvcm1hdGlvbiBhbmQgYnVpbGQv
+dXBkYXRlIGZhaWx1cmVzLgpBbnkgcHJvYmxlbSBwbGVhc2UgZmlsZSBhIGJ1ZyBhdCBodHRwczov
+L2J1Z3ppbGxhLnlvY3RvcHJvamVjdC5vcmcvZW50ZXJfYnVnLmNnaT9wcm9kdWN0PUF1dG9tYXRl
+ZCUyMFVwZGF0ZSUyMEhhbmRsZXIKClJlZ2FyZHMsClRoZSBVcGdyYWRlIEhlbHBlcgoKLS0gPjgg
+LS0KRnJvbSAxMTFmZDViYzI0YTViZDExNmVmZThlZjhiMTQ3MjUxYmViOTZlNjdlIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5v
+cmc+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxMjo1ODozNiArMDAwMApTdWJqZWN0OiBbUEFUQ0hd
+IG9wZW5zc2w6IHVwZ3JhZGUgNC4xLjAgLT4gNC4xLjEKTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVu
+dC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5jb2Rp
+bmc6IDhiaXQKCiMjIyBDaGFuZ2VzIGJldHdlZW4gNC4xLjAgYW5kIDQuMS4xIFsxIERlYyAyMDI2
+XQogICBTZXZlcml0eTogTW9kZXJhdGUKCiAgIElzc3VlIHN1bW1hcnk6IEEgVExTIGNsaWVudCB1
+c2luZyBFbmNyeXB0ZWQgQ2xpZW50IEhlbGxvIChFQ0gpIGNhbiBiZSBtYWRlCiAgIHRvIGFjY2Vw
+dCBhIGNlcnRpZmljYXRlIGZvciBhIGRvbWFpbiBjaG9zZW4gYnkgYW4gYXR0YWNrZXIgYXMgdmFs
+aWQKICAgZm9yIHRoZSBzZXJ2ZXIgbmFtZSB0aGUgYXBwbGljYXRpb24gcmVxdWVzdGVkLgoKICAg
+SW1wYWN0IHN1bW1hcnk6IEFuIGF0dGFja2VyIHdobyBjYW4gZm9yZ2UgRE5TIHJlc3BvbnNlcyB0
+byBhIGNsaWVudCBjYW4KICAgaW1wZXJzb25hdGUgYW55IHNlcnZlciB0aGUgY2xpZW50IGNvbm5l
+Y3RzIHRvIHVzaW5nIEVDSC4gIFRoZSBjbGllbnQKICAgdGhlbiBzZW5kcyBpdHMgYXBwbGljYXRp
+b24gZGF0YSB0byB0aGUgYXR0YWNrZXIgYW5kIGFjY2VwdHMgdGhlIGF0dGFja2VyJ3MKICAgcmVz
+cG9uc2VzIGFzIGNvbWluZyBmcm9tIHRoZSByZXF1ZXN0ZWQgc2VydmVyLgoKICAgUmVwb3J0ZWQg
+Ynk6IEFudGhyb3BpYydzIE9TUyBTY2FubmVyIChmaW5kaW5nIEFOVC0yMDI2LUJHNk5KTzRVKSwK
+ICAgTGF1cmVudCBHYWZmaWUgKHNlY29yaXpvbi5jb20pLCBJZ29yIE1vcmdlbnN0ZXJuaSBhbmQg
+S2hhbGVkIFN1bGltYW4gKEFpc2xlCiAgIFJlc2VhcmNoKSwgU2FiaXRoIFNhaGViLgoKICAgKFtD
+VkUtMjAyNi0xMjA2NjVdKQogICAqU2FiaXRoIFNhaGViKgogICBTZXZlcml0eTogTW9kZXJhdGUK
+CiAgIElzc3VlIHN1bW1hcnk6IEFuIGFwcGxpY2F0aW9uIHRoYXQgcGFyc2VzIGEgbWFsaWNpb3Vz
+bHkgY3JhZnRlZCBERVIgQ1JMLAogICBjZXJ0aWZpY2F0ZSBvciBDU1IgZnJvbSBhIGJ1ZmZlciBs
+YXJnZXIgdGhhbiA0IEdpQiBtYXkgdHJpZ2dlciBhIGhlYXAgYnVmZmVyCiAgIG92ZXJmbG93IHdo
+ZW4gT3BlblNTTCByZS1lbmNvZGVzIHRoZSBpdGVtJ3MgY2FjaGVkIGVuY29kaW5nLgoKICAgSW1w
+YWN0IHN1bW1hcnk6IEFuIGF0dGFja2VyIHdobyBzdXBwbGllcyBhIGNyYWZ0ZWQgQ1JMLCBjZXJ0
+aWZpY2F0ZSBvciBDU1IKICAgdG8gYW4gYXBwbGljYXRpb24gdGhhdCBwYXJzZXMgdW50cnVzdGVk
+IERFUiBmcm9tIGEgYnVmZmVyIGxhcmdlciB0aGFuIDQgR2lCCiAgIGNhdXNlcyBhIGhlYXAgb3V0
+LW9mLWJvdW5kcyB3cml0ZSBvZiBhdHRhY2tlci1jb250cm9sbGVkIGRhdGEsIGNyYXNoaW5nCiAg
+IHRoZSBwcm9jZXNzLCByZXN1bHRpbmcgaW4gRGVuaWFsIG9mIFNlcnZpY2UuCgogICBSZXBvcnRl
+ZCBieTogQmhhYmFuaSBTYW5rYXIgRGFzLgogICAoW0NWRS0yMDI2LTEyMDY2N10pCiAgICpOaWtv
+bGEgUGFqa292c2vDvSBhbmQgQmhhYmFuaSBTYW5rYXIgRGFzKgogICBTZXZlcml0eTogTW9kZXJh
+dGUKCiAgIElzc3VlIHN1bW1hcnk6IEEgcGVlciB0aGF0IGNhbiBtYWtlIGFuIE9wZW5TU0wgVExT
+IG9yIERUTFMgc2VydmVyIHByb2Nlc3MKICAgcmVwZWF0ZWQgYENsaWVudEhlbGxvYHMgb24gdGhl
+IHNhbWUgY29ubmVjdGlvbiwgY2F1c2VzIHRoZSBzZXJ2ZXIgdG8gYXBwZW5kCiAgIGV2ZXJ5IG1l
+c3NhZ2UgdG8gYSBwZXItY29ubmVjdGlvbiBidWZmZXIgd2l0aG91dCBhbnkgbGltaXQuICBUaGlz
+IGhhcHBlbnMKICAgZXZlbiBpZiB0aGUgc2VydmVyIGRvZXMgbm90IHVzZSBFQ0ggKEVuY3J5cHRl
+ZCBDbGllbnQgSGVsbG8pIHN1cHBvcnQuCgogICBJbXBhY3Qgc3VtbWFyeTogQW4gdW5hdXRoZW50
+aWNhdGVkIHBlZXIgY2FuIGV4aGF1c3QgYSBzZXJ2ZXIncyBtZW1vcnkKICAgYnkgc2VuZGluZyBg
+Q2xpZW50SGVsbG9gcyB0aGF0IHRoZSBzZXJ2ZXIgcmV0YWlucywgY2F1c2luZyBEZW5pYWwgb2Yg
+U2VydmljZS4KICAgU2VydmVycyBpbiB0aGVpciBkZWZhdWx0IGNvbmZpZ3VyYXRpb24gYXJlIGFm
+ZmVjdGVkLCBpbmNsdWRpbmcgVExTLTEuMi1vbmx5CiAgIHNlcnZlcnMuICBUaGUgYXR0YWNrZXIg
+bXVzdCBzZW5kIGFzIG11Y2ggZGF0YSBhcyBpcyByZXRhaW5lZCwgYW5kIHRoZSBtZW1vcnkKICAg
+aXMgcmVsZWFzZWQgd2hlbiB0aGUgY29ubmVjdGlvbiBpcyBmcmVlZC4KCiAgIFJlcG9ydGVkLWJ5
+OiBBbnRocm9waWMncyBPU1MgU2Nhbm5lciAoZmluZGluZyBBTlQtMjAyNi04SVVQVjhTQiksCiAg
+IEFyZWcgR2FzcGFyeWFuLgoKICAgKFtDVkUtMjAyNi0xMjM3ODBdKQogICAqTWF0dCBDYXN3ZWxs
+KgogICBTZXZlcml0eTogTG93CgogICBJc3N1ZSBzdW1tYXJ5OiBBIHNlcnZlciBjb25maWd1cmVk
+IHdpdGggdGhlIFN1aXRlIEIgY2VydGlmaWNhdGUgZmxhZyB0aHJvdWdoCiAgIGBTU0xfQ1RYX3Nl
+dF9jZXJ0X2ZsYWdzKClgIGFuZCB3aXRoIFRMUyAxLjMgZW5hYmxlZCBtYXkgcmVhZCBwYXN0IHRo
+ZSBlbmQgb2YKICAgYSBmaXhlZCBncm91cCBsaXN0IHdoZW4gaXQgcHJvY2Vzc2VzIGEgYENsaWVu
+dEhlbGxvYCB3aG9zZSBgc3VwcG9ydGVkX2dyb3Vwc2AKICAgYW5kIGBrZXlfc2hhcmVgIGNvbnRh
+aW4gbm8gU3VpdGUgQiBncm91cC4KCiAgIEltcGFjdCBzdW1tYXJ5OiBBIHJlbW90ZSBjbGllbnQg
+Y2FuIHNlbmQgYSBgQ2xpZW50SGVsbG9gIHRoYXQgbWFrZXMKICAgdGhlIHNlcnZlciByZWFkIHBh
+c3QgdGhlIGVuZCBvZiBhIHN0YXRpYyBhcnJheS4gIFRoZSB2YWx1ZXMgcmVhZCBhcmUgbmV2ZXIK
+ICAgcmV0dXJuZWQgdG8gdGhlIGNsaWVudCwgc28gbm8gbWVtb3J5IGlzIGRpc2Nsb3NlZDsgIG9u
+IGJ1aWxkcyB3aXRoIHNhbml0aXplcnMKICAgb3IgaGFyZGVuZWQgYWxsb2NhdG9ycyB0aGUgcmVh
+ZCBtYXkgY3Jhc2ggdGhlIHByb2Nlc3MsIGNhdXNpbmcgRGVuaWFsCiAgIG9mIFNlcnZpY2UuCgog
+ICBSZXBvcnRlZCBieTogTGF1cmVudCBHYWZmaWUgKHNlY29yaXpvbi5jb20pLgoKICAgKFtDVkUt
+MjAyNi0zNTE5MF0pCiAgIDwhLS0gLS0+CgogICAqRGFuaWVsIEt1YmVjKgogICBTZXZlcml0eTog
+TG93CgogICBJc3N1ZSBzdW1tYXJ5OiBBIFFVSUMgcGVlciB0aGF0IHNlbmRzIG1hbnkgc21hbGwg
+b3V0LW9mLW9yZGVyIGBTVFJFQU1gCiAgIGZyYWdtZW50cyB3aGlsZSB3aXRoaG9sZGluZyB0aGUg
+Zmlyc3QgYnl0ZSBvZiB0aGUgc3RyZWFtIG1heSBjYXVzZSBPcGVuU1NMCiAgIFFVSUMgc3RhY2sg
+dG8gYnVmZmVyIGEgbGFyZ2UgbnVtYmVyIG9mIHJlYXNzZW1ibHkgbm9kZXMgb2NjdXB5aW5nIG11
+Y2gKICAgbGFyZ2VyIG1lbW9yeSB0aGFuIHRoZSBhY3R1YWwgZGF0YSBzZW50LgoKICAgSW1wYWN0
+IHN1bW1hcnk6IEEgcmVtb3RlIHBlZXIgY2FuIHBpbiBsYXJnZSBhbW91bnRzIG9mIG1lbW9yeSBv
+biBhIHNlcnZlcgogICB0aGF0IGFjY2VwdHMgaW5jb21pbmcgUVVJQyBzdHJlYW1zLCBwb3RlbnRp
+YWxseSBleGhhdXN0aW5nIG1lbW9yeSBhbmQKICAgY2F1c2luZyBEZW5pYWwgb2YgU2VydmljZS4K
+CiAgIEEgcmVjZWl2ZXIgbm93IGJ1ZmZlcnMgYXQgbW9zdCAxMDI0IGRpc2pvaW50IHJhbmdlcyBv
+ZiBvdXQtb2Ytb3JkZXIKICAgZGF0YSBwZXIgc3RyZWFtLiAgQSBwZWVyIHRoYXQgZXhjZWVkcyB0
+aGUgbGltaXQgaXMgdHJlYXRlZCBhcyB2aW9sYXRpbmcKICAgZmxvdyBjb250cm9sIGFuZCB0aGUg
+Y29ubmVjdGlvbiBpcyBjbG9zZWQgd2l0aCBgRkxPV19DT05UUk9MX0VSUk9SYC4KCiAgIFJlcG9y
+dGVkIGJ5OiBEdWMgQW5oIEx1dSAoVW5pdmVyc2l0eSBvZiBNZWxib3VybmUpIGFuZCBKaXdvbyBL
+aW0gKEFycGUpLgoKICAgKFtDVkUtMjAyNi04NDc4NV0pCiAgIDwhLS0gLS0+CgogICAqRHVjIEFu
+aCBMdXUqCiAgIFNldmVyaXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IEEgREFORS1lbmFibGVk
+IFRMUyBjbGllbnQgbWF5IGNyYXNoIGJ5IGRlcmVmZXJlbmNpbmcgYSBOVUxMCiAgIHBvaW50ZXIg
+d2hlbiBwcm9jZXNzaW5nIGFuIHVudXN1YWwgY29tYmluYXRpb24gb2YgY2VydGlmaWNhdGUgYW5k
+IFRMU0EKICAgcmVjb3Jkcy4KCiAgIEltcGFjdCBzdW1tYXJ5OiBUaGUgaW1wYWN0IGlzIGxpbWl0
+ZWQgdG8gYSBjbGllbnQgY3Jhc2ggKHBvdGVudGlhbCBEZW5pYWwKICAgb2YgU2VydmljZSkuCgog
+ICBSZXBvcnRlZCBieTogU2FuamF5IFJhd2F0IGFuZCBNb2hhbW1lZCBBbHF1cmFpbmkgKEhVTUFJ
+TikuCgogICAoW0NWRS0yMDI2LTg0Nzg2XSkKICAgPCEtLSAtLT4KCiAgICpWaWt0b3IgRHVraG92
+bmkqCiAgIFNldmVyaXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IGBCSU9fZGdyYW1fZGV0ZWN0
+X3BlZXJfYWRkcigpYCByZXR1cm5zIHVuaW5pdGlhbGlzZWQgc3RhY2sKICAgZGF0YSBhcyBwYXJ0
+IG9mIGFuIGFkZHJlc3MgZm9yIG5vbi1JUHY0IHNvY2tldHMsIHRoYXQgaXMgdGhlbiB1c2VkIGlu
+IFFVSUMKICAgYXV0b21hdGljIHBlZXIgZGV0ZWN0aW9uIGNvZGUgYXMgdGhlIGRlc3RpbmF0aW9u
+IGZvciBvdXRnb2luZyBwYWNrZXRzLgoKICAgSW1wYWN0IHN1bW1hcnk6IEFwcGxpY2F0aW9ucyB1
+c2luZyBRVUlDJ3MgYXV0b21hdGVkIHBlZXIgZGV0ZWN0aW9uIG1lY2hhbmlzbQogICBtYXkgcmVj
+ZWl2ZSBhbiBpbnZhbGlkIGFkZHJlc3MsIGxlYWRpbmcgdG8gY29ubmVjdGlvbiBsb3NzIGFuZCBk
+aXNjbG9zdXJlIG9mCiAgIHVuaW5pdGlhbGl6ZWQgc3RhY2sgZGF0YSB0byBhbiBhdHRhY2tlciBv
+YnNlcnZpbmcgdGhlIG91dGdvaW5nIG5ldHdvcmsKICAgdHJhZmZpYy4KCiAgIFJlcG9ydGVkIGJ5
+OiBKYWVodW4gTGVlLgoKICAgKFtDVkUtMjAyNi04ODgyMl0pCiAgIDwhLS0gLS0+CgogICAqTmVp
+bCBIb3JtYW4qCiAgIFNldmVyaXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IFRoZSBBRVMtR0NN
+LVNJViBpbXBsZW1lbnRhdGlvbiB0cmVhdHMgYSB6ZXJvLWxlbmd0aAogICBBZGRpdGlvbmFsIEF1
+dGhlbnRpY2F0ZWQgRGF0YSAoQUFEKSB1cGRhdGUgYXMgYSByZXNldCBvZiBhbGwgdGhlIEFBRAog
+ICBzdXBwbGllZCBzbyBmYXIsIGluc3RlYWQgb2YgbGVhdmluZyB0aGUgQUFEIHVuY2hhbmdlZC4g
+QW4gYXBwbGljYXRpb24gdGhhdAogICBzdXBwbGllcyBpdHMgQUFEIGluIHNldmVyYWwgZgoKW0No
+YW5nZWxvZyB0cnVuY2F0ZWQgYXMgaXQgZXhjZWVkcyA1MDAwIGNoYXJhY3RlcnM7CnRoZSBmdWxs
+IGNoYW5nZWxvZyBjYW4gYmUgZm91bmQgaW4gYW4gYXR0YWNobWVudCB0byB0aGUgQVVIIGVtYWls
+XQotLS0KIC4uLi9vcGVuc3NsLzAwMDEtQ29uZmlndXJlLWRvLW5vdC10d2Vhay1taXBzLWNmbGFn
+cy5wYXRjaCAgIHwgMiArLQogLi4uaWxkaW5mby1zdHJpcC1zeXNyb290LWFuZC1kZWJ1Zy1wcmVm
+aXgtbWFwLWZyb20tY28ucGF0Y2ggfCA2ICsrKy0tLQogLi4uL29wZW5zc2wve29wZW5zc2xfNC4x
+LjAuYmIgPT4gb3BlbnNzbF80LjEuMS5iYn0gICAgICAgICAgfCAyICstCiAzIGZpbGVzIGNoYW5n
+ZWQsIDUgaW5zZXJ0aW9ucygrKSwgNSBkZWxldGlvbnMoLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMt
+Y29ubmVjdGl2aXR5L29wZW5zc2wve29wZW5zc2xfNC4xLjAuYmIgPT4gb3BlbnNzbF80LjEuMS5i
+Yn0gKDk5JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L29wZW5zc2wv
+b3BlbnNzbC8wMDAxLUNvbmZpZ3VyZS1kby1ub3QtdHdlYWstbWlwcy1jZmxhZ3MucGF0Y2ggYi9t
+ZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L29wZW5zc2wvb3BlbnNzbC8wMDAxLUNvbmZpZ3VyZS1k
+by1ub3QtdHdlYWstbWlwcy1jZmxhZ3MucGF0Y2gKaW5kZXggMjk5MTA4MmE1Zi4uZGMyNjVmMWQ5
+MCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9vcGVuc3NsL29wZW5zc2wv
+MDAwMS1Db25maWd1cmUtZG8tbm90LXR3ZWFrLW1pcHMtY2ZsYWdzLnBhdGNoCisrKyBiL21ldGEv
+cmVjaXBlcy1jb25uZWN0aXZpdHkvb3BlbnNzbC9vcGVuc3NsLzAwMDEtQ29uZmlndXJlLWRvLW5v
+dC10d2Vhay1taXBzLWNmbGFncy5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gODlkMjcwMmUw
+MGIwODI2ZmRlZDgyYjA2YTk4NjZlMGZlNzM4MDU0MCBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEK
+K0Zyb20gMmFlMzA3NGZlZDkxOTI4NzdkNDU0ODAyOWM1NzZiNTU0Y2ViNzBkZCBNb24gU2VwIDE3
+IDAwOjAwOjAwIDIwMDEKIEZyb206IEFsZXhhbmRlciBLYW5hdmluIDxhbGV4QGxpbnV0cm9uaXgu
+ZGU+CiBEYXRlOiBUdWUsIDMwIE1heSAyMDIzIDA5OjExOjI3IC0wNzAwCiBTdWJqZWN0OiBbUEFU
+Q0hdIENvbmZpZ3VyZTogZG8gbm90IHR3ZWFrIG1pcHMgY2ZsYWdzCmRpZmYgLS1naXQgYS9tZXRh
+L3JlY2lwZXMtY29ubmVjdGl2aXR5L29wZW5zc2wvb3BlbnNzbC8wMDAxLWJ1aWxkaW5mby1zdHJp
+cC1zeXNyb290LWFuZC1kZWJ1Zy1wcmVmaXgtbWFwLWZyb20tY28ucGF0Y2ggYi9tZXRhL3JlY2lw
+ZXMtY29ubmVjdGl2aXR5L29wZW5zc2wvb3BlbnNzbC8wMDAxLWJ1aWxkaW5mby1zdHJpcC1zeXNy
+b290LWFuZC1kZWJ1Zy1wcmVmaXgtbWFwLWZyb20tY28ucGF0Y2gKaW5kZXggMDRmNDZhM2QzZS4u
+M2E0NWJkYWM4NSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9vcGVuc3Ns
+L29wZW5zc2wvMDAwMS1idWlsZGluZm8tc3RyaXAtc3lzcm9vdC1hbmQtZGVidWctcHJlZml4LW1h
+cC1mcm9tLWNvLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvb3BlbnNzbC9v
+cGVuc3NsLzAwMDEtYnVpbGRpbmZvLXN0cmlwLXN5c3Jvb3QtYW5kLWRlYnVnLXByZWZpeC1tYXAt
+ZnJvbS1jby5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gNGRmOTI0NjMyNTJmOGYwNjk1ZGIw
+MTQzZDNhMjY1NjZhMTczNmIyYyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gOTNhMDZh
+NDJiNDgxMTRhYzdiNzFhZTZlZDc2ZTFjMTFhZWRkOTU5MCBNb24gU2VwIDE3IDAwOjAwOjAwIDIw
+MDEKIEZyb206ID0/VVRGLTg/cT9NYXJ0aW49MjBIdW5kZWI9QzM9QjhsbD89IDxtYXJ0aW5AZ2Vh
+bml4LmNvbT4KIERhdGU6IFR1ZSwgNiBOb3YgMjAxOCAxNDo1MDo0NyArMDEwMAogU3ViamVjdDog
+W1BBVENIXSBidWlsZGluZm86IHN0cmlwIHN5c3Jvb3QgYW5kIGRlYnVnLXByZWZpeC1tYXAgZnJv
+bSBjb21waWxlcgpAQCAtMzQsMTAgKzM0LDEwIEBAIFNpZ25lZC1vZmYtYnk6IEtoZW0gUmFqIDxy
+YWoua2hlbUBnbWFpbC5jb20+CiAgMiBmaWxlcyBjaGFuZ2VkLCAxNiBpbnNlcnRpb25zKCspLCAy
+IGRlbGV0aW9ucygtKQogCiBkaWZmIC0tZ2l0IGEvQ29uZmlndXJhdGlvbnMvdW5peC1NYWtlZmls
+ZS50bXBsIGIvQ29uZmlndXJhdGlvbnMvdW5peC1NYWtlZmlsZS50bXBsCi1pbmRleCBmOGE1YjE2
+Li44MDc0MzlmIDEwMDY0NAoraW5kZXggZTEwZDQyNC4uOWQwOWViMCAxMDA2NDQKIC0tLSBhL0Nv
+bmZpZ3VyYXRpb25zL3VuaXgtTWFrZWZpbGUudG1wbAogKysrIGIvQ29uZmlndXJhdGlvbnMvdW5p
+eC1NYWtlZmlsZS50bXBsCi1AQCAtNTMyLDEzICs1MzIsMjcgQEAgQklOX0VYX0xJQlM9JChDTkZf
+RVhfTElCUykgJChFWF9MSUJTKQorQEAgLTU2OCwxMyArNTY4LDI3IEBAIEJJTl9FWF9MSUJTPSQo
+Q05GX0VYX0xJQlMpICQoRVhfTElCUykKICBDTU9DS0FfTElCUz17LSAkY29uZmlne2Ntb2NrYV9s
+aWJzfSAvLyAnJyAtfQogIERFVE9VUlNfTElCUz17LSAkY29uZmlne2RldG91cnNfbGlic30gLy8g
+JycgLX0KICAKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvb3BlbnNzbC9v
+cGVuc3NsXzQuMS4wLmJiIGIvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9vcGVuc3NsL29wZW5z
+c2xfNC4xLjEuYmIKc2ltaWxhcml0eSBpbmRleCA5OSUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVz
+LWNvbm5lY3Rpdml0eS9vcGVuc3NsL29wZW5zc2xfNC4xLjAuYmIKcmVuYW1lIHRvIG1ldGEvcmVj
+aXBlcy1jb25uZWN0aXZpdHkvb3BlbnNzbC9vcGVuc3NsXzQuMS4xLmJiCmluZGV4IGE3YTRiZWM4
+NzQuLjgwMjNkZGI1NDkgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvb3Bl
+bnNzbC9vcGVuc3NsXzQuMS4wLmJiCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvb3Bl
+bnNzbC9vcGVuc3NsXzQuMS4xLmJiCkBAIC0xNyw3ICsxNyw3IEBAIFNSQ19VUkk6YXBwZW5kOmNs
+YXNzLW5hdGl2ZXNkayA9ICIgXAogICAgICAgICAgICBmaWxlOi8vZW52aXJvbm1lbnQuZC1vcGVu
+c3NsLnNoIFwKICAgICAgICAgICAgIgogCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiNTBjMTdiYWY1
+NGNiMDA4ZjZjZTQyZDUwZGViNGIyODA1MGExYWFkNzExNjM2Y2FiZDRiMjQxYzdlOTBjYzJmZCIK
+K1NSQ19VUklbc2hhMjU2c3VtXSA9ICJjYjZhMTA4MGVkZDJmNzFmZDBjZjc4NWQ1N2RmNDc5ZmU2
+Nzk5OGFhMTY2MTUxZjQwN2NiNTBlNTBkYjhmYzYyIgogCiBpbmhlcml0IGxpYl9wYWNrYWdlIG11
+bHRpbGliX2hlYWRlciBwdGVzdCBwZXJsbmF0aXZlIG1hbnBhZ2VzCiAKLS0gCjIuNDcuMQoK
 
---===============8363878815804667289==
+--===============4694329789866910695==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="openssl-changelog.txt"
+
+IyMjIENoYW5nZXMgYmV0d2VlbiA0LjEuMCBhbmQgNC4xLjEgWzEgRGVjIDIwMjZdCiAgIFNldmVy
+aXR5OiBNb2RlcmF0ZQoKICAgSXNzdWUgc3VtbWFyeTogQSBUTFMgY2xpZW50IHVzaW5nIEVuY3J5
+cHRlZCBDbGllbnQgSGVsbG8gKEVDSCkgY2FuIGJlIG1hZGUKICAgdG8gYWNjZXB0IGEgY2VydGlm
+aWNhdGUgZm9yIGEgZG9tYWluIGNob3NlbiBieSBhbiBhdHRhY2tlciBhcyB2YWxpZAogICBmb3Ig
+dGhlIHNlcnZlciBuYW1lIHRoZSBhcHBsaWNhdGlvbiByZXF1ZXN0ZWQuCgogICBJbXBhY3Qgc3Vt
+bWFyeTogQW4gYXR0YWNrZXIgd2hvIGNhbiBmb3JnZSBETlMgcmVzcG9uc2VzIHRvIGEgY2xpZW50
+IGNhbgogICBpbXBlcnNvbmF0ZSBhbnkgc2VydmVyIHRoZSBjbGllbnQgY29ubmVjdHMgdG8gdXNp
+bmcgRUNILiAgVGhlIGNsaWVudAogICB0aGVuIHNlbmRzIGl0cyBhcHBsaWNhdGlvbiBkYXRhIHRv
+IHRoZSBhdHRhY2tlciBhbmQgYWNjZXB0cyB0aGUgYXR0YWNrZXIncwogICByZXNwb25zZXMgYXMg
+Y29taW5nIGZyb20gdGhlIHJlcXVlc3RlZCBzZXJ2ZXIuCgogICBSZXBvcnRlZCBieTogQW50aHJv
+cGljJ3MgT1NTIFNjYW5uZXIgKGZpbmRpbmcgQU5ULTIwMjYtQkc2TkpPNFUpLAogICBMYXVyZW50
+IEdhZmZpZSAoc2Vjb3Jpem9uLmNvbSksIElnb3IgTW9yZ2Vuc3Rlcm5pIGFuZCBLaGFsZWQgU3Vs
+aW1hbiAoQWlzbGUKICAgUmVzZWFyY2gpLCBTYWJpdGggU2FoZWIuCgogICAoW0NWRS0yMDI2LTEy
+MDY2NV0pCiAgICpTYWJpdGggU2FoZWIqCiAgIFNldmVyaXR5OiBNb2RlcmF0ZQoKICAgSXNzdWUg
+c3VtbWFyeTogQW4gYXBwbGljYXRpb24gdGhhdCBwYXJzZXMgYSBtYWxpY2lvdXNseSBjcmFmdGVk
+IERFUiBDUkwsCiAgIGNlcnRpZmljYXRlIG9yIENTUiBmcm9tIGEgYnVmZmVyIGxhcmdlciB0aGFu
+IDQgR2lCIG1heSB0cmlnZ2VyIGEgaGVhcCBidWZmZXIKICAgb3ZlcmZsb3cgd2hlbiBPcGVuU1NM
+IHJlLWVuY29kZXMgdGhlIGl0ZW0ncyBjYWNoZWQgZW5jb2RpbmcuCgogICBJbXBhY3Qgc3VtbWFy
+eTogQW4gYXR0YWNrZXIgd2hvIHN1cHBsaWVzIGEgY3JhZnRlZCBDUkwsIGNlcnRpZmljYXRlIG9y
+IENTUgogICB0byBhbiBhcHBsaWNhdGlvbiB0aGF0IHBhcnNlcyB1bnRydXN0ZWQgREVSIGZyb20g
+YSBidWZmZXIgbGFyZ2VyIHRoYW4gNCBHaUIKICAgY2F1c2VzIGEgaGVhcCBvdXQtb2YtYm91bmRz
+IHdyaXRlIG9mIGF0dGFja2VyLWNvbnRyb2xsZWQgZGF0YSwgY3Jhc2hpbmcKICAgdGhlIHByb2Nl
+c3MsIHJlc3VsdGluZyBpbiBEZW5pYWwgb2YgU2VydmljZS4KCiAgIFJlcG9ydGVkIGJ5OiBCaGFi
+YW5pIFNhbmthciBEYXMuCiAgIChbQ1ZFLTIwMjYtMTIwNjY3XSkKICAgKk5pa29sYSBQYWprb3Zz
+a8O9IGFuZCBCaGFiYW5pIFNhbmthciBEYXMqCiAgIFNldmVyaXR5OiBNb2RlcmF0ZQoKICAgSXNz
+dWUgc3VtbWFyeTogQSBwZWVyIHRoYXQgY2FuIG1ha2UgYW4gT3BlblNTTCBUTFMgb3IgRFRMUyBz
+ZXJ2ZXIgcHJvY2VzcwogICByZXBlYXRlZCBgQ2xpZW50SGVsbG9gcyBvbiB0aGUgc2FtZSBjb25u
+ZWN0aW9uLCBjYXVzZXMgdGhlIHNlcnZlciB0byBhcHBlbmQKICAgZXZlcnkgbWVzc2FnZSB0byBh
+IHBlci1jb25uZWN0aW9uIGJ1ZmZlciB3aXRob3V0IGFueSBsaW1pdC4gIFRoaXMgaGFwcGVucwog
+ICBldmVuIGlmIHRoZSBzZXJ2ZXIgZG9lcyBub3QgdXNlIEVDSCAoRW5jcnlwdGVkIENsaWVudCBI
+ZWxsbykgc3VwcG9ydC4KCiAgIEltcGFjdCBzdW1tYXJ5OiBBbiB1bmF1dGhlbnRpY2F0ZWQgcGVl
+ciBjYW4gZXhoYXVzdCBhIHNlcnZlcidzIG1lbW9yeQogICBieSBzZW5kaW5nIGBDbGllbnRIZWxs
+b2BzIHRoYXQgdGhlIHNlcnZlciByZXRhaW5zLCBjYXVzaW5nIERlbmlhbCBvZiBTZXJ2aWNlLgog
+ICBTZXJ2ZXJzIGluIHRoZWlyIGRlZmF1bHQgY29uZmlndXJhdGlvbiBhcmUgYWZmZWN0ZWQsIGlu
+Y2x1ZGluZyBUTFMtMS4yLW9ubHkKICAgc2VydmVycy4gIFRoZSBhdHRhY2tlciBtdXN0IHNlbmQg
+YXMgbXVjaCBkYXRhIGFzIGlzIHJldGFpbmVkLCBhbmQgdGhlIG1lbW9yeQogICBpcyByZWxlYXNl
+ZCB3aGVuIHRoZSBjb25uZWN0aW9uIGlzIGZyZWVkLgoKICAgUmVwb3J0ZWQtYnk6IEFudGhyb3Bp
+YydzIE9TUyBTY2FubmVyIChmaW5kaW5nIEFOVC0yMDI2LThJVVBWOFNCKSwKICAgQXJlZyBHYXNw
+YXJ5YW4uCgogICAoW0NWRS0yMDI2LTEyMzc4MF0pCiAgICpNYXR0IENhc3dlbGwqCiAgIFNldmVy
+aXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IEEgc2VydmVyIGNvbmZpZ3VyZWQgd2l0aCB0aGUg
+U3VpdGUgQiBjZXJ0aWZpY2F0ZSBmbGFnIHRocm91Z2gKICAgYFNTTF9DVFhfc2V0X2NlcnRfZmxh
+Z3MoKWAgYW5kIHdpdGggVExTIDEuMyBlbmFibGVkIG1heSByZWFkIHBhc3QgdGhlIGVuZCBvZgog
+ICBhIGZpeGVkIGdyb3VwIGxpc3Qgd2hlbiBpdCBwcm9jZXNzZXMgYSBgQ2xpZW50SGVsbG9gIHdo
+b3NlIGBzdXBwb3J0ZWRfZ3JvdXBzYAogICBhbmQgYGtleV9zaGFyZWAgY29udGFpbiBubyBTdWl0
+ZSBCIGdyb3VwLgoKICAgSW1wYWN0IHN1bW1hcnk6IEEgcmVtb3RlIGNsaWVudCBjYW4gc2VuZCBh
+IGBDbGllbnRIZWxsb2AgdGhhdCBtYWtlcwogICB0aGUgc2VydmVyIHJlYWQgcGFzdCB0aGUgZW5k
+IG9mIGEgc3RhdGljIGFycmF5LiAgVGhlIHZhbHVlcyByZWFkIGFyZSBuZXZlcgogICByZXR1cm5l
+ZCB0byB0aGUgY2xpZW50LCBzbyBubyBtZW1vcnkgaXMgZGlzY2xvc2VkOyAgb24gYnVpbGRzIHdp
+dGggc2FuaXRpemVycwogICBvciBoYXJkZW5lZCBhbGxvY2F0b3JzIHRoZSByZWFkIG1heSBjcmFz
+aCB0aGUgcHJvY2VzcywgY2F1c2luZyBEZW5pYWwKICAgb2YgU2VydmljZS4KCiAgIFJlcG9ydGVk
+IGJ5OiBMYXVyZW50IEdhZmZpZSAoc2Vjb3Jpem9uLmNvbSkuCgogICAoW0NWRS0yMDI2LTM1MTkw
+XSkKICAgPCEtLSAtLT4KCiAgICpEYW5pZWwgS3ViZWMqCiAgIFNldmVyaXR5OiBMb3cKCiAgIElz
+c3VlIHN1bW1hcnk6IEEgUVVJQyBwZWVyIHRoYXQgc2VuZHMgbWFueSBzbWFsbCBvdXQtb2Ytb3Jk
+ZXIgYFNUUkVBTWAKICAgZnJhZ21lbnRzIHdoaWxlIHdpdGhob2xkaW5nIHRoZSBmaXJzdCBieXRl
+IG9mIHRoZSBzdHJlYW0gbWF5IGNhdXNlIE9wZW5TU0wKICAgUVVJQyBzdGFjayB0byBidWZmZXIg
+YSBsYXJnZSBudW1iZXIgb2YgcmVhc3NlbWJseSBub2RlcyBvY2N1cHlpbmcgbXVjaAogICBsYXJn
+ZXIgbWVtb3J5IHRoYW4gdGhlIGFjdHVhbCBkYXRhIHNlbnQuCgogICBJbXBhY3Qgc3VtbWFyeTog
+QSByZW1vdGUgcGVlciBjYW4gcGluIGxhcmdlIGFtb3VudHMgb2YgbWVtb3J5IG9uIGEgc2VydmVy
+CiAgIHRoYXQgYWNjZXB0cyBpbmNvbWluZyBRVUlDIHN0cmVhbXMsIHBvdGVudGlhbGx5IGV4aGF1
+c3RpbmcgbWVtb3J5IGFuZAogICBjYXVzaW5nIERlbmlhbCBvZiBTZXJ2aWNlLgoKICAgQSByZWNl
+aXZlciBub3cgYnVmZmVycyBhdCBtb3N0IDEwMjQgZGlzam9pbnQgcmFuZ2VzIG9mIG91dC1vZi1v
+cmRlcgogICBkYXRhIHBlciBzdHJlYW0uICBBIHBlZXIgdGhhdCBleGNlZWRzIHRoZSBsaW1pdCBp
+cyB0cmVhdGVkIGFzIHZpb2xhdGluZwogICBmbG93IGNvbnRyb2wgYW5kIHRoZSBjb25uZWN0aW9u
+IGlzIGNsb3NlZCB3aXRoIGBGTE9XX0NPTlRST0xfRVJST1JgLgoKICAgUmVwb3J0ZWQgYnk6IER1
+YyBBbmggTHV1IChVbml2ZXJzaXR5IG9mIE1lbGJvdXJuZSkgYW5kIEppd29vIEtpbSAoQXJwZSku
+CgogICAoW0NWRS0yMDI2LTg0Nzg1XSkKICAgPCEtLSAtLT4KCiAgICpEdWMgQW5oIEx1dSoKICAg
+U2V2ZXJpdHk6IExvdwoKICAgSXNzdWUgc3VtbWFyeTogQSBEQU5FLWVuYWJsZWQgVExTIGNsaWVu
+dCBtYXkgY3Jhc2ggYnkgZGVyZWZlcmVuY2luZyBhIE5VTEwKICAgcG9pbnRlciB3aGVuIHByb2Nl
+c3NpbmcgYW4gdW51c3VhbCBjb21iaW5hdGlvbiBvZiBjZXJ0aWZpY2F0ZSBhbmQgVExTQQogICBy
+ZWNvcmRzLgoKICAgSW1wYWN0IHN1bW1hcnk6IFRoZSBpbXBhY3QgaXMgbGltaXRlZCB0byBhIGNs
+aWVudCBjcmFzaCAocG90ZW50aWFsIERlbmlhbAogICBvZiBTZXJ2aWNlKS4KCiAgIFJlcG9ydGVk
+IGJ5OiBTYW5qYXkgUmF3YXQgYW5kIE1vaGFtbWVkIEFscXVyYWluaSAoSFVNQUlOKS4KCiAgIChb
+Q1ZFLTIwMjYtODQ3ODZdKQogICA8IS0tIC0tPgoKICAgKlZpa3RvciBEdWtob3ZuaSoKICAgU2V2
+ZXJpdHk6IExvdwoKICAgSXNzdWUgc3VtbWFyeTogYEJJT19kZ3JhbV9kZXRlY3RfcGVlcl9hZGRy
+KClgIHJldHVybnMgdW5pbml0aWFsaXNlZCBzdGFjawogICBkYXRhIGFzIHBhcnQgb2YgYW4gYWRk
+cmVzcyBmb3Igbm9uLUlQdjQgc29ja2V0cywgdGhhdCBpcyB0aGVuIHVzZWQgaW4gUVVJQwogICBh
+dXRvbWF0aWMgcGVlciBkZXRlY3Rpb24gY29kZSBhcyB0aGUgZGVzdGluYXRpb24gZm9yIG91dGdv
+aW5nIHBhY2tldHMuCgogICBJbXBhY3Qgc3VtbWFyeTogQXBwbGljYXRpb25zIHVzaW5nIFFVSUMn
+cyBhdXRvbWF0ZWQgcGVlciBkZXRlY3Rpb24gbWVjaGFuaXNtCiAgIG1heSByZWNlaXZlIGFuIGlu
+dmFsaWQgYWRkcmVzcywgbGVhZGluZyB0byBjb25uZWN0aW9uIGxvc3MgYW5kIGRpc2Nsb3N1cmUg
+b2YKICAgdW5pbml0aWFsaXplZCBzdGFjayBkYXRhIHRvIGFuIGF0dGFja2VyIG9ic2VydmluZyB0
+aGUgb3V0Z29pbmcgbmV0d29yawogICB0cmFmZmljLgoKICAgUmVwb3J0ZWQgYnk6IEphZWh1biBM
+ZWUuCgogICAoW0NWRS0yMDI2LTg4ODIyXSkKICAgPCEtLSAtLT4KCiAgICpOZWlsIEhvcm1hbioK
+ICAgU2V2ZXJpdHk6IExvdwoKICAgSXNzdWUgc3VtbWFyeTogVGhlIEFFUy1HQ00tU0lWIGltcGxl
+bWVudGF0aW9uIHRyZWF0cyBhIHplcm8tbGVuZ3RoCiAgIEFkZGl0aW9uYWwgQXV0aGVudGljYXRl
+ZCBEYXRhIChBQUQpIHVwZGF0ZSBhcyBhIHJlc2V0IG9mIGFsbCB0aGUgQUFECiAgIHN1cHBsaWVk
+IHNvIGZhciwgaW5zdGVhZCBvZiBsZWF2aW5nIHRoZSBBQUQgdW5jaGFuZ2VkLiBBbiBhcHBsaWNh
+dGlvbiB0aGF0CiAgIHN1cHBsaWVzIGl0cyBBQUQgaW4gc2V2ZXJhbCBmcmFnbWVudHMsIG9uZSBv
+ZiB3aGljaCBpcyBlbXB0eSwgdGhlcmVmb3JlCiAgIHByb2R1Y2VzIG9yIHZlcmlmaWVzIG1lc3Nh
+Z2VzIHdob3NlIGF1dGhlbnRpY2F0aW9uIHRhZyBkb2VzIG5vdCBjb3ZlcgogICB0aGUgQUFEIHN1
+cHBsaWVkIGJlZm9yZSB0aGUgZW1wdHkgZnJhZ21lbnQuCgogICBJbXBhY3Qgc3VtbWFyeTogRGF0
+YSBhbiBhcHBsaWNhdGlvbiBpbnRlbmRlZCB0byBhdXRoZW50aWNhdGUgYWxvbmdzaWRlCiAgIGEg
+bWVzc2FnZSBpcyBzaWxlbnRseSBsZWZ0IHVuYXV0aGVudGljYXRlZC4gQW4gYXR0YWNrZXIgY2Fu
+IGZvcmdlIHRoZSBBQUQKICAgb2Ygc3VjaCBhIG1lc3NhZ2UuCgogICBSZXBvcnRlZCBieTogSsOp
+csOpbXkgSmVhbiAoQU5TU0kpLCBCaGFyZ2F2YSBTaGFzdHJ5LCBhbmQgSm9uYXRoYW4gQmF0ZW1h
+bgogICAoUm9jaGVzdGVyIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5KS4KCiAgIChbQ1ZFLTIwMjYt
+ODg4MjNdKQogICA8IS0tIC0tPgoKICAgKkRhbmllbCBLdWJlYyoKICAgU2V2ZXJpdHk6IExvdwoK
+ICAgSXNzdWUgc3VtbWFyeTogQSByZXRyYW5zbWl0dGVkIFFVSUMgYENSWVBUT2AgZnJhbWUgY2Fu
+IHJlbGVhc2UgcGFja2V0IHN0b3JhZ2UKICAgd2hpbGUgdGhlIFRMUyByZWNvcmQgbGF5ZXIgcmV0
+YWlucyBhIGRpcmVjdCBwb2ludGVyIGludG8gdGhhdCBzdG9yYWdlCiAgIGNhdXNpbmcgdXNlIGFm
+dGVyIGZyZWUuCgogICBJbXBhY3Qgc3VtbWFyeTogQSBtYWxpY2lvdXMgUVVJQyBzZXJ2ZXIgY2Fu
+IGNhdXNlIGEgaGVhcC11c2UtYWZ0ZXItZnJlZSByZWFkCiAgIGluIHRoZSBPcGVuU1NMIFFVSUMg
+Y2xpZW50LiBUaGUgc2VydmVyIGNhbiBhbHNvIGlkZW50aWZ5IG9uZQogICBhbGxvY2F0b3ItYWRq
+YWNlbnQgYnl0ZSB0aHJvdWdoIHRoZSBjbGllbnQncyBwcm90ZWN0ZWQgSGFuZHNoYWtlIHJlc3Bv
+bnNlLgoKICAgUmVwb3J0ZWQgYnk6IEZpbGlwZSBDYXNhbCAoVHJhaWwgb2YgQml0cykuCgogICAo
+W0NWRS0yMDI2LTk1NjkxXSkKICAgPCEtLSAtLT4KCiAgICpGaWxpcGUgQ2FzYWwqCiAgIFNldmVy
+aXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IFNldHRpbmcgYW4gQUVTLUdDTS1TSVYgSVYgc2hv
+cnRlciB0aGFuIHRoZSBleHBlY3RlZCBub25jZQogICBsZW5ndGggdmlhIGBFVlBfQ2lwaGVySW5p
+dF9leCgpYCBtYXkgdHJpZ2dlciBhIGhlYXAgb3V0LW9mLWJvdW5kcyByZWFkLgogICBTdXBwbHlp
+bmcgYSBsb25nZXIgSVYgaXMgc2lsZW50bHkgdHJ1bmNhdGVkIGluc3RlYWQgb2YgcmVqZWN0ZWQu
+CgogICBJbXBhY3Qgc3VtbWFyeTogQW4gYXBwbGljYXRpb24gcGFzc2luZyBhIGNhbGxlci1zdXBw
+bGllZCBJViBvZiB0aGUgd3JvbmcKICAgbGVuZ3RoIG1heSBjcmFzaCBvciByZWFkIGJleW9uZCBp
+dHMgYnVmZmVyLiBCZWNhdXNlIHRyYWlsaW5nIElWIGJ5dGVzIGFyZQogICBpZ25vcmVkLCBhbiBh
+dHRhY2tlciB3aG8ga25vd3Mgb25lIG1lc3NhZ2UgYW5kIHRhZyBtYXkgZm9yZ2UgbWVzc2FnZXMg
+dW5kZXIKICAgYSBkaWZmZXJlbnQgSVYuCgogICBSZXBvcnRlZCBieTogQmlsbHkgQnJ1bWxleSAo
+Um9jaGVzdGVyIEluc3RpdHV0ZSBvZiBUZWNobm9sb2d5KS4KCiAgIChbQ1ZFLTIwMjYtOTU2OTJd
+KQogICA8IS0tIC0tPgoKICAgKkJpbGx5IEJvYiBCcnVtbGV5KgogICBTZXZlcml0eTogTG93Cgog
+ICBJc3N1ZSBzdW1tYXJ5OiBXaGVuIGFuIGFwcGxpY2F0aW9uIHBhc3NlcyBhIHN0YWNrIHRvCiAg
+IGBQRU1fWDUwOV9JTkZPX3JlYWRfYmlvX2V4KClgIHRvIGFkZCBlbnRyaWVzIHRvLCBhbmQgcmVh
+ZGluZyBmYWlscywgT3BlblNTTAogICBmcmVlcyBldmVyeSBlbnRyeSBpbiB0aGUgc3RhY2ssIGJv
+dGggdGhlIG9sZCBvbmVzIGFuZCBhbnkgbmV3IG9uZXMsIGJ1dAogICBsZWF2ZXMgdGhlbSBpbiB0
+aGUgc3RhY2suCgogICBJbXBhY3Qgc3VtbWFyeTogQW4gYXBwbGljYXRpb24gdGhhdCBwYXNzZXMg
+YW4gZXhpc3Rpbmcgc3RhY2sgdG8KICAgYFBFTV9YNTA5X0lORk9fcmVhZF9iaW9fZXgoKWAgYW5k
+IGtlZXBzIHVzaW5nIGl0IGFmdGVyIGEgZmFpbGVkIHJlYWQgbWF5IHVzZQogICBtZW1vcnkgdGhh
+dCB3YXMgYWxyZWFkeSBmcmVlZC4gIFRoaXMgY2FuIGNhdXNlIGEgY3Jhc2ggb3IsIGluIHByaW5j
+aXBsZSwKICAgbWVtb3J5IGNvcnJ1cHRpb24uICBNYWxmb3JtZWQgUEVNIGRhdGEgY2FuIG1ha2Ug
+dGhlIHJlYWQgZmFpbCwgYnV0IG9ubHkKICAgYXBwbGljYXRpb25zIHRoYXQgcGFzcyBhbiBleGlz
+dGluZyBzdGFjayBhcmUgYWZmZWN0ZWQsIGFuZCBPcGVuU1NMIGl0c2VsZgogICBkb2VzIG5vdCBk
+byB0aGlzLgoKICAgUmVwb3J0ZWQgYnk6IEZpbGlwZSBDYXNhbCAoVHJhaWwgb2YgQml0cykuCgog
+ICAoW0NWRS0yMDI2LTEwNzQ5M10pCiAgIDwhLS0gLS0+CgogICAqVmlrdG9yIER1a2hvdm5pKgog
+ICBTZXZlcml0eTogTG93CgogICBJc3N1ZSBzdW1tYXJ5OiBUaGUgUVVJQyBzdGFjayBxdWV1ZXMg
+YSBgUkVUSVJFX0NPTk5FQ1RJT05fSURgIGZyYW1lIGFsc28KICAgZm9yIHJldHJhbnNtaXR0ZWQg
+YE5FV19DT05ORUNUSU9OX0lEYCBmcmFtZXMuICBUaGlzIGFsbG93cyBhIHJlbW90ZSBtYWxpY2lv
+dXMKICAgUVVJQyBzdGFjayB0byBxdWV1ZSBhbiB1bmxpbWl0ZWQgbnVtYmVyIG9mIGBSRVRJUkVf
+Q09OTkVDVElPTl9JRGAgZnJhbWVzLgoKICAgSW1wYWN0IHN1bW1hcnk6IEEgbWFsaWNpb3VzIHJl
+bW90ZSBRVUlDIHBlZXIgY2FuIHRyaWdnZXIgYW4gb3V0LW9mLW1lbW9yeQogICBjb25kaXRpb24g
+Y2F1c2luZyBhIERlbmlhbCBvZiBTZXJ2aWNlLgoKICAgUmVwb3J0ZWQgYnk6IG1vbHRlbmJpdCwg
+RHVjIEFuaCBMdXUgKFVuaXZlcnNpdHkgb2YgTWVsYm91cm5lKSwgYW5kIGhhdGFlaG9vbi4KCiAg
+IChbQ1ZFLTIwMjYtMTA3NDk0XSkKICAgPCEtLSAtLT4KCiAgICpBbGV4YW5kciBOZWR2xJtkaWNr
+w70qCiAgIFNldmVyaXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IEVuY3J5cHRpbmcgYSBDTVMg
+bWVzc2FnZSB0byBhbiBFQyBjZXJ0aWZpY2F0ZSB3aG9zZSBncm91cAogICBvcmRlciBpcyAxIG1h
+eSBjYXVzZSBgQ01TX2VuY3J5cHQoKWAgb3IgYENNU19lbmNyeXB0X2V4KClgIHRvIGxvb3AKICAg
+aW5kZWZpbml0ZWx5LgoKICAgSW1wYWN0IHN1bW1hcnk6IEFuIGF0dGFja2VyIGFibGUgdG8gc3Vw
+cGx5IHRoZSByZWNpcGllbnQgY2VydGlmaWNhdGUgdG8gYW4KICAgYXBwbGljYXRpb24gcGVyZm9y
+bWluZyBDTVMgZW5jcnlwdGlvbiBjYW4gY2F1c2UgdGhhdCBhcHBsaWNhdGlvbiB0byBsb29wCiAg
+IGluZGVmaW5pdGVseSwgY29uc3VtaW5nIENQVSBhbmQgcmVzdWx0aW5nIGluIERlbmlhbCBvZiBT
+ZXJ2aWNlLgoKICAgUmVwb3J0ZWQgYnk6IFlpbnhpIExpdS4KCiAgIChbQ1ZFLTIwMjYtMTA3NDk2
+XSkKICAgPCEtLSAtLT4KCiAgICpKYWt1YiBaZWxlbmthKgogICBTZXZlcml0eTogTG93CgogICBJ
+c3N1ZSBzdW1tYXJ5OiBBbiBhcHBsaWNhdGlvbiB0aGF0IHBhc3NlcyBhZGRpdGlvbmFsIGF1dGhl
+bnRpY2F0ZWQgZGF0YQogICB0byBgRVZQX0VuY3J5cHRVcGRhdGUoKWAgb3IgYEVWUF9EZWNyeXB0
+VXBkYXRlKClgIGFmdGVyIHRoZSBwbGFpbnRleHQKICAgd2hlbiB1c2luZyBBRVMtU0lWIG1heSBo
+YXZlIHRoYXQgZGF0YSBleGNsdWRlZCBmcm9tIGF1dGhlbnRpY2F0aW9uLAogICB3aGlsZSB0aGUg
+Y2FsbCBzdGlsbCByZXBvcnRzIHN1Y2Nlc3MuCgogICBJbXBhY3Qgc3VtbWFyeTogRGF0YSBhbiBh
+cHBsaWNhdGlvbiBpbnRlbmRlZCB0byBhdXRoZW50aWNhdGUgd2l0aGluIGEgbWVzc2FnZQogICBp
+cyBzaWxlbnRseSBsZWZ0IHVuYXV0aGVudGljYXRlZC4gIEFuIGF0dGFja2VyIGNhbiBmb3JnZSB0
+aGUgQUFEIGluIG1lc3NhZ2VzCiAgIHNlbnQgb3IgcmVjZWl2ZWQgYnkgc3VjaCBhbiBhcHBsaWNh
+dGlvbi4KCiAgIFJlcG9ydGVkIGJ5OiBKb25hdGhhbiBCYXRlbWFuIChSb2NoZXN0ZXIgSW5zdGl0
+dXRlIG9mIFRlY2hub2xvZ3kpLgoKICAgKFtDVkUtMjAyNi0xMjA2NjZdKQogICA8IS0tIC0tPgoK
+ICAgKkpvbmF0aGFuIEJhdGVtYW4qCiAgIFNldmVyaXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6
+IFZlcmlmeWluZyBhIG1hbGljaW91c2x5IGNyYWZ0ZWQgQ01TIG9yIFBLQ1MjNyBgU2lnbmVkRGF0
+YWAKICAgbWVzc2FnZSB3aXRoIENSTCBjaGVja2luZyBlbmFibGVkIG1heSBjb25zdW1lIGV4Y2Vz
+c2l2ZSBDUFUgdGltZSwgZ3Jvd2luZwogICB3aXRoIHRoZSBzcXVhcmUgb2YgdGhlIG1lc3NhZ2Ug
+c2l6ZS4KCiAgIEltcGFjdCBzdW1tYXJ5OiBBbiBhdHRhY2tlciB3aG8gY2FuIHN1Ym1pdCBhIENN
+UyBvciBQS0NTIzcgYFNpZ25lZERhdGFgCiAgIG1lc3NhZ2UgdG8gYW4gYXBwbGljYXRpb24gdGhh
+dCB2ZXJpZmllcyBpdCB3aXRoIENSTCBjaGVja2luZyBlbmFibGVkIGNhbgogICBvY2N1cHkgYSBD
+UFUgY29yZSBmb3Igc2Vjb25kcyB0byBtaW51dGVzLCBjYXVzaW5nIERlbmlhbCBvZiBTZXJ2aWNl
+LgogICBBcHBsaWNhdGlvbnMgdGhhdCBsZWF2ZSBDUkwgY2hlY2tpbmcgZGlzYWJsZWQgYXJlIG5v
+dCBhZmZlY3RlZC4KCiAgIFJlcG9ydGVkIGJ5OiBBbGV4IEdheW5vciAoQW50aHJvcGljKS4KCiAg
+IChbQ1ZFLTIwMjYtMTIxNDgyXSkKICAgPCEtLSAtLT4KCiAgICpOZWlsIEhvcm1hbioKICAgU2V2
+ZXJpdHk6IExvdwoKICAgSXNzdWUgc3VtbWFyeTogQSBRVUlDIHNlcnZlciB0aGF0IHJlamVjdHMg
+YSBzdHJlYW0gb3BlbmVkIGJ5IHRoZSBwZWVyIG1heQogICByZXRhaW4gdGhhdCBzdHJlYW0ncyBz
+dGF0ZSBmb3IgdGhlIGxpZmV0aW1lIG9mIHRoZSBjb25uZWN0aW9uIGlmIHRoZSBwZWVyCiAgIHJl
+c2V0cyB0aGUgc3RyZWFtIGJlZm9yZSB0aGUgcmVqZWN0aW9uIGlzIHNpZ25hbGxlZCwgZXZlbiB0
+aG91Z2ggdGhlIHBlZXIncwogICBzdHJlYW0gY3JlZGl0IGlzIHJldHVybmVkLgoKICAgSW1wYWN0
+IHN1bW1hcnk6IEEgcmVtb3RlIGNsaWVudCB0aGF0IGNvbXBsZXRlcyBhIFFVSUMgaGFuZHNoYWtl
+IGNhbgogICByZXBlYXRlZGx5IG9wZW4gYW5kIHJlc2V0IHN0cmVhbXMsIGNhdXNpbmcgc2VydmVy
+IG1lbW9yeSB0byBncm93IHdpdGhvdXQKICAgYm91bmQgdW50aWwgdGhlIHByb2Nlc3MgcnVucyBv
+dXQgb2YgbWVtb3J5IGFuZCBldmVyeSBjb25uZWN0aW9uIG9uIGl0IGlzCiAgIGxvc3QuIFRoaXMg
+aXMgYSBEZW5pYWwgb2YgU2VydmljZS4KCiAgIFJlcG9ydGVkIGJ5OiBCaGFiYW5pIFNhbmthciBE
+YXMuCgogICAoW0NWRS0yMDI2LTEyNDcwOV0pCiAgIDwhLS0gLS0+CgogICAqQmhhYmFuaSBTYW5r
+YXIgRGFzKgogICAqUnlhbiBIb29wZXIqCiAgICpSeWFuIEhvb3BlcioKICAgKktyb24gS2FzdHJh
+dGkqCgpbQ1ZFLTIwMjYtMzUxOTBdOiBodHRwczovL29wZW5zc2wtCmxpYnJhcnkub3JnL25ld3Mv
+dnVsbmVyYWJpbGl0aWVzLyNDVkUtMjAyNi0zNTE5MApbQ1ZFLTIwMjYtODQ3ODVdOiBodHRwczov
+L29wZW5zc2wtCmxpYnJhcnkub3JnL25ld3MvdnVsbmVyYWJpbGl0aWVzLyNDVkUtMjAyNi04NDc4
+NQpbQ1ZFLTIwMjYtODQ3ODZdOiBodHRwczovL29wZW5zc2wtCmxpYnJhcnkub3JnL25ld3MvdnVs
+bmVyYWJpbGl0aWVzLyNDVkUtMjAyNi04NDc4NgpbQ1ZFLTIwMjYtODg4MjJdOiBodHRwczovL29w
+ZW5zc2wtCmxpYnJhcnkub3JnL25ld3MvdnVsbmVyYWJpbGl0aWVzLyNDVkUtMjAyNi04ODgyMgpb
+Q1ZFLTIwMjYtODg4MjNdOiBodHRwczovL29wZW5zc2wtCmxpYnJhcnkub3JnL25ld3MvdnVsbmVy
+YWJpbGl0aWVzLyNDVkUtMjAyNi04ODgyMwpbQ1ZFLTIwMjYtOTU2OTFdOiBodHRwczovL29wZW5z
+c2wtCmxpYnJhcnkub3JnL25ld3MvdnVsbmVyYWJpbGl0aWVzLyNDVkUtMjAyNi05NTY5MQpbQ1ZF
+LTIwMjYtOTU2OTJdOiBodHRwczovL29wZW5zc2wtCmxpYnJhcnkub3JnL25ld3MvdnVsbmVyYWJp
+bGl0aWVzLyNDVkUtMjAyNi05NTY5MgpbQ1ZFLTIwMjYtMTA3NDkzXTogaHR0cHM6Ly9vcGVuc3Ns
+LQpsaWJyYXJ5Lm9yZy9uZXdzL3Z1bG5lcmFiaWxpdGllcy8jQ1ZFLTIwMjYtMTA3NDkzCltDVkUt
+MjAyNi0xMDc0OTRdOiBodHRwczovL29wZW5zc2wtCmxpYnJhcnkub3JnL25ld3MvdnVsbmVyYWJp
+bGl0aWVzLyNDVkUtMjAyNi0xMDc0OTQKW0NWRS0yMDI2LTEwNzQ5Nl06IGh0dHBzOi8vb3BlbnNz
+bC0KbGlicmFyeS5vcmcvbmV3cy92dWxuZXJhYmlsaXRpZXMvI0NWRS0yMDI2LTEwNzQ5NgpbQ1ZF
+LTIwMjYtMTIwNjY1XTogaHR0cHM6Ly9vcGVuc3NsLQpsaWJyYXJ5Lm9yZy9uZXdzL3Z1bG5lcmFi
+aWxpdGllcy8jQ1ZFLTIwMjYtMTIwNjY1CltDVkUtMjAyNi0xMjA2NjZdOiBodHRwczovL29wZW5z
+c2wtCmxpYnJhcnkub3JnL25ld3MvdnVsbmVyYWJpbGl0aWVzLyNDVkUtMjAyNi0xMjA2NjYKW0NW
+RS0yMDI2LTEyMDY2N106IGh0dHBzOi8vb3BlbnNzbC0KbGlicmFyeS5vcmcvbmV3cy92dWxuZXJh
+YmlsaXRpZXMvI0NWRS0yMDI2LTEyMDY2NwpbQ1ZFLTIwMjYtMTIxNDgyXTogaHR0cHM6Ly9vcGVu
+c3NsLQpsaWJyYXJ5Lm9yZy9uZXdzL3Z1bG5lcmFiaWxpdGllcy8jQ1ZFLTIwMjYtMTIxNDgyCltD
+VkUtMjAyNi0xMjM3ODBdOiBodHRwczovL29wZW5zc2wtCmxpYnJhcnkub3JnL25ld3MvdnVsbmVy
+YWJpbGl0aWVzLyNDVkUtMjAyNi0xMjM3ODAKW0NWRS0yMDI2LTEyNDcwOV06IGh0dHBzOi8vb3Bl
+bnNzbC0KbGlicmFyeS5vcmcvbmV3cy92dWxuZXJhYmlsaXRpZXMvI0NWRS0yMDI2LTEyNDcwOQo=
+
+--===============4694329789866910695==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dbg: PKGV changed from 2026.09.0 [default] to 2026.11.0 [default]
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dbg: PV changed from "2026.09.0" to "2026.11.0"
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dbg: PKGSIZE changed from 136656 to 136984 (+0%)
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dev: PKGV changed from 2026.09.0 [default] to 2026.11.0 [default]
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dev: PV changed from "2026.09.0" to "2026.11.0"
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-doc: PKGV changed from 2026.09.0 [default] to 2026.11.0 [default]
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-doc: PV changed from "2026.09.0" to "2026.11.0"
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-locale: PKGV changed from 2026.09.0 [default] to 2026.11.0 [default]
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-locale: PV changed from "2026.09.0" to "2026.11.0"
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-src: PKGV changed from 2026.09.0 [default] to 2026.11.0 [default]
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-src: PV changed from "2026.09.0" to "2026.11.0"
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-staticdev: PKGV changed from 2026.09.0 [default] to 2026.11.0 [default]
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-staticdev: PV changed from "2026.09.0" to "2026.11.0"
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools: PKGV changed from 2026.09.0 [default] to 2026.11.0 [default]
-packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools: PV changed from "2026.09.0" to "2026.11.0"
-packages/x86-64-v3-poky-linux/barebox-tools: PKGV changed from 2026.09.0 [default] to 2026.11.0 [default]
-packages/x86-64-v3-poky-linux/barebox-tools: PV changed from "2026.09.0" to "2026.11.0"
-packages/x86-64-v3-poky-linux/barebox-tools: SRC_URI changed from "https://barebox.org/download/barebox-2026.09.0.tar.bz2" to "https://barebox.org/download/barebox-2026.11.0.tar.bz2"
+packages/x86-64-v3-poky-linux/openssl: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl: SRC_URI changed from "http://www.openssl.org/source/openssl-4.1.0.tar.gz file://run-ptest file://0001-buildinfo-strip-sysroot-and-debug-prefix-map-from-co.patch file://0001-Configure-do-not-tweak-mips-cflags.patch" to "http://www.openssl.org/source/openssl-4.1.1.tar.gz file://run-ptest file://0001-buildinfo-strip-sysroot-and-debug-prefix-map-from-co.patch file://0001-Configure-do-not-tweak-mips-cflags.patch"
+packages/x86-64-v3-poky-linux/openssl: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/libcrypto: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/libcrypto: PKGSIZE changed from 6498088 to 6502184 (+0%)
+packages/x86-64-v3-poky-linux/openssl/libcrypto: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/libssl: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/libssl: PKGSIZE changed from 1261560 to 1269752 (+1%)
+packages/x86-64-v3-poky-linux/openssl/libssl: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-bin: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-bin: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-conf: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-conf: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-dbg: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-dbg: PKGSIZE changed from 23516160 to 23552656 (+0%)
+packages/x86-64-v3-poky-linux/openssl/openssl-dbg: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-dev: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-dev: PKGSIZE changed from 2172765 to 2172766 (+0%)
+packages/x86-64-v3-poky-linux/openssl/openssl-dev: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-doc: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-doc: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-locale: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-locale: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-misc: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-misc: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-ossl-module-fips: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-ossl-module-fips: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-ossl-module-legacy: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-ossl-module-legacy: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-ptest: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-ptest: PKGSIZE changed from 720827354 to 722037230 (+0%)
+packages/x86-64-v3-poky-linux/openssl/openssl-ptest: FILELIST: removed "/usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-Fix-X509_NAME-const-issues-in-krb.patch /usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-Use-Accessors-for-ASN1_STRING-values-from-OpenSSL.patch /usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-constify-X509_EXTENSION-return-values.patch /usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-Cons-return-value-from-X509_STORE_CTX_get_current_ce.patch", added "/usr/lib/openssl/ptest/test/recipes/94-test_cmake_config.t /usr/lib/openssl/ptest/test/certs/ext-subjectDirectoryAttributes-integer.pem /usr/lib/openssl/ptest/test/recipes/94-test_cmake_config_data/dummy.c /usr/lib/openssl/ptest/test/safe_math_test_no_builtin /usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-constify-k5tls-openssl-plugin.patch /usr/lib/openssl/ptest/test/recipes/94-tes
+ t_cmake_config_data/CMakeLists.txt /usr/lib/openssl/ptest/test/recipes/02-test_safe_math.t"
+packages/x86-64-v3-poky-linux/openssl/openssl-ptest: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-src: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-src: PKGSIZE changed from 28053766 to 28130917 (+0%)
+packages/x86-64-v3-poky-linux/openssl/openssl-src: FILELIST: directory renamed /usr/src/debug/openssl/4.1.0/crypto/bn/asm -> /usr/src/debug/openssl/4.1.1/crypto/bn/asm, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/signature -> /usr/src/debug/openssl/4.1.1/providers/implementations/signature, directory renamed /usr/src/debug/openssl/4.1.0/crypto/siphash -> /usr/src/debug/openssl/4.1.1/crypto/siphash, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ml_dsa -> /usr/src/debug/openssl/4.1.1/crypto/ml_dsa, directory renamed /usr/src/debug/openssl/4.1.0/include/internal -> /usr/src/debug/openssl/4.1.1/include/internal, directory renamed /usr/src/debug/openssl/4.1.0/crypto/cmp -> /usr/src/debug/openssl/4.1.1/crypto/cmp, directory renamed /usr/src/debug/openssl/4.1.0/crypto/kdf -> /usr/src/debug/openssl/4.1.1/crypto/kdf, directory renamed /usr/src/debug/openssl/4.1.0/crypto/cms -> /usr/src/debug/openssl/4.1.1/crypto/cms, directory renamed /usr/src/debug/openss
+ l/4.1.0/crypto/des -> /usr/src/debug/openssl/4.1.1/crypto/des, directory renamed /usr/src/debug/openssl/4.1.0/crypto/srp -> /usr/src/debug/openssl/4.1.1/crypto/srp, directory renamed /usr/src/debug/openssl/4.1.0/crypto/comp -> /usr/src/debug/openssl/4.1.1/crypto/comp, directory renamed /usr/src/debug/openssl/4.1.0/crypto/crmf -> /usr/src/debug/openssl/4.1.1/crypto/crmf, directory renamed /usr/src/debug/openssl/4.1.0/crypto/async/arch -> /usr/src/debug/openssl/4.1.1/crypto/async/arch, directory renamed /usr/src/debug/openssl/4.1.0/providers/common/include/prov -> /usr/src/debug/openssl/4.1.1/providers/common/include/prov, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/asymciphers -> /usr/src/debug/openssl/4.1.1/providers/implementations/asymciphers, directory renamed /usr/src/debug/openssl/4.1.0/crypto/hpke -> /usr/src/debug/openssl/4.1.1/crypto/hpke, directory renamed /usr/src/debug/openssl/4.1.0/ssl/statem -> /usr/src/debug/openssl/4.1.1/ssl/statem, direct
+ ory renamed /usr/src/debug/openssl/4.1.0/crypto/http -> /usr/src/debug/openssl/4.1.1/crypto/http, directory renamed /usr/src/debug/openssl/4.1.0/ssl/record -> /usr/src/debug/openssl/4.1.1/ssl/record, directory renamed /usr/src/debug/openssl/4.1.0/crypto/thread -> /usr/src/debug/openssl/4.1.1/crypto/thread, directory renamed /usr/src/debug/openssl/4.1.0/crypto/property -> /usr/src/debug/openssl/4.1.1/crypto/property, directory renamed /usr/src/debug/openssl/4.1.0/crypto/hashtable -> /usr/src/debug/openssl/4.1.1/crypto/hashtable, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/rands/seeding -> /usr/src/debug/openssl/4.1.1/providers/implementations/rands/seeding, directory renamed /usr/src/debug/openssl/4.1.0/ssl/record/methods -> /usr/src/debug/openssl/4.1.1/ssl/record/methods, directory renamed /usr/src/debug/openssl/4.1.0/crypto/modes -> /usr/src/debug/openssl/4.1.1/crypto/modes, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/cipher
+ s -> /usr/src/debug/openssl/4.1.1/providers/implementations/ciphers, directory renamed /usr/src/debug/openssl/4.1.0/providers/common/der -> /usr/src/debug/openssl/4.1.1/providers/common/der, directory renamed /usr/src/debug/openssl/4.1.0/crypto/rand -> /usr/src/debug/openssl/4.1.1/crypto/rand, directory renamed /usr/src/debug/openssl/4.1.0/crypto/async -> /usr/src/debug/openssl/4.1.1/crypto/async, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/digests -> /usr/src/debug/openssl/4.1.1/providers/implementations/digests, directory renamed /usr/src/debug/openssl/4.1.0/crypto/store -> /usr/src/debug/openssl/4.1.1/crypto/store, directory renamed /usr/src/debug/openssl/4.1.0/crypto/lhash -> /usr/src/debug/openssl/4.1.1/crypto/lhash, directory renamed /usr/src/debug/openssl/4.1.0/crypto/stack -> /usr/src/debug/openssl/4.1.1/crypto/stack, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/skeymgmt -> /usr/src/debug/openssl/4.1.1/providers/implem
+ entations/skeymgmt, directory renamed /usr/src/debug/openssl/4.1.0/crypto/md5 -> /usr/src/debug/openssl/4.1.1/crypto/md5, directory renamed /usr/src/debug/openssl/4.1.0/crypto/encode_decode -> /usr/src/debug/openssl/4.1.1/crypto/encode_decode, directory renamed /usr/src/debug/openssl/4.1.0/crypto/md4 -> /usr/src/debug/openssl/4.1.1/crypto/md4, directory renamed /usr/src/debug/openssl/4.1.0/crypto/cmac -> /usr/src/debug/openssl/4.1.1/crypto/cmac, directory renamed /usr/src/debug/openssl/4.1.0/crypto/evp -> /usr/src/debug/openssl/4.1.1/crypto/evp, directory renamed /usr/src/debug/openssl/4.1.0/providers/common -> /usr/src/debug/openssl/4.1.1/providers/common, directory renamed /usr/src/debug/openssl/4.1.0/apps -> /usr/src/debug/openssl/4.1.1/apps, directory renamed /usr/src/debug/openssl/4.1.0/crypto/rc4 -> /usr/src/debug/openssl/4.1.1/crypto/rc4, directory renamed /usr/src/debug/openssl/4.1.0/crypto/rc2 -> /usr/src/debug/openssl/4.1.1/crypto/rc2, directory renamed /usr/src/debug/open
+ ssl/4.1.0/crypto/whrlpool -> /usr/src/debug/openssl/4.1.1/crypto/whrlpool, directory renamed /usr/src/debug/openssl/4.1.0/crypto/pkcs7 -> /usr/src/debug/openssl/4.1.1/crypto/pkcs7, directory renamed /usr/src/debug/openssl/4.1.0/crypto/rsa -> /usr/src/debug/openssl/4.1.1/crypto/rsa, directory renamed /usr/src/debug/openssl/4.1.0/crypto/chacha -> /usr/src/debug/openssl/4.1.1/crypto/chacha, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ffc -> /usr/src/debug/openssl/4.1.1/crypto/ffc, directory renamed /usr/src/debug/openssl/4.1.0/crypto/thread/arch -> /usr/src/debug/openssl/4.1.1/crypto/thread/arch, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ct -> /usr/src/debug/openssl/4.1.1/crypto/ct, directory renamed /usr/src/debug/openssl/4.1.0/crypto/cast -> /usr/src/debug/openssl/4.1.1/crypto/cast, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ec/curve448 -> /usr/src/debug/openssl/4.1.1/crypto/ec/curve448, directory renamed /usr/src/debug/openssl/4.1.0/ssl/rio -> /usr/s
+ rc/debug/openssl/4.1.1/ssl/rio, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ec/curve448/arch_32 -> /usr/src/debug/openssl/4.1.1/crypto/ec/curve448/arch_32, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/encode_decode -> /usr/src/debug/openssl/4.1.1/providers/implementations/encode_decode, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/rands -> /usr/src/debug/openssl/4.1.1/providers/implementations/rands, directory renamed /usr/src/debug/openssl/4.1.0/crypto/aria -> /usr/src/debug/openssl/4.1.1/crypto/aria, directory renamed /usr/src/debug/openssl/4.1.0/crypto/bn -> /usr/src/debug/openssl/4.1.1/crypto/bn, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ui -> /usr/src/debug/openssl/4.1.1/crypto/ui, directory renamed /usr/src/debug/openssl/4.1.0/crypto/bf -> /usr/src/debug/openssl/4.1.1/crypto/bf, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/kem -> /usr/src/debug/openssl/4.1.1/providers/impl
+ ementations/kem, directory renamed /usr/src/debug/openssl/4.1.0/crypto/sm4 -> /usr/src/debug/openssl/4.1.1/crypto/sm4, directory renamed /usr/src/debug/openssl/4.1.0/ssl/ech -> /usr/src/debug/openssl/4.1.1/ssl/ech, directory renamed /usr/src/debug/openssl/4.1.0/crypto/sm2 -> /usr/src/debug/openssl/4.1.1/crypto/sm2, directory renamed /usr/src/debug/openssl/4.1.0/crypto/sm3 -> /usr/src/debug/openssl/4.1.1/crypto/sm3, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ec -> /usr/src/debug/openssl/4.1.1/crypto/ec, directory renamed /usr/src/debug/openssl/4.1.0/crypto/idea -> /usr/src/debug/openssl/4.1.1/crypto/idea, directory renamed /usr/src/debug/openssl/4.1.0/crypto/poly1305 -> /usr/src/debug/openssl/4.1.1/crypto/poly1305, directory renamed /usr/src/debug/openssl/4.1.0/crypto/dso -> /usr/src/debug/openssl/4.1.1/crypto/dso, directory renamed /usr/src/debug/openssl/4.1.0/ssl -> /usr/src/debug/openssl/4.1.1/ssl, directory renamed /usr/src/debug/openssl/4.1.0/crypto/pem -> /usr/src/de
+ bug/openssl/4.1.1/crypto/pem, directory renamed /usr/src/debug/openssl/4.1.0/crypto/dsa -> /usr/src/debug/openssl/4.1.1/crypto/dsa, directory renamed /usr/src/debug/openssl/4.1.0/crypto/buffer -> /usr/src/debug/openssl/4.1.1/crypto/buffer, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ts -> /usr/src/debug/openssl/4.1.1/crypto/ts, directory renamed /usr/src/debug/openssl/4.1.0/crypto/asn1 -> /usr/src/debug/openssl/4.1.1/crypto/asn1, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ml_kem -> /usr/src/debug/openssl/4.1.1/crypto/ml_kem, directory renamed /usr/src/debug/openssl/4.1.0/ssl/quic -> /usr/src/debug/openssl/4.1.1/ssl/quic, directory renamed /usr/src/debug/openssl/4.1.0/include/openssl -> /usr/src/debug/openssl/4.1.1/include/openssl, directory renamed /usr/src/debug/openssl/4.1.0/crypto/rbtree -> /usr/src/debug/openssl/4.1.1/crypto/rbtree, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/exchange -> /usr/src/debug/openssl/4.1.1/providers/imp
+ lementations/exchange, directory renamed /usr/src/debug/openssl/4.1.0/crypto/dh -> /usr/src/debug/openssl/4.1.1/crypto/dh, directory renamed /usr/src/debug/openssl/4.1.0/crypto/hmac -> /usr/src/debug/openssl/4.1.1/crypto/hmac, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ripemd -> /usr/src/debug/openssl/4.1.1/crypto/ripemd, directory renamed /usr/src/debug/openssl/4.1.0/crypto/objects -> /usr/src/debug/openssl/4.1.1/crypto/objects, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ocsp -> /usr/src/debug/openssl/4.1.1/crypto/ocsp, directory renamed /usr/src/debug/openssl/4.1.0/crypto/pkcs12 -> /usr/src/debug/openssl/4.1.1/crypto/pkcs12, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/kdfs -> /usr/src/debug/openssl/4.1.1/providers/implementations/kdfs, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ec/curve448/arch_64 -> /usr/src/debug/openssl/4.1.1/crypto/ec/curve448/arch_64, directory renamed /usr/src/debug/openssl/4.1.0/providers -> /usr
+ /src/debug/openssl/4.1.1/providers, directory renamed /usr/src/debug/openssl/4.1.0/crypto/err -> /usr/src/debug/openssl/4.1.1/crypto/err, directory renamed /usr/src/debug/openssl/4.1.0/crypto/aes -> /usr/src/debug/openssl/4.1.1/crypto/aes, directory renamed /usr/src/debug/openssl/4.1.0/crypto/bio -> /usr/src/debug/openssl/4.1.1/crypto/bio, directory renamed /usr/src/debug/openssl/4.1.0/crypto/txt_db -> /usr/src/debug/openssl/4.1.1/crypto/txt_db, directory renamed /usr/src/debug/openssl/4.1.0/crypto -> /usr/src/debug/openssl/4.1.1/crypto, directory renamed /usr/src/debug/openssl/4.1.0/crypto/sha -> /usr/src/debug/openssl/4.1.1/crypto/sha, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/storemgmt -> /usr/src/debug/openssl/4.1.1/providers/implementations/storemgmt, directory renamed /usr/src/debug/openssl/4.1.0/crypto/x509 -> /usr/src/debug/openssl/4.1.1/crypto/x509, directory renamed /usr/src/debug/openssl/4.1.0/crypto/slh_dsa -> /usr/src/debug/openssl/4.1.1/c
+ rypto/slh_dsa, directory renamed /usr/src/debug/openssl/4.1.0/crypto/seed -> /usr/src/debug/openssl/4.1.1/crypto/seed, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/keymgmt -> /usr/src/debug/openssl/4.1.1/providers/implementations/keymgmt, directory renamed /usr/src/debug/openssl/4.1.0/crypto/camellia -> /usr/src/debug/openssl/4.1.1/crypto/camellia, directory renamed /usr/src/debug/openssl/4.1.0/crypto/mdc2 -> /usr/src/debug/openssl/4.1.1/crypto/mdc2, directory renamed /usr/src/debug/openssl/4.1.0/crypto/ess -> /usr/src/debug/openssl/4.1.1/crypto/ess, directory renamed /usr/src/debug/openssl/4.1.0/include/crypto -> /usr/src/debug/openssl/4.1.1/include/crypto, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/macs -> /usr/src/debug/openssl/4.1.1/providers/implementations/macs, directory renamed /usr/src/debug/openssl/4.1.0/apps/lib -> /usr/src/debug/openssl/4.1.1/apps/lib, directory renamed /usr/src/debug/openssl/4.1.0/crypto/conf -> 
+ /usr/src/debug/openssl/4.1.1/crypto/conf, directory renamed /usr/src/debug/openssl/4.1.0/providers/implementations/include/prov -> /usr/src/debug/openssl/4.1.1/providers/implementations/include/prov, removed "/usr/src/debug/openssl/4.1.0/apps/include/http_server.h /usr/src/debug/openssl/4.1.0/apps/include/ec_common.h /usr/src/debug/openssl/4.1.0/apps/include/app_libctx.h /usr/src/debug/openssl/4.1.0/apps/include/function.h /usr/src/debug/openssl/4.1.0/apps/include/app_params.h /usr/src/debug/openssl/4.1.0/apps/include/fmt.h /usr/src/debug/openssl/4.1.0/apps/include/opt.h /usr/src/debug/openssl/4.1.0/apps/include/apps.h /usr/src/debug/openssl/4.1.0/apps/include/names.h /usr/src/debug/openssl/4.1.0/apps/include/log.h /usr/src/debug/openssl/4.1.0/apps/include/apps_ui.h /usr/src/debug/openssl/4.1.0/apps/include/configuration.h /usr/src/debug/openssl/4.1.0/apps/include/s_apps.h /usr/src/debug/openssl/4.1.0/apps/include/cmp_mock_srv.h", added "/usr/src/debug/openssl/4.1.1/apps/include/log
+ .h /usr/src/debug/openssl/4.1.1/apps/include/http_server.h /usr/src/debug/openssl/4.1.1/apps/include/ec_common.h /usr/src/debug/openssl/4.1.1/apps/include/app_libctx.h /usr/src/debug/openssl/4.1.1/apps/include/function.h /usr/src/debug/openssl/4.1.1/apps/include/app_params.h /usr/src/debug/openssl/4.1.1/apps/include/fmt.h /usr/src/debug/openssl/4.1.1/apps/include/opt.h /usr/src/debug/openssl/4.1.1/apps/include/apps.h /usr/src/debug/openssl/4.1.1/apps/include/names.h /usr/src/debug/openssl/4.1.1/apps/include/app_conf.h /usr/src/debug/openssl/4.1.1/apps/include/apps_ui.h /usr/src/debug/openssl/4.1.1/apps/include/s_apps.h /usr/src/debug/openssl/4.1.1/apps/include/cmp_mock_srv.h"
+packages/x86-64-v3-poky-linux/openssl/openssl-src: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl-staticdev: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl-staticdev: PKGSIZE changed from 40701782 to 40773882 (+0%)
+packages/x86-64-v3-poky-linux/openssl/openssl-staticdev: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
+packages/x86-64-v3-poky-linux/openssl/openssl: PV changed from "4.1.0" to "4.1.1"
+packages/x86-64-v3-poky-linux/openssl/openssl: PKGV changed from 4.1.0 [default] to 4.1.1 [default]
 
---===============8363878815804667289==
+--===============4694329789866910695==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="barebox-tools-changelog.txt"
-
-Release v2025.01.0
-==================
-
-Layerscape
-----------
-
-Support for the NXP-specific PPA Secure Monitor has been removed in
-favor of ARM Trusted Firmware-A as the former has been long unmaintained.
-
-I2C Adapter numbering
----------------------
-
-``i2c0`` to ``i2c31`` are now reserved for I2C adapters with device tree
-aliases. Do not rely on a fixed numbering for other non-aliased adapters.
-
-OP-TEE for Rockchip
--------------------
-
-The BL32 firmware images are now called ``firmware/rk3XXX-bl32.bin``
-instead of ``firmware/rk3XXX-op-tee.bin``. Raw OP-TEE binaries without
-a header now use the load address the vendor blobs are hardcoded to
-run at instead of the previous ``0x200000``. To override, use an OP-TEE
-image with a header specifying the correct load address.
-
-TFTP
-----
-
-The default TFTP window size has been reverted to 1 as many network
-drivers couldn't cope with the increased throughput.
-This can be reverted by setting ``CONFIG_FS_TFTP_MAX_WINDOW_SIZE``
-or at runtime via the
-:ref:`global.tftp.windowsize <magicvar_global_tftp_windowsize>` variable.
-
-Release v2025.02.0
-==================
-
-Environment Auto-Probe
-----------------------
-
-A new magic variable ``global.env.autoprobe``
-now controls whether barebox
-will automatically probe known block devices for a GPT barebox environment
-partition if no environment was specified by other means.
-
-The variable defaults to ``0`` (false) if ``CONFIG_INSECURE`` is disabled.
-
-The most secure option remains disabling ``CONFIG_ENV_HANDLING`` completely
-or, starting with v2025.10.0, using the security policy support for runtime
-access control.
-
-Zynq 7000
----------
-
-The MMC controller numbering is now fixed: ``mmc0`` & ``mmc1`` for
-``&sdhci0`` and ``&sdhci1`` respectively.
-
-Release v2025.03.0
-==================
-
-OMAP console fixup
-------------------
-
-The option ``CONFIG_DRIVER_SERIAL_NS16550_OMAP_TTYS`` now controls whether
-barebox fixes up ``ttyS`` or ``ttyO`` into the kernel command line
-``console=`` option.
-
-fixed-partitions on SD/MMC
---------------------------
-
-Linux v6.13-rc1 added ``CONFIG_OF_PARTITION``, which interprets
-``fixed-partitions`` nodes in SD/MMC nodes differently to the barebox
-behavior: It ignores the GPT/MBR if fixed-partitions are specified,
-instead of allowing them to co-exist like in barebox.
-
-To accommodate both the existing barebox and the new kernel functionality,
-users should replace ``fixed-partitions``-compatible device tree subnodes
-of SD/eMMC with ``barebox,fixed-partitions``.
-
-Similarly, the default for
-:ref:`global.of_partition_binding <magicvar_global_of_partition_binding>`
-has been changed to the new ``adaptive`` option, which fixes up
-``barebox,fixed-partitions`` except for MTD.
-
-Release v2025.05.0
-==================
-
-Configuration options
----------------------
-
-  This can be customized via setting the
-  :ref:`global.linux.rootwait <magicvar_global_linux_rootwait>`
-  variable or by disabling the option.
-
-Bootloader Specification
-------------------------
-
-  Previously only the first partition with the XBOOTLDR partition type
-  was considered.
-
-  If an XBOOTLDR partition exists, barebox will no longer walk
-  all partitions to find further
-  bootloader spec entries.
-
-Board support
--------------
-
-  Users should migrate to FIP images with barebox as nontrusted firmware
-  (BL33) and the barebox device tree as hardware config.
-
-  Use of multiple device trees is not supported directly by the FIP format
-  and can be substituted by a barebox image embedding multiple device trees
-  and using the hardware config FIP slot only as dummy.
-  See the lxa-tac board for an example.
-
-Shell and magic variables
--------------------------
-
-  This does not affect users setting ``nv boot.default``, but for
-  others, barebox will look for bootloader spec on the bootsource
-  medium first.
-
-Build system
-------------
-
-Bisectability
--------------
-
-Following regressions had a wider impact and could falsify git bisect results:
-
-Release v2025.08.0
-==================
-
-W^X on ARM
-----------
-
-``CONFIG_ARM_MMU_PERMISSIONS=y`` is now the default and instructs barebox to map
-its memory regions with more restricted permissions: Data is no longer
-executable
-and code as well as read-only data is no longer writable.
-
-This can lead to breakage in code that had invalid assumptions beforehand,
-e.g. code expecting on-chip SRAMs to be executable or bogus code casting away
-const. Please report to upstream any issues that are resolved by disabling
-``CONFIG_ARM_MMU_PERMISSIONS``, so they can be properly fixed.
-
-Bootchooser
------------
-
-Bootchooser now interprets a top-level ``attempts_locked`` variable.
-For more information, see :ref:`attempts lock feature
-<bootchooser,attempts_lock>`.
-
-Board support
--------------
-
-The hardcoded Vexpress partition layout for barebox, its environment and state
-has been changed. The first 5M of the NOR flash should now be reserved for
-barebox use. barebox will, by default, fix up the new partition layout into
-the kernel device tree.
-
-Release v2025.09.0
-==================
-
-Removal of CONFIG_BOOTM_FITIMAGE_PUBKEY
----------------------------------------
-
-The legacy way of adding FIT keys to the barebox build was having mkimage
-generate a device tree snippet and including it in the barebox board device
-tree::
-
-  #ifdef CONFIG_BOOTM_FITIMAGE_PUBKEY
-  #include CONFIG_BOOTM_FITIMAGE_PUBKEY
-  #endif
-
-This has now been removed in favor of ``CONFIG_CRYPTO_PUBLIC_KEYS``.
-This option doesn't consume device tree snippets, but file paths to
-the PEM or PKCS#11 URIs and thus will require a build-time OpenSSL dependency.
-
-Build dependencies
-------------------
-
-Rename in /dev
---------------
-
-EEPROMs that are pointed at by a device tree alias no longer have
-an extra 0 at the end, e.g., ``/dev/eeprom00`` has become ``/dev/eeprom0``.
-
-Release v2025.09.3
-==================
-
-FIT Images
-----------
-
-The fix for `CVE-2026-33243 <https://nvd.nist.gov/vuln/detail/CVE-2026-33243>`_
-has the side effect that barebox after v2025.09.3 will not boot a signed
-configuration that excludes some images from the signature.
-
-Previously, it was possible to generate readily exploitable FIT images
-by omitting them from ``sign-images`` in the ITS.
-
-If a FIT fails to boot with **v2025.09.3**, when it successfully booted
-v2025.09.2 or earlier, it's likely that it was vulnerable even without
-knowledge of CVE-2026-33243.
-
-Recommendation is to not write FIT ITS manually, but to use higher level
-tooling that generates the ITS and feeds it to ``mkimage(1)``.
-
-For more details, refer to the `security advisory
-<https://github.com/barebox/barebox/security/advisories/GHSA-3fvj-q26p-j6h4>`_.
-
-Release v2025.10.0
-==================
-
-Rename in /dev
---------------
-
-The i.MX SNVS device file is now simply called ``snvs`` instead of the
-previous unwieldy name derived from device tree,
-e.g., ``/dev/30370000.snvs@30370000:snvs-lpgpr.of0``.
-
-EEPROMs that are pointed at by a device tree alias no longer have
-an extra 0 at the end, e.g., ``/dev/eeprom00`` has become ``/dev/eeprom0``.
-
-AM62L DT Bindings
------------------
-
-The SCMI clock IDs for the AM62L have changed in ARM Trusted Firmware,
-because the old assignment was not conforming to spec.
-
-barebox now requires TF-A to contain commit
-("PENDING: feat(ti): add missing scmi pds").
-
-Release v2025.12.0
-==================
-
-Shell
------
-
-Configuration options
----------------------
-
-Release v2026.01.0
-==================
-
-<config.h> removal for PowerPC
-------------------------------
-
-PowerPC was the last remaining user of per-board ``<config.h>`` files.
-The alternative for out-of-tree boards is now to patch
-``arch/powerpc/include/asm/config.h`` to include the board's config.h,
-like the in-tree boards are already doing.
-
-Filesystems
------------
-
-The ``linux.bootargs`` file system device parameter (e.g.
-``ext40.linux.bootargs``)
-has been replaced by the two variables ``${fsdev}.linux.bootargs.root`` and
-``${fsdev}.linux.bootargs.rootopts``, splitting the previous bootargs
-into three parts. For example, the previous::
-
-    ext40.linux.bootargs="root=/dev/nfs nfsroot=192.168.1.1:/rootfs"
-becomes::
-
-    ext40.linux.bootargs.root="/dev/nfs"
-    ext40.linux.bootargs.rootopts="nfsroot=192.168.1.1:/rootfs"
-
-Scripts that access these parameters will need to be adapted to replace
-``{linux.bootargs}`` with ``root={linux.bootargs.root}
-{linux.bootargs.rootopts}``.
-
-:ref:`global.linux.bootargs.* <magicvar_global_linux_bootargs_*>` is unaffected
-by this change.
-
-Boards
-------
-
-ARM i.MX6 RIoTboard
-^^^^^^^^^^^^^^^^^^^
-
-The barebox update handler has been changed to write barebox to the
-eMMC boot partitions rather than the user data area.
-
-Release v2026.03.0
-==================
-
-ARM NXP i.MX8MP
----------------
-
-On NXP i.MX8MP the SoC UID was read out wrong. It really is 128bit from which
-barebox only read 64bit. barebox now does it correctly, but rolled out devices
-might depend on the SoC UID being constant. In that case
-CONFIG_ARCH_IMX8MP_KEEP_COMPATIBLE_SOC_UID should be enabled.
-
-FIT Images
-----------
-
-The fix for `CVE-2026-33243 <https://nvd.nist.gov/vuln/detail/CVE-2026-33243>`_
-has the side effect that barebox after v2026.03.0 will not boot a signed
-configuration that excludes some images from the signature.
-
-Previously, it was possible to generate readily exploitable FIT images
-by omitting them from ``sign-images`` in the ITS.
-
-If a FIT fails to boot with **v2026.03.1**, when it successfully booted
-v2026.02.0 or earlier, it's likely that it was vulnerable even without
-knowledge of CVE-2026-33243.
-
-Recommendation is to not write FIT ITS manually, but to use higher level
-tooling that generates the ITS and feeds it to ``mkimage(1)``.
-
-For more details, refer to the `security advisory
-<https://github.com/barebox/barebox/security/advisories/GHSA-3fvj-q26p-j6h4>`_.
-
-Release v2026.05.0
-==================
-
-Removal of global.env.autoprobe
--------------------------------
-
-The global.env.autoprobe variable introduced with v2025.02.0 is removed and
-now replaced with CONFIG_ENV_HANDLING_AUTOPROBE. It has never worked. If you
-want to load a barebox environment based on its partition UUID enable
-CONFIG_ENV_HANDLING_AUTOPROBE.
-
-CONFIG_CRYPTO_PUBLIC_KEYS
--------------------------
-
-The syntax of keytoc keyspecs when fully provided via an environment variable
-was slightly changed to allow any number of keyspecs to be provided via an
-environment variable. Such environment variables are now split at spaces to be
-interpreted as multiple keyspecs. Any literal spaces and backslashes contained
-in such keyspecs need to be escaped with a backslash.
-
-This only applies to the form::
-  CONFIG_CRYPTO_PUBLIC_KEYS="__ENV__A"
-
-While the interpretation of environment variables specifying hint or URI remains
-unchanged::
-
-  CONFIG_CRYPTO_PUBLIC_KEYS="keyring=kr:__ENV__B"
-
-Fit hints can no longer be specified by environment variables using the __ENV__
-syntax. This functionality was broken since the last change to the keyspec
-syntax in 2025.12.
-
-register_simplefb parameter
----------------------------
-
-The ``register_simplefb`` parameter on framebuffer devices has changed from
-boolean to an enum with values ``disabled``, ``enabled``, and ``stdout-path``.
-
-Scripts that **read** the parameter will now receive ``"disabled"`` or
-``"enabled"`` instead of ``"0"`` or ``"1"``.
-
-Scripts that **write** ``"0"`` or ``"1"`` continue to work.
-
-global.linux.bootargs.* appending order
----------------------------------------
-
-If barebox was configured to automatically generate any of the ``root``,
-``rootwait``, ``earlycon``, ``systemd.machine_id``, ``systemd.hostname``
-or ``barebox.security.policy`` kernel command line options, they will be
-appended onto the final kernel command line
-:ref:`**after** all other options <bootargs_concat_order>`.
-
-Release v2026.06.0
-==================
-
-global.linux.bootargs.* appending order
----------------------------------------
-
-If barebox was configured to automatically generate any of the ``root``,
-``rootwait``, ``earlycon``, ``systemd.machine_id``, ``systemd.hostname``
-or ``barebox.security.policy`` kernel command line options, they will be
-appended onto the final kernel command line
-:ref:`after all other options <bootargs_concat_order>`.
-
-Removal of global.env.autoprobe
--------------------------------
-
-The global.env.autoprobe variable introduced with v2025.02.0 is removed and
-now replaced with CONFIG_ENV_HANDLING_AUTOPROBE. It has never worked. If you
-want to load a barebox environment based on its partition UUID enable
-CONFIG_ENV_HANDLING_AUTOPROBE.
-
-Release v2026.08.0
-==================
-
-global.partitions.first_usable_lba removed
-------------------------------------------
-
-The ``global.partitions.first_usable_lba`` variable has been removed.
-Use :ref:`global.partitions.first_partition_offset
-<magicvar_global_partitions_first_partition_offset>`
-instead.
-
-The new variable is a byte offset used by free-space searches for new
-partitions, for example ``parted mkpart_size``. The default is
-``8388608`` bytes (8 MiB). To keep an old configuration, multiply the
-old ``first_usable_lba`` value by 512.
-
-ARCH=arm64
-----------
-
-Use of ``ARCH=arm`` for 64-bit ARM builds is deprecated and now emits
-a warning. Users should change build scripts to use ``ARCH=arm64``
-instead when targetting ARMv8.
-
-Release v2026.09.0
-==================
-
-Removal of deprecated CONFIG_BOOTM_OPTEE
-----------------------------------------
-
-The support for late loading of OP-TEE had been deprecated and ultimately
-removed as it greatly increased the attack surface and was only supported
-on 32-bit ARM systems.
-
-OP-TEE loading is now only supported
-:ref:`in the prebootloader <optee_early_loading>`.
-
-For i.MX6 boards, this can be enabled by enabling
-``CONFIG_FIRMWARE_IMX6_OPTEE``.
-
-sha1 no longer accepted for secure boot
----------------------------------------
-
-FIT images using sha1 are no longer accepted as secure boot images. sha1 has
-been proven insecure in 2017.
-
-Release v2026.10.0
-==================
-
-Removal of bootm -c/-s options
-------------------------------
-
-The :ref:`command_bootm` options ``-c`` and ``-s`` used to selectively
-enable checksum/hash and signature verification, respectively.
-
-They have been removed in favor of the global toggle
-:ref:`global.bootm.verify <magicvar_global_bootm_verify>`.
-This can be restricted at build-time via setting
-``CONFIG_BOOTM_FORCE_SIGNED_IMAGES``
-or loosened :ref:`at runtime <use_security-policies>`
-via setting ``SCONFIG_BOOT_UNSIGNED_IMAGES``.
-
-The removal is motivated by making it easier to reason about what the active
-verification level is, especially as there are now other uses for verified
-images like when :ref:`global.of.overlay.path <magicvar_global_of_overlay_path>`
-points at a FIT.
-
-Existing users, if any, will fail-secure: The command will now exit with a
-failure::
-
-  bootm: invalid option -- s
-
-Default environment overlay order
----------------------------------
-
-Releases since v2026.01.0 applied board specific default environment overlays
-added with ``defaultenv_append_directory()`` after the environment given
-with ``CONFIG_DEFAULT_ENVIRONMENT_PATH`` and thus overwrote its files.
-
-The documented order has been restored: ``CONFIG_DEFAULT_ENVIRONMENT_PATH``
-is applied after the board specific overlays again and can overwrite their
-files. Overlays only available at runtime, like an environment passed via
-QEMU fw_cfg, are still applied last.
-
-BSPs that started to rely on the board specific overlay taking precedence
-need to remove the conflicting files from their external environment.
-
-EFI payload reported inverted Secure Boot state
------------------------------------------------
-
-As EFI payload, barebox reported the inverse of the firmware's Secure Boot
-state in :ref:`efi.secure_boot <magicvar_efi_secure_boot>` and a wrong
-:ref:`efi.secure_mode <magicvar_efi_secure_mode>` derived from it. Both are
-now ``1`` if Secure Boot is enabled, ``efi.secure_mode`` only if the firmware
-is additionally not in Setup Mode.
-
-In general, this should have no security implications: barebox doesn't
-evaluate the parameters itself, the firmware enforces Secure Boot according
-to its enrolled keys and the parameters were undocumented so far. It may
-however invalidate assumptions made by scripts.
-
-Release v2026.11.0
-==================
-
-Generated MAC addresses now depend on the network device name
--------------------------------------------------------------
-
-With ``CONFIG_NET_ETHADDR_FROM_MACHINE_ID`` enabled, barebox derives the MAC
-address of a network device without one from the machine ID and the
-hostname. Network devices used to be told apart by adding their number to
-the derived address, which only works as long as all of them are named
-``ethX``. Now that network devices may be named otherwise, like ``usb0`` of
-the new CDC EEM gadget, the device name is hashed in instead.
-
-This changes the generated MAC address of every network device, so hosts
-that knew a board by its previous address, e.g. a DHCP server handing out
-a fixed lease, will see a new one. Addresses set by board code, NVMEM or
-the environment are not affected.
-
-Deep probe is now the default on STM32MP13 and STM32MP15
---------------------------------------------------------
-
-barebox now enables deep probe for every ``st,stm32mp1xx`` compatible, even
-over ``barebox,disable-deep-probe``. Report to the mailing list if that
-breaks your board.
-
-devboot artifacts follow the boot net naming
---------------------------------------------
-
-devboot now looks up ``user-linux-<hostname>`` and
-``user-initramfs-<hostname>`` instead of ``user-image-<hostname>`` and
-``user-initrd-<hostname>``, so the same files work for ``boot net``.
-
-FIT default configuration wins
-------------------------------
-
-When several FIT configurations match the barebox device tree equally
-well, the one named by ``default`` is now chosen instead of the first
-
-Device tree node names are compared case-sensitively
-----------------------------------------------------
-
-Lookups by node name, including unit address, and alias stems are now
-case-sensitive, as in Linux.
-
---===============8363878815804667289==--
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/openssl/openssl-ptest: FILELIST: removed "/usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-constify-X509_EXTENSION-return-values.patch /usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-Use-Accessors-for-ASN1_STRING-values-from-OpenSSL.patch /usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-Fix-X509_NAME-const-issues-in-krb.patch /usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-Cons-return-value-from-X509_STORE_CTX_get_current_ce.patch", added "/usr/lib/openssl/ptest/test/recipes/94-test_cmake_config_data/CMakeLists.txt /usr/lib/openssl/ptest/test/recipes/95-test_external_krb5_data/patches/0001-constify-k5tls-openssl-plugin.patch /usr/lib/openssl/ptest/test/recipes/94-test_cmake_config.t /usr/lib/openssl/ptest/test/certs/ext-subjectDirectoryAttributes-integer.pem /usr/lib/openssl/ptest/test/recipes/02-test_safe_math.t /usr/lib/openssl/ptest/test/safe_
+ math_test_no_builtin /usr/lib/openssl/ptest/test/recipes/94-test_cmake_config_data/dummy.c"
+
+--===============4694329789866910695==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-openssl-upgrade-4.1.0-4.1.1.patch"
+
+RnJvbSAxMTFmZDViYzI0YTViZDExNmVmZThlZjhiMTQ3MjUxYmViOTZlNjdlIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxMjo1ODozNiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIG9w
+ZW5zc2w6IHVwZ3JhZGUgNC4xLjAgLT4gNC4xLjEKTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVudC1U
+eXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5jb2Rpbmc6
+IDhiaXQKCiMjIyBDaGFuZ2VzIGJldHdlZW4gNC4xLjAgYW5kIDQuMS4xIFsxIERlYyAyMDI2XQog
+ICBTZXZlcml0eTogTW9kZXJhdGUKCiAgIElzc3VlIHN1bW1hcnk6IEEgVExTIGNsaWVudCB1c2lu
+ZyBFbmNyeXB0ZWQgQ2xpZW50IEhlbGxvIChFQ0gpIGNhbiBiZSBtYWRlCiAgIHRvIGFjY2VwdCBh
+IGNlcnRpZmljYXRlIGZvciBhIGRvbWFpbiBjaG9zZW4gYnkgYW4gYXR0YWNrZXIgYXMgdmFsaWQK
+ICAgZm9yIHRoZSBzZXJ2ZXIgbmFtZSB0aGUgYXBwbGljYXRpb24gcmVxdWVzdGVkLgoKICAgSW1w
+YWN0IHN1bW1hcnk6IEFuIGF0dGFja2VyIHdobyBjYW4gZm9yZ2UgRE5TIHJlc3BvbnNlcyB0byBh
+IGNsaWVudCBjYW4KICAgaW1wZXJzb25hdGUgYW55IHNlcnZlciB0aGUgY2xpZW50IGNvbm5lY3Rz
+IHRvIHVzaW5nIEVDSC4gIFRoZSBjbGllbnQKICAgdGhlbiBzZW5kcyBpdHMgYXBwbGljYXRpb24g
+ZGF0YSB0byB0aGUgYXR0YWNrZXIgYW5kIGFjY2VwdHMgdGhlIGF0dGFja2VyJ3MKICAgcmVzcG9u
+c2VzIGFzIGNvbWluZyBmcm9tIHRoZSByZXF1ZXN0ZWQgc2VydmVyLgoKICAgUmVwb3J0ZWQgYnk6
+IEFudGhyb3BpYydzIE9TUyBTY2FubmVyIChmaW5kaW5nIEFOVC0yMDI2LUJHNk5KTzRVKSwKICAg
+TGF1cmVudCBHYWZmaWUgKHNlY29yaXpvbi5jb20pLCBJZ29yIE1vcmdlbnN0ZXJuaSBhbmQgS2hh
+bGVkIFN1bGltYW4gKEFpc2xlCiAgIFJlc2VhcmNoKSwgU2FiaXRoIFNhaGViLgoKICAgKFtDVkUt
+MjAyNi0xMjA2NjVdKQogICAqU2FiaXRoIFNhaGViKgogICBTZXZlcml0eTogTW9kZXJhdGUKCiAg
+IElzc3VlIHN1bW1hcnk6IEFuIGFwcGxpY2F0aW9uIHRoYXQgcGFyc2VzIGEgbWFsaWNpb3VzbHkg
+Y3JhZnRlZCBERVIgQ1JMLAogICBjZXJ0aWZpY2F0ZSBvciBDU1IgZnJvbSBhIGJ1ZmZlciBsYXJn
+ZXIgdGhhbiA0IEdpQiBtYXkgdHJpZ2dlciBhIGhlYXAgYnVmZmVyCiAgIG92ZXJmbG93IHdoZW4g
+T3BlblNTTCByZS1lbmNvZGVzIHRoZSBpdGVtJ3MgY2FjaGVkIGVuY29kaW5nLgoKICAgSW1wYWN0
+IHN1bW1hcnk6IEFuIGF0dGFja2VyIHdobyBzdXBwbGllcyBhIGNyYWZ0ZWQgQ1JMLCBjZXJ0aWZp
+Y2F0ZSBvciBDU1IKICAgdG8gYW4gYXBwbGljYXRpb24gdGhhdCBwYXJzZXMgdW50cnVzdGVkIERF
+UiBmcm9tIGEgYnVmZmVyIGxhcmdlciB0aGFuIDQgR2lCCiAgIGNhdXNlcyBhIGhlYXAgb3V0LW9m
+LWJvdW5kcyB3cml0ZSBvZiBhdHRhY2tlci1jb250cm9sbGVkIGRhdGEsIGNyYXNoaW5nCiAgIHRo
+ZSBwcm9jZXNzLCByZXN1bHRpbmcgaW4gRGVuaWFsIG9mIFNlcnZpY2UuCgogICBSZXBvcnRlZCBi
+eTogQmhhYmFuaSBTYW5rYXIgRGFzLgogICAoW0NWRS0yMDI2LTEyMDY2N10pCiAgICpOaWtvbGEg
+UGFqa292c2vDvSBhbmQgQmhhYmFuaSBTYW5rYXIgRGFzKgogICBTZXZlcml0eTogTW9kZXJhdGUK
+CiAgIElzc3VlIHN1bW1hcnk6IEEgcGVlciB0aGF0IGNhbiBtYWtlIGFuIE9wZW5TU0wgVExTIG9y
+IERUTFMgc2VydmVyIHByb2Nlc3MKICAgcmVwZWF0ZWQgYENsaWVudEhlbGxvYHMgb24gdGhlIHNh
+bWUgY29ubmVjdGlvbiwgY2F1c2VzIHRoZSBzZXJ2ZXIgdG8gYXBwZW5kCiAgIGV2ZXJ5IG1lc3Nh
+Z2UgdG8gYSBwZXItY29ubmVjdGlvbiBidWZmZXIgd2l0aG91dCBhbnkgbGltaXQuICBUaGlzIGhh
+cHBlbnMKICAgZXZlbiBpZiB0aGUgc2VydmVyIGRvZXMgbm90IHVzZSBFQ0ggKEVuY3J5cHRlZCBD
+bGllbnQgSGVsbG8pIHN1cHBvcnQuCgogICBJbXBhY3Qgc3VtbWFyeTogQW4gdW5hdXRoZW50aWNh
+dGVkIHBlZXIgY2FuIGV4aGF1c3QgYSBzZXJ2ZXIncyBtZW1vcnkKICAgYnkgc2VuZGluZyBgQ2xp
+ZW50SGVsbG9gcyB0aGF0IHRoZSBzZXJ2ZXIgcmV0YWlucywgY2F1c2luZyBEZW5pYWwgb2YgU2Vy
+dmljZS4KICAgU2VydmVycyBpbiB0aGVpciBkZWZhdWx0IGNvbmZpZ3VyYXRpb24gYXJlIGFmZmVj
+dGVkLCBpbmNsdWRpbmcgVExTLTEuMi1vbmx5CiAgIHNlcnZlcnMuICBUaGUgYXR0YWNrZXIgbXVz
+dCBzZW5kIGFzIG11Y2ggZGF0YSBhcyBpcyByZXRhaW5lZCwgYW5kIHRoZSBtZW1vcnkKICAgaXMg
+cmVsZWFzZWQgd2hlbiB0aGUgY29ubmVjdGlvbiBpcyBmcmVlZC4KCiAgIFJlcG9ydGVkLWJ5OiBB
+bnRocm9waWMncyBPU1MgU2Nhbm5lciAoZmluZGluZyBBTlQtMjAyNi04SVVQVjhTQiksCiAgIEFy
+ZWcgR2FzcGFyeWFuLgoKICAgKFtDVkUtMjAyNi0xMjM3ODBdKQogICAqTWF0dCBDYXN3ZWxsKgog
+ICBTZXZlcml0eTogTG93CgogICBJc3N1ZSBzdW1tYXJ5OiBBIHNlcnZlciBjb25maWd1cmVkIHdp
+dGggdGhlIFN1aXRlIEIgY2VydGlmaWNhdGUgZmxhZyB0aHJvdWdoCiAgIGBTU0xfQ1RYX3NldF9j
+ZXJ0X2ZsYWdzKClgIGFuZCB3aXRoIFRMUyAxLjMgZW5hYmxlZCBtYXkgcmVhZCBwYXN0IHRoZSBl
+bmQgb2YKICAgYSBmaXhlZCBncm91cCBsaXN0IHdoZW4gaXQgcHJvY2Vzc2VzIGEgYENsaWVudEhl
+bGxvYCB3aG9zZSBgc3VwcG9ydGVkX2dyb3Vwc2AKICAgYW5kIGBrZXlfc2hhcmVgIGNvbnRhaW4g
+bm8gU3VpdGUgQiBncm91cC4KCiAgIEltcGFjdCBzdW1tYXJ5OiBBIHJlbW90ZSBjbGllbnQgY2Fu
+IHNlbmQgYSBgQ2xpZW50SGVsbG9gIHRoYXQgbWFrZXMKICAgdGhlIHNlcnZlciByZWFkIHBhc3Qg
+dGhlIGVuZCBvZiBhIHN0YXRpYyBhcnJheS4gIFRoZSB2YWx1ZXMgcmVhZCBhcmUgbmV2ZXIKICAg
+cmV0dXJuZWQgdG8gdGhlIGNsaWVudCwgc28gbm8gbWVtb3J5IGlzIGRpc2Nsb3NlZDsgIG9uIGJ1
+aWxkcyB3aXRoIHNhbml0aXplcnMKICAgb3IgaGFyZGVuZWQgYWxsb2NhdG9ycyB0aGUgcmVhZCBt
+YXkgY3Jhc2ggdGhlIHByb2Nlc3MsIGNhdXNpbmcgRGVuaWFsCiAgIG9mIFNlcnZpY2UuCgogICBS
+ZXBvcnRlZCBieTogTGF1cmVudCBHYWZmaWUgKHNlY29yaXpvbi5jb20pLgoKICAgKFtDVkUtMjAy
+Ni0zNTE5MF0pCiAgIDwhLS0gLS0+CgogICAqRGFuaWVsIEt1YmVjKgogICBTZXZlcml0eTogTG93
+CgogICBJc3N1ZSBzdW1tYXJ5OiBBIFFVSUMgcGVlciB0aGF0IHNlbmRzIG1hbnkgc21hbGwgb3V0
+LW9mLW9yZGVyIGBTVFJFQU1gCiAgIGZyYWdtZW50cyB3aGlsZSB3aXRoaG9sZGluZyB0aGUgZmly
+c3QgYnl0ZSBvZiB0aGUgc3RyZWFtIG1heSBjYXVzZSBPcGVuU1NMCiAgIFFVSUMgc3RhY2sgdG8g
+YnVmZmVyIGEgbGFyZ2UgbnVtYmVyIG9mIHJlYXNzZW1ibHkgbm9kZXMgb2NjdXB5aW5nIG11Y2gK
+ICAgbGFyZ2VyIG1lbW9yeSB0aGFuIHRoZSBhY3R1YWwgZGF0YSBzZW50LgoKICAgSW1wYWN0IHN1
+bW1hcnk6IEEgcmVtb3RlIHBlZXIgY2FuIHBpbiBsYXJnZSBhbW91bnRzIG9mIG1lbW9yeSBvbiBh
+IHNlcnZlcgogICB0aGF0IGFjY2VwdHMgaW5jb21pbmcgUVVJQyBzdHJlYW1zLCBwb3RlbnRpYWxs
+eSBleGhhdXN0aW5nIG1lbW9yeSBhbmQKICAgY2F1c2luZyBEZW5pYWwgb2YgU2VydmljZS4KCiAg
+IEEgcmVjZWl2ZXIgbm93IGJ1ZmZlcnMgYXQgbW9zdCAxMDI0IGRpc2pvaW50IHJhbmdlcyBvZiBv
+dXQtb2Ytb3JkZXIKICAgZGF0YSBwZXIgc3RyZWFtLiAgQSBwZWVyIHRoYXQgZXhjZWVkcyB0aGUg
+bGltaXQgaXMgdHJlYXRlZCBhcyB2aW9sYXRpbmcKICAgZmxvdyBjb250cm9sIGFuZCB0aGUgY29u
+bmVjdGlvbiBpcyBjbG9zZWQgd2l0aCBgRkxPV19DT05UUk9MX0VSUk9SYC4KCiAgIFJlcG9ydGVk
+IGJ5OiBEdWMgQW5oIEx1dSAoVW5pdmVyc2l0eSBvZiBNZWxib3VybmUpIGFuZCBKaXdvbyBLaW0g
+KEFycGUpLgoKICAgKFtDVkUtMjAyNi04NDc4NV0pCiAgIDwhLS0gLS0+CgogICAqRHVjIEFuaCBM
+dXUqCiAgIFNldmVyaXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IEEgREFORS1lbmFibGVkIFRM
+UyBjbGllbnQgbWF5IGNyYXNoIGJ5IGRlcmVmZXJlbmNpbmcgYSBOVUxMCiAgIHBvaW50ZXIgd2hl
+biBwcm9jZXNzaW5nIGFuIHVudXN1YWwgY29tYmluYXRpb24gb2YgY2VydGlmaWNhdGUgYW5kIFRM
+U0EKICAgcmVjb3Jkcy4KCiAgIEltcGFjdCBzdW1tYXJ5OiBUaGUgaW1wYWN0IGlzIGxpbWl0ZWQg
+dG8gYSBjbGllbnQgY3Jhc2ggKHBvdGVudGlhbCBEZW5pYWwKICAgb2YgU2VydmljZSkuCgogICBS
+ZXBvcnRlZCBieTogU2FuamF5IFJhd2F0IGFuZCBNb2hhbW1lZCBBbHF1cmFpbmkgKEhVTUFJTiku
+CgogICAoW0NWRS0yMDI2LTg0Nzg2XSkKICAgPCEtLSAtLT4KCiAgICpWaWt0b3IgRHVraG92bmkq
+CiAgIFNldmVyaXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IGBCSU9fZGdyYW1fZGV0ZWN0X3Bl
+ZXJfYWRkcigpYCByZXR1cm5zIHVuaW5pdGlhbGlzZWQgc3RhY2sKICAgZGF0YSBhcyBwYXJ0IG9m
+IGFuIGFkZHJlc3MgZm9yIG5vbi1JUHY0IHNvY2tldHMsIHRoYXQgaXMgdGhlbiB1c2VkIGluIFFV
+SUMKICAgYXV0b21hdGljIHBlZXIgZGV0ZWN0aW9uIGNvZGUgYXMgdGhlIGRlc3RpbmF0aW9uIGZv
+ciBvdXRnb2luZyBwYWNrZXRzLgoKICAgSW1wYWN0IHN1bW1hcnk6IEFwcGxpY2F0aW9ucyB1c2lu
+ZyBRVUlDJ3MgYXV0b21hdGVkIHBlZXIgZGV0ZWN0aW9uIG1lY2hhbmlzbQogICBtYXkgcmVjZWl2
+ZSBhbiBpbnZhbGlkIGFkZHJlc3MsIGxlYWRpbmcgdG8gY29ubmVjdGlvbiBsb3NzIGFuZCBkaXNj
+bG9zdXJlIG9mCiAgIHVuaW5pdGlhbGl6ZWQgc3RhY2sgZGF0YSB0byBhbiBhdHRhY2tlciBvYnNl
+cnZpbmcgdGhlIG91dGdvaW5nIG5ldHdvcmsKICAgdHJhZmZpYy4KCiAgIFJlcG9ydGVkIGJ5OiBK
+YWVodW4gTGVlLgoKICAgKFtDVkUtMjAyNi04ODgyMl0pCiAgIDwhLS0gLS0+CgogICAqTmVpbCBI
+b3JtYW4qCiAgIFNldmVyaXR5OiBMb3cKCiAgIElzc3VlIHN1bW1hcnk6IFRoZSBBRVMtR0NNLVNJ
+ViBpbXBsZW1lbnRhdGlvbiB0cmVhdHMgYSB6ZXJvLWxlbmd0aAogICBBZGRpdGlvbmFsIEF1dGhl
+bnRpY2F0ZWQgRGF0YSAoQUFEKSB1cGRhdGUgYXMgYSByZXNldCBvZiBhbGwgdGhlIEFBRAogICBz
+dXBwbGllZCBzbyBmYXIsIGluc3RlYWQgb2YgbGVhdmluZyB0aGUgQUFEIHVuY2hhbmdlZC4gQW4g
+YXBwbGljYXRpb24gdGhhdAogICBzdXBwbGllcyBpdHMgQUFEIGluIHNldmVyYWwgZgoKW0NoYW5n
+ZWxvZyB0cnVuY2F0ZWQgYXMgaXQgZXhjZWVkcyA1MDAwIGNoYXJhY3RlcnM7CnRoZSBmdWxsIGNo
+YW5nZWxvZyBjYW4gYmUgZm91bmQgaW4gYW4gYXR0YWNobWVudCB0byB0aGUgQVVIIGVtYWlsXQot
+LS0KIC4uLi9vcGVuc3NsLzAwMDEtQ29uZmlndXJlLWRvLW5vdC10d2Vhay1taXBzLWNmbGFncy5w
+YXRjaCAgIHwgMiArLQogLi4uaWxkaW5mby1zdHJpcC1zeXNyb290LWFuZC1kZWJ1Zy1wcmVmaXgt
+bWFwLWZyb20tY28ucGF0Y2ggfCA2ICsrKy0tLQogLi4uL29wZW5zc2wve29wZW5zc2xfNC4xLjAu
+YmIgPT4gb3BlbnNzbF80LjEuMS5iYn0gICAgICAgICAgfCAyICstCiAzIGZpbGVzIGNoYW5nZWQs
+IDUgaW5zZXJ0aW9ucygrKSwgNSBkZWxldGlvbnMoLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtY29u
+bmVjdGl2aXR5L29wZW5zc2wve29wZW5zc2xfNC4xLjAuYmIgPT4gb3BlbnNzbF80LjEuMS5iYn0g
+KDk5JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L29wZW5zc2wvb3Bl
+bnNzbC8wMDAxLUNvbmZpZ3VyZS1kby1ub3QtdHdlYWstbWlwcy1jZmxhZ3MucGF0Y2ggYi9tZXRh
+L3JlY2lwZXMtY29ubmVjdGl2aXR5L29wZW5zc2wvb3BlbnNzbC8wMDAxLUNvbmZpZ3VyZS1kby1u
+b3QtdHdlYWstbWlwcy1jZmxhZ3MucGF0Y2gKaW5kZXggMjk5MTA4MmE1Zi4uZGMyNjVmMWQ5MCAx
+MDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9vcGVuc3NsL29wZW5zc2wvMDAw
+MS1Db25maWd1cmUtZG8tbm90LXR3ZWFrLW1pcHMtY2ZsYWdzLnBhdGNoCisrKyBiL21ldGEvcmVj
+aXBlcy1jb25uZWN0aXZpdHkvb3BlbnNzbC9vcGVuc3NsLzAwMDEtQ29uZmlndXJlLWRvLW5vdC10
+d2Vhay1taXBzLWNmbGFncy5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gODlkMjcwMmUwMGIw
+ODI2ZmRlZDgyYjA2YTk4NjZlMGZlNzM4MDU0MCBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zy
+b20gMmFlMzA3NGZlZDkxOTI4NzdkNDU0ODAyOWM1NzZiNTU0Y2ViNzBkZCBNb24gU2VwIDE3IDAw
+OjAwOjAwIDIwMDEKIEZyb206IEFsZXhhbmRlciBLYW5hdmluIDxhbGV4QGxpbnV0cm9uaXguZGU+
+CiBEYXRlOiBUdWUsIDMwIE1heSAyMDIzIDA5OjExOjI3IC0wNzAwCiBTdWJqZWN0OiBbUEFUQ0hd
+IENvbmZpZ3VyZTogZG8gbm90IHR3ZWFrIG1pcHMgY2ZsYWdzCmRpZmYgLS1naXQgYS9tZXRhL3Jl
+Y2lwZXMtY29ubmVjdGl2aXR5L29wZW5zc2wvb3BlbnNzbC8wMDAxLWJ1aWxkaW5mby1zdHJpcC1z
+eXNyb290LWFuZC1kZWJ1Zy1wcmVmaXgtbWFwLWZyb20tY28ucGF0Y2ggYi9tZXRhL3JlY2lwZXMt
+Y29ubmVjdGl2aXR5L29wZW5zc2wvb3BlbnNzbC8wMDAxLWJ1aWxkaW5mby1zdHJpcC1zeXNyb290
+LWFuZC1kZWJ1Zy1wcmVmaXgtbWFwLWZyb20tY28ucGF0Y2gKaW5kZXggMDRmNDZhM2QzZS4uM2E0
+NWJkYWM4NSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9vcGVuc3NsL29w
+ZW5zc2wvMDAwMS1idWlsZGluZm8tc3RyaXAtc3lzcm9vdC1hbmQtZGVidWctcHJlZml4LW1hcC1m
+cm9tLWNvLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvb3BlbnNzbC9vcGVu
+c3NsLzAwMDEtYnVpbGRpbmZvLXN0cmlwLXN5c3Jvb3QtYW5kLWRlYnVnLXByZWZpeC1tYXAtZnJv
+bS1jby5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gNGRmOTI0NjMyNTJmOGYwNjk1ZGIwMTQz
+ZDNhMjY1NjZhMTczNmIyYyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gOTNhMDZhNDJi
+NDgxMTRhYzdiNzFhZTZlZDc2ZTFjMTFhZWRkOTU5MCBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEK
+IEZyb206ID0/VVRGLTg/cT9NYXJ0aW49MjBIdW5kZWI9QzM9QjhsbD89IDxtYXJ0aW5AZ2Vhbml4
+LmNvbT4KIERhdGU6IFR1ZSwgNiBOb3YgMjAxOCAxNDo1MDo0NyArMDEwMAogU3ViamVjdDogW1BB
+VENIXSBidWlsZGluZm86IHN0cmlwIHN5c3Jvb3QgYW5kIGRlYnVnLXByZWZpeC1tYXAgZnJvbSBj
+b21waWxlcgpAQCAtMzQsMTAgKzM0LDEwIEBAIFNpZ25lZC1vZmYtYnk6IEtoZW0gUmFqIDxyYWou
+a2hlbUBnbWFpbC5jb20+CiAgMiBmaWxlcyBjaGFuZ2VkLCAxNiBpbnNlcnRpb25zKCspLCAyIGRl
+bGV0aW9ucygtKQogCiBkaWZmIC0tZ2l0IGEvQ29uZmlndXJhdGlvbnMvdW5peC1NYWtlZmlsZS50
+bXBsIGIvQ29uZmlndXJhdGlvbnMvdW5peC1NYWtlZmlsZS50bXBsCi1pbmRleCBmOGE1YjE2Li44
+MDc0MzlmIDEwMDY0NAoraW5kZXggZTEwZDQyNC4uOWQwOWViMCAxMDA2NDQKIC0tLSBhL0NvbmZp
+Z3VyYXRpb25zL3VuaXgtTWFrZWZpbGUudG1wbAogKysrIGIvQ29uZmlndXJhdGlvbnMvdW5peC1N
+YWtlZmlsZS50bXBsCi1AQCAtNTMyLDEzICs1MzIsMjcgQEAgQklOX0VYX0xJQlM9JChDTkZfRVhf
+TElCUykgJChFWF9MSUJTKQorQEAgLTU2OCwxMyArNTY4LDI3IEBAIEJJTl9FWF9MSUJTPSQoQ05G
+X0VYX0xJQlMpICQoRVhfTElCUykKICBDTU9DS0FfTElCUz17LSAkY29uZmlne2Ntb2NrYV9saWJz
+fSAvLyAnJyAtfQogIERFVE9VUlNfTElCUz17LSAkY29uZmlne2RldG91cnNfbGlic30gLy8gJycg
+LX0KICAKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvb3BlbnNzbC9vcGVu
+c3NsXzQuMS4wLmJiIGIvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9vcGVuc3NsL29wZW5zc2xf
+NC4xLjEuYmIKc2ltaWxhcml0eSBpbmRleCA5OSUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWNv
+bm5lY3Rpdml0eS9vcGVuc3NsL29wZW5zc2xfNC4xLjAuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBl
+cy1jb25uZWN0aXZpdHkvb3BlbnNzbC9vcGVuc3NsXzQuMS4xLmJiCmluZGV4IGE3YTRiZWM4NzQu
+LjgwMjNkZGI1NDkgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvb3BlbnNz
+bC9vcGVuc3NsXzQuMS4wLmJiCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvb3BlbnNz
+bC9vcGVuc3NsXzQuMS4xLmJiCkBAIC0xNyw3ICsxNyw3IEBAIFNSQ19VUkk6YXBwZW5kOmNsYXNz
+LW5hdGl2ZXNkayA9ICIgXAogICAgICAgICAgICBmaWxlOi8vZW52aXJvbm1lbnQuZC1vcGVuc3Ns
+LnNoIFwKICAgICAgICAgICAgIgogCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiNTBjMTdiYWY1NGNi
+MDA4ZjZjZTQyZDUwZGViNGIyODA1MGExYWFkNzExNjM2Y2FiZDRiMjQxYzdlOTBjYzJmZCIKK1NS
+Q19VUklbc2hhMjU2c3VtXSA9ICJjYjZhMTA4MGVkZDJmNzFmZDBjZjc4NWQ1N2RmNDc5ZmU2Nzk5
+OGFhMTY2MTUxZjQwN2NiNTBlNTBkYjhmYzYyIgogCiBpbmhlcml0IGxpYl9wYWNrYWdlIG11bHRp
+bGliX2hlYWRlciBwdGVzdCBwZXJsbmF0aXZlIG1hbnBhZ2VzCiAKLS0gCjIuNDcuMQoK
+
+--===============4694329789866910695==--
