@@ -1,40 +1,41 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3059.1796407240711017781
+Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3175.1796407237584779216
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:00:40 -0800
+ Fri, 04 Dec 2026 10:00:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=KMU3QDlG;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=zjWXRfee;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a2423724df-457836b1-a52b-49dd-b638-5045e4c876cd-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=qrf53ME8;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=reY/9uQI;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a242372755-3b2ed68c-42ec-418c-9fcc-2de3cc16a7d8-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796407240;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=J1TqZk0XwBy01xYPOr44SErDK3z2NgbILU8JMOM3eXg=;
-	b=KMU3QDlGMaOSbQpknriu9u4vkryNpYyIMVUK+g4lTcoDKJ7+jYlvVUBaVsjPLhk8
-	l+opRbWXkdYBVTN/ZBGkv8ZRCWArmZsdf1pEWB5XL6AdpF+TkYcfHAammZdfD7CqyyE
-	0iLE8syg7GdI9doX55zfRXEYfJsj4OT3D6eCPZ6k=
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=7rn9h4SN8oCkemB80orldFMhz0+EbdPld71v42hIXgY=;
+	b=qrf53ME8RUqXZ4ch7P4w6MaF4YBlXuVzpTq6tbNWnj+v/kwl3DzVEMsNpaZtRTBN
+	XTeM5AtWKxvA+UF83BrDxTTgzH/gIRyAm4jp6Fps+NXBTVIJi4Tlg6EvemqDDENuUZ8
+	Kh9xBMaMkA+XwrgbDoMoDWcpMiTtPa563+czTFnI=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407240;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=J1TqZk0XwBy01xYPOr44SErDK3z2NgbILU8JMOM3eXg=;
-	b=zjWXRfeegx3tJ7XRb6SDkCjnRhwuebx85IYGtCDXg+MruMqq68btL1A91uwEeNOD
-	r3T3CwlXYC087N2FvwREd0Jq/emnQFsAOPj+YLS+QDyZ14PZ7rNgqgMZYoDPMMIrWt0
-	6bgjCUneB29Uwp0R2KX7Rn7KgqpyYPPJan+EL/j0=
-Content-Type: multipart/mixed; boundary="===============0195913911265450204=="
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=7rn9h4SN8oCkemB80orldFMhz0+EbdPld71v42hIXgY=;
+	b=reY/9uQIBKJmfa7opNUCuyLRiCNV1OTCgfb/56tGsWGzK0fKU/qO93ke0T8mvKIh
+	lz6Izak+hBfUUShzKpllp0QKC3539nLRNDlU2ieBCGtajoxJ+yGsNToz/ibnI3Ah1ec
+	fStY0eHKA5AuiVy8guFQagaRWyidLhTOpfb7ZbHI=
+Content-Type: multipart/mixed; boundary="===============3650272502049506903=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] libslirp: upgrading to 4.9.8 SUCCEEDED
-Message-ID: <010101a2423724df-457836b1-a52b-49dd-b638-5045e4c876cd-000000@us-west-2.amazonses.com>
-Date: Fri, 4 Dec 2026 18:00:39 +0000
+To: Aravind Bandari <Aravind.Bandari@windriver.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] autoconf-archive: upgrading to 2026.11.11 SUCCEEDED
+Message-ID: <010101a242372755-3b2ed68c-42ec-418c-9fcc-2de3cc16a7d8-000000@us-west-2.amazonses.com>
+Date: Fri, 4 Dec 2026 18:00:40 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.23
+X-SES-Outgoing: 2026.12.04-54.240.27.192
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252028
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252030
 
---===============0195913911265450204==
+--===============3650272502049506903==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *libslirp* to *4.9.8* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *autoconf-archive* to *2026.11.11* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-libslirp-upgrade-4.9.7-4.9.8.patch
+    - apply the patch: git am 0001-autoconf-archive-upgrade-2024.10.16-2026.11.11.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,691 +64,911 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 948206de8eb5a48b921162d2dcc26c9a21f2a5e5 Mon Sep 17 00:00:00 2001
+From 7e0f7d521bf2e83e97b8111cf000ed7824c130ca Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 13:02:42 +0000
-Subject: [PATCH] libslirp: upgrade 4.9.7 -> 4.9.8
+Date: Fri, 4 Dec 2026 13:14:58 +0000
+Subject: [PATCH] autoconf-archive: upgrade 2024.10.16 -> 2026.11.11
 
-## [4.9.8] - 2026-12-03
-### Security
-  - Always enable keep alive probing for half-closed connections #110 #86
-### Fixed
+# Copyright (c) 2026 Autoconf Archive Maintainers <autoconf-archive-
+maintainers@gnu.org>
 
-  - Fix freeing buffers on slirp_remove_hostfwd/slirp_remove_hostxfwd.
-  - tcp_connect: Fix closing the listening socket #108
+Merge pull request #318 from autoconf-archive/revert-288-luajit
+Revert "Add LuaJIT support to AX_PROG_LUA macro"
 
-[Unreleased]:
-https://gitlab.freedesktop.org/slirp/libslirp/compare/v4.9.8...master
-[4.9.8]: https://gitlab.freedesktop.org/slirp/libslirp/compare/v4.9.7...v4.9.8
+Merge pull request #327 from rrthomas/code_coverage-doc
+AX_CODE_COVERAGE: fix documentation
+
+AX_PTHREAD: Fix pthread detection on Solaris 11.4
+AX_PTHREAD fails to detect pthread support on Solaris 11.4.  This was
+originally noticed with the copy of ax_pthread.m4 in the GCC source tree:
+
+build: Fix ax_pthread.m4 on Solaris 11.4
+https://gcc.gnu.org/pipermail/gcc-patches/2026-May/716850.html
+
+It turns out the problem is that AX_PTHREAD expects _REENTRANT to be
+defined on Solaris.  However, as described in
+
+https://gcc.gnu.org/gcc-16/porting_to.html#solaris
+and
+Goodbye (And Good Riddance) to -mt -and -D_REENTRANT
+https://www.linker-aliens.org/blogs/ali/entry/mtreentrant/
+
+referenced from there, Solaris 11.4 removed references to _REENTRANT from
+the Solaris system headers.  Given that, GCC 16 no longers defines it with
+-pthread.
+
+This started when libpthread was folded into libc in Solaris 11.
+
+However, AX_PTHREAD expects _REENTRANT to be defined in multithreaded
+programs on Solaris, which is no longer true.  To detect the situation,
+this patch checks for XPG7 support which was introduced together with those
+changes in Solaris 11.4.
+
+However, the _REENTRANT check is dubious at best.  If a feature isn't
+detected, this may be because the corresponding feature test macros isn't
+defined.  However, the reverse is not true: a feature way well be available
+be default without any feature test macro.
+
+The fix was tested in the GCC tree as described above, and manually on
+Solaris 11.3 where _REENTRANT is still referenced and needed.
+
+Closes #341.
+
+ax_lib_hdf5.m4:  fix "The macro 'AC_HAVE_LIBRARY' is obsolete."
+- from
+  https://www.gnu.org/software/autoconf/manual/autoconf-2.69/html_node/Obsolete-
+  Macros.html replaced with AC_CHECK_LIB
+
+Closes #342.
+
+Merge pull request #323 from jas4711/avoid-timestamps
+Don't embed build timestamp for AX_AM_MACROS*.
+
+Merge pull request #325 from uckelman-sf/fix_ax_pkg_check_modules_whitespace
+AX_PKG_CHECK_MODULES: Remove extra whitespace from PUBLIC-MODULES and PRIVATE-
+MODULES arguments
+
+Merge pull request #326 from Tropicao/patch-1
+ax_python.m4: add new python version
+
+Merge pull request #333 from DanielEScherzer/patch-1
+ax_prog_bison_version.m4: fix incorrect description
+
+Merge pull request #335 from bdrung/boost_python
+ax_boost_python.m4: try versioned boost_python first
+
+Merge pull request #336 from BrianAker/ax_check_compile_flag
+AX_CHECK_COMPILE_FLAG incorrectly accepts warning flags with GNU compilers
+
+AX_GCC_VAR_ATTRIBUTE: add a case for nonstring
+Without one the attribute falls to the generic fallback, which declares
+an int:
+
+    int foo __attribute__((nonstring));
+
+nonstring only applies to arrays and pointers of character type, so the
+compiler ignores it there and warns:
+
+    warning: 'nonstring' attribute ignored on objects of type 'int'
+    [-Wattributes]
+
+The macro reads any warning as the attribute being unsupported, so the
+check answers no on every compiler, including the ones that support it.
+
+Test it on a char array instead, which is what the attribute is for.
+Checked against gcc 15, gcc 16 and clang 22.
+
+ax_cxx_compile_stdcxx.m4: fix -Wunused issue with C++-17 feature test
+Some projects may pass `-Wunused -Werror` in as CXX/CXXFLAGS, resulting
+in a build failure when running the C++-17 feature tests that confirm that
+`constexpr` lambdas are supported.
+
+Use `static_assert` to test the value set in the test, muting the -Wunused
+issue found by the compiler.
+
+AX_CHECK_COMPILE_FLAG incorrectly accept unsupported warning flags with GNU
+compilers
+AX_CHECK_COMPILE_FLAG could incorrectly accept unsupported warning flags with
+GNU compilers because it appended -Werror after the candidate flag being tested.
+With GCC/G++, diagnostics for wrong-language or otherwise unsupported warning
+options can be order-sensitive, so a warning emitted for the tested flag may not
+be promoted to an error when -Werror appears later on the command line. As a
+result, the probe could succeed even though the flag should have been rejected.
+
+This change initializes add_gnu_werror explicitly and places -Werror before the
+candidate flag in the probe command, so GNU compilers fail these checks
+reliably. It fixes false positives during configure-time flag detection,
+especially for warning options that are valid in C but not C++.
+
+To highlight how the behavior correct here are two one liners:
+printf 'int main(){return 0;}\n' | g++-15 -Wmissing-prototypes -Werror -x c++ -
+printf 'int main(){return 0;}\n' | g++-15 -Werror -Wmissing-prototypes -x c++ -
+
+ax_boost_python.m4: try versioned boost_python first
+Multiple boot_python libraries might be installed on the system. As of
+March 2026 Ubuntu resolute has libraries for Python 3.13 and 3.14:
+
+```
+$ ls -1 /usr/lib/x86_64-linux-gnu/libboost_python*.so*
+/usr/lib/x
+
+[Changelog truncated as it exceeds 5000 characters;
+the full changelog can be found in an attachment to the AUH email]
 ---
- .../slirp/{libslirp_4.9.7.bb => libslirp_4.9.8.bb}            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
- rename meta/recipes-connectivity/slirp/{libslirp_4.9.7.bb => libslirp_4.9.8.bb} (86%)
+ ...daa3da0eb1a256fda631867e19345d5f6e3a.patch | 33 ----------------
+ ...226a2fe3980388abffd6de25ed6b9591cce3.patch | 39 -------------------
+ ...8d9e3ead52f998535b86c763065c5b45cc59.patch | 38 ------------------
+ ...0.16.bb => autoconf-archive_2026.11.11.bb} |  5 +--
+ 4 files changed, 1 insertion(+), 114 deletions(-)
+ delete mode 100644 meta/recipes-devtools/autoconf-archive/autoconf-archive/3a23daa3da0eb1a256fda631867e19345d5f6e3a.patch
+ delete mode 100644 meta/recipes-devtools/autoconf-archive/autoconf-archive/427e226a2fe3980388abffd6de25ed6b9591cce3.patch
+ delete mode 100644 meta/recipes-devtools/autoconf-archive/autoconf-archive/e25f8d9e3ead52f998535b86c763065c5b45cc59.patch
+ rename meta/recipes-devtools/autoconf-archive/{autoconf-archive_2024.10.16.bb => autoconf-archive_2026.11.11.bb} (64%)
 
-diff --git a/meta/recipes-connectivity/slirp/libslirp_4.9.7.bb b/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb
-similarity index 86%
-rename from meta/recipes-connectivity/slirp/libslirp_4.9.7.bb
-rename to meta/recipes-connectivity/slirp/libslirp_4.9.8.bb
-index 11e6679dea..e0db931664 100644
---- a/meta/recipes-connectivity/slirp/libslirp_4.9.7.bb
-+++ b/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb
-@@ -5,8 +5,8 @@ LICENSE = "BSD-3-Clause AND MIT"
- LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=f95a9bf4a7e411164fe843697ccda59e \
-                     file://LICENSE;md5=cfea6044642fd63b90ce9d79f5db64d9"
+diff --git a/meta/recipes-devtools/autoconf-archive/autoconf-archive/3a23daa3da0eb1a256fda631867e19345d5f6e3a.patch b/meta/recipes-devtools/autoconf-archive/autoconf-archive/3a23daa3da0eb1a256fda631867e19345d5f6e3a.patch
+deleted file mode 100644
+index 64d73781d3..0000000000
+--- a/meta/recipes-devtools/autoconf-archive/autoconf-archive/3a23daa3da0eb1a256fda631867e19345d5f6e3a.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-From 3a23daa3da0eb1a256fda631867e19345d5f6e3a Mon Sep 17 00:00:00 2001
+-From: Eli Schwartz <eschwartz93@gmail.com>
+-Date: Sat, 19 Oct 2024 21:58:52 -0400
+-Subject: [PATCH] ax_switch_flags.m4: properly quote m4_fatal
+-
+-It needs to only run as an argument of m4_if, not all the time.
+-
+-Fixes: 2adff78e224c908fd58df91852c8301c25777a8f
+-
+-Upstream-Status: Backport [https://github.com/autoconf-archive/autoconf-archive/commit/3a23daa3da0eb1a256fda631867e19345d5f6e3a]
+-
+-Signed-off-by: Markus Volk <f_l_k@t-online.de>
+----
+- m4/ax_switch_flags.m4 | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/m4/ax_switch_flags.m4 b/m4/ax_switch_flags.m4
+-index dc79d1e9..777aeb0b 100644
+---- a/m4/ax_switch_flags.m4
+-+++ b/m4/ax_switch_flags.m4
+-@@ -36,10 +36,10 @@
+- #   and this notice are preserved. This file is offered as-is, without any
+- #   warranty.
+- 
+--#serial 5
+-+#serial 6
+- 
+- AC_DEFUN([AX_SWITCH_FLAGS], [
+--  m4_if($1, [], m4_fatal([$0: namespace is empty]))
+-+  m4_if($1, [], [m4_fatal([$0: namespace is empty])])
+-   AC_REQUIRE(AX_SAVE_FLAGS)
+-   AC_REQUIRE(AX_RESTORE_FLAGS)
+-   AX_SAVE_FLAGS($1[])
+diff --git a/meta/recipes-devtools/autoconf-archive/autoconf-archive/427e226a2fe3980388abffd6de25ed6b9591cce3.patch b/meta/recipes-devtools/autoconf-archive/autoconf-archive/427e226a2fe3980388abffd6de25ed6b9591cce3.patch
+deleted file mode 100644
+index 8a86d0a4d8..0000000000
+--- a/meta/recipes-devtools/autoconf-archive/autoconf-archive/427e226a2fe3980388abffd6de25ed6b9591cce3.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+-From 427e226a2fe3980388abffd6de25ed6b9591cce3 Mon Sep 17 00:00:00 2001
+-From: Eli Schwartz <eschwartz93@gmail.com>
+-Date: Sat, 19 Oct 2024 21:51:30 -0400
+-Subject: [PATCH] ax_check_gl.m4: properly quote m4_fatal
+-
+-It needs to only run as an argument of m4_if, not all the time.
+-
+-Fixes: 753493bf7e251997f02559b98fc599d4a337d8cd
+-Bug: https://bugs.gentoo.org/941845
+-
+-Upstream-Status: Backport [https://github.com/autoconf-archive/autoconf-archive/commit/427e226a2fe3980388abffd6de25ed6b9591cce3]
+-
+-Signed-off-by: Markus Volk <f_l_k@t-online.de>
+----
+- m4/ax_check_gl.m4 | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/m4/ax_check_gl.m4 b/m4/ax_check_gl.m4
+-index 850d407d..4c2e4efb 100644
+---- a/m4/ax_check_gl.m4
+-+++ b/m4/ax_check_gl.m4
+-@@ -85,7 +85,7 @@
+- #   modified version of the Autoconf Macro, you may extend this special
+- #   exception to the GPL to apply to your modified version as well.
+- 
+--#serial 23
+-+#serial 24
+- 
+- # example gl program
+- m4_define([_AX_CHECK_GL_PROGRAM],
+-@@ -187,7 +187,7 @@ AC_DEFUN([_AX_CHECK_GL_LINK_CV],
+- AC_DEFUN([_AX_CHECK_GL_MANUAL_LIBS_GENERIC], [
+-   AS_IF([test -n "$GL_LIBS"],[], [
+-     ax_check_gl_manual_libs_generic_extra_libs="$1"
+--    m4_if($1, [], m4_fatal([$0: argument must not be empty]))
+-+    m4_if($1, [], [m4_fatal([$0: argument must not be empty])])
+- 
+-     _AX_CHECK_GL_SAVE_FLAGS([CFLAGS])
+-     AC_SEARCH_LIBS([glBegin],[$ax_check_gl_manual_libs_generic_extra_libs], [
+diff --git a/meta/recipes-devtools/autoconf-archive/autoconf-archive/e25f8d9e3ead52f998535b86c763065c5b45cc59.patch b/meta/recipes-devtools/autoconf-archive/autoconf-archive/e25f8d9e3ead52f998535b86c763065c5b45cc59.patch
+deleted file mode 100644
+index 9e2689010f..0000000000
+--- a/meta/recipes-devtools/autoconf-archive/autoconf-archive/e25f8d9e3ead52f998535b86c763065c5b45cc59.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-From e25f8d9e3ead52f998535b86c763065c5b45cc59 Mon Sep 17 00:00:00 2001
+-From: Eli Schwartz <eschwartz93@gmail.com>
+-Date: Sat, 19 Oct 2024 21:57:16 -0400
+-Subject: [PATCH] ax_check_glx.m4: properly quote m4_fatal
+-
+-It needs to only run as an argument of m4_if, not all the time.
+-
+-Fixes: 40ca66e7e52bb63e3eee2514855fcf3ad2df7673
+-
+-Upstream-Status: Backport [https://github.com/autoconf-archive/autoconf-archive/commit/e25f8d9e3ead52f998535b86c763065c5b45cc59]
+-
+-Signed-off-by: Markus Volk <f_l_k@t-online.de>
+----
+- m4/ax_check_glx.m4 | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/m4/ax_check_glx.m4 b/m4/ax_check_glx.m4
+-index c7890d9c..b5027f9b 100644
+---- a/m4/ax_check_glx.m4
+-+++ b/m4/ax_check_glx.m4
+-@@ -61,7 +61,7 @@
+- #   modified version of the Autoconf Macro, you may extend this special
+- #   exception to the GPL to apply to your modified version as well.
+- 
+--#serial 9
+-+#serial 10
+- 
+- # example program
+- m4_define([_AX_CHECK_GLX_PROGRAM],
+-@@ -183,7 +183,7 @@ AC_DEFUN([_AX_CHECK_GLX_HEADERS],
+- AC_DEFUN([_AX_CHECK_GLX_MANUAL_LIBS_GENERIC],
+- [dnl
+-  ax_check_glx_manual_libs_generic_extra_libs="$1"
+-- m4_if($1, [], m4_fatal([$0: argument must not be empty]))
+-+ m4_if($1, [], [m4_fatal([$0: argument must not be empty])])
+- 
+-  AC_LANG_PUSH([C])
+-  _AX_CHECK_GLX_SAVE_FLAGS()
+diff --git a/meta/recipes-devtools/autoconf-archive/autoconf-archive_2024.10.16.bb b/meta/recipes-devtools/autoconf-archive/autoconf-archive_2026.11.11.bb
+similarity index 64%
+rename from meta/recipes-devtools/autoconf-archive/autoconf-archive_2024.10.16.bb
+rename to meta/recipes-devtools/autoconf-archive/autoconf-archive_2026.11.11.bb
+index c243d632c3..abecffba0c 100644
+--- a/meta/recipes-devtools/autoconf-archive/autoconf-archive_2024.10.16.bb
++++ b/meta/recipes-devtools/autoconf-archive/autoconf-archive_2026.11.11.bb
+@@ -6,10 +6,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=11cc2d3ee574f9d6b7ee797bdce4d423 \
+     file://COPYING.EXCEPTION;md5=fdef168ebff3bc2f13664c365a5fb515"
  
--SRC_URI = "git://gitlab.freedesktop.org/slirp/libslirp.git;protocol=https;branch=stable-4.9;tag=v${PV}"
--SRCREV = "ce12dcddf710a71dc0de6450ec95edbadf8e9f66"
-+SRC_URI = "git://gitlab.freedesktop.org/slirp/libslirp.git;protocol=https;branch=master;tag=v${PV}"
-+SRCREV = "73e7e5f592966de8cda3479869328c3dd7a13ef8"
- UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
+ SRC_URI = "${GNU_MIRROR}/${BPN}/${BPN}-${PV}.tar.xz"
+-SRC_URI += "file://427e226a2fe3980388abffd6de25ed6b9591cce3.patch"
+-SRC_URI += "file://3a23daa3da0eb1a256fda631867e19345d5f6e3a.patch"
+-SRC_URI += "file://e25f8d9e3ead52f998535b86c763065c5b45cc59.patch"
+-SRC_URI[sha256sum] = "7bcd5d001916f3a50ed7436f4f700e3d2b1bade3ed803219c592d62502a57363"
++SRC_URI[sha256sum] = "2c18f15e2b3bb79e09622b27391df07d8608ce9f07fbfc7c1143fa683891ab26"
  
- DEPENDS = "glib-2.0"
+ inherit autotools allarch texinfo
+ 
 -- 
 2.47.1
 
 
---===============0195913911265450204==
+--===============3650272502049506903==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="autoconf-archive-changelog.txt"
+
+# Copyright (c) 2026 Autoconf Archive Maintainers <autoconf-archive-
+maintainers@gnu.org>
+
+Merge pull request #318 from autoconf-archive/revert-288-luajit
+Revert "Add LuaJIT support to AX_PROG_LUA macro"
+
+Merge pull request #327 from rrthomas/code_coverage-doc
+AX_CODE_COVERAGE: fix documentation
+
+AX_PTHREAD: Fix pthread detection on Solaris 11.4
+AX_PTHREAD fails to detect pthread support on Solaris 11.4.  This was
+originally noticed with the copy of ax_pthread.m4 in the GCC source tree:
+
+build: Fix ax_pthread.m4 on Solaris 11.4
+https://gcc.gnu.org/pipermail/gcc-patches/2026-May/716850.html
+
+It turns out the problem is that AX_PTHREAD expects _REENTRANT to be
+defined on Solaris.  However, as described in
+
+https://gcc.gnu.org/gcc-16/porting_to.html#solaris
+and
+Goodbye (And Good Riddance) to -mt -and -D_REENTRANT
+https://www.linker-aliens.org/blogs/ali/entry/mtreentrant/
+
+referenced from there, Solaris 11.4 removed references to _REENTRANT from
+the Solaris system headers.  Given that, GCC 16 no longers defines it with
+-pthread.
+
+This started when libpthread was folded into libc in Solaris 11.
+
+However, AX_PTHREAD expects _REENTRANT to be defined in multithreaded
+programs on Solaris, which is no longer true.  To detect the situation,
+this patch checks for XPG7 support which was introduced together with those
+changes in Solaris 11.4.
+
+However, the _REENTRANT check is dubious at best.  If a feature isn't
+detected, this may be because the corresponding feature test macros isn't
+defined.  However, the reverse is not true: a feature way well be available
+be default without any feature test macro.
+
+The fix was tested in the GCC tree as described above, and manually on
+Solaris 11.3 where _REENTRANT is still referenced and needed.
+
+Closes #341.
+
+ax_lib_hdf5.m4:  fix "The macro 'AC_HAVE_LIBRARY' is obsolete."
+- from
+  https://www.gnu.org/software/autoconf/manual/autoconf-2.69/html_node/Obsolete-
+  Macros.html replaced with AC_CHECK_LIB
+
+Closes #342.
+
+Merge pull request #323 from jas4711/avoid-timestamps
+Don't embed build timestamp for AX_AM_MACROS*.
+
+Merge pull request #325 from uckelman-sf/fix_ax_pkg_check_modules_whitespace
+AX_PKG_CHECK_MODULES: Remove extra whitespace from PUBLIC-MODULES and PRIVATE-
+MODULES arguments
+
+Merge pull request #326 from Tropicao/patch-1
+ax_python.m4: add new python version
+
+Merge pull request #333 from DanielEScherzer/patch-1
+ax_prog_bison_version.m4: fix incorrect description
+
+Merge pull request #335 from bdrung/boost_python
+ax_boost_python.m4: try versioned boost_python first
+
+Merge pull request #336 from BrianAker/ax_check_compile_flag
+AX_CHECK_COMPILE_FLAG incorrectly accepts warning flags with GNU compilers
+
+AX_GCC_VAR_ATTRIBUTE: add a case for nonstring
+Without one the attribute falls to the generic fallback, which declares
+an int:
+
+    int foo __attribute__((nonstring));
+
+nonstring only applies to arrays and pointers of character type, so the
+compiler ignores it there and warns:
+
+    warning: 'nonstring' attribute ignored on objects of type 'int'
+    [-Wattributes]
+
+The macro reads any warning as the attribute being unsupported, so the
+check answers no on every compiler, including the ones that support it.
+
+Test it on a char array instead, which is what the attribute is for.
+Checked against gcc 15, gcc 16 and clang 22.
+
+ax_cxx_compile_stdcxx.m4: fix -Wunused issue with C++-17 feature test
+Some projects may pass `-Wunused -Werror` in as CXX/CXXFLAGS, resulting
+in a build failure when running the C++-17 feature tests that confirm that
+`constexpr` lambdas are supported.
+
+Use `static_assert` to test the value set in the test, muting the -Wunused
+issue found by the compiler.
+
+AX_CHECK_COMPILE_FLAG incorrectly accept unsupported warning flags with GNU
+compilers
+AX_CHECK_COMPILE_FLAG could incorrectly accept unsupported warning flags with
+GNU compilers because it appended -Werror after the candidate flag being tested.
+With GCC/G++, diagnostics for wrong-language or otherwise unsupported warning
+options can be order-sensitive, so a warning emitted for the tested flag may not
+be promoted to an error when -Werror appears later on the command line. As a
+result, the probe could succeed even though the flag should have been rejected.
+
+This change initializes add_gnu_werror explicitly and places -Werror before the
+candidate flag in the probe command, so GNU compilers fail these checks
+reliably. It fixes false positives during configure-time flag detection,
+especially for warning options that are valid in C but not C++.
+
+To highlight how the behavior correct here are two one liners:
+printf 'int main(){return 0;}\n' | g++-15 -Wmissing-prototypes -Werror -x c++ -
+printf 'int main(){return 0;}\n' | g++-15 -Werror -Wmissing-prototypes -x c++ -
+
+ax_boost_python.m4: try versioned boost_python first
+Multiple boot_python libraries might be installed on the system. As of
+March 2026 Ubuntu resolute has libraries for Python 3.13 and 3.14:
+
+```
+$ ls -1 /usr/lib/x86_64-linux-gnu/libboost_python*.so*
+/usr/lib/x86_64-linux-gnu/libboost_python313.so.1.90.0
+/usr/lib/x86_64-linux-gnu/libboost_python314.so.1.90.0
+```
+
+This results in picking the wrong version:
+
+```
+checking for Python include path... -I/usr/include/python3.14
+checking for Python library path... -L/usr/lib/x86_64-linux-gnu -lpython3.14
+checking for Python site-packages path... /usr/lib/python3.14/site-packages
+checking for Python platform specific site-packages path...
+/usr/lib/python3.14/site-packages
+checking python extra libraries... -ldl -lm
+checking python extra linking flags... -Xlinker -export-dynamic -Wl,-O1
+-Wl,-Bsymbolic-functions
+checking consistency of all components of python development environment... yes
+checking whether the Boost::Python library is available... yes
+checking whether boost_python is the correct library... no
+checking whether boost_python313 is the correct library... yes
+```
+
+So try a versioned boost_python version first before trying all
+available. The for loop will try `boost_python` last anyway.
+
+Bug-Ubuntu: https://launchpad.net/bugs/2143679
+
+ax_prog_bison_version.m4: fix incorrect description
+If the bison version is greater than or equal to the version indicated,
+commands in `ACTION-IF-TRUE` are executed, otherwise commands in
+`ACTION-IF-FALSE` are executed. Update serial to 4.
+
+ax_code_coverage: use --coverage
+This GCC option has been available for 20 years, so no need to use the
+low-level options it implies.
+
+As a result, switch (back) to using CODE_COVERAGE_LDFLAGS, retaining
+CODE_COVERAGE_LIBS for backwards compatibility with earlier versions of this
+macro.
+
+AX_CODE_COVERAGE: fix documentation
+For automake, we add libraries (*_LIBS variables) to my_program_LDADD or
+my_library_LIBADD (not my_program_LIBS).
+
+AX_LIB_READLINE: remove a spurious line from the example usage code
+
+ax_python.m4: add new python version
+Projects depending on ax_python detection may fail on systems with latest python
+version (3.13)
+
+Add this new version to the list of searched versions
+
+AX_PKG_CHECK_MODULES: Remove extra whitespace from PUBLIC-MODULES and PRIVATE-
+MODULES arguments so it doesn't appear in the configure output.
+
+Don't embed build timestamp for AX_AM_MACROS*.
+Revert "Add LuaJIT support to AX_PROG_LUA macro"
+
+Merge pull request #317 from rmenke/rmenke/libgcov-check
+Make use of libgcov conditional.
+
+Merge pull request #316 from hoodmane/float-words-emscripten-fix
+AX_C_FLOAT_WORDS_BIGENDIAN: fix bug with Emscripten target
+
+Make use of libgcov conditional.
+Not all operating systems have libgcov as a separate library.  Only
+add the library flag if the symbol is not already available.
+
+AX_C_FLOAT_WORDS_BIGENDIAN: fix bug with Emscripten target
+Commit 23be7ccd7f306fbc73b3f33e2f5ead716d120eef "Fix AX_C_FLOAT_WORDS_BIGENDIAN
+fails whenever interprocedural optimization is enabled." introduced a regression
+on the Emscripten target because it switched from grepping the object file where
+the float definitely will live, to grepping conftest$EXEEXT which in the case of
+Emscripten will be conftest.js but the float is in conftest.wasm. This problem
+is unique to Emscripten, it is not present on any other webassembly platform.
+
+To fix, grep `conftest*` for the float.
+
+Merge pull request #291 from eli-schwartz/which-hunt
+patch #10416: Drop unreliable dependency on `which` program, publicize settable
+variables in --help
+
+ax_switch_flags.m4: properly quote m4_fatal
+It needs to only run as an argument of m4_if, not all the time.
+
+Fixes: 2adff78e224c908fd58df91852c8301c25777a8f
+
+ax_check_glx.m4: properly quote m4_fatal
+It needs to only run as an argument of m4_if, not all the time.
+
+Fixes: 40ca66e7e52bb63e3eee2514855fcf3ad2df7673
+
+ax_check_gl.m4: properly quote m4_fatal
+It needs to only run as an argument of m4_if, not all the time.
+
+Fixes: 753493bf7e251997f02559b98fc599d4a337d8cd
+Bug: https://bugs.gentoo.org/941845
+
+Merge pull request #311 from ojwb/AX_CXX_COMPILE_STDCXX-add-missing-quoting
+AX_CXX_COMPILE_STDCXX: Add missing quoting
+
+AX_CXX_COMPILE_STDCXX: Add missing quoting
+5b0d43b767bf3f800f97892905b6d1ba50150f1a added quoting to the
+definitions of _AX_CXX_COMPILE_STDCXX_testbody_11, etc
+but _AX_CXX_COMPILE_STDCXX_testbody_23 was missed.  I haven't found
+a situation in which this quoting actually makes a difference, but it
+does seem more correct to quote here and it really should be done
+consistently for all the _AX_CXX_COMPILE_STDCXX_testbody_* definitions.
+
+See #308
+
+Fix AX_CPU_FREQ
+- Cache variables must contain _cv_ to be cached otherwise this warning
+  is emitted when generating configure script:
+
+  AC_CACHE_VAL(ax_cpu_freq, ...): suspicious cache-id, must contain _cv_
+  to be cached
+
+- Arguments quoted
+- CPU_FREQ defined to CPU frequency only when it could be determined to
+  avoid defining the preprocessor macro to value unknown.
+- Files with conftest in their name are already automatically removed by
+  Autoconf when finishing the test, so redundant rm -f removed.
+
+Merge pull request #296 from Explorer09/ax-prog-cc-for-build
+AX_PROG_CC_FOR_BUILD patches that fix BUILD_{EXE,OBJ}EXT (Autoconf 2.70)
+
+ax_prog_cc_for_build: Support ac_{,cv_}build_prog_cc_stdc
+Improve compatibility with Autoconf 2.70 and later. Add support for
+these variables for indicating build compiler capabilities:
+
+ax_prog_cc_for_build: Fix ac_cv_prog_cc_c{99,11} regression
+Fix regression where the ac_cv_prog_cc_c99 and ac_cv_prog_cc_c11 macros
+are not popped after the AX_PROG_CC_FOR_BUILD call. This can cause
+subsequents calls of AC_PROG_CC to use wrong cache variables to
+indicate C standard support.
+
+(Regression from serial 19 (16790f97456a6c9b4319dd6ef7b73c9ebc8cae84).
+Note: It's unlikely for projects to call AC_PROG_CC again after
+AX_PROG_CC_FOR_BUILD, but such usage is valid.)
+
+ax_prog_cc_for_build: Tweak ac_cv_c_compiler_gnu code
+Adjust the code of setting ac_cv_c_compiler_gnu to align with the code
+of ac_cv_exeext and ac_cv_objext. The solution is now permanent rather
+than just a workaround.
+
+ax_prog_cc_for_build: Fix BUILD_{EXE,OBJ}EXT for Autoconf 2.70
+Autoconf 2.70 introduced a change in AC_SUBST behavior that the variable
+name in AC_SUBST no longer gets macro expanded. This breaks the rename
+syntaxes of BUILD_EXEEXT and BUILD_OBJEXT in AX_PROG_CC_FOR_BUILD.
+Change to an alternative approach of assigning BUILD_EXEEXT and
+BUILD_OBJEXT manually. The values of EXEEXT and OBJEXT have to be fixed
+too at the end of the AX_PROG_CC_FOR_BUILD code.
+
+Revert broken part of commit 5b0d43b767bf3f800f97892905b6d1ba50150f1a
+This commit breaks AX_CXX_COMPILE_STDCXX noext/ext option handling, which
+caused
+"AX_CXX_COMPILE_STDCXX(20, [noext], [optional])"
+to result in
+"checking whether g++ supports C++20 features with -std=gnu++20... yes"
+which is not the desired outcome when using "noext".
+It should check for "-std=c++20" instead for "-std=gnu++20", as it did before.
+
+See
+< #issuecomment-2416443298>
+and
+<https://github.com/autoconf-archive/autoconf-
+archive/commit/5b0d43b767bf3f800f97892905b6d1ba50150f1a#commitcomment-147999469>
+.
+
+ax_have_qt: migrate from hand-rolled path lookups with `which` to AC_PATH_PROG
+The "which" utility is not guaranteed to be installed either, and if it
+is, its behavior is not portable either. This means that when Qt is
+installed, the `which` check will report a fatal error because the which
+tool did not exist and the shell returned a nonzero status when
+attempting to fork+exec. If it did exist, it might not be an
+implementation of `which` that returns nonzero when commands do not
+exist.
+
+The general scripting suggestion is to use the "command -v" shell
+builtin is required to exist in all POSIX 2008 compliant shells, and is
+thus guaranteed to work everywhere.
+
+For some in-depth discussions on the topic, see:
+- https://mywiki.wooledge.org/BashFAQ/081
+- https://unix.stackexchange.com/questions/85249/why-not-use-which-what-to-use-
+  then/85250#85250
+
+Examples of open-source shells likely to be installed as /bin/sh on
+Linux, which implement the 15-year-old standard: ash, bash, busybox,
+dash, ksh, mksh and zsh.
+
+Since this is an autoconf extension, however, autoconf provides its own
+guarantees: you are always supposed to use AC_PATH_PROG, which is
+guaranteed to generate code which does the right thing, and in
+particular tends to work even on systems which predate POSIX. It
+officially becomes autoconf's job to make sure path detection works.
+
+This has some convenient knock-on effects. In particular, we now permit
+users to specify the path via $QT_* variables, which are documented
+inline as being set and are now documented as publicly settable too.
+This was even already the case with qmake.
+
+ax_have_qt: fix documentation bug for QMAKE description
+Fallout from commit c76565884702b1ef663e66a17023b42032d397d3. Using
+shell quotes around autoconf macro parameters leads to literal
+double-quote chars appearing in ./configure --help output, in this case.
+
+ax_llvm: migrate from hand-rolled path lookups with `which` to AC_PATH_PROG
+The "which" utility is not guaranteed to be installed either, and if it
+is, its behavior is not portable either. This means that when
+llvm-config is installed, the `which` check will report a fatal error
+because the which tool did not exist and the shell returned a nonzero
+status when attempting to fork+exec. If it did exist, it might not be an
+implementation of `which` that returns nonzero when commands do not
+exist.
+
+The general scripting suggestion is to use the "command -v" shell
+builtin is required to exist in all POSIX 2008 compliant shells, and is
+thus guaranteed to work everywhere.
+
+For some in-depth discussions on the topic, see:
+- https://mywiki.wooledge.org/BashFAQ/081
+- https://unix.stackexchange.com/questions/85249/why-not-use-which-what-to-use-
+  then/85250#85250
+
+Examples of open-source shells likely to be installed as /bin/sh on
+Linux, which implement the 15-year-old standard: ash, bash, busybox,
+dash, ksh, mksh and zsh.
+
+Since this is an autoconf extension, however, autoconf provides its own
+guarantees: you are always supposed to use AC_PATH_PROG, which is
+guaranteed to generate code which does the right thing, and in
+particular tends to work even on systems which predate POSIX. It
+officially becomes autoconf's job to make sure path detection works.
+
+This has some convenient knock-on effects. In particular, we now permit
+users to specify the path via $LLVM_CONFIG, which is a somewhat standard
+approach, and we document it as well.
+
+ax_llvm: fix longstanding documentation bug for --with-llvm=DIR
+It accepts a filename, not a directory name, so say that.
+
+--===============3650272502049506903==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-libslirp-upgrade-4.9.7-4.9.8.patch"
+ filename="0001-autoconf-archive-upgrade-2024.10.16-2026.11.11.patch"
 
-RnJvbSA5NDgyMDZkZThlYjVhNDhiOTIxMTYyZDJkY2MyNmM5YTIxZjJhNWU1IE1vbiBTZXAgMTcg
+RnJvbSA3ZTBmN2Q1MjFiZjJlODNlOTdiODExMWNmMDAwZWQ3ODI0YzEzMGNhIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxMzowMjo0MiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGxp
-YnNsaXJwOiB1cGdyYWRlIDQuOS43IC0+IDQuOS44CgojIyBbNC45LjhdIC0gMjAyNi0xMi0wMwoj
-IyMgU2VjdXJpdHkKICAtIEFsd2F5cyBlbmFibGUga2VlcCBhbGl2ZSBwcm9iaW5nIGZvciBoYWxm
-LWNsb3NlZCBjb25uZWN0aW9ucyAjMTEwICM4NgojIyMgRml4ZWQKCiAgLSBGaXggZnJlZWluZyBi
-dWZmZXJzIG9uIHNsaXJwX3JlbW92ZV9ob3N0ZndkL3NsaXJwX3JlbW92ZV9ob3N0eGZ3ZC4KICAt
-IHRjcF9jb25uZWN0OiBGaXggY2xvc2luZyB0aGUgbGlzdGVuaW5nIHNvY2tldCAjMTA4CgpbVW5y
-ZWxlYXNlZF06Cmh0dHBzOi8vZ2l0bGFiLmZyZWVkZXNrdG9wLm9yZy9zbGlycC9saWJzbGlycC9j
-b21wYXJlL3Y0LjkuOC4uLm1hc3RlcgpbNC45LjhdOiBodHRwczovL2dpdGxhYi5mcmVlZGVza3Rv
-cC5vcmcvc2xpcnAvbGlic2xpcnAvY29tcGFyZS92NC45LjcuLi52NC45LjgKLS0tCiAuLi4vc2xp
-cnAve2xpYnNsaXJwXzQuOS43LmJiID0+IGxpYnNsaXJwXzQuOS44LmJifSAgICAgICAgICAgIHwg
-NCArKy0tCiAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQog
-cmVuYW1lIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvc2xpcnAve2xpYnNsaXJwXzQuOS43LmJi
-ID0+IGxpYnNsaXJwXzQuOS44LmJifSAoODYlKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1j
-b25uZWN0aXZpdHkvc2xpcnAvbGlic2xpcnBfNC45LjcuYmIgYi9tZXRhL3JlY2lwZXMtY29ubmVj
-dGl2aXR5L3NsaXJwL2xpYnNsaXJwXzQuOS44LmJiCnNpbWlsYXJpdHkgaW5kZXggODYlCnJlbmFt
-ZSBmcm9tIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvc2xpcnAvbGlic2xpcnBfNC45LjcuYmIK
-cmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvc2xpcnAvbGlic2xpcnBfNC45Ljgu
-YmIKaW5kZXggMTFlNjY3OWRlYS4uZTBkYjkzMTY2NCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVz
-LWNvbm5lY3Rpdml0eS9zbGlycC9saWJzbGlycF80LjkuNy5iYgorKysgYi9tZXRhL3JlY2lwZXMt
-Y29ubmVjdGl2aXR5L3NsaXJwL2xpYnNsaXJwXzQuOS44LmJiCkBAIC01LDggKzUsOCBAQCBMSUNF
-TlNFID0gIkJTRC0zLUNsYXVzZSBBTkQgTUlUIgogTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8v
-Q09QWVJJR0hUO21kNT1mOTVhOWJmNGE3ZTQxMTE2NGZlODQzNjk3Y2NkYTU5ZSBcCiAgICAgICAg
-ICAgICAgICAgICAgIGZpbGU6Ly9MSUNFTlNFO21kNT1jZmVhNjA0NDY0MmZkNjNiOTBjZTlkNzlm
-NWRiNjRkOSIKIAotU1JDX1VSSSA9ICJnaXQ6Ly9naXRsYWIuZnJlZWRlc2t0b3Aub3JnL3NsaXJw
-L2xpYnNsaXJwLmdpdDtwcm90b2NvbD1odHRwczticmFuY2g9c3RhYmxlLTQuOTt0YWc9diR7UFZ9
-IgotU1JDUkVWID0gImNlMTJkY2RkZjcxMGE3MWRjMGRlNjQ1MGVjOTVlZGJhZGY4ZTlmNjYiCitT
-UkNfVVJJID0gImdpdDovL2dpdGxhYi5mcmVlZGVza3RvcC5vcmcvc2xpcnAvbGlic2xpcnAuZ2l0
-O3Byb3RvY29sPWh0dHBzO2JyYW5jaD1tYXN0ZXI7dGFnPXYke1BWfSIKK1NSQ1JFViA9ICI3M2U3
-ZTVmNTkyOTY2ZGU4Y2RhMzQ3OTg2OTMyOGMzZGQ3YTEzZWY4IgogVVBTVFJFQU1fQ0hFQ0tfR0lU
-VEFHUkVHRVggPSAidig/UDxwdmVyPlxkKyhcLlxkKykrKSIKIAogREVQRU5EUyA9ICJnbGliLTIu
-MCIKLS0gCjIuNDcuMQoK
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxMzoxNDo1OCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGF1
+dG9jb25mLWFyY2hpdmU6IHVwZ3JhZGUgMjAyNC4xMC4xNiAtPiAyMDI2LjExLjExCgojIENvcHly
+aWdodCAoYykgMjAyNiBBdXRvY29uZiBBcmNoaXZlIE1haW50YWluZXJzIDxhdXRvY29uZi1hcmNo
+aXZlLQptYWludGFpbmVyc0BnbnUub3JnPgoKTWVyZ2UgcHVsbCByZXF1ZXN0ICMzMTggZnJvbSBh
+dXRvY29uZi1hcmNoaXZlL3JldmVydC0yODgtbHVhaml0ClJldmVydCAiQWRkIEx1YUpJVCBzdXBw
+b3J0IHRvIEFYX1BST0dfTFVBIG1hY3JvIgoKTWVyZ2UgcHVsbCByZXF1ZXN0ICMzMjcgZnJvbSBy
+cnRob21hcy9jb2RlX2NvdmVyYWdlLWRvYwpBWF9DT0RFX0NPVkVSQUdFOiBmaXggZG9jdW1lbnRh
+dGlvbgoKQVhfUFRIUkVBRDogRml4IHB0aHJlYWQgZGV0ZWN0aW9uIG9uIFNvbGFyaXMgMTEuNApB
+WF9QVEhSRUFEIGZhaWxzIHRvIGRldGVjdCBwdGhyZWFkIHN1cHBvcnQgb24gU29sYXJpcyAxMS40
+LiAgVGhpcyB3YXMKb3JpZ2luYWxseSBub3RpY2VkIHdpdGggdGhlIGNvcHkgb2YgYXhfcHRocmVh
+ZC5tNCBpbiB0aGUgR0NDIHNvdXJjZSB0cmVlOgoKYnVpbGQ6IEZpeCBheF9wdGhyZWFkLm00IG9u
+IFNvbGFyaXMgMTEuNApodHRwczovL2djYy5nbnUub3JnL3BpcGVybWFpbC9nY2MtcGF0Y2hlcy8y
+MDI2LU1heS83MTY4NTAuaHRtbAoKSXQgdHVybnMgb3V0IHRoZSBwcm9ibGVtIGlzIHRoYXQgQVhf
+UFRIUkVBRCBleHBlY3RzIF9SRUVOVFJBTlQgdG8gYmUKZGVmaW5lZCBvbiBTb2xhcmlzLiAgSG93
+ZXZlciwgYXMgZGVzY3JpYmVkIGluCgpodHRwczovL2djYy5nbnUub3JnL2djYy0xNi9wb3J0aW5n
+X3RvLmh0bWwjc29sYXJpcwphbmQKR29vZGJ5ZSAoQW5kIEdvb2QgUmlkZGFuY2UpIHRvIC1tdCAt
+YW5kIC1EX1JFRU5UUkFOVApodHRwczovL3d3dy5saW5rZXItYWxpZW5zLm9yZy9ibG9ncy9hbGkv
+ZW50cnkvbXRyZWVudHJhbnQvCgpyZWZlcmVuY2VkIGZyb20gdGhlcmUsIFNvbGFyaXMgMTEuNCBy
+ZW1vdmVkIHJlZmVyZW5jZXMgdG8gX1JFRU5UUkFOVCBmcm9tCnRoZSBTb2xhcmlzIHN5c3RlbSBo
+ZWFkZXJzLiAgR2l2ZW4gdGhhdCwgR0NDIDE2IG5vIGxvbmdlcnMgZGVmaW5lcyBpdCB3aXRoCi1w
+dGhyZWFkLgoKVGhpcyBzdGFydGVkIHdoZW4gbGlicHRocmVhZCB3YXMgZm9sZGVkIGludG8gbGli
+YyBpbiBTb2xhcmlzIDExLgoKSG93ZXZlciwgQVhfUFRIUkVBRCBleHBlY3RzIF9SRUVOVFJBTlQg
+dG8gYmUgZGVmaW5lZCBpbiBtdWx0aXRocmVhZGVkCnByb2dyYW1zIG9uIFNvbGFyaXMsIHdoaWNo
+IGlzIG5vIGxvbmdlciB0cnVlLiAgVG8gZGV0ZWN0IHRoZSBzaXR1YXRpb24sCnRoaXMgcGF0Y2gg
+Y2hlY2tzIGZvciBYUEc3IHN1cHBvcnQgd2hpY2ggd2FzIGludHJvZHVjZWQgdG9nZXRoZXIgd2l0
+aCB0aG9zZQpjaGFuZ2VzIGluIFNvbGFyaXMgMTEuNC4KCkhvd2V2ZXIsIHRoZSBfUkVFTlRSQU5U
+IGNoZWNrIGlzIGR1YmlvdXMgYXQgYmVzdC4gIElmIGEgZmVhdHVyZSBpc24ndApkZXRlY3RlZCwg
+dGhpcyBtYXkgYmUgYmVjYXVzZSB0aGUgY29ycmVzcG9uZGluZyBmZWF0dXJlIHRlc3QgbWFjcm9z
+IGlzbid0CmRlZmluZWQuICBIb3dldmVyLCB0aGUgcmV2ZXJzZSBpcyBub3QgdHJ1ZTogYSBmZWF0
+dXJlIHdheSB3ZWxsIGJlIGF2YWlsYWJsZQpiZSBkZWZhdWx0IHdpdGhvdXQgYW55IGZlYXR1cmUg
+dGVzdCBtYWNyby4KClRoZSBmaXggd2FzIHRlc3RlZCBpbiB0aGUgR0NDIHRyZWUgYXMgZGVzY3Jp
+YmVkIGFib3ZlLCBhbmQgbWFudWFsbHkgb24KU29sYXJpcyAxMS4zIHdoZXJlIF9SRUVOVFJBTlQg
+aXMgc3RpbGwgcmVmZXJlbmNlZCBhbmQgbmVlZGVkLgoKQ2xvc2VzICMzNDEuCgpheF9saWJfaGRm
+NS5tNDogIGZpeCAiVGhlIG1hY3JvICdBQ19IQVZFX0xJQlJBUlknIGlzIG9ic29sZXRlLiIKLSBm
+cm9tCiAgaHR0cHM6Ly93d3cuZ251Lm9yZy9zb2Z0d2FyZS9hdXRvY29uZi9tYW51YWwvYXV0b2Nv
+bmYtMi42OS9odG1sX25vZGUvT2Jzb2xldGUtCiAgTWFjcm9zLmh0bWwgcmVwbGFjZWQgd2l0aCBB
+Q19DSEVDS19MSUIKCkNsb3NlcyAjMzQyLgoKTWVyZ2UgcHVsbCByZXF1ZXN0ICMzMjMgZnJvbSBq
+YXM0NzExL2F2b2lkLXRpbWVzdGFtcHMKRG9uJ3QgZW1iZWQgYnVpbGQgdGltZXN0YW1wIGZvciBB
+WF9BTV9NQUNST1MqLgoKTWVyZ2UgcHVsbCByZXF1ZXN0ICMzMjUgZnJvbSB1Y2tlbG1hbi1zZi9m
+aXhfYXhfcGtnX2NoZWNrX21vZHVsZXNfd2hpdGVzcGFjZQpBWF9QS0dfQ0hFQ0tfTU9EVUxFUzog
+UmVtb3ZlIGV4dHJhIHdoaXRlc3BhY2UgZnJvbSBQVUJMSUMtTU9EVUxFUyBhbmQgUFJJVkFURS0K
+TU9EVUxFUyBhcmd1bWVudHMKCk1lcmdlIHB1bGwgcmVxdWVzdCAjMzI2IGZyb20gVHJvcGljYW8v
+cGF0Y2gtMQpheF9weXRob24ubTQ6IGFkZCBuZXcgcHl0aG9uIHZlcnNpb24KCk1lcmdlIHB1bGwg
+cmVxdWVzdCAjMzMzIGZyb20gRGFuaWVsRVNjaGVyemVyL3BhdGNoLTEKYXhfcHJvZ19iaXNvbl92
+ZXJzaW9uLm00OiBmaXggaW5jb3JyZWN0IGRlc2NyaXB0aW9uCgpNZXJnZSBwdWxsIHJlcXVlc3Qg
+IzMzNSBmcm9tIGJkcnVuZy9ib29zdF9weXRob24KYXhfYm9vc3RfcHl0aG9uLm00OiB0cnkgdmVy
+c2lvbmVkIGJvb3N0X3B5dGhvbiBmaXJzdAoKTWVyZ2UgcHVsbCByZXF1ZXN0ICMzMzYgZnJvbSBC
+cmlhbkFrZXIvYXhfY2hlY2tfY29tcGlsZV9mbGFnCkFYX0NIRUNLX0NPTVBJTEVfRkxBRyBpbmNv
+cnJlY3RseSBhY2NlcHRzIHdhcm5pbmcgZmxhZ3Mgd2l0aCBHTlUgY29tcGlsZXJzCgpBWF9HQ0Nf
+VkFSX0FUVFJJQlVURTogYWRkIGEgY2FzZSBmb3Igbm9uc3RyaW5nCldpdGhvdXQgb25lIHRoZSBh
+dHRyaWJ1dGUgZmFsbHMgdG8gdGhlIGdlbmVyaWMgZmFsbGJhY2ssIHdoaWNoIGRlY2xhcmVzCmFu
+IGludDoKCiAgICBpbnQgZm9vIF9fYXR0cmlidXRlX18oKG5vbnN0cmluZykpOwoKbm9uc3RyaW5n
+IG9ubHkgYXBwbGllcyB0byBhcnJheXMgYW5kIHBvaW50ZXJzIG9mIGNoYXJhY3RlciB0eXBlLCBz
+byB0aGUKY29tcGlsZXIgaWdub3JlcyBpdCB0aGVyZSBhbmQgd2FybnM6CgogICAgd2FybmluZzog
+J25vbnN0cmluZycgYXR0cmlidXRlIGlnbm9yZWQgb24gb2JqZWN0cyBvZiB0eXBlICdpbnQnCiAg
+ICBbLVdhdHRyaWJ1dGVzXQoKVGhlIG1hY3JvIHJlYWRzIGFueSB3YXJuaW5nIGFzIHRoZSBhdHRy
+aWJ1dGUgYmVpbmcgdW5zdXBwb3J0ZWQsIHNvIHRoZQpjaGVjayBhbnN3ZXJzIG5vIG9uIGV2ZXJ5
+IGNvbXBpbGVyLCBpbmNsdWRpbmcgdGhlIG9uZXMgdGhhdCBzdXBwb3J0IGl0LgoKVGVzdCBpdCBv
+biBhIGNoYXIgYXJyYXkgaW5zdGVhZCwgd2hpY2ggaXMgd2hhdCB0aGUgYXR0cmlidXRlIGlzIGZv
+ci4KQ2hlY2tlZCBhZ2FpbnN0IGdjYyAxNSwgZ2NjIDE2IGFuZCBjbGFuZyAyMi4KCmF4X2N4eF9j
+b21waWxlX3N0ZGN4eC5tNDogZml4IC1XdW51c2VkIGlzc3VlIHdpdGggQysrLTE3IGZlYXR1cmUg
+dGVzdApTb21lIHByb2plY3RzIG1heSBwYXNzIGAtV3VudXNlZCAtV2Vycm9yYCBpbiBhcyBDWFgv
+Q1hYRkxBR1MsIHJlc3VsdGluZwppbiBhIGJ1aWxkIGZhaWx1cmUgd2hlbiBydW5uaW5nIHRoZSBD
+KystMTcgZmVhdHVyZSB0ZXN0cyB0aGF0IGNvbmZpcm0gdGhhdApgY29uc3RleHByYCBsYW1iZGFz
+IGFyZSBzdXBwb3J0ZWQuCgpVc2UgYHN0YXRpY19hc3NlcnRgIHRvIHRlc3QgdGhlIHZhbHVlIHNl
+dCBpbiB0aGUgdGVzdCwgbXV0aW5nIHRoZSAtV3VudXNlZAppc3N1ZSBmb3VuZCBieSB0aGUgY29t
+cGlsZXIuCgpBWF9DSEVDS19DT01QSUxFX0ZMQUcgaW5jb3JyZWN0bHkgYWNjZXB0IHVuc3VwcG9y
+dGVkIHdhcm5pbmcgZmxhZ3Mgd2l0aCBHTlUKY29tcGlsZXJzCkFYX0NIRUNLX0NPTVBJTEVfRkxB
+RyBjb3VsZCBpbmNvcnJlY3RseSBhY2NlcHQgdW5zdXBwb3J0ZWQgd2FybmluZyBmbGFncyB3aXRo
+CkdOVSBjb21waWxlcnMgYmVjYXVzZSBpdCBhcHBlbmRlZCAtV2Vycm9yIGFmdGVyIHRoZSBjYW5k
+aWRhdGUgZmxhZyBiZWluZyB0ZXN0ZWQuCldpdGggR0NDL0crKywgZGlhZ25vc3RpY3MgZm9yIHdy
+b25nLWxhbmd1YWdlIG9yIG90aGVyd2lzZSB1bnN1cHBvcnRlZCB3YXJuaW5nCm9wdGlvbnMgY2Fu
+IGJlIG9yZGVyLXNlbnNpdGl2ZSwgc28gYSB3YXJuaW5nIGVtaXR0ZWQgZm9yIHRoZSB0ZXN0ZWQg
+ZmxhZyBtYXkgbm90CmJlIHByb21vdGVkIHRvIGFuIGVycm9yIHdoZW4gLVdlcnJvciBhcHBlYXJz
+IGxhdGVyIG9uIHRoZSBjb21tYW5kIGxpbmUuIEFzIGEKcmVzdWx0LCB0aGUgcHJvYmUgY291bGQg
+c3VjY2VlZCBldmVuIHRob3VnaCB0aGUgZmxhZyBzaG91bGQgaGF2ZSBiZWVuIHJlamVjdGVkLgoK
+VGhpcyBjaGFuZ2UgaW5pdGlhbGl6ZXMgYWRkX2dudV93ZXJyb3IgZXhwbGljaXRseSBhbmQgcGxh
+Y2VzIC1XZXJyb3IgYmVmb3JlIHRoZQpjYW5kaWRhdGUgZmxhZyBpbiB0aGUgcHJvYmUgY29tbWFu
+ZCwgc28gR05VIGNvbXBpbGVycyBmYWlsIHRoZXNlIGNoZWNrcwpyZWxpYWJseS4gSXQgZml4ZXMg
+ZmFsc2UgcG9zaXRpdmVzIGR1cmluZyBjb25maWd1cmUtdGltZSBmbGFnIGRldGVjdGlvbiwKZXNw
+ZWNpYWxseSBmb3Igd2FybmluZyBvcHRpb25zIHRoYXQgYXJlIHZhbGlkIGluIEMgYnV0IG5vdCBD
+KysuCgpUbyBoaWdobGlnaHQgaG93IHRoZSBiZWhhdmlvciBjb3JyZWN0IGhlcmUgYXJlIHR3byBv
+bmUgbGluZXJzOgpwcmludGYgJ2ludCBtYWluKCl7cmV0dXJuIDA7fVxuJyB8IGcrKy0xNSAtV21p
+c3NpbmctcHJvdG90eXBlcyAtV2Vycm9yIC14IGMrKyAtCnByaW50ZiAnaW50IG1haW4oKXtyZXR1
+cm4gMDt9XG4nIHwgZysrLTE1IC1XZXJyb3IgLVdtaXNzaW5nLXByb3RvdHlwZXMgLXggYysrIC0K
+CmF4X2Jvb3N0X3B5dGhvbi5tNDogdHJ5IHZlcnNpb25lZCBib29zdF9weXRob24gZmlyc3QKTXVs
+dGlwbGUgYm9vdF9weXRob24gbGlicmFyaWVzIG1pZ2h0IGJlIGluc3RhbGxlZCBvbiB0aGUgc3lz
+dGVtLiBBcyBvZgpNYXJjaCAyMDI2IFVidW50dSByZXNvbHV0ZSBoYXMgbGlicmFyaWVzIGZvciBQ
+eXRob24gMy4xMyBhbmQgMy4xNDoKCmBgYAokIGxzIC0xIC91c3IvbGliL3g4Nl82NC1saW51eC1n
+bnUvbGliYm9vc3RfcHl0aG9uKi5zbyoKL3Vzci9saWIveAoKW0NoYW5nZWxvZyB0cnVuY2F0ZWQg
+YXMgaXQgZXhjZWVkcyA1MDAwIGNoYXJhY3RlcnM7CnRoZSBmdWxsIGNoYW5nZWxvZyBjYW4gYmUg
+Zm91bmQgaW4gYW4gYXR0YWNobWVudCB0byB0aGUgQVVIIGVtYWlsXQotLS0KIC4uLmRhYTNkYTBl
+YjFhMjU2ZmRhNjMxODY3ZTE5MzQ1ZDVmNmUzYS5wYXRjaCB8IDMzIC0tLS0tLS0tLS0tLS0tLS0K
+IC4uLjIyNmEyZmUzOTgwMzg4YWJmZmQ2ZGUyNWVkNmI5NTkxY2NlMy5wYXRjaCB8IDM5IC0tLS0t
+LS0tLS0tLS0tLS0tLS0KIC4uLjhkOWUzZWFkNTJmOTk4NTM1Yjg2Yzc2MzA2NWM1YjQ1Y2M1OS5w
+YXRjaCB8IDM4IC0tLS0tLS0tLS0tLS0tLS0tLQogLi4uMC4xNi5iYiA9PiBhdXRvY29uZi1hcmNo
+aXZlXzIwMjYuMTEuMTEuYmJ9IHwgIDUgKy0tCiA0IGZpbGVzIGNoYW5nZWQsIDEgaW5zZXJ0aW9u
+KCspLCAxMTQgZGVsZXRpb25zKC0pCiBkZWxldGUgbW9kZSAxMDA2NDQgbWV0YS9yZWNpcGVzLWRl
+dnRvb2xzL2F1dG9jb25mLWFyY2hpdmUvYXV0b2NvbmYtYXJjaGl2ZS8zYTIzZGFhM2RhMGViMWEy
+NTZmZGE2MzE4NjdlMTkzNDVkNWY2ZTNhLnBhdGNoCiBkZWxldGUgbW9kZSAxMDA2NDQgbWV0YS9y
+ZWNpcGVzLWRldnRvb2xzL2F1dG9jb25mLWFyY2hpdmUvYXV0b2NvbmYtYXJjaGl2ZS80MjdlMjI2
+YTJmZTM5ODAzODhhYmZmZDZkZTI1ZWQ2Yjk1OTFjY2UzLnBhdGNoCiBkZWxldGUgbW9kZSAxMDA2
+NDQgbWV0YS9yZWNpcGVzLWRldnRvb2xzL2F1dG9jb25mLWFyY2hpdmUvYXV0b2NvbmYtYXJjaGl2
+ZS9lMjVmOGQ5ZTNlYWQ1MmY5OTg1MzViODZjNzYzMDY1YzViNDVjYzU5LnBhdGNoCiByZW5hbWUg
+bWV0YS9yZWNpcGVzLWRldnRvb2xzL2F1dG9jb25mLWFyY2hpdmUve2F1dG9jb25mLWFyY2hpdmVf
+MjAyNC4xMC4xNi5iYiA9PiBhdXRvY29uZi1hcmNoaXZlXzIwMjYuMTEuMTEuYmJ9ICg2NCUpCgpk
+aWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2F1dG9jb25mLWFyY2hpdmUvYXV0b2Nv
+bmYtYXJjaGl2ZS8zYTIzZGFhM2RhMGViMWEyNTZmZGE2MzE4NjdlMTkzNDVkNWY2ZTNhLnBhdGNo
+IGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2F1dG9jb25mLWFyY2hpdmUvYXV0b2NvbmYtYXJjaGl2
+ZS8zYTIzZGFhM2RhMGViMWEyNTZmZGE2MzE4NjdlMTkzNDVkNWY2ZTNhLnBhdGNoCmRlbGV0ZWQg
+ZmlsZSBtb2RlIDEwMDY0NAppbmRleCA2NGQ3Mzc4MWQzLi4wMDAwMDAwMDAwCi0tLSBhL21ldGEv
+cmVjaXBlcy1kZXZ0b29scy9hdXRvY29uZi1hcmNoaXZlL2F1dG9jb25mLWFyY2hpdmUvM2EyM2Rh
+YTNkYTBlYjFhMjU2ZmRhNjMxODY3ZTE5MzQ1ZDVmNmUzYS5wYXRjaAorKysgL2Rldi9udWxsCkBA
+IC0xLDMzICswLDAgQEAKLUZyb20gM2EyM2RhYTNkYTBlYjFhMjU2ZmRhNjMxODY3ZTE5MzQ1ZDVm
+NmUzYSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKLUZyb206IEVsaSBTY2h3YXJ0eiA8ZXNjaHdh
+cnR6OTNAZ21haWwuY29tPgotRGF0ZTogU2F0LCAxOSBPY3QgMjAyNCAyMTo1ODo1MiAtMDQwMAot
+U3ViamVjdDogW1BBVENIXSBheF9zd2l0Y2hfZmxhZ3MubTQ6IHByb3Blcmx5IHF1b3RlIG00X2Zh
+dGFsCi0KLUl0IG5lZWRzIHRvIG9ubHkgcnVuIGFzIGFuIGFyZ3VtZW50IG9mIG00X2lmLCBub3Qg
+YWxsIHRoZSB0aW1lLgotCi1GaXhlczogMmFkZmY3OGUyMjRjOTA4ZmQ1OGRmOTE4NTJjODMwMWMy
+NTc3N2E4ZgotCi1VcHN0cmVhbS1TdGF0dXM6IEJhY2twb3J0IFtodHRwczovL2dpdGh1Yi5jb20v
+YXV0b2NvbmYtYXJjaGl2ZS9hdXRvY29uZi1hcmNoaXZlL2NvbW1pdC8zYTIzZGFhM2RhMGViMWEy
+NTZmZGE2MzE4NjdlMTkzNDVkNWY2ZTNhXQotCi1TaWduZWQtb2ZmLWJ5OiBNYXJrdXMgVm9sayA8
+Zl9sX2tAdC1vbmxpbmUuZGU+Ci0tLS0KLSBtNC9heF9zd2l0Y2hfZmxhZ3MubTQgfCA0ICsrLS0K
+LSAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQotCi1kaWZm
+IC0tZ2l0IGEvbTQvYXhfc3dpdGNoX2ZsYWdzLm00IGIvbTQvYXhfc3dpdGNoX2ZsYWdzLm00Ci1p
+bmRleCBkYzc5ZDFlOS4uNzc3YWViMGIgMTAwNjQ0Ci0tLS0gYS9tNC9heF9zd2l0Y2hfZmxhZ3Mu
+bTQKLSsrKyBiL200L2F4X3N3aXRjaF9mbGFncy5tNAotQEAgLTM2LDEwICszNiwxMCBAQAotICMg
+ICBhbmQgdGhpcyBub3RpY2UgYXJlIHByZXNlcnZlZC4gVGhpcyBmaWxlIGlzIG9mZmVyZWQgYXMt
+aXMsIHdpdGhvdXQgYW55Ci0gIyAgIHdhcnJhbnR5LgotIAotLSNzZXJpYWwgNQotKyNzZXJpYWwg
+NgotIAotIEFDX0RFRlVOKFtBWF9TV0lUQ0hfRkxBR1NdLCBbCi0tICBtNF9pZigkMSwgW10sIG00
+X2ZhdGFsKFskMDogbmFtZXNwYWNlIGlzIGVtcHR5XSkpCi0rICBtNF9pZigkMSwgW10sIFttNF9m
+YXRhbChbJDA6IG5hbWVzcGFjZSBpcyBlbXB0eV0pXSkKLSAgIEFDX1JFUVVJUkUoQVhfU0FWRV9G
+TEFHUykKLSAgIEFDX1JFUVVJUkUoQVhfUkVTVE9SRV9GTEFHUykKLSAgIEFYX1NBVkVfRkxBR1Mo
+JDFbXSkKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9hdXRvY29uZi1hcmNoaXZl
+L2F1dG9jb25mLWFyY2hpdmUvNDI3ZTIyNmEyZmUzOTgwMzg4YWJmZmQ2ZGUyNWVkNmI5NTkxY2Nl
+My5wYXRjaCBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9hdXRvY29uZi1hcmNoaXZlL2F1dG9jb25m
+LWFyY2hpdmUvNDI3ZTIyNmEyZmUzOTgwMzg4YWJmZmQ2ZGUyNWVkNmI5NTkxY2NlMy5wYXRjaApk
+ZWxldGVkIGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggOGE4NmQwYTRkOC4uMDAwMDAwMDAwMAotLS0g
+YS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvYXV0b2NvbmYtYXJjaGl2ZS9hdXRvY29uZi1hcmNoaXZl
+LzQyN2UyMjZhMmZlMzk4MDM4OGFiZmZkNmRlMjVlZDZiOTU5MWNjZTMucGF0Y2gKKysrIC9kZXYv
+bnVsbApAQCAtMSwzOSArMCwwIEBACi1Gcm9tIDQyN2UyMjZhMmZlMzk4MDM4OGFiZmZkNmRlMjVl
+ZDZiOTU5MWNjZTMgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCi1Gcm9tOiBFbGkgU2Nod2FydHog
+PGVzY2h3YXJ0ejkzQGdtYWlsLmNvbT4KLURhdGU6IFNhdCwgMTkgT2N0IDIwMjQgMjE6NTE6MzAg
+LTA0MDAKLVN1YmplY3Q6IFtQQVRDSF0gYXhfY2hlY2tfZ2wubTQ6IHByb3Blcmx5IHF1b3RlIG00
+X2ZhdGFsCi0KLUl0IG5lZWRzIHRvIG9ubHkgcnVuIGFzIGFuIGFyZ3VtZW50IG9mIG00X2lmLCBu
+b3QgYWxsIHRoZSB0aW1lLgotCi1GaXhlczogNzUzNDkzYmY3ZTI1MTk5N2YwMjU1OWI5OGZjNTk5
+ZDRhMzM3ZDhjZAotQnVnOiBodHRwczovL2J1Z3MuZ2VudG9vLm9yZy85NDE4NDUKLQotVXBzdHJl
+YW0tU3RhdHVzOiBCYWNrcG9ydCBbaHR0cHM6Ly9naXRodWIuY29tL2F1dG9jb25mLWFyY2hpdmUv
+YXV0b2NvbmYtYXJjaGl2ZS9jb21taXQvNDI3ZTIyNmEyZmUzOTgwMzg4YWJmZmQ2ZGUyNWVkNmI5
+NTkxY2NlM10KLQotU2lnbmVkLW9mZi1ieTogTWFya3VzIFZvbGsgPGZfbF9rQHQtb25saW5lLmRl
+PgotLS0tCi0gbTQvYXhfY2hlY2tfZ2wubTQgfCA0ICsrLS0KLSAxIGZpbGUgY2hhbmdlZCwgMiBp
+bnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQotCi1kaWZmIC0tZ2l0IGEvbTQvYXhfY2hlY2tf
+Z2wubTQgYi9tNC9heF9jaGVja19nbC5tNAotaW5kZXggODUwZDQwN2QuLjRjMmU0ZWZiIDEwMDY0
+NAotLS0tIGEvbTQvYXhfY2hlY2tfZ2wubTQKLSsrKyBiL200L2F4X2NoZWNrX2dsLm00Ci1AQCAt
+ODUsNyArODUsNyBAQAotICMgICBtb2RpZmllZCB2ZXJzaW9uIG9mIHRoZSBBdXRvY29uZiBNYWNy
+bywgeW91IG1heSBleHRlbmQgdGhpcyBzcGVjaWFsCi0gIyAgIGV4Y2VwdGlvbiB0byB0aGUgR1BM
+IHRvIGFwcGx5IHRvIHlvdXIgbW9kaWZpZWQgdmVyc2lvbiBhcyB3ZWxsLgotIAotLSNzZXJpYWwg
+MjMKLSsjc2VyaWFsIDI0Ci0gCi0gIyBleGFtcGxlIGdsIHByb2dyYW0KLSBtNF9kZWZpbmUoW19B
+WF9DSEVDS19HTF9QUk9HUkFNXSwKLUBAIC0xODcsNyArMTg3LDcgQEAgQUNfREVGVU4oW19BWF9D
+SEVDS19HTF9MSU5LX0NWXSwKLSBBQ19ERUZVTihbX0FYX0NIRUNLX0dMX01BTlVBTF9MSUJTX0dF
+TkVSSUNdLCBbCi0gICBBU19JRihbdGVzdCAtbiAiJEdMX0xJQlMiXSxbXSwgWwotICAgICBheF9j
+aGVja19nbF9tYW51YWxfbGlic19nZW5lcmljX2V4dHJhX2xpYnM9IiQxIgotLSAgICBtNF9pZigk
+MSwgW10sIG00X2ZhdGFsKFskMDogYXJndW1lbnQgbXVzdCBub3QgYmUgZW1wdHldKSkKLSsgICAg
+bTRfaWYoJDEsIFtdLCBbbTRfZmF0YWwoWyQwOiBhcmd1bWVudCBtdXN0IG5vdCBiZSBlbXB0eV0p
+XSkKLSAKLSAgICAgX0FYX0NIRUNLX0dMX1NBVkVfRkxBR1MoW0NGTEFHU10pCi0gICAgIEFDX1NF
+QVJDSF9MSUJTKFtnbEJlZ2luXSxbJGF4X2NoZWNrX2dsX21hbnVhbF9saWJzX2dlbmVyaWNfZXh0
+cmFfbGlic10sIFsKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9hdXRvY29uZi1h
+cmNoaXZlL2F1dG9jb25mLWFyY2hpdmUvZTI1ZjhkOWUzZWFkNTJmOTk4NTM1Yjg2Yzc2MzA2NWM1
+YjQ1Y2M1OS5wYXRjaCBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9hdXRvY29uZi1hcmNoaXZlL2F1
+dG9jb25mLWFyY2hpdmUvZTI1ZjhkOWUzZWFkNTJmOTk4NTM1Yjg2Yzc2MzA2NWM1YjQ1Y2M1OS5w
+YXRjaApkZWxldGVkIGZpbGUgbW9kZSAxMDA2NDQKaW5kZXggOWUyNjg5MDEwZi4uMDAwMDAwMDAw
+MAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvYXV0b2NvbmYtYXJjaGl2ZS9hdXRvY29uZi1h
+cmNoaXZlL2UyNWY4ZDllM2VhZDUyZjk5ODUzNWI4NmM3NjMwNjVjNWI0NWNjNTkucGF0Y2gKKysr
+IC9kZXYvbnVsbApAQCAtMSwzOCArMCwwIEBACi1Gcm9tIGUyNWY4ZDllM2VhZDUyZjk5ODUzNWI4
+NmM3NjMwNjVjNWI0NWNjNTkgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCi1Gcm9tOiBFbGkgU2No
+d2FydHogPGVzY2h3YXJ0ejkzQGdtYWlsLmNvbT4KLURhdGU6IFNhdCwgMTkgT2N0IDIwMjQgMjE6
+NTc6MTYgLTA0MDAKLVN1YmplY3Q6IFtQQVRDSF0gYXhfY2hlY2tfZ2x4Lm00OiBwcm9wZXJseSBx
+dW90ZSBtNF9mYXRhbAotCi1JdCBuZWVkcyB0byBvbmx5IHJ1biBhcyBhbiBhcmd1bWVudCBvZiBt
+NF9pZiwgbm90IGFsbCB0aGUgdGltZS4KLQotRml4ZXM6IDQwY2E2NmU3ZTUyYmI2M2UzZWVlMjUx
+NDg1NWZjZjNhZDJkZjc2NzMKLQotVXBzdHJlYW0tU3RhdHVzOiBCYWNrcG9ydCBbaHR0cHM6Ly9n
+aXRodWIuY29tL2F1dG9jb25mLWFyY2hpdmUvYXV0b2NvbmYtYXJjaGl2ZS9jb21taXQvZTI1Zjhk
+OWUzZWFkNTJmOTk4NTM1Yjg2Yzc2MzA2NWM1YjQ1Y2M1OV0KLQotU2lnbmVkLW9mZi1ieTogTWFy
+a3VzIFZvbGsgPGZfbF9rQHQtb25saW5lLmRlPgotLS0tCi0gbTQvYXhfY2hlY2tfZ2x4Lm00IHwg
+NCArKy0tCi0gMSBmaWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkK
+LQotZGlmZiAtLWdpdCBhL200L2F4X2NoZWNrX2dseC5tNCBiL200L2F4X2NoZWNrX2dseC5tNAot
+aW5kZXggYzc4OTBkOWMuLmI1MDI3ZjliIDEwMDY0NAotLS0tIGEvbTQvYXhfY2hlY2tfZ2x4Lm00
+Ci0rKysgYi9tNC9heF9jaGVja19nbHgubTQKLUBAIC02MSw3ICs2MSw3IEBACi0gIyAgIG1vZGlm
+aWVkIHZlcnNpb24gb2YgdGhlIEF1dG9jb25mIE1hY3JvLCB5b3UgbWF5IGV4dGVuZCB0aGlzIHNw
+ZWNpYWwKLSAjICAgZXhjZXB0aW9uIHRvIHRoZSBHUEwgdG8gYXBwbHkgdG8geW91ciBtb2RpZmll
+ZCB2ZXJzaW9uIGFzIHdlbGwuCi0gCi0tI3NlcmlhbCA5Ci0rI3NlcmlhbCAxMAotIAotICMgZXhh
+bXBsZSBwcm9ncmFtCi0gbTRfZGVmaW5lKFtfQVhfQ0hFQ0tfR0xYX1BST0dSQU1dLAotQEAgLTE4
+Myw3ICsxODMsNyBAQCBBQ19ERUZVTihbX0FYX0NIRUNLX0dMWF9IRUFERVJTXSwKLSBBQ19ERUZV
+TihbX0FYX0NIRUNLX0dMWF9NQU5VQUxfTElCU19HRU5FUklDXSwKLSBbZG5sCi0gIGF4X2NoZWNr
+X2dseF9tYW51YWxfbGlic19nZW5lcmljX2V4dHJhX2xpYnM9IiQxIgotLSBtNF9pZigkMSwgW10s
+IG00X2ZhdGFsKFskMDogYXJndW1lbnQgbXVzdCBub3QgYmUgZW1wdHldKSkKLSsgbTRfaWYoJDEs
+IFtdLCBbbTRfZmF0YWwoWyQwOiBhcmd1bWVudCBtdXN0IG5vdCBiZSBlbXB0eV0pXSkKLSAKLSAg
+QUNfTEFOR19QVVNIKFtDXSkKLSAgX0FYX0NIRUNLX0dMWF9TQVZFX0ZMQUdTKCkKZGlmZiAtLWdp
+dCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9hdXRvY29uZi1hcmNoaXZlL2F1dG9jb25mLWFyY2hp
+dmVfMjAyNC4xMC4xNi5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9hdXRvY29uZi1hcmNoaXZl
+L2F1dG9jb25mLWFyY2hpdmVfMjAyNi4xMS4xMS5iYgpzaW1pbGFyaXR5IGluZGV4IDY0JQpyZW5h
+bWUgZnJvbSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvYXV0b2NvbmYtYXJjaGl2ZS9hdXRvY29uZi1h
+cmNoaXZlXzIwMjQuMTAuMTYuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9hdXRv
+Y29uZi1hcmNoaXZlL2F1dG9jb25mLWFyY2hpdmVfMjAyNi4xMS4xMS5iYgppbmRleCBjMjQzZDYz
+MmMzLi5hYmVjZmZiYTBjIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvYXV0b2Nv
+bmYtYXJjaGl2ZS9hdXRvY29uZi1hcmNoaXZlXzIwMjQuMTAuMTYuYmIKKysrIGIvbWV0YS9yZWNp
+cGVzLWRldnRvb2xzL2F1dG9jb25mLWFyY2hpdmUvYXV0b2NvbmYtYXJjaGl2ZV8yMDI2LjExLjEx
+LmJiCkBAIC02LDEwICs2LDcgQEAgTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vQ09QWUlORztt
+ZDU9MTFjYzJkM2VlNTc0ZjlkNmI3ZWU3OTdiZGNlNGQ0MjMgXAogICAgIGZpbGU6Ly9DT1BZSU5H
+LkVYQ0VQVElPTjttZDU9ZmRlZjE2OGViZmYzYmMyZjEzNjY0YzM2NWE1ZmI1MTUiCiAKIFNSQ19V
+UkkgPSAiJHtHTlVfTUlSUk9SfS8ke0JQTn0vJHtCUE59LSR7UFZ9LnRhci54eiIKLVNSQ19VUkkg
+Kz0gImZpbGU6Ly80MjdlMjI2YTJmZTM5ODAzODhhYmZmZDZkZTI1ZWQ2Yjk1OTFjY2UzLnBhdGNo
+IgotU1JDX1VSSSArPSAiZmlsZTovLzNhMjNkYWEzZGEwZWIxYTI1NmZkYTYzMTg2N2UxOTM0NWQ1
+ZjZlM2EucGF0Y2giCi1TUkNfVVJJICs9ICJmaWxlOi8vZTI1ZjhkOWUzZWFkNTJmOTk4NTM1Yjg2
+Yzc2MzA2NWM1YjQ1Y2M1OS5wYXRjaCIKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICI3YmNkNWQwMDE5
+MTZmM2E1MGVkNzQzNmY0ZjcwMGUzZDJiMWJhZGUzZWQ4MDMyMTljNTkyZDYyNTAyYTU3MzYzIgor
+U1JDX1VSSVtzaGEyNTZzdW1dID0gIjJjMThmMTVlMmIzYmI3OWUwOTYyMmIyNzM5MWRmMDdkODYw
+OGNlOWYwN2ZiZmM3YzExNDNmYTY4Mzg5MWFiMjYiCiAKIGluaGVyaXQgYXV0b3Rvb2xzIGFsbGFy
+Y2ggdGV4aW5mbwogCi0tIAoyLjQ3LjEKCg==
 
---===============0195913911265450204==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemuarm_musl.txt"
-
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2021 targets, 65 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "arm-poky-linux-musleabi"
-MACHINE              = "qemuarm"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-6fe35dd8a0eb975e40aaab492395ada54b98674c"
-TUNE_FEATURES        = "arm vfp cortexa15 neon thumb callconvention-hard"
-meta                 = "tmp-auh-upgrades:6fe35dd8a0eb975e40aaab492395ada54b98674c"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 282 Local 272 Mirrors 0 Missed 10 Current 306 (96% match, 98% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Running setscene task 327 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_populate_lic_setscene)
-NOTE: Running setscene task 379 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 381 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_deploy_source_date_epoch_setscene)
-NOTE: Running task 865 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_write_config)
-NOTE: recipe libslirp-4.9.8-r0: task do_populate_lic_setscene: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_write_config: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_deploy_source_date_epoch_setscene: Started
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_populate_lic_setscene: Succeeded
-NOTE: recipe libslirp-4.9.8-r0: task do_write_config: Succeeded
-NOTE: recipe libslirp-4.9.8-r0: task do_deploy_source_date_epoch_setscene: Succeeded
-NOTE: Running setscene task 382 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_recipe_qa_setscene)
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 383 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 384 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 385 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 386 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 387 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_create_spdx_setscene)
-NOTE: recipe libslirp-4.9.8-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_packagedata_setscene: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: Running task 899 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_fetch)
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe util-linux-2.42.4-r0: task do_create_spdx_setscene: Started
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 388 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 389 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 390 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_create_spdx_setscene)
-NOTE: recipe libslirp-4.9.8-r0: task do_fetch: Started
-NOTE: recipe util-linux-2.42.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 391 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 392 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 393 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_create_spdx_setscene)
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe python3-3.15.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_create_spdx_setscene: Started
-NOTE: recipe util-linux-2.42.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_create_spdx_setscene: Started
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 394 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 395 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe python3-3.15.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 396 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 397 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 398 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 399 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 400 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 401 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 402 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 403 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 404 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_create_spdx_setscene)
-NOTE: recipe libcap-ng-0.9.6-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 405 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_create_spdx_setscene)
-NOTE: recipe util-linux-2.42.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 406 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe libslirp-4.9.8-r0: task do_fetch: Succeeded
-NOTE: recipe libpam-1.7.3-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 407 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 408 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libpcre2-10.49-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libffi-3.8.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_spdx_setscene: Started
-NOTE: Running setscene task 410 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_populate_sysroot_setscene)
-NOTE: recipe libedit-20260512-3.1-r0: task do_create_spdx_setscene: Started
-NOTE: recipe openssl-4.1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe expat-2.11.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe bash-completion-2.18.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe python3-3.15.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe xz-5.8.4-r0: task do_create_spdx_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe glib-2.0-initial-1_2.90.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 411 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_packagedata_setscene)
-NOTE: recipe libffi-3.8.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 412 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_populate_sysroot_setscene)
-NOTE: recipe libpcre2-10.49-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 413 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_packagedata_setscene)
-NOTE: Running setscene task 415 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_create_spdx_setscene)
-NOTE: recipe libedit-20260512-3.1-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe python3-3.15.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe expat-2.11.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe bash-completion-2.18.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 416 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 417 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe xz-5.8.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 418 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe zstd-1.6.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libpam-1.7.3-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 419 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_packagedata_setscene)
-NOTE: Running setscene task 420 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_recipe_qa_setscene)
-NOTE: recipe libcap-ng-0.9.6-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 421 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_spdx_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 422 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 423 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 424 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe util-linux-2.42.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: Running setscene task 425 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe gdbm-1.26-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 426 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libedit-20260512-3.1-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe util-linux-2.42.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe libpcre2-10.49-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libpcre2-10.49-r0: task do_packagedata_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_create_spdx_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libffi-3.8.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 427 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe expat-2.11.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe xz-5.8.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libedit-20260512-3.1-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 428 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe libpcre2-10.49-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 429 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe zstd-1.6.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 430 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 431 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe util-linux-2.42.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 433 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_packagedata_setscene)
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe bzip2-1.0.8-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe glib-2.0-1_2.90.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe ncurses-6.6-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 434 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe libffi-3.8.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 435 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 436 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 437 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_spdx_setscene)
-NOTE: Running task 906 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_unpack)
-NOTE: recipe libpcre2-10.49-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe expat-2.11.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe xz-5.8.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 439 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 444 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 446 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb:do_recipe_qa_setscene)
-NOTE: recipe bash-completion-2.18.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe openssl-4.1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe python3-3.15.2-r0: task do_packagedata_setscene: Started
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe bash-completion-2.18.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libslirp-4.9.8-r0: task do_unpack: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libpcre2-10.49-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe python3-3.15.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 447 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 448 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 449 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe gobject-introspection-1.86.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libpcre2-10.49-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 451 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_recipe_qa_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe util-linux-2.42.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 454 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 455 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_packagedata_setscene)
-NOTE: Running setscene task 456 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 457 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_packagedata_setscene)
-NOTE: Running setscene task 459 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_recipe_qa_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 460 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 461 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_spdx_setscene)
-NOTE: recipe python3-3.15.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 463 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_packagedata_setscene)
-NOTE: Running setscene task 464 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_packagedata_setscene)
-NOTE: Running setscene task 465 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 466 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 467 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 468 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_packagedata_setscene)
-NOTE: recipe libpcre2-10.49-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_packagedata_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libpcre2-10.49-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 469 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_packagedata_setscene)
-NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-3.15.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 470 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_packagedata_setscene)
-NOTE: recipe expat-2.11.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe libpam-1.7.3-r0: task do_packagedata_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe libffi-3.8.2-r0: task do_packagedata_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe util-linux-2.42.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe openssl-4.1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_packagedata_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 471 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_populate_sysroot_setscene)
-NOTE: recipe gdbm-1.26-r0: task do_packagedata_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libedit-20260512-3.1-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 472 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 473 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_packagedata_setscene)
-NOTE: recipe libcap-ng-0.9.6-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 474 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 475 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_populate_sysroot_setscene)
-NOTE: recipe zstd-1.6.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe expat-2.11.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 476 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_packagedata_setscene)
-NOTE: recipe libpam-1.7.3-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 477 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_packagedata_setscene)
-NOTE: recipe util-linux-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 478 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 479 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_populate_sysroot_setscene)
-NOTE: recipe libffi-3.8.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 481 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_populate_sysroot_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libffi-3.8.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_packagedata_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libedit-20260512-3.1-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 483 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_populate_sysroot_setscene)
-WARNING: Logfile for failed setscene task is /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/cortexa15t2hf-neon-poky-linux-musleabi/openssl/4.1.0/temp/log.do_packagedata_setscene.220185
-NOTE: Running setscene task 484 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_recipe_spdx_setscene)
-WARNING: Setscene task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_packagedata_setscene) failed with exit code '1' - real task will be run instead
-NOTE: Running setscene task 485 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_populate_sysroot_setscene)
-NOTE: recipe bzip2-1.0.8-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libedit-20260512-3.1-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe openssl-4.1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 487 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_populate_sysroot_setscene)
-NOTE: recipe xz-5.8.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe expat-2.11.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_unpack: Succeeded
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 488 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 489 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 491 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.2.bb:do_recipe_qa_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libffi-3.8.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: Running setscene task 498 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_package_setscene)
-NOTE: recipe bzip2-1.0.8-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe zlib-1.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe xz-5.8.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libedit-20260512-3.1-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe zstd-1.6.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Started
-NOTE: recipe expat-2.11.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe xz-5.8.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libpam-1.7.3-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 502 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 503 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 504 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 508 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.2.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 511 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_packagedata_setscene)
-NOTE: Running setscene task 512 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 514 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 515 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_0.9.6.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 518 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 521 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 522 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.54.1.bb:do_recipe_qa_setscene)
-NOTE: recipe xz-5.8.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 523 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_recipe_qa_setscene)
-NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 524 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_recipe_qa_setscene)
-NOTE: recipe python3-3.15.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 526 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_spdx_setscene)
-NOTE: recipe bash-completion-2.18.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_packagedata_setscene: Started
-NOTE: recipe libffi-3.8.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libedit-20260512-3.1-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe bash-completion-2.18.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe expat-2.11.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-3.15.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_recipe_qa_setscene: Started
-NOTE: Running setscene task 527 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_spdx_setscene)
-NOTE: recipe zlib-1.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libcap-ng-0.9.6-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libffi-3.8.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libedit-20260512-3.1-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe expat-2.11.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 529 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.3.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 530 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_recipe_qa_setscene)
-NOTE: recipe sqlite3-3_3.54.1-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 531 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 532 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 533 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_spdx_setscene)
-NOTE: recipe bash-completion-2.18.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 535 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.4.bb:do_recipe_qa_setscene)
-NOTE: recipe zlib-1.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe bzip2-1.0.8-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe gdbm-1.26-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe bash-completion-2.18.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 537 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 539 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb:do_recipe_qa_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: Running task 1053 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_patch)
-NOTE: recipe libpam-1.7.3-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe xz-5.8.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 541 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 542 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_populate_sysroot_setscene)
-NOTE: recipe zstd-1.6.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libpam-1.7.3-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 546 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 547 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 548 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 549 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe xz-5.8.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe bash-completion-2.18.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_patch: Started
-NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe bash-completion-2.18.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libslirp-4.9.8-r0: task do_patch: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 552 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_recipe_qa_setscene)
-NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_package_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running task 1117 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_create_recipe_spdx)
-NOTE: recipe opkg-utils-0.7.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libslirp-4.9.8-r0: task do_create_recipe_spdx: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe openssl-4.1.0-r0: task do_package_setscene: Succeeded
-NOTE: Running setscene task 554 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 555 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 556 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_populate_sysroot_setscene)
-NOTE: recipe openssl-4.1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe openssl-4.1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 558 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_packagedata_setscene)
-NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 560 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_packagedata_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 561 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 562 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_recipe_qa_setscene)
-NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 565 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_packagedata_setscene)
-NOTE: Running setscene task 566 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 567 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_packagedata_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 568 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 569 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_populate_sysroot_setscene)
-NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 574 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 576 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 578 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 579 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_populate_sysroot_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 584 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 586 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_recipe_qa_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 588 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_recipe_qa_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Setscene tasks completed
-NOTE: Running task 1409 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.0.bb:do_packagedata)
-NOTE: Running task 1421 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_prepare_recipe_sysroot)
-NOTE: recipe openssl-4.1.0-r0: task do_packagedata: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe openssl-4.1.0-r0: task do_packagedata: Succeeded
-NOTE: recipe libslirp-4.9.8-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1448 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_configure)
-NOTE: recipe libslirp-4.9.8-r0: task do_configure: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_configure: Succeeded
-NOTE: Running task 1449 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_compile)
-NOTE: recipe libslirp-4.9.8-r0: task do_compile: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_compile: Succeeded
-NOTE: Running task 1450 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_install)
-NOTE: recipe libslirp-4.9.8-r0: task do_install: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_install: Succeeded
-NOTE: Running task 1451 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package)
-NOTE: Running task 1452 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_populate_sysroot)
-NOTE: recipe libslirp-4.9.8-r0: task do_package: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_populate_sysroot: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_populate_sysroot: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_populate_sysroot unihash changed to 0c6154f33eec64dfc7ef58abd37e9b16789af76306ed5e4552b0af9753491af2
-NOTE: Setscene tasks completed
-NOTE: recipe libslirp-4.9.8-r0: task do_package: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package unihash changed to d7777cc378374698482fedd56eb010c35be67d93a6253a09cc96cb86839a80a1
-NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_packagedata became valid
-NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package_qa became valid
-NOTE: Running setscene task 586 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package_qa_setscene)
-NOTE: recipe libslirp-4.9.8-r0: task do_package_qa_setscene: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_package_qa_setscene: Succeeded
-NOTE: Running setscene task 588 of 588 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_packagedata_setscene)
-NOTE: recipe libslirp-4.9.8-r0: task do_packagedata_setscene: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_packagedata_setscene: Succeeded
-NOTE: Setscene tasks completed
-NOTE: Running task 1454 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_create_spdx)
-NOTE: Running task 1455 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package_write_ipk)
-NOTE: Running task 1456 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package_write_deb)
-NOTE: Running task 1457 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package_write_rpm)
-NOTE: recipe libslirp-4.9.8-r0: task do_create_spdx: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_package_write_ipk: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_package_write_deb: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_package_write_rpm: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_create_spdx: Succeeded
-NOTE: Running task 1459 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_create_package_spdx)
-NOTE: recipe libslirp-4.9.8-r0: task do_create_package_spdx: Started
-NOTE: recipe libslirp-4.9.8-r0: task do_package_write_ipk: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package_write_ipk unihash changed to 5c0c4079d1748e050b244f8314e8d2815e3b3cd877364fbdec7a64a152476700
-NOTE: recipe libslirp-4.9.8-r0: task do_package_write_rpm: Succeeded
-NOTE: recipe libslirp-4.9.8-r0: task do_package_write_deb: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package_write_rpm unihash changed to 929e300fbd6060cb6ae851c9fd1c27ea19f12b966d7f53d4efc4c2295e84a293
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_package_write_deb unihash changed to 1b914c1a948a5332f5307d76eeae8fbcef7b0a74388d9a62f03d3378df843393
-NOTE: recipe libslirp-4.9.8-r0: task do_create_package_spdx: Succeeded
-NOTE: Running noexec task 1460 of 1460 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/slirp/libslirp_4.9.8.bb:do_build)
-NOTE: Tasks Summary: Attempted 1460 tasks of which 1442 didn't need to be rerun and all succeeded.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-
-Summary: There were 16 ERROR messages, returning a non-zero exit code.
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-src went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-dbg went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package libcrypto went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package libssl went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-conf went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-misc went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-ossl-module-legacy went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-ossl-module-fips went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-ptest went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-staticdev went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-dev went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-doc went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-locale went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl-bin went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: QA Issue: Package version for package openssl went backwards which would break package feeds (from 0:4.1.1-r0 to 0:4.1.0-r0) [version-going-backwards]
-ERROR: openssl-4.1.0-r0 do_packagedata_setscene: Fatal QA errors were found, failing task.
-
---===============0195913911265450204==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="libslirp-changelog.txt"
-
-## [4.9.8] - 2026-12-03
-### Security
-  - Always enable keep alive probing for half-closed connections #110 #86
-### Fixed
-
-  - Fix freeing buffers on slirp_remove_hostfwd/slirp_remove_hostxfwd.
-  - tcp_connect: Fix closing the listening socket #108
-
-[Unreleased]:
-https://gitlab.freedesktop.org/slirp/libslirp/compare/v4.9.8...master
-[4.9.8]: https://gitlab.freedesktop.org/slirp/libslirp/compare/v4.9.7...v4.9.8
-
---===============0195913911265450204==
+--===============3650272502049506903==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/libslirp: PV changed from "4.9.7" to "4.9.8"
-packages/x86-64-v3-poky-linux/libslirp: PKGV changed from 4.9.7 [default] to 4.9.8 [default]
-packages/x86-64-v3-poky-linux/libslirp: SRC_URI changed from "git://gitlab.freedesktop.org/slirp/libslirp.git;protocol=https;branch=stable-4.9;tag=v4.9.7" to "git://gitlab.freedesktop.org/slirp/libslirp.git;protocol=https;branch=master;tag=v4.9.8"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dbg: PV changed from "4.9.7" to "4.9.8"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dbg: PKGV changed from 4.9.7 [default] to 4.9.8 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dbg: PKGSIZE changed from 609128 to 609232 (+0%)
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dev: PV changed from "4.9.7" to "4.9.8"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dev: PKGV changed from 4.9.7 [default] to 4.9.8 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-doc: PV changed from "4.9.7" to "4.9.8"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-doc: PKGV changed from 4.9.7 [default] to 4.9.8 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-locale: PV changed from "4.9.7" to "4.9.8"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-locale: PKGV changed from 4.9.7 [default] to 4.9.8 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-src: PV changed from "4.9.7" to "4.9.8"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-src: PKGV changed from 4.9.7 [default] to 4.9.8 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-src: FILELIST: directory renamed /usr/src/debug/libslirp/4.9.7/src -> /usr/src/debug/libslirp/4.9.8/src
-packages/x86-64-v3-poky-linux/libslirp/libslirp-src: PKGSIZE changed from 607597 to 608881 (+0%)
-packages/x86-64-v3-poky-linux/libslirp/libslirp-staticdev: PV changed from "4.9.7" to "4.9.8"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-staticdev: PKGV changed from 4.9.7 [default] to 4.9.8 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp: PV changed from "4.9.7" to "4.9.8"
-packages/x86-64-v3-poky-linux/libslirp/libslirp: PKGV changed from 4.9.7 [default] to 4.9.8 [default]
+packages/all-poky-linux/autoconf-archive/autoconf-archive-doc: PKGV changed from 2024.10.16 [default] to 2026.11.11 [default]
+packages/all-poky-linux/autoconf-archive/autoconf-archive-doc: PKGSIZE changed from 1187439 to 1187640 (+0%)
+packages/all-poky-linux/autoconf-archive/autoconf-archive-doc: PV changed from "2024.10.16" to "2026.11.11"
+packages/all-poky-linux/autoconf-archive/autoconf-archive-src: PKGV changed from 2024.10.16 [default] to 2026.11.11 [default]
+packages/all-poky-linux/autoconf-archive/autoconf-archive-src: PV changed from "2024.10.16" to "2026.11.11"
+packages/all-poky-linux/autoconf-archive/autoconf-archive: PKGV changed from 2024.10.16 [default] to 2026.11.11 [default]
+packages/all-poky-linux/autoconf-archive/autoconf-archive: PKGSIZE changed from 2157884 to 2157319 (-0%)
+packages/all-poky-linux/autoconf-archive/autoconf-archive: PV changed from "2024.10.16" to "2026.11.11"
+packages/all-poky-linux/autoconf-archive: PKGV changed from 2024.10.16 [default] to 2026.11.11 [default]
+packages/all-poky-linux/autoconf-archive: SRC_URI changed from "https://ftpmirror.gnu.org//autoconf-archive/autoconf-archive-2024.10.16.tar.xz file://427e226a2fe3980388abffd6de25ed6b9591cce3.patch file://3a23daa3da0eb1a256fda631867e19345d5f6e3a.patch file://e25f8d9e3ead52f998535b86c763065c5b45cc59.patch" to "https://ftpmirror.gnu.org//autoconf-archive/autoconf-archive-2026.11.11.tar.xz"
+packages/all-poky-linux/autoconf-archive: PV changed from "2024.10.16" to "2026.11.11"
 
---===============0195913911265450204==--
+--===============3650272502049506903==--
