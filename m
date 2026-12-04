@@ -1,40 +1,41 @@
-Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3065.1796407244147951725
+Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3059.1796407240711017781
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:00:54 -0800
+ Fri, 04 Dec 2026 10:00:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=Jr/Duq+Q;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=NYzmYfPh;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a242375e27-f0132f25-f903-4189-a378-2316813444b2-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=QHtfRsJG;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=fU4Jrm3z;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a2423750c5-3aa75eea-c998-4313-aa5a-e94da3fe254c-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796407254;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=RAAWptKia/sUxkaB52Oc9hZUWR0iHOJk8jj63InHZ1M=;
-	b=Jr/Duq+QaYUnK6WFAqq8IjUwbyAEdBvhFRQjz/bOI3xMgfmBrLZhNBqm90lPkLco
-	Rj9PVBUSlnidmp54WqH2JXzXFG/Wb9CqRwSb3/thAUF0zV5eCCv8IhRhp8Ivdc+SPA9
-	pGafSjtGq/3fbLmWFxSicLPFQjwkfWGfbYgLP2AA=
+	t=1796407251;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=ZVfpYKHAfPt0ZLB9a7EJeXpm6+KMcSbnuFxnCNB2/lw=;
+	b=QHtfRsJGCe7AzdRQwB6GaSqyMUypsj6ODVdSTlirVK10mo7CRQRves2wFpWVwFOf
+	RvU2wHyx0JKpedU/ERx4hAC45c5IqIDBCkVcCA80aoaNfIyuQQs7aI6ph90o3/m3PZl
+	pTiC8nomZ0g1WVojKYJnRsSHEp8bbZLknBjPF/lA=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407254;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=RAAWptKia/sUxkaB52Oc9hZUWR0iHOJk8jj63InHZ1M=;
-	b=NYzmYfPhg4DBnDPmaMWbAlWaJn+hjOdB1ma/8tY8LzBIEUr0Dm57kcsFzEY7uuhp
-	Ey4+5Ww18ldBlqlz/M6wpvaafM0ThP2bjl3v0z96GP9vyA4n+4P6Dd5UxxHy9PWkk5+
-	0lwGrYRNeI/yl10yCmlKnolpaQM/L2lfN9L6aoDY=
-Content-Type: multipart/mixed; boundary="===============8716712664466518034=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407251;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=ZVfpYKHAfPt0ZLB9a7EJeXpm6+KMcSbnuFxnCNB2/lw=;
+	b=fU4Jrm3zKWEl++zeUHfCKYqg7f5ngDpEl8MQwUlgC4IUQ4ak+Y2AHmtcYuL1fW5E
+	IwfBO86mYy/9oPzQJrzT2qRha2RNCj+cQbWeXekPP4mYsa9b2U4o6IVDlFmApy47B/c
+	TOFhMt/YWTD4eI4UpwSkkzp9nqWT4ID4Niv2zyTQ=
+Content-Type: multipart/mixed; boundary="===============3414178636823200483=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] mpg123: upgrading to 1.34.1 SUCCEEDED
-Message-ID: <010101a242375e27-f0132f25-f903-4189-a378-2316813444b2-000000@us-west-2.amazonses.com>
-Date: Fri, 4 Dec 2026 18:00:54 +0000
+To: Kusuma Dirisala <kusuma.dirisala@windriver.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] gawk: upgrading to 5.4.2 SUCCEEDED
+Message-ID: <010101a2423750c5-3aa75eea-c998-4313-aa5a-e94da3fe254c-000000@us-west-2.amazonses.com>
+Date: Fri, 4 Dec 2026 18:00:51 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.33
+X-SES-Outgoing: 2026.12.04-54.240.27.23
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252080
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:56 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252067
 
---===============8716712664466518034==
+--===============3414178636823200483==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *mpg123* to *1.34.1* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *gawk* to *5.4.2* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-mpg123-upgrade-1.33.7-1.34.1.patch
+    - apply the patch: git am 0001-gawk-upgrade-5.4.1-5.4.2.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,264 +64,371 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 6f25a8ed5ff4ab30c79fad782198a007d24945d4 Mon Sep 17 00:00:00 2001
+From 9352e42603773bfb2557810bab93303aeaf78fd7 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 16:29:54 +0000
-Subject: [PATCH] mpg123: upgrade 1.33.7 -> 1.34.1
+Date: Fri, 4 Dec 2026 15:23:13 +0000
+Subject: [PATCH] gawk: upgrade 5.4.1 -> 5.4.2
 
-1.34.1
-------
-- compat: build fix on win32 without unistd.h (stray define, sorry)
+Unrelated:
 
-1.34.0
-------
-- ports/cmake:
--- now versioned library files (github PR 24 by madebr)
-   This raises the minimum CMake version to 3.27.
--- Fix asm alignment detection on Windows ARM (github PR 25 by mstorsjo).
--- More fixup of ARM building on Windows (github PR 26 by mstorsjo).
-- fmt123.h: Check for obviously invalid encoding in MPG123_ENC_SIZE()
-  via the MPG123_ENC_ANY mask.
-- libmpg123:
--- Also parse UFID and include it among TXXX fields in
-   mpg123_id3v2.extra with description = owner and text = hex-encoded bytes
-   (bug 384).
--- Parse ID3v2 URL frames (W...) and put them into mpg123_id3v2.text (bug 384).
--- Parse ID3v2 WXXX and put it into mpg123_id3v2.extra (bug 384).
--- Parse ID3v2 MCID and put it into mpg123_id3v2.text (bug 384).
--- Move USLT from .text into .extra, where it belongs. Entries in .text
-   are supposed to be unique on frame ID.
-- mpg123-id3dump: Ignore language and descript for text frames printout, add
-  language to extra, where it belongs (depending on frame). Avoids lots of
-  unnecessary "language()". Fixed text frames never show description nor
-  language, extra texts and comments always show them.
-- out123: Report filter setup for --verbose.
-- compat: use _read and _write for MSVCRT to silence compiler warnings
+Remove memory status from arrdbg.ok* results. The numbers
+will vary.
 
-1.33.8
-------
-- libmpg123:
--- avoid possibly dangerous runtime NEON check on ARM where
-   NEON code generation is active or the auxval hwcaps are available
-   (Linux, Android), or Win32 API tells us that NEON is there.
-   See bug 394). Not the full fix for the general case yet.
--- DLL-export off_t wrappers regardless of build system by ensuring
-   MPG123_EXPORT on wrapper definitions (bug 395).
--- Fixes around handling of mixed blocks and intensity stereo. This includes
-   an invalid read in mpg123_moreinfo usage, which is a normally inactive
-   feature for the mp3x frame analyzer. The decoder is now theoretically
-   more correct, fixing long-standing inaccuracies in layer III decoding, but
-   no real-world encoded files have been found which would be affected by
-   this. Synthetic fuzzer files are what we got. The moreinfo extraction
-   got also a bit more useful due to some reworking for applying the fixes.
-   (private report from A. Leidinger)
--- Catch overflows inside the mpg123 handle for layer III when accessing
-   gainpow2. (bug 396)
--- Be nice to the C compiler and define layer I scale_index as 1D like
-   it is accessed. (bug 396)
-- libsyn123: Also DLL-export off_t wrappers (bug 395).
+Clean up running tests from a different build directory.
+Unrelated:
+Unrelated:
+Unrelated:
+
+Refactor use of checkmany.sh in order to be able to add
+z/OS tests.
+
+Move the *-mpfr.ok files to be *.ok-mpfr so that checkmany.sh
+can be used with them.  Or at least as much as possible.
+
+Simplify handling tests with multiple OK files.
 ---
- .../mpg123/{mpg123_1.33.7.bb => mpg123_1.34.1.bb}               | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-multimedia/mpg123/{mpg123_1.33.7.bb => mpg123_1.34.1.bb} (96%)
+ ...gure.ac-re-enable-disabled-printf-features.patch |  8 ++++----
+ ...id-undefined-behavior-converting-out-of-ra.patch | 13 +++++--------
+ .../gawk/{gawk_5.4.1.bb => gawk_5.4.2.bb}           |  2 +-
+ 3 files changed, 10 insertions(+), 13 deletions(-)
+ rename meta/recipes-extended/gawk/{gawk_5.4.1.bb => gawk_5.4.2.bb} (98%)
 
-diff --git a/meta/recipes-multimedia/mpg123/mpg123_1.33.7.bb b/meta/recipes-multimedia/mpg123/mpg123_1.34.1.bb
-similarity index 96%
-rename from meta/recipes-multimedia/mpg123/mpg123_1.33.7.bb
-rename to meta/recipes-multimedia/mpg123/mpg123_1.34.1.bb
-index 002c4f1cc6..f5f977c4ed 100644
---- a/meta/recipes-multimedia/mpg123/mpg123_1.33.7.bb
-+++ b/meta/recipes-multimedia/mpg123/mpg123_1.34.1.bb
-@@ -10,7 +10,7 @@ LICENSE = "LGPL-2.1-only"
- LIC_FILES_CHKSUM = "file://COPYING;md5=e7b9c15fcfb986abb4cc5e8400a24169"
+diff --git a/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch b/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
+index 882edca112..697b78499a 100644
+--- a/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
++++ b/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
+@@ -1,4 +1,4 @@
+-From 53808cbdab1d12c99a4fbadf4ea134b98664e8c7 Mon Sep 17 00:00:00 2001
++From 5f019690e4f723b9250a82f77f3c4888944ac494 Mon Sep 17 00:00:00 2001
+ From: Alexander Kanavin <alex@linutronix.de>
+ Date: Fri, 22 Nov 2024 12:13:58 +0100
+ Subject: [PATCH] configure.ac: re-enable disabled printf features
+@@ -12,10 +12,10 @@ Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+  1 file changed, 2 insertions(+), 2 deletions(-)
  
- SRC_URI = "https://www.mpg123.de/download/${BP}.tar.bz2"
--SRC_URI[sha256sum] = "31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee"
-+SRC_URI[sha256sum] = "e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad"
+ diff --git a/configure.ac b/configure.ac
+-index 471fbc1..d7d173a 100644
++index 77a12b8..6cd5f50 100644
+ --- a/configure.ac
+ +++ b/configure.ac
+-@@ -402,7 +402,7 @@ int main()
++@@ -397,7 +397,7 @@ int main()
+  ])],
+  	has_f_format=yes,
+  	has_f_format=no,
+@@ -24,7 +24,7 @@ index 471fbc1..d7d173a 100644
+  )
+  if test "$has_f_format" = yes
+  then
+-@@ -431,7 +431,7 @@ int main()
++@@ -426,7 +426,7 @@ int main()
+  ])],
+  	has_a_format=yes,
+  	has_a_format=no,
+diff --git a/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch b/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
+index 1a6f4fa369..9b34518155 100644
+--- a/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
++++ b/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
+@@ -1,4 +1,4 @@
+-From e00db6a8ee76f2618f38c0dde477cb111fb0df41 Mon Sep 17 00:00:00 2001
++From ad870ae0dd773aef358ad004befbdef920bfb836 Mon Sep 17 00:00:00 2001
+ From: Khem Raj <khem.raj@oss.qualcomm.com>
+ Date: Fri, 16 Oct 2026 08:14:03 +0000
+ Subject: [PATCH] printf: Avoid undefined behavior converting out of range
+@@ -22,13 +22,13 @@ Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+  1 file changed, 12 insertions(+), 17 deletions(-)
  
- UPSTREAM_CHECK_REGEX = "mpg123-(?P<pver>\d+(\.\d+)+)\.tar"
+ diff --git a/printf.c b/printf.c
+-index 0264692..dd80b80 100644
++index 0264692..28463e6 100644
+ --- a/printf.c
+ +++ b/printf.c
+ @@ -925,26 +925,21 @@ format_integer_digits(NODE *arg, struct flags *flags, bool *used_float)
+  		// octal or hex or unsigned decimal
+  		chbuf = (flags->format == 'X' ? Uchbuf : lchbuf);
+-
++ 
+ -		if (tmpval < 0) {
+ -			uval = (uintmax_t) (intmax_t) tmpval;
+ -			if ((AWKNUM)(intmax_t)uval != double_to_int(tmpval)) {
+@@ -50,12 +50,12 @@ index 0264692..dd80b80 100644
+ +			flags->format = 'g';
+ +			free((void *) buf);
+ +			*used_float = true;
+-
++ 
+ -				return format_float(arg, flags);
+ -			}
+ +			return format_float(arg, flags);
+  		}
+-
++ 
+ +		if (tmpval < 0)
+ +			uval = (uintmax_t) (intmax_t) tmpval;
+ +		else
+@@ -64,6 +64,3 @@ index 0264692..dd80b80 100644
+  		// generate the digits backwards.
+  		do {
+  			if (cp >= buf + buflen)
+---
+-2.43.0
+-
+diff --git a/meta/recipes-extended/gawk/gawk_5.4.1.bb b/meta/recipes-extended/gawk/gawk_5.4.2.bb
+similarity index 98%
+rename from meta/recipes-extended/gawk/gawk_5.4.1.bb
+rename to meta/recipes-extended/gawk/gawk_5.4.2.bb
+index d1a5114a4d..7b3ad41fd5 100644
+--- a/meta/recipes-extended/gawk/gawk_5.4.1.bb
++++ b/meta/recipes-extended/gawk/gawk_5.4.2.bb
+@@ -31,7 +31,7 @@ SRC_URI = "${GNU_MIRROR}/gawk/gawk-${PV}.tar.xz \
+            file://0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch \
+            "
+ 
+-SRC_URI[sha256sum] = "07f6f7342b7febe4313fc2c2542ad93d64fe20ad8717200109f105a826f5fd37"
++SRC_URI[sha256sum] = "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a"
+ 
+ inherit autotools gettext texinfo update-alternatives
  
 -- 
 2.47.1
 
 
---===============8716712664466518034==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="mpg123-changelog.txt"
-
-1.34.1
-------
-- compat: build fix on win32 without unistd.h (stray define, sorry)
-
-1.34.0
-------
-- ports/cmake:
--- now versioned library files (github PR 24 by madebr)
-   This raises the minimum CMake version to 3.27.
--- Fix asm alignment detection on Windows ARM (github PR 25 by mstorsjo).
--- More fixup of ARM building on Windows (github PR 26 by mstorsjo).
-- fmt123.h: Check for obviously invalid encoding in MPG123_ENC_SIZE()
-  via the MPG123_ENC_ANY mask.
-- libmpg123:
--- Also parse UFID and include it among TXXX fields in
-   mpg123_id3v2.extra with description = owner and text = hex-encoded bytes
-   (bug 384).
--- Parse ID3v2 URL frames (W...) and put them into mpg123_id3v2.text (bug 384).
--- Parse ID3v2 WXXX and put it into mpg123_id3v2.extra (bug 384).
--- Parse ID3v2 MCID and put it into mpg123_id3v2.text (bug 384).
--- Move USLT from .text into .extra, where it belongs. Entries in .text
-   are supposed to be unique on frame ID.
-- mpg123-id3dump: Ignore language and descript for text frames printout, add
-  language to extra, where it belongs (depending on frame). Avoids lots of
-  unnecessary "language()". Fixed text frames never show description nor
-  language, extra texts and comments always show them.
-- out123: Report filter setup for --verbose.
-- compat: use _read and _write for MSVCRT to silence compiler warnings
-
-1.33.8
-------
-- libmpg123:
--- avoid possibly dangerous runtime NEON check on ARM where
-   NEON code generation is active or the auxval hwcaps are available
-   (Linux, Android), or Win32 API tells us that NEON is there.
-   See bug 394). Not the full fix for the general case yet.
--- DLL-export off_t wrappers regardless of build system by ensuring
-   MPG123_EXPORT on wrapper definitions (bug 395).
--- Fixes around handling of mixed blocks and intensity stereo. This includes
-   an invalid read in mpg123_moreinfo usage, which is a normally inactive
-   feature for the mp3x frame analyzer. The decoder is now theoretically
-   more correct, fixing long-standing inaccuracies in layer III decoding, but
-   no real-world encoded files have been found which would be affected by
-   this. Synthetic fuzzer files are what we got. The moreinfo extraction
-   got also a bit more useful due to some reworking for applying the fixes.
-   (private report from A. Leidinger)
--- Catch overflows inside the mpg123 handle for layer III when accessing
-   gainpow2. (bug 396)
--- Be nice to the C compiler and define layer I scale_index as 1D like
-   it is accessed. (bug 396)
-- libsyn123: Also DLL-export off_t wrappers (bug 395).
-
---===============8716712664466518034==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-mpg123-upgrade-1.33.7-1.34.1.patch"
-
-RnJvbSA2ZjI1YThlZDVmZjRhYjMwYzc5ZmFkNzgyMTk4YTAwN2QyNDk0NWQ0IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxNjoyOTo1NCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIG1w
-ZzEyMzogdXBncmFkZSAxLjMzLjcgLT4gMS4zNC4xCgoxLjM0LjEKLS0tLS0tCi0gY29tcGF0OiBi
-dWlsZCBmaXggb24gd2luMzIgd2l0aG91dCB1bmlzdGQuaCAoc3RyYXkgZGVmaW5lLCBzb3JyeSkK
-CjEuMzQuMAotLS0tLS0KLSBwb3J0cy9jbWFrZToKLS0gbm93IHZlcnNpb25lZCBsaWJyYXJ5IGZp
-bGVzIChnaXRodWIgUFIgMjQgYnkgbWFkZWJyKQogICBUaGlzIHJhaXNlcyB0aGUgbWluaW11bSBD
-TWFrZSB2ZXJzaW9uIHRvIDMuMjcuCi0tIEZpeCBhc20gYWxpZ25tZW50IGRldGVjdGlvbiBvbiBX
-aW5kb3dzIEFSTSAoZ2l0aHViIFBSIDI1IGJ5IG1zdG9yc2pvKS4KLS0gTW9yZSBmaXh1cCBvZiBB
-Uk0gYnVpbGRpbmcgb24gV2luZG93cyAoZ2l0aHViIFBSIDI2IGJ5IG1zdG9yc2pvKS4KLSBmbXQx
-MjMuaDogQ2hlY2sgZm9yIG9idmlvdXNseSBpbnZhbGlkIGVuY29kaW5nIGluIE1QRzEyM19FTkNf
-U0laRSgpCiAgdmlhIHRoZSBNUEcxMjNfRU5DX0FOWSBtYXNrLgotIGxpYm1wZzEyMzoKLS0gQWxz
-byBwYXJzZSBVRklEIGFuZCBpbmNsdWRlIGl0IGFtb25nIFRYWFggZmllbGRzIGluCiAgIG1wZzEy
-M19pZDN2Mi5leHRyYSB3aXRoIGRlc2NyaXB0aW9uID0gb3duZXIgYW5kIHRleHQgPSBoZXgtZW5j
-b2RlZCBieXRlcwogICAoYnVnIDM4NCkuCi0tIFBhcnNlIElEM3YyIFVSTCBmcmFtZXMgKFcuLi4p
-IGFuZCBwdXQgdGhlbSBpbnRvIG1wZzEyM19pZDN2Mi50ZXh0IChidWcgMzg0KS4KLS0gUGFyc2Ug
-SUQzdjIgV1hYWCBhbmQgcHV0IGl0IGludG8gbXBnMTIzX2lkM3YyLmV4dHJhIChidWcgMzg0KS4K
-LS0gUGFyc2UgSUQzdjIgTUNJRCBhbmQgcHV0IGl0IGludG8gbXBnMTIzX2lkM3YyLnRleHQgKGJ1
-ZyAzODQpLgotLSBNb3ZlIFVTTFQgZnJvbSAudGV4dCBpbnRvIC5leHRyYSwgd2hlcmUgaXQgYmVs
-b25ncy4gRW50cmllcyBpbiAudGV4dAogICBhcmUgc3VwcG9zZWQgdG8gYmUgdW5pcXVlIG9uIGZy
-YW1lIElELgotIG1wZzEyMy1pZDNkdW1wOiBJZ25vcmUgbGFuZ3VhZ2UgYW5kIGRlc2NyaXB0IGZv
-ciB0ZXh0IGZyYW1lcyBwcmludG91dCwgYWRkCiAgbGFuZ3VhZ2UgdG8gZXh0cmEsIHdoZXJlIGl0
-IGJlbG9uZ3MgKGRlcGVuZGluZyBvbiBmcmFtZSkuIEF2b2lkcyBsb3RzIG9mCiAgdW5uZWNlc3Nh
-cnkgImxhbmd1YWdlKCkiLiBGaXhlZCB0ZXh0IGZyYW1lcyBuZXZlciBzaG93IGRlc2NyaXB0aW9u
-IG5vcgogIGxhbmd1YWdlLCBleHRyYSB0ZXh0cyBhbmQgY29tbWVudHMgYWx3YXlzIHNob3cgdGhl
-bS4KLSBvdXQxMjM6IFJlcG9ydCBmaWx0ZXIgc2V0dXAgZm9yIC0tdmVyYm9zZS4KLSBjb21wYXQ6
-IHVzZSBfcmVhZCBhbmQgX3dyaXRlIGZvciBNU1ZDUlQgdG8gc2lsZW5jZSBjb21waWxlciB3YXJu
-aW5ncwoKMS4zMy44Ci0tLS0tLQotIGxpYm1wZzEyMzoKLS0gYXZvaWQgcG9zc2libHkgZGFuZ2Vy
-b3VzIHJ1bnRpbWUgTkVPTiBjaGVjayBvbiBBUk0gd2hlcmUKICAgTkVPTiBjb2RlIGdlbmVyYXRp
-b24gaXMgYWN0aXZlIG9yIHRoZSBhdXh2YWwgaHdjYXBzIGFyZSBhdmFpbGFibGUKICAgKExpbnV4
-LCBBbmRyb2lkKSwgb3IgV2luMzIgQVBJIHRlbGxzIHVzIHRoYXQgTkVPTiBpcyB0aGVyZS4KICAg
-U2VlIGJ1ZyAzOTQpLiBOb3QgdGhlIGZ1bGwgZml4IGZvciB0aGUgZ2VuZXJhbCBjYXNlIHlldC4K
-LS0gRExMLWV4cG9ydCBvZmZfdCB3cmFwcGVycyByZWdhcmRsZXNzIG9mIGJ1aWxkIHN5c3RlbSBi
-eSBlbnN1cmluZwogICBNUEcxMjNfRVhQT1JUIG9uIHdyYXBwZXIgZGVmaW5pdGlvbnMgKGJ1ZyAz
-OTUpLgotLSBGaXhlcyBhcm91bmQgaGFuZGxpbmcgb2YgbWl4ZWQgYmxvY2tzIGFuZCBpbnRlbnNp
-dHkgc3RlcmVvLiBUaGlzIGluY2x1ZGVzCiAgIGFuIGludmFsaWQgcmVhZCBpbiBtcGcxMjNfbW9y
-ZWluZm8gdXNhZ2UsIHdoaWNoIGlzIGEgbm9ybWFsbHkgaW5hY3RpdmUKICAgZmVhdHVyZSBmb3Ig
-dGhlIG1wM3ggZnJhbWUgYW5hbHl6ZXIuIFRoZSBkZWNvZGVyIGlzIG5vdyB0aGVvcmV0aWNhbGx5
-CiAgIG1vcmUgY29ycmVjdCwgZml4aW5nIGxvbmctc3RhbmRpbmcgaW5hY2N1cmFjaWVzIGluIGxh
-eWVyIElJSSBkZWNvZGluZywgYnV0CiAgIG5vIHJlYWwtd29ybGQgZW5jb2RlZCBmaWxlcyBoYXZl
-IGJlZW4gZm91bmQgd2hpY2ggd291bGQgYmUgYWZmZWN0ZWQgYnkKICAgdGhpcy4gU3ludGhldGlj
-IGZ1enplciBmaWxlcyBhcmUgd2hhdCB3ZSBnb3QuIFRoZSBtb3JlaW5mbyBleHRyYWN0aW9uCiAg
-IGdvdCBhbHNvIGEgYml0IG1vcmUgdXNlZnVsIGR1ZSB0byBzb21lIHJld29ya2luZyBmb3IgYXBw
-bHlpbmcgdGhlIGZpeGVzLgogICAocHJpdmF0ZSByZXBvcnQgZnJvbSBBLiBMZWlkaW5nZXIpCi0t
-IENhdGNoIG92ZXJmbG93cyBpbnNpZGUgdGhlIG1wZzEyMyBoYW5kbGUgZm9yIGxheWVyIElJSSB3
-aGVuIGFjY2Vzc2luZwogICBnYWlucG93Mi4gKGJ1ZyAzOTYpCi0tIEJlIG5pY2UgdG8gdGhlIEMg
-Y29tcGlsZXIgYW5kIGRlZmluZSBsYXllciBJIHNjYWxlX2luZGV4IGFzIDFEIGxpa2UKICAgaXQg
-aXMgYWNjZXNzZWQuIChidWcgMzk2KQotIGxpYnN5bjEyMzogQWxzbyBETEwtZXhwb3J0IG9mZl90
-IHdyYXBwZXJzIChidWcgMzk1KS4KLS0tCiAuLi4vbXBnMTIzL3ttcGcxMjNfMS4zMy43LmJiID0+
-IG1wZzEyM18xLjM0LjEuYmJ9ICAgICAgICAgICAgICAgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwg
-MSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtbXVsdGlt
-ZWRpYS9tcGcxMjMve21wZzEyM18xLjMzLjcuYmIgPT4gbXBnMTIzXzEuMzQuMS5iYn0gKDk2JSkK
-CmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9tcGcxMjMvbXBnMTIzXzEuMzMu
-Ny5iYiBiL21ldGEvcmVjaXBlcy1tdWx0aW1lZGlhL21wZzEyMy9tcGcxMjNfMS4zNC4xLmJiCnNp
-bWlsYXJpdHkgaW5kZXggOTYlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1tdWx0aW1lZGlhL21w
-ZzEyMy9tcGcxMjNfMS4zMy43LmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9t
-cGcxMjMvbXBnMTIzXzEuMzQuMS5iYgppbmRleCAwMDJjNGYxY2M2Li5mNWY5NzdjNGVkIDEwMDY0
-NAotLS0gYS9tZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9tcGcxMjMvbXBnMTIzXzEuMzMuNy5iYgor
-KysgYi9tZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9tcGcxMjMvbXBnMTIzXzEuMzQuMS5iYgpAQCAt
-MTAsNyArMTAsNyBAQCBMSUNFTlNFID0gIkxHUEwtMi4xLW9ubHkiCiBMSUNfRklMRVNfQ0hLU1VN
-ID0gImZpbGU6Ly9DT1BZSU5HO21kNT1lN2I5YzE1ZmNmYjk4NmFiYjRjYzVlODQwMGEyNDE2OSIK
-IAogU1JDX1VSSSA9ICJodHRwczovL3d3dy5tcGcxMjMuZGUvZG93bmxvYWQvJHtCUH0udGFyLmJ6
-MiIKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICIzMWQwZTM1YTRjYTU2N2VjOWI1ZWJkYTZjMzA2MmJi
-NDQzNWQ2ZDNlYWNkNmVmMGQ5NWNhZGQ3ODU0ZGMwM2VlIgorU1JDX1VSSVtzaGEyNTZzdW1dID0g
-ImU5NmZmMTk3OGE2MDUxMWZhMmUyM2MwNmJjZDA1NmQ4MWY1N2UyYTExZGU3ZDNkY2JiYWNhNzE5
-NzVmY2IwYWQiCiAKIFVQU1RSRUFNX0NIRUNLX1JFR0VYID0gIm1wZzEyMy0oP1A8cHZlcj5cZCso
-XC5cZCspKylcLnRhciIKIAotLSAKMi40Ny4xCgo=
-
---===============8716712664466518034==
+--===============3414178636823200483==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/mpg123: SRC_URI changed from "https://www.mpg123.de/download/mpg123-1.33.7.tar.bz2" to "https://www.mpg123.de/download/mpg123-1.34.1.tar.bz2"
-packages/x86-64-v3-poky-linux/mpg123: PKGV changed from 1.33.7 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123: PV changed from "1.33.7" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dbg: PKGSIZE changed from 2632440 to 2649480 (+1%)
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dbg: FILELIST: removed "/usr/lib/.debug/libmpg123.so.0.49.4", added "/usr/lib/.debug/libmpg123.so.0.50.4"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dbg: PKGV changed from 1.33.7 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dbg: PV changed from "1.33.7" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dev: PKGSIZE changed from 197706 to 198471 (+0%)
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dev: PKGV changed from 1.33.7 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dev: PV changed from "1.33.7" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-doc: PKGV changed from 1.33.7 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-doc: PV changed from "1.33.7" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-locale: PKGV changed from 1.33.7 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-locale: PV changed from "1.33.7" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-src: PKGSIZE changed from 1928877 to 1940253 (+1%)
-packages/x86-64-v3-poky-linux/mpg123/mpg123-src: FILELIST: directory renamed /usr/src/debug/mpg123/1.33.7/src/common -> /usr/src/debug/mpg123/1.34.1/src/common, directory renamed /usr/src/debug/mpg123/1.33.7/src -> /usr/src/debug/mpg123/1.34.1/src, directory renamed /usr/src/debug/mpg123/1.33.7/src/include -> /usr/src/debug/mpg123/1.34.1/src/include, directory renamed /usr/src/debug/mpg123/1.33.7/src/libmpg123 -> /usr/src/debug/mpg123/1.34.1/src/libmpg123, directory renamed /usr/src/debug/mpg123/1.33.7/src/libout123 -> /usr/src/debug/mpg123/1.34.1/src/libout123, directory renamed /usr/src/debug/mpg123/1.33.7/src/libsyn123 -> /usr/src/debug/mpg123/1.34.1/src/libsyn123, directory renamed /usr/src/debug/mpg123/1.33.7/src/libout123/modules -> /usr/src/debug/mpg123/1.34.1/src/libout123/modules, directory renamed /usr/src/debug/mpg123/1.33.7/src/compat -> /usr/src/debug/mpg123/1.34.1/src/compat
-packages/x86-64-v3-poky-linux/mpg123/mpg123-src: PKGV changed from 1.33.7 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-src: PV changed from "1.33.7" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-staticdev: PKGV changed from 1.33.7 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-staticdev: PV changed from "1.33.7" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123: FILELIST: removed "/usr/lib/libmpg123.so.0.49.4", added "/usr/lib/libmpg123.so.0.50.4"
-packages/x86-64-v3-poky-linux/mpg123/mpg123: PKGV changed from 1.33.7 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123: PV changed from "1.33.7" to "1.34.1"
-Changes to packages/x86-64-v3-poky-linux/mpg123 (sysroot):
-  /usr/lib/libmpg123.so.0 changed symlink target from libmpg123.so.0.49.4 to libmpg123.so.0.50.4
-  /usr/lib/libmpg123.so changed symlink target from libmpg123.so.0.49.4 to libmpg123.so.0.50.4
-  /usr/lib/libmpg123.so.0.49.4 moved to /usr/lib/libmpg123.so.0.50.4
+packages/x86-64-v3-poky-linux/gawk/gawk-dbg: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-dbg: PKGSIZE changed from 3616984 to 3642448 (+1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-dbg: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-dev: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-dev: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-doc: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-doc: PKGSIZE changed from 2518754 to 2508305 (-0%)
+packages/x86-64-v3-poky-linux/gawk/gawk-doc: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-gawkbug: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-gawkbug: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ar: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ar: PKGSIZE changed from 107223 to 106606 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ar: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-bg: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-bg: PKGSIZE changed from 128056 to 127325 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-bg: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-de: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-de: PKGSIZE changed from 98839 to 98261 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-de: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-es: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-es: PKGSIZE changed from 97735 to 97194 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-es: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-fr: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-fr: PKGSIZE changed from 99076 to 98498 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-fr: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-he: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-he: PKGSIZE changed from 86827 to 86330 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-he: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-id: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-id: PKGSIZE changed from 93278 to 92748 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-id: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-it: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-it: PKGSIZE changed from 95333 to 95504 (+0%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-it: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ka: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ka: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ko: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ko: PKGSIZE changed from 102621 to 102009 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ko: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-nl: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-nl: PKGSIZE changed from 77277 to 76807 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-nl: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pl: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pl: PKGSIZE changed from 96733 to 96112 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pl: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pt-br: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pt-br: PKGSIZE changed from 84649 to 84101 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pt-br: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pt: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pt: PKGSIZE changed from 93683 to 93153 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-pt: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ro: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ro: PKGSIZE changed from 99851 to 99284 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-ro: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-sr: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-sr: PKGSIZE changed from 119300 to 119604 (+0%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-sr: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-sv: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-sv: PKGSIZE changed from 94647 to 94115 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-sv: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-tr: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-tr: PKGSIZE changed from 88725 to 88191 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-tr: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-uk: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-uk: PKGSIZE changed from 122991 to 122264 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-uk: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-zh-cn: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-zh-cn: PKGSIZE changed from 85361 to 84800 (-1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-locale-zh-cn: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-ptest: FILELIST: removed "/usr/lib/gawk/ptest/test/arraytype-mpfr.ok /usr/lib/gawk/ptest/test/fnarydel-mpfr.ok /usr/lib/gawk/ptest/test/rand-mpfr.ok /usr/lib/gawk/ptest/test/fnparydl-mpfr.ok /usr/lib/gawk/ptest/test/asortsymtab-mpfr.ok /usr/lib/gawk/ptest/test/numrange-mpfr.ok /usr/lib/gawk/ptest/test/printf-corners-mpfr.ok", added "/usr/lib/gawk/ptest/test/case-check.ok-zos /usr/lib/gawk/ptest/test/greek-8bit.ok2 /usr/lib/gawk/ptest/test/printhuge.ok-zos /usr/lib/gawk/ptest/test/wideidx2.ok-zos /usr/lib/gawk/ptest/test/widesub2.ok-zos /usr/lib/gawk/ptest/test/ignrcas2.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin9.ok /usr/lib/gawk/ptest/test/mbprintf5.awk /usr/lib/gawk/ptest/test/widesub3.ok-zos /usr/lib/gawk/ptest/test/greek-utf.ok-zos /usr/lib/gawk/ptest/test/mbprintf5.ok /usr/lib/gawk/ptest/test/hexfloat.ok-zos /usr/lib/gawk/ptest/test/rri1.ok-zos /usr/lib/gawk/ptest/test/nlstringtest.ok /usr/lib/gawk/ptest/test/nlstringtest.po /usr/lib/g
+ awk/ptest/test/concat4.ok-zos /usr/lib/gawk/ptest/test/sortfor.ok-zos /usr/lib/gawk/ptest/test/subi18n.ok-zos /usr/lib/gawk/ptest/test/symtab1.ok-zos /usr/lib/gawk/ptest/test/aasorti.ok-zos /usr/lib/gawk/ptest/test/elemnew7.awk /usr/lib/gawk/ptest/test/wideidx.ok-zos /usr/lib/gawk/ptest/test/widesub.ok-zos /usr/lib/gawk/ptest/test/numrange.ok-mpfr /usr/lib/gawk/ptest/test/indirectbuiltin7.ok /usr/lib/gawk/ptest/test/case-check.ok /usr/lib/gawk/ptest/test/sortu.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin10.ok /usr/lib/gawk/ptest/test/negexp2.awk /usr/lib/gawk/ptest/test/dfamb1.ok-zos /usr/lib/gawk/ptest/test/reint2.ok-zos /usr/lib/gawk/ptest/test/rand.ok-mpfr /usr/lib/gawk/ptest/test/nonfatal2.ok-zos /usr/lib/gawk/ptest/test/fnarydel.ok-mpfr /usr/lib/gawk/ptest/test/fnparydl.ok-mpfr /usr/lib/gawk/ptest/test/getlndir.ok-zos /usr/lib/gawk/ptest/test/printf-corners.ok-zos /usr/lib/gawk/ptest/test/forcenum.ok-zos /usr/lib/gawk/ptest/test/gsubnulli18n.ok-zos /usr/lib/gawk/ptest/test/n
+ lstringtest.awk /usr/lib/gawk/ptest/test/symtab13.ok /usr/lib/gawk/ptest/test/dbugarray4.ok-zos /usr/lib/gawk/ptest/test/unicode1.ok-zos /usr/lib/gawk/ptest/test/sigpipe1.ok-zos /usr/lib/gawk/ptest/test/symtab11.ok-zos /usr/lib/gawk/ptest/test/case-check.awk /usr/lib/gawk/ptest/test/inf-nan-torture.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin9.awk /usr/lib/gawk/ptest/test/nlstringtest.ok-nogettext /usr/lib/gawk/ptest/test/cmdlinefsbacknl2.ok-zos /usr/lib/gawk/ptest/test/exit.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin8.awk /usr/lib/gawk/ptest/test/indirectbuiltin7.awk /usr/lib/gawk/ptest/test/greek-8bit.ok /usr/lib/gawk/ptest/test/negexp2.ok-zos /usr/lib/gawk/ptest/test/double1.ok-zos /usr/lib/gawk/ptest/test/double2.ok-zos /usr/lib/gawk/ptest/test/greek-8bit.awk /usr/lib/gawk/ptest/test/arraytype.ok-mpfr /usr/lib/gawk/ptest/test/regexpbad.ok-zos /usr/lib/gawk/ptest/test/elemnew4.ok-zos /usr/lib/gawk/ptest/test/asortsymtab.ok-mpfr /usr/lib/gawk/ptest/test/case-check.ok2 /usr/
+ lib/gawk/ptest/test/case-check.ok3 /usr/lib/gawk/ptest/test/arraysort.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin8.ok /usr/lib/gawk/ptest/test/widesub4.ok-zos /usr/lib/gawk/ptest/test/numrange.ok-zos /usr/lib/gawk/ptest/test/regrange.ok-zos /usr/lib/gawk/ptest/test/posix-inf.ok-zos /usr/lib/gawk/ptest/test/elemnew7.ok /usr/lib/gawk/ptest/test/mbprintf5.in /usr/lib/gawk/ptest/test/negexp2.ok /usr/lib/gawk/ptest/test/greek-equiv.ok-zos /usr/lib/gawk/ptest/test/subamp.ok-zos /usr/lib/gawk/ptest/test/aasort.ok-zos /usr/lib/gawk/ptest/test/printf-corners.ok-mpfr /usr/lib/gawk/ptest/test/posix_compare.ok-zos /usr/lib/gawk/ptest/test/symtab13.awk /usr/lib/gawk/ptest/test/gsubtst5.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin10.awk"
+packages/x86-64-v3-poky-linux/gawk/gawk-ptest: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-ptest: PKGSIZE changed from 1430259 to 1457185 (+2%)
+packages/x86-64-v3-poky-linux/gawk/gawk-ptest: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-src: FILELIST: directory renamed /usr/src/debug/gawk/5.4.1/support/malloc -> /usr/src/debug/gawk/5.4.2/support/malloc, directory renamed /usr/src/debug/gawk/5.4.1/extension -> /usr/src/debug/gawk/5.4.2/extension, directory renamed /usr/src/debug/gawk/5.4.1/posix -> /usr/src/debug/gawk/5.4.2/posix, directory renamed /usr/src/debug/gawk/5.4.1/awklib -> /usr/src/debug/gawk/5.4.2/awklib, directory renamed /usr/src/debug/gawk/5.4.1/support -> /usr/src/debug/gawk/5.4.2/support, directory renamed /usr/src/debug/gawk/5.4.1 -> /usr/src/debug/gawk/5.4.2
+packages/x86-64-v3-poky-linux/gawk/gawk-src: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-src: PKGSIZE changed from 2722174 to 2736166 (+1%)
+packages/x86-64-v3-poky-linux/gawk/gawk-src: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk-staticdev: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk-staticdev: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk: FILELIST: removed "/usr/bin/gawk-5.4.1", added "/usr/share/awk/gensub2.awk /usr/bin/gawk-5.4.2"
+packages/x86-64-v3-poky-linux/gawk/gawk: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk/gawk: PKGSIZE changed from 1532198 to 1549326 (+1%)
+packages/x86-64-v3-poky-linux/gawk/gawk: PV changed from "5.4.1" to "5.4.2"
+packages/x86-64-v3-poky-linux/gawk: SRC_URI changed from "https://ftpmirror.gnu.org//gawk/gawk-5.4.1.tar.xz file://run-ptest file://0001-configure.ac-re-enable-disabled-printf-features.patch file://0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch" to "https://ftpmirror.gnu.org//gawk/gawk-5.4.2.tar.xz file://run-ptest file://0001-configure.ac-re-enable-disabled-printf-features.patch file://0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch"
+packages/x86-64-v3-poky-linux/gawk: PKGV changed from 5.4.1 [default] to 5.4.2 [default]
+packages/x86-64-v3-poky-linux/gawk: PACKAGES: added "gawk-locale-lv gawk-locale-zh-tw"
+packages/x86-64-v3-poky-linux/gawk: PV changed from "5.4.1" to "5.4.2"
+Changes to packages/x86-64-v3-poky-linux/gawk (sysroot):
+  /usr/share/awk/gensub2.awk was added
+packages/x86-64-v3-poky-linux/glibc/glibc-src: PKGSIZE changed from 20554322 to 20554299 (-0%)
+Changes to packages/x86_64-linux/gawk-native (sysroot):
+  /usr/bin/gawk-5.4.1 moved to /usr/bin/gawk-5.4.2
+  /usr/share/awk/gensub2.awk was added
 
---===============8716712664466518034==
+--===============3414178636823200483==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-gawk-upgrade-5.4.1-5.4.2.patch"
+
+RnJvbSA5MzUyZTQyNjAzNzczYmZiMjU1NzgxMGJhYjkzMzAzYWVhZjc4ZmQ3IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxNToyMzoxMyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGdh
+d2s6IHVwZ3JhZGUgNS40LjEgLT4gNS40LjIKClVucmVsYXRlZDoKClJlbW92ZSBtZW1vcnkgc3Rh
+dHVzIGZyb20gYXJyZGJnLm9rKiByZXN1bHRzLiBUaGUgbnVtYmVycwp3aWxsIHZhcnkuCgpDbGVh
+biB1cCBydW5uaW5nIHRlc3RzIGZyb20gYSBkaWZmZXJlbnQgYnVpbGQgZGlyZWN0b3J5LgpVbnJl
+bGF0ZWQ6ClVucmVsYXRlZDoKVW5yZWxhdGVkOgoKUmVmYWN0b3IgdXNlIG9mIGNoZWNrbWFueS5z
+aCBpbiBvcmRlciB0byBiZSBhYmxlIHRvIGFkZAp6L09TIHRlc3RzLgoKTW92ZSB0aGUgKi1tcGZy
+Lm9rIGZpbGVzIHRvIGJlICoub2stbXBmciBzbyB0aGF0IGNoZWNrbWFueS5zaApjYW4gYmUgdXNl
+ZCB3aXRoIHRoZW0uICBPciBhdCBsZWFzdCBhcyBtdWNoIGFzIHBvc3NpYmxlLgoKU2ltcGxpZnkg
+aGFuZGxpbmcgdGVzdHMgd2l0aCBtdWx0aXBsZSBPSyBmaWxlcy4KLS0tCiAuLi5ndXJlLmFjLXJl
+LWVuYWJsZS1kaXNhYmxlZC1wcmludGYtZmVhdHVyZXMucGF0Y2ggfCAgOCArKysrLS0tLQogLi4u
+aWQtdW5kZWZpbmVkLWJlaGF2aW9yLWNvbnZlcnRpbmctb3V0LW9mLXJhLnBhdGNoIHwgMTMgKysr
+KystLS0tLS0tLQogLi4uL2dhd2sve2dhd2tfNS40LjEuYmIgPT4gZ2F3a181LjQuMi5iYn0gICAg
+ICAgICAgIHwgIDIgKy0KIDMgZmlsZXMgY2hhbmdlZCwgMTAgaW5zZXJ0aW9ucygrKSwgMTMgZGVs
+ZXRpb25zKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWV4dGVuZGVkL2dhd2sve2dhd2tfNS40LjEu
+YmIgPT4gZ2F3a181LjQuMi5iYn0gKDk4JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZXh0
+ZW5kZWQvZ2F3ay9nYXdrLzAwMDEtY29uZmlndXJlLmFjLXJlLWVuYWJsZS1kaXNhYmxlZC1wcmlu
+dGYtZmVhdHVyZXMucGF0Y2ggYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvZ2F3ay9nYXdrLzAwMDEt
+Y29uZmlndXJlLmFjLXJlLWVuYWJsZS1kaXNhYmxlZC1wcmludGYtZmVhdHVyZXMucGF0Y2gKaW5k
+ZXggODgyZWRjYTExMi4uNjk3Yjc4NDk5YSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWV4dGVu
+ZGVkL2dhd2svZ2F3ay8wMDAxLWNvbmZpZ3VyZS5hYy1yZS1lbmFibGUtZGlzYWJsZWQtcHJpbnRm
+LWZlYXR1cmVzLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9nYXdrL2dhd2svMDAw
+MS1jb25maWd1cmUuYWMtcmUtZW5hYmxlLWRpc2FibGVkLXByaW50Zi1mZWF0dXJlcy5wYXRjaApA
+QCAtMSw0ICsxLDQgQEAKLUZyb20gNTM4MDhjYmRhYjFkMTJjOTlhNGZiYWRmNGVhMTM0Yjk4NjY0
+ZThjNyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gNWYwMTk2OTBlNGY3MjNiOTI1MGE4
+MmY3N2YzYzQ4ODg5NDRhYzQ5NCBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IEFsZXhh
+bmRlciBLYW5hdmluIDxhbGV4QGxpbnV0cm9uaXguZGU+CiBEYXRlOiBGcmksIDIyIE5vdiAyMDI0
+IDEyOjEzOjU4ICswMTAwCiBTdWJqZWN0OiBbUEFUQ0hdIGNvbmZpZ3VyZS5hYzogcmUtZW5hYmxl
+IGRpc2FibGVkIHByaW50ZiBmZWF0dXJlcwpAQCAtMTIsMTAgKzEyLDEwIEBAIFNpZ25lZC1vZmYt
+Ynk6IEFsZXhhbmRlciBLYW5hdmluIDxhbGV4QGxpbnV0cm9uaXguZGU+CiAgMSBmaWxlIGNoYW5n
+ZWQsIDIgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkKIAogZGlmZiAtLWdpdCBhL2NvbmZp
+Z3VyZS5hYyBiL2NvbmZpZ3VyZS5hYwotaW5kZXggNDcxZmJjMS4uZDdkMTczYSAxMDA2NDQKK2lu
+ZGV4IDc3YTEyYjguLjZjZDVmNTAgMTAwNjQ0CiAtLS0gYS9jb25maWd1cmUuYWMKICsrKyBiL2Nv
+bmZpZ3VyZS5hYwotQEAgLTQwMiw3ICs0MDIsNyBAQCBpbnQgbWFpbigpCitAQCAtMzk3LDcgKzM5
+Nyw3IEBAIGludCBtYWluKCkKICBdKV0sCiAgCWhhc19mX2Zvcm1hdD15ZXMsCiAgCWhhc19mX2Zv
+cm1hdD1ubywKQEAgLTI0LDcgKzI0LDcgQEAgaW5kZXggNDcxZmJjMS4uZDdkMTczYSAxMDA2NDQK
+ICApCiAgaWYgdGVzdCAiJGhhc19mX2Zvcm1hdCIgPSB5ZXMKICB0aGVuCi1AQCAtNDMxLDcgKzQz
+MSw3IEBAIGludCBtYWluKCkKK0BAIC00MjYsNyArNDI2LDcgQEAgaW50IG1haW4oKQogIF0pXSwK
+ICAJaGFzX2FfZm9ybWF0PXllcywKICAJaGFzX2FfZm9ybWF0PW5vLApkaWZmIC0tZ2l0IGEvbWV0
+YS9yZWNpcGVzLWV4dGVuZGVkL2dhd2svZ2F3ay8wMDAyLXByaW50Zi1Bdm9pZC11bmRlZmluZWQt
+YmVoYXZpb3ItY29udmVydGluZy1vdXQtb2YtcmEucGF0Y2ggYi9tZXRhL3JlY2lwZXMtZXh0ZW5k
+ZWQvZ2F3ay9nYXdrLzAwMDItcHJpbnRmLUF2b2lkLXVuZGVmaW5lZC1iZWhhdmlvci1jb252ZXJ0
+aW5nLW91dC1vZi1yYS5wYXRjaAppbmRleCAxYTZmNGZhMzY5Li45YjM0NTE4MTU1IDEwMDY0NAot
+LS0gYS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvZ2F3ay9nYXdrLzAwMDItcHJpbnRmLUF2b2lkLXVu
+ZGVmaW5lZC1iZWhhdmlvci1jb252ZXJ0aW5nLW91dC1vZi1yYS5wYXRjaAorKysgYi9tZXRhL3Jl
+Y2lwZXMtZXh0ZW5kZWQvZ2F3ay9nYXdrLzAwMDItcHJpbnRmLUF2b2lkLXVuZGVmaW5lZC1iZWhh
+dmlvci1jb252ZXJ0aW5nLW91dC1vZi1yYS5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gZTAw
+ZGI2YThlZTc2ZjI2MThmMzhjMGRkZTQ3N2NiMTExZmIwZGY0MSBNb24gU2VwIDE3IDAwOjAwOjAw
+IDIwMDEKK0Zyb20gYWQ4NzBhZTBkZDc3M2FlZjM1OGFkMDA0YmVmYmRlZjkyMGJmYjgzNiBNb24g
+U2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IEtoZW0gUmFqIDxraGVtLnJhakBvc3MucXVhbGNv
+bW0uY29tPgogRGF0ZTogRnJpLCAxNiBPY3QgMjAyNiAwODoxNDowMyArMDAwMAogU3ViamVjdDog
+W1BBVENIXSBwcmludGY6IEF2b2lkIHVuZGVmaW5lZCBiZWhhdmlvciBjb252ZXJ0aW5nIG91dCBv
+ZiByYW5nZQpAQCAtMjIsMTMgKzIyLDEzIEBAIFNpZ25lZC1vZmYtYnk6IEtoZW0gUmFqIDxraGVt
+LnJhakBvc3MucXVhbGNvbW0uY29tPgogIDEgZmlsZSBjaGFuZ2VkLCAxMiBpbnNlcnRpb25zKCsp
+LCAxNyBkZWxldGlvbnMoLSkKIAogZGlmZiAtLWdpdCBhL3ByaW50Zi5jIGIvcHJpbnRmLmMKLWlu
+ZGV4IDAyNjQ2OTIuLmRkODBiODAgMTAwNjQ0CitpbmRleCAwMjY0NjkyLi4yODQ2M2U2IDEwMDY0
+NAogLS0tIGEvcHJpbnRmLmMKICsrKyBiL3ByaW50Zi5jCiBAQCAtOTI1LDI2ICs5MjUsMjEgQEAg
+Zm9ybWF0X2ludGVnZXJfZGlnaXRzKE5PREUgKmFyZywgc3RydWN0IGZsYWdzICpmbGFncywgYm9v
+bCAqdXNlZF9mbG9hdCkKICAJCS8vIG9jdGFsIG9yIGhleCBvciB1bnNpZ25lZCBkZWNpbWFsCiAg
+CQljaGJ1ZiA9IChmbGFncy0+Zm9ybWF0ID09ICdYJyA/IFVjaGJ1ZiA6IGxjaGJ1Zik7Ci0KKyAK
+IC0JCWlmICh0bXB2YWwgPCAwKSB7CiAtCQkJdXZhbCA9ICh1aW50bWF4X3QpIChpbnRtYXhfdCkg
+dG1wdmFsOwogLQkJCWlmICgoQVdLTlVNKShpbnRtYXhfdCl1dmFsICE9IGRvdWJsZV90b19pbnQo
+dG1wdmFsKSkgewpAQCAtNTAsMTIgKzUwLDEyIEBAIGluZGV4IDAyNjQ2OTIuLmRkODBiODAgMTAw
+NjQ0CiArCQkJZmxhZ3MtPmZvcm1hdCA9ICdnJzsKICsJCQlmcmVlKCh2b2lkICopIGJ1Zik7CiAr
+CQkJKnVzZWRfZmxvYXQgPSB0cnVlOwotCisgCiAtCQkJCXJldHVybiBmb3JtYXRfZmxvYXQoYXJn
+LCBmbGFncyk7CiAtCQkJfQogKwkJCXJldHVybiBmb3JtYXRfZmxvYXQoYXJnLCBmbGFncyk7CiAg
+CQl9Ci0KKyAKICsJCWlmICh0bXB2YWwgPCAwKQogKwkJCXV2YWwgPSAodWludG1heF90KSAoaW50
+bWF4X3QpIHRtcHZhbDsKICsJCWVsc2UKQEAgLTY0LDYgKzY0LDMgQEAgaW5kZXggMDI2NDY5Mi4u
+ZGQ4MGI4MCAxMDA2NDQKICAJCS8vIGdlbmVyYXRlIHRoZSBkaWdpdHMgYmFja3dhcmRzLgogIAkJ
+ZG8gewogIAkJCWlmIChjcCA+PSBidWYgKyBidWZsZW4pCi0tLQotMi40My4wCi0KZGlmZiAtLWdp
+dCBhL21ldGEvcmVjaXBlcy1leHRlbmRlZC9nYXdrL2dhd2tfNS40LjEuYmIgYi9tZXRhL3JlY2lw
+ZXMtZXh0ZW5kZWQvZ2F3ay9nYXdrXzUuNC4yLmJiCnNpbWlsYXJpdHkgaW5kZXggOTglCnJlbmFt
+ZSBmcm9tIG1ldGEvcmVjaXBlcy1leHRlbmRlZC9nYXdrL2dhd2tfNS40LjEuYmIKcmVuYW1lIHRv
+IG1ldGEvcmVjaXBlcy1leHRlbmRlZC9nYXdrL2dhd2tfNS40LjIuYmIKaW5kZXggZDFhNTExNGE0
+ZC4uN2IzYWQ0MWZkNSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWV4dGVuZGVkL2dhd2svZ2F3
+a181LjQuMS5iYgorKysgYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvZ2F3ay9nYXdrXzUuNC4yLmJi
+CkBAIC0zMSw3ICszMSw3IEBAIFNSQ19VUkkgPSAiJHtHTlVfTUlSUk9SfS9nYXdrL2dhd2stJHtQ
+Vn0udGFyLnh6IFwKICAgICAgICAgICAgZmlsZTovLzAwMDItcHJpbnRmLUF2b2lkLXVuZGVmaW5l
+ZC1iZWhhdmlvci1jb252ZXJ0aW5nLW91dC1vZi1yYS5wYXRjaCBcCiAgICAgICAgICAgICIKIAot
+U1JDX1VSSVtzaGEyNTZzdW1dID0gIjA3ZjZmNzM0MmI3ZmViZTQzMTNmYzJjMjU0MmFkOTNkNjRm
+ZTIwYWQ4NzE3MjAwMTA5ZjEwNWE4MjZmNWZkMzciCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiYjk1
+ZTQ5MDk1MzNiNWY5ODhjNmI1ZTU1MzliM2IzZGRmNzZlN2Q3ZGYwMmNhMmU1YjViN2Q2ZjYyZGI3
+OGU2YSIKIAogaW5oZXJpdCBhdXRvdG9vbHMgZ2V0dGV4dCB0ZXhpbmZvIHVwZGF0ZS1hbHRlcm5h
+dGl2ZXMKIAotLSAKMi40Ny4xCgo=
+
+--===============3414178636823200483==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/mpg123/mpg123: FILELIST: removed "/usr/lib/libmpg123.so.0.49.4", added "/usr/lib/libmpg123.so.0.50.4"
-Changes to packages/x86-64-v3-poky-linux/mpg123 (sysroot):
-  /usr/lib/libmpg123.so.0 changed symlink target from libmpg123.so.0.49.4 to libmpg123.so.0.50.4
-  /usr/lib/libmpg123.so changed symlink target from libmpg123.so.0.49.4 to libmpg123.so.0.50.4
-  /usr/lib/libmpg123.so.0.49.4 moved to /usr/lib/libmpg123.so.0.50.4
+packages/x86-64-v3-poky-linux/gawk/gawk-ptest: FILELIST: removed "/usr/lib/gawk/ptest/test/arraytype-mpfr.ok /usr/lib/gawk/ptest/test/rand-mpfr.ok /usr/lib/gawk/ptest/test/printf-corners-mpfr.ok /usr/lib/gawk/ptest/test/numrange-mpfr.ok /usr/lib/gawk/ptest/test/fnarydel-mpfr.ok /usr/lib/gawk/ptest/test/fnparydl-mpfr.ok /usr/lib/gawk/ptest/test/asortsymtab-mpfr.ok", added "/usr/lib/gawk/ptest/test/greek-8bit.awk /usr/lib/gawk/ptest/test/case-check.ok /usr/lib/gawk/ptest/test/indirectbuiltin8.awk /usr/lib/gawk/ptest/test/negexp2.ok /usr/lib/gawk/ptest/test/mbprintf5.ok /usr/lib/gawk/ptest/test/gsubnulli18n.ok-zos /usr/lib/gawk/ptest/test/sortu.ok-zos /usr/lib/gawk/ptest/test/exit.ok-zos /usr/lib/gawk/ptest/test/arraysort.ok-zos /usr/lib/gawk/ptest/test/rand.ok-mpfr /usr/lib/gawk/ptest/test/nlstringtest.ok /usr/lib/gawk/ptest/test/indirectbuiltin7.awk /usr/lib/gawk/ptest/test/indirectbuiltin8.ok /usr/lib/gawk/ptest/test/gsubtst5.ok-zos /usr/lib/gawk/ptest/test/nlstringtest.awk /usr/lib/
+ gawk/ptest/test/negexp2.ok-zos /usr/lib/gawk/ptest/test/double2.ok-zos /usr/lib/gawk/ptest/test/double1.ok-zos /usr/lib/gawk/ptest/test/forcenum.ok-zos /usr/lib/gawk/ptest/test/printf-corners.ok-mpfr /usr/lib/gawk/ptest/test/case-check.ok-zos /usr/lib/gawk/ptest/test/mbprintf5.in /usr/lib/gawk/ptest/test/greek-8bit.ok /usr/lib/gawk/ptest/test/widesub4.ok-zos /usr/lib/gawk/ptest/test/reint2.ok-zos /usr/lib/gawk/ptest/test/dfamb1.ok-zos /usr/lib/gawk/ptest/test/elemnew4.ok-zos /usr/lib/gawk/ptest/test/greek-utf.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin9.awk /usr/lib/gawk/ptest/test/indirectbuiltin7.ok /usr/lib/gawk/ptest/test/indirectbuiltin9.ok /usr/lib/gawk/ptest/test/nlstringtest.po /usr/lib/gawk/ptest/test/printf-corners.ok-zos /usr/lib/gawk/ptest/test/regexpbad.ok-zos /usr/lib/gawk/ptest/test/symtab13.ok /usr/lib/gawk/ptest/test/nonfatal2.ok-zos /usr/lib/gawk/ptest/test/fnarydel.ok-mpfr /usr/lib/gawk/ptest/test/fnparydl.ok-mpfr /usr/lib/gawk/ptest/test/dbugarray4.ok-zos /us
+ r/lib/gawk/ptest/test/arraytype.ok-mpfr /usr/lib/gawk/ptest/test/cmdlinefsbacknl2.ok-zos /usr/lib/gawk/ptest/test/sigpipe1.ok-zos /usr/lib/gawk/ptest/test/symtab11.ok-zos /usr/lib/gawk/ptest/test/unicode1.ok-zos /usr/lib/gawk/ptest/test/greek-equiv.ok-zos /usr/lib/gawk/ptest/test/widesub3.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin10.awk /usr/lib/gawk/ptest/test/inf-nan-torture.ok-zos /usr/lib/gawk/ptest/test/mbprintf5.awk /usr/lib/gawk/ptest/test/nlstringtest.ok-nogettext /usr/lib/gawk/ptest/test/rri1.ok-zos /usr/lib/gawk/ptest/test/greek-8bit.ok2 /usr/lib/gawk/ptest/test/negexp2.awk /usr/lib/gawk/ptest/test/wideidx2.ok-zos /usr/lib/gawk/ptest/test/widesub2.ok-zos /usr/lib/gawk/ptest/test/ignrcas2.ok-zos /usr/lib/gawk/ptest/test/printhuge.ok-zos /usr/lib/gawk/ptest/test/elemnew7.ok /usr/lib/gawk/ptest/test/widesub.ok-zos /usr/lib/gawk/ptest/test/sortfor.ok-zos /usr/lib/gawk/ptest/test/subi18n.ok-zos /usr/lib/gawk/ptest/test/symtab1.ok-zos /usr/lib/gawk/ptest/test/concat4.ok-zos
+  /usr/lib/gawk/ptest/test/case-check.awk /usr/lib/gawk/ptest/test/wideidx.ok-zos /usr/lib/gawk/ptest/test/aasorti.ok-zos /usr/lib/gawk/ptest/test/symtab13.awk /usr/lib/gawk/ptest/test/posix-inf.ok-zos /usr/lib/gawk/ptest/test/asortsymtab.ok-mpfr /usr/lib/gawk/ptest/test/regrange.ok-zos /usr/lib/gawk/ptest/test/numrange.ok-zos /usr/lib/gawk/ptest/test/indirectbuiltin10.ok /usr/lib/gawk/ptest/test/getlndir.ok-zos /usr/lib/gawk/ptest/test/case-check.ok2 /usr/lib/gawk/ptest/test/case-check.ok3 /usr/lib/gawk/ptest/test/posix_compare.ok-zos /usr/lib/gawk/ptest/test/subamp.ok-zos /usr/lib/gawk/ptest/test/aasort.ok-zos /usr/lib/gawk/ptest/test/numrange.ok-mpfr /usr/lib/gawk/ptest/test/elemnew7.awk /usr/lib/gawk/ptest/test/hexfloat.ok-zos"
+packages/x86-64-v3-poky-linux/gawk/gawk: FILELIST: removed "/usr/bin/gawk-5.4.1", added "/usr/share/awk/gensub2.awk /usr/bin/gawk-5.4.2"
+packages/x86-64-v3-poky-linux/gawk: PACKAGES: added "gawk-locale-lv gawk-locale-zh-tw"
+Changes to packages/x86-64-v3-poky-linux/gawk (sysroot):
+  /usr/share/awk/gensub2.awk was added
+Changes to packages/x86_64-linux/gawk-native (sysroot):
+  /usr/bin/gawk-5.4.1 moved to /usr/bin/gawk-5.4.2
+  /usr/share/awk/gensub2.awk was added
 
---===============8716712664466518034==--
+--===============3414178636823200483==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="gawk-changelog.txt"
+
+Unrelated:
+
+Remove memory status from arrdbg.ok* results. The numbers
+will vary.
+
+Clean up running tests from a different build directory.
+Unrelated:
+Unrelated:
+Unrelated:
+
+Refactor use of checkmany.sh in order to be able to add
+z/OS tests.
+
+Move the *-mpfr.ok files to be *.ok-mpfr so that checkmany.sh
+can be used with them.  Or at least as much as possible.
+
+Simplify handling tests with multiple OK files.
+
+--===============3414178636823200483==--
