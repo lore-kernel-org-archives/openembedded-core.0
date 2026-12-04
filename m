@@ -1,41 +1,41 @@
-Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3181.1796407243322765549
+Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3063.1796407243329243674
  for <openembedded-core@lists.openembedded.org>;
  Fri, 04 Dec 2026 10:00:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=FqA3MJrM;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=ZsCHBjs0;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a242372ec7-d3559e08-c2a8-4b0d-b478-3a237ddd581b-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=CSFWo8tv;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=VWPqv9SU;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a242372f89-344b7d53-8be1-41c1-a486-18143c189eaa-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796407242;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=l6ak2PW0eDqkJL0OEwoF0uo4bdyYHJ4foQ65SH0ASb0=;
-	b=FqA3MJrM+tkWZqjRgAEJ6OQPHo0Mq/Yhjq03T1D1ugna+th/OzfX3vcov87Z70Uk
-	ha0LneWX9o+AO5fXUIDH9ByIcxrLx+ymBORa/FODDczZtcAF4AwacvTBD7YEeSqbbb7
-	xutxn4SXR9eQzHbR2tfxiqBvJIRg3t0UQq1VS7aE=
+	bh=p3LW8zKgu+POnhTPRVgcm33h2gA4yZSkqUf1T8r+PLo=;
+	b=CSFWo8tvIkTKQZLDdSzlfKPicOi6BAmBM2hMAeZXlOS/0WId6/djPt3ILxuM2UoH
+	TbQ+BJaU6T21gZ9VXpb5LI2IxkCotqRL5p0pF3Lgtsw0CS4wD+I6918+/CQ2i2S4xiu
+	TaOW/syQuqUTxQAUM+3rryjcTUNSz77ajuQ+gKMg=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407242;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=l6ak2PW0eDqkJL0OEwoF0uo4bdyYHJ4foQ65SH0ASb0=;
-	b=ZsCHBjs0QL6WLIHoy9DLX1J1PQDv+Q925XUQghtu9ZBWuH/6LAjMG6klXz1l5nUS
-	bgme/KCWJm7qT8uVMXRqy72ysRBFb4KTv3uQ1//uTJLAFAbg8su1maVn1wIwKCAbPA8
-	NkTLh/3udbtLdo1PnmVSZVP8VAJovN60iD+audIM=
-Content-Type: multipart/mixed; boundary="===============5682932137188044329=="
+	bh=p3LW8zKgu+POnhTPRVgcm33h2gA4yZSkqUf1T8r+PLo=;
+	b=VWPqv9SUVPPk1/XWz4jAzzbTqFWXQvHxyitYCAH7jmvwAds3j8YNI2nHv9Lhin81
+	VWQrBlX4pEg868VldutNboMivThy04C/6zJrSysW7YINPz8y78iLAy7Npn0ENlL0Q3Q
+	QL0TRPcKrWN+JDKaGh3kMEs7uYhlXj0AV2p41VBM=
+Content-Type: multipart/mixed; boundary="===============7673596789216432886=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Ross Burton <ross.burton@arm.com>
+To: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] pkgconf: upgrading to 3.0.11 SUCCEEDED
-Message-ID: <010101a242372ec7-d3559e08-c2a8-4b0d-b478-3a237ddd581b-000000@us-west-2.amazonses.com>
+Subject: [AUH] flex: upgrading to 2.7.16 FAILED
+Message-ID: <010101a242372f89-344b7d53-8be1-41c1-a486-18143c189eaa-000000@us-west-2.amazonses.com>
 Date: Fri, 4 Dec 2026 18:00:42 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.45
+X-SES-Outgoing: 2026.12.04-54.240.27.30
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252037
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252038
 
---===============5682932137188044329==
+--===============7673596789216432886==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,125 +43,774 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *pkgconf* to *3.0.11* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *flex* to *2.7.16* has Failed (devtool error).
 
-Next steps:
-    - apply the patch: git am 0001-pkgconf-upgrade-3.0.10-3.0.11.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
+Detailed error information:
 
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
+Running 'devtool upgrade' for recipe flex failed.
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2021 targets, 42 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the x86_64 sysroot...done.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-a737ff1eef9c3e8569ec588f961cd28b8f5b81e6"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:a737ff1eef9c3e8569ec588f961cd28b8f5b81e6"
+meta-yocto-bsp       
+meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 10 Local 10 Mirrors 0 Missed 0 Current 20 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 965 .bb files complete (0 cached, 965 parsed). 2022 targets, 42 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.20.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-a737ff1eef9c3e8569ec588f961cd28b8f5b81e6"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:a737ff1eef9c3e8569ec588f961cd28b8f5b81e6"
+meta-yocto-bsp       
+meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:  23% |########                            | ETA:  0:00:00
+Adding changed files:  46% |################                    | ETA:  0:00:00
+Adding changed files:  70% |#########################           | ETA:  0:00:00
+Adding changed files:  93% |#################################   | ETA:  0:00:00
+Adding changed files: 100% |####################################| Time: 0:00:00
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Fetching https://github.com/westes/flex/releases/download/v2.7.16/flex-2.7.16.tar.gz...
+INFO: Rebasing devtool onto 4632993fa25c72a6ea552d8d266cbf56717a8f57
+WARNING: Command 'git rebase 4632993fa25c72a6ea552d8d266cbf56717a8f57' failed:
+Auto-merging configure.ac
+CONFLICT (content): Merge conflict in configure.ac
+
+You will need to resolve conflicts in order to complete the upgrade.
+INFO: Upgraded source extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/flex
+INFO: New recipe is /srv/pokybuild/yocto-worker/auh/build/build/workspace/recipes/flex/flex_2.7.16.bb
+INFO: Changelog extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/flex.txt
+INFO: Changelog metadata written to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/flex.json
+
+
 
 Please review the attached files for further information and build/update failures.
 Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
 Regards,
 The Upgrade Helper
-
--- >8 --
-From 0cf3988b42e08568722f593d45782009f60de53d Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 13:45:52 +0000
-Subject: [PATCH] pkgconf: upgrade 3.0.10 -> 3.0.11
-
-Changes from 3.0.10 to 3.0.11:
-------------------------------
----
- .../pkgconf/{pkgconf_3.0.10.bb => pkgconf_3.0.11.bb}            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/pkgconf/{pkgconf_3.0.10.bb => pkgconf_3.0.11.bb} (97%)
-
-diff --git a/meta/recipes-devtools/pkgconf/pkgconf_3.0.10.bb b/meta/recipes-devtools/pkgconf/pkgconf_3.0.11.bb
-similarity index 97%
-rename from meta/recipes-devtools/pkgconf/pkgconf_3.0.10.bb
-rename to meta/recipes-devtools/pkgconf/pkgconf_3.0.11.bb
-index e8746c1ceb..6e05dae2f3 100644
---- a/meta/recipes-devtools/pkgconf/pkgconf_3.0.10.bb
-+++ b/meta/recipes-devtools/pkgconf/pkgconf_3.0.11.bb
-@@ -20,7 +20,7 @@ SRC_URI = "\
-     file://pkg-config-native.in \
-     file://pkg-config-esdk.in \
- "
--SRC_URI[sha256sum] = "9371b2f6372da574d4c6dc96fe9b1463037bcf6afcb6671c1555afde7b17e2de"
-+SRC_URI[sha256sum] = "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4"
- UPSTREAM_CHECK_REGEX = "pkgconf-(?P<pver>\d+\.\d+\.(?!9\d+)\d+)\.tar"
- 
- inherit autotools pkgconfig
--- 
-2.47.1
-
-
---===============5682932137188044329==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-pkgconf-upgrade-3.0.10-3.0.11.patch"
-
-RnJvbSAwY2YzOTg4YjQyZTA4NTY4NzIyZjU5M2Q0NTc4MjAwOWY2MGRlNTNkIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxMzo0NTo1MiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHBr
-Z2NvbmY6IHVwZ3JhZGUgMy4wLjEwIC0+IDMuMC4xMQoKQ2hhbmdlcyBmcm9tIDMuMC4xMCB0byAz
-LjAuMTE6Ci0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQotLS0KIC4uLi9wa2djb25mL3tw
-a2djb25mXzMuMC4xMC5iYiA9PiBwa2djb25mXzMuMC4xMS5iYn0gICAgICAgICAgICB8IDIgKy0K
-IDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1l
-dGEvcmVjaXBlcy1kZXZ0b29scy9wa2djb25mL3twa2djb25mXzMuMC4xMC5iYiA9PiBwa2djb25m
-XzMuMC4xMS5iYn0gKDk3JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcGtn
-Y29uZi9wa2djb25mXzMuMC4xMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9wa2djb25mL3Br
-Z2NvbmZfMy4wLjExLmJiCnNpbWlsYXJpdHkgaW5kZXggOTclCnJlbmFtZSBmcm9tIG1ldGEvcmVj
-aXBlcy1kZXZ0b29scy9wa2djb25mL3BrZ2NvbmZfMy4wLjEwLmJiCnJlbmFtZSB0byBtZXRhL3Jl
-Y2lwZXMtZGV2dG9vbHMvcGtnY29uZi9wa2djb25mXzMuMC4xMS5iYgppbmRleCBlODc0NmMxY2Vi
-Li42ZTA1ZGFlMmYzIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcGtnY29uZi9w
-a2djb25mXzMuMC4xMC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcGtnY29uZi9wa2dj
-b25mXzMuMC4xMS5iYgpAQCAtMjAsNyArMjAsNyBAQCBTUkNfVVJJID0gIlwKICAgICBmaWxlOi8v
-cGtnLWNvbmZpZy1uYXRpdmUuaW4gXAogICAgIGZpbGU6Ly9wa2ctY29uZmlnLWVzZGsuaW4gXAog
-IgotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjkzNzFiMmY2MzcyZGE1NzRkNGM2ZGM5NmZlOWIxNDYz
-MDM3YmNmNmFmY2I2NjcxYzE1NTVhZmRlN2IxN2UyZGUiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAi
-ZDBjZDg0MWJjOGU1NWI5ZGE4ODgxMDZjMDBkYzI1NmQwNWI3ZDFkOGU1YTQ2ZjRiZTRlYjRjNTEy
-NWJkMmRjNCIKIFVQU1RSRUFNX0NIRUNLX1JFR0VYID0gInBrZ2NvbmYtKD9QPHB2ZXI+XGQrXC5c
-ZCtcLig/ITlcZCspXGQrKVwudGFyIgogCiBpbmhlcml0IGF1dG90b29scyBwa2djb25maWcKLS0g
-CjIuNDcuMQoK
-
---===============5682932137188044329==
+--===============7673596789216432886==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+Content-Disposition: attachment; filename="flex-changelog.txt"
 
-packages/x86-64-v3-poky-linux/pkgconf: PV changed from "3.0.10" to "3.0.11"
-packages/x86-64-v3-poky-linux/pkgconf: SRC_URI changed from "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.10.tar.xz file://pkg-config-wrapper file://pkg-config-native.in file://pkg-config-esdk.in" to "https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz file://pkg-config-wrapper file://pkg-config-native.in file://pkg-config-esdk.in"
-packages/x86-64-v3-poky-linux/pkgconf: PKGV changed from 3.0.10 [default] to 3.0.11 [default]
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-dbg: PV changed from "3.0.10" to "3.0.11"
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-dbg: PKGV changed from 3.0.10 [default] to 3.0.11 [default]
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-dbg: PKGSIZE changed from 793384 to 796464 (+0%)
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-dev: PV changed from "3.0.10" to "3.0.11"
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-dev: PKGV changed from 3.0.10 [default] to 3.0.11 [default]
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-doc: PV changed from "3.0.10" to "3.0.11"
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-doc: PKGV changed from 3.0.10 [default] to 3.0.11 [default]
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-doc: PKGSIZE changed from 68169 to 68189 (+0%)
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-locale: PV changed from "3.0.10" to "3.0.11"
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-locale: PKGV changed from 3.0.10 [default] to 3.0.11 [default]
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-src: PV changed from "3.0.10" to "3.0.11"
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-src: PKGV changed from 3.0.10 [default] to 3.0.11 [default]
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-src: PKGSIZE changed from 575605 to 578314 (+0%)
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-src: FILELIST: directory renamed /usr/src/debug/pkgconf/3.0.10/cli/spdxtool -> /usr/src/debug/pkgconf/3.0.11/cli/spdxtool, directory renamed /usr/src/debug/pkgconf/3.0.10/cli/bomtool -> /usr/src/debug/pkgconf/3.0.11/cli/bomtool, directory renamed /usr/src/debug/pkgconf/3.0.10/cli/pccritic -> /usr/src/debug/pkgconf/3.0.11/cli/pccritic, directory renamed /usr/src/debug/pkgconf/3.0.10/cli -> /usr/src/debug/pkgconf/3.0.11/cli, directory renamed /usr/src/debug/pkgconf/3.0.10/libpkgconf -> /usr/src/debug/pkgconf/3.0.11/libpkgconf
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-staticdev: PV changed from "3.0.10" to "3.0.11"
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf-staticdev: PKGV changed from 3.0.10 [default] to 3.0.11 [default]
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf: PV changed from "3.0.10" to "3.0.11"
-packages/x86-64-v3-poky-linux/pkgconf/pkgconf: PKGV changed from 3.0.10 [default] to 3.0.11 [default]
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.4 to 4.39.5 - [Release
+notes](https://github.com/github/codeql-action/releases) -
 
---===============5682932137188044329==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="pkgconf-changelog.txt"
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
 
-Changes from 3.0.10 to 3.0.11:
-------------------------------
+[Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa405
+9f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)Updates
+`github/codeql-action/analyze` from 4.39.4 to 4.39.5 - [Release
+notes](https://github.com/github/codeql-action/releases) -
 
---===============5682932137188044329==--
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa405
+9f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.5   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.5   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+ghcr.io/westes/flex-
+ci@sha256:02f617b288bb10f5134012eb874e0631f59cd6bfbeba1e9157372fcf4c3ef354.
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.3 to 4.39.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211be
+fe2c739303b9a4c066...1bd86f2fdb4b86187fa4059f16f31a3202acc9ea)Updates
+`github/codeql-action/analyze` from 4.39.3 to 4.39.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211be
+fe2c739303b9a4c066...1bd86f2fdb4b86187fa4059f16f31a3202acc9ea)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.4   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.4   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+ghcr.io/westes/flex-
+ci@sha256:e5a43387e92a1bfc965d7a87c468ffbb78b56f53b8ef1e892b9a835f1e4a6770.
+
+ghcr.io/westes/flex-
+ci@sha256:8c03fea0348c51fd06397a7a05ae389c04f84378099718a52c231a183fc49659.
+
+ghcr.io/westes/flex-
+ci@sha256:79746b114f8033cf89f3b06b9eb0b3da52f7f5ee6bc9dcb98e93e9e051a312cf.
+
+ghcr.io/westes/flex-
+ci@sha256:ec845185ff56c0a0ae1e9c83862d3f7bf626f63335b1cc895a7b93aed40fa8d8.
+
+ghcr.io/westes/flex-
+ci@sha256:83a5849088fb651a5cae4958c97c4de4496aeda904279fa445a71e98ad5935f0.
+
+ghcr.io/westes/flex-
+ci@sha256:8fabfd5186659b13b3c769a0b7d4b798862fabee59160c76aa22c0f0124e004b.
+
+ghcr.io/westes/flex-
+ci@sha256:89a63cd98e8c377a3041278518a1043084e0c08509100cfb9c4e651155ca5303.
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.1 to 4.39.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/9b3254085494b55a0f7c4c
+2b3d2d52cc712ce370...33d7b85da1a04171e211befe2c739303b9a4c066)Updates
+`github/codeql-action/analyze` from 4.39.1 to 4.39.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/9b3254085494b55a0f7c4c
+2b3d2d52cc712ce370...33d7b85da1a04171e211befe2c739303b9a4c066)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.3   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.3   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.37.4 to 4.39.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f205ea1c3313d32999d8d6
+a48b4f6530d4437b38...9b3254085494b55a0f7c4c2b3d2d52cc712ce370)Updates
+`github/codeql-action/analyze` from 4.37.4 to 4.39.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f205ea1c3313d32999d8d6
+a48b4f6530d4437b38...9b3254085494b55a0f7c4c2b3d2d52cc712ce370)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.1   dependency-type: direct:production   update-type: version-
+update:semver-minor   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.1   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.37.3 to 4.37.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab
+776edc8cfbe6e9fb81...f205ea1c3313d32999d8d6a48b4f6530d4437b38)Updates
+`github/codeql-action/analyze` from 4.37.3 to 4.37.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/e4fba868fa4b1b91e1fdab
+776edc8cfbe6e9fb81...f205ea1c3313d32999d8d6a48b4f6530d4437b38)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.37.4   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.37.4   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`actions/checkout` from 7.0.0 to 7.0.1 - [Release
+notes](https://github.com/actions/checkout/releases) -
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/9c091bb21b7c1c1d1991bb908d
+89e4e9dddfe3e0...3d3c42e5aac5ba805825da76410c181273ba90b1)Updates
+`github/codeql-action/init` from 4.36.3 to 4.37.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/54f647b7e1bb85c95cddab
+cd46b0c578ec92bc1a...e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81)Updates
+`github/codeql-action/analyze` from 4.36.3 to 4.37.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/54f647b7e1bb85c95cddab
+cd46b0c578ec92bc1a...e4fba868fa4b1b91e1fdab776edc8cfbe6e9fb81)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 7.0.1
+dependency-type: direct:production   update-type: version-update:semver-patch
+dependency-group: github-actions - dependency-name: github/codeql-action/init
+dependency-version: 4.37.3   dependency-type: direct:production   update-type:
+version-update:semver-minor   dependency-group: github-actions - dependency-
+name: github/codeql-action/analyze   dependency-version: 4.37.3   dependency-
+type: direct:production   update-type: version-update:semver-minor   dependency-
+group: github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.36.2 to 4.36.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/8aad20d150bbac5944a9f9
+d289da16a4b0d87c1e...54f647b7e1bb85c95cddabcd46b0c578ec92bc1a)Updates
+`github/codeql-action/analyze` from 4.36.2 to 4.36.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/8aad20d150bbac5944a9f9
+d289da16a4b0d87c1e...54f647b7e1bb85c95cddabcd46b0c578ec92bc1a)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.36.3   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.36.3   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/df4cb1c069e1874edd31b4311f
+1884172cec0e10...9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 7.0.0
+dependency-type: direct:production   update-type: version-update:semver-major
+dependency-group: github-actions ...  Signed-off-by: dependabot[bot]
+<support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/87557b9c84dde89fdd9b10
+e88954ac2f4248e463...8aad20d150bbac5944a9f9d289da16a4b0d87c1e)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.36.2   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/de0fac2e4500dabe0009e67214
+ff5f5447ce83dd...df4cb1c069e1874edd31b4311f1884172cec0e10)Updates
+`github/codeql-action` from 4.36.0 to 4.36.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/7211b7c8077ea37d8641b6
+271f6a365a22a5fbfa...87557b9c84dde89fdd9b10e88954ac2f4248e463)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 6.0.3
+dependency-type: direct:production   update-type: version-update:semver-patch
+dependency-group: github-actions - dependency-name: github/codeql-action
+dependency-version: 4.36.1   dependency-type: direct:production   update-type:
+version-update:semver-patch   dependency-group: github-actions ...  Signed-off-
+by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/9e0d7b8d25671d64c341c1
+9c0152d693099fb5ba...7211b7c8077ea37d8641b6271f6a365a22a5fbfa)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.36.0   dependency-type: direct:production   update-type: version-
+update:semver-minor   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/e46ed2cbd01164d986452f
+91f178727624ae40d7...9e0d7b8d25671d64c341c19c0152d693099fb5ba)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.35.4   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/95e58e9a2cdfd71adc6e03
+53d5c52f41a045d225...e46ed2cbd01164d986452f91f178727624ae40d7)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.35.3   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/c10b8064de6f491fea5242
+54123dbe5e09572f13...95e58e9a2cdfd71adc6e0353d5c52f41a045d225)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.35.2   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/c793b717bc78562f491db7
+b0e93a3a178b099162...c10b8064de6f491fea524254123dbe5e09572f13)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.35.1   dependency-type: direct:production   update-type: version-
+update:semver-minor   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/89a39a4e59826350b863aa
+6b6252a07ad50cf83e...c793b717bc78562f491db7b0e93a3a178b099162)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+4.32.5   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/08c6903cd8c0fde910a37f8832
+2edcfb5dd907a8...de0fac2e4500dabe0009e67214ff5f5447ce83dd)Updates
+`github/codeql-action` from 3.29.10 to 4.32.4 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/96f518a34f7a8700180577
+16cc4d7a5c014bd61c...89a39a4e59826350b863aa6b6252a07ad50cf83e)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 6.0.2
+dependency-type: direct:production   update-type: version-update:semver-major
+dependency-group: github-actions - dependency-name: github/codeql-action
+dependency-version: 4.32.4   dependency-type: direct:production   update-type:
+version-update:semver-major   dependency-group: github-actions ...  Signed-off-
+by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/11bd71901bbe5b1630ceea73d2
+7597364c9af683...08c6903cd8c0fde910a37f88322edcfb5dd907a8)Updates
+`github/codeql-action` from 3.28.18 to 3.29.10 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/ff0a06e83cb2de871e5a09
+832bc6a81e7276941f...96f518a34f7a870018057716cc4d7a5c014bd61c)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-version: 5.0.0
+dependency-type: direct:production   update-type: version-update:semver-major
+dependency-group: github-actions - dependency-name: github/codeql-action
+dependency-version: 3.29.10   dependency-type: direct:production   update-type:
+version-update:semver-minor   dependency-group: github-actions ...  Signed-off-
+by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/1b549b9259bda1cb5ddde3
+b41741a82a2d15a841...ff0a06e83cb2de871e5a09832bc6a81e7276941f)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-version:
+3.28.18   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/6bb031afdd8eb862ea3fc1
+848194185e076637e5...1b549b9259bda1cb5ddde3b41741a82a2d15a841)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/b6a472f63d85b9c78a3ac5
+e89422239fc15e9b3c...6bb031afdd8eb862ea3fc1848194185e076637e5)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/48ab28a6f5dbc2a99bf1e0
+131198dd8f1df78169...b6a472f63d85b9c78a3ac5e89422239fc15e9b3c)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f09c1c0a94de965c15400f
+5634aa42fac8fb8f88...48ab28a6f5dbc2a99bf1e0131198dd8f1df78169)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/4f3212b61783c3c68e8309
+a0f18a699764811cda...f09c1c0a94de965c15400f5634aa42fac8fb8f88)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/eef61447b9ff4aafe5dcd4e0bb
+f5d482be7e7871...11bd71901bbe5b1630ceea73d27597364c9af683)Updates
+`github/codeql-action` from 3.26.13 to 3.27.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f779452ac5af1c261dce03
+46a8f964149f49322b...4f3212b61783c3c68e8309a0f18a699764811cda)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/d632683dd7b4114ad314bca155
+54477dd762a938...eef61447b9ff4aafe5dcd4e0bbf5d482be7e7871)Updates
+`github/codeql-action` from 3.26.11 to 3.26.13 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/6db8d6351fd0be61f9ed8e
+bd12ccd35dcec51fea...f779452ac5af1c261dce0346a8f964149f49322b)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/e2b3eafc8d227b0241d48b
+e5f425d47c2d750a13...6db8d6351fd0be61f9ed8ebd12ccd35dcec51fea)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/692973e3d937129bcbf40652eb
+9f2f61becf3332...d632683dd7b4114ad314bca15554477dd762a938)Updates
+`github/codeql-action` from 3.26.8 to 3.26.10 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/294a9d92911152fe08befb
+9ec03e240add280cb3...e2b3eafc8d227b0241d48be5f425d47c2d750a13)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/8214744c546c1e5c8f03dd
+e8fab3a7353211988d...294a9d92911152fe08befb9ec03e240add280cb3)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/2c779ab0d087cd7fe7b826
+087247c2c81f27bfa6...8214744c546c1e5c8f03dde8fab3a7353211988d)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/429e1977040da7a23b6822
+b13c129cd1ba93dbb2...2c779ab0d087cd7fe7b826087247c2c81f27bfa6)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/eb055d739abdc2e8de2e5f
+4ba1a8b246daa779aa...429e1977040da7a23b6822b13c129cd1ba93dbb2)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/afb54ba388a7dca6ecae48
+f608c4ff05ff4cc77a...eb055d739abdc2e8de2e5f4ba1a8b246daa779aa)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/b611370bb5703a7efb587f
+9d136a52ea24c5c38c...afb54ba388a7dca6ecae48f608c4ff05ff4cc77a)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/23acc5c183826b7a8a97bc
+e3cecc52db901f8251...b611370bb5703a7efb587f9d136a52ea24c5c38c)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/a5ac7e51b41094c92402da3b24
+376905380afc29...692973e3d937129bcbf40652eb9f2f61becf3332)Updates
+`github/codeql-action` from 3.25.8 to 3.25.10 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/2e230e8fe0ad3a14a340ad
+0815ddb96d599d2aff...23acc5c183826b7a8a97bce3cecc52db901f8251)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/f079b8493333aace61c814
+88f8bd40919487bd9f...2e230e8fe0ad3a14a340ad0815ddb96d599d2aff)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/9fdb3e49720b44c48891d0
+36bb502feb25684276...f079b8493333aace61c81488f8bd40919487bd9f)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/44c2b7a8a4ea60a981eaca3cf9
+39b5f4305c123b...a5ac7e51b41094c92402da3b24376905380afc29)Updates
+`github/codeql-action` from 3.25.5 to 3.25.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/b7cec7526559c32f161647
+6ff32d17ba4c59b2d6...9fdb3e49720b44c48891d036bb502feb25684276)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/0ad4b8fadaa221de15dcec353f
+45205ec38ea70b...44c2b7a8a4ea60a981eaca3cf939b5f4305c123b)Updates
+`github/codeql-action` from 3.25.3 to 3.25.5 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/d39d31e687223d841ef683
+f52467bd88e9b21c14...b7cec7526559c32f1616476ff32d17ba4c59b2d6)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/1d96c772d19495a3b5c517cd2b
+c0cb401ea0529f...0ad4b8fadaa221de15dcec353f45205ec38ea70b)Updates
+`github/codeql-action` from 3.25.1 to 3.25.3 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/c7f9125735019aa87cfc36
+1530512d50ea439c71...d39d31e687223d841ef683f52467bd88e9b21c14)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+https://lists.defectivebydesign.org/archive/html/help-flex/2013-01/msg00000.html
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/9bb56186c3b09b4f86b1c65136
+769dd318469633...1d96c772d19495a3b5c517cd2bc0cb401ea0529f)Updates
+`github/codeql-action` from 3.24.10 to 3.25.1 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/4355270be187e1b672a7a1
+c7c7bae5afdc1ab94a...c7f9125735019aa87cfc361530512d50ea439c71)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/1b1aada464948af03b9508
+97e5eb522f92603cc2...4355270be187e1b672a7a1c7c7bae5afdc1ab94a)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/05963f47d870e2cb19a537
+396c1f668a348c7d8f...1b1aada464948af03b950897e5eb522f92603cc2)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/012739e5082ff0c22ca6d6
+ab32e07c36df03c4a4...e5f05b81d5b6ff8cfa111c80c22c5fd02a384118)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/407ffafae6a767df3e0230
+c3df91b6443ae8df75...c0d1daa7f7e14667747d73a7dbbe8c074bc8bfe2)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/74483a38d39275f33fcff5
+f35b679b5ca4a26a99...407ffafae6a767df3e0230c3df91b6443ae8df75)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/8ade135a41bc03ea155e62e844
+d188df1ea18608...b4ffde65f46336ab88eb53be808477a3936bae11)Updates
+`github/codeql-action` from 2.22.3 to 2.22.5 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/0116bc2df50751f9724a2e
+35ef1f24d22f90e4e1...74483a38d39275f33fcff5f35b679b5ca4a26a99)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/ddccb873888234080b77e9
+bc2d4764d5ccaaccf9...0116bc2df50751f9724a2e35ef1f24d22f90e4e1)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/actions/checkout/compare/3df4ab11eba7bda6032a0b82a6
+bb43b11571feac...8ade135a41bc03ea155e62e844d188df1ea18608)Updates
+`github/codeql-action` from 2.21.7 to 2.21.9 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/04daf014b50eaf774287bf
+3f0f1869d4b4c4b913...ddccb873888234080b77e9bc2d4764d5ccaaccf9)--- updated-
+dependencies: - dependency-name: actions/checkout   dependency-type:
+direct:production   update-type: version-update:semver-minor   dependency-group:
+github-actions - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/00e563ead9f72a8461b248
+76bee2d0c2e8bd2ee8...04daf014b50eaf774287bf3f0f1869d4b4c4b913)--- updated-
+dependencies: - dependency-name: github/codeql-action   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+<https://lists.gnu.org/archive/html/bug-autoconf/2018-02/msg00005.html>As a
+workaround, let's move comments out of AC_CHECK_FUNCS.  Signed-off-by: Kang-Che
+Sung <explorer09@gmail.com>
+
+--===============7673596789216432886==--
