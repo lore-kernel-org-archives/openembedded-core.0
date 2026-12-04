@@ -1,42 +1,41 @@
-Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3179.1796407240729767982
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3187.1796407246891670902
  for <openembedded-core@lists.openembedded.org>;
  Fri, 04 Dec 2026 10:00:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=heZ8Vef5;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=hGXgRqkf;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a242375ba4-30598d25-3ceb-4710-9c20-0ca7a08b51f3-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=IeC5PSnX;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=h7kDR5oW;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a242375bda-65467e39-c183-4e05-a58f-fbc3754ced8e-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796407254;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=/L/NgJ67z76qMZI17fDms3uMGIOlIrw5LR6wQWOVnxk=;
-	b=heZ8Vef5TeEJXmeWGZkOBrAmWRaho2aTKzEw8fX/LYTutzQErLWtSAw2onlIHY/y
-	BzHpWx1LzAs0K8GK4VjxWZHusqrWVZLysg8G7PX680dnO1i37zVew6Kl3nod7cIO1QR
-	dFjFtAPdmwrPe/U6cD4o1UzwRiy7+1Z53n1LPdUM=
+	bh=QElQIBY4+A4A6IvHUNMvlmaodqnFFDqPkaU5LnkXGdE=;
+	b=IeC5PSnXGqsDsRuOXqlh4YQxOxwspu+sVIz6oYcoaG0WndM+KcOySJMajrGiCn9T
+	NEtuW/SSgfiqLdXtVbl06zDaI+5HXJrJTxMwCAH2j1KWA4Lpby6KdoFr+y4a3UYUdYl
+	BHYkM5bPtXidPJPfZ8cLehcekYYHGRa/lylMA2ZQ=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796407254;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=/L/NgJ67z76qMZI17fDms3uMGIOlIrw5LR6wQWOVnxk=;
-	b=hGXgRqkf1FCeJYzqSzUz9gku9ugqAQTQViJg7mJzscF1iKR9nTaWXZZjnIj8lWIe
-	tdi9Aoi4IviNzzPtMZBEnn9p8MjBVM2gMfr4znU1tVWTLcL4YuE4xt4t6eNqTXgBoko
-	WedWXIjIR9GPi63HN6a63i4dI5YeEVHwNKGdi8x0=
-Content-Type: multipart/mixed; boundary="===============4047474604884059163=="
+	bh=QElQIBY4+A4A6IvHUNMvlmaodqnFFDqPkaU5LnkXGdE=;
+	b=h7kDR5oWIdwcnpdigU/GJxlByI7OgshlWicY3nj/XqSHt/OSDy1dmT1a/gYEhM6T
+	Og5us5PnONEuwIA9UTOWWJUW17P2UO1QsnssOf/OLxhP3kYdFQUCnD5LgN5MZn25MFc
+	D+goq7sfpnK4uTp9jl06dAPWjDhKydo6XmrduLQo=
+Content-Type: multipart/mixed; boundary="===============7646988161781814015=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Ross Burton <ross.burton@arm.com>
+To: Vincent Davis Jr <vince@underview.tech>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] vulkan-samples: upgrading to
- 65d2ec562c5d34ab025e208b4588be102b9f86b7 FAILED
-Message-ID: <010101a242375ba4-30598d25-3ceb-4710-9c20-0ca7a08b51f3-000000@us-west-2.amazonses.com>
+Subject: [AUH] vulkan-validation-layers: upgrading to 1.4.363.1 SUCCEEDED
+Message-ID: <010101a242375bda-65467e39-c183-4e05-a58f-fbc3754ced8e-000000@us-west-2.amazonses.com>
 Date: Fri, 4 Dec 2026 18:00:53 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.29
+X-SES-Outgoing: 2026.12.04-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 18:00:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252077
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252076
 
---===============4047474604884059163==
+--===============7646988161781814015==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -44,16 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *vulkan-samples* to *65d2ec562c5d34ab025e208b4588be102b9f86b7* has Failed(do_compile).
-
-Detailed error information:
-
-do_compile failed
-
-
+that the automatic attempt to upgrade the recipe(s) *vulkan-validation-layers* to *1.4.363.1* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-vulkan-samples-upgrade-to-latest-revision.patch
+    - apply the patch: git am 0001-vulkan-validation-layers-upgrade-1.4.363.0-1.4.363.1.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -71,298 +64,108 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 722a12d0b7761d99d535c83268676c260e19f748 Mon Sep 17 00:00:00 2001
+From 354dc51bc20d7e8113db673a5c9d37bbced1f4fc Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 16:21:41 +0000
-Subject: [PATCH] vulkan-samples: upgrade to latest revision
+Date: Fri, 4 Dec 2026 16:23:59 +0000
+Subject: [PATCH] vulkan-validation-layers: upgrade 1.4.363.0 -> 1.4.363.1
 
-Fix resize handling in the dynamic fragment shading rate sample
-Limit line length in framework/core to 120.
-Clean up project solution structure
-Merge pull request #1606 from gpx1000/ci/clang-format-suggestions
-Make clang-format create a formatting patch and upload it as a suggested fix in
-a comment that the contributor can simply click a button to accept edits.
-Fix two broken links in the extension sample docs
-Reduce build times: break framework/apps dependency cycle and add shared PCH
-Fix tensor and data graph documentation links
-Add descriptive alt text to the mipmap generation sample images
-Update framework sample template
-Merge pull request #1596 from ARM-software/fix/antora-node-version
-Pin Node.js version for Antora documentation CI
-Add a check for full screen exclusive support to the GPU selection
-Load spirv in ShaderModule from data or file, instead of just file.
-Fix TOSA RESCALE operands in tensor image aliasing sample
-Resolve VVL error about wrong image layout in extensions sample
-dynamic_rendering_local_read.
-Unify vkb::VulkanException and vkb::common::HPPVulkanException into
-vkb::common::VulkanException<bindingType>
-Use textureLod instead of the texture
-Fix broken links in Tensor and Data Graph examples.
-Support Vulkan Loader and VVL on iOS Simulator for SDKs >= 1.4.357
-Remove unused PostProcessingComputePass
-upgrade clang-tools for CI
-Fix disabled FIFO latest ready mode in swapchain recreation
-Limit clang-tidy CI check to C/C++ source files
-Align all general DebugUtilsMessengerCallbacks as in hpp_hello_triangle.
-Fix acquire semaphore handling for suboptimal swapchains
-Fix usage of
-vkCreateDebugUtilsMessengerEXT/vk::Instance::createDebugUtilsMessengerEXT.
-Unify vkb::ShaderModule and vkb::core::HPPShaderModule into
-vkb::core::ShaderModule<bindingType>
-Use correct compile define
-Remove C++20 requirement
-Use correct regionCount Fixes #1581
-Fix GUI buffer update with deferred allocation
-Update assets submodule to include upstream additions
-Cleanup on debug callback.
-Refactor device extension handling
-Add a Gaussian Splat and octomap rendering sample
-Add sample demonstrating VK_EXT_layer_settings usage
-Change framework.lib from object to static lib.
-Adjust wording
-Add simple API sample for VK_EXT_present_timing.
-Add new sample for VK_EXT_descriptor_heap
-Limit number of columns in framework to 120
-Add a new sample for VK_EXT_device_fault
-add shader quad control sample demonstrating VK_KHR_shader_quad_control
-features.
-Move call to ApiVulkanSample::submit_frame to after submitting both graphics
-command buffers
-Unify vkb::PipelineState and vkb::rendering::HPPPipelineState into
-vkb::rendering::PipelineState<bindingType>
-Add VK_KHR_pipeline_binary sample
-Merge pull request #1551 from KhronosGroup/contributing/add-ai-block
-chore: Fix dates and reintroduce old style copyright
-chore: Updates to CONTRIBUTING.adoc - Remove old style Apache 2.0 headers in
-favour of SPDX headers - Update example headers to use new SPDX headers - Add
-Khronos copyright for 2026
-chore: Add AI-Assisted Contributions and fix CLA pre-disclosure
 ---
- meta/recipes-graphics/vulkan/vulkan-samples_git.bb | 2 +-
+ ...ayers_1.4.363.0.bb => vulkan-validation-layers_1.4.363.1.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-graphics/vulkan/{vulkan-validation-layers_1.4.363.0.bb => vulkan-validation-layers_1.4.363.1.bb} (97%)
 
-diff --git a/meta/recipes-graphics/vulkan/vulkan-samples_git.bb b/meta/recipes-graphics/vulkan/vulkan-samples_git.bb
-index 3d965ff22e..296d3d7527 100644
---- a/meta/recipes-graphics/vulkan/vulkan-samples_git.bb
-+++ b/meta/recipes-graphics/vulkan/vulkan-samples_git.bb
-@@ -9,7 +9,7 @@ SRC_URI = "gitsm://github.com/KhronosGroup/Vulkan-Samples.git;branch=main;protoc
-            "
+diff --git a/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.0.bb b/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb
+similarity index 97%
+rename from meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.0.bb
+rename to meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb
+index 10f74b49ec..58aa70e9e4 100644
+--- a/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.0.bb
++++ b/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb
+@@ -9,7 +9,7 @@ LICENSE = "Apache-2.0 AND BSL-1.0 AND MIT AND BSD-2-Clause AND (Apache-2.0 WITH
+ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=15158583155fe4efc33ea65c1370a177"
  
- UPSTREAM_CHECK_COMMITS = "1"
--SRCREV = "383471195757abdd43339c464db60449619d4f84"
-+SRCREV = "65d2ec562c5d34ab025e208b4588be102b9f86b7"
+ SRC_URI = "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.363;protocol=https;tag=vulkan-sdk-${PV}"
+-SRCREV = "15c64e73db67e27ff0215708fbe48684a35c6827"
++SRCREV = "317cff060893783f96d4174f50491e6374eb3714"
  
- UPSTREAM_CHECK_GITTAGREGEX = "These are not the releases you're looking for"
+ REQUIRED_DISTRO_FEATURES = "vulkan"
  
 -- 
 2.47.1
 
 
---===============4047474604884059163==
+--===============7646988161781814015==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
+Content-Disposition: attachment;
+ filename="vulkan-validation-layers-changelog.txt"
 
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2021 targets, 42 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
+sync: Fix semaphore host wait for cross-queue synchronization
 
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-d6618779e99a443fe04cdd9977d05ec52646e4c0"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:d6618779e99a443fe04cdd9977d05ec52646e4c0"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 58 Local 47 Mirrors 0 Missed 11 Current 314 (81% match, 97% complete)
-done.
-Removing 8 stale sstate objects for arch x86-64-v3...done.
-Removing 1 stale sstate objects for arch qemux86_64...done.
-NOTE: Executing Tasks
-NOTE: Setscene tasks completed
-NOTE: Running task 890 of 1009 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-samples_git.bb:do_fetch)
-NOTE: recipe vulkan-samples-git-r0: task do_fetch: Started
-WARNING: vulkan-samples-git-r0 do_fetch: Failed to fetch URL gitsm://github.com/KhronosGroup/Vulkan-Samples-Assets;protocol=https;name=assets;subpath=assets;nobranch=1;lfs=0;bareclone=1;nobranch=1, attempting MIRRORS if available
-WARNING: vulkan-samples-git-r0 do_fetch: Failed to fetch URL gitsm://github.com/KhronosGroup/Vulkan-Samples.git;branch=main;protocol=https;lfs=0, attempting MIRRORS if available
-NOTE: recipe vulkan-samples-git-r0: task do_fetch: Failed
-NOTE: Tasks Summary: Attempted 990 tasks of which 989 didn't need to be rerun and 1 failed.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261204162118.txt
-You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261204162118.txt [-s server]
-NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
-
-Summary: 1 task failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-samples_git.bb:do_fetch
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-samples/git/temp/log.do_fetch.452472
-Summary: There were 2 WARNING messages.
-Summary: There were 4 ERROR messages, returning a non-zero exit code.
-ERROR: vulkan-samples-git-r0 do_fetch: Fetcher failure: Unable to find revision 2e79ef91d398fc2c50f1802cf94a842a01e9f964 in branch  even from upstream
-ERROR: vulkan-samples-git-r0 do_fetch: gitsm: submodule download failed: FetchError Fetcher failure for URL: 'gitsm://github.com/KhronosGroup/Vulkan-Samples-Assets;protocol=https;name=assets;subpath=assets;nobranch=1;lfs=0;bareclone=1;nobranch=1'. Unable to fetch URL from any source.
-ERROR: vulkan-samples-git-r0 do_fetch: Fetcher failure for URL: 'gitsm://github.com/KhronosGroup/Vulkan-Samples-Assets;protocol=https;name=assets;subpath=assets;nobranch=1;lfs=0;bareclone=1;nobranch=1'. Unable to fetch URL from any source.
-ERROR: vulkan-samples-git-r0 do_fetch: Bitbake Fetcher Error: FetchError('Unable to fetch URL from any source.', 'gitsm://github.com/KhronosGroup/Vulkan-Samples.git;branch=main;protocol=https;lfs=0')
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-samples/git/temp/log.do_fetch.452472
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-samples_git.bb:do_fetch) failed with exit code '1'
-
---===============4047474604884059163==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="vulkan-samples-changelog.txt"
-
-Fix resize handling in the dynamic fragment shading rate sample
-Limit line length in framework/core to 120.
-Clean up project solution structure
-Merge pull request #1606 from gpx1000/ci/clang-format-suggestions
-Make clang-format create a formatting patch and upload it as a suggested fix in
-a comment that the contributor can simply click a button to accept edits.
-Fix two broken links in the extension sample docs
-Reduce build times: break framework/apps dependency cycle and add shared PCH
-Fix tensor and data graph documentation links
-Add descriptive alt text to the mipmap generation sample images
-Update framework sample template
-Merge pull request #1596 from ARM-software/fix/antora-node-version
-Pin Node.js version for Antora documentation CI
-Add a check for full screen exclusive support to the GPU selection
-Load spirv in ShaderModule from data or file, instead of just file.
-Fix TOSA RESCALE operands in tensor image aliasing sample
-Resolve VVL error about wrong image layout in extensions sample
-dynamic_rendering_local_read.
-Unify vkb::VulkanException and vkb::common::HPPVulkanException into
-vkb::common::VulkanException<bindingType>
-Use textureLod instead of the texture
-Fix broken links in Tensor and Data Graph examples.
-Support Vulkan Loader and VVL on iOS Simulator for SDKs >= 1.4.357
-Remove unused PostProcessingComputePass
-upgrade clang-tools for CI
-Fix disabled FIFO latest ready mode in swapchain recreation
-Limit clang-tidy CI check to C/C++ source files
-Align all general DebugUtilsMessengerCallbacks as in hpp_hello_triangle.
-Fix acquire semaphore handling for suboptimal swapchains
-Fix usage of
-vkCreateDebugUtilsMessengerEXT/vk::Instance::createDebugUtilsMessengerEXT.
-Unify vkb::ShaderModule and vkb::core::HPPShaderModule into
-vkb::core::ShaderModule<bindingType>
-Use correct compile define
-Remove C++20 requirement
-Use correct regionCount Fixes #1581
-Fix GUI buffer update with deferred allocation
-Update assets submodule to include upstream additions
-Cleanup on debug callback.
-Refactor device extension handling
-Add a Gaussian Splat and octomap rendering sample
-Add sample demonstrating VK_EXT_layer_settings usage
-Change framework.lib from object to static lib.
-Adjust wording
-Add simple API sample for VK_EXT_present_timing.
-Add new sample for VK_EXT_descriptor_heap
-Limit number of columns in framework to 120
-Add a new sample for VK_EXT_device_fault
-add shader quad control sample demonstrating VK_KHR_shader_quad_control
-features.
-Move call to ApiVulkanSample::submit_frame to after submitting both graphics
-command buffers
-Unify vkb::PipelineState and vkb::rendering::HPPPipelineState into
-vkb::rendering::PipelineState<bindingType>
-Add VK_KHR_pipeline_binary sample
-Merge pull request #1551 from KhronosGroup/contributing/add-ai-block
-chore: Fix dates and reintroduce old style copyright
-chore: Updates to CONTRIBUTING.adoc - Remove old style Apache 2.0 headers in
-favour of SPDX headers - Update example headers to use new SPDX headers - Add
-Khronos copyright for 2026
-chore: Add AI-Assisted Contributions and fix CLA pre-disclosure
-
---===============4047474604884059163==
+--===============7646988161781814015==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-vulkan-samples-upgrade-to-latest-revision.patch"
+ filename="0001-vulkan-validation-layers-upgrade-1.4.363.0-1.4.363.1.patch"
 
-RnJvbSA3MjJhMTJkMGI3NzYxZDk5ZDUzNWM4MzI2ODY3NmMyNjBlMTlmNzQ4IE1vbiBTZXAgMTcg
+RnJvbSAzNTRkYzUxYmMyMGQ3ZTgxMTNkYjY3M2E1YzlkMzdiYmNlZDFmNGZjIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxNjoyMTo0MSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHZ1
-bGthbi1zYW1wbGVzOiB1cGdyYWRlIHRvIGxhdGVzdCByZXZpc2lvbgoKRml4IHJlc2l6ZSBoYW5k
-bGluZyBpbiB0aGUgZHluYW1pYyBmcmFnbWVudCBzaGFkaW5nIHJhdGUgc2FtcGxlCkxpbWl0IGxp
-bmUgbGVuZ3RoIGluIGZyYW1ld29yay9jb3JlIHRvIDEyMC4KQ2xlYW4gdXAgcHJvamVjdCBzb2x1
-dGlvbiBzdHJ1Y3R1cmUKTWVyZ2UgcHVsbCByZXF1ZXN0ICMxNjA2IGZyb20gZ3B4MTAwMC9jaS9j
-bGFuZy1mb3JtYXQtc3VnZ2VzdGlvbnMKTWFrZSBjbGFuZy1mb3JtYXQgY3JlYXRlIGEgZm9ybWF0
-dGluZyBwYXRjaCBhbmQgdXBsb2FkIGl0IGFzIGEgc3VnZ2VzdGVkIGZpeCBpbgphIGNvbW1lbnQg
-dGhhdCB0aGUgY29udHJpYnV0b3IgY2FuIHNpbXBseSBjbGljayBhIGJ1dHRvbiB0byBhY2NlcHQg
-ZWRpdHMuCkZpeCB0d28gYnJva2VuIGxpbmtzIGluIHRoZSBleHRlbnNpb24gc2FtcGxlIGRvY3MK
-UmVkdWNlIGJ1aWxkIHRpbWVzOiBicmVhayBmcmFtZXdvcmsvYXBwcyBkZXBlbmRlbmN5IGN5Y2xl
-IGFuZCBhZGQgc2hhcmVkIFBDSApGaXggdGVuc29yIGFuZCBkYXRhIGdyYXBoIGRvY3VtZW50YXRp
-b24gbGlua3MKQWRkIGRlc2NyaXB0aXZlIGFsdCB0ZXh0IHRvIHRoZSBtaXBtYXAgZ2VuZXJhdGlv
-biBzYW1wbGUgaW1hZ2VzClVwZGF0ZSBmcmFtZXdvcmsgc2FtcGxlIHRlbXBsYXRlCk1lcmdlIHB1
-bGwgcmVxdWVzdCAjMTU5NiBmcm9tIEFSTS1zb2Z0d2FyZS9maXgvYW50b3JhLW5vZGUtdmVyc2lv
-bgpQaW4gTm9kZS5qcyB2ZXJzaW9uIGZvciBBbnRvcmEgZG9jdW1lbnRhdGlvbiBDSQpBZGQgYSBj
-aGVjayBmb3IgZnVsbCBzY3JlZW4gZXhjbHVzaXZlIHN1cHBvcnQgdG8gdGhlIEdQVSBzZWxlY3Rp
-b24KTG9hZCBzcGlydiBpbiBTaGFkZXJNb2R1bGUgZnJvbSBkYXRhIG9yIGZpbGUsIGluc3RlYWQg
-b2YganVzdCBmaWxlLgpGaXggVE9TQSBSRVNDQUxFIG9wZXJhbmRzIGluIHRlbnNvciBpbWFnZSBh
-bGlhc2luZyBzYW1wbGUKUmVzb2x2ZSBWVkwgZXJyb3IgYWJvdXQgd3JvbmcgaW1hZ2UgbGF5b3V0
-IGluIGV4dGVuc2lvbnMgc2FtcGxlCmR5bmFtaWNfcmVuZGVyaW5nX2xvY2FsX3JlYWQuClVuaWZ5
-IHZrYjo6VnVsa2FuRXhjZXB0aW9uIGFuZCB2a2I6OmNvbW1vbjo6SFBQVnVsa2FuRXhjZXB0aW9u
-IGludG8KdmtiOjpjb21tb246OlZ1bGthbkV4Y2VwdGlvbjxiaW5kaW5nVHlwZT4KVXNlIHRleHR1
-cmVMb2QgaW5zdGVhZCBvZiB0aGUgdGV4dHVyZQpGaXggYnJva2VuIGxpbmtzIGluIFRlbnNvciBh
-bmQgRGF0YSBHcmFwaCBleGFtcGxlcy4KU3VwcG9ydCBWdWxrYW4gTG9hZGVyIGFuZCBWVkwgb24g
-aU9TIFNpbXVsYXRvciBmb3IgU0RLcyA+PSAxLjQuMzU3ClJlbW92ZSB1bnVzZWQgUG9zdFByb2Nl
-c3NpbmdDb21wdXRlUGFzcwp1cGdyYWRlIGNsYW5nLXRvb2xzIGZvciBDSQpGaXggZGlzYWJsZWQg
-RklGTyBsYXRlc3QgcmVhZHkgbW9kZSBpbiBzd2FwY2hhaW4gcmVjcmVhdGlvbgpMaW1pdCBjbGFu
-Zy10aWR5IENJIGNoZWNrIHRvIEMvQysrIHNvdXJjZSBmaWxlcwpBbGlnbiBhbGwgZ2VuZXJhbCBE
-ZWJ1Z1V0aWxzTWVzc2VuZ2VyQ2FsbGJhY2tzIGFzIGluIGhwcF9oZWxsb190cmlhbmdsZS4KRml4
-IGFjcXVpcmUgc2VtYXBob3JlIGhhbmRsaW5nIGZvciBzdWJvcHRpbWFsIHN3YXBjaGFpbnMKRml4
-IHVzYWdlIG9mCnZrQ3JlYXRlRGVidWdVdGlsc01lc3NlbmdlckVYVC92azo6SW5zdGFuY2U6OmNy
-ZWF0ZURlYnVnVXRpbHNNZXNzZW5nZXJFWFQuClVuaWZ5IHZrYjo6U2hhZGVyTW9kdWxlIGFuZCB2
-a2I6OmNvcmU6OkhQUFNoYWRlck1vZHVsZSBpbnRvCnZrYjo6Y29yZTo6U2hhZGVyTW9kdWxlPGJp
-bmRpbmdUeXBlPgpVc2UgY29ycmVjdCBjb21waWxlIGRlZmluZQpSZW1vdmUgQysrMjAgcmVxdWly
-ZW1lbnQKVXNlIGNvcnJlY3QgcmVnaW9uQ291bnQgRml4ZXMgIzE1ODEKRml4IEdVSSBidWZmZXIg
-dXBkYXRlIHdpdGggZGVmZXJyZWQgYWxsb2NhdGlvbgpVcGRhdGUgYXNzZXRzIHN1Ym1vZHVsZSB0
-byBpbmNsdWRlIHVwc3RyZWFtIGFkZGl0aW9ucwpDbGVhbnVwIG9uIGRlYnVnIGNhbGxiYWNrLgpS
-ZWZhY3RvciBkZXZpY2UgZXh0ZW5zaW9uIGhhbmRsaW5nCkFkZCBhIEdhdXNzaWFuIFNwbGF0IGFu
-ZCBvY3RvbWFwIHJlbmRlcmluZyBzYW1wbGUKQWRkIHNhbXBsZSBkZW1vbnN0cmF0aW5nIFZLX0VY
-VF9sYXllcl9zZXR0aW5ncyB1c2FnZQpDaGFuZ2UgZnJhbWV3b3JrLmxpYiBmcm9tIG9iamVjdCB0
-byBzdGF0aWMgbGliLgpBZGp1c3Qgd29yZGluZwpBZGQgc2ltcGxlIEFQSSBzYW1wbGUgZm9yIFZL
-X0VYVF9wcmVzZW50X3RpbWluZy4KQWRkIG5ldyBzYW1wbGUgZm9yIFZLX0VYVF9kZXNjcmlwdG9y
-X2hlYXAKTGltaXQgbnVtYmVyIG9mIGNvbHVtbnMgaW4gZnJhbWV3b3JrIHRvIDEyMApBZGQgYSBu
-ZXcgc2FtcGxlIGZvciBWS19FWFRfZGV2aWNlX2ZhdWx0CmFkZCBzaGFkZXIgcXVhZCBjb250cm9s
-IHNhbXBsZSBkZW1vbnN0cmF0aW5nIFZLX0tIUl9zaGFkZXJfcXVhZF9jb250cm9sCmZlYXR1cmVz
-LgpNb3ZlIGNhbGwgdG8gQXBpVnVsa2FuU2FtcGxlOjpzdWJtaXRfZnJhbWUgdG8gYWZ0ZXIgc3Vi
-bWl0dGluZyBib3RoIGdyYXBoaWNzCmNvbW1hbmQgYnVmZmVycwpVbmlmeSB2a2I6OlBpcGVsaW5l
-U3RhdGUgYW5kIHZrYjo6cmVuZGVyaW5nOjpIUFBQaXBlbGluZVN0YXRlIGludG8KdmtiOjpyZW5k
-ZXJpbmc6OlBpcGVsaW5lU3RhdGU8YmluZGluZ1R5cGU+CkFkZCBWS19LSFJfcGlwZWxpbmVfYmlu
-YXJ5IHNhbXBsZQpNZXJnZSBwdWxsIHJlcXVlc3QgIzE1NTEgZnJvbSBLaHJvbm9zR3JvdXAvY29u
-dHJpYnV0aW5nL2FkZC1haS1ibG9jawpjaG9yZTogRml4IGRhdGVzIGFuZCByZWludHJvZHVjZSBv
-bGQgc3R5bGUgY29weXJpZ2h0CmNob3JlOiBVcGRhdGVzIHRvIENPTlRSSUJVVElORy5hZG9jIC0g
-UmVtb3ZlIG9sZCBzdHlsZSBBcGFjaGUgMi4wIGhlYWRlcnMgaW4KZmF2b3VyIG9mIFNQRFggaGVh
-ZGVycyAtIFVwZGF0ZSBleGFtcGxlIGhlYWRlcnMgdG8gdXNlIG5ldyBTUERYIGhlYWRlcnMgLSBB
-ZGQKS2hyb25vcyBjb3B5cmlnaHQgZm9yIDIwMjYKY2hvcmU6IEFkZCBBSS1Bc3Npc3RlZCBDb250
-cmlidXRpb25zIGFuZCBmaXggQ0xBIHByZS1kaXNjbG9zdXJlCi0tLQogbWV0YS9yZWNpcGVzLWdy
-YXBoaWNzL3Z1bGthbi92dWxrYW4tc2FtcGxlc19naXQuYmIgfCAyICstCiAxIGZpbGUgY2hhbmdl
-ZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lw
-ZXMtZ3JhcGhpY3MvdnVsa2FuL3Z1bGthbi1zYW1wbGVzX2dpdC5iYiBiL21ldGEvcmVjaXBlcy1n
-cmFwaGljcy92dWxrYW4vdnVsa2FuLXNhbXBsZXNfZ2l0LmJiCmluZGV4IDNkOTY1ZmYyMmUuLjI5
-NmQzZDc1MjcgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2Fu
-LXNhbXBsZXNfZ2l0LmJiCisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2Fu
-LXNhbXBsZXNfZ2l0LmJiCkBAIC05LDcgKzksNyBAQCBTUkNfVVJJID0gImdpdHNtOi8vZ2l0aHVi
-LmNvbS9LaHJvbm9zR3JvdXAvVnVsa2FuLVNhbXBsZXMuZ2l0O2JyYW5jaD1tYWluO3Byb3RvYwog
-ICAgICAgICAgICAiCiAKIFVQU1RSRUFNX0NIRUNLX0NPTU1JVFMgPSAiMSIKLVNSQ1JFViA9ICIz
-ODM0NzExOTU3NTdhYmRkNDMzMzljNDY0ZGI2MDQ0OTYxOWQ0Zjg0IgorU1JDUkVWID0gIjY1ZDJl
-YzU2MmM1ZDM0YWIwMjVlMjA4YjQ1ODhiZTEwMmI5Zjg2YjciCiAKIFVQU1RSRUFNX0NIRUNLX0dJ
-VFRBR1JFR0VYID0gIlRoZXNlIGFyZSBub3QgdGhlIHJlbGVhc2VzIHlvdSdyZSBsb29raW5nIGZv
-ciIKIAotLSAKMi40Ny4xCgo=
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAxNjoyMzo1OSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHZ1
+bGthbi12YWxpZGF0aW9uLWxheWVyczogdXBncmFkZSAxLjQuMzYzLjAgLT4gMS40LjM2My4xCgot
+LS0KIC4uLmF5ZXJzXzEuNC4zNjMuMC5iYiA9PiB2dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40
+LjM2My4xLmJifSB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxl
+dGlvbigtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4ve3Z1bGthbi12YWxp
+ZGF0aW9uLWxheWVyc18xLjQuMzYzLjAuYmIgPT4gdnVsa2FuLXZhbGlkYXRpb24tbGF5ZXJzXzEu
+NC4zNjMuMS5iYn0gKDk3JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZ3JhcGhpY3MvdnVs
+a2FuL3Z1bGthbi12YWxpZGF0aW9uLWxheWVyc18xLjQuMzYzLjAuYmIgYi9tZXRhL3JlY2lwZXMt
+Z3JhcGhpY3MvdnVsa2FuL3Z1bGthbi12YWxpZGF0aW9uLWxheWVyc18xLjQuMzYzLjEuYmIKc2lt
+aWxhcml0eSBpbmRleCA5NyUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3Z1bGth
+bi92dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40LjM2My4wLmJiCnJlbmFtZSB0byBtZXRhL3Jl
+Y2lwZXMtZ3JhcGhpY3MvdnVsa2FuL3Z1bGthbi12YWxpZGF0aW9uLWxheWVyc18xLjQuMzYzLjEu
+YmIKaW5kZXggMTBmNzRiNDllYy4uNThhYTcwZTllNCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVz
+LWdyYXBoaWNzL3Z1bGthbi92dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40LjM2My4wLmJiCisr
+KyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2FuLXZhbGlkYXRpb24tbGF5ZXJz
+XzEuNC4zNjMuMS5iYgpAQCAtOSw3ICs5LDcgQEAgTElDRU5TRSA9ICJBcGFjaGUtMi4wIEFORCBC
+U0wtMS4wIEFORCBNSVQgQU5EIEJTRC0yLUNsYXVzZSBBTkQgKEFwYWNoZS0yLjAgV0lUSAogTElD
+X0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRS50eHQ7bWQ1PTE1MTU4NTgzMTU1ZmU0ZWZj
+MzNlYTY1YzEzNzBhMTc3IgogCiBTUkNfVVJJID0gImdpdDovL2dpdGh1Yi5jb20vS2hyb25vc0dy
+b3VwL1Z1bGthbi1WYWxpZGF0aW9uTGF5ZXJzLmdpdDticmFuY2g9dnVsa2FuLXNkay0xLjQuMzYz
+O3Byb3RvY29sPWh0dHBzO3RhZz12dWxrYW4tc2RrLSR7UFZ9IgotU1JDUkVWID0gIjE1YzY0ZTcz
+ZGI2N2UyN2ZmMDIxNTcwOGZiZTQ4Njg0YTM1YzY4MjciCitTUkNSRVYgPSAiMzE3Y2ZmMDYwODkz
+NzgzZjk2ZDQxNzRmNTA0OTFlNjM3NGViMzcxNCIKIAogUkVRVUlSRURfRElTVFJPX0ZFQVRVUkVT
+ID0gInZ1bGthbiIKIAotLSAKMi40Ny4xCgo=
 
---===============4047474604884059163==--
+--===============7646988161781814015==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/vulkan-validation-layers: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/vulkan-validation-layers: SRC_URI changed from "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.363;protocol=https;tag=vulkan-sdk-1.4.363.0" to "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.363;protocol=https;tag=vulkan-sdk-1.4.363.1"
+packages/x86-64-v3-poky-linux/vulkan-validation-layers: PV changed from "1.4.363.0" to "1.4.363.1"
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dbg: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dbg: PKGSIZE changed from 374121432 to 374157824 (+0%)
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dbg: PV changed from "1.4.363.0" to "1.4.363.1"
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dev: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dev: PV changed from "1.4.363.0" to "1.4.363.1"
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-doc: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-doc: PV changed from "1.4.363.0" to "1.4.363.1"
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-locale: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-locale: PV changed from "1.4.363.0" to "1.4.363.1"
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-src: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-src: PKGSIZE changed from 35929616 to 35930513 (+0%)
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-src: FILELIST: directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/object_tracker -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/object_tracker, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/thread_tracker -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/thread_tracker, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/shaders -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/shaders, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/descriptor_validation -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/descriptor_validation, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/core_checks -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/core_checks, directory renamed /usr/src/debug/vulkan-validation-laye
+ rs/1.4.363.0/layers/drawdispatch -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/drawdispatch, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/stateless -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/stateless, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/debug_printf -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/debug_printf, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpu_dump -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpu_dump, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/best_practices -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/best_practices, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/instrumentation -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/instrumentation, directory renamed /usr/src/debug/vulkan-validation-layers/1.
+ 4.363.0/layers/containers -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/containers, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/legacy -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/legacy, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/external -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/external, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/external/vma -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/external/vma, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/core -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/core, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/utils -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/utils, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/vulkan/generated -> /usr/src/debug/vulkan-validation
+ -layers/1.4.363.1/layers/vulkan/generated, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/spirv -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/spirv, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/sync -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/sync, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/shaders/validation_cmd -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/shaders/validation_cmd, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/shaders/setup -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/shaders/setup, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/error_message -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/error_message, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/state_tracker -> /usr/src/debug/vulkan-
+ validation-layers/1.4.363.1/layers/state_tracker, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/chassis -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/chassis, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/resources -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/resources, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/validation_cmd -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/validation_cmd
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-src: PV changed from "1.4.363.0" to "1.4.363.1"
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-staticdev: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-staticdev: PV changed from "1.4.363.0" to "1.4.363.1"
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers: PV changed from "1.4.363.0" to "1.4.363.1"
+
+--===============7646988161781814015==--
