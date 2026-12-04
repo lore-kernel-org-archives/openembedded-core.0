@@ -1,41 +1,41 @@
-Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2160.1796365643799018506
+Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2362.1796365643946323855
  for <openembedded-core@lists.openembedded.org>;
- Thu, 03 Dec 2026 22:27:23 -0800
+ Thu, 03 Dec 2026 22:27:24 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=WLQSZcfr;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=dya65Une;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a23fbc6cfd-05b33fce-c4bf-4181-8510-797cda23c62f-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=Lxi9e8vG;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=c2fRgQF9;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a23fbc6d7c-1c32517e-8ef0-4af1-b2f0-b0d1de56ea58-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796365643;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=tTZLpxuvaJQ8MJaJMN1Lr++jeFSeS5EzMyuxtO+3Y2M=;
-	b=WLQSZcfrThXkzg004wTf+NMwC2rbAmNbh2/hvKDD231jRyQCzOaTc2wEk4zzx3ml
-	C/GTHADlBZqrlC7vcQ6bgu4z2JjGyt5Ls79HG00V9q/ZVXKf19ubyzZBHDn4ZWHSo2S
-	dHutuH973DUB+0ISpGurBp9wobNbMlCSaIpKzGbc=
+	bh=NJzsMUgz3GggDExnHgW4rV1UDMfeCKBAWI+PmbCmAhE=;
+	b=Lxi9e8vGo6sjp4clSwximcHesvg1z/O59PVkbdxvS8TKodKBtDnSMEIBnE3mWN0t
+	blfW/pMkBnh0oHnE6VDcrsM+fNVIDdIt6jQr+8yBZLLqkcZE9YFAdn7uBAaajJeg9Og
+	KPtvE5wr4f9fiKm9NvzmFEAKBL7W5n/7QczGLuzk=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796365643;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=tTZLpxuvaJQ8MJaJMN1Lr++jeFSeS5EzMyuxtO+3Y2M=;
-	b=dya65Uney2y9kyWnJ1WzxWPuRRcZd7UxbnegpdToOlPfHN9CdWIZHgC1tNW5Q35A
-	R4K6wmMivzcbJEQaNzTzP8MeuVwi2mW+7MzAuo0tWYA2/0Kz8Oa8s5QKUDCwqthkkcc
-	6HdM75zoaNNCF9VC4kypdshR8MAVyAPKLn+GWHqM=
-Content-Type: multipart/mixed; boundary="===============6764255666097327432=="
+	bh=NJzsMUgz3GggDExnHgW4rV1UDMfeCKBAWI+PmbCmAhE=;
+	b=c2fRgQF9/RHUnURcGBpB8yZxeRvPqycrkMy4CO7pAAsLcq1vxu4QmD/KS8epNtQH
+	xuIUKHWp2ccDNtF9K6bwGkVns2dFs+JNhhunvLt4gODL60zrKLzvhY/nquMdKkituEy
+	s57Gn8xAPslq36qT4hfIuChHuUlbGhPPWC/yOE3M=
+Content-Type: multipart/mixed; boundary="===============0770614696553772915=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Vincent Davis Jr <vince@underview.tech>
+To: Jose Quaresma <quaresma.jose@gmail.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] vulkan-validation-layers: upgrading to 1.4.363.1 SUCCEEDED
-Message-ID: <010101a23fbc6cfd-05b33fce-c4bf-4181-8510-797cda23c62f-000000@us-west-2.amazonses.com>
+Subject: [AUH] shaderc: upgrading to 2026.5 SUCCEEDED
+Message-ID: <010101a23fbc6d7c-1c32517e-8ef0-4af1-b2f0-b0d1de56ea58-000000@us-west-2.amazonses.com>
 Date: Fri, 4 Dec 2026 06:27:23 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.04-54.240.27.193
+X-SES-Outgoing: 2026.12.04-54.240.27.33
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 06:27:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251933
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251934
 
---===============6764255666097327432==
+--===============0770614696553772915==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *vulkan-validation-layers* to *1.4.363.1* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *shaderc* to *2026.5* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-vulkan-validation-layers-upgrade-1.4.363.0-1.4.363.1.patch
+    - apply the patch: git am 0001-shaderc-upgrade-2026.4-2026.5.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,108 +64,179 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From bc359bbd5fb17a41a1740e1264596e3319f50296 Mon Sep 17 00:00:00 2001
+From d331eeb52503b0fb9865fd0261325ad092d9cb94 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 4 Dec 2026 06:14:26 +0000
-Subject: [PATCH] vulkan-validation-layers: upgrade 1.4.363.0 -> 1.4.363.1
+Date: Fri, 4 Dec 2026 06:05:53 +0000
+Subject: [PATCH] shaderc: upgrade 2026.4 -> 2026.5
 
+v2026.5-rc1 2026-12-01
+ - Update dependencies:
+    - Glslang 16.7.0
+    - SPIRV-Tools v2026.5.rc1, plus one commit
+    - SPIRV-Headers 2026-11-20 fb1379425b16e58dcbdda7be0f8604a7f5cdce78
+   Supports GL_EXT_clip_cull_distance and GL_ARB_cull_distance.
+ - Add options to generate NonSemantic.Shader.DebugInfo.100 debug info.
+    glslc: -gV, or -gVS to also embed the shader source
+ - C API: The shaderc_result_get_* functions now accept a null result,
+   as returned when allocation fails.
+ - Fix crash when given invalid SPIR-V assembly text
+ - Fix a one-time leak of a mutex, reported by leak checkers
+ - Harden against malformed or oversized input:
+    - Fail compilation of sources 2GiB or larger
+    - Report details of at most 3 conflicting #pragma shader_stage lines
+    - Truncate long or multi-line file names in messages
+    - Fix undefined behaviour when parsing non-ASCII text
+ - Fix -Wundef warnings on non-Windows platforms
 ---
- ...ayers_1.4.363.0.bb => vulkan-validation-layers_1.4.363.1.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/vulkan/{vulkan-validation-layers_1.4.363.0.bb => vulkan-validation-layers_1.4.363.1.bb} (97%)
+ .../0001-cmake-disable-building-external-dependencies.patch     | 2 +-
+ .../shaderc/{shaderc_2026.4.bb => shaderc_2026.5.bb}            | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta/recipes-graphics/shaderc/{shaderc_2026.4.bb => shaderc_2026.5.bb} (95%)
 
-diff --git a/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.0.bb b/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb
-similarity index 97%
-rename from meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.0.bb
-rename to meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb
-index 10f74b49ec..58aa70e9e4 100644
---- a/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.0.bb
-+++ b/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb
-@@ -9,7 +9,7 @@ LICENSE = "Apache-2.0 AND BSL-1.0 AND MIT AND BSD-2-Clause AND (Apache-2.0 WITH
- LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=15158583155fe4efc33ea65c1370a177"
+diff --git a/meta/recipes-graphics/shaderc/files/0001-cmake-disable-building-external-dependencies.patch b/meta/recipes-graphics/shaderc/files/0001-cmake-disable-building-external-dependencies.patch
+index 57fff1340e..67d651784d 100644
+--- a/meta/recipes-graphics/shaderc/files/0001-cmake-disable-building-external-dependencies.patch
++++ b/meta/recipes-graphics/shaderc/files/0001-cmake-disable-building-external-dependencies.patch
+@@ -1,4 +1,4 @@
+-From c7ebd558e5d62af7723ba804df4f0887ce7a83fd Mon Sep 17 00:00:00 2001
++From e3e6daa454f62ba5be312d805648658ed64e808b Mon Sep 17 00:00:00 2001
+ From: Jose Quaresma <quaresma.jose@gmail.com>
+ Date: Sat, 13 Feb 2021 00:45:56 +0000
+ Subject: [PATCH] cmake: disable building external dependencies
+diff --git a/meta/recipes-graphics/shaderc/shaderc_2026.4.bb b/meta/recipes-graphics/shaderc/shaderc_2026.5.bb
+similarity index 95%
+rename from meta/recipes-graphics/shaderc/shaderc_2026.4.bb
+rename to meta/recipes-graphics/shaderc/shaderc_2026.5.bb
+index 5ff3a63086..406e9783c6 100644
+--- a/meta/recipes-graphics/shaderc/shaderc_2026.4.bb
++++ b/meta/recipes-graphics/shaderc/shaderc_2026.5.bb
+@@ -6,7 +6,7 @@ HOMEPAGE = "https://github.com/google/shaderc"
+ LICENSE = "Apache-2.0"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
  
- SRC_URI = "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.363;protocol=https;tag=vulkan-sdk-${PV}"
--SRCREV = "15c64e73db67e27ff0215708fbe48684a35c6827"
-+SRCREV = "317cff060893783f96d4174f50491e6374eb3714"
- 
- REQUIRED_DISTRO_FEATURES = "vulkan"
- 
+-SRCREV = "d393a813c9b67c709d37b329203d72beb69d719e"
++SRCREV = "a990be083b48bd2357fe0c2db553ca92ac125494"
+ SRC_URI = "git://github.com/google/shaderc.git;protocol=https;branch=main;tag=v${PV} \
+            file://0001-cmake-disable-building-external-dependencies.patch \
+            "
 -- 
 2.47.1
 
 
---===============6764255666097327432==
+--===============0770614696553772915==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-vulkan-validation-layers-upgrade-1.4.363.0-1.4.363.1.patch"
+ filename="0001-shaderc-upgrade-2026.4-2026.5.patch"
 
-RnJvbSBiYzM1OWJiZDVmYjE3YTQxYTE3NDBlMTI2NDU5NmUzMzE5ZjUwMjk2IE1vbiBTZXAgMTcg
+RnJvbSBkMzMxZWViNTI1MDNiMGZiOTg2NWZkMDI2MTMyNWFkMDkyZDljYjk0IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAwNjoxNDoyNiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHZ1
-bGthbi12YWxpZGF0aW9uLWxheWVyczogdXBncmFkZSAxLjQuMzYzLjAgLT4gMS40LjM2My4xCgot
-LS0KIC4uLmF5ZXJzXzEuNC4zNjMuMC5iYiA9PiB2dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40
-LjM2My4xLmJifSB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxl
-dGlvbigtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4ve3Z1bGthbi12YWxp
-ZGF0aW9uLWxheWVyc18xLjQuMzYzLjAuYmIgPT4gdnVsa2FuLXZhbGlkYXRpb24tbGF5ZXJzXzEu
-NC4zNjMuMS5iYn0gKDk3JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZ3JhcGhpY3MvdnVs
-a2FuL3Z1bGthbi12YWxpZGF0aW9uLWxheWVyc18xLjQuMzYzLjAuYmIgYi9tZXRhL3JlY2lwZXMt
-Z3JhcGhpY3MvdnVsa2FuL3Z1bGthbi12YWxpZGF0aW9uLWxheWVyc18xLjQuMzYzLjEuYmIKc2lt
-aWxhcml0eSBpbmRleCA5NyUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3Z1bGth
-bi92dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40LjM2My4wLmJiCnJlbmFtZSB0byBtZXRhL3Jl
-Y2lwZXMtZ3JhcGhpY3MvdnVsa2FuL3Z1bGthbi12YWxpZGF0aW9uLWxheWVyc18xLjQuMzYzLjEu
-YmIKaW5kZXggMTBmNzRiNDllYy4uNThhYTcwZTllNCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVz
-LWdyYXBoaWNzL3Z1bGthbi92dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40LjM2My4wLmJiCisr
-KyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2FuLXZhbGlkYXRpb24tbGF5ZXJz
-XzEuNC4zNjMuMS5iYgpAQCAtOSw3ICs5LDcgQEAgTElDRU5TRSA9ICJBcGFjaGUtMi4wIEFORCBC
-U0wtMS4wIEFORCBNSVQgQU5EIEJTRC0yLUNsYXVzZSBBTkQgKEFwYWNoZS0yLjAgV0lUSAogTElD
-X0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRS50eHQ7bWQ1PTE1MTU4NTgzMTU1ZmU0ZWZj
-MzNlYTY1YzEzNzBhMTc3IgogCiBTUkNfVVJJID0gImdpdDovL2dpdGh1Yi5jb20vS2hyb25vc0dy
-b3VwL1Z1bGthbi1WYWxpZGF0aW9uTGF5ZXJzLmdpdDticmFuY2g9dnVsa2FuLXNkay0xLjQuMzYz
-O3Byb3RvY29sPWh0dHBzO3RhZz12dWxrYW4tc2RrLSR7UFZ9IgotU1JDUkVWID0gIjE1YzY0ZTcz
-ZGI2N2UyN2ZmMDIxNTcwOGZiZTQ4Njg0YTM1YzY4MjciCitTUkNSRVYgPSAiMzE3Y2ZmMDYwODkz
-NzgzZjk2ZDQxNzRmNTA0OTFlNjM3NGViMzcxNCIKIAogUkVRVUlSRURfRElTVFJPX0ZFQVRVUkVT
-ID0gInZ1bGthbiIKIAotLSAKMi40Ny4xCgo=
+CkRhdGU6IEZyaSwgNCBEZWMgMjAyNiAwNjowNTo1MyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHNo
+YWRlcmM6IHVwZ3JhZGUgMjAyNi40IC0+IDIwMjYuNQoKdjIwMjYuNS1yYzEgMjAyNi0xMi0wMQog
+LSBVcGRhdGUgZGVwZW5kZW5jaWVzOgogICAgLSBHbHNsYW5nIDE2LjcuMAogICAgLSBTUElSVi1U
+b29scyB2MjAyNi41LnJjMSwgcGx1cyBvbmUgY29tbWl0CiAgICAtIFNQSVJWLUhlYWRlcnMgMjAy
+Ni0xMS0yMCBmYjEzNzk0MjViMTZlNThkY2JkZGE3YmUwZjg2MDRhN2Y1Y2RjZTc4CiAgIFN1cHBv
+cnRzIEdMX0VYVF9jbGlwX2N1bGxfZGlzdGFuY2UgYW5kIEdMX0FSQl9jdWxsX2Rpc3RhbmNlLgog
+LSBBZGQgb3B0aW9ucyB0byBnZW5lcmF0ZSBOb25TZW1hbnRpYy5TaGFkZXIuRGVidWdJbmZvLjEw
+MCBkZWJ1ZyBpbmZvLgogICAgZ2xzbGM6IC1nViwgb3IgLWdWUyB0byBhbHNvIGVtYmVkIHRoZSBz
+aGFkZXIgc291cmNlCiAtIEMgQVBJOiBUaGUgc2hhZGVyY19yZXN1bHRfZ2V0XyogZnVuY3Rpb25z
+IG5vdyBhY2NlcHQgYSBudWxsIHJlc3VsdCwKICAgYXMgcmV0dXJuZWQgd2hlbiBhbGxvY2F0aW9u
+IGZhaWxzLgogLSBGaXggY3Jhc2ggd2hlbiBnaXZlbiBpbnZhbGlkIFNQSVItViBhc3NlbWJseSB0
+ZXh0CiAtIEZpeCBhIG9uZS10aW1lIGxlYWsgb2YgYSBtdXRleCwgcmVwb3J0ZWQgYnkgbGVhayBj
+aGVja2VycwogLSBIYXJkZW4gYWdhaW5zdCBtYWxmb3JtZWQgb3Igb3ZlcnNpemVkIGlucHV0Ogog
+ICAgLSBGYWlsIGNvbXBpbGF0aW9uIG9mIHNvdXJjZXMgMkdpQiBvciBsYXJnZXIKICAgIC0gUmVw
+b3J0IGRldGFpbHMgb2YgYXQgbW9zdCAzIGNvbmZsaWN0aW5nICNwcmFnbWEgc2hhZGVyX3N0YWdl
+IGxpbmVzCiAgICAtIFRydW5jYXRlIGxvbmcgb3IgbXVsdGktbGluZSBmaWxlIG5hbWVzIGluIG1l
+c3NhZ2VzCiAgICAtIEZpeCB1bmRlZmluZWQgYmVoYXZpb3VyIHdoZW4gcGFyc2luZyBub24tQVND
+SUkgdGV4dAogLSBGaXggLVd1bmRlZiB3YXJuaW5ncyBvbiBub24tV2luZG93cyBwbGF0Zm9ybXMK
+LS0tCiAuLi4vMDAwMS1jbWFrZS1kaXNhYmxlLWJ1aWxkaW5nLWV4dGVybmFsLWRlcGVuZGVuY2ll
+cy5wYXRjaCAgICAgfCAyICstCiAuLi4vc2hhZGVyYy97c2hhZGVyY18yMDI2LjQuYmIgPT4gc2hh
+ZGVyY18yMDI2LjUuYmJ9ICAgICAgICAgICAgfCAyICstCiAyIGZpbGVzIGNoYW5nZWQsIDIgaW5z
+ZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZ3JhcGhpY3Mv
+c2hhZGVyYy97c2hhZGVyY18yMDI2LjQuYmIgPT4gc2hhZGVyY18yMDI2LjUuYmJ9ICg5NSUpCgpk
+aWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NoYWRlcmMvZmlsZXMvMDAwMS1jbWFr
+ZS1kaXNhYmxlLWJ1aWxkaW5nLWV4dGVybmFsLWRlcGVuZGVuY2llcy5wYXRjaCBiL21ldGEvcmVj
+aXBlcy1ncmFwaGljcy9zaGFkZXJjL2ZpbGVzLzAwMDEtY21ha2UtZGlzYWJsZS1idWlsZGluZy1l
+eHRlcm5hbC1kZXBlbmRlbmNpZXMucGF0Y2gKaW5kZXggNTdmZmYxMzQwZS4uNjdkNjUxNzg0ZCAx
+MDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NoYWRlcmMvZmlsZXMvMDAwMS1jbWFr
+ZS1kaXNhYmxlLWJ1aWxkaW5nLWV4dGVybmFsLWRlcGVuZGVuY2llcy5wYXRjaAorKysgYi9tZXRh
+L3JlY2lwZXMtZ3JhcGhpY3Mvc2hhZGVyYy9maWxlcy8wMDAxLWNtYWtlLWRpc2FibGUtYnVpbGRp
+bmctZXh0ZXJuYWwtZGVwZW5kZW5jaWVzLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSBjN2Vi
+ZDU1OGU1ZDYyYWY3NzIzYmE4MDRkZjRmMDg4N2NlN2E4M2ZkIE1vbiBTZXAgMTcgMDA6MDA6MDAg
+MjAwMQorRnJvbSBlM2U2ZGFhNDU0ZjYyYmE1YmUzMTJkODA1NjQ4NjU4ZWQ2NGU4MDhiIE1vbiBT
+ZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogSm9zZSBRdWFyZXNtYSA8cXVhcmVzbWEuam9zZUBn
+bWFpbC5jb20+CiBEYXRlOiBTYXQsIDEzIEZlYiAyMDIxIDAwOjQ1OjU2ICswMDAwCiBTdWJqZWN0
+OiBbUEFUQ0hdIGNtYWtlOiBkaXNhYmxlIGJ1aWxkaW5nIGV4dGVybmFsIGRlcGVuZGVuY2llcwpk
+aWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NoYWRlcmMvc2hhZGVyY18yMDI2LjQu
+YmIgYi9tZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc2hhZGVyYy9zaGFkZXJjXzIwMjYuNS5iYgpzaW1p
+bGFyaXR5IGluZGV4IDk1JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc2hhZGVy
+Yy9zaGFkZXJjXzIwMjYuNC5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NoYWRl
+cmMvc2hhZGVyY18yMDI2LjUuYmIKaW5kZXggNWZmM2E2MzA4Ni4uNDA2ZTk3ODNjNiAxMDA2NDQK
+LS0tIGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NoYWRlcmMvc2hhZGVyY18yMDI2LjQuYmIKKysr
+IGIvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NoYWRlcmMvc2hhZGVyY18yMDI2LjUuYmIKQEAgLTYs
+NyArNiw3IEBAIEhPTUVQQUdFID0gImh0dHBzOi8vZ2l0aHViLmNvbS9nb29nbGUvc2hhZGVyYyIK
+IExJQ0VOU0UgPSAiQXBhY2hlLTIuMCIKIExJQ19GSUxFU19DSEtTVU0gPSAiZmlsZTovL0xJQ0VO
+U0U7bWQ1PTg2ZDNmM2E5NWMzMjRjOTQ3OWJkODk4Njk2OGY0MzI3IgogCi1TUkNSRVYgPSAiZDM5
+M2E4MTNjOWI2N2M3MDlkMzdiMzI5MjAzZDcyYmViNjlkNzE5ZSIKK1NSQ1JFViA9ICJhOTkwYmUw
+ODNiNDhiZDIzNTdmZTBjMmRiNTUzY2E5MmFjMTI1NDk0IgogU1JDX1VSSSA9ICJnaXQ6Ly9naXRo
+dWIuY29tL2dvb2dsZS9zaGFkZXJjLmdpdDtwcm90b2NvbD1odHRwczticmFuY2g9bWFpbjt0YWc9
+diR7UFZ9IFwKICAgICAgICAgICAgZmlsZTovLzAwMDEtY21ha2UtZGlzYWJsZS1idWlsZGluZy1l
+eHRlcm5hbC1kZXBlbmRlbmNpZXMucGF0Y2ggXAogICAgICAgICAgICAiCi0tIAoyLjQ3LjEKCg==
 
---===============6764255666097327432==
+--===============0770614696553772915==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="shaderc-changelog.txt"
+
+v2026.5-rc1 2026-12-01
+ - Update dependencies:
+    - Glslang 16.7.0
+    - SPIRV-Tools v2026.5.rc1, plus one commit
+    - SPIRV-Headers 2026-11-20 fb1379425b16e58dcbdda7be0f8604a7f5cdce78
+   Supports GL_EXT_clip_cull_distance and GL_ARB_cull_distance.
+ - Add options to generate NonSemantic.Shader.DebugInfo.100 debug info.
+    glslc: -gV, or -gVS to also embed the shader source
+ - C API: The shaderc_result_get_* functions now accept a null result,
+   as returned when allocation fails.
+ - Fix crash when given invalid SPIR-V assembly text
+ - Fix a one-time leak of a mutex, reported by leak checkers
+ - Harden against malformed or oversized input:
+    - Fail compilation of sources 2GiB or larger
+    - Report details of at most 3 conflicting #pragma shader_stage lines
+    - Truncate long or multi-line file names in messages
+    - Fix undefined behaviour when parsing non-ASCII text
+ - Fix -Wundef warnings on non-Windows platforms
+
+--===============0770614696553772915==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/vulkan-validation-layers: SRC_URI changed from "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.363;protocol=https;tag=vulkan-sdk-1.4.363.0" to "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.363;protocol=https;tag=vulkan-sdk-1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers: PV changed from "1.4.363.0" to "1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dbg: PKGSIZE changed from 374121432 to 374157824 (+0%)
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dbg: PV changed from "1.4.363.0" to "1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dbg: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dev: PV changed from "1.4.363.0" to "1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-dev: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-doc: PV changed from "1.4.363.0" to "1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-doc: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-locale: PV changed from "1.4.363.0" to "1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-locale: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-src: FILELIST: directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/core_checks -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/core_checks, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/legacy -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/legacy, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/stateless -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/stateless, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/containers -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/containers, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/object_tracker -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/object_tracker, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/instrumentation -> /usr/src/debu
- g/vulkan-validation-layers/1.4.363.1/layers/gpuav/instrumentation, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/shaders/setup -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/shaders/setup, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/best_practices -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/best_practices, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/descriptor_validation -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/descriptor_validation, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/shaders/validation_cmd -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/shaders/validation_cmd, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/validation_cmd -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/validation_cmd, directory renamed /usr/s
- rc/debug/vulkan-validation-layers/1.4.363.0/layers/sync -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/sync, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/spirv -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/spirv, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/drawdispatch -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/drawdispatch, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpu_dump -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpu_dump, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/debug_printf -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/debug_printf, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/state_tracker -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/state_tracker, directory renamed /usr/src/debug/vulkan-validation-layers/1.4
- .363.0/layers/external/vma -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/external/vma, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/core -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/core, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/error_message -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/error_message, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/shaders -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/shaders, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/utils -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/utils, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/vulkan/generated -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/vulkan/generated, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers -> /usr/src/debug
- /vulkan-validation-layers/1.4.363.1/layers, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/external -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/external, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/chassis -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/chassis, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/thread_tracker -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/thread_tracker, directory renamed /usr/src/debug/vulkan-validation-layers/1.4.363.0/layers/gpuav/resources -> /usr/src/debug/vulkan-validation-layers/1.4.363.1/layers/gpuav/resources
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-src: PKGSIZE changed from 35929616 to 35930513 (+0%)
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-src: PV changed from "1.4.363.0" to "1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-src: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-staticdev: PV changed from "1.4.363.0" to "1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers-staticdev: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers: PV changed from "1.4.363.0" to "1.4.363.1"
-packages/x86-64-v3-poky-linux/vulkan-validation-layers/vulkan-validation-layers: PKGV changed from 1.4.363.0 [default] to 1.4.363.1 [default]
+packages/x86-64-v3-poky-linux/shaderc: PV changed from "2026.4" to "2026.5"
+packages/x86-64-v3-poky-linux/shaderc: SRC_URI changed from "git://github.com/google/shaderc.git;protocol=https;branch=main;tag=v2026.4 file://0001-cmake-disable-building-external-dependencies.patch" to "git://github.com/google/shaderc.git;protocol=https;branch=main;tag=v2026.5 file://0001-cmake-disable-building-external-dependencies.patch"
+packages/x86-64-v3-poky-linux/shaderc: PKGV changed from 2026.4 [default] to 2026.5 [default]
+packages/x86-64-v3-poky-linux/shaderc/shaderc-dbg: PKGSIZE changed from 5173928 to 5238864 (+1%)
+packages/x86-64-v3-poky-linux/shaderc/shaderc-dbg: PV changed from "2026.4" to "2026.5"
+packages/x86-64-v3-poky-linux/shaderc/shaderc-dbg: PKGV changed from 2026.4 [default] to 2026.5 [default]
+packages/x86-64-v3-poky-linux/shaderc/shaderc-dev: PKGSIZE changed from 64272 to 65415 (+2%)
+packages/x86-64-v3-poky-linux/shaderc/shaderc-dev: PV changed from "2026.4" to "2026.5"
+packages/x86-64-v3-poky-linux/shaderc/shaderc-dev: PKGV changed from 2026.4 [default] to 2026.5 [default]
+packages/x86-64-v3-poky-linux/shaderc/shaderc-doc: PV changed from "2026.4" to "2026.5"
+packages/x86-64-v3-poky-linux/shaderc/shaderc-doc: PKGV changed from 2026.4 [default] to 2026.5 [default]
+packages/x86-64-v3-poky-linux/shaderc/shaderc-locale: PV changed from "2026.4" to "2026.5"
+packages/x86-64-v3-poky-linux/shaderc/shaderc-locale: PKGV changed from 2026.4 [default] to 2026.5 [default]
+packages/x86-64-v3-poky-linux/shaderc/shaderc-src: PKGSIZE changed from 329114 to 334101 (+2%)
+packages/x86-64-v3-poky-linux/shaderc/shaderc-src: PV changed from "2026.4" to "2026.5"
+packages/x86-64-v3-poky-linux/shaderc/shaderc-src: FILELIST: directory renamed /usr/src/debug/shaderc/2026.4/libshaderc_util/src -> /usr/src/debug/shaderc/2026.5/libshaderc_util/src, directory renamed /usr/src/debug/shaderc/2026.4/glslc/src -> /usr/src/debug/shaderc/2026.5/glslc/src, directory renamed /usr/src/debug/shaderc/2026.4/libshaderc_util/include/libshaderc_util -> /usr/src/debug/shaderc/2026.5/libshaderc_util/include/libshaderc_util, directory renamed /usr/src/debug/shaderc/2026.4/libshaderc/src -> /usr/src/debug/shaderc/2026.5/libshaderc/src, directory renamed /usr/src/debug/shaderc/2026.4/libshaderc/include/shaderc -> /usr/src/debug/shaderc/2026.5/libshaderc/include/shaderc
+packages/x86-64-v3-poky-linux/shaderc/shaderc-src: PKGV changed from 2026.4 [default] to 2026.5 [default]
+packages/x86-64-v3-poky-linux/shaderc/shaderc-staticdev: PKGSIZE changed from 3813442 to 3868460 (+1%)
+packages/x86-64-v3-poky-linux/shaderc/shaderc-staticdev: PV changed from "2026.4" to "2026.5"
+packages/x86-64-v3-poky-linux/shaderc/shaderc-staticdev: PKGV changed from 2026.4 [default] to 2026.5 [default]
+packages/x86-64-v3-poky-linux/shaderc/shaderc: PKGSIZE changed from 328096 to 340384 (+4%)
+packages/x86-64-v3-poky-linux/shaderc/shaderc: PV changed from "2026.4" to "2026.5"
+packages/x86-64-v3-poky-linux/shaderc/shaderc: PKGV changed from 2026.4 [default] to 2026.5 [default]
 
---===============6764255666097327432==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="vulkan-validation-layers-changelog.txt"
-
-sync: Fix semaphore host wait for cross-queue synchronization
-
---===============6764255666097327432==--
+--===============0770614696553772915==--
