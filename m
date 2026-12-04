@@ -1,27 +1,27 @@
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7308.1796388950122238664
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7523.1796388950838208508
  for <openembedded-core@lists.openembedded.org>;
  Fri, 04 Dec 2026 04:55:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=rJLx8kf3;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=Xbb72v1v;
  spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD3BF339
-	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 04:55:46 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7C6CD339
+	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 04:55:47 -0800 (PST)
 Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 616293F86F
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 00A733F86F
 	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 04:55:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796388949; bh=OsccLzUvCaQjlKklNtBU9BmRuypbkAGkOa2diWul+Ls=;
+	t=1796388950; bh=az6LK2qIsElWFYURNSMgBBkjB6Ss2/9x3V1TX7CrIbU=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=rJLx8kf3uTil81VpsS1ihXaS8uorzjnlM131ienztntJJdCY9NIGijTwispt3wLSf
-	 Z4p8ITkrKi6XwuM3mpt89vspLdMJVI1h0FY1MUmcteUGcu4smJ2288bHoDrcRU8TDy
-	 +NfEnSopcZWn3ZDInld2FIIqhou+4l3samPRDuLA=
+	b=Xbb72v1vLVVmUo9HlfWgXVd110vqO6zSO0cbVuMV4w20/Aur1v2cIbfcgvySbUNHl
+	 unzLdXVsK3xtboMj31KMimCuzK3MR2WaWGrld+CUfDTnZhTDWZgH0Xd2HaHYGY7NxA
+	 j35njAxz2bxNCTQPLjrMSieimsR3NDQfgVQBq6m8=
 From: Ross Burton <ross.burton@arm.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 3/4] pipewire: rewrite dynamic packaging
-Date: Fri,  4 Dec 2026 12:55:45 +0000
-Message-ID: <20261204125546.3472805-3-ross.burton@arm.com>
+Subject: [PATCH 4/4] gstreamer1.0: clean up generated dependencies logic
+Date: Fri,  4 Dec 2026 12:55:46 +0000
+Message-ID: <20261204125546.3472805-4-ross.burton@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204125546.3472805-1-ross.burton@arm.com>
 References: <20261204125546.3472805-1-ross.burton@arm.com>
@@ -30,204 +30,119 @@ X-ARM-No-Footer: NoDisclaimer
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 12:56:00 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251966
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251967
 Content-Type: text/plain; charset="utf-8"
 
-This recipe split the packaging dynamically using do_split_packages() as
-is idiomatic, but the author was unaware that the function returns the
-list of packages it creates.
+The GStreamer packaging has been generating the meta-package dependencies
+manually since 2009[1], but do_split_packages() has been able to return
+the list of packages that it created since 2013[2].
 
-Thus, we can delete the manual iteration of the packages that have been
-created and set the RDEPENDS directly.
+Remove the manual logic, and set the -meta RDEPENDS to the list of
+plugins that were created. Don't include the typelibs or libraries as
+they will be explicitly depended on if needed.
 
-Also remove the redundant -meta packages, and set the dynamic recommends
-directly on pipewire-modules and pipewire-spa-plugins. There is no need
-for those packages to contain nothing but a dependency on the -meta
-packages.
+[1] oe-classic ed4b44c68f ("gst-plugins: hook into packaging code to
+    generate ${PN}-meta for gst-plugins that RDEPENDS on all plugins")
+[2] oe-core 5aa52c6882d ("package.bbclass: return list of packages create=
+d
+    in do_split_packages")
 
 Signed-off-by: Ross Burton <ross.burton@arm.com>
 ---
- .../pipewire/pipewire_1.6.11.bb               | 98 ++++---------------
- 1 file changed, 17 insertions(+), 81 deletions(-)
+ .../gstreamer1.0-plugins-packaging.inc        | 40 ++++---------------
+ 1 file changed, 7 insertions(+), 33 deletions(-)
 
-diff --git a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb b/meta/r=
-ecipes-multimedia/pipewire/pipewire_1.6.11.bb
-index 3183ea338a1..2f4676a635a 100644
---- a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-+++ b/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-@@ -149,9 +149,6 @@ PACKAGECONFIG[vulkan] =3D "-Dvulkan=3Denabled,-Dvulka=
-n=3Ddisabled,vulkan-headers vulka
- PACKAGECONFIG[webrtc-echo-cancelling] =3D "-Decho-cancel-webrtc=3Denable=
-d,-Decho-cancel-webrtc=3Ddisabled,webrtc-audio-processing-2"
- PACKAGECONFIG[wireplumber] =3D ",,,wireplumber,,media-session"
+diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0-plugins-packa=
+ging.inc b/meta/recipes-multimedia/gstreamer/gstreamer1.0-plugins-packagi=
+ng.inc
+index d77aeed8a2c..7a1f35434e3 100644
+--- a/meta/recipes-multimedia/gstreamer/gstreamer1.0-plugins-packaging.in=
+c
++++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0-plugins-packaging.in=
+c
+@@ -10,52 +10,24 @@
+ PACKAGES_DYNAMIC =3D "^${PN}-.* ^libgst.*"
 =20
--PACKAGESPLITFUNCS:prepend =3D " split_dynamic_packages "
--PACKAGESPLITFUNCS:append =3D " set_dynamic_metapkg_rdepends "
--
- SPA_SUBDIR =3D "spa-0.2"
- PW_MODULE_SUBDIR =3D "pipewire-0.3"
+ PACKAGESPLITFUNCS =3D+ "split_gstreamer10_packages"
+-PACKAGESPLITFUNCS +=3D "set_gstreamer10_metapkg_rdepends"
 =20
-@@ -179,80 +176,20 @@ do_install:append() {
- }
+ python split_gstreamer10_packages () {
++    metapkg =3D d.expand('${PN}-meta')
+     gst_libdir =3D d.expand('${libdir}/gstreamer-1.0')
+     postinst =3D d.getVar('plugin_postinst')
+     glibdir =3D d.getVar('libdir')
 =20
- python split_dynamic_packages () {
-+    pn =3D d.getVar('PN')
++    # GStreamer plugin shared objects
++    packages =3D do_split_packages(d, gst_libdir, r'libgst(.*)\.so$', d.=
+expand('${PN}-%s'), 'GStreamer 1.0 plugin for %s', postinst=3Dpostinst, e=
+xtra_depends=3D'')
++    d.setVar('RDEPENDS:' + metapkg, ' '.join(packages))
 +
-     # Create packages for each SPA plugin. These plugins are located
-     # in individual subdirectories, so a recursive search is needed.
-     spa_libdir =3D d.expand('${libdir}/${SPA_SUBDIR}')
--    do_split_packages(d, spa_libdir, r'^libspa-(.*)\.so$', d.expand('${P=
-N}-spa-plugins-%s'), 'PipeWire SPA plugin for %s', extra_depends=3D'', re=
-cursive=3DTrue)
-+    packages =3D do_split_packages(d, spa_libdir, r'^libspa-(.*)\.so$', =
-d.expand('${PN}-spa-plugins-%s'), 'PipeWire SPA plugin for %s', extra_dep=
-ends=3D'', recursive=3DTrue)
-+    d.setVar(f'RRECOMMENDS:{pn}-spa-plugins', ' '.join(packages))
-=20
-     # Create packages for each PipeWire module.
-     pw_module_libdir =3D d.expand('${libdir}/${PW_MODULE_SUBDIR}')
--    do_split_packages(d, pw_module_libdir, r'^libpipewire-module-(.*)\.s=
-o$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', extra_depends=3D=
-'', recursive=3DFalse)
+     # GStreamer libraries
+     do_split_packages(d, glibdir, r'^lib(.*)\.so\.*', 'lib%s', 'GStreame=
+r 1.0 %s library', extra_depends=3D'', allow_links=3DTrue)
+-    # GStreamer plugin shared objects
+-    do_split_packages(d, gst_libdir, r'libgst(.*)\.so$', d.expand('${PN}=
+-%s'), 'GStreamer 1.0 plugin for %s', postinst=3Dpostinst, extra_depends=3D=
+'')
+     # GObject introspection files for GStreamer plugins
+     do_split_packages(d, glibdir+'/girepository-1.0', r'Gst(.*)-1.0\.typ=
+elib$', d.expand('${PN}-%s-typelib'), 'GStreamer 1.0 typelib file for %s'=
+, postinst=3Dpostinst, extra_depends=3D'')
+     # Static GStreamer libraries for development
+     do_split_packages(d, gst_libdir, r'libgst(.*)\.a$', d.expand('${PN}-=
+%s-staticdev'), 'GStreamer 1.0 plugin for %s (static development files)',=
+ extra_depends=3D'${PN}-staticdev')
 -}
--
--python set_dynamic_metapkg_rdepends () {
+=20
+-python set_gstreamer10_metapkg_rdepends () {
 -    import os
 -    import oe.utils
 -
--    if bb.data.inherits_class('nativesdk', d) or bb.data.inherits_class(=
-'native', d):
--        return
+-    # Go through all generated packages (excluding the main package and
+-    # the -meta package itself) and add them to the -meta package as RDE=
+PENDS.
 -
--    # Go through all generated SPA plugin and PipeWire module packages
--    # (excluding the main package and the -meta package itself) and
--    # add them to the -meta package as RDEPENDS.
--
--    base_pn =3D d.getVar('PN')
--
--    spa_pn =3D base_pn + '-spa-plugins'
--    spa_metapkg =3D  spa_pn + '-meta'
--
--    pw_module_pn =3D base_pn + '-modules'
--    pw_module_metapkg =3D  pw_module_pn + '-meta'
--
--    d.setVar('ALLOW_EMPTY:' + spa_metapkg, "1")
--    d.setVar('FILES:' + spa_metapkg, "")
--
--    d.setVar('ALLOW_EMPTY:' + pw_module_metapkg, "1")
--    d.setVar('FILES:' + pw_module_metapkg, "")
--
--    blacklist =3D [ spa_pn, spa_metapkg, pw_module_pn, pw_module_metapkg=
- ]
--    spa_metapkg_rdepends =3D []
--    pw_module_metapkg_rdepends =3D []
+-    pn =3D d.getVar('PN')
+-    metapkg =3D  pn + '-meta'
+-    d.setVar('ALLOW_EMPTY:' + metapkg, "1")
+-    d.setVar('FILES:' + metapkg, "")
+-    exclude =3D [ pn, pn + '-meta' ]
+-    metapkg_rdepends =3D []
 -    pkgdest =3D d.getVar('PKGDEST')
--
 -    for pkg in oe.utils.packages_filter_out_system(d):
--        if pkg in blacklist:
--            continue
--
--        is_spa_pkg =3D pkg.startswith(spa_pn)
--        is_pw_module_pkg =3D pkg.startswith(pw_module_pn)
--        if not is_spa_pkg and not is_pw_module_pkg:
--            continue
--
--        if pkg in spa_metapkg_rdepends or pkg in pw_module_metapkg_rdepe=
-nds:
--            continue
--
--        # See if the package is empty by looking at the contents of its
--        # PKGDEST subdirectory. If this subdirectory is empty, then then
--        # package is empty as well. Empty packages do not get added to
--        # the meta package's RDEPENDS.
--        pkgdir =3D os.path.join(pkgdest, pkg)
--        if os.path.exists(pkgdir):
--            dir_contents =3D os.listdir(pkgdir) or []
--        else:
--            dir_contents =3D []
--        is_empty =3D len(dir_contents) =3D=3D 0
--        if not is_empty:
--            if is_spa_pkg:
--                spa_metapkg_rdepends.append(pkg)
--            if is_pw_module_pkg:
--                pw_module_metapkg_rdepends.append(pkg)
--
--    d.setVar('RDEPENDS:' + spa_metapkg, ' '.join(spa_metapkg_rdepends))
--    d.setVar('DESCRIPTION:' + spa_metapkg, spa_pn + ' meta package')
--
--    d.setVar('RDEPENDS:' + pw_module_metapkg, ' '.join(pw_module_metapkg=
-_rdepends))
--    d.setVar('DESCRIPTION:' + pw_module_metapkg, pw_module_pn + ' meta p=
-ackage')
-+    packages =3D do_split_packages(d, pw_module_libdir, r'^libpipewire-m=
-odule-(.*)\.so$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', ext=
-ra_depends=3D'', recursive=3DFalse)
-+    d.setVar(f'RRECOMMENDS:{pn}-modules', ' '.join(packages))
+-        if pkg not in exclude and pkg not in metapkg_rdepends:
+-            # See if the package is empty by looking at the contents of =
+its PKGDEST subdirectory.
+-            # If this subdirectory is empty, then the package is.
+-            # Empty packages do not get added to the meta package's RDEP=
+ENDS
+-            pkgdir =3D os.path.join(pkgdest, pkg)
+-            if os.path.exists(pkgdir):
+-                dir_contents =3D os.listdir(pkgdir) or []
+-            else:
+-                dir_contents =3D []
+-            is_empty =3D len(dir_contents) =3D=3D 0
+-            if not is_empty:
+-                metapkg_rdepends.append(pkg)
+-    d.setVar('RDEPENDS:' + metapkg, ' '.join(metapkg_rdepends))
+-    d.setVar('DESCRIPTION:' + metapkg, pn + ' meta package')
  }
-+PACKAGESPLITFUNCS:prepend =3D " split_dynamic_packages "
 =20
- PACKAGES =3D+ "\
-     libpipewire \
-@@ -261,18 +198,15 @@ PACKAGES =3D+ "\
-     ${PN}-alsa \
-     ${PN}-jack \
-     ${PN}-spa-plugins \
--    ${PN}-spa-plugins-meta \
-     ${PN}-spa-tools \
-     ${PN}-modules \
--    ${PN}-modules-meta \
-     ${PN}-alsa-card-profile \
-     ${PN}-v4l2 \
-     ${PN}-aes67 \
-     gstreamer1.0-pipewire \
- "
+ # each plugin-dev depends on PN-dev, plugin-staticdev on PN-staticdev
+@@ -63,6 +35,7 @@ python set_gstreamer10_metapkg_rdepends () {
+ ALLOW_EMPTY:${PN} =3D "1"
+ ALLOW_EMPTY:${PN}-dev =3D "1"
+ ALLOW_EMPTY:${PN}-staticdev =3D "1"
++ALLOW_EMPTY:${PN}-meta =3D "1"
 =20
--PACKAGES_DYNAMIC =3D "^${PN}-spa-plugins.* ^${PN}-modules.*"
--PACKAGES_DYNAMIC:class-native =3D ""
-+PACKAGES_DYNAMIC =3D "^${PN}-spa-plugins-.* ^${PN}-modules-.*"
+ PACKAGES +=3D "${PN}-apps ${PN}-meta ${PN}-glib"
 =20
- SYSTEMD_SERVICE:${PN} =3D "${@bb.utils.contains('PACKAGECONFIG', 'system=
-d-system-service', 'pipewire.service', '', d)}"
- CONFFILES:${PN} +=3D "${datadir}/pipewire/pipewire.conf"
-@@ -285,9 +219,9 @@ FILES:${PN} =3D " \
-     ${bindir}/pipewire-vulkan \
- "
+@@ -71,3 +44,4 @@ FILES:${PN}-apps =3D "${bindir}"
+ FILES:${PN}-glib =3D "${datadir}/glib-2.0"
 =20
--RRECOMMENDS:${PN}:append:class-target =3D " \
--	pipewire-modules-meta \
--	pipewire-spa-plugins-meta \
-+RRECOMMENDS:${PN} +=3D " \
-+	pipewire-modules \
-+	pipewire-spa-plugins \
- "
-=20
- FILES:${PN}-dev +=3D " \
-@@ -366,9 +300,10 @@ FILES:${PN}-jack =3D "\
-     ${libdir}/${PW_MODULE_SUBDIR}/jack/libjack*.so.* \
- "
-=20
--# Dynamic SPA plugin packages (see set_dynamic_metapkg_rdepends).
-+# Dynamic SPA plugin meta-package
-+DESCRIPTION:${PN}-spa-plugins =3D "Pipewire SPA plugin meta-package"
- FILES:${PN}-spa-plugins =3D ""
--RRECOMMENDS:${PN}-spa-plugins +=3D "${PN}-spa-plugins-meta"
-+ALLOW_EMPTY:${PN}-spa-plugins =3D "1"
-=20
- FILES:${PN}-spa-plugins-bluez5 +=3D " \
-     ${datadir}/${SPA_SUBDIR}/bluez5/* \
-@@ -378,9 +313,10 @@ FILES:${PN}-spa-tools =3D " \
-     ${bindir}/spa-* \
- "
-=20
--# Dynamic PipeWire module packages (see set_dynamic_metapkg_rdepends).
-+# Dynamic PipeWire module meta-package
-+DESCRIPTION:${PN}-modules =3D "Pipewire modules meta-package"
- FILES:${PN}-modules =3D ""
--RRECOMMENDS:${PN}-modules +=3D "${PN}-modules-meta"
-+ALLOW_EMPTY:${PN}-modules =3D "1"
-=20
- CONFFILES:${PN}-modules-rt =3D "${datadir}/pipewire/client-rt.conf"
- FILES:${PN}-modules-rt +=3D " \
+ RRECOMMENDS:${PN} +=3D "${PN}-meta"
++DESCRIPTION:${PN}-meta =3D "${PN} meta package (all plugins)"
 --=20
 2.43.0
 
