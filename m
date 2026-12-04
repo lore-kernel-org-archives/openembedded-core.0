@@ -1,127 +1,112 @@
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7522.1796388949293760179
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7307.1796388949626060039
  for <openembedded-core@lists.openembedded.org>;
  Fri, 04 Dec 2026 04:55:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=KR/Qt+TO;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=gpbGuLz4;
  spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A9E46339
-	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 04:55:45 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4B4201655
+	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 04:55:46 -0800 (PST)
 Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 2EC6E3F86F
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id C20433F86F
 	for <openembedded-core@lists.openembedded.org>; Fri,  4 Dec 2026 04:55:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796388948; bh=guT7qEy87xsoyx8zrfgAzEwCvPZyge1IfJa3d4/cPew=;
-	h=From:To:Subject:Date:From;
-	b=KR/Qt+TOxKwncy1aWBrgagCbqi/EgrwUEWD+UR9WwX73UY11XgzMCtj3ffM3FIA2g
-	 hR09XcG4tR8fCfHBNUZDRV7EHo3gTSsVHOTgkg4cxYbAkVLUQ8lbVDSEn7TErKTW6j
-	 8M4aupfQuhNOLPMSF9TT/VmN/3Xt/h2Jywl3NwOM=
+	t=1796388949; bh=7NvEINgpyvdhD5VWgIChfxY/LrPwN3bOrXuRBOFPWl8=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=gpbGuLz4YNO9sWFgfIv8klhiPZxeqOvId5kZw23yXfNeiID8RSPAOJV8VLdcqcbTc
+	 KJ1L5ETOJiqvitNySmJmeSsLR1Lq8PlWTWNg2gD1NK2vipGjCh3yEiDd3YBtfbRUly
+	 D6zcGON63iDePF1VOfESzaC5K/WviWsvyhGhpV1s=
 From: Ross Burton <ross.burton@arm.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 1/4] pipewire: minor tweaks
-Date: Fri,  4 Dec 2026 12:55:43 +0000
-Message-ID: <20261204125546.3472805-1-ross.burton@arm.com>
+Subject: [PATCH 2/4] pipewire: consolidate install task
+Date: Fri,  4 Dec 2026 12:55:44 +0000
+Message-ID: <20261204125546.3472805-2-ross.burton@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204125546.3472805-1-ross.burton@arm.com>
+References: <20261204125546.3472805-1-ross.burton@arm.com>
 MIME-Version: 1.0
 X-ARM-No-Footer: NoDisclaimer
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 12:55:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251964
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 12:55:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/251965
 Content-Type: text/plain; charset="utf-8"
 
-Some minor tweaks to the recipe:
-- consolidate SRC_URI
-- Update the comment on the 32-bit time issue
-- Remove unused BLUETOOTH_AAC
-- Delete pointless comments
+The recipe had grown a do_install:append, do_install:append:class-target,
+and a do_install:postfunc over time.
+
+These can be consolidated into a single do_install, with relative symlink=
+s
+created to avoid absolute paths in the native build.
 
 Signed-off-by: Ross Burton <ross.burton@arm.com>
 ---
- .../pipewire/pipewire_1.6.11.bb               | 22 ++++++++-----------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ .../pipewire/pipewire_1.6.11.bb               | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
 diff --git a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb b/meta/r=
 ecipes-multimedia/pipewire/pipewire_1.6.11.bb
-index 5fe4f3cb907..c0aa4250c6e 100644
+index c0aa4250c6e..3183ea338a1 100644
 --- a/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
 +++ b/meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-@@ -14,15 +14,17 @@ DEPENDS =3D "dbus"
+@@ -155,29 +155,29 @@ PACKAGESPLITFUNCS:append =3D " set_dynamic_metapkg_=
+rdepends "
+ SPA_SUBDIR =3D "spa-0.2"
+ PW_MODULE_SUBDIR =3D "pipewire-0.3"
 =20
- SRCREV =3D "4287f31510771fc999f8a58a024c81ca10b8d55f"
- BRANCH =3D "${@oe.utils.trim_version('${PV}', 2)}"
--SRC_URI =3D "git://gitlab.freedesktop.org/pipewire/pipewire.git;branch=3D=
-${BRANCH};protocol=3Dhttps;tag=3D${PV}"
--SRC_URI +=3D "file://0001-pipewire-compress-offload.patch"
--SRC_URI +=3D "file://0002-spa-plugins-alsa-acp-compat.h-p-is-already-con=
-st-do-.patch"
--SRC_URI +=3D "file://0003-spa-libcamera-device-0.8-compatibility.patch"
+-remove_unused_installed_files() {
++do_install:append() {
++    if ls ${D}${datadir}/doc/pipewire/html/dir_*html; then
++        sed -i "s,${WORKDIR},,g" ${D}${datadir}/doc/pipewire/html/dir_*h=
+tml
++    fi
 +
-+SRC_URI =3D "git://gitlab.freedesktop.org/pipewire/pipewire.git;branch=3D=
-${BRANCH};protocol=3Dhttps;tag=3D${PV} \
-+           file://0001-pipewire-compress-offload.patch \
-+           file://0002-spa-plugins-alsa-acp-compat.h-p-is-already-const-=
-do-.patch \
-+           file://0003-spa-libcamera-device-0.8-compatibility.patch \
-+"
+     # jack.conf is used by pipewire-jack (not the JACK SPA plugin).
+     # Remove it if pipewire-jack is not built to avoid creating the
+     # pipewire-jack package.
+-    if ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'false', '=
+true', d)}; then
++    if ! ${@bb.utils.contains('PACKAGECONFIG', 'pipewire-jack', 'truw', =
+'false', d)}; then
+         rm -f "${D}${datadir}/pipewire/jack.conf"
+     fi
 =20
- inherit meson pkgconfig systemd gettext useradd
+     # minimal.conf is an example of how to minimally configure the
+     # daemon and is not meant to be used for production.
+     rm -f "${D}${datadir}/pipewire/minimal.conf"
+-}
 =20
--# https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5616
--# Remove when https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_r=
-equests/3206 merges
-+# Remove when this is in a release:
-+# https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/b64a1cf5b7e1=
-abff16ee88c779bc2d2d147f3212
- INSANE_SKIP:append =3D " 32bit-time"
+-do_install:append:class-target() {
+     # The pipewire-alsa plugin needs the following files in /etc/alsa/co=
+nf.d/ to
+     # be picked up by alsa.
+     install -d ${D}${sysconfdir}/alsa/conf.d
+-    ln -sf ${datadir}/alsa/alsa.conf.d/50-pipewire.conf ${D}${sysconfdir=
+}/alsa/conf.d/50-pipewire.conf
+-    ln -sf ${datadir}/alsa/alsa.conf.d/99-pipewire-default.conf ${D}${sy=
+sconfdir}/alsa/conf.d/99-pipewire-default.conf
++    ln -rsf ${datadir}/alsa/alsa.conf.d/50-pipewire.conf ${D}${sysconfdi=
+r}/alsa/conf.d/50-pipewire.conf
++    ln -rsf ${datadir}/alsa/alsa.conf.d/99-pipewire-default.conf ${D}${s=
+ysconfdir}/alsa/conf.d/99-pipewire-default.conf
+ }
 =20
- USERADD_PACKAGES =3D "${PN}"
-@@ -89,7 +91,6 @@ LDFLAGS +=3D "${@bb.utils.contains_any('TUNE_FEATURES',=
- 'riscv32 armv5 mips ppc32
- PIPEWIRE_SESSION_MANAGER ??=3D "wireplumber"
+-do_install[postfuncs] +=3D "remove_unused_installed_files"
+-
+ python split_dynamic_packages () {
+     # Create packages for each SPA plugin. These plugins are located
+     # in individual subdirectories, so a recursive search is needed.
+@@ -414,9 +414,3 @@ FILES:gstreamer1.0-pipewire =3D " \
+ "
 =20
- FFMPEG_AVAILABLE =3D "${@bb.utils.contains('LICENSE_FLAGS_ACCEPTED', 'co=
-mmercial', 'ffmpeg', '', d)}"
--BLUETOOTH_AAC =3D "${@bb.utils.contains('LICENSE_FLAGS_ACCEPTED', 'comme=
-rcial', 'bluez-aac', '', d)}"
-=20
- PACKAGECONFIG:class-target ??=3D " \
-     ${@bb.utils.contains('DISTRO_FEATURES', 'zeroconf', 'avahi', '', d)}=
- \
-@@ -132,20 +133,15 @@ PACKAGECONFIG[ncurses] =3D ",,ncurses"
- PACKAGECONFIG[pulseaudio] =3D "-Dlibpulse=3Denabled,-Dlibpulse=3Ddisable=
-d,pulseaudio,,${MLPREFIX}pipewire-pulse"
- PACKAGECONFIG[pipewire-alsa] =3D "-Dpipewire-alsa=3Denabled,-Dpipewire-a=
-lsa=3Ddisabled,alsa-lib"
- PACKAGECONFIG[pipewire-jack] =3D "-Dpipewire-jack=3Denabled -Dlibjack-pa=
-th=3D${libdir}/${PW_MODULE_SUBDIR}/jack,-Dpipewire-jack=3Ddisabled,jack,,=
-${MLPREFIX}pipewire-jack,jack"
-+# pw-cat needs sndfile packageconfig to be enabled
- PACKAGECONFIG[pw-cat] =3D "-Dpw-cat=3Denabled,-Dpw-cat=3Ddisabled"
- PACKAGECONFIG[raop] =3D "-Draop=3Denabled,-Draop=3Ddisabled,openssl"
--# Starting with version 0.3.60, readline usage can be turned off in pw-c=
-li.
--# If it is disabled, getline() is used as a fallback.
- PACKAGECONFIG[readline] =3D "-Dreadline=3Denabled,-Dreadline=3Ddisabled,=
-readline"
- PACKAGECONFIG[sdl2] =3D "-Dsdl2=3Denabled,-Dsdl2=3Ddisabled,virtual/libs=
-dl2"
- PACKAGECONFIG[sndfile] =3D "-Dsndfile=3Denabled,-Dsndfile=3Ddisabled,lib=
-sndfile1"
- PACKAGECONFIG[systemd] =3D "-Dlibsystemd=3Denabled,-Dlibsystemd=3Ddisabl=
-ed,systemd"
- PACKAGECONFIG[systemd-system-service] =3D "-Dsystemd-system-service=3Den=
-abled,-Dsystemd-system-service=3Ddisabled,systemd"
--# "systemd-user-service" packageconfig will only install service
--# files to rootfs but not enable them as systemd.bbclass
--# currently lacks the feature of enabling user services.
- PACKAGECONFIG[systemd-user-service] =3D "-Dsystemd-user-service=3Denable=
-d,-Dsystemd-user-service=3Ddisabled,systemd"
--# pw-cat needs sndfile packageconfig to be enabled
- PACKAGECONFIG[udev] =3D "-Dudev=3Denabled,-Dudev=3Ddisabled,udev"
- PACKAGECONFIG[v4l2] =3D "-Dv4l2=3Denabled,-Dv4l2=3Ddisabled,udev"
- PACKAGECONFIG[volume] =3D "-Dvolume=3Denabled,-Dvolume=3Ddisabled"
+ BBCLASSEXTEND =3D "native nativesdk"
+-
+-do_install:append() {
+-  if ls ${D}${datadir}/doc/pipewire/html/dir_*html; then
+-    sed -i "s,${WORKDIR},,g" ${D}${datadir}/doc/pipewire/html/dir_*html
+-  fi
+-}
 --=20
 2.43.0
 
