@@ -1,109 +1,111 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5571.1796476050549943697
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4627.1796509045532395592
  for <openembedded-core@lists.openembedded.org>;
- Sat, 05 Dec 2026 05:07:30 -0800
+ Sat, 05 Dec 2026 14:17:26 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=D/R2zcBH;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: ragaprasanth@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso2946579eec.0
-        for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 05:07:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796476050; x=1797080850; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9p3IXSeDF8/+IhekKTk69ibIbm7vxu/gLXuelnEcRIQ=;
-        b=D/R2zcBHwsZfHcjaV07SS5d8w3dlNrUF5EXjH0qPqnHazsJhIiskUbKvid2J8gQdip
-         2FBYNfwzJCC64QNTlWg37usl0ClDt/exsjzCxtGYQQ7zWK3Sq56SKD9kc13E6+WC1AuO
-         NbEbz+pE2pRnZpUB/HGEXKQ3NWUha4A4rcuMiCMmY5fqsYRA0g0+Um3RtWd/RNDarXdT
-         FG1UgiB8mcLm5mrIOheN+UtDKbew9Yd9x6V5j9soLxUwBYkskBUPA+mp04cQSAoRl0Dd
-         hx6hdsKXKdoUdQpRmtmvX1K1J1FTkvAOn4M0fLsOFuvdfVCRrYasGGIobqCmtBX5RPnV
-         wfUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796476050; x=1797080850;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9p3IXSeDF8/+IhekKTk69ibIbm7vxu/gLXuelnEcRIQ=;
-        b=ODAZyvUF+3AleK7rB6/FB07bsxAT3Mol1ijfiow32q0hSKemDf/64lN+nqXaP39vjz
-         0xAqeYmYDqFgDLEgD+72rlPrH1LVMPLkzmeHPIAy4qOQ5b+gcvYhrWLcriVTv6l8NVLg
-         y8NWlzUJesUwqbRV1c5eDp8FI+k/desCcmRY8LhE9EYsbszByKru2zvPt+6YxKNu2UlZ
-         0PsSBEZPUY06ITbAjN6t9R3srH5MBEWuaSw0+i8S8U41fxo0KtZhamCfKI36iLmxo+N9
-         CZInCqZxJVsxoyW5tbt6aV6PHg9AAdhucovl/3yyiW4yp0iwFXE9ETdUUdTNCPoDwQOJ
-         DN6A==
-X-Gm-Message-State: AB4q+uFaIeFn5SWLxqnbrTXnmS3Z7ZP5qzOM6vYm4ujJ2s2ch0RNgQ5K
-	wVJdCWCDdM2wR1EzMCRRlWq6qZyzqH9XNGdFGWHgUaduaVhha0amV9Ffi+bH5g==
-X-Gm-Gg: AZFdTZf0O93HZLWvVbGsuxDoyKmDbIS1DCD5hY+yYWkwdepDyRAFBZiguNBFvF5ln71
-	hDec0Nq5ViDlgkWaMLaEXbpPQE1SJFELtoyFZJbSWq08l6mli//LxYW5oThIe46CGb3AO8D/i75
-	c7YDSQcphOBgmApVsjbxzXFcT5qKeOiEAjGDNn0Ksh/vyEZOaaOCwrxPOsanoX4HAm+zFLxwG01
-	j31osKX9hGjf9MDFPbbuepJfK+7Uxv6aYQtygdRDruSsxviA4CK/+97uFDcgN8MbLG2FSWLlakr
-	mHvzxlXO2H7YBnFLXOhtDtM5TByoRh0NBc9WWlylagBKZyziq3UUZVEQr2b7SvfS7zyojS0s9up
-	XT/jkwlS9QQbRiDqTUfgzp1OG9fJha3pY3mnKuFv4bvnH3ULl2F75d3yolWYs12Qnxo2WXuGjIz
-	CKlO3Ry4XARIfef9bGDYBfMTAg4kkMkKsmM2iVkyxkya/h6kSFY5mzmCsLpAwU0BgxcZCWN7WjP
-	+g74HZgGVdSNIQHFRTCObaP/cxWqsxeT4/ebRJsiUT4IqYABWSfy+pR/gymmSatMOkXMH4HsejT
-	6YslICh+dvpqU++51lwfqU7txy+JNDTgXDse+Edl3/jUt854eHRzCFgMuLbUE012
-X-Received: by 2002:a05:693c:83dc:10b0:386:c3ab:ab7d with SMTP id 5a478bee46e88-38751fe20abmr5329742eec.3.1796476049509;
-        Sat, 05 Dec 2026 05:07:29 -0800 (PST)
-Return-Path: <ragaprasanth@gmail.com>
-Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm20063976eec.28.2026.12.05.05.07.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 05:07:29 -0800 (PST)
-From: Prasanth R <ragaprasanth@gmail.com>
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=ShsZRHIP;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.227, mailfrom: fm-256628-20261205221721b99c2d67a900020739-g4x8my@rts-flowmailer.siemens.com)
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 20261205221721b99c2d67a900020739
+        for <openembedded-core@lists.openembedded.org>;
+        Sat, 05 Dec 2026 23:17:22 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=DZf849GicxmkOt2NtoH2hujcAb4wNJOvK431PsCR+4Q=;
+ b=ShsZRHIPma49pDQYnEpu5lC8pKcq4DjBuHIuP27D+E/26yfyLlbaCvBRbMzJATV4q2KVSm
+ WXMniVy5plNb9V+GeO8mWy+xkume8091Nzjrtt2lTjRV4X9bDaRmV/z9TI5bAsZ+nq5AfO2o
+ XfEA4qb/kDP29DTv3hAHfR5v0wD9d1zkx+ePu99PwOgOV5gqRwcO8pa5Dtlj7PLQNQcyRy5b
+ k34cnYcP+4BZM8R3lkQ6Mk4dbKCmp1t97f8htJb/W/AApkGEdgcBgoOn1vKzo8EkE5lrBrcw
+ CGnnWkRMlZGVk4vdgZFky1C5HIBMUQGgRwwOIFGx0kqzD2+jhcfXsc4A==;
+From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
-Cc: paul@pbarker.dev,
-	daniel.turull@ericsson.com,
-	Prasanth R <ragaprasanth@gmail.com>
-Subject: [PATCH] improve_kernel_cve_report: always use the zstd tool
-Date: Sat,  5 Dec 2026 22:07:25 +0900
-Message-Id: <20261205130725.4183998-1-ragaprasanth@gmail.com>
-X-Mailer: git-send-email 2.34.1
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [PATCH] glibc: stable 2.44 branch updates to a19add984c
+Date: Sat,  5 Dec 2026 23:17:17 +0100
+Message-ID: <20261205221717.1642481-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 13:07:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252114
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 22:17:31 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252115
 Content-Type: text/plain; charset="utf-8"
 
-Run 'zstd -dc' instead of trying the python zstandard module first, so
-there is only one code path to test. The zstd tool is a Yocto host
-requirement.
+From: Peter Marko <peter.marko@siemens.com>
 
-Suggested-by: Paul Barker <paul@pbarker.dev>
-AI-Generated: Uses Claude
-Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+Update SRCREV to pull the latest fixes from the upstream
+release/2.44/master branch, including fixes for the following CVEs:
+* CVE-2026-121757 CVE marked in commit message in commit list below
+* CVE-2026-121758 (https://sourceware.org/bugzilla/show_bug.cgi?id=34774)
+* CVE-2026-124024 (https://sourceware.org/bugzilla/show_bug.cgi?id=34914)
+* CVE-2026-126765 (https://sourceware.org/bugzilla/show_bug.cgi?id=34993)
+  per https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=b42be3d484e0593a96215dd315b2c8a4eff1a356
+
+Commits between the old SRCREV (f715e9491c) and the new SRCREV (a19add984c):
+
+a19add984c CVE-2026-121757: Avoid advancing read pointer twice on UHC/CP949 decode error (bug 35016)
+556261af84 nptl: Release robust mutex after trylock returns ENOTRECOVERABLE (BZ #27458)
+18d998ebe1 iconvdata: IBM1390/IBM1399 encoders read past input bounds (bug 34914)
+c7f65355eb math: Sync erfc with CORE-MATH ac1993d8 (BZ 35052)
+b42be3d484 Add BZ entries for recent commit to NEWS
+94eb1bac6e math: Do not set signgam in lgammaf@GLIBC_2.23 (BZ 35053)
+e769121e67 math: Sync tgamma with CORE-MATH
+72c99610ae math: Sync lgamma with CORE-MATH
+809fd7179d posix: Fix double free after allocation failure in glob (BZ 34993)
+d3528b8e93 powerpc: Fix stack buffer overflow in loader error messages (bug 34541)
+d64d0b800d elf: Consume hex arguments in _dl_exception_create_format length pass
+049ee6efc2 Add a few BZ entries to NEWS
+625054f30f iconv: ISO-2022-CN-EXT: fix SO handling without a designation (bug 34774)
+c90470a5a0 malloc: Fix mremap_chunk statistics [BZ #34706]
+3d15d5591a malloc: Preserve errno in tcache_free_init [BZ #34890]
+
+Testing Results:
++--------------+--------+--------+------+
+| Result       | Before | After  | Diff |
++--------------+--------+--------+------+
+| FAIL         | 70     | 71     |  +1  |
+| PASS         | 6041   | 6045   |  +4  |
+| XFAIL        | 16     | 16     |  0   |
+| UNSUPPORTED  |        | 590    |  0   |
++--------------+--------+--------+------+
+
+Changes in testcases:                Before  After
+iconvdata/tst-bug35016                  ---  PASS
+iconvdata/tst-iconv-ibm1390             ---  PASS
+math/test-signgam-compat                ---  PASS
+nptl/tst-robust-trylock-notrecoverable  ---  FAIL
+posix/tst-glob-nospace                  ---  PASS
+
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
-Follow-up to Paul's review of "improve_kernel_cve_report: use the zstd
-tool if zstandard is missing", which is already in master.
+ meta/recipes-core/glibc/glibc-version.inc | 2 +-
+ meta/recipes-core/glibc/glibc_2.44.bb     | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
- scripts/contrib/improve_kernel_cve_report.py | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
-
-diff --git a/scripts/contrib/improve_kernel_cve_report.py b/scripts/contrib/improve_kernel_cve_report.py
-index 3446527654..0b15395e36 100755
---- a/scripts/contrib/improve_kernel_cve_report.py
-+++ b/scripts/contrib/improve_kernel_cve_report.py
-@@ -241,18 +241,10 @@ def read_debugsources(file_path):
-     Read zstd file from pkgdata to extract sources
-     '''
-     import itertools
--    # Decompress the .zst file
-+    import subprocess
-+    # Decompress the .zst file with the zstd host tool
-     cfiles = set()
--    try:
--        import zstandard as zstd
--        with open(file_path, 'rb') as fh:
--            with zstd.ZstdDecompressor().stream_reader(fh) as reader:
--                decompressed_bytes = reader.read()
--    except ImportError:
--        # zstd is a Yocto host tool: use it if the python module is missing
--        import subprocess
--        decompressed_bytes = subprocess.run(["zstd", "-dc", file_path],
--                                            check=True, capture_output=True).stdout
-+    decompressed_bytes = subprocess.check_output(["zstd", "-dc", file_path])
-     json_data = json.loads(decompressed_bytes)
-     # We need to remove one level from the debug sources
-     for source_list in json_data.values():
--- 
-2.34.1
-
+diff --git a/meta/recipes-core/glibc/glibc-version.inc b/meta/recipes-core/glibc/glibc-version.inc
+index 0971422e4a..4741316ce6 100644
+--- a/meta/recipes-core/glibc/glibc-version.inc
++++ b/meta/recipes-core/glibc/glibc-version.inc
+@@ -1,6 +1,6 @@
+ SRCBRANCH ?= "release/2.44/master"
+ PV = "2.44+git"
+-SRCREV_glibc ?= "f715e9491c062bbb50d32ccb05a8debc488dda39"
++SRCREV_glibc ?= "a19add984c222ca8da3a788990126a05e358b97f"
+ SRCREV_localedef ?= "cba02c503d7c853a38ccfb83c57e343ca5ecd7e5"
+ 
+ GLIBC_GIT_URI ?= "git://sourceware.org/git/glibc.git;protocol=https"
+diff --git a/meta/recipes-core/glibc/glibc_2.44.bb b/meta/recipes-core/glibc/glibc_2.44.bb
+index f5588d78ae..6b2494a944 100644
+--- a/meta/recipes-core/glibc/glibc_2.44.bb
++++ b/meta/recipes-core/glibc/glibc_2.44.bb
+@@ -24,7 +24,8 @@ CVE_STATUS_GROUPS += "CVE_STATUS_STABLE_BACKPORTS"
+ CVE_STATUS_STABLE_BACKPORTS = "\
+     CVE-2026-5435 CVE-2026-19542 CVE-2026-18374 CVE-2026-19499 CVE-2026-77117 CVE-2026-80489 \
+     CVE-2026-8674 CVE-2026-86805 CVE-2026-89092 CVE-2026-95818 CVE-2026-97399 \
+-    CVE-2026-84243 CVE-2026-100290 CVE-2026-115819 \
++    CVE-2026-84243 CVE-2026-100290 CVE-2026-115819 CVE-2026-121757 CVE-2026-121758 CVE-2026-124024 \
++    CVE-2026-126765 \
+ "
+ CVE_STATUS_STABLE_BACKPORTS[status] = "cpe-stable-backport: fix available in used git hash"
+ 
