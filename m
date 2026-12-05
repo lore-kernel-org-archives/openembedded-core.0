@@ -1,134 +1,109 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2605.1796458154343479581
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5571.1796476050549943697
  for <openembedded-core@lists.openembedded.org>;
- Sat, 05 Dec 2026 00:09:15 -0800
+ Sat, 05 Dec 2026 05:07:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=ogScsUs1;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 1FB1D4E418B1
-	for <openembedded-core@lists.openembedded.org>; Sat,  5 Dec 2026 08:09:12 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E43C560766;
-	Sat,  5 Dec 2026 08:09:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CA0BB11EA00F0;
-	Sat, 05 Dec 2026 09:09:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796458151; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=AVxEoBgVhO6c2gCZiYzZjCmE8JmVyXRENKjGOzBdd7o=;
-	b=ogScsUs1HgaPuviVUlqdJa/7/NnjBZpeNM+JKJesS7JR5mZO5I2VHOWmWXb8qAiGUG6K55
-	MwYivmvj/NhzHNSvnRmJz/vo2aw3hontALfbghvIZR1LWUMwigPDNGIs4zmYXwBtJubtRd
-	kwZpJYXSQ3z9UK+5Ul9cBSyIrQzBB7jSHO0FkJfS04rM98BgRuOZBr9JYyUV9Yl/dnG9Tm
-	/O8tZmHnNgcfIYTBRsgBQrf5N9p8lsIuoj8gzbOvOHodCGYU3Q8P2magXoVPplHaQynCL7
-	Jevhr+mnNOkLw5d86ubJWrsjS0cUoBLXOIm462UuUkU45GBfzt7HJ/aBAw9lIg==
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 09:09:08 +0100
-Message-Id: <DNCN9K6K4Z50.2OQNDIWY4YBX0@bootlin.com>
-From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
-To: "Tim Orling" <tim.orling@konsulko.com>
-Subject: Re: [OE-core] [PATCH v2 2/8] classes/package_rpm: disable
- rpmbuild's perllib provides generator
-Cc: <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <DNABFAF9B3CD.16YCOTITINLS7@bootlin.com>
- <20261205050709.3769551-1-tim.orling@konsulko.com>
-In-Reply-To: <20261205050709.3769551-1-tim.orling@konsulko.com>
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=D/R2zcBH;
+ spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: ragaprasanth@gmail.com)
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso2946579eec.0
+        for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 05:07:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796476050; x=1797080850; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9p3IXSeDF8/+IhekKTk69ibIbm7vxu/gLXuelnEcRIQ=;
+        b=D/R2zcBHwsZfHcjaV07SS5d8w3dlNrUF5EXjH0qPqnHazsJhIiskUbKvid2J8gQdip
+         2FBYNfwzJCC64QNTlWg37usl0ClDt/exsjzCxtGYQQ7zWK3Sq56SKD9kc13E6+WC1AuO
+         NbEbz+pE2pRnZpUB/HGEXKQ3NWUha4A4rcuMiCMmY5fqsYRA0g0+Um3RtWd/RNDarXdT
+         FG1UgiB8mcLm5mrIOheN+UtDKbew9Yd9x6V5j9soLxUwBYkskBUPA+mp04cQSAoRl0Dd
+         hx6hdsKXKdoUdQpRmtmvX1K1J1FTkvAOn4M0fLsOFuvdfVCRrYasGGIobqCmtBX5RPnV
+         wfUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796476050; x=1797080850;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9p3IXSeDF8/+IhekKTk69ibIbm7vxu/gLXuelnEcRIQ=;
+        b=ODAZyvUF+3AleK7rB6/FB07bsxAT3Mol1ijfiow32q0hSKemDf/64lN+nqXaP39vjz
+         0xAqeYmYDqFgDLEgD+72rlPrH1LVMPLkzmeHPIAy4qOQ5b+gcvYhrWLcriVTv6l8NVLg
+         y8NWlzUJesUwqbRV1c5eDp8FI+k/desCcmRY8LhE9EYsbszByKru2zvPt+6YxKNu2UlZ
+         0PsSBEZPUY06ITbAjN6t9R3srH5MBEWuaSw0+i8S8U41fxo0KtZhamCfKI36iLmxo+N9
+         CZInCqZxJVsxoyW5tbt6aV6PHg9AAdhucovl/3yyiW4yp0iwFXE9ETdUUdTNCPoDwQOJ
+         DN6A==
+X-Gm-Message-State: AB4q+uFaIeFn5SWLxqnbrTXnmS3Z7ZP5qzOM6vYm4ujJ2s2ch0RNgQ5K
+	wVJdCWCDdM2wR1EzMCRRlWq6qZyzqH9XNGdFGWHgUaduaVhha0amV9Ffi+bH5g==
+X-Gm-Gg: AZFdTZf0O93HZLWvVbGsuxDoyKmDbIS1DCD5hY+yYWkwdepDyRAFBZiguNBFvF5ln71
+	hDec0Nq5ViDlgkWaMLaEXbpPQE1SJFELtoyFZJbSWq08l6mli//LxYW5oThIe46CGb3AO8D/i75
+	c7YDSQcphOBgmApVsjbxzXFcT5qKeOiEAjGDNn0Ksh/vyEZOaaOCwrxPOsanoX4HAm+zFLxwG01
+	j31osKX9hGjf9MDFPbbuepJfK+7Uxv6aYQtygdRDruSsxviA4CK/+97uFDcgN8MbLG2FSWLlakr
+	mHvzxlXO2H7YBnFLXOhtDtM5TByoRh0NBc9WWlylagBKZyziq3UUZVEQr2b7SvfS7zyojS0s9up
+	XT/jkwlS9QQbRiDqTUfgzp1OG9fJha3pY3mnKuFv4bvnH3ULl2F75d3yolWYs12Qnxo2WXuGjIz
+	CKlO3Ry4XARIfef9bGDYBfMTAg4kkMkKsmM2iVkyxkya/h6kSFY5mzmCsLpAwU0BgxcZCWN7WjP
+	+g74HZgGVdSNIQHFRTCObaP/cxWqsxeT4/ebRJsiUT4IqYABWSfy+pR/gymmSatMOkXMH4HsejT
+	6YslICh+dvpqU++51lwfqU7txy+JNDTgXDse+Edl3/jUt854eHRzCFgMuLbUE012
+X-Received: by 2002:a05:693c:83dc:10b0:386:c3ab:ab7d with SMTP id 5a478bee46e88-38751fe20abmr5329742eec.3.1796476049509;
+        Sat, 05 Dec 2026 05:07:29 -0800 (PST)
+Return-Path: <ragaprasanth@gmail.com>
+Received: from prasanth.alps.lineo.co.jp (vpn1.lineo.co.jp. [203.141.200.204])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387522491dasm20063976eec.28.2026.12.05.05.07.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 05:07:29 -0800 (PST)
+From: Prasanth R <ragaprasanth@gmail.com>
+To: openembedded-core@lists.openembedded.org
+Cc: paul@pbarker.dev,
+	daniel.turull@ericsson.com,
+	Prasanth R <ragaprasanth@gmail.com>
+Subject: [PATCH] improve_kernel_cve_report: always use the zstd tool
+Date: Sat,  5 Dec 2026 22:07:25 +0900
+Message-Id: <20261205130725.4183998-1-ragaprasanth@gmail.com>
+X-Mailer: git-send-email 2.34.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 08:09:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252113
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 13:07:35 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252114
+Content-Type: text/plain; charset="utf-8"
 
-On Sat Dec 5, 2026 at 6:06 AM CET, Tim Orling wrote:
-> On Wed Dec 2, 2026 at 3:27 PM CET, Mathieu Dubois-Briand wrote:
->> I believe this commit is creating some reproducibility errors:
->>
->> AssertionError: The following rpm packages are different and not in excl=
-usion list:
->> /srv/pokybuild/yocto-worker/reproducible/build/build-st/reproducibleB-ex=
-tended/tmp/deploy/rpm/./x86_64_v3/autoconf-2.73-r0.x86_64_v3.rpm
->>
->> https://autobuilder.yoctoproject.org/valkyrie/#/builders/37/builds/5471
->
-> Resending with the list on Cc, sorry for the duplicate.
->
-> Hi Mathieu,
+Run 'zstd -dc' instead of trying the python zstandard module first, so
+there is only one code path to test. The zstd tool is a Yocto host
+requirement.
 
-Hi Tim,
+Suggested-by: Paul Barker <paul@pbarker.dev>
+AI-Generated: Uses Claude
+Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+---
+Follow-up to Paul's review of "improve_kernel_cve_report: use the zstd
+tool if zstandard is missing", which is already in master.
 
-Thanks for looking at this.
+ scripts/contrib/improve_kernel_cve_report.py | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
->
-> Thanks for the report. The patch is not the cause: build A restored an
-> autoconf rpm from shared sstate that was built before this patch, through
-> hash equivalence. B, built from scratch with the patch, is the correct on=
-e.
->
-> In 5471, A's autoconf-2.73-r0.x86_64_v3.rpm is byte-identical to the rpm =
-in
->
->   sstate:autoconf:x86-64-v3-poky-linux:2.73:r0:x86-64-v3:15:e362dfd29fa6c=
-f2fd182f96b96111761c25c59db140fb1cf058e4be6e21cfac6_package_write_rpm.tar.z=
-st
->
-> Its siginfo has no __perllib_provides define, and the rpm has every
-> perl(Autom4te::*) Provides twice, which is the bug this patch fixes.
->
-> How it got there: before this patch, one task hash could give two rpms,
-> with the duplicates if do_package ran in the same work directory
-> (perl-generators-native in the sysroot), without them if do_package came
-> from sstate. The first one was stored as e362. A build that got the clean
-> rpm reported its output hash under the same task hash. With the patch, th=
-e
-> task hash changes, but the output is the clean rpm, so the hash server
-> maps it to unihash e362, and any build that can use the shared sstate
-> restores the old rpm with duplicates.
->
-> Tests, each on 46b5ea9584 (your master-next of 5471) with
-> reproducible.py limited to autoconf and automake (as control):
->
-> - Locally, with a private sstate and a copy of the hash database, I
->   reproduced each step above: the patched build was mapped to the
->   unihash of the pre-patch object and restored its rpm.
-> - 5504 [1] (branch timo/repro-autoconf-poison): fails the same way. A's
->   stamp is do_package_write_rpm_setscene.e362dfd2..., B ran the task
->   and got unihash e362 too. rpm 860 same, 1 different (autoconf);
->   deb/ipk all the same; automake the same.
-> - 5505 [2] (timo/repro-autoconf-nohashequiv, adds OEBasicHash for A
->   only): passes, 861/861 for rpm, deb and ipk. A builds autoconf
->   itself, so the patched build is reproducible.
->
-> Could someone who can write to pub/sstate on valkyrie (the directory is
-> pokybuild:pokybuild) delete the object above and its .siginfo, in
-> /srv/autobuilder/valkyrie.yocto.io/pub/sstate/e3/62/? I will then re-run
-> 5504's configuration unchanged, which should pass. If valkyrie's sstate
-> is synced to sstate.yoctoproject.org, the copy there should go too.
->
-
-I have to say, I'm not really fond of removing data from the sstate
-cache as a fix: this does fix the issue on the autobuilder, but other
-users might hit the same issue with their own cache.
-
-I will queue again you patch, probably a bit later today. If we are
-lucky enough, the autoconf rebuild will be forced because of other
-changes I have in my branch. Otherwise, if this is only hitting the
-autoconf recipe, can't we get out of it just by incrementing PR?
-
-Thanks,
-Mathieu
-
-> [1] https://autobuilder.yoctoproject.org/valkyrie/#/builders/37/builds/55=
-04
-> [2] https://autobuilder.yoctoproject.org/valkyrie/#/builders/37/builds/55=
-05
->
-> Thanks,
-> Tim
-
---=20
-Mathieu Dubois-Briand, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+diff --git a/scripts/contrib/improve_kernel_cve_report.py b/scripts/contrib/improve_kernel_cve_report.py
+index 3446527654..0b15395e36 100755
+--- a/scripts/contrib/improve_kernel_cve_report.py
++++ b/scripts/contrib/improve_kernel_cve_report.py
+@@ -241,18 +241,10 @@ def read_debugsources(file_path):
+     Read zstd file from pkgdata to extract sources
+     '''
+     import itertools
+-    # Decompress the .zst file
++    import subprocess
++    # Decompress the .zst file with the zstd host tool
+     cfiles = set()
+-    try:
+-        import zstandard as zstd
+-        with open(file_path, 'rb') as fh:
+-            with zstd.ZstdDecompressor().stream_reader(fh) as reader:
+-                decompressed_bytes = reader.read()
+-    except ImportError:
+-        # zstd is a Yocto host tool: use it if the python module is missing
+-        import subprocess
+-        decompressed_bytes = subprocess.run(["zstd", "-dc", file_path],
+-                                            check=True, capture_output=True).stdout
++    decompressed_bytes = subprocess.check_output(["zstd", "-dc", file_path])
+     json_data = json.loads(decompressed_bytes)
+     # We need to remove one level from the debug sources
+     for source_list in json_data.values():
+-- 
+2.34.1
 
