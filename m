@@ -1,139 +1,123 @@
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.591.1796444309684638755
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1020.1796447258515779011
  for <openembedded-core@lists.openembedded.org>;
- Fri, 04 Dec 2026 20:18:29 -0800
+ Fri, 04 Dec 2026 21:07:38 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=RgNWgLqA;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=SnIdS8CH;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: ricardo.salveti@oss.qualcomm.com)
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B54C2aq184149
-	for <openembedded-core@lists.openembedded.org>; Sat, 5 Dec 2026 04:18:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=fa86K0MGyqnYinJC5iyWjffUHZxfgYnG883
-	FuR17GvM=; b=RgNWgLqA8hiizLxglJO/0kogmJEMNpqKHizW957/58iuC6zcg5A
-	FdMEGiJGKIrz9MEXNToBLs1vE2MGwAUbnpQlI210FZkSm2y4KVC5KU1gUe+9aI+z
-	Bfe/lhtOkPOG+1Uz7/DOVVTVw8qO39CfbQqZc4C4AAjjcOkUXR7EkgfOhJhXrVer
-	trTHZ/CKLCj1pS8EdeeJHOn1GYS50dW5cg0uc3rs63mRQTDw++ZX9x3hpyFqnLF0
-	Qwbgv7lwCE6Xm0ryFebFibiXyZuD1SkJYIFB8f9zxFcPzEdMZeaHVKkVlFCaGKqH
-	V7bXM9irtoYaP/Sb79XvEbFM87djH8PQkKw==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbce00gd-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 04:18:28 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so2432007a91.2
-        for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 20:18:28 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=JhvY59Y3;
+ spf=pass (domain: konsulko.com, ip: 209.85.216.54, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso868639a91.2
+        for <openembedded-core@lists.openembedded.org>; Fri, 04 Dec 2026 21:07:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796444308; x=1797049108; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fa86K0MGyqnYinJC5iyWjffUHZxfgYnG883FuR17GvM=;
-        b=SnIdS8CHW8Hx0aDmvEr9q9uOulKMd4pmvJ6gTQAU+vPYqpDsK0S3PdDxecFDFwvfg8
-         akAzW+yy+iWG2HtWNQBcoqpj5ASDIYSG6EWItv0EKc1TxC9iZL/tWWx4yQYo8YbIObi0
-         tB6+zrBtXU2q7GoZ4/Nm1GIYM+ks+sSIW57FcaPiSLQrVsa2yRnidK0VVYjgctJRD/Vn
-         9q/jlXin2RqApMy6m7Hdg1aC3bc9a3ELZ0gMkG7B4czkpng8Dqs1+HukXBUC93eOONBh
-         J1O4BJolWPCR8u7mJEtPEZ1iGjEXXoJj7bYoWkzNOwdLZWs6rwj/3HATKOmtQJ4gY1Kj
-         H07w==
+        d=konsulko.com; s=google; t=1796447258; x=1797052058; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PPOqCa4RBPC6ZeROuz0qYEuUvfYlE5bk8LcvSS9M4gA=;
+        b=JhvY59Y3QXWRGwNkKeNK4y4APAUh8PH/SQ9TU9wLVLOcCo0aTtvUVJglgdOFXV8Flj
+         Rz1Ff26bxcCpP2J106lgmEd/nD6XG0zrL0cwuRFcM6IoefpDLe1ZJaFKTfa4d262gEKQ
+         I9CABvJuAWyOysf7hUFZpVaLHCl40Z4ojVRWE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796444308; x=1797049108;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fa86K0MGyqnYinJC5iyWjffUHZxfgYnG883FuR17GvM=;
-        b=PaGL3RWwVQh77WzFZ/SjITOIVEM1ZaYmU5eRjdZi/ozYda+0bE8aKX8Fnlwqj2NkSW
-         WZH4QoLTm8r21bXLi6M8wCw0AK5BvTlRlB7cM0LiBYWNCZ2hVl0nFm35wYTgm2LRF0rb
-         mxQBPo8Nvy/doRdhio74F5mndsYBZMog6JN8SPGmfTbjI5bhFmoy1yOqIwYEXJq54r7v
-         7TDcrJ/LVh1V2Vnjsc5PPejMGIhhExwtsJ+guvNyrx6kx2HtHJPf5fa5ukHw5rnp55vF
-         JZPES1qjBB2M9iLrj1OqmzmGXjUxxKZSsj91Lntkcx3wLZjQ633T7pFgkKnB6OT+pENF
-         4zVQ==
-X-Gm-Message-State: AB4q+uGCtUP3Tz/Qun1DzuihtfDTO/R4K2T2pglDeme0bVOpHeNTa1Fi
-	XZ1hrzJEwmdZ0REFMS6Tepopm/80llTF9lQPWgp+o6GpvEpOWoPLK4OfrNyqImV+kLUwTjf2hIU
-	BvqlcWjGXtK65yGtgNAiNrhFufQPvgo7TuF6X9fOMA9g0zEkCsAsBRmJG33W97CRNGT9ScWeyQ/
-	uN61FC/c1+kMkcXsI=
-X-Gm-Gg: AZFdTZcmsb40FtvOldH7YNT3fcn1blg1N7B+KmhthJvomXMTf9rjK5JHvOAmAMalboB
-	cCNZjPoiz4M3tVHuIk1wb7NLGri5ry85yRBzv0wJvOX6ZXEkeV69NPV/D2CkGZmnXVTrCM9qK+c
-	PndB5jXT8El++5Mo28pUoCbw8/Tehm9hA4xupsw88/v6iRcyVtYY1TdA+J8xjhdIiI9QhoHJn1R
-	nSur4lEz5fWcysswPrrXW3mRKbsvUySci5fjMmpXpgipPsQ5ETIY6uQQWhHOe63gSNSgY9DEAYr
-	/PLhXemTWY/LZkQNBy5/A0hJZ4UySK6O3rAWMNxdXq152DKaim42EjlE2ixqO7YQUUZyToDooQl
-	uCZ4KLtIlFJbMcmApmmDnnO80P90uMIF5X/kYtzKSxA8QGny8C6Ro6aI19XdGDOS4IcvlaHtPoo
-	QuXUHv4dQzkUVxHpnQcpdRj9pknTYJLqZDLHxQE+XcbrO2wvJ1A1tqGV8SfyztaQf6PjAqpHjFC
-	bn40fzmgRG6Z3QR
-X-Received: by 2002:a17:90b:4f42:b0:3b5:dd3e:91d4 with SMTP id 98e67ed59e1d1-3b5e0656d0amr3461748a91.30.1796444308057;
-        Fri, 04 Dec 2026 20:18:28 -0800 (PST)
-X-Received: by 2002:a17:90b:4f42:b0:3b5:dd3e:91d4 with SMTP id 98e67ed59e1d1-3b5e0656d0amr3461734a91.30.1796444307416;
-        Fri, 04 Dec 2026 20:18:27 -0800 (PST)
-Received: from ip-172-31-25-255.us-west-2.compute.internal (ec2-35-83-207-173.us-west-2.compute.amazonaws.com. [35.83.207.173])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm12850416a91.8.2026.12.04.20.18.26
-        for <openembedded-core@lists.openembedded.org>
+        d=1e100.net; s=20260707; t=1796447258; x=1797052058;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PPOqCa4RBPC6ZeROuz0qYEuUvfYlE5bk8LcvSS9M4gA=;
+        b=HbwtNCCknDn9XcHaeVCYSAt1hOHbrKV7JZW3rfWqMOJDbcknRkpVGLlWuyVO/spRnK
+         8St/odWGZbPo0Ydo61xfwvoPuxh37PJQjGsOecyybkk4gyv3js7WVO+3VY1P1GiCW9Z7
+         AbTNXR04gq7ON7st1L38CpzeGA9UVPOv1UFdvyXQ91eV/Rk6hPtfOl+UH3Df7QOSEr6Q
+         GkEqvvQ1J4C3h/TVu2BR3HscJyEEPPojjsojDY6290fagad53wc0Bahfz1LWGQGECxXd
+         xFzLr5oGE/n9Y3/JcglDWILtbGrF8WpdNaV+faPWSTlcxaQ4E56lDBbr/v1nDW6ig+K3
+         4WDg==
+X-Gm-Message-State: AB4q+uHdNz+yd35Xyp7jyHlXgG6IFmwDpQQAflo2tsIbvnHTwhjibPuQ
+	UGmvI8drlaH7J4FSnRhs+4s6GgHyyz8FOlpZpy+quxKyfsFyC2d+Xl7QsXmabgXTEU0=
+X-Gm-Gg: AZFdTZcvspdJxJwIwM6yeRR92fk+bXw5q7xbpMGBvTDtfeFr9F7WOVQ0UCiH5SpRsBS
+	H8+o8PMI8t/acsR5TPewQyyoEFMFY996Qw7YkpUJPWLmIRCIQagaQhIGlC1nGNz6NwdGME81k5D
+	phEpPD4ICe/+80oikb1Xeb3ORMGTop8taZp12UEsAVBrPLvF6Kb2Gj5A4O2GrmNsW+k2cpzZZz6
+	LTqpv03MfG92h/HeFH7/DoBOUnE0DvMUOJ4/H8C06l0mT/96Xh9BPYtJlss9rvwYJ7eS7VhfnMi
+	x7hjyBuV1BFVTlYhGTb7I0plBWML7Gi0otl3hRI+EN5Tv8jxaSA8oIR5UBunlVSjgrBSK96iRnm
+	fLbQx3uX5x0pB2GD2mBpeitxl4FL/biD1AczH2iBcHk0jUwxLLBq4HO6V7gxyIO3k+zJzdyAUSR
+	dpQm+AC2m4ITIKJ09LlimQgDbvt540djTO8RD/s1KlS0kuYilVoK42Ue27B6aOVQgH7wOXCR9ka
+	ZZUS1ENcCwH0RCvigpq8wcAAjhY8Ybd5AZ/TwGazoVPXsAks0MOjf5GXpw4ngUsc9ad1Z/oXeXq
+	VUHh3af6QJDUwlYHK2fmJ+j70C2wX4y/Q5fWMV71/ADHCvgs2XlyWYibjgrzZr+DoHPQhfEqZFR
+	tybXmyuxi2odLo5E=
+X-Received: by 2002:a17:90b:570d:b0:3b0:a970:caad with SMTP id 98e67ed59e1d1-3b5e067f4c3mr3415008a91.28.1796447257725;
+        Fri, 04 Dec 2026 21:07:37 -0800 (PST)
+Return-Path: <tim.orling@konsulko.com>
+Received: from localhost ([2606:c800:6024:2000:5eeb:9d70:b81f:8b6])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm12927659a91.15.2026.12.04.21.07.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 20:18:27 -0800 (PST)
-From: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH] insane: fix the layer override of the OE-Core metadata checks
-Date: Sat,  5 Dec 2026 04:18:04 +0000
-Message-ID: <20261205041804.4107836-1-ricardo.salveti@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+        Fri, 04 Dec 2026 21:07:37 -0800 (PST)
+From: Tim Orling <tim.orling@konsulko.com>
+To: mathieu.dubois-briand@bootlin.com
+Cc: openembedded-core@lists.openembedded.org,
+	tim.orling@konsulko.com
+Subject: Re: [OE-core] [PATCH v2 2/8] classes/package_rpm: disable rpmbuild's perllib provides generator
+Date: Fri,  4 Dec 2026 21:06:21 -0800
+Message-ID: <20261205050709.3769551-1-tim.orling@konsulko.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <DNABFAF9B3CD.16YCOTITINLS7@bootlin.com>
+References: <DNABFAF9B3CD.16YCOTITINLS7@bootlin.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDAxNiBTYWx0ZWRfX+WmQzumcYVkU
- sCRfcCI2e+qEiPaq4eHFV9i0BRd2aUGX/XN3n7JP3s2unJhlIP7nDdjoDDyQ4GMqEeXFyHox7Uh
- FQui9RyZm60SD3iBW31SGhCf0CiJjVg=
-X-Proofpoint-ORIG-GUID: IXtsbxfbtE_NaR5NUWSGmCyiDq6ORlAi
-X-Authority-Analysis: v=2.4 cv=JYcpPkKV c=1 sm=1 tr=0 ts=6b139094 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=P2/bgbqRawb6I1+7fxbs5g==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=WwAXShesPKM5VTr1iqMA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-GUID: IXtsbxfbtE_NaR5NUWSGmCyiDq6ORlAi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDAxNiBTYWx0ZWRfXzz+uISp5dSzd
- GNPvNMu0XZ+QN377CsHNhb/tzQ+I4VJODfgIPtrciZXlGYHdbzkABf9UHrMQrnoIE51Ukf26sFC
- jvCzQCyQo7wJQ5Yi0d1NMA0P++lwf9o1AUx93nlvof74+nf1CKGbYcrOJbsVhvmcTW22tToe5/J
- K0PajVKIfImOTrrjpa8qiMyJJPpqS5FTM31NykKxriFUlD1mStSTQyxcQYy2GX53ghQTv/q83Yk
- x4mggmpJ+R29laaQz754WEeZICURG1qw8Qi3LpKJSas4VJH6bO2BErRzMk8JVGmp8k+w9tbWzOF
- qVY7+xNnrwpWFz/s+X/aVelKTxU0HFyuBDN8eNvqv5vz29Gmo10Q+Efg8T6rZ9VZbgtpo6ZaoNZ
- 2IAPI/Dhqew8b6r10CRmydU30IW8RUrDWRMfocaW9QTevQhDVyKrDpExkhJMwkVjAm3B8AGB1VS
- igNRnFnRPQ4NhJauDxA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-05_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 suspectscore=0 adultscore=0 bulkscore=0
- priorityscore=1501 impostorscore=0 malwarescore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612050016
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 04:18:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252111
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 05:07:55 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252112
 Content-Type: text/plain; charset="utf-8"
 
-OE-Core's layer is named oe-core since the move to the new layer format,
-so its recipes get the layer-oe-core override and
-WARN_QA:append:layer-core no longer applies to them. Their
-missing-metadata and missing-maintainer issues have only been logged as
-notes since; use the new override name so they warn again.
+On Wed Dec 2, 2026 at 3:27 PM CET, Mathieu Dubois-Briand wrote:
+> I believe this commit is creating some reproducibility errors:
+>
+> AssertionError: The following rpm packages are different and not in exclusion list:
+> /srv/pokybuild/yocto-worker/reproducible/build/build-st/reproducibleB-extended/tmp/deploy/rpm/./x86_64_v3/autoconf-2.73-r0.x86_64_v3.rpm
+>
+> https://autobuilder.yoctoproject.org/valkyrie/#/builders/37/builds/5471
 
-Fixes: b45a643af881 ("core: Migrate to new layer format")
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
----
- meta/classes-global/insane.bbclass | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Resending with the list on Cc, sorry for the duplicate.
 
-diff --git a/meta/classes-global/insane.bbclass b/meta/classes-global/insane.bbclass
-index 4e8774719b..fc349083c4 100644
---- a/meta/classes-global/insane.bbclass
-+++ b/meta/classes-global/insane.bbclass
-@@ -47,7 +47,7 @@ ERROR_QA ?= "\
- 
- # Add usrmerge QA check based on distro feature
- ERROR_QA:append = " ${@bb.utils.filter('DISTRO_FEATURES', 'usrmerge', d)}"
--WARN_QA:append:layer-core = " missing-metadata missing-maintainer"
-+WARN_QA:append:layer-oe-core = " missing-metadata missing-maintainer"
- 
- FAKEROOT_QA = "host-user-contaminated"
- FAKEROOT_QA[doc] = "QA tests which need to run under fakeroot. If any \
--- 
-2.43.0
+Hi Mathieu,
 
+Thanks for the report. The patch is not the cause: build A restored an
+autoconf rpm from shared sstate that was built before this patch, through
+hash equivalence. B, built from scratch with the patch, is the correct one.
+
+In 5471, A's autoconf-2.73-r0.x86_64_v3.rpm is byte-identical to the rpm in
+
+  sstate:autoconf:x86-64-v3-poky-linux:2.73:r0:x86-64-v3:15:e362dfd29fa6cf2fd182f96b96111761c25c59db140fb1cf058e4be6e21cfac6_package_write_rpm.tar.zst
+
+Its siginfo has no __perllib_provides define, and the rpm has every
+perl(Autom4te::*) Provides twice, which is the bug this patch fixes.
+
+How it got there: before this patch, one task hash could give two rpms,
+with the duplicates if do_package ran in the same work directory
+(perl-generators-native in the sysroot), without them if do_package came
+from sstate. The first one was stored as e362. A build that got the clean
+rpm reported its output hash under the same task hash. With the patch, the
+task hash changes, but the output is the clean rpm, so the hash server
+maps it to unihash e362, and any build that can use the shared sstate
+restores the old rpm with duplicates.
+
+Tests, each on 46b5ea9584 (your master-next of 5471) with
+reproducible.py limited to autoconf and automake (as control):
+
+- Locally, with a private sstate and a copy of the hash database, I
+  reproduced each step above: the patched build was mapped to the
+  unihash of the pre-patch object and restored its rpm.
+- 5504 [1] (branch timo/repro-autoconf-poison): fails the same way. A's
+  stamp is do_package_write_rpm_setscene.e362dfd2..., B ran the task
+  and got unihash e362 too. rpm 860 same, 1 different (autoconf);
+  deb/ipk all the same; automake the same.
+- 5505 [2] (timo/repro-autoconf-nohashequiv, adds OEBasicHash for A
+  only): passes, 861/861 for rpm, deb and ipk. A builds autoconf
+  itself, so the patched build is reproducible.
+
+Could someone who can write to pub/sstate on valkyrie (the directory is
+pokybuild:pokybuild) delete the object above and its .siginfo, in
+/srv/autobuilder/valkyrie.yocto.io/pub/sstate/e3/62/? I will then re-run
+5504's configuration unchanged, which should pass. If valkyrie's sstate
+is synced to sstate.yoctoproject.org, the copy there should go too.
+
+[1] https://autobuilder.yoctoproject.org/valkyrie/#/builders/37/builds/5504
+[2] https://autobuilder.yoctoproject.org/valkyrie/#/builders/37/builds/5505
+
+Thanks,
+Tim
