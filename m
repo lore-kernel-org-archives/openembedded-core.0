@@ -1,28 +1,28 @@
-Received: from mta-65-228.siemens.flowmailer.net (mta-65-228.siemens.flowmailer.net [185.136.65.228])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1961.1796587196123727736
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1963.1796587202355476839
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 11:59:56 -0800
+ Sun, 06 Dec 2026 12:00:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=eLdhu+Hf;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.228, mailfrom: fm-256628-20261206195954d85dc2f78b00020787-wgam03@rts-flowmailer.siemens.com)
-Received: by mta-65-228.siemens.flowmailer.net with ESMTPSA id 20261206195954d85dc2f78b00020787
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=MPqbHKKM;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.226, mailfrom: fm-256628-202612062000008a3bd82c27000207ac-tt_v23@rts-flowmailer.siemens.com)
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 202612062000008a3bd82c27000207ac
         for <openembedded-core@lists.openembedded.org>;
-        Sun, 06 Dec 2026 20:59:54 +0100
+        Sun, 06 Dec 2026 21:00:00 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=peter.marko@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=MuUYmPFRTFTXX6JVZ6owWtOv3fsbNUNFfZwJ0upOnAE=;
- b=eLdhu+HfWvupqYoGwIRJw7LpO0nM7+DrcRGhO89fFIzysy2+m9Z1pJrVWbVxZX0eOAciM1
- MZU2tPYa6OzK2mXXSWfPHvBzRNIBUigk7ytzq98FtAIWRJ9CxqbJ9UZvVMeuJiQ0AEb2z8IX
- D7LnM8ljNbIEoUzbNOhl+x1DxmArnBZPcrce1NBSoKalQi0bq+QjVg54ubVyfHgPJKBImRzz
- ZdJWFVMN7g0h0jlROlC9hls18mo4SLQrRBTdu7arSXqINW/c24Pdz/sUASTcZez3MN9IV7z+
- xusDAZSRDNGXuRcH1+MZyFbxVqbqytaKppIrrVidd9/XoqfhlMQQc6JA==;
+ bh=lGhhsTg9QGOmBO2YU/znY2s2owoleOEfmNNN7DepIQk=;
+ b=MPqbHKKMqB5KMHBQrcWY6+VBnyVSHM/tJozxH3Km+jyWs0wewA9thpECOxXJ6QjtOI8j8S
+ xnBTLuxbct+Nh0Edm5dKt+PSlRdGq8ZqBNYvtUGtiPvio4LpmDy2hwjzIqX5F3O+C6GnhdXZ
+ Vk3H8nOIwePZeOPkwN/nRa7S2/kXzjaqjkNNLN21pPBWJdupHLwRQ8/vByoodKMWAlYxPA0I
+ oK8w8FKn+pFG4qj82JzS0utL5y8GkY3INfamybE4xBe74eitU2ZPNfL5x+KdG7wXcdtQUYqs
+ QpixvNX7Eb+z5ufjhNuSiAvQk+difHcynNcT6wXOuG6Ttc/K60i+pKsw==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [scarthgap][PATCH 3/4] gcc: patch CVE-2026-114691
-Date: Sun,  6 Dec 2026 20:59:21 +0100
-Message-ID: <20261206195927.2977573-3-peter.marko@siemens.com>
+Subject: [scarthgap][PATCH 4/4] gcc: patch CVE-2026-115455
+Date: Sun,  6 Dec 2026 20:59:22 +0100
+Message-ID: <20261206195927.2977573-4-peter.marko@siemens.com>
 In-Reply-To: <20261206195927.2977573-1-peter.marko@siemens.com>
 References: <20261206195927.2977573-1-peter.marko@siemens.com>
 MIME-Version: 1.0
@@ -30,326 +30,188 @@ Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 19:59:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252135
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 20:00:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252136
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
 
 Pick patch per [1].
 
-The patch is modified by leaving out a hunk adapting code not yet
-available on 13.5 branch and adding C++>=23 feature in [2].
+This patch is modified by resolving conflicts with [2].
+That patch should not ba backported as it would modify existin bahavior
+and the diff between the original and modified patch should be
+self-explanatory.
 
-[1] https://security-tracker.debian.org/tracker/CVE-2026-114691
-[2] https://gcc.gnu.org/cgit/gcc/patch/?id=b281e13ecad12d07209924a7282c53be3a1c3774
+[1] https://security-tracker.debian.org/tracker/CVE-2026-115455
+[2] https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=77687bc0e132cfc23adbd5b1763eb26698499f60
 
+AI-Generated: Github Copilot
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
  meta/recipes-devtools/gcc/gcc-13.5.inc        |   1 +
- .../gcc/gcc/0031-CVE-2026-114691.patch        | 284 ++++++++++++++++++
- 2 files changed, 285 insertions(+)
- create mode 100644 meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch
+ .../gcc/gcc/0032-CVE-2026-115455.patch        | 143 ++++++++++++++++++
+ 2 files changed, 144 insertions(+)
+ create mode 100644 meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch
 
 diff --git a/meta/recipes-devtools/gcc/gcc-13.5.inc b/meta/recipes-devtools/gcc/gcc-13.5.inc
-index 81dcb16d725..bd1fafd5a56 100644
+index bd1fafd5a56..52379bf8689 100644
 --- a/meta/recipes-devtools/gcc/gcc-13.5.inc
 +++ b/meta/recipes-devtools/gcc/gcc-13.5.inc
-@@ -69,6 +69,7 @@ SRC_URI = "${BASEURI} \
-            file://0028-CVE-2026-102010.patch \
+@@ -70,6 +70,7 @@ SRC_URI = "${BASEURI} \
             file://0029-CVE-2026-125709.patch \
             file://0030-CVE-2026-115456.patch \
-+           file://0031-CVE-2026-114691.patch \
+            file://0031-CVE-2026-114691.patch \
++           file://0032-CVE-2026-115455.patch \
  "
  SRC_URI[sha256sum] = "ec3df0015ed01411f91f9a9cd5b4da3070eb1222b02fadf4133c30c090399855"
  
-diff --git a/meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch b/meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch
+diff --git a/meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch b/meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch
 new file mode 100644
-index 00000000000..612fb8aa45e
+index 00000000000..267d2aaab58
 --- /dev/null
-+++ b/meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch
-@@ -0,0 +1,284 @@
-+From 2ab9ded76e8714b1654260ac68a815c20567cc09 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch
+@@ -0,0 +1,143 @@
++From 5d419c69ce2e6b86d7da75f18736904885674219 Mon Sep 17 00:00:00 2001
 +From: Jonathan Wakely <jwakely@redhat.com>
-+Date: Mon, 26 Oct 2026 17:21:01 +0000
-+Subject: [PATCH] libstdc++: Fix overflow in std::vector<bool> constructors
-+ (CVE-2026-114691)
++Date: Thu, 1 Oct 2026 22:50:13 +0100
++Subject: [PATCH] libstdc++: Fix stack corruption in std::bitset stream
++ extraction [PR124370]
 +MIME-Version: 1.0
 +Content-Type: text/plain; charset=UTF-8
 +Content-Transfer-Encoding: 8bit
 +
-+Some std::vector<bool> constructors pass a user-provided size (or a
-+distance derived from user-provided range) to the _S_nword function
-+which does addition to find the number of words (of type unsigned long)
-+that are needed for that number of bits. If the size is close to
-+SIZE_MAX the addition wraps to zero and the number of words needed is
-+incorrect.
-+
-+This adds a new function for initializing from user-provided sizes which
-+checks against max_size() so that out-of-range values are rejected
-+before any call to _S_nword.
-+
-+The new function rejects negative values as well as large ones. For an
-+invalid range the result of ranges::distance or std::distance could be a
-+very large negative value that would become smaller than max_size() when
-+converted to size_t. This detects some invalid inputs (last before
-+first) at minimal cost.
++The __builtin_alloca argument didn't account for the size or alignment
++of wide characters.
++Replace __builtin_alloca with an array _CharT[small ? N : 1] which is
++used for small, or a heap allocation otherwise.
 +
 +libstdc++-v3/ChangeLog:
 +
-+	* include/bits/stl_bvector.h (_M_check_and_initialize): New
-+	function.
-+	(vector(size_type, const bool&, const allocator_type&))
-+	(vector(from_range_t, R&&, const Alloc&))
-+	(_M_initialize_dispatch, _M_initialize_range): Use new function
-+	instead of _M_initialize.
-+	(_M_initialize): Add debug assertion.
-+	* testsuite/23_containers/vector/bool/prX.cc: New test.
++	PR libstdc++/124370
++	* include/std/bitset (operator>>): Use array inside _Buffer
++	instead of __builtin_alloca.
++	* testsuite/20_util/bitset/io/input.cc: Suppress pedwarn about
++	C++14 binary literal.
++	* testsuite/20_util/bitset/io/wchar_t.cc: New test.
 +
 +Reviewed-by: Tomasz Kamiński <tkaminsk@redhat.com>
 +
-+(cherry picked from commit 2fd8866591b5aea7098835f80ab7e176382175ae)
++CVE: CVE-2026-125709
++Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=5d419c69ce2e6b86d7da75f18736904885674219]
 +
-+CVE: CVE-2026-114691
-+Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=2ab9ded76e8714b1654260ac68a815c20567cc09]
++Backport adaptation:
++Use _GLIBCXX17_CONSTEXPR for the new buffer conditionals to preserve
++this branch's C++11/14 behavior without importing the broader constexpr-if
++changes from 77687bc0e132cfc23adbd5b1763eb26698499f60.
++
 +Signed-off-by: Peter Marko <peter.marko@siemens.com>
 +---
-+ libstdc++-v3/include/bits/stl_bvector.h       |  22 ++-
-+ .../23_containers/vector/bool/prX.cc          | 160 ++++++++++++++++++
-+ 2 files changed, 178 insertions(+), 4 deletions(-)
-+ create mode 100644 libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
++ libstdc++-v3/include/std/bitset               | 25 ++++++------
++ .../testsuite/20_util/bitset/io/input.cc      |  2 +
++ .../testsuite/20_util/bitset/io/wchar_t.cc    | 39 +++++++++++++++++++
++ 3 files changed, 54 insertions(+), 12 deletions(-)
++ create mode 100644 libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
 +
-+diff --git a/libstdc++-v3/include/bits/stl_bvector.h b/libstdc++-v3/include/bits/stl_bvector.h
-+index f190d1be5ce..24e5e7bf042 100644
-+--- a/libstdc++-v3/include/bits/stl_bvector.h
-++++ b/libstdc++-v3/include/bits/stl_bvector.h
-+@@ -709,6 +709,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+       { _M_impl._M_move_data(std::move(__x._M_impl)); }
-+ #endif
++diff --git a/libstdc++-v3/include/std/bitset b/libstdc++-v3/include/std/bitset
++index d581606e7dd..469c8da9ece 100644
++--- a/libstdc++-v3/include/std/bitset
+++++ b/libstdc++-v3/include/std/bitset
++@@ -1596,26 +1596,27 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++       typedef std::basic_istream<_CharT, _Traits>  __istream_type;
++       typedef typename __istream_type::ios_base    __ios_base;
 + 
-++      // Caller must ensure the addition won't overflow.
-+       _GLIBCXX_CONSTEXPR
-+       static size_t
-+       _S_nword(size_t __n)
-+@@ -801,7 +802,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ #endif
-+       : _Base(__a)
-+       {
-+-	_M_initialize(__n);
-++	_M_check_and_initialize(__n);
-+ 	_M_initialize_value(__value);
-+       }
-+ 
-+@@ -1348,6 +1349,9 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+       void
-+       _M_initialize(size_type __n)
-+       {
-++	// Caller must ensure this, to avoid overflow in _S_nword.
-++	_GLIBCXX_DEBUG_ASSERT(__n <= (size_t)-_S_word_bit);
+++      static const bool __use_local = _Nb * sizeof(_CharT) <= 256;
 ++
-+ 	if (__n)
-+ 	  {
-+ 	    _Bit_pointer __q = this->_M_allocate(__n);
-+@@ -1358,6 +1362,17 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	  }
-+       }
-+ 
-++      template<typename _SizeT>
-++	_GLIBCXX20_CONSTEXPR
-++	void
-++	_M_check_and_initialize(_SizeT __n)
++       struct _Buffer
++       {
++-	static _GLIBCXX_CONSTEXPR bool _S_use_alloca() { return _Nb <= 256; }
++-
++-	explicit _Buffer(_CharT* __p) : _M_ptr(__p) { }
+++	_Buffer() : _M_ptr(_M_local)
 ++	{
-++	  if (__n > max_size() || __n < 0)
-++	    __throw_length_error(
-++	      __N("Cannot create std::vector<bool> larger than max_size()"));
-++	  _M_initialize(static_cast<size_type>(__n));
+++	  if _GLIBCXX17_CONSTEXPR (!__use_local)
+++	    _M_ptr = new _CharT[_Nb];
 ++	}
++ 
++ 	~_Buffer()
++ 	{
++-	  if _GLIBCXX17_CONSTEXPR (!_S_use_alloca())
+++	  if _GLIBCXX17_CONSTEXPR (!__use_local)
++ 	    delete[] _M_ptr;
++ 	}
++ 
++-	_CharT* const _M_ptr;
++-      };
++-      _CharT* __ptr;
++-      if _GLIBCXX17_CONSTEXPR (_Buffer::_S_use_alloca())
++-	__ptr = (_CharT*)__builtin_alloca(_Nb);
++-      else
++-	__ptr = new _CharT[_Nb];
++-      const _Buffer __buf(__ptr);
+++	_CharT* _M_ptr;
+++	_CharT _M_local[__use_local && _Nb != 0 ? _Nb : 1];
+++      } __buf;
 ++
-+       _GLIBCXX20_CONSTEXPR
-+       void
-+       _M_initialize_value(bool __x) _GLIBCXX_NOEXCEPT
-+@@ -1383,7 +1398,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	void
-+ 	_M_initialize_dispatch(_Integer __n, _Integer __x, __true_type)
-+ 	{
-+-	  _M_initialize(static_cast<size_type>(__n));
-++	  _M_check_and_initialize(static_cast<size_type>(__n));
-+ 	  _M_initialize_value(__x);
-+ 	}
+++      _CharT* __ptr = __buf._M_ptr;
 + 
-+@@ -1411,8 +1426,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	_M_initialize_range(_ForwardIterator __first, _ForwardIterator __last,
-+ 			    std::forward_iterator_tag)
-+ 	{
-+-	  const size_type __n = std::distance(__first, __last);
-+-	  _M_initialize(__n);
-++	  _M_check_and_initialize(std::distance(__first, __last));
-+ 	  std::copy(__first, __last, begin());
-+ 	}
++       // _GLIBCXX_RESOLVE_LIB_DEFECTS
++       // 303. Bitset input operator underspecified
++diff --git a/libstdc++-v3/testsuite/20_util/bitset/io/input.cc b/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
++index b0e301a42b1..a01e48cf284 100644
++--- a/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
+++++ b/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
++@@ -42,6 +42,8 @@ void test01()
++   VERIFY( ss.rdstate() == ios_base::goodbit ); // LWG 3199
++ }
 + 
-+diff --git a/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc b/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
+++#pragma GCC diagnostic ignored "-Wc++14-extensions" // 0b literals
+++
++ void
++ test02()
++ {
++diff --git a/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc b/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
 +new file mode 100644
-+index 00000000000..bc97b9bfde5
++index 00000000000..6c7c496daa1
 +--- /dev/null
-++++ b/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
-+@@ -0,0 +1,160 @@
+++++ b/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
++@@ -0,0 +1,39 @@
 ++// { dg-do run }
 ++
-++#include <vector>
-++#include <ranges>
-++#include <stdexcept>
+++// C++98 23.3.5.3 bitset operators
+++
+++#include <bitset>
+++#include <sstream>
 ++#include <testsuite_hooks.h>
 ++
-++static void
-++test_n_element_ctor()
+++#pragma GCC diagnostic ignored "-Wc++14-extensions" // 0b literals
+++
+++// Bug 124370 - Out-of-bounds write for wistream >> bitset
+++void
+++test_pr124370()
 ++{
-++  try {
-++    std::vector<bool> v(-15, true);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
+++  std::wistringstream input(L"10011011001101");
+++  std::bitset<10> b;
+++  input >> b;
+++  VERIFY( b == std::bitset<10>(0b1001101100) );
 ++}
 ++
-++static void
-++test_n_element_ctor_dispatch()
+++// Round-trip through a wide stream.
+++template<int N>
+++void
+++test_round_trip()
 ++{
-++  try {
-++    std::vector<bool> v(-15, 1); // in C++98 this calls vector(Iter, Iter) ctor
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++}
-++
-++// A Cpp17RandomAccessIterator for which std::distance always returns an
-++// impossibly large distance. This implements the Cpp17RandomAccessIterator
-++// API but doesn't meet the semantic requirements.
-++// For the test below, all that matters is that the huge value from
-++// std::distance(first, last) causes std::length_error to be thrown.
-++struct FakeIterator
-++{
-++  typedef std::random_access_iterator_tag iterator_category;
-++  typedef bool value_type;
-++  typedef std::size_t difference_type; // should be a signed type
-++  typedef const bool* pointer;
-++  typedef const bool& reference;
-++
-++  FakeIterator() : val(true) { }
-++
-++  reference operator*() const { return val; }
-++  pointer   operator->() const { return &val; }
-++  reference operator[](difference_type) const { return val; }
-++
-++  FakeIterator& operator++() { return *this; }
-++  FakeIterator  operator++(int) { return *this; }
-++  FakeIterator& operator--() { return *this; }
-++  FakeIterator  operator--(int) { return *this; }
-++
-++  FakeIterator& operator+=(difference_type) { return *this; }
-++  FakeIterator& operator-=(difference_type) { return *this; }
-++
-++  FakeIterator operator+(difference_type) const { return *this; }
-++  FakeIterator operator-(difference_type) const { return *this; }
-++
-++  friend FakeIterator operator+(difference_type, FakeIterator i) { return i; }
-++
-++  // Return an impossibly large distance
-++  difference_type operator-(FakeIterator) const { return (std::size_t)-8; }
-++
-++  // These are meaningless results but not actually used by this test.
-++  bool operator==(const FakeIterator&) const { return false; }
-++  bool operator!=(const FakeIterator&) const { return true; }
-++  bool operator<(const FakeIterator&) const { return true; }
-++  bool operator>(const FakeIterator&) const { return false; }
-++  bool operator<=(const FakeIterator&) const { return true; }
-++  bool operator>=(const FakeIterator&) const { return false; }
-++
-++private:
-++  bool val;
-++};
-++
-++#ifdef __cpp_lib_ranges
-++// Wraps a std::random_access_iterator as a Cpp17RandomAccessIterator
-++// except for having an integer-like class type as difference_type.
-++// This one is _almost_ a real Cpp17RandomAccessIterator, except for the
-++// difference_type. Again, we only care that the huge distance is
-++// detected and std::length_error is thrown.
-++class Iterator
-++{
-++  using View = std::ranges::iota_view<std::size_t, std::size_t>;
-++  using ViewIter = std::ranges::iterator_t<View>;
-++
-++public:
-++  using iterator_category = std::random_access_iterator_tag;
-++  using value_type = bool;
-++  using difference_type = std::iter_difference_t<ViewIter>;
-++
-++  Iterator() = default;
-++
-++  explicit Iterator(ViewIter iter) : iter(iter) { }
-++
-++  const bool& operator*() const { return val; }
-++  const bool* operator->() const { return &val; }
-++  const bool& operator[](difference_type n) const { return *(*this + n); }
-++
-++  Iterator& operator++() { ++iter; return *this; }
-++  Iterator  operator++(int) { return Iterator(iter++); }
-++  Iterator& operator--() { --iter; return *this; }
-++  Iterator  operator--(int) { return Iterator(iter--); }
-++
-++  Iterator& operator+=(difference_type n) { iter += n; return *this; }
-++  Iterator& operator-=(difference_type n) { iter -= n; return *this; }
-++
-++  Iterator operator+(difference_type n) const { return Iterator(iter + n); }
-++  Iterator operator-(difference_type n) const { return Iterator(iter - n); }
-++
-++  friend Iterator operator+(difference_type n, Iterator i) { return i + n; }
-++  difference_type operator-(Iterator i) const { return iter - i.iter; }
-++
-++  bool operator==(const Iterator& i) const { return iter == i.iter; }
-++  auto operator<=>(const Iterator& i) const { return iter <=> i.iter; }
-++
-++private:
-++  ViewIter iter = ViewIter();
-++  bool val = true;
-++};
-++
-++static_assert( std::random_access_iterator<Iterator> );
-++#endif
-++
-++static void
-++test_range_ctors()
-++{
-++  try {
-++    FakeIterator x;
-++    std::vector<bool> v(x, x);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++
-++#ifdef __cpp_lib_ranges
-++  const std::size_t min = 0, max = -8;
-++  auto i = std::views::iota(min, max);
-++  try {
-++    Iterator first(std::ranges::begin(i));
-++    Iterator last(std::ranges::end(i));
-++    std::vector<bool> v(first, last);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++
-++#ifdef __cpp_lib_containers_ranges
-++  try {
-++    std::vector<bool> v(std::from_range, i);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++#endif
-++#endif
+++  std::bitset<N> a(0b100110110011010101101010), b;
+++  std::wstringstream ss;
+++  ss << a;
+++  ss >> b;
+++  VERIFY( b == a );
 ++}
 ++
 ++int main()
 ++{
-++  test_n_element_ctor();
-++  test_n_element_ctor_dispatch();
-++  test_range_ctors();
+++  test_pr124370();
+++  test_round_trip<0>();
+++  test_round_trip<24>();
+++  test_round_trip<1024>();
 ++}
