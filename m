@@ -1,110 +1,224 @@
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4433.1796595532739892844
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5718.1796600033376475048
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 14:18:53 -0800
+ Sun, 06 Dec 2026 15:33:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=R8PMJkA0;
- spf=pass (domain: smile.fr, ip: 209.85.128.43, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so20992195e9.0
-        for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 14:18:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796595531; x=1797200331; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U5uFzDS/HHKJF4jODzjLrXLWKpFwsxZdxGlvYx6aegc=;
-        b=R8PMJkA0F+BKfmXZ8CeInLwMwcWxFesbOGLiGcTeXHxfpwivl6mB2uULp6Ph4/fI+y
-         sgPmt8iUdMdP+PbtcNpxAnpUC6ZRxufovEW6XuB6PJeVbH21O0XjkwkducFJ3Jrz3nSI
-         zEkinUsM4Uf9KKT8Zoa6CEKu2lqIN1WB3+mnJd0G2rFO6IzJFHMcSCqD2o1s4ENI33TX
-         lXBk1gUSADBMdqZ0z8IQw4R3hz03ohwiLeCxRlynwVcaNq19/2Ks0wDpIvkeVp9mvmzA
-         wY0p5yNkVXInz3qoZ6tYeFCJ7r0JnhSYWzQo89UZBYgO1pHlKYhQST0fWT1Mr5Vdgpyj
-         EoQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796595531; x=1797200331;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U5uFzDS/HHKJF4jODzjLrXLWKpFwsxZdxGlvYx6aegc=;
-        b=ZwowrndJw8liMkeCWcqY9pApNjWYA4dilD61aSNEUsTzRGXLzEf0mlSNAEOBQBWEl5
-         sqDscuhiZ9qPO3MOsov05fYXgymc12GNaJzDRcd4BEVR2L0tm/W0bPs5t/bOoHuXd6C0
-         yI0B5+sz2uZSaeI0a7xk/AhN2sfWR8wHBBIXfEecuj3IX6E5poI/Pkve+YhmOOAShEpa
-         9pqHnsbFzVJObm2RmoQnaXQklMdSHAG7id0mP1++2nVe3CeLqQuNzt9WYm6JDq01spY1
-         oft+DoZMvICD7miQaxrgLfReRgFr6E7VTenN/3SwNamNlEfUNq4wJ6OtEjS3AOJxWHGV
-         ORGA==
-X-Forwarded-Encrypted: i=1; AL+hErFtzmJicCmoW7UCe8s/yGjOFucjhvIk2hERokP1JRZJ52SlnrRAtrNvuuv8tFDFmPUHmSNPJ0DeehKqazxKAS+DzQ==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z/IAgwO6JQvwejovLdUOv10XhR4oMdDlYMIF67BoE2yXFSLnH7p
-	LhM5E8SKD2FCB7A2lKBoH1lKV0JIjQnsmRFIw5k26Q0TzB2Cl6AycskeIsL4XuwS/iE=
-X-Gm-Gg: AZFdTZfFdwwNh9UX+5+lkte2eb+NX2lXmKOhU5cq04jW+b0oP9dtydUm9RSLX6S0qXG
-	SkAGw/vzr2HCb7VDiwxkZbZsRTBVKJyt8VprTHZcdRf59E5dxUSMP2N+Sj6S2EWueimVBxy2ZVG
-	wx6yzedFNwKEbglWCHfJVm/cALuT2PixLqLWjD3WyBP93TdiD2vEkSmm3OSL6wlnPxdVJiEVgb+
-	7LXZNyxRn1MGjfyKRSNe/IN75ggZ3z8xCpeiELGi6Qixh4fCk45SvVY82v5O+Y2L9vk9yheBD3Q
-	JoqxhJ096hnsk8BNgMzOZuu4HZJkSlv0O1VdPdp2i1py+otA0Tkha1KiMfVuntjujzs1FtPN/vJ
-	hY+H0PKPAncc4DLi8wu9cu+DnN6bYsELIXikvQuN8tuRkTdUAE1JDLIjxt8jBUHU4tO1XDZqbMp
-	f29IabRQ0T3TuWLysSmSfSafrWX5DzgqW+5b6r+ODNGluZnyRC6qWj2aJoQzC4G1Oh9qCJIk6/B
-	cRaielfCPeXsmvF78+B+h2VHZC+esqcoMvpOJcWED4JaDtmtV/l++tsxIs+k925WhkmXyxXItD1
-	RVVHwiZFaGa9k4thXeRBp6zAn3BTfrmtu08F8ayys8bHI8dQVlSFsodMxTMZmzgNfMSUtFxDtSL
-	B+wLflhrmcm7OA+6t
-X-Received: by 2002:a05:600c:4f4d:b0:4a5:e6fd:65e5 with SMTP id 5b1f17b1804b1-4bbeb8f5d66mr205718505e9.31.1796595531263;
-        Sun, 06 Dec 2026 14:18:51 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00ca9cd3f4f87e0752.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:ca9c:d3f4:f87e:752])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2d6aa8sm194372735e9.15.2026.12.06.14.18.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 14:18:50 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 06 Dec 2026 23:18:50 +0100
-Message-Id: <DNDZYOPRQL6Q.3FIL0C5CUT5PB@smile.fr>
-Subject: Re: [OE-core] [blacksail][PATCH v2 1/4] curl: fix CVE-2026-87865
-From: "Yoann Congal" <yoann.congal@smile.fr>
-To: <dkelaiya@cisco.com>, <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.20.0
-References: <20261125132619.3518022-1-joaomarcos.costa@bootlin.com>
- <20261125132619.3518022-2-joaomarcos.costa@bootlin.com>
- <1290473.1795689014694184643@lists.openembedded.org>
-In-Reply-To: <1290473.1795689014694184643@lists.openembedded.org>
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=JI56Xktc;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=VNdAT/st;
+ spf=pass (domain: pbarker.dev, ip: 202.12.124.157, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C71347A0146
+	for <openembedded-core@lists.openembedded.org>; Sun,  6 Dec 2026 18:33:52 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Sun, 06 Dec 2026 18:33:52 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1796600032; x=1796686432; bh=Mu
+	jGbnMJjlxWXQaEIo0W6C8mHoEUoBiNwBXxEd9BLU4=; b=JI56XktcmWtIFpF53J
+	ENs+z1kinZG8OJNJlC6YBDRfatKzrQuMCplPKc4t6CUmKFMGepgPfUMKSsVYxX38
+	7KHHKqK09bZ8mjEar35Vyn10+O53HR8pjUr91a91u2kUpK3NApnMIgH7ukHP8pEe
+	Xh+hn37le9zueJPOkvlGJ1BZYLuxyWIcogssN948SajGWgrVV77bm7seSkVA8aNz
+	D+KofpYv69kDHhSl3szj5GAiCEK8+t+uOZB4dM3NOfElRZNK+GwX+Ly3W/uciUeE
+	hCaFAOiWUrDXoMNpOasjoFl94yN0ulrNNfGxnelvTQlbPtsmzuENzMpWETgm91EZ
+	ueOw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796600032; x=1796686432; bh=MujGbnMJjlxWXQaEIo0W6C8mHoEU
+	oBiNwBXxEd9BLU4=; b=VNdAT/stnjEBIPNe69WOjPOR5BC9A+8UPNjwckgHNbxX
+	2U+AEOe7LVTZyE3e9nj82HJ5hlv6VeFmxCIM+hWJV2jZiXJQ6kAgCn4aqQnOzexO
+	PUfiArRSjmFZZ+Iyoz6mN1FE3DyjGK77kB28fZvDEVS+P4Wq7ey4ceNmOgYQFQXF
+	7V3lXrcYs0UMS+36TQcVJP0P/fMgpHyGaVMi7gAfOd3Hbyb90kddEHV+FIZHJ3R3
+	SZX5M3zv+oiZcnqdUgfu5dUUdGPSbtWbF/sagvSJTwN8xCGMXdxm7UslM/6PvcVm
+	hfFhG3yCF8m/E0xQtv3RffUmaeP7EmUFX2UfsddpAA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pbarker.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796600032; d=pbarker.dev;
+	mf=PHBhdWxAcGJhcmtlci5kZXY+;
+	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
+	s=fm2:rsa-sha256:MgDBfLbj1hLG7/cUNDyC4+QviQ9sycyrKORK9t4Uprt3FO/
+	TRyC4cPOx5XDURdQDUmLTbtkiOd0QCwrrUrGF7+P1HdPcn88B4rGmpN7KRZcsZSz
+	UMwhJPHdDgEc+L69M5pZ9uuWbmz9azUKmipLBJP2Jn8fE7OQ1G4cArnIaSKf6xUK
+	w5gHJOP+af1csM/9cAtDNPAJ5SVJw4i4cTeJZ2dU2s4RbnQgJIgo9+6PKD6/zdY4
+	JolEAeXZ+ONdx8DY7I8+CywQv9tXG7jC3NCMN7Pm453PduLjrQf8AS5ZZtvuIPSX
+	mLoT8NR/j/7AeIdkK1uIP/BjHYnWLmj9PT9u/+w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:0Ah3X78tDqBycvvhtAaU2/l4stvGT1DFrBU/md//zto=:1SKnhVBAZNNzTGOKnGPFVKm0Y5WzyZK6MQybq6Jy2sM=;
+X-ME-Sender: <xms:4PAVa6Mds-LT_6jl_B6YlGSedgeYCt6IN6CD1XJx6hoX-kvla1MgzQ>
+    <xme:4PAVa--vu_dvzmEevYwYSjd4wY3SUP8Vspg-b9bGJwQWMl_E-FNReeFFKfbLMOvHk
+    1fhwdcmWLNpmCco1ed3NzqcuoJ9zs4R122towvK8zrsyqdE1Ik-fD8Z>
+X-ME-Received: <xmr:4PAVa-6Yl8FUgcsLaLlBset-ts0nFvUBMQ-980Is499oJLcM7e_zNvkKmBroC91ydvsTw6pH1Z50FhdsZhawJAwwDT4oTtzOYaC_XZGS>
+X-ME-Proxy-Cause: dmFkZTFjPc0Zx+kfhtJBf9v41piyL5q0I9lSvsNXZTG+DrZVf6fJssgvjYeMjWZVSGS++E
+    JoUyf6RzCded5HPLQ52xEf0pvxPAZibBTLQUd/UTBtGyvfrvsXgFhr7OXp3NjmWJw8dhEh
+    JnHcImBYDnqLyWXVQjHl44RxRym5iVz+WN7q019FdKk31dZcMzzclmkpax55foOcmlbEKP
+    fxq6fX046jPDGLc+HiCOg/oT3GfoI3+pkehWkyUqtq1D0nMWl8txxmFMIBimnOVPTEBqOr
+    GQUYfn+1mn+PsFTPmIH+ES9FxWIIPxnFC9MW7uJ5U4zFV/JNIw1zT1Cb0+ZJbfR+rhEmBT
+    f4f71eVTYRnkNZ/JC1BkwkLE8/1jokD0Ul9M5zt1aTeojZASnfDb5PfffYVuKloGNYOsAM
+    9BFFQ8T+aSaZ5FWZtG2/0euigcuq25OjQ8drlUjNmiyh/Krj8ZtzPnEA1h1lH76DgIlsuD
+    /142VCAU83F/nswSQhyJJgCbsYWOy75Ouh7gIhnbiNoGpstzM+mwjUGLWRFB1Fbtx6OtbQ
+    V6qyvM+gTihGDcZsKzft/DuykgyKdN86L9iJxmjyvicdFJxbUPBaBrWQysH19Ffc+7pczG
+    vqMbvf6z5A2beGgh52cPeGYGUK2SBhMvsfVyUZCZMXA6QDpqlg20o/+0e9fQ
+X-ME-Proxy: <xmx:4PAVa106NCgzeIwD90iHhpVSBS3-BJZJqZBsMYiDWhRcraLmnieuLw>
+    <xmx:4PAVa1DlLmh3rtWTy2HLg1M_pPnRFTh_IED8fxpIjnxiVlGHUWiziw>
+    <xmx:4PAVa31uVeEJCdhieS31A0F-OP1m4E3Qz0lwP7lR0CAfmZj4zX2APA>
+    <xmx:4PAVa_sLdc8WSdOLfDbMx1BNgkFIUDEpie7NNhPtcfMM2lny9qUg_w>
+    <xmx:4PAVa5wVsrWL5OWQzmLnP1d6oIeI7fMYyNSNHYQ6PF4HkkmV0dGagwGi>
+Feedback-ID: i51494658:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 6 Dec 2026 18:33:51 -0500 (EST)
+From: Paul Barker <paul@pbarker.dev>
+Subject: [PATCH 00/15] Various fixes for issues found while reviewing CVE
+ patches
+Date: Sun, 06 Dec 2026 23:32:34 +0000
+Message-Id: <20261206-patch-fixes-v1-0-e0e89182e7ae@pbarker.dev>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJLwFWsC/yXMSw5AQBCE4atIr03CxGtcRSwYhbZAphGJuLvB8
+ kvlr4sEjiFUBhc5HCy8zB5xGJAdm3mA4s6bdKSzWEeZWpvNjqrnE6JyGGOLIkk1DPlidfgGH1T
+ 1b9nbCXZ7L+i+H3B9iyZvAAAA
+X-Change-ID: 20261206-patch-fixes-7e99c88452e9
+To: openembedded-core@lists.openembedded.org
+Cc: Paul Barker <paul@pbarker.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1796600028; l=5557;
+ i=paul@pbarker.dev; s=id_piv_33200296; h=from:subject:message-id;
+ bh=1SKnhVBAZNNzTGOKnGPFVKm0Y5WzyZK6MQybq6Jy2sM=;
+ b=U1NIU0lHAAAAAQAAAGgAAAATZWNkc2Etc2hhMi1uaXN0cDI1NgAAAAhuaXN0cDI1NgAAAEEEQ
+ dOfZ4fCf9WdA7cHWnYqW4P6zifYTwJ18a3l28hvdGt3M0CTKu/FWpwoh+x5E487TvYA9iW0goTM
+ GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGQAAAATZWNkc2Etc2hhMi1uaXN0cDI
+ 1NgAAAEkAAAAgBgg2+5Ixt/k9HUZIkUW/MGFsSVgKfG0+pxaStR+Bsc8AAAAhAIRsTSbJBfTq65
+ Q+TJ9s3h/8s9d4yqTlM+vzghlcZ7qs
+X-Developer-Key: i=paul@pbarker.dev; a=openssh;
+ fpr=SHA256:IlqExt9TPtGqXrqYg/YPMlsWlOGC6AVubz/PwuYw6KY
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 22:18:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252142
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 23:33:55 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252143
 
-On Thu Nov 26, 2026 at 11:30 AM CET, Darsh Kelaiya -X (dkelaiya - E INFOCHI=
-PS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
-> Hi Joao, Yoann,
->
-> I noticed that test3500 invokes %SRCDIR/libtest/test3500.pl in its preche=
-ck,
-> but the Blacksail recipe does not install this script into the ptest pack=
-age.
->
-> Adding it to EXTRA_DIST includes it in the source distribution;
-> the recipe still needs to install it explicitly. Otherwise, the
-> precheck cannot run when libssh2/SFTP support is enabled.
->
-> Could you include the following in do_install_ptest() , after
-> creating the tests/libtest directory?
->
-> My Wrynose v2 backport already includes this installation:
-> https://lists.openembedded.org/g/openembedded-core/message/250999
->
-> Thanks,
-> Darsh
+I used Claude to review all current CVE patches carried in the OE-Core
+master branch, excluding those for zip & unzip as we should be able to
+remove those recipes soon. This turned up several issues which this
+series addresses:
 
-Hello Darsh,
+- libsndfile1: CVE-2026-37555 was not fixed. The patch we carried for it
+  fixes an unrelated divide-by-zero in sds.c. Backport the real upstream
+  fix for the ima_adpcm.c overflow.
 
-I'd say yes. We can add tests for fixes, and when we do, better ensure
-they run correctly.
+- libsndfile1: CVE-2022-33065 was only partly fixed. Backport the four
+  remaining upstream fixes for it.
 
-But, this patch has merged without this fix. In this case, I asked for
-reviews on this series:
-https://lore.kernel.org/all/cover.1795560335.git.yoann.congal@smile.fr/
-In the future, please answer on these "Patch review" threads.
+- cpio and tar: backport upstream follow-ups that fix regressions caused
+  by the CVE-2026-66484 and CVE-2026-5704 fixes. cpio was rewriting
+  absolute symlink targets. tar failed to extract archives containing a
+  hard link with a nonzero size, and silently skipped members following
+  a directory with a nonzero size.
 
-For the current issue with test3500, feel free to send a patch fixing
-it.
+- binutils: fix a missing break in the poison system directories patch,
+  introduced in the 2.41 refresh, which made --print-map-locals also
+  disable the poison system directories check.
 
-Thanks!
---=20
-Yoann Congal
-Smile ECS
+- cpio and tar: add missing ptest dependencies, without which the tests
+  added by the CVE patches were skipped in ptest images.
+
+- xdg-utils: mark CVE-2020-27748 as fixed by CVE-2022-4055.patch.
+
+- libsndfile1: mark CVE-2022-33064 as disputed.
+
+- libsndfile1: split cve-2022-33065.patch into one patch per upstream
+  commit.
+
+- busybox, cpio, libsndfile1, libssh2: fix Upstream-Status and CVE tags.
+
+Testing:
+
+- Patched upstream sources were built natively and their test suites
+  run:
+  - cpio and tar: the new upstream tests fail without the fixes and
+    pass with them.
+  - libsndfile1: under UBSan, a crafted IMA ADPCM WAV file triggers the
+    CVE-2026-37555 overflow before the fix and is read correctly after
+    it.
+  - binutils: ld shows the --print-map-locals fall through before the
+    fix and the correct behaviour after the fix.
+
+- For qemux86-64 with nodistro, all touched recipes build successfully
+  with no patch-fuzz or patch-status QA errors.
+
+- generate_vex reports the expected status for every CVE the series
+  touches.
+
+- core-image-ptest-cpio and core-image-ptest-tar pass testimage. The
+  cpio and tar tests added by the CVE patches run and pass.
+
+- oe-selftest -r cve_check passes.
+
+This is very much a "let's see what I can do by using the AI in anger"
+series. The AI has been sternly corrected as needed and commit messages
+have been largely re-worded by hand. Some examples of "Claudish"
+probably do remain, but I think everything should be understandable by
+actual humans now.
+
+---
+Paul Barker (15):
+      busybox: fix Upstream-Status in CVE-2024-58251.patch
+      binutils: fix fall-through in poison system directories patch
+      cpio: fix CVE tag in CVE-2026-66486.patch
+      cpio: fix symlink regression from CVE-2026-66484 fix
+      cpio: add file to ptest RDEPENDS
+      tar: fix archive compatibility regressions from CVE-2026-5704 fix
+      tar: add coreutils and xz to ptest RDEPENDS
+      libsndfile1: split cve-2022-33065.patch into one patch per commit
+      libsndfile1: backport remaining fixes for CVE-2022-33065
+      libsndfile1: backport the real fix for CVE-2026-37555
+      libsndfile1: mark CVE-2022-33064 as disputed
+      libsndfile1: add upstream URL to CVE-2024-50612.patch
+      libssh2: fix Upstream-Status URL in CVE-2026-66034.patch
+      libssh2: add CVE tag to CVE-2025-15661-1.patch
+      xdg-utils: mark CVE-2020-27748 as fixed by CVE-2022-4055.patch
+
+ .../busybox/busybox/CVE-2024-58251.patch           |   2 +-
+ ...es-of-system-directories-when-cross-linki.patch |   7 +-
+ meta/recipes-extended/cpio/cpio_2.15.bb            |   3 +-
+ .../cpio/files/CVE-2026-66484-regression.patch     | 183 +++++
+ .../cpio/files/CVE-2026-66486.patch                |   2 +-
+ .../tar/tar/CVE-2026-5704-regression_p2.patch      | 165 +++++
+ .../tar/tar/CVE-2026-5704-regression_p3.patch      |  89 +++
+ meta/recipes-extended/tar/tar_1.35.bb              |   4 +-
+ .../xdg-utils/xdg-utils/CVE-2022-4055.patch        |   5 +-
+ ...vide-by-zero-in-sds_byterate-for-zero-fr.patch} |   1 -
+ .../libsndfile/libsndfile1/CVE-2022-33065-01.patch |  42 ++
+ .../libsndfile/libsndfile1/CVE-2022-33065-02.patch |  55 ++
+ .../libsndfile/libsndfile1/CVE-2022-33065-03.patch |  31 +
+ .../libsndfile/libsndfile1/CVE-2022-33065-04.patch |  57 ++
+ .../libsndfile/libsndfile1/CVE-2022-33065-05.patch |  36 +
+ .../libsndfile/libsndfile1/CVE-2022-33065-06.patch |  79 +++
+ .../libsndfile/libsndfile1/CVE-2022-33065-07.patch |  45 ++
+ .../libsndfile/libsndfile1/CVE-2022-33065-08.patch | 178 +++++
+ .../libsndfile/libsndfile1/CVE-2022-33065-09.patch | 232 +++++++
+ .../libsndfile/libsndfile1/CVE-2022-33065-10.patch |  36 +
+ .../libsndfile/libsndfile1/CVE-2022-33065-11.patch |  32 +
+ .../libsndfile/libsndfile1/CVE-2022-33065-12.patch |  37 ++
+ .../libsndfile/libsndfile1/CVE-2022-33065-13.patch |  52 ++
+ .../libsndfile/libsndfile1/CVE-2024-50612.patch    |   2 +-
+ .../libsndfile/libsndfile1/CVE-2026-37555.patch    |  78 ++-
+ .../libsndfile/libsndfile1/cve-2022-33065.patch    | 739 ---------------------
+ .../libsndfile/libsndfile1_1.2.2.bb                |  16 +-
+ .../libssh2/libssh2/CVE-2025-15661-1.patch         |   1 +
+ .../libssh2/libssh2/CVE-2026-66034.patch           |   2 +-
+ 29 files changed, 1426 insertions(+), 785 deletions(-)
+---
+base-commit: 752f65ac2a0dace2466feed9e55b919f9addfc46
+change-id: 20261206-patch-fixes-7e99c88452e9
+
+Best regards,
+--  
+Paul Barker
 
