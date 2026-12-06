@@ -1,164 +1,444 @@
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1156.1796584286387159470
+Received: from mta-65-225.siemens.flowmailer.net (mta-65-225.siemens.flowmailer.net [185.136.65.225])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1953.1796587182271279786
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 11:11:26 -0800
+ Sun, 06 Dec 2026 11:59:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=QC8Q9ySj;
- spf=pass (domain: gmail.com, ip: 209.85.221.43, mailfrom: togunchan@gmail.com)
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491971ac844so2299553f8f.2
-        for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 11:11:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796584285; x=1797189085; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZCZ70mZq2OwrqfCuYALecJyQngcLxTe8d3Ziu9btl8Q=;
-        b=QC8Q9ySjeOFS6k2Xci66Zkk6eGpwNTrjbzmfjzngWSFOx4+dzxCpkw5Ik5OuZdSdmV
-         pMIOgCVq2Ut1rIn4CsC4cJX4LWxS+vTpoVbHSqyOgbP+SFfBIcVTFinkVrp3Yo2cgzZ0
-         +AU58Z1qBgFH+GoT/h/yKFjMbxe6YW5lNbU5evy/BNLAFiAO46KgAVtzxqg4PhXLMqGm
-         mBA2/K6CD8CXm2EP1DuBzxOMoJ3mnbHwumodz/dip0eXaqR6qySUZTyqiBMGPuOOAgYa
-         5mEAZBlAmjW+9rlGt/lRPoezJcIV8uOS9UuumL4u8QnCJtet83NdQrtZS2dY4tQ0p1XQ
-         MjVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796584285; x=1797189085;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZCZ70mZq2OwrqfCuYALecJyQngcLxTe8d3Ziu9btl8Q=;
-        b=SzJz/Np9Cw6N9GNpV4hsx9bbQsLVYx+tHX4rSg/67YY/I7P11ft8BoqHdui5m67Lr9
-         dxfueo057zzMu3G693WsynX1avq5Lu6XtiGsW2kDBe+OUU51LZ6X5N+FY7H7AvHGFuWQ
-         37SKrgcbkygC5Iw4RsL7//YOKl1voeRcyzRzBauvAosmdjUhZLqUViEephDka/BDJm36
-         Ww5kN015QfIKXgqS5x+EVGmUiOA2HuQUFNwB112jSE+b9Czr5v7CTve1w+BAm9U0mQmh
-         Plv1PFPFs3DyAlMCphWJHrfaGnuUMqeLSZJY36KrifKq8w7en1Ztm6SGGHFLNd1aKgMl
-         rs2g==
-X-Gm-Message-State: AB4q+uEGBGWcf/VQ/Spl0IXN9h6JO5fVcmJICjEcgG86fEnOKyhmCK3N
-	i9G0SrS7okb64oYeMwe/5QnVvOvpIzLh9EAI4SD/neDIhwsxeadl/XofMD3TvQ==
-X-Gm-Gg: AZFdTZc7euuT4wWIFjkHtfiL1tr8yILtu+69DHnoL6JUjxI2Y1wXFPbwfjBobBoEqgn
-	uvj49RN30WsCRYAsXtsy/uT9zQuSOeODsj2NjOgeqFj2OKVP48HQ2KB9xSLZY9nhO/bAoh16N8L
-	uu2+tzAPVhZlPqAQdnwjcHNGJ0NcuHmWxIK0FcKA8w6NNAZV0YSn88PTFnv5IYo9hKjo3aN0iE7
-	DaXE+IK3I3JZiknWdORR6mMiK6DbUEfK1k0R2DbosC6rSrwFMGZOQhKUO/DXKWYBQYhrfU2Yosw
-	odvtYgrmRUxm3U5Tp241PdMvTz86//bdvMdDSGN6XeoVkjEMe+4AeWeHH/8XCGAtH+14G71OazJ
-	pN5V3FY/J9RtJk+0SWzgVkAACxSfZ8Ge+mgae6rCXnHtNF5H2ClF3/XxPxGe8jG0ojKV9Fq31Fd
-	4nkuWFEUr8DFqx1UiQH6y349/wCP8oucfydq0AWAmG0xlWOE8ei1/naJiUxwen29BGGdg7rsaL2
-	byopL7n+16MxQFKVAqL9mz5Liib6b6mdj24uahAIjhePZhJ5oHVaHbB7GFWwlCwX270dhiVUohb
-	YN9BB4fMLAnVXy2+ibL8W87ih7cZJ2586DONIwODr/5ipqR6eXlSGxWt6+4u5kiwAF0vUHHNBL/
-	M
-X-Received: by 2002:a05:600c:4f8c:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bbeb84cc4amr184805265e9.5.1796583924310;
-        Sun, 06 Dec 2026 11:05:24 -0800 (PST)
-Return-Path: <togunchan@gmail.com>
-Received: from localhost.localdomain ([95.70.154.38])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17c5c11sm129833045e9.3.2026.12.06.11.05.23
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 11:05:23 -0800 (PST)
-From: =?UTF-8?q?Murat=20To=C4=9Fun=C3=A7han=20D=C3=BCzg=C3=BCn?= <togunchan@gmail.com>
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=XqMIBHEA;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.225, mailfrom: fm-256628-20261206195939dae4fba5fe000207d1-ozo6fv@rts-flowmailer.siemens.com)
+Received: by mta-65-225.siemens.flowmailer.net with ESMTPSA id 20261206195939dae4fba5fe000207d1
+        for <openembedded-core@lists.openembedded.org>;
+        Sun, 06 Dec 2026 20:59:39 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=XfeQOB6gC3KZLlWlbgM7j8jojlOD+RgykCdlgoBPZSg=;
+ b=XqMIBHEAprI7Gu/zhEMzrrZto/O0j/bRBpnmnxxZDQjv3KlGycSmBzEGUSA67IZoTmuMra
+ V9NQxcuQU1GnluiEL8L1RpyczdN3ib4XmftZriewC1sHgSTMBYq1gYY9CyrxDN5Elsbz8GDS
+ hjYgK3jfHOMts35ZdT3P+oIdTrezXL2SPKODw2AeX4WynuY7TmkmTfDkIBB1gf/O9/zzLAK2
+ yMGG0COcj6zZEJ/mlyJDRkgjXO8CaoNA/LcbNE6m1/BK3RV1ru2GrdO1IiuN8LKnW4y+r5wp
+ BmkfY+0eAnJUIImaBIP0eWf06xVDUlRJV7RA2hvIsNdJxmWGkYi2mU8Q==;
+From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH] reproducible: exclude .git from youngest-file timestamp discovery
-Date: Sun,  6 Dec 2026 22:05:12 +0300
-Message-ID: <20261206190512.821240-1-togunchan@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [scarthgap][PATCH 1/4] gcc: patch CVE-2026-125709
+Date: Sun,  6 Dec 2026 20:59:19 +0100
+Message-ID: <20261206195927.2977573-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 19:18:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252132
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 19:59:49 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252133
 Content-Type: text/plain; charset="utf-8"
 
-The youngest-file fallback filters hidden filenames but still descends
-into .git directories. Mutable administrative files such as index and
-logs/HEAD can therefore determine SOURCE_DATE_EPOCH without any change
-to the source payload.
+From: Peter Marko <peter.marko@siemens.com>
 
-Prune directories named .git from the top-down walk. Keep other hidden
-directories eligible because they can contain source inputs. This does
-not change Git-based timestamp resolution or the externalsrc timestamp
-selection policy.
+Pick patch per [1] and [2].
 
-Add oelib regression tests for root and nested Git metadata and a
-control covering source files in another hidden directory. Through
-oe-selftest, unpatched master fails the two metadata tests and passes
-the control; the patched implementation passes all three.
+Note that we have taken only ithe first patch, not the two follow-ups.
+Also gcc project picked only the first to gcc-16 branch and the third
+patch also modifies ABI.
 
-AI-Generated: OpenAI Codex, gpt-6.1-sol
-Signed-off-by: Murat Toğunçhan Düzgün <togunchan@gmail.com>
+[1] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=118099#c3
+[2] https://security-tracker.debian.org/tracker/CVE-2026-125709
+
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
- meta/lib/oe/reproducible.py                   |  3 ++
- .../oeqa/selftest/cases/oelib/reproducible.py | 52 +++++++++++++++++++
- 2 files changed, 55 insertions(+)
- create mode 100644 meta/lib/oeqa/selftest/cases/oelib/reproducible.py
+ meta/recipes-devtools/gcc/gcc-13.5.inc        |   1 +
+ .../gcc/gcc/0029-CVE-2026-125709.patch        | 374 ++++++++++++++++++
+ 2 files changed, 375 insertions(+)
+ create mode 100644 meta/recipes-devtools/gcc/gcc/0029-CVE-2026-125709.patch
 
-diff --git a/meta/lib/oe/reproducible.py b/meta/lib/oe/reproducible.py
-index d8e1dc825f..15e60f65cf 100644
---- a/meta/lib/oe/reproducible.py
-+++ b/meta/lib/oe/reproducible.py
-@@ -122,6 +122,9 @@ def get_source_date_epoch_from_youngest_file(d, sourcedir):
-     source_date_epoch = None
-     newest_file = None
-     for root, dirs, files in os.walk(sourcedir, topdown=True):
-+        # Git metadata is mutable and is not part of the source payload.
-+        if '.git' in dirs:
-+            dirs.remove('.git')
-         files = [f for f in files if not f[0] == '.']
+diff --git a/meta/recipes-devtools/gcc/gcc-13.5.inc b/meta/recipes-devtools/gcc/gcc-13.5.inc
+index 2de17a41770..3a61f42d672 100644
+--- a/meta/recipes-devtools/gcc/gcc-13.5.inc
++++ b/meta/recipes-devtools/gcc/gcc-13.5.inc
+@@ -67,6 +67,7 @@ SRC_URI = "${BASEURI} \
+            file://0025-gcc-testsuite-tweaks-for-mips-OE.patch \
+            file://0027-Fix-gcc-vect-module-testcases.patch \
+            file://0028-CVE-2026-102010.patch \
++           file://0029-CVE-2026-125709.patch \
+ "
+ SRC_URI[sha256sum] = "ec3df0015ed01411f91f9a9cd5b4da3070eb1222b02fadf4133c30c090399855"
  
-         for fname in files:
-diff --git a/meta/lib/oeqa/selftest/cases/oelib/reproducible.py b/meta/lib/oeqa/selftest/cases/oelib/reproducible.py
+diff --git a/meta/recipes-devtools/gcc/gcc/0029-CVE-2026-125709.patch b/meta/recipes-devtools/gcc/gcc/0029-CVE-2026-125709.patch
 new file mode 100644
-index 0000000000..eea05c4316
+index 00000000000..39ecffcfdb1
 --- /dev/null
-+++ b/meta/lib/oeqa/selftest/cases/oelib/reproducible.py
-@@ -0,0 +1,52 @@
-+#
-+# Copyright OpenEmbedded Contributors
-+#
-+# SPDX-License-Identifier: MIT
-+#
++++ b/meta/recipes-devtools/gcc/gcc/0029-CVE-2026-125709.patch
+@@ -0,0 +1,374 @@
++From 68b1b9056c70acb31f2964963b51c480ff820602 Mon Sep 17 00:00:00 2001
++From: Jonathan Wakely <jwakely@redhat.com>
++Date: Wed, 28 Oct 2026 10:34:17 +0000
++Subject: [PATCH] libstdc++: Fix buffer overflows in basic_filebuf::overflow
++ [PR118099]
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
-+import os
-+import tempfile
-+import unittest
-+from pathlib import Path
++If we fail to write the content of the buffer after inserting the
++overflow character into the end of it, then remove that overflow
++character before propagating the error back to the caller. Without this,
++the caller is left with pptr set past epptr, and successive calls to
++overflow will write further past the end of the managed buffer with each
++failure.
 +
-+import bb.data
-+import oe.reproducible
++The new 118099-codecvt.cc tests were assisted by an LLM because I was
++too lazy to remember how to write codecvt facets.
 +
++Assisted-by: LLM
 +
-+class TestYoungestFileGitMetadata(unittest.TestCase):
-+    def setUp(self):
-+        temporary_directory = tempfile.TemporaryDirectory(
-+            prefix="oe-reproducible-git-")
-+        self.addCleanup(temporary_directory.cleanup)
-+        self.source = Path(temporary_directory.name, "source")
-+        self.source.mkdir()
-+        self.d = bb.data.init()
-+        self.d.setVar("UNPACKDIR",
-+                      str(Path(temporary_directory.name, "unpack")))
-+        self.write("source.c", 1000000000)
++libstdc++-v3/ChangeLog:
 +
-+    def write(self, name, epoch):
-+        path = self.source / name
-+        path.parent.mkdir(parents=True, exist_ok=True)
-+        path.write_text("fixture\n")
-+        os.utime(path, (epoch, epoch))
-+        return path
++	PR libstdc++/118099
++	* include/bits/fstream.tcc (basic_filebuf::overflow): Rewind the
++	put position if outputting the put area fails.
++	* testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc:
++	New test.
++	* testsuite/27_io/basic_filebuf/overflow/char/118099.cc: New
++	test.
++	* testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc:
++	New test.
++	* testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc:
++	New test.
 +
-+    def youngest(self):
-+        return oe.reproducible.get_source_date_epoch_from_youngest_file(
-+            self.d, str(self.source))
++Reviewed-by: Tomasz Kamiński <tkaminsk@redhat.com>
++(cherry picked from commit 2d296e9f024edbb49cad1f3ebb5ae34c71ea5f7a)
 +
-+    def test_git_metadata_does_not_change_epoch(self):
-+        metadata = self.write(".git/logs/HEAD", 1800000000)
-+        self.assertEqual(self.youngest(), 1000000000)
-+        os.utime(metadata, (1900000000, 1900000000))
-+        self.assertEqual(self.youngest(), 1000000000)
++CVE: CVE-2026-125709
++Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=68b1b9056c70acb31f2964963b51c480ff820602]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++---
++ libstdc++-v3/include/bits/fstream.tcc         |  8 ++
++ .../overflow/char/118099-codecvt.cc           | 76 +++++++++++++++++++
++ .../basic_filebuf/overflow/char/118099.cc     | 57 ++++++++++++++
++ .../overflow/wchar_t/118099-codecvt.cc        | 76 +++++++++++++++++++
++ .../basic_filebuf/overflow/wchar_t/118099.cc  | 57 ++++++++++++++
++ 5 files changed, 274 insertions(+)
++ create mode 100644 libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc
++ create mode 100644 libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099.cc
++ create mode 100644 libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc
++ create mode 100644 libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc
 +
-+    def test_nested_git_directory_is_excluded(self):
-+        self.write("component/.git/index", 1800000000)
-+        self.write("component/component.c", 1100000000)
-+        self.assertEqual(self.youngest(), 1100000000)
-+
-+    def test_other_hidden_directories_are_preserved(self):
-+        self.write(".config/generated.h", 1200000000)
-+        self.assertEqual(self.youngest(), 1200000000)
--- 
-2.43.0
-
++diff --git a/libstdc++-v3/include/bits/fstream.tcc b/libstdc++-v3/include/bits/fstream.tcc
++index 99aa296b83c..0d1d9491cb6 100644
++--- a/libstdc++-v3/include/bits/fstream.tcc
+++++ b/libstdc++-v3/include/bits/fstream.tcc
++@@ -556,11 +556,18 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
++             }
++ 	  if (this->pbase() < this->pptr())
++ 	    {
+++	      struct _Guard {
+++		~_Guard() { if (_M_p) _M_p->pbump(-1); }
+++		basic_filebuf* _M_p;
+++	      };
+++	      _Guard __g = { };
+++
++ 	      // If appropriate, append the overflow char.
++ 	      if (!__testeof)
++ 		{
++ 		  *this->pptr() = traits_type::to_char_type(__c);
++ 		  this->pbump(1);
+++		  __g._M_p = this;
++ 		}
++ 
++ 	      // Convert pending sequence to external representation,
++@@ -568,6 +575,7 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
++ 	      if (_M_convert_to_external(this->pbase(),
++ 					 this->pptr() - this->pbase()))
++ 		{
+++		  __g._M_p = 0;
++ 		  _M_set_buffer(0);
++ 		  __ret = traits_type::not_eof(__c);
++ 		}
++diff --git a/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc
++new file mode 100644
++index 00000000000..e4b1106b9b8
++--- /dev/null
+++++ b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc
++@@ -0,0 +1,76 @@
+++// { dg-do run }
+++// { dg-require-fileio "" }
+++
+++// PR libstdc++/118099
+++// basic_filebuf::overflow leaves streambuf in inconsistent state on I/O error
+++//
+++// Companion test of 118099.cc testing the throwing failure path in overflow:
+++// a codecvt whose do_out always returns error makes _M_convert_to_external
+++// throw after the overflow character has been written to the end of put area.
+++// If the put pointer is advanced before the throw (and only rewound on the
+++// non-throwing error path), a caller that catches the exception and keeps
+++// writing will cause overflow(c) to write past the end of the managed buffer,
+++// just like the original PR libstdc++/118099 testcase.
+++
+++#include <fstream>
+++#include <locale>
+++#include <testsuite_hooks.h>
+++
+++typedef char C;
+++
+++struct failing_codecvt : std::codecvt<C, char, std::mbstate_t>
+++{
+++protected:
+++  result
+++  do_out(state_type&, const intern_type* from, const intern_type*,
+++	 const intern_type*& from_next,
+++	 extern_type* to, extern_type*, extern_type*& to_next) const
+++  {
+++    from_next = from;
+++    to_next = to;
+++    return error;
+++  }
+++
+++  bool do_always_noconv() const throw() { return false; }
+++};
+++
+++static void
+++test_pr118099_codecvt()
+++{
+++  const C val = C('x');
+++  const C canary = ~val;
+++  const int N = 8;
+++  C buf[N * 2];
+++  for (int i = 0; i < N * 2; ++i)
+++    buf[i] = canary;
+++
+++  std::basic_filebuf<C> fb;
+++  fb.pubimbue(std::locale(std::locale::classic(), new failing_codecvt));
+++  fb.pubsetbuf(buf, N); // filebuf can use buf[0..N]
+++  fb.open("tmp_118099_codecvt", std::ios_base::out | std::ios_base::trunc);
+++  VERIFY( fb.is_open() );
+++
+++  // Libstdc++ filebuf throws ios::failure for the codecvt error,
+++  // but the standard allows overflow to return eof instead.
+++  // To make this test portable, we check for either kind of error.
+++  bool got_error = false;
+++  for (int i = 0; i < N * 2; ++i)
+++    try {
+++      std::char_traits<C>::int_type r = fb.sputc(val);
+++      if (std::char_traits<C>::eq_int_type(r, std::char_traits<C>::eof()))
+++	got_error = true;
+++    } catch (const std::exception&) {
+++      got_error = true;
+++    }
+++  VERIFY( got_error ); // a codecvt error actually happened
+++
+++  for (int i = 0; i < N; ++i)
+++    VERIFY( buf[i] == val );
+++  for (int i = N; i < N * 2; ++i)
+++    VERIFY( buf[i] == canary ); // nothing was written past buf[0..N]
+++}
+++
+++int main()
+++{
+++  test_pr118099_codecvt();
+++}
++diff --git a/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099.cc b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099.cc
++new file mode 100644
++index 00000000000..2407119dcb1
++--- /dev/null
+++++ b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099.cc
++@@ -0,0 +1,57 @@
+++// { dg-do run }
+++// { dg-require-fileio "" }
+++
+++// PR libstdc++/118099
+++// basic_filebuf::overflow leaves streambuf in inconsistent state on I/O error
+++
+++#include <fstream>
+++#include <testsuite_hooks.h>
+++
+++static void
+++test_pr118099()
+++{
+++  typedef char C;
+++
+++  // Only run if /dev/full already exists as a device: probe it with a
+++  // read-only open first, so we never accidentally create a regular file
+++  // named /dev/full on a hypothetical system with a writable /dev.
+++  {
+++    std::filebuf probe;
+++    if (!probe.open("/dev/full", std::ios_base::in))
+++      return; // no /dev/full here: nothing to test.
+++  }
+++
+++  const C val = C('x');
+++  const C canary = ~val;
+++  const int N = 8;
+++  C buf[N * 2] = { };
+++  for (int i = 0; i < N * 2; ++i)
+++    buf[i] = canary;
+++
+++  std::basic_filebuf<C> fb;
+++  fb.pubsetbuf(buf, N); // filebuf can use buf[0..N]
+++  fb.open("/dev/full", std::ios_base::out);
+++  VERIFY( fb.is_open() );
+++
+++  int i = 0;
+++  // Keep writing until overflow happens (and fails):
+++  while (fb.sputc(val) != std::char_traits<C>::eof())
+++    ++i;
+++  // There should have been N-1 successful calls before overflow failed:
+++  VERIFY( i == (N - 1) );
+++  // Overflow some more:
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++
+++  // Verify that only the first N positions in the buffer were changed:
+++  for (i = 0; i < N; ++i)
+++    VERIFY( buf[i] == val );
+++  for (; i < N * 2; ++i)
+++    VERIFY( buf[i] == canary );
+++}
+++
+++int main()
+++{
+++  test_pr118099();
+++}
++diff --git a/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc
++new file mode 100644
++index 00000000000..add23cc9950
++--- /dev/null
+++++ b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc
++@@ -0,0 +1,76 @@
+++// { dg-do run }
+++// { dg-require-fileio "" }
+++
+++// PR libstdc++/118099
+++// basic_filebuf::overflow leaves streambuf in inconsistent state on I/O error
+++//
+++// Companion test of 118099.cc testing the throwing failure path in overflow:
+++// a codecvt whose do_out always returns error makes _M_convert_to_external
+++// throw after the overflow character has been written to the end of put area.
+++// If the put pointer is advanced before the throw (and only rewound on the
+++// non-throwing error path), a caller that catches the exception and keeps
+++// writing will cause overflow(c) to write past the end of the managed buffer,
+++// just like the original PR libstdc++/118099 testcase.
+++
+++#include <fstream>
+++#include <locale>
+++#include <testsuite_hooks.h>
+++
+++typedef wchar_t C;
+++
+++struct failing_codecvt : std::codecvt<C, char, std::mbstate_t>
+++{
+++protected:
+++  result
+++  do_out(state_type&, const intern_type* from, const intern_type*,
+++	 const intern_type*& from_next,
+++	 extern_type* to, extern_type*, extern_type*& to_next) const
+++  {
+++    from_next = from;
+++    to_next = to;
+++    return error;
+++  }
+++
+++  bool do_always_noconv() const throw() { return false; }
+++};
+++
+++static void
+++test_pr118099_codecvt()
+++{
+++  const C val = C('x');
+++  const C canary = ~val;
+++  const int N = 8;
+++  C buf[N * 2];
+++  for (int i = 0; i < N * 2; ++i)
+++    buf[i] = canary;
+++
+++  std::basic_filebuf<C> fb;
+++  fb.pubimbue(std::locale(std::locale::classic(), new failing_codecvt));
+++  fb.pubsetbuf(buf, N); // filebuf can use buf[0..N]
+++  fb.open("tmp_118099_codecvt", std::ios_base::out | std::ios_base::trunc);
+++  VERIFY( fb.is_open() );
+++
+++  // Libstdc++ filebuf throws ios::failure for the codecvt error,
+++  // but the standard allows overflow to return eof instead.
+++  // To make this test portable, we check for either kind of error.
+++  bool got_error = false;
+++  for (int i = 0; i < N * 2; ++i)
+++    try {
+++      std::char_traits<C>::int_type r = fb.sputc(val);
+++      if (std::char_traits<C>::eq_int_type(r, std::char_traits<C>::eof()))
+++	got_error = true;
+++    } catch (const std::exception&) {
+++      got_error = true;
+++    }
+++  VERIFY( got_error ); // a codecvt error actually happened
+++
+++  for (int i = 0; i < N; ++i)
+++    VERIFY( buf[i] == val );
+++  for (int i = N; i < N * 2; ++i)
+++    VERIFY( buf[i] == canary ); // nothing was written past buf[0..N]
+++}
+++
+++int main()
+++{
+++  test_pr118099_codecvt();
+++}
++diff --git a/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc
++new file mode 100644
++index 00000000000..bcbbd58ee9c
++--- /dev/null
+++++ b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc
++@@ -0,0 +1,57 @@
+++// { dg-do run }
+++// { dg-require-fileio "" }
+++
+++// PR libstdc++/118099
+++// basic_filebuf::overflow leaves streambuf in inconsistent state on I/O error
+++
+++#include <fstream>
+++#include <testsuite_hooks.h>
+++
+++static void
+++test_pr118099()
+++{
+++  typedef wchar_t C;
+++
+++  // Only run if /dev/full already exists as a device: probe it with a
+++  // read-only open first, so we never accidentally create a regular file
+++  // named /dev/full on a hypothetical system with a writable /dev.
+++  {
+++    std::filebuf probe;
+++    if (!probe.open("/dev/full", std::ios_base::in))
+++      return; // no /dev/full here: nothing to test.
+++  }
+++
+++  const C val = C('x');
+++  const C canary = ~val;
+++  const int N = 8;
+++  C buf[N * 2] = { };
+++  for (int i = 0; i < N * 2; ++i)
+++    buf[i] = canary;
+++
+++  std::basic_filebuf<C> fb;
+++  fb.pubsetbuf(buf, N); // filebuf can use buf[0..N]
+++  fb.open("/dev/full", std::ios_base::out);
+++  VERIFY( fb.is_open() );
+++
+++  int i = 0;
+++  // Keep writing until overflow happens (and fails):
+++  while (fb.sputc(val) != std::char_traits<C>::eof())
+++    ++i;
+++  // There should have been N-1 successful calls before overflow failed:
+++  VERIFY( i == (N - 1) );
+++  // Cause some more calls to overflow, which should also fail:
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++
+++  // Verify that only the first N positions in the buffer were changed:
+++  for (i = 0; i < N; ++i)
+++    VERIFY( buf[i] == val );
+++  for (; i < N * 2; ++i)
+++    VERIFY( buf[i] == canary );
+++}
+++
+++int main()
+++{
+++  test_pr118099();
+++}
