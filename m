@@ -1,129 +1,147 @@
-Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5560.1796600034652021092
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5719.1796600035938198800
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 15:33:54 -0800
+ Sun, 06 Dec 2026 15:33:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=cc7A4Dxl;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=aqwMmuah;
- spf=pass (domain: pbarker.dev, ip: 202.12.124.157, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 1CA017A0140
-	for <openembedded-core@lists.openembedded.org>; Sun,  6 Dec 2026 18:33:54 -0500 (EST)
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=BKrUFldg;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=MNSSVmv1;
+ spf=pass (domain: pbarker.dev, ip: 202.12.124.148, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.stl.internal (Postfix) with ESMTP id 4C80D1D000E0
+	for <openembedded-core@lists.openembedded.org>; Sun,  6 Dec 2026 18:33:55 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Sun, 06 Dec 2026 18:33:54 -0500
+  by phl-compute-05.internal (MEProxy); Sun, 06 Dec 2026 18:33:55 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796600033;
-	 x=1796686433; bh=SrVxBIMYg9OOPezroHGiMULGMxjXigxWGsfsHXR912Q=; b=
-	cc7A4DxlbgZKoBQ6GlooulnfcqYsQM9Nc7r5VPZe/l1oG0qWPCReqNtA1Y5rAZJA
-	3ZYjFzI7NOQzINiGhlIeaaXFxS9iJLitT23CmY3/OYOV998L2IA2i4BO79NzDd4a
-	P54VWrqLBTHG/oiQ0w9bskNEmY+x3/ZsI7n3mr+Vv/eYaj/LDK3C0ikEmneKfxx9
-	BpMA16XwL/Tro5r9SO6ZDdosM9Mk9SFm2EHzKukUAxyqPTwjP3sdR5xYro5UZSfO
-	/PUUc+Tk35YZj15OTMqungvsAdOCRb9cKe6Q+WUffQAMwRvDfXf1YLxfX99NOdkX
-	Esc7+Z38paJyb2RZAOdvTA==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796600035;
+	 x=1796686435; bh=83mSeyLs+BXuLNMil1lRH4vjIDE7V92+yr20gvtPmA0=; b=
+	BKrUFldgwzq5JnxIvaj/UIrWuYPzD0dm4j1VmLLumE7d1f9plmJ1UwHzYrXDWNc4
+	6HJKsBJxq4rh7EIHvWQn540x1JdSBhQ+bt7UvJ7n9BQwhvuA5KtB8AGfJ6CsZpyQ
+	aXWsTsGJDuSvm3itgzjng6fJ+fd1lPvl57ZE5r878lKbfxYQ1EysQk/n4MBbZFLt
+	3S3ZucwNY6ezSlU+B549LL+F9uAWfhOxGKaYgRuuqXwUlvRg1aITvdfBTRHmOH0h
+	mOPY4DPvBg+yCpItCX+svPf4lLeOGV0rj81LdQlJOV556XEkxcxHtfiz6mnNmX/o
+	VES5ubF0qDm/XJ+zJUJbdA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796600033; x=
-	1796686433; bh=SrVxBIMYg9OOPezroHGiMULGMxjXigxWGsfsHXR912Q=; b=a
-	qwMmuah0r4IC319FlZVknCe020fK1k3KFkpyjGzbOwydKAmKWSGWX025GmbExxOM
-	hIf/YEMVpmuToQySnSiV+QuHmvhDxK9PhVBK6jipe7wIk4WtAEEFyqvV5Vxo9SZu
-	Kdhz6sK2pMTX3QblBNTcg8Snmc60g/DWEsTwM3onKfjxBjcsZm9hXaq+onQFVUYh
-	1iMjUqpGv5UN2q4qEoMnYiBx5y6Iagvn2jeEakVxOX9g6KGAX93HmhL3bHxDDaOL
-	3agffQA4scwuEhaF2TMKKaOkhhzjDXb8a9lnYrjoGB3qJZX602pYivF5Q7Bzjja3
-	GAS+k4yYC2M0/DcfguHoQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796600035; x=
+	1796686435; bh=83mSeyLs+BXuLNMil1lRH4vjIDE7V92+yr20gvtPmA0=; b=M
+	NSSVmv1ioRE1xmxr7LwnE9JeK9ZUTGopzQCB/Ken9bpHwYgp8GhPUX+1boF8IoZ6
+	RScpfi7p5Yf4mZAdQsVwLeOckVe3baYM77t0hskHpPrkYsWvA6AIoZzqYCG9iBe3
+	wyZlQTFQpDPId59smX6JtFRHN8zko56JkE8v6ehxD7YinS+q9EefO4llHpAf3tov
+	OHLrOZ/vPMJfE+qDDvx5BMh37Nx7fzP7HWTu1vZa1pxW7edzAMYnLalJ68HkDBe1
+	HvhWU744IF5Xn/EQYw9hBVG08YkFepF+cx+xvT6WPEGKmWNQkAcSGgMqlRqr/mQY
+	dVip460GmfLPx14g3bV3A==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796600033; d=pbarker.dev;
+DKIM2-Signature: i=1; m=1; t=1796600035; d=pbarker.dev;
 	mf=PHBhdWxAcGJhcmtlci5kZXY+;
 	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:Gv2Bwj3Q7jc2BUIxuYfOL5Uxzb0Y2HEf8IIEyqxLrQeShzR
-	oa5rnDdRfL2Glv4hTlSunek7TiPSW2nUclqSoWr/1lAFdN1MyhgSxtGH+L/lwaJh
-	5eugVEeaV5iY97aMxUQLOGRyZpxPSPUTHCkIWCfeb01XF3k8nwVZLyH2fbyRkfbT
-	0P6y5CuWAmcKxL3M24PYhcYvHXu/9i5b27zA3gbbwF9ZsetgnaYT7D/pDO6pGPWX
-	TrbHXoICR9E+Bx4go4xPfv4OPByfGeMgwxRiYV1MK3hNcxg3E6MOLYR4WoYjSIX1
-	vfc/Jzym05CMF8ULVpMekOhxy753Bgnqwz9JA+A==;
+	s=fm2:rsa-sha256:NJCKLs+fdHZHfSbVyQrQO/WgAodCESJWvqk83jRj1kbTw16
+	2IJVEjww8WVIbxSibPB0Ne/yxg1taOJlZGHH8HnyU2YGITysol7ojDB5QHNyGSyq
+	8DaWyMNGHPhSDK6EdSjNEdxkLSx9z/lquE7FodSPz99MYhqJQC/WGtI7VtrWuyYg
+	XGgN/s9FyeSdTmlI3kLPoW8JEG+VXcs5IIxKdkKCMJ1kIMhcWNguAQ+g/1oiG9DJ
+	6fEUwp/U1HjngHVqCbSeX88lA9sPk7VS2APgP0S5cFLrjl474qYAA5WUI6Lv6EjB
+	VBJ8UKDh5680wsqNRbq0X0IjAhdbXtWzcT+VMsg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:MeLT0e868kFNtXsPwucAUqpEzM/Qd4HKd4fHrpucK00=:uBFKlNx0rU7hVbHpW/5u2FwLN/DWLlWAexCU3/PveCE=;
-X-ME-Sender: <xms:4fAVa4L7CmtyqxvcJ2kfkW5x-N1QXMmoLBZc9csiDxPrTcglZN4RPQ>
-    <xme:4fAVa-KBD-KRuR91ZfSjFkKeQ2cQnBQPrNdgMIjG98yQ3mhbkbcLaaY8dVsuPB4KG
-    4cvUahpGzZWR-vQig11fIS9v4-l3mF1Nz03vCoX4xBdYuQoO9S_Eghi>
-X-ME-Received: <xmr:4fAVa2VP7Bukh3Hm8e_ZoCZ7hwzCJaKRqWB0gS4TcrC9iskbsk_8Cqp_okyR_onb5knd1uSCZ0NQsfNyusKuYag1vz3Vd47eNecoczwJ>
-X-ME-Proxy-Cause: dmFkZTGHUvvQPKL6cVNr3VXQlzkE1TaKE2jKCLJRvUkyiMvHlD+ujLHkJxZjS2K0ZaTZzA
-    flrtnj/zmOxueZhgs7R4r5MxT1iOfX0EESXlIbEh6SP75X8/EG2kFdEmPgwXxUfMoheQ5P
-    o/r0VvbbKYK15nbnCKTyeQ+3+WrGjk/8dtuU7O40kgCMnkB+B/0wHJfKxKsQc+gpH7qJMd
-    J8cL1m3TabAS7fJ8j4Mu27CbfXZGdD6gkMPvK0Z29Js6t1C80T93elvb+MoLT8UbDrWv2R
-    Q7F7uDjbn0uxgDPCizR1k5bcQi9cc6n6jqzrHfs0sVDwDhGtQRYR3G1P1DFHAf1Hpi0uVb
-    s8+gnGd04I3pXgY8MGWOtKzQ3gSTVYDbEOyoomLlhqEWz6TCutq30HRnOLWQ/BBEO0B9SU
-    jJtnmVgQlKgF2b7p+xKGE7Nb2wxvW0L3iKzqKKhS6RBfKxsR8fWARcHe4c2THGF2QoTCtF
-    uKOb36f/B3+JuVmEf9PbmQkkPCpIMBhLkoj5fkhmYAA0NIM8ZJ7PCcmFfaG8EJr+VknDkB
-    oNFdBLtKt7Zjsr7YeqsPqJpg/KENVMqSSfq5CzFxrXnFS69czQe/lp0L/V3HiePqVmHmBG
-    ousEzYgMmbjosX5UgStyyTHO1T0oIncOZwWEoNE68r+MlKc9BN3PSjMoQHow
-X-ME-Proxy: <xmx:4fAVawjV6CHUDre2Goi2kw00hG6AJKNILfXEM84E5DrEdFr81Db62g>
-    <xmx:4fAVax9irtz3JhAqn1ZN7XfYj4ZFljDAyrj8SsuQe7l1l4e7z-cFSg>
-    <xmx:4fAVa6CMk5aYcP86vPDnqVZQGz5M951BJxbc9QnomrEHWyhls5givw>
-    <xmx:4fAVa-JSP-yn7ABtkrAMAV52frk6YnI0tlPu7OTUtqFZHiuSAqYC-A>
-    <xmx:4fAVa-slU0E5nOw2OLyXpu3HLEi81fhz6J2ib3DXUZ_tpV3ve4UaeaOA>
+Message-Instance: m=1; h=sha256:Lbnly4kvb3COUxOyz7S2htBa+h/weu+aA10VJwg+vKA=:C5q0pVFQgLWjXOtgNkdTL35a8H5CDqxXA5ah3Pt+Q0s=;
+X-ME-Sender: <xms:4vAVa3XsuJadSwXt7xYQq9tETMxSAdZGR8CGwjyXrDjxYFK0gKiALg>
+    <xme:4vAVa1lrnZvYtTQj0ikiXO3UEuYCRdbxtzIyuQBl3LQbp7gHh0bWgh6Xg1YMNqLgt
+    zIC5vK6IMmpMMEgmf_Lsgn1JUz5nqSTpOIYo0F2rPBvNJanPd9h4so>
+X-ME-Received: <xmr:4vAVaxChzQjykIiZpOMXdpS8ISKKmIFR7rhpodgUjVefSLTglOcVZANmxObphXLw5XdrPGjDiX4HHUpkr8lz9BzAXYhg6gI4QI0OEDdU>
+X-ME-Proxy-Cause: dmFkZTEh0FQvt7K5FmIZd1h5WWT+8Cphl2kthEKUVlfSvAvvJ7nfBX7Ktg6X+zQOG1LsVL
+    iCw4GbXcqvWBVooYw7SpWZ0om09BPr08Y0PS9zFD5KNqV8ZWaptCCMoUmAC9s2ZdRVHKwR
+    0pCVUeocktQxyzXJblEZjPe7TEGC7H5LS0geJBJfSdUz/dECLuoKMpEJ8nVl/7cew2BqWT
+    xBV5C4RlU3SO9L1zoMqcIKxCVncupVFSwgYp01c2H81kNGy1E4546vGSZlDF8ZSCWvK/c7
+    CzNwXI3DGZs7afQnXvRISsunJG2SDeyMoWPf209hzeuCQLTMG5k1BmhfOyKS4lmW7rzLVf
+    iwArnvysE0xrYypY9NJKYcF+3ck9l8v15FxI6MRY9VzxtrFvAtGE1v3zq9tQlX/aRWgw6X
+    8pF1dFb2I6IYb8pjxVNqkl1pO98SOJM+6fouydkKPdJrmxSRxb9WNp1jvwZcuyDsvj4TiR
+    KgNdtnMb85mUWDVB3L44Gbhzxfng0whUT2ZX8PJwG9sBRzUJufFF5g9pYX34tW1WP7iahx
+    gxUi6PxrZ+vblWy61Oh4tSGPy3bHJ7dV1rB8Tj0Kl89PGOM6FHUtzYedXnN1MBGzLjbaRw
+    9MxngK4VaLNnHuEQLJ7iUqoGNpp6mwS/iiP9ebh6rP6u0FSe0hYC/kONuoRw
+X-ME-Proxy: <xmx:4vAVa9c83AAmA3pn4_x-9yrwtWFQ4zfEU9PJT2R6VW5DAUks3nbZKQ>
+    <xmx:4vAVa0KPaa7uO-vCF4nonBGlptJrhDk4wHWzNK1QQxk0ec0OBsus9g>
+    <xmx:4vAVa4c2FwSZHqLG4daynDHpNknAK2A3khangt5LravQkhNZ1GZigQ>
+    <xmx:4vAVaz006MqtvgUw04qb99ot1rT3X8-hReWkmXoKdHsCQM2cu4d_lQ>
+    <xmx:4_AVa46gkvcDZXUe26rYPWnMz9W9FzfuZBM0YeOl3GkKy9YoeyPLpFBx>
 Feedback-ID: i51494658:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 6 Dec 2026 18:33:53 -0500 (EST)
+ 6 Dec 2026 18:33:54 -0500 (EST)
 From: Paul Barker <paul@pbarker.dev>
-Date: Sun, 06 Dec 2026 23:32:35 +0000
-Subject: [PATCH 01/15] busybox: fix Upstream-Status in CVE-2024-58251.patch
+Date: Sun, 06 Dec 2026 23:32:36 +0000
+Subject: [PATCH 02/15] binutils: fix fall-through in poison system
+ directories patch
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261206-patch-fixes-v1-1-e0e89182e7ae@pbarker.dev>
+Message-Id: <20261206-patch-fixes-v1-2-e0e89182e7ae@pbarker.dev>
 References: <20261206-patch-fixes-v1-0-e0e89182e7ae@pbarker.dev>
 In-Reply-To: <20261206-patch-fixes-v1-0-e0e89182e7ae@pbarker.dev>
 To: openembedded-core@lists.openembedded.org
 Cc: Paul Barker <paul@pbarker.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1796600029; l=1065;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1796600029; l=1803;
  i=paul@pbarker.dev; s=id_piv_33200296; h=from:subject:message-id;
- bh=uBFKlNx0rU7hVbHpW/5u2FwLN/DWLlWAexCU3/PveCE=;
+ bh=C5q0pVFQgLWjXOtgNkdTL35a8H5CDqxXA5ah3Pt+Q0s=;
  b=U1NIU0lHAAAAAQAAAGgAAAATZWNkc2Etc2hhMi1uaXN0cDI1NgAAAAhuaXN0cDI1NgAAAEEEQ
  dOfZ4fCf9WdA7cHWnYqW4P6zifYTwJ18a3l28hvdGt3M0CTKu/FWpwoh+x5E487TvYA9iW0goTM
- GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGUAAAATZWNkc2Etc2hhMi1uaXN0cDI
- 1NgAAAEoAAAAhAO/4EiHP/rKvAUn48WdGEKp9BJRKGgES65sj8IntxQfaAAAAIQCgvnPf3qmZDo
- YrG9lyLn9pXNK3/CVQ12T+Vw0drzWD3g==
+ GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGMAAAATZWNkc2Etc2hhMi1uaXN0cDI
+ 1NgAAAEgAAAAgBeKwnzKqtJ8XJe/QbeFG1Eq3FsgXWbPim0ErBylgmMgAAAAgKgTuX0sgSIDvhY
+ 6NF/3TqbBihwpj73/s7sN6qwxTuYU=
 X-Developer-Key: i=paul@pbarker.dev; a=openssh;
  fpr=SHA256:IlqExt9TPtGqXrqYg/YPMlsWlOGC6AVubz/PwuYw6KY
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 23:33:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252144
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 23:34:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252145
 
-The patch was posted to the busybox mailing list by its author as part
-1/2 of a reply to the CVE-2024-58251 thread. The posted attachment
-matches this patch's code exactly.
+When the patch was refreshed in commit c19fd803220f ("binutils: Upgrade
+to 2.41 release"), the new option cases were inserted before a break
+statement instead of after it, causing the OPTION_PRINT_MAP_LOCALS case
+to fallthrough to the OPTION_NO_POISON_SYSTEM_DIRECTORIES case.
 
 AI-Generated: Claude Code (Claude Opus 5.5)
+Fixes: c19fd803220f ("binutils: Upgrade to 2.41 release")
 Signed-off-by: Paul Barker <paul@pbarker.dev>
 ---
- meta/recipes-core/busybox/busybox/CVE-2024-58251.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ...0006-warn-for-uses-of-system-directories-when-cross-linki.patch | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch b/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch
-index 713d345ca83d..5d26ef4866df 100644
---- a/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch
-+++ b/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch
-@@ -6,7 +6,7 @@ Bug-Debian: https://bugs.debian.org/1104009
- Signed-off-by: Valery Ushakov <valery.ushakov@bell-sw.com>
- 
- CVE: CVE-2024-58251
--Upstream-Status: Pending
-+Upstream-Status: Submitted [https://lists.busybox.net/pipermail/busybox/2025-August/091703.html]
- Signed-off-by: Peter Marko <peter.marko@siemens.com>
- ---
-  networking/netstat.c | 7 ++++++-
+diff --git a/meta/recipes-devtools/binutils/binutils/0006-warn-for-uses-of-system-directories-when-cross-linki.patch b/meta/recipes-devtools/binutils/binutils/0006-warn-for-uses-of-system-directories-when-cross-linki.patch
+index 356d153eb52d..35bbbe2e28fe 100644
+--- a/meta/recipes-devtools/binutils/binutils/0006-warn-for-uses-of-system-directories-when-cross-linki.patch
++++ b/meta/recipes-devtools/binutils/binutils/0006-warn-for-uses-of-system-directories-when-cross-linki.patch
+@@ -271,10 +271,10 @@ index 158abb6dd8f..7ac3c0d9340 100644
+  };
+  
+  #define OPTION_COUNT ARRAY_SIZE (ld_options)
+-@@ -1838,6 +1846,13 @@ parse_args (unsigned argc, char **argv)
+- 
++@@ -1839,6 +1847,14 @@ parse_args (unsigned argc, char **argv)
+  	case OPTION_PRINT_MAP_LOCALS:
+  	  config.print_map_locals = true;
++ 	  break;
+ +
+ +	case OPTION_NO_POISON_SYSTEM_DIRECTORIES:
+ +	  command_line.poison_system_directories = false;
+@@ -282,8 +282,9 @@ index 158abb6dd8f..7ac3c0d9340 100644
+ +
+ +	case OPTION_ERROR_POISON_SYSTEM_DIRECTORIES:
+ +	  command_line.error_poison_system_directories = true;
+- 	  break;
+++	  break;
+  
+  	case OPTION_DEPENDENCY_FILE:
++ 	  config.dependency_file = optarg;
+ --
+ 2.49.0
 
 -- 
 2.56.1
