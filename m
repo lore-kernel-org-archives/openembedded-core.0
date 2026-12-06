@@ -1,121 +1,160 @@
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4636.1796509298082416997
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.639.1796519683728141129
  for <openembedded-core@lists.openembedded.org>;
- Sat, 05 Dec 2026 14:21:38 -0800
+ Sat, 05 Dec 2026 17:14:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=k6Z8B/Ry;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-256628-20261205222136a21ba4e4be00020794-btbwkd@rts-flowmailer.siemens.com)
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 20261205222136a21ba4e4be00020794
-        for <openembedded-core@lists.openembedded.org>;
-        Sat, 05 Dec 2026 23:21:36 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=peter.marko@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=cj5Lh9l1ffZnbGnB0n4cdPH3Dl/9ZYbhdiRqEMXGMfw=;
- b=k6Z8B/Ry69HNIJ4Blco709hshGLcTmUZTZjQrX81HH4+1cwF/4AX/yJ7MD5lG1AUAeo2FD
- nFSjPdZSmCUteRrN9UgyCUJlrpPNIZt17LQYEM2CH8K0alM4EN1OqOho4GTHzbSj+alakK24
- RVQ1sdIQkQbxgB9e0Ktg0DEMhuHBlr2sxmDErMGopciseu4b1NGkCx3zcE+2rSvK8ydGMvib
- QfZD+3g7IsDe2a5Mjs4allyT9bs9k6XPK8xyRv4V8whdlbh2tzmzzsKnMW77QHEi+v1CYdTr
- v5zbIY1bOE35UIjIIXzCHrKo2bmWZAc58Nb7T9DKtAMFxROg+sPCtllA==;
-From: Peter Marko <peter.marko@siemens.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=BXHwtbF5;
+ spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso4294404c88.1
+        for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 17:14:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796519683; x=1797124483; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E+1rvGIYNAfHkdr0uWBUQqmPYMsHpqaY8t8kUzJe/wY=;
+        b=BXHwtbF5QXWxjxaCFPN0S2gAvcxCNBjyl1g04v3y66Y+cuZmXAz5zpr1JBxGZWfwwZ
+         +RQt/Pix9L5RL0i4zSlysJP/WltdEMCEU5ru6gjS4pmB/0UYi7uWKC01LquyLySPD4oG
+         cyB6Sc4ffBS6fo9H/TeGxPHDeQSycMbClxth/4END6XD2bJ75QE2Nag7NnUgs5Ska0+t
+         +y8y7UBro+qzeYTlzzQnxh/bI5Nh8SlSqnGDSJssBix6XLOoJ1CQ3ubj6r7P2xxp0h4j
+         iXhs2k4IL02VV/x11uVy23ksxThh7RuWx74d1iFqmAqsnMrDir+CR2FMceuJkcfgcPUo
+         WXtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796519683; x=1797124483;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E+1rvGIYNAfHkdr0uWBUQqmPYMsHpqaY8t8kUzJe/wY=;
+        b=iwHY/ulRHHob0VEq6w8r7mf2NBU+ja21YZodzT1VAUhf2ni9b3ZweqKQ1cF4/Eslu7
+         4VgcTxW+DITHST1kOYQLWxN7DzYrsqmHuS1n6ZvVdxYoOSTgDCXxQ7c1dHy13ro330Qc
+         2S43Pvbv4P0gBqC7Fb+FDYOHDLRgzzfLx7Cf6EuhZMiiNznoxvPSNGoa0MEm1SgSfoFG
+         AnXuB4e66Oe5uSFILeB7gPhzGrcqMYTRsLW2Leb86ar+oULdHcr5Zsalbx2pgjt0jImA
+         OicRdiOSZ2/ZW+xkChiK4+2ZdXtnvlAQm5VPTVy5/il60kVMQEtGUfwJTXvlVLPANHiY
+         7O+w==
+X-Gm-Message-State: APuU4Z/Nt+7fPyr0acqAW23QqW8sCKhHmm9quIQW6IDy+Hqmdp0/vBCx
+	XNt1gzLOtAqswAAxi6+XY9eBS/4qWK0mqo8FOE1Cqp0EXDmcK+CyoIHXJQU7cx/lCvP0Yg==
+X-Gm-Gg: AZFdTZeMPWbXEFJCNFpl7oCEnNlZjkS3SAsRIQL0aT0H0QoToNuPPqElaABPsmqHDIz
+	BnUjs3aVj90yNXfaAQek/rSZ0iX6osQIM1Ci4kqvoytwWBogPmudScn2GABYY16Z/p/zWzdkC3P
+	aDmgWYhUqU+yM+468qU23XIm9+czfxl8s4LHrdQ333fBiLz0wv7NQ/fSkVbW0ZjLss85d65W047
+	vOjGKJ2UKDvI3yG7B+5LFmrlvlIclzcs6BcOb9u8/3g75NTRDhMBItVCSBnZ8sAF86+05I7s/qa
+	oyMNtoNIxJPdWiAkY4LYFH4+X57DG0+VTEyhOupl3repc+3FKLnSfipv3AB3zFPAWES68s3WKnf
+	uAKSef+1stbJWCnlLQlbJs6vABxUHlyqqvkVCQ5oyzBGDJwmu8DrYUF2ycNkUElYCpIKP7JPoq8
+	3mfsR5HzGJEzzSgNSb31m7p4fT06fKLnf51i6TMR2qJNQoXJxfugWzhX2V/ZN/kzOatRTiPFoKY
+	0nNsqFVpko1e5YaSiHwdfP2zj+Ryj7BqjeirZzo1+sDxqrd31gmku8BPRpMUGW19AD5q5y0gN8V
+	ag+44KLZXIzLG6Aegq+sHPOFOxFbkSCyWZ+mMZkH6C/23Btw1RyGL4JbTujmrNnRAT5L52za7u3
+	pVmnbQr52Iu0WKKUit/d8yWy2rPRYY9HorgUF4dCEohHnMSRjFHHYstA6cYbDOCAztW3l5jyY+3
+	tNjQBaaP9/FOQMZm2MHK8eQl2sH3c/wM0zdT2d3vgHacQzmIBgzVrUfI71zmERGb5Tn9R7XIo8W
+	rzlNYKdXj8C7RamXwKqidXKlc9GvPXS8oEQ8oeCfHpfCrVG1vC+GqXcmypxLIHRwv5bHzdN8maS
+	MuqMgFSAhp9KEbl+NjHCqGzh+Q==
+X-Received: by 2002:a05:7022:287:10b0:1b2:48db:23dd with SMTP id a92af1059eb24-1b5d70d27f7mr6085694c88.16.1796519682983;
+        Sat, 05 Dec 2026 17:14:42 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6323d8esm22842366c88.0.2026.12.05.17.14.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 17:14:42 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [scarthgap][PATCH v2 2/2] glibc: stable 2.39 branch updates to 34688bd97e
-Date: Sat,  5 Dec 2026 23:21:05 +0100
-Message-ID: <20261205222105.1894548-2-peter.marko@siemens.com>
-In-Reply-To: <20261205222105.1894548-1-peter.marko@siemens.com>
-References: <20261205222105.1894548-1-peter.marko@siemens.com>
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [PATCH v3] venus-protocol: Fix tests build with clang
+Date: Sat,  5 Dec 2026 17:14:41 -0800
+Message-ID: <20261206011441.1257572-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204193757.951297-1-khem.raj@oss.qualcomm.com>
+References: <20261204193757.951297-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 05 Dec 2026 22:21:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252121
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 01:14:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252122
 Content-Type: text/plain; charset="utf-8"
 
-From: Peter Marko <peter.marko@siemens.com>
+The generated reply sizeof helpers pass the address of an uninitialized
+return value to vn_sizeof_<type>(). Newer clang reports this with
+-Wuninitialized-const-pointer, and since the project builds with
+werror=true, the tests fail to compile:
 
-Update SRCREV to pull the latest fixes from the upstream
-release/2.39/master branch, including fixes for the following CVEs:
-* CVE-2026-115819 CVE marked in commit message in commit list below
-* CVE-2026-121758 (https://sourceware.org/bugzilla/show_bug.cgi?id=34774)
-* CVE-2026-124024 (https://sourceware.org/bugzilla/show_bug.cgi?id=34914)
-* CVE-2026-126765 (https://sourceware.org/bugzilla/show_bug.cgi?id=34993)
-  per https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=b42be3d484e0593a96215dd315b2c8a4eff1a356
+  error: variable 'ret' is uninitialized when passed as a const pointer
+  argument here [-Werror,-Wuninitialized-const-pointer]
 
-Refresh patch with a minor conflict in test makefile.
+Initialize the value in the generator templates.
 
-Commits between the old SRCREV (b7a0de2c8f) and the new SRCREV (34688bd97e):
-
-34688bd97e posix: Fix double free after allocation failure in glob (BZ 34993)
-386a4a93af powerpc: Fix stack buffer overflow in loader error messages (bug 34541)
-1614eaca96 elf: Consume hex arguments in _dl_exception_create_format length pass
-d542541863 iconv: ISO-2022-CN-EXT: fix SO handling without a designation (bug 34774)
-c0ebe959a3 stdio-common: Fix double null terminator in wide scanf %s and %[ (BZ 34989, CVE-2026-115819)
-462704f624 aarch64: Fix SVE tanf mixed-lane results [BZ #34922]
-2351f67353 linux: Add C++ and multiple inclusion guards to sys/pidfd.h (BZ 34752)
-
-Testing Results:
-+--------------+--------+--------+------+
-| Result       | Before | After  | Diff |
-+--------------+--------+--------+------+
-| FAIL         | 222    | 222    |  0   |
-| PASS         | 4939   | 4941   | +2   |
-| XFAIL        | 16     | 16     |  0   |
-| XPASS        | 4      | 4      |  0   |
-| UNSUPPORTED  |        | 227    |  0   |
-+--------------+--------+--------+------+
-
-Changes in testcases:                Before  After
-posix/tst-glob-nospace                  ---  PASS
-stdio-common/tst-wscanf-nul             ---  PASS
-
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta/recipes-core/glibc/glibc-version.inc              | 2 +-
- meta/recipes-core/glibc/glibc/0032-CVE-2026-5450.patch | 4 ++--
- meta/recipes-core/glibc/glibc_2.39.bb                  | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+v3: The fix was merged upstream (c26b440); mark the patch as a Backport.
 
-diff --git a/meta/recipes-core/glibc/glibc-version.inc b/meta/recipes-core/glibc/glibc-version.inc
-index 1f4f372c13b..3dd74e40a70 100644
---- a/meta/recipes-core/glibc/glibc-version.inc
-+++ b/meta/recipes-core/glibc/glibc-version.inc
-@@ -1,6 +1,6 @@
- SRCBRANCH ?= "release/2.39/master"
- PV = "2.39+git"
--SRCREV_glibc ?= "b7a0de2c8f68722cfdfc735b8358a3a6559ec0eb"
-+SRCREV_glibc ?= "34688bd97ea6c6fb101ae553cebe03378cbe9fe0"
- SRCREV_localedef ?= "cba02c503d7c853a38ccfb83c57e343ca5ecd7e5"
+ ...ize-ret-before-passing-it-to-vn_size.patch | 48 +++++++++++++++++++
+ .../mesa/venus-protocol_1.1.3.bb              |  4 +-
+ 2 files changed, 51 insertions(+), 1 deletion(-)
+ create mode 100644 meta/recipes-graphics/mesa/venus-protocol/0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch
+
+diff --git a/meta/recipes-graphics/mesa/venus-protocol/0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch b/meta/recipes-graphics/mesa/venus-protocol/0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch
+new file mode 100644
+index 0000000000..c844129b73
+--- /dev/null
++++ b/meta/recipes-graphics/mesa/venus-protocol/0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch
+@@ -0,0 +1,48 @@
++From 18f7b4316c73d61002417762708fd2bad02626d1 Mon Sep 17 00:00:00 2001
++From: Khem Raj <raj.khem@gmail.com>
++Date: Thu, 3 Dec 2026 19:54:38 -0800
++Subject: [PATCH] templates: Initialize ret before passing it to vn_sizeof_*()
++
++The generated vn_sizeof_*_reply() and vn_decode_*_args_temp() helpers
++declare the return value and pass its address to vn_sizeof_<type>()
++without initializing it. Newer clang (seen with clang 23) reports this
++with -Wuninitialized-const-pointer, and the tests fail to build because
++the project sets werror=true:
++
++  error: variable 'ret' is uninitialized when passed as a const pointer
++  argument here [-Werror,-Wuninitialized-const-pointer]
++      cmd_size += vn_sizeof_VkResult(&ret);
++
++The value is never read, only its size is used. Declare it const and
++zero-initialize it.
++
++Mesa's copy of the generated driver headers emits the same warning.
++
++Upstream-Status: Backport [https://gitlab.freedesktop.org/virgl/venus-protocol/-/commit/c26b440a5fb6a861b7e38deeeb18aed786d3ae6b]
++Signed-off-by: Khem Raj <raj.khem@gmail.com>
++---
++ templates/types_command.h | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/templates/types_command.h b/templates/types_command.h
++index 7c20641..13e72ad 100644
++--- a/templates/types_command.h
+++++ b/templates/types_command.h
++@@ -40,7 +40,7 @@ static inline void vn_decode_${ty.name}_args_temp(struct vn_cs_decoder *dec, str
++     size_t offset = vn_sizeof_VkCommandTypeEXT(&cmd_type);
++ %   if ty.ret:
++ 
++-    ${ty.ret.to_c()};
+++    const ${ty.ret.to_c()} = { 0 };
++     ${GEN.sizeof_command_reply(ty, ty.ret, '', 'offset')}
++ % endif
++ %   for var in ty.variables:
++@@ -64,7 +64,7 @@ static inline size_t vn_sizeof_${ty.name}_reply(${ty.c_func_params()})
++     size_t cmd_size = vn_sizeof_VkCommandTypeEXT(&cmd_type);
++ 
++ % if ty.ret:
++-    ${ty.ret.to_c()};
+++    const ${ty.ret.to_c()} = { 0 };
++     ${GEN.sizeof_command_reply(ty, ty.ret, '', 'cmd_size')}
++ % endif
++ % for var in ty.variables:
+diff --git a/meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb b/meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb
+index e7701a76f6..80699394d7 100644
+--- a/meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb
++++ b/meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb
+@@ -12,7 +12,9 @@ LICENSE = "MIT AND (Apache-2.0 OR MIT)"
+ LIC_FILES_CHKSUM = "file://meson.build;beginline=1;endline=2;md5=7e736041c5167e57165490a93689761e \
+                     file://xmls/vk.xml;beginline=4;endline=5;md5=6784716613b13820761ca251591ef4e1"
  
- GLIBC_GIT_URI ?= "git://sourceware.org/git/glibc.git;protocol=https"
-diff --git a/meta/recipes-core/glibc/glibc/0032-CVE-2026-5450.patch b/meta/recipes-core/glibc/glibc/0032-CVE-2026-5450.patch
-index 631b63f4654..bdddb1c18d7 100644
---- a/meta/recipes-core/glibc/glibc/0032-CVE-2026-5450.patch
-+++ b/meta/recipes-core/glibc/glibc/0032-CVE-2026-5450.patch
-@@ -33,9 +33,9 @@ index ac098dcd8a..72c18e5dc1 100644
-    tst-vfprintf-width-prec-alloc \
- +  tst-vfscanf-bz34008 \
-    tst-wc-printf \
-+   tst-wscanf-nul \
-    tstdiomisc \
--   tstgetln \
--@@ -401,6 +402,9 @@ tst-printf-bz18872-ENV = MALLOC_TRACE=$(objpfx)tst-printf-bz18872.mtrace \
-+@@ -403,6 +404,9 @@ tst-printf-bz18872-ENV = MALLOC_TRACE=$(objpfx)tst-printf-bz18872.mtrace \
-  tst-vfprintf-width-prec-ENV = \
-    MALLOC_TRACE=$(objpfx)tst-vfprintf-width-prec.mtrace \
-    LD_PRELOAD=$(common-objpfx)/malloc/libc_malloc_debug.so
-diff --git a/meta/recipes-core/glibc/glibc_2.39.bb b/meta/recipes-core/glibc/glibc_2.39.bb
-index 0aed7240c2c..28c517c0763 100644
---- a/meta/recipes-core/glibc/glibc_2.39.bb
-+++ b/meta/recipes-core/glibc/glibc_2.39.bb
-@@ -19,7 +19,7 @@ easier access for another. 'ASLR bypass itself is not a vulnerability.'"
- CVE_STATUS_GROUPS += "CVE_STATUS_STABLE_BACKPORTS"
- CVE_STATUS_STABLE_BACKPORTS = "CVE-2024-2961 CVE-2024-33599 CVE-2024-33600 CVE-2024-33601 CVE-2024-33602 CVE-2025-0395 \
-     CVE-2025-4802 CVE-2025-5702 CVE-2025-8058 CVE-2025-15281 CVE-2026-0861 CVE-2026-0915 \
--    CVE-2026-4046 CVE-2026-4437 CVE-2026-4438"
-+    CVE-2026-4046 CVE-2026-4437 CVE-2026-4438 CVE-2026-115819 CVE-2026-121758 CVE-2026-124024 CVE-2026-126765"
- CVE_STATUS_STABLE_BACKPORTS[status] = "cpe-stable-backport: fix available in used git hash"
+-SRC_URI = "git://gitlab.freedesktop.org/virgl/venus-protocol.git;protocol=https;branch=main;tag=v${PV}"
++SRC_URI = "git://gitlab.freedesktop.org/virgl/venus-protocol.git;protocol=https;branch=main;tag=v${PV} \
++           file://0001-templates-Initialize-ret-before-passing-it-to-vn_size.patch \
++           "
+ SRCREV = "ca19b6358d7cc491bc3e4de76f04c6700876a8fa"
  
- DEPENDS += "gperf-native bison-native"
+ DEPENDS = "python3-mako-native"
