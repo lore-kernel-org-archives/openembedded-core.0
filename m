@@ -1,217 +1,104 @@
-Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1963.1796587202355476839
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2534.1796589257000429762
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 12:00:02 -0800
+ Sun, 06 Dec 2026 12:34:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=MPqbHKKM;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.226, mailfrom: fm-256628-202612062000008a3bd82c27000207ac-tt_v23@rts-flowmailer.siemens.com)
-Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 202612062000008a3bd82c27000207ac
-        for <openembedded-core@lists.openembedded.org>;
-        Sun, 06 Dec 2026 21:00:00 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=peter.marko@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=lGhhsTg9QGOmBO2YU/znY2s2owoleOEfmNNN7DepIQk=;
- b=MPqbHKKMqB5KMHBQrcWY6+VBnyVSHM/tJozxH3Km+jyWs0wewA9thpECOxXJ6QjtOI8j8S
- xnBTLuxbct+Nh0Edm5dKt+PSlRdGq8ZqBNYvtUGtiPvio4LpmDy2hwjzIqX5F3O+C6GnhdXZ
- Vk3H8nOIwePZeOPkwN/nRa7S2/kXzjaqjkNNLN21pPBWJdupHLwRQ8/vByoodKMWAlYxPA0I
- oK8w8FKn+pFG4qj82JzS0utL5y8GkY3INfamybE4xBe74eitU2ZPNfL5x+KdG7wXcdtQUYqs
- QpixvNX7Eb+z5ufjhNuSiAvQk+difHcynNcT6wXOuG6Ttc/K60i+pKsw==;
-From: Peter Marko <peter.marko@siemens.com>
+ dkim=pass header.i=@konsulko.com header.s=google header.b=brC8OAxT;
+ spf=pass (domain: konsulko.com, ip: 209.85.214.177, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f02ee04378so24230275ad.1
+        for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 12:34:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=konsulko.com; s=google; t=1796589256; x=1797194056; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vToVhg0xJpF6Y2U0La8kyPUaOdMdl7Z+tcl8gtkD6C8=;
+        b=brC8OAxTnvE1XhfUNbs6o9ii1awII5FyVK4ibNRCDCtgOY6uQCZ7h3s1l2kzV5sSzK
+         yMyDLENH97B5zHndyb7iYlgGL5xAdW+yyx0nhrLivQc78R0+HwfulegONRbAhy7GRl+/
+         bfWmr3VSldkxVBE6mSv9fUDviB9d0srQyAF+Q=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796589256; x=1797194056;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vToVhg0xJpF6Y2U0La8kyPUaOdMdl7Z+tcl8gtkD6C8=;
+        b=S2lzjujbo8+1J1unOZk+v0n7zaJiw8EwPN0KoqUChPDnCBPlyiDycOdm1xk/Qw1QyV
+         NtkRJENUTsW/b/KdC6WcnkvkYsOInnqipZeP2N6VkIf115+GTjqdC2E0PDxOw0WEDiHW
+         lKv34aQOH7TzOSjciCrgpnywWUDrRRzwyq/3X7jkfRW5DyzA7h7Cx+FtAZoauA6qIqIL
+         Cq1najwJTjiLAjUKSH7LQDvuPIatM48V40ZJ0svnHzDG887gcZYH+VL37Jq7TOgEMbd8
+         Rp8vUJw77eIKRIhOYXPsK2PRCc2dZFst1yM/3qFBcXbO1nKAVI8ZzQa4RjXid82aAbM3
+         1Odw==
+X-Gm-Message-State: AB4q+uHaovdAsfvPLF/k8PZyz2oiabFTxJM7a7HhN557fFqs9J1HwD50
+	0QXQMG5UINLJsUekShwtuHv5pibOSILLrom5w9O3Qsk+BOV29OGpOrrPJaYN1M5yHnv9x2FYdQN
+	hbe9a
+X-Gm-Gg: AZFdTZc7rUtM4Wqd6xRlPn4FVWHeIlRUT8kyIuaRjIdnKnD7bj3An9H+gXUocOUXoYA
+	NEEog+XtHEARGXkQJztPf+kSspLLVBJ+V8h1D1Cjni4iT46Yrdj1amc+Cqqlqslca2Qts5P2v7d
+	jl2+qbQGjz4AIvFYO+LKXZ/83InAoOsmUSEBpBGwUxjmMVu6CLbqAHTVoCDYH/TsAoDgwpziPCg
+	oCVnT228wKqVpajO8XRUtoF+Dps9q2cdN9CtF+r0Zaqrpnzns7F0j0T8QUB0vgW5DmWP+r7YitL
+	cvtychn7BRzV5dVo4fcBgFVQ9WBSa8l23A6qFkJoztD8tL2lbkKlhipgVyWcsV14psr1lv+rI9/
+	OfcOzNLzHb1LMWKlmhdPXQ8+hUslLl0yCfPOhDKPGFEckXz9S9kjwh3sRN8Zed/nBv57fyyqj8h
+	AELBxg5856MmI+Ap3nfDjgXgm/1L2qe7ABQLEzA1ZKBcN4xcW/ezumQ6eGbo6rO1fPHThCDzYOM
+	MWHwsp8xdeQ74L5egcHZ7TZ6FVdQ3jfI1t4gJThQyPeGgv9e+RCvFORjkPI7ahjw39ZIlkrJ6Yw
+	TztRhmO7AN4ZmrR1TKgDQhraPyOTpb9blS156gta4SHXLqzhPjqPus0usOyS4fTEYJq/APSpqJ4
+	8Mg1hwJqfQrBoAWuk
+X-Received: by 2002:a17:90b:4ac3:b0:3b3:bd07:6646 with SMTP id 98e67ed59e1d1-3b5e06a46b0mr8235438a91.52.1796589256138;
+        Sun, 06 Dec 2026 12:34:16 -0800 (PST)
+Return-Path: <tim.orling@konsulko.com>
+Received: from localhost ([2606:c800:6024:2000:f15b:d45f:b3e2:d8b4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b616632796sm5279767a91.1.2026.12.06.12.34.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 12:34:15 -0800 (PST)
+From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [scarthgap][PATCH 4/4] gcc: patch CVE-2026-115455
-Date: Sun,  6 Dec 2026 20:59:22 +0100
-Message-ID: <20261206195927.2977573-4-peter.marko@siemens.com>
-In-Reply-To: <20261206195927.2977573-1-peter.marko@siemens.com>
-References: <20261206195927.2977573-1-peter.marko@siemens.com>
+Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Tim Orling <tim.orling@konsulko.com>
+Subject: [PATCH] autoconf: PR bump due to reproducibility issues
+Date: Sun,  6 Dec 2026 12:33:22 -0800
+Message-ID: <20261206203411.1364493-1-tim.orling@konsulko.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 20:00:09 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252136
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 20:34:19 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252137
 Content-Type: text/plain; charset="utf-8"
 
-From: Peter Marko <peter.marko@siemens.com>
+The shared sstate holds an autoconf rpm from before "classes/package_rpm:
+disable rpmbuild's perllib provides generator", with duplicate perl
+Provides, and hash equivalence maps the fixed recipe to it. Change the
+output and invalidate hash equivalence so the rpm is rebuilt.
 
-Pick patch per [1].
-
-This patch is modified by resolving conflicts with [2].
-That patch should not ba backported as it would modify existin bahavior
-and the diff between the original and modified patch should be
-self-explanatory.
-
-[1] https://security-tracker.debian.org/tracker/CVE-2026-115455
-[2] https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=77687bc0e132cfc23adbd5b1763eb26698499f60
-
-AI-Generated: Github Copilot
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- meta/recipes-devtools/gcc/gcc-13.5.inc        |   1 +
- .../gcc/gcc/0032-CVE-2026-115455.patch        | 143 ++++++++++++++++++
- 2 files changed, 144 insertions(+)
- create mode 100644 meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch
+For "perl: generate module dependencies with perl.req" v2, whose
+reproducible selftest failed on autoconf's rpm [1]. AB build 5512, the
+5509 branch plus this patch, testing autoconf and automake only,
+passes [2]; 5509 without it failed [3].
 
-diff --git a/meta/recipes-devtools/gcc/gcc-13.5.inc b/meta/recipes-devtools/gcc/gcc-13.5.inc
-index bd1fafd5a56..52379bf8689 100644
---- a/meta/recipes-devtools/gcc/gcc-13.5.inc
-+++ b/meta/recipes-devtools/gcc/gcc-13.5.inc
-@@ -70,6 +70,7 @@ SRC_URI = "${BASEURI} \
-            file://0029-CVE-2026-125709.patch \
-            file://0030-CVE-2026-115456.patch \
-            file://0031-CVE-2026-114691.patch \
-+           file://0032-CVE-2026-115455.patch \
- "
- SRC_URI[sha256sum] = "ec3df0015ed01411f91f9a9cd5b4da3070eb1222b02fadf4133c30c090399855"
+[1] https://lore.kernel.org/openembedded-core/DNCN9K6K4Z50.2OQNDIWY4YBX0@bootlin.com/
+[2] https://autobuilder.yoctoproject.org/valkyrie/#/builders/37/builds/5512
+[3] https://autobuilder.yoctoproject.org/valkyrie/#/builders/37/builds/5509
+
+ meta/recipes-devtools/autoconf/autoconf_2.73.bb | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/meta/recipes-devtools/autoconf/autoconf_2.73.bb b/meta/recipes-devtools/autoconf/autoconf_2.73.bb
+index 227fd043cc..2d8100a42f 100644
+--- a/meta/recipes-devtools/autoconf/autoconf_2.73.bb
++++ b/meta/recipes-devtools/autoconf/autoconf_2.73.bb
+@@ -55,6 +55,10 @@ RDEPENDS:${PN} = "m4 \
+ 		 "
+ RDEPENDS:${PN}:class-native = "m4-native gnu-config-native hostperl-runtime-native"
  
-diff --git a/meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch b/meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch
-new file mode 100644
-index 00000000000..267d2aaab58
---- /dev/null
-+++ b/meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch
-@@ -0,0 +1,143 @@
-+From 5d419c69ce2e6b86d7da75f18736904885674219 Mon Sep 17 00:00:00 2001
-+From: Jonathan Wakely <jwakely@redhat.com>
-+Date: Thu, 1 Oct 2026 22:50:13 +0100
-+Subject: [PATCH] libstdc++: Fix stack corruption in std::bitset stream
-+ extraction [PR124370]
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
++# remove at next version upgrade or when output changes
++PR = "r1"
++HASHEQUIV_HASH_VERSION .= ".1"
 +
-+The __builtin_alloca argument didn't account for the size or alignment
-+of wide characters.
-+Replace __builtin_alloca with an array _CharT[small ? N : 1] which is
-+used for small, or a heap allocation otherwise.
-+
-+libstdc++-v3/ChangeLog:
-+
-+	PR libstdc++/124370
-+	* include/std/bitset (operator>>): Use array inside _Buffer
-+	instead of __builtin_alloca.
-+	* testsuite/20_util/bitset/io/input.cc: Suppress pedwarn about
-+	C++14 binary literal.
-+	* testsuite/20_util/bitset/io/wchar_t.cc: New test.
-+
-+Reviewed-by: Tomasz Kamiński <tkaminsk@redhat.com>
-+
-+CVE: CVE-2026-125709
-+Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=5d419c69ce2e6b86d7da75f18736904885674219]
-+
-+Backport adaptation:
-+Use _GLIBCXX17_CONSTEXPR for the new buffer conditionals to preserve
-+this branch's C++11/14 behavior without importing the broader constexpr-if
-+changes from 77687bc0e132cfc23adbd5b1763eb26698499f60.
-+
-+Signed-off-by: Peter Marko <peter.marko@siemens.com>
-+---
-+ libstdc++-v3/include/std/bitset               | 25 ++++++------
-+ .../testsuite/20_util/bitset/io/input.cc      |  2 +
-+ .../testsuite/20_util/bitset/io/wchar_t.cc    | 39 +++++++++++++++++++
-+ 3 files changed, 54 insertions(+), 12 deletions(-)
-+ create mode 100644 libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
-+
-+diff --git a/libstdc++-v3/include/std/bitset b/libstdc++-v3/include/std/bitset
-+index d581606e7dd..469c8da9ece 100644
-+--- a/libstdc++-v3/include/std/bitset
-++++ b/libstdc++-v3/include/std/bitset
-+@@ -1596,26 +1596,27 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+       typedef std::basic_istream<_CharT, _Traits>  __istream_type;
-+       typedef typename __istream_type::ios_base    __ios_base;
-+ 
-++      static const bool __use_local = _Nb * sizeof(_CharT) <= 256;
-++
-+       struct _Buffer
-+       {
-+-	static _GLIBCXX_CONSTEXPR bool _S_use_alloca() { return _Nb <= 256; }
-+-
-+-	explicit _Buffer(_CharT* __p) : _M_ptr(__p) { }
-++	_Buffer() : _M_ptr(_M_local)
-++	{
-++	  if _GLIBCXX17_CONSTEXPR (!__use_local)
-++	    _M_ptr = new _CharT[_Nb];
-++	}
-+ 
-+ 	~_Buffer()
-+ 	{
-+-	  if _GLIBCXX17_CONSTEXPR (!_S_use_alloca())
-++	  if _GLIBCXX17_CONSTEXPR (!__use_local)
-+ 	    delete[] _M_ptr;
-+ 	}
-+ 
-+-	_CharT* const _M_ptr;
-+-      };
-+-      _CharT* __ptr;
-+-      if _GLIBCXX17_CONSTEXPR (_Buffer::_S_use_alloca())
-+-	__ptr = (_CharT*)__builtin_alloca(_Nb);
-+-      else
-+-	__ptr = new _CharT[_Nb];
-+-      const _Buffer __buf(__ptr);
-++	_CharT* _M_ptr;
-++	_CharT _M_local[__use_local && _Nb != 0 ? _Nb : 1];
-++      } __buf;
-++
-++      _CharT* __ptr = __buf._M_ptr;
-+ 
-+       // _GLIBCXX_RESOLVE_LIB_DEFECTS
-+       // 303. Bitset input operator underspecified
-+diff --git a/libstdc++-v3/testsuite/20_util/bitset/io/input.cc b/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
-+index b0e301a42b1..a01e48cf284 100644
-+--- a/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
-++++ b/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
-+@@ -42,6 +42,8 @@ void test01()
-+   VERIFY( ss.rdstate() == ios_base::goodbit ); // LWG 3199
-+ }
-+ 
-++#pragma GCC diagnostic ignored "-Wc++14-extensions" // 0b literals
-++
-+ void
-+ test02()
-+ {
-+diff --git a/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc b/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
-+new file mode 100644
-+index 00000000000..6c7c496daa1
-+--- /dev/null
-++++ b/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
-+@@ -0,0 +1,39 @@
-++// { dg-do run }
-++
-++// C++98 23.3.5.3 bitset operators
-++
-++#include <bitset>
-++#include <sstream>
-++#include <testsuite_hooks.h>
-++
-++#pragma GCC diagnostic ignored "-Wc++14-extensions" // 0b literals
-++
-++// Bug 124370 - Out-of-bounds write for wistream >> bitset
-++void
-++test_pr124370()
-++{
-++  std::wistringstream input(L"10011011001101");
-++  std::bitset<10> b;
-++  input >> b;
-++  VERIFY( b == std::bitset<10>(0b1001101100) );
-++}
-++
-++// Round-trip through a wide stream.
-++template<int N>
-++void
-++test_round_trip()
-++{
-++  std::bitset<N> a(0b100110110011010101101010), b;
-++  std::wstringstream ss;
-++  ss << a;
-++  ss >> b;
-++  VERIFY( b == a );
-++}
-++
-++int main()
-++{
-++  test_pr124370();
-++  test_round_trip<0>();
-++  test_round_trip<24>();
-++  test_round_trip<1024>();
-++}
+ inherit autotools texinfo
+ 
+ PERL = "${USRBINPATH}/perl"
+
+base-commit: 752f65ac2a0dace2466feed9e55b919f9addfc46
+-- 
+2.47.3
+
