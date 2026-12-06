@@ -1,116 +1,146 @@
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9931.1796574153805675065
+Received: from aer-iport-2.cisco.com (aer-iport-2.cisco.com [173.38.203.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.176.1796580981324405413
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 08:22:33 -0800
+ Sun, 06 Dec 2026 10:16:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=aWgfBjCp;
- spf=pass (domain: konsulko.com, ip: 209.85.216.47, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso830043a91.1
-        for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 08:22:33 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=Acz6qkrx;
+ spf=pass (domain: cisco.com, ip: 173.38.203.52, mailfrom: dkelaiya@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796574153; x=1797178953; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NjlyPBCvNtjpUfAcjobV7TgY04oNJlLX4kXP6OcQgaU=;
-        b=aWgfBjCp3zdsHJNj8Qtbks/DoRDQhhb58ett0QV1rhLiDCxjVeWnqIrGx3Z4ue6Ub0
-         zqInVmiu6WJbz/1drR1xLn94V9af3KlmXCwsE2nCSOBj59ATKNfWZVcmouRWN0L64VqI
-         g+Hyu62H7Qo0YENwT5QG+fxNucN7kRJTZLz3A=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796574153; x=1797178953;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NjlyPBCvNtjpUfAcjobV7TgY04oNJlLX4kXP6OcQgaU=;
-        b=hZTmF9xaEz3rLP+NliZtITOz7OUOuOYroOaxG7VgXtP4uYeRH7fZvFW1v6nu8wE5Fc
-         nb2tLPxKfY5xI8XZ2dvNICGWby7Z3OsiJ18kgcmCFJN4oSbgqmnsSvZofKmBssxiqst6
-         x5ynNyd0Y4nvknKvFK9g46uP6GnvS7R2VIl09QUMHjHRKmzL96iXyLMIdar3priHxyBE
-         BxG+0voF6CFV9hExttXuuBeivmnIeCr3eDSQDTzKyPoWFCoREgSKU9Uw0aWLa7/NpAEz
-         sQVTgL4OX/lvJFYOtfPs6g1YBZhVpnqmWUcFIqq2g/4oRlAlkpyOxTV5JTZpNJlg9wJu
-         FM3w==
-X-Gm-Message-State: AB4q+uH9Vhy6TpXUm8jKSNBuIpfSXSsCn/GhpwxgjeEJbf3PaZUFUpr0
-	Gx2YILi7FrUe2Wvdju+AZxGWhrU/WVq2NetaS33yvllKQMwP/BX5Loq1VPe8jeuVISmkB/pdLtQ
-	JzXcv
-X-Gm-Gg: AZFdTZeeZ6kpUMKoTbJ8ccQ7jvc4dmeKcKl3fexMj0UySJ1fJUt13yGbF3uKx3mpIVw
-	HTRsxMdmYbTe3l6FGSX+K5EOlBCY2Q099Evth+LlLsedMFGsZwm4G+JQpxnt5n8pkawK6WElIoF
-	E8pQONQWw/TZgADKjwYEKAkUqwmZrc9IuwM6xB1IGkjZIe8Sv5//y5CTD753D0ehDhICBOfH8I6
-	V5YP81U0gDGvi4afCHgYgpaBO8ctfeiQRwmD8F7nfPDDGTMqikmuOu/L9TuNv/BYjIUcNZfnsZ+
-	ZMvTvTjPp82LDQbgIa+dSiE0EefCXU9SLiHk0XxVT4hRhjefWGtf65nm+9isW792HEkvIss5Lei
-	tAtCelVlXLICY+H55i40HaZ9EIfKX+GGrC98N+3VAPi1lLeRROuNE6YBC/0Z9BB1YjJbWqJ5fag
-	uHdx64QyJYwik1rMLtQ8thr+4rybwxLk9wDSAuYjnRGrlFsyIIC5dQr/yEsy9KxV8znutRNX/qF
-	veHNDXV657Zf0hk1JUdkn7jPEH/PSosTODxURqeoutvN33kaDgnbqP0Gq6qG/K6WJn4bMThhPk+
-	UqBhavzt7PLMTfbYyV4Ncdpd70zq26Nq2EXLyF4Rrsvi/fpYotHvYbS9NsRsbImfAYgbxX97bVW
-	oIhd3wL+yHe5wVlSIfrfMf55oRuQj9agxzVNFrQ==
-X-Received: by 2002:a17:90b:548d:b0:3b1:ba59:56a1 with SMTP id 98e67ed59e1d1-3b5e06bb494mr7357640a91.39.1796574153142;
-        Sun, 06 Dec 2026 08:22:33 -0800 (PST)
-Return-Path: <tim.orling@konsulko.com>
-Received: from localhost ([2606:c800:6024:2000:f15b:d45f:b3e2:d8b4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm18925023a91.8.2026.12.06.08.22.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:22:32 -0800 (PST)
-From: Tim Orling <tim.orling@konsulko.com>
+  d=cisco.com; i=@cisco.com; l=2732; q=dns/txt;
+  s=iport01; t=1796580981; x=1797790581;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=LUNKZW2YiavyHO76App5C6ly6KRHVD0RQpTV6bY7D/c=;
+  b=Acz6qkrx5bikdKS68FmKmnKmTZcFVVFKdQFrobcfPZejBFS4DM82eBAt
+   hh2UiFFK5CEtvmV53gadsLADTXSE4LUGI6JVBuPh2AzwC/vzGMVucYNI0
+   pRUzMam2z1bPR+aX2nOfkTBnFfVb3aXpWA78cVCu6JBWab1r9CfuU44Fc
+   HfvtMLq7fQ4viwV165uSisvFjZhlv+s2/iUEm/CYQXqOxaeKZ1tgFadNe
+   N6uSeV8/X+eCuYu3saakXhe9DsjgeLTsimKcW3G73y5SD37lO+OIdhUYt
+   UOhx2/Q5Oi5ILaF0X+ewUzarae1xCaKaHsVNVdA/PPOqFI+jlCtjbubnD
+   w==;
+X-CSE-ConnectionGUID: f01R2COAQpSRp6gb0/u43Q==
+X-CSE-MsgGUID: kZPzTSOjSPOPYPUPVFTdQA==
+X-IPAS-Result: =?us-ascii?q?A0BDAgBkpBVr/9JK/pA+HIJZgld1YENJk1wBgnCeLYF+D?=
+ =?us-ascii?q?wEBAQ89FAQBAYUFjiYCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBAQECA?=
+ =?us-ascii?q?QcFgQ4Thk8NkBU2ARgBLTBcRIMCAYJ0AxFJuXiCLIEBgykB3QcBCxQBgTiFQ?=
+ =?us-ascii?q?ognhXQnGxuBcoQJdoJhBIFGZYV5BIIigQyBcmSMD4s8SIEeA1ksAVUTDQoLB?=
+ =?us-ascii?q?wWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESgQNbgSsmXQEhgQaBdgKCUYIAA?=
+ =?us-ascii?q?gFGQQ4HRVMJJUMSRyQiCBIJARMaLAqBGjU8CSY/FQxnCxoFYQgCDQxyORAwH?=
+ =?us-ascii?q?CQvBRcmPBsHgQwnHRsXDgIoBhUhC4ELGgUHZhgNSBEsNxUZBD5uB5UagxgHU?=
+ =?us-ascii?q?zwrgSBdDjILkxKQJoIhgTWfXAoog3uMJZU7GjOEBIFXpRiZCIJZigSBLpZUh?=
+ =?us-ascii?q?GuBaDyBWXAVO4JnCQlBGQ+QPIUSgWmBXccoJzICOwIHAgcOAwuTaAEB?=
+IronPort-Data: A9a23:8AOXLqy8cdv2fb00Ts56t+cexyrEfRIJ4+MujC+fZmUNrF6WrkVUz
+ WZNWz2DO/bZa2CmeI0jO4iy/UlVsMDUy9M3QVNq/1hgHilAwSbn6Xt1DatR0we6dJCroJdPt
+ p1GAjX4BJlqCCKa/lH9aOWJQUBUjcmgXqD7BPPPJhd/TAplTDZJoR94kobVuKYw6TSCK13L4
+ 4KaT/H3Ygf/hWcuajxMscpvlTs21BjMkGJA1rABTagjUG/2zxE9EJ8ZLKetGHr0KqE8NvK6X
+ evK0Iai9Wrf+Ro3Yvv9+losWhRXKlJ6FVHmZkt+A8BOsDAbzsAB+vpT2M4nVKtio27hc+adZ
+ zl6ncfYpQ8BZsUgkQmGOvVSO3kW0aZuoNcrLZUj2CCe5xWuTpfi/xlhJE9uZLdC0cFeOHl1z
+ +RGJzpVKQ3f3NvjldpXSsE07igiBMDmJsYb/3pn1zycVadgSpHYSKKM7thdtNsyrpkSQbCEO
+ pZfNmYpNk2YC/FMEg9/5JYWkOSlgnD+YjRwo1OOrq1x6G/WpOB0+OaxYYKMIYbRLSlTtkWqn
+ nD6xEP7OSk9DO2n9AK73E6gv8aayEsXX6pXTtVU7MVChVSPxm0eFVsaSFG8oOL8gFS/UtRTA
+ 0YT/TYqrK50/0uuJvH0WxCoiHqFuAMAQd1WEv185Azl4rDV6AaQHGRCViNbZN0rnMs3QyE62
+ FiUmd/gGT1otvuSU3313rCMoDW/PCIYIWMPaWoPShEIy93iu50oyBXXQ9BuFaS4gtH4FXf32
+ T/ikcQlr7wel4sPkq68512C22PqrZnSRQlz7QLSNo640j5EiEeeT9TAwTDmATxode51knHpU
+ KA4pvWj
+IronPort-HdrOrdr: A9a23:GcsiiKhHHQ85ZaoRG7+S6QbBn3BQXuwji2hC6mlwRA09TyVXra
+ +TdZMgpHrJYVkqOU3I9ersBEDiewK/yXcK2+ks1N6ZNWGM0ldAR7sN0WKN+VHd8lXFh41g/J
+ YlVbRiA9vtClU/p8P77A6kV+sE+rC8gcSVbSO09QYKcemsAJsQiDtENg==
+X-Talos-CUID: 9a23:RiVWIG3HwRsR+YimSnJnGrxfFJh8SCf2617pO3SCEThmQuXSVAPLwfYx
+X-Talos-MUID: =?us-ascii?q?9a23=3AMoyGQwz3ogalp7GDIyZocziO7M2aqKecMFIxqrI?=
+ =?us-ascii?q?EgPGjDR1IBg+jogi7e6Zyfw=3D=3D?=
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,82,1794873600"; 
+   d="scan'208";a="64901323"
+Received: from aer-l-core-09.cisco.com ([144.254.74.210])
+  by aer-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 06 Dec 2026 18:16:17 +0000
+Received: from sjc-ads-5675.cisco.com (sjc-ads-5675.cisco.com [10.28.88.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aer-l-core-09.cisco.com (Postfix) with ESMTPS id 53D8A1800010B;
+	Sun,  6 Dec 2026 18:16:17 +0000 (GMT)
+Received: by sjc-ads-5675.cisco.com (Postfix, from userid 1887444)
+	id ED036CC1611; Sun,  6 Dec 2026 10:16:15 -0800 (PST)
+From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Hongxu Jia <hongxu.jia@windriver.com>,
-	Antonin Godard <antonin.godard@bootlin.com>,
+Cc: Alexander Kanavin <alex@linutronix.de>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
 	Richard Purdie <richard.purdie@linuxfoundation.org>,
-	Tim Orling <tim.orling@konsulko.com>
-Subject: [OE-core][scarthgap][PATCH] flac: fix compile failed on musl
-Date: Sun,  6 Dec 2026 08:22:11 -0800
-Message-ID: <20261206162230.2633082-1-tim.orling@konsulko.com>
-X-Mailer: git-send-email 2.47.3
+	Darsh Kelaiya <dkelaiya@cisco.com>
+Subject: [OE-core][blacksail][PATCH] acl: restore ptest
+Date: Sun,  6 Dec 2026 10:16:13 -0800
+Message-Id: <20261206181613.3316218-1-dkelaiya@cisco.com>
+X-Mailer: git-send-email 2.35.6
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-5675.cisco.com [10.28.88.189];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.28.88.189, sjc-ads-5675.cisco.com
+X-Outbound-Node: aer-l-core-09.cisco.com
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 16:22:38 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252125
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 18:16:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252126
 Content-Type: text/plain; charset="utf-8"
 
-From: Hongxu Jia <hongxu.jia@windriver.com>
+From: Alexander Kanavin <alex@linutronix.de>
 
-While not including security_flags.inc
+There was a regression in 2.4.0 version update where no tests were run anymore
+and that wasn't detected, as acl test harness (./run) returns a success code
+when passed in a bogus testcase name, and run-ptest then prints PASS: for it.
 
-$ echo "TCLIBC = 'musl'" >> conf/local.conf
-$ echo "MACHINE = 'qemux86'" >> conf/local.conf
-$ bitbake flac
-...
-| libtool: link: (cd .libs/libFLAC++-static.lax/libFLAC-static.a && i686-oe-linux-musl-gcc-arx
-"/buildarea5/hjia/oe-core/build/tmp/work/core2-32-oe-linux-musl/flac/1.5.0/build/src/libFLAC++/
-../libFLAC/.libs/libFLAC-static.a")
-| build/tmp/work/core2-32-oe-linux-musl/flac/1.5.0/recipe-sysroot-native/usr/bin/
-i686-oe-linux-musl/../../libexec/i686-oe-linux-musl/gcc/i686-oe-linux-musl/15.2.0/ld:
-.libs/metadata.o: in function `FLAC::Metadata::VorbisCo
-mment::set_comment(unsigned int, FLAC::Metadata::VorbisComment::Entry const&)':
-| /usr/src/debug/flac/1.5.0/src/libFLAC++/metadata.cpp:913:(.text+0x2032): undefined reference to `__stack_chk_fail_local'
-...
+Upstream has renamed tests from .test to .run, adjust accordingly.
 
-Refer [1], make gcc pass -lssp_nonshared to the linker whether
-including security_flags.inc or not
+Obtain a list of tests from final Makefile, as getting them from automake
+originals also silently returns nothing.
 
-[1] https://www.openwall.com/lists/musl/2018/09/11/2
+Add misc.run to the list of problematic tests as it now fails
+similarly to the other excluded tests.
 
-Signed-off-by: Hongxu Jia <hongxu.jia@windriver.com>
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 831fcbebf3ddbcf3b84eb9b0540cc9ac4d0b0635)
-Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+(cherry picked from commit ac4adf69751680b1f1d33c61631c76e2cc446e42)
+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 ---
- meta/recipes-multimedia/flac/flac_1.4.3.bb | 4 ++++
- 1 file changed, 4 insertions(+)
+ meta/recipes-support/attr/acl/run-ptest | 2 +-
+ meta/recipes-support/attr/acl_2.4.0.bb  | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/meta/recipes-multimedia/flac/flac_1.4.3.bb b/meta/recipes-multimedia/flac/flac_1.4.3.bb
-index 87b67bee1f..304fcc3ba9 100644
---- a/meta/recipes-multimedia/flac/flac_1.4.3.bb
-+++ b/meta/recipes-multimedia/flac/flac_1.4.3.bb
-@@ -24,6 +24,10 @@ EXTRA_OECONF = "--disable-oggtest \
-                 ac_cv_prog_NASM="" \
-                 "
+diff --git a/meta/recipes-support/attr/acl/run-ptest b/meta/recipes-support/attr/acl/run-ptest
+index f28d8c1212..88dae09fbd 100644
+--- a/meta/recipes-support/attr/acl/run-ptest
++++ b/meta/recipes-support/attr/acl/run-ptest
+@@ -4,7 +4,7 @@ failed=0
+ all=0
  
-+# /usr/src/debug/flac/1.5.0/src/libFLAC++/metadata.cpp:913:
-+# (.text+0x2032): undefined reference to `__stack_chk_fail_local'
-+LDFLAGS:append:libc-musl = " -lssp_nonshared"
-+
- PACKAGECONFIG ??= " \
-     ogg \
- "
+ 
+-for f in *.test; do
++for f in *.run; do
+     LD_PRELOAD=$(pwd)/libtestlookup.so ./run $f
+     case "$?" in
+         0)
+diff --git a/meta/recipes-support/attr/acl_2.4.0.bb b/meta/recipes-support/attr/acl_2.4.0.bb
+index d470989acc..a257542185 100644
+--- a/meta/recipes-support/attr/acl_2.4.0.bb
++++ b/meta/recipes-support/attr/acl_2.4.0.bb
+@@ -37,16 +37,16 @@ do_install_ptest() {
+         install -m644 ${S}/test/*.acl ${D}${PTEST_PATH}/
+ 
+         # Install the tests
+-        for t in $(makefile-getvar ${S}/test/Makemodule.am TESTS); do
++        for t in $(makefile-getvar ${B}/Makefile TESTS); do
+                 install -m644 ${S}/$t ${D}${PTEST_PATH}/
+         done
+         # Remove the tests that are expected to fail (they need a NFS server configured)
+-        for t in $(makefile-getvar ${S}/test/Makemodule.am XFAIL_TESTS); do
++        for t in $(makefile-getvar ${B}/Makefile XFAIL_TESTS); do
+                 rm ${D}${PTEST_PATH}/$(basename $t)
+         done
+         # These tests need a very specific user/group setup
+         # (https://savannah.nongnu.org/bugs/index.php?66927)
+-        rm -f ${D}${PTEST_PATH}/getfacl.test ${D}${PTEST_PATH}/permissions.test ${D}${PTEST_PATH}/restore.test ${D}${PTEST_PATH}/setfacl.test
++        rm -f ${D}${PTEST_PATH}/getfacl.run ${D}${PTEST_PATH}/misc.run ${D}${PTEST_PATH}/permissions.run ${D}${PTEST_PATH}/restore.run ${D}${PTEST_PATH}/setfacl.run
+ 
+         ${B}/libtool --mode=install install ${B}/libtestlookup.la ${D}${PTEST_PATH}/
+         rm -f ${D}${PTEST_PATH}/*.la
 -- 
-2.47.3
-
+2.35.6
