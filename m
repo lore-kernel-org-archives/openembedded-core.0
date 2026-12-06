@@ -1,99 +1,116 @@
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5276.1796551071124740765
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9931.1796574153805675065
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 01:57:51 -0800
+ Sun, 06 Dec 2026 08:22:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=F7MqfZ7M;
- spf=pass (domain: gmail.com, ip: 209.85.167.51, mailfrom: eli.gavril@gmail.com)
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so122009e87.3
-        for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 01:57:50 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=aWgfBjCp;
+ spf=pass (domain: konsulko.com, ip: 209.85.216.47, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso830043a91.1
+        for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 08:22:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796551069; x=1797155869; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796574153; x=1797178953; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZsXmGmEbIe2cW6ysfUjVsMAUwj2zrarTxwUFI3HbNlY=;
-        b=F7MqfZ7M2PtbGdHiBGU/ZgfoNxvUhxt9ykKQJAi3MOPFd4+tNKGinqh45XdE32AJlr
-         0ZRZXf3AwmapyJM/m9DLjMdsKsLRM3VTs4wCmsiJNNITZCLuGVFxQEmTwY99v1UxT352
-         HHDiOgir11UnZxZ9UW/S7YMSn2CeQVkJ6yZHy16FB0RyxLj8iTVsmEnEPc11LQlqcFUg
-         Ye+IrVKT00s92QZ1HCR53yhXeUnxleNN/3EP+T8VxiJHVQmvg9o4VRuweiBN8X84SZQq
-         GKd/FVGnUujS8imeGayT9tMdhkWou6pXmxNX2Ux90un0mHShhqf1cBLk3F9kFWHasE+q
-         HdVg==
+        bh=NjlyPBCvNtjpUfAcjobV7TgY04oNJlLX4kXP6OcQgaU=;
+        b=aWgfBjCp3zdsHJNj8Qtbks/DoRDQhhb58ett0QV1rhLiDCxjVeWnqIrGx3Z4ue6Ub0
+         zqInVmiu6WJbz/1drR1xLn94V9af3KlmXCwsE2nCSOBj59ATKNfWZVcmouRWN0L64VqI
+         g+Hyu62H7Qo0YENwT5QG+fxNucN7kRJTZLz3A=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796551069; x=1797155869;
+        d=1e100.net; s=20260707; t=1796574153; x=1797178953;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZsXmGmEbIe2cW6ysfUjVsMAUwj2zrarTxwUFI3HbNlY=;
-        b=foGVXhJl38CVafH+tdJAl8XefDjAOHSc9ciyzSbGKa23pjbADfSmtWHtsIa0BAu/zY
-         lD/3tZOa56cgrR5bi7yY8v10tLcUE8THljnWWyMRIU5lBHhvniOYUzqfI6YOTbsvcIea
-         GBzQnv1Qt9urYfKAZ8nj79HVkGCKWfJvUxwKauVnr7rZf6m5oteYHOONQnd1fSsbbfkF
-         D0Yh3S35+SJ4tAaLjZQayKBkf3TbP4DcA1Oz6Bui9xr2cbeYJP7lCrXty8/zAQE37DVU
-         s88U5Eyb5TP9XPeHd8i3r/wtKK6/DQ8xwOYJLZcNw2csu9hDvFm5pU4SYoN1SzyyZWSZ
-         hGYA==
-X-Gm-Message-State: AB4q+uFO56V2jnphywmpmluOtDV0Ru18kfZXaPeswg7+DCgVT4ez8/6T
-	Wmud+lVJ8Je5zwtg+fPdcPcsZncwSkXPPheHZdiQ4lTzRTzPWPFnBaZzbSqwZTL6a1o=
-X-Gm-Gg: AZFdTZdyDx7Cw/f2dPcWDvP3X3YHkjL6MyrTjSvZme5br1zKbW4LXEybiU3aSFL3O3+
-	B4k+w4lPJgNpE7WIKCCut2/m4zE9EPcLXlvfmZCmhQFhKFzSxsOsWGy7ybX+8wjrDkO/81NlOIr
-	vYRD9+cIoOZg2WphLU9uGOT68drzAzt+2QNdOxRPY3jVV6aE1HLUjjTClJ2VJXS+r9HC1Q/t2Z8
-	23Uu1B4SxFnhJGV9k6zHL8h9JzkkWN6+uESGNSyQ0DA/HSxVieLXqAr9glLTiFhHps/UW8TXUUv
-	qX3XlO8co6QpTTmEguV+5pLksmJoh6+Enz6Teb1jnKd6vwdJUEdawUqQG6oHnc/GXlY/Azc2bgs
-	vzHDzKnPMRLtocIhpggwGPjb/P/aCwtF5Nu90oKtSnQX1qti0M10HuTqV+OSWZuz/yZrLHc1ejB
-	ohofitpjCM3CakJ8t+NBsMf0xauo+aS7MEg7Cuyv6M3wk9PvuJAJFxYt8NVLzw31j0URmLUTGjA
-	CfO8HXlhvfwCGi811PjzrY30Py05L2p9pfYv5hFO3OqhjD7ZG+x5psTm1ZCLRY5v1yY2K2WIb3j
-	+CV+5c8WGo3Z/p7e+KMu3WZQq1u/gjxfyN010MPBmpw=
-X-Received: by 2002:a05:600c:1da5:b0:4bb:e1df:7a91 with SMTP id 5b1f17b1804b1-4bbeb6cacafmr155320925e9.3.1796550569841;
-        Sun, 06 Dec 2026 01:49:29 -0800 (PST)
-Return-Path: <eli.gavril@gmail.com>
-Received: from localhost.localdomain ([104.30.183.196])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25ce51sm194601485e9.5.2026.12.06.01.49.28
+        bh=NjlyPBCvNtjpUfAcjobV7TgY04oNJlLX4kXP6OcQgaU=;
+        b=hZTmF9xaEz3rLP+NliZtITOz7OUOuOYroOaxG7VgXtP4uYeRH7fZvFW1v6nu8wE5Fc
+         nb2tLPxKfY5xI8XZ2dvNICGWby7Z3OsiJ18kgcmCFJN4oSbgqmnsSvZofKmBssxiqst6
+         x5ynNyd0Y4nvknKvFK9g46uP6GnvS7R2VIl09QUMHjHRKmzL96iXyLMIdar3priHxyBE
+         BxG+0voF6CFV9hExttXuuBeivmnIeCr3eDSQDTzKyPoWFCoREgSKU9Uw0aWLa7/NpAEz
+         sQVTgL4OX/lvJFYOtfPs6g1YBZhVpnqmWUcFIqq2g/4oRlAlkpyOxTV5JTZpNJlg9wJu
+         FM3w==
+X-Gm-Message-State: AB4q+uH9Vhy6TpXUm8jKSNBuIpfSXSsCn/GhpwxgjeEJbf3PaZUFUpr0
+	Gx2YILi7FrUe2Wvdju+AZxGWhrU/WVq2NetaS33yvllKQMwP/BX5Loq1VPe8jeuVISmkB/pdLtQ
+	JzXcv
+X-Gm-Gg: AZFdTZeeZ6kpUMKoTbJ8ccQ7jvc4dmeKcKl3fexMj0UySJ1fJUt13yGbF3uKx3mpIVw
+	HTRsxMdmYbTe3l6FGSX+K5EOlBCY2Q099Evth+LlLsedMFGsZwm4G+JQpxnt5n8pkawK6WElIoF
+	E8pQONQWw/TZgADKjwYEKAkUqwmZrc9IuwM6xB1IGkjZIe8Sv5//y5CTD753D0ehDhICBOfH8I6
+	V5YP81U0gDGvi4afCHgYgpaBO8ctfeiQRwmD8F7nfPDDGTMqikmuOu/L9TuNv/BYjIUcNZfnsZ+
+	ZMvTvTjPp82LDQbgIa+dSiE0EefCXU9SLiHk0XxVT4hRhjefWGtf65nm+9isW792HEkvIss5Lei
+	tAtCelVlXLICY+H55i40HaZ9EIfKX+GGrC98N+3VAPi1lLeRROuNE6YBC/0Z9BB1YjJbWqJ5fag
+	uHdx64QyJYwik1rMLtQ8thr+4rybwxLk9wDSAuYjnRGrlFsyIIC5dQr/yEsy9KxV8znutRNX/qF
+	veHNDXV657Zf0hk1JUdkn7jPEH/PSosTODxURqeoutvN33kaDgnbqP0Gq6qG/K6WJn4bMThhPk+
+	UqBhavzt7PLMTfbYyV4Ncdpd70zq26Nq2EXLyF4Rrsvi/fpYotHvYbS9NsRsbImfAYgbxX97bVW
+	oIhd3wL+yHe5wVlSIfrfMf55oRuQj9agxzVNFrQ==
+X-Received: by 2002:a17:90b:548d:b0:3b1:ba59:56a1 with SMTP id 98e67ed59e1d1-3b5e06bb494mr7357640a91.39.1796574153142;
+        Sun, 06 Dec 2026 08:22:33 -0800 (PST)
+Return-Path: <tim.orling@konsulko.com>
+Received: from localhost ([2606:c800:6024:2000:f15b:d45f:b3e2:d8b4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm18925023a91.8.2026.12.06.08.22.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 01:49:29 -0800 (PST)
-From: Eli Gavril <eli.gavril@gmail.com>
+        Sun, 06 Dec 2026 08:22:32 -0800 (PST)
+From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
-Cc: paul@pbarker.dev,
-	thejas.raj@windriver.com
-Subject: [PATCH] ppp: Build without OpenSSL by default
-Date: Sun,  6 Dec 2026 11:49:27 +0200
-Message-ID: <20261206094927.310541-1-eli.gavril@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Hongxu Jia <hongxu.jia@windriver.com>,
+	Antonin Godard <antonin.godard@bootlin.com>,
+	Richard Purdie <richard.purdie@linuxfoundation.org>,
+	Tim Orling <tim.orling@konsulko.com>
+Subject: [OE-core][scarthgap][PATCH] flac: fix compile failed on musl
+Date: Sun,  6 Dec 2026 08:22:11 -0800
+Message-ID: <20261206162230.2633082-1-tim.orling@konsulko.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 14:46:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252124
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 16:22:38 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252125
 Content-Type: text/plain; charset="utf-8"
 
-Since openssl stopped building its legacy provider by default, pppd
-built with OpenSSL exits at startup because it cannot load the provider.
+From: Hongxu Jia <hongxu.jia@windriver.com>
 
-Build ppp without OpenSSL by default. This disables only EAP-TLS and
-PEAP; to keep them, enable ppp's openssl PACKAGECONFIG and openssl's
-legacy PACKAGECONFIG.
+While not including security_flags.inc
 
-[YOCTO #16538]
+$ echo "TCLIBC = 'musl'" >> conf/local.conf
+$ echo "MACHINE = 'qemux86'" >> conf/local.conf
+$ bitbake flac
+...
+| libtool: link: (cd .libs/libFLAC++-static.lax/libFLAC-static.a && i686-oe-linux-musl-gcc-arx
+"/buildarea5/hjia/oe-core/build/tmp/work/core2-32-oe-linux-musl/flac/1.5.0/build/src/libFLAC++/
+../libFLAC/.libs/libFLAC-static.a")
+| build/tmp/work/core2-32-oe-linux-musl/flac/1.5.0/recipe-sysroot-native/usr/bin/
+i686-oe-linux-musl/../../libexec/i686-oe-linux-musl/gcc/i686-oe-linux-musl/15.2.0/ld:
+.libs/metadata.o: in function `FLAC::Metadata::VorbisCo
+mment::set_comment(unsigned int, FLAC::Metadata::VorbisComment::Entry const&)':
+| /usr/src/debug/flac/1.5.0/src/libFLAC++/metadata.cpp:913:(.text+0x2032): undefined reference to `__stack_chk_fail_local'
+...
 
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Eli Gavril <eli.gavril@gmail.com>
+Refer [1], make gcc pass -lssp_nonshared to the linker whether
+including security_flags.inc or not
+
+[1] https://www.openwall.com/lists/musl/2018/09/11/2
+
+Signed-off-by: Hongxu Jia <hongxu.jia@windriver.com>
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 831fcbebf3ddbcf3b84eb9b0540cc9ac4d0b0635)
+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- meta/recipes-connectivity/ppp/ppp_2.5.5.bb | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ meta/recipes-multimedia/flac/flac_1.4.3.bb | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/meta/recipes-connectivity/ppp/ppp_2.5.5.bb b/meta/recipes-connectivity/ppp/ppp_2.5.5.bb
-index 4a21b94907..2e42dd742b 100644
---- a/meta/recipes-connectivity/ppp/ppp_2.5.5.bb
-+++ b/meta/recipes-connectivity/ppp/ppp_2.5.5.bb
-@@ -29,9 +29,9 @@ SRC_URI[sha256sum] = "0ebbcfef906d16cfbb9cbdd19c0d92aa3df2fd8fdd29731f614c58d16a
+diff --git a/meta/recipes-multimedia/flac/flac_1.4.3.bb b/meta/recipes-multimedia/flac/flac_1.4.3.bb
+index 87b67bee1f..304fcc3ba9 100644
+--- a/meta/recipes-multimedia/flac/flac_1.4.3.bb
++++ b/meta/recipes-multimedia/flac/flac_1.4.3.bb
+@@ -24,6 +24,10 @@ EXTRA_OECONF = "--disable-oggtest \
+                 ac_cv_prog_NASM="" \
+                 "
  
- inherit autotools pkgconfig systemd
- 
--PACKAGECONFIG = "${@bb.utils.filter('DISTRO_FEATURES', 'pam', d)} openssl"
-+PACKAGECONFIG = "${@bb.utils.filter('DISTRO_FEATURES', 'pam', d)}"
- PACKAGECONFIG[pam] = "--with-pam=yes,--with-pam=no,libpam"
--PACKAGECONFIG[openssl] = "--with-openssl=yes,--with-openssl=no,openssl"
-+PACKAGECONFIG[openssl] = "--with-openssl=yes,--with-openssl=no --disable-eaptls --disable-peap,openssl"
- PACKAGECONFIG[multilink] = "--enable-multilink,--disable-multilink"
- 
- do_install:append () {
++# /usr/src/debug/flac/1.5.0/src/libFLAC++/metadata.cpp:913:
++# (.text+0x2032): undefined reference to `__stack_chk_fail_local'
++LDFLAGS:append:libc-musl = " -lssp_nonshared"
++
+ PACKAGECONFIG ??= " \
+     ogg \
+ "
 -- 
-2.43.0
+2.47.3
 
