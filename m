@@ -1,28 +1,28 @@
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1956.1796587189170825118
+Received: from mta-65-228.siemens.flowmailer.net (mta-65-228.siemens.flowmailer.net [185.136.65.228])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1961.1796587196123727736
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 11:59:49 -0800
+ Sun, 06 Dec 2026 11:59:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=Iz64hypE;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.225, mailfrom: fm-256628-20261206195947087b2cdb7400020741-0n_kp_@rts-flowmailer.siemens.com)
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 20261206195947087b2cdb7400020741
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=eLdhu+Hf;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.228, mailfrom: fm-256628-20261206195954d85dc2f78b00020787-wgam03@rts-flowmailer.siemens.com)
+Received: by mta-65-228.siemens.flowmailer.net with ESMTPSA id 20261206195954d85dc2f78b00020787
         for <openembedded-core@lists.openembedded.org>;
-        Sun, 06 Dec 2026 20:59:47 +0100
+        Sun, 06 Dec 2026 20:59:54 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=peter.marko@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=IcKl99PBDXqHp9xQ3745txMUmFw4VusxHaSpejcNjuU=;
- b=Iz64hypEvEw7VCqRRjvrrNkqBruj2WhPvQbAF8m+tTfx6RcEAtq4OpLjhfcywL1ua69vCF
- EyWJI5QoH+fV+zWq9B4cyutro0YHmtD4NU8Wn9Elo7cNWdQwWLdRsDUzzhvVxO8Xvut+1XtX
- nMmXg4M8oDmV4gpybZVH/r77SrBq42Lf9rZkRSoce8aFVOo+tlETRH5uD0zUSmLocXIsQWAM
- Jlk60Q7/OItK85ftcgu0oIRrDlO4Hn3HrPiFeVrRwMItX3//VL4rOaAYeZl2vU1ZRIS0a3+V
- kPWL0Hs5DgbV3ZVz+IAcePW2vVy2+7JmrZ8XVBW2AA5himGw7T/T8Trw==;
+ bh=MuUYmPFRTFTXX6JVZ6owWtOv3fsbNUNFfZwJ0upOnAE=;
+ b=eLdhu+HfWvupqYoGwIRJw7LpO0nM7+DrcRGhO89fFIzysy2+m9Z1pJrVWbVxZX0eOAciM1
+ MZU2tPYa6OzK2mXXSWfPHvBzRNIBUigk7ytzq98FtAIWRJ9CxqbJ9UZvVMeuJiQ0AEb2z8IX
+ D7LnM8ljNbIEoUzbNOhl+x1DxmArnBZPcrce1NBSoKalQi0bq+QjVg54ubVyfHgPJKBImRzz
+ ZdJWFVMN7g0h0jlROlC9hls18mo4SLQrRBTdu7arSXqINW/c24Pdz/sUASTcZez3MN9IV7z+
+ xusDAZSRDNGXuRcH1+MZyFbxVqbqytaKppIrrVidd9/XoqfhlMQQc6JA==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [scarthgap][PATCH 2/4] gcc: patch CVE-2026-115456
-Date: Sun,  6 Dec 2026 20:59:20 +0100
-Message-ID: <20261206195927.2977573-2-peter.marko@siemens.com>
+Subject: [scarthgap][PATCH 3/4] gcc: patch CVE-2026-114691
+Date: Sun,  6 Dec 2026 20:59:21 +0100
+Message-ID: <20261206195927.2977573-3-peter.marko@siemens.com>
 In-Reply-To: <20261206195927.2977573-1-peter.marko@siemens.com>
 References: <20261206195927.2977573-1-peter.marko@siemens.com>
 MIME-Version: 1.0
@@ -31,179 +31,325 @@ X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 19:59:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252134
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252135
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
 
 Pick patch per [1].
 
-[1] https://security-tracker.debian.org/tracker/CVE-2026-115456
+The patch is modified by leaving out a hunk adapting code not yet
+available on 13.5 branch and adding C++>=23 feature in [2].
+
+[1] https://security-tracker.debian.org/tracker/CVE-2026-114691
+[2] https://gcc.gnu.org/cgit/gcc/patch/?id=b281e13ecad12d07209924a7282c53be3a1c3774
 
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
  meta/recipes-devtools/gcc/gcc-13.5.inc        |   1 +
- .../gcc/gcc/0030-CVE-2026-115456.patch        | 142 ++++++++++++++++++
- 2 files changed, 143 insertions(+)
- create mode 100644 meta/recipes-devtools/gcc/gcc/0030-CVE-2026-115456.patch
+ .../gcc/gcc/0031-CVE-2026-114691.patch        | 284 ++++++++++++++++++
+ 2 files changed, 285 insertions(+)
+ create mode 100644 meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch
 
 diff --git a/meta/recipes-devtools/gcc/gcc-13.5.inc b/meta/recipes-devtools/gcc/gcc-13.5.inc
-index 3a61f42d672..81dcb16d725 100644
+index 81dcb16d725..bd1fafd5a56 100644
 --- a/meta/recipes-devtools/gcc/gcc-13.5.inc
 +++ b/meta/recipes-devtools/gcc/gcc-13.5.inc
-@@ -68,6 +68,7 @@ SRC_URI = "${BASEURI} \
-            file://0027-Fix-gcc-vect-module-testcases.patch \
+@@ -69,6 +69,7 @@ SRC_URI = "${BASEURI} \
             file://0028-CVE-2026-102010.patch \
             file://0029-CVE-2026-125709.patch \
-+           file://0030-CVE-2026-115456.patch \
+            file://0030-CVE-2026-115456.patch \
++           file://0031-CVE-2026-114691.patch \
  "
  SRC_URI[sha256sum] = "ec3df0015ed01411f91f9a9cd5b4da3070eb1222b02fadf4133c30c090399855"
  
-diff --git a/meta/recipes-devtools/gcc/gcc/0030-CVE-2026-115456.patch b/meta/recipes-devtools/gcc/gcc/0030-CVE-2026-115456.patch
+diff --git a/meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch b/meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch
 new file mode 100644
-index 00000000000..06e2eea53b0
+index 00000000000..612fb8aa45e
 --- /dev/null
-+++ b/meta/recipes-devtools/gcc/gcc/0030-CVE-2026-115456.patch
-@@ -0,0 +1,142 @@
-+From f69969225a091c2dc6c70f0cf2a43cca1ec25318 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch
+@@ -0,0 +1,284 @@
++From 2ab9ded76e8714b1654260ac68a815c20567cc09 Mon Sep 17 00:00:00 2001
 +From: Jonathan Wakely <jwakely@redhat.com>
-+Date: Thu, 1 Oct 2026 17:39:33 +0100
-+Subject: [PATCH] libstdc++: Fix std::from_chars to not read past end of input
-+ [PR127666]
++Date: Mon, 26 Oct 2026 17:21:01 +0000
++Subject: [PATCH] libstdc++: Fix overflow in std::vector<bool> constructors
++ (CVE-2026-114691)
 +MIME-Version: 1.0
 +Content-Type: text/plain; charset=UTF-8
 +Content-Transfer-Encoding: 8bit
 +
-+The bug report points out one out-of-bounds read and the second was
-+found by an LLM. The testcase was generated by an LLM. The code fixes
-+are artisanal handwritten code.
++Some std::vector<bool> constructors pass a user-provided size (or a
++distance derived from user-provided range) to the _S_nword function
++which does addition to find the number of words (of type unsigned long)
++that are needed for that number of bits. If the size is close to
++SIZE_MAX the addition wraps to zero and the number of words needed is
++incorrect.
 +
-+Assisted-by: LLM
++This adds a new function for initializing from user-provided sizes which
++checks against max_size() so that out-of-range values are rejected
++before any call to _S_nword.
++
++The new function rejects negative values as well as large ones. For an
++invalid range the result of ranges::distance or std::distance could be a
++very large negative value that would become smaller than max_size() when
++converted to size_t. This detects some invalid inputs (last before
++first) at minimal cost.
 +
 +libstdc++-v3/ChangeLog:
 +
-+	PR libstdc++/127666
-+	* src/c++17/floating_from_chars.cc (pattern): Avoid reading past
-+	the end of the input. Remove unused variable.
-+	* testsuite/20_util/from_chars/127666.cc: New test.
++	* include/bits/stl_bvector.h (_M_check_and_initialize): New
++	function.
++	(vector(size_type, const bool&, const allocator_type&))
++	(vector(from_range_t, R&&, const Alloc&))
++	(_M_initialize_dispatch, _M_initialize_range): Use new function
++	instead of _M_initialize.
++	(_M_initialize): Add debug assertion.
++	* testsuite/23_containers/vector/bool/prX.cc: New test.
 +
 +Reviewed-by: Tomasz Kamiński <tkaminsk@redhat.com>
-+(cherry picked from commit 524847fec983eaedca147840ce46fcbb0cd38952)
 +
-+CVE: CVE-2026-115456
-+Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=f69969225a091c2dc6c70f0cf2a43cca1ec25318]
++(cherry picked from commit 2fd8866591b5aea7098835f80ab7e176382175ae)
++
++CVE: CVE-2026-114691
++Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=2ab9ded76e8714b1654260ac68a815c20567cc09]
 +Signed-off-by: Peter Marko <peter.marko@siemens.com>
 +---
-+ libstdc++-v3/src/c++17/floating_from_chars.cc |  9 ++-
-+ .../testsuite/20_util/from_chars/127666.cc    | 70 +++++++++++++++++++
-+ 2 files changed, 76 insertions(+), 3 deletions(-)
-+ create mode 100644 libstdc++-v3/testsuite/20_util/from_chars/127666.cc
++ libstdc++-v3/include/bits/stl_bvector.h       |  22 ++-
++ .../23_containers/vector/bool/prX.cc          | 160 ++++++++++++++++++
++ 2 files changed, 178 insertions(+), 4 deletions(-)
++ create mode 100644 libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
 +
-+diff --git a/libstdc++-v3/src/c++17/floating_from_chars.cc b/libstdc++-v3/src/c++17/floating_from_chars.cc
-+index ed434b39528..c28fc9a459e 100644
-+--- a/libstdc++-v3/src/c++17/floating_from_chars.cc
-++++ b/libstdc++-v3/src/c++17/floating_from_chars.cc
-+@@ -452,13 +452,16 @@ namespace
-+     // fmt has the value of one of the enumerators of chars_format.
-+     __glibcxx_assert(valid_fmt(fmt));
++diff --git a/libstdc++-v3/include/bits/stl_bvector.h b/libstdc++-v3/include/bits/stl_bvector.h
++index f190d1be5ce..24e5e7bf042 100644
++--- a/libstdc++-v3/include/bits/stl_bvector.h
+++++ b/libstdc++-v3/include/bits/stl_bvector.h
++@@ -709,6 +709,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++       { _M_impl._M_move_data(std::move(__x._M_impl)); }
++ #endif
 + 
-+-    string_view res;
-+-
-++    // Fail if the input is empty or starts with '+'
-+     if (first == last || *first == '+') [[unlikely]]
-+ 	return nullptr;
-+ 
-+     const int neg = (*first == '-');
-+ 
-++    // Fail if the input consists of a lone '-'
-++    if (first + neg == last)
-++      return nullptr;
-++
-+     if (std::memchr("iInN", (unsigned char)first[neg], 4))
+++      // Caller must ensure the addition won't overflow.
++       _GLIBCXX_CONSTEXPR
++       static size_t
++       _S_nword(size_t __n)
++@@ -801,7 +802,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++ #endif
++       : _Base(__a)
 +       {
-+ 	ptrdiff_t len = last - first;
-+@@ -490,7 +493,7 @@ namespace
-+ 	else // Only need 4 chars for "-NAN"
-+ 	  len = neg + 3;
++-	_M_initialize(__n);
+++	_M_check_and_initialize(__n);
++ 	_M_initialize_value(__value);
++       }
 + 
-+-	buf.assign(first, 0, len);
-++	buf.assign(first, len);
-+ 	// prevent make_result correcting for "0x"
-+ 	fmt = chars_format::general;
-+ 	return buf.c_str();
-+diff --git a/libstdc++-v3/testsuite/20_util/from_chars/127666.cc b/libstdc++-v3/testsuite/20_util/from_chars/127666.cc
++@@ -1348,6 +1349,9 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++       void
++       _M_initialize(size_type __n)
++       {
+++	// Caller must ensure this, to avoid overflow in _S_nword.
+++	_GLIBCXX_DEBUG_ASSERT(__n <= (size_t)-_S_word_bit);
+++
++ 	if (__n)
++ 	  {
++ 	    _Bit_pointer __q = this->_M_allocate(__n);
++@@ -1358,6 +1362,17 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++ 	  }
++       }
++ 
+++      template<typename _SizeT>
+++	_GLIBCXX20_CONSTEXPR
+++	void
+++	_M_check_and_initialize(_SizeT __n)
+++	{
+++	  if (__n > max_size() || __n < 0)
+++	    __throw_length_error(
+++	      __N("Cannot create std::vector<bool> larger than max_size()"));
+++	  _M_initialize(static_cast<size_type>(__n));
+++	}
+++
++       _GLIBCXX20_CONSTEXPR
++       void
++       _M_initialize_value(bool __x) _GLIBCXX_NOEXCEPT
++@@ -1383,7 +1398,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++ 	void
++ 	_M_initialize_dispatch(_Integer __n, _Integer __x, __true_type)
++ 	{
++-	  _M_initialize(static_cast<size_type>(__n));
+++	  _M_check_and_initialize(static_cast<size_type>(__n));
++ 	  _M_initialize_value(__x);
++ 	}
++ 
++@@ -1411,8 +1426,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++ 	_M_initialize_range(_ForwardIterator __first, _ForwardIterator __last,
++ 			    std::forward_iterator_tag)
++ 	{
++-	  const size_type __n = std::distance(__first, __last);
++-	  _M_initialize(__n);
+++	  _M_check_and_initialize(std::distance(__first, __last));
++ 	  std::copy(__first, __last, begin());
++ 	}
++ 
++diff --git a/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc b/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
 +new file mode 100644
-+index 00000000000..25989f2cfee
++index 00000000000..bc97b9bfde5
 +--- /dev/null
-++++ b/libstdc++-v3/testsuite/20_util/from_chars/127666.cc
-+@@ -0,0 +1,70 @@
-++// { dg-do run { target c++17 } }
-++// { dg-require-effective-target mmap }
-++// { dg-require-effective-target sysconf }
-++// { dg-add-options ieee }
-++// { dg-additional-options "-DSKIP_LONG_DOUBLE" { target aarch64-*-rtems* aarch64-*-vxworks* x86_64-*-vxworks* } }
+++++ b/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
++@@ -0,0 +1,160 @@
+++// { dg-do run }
 ++
-++// Bug 127666
-++// std::from_chars(first, last, long double&) reads past 'last' for "inf"/"nan"
-++
-++#include <charconv>
-++#include <string_view>
-++#include <cstring>
-++#include <sys/mman.h>
-++#include <unistd.h>
+++#include <vector>
+++#include <ranges>
+++#include <stdexcept>
 ++#include <testsuite_hooks.h>
 ++
-++using namespace std::string_view_literals;
-++
-++// One past the last writable byte; the guard page starts here, so reading
-++// at or beyond this address faults.
-++static char* buf_end;
-++
-++template<typename T>
-++void
-++check(std::string_view input, std::errc ec, std::size_t len)
+++static void
+++test_n_element_ctor()
 ++{
-++  // Position the input against the guard page so an over-read faults.
-++  char* const first = buf_end - input.size();
-++  std::memcpy(first, input.data(), input.size());
-++  T value = 1;
-++  auto res = std::from_chars(first, buf_end, value);
-++  VERIFY( res.ec == ec );
-++  VERIFY( res.ptr == first + len );
+++  try {
+++    std::vector<bool> v(-15, true);
+++    VERIFY(false);
+++  } catch (const std::length_error&) {
+++  }
 ++}
 ++
-++template<typename T>
-++void
-++test_type()
+++static void
+++test_n_element_ctor_dispatch()
 ++{
-++  // The inf/nan forms used to read past the end via strlen.
-++  check<T>("inf"sv, std::errc{}, 3);
-++  check<T>("infinity"sv, std::errc{}, 8);
-++  check<T>("nan"sv, std::errc{}, 3);
-++  check<T>("nan(1)"sv, std::errc{}, 6);
-++  check<T>("-nan(ab)"sv, std::errc{}, 8);
-++
-++  // A lone sign used to read one byte past the end.
-++  check<T>("-"sv, std::errc::invalid_argument, 0);
-++  check<T>("+"sv, std::errc::invalid_argument, 0);
+++  try {
+++    std::vector<bool> v(-15, 1); // in C++98 this calls vector(Iter, Iter) ctor
+++    VERIFY(false);
+++  } catch (const std::length_error&) {
+++  }
 ++}
 ++
-++int
-++main()
+++// A Cpp17RandomAccessIterator for which std::distance always returns an
+++// impossibly large distance. This implements the Cpp17RandomAccessIterator
+++// API but doesn't meet the semantic requirements.
+++// For the test below, all that matters is that the huge value from
+++// std::distance(first, last) causes std::length_error to be thrown.
+++struct FakeIterator
 ++{
-++  const long pg = ::sysconf(_SC_PAGESIZE);
-++  VERIFY( pg > 0 );
-++  char* const base = (char*) ::mmap(nullptr, 2 * pg, PROT_READ | PROT_WRITE,
-++				    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-++  VERIFY( base != MAP_FAILED );
-++  VERIFY( ::mprotect(base + pg, pg, PROT_NONE) == 0 );
-++  buf_end = base + pg;
+++  typedef std::random_access_iterator_tag iterator_category;
+++  typedef bool value_type;
+++  typedef std::size_t difference_type; // should be a signed type
+++  typedef const bool* pointer;
+++  typedef const bool& reference;
 ++
-++  test_type<float>();
-++  test_type<double>();
-++#ifndef SKIP_LONG_DOUBLE
-++  test_type<long double>();
+++  FakeIterator() : val(true) { }
+++
+++  reference operator*() const { return val; }
+++  pointer   operator->() const { return &val; }
+++  reference operator[](difference_type) const { return val; }
+++
+++  FakeIterator& operator++() { return *this; }
+++  FakeIterator  operator++(int) { return *this; }
+++  FakeIterator& operator--() { return *this; }
+++  FakeIterator  operator--(int) { return *this; }
+++
+++  FakeIterator& operator+=(difference_type) { return *this; }
+++  FakeIterator& operator-=(difference_type) { return *this; }
+++
+++  FakeIterator operator+(difference_type) const { return *this; }
+++  FakeIterator operator-(difference_type) const { return *this; }
+++
+++  friend FakeIterator operator+(difference_type, FakeIterator i) { return i; }
+++
+++  // Return an impossibly large distance
+++  difference_type operator-(FakeIterator) const { return (std::size_t)-8; }
+++
+++  // These are meaningless results but not actually used by this test.
+++  bool operator==(const FakeIterator&) const { return false; }
+++  bool operator!=(const FakeIterator&) const { return true; }
+++  bool operator<(const FakeIterator&) const { return true; }
+++  bool operator>(const FakeIterator&) const { return false; }
+++  bool operator<=(const FakeIterator&) const { return true; }
+++  bool operator>=(const FakeIterator&) const { return false; }
+++
+++private:
+++  bool val;
+++};
+++
+++#ifdef __cpp_lib_ranges
+++// Wraps a std::random_access_iterator as a Cpp17RandomAccessIterator
+++// except for having an integer-like class type as difference_type.
+++// This one is _almost_ a real Cpp17RandomAccessIterator, except for the
+++// difference_type. Again, we only care that the huge distance is
+++// detected and std::length_error is thrown.
+++class Iterator
+++{
+++  using View = std::ranges::iota_view<std::size_t, std::size_t>;
+++  using ViewIter = std::ranges::iterator_t<View>;
+++
+++public:
+++  using iterator_category = std::random_access_iterator_tag;
+++  using value_type = bool;
+++  using difference_type = std::iter_difference_t<ViewIter>;
+++
+++  Iterator() = default;
+++
+++  explicit Iterator(ViewIter iter) : iter(iter) { }
+++
+++  const bool& operator*() const { return val; }
+++  const bool* operator->() const { return &val; }
+++  const bool& operator[](difference_type n) const { return *(*this + n); }
+++
+++  Iterator& operator++() { ++iter; return *this; }
+++  Iterator  operator++(int) { return Iterator(iter++); }
+++  Iterator& operator--() { --iter; return *this; }
+++  Iterator  operator--(int) { return Iterator(iter--); }
+++
+++  Iterator& operator+=(difference_type n) { iter += n; return *this; }
+++  Iterator& operator-=(difference_type n) { iter -= n; return *this; }
+++
+++  Iterator operator+(difference_type n) const { return Iterator(iter + n); }
+++  Iterator operator-(difference_type n) const { return Iterator(iter - n); }
+++
+++  friend Iterator operator+(difference_type n, Iterator i) { return i + n; }
+++  difference_type operator-(Iterator i) const { return iter - i.iter; }
+++
+++  bool operator==(const Iterator& i) const { return iter == i.iter; }
+++  auto operator<=>(const Iterator& i) const { return iter <=> i.iter; }
+++
+++private:
+++  ViewIter iter = ViewIter();
+++  bool val = true;
+++};
+++
+++static_assert( std::random_access_iterator<Iterator> );
 ++#endif
 ++
-++  ::munmap(base, 2 * pg);
+++static void
+++test_range_ctors()
+++{
+++  try {
+++    FakeIterator x;
+++    std::vector<bool> v(x, x);
+++    VERIFY(false);
+++  } catch (const std::length_error&) {
+++  }
+++
+++#ifdef __cpp_lib_ranges
+++  const std::size_t min = 0, max = -8;
+++  auto i = std::views::iota(min, max);
+++  try {
+++    Iterator first(std::ranges::begin(i));
+++    Iterator last(std::ranges::end(i));
+++    std::vector<bool> v(first, last);
+++    VERIFY(false);
+++  } catch (const std::length_error&) {
+++  }
+++
+++#ifdef __cpp_lib_containers_ranges
+++  try {
+++    std::vector<bool> v(std::from_range, i);
+++    VERIFY(false);
+++  } catch (const std::length_error&) {
+++  }
+++#endif
+++#endif
+++}
+++
+++int main()
+++{
+++  test_n_element_ctor();
+++  test_n_element_ctor_dispatch();
+++  test_range_ctors();
 ++}
