@@ -1,147 +1,98 @@
-Received: from mta0.migadu.com (mta0.migadu.com [91.218.175.199])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13089.1796637835288351053
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13171.1796638257284685807
  for <openembedded-core@lists.openembedded.org>;
- Mon, 07 Dec 2026 02:03:56 -0800
+ Mon, 07 Dec 2026 02:10:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@sc.or.at header.s=key1 header.b=Ow+6i6r1;
- spf=pass (domain: sc.or.at, ip: 91.218.175.199, mailfrom: cs@sc.or.at)
-X-Envelope-To: openembedded-core@lists.openembedded.org
-DKIM-Signature: a=rsa-sha256; bh=0AFHGQsdXbKmH17T/QyercgQXWVck+qeLYMXOOnGs1c=;
- c=simple/simple; d=sc.or.at;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796637833; v=1; x=1797242633;
- b=Ow+6i6r1llWOzJb44xTE3nNkvRkGvHpue6ijSvmnSOrMC7BaRBUq7qa3FVtGAtvw8p6IYW1v
- 4wHdt/CgZMIZdupS6G5DyZ0F4yc9TpthXQ8K82c8XyNr9fZgVMKleBo4pCA0eRknIOT5HP6J1n+
- c4IAlcIkAxeO/nIxhbb9D74m239F1GKau3QlAACRkVvazBS4FTViC/hhuSY6DphSz7MckzfmX7v
- dX7pOu8dD2mkLlF9UNIrNQNfUVfKirN+NnOhCvH/HXUrjVqltHctAlj70c5o4QNl/kpLIqybIyo
- uXYYRQ9dOKpHozQLjLQt+t/WgWkyJciRXiMlSJjaSLpSA==
-X-Envelope-To: openembedded-core@lists.openembedded.org
-Received: by smtp.migadu.com with ESMTPS id 61eaf1e031ad7a76;
-	Mon, 07 Dec 2026 10:03:53 +0000
-X-Mizu-Trace-ID: 61eaf1e031ad7a76
-X-Migadu-Flow: FLOW_OUT
-From: Christian Schaefer <cs@sc.or.at>
-To: openembedded-core@lists.openembedded.org
-Cc: Christian Schaefer <cs@sc.or.at>
-Subject: [PATCH] systemd-boot-cfg: support Type #1 entries for unified kernel images
-Date: Mon,  7 Dec 2026 11:03:46 +0100
-Message-ID: <20261207100346.4147199-1-cs@sc.or.at>
-X-Mailer: git-send-email 2.56.1
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=Go1gy6sO;
+ spf=pass (domain: smile.fr, ip: 209.85.128.50, mailfrom: bastien.jauny@smile.fr)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so19703685e9.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 02:10:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=smile.fr; s=google2; t=1796638256; x=1797243056; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YyAdLTofbq0mH+h4/9rSKtyUY5yjcqD3pNWSl1EcJCY=;
+        b=Go1gy6sOmCWkqyZ8KrElnVc1xR0SSumIBXHizyYxz/swmmUTi2uC9Vxl8Z1HjStt5F
+         cSQzisIdCmo4a61KTXcqCShtsW3OlcX7A6dz4BM7DdDxiQ0wDGVo8Tlt3yjmFtgpXm6w
+         eGY3O+sAk6Ts2K2qre1uT/dMk5UpQSaRELtfhyf2njuR6SQVhNRZcBIipidWlz5TCfP9
+         Y6D6d1YNju3e9eh73PucnIdtgldCi7p3tjzfGi31TYslMBhQC8dRvjwG229ZYngd2w1D
+         AJeRS/CZDPgY4khLK4m0eu4gzrQ4QIQ1LN3TAS0brCNSW+wKsO03Rw7klkAMUkceZiyC
+         BQuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796638256; x=1797243056;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YyAdLTofbq0mH+h4/9rSKtyUY5yjcqD3pNWSl1EcJCY=;
+        b=wiGiohKiYqdAIJdIITu6a1O/Iisgm7oMRTsFCWynB0Rzq8gcMaUpHH1swTUjhRbsIr
+         npfh9/a4F2do/09kEQcxopHFf4cC9GGq0FPtEQV2LodJJIRZg3yJJINx+1K0zFNt4T5r
+         2nBOQfe2+N9hQASncXGHWkDkT1fPKJ7gCB/oFOgH7Yv8baeejZbQuDWdBS0B1fo14tRE
+         8OlulAkQDg2DHJYGFaU3QAiQ6PQtoKf5c5b7caGAMvLk7OEZQOwv7n5Q/JKPNtNedFsr
+         DnriI15qOwbmO52IYKMfaczwjpvHQ2FXBD7CBUu9ETF/vNTyYIH9VFMQro5sPRnMDY0P
+         IaCw==
+X-Forwarded-Encrypted: i=1; AL+hErF34pYhZZHiaVkAFz0fXwpSciRPhcytNQ04KHLhEjMm5/iiDMnHlNzhDSo0FWXhtL+98fh0kwjuPb2cb5WjKgQHPg==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z+U9TN3NNZhn86ANpgoNW3m8mcVvM8Fl63MXH8jbF3aJDMc50q4
+	0FZaorIxx+IZhWyVvmspVIL04Zdd63D8PExuBeGjmQHrjCwx3kFoT++BKecxT0CLMkk=
+X-Gm-Gg: AZFdTZdZbBLoQGripogh3NKK2AqmC0ImK/ARwr5jxDECJGMSF146DoBgIa0peZ4qt04
+	EO7bc4UgUSjks9cQGWdM5tczPQ2dU8Z1lTMqjDO5zcTZ/EZPNlRM/CNQUQtJK7G2zfQaLp3wMfg
+	sd6jIVf+2R0U6GPukZB/P7sd5Nu6oJt1tElx41vDkSpSiPwGQy9E4Ao06iSp/DCIk7AY9gZCgXF
+	5yghlWl5wTY9UJD7pWjmuceHoyytRsnS5ec+D71bvQlxTPdaX5u/E5d3CrrdqxkEgU4XIV9XqcU
+	53Of6Wd7Tm2D/qjG+6puqQFGWtmusZFedN9y4iiX1wWNsRo9Ts1aeCpMw5cANYh+4zBYqjM6Y/l
+	Jtyt8m8SjtpNIT6tsd4zLKOMFwhgaPb6MkVs3v7zHw1ILy4iOq6InYEwVttTeL7Yy2eqmhYrFyi
+	g9vUI/bRh1xXm4YbFelF/Q0uvPZx1Uyc4YMMmNN7Nwwvvr2hdIotZgO22KXAETu3BIAZpCPlPB6
+	OlBerzvfdaXQ8MV6c/wU8rZPVK++qEWvLoljagcFZLHF4wvC58bfPrnvCt7qCdXg4hVLMpc57hB
+	ByqOjrdcGP6DCDoOg5GQcxCuLQM3yjJJQo3cFNBpMjbHMwacqJmCUPmPYeMNfiUeZVXaXzjD6jB
+	JGHlyHKGftuONX2QK1LqPiYxvKU6ROOu3IHmB+eeAEZSygkEpPg==
+X-Received: by 2002:a05:600c:a11b:b0:4bb:efbd:20fb with SMTP id 5b1f17b1804b1-4bbefbd224cmr143246505e9.32.1796638255709;
+        Mon, 07 Dec 2026 02:10:55 -0800 (PST)
+Return-Path: <bastien.jauny@smile.fr>
+Received: from localhost (2a02-8434-bfe9-7501-e487-220c-3dc5-a943.rev.sfr.net. [2a02:8434:bfe9:7501:e487:220c:3dc5:a943])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17db8d5sm85965685e9.4.2026.12.07.02.10.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 02:10:55 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 07 Dec 2026 11:10:52 +0100
+Message-Id: <DNEF3UT7KBV9.3FPU1Z6CXBKGU@smile.fr>
+Subject: Re: [OE-core][wrynose][v3 PATCH 00/27] python3-git: Security fixes
+From: "Bastien Jauny" <bastien.jauny@smile.fr>
+To: <yurade@cisco.com>, "openembedded-core@lists.openembedded.org"
+ <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.17.0
+References: <20261106144331.3354811-1-yurade@cisco.com>
+ <18E95787D641058A.1432118@lists.openembedded.org>
+ <PH8PR11MB8107D29590A1BA2B7DE46D51DE572@PH8PR11MB8107.namprd11.prod.outlook.com>
+In-Reply-To: <PH8PR11MB8107D29590A1BA2B7DE46D51DE572@PH8PR11MB8107.namprd11.prod.outlook.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 10:03:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252182
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 10:11:00 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252183
 
-A distro may want an explicit boot entry for a UKI rather than relying
-on automatic discovery. Allow SYSTEMD_BOOT_UKI to name the image on the
-EFI System Partition. The entry can then carry its own title, version
-and sort key. Leave kernel entries unchanged when no UKI is configured.
+On Mon Dec 7, 2026 at 10:59 AM CET, Yogita Urade -X (yurade - E INFOCHIPS P=
+RIVATE LIMITED at Cisco) via openembedded-core wrote:
+> Hi Yoann,
 
-Add a selftest that checks the generated entry on qemuarm64 and
-qemux86-64, including the EFI architecture on each.
+Hi, I'm helping Yoann with the stable reviews.
 
-AI-Generated: Uses GitHub Copilot
-Signed-off-by: Christian Schaefer <cs@sc.or.at>
----
- meta/classes-recipe/systemd-boot-cfg.bbclass  | 23 +++++++++++++++++
- .../oeqa/selftest/cases/efibootpartition.py   | 25 +++++++++++++++++++
- 2 files changed, 48 insertions(+)
+>
+> I would like to kindly follow up on the status of this patch series.
+> Could you please let me know if there are any review comments, concerns, =
+or additional changes required from my side?
+> I would appreciate any feedback regarding the current status of the serie=
+s and its suitability for merging into the Wrynose branch.
+> Thank you for your time and review.
+>
 
-diff --git a/meta/classes-recipe/systemd-boot-cfg.bbclass b/meta/classes-recipe/systemd-boot-cfg.bbclass
-index 66403ff552..ea3fe970cd 100644
---- a/meta/classes-recipe/systemd-boot-cfg.bbclass
-+++ b/meta/classes-recipe/systemd-boot-cfg.bbclass
-@@ -4,11 +4,20 @@
- # SPDX-License-Identifier: MIT
- #
- 
-+require conf/image-uefi.conf
-+
- SYSTEMD_BOOT_CFG ?= "${S}/loader.conf"
- SYSTEMD_BOOT_ENTRIES_DIR ?= "${S}/entries"
- SYSTEMD_BOOT_ENTRIES ?= ""
- SYSTEMD_BOOT_TIMEOUT ?= "10"
- 
-+# Optional: write Type #1 entries that reference a UKI instead of a kernel.
-+# SYSTEMD_BOOT_UKI is the UKI's path on the ESP, e.g. "/EFI/Linux/${UKI_FILENAME}".
-+SYSTEMD_BOOT_UKI ?= ""
-+SYSTEMD_BOOT_UKI_TITLE ?= "${DISTRO_NAME}"
-+SYSTEMD_BOOT_UKI_VERSION ?= ""
-+SYSTEMD_BOOT_UKI_SORT_KEY ?= ""
-+
- # Uses MACHINE specific KERNEL_IMAGETYPE
- PACKAGE_ARCH = "${MACHINE_ARCH}"
- 
-@@ -47,6 +56,7 @@ python build_efi_cfg() {
-     if not os.path.exists(entries_dir):
-         os.makedirs(entries_dir)
- 
-+    uki = d.getVar('SYSTEMD_BOOT_UKI')
-     for label in labels.split():
-         localdata = d.createCopy()
- 
-@@ -57,6 +67,19 @@ python build_efi_cfg() {
-         except OSError:
-             bb.fatal('Unable to open %s' % entryfile)
- 
-+        if uki:
-+            entrycfg.write('title %s\n' % d.getVar('SYSTEMD_BOOT_UKI_TITLE'))
-+            sort_key = d.getVar('SYSTEMD_BOOT_UKI_SORT_KEY')
-+            if sort_key:
-+                entrycfg.write('sort-key %s\n' % sort_key)
-+            version = d.getVar('SYSTEMD_BOOT_UKI_VERSION')
-+            if version:
-+                entrycfg.write('version %s\n' % version)
-+            entrycfg.write('architecture %s\n' % d.getVar('EFI_ARCH'))
-+            entrycfg.write('uki %s\n' % uki)
-+            entrycfg.close()
-+            continue
-+
-         entrycfg.write('title %s\n' % label)
- 
-         kernel = localdata.getVar("KERNEL_IMAGETYPE")
-diff --git a/meta/lib/oeqa/selftest/cases/efibootpartition.py b/meta/lib/oeqa/selftest/cases/efibootpartition.py
-index b896558e62..19175282f0 100644
---- a/meta/lib/oeqa/selftest/cases/efibootpartition.py
-+++ b/meta/lib/oeqa/selftest/cases/efibootpartition.py
-@@ -5,6 +5,8 @@
- # SPDX-License-Identifier: MIT
- #
- 
-+from pathlib import Path
-+
- from oeqa.selftest.case import OESelftestTestCase
- from oeqa.utils.commands import bitbake, runqemu, get_bb_var
- from oeqa.core.decorator.data import skipIfNotMachine
-@@ -12,6 +14,29 @@ import oe.qemu
- 
- class GenericEFITest(OESelftestTestCase):
-     """EFI booting test class"""
-+
-+    def test_systemd_boot_uki_entry(self):
-+        """Generate a UKI entry with the EFI architecture of the target machine."""
-+        recipe = "systemd-bootconf"
-+        for machine, efi_arch in (("qemuarm64", "aa64"), ("qemux86-64", "x64")):
-+            with self.subTest(machine=machine):
-+                self.write_config(f"""
-+MACHINE = "{machine}"
-+SYSTEMD_BOOT_UKI = "/EFI/test.efi"
-+SYSTEMD_BOOT_UKI_TITLE = "Test OS"
-+SYSTEMD_BOOT_UKI_VERSION = "1.0"
-+SYSTEMD_BOOT_UKI_SORT_KEY = "test-os"
-+""")
-+                bitbake("-c configure " + recipe)
-+                entry = Path(get_bb_var("SYSTEMD_BOOT_ENTRIES_DIR", recipe)) / "boot.conf"
-+                self.assertCountEqual(entry.read_text().splitlines(), [
-+                    "title Test OS",
-+                    "sort-key test-os",
-+                    "version 1.0",
-+                    f"architecture {efi_arch}",
-+                    "uki /EFI/test.efi",
-+                ])
-+
-     @skipIfNotMachine("qemux86-64", "test is qemux86-64 specific currently")
-     def test_boot_efi(self):
-         image = "core-image-minimal"
+The series is being reviewed internally right now. We'll move it to the app=
+ropriate
+public review branches once we're good to go.
+
+> Best regards,
+> Yogita Urade
+
+Regards,
+--=20
+Bastien Jauny
+Smile
+
