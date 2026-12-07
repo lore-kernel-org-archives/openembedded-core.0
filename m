@@ -1,122 +1,132 @@
-Received: from mta-65-225.siemens.flowmailer.net (mta-65-225.siemens.flowmailer.net [185.136.65.225])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14508.1796644805383893004
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.15353.1796647604043993259
  for <openembedded-core@lists.openembedded.org>;
- Mon, 07 Dec 2026 04:00:07 -0800
+ Mon, 07 Dec 2026 04:46:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm1 header.b=M5CZFDWF;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.225, mailfrom: fm-1329275-20261207120002eb458d578e0002078e-6xwiuk@rts-flowmailer.siemens.com)
-Received: by mta-65-225.siemens.flowmailer.net with ESMTPSA id 20261207120002eb458d578e0002078e
-        for <openembedded-core@lists.openembedded.org>;
-        Mon, 07 Dec 2026 13:00:02 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=adrian.freihofer@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=fYMCOmb+CjXy8DMd3VMQ9UsA8+rUcNoStz8MC2ZkWI4=;
- b=M5CZFDWFxIAbNAjUIDsgBpqxZsMX2hP8bFd1YOwoOjCoc0zULY8OcIG1o7ZkOQtgVwEs9u
- LwEw4zRdtBqq5IAkL+1oFyT17JeT6UroG3nJG1jETC+6JMqAJs8PnJ5DrPAHcvDmJNmZa4/3
- Zi4IQRTYrQcSxwzvfwLBr4uJSKqpbFQRqoYtXpJ9pMHjOaw1lOrkZ4IEAK+3/mXIWG6Ouq/2
- JcB8zgtaR5PUe4WX/2NyY+cPN/em4RzkcdXNKVLYDs082E5JBkCWFLLYsIkYBawdLrfMEe7D
- oKmjMOQI+cx6HaSPoLVEKFqFRi70LigMlg1YXtgoGaVH0tuRVrjb3crw==;
-From: Adrian Freihofer <adrian.freihofer@siemens.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Adrian Freihofer <adrian.freihofer@siemens.com>
-Subject: [PATCH 2/3] devtool: menuconfig: stop using oe-local-files
-Date: Mon,  7 Dec 2026 12:59:25 +0100
-Message-ID: <20261207115946.386987-3-adrian.freihofer@siemens.com>
-In-Reply-To: <20261207115946.386987-1-adrian.freihofer@siemens.com>
-References: <20261207115946.386987-1-adrian.freihofer@siemens.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=E9S2a7vW;
+ spf=pass (domain: gmail.com, ip: 209.85.160.171, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55c48582654so31154561cf.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 04:46:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796647603; cv=none;
+        d=google.com; s=arc-20260327;
+        b=afATvq37/tusqrNjDeP1fi6DvbRB+uzEVBMNfVDS4yrhzJhLEiCnvuyU6f6+g8LhWD
+         14NLJnE2WVfGq8bsElnErX+Jx4l8heYSL6f1+6uRr7fNILZHVHPDnloaJvUX7o6SpQnf
+         KGpF8iz5IpmESNls+yZph3dfwUwU9TnzWf0JzX8OVpq5HzzpsFvLS4yo4lJKvC0AbvtH
+         2U+jrx/eY0ujBL82S8PhHLkv7XfS60ZAU7cqDSlZh98SvKV/mIoTQNbDHgOjFCS6PJuB
+         fvfPVsCjnEEkaXdmgq7AFKlmtWdldBShCnHk78c15UcGWmUpEo0ZTdnto5sp2QMR2+rt
+         hZbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Qt4ainlI8sjij/7DB+nNSQEwKpq8uscHOu0K2fbEmow=;
+        fh=aIQIyV84NNnjzkudt+L7EuzF7ZyGtpkmes4hwapSGkE=;
+        b=NEXDg/8om3WgBMAEJi2j6u1YWYsrHI4ndr2Ot75r3G+6Df26SLad8bFFD6FDjODTzN
+         uFgOtiG2/pFN9MhFFDimokES5Gq551Z9FP41Akps4vqmq/AOftsZMj3Aw+73ojGghmXn
+         5gJ+Ke3Z5wUWFAqWHBCGdVQarZh68LCKo008TA06pzFcgl9AJu+MakuntRI2gf0SOR/o
+         Cv8LKKGW04Bybt5KRYtw2OJGrd6c3XBuVNgovhkzmLCnLSH474x1gG7zZ1V1O8Hw8uX4
+         ovXVd3vefcfO0YuLxUusqDkkAX7jIL9CsYATWd+1vZqsMShW5dDxcSb0V8V9BKlhjjzS
+         i/pg==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796647603; x=1797252403; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qt4ainlI8sjij/7DB+nNSQEwKpq8uscHOu0K2fbEmow=;
+        b=E9S2a7vWK+vTO4Gvf4AntgCwFVhtdJwtEY+cRhGU+ml2P6hAzDp+cGMPhWsq1ksq+C
+         gWP7/8s4mI351agczYTQ/R74SXSO9kHEza6pwUjuEvI1/B2REoMsd6XF2O3uhUBd0HjO
+         bXhfT8wmPyTUjwwPsIBN3ad2kSPS1U3FeiLm1VrzbHUzDBlXlIk3h+GCsMO/McbaBjUs
+         nvgmdzhZ5fGcxf61JHwp9shfeiMcw9qVx/C1yIHiX1mqko8eLYtinUpMXDcnz1NEdVYc
+         kSj+By6Gj4JAEaOhxostN8TKscGwnzm4XkdVgs0f9NKqQ/z8ZBxScGLyuCxnfdWep+bn
+         vE5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796647603; x=1797252403;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Qt4ainlI8sjij/7DB+nNSQEwKpq8uscHOu0K2fbEmow=;
+        b=A2SsVEG7lYUTb/pdQ39V8fAIE4i2YZRH8WQzeCc311EQ8YQEMh4g+XVL7fWYKn+2BS
+         UNlY+K8Fdpw8PaG/qp7H8BL1xAhUhhlB0HPSkpPLUEc5AEiBoHiUwdyAdq8Awmlhhfet
+         LFv27NlgvqMtRMJmnaCsIokuNhcZM/PRxCuADUlNGgBJf/tPZfF4Qt/rELm/E5oUppAe
+         0Q6JKJuhr0mAIQp4OYefSYc1S/xbHrtPs7EweQF6RbiKuwwQ2HxuH06PXD73pOpMkDwD
+         EiOZdUIlHMb0YjqAEmtQEv8yUl17vzb4AvfbdfrehjE3IKGk1SbCry5N3m/eHBXgLr+S
+         Ow4Q==
+X-Gm-Message-State: APuU4Z/63hysG+UvXlAfS7JvBxBqRuY5nZUouJxnHBxY1Pw+vMQQHCCC
+	6CmwVEv5pV48enPxqg2W6+Aubas4b+6EN9SCwTv8p6cJjvdoRz6RtIROIh+XMEbPFHZv28FDS26
+	XW8tfh/2DTelb6DISl+fkxYx+70JrQunShA==
+X-Gm-Gg: AZFdTZcIpDRhW69kphwiirHzDGQOQnm+mmLXbOi6fDA3HzhcsHw5Suzth4wYhjp1Udj
+	QaaIAS9UnlOjILeD53onaHITWvOIgBs5/9W1iWL1b1xbc3R3OVE8q+QS2qpJQSc2vVQpwMbaKDA
+	+SaQZ+evT3o+afSWbM2/gLf9GBLKJVvHAL0FhcA78Vcn5z9YyzeCK+z6GXGl0ZqPNVE3IaEwNye
+	+goCIWckHe6tQy0GHSnaXegw496GWI9JCwnRRCecddqrkcU3SJrbEXhDbVbleke9nYO77JRmeQA
+	AwB+6MU3PYkBAosuY1SaLY+kVlNXIGVFu/T5o5bFwl9/jWgYl1Iu2ESqy4ebtLiUaySsw3h7N74
+	SW+eF6IKF6L0uh/3x2XtJdfhRiaWo38U5U0zNHirEpGxwNSTh4mjznKl+L3wveUw60KnsuRXbk1
+	M6d28hmhbnf5SZPCVo
+X-Received: by 2002:a05:622a:1f14:b0:55d:2e93:ffad with SMTP id
+ d75a77b69052e-55e38d62119mr136023991cf.37.1796647603109; Mon, 07 Dec 2026
+ 04:46:43 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1329275:519-21489:flowmailer
+References: <20261207083945.1297612-1-UpStream_IP-SK@bmwtechworks.in>
+In-Reply-To: <20261207083945.1297612-1-UpStream_IP-SK@bmwtechworks.in>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Mon, 7 Dec 2026 13:46:31 +0100
+X-Gm-Features: Aa3M54oiX8ux1oGN4d3WHm2aMT5mPwPsJZYlDQxjAoMNMtOnC3BsSr2p8SUsVgw
+Message-ID: <CANNYZj-g+4b71S6pOdkHnndhnJBqsM07vh6gCbCC8DFSPOcPHQ@mail.gmail.com>
+Subject: Re: [oe-core][wrynose][PATCHv3] alsa-lib: Add ptest
+To: UpStream_IP-SK@bmwtechworks.in
+Cc: openembedded-core@lists.openembedded.org, 
+	Sana Kazi <Kazi.S@bmwtechworks.in>
+Content-Type: multipart/alternative; boundary="0000000000002b850606620a9e88"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 12:00:16 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252194
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 12:46:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252195
 
-oe-local-files was removed by commit ce8190c519 ("devtool: Drop
-oe-local-files and simplify"), but devtool menuconfig still creates the
-directory and writes the config fragment into it.
+--0000000000002b850606620a9e88
+Content-Type: text/plain; charset="UTF-8"
 
-The fragment is not needed there. The bbappend written by devtool modify
-copies the kernel configuration to .config.baseline in the source tree
-in do_configure and links .config.new to the configuration edited by
-menuconfig. update-recipe and finish create devtool-fragment.cfg from
-the difference of these two files and write it to the layer. So just
-launch menuconfig and do not write a second copy.
+On Mon, 7 Dec 2026 at 10:00, Sana Kazi via openembedded-core
+<UpStream_IP-SK=bmwtechworks.in@lists.openembedded.org> wrote:
 
-AI-Generated: Uses Claude Opus 5.5
-Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
----
- scripts/lib/devtool/menuconfig.py | 32 ++++++++-----------------------
- 1 file changed, 8 insertions(+), 24 deletions(-)
+> +ALSA_LIB_PTESTS = "test/control test/client_event_filter test/lsb/config
+> test/lsb/midi_event"
+> +
+> +do_compile_ptest() {
+> +    for t in ${ALSA_LIB_PTESTS}
+> +    do
+> +        oe_runmake -C ${B}/$(dirname $t) AM_CPPFLAGS="-I${S}/include"
+> $(basename $t)
+> +    done
+> +}
 
-diff --git a/scripts/lib/devtool/menuconfig.py b/scripts/lib/devtool/menuconfig.py
-index 1054960551..97463797f3 100644
---- a/scripts/lib/devtool/menuconfig.py
-+++ b/scripts/lib/devtool/menuconfig.py
-@@ -20,20 +20,14 @@
- 
- """Devtool menuconfig plugin"""
- 
--import os
--import bb
- import logging
--from devtool import setup_tinfoil, parse_recipe, DevtoolError, standard, exec_build_env_command
-+from devtool import setup_tinfoil, parse_recipe, DevtoolError, exec_build_env_command
- from devtool import check_workspace_recipe
- logger = logging.getLogger('devtool')
- 
- def menuconfig(args, config, basepath, workspace):
-     """Entry point for the devtool 'menuconfig' subcommand"""
- 
--    rd = ""
--    pn_src = ""
--    localfilesdir = ""
--    workspace_dir = ""
-     tinfoil = setup_tinfoil(basepath=basepath)
-     try:
-         rd = parse_recipe(config, tinfoil, args.component, appends=True, filter_workspace=False)
-@@ -45,32 +39,22 @@ def menuconfig(args, config, basepath, workspace):
- 
-         if not rd.getVarFlag('do_menuconfig','task'):
-             raise DevtoolError("This recipe does not support menuconfig option")
--
--        workspace_dir = os.path.join(config.workspace_path,'sources')
--        pn_src = os.path.join(workspace_dir,pn)
--
--        # add check to see if oe_local_files exists or not
--        localfilesdir = os.path.join(pn_src,'oe-local-files')
--        if not os.path.exists(localfilesdir):
--            bb.utils.mkdirhier(localfilesdir)
--            # Add gitignore to ensure source tree is clean
--            gitignorefile = os.path.join(localfilesdir,'.gitignore')
--            with open(gitignorefile, 'w') as f:
--                f.write('# Ignore local files, by default. Remove this file if you want to commit the directory to Git\n')
--                f.write('*\n')
--
-     finally:
-         tinfoil.shutdown()
- 
-     logger.info('Launching menuconfig')
-     exec_build_env_command(config.init_path, basepath, 'bitbake -c menuconfig %s' % pn, watch=True)
--    fragment = os.path.join(localfilesdir, 'devtool-fragment.cfg')
--    standard._create_kconfig_diff(pn_src,rd,fragment)
- 
-     return 0
- 
- def register_commands(subparsers, context):
-     """register devtool subcommands from this plugin"""
--    parser_menuconfig = subparsers.add_parser('menuconfig',help='Alter build-time configuration for a recipe', description='Launches the make menuconfig command (for recipes where do_menuconfig is available), allowing users to make changes to the build-time configuration. Creates a config fragment corresponding to changes made.', group='advanced')
-+    parser_menuconfig = subparsers.add_parser('menuconfig', help='Alter build-time configuration for a recipe',
-+                                              description='Launches the make menuconfig command (for recipes where '
-+                                                          'do_menuconfig is available), allowing users to make '
-+                                                          'changes to the build-time configuration. The changes '
-+                                                          'are added to the recipe as a config fragment by '
-+                                                          'update-recipe and finish.',
-+                                              group='advanced')
-     parser_menuconfig.add_argument('component', help='compenent to alter config')
-     parser_menuconfig.set_defaults(func=menuconfig,fixed_setup=context.fixed_setup)
--- 
-2.56.1
 
+It's better to avoid hardcoding the list of tests in the recipe, and obtain
+them directly from upstream source, for example with makefile-getvar. There
+are examples in oe-core, can you please look into it?
+
+Alex
+
+--0000000000002b850606620a9e88
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr" class=3D"gmail_attr">On Mon, 7 Dec 2026 at 10:00, Sana Kazi via op=
+enembedded-core &lt;UpStream_IP-SK=3D<a href=3D"mailto:bmwtechworks.in@list=
+s.openembedded.org">bmwtechworks.in@lists.openembedded.org</a>&gt; wrote:<b=
+r></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex=
+;border-left:1px solid rgb(204,204,204);padding-left:1ex">+ALSA_LIB_PTESTS =
+=3D &quot;test/control test/client_event_filter test/lsb/config test/lsb/mi=
+di_event&quot;<br>
++<br>
++do_compile_ptest() {<br>
++=C2=A0 =C2=A0 for t in ${ALSA_LIB_PTESTS}<br>
++=C2=A0 =C2=A0 do<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 oe_runmake -C ${B}/$(dirname $t) AM_CPPFLAGS=
+=3D&quot;-I${S}/include&quot; $(basename $t)<br>
++=C2=A0 =C2=A0 done<br>
++}</blockquote><div><br></div><div>It&#39;s better to avoid hardcoding the =
+list of tests in the recipe, and obtain them directly from upstream source,=
+ for example with makefile-getvar. There are examples in oe-core, can you p=
+lease look into it?</div><div><br></div><div>Alex</div></div></div>
+
+--0000000000002b850606620a9e88--
