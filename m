@@ -1,185 +1,208 @@
-Received: from aer-iport-5.cisco.com (aer-iport-5.cisco.com [173.38.203.67])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12421.1796632983485434370
+Received: from aer-iport-1.cisco.com (aer-iport-1.cisco.com [173.38.203.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12325.1796633581206596724
  for <openembedded-core@lists.openembedded.org>;
- Mon, 07 Dec 2026 00:43:04 -0800
+ Mon, 07 Dec 2026 00:53:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=D9nlHHah;
- spf=pass (domain: cisco.com, ip: 173.38.203.67, mailfrom: braychur@cisco.com)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=SGxtC/eT;
+ spf=pass (domain: cisco.com, ip: 173.38.203.51, mailfrom: asparmar@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=4062; q=dns/txt;
-  s=iport01; t=1796632983; x=1797842583;
+  d=cisco.com; i=@cisco.com; l=4450; q=dns/txt;
+  s=iport01; t=1796633581; x=1797843181;
   h=from:to:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=mlJUwfgALy3D3stnyDY7N7m9bzD2f1YlHnlEQQgLRKo=;
-  b=D9nlHHahOF4Q7t1vgRo9W0ts2ZG2+aahX2XfuMu6D3ZOTU7cFclmouw+
-   9G52/XyMT7DsI/1KyHWwiizSUruIeeASpfZVm78h7TDL7H1SNXLLAcXs7
-   sjOvJA261aLDJItT/in8UsaxmPi29z+8aK7rqEWYB5fuxeIvkEANAJ7dj
-   sKrV18+BH2GgE6W+P9D8F6WZ8FLBgaJwGoIIKgnuYbYR0X4xgmXkbC1if
-   KWT9ytA01uadNtMA7TwNqthLFBU20q+3cA29cDOWfoUk/Uk2IOsMfU0Bw
-   2NLpnEg3TPAayzc0Yqs/X8TqHBEGs2n23wHpM0Pa2f4CcpTtVkbr/Qaq/
-   Q==;
-X-CSE-ConnectionGUID: dd2f0VbaTfetTfnbJpoT7Q==
-X-CSE-MsgGUID: 3dDYv6tyR3eUOpnqXLxhzA==
-X-IPAS-Result: =?us-ascii?q?A0BcAgC6cBZr/8pK/pBaHgEBCxIMggULgld1YUJJhFmPU?=
- =?us-ascii?q?4Ihi3mSNIF+DwEBAQ9EDQQBAZMrAiY0CQ4BAgQDAgMBAQEBAQEBAQEBAQEKA?=
- =?us-ascii?q?QEFAQEBAgEHBYEOE4ZPDZASASkPAXEBAwECAwImAi0jIYMCAYI6AzcCARG5c?=
- =?us-ascii?q?HqBMoEBg2kCQ1DYTA1ygWgBBQYUAYEKLoVCgyABhQZdGAGEficbgUlEhAl2g?=
- =?us-ascii?q?QWBGkIBAYU8gmoEgy6BVB6McwKBSIlySIECHANZLAFVEw0KCwcFgWgDNRIqF?=
- =?us-ascii?q?W4yHYEjOxcvWBsGBYEcgR6BEoEDW4ErJl4hgQaBdgKCUYIAAgFGQQ4HRVMJJ?=
- =?us-ascii?q?UMSRyQiCBIJARMaLAqBGjU8CSY/FQxnCxoFYQgCDQxyORAwHCQvBRcmPBsHg?=
- =?us-ascii?q?QwnHRsXDgIoBhUhC4ELGgUHZhgNSBEsNxUZBD0BbgeVGoMfgQ4BEwEEE4EFQ?=
- =?us-ascii?q?CdeBpJtHZAmgiGBNZ9chC2MJZU7GjOqcwuYfY4LlgdNhGuBaDyBRwsHTSMVg?=
- =?us-ascii?q?yJTGQ+OLgsLg2CBf8xcJDUCCTIBAQcCBwIMAwuBaJACLYFRAQE?=
-IronPort-Data: A9a23:9v+rHKw6r1FCFnikO3d6t+djxyrEfRIJ4+MujC+fZmUNrF6WrkUAm
- GNLDTyCO6vbNDD3f4x+adzj8xwPvJ+Emt5gGlc4/lhgHilAwSbn6Xt1DatR0we6dJCroJdPt
- p1GAjX4BJlqCCKa/lH9aOWJQUBUjcmgXqD7BPPPJhd/TAplTDZJoR94kobVuKYw6TSCK13L4
- 4KaT/H3Ygf/hWcuaj1MsspvlTs21BjMkGJA1rABTagjUG/2zxE9EJ8ZLKetGHr0KqE8NvK6X
- evK0Iai9Wrf+Ro3Yvv9+losWhRXKlJ6FVHmZkt+A8BOsDAbzsAB+vpT2M4nVKtio27hc+adZ
- zl6ncfYpQ8BZsUgkQmGOvVSO3kW0aZuoNcrLZUj2CCe5xWuTpfi/xlhJE06Z4NAxOx+PW9D6
- cAWLjovdhe/2NvjldpXSsE07igiBMDmJsYb/3pn1zycVa9gSpHYSKKM7thdtNsyrpkSQbCEO
- pZfNmYpNkyaC/FMEg9/5JYWlv2hl3L/bidwo1OOrq1x6G/WpOB0+Oa3a4uOIYTSLSlTth2Ui
- lPYoXjoOEoXCfuHzyO11mKslMaayEsXX6pXTtVU7MVCh0WewGEWAhAaWVa35PK+kEOWX9NEN
- 1dS/TIjq6U3/kGnQtTxGRqirxa5UgU0UtdKVul/4waXx++MukCSB3MPSXhKb9lOWNIKeAHGH
- 2Shx7vBbQGDepXMIZ5B3t94dQ+PBBU=
-IronPort-HdrOrdr: A9a23:7taMt6wbr5JEoX44zsc7KrPwGr1zdoMgy1knxilNoHtuA6mlfq
- GV7ZYmPHDP5gr5NEtMpTniAtjifZqjz/9ICOAqVN/INjUO01HGEGgN1+ffKkXbexHWx6p6yb
- pqdbR4BZnbCFh3itu/3SyDeuxQpOVuNMuT9IHjJ7AHd3AMV51d
-X-Talos-CUID: 9a23:kyS7Cm1DhCSKQLjYsXN9gbxfFsx/fCXjxn7sLUKkNWhvQp+NTmPPwfYx
-X-Talos-MUID: =?us-ascii?q?9a23=3Al9f6/g+1F6SOvPN9NMWxRRmQf5xkz5WwVlwcq84?=
- =?us-ascii?q?Lhu6cMzVAHyednh3iFw=3D=3D?=
+  bh=14U7GttQohPPqrw5ZBZOhxfc4dyfiU79cimAVA0yOlk=;
+  b=SGxtC/eTA/zPyPB162vykzI69wcOVhxwFanxsu9ZZVzky1PgG2J759BP
+   dNdK7T5tT+euEVi3k77W4mPCRgFwp774Eje09zhHXWAHtoqyvuL33Y+dU
+   rmrdw3GObC4O/GesFK1Anacf9qTZ4xAxkQAqhDhEBrFNhXf8d3Xxkf4zO
+   LtzvV6E8Xe+Q1Ab0vB8X+7wIZqfE34SenYIwxdsiUVFx+SWKQo29LiFun
+   0gA+PuP1zU+TVPnDFLxu1zlHyAkWvRIchJNzzrLdzppO6xA2o6ptkf7O0
+   wf/voZWWnjNyMs8RaAaWxddeisuVfUiIn6Q4Iham4QWIC/bLPTx91KLvX
+   g==;
+X-CSE-ConnectionGUID: 17DEGJ32RWu/asR/bMp9Nw==
+X-CSE-MsgGUID: zsS2Csx5R/6XQvqjyOlpNw==
+X-IPAS-Result: =?us-ascii?q?A0BDAgC2cxZr/9RK/pBaglmCV3VhQkkDlCmCIYEWnReBf?=
+ =?us-ascii?q?g8BAQEPRA0EAQGTKwImNAkOAQIEAwIDAQEBAQEBAQEBAQEBCgEBBQEBAQIBB?=
+ =?us-ascii?q?wWBDhOGTw2QEgEtCwFyAwECWiMhgwIBgnQCARG5Dhs3gXkzgQGEftszAQsUA?=
+ =?us-ascii?q?YE4hUKIJ10YAYR+JxsbgXKBFYJ0doEFgVwCiCYEgiKBDIFUGAaMcwKBSIlyS?=
+ =?us-ascii?q?IEeA1ksAVUTDQoLBwWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESgQNbgSsmX?=
+ =?us-ascii?q?iGBBoF2AoJRggACAUZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJj8VDGcLG?=
+ =?us-ascii?q?gVhCAINDHI5EDAcJC8FFyY8GweBDCcdGxcOAigGFSELgQsaBQdmGA1IESw3F?=
+ =?us-ascii?q?RkEPm4HlRqDHy0QUQElBnsWgRscATGSXpJJgTWfXAoog3uMJZU7GjOFW6UYC?=
+ =?us-ascii?q?5h9jguWBFCEa4FoPIFZcBWDIglKGQ+OLgsLg2CEB8pUJDULAy8BAQcCBw4DC?=
+ =?us-ascii?q?4FokSBgAQE?=
+IronPort-Data: A9a23:gfjPlqmjsV+KqcSMA8U9EOro5gzVJ0RdPkR7XQ2eYbSJt1+Wr1Gzt
+ xIcCGyDP/bcMWT9eYgnOY61p0hXuZ+HndRkQQRl+Xg9EVtH+JHPbTi7wugcHM8zwunrFh8PA
+ xA2M4GYRCwMZiaC4Errav6x9yQUOZigHtLUEPTDNj16WThqQSIgjQMLs+Mii+aEu/Dha++2k
+ Y20+Zy31GONgWYubDtOs/3b8XuDgdyr0N8mlg1mDRx0lAe2e0k9VPo3Oay3Jn3kdYhYdsbSb
+ /rD1ryw4lTC9B4rDN6/+p6jGqHdauePVeQmoiM+t5mK2nCulARrukoIHKZ0hXNsttm8t4sZJ
+ OOhGnCHYVxB0qXkwIzxWvTDes10FfUuFLTveRBTvSEPpqHLWyOE/hlgMK05FdRH1stYIzoUz
+ 8MFbzkWVFeJovrn5q3uH4GAhux7RCXqFIoSoDRkiDreF/tjGMmFSKTR7tge1zA17ixMNa+CO
+ 4xDNGYpM0iGOUQVUrsUIMpWcOOAj2LneiddoUi9rqss6G+Vxwt0uFToGISJK4PTHJ0N9qqej
+ nDdxD7SGQFHDpvB+QOb63C9oevXuzyuDer+E5X9rJaGmma7wXQeDhATX1a3rfS1z0W5Qd93L
+ 00P5jFoqrA/8kGuRNTxUxC05nmesXYht8F4GuAgrQXIwa3O7kPAXy4PTyVKb5ots8peqSEW6
+ 2JlVujBXVRH2IB5g1rEnltIhVte4RQoEFI=
+IronPort-HdrOrdr: A9a23:Cc9CUqi4KOTOF5+oJWvCMyclxHBQXuoji2hC6mlwRA09TyX+rb
+ HNoB1173HJYVoqNU3I+urwW5VoP0m8yXcd2+B4Vt2ftWLd11dAQrsP0WKb+V3dMhy70PJB3q
+ F9dKU7ItjxAV9myfve2mCDYrMdKB3tytHOuQ8YpE0dKT1XVw==
+X-Talos-CUID: =?us-ascii?q?9a23=3AOZ3ThWovOrwPJuiQVVSfzOLmUZl6XlDy7iyKGXC?=
+ =?us-ascii?q?lTm9ycvqfbEfB3rwxxg=3D=3D?=
+X-Talos-MUID: 9a23:gAzPGgb/EdZvx+BTpSTX3hp5JJpSpPqeMV4Uk4Qhv9GiKnkl
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.29,83,1794873600"; 
-   d="scan'208";a="62393300"
-Received: from aer-l-core-01.cisco.com ([144.254.74.202])
-  by aer-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 07 Dec 2026 08:43:01 +0000
-Received: from sjc-ads-22316.cisco.com (sjc-ads-22316.cisco.com [171.70.24.48])
+   d="scan'208";a="64971100"
+Received: from aer-l-core-11.cisco.com ([144.254.74.212])
+  by aer-iport-1.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 07 Dec 2026 08:52:55 +0000
+Received: from sjc-ads-20495.cisco.com (sjc-ads-20495.cisco.com [171.70.188.248])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by aer-l-core-01.cisco.com (Postfix) with ESMTPS id 50F3B2A3A
-	for <openembedded-core@lists.openembedded.org>; Mon,  7 Dec 2026 08:43:01 +0000 (GMT)
-Received: by sjc-ads-22316.cisco.com (Postfix, from userid 1893719)
-	id E866ECC1288; Mon,  7 Dec 2026 00:42:59 -0800 (PST)
-From: Bansi Raychura <braychur@cisco.com>
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256
+	 client-signature RSA-PSS (4096 bits) client-digest SHA256)
+	(Client CN "ciscoit-managed-infra-smtp-auth.cisco.com", Issuer "Internal Private TLS SubCA" (verified OK))
+	by aer-l-core-11.cisco.com (Postfix) with ESMTPS id 47F9718000418
+	for <openembedded-core@lists.openembedded.org>; Mon,  7 Dec 2026 08:52:55 +0000 (GMT)
+Received: by sjc-ads-20495.cisco.com (Postfix, from userid 1877012)
+	id EE464CC1634; Mon,  7 Dec 2026 00:52:53 -0800 (PST)
+From: "Ashishkumar Parmar X (asparmar - E INFOCHIPS PRIVATE LIMITED at Cisco)" <asparmar@cisco.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][scarthgap][PATCH] m4: Fix CVE-2026-107189
-Date: Mon,  7 Dec 2026 00:42:59 -0800
-Message-Id: <20261207084259.3745529-1-braychur@cisco.com>
+Subject: [OE-core][blacksail][PATCH] cups: Fix CVE-2026-107885
+Date: Mon,  7 Dec 2026 00:52:46 -0800
+Message-Id: <20261207085246.3200053-1-asparmar@cisco.com>
 X-Mailer: git-send-email 2.35.6
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-22316.cisco.com [171.70.24.48];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 171.70.24.48, sjc-ads-22316.cisco.com
-X-Outbound-Node: aer-l-core-01.cisco.com
+X-Outbound-Client-TLS: VERIFIED;sjc-ads-20495.cisco.com [171.70.188.248];TLSv1.3;TLS_AES_256_GCM_SHA384;256;ciscoit-managed-infra-smtp-auth.cisco.com
+X-Outbound-SMTP-Client: 171.70.188.248, sjc-ads-20495.cisco.com
+X-Outbound-Node: aer-l-core-11.cisco.com
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 08:43:13 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252175
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 08:53:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252176
 Content-Type: text/plain; charset="utf-8"
 
-This patch applies the upstream branch-1.4 backport for
-CVE-2026-107189 to Scarthgap m4 1.4.19. NVD identifies the
-upstream fixing commit [1] in its CVE record [2].
+From: Ashishkumar Parmar <asparmar@cisco.com>
 
-Successfully built m4 and m4-native after applying the patch.
-Validated runtime functionality with m4 ptest.
+This patch backports the upstream fix for CVE-2026-107885. The fixing
+commit is referenced in [1], and the security advisory is in [2].
 
-[1] https://github.com/autotools-mirror/m4/commit/69aef802fb25ab600d37210f44e5128633cbc432
-[2] https://nvd.nist.gov/vuln/detail/cve-2026-107189
+[1] https://github.com/OpenPrinting/cups/commit/6c61d23f5523055ec4374465e85d1dec9396994f
+[2] https://github.com/OpenPrinting/cups/security/advisories/GHSA-hhw5-qqmc-p6rg
 
-Signed-off-by: Bansi Raychura <braychur@cisco.com>
+Signed-off-by: Ashishkumar Parmar <asparmar@cisco.com>
 ---
- meta/recipes-devtools/m4/m4-1.4.19.inc        |  1 +
- .../m4/m4/CVE-2026-107189.patch               | 69 +++++++++++++++++++
- 2 files changed, 70 insertions(+)
- create mode 100644 meta/recipes-devtools/m4/m4/CVE-2026-107189.patch
+ meta/recipes-extended/cups/cups.inc           |  1 +
+ .../cups/cups/CVE-2026-107885.patch           | 91 +++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-107885.patch
 
-diff --git a/meta/recipes-devtools/m4/m4-1.4.19.inc b/meta/recipes-devtools/m4/m4-1.4.19.inc
-index 4b1f847664..8a081c1e80 100644
---- a/meta/recipes-devtools/m4/m4-1.4.19.inc
-+++ b/meta/recipes-devtools/m4/m4-1.4.19.inc
-@@ -10,6 +10,7 @@ SRC_URI = "${GNU_MIRROR}/m4/m4-${PV}.tar.gz \
-            file://ac_config_links.patch \
-            file://0001-sigsegv-Fix-build-on-ppc-musl.patch \
-            file://0001-Define-alignof_slot-using-_Alignof-when-using-C11-or.patch \
-+           file://CVE-2026-107189.patch \
+diff --git a/meta/recipes-extended/cups/cups.inc b/meta/recipes-extended/cups/cups.inc
+index f82fc0a..2e876c4 100644
+--- a/meta/recipes-extended/cups/cups.inc
++++ b/meta/recipes-extended/cups/cups.inc
+@@ -15,6 +15,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/cups-${PV}-source.tar.gz \
+            file://0004-cups-fix-multilib-install-file-conflicts.patch \
+            file://volatiles.99_cups \
+            file://cups-volatiles.conf \
++           file://CVE-2026-107885.patch \
             "
- SRC_URI:append:class-target = " file://run-ptest \
-                                 file://serial-tests-config.patch \
-diff --git a/meta/recipes-devtools/m4/m4/CVE-2026-107189.patch b/meta/recipes-devtools/m4/m4/CVE-2026-107189.patch
+ 
+ GITHUB_BASE_URI = "https://github.com/OpenPrinting/cups/releases"
+diff --git a/meta/recipes-extended/cups/cups/CVE-2026-107885.patch b/meta/recipes-extended/cups/cups/CVE-2026-107885.patch
 new file mode 100644
-index 0000000000..173abad173
+index 0000000..d1a6cb6
 --- /dev/null
-+++ b/meta/recipes-devtools/m4/m4/CVE-2026-107189.patch
-@@ -0,0 +1,69 @@
-+From 9aace305f3975218849a55d6ce70605129fb15e3 Mon Sep 17 00:00:00 2001
-+From: Paul Eggert <eggert@cs.ucla.edu>
-+Date: Tue, 7 Jul 2026 12:25:34 -0700
-+Subject: [PATCH] m4: fix undefined behavior for frozen INT_MAX
++++ b/meta/recipes-extended/cups/cups/CVE-2026-107885.patch
+@@ -0,0 +1,91 @@
++From 3908a9b1c33a77b63fe104fa3cba4878fb8aabb4 Mon Sep 17 00:00:00 2001
++From: Michael R Sweet <msweet@msweet.org>
++Date: Tue, 6 Oct 2026 10:07:21 -0400
++Subject: [PATCH] Don't allow clients to hold a job open longer than the
++ multiple-operation-time-out value (GHSA-hhw5-qqmc-p6rg)
 +
-+Problem reported by Michał Majchrowicz.
-+* src/freeze.c (reload_frozen_state):
-+Use idx_t, not int, to record allocation sizes.
-+(GET_STRING): Avoid undefined behavior if a frozen-state file
-+has a string of length INT_MAX.
-+
-+CVE: CVE-2026-107189
-+Upstream-Status: Backport [https://github.com/autotools-mirror/m4/commit/69aef802fb25ab600d37210f44e5128633cbc432]
++CVE: CVE-2026-107885
++Upstream-Status: Backport [https://github.com/OpenPrinting/cups/commit/6c61d23f5523055ec4374465e85d1dec9396994f]
 +
 +Backport Changes:
-+- GNU m4 1.4.19 lacks ckd_add; the unchanged upstream hunk failed
-+  do_compile with an undefined reference. Use its INT_ADD_WRAPV
-+  helper for the same checked idx_t addition.
-+- GNU m4 1.4.19 lacks ximalloc; the unchanged upstream hunk failed
-+  do_compile with an undefined reference. Retain xcharalloc after
-+  checked addition to allocate the same byte count. The upstream
-+  allocator conversion is in upstream prerequisite
-+  92641ac2ce8694e75f202f1bd2e3d8c99ee0df55.
++- Omit the upstream v2.4.21 CHANGES.md release note because the target
++  source lacks that release section.
 +
-+Signed-off-by: Bansi Raychura <braychur@cisco.com>
++Signed-off-by: Ashishkumar Parmar <asparmar@cisco.com>
 +---
-+ THANKS       | 1 +
-+ src/freeze.c | 7 ++++---
-+ 2 files changed, 5 insertions(+), 3 deletions(-)
++ scheduler/ipp.c |  2 +-
++ scheduler/job.c | 22 +++++++++++++---------
++ scheduler/job.h |  2 +-
++ 3 files changed, 15 insertions(+), 11 deletions(-)
 +
-+diff --git a/THANKS b/THANKS
-+index 86eab32..ae8910a 100644
-+--- a/THANKS
-++++ b/THANKS
-+@@ -82,6 +82,7 @@ Matthew Woehlke         mw_triad@users.sourceforge.net
-+ Matthias Rabe           rabe@mathematik.uni-bielefeld.de
-+ Michael Fetterman       mafetter@ichips.intel.com
-+ Michael L. Welcome      welcome@bigbird.llnl.gov
-++Michał Majchrowicz           mmajchrowicz@afine.com
-+ Mike Dupont             jamesmikedupont@googlemail.com
-+ Mike Frysinger          vapier@gentoo.org
-+ Mike Lijewski           lijewski@theory.tc.cornell.edu
-+diff --git a/src/freeze.c b/src/freeze.c
-+index 94671c3..df542e9 100644
-+--- a/src/freeze.c
-++++ b/src/freeze.c
-+@@ -182,7 +182,7 @@ reload_frozen_state (const char *name)
-+   int character;
-+   int operation;
-+   char *string[2];
-+-  int allocated[2];
-++  idx_t allocated[2];
-+   int number[2];
-+   const builtin *bp;
-+   bool advance_line = true;
-+@@ -246,10 +246,11 @@ reload_frozen_state (const char *name)
-+     {                                                                   \
-+       void *tmp;                                                        \
-+       char *p;                                                          \
-+-      if (number[(i)] + 1 > allocated[(i)])                             \
-++      if (allocated[(i)] <= number[(i)])                                \
-+         {                                                               \
-+           free (string[(i)]);                                           \
-+-          allocated[(i)] = number[(i)] + 1;                             \
-++          if (INT_ADD_WRAPV (number[(i)], 1, &allocated[(i)]))           \
-++            xalloc_die ();                                              \
-+           string[(i)] = xcharalloc ((size_t) allocated[(i)]);           \
-+         }                                                               \
-+       if (number[(i)] > 0                                               \
++diff --git a/scheduler/ipp.c b/scheduler/ipp.c
++index af8cf12..e50dade 100644
++--- a/scheduler/ipp.c
+++++ b/scheduler/ipp.c
++@@ -5277,7 +5277,7 @@ create_job(cupsd_client_t  *con,	/* I - Client connection */
++   if ((job = add_job(con, printer, NULL)) == NULL)
++     return;
++ 
++-  job->pending_timeout = 1;
+++  job->pending_timeout = time(NULL) + MultipleOperationTimeout;
++ 
++  /*
++   * Save and log the job...
++diff --git a/scheduler/job.c b/scheduler/job.c
++index 1104d39..5b4f8a4 100644
++--- a/scheduler/job.c
+++++ b/scheduler/job.c
++@@ -287,17 +287,19 @@ cupsdCheckJobs(void)
++ 	* the job so we can start printing...
++ 	*/
++ 
++-        cupsd_client_t	*con;		/* Current client connection */
+++        if (curtime < job->pending_timeout)
+++        {
+++	  cupsd_client_t	*con;		/* Current client connection */
++ 
++-	for (con = (cupsd_client_t *)cupsArrayFirst(Clients);
++-	     con;
++-	     con = (cupsd_client_t *)cupsArrayNext(Clients))
++-	  if (con->request &&
++-	      con->request->request.op.operation_id == IPP_SEND_DOCUMENT)
++-	    break;
+++	  for (con = (cupsd_client_t *)cupsArrayFirst(Clients); con; con = (cupsd_client_t *)cupsArrayNext(Clients))
+++	  {
+++	    if (con->request && con->request->request.op.operation_id == IPP_SEND_DOCUMENT)
+++	      break;
+++	  }
++ 
++-        if (con)
++-	  continue;
+++	  if (con)
+++	    continue;
+++	}
++ 
++         if (cupsdTimeoutJob(job))
++ 	  continue;
++@@ -306,7 +308,9 @@ cupsdCheckJobs(void)
++ 	cupsdLogJob(job, CUPSD_LOG_ERROR, "Job submission timed out.");
++       }
++       else
+++      {
++ 	cupsdSetJobState(job, IPP_JOB_PENDING, CUPSD_JOB_DEFAULT, "Job hold expired.");
+++      }
++     }
++ 
++    /*
++diff --git a/scheduler/job.h b/scheduler/job.h
++index b482086..47ea2d6 100644
++--- a/scheduler/job.h
+++++ b/scheduler/job.h
++@@ -30,7 +30,7 @@ struct cupsd_job_s			/**** Job request ****/
++ 			priority,	/* Job priority */
++ 			dirty;		/* Do we need to write the "c" file? */
++   ipp_jstate_t		state_value;	/* Cached job-state */
++-  int			pending_timeout;/* Non-zero if the job was created and
+++  time_t		pending_timeout;/* Non-zero if the job was created and
++ 					 * waiting on files */
++   char			*username;	/* Printing user */
++   char			*dest;		/* Destination printer or class */
++-- 
++2.35.6
+
+base-commit: 28fa337f9075c8f991441e713cbf5a56d66737af
 -- 
-2.44.4
+2.35.6
 
