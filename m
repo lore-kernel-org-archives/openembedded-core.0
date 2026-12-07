@@ -1,158 +1,158 @@
-Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9434.1796617173217142766
+Received: from mail-vs1-f46.google.com (mail-vs1-f46.google.com [209.85.217.46])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10010.1796620254424315391
  for <openembedded-core@lists.openembedded.org>;
- Sun, 06 Dec 2026 20:19:33 -0800
+ Sun, 06 Dec 2026 21:10:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: lge.com, ip: 156.147.23.52, mailfrom: mark.yang@lge.com)
-Received: from unknown (HELO lgeamrelo04.lge.com) (156.147.1.127)
-	by 156.147.23.52 with ESMTP; 7 Dec 2026 13:19:30 +0900
-X-Original-SENDERIP: 156.147.1.127
-X-Original-MAILFROM: mark.yang@lge.com
-Received: from unknown (HELO markyang..) (10.177.122.207)
-	by 156.147.1.127 with ESMTP; 7 Dec 2026 13:19:30 +0900
-X-Original-SENDERIP: 10.177.122.207
-X-Original-MAILFROM: mark.yang@lge.com
-From: mark.yang@lge.com
-To: openembedded-core@lists.openembedded.org
-Cc: "mark.yang" <mark.yang@lge.com>
-Subject: [PATCH] kernel-module-split: strip and re-sign compressed kernel modules
-Date: Mon,  7 Dec 2026 13:19:24 +0900
-Message-ID: <20261207041924.310347-1-mark.yang@lge.com>
-X-Mailer: git-send-email 2.43.0
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 04:19:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252160
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mcO1uPJV;
+ spf=pass (domain: gmail.com, ip: 209.85.217.46, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-vs1-f46.google.com with SMTP id ada2fe7eead31-7db1bb9523aso416496137.0
+        for <openembedded-core@lists.openembedded.org>; Sun, 06 Dec 2026 21:10:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796620253; x=1797225053; darn=lists.openembedded.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=79C87ukGmXHETimjX7+aYYep4ciVeGCRP5+KBeuRHbw=;
+        b=mcO1uPJVBLXPEV9Xd5qI0MbuCvl1LYX7bwVFrKdF+wEP0WvXnmZEEdpzoTn7qL9HMV
+         TzFb3ut8mB5HRHeniK0M3bLtM4gZiO9yInLgxrbnx3OQaXq6E8r4CQZQSrjxMfCemLS4
+         P/0AYYv5aKhweNVeO+4tN4OEwk4UXLVBAxP7KmqahzBUOygGFzDDeAOBr0ADEf78IIyl
+         14B7ZRXfr8qs5/CIzNk/4KSfhtoj4gt34uyxHDbviDJXSGa3ARXBnP4I/8q6eq2n+J+B
+         ErlwpXpaMwvQf7h9HJS9cY2QB4IGn5+7WyoibvdkWyNsIEtU5XXqnkeqUZns//5guoxv
+         eGBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796620253; x=1797225053;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=79C87ukGmXHETimjX7+aYYep4ciVeGCRP5+KBeuRHbw=;
+        b=G/6bpWZhp7r1GLtR8Pev++SvyY2xHHK1Tp6JUKZQsx97XKO+bpj+GR4XJKLfGQzI9X
+         NsaddN9TcAHSd8fisHghWIMaiLB4UQy49EUgrktB9twpqnQVEK7l/mwiD8e23LEjxCcw
+         eq2N5JVenpSE9Epsf/0JRSohwHei7R1TxgYulJq04D4mGAnUzcpOnFHXacn8324ud3XY
+         UTst/RW0AtBOGAhA3qIrPadjWYk9kK7q476miqX/WWBoq4HH6zHpXLBL3EBBR/vwqD7M
+         FCuiuY5DHTxO0YAu2u1JUqHKi5QS1uuA1HkFgMOFZjNoou1Q/T5+Pui7j7IeofET84xd
+         v/ZQ==
+X-Gm-Message-State: AB4q+uGlTUBLvintMVmqTGnnPnmGq4Pky/KtEgYKzTiCOtt7K2opFpPs
+	Ximy8lByiLwwpsJp1C937kA8H7JZFVMKnK+h9xsqXeFPj9Pj9icGbMG1
+X-Gm-Gg: AZFdTZdQ2Cb5wE6I7KfJQOgfzsuDbkWG6iyzzHFOgIT1O0oKTVw1mgDIAbSFDOhflbP
+	ugly5uqg6YXscGE8nzVmOpt4Y3GAftB3/d1nK3d6jnVZ5tuB2iozWyhobovAMROVYBMKxodtOXL
+	c8Vcvr3+ZuFUEE8T3RA1CskvZmewbd64A6vTZMm7A+arzFLCuQuiE5CaWy0P0+RdRnzMxCFuXKD
+	6poh8G6vwPu3wIni77EexTUb17fy5exQMTqM4u0a1IUKYSU4Yi6JEFbyf57QJQkejAQ8podLCJ7
+	2ld/gciADF/6PNq+HWfr01obLv75MxqxcCzRr1R2oSpn2oXvZo1AmMQjOY/NDlHaBgbiHx8C+0H
+	g15d2oObqr5GG+jCRKkQX7WrwZrTtwWuVRgnZkxOKgQNW/GRC79Ogx5f8PTTc6c2aqoZhe0Itjj
+	5POtqGBRm6vhmC+vOcD+hCTa5JO8SP6zra0VILkscooPmRkU/0XsyRrxCZ1gQ1/ERJURN4NywR2
+	602G7uaoM3C7PXzIeoYIaaJvrGj3QLmCJAH6FuaV5VNw61TJSAiNrfEQhnRbUPAaH0D+2T+DZ1w
+	5n/B24606stvsU3cOrxbBSYaKcttNODISTqlZXPhbS1fwK3Ooai89kgtmo3uZp5i+kyg4dZiC81
+	/GmSLr16xGIY2muilXeQrbt7Q4CatDVakqNzOHzSa9Zv8dSvKCA==
+X-Received: by 2002:a05:6102:5088:b0:7ba:b5ea:c4b8 with SMTP id ada2fe7eead31-7daec57278amr6154320137.1.1796620253292;
+        Sun, 06 Dec 2026 21:10:53 -0800 (PST)
+Return-Path: <bruce.ashfield@gmail.com>
+Received: from [127.0.1.1] (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dae96e9d30sm5106017137.6.2026.12.06.21.10.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 21:10:52 -0800 (PST)
+Message-ID: <6b163fdc.10cedc40.1368fb.e519@mx.google.com>
+Date: Sun, 06 Dec 2026 21:10:52 -0800 (PST)
+From: Bruce Ashfield <bruce.ashfield@gmail.com>
+To: mark.yang@lge.com
+Cc: openembedded-core@lists.openembedded.org, Markus Volk <f_l_k@t-online.de>
+Subject: Re: [OE-core] [PATCH] kernel-module-split: strip and re-sign
+ compressed kernel modules
+In-Reply-To: <20261207041924.310347-1-mark.yang@lge.com>
+References: <20261207041924.310347-1-mark.yang@lge.com>
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 05:11:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252161
 
-From: "mark.yang" <mark.yang@lge.com>
+On Sun, Dec 6, 2026 at 11:19 PM mark.yang via openembedded-core
+<mark.yang=3Dlge.com@lists.openembedded.org> wrote:
+>
+> Strip compressed kernel modules like uncompressed ones,
+> and sign them again if CONFIG_MODULE_SIG_ALL is set.
 
-Strip compressed kernel modules like uncompressed ones,
-and sign them again if CONFIG_MODULE_SIG_ALL is set.
+Thanks for following up on this one, and for the reproducer again.
 
-A module compressed during modules_install is not an ELF file, so
-do_package skips it when it strips modules and splits out their debug
-info and sources.
+I've added Markus to Cc, since this reworks his 3483d029346c
+("kernel-module-split: don't re-sign compressed kernel modules"),
+and he has the raspberrypi4-64 configuration (MODULE_SIG_ALL +
+MODULE_COMPRESS_XZ) that it was found on.
 
-Module compression is the default on Raspberry Pi. meta-raspberrypi
-builds with bcm2711_defconfig and bcm2712_defconfig, and both enable
-CONFIG_MODULE_COMPRESS_XZ.
+At the risk of repeating what you know already, let me summarize
+for the mailing list archive why I don't think this brings back the
+failure Markus fixed. His do_package failure was modules_sign
+targeting the .ko.xz files, whose rule needs an uncompressed .ko
+that isn't in ${PKGD}. With the decompress step the .ko is there,
+and the empty CONFIG_MODULE_COMPRESS_* on the command line empties
+suffix-y in Makefile.modinst, so the targets are the plain .ko
+files and the sign-only rule signs them.
 
-Comment 3 of [YOCTO #12927] asks to take compressed modules into
-account in stripping and signing. The fixes for that bug do not
-handle them.
+There is something else hiding in here, though. MODULE_COMPRESS_ALL
+only exists since v6.12. On older kernels any MODULE_COMPRESS_{GZIP,
+XZ,ZSTD} compresses at modules_install, so the existing guard never
+fires and a v6.6 kernel with compression and MODULE_SIG_ALL still
+fails in do_package today.
 
-To reproduce, build linux-yocto for qemuarm64 with
-features/debug/debug-kernel.scc in KERNEL_EXTRA_FEATURES,
-SPDX_INCLUDE_COMPILED_SOURCES = "1" and a fragment which enables
-CONFIG_MODULE_COMPRESS_XZ and CONFIG_MODULE_SIG_ALL.
+Your patch fixes that as a side effect, but I'd like it to be its own
+patch:
 
-SPDX_INCLUDE_COMPILED_SOURCES filters the kernel SPDX on the
-debugsources list, so code which is only built as compressed modules
-is missing from the SPDX. scripts/contrib/improve_kernel_cve_report.py
-then ignores its CVEs as not-applicable-config.
+ 1/2: make the existing skip key off the modules themselves (any
+      .ko.gz/.ko.xz/.ko.zst below ${PKGD}) rather than
+      MODULE_COMPRESS_ALL. That's a small, standalone fix for the
+      do_package failure on any kernel version, and it is a
+      reasonable stable candidate, since neither Markus's change
+      nor yours is on a release branch, and they can carry kernels
+      older than v6.12.
 
-The kernel module steps of do_package change as follows:
+ 2/2: this patch, rebased on 1/2, dropping that skip as it does
+      now and calling out the pre-6.12 case in the commit message.
 
-  before  strip -> re-sign -> split
-  after   decompress -> strip -> re-sign -> compress -> split
+The empty compression options to modules_sign belong in 2/2, since
+they are only needed once the modules are decompressed.
 
-- The check added in 3483d029346c ("kernel-module-split: don't re-sign
-  compressed kernel modules") is dropped, since stripping removes the
-  signature.
-- modules_sign gets empty compression options, so that it only signs.
-  Its compression rule fails for an external module installed by hand.
+A couple of comments on the patch itself:
 
-This is a behaviour change for every kernel which compresses its
-modules. Their debug files now go to the -dbg packages, and with debug
-info, their sources go to the -src packages. Other kernels are
-packaged as before.
+> +post_strip_kernel_modules_compress(){
+> +    case "$(find ${D} -type f -regex '.*\.ko\.\(gz\|xz\|zst\)' -print -qui=
+t)" in
+> [...]
+> +    find ${PKGD} -type f -name '*.ko' -not -path '*/.debug/*' -exec $compr=
+ess {} +
 
-Signed-off-by: mark.yang <mark.yang@lge.com>
----
-Tested with gzip, xz and zstd on qemuarm64 and qemux86-64. With
-CONFIG_MODULE_SIG_FORCE, no module is rejected on either machine.
----
- .../kernel-module-split.bbclass               | 43 +++++++++++++------
- 1 file changed, 31 insertions(+), 12 deletions(-)
+This guesses the format from the first compressed module it finds
+in ${D}, and then compresses every .ko anywhere in ${PKGD}. A recipe
+that mixes compressed and uncompressed modules (an out-of-tree
+recipe with a .ko installed by hand, for example) ends up with all
+of them compressed, and the find isn't limited to the modules
+directory.
 
-diff --git a/meta/classes-recipe/kernel-module-split.bbclass b/meta/classes-recipe/kernel-module-split.bbclass
-index b10e9315ba..8387297def 100644
---- a/meta/classes-recipe/kernel-module-split.bbclass
-+++ b/meta/classes-recipe/kernel-module-split.bbclass
-@@ -36,9 +36,13 @@ modprobedir ??= "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${nonarch_b
- KERNEL_SPLIT_MODULES ?= "1"
- PACKAGESPLITFUNCS =+ "split_kernel_module_packages"
- # Order matters:
--# 1. Strip the modules
--# 2. Re-sign the modules (if enabled)
--# 3. Split the packages
-+# 1. Decompress the modules (if the kernel compressed them)
-+# 2. Strip the modules
-+# 3. Re-sign the modules (if enabled)
-+# 4. Compress the modules again (if they were compressed)
-+# 5. Split the packages
-+PACKAGE_PREPROCESS_FUNCS += "pre_strip_kernel_modules_decompress"
-+PACKAGESPLITFUNCS =+ "post_strip_kernel_modules_compress"
- PACKAGESPLITFUNCS =+ "post_strip_kernel_modules_signing"
- 
- KERNEL_MODULES_META_PACKAGE ?= "${@ d.getVar("KERNEL_PACKAGE_NAME") or "kernel" }-modules"
-@@ -49,33 +53,48 @@ KERNEL_MODULE_PROVIDE_VIRTUAL ?= "1"
- 
- MODULES_MODULE_SYMVERS_LOCATION ?= ""
- 
-+# A compressed module is not an ELF file and package stripping skips it.
-+pre_strip_kernel_modules_decompress(){
-+    find ${PKGD} -type f -name '*.ko.gz' -exec gzip -d -f {} +
-+    find ${PKGD} -type f -name '*.ko.xz' -exec xz -d -f {} +
-+    find ${PKGD} -type f -name '*.ko.zst' -exec zstd -d --rm -f -q {} +
-+}
-+
- # This function supports both in-tree and out-of-tree modules.
- post_strip_kernel_modules_signing(){
-     # Read .config values to determine if module auto-signing is enabled
-     is_modules="$(${STAGING_KERNEL_DIR}/scripts/config --file ${KBUILD_OUTPUT}/.config --state MODULES)"
-     is_module_sig="$(${STAGING_KERNEL_DIR}/scripts/config --file ${KBUILD_OUTPUT}/.config --state MODULE_SIG)"
-     is_module_sig_all="$(${STAGING_KERNEL_DIR}/scripts/config --file ${KBUILD_OUTPUT}/.config --state MODULE_SIG_ALL)"
--    is_module_compress_all="$(${STAGING_KERNEL_DIR}/scripts/config --file ${KBUILD_OUTPUT}/.config --state MODULE_COMPRESS_ALL)"
--
--    # Compressed modules are not ELF files, so package stripping leaves them
--    # untouched and the signature made during modules_install is still valid.
--    # Re-signing them is not only unnecessary but fails: with
--    # CONFIG_MODULE_COMPRESS_ALL the install targets carry the compression
--    # suffix, and the uncompressed module their rule depends on does not
--    # exist below ${PKGD}.
--    if [ "$is_modules" = "y" ] && [ "$is_module_sig" = "y" ] && [ "$is_module_sig_all" = "y" ] && [ "$is_module_compress_all" != "y" ]; then
-+
-+    if [ "$is_modules" = "y" ] && [ "$is_module_sig" = "y" ] && [ "$is_module_sig_all" = "y" ]; then
-         # Sign modules under ${PKGD}, with M= if out-of-tree module.
-         # Out-of-tree module Makefiles invoke the kernel Makefile by appending M= (the module directory) to MAKEFLAGS.
-         # However, they usually do not provide a modules_sign target. Therefore, the kernel modules_sign target has to
-         # be invoked manually after retrieving M= variable from package source code Makefile.
-+        # modules_sign compresses each module it signs when the kernel
-+        # compresses its modules. Clear the options so that it only signs.
-         oe_runmake \
-             -C ${KBUILD_OUTPUT}  \
-             MODLIB=${PKGD}${KERNEL_MODULE_INSTALL_PREFIX} \
-+            CONFIG_MODULE_COMPRESS_GZIP= CONFIG_MODULE_COMPRESS_XZ= CONFIG_MODULE_COMPRESS_ZSTD= \
-             ${@'M=${B}/${MODULES_MODULE_SYMVERS_LOCATION}' if not "virtual/kernel" in d.getVar('PROVIDES') else ''} \
-             modules_sign
-     fi
- }
- 
-+# Use the format of the modules in ${D} and the options of
-+# scripts/Makefile.modinst.
-+post_strip_kernel_modules_compress(){
-+    case "$(find ${D} -type f -regex '.*\.ko\.\(gz\|xz\|zst\)' -print -quit)" in
-+        *.gz)  compress="gzip -n -f" ;;
-+        *.xz)  compress="xz --check=crc32 --lzma2=dict=1MiB -f" ;;
-+        *.zst) compress="zstd --rm -f -q" ;;
-+        *)     return 0 ;;
-+    esac
-+    find ${PKGD} -type f -name '*.ko' -not -path '*/.debug/*' -exec $compress {} +
-+}
-+
- python split_kernel_module_packages () {
-     import re
- 
+Sure that's a corner case, but it is something that we can handle.
+
+I think it would be simpler and exact to put back what was
+decompressed: either record the list in the preprocess step, or for
+each .ko check for the matching .ko.{gz,xz,zst} in ${D} and use that
+format. At the very least, both finds should be limited to the
+modules directory (${PKGD}${KERNEL_MODULE_INSTALL_PREFIX}/lib/modules
+or similar).
+
+> +# Use the format of the modules in ${D} and the options of
+> +# scripts/Makefile.modinst.
+
+Copying the options is fine with me, but can you say which kernel
+version they match? They have changed over time, so having a reference
+point will help whoever looks at this next.
+
+> This is a behaviour change for every kernel which compresses its
+> modules.
+
+Agreed, and thanks for calling it out. The -dbg and -src packages
+for those kernels will get a lot bigger, but that's what you'd get
+for uncompressed modules anyway, so it's the consistent behaviour.
+
+Markus: if you get a chance to run your raspberrypi4-64 build
+through do_package with this (or the v2) and check that the .ko.xz
+modules still load with MODULE_SIG_FORCE, that would be great.
+
+Bruce
