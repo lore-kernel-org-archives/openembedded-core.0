@@ -1,220 +1,152 @@
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13361.1796639289470162951
+Received: from DUZPR83CU001.outbound.protection.outlook.com (DUZPR83CU001.outbound.protection.outlook.com [52.101.66.6])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13813.1796640755862273595
  for <openembedded-core@lists.openembedded.org>;
- Mon, 07 Dec 2026 02:28:09 -0800
+ Mon, 07 Dec 2026 02:52:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=iFXuBL4P;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qualcomm.com, ip: 205.220.168.131, mailfrom: wenwfu@qualcomm.com)
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jsxM1900636
-	for <openembedded-core@lists.openembedded.org>; Mon, 7 Dec 2026 10:10:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=xnxrJONUOdV
-	DUcJ/QjYJ3tV0eM52tzD54uxjWolyorA=; b=iFXuBL4PcZBqQa17gOx0nes7wwj
-	L09cd+R8AO9MtYV+iWjj31b45glonl48i3Gq+jEI2TMhcQUA3nVW4kiYckCQxqTq
-	q99LdgnQNnqMt5iRPT2pYUIZMKeZLsnWxnrNrKb+rBL/4r0fMeF50w93BDraYzDb
-	AMmYTP5jnkwmahhTJcvPhaefBL2y3ryiyVVc5I+ndT+yjoCY826I1uIdgQJcOkKp
-	k8UvPprk4760y4XQPsWOD3Leb5N1tV5sLIx2heCE9mPruuqra/zcxjakYzt9EWwp
-	2sRRalcpjtSCr9cOo49elDcMQIH5FArb+UWNHarvohYp4Kx2RFY49iBa4YA==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdpk0s77d-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 10:10:57 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AAtQ21573902;
-	Mon, 7 Dec 2026 10:10:55 GMT
-Received: from wenwfu2-gv.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B7AAsgK1573895
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 10:10:55 +0000 (GMT)
-Received: by wenwfu2-gv.qualcomm.com (Postfix, from userid 3975139)
-	id A98063F2; Mon,  7 Dec 2026 18:10:54 +0800 (CST)
-From: Wenwen Fu <wenwfu@qti.qualcomm.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=AHIeMINS;
+ spf=pass (domain: est.tech, ip: 52.101.66.6, mailfrom: adarsh.jagadish.kamini@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=v+FjlJJFc1XNWPhhhpXAnfdB71XwkuPiJyu1Gee0eUJ9oewap7QZizAD7OxVB1VrpXMD+1s0DOzpjHcEuFHbRMzGr+ARehbeU+Ys3mGUv/8+ViUV21Gp9EJFcpJdfwUJk/p3t9w+RpcHKAycrA0YNINcuVPyrUgxL87Qrh6vR9mbvit4FTzTn/LXBTQkBrrPPzEnvB5jzP3JGqIDQsl/mhqQu4xaUuRlnVc/dqskvzcQ/2vnPrZV3wYiIq+MOINs+PDF42nD2fFdEZlH649TlbC5Ctc45+jIZHOhD1gVbD7bHJUovCj9hqwjfmaM04VRmGHXOpKQk3X2ZW4RyP97sg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qjYIVjqguylA/ylSe6uo9ykLVCMyphPSvaYwSynptDE=;
+ b=PL+bK/C9+TWTea/f+OC98azGhpImhETZhK++k5XeGOja30bhVakZdu1QYnigmaac9j0KJkl3AJJXak5jwzoUJ+jfX9F9IZa0WmLmn6c+rrbIxaWPXxoyQgxeaW56AN4FXmJnpNWYpQ/8S3d4yR8K0VBSeDcF3F3jZY2/71O4gCTZwwCBByNckMZKkD4I8xnqAblRjlysot6wwrjrezHZ8J1u6yoJP3fxVCN1mnsD471Nk9caLvCguk62j4df2icro89uArHOTF/OhkKMq76W2ZicP0r1C7/JkEDh6+ACqGN+AJkPRMGvALcmTqIPMDDlFocTuJaYpI4O5cOsE5JCGQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qjYIVjqguylA/ylSe6uo9ykLVCMyphPSvaYwSynptDE=;
+ b=AHIeMINS5jIogOXMdx0uB8sQgP/WoZSfqgBxct0DR+eURkiq5nmJVpXWYlA7lPUbMlEhv35twT5f0dGsbOzBL8I8uUUh6sk4CisXy3JTGVR4DQsx8IuBheqwssqMVgzxfI8gSMdGDVtcrdpZha7oxa/e6abZGum6E/cdESRx/Ll6mJBh7X3LmFnDcinWSjr4z3lX/309C4WjegGBA/ojuPw80FDpsEo7TLle36Gye2dBvwUMtquahSm3Nri3qv8mh+Wp2urxovbA8oN4xElB7UE7Vu1TB+nc9GALyZ87edDBhK+HwAdc2woMvPWLnkY83zDrwIPq3nwaixTp90/iXQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from AS8P189MB1672.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:396::9)
+ by PAWP189MB2376.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 7 Dec 2026
+ 10:52:29 +0000
+Received: from AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
+ ([fe80::f147:85e5:34de:eeff]) by AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
+ ([fe80::f147:85e5:34de:eeff%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 10:52:29 +0000
+From: Adarsh Jagadish Kamini <adarsh.jagadish.kamini@est.tech>
 To: openembedded-core@lists.openembedded.org
-Cc: Wenwen Fu <wenwfu@qti.qualcomm.com>
-Subject: [PATCH v2 2/2] initramfs-framework: add optional earlyesp module
-Date: Mon,  7 Dec 2026 18:10:50 +0800
-Message-ID: <20261207101050.857125-2-wenwfu@qti.qualcomm.com>
+Subject: [PATCH v3 0/2] gpg_sign: avoid unsupported gpg-agent argument passing
+Date: Mon,  7 Dec 2026 11:52:26 +0100
+Message-ID: <20261207105228.776445-1-adarsh.jagadish.kamini@est.tech>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207101050.857125-1-wenwfu@qti.qualcomm.com>
-References: <20261207101050.857125-1-wenwfu@qti.qualcomm.com>
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: DUZP195CA0028.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:10:5bb::18) To AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:396::9)
+Return-Path: adarsh.jagadish.kamini@est.tech
 MIME-Version: 1.0
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX49f/SNnL3vTv
- vNwLdX04u9NxC2ze/jL5DP4tlhQU/0/bMISodXIzpGYLnY3xpkEN5VSsRnn/kfLHEnPeVaxDbeM
- Jl8vlb0bmO1F7VjhypLdLYxDrasOvXbgxRn/erWaWntpnSUlQv9WRK0pKpmEO8liEr6zhZyIuTV
- Rzo7GWMsT+tSpTPFoczp2SaQI7XJQdwhF3BwcNf5n5WA3GyXUFv+s7QWo0M4ImjXcEbXxqDIdST
- uIuO6DOTYWrHXfI4d5jxy9sZpT40gPXNyHwQ5nJwVvbiVrh68bq2FnYnOcm4rt7VH0vwJNuL0Oi
- r6x/4BhGQ6/mS0m7lDWoCR1iD4ncGWsR7aX7lC2hs5es2OS/whhC5I7vb2Ypd2wcorYNOKdiIWh
- xStUaDuh2Mk7W0HpUWYhaRMAaifYiXpJyhJYdfvxlEfeCfdj8Qs7WoMpWTCto8zshJA2RzBGyZt
- rnLiEQ3zo/zVbKmBSxw==
-X-Proofpoint-ORIG-GUID: 2aUAhX9WVZqb8iGWH3K7otnGTknVDYMF
-X-Proofpoint-GUID: 2aUAhX9WVZqb8iGWH3K7otnGTknVDYMF
-X-Authority-Analysis: v=2.4 cv=SvIFe/O0 c=1 sm=1 tr=0 ts=6b168631 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=YMgV9FUhrdKAYTUUvYB2:22 a=iGHA9ds3AAAA:8 a=EUspDBNiAAAA:8
- a=Z1_VuxGfIFo5DTsI-moA:9 a=nM-MV4yxpKKO9kiQg6Ot:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzMCBTYWx0ZWRfX81LE389YycwA
- +vGUsbHJZ/rozpX8B6sP6xoxnjzNoWCrDiagwCz3PhDSKds5cIEkKfbA1/6sgQBKSL7bZiV/vvE
- gPbxBXQaUVBknyzDAD0t2E/QF3aBTTc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 priorityscore=1501 adultscore=0
- malwarescore=0 spamscore=0 impostorscore=0 suspectscore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070030
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AS8P189MB1672:EE_|PAWP189MB2376:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 05cf6c74-e7df-41f8-aa53-edabb499da90
+request-id: 4b3f4c61-8033-4409-10ac-08df54503077
+X-MS-Office365-Filtering-Correlation-Id: 4b3f4c61-8033-4409-10ac-08df54503077
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|10070799003|23010399003|366016|10067099003|56012099006|261021121427099003|261021123027099003|261022075727099003|261022105027099003|261022115727099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: RyTj/TqVdxYtTwq7f5pyeGv6u66JQkENHOJAsTj/nq7IDtEx3PU5twO9XquvMZpcCJQ/54a9+EYK7aOeOjSc+hxKsdINTzdNoTxm7IbS/cCDIxFxO7BLFkgZz1/vtTnRgjz7WfMzgCS1URxkt5NSmErDfEQaj5h9lEeMxz5KQpOY3GqVdwDq4+AE7AKVES+hw1hmsFIic3UE2c/z6ec2YdmRpYr0c889bbc1WjOUMWoxtenjoXyhX6D01oiSbWmX+xsfjjHK7c1MOLBGc/Aj8alAazV+uS5Ie2lEjeRi4KK0TvIp0R9X5w3voo8gWwr+8RWq7nToJ2pqoY8FEd+u+Ghk5GpEgvB5yzrA2eehDrLZAlAgKcCOzm9yv5Bp5aOPIxbHnS41tRBPBMfVYq2mXICbidvGtWUpK0FCBu4OWxPlUtACUku7xvUlKWqIXehuWBpdB6zkBv3jLTbMZgFe2hEgS6mfo9vlz396PoatQ3tt3zVpcktyZ32VoJKLpCsy2IHJ1pZEVKV6At6VVgctgsHNDv57sMKT64D5JRu5+YTitFAkF6fvTVjtI2tZMFyetrpu60wSliurWHWxcofwigLcz8hxb0VbIJ6S5DD3GojVAl6epQ6XUDQ0+yzs3526qoO9+SnmzEalMaoPkxyASvBGe+clU6PAMfZ3xrzS2yE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(10070799003)(23010399003)(366016)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261022075727099003)(261022105027099003)(261022115727099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?LWcevDKualiA7rcC/G/dGzAQPgVZcMnIGEnWlkIlpMKU2mvXn4+cVQCPvbbz?=
+ =?us-ascii?Q?5icghYIkwfMCwL3Tk5oRM7NiHoSW3PO1ZPFAvO2kMlVo5ANQFSO+Hn5NvlVf?=
+ =?us-ascii?Q?ItFj7vLrt8JVZ4NkcQCacVWouZQXDFerlolNaFATwrHAwsgg2kExHBEqa+5v?=
+ =?us-ascii?Q?w+Y4IYGtAjAq12Hrc4d4UXfuMcRF02wR6xBm04fT/jsoL9O+fpwpwfvca3Cn?=
+ =?us-ascii?Q?OUVzP6t7lWmRGBR592zNRZU6U9mNLcm+/dFVqDEyFH6/oLtlBK+jTl7GqCVs?=
+ =?us-ascii?Q?jpPCPnw3i8REQzujOMjpyFujipuMRNqX4fqlRtnQ+mkoMIUKiLlQAzBBbU6B?=
+ =?us-ascii?Q?2AQPnoHWT+Q4AuEyE5bWMJ0bDv/esG50DwFp6387kR/Dho8mSDHA3jDfNHZl?=
+ =?us-ascii?Q?jd6wtPJK4KnbjNjTsyCnlYE3AOjPzRn43Xl5TiPhm64YZUIsj9ijUdTC16El?=
+ =?us-ascii?Q?xcCtgg6SBhA2MIGFCs1budAs3jJq6xVchCq2gKDMnFXXVPUyofp+f2PUWEAv?=
+ =?us-ascii?Q?Km5DPBcso7ybObapsR7R3fKO/YI9t1mcuNA5ErGYmQynDirCGlxdmjo14+uu?=
+ =?us-ascii?Q?PrVT21J4BJY50zJP5EtOmfl+y+gMzER//WZAA9ggUZrxezTNohjie+jG1uvX?=
+ =?us-ascii?Q?i9X2/Cu2aohK7fZhzAZhoW/hL156eXgH7W4NNWQfkEQH8nNElDzd6ozapy5V?=
+ =?us-ascii?Q?dzS58RsoNpiDq/hP9my/dAdx6fMlKO81+HyPFQXG/lUD1iRmnBShuBOZkrFL?=
+ =?us-ascii?Q?rHhVOmp+bnnTUNXO7EhzM9wVPaqKT4sDVomD0KVcIrz3SmcWD9YI7NNcA/nz?=
+ =?us-ascii?Q?b6LKEdccSYDo78W+OtVwYFSn4Gl92Xumqr9gq0AShgwd7yKQHleUobndEDJt?=
+ =?us-ascii?Q?fuNh3v5vxjwZk42tntCmOyZR9UuYxWZrHammlUiP4iDUqjXtvjRFPRUIIOZq?=
+ =?us-ascii?Q?JvxobSTrgd+vXlw1txpwlTLfEQ34+LRbyIFMHqiJpMTEvtqvtT2of7NmIZn2?=
+ =?us-ascii?Q?UEimjIcWg+PS9xcqvJnl0AjV8YgCEMXSb5239cZ9CVDBHBsRl5uZ2YRGvcKD?=
+ =?us-ascii?Q?0pS8L/qguz08u9Pcy70ZFVRooTgnKoOO7KBJ0PF05aX9uzebE9cy1hr0AXWj?=
+ =?us-ascii?Q?bdm9GqyBleBDSqGCxNHwfHad7SvIiEhsvvDO+kFUyvSUzjaM4u8S81NnLxNq?=
+ =?us-ascii?Q?5UVs/n1xQ47qykXbbh39pbfcA77MaQMHJ27jQaIEHQ97HApHmltSNwOGyCIl?=
+ =?us-ascii?Q?ZvGHZIYRhcafL7+z21bQHu7DSG/1NrUYVBS43DPK41vZzJAZ+9OLSAUC6xmD?=
+ =?us-ascii?Q?5j2iNZNQTe7CH3QL+7cowdYE7Bvl3+G6gSfna3aPBh6QhscLCy1Sf3QC5Rwn?=
+ =?us-ascii?Q?t4TB8Y6uuvbWfamCFr+kdwsq7k5HrFL87OUtf+t3VEiWlFMbCvdfICoSt9cF?=
+ =?us-ascii?Q?7z/Jkcsx3wzE2f6mSss377bFiXuC64eUiXXvLNSr92g0J4mGPfMKyJPsv6ZM?=
+ =?us-ascii?Q?dayGycokZgdDgcd1oiBZEkwAgfH2E0fZVPjCTMQkwWzW7/GPrJZf6Kj3NfTV?=
+ =?us-ascii?Q?+9Iez1iwZqhsViFOZtun4arexfErkFAsiig0fcy73awDdzsAazHsg665LA0e?=
+ =?us-ascii?Q?SxRxu+plwh1poEToaZ01D6TNi3X8pnNgYIbAHDaVABEWidtNZz9eyodyObgt?=
+ =?us-ascii?Q?eww//DhsH2Z23E4gOfOXhY1KwWf/QNAuFrRYTj+S3PyMyqbhmFt0JaZ8pWdF?=
+ =?us-ascii?Q?AFOL8Q2T0zU2mnKxHCSMr1QcWFQJJXTtVl2GF0nUJSEdlE4RBjm0zClRurAQ?=
+X-MS-Exchange-AntiSpam-MessageData-1: BhMK/VnSGNrxjgTNhrAEGJewobvfA/aZfFM=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4b3f4c61-8033-4409-10ac-08df54503077
+X-MS-Exchange-CrossTenant-AuthSource: AS8P189MB1672.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 10:52:29.7860
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: RpOSxRYHucjaDvDQ0z25CLNYZLYCff7mpqgKr2zeP9xB9Vx3AXipsau7acMl8vOVkgfO33tbFXzvzUs1YHc1foT9CLFkjGZIf47HqBKbNSY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWP189MB2376
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 10:29:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252186
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 10:52:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252187
 Content-Type: text/plain; charset="utf-8"
 
-With initramfs.udev-root-only=1 only the root device is coldplugged, so
-the ESP stays unprocessed until the real root's coldplug and units that
-depend on it start late. Add an optional module, selected by
-initramfs.esp-partlabel, that tags a vfat ESP-type partition with that
-PARTNAME for systemd and enqueues it through the new udev trigger hook,
-sharing the existing udev queue wait. It does not require root-only
-coldplug; without it the extra trigger is merely redundant.
+Replace the "--agent-program=3Dgpg-agent|--auto-expand-secmem" hack with a
+lock around signing, with GPG_SIGN_SERIALIZE =3D "0" as an opt-out. Neither
+GETINFO nor gpgconf reports whether a running agent has
+auto-expand-secmem (GnuPG 2.4.4 and 2.5.24), so this can't be decided
+per agent.
 
-Install initramfs-module-earlyesp and pass
-initramfs.esp-partlabel=<GPT partition label> on the kernel command line
-to enable it.
+A launcher was also tested: a script passed with --agent-program that
+starts gpg-agent with --auto-expand-secmem. gpg only runs it if no
+agent is already running for GPG_PATH.
 
-AI-Generated: Uses Claude Code (Claude Sonnet 5.5)
-Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
----
+Signed core-image-minimal --runall=3Dpackage_write_rpm, 141 tasks,
+BB_NUMBER_THREADS =3D 64, gnupg-native 2.5.24. "Plain" is an agent
+started without auto-expand-secmem:
 
-Notes:
-    v1: https://patchwork.yoctoproject.org/project/oe-core/list/?series=54417
-    
-    v2:
-    - Package the module from initramfs-framework instead of a new recipe,
-      so it always matches the hook API; drop the maintainers.inc entry and
-      the systemd distro feature requirement
-    - Drop the util-linux-libblkid dependency, depend on initramfs-module-udev
-    - Warn on duplicate partition labels and log when the partition is missing
-    - Enable on initramfs.esp-partlabel alone; it no longer requires
-      initramfs.udev-root-only=1 (it is mainly useful with it)
+  agent before build        lock  launcher  failed tasks
+  plain, already running    no    no        138
+  plain, already running    no    yes       137
+  plain, already running    yes   no          0
+  none                      no    yes         0
+  none (auto-expand-secmem  no    no          0
+  set in gpg-agent.conf)
 
- .../initramfs-framework/earlyesp              | 62 +++++++++++++++++++
- .../initrdscripts/initramfs-framework_1.0.bb  |  9 +++
- 2 files changed, 71 insertions(+)
- create mode 100644 meta/recipes-core/initrdscripts/initramfs-framework/earlyesp
+No clear slowdown was observed in this build: with auto-expand-secmem
+enabled, medians were 929s with the lock and 924s without, over three
+runs each. The cost for sstate signing, which also takes the lock, was
+not measured. The lock only serializes signing that shares a TMPDIR.
 
-diff --git a/meta/recipes-core/initrdscripts/initramfs-framework/earlyesp b/meta/recipes-core/initrdscripts/initramfs-framework/earlyesp
-new file mode 100644
-index 0000000000..0867226fc3
---- /dev/null
-+++ b/meta/recipes-core/initrdscripts/initramfs-framework/earlyesp
-@@ -0,0 +1,62 @@
-+#!/bin/sh
-+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+# SPDX-License-Identifier: MIT
-+#
-+# Coldplug the EFI System Partition together with the root device, mainly
-+# for initramfs.udev-root-only=1 where it is otherwise left unprocessed.
-+# Enable with initramfs.esp-partlabel=<GPT partition label>.
-+
-+earlyesp_enabled() {
-+	earlyesp_label=${bootparam_initramfs_esp_partlabel:-off}
-+	# Keep the label safe to embed literally in a udev rule.
-+	case "$earlyesp_label" in
-+		""|off|*[!A-Za-z0-9_.-]*) return 1 ;;
-+	esac
-+	[ "${#earlyesp_label}" -le 36 ]
-+}
-+
-+earlyesp_trigger() {
-+	udevadm trigger --type=devices --action=add "$earlyesp_path" ||
-+		msg "WARNING: Could not trigger early ESP processing; continuing normal boot."
-+	return 0
-+}
-+
-+earlyesp_run() {
-+	earlyesp_path=
-+	# Read the kernel PARTNAME, which needs no udev database, filesystem
-+	# scan or fixed disk name.
-+	for earlyesp_candidate in /sys/class/block/*; do
-+		[ -r "$earlyesp_candidate/partition" ] || continue
-+		[ -r "$earlyesp_candidate/uevent" ] || continue
-+		earlyesp_candidate_label=
-+		while IFS='=' read -r earlyesp_key earlyesp_value; do
-+			[ "$earlyesp_key" = "PARTNAME" ] && earlyesp_candidate_label=$earlyesp_value
-+		done < "$earlyesp_candidate/uevent"
-+		[ "$earlyesp_candidate_label" = "$earlyesp_label" ] || continue
-+		# Never choose an arbitrary disk when partition labels are duplicated.
-+		if [ -n "$earlyesp_path" ]; then
-+			msg "WARNING: Several partitions are labelled '$earlyesp_label'; not processing the ESP early."
-+			return 0
-+		fi
-+		earlyesp_path=$earlyesp_candidate
-+	done
-+	if [ -z "$earlyesp_path" ]; then
-+		debug "No partition labelled '$earlyesp_label' found for early ESP processing"
-+		return 0
-+	fi
-+
-+	# Install before udevd starts so no rule reload is needed. /etc here
-+	# belongs to the initramfs; only the resulting /run/udev state survives
-+	# switch_root. Let blkid validate both the GPT type and filesystem.
-+	mkdir -p /etc/udev/rules.d || return 0
-+	if ! printf '%s\n' \
-+		'ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", \' \
-+		"ENV{PARTNAME}==\"$earlyesp_label\", \\" \
-+		'ENV{ID_PART_ENTRY_TYPE}=="c12a7328-f81f-11d2-ba4b-00a0c93ec93b", \' \
-+		'ENV{ID_FS_TYPE}=="vfat", TAG+="systemd"' \
-+		> /etc/udev/rules.d/99-early-esp.rules; then
-+		return 0
-+	fi
-+	# Enqueue the ESP before the udev module's coldplug wait.
-+	add_udev_trigger_hook earlyesp_trigger
-+}
-diff --git a/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb b/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb
-index 864ef5feca..349a9553fc 100644
---- a/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb
-+++ b/meta/recipes-core/initrdscripts/initramfs-framework_1.0.bb
-@@ -13,6 +13,7 @@ SRC_URI = "file://init \
-            file://debug \
-            file://lvm \
-            file://overlayroot \
-+           file://earlyesp \
-           "
- 
- S = "${UNPACKDIR}"
-@@ -41,6 +42,9 @@ do_install() {
-     # debug
-     install -m 0755 ${S}/debug ${D}/init.d/00-debug
- 
-+    # earlyesp registers a udev hook, so it has to run before 01-udev
-+    install -m 0755 ${S}/earlyesp ${D}/init.d/00-earlyesp
-+
-     # lvm
-     install -m 0755 ${S}/lvm ${D}/init.d/09-lvm
- 
-@@ -61,6 +65,7 @@ PACKAGES = "${PN}-base \
-             initramfs-module-nfsrootfs \
-             initramfs-module-rootfs \
-             initramfs-module-debug \
-+            initramfs-module-earlyesp \
-             initramfs-module-lvm \
-             initramfs-module-overlayroot \
-            "
-@@ -112,3 +117,7 @@ FILES:initramfs-module-lvm = "/init.d/09-lvm"
- SUMMARY:initramfs-module-overlayroot = "initramfs support for mounting a RW overlay on top of a RO root filesystem"
- RDEPENDS:initramfs-module-overlayroot = "${PN}-base initramfs-module-rootfs"
- FILES:initramfs-module-overlayroot = "/init.d/91-overlayroot"
-+
-+SUMMARY:initramfs-module-earlyesp = "initramfs support for coldplugging the EFI System Partition"
-+RDEPENDS:initramfs-module-earlyesp = "${PN}-base initramfs-module-udev"
-+FILES:initramfs-module-earlyesp = "/init.d/00-earlyesp"
--- 
-2.43.0
+Changes in v3:
+- Rebase on master. setup_gpg() now returns the gnupg-native bindir
+  (02992fd430), so the new tests no longer append usr/bin to it and
+  call the native tools by full path. This fixes both autobuilder
+  failures.
+- Tested with oe-selftest -r signing on current master (all pass,
+  including test_signing_packages with package_rpm). With
+  gpg_sign.py from master, both new tests fail.
+
+Changes in v2:
+- Replace the agent option with a lock, add GPG_SIGN_SERIALIZE and
+  selftests.
+- The yocto-docs patch is sent separately.
+
+Adarsh Jagadish Kamini (2):
+  lib/oe/gpg_sign.py: serialize signing instead of passing agent options
+  oeqa: selftest: signing: test parallel signing and GPG_SIGN_SERIALIZE
+
+ meta/classes/sign_ipk.bbclass           |  3 +
+ meta/classes/sign_package_feed.bbclass  |  3 +
+ meta/classes/sign_rpm.bbclass           |  3 +
+ meta/lib/oe/gpg_sign.py                 | 22 +++---
+ meta/lib/oeqa/selftest/cases/signing.py | 95 ++++++++++++++++++++++++-
+ 5 files changed, 114 insertions(+), 12 deletions(-)
 
