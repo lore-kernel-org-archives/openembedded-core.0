@@ -1,214 +1,186 @@
-Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.23])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.15999.1796649801438639246
+Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.5])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.15861.1796649800806978458
  for <openembedded-core@lists.openembedded.org>;
  Mon, 07 Dec 2026 05:23:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=xz4k6niM;
- spf=pass (domain: est.tech, ip: 52.101.65.23, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=CrAzYQUj;
+ spf=pass (domain: est.tech, ip: 52.101.70.5, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o/e/YUR21MTbIaxCATHRIdqpQgS2YRgE0MFxr/Pwz2TwkVvMcTUGHD2zO5T5mzfQSiVVfQ/5lsRNnqQKge4Hqo5e0XdDcLFi8V5zy8QwPPiMR4IpbQ+WN6xCSx+j1h/DjSani0NfE/Tcb654CauYl4bp2yA2C2ClItBM+9VyslMBslvY6Y6DNhUjfrV4a3TCMIiioHPHt5IxwPJB8n/5CgiLoLI2hywF/+BrgaAdNDDYIi/mMNqAOgicTi/MDJog+IpG7XHAbjbCmoSi1JlyzHkoevkTDoloPyqCRVOLwtWoIX3fJZRkPpFiVwVrKSf6brrmSEzSQsMPaEq2lUC3QA==
+ b=h+pksH+WDJkprAbvk2fFicvYmUWWqhFRSK46SXZMvXtMGeBqJQuw6hIqD1tjG/CePWQlK2K7YBcTfTJbOf1+3FHkPWemgSZIpkRGNaw+a2H3nrnxgU0saAK0xmDP2xazPnFVap8uIZTYWhWVF8J5XxTPr5CypQX8V0PEpILkoW/2TnowYe5M+38kKc7DBahKb1pkNOkGfUb08bpt7C+khsjmujZavQJSIYh0474S2zw+CSpYnJ6mO5CI2Zo4gxfdTqONddXjbHWAv/0E3ulKN8jTfvCVDATHKiFBlJGk8BtSdPOymHrXn94JV4Mynj7cqxG1yqlUx6ezcmJ3rELcRA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LbVnVohnXewwPaghj4FXb8fAKa6dn9/eiWooGxkWlkY=;
- b=uVRerb4+cLvoh1bdNRdV8Pus9NLCjy4f0geGAYys+aaVB135RzOem6ujceMSk8QiBsSQ4TyrOpJUS+2Sc2FEgRBFjUkMxNJm+BkKN0/bEQtmkjGQzWX4gAc7CLLnxZkfJeeauAUxOwar6K24XWBrhL3npPRazYO1ePd7Iat2k3IpuQPsPrIzcLHhpawjCMnmhI+YaZapCwNsnrkjOfAJgVdyuJv382XeEq0ayMHsn1BaZxsjCPBewNu1pHCNpRXh7lql69IXq0DZwEiiEKAC1CsL/XcWkk+0czCthmOw0sJdYgWqNAE6OeH7ZOF8ofT9HR2LXzHY8z1uM9rabMC5EA==
+ bh=JO8XqkrdCoKJnXvOEZ4q3P5gviqtTrBZmsEg3r0OHmY=;
+ b=s2VQz7t15YuJNDR5Gnvm/GPdTQSxfFzLU7zXFL5caGt3FQXGUiRJYxslVKnvNMRgyXED2zddDdrsTGAnfF93T/WEmPo+J0Il4+gh1zV9459zcozt3CShmm6vZQ1gslYlSXtCplYH2D0dNxI+ZOthlc/bI14UZCNCnNUUZYN4xjTEf+9aKZHELjFLK7CfIUQsx+tsFAwdXsz7PikUxoahYo5cVpnUDFPQCGSabIjF4dCsGVuF7G7Pu0vPJi5cwdMlTDJ2S3svPstg4BNpamAb9B7q//dLJyh1F4DQ2x5AW+5nYIyxz/jL7yc+7JViqR79z97wZNpZYL80Pi+5RA35Ow==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LbVnVohnXewwPaghj4FXb8fAKa6dn9/eiWooGxkWlkY=;
- b=xz4k6niMOamEPsCwavQHPwndSIZs87WHaceyJuZ+I4g9BlJCRyMWUUHHDLTH3jOr+ZGhAJZQ5amafaXQaQfd4e4m3dULhUDOpEf5iOXAfYjoGmGOMy+odDOx9rJ4YEG7pZcuZFrRR1sk/6EULvPsaZAZPv03V+N3oCaF6J796T2h1wd1L0Wdcm6AKB4FFat5mNsPoZqKecxlbC77XyJdvTnCtAKSRO/t/zMeC7EJ7GpxUg5aTFUep51XXz8OatYcv8ccA1j2wFJcaTVwwgJzx+dQ8+jkY8Vowgl/bG7BHiOqNEt1JGjVSkKFoZokEWZk6vFoOZnsYMQ63Qt4tzUJsA==
+ bh=JO8XqkrdCoKJnXvOEZ4q3P5gviqtTrBZmsEg3r0OHmY=;
+ b=CrAzYQUjZ19DscT57pwTRPqNwZ1cW22qTDYviz+0kana4lMyOR1q7z4MgPH/p1ZL6dqTOym5qDWnCNkqRgbNuFJ/Y6ldHbnw6sTeuHhhpCmKI9vdU4jxED5iud3M7YnzH/7zqcATk5vipNrFMuETcG81c2tq0ZdbCxEAY9+Sd10S8+46G4g6SAPrBHYklNJ/DwojLIAJklfdmLVPJNrmt3mwC/cxoqfluKZ7YcMM3DaLOpNhFXimcqmzZRNYr7JHSNW3bo8d43UCuEl+FLVtFWQEdqXR9q0LZXQbP1UmjZBHghix6k4im8WMR6NkohJ2KR6JqDiVzXtOvZwwHolV+g==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by GV1P189MB2130.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 7 Dec 2026
- 13:23:13 +0000
+ by AM7P189MB0995.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 7 Dec 2026
+ 13:23:16 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 13:23:12 +0000
+ 13:23:16 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 5/8] gnutls: drop Add-ptest-support.patch
-Date: Mon,  7 Dec 2026 14:22:58 +0100
-Message-ID: <20261207132301.12424-6-jaipaul.cheernam@est.tech>
+Subject: [PATCH 6/8] libgpg-error: run ptests without make
+Date: Mon,  7 Dec 2026 14:22:59 +0100
+Message-ID: <20261207132301.12424-7-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261207132301.12424-1-jaipaul.cheernam@est.tech>
 References: <20261207132301.12424-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: LO4P123CA0517.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:272::20) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: LO4P123CA0508.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:272::10) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|GV1P189MB2130:EE_
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|AM7P189MB0995:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 14923b99-718a-4d53-8146-1c56c759c807
-request-id: 35179497-571f-4aa2-bf2c-08df54653d5e
-X-MS-Office365-Filtering-Correlation-Id: 35179497-571f-4aa2-bf2c-08df54653d5e
+client-request-id: 5ee6bad5-f7e0-4231-8205-73e4a38eef0d
+request-id: 657f6944-2abd-49f1-9725-08df54653e0f
+X-MS-Office365-Filtering-Correlation-Id: 657f6944-2abd-49f1-9725-08df54653e0f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|22082099003|56012099006|261022113327099003|261022105027099003|260925021311599003|260925022911599003|260925021911599003|261021121427099003|261102123227099003|261021123027099003|10067099003|261026135527099003|261021133027099003|261021130227099003|261028144727099003|261026140227099003|261022115727099003|261026121527099003|261026130827099003|261022075727099003|261021135927099003|261009223027099003|12006099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: 0soHO/NjVMSlIt/3esJHIcy3INh6ZqY/nQXsZ/AzD37E68T+bRD6CSaj35JRsHgCHgifZ9XJANCorxFJXDSE4uIWvXqP8IxikRrY1MSNKz3l4+RoR13XdR7cn6X9olCkSzzR7GUJlIHfU6eQSNeCdyBUVMKQSaAN1pVYeo7Z82BJ5MEyYYOosCIB3706QZGxovbQVy3jGfs+stSmmgsdKBjoatfrBhIBfFuwXPTs1HnpQLUGd+RfxYzGuQCWUl3ar5ytV5olfjZy8OyvehskImVlabfXYXHyUp9e2/vCKZoT+jgHRM8SW4Gw8rH79JC9ElwSZcUmrDeXAzsDJohiXeUCr13NRrWzW1QGJaS7v+A59xNXRwpG5HF0AN28rGx++MJ17VvhafC7tOt8S3gpjPHmJQMooDXeJuAFOFQl7jl+RTTNqj7OVf6//C9+harINnflwhw7qtoOecSAFjFmWSf7ufYcprU/dKhNtTwdsaH2uzfwQ24DutCpIno2wqnWtISA3W7sOrrClt+H3GE6vTeF0ItF8BsZTMeDXJXxpP9TJAJWf/Hphr1eZAcEY2QZipahb67xRt25TZGKXtZqSvqYE5GtmI28s69RdNk4uHQgIS2rUBMvYnbOVkPTyonj
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(56012099006)(261022113327099003)(261022105027099003)(260925021311599003)(260925022911599003)(260925021911599003)(261021121427099003)(261102123227099003)(261021123027099003)(10067099003)(261026135527099003)(261021133027099003)(261021130227099003)(261028144727099003)(261026140227099003)(261022115727099003)(261026121527099003)(261026130827099003)(261022075727099003)(261021135927099003)(261009223027099003)(12006099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|22082099003|18002099003|261028144727099003|10067099003|56012099006|261026140227099003|261102123227099003|261021121427099003|261021123027099003|261102130727099003|261026121527099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: wTgCBSg4hQvrZnT+MuuyJHldhAy0l475gJrkJ/U+AhhN9KBtsD2R1YiErPDLvAnmewLd3ZSplgbH/RVME0EsdLtl7C+lpZ2aGO41MD/54Yqy/k/YYtLyMJ4MluwQ3zYJQjqY37PfBv/lFSWP9diLYX6/6cXb5RvGCEiMf+vuAfRFJZ3lXqVUVyEkUbvy2BsFQB0dkGV6w9uocrQ7JITR85N637NlDpDC4vTdObxB2Eb30D5Q6M11dTmFU63RpETEHb6on8qIseDHTHoF/DbGU34SNvq6ExCPJ8/JTaTIrJOLe6qWxRXR+ole9FFpuRyDuIAEeppgBQGqhyG5zCXQjCekAYAsf79O0y/u11kxoP2KX0vSF+zeAmiU8GrKgi4dltP1RCnbj4kblbfUTwmYlNvsbs222gVlFv9HrvzuCSb3HfoEDO/ZhniVbhXrZi2pqR6CFO+UeKLVEnZU5bq+1/J2SRhfdL/DQODl+YAVbhPxPGTEJLNx9aNdcUx0rXkmg82d3C5S/0hfuUacDfSfeXxQttVITqc8LSVGgCDbNyM0E5k0Qzk8t8dJhIjYxz8vsakLKFwzgDMbwoTPvdpu6znQl31ELVymn4fquC1cR6/zzKOc+IddZZ/mPojUJzcRHe1KgeJo54QodFqZfRooWKxbmh0jL+N/wa5hpfu4agA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261026140227099003)(261102123227099003)(261021121427099003)(261021123027099003)(261102130727099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?VQ/13EU5JSZ1XI+y66vYriSgC+S+7pxagDMcCpZg6QnYuihxxfoKDVyYhC76?=
- =?us-ascii?Q?N9gKqptd1pmk4oh5WSrKj3Iuoc+Qp/sfAkd+QkWyUsJQyYuhUT5qYKS/8sZu?=
- =?us-ascii?Q?ediLvuDP1pVeE3W6yADWgBuT1r07lT835sc+zeseB5ibFuHoc8vJh7mepjQu?=
- =?us-ascii?Q?DT89RUOveLKZkqb7hXg6NsckR1ocjffHLLCajcyC/uTWM8ya4xwhUsjT+OGI?=
- =?us-ascii?Q?A0DlEh9gti++G/djWwbdECrun+FNiJhRD255FpboneMnlH3aclTUyQqiQfkG?=
- =?us-ascii?Q?KSmKsEED+6kvePtW1TvZBGcUENqgaMjKi33/4HQF+pEBNEiCDhsLkB9EehxW?=
- =?us-ascii?Q?1LjXzxDKn7vHZ60XVBOF0SP+xuPMGBbvSrZ0cZ7KPOBr9UzKr9/m2ZK0Kjql?=
- =?us-ascii?Q?4Dl3T9owquPsfnOApEhlpu54uFXcjZmugp7siimpo39ryXRu+5k9roClqLIY?=
- =?us-ascii?Q?+W+BriZUPjtBGMEDG/nt3ig4sWT4q2EtQWzFfCtOolHVOfPZlm6Z5io3kBS5?=
- =?us-ascii?Q?5XBWIt1aaB+Ni/nFvBIhHIkYNsDMgc23VZyQiWPjLFejk5xvl7n72Ulr0w5q?=
- =?us-ascii?Q?uNZLN3XgqEUBxfqPPhOwy3Tu3TVajZR4XSrz5vVyT5iyMyltf18FPN9RKxwz?=
- =?us-ascii?Q?sxQ5ZsSwaAWZTFG8dR2u0YWV2S8TdPc45lpojp+dVE9qv7zDzwp7TZIWCZWV?=
- =?us-ascii?Q?ems+Knt3NF5mNV0IxybULltV2k96u1nMi/fQIVC6X5Y0pnSyM0XRezWzeBPM?=
- =?us-ascii?Q?fB6p7vFe2JichfCtw+zUo82WKah0pXpEpsmxf7LRcUApLlbYdVAV2a7lEWeq?=
- =?us-ascii?Q?54ZPb2JrGycuZa39SSEHJnf4vGEnh/HDtt948lolNIaVMDgwych6rId/guSP?=
- =?us-ascii?Q?Bk3WUM9z4lvyvzBINxkpnLGbl4VsRgvDwoSwxmTmihFrcmrMcgr4BFA5xP/V?=
- =?us-ascii?Q?6AjDIRjEJuPdQbzaBWV7Wk633LmitZmRs0/gPXZr+3cDhpG0xyl+bMaCAnd5?=
- =?us-ascii?Q?xdHJCZ1cZ5+CErasAaH4xyAHBIv9sXMK2kIVvLqgBCrGATn/RfGPB5LbAAgX?=
- =?us-ascii?Q?N8/Ie3MEEUvFahjNHM2QQP0jQvy+gq73vpEZzlrped7iUspvZqDkCOqffVDR?=
- =?us-ascii?Q?jrm6hVo87TD+96UKCi5Yuc8z96zqJzs+yqfqngpydA1l5X5tV3WuiC1lNq0m?=
- =?us-ascii?Q?B3TYcMNhD+U8LMJ9pIIUd+TiSjPfyjhUwS0uJP/NKK2lCaffn0n596kN+C2a?=
- =?us-ascii?Q?122JYrDMZgpkDPTc/uQJ9htVr4TK04AyPV5QrV3uxgFDIRwW+/xt2yLDzVea?=
- =?us-ascii?Q?8itLSu9rqHyKtkYMDusc+YbN6Cp1ht2GJjNzSfSXV1G2R5hLlSETUq/25c5V?=
- =?us-ascii?Q?6KfAm2ribpAIpgAwTtOIsWicI7EYF9q0b/R77fmxWtuXpbZNg/xXu0jZCEWe?=
- =?us-ascii?Q?oGG+QVIcTP6Tf4TDGCM4x5QJ5JypiqNDBwP050o1ukTiTMRfOtllJlD+UDrl?=
- =?us-ascii?Q?zcMd1t3dzT+CsJHwlw8s2Nt0eGb3JcWc+axkGpA9M4BGYJbuwtIwi4riiem8?=
- =?us-ascii?Q?m1PtOqQgo2wMSx6lzsNezkFi3koa1APZZCGxoA7BxzAdxbrzMhwO+r1FDqdF?=
- =?us-ascii?Q?EMEDpHzVd/5gOpWEjCXvo+j4nNZqU8Jw1nTH3eR2kMK3alFSkIXwKiXoQ0Yu?=
- =?us-ascii?Q?rYZ8IAIH4AEsXikZIxjeOy1ljaEqbIYtb/l3mp6VE7cBhm+tOvPkcdNag+M0?=
- =?us-ascii?Q?NvEi+wjlvNUNmOUTVSvjsOlxOH7moOk=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?9pzgTylnzNkhvE4+uQdB6Ltqg5Gsd9Dh6NLuR1FhmYTxkj+oGkF2lZGNgTuy?=
+ =?us-ascii?Q?Ni/B5HsqWNvsNIHs440ONWb9NdyQSDkPTZ9kZX6IV/VKe1Pa/8DbBCzHgdKj?=
+ =?us-ascii?Q?gPC64TqHA5/gYvcZMDQoM6Kjl0r9h9JoxzdiXlDRzPLNtGMRMpNnzpDr+7do?=
+ =?us-ascii?Q?lqgKLZ9IFiEs7wZs0lqkkVYonIw+fnM70CbsZBc08N95qwj8JqpcAFZWBKuY?=
+ =?us-ascii?Q?i35n3BjYKO1RtIfiDVmIP6+6LKBUP16S9qGJwWKjXuhbgz+BvEm5j3s2lTD4?=
+ =?us-ascii?Q?UB7ynEWADtgSYQK0SQc9cNibN+kADdVtT24NS7R1f5VIXZGHggjIAdvzGLwv?=
+ =?us-ascii?Q?/nOdns7+0tu/wIzWEqVDZdajwQkPg86t8xOFL2FlbHUfGzCpEnJj7NwoxRl2?=
+ =?us-ascii?Q?Ub8jbwnxI4rNAJE8PzRzZEaYTV3BT/aDIXgILpEIkIX9bYQkAX6f85lXPYuU?=
+ =?us-ascii?Q?eNZoUq4zo48rC6kTdHi2HRvbfb5KTS4wrxfO+4hH76Yd6G7IgTYgIFRwlHuP?=
+ =?us-ascii?Q?erd+gU4m8edn3vjDXhuEeXk9er4LHsDSw+labQKq8XGelmW5qYvJOVxh+kKd?=
+ =?us-ascii?Q?O4GB+haDman1BSiDenQvJaHuCtyIXMMPuHLD9zdIdeYzxXW1WYz5LyWZNwHf?=
+ =?us-ascii?Q?DZ+NqWKADNmCwNcR3T9I2pawoZMY5EDDc4vQhPJgBWFubrwbR228OjGya+7i?=
+ =?us-ascii?Q?kbzRi7vt2qsUoktyWCD9/NEDcHCXWO2WELsBO5LkUqJ+hoay2U+nJXD8RxX6?=
+ =?us-ascii?Q?YKZjrKqx2u1WibBgu3zeQeEepjmw+WFAjPzbVBPoBASaH2gCcCduk/nSGBR8?=
+ =?us-ascii?Q?NEkVm6I0+QRDpP6NmC6XsXjXNpx/zKINN1E+Qh7gCWoxXMjJ+rWC2PL/POe9?=
+ =?us-ascii?Q?odT8Qb3N7WhNEFtlsDtnUMWQbkejHtwKeOoG63zL4okioi1nOJw+BOiLO6xO?=
+ =?us-ascii?Q?s6JBaTjoCCup94dvhG4eB6SSesSZKyq3/7/uRS8TrLKyfOXd7+muURpAVwe3?=
+ =?us-ascii?Q?XJ6FbHq6CH/icP4UtCP1ULZFfwRVi94V6mJ8uYA5ydKh1nYsYxNi2L5SV7Hj?=
+ =?us-ascii?Q?8j+wcJ9hE2JDjeqzCeuFaa1UTsAKKWR/s0qN+OlbuN5kjBNbLXIJjcGDL5CV?=
+ =?us-ascii?Q?zjAY5Evfuujsfb7TL39dAUstjkcHOHCypFC3ZlMeYU8w8N+8x0KSl0qsacgD?=
+ =?us-ascii?Q?CYLbj9FeXe2x5JHsyKpdW+hGoBkj7g46kpN/3FuyUII1vEE678vJuIdG6tL4?=
+ =?us-ascii?Q?fK6cM6xaZraL9UtklHkDg16LcpAjSsLNO8dV6oKyacZLNE8qQcLmo4QSmsSw?=
+ =?us-ascii?Q?c54B2FiOCe+YM1qJqZYTSkns9JoicNUmmr/2Zx4g1Uclnbr6BCUhHgSd6vQa?=
+ =?us-ascii?Q?iziKiJ0rtPCpUJO46s4TkYfHpgEw3hagPg9b1806YO2DmKY+wj53z32bcBeX?=
+ =?us-ascii?Q?MTDamZs8IhVwjTd5/6Q1BQJD5NyR+F2TN6REzXcoAzOl4BiWz0LiqqVMpn/S?=
+ =?us-ascii?Q?Ad7nvR5xS4bsojnCYDfm4SGkPtz36lUYBMt8Lpg19fS5Ml56ijpzH2fWDgiR?=
+ =?us-ascii?Q?z6EWhdGIP3iSWLQ5Cwxg/qmkszeUF0Ap3pkHwyym9XVhLgpNpOHLKcvuSvPW?=
+ =?us-ascii?Q?vagQTLLdjJIDdSaxPBQ9ZZRQzVS6Erfgpteg3aV+wh1VRxBlej/VSUobxnXo?=
+ =?us-ascii?Q?7KStIRracZ3TB5ZONN2P2seuCgHC/omRg0tS3nP0SAeDT+SvHwLu2m7DYFR4?=
+ =?us-ascii?Q?AH2JFFAbOe7dwhjmIe7qEPFj8teL4Ao=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 35179497-571f-4aa2-bf2c-08df54653d5e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 657f6944-2abd-49f1-9725-08df54653e0f
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:23:10.9132
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:23:12.1420
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HWPxptisnlG03yZ3ckXXK+z3Wg/lje+WV9EaGA7enVjlLIdLN+R8o2RNYv0bB67LEDBUJysX65fSjbyBxc6oOwxRBA+FWFo+INEyKbs0pK0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1P189MB2130
+X-MS-Exchange-CrossTenant-UserPrincipalName: VKYIBo1UPFuIeeg+4UirksEDfeH5/d1MXLztaQDcxxyqOAgyXl2GPdK+RCAJ2sisU+3TbguZYqVD3FKbRSl7SSzsvoqoBWqzn7GDG396gmE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7P189MB0995
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 13:23:22 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252205
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252203
 Content-Type: text/plain; charset="utf-8"
 
-patch only builds and installs test programs through a custom target.
-Build and install check_PROGRAMS directly in the recipe instead.
-
-verified core-image-ptest-gnutls on qemux86-64.
+Run the test binaries directly instead of using the Automake test target.
+dropping the make and bash runtime dependencies.
 
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- .../gnutls/gnutls/Add-ptest-support.patch     | 57 -------------------
- meta/recipes-support/gnutls/gnutls_3.8.14.bb  | 10 +++-
- 2 files changed, 8 insertions(+), 59 deletions(-)
- delete mode 100644 meta/recipes-support/gnutls/gnutls/Add-ptest-support.pa=
-tch
+ .../libgpg-error/libgpg-error/run-ptest       | 34 ++++++++++++++++++-
+ .../libgpg-error/libgpg-error_1.61.bb         | 13 +++----
+ 2 files changed, 38 insertions(+), 9 deletions(-)
 
-diff --git a/meta/recipes-support/gnutls/gnutls/Add-ptest-support.patch b/m=
-eta/recipes-support/gnutls/gnutls/Add-ptest-support.patch
-deleted file mode 100644
-index b945474173..0000000000
---- a/meta/recipes-support/gnutls/gnutls/Add-ptest-support.patch
-+++ /dev/null
-@@ -1,57 +0,0 @@
--From 6d524052b77e431902c8216e9964c6cb955feca6 Mon Sep 17 00:00:00 2001
--From: Ravineet Singh <ravineet.a.singh@est.tech>
--Date: Tue, 10 Jan 2023 16:11:10 +0100
--Subject: [PATCH] gnutls: add ptest support
--
--Upstream-Status: Inappropriate [embedded specific]
--Signed-off-by: Ravineet Singh <ravineet.a.singh@est.tech>
-----
-- Makefile.am       | 3 +++
-- configure.ac      | 2 ++
-- tests/Makefile.am | 6 ++++++
-- 3 files changed, 11 insertions(+)
--
--diff --git a/Makefile.am b/Makefile.am
--index d04e475..893f750 100644
----- a/Makefile.am
--+++ b/Makefile.am
--@@ -205,6 +205,9 @@ distcheck-hook:
-- 		$(MAKE) -C $(top_srcdir) abi-check-latest; \
-- 	fi
--=20
--+install-ptest:
--+	 $(MAKE) -C tests DESTDIR=3D$(DESTDIR)/tests $@
--+
-- .PHONY: abi-check abi-dump-versioned abi-dump-latest pic-check symbol-che=
-ck local-code-coverage-output files-update AUTHORS
--=20
-- include $(top_srcdir)/cligen/cligen.mk
--diff --git a/configure.ac b/configure.ac
--index 2e51385..52d531d 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -1411,6 +1411,8 @@ AC_SUBST(LIBGNUTLS_CFLAGS)
--=20
-- AM_CONDITIONAL(NEEDS_LIBRT, test "$gnutls_needs_librt" =3D "yes")
--=20
--+AM_EXTRA_RECURSIVE_TARGETS([buildtest-TESTS])
--+
-- AC_DEFINE([GNUTLS_INTERNAL_BUILD], 1, [We allow temporarily usage of depr=
-ecated functions - until they are removed.])
--=20
-- hw_features=3D
--diff --git a/tests/Makefile.am b/tests/Makefile.am
--index b55eaf0..e3713b2 100644
----- a/tests/Makefile.am
--+++ b/tests/Makefile.am
--@@ -693,6 +693,12 @@ SH_LOG_COMPILER =3D $(SHELL)
-- AM_VALGRINDFLAGS =3D --suppressions=3D$(srcdir)/suppressions.valgrind
-- LOG_COMPILER =3D $(LOG_VALGRIND)
--=20
--+install-ptest: $(check_PROGRAMS)
--+	@$(INSTALL) -d $(DESTDIR)
--+	@for file in $^; do \
--+		$(INSTALL_PROGRAM) $$file $(DESTDIR) ; \
--+	done
--+
-- distclean-local:
-- 	rm -rf softhsm-*.db softhsm-*.config *.tmp tmp-* x509-crt-list-import-ur=
-l.config.db port.lock.d
--=20
-diff --git a/meta/recipes-support/gnutls/gnutls_3.8.14.bb b/meta/recipes-su=
-pport/gnutls/gnutls_3.8.14.bb
-index 0369812cd0..2d672bfd85 100644
---- a/meta/recipes-support/gnutls/gnutls_3.8.14.bb
-+++ b/meta/recipes-support/gnutls/gnutls_3.8.14.bb
-@@ -22,7 +22,6 @@ SRC_URI =3D "https://www.gnupg.org/ftp/gcrypt/gnutls/v${S=
-HRT_VER}/gnutls-${PV}.tar
-            file://arm_eabi.patch \
-            file://0001-Creating-.hmac-file-should-be-excuted-in-target-env=
-i.patch \
-            file://run-ptest \
--           file://Add-ptest-support.patch \
-            "
+diff --git a/meta/recipes-support/libgpg-error/libgpg-error/run-ptest b/met=
+a/recipes-support/libgpg-error/libgpg-error/run-ptest
+index 2d23159eb0..9923f8a15d 100644
+--- a/meta/recipes-support/libgpg-error/libgpg-error/run-ptest
++++ b/meta/recipes-support/libgpg-error/libgpg-error/run-ptest
+@@ -1,3 +1,35 @@
+ #!/bin/sh
 =20
- SRC_URI[sha256sum] =3D "7e2d258071f5db9620aa7ff34259331d004f7beafa3eb18560=
-cfaf60acfbf02a"
-@@ -69,7 +68,14 @@ do_configure:prepend() {
- }
-=20
- do_compile_ptest() {
--    oe_runmake -C tests buildtest-TESTS
-+    oe_runmake -C tests $(makefile-getvar ${B}/tests/Makefile check_PROGRA=
-MS)
-+}
+-make -o Makefile runtest-TESTS
++cd "$(dirname "$0")" || exit 1
++export srcdir=3D.
 +
-+do_install_ptest() {
-+    install -d ${D}${PTEST_PATH}/tests
-+    for t in $(makefile-getvar ${B}/tests/Makefile check_PROGRAMS); do
-+        install ${B}/tests/$t ${D}${PTEST_PATH}/tests
-+    done
++all=3D0
++failed=3D0
++skipped=3D0
++
++for t in @TESTS@; do
++    "./$t"
++    result=3D$?
++    case "$result" in
++        0)
++            echo "PASS: $t"
++            ;;
++        77)
++            echo "SKIP: $t"
++            skipped=3D$((skipped + 1))
++            ;;
++        *)
++            echo "FAIL: $t"
++            failed=3D$((failed + 1))
++            ;;
++    esac
++    all=3D$((all + 1))
++done
++
++if [ "$failed" -eq 0 ]; then
++    echo "All $all tests passed ($skipped skipped)"
++    exit 0
++else
++    echo "$failed of $all tests failed ($skipped skipped)"
++    exit 1
++fi
+diff --git a/meta/recipes-support/libgpg-error/libgpg-error_1.61.bb b/meta/=
+recipes-support/libgpg-error/libgpg-error_1.61.bb
+index 982f6edc63..495a75c624 100644
+--- a/meta/recipes-support/libgpg-error/libgpg-error_1.61.bb
++++ b/meta/recipes-support/libgpg-error/libgpg-error_1.61.bb
+@@ -27,8 +27,6 @@ inherit autotools binconfig-disabled pkgconfig gettext mu=
+ltilib_header multilib_
+=20
+ require recipes-support/gnupg/drop-unknown-suffix.inc
+=20
+-RDEPENDS:${PN}-ptest:append =3D " make bash"
+-
+ MULTILIB_SCRIPTS =3D "${PN}-dev:${bindir}/gpgrt-config"
+=20
+ CPPFLAGS +=3D "-P"
+@@ -39,13 +37,12 @@ do_install:append() {
+ 	oe_multilib_header gpg-error.h gpgrt.h
  }
 =20
- do_install:append:class-target() {
+-do_compile_ptest() {
+-    oe_runmake -C tests buildtest-TESTS
+-}
+-
+ do_install_ptest() {
+-    install ${B}/tests/t-*[!\.o] ${D}${PTEST_PATH}
+-    install ${B}/tests/Makefile ${D}${PTEST_PATH}
++    tests=3D"$(makefile-getvar ${B}/tests/Makefile TESTS)"
++    for t in $tests; do
++        install ${B}/tests/$t ${D}${PTEST_PATH}
++    done
++    sed -i -e "s/@TESTS@/$tests/" ${D}${PTEST_PATH}/run-ptest
+ }
+=20
+ FILES:${PN}-dev +=3D "${bindir}/gpg-error"
