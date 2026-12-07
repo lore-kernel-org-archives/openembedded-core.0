@@ -1,208 +1,217 @@
-Received: from aer-iport-1.cisco.com (aer-iport-1.cisco.com [173.38.203.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12325.1796633581206596724
+Received: from PNYPR01CU001.outbound.protection.outlook.com (PNYPR01CU001.outbound.protection.outlook.com [52.101.225.55])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12332.1796633635637902027
  for <openembedded-core@lists.openembedded.org>;
- Mon, 07 Dec 2026 00:53:01 -0800
+ Mon, 07 Dec 2026 00:53:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=SGxtC/eT;
- spf=pass (domain: cisco.com, ip: 173.38.203.51, mailfrom: asparmar@cisco.com)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=4450; q=dns/txt;
-  s=iport01; t=1796633581; x=1797843181;
-  h=from:to:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=14U7GttQohPPqrw5ZBZOhxfc4dyfiU79cimAVA0yOlk=;
-  b=SGxtC/eTA/zPyPB162vykzI69wcOVhxwFanxsu9ZZVzky1PgG2J759BP
-   dNdK7T5tT+euEVi3k77W4mPCRgFwp774Eje09zhHXWAHtoqyvuL33Y+dU
-   rmrdw3GObC4O/GesFK1Anacf9qTZ4xAxkQAqhDhEBrFNhXf8d3Xxkf4zO
-   LtzvV6E8Xe+Q1Ab0vB8X+7wIZqfE34SenYIwxdsiUVFx+SWKQo29LiFun
-   0gA+PuP1zU+TVPnDFLxu1zlHyAkWvRIchJNzzrLdzppO6xA2o6ptkf7O0
-   wf/voZWWnjNyMs8RaAaWxddeisuVfUiIn6Q4Iham4QWIC/bLPTx91KLvX
-   g==;
-X-CSE-ConnectionGUID: 17DEGJ32RWu/asR/bMp9Nw==
-X-CSE-MsgGUID: zsS2Csx5R/6XQvqjyOlpNw==
-X-IPAS-Result: =?us-ascii?q?A0BDAgC2cxZr/9RK/pBaglmCV3VhQkkDlCmCIYEWnReBf?=
- =?us-ascii?q?g8BAQEPRA0EAQGTKwImNAkOAQIEAwIDAQEBAQEBAQEBAQEBCgEBBQEBAQIBB?=
- =?us-ascii?q?wWBDhOGTw2QEgEtCwFyAwECWiMhgwIBgnQCARG5Dhs3gXkzgQGEftszAQsUA?=
- =?us-ascii?q?YE4hUKIJ10YAYR+JxsbgXKBFYJ0doEFgVwCiCYEgiKBDIFUGAaMcwKBSIlyS?=
- =?us-ascii?q?IEeA1ksAVUTDQoLBwWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESgQNbgSsmX?=
- =?us-ascii?q?iGBBoF2AoJRggACAUZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJj8VDGcLG?=
- =?us-ascii?q?gVhCAINDHI5EDAcJC8FFyY8GweBDCcdGxcOAigGFSELgQsaBQdmGA1IESw3F?=
- =?us-ascii?q?RkEPm4HlRqDHy0QUQElBnsWgRscATGSXpJJgTWfXAoog3uMJZU7GjOFW6UYC?=
- =?us-ascii?q?5h9jguWBFCEa4FoPIFZcBWDIglKGQ+OLgsLg2CEB8pUJDULAy8BAQcCBw4DC?=
- =?us-ascii?q?4FokSBgAQE?=
-IronPort-Data: A9a23:gfjPlqmjsV+KqcSMA8U9EOro5gzVJ0RdPkR7XQ2eYbSJt1+Wr1Gzt
- xIcCGyDP/bcMWT9eYgnOY61p0hXuZ+HndRkQQRl+Xg9EVtH+JHPbTi7wugcHM8zwunrFh8PA
- xA2M4GYRCwMZiaC4Errav6x9yQUOZigHtLUEPTDNj16WThqQSIgjQMLs+Mii+aEu/Dha++2k
- Y20+Zy31GONgWYubDtOs/3b8XuDgdyr0N8mlg1mDRx0lAe2e0k9VPo3Oay3Jn3kdYhYdsbSb
- /rD1ryw4lTC9B4rDN6/+p6jGqHdauePVeQmoiM+t5mK2nCulARrukoIHKZ0hXNsttm8t4sZJ
- OOhGnCHYVxB0qXkwIzxWvTDes10FfUuFLTveRBTvSEPpqHLWyOE/hlgMK05FdRH1stYIzoUz
- 8MFbzkWVFeJovrn5q3uH4GAhux7RCXqFIoSoDRkiDreF/tjGMmFSKTR7tge1zA17ixMNa+CO
- 4xDNGYpM0iGOUQVUrsUIMpWcOOAj2LneiddoUi9rqss6G+Vxwt0uFToGISJK4PTHJ0N9qqej
- nDdxD7SGQFHDpvB+QOb63C9oevXuzyuDer+E5X9rJaGmma7wXQeDhATX1a3rfS1z0W5Qd93L
- 00P5jFoqrA/8kGuRNTxUxC05nmesXYht8F4GuAgrQXIwa3O7kPAXy4PTyVKb5ots8peqSEW6
- 2JlVujBXVRH2IB5g1rEnltIhVte4RQoEFI=
-IronPort-HdrOrdr: A9a23:Cc9CUqi4KOTOF5+oJWvCMyclxHBQXuoji2hC6mlwRA09TyX+rb
- HNoB1173HJYVoqNU3I+urwW5VoP0m8yXcd2+B4Vt2ftWLd11dAQrsP0WKb+V3dMhy70PJB3q
- F9dKU7ItjxAV9myfve2mCDYrMdKB3tytHOuQ8YpE0dKT1XVw==
-X-Talos-CUID: =?us-ascii?q?9a23=3AOZ3ThWovOrwPJuiQVVSfzOLmUZl6XlDy7iyKGXC?=
- =?us-ascii?q?lTm9ycvqfbEfB3rwxxg=3D=3D?=
-X-Talos-MUID: 9a23:gAzPGgb/EdZvx+BTpSTX3hp5JJpSpPqeMV4Uk4Qhv9GiKnkl
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.29,83,1794873600"; 
-   d="scan'208";a="64971100"
-Received: from aer-l-core-11.cisco.com ([144.254.74.212])
-  by aer-iport-1.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 07 Dec 2026 08:52:55 +0000
-Received: from sjc-ads-20495.cisco.com (sjc-ads-20495.cisco.com [171.70.188.248])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256
-	 client-signature RSA-PSS (4096 bits) client-digest SHA256)
-	(Client CN "ciscoit-managed-infra-smtp-auth.cisco.com", Issuer "Internal Private TLS SubCA" (verified OK))
-	by aer-l-core-11.cisco.com (Postfix) with ESMTPS id 47F9718000418
-	for <openembedded-core@lists.openembedded.org>; Mon,  7 Dec 2026 08:52:55 +0000 (GMT)
-Received: by sjc-ads-20495.cisco.com (Postfix, from userid 1877012)
-	id EE464CC1634; Mon,  7 Dec 2026 00:52:53 -0800 (PST)
-From: "Ashishkumar Parmar X (asparmar - E INFOCHIPS PRIVATE LIMITED at Cisco)" <asparmar@cisco.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bmwtechworks.in header.s=selector1 header.b=tIb1gdcT;
+ spf=pass (domain: bmwtechworks.in, ip: 52.101.225.55, mailfrom: upstream_ip-sk@bmwtechworks.in)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YPQAd4ImuIGJb/Ku5ee5QU4ISNdswAM8zGrBKSrA3QKcOpyfMsOpLDVEuK5+CDwtrM1B36SIZelrafKxAcIMbm3SmHKS7PFxhm4LjEtWr3hh+bzX3buXYgPMXFowFgSgG3/fbpA+UL+5QYhD/0rguqLeuZ3Vi8NqCteFMbfpCMr5HOlno8QwNydvSDy0Ge6wQobbn5YKFz+lJVpwHzu7sIq9M1FTmnRYOAq5hh4lGiwp037fRMxW6psbpP21jyAjxh218hBEUKRg3agFLhkuiSwb8evK/zFjQpTlucHbJ8pJhbhIjexjNY8+adiY3useFswT0AT1sjK12Q9llayLFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=l13X8IJ75nAUN3n73rYWmSUCiyVL662Arx3EPY5HFSk=;
+ b=NNdoZxXSwKcykcBL2mq8TyAlnJbMgy2MHLjvbh/bUnf6nuX0UJuzR4m2AdTSvSopKYsMfN0nme9UyOovCUCYxVAWC1xZfWzu3aX0x1tjstpUGyZxjPDBZ7BJhwvSfniZGUF2BUavLgTa2vVChsc7v8F3p6+m06ZwNzL/QNqBlntx2KKzhh7rJaruLFdAAZm8FycGXiaRYa5nXUqsYruzPwUN/Og5g6KZDK7h863CIMhpCuizG3qsVv9tIDVqqSDiIMhcb8v1C/7KlXx77puTQqNHjOjJmJbUvKuMaE8YoZu0nPPJQ1pdcpKkAz5gLxDDwhOuA9hxdLl5TA8AYNZ69Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bmwtechworks.in; dmarc=pass action=none
+ header.from=bmwtechworks.in; dkim=pass header.d=bmwtechworks.in; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bmwtechworks.in;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=l13X8IJ75nAUN3n73rYWmSUCiyVL662Arx3EPY5HFSk=;
+ b=tIb1gdcTeM8Qv+MX5iuUTuaiOWVMqLONv6CCDye83IqVb1pmP+Z/9Q9t0bjByq+Na8vf8/mfOVnqtqsXHcLm4ODnsQ/aOsda12JKBWczNHGPaN1ArVsfUN5I5LzSxUJZvUYXLyfEaGF44lOk+eaXZ7tjPp9kNEHmuIjVPFKStcMG+M7JcKRnAz/jtCh/RulKAGVYMwqA7hDW28hTxK6Qb6vuz4ZRjiRut8jzU4v5hoFSrFNAcx3iTzT/EKyOUGKlUWh5/mndbBcpFYfcAQTna2QCtyembinp4nMH5KCFok8sHd9PkTdh4b8ZUroZ7v4jlD0Aj6vdbwZEAh0XGLU/DQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bmwtechworks.in;
+Received: from MAYP287MB3754.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:148::9)
+ by PN6P287MB5025.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:300::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 08:39:24 +0000
+Received: from MAYP287MB3754.INDP287.PROD.OUTLOOK.COM
+ ([fe80::ef09:5a67:49d7:9504]) by MAYP287MB3754.INDP287.PROD.OUTLOOK.COM
+ ([fe80::ef09:5a67:49d7:9504%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 08:39:24 +0000
+From: Sana Kazi <UpStream_IP-SK@bmwtechworks.in>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail][PATCH] cups: Fix CVE-2026-107885
-Date: Mon,  7 Dec 2026 00:52:46 -0800
-Message-Id: <20261207085246.3200053-1-asparmar@cisco.com>
-X-Mailer: git-send-email 2.35.6
+CC: Sana Kazi <Kazi.S@bmwtechworks.in>
+Subject: [oe-core][master][PATCHv3] alsa-lib: Add ptest
+Date: Mon,  7 Dec 2026 14:09:08 +0530
+Message-ID: <20261207083908.1297517-1-UpStream_IP-SK@bmwtechworks.in>
+X-Mailer: git-send-email 2.43.0
+X-ClientProxiedBy: PNYPR01CA0043.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:25b::15) To MAYP287MB3754.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:148::9)
+Return-Path: UpStream_IP-SK@bmwtechworks.in
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Outbound-Client-TLS: VERIFIED;sjc-ads-20495.cisco.com [171.70.188.248];TLSv1.3;TLS_AES_256_GCM_SHA384;256;ciscoit-managed-infra-smtp-auth.cisco.com
-X-Outbound-SMTP-Client: 171.70.188.248, sjc-ads-20495.cisco.com
-X-Outbound-Node: aer-l-core-11.cisco.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAYP287MB3754:EE_|PN6P287MB5025:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0cbb65bc-0149-47db-9ddb-08df543d9897
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|52116014|23010399003|376014|18002099003|55112099003|38350700014|260925022911599003|56012099006|260925021911599003|260925021311599003|261026140227099003|261026130827099003|261026121527099003|261028144727099003|261022115727099003|261022075727099003|261022105027099003|261022113327099003|261021123027099003|261021130227099003|261021121427099003|261021135927099003|261102123227099003|10067099003|261009223027099003|11063799006|6133799003|12006099003;
+X-Microsoft-Antispam-Message-Info: 8GxLBqPIsH7cIIRpmiF0T6n4Th3RyfUsRKpRNE+5pG12Vze52HTrHvOw/HGbCaBiPxa4cvG5+rp2GTzPxaZfHouA1TgExchGALjAf6D3R/uf8OKSsix7b4AMeWs8ETRvdSSwDJ7DBZAGCxkdYh2LKqcajrVolaplsYIdVPvkCUWHGaHfLGOlS6hbPaPz00ys/tokvnlF2TgppCQQwa/6hRYqU5I3X3kVbN5OD3GCDzr4sy/GKA+7ECBCCIllRl2PT6c1OOmeMFiL2NsHZoRRQ0eQP4wOlJPdYdv4ZaCvZ787XZ5sWuP2/E3IkdUYC+KogAgtFlqOZQX4DYSo2ul/rrH+GWapL8kmevwvzY+bW/Nw759X+515MDVYDSKWcgxq6dlO/C7fVaJmvsHf8skQSNxGnj+3+G65VHnxXhSVkh6/e6feCRbKwWGSSPCq2AEsJQuG9yt+kwhAKMII7RLc3tqATO51L/gh/eLzlVj1u2OU31aExOXiD2jEUrArcTq58Q0yc1oRxC7fzdZRjV5kfr1YZ2FIZJMFgowmhN1Ku/I/Wxwc4pllVjEgMGEaFwaoMwgIuoUpkdHTvVrFx8l60+1iJagdtY2UZyUm7Gzxx8lHo+GHjL0ZMmtzpElugW+URMZM51b+ALqgzXLrFA2MFXrW2LrCzEM/QgQiGfbDGZo=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MAYP287MB3754.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(52116014)(23010399003)(376014)(18002099003)(55112099003)(38350700014)(260925022911599003)(56012099006)(260925021911599003)(260925021311599003)(261026140227099003)(261026130827099003)(261026121527099003)(261028144727099003)(261022115727099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021123027099003)(261021130227099003)(261021121427099003)(261021135927099003)(261102123227099003)(10067099003)(261009223027099003)(11063799006)(6133799003)(12006099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Ks+DlenEj9wNyuwQNPVjifYtOKlLCLvfVvOHzjsXPr9Bi1nO1cHtGyLqjefo?=
+ =?us-ascii?Q?EtnjXg9anlYHt7Lt9pIST8UXYfV2hnih7LY76H4wDt1fUFy8YVR40/YGD/ri?=
+ =?us-ascii?Q?8xUvRDS3vytFiCABfJ3v8oPGQb5UW8ZDieFQxFRbqIS41egkpYlYFn/SsENN?=
+ =?us-ascii?Q?9+TdHjLjsizuN5TKF4vXs9fkZEuF7ZJKdfCJui3i8CxNTt7uZUDMDZnpKW0H?=
+ =?us-ascii?Q?UhFbz6Jd4xGV1iHIfG4TjmEXmkiLK5Q4iVjj1vH/cPQ1JpTfKvbrLs78wPlv?=
+ =?us-ascii?Q?PbwWhXo3+25sYWzgedjLtM07pLjiXF+d4+0fDTFn6aHBOWwYw5Ltze6EjpmZ?=
+ =?us-ascii?Q?737+ipuwaS6n0OI6OmFQ+mpUcSJsQXJi8+z94jhi9J7sxSx3rQjV9x03HY8t?=
+ =?us-ascii?Q?rC0IEZDKw5pj+LbyEmxqmKgtxrKZw8HMMUNPYYGuHrX0V4O/PAO08iuFjB8w?=
+ =?us-ascii?Q?A/l+Wsr5Aw8ja5j50ZI2C3/j0MZoNUvU6Tz9gbZBzHat55m1EPT8DnVI/EJJ?=
+ =?us-ascii?Q?2NF24iLKpsXHPwiTfMiE5fcEfX9iMdLQimNusasY+x7IvH+cm7bulCnv4nzn?=
+ =?us-ascii?Q?x4xo+6E4jPbhrQoy2IAyk9YnPG7oaaWmwgDbKUB1QW1CWxtdl89fozQ5Lz8n?=
+ =?us-ascii?Q?VdBaMphr3QEmM9AiUQlh0wxma/tYABpAa70AfbxnIHuY9x2FiHLdllzv/2s4?=
+ =?us-ascii?Q?Zc3/XzqewF+rjeQwn1BekQAB6smbEGynH3lrtxA2XGIptdGYuk2YnHALg5CH?=
+ =?us-ascii?Q?xEekevQSWHON14KqhSHF3s4PvOGzLUFG8qAdCimtn0cH+5dpC6VP08BUcm0J?=
+ =?us-ascii?Q?cRxCsksiX6y/1mzdhGUaHwRRsRbPDnVjGy0M6XtdNy6+w1DNrsQiwWKIs++V?=
+ =?us-ascii?Q?9mfUt93E4YIfHnRpEkmRvvKoCGq+XDy6BJlYVMdSiF4PjjNwe3fBUFNpg46Y?=
+ =?us-ascii?Q?WSu7uewbbbw/2dofWDvKMkpJZ6WFYy/yTDlpUiLjq+upITv5JfdiKoVnglNa?=
+ =?us-ascii?Q?mM1Tq0A8w1KsHyEamSN30tlAJOt0+IdHnPxtE/W7yjTWNv1L/xSCKnlNziDr?=
+ =?us-ascii?Q?WDGD0B98HDQLd1HiqsMXCoYd9Q2vnjyA9jOQwPP1UOdaQhBRfuZJB/MtHXXp?=
+ =?us-ascii?Q?Ptr37bsJr5zVKwnTPWnSiaNTuUYzV41VbkzMOdDhYo/Kb4xy15xpx7oTH5Oj?=
+ =?us-ascii?Q?NJGlQeM0HODvWGTw1ApjIbFn34YIdADPI0ZaFcJiV+xF4p9Bdhqfc0GPgCDJ?=
+ =?us-ascii?Q?Q16anpDQ93wIFT793Q4HxYYGszoWFA84v3MuJrGXXy3GR1x3FfWdHp1xXRjT?=
+ =?us-ascii?Q?uqAfys36rIsxo7YGqdI84OC0YUhS40/Fym+Q1ERpuAujKwi64tTennjvZVfQ?=
+ =?us-ascii?Q?VzrBhRnIp4bBPlLGmITIONWZzLpMxbrqhQhYRUlFQV/IT1CRrpsf0j48q1f5?=
+ =?us-ascii?Q?MxHRB9Fl7VmSs+IBqGO53l/MVUfeJ85GRgE5Fr8ibqF1jCspurQOhioxmrmE?=
+ =?us-ascii?Q?1tU9QYVYMg1lnAwcuXApoLrhGZhiYIHm8M2ydmLii+655vgX3YrGDNzI5j30?=
+ =?us-ascii?Q?GRIxAwkCoBv0gBEQV8+8asF4qz1MmTWpPypk8rIYEsxzSCJhRhW6OFQvYNRy?=
+ =?us-ascii?Q?kgXM1ib1rFnADYZNgDg2mlpSIQn7lgOivv3xiLr/eMXX29FAbSK1FqtI0kdw?=
+ =?us-ascii?Q?srmN/76OPGV7ek3/eYLETlQOJk4ixlpuwpz6Tg1bUVcd2HgrjC31Jh49eNwa?=
+ =?us-ascii?Q?IM7ThJphPk9cDERzGCfrEtTVcnuxr4Y=3D?=
+X-OriginatorOrg: bmwtechworks.in
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0cbb65bc-0149-47db-9ddb-08df543d9897
+X-MS-Exchange-CrossTenant-AuthSource: MAYP287MB3754.INDP287.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:39:24.2953
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 970fa6fd-1031-4cc6-8c56-488f3c61cd05
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HLKd9r+yA9tCHDDc36K09EgKexgwa3toxY4Racc3Dy3/nVamkZQe4JaAqNLiSu4qOIvCDsXxPt9na5DW18A4Sv55WgjlyYuj/KGA1WJlb5U=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN6P287MB5025
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 08:53:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252176
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 08:55:24 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252177
 Content-Type: text/plain; charset="utf-8"
 
-From: Ashishkumar Parmar <asparmar@cisco.com>
+From: Sana Kazi <Kazi.S@bmwtechworks.in>
 
-This patch backports the upstream fix for CVE-2026-107885. The fixing
-commit is referenced in [1], and the security advisory is in [2].
+alsa-lib is a user space library that provides audio and MIDI
+functionality apis for simplifying application programming
+and provide higher level functionality
 
-[1] https://github.com/OpenPrinting/cups/commit/6c61d23f5523055ec4374465e85d1dec9396994f
-[2] https://github.com/OpenPrinting/cups/security/advisories/GHSA-hhw5-qqmc-p6rg
+ptest executes below binaries on target:
+1. config
+2. control
+3. client_event_filter
+4. midi_event
 
-Signed-off-by: Ashishkumar Parmar <asparmar@cisco.com>
+The rest tests (pcm, seq, rawmidi, timer, latency, chmap, audio_time,
+etc.) either require real PCM/sequencer/timer/rawmidi hardware
+and hang or fail without it, or are manual CLI tools needing
+explicit device arguments, so they're unsuitable for unattended
+ptest runs.
+
+Signed-off-by: Sana Kazi <Kazi.S@bmwtechworks.in>
 ---
- meta/recipes-extended/cups/cups.inc           |  1 +
- .../cups/cups/CVE-2026-107885.patch           | 91 +++++++++++++++++++
- 2 files changed, 92 insertions(+)
- create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-107885.patch
+ .../distro/include/ptest-packagelists.inc     |  1 +
+ .../alsa/alsa-lib/run-ptest                   | 16 +++++++++++++
+ .../alsa/alsa-lib_1.2.16.1.bb                 | 24 ++++++++++++++++++-
+ 3 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 meta/recipes-multimedia/alsa/alsa-lib/run-ptest
 
-diff --git a/meta/recipes-extended/cups/cups.inc b/meta/recipes-extended/cups/cups.inc
-index f82fc0a..2e876c4 100644
---- a/meta/recipes-extended/cups/cups.inc
-+++ b/meta/recipes-extended/cups/cups.inc
-@@ -15,6 +15,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/cups-${PV}-source.tar.gz \
-            file://0004-cups-fix-multilib-install-file-conflicts.patch \
-            file://volatiles.99_cups \
-            file://cups-volatiles.conf \
-+           file://CVE-2026-107885.patch \
-            "
- 
- GITHUB_BASE_URI = "https://github.com/OpenPrinting/cups/releases"
-diff --git a/meta/recipes-extended/cups/cups/CVE-2026-107885.patch b/meta/recipes-extended/cups/cups/CVE-2026-107885.patch
+diff --git a/meta/conf/distro/include/ptest-packagelists.inc b/meta/conf/di=
+stro/include/ptest-packagelists.inc
+index 6c8ff85fd0..b597ad6675 100644
+--- a/meta/conf/distro/include/ptest-packagelists.inc
++++ b/meta/conf/distro/include/ptest-packagelists.inc
+@@ -5,6 +5,7 @@
+ #
+ PTESTS_FAST =3D "\
+     acl \
++    alsa-lib \
+     apr-util \
+     attr \
+     avahi \
+diff --git a/meta/recipes-multimedia/alsa/alsa-lib/run-ptest b/meta/recipes=
+-multimedia/alsa/alsa-lib/run-ptest
 new file mode 100644
-index 0000000..d1a6cb6
+index 0000000000..dcf44e9fa9
 --- /dev/null
-+++ b/meta/recipes-extended/cups/cups/CVE-2026-107885.patch
-@@ -0,0 +1,91 @@
-+From 3908a9b1c33a77b63fe104fa3cba4878fb8aabb4 Mon Sep 17 00:00:00 2001
-+From: Michael R Sweet <msweet@msweet.org>
-+Date: Tue, 6 Oct 2026 10:07:21 -0400
-+Subject: [PATCH] Don't allow clients to hold a job open longer than the
-+ multiple-operation-time-out value (GHSA-hhw5-qqmc-p6rg)
++++ b/meta/recipes-multimedia/alsa/alsa-lib/run-ptest
+@@ -0,0 +1,16 @@
++#!/bin/sh
++set -eu
 +
-+CVE: CVE-2026-107885
-+Upstream-Status: Backport [https://github.com/OpenPrinting/cups/commit/6c61d23f5523055ec4374465e85d1dec9396994f]
++# The list of tests is substituted by do_install_ptest() in the recipe so
++# that it is only defined in one place.
++for t in @TESTS@
++do
++    if "./$t" > "alsa-lib_$t.log" 2>&1
++    then
++        echo "PASS: $t"
++    else
++        echo "FAIL: $t"
++        cat "alsa-lib_$t.log"
++    fi
++    rm "alsa-lib_$t.log"
++done
+diff --git a/meta/recipes-multimedia/alsa/alsa-lib_1.2.16.1.bb b/meta/recip=
+es-multimedia/alsa/alsa-lib_1.2.16.1.bb
+index 30a5d3bb57..8f5732dc5b 100644
+--- a/meta/recipes-multimedia/alsa/alsa-lib_1.2.16.1.bb
++++ b/meta/recipes-multimedia/alsa/alsa-lib_1.2.16.1.bb
+@@ -13,10 +13,11 @@ SRC_URI =3D "https://www.alsa-project.org/files/pub/lib=
+/${BP}.tar.bz2 \
+            file://CVE-2026-90781.patch \
+            file://CVE-2026-96674.patch \
+            file://CVE-2026-96675.patch \
++           file://run-ptest \
+            "
+ SRC_URI[sha256sum] =3D "f740db7f488255944ffd4428416ee3390a96742856916433df=
+468c281436480e"
+=20
+-inherit autotools pkgconfig
++inherit autotools pkgconfig ptest
+=20
+ EXTRA_OECONF +=3D " \
+     ${@bb.utils.contains('TARGET_FPU', 'soft', '--with-softfloat', '', d)}=
+ \
+@@ -45,4 +46,25 @@ RPROVIDES:alsa-conf =3D "alsa-conf-base"
+ RREPLACES:alsa-conf =3D "alsa-conf-base"
+ RCONFLICTS:alsa-conf =3D "alsa-conf-base"
+=20
++ALSA_LIB_PTESTS =3D "test/control test/client_event_filter test/lsb/config=
+ test/lsb/midi_event"
 +
-+Backport Changes:
-+- Omit the upstream v2.4.21 CHANGES.md release note because the target
-+  source lacks that release section.
++do_compile_ptest() {
++    for t in ${ALSA_LIB_PTESTS}
++    do
++        oe_runmake -C ${B}/$(dirname $t) AM_CPPFLAGS=3D"-I${S}/include" $(=
+basename $t)
++    done
++}
 +
-+Signed-off-by: Ashishkumar Parmar <asparmar@cisco.com>
-+---
-+ scheduler/ipp.c |  2 +-
-+ scheduler/job.c | 22 +++++++++++++---------
-+ scheduler/job.h |  2 +-
-+ 3 files changed, 15 insertions(+), 11 deletions(-)
++do_install_ptest() {
++    names=3D""
++    for t in ${ALSA_LIB_PTESTS}
++    do
++        name=3D$(basename $t)
++        names=3D"$names${names:+ }$name"
++        ${B}/libtool --mode=3Dinstall install -m 0755 ${B}/$t ${D}${PTEST_=
+PATH}/$name
++    done
 +
-+diff --git a/scheduler/ipp.c b/scheduler/ipp.c
-+index af8cf12..e50dade 100644
-+--- a/scheduler/ipp.c
-++++ b/scheduler/ipp.c
-+@@ -5277,7 +5277,7 @@ create_job(cupsd_client_t  *con,	/* I - Client connection */
-+   if ((job = add_job(con, printer, NULL)) == NULL)
-+     return;
-+ 
-+-  job->pending_timeout = 1;
-++  job->pending_timeout = time(NULL) + MultipleOperationTimeout;
-+ 
-+  /*
-+   * Save and log the job...
-+diff --git a/scheduler/job.c b/scheduler/job.c
-+index 1104d39..5b4f8a4 100644
-+--- a/scheduler/job.c
-++++ b/scheduler/job.c
-+@@ -287,17 +287,19 @@ cupsdCheckJobs(void)
-+ 	* the job so we can start printing...
-+ 	*/
-+ 
-+-        cupsd_client_t	*con;		/* Current client connection */
-++        if (curtime < job->pending_timeout)
-++        {
-++	  cupsd_client_t	*con;		/* Current client connection */
-+ 
-+-	for (con = (cupsd_client_t *)cupsArrayFirst(Clients);
-+-	     con;
-+-	     con = (cupsd_client_t *)cupsArrayNext(Clients))
-+-	  if (con->request &&
-+-	      con->request->request.op.operation_id == IPP_SEND_DOCUMENT)
-+-	    break;
-++	  for (con = (cupsd_client_t *)cupsArrayFirst(Clients); con; con = (cupsd_client_t *)cupsArrayNext(Clients))
-++	  {
-++	    if (con->request && con->request->request.op.operation_id == IPP_SEND_DOCUMENT)
-++	      break;
-++	  }
-+ 
-+-        if (con)
-+-	  continue;
-++	  if (con)
-++	    continue;
-++	}
-+ 
-+         if (cupsdTimeoutJob(job))
-+ 	  continue;
-+@@ -306,7 +308,9 @@ cupsdCheckJobs(void)
-+ 	cupsdLogJob(job, CUPSD_LOG_ERROR, "Job submission timed out.");
-+       }
-+       else
-++      {
-+ 	cupsdSetJobState(job, IPP_JOB_PENDING, CUPSD_JOB_DEFAULT, "Job hold expired.");
-++      }
-+     }
-+ 
-+    /*
-+diff --git a/scheduler/job.h b/scheduler/job.h
-+index b482086..47ea2d6 100644
-+--- a/scheduler/job.h
-++++ b/scheduler/job.h
-+@@ -30,7 +30,7 @@ struct cupsd_job_s			/**** Job request ****/
-+ 			priority,	/* Job priority */
-+ 			dirty;		/* Do we need to write the "c" file? */
-+   ipp_jstate_t		state_value;	/* Cached job-state */
-+-  int			pending_timeout;/* Non-zero if the job was created and
-++  time_t		pending_timeout;/* Non-zero if the job was created and
-+ 					 * waiting on files */
-+   char			*username;	/* Printing user */
-+   char			*dest;		/* Destination printer or class */
-+-- 
-+2.35.6
-
-base-commit: 28fa337f9075c8f991441e713cbf5a56d66737af
--- 
-2.35.6
++    sed -i -e "s#@TESTS@#$names#" ${D}${PTEST_PATH}/run-ptest
++}
++
+ BBCLASSEXTEND =3D "native nativesdk"
+--=20
+2.43.0
 
