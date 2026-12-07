@@ -1,96 +1,105 @@
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6872.1796682254803118000
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.279.1796683930849869054
  for <openembedded-core@lists.openembedded.org>;
- Mon, 07 Dec 2026 14:24:14 -0800
+ Mon, 07 Dec 2026 14:52:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ejQFUvzG;
- spf=pass (domain: gmail.com, ip: 209.85.214.173, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f03920c477so34231915ad.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 14:24:14 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=VmLpnGSn;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.49, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so26438265e9.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 14:52:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796682254; x=1797287054; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+nGczEc3tvomRjJaTw/JPPqMZ2C3f3UlB03u1Knb2zA=;
-        b=ejQFUvzG3JO7481sG70SjVnA1TmiShAnjW3EjjgSvBh+TCanfwa9oMEoc0vZri3mqN
-         yZayIIhPOyyPJ5dK3GTvcFWotsTYTlU2PYQh+LFb3iHqdL9eLmaJHoEAWMKlAr8Kthvi
-         mA4sHji7IWJ7sxzq39ntK4slwOlPNR+nqyjs3V7I96jB3MBebZkaEanYyRKHIkdNq187
-         Qh1MnKbSYTBCog/heCHnLMkHQczd3qB5iowrRzhBboXVcwdE3vlc1qMfEGU3BKaEkKhc
-         pOQKcNMcWMP59EYbqG9dUfVrKvNbsvSk+0/UNJ5toDAYi7zUqFCO6t2oc9vSFWK4EwQg
-         cMCQ==
+        d=linuxfoundation.org; s=google; t=1796683929; x=1797288729; darn=lists.openembedded.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RdNSDkDPzf/fulKGy8FiEoz0UoKcYNQYXZFn9jhbuzo=;
+        b=VmLpnGSngcNudbYEsiY9Rr8OibXx52pTn1bxrw5MmM0MCJzvqkFRsiAz4o7SQUVjEA
+         TVDMkdqf3Ld99J80JQlyQIiW2VuxaiKsGJMtvKotKs9NWD2PmPIjmIkW9F6bXK9yrguD
+         9eM8R+f9xJebeLVZFsLS5teju+Yo1eq16yEAU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796682254; x=1797287054;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+nGczEc3tvomRjJaTw/JPPqMZ2C3f3UlB03u1Knb2zA=;
-        b=TaJFMgdonqJqD8xf2udmBDGZa0yb45WflMJwcIBY3Y1NWGMl4whS3E6cXrwNsTWGcQ
-         XCxMayETiodfbmWCV3mrT/J5y3FsFNPDaTiXIysK7ejqA+vFjaDofYWjw8RGEMhIYqIj
-         0aPD7E/TJUnW3QmvGbCQLajSGUvHJj9bFST6TRBr9u3WqzbYfRPl5v6QcJ6+gVNGU4CI
-         vhZ1pny4QqOV+XmIOy5qLn2ZFeUiI1NpGdDG7BNMGXQraMFIPGy0mQGoY7AgAdlapLBS
-         xbIVck9qfXaQqBcxj2w05caMVUUuaaXLS3cCfrbhPPjJLXl9hQ6JrnHdh86/zVIoX5hT
-         bS5g==
-X-Gm-Message-State: AB4q+uEtgyV5PDU4QAKKDll5C4nwWo9U8I1d9JN31/ReN0vLWpp/MSjI
-	mUw6WERaN+Zte6a8+T3RDQZsjf3uQU6kvYkbfCw9AMOV3/KItI6ylPPhreYvjEhe
-X-Gm-Gg: AZFdTZe1NT9Cwp79gpVg0966QGYu9+5mZje1iIrZ7fGPfJGeqnubMKL1T62Xa8GxBjS
-	zlcpCAdFpIlEOypPdHLC1VJ8gjc1CNu6B2gDjAuWvf7ajLYGvB68DZIC12lAs7kZjnHud8FueS8
-	+t8g1wg2ck2C3kxeeck3RcE+BfggSmRTZuhgVj7F7uINz5GDvK3yXkzrPVjesYZmra/vRD0fV9U
-	WeARUGzTXk5I490kSVsldEg3o4Jnb63qy83GBG3DhD1O+XTCVuBrQOiz2ExI5y5jlVDYnm3jMRg
-	0lvqbdVn6lFnXcSGrIgfvzviymW9N+ifCGz+KRQyFQh4pTVddLjmHfNc5yRuIfhREC12idxKPpq
-	rP7dKo+8xEBMhVKIJV20uqXMA1h5x8KDME0InpA7hOgQJOzIyEvk2KpxBHdekWdSn+6O4DlbmD6
-	FteBT/nYsA+6CKI3qPtjJELg5G8vgHkYEBgsXhgY1jZb+e/6cZBMxaQVNoVF1AjNx1AMBEsRwow
-	8TsWolVDqIgjoqlIAOc70/Mz754cIiBWdDEezRZXQ36URzRkiTrGucPAFvGsVF3vnJVhgM3obeF
-	PV75OI0HYeRxZ3UAfzW1fcYX8ek/J/nzyOqWDwV87+17wVD93wylONqhenCI+Bw5DxgR2rnLKsX
-	8jmqm+vnNTqMMYOP0GdZ4MFo=
-X-Received: by 2002:a17:903:1ae6:b0:2f0:6cc3:74e9 with SMTP id d9443c01a7336-2f1ba2455aemr122675095ad.57.1796682254112;
-        Mon, 07 Dec 2026 14:24:14 -0800 (PST)
-Return-Path: <ankur.tyagi85@gmail.com>
-Received: from NVAPF55DW0D-IPD.. ([147.161.217.10])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79422f6sm55464405ad.53.2026.12.07.14.24.12
+        d=1e100.net; s=20260707; t=1796683929; x=1797288729;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RdNSDkDPzf/fulKGy8FiEoz0UoKcYNQYXZFn9jhbuzo=;
+        b=Kh6WuXsjODiso74nQU37eMVYCs7kVm+FLc7bt8Kws2zgkgpn6EsYWFq/93+UN+p+8a
+         fVTrtR5BDylVZvk0bonEEtBC7b3yBtCab+1gMnlLXG9DprORb1SEPrQD45NDaU/DZ/E5
+         mJgfgaqn4Xe6alEqfjfaS29kJtyn+gxx/pip7hjnv2HMr/bIJonseOAlN202GEAk+Vj3
+         wVtPev0FJ1omMtKNvHXXGYUMbC7rZ6LI6VlcPGNBq0nB+jdZHQorOVnVtb+db7sNdZoR
+         F5y8ZHXK41hGw3B0hIz+ubV/jwLsxLS98GAmyb0X4pTjAkGWOCooJKTrKW3k+c2vyERV
+         3VmQ==
+X-Forwarded-Encrypted: i=1; AL+hErHoJBQS+3TfNgJ5Bumgc4gxKuI/EazUIhaV0WCc/NOu9F9kwimYv01651dR4oWJACIqzk5faIR52fyMHZ50+DZTJw==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z9f8+O1vJnsFMuGZlWPmUCfTM0ZQh4qHD8AFTGUaWHkZfAPPB5i
+	wNDh+uZCUkT+aFx3qn4FyTH4JC7sgHei3mRFb0BHZX4K1oliPvuuw0xPIg95GwcXxZA=
+X-Gm-Gg: AZFdTZez+Qkazx5GFzpolzjU+pQ124ufFFWfIhhGoMJVMeAs+MCPZu+95/KWN9hFfHg
+	2ZA2SVmEb0jEwSYXZZ31qbP/yIWKUYrhCc75LRj8a35omfoEcBPqOuXSuLJEYzCnvV8UdADESoo
+	rERx8krKFVl2TnTG7PvERUfw1hGKE9r2VDWOUXhaMe+7R55LtnPB7WN0NlFKGGztXqyqNWGLvv/
+	pNMP82BxO1azdQZ+cg8vBfuJ0wYZjuUw2R0sjIRMwPbkafxM+2Fk551Y+tEpz70S3NngXPKeN/r
+	0PBzrAl9jXR3RGFtxHKP03xIMiQz4kTz1M/RJm8fZ8G53aPreI+7xYYZVHtNmmnETpm/6qhsexH
+	7i+xTi2etwvwSQd4sXLM3yEgbPYa/fOOwC6RDQFRf0BfyUMir6ZOEsESNm8e2RwxuSl9nXdIi8b
+	cz0GJK85tY7lT5drfiwzp3+i55VwSFb/ei/UEH7EiRExCThYZ6fAMl/nC2Rz4q1PAnSodqZFo3q
+	S+RDav+ncuQCVzQuJ+y8w9PKUZL2fL5RSwDgtwKO2SlXgf7E7xUgkES6/2S1xbMVfzTXpQ0Yukv
+	pajMGMWKFM2yTt7J1xSpUofyK5VghsLlWrUB2aAtFsSKTVX7AcA+Ho4S6P13yeeWIv2c0xsJYw3
+	w0Kz+krwfYTgJ9CQT+g==
+X-Received: by 2002:a05:600c:4505:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bbeb8e0e7dmr252759395e9.25.1796683929022;
+        Mon, 07 Dec 2026 14:52:09 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from ?IPv6:2001:8b0:aba:5f3c:44dd:20eb:7d74:4381? ([2001:8b0:aba:5f3c:44dd:20eb:7d74:4381])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07f60385sm14375895e9.4.2026.12.07.14.52.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 14:24:13 -0800 (PST)
-From: ankur.tyagi85@gmail.com
-To: openembedded-core@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [OE-core][PATCH 2/2] utfcpp: upgrade 5.0.0 -> 5.0.1
-Date: Tue,  8 Dec 2026 11:24:01 +1300
-Message-ID: <20261207222401.2730081-2-ankur.tyagi85@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261207222401.2730081-1-ankur.tyagi85@gmail.com>
-References: <20261207222401.2730081-1-ankur.tyagi85@gmail.com>
+        Mon, 07 Dec 2026 14:52:08 -0800 (PST)
+Message-ID: <0538b19692cbcf900df4e83b0ea2eddc6db29bb7.camel@linuxfoundation.org>
+Subject: Re: [OE-core] [PATCH] testimage.bbclass: remove stale comment
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
+To: Antonin Godard <antonin.godard@bootlin.com>, 
+	openembedded-core@lists.openembedded.org
+Date: Mon, 07 Dec 2026 22:52:07 +0000
+In-Reply-To: <DNEOVZGM7VUS.2XVP2B616UXYR@bootlin.com>
+References: <20261201141125.390361-1-antonin.godard@bootlin.com>
+	 <258ec1fd29f26cd3621bcd32af73030dbadebaed.camel@linuxfoundation.org>
+	 <DNEOVZGM7VUS.2XVP2B616UXYR@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-10build1 
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 22:24:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252222
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 07 Dec 2026 22:52:19 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252223
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+On Mon, 2026-12-07 at 18:50 +0100, Antonin Godard wrote:
+> On Mon Dec 7, 2026 at 4:28 PM CET, Richard Purdie via openembedded-core w=
+rote:
+> > On Tue, 2026-12-01 at 15:11 +0100, Antonin Godard via openembedded-core
+> > wrote:
+> > > BBPATH isn't used in this class to find tests - BBLAYERS is iterated
+> > > directly in get_runtime_paths().
+> > >=20
+> > > Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+> > > ---
+> > > =C2=A0meta/classes-recipe/testimage.bbclass | 2 +-
+> > > =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+> >=20
+> > We should really use BBPATH instead of BBLAYERS, this really needs to
+> > be fixed...
+>=20
+> Why? So if someone looks at this (maybe me), they can include the reason =
+in the
+> commit message.
 
-Changelog:
-- Add negative test coverage for UTF-16
-- Mask trail surrogate word in unchecked::next16
+In the past, BBPATH was used for some things but not others and didn't
+always cover a layer. I suspect this is why BBLAYERS was used. Now,
+BBPATH will always cover layers so we can use it.
 
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
----
- .../recipes-support/utfcpp/{utfcpp_5.0.0.bb => utfcpp_5.0.1.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-support/utfcpp/{utfcpp_5.0.0.bb => utfcpp_5.0.1.bb} (94%)
+We're also aiming to make order of BBLAYERS unimportant. The search
+path we use to find things therefore should be BBPATH and if that
+doesn't work for some reason, I'd like to know about it and understand
+why.
 
-diff --git a/meta/recipes-support/utfcpp/utfcpp_5.0.0.bb b/meta/recipes-support/utfcpp/utfcpp_5.0.1.bb
-similarity index 94%
-rename from meta/recipes-support/utfcpp/utfcpp_5.0.0.bb
-rename to meta/recipes-support/utfcpp/utfcpp_5.0.1.bb
-index 5cfdc8d40d..e07eddef30 100644
---- a/meta/recipes-support/utfcpp/utfcpp_5.0.0.bb
-+++ b/meta/recipes-support/utfcpp/utfcpp_5.0.1.bb
-@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=e4224ccaecb14d942c71d31bef20d78c \
- SRC_URI = "git://github.com/nemtrif/utfcpp;protocol=https;branch=master;tag=v${PV} \
-            file://run-ptest"
- 
--SRCREV = "3218d78a228e45b362d5b499d8dc9f60e6ce2e59"
-+SRCREV = "e8d9f678e249b8553a168c5b3656231745428a33"
- 
- inherit cmake ptest
- 
+So in summary, anything iterating BBLAYERS to search for things
+probably shouldn't be.
+
+Cheers,
+
+Richard
+
