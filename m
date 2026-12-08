@@ -1,77 +1,77 @@
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3625.1796771383117002120
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3652.1796771515559873781
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 15:09:43 -0800
+ Tue, 08 Dec 2026 15:11:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=LB+4h8dF;
- spf=pass (domain: smile.fr, ip: 209.85.128.44, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso2403365e9.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 15:09:42 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=i5W3z5m4;
+ spf=pass (domain: smile.fr, ip: 209.85.128.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so1712945e9.3
+        for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 15:11:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796771381; x=1797376181; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796771514; x=1797376314; darn=lists.openembedded.org;
         h=in-reply-to:references:to:cc:from:subject:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=VIiK2i5vPq1nTi71e0faP0Vo3l7JgLl4bx53FB6/TY8=;
-        b=LB+4h8dF5hdJgyNMkHb8Y60YC6371cRZ0sjc22C30ANkxxswCQGZo7TOtne63MRJhF
-         uEls+22W6m8fp+PeDV+lyCRqkjSNpHVzcT7DmyTs8RrzNSDiLYrD3Fy5u3GR/pEFkSPU
-         px7XFIa3S1+GEFM3mVhPbdmFG5ULHkOCwyoau7kBx43uzB3xwj7XhqJcywFZ9A13fWWT
-         b94VixxtrHq8AdukdvPAI+NaWE/QeTGUi5U3SldSXl7RwHSAuy5PsLKR08lnBmjNtSnj
-         2DgXpwEYL4CH5yG49CxicXRQI3zQf/e4MMT/rCRUH5kZj5M49JfS8aWeNxPziAQ14aWs
-         0Nwg==
+        bh=8nxgI3rEw0l0qu0Mm5HWwDTM5oCzpsYF9OUkBWvWPiM=;
+        b=i5W3z5m4NOCgEJ4HBG28TC6jEk8YwVlps+64npEGrImyyc8Iw8VlePWPsb6wQYF1L1
+         o4I2WWCt6DCqcomykRKOiJ3EsBsQeyuqPcmvWvDrPemxKGSiIrXQx/r1/wkguzWK16qt
+         xZ6HE9UbSGaWds8u1Yf+S0Ya1DWvvTU3akp5Q6TvtiD+voYZtb3Rj9w3z2GDj7/WQfFV
+         Ibgi8ncb0hLvHqvISxvGeqqPuosdcC/xd357ceDSrl9n7sIN4sWAMBSuiXd3D2/b2KY6
+         Yj0f0nuKauR7ezGttCUvPNIedFqUsHcaUlR+yQ3N1gIAUKoz6q3pF07PUUhmtLwC3DoD
+         B79g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796771381; x=1797376181;
+        d=1e100.net; s=20260707; t=1796771514; x=1797376314;
         h=in-reply-to:references:to:cc:from:subject:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VIiK2i5vPq1nTi71e0faP0Vo3l7JgLl4bx53FB6/TY8=;
-        b=Hz9BlFMS99kXyMCkjgLaUAgDvDBxt31LE0n0qYoH3++QIk+PRAbYM/YBAkhbMFI5PD
-         9kzeD2bsWFlHgunmJ5Dxx4mYrPVgXgEVmI9epyYgHZHD3PbyVJ+s1mdJwWBMMMFxh9Mw
-         qdrNCMB3nLoiq2Q7JFaQcB+CGUJMjUG6eL1xi1hclYrOa1HClcpBj/bz0I/mv/PGgfoQ
-         VfpLOoS7VSIaZuPPBRwsE6n2dO90KVQAxBLfB7Sou6QGWEeYq56RfhBcSBlMFCu/nP73
-         EyzQbRFwFvdS4t85vzGaW1M+tjYJyg5VqqgkZtXwbwbZ88aiGbU8X1g8tocuPL0iS7T9
-         N1Ug==
-X-Forwarded-Encrypted: i=1; AL+hErHWUMI8tAsMqSaFdTH3N28wyysZ/L/LZoyQPyqxSHTUMb9gU/O0xgUcwFQU2jCIKbJfIc41XhFyFhxBvezj/047yQ==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z++Ie4fcsI0WumCdvpPQHLZTPVIXQcUdXalQOoyujm528qqwbzW
-	2xPGBQPHpLuGdG6aPsBCnjokzfbUsTGy9SroiiDBEGSsepouxI9NMYAjAQ2LRWkD4jcLc1kfWlL
-	E1fhO2j8=
-X-Gm-Gg: AZFdTZd0h7I18AISC2NuNPH7kDFpzPAMFLmADl6m5qXEe36rIPYfXP96Gl1jFp+Ewa+
-	Gg7IrwYvu0lsdixCTKH/cKoX3lGESwy1eDYwUjw0N8i0sBqBnTXi7T451wwOdS2axafJoTocHK9
-	rHTzAt9I9PBzvkQkWvtfrDlWgW7bmnOjqhwA0B0IQZEcY56DrlRsd8PIppWLa1v23c4QXKyeNkZ
-	NGMbsXs7EtaUpwfqM+E/8jJUqASXXgGfSGt4XkwRXU5O+zco3mD5KS9fcJB7sTCjMtcWfwps0h2
-	OaYkxZDy2R7eygtx7rBD/CE0L83Q4XEJ9yYKW4UN9SgQpQV/03wm7PfpyDCFPLWUhcOQUyyiB8t
-	TRO9qc1kGx4UGbXBnJkcRFIzk2b4PaIbodUjL27dgS/CTzyuyQFj5SMBue/w3Vtz+aFa6NDFpV0
-	dWf3jHU7Kt94kT2uWRV6VZBcfW0mgJYLZ7uRl/G9/rHYNFMmH2C6azpziicRrydxWonIvrWmKHk
-	ZudV85A4i+rP0jBDhmEz7aK9BRLCc1F/xcPbDNqUh/0xPOhFfOyBvv9ib0vzik+eC+87PDM8H30
-	f/Ev46G6t3miVtfi70fGgPEd3DvYdO2LOqJ+Q2/qiDmRG5QTFweMMc4YrTwWewtS6bZkirvQtNj
-	5I+aUtrgJ8id2dEZB4A==
-X-Received: by 2002:a05:600c:3b1a:b0:4a1:f377:5c6c with SMTP id 5b1f17b1804b1-4bc0ed053f6mr16631645e9.10.1796771381382;
-        Tue, 08 Dec 2026 15:09:41 -0800 (PST)
+        bh=8nxgI3rEw0l0qu0Mm5HWwDTM5oCzpsYF9OUkBWvWPiM=;
+        b=sTS5PyTNIRr7vjxbkt9yg8adnriceQBUubopzHAusWg1O8L3RM7pXWPRxQnyVPafpl
+         54o704hyLL0v9jlD0nAUWDE94e8iRKAxlQo9UoR9W0NPgrwvy1P1u/R3YPlrcOOnN+pD
+         Eg+4/GXmtMOewak/UC5ZHD+ay+++LTIqH0es9Lkn00+NfVa/uxREwA3vI0OtY2tXSOAV
+         YYEIXjQZGIiK6VGXU4hrYDMd91KAEQ/MEx0ZL3HnJPaUE4RVDLsRDqBaonDlgoKoxIlJ
+         gJyU8jVhrHuJaBEZojy92nIJBw2TY3FliISuYk/BtcnJgNOeszxjxKuLlIjpTqvCoG5s
+         tB/w==
+X-Forwarded-Encrypted: i=1; AL+hErGtelArj1UlK48HEj5CItAlO3hWIczs/gvI1MIRa+8ZgSbcaoKGHQm53StbX8Gvf0HYY8rweD+SBtpN4aDGYJeUVQ==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z+vH0pk+KZfh1FhRC0bpHvv2IxkJpno8dZ11RqQ0OWgtZGjyH3h
+	qAZ/qVn2DuuA66+I+AshHAROD1hlo68jHp2pzrSkODwaIUJYtVKB1t5hmzxDPg4bpqvx16lMheW
+	2V9yIQg0=
+X-Gm-Gg: AZFdTZe3yJ8+lnR8CI4JnEGgDcDgcBE33CMr0qPCQ4sdaCsG/VJjggvssPQysVZSudj
+	jwcvqicOIYyzc8h4QK5LAdRnZtSFWTgU2YBnQZlgraO8+ACu8QS0s2msO22JRcJvh0QF213SZkV
+	TIYaVqb9MiIGD7+Q0LIXnP2Fs+Tj7wwbfgH21TxZC767DYT38ZSyXfzPvFNVLfb2pV4Tgi3SnyC
+	ColqnNftzOM4qa+tNYXXPXZS6e7bo5pTnCpIRoCJ51+qJQ8HuuZF8lTPovd8SYVno9NlqF1sr32
+	FRse3nLhYh7MnC5mX5Y/hWaYhzUdP5cVrB3nuSXOJyTcZMhn57KSmzoJ6lFLrq6H3QhjqO9SoGP
+	9IHMb1qUNSpIjMSaF96JCr8yzKoED9SwyBxKNs4r/emWBllabHDWtcvR8SRqY7eoLVvcqedGqQj
+	/N1FOPzpAk10BvcpYnnLC7ASop+ODjWIU0BgO3u4ME74ivFGXAeIF4X12Ogz+UkoCn2Btr9mRQ6
+	McQlIjG3/UtVPvWX/OAXDs+opXfgxc7IuuIwMDXiMGOy5hOq2NzRo65YLiMJgpyk+/QRrQ0NqH4
+	wt6N+dYK/Sx9eOr6qaKAwaUx/m5lc8qSlmhWjQ/GIn/X6q96QBZxlI0BZ+WAr9i1M7eLBLFnT/c
+	cds4OZ8Kp4WQFichF
+X-Received: by 2002:a05:600c:46d0:b0:4bc:8dd:dafc with SMTP id 5b1f17b1804b1-4bc0ed1fb4fmr18419655e9.25.1796771514004;
+        Tue, 08 Dec 2026 15:11:54 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from localhost (2a01cb001331aa0093cd17dbd152016f.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:93cd:17db:d152:16f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ecb2546sm26880355e9.11.2026.12.08.15.09.39
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0eca1424sm16129135e9.5.2026.12.08.15.11.53
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 15:09:39 -0800 (PST)
+        Tue, 08 Dec 2026 15:11:53 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 00:09:39 +0100
-Message-Id: <DNFQAONSEQY4.36MJX3BTSS43@smile.fr>
-Subject: Re: [OE-core] [blacksail][PATCH 1/2] gcc: Fix for CVE-2026-114691
+Date: Wed, 09 Dec 2026 00:11:53 +0100
+Message-Id: <DNFQCE5U5TQF.14E2261GORJ2R@smile.fr>
+Subject: Re: [OE-core] [wrynose][PATCH 1/2] gcc: Fix for CVE-2026-114691
 From: "Yoann Congal" <yoann.congal@smile.fr>
-Cc: <Sundeep.kokkonda@windriver.com>
+Cc: <Sundeep.kokkonda@Windriver.com>
 To: <Harish.Sadineni@windriver.com>,
  <openembedded-core@lists.openembedded.org>
 X-Mailer: aerc 0.20.0
-References: <20261204081014.2995513-1-Harish.Sadineni@windriver.com>
-In-Reply-To: <20261204081014.2995513-1-Harish.Sadineni@windriver.com>
+References: <20261204095524.1907176-1-Harish.Sadineni@windriver.com>
+In-Reply-To: <20261204095524.1907176-1-Harish.Sadineni@windriver.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 23:09:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252319
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 23:12:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252320
 
-On Fri Dec 4, 2026 at 9:10 AM CET, Harish via openembedded-core Sadineni wr=
-ote:
+On Fri Dec 4, 2026 at 10:55 AM CET, Harish via openembedded-core Sadineni w=
+rote:
 > From: Harish Sadineni <Harish.Sadineni@windriver.com>
 >
 > libstdc++: Fix overflow in std::vector<bool> constructors (CVE-2026-11469=
@@ -101,33 +101,32 @@ ote:
 >
 > Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
 > ---
->  meta/recipes-devtools/gcc/gcc-16.2.inc        |   1 +
->  .../gcc/gcc/0027-CVE-2026-114691.patch        | 294 ++++++++++++++++++
->  2 files changed, 295 insertions(+)
->  create mode 100644 meta/recipes-devtools/gcc/gcc/0027-CVE-2026-114691.pa=
+>  meta/recipes-devtools/gcc/gcc-15.3.inc        |   1 +
+>  .../gcc/gcc/0030-CVE-2026-114691.patch        | 292 ++++++++++++++++++
+>  2 files changed, 293 insertions(+)
+>  create mode 100644 meta/recipes-devtools/gcc/gcc/0030-CVE-2026-114691.pa=
 tch
 >
-> diff --git a/meta/recipes-devtools/gcc/gcc-16.2.inc b/meta/recipes-devtoo=
-ls/gcc/gcc-16.2.inc
-> index 3497493619..b5a7079a10 100644
-> --- a/meta/recipes-devtools/gcc/gcc-16.2.inc
-> +++ b/meta/recipes-devtools/gcc/gcc-16.2.inc
-> @@ -75,6 +75,7 @@ SRC_URI =3D "${BASEURI} \
+> diff --git a/meta/recipes-devtools/gcc/gcc-15.3.inc b/meta/recipes-devtoo=
+ls/gcc/gcc-15.3.inc
+> index ed719197bc..b87b4ce9f4 100644
+> --- a/meta/recipes-devtools/gcc/gcc-15.3.inc
+> +++ b/meta/recipes-devtools/gcc/gcc-15.3.inc
+> @@ -76,6 +76,7 @@ SRC_URI =3D "${BASEURI} \
+>  	    file://0025-gcc-testsuite-tweaks-for-mips-OE.patch \
 >             file://0001-mapper-localhost-might-not-be-known.patch \
->             file://0001-Fix-check-for-working-assembler-gdwarf-4-option.p=
-atch \
->  	   file://0026-CVE-2026-102010.patch \
-> +	   file://0027-CVE-2026-114691.patch \
+>  	   file://0029-CVE-2026-102010.patch \
+> +	   file://0030-CVE-2026-114691.patch \
 >  "
 > =20
 >  UNPACKDIR =3D "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-> diff --git a/meta/recipes-devtools/gcc/gcc/0027-CVE-2026-114691.patch b/m=
-eta/recipes-devtools/gcc/gcc/0027-CVE-2026-114691.patch
+> diff --git a/meta/recipes-devtools/gcc/gcc/0030-CVE-2026-114691.patch b/m=
+eta/recipes-devtools/gcc/gcc/0030-CVE-2026-114691.patch
 > new file mode 100644
-> index 0000000000..636e981575
+> index 0000000000..86538eb362
 > --- /dev/null
-> +++ b/meta/recipes-devtools/gcc/gcc/0027-CVE-2026-114691.patch
-> @@ -0,0 +1,294 @@
+> +++ b/meta/recipes-devtools/gcc/gcc/0030-CVE-2026-114691.patch
+> @@ -0,0 +1,292 @@
 > +From 2ab9ded76e8714b1654260ac68a815c20567cc09 Mon Sep 17 00:00:00 2001
 > +From: Jonathan Wakely <jwakely@redhat.com>
 > +Date: Mon, 26 Oct 2026 17:21:01 +0000
@@ -164,7 +163,6 @@ eta/recipes-devtools/gcc/gcc/0027-CVE-2026-114691.patch
 > +	instead of _M_initialize.
 > +	(_M_initialize): Add debug assertion.
 > +	* testsuite/23_containers/vector/bool/prX.cc: New test.
-> +
 > +CVE: CVE-2026-114691
 > +Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=3D2ab9=
 ded76e8714b1654260ac68a815c20567cc09]
