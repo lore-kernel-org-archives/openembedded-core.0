@@ -1,35 +1,35 @@
-Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3890.1796772713057128616
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3893.1796772723774769438
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 15:31:53 -0800
+ Tue, 08 Dec 2026 15:32:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=MLOSkaiU;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.228, mailfrom: fm-256628-202612082331503d84b409d80002076d-c0lniq@rts-flowmailer.siemens.com)
-Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 202612082331503d84b409d80002076d
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=mkkNvuAY;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.227, mailfrom: fm-256628-202612082332014c247dba0600020750-nipzre@rts-flowmailer.siemens.com)
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612082332014c247dba0600020750
         for <openembedded-core@lists.openembedded.org>;
-        Wed, 09 Dec 2026 00:31:50 +0100
+        Wed, 09 Dec 2026 00:32:01 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=peter.marko@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=+ua2VsNefrfyzrTt1OpRtgm9l5R8uYswCDaNLjnhAjc=;
- b=MLOSkaiUpdo+lG3UKtg4G3n/X6w4exp4ZO2FR3F9d7cVzFpuoyZOhWhQk7y/wJ+e44ZCFZ
- Ca2tZ++iTXU1ZQMIG7KVg5n7IpmJAwsvi0kns+fwSVaZLYIpjuEtKNYSHW/bCuWQn+NYFm2x
- +XYaKZPSBBqmdTfitoCTk8+87erNL1asuw8PSgCcIhlet6tcSgu1j+K8bDVU820lCiwQSTs5
- 1JUuT5nVXlJG6Kf1kSaTLMYhFLy77aY2xe1NwHoQgywtVDk7AJX3VP4xvqlE8bDT/VFfz2oW
- VGziVlE+84oiKyysyp1Ww9tYD1eGg7vhTNDV94yl73ofo/55OAr0DcQA==;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=nrGpxdmbHFIqT7gVtfILMMYfA84qqeFkqPYn6WI5Kao=;
+ b=mkkNvuAYc+hAzQ5O0K8DhJo3QN6EIMJ/xwwpbB0yw+eBqEG8zrCJU1wX67GHIqUd+J69Zx
+ /vFxTdDoRgvdAXcGmkEZTQ/J9rT0IDij48Log2BgBs9N6zN7ucE7PvCZT28FNIaV4H0w7T98
+ IrAstwuRgNSiVRjqDiX8qe9vOnTIAV+N3itR/qfNxG1xq23qzjmEIH5t+0hI8OlW/KuYdUpU
+ 0ahXvCHciIDc+id4lpG8M7hLUKXwqigODYw17Qfh5qeZDHrZbjOmBF6SJiCuEZBZCPO6gt0G
+ RXA4bLPTYKXiyOkjhE5Oa5rQkGSlJuw+69Amx4iVe4MzhU4ibqlOSfog==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [PATCH] python3: upgrade 3.15.2 -> 3.15.3
-Date: Wed,  9 Dec 2026 00:27:59 +0100
-Message-ID: <20261208232800.1869917-1-peter.marko@siemens.com>
+Subject: [blacksail][PATCH] python3: upgrade 3.14.10 -> 3.14.11
+Date: Wed,  9 Dec 2026 00:27:50 +0100
+Message-ID: <20261208232750.1869195-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 23:31:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252321
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 23:32:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252322
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
@@ -38,11 +38,6 @@ Remove patches included in this release and refresh remaining ones with
 devtool.
 
 Release notes [1]:
-Python 3.15.3 is the third maintenance release of 3.15, containing
-around 423 bugfixes, build improvements and documentation changes from
-169 contributors since 3.15.2.
-
-Detailed changelog [2] (list of security topics):
 * gh-162577: Update zstd to v1.6.0 in Android, iOS, and Windows builds
   to address CVE 2026-124851.
 * gh-162493: Update bundled libexpat to version 2.11.0 for the fixes to
@@ -51,7 +46,7 @@ Detailed changelog [2] (list of security topics):
   attempt to set a value string that contains the reserved separator
   character ; to any attribute except comment.
 * CVE 2026-115791, gh-161705: Remove sys.path[0] in gzip, tarfile and
-  ipfile command line interface to prevent shadowing standard library
+  zipfile command line interface to prevent shadowing standard library
   modules from extracted files. Issue reported by Jelle Zijlstra, patch
   by Gregory P. Smith and Victor Stinner.
 * CVE 2026-124249, gh-161569: Fix http.cookiejar.CookieJar deleting a
@@ -61,6 +56,9 @@ Detailed changelog [2] (list of security topics):
   allowed to delete an existing one.
 * gh-161192: Update bundled libexpat to version 2.10.0 for the fixes to
   CVE 2026-113351, CVE 2026-115506, CVE 2026-117610 and CVE 2026-118370.
+* CVE 2026-119170, gh-160923: Fix fetching with -fips property for
+  usedforsecurity=True in hashlib. This issue only affects Python
+  3.14.10, and all other Python versions are unaffected.
 * CVE 2026-116566, gh-160898: socket.getaddrinfo() now rejects null
   bytes within host and port parameters as this previously caused the
   values to be silently truncated.
@@ -90,530 +88,430 @@ Detailed changelog [2] (list of security topics):
   scheme-less lookup against the origin host could match passwords
   stored for an HTTPS URL and retry the cleartext request with
   Proxy-Authorization.
-* gh-158928: Fix a buffer overflow when initializing a bytearray from an iterator.
+* gh-158928: Fix a buffer overflow when initializing a bytearray from an
+  iterator.
 
-[1] https://www.python.org/downloads/release/python-3153/
-[2] https://docs.python.org/release/3.15.3/whatsnew/changelog.html
+[1] https://www.python.org/downloads/release/python-31411/
+[2] https://docs.python.org/release/3.14.11/whatsnew/changelog.html
 
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
- ...ly-use-_Py_STDC_VERSION-when-defined.patch |  81 -------
- ...ake-test_staggered_race_with_eager_t.patch |  63 ------
- ...store-C11-C17-static_assert-fallback.patch |  50 -----
- ...on-t-run-the-build-Python-with-RUNSH.patch | 205 ------------------
- ...st_is_python_process_non_python_subp.patch |  50 -----
- .../{python3_3.15.2.bb => python3_3.15.3.bb}  |   7 +-
- 6 files changed, 1 insertion(+), 455 deletions(-)
- delete mode 100644 meta/recipes-devtools/python/python3/0001-3.15-gh-154643-Only-use-_Py_STDC_VERSION-when-defined.patch
- delete mode 100644 meta/recipes-devtools/python/python3/0001-3.15-gh-158097-Make-test_staggered_race_with_eager_t.patch
- delete mode 100644 meta/recipes-devtools/python/python3/0001-3.15-gh-160704-Restore-C11-C17-static_assert-fallback.patch
- delete mode 100644 meta/recipes-devtools/python/python3/0001-3.15-gh-160924-Don-t-run-the-build-Python-with-RUNSH.patch
- delete mode 100644 meta/recipes-devtools/python/python3/0001-gh-160881-Fix-test_is_python_process_non_python_subp.patch
- rename meta/recipes-devtools/python/{python3_3.15.2.bb => python3_3.15.3.bb} (97%)
+ ...shebang-overflow-on-python-config.py.patch |   2 +-
+ ...-qemu-wrapper-when-gathering-profile.patch |   2 +-
+ ...146207-Add-support-for-OpenSSL-4.0.0.patch |  12 +-
+ ...Update-_ssl._SSLSocket-for-OpenSSL-4.patch | 234 ------------------
+ ...utdown-test-in-test_ssl.test_got_eof.patch |  41 ---
+ .../python/python3/makerace.patch             |   2 +-
+ ...{python3_3.14.10.bb => python3_3.14.11.bb} |   4 +-
+ 7 files changed, 10 insertions(+), 287 deletions(-)
+ delete mode 100644 meta/recipes-devtools/python/python3/0002-gh-148292-Update-_ssl._SSLSocket-for-OpenSSL-4.patch
+ delete mode 100644 meta/recipes-devtools/python/python3/0003-gh-148292-Remove-shutdown-test-in-test_ssl.test_got_eof.patch
+ rename meta/recipes-devtools/python/{python3_3.14.10.bb => python3_3.14.11.bb} (99%)
 
-diff --git a/meta/recipes-devtools/python/python3/0001-3.15-gh-154643-Only-use-_Py_STDC_VERSION-when-defined.patch b/meta/recipes-devtools/python/python3/0001-3.15-gh-154643-Only-use-_Py_STDC_VERSION-when-defined.patch
+diff --git a/meta/recipes-devtools/python/python3/0001-Avoid-shebang-overflow-on-python-config.py.patch b/meta/recipes-devtools/python/python3/0001-Avoid-shebang-overflow-on-python-config.py.patch
+index 79fee9803fe..85957d5ea25 100644
+--- a/meta/recipes-devtools/python/python3/0001-Avoid-shebang-overflow-on-python-config.py.patch
++++ b/meta/recipes-devtools/python/python3/0001-Avoid-shebang-overflow-on-python-config.py.patch
+@@ -19,7 +19,7 @@ diff --git a/Makefile.pre.in b/Makefile.pre.in
+ index e946018..345ed29 100644
+ --- a/Makefile.pre.in
+ +++ b/Makefile.pre.in
+-@@ -2844,6 +2844,8 @@ python-config: $(srcdir)/Misc/python-config.in Misc/python-config.sh
++@@ -2847,6 +2847,8 @@ python-config: $(srcdir)/Misc/python-config.in Misc/python-config.sh
+  	@ # Substitution happens here, as the completely-expanded BINDIR
+  	@ # is not available in configure
+  	sed -e "s,@EXENAME@,$(EXENAME)," < $(srcdir)/Misc/python-config.in >python-config.py
+diff --git a/meta/recipes-devtools/python/python3/0001-Makefile.pre-use-qemu-wrapper-when-gathering-profile.patch b/meta/recipes-devtools/python/python3/0001-Makefile.pre-use-qemu-wrapper-when-gathering-profile.patch
+index d3f46c372a6..4547dcac6c1 100644
+--- a/meta/recipes-devtools/python/python3/0001-Makefile.pre-use-qemu-wrapper-when-gathering-profile.patch
++++ b/meta/recipes-devtools/python/python3/0001-Makefile.pre-use-qemu-wrapper-when-gathering-profile.patch
+@@ -18,7 +18,7 @@ diff --git a/Makefile.pre.in b/Makefile.pre.in
+ index 526d500..a7e536d 100644
+ --- a/Makefile.pre.in
+ +++ b/Makefile.pre.in
+-@@ -864,8 +864,7 @@ profile-run-stamp:
++@@ -866,8 +866,7 @@ profile-run-stamp:
+  	# enabled.
+  	$(MAKE) profile-gen-stamp
+  	# Next, run the profile task to generate the profile information.
+diff --git a/meta/recipes-devtools/python/python3/0001-gh-146207-Add-support-for-OpenSSL-4.0.0.patch b/meta/recipes-devtools/python/python3/0001-gh-146207-Add-support-for-OpenSSL-4.0.0.patch
+index 37f55de65c2..f2b76022a07 100644
+--- a/meta/recipes-devtools/python/python3/0001-gh-146207-Add-support-for-OpenSSL-4.0.0.patch
++++ b/meta/recipes-devtools/python/python3/0001-gh-146207-Add-support-for-OpenSSL-4.0.0.patch
+@@ -130,7 +130,7 @@ index dc795c6bd8a..61355927296 100644
+  
+          ctx = ssl._create_stdlib_context(purpose=ssl.Purpose.CLIENT_AUTH)
+          self.assertEqual(ctx.protocol, ssl.PROTOCOL_TLS_SERVER)
+-@@ -3908,10 +3912,10 @@ class ThreadedTests(unittest.TestCase):
++@@ -3906,10 +3910,10 @@ class ThreadedTests(unittest.TestCase):
+                             client_options=ssl.OP_NO_TLSv1_2)
+  
+          try_protocol_combo(ssl.PROTOCOL_TLS, ssl.PROTOCOL_TLSv1_2, 'TLSv1.2')
+@@ -165,7 +165,7 @@ index b45295b4c0c..6f75af86113 100644
+  /* OpenSSL API 1.1.0+ does not include version methods */
+  #ifndef OPENSSL_NO_SSL3_METHOD
+  extern const SSL_METHOD *SSLv3_method(void);
+-@@ -1137,7 +1148,7 @@ _asn1obj2py(_sslmodulestate *state, const ASN1_OBJECT *name, int no_name)
++@@ -1139,7 +1150,7 @@ _asn1obj2py(_sslmodulestate *state, const ASN1_OBJECT *name, int no_name)
+  
+  static PyObject *
+  _create_tuple_for_attribute(_sslmodulestate *state,
+@@ -174,7 +174,7 @@ index b45295b4c0c..6f75af86113 100644
+  {
+      Py_ssize_t buflen;
+      PyObject *pyattr;
+-@@ -1166,16 +1177,16 @@ _create_tuple_for_attribute(_sslmodulestate *state,
++@@ -1168,16 +1179,16 @@ _create_tuple_for_attribute(_sslmodulestate *state,
+  }
+  
+  static PyObject *
+@@ -195,7 +195,7 @@ index b45295b4c0c..6f75af86113 100644
+      int index_counter;
+      int rdn_level = -1;
+      int retcode;
+-@@ -6599,9 +6610,15 @@ sslmodule_init_constants(PyObject *m)
++@@ -6601,9 +6612,15 @@ sslmodule_init_constants(PyObject *m)
+      ADD_INT_CONST("PROTOCOL_TLS", PY_SSL_VERSION_TLS);
+      ADD_INT_CONST("PROTOCOL_TLS_CLIENT", PY_SSL_VERSION_TLS_CLIENT);
+      ADD_INT_CONST("PROTOCOL_TLS_SERVER", PY_SSL_VERSION_TLS_SERVER);
+@@ -229,7 +229,7 @@ diff --git a/Tools/ssl/multissltests.py b/Tools/ssl/multissltests.py
+ index 3b4507c6771..48207e5330f 100755
+ --- a/Tools/ssl/multissltests.py
+ +++ b/Tools/ssl/multissltests.py
+-@@ -422,9 +422,11 @@ class BuildOpenSSL(AbstractBuilder):
++@@ -412,9 +412,11 @@ class BuildOpenSSL(AbstractBuilder):
+      def _post_install(self):
+          if self.version.startswith("3."):
+              self._post_install_3xx()
+@@ -242,7 +242,7 @@ index 3b4507c6771..48207e5330f 100755
+              config_args += ("enable-fips",)
+          super()._build_src(config_args)
+  
+-@@ -440,6 +442,9 @@ class BuildOpenSSL(AbstractBuilder):
++@@ -430,6 +432,9 @@ class BuildOpenSSL(AbstractBuilder):
+              lib64 = self.lib_dir + "64"
+              os.symlink(lib64, self.lib_dir)
+  
+diff --git a/meta/recipes-devtools/python/python3/0002-gh-148292-Update-_ssl._SSLSocket-for-OpenSSL-4.patch b/meta/recipes-devtools/python/python3/0002-gh-148292-Update-_ssl._SSLSocket-for-OpenSSL-4.patch
 deleted file mode 100644
-index 038300b081..0000000000
---- a/meta/recipes-devtools/python/python3/0001-3.15-gh-154643-Only-use-_Py_STDC_VERSION-when-defined.patch
+index 1b9a7fc9422..00000000000
+--- a/meta/recipes-devtools/python/python3/0002-gh-148292-Update-_ssl._SSLSocket-for-OpenSSL-4.patch
 +++ /dev/null
-@@ -1,81 +0,0 @@
--From beff3c022fe787f6879c7e38a6b8a64243184ab3 Mon Sep 17 00:00:00 2001
--From: "Miss Islington (bot)"
-- <31488909+miss-islington@users.noreply.github.com>
--Date: Thu, 12 Nov 2026 07:39:16 -0800
--Subject: [PATCH] [3.15] gh-154643: Only use _Py_STDC_VERSION when defined
-- (GH-154650) (GH-161874)
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
+@@ -1,234 +0,0 @@
+-From 3c2a3014af7d73cc34f2498f60fdf863d9bc7c6c Mon Sep 17 00:00:00 2001
+-From: Victor Stinner <vstinner@python.org>
+-Date: Mon, 4 May 2026 13:52:57 +0200
+-Subject: [PATCH] gh-148292: Update _ssl._SSLSocket for OpenSSL 4 (#149102)
 -
--Co-authored-by: Miro Hrončok <miro@hroncok.cz>
+-The _SSLSocket object now remembers if it gets an EOF error. In this
+-case, read(), sendfile(), write() and do_handshake method calls fail
+-with SSLEOFError without calling the underlying OpenSSL function.
 -
--Upstream-Status: Backport [https://github.com/python/cpython/commit/beff3c022fe787f6879c7e38a6b8a64243184ab3]
+-Co-authored-by: Gregory P. Smith <greg@krypto.org>
+-(cherry picked from commit 7b7fa3f9bf3d7cdf3eb669d02b386e05b39c402a)
 -
--Signed-off-by: Khem Raj <raj.khem@gmail.com>
-----
-- Include/cpython/pyatomic.h                                  | 2 +-
-- Include/pyport.h                                            | 2 +-
-- Lib/test/test_cext/setup.py                                 | 6 ++++++
-- .../C_API/2026-07-24-22-30-40.gh-issue-154643.z-ZutK.rst    | 2 ++
-- 4 files changed, 10 insertions(+), 2 deletions(-)
-- create mode 100644 Misc/NEWS.d/next/C_API/2026-07-24-22-30-40.gh-issue-154643.z-ZutK.rst
+-Upstream-Status: Backport [https://github.com/python/cpython/commit/3c2a3014af7d]
 -
--diff --git a/Include/cpython/pyatomic.h b/Include/cpython/pyatomic.h
--index 71a76bdc82ce475..0a11f7781f07e00 100644
----- a/Include/cpython/pyatomic.h
--+++ b/Include/cpython/pyatomic.h
--@@ -585,7 +585,7 @@ static inline void _Py_atomic_fence_release(void);
-- #  define Py_ATOMIC_GCC_H
-- #  include "pyatomic_gcc.h"
-- #  undef Py_ATOMIC_GCC_H
---#elif _Py_STDC_VERSION >= 201112L && !defined(__STDC_NO_ATOMICS__)
--+#elif defined(_Py_STDC_VERSION) && _Py_STDC_VERSION >= 201112L && !defined(__STDC_NO_ATOMICS__)
-- #  define Py_ATOMIC_STD_H
-- #  include "pyatomic_std.h"
-- #  undef Py_ATOMIC_STD_H
--diff --git a/Include/pyport.h b/Include/pyport.h
--index 6bf011e87709cc0..44d76511fbffbe2 100644
----- a/Include/pyport.h
--+++ b/Include/pyport.h
--@@ -491,7 +491,7 @@ extern "C" {
-- #ifdef WITH_THREAD
-- #  ifdef thread_local
-- #    define _Py_thread_local thread_local
---#  elif _Py_STDC_VERSION >= 201112L && !defined(__STDC_NO_THREADS__)
--+#  elif defined(_Py_STDC_VERSION) && _Py_STDC_VERSION >= 201112L && !defined(__STDC_NO_THREADS__)
-- #    define _Py_thread_local _Thread_local
-- #  elif defined(_MSC_VER)  /* AKA NT_THREADS */
-- #    define _Py_thread_local __declspec(thread)
--diff --git a/Lib/test/test_cext/setup.py b/Lib/test/test_cext/setup.py
--index 10a3887931932ac..3b613ee729f52c4 100644
----- a/Lib/test/test_cext/setup.py
--+++ b/Lib/test/test_cext/setup.py
--@@ -42,6 +42,9 @@
-- 
--         # Ask for strict(er) compliance with the standard
--         '-pedantic-errors',
--+
--+        # gh-154643: Headers should not use undefined macros in #if
--+        '-Werror=undef',
--     ]
--     if not support.Py_GIL_DISABLED:
--         PUBLIC_CFLAGS.append(
--@@ -94,6 +97,9 @@
-- 
--         # We also use `long long`, a C++11 feature we can enable individually.
--         '-Wno-long-long',
--+
--+        # gh-154643: Headers should not use undefined macros in #if
--+        '-Werror=undef',
--     ]
--     INTERNAL_CXXFLAGS = [
--         # Do not complain about unused parameteres in the internal C API
--diff --git a/Misc/NEWS.d/next/C_API/2026-07-24-22-30-40.gh-issue-154643.z-ZutK.rst b/Misc/NEWS.d/next/C_API/2026-07-24-22-30-40.gh-issue-154643.z-ZutK.rst
--new file mode 100644
--index 000000000000000..17c2a58555e7ae9
----- /dev/null
--+++ b/Misc/NEWS.d/next/C_API/2026-07-24-22-30-40.gh-issue-154643.z-ZutK.rst
--@@ -0,0 +1,2 @@
--+In ``pyport.h`` and ``pyatomic.h`` don't use ``_Py_STDC_VERSION`` when it is
--+not defined, fixing build errors for C or C++ code built with ``-Werror=undef``.
-diff --git a/meta/recipes-devtools/python/python3/0001-3.15-gh-158097-Make-test_staggered_race_with_eager_t.patch b/meta/recipes-devtools/python/python3/0001-3.15-gh-158097-Make-test_staggered_race_with_eager_t.patch
-deleted file mode 100644
-index ae2b34fbed..0000000000
---- a/meta/recipes-devtools/python/python3/0001-3.15-gh-158097-Make-test_staggered_race_with_eager_t.patch
-+++ /dev/null
-@@ -1,63 +0,0 @@
--From 39aa513a688c08af3565d2b25889fcb9bc4c5035 Mon Sep 17 00:00:00 2001
--From: "Miss Islington (bot)"
-- <31488909+miss-islington@users.noreply.github.com>
--Date: Mon, 2 Nov 2026 15:44:05 -0800
--Subject: [PATCH] [3.15] gh-158097: Make test_staggered_race_with_eager_tasks
-- deterministic (GH-158469) (#161223)
--
--gh-158097: Make test_staggered_race_with_eager_tasks deterministic (GH-158469)
--
--* gh-158097: Make test_staggered_race_with_eager_tasks deterministic
--
--staggered_race() awaits the coroutines it is given inline, so the
--"await asyncio.sleep(0)" in the test's fail() helper suspended the
--run_one_coro() task running it and left a scheduled resumption behind.
--If the asyncio.sleep(1) winner (started 0.25s late by the stagger delay)
--completes before that resumption runs, the winner's cancel() sets
--_must_cancel and the resumption throws CancelledError into fail(), so
--excs[2] reports a CancelledError instead of a ValueError.
--
--Pending timers are only moved onto the ready queue at the top of
--BaseEventLoop._run_once() and are appended after the handles already
--queued, so the t=0.50s stagger timer and the t=1.25s sleep(1) timer run
--in due-time order.  When both are due in the same _run_once() - which is
--what a busy CI machine causes - the stagger timer starts fail(), which
--immediately suspends again, and the very next handle is the winner.
--
--Raise straight away instead, so the ValueError is stored in excs[2] in
--the same step that starts the coroutine and there is no longer a
--scheduled resumption for a cancellation to overtake.  The outcome no
--longer depends on the event loop getting another iteration.
--
--* Update Lib/test/test_asyncio/test_eager_task_factory.py
--
--* Delete Misc/NEWS.d/next/Tests/2026-09-30-00-00-00.gh-issue-158097.pcB3mO.rst
--
-----------
--(cherry picked from commit 3945eaf2fcd9cbc3f3061275bd29751c8b2e7d3b)
--
--Co-authored-by: Abhinav <alpha9coder@gmail.com>
--Co-authored-by: abhinav-phi <abhinav-phi@users.noreply.github.com>
--Co-authored-by: Andrew Svetlov <andrew.svetlov@gmail.com>
--
--Upstream-Status: Backport [https://github.com/python/cpython/commit/39aa513a688c08af3565d2b25889fcb9bc4c5035]
--Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-----
-- Lib/test/test_asyncio/test_eager_task_factory.py | 4 +++-
-- 1 file changed, 3 insertions(+), 1 deletion(-)
--
--diff --git a/Lib/test/test_asyncio/test_eager_task_factory.py b/Lib/test/test_asyncio/test_eager_task_factory.py
--index 0561b54a3f19c66..72bceb8c31441ba 100644
----- a/Lib/test/test_asyncio/test_eager_task_factory.py
--+++ b/Lib/test/test_asyncio/test_eager_task_factory.py
--@@ -217,7 +217,9 @@ def test_staggered_race_with_eager_tasks(self):
--         # See https://github.com/python/cpython/issues/124309
-- 
--         async def fail():
---            await asyncio.sleep(0)
--+            # Raise without suspending: staggered_race() cancels unfinished
--+            # coroutines once another one wins, so yielding first could turn
--+            # this into a CancelledError when the event loop is busy.
--             raise ValueError("no good")
-- 
--         async def blocked():
-diff --git a/meta/recipes-devtools/python/python3/0001-3.15-gh-160704-Restore-C11-C17-static_assert-fallback.patch b/meta/recipes-devtools/python/python3/0001-3.15-gh-160704-Restore-C11-C17-static_assert-fallback.patch
-deleted file mode 100644
-index ac8a5bcd75..0000000000
---- a/meta/recipes-devtools/python/python3/0001-3.15-gh-160704-Restore-C11-C17-static_assert-fallback.patch
-+++ /dev/null
-@@ -1,50 +0,0 @@
--From 9b6a1a1abf3febbe7ce24dd6fc46c846e544a480 Mon Sep 17 00:00:00 2001
--From: "Miss Islington (bot)"
-- <31488909+miss-islington@users.noreply.github.com>
--Date: Wed, 28 Oct 2026 07:56:04 -0700
--Subject: [PATCH] [3.15] gh-160704: Restore C11-C17 `static_assert` fallback
-- (GH-160705) (GH-160825)
--
--gh-160704: Restore C11-C17 `static_assert` fallback (GH-160705)
--
--`_Py_STDC_VERSION` needs to be defined before its value can be checked.
--In 8335bcbf26b (gh-160208: Add a private wrapper around __STDC_VERSION__
--(GH-160376), 2026-10-23), the condition `defined(_Py_STDC_VERSION)` is
--incorrectly negated, which prevents the fallback definition of
--`static_assert` in C11-C17 builds and causes a build error when building
--with an old C library that does not define `static_assert`.
--(cherry picked from commit a7ac7a8175ff64c2848f54644f5449ad44466a62)
--
--Signed-off-by: Ruoyu Zhong <zhongruoyu@outlook.com>
--Co-authored-by: Ruoyu Zhong <zhongruoyu@outlook.com>
--
--Upstream-Status: Backport [https://github.com/python/cpython/commit/9b6a1a1abf3febbe7ce24dd6fc46c846e544a480]
--
--Signed-off-by: Khem Raj <raj.khem@gmail.com>
-----
-- Include/pymacro.h                                               | 2 +-
-- .../next/Build/2026-10-26-21-00-00.gh-issue-160704.ZRYLKF.rst   | 2 ++
-- 2 files changed, 3 insertions(+), 1 deletion(-)
-- create mode 100644 Misc/NEWS.d/next/Build/2026-10-26-21-00-00.gh-issue-160704.ZRYLKF.rst
--
--diff --git a/Include/pymacro.h b/Include/pymacro.h
--index 29d20953235651b..5f1ee98dd3ff46c 100644
----- a/Include/pymacro.h
--+++ b/Include/pymacro.h
--@@ -25,7 +25,7 @@
-- // behaviour. So only define if building as C, not C++ (if __cplusplus is
-- // not defined), and only for C11-17.
-- #if !defined(static_assert) && (defined(__GNUC__) || defined(__clang__)) \
---     && !defined(_Py_STDC_VERSION) \
--+     && defined(_Py_STDC_VERSION) \
--      && _Py_STDC_VERSION >= 201112L && _Py_STDC_VERSION <= 201710L
-- #  define static_assert _Static_assert
-- #endif
--diff --git a/Misc/NEWS.d/next/Build/2026-10-26-21-00-00.gh-issue-160704.ZRYLKF.rst b/Misc/NEWS.d/next/Build/2026-10-26-21-00-00.gh-issue-160704.ZRYLKF.rst
--new file mode 100644
--index 000000000000000..330415c155cd89a
----- /dev/null
--+++ b/Misc/NEWS.d/next/Build/2026-10-26-21-00-00.gh-issue-160704.ZRYLKF.rst
--@@ -0,0 +1,2 @@
--+Fix C11-C17 builds with old C library headers that do not define
--+``static_assert``, including glibc versions older than 2.16.
-diff --git a/meta/recipes-devtools/python/python3/0001-3.15-gh-160924-Don-t-run-the-build-Python-with-RUNSH.patch b/meta/recipes-devtools/python/python3/0001-3.15-gh-160924-Don-t-run-the-build-Python-with-RUNSH.patch
-deleted file mode 100644
-index 727073ab30..0000000000
---- a/meta/recipes-devtools/python/python3/0001-3.15-gh-160924-Don-t-run-the-build-Python-with-RUNSH.patch
-+++ /dev/null
-@@ -1,205 +0,0 @@
--From 23c52794850d45001fb56351d0f4309c7b5d7bcb Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Ahmed=20Semih=20=C3=96zmekik?= <ahmed-semih@outlook.com>
--Date: Mon, 9 Nov 2026 18:13:53 +0300
--Subject: [PATCH] [3.15] gh-160924: Don't run the build Python with RUNSHARED
-- when cross-compiling (GH-161321) (#161659)
--
--When cross-compiling, `PYTHON_FOR_BUILD` uses the interpreter specified
--by `--with-build-python`. With `--enable-shared`, running it with
--`RUNSHARED` adds the target build directory to `LD_LIBRARY_PATH`. A
--shared build Python can then load the target's `libpython` instead of
--its own, failing if the target uses an incompatible libc or architecture.
--
--Introduce `RUNSHARED_FOR_BUILD`, set to `$(RUNSHARED)` for native builds
--and empty for cross builds, and use it for `PYTHON_FOR_BUILD` invocations
--during building and installation.
--
--Leave `RUNSHARED` unchanged for PGO profiling (gh-141926) and
--`TESTPYTHON`, which uses `HOSTRUNNER` to launch the target interpreter.
--
--(cherry picked from commit 72718034979bf81a39817b76bfed53838982bddf)
--
--Upstream-Status: Backport [https://github.com/python/cpython/commit/23c52794850d45001fb56351d0f4309c7b5d7bcb]
+-Note: This is from the unmerged CPython PR #149783 which backports
+-OpenSSL 4.0 support to the 3.14 branch. Upstream deferred merging
+-until after Python 3.15.1 is released.
 -
 -Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ----
-- Makefile.pre.in                               | 23 ++++++++++---------
-- ...-11-04-15-00-00.gh-issue-160924.WQgVVh.rst |  3 +++
-- configure                                     |  6 +++++
-- configure.ac                                  |  5 ++++
-- 4 files changed, 26 insertions(+), 11 deletions(-)
-- create mode 100644 Misc/NEWS.d/next/Build/2026-11-04-15-00-00.gh-issue-160924.WQgVVh.rst
+- Lib/test/test_ssl.py                          | 82 +++++++++++++++++++
+- ...-04-28-17-47-55.gh-issue-148292.oIq3ml.rst |  7 ++
+- Modules/_ssl.c                                | 42 ++++++++++
+- 3 files changed, 131 insertions(+)
+- create mode 100644 Misc/NEWS.d/next/Library/2026-04-28-17-47-55.gh-issue-148292.oIq3ml.rst
 -
--diff --git a/Makefile.pre.in b/Makefile.pre.in
--index b5d31640ec0..5ab9a055a20 100644
----- a/Makefile.pre.in
--+++ b/Makefile.pre.in
--@@ -226,6 +226,7 @@ LIPO_INTEL64_FLAGS=@LIPO_INTEL64_FLAGS@
+-diff --git a/Lib/test/test_ssl.py b/Lib/test/test_ssl.py
+-index 965dbc36f096499..03d9e3f9e5e96b5 100644
+---- a/Lib/test/test_ssl.py
+-+++ b/Lib/test/test_ssl.py
+-@@ -3039,6 +3039,36 @@ class ThreadedEchoServer(threading.Thread):
+-     def stop(self):
+-         self.active = False
 - 
-- # Environment to run shared python without installed libraries
-- RUNSHARED=       @RUNSHARED@
--+RUNSHARED_FOR_BUILD= @RUNSHARED_FOR_BUILD@
+-+class TestEOFServer(threading.Thread):
+-+    def __init__(self):
+-+        super().__init__()
+-+        self.listening = threading.Event()
+-+        self.address = None
+-+
+-+    def run(self):
+-+        context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+-+        context.load_cert_chain(CERTFILE)
+-+        server_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+-+        with server_sock:
+-+            server_sock.settimeout(support.SHORT_TIMEOUT)
+-+            server_sock.bind((HOST, 0))
+-+            server_sock.listen(5)
+-+
+-+            self.address = server_sock.getsockname()
+-+            self.listening.set()
+-+
+-+            sock, addr = server_sock.accept()
+-+            sslconn = context.wrap_socket(sock, server_side=True)
+-+            with sslconn:
+-+                request = b''
+-+                while chunk := sslconn.recv(1024):
+-+                    request += chunk
+-+                    if b'\n' in chunk:
+-+                        break
+-+
+-+                sslconn.sendall(b'server\n')
+-+                sslconn.shutdown(socket.SHUT_WR)
+-+
+- class AsyncoreEchoServer(threading.Thread):
 - 
-- # ensurepip options
-- ENSUREPIP=      @ENSUREPIP@
--@@ -1010,7 +1011,7 @@ $(BUILDPYTHON):	Programs/python.o $(LINK_PYTHON_DEPS)
-- 	$(LINKCC) $(PY_CORE_EXE_LDFLAGS) $(LINKFORSHARED) -o $@ Programs/python.o $(LINK_PYTHON_OBJS) $(LIBS) $(MODLIBS) $(SYSLIBS)
+-     # this one's based on asyncore.dispatcher
+-@@ -5079,6 +5109,58 @@ class ThreadedTests(unittest.TestCase):
+-                     if cm.exc_value is not None:
+-                         raise cm.exc_value
 - 
-- platform: $(PYTHON_FOR_BUILD_DEPS) pybuilddir.txt
---	$(RUNSHARED) $(PYTHON_FOR_BUILD) -c 'import sys ; from sysconfig import get_platform ; print("%s-%d.%d" % (get_platform(), *sys.version_info[:2]))' >platform
--+	$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) -c 'import sys ; from sysconfig import get_platform ; print("%s-%d.%d" % (get_platform(), *sys.version_info[:2]))' >platform
+-+    def test_got_eof(self):
+-+        # gh-148292: Test that _ssl._SSLSocket behaves the same on all OpenSSL
+-+        # versions on calling methods after EOF (after the first SSLEOFError).
+-+
+-+        server = TestEOFServer()
+-+        server.start()
+-+        if not server.listening.wait(support.SHORT_TIMEOUT):
+-+            raise RuntimeError("server took too long")
+-+        self.addCleanup(server.join)
+-+
+-+        context = ssl.create_default_context(cafile=CERTFILE)
+-+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+-+        sock.settimeout(support.SHORT_TIMEOUT)
+-+        sock.connect(server.address)
+-+        sslsock = context.wrap_socket(sock, server_hostname='localhost')
+-+        with sslsock:
+-+            sslsock.sendall(b'client\n')
+-+            # test the _ssl._SSLSocket object, not ssl.SSLSocket
+-+            sslobj = sslsock._sslobj
+-+
+-+            data = sslobj.read(1024)
+-+            self.assertEqual(data, b'server\n')
+-+
+-+            # The second read gets EOF error and sets got_eof_error to 1
+-+            with self.assertRaises(ssl.SSLEOFError):
+-+                sslobj.read(1024)
+-+
+-+            # Following read(), sendfile(), write() and do_handshake() calls
+-+            # must raise SSLEOFError
+-+            with self.assertRaises(ssl.SSLEOFError):
+-+                # The _SSLSocket remembers the previous EOF error
+-+                # and raises again SSLEOFError
+-+                sslobj.read(1024)
+-+            if hasattr(sslobj, 'sendfile'):
+-+                with open(__file__, "rb") as fp:
+-+                    with self.assertRaises(ssl.SSLEOFError):
+-+                        sslobj.sendfile(fp.fileno(), 0, 1)
+-+            with self.assertRaises(ssl.SSLEOFError):
+-+                sslobj.write(b'client2\n')
+-+            with self.assertRaises(ssl.SSLEOFError):
+-+                sslsock.do_handshake()
+-+
+-+            self.assertEqual(sslsock.pending(), 0)
+-+            try:
+-+                sslsock.shutdown(socket.SHUT_WR)
+-+            except OSError as exc:
+-+                self.assertEqual(exc.errno, errno.ENOTCONN)
+-+            else:
+-+                # On Windows and on OpenSSL 1.1.1, shutdown() doesn't
+-+                # raise an error
+-+                pass
+-+
 - 
-- # Create build directory and generate the sysconfig build-time data there.
-- # pybuilddir.txt contains the name of the build dir and is used for
--@@ -1021,7 +1022,7 @@ platform: $(PYTHON_FOR_BUILD_DEPS) pybuilddir.txt
-- # or removed in case of failure.
-- pybuilddir.txt: $(PYTHON_FOR_BUILD_DEPS)
-- 	@echo "none" > ./pybuilddir.txt
---	$(RUNSHARED) $(PYTHON_FOR_BUILD) -S -X pathconfig_warnings=0 -m sysconfig --generate-posix-vars ;\
--+	$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) -S -X pathconfig_warnings=0 -m sysconfig --generate-posix-vars ;\
-- 	if test $$? -ne 0 ; then \
-- 		echo "generate-posix-vars failed" ; \
-- 		rm -f ./pybuilddir.txt ; \
--@@ -1029,7 +1030,7 @@ pybuilddir.txt: $(PYTHON_FOR_BUILD_DEPS)
-- 	fi
-- 
-- build-details.json: pybuilddir.txt
---	$(RUNSHARED) $(PYTHON_FOR_BUILD) $(srcdir)/Tools/build/generate-build-details.py `cat pybuilddir.txt`/build-details.json
--+	$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) $(srcdir)/Tools/build/generate-build-details.py `cat pybuilddir.txt`/build-details.json
-- 
-- # Build static library
-- $(LIBRARY): $(LIBRARY_OBJS)
--@@ -1637,11 +1638,11 @@ sharedmods: $(SHAREDMODS) pybuilddir.txt
-- .PHONY: checksharedmods
-- checksharedmods: sharedmods $(PYTHON_FOR_BUILD_DEPS) $(BUILDPYTHON)
-- 	@if [ -n "@MISSING_STDLIB_CONFIG@" ]; then \
---		$(RUNSHARED) $(PYTHON_FOR_BUILD) $(srcdir)/Tools/build/check_extension_modules.py --generate-missing-stdlib-info --with-missing-stdlib-config="@MISSING_STDLIB_CONFIG@"; \
--+		$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) $(srcdir)/Tools/build/check_extension_modules.py --generate-missing-stdlib-info --with-missing-stdlib-config="@MISSING_STDLIB_CONFIG@"; \
-- 	else \
---		$(RUNSHARED) $(PYTHON_FOR_BUILD) $(srcdir)/Tools/build/check_extension_modules.py --generate-missing-stdlib-info; \
--+		$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) $(srcdir)/Tools/build/check_extension_modules.py --generate-missing-stdlib-info; \
-- 	fi
---	@$(RUNSHARED) $(PYTHON_FOR_BUILD) $(srcdir)/Tools/build/check_extension_modules.py
--+	@$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) $(srcdir)/Tools/build/check_extension_modules.py
-- 
-- .PHONY: rundsymutil
-- rundsymutil: sharedmods $(PYTHON_FOR_BUILD_DEPS) $(BUILDPYTHON)
--@@ -2448,7 +2449,7 @@ install: @FRAMEWORKINSTALLFIRST@ @INSTALLTARGETS@ @FRAMEWORKINSTALLLAST@
-- 			upgrade) ensurepip="--upgrade" ;; \
-- 			install|*) ensurepip="" ;; \
-- 		esac; \
---		$(RUNSHARED) $(PYTHON_FOR_BUILD) -m ensurepip \
--+		$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) -m ensurepip \
-- 			$$ensurepip --root=$(DESTDIR)/ ; \
-- 	fi
-- 
--@@ -2459,7 +2460,7 @@ altinstall: commoninstall
-- 			upgrade) ensurepip="--altinstall --upgrade" ;; \
-- 			install|*) ensurepip="--altinstall" ;; \
-- 		esac; \
---		$(RUNSHARED) $(PYTHON_FOR_BUILD) -m ensurepip \
--+		$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) -m ensurepip \
-- 			$$ensurepip --root=$(DESTDIR)/ ; \
-- 	fi
-- 
--@@ -2925,12 +2926,12 @@ libinstall:	all $(srcdir)/Modules/xxmodule.c
-- 		patch --force --reject-file "$(abs_builddir)/app-store-compliance.rej" --strip 2 --directory "$(DESTDIR)$(LIBDEST)" --input "$(abs_srcdir)/$(APP_STORE_COMPLIANCE_PATCH)" || true ; \
-- 	fi
-- 	@ # Build PYC files for the 3 optimization levels (0, 1, 2)
---	-PYTHONPATH=$(DESTDIR)$(LIBDEST) $(RUNSHARED) \
--+	-PYTHONPATH=$(DESTDIR)$(LIBDEST) $(RUNSHARED_FOR_BUILD) \
-- 		$(PYTHON_FOR_BUILD) -Wi $(DESTDIR)$(LIBDEST)/compileall.py \
-- 		-o 0 -o 1 -o 2 $(COMPILEALL_OPTS) -d $(LIBDEST) -f \
-- 		-x 'bad_coding|badsyntax|site-packages' \
-- 		$(DESTDIR)$(LIBDEST)
---	-PYTHONPATH=$(DESTDIR)$(LIBDEST) $(RUNSHARED) \
--+	-PYTHONPATH=$(DESTDIR)$(LIBDEST) $(RUNSHARED_FOR_BUILD) \
-- 		$(PYTHON_FOR_BUILD) -Wi $(DESTDIR)$(LIBDEST)/compileall.py \
-- 		-o 0 -o 1 -o 2 $(COMPILEALL_OPTS) -d $(LIBDEST)/site-packages -f \
-- 		-x badsyntax $(DESTDIR)$(LIBDEST)/site-packages
--@@ -3147,7 +3148,7 @@ frameworkinstallunversionedstructure:	$(LDLIBRARY)
-- 		rm -rf $(DESTDIR)$(PYTHONFRAMEWORKPREFIX)/include; \
-- 	fi
-- 	$(INSTALL) -d -m $(DIRMODE) $(DESTDIR)$(PYTHONFRAMEWORKINSTALLDIR)
---	sed 's/%VERSION%/'"`$(RUNSHARED) $(PYTHON_FOR_BUILD) -c 'import platform; print(platform.python_version())'`"'/g' < $(RESSRCDIR)/Info.plist > $(DESTDIR)$(PYTHONFRAMEWORKINSTALLDIR)/Info.plist
--+	sed 's/%VERSION%/'"`$(RUNSHARED_FOR_BUILD) $(PYTHON_FOR_BUILD) -c 'import platform; print(platform.python_version())'`"'/g' < $(RESSRCDIR)/Info.plist > $(DESTDIR)$(PYTHONFRAMEWORKINSTALLDIR)/Info.plist
-- 	$(INSTALL_SHARED) $(LDLIBRARY) $(DESTDIR)$(PYTHONFRAMEWORKPREFIX)/$(LDLIBRARY)
-- 	$(INSTALL) -d -m $(DIRMODE) $(DESTDIR)$(LIBDIR)
-- 	$(LN) -fs "../$(LDLIBRARY)" "$(DESTDIR)$(prefix)/lib/libpython$(LDVERSION).dylib"
--diff --git a/Misc/NEWS.d/next/Build/2026-11-04-15-00-00.gh-issue-160924.WQgVVh.rst b/Misc/NEWS.d/next/Build/2026-11-04-15-00-00.gh-issue-160924.WQgVVh.rst
+- @unittest.skipUnless(has_tls_version('TLSv1_3') and ssl.HAS_PHA,
+-                      "Test needs TLS 1.3 PHA")
+-diff --git a/Misc/NEWS.d/next/Library/2026-04-28-17-47-55.gh-issue-148292.oIq3ml.rst b/Misc/NEWS.d/next/Library/2026-04-28-17-47-55.gh-issue-148292.oIq3ml.rst
 -new file mode 100644
--index 00000000000..2817321dc7e
+-index 000000000000000..e1f308df5a678e6
 ---- /dev/null
--+++ b/Misc/NEWS.d/next/Build/2026-11-04-15-00-00.gh-issue-160924.WQgVVh.rst
--@@ -0,0 +1,3 @@
--+Fix cross-compilation failures with ``--enable-shared`` caused by the
--+build Python loading the target's ``libpython`` through the shared-library
--+search path (such as musl from glibc).
--diff --git a/configure b/configure
--index dfafbf56835..c7fb08214e1 100755
----- a/configure
--+++ b/configure
--@@ -1029,6 +1029,7 @@ CONFIG_ARGS
-- SOVERSION
-- VERSION
-- PYTHON_FOR_REGEN
--+RUNSHARED_FOR_BUILD
-- PYTHON_FOR_BUILD_DEPS
-- FREEZE_MODULE_DEPS
-- FREEZE_MODULE
--@@ -3832,6 +3833,9 @@ then :
--     FREEZE_MODULE='$(FREEZE_MODULE_BOOTSTRAP)'
--     FREEZE_MODULE_DEPS='$(FREEZE_MODULE_BOOTSTRAP_DEPS)'
--     PYTHON_FOR_BUILD_DEPS=''
--+    # The build Python is a separate interpreter. RUNSHARED would make it
--+    # load the in-tree libpython, which may need a different libc.
--+    RUNSHARED_FOR_BUILD=''
+-+++ b/Misc/NEWS.d/next/Library/2026-04-28-17-47-55.gh-issue-148292.oIq3ml.rst
+-@@ -0,0 +1,7 @@
+-+:mod:`ssl`: Update :class:`ssl.SSLSocket` and :class:`ssl.SSLObject` for
+-+OpenSSL 4. The classes now remember if they get a :exc:`ssl.SSLEOFError`. In this
+-+case, following :meth:`~ssl.SSLSocket.read`, :meth:`!sendfile`,
+-+:meth:`~ssl.SSLSocket.write`, and :meth:`~ssl.SSLSocket.do_handshake` calls
+-+raise :exc:`ssl.SSLEOFError` without calling the underlying OpenSSL function.
+-+Thanks to that, :class:`ssl.SSLSocket` behaves the same on all OpenSSL versions
+-+on EOF.  Patch by Victor Stinner.
+-diff --git a/Modules/_ssl.c b/Modules/_ssl.c
+-index 1603d0ffd559559..376df32b7cb4bd6 100644
+---- a/Modules/_ssl.c
+-+++ b/Modules/_ssl.c
+-@@ -352,6 +352,16 @@ typedef struct {
+-      * and shutdown methods check for chained exceptions.
+-      */
+-     PyObject *exc;
+-+    // gh-148292: If non-zero, read(), sendfile(), write() and do_handshake()
+-+    // methods raise SSLEOFError without calling the underlying OpenSSL
+-+    // function. Set to 1 on PY_SSL_ERROR_EOF error.
+-+    //
+-+    // On OpenSSL 4, if SSL_read_ex() fails with
+-+    // SSL_R_UNEXPECTED_EOF_WHILE_READING, the following SSL_read_ex() call
+-+    // fails with a generic protocol error (ERR_peek_last_error() returns 0).
+-+    // Use got_eof_error to have the same behavior on OpenSSL 4 and newer and
+-+    // on OpenSSL 3 and older.
+-+    int got_eof_error;
+- } PySSLSocket;
 - 
-- else case e in #(
--   e)
--@@ -3840,6 +3844,7 @@ else case e in #(
--     FREEZE_MODULE='$(PYTHON_FOR_FREEZE) $(srcdir)/Programs/_freeze_module.py'
--     FREEZE_MODULE_DEPS="_bootstrap_python \$(srcdir)/Programs/_freeze_module.py"
--     PYTHON_FOR_BUILD_DEPS='$(BUILDPYTHON)'
--+    RUNSHARED_FOR_BUILD='$(RUNSHARED)'
+- #define PySSLSocket_CAST(op)    ((PySSLSocket *)(op))
+-@@ -499,6 +509,10 @@ fill_and_set_sslerror(_sslmodulestate *state,
+-     PyObject *init_value, *msg, *key;
+-     PyUnicodeWriter *writer = NULL;
 - 
--  ;;
-- esac
--@@ -3850,6 +3855,7 @@ fi
+-+    if (ssl_errno == PY_SSL_ERROR_EOF && sslsock != NULL) {
+-+        sslsock->got_eof_error = 1;
+-+    }
+-+
+-     if (errcode != 0) {
+-         int lib, reason;
 - 
-- 
+-@@ -654,6 +668,18 @@ PySSL_ChainExceptions(PySSLSocket *sslsock) {
+-     return -1;
+- }
 - 
 -+
-- for ac_prog in python$PACKAGE_VERSION python3.15 python3.14 python3.13 python3.12 python3.11 python3.10 python3 python
-- do
--   # Extract the first word of "$ac_prog", so it can be a program name with args.
--diff --git a/configure.ac b/configure.ac
--index 8a74fd8a9bf..625ccd166e3 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -194,6 +194,9 @@ AS_VAR_IF([cross_compiling], [yes],
--     FREEZE_MODULE='$(FREEZE_MODULE_BOOTSTRAP)'
--     FREEZE_MODULE_DEPS='$(FREEZE_MODULE_BOOTSTRAP_DEPS)'
--     PYTHON_FOR_BUILD_DEPS=''
--+    # The build Python is a separate interpreter. RUNSHARED would make it
--+    # load the in-tree libpython, which may need a different libc.
--+    RUNSHARED_FOR_BUILD=''
--   ],
--   [
--     dnl internal build tools also depend on Programs/_freeze_module and _bootstrap_python.
--@@ -202,6 +205,7 @@ AS_VAR_IF([cross_compiling], [yes],
--     FREEZE_MODULE='$(PYTHON_FOR_FREEZE) $(srcdir)/Programs/_freeze_module.py'
--     FREEZE_MODULE_DEPS="_bootstrap_python \$(srcdir)/Programs/_freeze_module.py"
--     PYTHON_FOR_BUILD_DEPS='$(BUILDPYTHON)'
--+    RUNSHARED_FOR_BUILD='$(RUNSHARED)'
--   ]
-- )
-- AC_SUBST([FREEZE_MODULE_BOOTSTRAP])
--@@ -209,6 +213,7 @@ AC_SUBST([FREEZE_MODULE_BOOTSTRAP_DEPS])
-- AC_SUBST([FREEZE_MODULE])
-- AC_SUBST([FREEZE_MODULE_DEPS])
-- AC_SUBST([PYTHON_FOR_BUILD_DEPS])
--+AC_SUBST([RUNSHARED_FOR_BUILD])
+-+static void
+-+set_eof_error(PySSLSocket *sslsock)
+-+{
+-+    _sslmodulestate *state = get_state_sock(sslsock);
+-+    fill_and_set_sslerror(state, sslsock, state->PySSLEOFErrorObject,
+-+                          PY_SSL_ERROR_EOF,
+-+                          "EOF occurred in violation of protocol",
+-+                          __LINE__, 0);
+-+}
+-+
+-+
+- static PyObject *
+- PySSL_SetError(PySSLSocket *sslsock, const char *filename, int lineno)
+- {
+-@@ -901,6 +927,7 @@ newPySSLSocket(PySSLContext *sslctx, PySocketSockObject *sock,
+-     self->server_hostname = NULL;
+-     self->err = err;
+-     self->exc = NULL;
+-+    self->got_eof_error = 0;
 - 
-- AC_CHECK_PROGS([PYTHON_FOR_REGEN],
--   [python$PACKAGE_VERSION python3.15 python3.14 python3.13 python3.12 python3.11 python3.10 python3 python],
-diff --git a/meta/recipes-devtools/python/python3/0001-gh-160881-Fix-test_is_python_process_non_python_subp.patch b/meta/recipes-devtools/python/python3/0001-gh-160881-Fix-test_is_python_process_non_python_subp.patch
+-     /* Make sure the SSL error state is initialized */
+-     ERR_clear_error();
+-@@ -1043,6 +1070,11 @@ _ssl__SSLSocket_do_handshake_impl(PySSLSocket *self)
+-         BIO_set_nbio(SSL_get_wbio(self->ssl), nonblocking);
+-     }
+- 
+-+    if (self->got_eof_error) {
+-+        set_eof_error(self);
+-+        goto error;
+-+    }
+-+
+-     timeout = GET_SOCKET_TIMEOUT(sock);
+-     has_timeout = (timeout > 0);
+-     if (has_timeout) {
+-@@ -2514,6 +2546,11 @@ _ssl__SSLSocket_write_impl(PySSLSocket *self, Py_buffer *b)
+-         BIO_set_nbio(SSL_get_wbio(self->ssl), nonblocking);
+-     }
+- 
+-+    if (self->got_eof_error) {
+-+        set_eof_error(self);
+-+        goto error;
+-+    }
+-+
+-     timeout = GET_SOCKET_TIMEOUT(sock);
+-     has_timeout = (timeout > 0);
+-     if (has_timeout) {
+-@@ -2654,6 +2691,11 @@ _ssl__SSLSocket_read_impl(PySSLSocket *self, Py_ssize_t len,
+-         Py_INCREF(sock);
+-     }
+- 
+-+    if (self->got_eof_error) {
+-+        set_eof_error(self);
+-+        goto error;
+-+    }
+-+
+-     if (!group_right_1) {
+-         dest = PyBytes_FromStringAndSize(NULL, len);
+-         if (dest == NULL)
+diff --git a/meta/recipes-devtools/python/python3/0003-gh-148292-Remove-shutdown-test-in-test_ssl.test_got_eof.patch b/meta/recipes-devtools/python/python3/0003-gh-148292-Remove-shutdown-test-in-test_ssl.test_got_eof.patch
 deleted file mode 100644
-index 581dad9b2e..0000000000
---- a/meta/recipes-devtools/python/python3/0001-gh-160881-Fix-test_is_python_process_non_python_subp.patch
+index 59742290e8b..00000000000
+--- a/meta/recipes-devtools/python/python3/0003-gh-148292-Remove-shutdown-test-in-test_ssl.test_got_eof.patch
 +++ /dev/null
-@@ -1,50 +0,0 @@
--From 1db73a72041cdbbeb4ddef01595f25129a8138f7 Mon Sep 17 00:00:00 2001
--From: Tom Greenslade <thomgree@cisco.com>
--Date: Thu, 29 Oct 2026 14:17:40 +0000
--Subject: [PATCH] gh-160881: Fix test_is_python_process_non_python_subprocess
-- with multicall sleep
+@@ -1,41 +0,0 @@
+-From 81911909bc439d6de8ce6a173b0691b3c58e9e1a Mon Sep 17 00:00:00 2001
+-From: Victor Stinner <vstinner@python.org>
+-Date: Mon, 4 May 2026 16:20:25 +0200
+-Subject: [PATCH] gh-148292: Remove shutdown() test in test_ssl.test_got_eof()
+- (#149366)
 -
--_wait_for_process_exec() waited for /proc/{pid}/exe to be named "sleep",
--which never happens when sleep is a multicall binary (BusyBox on Alpine,
--coreutils-single on RHEL UBI9). Wait instead until the child's executable
--differs from the parent's, which means the child has called exec().
+-The shutdown() behavior depends too much on the operating system and
+-it's unrelated to the got_eof_error change.
 -
--Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+-(cherry picked from commit 1e21cf6fee3830012e458c0fe5dbc6fcd45ace92)
 -
--Upstream-Status: Submitted [https://github.com/python/cpython/pull/160901]
+-Upstream-Status: Backport [https://github.com/python/cpython/commit/81911909bc43]
+-
+-Note: This is from the unmerged CPython PR #149783 which backports
+-OpenSSL 4.0 support to the 3.14 branch. Upstream deferred merging
+-until after Python 3.15.1 is released.
+-
 -Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ----
-- .../test_sampling_profiler/test_children.py            | 10 ++++++----
-- 1 file changed, 6 insertions(+), 4 deletions(-)
+- Lib/test/test_ssl.py | 8 --------
+- 1 file changed, 8 deletions(-)
 -
--diff --git a/Lib/test/test_profiling/test_sampling_profiler/test_children.py b/Lib/test/test_profiling/test_sampling_profiler/test_children.py
--index 4b27c6dbb1896c1..9a8d529c4b82444 100644
----- a/Lib/test/test_profiling/test_sampling_profiler/test_children.py
--+++ b/Lib/test/test_profiling/test_sampling_profiler/test_children.py
--@@ -85,12 +85,14 @@ def reader():
--     return result[0]
+-diff --git a/Lib/test/test_ssl.py b/Lib/test/test_ssl.py
+-index 03d9e3f9e5e96b5..6445f122b4272be 100644
+---- a/Lib/test/test_ssl.py
+-+++ b/Lib/test/test_ssl.py
+-@@ -5152,14 +5152,6 @@ class ThreadedTests(unittest.TestCase):
+-                 sslsock.do_handshake()
+- 
+-             self.assertEqual(sslsock.pending(), 0)
+--            try:
+--                sslsock.shutdown(socket.SHUT_WR)
+--            except OSError as exc:
+--                self.assertEqual(exc.errno, errno.ENOTCONN)
+--            else:
+--                # On Windows and on OpenSSL 1.1.1, shutdown() doesn't
+--                # raise an error
+--                pass
 - 
 - 
---def _wait_for_process_exec(proc, name, timeout):
--+def _wait_for_process_exec(proc, timeout):
--     # Wait until a child process calls exec() to replace the forked process
---    # executable. Raise AssertionError on timeout.
--+    # executable. Don't check the executable name: it can be a multicall
--+    # binary such as /bin/busybox. Raise AssertionError on timeout.
--+    parent_exe = os.readlink("/proc/self/exe")
--     for _ in sleeping_retry(timeout, max_delay=0.1):
--         exe = os.readlink(f"/proc/{proc.pid}/exe")
---        if os.path.basename(exe) == name:
--+        if exe != parent_exe:
--             break
-- 
-- 
--@@ -625,7 +627,7 @@ def test_is_python_process_non_python_subprocess(self):
--         )
-- 
--         try:
---            _wait_for_process_exec(proc, "sleep", SHORT_TIMEOUT)
--+            _wait_for_process_exec(proc, SHORT_TIMEOUT)
-- 
--             self.assertFalse(
--                 is_python_process(proc.pid),
-diff --git a/meta/recipes-devtools/python/python3_3.15.2.bb b/meta/recipes-devtools/python/python3_3.15.3.bb
-similarity index 97%
-rename from meta/recipes-devtools/python/python3_3.15.2.bb
-rename to meta/recipes-devtools/python/python3_3.15.3.bb
-index 6eb7416375..410756f545 100644
---- a/meta/recipes-devtools/python/python3_3.15.2.bb
-+++ b/meta/recipes-devtools/python/python3_3.15.3.bb
-@@ -20,18 +20,13 @@ SRC_URI = "http://www.python.org/ftp/python/${PV}/Python-${PV}.tar.xz \
-            file://0001-Avoid-shebang-overflow-on-python-config.py.patch \
+- @unittest.skipUnless(has_tls_version('TLSv1_3') and ssl.HAS_PHA,
+diff --git a/meta/recipes-devtools/python/python3/makerace.patch b/meta/recipes-devtools/python/python3/makerace.patch
+index 7167d5b4e82..dbbc6890e4c 100644
+--- a/meta/recipes-devtools/python/python3/makerace.patch
++++ b/meta/recipes-devtools/python/python3/makerace.patch
+@@ -20,7 +20,7 @@ diff --git a/Makefile.pre.in b/Makefile.pre.in
+ index a7e536d..e946018 100644
+ --- a/Makefile.pre.in
+ +++ b/Makefile.pre.in
+-@@ -2750,7 +2750,7 @@ COMPILEALL_OPTS=-j0
++@@ -2753,7 +2753,7 @@ COMPILEALL_OPTS=-j0
+  TEST_MODULES=@TEST_MODULES@
+  
+  .PHONY: libinstall
+diff --git a/meta/recipes-devtools/python/python3_3.14.10.bb b/meta/recipes-devtools/python/python3_3.14.11.bb
+similarity index 99%
+rename from meta/recipes-devtools/python/python3_3.14.10.bb
+rename to meta/recipes-devtools/python/python3_3.14.11.bb
+index 35d3491098d..4dc0288415b 100644
+--- a/meta/recipes-devtools/python/python3_3.14.10.bb
++++ b/meta/recipes-devtools/python/python3_3.14.11.bb
+@@ -23,14 +23,12 @@ SRC_URI = "http://www.python.org/ftp/python/${PV}/Python-${PV}.tar.xz \
             file://0001-Update-test_sysconfig-for-posix_user-purelib.patch \
             file://0001-prefer-valid-entrypoints.patch \
--           file://0001-3.15-gh-158097-Make-test_staggered_race_with_eager_t.patch \
--           file://0001-3.15-gh-160924-Don-t-run-the-build-Python-with-RUNSH.patch \
--           file://0001-gh-160881-Fix-test_is_python_process_non_python_subp.patch \
--           file://0001-3.15-gh-160704-Restore-C11-C17-static_assert-fallback.patch \
--           file://0001-3.15-gh-154643-Only-use-_Py_STDC_VERSION-when-defined.patch \
-            file://no-compile-pyc.patch \
+            file://0001-gh-146207-Add-support-for-OpenSSL-4.0.0.patch \
+-           file://0002-gh-148292-Update-_ssl._SSLSocket-for-OpenSSL-4.patch \
+-           file://0003-gh-148292-Remove-shutdown-test-in-test_ssl.test_got_eof.patch \
             "
  SRC_URI:append:class-native = " \
             file://0001-Lib-sysconfig.py-use-prefix-value-from-build-configu.patch \
             "
  
--SRC_URI[sha256sum] = "8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de"
-+SRC_URI[sha256sum] = "56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8"
+-SRC_URI[sha256sum] = "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032"
++SRC_URI[sha256sum] = "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335"
  
  # exclude pre-releases for both python 2.x and 3.x
  UPSTREAM_CHECK_REGEX = "[Pp]ython-(?P<pver>\d+(\.\d+)+).tar"
