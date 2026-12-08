@@ -1,103 +1,107 @@
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10184.1796728288530357826
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10382.1796729040366591687
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 03:11:28 -0800
+ Tue, 08 Dec 2026 03:24:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=PGpcHHad;
- spf=pass (domain: smile.fr, ip: 209.85.221.50, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso3588106f8f.3
-        for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 03:11:28 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=MLlWOEtE;
+ spf=pass (domain: smile.fr, ip: 209.85.128.52, mailfrom: bastien.jauny@smile.fr)
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so5026755e9.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 03:24:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796728287; x=1797333087; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b2ddyuODl2eSXVrBXEP/VRQQDQfXz5DBmXgott6ASpk=;
-        b=PGpcHHaduxoKKe8KqUInmUowOmUisu2OhnYEHVAXsW9ePAWptyZ3NIcKUIIOEaIGfn
-         WRy55CwWhaYuR41tlqdupvSRIZ8Lkns0gkTH9PWXW/3UXt5B7kqVI8pcc3SfMA11bVm6
-         ObPm7nvBfgcK77jelLwC4h3c+NwyjP4p5XrfvaFpuaurwbwjA27JjHRO4mQ4Q1ewyQ1K
-         WzfgPVuFZ/3eplhxPVpqhbSrl6MklDu9l0UOA4tFDKALNdPSf1ytj11m2AuNthgngFKm
-         lzOZnjwWQWXzjnsgAzRWRMEIpmUSPEslRyC1R9q3Yye59DVk66tt5C38/7BRlBSsfq3T
-         fBCg==
+        d=smile.fr; s=google2; t=1796729039; x=1797333839; darn=lists.openembedded.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZKyYqka9oS/OPHMCVc8/SZ1uXjvLyX5gLEKKZkX5YuM=;
+        b=MLlWOEtE5U8zoDJugpWxSAQfVmxpaLGhidNiYgP4K4dFzSYT3oMJomLbQPmT9M0Nlp
+         eCaEqouPif6vAkUYt5GzwvSTPZJ3UOeKbSk+H3Gm3EZNJsbyLGoh8GnRZVtwlqI3x+g6
+         /BcV/cD1I3F5gT9imeGllBn5W8dMuDlbsGKeSPENfQzylg+o3VYA1xUb9jlsiTToSIpG
+         8p/KpAtnwXJcWtU7fxjeIq9nsilrOHiO06dYu/pJqct/hBNaIleBg4JqNAeB7rQZcDsz
+         ls5IWVeZtBg4nvJvk4gyA5CxysXXDj2jaaaCk3G9IpofKYIp69EOxLKhnXtcHl+idrIN
+         HClA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728287; x=1797333087;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b2ddyuODl2eSXVrBXEP/VRQQDQfXz5DBmXgott6ASpk=;
-        b=17eaoPAXNM8bHvdry2rV7p8aoy0S5u2+RFAg0+Up34v0jiDlg4FPN/1OpL7k3ijepu
-         Yso7DnVHHLlVItAiJqzioUItHZWni2T+UQjKWi0wX/taMkwuGfkaholFqRuupbVPKnRe
-         gmqH5MbSdkwaisAsQ1546NW5K5gxKbgx85qI02SS31u0pl13SztaNBN/CFd7H3wET/cH
-         Z8sXKUesfbo19MaL+mwiKS4C8cQJaiCJjgP26GtqrOYfVNQ0whwYiglnxiJPp1sEbC0x
-         94r8zoHfX7Sjzhe0tJ9eWj+iXf9Y1ftEsnQlXkdPWgdXLBmK4G8P/noouwpCYhqoMnHT
-         pl2A==
-X-Forwarded-Encrypted: i=1; AL+hErEQu0SedP2O9sEoCgNjMPybXPjd9mf/Tx0HjZC7fIPms43h8K9omGtYQcsio8mk5fDJpiPx6UXFKocWyu9YgzXteQ==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uG2zpOk5CmbJaPMN59JQ5IZz6xbdClTapoksj4arnnPa8tY9CnO
-	zZvIaZHpV2A7g8zd/fBv/8tk7ZgmT/dL7ZZx9G6egIOHtNmvDty5fKaXeOrQXsLu8GI=
-X-Gm-Gg: AZFdTZe0o5+UP+6tZ7k2KB4mez6TYhSB9MvB/TAPN4l1bi1pEA/D66dmklZmUDBbBeJ
-	uvLZp3Wq2KlZTrgBy4dFKUqV0iSiH084F1qQKwWosqYl/0sAzWozVj/6aCUvOemv+/jQojfZkFz
-	l/Uct1gA/8pe6veSLtEzXymsoLpBeWweBNKp0zOld15Vln84naKeFz7mUCXK8NMExdOzOwnTMdb
-	pyTEn+7Bya5dfwJq749hQ9Is6iWSoZ/BiJC+FxfTRkAhsmBwhQPyZcqYPej59v26itLAAsXdk+n
-	t7tdzQby9O7IQJJ1+c3H2leAm36dA1Fut1FnpJfeEc1FpehpuMtgOFxgKysFSo2DfUx0aLYkMM4
-	Z82lpmBGxfit8UBlm5r1lryBz/f01cIfH0q69KdO8ZElNZJGtSLWSY2sirRcm3CiAU60BRvEXgY
-	k92mZtjCe98qOtEl9ZyczoXHqguI8VZ/o8xu/M/ODChD8dV/D9u5YBHHF164OOFwUi0ITgRhKmu
-	1smH+GgWeZRY+o4M3YkbIXeifVlJFNHn3CIUzn+oE/hTsoiXxmwKU0jOyBjFdfvs/2C+IeKCk0d
-	rdsc77K3dYpCktGODvOVMBQ9FwSq94DJfQZm/6CXNUjEopFNfbKnoaV+c+kGvej3JCwWFutvPq/
-	Z7iVvxjDRA7cnlFm6
-X-Received: by 2002:adf:e009:0:10b0:4aa:5396:a792 with SMTP id ffacd0b85a97d-4d1e974de7fmr18955086f8f.23.1796728286892;
-        Tue, 08 Dec 2026 03:11:26 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a59a3sm31199062f8f.7.2026.12.08.03.11.26
+        d=1e100.net; s=20260707; t=1796729039; x=1797333839;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZKyYqka9oS/OPHMCVc8/SZ1uXjvLyX5gLEKKZkX5YuM=;
+        b=JKpbLFhZdiwWteXSSQqM7T/CkmM93NcSTQmfqLngAY6W8sPdDAb3slwxjmJ2ybD0B1
+         xvcvgtW9/ftbv7NcHKsv6gGDgdK6OfAi8TFMXd3+MfTE8FjC3UJxAk9Fo1nqLz7InnQr
+         Vr4Js2y+OF9BsZv8g6ecT+GDM7QSnn/r7Egu1EfxELoAHsqmVqNY+AxKcrYxiLRjozIB
+         e+a8/EpCyiER4b89gYbW2MJSvvOvW/NSiWvXjXJKBHRLsS38tV7T0142ASNY2GdIP0ci
+         HLIUzjQXitdAyddXp8T0KKkKFdCAi7eTMYZvfTXFCXTaeYEzp2XRNnnl4ejDY3gd+0OR
+         Zrig==
+X-Forwarded-Encrypted: i=1; AL+hErFhUiKuYuCrzivPoyRKXsCRq0hK6V91yaTRXD6CpSWS+kHbJo230z66tpLmdWKohKLgecLn5NlpTKq89L6YjUdqbQ==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z9UokSknKsuVapkMPpfGhizdXmIn9f9HgamgNrfZVg1QkfdmbHf
+	wUDP9/PN8GANnhX95SugGzbhN6ieIu2lRXHXNABFLJ4vmCN2De05CxGt05GmKk4FKC4=
+X-Gm-Gg: AZFdTZdqDtqeF2/qoqG+8QOGFlre7IGVjUkN8Dc8A3nDuJcR+0Mm4tG88pHzNNw+szI
+	9j17mZ8lkWzGSdAbGzVn20ar5WawlQIS401PCTmCLF4tEdrCoffBt4CldUtWX/NaW2Z+z4Q/zPm
+	WRfOJhk1KE4CqQALeYQWCMP+E9/gkYQvvWwZoPcW4ryaZoqXyNfRBW6uZjcVIQop8Ee7ChUE3JS
+	c2sZ4Xddwi1JhtUlzJFrP40VCyuMUFF1OrdtrdzaxgCZZxBC8zGQZ+Kd/O0BOosnU1JpEqdNPMk
+	qqMNDjrl6qVu8XotrWoD4TvK99fmVN8Y8ou0VlqjLexwK/+8+bFNVtEmaY7KnkczyXnnojGvc/9
+	qsNVnEQSlCB2asjU3hae+N34MAhQHmuY5FC8wPVy7/nzdeahn3QoWqd7DnhILrT2vHNl6jsGC4A
+	C/y8zRZ3Y6CzESkI33+3asQgg//Vu6jSEvMZcAoO7zOEBMEUc4iuqCqDO01lKO+f0/fh/CpGdDM
+	QGoL1jgOqcLeZwPzeK+v0VAMW+6y/koFmIWkeoVpCN4Ta4I1xoFF+mO9JiezfSo4+WlXSMU76lz
+	nFq9edd94bhZ1aAa54Xmr7XUFaPn+oGhJKKqp36aC/w1uncQQ/fFyMqsxpe4frH/3UTGgyynPtG
+	SOZY+6bby3Ay2+CVhsFF8bcAFBcGfeZQNu4s7WtPLJ6oVv7QW
+X-Received: by 2002:a05:600c:4688:b0:49e:65f2:db64 with SMTP id 5b1f17b1804b1-4bc06bae1cdmr48150695e9.5.1796729038694;
+        Tue, 08 Dec 2026 03:23:58 -0800 (PST)
+Return-Path: <bastien.jauny@smile.fr>
+Received: from localhost (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4def4e64ad8sm2142464f8f.4.2026.12.08.03.23.57
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 03:11:26 -0800 (PST)
+        Tue, 08 Dec 2026 03:23:58 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 12:11:26 +0100
-Message-Id: <DNFB0RTM2V0A.25W0IWLTUUCXU@smile.fr>
-Subject: Re: [OE-core][wrynose][PATCH 01/10] openssh: Fix CVE-2026-106584
-From: "Yoann Congal" <yoann.congal@smile.fr>
-To: <hthakar@cisco.com>, <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.20.0
-References: <20261125054711.2691239-1-hthakar@cisco.com>
- <20261125054711.2691239-2-hthakar@cisco.com>
-In-Reply-To: <20261125054711.2691239-2-hthakar@cisco.com>
+Date: Tue, 08 Dec 2026 12:23:56 +0100
+Message-Id: <DNFBACLUPXAN.15Y6IYJUI3XNJ@smile.fr>
+To: <jinwang.li@oss.qualcomm.com>,
+ <openembedded-core@lists.openembedded.org>, <yoann.congal@smile.fr>
+Cc: <cheng.jiang@oss.qualcomm.com>, <wei.deng@oss.qualcomm.com>,
+ <shuai.zhang@oss.qualcomm.com>, <xiuzhuo.shang@oss.qualcomm.com>
+Subject: Re: [OE-core] [wrynose][PATCH] bluez5: Fix use-after-free in
+ connection_lost
+From: "Bastien Jauny" <bastien.jauny@smile.fr>
+X-Mailer: aerc 0.17.0
+References: <20261124021709.3368726-1-jinwang.li@oss.qualcomm.com>
+In-Reply-To: <20261124021709.3368726-1-jinwang.li@oss.qualcomm.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 11:11:38 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252257
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 11:24:08 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252258
 
-On Wed Nov 25, 2026 at 6:47 AM CET, Hetvi Thakar -X (hthakar - E INFOCHIPS =
-PRIVATE LIMITED at Cisco) via openembedded-core wrote:
-> From: Hetvi Thakar <hthakar@cisco.com>
+On Tue Nov 24, 2026 at 3:17 AM CET, Jinwang Li via openembedded-core wrote:
+> A sink may start reverse discovery when processing a remote stream
+> configuration. If the signaling channel disconnects after the stream is
+> configured and discovery holds the last setup reference, stream cleanup
+> frees that setup before the pending discovery callback runs, causing a
+> use-after-free.
 >
-> This patch applies the upstream fix as referenced in [2], using the
-> commit shown in [1].
+> Complete discovery with the disconnect error before releasing streams
+> so the callback runs while its setup is still valid.
 >
-> [1] https://github.com/openssh/openssh-portable/commit/aef20dfe30e68a4699=
-11a229b9117e7134766311
-> [2] https://ubuntu.com/security/CVE-2026-106584
->
-> Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+> Signed-off-by: Jinwang Li <jinwang.li@oss.qualcomm.com>
 > ---
->  .../openssh/openssh/CVE-2026-106584.patch     | 39 +++++++++++++++++++
->  .../openssh/openssh_10.3p1.bb                 |  1 +
->  2 files changed, 40 insertions(+)
->  create mode 100644 meta/recipes-connectivity/openssh/openssh/CVE-2026-10=
-6584.patch
+>  meta/recipes-connectivity/bluez5/bluez5.inc   |  1 +
+>  ...ix-use-after-free-in-connection_lost.patch | 43 +++++++++++++++++++
+>  2 files changed, 44 insertions(+)
+>  create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-avdtp-Fi=
+x-use-after-free-in-connection_lost.patch
 
-Hello,
+Hi Jinwang,
 
-For this whole series, can you look at the similar looking series from
-blacksail and the reviews I did:
-https://lore.kernel.org/openembedded-core/20261124105533.348654-1-asparmar@=
-cisco.com/T/#rb983fd8c30b1545ec481e31e383697b2f9d420ce
+A few remarks:
+- could you reference the commit it's backported from? You can look at
+  other submissions to see how it's usually formatted.
+- is wrynose really affected by this? The original bug seems to indicate
+  that it depends on certain features to be relevant.
+- we have an "upstream first" rule that would block this if blacksail is
+  also affected. Can you please check if this is the case? And submit a
+  blacksail patch if need be?
 
-If nothing applies, please answer here so I can free this series for
-review.
-
-Thanks!
+Thanks,
 --=20
-Yoann Congal
-Smile ECS
+Bastien Jauny
+Smile
 
