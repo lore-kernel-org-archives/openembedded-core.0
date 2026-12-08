@@ -1,300 +1,356 @@
-Subject: Re: [wrynose][PATCH v2 1/5] curl: fix CVE-2026-8926
+Subject: Re: [wrynose][PATCH v2 2/5] curl: fix CVE-2026-11564
 To: openembedded-core@lists.openembedded.org
 From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
 X-Originating-Location: Mumbai, Maharashtra, IN (151.186.177.83)
 X-Originating-Platform: Windows Edge 158
 User-Agent: GROUPS.IO Web Poster
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 01:35:33 -0800
-References: <20261023093331.1886272-1-dkelaiya@cisco.com> <20261023093331.1886272-2-dkelaiya@cisco.com> <DMWPLL6BJVI3.1WWR7CLO0LHRF@smile.fr>
-In-Reply-To: <DMWPLL6BJVI3.1WWR7CLO0LHRF@smile.fr>
-Message-ID: <158651.1796722533481474825@lists.openembedded.org>
-Content-Type: multipart/alternative; boundary="A0xN7yG1m4Txv00jslUk"
+Date: Tue, 08 Dec 2026 01:38:33 -0800
+References: <20261023093331.1886272-1-dkelaiya@cisco.com> <20261023093331.1886272-3-dkelaiya@cisco.com> <DMWR7AJXCNJ1.105TD3KM0QL29@smile.fr> <DMXE5AL1MFRL.SJ70FR1E8XH2@pbarker.dev>
+In-Reply-To: <DMXE5AL1MFRL.SJ70FR1E8XH2@pbarker.dev>
+Message-ID: <156113.1796722713137713507@lists.openembedded.org>
+Content-Type: multipart/alternative; boundary="iKmiMVLx1ukKpTpQxaQt"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 09:35:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252251
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 09:38:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252252
 
---A0xN7yG1m4Txv00jslUk
+--iKmiMVLx1ukKpTpQxaQt
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Yoann,
+Hi Paul, Yoann,
 
-You are right. The v2 autobuilder result did not exercise
-unit1304: it was marked IGNORED because curl-ptest lacked
-tests/unit/units.
+You are right that the absence of Curl_peer_equal() in 8.19.0
+did not justify dropping the initial-origin restriction.
 
-V3 [1] builds and installs the unit runner. I ran curl ptest with
-v3 on Wrynose and confirmed that test 1304 executed and passed.
-I did not retain the local log, but the next autobuilder run
-can verify this independently.
+V3 [1] backports that restriction using an owned snapshot of the
+original URL's scheme, host, effective port and IPv6 zone/scope.
+Client certificates, keys, SRP credentials, pinned keys and
+automatic client-certificate selection are now gated on that
+origin. It also includes the upstream zone-comparison and
+HTTP/2 pushed-handle corrections.
 
-[1] https://lists.openembedded.org/g/openembedded-core/message/252248
+The native CA choice is recalculated for each transfer from
+the saved options, so a later custom CA choice does not retain
+the earlier native-store setting. I ran curl ptest with v3 and
+confirmed that unit3303 passed. I have not run an end-to-end
+Native CA handshake on Windows or macOS.
+
+Backporting the origin restriction does not make the CVE fix
+apply verbatim: this 8.19.0 adaptation retains vtls.c instead
+of the newer vtls_config.c layout. Both changes therefore
+need the documented backport adjustments.
+
+[1] https://lists.openembedded.org/g/openembedded-core/message/252250
 
 Regards,
 Darsh
 
-On Mon, Nov 16, 2026 at 08:06 PM, Yoann Congal wrote:
+On Tue, Nov 17, 2026 at 03:20 PM, Paul Barker wrote:
 
 >=20
-> Hello,
+> Hi Darsh,
 >=20
-> On Fri Oct 23, 2026 at 11:33 AM CEST, Darsh Kelaiya -X (dkelaiya - E
-> INFOCHIPS PRIVATE LIMITED at Cisco) wrote:
+> I'm following up on what Yoann has already said and adding some comments
+> of my own here.
 >=20
->> From: Darsh Kelaiya <dkelaiya@cisco.com>
+> On Mon Nov 16, 2026 at 3:51 PM GMT, Yoann Congal wrote:
+>=20
+>> On Fri Oct 23, 2026 at 11:33 AM CEST, Darsh Kelaiya -X (dkelaiya - E
+>> INFOCHIPS PRIVATE LIMITED at Cisco) wrote:
 >>=20
->> Backport the upstream fix [1] for [2] to curl 8.19.0.
+>>> From: Darsh Kelaiya <dkelaiya@cisco.com>
+>>>=20
+>>> This patch applies the upstream fix as referenced in [2],
+>>> using the commit shown in [1].
+>>>=20
+>>> Retain the curl 8.19.0 option-completion API and existing opt-in
+>>> automatic client certificate behavior. Reset native CA options per
+>>> transfer without adding the newer initial-origin restriction.
+>>>=20
+>>> [1] https://github.com/curl/curl/commit/d69bfad3fa3daf5e72331f687066760=
+7828d5891
+>>>=20
+>>> [2] https://curl.se/docs/CVE-2026-11564.html
+>>>=20
+>>> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
+>>> ---
+>>> Changes in v2:
+>>> - Clarify that Schannel selection remains opt-in and disabled by
+>>> default, preserving the existing CURLSSLOPT_AUTO_CLIENT_CERT flag.
+>>> - Document the per-transfer native-CA reset and omitted newer
+>>> initial-origin restriction. Schannel redirect behavior has not been
+>>> runtime tested.
+>>> ---
+>>> .../curl/curl/CVE-2026-11564.patch | 139 ++++++++++++++++++
+>>> meta/recipes-support/curl/curl_8.19.0.bb | 1 +
+>>> 2 files changed, 140 insertions(+)
+>>> create mode 100644 meta/recipes-support/curl/curl/CVE-2026-11564.patch
+>>>=20
+>>> diff --git a/meta/recipes-support/curl/curl/CVE-2026-11564.patch
+>>> b/meta/recipes-support/curl/curl/CVE-2026-11564.patch
+>>> new file mode 100644
+>>> index 0000000000..86f0181630
+>>> --- /dev/null
+>>> +++ b/meta/recipes-support/curl/curl/CVE-2026-11564.patch
+>>> @@ -0,0 +1,139 @@
+>>> +From d69bfad3fa3daf5e72331f6870667607828d5891 Mon Sep 17 00:00:00 2001
+>>> +From: Stefan Eissing <stefan@eissing.org>
+>>> +Date: Mon, 8 Jun 2026 10:11:30 +0200
+>>> +Subject: [PATCH] ssl native_ca_store: always reinit
+>>> +
+>>> +Add bit `native_ca_store_opt` to keep the setting of
+>>> +CURLOPT_(PROXY_)SSL_OPTIONS and use that to calculate every easy
+>>> +transfer if a native CA store shall be used or not.
+>>> +
+>>> +This avoids `native_ca_store` getting stuck on TRUE after being set
+>>> +once.
+>>> +
+>>> +Closes #21902
+>>> +
+>>> +CVE: CVE-2026-11564
+>>> +Upstream-Status: Backport [ https://github.com/curl/curl/commit/d69bfa=
+d3fa3daf5e72331f6870667607828d5891
+>>> ]
+>>> +
+>>> +Backport Changes:
+>>> +- Applied the option-completion helper to lib/vtls/vtls.c because curl
+>>> + 8.19.0 does not have lib/vtls/vtls_config.c.
 >>=20
->> Include entry-selection changes and extended test 685 from [4].
->> Keep password-only entries valid for a user supplied in the URL,
->> while rejecting passwords tied to a different login. Reset login
->> matching state when changing entries.
 >>=20
->> Include upstream follow-up [3] to cover URL users absent from the
->> netrc file, with regression test 1646.
->>=20
->> Select the final login and password at the end of each machine entry.
->> Extend tests/data/test1304 and tests/unit/unit1304.c for both
->> credential orders, replaced logins, account values and macros.
->> Document the retained parser API and test harness separately from
->> upstream's lexer/scanner rewrite. Preserve generic password-only
->> entries and the old blank-password API.
->>=20
->> [1] https://github.com/curl/curl/commit/4ae1d7cc2643e4773a136395f12bc02f=
-c6867854
->>=20
->> [2] https://curl.se/docs/CVE-2026-8926.html
->> [3] https://github.com/curl/curl/commit/7ca5f939c8403db7ede21e2ccb805a65=
-d3329ef8
->>=20
->> [4] https://github.com/curl/curl/commit/a327a5bdedfad6b486bca4e0a1a4fdac=
-9ab298ca
->>=20
->>=20
->> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->> ---
->> Changes in v2:
->> - Select the final login/password at entry boundaries to handle both
->> credential orderings and reject a mismatched final login.
->> - Extend tests/data/test1304 and tests/unit/unit1304.c for both orders,
->> replaced logins, account values and macro bodies.
->> - Document the retained parser API, test harness, password-only
->> entries and blank-password behavior.
->> ---
->> .../curl/curl/CVE-2026-8926-dependent.patch | 140 ++++++++++
->> .../curl/curl/CVE-2026-8926_p1.patch | 258 ++++++++++++++++++
->> .../curl/curl/CVE-2026-8926_p2.patch | 84 ++++++
->> meta/recipes-support/curl/curl_8.19.0.bb | 3 +
->> 4 files changed, 485 insertions(+)
->> create mode 100644
->> meta/recipes-support/curl/curl/CVE-2026-8926-dependent.patch
->> create mode 100644 meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch
->> create mode 100644 meta/recipes-support/curl/curl/CVE-2026-8926_p2.patch
->>=20
->> diff --git a/meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch
->> b/meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch
->> new file mode 100644
->> index 0000000000..71d44a2bd5
->> --- /dev/null
->> +++ b/meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch
->> @@ -0,0 +1,258 @@
->> +From 4ae1d7cc2643e4773a136395f12bc02fc6867854 Mon Sep 17 00:00:00 2001
->> +From: Stefan Eissing <stefan@eissing.org>
->> +Date: Fri, 15 May 2026 11:45:49 +0200
->> +Subject: [PATCH] netrc: scanner refactor
->> +
->> +Refactor the netrc scanner. Add test case for checking that the last
->> +matched machine with unmatched login does not return the password as
->> +success (unit1304).
->> +
->> +Closes #21624
->> +
->> +CVE: CVE-2026-8926
->> +Upstream-Status: Backport [ https://github.com/curl/curl/commit/4ae1d7c=
-c2643e4773a136395f12bc02fc6867854
->> ]
->> +
->> +Backport Changes:
->> +- Kept curl 8.19.0's parsenetrc() state machine and tokenizer;
->> + applied the selection rules from upstream netrc_scan_end_entry()
->> + without importing the lexer/scanner replacement.
->> +- Kept Curl_parsenetrc() and its char **loginp / char **passwordp
->> + interface. Omitted the netrc.h and url.c API/credential plumbing
->> + changes for Curl_netrc_scan() and Curl_creds.
->> +- Kept the existing file-loading helpers; omitted upstream's grammar
->> + documentation, debug tracing and helper reordering.
->> +- In the old parser, replaced the early login/password return with
->> + selection at machine, default, macdef and EOF boundaries. Reject
->> + an explicitly mismatched final login; keep password-only entries.
->> +- Retained the old API's blank-password result for a matching login
->> + without a password, rather than importing Curl_creds handling.
->> +- Consume account values and skip macro-body lines in the retained
->> + tokenizer instead of using upstream's literal-token/macro helpers.
->> +- Adapted tests/unit/unit1304.c to the old API. Kept
->> + UNITTEST_BEGIN_SIMPLE and string cleanup instead of upstream's
->> + easy-handle setup. Retained the old assertion style and substring/
->> + superstring inputs. Updated the three unmatched-login results and
->> + ported the final host/unmatched-login regression.
->> +- Extended the existing tests/data/test1304 fixture, which upstream
->> + does not modify, and added unit1304 assertions for both credential
->> + orders, replaced logins, account values and macro bodies.
->> +
->> +(cherry picked from commit 4ae1d7cc2643e4773a136395f12bc02fc6867854)
->> +Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->> +---
->> + lib/netrc.c | 53 +++++++++++++++++++++++++--------------------------
->> + tests/data/test1304 | 8 ++++++++
->> + tests/unit/unit1304.c | 52
->> +++++++++++++++++++++++++++++++++++++++++++++++---
->> + 3 files changed, 83 insertions(+), 30 deletions(-)
 >=20
-> Thanks for the v2.
+> The vtls_config.c file was added by the commit you link to below. It's
+> commit message is:
 >=20
-> I think there is a problem with the tests: curl-ptest never runs
-> unit1304, so the added unit1304 code is not tested on the
-> autobuilder.
+> When a transfer goes against another origin than the initial one, do not
+> add the following to the ssl configuration: client cert, client key, srp
+> user/pass, pinned key.
 >=20
-> This patch was in this autobuilder build:
-> https://autobuilder.yoctoproject.org/valkyrie/#/builders/29/builds/5130
+> That seems like a fix worth having. The diff is large, but hopefully
+> most of it is moving code around rather than fully re-writing it.
 >=20
-> The curl ptest logs of qemux86-64-ptest and qemuarm64-ptest both have:
-> 1304: IGNORED: The tool set in the test case for this: 'units' does not
-> exist
-> TESTDONE: 1008 tests out of 1008 reported OK: 100%
-> https://valkyrie.yocto.io/pub/non-release/20261116-6/testresults/qemux86-=
-64-ptest/curl.log
->=20
-> https://valkyrie.yocto.io/pub/non-release/20261116-6/testresults/qemuarm6=
-4-ptest/curl.log
+> If that commit is backported as well, does the upstream patch for this
+> CVE apply cleanly?
 >=20
 >=20
-> Since this is mostly new code, I'd like to get the test right (meaning
-> running on the AB).
+>>=20
+>>> +- Kept auto_client_cert derived from CURLSSLOPT_AUTO_CLIENT_CERT, as
+>>> + in the old set_ssl_options(). This preserves the existing Schannel
+>>> + opt-in behavior; automatic selection remains disabled by default.
+>>> +- Omitted the initial-origin restriction from the newer origin-aware
+>>> + configuration, introduced by [1].
+>>> + Curl 8.19.0 has no equivalent origin state. This backport resets
+>>> + native CA options per transfer without adding that restriction.
+>>=20
+>>=20
 >=20
-> How did you run this unit1304 test?
+> How has this been tested? Have you confirmed that this still resolves
+> the vulnerability?
 >=20
-> Regards,
+> Some judgement needs to be exercised when making changes to upstream
+> security patches as part of the backporting process. You need to explain
+> and justify the decisions, not just rely on the stable maintainer to
+> figure it out.
+>=20
+> A simple change doesn't need much explanation, but one that may affect
+> the security properties does. "Simple" in this case doesn't mean small.
+>=20
+>=20
+>>=20
+>>> +
+>>> +[1] https://github.com/curl/curl/commit/d3391229b0a0eb04f1ffe85f1483a8=
+90c5e00009
+>>>=20
+>>> +
+>>> +(cherry picked from commit d69bfad3fa3daf5e72331f6870667607828d5891)
+>>> +Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
+>>> +---
+>>> + lib/doh.c | 3 ++-
+>>> + lib/setopt.c | 20 ++------------------
+>>> + lib/vtls/vtls.c | 21 +++++++++++++++++++++
+>>> + 3 files changed, 25 insertions(+), 19 deletions(-)
+>>> +
+>>> +diff --git a/lib/vtls/vtls.c b/lib/vtls/vtls.c
+>>> +index 6dcc67d..35cb4f0 100644
+>>> +--- a/lib/vtls/vtls.c
+>>> ++++ b/lib/vtls/vtls.c
+>>> +@@ -306,6 +306,22 @@ static void free_primary_ssl_config(struct
+>>> ssl_primary_config *sslc)
+>>> + #endif
+>>> + }
+>>> +
+>>> ++static void ssl_easy_config_compl_options(struct ssl_config_data *ssl=
+c)
+>>> ++{
+>>> ++ uint8_t options =3D sslc->primary.ssl_options;
+>>> ++ /* If set via CURLOPT_(PROXY_)SSL_OPTIONS, we definitely use it.
+>>> ++ * If not, we switch it on for supported backends if no custom
+>>> ++ * ca settings exist. */
+>>> ++ sslc->native_ca_store =3D !!(options & CURLSSLOPT_NATIVE_CA);
+>>> ++ sslc->enable_beast =3D !!(options & CURLSSLOPT_ALLOW_BEAST);
+>>> ++ sslc->no_partialchain =3D !!(options & CURLSSLOPT_NO_PARTIALCHAIN);
+>>> ++ sslc->no_revoke =3D !!(options & CURLSSLOPT_NO_REVOKE);
+>>> ++ sslc->revoke_best_effort =3D !!(options & CURLSSLOPT_REVOKE_BEST_EFF=
+ORT);
+>>>=20
+>>> ++ sslc->earlydata =3D !!(options & CURLSSLOPT_EARLYDATA);
+>>> ++
+>>> ++ sslc->auto_client_cert =3D !!(options & CURLSSLOPT_AUTO_CLIENT_CERT)=
+;
+>>=20
+>> I'm sorry, I'm still not conviced that this change from upstream patch
+>> is safe:
+>> -+ sslc->auto_client_cert =3D Curl_peer_equal(origin, initial_origin) &&
+>> -+ !!(options & CURLSSLOPT_AUTO_CLIENT_CERT);
+>> ++ sslc->auto_client_cert =3D !!(options & CURLSSLOPT_AUTO_CLIENT_CERT);
+>>=20
+>> The fact that the function is not available is not reason enough to just
+>> omit the call. If the function is simple, maybe inline it?
+>>=20
+>>=20
+>>> ++}
+>>> ++
+>>> + CURLcode Curl_ssl_easy_config_complete(struct Curl_easy *data)
+>>> + {
+>>> + struct ssl_config_data *sslc =3D &data->set.ssl;
+>>=20
+>>=20
+>=20
+> Best regards,
+>=20
 > --
-> Yoann Congal
-> Smile ECS
+> Paul Barker
 
---A0xN7yG1m4Txv00jslUk
+--iKmiMVLx1ukKpTpQxaQt
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div>Hi Yoann,<br /><br />You are right. The v2 autobuilder result did not =
-exercise<br />unit1304: it was marked IGNORED because curl-ptest lacked<br =
-/>tests/unit/units.<br /><br />V3 [1] builds and installs the unit runner. =
-I ran curl ptest with<br />v3 on Wrynose and confirmed that test 1304 execu=
-ted and passed.<br />I did not retain the local log, but the next autobuild=
-er run<br />can verify this independently.</div>
+<div>Hi Paul, Yoann,<br /><br />You are right that the absence of Curl_peer=
+_equal() in 8.19.0<br />did not justify dropping the initial-origin restric=
+tion.<br /><br />V3 [1] backports that restriction using an owned snapshot =
+of the<br />original URL's scheme, host, effective port and IPv6 zone/scope=
+.<br />Client certificates, keys, SRP credentials, pinned keys and<br />aut=
+omatic client-certificate selection are now gated on that<br />origin. It a=
+lso includes the upstream zone-comparison and<br />HTTP/2 pushed-handle cor=
+rections.<br /><br />The native CA choice is recalculated for each transfer=
+ from<br />the saved options, so a later custom CA choice does not retain<b=
+r />the earlier native-store setting. I ran curl ptest with v3 and<br />con=
+firmed that unit3303 passed. I have not run an end-to-end<br />Native CA ha=
+ndshake on Windows or macOS.<br /><br />Backporting the origin restriction =
+does not make the CVE fix<br />apply verbatim: this 8.19.0 adaptation retai=
+ns vtls.c instead<br />of the newer vtls_config.c layout. Both changes ther=
+efore<br />need the documented backport adjustments.</div>
 <div>&nbsp;</div>
 <div>[1] <a href=3D"https://lists.openembedded.org/g/openembedded-core/mess=
-age/252248" target=3D"_blank" rel=3D"noopener">https://lists.openembedded.o=
-rg/g/openembedded-core/message/252248</a>&nbsp;</div>
-<div><br />Regards,<br />Darsh</div>
+age/252250" target=3D"_blank" rel=3D"noopener">https://lists.openembedded.o=
+rg/g/openembedded-core/message/252250</a>&nbsp;<br /><br />Regards,<br />Da=
+rsh</div>
 <div>&nbsp;</div>
-<div>On Mon, Nov 16, 2026 at 08:06 PM, Yoann Congal wrote:</div>
+<div>On Tue, Nov 17, 2026 at 03:20 PM, Paul Barker wrote:</div>
 <div>
-<blockquote>Hello,<br /><br />On Fri Oct 23, 2026 at 11:33 AM CEST, Darsh K=
-elaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco) wrote:<br />
-<blockquote>From: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br /><br />Backp=
-ort the upstream fix [1] for [2] to curl 8.19.0.<br /><br />Include entry-s=
-election changes and extended test 685 from [4].<br />Keep password-only en=
-tries valid for a user supplied in the URL,<br />while rejecting passwords =
-tied to a different login. Reset login<br />matching state when changing en=
-tries.<br /><br />Include upstream follow-up [3] to cover URL users absent =
-from the<br />netrc file, with regression test 1646.<br /><br />Select the =
-final login and password at the end of each machine entry.<br />Extend test=
-s/data/test1304 and tests/unit/unit1304.c for both<br />credential orders, =
-replaced logins, account values and macros.<br />Document the retained pars=
-er API and test harness separately from<br />upstream's lexer/scanner rewri=
-te. Preserve generic password-only<br />entries and the old blank-password =
-API.<br /><br />[1] <a href=3D"https://github.com/curl/curl/commit/4ae1d7cc=
-2643e4773a136395f12bc02fc6867854" target=3D"_blank" rel=3D"noopener">https:=
-//github.com/curl/curl/commit/4ae1d7cc2643e4773a136395f12bc02fc6867854</a><=
-br />[2] <a href=3D"https://curl.se/docs/CVE-2026-8926.html" target=3D"_bla=
-nk" rel=3D"noopener">https://curl.se/docs/CVE-2026-8926.html</a><br />[3] <=
-a href=3D"https://github.com/curl/curl/commit/7ca5f939c8403db7ede21e2ccb805=
-a65d3329ef8" target=3D"_blank" rel=3D"noopener">https://github.com/curl/cur=
-l/commit/7ca5f939c8403db7ede21e2ccb805a65d3329ef8</a><br />[4] <a href=3D"h=
-ttps://github.com/curl/curl/commit/a327a5bdedfad6b486bca4e0a1a4fdac9ab298ca=
-" target=3D"_blank" rel=3D"noopener">https://github.com/curl/curl/commit/a3=
-27a5bdedfad6b486bca4e0a1a4fdac9ab298ca</a><br /><br />Signed-off-by: Darsh =
-Kelaiya &lt;dkelaiya@cisco.com&gt;<br />---<br />Changes in v2:<br />- Sele=
-ct the final login/password at entry boundaries to handle both<br />credent=
-ial orderings and reject a mismatched final login.<br />- Extend tests/data=
-/test1304 and tests/unit/unit1304.c for both orders,<br />replaced logins, =
-account values and macro bodies.<br />- Document the retained parser API, t=
-est harness, password-only<br />entries and blank-password behavior.<br />-=
---<br />.../curl/curl/CVE-2026-8926-dependent.patch | 140 ++++++++++<br />.=
-../curl/curl/CVE-2026-8926_p1.patch | 258 ++++++++++++++++++<br />.../curl/=
-curl/CVE-2026-8926_p2.patch | 84 ++++++<br />meta/recipes-support/curl/curl=
-_8.19.0.bb | 3 +<br />4 files changed, 485 insertions(+)<br />create mode 1=
-00644 meta/recipes-support/curl/curl/CVE-2026-8926-dependent.patch<br />cre=
-ate mode 100644 meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch<br />=
-create mode 100644 meta/recipes-support/curl/curl/CVE-2026-8926_p2.patch<br=
- /><br />diff --git a/meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch=
- b/meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch<br />new file mode=
- 100644<br />index 0000000000..71d44a2bd5<br />--- /dev/null<br />+++ b/met=
-a/recipes-support/curl/curl/CVE-2026-8926_p1.patch<br />@@ -0,0 +1,258 @@<b=
-r />+From 4ae1d7cc2643e4773a136395f12bc02fc6867854 Mon Sep 17 00:00:00 2001=
-<br />+From: Stefan Eissing &lt;stefan@eissing.org&gt;<br />+Date: Fri, 15 =
-May 2026 11:45:49 +0200<br />+Subject: [PATCH] netrc: scanner refactor<br /=
->+<br />+Refactor the netrc scanner. Add test case for checking that the la=
-st<br />+matched machine with unmatched login does not return the password =
-as<br />+success (unit1304).<br />+<br />+Closes #21624<br />+<br />+CVE: C=
-VE-2026-8926<br />+Upstream-Status: Backport [<a href=3D"https://github.com=
-/curl/curl/commit/4ae1d7cc2643e4773a136395f12bc02fc6867854" target=3D"_blan=
-k" rel=3D"noopener">https://github.com/curl/curl/commit/4ae1d7cc2643e4773a1=
-36395f12bc02fc6867854</a>]<br />+<br />+Backport Changes:<br />+- Kept curl=
- 8.19.0's parsenetrc() state machine and tokenizer;<br />+ applied the sele=
-ction rules from upstream netrc_scan_end_entry()<br />+ without importing t=
-he lexer/scanner replacement.<br />+- Kept Curl_parsenetrc() and its char *=
-*loginp / char **passwordp<br />+ interface. Omitted the netrc.h and url.c =
-API/credential plumbing<br />+ changes for Curl_netrc_scan() and Curl_creds=
-.<br />+- Kept the existing file-loading helpers; omitted upstream's gramma=
-r<br />+ documentation, debug tracing and helper reordering.<br />+- In the=
- old parser, replaced the early login/password return with<br />+ selection=
- at machine, default, macdef and EOF boundaries. Reject<br />+ an explicitl=
-y mismatched final login; keep password-only entries.<br />+- Retained the =
-old API's blank-password result for a matching login<br />+ without a passw=
-ord, rather than importing Curl_creds handling.<br />+- Consume account val=
-ues and skip macro-body lines in the retained<br />+ tokenizer instead of u=
-sing upstream's literal-token/macro helpers.<br />+- Adapted tests/unit/uni=
-t1304.c to the old API. Kept<br />+ UNITTEST_BEGIN_SIMPLE and string cleanu=
-p instead of upstream's<br />+ easy-handle setup. Retained the old assertio=
-n style and substring/<br />+ superstring inputs. Updated the three unmatch=
-ed-login results and<br />+ ported the final host/unmatched-login regressio=
-n.<br />+- Extended the existing tests/data/test1304 fixture, which upstrea=
-m<br />+ does not modify, and added unit1304 assertions for both credential=
-<br />+ orders, replaced logins, account values and macro bodies.<br />+<br=
- />+(cherry picked from commit 4ae1d7cc2643e4773a136395f12bc02fc6867854)<br=
- />+Signed-off-by: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br />+---<br />=
-+ lib/netrc.c | 53 +++++++++++++++++++++++++--------------------------<br /=
->+ tests/data/test1304 | 8 ++++++++<br />+ tests/unit/unit1304.c | 52 +++++=
-++++++++++++++++++++++++++++++++++++++++++---<br />+ 3 files changed, 83 in=
-sertions(+), 30 deletions(-)</blockquote>
-Thanks for the v2.<br /><br />I think there is a problem with the tests: cu=
-rl-ptest never runs<br />unit1304, so the added unit1304 code is not tested=
- on the<br />autobuilder. <br /><br />This patch was in this autobuilder bu=
-ild:<br /><a href=3D"https://autobuilder.yoctoproject.org/valkyrie/#/builde=
-rs/29/builds/5130" target=3D"_blank" rel=3D"noopener">https://autobuilder.y=
-octoproject.org/valkyrie/#/builders/29/builds/5130</a><br /><br />The curl =
-ptest logs of qemux86-64-ptest and qemuarm64-ptest both have:<br />1304: IG=
-NORED: The tool set in the test case for this: 'units' does not exist<br />=
-TESTDONE: 1008 tests out of 1008 reported OK: 100%<br /><a href=3D"https://=
-valkyrie.yocto.io/pub/non-release/20261116-6/testresults/qemux86-64-ptest/c=
-url.log" target=3D"_blank" rel=3D"noopener">https://valkyrie.yocto.io/pub/n=
-on-release/20261116-6/testresults/qemux86-64-ptest/curl.log</a><br /><a hre=
-f=3D"https://valkyrie.yocto.io/pub/non-release/20261116-6/testresults/qemua=
-rm64-ptest/curl.log" target=3D"_blank" rel=3D"noopener">https://valkyrie.yo=
-cto.io/pub/non-release/20261116-6/testresults/qemuarm64-ptest/curl.log</a><=
-br /><br />Since this is mostly new code, I'd like to get the test right (m=
-eaning<br />running on the AB).<br /><br />How did you run this unit1304 te=
-st?<br /><br />Regards,<br />-- <br />Yoann Congal<br />Smile ECS</blockquo=
-te>
+<blockquote>Hi Darsh,<br /><br />I'm following up on what Yoann has already=
+ said and adding some comments<br />of my own here.<br /><br />On Mon Nov 1=
+6, 2026 at 3:51 PM GMT, Yoann Congal wrote:<br />
+<blockquote>On Fri Oct 23, 2026 at 11:33 AM CEST, Darsh Kelaiya -X (dkelaiy=
+a - E INFOCHIPS PRIVATE LIMITED at Cisco) wrote:<br />
+<blockquote>From: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br /><br />This =
+patch applies the upstream fix as referenced in [2],<br />using the commit =
+shown in [1].<br /><br />Retain the curl 8.19.0 option-completion API and e=
+xisting opt-in<br />automatic client certificate behavior. Reset native CA =
+options per<br />transfer without adding the newer initial-origin restricti=
+on.<br /><br />[1] <a href=3D"https://github.com/curl/curl/commit/d69bfad3f=
+a3daf5e72331f6870667607828d5891" target=3D"_blank" rel=3D"noopener">https:/=
+/github.com/curl/curl/commit/d69bfad3fa3daf5e72331f6870667607828d5891</a><b=
+r />[2] <a href=3D"https://curl.se/docs/CVE-2026-11564.html" target=3D"_bla=
+nk" rel=3D"noopener">https://curl.se/docs/CVE-2026-11564.html</a><br /><br =
+/>Signed-off-by: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br />---<br />Cha=
+nges in v2:<br />- Clarify that Schannel selection remains opt-in and disab=
+led by<br />default, preserving the existing CURLSSLOPT_AUTO_CLIENT_CERT fl=
+ag.<br />- Document the per-transfer native-CA reset and omitted newer<br /=
+>initial-origin restriction. Schannel redirect behavior has not been<br />r=
+untime tested.<br />---<br />.../curl/curl/CVE-2026-11564.patch | 139 +++++=
++++++++++++++<br />meta/recipes-support/curl/curl_8.19.0.bb | 1 +<br />2 fi=
+les changed, 140 insertions(+)<br />create mode 100644 meta/recipes-support=
+/curl/curl/CVE-2026-11564.patch<br /><br />diff --git a/meta/recipes-suppor=
+t/curl/curl/CVE-2026-11564.patch b/meta/recipes-support/curl/curl/CVE-2026-=
+11564.patch<br />new file mode 100644<br />index 0000000000..86f0181630<br =
+/>--- /dev/null<br />+++ b/meta/recipes-support/curl/curl/CVE-2026-11564.pa=
+tch<br />@@ -0,0 +1,139 @@<br />+From d69bfad3fa3daf5e72331f6870667607828d5=
+891 Mon Sep 17 00:00:00 2001<br />+From: Stefan Eissing &lt;stefan@eissing.=
+org&gt;<br />+Date: Mon, 8 Jun 2026 10:11:30 +0200<br />+Subject: [PATCH] s=
+sl native_ca_store: always reinit<br />+<br />+Add bit `native_ca_store_opt=
+` to keep the setting of<br />+CURLOPT_(PROXY_)SSL_OPTIONS and use that to =
+calculate every easy<br />+transfer if a native CA store shall be used or n=
+ot.<br />+<br />+This avoids `native_ca_store` getting stuck on TRUE after =
+being set<br />+once.<br />+<br />+Closes #21902<br />+<br />+CVE: CVE-2026=
+-11564<br />+Upstream-Status: Backport [<a href=3D"https://github.com/curl/=
+curl/commit/d69bfad3fa3daf5e72331f6870667607828d5891" target=3D"_blank" rel=
+=3D"noopener">https://github.com/curl/curl/commit/d69bfad3fa3daf5e72331f687=
+0667607828d5891</a>]<br />+<br />+Backport Changes:<br />+- Applied the opt=
+ion-completion helper to lib/vtls/vtls.c because curl<br />+ 8.19.0 does no=
+t have lib/vtls/vtls_config.c.</blockquote>
+</blockquote>
+The vtls_config.c file was added by the commit you link to below. It's<br /=
+>commit message is:<br /><br />When a transfer goes against another origin =
+than the initial one, do not<br />add the following to the ssl configuratio=
+n: client cert, client key, srp<br />user/pass, pinned key.<br /><br />That=
+ seems like a fix worth having. The diff is large, but hopefully<br />most =
+of it is moving code around rather than fully re-writing it.<br /><br />If =
+that commit is backported as well, does the upstream patch for this<br />CV=
+E apply cleanly?<br /><br />
+<blockquote>
+<blockquote>+- Kept auto_client_cert derived from CURLSSLOPT_AUTO_CLIENT_CE=
+RT, as<br />+ in the old set_ssl_options(). This preserves the existing Sch=
+annel<br />+ opt-in behavior; automatic selection remains disabled by defau=
+lt.<br />+- Omitted the initial-origin restriction from the newer origin-aw=
+are<br />+ configuration, introduced by [1].<br />+ Curl 8.19.0 has no equi=
+valent origin state. This backport resets<br />+ native CA options per tran=
+sfer without adding that restriction.</blockquote>
+</blockquote>
+How has this been tested? Have you confirmed that this still resolves<br />=
+the vulnerability?<br /><br />Some judgement needs to be exercised when mak=
+ing changes to upstream<br />security patches as part of the backporting pr=
+ocess. You need to explain<br />and justify the decisions, not just rely on=
+ the stable maintainer to<br />figure it out.<br /><br />A simple change do=
+esn't need much explanation, but one that may affect<br />the security prop=
+erties does. "Simple" in this case doesn't mean small.<br /><br />
+<blockquote>
+<blockquote>+<br />+[1] <a href=3D"https://github.com/curl/curl/commit/d339=
+1229b0a0eb04f1ffe85f1483a890c5e00009" target=3D"_blank" rel=3D"noopener">ht=
+tps://github.com/curl/curl/commit/d3391229b0a0eb04f1ffe85f1483a890c5e00009<=
+/a><br />+<br />+(cherry picked from commit d69bfad3fa3daf5e72331f687066760=
+7828d5891)<br />+Signed-off-by: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br=
+ />+---<br />+ lib/doh.c | 3 ++-<br />+ lib/setopt.c | 20 ++---------------=
+---<br />+ lib/vtls/vtls.c | 21 +++++++++++++++++++++<br />+ 3 files change=
+d, 25 insertions(+), 19 deletions(-)<br />+<br />+diff --git a/lib/vtls/vtl=
+s.c b/lib/vtls/vtls.c<br />+index 6dcc67d..35cb4f0 100644<br />+--- a/lib/v=
+tls/vtls.c<br />++++ b/lib/vtls/vtls.c<br />+@@ -306,6 +306,22 @@ static vo=
+id free_primary_ssl_config(struct ssl_primary_config *sslc)<br />+ #endif<b=
+r />+ }<br />+ <br />++static void ssl_easy_config_compl_options(struct ssl=
+_config_data *sslc)<br />++{<br />++ uint8_t options =3D sslc-&gt;primary.s=
+sl_options;<br />++ /* If set via CURLOPT_(PROXY_)SSL_OPTIONS, we definitel=
+y use it.<br />++ * If not, we switch it on for supported backends if no cu=
+stom<br />++ * ca settings exist. */<br />++ sslc-&gt;native_ca_store =3D !=
+!(options &amp; CURLSSLOPT_NATIVE_CA);<br />++ sslc-&gt;enable_beast =3D !!=
+(options &amp; CURLSSLOPT_ALLOW_BEAST);<br />++ sslc-&gt;no_partialchain =
+=3D !!(options &amp; CURLSSLOPT_NO_PARTIALCHAIN);<br />++ sslc-&gt;no_revok=
+e =3D !!(options &amp; CURLSSLOPT_NO_REVOKE);<br />++ sslc-&gt;revoke_best_=
+effort =3D !!(options &amp; CURLSSLOPT_REVOKE_BEST_EFFORT);<br />++ sslc-&g=
+t;earlydata =3D !!(options &amp; CURLSSLOPT_EARLYDATA);<br />++<br />++ ssl=
+c-&gt;auto_client_cert =3D !!(options &amp; CURLSSLOPT_AUTO_CLIENT_CERT);</=
+blockquote>
+I'm sorry, I'm still not conviced that this change from upstream patch<br /=
+>is safe:<br />-+ sslc-&gt;auto_client_cert =3D Curl_peer_equal(origin, ini=
+tial_origin) &amp;&amp;<br />-+ !!(options &amp; CURLSSLOPT_AUTO_CLIENT_CER=
+T);<br />++ sslc-&gt;auto_client_cert =3D !!(options &amp; CURLSSLOPT_AUTO_=
+CLIENT_CERT);<br /><br />The fact that the function is not available is not=
+ reason enough to just<br />omit the call. If the function is simple, maybe=
+ inline it?<br /><br />
+<blockquote>++}<br />++<br />+ CURLcode Curl_ssl_easy_config_complete(struc=
+t Curl_easy *data)<br />+ {<br />+ struct ssl_config_data *sslc =3D &amp;da=
+ta-&gt;set.ssl;</blockquote>
+</blockquote>
+Best regards,<br /><br />-- <br />Paul Barker</blockquote>
 </div>
 
---A0xN7yG1m4Txv00jslUk--
+--iKmiMVLx1ukKpTpQxaQt--
