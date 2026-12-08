@@ -1,204 +1,171 @@
-Received: from DUZPR83CU001.outbound.protection.outlook.com (DUZPR83CU001.outbound.protection.outlook.com [52.101.66.1])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10246.1796729197318849966
+Received: from PA4PR04CU001.outbound.protection.outlook.com (PA4PR04CU001.outbound.protection.outlook.com [40.107.162.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10419.1796729193150160261
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 03:26:37 -0800
+ Tue, 08 Dec 2026 03:26:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=vN81cUUl;
- spf=pass (domain: est.tech, ip: 52.101.66.1, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=hdwtWvY+;
+ spf=pass (domain: est.tech, ip: 40.107.162.42, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JjZsVEoxhLXyl96xnN8VBaz/782porMfNAzGCIk9QK1nLJifrgpbP3Ulp80eROUjTyPD4jA16kBQn6KzK22MBJZ7/0DmKnGJJCgUyaOvEeRrNTGVxDre0k/YBjNfMgDRuLlDuvgUHJqUMDf17RvjfeM0apj4P7rEJqWqK811/qJICH0ya+LYUj5jcQu7cMXvB2mJNjnoSAQHgzjLySfaOOQwaUec1KoT5+VGcylyjRW+SJH7ZwucTkfnjW3wKmon1kYsBgjbB5fy+NkjTjDyim5Mfw/es2Bp3H98oFm6tPymF1Bf5Ifc9sH60dEJRbjPDVkXH5WMe16B4ZWFQRLLbw==
+ b=YxHbHD57zeO9Lngfema2CbVaOrIoWOJs8oYwA0fxI5KsAlFkzvTPg1PU1PHwPaO1KH/zH6yVus/zWjTR94qeW5x6QpZimItp1TSv51fYzzWcgxImc8i12D9Li2L7YHcjTwUoidevgAxiHNBD998zs1KkJevNExgI7ysB9sjm4x3k65gL0e+FaMDlhOWvbtr7gYPkMD4siyCxOqf/oEcFTrKGAQggWUrA7myH1NtgGdpQyoBH8MmT7ihme6g4dxFgxwgPdXO3/ajg4vNu3NemmWvSPnr7bU0nJ121phjDQ0Z/qUK5K1gszEAjlDF/cdmfSR/RNi/nddWxcR7Bp1S18A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aJ7RfX+oC346OZprQrQL7ZeB31ypXrunhPCeDCIXYUc=;
- b=PcKkQN/gbZUN+r4dgVK5loITNh8ftEaQAeh6zsTxqgxBvZiYSNL7sZsCa2h5EbVWdDetLmXWmVCy6Tnv9FGCfpU9AkoupocrKNNrysDI+8VKL5eMKRa50qyAu+/2+YUW+7mMgsfOCntIO4odI7cYgCCMtOKaP4Ol1Efw6NGYYGQhLG0J2JUqmRFTwbB5jYPPqDshXA5/U5/5w3u2tyHkZ0PJ9ZZ0iOUWTFIorRHBq4kQEMzSEcu6nJvBsLerUSjylkN/lZOIZQSgTQN7A9/LnIdbVtWhtk2Bfrf71147WcSgnrAvM2uPw7cvVCBdTlD/ZNkRQkSPk4xcqaxhK2nyvQ==
+ bh=nYkR4g9jK65zIOU53WylKvMnYTU8LkBUVGSp5OQSSls=;
+ b=RNcdXx5/s+h75UUIjqIRrSSmdMeGYE97akA9YQE8NC5x5jl+RKSBTiVEarYG9kN+8/bA5V06GJHvtw6XYeG1H3UdO534nZLBD2hpvWOaXB6YsZb0XTf2t0eu1JlPPy/AFvK/yi4lOJ4OLR4EDzlmvaZDa4+NYntZaswFwzqPSNGcDwNqShkfy/wZBGblv4GhYQ8akugZBvKlJ8OAmN5aJitp03WTwt+tR04bivpdnjTcRAuWRudfhoxlxwH8uPE/Hj44j4eGwcy9MpLyHxdqBkWig2nZsCyzgpdniUhWnT2N56nJrgStWRVHqbfuAw88bXqPxPoxvgt/5DaOhHBf/g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aJ7RfX+oC346OZprQrQL7ZeB31ypXrunhPCeDCIXYUc=;
- b=vN81cUUlD832eifqumw7MnS5Zzju0nUsZ1QlgyW+EeMqUvR8JzHPFwCRx13x0tQSpcivb8j0GzWfPMCdg4NpqDziNnzQIRMMh96A47gygEp3nSnmDdAmd6nvSEAwg2YMwSdZDSWrRhXWH5IMlMFhu7CSyI4rxMc/CdkI38Dy2ifL980nQSEoL209KIVgjRKdahfKspzYnJuEKffaJqcz0AukpwDVpv056mjqWUU6YlR4yw4q0XapXBiYdLfUtWhLw66W9QctOm2kor2WT21kza3dtlLIWhJW71RBRGM7yzBzTSAQk+FpvI6W0qoO/vzaakFrvchgPjacj6vwCJKA2A==
+ bh=nYkR4g9jK65zIOU53WylKvMnYTU8LkBUVGSp5OQSSls=;
+ b=hdwtWvY+mn8R3mlOR1EDYLnEjCjNwNYYRT1Yb+fAPsHI/bJybZ2w6Xlbfy421BAae+pYW8m6rmOL1aiwefhqm6Myx9Deh0ypHYBOQL+MgfprOWow17hB31aMWK22NF/5Ae5eJ1NLx/D3Gh5kPP4exzoh9YgRXj3hrWnCuUPB8+AGQIFeikvUgjI7EsmHoxiWNQMZJg2b5p2qmAsJDTvHle46ueNSZwgistPsKzJv3tzEIZIfoxEd6xrCkZGMAy5QdG86laRUfklcUx3EvP77gVs6+nkCjV+WdFAKsS35d7Lw8OcBja3cHNTX4hPHAtrVc6VrWfqQBg3fafGiaIW0sA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by AS2P189MB2320.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 8 Dec 2026
- 11:26:29 +0000
+ by DB9P189MB2027.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 8 Dec 2026
+ 11:26:25 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 11:26:29 +0000
+ 11:26:25 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 13/30] sysstat: upgrade 12.8.0 -> 12.8.1
-Date: Tue,  8 Dec 2026 12:25:43 +0100
-Message-ID: <20261208112600.18869-14-jaipaul.cheernam@est.tech>
+Subject: [PATCH 11/30] fontconfig: upgrade 2.18.3 -> 2.18.4
+Date: Tue,  8 Dec 2026 12:25:41 +0100
+Message-ID: <20261208112600.18869-12-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261208112600.18869-1-jaipaul.cheernam@est.tech>
 References: <20261208112600.18869-1-jaipaul.cheernam@est.tech>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DUZP191CA0026.EURP191.PROD.OUTLOOK.COM
- (2603:10a6:10:4f8::7) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DUZP195CA0020.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:10:5bb::25) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|AS2P189MB2320:EE_
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DB9P189MB2027:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 8c254a4b-539a-4281-8091-448e100a38ac
-request-id: e38d6a86-8b27-4c75-ab0e-08df551e1a4e
-X-MS-Office365-Filtering-Correlation-Id: e38d6a86-8b27-4c75-ab0e-08df551e1a4e
+client-request-id: f8f5986e-e3f9-4685-a500-761975f0dd4d
+request-id: 1c90b460-6df5-4b6b-8c08-08df551e1855
+X-MS-Office365-Filtering-Correlation-Id: 1c90b460-6df5-4b6b-8c08-08df551e1855
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261022105027099003|261022075727099003|261026140227099003|261021123027099003|261026121527099003|261022113327099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: o8Z0raydjdb8ThmgwcrLNBaC8niNJeFa1RsTSW4ECHIiMAlNTUsl+V7ZHi6ncaNZqrRnEWZ+FPLwVBw/+sOpd6idWIWZ1YiBYlCPSXSgcI7hiNOzAXG4ItickIriWEycQ8BFOPOLnLzQmsAI54HVdkIIKYaEAdm/F0W0Ffbk0nMopLXKxXW3Nelrp+AAyAXWNbLax+aoajRS8DJvoWCvB2gijcaxc02TosU5vF/pWioxSVZYCXNOVvZ0Om4jk97XIOJT0H/j0umtZVk2fM59y7b7tCnJRjbHKsd++QudZpmXyZH+zXmcgszylPWh2s/74TbAe5jyPKg6320G83X6wgqu0mUXI+1yZpwvTKyyWBdka5dHtphtVjfYvkNF7ZVzz6RzoJcd4d/1iHe4GRY0DLsQ5b5KAgxh2SNl4La+sUILXCvymLh3v5U6GnDfEwSZM62ZmzXJPQvj5aKMmgzgu8o4QtIZnO3M2gMQ1wC5rC47fCb59pqBpwIb+D5U0juexs3E9ahx0+VZqQm8dquVV2Kc2qzuPkUTB93zJao6ZU/uIQ93zoF+qO1pewQTVRb+oJzM8Kh/yrLKHltN+GqwX0+elq81DPiGvSxaCiQM3WaCGs3zUin5JuETtqOa96zV
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261022105027099003)(261022075727099003)(261026140227099003)(261021123027099003)(261026121527099003)(261022113327099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|10067099003|56012099006|261022105027099003|261021123027099003|261026121527099003|261026140227099003|261021121427099003|261028144727099003|261022075727099003|261102123227099003|261009223027099003|12006099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: uvANOxDUouMZ9A/AMtEmoRUNNw5zAfmdWpWZEyOZIgjOqLOglqhdIwzolskbSdm5Ko4Gj1UyaRfoPGSr4LTMUwu4Bijy/W/CsVF/eqFqZLHvGWdbNZKMsEJWTx9ZSpQ567hNRHKvAO3QfAWQqP/L0Pm2unIjUGMQ5CidDgRHhqX5hoh08kWNWIpU1MAVvsIhycNnfm1NvFfZKQk8CADgnbzocZhTOvs1x44BKg2wk/354qLZCp9QNmEUzbO+WpR1BvHwVVeX6s26EWrpXHQXARQRZPJeA4/a6nK3uX8FWOgT+RVJKayNGy2TxqtxQJqBjRVW0VBhGdTGjZc2KrBapEkz1QPfqd6mXGhJ2x3Twdx2dhqcSpqOTp6lLbIPYQAwNWl4ZCn5tGI4yT5Yday2n8cfvcKw8oC2ZOOXzUdt58UkHzKLLLi/zUsjnGgYlgNvnVVF1LfbBPuZqB/kxk37x4/M96TzQTkI4CCIHwpvxZfy6KAx9tA8wlKtVDCOoR+DcQ5XBHLJ7EHBqAejeTvUtTKJNjkO4URRfYhRTJQM4qP0aA3T2VGKdPvvU93lqbvpDg2xz+8lSMqQ4c7hcRupcPWpvb3VK/72hzi0KXgqMWsp9fkD839Wz7RZ9IUDXZOa
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261021123027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261028144727099003)(261022075727099003)(261102123227099003)(261009223027099003)(12006099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?by1lJc7I7hSICHq7vz6hTButvbXaGI9LhJ3b+6yyIALvav5DYHGgu8bOhb/I?=
- =?us-ascii?Q?TcmRCCzYR9BLV0S2AXV2yTYSt91lQscoigQarO+G8yY4xsWH5/RXxuZqkHkJ?=
- =?us-ascii?Q?KyE5hWs918/6S5TrqQh6lvbD10yEAMquH+fEGG0s2WR/7yq4ixD+Srb4q55Q?=
- =?us-ascii?Q?qENTeTRjV9e8+LvkNxuRhQjHCyPWVqgEwplEzG7F/r0pJrkWBj2nEGGqYQHr?=
- =?us-ascii?Q?hkzsZBeoMhoQJ3hn41LtSR2oJkZrnt2IciQfeFH9SvzjAlvYYCBsogh7mgi4?=
- =?us-ascii?Q?+fWk5/9Em8bKZxPacGLsI2z9N0jEcXYw65aBiX4J9m+Cpc2wxkSjriDTwxSI?=
- =?us-ascii?Q?2kMOc9cBoDd8I9lrspO7PrUsxWnafH7eaAixMWl0FrV84toRWZWcVE0jXkwi?=
- =?us-ascii?Q?eFJeNS30Z/7+1z6z5pFigjC0wjT8f+yp/AJIPSA5l7qCOBu0OZyrBPVu54t9?=
- =?us-ascii?Q?IWrVxY0Z7b7t+HApsjmNsozZie1U5cUZorkUHU07oe2etwZl3Yb32AgWfQ9J?=
- =?us-ascii?Q?wGIMaAnmppHxG4FXrEVQ341Jl6uyE5uDvIujj0CFR1ewcTMT4KRgRrQ1B8s0?=
- =?us-ascii?Q?jmc44tsD7+qC3bkZucXHanR2QN2sE6Gn1ccpWIVzuYtG9O3iMB8mUKkE7TZj?=
- =?us-ascii?Q?l2aKqrpiZdfSujD7DhSD8oZTzPuWnlNL2M8XwfcktLIHtZLpftbEneoAvpOZ?=
- =?us-ascii?Q?vBVLEozOR9h0epa+ZdQal8yb0XrNlOpedpTtpGY+Fc8DZ4+aTpkuPsgYymSt?=
- =?us-ascii?Q?f9MPxAZ/aUxP/QnTYATn3EZzFLPjsuxBuIOEh44/qMascZo/zwoH982t/o8S?=
- =?us-ascii?Q?+Za9fkyB/56rTum1SGOGXT7TMpeRfByVEOiX0QJZBTnx788Ph6RySXoKgWrD?=
- =?us-ascii?Q?uH8ZwwEnTbtxf/CQb1NVfIZ0be8TgZ3gZkHJJdOlTP5rWVbWm124p3pqFgFH?=
- =?us-ascii?Q?9Eq8+MmeHJ8P8fEq9mQTZzgd8dryS11ffx81T542K/7rPxkBPiMqwdFjvk3V?=
- =?us-ascii?Q?ZVrJLCzyX1WcLTnHunXQ/mHFFg0vaSMrcTKLspgdGUx6JmBLeRTzliI+29fh?=
- =?us-ascii?Q?1Dg1y66sHlnPUnnJ7Dt5QKR/VMvKIHroCeTCa1xx9zxE7tYcZYKEDNZ2fiqr?=
- =?us-ascii?Q?+4cuPmDitpmsn/wnqJByio7GZkXVT8ZCRi7SGiLnsSTQ4TA7SXTqL54Zyl8B?=
- =?us-ascii?Q?rZt6Ow1KSgeHbYnOiZyzPFW5DCkDYlbKjGNoBgblF36BL16SvvBiiCLVkR0E?=
- =?us-ascii?Q?3yqstlFcaU1stosG7T1rBRjv3hXk9DD4TZwo++E5o4oCWVr3/mrrZSiTGcKg?=
- =?us-ascii?Q?mbtZKJ8ba4IjuE3bXDjJnIwpl/a51wxX4Vq2zFYhv7lmj+WL0gsaunV1jCtq?=
- =?us-ascii?Q?6LRNJ0YOw9AMPR8xfW7aR9bUvS52yVgmxc3R+Zc4e0PfKxGE+wz7ALdWuv4T?=
- =?us-ascii?Q?FY55Jx0XL7adn9rocdlkvxxlAIj47wKQsL9hyvcsijdMwmW9hCfAO99cOFf+?=
- =?us-ascii?Q?qIsOagCPHTxktFKK6WBd8rCJ1VRPIWD2StJtc/zDkwjihdAZFNHvBswOucVT?=
- =?us-ascii?Q?UYBcj3D1d0Ung3bhj1bKrBZgT34TXdYST1ClDhiaIgw5xgyhZkJZSNUNpptl?=
- =?us-ascii?Q?iRtJftnPRDVdANwk6s8vrEKAYeb6Zj3V+a7gStAHREeGFagwIxBDfLhMj5lF?=
- =?us-ascii?Q?rVkbtfrgzemkAkMaR1QRxd6Ihnh/g/QGvWyGdibWi5qq1CdpCDBtN5skHEFU?=
- =?us-ascii?Q?w4uWyk+lWg=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?BhAjRc5rRKLT5R/mjjgkwMOqQQnACV5Ko5ncehUxqvvGZEv7KjE7wuIW1cNk?=
+ =?us-ascii?Q?fstQnkwNu+0S+KOOtnZo2ibExh7yiBM368RRbwaE2qNSklAGQ+ZD7Y8fv+oo?=
+ =?us-ascii?Q?4PJpI/P2W6jUYbd9KQbWYhUozlZZf+BXdEMIyUbRtr5Ojnqoq5vtlB1ThrZN?=
+ =?us-ascii?Q?CN0rTute+FNSaTB5dIlCs4NuiN96saiT6qqR5kU9o2OGMyI2M8tqMY4a1fwG?=
+ =?us-ascii?Q?Id4z4SoX3lowQHcwl4YEti7a7XckMFl8kU+J1uaw6tYsPKZW56GcVi0fWRh+?=
+ =?us-ascii?Q?FcAtBKmsoU/Y0N4Whi4JqhBAZFuv+mw21N/ZW4KHgLDmKyutF8srRt+vBAtc?=
+ =?us-ascii?Q?OIfnjWI7+tTqmUN4l2e40Q5K5F9ioaHnHxxmFYRQwLyQVbJf+G93jUO7Zcpf?=
+ =?us-ascii?Q?rzEq/0FfjLa9jgiMSLwvlpH/xdUrfe+1tXbvw1YN3CiANEJti+6Jyg3hmOmC?=
+ =?us-ascii?Q?htSCN/KYpMcSjy1NM5GZ+eBjIoQHW+vkAUnnkLV4tBP0gxRrqI+tg4Wvcbd3?=
+ =?us-ascii?Q?GL9Y2IpG9E7jH+GAT3jFyF6Wqq7TI0aWeaNolRvx58ixCIc7aySS1HRWEyiJ?=
+ =?us-ascii?Q?zpkisnDLIqdtx1kaWK5BruSJm90J5XweF9XgngOC/R1x+g2eIC4R8BtqtmIv?=
+ =?us-ascii?Q?81Zsgs8eDJhj9Cs8HgOfFvfws72OYWr+KNAT7M+G8xa6Sd6y8j2J97OBe7Lt?=
+ =?us-ascii?Q?NlB9exKyNRmhKXcHE4aoxP5zvgQkOpWHNLGlhBNOx4G0fYhfUgSu7PGyy2rx?=
+ =?us-ascii?Q?uxiKeJu9wZpSEt7uEbr9nnuG/B/zeNqRA+errzGNf6qZWIj22+wxUqRf/nax?=
+ =?us-ascii?Q?4P2Hdnv8Qhll/Zy3f0kZsId4Oi0ap6SiI0KXMJxCMfW+21aeMreZ6iAe4/Dh?=
+ =?us-ascii?Q?Q634BcV5iRSzC0ReoOyhOs64/mxr1XanTvAL2G+SgQIoiODegz1rOXWSDGih?=
+ =?us-ascii?Q?VV8HflY4Uyqlx9/IlGUSr3xN81dV1gpZT7knITvoRd4GsSZxRsZnyLX3g/nX?=
+ =?us-ascii?Q?GlFiwxYAfS2yp1dni60OsjZCDyr5T0ubP8C1SJFGdDfYNg+FqN9f/nlZy3v7?=
+ =?us-ascii?Q?lw3ciHN9+/kLy3x2v6Gdu0D998oiQYMkTjASIqmug8hUJ4gFD5nEb/7ulCAc?=
+ =?us-ascii?Q?0nHMUL37L9q7oY8Ih4ZQ9wfoCzyBbWyET/5u2vCcVEtP2Q2MrhKoOw3uHmur?=
+ =?us-ascii?Q?rCN6wq0JFV5GWoDk33B53sHCfupkUSZ/fX8TunrhsqD2taXuUjIqlmRdgUFu?=
+ =?us-ascii?Q?WUHx+4UWs+UVeUXU4JGgj7YrTcmty6WnBqVrVZQWEkt2QDoRfk3FxuMEmHRn?=
+ =?us-ascii?Q?Ie+q5JRJoP7bzHyaFtkc+RwAwhxNR2kNHYVVia2JTmFzD14i2eWUQcaHPGQM?=
+ =?us-ascii?Q?1dJXuS7hlQAesS1/rkeswBflrzwtnfPfMtsJ497AX6AQNXMAmuUUwyHSPXwk?=
+ =?us-ascii?Q?IEq9NaMz6FvcAWmmQfyuz1M5/POhNJSJfUTC3CTnfoRF0MCEsHM00UXIKMLN?=
+ =?us-ascii?Q?HfZl8onGuKhO+47L3NH2gl3Fk81FUV0JQ3eF0y06iXk7iSNj7bQZsWRZ8w84?=
+ =?us-ascii?Q?38rFKRsnhEda37nADSOBkmFr76EUjsXf/drMSCzRaiNPGHjFwWWidoHWM73O?=
+ =?us-ascii?Q?f5uFFxUmIFEMQUAUuu7k1sGv/ByyLxkPlP2A0RzwEtZCJiP8cykxp5/1DwWm?=
+ =?us-ascii?Q?zxaxqNS2xCqG4XMXu1B3ai01Q4vFuFOaNnzyAxEm7dnUtqwX6PQgCQl+8i/E?=
+ =?us-ascii?Q?AxoSVaKdlg=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: e38d6a86-8b27-4c75-ab0e-08df551e1a4e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1c90b460-6df5-4b6b-8c08-08df551e1855
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 11:26:29.0355
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 11:26:25.7501
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7c6cU+rb1VkanQau8NnShUzCMYT3YH0jfWOUZDJTbG/HtxcrZvi0vc3bRT4qM2y1eS+HaDoUAMx9EZUTNJ+qNriuMOxQk5APzxODvohm1Uo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2P189MB2320
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5i9j7YBG4rOfg1q+yIfmHOFAzc4z5OgFGvAwS834gDmRRO3YBLnPc5BEryl/khrxo4wpPp4S/V9sRpL16qFu7tVC9gbpXxoNCxJBd+Yubc4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9P189MB2027
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 11:26:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252273
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252270
 
-ReleaseNotes: https://sysstat.github.io/2026/11/15/sysstat-12.8.1.html
+Version 2.18.4
+                              2026-11-18
+2.18.4
 
-Changelog
+Akira TAGOH (5):
+      Guard against mixing plain strings and triples in an FcStrSet
+      Fix uninitialized read from GNU stderror_r variant
+      Harden allocation-failure handling flagged by an OpenScanHub audit
+      Fix crash on odd-addreessed pattern strings
+      Fix out-of-bounds access in FcCharSetMerge when merging page 0xffff
 
-* Yeo Jooho: Fix security issue with crafted sa datafiles.
-* Gabe Dijkstra: sar/sadf: Fix out-of-bounds write in check_file_actlst().
-* sadf: Add NDJSON (Newline Delimited JavaScript Object Notation) output fo=
-rmat.
-* iostat: Add NDJSON output format.
-* pidstat: Add NDJSON output format.
-* mpstat: Add NDJSON outpout format.
-* cifsiostat: Add NDJSON outpout format.
-* tapestat: Add NDJSON outpout format.
-* sadf/pidstat: Escape forbidden characters in JSON output.
-* sadf: Escape double quotes characters in XML output.
-* mpstat: Remove unneeded CR in JSON output.
-* pidstat: Remove unneeded CR when report is interrupted with Ctrl/C.
-* sar/sadc/sadf: Use 64-bit unsigned int to save flags.
-* Merge xprintf() and xprintf0() functions.
-* pidstat: Fix JSON output when PID list becomes empty.
-* Mattbat45: iostat: Fix %util value for groups of disks.
-* Hanjinpeng: sar: Fix min/max values computation for serial lines statisti=
-cs.
-* Hanjinpeng: ioconf: Fix buffer overflows when parsing sysstat.ioconf.
-* Hanjinpeng: common.c: Check pointer before use in extract_wwnid().
-* Hanjinpeng: Fix typos in comments.
-* Nathan Scott: sar/sadf: Allow more than 99 days back in day offset argume=
-nt.
-* Nathan Scott: rd_stats.c: Don=E2=80=99t silently drop CPUs from interrupt=
- statistics.
-* Sagar Narayan: iostat: Fix stack-use-after-return with options -N and -j.
-* Sagar Narayan: simtest: Compute yesterday=E2=80=99s date in GMT.
-* Sagar Narayan: simtest: Run sadf tests in GMT.
-* Sagar Narayan: simtest: Don=E2=80=99t depend on the environment variables=
- of the caller.
-* Sagar Narayan: simtest: Add test for negative sensor values in XML output=
-.
-* simtest: Display number of failed tests in do_test script.
-* simtest: Make extra tests runnable in out-of-tree environment.
-* Anton Samartsev: Update RPM spec file.
-* Mithil Mhatre: Explain pswpin/pswpout with relation to RAM and swap space=
- in sar manual page.
-* common.c: Fix a gcc warning.
-* configure: Small fix and update.
-* Non-regression tests updated. New tests added.
-* sadf, iostat, mpstat, pidstat, cifsiostat and tapestat manual pages updat=
-ed.
-* NLS translations updated.
+Dominik R=C3=B6ttsches (3):
+      Fix arbitrary free in cache validation
+      Add regression tests for cache value type validation
+      Validate cache value types against their object
+
+Jeremy Huddleston Sequoia (2):
+      Do not dereference a NULL glob string
+      Do not strip a current directory prefix off an absolute glob
+
+Thomas Anderson (1):
+      Validate unserializable types and value bounds in FcCacheOffsetsValid
+
+Tom Anderson (2):
+      Fix race during FcConfig initialization
+      Don't use the family table for non-string test values
 
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- .../0001-configure.in-remove-check-for-chkconfig.patch      | 6 +++---
- .../sysstat/{sysstat_12.8.0.bb =3D> sysstat_12.8.1.bb}        | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
- rename meta/recipes-extended/sysstat/{sysstat_12.8.0.bb =3D> sysstat_12.8.=
-1.bb} (98%)
+ .../fontconfig/fontconfig/revert-static-pkgconfig.patch         | 2 +-
+ .../fontconfig/{fontconfig_2.18.3.bb =3D> fontconfig_2.18.4.bb}   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta/recipes-graphics/fontconfig/{fontconfig_2.18.3.bb =3D> fontcon=
+fig_2.18.4.bb} (96%)
 
-diff --git a/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove=
--check-for-chkconfig.patch b/meta/recipes-extended/sysstat/sysstat/0001-con=
-figure.in-remove-check-for-chkconfig.patch
-index 3bbf769929c..ab2e50de2ff 100644
---- a/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove-check-=
-for-chkconfig.patch
-+++ b/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove-check-=
-for-chkconfig.patch
+diff --git a/meta/recipes-graphics/fontconfig/fontconfig/revert-static-pkgc=
+onfig.patch b/meta/recipes-graphics/fontconfig/fontconfig/revert-static-pkg=
+config.patch
+index 4337da724f6..4769b68033d 100644
+--- a/meta/recipes-graphics/fontconfig/fontconfig/revert-static-pkgconfig.p=
+atch
++++ b/meta/recipes-graphics/fontconfig/fontconfig/revert-static-pkgconfig.p=
+atch
 @@ -1,4 +1,4 @@
--From 7df414e3a4919d6bc68728ea593d00098ef1fc13 Mon Sep 17 00:00:00 2001
-+From 4b2f4f912ad300a50617ae77603718ee5069a4c7 Mon Sep 17 00:00:00 2001
- From: Wenlin Kang <wenlin.kang@windriver.com>
- Date: Tue, 5 Nov 2019 16:16:44 +0800
- Subject: [PATCH] configure.ac: remove check for chkconfig
-@@ -13,10 +13,10 @@ Signed-off-by: Wenlin Kang <wenlin.kang@windriver.com>
-  1 file changed, 2 insertions(+), 1 deletion(-)
+-From 1de775180219a57c85a0cdcc62fc6482ef8e581e Mon Sep 17 00:00:00 2001
++From 59bdbbf92ce68c4d6edd4e07375e7f4e03da7e13 Mon Sep 17 00:00:00 2001
+ From: Khem Raj <raj.khem@gmail.com>
+ Date: Thu, 23 Apr 2015 20:35:32 -0700
+ Subject: [PATCH] fontconfig: Fix pkgconfig file generation to not have
+diff --git a/meta/recipes-graphics/fontconfig/fontconfig_2.18.3.bb b/meta/r=
+ecipes-graphics/fontconfig/fontconfig_2.18.4.bb
+similarity index 96%
+rename from meta/recipes-graphics/fontconfig/fontconfig_2.18.3.bb
+rename to meta/recipes-graphics/fontconfig/fontconfig_2.18.4.bb
+index 16037aeaa30..960edbecc81 100644
+--- a/meta/recipes-graphics/fontconfig/fontconfig_2.18.3.bb
++++ b/meta/recipes-graphics/fontconfig/fontconfig_2.18.4.bb
+@@ -23,7 +23,7 @@ DEPENDS =3D "expat freetype zlib gperf-native util-linux"
+ SRC_URI =3D "https://gitlab.freedesktop.org/api/v4/projects/890/packages/g=
+eneric/fontconfig/${PV}/fontconfig-${PV}.tar.xz \
+            file://revert-static-pkgconfig.patch \
+            "
+-SRC_URI[sha256sum] =3D "4f7b554a38cdf78c033f666c8871f3749e14a094f65a07f630=
+c91ed0b43d35e3"
++SRC_URI[sha256sum] =3D "95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc=
+43b81b2794bee3"
 =20
- diff --git a/configure.ac b/configure.ac
--index 17507ea9..a08d717b 100644
-+index 834ec262..d47e11e2 100644
- --- a/configure.ac
- +++ b/configure.ac
--@@ -42,7 +42,8 @@ AC_SUBST(VER_JSON)
-+@@ -44,7 +44,8 @@ AC_SUBST(VER_NDJSON)
-  AC_SUBST(VER_XML)
- =20
-  AC_PATH_PROG(PATH_CP, cp)
-diff --git a/meta/recipes-extended/sysstat/sysstat_12.8.0.bb b/meta/recipes=
--extended/sysstat/sysstat_12.8.1.bb
-similarity index 98%
-rename from meta/recipes-extended/sysstat/sysstat_12.8.0.bb
-rename to meta/recipes-extended/sysstat/sysstat_12.8.1.bb
-index d5a9b48491b..eabc87aa883 100644
---- a/meta/recipes-extended/sysstat/sysstat_12.8.0.bb
-+++ b/meta/recipes-extended/sysstat/sysstat_12.8.1.bb
-@@ -12,7 +12,7 @@ SRC_URI =3D "git://github.com/sysstat/sysstat.git;protoco=
-l=3Dhttps;branch=3Dmaster;tag
-=20
- LIC_FILES_CHKSUM =3D "file://COPYING;md5=3Da23a74b3f4caf9616230789d94217ac=
-b"
-=20
--SRCREV =3D "ffabe8175aa9a7aa056380c66ed3648e50c1967d"
-+SRCREV =3D "a0929c04249a015a924399e87a3fd06045d81846"
-=20
- DEPENDS +=3D "base-passwd xz-native"
-=20
+ UPSTREAM_CHECK_URI =3D "https://gitlab.freedesktop.org/fontconfig/fontconf=
+ig/-/tags"
+ UPSTREAM_CHECK_REGEX =3D "releases/(?P<pver>.+)"
