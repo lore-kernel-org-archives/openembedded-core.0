@@ -1,434 +1,185 @@
-Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6561.1796711195555468729
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6859.1796711195807869763
  for <openembedded-core@lists.openembedded.org>;
  Mon, 07 Dec 2026 22:26:35 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=GBhtjFs1;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=PA/Epbbz;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a2545520c0-37443b24-acc2-4b95-9962-1b4332903a29-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=iROq+qbR;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=1/oAmef3;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a254552139-5ff7130d-fef8-4ec5-b9d8-a3e2dd11e4a9-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796711194;
+	t=1796711195;
 	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=Aj0+1aawO4JM+XMVWovToAF8dNIAmsBrHrL6Rox4Cdk=;
-	b=GBhtjFs1g78Phx3Eqn8dIUq56sFheUJ53tWL4iarvFsfAqds/1zcUFL42jHhAVA7
-	Dpw/xh0AN/mjP+xcAlNoygHDWJNLZcy2DRgCtoXIIvmeCZZ17fi+bw3LNDco5PSgKKF
-	qxq6VSjR1Q7wIwOM3tx1la/HHc1p1thAniePW4co=
+	bh=ASxLi2Dpd0JL04dUHgZ//BqmuwW8oKgYATwUhZ762oM=;
+	b=iROq+qbRsmzCR5gWhJKiiAI02jE/rCSA7uySyRrh/LkSumKezNH7FgZuF3LVR+8/
+	9+9YxmAOQsJfVb9qmzEE73LEHJ1L8ms+q+fHqWpqM6mA3s/DhLvBKicUGHXxW3gZ6Kb
+	wlnbm7jFoTbTKA5YK7jK7T5daLoi4YFB+JSOnc4w=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796711194;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796711195;
 	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=Aj0+1aawO4JM+XMVWovToAF8dNIAmsBrHrL6Rox4Cdk=;
-	b=PA/Epbbzw0AgpDZ3raK2raoFXyz55IfbHkRKwUb98kfAbrAzuOnXuXju97F7d1ty
-	VRJqhsNjWEjpQNJLbR/V21PqIoK4WikBeSpxT9q+sPegpk3r+/kRMvTQbGH84XauZxZ
-	pyHtaovpQn2dKI/MbeRV7fBgnzoZE5j/s2Bsnl2E=
-Content-Type: multipart/mixed; boundary="===============6551669194206012723=="
+	bh=ASxLi2Dpd0JL04dUHgZ//BqmuwW8oKgYATwUhZ762oM=;
+	b=1/oAmef37h7FJJwnmH8vtzubDN8i0Xr7qYECyvJpZjln2cBpINPldNQFmBJRbkXy
+	0H+7hM3lnCWzCrrl6m5mc8Eu1T3/0fiR/nJKd8V8FnyAz4zn5t4BlTi5aZTlXH7R0p8
+	HPUBWD4APyvnKCROhPTawM7ucDSRJBkXO/dcJXFo=
+Content-Type: multipart/mixed; boundary="===============1563274638233435824=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
 To: openembedded-core@lists.openembedded.org
-Subject: [AUH] libxkbcommon: upgrading to 1.13.3 FAILED
-Message-ID: <010101a2545520c0-37443b24-acc2-4b95-9962-1b4332903a29-000000@us-west-2.amazonses.com>
+Subject: [AUH] bash-completion: upgrading to 2.19.0 SUCCEEDED
+Message-ID: <010101a254552139-5ff7130d-fef8-4ec5-b9d8-a3e2dd11e4a9-000000@us-west-2.amazonses.com>
 Date: Tue, 8 Dec 2026 06:26:34 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.08-54.240.27.30
+X-SES-Outgoing: 2026.12.08-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 06:26:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252232
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252234
 
---===============6551669194206012723==
-Content-Type: text/plain; charset="utf-8"
+--===============1563274638233435824==
+Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
 
-SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
-ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
-KHMpICpsaWJ4a2Jjb21tb24qIHRvICoxLjEzLjMqIGhhcyBGYWlsZWQoZG9fY29tcGlsZSkuCgpE
-ZXRhaWxlZCBlcnJvciBpbmZvcm1hdGlvbjoKCmRvX2NvbXBpbGUgZmFpbGVkCgoKCk5leHQgc3Rl
-cHM6CiAgICAtIGFwcGx5IHRoZSBwYXRjaDogZ2l0IGFtIDAwMDEtbGlieGtiY29tbW9uLXVwZ3Jh
-ZGUtMS4xMy4yLTEuMTMuMy5wYXRjaAogICAgLSBjaGVjayB0aGUgY2hhbmdlcyB0byB1cHN0cmVh
-bSBwYXRjaGVzIGFuZCBzdW1tYXJpemUgdGhlbSBpbiB0aGUgY29tbWl0IG1lc3NhZ2UsCiAgICAt
-IGNvbXBpbGUgYW4gaW1hZ2UgdGhhdCBjb250YWlucyB0aGUgcGFja2FnZQogICAgLSBwZXJmb3Jt
-IHNvbWUgYmFzaWMgc2FuaXR5IHRlc3RzCiAgICAtIGFtZW5kIHRoZSBwYXRjaCBhbmQgc2lnbiBp
-dCBvZmY6IGdpdCBjb21taXQgLXMgLS1yZXNldC1hdXRob3IgLS1hbWVuZAogICAgLSBzZW5kIGl0
-IHRvIHRoZSBhcHByb3ByaWF0ZSBtYWlsaW5nIGxpc3QKCkFsdGVybmF0aXZlbHksIGlmIHlvdSBi
-ZWxpZXZlIHRoZSByZWNpcGUgc2hvdWxkIG5vdCBiZSB1cGdyYWRlZCBhdCB0aGlzIHRpbWUsCnlv
-dSBjYW4gZmlsbCBSRUNJUEVfTk9fVVBEQVRFX1JFQVNPTiBpbiByZXNwZWN0aXZlIHJlY2lwZSBm
-aWxlIHNvIHRoYXQKYXV0b21hdGljIHVwZ3JhZGVzIHdvdWxkIG5vIGxvbmdlciBiZSBhdHRlbXB0
-ZWQuCgpQbGVhc2UgcmV2aWV3IHRoZSBhdHRhY2hlZCBmaWxlcyBmb3IgZnVydGhlciBpbmZvcm1h
-dGlvbiBhbmQgYnVpbGQvdXBkYXRlIGZhaWx1cmVzLgpBbnkgcHJvYmxlbSBwbGVhc2UgZmlsZSBh
-IGJ1ZyBhdCBodHRwczovL2J1Z3ppbGxhLnlvY3RvcHJvamVjdC5vcmcvZW50ZXJfYnVnLmNnaT9w
-cm9kdWN0PUF1dG9tYXRlZCUyMFVwZGF0ZSUyMEhhbmRsZXIKClJlZ2FyZHMsClRoZSBVcGdyYWRl
-IEhlbHBlcgoKLS0gPjggLS0KRnJvbSAwY2JkMDljNGIwMjI1ZmUyNTU3NmY3OTc1ZWJhMmY1Mjk2
-MzIwNjUzIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVo
-QHlvY3RvcHJvamVjdC5vcmc+CkRhdGU6IFR1ZSwgOCBEZWMgMjAyNiAwNTozNDo0OCArMDAwMApT
-dWJqZWN0OiBbUEFUQ0hdIGxpYnhrYmNvbW1vbjogdXBncmFkZSAxLjEzLjIgLT4gMS4xMy4zCk1J
-TUUtVmVyc2lvbjogMS4wCkNvbnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD1VVEYtOApD
-b250ZW50LVRyYW5zZmVyLUVuY29kaW5nOiA4Yml0CgpsaWJ4a2Jjb21tb24gWzEuMTMuM10g4oCT
-IDIwMjYtMTItMDcKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKWzEuMTMuM106
-IGh0dHBzOi8vZ2l0aHViLmNvbS94a2Jjb21tb24vbGlieGtiY29tbW9uL3RyZWUveGtiY29tbW9u
-LTEuMTMuMwojIyBBUEkKIyMjIE5ldwotIFVwZGF0ZWQga2V5c3ltcyBjYXNlIG1hcHBpbmdzIHRv
-IGNvdmVyIGZ1bGwgPHN0cm9uZz5bVW5pY29kZSAxOC4wXTwvc3Ryb25nPi4KW1VuaWNvZGUgMTgu
-MF06IGh0dHBzOi8vd3d3LnVuaWNvZGUub3JnL3ZlcnNpb25zL1VuaWNvZGUxOC4wLjAvCiMjIyBG
-aXhlcwoKLSBGaXhlZCB1bmRlZmluZWQgYmVoYXZpb3IgKHNpZ25lZCBpbnRlZ2VyIG92ZXJmbG93
-KSBpbiB0aGUgcmVmZXJlbmNlIGNvdW50ZXJzCiAgb2YKICBgeGtiX2NvbnRleHRgLCBgeGtiX2tl
-eW1hcGAsIGB4a2Jfc3RhdGVgLCBgeGtiX2NvbXBvc2VfdGFibGVgIGFuZAogIGB4a2JfY29tcG9z
-ZV9zdGF0ZWAuCgogIE5vdGUgdGhhdCBpdCBpcyB2ZXJ5IHVubGlrZWx5LCBiZWNhdXNlIGl0IHJl
-cXVpcmVzIGJpbGxpb25zIG9mIHJlZmVyZW5jZXMgdG8gYQogIHNpbmdsZQogIG9iamVjdCwgb3Ig
-YSBib2d1cyBzdHJlYW0gb2Yga2V5IGV2ZW50cyB3aXRoIGJpbGxpb25zIG9mIHByZXNzZXMgYW5k
-IG5vCiAgcmVsZWFzZS4KICAoWyMxMTM2XSggKSkKLSBGaXhlZCBhIHVzZS1hZnRlci1mcmVlIHdo
-ZW4gdGhlIHJlZmVyZW5jZSBjb3VudGVyIG9mIGFuIG9iamVjdCAqd3JhcHMgYXJvdW5kOioKICBh
-IHJlbGVhc2UgY291bGQgZnJlZSBhbiBvYmplY3QgdGhhdCB3YXMgc3RpbGwgcmVmZXJlbmNlZC4K
-ICBUaGUgY291bnRlcnMgb2YgYHhrYl9jb250ZXh0YCwgYHhrYl9rZXltYXBgLCBgeGtiX3JtbHZv
-X2J1aWxkZXJgLCBgeGtiX3N0YXRlYCwKICBgeGtiX2NvbXBvc2VfdGFibGVgLCBgeGtiX2NvbXBv
-c2Vfc3RhdGVgIGFuZCBvZiBhbGwgYHJ4a2JfKmAgb2JqZWN0cyBhcmUgbm93CiAgKnNhdHVyYXRp
-bmcqOiBvbmNlIG9uZSByZWFjaGVzIGl0cyBtYXhpbXVtLCBgKl9yZWYoKWAgYW5kIGAqX3VucmVm
-KClgIGxlYXZlIGl0CiAgdW5jaGFuZ2VkLCBzbyB0aGUgb2JqZWN0IGlzIG5ldmVyIGZyZWVkIChh
-IGJvdW5kZWQgbGVhaykgYW5kIHRoZSBlcnJvcgogIFtYS0ItMDA2XShAcmVmIFhLQi0wMDYpIGlz
-IGxvZ2dlZCBvbmNlLgoKICBOb3RlIHRoYXQgaXQgaXMgdmVyeSB1bmxpa2VseSwgYmVjYXVzZSBp
-dCByZXF1aXJlcyBiaWxsaW9ucyBvZiByZWZlcmVuY2VzIHRvCiAgYSBzaW5nbGUgb2JqZWN0Lgot
-ICoqeGticmVnaXN0cnkqKjogZml4ZWQgdXNlLWFmdGVyLWZyZWUgd2hlbiBhIGNoaWxkIG9iamVj
-dCAobW9kZWwsIGxheW91dCwKICBvcHRpb24sIElTTyA2MzkvMzE2NiBjb2RlKSBvdXRsaXZlZCBp
-dHMgY29udGV4dDogaG9sZGluZyBhIHJlZmVyZW5jZSBvbiBhbnkKICBvYmplY3Qgbm93IGtlZXBz
-IHRoZSB3aG9sZSBjb250ZXh0IGFsaXZlIHVudGlsIGl0IGlzIHJlbGVhc2VkLiBPYmplY3RzIGFy
-ZQogIGZyZWVkIHRvZ2V0aGVyIHdpdGggdGhlaXIgY29udGV4dCwgbmV2ZXIgaW5kaXZpZHVhbGx5
-LgotIEZpeGVkIFVURi04IGRlY29kaW5nIGFjY2VwdGluZyBpbGwtZm9ybWVkIGlucHV0OiBvdmVy
-bG9uZyBlbmNvZGluZ3MgYW5kCiAgY29kZSBwb2ludHMgYmV5b25kIFUrMTBGRkZGIGFyZSBub3cg
-cmVqZWN0ZWQuCgojIyBBUEkKIyMjIE5ldwojIyMgRml4ZXMKIyMgVG9vbHMKIyMjIE5ldwojIyBC
-dWlsZCBzeXN0ZW0KIyMjIEJyZWFraW5nIGNoYW5nZXMKLSBVcGRhdGVkIGtleXN5bXMgY2FzZSBt
-YXBwaW5ncyB0byBjb3ZlciBmdWxsIDxzdHJvbmc+W1VuaWNvZGUgMTcuMF08L3N0cm9uZz4uCltV
-bmljb2RlIDE3LjBdOiBodHRwczovL3d3dy51bmljb2RlLm9yZy92ZXJzaW9ucy9Vbmljb2RlMTcu
-MC4wLwotLS0KIC4uLm9tbW9uXzEuMTMuMi5iYiA9PiBsaWJ4a2Jjb21tb25fMS4xMy4zLmJifSB8
-IDc0ICsrKysrKysrKysrKysrKysrKy0KIDEgZmlsZSBjaGFuZ2VkLCA3MiBpbnNlcnRpb25zKCsp
-LCAyIGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1ncmFwaGljcy94b3JnLWxpYi97
-bGlieGtiY29tbW9uXzEuMTMuMi5iYiA9PiBsaWJ4a2Jjb21tb25fMS4xMy4zLmJifSAoMzQlKQoK
-ZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy94b3JnLWxpYi9saWJ4a2Jjb21tb25f
-MS4xMy4yLmJiIGIvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3hvcmctbGliL2xpYnhrYmNvbW1vbl8x
-LjEzLjMuYmIKc2ltaWxhcml0eSBpbmRleCAzNCUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWdy
-YXBoaWNzL3hvcmctbGliL2xpYnhrYmNvbW1vbl8xLjEzLjIuYmIKcmVuYW1lIHRvIG1ldGEvcmVj
-aXBlcy1ncmFwaGljcy94b3JnLWxpYi9saWJ4a2Jjb21tb25fMS4xMy4zLmJiCmluZGV4IDQ1ZTEz
-NTI3NjEuLjJjNDZiMDYyMmMgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy94b3Jn
-LWxpYi9saWJ4a2Jjb21tb25fMS4xMy4yLmJiCisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy94
-b3JnLWxpYi9saWJ4a2Jjb21tb25fMS4xMy4zLmJiCkBAIC0xLDggKzEsNzggQEAKKyMgRklYTUU6
-IHRoZSBMSUNfRklMRVNfQ0hLU1VNIHZhbHVlcyBoYXZlIGJlZW4gdXBkYXRlZCBieSAnZGV2dG9v
-bCB1cGdyYWRlJy4KKyMgVGhlIGZvbGxvd2luZyBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRo
-ZSBvbGQgYW5kIHRoZSBuZXcgbGljZW5zZSB0ZXh0LgorIyBQbGVhc2UgdXBkYXRlIHRoZSBMSUNF
-TlNFIHZhbHVlIGlmIG5lZWRlZCwgYW5kIHN1bW1hcml6ZSB0aGUgY2hhbmdlcyBpbgorIyB0aGUg
-Y29tbWl0IG1lc3NhZ2UgdmlhICdMaWNlbnNlLVVwZGF0ZTonIHRhZy4KKyMgKGV4YW1wbGU6ICdM
-aWNlbnNlLVVwZGF0ZTogY29weXJpZ2h0IHllYXJzIHVwZGF0ZWQuJykKKyMKKyMgVGhlIGNoYW5n
-ZXM6CisjCisjIC0tLSBMSUNFTlNFCisjICsrKyBMSUNFTlNFCisjIEBAIC0xNCw2ICsxNCwyNyBA
-QAorIyAgZGlzdHJpYnV0ZWQgd2l0aCB0aGUgeGtiY29tbW9uIHNvdXJjZSBjb2RlLCBidXQgbm90
-IGluc3RhbGxlZCB0byB0aGUgc3lzdGVtLgorIyAgCisjICBCRUdJTk5JTkcgT0YgU09GVFdBUkUg
-Q09QWVJJR0hUL0xJQ0VOU0UgU1RBVEVNRU5UUzoKKyMgKworIyArCisjICstLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tCisjICtTUERYIGZ1bGwgbmFtZTogSVNDIExpY2Vuc2UKKyMgK1NQRFggc2hvcnQg
-aWRlbnRpZmllcjogSVNDCisjICtMaWNlbnNlIHRleHQ6CisjICsKKyMgK0NvcHlyaWdodCAyMDIz
-IEp1c3RpbmUgQWxleGFuZHJhIFJvYmVydHMgVHVubmV5CisjICsKKyMgK1Blcm1pc3Npb24gdG8g
-dXNlLCBjb3B5LCBtb2RpZnksIGFuZC9vciBkaXN0cmlidXRlIHRoaXMgc29mdHdhcmUgZm9yCisj
-ICthbnkgcHVycG9zZSB3aXRoIG9yIHdpdGhvdXQgZmVlIGlzIGhlcmVieSBncmFudGVkLCBwcm92
-aWRlZCB0aGF0IHRoZQorIyArYWJvdmUgY29weXJpZ2h0IG5vdGljZSBhbmQgdGhpcyBwZXJtaXNz
-aW9uIG5vdGljZSBhcHBlYXIgaW4gYWxsIGNvcGllcy4KKyMgKworIyArVEhFIFNPRlRXQVJFIElT
-IFBST1ZJREVEICJBUyBJUyIgQU5EIFRIRSBBVVRIT1IgRElTQ0xBSU1TIEFMTAorIyArV0FSUkFO
-VElFUyBXSVRIIFJFR0FSRCBUTyBUSElTIFNPRlRXQVJFIElOQ0xVRElORyBBTEwgSU1QTElFRAor
-IyArV0FSUkFOVElFUyBPRiBNRVJDSEFOVEFCSUxJVFkgQU5EIEZJVE5FU1MuIElOIE5PIEVWRU5U
-IFNIQUxMIFRIRQorIyArQVVUSE9SIEJFIExJQUJMRSBGT1IgQU5ZIFNQRUNJQUwsIERJUkVDVCwg
-SU5ESVJFQ1QsIE9SIENPTlNFUVVFTlRJQUwKKyMgK0RBTUFHRVMgT1IgQU5ZIERBTUFHRVMgV0hB
-VFNPRVZFUiBSRVNVTFRJTkcgRlJPTSBMT1NTIE9GIFVTRSwgREFUQSBPUgorIyArUFJPRklUUywg
-V0hFVEhFUiBJTiBBTiBBQ1RJT04gT0YgQ09OVFJBQ1QsIE5FR0xJR0VOQ0UgT1IgT1RIRVIKKyMg
-K1RPUlRJT1VTIEFDVElPTiwgQVJJU0lORyBPVVQgT0YgT1IgSU4gQ09OTkVDVElPTiBXSVRIIFRI
-RSBVU0UgT1IKKyMgK1BFUkZPUk1BTkNFIE9GIFRISVMgU09GVFdBUkUuCisjICAKKyMgIAorIyAg
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLQorIyBAQCAtMjYsMTMgKzQ3LDE2IEBACisjICBDb3B5cmln
-aHQgwqkgMjAxMi0yMDE0LCAyMDIwLTIwMjIsIDIwMjUgUmFuIEJlbml0YSA8cmFuQHVudXNlZHZh
-ci5jb20+CisjICBDb3B5cmlnaHQgwqkgMjAxMC0yMDEyLCAyMDE2IEludGVsIENvcnBvcmF0aW9u
-CisjICBDb3B5cmlnaHQgwqkgMjAxMy0yMDE1LCAyMDE4LTIwMjAgUmVkIEhhdCwgSW5jLgorIyAt
-Q29weXJpZ2h0IMKpIDIwMjMtMjAyNCBQaWVycmUgTGUgTWFycmUgPGRldkB3aXNtaWxsLmV1Pgor
-IyArQ29weXJpZ2h0IMKpIDIwMjMtMjAyNiBQaWVycmUgTGUgTWFycmUgPGRldkB3aXNtaWxsLmV1
-PgorIyAgQ29weXJpZ2h0IChjKSAxOTkxLCBPcmFjbGUgYW5kL29yIGl0cyBhZmZpbGlhdGVzLgor
-IyAgQ29weXJpZ2h0IMKpIDIwMDgtMjAxMSBLcmlzdGlhbiBIw7hnc2JlcmcKKyMgIENvcHlyaWdo
-dCDCqSAyMDEwIEZyYW5jaXNjbyBKZXJleiA8Y3Vycm9qZXJlekByaXNldXAubmV0PgorIyAgQ29w
-eXJpZ2h0IMKpIDIwMTIgQ29sbGFib3JhLCBMdGQuCisjICBDb3B5cmlnaHQgwqkgMjAxNSBLYXp1
-bm9idSBLdXJpeWFtYSA8a2F6dW5vYnUua3VyaXlhbWFAbmlmdHkuY29tPgorIyAgQ29weXJpZ2h0
-IChDKSAyMDExIEpvc2VwaCBBZGFtcyA8am9leWFkYW1zMy4xNDE1OUBnbWFpbC5jb20+CisjICtD
-b3B5cmlnaHQgKGMpIDIwMTQtMjAyMSBTdGV2ZW4gRy4gSm9obnNvbiwgSmlhaGFvIENoZW4sIFBl
-dGVyIENvbGJlcmcsCisjICtUb255IEtlbG1hbiwgU2NvdHQgUC4gSm9uZXMsIGFuZCBvdGhlciBj
-b250cmlidXRvcnMuCisjICtDb3B5cmlnaHQgKGMpIDIwMDkgUHVibGljIFNvZnR3YXJlIEdyb3Vw
-IGUuIFYuLCBCZXJsaW4sIEdlcm1hbnkKKyMgIAorIyAgUGVybWlzc2lvbiBpcyBoZXJlYnkgZ3Jh
-bnRlZCwgZnJlZSBvZiBjaGFyZ2UsIHRvIGFueSBwZXJzb24gb2J0YWluaW5nIGEKKyMgIGNvcHkg
-b2YgdGhpcyBzb2Z0d2FyZSBhbmQgYXNzb2NpYXRlZCBkb2N1bWVudGF0aW9uIGZpbGVzICh0aGUg
-IlNvZnR3YXJlIiksCisjIEBAIC0xNDMsOCArMTY3LDggQEAKKyMgIAorIyAgCisjICAtLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tCisjIC1TUERYIGZ1bGwgbmFtZTogPG5vbmU+CisjIC1TUERYIHNob3J0
-IGlkZW50aWZpZXI6IExpY2Vuc2VSZWYtZGlnaXRhbC1lcXVpcG1lbnQtY29ycG9yYXRpb24KKyMg
-K1NQRFggZnVsbCBuYW1lOiBIaXN0b3JpY2FsIFBlcm1pc3Npb24gTm90aWNlIGFuZCBEaXNjbGFp
-bWVyCisjICtTUERYIHNob3J0IGlkZW50aWZpZXI6IEhQTkQKKyMgIExpY2Vuc2UgdGV4dDoKKyMg
-IAorIyAgQ29weXJpZ2h0IDE5ODcsIDE5ODggYnkgRGlnaXRhbCBFcXVpcG1lbnQgQ29ycG9yYXRp
-b24sIE1heW5hcmQsIE1hc3NhY2h1c2V0dHMuCisjIAorIworCiBTVU1NQVJZID0gIkdlbmVyaWMg
-WEtCIGtleW1hcCBsaWJyYXJ5IgogREVTQ1JJUFRJT04gPSAibGlieGtiY29tbW9uIGlzIGEga2V5
-bWFwIGNvbXBpbGVyIGFuZCBzdXBwb3J0IGxpYnJhcnkgd2hpY2ggXAogcHJvY2Vzc2VzIGEgcmVk
-dWNlZCBzdWJzZXQgb2Yga2V5bWFwcyBhcyBkZWZpbmVkIGJ5IHRoZSBYS0Igc3BlY2lmaWNhdGlv
-bi4iCiBIT01FUEFHRSA9ICJodHRwOi8vd3d3LnhrYmNvbW1vbi5vcmciCi1MSUNfRklMRVNfQ0hL
-U1VNID0gImZpbGU6Ly9MSUNFTlNFO21kNT03MGVmZjMzMDUwYzU5ZjkwMGY1YjgzMjc1ZGNmMTIx
-MSIKK0xJQ19GSUxFU19DSEtTVU0gPSAiZmlsZTovL0xJQ0VOU0U7bWQ1PTNkMThlYjBkMzc4Mjdi
-ODAzZTM2ZmIxMWMzMjQzZDg4IgogTElDRU5TRSA9ICJIUE5EIEFORCBIUE5ELXNlbGwtdmFyaWFu
-dCBBTkQgTUlUIEFORCBNSVQtb3Blbi1ncm91cCBBTkQgWDExIgogCiBERVBFTkRTID0gImZsZXgt
-bmF0aXZlIGJpc29uLW5hdGl2ZSIKQEAgLTExLDcgKzgxLDcgQEAgU1JDX1VSSSA9ICJnaXQ6Ly9n
-aXRodWIuY29tL3hrYmNvbW1vbi9saWJ4a2Jjb21tb247cHJvdG9jb2w9aHR0cHM7YnJhbmNoPXJl
-bGVhc2UKICAgICAgICAgICAgZmlsZTovLzAwMDEtdG9vbHMtRml4LWluZm8tb24tbWFjT1MucGF0
-Y2ggXAogICAgICAgICAgICAiCiAKLVNSQ1JFViA9ICJkMTQ0MmFhYTZiNjM1NTUxMTgyZTgzYzNi
-NTUwMzdmNGMxMThjOTYyIgorU1JDUkVWID0gIjBkNjJiOWRkMTU5OGZhZTYxYzc0MzI1MDFlZTAz
-ODQ0NmE0ZjljZjgiCiAKIGluaGVyaXQgbWVzb24gcGtnY29uZmlnIGJhc2gtY29tcGxldGlvbgog
-Ci0tIAoyLjQ3LjEKCg==
+Hello,
 
---===============6551669194206012723==
-Content-Type: text/plain; charset="utf-8"
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *bash-completion* to *2.19.0* has Succeeded.
+
+Next steps:
+    - apply the patch: git am 0001-bash-completion-upgrade-2.18.0-2.19.0.patch
+    - check the changes to upstream patches and summarize them in the commit message,
+    - compile an image that contains the package
+    - perform some basic sanity tests
+    - amend the patch and sign it off: git commit -s --reset-author --amend
+    - send it to the appropriate mailing list
+
+Alternatively, if you believe the recipe should not be upgraded at this time,
+you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
+automatic upgrades would no longer be attempted.
+
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
+
+Regards,
+The Upgrade Helper
+
+-- >8 --
+From 31a12012f324142d3fea98b793f5550fb66ff5e7 Mon Sep 17 00:00:00 2001
+From: Upgrade Helper <auh@yoctoproject.org>
+Date: Tue, 8 Dec 2026 05:49:35 +0000
+Subject: [PATCH] bash-completion: upgrade 2.18.0 -> 2.19.0
+
+## [2.19.0](https://github.com/scop/bash-completion/compare/2.18.0...2.19.0)
+(2026-12-05)
+
+### Features
+### Bug Fixes
+---
+ .../{bash-completion_2.18.0.bb => bash-completion_2.19.0.bb}    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-support/bash-completion/{bash-completion_2.18.0.bb => bash-completion_2.19.0.bb} (92%)
+
+diff --git a/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb b/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb
+similarity index 92%
+rename from meta/recipes-support/bash-completion/bash-completion_2.18.0.bb
+rename to meta/recipes-support/bash-completion/bash-completion_2.19.0.bb
+index c14681bc96..55ec126243 100644
+--- a/meta/recipes-support/bash-completion/bash-completion_2.18.0.bb
++++ b/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb
+@@ -14,7 +14,7 @@ SECTION = "console/utils"
+ 
+ SRC_URI = "${GITHUB_BASE_URI}/download/${PV}/${BPN}-${PV}.tar.xz"
+ 
+-SRC_URI[sha256sum] = "88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f"
++SRC_URI[sha256sum] = "2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f"
+ GITHUB_BASE_URI = "https://github.com/scop/bash-completion/releases"
+ 
+ PARALLEL_MAKE = ""
+-- 
+2.47.1
+
+
+--===============1563274638233435824==
+Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="libxkbcommon-changelog.txt"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-bGlieGtiY29tbW9uIFsxLjEzLjNdIOKAkyAyMDI2LTEyLTA3Cj09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT0KClsxLjEzLjNdOiBodHRwczovL2dpdGh1Yi5jb20veGtiY29tbW9uL2xp
-YnhrYmNvbW1vbi90cmVlL3hrYmNvbW1vbi0xLjEzLjMKIyMgQVBJCiMjIyBOZXcKLSBVcGRhdGVk
-IGtleXN5bXMgY2FzZSBtYXBwaW5ncyB0byBjb3ZlciBmdWxsIDxzdHJvbmc+W1VuaWNvZGUgMTgu
-MF08L3N0cm9uZz4uCltVbmljb2RlIDE4LjBdOiBodHRwczovL3d3dy51bmljb2RlLm9yZy92ZXJz
-aW9ucy9Vbmljb2RlMTguMC4wLwojIyMgRml4ZXMKCi0gRml4ZWQgdW5kZWZpbmVkIGJlaGF2aW9y
-IChzaWduZWQgaW50ZWdlciBvdmVyZmxvdykgaW4gdGhlIHJlZmVyZW5jZSBjb3VudGVycwogIG9m
-CiAgYHhrYl9jb250ZXh0YCwgYHhrYl9rZXltYXBgLCBgeGtiX3N0YXRlYCwgYHhrYl9jb21wb3Nl
-X3RhYmxlYCBhbmQKICBgeGtiX2NvbXBvc2Vfc3RhdGVgLgoKICBOb3RlIHRoYXQgaXQgaXMgdmVy
-eSB1bmxpa2VseSwgYmVjYXVzZSBpdCByZXF1aXJlcyBiaWxsaW9ucyBvZiByZWZlcmVuY2VzIHRv
-IGEKICBzaW5nbGUKICBvYmplY3QsIG9yIGEgYm9ndXMgc3RyZWFtIG9mIGtleSBldmVudHMgd2l0
-aCBiaWxsaW9ucyBvZiBwcmVzc2VzIGFuZCBubwogIHJlbGVhc2UuCiAgKFsjMTEzNl0oICkpCi0g
-Rml4ZWQgYSB1c2UtYWZ0ZXItZnJlZSB3aGVuIHRoZSByZWZlcmVuY2UgY291bnRlciBvZiBhbiBv
-YmplY3QgKndyYXBzIGFyb3VuZDoqCiAgYSByZWxlYXNlIGNvdWxkIGZyZWUgYW4gb2JqZWN0IHRo
-YXQgd2FzIHN0aWxsIHJlZmVyZW5jZWQuCiAgVGhlIGNvdW50ZXJzIG9mIGB4a2JfY29udGV4dGAs
-IGB4a2Jfa2V5bWFwYCwgYHhrYl9ybWx2b19idWlsZGVyYCwgYHhrYl9zdGF0ZWAsCiAgYHhrYl9j
-b21wb3NlX3RhYmxlYCwgYHhrYl9jb21wb3NlX3N0YXRlYCBhbmQgb2YgYWxsIGByeGtiXypgIG9i
-amVjdHMgYXJlIG5vdwogICpzYXR1cmF0aW5nKjogb25jZSBvbmUgcmVhY2hlcyBpdHMgbWF4aW11
-bSwgYCpfcmVmKClgIGFuZCBgKl91bnJlZigpYCBsZWF2ZSBpdAogIHVuY2hhbmdlZCwgc28gdGhl
-IG9iamVjdCBpcyBuZXZlciBmcmVlZCAoYSBib3VuZGVkIGxlYWspIGFuZCB0aGUgZXJyb3IKICBb
-WEtCLTAwNl0oQHJlZiBYS0ItMDA2KSBpcyBsb2dnZWQgb25jZS4KCiAgTm90ZSB0aGF0IGl0IGlz
-IHZlcnkgdW5saWtlbHksIGJlY2F1c2UgaXQgcmVxdWlyZXMgYmlsbGlvbnMgb2YgcmVmZXJlbmNl
-cyB0bwogIGEgc2luZ2xlIG9iamVjdC4KLSAqKnhrYnJlZ2lzdHJ5Kio6IGZpeGVkIHVzZS1hZnRl
-ci1mcmVlIHdoZW4gYSBjaGlsZCBvYmplY3QgKG1vZGVsLCBsYXlvdXQsCiAgb3B0aW9uLCBJU08g
-NjM5LzMxNjYgY29kZSkgb3V0bGl2ZWQgaXRzIGNvbnRleHQ6IGhvbGRpbmcgYSByZWZlcmVuY2Ug
-b24gYW55CiAgb2JqZWN0IG5vdyBrZWVwcyB0aGUgd2hvbGUgY29udGV4dCBhbGl2ZSB1bnRpbCBp
-dCBpcyByZWxlYXNlZC4gT2JqZWN0cyBhcmUKICBmcmVlZCB0b2dldGhlciB3aXRoIHRoZWlyIGNv
-bnRleHQsIG5ldmVyIGluZGl2aWR1YWxseS4KLSBGaXhlZCBVVEYtOCBkZWNvZGluZyBhY2NlcHRp
-bmcgaWxsLWZvcm1lZCBpbnB1dDogb3ZlcmxvbmcgZW5jb2RpbmdzIGFuZAogIGNvZGUgcG9pbnRz
-IGJleW9uZCBVKzEwRkZGRiBhcmUgbm93IHJlamVjdGVkLgoKIyMgQVBJCiMjIyBOZXcKIyMjIEZp
-eGVzCiMjIFRvb2xzCiMjIyBOZXcKIyMgQnVpbGQgc3lzdGVtCiMjIyBCcmVha2luZyBjaGFuZ2Vz
-Ci0gVXBkYXRlZCBrZXlzeW1zIGNhc2UgbWFwcGluZ3MgdG8gY292ZXIgZnVsbCA8c3Ryb25nPltV
-bmljb2RlIDE3LjBdPC9zdHJvbmc+LgpbVW5pY29kZSAxNy4wXTogaHR0cHM6Ly93d3cudW5pY29k
-ZS5vcmcvdmVyc2lvbnMvVW5pY29kZTE3LjAuMC8K
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion: FILELIST: added "/usr/share/bash-completion/completions-fallback/dockerfmt.bash /usr/share/bash-completion/completions-fallback/topgrade.bash /usr/share/bash-completion/completions-fallback/hermes.bash /usr/share/bash-completion/completions-fallback/awless.bash /usr/share/bash-completion/completions-fallback/go.bash /usr/share/bash-completion/completions-fallback/herdr.bash /usr/share/bash-completion/completions-fallback/sbx.bash /usr/share/bash-completion/completions-fallback/xh.bash /usr/share/bash-completion/completions-fallback/node.bash /usr/share/bash-completion/completions-fallback/nono.bash /usr/share/bash-completion/completions-fallback/pew.bash /usr/share/bash-completion/completions-fallback/taplo.bash /usr/share/bash-completion/completions-fallback/flutter.bash /usr/share/bash-completion/completions-fallback/pandoc.bash /usr/share/bash-completion/completions-fallback/pass-cli.bash /usr/share/bash-completion/com
+ pletions-fallback/aws.bash /usr/share/bash-completion/completions-fallback/zizmor.bash /usr/share/bash-completion/completions-fallback/pipx.bash /usr/share/bash-completion/completions-fallback/prek.bash /usr/share/bash-completion/completions-fallback/svu.bash"
 
---===============6551669194206012723==
+--===============1563274638233435824==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-dbg: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-dbg: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-dev: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-dev: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-doc: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-doc: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-extra: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-extra: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-locale: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-locale: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-src: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-src: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-staticdev: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion-staticdev: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion: FILELIST: added "/usr/share/bash-completion/completions-fallback/node.bash /usr/share/bash-completion/completions-fallback/nono.bash /usr/share/bash-completion/completions-fallback/herdr.bash /usr/share/bash-completion/completions-fallback/pew.bash /usr/share/bash-completion/completions-fallback/pass-cli.bash /usr/share/bash-completion/completions-fallback/taplo.bash /usr/share/bash-completion/completions-fallback/go.bash /usr/share/bash-completion/completions-fallback/hermes.bash /usr/share/bash-completion/completions-fallback/zizmor.bash /usr/share/bash-completion/completions-fallback/svu.bash /usr/share/bash-completion/completions-fallback/awless.bash /usr/share/bash-completion/completions-fallback/pandoc.bash /usr/share/bash-completion/completions-fallback/xh.bash /usr/share/bash-completion/completions-fallback/flutter.bash /usr/share/bash-completion/completions-fallback/prek.bash /usr/share/bash-completion/completion
+ s-fallback/pipx.bash /usr/share/bash-completion/completions-fallback/topgrade.bash /usr/share/bash-completion/completions-fallback/dockerfmt.bash /usr/share/bash-completion/completions-fallback/aws.bash /usr/share/bash-completion/completions-fallback/sbx.bash"
+packages/x86-64-v3-poky-linux/bash-completion/bash-completion: PKGSIZE changed from 1048173 to 1055330 (+1%)
+packages/x86-64-v3-poky-linux/bash-completion: PV changed from "2.18.0" to "2.19.0"
+packages/x86-64-v3-poky-linux/bash-completion: SRC_URI changed from "https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz" to "https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz"
+packages/x86-64-v3-poky-linux/bash-completion: PKGV changed from 2.18.0 [default] to 2.19.0 [default]
+
+--===============1563274638233435824==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-libxkbcommon-upgrade-1.13.2-1.13.3.patch"
+ filename="0001-bash-completion-upgrade-2.18.0-2.19.0.patch"
 
-RnJvbSAwY2JkMDljNGIwMjI1ZmUyNTU3NmY3OTc1ZWJhMmY1Mjk2MzIwNjUzIE1vbiBTZXAgMTcg
+RnJvbSAzMWExMjAxMmYzMjQxNDJkM2ZlYTk4Yjc5M2Y1NTUwZmI2NmZmNWU3IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFR1ZSwgOCBEZWMgMjAyNiAwNTozNDo0OCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGxp
-YnhrYmNvbW1vbjogdXBncmFkZSAxLjEzLjIgLT4gMS4xMy4zCk1JTUUtVmVyc2lvbjogMS4wCkNv
-bnRlbnQtVHlwZTogdGV4dC9wbGFpbjsgY2hhcnNldD1VVEYtOApDb250ZW50LVRyYW5zZmVyLUVu
-Y29kaW5nOiA4Yml0CgpsaWJ4a2Jjb21tb24gWzEuMTMuM10g4oCTIDIwMjYtMTItMDcKPT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKWzEuMTMuM106IGh0dHBzOi8vZ2l0aHViLmNv
-bS94a2Jjb21tb24vbGlieGtiY29tbW9uL3RyZWUveGtiY29tbW9uLTEuMTMuMwojIyBBUEkKIyMj
-IE5ldwotIFVwZGF0ZWQga2V5c3ltcyBjYXNlIG1hcHBpbmdzIHRvIGNvdmVyIGZ1bGwgPHN0cm9u
-Zz5bVW5pY29kZSAxOC4wXTwvc3Ryb25nPi4KW1VuaWNvZGUgMTguMF06IGh0dHBzOi8vd3d3LnVu
-aWNvZGUub3JnL3ZlcnNpb25zL1VuaWNvZGUxOC4wLjAvCiMjIyBGaXhlcwoKLSBGaXhlZCB1bmRl
-ZmluZWQgYmVoYXZpb3IgKHNpZ25lZCBpbnRlZ2VyIG92ZXJmbG93KSBpbiB0aGUgcmVmZXJlbmNl
-IGNvdW50ZXJzCiAgb2YKICBgeGtiX2NvbnRleHRgLCBgeGtiX2tleW1hcGAsIGB4a2Jfc3RhdGVg
-LCBgeGtiX2NvbXBvc2VfdGFibGVgIGFuZAogIGB4a2JfY29tcG9zZV9zdGF0ZWAuCgogIE5vdGUg
-dGhhdCBpdCBpcyB2ZXJ5IHVubGlrZWx5LCBiZWNhdXNlIGl0IHJlcXVpcmVzIGJpbGxpb25zIG9m
-IHJlZmVyZW5jZXMgdG8gYQogIHNpbmdsZQogIG9iamVjdCwgb3IgYSBib2d1cyBzdHJlYW0gb2Yg
-a2V5IGV2ZW50cyB3aXRoIGJpbGxpb25zIG9mIHByZXNzZXMgYW5kIG5vCiAgcmVsZWFzZS4KICAo
-WyMxMTM2XSggKSkKLSBGaXhlZCBhIHVzZS1hZnRlci1mcmVlIHdoZW4gdGhlIHJlZmVyZW5jZSBj
-b3VudGVyIG9mIGFuIG9iamVjdCAqd3JhcHMgYXJvdW5kOioKICBhIHJlbGVhc2UgY291bGQgZnJl
-ZSBhbiBvYmplY3QgdGhhdCB3YXMgc3RpbGwgcmVmZXJlbmNlZC4KICBUaGUgY291bnRlcnMgb2Yg
-YHhrYl9jb250ZXh0YCwgYHhrYl9rZXltYXBgLCBgeGtiX3JtbHZvX2J1aWxkZXJgLCBgeGtiX3N0
-YXRlYCwKICBgeGtiX2NvbXBvc2VfdGFibGVgLCBgeGtiX2NvbXBvc2Vfc3RhdGVgIGFuZCBvZiBh
-bGwgYHJ4a2JfKmAgb2JqZWN0cyBhcmUgbm93CiAgKnNhdHVyYXRpbmcqOiBvbmNlIG9uZSByZWFj
-aGVzIGl0cyBtYXhpbXVtLCBgKl9yZWYoKWAgYW5kIGAqX3VucmVmKClgIGxlYXZlIGl0CiAgdW5j
-aGFuZ2VkLCBzbyB0aGUgb2JqZWN0IGlzIG5ldmVyIGZyZWVkIChhIGJvdW5kZWQgbGVhaykgYW5k
-IHRoZSBlcnJvcgogIFtYS0ItMDA2XShAcmVmIFhLQi0wMDYpIGlzIGxvZ2dlZCBvbmNlLgoKICBO
-b3RlIHRoYXQgaXQgaXMgdmVyeSB1bmxpa2VseSwgYmVjYXVzZSBpdCByZXF1aXJlcyBiaWxsaW9u
-cyBvZiByZWZlcmVuY2VzIHRvCiAgYSBzaW5nbGUgb2JqZWN0LgotICoqeGticmVnaXN0cnkqKjog
-Zml4ZWQgdXNlLWFmdGVyLWZyZWUgd2hlbiBhIGNoaWxkIG9iamVjdCAobW9kZWwsIGxheW91dCwK
-ICBvcHRpb24sIElTTyA2MzkvMzE2NiBjb2RlKSBvdXRsaXZlZCBpdHMgY29udGV4dDogaG9sZGlu
-ZyBhIHJlZmVyZW5jZSBvbiBhbnkKICBvYmplY3Qgbm93IGtlZXBzIHRoZSB3aG9sZSBjb250ZXh0
-IGFsaXZlIHVudGlsIGl0IGlzIHJlbGVhc2VkLiBPYmplY3RzIGFyZQogIGZyZWVkIHRvZ2V0aGVy
-IHdpdGggdGhlaXIgY29udGV4dCwgbmV2ZXIgaW5kaXZpZHVhbGx5LgotIEZpeGVkIFVURi04IGRl
-Y29kaW5nIGFjY2VwdGluZyBpbGwtZm9ybWVkIGlucHV0OiBvdmVybG9uZyBlbmNvZGluZ3MgYW5k
-CiAgY29kZSBwb2ludHMgYmV5b25kIFUrMTBGRkZGIGFyZSBub3cgcmVqZWN0ZWQuCgojIyBBUEkK
-IyMjIE5ldwojIyMgRml4ZXMKIyMgVG9vbHMKIyMjIE5ldwojIyBCdWlsZCBzeXN0ZW0KIyMjIEJy
-ZWFraW5nIGNoYW5nZXMKLSBVcGRhdGVkIGtleXN5bXMgY2FzZSBtYXBwaW5ncyB0byBjb3ZlciBm
-dWxsIDxzdHJvbmc+W1VuaWNvZGUgMTcuMF08L3N0cm9uZz4uCltVbmljb2RlIDE3LjBdOiBodHRw
-czovL3d3dy51bmljb2RlLm9yZy92ZXJzaW9ucy9Vbmljb2RlMTcuMC4wLwotLS0KIC4uLm9tbW9u
-XzEuMTMuMi5iYiA9PiBsaWJ4a2Jjb21tb25fMS4xMy4zLmJifSB8IDc0ICsrKysrKysrKysrKysr
-KysrKy0KIDEgZmlsZSBjaGFuZ2VkLCA3MiBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQog
-cmVuYW1lIG1ldGEvcmVjaXBlcy1ncmFwaGljcy94b3JnLWxpYi97bGlieGtiY29tbW9uXzEuMTMu
-Mi5iYiA9PiBsaWJ4a2Jjb21tb25fMS4xMy4zLmJifSAoMzQlKQoKZGlmZiAtLWdpdCBhL21ldGEv
-cmVjaXBlcy1ncmFwaGljcy94b3JnLWxpYi9saWJ4a2Jjb21tb25fMS4xMy4yLmJiIGIvbWV0YS9y
-ZWNpcGVzLWdyYXBoaWNzL3hvcmctbGliL2xpYnhrYmNvbW1vbl8xLjEzLjMuYmIKc2ltaWxhcml0
-eSBpbmRleCAzNCUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3hvcmctbGliL2xp
-YnhrYmNvbW1vbl8xLjEzLjIuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1ncmFwaGljcy94b3Jn
-LWxpYi9saWJ4a2Jjb21tb25fMS4xMy4zLmJiCmluZGV4IDQ1ZTEzNTI3NjEuLjJjNDZiMDYyMmMg
-MTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy94b3JnLWxpYi9saWJ4a2Jjb21tb25f
-MS4xMy4yLmJiCisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy94b3JnLWxpYi9saWJ4a2Jjb21t
-b25fMS4xMy4zLmJiCkBAIC0xLDggKzEsNzggQEAKKyMgRklYTUU6IHRoZSBMSUNfRklMRVNfQ0hL
-U1VNIHZhbHVlcyBoYXZlIGJlZW4gdXBkYXRlZCBieSAnZGV2dG9vbCB1cGdyYWRlJy4KKyMgVGhl
-IGZvbGxvd2luZyBpcyB0aGUgZGlmZmVyZW5jZSBiZXR3ZWVuIHRoZSBvbGQgYW5kIHRoZSBuZXcg
-bGljZW5zZSB0ZXh0LgorIyBQbGVhc2UgdXBkYXRlIHRoZSBMSUNFTlNFIHZhbHVlIGlmIG5lZWRl
-ZCwgYW5kIHN1bW1hcml6ZSB0aGUgY2hhbmdlcyBpbgorIyB0aGUgY29tbWl0IG1lc3NhZ2Ugdmlh
-ICdMaWNlbnNlLVVwZGF0ZTonIHRhZy4KKyMgKGV4YW1wbGU6ICdMaWNlbnNlLVVwZGF0ZTogY29w
-eXJpZ2h0IHllYXJzIHVwZGF0ZWQuJykKKyMKKyMgVGhlIGNoYW5nZXM6CisjCisjIC0tLSBMSUNF
-TlNFCisjICsrKyBMSUNFTlNFCisjIEBAIC0xNCw2ICsxNCwyNyBAQAorIyAgZGlzdHJpYnV0ZWQg
-d2l0aCB0aGUgeGtiY29tbW9uIHNvdXJjZSBjb2RlLCBidXQgbm90IGluc3RhbGxlZCB0byB0aGUg
-c3lzdGVtLgorIyAgCisjICBCRUdJTk5JTkcgT0YgU09GVFdBUkUgQ09QWVJJR0hUL0xJQ0VOU0Ug
-U1RBVEVNRU5UUzoKKyMgKworIyArCisjICstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCisjICtTUERY
-IGZ1bGwgbmFtZTogSVNDIExpY2Vuc2UKKyMgK1NQRFggc2hvcnQgaWRlbnRpZmllcjogSVNDCisj
-ICtMaWNlbnNlIHRleHQ6CisjICsKKyMgK0NvcHlyaWdodCAyMDIzIEp1c3RpbmUgQWxleGFuZHJh
-IFJvYmVydHMgVHVubmV5CisjICsKKyMgK1Blcm1pc3Npb24gdG8gdXNlLCBjb3B5LCBtb2RpZnks
-IGFuZC9vciBkaXN0cmlidXRlIHRoaXMgc29mdHdhcmUgZm9yCisjICthbnkgcHVycG9zZSB3aXRo
-IG9yIHdpdGhvdXQgZmVlIGlzIGhlcmVieSBncmFudGVkLCBwcm92aWRlZCB0aGF0IHRoZQorIyAr
-YWJvdmUgY29weXJpZ2h0IG5vdGljZSBhbmQgdGhpcyBwZXJtaXNzaW9uIG5vdGljZSBhcHBlYXIg
-aW4gYWxsIGNvcGllcy4KKyMgKworIyArVEhFIFNPRlRXQVJFIElTIFBST1ZJREVEICJBUyBJUyIg
-QU5EIFRIRSBBVVRIT1IgRElTQ0xBSU1TIEFMTAorIyArV0FSUkFOVElFUyBXSVRIIFJFR0FSRCBU
-TyBUSElTIFNPRlRXQVJFIElOQ0xVRElORyBBTEwgSU1QTElFRAorIyArV0FSUkFOVElFUyBPRiBN
-RVJDSEFOVEFCSUxJVFkgQU5EIEZJVE5FU1MuIElOIE5PIEVWRU5UIFNIQUxMIFRIRQorIyArQVVU
-SE9SIEJFIExJQUJMRSBGT1IgQU5ZIFNQRUNJQUwsIERJUkVDVCwgSU5ESVJFQ1QsIE9SIENPTlNF
-UVVFTlRJQUwKKyMgK0RBTUFHRVMgT1IgQU5ZIERBTUFHRVMgV0hBVFNPRVZFUiBSRVNVTFRJTkcg
-RlJPTSBMT1NTIE9GIFVTRSwgREFUQSBPUgorIyArUFJPRklUUywgV0hFVEhFUiBJTiBBTiBBQ1RJ
-T04gT0YgQ09OVFJBQ1QsIE5FR0xJR0VOQ0UgT1IgT1RIRVIKKyMgK1RPUlRJT1VTIEFDVElPTiwg
-QVJJU0lORyBPVVQgT0YgT1IgSU4gQ09OTkVDVElPTiBXSVRIIFRIRSBVU0UgT1IKKyMgK1BFUkZP
-Uk1BTkNFIE9GIFRISVMgU09GVFdBUkUuCisjICAKKyMgIAorIyAgLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLQorIyBAQCAtMjYsMTMgKzQ3LDE2IEBACisjICBDb3B5cmlnaHQgwqkgMjAxMi0yMDE0LCAy
-MDIwLTIwMjIsIDIwMjUgUmFuIEJlbml0YSA8cmFuQHVudXNlZHZhci5jb20+CisjICBDb3B5cmln
-aHQgwqkgMjAxMC0yMDEyLCAyMDE2IEludGVsIENvcnBvcmF0aW9uCisjICBDb3B5cmlnaHQgwqkg
-MjAxMy0yMDE1LCAyMDE4LTIwMjAgUmVkIEhhdCwgSW5jLgorIyAtQ29weXJpZ2h0IMKpIDIwMjMt
-MjAyNCBQaWVycmUgTGUgTWFycmUgPGRldkB3aXNtaWxsLmV1PgorIyArQ29weXJpZ2h0IMKpIDIw
-MjMtMjAyNiBQaWVycmUgTGUgTWFycmUgPGRldkB3aXNtaWxsLmV1PgorIyAgQ29weXJpZ2h0IChj
-KSAxOTkxLCBPcmFjbGUgYW5kL29yIGl0cyBhZmZpbGlhdGVzLgorIyAgQ29weXJpZ2h0IMKpIDIw
-MDgtMjAxMSBLcmlzdGlhbiBIw7hnc2JlcmcKKyMgIENvcHlyaWdodCDCqSAyMDEwIEZyYW5jaXNj
-byBKZXJleiA8Y3Vycm9qZXJlekByaXNldXAubmV0PgorIyAgQ29weXJpZ2h0IMKpIDIwMTIgQ29s
-bGFib3JhLCBMdGQuCisjICBDb3B5cmlnaHQgwqkgMjAxNSBLYXp1bm9idSBLdXJpeWFtYSA8a2F6
-dW5vYnUua3VyaXlhbWFAbmlmdHkuY29tPgorIyAgQ29weXJpZ2h0IChDKSAyMDExIEpvc2VwaCBB
-ZGFtcyA8am9leWFkYW1zMy4xNDE1OUBnbWFpbC5jb20+CisjICtDb3B5cmlnaHQgKGMpIDIwMTQt
-MjAyMSBTdGV2ZW4gRy4gSm9obnNvbiwgSmlhaGFvIENoZW4sIFBldGVyIENvbGJlcmcsCisjICtU
-b255IEtlbG1hbiwgU2NvdHQgUC4gSm9uZXMsIGFuZCBvdGhlciBjb250cmlidXRvcnMuCisjICtD
-b3B5cmlnaHQgKGMpIDIwMDkgUHVibGljIFNvZnR3YXJlIEdyb3VwIGUuIFYuLCBCZXJsaW4sIEdl
-cm1hbnkKKyMgIAorIyAgUGVybWlzc2lvbiBpcyBoZXJlYnkgZ3JhbnRlZCwgZnJlZSBvZiBjaGFy
-Z2UsIHRvIGFueSBwZXJzb24gb2J0YWluaW5nIGEKKyMgIGNvcHkgb2YgdGhpcyBzb2Z0d2FyZSBh
-bmQgYXNzb2NpYXRlZCBkb2N1bWVudGF0aW9uIGZpbGVzICh0aGUgIlNvZnR3YXJlIiksCisjIEBA
-IC0xNDMsOCArMTY3LDggQEAKKyMgIAorIyAgCisjICAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCisj
-IC1TUERYIGZ1bGwgbmFtZTogPG5vbmU+CisjIC1TUERYIHNob3J0IGlkZW50aWZpZXI6IExpY2Vu
-c2VSZWYtZGlnaXRhbC1lcXVpcG1lbnQtY29ycG9yYXRpb24KKyMgK1NQRFggZnVsbCBuYW1lOiBI
-aXN0b3JpY2FsIFBlcm1pc3Npb24gTm90aWNlIGFuZCBEaXNjbGFpbWVyCisjICtTUERYIHNob3J0
-IGlkZW50aWZpZXI6IEhQTkQKKyMgIExpY2Vuc2UgdGV4dDoKKyMgIAorIyAgQ29weXJpZ2h0IDE5
-ODcsIDE5ODggYnkgRGlnaXRhbCBFcXVpcG1lbnQgQ29ycG9yYXRpb24sIE1heW5hcmQsIE1hc3Nh
-Y2h1c2V0dHMuCisjIAorIworCiBTVU1NQVJZID0gIkdlbmVyaWMgWEtCIGtleW1hcCBsaWJyYXJ5
-IgogREVTQ1JJUFRJT04gPSAibGlieGtiY29tbW9uIGlzIGEga2V5bWFwIGNvbXBpbGVyIGFuZCBz
-dXBwb3J0IGxpYnJhcnkgd2hpY2ggXAogcHJvY2Vzc2VzIGEgcmVkdWNlZCBzdWJzZXQgb2Yga2V5
-bWFwcyBhcyBkZWZpbmVkIGJ5IHRoZSBYS0Igc3BlY2lmaWNhdGlvbi4iCiBIT01FUEFHRSA9ICJo
-dHRwOi8vd3d3LnhrYmNvbW1vbi5vcmciCi1MSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNF
-TlNFO21kNT03MGVmZjMzMDUwYzU5ZjkwMGY1YjgzMjc1ZGNmMTIxMSIKK0xJQ19GSUxFU19DSEtT
-VU0gPSAiZmlsZTovL0xJQ0VOU0U7bWQ1PTNkMThlYjBkMzc4MjdiODAzZTM2ZmIxMWMzMjQzZDg4
-IgogTElDRU5TRSA9ICJIUE5EIEFORCBIUE5ELXNlbGwtdmFyaWFudCBBTkQgTUlUIEFORCBNSVQt
-b3Blbi1ncm91cCBBTkQgWDExIgogCiBERVBFTkRTID0gImZsZXgtbmF0aXZlIGJpc29uLW5hdGl2
-ZSIKQEAgLTExLDcgKzgxLDcgQEAgU1JDX1VSSSA9ICJnaXQ6Ly9naXRodWIuY29tL3hrYmNvbW1v
-bi9saWJ4a2Jjb21tb247cHJvdG9jb2w9aHR0cHM7YnJhbmNoPXJlbGVhc2UKICAgICAgICAgICAg
-ZmlsZTovLzAwMDEtdG9vbHMtRml4LWluZm8tb24tbWFjT1MucGF0Y2ggXAogICAgICAgICAgICAi
-CiAKLVNSQ1JFViA9ICJkMTQ0MmFhYTZiNjM1NTUxMTgyZTgzYzNiNTUwMzdmNGMxMThjOTYyIgor
-U1JDUkVWID0gIjBkNjJiOWRkMTU5OGZhZTYxYzc0MzI1MDFlZTAzODQ0NmE0ZjljZjgiCiAKIGlu
-aGVyaXQgbWVzb24gcGtnY29uZmlnIGJhc2gtY29tcGxldGlvbgogCi0tIAoyLjQ3LjEKCg==
+CkRhdGU6IFR1ZSwgOCBEZWMgMjAyNiAwNTo0OTozNSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGJh
+c2gtY29tcGxldGlvbjogdXBncmFkZSAyLjE4LjAgLT4gMi4xOS4wCgojIyBbMi4xOS4wXShodHRw
+czovL2dpdGh1Yi5jb20vc2NvcC9iYXNoLWNvbXBsZXRpb24vY29tcGFyZS8yLjE4LjAuLi4yLjE5
+LjApCigyMDI2LTEyLTA1KQoKIyMjIEZlYXR1cmVzCiMjIyBCdWcgRml4ZXMKLS0tCiAuLi4ve2Jh
+c2gtY29tcGxldGlvbl8yLjE4LjAuYmIgPT4gYmFzaC1jb21wbGV0aW9uXzIuMTkuMC5iYn0gICAg
+fCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJl
+bmFtZSBtZXRhL3JlY2lwZXMtc3VwcG9ydC9iYXNoLWNvbXBsZXRpb24ve2Jhc2gtY29tcGxldGlv
+bl8yLjE4LjAuYmIgPT4gYmFzaC1jb21wbGV0aW9uXzIuMTkuMC5iYn0gKDkyJSkKCmRpZmYgLS1n
+aXQgYS9tZXRhL3JlY2lwZXMtc3VwcG9ydC9iYXNoLWNvbXBsZXRpb24vYmFzaC1jb21wbGV0aW9u
+XzIuMTguMC5iYiBiL21ldGEvcmVjaXBlcy1zdXBwb3J0L2Jhc2gtY29tcGxldGlvbi9iYXNoLWNv
+bXBsZXRpb25fMi4xOS4wLmJiCnNpbWlsYXJpdHkgaW5kZXggOTIlCnJlbmFtZSBmcm9tIG1ldGEv
+cmVjaXBlcy1zdXBwb3J0L2Jhc2gtY29tcGxldGlvbi9iYXNoLWNvbXBsZXRpb25fMi4xOC4wLmJi
+CnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtc3VwcG9ydC9iYXNoLWNvbXBsZXRpb24vYmFzaC1jb21w
+bGV0aW9uXzIuMTkuMC5iYgppbmRleCBjMTQ2ODFiYzk2Li41NWVjMTI2MjQzIDEwMDY0NAotLS0g
+YS9tZXRhL3JlY2lwZXMtc3VwcG9ydC9iYXNoLWNvbXBsZXRpb24vYmFzaC1jb21wbGV0aW9uXzIu
+MTguMC5iYgorKysgYi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9iYXNoLWNvbXBsZXRpb24vYmFzaC1j
+b21wbGV0aW9uXzIuMTkuMC5iYgpAQCAtMTQsNyArMTQsNyBAQCBTRUNUSU9OID0gImNvbnNvbGUv
+dXRpbHMiCiAKIFNSQ19VUkkgPSAiJHtHSVRIVUJfQkFTRV9VUkl9L2Rvd25sb2FkLyR7UFZ9LyR7
+QlBOfS0ke1BWfS50YXIueHoiCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICI4OGJjZjg1MTI0Zjc3
+Zjc0ZjJmMmY4YmNkMTZhYzQzODJkODA3YTgyN2VkZTc0MmE2NDk0MGM3MTE2YWVhMzNmIgorU1JD
+X1VSSVtzaGEyNTZzdW1dID0gIjJjZDQxMDNmZWRiNWFiODAxZDVkY2VlNDVmZWNjODk0YTU0NTJh
+NzZjOWQ0OTg2MDM5NjkyYjJmODg5OTgyOWYiCiBHSVRIVUJfQkFTRV9VUkkgPSAiaHR0cHM6Ly9n
+aXRodWIuY29tL3Njb3AvYmFzaC1jb21wbGV0aW9uL3JlbGVhc2VzIgogCiBQQVJBTExFTF9NQUtF
+ID0gIiIKLS0gCjIuNDcuMQoK
 
---===============6551669194206012723==
+--===============1563274638233435824==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
+Content-Disposition: attachment; filename="bash-completion-changelog.txt"
 
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 963 .bb files complete (0 cached, 963 parsed). 2020 targets, 42 skipped, 0 masked, 0 errors.
-Removing 1 recipes from the qemux86_64 sysroot...done.
-Removing 1 recipes from the x86-64-v3 sysroot...done.
-NOTE: Resolving any missing task queue dependencies
+## [2.19.0](https://github.com/scop/bash-completion/compare/2.18.0...2.19.0)
+(2026-12-05)
 
-Build Configuration:
-BB_VERSION           = "2.20.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-980928436b9409973a78d99694d7f45d885d9415"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:980928436b9409973a78d99694d7f45d885d9415"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
+### Features
+### Bug Fixes
 
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 162 Local 149 Mirrors 0 Missed 13 Current 405 (91% match, 97% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Running setscene task 564 of 567 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/wayland/wayland_1.26.0.bb:do_populate_sysroot_setscene)
-NOTE: Running task 1174 of 1396 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_recipe_qa)
-NOTE: Running task 1259 of 1396 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_write_config)
-NOTE: Running task 1333 of 1396 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_create_recipe_spdx)
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_recipe_qa: Started
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_write_config: Started
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_create_recipe_spdx: Started
-NOTE: recipe wayland-native-1.26.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_write_config: Succeeded
-NOTE: recipe wayland-native-1.26.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 567 of 567 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/wayland/wayland_1.26.0.bb:do_recipe_qa_setscene)
-NOTE: recipe wayland-native-1.26.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe wayland-native-1.26.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Setscene tasks completed
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 1378 of 1396 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_fetch)
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_fetch: Started
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_fetch: Succeeded
-NOTE: Running task 1379 of 1396 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_unpack)
-NOTE: Running task 1380 of 1396 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_prepare_recipe_sysroot)
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_unpack: Started
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_unpack: Succeeded
-NOTE: Running task 1381 of 1396 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_patch)
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_patch: Started
-NOTE: recipe libxkbcommon-1.13.3-r0: task do_patch: Failed
-NOTE: Tasks Summary: Attempted 1381 tasks of which 1374 didn't need to be rerun and 1 failed.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261208053434.txt
-You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261208053434.txt [-s server]
-NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
-
-Summary: 1 task failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_patch
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/libxkbcommon/1.13.3/temp/log.do_patch.591546
-Summary: There was 1 ERROR message, returning a non-zero exit code.
-ERROR: libxkbcommon-1.13.3-r0 do_patch: Applying patch '/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon/0001-tools-Fix-info-on-macOS.patch' on target directory '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/libxkbcommon/1.13.3/sources/libxkbcommon-1.13.3'
-CmdError('quilt --quiltrc /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/libxkbcommon/1.13.3/recipe-sysroot-native/etc/quiltrc push', 1, 'stdout: Applying patch 0001-tools-Fix-info-on-macOS.patch
-patching file tools/info.c
-Hunk #1 FAILED at 86.
-1 out of 1 hunk FAILED -- rejects in file tools/info.c
-Patch 0001-tools-Fix-info-on-macOS.patch can be reverse-applied
-
-stderr: ')
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/libxkbcommon/1.13.3/temp/log.do_patch.591546
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/xorg-lib/libxkbcommon_1.13.3.bb:do_patch) failed with exit code '1'
-
---===============6551669194206012723==--
+--===============1563274638233435824==--
