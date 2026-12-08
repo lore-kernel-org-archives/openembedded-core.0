@@ -1,600 +1,232 @@
-Received: from aer-iport-1.cisco.com (aer-iport-1.cisco.com [173.38.203.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8970.1796722375186493431
+Received: from aer-iport-7.cisco.com (aer-iport-7.cisco.com [173.38.203.69])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8703.1796722379922006012
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 01:32:55 -0800
+ Tue, 08 Dec 2026 01:33:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=BGyko74F;
- spf=pass (domain: cisco.com, ip: 173.38.203.51, mailfrom: dkelaiya@cisco.com)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=TBZINkuc;
+ spf=pass (domain: cisco.com, ip: 173.38.203.69, mailfrom: dkelaiya@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=22110; q=dns/txt;
-  s=iport01; t=1796722375; x=1797931975;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=GKCxlLn/PEYoq7dF0TyWFPcdgSEQvFq+/UwJAT56VJs=;
-  b=BGyko74FbaVyZJIKEjkKvOcmEJfSjpRavqOijpmzF9vNkMWQOZsJjjX0
-   32zwMhAEYqsszXbu9yShLLXzDtdP3KTdWCGvEl8b4XhDT6p+ePuIyndZb
-   6DeagehWwpHnZu6FJfNJlNvgpp6AMqdDqONmWwYVeQBw6gE5C2j6nC/WY
-   Dnbewt6TXGteV6+ICFrRf0ZKKRkCMfFrnf8vu5dQd55mkwKG0SFoFlhX0
-   YcKcsIsV4AbV6OLcKlLUitfnCWochs24mQ7IRbAb/R5MGlWZ1MzZ1Ei3D
-   lsyMGfZxXtxyYxobZwOVU8/UZK4iUnkJgbtdsxiz/sdK494iZ+c/hURfl
+  d=cisco.com; i=@cisco.com; l=27725; q=dns/txt;
+  s=iport01; t=1796722380; x=1797931980;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=nNFizi6kukqnSPeylrp8WMVPys4gB2uLM39MUDyhd0g=;
+  b=TBZINkuckrtg+/+1ihCh4N01lijyHA6G7w3fWaWgGQRCayEQtlsqxL0z
+   dYkUIU0oe9ZH5no3V4pebE6upQGlePspcQw3vquSEjuXJyUSbQrH4ymET
+   ethWySGGEDeKVf5yEU7fiLLGPGZ4TJtY8dQnoryODkX7fWv6aJrYUF8Xq
+   UCZqH1DsoVUawhM0skVnUnzPilOicrTxYFDs0jAkuzk1gsrmnpcjfvKtx
+   sUiGScIARGk1zC2wGqj0F1rx3xuzdp6IFhGhW09RNHSdA1j3k3F4gKWrI
+   2tX16yxZAy6f1o1TdqYH053RTdWCgS5RMG0zhfLR4lahO4xKqS9BFa6wL
    w==;
-X-CSE-ConnectionGUID: yoeU86FDSoyKD3RC484l4Q==
-X-CSE-MsgGUID: N0UsBUStQCCtY+Q4mZJKSg==
-X-IPAS-Result: =?us-ascii?q?A0BJAgC+zRdr/85K/pBaHgEBCxIMggULgld1YENJA5ZKg?=
- =?us-ascii?q?RadFxSBag8BAQEPRA0EAQGFBY4mAiY0CQ4BAgQDAgMBAQEBAQEBAQEBAQEKA?=
- =?us-ascii?q?QEFAQEBAgEHBYEOE4ZPDZASAQIBHRgBGAEtLAMBAhYBAQFBHQEFIYMCAYJ0A?=
- =?us-ascii?q?xEGuXQbN4IsgQGDKQE/AgJAAVDbMwELFAGBOIVCiCddGAGEficbG4FygRWBO?=
- =?us-ascii?q?4E5doEFgTIqAgGBGA4gAVcJAgaFdgSCDRWBDIFUGAZkCYIVgxmGPhoCgUiDB?=
- =?us-ascii?q?oZtSIEeA1ksAVUTDQoLBwWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESgQNbg?=
- =?us-ascii?q?SsmXQEhgQaBdgKCUYIAAgFGQQ4HRVMJJUMSRyQiCBIJARMaLAqBGjU8CSY/F?=
- =?us-ascii?q?QxnCxoFYQgCDQxyORAwHCQvBRcmPBsHgQwnHRsXDgIoBhUhC4ELGgUHaBgNS?=
- =?us-ascii?q?BEsNxUZBD5uB5UbeIE2agcBPBwIAisBByIBAQSBAX0GMwILAQEEGJJ0BwqQF?=
- =?us-ascii?q?YIhgTWfXAoog3uMJY4Ohy0aM4VbpRiZCIs4glOVODRohGuBaDyBWXAVO4JnC?=
- =?us-ascii?q?RY0GQ+OLgsLgXiBaIMqXYI5EMgLJzICBAUyAQEHAgcOAwuBaJAAAiQCgVgBA?=
- =?us-ascii?q?Q?=
-IronPort-Data: A9a23:Gr1fk6Bp42uf5xVW/1biw5YqxClBgxIJ4kV8jS/XYbTApD9w1mMCy
- jBLXG2AO/qDZGane4xxYd++9EoP7cLWy982OVdlrnsFo1CmBibm6XV1Cm+qYkt+++WaFBoPA
- /02M4eGcYZsCC+G+39BC5C5xVFkz6aEW7HgP+DNPyF1VGdMRTwo4f5Zs7ZRbrVA357jUmthh
- fuo+5eBYQX9i2YtWo4pw/vrRC1H7ayaVAww5jTSVdgT1HfCmn8cCo4oJK3ZBxPQXolOE+emc
- P3Ixbe/83mx109F5gSNy+uTnuUiG9Y+DCDW4pZkc/HKbitq+kTe5p0G2M80Mi+7vdkmc+dZk
- 72hvbToIesg0zaldO41C3G0GAkmVUFKFSOuzXWX6aSuI0P6n3TE0vJjMRFoE6Ej/fdULTp03
- qBIdDRRV0XW7w626OrTpuhEj8k5ac2uN4QFtzQ4kHfSDO0tRtbIRKCiCd1whWtswJoTQbCBO
- 4xDMWQHgBfoO3WjPn8bC586lea5j1H0ciZTrxSeoq9fD237klErieCxaYO9ltqiY51ohWyln
- X7/1E/lM1IjaNmt6xm+/Sf57gPItWahMG4IL5W/7vNsjViZy2AfBRFTXlyhrNG9i1WiQJRYM
- 0ES9y8koKQ++UDtScPyNzWgqWOAlgYWUsBTHvd85AyTooLF5A+fAC4PSThOYdgOr8o3QTFs2
- EXhoj/yLTViqviRDHma7LrR9W70MikOJmhEbigBJecY3+TeTEgIpkqnZr5e/GSd17UZxRmYL
- +i2kRUD
-IronPort-HdrOrdr: A9a23:Avl7HKioD7+N6YKQif8Pu8j8cnBQXuwji2hC6mlwRA09TyVXra
- +TdZMgpHrJYVkqOU3I9ersBEDiewK/yXcK2+ks1N6ZNWGM0ldAR7sN0WKN+VHd8lXFh41g/J
- YlVbRiA9vtClU/p8P77A6kV+sE+rC8gcSVbSO09QYKcemsAJsQiDtENg==
-X-Talos-CUID: =?us-ascii?q?9a23=3Ao9VzGWn0lm+44EQ+ZEeGbQGwZaLXOWzawUqAfWG?=
- =?us-ascii?q?UMmF4a5HOc3TMqP9gz/M7zg=3D=3D?=
-X-Talos-MUID: =?us-ascii?q?9a23=3AaqSYTw7VV+PX9uDB/fn7xS5XxoxOu5m1In02jaw?=
- =?us-ascii?q?tkNW1dhUsPgW/rw+4F9o=3D?=
+X-CSE-ConnectionGUID: UlVJr1jOQh+4pASs8Gcs/Q==
+X-CSE-MsgGUID: 8S6g6NAXQbqmxO8NzVUvVA==
+X-IPAS-Result: =?us-ascii?q?A0BJAgBBzhdr/8xK/pBaHgEBCxIMggULghg/dWBDSZZNA?=
+ =?us-ascii?q?4ETnReBfg8BAQEPRA0EAQGFBQKOJAImNAkOAQIEAwIDAQEBAQEBAQEBAQEBC?=
+ =?us-ascii?q?gEBBQEBAQIBBwWBDhOGTw2QEgECAQMaDQsBGAEtEBwDAQIvKxoJCBmDAgGCd?=
+ =?us-ascii?q?AMRBrl0GzeBeTOBAYMpAT8CAkABUNZbhFgBCxQBgTiFQognXRgBhH4nGxuBc?=
+ =?us-ascii?q?oEVgTuBOXaBBYFcAgGBNxCGXgSCIoEMgVQYBmSMDwKBSIlzSIEeA1ksAVUTD?=
+ =?us-ascii?q?QoLBwWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESgQNbgSsmXQEhgQaBdgKCU?=
+ =?us-ascii?q?YIAAgFGQQ4HRVMJJUMSRyQiCBIJARMaLAqBGjU8CSY/FQxnCxoFYQgCDQxyO?=
+ =?us-ascii?q?RAwHCQvBRcmPBsHgQwnHRsXDgIoBhUhC4ELGgUHaBgNSBEsNxUZBD5uB5Ube?=
+ =?us-ascii?q?IIgBQIBFSckIA0BKQEBF4EEOi0BBRcICgkDCwYQCJMFkBWCIaERCiiDe4wll?=
+ =?us-ascii?q?TsaM4QEgVeSQ5JVC5h9jguVbBtNhGuBaDyBUwZwFTuCZwkWNBkPjisDCwuBF?=
+ =?us-ascii?q?AECBVyBaIZAyBsnMgIJMgEBBwIHDgMLgWiQAQEmB4FRAQE?=
+IronPort-Data: A9a23:XTlJjKK8eU81o6VIFE+RrpQlxSXFcZb7ZxGr2PjKsXjdYENShTUEy
+ GQdCm/UPKvcYTf9f9BybInkpk4P6JLRztZqSAsd+CA2RRqmiyZq6fd1j6vUF3nPRiEWZBs/t
+ 63yUvGZcoZpCCea9k3wWlTYhSEU/bmSQbbhA/LzNCl0RAt1IA8skhsLd9QR2uaEuvDnRVnc0
+ T/Oi5eHYgH8gWYkajt8B5+r8XuDgtyj4Fv0gXRmDRx7lAe2v2UYCpsZOZawIxPQKqFIHvS3T
+ vr017qw+GXU5X8FUrtJRZ6iLyXm6paLVeS/oiI+t5qK23CulQRuukoPD8fwXG8M49m/c3+d/
+ /0W3XC4YV9B0qQhA43xWTEAe811FfUuFLMqvRFTvOTLp3AqfUcAzN1TCH8UJ9Qa3d93Qj1W3
+ McDeB8GdVe60rfeLLKTEoGAh+wqIdOuOMYUvWttiGmCS/0nWpvEBa7N4Le03h9p2pwIR6uCI
+ ZVFL2A3MHwsYDUXUrsTIJ49keOhh2j2WzZZs1mS46Ew5gA/ySQvjem3YYeEKrRmQ+0FpRiX+
+ ETvz13zGxQKE4y52wS47EyF07qncSTTHdh6+KeD3vlyjVuew2YeBBEbWR6wpuO0okq/QM5Eb
+ UsM9ywjqKI/+ECmQp/6RRLQiGaNoxo0Q9BZCe438keBx7S8yxeeD24CCDVGbtMvsOctQD0u2
+ xmHhbvU6SdHubCPDHbY/bCOoHbqYm4eLHQJYmkPSg5tD8TfnbzfRynnFr5LeJNZRPWpcd0s6
+ 1hmdBQDuog=
+IronPort-HdrOrdr: A9a23:EbUnU6lyrUm2gBaj45wNE5XTTnjpDfIO3DAbv31ZSRFFG/FwWf
+ rAoB19726StN9/YhAdcLy7VZVoBEmsl6KdgrNhWYtKIjOHhILAFugLhuHfKn/bakjDH4Vmu5
+ uIHZITNDSJNykYse/KpC+lDt0n3N6LtIqshevY0jNRaDsCUdAH0++8YTzranGfg2J9dOMEKK
+ Y=
+X-Talos-CUID: 9a23:mwIuvG8wCJP2jGFWP8GVv3MQJOI/K3/69XeTf1eRMn05Z7aODmbFrQ==
+X-Talos-MUID: 9a23:17vOmApNx7z5r40Vd6Yez2FZasg2xY2eMUoUlIUh6++WCxFuBR7I2Q==
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.29,85,1794873600"; 
-   d="scan'208";a="65210411"
-Received: from aer-l-core-05.cisco.com ([144.254.74.206])
-  by aer-iport-1.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 08 Dec 2026 09:32:52 +0000
+   d="scan'208";a="65929598"
+Received: from aer-l-core-03.cisco.com ([144.254.74.204])
+  by aer-iport-7.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 08 Dec 2026 09:32:52 +0000
 Received: from sjc-ads-5675.cisco.com (sjc-ads-5675.cisco.com [10.28.88.189])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by aer-l-core-05.cisco.com (Postfix) with ESMTPS id 46F5B180008E0;
+	by aer-l-core-03.cisco.com (Postfix) with ESMTPS id 6139E180006DC;
 	Tue,  8 Dec 2026 09:32:52 +0000 (GMT)
 Received: by sjc-ads-5675.cisco.com (Postfix, from userid 1887444)
-	id C710ECC1611; Tue,  8 Dec 2026 01:32:50 -0800 (PST)
+	id F2618CBF202; Tue,  8 Dec 2026 01:32:50 -0800 (PST)
 From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
 To: openembedded-core@lists.openembedded.org
 Cc: yoann.congal@smile.fr,
 	paul@pbarker.dev,
 	Darsh Kelaiya <dkelaiya@cisco.com>
-Subject: [OE-core][wrynose][PATCH v3 1/3] curl: fix CVE-2026-8926
-Date: Tue,  8 Dec 2026 01:32:45 -0800
-Message-Id: <20261208093247.906636-1-dkelaiya@cisco.com>
+Subject: [OE-core][wrynose][PATCH v3 3/3] curl: fix CVE-2026-80255
+Date: Tue,  8 Dec 2026 01:32:47 -0800
+Message-Id: <20261208093247.906636-3-dkelaiya@cisco.com>
 X-Mailer: git-send-email 2.35.6
+In-Reply-To: <20261208093247.906636-1-dkelaiya@cisco.com>
+References: <20261208093247.906636-1-dkelaiya@cisco.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-5675.cisco.com [10.28.88.189];TLSv1.3;TLS_AES_256_GCM_SHA384;256
 X-Outbound-SMTP-Client: 10.28.88.189, sjc-ads-5675.cisco.com
-X-Outbound-Node: aer-l-core-05.cisco.com
+X-Outbound-Node: aer-l-core-03.cisco.com
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 09:33:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252248
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 09:33:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252249
 Content-Type: text/plain; charset="utf-8"
 
 From: Darsh Kelaiya <dkelaiya@cisco.com>
 
-Backport the upstream fix [1] for [2] to curl 8.19.0.
+Backport the TAB-handling fix [1] for [2] to curl 8.19.0, with the
+complete parser refactor [3] and preceding TAB-value correction [4].
 
-Include entry-selection changes and extended test 685 from [4].
-Keep password-only entries valid for a user supplied in the URL,
-while rejecting passwords tied to a different login. Reset login
-matching state when changing entries.
+Keep upstream's extracted parsing helpers and per-attribute validation,
+including its combined cookie name/value length limit. Extend test1151
+to cover the changed individual-field and combined-length boundaries.
 
-Include upstream follow-up [3] to cover URL users absent from the
-netrc file, with regression test 1646.
+Retain test2885's malformed-attribute and ordinary Secure controls. Run
+it over HTTP localhost, which curl treats as a secure cookie context,
+so the existing ptest package can execute it without HTTPS helpers.
 
-Select the final login and password at the end of each machine entry.
-Extend tests/data/test1304 and tests/unit/unit1304.c for both
-credential orders, replaced logins, account values and macros.
-Document the retained parser API and test harness separately from
-upstream's lexer/scanner rewrite. Preserve generic password-only
-entries and the old blank-password API.
-
-Configure a separate static build for the ptest unit runner and
-install it under tests/unit. curl disables unit tests for shared
-cross builds; this supplies unit1304 without changing production
-libcurl's shared-library configuration.
-
-[1] https://github.com/curl/curl/commit/4ae1d7cc2643e4773a136395f12bc02fc6867854
-[2] https://curl.se/docs/CVE-2026-8926.html
-[3] https://github.com/curl/curl/commit/7ca5f939c8403db7ede21e2ccb805a65d3329ef8
-[4] https://github.com/curl/curl/commit/a327a5bdedfad6b486bca4e0a1a4fdac9ab298ca
+[1] https://github.com/curl/curl/commit/4f6aa41a0145e930e766775dbe860883d350aa0a
+[2] https://curl.se/docs/CVE-2026-80255.html
+[3] https://github.com/curl/curl/commit/67300814294ab0aa311b8568b460619ecc522949
+[4] https://github.com/curl/curl/commit/8e8bdd36048c146fe843d8948a912fbd398d1c5d
 
 Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 ---
 Changes in v3:
-- Build libcurlu and the unit runner in a separate static ptest build.
-- Install tests/unit/units so test1304 is available to target ptest.
-- Reuse the target configure options and site cache for that build.
+- Carry the complete upstream parser refactor instead of selected hunks.
+- Keep upstream's combined name/value limit and extend test1151 for
+  the individual and combined length boundaries.
+- Run test2885 over HTTP localhost using curl's secure-context rule,
+  so ptest needs no HTTPS helper or certificate fixtures.
 - Refresh recipe context after the current Wrynose fixes.
 ---
- .../curl/curl/CVE-2026-8926-dependent.patch   | 139 ++++++++++
- .../curl/curl/CVE-2026-8926_p1.patch          | 257 ++++++++++++++++++
- .../curl/curl/CVE-2026-8926_p2.patch          |  83 ++++++
- meta/recipes-support/curl/curl_8.19.0.bb      |  23 ++
- 4 files changed, 502 insertions(+)
- create mode 100644 meta/recipes-support/curl/curl/CVE-2026-8926-dependent.patch
- create mode 100644 meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch
- create mode 100644 meta/recipes-support/curl/curl/CVE-2026-8926_p2.patch
+ .../curl/CVE-2026-80255-dependent_p1.patch    | 141 +++++
+ .../curl/CVE-2026-80255-dependent_p2.patch    | 510 ++++++++++++++++++
+ .../curl/curl/CVE-2026-80255.patch            | 116 ++++
+ meta/recipes-support/curl/curl_8.19.0.bb      |   3 +
+ 4 files changed, 770 insertions(+)
+ create mode 100644 meta/recipes-support/curl/curl/CVE-2026-80255-dependent_p1.patch
+ create mode 100644 meta/recipes-support/curl/curl/CVE-2026-80255-dependent_p2.patch
+ create mode 100644 meta/recipes-support/curl/curl/CVE-2026-80255.patch
 
-diff --git a/meta/recipes-support/curl/curl/CVE-2026-8926-dependent.patch b/meta/recipes-support/curl/curl/CVE-2026-8926-dependent.patch
+diff --git a/meta/recipes-support/curl/curl/CVE-2026-80255-dependent_p1.patch b/meta/recipes-support/curl/curl/CVE-2026-80255-dependent_p1.patch
 new file mode 100644
-index 0000000000..f497ce4bdf
+index 0000000000..317e62bbd7
 --- /dev/null
-+++ b/meta/recipes-support/curl/curl/CVE-2026-8926-dependent.patch
-@@ -0,0 +1,139 @@
-+From a327a5bdedfad6b486bca4e0a1a4fdac9ab298ca Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-support/curl/curl/CVE-2026-80255-dependent_p1.patch
+@@ -0,0 +1,141 @@
++From 8e8bdd36048c146fe843d8948a912fbd398d1c5d Mon Sep 17 00:00:00 2001
 +From: Daniel Stenberg <daniel@haxx.se>
-+Date: Mon, 9 Mar 2026 08:38:14 +0100
-+Subject: [PATCH] netrc: refactor into smaller sub functions
++Date: Wed, 1 Apr 2026 08:09:47 +0200
++Subject: [PATCH] cookie: fix rejection when tabs in value
 +
-+Fixes #20950 - test 685 is extended for this
-+Closes #20932
++A previous refactor changed the TAB check so that the octet could be
++accepted in the 'path', which would cause an invalid line in the saved
++cookie file so not possible to read the cookie back. Not terrible
++because the path cannot contain a raw tab anyway so it would never match
++anyway.
 +
-+CVE: CVE-2026-8926
-+Upstream-Status: Backport [https://github.com/curl/curl/commit/a327a5bdedfad6b486bca4e0a1a4fdac9ab298ca]
++Add test 1685 to verify
++
++Reported-by: Izan on hackerone
++
++Closes #21185
++
++CVE: CVE-2026-80255
++Upstream-Status: Backport [https://github.com/curl/curl/commit/8e8bdd36048c146fe843d8948a912fbd398d1c5d]
 +
 +Backport Changes:
-+- Kept the curl 8.19.0 parser and login/password API instead of
-+  extracting netrc_state, token, state, and finalization helpers.
-+- Applied the password-presence check, generic-entry selection and
-+  entry-state resets in the existing parser, without the helper moves.
-+- Omitted netrc_finalize's password-return comment because the CVE
-+  fix must reject entries with an explicitly mismatched login.
++- Registered test 1685 in the older curl 8.19.0 test-list row.
 +
 +Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 +---
-+ docs/cmdline-opts/netrc.md         | 12 ++++++++++--
-+ docs/libcurl/opts/CURLOPT_NETRC.md |  5 +++++
-+ lib/netrc.c                        | 17 ++++++++++++++---
-+ tests/data/test685                 |  4 +++-
-+ 4 files changed, 32 insertions(+), 6 deletions(-)
-+
-+diff --git a/docs/cmdline-opts/netrc.md b/docs/cmdline-opts/netrc.md
-+index 72b5ff9..03a7ed6 100644
-+--- a/docs/cmdline-opts/netrc.md
-++++ b/docs/cmdline-opts/netrc.md
-+@@ -35,10 +35,18 @@ On Windows two filenames in the home directory are checked: *.netrc* and
-+ *_netrc*, preferring the former. Older versions on Windows checked for
-+ *_netrc* only.
-+ 
-+-A quick and simple example of how to setup a *.netrc* to allow curl to FTP to
-+-the machine host.example.com with username 'myself' and password 'secret'
-++A quick and simple example of how to setup a *.netrc* to allow curl to access
-++the machine host.example.com with username `myself` and password `secret`
-+ could look similar to:
-+ 
-+     machine host.example.com
-+     login myself
-+     password secret
-++
-++curl also supports the `default` keyword. This is the same as machine name
-++except that default matches any name. There can be only one `default` token,
-++and it must be after all machine tokens.
-++
-++When providing a username in the URL and a *.netrc* file, curl looks for the
-++password for that specific user for the given host if such an entry appears in
-++the file before a "generic" `machine` entry without `login` specified.
-+diff --git a/docs/libcurl/opts/CURLOPT_NETRC.md b/docs/libcurl/opts/CURLOPT_NETRC.md
-+index 65d87cf..1e3dbb1 100644
-+--- a/docs/libcurl/opts/CURLOPT_NETRC.md
-++++ b/docs/libcurl/opts/CURLOPT_NETRC.md
-+@@ -50,6 +50,11 @@ and similar things are not supported).
-+ The netrc file provides credentials for a hostname independent of which
-+ protocol and port number that are used.
-+ 
-++When providing a username in the URL and a *.netrc* file, libcurl looks for
-++and uses the password for that specific user for the given host if such an
-++entry appears in the file before a "generic" `machine` entry without `login`
-++specified.
-++
-+ libcurl does not verify that the file has the correct properties set (as the
-+ standard Unix ftp client does). It should only be readable by user.
-+ 
-+diff --git a/lib/netrc.c b/lib/netrc.c
-+index 1073cc5..5eb0c84 100644
-+--- a/lib/netrc.c
-++++ b/lib/netrc.c
-+@@ -289,8 +289,7 @@ static NETRCcode parsenetrc(struct store_netrc *store,
-+             retcode = NETRC_OUT_OF_MEMORY; /* allocation failed */
-+             goto out;
-+           }
-+-          if(!specific_login || our_login)
-+-            found |= FOUND_PASSWORD;
-++          found |= FOUND_PASSWORD;
-+           keyword = NONE;
-+         }
-+         else if(curl_strequal("login", tok))
-+@@ -299,13 +298,22 @@ static NETRCcode parsenetrc(struct store_netrc *store,
-+           keyword = PASSWORD;
-+         else if(curl_strequal("machine", tok)) {
-+           /* a new machine here */
-+-          if(found & FOUND_PASSWORD) {
-++          if(found & FOUND_PASSWORD &&
-++             /* a password was provided for this host */
-++
-++             ((!specific_login || our_login) ||
-++              /* either there was no specific login to search for, or this
-++                 is the specific one we wanted */
-++              (specific_login && !(found & FOUND_LOGIN)))) {
-++            /* or we look for a specific login, but that was not specified */
-++
-+             done = TRUE;
-+             break;
-+           }
-+           state = HOSTFOUND;
-+           keyword = NONE;
-+           found = 0;
-++          our_login = FALSE;
-+           Curl_safefree(password);
-+           if(!specific_login)
-+             Curl_safefree(login);
-+@@ -313,6 +321,9 @@ static NETRCcode parsenetrc(struct store_netrc *store,
-+         else if(curl_strequal("default", tok)) {
-+           state = HOSTVALID;
-+           retcode = NETRC_OK; /* we did find our host */
-++          keyword = NONE;
-++          found = 0;
-++          our_login = FALSE;
-+           Curl_safefree(password);
-+           if(!specific_login)
-+             Curl_safefree(login);
-+diff --git a/tests/data/test685 b/tests/data/test685
-+index a069ff8..5346cd1 100644
-+--- a/tests/data/test685
-++++ b/tests/data/test685
-+@@ -26,13 +26,15 @@ Connection: close
-+ http
-+ </server>
-+ <name>
-+-netrc with no login - provided user
-++netrc with no login - but provided user in URL
-+ </name>
-+ <command>
-+ --netrc-optional --netrc-file %LOGDIR/netrc%TESTNUMBER http://user@%HOSTIP:%HTTPPORT/
-+ </command>
-+ <file name="%LOGDIR/netrc%TESTNUMBER" >
-++machine %HOSTIP password firstthis login unknown
-+ machine %HOSTIP password 5up3r53cr37
-++machine %HOSTIP password d1ff3r3nt login anotherone
-+ </file>
-+ </client>
-+ 
-+-- 
-+2.35.6
-diff --git a/meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch b/meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch
-new file mode 100644
-index 0000000000..4f187cf472
---- /dev/null
-+++ b/meta/recipes-support/curl/curl/CVE-2026-8926_p1.patch
-@@ -0,0 +1,257 @@
-+From 4ae1d7cc2643e4773a136395f12bc02fc6867854 Mon Sep 17 00:00:00 2001
-+From: Stefan Eissing <stefan@eissing.org>
-+Date: Fri, 15 May 2026 11:45:49 +0200
-+Subject: [PATCH] netrc: scanner refactor
-+
-+Refactor the netrc scanner. Add test case for checking that the last
-+matched machine with unmatched login does not return the password as
-+success (unit1304).
-+
-+Closes #21624
-+
-+CVE: CVE-2026-8926
-+Upstream-Status: Backport [https://github.com/curl/curl/commit/4ae1d7cc2643e4773a136395f12bc02fc6867854]
-+
-+Backport Changes:
-+- Kept curl 8.19.0's parsenetrc() state machine and tokenizer;
-+  applied the selection rules from upstream netrc_scan_end_entry()
-+  without importing the lexer/scanner replacement.
-+- Kept Curl_parsenetrc() and its char **loginp / char **passwordp
-+  interface. Omitted the netrc.h and url.c API/credential plumbing
-+  changes for Curl_netrc_scan() and Curl_creds.
-+- Kept the existing file-loading helpers; omitted upstream's grammar
-+  documentation, debug tracing and helper reordering.
-+- In the old parser, replaced the early login/password return with
-+  selection at machine, default, macdef and EOF boundaries. Reject
-+  an explicitly mismatched final login; keep password-only entries.
-+- Retained the old API's blank-password result for a matching login
-+  without a password, rather than importing Curl_creds handling.
-+- Consume account values and skip macro-body lines in the retained
-+  tokenizer instead of using upstream's literal-token/macro helpers.
-+- Adapted tests/unit/unit1304.c to the old API. Kept
-+  UNITTEST_BEGIN_SIMPLE and string cleanup instead of upstream's
-+  easy-handle setup. Retained the old assertion style and substring/
-+  superstring inputs. Updated the three unmatched-login results and
-+  ported the final host/unmatched-login regression.
-+- Extended the existing tests/data/test1304 fixture, which upstream
-+  does not modify, and added unit1304 assertions for both credential
-+  orders, replaced logins, account values and macro bodies.
-+
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
-+ lib/netrc.c           | 53 +++++++++++++++++++++++++--------------------------
-+ tests/data/test1304   |  8 ++++++++
-+ tests/unit/unit1304.c | 52 +++++++++++++++++++++++++++++++++++++++++++++++---
-+ 3 files changed, 83 insertions(+), 30 deletions(-)
-+
-+diff --git a/lib/netrc.c b/lib/netrc.c
-+index 5eb0c84..9f97781 100644
-+--- a/lib/netrc.c
-++++ b/lib/netrc.c
-+@@ -53,7 +53,8 @@ enum host_lookup_state {
-+ enum found_state {
-+   NONE,
-+   LOGIN,
-+-  PASSWORD
-++  PASSWORD,
-++  ACCOUNT
-+ };
-+ 
-+ #define FOUND_LOGIN    1
-+@@ -148,6 +149,8 @@ static NETRCcode parsenetrc(struct store_netrc *store,
-+       if(state == MACDEF) {
-+         if((*tok == '\n') || (*tok == '\r'))
-+           state = NOTHING; /* end of macro definition */
-++        /* Macro contents are not netrc tokens. */
-++        break;
-+       }
-+ 
-+       if(!*tok || (*tok == '\n'))
-+@@ -292,35 +295,32 @@ static NETRCcode parsenetrc(struct store_netrc *store,
-+           found |= FOUND_PASSWORD;
-+           keyword = NONE;
-+         }
-++        else if(keyword == ACCOUNT)
-++          keyword = NONE; /* Ignore the account value. */
-++        else if(curl_strequal("account", tok))
-++          keyword = ACCOUNT;
-+         else if(curl_strequal("login", tok))
-+           keyword = LOGIN;
-+         else if(curl_strequal("password", tok))
-+           keyword = PASSWORD;
-+-        else if(curl_strequal("machine", tok)) {
-+-          /* a new machine here */
-+-          if(found & FOUND_PASSWORD &&
-+-             /* a password was provided for this host */
-+-
-+-             ((!specific_login || our_login) ||
-+-              /* either there was no specific login to search for, or this
-+-                 is the specific one we wanted */
-+-              (specific_login && !(found & FOUND_LOGIN)))) {
-+-            /* or we look for a specific login, but that was not specified */
-+-
-++        else if(curl_strequal("machine", tok) ||
-++                curl_strequal("default", tok) ||
-++                curl_strequal("macdef", tok)) {
-++          /* Select credentials only after reading the whole entry. */
-++          if((found & FOUND_PASSWORD) &&
-++             (!specific_login || our_login ||
-++              !(found & FOUND_LOGIN))) {
-+             done = TRUE;
-+             break;
-+           }
-+-          state = HOSTFOUND;
-+-          keyword = NONE;
-+-          found = 0;
-+-          our_login = FALSE;
-+-          Curl_safefree(password);
-+-          if(!specific_login)
-+-            Curl_safefree(login);
-+-        }
-+-        else if(curl_strequal("default", tok)) {
-+-          state = HOSTVALID;
-+-          retcode = NETRC_OK; /* we did find our host */
-++          if(curl_strequal("machine", tok))
-++            state = HOSTFOUND;
-++          else if(curl_strequal("default", tok)) {
-++            state = HOSTVALID;
-++            retcode = NETRC_OK;
-++          }
-++          else
-++            state = MACDEF;
-+           keyword = NONE;
-+           found = 0;
-+           our_login = FALSE;
-+@@ -328,10 +328,6 @@ static NETRCcode parsenetrc(struct store_netrc *store,
-+           if(!specific_login)
-+             Curl_safefree(login);
-+         }
-+-        if((found == (FOUND_PASSWORD | FOUND_LOGIN)) && our_login) {
-+-          done = TRUE;
-+-          break;
-+-        }
-+         break;
-+       } /* switch (state) */
-+       tok = ++tok_end;
-+@@ -349,6 +345,9 @@ static NETRCcode parsenetrc(struct store_netrc *store,
-+ 
-+ out:
-+   curlx_dyn_free(&token);
-++  if(!retcode && specific_login && !our_login &&
-++     ((found & FOUND_LOGIN) || !password))
-++    retcode = NETRC_NO_MATCH;
-+   if(!retcode) {
-+     if(!password && our_login) {
-+       /* success without a password, set a blank one */
-+diff --git a/tests/data/test1304 b/tests/data/test1304
-+index 35f2a54..638a7d8 100644
-+--- a/tests/data/test1304
-++++ b/tests/data/test1304
-+@@ -21,6 +21,14 @@ netrc parsing unit tests
-+ </command>
-+ <file name="%LOGDIR/netrc%TESTNUMBER">
-+ machine example.com login admin password passwd
-++machine multi.example.com login alice password p1 login bob password p2
-++machine order.example.com login alice password p1 password p2 login bob
-++machine account.example.com login bob password p2 account login
-++machine macro.example.com login alice password p1
-++macdef boot
-++login bob password wrong
-++
-++machine macro.example.com login bob password p2
-+ machine curl.example.com login none password none
-+ </file>
-+ </client>
-+diff --git a/tests/unit/unit1304.c b/tests/unit/unit1304.c
-+index 231ddd4..5287061 100644
-+--- a/tests/unit/unit1304.c
-++++ b/tests/unit/unit1304.c
-+@@ -37,6 +37,11 @@ static CURLcode test_unit1304(const char *arg)
-+ {
-+   char *login = NULL;
-+   char *password = NULL;
-++  size_t i;
-++  static const char * const hosts[] = {
-++    "multi.example.com", "order.example.com",
-++    "account.example.com", "macro.example.com"
-++  };
-+ 
-+   UNITTEST_BEGIN_SIMPLE
-+ 
-+@@ -59,7 +64,7 @@ static CURLcode test_unit1304(const char *arg)
-+   login = curlx_strdup("me");
-+   Curl_netrc_init(&store);
-+   result = Curl_parsenetrc(&store, "example.com", &login, &password, arg);
-+-  fail_unless(result == 0, "Host should have been found");
-++  fail_unless(result == 1, "Login should not have been found");
-+   abort_unless(password == NULL, "password is not NULL!");
-+   Curl_netrc_cleanup(&store);
-+   curlx_free(login);
-+@@ -82,7 +87,7 @@ static CURLcode test_unit1304(const char *arg)
-+   login = curlx_strdup("admi"); /* spellchecker:disable-line */
-+   Curl_netrc_init(&store);
-+   result = Curl_parsenetrc(&store, "example.com", &login, &password, arg);
-+-  fail_unless(result == 0, "Host should have been found");
-++  fail_unless(result == 1, "Login should not have been found");
-+   abort_unless(password == NULL, "password is not NULL!");
-+   Curl_netrc_cleanup(&store);
-+   curlx_free(login);
-+@@ -94,7 +99,7 @@ static CURLcode test_unit1304(const char *arg)
-+   login = curlx_strdup("adminn");
-+   Curl_netrc_init(&store);
-+   result = Curl_parsenetrc(&store, "example.com", &login, &password, arg);
-+-  fail_unless(result == 0, "Host should have been found");
-++  fail_unless(result == 1, "Login should not have been found");
-+   abort_unless(password == NULL, "password is not NULL!");
-+   Curl_netrc_cleanup(&store);
-+   curlx_free(login);
-+@@ -166,6 +171,47 @@ static CURLcode test_unit1304(const char *arg)
-+   fail_unless(strncmp(login, "none", 4) == 0, "login should be 'none'");
-+   Curl_netrc_cleanup(&store);
-+ 
-++  /*
-++   * Test for the last host where we do not want to see the password
-++   * if the login does not match.
-++   */
-++  curlx_free(password);
-++  password = NULL;
-++  curlx_free(login);
-++  login = curlx_strdup("hilarious");
-++  Curl_netrc_init(&store);
-++  result = Curl_parsenetrc(&store, "curl.example.com", &login, &password, arg);
-++  fail_unless(result == 1, "Login should not have been found");
-++  abort_unless(password == NULL, "password is not NULL!");
-++  Curl_netrc_cleanup(&store);
-++
-++  /* Select final credentials in either order, skipping account values
-++     and macro bodies. */
-++  for(i = 0; i < CURL_ARRAYSIZE(hosts); i++) {
-++    curlx_free(password);
-++    password = NULL;
-++    curlx_free(login);
-++    login = curlx_strdup("bob");
-++    Curl_netrc_init(&store);
-++    result = Curl_parsenetrc(&store, hosts[i], &login, &password, arg);
-++    fail_unless(result == 0, "Login should have been found");
-++    abort_unless(password != NULL, "password is NULL!");
-++    fail_unless(!strcmp(password, "p2"), "password should be p2");
-++    Curl_netrc_cleanup(&store);
-++  }
-++
-++  /* An earlier login must not match after a later one replaces it. */
-++  curlx_free(password);
-++  password = NULL;
-++  curlx_free(login);
-++  login = curlx_strdup("alice");
-++  Curl_netrc_init(&store);
-++  result = Curl_parsenetrc(&store, "multi.example.com",
-++                          &login, &password, arg);
-++  fail_unless(result == 1, "Login should not have been found");
-++  abort_unless(password == NULL, "password is not NULL!");
-++  Curl_netrc_cleanup(&store);
-++
-+   UNITTEST_END(t1304_stop(&password, &login))
-+ }
-+ 
-+-- 
-+2.35.6
-diff --git a/meta/recipes-support/curl/curl/CVE-2026-8926_p2.patch b/meta/recipes-support/curl/curl/CVE-2026-8926_p2.patch
-new file mode 100644
-index 0000000000..98f1af7455
---- /dev/null
-+++ b/meta/recipes-support/curl/curl/CVE-2026-8926_p2.patch
-@@ -0,0 +1,83 @@
-+From 7ca5f939c8403db7ede21e2ccb805a65d3329ef8 Mon Sep 17 00:00:00 2001
-+From: Daniel Stenberg <daniel@haxx.se>
-+Date: Sat, 16 May 2026 00:54:13 +0200
-+Subject: [PATCH] test1646: netrc parsing without user match but user in URL
-+
-+Follow-up to 4ae1d7cc2643e
-+
-+CVE: CVE-2026-8926
-+Upstream-Status: Backport [https://github.com/curl/curl/commit/7ca5f939c8403db7ede21e2ccb805a65d3329ef8]
-+
-+Backport Changes:
-+- Registered test 1646 in the older curl 8.19.0 test-list row.
-+
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
++ lib/cookie.c           | 14 +++++------
 + tests/data/Makefile.am |  2 +-
-+ tests/data/test1646    | 45 +++++++++++++++++++++++++++++++++++++++++++++
-+ 2 files changed, 46 insertions(+), 1 deletion(-)
++ tests/data/test1685    | 57 ++++++++++++++++++++++++++++++++++++++++++
++ 3 files changed, 65 insertions(+), 8 deletions(-)
++ create mode 100644 tests/data/test1685
 +
++diff --git a/lib/cookie.c b/lib/cookie.c
++index 4d53cc460cb82b2df44a86a829f454423b3c62b2..cd95130470d0931feae5bd28855d880d067dcf17 100644
++--- a/lib/cookie.c
+++++ b/lib/cookie.c
++@@ -461,6 +461,13 @@ parse_cookie_header(struct Curl_easy *data,
++         sep = TRUE; /* a '=' was used */
++         if(!curlx_str_cspn(&ptr, &val, ";\r\n"))
++           curlx_str_trimblanks(&val);
+++
+++        /* Reject cookies with a TAB inside the value */
+++        if(curlx_strlen(&val) &&
+++           memchr(curlx_str(&val), '\t', curlx_strlen(&val))) {
+++          infof(data, "cookie contains TAB, dropping");
+++          return CURLE_OK;
+++        }
++       }
++       else
++         curlx_str_init(&val);
++@@ -489,13 +496,6 @@ parse_cookie_header(struct Curl_easy *data,
++           return CURLE_OK;
++         }
++ 
++-        /* Reject cookies with a TAB inside the value */
++-        if(curlx_strlen(&val) &&
++-           memchr(curlx_str(&val), '\t', curlx_strlen(&val))) {
++-          infof(data, "cookie contains TAB, dropping");
++-          return CURLE_OK;
++-        }
++-
++         /* Check if we have a reserved prefix set. */
++         if(!strncmp("__Secure-", curlx_str(&name), 9))
++           co->prefix_secure = TRUE;
 +diff --git a/tests/data/Makefile.am b/tests/data/Makefile.am
-+index 13e47a3..ea700cd 100644
++index ea700cdcb277960d1adb8b9226c8543b26429298..5bb4f7e70a8e8ab02dd9d57dd917e757b2169444 100644
 +--- a/tests/data/Makefile.am
 ++++ b/tests/data/Makefile.am
-+@@ -218,7 +218,7 @@ test1620 test1621 test1622 test1623 test1624 \
++@@ -226,7 +226,7 @@ test1660 test1661 test1662 test1663 test1664 test1665 \
 + \
-+ test1630 test1631 test1632 test1633 test1634 test1635 test1636 test1637 \
++ test1670 test1671 \
 + \
-+-test1640 test1641 test1642 test1643 test1647 test1648 test1649 \
-++test1640 test1641 test1642 test1643 test1646 test1647 test1648 test1649 \
++-test1680 test1681 test1682 test1683 \
+++test1680 test1681 test1682 test1683 test1685 \
 + \
-+ test1650 test1651 test1652 test1653 test1654 test1655 test1656 test1657 \
-+ test1658 \
-+diff --git a/tests/data/test1646 b/tests/data/test1646
++ test1700 test1701 test1702 test1703 test1704 test1705 test1706 test1707 \
++ test1708 test1709 test1710 test1711 test1712 \
++diff --git a/tests/data/test1685 b/tests/data/test1685
 +new file mode 100644
-+index 0000000..3df03be
++index 0000000000000000000000000000000000000000..b98dc20643f9d96b39cf8e998fe3db68410e1aec
 +--- /dev/null
-++++ b/tests/data/test1646
-+@@ -0,0 +1,45 @@
+++++ b/tests/data/test1685
++@@ -0,0 +1,57 @@
 ++<?xml version="1.0" encoding="US-ASCII"?>
 ++<testcase>
 ++<info>
 ++<keywords>
-++netrc
+++HTTP
+++cookies
 ++</keywords>
 ++</info>
 ++
+++# Server-side
 ++<reply>
-++<data>
-++HTTP/1.1 200 OK
-++Content-Length: 6
+++<data crlf="headers">
+++HTTP/1.0 200 OK swsclose
+++Date: Tue, 09 Nov 2010 14:49:00 GMT
+++Content-Type: text/html
+++Set-Cookie: name=content; path=/we%TABwant
+++Set-Cookie: accept=this; path=/only/this
 ++
-++12345
+++boo
 ++</data>
 ++</reply>
 ++
@@ -604,77 +236,688 @@ index 0000000000..98f1af7455
 ++http
 ++</server>
 ++<name>
-++netrc parsing without user match but user in URL
+++HTTP, reject cookie with tab in path
 ++</name>
 ++<command>
-++--netrc --netrc-file %LOGDIR/netrc%TESTNUMBER http://alice@example.com:%HTTPPORT/%TESTNUMBER --resolve example.com:%HTTPPORT:%HOSTIP
+++http://%HOSTIP:%HTTPPORT/ -c %LOGDIR/jar%TESTNUMBER.txt
 ++</command>
-++<file name="%LOGDIR/netrc%TESTNUMBER" >
-++machine example.com login bob password sekret
-++</file>
+++
+++<features>
+++cookies
+++</features>
 ++</client>
 ++
 ++# Verify data after the test has been "shot"
 ++<verify>
 ++<protocol crlf="headers">
-++GET /%TESTNUMBER HTTP/1.1
-++Host: example.com:%HTTPPORT
-++Authorization: Basic %b64[alice:]b64%
+++GET / HTTP/1.1
+++Host: %HOSTIP:%HTTPPORT
 ++User-Agent: curl/%VERSION
 ++Accept: */*
 ++
 ++</protocol>
+++<file name="%LOGDIR/jar%TESTNUMBER.txt" mode="text">
+++# Netscape HTTP Cookie File
+++# https://curl.se/docs/http-cookies.html
+++# This file was generated by libcurl! Edit at your own risk.
+++
+++127.0.0.1%TABFALSE%TAB/only/this%TABFALSE%TAB0%TABaccept%TABthis
+++</file>
 ++</verify>
 ++</testcase>
++-- 
++2.35.6
+diff --git a/meta/recipes-support/curl/curl/CVE-2026-80255-dependent_p2.patch b/meta/recipes-support/curl/curl/CVE-2026-80255-dependent_p2.patch
+new file mode 100644
+index 0000000000..2bbcfdcc1f
+--- /dev/null
++++ b/meta/recipes-support/curl/curl/CVE-2026-80255-dependent_p2.patch
+@@ -0,0 +1,510 @@
++From 67300814294ab0aa311b8568b460619ecc522949 Mon Sep 17 00:00:00 2001
++From: Daniel Stenberg <daniel@haxx.se>
++Date: Wed, 3 Jun 2026 08:10:14 +0200
++Subject: [PATCH] cookie: refactor parse_cookie_header
++
++- introduce a few static helper functions
++- simplify the bad octet checks
++- simplify the too long cookie/value check
++
++Closes #21854
++
++CVE: CVE-2026-80255
++Upstream-Status: Backport [https://github.com/curl/curl/commit/67300814294ab0aa311b8568b460619ecc522949]
++
++Backport Changes:
++- Replaced curl 8.19.0's existing parse_cookie_header() signature,
++  which uses different wrapping and a non-const CookieInfo parameter,
++  with upstream's signature. Five upstream insertions are unchanged
++  target lines; the old signature needs four fewer deletions.
++- Extended test 1151 with 4095/4096-byte fields at the combined
++  4096-byte limit, covering removal of the old individual limits.
++
++Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
++---
++ lib/cookie.c        | 371 ++++++++++++++++++++++++--------------------
++ tests/data/test1151 |  13 ++
++ 2 files changed, 212 insertions(+), 172 deletions(-)
++
++diff --git a/lib/cookie.c b/lib/cookie.c
++index cd95130470d0931feae5bd28855d880d067dcf17..10d088d1a2da135ebdadaafc813106b66f66f479 100644
++--- a/lib/cookie.c
+++++ b/lib/cookie.c
++@@ -354,9 +354,9 @@ static bool bad_domain(const char *domain, size_t len)
++ static bool invalid_octets(const char *ptr, size_t len)
++ {
++   const unsigned char *p = (const unsigned char *)ptr;
++-  /* Reject all bytes \x01 - \x1f (*except* \x09, TAB) + \x7f */
+++  /* Reject all bytes \x01 - \x1f + \x7f */
++   while(len && *p) {
++-    if(((*p != 9) && (*p < 0x20)) || (*p == 0x7f))
+++    if((*p < 0x20) || (*p == 0x7f))
++       return TRUE;
++     p++;
++     len--;
++@@ -421,20 +421,189 @@ static CURLcode storecookie(struct Cookie *co, struct Curl_str *cp,
++   return result;
++ }
++ 
++-/* this function return errors on OOM etc, not on plain cookie format
++-   problems */
+++/*
+++ * Parse the first name/value pair of the cookie header, which is the actual
+++ * cookie name and value.
+++ */
+++static bool parse_first_pair(struct Curl_easy *data, struct Cookie *co,
+++                             struct Curl_str *cookie,
+++                             struct Curl_str *name,
+++                             struct Curl_str *val,
+++                             bool sep)
+++{
+++  /* The first name/value pair is the actual cookie name */
+++  if(!sep || !curlx_strlen(name)) {
+++    infof(data, "invalid cookie, dropped");
+++    return FALSE;
+++  }
+++
+++  /*
+++   * Check for too long individual name or contents. Chrome and Firefox
+++   * support 4095 or 4096 bytes combo
+++   */
+++  if((curlx_strlen(name) + curlx_strlen(val)) > MAX_NAME) {
+++    infof(data, "oversized cookie dropped, name/val %zu + %zu bytes",
+++          curlx_strlen(name), curlx_strlen(val));
+++    return FALSE;
+++  }
+++
+++  /* Check if we have a reserved prefix set. */
+++  if(!strncmp("__Secure-", curlx_str(name), 9))
+++    co->prefix_secure = TRUE;
+++  else if(!strncmp("__Host-", curlx_str(name), 7))
+++    co->prefix_host = TRUE;
+++
+++  cookie[COOKIE_NAME] = *name;
+++  cookie[COOKIE_VALUE] = *val;
+++  return TRUE;
+++}
+++
+++static bool parse_flag(struct Curl_easy *data, struct Cookie *co,
+++                       const struct CookieInfo *ci,
+++                       struct Curl_str *name, bool secure)
+++{
+++  /*
+++   * secure cookies are only allowed to be set when the connection is
+++   * using a secure protocol, or when the cookie is being set by
+++   * reading from file
+++   */
+++  if(curlx_str_casecompare(name, "secure")) {
+++    if(secure || !ci->running)
+++      co->secure = TRUE;
+++    else {
+++      infof(data, "skipped cookie because not 'secure'");
+++      return FALSE;
+++    }
+++  }
+++  else if(curlx_str_casecompare(name, "httponly"))
+++    co->httponly = TRUE;
+++
+++  return TRUE;
+++}
+++
+++static bool parse_domain(struct Curl_easy *data, struct Cookie *co,
+++                         struct Curl_str *cookie_domain,
+++                         struct Curl_str *val,
+++                         const char **domainp)
+++{
+++  bool is_ip;
+++  const char *domain = *domainp;
+++  const char *v = curlx_str(val);
+++  /*
+++   * Now, we make sure that our host is within the given domain, or
+++   * the given domain is not valid and thus cannot be set.
+++   */
+++
+++  if('.' == *v)
+++    curlx_str_nudge(val, 1);
+++
+++#ifndef USE_LIBPSL
+++  /*
+++   * Without PSL we do not know when the incoming cookie is set on a
+++   * TLD or otherwise "protected" suffix. To reduce risk, we require a
+++   * dot OR the exact hostname being "localhost".
+++   */
+++  if(bad_domain(curlx_str(val), curlx_strlen(val))) {
+++    *domainp = ":";
+++    domain = ":";
+++  }
+++#endif
+++
+++  is_ip = Curl_host_is_ipnum(domain ? domain : curlx_str(val));
+++
+++  if(!domain ||
+++     (is_ip &&
+++      !strncmp(curlx_str(val), domain, curlx_strlen(val)) &&
+++      (curlx_strlen(val) == strlen(domain))) ||
+++     (!is_ip && cookie_tailmatch(curlx_str(val),
+++                                  curlx_strlen(val), domain))) {
+++    *cookie_domain = *val;
+++    if(!is_ip)
+++      co->tailmatch = TRUE; /* we always do that if the domain name was
+++                               given */
+++  }
+++  else {
+++    /*
+++     * We did not get a tailmatch and then the attempted set domain is
+++     * not a domain to which the current host belongs. Mark as bad.
+++     */
+++    infof(data, "skipped cookie with bad tailmatch domain: %s",
+++          curlx_str(val));
+++    return FALSE;
+++  }
+++  return TRUE;
+++}
+++
+++static void parse_maxage(struct Cookie *co, struct Curl_str *val,
+++                         time_t *nowp)
+++{
+++  int rc;
+++  const char *maxage = curlx_str(val);
+++  if(*maxage == '\"')
+++    maxage++;
+++  rc = curlx_str_number(&maxage, &co->expires, CURL_OFF_T_MAX);
+++  if(!*nowp)
+++    *nowp = time(NULL);
+++  switch(rc) {
+++  case STRE_OVERFLOW:
+++    /* overflow, used max value */
+++    co->expires = CURL_OFF_T_MAX;
+++    break;
+++  default:
+++    /* negative or otherwise bad, expire */
+++    co->expires = 1;
+++    break;
+++  case STRE_OK:
+++    if(!co->expires)
+++      co->expires = 1; /* expire now */
+++    else if(CURL_OFF_T_MAX - *nowp < co->expires)
+++      /* would overflow */
+++      co->expires = CURL_OFF_T_MAX;
+++    else
+++      co->expires += *nowp;
+++    break;
+++  }
+++  cap_expires(*nowp, co);
+++}
+++
+++static void parse_expires(struct Cookie *co, struct Curl_str *val,
+++                          time_t *nowp)
+++{
+++  /*
+++   * Let max-age have priority.
+++   *
+++   * If the date cannot get parsed for whatever reason, the cookie
+++   * will be treated as a session cookie
+++   */
+++  if(!co->expires && (curlx_strlen(val) < MAX_DATE_LENGTH)) {
+++    char dbuf[MAX_DATE_LENGTH + 1];
+++    time_t date = 0;
+++    memcpy(dbuf, curlx_str(val), curlx_strlen(val));
+++    dbuf[curlx_strlen(val)] = 0;
+++    if(!Curl_getdate_capped(dbuf, &date)) {
+++      if(!date)
+++        date++;
+++      co->expires = (curl_off_t)date;
+++    }
+++    else
+++      co->expires = 0;
+++    if(!*nowp)
+++      *nowp = time(NULL);
+++    cap_expires(*nowp, co);
+++  }
+++}
+++
+++/* this function returns errors on OOM etc, not for cookie format problems */
++ static CURLcode
++ parse_cookie_header(struct Curl_easy *data,
++                     struct Cookie *co,
++-                    struct CookieInfo *ci,
+++                    const struct CookieInfo *ci,
++                     bool *okay, /* if the cookie was fine */
++-                    const char *ptr,
+++                    const char *ptr, /* the header */
++                     const char *domain, /* default domain */
++-                    const char *path,   /* full path used when this cookie is
++-                                           set, used to get default path for
++-                                           the cookie unless set */
++-                    bool secure)  /* TRUE if connection is over secure
++-                                     origin */
+++                    /* full path used when this cookie is set */
+++                    const char *path,
+++                    bool secure_origin)
++ {
++   /* This line was read off an HTTP-header */
++   time_t now = 0;
++@@ -450,22 +619,25 @@ parse_cookie_header(struct Curl_easy *data,
++   memset(cookie, 0, sizeof(cookie));
++   do {
++     struct Curl_str name;
++-    struct Curl_str val;
++ 
++     /* we have a <name>=<value> pair or a stand-alone word here */
++     if(!curlx_str_cspn(&ptr, &name, ";\t\r\n=")) {
+++      struct Curl_str val;
++       bool sep = FALSE;
++       curlx_str_trimblanks(&name);
++ 
+++      if(invalid_octets(curlx_str(&name), curlx_strlen(&name))) {
+++        infof(data, "invalid octets in name, cookie dropped");
+++        return CURLE_OK;
+++      }
+++
++       if(!curlx_str_single(&ptr, '=')) {
++         sep = TRUE; /* a '=' was used */
++         if(!curlx_str_cspn(&ptr, &val, ";\r\n"))
++           curlx_str_trimblanks(&val);
++ 
++-        /* Reject cookies with a TAB inside the value */
++-        if(curlx_strlen(&val) &&
++-           memchr(curlx_str(&val), '\t', curlx_strlen(&val))) {
++-          infof(data, "cookie contains TAB, dropping");
+++        if(invalid_octets(curlx_str(&val), curlx_strlen(&val))) {
+++          infof(data, "invalid octets in value, cookie dropped");
++           return CURLE_OK;
++         }
++       }
++@@ -473,167 +645,23 @@ parse_cookie_header(struct Curl_easy *data,
++         curlx_str_init(&val);
++ 
++       if(!curlx_strlen(&cookie[COOKIE_NAME])) {
++-        /* The first name/value pair is the actual cookie name */
++-        if(!sep ||
++-           /* Bad name/value pair. */
++-           invalid_octets(curlx_str(&name), curlx_strlen(&name)) ||
++-           invalid_octets(curlx_str(&val), curlx_strlen(&val)) ||
++-           !curlx_strlen(&name)) {
++-          infof(data, "invalid octets in name/value, cookie dropped");
++-          return CURLE_OK;
++-        }
++-
++-        /*
++-         * Check for too long individual name or contents, or too long
++-         * combination of name + contents. Chrome and Firefox support 4095 or
++-         * 4096 bytes combo
++-         */
++-        if(curlx_strlen(&name) >= (MAX_NAME - 1) ||
++-           curlx_strlen(&val) >= (MAX_NAME - 1) ||
++-           ((curlx_strlen(&name) + curlx_strlen(&val)) > MAX_NAME)) {
++-          infof(data, "oversized cookie dropped, name/val %zu + %zu bytes",
++-                curlx_strlen(&name), curlx_strlen(&val));
+++        if(!parse_first_pair(data, co, cookie, &name, &val, sep))
++           return CURLE_OK;
++-        }
++-
++-        /* Check if we have a reserved prefix set. */
++-        if(!strncmp("__Secure-", curlx_str(&name), 9))
++-          co->prefix_secure = TRUE;
++-        else if(!strncmp("__Host-", curlx_str(&name), 7))
++-          co->prefix_host = TRUE;
++-
++-        cookie[COOKIE_NAME] = name;
++-        cookie[COOKIE_VALUE] = val;
++       }
++       else if(!sep) {
++-        /*
++-         * this is a "<name>" with no content
++-         */
++-
++-        /*
++-         * secure cookies are only allowed to be set when the connection is
++-         * using a secure protocol, or when the cookie is being set by
++-         * reading from file
++-         */
++-        if(curlx_str_casecompare(&name, "secure")) {
++-          if(secure || !ci->running)
++-            co->secure = TRUE;
++-          else {
++-            infof(data, "skipped cookie because not 'secure'");
++-            return CURLE_OK;
++-          }
++-        }
++-        else if(curlx_str_casecompare(&name, "httponly"))
++-          co->httponly = TRUE;
+++        if(!parse_flag(data, co, ci, &name, secure_origin))
+++          return CURLE_OK;
++       }
++-      else if(curlx_str_casecompare(&name, "path")) {
+++      else if(curlx_str_casecompare(&name, "path"))
++         cookie[COOKIE_PATH] = val;
++-      }
++       else if(curlx_str_casecompare(&name, "domain") && curlx_strlen(&val)) {
++-        bool is_ip;
++-        const char *v = curlx_str(&val);
++-        /*
++-         * Now, we make sure that our host is within the given domain, or
++-         * the given domain is not valid and thus cannot be set.
++-         */
++-
++-        if('.' == *v)
++-          curlx_str_nudge(&val, 1);
++-
++-#ifndef USE_LIBPSL
++-        /*
++-         * Without PSL we do not know when the incoming cookie is set on a
++-         * TLD or otherwise "protected" suffix. To reduce risk, we require a
++-         * dot OR the exact hostname being "localhost".
++-         */
++-        if(bad_domain(curlx_str(&val), curlx_strlen(&val)))
++-          domain = ":";
++-#endif
++-
++-        is_ip = Curl_host_is_ipnum(domain ? domain : curlx_str(&val));
++-
++-        if(!domain ||
++-           (is_ip &&
++-            !strncmp(curlx_str(&val), domain, curlx_strlen(&val)) &&
++-            (curlx_strlen(&val) == strlen(domain))) ||
++-           (!is_ip && cookie_tailmatch(curlx_str(&val),
++-                                          curlx_strlen(&val), domain))) {
++-          cookie[COOKIE_DOMAIN] = val;
++-          if(!is_ip)
++-            co->tailmatch = TRUE; /* we always do that if the domain name was
++-                                     given */
++-        }
++-        else {
++-          /*
++-           * We did not get a tailmatch and then the attempted set domain is
++-           * not a domain to which the current host belongs. Mark as bad.
++-           */
++-          infof(data, "skipped cookie with bad tailmatch domain: %s",
++-                curlx_str(&val));
+++        if(!parse_domain(data, co, &cookie[COOKIE_DOMAIN], &val, &domain))
++           return CURLE_OK;
++-        }
++-      }
++-      else if(curlx_str_casecompare(&name, "max-age") && curlx_strlen(&val)) {
++-        /*
++-         * Defined in RFC2109:
++-         *
++-         * Optional. The Max-Age attribute defines the lifetime of the
++-         * cookie, in seconds. The delta-seconds value is a decimal non-
++-         * negative integer. After delta-seconds seconds elapse, the
++-         * client should discard the cookie. A value of zero means the
++-         * cookie should be discarded immediately.
++-         */
++-        int rc;
++-        const char *maxage = curlx_str(&val);
++-        if(*maxage == '\"')
++-          maxage++;
++-        rc = curlx_str_number(&maxage, &co->expires, CURL_OFF_T_MAX);
++-        if(!now)
++-          now = time(NULL);
++-        switch(rc) {
++-        case STRE_OVERFLOW:
++-          /* overflow, used max value */
++-          co->expires = CURL_OFF_T_MAX;
++-          break;
++-        default:
++-          /* negative or otherwise bad, expire */
++-          co->expires = 1;
++-          break;
++-        case STRE_OK:
++-          if(!co->expires)
++-            co->expires = 1; /* expire now */
++-          else if(CURL_OFF_T_MAX - now < co->expires)
++-            /* would overflow */
++-            co->expires = CURL_OFF_T_MAX;
++-          else
++-            co->expires += now;
++-          break;
++-        }
++-        cap_expires(now, co);
++-      }
++-      else if(curlx_str_casecompare(&name, "expires") && curlx_strlen(&val) &&
++-              !co->expires && (curlx_strlen(&val) < MAX_DATE_LENGTH)) {
++-        /*
++-         * Let max-age have priority.
++-         *
++-         * If the date cannot get parsed for whatever reason, the cookie
++-         * will be treated as a session cookie
++-         */
++-        char dbuf[MAX_DATE_LENGTH + 1];
++-        time_t date = 0;
++-        memcpy(dbuf, curlx_str(&val), curlx_strlen(&val));
++-        dbuf[curlx_strlen(&val)] = 0;
++-        if(!Curl_getdate_capped(dbuf, &date)) {
++-          if(!date)
++-            date++;
++-          co->expires = (curl_off_t)date;
++-        }
++-        else
++-          co->expires = 0;
++-        if(!now)
++-          now = time(NULL);
++-        cap_expires(now, co);
++       }
+++      else if(curlx_str_casecompare(&name, "max-age") && curlx_strlen(&val))
+++        parse_maxage(co, &val, &now);
+++      else if(curlx_str_casecompare(&name, "expires") && curlx_strlen(&val))
+++        parse_expires(co, &val, &now);
++     }
++   } while(!curlx_str_single(&ptr, ';'));
++ 
++@@ -650,8 +678,7 @@ static CURLcode parse_netscape(struct Cookie *co,
++                                struct CookieInfo *ci,
++                                bool *okay,
++                                const char *lineptr,
++-                               bool secure) /* TRUE if connection is over
++-                                               secure origin */
+++                               bool secure_origin)
++ {
++   /*
++    * This line is NOT an HTTP header style line, we do offer support for
++@@ -724,7 +751,7 @@ static CURLcode parse_netscape(struct Cookie *co,
++     case 3:
++       co->secure = FALSE;
++       if(curl_strnequal(ptr, "TRUE", len)) {
++-        if(secure || ci->running)
+++        if(secure_origin || ci->running)
++           co->secure = TRUE;
++         else
++           return CURLE_OK;
++diff --git a/tests/data/test1151 b/tests/data/test1151
++index 3d70d670386478f3627e90a06c4ef40e4045ab95..f54cec3cdc2f1843f6a36490eeecfb1a51f81281 100644
++--- a/tests/data/test1151
+++++ b/tests/data/test1151
++@@ -16,6 +16,10 @@ cookies
++ # 3000 bytes name + 1097 bytes content is NOT OK
++ # 4096 bytes name + 1 byte content is NOT OK
++ # 4094 bytes name + 1 byte content is fine
+++# 4095 bytes name + 1 byte content is fine
+++# 4096 bytes name + empty content is fine
+++# 1 byte name + 4094 or 4095 bytes content is fine
+++# 1 byte name + 4096 bytes content is NOT OK
++ <data>
++ HTTP/1.1 200 OK
++ Date: Tue, 09 Nov 2010 14:49:00 GMT
++@@ -27,6 +31,11 @@ Set-Cookie: %repeat[3000 x A]%=%repeat[1096 x B]%; domain=127.0.0.1; path=/;
++ Set-Cookie: %repeat[3000 x C]%=%repeat[1097 x B]%; domain=127.0.0.1; path=/;
++ Set-Cookie: %repeat[4096 x D]%=E; domain=127.0.0.1; path=/;
++ Set-Cookie: %repeat[4094 x F]%=E; domain=127.0.0.1; path=/;
+++Set-Cookie: %repeat[4095 x G]%=H; domain=127.0.0.1; path=/;
+++Set-Cookie: %repeat[4096 x I]%=; domain=127.0.0.1; path=/;
+++Set-Cookie: J=%repeat[4094 x K]%; domain=127.0.0.1; path=/;
+++Set-Cookie: L=%repeat[4095 x M]%; domain=127.0.0.1; path=/;
+++Set-Cookie: N=%repeat[4096 x O]%; domain=127.0.0.1; path=/;
++ 
++ </data>
++ </reply>
++@@ -61,6 +70,10 @@ Accept: */*
++ # https://curl.se/docs/http-cookies.html
++ # This file was generated by libcurl! Edit at your own risk.
++ 
+++127.0.0.1	FALSE	/	FALSE	0	L	%repeat[4095 x M]%
+++127.0.0.1	FALSE	/	FALSE	0	J	%repeat[4094 x K]%
+++127.0.0.1	FALSE	/	FALSE	0	%repeat[4096 x I]%%TAB
+++127.0.0.1	FALSE	/	FALSE	0	%repeat[4095 x G]%	H
++ 127.0.0.1	FALSE	/	FALSE	0	%repeat[4094 x F]%	E
++ 127.0.0.1	FALSE	/	FALSE	0	%repeat[3000 x A]%	%repeat[1096 x B]%
++ 127.0.0.1	FALSE	/	FALSE	0	foobar	name
++-- 
++2.35.6
+diff --git a/meta/recipes-support/curl/curl/CVE-2026-80255.patch b/meta/recipes-support/curl/curl/CVE-2026-80255.patch
+new file mode 100644
+index 0000000000..b1f7ed7637
+--- /dev/null
++++ b/meta/recipes-support/curl/curl/CVE-2026-80255.patch
+@@ -0,0 +1,116 @@
++From 4f6aa41a0145e930e766775dbe860883d350aa0a Mon Sep 17 00:00:00 2001
++From: Daniel Stenberg <daniel@haxx.se>
++Date: Thu, 27 Aug 2026 08:33:30 +0200
++Subject: [PATCH] cookie: improve TAB handling
++
++For entries with a leading tab. Verified in test 2885.
++
++Reported-by: Stanislav Fort
++Closes #22699
++
++CVE: CVE-2026-80255
++Upstream-Status: Backport [https://github.com/curl/curl/commit/4f6aa41a0145e930e766775dbe860883d350aa0a]
++
++Backport Changes:
++- Extended test 2885 to reject Secure<TAB>HttpOnly, alongside the
++  upstream TAB-before-Secure case and normal Secure control.
++- Registered test 2885 in the older curl 8.19.0 test-list layout.
++- Use HTTP localhost instead of HTTPS so ptest runs without stunnel
++  or uninstalled certificate fixtures. curl treats localhost as a
++  secure cookie context, preserving all Secure-flag assertions.
++
++Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
++---
++ lib/cookie.c           |  2 +-
++ tests/data/Makefile.am |  2 +-
++ tests/data/test2885    | 53 ++++++++++++++++++++++++++++++++++++++++++
++ 3 files changed, 55 insertions(+), 2 deletions(-)
++ create mode 100644 tests/data/test2885
++
++diff --git a/lib/cookie.c b/lib/cookie.c
++index 10d088d1a2da135ebdadaafc813106b66f66f479..37172ff4f28283f173b7cddf1367aaf3317a3085 100644
++--- a/lib/cookie.c
+++++ b/lib/cookie.c
++@@ -621,7 +621,7 @@ parse_cookie_header(struct Curl_easy *data,
++     struct Curl_str name;
++ 
++     /* we have a <name>=<value> pair or a stand-alone word here */
++-    if(!curlx_str_cspn(&ptr, &name, ";\t\r\n=")) {
+++    if(!curlx_str_cspn(&ptr, &name, ";\r\n=")) {
++       struct Curl_str val;
++       bool sep = FALSE;
++       curlx_str_trimblanks(&name);
++diff --git a/tests/data/Makefile.am b/tests/data/Makefile.am
++index 5bb4f7e70a8e8ab02dd9d57dd917e757b2169444..e1575963f1afc24de22938739ee87f49e5b4c87a 100644
++--- a/tests/data/Makefile.am
+++++ b/tests/data/Makefile.am
++@@ -272,7 +272,7 @@ test2600 test2601 test2602 test2603 test2604 test2605 \
++ test2700 test2701 test2702 test2703 test2704 test2705 test2706 test2707 \
++ test2708 test2709 test2710 test2711 test2712 test2713 test2714 test2715 \
++ test2716 test2717 test2718 test2719 test2720 test2721 test2722 test2723 \
++-\
+++test2885 \
++ test3000 test3001 test3002 test3003 test3004 test3005 test3006 test3007 \
++ test3008 test3009 test3010 test3011 test3012 test3013 test3014 test3015 \
++ test3016 test3017 test3018 test3019 test3020 test3021 test3022 test3023 \
++diff --git a/tests/data/test2885 b/tests/data/test2885
++new file mode 100644
++index 0000000000000000000000000000000000000000..c42a5e8c70d440decfde78841c1af03aff801720
++--- /dev/null
+++++ b/tests/data/test2885
++@@ -0,0 +1,53 @@
+++<?xml version="1.0" encoding="US-ASCII"?>
+++<testcase>
+++<info>
+++<keywords>
+++HTTP
+++cookies
+++</keywords>
+++</info>
+++
+++<reply>
+++<data crlf="headers">
+++HTTP/1.1 200 OK
+++Content-Length: 0
+++Set-Cookie: thisis=SECRET;%TABSecure
+++Set-Cookie: malformed=SECRET; Secure%TABHttpOnly
+++Set-Cookie: also=notab; Secure
+++
+++</data>
+++</reply>
+++
+++<client>
+++<features>
+++cookies
+++</features>
+++<server>
+++http
+++</server>
+++<name>
+++Cookies with TAB before 'secure'
+++</name>
+++<command>
+++http://localhost:%HTTPPORT/%TESTNUMBER -c %LOGDIR/cookies.txt --resolve localhost:%HTTPPORT:%HOSTIP
+++</command>
+++</client>
+++
+++<verify>
+++<protocol crlf="headers">
+++GET /%TESTNUMBER HTTP/1.1
+++Host: localhost:%HTTPPORT
+++User-Agent: curl/%VERSION
+++Accept: */*
+++
+++</protocol>
+++<file name="%LOGDIR/cookies.txt" mode="text">
+++# Netscape HTTP Cookie File
+++# https://curl.se/docs/http-cookies.html
+++# This file was generated by libcurl! Edit at your own risk.
+++
+++localhost%TABFALSE%TAB/%TABTRUE%TAB0%TABalso%TABnotab
+++localhost%TABFALSE%TAB/%TABTRUE%TAB0%TABthisis%TABSECRET
+++</file>
+++</verify>
+++</testcase>
++-- 
++2.35.6
 diff --git a/meta/recipes-support/curl/curl_8.19.0.bb b/meta/recipes-support/curl/curl_8.19.0.bb
-index 734f9c37b6..2934ef0957 100644
+index 4a2a958bf9..e57e69c8e4 100644
 --- a/meta/recipes-support/curl/curl_8.19.0.bb
 +++ b/meta/recipes-support/curl/curl_8.19.0.bb
-@@ -46,6 +46,9 @@ SRC_URI = "https://curl.se/download/${BP}.tar.xz \
-            file://CVE-2026-92388-2.patch \
-            file://CVE-2026-92389.patch \
-            file://CVE-2026-86409.patch \
-+           file://CVE-2026-8926-dependent.patch \
-+           file://CVE-2026-8926_p1.patch \
-+           file://CVE-2026-8926_p2.patch \
+@@ -55,6 +55,9 @@ SRC_URI = "https://curl.se/download/${BP}.tar.xz \
+            file://CVE-2026-11564-dependent_p4.patch \
+            file://CVE-2026-11564-dependent_p5.patch \
+            file://CVE-2026-11564.patch \
++           file://CVE-2026-80255-dependent_p1.patch \
++           file://CVE-2026-80255-dependent_p2.patch \
++           file://CVE-2026-80255.patch \
             "
  
  SRC_URI:append:class-nativesdk = " \
-@@ -152,8 +155,23 @@ do_install:append:class-nativesdk() {
- 	install -m 644 ${UNPACKDIR}/environment.d-curl.sh ${D}${SDKPATHNATIVE}/environment-setup.d/curl.sh
- }
- 
-+PTEST_UNIT_BUILD = "${B}/ptest-unit"
-+
-+# Shared cross builds disable unit tests. Build their private static
-+# library separately, keeping the production libcurl configuration.
-+do_configure_ptest_base[prefuncs] += "autotools_sitefiles"
-+do_configure_ptest_base[cleandirs] += "${PTEST_UNIT_BUILD}"
-+
-+do_configure_ptest() {
-+	install -d ${PTEST_UNIT_BUILD}
-+	cd ${PTEST_UNIT_BUILD}
-+	oe_runconf --disable-shared --enable-static
-+}
-+
- do_compile_ptest() {
- 	oe_runmake -C ${B}/tests
-+	oe_runmake -C ${PTEST_UNIT_BUILD}/lib libcurlu.la
-+	oe_runmake -C ${PTEST_UNIT_BUILD}/tests/unit units
- }
- 
- do_install_ptest() {
-@@ -166,6 +184,11 @@ do_install_ptest() {
- 	done
- 	rm -f ${D}${PTEST_PATH}/tests/libtest/libhostname.la
- 
-+	install -d ${D}${PTEST_PATH}/tests/unit
-+	${PTEST_UNIT_BUILD}/libtool --mode=install install -m 0755 \
-+		${PTEST_UNIT_BUILD}/tests/unit/units \
-+		${D}${PTEST_PATH}/tests/unit/
-+
- 	install -d ${D}${PTEST_PATH}/tests/server
- 	for name in $(makefile-getvar ${B}/tests/server/Makefile noinst_PROGRAMS); do
- 		${B}/libtool --mode=install install ${B}/tests/server/$name ${D}${PTEST_PATH}/tests/server
 -- 
 2.35.6
