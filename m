@@ -1,137 +1,157 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2371.1796767663914427070
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3371.1796771000957871100
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 14:07:44 -0800
+ Tue, 08 Dec 2026 15:03:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=Gk4STnbH;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=gLowUinw;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: ricardo.salveti@oss.qualcomm.com)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KkEJf3868423
-	for <openembedded-core@lists.openembedded.org>; Tue, 8 Dec 2026 22:07:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=UYm9ZHzn/pbuQiBdrQ3jMhKSUq2jY0D/js8
-	iWotx8e8=; b=Gk4STnbHpVM32SuEqtHG/un4pHEBMspvU0LUDsBxECrklbRuKA7
-	F/iMEXOs3vwO0z7QHStrD7X3l+FX286V90dXn4xS9PL6Z7mQ+RcOtaQUmPbRgh5X
-	0v7ZQOUaVr/gsC5cF0Vd3alPsa2cvpZ6lMTmTTKt6Xyzbd3ByL795uKZ8ficKf17
-	0He1nUXJPeUMMcB2jSvcNVDiIvFHv5JsnKjpAuaz7BLh9mIzjoHd5Y1ZZDvzLOMo
-	J7SXdikX6H5wPPPJelrLY7HqAaN+MX/YvtPO+KYOcckJfIUOVFBnGb6fZhvkhJ/G
-	yWzdj8XElJtW4h0Yei/lgbn+CoxIwy7MTRQ==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh18n5s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 22:07:42 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f20dc236b7so2757285ad.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 14:07:42 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=mV55k1l8;
+ spf=pass (domain: smile.fr, ip: 209.85.128.44, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so1834615e9.2
+        for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 15:03:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796767662; x=1797372462; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UYm9ZHzn/pbuQiBdrQ3jMhKSUq2jY0D/js8iWotx8e8=;
-        b=gLowUinw5Kr3+uzjcCp2YERNLd11umjvJ5vZmYiO/OnLRKvdS2tbCmpgQ5nkx8eXSR
-         egjE/4XmoTR8ttgsdMMyGJ1J6+R4V8x5SwWkzLSSVV5u564i/nyR0UVHZv33UVSdtrOg
-         kF9mvMd5jhX9OoVkWikM2MA+yeJu/y9wxKzo2NaPqVRHJcoBWoQRnnERtEijcmSCIPVI
-         Hrf3ieWX+YypVChpjaq1rENAvCOWHEVRifmZ3noKl1hKWbFfrpuBWEAu2W4mGx8fKGrT
-         nkamo4yHUH8KKxbXjf1gnRLqnrQfbivyCqZW1xSRlUAp14HCJb/DqQd05WyPLYYU8rv5
-         XN/Q==
+        d=smile.fr; s=google2; t=1796770999; x=1797375799; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eBJCmKY3DwkcwvZKlVJXZNfWj05fCd98tbIeI1dS/L4=;
+        b=mV55k1l80sbDAaciqNKJXVmiIYPBvvHR74leBR4wNRJz1n4q6UUrwL+ZMBb5ncosLM
+         uZHivebYzKQTfXvgTb2EIwbXcNQYdgTFfbQM8huNqcQZyFxOoQEG0yBGCY3PiV9ylY91
+         cHopFlBMryyLb4Gc/AF/VaMt1q+uti+pJdB52lThVrSr72s04sy7WTjG73bVWK9Xv7J1
+         nGXClGfZcAM/Gyn6rKrZz+O+2tQEu7GusQts1dFJFwJl8k1+srb5gxwxq5xqysjT6OSD
+         lp4H8UWpkP/tsmUJyl2jXrBWYBYIPb1EwJF9nQY1fXI/tFApAujkZ9K9FP+olbVaAH/j
+         t8Pw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796767662; x=1797372462;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UYm9ZHzn/pbuQiBdrQ3jMhKSUq2jY0D/js8iWotx8e8=;
-        b=OjZ08Y0DA2tZMKZomWAjUomilvLmVw452GrSH+/41lTgR/C9Q+D91PnzpGaqFDnRL7
-         RNFArd6zSeqkAnfGgusZgUDZ8ZQdI2jc932IYvx7xrbnoy2E8f2QlOh+r9IffBKqhXwK
-         C2PAkp8jHoqwQ/rtvBrLxDvv2S4JcU6m7XYqjt8b63ZfhvuOVhgeMudtrUsLjxogZAnr
-         +0ILKsm3wH9Wqdm/0b/3wZXkV4kEIMwy9dNC5+GoDif+7LkdWgDNl4Ci0rK5NuzzX5Gh
-         PbhXFNoDwUNKZl2UCa5kE8VLorb/XjZIDPs1VnHA4at39cpOFflWnkkcDpLlhKetCz+L
-         qbeA==
-X-Gm-Message-State: AB4q+uGEiie/CsMuNB2y1MTyXO9Vg5Uj2uts1fypAviq5CZB7FgbBx9J
-	nSMFYclyYl6k03LIAVSa7mzkGIatvqdhXH8IqrmlBtoa5pPP+bgFqs2JY37Jp+rSrooc6AXEwz7
-	hBz731GNgRznSg2UqoyedEyiEjRoN5SbamUWb0T113Igu8+E7zMX/fsnD8QKrburPGFeGtZkz//
-	SxgfqSJt8tESfRGdw=
-X-Gm-Gg: AZFdTZfkU34KLpZAiQ+jmud+JakejII9QUxrwb7N+kgy8jx032S60zpSnNMc13MMSRr
-	Us5SHHSxCP2iFbb1kA0U+KMuwx9uHeUBSjn+oQGmovP2mBnthaFL28b5Kq4ml2CnN9fJSCENcZc
-	ni7DEl+5i2Xqz7xHMnUYqzo/Qgml33oblHxKkH8XLSWDpRW52V7rS7l44s4hm4jVKxwGwipo5ZF
-	32aaJ2i1RZe22/dcU2+x3b6YdK9UI+ftCATUAzwuQ9fq9OLezsiKnRUbp/+b8AR9IRgElwiDKN7
-	ghjepUApFrnDb0oOoKgXX4m66LHX/3yS/5jl5OKmMLkh1tmaW5XIrSFFJCLwFO4fdySpSpqu99Y
-	3p/X7p1Q13iioI4XVtaUckaZact2sPqGTMXMH5yXjvU4KMN6jera/WcIRPlQ+4gmVx3svhdPbBt
-	6dt4gY0IBjiRI92sdoQIVvXxYU27tm53mnNAx9FvYDPSKTaE//JJVbnQ+PV94XYwkmDbTw1xYHE
-	/m+oq97zyhhBbw=
-X-Received: by 2002:a17:902:ea10:b0:2e2:e3aa:7a35 with SMTP id d9443c01a7336-2f42c5487c4mr6308955ad.36.1796767661746;
-        Tue, 08 Dec 2026 14:07:41 -0800 (PST)
-X-Received: by 2002:a17:902:ea10:b0:2e2:e3aa:7a35 with SMTP id d9443c01a7336-2f42c5487c4mr6308705ad.36.1796767661172;
-        Tue, 08 Dec 2026 14:07:41 -0800 (PST)
-Received: from ip-172-31-25-255.us-west-2.compute.internal (ec2-35-83-207-173.us-west-2.compute.amazonaws.com. [35.83.207.173])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c26b4c5sm3036495ad.0.2026.12.08.14.07.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 14:07:40 -0800 (PST)
-From: Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Paul Barker <paul@pbarker.dev>
-Subject: [PATCH 0/4] oe-selftest: uki: check the UKI contents without booting it
-Date: Tue,  8 Dec 2026 22:07:26 +0000
-Message-ID: <20261208220730.536438-1-ricardo.salveti@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: NLmRprZzkrNV-s0n3FHhJ9cetWcmnz_S
-X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b187fae cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=P2/bgbqRawb6I1+7fxbs5g==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=tKaQPWXMAGzDsQCkMpAA:9
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA4MSBTYWx0ZWRfX4EAvaQlA2nCr
- 9Bg4XuuTaBURS6vt7LxqfLVm3teb4zHwnbnaN8/5HlxHUMJJoeipH1Ut89A7RvFCYPIfEHY+j6/
- UjuEEW3gql/UZ7IPWbxdtXDeImJUNTm600TwkAhr+V/6KE7xJ+MHAXV5g6FPIJTuzLxYUE5bWeR
- r6b0sow8uSeWX1C/JepUwO5qBKmtWsesKySk3izo8WxJXXk8KVE9V2IpSXxyrsAUneiFZ1pZwLK
- YK9IfOgEoWVxOElu9+J+A3Dh0935zb77VyYM393ayAHo/GUFFLBcEvmrHULWivlPo3dTO+ndKQS
- M2HrApfvUL4GbNIjIxiYWsMqtzuuCjXGABG99nsZWD2F/4nSn4UBV1cgeJ2OYsG6fKPa/dGit6V
- 3jkMjmzc5ZPgX59/+38AmN2tjXZ2koqSZq6Pqz+zGeeXwXuRWzdGQ2b3ZKs8adaHFm8zm/B2F+c
- 0ddE6exhUuzfSy8pJPw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA4MSBTYWx0ZWRfX3pzFQbPyNfRB
- 0Y3me+K6ynGoIhJx5dbLkHgzg3FrupMeTXX2RLMa8vbVc4hu7BHzlydAgZj/tGf6f2D5941Y7Pf
- tebOB6HBYToZpgjJlaTdHdAO81DHjis=
-X-Proofpoint-GUID: NLmRprZzkrNV-s0n3FHhJ9cetWcmnz_S
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080081
+        d=1e100.net; s=20260707; t=1796770999; x=1797375799;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eBJCmKY3DwkcwvZKlVJXZNfWj05fCd98tbIeI1dS/L4=;
+        b=BZECxOHU7glFAR1R6ZeQZUnafc+wdSSj+f5PfSGt50J/r9RvfT0344Yh9AVS9ungUm
+         8oVmYotVdhgFNKFbjnZ8Y/TegoMAB6t7r1bMs4MiL7Zik4s3dqdDhTcIrCSin7ipj06W
+         WxEBIQSAOWIzG5XOCEZMcMNQ2lBnzD3Pg/qGFi9YP7irs+dhEOpuMEIJLuWUQFm2JkW8
+         no49zM5ZyN/D3GGgNxVWwqMuxdUCbBobFeUJXfqY6Zp+jZqC+RhVs/O37xpBeqWQs+K6
+         PjArCZoU4P2/G/1pRf8o2+01jeaorFrtmhMyDN5jfP9ckpqA3pXUv6DT4UYl4/605Jcu
+         moEg==
+X-Forwarded-Encrypted: i=1; AL+hErHMIHWldeas6KNZB47x//OwUh/xekRrZsRb1iKMYlbsdeoRTGki5P79lubWmMgySUHGLVk3uWRjQSBBURIQSu9qZA==@lists.openembedded.org
+X-Gm-Message-State: APuU4Z8alJO2Vl34YaCjSdi5Q5S8meLwEgPZH4O2OotKq3k4UcYMsYUk
+	m/ouKmUZdLoxKTIul+OGlXqhZ9qzc4zGsFqPnivvPoVxq6IO6IF3nCOqRiOLnQTDIK0=
+X-Gm-Gg: AZFdTZcP+OP1PS023oUp6Ybw8646+90k55073dlsvBWxmhabgxQM641VMGFUnybMnzo
+	OIKAhcD3/0JkzdKimtO86JqC/cLu2+ZsEd1e6xOTbVlgTKNzAXNpQGN4g71abnodAlri0pKTh5e
+	1tHF6m3ADH+mIgxK/X1KN3KNPXWPKpuCXqNXdXrnmu61pluF0qa3t+qRLfApe6bgbflB2Oaj1lx
+	3BEBQY+iGJSt/gtEvj7E5lBvnYbsSDyccCZYCBn69qHKeE8bqXZk0gF2P0QMNEz7M8juXaoXwY1
+	IcyeHSZFPAfpR2+pl5ol8rZWZtErFTYwZKcn9zPdgReVRM2YIArEa9KvzGTxSFTxndX3CcXqbA4
+	twWXVFfEJnl693mI+RJoVXWGyS+UZmk4OKwJH4ESjvpfxqmg3oXUcQQXT+lKSZvWzLf3EoURVZp
+	1SLgBpXlIqMGws6RfXh7SU8YgVGTjuEOBOGt2y2gA/mOZZVx0iqqt+cnuQu9yG63z/0HS+ZmRaG
+	ZAuOcwsdgOJ0aA9/WRSSwUEIirBsoH1jouipUhErA+XMI5GCnxs2ZrxXL7o398iywiihsanbgXS
+	bsBMk7/N+Md8p56V2fyA4YIRFHAh8De8BqMP9Rsk25sI4VcHnEsGqpT85Llwn93kVKD7ZeKdsxZ
+	VZ0k3FsKrN4LcQfL2
+X-Received: by 2002:a05:600d:12:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bc0ed2ffaemr12017005e9.7.1796770999167;
+        Tue, 08 Dec 2026 15:03:19 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa0093cd17dbd152016f.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:93cd:17db:d152:16f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm1925106f8f.43.2026.12.08.15.03.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 15:03:18 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 00:03:18 +0100
+Message-Id: <DNFQ5TJAM0UI.MT8V7BBESM5T@smile.fr>
+Subject: Re: [OE-core] [blacksail][PATCH] gcc: Fix for CVE-2026-115456
+From: "Yoann Congal" <yoann.congal@smile.fr>
+Cc: <Sundeep.Kokkonda@windriver.com>
+To: <Harish.Sadineni@windriver.com>,
+ <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261124060835.2127766-1-Harish.Sadineni@windriver.com>
+In-Reply-To: <20261124060835.2127766-1-Harish.Sadineni@windriver.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 22:07:54 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252309
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 23:03:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252314
 
-As asked on the UKI_OS_RELEASE patch, these add build-only tests for
-uki.bbclass. Each builds the UKI with "bitbake core-image-minimal -c uki"
-and reads its sections back with the ukify of the native sysroot
-("ukify inspect --json"), so no firmware or qemu is involved.
+On Tue Nov 24, 2026 at 7:08 AM CET, Harish via openembedded-core Sadineni w=
+rote:
+> From: Harish Sadineni <Harish.Sadineni@windriver.com>
+>
+> libstdc++: Fix std::from_chars to not read past end of input [PR127666]
+>
+> The bug report points out one out-of-bounds read and the second was
+> found by an LLM. The testcase was generated by an LLM. The code fixes
+> are artisanal handwritten code.
+>
+> References:
+> https://nvd.nist.gov/vuln/detail/cve-2026-115456
+> https://bugzilla.redhat.com/show_bug.cgi?id=3D2563044
+> https://gcc.gnu.org/cgit/gcc/commit/?h=3Dreleases/gcc-16&id=3Df69969225a0=
+91c2dc6c70f0cf2a43cca1ec25318
+>
+> Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
+> ---
+>  meta/recipes-devtools/gcc/gcc-16.2.inc        |   1 +
+>  .../gcc/gcc/0027-CVE-2026-115456.patch        | 141 ++++++++++++++++++
+>  2 files changed, 142 insertions(+)
+>  create mode 100644 meta/recipes-devtools/gcc/gcc/0027-CVE-2026-115456.pa=
+tch
+>
+> diff --git a/meta/recipes-devtools/gcc/gcc-16.2.inc b/meta/recipes-devtoo=
+ls/gcc/gcc-16.2.inc
+> index 3497493619..ea7b25b6f5 100644
+> --- a/meta/recipes-devtools/gcc/gcc-16.2.inc
+> +++ b/meta/recipes-devtools/gcc/gcc-16.2.inc
+> @@ -75,6 +75,7 @@ SRC_URI =3D "${BASEURI} \
+>             file://0001-mapper-localhost-might-not-be-known.patch \
+>             file://0001-Fix-check-for-working-assembler-gdwarf-4-option.p=
+atch \
+>  	   file://0026-CVE-2026-102010.patch \
+> +	   file://0027-CVE-2026-115456.patch \
+>  "
+> =20
+>  UNPACKDIR =3D "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+> diff --git a/meta/recipes-devtools/gcc/gcc/0027-CVE-2026-115456.patch b/m=
+eta/recipes-devtools/gcc/gcc/0027-CVE-2026-115456.patch
+> new file mode 100644
+> index 0000000000..bbbbc34a17
+> --- /dev/null
+> +++ b/meta/recipes-devtools/gcc/gcc/0027-CVE-2026-115456.patch
+> @@ -0,0 +1,141 @@
+> +From f69969225a091c2dc6c70f0cf2a43cca1ec25318 Mon Sep 17 00:00:00 2001
+> +From: Jonathan Wakely <jwakely@redhat.com>
+> +Date: Thu, 1 Oct 2026 17:39:33 +0100
+> +Subject: [PATCH] libstdc++: Fix std::from_chars to not read past end of =
+input
+> + [PR127666]
+> +
+> +The bug report points out one out-of-bounds read and the second was
+> +found by an LLM. The testcase was generated by an LLM. The code fixes
+> +are artisanal handwritten code.
+> +
+> +Assisted-by: LLM
+> +
+> +libstdc++-v3/ChangeLog:
+> +
+> +	PR libstdc++/127666
+> +	* src/c++17/floating_from_chars.cc (pattern): Avoid reading past
+> +	the end of the input. Remove unused variable.
+> +	* testsuite/20_util/from_chars/127666.cc: New test.
+> +
+> +CVE: CVE-2026-115456
+> +Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/commit/?h=3Drele=
+ases/gcc-16&id=3Df69969225a091c2dc6c70f0cf2a43cca1ec25318]
+> +
+> +Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
+> +(cherry picked from commit 524847fec983eaedca147840ce46fcbb0cd38952)
 
-They cover the three recent uki.bbclass changes (UKI_OS_RELEASE,
-UKI_HWIDS, and several devicetrees through --devicetree-auto) and the
-other inputs of the class: kernel, initramfs, command line,
-INITRAMFS_FSTYPES, KERNEL_VERSION, UKI_CONFIG_FILE, UKIFY_CMD, and its
-errors for missing inputs. The secure boot signing (UKI_SB_KEY and
-UKI_SB_CERT) is not covered, as it needs sbsign from meta-secure-core.
+Hello,
 
-They run on x86-64 and aarch64 and are not tagged "machine". With a
-warm sstate cache the nine tests take about six minutes on qemux86-64.
+Upstream commit had a `Reviewed-by: Tomasz Kami=C5=84ski <tkaminsk@redhat.c=
+om>`
+your patch does not have (There is a non-ASCII char in there so you
+might want to check your tooling).
 
-Ricardo Salveti (4):
-  oe-selftest: uki: check the UKI contents without booting it
-  oe-selftest: uki: test UKI_DEVICETREE and UKI_HWIDS
-  oe-selftest: uki: test the optional inputs and the ukify options
-  oe-selftest: uki: test that missing inputs fail the build
+Can you send a v2 with this trailer preserved?
 
- meta/lib/oeqa/selftest/cases/uki.py | 201 +++++++++++++++++++++++++++-
- 1 file changed, 200 insertions(+), 1 deletion(-)
-
--- 
-2.43.0
+Thanks!
+--=20
+Yoann Congal
+Smile ECS
 
