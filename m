@@ -1,190 +1,173 @@
-Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6202.1796709211104854433
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6858.1796711195313726512
  for <openembedded-core@lists.openembedded.org>;
- Mon, 07 Dec 2026 21:53:31 -0800
+ Mon, 07 Dec 2026 22:26:35 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: lge.com, ip: 156.147.23.52, mailfrom: mark.yang@lge.com)
-Received: from unknown (HELO lgeamrelo02.lge.com) (156.147.1.126)
-	by 156.147.23.52 with ESMTP; 8 Dec 2026 14:53:29 +0900
-X-Original-SENDERIP: 156.147.1.126
-X-Original-MAILFROM: mark.yang@lge.com
-Received: from unknown (HELO markyang..) (10.177.122.207)
-	by 156.147.1.126 with ESMTP; 8 Dec 2026 14:53:29 +0900
-X-Original-SENDERIP: 10.177.122.207
-X-Original-MAILFROM: mark.yang@lge.com
-From: mark.yang@lge.com
-To: openembedded-core@lists.openembedded.org
-Cc: Bruce Ashfield <bruce.ashfield@gmail.com>,
-	Markus Volk <f_l_k@t-online.de>,
-	"mark.yang" <mark.yang@lge.com>
-Subject: [PATCH v2 2/2] kernel-module-split: strip and re-sign compressed kernel modules
-Date: Tue,  8 Dec 2026 14:53:21 +0900
-Message-ID: <20261208055321.811754-2-mark.yang@lge.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208055321.811754-1-mark.yang@lge.com>
-References: <20261208055321.811754-1-mark.yang@lge.com>
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=QJEMV/HO;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=P5wQAnis;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a254551ed4-c76bafcf-624b-49f3-ae5c-97ea8a43fa5f-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1796711194;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=DGR/t2I93V74VLXbpETg/6T33nh8RzOHNU3ayM+M9Dk=;
+	b=QJEMV/HOb1SOQqID0GcsjdPbMTeswEWz77OYKivgDllEGfwFnc/2CuVDvsZyZOvx
+	s/5Chk42tBev4xZ9VEIr8T0FsJHhMbHP5Wmp68NvMJIcp4yszD3egaankOTy3H2MZ7W
+	dMtJqa7qAS0KfALth3EulKkYtz1YoQ1fuKqCQ4zs=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796711194;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=DGR/t2I93V74VLXbpETg/6T33nh8RzOHNU3ayM+M9Dk=;
+	b=P5wQAnisc1a7lgeNA5OxcNZo6Sr8XTXDP6itplh6yf15RhUXeHLLXjHuSEFPLue+
+	GpAIbTNUYpCmSyb9oPZKysBZpYuPjWaSXOWQewpSeSN40scYbCwp8GyELtcPVPSN9iO
+	Nn842rdSXlLpCcUIgJQoc1GlNGwnwsDy+eR7Zquc=
+Content-Type: multipart/mixed; boundary="===============1441176194075081351=="
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: auh@yoctoproject.org
+To: Leon Anavi <leon.anavi@konsulko.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] python3-xmltodict: upgrading to 1.1.0 SUCCEEDED
+Message-ID: <010101a254551ed4-c76bafcf-624b-49f3-ae5c-97ea8a43fa5f-000000@us-west-2.amazonses.com>
+Date: Tue, 8 Dec 2026 06:26:34 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.12.08-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 05:53:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252225
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 06:26:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252231
 
-From: "mark.yang" <mark.yang@lge.com>
+--===============1441176194075081351==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Strip compressed kernel modules like uncompressed ones,
-and sign them again if CONFIG_MODULE_SIG_ALL is set.
+Hello,
 
-do_package does not strip compressed modules or split out their debug
-info and sources, since they are not ELF files.
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *python3-xmltodict* to *1.1.0* has Succeeded.
 
-Module compression is the default on Raspberry Pi. meta-raspberrypi
-builds with bcm2711_defconfig and bcm2712_defconfig, and both enable
-CONFIG_MODULE_COMPRESS_XZ.
+Next steps:
+    - apply the patch: git am 0001-python3-xmltodict-upgrade-1.0.4-1.1.0.patch
+    - check the changes to upstream patches and summarize them in the commit message,
+    - compile an image that contains the package
+    - perform some basic sanity tests
+    - amend the patch and sign it off: git commit -s --reset-author --amend
+    - send it to the appropriate mailing list
 
-Comment 3 of [YOCTO #12927] asks to take compressed modules into
-account in stripping and signing. The fixes for that bug do not
-handle them.
+Alternatively, if you believe the recipe should not be upgraded at this time,
+you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
+automatic upgrades would no longer be attempted.
 
-To reproduce, build linux-yocto for qemuarm64 with
-features/debug/debug-kernel.scc in KERNEL_EXTRA_FEATURES,
-SPDX_INCLUDE_COMPILED_SOURCES = "1" and a fragment which enables
-CONFIG_MODULE_SIG, CONFIG_MODULE_SIG_ALL, CONFIG_MODULE_COMPRESS and
-CONFIG_MODULE_COMPRESS_XZ.
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
-Code which is only built as compressed modules is missing from the
-kernel SPDX, since SPDX_INCLUDE_COMPILED_SOURCES filters it on the
-debugsources list. scripts/contrib/improve_kernel_cve_report.py then
-ignores its CVEs as not-applicable-config.
+Regards,
+The Upgrade Helper
 
-The kernel module steps of do_package change for compressed modules:
+-- >8 --
+From a4e9687c10ab99c83414e31cd1c291c9b0b09b24 Mon Sep 17 00:00:00 2001
+From: Upgrade Helper <auh@yoctoproject.org>
+Date: Tue, 8 Dec 2026 05:27:45 +0000
+Subject: [PATCH] python3-xmltodict: upgrade 1.0.4 -> 1.1.0
 
-  without CONFIG_MODULE_SIG_ALL
-    before  strip (skipped) -> split
-    after   decompress -> strip -> compress -> split
-
-  with CONFIG_MODULE_SIG_ALL
-    before  strip (skipped) -> re-sign (skipped) -> split
-    after   decompress -> strip -> re-sign -> compress -> split
-
-- Only the modules below ${PKGD}${KERNEL_MODULE_INSTALL_PREFIX} are
-  decompressed. Each one is compressed again in the format it has in
-  ${D}, so a module installed uncompressed stays uncompressed.
-- With CONFIG_MODULE_SIG_ALL, compressed modules are re-signed after
-  stripping. The skip for them is dropped, as stripping now removes
-  their signature.
-- Kernels before 6.12 are handled the same way.
-- modules_sign gets empty compression options, so that it only signs.
-  Otherwise it compresses each module in the format of the kernel
-  config, not in the format the module has in ${D}.
-
-This is a behaviour change for every kernel which compresses its
-modules. Their debug files now go to the -dbg packages, and with debug
-info, their sources go to the -src packages. Recipes without compressed
-modules are packaged as before.
-
-Signed-off-by: mark.yang <mark.yang@lge.com>
 ---
-v2:
-- rebased on 1/2
-- compress each module again in the format of its matching file in
-  ${D}, as Bruce suggested
-- limit both finds to ${PKGD}${KERNEL_MODULE_INSTALL_PREFIX}
-- note which kernel version the compression options come from
-- list every kernel option the reproducer needs
+ .../{python3-xmltodict_1.0.4.bb => python3-xmltodict_1.1.0.bb}  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-devtools/python/{python3-xmltodict_1.0.4.bb => python3-xmltodict_1.1.0.bb} (82%)
 
- .../kernel-module-split.bbclass               | 55 ++++++++++++++-----
- 1 file changed, 41 insertions(+), 14 deletions(-)
+diff --git a/meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb b/meta/recipes-devtools/python/python3-xmltodict_1.1.0.bb
+similarity index 82%
+rename from meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb
+rename to meta/recipes-devtools/python/python3-xmltodict_1.1.0.bb
+index fae85b583f..1edd154f3d 100644
+--- a/meta/recipes-devtools/python/python3-xmltodict_1.0.4.bb
++++ b/meta/recipes-devtools/python/python3-xmltodict_1.1.0.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/martinblech/xmltodict"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=01441d50dc74476db58a41ac10cb9fa2"
+ 
+-SRC_URI[sha256sum] = "6d94c9f834dd9e44514162799d344d815a3a4faec913717a9ecbfa5be1bb8e61"
++SRC_URI[sha256sum] = "5e4286de30b4379722733b782c6e2aa9f18aa5194abef49cd2c11e7f65246a35"
+ 
+ CVE_PRODUCT = "xmltodict:xmltodict"
+ 
+-- 
+2.47.1
 
-diff --git a/meta/classes-recipe/kernel-module-split.bbclass b/meta/classes-recipe/kernel-module-split.bbclass
-index d4e06c8ccb..9c8d0da851 100644
---- a/meta/classes-recipe/kernel-module-split.bbclass
-+++ b/meta/classes-recipe/kernel-module-split.bbclass
-@@ -36,9 +36,13 @@ modprobedir ??= "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${nonarch_b
- KERNEL_SPLIT_MODULES ?= "1"
- PACKAGESPLITFUNCS =+ "split_kernel_module_packages"
- # Order matters:
--# 1. Strip the modules
--# 2. Re-sign the modules (if enabled)
--# 3. Split the packages
-+# 1. Decompress the modules (if the kernel compressed them)
-+# 2. Strip the modules
-+# 3. Re-sign the modules (if enabled)
-+# 4. Compress the modules again (if they were compressed)
-+# 5. Split the packages
-+PACKAGE_PREPROCESS_FUNCS += "pre_strip_kernel_modules_decompress"
-+PACKAGESPLITFUNCS =+ "post_strip_kernel_modules_compress"
- PACKAGESPLITFUNCS =+ "post_strip_kernel_modules_signing"
- 
- KERNEL_MODULES_META_PACKAGE ?= "${@ d.getVar("KERNEL_PACKAGE_NAME") or "kernel" }-modules"
-@@ -49,6 +53,15 @@ KERNEL_MODULE_PROVIDE_VIRTUAL ?= "1"
- 
- MODULES_MODULE_SYMVERS_LOCATION ?= ""
- 
-+# A compressed module is not an ELF file and package stripping skips it.
-+pre_strip_kernel_modules_decompress(){
-+    modlib="${PKGD}${KERNEL_MODULE_INSTALL_PREFIX}"
-+    [ -d "$modlib" ] || return 0
-+    find "$modlib" -type f -name '*.ko.gz' -exec gzip -d -f {} +
-+    find "$modlib" -type f -name '*.ko.xz' -exec xz -d -f {} +
-+    find "$modlib" -type f -name '*.ko.zst' -exec zstd -d --rm -f -q {} +
-+}
-+
- # This function supports both in-tree and out-of-tree modules.
- post_strip_kernel_modules_signing(){
-     # Read .config values to determine if module auto-signing is enabled
-@@ -56,29 +69,43 @@ post_strip_kernel_modules_signing(){
-     is_module_sig="$(${STAGING_KERNEL_DIR}/scripts/config --file ${KBUILD_OUTPUT}/.config --state MODULE_SIG)"
-     is_module_sig_all="$(${STAGING_KERNEL_DIR}/scripts/config --file ${KBUILD_OUTPUT}/.config --state MODULE_SIG_ALL)"
- 
--    # Compressed modules are not ELF files, so package stripping leaves them
--    # untouched and the signature made during modules_install is still valid.
--    # Re-signing them is not only unnecessary but fails: the install targets
--    # carry the compression suffix, and the uncompressed module their rule
--    # depends on does not exist below ${PKGD}.
--    modlib="${PKGD}${KERNEL_MODULE_INSTALL_PREFIX}"
--    compressed=""
--    if [ -d "$modlib" ]; then
--        compressed="$(find "$modlib" -type f \( -name '*.ko.gz' -o -name '*.ko.xz' -o -name '*.ko.zst' \) -print -quit)"
--    fi
--    if [ "$is_modules" = "y" ] && [ "$is_module_sig" = "y" ] && [ "$is_module_sig_all" = "y" ] && [ -z "$compressed" ]; then
-+    if [ "$is_modules" = "y" ] && [ "$is_module_sig" = "y" ] && [ "$is_module_sig_all" = "y" ]; then
-         # Sign modules under ${PKGD}, with M= if out-of-tree module.
-         # Out-of-tree module Makefiles invoke the kernel Makefile by appending M= (the module directory) to MAKEFLAGS.
-         # However, they usually do not provide a modules_sign target. Therefore, the kernel modules_sign target has to
-         # be invoked manually after retrieving M= variable from package source code Makefile.
-+        #
-+        # modules_sign compresses each module it signs when the kernel
-+        # compresses its modules. Clear the compression options so that it
-+        # only signs.
-         oe_runmake \
-             -C ${KBUILD_OUTPUT}  \
-+            CONFIG_MODULE_COMPRESS_GZIP= CONFIG_MODULE_COMPRESS_XZ= CONFIG_MODULE_COMPRESS_ZSTD= \
-             MODLIB=${PKGD}${KERNEL_MODULE_INSTALL_PREFIX} \
-             ${@'M=${B}/${MODULES_MODULE_SYMVERS_LOCATION}' if not "virtual/kernel" in d.getVar('PROVIDES') else ''} \
-             modules_sign
-     fi
- }
- 
-+# Compress each module again in the format it has in ${D}. A module
-+# which was installed uncompressed has no matching compressed file in
-+# ${D}, so it stays uncompressed.
-+#
-+# The options are those of scripts/Makefile.modinst in Linux 7.2.
-+post_strip_kernel_modules_compress(){
-+    cd ${PKGD}
-+    [ -d ".${KERNEL_MODULE_INSTALL_PREFIX}" ] || return 0
-+    find ".${KERNEL_MODULE_INSTALL_PREFIX}" -type f -name '*.ko' | while read -r module; do
-+        if [ -f "${D}/$module.gz" ]; then
-+            gzip -n -f "$module"
-+        elif [ -f "${D}/$module.xz" ]; then
-+            xz --check=crc32 --lzma2=dict=1MiB -f "$module"
-+        elif [ -f "${D}/$module.zst" ]; then
-+            zstd --rm -f -q "$module"
-+        fi
-+    done
-+}
-+
- python split_kernel_module_packages () {
-     import re
- 
+
+--===============1441176194075081351==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: FILELIST: added "/usr/lib/python3-xmltodict/ptest/tests/test_comment_short_empty_elements.py"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 40114 to 63835 (+59%)
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGSIZE changed from 67129 to 74819 (+11%)
+Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
+  /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info
+
+--===============1441176194075081351==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/python3-xmltodict: SRC_URI changed from "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.0.4.tar.gz" to "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.1.0.tar.gz"
+packages/x86-64-v3-poky-linux/python3-xmltodict: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 40114 to 63835 (+59%)
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: FILELIST: added "/usr/lib/python3-xmltodict/ptest/tests/test_comment_short_empty_elements.py"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGSIZE changed from 67129 to 74819 (+11%)
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PV changed from "1.0.4" to "1.1.0"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGV changed from 1.0.4 [default] to 1.1.0 [default]
+Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
+  /usr/lib/python3.15/site-packages/xmltodict-1.0.4.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info
+
+--===============1441176194075081351==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-python3-xmltodict-upgrade-1.0.4-1.1.0.patch"
+
+RnJvbSBhNGU5Njg3YzEwYWI5OWM4MzQxNGUzMWNkMWMyOTFjOWIwYjA5YjI0IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IFR1ZSwgOCBEZWMgMjAyNiAwNToyNzo0NSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMteG1sdG9kaWN0OiB1cGdyYWRlIDEuMC40IC0+IDEuMS4wCgotLS0KIC4uLi97cHl0aG9u
+My14bWx0b2RpY3RfMS4wLjQuYmIgPT4gcHl0aG9uMy14bWx0b2RpY3RfMS4xLjAuYmJ9ICB8IDIg
+Ky0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1l
+IG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24ve3B5dGhvbjMteG1sdG9kaWN0XzEuMC40LmJi
+ID0+IHB5dGhvbjMteG1sdG9kaWN0XzEuMS4wLmJifSAoODIlKQoKZGlmZiAtLWdpdCBhL21ldGEv
+cmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy14bWx0b2RpY3RfMS4wLjQuYmIgYi9tZXRh
+L3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMteG1sdG9kaWN0XzEuMS4wLmJiCnNpbWls
+YXJpdHkgaW5kZXggODIlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24v
+cHl0aG9uMy14bWx0b2RpY3RfMS4wLjQuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1kZXZ0b29s
+cy9weXRob24vcHl0aG9uMy14bWx0b2RpY3RfMS4xLjAuYmIKaW5kZXggZmFlODViNTgzZi4uMWVk
+ZDE1NGYzZCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24z
+LXhtbHRvZGljdF8xLjAuNC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5
+dGhvbjMteG1sdG9kaWN0XzEuMS4wLmJiCkBAIC0zLDcgKzMsNyBAQCBIT01FUEFHRSA9ICJodHRw
+czovL2dpdGh1Yi5jb20vbWFydGluYmxlY2gveG1sdG9kaWN0IgogTElDRU5TRSA9ICJNSVQiCiBM
+SUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFO21kNT0wMTQ0MWQ1MGRjNzQ0NzZkYjU4
+YTQxYWMxMGNiOWZhMiIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjZkOTRjOWY4MzRkZDllNDQ1
+MTQxNjI3OTlkMzQ0ZDgxNWEzYTRmYWVjOTEzNzE3YTllY2JmYTViZTFiYjhlNjEiCitTUkNfVVJJ
+W3NoYTI1NnN1bV0gPSAiNWU0Mjg2ZGUzMGI0Mzc5NzIyNzMzYjc4MmM2ZTJhYTlmMThhYTUxOTRh
+YmVmNDljZDJjMTFlN2Y2NTI0NmEzNSIKIAogQ1ZFX1BST0RVQ1QgPSAieG1sdG9kaWN0OnhtbHRv
+ZGljdCIKIAotLSAKMi40Ny4xCgo=
+
+--===============1441176194075081351==--
