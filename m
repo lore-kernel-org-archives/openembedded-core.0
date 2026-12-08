@@ -1,105 +1,65 @@
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.15489.1796745614163306674
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.16483.1796747463535583882
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 08:00:14 -0800
+ Tue, 08 Dec 2026 08:31:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=my3Fq76Z;
- spf=pass (domain: smile.fr, ip: 209.85.221.53, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a357b1c649so2767491f8f.3
-        for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 08:00:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796745613; x=1797350413; darn=lists.openembedded.org;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WyVEYrbutJagVbp2B35xdFKYRIn8LEgmuup2jAkrT90=;
-        b=my3Fq76ZmFN2DDn/iGIPDHW5qtvNmXz5zVJaFFYtONXocJDaKQeTPZI5C0tt8qXZth
-         /NorC/GkGgzft2bEzhqVsrjGrbZ9Arv7rD9vJ5BfGX1uAHUqn4TKWgCEt694qWHpSv8q
-         MN7sW4+VkEaC7AG7T07M/enMf+vqEO3t9EIkIH9jiEPRTyGAtPanCWciIaxpUOp2uzmx
-         GTMaluAElHjOJMgd2pOXl2R9bEEe0ioxJsthNnqLREgAMvqXhNhSUkrG5ymAF/Xu3P0F
-         EKd4LOJClt6LLVpy0WBO7OV+4OErPJzv0erAeiA57aKLGBoIoaFmqbI8cbLVpcwubccE
-         it8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796745613; x=1797350413;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WyVEYrbutJagVbp2B35xdFKYRIn8LEgmuup2jAkrT90=;
-        b=jrB0rNkkYNeP9e7ftxRoxfD6vgcHau9vC4lcnKIEJ2UBUrrxWhQz3pBVSsL5G1QH1h
-         jZKBFGU1ZlDKt12GAv7EnRHZDQrEuE1oL+ybtg0swKcnD3l9qmarM02UVlSRx5g+/rdw
-         04taX4GfMLyZyQZRlCKpd2wpyUN0sM3IsNWD6ZUMzCCH+B9DJYOJP5B8kVgvsvDviSpL
-         dyqefeZFmECppRN9WWTgumoQoxxzgaRInkwy6p8efyH5zi2tVrna8Sdqq9WrfIFgjV8k
-         2Rui+HmOJtQamczFP9gpqq4TmMDxz5IU5sV6n9ovT+srszWH6QVQudOoLS6qyLSq0PSI
-         U7KA==
-X-Forwarded-Encrypted: i=1; AL+hErFcaII5LJ9HAgwMCLu3MxiozgG7cf7Rr2ggMopGoR3/iYc8tME+Q3Q5rnIplmN6UCa6z7tgupVfh1Mdm0N/DnxpUg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uHnCB/+O95ubWyQ24QTr3FUv6lFQE0DK0l0eLByo6Iykqf6/HaY
-	rKoZwCtUcw+LtW1x6lKp3j88VWbG+AZWBntzalUgBj20lmcTgeJuCPlsLX+7YIuGf50=
-X-Gm-Gg: AZFdTZcPCMduzl4NXhGpBQKCLCl/wE1M2X5B5dMG2aN1jSHP/wEfFVyPS4HSEZzpB+s
-	33B0YNHiOOXeeYZK1o8uhYFhOtiU6NSAddbMe/QcIQVtL319gYxvUbbz6MDiGJPxm9tyB+uOneu
-	oWpdoCUSC7tmItsLG66fR5vaQTArKvHO7NUftFgTbZ/0/sOXz1RnFyWZkdhb9YrWMcZFhWMuwVJ
-	MTwuCARu8391HVRX7oOmDseGoSURuMjD90oVJlj9OxAY1OGS3HwrtVhMxaiqjoz74/wxRkRKVQZ
-	9HdUbimpUSt4Wp3sqFsF9iqvwG61WvM+x+SbDtIDBjnP6DV3BMKdbqX/Uy/5yna5PHU1PmWe2uL
-	iWOFMZ3xaG9vxynzfvc7oXJiZab8xlgzEJq+/Xu+vNbK7aftT2gMsgEYcAoKBXahU9mV/fJMtLq
-	KrECiF4ZYp8+BuMkCZyPLy43SjWhyAxGKxbQvL4qhgVdypy6SmwftOS4FttbpzS6XAMM4lpwR4e
-	+sWTiIqAc+NvC4uBUS7o6Hy3pe8XMMAsYXzILKexDHQE29hPEwd/YMV8iXI+5fifBG3mqJYA+Mj
-	dsTEoR6X3Egb3/Q9yoH7eYtTm04Xc5+lVCKlu+DXG/i3pOohghQe74CaU5GwZfXtZCRlqL82K+L
-	YrRA=
-X-Received: by 2002:a05:6000:2310:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4d1ea1d5f3amr30038572f8f.33.1796745612457;
-        Tue, 08 Dec 2026 08:00:12 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa006114273eb6a3e102.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:6114:273e:b6a3:e102])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d7csm35073793f8f.41.2026.12.08.08.00.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:00:12 -0800 (PST)
-Mime-Version: 1.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=kUknlAXQ;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0771F1476
+	for <openembedded-core@lists.openembedded.org>; Tue,  8 Dec 2026 08:31:00 -0800 (PST)
+Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 575B33F86F
+	for <openembedded-core@lists.openembedded.org>; Tue,  8 Dec 2026 08:31:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796747462; bh=2sK4KmfFvmo+tWhKDpSlIzan9vMqMh1dbyvogzVfwZI=;
+	h=From:To:Subject:Date:From;
+	b=kUknlAXQM+7NV66csN5puLcW+Ep4fHmiCAcw4dBjXjEOTZQ8Gx1MIPZQ1YC41A/qG
+	 Q5Zj9ooCLeUxmPu8m6fJHUNslCmzPtolFY2ULLdvq+6JKDr/rQv8o2k7qFBctDAB2b
+	 5n1Ipc5+GwyUAmJc3rBw667iJ8eKvAklDsUPJVOk=
+From: Ross Burton <ross.burton@arm.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH] libxrender: use meson instead of autotools
+Date: Tue,  8 Dec 2026 16:30:57 +0000
+Message-ID: <20261208163057.3237150-1-ross.burton@arm.com>
+X-Mailer: git-send-email 2.43.0
+MIME-Version: 1.0
+X-ARM-No-Footer: NoDisclaimer
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 17:00:11 +0100
-Message-Id: <DNFH5V28RJSB.GZN7OT1DZ2CV@smile.fr>
-To: <dkelaiya@cisco.com>, <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core][blacksail][PATCH 2/2] perl: fix CVE-2026-82560
-From: "Yoann Congal" <yoann.congal@smile.fr>
-X-Mailer: aerc 0.20.0
-References: <20261124172341.1626772-1-dkelaiya@cisco.com>
- <20261124172341.1626772-2-dkelaiya@cisco.com>
-In-Reply-To: <20261124172341.1626772-2-dkelaiya@cisco.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 16:00:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252298
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 16:31:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252299
+Content-Type: text/plain; charset="utf-8"
 
-On Tue Nov 24, 2026 at 6:23 PM CET, Darsh Kelaiya -X (dkelaiya - E INFOCHIP=
-S PRIVATE LIMITED at Cisco) via openembedded-core wrote:
-> From: Darsh Kelaiya <dkelaiya@cisco.com>
->
-> Backport the Pod::Text margin fix [1] for the bundled podlators 6.0.2
-> modules so malformed POD cannot loop indefinitely when indentation
-> leaves no usable output width. Include the required follow-up [2],
-> which fixes Overstrike wrapping exposed by the new regression tests,
-> and carry its four renderer fixtures and test registrations.
->
-> [1] https://github.com/rra/podlators/commit/70510174f69eb54aa6d617bde4e14=
-02cd9b7c61f
-> [2] https://github.com/rra/podlators/commit/092070954c04cffeb6ffd57a78d79=
-6eed2f66e9c
-> [3] https://www.openwall.com/lists/oss-security/2026/09/19/6
->
-> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-> ---
->  .../perl/files/CVE-2026-82560_p1.patch        | 147 +++++++++
->  .../perl/files/CVE-2026-82560_p2.patch        | 298 ++++++++++++++++++
->  meta/recipes-devtools/perl/perl_5.44.0.bb     |   2 +
->  3 files changed, 447 insertions(+)
->  create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-82560_p1.pa=
-tch
->  create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-82560_p2.pa=
-tch
+This recipe has meson build files since 0.9.13, so use them.
 
-I forgot to add on 1/2 that I'll continue review with this 2/2 only.
-Please follow the blacksail branch and rebase accordingly when sending a
-v2.
+[1] libxrender 01c4bb ("meson: Add option to build with meson")
 
-Thanks!
+Signed-off-by: Ross Burton <ross.burton@arm.com>
+---
+ meta/recipes-graphics/xorg-lib/libxrender_0.9.13.bb | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/meta/recipes-graphics/xorg-lib/libxrender_0.9.13.bb b/meta/r=
+ecipes-graphics/xorg-lib/libxrender_0.9.13.bb
+index 667f469e690..7bf0b6b286c 100644
+--- a/meta/recipes-graphics/xorg-lib/libxrender_0.9.13.bb
++++ b/meta/recipes-graphics/xorg-lib/libxrender_0.9.13.bb
+@@ -13,10 +13,11 @@ LIC_FILES_CHKSUM =3D "file://COPYING;md5=3Dd8bc71986d=
+3b9b3639f6dfd6fac8f196"
+=20
+ DEPENDS +=3D "virtual/libx11 xorgproto"
+=20
++XORGBUILDCLASS =3D "meson"
++
+ PE =3D "1"
+=20
+ XORG_PN =3D "libXrender"
+=20
+ BBCLASSEXTEND =3D "native nativesdk"
+ SRC_URI[sha256sum] =3D "3fe88c609df6782e1e7af2e4de36b2563d70cd70ff7dcb1c=
+da561ad64912bb64"
+-
 --=20
-Yoann Congal
-Smile ECS
+2.43.0
 
