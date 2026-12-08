@@ -1,163 +1,167 @@
-Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10420.1796729193272123809
+Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10245.1796729193671171733
  for <openembedded-core@lists.openembedded.org>;
  Tue, 08 Dec 2026 03:26:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=eeXP1vt2;
- spf=pass (domain: est.tech, ip: 40.107.130.42, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=zZYR9uKV;
+ spf=pass (domain: est.tech, ip: 52.101.72.42, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=q7i11J6oquongUHFcobHxdMHTyhDhKL3U3Zqw2/+SScEFT9k9RK+vNLkLFqIvl4ADDZgYyMvw73Nre7QY0RMf8QAdl51rHyHIlfJtfIDpHEwobqkSlAuk2JQnRmj05sjAoDwkEMEqCw1Z+IfCOHFS4zUt3EH5YK1XWZVXS3dH7AlkUup40By2mwNaCqdAhjyL7K/v1AsFvCphNKLklZk/ctkRYFTGzVZXc2ukZNmuhERzbiefsNHrry7zidTQxXbl9tnLbCJjXc674nCr4K2JSvm1hxOaCOj6jeKa3tZEaxBpcYYen2DubRTChewpXNNNznMjO+ikTaS93RIEMZ+gw==
+ b=mcSNBZ5/2T2ESab5VQZHKbAycY1ecDH2kJBWiEQbc0WjH64mR48W+OSIkWBlK/zM7l/WWTyeegpsmEhJcXf652Jk48ImxiSd/rTJWUGTtZ2XuS/UkHZ5ElTxd/8vBg+P93BGpWWmD+752TlGnTwAgTCvlOtACx5CZ2Mo6ySHStvU85/aT6XDsBCD7ec0cImzdcZW2YVXo1xoJrpJ9YZ59uU0NtyKJzW+YNlmJj17mkcOPrj1gyPNhd6+YgDnrV32UkvY5ZHAXt6PlgMGwsT3CJQMxyMizgj29z1lv1yShFxjTOVCDHYhvScLkFxg8CYjyNtzvmGVC0dlvC7dwWudyg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5BFyOBdaYBNNt6c8uk/WNuHyH7jb2YtC09wAN9gdaIw=;
- b=Jwk0d3J1xYz7iTwkwdst4gwOxN8mseLmSedO343r2IpJcLmHQc6IzEyAZb/ZERb/jM47hAKyYtbPuNr05BB3WVddbOk9gXG3dpcG8f+kLCnsYZD4bIqeZmYiKc92cK55YS1oWfIjwXLw0t7cZvAYa0Pr8zX6OXqtHnYHVKSrVEZtro+9a6VSj8YTEjiYvqu4T3vI/Je48Jhga22CYpyeV4sIeYIO2WVn4FYPfDiLipmkJfW1VlUb9aT+bB7E0rB/FC9yHixyE8APrnvsUZgBqbQWHxlZtPO4mRtYe5NEywcQGSsL1ia0iGqwtGALUC0HUDZypAzBk1Nz8WMTTRwMrg==
+ bh=l71y865fUPGxFY1izGDfWNSo/ygLb6IaixFQ6nzfklY=;
+ b=ZdbNW25HOw/lOy219BwzK/Ut3mQpBfS4cUA17ptQI5lydwwjp1HyVWfjlZ2Jx4NYy2Xm5FlBJdOXP/Yjdvd0eQuLlbB8hznNYxmyCzGEeU7UzegRau2hnKgK6N0WsHPsfu4ZFOmYPr/n8F3YhyjVfTAd91J4/VwVEq6h6LtGLLakpHpG0A+ECFsqaLWFFPsi65A4N77FVcNBUCbFwjZJTaUzYOm5ORILLj/02i6mg+cr3UY0vwsHGQTMw+Fy925HPF7ue+w1hhCmYoQ9CztssuZtMkLNdyuyLF5ceV/0HLPEk6pDuSMa9EE2+Il7ANf2dRHKbZQvEIQ5hJdTa4CKoQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5BFyOBdaYBNNt6c8uk/WNuHyH7jb2YtC09wAN9gdaIw=;
- b=eeXP1vt22hr62u8KbO9UTA+hilyLwvVQffpL/IOrrgCb0Aavss0WnFBJVleFh5gUle2KvjPyOmbeaQdw57zvLSXu/di4tPfDvxMtpkGml4p0vavMDF8YiDw+gMqkH9RK5iaVne7ONEoJWRFFqjkNpmwqqEF4LSw9qPWBbTfPDluXrdIIpWUk2mEeS4lRENaARgxsu8yOZkMJdltuwrarh6NrOGjiKa04wLWTv9RoNnbU3LRjdejh1jxBOf2CyhO0gJxXBj6qLwNFvS2iviJMSfJy1BoCXmDb3Oq4AY+Xzah2HjoHIigI/HDlQr4Ncohw1ezytFDGMAN5Rrwa10z8Tg==
+ bh=l71y865fUPGxFY1izGDfWNSo/ygLb6IaixFQ6nzfklY=;
+ b=zZYR9uKVMNwyseAm7ytYRw7j/hiFAeBqryN8UuUPEgLthczt6dn078lXSmp/ez13Q3PFciraGkva5hBaZ6tGVPpqR94b7gZ+BoPH/6T8XWt0HIq9zfcIeYEbrHdg7ZrAMbhbKdbajbz7m68ZemxnqO+yaOOopnPzZHpeGbz3dl/CXZ1GBFikaew7F3oOHRsXsA7m29CpUtQ1GO0vRK15EhxVCwq97v44OnOqjQ+OsPg194a3ku5wyM8hWD77ZNcih1l09OLeWke6ivarNaG1S8rNoIDpwzHOIkV2cbgO2kmMiE8NH9K2EzGMbx8nE7ORBBHoHXjwwbhoR5qjyuGauA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by GVXP189MB3446.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 8 Dec 2026
- 11:26:27 +0000
+ by AM8P189MB1155.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 8 Dec 2026
+ 11:26:30 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 11:26:27 +0000
+ 11:26:30 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 12/30] shaderc: upgrade 2026.4 -> 2026.5
-Date: Tue,  8 Dec 2026 12:25:42 +0100
-Message-ID: <20261208112600.18869-13-jaipaul.cheernam@est.tech>
+Subject: [PATCH 14/30] sysstat: Drop chkconfig configure patch
+Date: Tue,  8 Dec 2026 12:25:44 +0100
+Message-ID: <20261208112600.18869-15-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261208112600.18869-1-jaipaul.cheernam@est.tech>
 References: <20261208112600.18869-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DUZPR01CA0011.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:3c3::19) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DUZPR01CA0155.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4bd::11) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|GVXP189MB3446:EE_
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|AM8P189MB1155:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: dfe07263-8efb-424e-97b6-4f3267807d69
-request-id: d8a65875-6a15-4851-163f-08df551e1955
-X-MS-Office365-Filtering-Correlation-Id: d8a65875-6a15-4851-163f-08df551e1955
+client-request-id: 6f27bf97-3f93-4b3f-ae0e-6ca2ad81ad3e
+request-id: ae442405-0a3c-4e6a-851f-08df551e1b58
+X-MS-Office365-Filtering-Correlation-Id: ae442405-0a3c-4e6a-851f-08df551e1b58
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|260925022911599003|260925021311599003|260925021911599003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261009223027099003|261021121427099003|261021123027099003|261009220027099003|261009221727099003|261009223327099003|261009221227099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: 2km7odswarsN2vTAtny1kxGV8hmpm/TJoON8nvWNydu4bwIuT4uE3O206bu5jWmjtivUstfbvjx2J5raUacghudsOirbuZaRfqQ4GBm6Ng+/LLVQKhHSaNdaFBBOpT/wxmyQPMpbFTi7yYhBBb6Wo4Rm3nxUtl5aVl5xYzXBrvf18vvZVtBMIjIB4lC9jPZ8yUMG6tnLd2JaDI8I/w4c6/owWeJiy09vF0z5GZ6MFnsL0Q32psEbwlfVVa6gRC3fA+QoghpmZFPRCG8NGXD4a3fqRr817vxyE5RG4+sPY0WB7bAATP9idGUO3WNdzBE5PA3OGplq0x4iUmiQMZF+t/T3LPAeOejlNgYRRYYpma+RB/KR5ZOOvTySc5mhIL3pOQ5oNRltnbAJmczwD0kutVspd0z6HFphfJa8ZPpx3di1BrC5rp1Nr4MOzXAgASLut7Tra8HDD4RMMEXRntgecrPOvBHV9JxDwHX4ndhWTrs0twvnEGYliFeVbSkCbmGtzLB9Sf3KB9MIz3BsrEFcn9kH4dPAS97BlXBQELte4X8m+HsUOkrFULYKfB+RTxeqiMX4Ms5zFcaFO0JAhr9X/zfGu20IPfGXsmodee0IdeP679uKH3oZaMLKIf+vlSZzya9isb6rXfuksEWt/VlQ2JhZHt1mI7JL1JTIZ2gRp3s=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(260925022911599003)(260925021311599003)(260925021911599003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261009223027099003)(261021121427099003)(261021123027099003)(261009220027099003)(261009221727099003)(261009223327099003)(261009221227099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|6133799003|18002099003|22082099003|3023799007|260925022911599003|260925021311599003|260925021911599003|10067099003|56012099006|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: 9M5HF0TnEZo1II9VD0bVG9xpQp3dzGUsVyay7s6o6UcsM4dZ9U8uhcCR+KL/Ypn3PcooGT3oOEqwyrwLVtzjUcVEFswHVZ1W4+6orV5BFdGFRJ4ZhOpqfOBQhgkTvQ9xQ+W3xmUMSWFhbUB2TrFd3wmohvvLTtZPc/nxBY07Pw2N3N1Jrih1j76dTYAg6gFxpvsiKdw+VQLZX5ehjbzqjNtcE7L+dT96bFA4akCc5ygsb95aqF+HOEvmjzFl/H/ZxOqwPU9i3iiizkvRqnXty+kHJcjnexg3RZumCJBe2CWOU9qEpYP6f1gC45rsXm72iX86IKMEq5sHbSMVOdJTTr733nruxbwVFsTaSQ5nY32Gf7h0rLeGmOPfYbrKgnuBC+qpnLFHdovxOtjbc22Ikf7hP6Jn715l/aDFzmQ/PPSHipdzFHboG/c/iszAPEcQIChQbuGaETCbw8ltqgVn/uxaPyihorUFjBs7N4O9vsJ85jtjfh6LatB6M99flySS52rxJgOY0wr4KqrTgDHvo2YYyRBCVJBq+TPCOEb7NLMxu5db2lLbJQNXutH1OzP28VhUSEhe99wDaRiEyMFh2rA+u2CBxK7wej8x2clZtXgL9+JKPti2IzflFc62VdHrqlibR/V3otGat8uCkBhTVGYpCK8SRwmXdlmCPaMca5I=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(18002099003)(22082099003)(3023799007)(260925022911599003)(260925021311599003)(260925021911599003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Tibs6+B4FR0WuMMSd/jxPfvZMOEsCQ7e3TerTXYze8K/hsITYM9bhorVY5V7?=
- =?us-ascii?Q?waomfonZ0lwLCq9gaBHlk4B7bD9QN/9iIEyq7IYAyE/Anpdf17cMlmIhJZ+r?=
- =?us-ascii?Q?aq/T4JRO1JRKqk/ESEV9HoVaxerbiqdC9ZOUQV7tpq1jsIcA3BMUiZZbSG6y?=
- =?us-ascii?Q?Lpr2X2wjJH/f6al3H1Anb3C0F2DRD0AVRZmK/paRr4NChuwWdYim8+/LMI58?=
- =?us-ascii?Q?5FsobWYtX//7wClT25iJhtPDgYGuaw4vZS3HXM6SyMsLIYVBf3hb1lEtrEdS?=
- =?us-ascii?Q?YfmAcNC59cCPPIYuGM5vPahj8EBOGJaYgCyurr6snua+EeKydaOPwsvkkini?=
- =?us-ascii?Q?t60MgXqDtuVeSaLMyWf2XkXRW8/qPm9aGzBJgLGyWuN0T7ZDt2TBgz0MOxue?=
- =?us-ascii?Q?jnuFrHN1lp3/0R/fSZrA1U8wGrBABBhHqdOTaXalwi5GG+hu4j/Xcbx0NhvE?=
- =?us-ascii?Q?GWlHS76X+rUVZ5+UKYaGemRZNZwpufdjCB9EEXrR1Dq1ByCMvA78vANmKTx4?=
- =?us-ascii?Q?+3Nd0/UVUq1c3By2fJyXtsG+Glnrg3Lnmqfv7B9iNVfwyOZB2i0fF2lBh1DA?=
- =?us-ascii?Q?gpkVQ63nNW8vsYWH0eCahsYrfdeeEKt9ciXnNfwLw4liFpCwZlhP66JZXrmD?=
- =?us-ascii?Q?zC66mMaoUNSkFwG23CtGNgbUPEeWJvqaWYJ6GBXAMybOpc+yQm7tdkGg/Ews?=
- =?us-ascii?Q?KKWzcPjyehRmLE1rO1peWlWpcEmroKU7EmTnr0w1AEwpkvOTatLZzGoHRgUp?=
- =?us-ascii?Q?gJnaWLMtjdPe1rhQN1KuRyq39BzfXq9b+V9og1qFVTtstlks64Oc/UvwbJpQ?=
- =?us-ascii?Q?JovsJJ2bAFecfdGCzBdUsycsXJ0nfqhI3oRpi5eXrLIfv1YedxOzr8AMcgLW?=
- =?us-ascii?Q?s+CA3jcXr+yG68H+fWCNeCUrqBZmI5XKo1oZGhaxETG9AcVopvW6ZYwmx2FS?=
- =?us-ascii?Q?mioK+KY6Q8XtpJbbD4osBXhP0yu5DPpvZolSN0TKp1ucu60MKh2cbrcC49a4?=
- =?us-ascii?Q?lQknEZnq2aoSqVn11Onb7cV8f/KOOUxapQgl2PqCMBHdzcwYMRNgHWneM2K0?=
- =?us-ascii?Q?a+835Alcf+apudqDyRDRgUh5pToZOLVVG9DsAvOSZUqFrB/E6xv7nHug0YiX?=
- =?us-ascii?Q?My0dNDFRYe+PA+dKtW6lr/YfxkxomI/Lkurbk5rfx/mif1qtpKLpfeLK6gw0?=
- =?us-ascii?Q?FpwHe7ju5yGOJqJnpTRpUw+gvKwPAptPtLd6N3jEB0tzXQGg+AK4IqLU3WaU?=
- =?us-ascii?Q?mhz6ckz2MqQCy3ukeRslqGFt8vxva7HL1StD8ETy5PlV64PursY6EGiis6rX?=
- =?us-ascii?Q?ttanF9K+gDdB9hxNnCbZpw6f831BW+bC0Vd8sc2pQOjc6Fc23LJs3NuMed1A?=
- =?us-ascii?Q?R3WWhpxcaYKO6FVltu0Vy4eYsALizcJ1IbKY7eIey0PtYkpCsrSAsAlMAo5u?=
- =?us-ascii?Q?Q9S8SJEsemJzqDiQ24rdPPvcjgw2YIC82nrQ4XxmGNQ1PpxkHiIumVxw8duj?=
- =?us-ascii?Q?weYxaCxPETGOy+js92gskOab0Z/IXocmkyJ95+KgF9U0XJy7R2pf/4FwtR4M?=
- =?us-ascii?Q?BJdUAhVI1/PTJTfu0roiGiIwP8XP6drC1XxZjqB4roi+mCh4ZzN9J+FjWZ2Y?=
- =?us-ascii?Q?iLerza4BrJCaDHbYtet0Tltx0FZFn1hlYiq62Z9Vc1xQ3Mv/DnT4QyvgvVOP?=
- =?us-ascii?Q?XjThyjh3GSbn7NGa8eDtkO7Kcqavr45el4upDlv6GIftLpm9d7VD1/lcAdLC?=
- =?us-ascii?Q?xFCrgcl5bg=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?22m0NU1un3UJ1y5fwyScGWhQSl+pp5u6rF8/uRGF7vxcvn+t15D/wpz+MG1T?=
+ =?us-ascii?Q?E+/t42mdZxnKfaGuMjDwmxZlEx/ftSQKnIPKPl57vR1fBvVM+vbyxvVExElr?=
+ =?us-ascii?Q?VGlljHIL8WUYrTi52SrOhZiLyVj+j256nWJVxhdN8yDX7xT3MofIME9SS87L?=
+ =?us-ascii?Q?Pa/JGPZn7AjkJ519YkyCwm3sMYQibQXCE8/pdt3Hi0z0FgojPmTtncSOnSex?=
+ =?us-ascii?Q?WweMRYzXn0udSWFriAuiR3/rxON0cEka4W5oGsseiEZgksgbhBszEy21gEAy?=
+ =?us-ascii?Q?MAMcyimoa92+0ARF0MZxFIlYt01QZK15CXB+Z4ffJiFQj6N1jYL44qvkbVpZ?=
+ =?us-ascii?Q?tAa7G4+qLxGwWvEbnjazLBoHRNYlD/ZSo6WclmL80dtO55fxQPw4HAOAEim1?=
+ =?us-ascii?Q?ShuSmbTmlwroeWhXaW9hyrUgpp4zkpHKh4tgWohxUNmJx20yxgG1ZRVb7Q3Z?=
+ =?us-ascii?Q?01Tq9yRnUJWOMWJSqm+QNasbx4vjEkvcGAUy6p65wZV/J8GA+d6wrpgvFce0?=
+ =?us-ascii?Q?gACtAUNeDGaJa4/ezMfjg+rROyqqLRXpO/WAJzYCQmpH3b+G3obKFDd3qX6L?=
+ =?us-ascii?Q?63bCwME3+02wH5xElJpYy7E6Ss8YXGln1flQFWVtIfVPSBL/yIKshA4amx0R?=
+ =?us-ascii?Q?VvofFRaAKxlIi8eHLdMsi6BrFU5MVqVUFHQ6scLjbPCvN9iVJ035Xj+O9Sn1?=
+ =?us-ascii?Q?TfvKtFWS4wHOTTjVHu38jA5ZdLwnWaV516Gp+YwcrHazIIKR/Ms+gA/zGdu2?=
+ =?us-ascii?Q?SHjMZF8pQhqjDMQnJEVltoCBveJeMMc7qN6Vbz5ibJyWjW7XjUiHgi12UvwT?=
+ =?us-ascii?Q?pqNPkjPda7UymiBrqlY5esfh+DnPq/AeOt/E13hs2DBhM7wHPBk32DKmMTOV?=
+ =?us-ascii?Q?IDyZnBsm7r/5whQwJSRXf5reMkClyEURAxP5UuC7HHBCIwXqKY57GT9d9Jmh?=
+ =?us-ascii?Q?xjGMioFl3yk1VfkXEbCyaLVRjRz/Abv6q14b6Ed0XZKGGcxIybUYMw5odyJm?=
+ =?us-ascii?Q?XxgqiMzftXPCpOhFC/ZOlm2gJ/g6FMI9GUSrndXKnd0FYOheicYcZ9lbjXBC?=
+ =?us-ascii?Q?5LWr+LXVHhmlZVXBPFVsWL0uYNEdfSBVsvTwF9ylxT8RRZ8cXa9mnaTf42+7?=
+ =?us-ascii?Q?bqklwolbnCvmVEpgeFSwB4dEonPOB9fD7kT74fZ9URYhTy6g3r7NPmdFUH3q?=
+ =?us-ascii?Q?/5ox8efq5vhqpBd9yLndP58tAl3kl4wUMJuAtLdE2CVILfJfr/UboNPn78hh?=
+ =?us-ascii?Q?T5t+iHemMYA1r3buULZboQwuhOFmNK5YYhMEVCXdnH8gVuVi/l6PDf+nkDp9?=
+ =?us-ascii?Q?jDPnr9YdO7mdMxPAO0HXLA02EXf5t+Y91FOLfZMhgK0etsjHdtdGsnkZkuN6?=
+ =?us-ascii?Q?z+tHgf7zqDINbuzX0iTQ6ucY2dThTgdHfUpBywskzUmhsZlD5mSDiz/HmNtc?=
+ =?us-ascii?Q?4Pa24LU+QU72jzHdu10UR3ubS0YibxCKZafIoLHJd/xOWQv5+1j7RQvLFJzi?=
+ =?us-ascii?Q?XPu+NLTQmSPKCs/5efuvmDbA0sZk4xX0SjuKGccpB3IOoc/3/oFqCUgWB2I3?=
+ =?us-ascii?Q?N2b5VBYiZgjUZBVnMmTEB+9xwOO00DYJdu9FyDnb55+knZ3e1IxMJ0ngfGEo?=
+ =?us-ascii?Q?5w5jUVJ1YYSf6whmyUg460Haph3U7go0WfY+281oZZ0uA6Nu9c9jnXo2wEMT?=
+ =?us-ascii?Q?xPSBf2ZQ20/a0hPRpchLFPVgaludt9izAnVPUaWXHYs+Bw8Ca0BkshgekkEz?=
+ =?us-ascii?Q?6REbhoxCSQ=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: d8a65875-6a15-4851-163f-08df551e1955
+X-MS-Exchange-CrossTenant-Network-Message-Id: ae442405-0a3c-4e6a-851f-08df551e1b58
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 11:26:27.4434
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 11:26:30.7982
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OuXaqv1/v+mDQ+R12SMsaTbJP64p9kG5BOMx58eNBA7SbdkVC0XfHvAtWf/a0yiJp9I+9el4zygw3V3jEHM5AnJPf07zMaIMFrO0ro/WSqs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXP189MB3446
+X-MS-Exchange-CrossTenant-UserPrincipalName: /1A2t7kWQVJKZA/WthW/aYaeZHk0HD+XjS7MjmK2TtELQD7cDDa2N6GEl7uT1zHcYkyvS0y8/yikza1Ac+0fHVLyImKOCw3/7xbZAAqlOx8=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P189MB1155
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 11:26:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252271
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 08 Dec 2026 11:26:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252272
 Content-Type: text/plain; charset="utf-8"
 
-v2026.5-rc1 2026-12-01
- - Update dependencies:
-    - Glslang 16.7.0
-    - SPIRV-Tools v2026.5.rc1, plus one commit
-    - SPIRV-Headers 2026-11-20 fb1379425b16e58dcbdda7be0f8604a7f5cdce78
-   Supports GL_EXT_clip_cull_distance and GL_ARB_cull_distance.
- - Add options to generate NonSemantic.Shader.DebugInfo.100 debug info.
- - C API: The shaderc_result_get_* functions now accept a null result,
-   as returned when allocation fails.
- - Fix crash when given invalid SPIR-V assembly text
- - Fix a one-time leak of a mutex, reported by leak checkers
- - Harden against malformed or oversized input:
-    - Fail compilation of sources 2GiB or larger
-    - Report details of at most 3 conflicting #pragma shader_stage lines
-    - Truncate long or multi-line file names in messages
-    - Fix undefined behaviour when parsing non-ASCII text
- - Fix -Wundef warnings on non-Windows platforms
+chkconfig isn't in HOSTTOOLS, so configure never finds it and
+PATH_CHKCONFIG is empty anyway, making the patch redundant.
 
-glslc: -gV, or -gVS to also embed the shader source
+Tested on qemux86-64 with systemd and sysvinit: PATH_CHKCONFIG is ''
+and the installed files are identical with and without the patch.
 
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- .../0001-cmake-disable-building-external-dependencies.patch     | 2 +-
- .../shaderc/{shaderc_2026.4.bb =3D> shaderc_2026.5.bb}            | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
- rename meta/recipes-graphics/shaderc/{shaderc_2026.4.bb =3D> shaderc_2026.=
-5.bb} (95%)
+ ...figure.in-remove-check-for-chkconfig.patch | 28 -------------------
+ .../sysstat/sysstat_12.8.1.bb                 |  1 -
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 meta/recipes-extended/sysstat/sysstat/0001-configure.in=
+-remove-check-for-chkconfig.patch
 
-diff --git a/meta/recipes-graphics/shaderc/files/0001-cmake-disable-buildin=
-g-external-dependencies.patch b/meta/recipes-graphics/shaderc/files/0001-cm=
-ake-disable-building-external-dependencies.patch
-index 57fff1340ed..3823447c856 100644
---- a/meta/recipes-graphics/shaderc/files/0001-cmake-disable-building-exter=
-nal-dependencies.patch
-+++ b/meta/recipes-graphics/shaderc/files/0001-cmake-disable-building-exter=
-nal-dependencies.patch
-@@ -1,4 +1,4 @@
--From c7ebd558e5d62af7723ba804df4f0887ce7a83fd Mon Sep 17 00:00:00 2001
-+From 1a369bde5bc83f29ecfcc6571124567cbc67b8e4 Mon Sep 17 00:00:00 2001
- From: Jose Quaresma <quaresma.jose@gmail.com>
- Date: Sat, 13 Feb 2021 00:45:56 +0000
- Subject: [PATCH] cmake: disable building external dependencies
-diff --git a/meta/recipes-graphics/shaderc/shaderc_2026.4.bb b/meta/recipes=
--graphics/shaderc/shaderc_2026.5.bb
-similarity index 95%
-rename from meta/recipes-graphics/shaderc/shaderc_2026.4.bb
-rename to meta/recipes-graphics/shaderc/shaderc_2026.5.bb
-index 5ff3a630868..406e9783c61 100644
---- a/meta/recipes-graphics/shaderc/shaderc_2026.4.bb
-+++ b/meta/recipes-graphics/shaderc/shaderc_2026.5.bb
-@@ -6,7 +6,7 @@ HOMEPAGE =3D "https://github.com/google/shaderc"
- LICENSE =3D "Apache-2.0"
- LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3D86d3f3a95c324c9479bd8986968f432=
-7"
+diff --git a/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove=
+-check-for-chkconfig.patch b/meta/recipes-extended/sysstat/sysstat/0001-con=
+figure.in-remove-check-for-chkconfig.patch
+deleted file mode 100644
+index ab2e50de2ff..00000000000
+--- a/meta/recipes-extended/sysstat/sysstat/0001-configure.in-remove-check-=
+for-chkconfig.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-From 4b2f4f912ad300a50617ae77603718ee5069a4c7 Mon Sep 17 00:00:00 2001
+-From: Wenlin Kang <wenlin.kang@windriver.com>
+-Date: Tue, 5 Nov 2019 16:16:44 +0800
+-Subject: [PATCH] configure.ac: remove check for chkconfig
+-
+-chkconfig can't work on cross-platform, so should remove check for it.
+-
+-Upstream-Status: Inappropriate [ embedded specific ]
+-
+-Signed-off-by: Wenlin Kang <wenlin.kang@windriver.com>
+----
+- configure.ac | 3 ++-
+- 1 file changed, 2 insertions(+), 1 deletion(-)
+-
+-diff --git a/configure.ac b/configure.ac
+-index 834ec262..d47e11e2 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -44,7 +44,8 @@ AC_SUBST(VER_NDJSON)
+- AC_SUBST(VER_XML)
+-=20
+- AC_PATH_PROG(PATH_CP, cp)
+--AC_PATH_PROG(PATH_CHKCONFIG, chkconfig)
+-+#AC_PATH_PROG(PATH_CHKCONFIG, chkconfig)
+-+AC_SUBST(PATH_CHKCONFIG)
+-=20
+- # Check for systemd
+- AC_CHECK_PROG(PKG_CONFIG, pkg-config, pkg-config)
+diff --git a/meta/recipes-extended/sysstat/sysstat_12.8.1.bb b/meta/recipes=
+-extended/sysstat/sysstat_12.8.1.bb
+index eabc87aa883..8340c369f63 100644
+--- a/meta/recipes-extended/sysstat/sysstat_12.8.1.bb
++++ b/meta/recipes-extended/sysstat/sysstat_12.8.1.bb
+@@ -7,7 +7,6 @@ SECTION =3D "console/utils"
+ SRC_URI =3D "git://github.com/sysstat/sysstat.git;protocol=3Dhttps;branch=
+=3Dmaster;tag=3Dv${PV} \
+            file://99_sysstat \
+            file://sysstat.service \
+-           file://0001-configure.in-remove-check-for-chkconfig.patch \
+           "
 =20
--SRCREV =3D "d393a813c9b67c709d37b329203d72beb69d719e"
-+SRCREV =3D "a990be083b48bd2357fe0c2db553ca92ac125494"
- SRC_URI =3D "git://github.com/google/shaderc.git;protocol=3Dhttps;branch=
-=3Dmain;tag=3Dv${PV} \
-            file://0001-cmake-disable-building-external-dependencies.patch =
-\
-            "
+ LIC_FILES_CHKSUM =3D "file://COPYING;md5=3Da23a74b3f4caf9616230789d94217ac=
+b"
