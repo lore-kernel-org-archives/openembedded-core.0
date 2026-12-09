@@ -1,119 +1,143 @@
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8417.1796855600051597321
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8344.1796855600470343051
  for <openembedded-core@lists.openembedded.org>;
  Wed, 09 Dec 2026 14:33:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=jgSiiQZo;
- spf=pass (domain: smile.fr, ip: 209.85.128.44, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so331485e9.2
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:19 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=ec6FE/MG;
+ spf=pass (domain: smile.fr, ip: 209.85.128.53, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so388105e9.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=smile.fr; s=google2; t=1796855599; x=1797460399; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=at8K+tpyZ52AcBmFW2vJVpqZKwRKQHpWdKTbg2Cpig0=;
-        b=jgSiiQZoLegSSBNxczNuGrWM2+de52P9th5fTvVZ9F6DwTnXtvtbl68PlD52Lyey+e
-         /qCRlCBFzoxbKIeJSG2uHY2kTKNIsFC826qhLUChIpRhGNdU1XWvPEpKeXWIoF2KrP7P
-         s5iZww0xq6BQYHXGVWbMFxs1bzE+CgTAY1C7cU+XHrTV/SkEq2SyvAN6PG6UE7qKZpAP
-         +a0KPO6BX/A+Mle82c0nwaZa+wwbQ6LHnTQ3Szxwz//dOK7kTQzzkunVne/5B8kHTkky
-         WR5qh24F5KBpgnd+cPX79aX/QpwoOkmW43okJ9UcEBDpn0UVrPbuIwMaFROfCXHDaNMF
-         1Gug==
+        bh=V/MD7VTYPMRFexHLhfPpzIClJzThhtQ3By/HM0uCgns=;
+        b=ec6FE/MGZMODaItK8IG4tG7ARyqwGV34gdR5LUY4qrGUGvjcm/AP7kp0QigZTYHtlS
+         UbJjxwGAX4UnPSl1uM5DljuLo1125D1Jb8lcaKGqBhTxk6hZXYRx5nbHygXAhVlVa/B6
+         D3wteGt/mVjsibRe8n75sf7XWAB3WFRvb+Bli93AApbBFH2z2LUg/NoQK1HZlQA7roM8
+         GlKWDW7bTFNUniGh5ImMvoWgOeaTIteDy5OHXWAn3r+hy0S+yb6UGbiR9xQG63xKY5xm
+         GcI3iyrqh4yVLyIibokNhxuK5AOUxiVqYXjBIhYr3DHQ6OsXcfa8EX/vaKB+5QrOnBHC
+         3ZKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796855599; x=1797460399;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=at8K+tpyZ52AcBmFW2vJVpqZKwRKQHpWdKTbg2Cpig0=;
-        b=xtiR9OIkZLIQu63dsaPYZrfQQ8OJWb7zWpnhp2+F1ygpTFecAy/F/paL+oeEIccIfc
-         E24db7eJVLG6mkRCWpejLyAPGvzf3xw4AwldbboRS8IWvnPFcHHlW75SQJp2GPowccnu
-         GNfWwus1Xc9HSrSWSnGsWmWqGSM4zccM6jpVmdnotemIXK6z7e83kEy9+RUqokgCKCkx
-         CAVJOJCQ4Vpk0trylttYZ5rKECypJBzMNx4roFHvrbYjBJHNkNRv7M5vsP5yEO0sPgV3
-         N5znahzpFEppJcKtnP3gDxQl64f62EVoVmHvXmBYAxeMgcv4aKVueb9e51GnshDHMwKA
-         JUlw==
-X-Gm-Message-State: APuU4Z/PJqOTelYLhrKkJoeOG+lO25Gc8uBDewkUVLAP632wCyqbe2At
-	oMR33DUp4HbQT4Lzbkgs+Cr4FUDvzwwUwBZu3BQxHAFiiZvMgr4DlhxzMRFKEH6Yv9hx7VQT//D
-	+QDQJufY=
-X-Gm-Gg: AZFdTZdPlfyqvuOZ5je1IrVmMn5bBcYJNuRmCWOg6mr9kNPW9rWPXaCyNMr8pva/6q5
-	BgMfoaleQ42yhH0aj0TKfvdX6cGHk9qBBubaEl9bhma/ZBwQsn5aZ0QIHDT7F4tpf0RmEgyciJp
-	RLzSHzFCaMLr4K1++DaoxAzUSLaRMIFPq/KSirdTq60CwsbKWYjEye8ZIxsz6ShxsidKeGBv4RZ
-	Is49plI4lf4QH+XGtlaxvpHOBdsgH7Dtyds1L9bONyz/wkonoXTo2XwYKvb+PToIUY8GhRnTh+c
-	pyiWEUr2Pn6KAa/GBoU/+JIFeeXRs1PQd66YG7uwCluzWF3yxNZARDHAnezGFvTiSDP3U4Ndg9N
-	KUNnDSirBgAsn8DAnNwoWKdQulhr3n4uqpfR/fEvokJd7GYjiI8oYPgYWO1/O8HxiWOfIOY3zzp
-	es6n+zAV/BL7a9DxMQbczgF6UM+8gPR9xeWd8X8m4otjsbDRoojh3d6jggIUj5KPA/yNtnf2f0O
-	QxXF8Pd8/FaKT8wC05yPuAYZFODNoRvY6+VqIWBNucmgr52X++aSODPX1CVxwuGxAaQBNZcP6F+
-	Q+w+i5tJA0c/gXTWIerQkM9hlSD7wTs0aQ+4RGOWLWgxcwUF+loO9VPBOQ1GlMcP/H0Q8a8F4Dt
-	ZZI+VF2fIHkxPv9X6coYCfUPsumT+WzGQdZW1OI+DHnfQ5JgmHQ==
-X-Received: by 2002:a05:600c:3e85:b0:4bb:5de1:e90f with SMTP id 5b1f17b1804b1-4bc0ed52cbdmr69242195e9.31.1796855598614;
-        Wed, 09 Dec 2026 14:33:18 -0800 (PST)
+        bh=V/MD7VTYPMRFexHLhfPpzIClJzThhtQ3By/HM0uCgns=;
+        b=ICRUkCuXe2nAmQQg/SyUdIo2+LxusplNxHUykmezYou6yVcpuIqCwEOupi7FTgzfDM
+         wS0leOHJ7kQeWVz2/vkTv25o9o6fPwsYpF7G+HrCqts2uh7H6npGdcevfsC1sZ7zVjrm
+         VYjL8eEEs1TmPErxY4w9wAPOKV03Q8Evgese2VkM0CDl3gADN8GfzgCFiM3mot/1kIqc
+         GsRwkfB+pQsZUin2QUmR2n3T0fp4U6JVqFkku8Wh+dbfRXNU8l+guAIwpofcTGhZSKcJ
+         SiUDYpkk79T7GmoBYEIARTiUsXChevYMDtHS3KjZLjr0kXhnc6LFhxWzNHpHv9MYJzzJ
+         ZKLw==
+X-Gm-Message-State: APuU4Z8hPvPGOcWtk8HCOYgsdc4hykgrJL4gupjlDiP2lCConGeFct8v
+	gm8r9HurYlY/X2/VL1Gy1CIwQn6sbZARhJzCRQ+Q/gH53BS8EGr3xMjrH5aiNBS13EOr4JPegJK
+	Nm0b/IDQ=
+X-Gm-Gg: AZFdTZfzKPUwhmoV8+HMKg7Jh4Xk8yT+eCmGxrEc+I77vtIIteIiUqViFscs4p/spK7
+	XnOMPi/U+g1nCO3gwQKSFT9bUoqi6leJzM4qrmPE6ARbO3NVmBRFSFfYnu0SqVNXkUfgc1XG9DT
+	WqdKJO04mk+E5+cmkOBuGe1xMZ4FAk3L6R6+eZnNK+/hvx2lkkO7I+ErE4U/V4BW8T7VjPeiB4L
+	841cqs+UgP5KU/bPkOSL8UKn06Zpnb7ZGuABASZx4qPzAtkYuUEgPilpZMJ17DnHsD5QSzt3wE0
+	H0DBmKL0ei0iScZnPeRO2RDUi1aQhgINy9DfezJ6azE+MdsSCTp6EGNakPMOv2ivrqjzvj3jmkf
+	HdTb9YJOjgVR+kJtb5NBtqqCXM+sNRAq3w8rn6eNu6WfNZxjIXV/Pw+4UUAhle05j88glC2X41+
+	4CSmfNWo8ZNImBv0piXtKRiWD9Ra8qwnH1B8T6NptaZmQxJ/24uEq5uuxXtCs0IzoUJr6FQojP+
+	ZRjZO7DT/NdqXQ7SyWo5D1QdDJCMyOECvtZU6jI3zVpd1ngIyH9GCBHCmnaFnAEkcgNmHd8wSVp
+	lIQ8lJhuKy6uImrmeTS1WfOGrwpotAN0vjhgalFK2LKnABWEohfl9tvw7MctLp1CUqWYBiUKsdD
+	WDUintTKn47KqrkGwE4O7+o4SocHqov2wxTRWbysQ6XK0WEQw4Q==
+X-Received: by 2002:a05:600c:8b17:b0:4a1:df52:3e36 with SMTP id 5b1f17b1804b1-4bc0ed43595mr83522805e9.27.1796855599073;
+        Wed, 09 Dec 2026 14:33:19 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.33.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.33.18
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:33:17 -0800 (PST)
+        Wed, 09 Dec 2026 14:33:18 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 75/76] rust-cross-canadian: install target-specific env scripts and fix rustlib lookup
-Date: Wed,  9 Dec 2026 23:32:16 +0100
-Message-ID: <a2982dda05f749f95fad77a5084bf7e0a5a5749b.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 76/76] oeqa/sdk/cases/rust.py: Expand test to verify cargo build builds for target
+Date: Wed,  9 Dec 2026 23:32:17 +0100
+Message-ID: <0233fe4d405efeef80f8559bafd0c1f2a3b77010.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252481
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:27 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252482
 Content-Type: text/plain; charset="utf-8"
 
 From: Harish Sadineni <Harish.Sadineni@windriver.com>
 
 Fixes [YOCTO #15061]
 
-Fixes 32-bit Cargo build failures when using multilib-enabled SDKs.
-
-Store the generated environment setup script in a target-specific
-subdirectory so that sourcing the SDK environment always loads the
-matching script for the selected target, avoiding accidental reuse of
-the 64-bit configuration when building for a 32-bit target.
-
-Also update CARGO_TARGET_<TRIPLE>_RUSTFLAGS to add an explicit -L
-search path to the target rustlib directory inside the sysroot. This
-ensures Cargo can locate the correct target-specific Rust libraries
-during cross-compilation with the cross-canadian toolchain.
+Ensure that cargo build successfully builds the binary for the target by default.
+This test validates whether the default build process produces the expected output
+for the specified target.
 
 Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 4ded97c2905d1c4ec7911d904cad3a5fce98255f)
+(cherry picked from commit 482cc0ad714e60adf670b07fdd5bd8b0255ab1f3)
 Signed-off-by: Bastien Jauny <bastien.jauny@smile.fr>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/recipes-devtools/rust/rust-cross-canadian.inc | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ meta/lib/oeqa/sdk/cases/rust.py | 37 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 36 insertions(+), 1 deletion(-)
 
-diff --git a/meta/recipes-devtools/rust/rust-cross-canadian.inc b/meta/recipes-devtools/rust/rust-cross-canadian.inc
-index f083bcda823..689ffa7efda 100644
---- a/meta/recipes-devtools/rust/rust-cross-canadian.inc
-+++ b/meta/recipes-devtools/rust/rust-cross-canadian.inc
-@@ -51,14 +51,15 @@ do_install () {
-     chmod +x "$outfile"
-     create_sdk_wrapper "${SYS_BINDIR}/target-rust-ccld-wrapper" "CC"
+diff --git a/meta/lib/oeqa/sdk/cases/rust.py b/meta/lib/oeqa/sdk/cases/rust.py
+index 4b115bebf52..b4a8a1b6717 100644
+--- a/meta/lib/oeqa/sdk/cases/rust.py
++++ b/meta/lib/oeqa/sdk/cases/rust.py
+@@ -7,6 +7,10 @@
+ import os
+ import shutil
+ import unittest
++import json
++import subprocess
++import re
++
  
--    ENV_SETUP_DIR=${D}${base_prefix}/environment-setup.d
--    mkdir "${ENV_SETUP_DIR}"
--    RUST_ENV_SETUP_SH="${ENV_SETUP_DIR}/${RUST_TARGET_SYS}_rust.sh"
-+    ENV_SETUP_DIR=${D}${base_prefix}/environment-setup.d/${TARGET_ARCH}
-+    mkdir -p "${ENV_SETUP_DIR}"
-+    RUST_ENV_SETUP_SH="${ENV_SETUP_DIR}/rust.sh"
+ from oeqa.sdk.case import OESDKTestCase
  
-     RUST_TARGET_TRIPLE=`echo ${RUST_TARGET_SYS} | tr '[:lower:]' '[:upper:]' | sed 's/-/_/g'`
+@@ -32,8 +36,39 @@ class RustCompileTest(OESDKTestCase):
  
-     cat <<- EOF > "${RUST_ENV_SETUP_SH}"
--	export CARGO_TARGET_${RUST_TARGET_TRIPLE}_RUSTFLAGS="--sysroot=\$OECORE_TARGET_SYSROOT/usr -C link-arg=--sysroot=\$OECORE_TARGET_SYSROOT"
-+	LIB_PATH="\$OECORE_TARGET_SYSROOT/usr/${baselib}/rustlib/${RUST_TARGET_SYS}/lib"
-+	export CARGO_TARGET_${RUST_TARGET_TRIPLE}_RUSTFLAGS="--sysroot=\$OECORE_TARGET_SYSROOT/usr -C link-arg=--sysroot=\$OECORE_TARGET_SYSROOT -L \$LIB_PATH"
- 	export CARGO_BUILD_TARGET="${RUST_TARGET_SYS}"
- 	export RUST_TARGET_PATH="\$OECORE_NATIVE_SYSROOT/usr/lib/${TARGET_SYS}/rustlib"
- 	EOF
+     def test_cargo_build(self):
+         self._run('cd %s/hello; cargo add zstd' % (self.tc.sdk_dir))
+-        self._run('cd %s/hello; cargo build' % self.tc.sdk_dir)
++        result_env = self._run("echo $CARGO_BUILD_TARGET")
++        rust_target_sys = result_env.strip()
++        result = self._run(
++            "cd %s/hello; cargo build --message-format=json-render-diagnostics"
++            % self.tc.sdk_dir
++        )
++
++        executable_path = None
++        for line in result.splitlines():
++            try:
++                msg = json.loads(line)
++            except json.JSONDecodeError:
++                continue
++
++            # Cargo emits multiple JSON messages; we want the executable
++            if isinstance(msg, dict) and msg.get("executable"):
++                executable_path = msg["executable"]
++
++        parts = executable_path.split(os.sep)
++        target_index = parts.index("target")
++        path_component = parts[target_index + 1]
++        if path_component in ("debug", "release"):
++            file_output = subprocess.check_output(["file", executable_path]).decode().strip()
++            match = re.search(r"/sysroots/([^/]+)/lib/", file_output)
++            target_triple = match.group(1) if match else None
++        else:
++            target_triple = path_component
+ 
++        self.assertTrue(
++            rust_target_sys == target_triple,
++            f"Cargo built natively for the nativesdk host instead of '{rust_target_sys}.\n"
++            f"Cargo build needs to build for target by default not nativesdk_host"
++        )
+ class RustHostCompileTest(OESDKTestCase):
+     td_vars = ['MACHINE', 'SDK_SYS']
+ 
