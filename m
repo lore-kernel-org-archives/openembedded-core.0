@@ -1,62 +1,63 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8391.1796855581917285425
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8335.1796855589077292974
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:33:02 -0800
+ Wed, 09 Dec 2026 14:33:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=ZEYPzKz1;
- spf=pass (domain: smile.fr, ip: 209.85.128.48, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so14006175e9.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:01 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=VGG3dwyb;
+ spf=pass (domain: smile.fr, ip: 209.85.221.51, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1045992f8f.3
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855580; x=1797460380; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Cjik48TpqwkW9cKD+RLimOcy0+lDp7T7Gg68SSoaQHg=;
-        b=ZEYPzKz1mUdLMEbEEs7YfdxvuyIpQj8N8Q/rdI85Ct+KQZJRmR7Ud89SzjsUA00FDG
-         hxCK4xofZbt2suHO+Lt6Yz+Q92q07aX5XlO07z5i0DRrpwI0PySgxWiGnptDanQN+T/s
-         a0y9++bL3lqpSbukkVKiyxJYMrdPtDZlHlNpmwT0LtlN2auCyELNmFhf2XMYXyCzwFhz
-         hVEd9HndfvoCmvjjb88oyzha9y9Jjssi/zps9LN6B8AAPwrlynM6ow3i0g6nyjh9Yxsn
-         K8g2lS/nAAMY3RO3RQ2pPB0ajBPYqTG6+Nki7LF8jbRAkQYnEQJkp39FR/sj1pHJ3cNw
-         ZGBw==
+        d=smile.fr; s=google2; t=1796855587; x=1797460387; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ar6Til9z/20hTxz0dm/JrY/kA8//e0wy5p3AGOYwzT8=;
+        b=VGG3dwyby/VYjYz1canpRrIlqJuVL3Rw5YxTDYgCrZNKgztiCmm35IcQMAzw6Tby4o
+         S2Mj6AtjUquGggeiTxCM3lj/tfnZ5M2EtQyeBfZE1RqfmeaQwij5C4qGiSl6hKjHJMgs
+         ztTnJMN/6ldylRhOhiv+tYvICgAi+/i41GQPU63IxJUX6OvYXGPQ4UQy+g7YTaNMCSgJ
+         RRXamUEkmvppVIoUpuqLnRw17sXWl7kL0FN1U8aN4tPgStNGaipwuTSRrkr/FEfJBCt7
+         bJHvatXd2kVTw9ofSfBQNE/Zz9NaqVfge7hBNJwwfm4QcnNlfACrQY9faSa2bEGEPUpR
+         PxlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855580; x=1797460380;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Cjik48TpqwkW9cKD+RLimOcy0+lDp7T7Gg68SSoaQHg=;
-        b=1lkCnwDqkZxKBJ+h1SL47Xe1axQG/hmmH+1I/JENtDTQEFDY/l2JKTVq6TXB2Y2Lkk
-         sF0tW300i5PX1zucd8qWqLYQIN6L7ZKLpew8fXGEao9XKoST+7y4yDEDYOPFdhZjFJcM
-         LVe7fTZCzA7YHg7sr9jV/5Kf/hJJ49Zz6FbPVlEEljZsrjJi9KW28tZUH+US2FUgE7zb
-         gvTSEJYCf6ySEGpR15gSPzD+TOt0Bz14AsC+tjujJsIpfFFu4edroRFZWNCHpxZS06ne
-         lhFqS0qZY0P2Qv4+V4UEAKuIpJE1MQc55I9ZvGbx7CyOp/NLHMTXBeb0zM2sSZfkK+Y7
-         eoMw==
-X-Gm-Message-State: APuU4Z+M4jEfgQ5E25DVQbmterWaBznR/uXUlf2zUAgen+J40tpxmIEy
-	3gCT7fKO0lMNyiK78+YccuSeGYDzKvHhu7sWzwwDKzMSiSUJ/ufkbTiUHIMSHrvBHEnSDD0/nBg
-	HYa8I9EE=
-X-Gm-Gg: AZFdTZeP9HF9vaHBOGb8g51wnJ20mh7ZbeYZ8DVmk11q9nVA4u36eIsGyGxL2e4Jt+n
-	dEuCjigpY7leaIpWVhzexFC8iPe3dbxg5J7B8VcPf6wA7YAlFWJWoKmLyopeHl/Ex/BlggHA5EK
-	RnNH3F0ssq8ukSs26W1esscvGs600XXXdVSPXiC8s18AEBnEheFDdiSNbbyWXHUX+73dJ4Eqbl2
-	2zIG55LHxOIENKtVuYuBpaBrFNLOzIU6I0+qYf7TeUH2KmReaD8vcCujszmOUVx7VJLYxL4rfzZ
-	NJnlpZJqqvh6u78+d9PkKiZOvJhjyID/gyyv7G4pHy0Sq5CwzPnHW7/7MFUs6KMGu3ee3nEjTkR
-	qdZojB0CXC6CIUvXi4P1SPW9KSCiQ0HbzmzhlgTD3f3gzugHKo5eaGNLi2TeeZKtz9mr6M7Wh3v
-	xBuuN4oFK1QVQaEIuBh0mnyPs584An2mRNh9/Cc2RATvRrt4XhuDGXck5dOmiONB0sqghWfiCKu
-	JAXixc5+L6Fr9vB7Q4oNuFlSSnSilhlJanW8ZkRIey8vlTtmp9NjfiCM/X2BET6QrhVl1t/gHPx
-	ZQVkC+WQ0NPS+N1tChRYWLiK97BU7AH+0a1qq9p6HSA5OtMX0d1CmAsDiwdYyKcT47so2W139jC
-	w7N5hbMXQHtkFl3HkgdVFruB3Yri5dGhtqvIdASJ7FBJJfN4sxw==
-X-Received: by 2002:a05:600c:3f1a:b0:4bb:e377:77c1 with SMTP id 5b1f17b1804b1-4bc0ecd64e5mr78483315e9.1.1796855580332;
-        Wed, 09 Dec 2026 14:33:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796855587; x=1797460387;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ar6Til9z/20hTxz0dm/JrY/kA8//e0wy5p3AGOYwzT8=;
+        b=13eNqpbVASAhFFuFQMoVqVwlgkH6xxsEMVCnVT1CZrpBLBhXKqxi/+iQuRsMuTeE+R
+         FBRLmng+A0bMMCTKbLPkO3smySxrB3BUluTCTZjMYEgOjh3P0bFRcjEMVNASCVZyk9Q0
+         kV9GNViXgS23NEdtJCqjoRNTCALTcZPznJ3yWoi3AHbmq9QLlrQfdEfzhlLUrgAxM/no
+         U5KtfFI2mAERsMYfV4hYw5c1Qg0MytzdOAV8b/TmIdR8bec2hJ2HCVmmVy1OXIr2UdQq
+         wSCYwWVM0AiuXg06LPKThXx4NJ9J4/eKzp5vEn+9Cy3PVUEBCsnmU9HMu3HJRwda4jjq
+         Vahw==
+X-Gm-Message-State: APuU4Z+pdCwenxK13Q8l3n9bzYsLbovluuf85y5EN1yjYEhH5CKbUpg2
+	UlxQZfai+olBjatWNAPAB+Oj+DpgFIEBWwotnuFZDpMQG8kDvUacEeYvldThbW2DPEFAEBMFUis
+	WQfjedF0=
+X-Gm-Gg: AZFdTZcY0C5TtW7keEdbChdTfV9toTllZdK+oMNR0NPhaV9N2P8yPsMdW9srjvQvHMt
+	fHP5tuT6cricRn07lRPFy7KS60lbNBviEyVnZsz1GWYrippQZcJqISkYIrHAjb10ZuK8icgNhzo
+	Kqsw+IWvDXfx/qbO0ybvFktp9sLt1/CBqu3yIe+yWhvvAwII8yiwwMYAnU441wkMpMuktRtXa/F
+	m6AM+3ib9shUj7ykIZVF8f2Su2khFrZ9WPEIwzzfPIv4YuVOylZabk05ElsBKqNNp1xVo8HnTxk
+	prpyXibTCldGaTZHn/FYLGEaDdAlNT+csyGs6XhTwtQEtYWq/DHg2oBjyFXfdN+pMCmM6TL0zHU
+	Jhd5i0bRAkuGlygeCkTv80WVBnMHA5O8Pb16jWiNOziUqsCmAe/PPjlLqMaHv4p1tqhO2ceVBWQ
+	k/d1ocwhMfjM9JrKKVK7HXi9xdglukH35zTkI/Bsi8vpkzAF3cqbsaV7b5oQ8RnDLdmTBfnmY0t
+	DTGPoIILT3CAxXuHh7CaCXZQadRHKKWwhwi150d1GzImcFXw0GH1AiXvfVmO77bu7Fm2E3P1UnI
+	K2uobCISb96cGZiJjD3DhIFGylVAmiR5Sva0aOhALLMgP3Fxjwjz+ejDjJ/8QP8bJGEDZoroxY2
+	uGG4nyG3paK08KCQ0n4DKu4NK8rMf
+X-Received: by 2002:a05:600c:3553:b0:4bb:e92c:f0eb with SMTP id 5b1f17b1804b1-4bc0ed1916cmr80200245e9.17.1796855587567;
+        Wed, 09 Dec 2026 14:33:07 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.33.07
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:33:00 -0800 (PST)
+        Wed, 09 Dec 2026 14:33:07 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 42/76] zip: patch CVE-2026-130335
-Date: Wed,  9 Dec 2026 23:31:43 +0100
-Message-ID: <387e4a8e009026ce9d3329e5d096a0c90aa6863c.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 55/76] curl: fix CVE-2026-92386
+Date: Wed,  9 Dec 2026 23:31:56 +0100
+Message-ID: <335080c566a86f1df135bb1365f7e513d46021eb.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -64,278 +65,75 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:11 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252447
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252461
 Content-Type: text/plain; charset="utf-8"
 
-From: Peter Marko <peter.marko@siemens.com>
+From: João Marcos Costa (Schneider Electric) <joaomarcos.costa@bootlin.com>
 
-Pick patch from [1].
-It references Debian bug 1143866 which is referenced in NVD CVE links.
-Zip is not maintained anymore, so there is no upstream
+This vulnerability, marked as High [1], was fixed upstream [2] since
+v8.23.0.
 
-[1] https://salsa.debian.org/lts-team/packages/zip/-/blob/debian/3.0-12+deb11u1/debian/patches/fix-command-injection.patch
+Backport the fix to curl v8.22.0.
 
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit f6c97c81fd7493ace08d0afe46197e16ebead541)
+[1] https://nvd.nist.gov/vuln/detail/cve-2026-92386
+[2] https://curl.se/docs/CVE-2026-92386.html
+
+Signed-off-by: João Marcos Costa (Schneider Electric) <joaomarcos.costa@bootlin.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../zip/zip-3.0/CVE-2026-130335.patch         | 235 ++++++++++++++++++
- meta/recipes-extended/zip/zip_3.0.bb          |   1 +
- 2 files changed, 236 insertions(+)
- create mode 100644 meta/recipes-extended/zip/zip-3.0/CVE-2026-130335.patch
+ .../curl/curl/CVE-2026-92386.patch            | 33 +++++++++++++++++++
+ meta/recipes-support/curl/curl_8.22.0.bb      |  1 +
+ 2 files changed, 34 insertions(+)
+ create mode 100644 meta/recipes-support/curl/curl/CVE-2026-92386.patch
 
-diff --git a/meta/recipes-extended/zip/zip-3.0/CVE-2026-130335.patch b/meta/recipes-extended/zip/zip-3.0/CVE-2026-130335.patch
+diff --git a/meta/recipes-support/curl/curl/CVE-2026-92386.patch b/meta/recipes-support/curl/curl/CVE-2026-92386.patch
 new file mode 100644
-index 00000000000..dc33f3c2b05
+index 00000000000..3e8f249b693
 --- /dev/null
-+++ b/meta/recipes-extended/zip/zip-3.0/CVE-2026-130335.patch
-@@ -0,0 +1,235 @@
-+From: Paul Marquess <pmqs@outlook.com>
-+Subject: Fix command injection issue
-+Bug-Debian: https://bugs.debian.org/1143866
-+X-Debian-version: 3.0-16
++++ b/meta/recipes-support/curl/curl/CVE-2026-92386.patch
+@@ -0,0 +1,33 @@
++From 58eac7dbcf37290774f48b3464266dcc080fd700 Mon Sep 17 00:00:00 2001
++From: Daniel Stenberg <daniel@haxx.se>
++Date: Wed, 16 Sep 2026 11:09:18 +0200
++Subject: [PATCH] cookie: accept slightly longer lines in cookie jars
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
-+CVE: CVE-2026-130335
-+Upstream-Status: Inactive-Upstream [lastrelease: 2008]
-+Signed-off-by: Peter Marko <peter.marko@siemens.com>
++Closes #22964
 +
-+--- a/zip.c
-++++ b/zip.c
-+@@ -122,6 +122,7 @@
-+ 
-+ local void freeup  OF((void));
-+ local int  finish  OF((int));
-++local char *quote_arg(char *instring);
-+ #if (!defined(MACOS) && !defined(WINDLL))
-+ local void handler OF((int));
-+ local void license OF((void));
-+@@ -1323,6 +1324,134 @@
-+   return 1;
-+ }
-+ 
-++
-++/* quote_arg()
-++ *
-++ * Add quotation and/or escapes to a shell (VMS: DCL) argument string
-++ * appropriate to the local operating system or shell  (Unix, Windows,
-++ * etc.).  This is mainly used to build the command line to pass to
-++ * UnZip (or other application when -TT used) to test an archive.
-++ * Return malloc()'d result.
-++ *
-++ *    All:     Add " at beginning and end.
-++ *    MSDOS:   % -> "^%"
-++ *             " -> \""
-++ *    Unix:    ! -> "'!'"
-++ *             $ -> \$
-++ *             \ -> \\
-++ *             ` -> \`
-++ *    Non-VMS: " -> \"
-++ *    VMS:     " -> """
-++ *
-++ * On VMS, quoted double apostrophes are also special.  Currently not
-++ * handled.  (How?  Quotation marks are needed for (upper-)case
-++ * preservation.  Double apostrophes in quotation marks are interpreted
-++ * (symbol evaluation).  SMS sees no way to handle "fr''ed".  "fr'""'ed"
-++ * becomes >fr'"'ed<, for example.)  Not a problem for file specs, but
-++ * imposes a restriction on passwords.
-++ */
-++#ifndef NO_PROTO
-++local char *quote_arg(char *instring)
-++#else
-++local char *quote_arg(instring)
-++  char *instring;
-++#endif
-++{
-++  int i;
-++  int j;
-++  char *tempstring;
-++  char *outstring;
-++  char c;
-++
-++  if (instring == NULL)
-++    return NULL;
-++
-++# ifdef MSDOS
-++#  define QA_FACTOR 4            /* Worst case (MSDOS): % -> "^%"  */
-++
-++# else /* not MSDOS */
-++#  ifdef VMS
-++#   define QA_FACTOR 3           /* Worst case (VMS): " -> """  */
-++
-++#  else /* not MSDOS or VMS */
-++#   define QA_FACTOR 5           /* Worst case (Unix): ! -> "'!'"  */
-++#  endif /* VMS [else] */
-++# endif /* MSDOS [else] */
-++
-++# define QA_INCR 2               /* Surrounding quotation marks. */
-++
-++  i = QA_FACTOR * (int)strlen(instring) + QA_INCR + 1;
-++  if ((tempstring = (char *)malloc(i)) == NULL) {
-++    ZIPERR(ZE_MEM, "quote_arg");
-++  }
-++
-++  j = 0;
-++
-++  tempstring[j++] = '\"';       /* Surrounding quotation mark (start). */
-++
-++  for (i = 0; instring[i]; i++) {
-++    c = instring[i];
-++
-++# ifdef MSDOS /* or Windows */
-++    if (c == '%')               /* Percent. */
-++    {
-++      tempstring[j++] = '"';    /* Add (closing) quotation mark. */
-++      tempstring[j++] = '^';    /* Add caret escape. */
-++      tempstring[j++] = '%';    /* Original character (%). */
-++      c = '"';                  /* Prepare (re-opening) quotation mark. */
-++    }
-++    else if (c == '"')          /* Quotation mark. */
-++    {
-++      tempstring[j++] = '\\';   /* Add backslash (escape). */
-++      tempstring[j++] = '"';    /* Add quote (acts as closing and literal). */
-++    }
-++# else /* not def MSDOS */
-++
-++#  ifdef VMS
-++    if (c == '"')               /* Quotation mark. */
-++    {
-++      tempstring[j++] = '"';    /* Add two quotation marks. */
-++      tempstring[j++] = '"';
-++    }
-++#  else /* not def VMS */
-++
-++    /* UNIX is default for others */
-++
-++    if (c == '"')               /* Quotation mark. */
-++    {
-++      tempstring[j++] = '\\';   /* Add backslash (escape). */
-++    }
-++    else if (c == '!')          /* Exclamation.  (Inefficient.) */
-++    {
-++      tempstring[j++] = '"';    /* Add (closing) quotation mark. */
-++      tempstring[j++] = '\'';   /* Add (opening) apostrophe. */
-++      tempstring[j++] = '!';    /* Original character (!). */
-++      tempstring[j++] = '\'';   /* Add (closing) apostrophe. */
-++      c = '"';                  /* Prepare (re-opening) quotation mark. */
-++    }
-++    else if ((c == '$') ||      /* Dollar sign. */
-++             (c == '`') ||      /* Grave accent (backtick). */
-++             (c == '\\'))       /* Backslash. */
-++    {
-++      tempstring[j++] = '\\';   /* Add backslash (escape). */
-++    }
-++
-++#  endif /* def VMS [else] */
-++# endif /* def MSDOS [else] */
-++
-++    tempstring[j++] = c;        /* Original (or other last) character. */
-++  }
-++
-++  tempstring[j++] = '\"';       /* Surrounding quotation mark (end). */
-++
-++  tempstring[j] = '\0';
-++  /* outstring = string_dup(tempstring, "quote_arg", NO_FLUFF); */
-++  outstring = strdup(tempstring);
-++  free(tempstring);
-++
-++  return outstring;
-++}
-++
-+ local void check_zipfile(zipname, zippath)
-+   char *zipname;
-+   char *zippath;
-+@@ -1424,11 +1553,15 @@
-+ 
-+ #else /* (MSDOS && !__GO32__) || __human68k__ */
-+   char *cmd;
-++  char *qzipname;
-+   int result;
-+ 
-+   /* Tell picky compilers to shut up about unused variables */
-+   zippath = zippath;
-+ 
-++  /* Quote each arg (and add appropriate escapes). */
-++  qzipname = quote_arg(zipname);
-++
-+   if (unzip_path) {
-+     /* user gave us a path to some unzip (may not be UnZip) */
-+     char *here;
-+@@ -1437,7 +1570,7 @@
-+     /* Replace first {} with archive name.  If no {} append name to string. */
-+     here = strstr(unzip_path, "{}");
-+ 
-+-    if ((cmd = malloc(strlen(unzip_path) + strlen(zipname) + 4)) == NULL) {
-++    if ((cmd = malloc(strlen(unzip_path) + strlen(qzipname) + 4)) == NULL) {
-+       ziperr(ZE_MEM, "building command string for testing archive");
-+     }
-+ 
-+@@ -1447,32 +1580,20 @@
-+       strcpy(cmd, unzip_path);
-+       cmd[len] = '\0';
-+       strcat(cmd, " ");
-+-# ifdef UNIX
-+-      strcat(cmd, "'");    /* accept space or $ in name */
-+-      strcat(cmd, zipname);
-+-      strcat(cmd, "'");
-+-# else
-+-      strcat(cmd, zipname);
-+-# endif
-++      strcat(cmd, qzipname);
-+       strcat(cmd, " ");
-+       strcat(cmd, here + 2);
-+     } else {
-+       /* No {} so append temp name to end */
-+       strcpy(cmd, unzip_path);
-+       strcat(cmd, " ");
-+-# ifdef UNIX
-+-      strcat(cmd, "'");    /* accept space or $ in name */
-+-      strcat(cmd, zipname);
-+-      strcat(cmd, "'");
-+-# else
-+-      strcat(cmd, zipname);
-+-# endif
-++      strcat(cmd, qzipname);
-+     }
-+     free(unzip_path);
-+     unzip_path = NULL;
-+ 
-+   } else {
-+-    if ((cmd = malloc(20 + strlen(zipname))) == NULL) {
-++    if ((cmd = malloc(20 + strlen(qzipname))) == NULL) {
-+       ziperr(ZE_MEM, "building command string for testing archive");
-+     }
-+ 
-+@@ -1484,15 +1605,12 @@
-+     if (check_unzip_version("unzip") == 0)
-+       ZIPERR(ZE_TEST, zipfile);
-+ 
-+-# ifdef UNIX
-+-    strcat(cmd, "'");    /* accept space or $ in name */
-+-    strcat(cmd, zipname);
-+-    strcat(cmd, "'");
-+-# else
-+-    strcat(cmd, zipname);
-+-# endif
-++    strcat(cmd, qzipname);
-+   }
-+ 
-++  if (qzipname)
-++    free(qzipname);
-++
-+   result = system(cmd);
-+ # ifdef VMS
-+   /* Convert success severity to 0, others to non-zero. */
-diff --git a/meta/recipes-extended/zip/zip_3.0.bb b/meta/recipes-extended/zip/zip_3.0.bb
-index 30d33654a77..fa85ed9699a 100644
---- a/meta/recipes-extended/zip/zip_3.0.bb
-+++ b/meta/recipes-extended/zip/zip_3.0.bb
-@@ -20,6 +20,7 @@ SRC_URI = "${SOURCEFORGE_MIRROR}/infozip/Zip%203.x%20%28latest%29/3.0/zip30.tar.
-            file://0001-configure-Include-dirent.h-for-closedir-opendir-APIs.patch \
-            file://0001-fileio.c-fix-a-buffer-overflow-detected-issue.patch \
-            file://CVE-2018-13410.patch \
-+           file://CVE-2026-130335.patch \
-            "
- UPSTREAM_VERSION_UNKNOWN = "1"
++CVE: CVE-2026-92386
++Upstream-Status: Backport [https://github.com/curl/curl/commit/445aa87e13f91c94bc742f54343a2eac924e1765]
++
++Signed-off-by: João Marcos Costa <joaomarcos.costa@bootlin.com>
++---
++ lib/cookie.c | 4 +++-
++ 1 file changed, 3 insertions(+), 1 deletion(-)
++
++diff --git a/lib/cookie.c b/lib/cookie.c
++index 3255668ec7..12aae672dc 100644
++--- a/lib/cookie.c
+++++ b/lib/cookie.c
++@@ -1181,7 +1181,9 @@ static CURLcode cookie_load(struct Curl_easy *data, const char *file,
++   if(fp) {
++     struct dynbuf buf;
++     bool eof = FALSE;
++-    curlx_dyn_init(&buf, MAX_COOKIE_LINE);
+++    /* accept a little longer lines so that a full cookie fits and does not
+++       abort the file read */
+++    curlx_dyn_init(&buf, MAX_COOKIE_LINE + 48);
++     do {
++       result = Curl_get_line(&buf, fp, &eof);
++       if(!result) {
+diff --git a/meta/recipes-support/curl/curl_8.22.0.bb b/meta/recipes-support/curl/curl_8.22.0.bb
+index 979e416249c..4c6a088e62a 100644
+--- a/meta/recipes-support/curl/curl_8.22.0.bb
++++ b/meta/recipes-support/curl/curl_8.22.0.bb
+@@ -18,6 +18,7 @@ SRC_URI = " \
+     file://CVE-2026-92388-2.patch \
+     file://CVE-2026-92389.patch \
+     file://CVE-2026-87865.patch \
++    file://CVE-2026-92386.patch \
+ "
  
+ SRC_URI:append:class-nativesdk = " \
