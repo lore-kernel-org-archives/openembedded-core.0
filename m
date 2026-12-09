@@ -1,181 +1,159 @@
-Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.9433.1796821481141587480
+Received: from MA0PR01CU012.outbound.protection.outlook.com (MA0PR01CU012.outbound.protection.outlook.com [40.107.57.8])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9088.1796820511983325337
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 05:04:41 -0800
+ Wed, 09 Dec 2026 04:48:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=YXo9RqVP;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=68033d2592=harish.sadineni@windriver.com)
-Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASHBF1859493
-	for <openembedded-core@lists.openembedded.org>; Wed, 9 Dec 2026 05:04:40 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=zlpIN64e+
-	sw71GjM4CgnGdwhQXwV2ZrwzAP63iI5Kx8=; b=YXo9RqVP/nlJi9XEARdEN7pX4
-	lepHKGIVO6r/YEqVU1rB807AIdq70VRYF7fAjKU83mowWLB/MIe89Jo7sSuA2pa1
-	SxOBeNPAR/YogAq90eJMuK18+N9j4XKCGSDTiFYOqGjSDct+3lsYc30hBO62z73i
-	jKpuWejVcQmekjJ2uy6iF19gSVnNXIvAivkAB2b+bh6OFYOop5qyX8XVz8HY0xVr
-	tyn7wpfp3e6Q6S/e/GgzyQwg55HZ/ARb8e8gelUD3Sk90bMU0FSWLoy2GNEhORk+
-	VKCqw1aa9qB9vjIpRk/QjXH/r4pl05Qmb5hYrN7zUobqnwv0vFK6z+nXoFQUQ==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11021078.outbound.protection.outlook.com [52.101.57.78])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jck0j6bt5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 05:04:40 -0800 (PST)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bmwtechworks.in header.s=selector1 header.b=2URVMqPC;
+ spf=pass (domain: bmwtechworks.in, ip: 40.107.57.8, mailfrom: upstream_ip-am@bmwtechworks.in)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fYUyYNC1rkCzdpmlQtvIWwQRkSZIZKLzGh6bt9n9K0braB1UEWeAQgfOHwrLfc3lJpo23UajUq7SJv0ZLkwPOS5JEwwxH44ZRiR5gghWX0uLAtO0vmc5MTKnEamAm2Jac0ynpDZsiTRpWwXf2YqD9IRwKPk4pmuw7ufmoXPVo7SZ4z/ukH2lk5UehjpQq1RWRGza5EWYAMtZQcmuuLfQ5VZrtI1Xirk47DjLm8MtBYyulc3V1KifdKKJTPD4rQdJf5ZPR8oLY1Pd3xjnqL5t3J/eFErmnbXSOddNloNM6SMSnoxojfvuqlSGbLKW60Ps1ENcWoHOj6MZT6L6wjtnXA==
+ b=oUZgD+bG+0tLHp4v12Zyjh1fPOVM39DZ8Jgm/KrTDVKh/r1WXzdFa4fqsWyOoQbr+itTEaSs5xrGcb3PsTjNCr2ZzKZwqmi6w1/LszOm2izcBdmaRB2vcBBwgIfkj21s+euJkRzMcJqBCwiqXqV9yUq6gTIPc8ckLIUhFRBUTFyhyzctvHmxWq85mMVGQA3E5gNLUWnZSyXcMqAPOIqUmtiiQ0EPnReOJecSzGCvu4LgWK0ocAcq8NZywKw24rzHp9BgOoWa3/t+YpHnUTkI4ZTtYPAlIb694FiDijknX2gYIIxLSUm06trKec6pqLAVB4PtJ8UCZVXnpCxRyPDN2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zlpIN64e+sw71GjM4CgnGdwhQXwV2ZrwzAP63iI5Kx8=;
- b=akt9mHuXXGA0d4VFQUauxv4/YFtTOdpwtUwNnEOn4xoA65cYG0t7/wrC65QLDnjJQ3Ovaq8gvldq4sMJhhkFL9iUaWBCnRpnxOsFX3v0nKGNBYBAYWn56zZp7RfJJC2DZCAcmWnMlqtaJy0dMYQ2kc42dhPnln8P65s/Qmo3K6UR2bPMEENDvp4eFKen1hMNZkW8MEiWvfPshtDq0OMzuVtgedLe4n1/vG2i+uzCI5/ZgIoEmIiJ1hv3QTBzDPWwWI7F/gv1OjRoVr2MeEfU8fJ50OmJQ+UOc1iDm0dAn5bP395RyCL34Ejq/7ut3e6bZX9a5Spooa9rljTbPGrJCg==
+ bh=u0rdtFgf0mXsKzM6hbnYwRf/tHbaKTFjSLEKSrB9At0=;
+ b=f4M2iQB7gWfk2KRGiu6qQFjL9pQEvPl/vlsyoN6SHaX+TL/rS8VC6jjEPfw00Vn6oPP5ZaTmUeLZd4D7TNIzT4Kiz7pL7fwEE8HRkLVBTzx7poHzmXVKjqkcYLMVBYrgCzCUHbyijH/PrPNUUDe5NSP8jybuyNkvqMtzevDPPsGIja+dLkRoPZVlJfsCLMKAPVf9i17JxU5YH4XU33TXug2gcdjMO1OyrvAB4TXN8svlSgNvHqlCxosj+mb6pJtMbliG+CL7AgPEJPHcbD96uZR/1P0NB5GtTmWDg8KJMSBECQlYNwknue8oHl2dFrmAosw+0C36v0XIYStnIvIo0w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=windriver.com; dmarc=pass action=none
- header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+ smtp.mailfrom=bmwtechworks.in; dmarc=pass action=none
+ header.from=bmwtechworks.in; dkim=pass header.d=bmwtechworks.in; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bmwtechworks.in;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=u0rdtFgf0mXsKzM6hbnYwRf/tHbaKTFjSLEKSrB9At0=;
+ b=2URVMqPCwHsosI25s6L6dJt78pLtl9OZLCn7Pz3sTEfUU7HlQbs3Ay2im679YP4onwzkt53fRVbLPyYDVgODfsJNxe6VPcJNTdRJSww91jmBakqQKXwJOTtWlmn12S4E38foWFwu2JWNaAxtuhkvd3JdVsEFPdKHNK5WlEifBqg3uAcLODsfgoiKzxhnfJh4nxbaE8r+keKpsbguqJDBbFKgp+ImXhIgm8vejlkqXgeZGkJIAxgA8SoB8t/REEapG6sml5oYRyum/gGm+XSZ+D6PRrxI1qsIp1S0jPcOup9+8x/WwzhDglcw20MhPr79Jbgzp/RlDmYhvsdqwHjyMw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=windriver.com;
-Received: from SA3PR11MB346485.namprd11.prod.outlook.com
- (2603:10b6:806:5a4::14) by MN0PR11MB6303.namprd11.prod.outlook.com
- (2603:10b6:208:3c1::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
- 2026 13:04:36 +0000
-Received: from SA3PR11MB346485.namprd11.prod.outlook.com
- ([fe80::7e79:2dbb:6903:6080]) by SA3PR11MB346485.namprd11.prod.outlook.com
- ([fe80::7e79:2dbb:6903:6080%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 13:04:36 +0000
-From: Harish.Sadineni@windriver.com
+ header.d=none;dmarc=none action=none header.from=bmwtechworks.in;
+Received: from PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM (2603:1096:c04:1::e1)
+ by PN0P287MB1154.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:142::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 12:48:24 +0000
+Received: from PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM
+ ([fe80::7b16:4091:d0cd:58ea]) by PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM
+ ([fe80::7b16:4091:d0cd:58ea%8]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 12:48:24 +0000
+From: AshishKumar Mishra <UpStream_IP-AM@bmwtechworks.in>
 To: openembedded-core@lists.openembedded.org
-Cc: SunilKumar.Dora@windriver.com, Sundeep.Kokkonda@windriver.com
-Subject: [blacksail][PATCH v2 1/3] toolchain-scripts: source target-specific environment setup scripts
-Date: Wed,  9 Dec 2026 05:00:38 -0800
-Message-ID: <20261209130040.2410651-1-Harish.Sadineni@windriver.com>
-X-Mailer: git-send-email 2.49.0
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SJ0PR13CA0205.namprd13.prod.outlook.com
- (2603:10b6:a03:2c3::30) To SA3PR11MB346485.namprd11.prod.outlook.com
- (2603:10b6:806:5a4::14)
+CC: AshishKumar Mishra <ashishkumar.mishra@bti.bmwgroup.com>
+Subject: [PATCH] vex: fix "same package twice" error after an interrupted build
+Date: Wed,  9 Dec 2026 12:48:13 +0000
+Message-ID: <20261209124813.3390305-1-UpStream_IP-AM@bmwtechworks.in>
+X-Mailer: git-send-email 2.43.0
+X-ClientProxiedBy: PN5PR01CA0019.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:25e::11) To PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c04:1::e1)
+Return-Path: UpStream_IP-AM@bmwtechworks.in
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR11MB346485:EE_|MN0PR11MB6303:EE_
-X-MS-Office365-Filtering-Correlation-Id: 29133e19-ac5b-4af6-0baf-08df55f4f9a1
+X-MS-TrafficTypeDiagnostic: PN3PPFF42E67540:EE_|PN0P287MB1154:EE_
+X-MS-Office365-Filtering-Correlation-Id: f053293e-45f2-42a1-1652-08df55f2b66f
+X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|52116014|366016|23010399003|1800799024|11063799006|6133799003|261009223027099003|18002099003|10067099003|261028144727099003|261021121427099003|261022105027099003|261102123227099003|261026121527099003|261022075727099003|261026140227099003|38350700014|56012099006;
-X-Microsoft-Antispam-Message-Info: j8yKS4E+JcHZFAdwA/pm8F/8VINBD458LofdaVrc3hk1cmO5xGzK6RgMC7Df4Cgo6sOqp4m2zdGyuhcV89y9+WG0W6G7ETcP1E+KRA5TGOavJcwfj6G7BdZIcKHWTxRoVkxF/oBue1Wyt8aqkgKYzVI2UCjgMhAgoQnQT499HszvvhvcSLOF0Kcv2/L97k9YogyYJq/dS9RJ1vU3hPIynKfdXDcfHuDfhUOzt/xzZ1KupNEL0EVsi1UPkmHTFDqUPMkJHdckIKcpWovIBn5Lc4XYygAuefwjwJ7Ij+MaNOibRj/AlPd9D3/MjN+qTOaTSAqfDmw0KRzVtY3v61/FmuFst45tUUPeVS4bax4FflnLHVTOKO8/rVT8nimJ9ePzCSj+Jwtb6pvawHAfXh+7d3JTsq0oLg3haIdT6GXwu4gagaF4+jAXhvtx619oJrBjwuu0VZmX2ZPpZtBgfPhkJ2axhyxbcO5vbdZGuYvT5hNW0lo7VwNfzktGev/ZIO8DknY3Ej7G5jfMp08uOP5EbSTLiQPGLjq6PndlmqP54QQGdtr2XiNZebHLXvq2EBx7wXWLiil7Yfeo7Ss+0QWrugRwOVNJL+C/2Oj6dqI4Wmpy1syYNHJCVG22mg/GmiZpJvqsgKaEuE1RiCjeWbEx87B/bjhuDfwGf+HYKoNKS8aiYG7FRpqpWe7AVOZdmAlUVZWscuuOGvd8p1/h9afRdHtSOPNZyKpeA2G038H6Ozc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR11MB346485.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(366016)(23010399003)(1800799024)(11063799006)(6133799003)(261009223027099003)(18002099003)(10067099003)(261028144727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261026121527099003)(261022075727099003)(261026140227099003)(38350700014)(56012099006);DIR:OUT;SFP:1102;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|52116014|1800799024|376014|366016|23010399003|18002099003|10067099003|261009223027099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261022115727099003|261026121527099003|261026140227099003|55112099003|11063799006|5023799004|261028144727099003|56012099006|38350700014|261102123227099003;
+X-Microsoft-Antispam-Message-Info: dLK45lI+m0iK8ITHmNjvn/l1GIwkQR1l/bOtPSjQUZWbq1l8D5u7kPCcXoTdTA2puFWF9LYVyq9iUVYFIAqhditdRLatYQQdj/xAJznxOjFSctfaqzKWb5yf/uPGQMk8jPF1/upOR+d1dozd3zU1GF0Vh3U9WXKJ5ShD5HuqbuSGltsICVca+tykrjs7bPtWkDzLdbuGYIyeS6s8+CPE1NW25pedhFuyhPPm2isem+ZDQ+LDhXgDdOUFq9oC56nG7H1z6uQrNdwHiDNClHklJKRe1e5KQ+ipS9Ec9P2bkj7+D2fFZ9tUuOvizbfH7NoqYnjxNmUgmXw8uwtv64JwLHFVVcqDWwoArIxAhJZs9y4h79BJZxpSsr66iQQwZw5VF7HtGc6o6tFP+EJ+wIvEdSZ2wzMu6UNyHMBZA18/yRiFE2PAKBI8FcSr0IoURjzOOvdvSKkQS1FANZKntdlJJwaD9PViaaHdofg1nCxqzkWD9cpPxoV1suLYu7lzAEb1o5rkOF2IJeRXs1qxtlSEaKxXs77Fdp/pMnksaVPBGljG4ehc5P3LiFHm98wecg5sphjU6EZZ7kJFHzyIbgt7s+d1Bvoj3sVOAqG7puSbmPhGMiPBdFOWgNooKfrtJri/0VLYNc7rw1NYnL2/0YP55nyTCy2ftbQFikPC9dIoJzcxCmU5bxo8+7sbb0V05p3Snu3nVlFoTP9p1vuuf4iCkQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(52116014)(1800799024)(376014)(366016)(23010399003)(18002099003)(10067099003)(261009223027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022115727099003)(261026121527099003)(261026140227099003)(55112099003)(11063799006)(5023799004)(261028144727099003)(56012099006)(38350700014)(261102123227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?lfxd0L5WPNPdmJaeFfc4nN7dK3qVi+LNVJ7xOk7ztQWIy+f0KifGdfWGjjcU?=
- =?us-ascii?Q?Ko3gDN8ODA7M2XBb0QRz7kUyyvHSDSocJyWcLxQJ33y1ozTlLTWa4rKkDZ6G?=
- =?us-ascii?Q?+gOAf9xnz5yoSMmdSow92blSb23+eIHmogF8VWGb9mgndlJHFK7LEpQYaKHd?=
- =?us-ascii?Q?JCwvH4YOmxh1q/fep3oAb0MqW8fc7aKsALfOYe3ein4cXhsTU5xhZ/vRwtn6?=
- =?us-ascii?Q?ZUUz2pnUmix2R1ynR83dmuCoIozuEJPAghuWxj0oNbjEfjS2Oxg+Njr6gnCN?=
- =?us-ascii?Q?oIFXAzTiQHzDkG0xEadVSjyusj/RIuOsDkUOlvKddnBWRBF+R3otGLecuUO/?=
- =?us-ascii?Q?2jvpkqNWK62612b2tM1/zSJL+MysQsbfGeIaMCzRuRBzD+PLtgeEUxsL4pqn?=
- =?us-ascii?Q?QPzQ/1vVS0kvlgKIBQojyP8UYN+Y1Dc8itwYhpINM/9c/nkOPj7OkTZZiW6M?=
- =?us-ascii?Q?O7HlChuLv3JF9QhTq85LU2j8HAD0S8gS/LPtReejQRhNW2YHnhsOl845W6Ps?=
- =?us-ascii?Q?HPwieA9RFqJD0NbzOr0bCQwsFUDI19OWMfU1Z/6DP+YvkNykSNWs0klgKPSw?=
- =?us-ascii?Q?ctCwLK7EV9/zLjXqxyl/wBU97kYoCLnuET1hCBUPxnEaISPA6Ao+AIFVC7qL?=
- =?us-ascii?Q?ptd2y3TZMzOPVf+kqfsIQ8bHowARSRjTuPKp6WpWHU8BuPSZEyfYopaB+V9V?=
- =?us-ascii?Q?5GCM5y7b2lhz4/fJYdRzvBh7h25LKjSupaQwrEel1CIBO66zBTIcnRI4IM+H?=
- =?us-ascii?Q?pOYgDgaEdwXBn8trtSxwP3IKtbvQBCLHqg6m9YPsF46bxwRHm3UpVzM4dBCG?=
- =?us-ascii?Q?mkFuMsFUf2Bu/nGhdGiiqzvjlpV2bBHqQ3DN9wtQRwma/IsR3X9RwCKWNWi7?=
- =?us-ascii?Q?WwX2uENigwczTIPELYDoBnYa2KCS8qL2stBbKrgges8JAlxg4TxUhB/Wtav8?=
- =?us-ascii?Q?KCWKSSd21w5BuBFD5VGk7L1wDm/pPAaVI6qy3DOZyLKbr9IRMCv8j2hWehcZ?=
- =?us-ascii?Q?7nnOE6QmbR+xLZbO+xf8HcN8CUpixGcxBCK/ECsv0W8UlDp9bn/n/Mg7bz9w?=
- =?us-ascii?Q?fxX/Mwiw5MGxPzwICgH6ekPI8UasPX+1pI/lVJXLAITJAe+wHAwMc5FeGlSv?=
- =?us-ascii?Q?qFcSeWi3hxxS9rgwsivv3E5voI87Pc0Fd7IkxIw9zvDaJbRh7rwclj9PqNCK?=
- =?us-ascii?Q?g45PDiooo1P8z0vFIbwWJuMW8dtU3llh4E1IGn3af1pzc7PEFYOKnV0jIOMS?=
- =?us-ascii?Q?o6PDKr3UVSsFxAdKjN1rTNtgPnpqSa2HhiG5vMzQSv8v3zPQxwcuD2amRibz?=
- =?us-ascii?Q?JgC9dqmTvRck3HTaPDUJCY5BQttULXYYnanpKXWVFQxP+7rrlNcbycK/9qS8?=
- =?us-ascii?Q?Mg2U9Wxt0NiOw0nTtWmyuTrtoLG7CRBxUFCHEDFAz/jSH5+gLCznwWDDGbZ5?=
- =?us-ascii?Q?0dPr6PHRsx7r8aIQY+nSvE+B1hY6q0+I82SJ5tn4qiutIjuMafQiE14cu3A7?=
- =?us-ascii?Q?4IZPRVpAOrj7tJVy2G/cfl8Jl9TNlfGdo6GaSw8dkIwdHABvK61E908IRDez?=
- =?us-ascii?Q?eDccm3dIYTd3RNsZjEdFxlw3bLtEbjCO1zyX6Wu6+Zj9GwKDUeCShpugHaYp?=
- =?us-ascii?Q?cdVcvxcWIirdGXI0J466f7jbkTB+joU8UTVZLvj4msN77CbEeekdxSidHvvB?=
- =?us-ascii?Q?a5xffXfTMOZivCDFf3L8G5gSx7v0hht+vDP/J1A5p3uORSQZ8G9mJ6llyRY2?=
- =?us-ascii?Q?w0qwvM8jVKloYjWrsxnevj04Pdrwalk=3D?=
-X-Exchange-RoutingPolicyChecked: Cxa53DtgxrLfN0I3FrKI/J009X/69jSevx318YQ3VwjzxUGhKsDq1Olm6/9rYvtfysHqAwcNT8tShUanIB4vGPukY2gxObHkAUsQm++sbrshRbeDtW0wFANDaFCvXLaWLM0d7Q3toXfza5EP1pUYgs/uIA4ApfDDKUW9q9d6N9V++yZNEOmIaAh4J9H7784cRcEIllaN6H4+vrRP9pGoDQdKSAGqRATSkMo6nYlw773IoRgOpvcVD0wBBzLUcnlVQ8n5k2qUVLMEQFURGebOzSh9/QPDUTIvYBDSqFrDaUBQxHrEwEXH/WIZuBBjttq9cxKryGrPCx9RglqhIHhv9g==
-X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 29133e19-ac5b-4af6-0baf-08df55f4f9a1
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR11MB346485.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?IKX+cmjtYwSthM/e3JTZs/5xnOnRfAhXxchMVW6PQAH/5HjjnKNGLzA+rpyw?=
+ =?us-ascii?Q?a3Bmi4L11VA92c8cgMsHlrQGk9WyHpWnEJ3/p4U7P4dtHT9I4aKQlxKFLxu7?=
+ =?us-ascii?Q?LP4rOOwCj9Z+tflm6+cYXmYkYvVSUGAaM5wH5Sj7Ye2fvSQbpoHs9CHIbbOY?=
+ =?us-ascii?Q?zTYT8H3X0zJUaeFERBYNdQrgI9qUZoKgikPyQymmAEc0QmgkgxvJoMncmSGb?=
+ =?us-ascii?Q?seV6f//hzdT6Re+HLGGpx3lQP849sc9LpmjihQWDC2AQg4L5OTGlvYHAu/V/?=
+ =?us-ascii?Q?uUglRd04fcwXQlYFy4xc6wll725DN6xqxNUC3su5IJddZXdwXCpop0jV4OQH?=
+ =?us-ascii?Q?0zDj5AI3BTve/IH5uSGq6Szq1JkgpccccgZTPprR4L5kKJDykY+c+AyIiABO?=
+ =?us-ascii?Q?gx3qTMMtDChxLrioisj1LZtQh15VxsK4ltb9/tzwzs4ke5BMI8aPO3hrj+bP?=
+ =?us-ascii?Q?N5/KYxyfMT/nKHrSwqBmc4T9jcwW6I5Y8n8mg9XGQGkK0vDV88aDRVp0uQIX?=
+ =?us-ascii?Q?ik9fcIOpbW/+2cavfSRAkdKab0F+RjxKiQKmMilgHwt7inBY5GA9RvYxdDEK?=
+ =?us-ascii?Q?w2OkFeQZPllhqbgzY2Zu3bgyNCi3JQOaxew7dT4E89fcO5FvuBBEScZ5NnZc?=
+ =?us-ascii?Q?n5rSbYdk7XegkAJzPAQbsBc4UBCJVyaqnBF66Yd5zjPs8MO+J1AKdK8MiV0/?=
+ =?us-ascii?Q?CQnj6lgAPGKPscOrjSenCqjyAP5NeBNa2K8R6pSJ8FrGPZu6Nw/N6DDM0Kj7?=
+ =?us-ascii?Q?CM7kD7yBGWH4blMXGzR4FvDCE3+I3e/QAqWEuln/TrEal3N/ZDlaoC7UkYMt?=
+ =?us-ascii?Q?YKkyICPtVHym6anvfXDw1njttuMHW+kUy3mXkQpkJKDBpw4LnMN7vwakutNw?=
+ =?us-ascii?Q?3jp5a2EYsucjy7OGIKDqDnOibmpV+yQ4Q+0iSFclbh3wGSSm+7u3MMWtCRZO?=
+ =?us-ascii?Q?hEeV3r1TdDCYLFs+SUDzBfjHCXDqTFRYA/TsrbM6Owxw+wubNZBpTIBmoRYN?=
+ =?us-ascii?Q?QoDdOQ/y3hq+ubU2lkLiLBlrxBTacYJeaTUUQ+spZfr8/mHsOKw7S9IhX/C/?=
+ =?us-ascii?Q?yE14839mQr/keZ34lfcGkdkKFIDX0nHA5CTbHs9+8Q1NWw5xGg7FIflWS/Yp?=
+ =?us-ascii?Q?31PcmzFY30ZmxrghXxv8W5jRGjhexBIbAxV+24gGGys0Gz+fKkOyeAwBeVJy?=
+ =?us-ascii?Q?nxQyg+R1s+lKMPGwqOPdMrTq6tZO6Uo3YMw1KpskryIzp9qSB/P+x98bBvxG?=
+ =?us-ascii?Q?uy1gHqnyJfKN2/7j4gOQIsmGaDmZHk60kTxDqocOS0HeG7tUGcCUcYLuYTPE?=
+ =?us-ascii?Q?LuaYZKlvYksxWkOd9LTvglG+yguHpM3/aKFft9LL3qN461+Q+6mCIlGsO3U1?=
+ =?us-ascii?Q?Uw7DrRe42mytPSftUi7D2B4+a7GguzVmPhP4vbmA5+ucKAk0WlG6cJ/H+8em?=
+ =?us-ascii?Q?MjuxuSnvbdnmW+Re8iNVzhfgl342fnLLHVHMOeLlvIKsOC83KS2ddwSj1A0j?=
+ =?us-ascii?Q?tw1L2qYntp7K/ARlY8FsU/9aVxmeewwaRMRX54PAG4/bmbLG0QLnnqRoIh4R?=
+ =?us-ascii?Q?LiOc932EdjQubahbmrPlGguIRtRYz3zENsaC8ZrJDV4DHuzIDYcGoTaWAHyg?=
+ =?us-ascii?Q?ntIU6a2iju1OsuR+hTZRqCjiRqo9be+pDjrVAGgx3of0Al48nca34ZHkb9EF?=
+ =?us-ascii?Q?ZR8mzswrxNfX1Py5PjXklW6+P9BjXSbLwDGMpgz8m2L8O9HSGvcctdhROBz8?=
+ =?us-ascii?Q?p+uFv9MTGterAxr/1wy18IKDp+elYkY=3D?=
+X-OriginatorOrg: bmwtechworks.in
+X-MS-Exchange-CrossTenant-Network-Message-Id: f053293e-45f2-42a1-1652-08df55f2b66f
+X-MS-Exchange-CrossTenant-AuthSource: PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 13:04:35.9098
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 12:48:24.4494
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-Id: 970fa6fd-1031-4cc6-8c56-488f3c61cd05
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kJaqXcBdciAOkxH+fICBEHiox3yRiHz65BNHJoYFLul/+K1QlLd7h+FJFeoBr8IxRFmpLpdrcMPs4doGIcEHpt3L4a2MneUJ/mP3vAwZPjA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR11MB6303
-X-Proofpoint-ORIG-GUID: DNjAeYQv7uxRa-ZrAyF72iVSbFg2j9MT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0OCBTYWx0ZWRfX2br4hQocMm7m
- EgvJDX4oYAAieaARV5loZI02WbST8Dpv8Taqxo8t/diblsfqephNOczMXyIbyuFAs2AsY3b4p3m
- oocQL9HH/yfQmSiCsjEA6hQ3vzpT8DuZ8u4VUi6md+E1DzrhjaT4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0OCBTYWx0ZWRfX7pMwZVpcnSTH
- GPaap++9lXXUqUHpA7vaJnWGbzF+VhtpTbiXiIHooMTmXUPUirmv9hmKZjshsjOugY9DQiBbXL7
- Av9ZuyUCi090tAeTQXUx8Ag2DB5LMc1J6Mprcpp6gaLyFZ7ilsgTwnnKXs/khobjLUTThdOkc0z
- GfXCss3Ti21bHn7x0Pok5j90ct9tE3orsYjQN3D0rdU+5CbZdOjLhSCLGscnxQCM06deVJY8J30
- 4G7ppWLEdn6Qg3Vdip/dGF70BvvVZUyzoXaSY8c1cZtaElavL7TfIgCMtHARme6YzT7z5wvzUqJ
- FqaebjdUKZO4fL+eT80bcQudRrJZR++vIt0DxOp0BubzZ5ODMFmJ5UWdKd8HekpsidrZ3VkMLWI
- 6mEclFBe0DAzCoGvuT4Tpw8MV5yV9RNJWe0sWo19vMgxoaUOY72fgKS+b8pHgjcyNttPwGlkzJi
- dJRlv2G6DOKy6RTT/IQ==
-X-Authority-Analysis: v=2.4 cv=XvZvqlF9 c=1 sm=1 tr=0 ts=6b1951e8 cx=c_pps
- a=sajROsZvL5DJSFuOmYePsA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=bi6dqmuHe4P4UrxVR6um:22 a=iKiJcTA2PjBS6x5JeXcw:22 a=t7CeM3EgAAAA:8
- a=P-IC7800AAAA:8 a=ag1SF4gXAAAA:8 a=spLTBgihnLqJK5VAZyIA:9
- a=FdTzh2GWekK77mhwV6Dw:22 a=d3PnA9EDa4IxuAV0gXij:22 a=Yupwre4RP9_Eg_Bd0iYG:22
-X-Proofpoint-GUID: DNjAeYQv7uxRa-ZrAyF72iVSbFg2j9MT
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 suspectscore=0 phishscore=0 lowpriorityscore=0
- impostorscore=0 adultscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090048
+X-MS-Exchange-CrossTenant-UserPrincipalName: nNdfX2n1poSc2uwnSYUuZD2R9dZDyLAdJa3xn85OHDhI/kHehDh5BBxQ19n4O0FLP3+1GdZtJmHnYrHh5HHq7HIIfLes6uuJ+iP2g+/IVRY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN0P287MB1154
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 13:04:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252385
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 13:14:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252387
 Content-Type: text/plain; charset="utf-8"
 
-From: Harish Sadineni <Harish.Sadineni@windriver.com>
+From: AshishKumar Mishra <ashishkumar.mishra@bti.bmwgroup.com>
 
-Fixes [YOCTO #15061]
+do_generate_vex appends the path of each recipe's CVE JSON file to
+cve-summary-index.txt. The index is deleted by vex_cleanup, which runs
+on bb.event.BuildCompleted, so a build that is killed or interrupted
+(e.g. host shutdown) leaves it behind.
 
-Source any *.sh files from environment-setup.d/${TARGET_ARCH} in
-addition to the existing environment-setup.d directory in the generated
-SDK and tree environment setup scripts.
+The next build appends to the stale index, so any recipe whose
+do_generate_vex runs again is listed twice. This causes "Error adding
+the same package <PN> twice" for each repeat and BitBake exits with an
+error, although all tasks succeeded and the images are fine.
 
-This complements the rust-cross-canadian changes, where Rust
-environment setup scripts are installed under a target-specific
-directory. By sourcing only the scripts that match the active target,
-the SDK avoids loading environment settings for other target variants,
-such as mixing 32-bit and 64-bit configurations in multilib SDKs.
+Merge each recipe JSON file only once, and skip blank lines
+A repeated path refers to the same, overwritten file, so nothing is lost
+A different file claiming the same package name is still reported
 
-Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit d4d39fede00aba9210f38fd780b7fdaee99fa33c)
+Signed-off-by: AshishKumar Mishra <ashishkumar.mishra@bti.bmwgroup.com>
 ---
- meta/classes-recipe/toolchain-scripts.bbclass | 5 +++++
- 1 file changed, 5 insertions(+)
+ meta/classes/vex.bbclass | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/meta/classes-recipe/toolchain-scripts.bbclass b/meta/classes-recipe/toolchain-scripts.bbclass
-index e971b9a270..2e60802115 100644
---- a/meta/classes-recipe/toolchain-scripts.bbclass
-+++ b/meta/classes-recipe/toolchain-scripts.bbclass
-@@ -174,6 +174,11 @@ if [ -d "\$OECORE_NATIVE_SYSROOT/environment-setup.d" ]; then
- 	    . \$envfile
-     done
- fi
-+if [ -d "\$OECORE_NATIVE_SYSROOT/environment-setup.d/\$OECORE_TARGET_ARCH" ]; then
-+    for envfile in \$OECORE_NATIVE_SYSROOT/environment-setup.d/\$OECORE_TARGET_ARCH/*.sh; do
-+            . \$envfile
-+    done
-+fi
- EOF
- }
- 
--- 
-2.49.0
+diff --git a/meta/classes/vex.bbclass b/meta/classes/vex.bbclass
+index b4f78a5d49..c5110fe6e5 100644
+--- a/meta/classes/vex.bbclass
++++ b/meta/classes/vex.bbclass
+@@ -86,13 +86,20 @@ def generate_json_report(d, out_path, link_path):
+         bb.note("Generating JSON CVE summary")
+         index_file =3D d.getVar("CVE_CHECK_SUMMARY_INDEX_PATH")
+         summary =3D {"version":"1", "package": []}
+-        with open(index_file) as f:
+-            filename =3D f.readline()
+-            while filename:
+-                with open(filename.rstrip()) as j:
+-                    data =3D json.load(j)
+-                    cve_check_merge_jsons(summary, data)
+-                filename =3D f.readline()
++
++        # The index lists one CVE fragment file per line and is append-onl=
+y.
++        # After an interrupted build the same fragment can be listed more
++        # than once, so merge each fragment only once.
++        merged_fragments =3D set()
++        with open(index_file) as index:
++            for line in index:
++                fragment_path =3D line.rstrip()
++                if not fragment_path or fragment_path in merged_fragments:
++                    continue
++                merged_fragments.add(fragment_path)
++
++                with open(fragment_path) as fragment:
++                    cve_check_merge_jsons(summary, json.load(fragment))
+=20
+         summary["package"].sort(key=3Dlambda d: d['name'])
+=20
+--=20
+2.43.0
 
