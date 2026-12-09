@@ -1,52 +1,53 @@
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7333.1796853304373436781
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7805.1796854631289806636
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 13:55:04 -0800
+ Wed, 09 Dec 2026 14:17:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@snap.com header.s=google header.b=fL71JmuO;
- spf=pass (domain: snapchat.com, ip: 74.125.82.169, mailfrom: ecordonnier@snapchat.com)
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-389abda70cbso1922414eec.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 13:55:04 -0800 (PST)
+ dkim=pass header.i=@snap.com header.s=google header.b=arQww1xc;
+ spf=pass (domain: snapchat.com, ip: 209.85.221.47, mailfrom: ecordonnier@snapchat.com)
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so853881f8f.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:17:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=snap.com; s=google; t=1796853304; x=1797458104; darn=lists.openembedded.org;
+        d=snap.com; s=google; t=1796854629; x=1797459429; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lHA2q4oMyamXf4IhtE7CSyZX9qTa8GWTahkq7inu3Os=;
-        b=fL71JmuOJDv5i2SP7HrVv1+Mu40mQU7Y0u3h+Rixf8T1oJ9euvuRX8iUw5TD2V8xfc
-         K2T6Cv8eO/LLuTMpA1BD8FDp7ArWIivmF6tHMNznutcSjXNMN18LOss7zdli+e0iY6DH
-         /GzYi8Cj+0Rtq7GikSyF8jBN0NyfdfAcNbgs8=
+        bh=K32jakqk1Fn+34AEkfox00u8g/Ss5KvJewlFtBbSNn0=;
+        b=arQww1xc7qno/qfv3DjrLhhl/eooE4GAumYVNiE3spKiwA2cKjAb9vHqK8Do38YoLr
+         0sUSa+4qiZsR3//3skubuxB8OG7A933SUjm8BJ9ojxxOAumOoMeNnWEz0iiWly/b6BnS
+         pDLGz+ufuKlrcLCxU4P1Irkv0tLg90ZSV3NqI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796853304; x=1797458104;
+        d=1e100.net; s=20260707; t=1796854629; x=1797459429;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lHA2q4oMyamXf4IhtE7CSyZX9qTa8GWTahkq7inu3Os=;
-        b=mD+DijSwHGlyuToO9amOGi8+8gcYf4ITEuMEjfStp7BeLLaAoWDNMFBNu9jTWXDHvi
-         y9AJ95hYOVxpEP2hg2oGiIrRzNynMMeepPHA+miRDr6X+7/B3NxreVP5B+jRwHGFU7Td
-         SdsCWLN5jb5T2zo53UjBYYLnrG56CvTNCrW3KSLTBTktQoZ9Kwezs1hk2E1SfzdMiMyG
-         V/7Wa2XFC30EizHmPKi+AYSyW9EtFb3174hE8G+LtZ8TdAZMQBRlZ4PpgRWbqJ6hmYV/
-         P05tStsOyWI/jyqFw/IMkBY6Lma1Il5CNop++P2Xqs8W4P+0IkuI5LuLzaZVZGil8pLL
-         rJjw==
-X-Gm-Message-State: AB4q+uEW9u8C2CoGCWxj3iN4UPxDom2OyJOrWqdG2hp05Nj2BP6fqTRb
-	UDYu3nzM8U/fR62ywQtnb1rIe/gCLQKMarm324TyI7tH270fy4LuFDbWTcQn95ym/RCfOk5So4+
-	w63hCzk4=
-X-Gm-Gg: AZFdTZea2q6n4+E5vdFJ5SFRM9RHhow33bRjKLkVb3mjZghESfNuCsy83NQ+TiHUkib
-	ioBwhw4gTo/kq7DBk0ieXgolgrxEQQRcD5/7PZNS52uKiadC4fAbuPAa7ElAN/S7/P1gh+NGooM
-	rczrnQQEvcu2m8GwiYj4PuNdIzWf3DvfAJF3t0x2IvzindxcoYqJkCi2EKc87p1fODCbG/gNZxR
-	X4Djns/f2a6aKQNwDNvDrFsfp66evD+JlxyCJCuWhI61rRnTtbLkmfemZUlDA6YemFPem2pApxW
-	6OMQM8aGDvIirnJd+No4NRsyuL32aXovYJpOeBF5x06FL+iyrLTYZexH8S2S1jIryKr2xSVN6rW
-	anjpMD7QMoAA7UjqAwJvSikP8BkQVsxW1YPs0sIyBync3oObqnN08I2cCJyQ2A/d5xRsyFF2wVg
-	aQ/XbD7pOCQI/oDz65piTRsc0jrdW2Oab9UT6NxRT5mzzJ7FviblltfLuI8h7XNN1swIMv/warc
-	Fu0tA5u/5d5c0UK2dYOxWrwjrXJ42iz94no/yf65p4qD4topDLop1bgzBm5qYPAXKxo+JffdUSD
-	sVtjJnMM04mZXxxxPVW87GgeyGQlUJ6RVhpCEmXE533the03hlfOu7OI1rmfZd9rAWAfQiyp9gW
-	FGhSXVv9MUVUopec0fryJMUrcbncYgmhQ
-X-Received: by 2002:a05:7300:8803:b0:36f:2e77:93e2 with SMTP id 5a478bee46e88-389bc61cfd3mr4194365eec.28.1796853303380;
-        Wed, 09 Dec 2026 13:55:03 -0800 (PST)
+        bh=K32jakqk1Fn+34AEkfox00u8g/Ss5KvJewlFtBbSNn0=;
+        b=NEVWBfUfVTYlwd6uPFT1+8h6oOpPWqjo47HFCn69k1h8lVqoE7ByHXQNo9wTIwpSQx
+         Q6cZQE8GI5Iu1+ByXW1hIMRiQltoDvUIECpOtQqGX2l91q1YNfaIFsu6kmPFMv8j555d
+         Ax/ngEXkwCExiCK/yuAKfdMheo0ezeFtGAX79nUmnivBjnH8MJhdyWkRNesOKiJIdquV
+         VXu6Ch0/XYF5TwD157dGcijldpSlrqDRSy7Ft/Y9LsxFgTedbeVkDzsWYuBgI+O0CIc5
+         9mVb1/3r3NlxW9rgAh7NnCqCDzr4r0eR1gr7ZMZxu1upxl+wlM07OrvRCAba2oMa2dZF
+         KWLA==
+X-Gm-Message-State: AB4q+uE983jTDhkrRJQmeH8aixaWW8Xah84VR7s5kJqNJkfUFmGPonz5
+	rPIC0bTOgS4YBmTLVjxSrcN15OW4cIkYBPF1gVJYoR7XmJTdG8bnWKGZrxodETQqE+SPKHXISux
+	gGYG0b3M=
+X-Gm-Gg: AZFdTZefr3EL8NTNie0S3aXfHWoshjMpvnkC/86Ck+5I/Ed5LLiJR6dv1RuHOt2rRlC
+	/mNWWnmdxeEEIRhvub20LYcNMg60MU19d+tM1pnwDr1vt8mWYXbmdoD1fnkUdg0tg+Ft9yWd9uU
+	r9nMosi82tpWe1leR95W6XXSNg/rSEAT2kDIxT9GI52BF//lbv7Cff/IRxnofLN6w7qqwZUG6lw
+	mWBhd13LXw3atEJhyqBq1HBKwFGo9hwz2MN9DkE9+LeElUIX34pUVQX9PTPrwv8Hy1drAOxgmr6
+	MlfaqoqaWn4CBtL2Nrz5TZ66kKYWhXPBXTb1qf52CoaHSAVmwHK0Gb72EIAFMZKwbEc4Z5m304F
+	YoO60T1c3XYO10d30btpA1CL2N2k5rDRYmNIVQtGWb1R6V8/tJzMQYswM2aGQ24Y/7rukcaTgHu
+	+KpbBA7CzrPCca0yCsptAHVspkYS1m+IBHsNIx1PlKJeftcriS8d4MqVeT/OddLn9byDsYiR62C
+	9W8JB3+Yhk8G3WJNkZuL+kcrPGT5ppZSg81d18mdZcQIqnHEr0700i3ZGj8M7uPA59QV+bPCRWB
+	EUI0oc3kHBRILofNtPXSyWBsxCxBgiYGrpiiW17jth0dlIWdmAIU1YeO2GABahqZwoNHw/YbG1f
+	xNWFt5t5NgCuidQxszxvu+CuOUFaIs27CzCpKURy2DN2vsgYqte99sGJ3To6kWHxCqd5NG+9loQ
+	iPspE=
+X-Received: by 2002:a5d:650b:0:b0:4aa:9a7c:71ea with SMTP id ffacd0b85a97d-4e04b96b792mr5790337f8f.57.1796854629260;
+        Wed, 09 Dec 2026 14:17:09 -0800 (PST)
 Return-Path: <ecordonnier@snapchat.com>
-Received: from lj8k2dq3.sc-core.net ([85.237.126.22])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm12043112eec.11.2026.12.09.13.55.01
+Received: from LBM9V6C4 (80-108-196-96.cable.dynamic.surfer.at. [80.108.196.96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006a91sm8242936f8f.35.2026.12.09.14.17.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:55:02 -0800 (PST)
+        Wed, 09 Dec 2026 14:17:08 -0800 (PST)
 From: ecordonnier@snap.com
 To: openembedded-core@lists.openembedded.org
 Cc: Khem Raj <raj.khem@gmail.com>,
@@ -54,15 +55,15 @@ Cc: Khem Raj <raj.khem@gmail.com>,
 	Etienne Cordonnier <ecordonnier@snap.com>,
 	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
 	Richard Purdie <richard.purdie@linuxfoundation.org>
-Subject: [wrynose][PATCH v2] glibc: Do not use Transparent Huge Pages in malloc by default
-Date: Wed,  9 Dec 2026 22:54:55 +0100
-Message-ID: <20261209215455.2244818-1-ecordonnier@snap.com>
+Subject: [blacksail][PATCH] glibc: Do not use Transparent Huge Pages in malloc by default
+Date: Wed,  9 Dec 2026 23:17:02 +0100
+Message-ID: <20261209221702.244968-1-ecordonnier@snap.com>
 X-Mailer: git-send-email 2.53.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 21:55:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252403
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:17:14 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252404
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <raj.khem@gmail.com>
@@ -93,59 +94,67 @@ Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 AI-Generated: Uses Claude Code (DeepSeek V4.1 Flash)
 Signed-off-by: Etienne Cordonnier <ecordonnier@snap.com>
 ---
- ...le-malloc-default-thp-configure-opti.patch | 189 ++++++++++++++++++
- meta/recipes-core/glibc/glibc_2.43.bb         |   7 +
- 2 files changed, 196 insertions(+)
+ ...le-malloc-default-thp-configure-opti.patch | 211 ++++++++++++++++++
+ meta/recipes-core/glibc/glibc_2.44.bb         |   7 +
+ 2 files changed, 218 insertions(+)
  create mode 100644 meta/recipes-core/glibc/glibc/0023-malloc-Add-disable-malloc-default-thp-configure-opti.patch
 
 diff --git a/meta/recipes-core/glibc/glibc/0023-malloc-Add-disable-malloc-default-thp-configure-opti.patch b/meta/recipes-core/glibc/glibc/0023-malloc-Add-disable-malloc-default-thp-configure-opti.patch
 new file mode 100644
-index 0000000000..9731dc08fd
+index 0000000000..ca3ad49102
 --- /dev/null
 +++ b/meta/recipes-core/glibc/glibc/0023-malloc-Add-disable-malloc-default-thp-configure-opti.patch
-@@ -0,0 +1,189 @@
-+From f9f37cf138a539263b48e2a6fbe53dce95fe6244 Mon Sep 17 00:00:00 2001
+@@ -0,0 +1,211 @@
++From 2fdef78855354e7ae389498c7c9eee1c31c0f4dd Mon Sep 17 00:00:00 2001
 +From: Khem Raj <raj.khem@gmail.com>
-+Date: Sat, 14 Nov 2026 21:11:13 +0100
++Date: Mon, 9 Nov 2026 18:57:27 +0000
 +Subject: [PATCH] malloc: Add --disable-malloc-default-thp configure option
 +
 +Since glibc 2.43, malloc on aarch64 defaults to glibc.malloc.hugetlb=1
-+with a 2MB THP size and also applies MADV_HUGEPAGE to thread arenas.  On
-+memory constrained embedded systems this significantly increases the
-+resident memory of every process (BZ #34081).
++with a 2MB THP size (MALLOC_DEFAULT_THP_PAGESIZE), and also applies
++MADV_HUGEPAGE to thread arenas.  On memory constrained embedded systems
++this significantly increases the resident memory of every process.  One
++report on an aarch64 system with otherwise identical userspace showed
++idle AnonPages grow from 465 MiB with glibc 2.39 to 1105 MiB with
++2.43, 743 MiB of it in AnonHugePages, and the system started to swap
++(BZ #34081).
 +
-+Add a configure option, --disable-malloc-default-thp, which makes the
-+generic malloc-hugepages.h override any target definition of
-+DEFAULT_THP_PAGESIZE with 0.  The aarch64 header gets an include guard
-+so it cannot redefine DEFAULT_THP_PAGESIZE after the generic header has
-+undefined it.  This gives the pre-2.43 behavior (glibc.malloc.hugetlb
-+defaults to 0, THP can still be enabled at run time with
-+glibc.malloc.hugetlb=1).  The default is unchanged.
++The tunable can be set to 0 at run time, but GLIBC_TUNABLES is not
++honored by AT_SECURE programs and has to be propagated to every
++process, including init.  The default is a compile-time constant, so
++add a configure option, --disable-malloc-default-thp, which makes the
++generic hugepages.h override any target definition of
++MALLOC_DEFAULT_THP_PAGESIZE with 0.  This covers every target which
++enables THP in malloc by default, currently aarch64.  hugepages.h is
++included more than once by some files (e.g. via ldsodefs.h and
++malloc-internal.h in malloc.c), so add an include guard to the aarch64
++header to keep it from redefining MALLOC_DEFAULT_THP_PAGESIZE after the
++generic header has undefined it.  This gives the
++pre-2.43 behavior, glibc.malloc.hugetlb defaults to 0 (also as reported
++by ld.so --list-tunables), and THP can still be enabled at run time
++with glibc.malloc.hugetlb=1.
 +
-+Upstream-Status: Submitted [https://github.com/kraj/glibc/commit/f42cbe83a44f816cd1780516d738a8681044e9d7]
++The default is unchanged.
 +
-+Backported to glibc 2.43 (pre "hugepages abstraction" refactor): the
-+sysdeps hunks apply to sysdeps/generic/malloc-hugepages.h and
-+sysdeps/unix/sysv/linux/aarch64/malloc-hugepages.h using
-+DEFAULT_THP_PAGESIZE instead of MALLOC_DEFAULT_THP_PAGESIZE, and the
-+manual/tunables.texi hunk is dropped.  Functional change is identical.
++Upstream-Status: Submitted [https://inbox.sourceware.org/libc-alpha/20261115204701.2368765-1-khem.raj@oss.qualcomm.com/]
 +
 +Signed-off-by: Khem Raj <raj.khem@gmail.com>
 +---
-+ INSTALL                                       |  9 ++++++++
-+ config.h.in                                   |  4 ++++
-+ configure                                     | 21 +++++++++++++++++++
-+ configure.ac                                  |  8 +++++++
-+ manual/install.texi                           |  8 +++++++
-+ sysdeps/generic/malloc-hugepages.h            |  4 ++++
-+ .../sysv/linux/aarch64/malloc-hugepages.h     |  7 +++++++
-+ 7 files changed, 61 insertions(+)
++ INSTALL                                     |  9 +++++++++
++ config.h.in                                 |  4 ++++
++ configure                                   | 21 +++++++++++++++++++++
++ configure.ac                                |  8 ++++++++
++ manual/install.texi                         |  8 ++++++++
++ manual/tunables.texi                        |  3 ++-
++ sysdeps/generic/hugepages.h                 |  4 ++++
++ sysdeps/unix/sysv/linux/aarch64/hugepages.h |  7 +++++++
++ 8 files changed, 63 insertions(+), 1 deletion(-)
 +
 +diff --git a/INSTALL b/INSTALL
-+index 4174c9661fa..b1388784076 100644
++index bafae84f75..2980a0ac69 100644
 +--- a/INSTALL
 ++++ b/INSTALL
-+@@ -250,6 +250,15 @@ passed to 'configure'.  For example:
++@@ -230,6 +230,15 @@ passed to 'configure'.  For example:
 +      Disable using 'scv' instruction for syscalls.  All syscalls will
 +      use 'sc' instead, even if the kernel supports 'scv'.  PowerPC only.
 + 
@@ -162,7 +171,7 @@ index 0000000000..9731dc08fd
 + '--host=HOST-SYSTEM'
 +      These options are for cross-compiling.  If you specify both options
 +diff --git a/config.h.in b/config.h.in
-+index 2cd8c90eb66..74b1a2824c7 100644
++index 17bdd30570..fc1e5268ca 100644
 +--- a/config.h.in
 ++++ b/config.h.in
 +@@ -29,6 +29,10 @@
@@ -170,17 +179,17 @@ index 0000000000..9731dc08fd
 + #undef USE_PPC_SCV
 + 
 ++/* Define if malloc should use Transparent Huge Pages by default on
-++   targets which define DEFAULT_THP_PAGESIZE.  */
+++   targets which define MALLOC_DEFAULT_THP_PAGESIZE.  */
 ++#undef USE_MALLOC_DEFAULT_THP
 ++
 + /* Define if _Unwind_Find_FDE should be exported from glibc.  */
 + #undef  EXPORT_UNWIND_FIND_FDE
 + 
 +diff --git a/configure b/configure
-+index 0cd2269859c..d4c8aee085d 100755
++index 604279533a..e0658545a1 100755
 +--- a/configure
 ++++ b/configure
-+@@ -820,6 +820,7 @@ enable_pt_chown
++@@ -815,6 +815,7 @@ enable_pt_chown
 + enable_mathvec
 + enable_cet
 + enable_scv
@@ -188,7 +197,7 @@ index 0000000000..9731dc08fd
 + enable_fortify_source
 + enable_sframe
 + with_cpu
-+@@ -1503,6 +1504,10 @@ Optional Features:
++@@ -1495,6 +1496,10 @@ Optional Features:
 +                           (CET), x86 only
 +   --disable-scv           syscalls will not use scv instruction, even if the
 +                           kernel supports it, powerpc only
@@ -199,7 +208,7 @@ index 0000000000..9731dc08fd
 +   --enable-fortify-source[=1|2|3]
 +                           Use -D_FORTIFY_SOURCE=[1|2|3] to control code
 +                           hardening, defaults to highest possible value
-+@@ -4872,6 +4877,22 @@ then :
++@@ -4829,6 +4834,22 @@ then :
 + 
 + fi
 + 
@@ -223,10 +232,10 @@ index 0000000000..9731dc08fd
 + if test ${enable_fortify_source+y}
 + then :
 +diff --git a/configure.ac b/configure.ac
-+index 3e4a601c01f..941babaefd0 100644
++index 2fe7980fc9..89e123529f 100644
 +--- a/configure.ac
 ++++ b/configure.ac
-+@@ -429,6 +429,14 @@ AC_ARG_ENABLE([scv],
++@@ -401,6 +401,14 @@ AC_ARG_ENABLE([scv],
 + 
 + AS_IF([[test "$use_scv" != "no"]],[AC_DEFINE(USE_PPC_SCV)])
 + 
@@ -242,10 +251,10 @@ index 0000000000..9731dc08fd
 + AC_ARG_ENABLE(fortify-source,
 +               AS_HELP_STRING([--enable-fortify-source@<:@=1|2|3@:>@],
 +diff --git a/manual/install.texi b/manual/install.texi
-+index 073cda05309..0a6534e3b35 100644
++index fe4a368385..957b1f541c 100644
 +--- a/manual/install.texi
 ++++ b/manual/install.texi
-+@@ -280,6 +280,14 @@ C++ libraries.
++@@ -261,6 +261,14 @@ C++ libraries.
 + Disable using @code{scv} instruction for syscalls. All syscalls will use
 + @code{sc} instead, even if the kernel supports @code{scv}. PowerPC only.
 + 
@@ -260,44 +269,58 @@ index 0000000000..9731dc08fd
 + @item --build=@var{build-system}
 + @itemx --host=@var{host-system}
 + These options are for cross-compiling.  If you specify both options and
-+diff --git a/sysdeps/generic/malloc-hugepages.h b/sysdeps/generic/malloc-hugepages.h
-+index ab2690f7b8a..23a4cdd5bce 100644
-+--- a/sysdeps/generic/malloc-hugepages.h
-++++ b/sysdeps/generic/malloc-hugepages.h
-+@@ -41,6 +41,10 @@ enum malloc_thp_mode_t __malloc_thp_mode (void) attribute_hidden;
-+ void __malloc_hugepage_config (size_t requested, size_t *pagesize, int *flags)
++diff --git a/manual/tunables.texi b/manual/tunables.texi
++index b53cfbf4be..c7e9e7b239 100644
++--- a/manual/tunables.texi
+++++ b/manual/tunables.texi
++@@ -369,7 +369,8 @@ still be created depending on the OS settings.
++ Setting its value to @code{1} enables the use of @code{madvise} with
++ @code{MADV_HUGEPAGE} after memory allocation with @code{mmap}.  It is enabled
++ only if the system supports Transparent Huge Page (currently only on Linux).
++-This is the default used for AArch64.
+++This is the default used for AArch64, unless @theglibc{} was configured
+++with @option{--disable-malloc-default-thp}.
++ 
++ When @code{glibc.elf.thp} set to 1, malloc uses the actual kernel THP mode
++ instead of defaulting to madvise mode and madvise_thp will stop issuing
++diff --git a/sysdeps/generic/hugepages.h b/sysdeps/generic/hugepages.h
++index e8fc70fbf9..77856327bc 100644
++--- a/sysdeps/generic/hugepages.h
+++++ b/sysdeps/generic/hugepages.h
++@@ -53,6 +53,10 @@ enum thp_mode_t __get_thp_mode (void) attribute_hidden;
++ void __get_hugepage_config (size_t requested, size_t *pagesize, int *flags)
 +      attribute_hidden;
 + 
 ++#ifndef USE_MALLOC_DEFAULT_THP
-++# undef DEFAULT_THP_PAGESIZE
+++# undef MALLOC_DEFAULT_THP_PAGESIZE
 ++#endif
 ++
-+ #ifndef DEFAULT_THP_PAGESIZE
-+ # define DEFAULT_THP_PAGESIZE	0
++ #ifndef MALLOC_DEFAULT_THP_PAGESIZE
++ # define MALLOC_DEFAULT_THP_PAGESIZE	0
 + #endif
-+diff --git a/sysdeps/unix/sysv/linux/aarch64/malloc-hugepages.h b/sysdeps/unix/sysv/linux/aarch64/malloc-hugepages.h
-+index 2204112e4e5..27eef7ecca6 100644
-+--- a/sysdeps/unix/sysv/linux/aarch64/malloc-hugepages.h
-++++ b/sysdeps/unix/sysv/linux/aarch64/malloc-hugepages.h
++diff --git a/sysdeps/unix/sysv/linux/aarch64/hugepages.h b/sysdeps/unix/sysv/linux/aarch64/hugepages.h
++index 4f9de8a394..6711169de2 100644
++--- a/sysdeps/unix/sysv/linux/aarch64/hugepages.h
+++++ b/sysdeps/unix/sysv/linux/aarch64/hugepages.h
 +@@ -16,6 +16,13 @@
 +    License along with the GNU C Library; see the file COPYING.LIB.  If
 +    not, see <https://www.gnu.org/licenses/>.  */
 + 
-++#ifndef _LINUX_AARCH64_MALLOC_HUGEPAGES_H
-++#define _LINUX_AARCH64_MALLOC_HUGEPAGES_H
+++#ifndef _LINUX_AARCH64_HUGEPAGES_H
+++#define _LINUX_AARCH64_HUGEPAGES_H
 ++
-++/* Only define this on the first inclusion, the generic malloc-hugepages.h may
+++/* Only define this on the first inclusion, the generic hugepages.h may
 ++   undefine it if glibc is configured with --disable-malloc-default-thp.  */
-+ #define DEFAULT_THP_PAGESIZE	(1UL << 21)
++ #define MALLOC_DEFAULT_THP_PAGESIZE	(1UL << 21)
 + 
-+ #include_next <malloc-hugepages.h>
++ #include_next <hugepages.h>
 ++
 ++#endif
-diff --git a/meta/recipes-core/glibc/glibc_2.43.bb b/meta/recipes-core/glibc/glibc_2.43.bb
-index 5d2344389f..50fb33cca0 100644
---- a/meta/recipes-core/glibc/glibc_2.43.bb
-+++ b/meta/recipes-core/glibc/glibc_2.43.bb
-@@ -61,6 +61,7 @@ SRC_URI =  "${GLIBC_GIT_URI};branch=${SRCBRANCH};name=glibc \
+diff --git a/meta/recipes-core/glibc/glibc_2.44.bb b/meta/recipes-core/glibc/glibc_2.44.bb
+index c3400d9845..f5588d78ae 100644
+--- a/meta/recipes-core/glibc/glibc_2.44.bb
++++ b/meta/recipes-core/glibc/glibc_2.44.bb
+@@ -59,6 +59,7 @@ SRC_URI =  "${GLIBC_GIT_URI};branch=${SRCBRANCH};name=glibc \
             file://0020-fix-create-thread-failed-in-unprivileged-process-BZ-.patch \
             file://0021-tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch \
             file://0022-Propagate-ffile-prefix-map-from-CFLAGS-to-ASFLAGS.patch \
@@ -305,9 +328,9 @@ index 5d2344389f..50fb33cca0 100644
  "
  B = "${WORKDIR}/build-${TARGET_SYS}"
  
-@@ -98,6 +99,12 @@ PACKAGECONFIG ??= "nscd memory-tagging"
+@@ -95,6 +96,12 @@ PACKAGECONFIG ??= ""
+ 
  PACKAGECONFIG[nscd] = "--enable-nscd,--disable-nscd"
- PACKAGECONFIG[memory-tagging] = "--enable-memory-tagging,--disable-memory-tagging"
  
 +# Since glibc 2.43 malloc defaults to 2MB Transparent Huge Pages on aarch64,
 +# which considerably increases memory usage on embedded systems
@@ -315,9 +338,9 @@ index 5d2344389f..50fb33cca0 100644
 +# by default, THP can still be enabled at run time with glibc.malloc.hugetlb=1
 +PACKAGECONFIG[malloc-default-thp] = "--enable-malloc-default-thp,--disable-malloc-default-thp"
 +
- do_patch:append() {
-     bb.build.exec_func('do_fix_readlib_c', d)
- }
+ do_configure () {
+ # override this function to avoid the autoconf/automake/aclocal/autoheader
+ # calls for now
 -- 
 2.53.0
 
