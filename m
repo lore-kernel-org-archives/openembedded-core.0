@@ -1,157 +1,243 @@
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8791.1796819508732489295
- for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 04:31:48 -0800
-Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=HqkIlM5E;
- spf=pass (domain: gmail.com, ip: 74.125.82.47, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1633652c88.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 04:31:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796819508; x=1797424308; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iVHO/14ktwnglukvMdXCEJuNIUvOn9aK8SfIY35bvsU=;
-        b=HqkIlM5EQLlGnOWb5UdxptWotx5VWXCkldURxaA6v/kdcEfbgTboBm94seXzInO+/I
-         w8xM08Rc8h8X14PIv1vv+xuCmXbaPzQzMTiXYkd7YmRcaoDOPHzqBPeaPA5S8oJ18xAn
-         c9ETST4LFJmk53ypkdEEG/5zUjVYSHKouBVIcvccK45h2jHt4Kyd8byL3fe+KmQQ5cov
-         c+1I4xbBa3SjOn2U2y/H4DuZ+mF8rsr6lgwGyV+K0QGF8o975CH9rAx9vZmMQE0+eRhl
-         1zq4YDadXlOH6yMT6YiwGbzHD86LLrxRKOxxBcn9ahOgN+6KyjyhyZ7daeFVE1aZ+R25
-         X57g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796819508; x=1797424308;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iVHO/14ktwnglukvMdXCEJuNIUvOn9aK8SfIY35bvsU=;
-        b=vY1zcly0gjYmFuhyGDVFZ081zWm8sr8hIG826A+5J9oezJyFIA3ZANHhRMt3c2rLO5
-         o+xKdnebSUpLPcMFe3xE8OWF0xevNOs9PmMbeUwWsIu1wqqDG56LXiI0D4JbHYBgBZpZ
-         9b5F6YD6eVJ7Aufh+mLdStJL0tEEQddSK0dHxW28OfkXk6e8AmZuAMrq086sNfhGlLgN
-         Sf3E8ZQUXEBydeFOcTUjl+tg/xbOZ5g7SzBkXtStDfQaHjU2eMzfSqGw07V/K1kHFqdR
-         vcBMZsJ3b60DGVe+UGA1JkoG696nVwbYdFyrfs7FOY12bSzhGYzjVs91TT75tSkbcweQ
-         KnNQ==
-X-Gm-Message-State: APuU4Z9nnZtK8HhizQPjYhXYlGPVZdCToKNLL/jKd2HM/3asaV2eFWlO
-	vvCRaHbNEPkKP2KdPGZ1PnRrcrW4HInvWKZlfMfoBK4sk7HinIugmzLmf4lw6psDyoolaQ==
-X-Gm-Gg: AZFdTZdyv5Bu0zdNz651wj7/jIwOGC8r4o4drw8nw66K8PZKRfxlOHWDFXwVrxw9lFt
-	vfl9i6uK1tkTHXCoAF4+4pIgmk3ywwPcEMGbzzyTdX5Ykf7CJs4QK/c90vV47Psy1poWn1SMukg
-	Gj+DTbUhD4NiyNiyOtdTLEDRhpK9SMG3AffsKDgjMwI4KSZf/hMbngk8sMANRob1gYnOwg3eMbv
-	Xt2IaNLTTpfCl5sThXIvQrDW23o5e9UaWIuGRtxFKoSv746LuIO+NHsD1eLFKE2NZy+NPB1XlBl
-	ZmFTeHlxHBw++YOt267e6OO8OiI/ErykS575+jzpH6K9smZA1x9zCD00B/nBQ2nWdq9xVS7tm+U
-	O3W1jbzxKZYos1+ALW9jdy+hli7MKkyOWQzq3y3KUWVvnrvj9E87hWryryPREzZp1He2b/4Eozn
-	1SGgIpq6h8rGXMqj6G9ecijMGyrHbr++jeoKWrqsoGdWJegm8JZpnOzQXJVWVxZ9jA+iK8g0y0p
-	umQG+ijx55DlCrYI2/zAL5o2yQxKDFZXVKgcip7KJatsZWM9YqqkdVZFF/PXx0TyBx/0DuREBlw
-	Va5u73UvHrvQjwqQZDfk57P4diU48mM6N9t9v3cdzkxGHL3oYGxzMe4YZVVXHhslWoljDYTa9r3
-	JbGFGdH6YcogR5zq/7zVbt0BqN1J9bfRYrkMeiJ18K4eEqAifJoGVq7j6F9fFEO2kTEgJuNLHgN
-	sW8L4HwV/CmRDD/jRU4//hI1PHZ+Fe6C1sZOB5NsiHopj0a6zZuOqd5Csid8hSJNJZzmQhzcTHl
-	J8hsymfnknRRuz2qvzMRqkz0eLAuxbTnt4aqbHUq6mGlJjHOE627pOoe9yRWy+boYX2GAFtBxex
-	4HeQNgQTQdsJEDDEIByP0N7YEA==
-X-Received: by 2002:a05:7023:e57:10b0:184:5f2e:aa52 with SMTP id a92af1059eb24-1b5fe82baedmr2033071c88.16.1796819507832;
-        Wed, 09 Dec 2026 04:31:47 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24cbcsm8872665eec.5.2026.12.09.04.31.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:31:47 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: Re: [wrynose][PATCH 1/1] rsync: upgrade 3.4.1 -> 3.5.1
 To: openembedded-core@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [PATCH] webkitgtk: Fix a race on GeneratedSerializers.h
-Date: Wed,  9 Dec 2026 04:31:45 -0800
-Message-ID: <20261209123145.1038767-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
+From: "Devansh Patel" <devanshp@cisco.com>
+X-Originating-Location: Mumbai, Maharashtra, IN (151.186.177.83)
+X-Originating-Platform: Windows Edge 158
+User-Agent: GROUPS.IO Web Poster
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 04:33:45 -0800
+References: <20261030042054.1345082-1-dkelaiya@cisco.com> <20261030042054.1345082-2-dkelaiya@cisco.com> <DMUHJWSRQ76T.6J7L5GYY9LLU@smile.fr> <193387.1796806022831584703@lists.openembedded.org> <DNG3M8WT66TM.3TDDILNYY00S4@smile.fr>
+In-Reply-To: <DNG3M8WT66TM.3TDDILNYY00S4@smile.fr>
+Message-ID: <193387.1796819625386960827@lists.openembedded.org>
+Content-Type: multipart/alternative; boundary="Ymk5ZPRQxgPaE5jcJmVp"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 12:31:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252379
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 12:33:50 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252380
+
+--Ymk5ZPRQxgPaE5jcJmVp
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-With clang, the WebKit UIProcess, WebProcess, GPUProcess and
-NetworkProcess sources are built as OBJECT library subtargets with their
-own precompiled prefix header. These only wait for the generated headers
-in WebKit_HEADERS, and GeneratedSerializers.h is not one of them, so a
-parallel build can compile the prefix header before it exists:
+On Wed, Dec 9, 2026 at 03:06 PM, Yoann Congal wrote:
 
-  FAILED: Source/WebKit/CMakeFiles/WebKitUIProcess.dir/cmake_pch.hxx.pch
-  Source/WebKit/Platform/IPC/ArgumentCoders.h:31:10: fatal error:
-  'GeneratedSerializers.h' file not found
+>=20
+> On Wed Dec 9, 2026 at 9:47 AM CET, Devansh Patel via openembedded-core
+> wrote:
+>=20
+>> On Sat, Nov 14, 2026 at 05:22 AM, Yoann Congal wrote:
+>>=20
+>>=20
+>>>=20
+>>> On Fri Oct 30, 2026 at 5:20 AM CET, Darsh Kelaiya -X (dkelaiya - E
+>>> INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
+>>>=20
+>>>=20
+>>>> From: Darsh Kelaiya <dkelaiya@cisco.com>
+>>>>=20
+>>>> Consolidate four OE-Core master upgrades into one Wrynose backport
+>>>> using the published rsync 3.5.1 release tarball.
+>>>>=20
+>>>> The TSC approved this exception to the stable branch policy for rsync
+>>>> on Scarthgap and Wrynose [1]. The upgrade avoids carrying the large
+>>>> security backport series and includes the regression fixes following
+>>>> 3.5.0. It also aligns the version with master and Blacksail.
+>>>>=20
+>>>> The release includes the earlier security fixes from 3.4.x and the
+>>>> 33 security fixes in 3.5.0. The affected version ranges differ between
+>>>> those CVEs. Version 3.5.1 fixes path handling, standard-stream access
+>>>> and other regressions introduced in 3.5.0 [2].
+>>>>=20
+>>>> Backport Changes:
+>>>> - Upgrade directly from Wrynose's 3.4.1 recipe to 3.5.1, folding the
+>>>> intermediate version updates and source patch refreshes together.
+>>>> - Remove CVE-2025-10158.patch because its fix is included in the
+>>>> release sources.
+>>>> - Refresh the three retained source patches and add the optional idn
+>>>> PACKAGECONFIG from master, disabled by default.
+>>>>=20
+>>>> Upstream 3.5.0 security fixes:
+>>>> CVE-2026-53802 CVE-2026-53803 CVE-2026-53785 CVE-2026-53784
+>>>> CVE-2026-53793 CVE-2026-53795 CVE-2026-53796 CVE-2026-53797
+>>>> CVE-2026-53799 CVE-2026-53800 CVE-2026-53801 CVE-2026-53783
+>>>> CVE-2026-53786 CVE-2026-53798 CVE-2026-53788 CVE-2026-53789
+>>>> CVE-2026-53791 CVE-2026-53790 CVE-2026-53792 CVE-2026-53794
+>>>> CVE-2026-70461 CVE-2026-70458 CVE-2026-70456 CVE-2026-70457
+>>>> CVE-2026-70459 CVE-2026-70464 CVE-2026-70455 CVE-2026-70453
+>>>> CVE-2026-70452 CVE-2026-70463 CVE-2026-70460 CVE-2026-70462
+>>>> CVE-2026-70454
+>>>>=20
+>>>> The original upgrade authors are credited as follows:
+>>>> - Richard Purdie: 3.4.1 -> 3.4.2 and 3.4.2 -> 3.4.4.
+>>>> - Jaipaul Cheernam: 3.4.4 -> 3.5.0 and 3.5.0 -> 3.5.1.
+>>>>=20
+>>>> [1] https://lists.openembedded.org/g/openembedded-core/message/248203
+>>>> [2] https://download.samba.org/pub/rsync/NEWS
+>>>>=20
+>>>> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+>>>> Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+>>>> (cherry picked from commit 7ae818a6c3635bff7701c339174b6d281a507462)
+>>>> (cherry picked from commit 3f583855eece3b022dec3703e6622eedac0159e9)
+>>>> (cherry picked from commit 5a5de1c212718d3918dfbe9b6ab770dd76316d6f)
+>>>> (cherry picked from commit 6367a867b6a6079bf83eeffcc8bca5f5ec22b7ab)
+>>>> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
+>>>> ---
+>>>> ...-prototypes-to-function-declarations.patch | 78 ++++---------------
+>>>> .../rsync/files/CVE-2025-10158.patch | 36 ---------
+>>>> .../rsync/files/determism.patch | 6 +-
+>>>> .../rsync/files/makefile-no-rebuild.patch | 6 +-
+>>>> .../rsync/{rsync_3.4.1.bb =3D> rsync_3.5.1.bb} | 4 +-
+>>>> 5 files changed, 23 insertions(+), 107 deletions(-)
+>>>> delete mode 100644 meta/recipes-devtools/rsync/files/CVE-2025-10158.pa=
+tch
+>>>> rename meta/recipes-devtools/rsync/{rsync_3.4.1.bb =3D> rsync_3.5.1.bb=
+}
+>>>> (95%)
+>>>=20
+>>> Hello,
+>>>=20
+>>> I prefer we do not squash commits when cherry-picking from master:
+>>> * It is easier to compare with master and,
+>>> * if a bug triggers in a user system with the update (which might be th=
+e
+>>> case here), bisecting through intermediate versions might help.
+>>>=20
+>>> Given the near upcoming 6.0.5, I'll cherry-pick from master myself.
+>>>=20
+>>> Thanks! (and sorry that did not worked out)
+>>> --
+>>> Yoann Congal
+>>> Smile ECS
+>>=20
+>> Hi Yoann,
+>>=20
+>> Thanks for the update. Could you share the status of the rsync upgrade
+>> for Scarthgap? Were you planning to take it up in the next review
+>> cycle post yocto-v5.0.22 tag?
+>>=20
+>> I understood previously that you had planned to include the rsync
+>> upgrades for both Wrynose and Scarthgap in the upcoming release i.e
+>> v6.0.5 and 5.0.22. Please let me know what is the status.
+>=20
+> Hello,
+>=20
+> I rejected the sent upgrade for wrynose and by extension the same
+> upgrade for scarthgap. For wrynose, I did the cherry-pick myself but not
+> for scarthgap (I kind of expected someone would send a revised scarthgap
+> series and then forgot about it).
+>=20
+> The current status is that I'm now waiting for a scarthgap series that
+> looks like the wrynose series (not-squashed cherry-picks from master if
+> possible).
+>=20
+> If you want to see what patches are on my radar, you can look at
+> unarchived patches on patchwork: For example, scarthgap:
+> https://patchwork.yoctoproject.org/project/oe-core/list/?series=3D&submit=
+ter=3D&state=3D*&q=3Dscarthgap&archive=3D&delegate=3D
+>=20
+> Archived patches mean that I don't plan to take any actions with those.
+>=20
+> Regards,
+> --
+> Yoann Congal
+> Smile ECS
 
-Seen on musl qemuarm64. Add GeneratedSerializers.h and
-GeneratedWebKitSecureCoding.h to WebKit_HEADERS. WebKit main has the
-same gap.
+Hi Yoann,
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- ...it-process-subtargets-after-generate.patch | 49 +++++++++++++++++++
- meta/recipes-sato/webkit/webkitgtk_2.54.4.bb  |  1 +
- 2 files changed, 50 insertions(+)
- create mode 100644 meta/recipes-sato/webkit/webkitgtk/0001-CMake-Order-WebKit-process-subtargets-after-generate.patch
+Thanks for the clarification. We=E2=80=99re working on the rsync upgrade fo=
+r Scarthgap and will send the patch series by tomorrow.
 
-diff --git a/meta/recipes-sato/webkit/webkitgtk/0001-CMake-Order-WebKit-process-subtargets-after-generate.patch b/meta/recipes-sato/webkit/webkitgtk/0001-CMake-Order-WebKit-process-subtargets-after-generate.patch
-new file mode 100644
-index 0000000000..1eab0fc531
---- /dev/null
-+++ b/meta/recipes-sato/webkit/webkitgtk/0001-CMake-Order-WebKit-process-subtargets-after-generate.patch
-@@ -0,0 +1,49 @@
-+From bf9ae5a7ea3414d900d19391fcf03675980fe3bb Mon Sep 17 00:00:00 2001
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Tue, 8 Dec 2026 23:56:49 -0800
-+Subject: [PATCH] [CMake] Order WebKit process subtargets after generated
-+ serializers
-+
-+With clang, WEBKIT_DEFINE_SUBTARGET_WITH_PREFIX moves the UIProcess,
-+WebProcess, GPUProcess and NetworkProcess sources into OBJECT library
-+subtargets with their own precompiled prefix header. A subtarget gets
-+the parent's WebKit_HEADERS as sources, so Ninja orders its compiles
-+after every generated header listed there.
-+
-+GeneratedSerializers.h and GeneratedWebKitSecureCoding.h are only
-+listed as outputs of the generate-serializers.py custom command, which
-+belongs to the WebKit target. The prefix headers include
-+ArgumentCoders.h, which includes GeneratedSerializers.h, so with enough
-+parallelism the PCH compiles start before the header exists:
-+
-+  FAILED: Source/WebKit/CMakeFiles/WebKitUIProcess.dir/cmake_pch.hxx.pch
-+  Source/WebKit/Platform/IPC/ArgumentCoders.h:31:10: fatal error:
-+  'GeneratedSerializers.h' file not found
-+
-+Add both generated headers to WebKit_HEADERS.
-+
-+Upstream-Status: Submitted [https://github.com/WebKit/WebKit/pull/84023]
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ Source/WebKit/CMakeLists.txt | 8 ++++++++
-+ 1 file changed, 8 insertions(+)
-+
-+diff --git a/Source/WebKit/CMakeLists.txt b/Source/WebKit/CMakeLists.txt
-+index fd21e35..8b1ea6d 100644
-+--- a/Source/WebKit/CMakeLists.txt
-++++ b/Source/WebKit/CMakeLists.txt
-+@@ -1228,6 +1228,14 @@ add_custom_command(
-+     VERBATIM
-+ )
-+ 
-++# The WebKit*Process subtargets only order their compiles after the generated
-++# files listed in WebKit_HEADERS. Their prefix headers include
-++# ArgumentCoders.h, which includes GeneratedSerializers.h.
-++list(APPEND WebKit_HEADERS
-++    ${WebKit_DERIVED_SOURCES_DIR}/GeneratedSerializers.h
-++    ${WebKit_DERIVED_SOURCES_DIR}/GeneratedWebKitSecureCoding.h
-++)
-++
-+ # These files are very large and exhaust virtual memory on 32-bit ARM.
-+ if (WTF_CPU_ARM AND NOT CMAKE_CROSSCOMPILING)
-+     set(GeneratedSerializers_COMPILE_OPTIONS -O0 -DRELEASE_WITHOUT_OPTIMIZATIONS=ON)
-diff --git a/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb b/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
-index 66cd1f4ec9..505b58aa59 100644
---- a/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
-+++ b/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
-@@ -18,6 +18,7 @@ SRC_URI = "https://www.webkitgtk.org/releases/${BPN}-${PV}.tar.xz \
-            file://fix-ftbfs-riscv64.patch \
-            file://0001-Source-cmake-FindGLib.cmake-do-not-set-include-dirs-.patch \
-            file://0001-libpas-Do-not-include-stdatomic.h-from-C-translation.patch \
-+           file://0001-CMake-Order-WebKit-process-subtargets-after-generate.patch \
-            "
- SRC_URI[sha256sum] = "de57254e61b024d60f2a17455c7bcee50722a118f2b623afa0ad42ad1d2c0b6d"
- 
+Thanks,
+Devansh
+
+--Ymk5ZPRQxgPaE5jcJmVp
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>On Wed, Dec 9, 2026 at 03:06 PM, Yoann Congal wrote:</div>
+<div>
+<blockquote>On Wed Dec 9, 2026 at 9:47 AM CET, Devansh Patel via openembedd=
+ed-core wrote:<br />
+<blockquote>On Sat, Nov 14, 2026 at 05:22 AM, Yoann Congal wrote:<br /><br =
+/>
+<blockquote><br />On Fri Oct 30, 2026 at 5:20 AM CET, Darsh Kelaiya -X (dke=
+laiya - E<br />INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wr=
+ote:<br /><br />
+<blockquote>From: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br /><br />Conso=
+lidate four OE-Core master upgrades into one Wrynose backport<br />using th=
+e published rsync 3.5.1 release tarball.<br /><br />The TSC approved this e=
+xception to the stable branch policy for rsync<br />on Scarthgap and Wrynos=
+e [1]. The upgrade avoids carrying the large<br />security backport series =
+and includes the regression fixes following<br />3.5.0. It also aligns the =
+version with master and Blacksail.<br /><br />The release includes the earl=
+ier security fixes from 3.4.x and the<br />33 security fixes in 3.5.0. The =
+affected version ranges differ between<br />those CVEs. Version 3.5.1 fixes=
+ path handling, standard-stream access<br />and other regressions introduce=
+d in 3.5.0 [2].<br /><br />Backport Changes:<br />- Upgrade directly from W=
+rynose's 3.4.1 recipe to 3.5.1, folding the<br />intermediate version updat=
+es and source patch refreshes together.<br />- Remove CVE-2025-10158.patch =
+because its fix is included in the<br />release sources.<br />- Refresh the=
+ three retained source patches and add the optional idn<br />PACKAGECONFIG =
+from master, disabled by default.<br /><br />Upstream 3.5.0 security fixes:=
+<br />CVE-2026-53802 CVE-2026-53803 CVE-2026-53785 CVE-2026-53784<br />CVE-=
+2026-53793 CVE-2026-53795 CVE-2026-53796 CVE-2026-53797<br />CVE-2026-53799=
+ CVE-2026-53800 CVE-2026-53801 CVE-2026-53783<br />CVE-2026-53786 CVE-2026-=
+53798 CVE-2026-53788 CVE-2026-53789<br />CVE-2026-53791 CVE-2026-53790 CVE-=
+2026-53792 CVE-2026-53794<br />CVE-2026-70461 CVE-2026-70458 CVE-2026-70456=
+ CVE-2026-70457<br />CVE-2026-70459 CVE-2026-70464 CVE-2026-70455 CVE-2026-=
+70453<br />CVE-2026-70452 CVE-2026-70463 CVE-2026-70460 CVE-2026-70462<br /=
+>CVE-2026-70454<br /><br />The original upgrade authors are credited as fol=
+lows:<br />- Richard Purdie: 3.4.1 -&gt; 3.4.2 and 3.4.2 -&gt; 3.4.4.<br />=
+- Jaipaul Cheernam: 3.4.4 -&gt; 3.5.0 and 3.5.0 -&gt; 3.5.1.<br /><br />[1]=
+ <a href=3D"https://lists.openembedded.org/g/openembedded-core/message/2482=
+03" target=3D"_blank" rel=3D"noopener">https://lists.openembedded.org/g/ope=
+nembedded-core/message/248203</a><br />[2] <a href=3D"https://download.samb=
+a.org/pub/rsync/NEWS" target=3D"_blank" rel=3D"noopener">https://download.s=
+amba.org/pub/rsync/NEWS</a><br /><br />Signed-off-by: Richard Purdie &lt;ri=
+chard.purdie@linuxfoundation.org&gt;<br />Signed-off-by: Jaipaul Cheernam &=
+lt;jaipaul.cheernam@est.tech&gt;<br />(cherry picked from commit 7ae818a6c3=
+635bff7701c339174b6d281a507462)<br />(cherry picked from commit 3f583855eec=
+e3b022dec3703e6622eedac0159e9)<br />(cherry picked from commit 5a5de1c21271=
+8d3918dfbe9b6ab770dd76316d6f)<br />(cherry picked from commit 6367a867b6a60=
+79bf83eeffcc8bca5f5ec22b7ab)<br />Signed-off-by: Darsh Kelaiya &lt;dkelaiya=
+@cisco.com&gt;<br />---<br />...-prototypes-to-function-declarations.patch =
+| 78 ++++---------------<br />.../rsync/files/CVE-2025-10158.patch | 36 ---=
+------<br />.../rsync/files/determism.patch | 6 +-<br />.../rsync/files/mak=
+efile-no-rebuild.patch | 6 +-<br />.../rsync/{rsync_3.4.1.bb =3D&gt; rsync_=
+3.5.1.bb} | 4 +-<br />5 files changed, 23 insertions(+), 107 deletions(-)<b=
+r />delete mode 100644 meta/recipes-devtools/rsync/files/CVE-2025-10158.pat=
+ch<br />rename meta/recipes-devtools/rsync/{rsync_3.4.1.bb =3D&gt; rsync_3.=
+5.1.bb}<br />(95%)</blockquote>
+Hello,<br /><br />I prefer we do not squash commits when cherry-picking fro=
+m master:<br />* It is easier to compare with master and,<br />* if a bug t=
+riggers in a user system with the update (which might be the<br />case here=
+), bisecting through intermediate versions might help.<br /><br />Given the=
+ near upcoming 6.0.5, I'll cherry-pick from master myself.<br /><br />Thank=
+s! (and sorry that did not worked out)<br />--<br />Yoann Congal<br />Smile=
+ ECS</blockquote>
+Hi Yoann,<br /><br />Thanks for the update. Could you share the status of t=
+he rsync upgrade<br />for Scarthgap? Were you planning to take it up in the=
+ next review<br />cycle post yocto-v5.0.22 tag?<br /><br />I understood pre=
+viously that you had planned to include the rsync<br />upgrades for both Wr=
+ynose and Scarthgap in the upcoming release i.e<br />v6.0.5 and 5.0.22. Ple=
+ase let me know what is the status.</blockquote>
+Hello,<br /><br />I rejected the sent upgrade for wrynose and by extension =
+the same<br />upgrade for scarthgap. For wrynose, I did the cherry-pick mys=
+elf but not<br />for scarthgap (I kind of expected someone would send a rev=
+ised scarthgap<br />series and then forgot about it).<br /><br />The curren=
+t status is that I'm now waiting for a scarthgap series that<br />looks lik=
+e the wrynose series (not-squashed cherry-picks from master if<br />possibl=
+e).<br /><br />If you want to see what patches are on my radar, you can loo=
+k at<br />unarchived patches on patchwork: For example, scarthgap:<br /><a =
+href=3D"https://patchwork.yoctoproject.org/project/oe-core/list/?series=3D&=
+amp;submitter=3D&amp;state=3D*&amp;q=3Dscarthgap&amp;archive=3D&amp;delegat=
+e=3D" target=3D"_blank" rel=3D"noopener">https://patchwork.yoctoproject.org=
+/project/oe-core/list/?series=3D&amp;submitter=3D&amp;state=3D*&amp;q=3Dsca=
+rthgap&amp;archive=3D&amp;delegate=3D</a><br />Archived patches mean that I=
+ don't plan to take any actions with those.<br /><br />Regards,<br />-- <br=
+ />Yoann Congal<br />Smile ECS</blockquote>
+</div>
+<div>Hi Yoann,<br /><br />Thanks for the clarification. We&rsquo;re working=
+ on the rsync upgrade for Scarthgap and will send the patch series by tomor=
+row.<br /><br />Thanks,<br />Devansh</div>
+
+--Ymk5ZPRQxgPaE5jcJmVp--
