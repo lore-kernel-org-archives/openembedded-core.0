@@ -1,244 +1,119 @@
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8013.1796854874407045062
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8361.1796855559396448843
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:21:14 -0800
+ Wed, 09 Dec 2026 14:32:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@snap.com header.s=google header.b=Jke+F4XQ;
- spf=pass (domain: snapchat.com, ip: 209.85.128.52, mailfrom: ecordonnier@snapchat.com)
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so10502425e9.2
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:21:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796854873; cv=none;
-        d=google.com; s=arc-20260327;
-        b=H5RKBA20M2G48S1D+NTGgB4LQYpGtJIgJbrHkAHaNfBXmD6Qn1HnrNx+RUYPemjp3l
-         bsBxFig7Dcycw8EB+wYrGD+aTqD7jSCz9PIatta5ufxYdvM1abO5BROm3wWfn7efLuZq
-         eixiO4DDz0UfWZEB1XgxeEQwoBCE0pxhGCu3a6KJzRIzjgqU4T20pcThdq5ZTK2w/TI8
-         VC0stVeScWGn44A4JA9sWK+Z3VHAK1TGmKz90zlA6VqbGHgH/XhPboWc8HrnJQjfD7mp
-         U8U2k4GQZIuuQJkqyWUDEb+qpQmhE2Xg+fB8zGZdlq+t9koes0ZyXHkNYCJMkhvxUFK3
-         84SQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=OIlNT1SvNaKkhdPx6qMZzKJYXTXOq+ybguYFebyPwkU=;
-        fh=Rz+oZOZGBiKUGRgm8ejYKbPuZ5d06eU4IHn6tx0qk34=;
-        b=cba/ZziYoS9mm1Nx2uEqf02lvzRLCLdkQGSXwXx130I120hqTY+c6meiG1E10QgXB6
-         6SmmxBaBakUgN5gvZO58Qmu8ASh4UBesdGRnRG3XSCM61El8eGIe2gELFHc3N9Ik4hKp
-         RMA/U/G6TcrLZ8/wNL9/b0NHxt0/drFTEYd1Rv5dXM7hqsuEtvqH+Aj/LlUwJdcnyrC+
-         8nlrmhcl8xl8CaDzL0UhdkyuRvSPNzpn03rFigX1nJgQv9xEAnWCvYWHiYSYK+U2ovks
-         z857l0Erb2ryeq/k+CMoDKpwDMBJJlU43yD9zfh2a6Xb0u6mXBM/jZxlm4FdVyAZahAg
-         1NLQ==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=d4hjQlfe;
+ spf=pass (domain: smile.fr, ip: 209.85.128.51, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so12506405e9.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=snap.com; s=google; t=1796854873; x=1797459673; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OIlNT1SvNaKkhdPx6qMZzKJYXTXOq+ybguYFebyPwkU=;
-        b=Jke+F4XQ64FX8rxoVNczIt/BD94vh2k2dup0vZ2GKkkdqP9FPT4MyWqpltVgSbMhVB
-         kQJLdJok9oyZsQeHI8nqNYU6eDIx/gHfguQYVR2H3kHpLYfzX4yitzM19FFqRmuqstc2
-         vs16fh7IZFXv+2RKSh5YulbLJPCFT3NW9QMaU=
+        d=smile.fr; s=google2; t=1796855558; x=1797460358; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i7bRMB/6jEvpfzj0qx0b1Iba0b7/N0AW7x9kjqCGqzc=;
+        b=d4hjQlfexd7NKAKJFig0XHPWl6oHPEdw/wXS1WbBoLTl7WAUEOkWtVRqbejnjdJIsU
+         wIxVw3iB+AtQgnBJKoA28Q1PUSiDtZeQtBwdRE7M2RVyYHqRJ7WYwmOT5ggMqqHdfP75
+         S/KnQBUmO4yfKninpBYDope/PTYvYWdYD6Hzzjv7Y1WZoWUOmSG4P0ZpURXSRXnssX5a
+         30NoCstUnzUiJkkDDQvv78tRCbYVfrKpLLGaIwYXdMkpxUjB7BVoFOdcifNDg8Dc/8NU
+         UZxa9oLkyj1RFE/59GWfaUoatdvqHJAYfp7qQMkGoBukylAp9Hams9wx2zdM2jCzsjje
+         Q6NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796854873; x=1797459673;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OIlNT1SvNaKkhdPx6qMZzKJYXTXOq+ybguYFebyPwkU=;
-        b=P78wg0tZ+Uwhr5eMrhNxo/PqmxiEPBXUhKAnNS8O7qP1P6VvYlsJLLGj+21lHTgAQX
-         asd6C8jbmu5ip1FFT4MxwmP54QkF/ZjtZIOQh9lQEcFTwDUWp9RjwfQyDuLMGCeMnZuQ
-         GLpuWhr1bhkPpsTEE80VmA1DL6HgudCAwhgfK70nKH+ksmzm3wpWp06yZeCgy79u6IWz
-         KThKRQfRrHGd1xFG0wfRyGItOJZha1mDk0OL/FDDuv3DKnqCr2scEsfBBdxS2gXx6H6Y
-         dcRQ+EwJBA3NSJyyRsoK99c+8oM1SHJnx7j9oCZtpnIdfXZMZkTOGcSljEYB8EGKyvAB
-         TnNA==
-X-Gm-Message-State: APuU4Z87PHcUcckyEKJelveAVttNNe/FJFVh2y4vmsrZ7JW3NrOv/Vtr
-	BXXd8YxeH1Bo+wUyC3NxQfvsmvEombu3h5220lBoSrXMdNaARW1838yliPXq5932VJrIy7ru+GW
-	wNJi7VhGWlAB/Gomfi2w7xPPZQsZLWKVtKauqQc9oGQ==
-X-Gm-Gg: AZFdTZevOxn32zVyFl5M0tDuCwJLD/aAut3gqRwbiy8wriAc0w+rXr9XVwgvisXngj6
-	U8Rten7urQIx3RiLwamnHn9ElH6ZXhTjVnFc3fvMIH1GxETKw9k6V6uG3OXsWiXhMh4FGqrv6YC
-	JZaPpC4TX/7Td0xoaXsKHZVP9RBGArRX8XTQ6WIFX02keNzA+efNcv5OhZCkFQh2Y2hQ4Mnfrco
-	uaK5PnLM1OEVm+8iABrYlT9d/8HQa+9elyJ2BIhCObRQTBV4kpJOoAIxUE+qek7BBaScXr2kqWD
-	BXDD3tB19CBW19OfM+AWwc6eUspMlwnWu5ycUl7jZk3pjKeL7qVYV40tbvZbHntEobIlRDfMybq
-	qidr+Y1lFuZVdtF8L9ZGupnzHBJ6SDzGWFnHkg3M6eKFn4akhUNQddLUgZBv7yZxkB0agwJvvr2
-	O5tEfKjI8rset3LXrj7lfhoc0QPDcs
-X-Received: by 2002:a05:600c:3544:b0:4bb:f0eb:cfe with SMTP id
- 5b1f17b1804b1-4bc0ed5a9bcmr77684935e9.29.1796854872757; Wed, 09 Dec 2026
- 14:21:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796855558; x=1797460358;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i7bRMB/6jEvpfzj0qx0b1Iba0b7/N0AW7x9kjqCGqzc=;
+        b=JQJlN17Y6uLzxtz6NtG2yhsj9GxRdrqDTxYzogze98VYU2SaLhaHOiTeTZJXVGT0B2
+         R2EVoMIgCrR+cjaxmE2cfBTenuU2D7qYceB3EvI88kMP0sZ6z1FZwTq3Txd19/joeC3i
+         XLL3VOAIZX4/ZwB5A0zG7KEM3T8luF9gG7oyjJ7ZWPwstvhc1rS8izEVKg8Z2FzS+Z5i
+         R2mRUFJKE9RzPZlKvAUlHPIjLkraZUxt+sk3URV2QpJyb7s2qWSwND5iW0WOYU+ie0R6
+         5pkQUg6mtuqfINmGDlqqvKS4heFL2nwI73B/yuiLqN51hkZRPWeqdY8NIq5GHEirJOQ8
+         U88w==
+X-Gm-Message-State: APuU4Z8KySZLUVmmDGBUvjLX0hgFJw2E9/kMU9j1jQ5bPknUQjbV2rvX
+	SkGxc9O61mf84RNxasGbOq3DVjAlWP35CgYm2k3oYf4ttUwHCnpEkWO2j2y0Pzo+GUA+3kSJmTH
+	+fszdm64=
+X-Gm-Gg: AZFdTZcKPlNMRplEM795nWCMcfeK8jrcmehThWit4GxHD082MWFEun2ebG/nWJJtunz
+	QJV1WUE45BkiZa4d0FlmrkKLsLQY/HR2329n9kYQ+42SCZYtDfiSo0uIUvwptEBPqycvUms9FMN
+	jL/fi5RnEQd4JsYcaAbO4KR2phutPVREv1Zj+cGDcTPfqG65wfcwr2qenzSWPVBeYfgR3/CrWD0
+	v1JB1TEhQOJHECbUpQLgYaHOv/izbinGUsW9oa31VT+Ya0QOD3Nn4T3B6Loq57Q2B01wBVFX6MS
+	uQ3jm5XoyF8cYw1cYzOOP2inXE5H2tpJRC1di2S/0P0JNNW1mrXFi8i3sr6y4qabAV0MeoRvobJ
+	DHxEk2JlMRg1dYnHoQReqKoJpf1eDSd1L3YFogsJdXzXmyDmLkPfSFATMG0oQV2Cx1N4rM6LFx/
+	QjyjtkVX0FSifUupoQAm4T8HFwGukj+bUeAuKW7OLnSzO/8i7nTReUwmDX5cPgGEWvKlBtH8CF2
+	+1JvDyBRTg5A+RaJ9wnfT9Breq6RnbSfn+pElZJItl9VJ1Cwk3tMq5oBihvc8cWOXissHXJ1jqa
+	2JNwugIpDvw2RlyQZKJX7hdHc70lUJd+CukNwEaHnbl9+N+GlSg76wHqKLjpyqzLGLXeHxptBSQ
+	59p/CqbO8kK4uIKUvAZ52yAXc7HbzA9B1/MwRWH6/8PF43RPN2g==
+X-Received: by 2002:a05:600c:3b07:b0:4bb:a5e1:720a with SMTP id 5b1f17b1804b1-4bc0ed1901emr79369075e9.15.1796855557962;
+        Wed, 09 Dec 2026 14:32:37 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.37
+        for <openembedded-core@lists.openembedded.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 14:32:37 -0800 (PST)
+From: Yoann Congal <yoann.congal@smile.fr>
+To: openembedded-core@lists.openembedded.org
+Subject: [OE-core][blacksail 01/76] python3-sphinx: update 9.1.0 -> 9.1.1
+Date: Wed,  9 Dec 2026 23:31:02 +0100
+Message-ID: <db4ce8a3d66833b39975b1d054a2ac09911a9d53.1796836614.git.yoann.congal@smile.fr>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
+References: <cover.1796836614.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
-References: <20261120160746.314-1-ecordonnier@snap.com> <DNG4UWU9X203.V1QQG3HEZ4IS@smile.fr>
-In-Reply-To: <DNG4UWU9X203.V1QQG3HEZ4IS@smile.fr>
-From: Etienne Cordonnier <ecordonnier@snap.com>
-Date: Wed, 9 Dec 2026 23:21:01 +0100
-X-Gm-Features: Aa3M54ozr9N4kGFiAiuJ1WRRE588dtcs5zRT7RLDGl2cIcE-pWgxJDGurwb9ir8
-Message-ID: <CAHUKmYbf0-wVsSUyuxoF1mYu5dKNCvpiOabDVKyf3+4CCrzmhQ@mail.gmail.com>
-Subject: Re: [OE-core] [wrynose][PATCH] glibc: Do not use Transparent Huge
- Pages in malloc by default
-To: Bastien Jauny <bastien.jauny@smile.fr>
-Cc: openembedded-core@lists.openembedded.org, 
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Content-Type: multipart/alternative; boundary="00000000000067817206623ae060"
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:21:24 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252405
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:32:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252406
+Content-Type: text/plain; charset="utf-8"
 
---00000000000067817206623ae060
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+From: Antonin Godard <antonin.godard@bootlin.com>
 
-Hi Bastien,
+Changelog:
 
-I sent a v2 of the patch keeping the original commit message and author. I
-have submitted the blacksail backport at
-https://lists.openembedded.org/g/openembedded-core/message/252404
+- LaTeX: PDF build crash since LaTeX June 2026 release if tables are
+  styled with 'colorrows' (which is the default). Patch by Jean-François
+  B.
+- Fix JavaScript search for languages whose stemmer class name does not
+  match the language name, such as Chinese (which reuses the English
+  stemmer) and Dutch (which uses the Dutch Porter stemmer). Patch by
+  Hugo van Kemenade.
+- Fixed support for Python 3.16 alpha 0 (changes in the enum module).
+  Patch by Adam Turner.
 
-=C3=89tienne
+Tested a buildtools-docs-tarball and an HTML documentation build with it
+with no issues.
 
-On Wed, Dec 9, 2026 at 11:34=E2=80=AFAM Bastien Jauny <bastien.jauny@smile.=
-fr>
-wrote:
+License-Update: only a year change from 2025 to 2026
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit e20006a3eab7204427561cb9a5c6cb126ec0989f)
+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Signed-off-by: Fabien Thomas <fabien.thomas@smile.fr>
+Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
+---
+ .../{python3-sphinx_9.1.0.bb => python3-sphinx_9.1.1.bb}      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+ rename meta/recipes-devtools/python/{python3-sphinx_9.1.0.bb => python3-sphinx_9.1.1.bb} (85%)
 
-> Hi Etienne,
->
-> On Fri Nov 20, 2026 at 5:07 PM CET, Etienne Cordonnier via
-> openembedded-core wrote:
-> > From: Etienne Cordonnier <ecordonnier@snap.com>
-> >
-> > Since glibc 2.43 malloc on aarch64 defaults to glibc.malloc.hugetlb=3D1
-> > with a 2MB THP size, which considerably increases memory usage on
-> > embedded systems (an aarch64 system went from 465 MiB to 1105 MiB
-> > AnonPages at idle and started swapping).
-> >
-> > The default is a compile-time constant in glibc and GLIBC_TUNABLES does
-> > not reach AT_SECURE programs. Add a configure option to glibc to disabl=
-e
-> > the default and wire it up as the malloc-default-thp PACKAGECONFIG, off
-> > by default to get the pre-2.43 behavior. THP can still be enabled at ru=
-n
-> > time with glibc.malloc.hugetlb=3D1.
-> >
-> > Backported to wrynose (glibc 2.43): the glibc patch is the 2.43 backpor=
-t
-> > of the upstream submission, using the pre-refactor malloc-hugepages.h.
-> >
-> > [YOCTO #16490]
-> >
-> > Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-> > Tested-by: Etienne Cordonnier <ecordonnier@snap.com>
-> > (cherry picked from commit 766b888b41243980b811e848b40fb09894995ea7)
-> > AI-Generated: Uses Claude Code
-> > Signed-off-by: Etienne Cordonnier <ecordonnier@snap.com>
-> > ---
-> >  ...le-malloc-default-thp-configure-opti.patch | 189 ++++++++++++++++++
-> >  meta/recipes-core/glibc/glibc_2.43.bb         |   7 +
-> >  2 files changed, 196 insertions(+)
-> >  create mode 100644
-> meta/recipes-core/glibc/glibc/0023-malloc-Add-disable-malloc-default-thp-=
-configure-opti.patch
->
-> The backport looks good to me but I have a few requests before taking it
-> in.
->
-> Could you please keep the original commit message and author, while addin=
-g
-> you as the backporter? You can have a look at other similar submissions
-> for reference.
-> You can then add justifications for the modifications made to the
-> original commit.
-> This will help keeping track of the changes for the review.
->
-> I also notice that this should also be submitted for blacksail, since it
-> uses glibc 2.44. Can you provide it before we can proceed with wrynose
-> please?
->
-> Thanks,
-> --
-> Bastien Jauny
-> Smile
->
->
-
---00000000000067817206623ae060
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Hi Bastien,<br><br>I sent a v2 of the patch keeping the or=
-iginal commit message and author. I have submitted the blacksail backport a=
-t=C2=A0<a href=3D"https://lists.openembedded.org/g/openembedded-core/messag=
-e/252404">https://lists.openembedded.org/g/openembedded-core/message/252404=
-</a>=C2=A0<br><br>=C3=89tienne</div><br><div class=3D"gmail_quote"><div dir=
-=3D"ltr" class=3D"gmail_attr">On Wed, Dec 9, 2026 at 11:34=E2=80=AFAM Basti=
-en Jauny &lt;<a href=3D"mailto:bastien.jauny@smile.fr" target=3D"_blank">ba=
-stien.jauny@smile.fr</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quo=
-te" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204=
-);padding-left:1ex">Hi Etienne,<br>
-<br>
-On Fri Nov 20, 2026 at 5:07 PM CET, Etienne Cordonnier via openembedded-cor=
-e wrote:<br>
-&gt; From: Etienne Cordonnier &lt;<a href=3D"mailto:ecordonnier@snap.com" t=
-arget=3D"_blank">ecordonnier@snap.com</a>&gt;<br>
-&gt;<br>
-&gt; Since glibc 2.43 malloc on aarch64 defaults to glibc.malloc.hugetlb=3D=
-1<br>
-&gt; with a 2MB THP size, which considerably increases memory usage on<br>
-&gt; embedded systems (an aarch64 system went from 465 MiB to 1105 MiB<br>
-&gt; AnonPages at idle and started swapping).<br>
-&gt;<br>
-&gt; The default is a compile-time constant in glibc and GLIBC_TUNABLES doe=
-s<br>
-&gt; not reach AT_SECURE programs. Add a configure option to glibc to disab=
-le<br>
-&gt; the default and wire it up as the malloc-default-thp PACKAGECONFIG, of=
-f<br>
-&gt; by default to get the pre-2.43 behavior. THP can still be enabled at r=
-un<br>
-&gt; time with glibc.malloc.hugetlb=3D1.<br>
-&gt;<br>
-&gt; Backported to wrynose (glibc 2.43): the glibc patch is the 2.43 backpo=
-rt<br>
-&gt; of the upstream submission, using the pre-refactor malloc-hugepages.h.=
-<br>
-&gt;<br>
-&gt; [YOCTO #16490]<br>
-&gt;<br>
-&gt; Signed-off-by: Khem Raj &lt;<a href=3D"mailto:khem.raj@oss.qualcomm.co=
-m" target=3D"_blank">khem.raj@oss.qualcomm.com</a>&gt;<br>
-&gt; Tested-by: Etienne Cordonnier &lt;<a href=3D"mailto:ecordonnier@snap.c=
-om" target=3D"_blank">ecordonnier@snap.com</a>&gt;<br>
-&gt; (cherry picked from commit 766b888b41243980b811e848b40fb09894995ea7)<b=
-r>
-&gt; AI-Generated: Uses Claude Code<br>
-&gt; Signed-off-by: Etienne Cordonnier &lt;<a href=3D"mailto:ecordonnier@sn=
-ap.com" target=3D"_blank">ecordonnier@snap.com</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 ...le-malloc-default-thp-configure-opti.patch | 189 ++++++++++++=
-++++++<br>
-&gt;=C2=A0 meta/recipes-core/glibc/<a href=3D"http://glibc_2.43.bb" rel=3D"=
-noreferrer" target=3D"_blank">glibc_2.43.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0|=C2=A0 =C2=A07 +<br>
-&gt;=C2=A0 2 files changed, 196 insertions(+)<br>
-&gt;=C2=A0 create mode 100644 meta/recipes-core/glibc/glibc/0023-malloc-Add=
--disable-malloc-default-thp-configure-opti.patch<br>
-<br>
-The backport looks good to me but I have a few requests before taking it<br=
->
-in.<br>
-<br>
-Could you please keep the original commit message and author, while adding<=
-br>
-you as the backporter? You can have a look at other similar submissions<br>
-for reference.<br>
-You can then add justifications for the modifications made to the<br>
-original commit.<br>
-This will help keeping track of the changes for the review.<br>
-<br>
-I also notice that this should also be submitted for blacksail, since it<br=
->
-uses glibc 2.44. Can you provide it before we can proceed with wrynose<br>
-please?<br>
-<br>
-Thanks,<br>
--- <br>
-Bastien Jauny<br>
-Smile<br>
-<br>
-</blockquote></div>
-
---00000000000067817206623ae060--
+diff --git a/meta/recipes-devtools/python/python3-sphinx_9.1.0.bb b/meta/recipes-devtools/python/python3-sphinx_9.1.1.bb
+similarity index 85%
+rename from meta/recipes-devtools/python/python3-sphinx_9.1.0.bb
+rename to meta/recipes-devtools/python/python3-sphinx_9.1.1.bb
+index 44ed739fc9f..36aed3a1552 100644
+--- a/meta/recipes-devtools/python/python3-sphinx_9.1.0.bb
++++ b/meta/recipes-devtools/python/python3-sphinx_9.1.1.bb
+@@ -2,9 +2,9 @@ SUMMARY = "Python documentation generator"
+ HOMEPAGE = "http://sphinx-doc.org/"
+ SECTION = "devel/python"
+ LICENSE = "BSD-2-Clause AND MIT"
+-LIC_FILES_CHKSUM = "file://LICENSE.rst;md5=e30c37a2b7fb0afa3adc0d72b85e8b04"
++LIC_FILES_CHKSUM = "file://LICENSE.rst;md5=00d5910f77dc7db0f754b71c3c11317b"
+ 
+-SRC_URI[sha256sum] = "7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb"
++SRC_URI[sha256sum] = "48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc"
+ 
+ SRC_URI += "file://0001-Revert-singlehtml-deprecate-the-fix_refuris-helper-f.patch"
+ 
