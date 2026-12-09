@@ -1,243 +1,140 @@
-Subject: Re: [wrynose][PATCH 1/1] rsync: upgrade 3.4.1 -> 3.5.1
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.31])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9252.1796821003484450129
+ for <openembedded-core@lists.openembedded.org>;
+ Wed, 09 Dec 2026 04:56:43 -0800
+Authentication-Results: mx.groups.io;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=IJ8GpRT6;
+ spf=pass (domain: est.tech, ip: 52.101.65.31, mailfrom: jaipaul.cheernam@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Niuv5JIT9tqybX2YV5ITTQ1Hu2/UBVGnAAgwjQZYofiYIcteAXaOmefVV9MzVEpHulUifsumQ3lhwqO89F6Yn9TYXXRXoBUXplyl77ruLvaKQe0878rA6uQXxkb3txgXhz4oPaNsZNoEt4t/oy/H41pVPoYToP4OZ8BVhNEWpdbQQYt15OepcZLiyPnCSsyaDQz4mpAJZVbYZFuPRQalnYigYjT02mcUl3wSkNEbmgBhK1JLwCATVJf9jvCIChL/jVJG2BhuCxY9I2TPuS27utgEDDz9Rf9XNWODBz2dYfvTcABk4DrTreQHr+Iz4mz0yI8k9isIMducRIPhD0dvAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=fukRIoFbPaPTbqwjVl6xmkGDtOqGfke8xzzL7lcg/wg=;
+ b=A7ER0NaGmOFsa2QwvDMc67XdpQm+9tTf2vTu27474MMh2XlFzE08+deASNyPBylZmBzFCYhYH1YUHoAr8AssU/sWfygbILk3JEKvYhQVIw8Oi7Tldjyxg6YAQKrd34dvR+zzoDzFOsAbpS8WRp0bUSxOX+HaqVFsvlX/s77F10JYAQCMTuxpwjS2eB18HACNmUZBbVBpFkxrdkYxF1xNhvN2jiWWkoMWoRe6b1jUH/Tx9drBzgcQReb3nmYNyhvaejje9ecPIAZRoGQG21G3UAPdyxtcej1uE0MrAhTstemjEowWkqsob9TgdeQknNp68i4rxwcV3KuHVA5Ql90iUQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fukRIoFbPaPTbqwjVl6xmkGDtOqGfke8xzzL7lcg/wg=;
+ b=IJ8GpRT67w25afpoorpUpfa2Jfbee9z8mwLZX5W95Tt4DCkFKN58XB/PqV9JuTIOaC9vz4q9CxjCjMUwxePm0+39UgsTEGcGEocGUatOi2lB3pB8TiO56rgwCq+k89/VeYh/Le7NOcgVT77LIf9IAkzaduL16MDl3Ns2/Wr5W03mOG64aWFcjy+OnMYdwV00Opg2s7v7TBA2QQzJTDlrPDPah+Vok56FZXkBFa/vLoUgCcAROF0bHGQPrU62xylXvPlCFrYCsFkmz2md/Nmx+eFueAVYdD3R21u+X63xCVrjjeQK22vZ0fDzk5aHmZrjeKArCtQ0YGy+GP/jc79EPQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
+ by DBBP189MB1243.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 9 Dec 2026
+ 12:56:39 +0000
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 12:56:39 +0000
+From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-From: "Devansh Patel" <devanshp@cisco.com>
-X-Originating-Location: Mumbai, Maharashtra, IN (151.186.177.83)
-X-Originating-Platform: Windows Edge 158
-User-Agent: GROUPS.IO Web Poster
+Subject: [PATCH 2/2] grub: anchor default UPSTREAM_CHECK_REGEX
+Date: Wed,  9 Dec 2026 13:56:36 +0100
+Message-ID: <20261209125636.39528-2-jaipaul.cheernam@est.tech>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261209125636.39528-1-jaipaul.cheernam@est.tech>
+References: <20261209125636.39528-1-jaipaul.cheernam@est.tech>
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: DU7P250CA0030.EURP250.PROD.OUTLOOK.COM
+ (2603:10a6:10:54f::34) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:6c0::19)
+Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 04:33:45 -0800
-References: <20261030042054.1345082-1-dkelaiya@cisco.com> <20261030042054.1345082-2-dkelaiya@cisco.com> <DMUHJWSRQ76T.6J7L5GYY9LLU@smile.fr> <193387.1796806022831584703@lists.openembedded.org> <DNG3M8WT66TM.3TDDILNYY00S4@smile.fr>
-In-Reply-To: <DNG3M8WT66TM.3TDDILNYY00S4@smile.fr>
-Message-ID: <193387.1796819625386960827@lists.openembedded.org>
-Content-Type: multipart/alternative; boundary="Ymk5ZPRQxgPaE5jcJmVp"
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DBBP189MB1243:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1efd6888-f9e7-44bb-8b12-393e93a3e897
+request-id: 839b2a00-dd19-406e-5c2e-08df55f3ddc1
+X-MS-Office365-Filtering-Correlation-Id: 839b2a00-dd19-406e-5c2e-08df55f3ddc1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|261028144727099003|261026121527099003|261026140227099003|261102123227099003|11063799006|56012099006|261009223027099003|10067099003|18002099003|22082099003|261022105027099003|261021121427099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: 0O1yN3NKh8znxABLtJojKPXMjSSuGE407sdYEU2trjyzAmOI+oIfNQS64N+LnzCSobAA8tFm29pLkd7svunte99e7lYVnq9vYOR2E1hyEckReNouhcgN6OyQFHSvnMm2hU9wPTkAJc0Z0ldzvDROXSS6h+5sy75nSh5SYP/Lw7/iXSmyxB9MKTyMhRyluBvMZNu1dOQd4tDKLoxSnV/dNx6M0OSZkuEZ7LJLr8Zttd2j922ueOixqhsct5HjlxZQE/CXT3RuC4j78XD7rfVuwIMpzZSTZRUJeWEvWZk4jy4l6zIWXBkfzPrZTRM+IcyU6rSqVoPdABN55VAOFaWWoIQ3lM7MLiDYFI8gIUjcijYDiTG9zx6LOZWBYkN+eDGaZQebGMV99KPdyVjGeeM/qsdqvwUy5NzxVCuG5Wx++wZQWiaBdbamh0jB4Bo9az854sqJo3BvtFbiGQ3a/rhww7CbKnIFfffLvUY+mtPOhNlvf2Y3ME4nHnnalXloON63sfkYtgJXyA7y58mOcYZVp5mf2ive+1D5IEjfTkk1Inp7Cpx4fRSLQoGDr8gT1XnmPr8kGN7s1yEv7PLZCbeMTAOFDZdDY/qbYERDhvccmcc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(11063799006)(56012099006)(261009223027099003)(10067099003)(18002099003)(22082099003)(261022105027099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?rH01j8Tp0DrpF2BqHVoyHw5VUjx8+JUdze1Ik21ewFBmTDtanUw8TcwoYZHC?=
+ =?us-ascii?Q?3H4nDTQHibFS653VkhD8qSh3SBcfSocSXbs3VInus58/ncKRq73w8+Muo6KU?=
+ =?us-ascii?Q?ptQejR7sSab/q802oGfUheFgoNrdVRk0DW/AXXwHRbWQyeFHmrCiurl4H5c6?=
+ =?us-ascii?Q?cJxh41mezKZX4h1ZLjj4hTUam/jJT3r6smnSMSKmlmMtSgTZ57+NRKiHZgld?=
+ =?us-ascii?Q?4YTgACXAEXi0EDgg1pMoj7nJuZi4Z+Q2xNas0o6hVsnMKUPnod6b82/ZW0OT?=
+ =?us-ascii?Q?Y4G9G+A8JiRM7TMQShCgIXbA5tTEYaXX5rM/BkAZPR94aOivKrH6AI+8LbqB?=
+ =?us-ascii?Q?3zSV2YrqfvB7N+D+Z7JOPCCNbxWnuhG66T4Z07WerAUUg+IXuDP6oDJawm+k?=
+ =?us-ascii?Q?8yE3fl6rvqE61CG9hjitnDYCEbIKSuqtdpt3Nd5j0BmFXeuWEjgLCi8FcfgO?=
+ =?us-ascii?Q?TmJHEVFy35+f6J2gWHPq+N75ld83EgDZRXlyK3R2LOX8Yz2VUFZZ8awMtMcc?=
+ =?us-ascii?Q?kG4ntVQawEctgq2T7JJNAgEGvKq6Rz7JtOL4JHLrAPlvbcv9Xjhw0JSC6RIr?=
+ =?us-ascii?Q?QdnN+e5QtFxdvX7G6oWv7Vcoe1P9vvMX/wIVcqyGn7ukHgqrJOnyAUE6Frc9?=
+ =?us-ascii?Q?zIrzjCzvjfRw0smnnGmUMpoghRzOp7HsqFKknCQ0UfY7UJ2CyWNpna1wVpUL?=
+ =?us-ascii?Q?O0wgf7X18w6Xfvfl2v09qG0kHjLG0/Ouc2/tsZXev73IahPOgAS4zvsd6TxL?=
+ =?us-ascii?Q?JDzOn9tjnPXN6lH0pIhisxGpcUqHE06KxcwCrW02rBKRCcPw9QNlT5Wd09Ga?=
+ =?us-ascii?Q?JoC9IdbzM7MhvhoL4mOXGiaAPhsxnLHGEl4DW5wDi5b8e9f1Qjhu8wZUv9/T?=
+ =?us-ascii?Q?iChyYBVt6oHifpf2uGYn8WJNrGjWgG0mPZxDQ9SZ2/VMJlZaK4Iji9/I7s9h?=
+ =?us-ascii?Q?mEPqTwKwm9YegN2zD49LQgn9vSByb6CcijEtRUJPXEOSn0e03h0VcACSpd7v?=
+ =?us-ascii?Q?OcfgIKQlePlWmSb6fiZRsPTf9KHCvA+ErfeNqMc1zUAL11vA8O0V+ZiVrcHd?=
+ =?us-ascii?Q?aAyaYu4aDhkfy6R/jrANiu4q25ihi6K7O4uuU+VLFvCMgg69TsUnJdAm5SD1?=
+ =?us-ascii?Q?BCjDF3EAXTJnjHeTxPMo+/gjmNoXdl3ZPmOjba+YGbXjFDANGMBwSFJR+0Hi?=
+ =?us-ascii?Q?cm7xBfMz+ChQ8dWEd4j5UH99QjHbWgQOeU2YHsdeJBIB5NuFNmsB2HEhq2qL?=
+ =?us-ascii?Q?+mEvyfT3J9wnr8EziVWv4q8d9wPnrMZNwcZ7WhKAmqFKrWnqZs8xXxGqt/Xj?=
+ =?us-ascii?Q?o9wFr3F0eIjOs4QtY4oGyXzTj1vTSM6Z/ZpStTK7sqSONn5eJEUTHSzNw5D/?=
+ =?us-ascii?Q?o3TaNECYAhXfSEEC549FqYq2vUDeAOYeOrkQ7pTaGwpcESkCfqWWJ6lmz5uj?=
+ =?us-ascii?Q?DNnVYZJc++zcuCVbpajSszGY5EeMHXCeyP0sdvB8cyqcjGiRdJ80ZKQg/AtX?=
+ =?us-ascii?Q?NZEdmhpqxM2sXtmWS2l7t4mjm3sNlIolPnjK8KcJ9sVz7z5ukjZQ2r4molAe?=
+ =?us-ascii?Q?U1+adjB+UUEZmgtdAr+7zPCGWxkGIZ11i15vJcZexJ5ri+cVvC2P5c006gpI?=
+ =?us-ascii?Q?LswtPd0vtBAyLyRFOm+z1YURSQUD6BXI2uiXl3O4tue7jVXVgRzKVts6mzWB?=
+ =?us-ascii?Q?bbBLGrU4lctp81/Bx2dt/Leygxds0I5nCjBCMZn9jkYpJQ36rVVatlMX96Pj?=
+ =?us-ascii?Q?HmmXpdTHlw=3D=3D?=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 839b2a00-dd19-406e-5c2e-08df55f3ddc1
+X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 12:56:39.7426
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7yS98D3aM3zAST82F51O6fE/STMSVfpMx/PKwJ2+d6RF1UgGZmilM7LP29eUsY/6qQw7w7k6j1GqIyE0OyxQrwPeuhzqFG5hWcZHM0HU9Jc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBP189MB1243
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 12:33:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252380
-
---Ymk5ZPRQxgPaE5jcJmVp
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 12:56:50 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252381
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 9, 2026 at 03:06 PM, Yoann Congal wrote:
+Upstream released only 2.18-rc1 and current regex matches that
 
->=20
-> On Wed Dec 9, 2026 at 9:47 AM CET, Devansh Patel via openembedded-core
-> wrote:
->=20
->> On Sat, Nov 14, 2026 at 05:22 AM, Yoann Congal wrote:
->>=20
->>=20
->>>=20
->>> On Fri Oct 30, 2026 at 5:20 AM CET, Darsh Kelaiya -X (dkelaiya - E
->>> INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
->>>=20
->>>=20
->>>> From: Darsh Kelaiya <dkelaiya@cisco.com>
->>>>=20
->>>> Consolidate four OE-Core master upgrades into one Wrynose backport
->>>> using the published rsync 3.5.1 release tarball.
->>>>=20
->>>> The TSC approved this exception to the stable branch policy for rsync
->>>> on Scarthgap and Wrynose [1]. The upgrade avoids carrying the large
->>>> security backport series and includes the regression fixes following
->>>> 3.5.0. It also aligns the version with master and Blacksail.
->>>>=20
->>>> The release includes the earlier security fixes from 3.4.x and the
->>>> 33 security fixes in 3.5.0. The affected version ranges differ between
->>>> those CVEs. Version 3.5.1 fixes path handling, standard-stream access
->>>> and other regressions introduced in 3.5.0 [2].
->>>>=20
->>>> Backport Changes:
->>>> - Upgrade directly from Wrynose's 3.4.1 recipe to 3.5.1, folding the
->>>> intermediate version updates and source patch refreshes together.
->>>> - Remove CVE-2025-10158.patch because its fix is included in the
->>>> release sources.
->>>> - Refresh the three retained source patches and add the optional idn
->>>> PACKAGECONFIG from master, disabled by default.
->>>>=20
->>>> Upstream 3.5.0 security fixes:
->>>> CVE-2026-53802 CVE-2026-53803 CVE-2026-53785 CVE-2026-53784
->>>> CVE-2026-53793 CVE-2026-53795 CVE-2026-53796 CVE-2026-53797
->>>> CVE-2026-53799 CVE-2026-53800 CVE-2026-53801 CVE-2026-53783
->>>> CVE-2026-53786 CVE-2026-53798 CVE-2026-53788 CVE-2026-53789
->>>> CVE-2026-53791 CVE-2026-53790 CVE-2026-53792 CVE-2026-53794
->>>> CVE-2026-70461 CVE-2026-70458 CVE-2026-70456 CVE-2026-70457
->>>> CVE-2026-70459 CVE-2026-70464 CVE-2026-70455 CVE-2026-70453
->>>> CVE-2026-70452 CVE-2026-70463 CVE-2026-70460 CVE-2026-70462
->>>> CVE-2026-70454
->>>>=20
->>>> The original upgrade authors are credited as follows:
->>>> - Richard Purdie: 3.4.1 -> 3.4.2 and 3.4.2 -> 3.4.4.
->>>> - Jaipaul Cheernam: 3.4.4 -> 3.5.0 and 3.5.0 -> 3.5.1.
->>>>=20
->>>> [1] https://lists.openembedded.org/g/openembedded-core/message/248203
->>>> [2] https://download.samba.org/pub/rsync/NEWS
->>>>=20
->>>> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
->>>> Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
->>>> (cherry picked from commit 7ae818a6c3635bff7701c339174b6d281a507462)
->>>> (cherry picked from commit 3f583855eece3b022dec3703e6622eedac0159e9)
->>>> (cherry picked from commit 5a5de1c212718d3918dfbe9b6ab770dd76316d6f)
->>>> (cherry picked from commit 6367a867b6a6079bf83eeffcc8bca5f5ec22b7ab)
->>>> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->>>> ---
->>>> ...-prototypes-to-function-declarations.patch | 78 ++++---------------
->>>> .../rsync/files/CVE-2025-10158.patch | 36 ---------
->>>> .../rsync/files/determism.patch | 6 +-
->>>> .../rsync/files/makefile-no-rebuild.patch | 6 +-
->>>> .../rsync/{rsync_3.4.1.bb =3D> rsync_3.5.1.bb} | 4 +-
->>>> 5 files changed, 23 insertions(+), 107 deletions(-)
->>>> delete mode 100644 meta/recipes-devtools/rsync/files/CVE-2025-10158.pa=
-tch
->>>> rename meta/recipes-devtools/rsync/{rsync_3.4.1.bb =3D> rsync_3.5.1.bb=
-}
->>>> (95%)
->>>=20
->>> Hello,
->>>=20
->>> I prefer we do not squash commits when cherry-picking from master:
->>> * It is easier to compare with master and,
->>> * if a bug triggers in a user system with the update (which might be th=
-e
->>> case here), bisecting through intermediate versions might help.
->>>=20
->>> Given the near upcoming 6.0.5, I'll cherry-pick from master myself.
->>>=20
->>> Thanks! (and sorry that did not worked out)
->>> --
->>> Yoann Congal
->>> Smile ECS
->>=20
->> Hi Yoann,
->>=20
->> Thanks for the update. Could you share the status of the rsync upgrade
->> for Scarthgap? Were you planning to take it up in the next review
->> cycle post yocto-v5.0.22 tag?
->>=20
->> I understood previously that you had planned to include the rsync
->> upgrades for both Wrynose and Scarthgap in the upcoming release i.e
->> v6.0.5 and 5.0.22. Please let me know what is the status.
->=20
-> Hello,
->=20
-> I rejected the sent upgrade for wrynose and by extension the same
-> upgrade for scarthgap. For wrynose, I did the cherry-pick myself but not
-> for scarthgap (I kind of expected someone would send a revised scarthgap
-> series and then forgot about it).
->=20
-> The current status is that I'm now waiting for a scarthgap series that
-> looks like the wrynose series (not-squashed cherry-picks from master if
-> possible).
->=20
-> If you want to see what patches are on my radar, you can look at
-> unarchived patches on patchwork: For example, scarthgap:
-> https://patchwork.yoctoproject.org/project/oe-core/list/?series=3D&submit=
-ter=3D&state=3D*&q=3Dscarthgap&archive=3D&delegate=3D
->=20
-> Archived patches mean that I don't plan to take any actions with those.
->=20
-> Regards,
-> --
-> Yoann Congal
-> Smile ECS
+without change:
+devtool check-upgrade-status -a grub
+....
+grub                      2.16            2.18           Unassigned <unassi=
+gned@yoctoproject.org>
 
-Hi Yoann,
+with change:
 
-Thanks for the clarification. We=E2=80=99re working on the rsync upgrade fo=
-r Scarthgap and will send the patch series by tomorrow.
+devtool check-upgrade-status -a grub
+....
+grub                      2.16            MATCH           Unassigned <unass=
+igned@yoctoproject.org>
 
-Thanks,
-Devansh
+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+---
+ meta/recipes-bsp/grub/grub2.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---Ymk5ZPRQxgPaE5jcJmVp
-Content-Type: text/html; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div>On Wed, Dec 9, 2026 at 03:06 PM, Yoann Congal wrote:</div>
-<div>
-<blockquote>On Wed Dec 9, 2026 at 9:47 AM CET, Devansh Patel via openembedd=
-ed-core wrote:<br />
-<blockquote>On Sat, Nov 14, 2026 at 05:22 AM, Yoann Congal wrote:<br /><br =
-/>
-<blockquote><br />On Fri Oct 30, 2026 at 5:20 AM CET, Darsh Kelaiya -X (dke=
-laiya - E<br />INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wr=
-ote:<br /><br />
-<blockquote>From: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br /><br />Conso=
-lidate four OE-Core master upgrades into one Wrynose backport<br />using th=
-e published rsync 3.5.1 release tarball.<br /><br />The TSC approved this e=
-xception to the stable branch policy for rsync<br />on Scarthgap and Wrynos=
-e [1]. The upgrade avoids carrying the large<br />security backport series =
-and includes the regression fixes following<br />3.5.0. It also aligns the =
-version with master and Blacksail.<br /><br />The release includes the earl=
-ier security fixes from 3.4.x and the<br />33 security fixes in 3.5.0. The =
-affected version ranges differ between<br />those CVEs. Version 3.5.1 fixes=
- path handling, standard-stream access<br />and other regressions introduce=
-d in 3.5.0 [2].<br /><br />Backport Changes:<br />- Upgrade directly from W=
-rynose's 3.4.1 recipe to 3.5.1, folding the<br />intermediate version updat=
-es and source patch refreshes together.<br />- Remove CVE-2025-10158.patch =
-because its fix is included in the<br />release sources.<br />- Refresh the=
- three retained source patches and add the optional idn<br />PACKAGECONFIG =
-from master, disabled by default.<br /><br />Upstream 3.5.0 security fixes:=
-<br />CVE-2026-53802 CVE-2026-53803 CVE-2026-53785 CVE-2026-53784<br />CVE-=
-2026-53793 CVE-2026-53795 CVE-2026-53796 CVE-2026-53797<br />CVE-2026-53799=
- CVE-2026-53800 CVE-2026-53801 CVE-2026-53783<br />CVE-2026-53786 CVE-2026-=
-53798 CVE-2026-53788 CVE-2026-53789<br />CVE-2026-53791 CVE-2026-53790 CVE-=
-2026-53792 CVE-2026-53794<br />CVE-2026-70461 CVE-2026-70458 CVE-2026-70456=
- CVE-2026-70457<br />CVE-2026-70459 CVE-2026-70464 CVE-2026-70455 CVE-2026-=
-70453<br />CVE-2026-70452 CVE-2026-70463 CVE-2026-70460 CVE-2026-70462<br /=
->CVE-2026-70454<br /><br />The original upgrade authors are credited as fol=
-lows:<br />- Richard Purdie: 3.4.1 -&gt; 3.4.2 and 3.4.2 -&gt; 3.4.4.<br />=
-- Jaipaul Cheernam: 3.4.4 -&gt; 3.5.0 and 3.5.0 -&gt; 3.5.1.<br /><br />[1]=
- <a href=3D"https://lists.openembedded.org/g/openembedded-core/message/2482=
-03" target=3D"_blank" rel=3D"noopener">https://lists.openembedded.org/g/ope=
-nembedded-core/message/248203</a><br />[2] <a href=3D"https://download.samb=
-a.org/pub/rsync/NEWS" target=3D"_blank" rel=3D"noopener">https://download.s=
-amba.org/pub/rsync/NEWS</a><br /><br />Signed-off-by: Richard Purdie &lt;ri=
-chard.purdie@linuxfoundation.org&gt;<br />Signed-off-by: Jaipaul Cheernam &=
-lt;jaipaul.cheernam@est.tech&gt;<br />(cherry picked from commit 7ae818a6c3=
-635bff7701c339174b6d281a507462)<br />(cherry picked from commit 3f583855eec=
-e3b022dec3703e6622eedac0159e9)<br />(cherry picked from commit 5a5de1c21271=
-8d3918dfbe9b6ab770dd76316d6f)<br />(cherry picked from commit 6367a867b6a60=
-79bf83eeffcc8bca5f5ec22b7ab)<br />Signed-off-by: Darsh Kelaiya &lt;dkelaiya=
-@cisco.com&gt;<br />---<br />...-prototypes-to-function-declarations.patch =
-| 78 ++++---------------<br />.../rsync/files/CVE-2025-10158.patch | 36 ---=
-------<br />.../rsync/files/determism.patch | 6 +-<br />.../rsync/files/mak=
-efile-no-rebuild.patch | 6 +-<br />.../rsync/{rsync_3.4.1.bb =3D&gt; rsync_=
-3.5.1.bb} | 4 +-<br />5 files changed, 23 insertions(+), 107 deletions(-)<b=
-r />delete mode 100644 meta/recipes-devtools/rsync/files/CVE-2025-10158.pat=
-ch<br />rename meta/recipes-devtools/rsync/{rsync_3.4.1.bb =3D&gt; rsync_3.=
-5.1.bb}<br />(95%)</blockquote>
-Hello,<br /><br />I prefer we do not squash commits when cherry-picking fro=
-m master:<br />* It is easier to compare with master and,<br />* if a bug t=
-riggers in a user system with the update (which might be the<br />case here=
-), bisecting through intermediate versions might help.<br /><br />Given the=
- near upcoming 6.0.5, I'll cherry-pick from master myself.<br /><br />Thank=
-s! (and sorry that did not worked out)<br />--<br />Yoann Congal<br />Smile=
- ECS</blockquote>
-Hi Yoann,<br /><br />Thanks for the update. Could you share the status of t=
-he rsync upgrade<br />for Scarthgap? Were you planning to take it up in the=
- next review<br />cycle post yocto-v5.0.22 tag?<br /><br />I understood pre=
-viously that you had planned to include the rsync<br />upgrades for both Wr=
-ynose and Scarthgap in the upcoming release i.e<br />v6.0.5 and 5.0.22. Ple=
-ase let me know what is the status.</blockquote>
-Hello,<br /><br />I rejected the sent upgrade for wrynose and by extension =
-the same<br />upgrade for scarthgap. For wrynose, I did the cherry-pick mys=
-elf but not<br />for scarthgap (I kind of expected someone would send a rev=
-ised scarthgap<br />series and then forgot about it).<br /><br />The curren=
-t status is that I'm now waiting for a scarthgap series that<br />looks lik=
-e the wrynose series (not-squashed cherry-picks from master if<br />possibl=
-e).<br /><br />If you want to see what patches are on my radar, you can loo=
-k at<br />unarchived patches on patchwork: For example, scarthgap:<br /><a =
-href=3D"https://patchwork.yoctoproject.org/project/oe-core/list/?series=3D&=
-amp;submitter=3D&amp;state=3D*&amp;q=3Dscarthgap&amp;archive=3D&amp;delegat=
-e=3D" target=3D"_blank" rel=3D"noopener">https://patchwork.yoctoproject.org=
-/project/oe-core/list/?series=3D&amp;submitter=3D&amp;state=3D*&amp;q=3Dsca=
-rthgap&amp;archive=3D&amp;delegate=3D</a><br />Archived patches mean that I=
- don't plan to take any actions with those.<br /><br />Regards,<br />-- <br=
- />Yoann Congal<br />Smile ECS</blockquote>
-</div>
-<div>Hi Yoann,<br /><br />Thanks for the clarification. We&rsquo;re working=
- on the rsync upgrade for Scarthgap and will send the patch series by tomor=
-row.<br /><br />Thanks,<br />Devansh</div>
-
---Ymk5ZPRQxgPaE5jcJmVp--
+diff --git a/meta/recipes-bsp/grub/grub2.inc b/meta/recipes-bsp/grub/grub2.=
+inc
+index ad5708d582a..962596689c1 100644
+--- a/meta/recipes-bsp/grub/grub2.inc
++++ b/meta/recipes-bsp/grub/grub2.inc
+@@ -23,7 +23,7 @@ SRC_URI =3D "https://gitlab.freedesktop.org/api/v4/projec=
+ts/26558/packages/generic
+ SRC_URI[sha256sum] =3D "f0db0104927df0b9a48bc41b735c702936190d17eb2d73d301=
+8fa77474a0cabe"
+=20
+ UPSTREAM_CHECK_URI =3D "https://gitlab.freedesktop.org/gnu-grub/grub/-/tag=
+s"
+-UPSTREAM_CHECK_REGEX =3D "grub-(?P<pver>\d+(\.\d+)+)"
++UPSTREAM_CHECK_REGEX =3D "grub-(?P<pver>\d+(\.\d+)+)$"
+=20
+ CVE_STATUS[CVE-2019-14865] =3D "not-applicable-platform: applies only to R=
+HEL"
+ CVE_STATUS[CVE-2023-4001]  =3D "not-applicable-platform: Applies only to R=
+HEL/Fedora"
