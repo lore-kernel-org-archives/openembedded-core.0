@@ -1,90 +1,104 @@
-Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.710.1796836941185436794
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1088.1796837746980056279
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 09:22:22 -0800
+ Wed, 09 Dec 2026 09:35:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=Fd8J7X4e;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.226, mailfrom: fm-256628-2026120917221710c068eac400020787-irz7mw@rts-flowmailer.siemens.com)
-Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 2026120917221710c068eac400020787
-        for <openembedded-core@lists.openembedded.org>;
-        Wed, 09 Dec 2026 18:22:18 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=peter.marko@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=D5N/IH+KTSXpA02E32ZSemW4mnqZ5/QX6zcSeGhtE58=;
- b=Fd8J7X4eVOFvpTMHFxlwmntejWTEnaULTXDGlT4UdsdFI3b98Q+I7SbYbe95O3qjgPk+d0
- l9LpR1gsM/niXvQp62iDo+94Rdu2aX+BXkQ9/u2czUBTYcO1y/7WXq5r8wNVh1dclzLzhi5t
- vEB9YuJT+6RD0OXx9khTawCHqdK8AFBMufZeVnABb50Kv/CfWp2J5rMwnkWH4DVcYj+az89s
- UQitKNBIpPpDLi3xsY7yQAQLVPPAPvKKNsTZvNL6wGUsyVmZmvIzgvAIdvpZlkgGICH/JnS7
- Npj2C9LIBm1h/lqUZ6zB1k4so/sjGObPQ07nfDzSHTzTO75v48go4EeQ==;
-From: Peter Marko <peter.marko@siemens.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [PATCH] curl: upgrade 8.23.0 -> 8.24.0
-Date: Wed,  9 Dec 2026 18:22:13 +0100
-Message-ID: <20261209172213.1386359-1-peter.marko@siemens.com>
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=GUvMmle0;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: m.felsch@pengutronix.de)
+Received: from dude06.red.stw.pengutronix.de (dude06.red.stw.4.pengutronix.de [10.17.1.27])
+	(Authenticated sender: relay-from-dude06.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D083420284F;
+	Wed, 09 Dec 2026 18:35:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796837740;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fQN6jDWa5MXT9XoMKhJuB+EL0PO4pZQTMz/NXaEtY1c=;
+	b=GUvMmle0AqiD6Os97afYqisLcOVRtzaGuP8jLUYp+snZ5sZyr9dGpWU/DX0lZHUNGK8h8m
+	BNwM1+YWprpSpcZLm8LYX5zwJ0oPU9RUeNVRf4aokkF73414LhvsEBaML+fyF3Xqhrhh01
+	lgKymiHSf/PoN+SXvcMYhEQDkjUfVc9otBeO3fnIpctTykgnz4CzIj2E+yXW82AETV+Slu
+	sztgyWQ5VzBihNmEu56faiNuJIiiDbvzZWly/MAm57UByYXuhr04bieiNdT4ridsNyzR6W
+	vnGx/ThFWP3LJGfkwsMgONvvKcpZb5i/OAdXppK3uLqnWZilWHrir3EnldBmMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796837740;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=fQN6jDWa5MXT9XoMKhJuB+EL0PO4pZQTMz/NXaEtY1c=;
+	b=MsqomWkaC+7UEHRTZvI6pMjG0WC3P9otyQVUiWKXR4SdVOZPnYpx0iC7Ck8XlVcsopYy3D
+	SizMfVf6feQI7DI2mHy2qTlpwF/nKU55ldHswxQcIBZH9Mi1l9uxhwimd0p2VCu9CoINdn
+	BCQqBGW5bCJNSTwKF2Gx0ZiJ777XaAKGlOZTL8tXvd6I0iY08LE72GJJQk0RWWdYbAM1lg
+	yOrBtbB6Ule9Dtp5rtEhhqKmIOvTvHJyA/WXoRSDleFT8ew7eBS0QYK8UeVWmGuC1wiSeE
+	eFZRqrxbZMfOGv3Uw3msN0J2QfghipNkkLaQtpY08OjBMLsSH7p3BaX+ri2NTg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude06.red.stw.pengutronix.de smtp.mailfrom=m.felsch@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796837740; a=rsa-sha256;
+	cv=none;
+	b=SPFz/ZwGJeKXsfShK297FXgf/dwuavWxiCHf5tOhfFYKfnqGQblzBVzPPBYSuCXyklZuvJ
+	eJTmDcuc7tVdgUVo+CrBe2Xy8oLAgpcbwZoDOrrAhn5/G1O0fbt0udU8tzLZc8F2M+pO44
+	0UqdOgZyRbTJ+803ZV03eJzgYAZv7AnExEgIWChOHT12lEcBHClDABZKuwxYb+3NXL5Qvf
+	DKf65q4XHjc5wVqRS3Fm6zSzG/JsaV4adgIccHt8sw9RZAjXShFLegyoJNVqb6Ec7lzFsL
+	unyLq1uqBAd2MasjyTHmHm9gD3U+cMt2h6HHrfjxkeDosgND0RtB9uK0IU0YhQ==
+Received: from dude06.red.stw.pengutronix.de (localhost [IPv6:::1])
+	by dude06.red.stw.pengutronix.de (Postfix) with ESMTP id C1DFC640EA3;
+	Wed, 09 Dec 2026 18:35:40 +0100 (CET)
+From: Marco Felsch <m.felsch@pengutronix.de>
+Date: Wed, 09 Dec 2026 18:35:37 +0100
+Subject: [PATCH v2 1/3] oeqa/selftest/rust: check static linking via ELF
+ headers
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-256628:519-21489:flowmailer
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 17:22:24 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252397
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-mfe-rust-static-glibc-v2-1-d5883b78d52b@pengutronix.de>
+References: <20261209-mfe-rust-static-glibc-v2-0-d5883b78d52b@pengutronix.de>
+In-Reply-To: <20261209-mfe-rust-static-glibc-v2-0-d5883b78d52b@pengutronix.de>
+To: openembedded-core@lists.openembedded.org
+Cc: yocto@pengutronix.de, Marco Felsch <m.felsch@pengutronix.de>
+X-Mailer: b4 0.14.2
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 17:35:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252400
 
-From: Peter Marko <peter.marko@siemens.com>
+RustStaticMuslTest matched "statically linked" in the file output, which
+misses static PIE binaries that file reports as "static-pie linked" and
+depends on the wording of the host's file version. Use readelf instead
+and check that the binary has no program interpreter and no NEEDED
+entries, which holds for both static and static PIE executables.
 
-Changes:
-* NTLM: drop support
-* openssl: remove the common name fallback
-* removed local crypto implementations
-
-Security fixes:
-* CVE-2026-125700: borrowed header list duphandle
-* CVE-2026-125701: HTTP/2 proxy CONNECT leaks auth to HTTP/3 origin
-* CVE-2026-124335: schannel refcount UAF
-* CVE-2026-124334: SCP upload failure ignored
-* CVE-2026-124333: pinning bypass with TLS early data
-* CVE-2026-124332: Schannel user-specified TLS 1.3 is ignored in old Windows
-* CVE-2026-115529: Schannel TLS auto client session resumption
-* CVE-2026-115528: wolfSSL TLS connect without cert
-* CVE-2026-111951: curl -OJ truncate without filename
-* CVE-2026-111954: upload reader failed redirect UAF
-* CVE-2026-111953: GnuTLS SecTrust OCSP staple bypass
-* CVE-2026-111952: OpenSSL provider use-after-free again
-* CVE-2026-111484: OpenSSL with SecTrust accepts bad OCSP staples
-* CVE-2026-111950: TLS session cache diff scheme reuse
-* CVE-2026-111878: OpenSSL provider UAF on TLS shutdown
-* CVE-2026-111483: GnuTLS accepts non-successful OCSP staple
-* CVE-2026-111482: libssh2 known hosts prefix match
-* CVE-2026-111481: server-set cookie still aborts cookie jar load
-* CVE-2026-111480: pause UAF from within callback
-
-Release links: [1]
-Release blog: [2]
-
-[1] https://github.com/curl/curl/releases/tag/curl-8_24_0
-[2] https://daniel.haxx.se/blog/2026/12/09/curl-8-24-0/
-
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
+Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
 ---
- meta/recipes-support/curl/{curl_8.23.0.bb => curl_8.24.0.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-support/curl/{curl_8.23.0.bb => curl_8.24.0.bb} (98%)
+ meta/lib/oeqa/selftest/cases/rust.py | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/meta/recipes-support/curl/curl_8.23.0.bb b/meta/recipes-support/curl/curl_8.24.0.bb
-similarity index 98%
-rename from meta/recipes-support/curl/curl_8.23.0.bb
-rename to meta/recipes-support/curl/curl_8.24.0.bb
-index ad0ad408a16..d83de7f8de5 100644
---- a/meta/recipes-support/curl/curl_8.23.0.bb
-+++ b/meta/recipes-support/curl/curl_8.24.0.bb
-@@ -20,7 +20,7 @@ SRC_URI:append:class-nativesdk = " \
-     file://environment.d-curl.sh \
- "
+diff --git a/meta/lib/oeqa/selftest/cases/rust.py b/meta/lib/oeqa/selftest/cases/rust.py
+index 03af98345eb9a69748e7184007396e5b56cd039b..cf4cea93653206d119a67ca442b2905c97497ca8 100644
+--- a/meta/lib/oeqa/selftest/cases/rust.py
++++ b/meta/lib/oeqa/selftest/cases/rust.py
+@@ -174,9 +174,13 @@ class RustStaticMuslTest(OESelftestTestCase):
+         binary = os.path.join(workdir, "build", "target",
+                               cargo_target_subdir, pn)
  
--SRC_URI[sha256sum] = "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5"
-+SRC_URI[sha256sum] = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
- 
- # Curl has used many names over the years...
- CVE_PRODUCT = "haxx:curl haxx:libcurl curl:curl curl:libcurl libcurl:libcurl daniel_stenberg:curl"
+-        result = runCmd("file %s" % binary, ignore_status=True)
+-        self.assertIn("ELF", result.output,
+-            msg="Not an ELF binary: %s" % result.output)
+-        self.assertIn("statically linked", result.output,
+-            msg="Binary is not statically linked. Regression of bug 16076.\n"
+-                "file output: %s" % result.output)
++        # Check the ELF headers directly to support:
++        # - "statically linked" and
++        # - "static-pie linked"
++        result = runCmd("readelf --program-headers --dynamic --wide %s" % binary)
++        self.assertNotIn("INTERP", result.output,
++            msg="Binary has a program interpreter. Regression of bug 16076.\n"
++                "readelf output: %s" % result.output)
++        self.assertNotIn("(NEEDED)", result.output,
++            msg="Binary needs shared libraries. Regression of bug 16076.\n"
++                "readelf output: %s" % result.output)
+
+-- 
+2.47.3
+
