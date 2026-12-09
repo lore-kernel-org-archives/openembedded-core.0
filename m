@@ -1,34 +1,34 @@
 Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7566.1796814415363135934
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7567.1796814416369414566
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 03:06:55 -0800
+ Wed, 09 Dec 2026 03:06:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@windriver.com header.s=PPS06212021 header.b=G1QQMd1L;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@windriver.com header.s=PPS06212021 header.b=ZSusEjqW;
  spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=68033d2592=harish.sadineni@windriver.com)
 Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASeST1860110
-	for <openembedded-core@lists.openembedded.org>; Wed, 9 Dec 2026 03:06:54 -0800
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASeSV1860110
+	for <openembedded-core@lists.openembedded.org>; Wed, 9 Dec 2026 03:06:56 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
 	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	PPS06212021; bh=rVdeG3YgwUch4xiUjV8d8FSl3JF2ngIH8ii0na+ofn4=; b=
-	G1QQMd1LE9zkwmV57lPLVI2LLWhWKqxe12dO3cC0ODsn8W2nKOkGOJYpRm1/HmVK
-	LQotpcjJfrqYN6OX4PWqFA8RKy2BHFURQhLeZk7gSvsO1yTQE3vs6UlqL+qfMNnw
-	tqiXPCh23CiJ84ZE7qfLUviZpxT8/2DOPada6wYYcKULxxYwaOafcHZ9mzvxKzQI
-	GwmmB98CprBn9077hus5Q9tzQadqQgBzG1EuCtRmobkcYAXGD2+XwZPvBwb/BRau
-	T+e8XeTimuoXepd9DmBU/l+FoCgVxuqm+/Ms6GdIIQb55DoRT9AAGvQAu202QSNG
-	+sJNaAzDoEe9qBxQe6z11w==
+	PPS06212021; bh=QT448vX3DD4dtJJywSLhpERaKnVvcfT2nZGDtqhxPjo=; b=
+	ZSusEjqW4M/xDTBGROKZp9lBq2QgaxiqTi34Tidr2b1QVfHWnLPLLijiQHzfiFZw
+	6KJKWMT03GAqDeLStZZYMc3T4YDgHT8h3hJJmdqtyLS97sFhzYgGyyLQJeLNau7K
+	twtj9HEJC6cwcycMVAxZr9KSqGDzG3b/Mwc0wLP3uR6E0M0KMq9XRzhpBGou4hwr
+	rW/rA1yZ02UcYtTxqcnq+cPOrk40u6586FVnUifv+qrCjeqlkx+WIjqgGd/qTul3
+	1951fDZfWDz376w9p1IfKyrcvS5ywMU/s5noqry1fgLdrfHA4qQFHPmY+rKd6bmz
+	VV5caOqpmod6s2PfFhdkKQ==
 Received: from dm1pr04cu001.outbound.protection.outlook.com (mail-centralusazon11020121.outbound.protection.outlook.com [52.101.61.121])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jck0j65t5-1
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jck0j65t5-3
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 03:06:54 -0800 (PST)
+	for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 03:06:55 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VfTW8ky6SVqu2WasXOXz8pMEMgyCFJCpA9aEh6XqcKvqgrqA/jgSalQsvoj2qp4/HckjvhgfAjw80OwkllqkhANP8hKiN6y3Z1WsjNEeWuv4/ydXYeVT1HNnqnn+XaJdGWNX4MGE7F0y4Tw9Df7gjHtUtkOJ76kaMm73R1uE3AFbvrhWjdxOgPksA4w5DSKUUjlew53pPQKHeiUOk0RNHyxHUYVPaqXNJRP+LxLw4cPKqKgfmVp1KlsOoDUG4Rls2KbBFm0ksJggTEVuYYuBZDRhPBYhqDbSNIuytWj7AHhQ9UkhkvCn7Vwm2uZyKjeAO1nGwW8VOTSVjR6uvC3ipQ==
+ b=MJLKAlC5kSjunnS6p7n0sDUzeDwONctUy39iBHbM9nnoWvgpvD2ZSesW6JPdMFEOJo1GqQgIeQWejuGGP2VmjNFQhKxerfo4FgzuGXjiAgyCU4u+aA8cEB7H72mgNMtbiWlf3LEDYIodS3yJFnEvzy82otM2YKN96JAVN7rCMlDi3SNe8dSAz6D+BVMiRIby+pSN9nqmgMYEYqCYu4vVEKn3Oiqa7B8I9ccjgnRmw2BA04UPE0+PQq9V3p7BicLNVEiT2+h2dppXQ9N0Txd9kKHyhm2EMR7DHYXj2LM4OazcJb2t8gBaxdE1mvupqxIOeSAencKp4jRcmLpqg0ocMw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rVdeG3YgwUch4xiUjV8d8FSl3JF2ngIH8ii0na+ofn4=;
- b=G0HjRNHFjBPyKpyoyfsbU8LhJyha9YgJUFLGybDRYtDdSj3t/v7Yc1jzt3e6WX1qLIFHqvJ70vRdNx3LDLdL4lQE5tmGsR1yxbvWqca0Kt1iABeTZEL6Ek7sfs1h4s1W3ptLggr4oXFUB7KR+hmZmCxzd95U2n36rSIspDl9i1DdMpze+vtkvfTHn4E5xjCLtWG0l80hX4gGy0fLY27593CT0K9tDWkNtp1hvceXohKUvLSZ+tLw2/ta8fNucs0aKK2poErm+LahNiXCbLbVtvnrLxbpXUVu/L01DtRIJLVadmyQBwI37pilCVLJMVOzx6cYt/PUZSWxyODjt2QVUA==
+ bh=QT448vX3DD4dtJJywSLhpERaKnVvcfT2nZGDtqhxPjo=;
+ b=FMjG1fc+RFVc2eUlHQg7jkgo7/Wkr2ks/HG5Cx+9BuDDaKrQdwd/m//7apBCrD6HMQ2gSa+DEaR8apjAHHYkHqM6GhE0taTlvNuHd0B5JhrET7r5phC5yrlkZBJ4hIdJtCzRt+kDb3TUK4KLYdtEwCwNQIXp0bBs9RW+skOofHz9dIgmSjLAHQLQdhg3sLD/XsZqRPY2sGaGjy5lT/SL6cx58yUaaulDW9j0gWHSMGLGM+pw+DTVBRkHkJbslxx3IOtQb812E+cyM2xDJ76lhTW3XFml5S5W+C4ekW0JAPOIxb5wrh0cd/IbqynrfJHGvTYANq+NK5NMj9fDeL5TAQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=windriver.com; dmarc=pass action=none
  header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
@@ -46,9 +46,9 @@ Received: from SA3PR11MB346485.namprd11.prod.outlook.com
 From: Harish.Sadineni@windriver.com
 To: openembedded-core@lists.openembedded.org
 Cc: SunilKumar.Dora@windriver.com, Sundeep.Kokkonda@windriver.com
-Subject: [wrynose][PATCH v2 2/3] gcc: Fix for CVE-2026-114691
-Date: Wed,  9 Dec 2026 03:06:28 -0800
-Message-ID: <20261209110634.1403047-2-Harish.Sadineni@windriver.com>
+Subject: [wrynose][PATCH v2 3/3] gcc: Fix for CVE-2026-115455
+Date: Wed,  9 Dec 2026 03:06:29 -0800
+Message-ID: <20261209110634.1403047-3-Harish.Sadineni@windriver.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261209110634.1403047-1-Harish.Sadineni@windriver.com>
 References: <20261209110634.1403047-1-Harish.Sadineni@windriver.com>
@@ -59,86 +59,86 @@ X-ClientProxiedBy: SJ0PR05CA0058.namprd05.prod.outlook.com
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SA3PR11MB346485:EE_|DS0PR11MB8083:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4dedb8d1-16c8-4cf4-010a-08df55e48681
+X-MS-Office365-Filtering-Correlation-Id: 79a210c4-dbda-40c2-74b3-08df55e486ba
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|52116014|366016|22082099003|18002099003|38350700014|261026121527099003|56012099006|260925021911599003|10067099003|260925021311599003|260925022911599003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261022105027099003|261022075727099003|261028144727099003|11063799006|6133799003|261009223027099003|13003099007;
-X-Microsoft-Antispam-Message-Info: hqDMJbmSPFGPlwzLW6Pt5QZd1KgO6HzUTUHk+vYlHnpX6/ysaDqPrW8vcdNi7Zn7/pA/SMHQnF6UYuJb9IJepsCW0FpbBEJ/LYs1PgysyLuk34GnSVXly3vI2IHvffIBp8PerWuGeJJVwbEKDPnCjEEEVLI3MV86bOjSHroDdslBvcrrD5Pop0QnpcfzikwWkvyFMTY78h81XpUgYNT8/ZRbE9V22v3rn3LXYiU6sTfTBr6K6ooN1YM44migYj2sn1Bb4AYwbpAumPVq+wPyM+e9NCbEut+/4H2FtsVqqQqhNwH5C6CfnxfGReZyZ1qRo6RZs5mKZXZQDquaZRTEBCfHKfsu9JCsEJYte21S0TFYj4cg/v+COppC2h8nzuvcaBQU9jvg2Gi4O1h4Mlc16wu4finb6bTfuHJsjRxOGV0oztzxvqtpToaIN4MDWhPxaqS2Tx2DGPg1iLpl0eYduplLoTsjxwgXY/ZfIBhlWfLcwKISMr2xHCkNsU/mA7Fo2ElWUbKaV0fEJVnNk0m9/lW6raJEdanVr6f6n/R8rhIpWDGkoq1EJ488g9DuVsltKXS5vBnJvSLLxt60QTgd7A5oHipaNmXcT7rX6tNrEDa6KMqShHt95UGxLsl31EGpUiRVHOuIvIbs8r5e7LTL3vlFHzvNSpT/DZcC4AecVPjTMSq+TtoDH84YJQ7croFhVCa/11zmZ0nTOS7FsWP5URT4Pr4jSdwok9pUfrrmJ9E=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR11MB346485.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(52116014)(366016)(22082099003)(18002099003)(38350700014)(261026121527099003)(56012099006)(260925021911599003)(10067099003)(260925021311599003)(260925022911599003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003)(11063799006)(6133799003)(261009223027099003)(13003099007);DIR:OUT;SFP:1102;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|52116014|366016|22082099003|18002099003|38350700014|261026121527099003|56012099006|260925021911599003|10067099003|260925021311599003|260925022911599003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261022105027099003|261102124527099003|261022075727099003|261028144727099003|261009221227099003|11063799006|6133799003|261009223027099003;
+X-Microsoft-Antispam-Message-Info: bRpNcMBoAA+h+oQ5tmy+b+JBBH7rppaSsYqMIKCBOsc5fNqzLPez3KbeNJG7kxjKTtYapejcVOdCTVj98s9vcbfoEtW5h+Pw11OfGXSKnLH6f9TJUsh26Nl4yL74yiAXY/BLb9y8U10Inx7wIFhftEBLUf/+oTYNPdWla5gFR/gbUAfYlPuYLUP3q0hwlYzK/mVzho5RtsCmE8+4GL5qp+m8XI6ObT7XgufTf0akqVLmvqGf3VW1pq54hWvwX7exmbbb3KkExrOtbInWrr4oPj5Cv7HR5V1sZzx884ljiKKP1y3Ati+7i9w9h9L+pgc3cll1JwJylK3Jkxy1mrJJApOLD0ImpWTVGCohPth+K/vSQNk9UOfxMP4/DQnSH+kvVFThWM7ZAvskAOmadoaiy6mzLetibmiea7LAt9pEGLFVbSiOoU7YVL9JZUapV6JHUDLy8ra15Td57au5Ow6iA2UID2CKu2iLUp7mqJUBlXE8twaEmjmICIyrHew5OA8cwkX1ZLcMKoU07vUWhB3ZqvPMMfXKk0qYxku6Hod9+hPh9fY0N20QEK2fWf8uG5YhA0JDa0uxqUlyHM/4Tq5/zngQe+vGxkr3prWrpgCmy2MPWbaEaXdh4RwcbkDlPDJGkzSkVwyg3dmhKSCe5f3vWwnNnnElXqOUKN6WyY4qZOpUOkFLyk/UD++1kWeGw8dtp0onTdCoCid7UppO7ilaaMzdSTdoFxC9GN9Q67evQhc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR11MB346485.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(52116014)(366016)(22082099003)(18002099003)(38350700014)(261026121527099003)(56012099006)(260925021911599003)(10067099003)(260925021311599003)(260925022911599003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022105027099003)(261102124527099003)(261022075727099003)(261028144727099003)(261009221227099003)(11063799006)(6133799003)(261009223027099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QmVwSld0RnByUmN5UUx6UkVMSWk2Y3d3R1ZjRTIrbUlQVGF5ckRCZzB1akVj?=
- =?utf-8?B?Y0RjdEQxWWRZVTd5dWVicVNZeHNOZG5DQktZYmppWkFudWdIMW5ZbDVOTW12?=
- =?utf-8?B?NTNGWVV0Y29YYjlvUVhLRXo3WjlHQnBtbE9ZaWlGWFVveHN5Zk96MTBhS0cz?=
- =?utf-8?B?M0F0R09MYUpyN1NpK1pTNTRyUnlxcTBMekxrNHNuWGM0S1B2RlByZVJuYXh5?=
- =?utf-8?B?NUNpQjVqaEZjMEpacVAvSklHdDhaaGlxT2I2UXFuajd0UUNwTU9vdTZoM0lw?=
- =?utf-8?B?YUkvSkZKVng4ZzBkWHdUSkR3WXJTd2VLeEhjMGlGN2JBQ2d2MVV6bW9VL1ZK?=
- =?utf-8?B?U2ZLN1cxZ0plQkhSOWxWNjBQNDNCTm94b1ZCNlpxTkI2ZXZpcVdTdGZYaFJv?=
- =?utf-8?B?aFFSTmJyTllBMlo1VFpuREZ4T3BDQjZUZXpCbnl1UkdONVpaY1JJZ3JSVGNU?=
- =?utf-8?B?Vi9lTEtEYUs2SEFrV0ROWURyRUlnVGRQOEdBdjVKTURydWx6ZkZDSlJCOG5s?=
- =?utf-8?B?R3YyMlhqNmsrSEVXSy9LM0VxNFBuNXRlb1U3SExYNWhMbmp5N0t2QmR5T1JY?=
- =?utf-8?B?elBVcGNuM21IR25kdytqVkh1bXFmZ1lSamJVcUp1TzhXL3dUTUJNZ0s1Q0hl?=
- =?utf-8?B?RVFiYmR6WkZiYzlXUDlpR3gxQWhBWDdSWnRabDMrRjdKWmtSd2Z6Si9KeVpU?=
- =?utf-8?B?QmI5R01nbXk3QTNGNmZhQXhKQXptVDNsQm4zWTdSVHo2cm5IdlM1ODAra0ZP?=
- =?utf-8?B?bnBRbkZiNEpOUEEya2lSMmdiQXZoTkU0dFdTY3Z0SFJreWJiTzN4ZUMrL3BU?=
- =?utf-8?B?R1NnWUQ1ditzd0p5REd5RFpNYTAzckFwWDQ2Y29NUGNQVTYwc1JyN1pyanZm?=
- =?utf-8?B?WHNySEx3cHhQU1dhMFpsV1g0b3REODdUS0JxaWNLeklmL0RZc1dKRWhlM3Nl?=
- =?utf-8?B?Yy9vNTQyZ3U1ZWxLSlZwUnpLM0tqcDNTeVdmOEhTTzdoVjE2cFVydk1DVmgr?=
- =?utf-8?B?YVd3WVB4UDE4eG02ZlJFWGNlWXRUdG1VNTNyQUtYU083ZEY2dFFZRXpEcFNx?=
- =?utf-8?B?MmtLZThMREtBM2VMRUd3L256WXNnWHRuVTVuV2V0TDZXZXhYdFlOeDhNV0h0?=
- =?utf-8?B?bnNPUXV2MTFyOGJrSitjVVZFbkc1N2F5YTJoRlhEcDRTSUFTSE1hblVOc21p?=
- =?utf-8?B?c0xua01WamlUNitjaUZvSzZaSit3aHVhZGN4Sm5OUDNGZjhsQW5tNFVvZHVr?=
- =?utf-8?B?bVloMUJCdVl1d0lvNU5QUm5PeFZ2OXAxZVVDSUFNVHJpanlVSXJaZnpwQzhY?=
- =?utf-8?B?MmJYUVpjNlVtUWpQNVFJT0ZoSThwME9UL0NtTzZEMkFWMGdzcDRkK3ljR2xj?=
- =?utf-8?B?NGJEYTRrZjcrWlhhTVBWUXg5SVc0dW8xZGFzdThrOVVBNmNNd1ovaSt6NkM3?=
- =?utf-8?B?a2xwWXptcjRZSjJ6ZHk2STMwaHlDOXQzSVdRdjZMSXZmWmVNditMQXlVWWZF?=
- =?utf-8?B?RUxaNGZFSkkrcHRUQWxHZzNDVWEyTllMWWJRZzhpa3hJalNidGtXSlRkcVAr?=
- =?utf-8?B?alNJZEpqYXYzVkhpTUtjWkhrY2NUOXhDVzNIbEJlcHNOem13TVpmeEVwcHR3?=
- =?utf-8?B?ejFPMERjbFMyaDBYMFB5ZFlRZFBFc3dFbjUxZ21CMmFqMGVST28yajZ6VjZj?=
- =?utf-8?B?N2QvMStWNjZ5ajFaV1Y5VDcrdk9rRjN6NU1UQmluTCtNWEdyL3lYVVA1LzBh?=
- =?utf-8?B?SmY5R012eERxKzdKZEdsd3pZTmlnd3JJYkJsbnBxZ2F6M3U5ZC9ablFjMElN?=
- =?utf-8?B?WjEvWjFKNEdCZHlsdkE4UlhjQk9nWGl1ZUowZUhlQkpCNHVOZlJjMCs1Sm51?=
- =?utf-8?B?S2tEV092WkJWSms4blNtZEpZRGxEU0UrUUp5QXhIZk1xdWNrV2RBZ2VESzF2?=
- =?utf-8?B?T3Z0MjRkYWhFVVJ6SkZxV2NYL1FDZkdrbWEzM25ydlNjSzVlb0pNbGtaTmFG?=
- =?utf-8?B?MFVVUnl4VHl6QW5qdmtCTXFxdHBrY1FnUDUyQVNzMXRSc2xHY3hoaTJGVXh4?=
- =?utf-8?B?a1dCTXpOZCtMYWZQdTZwemIrdDhyVktmenVndjJ2S2kwcjhLa01kUFpoWVNZ?=
- =?utf-8?B?amI3ejlrNUozclZUQjJ2YkpSZ0pHYm1LSEdYcWhHT3B3WFA5blp0U2tiaThz?=
- =?utf-8?B?NmUrNkprTGNTdi9ZL051K1NKdUZLK2FING9ud2srYTl6cUxhKzNRK2ZsWHBl?=
- =?utf-8?B?QzEzZ3RGN0pQUG9obVhBWEhpYUtVTm9GNmRSbmtCaTVrZEQ2SDQ5VDg1MWlU?=
- =?utf-8?B?dEVtMGlaNXA2NDVYcFQrbjcrdG9paWtzb090U0hIQm8zNDB1M0lZSEE2aEpR?=
- =?utf-8?Q?tVrB1ERIdPatknJA=3D?=
-X-Exchange-RoutingPolicyChecked: G7ohxqfINXGSrxknVieYx+gske9gASt/sxLZ7WIOPHMpQ5m6tgS8WLCzg32yGvScz4JVRch1W+ZnxQHvLINlgXsRKCHL/4U6G7bnGsND+gjO2IVXTzpT5Uf09ylQ6FChhqUUKxMBdD6502OYbgdanOFKrOsvvZftvqJVrH6NtHCvqKk+WzVYS2KYWIKDnmalYJups2ZNaIXQFerBuw779N7mPiY0pdImFSa0Zs7/9ryjcYADnLHMdTqRuj94EpT2Yo26iHrvM3w5xpXJ/Yvi99jwXW2MxPzsNuHQdbGmxMxNoxYtkPYCxaxC7g0u3N/4uZsigsZ3iQ8PaELOFEG+NA==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZW5zZUZ4eVBHSG1xT1RRWTRuU2FFRnBaajZCd0tIUDhtNy9IOU1lL3NvRWZ0?=
+ =?utf-8?B?akVHTzI3Tm9GTlR1L1BFWUhMWjdVNkw0ck5XZllFT3hmN05SNUxvTkRxRkNH?=
+ =?utf-8?B?ekMycHltVHpLczI3UzNGblVQdzBqNkFjaFVNWGdOMWVsc0tlMWs0RUExWWNa?=
+ =?utf-8?B?NWExQXNwN2xvTFZyRDk1R0czdmMxbnlLZlNvVTA0NTBvbGlkYkh2cjNmMkt5?=
+ =?utf-8?B?Nm1qd1JIUzRGQTh0ZGoraTJPNTk3b0o0Tjh6eS9oM2FZbkJBa2pvUStIdHZR?=
+ =?utf-8?B?SzB4dDFnb3RUV013eFJPRkdjc0JSQk96eXZMdVBvcWM4WVdaYXMya3pNMHU5?=
+ =?utf-8?B?T2RzUnJzMjVsaHJuZk1keDBtT2VBamNGdUNidCtKcVpMQkgyWW5RaHFWSlAx?=
+ =?utf-8?B?SjZNOXJPbm8xd0JBZmlTNkZBOVlLNnpKU2UrcW45dUlPRkp3MGJqWFR3VWxq?=
+ =?utf-8?B?TTlOaVRmdngvVHVKU0h5NVRSYW9sNjJKemNQQnArczY1MWZSQ3oxaEJZeklw?=
+ =?utf-8?B?UW5CbUQzMjUzNE1BQzhtcmc1UWZYK29nRFcwZDBxNG5OK2xvaUszSUVWVnRM?=
+ =?utf-8?B?Q0ZUOHMwNGlzZUJzR1RDbDRhWUhwbGtEMFh3SFM1Qmp4cm8rMkpoR3kyZUhy?=
+ =?utf-8?B?NlZDYU0rTVJJVE5jL0F6Szl6RDl3ZU5vUCtGTFpuRjdSSGVOU0tsRS9xNkN2?=
+ =?utf-8?B?ZDVhaExIS0ZORkJXQ2JhS1JCaVpYSmluZ3NYT0VmaTFEanhJSHpjRlI1am9P?=
+ =?utf-8?B?bVU3SlJLWTZud2NwMjhkWVdHZlMzY0xDMUdvSDB1Z3JlcnJpcThNTkhDbDFU?=
+ =?utf-8?B?RElyQVBGNUEzVU5EdXQyWno1QlhRdkdybjYvNVdLanVodW5CR1pydFRNWHVZ?=
+ =?utf-8?B?Y2o2ZmN3ZjJwaDVwRlhXZVd6ZGhoTCtMVWwvTW00cEd4ajNsT1lHRVBOMWdq?=
+ =?utf-8?B?WnQvSEY3c3BvNGJzLzlDTXBsMUFCNlYzTzZYVU16ZnI1L3E3TzRjbUVBek9E?=
+ =?utf-8?B?WUs2dDAwaitzRzhjTU9mTjBnZFJYdFBxVSsrOEJRSllJQmJQQm5qb1U2SGx6?=
+ =?utf-8?B?eisyNlN1WmlPL1pmWG84QXFGN04vTG9walNqVlFJbEc2Zmp0YjZodmx4Mkw1?=
+ =?utf-8?B?NGhoVytGOHFkZTAyYW9aWFQ0YVNwQkdYVHlqMHg2QzhHQmdkRHV3U0xpR3hU?=
+ =?utf-8?B?UGpqU0FmQ0JvcnVGK1AxT1F6Ukxoc2pKTUVuRnU0VWUwbE05VC90dFMrcUFG?=
+ =?utf-8?B?YmYrSjMramlYWm9qVHdMSjdtMjNlcXhHdFhqU293L1R2eUZGWGwvR29aK0Ru?=
+ =?utf-8?B?YkxtTzI5cWVGOGx0c0lyYm55dFY3eXlRSG9PUnlBZ3loTE1zaWZrTWlzNGRO?=
+ =?utf-8?B?OWViZWNra3Fodk1tbytQbU82ckI2K1JLYkN4K2pRd2VUVko4OTdFYnEzbGxT?=
+ =?utf-8?B?YVJaaTB5dUxZbTJncDFhSm9IOTBYZ09mTVFidFhHK2hheGRaVUxZOXJ6cXZz?=
+ =?utf-8?B?QUY4WHQ4N3hLK05EeWxEdGJ3ajZEY0tBSVR2QTZtdFYxaklDNGpLUlZsZzE4?=
+ =?utf-8?B?SWdSNGRTdk9vK3g1QkVaL1p5V3dGeldUcktWWXY3cERLMzRxUFpZOGpVWHRD?=
+ =?utf-8?B?TVBOc2FOL04wNWgvOFJxUEx5bzY2V0lhcHROMVc5TVFaNmh3THhrOGVzZGpS?=
+ =?utf-8?B?YnVzdThla2ZYZW5DdlJmRDFKUnhLbG1LWHEvc1FuakN2L1h6ZzlwZE9Va3dq?=
+ =?utf-8?B?WlF6LzU1bTNoYWoyV0ZGaXZaVHc4VEV6aWdTOWRabGtJeTJUblZiRzJZT3pu?=
+ =?utf-8?B?bFdhTDF1aEkwUjhUWjh5enZPSFM3SHl5dmxMV0g5OXR2WmhtVm5Vc3JjaU8r?=
+ =?utf-8?B?K1BRZDl6dU9iRmtYUE40OEcvb2pjRnBvTUdRMEM5OVlEc2VHTWhxY3dJQkRQ?=
+ =?utf-8?B?Q1NpWm5kWkxuZUJGTFpNK3Z1QmpXemo1R2tVeHFWNFA3cjA1Mnc4SWVBM2px?=
+ =?utf-8?B?dnVLVFRJMS92Tjc3SUowSFlrV0IyS1ZSaDM1TGVUeUFzVHRURGFyTmo3Mnoy?=
+ =?utf-8?B?cWhlOExaTHBKSk1rL1FlZDY1amJiUVVDZmZ3S2RjMllkYmNQZmdGeWVPM1JS?=
+ =?utf-8?B?UW9PNDdmM0c4M3JHMkx4cDE3MmI0c1U4ZERsWWxKTHhMQjdiWjltYWxvV1lq?=
+ =?utf-8?B?WDF6bXpFNmFraERlZ2dWN3FpRWtVaFZadk11VVg3cXlVYnYxOGNEcGpjTnRa?=
+ =?utf-8?B?K0RGRm52ellXR2V0VFgzSnk5UzQ5TU9YaGpKSEZDbDQzTTVOeXpxaTRCQklE?=
+ =?utf-8?B?a1ZTTGRyeDBaL0RzQTNZMU0wampaS0dIV0cyY0ZDdW5sc0dPV29UUXBJRk9M?=
+ =?utf-8?Q?l0dyqxfvQCccpArY=3D?=
+X-Exchange-RoutingPolicyChecked: b7F86kM282440RSPONOaC0KhvDNsWVHzYXLg2LXzOYIRjxwmXIEtV08LcaC2Zvzmw3xWcN5qlLp66XhOUxBaH+7JmjuPq9kN1f4qYfjLKmrKyg0cY7vygPFZKu/gMHMPIFUNC9YmT15hakb1uB1qVA69Kp0hT9c17JXp9uh2NBqNzXmSqOCDzBVYmTt6Twn5yrQmmXR2sTdfvwa/F8RPgkwwqLb/W4mqUAoX09D/wVxlPjzezo1DgpMwI+wZ/uHhQmPrDQVVZRwFgKgnB9zkD5DQehuWhH3Cs1CEZv/RMtrr2hdb55Midln6DN8kO2zGaG013G0lP7g/SWxZ6UPeKw==
 X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4dedb8d1-16c8-4cf4-010a-08df55e48681
+X-MS-Exchange-CrossTenant-Network-Message-Id: 79a210c4-dbda-40c2-74b3-08df55e486ba
 X-MS-Exchange-CrossTenant-AuthSource: SA3PR11MB346485.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:06:50.8048
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:06:51.2083
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CTohhTu50V6lke1Jd77gJSA49xoRQN1bOeB4Unt6ATfbMeAp5AfUnYJ2+XN9AlUPRbecCmxNuTB1H+VaQRdkQFvXuKUTYSyMVo4OdbBDtJU=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 70v2+fVmVPDZt4Q9e3eVWB5L7PzGFS4HYMLxgPMYe9S8SSTqbNJTQTL9j1ZOBK4s5iupLIaAiIVsw9HHL3jRPMFmkeVHrmuW4gzyxo6jRr0=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB8083
-X-Proofpoint-ORIG-GUID: jpwG_MPTeMzhIbwYss6TqDaHGdvUFgZQ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX1FuXGVVXb4jV
- LDOx4khp1d9wutBWYsGkH7VsTiQGmVw9PW0JG9BIjHE4gTVTwP1ws+89ghis9cPR2wuRLVbfYFW
- 5CESKvRt/6QuumkyLh6GDzWceibA7I09ncWOfrZfyCl/K5u507CK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfXzV3zlepeCtco
- N9CSjIgpADNakc63x1L+pkufqCzHe7AyMTg214A1hg3ijy3f5/zVAhWCF6EpcCtlcBuEL6r4e/H
- +G5LFPpnp/389aKfyuXpuN4vnRbBBTGvH9ToQEzr8+Ki7MX1bMYcF0iNieaW1T3gtLvN26fCxCl
- hT4gLXS1XsfyhiYNBozRuBmPcPM/GlEOHlBNIbTaFculudH78DI/4YCzKQWhHWrZhgYWrJD6GBF
- WQThSQRqjUXKMmHF637rsQs86fAAk51zlYW+hlzn0mtvKKDfg0LRVm9l0uMKsKrus8jiASRTWF0
- CVK4jadT/DG1+7Qoxmfnk7znqc5iEliTAt5LW7hz4lGpbvtFv7UCgIxDtBAr5r5MZsgNO5wQxfQ
- 0xPSbdLtbOK0Eo36YgUxWOLizCrFBvCnWT0vYcUfuXP6iIOwk8ROZGUOH0GQO9Ui72nr5VzMMnL
- 2trSS2D7cMoSJvjz6cw==
-X-Authority-Analysis: v=2.4 cv=XvZvqlF9 c=1 sm=1 tr=0 ts=6b19364e cx=c_pps
+X-Proofpoint-ORIG-GUID: 2tp5VzaGKh5XBcc8bG-FNqpEgc7DVaHF
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX7KYLcx3Zr5iM
+ aEEUdwGe2Hs3EhKV26E+me6o5xcSwLiBhpqQTZPeaXRo/rF+CA34wjgQStd05f2lyTMI7sS07Oy
+ DinLpLOtAtJxH2QJILwdIyn4uhPu9W5/xr52l1KCNdhYLz31HIts
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX3SQ1y+UB4RFV
+ erHdAFlNnuFhjrBxW3ahXVMP5/6WgzIS6Zu/hSlEuFt3oSEsHTkJF9fFzAEiGhKGg40sofwomLs
+ UwZnX8yazMW6LzMGzuxVqRSGfBl3IuvPAahNgpVgrdCPJLgFm3gdELKEzpuMimgyUFzfmH2ijwQ
+ Vw6DPSpJ/0g1TKpR7LGtzHa0TWSLodu8swNBf/dhYCv6Z07+uphET47GJl5OqdR96ifNzjZw1yO
+ Bgci4UGXWfbzNYj8WF1TvlHHVdVESWdmpY4WFfaI3dtxz8OewcedZZWZN3udAG9ggzGtIvN+tQ+
+ So8f2kuGLv8h0E4SC6P9WY5/jEmXOYwqPOcRPQ+K9/aPQKpgyBf0Imi3b0FvBR8cgIywB9rHk3C
+ Unj0BXkiqaLHd3IwLhy+eN8Jm4xSDf8jHv8HsEPoENMcmXUYsHA1JU0WnjulngQ3U1s6F4iy//S
+ UpCScUJZz2hkqxsyebw==
+X-Authority-Analysis: v=2.4 cv=XvZvqlF9 c=1 sm=1 tr=0 ts=6b19364f cx=c_pps
  a=gVSWREVB2+MMVoEXIx77hw==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22 a=iKiJcTA2PjBS6x5JeXcw:22
  a=PYnjg3YJAAAA:8 a=mDV3o1hIAAAA:8 a=t7CeM3EgAAAA:8 a=20KFwNOVAAAA:8
- a=Ts-6AtMENj6w9u1THSIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=5uHtDAzNaJ_H4I_E8DUA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
  a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-GUID: jpwG_MPTeMzhIbwYss6TqDaHGdvUFgZQ
+X-Proofpoint-GUID: 2tp5VzaGKh5XBcc8bG-FNqpEgc7DVaHF
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
@@ -148,377 +148,202 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090041
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by mx0a-0064b401.pphosted.com id 6B9ASeST1860110
+X-MIME-Autoconverted: from 8bit to quoted-printable by mx0a-0064b401.pphosted.com id 6B9ASeSV1860110
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 11:06:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252372
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252374
 
 From: Harish Sadineni <Harish.Sadineni@windriver.com>
 
-libstdc++: Fix overflow in std::vector<bool> constructors (CVE-2026-11469=
-1)
+libstdc++: Fix stack corruption in std::bitset stream extraction [PR12437=
+0]
 
-Some std::vector<bool> constructors pass a user-provided size (or a
-distance derived from user-provided range) to the _S_nword function
-which does addition to find the number of words (of type unsigned long)
-that are needed for that number of bits. If the size is close to
-SIZE_MAX the addition wraps to zero and the number of words needed is
-incorrect.
+The __builtin_alloca argument didn't account for the size or alignment
+of wide characters.
+Replace __builtin_alloca with an array _CharT[small ? N : 1] which is
+used for small, or a heap allocation otherwise.
 
-This adds a new function for initializing from user-provided sizes which
-checks against max_size() so that out-of-range values are rejected
-before any call to _S_nword.
-
-The new function rejects negative values as well as large ones. For an
-invalid range the result of ranges::distance or std::distance could be a
-very large negative value that would become smaller than max_size() when
-converted to size_t. This detects some invalid inputs (last before
-first) at minimal cost.
-
-References:
-https://nvd.nist.gov/vuln/detail/cve-2026-114691
-https://gcc.gnu.org/cgit/gcc/patch/?id=3D2ab9ded76e8714b1654260ac68a815c2=
-0567cc09
+Refrences:
+https://nvd.nist.gov/vuln/detail/cve-2026-115455
+https://gcc.gnu.org/cgit/gcc/patch/?id=3D5d419c69ce2e6b86d7da75f187369048=
+85674219
 
 Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
 ---
  meta/recipes-devtools/gcc/gcc-15.3.inc        |   1 +
- .../gcc/gcc/0031-CVE-2026-114691.patch        | 295 ++++++++++++++++++
- 2 files changed, 296 insertions(+)
- create mode 100644 meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.pa=
+ .../gcc/gcc/0032-CVE-2026-115455.patch        | 147 ++++++++++++++++++
+ 2 files changed, 148 insertions(+)
+ create mode 100644 meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.pa=
 tch
 
 diff --git a/meta/recipes-devtools/gcc/gcc-15.3.inc b/meta/recipes-devtoo=
 ls/gcc/gcc-15.3.inc
-index c6695b4a1e..65988d050f 100644
+index 65988d050f..14a2771e71 100644
 --- a/meta/recipes-devtools/gcc/gcc-15.3.inc
 +++ b/meta/recipes-devtools/gcc/gcc-15.3.inc
-@@ -77,6 +77,7 @@ SRC_URI =3D "${BASEURI} \
-            file://0001-mapper-localhost-might-not-be-known.patch \
+@@ -78,6 +78,7 @@ SRC_URI =3D "${BASEURI} \
  	   file://0029-CVE-2026-102010.patch \
  	   file://0030-CVE-2026-115456.patch \
-+	   file://0031-CVE-2026-114691.patch \
+ 	   file://0031-CVE-2026-114691.patch \
++	   file://0032-CVE-2026-115455.patch \
  "
 =20
  UNPACKDIR =3D "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-diff --git a/meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch b/m=
-eta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch
+diff --git a/meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch b/m=
+eta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch
 new file mode 100644
-index 0000000000..2065beb73b
+index 0000000000..b36f9acc39
 --- /dev/null
-+++ b/meta/recipes-devtools/gcc/gcc/0031-CVE-2026-114691.patch
-@@ -0,0 +1,295 @@
-+From 2ab9ded76e8714b1654260ac68a815c20567cc09 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-devtools/gcc/gcc/0032-CVE-2026-115455.patch
+@@ -0,0 +1,147 @@
++From 5d419c69ce2e6b86d7da75f18736904885674219 Mon Sep 17 00:00:00 2001
 +From: Jonathan Wakely <jwakely@redhat.com>
-+Date: Mon, 26 Oct 2026 17:21:01 +0000
-+Subject: [PATCH] libstdc++: Fix overflow in std::vector<bool> constructo=
-rs
-+ (CVE-2026-114691)
++Date: Thu, 1 Oct 2026 22:50:13 +0100
++Subject: [PATCH] libstdc++: Fix stack corruption in std::bitset stream
++ extraction [PR124370]
 +MIME-Version: 1.0
 +Content-Type: text/plain; charset=3DUTF-8
 +Content-Transfer-Encoding: 8bit
 +
-+Some std::vector<bool> constructors pass a user-provided size (or a
-+distance derived from user-provided range) to the _S_nword function
-+which does addition to find the number of words (of type unsigned long)
-+that are needed for that number of bits. If the size is close to
-+SIZE_MAX the addition wraps to zero and the number of words needed is
-+incorrect.
-+
-+This adds a new function for initializing from user-provided sizes which
-+checks against max_size() so that out-of-range values are rejected
-+before any call to _S_nword.
-+
-+The new function rejects negative values as well as large ones. For an
-+invalid range the result of ranges::distance or std::distance could be a
-+very large negative value that would become smaller than max_size() when
-+converted to size_t. This detects some invalid inputs (last before
-+first) at minimal cost.
++The __builtin_alloca argument didn't account for the size or alignment
++of wide characters.
++Replace __builtin_alloca with an array _CharT[small ? N : 1] which is
++used for small, or a heap allocation otherwise.
 +
 +libstdc++-v3/ChangeLog:
 +
-+	* include/bits/stl_bvector.h (_M_check_and_initialize): New
-+	function.
-+	(vector(size_type, const bool&, const allocator_type&))
-+	(vector(from_range_t, R&&, const Alloc&))
-+	(_M_initialize_dispatch, _M_initialize_range): Use new function
-+	instead of _M_initialize.
-+	(_M_initialize): Add debug assertion.
-+	* testsuite/23_containers/vector/bool/prX.cc: New test.
++	PR libstdc++/124370
++	* include/std/bitset (operator>>): Use array inside _Buffer
++	instead of __builtin_alloca.
++	* testsuite/20_util/bitset/io/input.cc: Suppress pedwarn about
++	C++14 binary literal.
++	* testsuite/20_util/bitset/io/wchar_t.cc: New test.
 +
-+CVE: CVE-2026-114691
-+Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=3D2ab9=
-ded76e8714b1654260ac68a815c20567cc09]
++CVE: CVE-2026-115455
++Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=3D2ffb=
+cde8634f69ae6086e2677bd90ecbad687f9f]
 +
 +Reviewed-by: Tomasz Kami=C5=84ski <tkaminsk@redhat.com>
 +Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
-+(cherry picked from commit 2fd8866591b5aea7098835f80ab7e176382175ae)
 +---
-+ libstdc++-v3/include/bits/stl_bvector.h       |  24 ++-
-+ .../23_containers/vector/bool/prX.cc          | 160 ++++++++++++++++++
-+ 2 files changed, 179 insertions(+), 5 deletions(-)
-+ create mode 100644 libstdc++-v3/testsuite/23_containers/vector/bool/prX=
-.cc
++ libstdc++-v3/include/std/bitset               | 31 ++++++++-------
++ .../testsuite/20_util/bitset/io/input.cc      |  2 +
++ .../testsuite/20_util/bitset/io/wchar_t.cc    | 39 +++++++++++++++++++
++ 3 files changed, 57 insertions(+), 15 deletions(-)
++ create mode 100644 libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
 +
-+diff --git a/libstdc++-v3/include/bits/stl_bvector.h b/libstdc++-v3/incl=
-ude/bits/stl_bvector.h
-+index f190d1be5ce..24e5e7bf042 100644
-+--- a/libstdc++-v3/include/bits/stl_bvector.h
-++++ b/libstdc++-v3/include/bits/stl_bvector.h
-+@@ -715,6 +715,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+       { _M_impl._M_move_data(std::move(__x._M_impl)); }
-+ #endif
++diff --git a/libstdc++-v3/include/std/bitset b/libstdc++-v3/include/std/=
+bitset
++index d581606e7dd..469c8da9ece 100644
++--- a/libstdc++-v3/include/std/bitset
+++++ b/libstdc++-v3/include/std/bitset
++@@ -1705,30 +1705,31 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++       typedef std::basic_istream<_CharT, _Traits>  __istream_type;
++       typedef typename __istream_type::ios_base    __ios_base;
 +=20
-++      // Caller must ensure the addition won't overflow.
-+       _GLIBCXX_CONSTEXPR
-+       static size_t
-+       _S_nword(size_t __n)
-+@@ -811,7 +812,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ #endif
-+       : _Base(__a)
-+       {
-+-	_M_initialize(__n);
-++	_M_check_and_initialize(__n);
-+ 	_M_initialize_value(__value);
-+       }
-+=20
-+@@ -909,7 +910,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	{
-+ 	  if constexpr (ranges::forward_range<_Rg> || ranges::sized_range<_Rg>=
-)
-+ 	    {
-+-	      _M_initialize(size_type(ranges::distance(__rg)));
-++	      _M_check_and_initialize(ranges::distance(__rg));
-+ 	      ranges::copy(__rg, begin());
-+ 	    }
-+ 	  else
-+@@ -1553,6 +1554,9 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+       void
-+       _M_initialize(size_type __n)
-+       {
-++	// Caller must ensure this, to avoid overflow in _S_nword.
-++	_GLIBCXX_DEBUG_ASSERT(__n <=3D (size_t)-_S_word_bit);
++-#pragma GCC diagnostic push
++-#pragma GCC diagnostic ignored "-Wc++17-extensions" // if constexpr
+++      static const bool __use_local =3D _Nb * sizeof(_CharT) <=3D 256;
 ++
-+ 	if (__n)
-+ 	  {
-+ 	    _Bit_pointer __q =3D this->_M_allocate(__n);
-+@@ -1563,6 +1567,17 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	  }
-+       }
-+=20
-++      template<typename _SizeT>
-++	_GLIBCXX20_CONSTEXPR
-++	void
-++	_M_check_and_initialize(_SizeT __n)
++       struct _Buffer
++       {
++-	static _GLIBCXX_CONSTEXPR bool _S_use_alloca() { return _Nb <=3D 256; =
+}
++-
++-	explicit _Buffer(_CharT* __p) : _M_ptr(__p) { }
+++#pragma GCC diagnostic push
+++#pragma GCC diagnostic ignored "-Wc++17-extensions" // if constexpr
+++	_Buffer() : _M_ptr(_M_local)
 ++	{
-++	  if (__n > max_size() || __n < 0)
-++	    __throw_length_error(
-++	      __N("Cannot create std::vector<bool> larger than max_size()"));
-++	  _M_initialize(static_cast<size_type>(__n));
+++	  if _GLIBCXX_CONSTEXPR (!__use_local)
+++	    _M_ptr =3D new _CharT[_Nb];
 ++	}
++=20
++ 	~_Buffer()
++ 	{
++-	  if _GLIBCXX_CONSTEXPR (!_S_use_alloca())
+++	  if _GLIBCXX_CONSTEXPR (!__use_local)
++ 	    delete[] _M_ptr;
++ 	}
++-
++-	_CharT* const _M_ptr;
++-      };
++-      _CharT* __ptr;
++-      if _GLIBCXX_CONSTEXPR (_Buffer::_S_use_alloca())
++-	__ptr =3D (_CharT*)__builtin_alloca(_Nb);
++-      else
++-	__ptr =3D new _CharT[_Nb];
++-      const _Buffer __buf(__ptr);
++ #pragma GCC diagnostic pop
++=20
+++	_CharT* _M_ptr;
+++	_CharT _M_local[__use_local && _Nb !=3D 0 ? _Nb : 1];
+++      } __buf;
 ++
-+       _GLIBCXX20_CONSTEXPR
-+       void
-+       _M_initialize_value(bool __x) _GLIBCXX_NOEXCEPT
-+@@ -1588,7 +1603,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	void
-+ 	_M_initialize_dispatch(_Integer __n, _Integer __x, __true_type)
-+ 	{
-+-	  _M_initialize(static_cast<size_type>(__n));
-++	  _M_check_and_initialize(static_cast<size_type>(__n));
-+ 	  _M_initialize_value(__x);
-+ 	}
+++      _CharT* __ptr =3D __buf._M_ptr;
+++
++       // _GLIBCXX_RESOLVE_LIB_DEFECTS
++       // 303. Bitset input operator underspecified
++       const char_type __zero =3D __is.widen('0');
++diff --git a/libstdc++-v3/testsuite/20_util/bitset/io/input.cc b/libstdc=
+++-v3/testsuite/20_util/bitset/io/input.cc
++index b0e301a42b1..a01e48cf284 100644
++--- a/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
+++++ b/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
++@@ -42,6 +42,8 @@ void test01()
++   VERIFY( ss.rdstate() =3D=3D ios_base::goodbit ); // LWG 3199
++ }
 +=20
-+@@ -1616,8 +1631,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	_M_initialize_range(_ForwardIterator __first, _ForwardIterator __last,
-+ 			    std::forward_iterator_tag)
-+ 	{
-+-	  const size_type __n =3D std::distance(__first, __last);
-+-	  _M_initialize(__n);
-++	  _M_check_and_initialize(std::distance(__first, __last));
-+ 	  std::copy(__first, __last, begin());
-+ 	}
-+=20
-+diff --git a/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc b/l=
-ibstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
+++#pragma GCC diagnostic ignored "-Wc++14-extensions" // 0b literals
+++
++ void
++ test02()
++ {
++diff --git a/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc b/libst=
+dc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
 +new file mode 100644
-+index 00000000000..bc97b9bfde5
++index 00000000000..6c7c496daa1
 +--- /dev/null
-++++ b/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
-+@@ -0,0 +1,160 @@
+++++ b/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
++@@ -0,0 +1,39 @@
 ++// { dg-do run }
 ++
-++#include <vector>
-++#include <ranges>
-++#include <stdexcept>
+++// C++98 23.3.5.3 bitset operators
+++
+++#include <bitset>
+++#include <sstream>
 ++#include <testsuite_hooks.h>
 ++
-++static void
-++test_n_element_ctor()
+++#pragma GCC diagnostic ignored "-Wc++14-extensions" // 0b literals
+++
+++// Bug 124370 - Out-of-bounds write for wistream >> bitset
+++void
+++test_pr124370()
 ++{
-++  try {
-++    std::vector<bool> v(-15, true);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
+++  std::wistringstream input(L"10011011001101");
+++  std::bitset<10> b;
+++  input >> b;
+++  VERIFY( b =3D=3D std::bitset<10>(0b1001101100) );
 ++}
 ++
-++static void
-++test_n_element_ctor_dispatch()
+++// Round-trip through a wide stream.
+++template<int N>
+++void
+++test_round_trip()
 ++{
-++  try {
-++    std::vector<bool> v(-15, 1); // in C++98 this calls vector(Iter, It=
-er) ctor
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++}
-++
-++// A Cpp17RandomAccessIterator for which std::distance always returns a=
-n
-++// impossibly large distance. This implements the Cpp17RandomAccessIter=
-ator
-++// API but doesn't meet the semantic requirements.
-++// For the test below, all that matters is that the huge value from
-++// std::distance(first, last) causes std::length_error to be thrown.
-++struct FakeIterator
-++{
-++  typedef std::random_access_iterator_tag iterator_category;
-++  typedef bool value_type;
-++  typedef std::size_t difference_type; // should be a signed type
-++  typedef const bool* pointer;
-++  typedef const bool& reference;
-++
-++  FakeIterator() : val(true) { }
-++
-++  reference operator*() const { return val; }
-++  pointer   operator->() const { return &val; }
-++  reference operator[](difference_type) const { return val; }
-++
-++  FakeIterator& operator++() { return *this; }
-++  FakeIterator  operator++(int) { return *this; }
-++  FakeIterator& operator--() { return *this; }
-++  FakeIterator  operator--(int) { return *this; }
-++
-++  FakeIterator& operator+=3D(difference_type) { return *this; }
-++  FakeIterator& operator-=3D(difference_type) { return *this; }
-++
-++  FakeIterator operator+(difference_type) const { return *this; }
-++  FakeIterator operator-(difference_type) const { return *this; }
-++
-++  friend FakeIterator operator+(difference_type, FakeIterator i) { retu=
-rn i; }
-++
-++  // Return an impossibly large distance
-++  difference_type operator-(FakeIterator) const { return (std::size_t)-=
-8; }
-++
-++  // These are meaningless results but not actually used by this test.
-++  bool operator=3D=3D(const FakeIterator&) const { return false; }
-++  bool operator!=3D(const FakeIterator&) const { return true; }
-++  bool operator<(const FakeIterator&) const { return true; }
-++  bool operator>(const FakeIterator&) const { return false; }
-++  bool operator<=3D(const FakeIterator&) const { return true; }
-++  bool operator>=3D(const FakeIterator&) const { return false; }
-++
-++private:
-++  bool val;
-++};
-++
-++#ifdef __cpp_lib_ranges
-++// Wraps a std::random_access_iterator as a Cpp17RandomAccessIterator
-++// except for having an integer-like class type as difference_type.
-++// This one is _almost_ a real Cpp17RandomAccessIterator, except for th=
-e
-++// difference_type. Again, we only care that the huge distance is
-++// detected and std::length_error is thrown.
-++class Iterator
-++{
-++  using View =3D std::ranges::iota_view<std::size_t, std::size_t>;
-++  using ViewIter =3D std::ranges::iterator_t<View>;
-++
-++public:
-++  using iterator_category =3D std::random_access_iterator_tag;
-++  using value_type =3D bool;
-++  using difference_type =3D std::iter_difference_t<ViewIter>;
-++
-++  Iterator() =3D default;
-++
-++  explicit Iterator(ViewIter iter) : iter(iter) { }
-++
-++  const bool& operator*() const { return val; }
-++  const bool* operator->() const { return &val; }
-++  const bool& operator[](difference_type n) const { return *(*this + n)=
-; }
-++
-++  Iterator& operator++() { ++iter; return *this; }
-++  Iterator  operator++(int) { return Iterator(iter++); }
-++  Iterator& operator--() { --iter; return *this; }
-++  Iterator  operator--(int) { return Iterator(iter--); }
-++
-++  Iterator& operator+=3D(difference_type n) { iter +=3D n; return *this=
-; }
-++  Iterator& operator-=3D(difference_type n) { iter -=3D n; return *this=
-; }
-++
-++  Iterator operator+(difference_type n) const { return Iterator(iter + =
-n); }
-++  Iterator operator-(difference_type n) const { return Iterator(iter - =
-n); }
-++
-++  friend Iterator operator+(difference_type n, Iterator i) { return i +=
- n; }
-++  difference_type operator-(Iterator i) const { return iter - i.iter; }
-++
-++  bool operator=3D=3D(const Iterator& i) const { return iter =3D=3D i.i=
-ter; }
-++  auto operator<=3D>(const Iterator& i) const { return iter <=3D> i.ite=
-r; }
-++
-++private:
-++  ViewIter iter =3D ViewIter();
-++  bool val =3D true;
-++};
-++
-++static_assert( std::random_access_iterator<Iterator> );
-++#endif
-++
-++static void
-++test_range_ctors()
-++{
-++  try {
-++    FakeIterator x;
-++    std::vector<bool> v(x, x);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++
-++#ifdef __cpp_lib_ranges
-++  const std::size_t min =3D 0, max =3D -8;
-++  auto i =3D std::views::iota(min, max);
-++  try {
-++    Iterator first(std::ranges::begin(i));
-++    Iterator last(std::ranges::end(i));
-++    std::vector<bool> v(first, last);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++
-++#ifdef __cpp_lib_containers_ranges
-++  try {
-++    std::vector<bool> v(std::from_range, i);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++#endif
-++#endif
+++  std::bitset<N> a(0b100110110011010101101010), b;
+++  std::wstringstream ss;
+++  ss << a;
+++  ss >> b;
+++  VERIFY( b =3D=3D a );
 ++}
 ++
 ++int main()
 ++{
-++  test_n_element_ctor();
-++  test_n_element_ctor_dispatch();
-++  test_range_ctors();
+++  test_pr124370();
+++  test_round_trip<0>();
+++  test_round_trip<24>();
+++  test_round_trip<1024>();
 ++}
 +--=20
 +2.53.0
