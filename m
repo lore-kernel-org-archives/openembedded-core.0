@@ -1,40 +1,41 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4039.1796795601237641190
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4032.1796795598150760032
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 21:53:21 -0800
+ Tue, 08 Dec 2026 21:53:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=RlOpwttu;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Qplr2O/0;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a2595d0dca-e942cff8-1c83-4784-843c-24dc064ddeef-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=LI0BBwrB;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=kKXqfrgU;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a2595d01a9-22369bdd-74bc-4b51-9d2b-25d070e5acbd-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796795600;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=JZice4OdvvkWhCmTPrA3z33u3NmLBvKCe1hGe1bOzoY=;
-	b=RlOpwttuK3mtey1E7C7fbYPZaDGEsfnmzMHXbd58NBtZAxJpw8/TsW8UAXX2s/ID
-	1LYCOFODOI6M9v+ztpAanpj+NTb+t/I4a2ll0D2M3DeScj1YSczvo83fi3aooGaOKJ9
-	J6/2x/IoFTEYVQnEZsHN9WLBkyV+YvVpOQyIIziM=
+	t=1796795597;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=NUwZR6Dfv6Truyc1kJR//DaDTOkitOX+3ipwCpjQBH4=;
+	b=LI0BBwrBoTOHoKUlF7g2UGgNgrHnGDctT2dPmbV3Sh+iB6NMclUEEiLqXkHV/8Bi
+	HOdYiXwadZK1RfGR3W8a3pjb1mT96Q8BLYa3Ox/izIwYM7uBVn/kv/RMd4j8Yzh1xMi
+	ujlLM/SXfz+ztMlu1X//fJtVHC8hLkDviIv3urC4=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796795600;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=JZice4OdvvkWhCmTPrA3z33u3NmLBvKCe1hGe1bOzoY=;
-	b=Qplr2O/0ju+H0bscgMwIzICjfehnEXY+KE/EAs8t7GwN9cqvLPnlVlu7xnwrvGYQ
-	nto5NIbxWw1ys6WStjbZvdS4TsgdfKlhq+3VbdU9db0dNGC0WUcGbGzH64w9Ndg/7dZ
-	3ZvSOtTQHxq6hJwZxGTxiO1cJm9W6h5bO2xN+QQ0=
-Content-Type: multipart/mixed; boundary="===============8015126742152423888=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796795597;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=NUwZR6Dfv6Truyc1kJR//DaDTOkitOX+3ipwCpjQBH4=;
+	b=kKXqfrgU0u5vtoD2uOaWH7RG7YKMdme/Qp+HKUhWA4IXTHvupkl/CnMxiO3V9/xG
+	y3cTvoPZzu6+dt0OpNm+N+MNIA5XnknA66B7u9g32vR+YdFLytnNB9cWPs9eGus9EHQ
+	aP00zwTbV+Ex1j9ROCYfv4mhQPDKLZyzZOyYOFJo=
+Content-Type: multipart/mixed; boundary="===============0414232180135564196=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] libksba: upgrading to 1.9.2 SUCCEEDED
-Message-ID: <010101a2595d0dca-e942cff8-1c83-4784-843c-24dc064ddeef-000000@us-west-2.amazonses.com>
-Date: Wed, 9 Dec 2026 05:53:20 +0000
+To: Trevor Gamblin <tgamblin@baylibre.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] python3-hypothesis: upgrading to 6.170.35 SUCCEEDED
+Message-ID: <010101a2595d01a9-22369bdd-74bc-4b51-9d2b-25d070e5acbd-000000@us-west-2.amazonses.com>
+Date: Wed, 9 Dec 2026 05:53:17 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.27.23
+X-SES-Outgoing: 2026.12.09-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 05:53:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252338
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 05:53:30 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252331
 
---===============8015126742152423888==
+--===============0414232180135564196==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *libksba* to *1.9.2* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-hypothesis* to *6.170.35* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-libksba-upgrade-1.8.1-1.9.2.patch
+    - apply the patch: git am 0001-python3-hypothesis-upgrade-6.170.12-6.170.35.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,239 +64,107 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 0422359d5cab80fc513195d84bce0d88bb5924ae Mon Sep 17 00:00:00 2001
+From 22ed3b61f3532b1045bdf123d85829ce50b788cb Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 9 Dec 2026 05:53:11 +0000
-Subject: [PATCH] libksba: upgrade 1.8.1 -> 1.9.2
+Date: Wed, 9 Dec 2026 05:15:26 +0000
+Subject: [PATCH] python3-hypothesis: upgrade 6.170.12 -> 6.170.35
 
-Release 1.9.2.
-Reject CRLs with an empty revokedCertificates sequence.
-Propagate an error of _ksba_asntime_to_iso correctly.
-Fix possible _ksba_asntime_to_iso out-of-bounds read.
-Fix _ksba_asntime_to_iso for GeneralizedTime.
-Release 1.9.1.
-w32: Fix debug format strings.  Fix typo in libksba.def.
-Release 1.9.0.
-Add support to create a composite ML-KEM certificate.
-Add a sample certificate for Composite ML-KEM.
-Add flags to Ed25519 and Curve25519 public keys.
-Fix append_ucs2_value.
-Support writing composite ML-KEM enrypted data.
-Make the new DN parser usable for non-standalone DNs.
-Improve the DN parser.
-New function ksba_parser_get_tag.
-Minor code refactoring for the DN parser.
-Fix getting composite ML-KEM keyinfo.
-Fix an assertion failure in parsing an OCSP response.
-New function ksba_cms_verbosity.
-New API ksba_cms_get_recp_ident and support composite ML-KEM.
-Add new helper functions and replace some code.
-New set of public functions to parse DER data.
-Allow ML-DSA CMS signature creation.
-Add support ML-DSA as specified by RFC-9881.
-Fix _ksba_asn_expand_tree with cache table.
-Fix cleanup with release_ocsp_extensions.
-Fix attribute to string for UCS4 and UCS2.
-Fix attribute to string OOB for UCS2 and UCS4.
-Fix attribute to string for UCS2 and UCS4 for a space at the end.
-Fix attribute to string for escaping a space at the end.
-build: Use @FGREP@ by configure for ksba-config.
 ---
- .../libksba/libksba/ksba-add-pkgconfig-support.patch            | 2 +-
- .../libksba/{libksba_1.8.1.bb => libksba_1.9.2.bb}              | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
- rename meta/recipes-support/libksba/{libksba_1.8.1.bb => libksba_1.9.2.bb} (95%)
+ ...n3-hypothesis_6.170.12.bb => python3-hypothesis_6.170.35.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-devtools/python/{python3-hypothesis_6.170.12.bb => python3-hypothesis_6.170.35.bb} (91%)
 
-diff --git a/meta/recipes-support/libksba/libksba/ksba-add-pkgconfig-support.patch b/meta/recipes-support/libksba/libksba/ksba-add-pkgconfig-support.patch
-index 1ba19e5c75..67c864c101 100644
---- a/meta/recipes-support/libksba/libksba/ksba-add-pkgconfig-support.patch
-+++ b/meta/recipes-support/libksba/libksba/ksba-add-pkgconfig-support.patch
-@@ -1,4 +1,4 @@
--From 1d1feec71e364aba1fe9e2608f422e8970bd9e9e Mon Sep 17 00:00:00 2001
-+From 96ffe612adf8a4c632a9bf83b33db9a5b938b4f4 Mon Sep 17 00:00:00 2001
- From: Chen Qi <Qi.Chen@windriver.com>
- Date: Mon, 3 Dec 2012 18:17:31 +0800
- Subject: [PATCH] libksba: add pkgconfig support
-diff --git a/meta/recipes-support/libksba/libksba_1.8.1.bb b/meta/recipes-support/libksba/libksba_1.9.2.bb
-similarity index 95%
-rename from meta/recipes-support/libksba/libksba_1.8.1.bb
-rename to meta/recipes-support/libksba/libksba_1.9.2.bb
-index ce08fe4426..bf5084be95 100644
---- a/meta/recipes-support/libksba/libksba_1.8.1.bb
-+++ b/meta/recipes-support/libksba/libksba_1.9.2.bb
-@@ -28,7 +28,7 @@ SRC_URI = "${GNUPG_MIRROR}/${BPN}/${BPN}-${PV}.tar.bz2 \
-            file://run-ptest \
-            "
+diff --git a/meta/recipes-devtools/python/python3-hypothesis_6.170.12.bb b/meta/recipes-devtools/python/python3-hypothesis_6.170.35.bb
+similarity index 91%
+rename from meta/recipes-devtools/python/python3-hypothesis_6.170.12.bb
+rename to meta/recipes-devtools/python/python3-hypothesis_6.170.35.bb
+index 564b1d1845..d1fc077b31 100644
+--- a/meta/recipes-devtools/python/python3-hypothesis_6.170.12.bb
++++ b/meta/recipes-devtools/python/python3-hypothesis_6.170.35.bb
+@@ -16,7 +16,7 @@ SRC_URI += " \
+     file://test_rle.py \
+     "
  
--SRC_URI[sha256sum] = "c2f84393011827219ae117131dba8e7684c2bed0961eed11b0642c2acba440b5"
-+SRC_URI[sha256sum] = "c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122"
+-SRC_URI[sha256sum] = "92b353d21a010b50b638c730ce67cb631ca78a369b146bcc28b3488f83136e35"
++SRC_URI[sha256sum] = "ba6e1e13d98e3eecf0459124ff5a8fc4661bc15c9b62b1c53dff619993b37eb9"
  
- do_configure:prepend () {
- 	# Else these could be used in preference to those in aclocal-copy
+ RDEPENDS:${PN} += " \
+     python3-attrs \
 -- 
 2.47.1
 
 
---===============8015126742152423888==
+--===============0414232180135564196==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/libksba/libksba-dev: PKGSIZE changed from 34015 to 37672 (+11%)
-packages/x86-64-v3-poky-linux/libksba/libksba-ptest: FILELIST: added "/usr/lib/libksba/ptest/tests/samples/mldsa65-rfc9881.crt /usr/lib/libksba/ptest/tests/samples/mlkem768-np256.crt /usr/lib/libksba/ptest/tests/samples/mlkem768-np256.pkcs8 /usr/lib/libksba/ptest/tests/samples/mldsa87-rfc9881.crt"
-packages/x86-64-v3-poky-linux/libksba/libksba: FILELIST: removed "/usr/lib/libksba.so.8.16.1", added "/usr/lib/libksba.so.8.17.2"
-Changes to packages/x86-64-v3-poky-linux/libksba (sysroot):
-  /usr/lib/libksba.so.8 changed symlink target from libksba.so.8.16.1 to libksba.so.8.17.2
-  /usr/lib/libksba.so changed symlink target from libksba.so.8.16.1 to libksba.so.8.17.2
-  /usr/lib/libksba.so.8.16.1 moved to /usr/lib/libksba.so.8.17.2
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: FILELIST: directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info -> /usr/lib/python3.15/site-packages/hypothesis-6.170.35.dist-info, directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info/licenses -> /usr/lib/python3.15/site-packages/hypothesis-6.170.35.dist-info/licenses
+Changes to packages/x86-64-v3-poky-linux/python3-hypothesis (sysroot):
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info moved to /usr/lib/python3.15/site-packages/hypothesis-6.170.35.dist-info
 
---===============8015126742152423888==
+--===============0414232180135564196==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/libksba: SRC_URI changed from "https://www.gnupg.org/ftp/gcrypt/libksba/libksba-1.8.1.tar.bz2 file://ksba-add-pkgconfig-support.patch file://run-ptest" to "https://www.gnupg.org/ftp/gcrypt/libksba/libksba-1.9.2.tar.bz2 file://ksba-add-pkgconfig-support.patch file://run-ptest"
-packages/x86-64-v3-poky-linux/libksba: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba-dbg: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba/libksba-dbg: PKGSIZE changed from 1461472 to 1575584 (+8%)
-packages/x86-64-v3-poky-linux/libksba/libksba-dbg: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba-dbg: FILELIST: removed "/usr/lib/.debug/libksba.so.8.16.1", added "/usr/lib/.debug/libksba.so.8.17.2"
-packages/x86-64-v3-poky-linux/libksba/libksba-dev: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba/libksba-dev: PKGSIZE changed from 34015 to 37672 (+11%)
-packages/x86-64-v3-poky-linux/libksba/libksba-dev: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba-doc: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba/libksba-doc: PKGSIZE changed from 86622 to 87121 (+1%)
-packages/x86-64-v3-poky-linux/libksba/libksba-doc: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba-locale: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba/libksba-locale: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba-ptest: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba/libksba-ptest: PKGSIZE changed from 225155 to 247488 (+10%)
-packages/x86-64-v3-poky-linux/libksba/libksba-ptest: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba-ptest: FILELIST: added "/usr/lib/libksba/ptest/tests/samples/mldsa65-rfc9881.crt /usr/lib/libksba/ptest/tests/samples/mldsa87-rfc9881.crt /usr/lib/libksba/ptest/tests/samples/mlkem768-np256.pkcs8 /usr/lib/libksba/ptest/tests/samples/mlkem768-np256.crt"
-packages/x86-64-v3-poky-linux/libksba/libksba-src: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba/libksba-src: PKGSIZE changed from 1013977 to 1092909 (+8%)
-packages/x86-64-v3-poky-linux/libksba/libksba-src: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba-src: FILELIST: directory renamed /usr/src/debug/libksba/1.8.1/tests -> /usr/src/debug/libksba/1.9.2/tests, removed "/usr/src/debug/libksba/1.8.1/src/keyinfo.h /usr/src/debug/libksba/1.8.1/src/certreq.h /usr/src/debug/libksba/1.8.1/src/convert.h /usr/src/debug/libksba/1.8.1/src/ksba.h /usr/src/debug/libksba/1.8.1/src/ber-decoder.h /usr/src/debug/libksba/1.8.1/src/certreq.c /usr/src/debug/libksba/1.8.1/src/der-encoder.h /usr/src/debug/libksba/1.8.1/src/keyinfo.c /usr/src/debug/libksba/1.8.1/src/reader.h /usr/src/debug/libksba/1.8.1/src/ber-decoder.c /usr/src/debug/libksba/1.8.1/src/der-encoder.c /usr/src/debug/libksba/1.8.1/src/reader.c /usr/src/debug/libksba/1.8.1/src/version.c /usr/src/debug/libksba/1.8.1/src/asn1-func.h /usr/src/debug/libksba/1.8.1/src/writer.c /usr/src/debug/libksba/1.8.1/src/util.h /usr/src/debug/libksba/1.8.1/src/util.c /usr/src/debug/libksba/1.8.1/src/asn1-func.c /usr/src/debug/libksba/1.8.1/src/writer.h /usr/src/deb
- ug/libksba/1.8.1/src/dn.c /usr/src/debug/libksba/1.8.1/src/asn1-tables.c /usr/src/debug/libksba/1.8.1/src/stringbuf.h /usr/src/debug/libksba/1.8.1/src/asn1-func2.c /usr/src/debug/libksba/1.8.1/src/time.c /usr/src/debug/libksba/1.8.1/src/cms-parser.c /usr/src/debug/libksba/1.8.1/src/crl.h /usr/src/debug/libksba/1.8.1/src/name.c /usr/src/debug/libksba/1.8.1/src/asn1-parse.c /usr/src/debug/libksba/1.8.1/src/asn1-constants.h /usr/src/debug/libksba/1.8.1/src/crl.c /usr/src/debug/libksba/1.8.1/src/sexp-parse.h /usr/src/debug/libksba/1.8.1/src/visibility.c /usr/src/debug/libksba/1.8.1/src/der-builder.h /usr/src/debug/libksba/1.8.1/src/cms.h /usr/src/debug/libksba/1.8.1/src/ber-help.c /usr/src/debug/libksba/1.8.1/src/oid.c /usr/src/debug/libksba/1.8.1/src/ber-help.h /usr/src/debug/libksba/1.8.1/src/cms.c /usr/src/debug/libksba/1.8.1/src/der-builder.c /usr/src/debug/libksba/1.8.1/src/ocsp.h /usr/src/debug/libksba/1.8.1/src/cert.c /usr/src/debug/libksba/1.8.1/src/ocsp.c /usr/src/debug/libksba
- /1.8.1/src/cert.h", added "/usr/src/debug/libksba/1.9.2/src/ksba.h /usr/src/debug/libksba/1.9.2/src/certreq.h /usr/src/debug/libksba/1.9.2/src/convert.h /usr/src/debug/libksba/1.9.2/src/keyinfo.h /usr/src/debug/libksba/1.9.2/src/ber-decoder.h /usr/src/debug/libksba/1.9.2/src/certreq.c /usr/src/debug/libksba/1.9.2/src/der-encoder.h /usr/src/debug/libksba/1.9.2/src/keyinfo.c /usr/src/debug/libksba/1.9.2/src/reader.h /usr/src/debug/libksba/1.9.2/src/ber-decoder.c /usr/src/debug/libksba/1.9.2/src/der-encoder.c /usr/src/debug/libksba/1.9.2/src/reader.c /usr/src/debug/libksba/1.9.2/src/version.c /usr/src/debug/libksba/1.9.2/src/asn1-func.h /usr/src/debug/libksba/1.9.2/src/writer.c /usr/src/debug/libksba/1.9.2/src/util.h /usr/src/debug/libksba/1.9.2/src/util.c /usr/src/debug/libksba/1.9.2/src/asn1-func.c /usr/src/debug/libksba/1.9.2/src/der-builder.h /usr/src/debug/libksba/1.9.2/src/dn.c /usr/src/debug/libksba/1.9.2/src/asn1-tables.c /usr/src/debug/libksba/1.9.2/src/stringbuf.h /usr/src/de
- bug/libksba/1.9.2/src/asn1-func2.c /usr/src/debug/libksba/1.9.2/src/time.c /usr/src/debug/libksba/1.9.2/src/cms-parser.c /usr/src/debug/libksba/1.9.2/src/crl.h /usr/src/debug/libksba/1.9.2/src/der-parser.c /usr/src/debug/libksba/1.9.2/src/name.c /usr/src/debug/libksba/1.9.2/src/asn1-parse.c /usr/src/debug/libksba/1.9.2/src/asn1-constants.h /usr/src/debug/libksba/1.9.2/src/crl.c /usr/src/debug/libksba/1.9.2/src/der-parser.h /usr/src/debug/libksba/1.9.2/src/sexp-parse.h /usr/src/debug/libksba/1.9.2/src/visibility.c /usr/src/debug/libksba/1.9.2/src/writer.h /usr/src/debug/libksba/1.9.2/src/cms.h /usr/src/debug/libksba/1.9.2/src/ber-help.c /usr/src/debug/libksba/1.9.2/src/oid.c /usr/src/debug/libksba/1.9.2/src/ber-help.h /usr/src/debug/libksba/1.9.2/src/cms.c /usr/src/debug/libksba/1.9.2/src/der-builder.c /usr/src/debug/libksba/1.9.2/src/ocsp.h /usr/src/debug/libksba/1.9.2/src/cert.c /usr/src/debug/libksba/1.9.2/src/ocsp.c /usr/src/debug/libksba/1.9.2/src/cert.h"
-packages/x86-64-v3-poky-linux/libksba/libksba-staticdev: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba/libksba-staticdev: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba: PKGV changed from 1.8.1 [default] to 1.9.2 [default]
-packages/x86-64-v3-poky-linux/libksba/libksba: PKGSIZE changed from 317529 to 346201 (+9%)
-packages/x86-64-v3-poky-linux/libksba/libksba: PV changed from "1.8.1" to "1.9.2"
-packages/x86-64-v3-poky-linux/libksba/libksba: FILELIST: removed "/usr/lib/libksba.so.8.16.1", added "/usr/lib/libksba.so.8.17.2"
-Changes to packages/x86-64-v3-poky-linux/libksba (sysroot):
-  /usr/lib/libksba.so.8 changed symlink target from libksba.so.8.16.1 to libksba.so.8.17.2
-  /usr/lib/libksba.so changed symlink target from libksba.so.8.16.1 to libksba.so.8.17.2
-  /usr/lib/libksba.so.8.16.1 moved to /usr/lib/libksba.so.8.17.2
+packages/x86-64-v3-poky-linux/python3-hypothesis: SRC_URI changed from "https://files.pythonhosted.org/packages/source/h/hypothesis/hypothesis-6.170.12.tar.gz crate://crates.io/cfg-if/1.0.4 crate://crates.io/crunchy/0.2.4 crate://crates.io/getrandom/0.3.4 crate://crates.io/half/2.7.1 crate://crates.io/heck/0.5.0 crate://crates.io/libc/0.2.186 crate://crates.io/once_cell/1.21.4 crate://crates.io/portable-atomic/1.13.1 crate://crates.io/ppv-lite86/0.2.21 crate://crates.io/proc-macro2/1.0.106 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.46 crate://crates.io/r-efi/5.3.0 crate://crates.io/rand/0.9.4 crate://crates.io/rand_chacha/0.9.0 crate://crates.io/rand_core/0.9.5 crate://crates.io/syn/2.0.118 crate://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/unicode-ident/1.0.24 crate://crates.io
+ /wasip2/1.0.4+wasi-0.2.12 crate://crates.io/wit-bindgen/0.57.1 crate://crates.io/zerocopy/0.8.53 crate://crates.io/zerocopy-derive/0.8.53 file://test_binary_search.py file://test_rle.py" to "https://files.pythonhosted.org/packages/source/h/hypothesis/hypothesis-6.170.35.tar.gz crate://crates.io/cfg-if/1.0.4 crate://crates.io/crunchy/0.2.4 crate://crates.io/getrandom/0.3.4 crate://crates.io/half/2.7.1 crate://crates.io/heck/0.5.0 crate://crates.io/libc/0.2.186 crate://crates.io/once_cell/1.21.4 crate://crates.io/portable-atomic/1.13.1 crate://crates.io/ppv-lite86/0.2.21 crate://crates.io/proc-macro2/1.0.106 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.46 crate://crates.io/r-efi/5.3.0 crate://crates.io/rand/0.9.4 crate://crates.io/rand_chacha/0.9.0 crate://crates.io/rand_core/0.9.5 crate://crates.io/syn/2.0.118 crat
+ e://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/unicode-ident/1.0.24 crate://crates.io/wasip2/1.0.4+wasi-0.2.12 crate://crates.io/wit-bindgen/0.57.1 crate://crates.io/zerocopy/0.8.53 crate://crates.io/zerocopy-derive/0.8.53 file://test_binary_search.py file://test_rle.py"
+packages/x86-64-v3-poky-linux/python3-hypothesis: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis: PV changed from "6.170.12" to "6.170.35"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PKGSIZE changed from 120056 to 120048 (-0%)
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PV changed from "6.170.12" to "6.170.35"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dev: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dev: PV changed from "6.170.12" to "6.170.35"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-doc: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-doc: PV changed from "6.170.12" to "6.170.35"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-locale: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-locale: PV changed from "6.170.12" to "6.170.35"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-ptest: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-ptest: PV changed from "6.170.12" to "6.170.35"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-src: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-src: PV changed from "6.170.12" to "6.170.35"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-staticdev: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-staticdev: PV changed from "6.170.12" to "6.170.35"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGV changed from 6.170.12 [default] to 6.170.35 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: FILELIST: directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info -> /usr/lib/python3.15/site-packages/hypothesis-6.170.35.dist-info, directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info/licenses -> /usr/lib/python3.15/site-packages/hypothesis-6.170.35.dist-info/licenses
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGSIZE changed from 4715332 to 4742181 (+1%)
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PV changed from "6.170.12" to "6.170.35"
+Changes to packages/x86-64-v3-poky-linux/python3-hypothesis (sysroot):
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.12.dist-info moved to /usr/lib/python3.15/site-packages/hypothesis-6.170.35.dist-info
 
---===============8015126742152423888==
+--===============0414232180135564196==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-libksba-upgrade-1.8.1-1.9.2.patch"
+ filename="0001-python3-hypothesis-upgrade-6.170.12-6.170.35.patch"
 
-RnJvbSAwNDIyMzU5ZDVjYWI4MGZjNTEzMTk1ZDg0YmNlMGQ4OGJiNTkyNGFlIE1vbiBTZXAgMTcg
+RnJvbSAyMmVkM2I2MWYzNTMyYjEwNDViZGYxMjNkODU4MjljZTUwYjc4OGNiIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgOSBEZWMgMjAyNiAwNTo1MzoxMSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGxp
-YmtzYmE6IHVwZ3JhZGUgMS44LjEgLT4gMS45LjIKClJlbGVhc2UgMS45LjIuClJlamVjdCBDUkxz
-IHdpdGggYW4gZW1wdHkgcmV2b2tlZENlcnRpZmljYXRlcyBzZXF1ZW5jZS4KUHJvcGFnYXRlIGFu
-IGVycm9yIG9mIF9rc2JhX2FzbnRpbWVfdG9faXNvIGNvcnJlY3RseS4KRml4IHBvc3NpYmxlIF9r
-c2JhX2FzbnRpbWVfdG9faXNvIG91dC1vZi1ib3VuZHMgcmVhZC4KRml4IF9rc2JhX2FzbnRpbWVf
-dG9faXNvIGZvciBHZW5lcmFsaXplZFRpbWUuClJlbGVhc2UgMS45LjEuCnczMjogRml4IGRlYnVn
-IGZvcm1hdCBzdHJpbmdzLiAgRml4IHR5cG8gaW4gbGlia3NiYS5kZWYuClJlbGVhc2UgMS45LjAu
-CkFkZCBzdXBwb3J0IHRvIGNyZWF0ZSBhIGNvbXBvc2l0ZSBNTC1LRU0gY2VydGlmaWNhdGUuCkFk
-ZCBhIHNhbXBsZSBjZXJ0aWZpY2F0ZSBmb3IgQ29tcG9zaXRlIE1MLUtFTS4KQWRkIGZsYWdzIHRv
-IEVkMjU1MTkgYW5kIEN1cnZlMjU1MTkgcHVibGljIGtleXMuCkZpeCBhcHBlbmRfdWNzMl92YWx1
-ZS4KU3VwcG9ydCB3cml0aW5nIGNvbXBvc2l0ZSBNTC1LRU0gZW5yeXB0ZWQgZGF0YS4KTWFrZSB0
-aGUgbmV3IEROIHBhcnNlciB1c2FibGUgZm9yIG5vbi1zdGFuZGFsb25lIEROcy4KSW1wcm92ZSB0
-aGUgRE4gcGFyc2VyLgpOZXcgZnVuY3Rpb24ga3NiYV9wYXJzZXJfZ2V0X3RhZy4KTWlub3IgY29k
-ZSByZWZhY3RvcmluZyBmb3IgdGhlIEROIHBhcnNlci4KRml4IGdldHRpbmcgY29tcG9zaXRlIE1M
-LUtFTSBrZXlpbmZvLgpGaXggYW4gYXNzZXJ0aW9uIGZhaWx1cmUgaW4gcGFyc2luZyBhbiBPQ1NQ
-IHJlc3BvbnNlLgpOZXcgZnVuY3Rpb24ga3NiYV9jbXNfdmVyYm9zaXR5LgpOZXcgQVBJIGtzYmFf
-Y21zX2dldF9yZWNwX2lkZW50IGFuZCBzdXBwb3J0IGNvbXBvc2l0ZSBNTC1LRU0uCkFkZCBuZXcg
-aGVscGVyIGZ1bmN0aW9ucyBhbmQgcmVwbGFjZSBzb21lIGNvZGUuCk5ldyBzZXQgb2YgcHVibGlj
-IGZ1bmN0aW9ucyB0byBwYXJzZSBERVIgZGF0YS4KQWxsb3cgTUwtRFNBIENNUyBzaWduYXR1cmUg
-Y3JlYXRpb24uCkFkZCBzdXBwb3J0IE1MLURTQSBhcyBzcGVjaWZpZWQgYnkgUkZDLTk4ODEuCkZp
-eCBfa3NiYV9hc25fZXhwYW5kX3RyZWUgd2l0aCBjYWNoZSB0YWJsZS4KRml4IGNsZWFudXAgd2l0
-aCByZWxlYXNlX29jc3BfZXh0ZW5zaW9ucy4KRml4IGF0dHJpYnV0ZSB0byBzdHJpbmcgZm9yIFVD
-UzQgYW5kIFVDUzIuCkZpeCBhdHRyaWJ1dGUgdG8gc3RyaW5nIE9PQiBmb3IgVUNTMiBhbmQgVUNT
-NC4KRml4IGF0dHJpYnV0ZSB0byBzdHJpbmcgZm9yIFVDUzIgYW5kIFVDUzQgZm9yIGEgc3BhY2Ug
-YXQgdGhlIGVuZC4KRml4IGF0dHJpYnV0ZSB0byBzdHJpbmcgZm9yIGVzY2FwaW5nIGEgc3BhY2Ug
-YXQgdGhlIGVuZC4KYnVpbGQ6IFVzZSBARkdSRVBAIGJ5IGNvbmZpZ3VyZSBmb3Iga3NiYS1jb25m
-aWcuCi0tLQogLi4uL2xpYmtzYmEvbGlia3NiYS9rc2JhLWFkZC1wa2djb25maWctc3VwcG9ydC5w
-YXRjaCAgICAgICAgICAgIHwgMiArLQogLi4uL2xpYmtzYmEve2xpYmtzYmFfMS44LjEuYmIgPT4g
-bGlia3NiYV8xLjkuMi5iYn0gICAgICAgICAgICAgIHwgMiArLQogMiBmaWxlcyBjaGFuZ2VkLCAy
-IGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLXN1cHBv
-cnQvbGlia3NiYS97bGlia3NiYV8xLjguMS5iYiA9PiBsaWJrc2JhXzEuOS4yLmJifSAoOTUlKQoK
-ZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmtzYmEvbGlia3NiYS9rc2JhLWFk
-ZC1wa2djb25maWctc3VwcG9ydC5wYXRjaCBiL21ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmtzYmEv
-bGlia3NiYS9rc2JhLWFkZC1wa2djb25maWctc3VwcG9ydC5wYXRjaAppbmRleCAxYmExOWU1Yzc1
-Li42N2M4NjRjMTAxIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtc3VwcG9ydC9saWJrc2JhL2xp
-YmtzYmEva3NiYS1hZGQtcGtnY29uZmlnLXN1cHBvcnQucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVz
-LXN1cHBvcnQvbGlia3NiYS9saWJrc2JhL2tzYmEtYWRkLXBrZ2NvbmZpZy1zdXBwb3J0LnBhdGNo
-CkBAIC0xLDQgKzEsNCBAQAotRnJvbSAxZDFmZWVjNzFlMzY0YWJhMWZlOWUyNjA4ZjQyMmU4OTcw
-YmQ5ZTllIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSA5NmZmZTYxMmFkZjhhNGM2MzJh
-OWJmODNiMzNkYjlhNWI5MzhiNGY0IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogQ2hl
-biBRaSA8UWkuQ2hlbkB3aW5kcml2ZXIuY29tPgogRGF0ZTogTW9uLCAzIERlYyAyMDEyIDE4OjE3
-OjMxICswODAwCiBTdWJqZWN0OiBbUEFUQ0hdIGxpYmtzYmE6IGFkZCBwa2djb25maWcgc3VwcG9y
-dApkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGlia3NiYS9saWJrc2JhXzEuOC4x
-LmJiIGIvbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGlia3NiYS9saWJrc2JhXzEuOS4yLmJiCnNpbWls
-YXJpdHkgaW5kZXggOTUlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmtzYmEv
-bGlia3NiYV8xLjguMS5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLXN1cHBvcnQvbGlia3NiYS9s
-aWJrc2JhXzEuOS4yLmJiCmluZGV4IGNlMDhmZTQ0MjYuLmJmNTA4NGJlOTUgMTAwNjQ0Ci0tLSBh
-L21ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmtzYmEvbGlia3NiYV8xLjguMS5iYgorKysgYi9tZXRh
-L3JlY2lwZXMtc3VwcG9ydC9saWJrc2JhL2xpYmtzYmFfMS45LjIuYmIKQEAgLTI4LDcgKzI4LDcg
-QEAgU1JDX1VSSSA9ICIke0dOVVBHX01JUlJPUn0vJHtCUE59LyR7QlBOfS0ke1BWfS50YXIuYnoy
-IFwKICAgICAgICAgICAgZmlsZTovL3J1bi1wdGVzdCBcCiAgICAgICAgICAgICIKIAotU1JDX1VS
-SVtzaGEyNTZzdW1dID0gImMyZjg0MzkzMDExODI3MjE5YWUxMTcxMzFkYmE4ZTc2ODRjMmJlZDA5
-NjFlZWQxMWIwNjQyYzJhY2JhNDQwYjUiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiYzdlN2NmMGZh
-OGM1NTZiY2Q4MDc1OGJmMmRjODQyYmMwMjNmZDA3NDYxZWE2ODQ3ODkwMjlkYjQyNTJjMTEyMiIK
-IAogZG9fY29uZmlndXJlOnByZXBlbmQgKCkgewogCSMgRWxzZSB0aGVzZSBjb3VsZCBiZSB1c2Vk
-IGluIHByZWZlcmVuY2UgdG8gdGhvc2UgaW4gYWNsb2NhbC1jb3B5Ci0tIAoyLjQ3LjEKCg==
+CkRhdGU6IFdlZCwgOSBEZWMgMjAyNiAwNToxNToyNiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMtaHlwb3RoZXNpczogdXBncmFkZSA2LjE3MC4xMiAtPiA2LjE3MC4zNQoKLS0tCiAuLi5u
+My1oeXBvdGhlc2lzXzYuMTcwLjEyLmJiID0+IHB5dGhvbjMtaHlwb3RoZXNpc182LjE3MC4zNS5i
+Yn0gfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkK
+IHJlbmFtZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLWh5cG90aGVzaXNf
+Ni4xNzAuMTIuYmIgPT4gcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcwLjM1LmJifSAoOTElKQoKZGlm
+ZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lz
+XzYuMTcwLjEyLmJiIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWh5cG90
+aGVzaXNfNi4xNzAuMzUuYmIKc2ltaWxhcml0eSBpbmRleCA5MSUKcmVuYW1lIGZyb20gbWV0YS9y
+ZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWh5cG90aGVzaXNfNi4xNzAuMTIuYmIKcmVu
+YW1lIHRvIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYu
+MTcwLjM1LmJiCmluZGV4IDU2NGIxZDE4NDUuLmQxZmMwNzdiMzEgMTAwNjQ0Ci0tLSBhL21ldGEv
+cmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcwLjEyLmJiCisr
+KyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcw
+LjM1LmJiCkBAIC0xNiw3ICsxNiw3IEBAIFNSQ19VUkkgKz0gIiBcCiAgICAgZmlsZTovL3Rlc3Rf
+cmxlLnB5IFwKICAgICAiCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICI5MmIzNTNkMjFhMDEwYjUw
+YjYzOGM3MzBjZTY3Y2I2MzFjYTc4YTM2OWIxNDZiY2MyOGIzNDg4ZjgzMTM2ZTM1IgorU1JDX1VS
+SVtzaGEyNTZzdW1dID0gImJhNmUxZTEzZDk4ZTNlZWNmMDQ1OTEyNGZmNWE4ZmM0NjYxYmMxNWM5
+YjYyYjFjNTNkZmY2MTk5OTNiMzdlYjkiCiAKIFJERVBFTkRTOiR7UE59ICs9ICIgXAogICAgIHB5
+dGhvbjMtYXR0cnMgXAotLSAKMi40Ny4xCgo=
 
---===============8015126742152423888==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="libksba-changelog.txt"
-
-Release 1.9.2.
-Reject CRLs with an empty revokedCertificates sequence.
-Propagate an error of _ksba_asntime_to_iso correctly.
-Fix possible _ksba_asntime_to_iso out-of-bounds read.
-Fix _ksba_asntime_to_iso for GeneralizedTime.
-Release 1.9.1.
-w32: Fix debug format strings.  Fix typo in libksba.def.
-Release 1.9.0.
-Add support to create a composite ML-KEM certificate.
-Add a sample certificate for Composite ML-KEM.
-Add flags to Ed25519 and Curve25519 public keys.
-Fix append_ucs2_value.
-Support writing composite ML-KEM enrypted data.
-Make the new DN parser usable for non-standalone DNs.
-Improve the DN parser.
-New function ksba_parser_get_tag.
-Minor code refactoring for the DN parser.
-Fix getting composite ML-KEM keyinfo.
-Fix an assertion failure in parsing an OCSP response.
-New function ksba_cms_verbosity.
-New API ksba_cms_get_recp_ident and support composite ML-KEM.
-Add new helper functions and replace some code.
-New set of public functions to parse DER data.
-Allow ML-DSA CMS signature creation.
-Add support ML-DSA as specified by RFC-9881.
-Fix _ksba_asn_expand_tree with cache table.
-Fix cleanup with release_ocsp_extensions.
-Fix attribute to string for UCS4 and UCS2.
-Fix attribute to string OOB for UCS2 and UCS4.
-Fix attribute to string for UCS2 and UCS4 for a space at the end.
-Fix attribute to string for escaping a space at the end.
-build: Use @FGREP@ by configure for ksba-config.
-
---===============8015126742152423888==--
+--===============0414232180135564196==--
