@@ -1,117 +1,90 @@
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.357.1796836143624386262
+Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.710.1796836941185436794
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 09:09:03 -0800
+ Wed, 09 Dec 2026 09:22:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=Ozl/GRj4;
- spf=pass (domain: smile.fr, ip: 209.85.221.50, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48e3b22e971so680802f8f.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 09:09:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796836142; x=1797440942; darn=lists.openembedded.org;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KhPlJBOfTUMWKj51BFUJTQb0GxYDSDGnUiSot/S3OSU=;
-        b=Ozl/GRj4T2kODNAPg2nRGqJ32YwAyff2oo4Hvo2MroZIPduW4+5qTgu5SZ4BYc3tqY
-         jgiTjLr59VhVTSCuDTdjz6JVj2Jif25rw0LHZHAiZ5ZrDrVGwbp/F/qUcjL4v8YPB3qY
-         cCxJXVk99aERCJMbPTThID1z56jTvlGwUCO2RGI4+1LWWrGuhiPv8UV9UhrvyMKJJNfF
-         wGifnkDu6qnbh7FIPZebgrL/GZqMMndwmFYlfZKGxAIkqX/6dDFv9XzRjHMU0QhkGJE0
-         9z6k6bROVm2jBJf/jnEKifmAzpsJtkgjyeAr4sh97UJv+dwsGGk4URy8Tu6ATVN2+oIp
-         oPNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796836142; x=1797440942;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KhPlJBOfTUMWKj51BFUJTQb0GxYDSDGnUiSot/S3OSU=;
-        b=p4Wvk0Vu4NAYoyY+IVpl8S2ahvxAPQRbteqqd37j5nkbR7/gA8hDwl7UlXC8lIx+rI
-         /b2e7aZoTZfjtO0DdTpSLe2X84+l4zpxJsEN6K4qJdJJgxiCirRc2+UIvQokzPlrXanT
-         SssrXUPfXJGIU8hUbX/jk3vf2Iex0eSiapQ/Qrv1NPK2iAOzfa+PjdkfoJ5mI936L9qz
-         cxNpzXe4VqWXr2fyFNUXzdpp45aka+0S6ieCOlOs214Ec0qE7Vb0BXgq2IlsG66cjCMY
-         nzdkaBFZ5vcNOdxIkSUyEnKpLsEex0nZVtCxTW03b8402j/j1iEZ93EuYtgcSjecxyoa
-         Wj9A==
-X-Forwarded-Encrypted: i=1; AL+hErEfh+Vxq4VtNXjXJGD3fx7TNxLJ3zJw5UD7ftU4FrnHubE3FERuqwiy8U4XCEgurE04uMQVfvE4o7mKdUtaGKDWPQ==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uGvWOmqBJNpnqbM9BYu1NN1fANGja3tG7n4EQ70AAPVEDwvaQTQ
-	AQHJBOJT8IVN86hr5kG5SazsFdyxCxN8cKltp+bFktpSpN94nAHKyXpbM9U2LqtI5yo=
-X-Gm-Gg: AZFdTZcc2cX5yL2NWi4WqEZvTtlAHIhWN4aJ3I4Cr85eAeY7w7ebCgkimLeuCEujAMD
-	OSS8jhdoL1gShBEKtRQg5KpWxNFy0CZFCbPsMWWdhm4oKK3hhCDcfqP/4H73+YSy0JjqxHYewAz
-	XcHim/pbljSRy1lGOzbRH3vkpROswiAXK+UJGrxlIYoboc8IeKWfDhjOxic2vFPqOVWYVkqWswK
-	lzeA8wsvd7HY+nYrI0vj9gizuzHDUXbljBGwuV7PZxl8nswsOcEqA1pEFKSgpw+d3NZeUag5qwc
-	ffjECxG11cI9L/3Njr5kCtVcoOgKoCLjQfgE6XkY31fOD853HkQ3aALcRlSCnp7NlLiwc8NVVYA
-	vPOu9zrS9tBWAR3W3LMNphcYvY1RFkqHThx++ci4gcALwyLDpFc7LhJXa9JrNfKfhht/GHcU3Y5
-	pFJGeNtNzJElTkTYCENbFh9Kjij+1W51x2mhvbHzj0az/ecG8Fe7KxtlsvVYtJgd8W71IFqrFq3
-	JccNEH/stCYzJD7SRky3iMw9TwUzipQTXFzzcRh2uptILdEsMH3My6n5uXqjYkc4z5bd92nIxfg
-	14ZvlBKmCWYEUUg9UC8WfVUIXQdADHcCw/Tgyyef0901qnw1dNYjSDpTdQevm6HEzzkaQO0OvJR
-	YFNj4UOlwY7l1mA==
-X-Received: by 2002:a5d:5955:0:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4e0453c7307mr3905568f8f.15.1796836142150;
-        Wed, 09 Dec 2026 09:09:02 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a02-8440-b507-4b4b-373a-d9dc-7fd6-059c.rev.sfr.net. [2a02:8440:b507:4b4b:373a:d9dc:7fd6:59c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5d60sm7987622f8f.16.2026.12.09.09.09.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 09:09:01 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 18:09:00 +0100
-Message-Id: <DNGD93IE6XCE.2W6AVKBMOUCPH@smile.fr>
-To: <mark.hatle@kernel.crashing.org>, <peter.marko@siemens.com>,
- <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core] [wrynose][PATCH 2/9] gstreamer1.0*: upgrade 1.28.5 ->
- 1.28.9
-From: "Yoann Congal" <yoann.congal@smile.fr>
-X-Mailer: aerc 0.20.0
-References: <20261115213944.1653468-1-peter.marko@siemens.com>
- <20261115213944.1653468-2-peter.marko@siemens.com>
- <3adfa669-218a-4871-be9b-72ec115b5458@kernel.crashing.org>
-In-Reply-To: <3adfa669-218a-4871-be9b-72ec115b5458@kernel.crashing.org>
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=Fd8J7X4e;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.226, mailfrom: fm-256628-2026120917221710c068eac400020787-irz7mw@rts-flowmailer.siemens.com)
+Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 2026120917221710c068eac400020787
+        for <openembedded-core@lists.openembedded.org>;
+        Wed, 09 Dec 2026 18:22:18 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=D5N/IH+KTSXpA02E32ZSemW4mnqZ5/QX6zcSeGhtE58=;
+ b=Fd8J7X4eVOFvpTMHFxlwmntejWTEnaULTXDGlT4UdsdFI3b98Q+I7SbYbe95O3qjgPk+d0
+ l9LpR1gsM/niXvQp62iDo+94Rdu2aX+BXkQ9/u2czUBTYcO1y/7WXq5r8wNVh1dclzLzhi5t
+ vEB9YuJT+6RD0OXx9khTawCHqdK8AFBMufZeVnABb50Kv/CfWp2J5rMwnkWH4DVcYj+az89s
+ UQitKNBIpPpDLi3xsY7yQAQLVPPAPvKKNsTZvNL6wGUsyVmZmvIzgvAIdvpZlkgGICH/JnS7
+ Npj2C9LIBm1h/lqUZ6zB1k4so/sjGObPQ07nfDzSHTzTO75v48go4EeQ==;
+From: Peter Marko <peter.marko@siemens.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [PATCH] curl: upgrade 8.23.0 -> 8.24.0
+Date: Wed,  9 Dec 2026 18:22:13 +0100
+Message-ID: <20261209172213.1386359-1-peter.marko@siemens.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 17:09:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252396
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 17:22:24 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252397
+Content-Type: text/plain; charset="utf-8"
 
-On Wed Dec 9, 2026 at 5:59 PM CET, Mark Hatle via openembedded-core wrote:
-> I see wrynose is still on 1.28.5, but I don't see any follow up to this.
->
-> Is there a reason we've not updated yet, or is this in progress somewhere=
-?
+From: Peter Marko <peter.marko@siemens.com>
 
-Progress somewhere: I had to review the blacksail equivalent first. It shou=
-ld
-be part of the review series I'll send shortly.
+Changes:
+* NTLM: drop support
+* openssl: remove the common name fallback
+* removed local crypto implementations
 
-After that, I expect this wrynose upgrade to merge next week.
+Security fixes:
+* CVE-2026-125700: borrowed header list duphandle
+* CVE-2026-125701: HTTP/2 proxy CONNECT leaks auth to HTTP/3 origin
+* CVE-2026-124335: schannel refcount UAF
+* CVE-2026-124334: SCP upload failure ignored
+* CVE-2026-124333: pinning bypass with TLS early data
+* CVE-2026-124332: Schannel user-specified TLS 1.3 is ignored in old Windows
+* CVE-2026-115529: Schannel TLS auto client session resumption
+* CVE-2026-115528: wolfSSL TLS connect without cert
+* CVE-2026-111951: curl -OJ truncate without filename
+* CVE-2026-111954: upload reader failed redirect UAF
+* CVE-2026-111953: GnuTLS SecTrust OCSP staple bypass
+* CVE-2026-111952: OpenSSL provider use-after-free again
+* CVE-2026-111484: OpenSSL with SecTrust accepts bad OCSP staples
+* CVE-2026-111950: TLS session cache diff scheme reuse
+* CVE-2026-111878: OpenSSL provider UAF on TLS shutdown
+* CVE-2026-111483: GnuTLS accepts non-successful OCSP staple
+* CVE-2026-111482: libssh2 known hosts prefix match
+* CVE-2026-111481: server-set cookie still aborts cookie jar load
+* CVE-2026-111480: pause UAF from within callback
 
-Regards,
+Release links: [1]
+Release blog: [2]
 
->
-> --Mark
->
-> On 11/15/26 3:39 PM, Peter Marko via openembedded-core wrote:
->> From: Peter Marko <peter.marko@siemens.com>
->>=20
->> Copy current master state to wrynose (only update hashes and refresh
->> patches).
->> Reason is that for some AUH updates each recipe alone instead of doing a
->> single commit for all parts. That would be 42 commits to pick.
->>=20
->> Release notes:
->> * https://gstreamer.freedesktop.org/releases/1.28/#1.28.6
->>    * CVE-2026-73433, CVE-2026-73434, CVE-2026-73471, CVE-2026-73472,
->>      CVE-2026-73473, CVE-2026-17072, CVE-2026-19389, CVE-2026-18649,
->>      CVE-2026-19387
->> * https://gstreamer.freedesktop.org/releases/1.28/#1.28.7
->>    * CVE-2026-88914, CVE-2026-85150
->> * https://gstreamer.freedesktop.org/releases/1.28/#1.28.8
->>    * CVE-2026-86476, CVE-2026-112214, CVE-2026-111183, CVE-2026-116612
->> * https://gstreamer.freedesktop.org/releases/1.28/#1.28.9
->>    * CVE-2026-121601, CVE-2026-121611, CVE-2026-119610, CVE-2026-116611,
->>      CVE-2026-121629, CVE-2026-100231 and 3 pending CVE requests
->>=20
->> Signed-off-by: Peter Marko <peter.marko@siemens.com>
+[1] https://github.com/curl/curl/releases/tag/curl-8_24_0
+[2] https://daniel.haxx.se/blog/2026/12/09/curl-8-24-0/
 
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
+---
+ meta/recipes-support/curl/{curl_8.23.0.bb => curl_8.24.0.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-support/curl/{curl_8.23.0.bb => curl_8.24.0.bb} (98%)
 
---=20
-Yoann Congal
-Smile ECS
-
+diff --git a/meta/recipes-support/curl/curl_8.23.0.bb b/meta/recipes-support/curl/curl_8.24.0.bb
+similarity index 98%
+rename from meta/recipes-support/curl/curl_8.23.0.bb
+rename to meta/recipes-support/curl/curl_8.24.0.bb
+index ad0ad408a16..d83de7f8de5 100644
+--- a/meta/recipes-support/curl/curl_8.23.0.bb
++++ b/meta/recipes-support/curl/curl_8.24.0.bb
+@@ -20,7 +20,7 @@ SRC_URI:append:class-nativesdk = " \
+     file://environment.d-curl.sh \
+ "
+ 
+-SRC_URI[sha256sum] = "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5"
++SRC_URI[sha256sum] = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+ 
+ # Curl has used many names over the years...
+ CVE_PRODUCT = "haxx:curl haxx:libcurl curl:curl curl:libcurl libcurl:libcurl daniel_stenberg:curl"
