@@ -1,51 +1,51 @@
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8395.1796855585273712268
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8330.1796855585634853994
  for <openembedded-core@lists.openembedded.org>;
  Wed, 09 Dec 2026 14:33:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=B6PVA3Wz;
- spf=pass (domain: smile.fr, ip: 209.85.128.44, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso14069215e9.3
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=PPEfD+2E;
+ spf=pass (domain: smile.fr, ip: 209.85.128.52, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso383985e9.3
         for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=smile.fr; s=google2; t=1796855584; x=1797460384; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=VySkrMkWwyjMT8UbMVhBI2AjQ6UMYEMcNDGQDFI0ds8=;
-        b=B6PVA3WzH9IlEUX1myVUYe0sAknIdcRp4/CnavgVFa0e/mqR7Iq/p7Y456ZlpX4viL
-         1axQumxCVsHXiDCUeanXCqdprjOjlcl6vPGkxaWXVMgcaZyaeNfMd8jCSg8fsLW+gKJI
-         FM4zh8REgNJpqoqRXw13s+P0dWkdLqUbKXERjkOgIq0vKr+Yb/iPnj4+W2ep7XdrVmL/
-         cYPYKRZHBAvJxCBDNrFWLVEaNh6IEwbiEhiq8k0AiT8RkSYjg8ayKkMWZfEXNW1VgKRw
-         r5AZ71feJiwG5Og8DHHKxkeSAe3BJ189dRpcDiJeljD8g71+QorGeS+ps+wZjDT+hih1
-         heKw==
+        bh=JdYQjnO/RgUX89/dL3rxy8Khi2xDvLjeeJgVc86+wMQ=;
+        b=PPEfD+2EZ607+IC263JNcZQS9Ec3hyDUawAxN+zhomsMZ1XOf2N+2Q8wSda1A3ecKb
+         my0mXLjhhDzsBer6J8KNR9xBC1PqVKInsnPpDAoG6aPw7kB+8b72TTRLEewLEBDj8WlA
+         JnDbfWw/WZqQAUL8Etnhv3FjIMB+XQS2UFNEQ4Hc5NqaiIYKPmv75H7PDZ0f9t8EoSxU
+         aApAmjdEuAYQpxWqxr9DAMA21YiXUAcj7bsmUeYIkSJ/B4yXGMFmumXnf4bjLopB6im5
+         LL4sucJmMuPCkwgGOeyPmt0AsXvr38M/2f629Hha29AqPvH7r5FFKRFQ6WPsaeYBzuqk
+         fKEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796855584; x=1797460384;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=VySkrMkWwyjMT8UbMVhBI2AjQ6UMYEMcNDGQDFI0ds8=;
-        b=t7entj7GKAPuroOVwMepq0i+7nP9YjCIeA2vC8zkF1gF6wDuBCBitBWwmR1nVt/y2S
-         AlIH0RJbhBThiA1IVcDvdFMOuMsbxSCKx5YMxRc3GNKFym9zTAu1L66VejrvO9PVHwQR
-         UYyHAyVTKN/LDDHxOZbDq40BxGHLdNp1XSUpuwKIYI9n4rzoWPgmKgcKRuMhmDHUvToJ
-         phlCDUHRBSd0r5uQnUrGvRF5hv82T+b44EsyfvoZ1Pw+ZXYvkq+gG3i4fjA1id7Covdx
-         zQtjT25yBu3Mk3G3QWGvs+FLFDh6Mvtlmk8NcipAgjtZ8xL61+1Z95jejZvRdTshR93L
-         UtAg==
-X-Gm-Message-State: APuU4Z9mljC6pj4CvPex2S1c83WSUVCXttikQfGsJKe6QGtq4yJGPfIF
-	d3m4KB+r6NSkCZ4e3VGCxz5P7B/TLuLSjZ4D+sEb+iO+PBQUBQsNLB6ZtnCsp4t0q2R7Womyrgr
-	/UOOtScg=
-X-Gm-Gg: AZFdTZcR5KGMaGfCREykw++HPqEbfeNgkYdiUHwvZbl99k5TCAbJw8E5a9FiFwgtCcf
-	ui6O3JbwsIrfLyoHlCtpRj5MGVpGt/m09T+Y2YeuLOGjg3iAdq4zgqRu7Jk4bS8xKXuH+JMPMOK
-	xb2c0k/rG8WcNj10T+aDQHk8cVmgiGJ2sKxNb3Zqij0YxLoenvH2asL/D8+nemRvwvcGvonlHK5
-	o+jeV9xBcRvueS76gm9zr1M3QgHkoSGD6uoXoNYFo2El+7x3OBN7YUjuAhp4B91Z+dhMuFoM0S3
-	nTg553gB1zd9oci+d2lzloA8KGy4XHfnNirYl8ldOfZAoVDcOOlnqyVxJzVr7n13qZgEIhCyloG
-	VVtKF8DTwaQ1U/8UdsYnN5Ke1U/3sSudlapz9mZcjoez7wE5FgRZFCXne/IkuZW/CIq3L4m0wgk
-	MpI+nAjXW55E0BWL4JF1u7stDIr4By7uAWwF0JDleIr9BL43TDKFDmlc8iVnsLyDatZdizcvhmj
-	feB13VUz4v8992RS/hEgT36mwlw0eUZTTqJFmIGnW2HftMiqYDv18PKvEAlR5M/Fm62voTXx5g7
-	tGnl103S7dLlnOoXNT+fWWOSeGr1aEObg6jRw5eDynrpBkaFGuiYy2vxmP4NGOr0CJ7TjXrlKHj
-	kNRAJ+rAVf39SNNOrZv9jESl55kQ9Dl8/5SC8s2c6iyy7WasmEw==
-X-Received: by 2002:a05:600c:698c:b0:4bb:ef0d:80ea with SMTP id 5b1f17b1804b1-4bc0ed14adcmr73783705e9.8.1796855583780;
-        Wed, 09 Dec 2026 14:33:03 -0800 (PST)
+        bh=JdYQjnO/RgUX89/dL3rxy8Khi2xDvLjeeJgVc86+wMQ=;
+        b=NtY5lhZyMZp0FUNuWAtOarwb6RyihO1PEmzT539HK3rAf9nqsEj4EEQd9tHwGkmRU+
+         EE12f+wnyavUP5xygqCUZ85h737emY9DgDoFpi+TvzI8femy9Y5vQ3UalLTHxe7QqdRb
+         4Qz59col4iaF7jgb6OD2Di8oIZtLm91WDlCXxirmuvlKGTK/E/PL/skr9atVdLgOMOHV
+         VPgK5/J8zEohqwgCnyHZaVcpPTI2SuKsO9vrO2qkDP0FBVOus752KiHx/9tOuKGfQoZM
+         2SDt86hgaFS/DtbkcnlD9d62FlhO447ev5suPNZ2I89XKelVdxvQnB6Hz+z0tXTxTxIx
+         clJQ==
+X-Gm-Message-State: APuU4Z+KeqQa+nnWIARgohYKo53UFBWpINtSg85sCDlUi59RD/CpHt4I
+	ERXAE+NFvO3H2m2IzLCh2GGASMNSlJ9CdmC1utqkGDIeb3AzDuhxkKONe5j0GHi1aaIAt057CNx
+	uqqi7nEI=
+X-Gm-Gg: AZFdTZd9aUF9WwNd/WtpACjq7kiMBwiN55P0XEISLVwMG4qfAexyxyVx8Lr2jqgK4Br
+	qHsVaR3GimvngOiz1/yqcyjdKQ/PtFq5TjUU2cHZV9bPvG0V5mgC2GVqPcY4+hgyNgnFcWhs9a4
+	cctzQgMwshIxULN0HMgcVlTNx7iMFnjx5l3RpklTvRFxTZdf0Cjos0Bbggu9fq4Z0LYaBzOYgYF
+	GsRRTOSx27hGVjstTIOjlpqaQQWxm4CZDEyRH/DTW8Mwg3t66pXh59wevZzl78LUSgHjTBke/jU
+	uLYfnOmqpu0Sal81TYxOhKgkARC2yRhyPvSTcYz7oo95yZZUkWIc0Btc+i2D4b1FGtyo0oCz4d6
+	4yQMsPfmzGYlBM6Ib2k6lYQubJp0utakct9vczuFlIxYFbmZI/AcoMOiQggSNGDxeoFdhnnBwyk
+	qPAu5meglSObiBy3uIGfDslh/RuwkBb4EWZA+ukv0KqIMYpyE2zB2WqGnMpC4i6CGzDZUKN1Irl
+	l+M3c4br+dRzjoiVYV8R5a1wP1oV4o4mVanrnKuoPZ8zJNCyZGZUls87ZPcIjdVxFH99bRU7lxt
+	uNNRVHXQxiQri2f3OzC4DjVUOfvKFp0Rcm3ATUsleWdq5cWKwgyBOYFB4E4XFlqfhNY9AER1jdS
+	RMda4ycjLtJQrc/JSyHobfvHDgw0d
+X-Received: by 2002:a05:600c:8b56:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bc0ed447dfmr79884315e9.30.1796855584150;
+        Wed, 09 Dec 2026 14:33:04 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.33.03
@@ -54,9 +54,9 @@ Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wan
         Wed, 09 Dec 2026 14:33:03 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 48/76] openssl: upgrade 4.0.3 -> 4.0.4
-Date: Wed,  9 Dec 2026 23:31:49 +0100
-Message-ID: <1b365f49678651293ae22fdb39c3517b262767b6.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 49/76] ffmpeg: Fix CVE-2026-135736
+Date: Wed,  9 Dec 2026 23:31:50 +0100
+Message-ID: <da556663dedaa45aa3700647651a9e119725c6a8.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -64,54 +64,95 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:13 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252454
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252455
 Content-Type: text/plain; charset="utf-8"
 
-From: Peter Marko <peter.marko@siemens.com>
+From: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
 
-Release information [1]:
+FFmpeg 4.4 before 9.1 contains a heap out-of-bounds read and write
+vulnerability in libavfilter/vf_deband.c. Sending a 'deband coupling 1'
+command through sendcmd or the zmq filter makes chroma planes be processed
+at luma dimensions, which can corrupt heap memory.
 
-OpenSSL 4.0.4 is a security patch release. The most severe CVE fixed in this release is Moderate.
-This release incorporates the following bug fixes and mitigations:
-* Fixed ECH server name verification bypass after HelloRetryRequest. (CVE-2026-120665)
-* Fixed heap buffer overflow when re-encoding cached ASN.1 items above INT_MAX. (CVE-2026-120667)
-* Fixed unbounded memory growth in ECH transcript buffer from repeated ClientHellos. (CVE-2026-123780)
-* Fixed out-of-bounds read in TLS 1.3 key-share processing with Suite B flag. (CVE-2026-35190)
-* Fixed unbounded out-of-order fragment reassembly in QUIC streams. (CVE-2026-84785)
-* Fixed possible NULL dereference in non-SMTP DANE clients. (CVE-2026-84786)
-* Fixed use of uninitialized stack data in QUIC automated peer detection. (CVE-2026-88822)
-* Fixed AES-GCM-SIV AAD forgery after a zero-length incremental AAD update. (CVE-2026-88823)
-* Fixed use-after-free on retransmitted QUIC CRYPTO frames. (CVE-2026-95691)
-* Fixed out-of-bounds read and incorrect IV length handling in AES-GCM-SIV. (CVE-2026-95692)
-* Fixed use-after-free in PEM_X509_INFO_read_bio_ex() on stack append failure. (CVE-2026-107493)
-* Fixed unbounded QUIC RETIRE_CONNECTION_ID frame sending queue. (CVE-2026-107494)
-* Fixed infinite loop in CMS_encrypt() with an EC group order of 1. (CVE-2026-107496)
-* Fixed AES-SIV silently ignoring Additional Authenticated Data supplied after plaintext. (CVE-2026-120666)
-* Fixed relative CRL distribution point names rebuilt per CRL in X.509 verification. (CVE-2026-121482)
-* Fixed unbounded memory retention in QUIC server for rejected streams. (CVE-2026-124709)
+Backport patch to fix CVE-2026-135736.
 
-[1] https://github.com/openssl/openssl/blob/openssl-4.0/NEWS.md#major-changes-between-openssl-403-and-openssl-404-1-dec-2026
+References:
+[https://nvd.nist.gov/vuln/detail/CVE-2026-135736]
 
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
+Upstream fix:
+[https://github.com/FFmpeg/FFmpeg/commit/24ad423d908cd595c983b6c503ddb0ee94901ba2]
+
+Signed-off-by: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../openssl/{openssl_4.0.3.bb => openssl_4.0.4.bb}              | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-connectivity/openssl/{openssl_4.0.3.bb => openssl_4.0.4.bb} (99%)
+ .../ffmpeg/ffmpeg/CVE-2026-135736.patch       | 48 +++++++++++++++++++
+ .../recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb |  1 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135736.patch
 
-diff --git a/meta/recipes-connectivity/openssl/openssl_4.0.3.bb b/meta/recipes-connectivity/openssl/openssl_4.0.4.bb
-similarity index 99%
-rename from meta/recipes-connectivity/openssl/openssl_4.0.3.bb
-rename to meta/recipes-connectivity/openssl/openssl_4.0.4.bb
-index 122bf61f595..52208bd5a0d 100644
---- a/meta/recipes-connectivity/openssl/openssl_4.0.3.bb
-+++ b/meta/recipes-connectivity/openssl/openssl_4.0.4.bb
-@@ -18,7 +18,7 @@ SRC_URI:append:class-nativesdk = " \
-            file://environment.d-openssl.sh \
+diff --git a/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135736.patch b/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135736.patch
+new file mode 100644
+index 00000000000..c362bd34c36
+--- /dev/null
++++ b/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135736.patch
+@@ -0,0 +1,48 @@
++From 24ad423d908cd595c983b6c503ddb0ee94901ba2 Mon Sep 17 00:00:00 2001
++From: Michael Niedermayer <michael@niedermayer.cc>
++Date: Sat, 14 Nov 2026 05:23:08 +0100
++Subject: [PATCH] avfilter/vf_deband: reject the coupling command for
++ subsampled formats
++
++Fixes: out of array access
++Fixes: QJKTLuAvDBVR
++Fixes: AISLE-2026-0166-00123
++
++Found-by: Joshua Rogers (AISLE)
++
++Out of array read and write Replicated through UnModified FFmpeg with ASAN
++
++CVE: CVE-2026-135736
++Upstream-Status: Backport [https://github.com/FFmpeg/FFmpeg/commit/24ad423d908cd595c983b6c503ddb0ee94901ba2]
++
++Signed-off-by: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
++---
++ libavfilter/vf_deband.c | 7 +++++++
++ 1 file changed, 7 insertions(+)
++
++diff --git a/libavfilter/vf_deband.c b/libavfilter/vf_deband.c
++index 2ff4fca6fa4de..6dd08dd10f80e 100644
++--- a/libavfilter/vf_deband.c
+++++ b/libavfilter/vf_deband.c
++@@ -438,11 +438,18 @@ static int filter_frame(AVFilterLink *inlink, AVFrame *in)
++ static int process_command(AVFilterContext *ctx, const char *cmd, const char *args,
++                            char *res, int res_len, int flags)
++ {
+++    DebandContext *s = ctx->priv;
++     int ret = ff_filter_process_command(ctx, cmd, args, res, res_len, flags);
++ 
++     if (ret < 0)
++         return ret;
++ 
+++    if (s->coupling && (s->shift[0] || s->shift[1])) {
+++        av_log(ctx, AV_LOG_ERROR, "coupling needs a pixel format without chroma subsampling\n");
+++        s->coupling = 0;
+++        return AVERROR(EINVAL);
+++    }
+++
++     return config_input(ctx->inputs[0]);
++ }
++ 
++-- 
++2.43.0
++
+diff --git a/meta/recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb b/meta/recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb
+index af92a0b0df8..00ea6ab0421 100644
+--- a/meta/recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb
++++ b/meta/recipes-multimedia/ffmpeg/ffmpeg_9.0.2.bb
+@@ -25,6 +25,7 @@ LIC_FILES_CHKSUM = "file://COPYING.GPLv2;md5=b234ee4d69f5fce4486a80fdaf4a4263 \
+ SRC_URI = "https://www.ffmpeg.org/releases/${BP}.tar.xz \
+            file://0002-ffbuild-common.mak-ensure-target-directories-are-cre.patch \
+            file://makerace.patch \
++           file://CVE-2026-135736.patch \
             "
  
--SRC_URI[sha256sum] = "325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9"
-+SRC_URI[sha256sum] = "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2"
- 
- inherit lib_package multilib_header ptest perlnative manpages
- 
+ SRC_URI[sha256sum] = "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e"
