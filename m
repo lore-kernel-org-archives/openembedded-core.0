@@ -1,51 +1,51 @@
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8321.1796855578445258814
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8388.1796855579252716854
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:32:58 -0800
+ Wed, 09 Dec 2026 14:32:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=TEGqJmYR;
- spf=pass (domain: smile.fr, ip: 209.85.128.54, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so9839575e9.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:58 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=hbX6djsz;
+ spf=pass (domain: smile.fr, ip: 209.85.128.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so10141785e9.3
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855577; x=1797460377; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855578; x=1797460378; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=5vCXzeq9rxtx2xZj6kAYt5WKX6t2PDzcQyzKl/hN/C8=;
-        b=TEGqJmYRmC9QJY0sbOhHpsbAhP98Bt0FIZanEfjIFRBZFkDMSXECsNLrHO4IYgrUqI
-         n56dzJAZv0bZ+P65QcV/f5GTMCvZw7RkH4nIHNo4l5fiotpncwNDqogI9J/u7T4CcBOK
-         5ADz39P8X6ikdJkohayREW+5RtJgyp3AVwLjZIArRYT37xLgcNA0vrfN4r8eXDn2Aa4j
-         eAbnvsezK3Zn5f39mG3kdJibWhth/Q9gfiDXmyJv/jk+4ruxplwjajInYLiMuShGjQ4R
-         nlNjatEONMLUZAF90uD+tBMcea2AY8RVaWwPwl6ASyvkX0h4n+88b4E9k2gx0Q098FKE
-         Cn3Q==
+        bh=m+ImvrdCDrPRpjhy6duIV1NXIX9xHc7zGhIt3uRF70U=;
+        b=hbX6djszxI+3zuXAoMV2aZ49m6Vh8a5zQu+eAfz8Lz0BcsqX/DEn5Ws5M7FtNsyTbj
+         +wNlQQHi9Li1yk+2c5xmmeHhDdIAwGbnA7NgV950DTwKujho5amEeQMD0TKdl4M9a2Vf
+         QlnvZ/GEdssg+ZjUuTT1uSpu9vaQLR2NACLhKYf0Qt3nGMONDiy/dwQu99ANJjJFJAwb
+         LG8/EAcJpOarqQSAnSa6QVOLWF8u9I/PhB5VZAMAghpnvX3XOkEveCGbCd/bsYMKvDcL
+         yl45moQKH1dWDUZOI+RfhaBNgGbsiDhvd+vzCuZpTEphJJFqx77MxYjTUAly7kYUyuzu
+         OCZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855577; x=1797460377;
+        d=1e100.net; s=20260707; t=1796855578; x=1797460378;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=5vCXzeq9rxtx2xZj6kAYt5WKX6t2PDzcQyzKl/hN/C8=;
-        b=sGUIocrCKj2kYncNKqJ4oOnTqvz9z28mIvnlIh+akDzNriRDSVKeYGygbCI6jVyRn9
-         Fxiskwn7qt1b9jRyV1GHn0wBx9Uk4ZsyZ3nApsbC9CUQ9Qgvamw3FPVgAA+1rEEYLBxm
-         2Puupxm72MUA8NnwvXWn1Kzl79O4U4ELubHEqS3kjMbVdFyLN33BTShNzh8RvqkMU2mQ
-         sqX2QiUx2IHgdB4yoJBF+HzglMTISE22582fXPV3gZEsjpxr0LGbRcRyxfK5w1ctGguR
-         NT9z2TfIMtBeg3vK82C4ilhLJVQfoifY5mlFkU3AHcSA21FzJdSb7UfIwNFOIh5vJ8Lu
-         Hc0Q==
-X-Gm-Message-State: APuU4Z+MEQ+d6WyIYJpoEF3LOkQSs8VUkcVC5d4Gh36IOf8pDBatmxLa
-	j3+HdjGx1C76lD2zR4sJq21qrSaLIUH3Ga6n3isGBlLd1iIZo/NCEwpcpSJXSbN1Hn7dYBk/B7Y
-	R0dmafMY=
-X-Gm-Gg: AZFdTZfI+n23vm/Qe7vSGZEtCCj2T56sDQHTdTg92+W92zsdxt2An6OFq/DxOE5BQ2i
-	Gr0UujfnoaBiH6tUaGEnEDlUKx88qhTTKTy0xQoVxp2XRPJWbm/XyNUs1ucLST1+xsDDCVUm/fz
-	uFX+GsNhdNi3TKaip/L/piQ7yicr4Ys+tUWRSQT+VCRvQN18xTUe7DZeMRz6qgc0J0VofVwF9BW
-	v0oJADmhBBhlXbtffOCWV/huXOcjSxq6G6hn0VyTsIbm9YzuoPzaK0rgxmbOjq2Fj+tDHUB8Fid
-	aLmLIyAEkApVtmDQPyWY4irvfeRit+Vt6V0Oyxs36AJdM+gIGUCcPg9GfPfNEyF3k2tpnnH/ccZ
-	kwitDHtsHotk771lwnYsX/b3+LQ8xE/v2Arb7WYuzuNoG/6/j0xkJkxRgJgaiIaCbhlFFjxRFER
-	f3eHDvkrZwFihK4D8rwkaZF8yqhE13NFwMd6hjqbEVCIEtfrIT5hCmowvwF8LJr7hNW4AjP/gjT
-	KF64PCVm9mp5H1nAJr9GMgeTnGcT3efWxb5HE9swMY9xxc0+tPVuddukchcHAO/GTNlo3sEH0jI
-	ObqIm9hGwV72a+Xr0BJ/NUsDwwMRIoSUCMbySsGwa7eKoawK8DvBaY+860Ha4Hd2Kuy0pGyCfQQ
-	fQLDh41C087+xSNJC72aecUve7HDN
-X-Received: by 2002:a05:600d:6512:10b0:4b7:6aac:7406 with SMTP id 5b1f17b1804b1-4bc0ecc4c94mr50363375e9.3.1796855576631;
-        Wed, 09 Dec 2026 14:32:56 -0800 (PST)
+        bh=m+ImvrdCDrPRpjhy6duIV1NXIX9xHc7zGhIt3uRF70U=;
+        b=WZNcLVNaPsxRSIWWhEQeqN/OTLDGJoQQ+Gew1FBD/MSurvpllyYUw39miVbd7wAJFd
+         /sfiyz/fuwDqHXX6RBEuE0NaW5vTZ71OtK5RYmwG4tszzc98OZmFPtUUFtabtFu9zwti
+         2WA104gMNtZ8DfnrtwOP9wOAYrSPvOrTAuuq1MHh+9rrxcEcaJjgUqIyvrsIR/MqQBlq
+         zXVyCjiHM4cTqM6sG0AzvRxplNnchaQPD+FvITOI7CBeHnnbbWribCSTkjgHXScNcXUj
+         I770nnta2ERWnLBRyuYtncfLcSepvafpm2GXU+MBOAYtYRMzJCMRYctqxbrX/ECeeblA
+         nN5w==
+X-Gm-Message-State: APuU4Z+G8PwKERrKLFaHMrLZJbp4TbzYCt8cOcw5y7vHS0/+5zD3kiKu
+	aWUI2N1531KKNTirllcocaGPmjxGCinSRtpHvc/WX+hPRqLgaHl4F5Nzakn/kpizU34TOMFTfyY
+	vc1R5kTw=
+X-Gm-Gg: AZFdTZdZXnasHPQt2cHTmO4lAFHla6wN6CXyiMTdObuCYig39S56DtXbnteCyyBikEV
+	hNt+Lo3cixr/esMGqZ/oC4oGIwuMyD8S9O/vbl7Vt3fgInOZ5LTCw+3noUVu1WNmjJsRwo8cFD7
+	DyMESfYhfKdDunlhGzYS9WO3k2zMNm3xKeEo1aedkJ70fXT98x8HttIC6kR88mtWxuoJi3zMzeB
+	ncnnc+U3MmKvRxWZCpqwj4SCdPJcaX9tmJZoE0mOwtXr608b2PqRHcKBy5uZ3uwa6j81SRvnbye
+	EzApzRrU46ehus8J+O4eLExInNgGFEQA4JRsjK0PEyGkwxb88X59aaZItO525n3u5EbTU/y/ie8
+	h6VOgM85Wa6G9qEhU8KauWFzQwglx0ljM9ghsf56m74nx4P5o6JrBm5wjn1ZpcWt8wJ/gUWtBCz
+	DawT/kp8c+rvwmG3wEpQ5fMZrSUfZqNrgBI4e4ogmzY5Q/rjvZh7gI/yE90xlc9Ui4X2UVZ/Ftg
+	UC7pAWkvTBcN04vgGe7+Z0HXW12B2tMINx5zPEiKHRht/gtxMMMXKKqJk6OW9aThocA9VB537kw
+	l0FGs/DwwQwgmjmRr4LJ81i2inMRrd3Nb90L2TZia1kvQFXuSjeDvQiTfwqxbnWOYBC25Z/23gY
+	ooZzeqgn4kL419cYU2usFCv7cocQj
+X-Received: by 2002:a05:600c:1991:b0:4bc:3ef:fddc with SMTP id 5b1f17b1804b1-4bc0ed0536dmr71591715e9.11.1796855577406;
+        Wed, 09 Dec 2026 14:32:57 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.56
@@ -54,840 +54,511 @@ Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wan
         Wed, 09 Dec 2026 14:32:56 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 36/76] binutils: Patch for CVE-2026-91782
-Date: Wed,  9 Dec 2026 23:31:37 +0100
-Message-ID: <2adecd2df759c0b3c7f49ea6d2b7d4c3919403f8.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 37/76] perl: fix CVE-2026-82560
+Date: Wed,  9 Dec 2026 23:31:38 +0100
+Message-ID: <013dc3454dd7f039cbd4379987f8e7f7e5326ee6.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:00 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252442
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:01 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252443
 Content-Type: text/plain; charset="utf-8"
 
-From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+From: Darsh Kelaiya <dkelaiya@cisco.com>
 
-NVD [1] points 5 commits (mentioned below from [2] to [6]) as fix for this CVE
+Backport the Pod::Text margin fix [1] for the bundled podlators 6.0.2
+modules so malformed POD cannot loop indefinitely when indentation
+leaves no usable output width. Include the required follow-up [2],
+which fixes Overstrike wrapping exposed by the new regression tests,
+and carry its four renderer fixtures and test registrations.
 
-[1] https://nvd.nist.gov/vuln/detail/cve-2026-91782
-[2] https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=d1268210b6f6eddd267a4ebe4b7d36b802af628d
-[3] https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=471130b39c03623ec6d78ece377ff4da3f6bfe7b
-[4] https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=283d3198beda5110a8417fd09b336a34bbd2705c
-[5] https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=0a84e5602163e9f95a6f137ced28aff0507ce790
-[6] https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=a692a633d407995a5ce87e84a0b1032e9ac51360
+[1] https://github.com/rra/podlators/commit/70510174f69eb54aa6d617bde4e1402cd9b7c61f
+[2] https://github.com/rra/podlators/commit/092070954c04cffeb6ffd57a78d796eed2f66e9c
+[3] https://www.openwall.com/lists/oss-security/2026/09/19/6
 
-Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit e09eeaf32832c1c9dbe3599a793ba2da28eba6b5)
-Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+(cherry picked from commit bcaeba4184bf7be035ebc9fad2c4a90285e087e6)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../binutils/binutils-2.47.inc                |   5 +
- .../binutils/binutils/CVE-2026-91782-1.patch  |  80 ++++
- .../binutils/binutils/CVE-2026-91782-2.patch  | 424 ++++++++++++++++++
- .../binutils/binutils/CVE-2026-91782-3.patch  | 130 ++++++
- .../binutils/binutils/CVE-2026-91782-4.patch  |  50 +++
- .../binutils/binutils/CVE-2026-91782-5.patch  |  65 +++
- 6 files changed, 754 insertions(+)
- create mode 100644 meta/recipes-devtools/binutils/binutils/CVE-2026-91782-1.patch
- create mode 100644 meta/recipes-devtools/binutils/binutils/CVE-2026-91782-2.patch
- create mode 100644 meta/recipes-devtools/binutils/binutils/CVE-2026-91782-3.patch
- create mode 100644 meta/recipes-devtools/binutils/binutils/CVE-2026-91782-4.patch
- create mode 100644 meta/recipes-devtools/binutils/binutils/CVE-2026-91782-5.patch
+ .../perl/files/CVE-2026-82560_p1.patch        | 147 +++++++++
+ .../perl/files/CVE-2026-82560_p2.patch        | 298 ++++++++++++++++++
+ meta/recipes-devtools/perl/perl_5.44.0.bb     |   2 +
+ 3 files changed, 447 insertions(+)
+ create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-82560_p1.patch
+ create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-82560_p2.patch
 
-diff --git a/meta/recipes-devtools/binutils/binutils-2.47.inc b/meta/recipes-devtools/binutils/binutils-2.47.inc
-index 2807ab84e8b..9b91680cbde 100644
---- a/meta/recipes-devtools/binutils/binutils-2.47.inc
-+++ b/meta/recipes-devtools/binutils/binutils-2.47.inc
-@@ -40,4 +40,9 @@ SRC_URI = "\
-      file://0014-Remove-duplicate-pe-dll.o-entry-deom-targ_extra_ofil.patch \
-      file://CVE-2026-91781.patch \
-      file://CVE-2026-90828.patch \
-+     file://CVE-2026-91782-1.patch \
-+     file://CVE-2026-91782-2.patch \
-+     file://CVE-2026-91782-3.patch \
-+     file://CVE-2026-91782-4.patch \
-+     file://CVE-2026-91782-5.patch \
- "
-diff --git a/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-1.patch b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-1.patch
+diff --git a/meta/recipes-devtools/perl/files/CVE-2026-82560_p1.patch b/meta/recipes-devtools/perl/files/CVE-2026-82560_p1.patch
 new file mode 100644
-index 00000000000..0572c727a14
+index 00000000000..301e2c9444e
 --- /dev/null
-+++ b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-1.patch
-@@ -0,0 +1,80 @@
-+From 1ae6ab7e4bea886349adda9972d73e123279e206 Mon Sep 17 00:00:00 2001
-+From: "H.J. Lu" <hjl.tools@gmail.com>
-+Date: Thu, 30 Jul 2026 15:10:36 +0800
-+Subject: [PATCH 1/5] ld: Don't define section symbols for excluded sections
++++ b/meta/recipes-devtools/perl/files/CVE-2026-82560_p1.patch
+@@ -0,0 +1,147 @@
++From 70510174f69eb54aa6d617bde4e1402cd9b7c61f Mon Sep 17 00:00:00 2001
++From: Russ Allbery <rra@cpan.org>
++Date: Sat, 29 Aug 2026 10:29:37 -0700
++Subject: [PATCH] Handle pathological margins in Pod::Text
 +
-+When the SEC_EXCLUDE bit is set on a section, for example, sections with
-+the SHF_EXCLUDE flag bit set in ELF input, the contents of the section
-+are excluded by the linker for non-relocatable output.  Define  __start,
-+__stop, .startof. and .sizeof. symbols for relocatable link or if the
-+SEC_EXCLUDE bit on the section is cleared.
++If the margin equals or exceeds the output width, Pod::Text and its
++subclasses could hang forever in the wrapping regular expression,
++since it would successfully match zero characters. Catch this case,
++report an error, and force the margin to zero.
 +
-+	PR ld/34448
-+	* ldlang.c (lang_init_start_stop): Call lang_define_start_stop
-+	for relocatable link or if the SEC_EXCLUDE bit on the section
-+	is cleared.
++CVE: CVE-2026-82560
++Upstream-Status: Backport [https://github.com/rra/podlators/commit/70510174f69eb54aa6d617bde4e1402cd9b7c61f]
 +
-+Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
-+
-+CVE: CVE-2026-91782
-+Upstream-Status: Backport [https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=d1268210b6f6eddd267a4ebe4b7d36b802af628d]
-+
-+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
++Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 +---
-+ ld/ldlang.c | 39 +++++++++++++++++++++------------------
-+ 1 file changed, 21 insertions(+), 18 deletions(-)
++ cpan/podlators/lib/Pod/Text.pm            | 18 ++++++++++++++++++
++ cpan/podlators/lib/Pod/Text/Color.pm      | 11 ++++++++++-
++ cpan/podlators/lib/Pod/Text/Overstrike.pm | 12 +++++++++++-
++ cpan/podlators/lib/Pod/Text/Termcap.pm    | 11 ++++++++++-
++ 4 files changed, 49 insertions(+), 3 deletions(-)
 +
-+diff --git a/ld/ldlang.c b/ld/ldlang.c
-+index b04ba113aaa..886c49a1861 100644
-+--- a/ld/ldlang.c
-++++ b/ld/ldlang.c
-+@@ -7283,28 +7283,31 @@ lang_init_start_stop (void)
-+ 
-+   for (abfd = link_info.input_bfds; abfd != NULL; abfd = abfd->link.next)
-+     for (s = abfd->sections; s != NULL; s = s->next)
-+-      {
-+-	const char *ps;
-+-	const char *secname = s->name;
-++      if (bfd_link_relocatable (&link_info)
-++	  || (s->flags & SEC_EXCLUDE) == 0)
-++	{
-++	  const char *ps;
-++	  const char *secname = s->name;
-+ 
-+-	for (ps = secname; *ps != '\0'; ps++)
-+-	  if (!ISALNUM ((unsigned char) *ps) && *ps != '_')
-+-	    break;
-+-	if (*ps == '\0')
-+-	  {
-+-	    char *symbol = (char *) xmalloc (10 + strlen (secname));
-++	  for (ps = secname; *ps != '\0'; ps++)
-++	    if (!ISALNUM ((unsigned char) *ps) && *ps != '_')
-++	      break;
-++	  if (*ps == '\0')
-++	    {
-++	      char *symbol = (char *) xmalloc (10 + strlen (secname));
-+ 
-+-	    symbol[0] = leading_char;
-+-	    sprintf (symbol + (leading_char != 0), "__start_%s", secname);
-+-	    lang_define_start_stop (symbol, s);
-++	      symbol[0] = leading_char;
-++	      sprintf (symbol + (leading_char != 0), "__start_%s",
-++		       secname);
-++	      lang_define_start_stop (symbol, s);
-+ 
-+-	    symbol[1] = leading_char;
-+-	    memcpy (symbol + 1 + (leading_char != 0), "__stop", 6);
-+-	    lang_define_start_stop (symbol + 1, s);
-++	      symbol[1] = leading_char;
-++	      memcpy (symbol + 1 + (leading_char != 0), "__stop", 6);
-++	      lang_define_start_stop (symbol + 1, s);
-+ 
-+-	    free (symbol);
-+-	  }
-+-      }
-++	      free (symbol);
-++	    }
-++	}
-+ }
-+ 
-+ /* Iterate over start_stop_syms.  */
-diff --git a/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-2.patch b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-2.patch
-new file mode 100644
-index 00000000000..9a4dda6da61
---- /dev/null
-+++ b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-2.patch
-@@ -0,0 +1,424 @@
-+From 768f1c1e85bd8e9fc621914a9f5fdddf2eb6fb07 Mon Sep 17 00:00:00 2001
-+From: "H.J. Lu" <hjl.tools@gmail.com>
-+Date: Thu, 30 Jul 2026 13:43:56 +0800
-+Subject: [PATCH 2/5] x86: Check invalid GOT/PLT/TLS relocations
-+
-+1. Since non-alloc sections aren't checked for TLS, GOT and PLT usages,
-+relocate_section should issue error for TLS, GOT and PLT relocations in
-+non-alloc and non-debugging sections.
-+2. Since TLS relocations must be against thread local symbols, scan_relocs
-+should issue an error for TLS relocation against non-thread local symbol.
-+
-+	PR ld/34444
-+	PR ld/34448
-+	* elf32-i386.c (elf_i386_tls_transition): Replace
-+	_bfd_x86_elf_link_report_tls_invalid_section_error with
-+	_bfd_x86_elf_link_report_error.
-+	(elf_i386_scan_relocs): Issue an error for TLS relocation against
-+	non-thread local symbol.
-+	(elf_i386_relocate_section): Issue error for TLS, GOT and PLT
-+	relocations in non-alloc and non-debugging sections.
-+	* elf64-x86-64.c (elf_x86_64_tls_transition): Replace
-+	_bfd_x86_elf_link_report_tls_invalid_section_error with
-+	_bfd_x86_elf_link_report_error.
-+	(elf_x86_64_scan_relocs): Issue an error for TLS relocation
-+	against non-thread local symbol.
-+	* elfxx-x86.c (_bfd_x86_elf_link_report_tls_invalid_section_error):
-+	Renamed to ...
-+	(_bfd_x86_elf_link_report_error): This.  Add an argument for
-+	link error type and handle it.
-+	* elfxx-x86.h (elf_x86_error_type): New enum.
-+	(_bfd_x86_elf_link_report_tls_invalid_section_error): Renamed
-+	to ...
-+	(_bfd_x86_elf_link_report_error): This.  Add an argument of
-+	enum elf_x86_error_type.
-+
-+Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
-+
-+CVE: CVE-2026-91782
-+Upstream-Status: Backport [https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=471130b39c03623ec6d78ece377ff4da3f6bfe7b]
-+
-+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-+---
-+ bfd/elf32-i386.c   | 50 ++++++++++++++++++++++++++++++++++++++-----
-+ bfd/elf64-x86-64.c | 53 +++++++++++++++++++++++++++++++++++++++++-----
-+ bfd/elfxx-x86.c    | 53 ++++++++++++++++++++++++++++++++++++++--------
-+ bfd/elfxx-x86.h    | 11 ++++++++--
-+ 4 files changed, 146 insertions(+), 21 deletions(-)
-+
-+diff --git a/bfd/elf32-i386.c b/bfd/elf32-i386.c
-+index 954803fcc3f..e9192ede6ac 100644
-+--- a/bfd/elf32-i386.c
-++++ b/bfd/elf32-i386.c
-+@@ -1171,8 +1171,8 @@ elf_i386_tls_transition (struct bfd_link_info *info, bfd *abfd,
-+        || (sec->flags & SEC_CODE) == 0))
-+     {
-+       reloc_howto_type *howto = elf_i386_rtype_to_howto (from_type);
-+-      _bfd_x86_elf_link_report_tls_invalid_section_error
-+-	(abfd, sec, symtab_hdr, h, sym, howto);
-++      _bfd_x86_elf_link_report_error (abfd, sec, symtab_hdr, h, sym,
-++				      howto, elf_x86_error_tls);
-+       return false;
-+     }
-+ 
-+@@ -1745,11 +1745,15 @@ elf_i386_scan_relocs (bfd *abfd,
-+ 
-+ 	    if (tls_type >= GOT_TLS_GD
-+ 		&& tls_type <= GOT_TLS_GDESC
-+-		&& (elf_section_type (sec) != SHT_PROGBITS
-++		&& ((h != NULL
-++		     ? h->type != STT_TLS
-++		     : ELF_ST_TYPE (isym->st_info) != STT_TLS)
-++		    || elf_section_type (sec) != SHT_PROGBITS
-+ 		    || (sec->flags & SEC_CODE) == 0))
-+ 	      {
-+-		_bfd_x86_elf_link_report_tls_invalid_section_error
-+-		  (abfd, sec, symtab_hdr, h, isym, howto);
-++		_bfd_x86_elf_link_report_error (abfd, sec, symtab_hdr,
-++						h, isym, howto,
-++						elf_x86_error_tls);
-+ 		goto error_return;
-+ 	      }
-+ 
-+@@ -2581,6 +2585,18 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	{
-+ 	case R_386_GOT32X:
-+ 	case R_386_GOT32:
-++	  /* Since we don't allow non-alloced sections to create GOT/PLT
-++	     entries, issue an error if a non-alloced section references
-++	     GOT.  */
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    {
-++  non_alloc_error:
-++	      _bfd_x86_elf_link_report_error (input_bfd, input_section,
-++					      symtab_hdr, h, sym, howto,
-++					      elf_x86_error_non_alloc);
-++	      return false;
-++	    }
++diff --git a/cpan/podlators/lib/Pod/Text.pm b/cpan/podlators/lib/Pod/Text.pm
++index e89b01d..1c95d26 100644
++--- a/cpan/podlators/lib/Pod/Text.pm
+++++ b/cpan/podlators/lib/Pod/Text.pm
++@@ -248,6 +248,17 @@ sub wrap {
++     my $output = '';
++     my $spaces = ' ' x $$self{MARGIN};
++     my $width = $$self{opt_width} - $$self{MARGIN};
 ++
-+ 	  /* Relocation is to the entry for this symbol in the global
-+ 	     offset table.  */
-+ 	  if (htab->elf.sgot == NULL)
-+@@ -2713,6 +2729,9 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_386_GOTOFF:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  /* Relocation is relative to the start of the global offset
-+ 	     table.  */
-+ 
-+@@ -2777,6 +2796,9 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_386_GOTPC:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  /* Use global offset table as symbol value.  */
-+ 	  relocation = htab->elf.sgotplt->output_section->vma
-+ 		       + htab->elf.sgotplt->output_offset;
-+@@ -2784,6 +2806,9 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_386_PLT32:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  /* Relocation is to the entry for this symbol in the
-+ 	     procedure linkage table.  */
-+ 
-+@@ -2911,6 +2936,9 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_386_TLS_IE:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  if (!bfd_link_executable (info))
-+ 	    {
-+ 	      Elf_Internal_Rela outrel;
-+@@ -2938,6 +2966,9 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	case R_386_TLS_DESC_CALL:
-+ 	case R_386_TLS_IE_32:
-+ 	case R_386_TLS_GOTIE:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  tls_type = GOT_UNKNOWN;
-+ 	  if (h == NULL && local_got_offsets)
-+ 	    tls_type = elf_x86_local_got_tls_type (input_bfd) [r_symndx];
-+@@ -3436,6 +3467,9 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_386_TLS_LDM:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  if (! elf_i386_tls_transition (info, input_bfd,
-+ 					 input_section, contents,
-+ 					 symtab_hdr, sym_hashes,
-+@@ -3508,6 +3542,9 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_386_TLS_LDO_32:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  if (!bfd_link_executable (info)
-+ 	      || (input_section->flags & SEC_CODE) == 0)
-+ 	    relocation -= _bfd_x86_elf_dtpoff_base (info);
-+@@ -3518,6 +3555,9 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 
-+ 	case R_386_TLS_LE_32:
-+ 	case R_386_TLS_LE:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  if (!bfd_link_executable (info))
-+ 	    {
-+ 	      Elf_Internal_Rela outrel;
-+diff --git a/bfd/elf64-x86-64.c b/bfd/elf64-x86-64.c
-+index 575995d4957..97661b9fc1e 100644
-+--- a/bfd/elf64-x86-64.c
-++++ b/bfd/elf64-x86-64.c
-+@@ -1632,8 +1632,8 @@ elf_x86_64_tls_transition (struct bfd_link_info *info, bfd *abfd,
-+     {
-+       reloc_howto_type *howto = elf_x86_64_rtype_to_howto (abfd,
-+ 							   from_type);
-+-      _bfd_x86_elf_link_report_tls_invalid_section_error
-+-	(abfd, sec, symtab_hdr, h, sym, howto);
-++      _bfd_x86_elf_link_report_error (abfd, sec, symtab_hdr, h,
-++				      sym, howto, elf_x86_error_tls);
-+       return false;
-+     }
-+ 
-+@@ -2771,11 +2771,15 @@ need_got:
-+ 
-+ 	    if (tls_type >= GOT_TLS_GD
-+ 		&& tls_type <= GOT_TLS_GDESC
-+-		&& (elf_section_type (sec) != SHT_PROGBITS
-++		&& ((h != NULL
-++		     ? h->type != STT_TLS
-++		     : ELF_ST_TYPE (isym->st_info) != STT_TLS)
-++		    || elf_section_type (sec) != SHT_PROGBITS
-+ 		    || (sec->flags & SEC_CODE) == 0))
-+ 	      {
-+-		_bfd_x86_elf_link_report_tls_invalid_section_error
-+-		  (abfd, sec, symtab_hdr, h, isym, howto);
-++		_bfd_x86_elf_link_report_error (abfd, sec, symtab_hdr,
-++						h, isym, howto,
-++						elf_x86_error_tls);
-+ 		goto error_return;
-+ 	      }
-+ 
-+@@ -3601,6 +3605,18 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 	case R_X86_64_GOTPCREL64:
-+ 	  /* Use global offset table entry as symbol value.  */
-+ 	case R_X86_64_GOTPLT64:
-++	  /* Since we don't allow non-alloced sections to create GOT/PLT
-++	     entries, issue an error if a non-alloced section references
-++	     GOT.  */
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    {
-++  non_alloc_error:
-++	      _bfd_x86_elf_link_report_error (input_bfd, input_section,
-++					      symtab_hdr, h, sym, howto,
-++					      elf_x86_error_non_alloc);
-++	      return false;
-++	    }
-++
-+ 	  /* This is obsolete and treated the same as GOT64.  */
-+ 	  base_got = htab->elf.sgot;
-+ 
-+@@ -3739,6 +3755,9 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_X86_64_GOTOFF64:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  /* Relocation is relative to the start of the global offset
-+ 	     table.  */
-+ 
-+@@ -3805,6 +3824,9 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 
-+ 	case R_X86_64_GOTPC32:
-+ 	case R_X86_64_GOTPC64:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  /* Use global offset table as symbol value.  */
-+ 	  relocation = htab->elf.sgotplt->output_section->vma
-+ 		       + htab->elf.sgotplt->output_offset;
-+@@ -3812,6 +3834,9 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_X86_64_PLTOFF64:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  /* Relocation is PLT entry relative to GOT.  For local
-+ 	     symbols it's the symbol itself relative to GOT.  */
-+ 	  if (h != NULL
-+@@ -3848,6 +3873,9 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_X86_64_PLT32:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  /* Relocation is to the entry for this symbol in the
-+ 	     procedure linkage table.  */
-+ 
-+@@ -4156,6 +4184,9 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 	case R_X86_64_CODE_4_GOTTPOFF:
-+ 	case R_X86_64_CODE_5_GOTTPOFF:
-+ 	case R_X86_64_CODE_6_GOTTPOFF:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  tls_type = GOT_UNKNOWN;
-+ 	  if (h == NULL && local_got_offsets)
-+ 	    tls_type = elf_x86_local_got_tls_type (input_bfd) [r_symndx];
-+@@ -4882,6 +4913,9 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_X86_64_TLSLD:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  if (! elf_x86_64_tls_transition (info, input_bfd,
-+ 					   input_section, contents,
-+ 					   symtab_hdr, sym_hashes,
-+@@ -5011,6 +5045,9 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 	  break;
-+ 
-+ 	case R_X86_64_DTPOFF32:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  if (!bfd_link_executable (info)
-+ 	      || (input_section->flags & SEC_CODE) == 0)
-+ 	    relocation -= _bfd_x86_elf_dtpoff_base (info);
-+@@ -5020,11 +5057,17 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 
-+ 	case R_X86_64_TPOFF32:
-+ 	case R_X86_64_TPOFF64:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  BFD_ASSERT (bfd_link_executable (info));
-+ 	  relocation = elf_x86_64_tpoff (info, relocation);
-+ 	  break;
-+ 
-+ 	case R_X86_64_DTPOFF64:
-++	  if ((input_section->flags & (SEC_ALLOC | SEC_DEBUGGING)) == 0)
-++	    goto non_alloc_error;
-++
-+ 	  BFD_ASSERT ((input_section->flags & SEC_CODE) == 0);
-+ 	  relocation -= _bfd_x86_elf_dtpoff_base (info);
-+ 	  break;
-+diff --git a/bfd/elfxx-x86.c b/bfd/elfxx-x86.c
-+index b531a261fd4..1de8135c977 100644
-+--- a/bfd/elfxx-x86.c
-++++ b/bfd/elfxx-x86.c
-+@@ -3369,23 +3369,58 @@ _bfd_x86_elf_link_report_tls_transition_error
-+   bfd_set_error (bfd_error_bad_value);
-+ }
-+ 
-+-/* Report TLS invalid section error.  */
-++/* Report link error.  */
-+ 
-+ void
-+-_bfd_x86_elf_link_report_tls_invalid_section_error
-++_bfd_x86_elf_link_report_error
-+   (bfd *abfd, asection *sec, Elf_Internal_Shdr *symtab_hdr,
-+    struct elf_link_hash_entry *h, Elf_Internal_Sym *sym,
-+-   reloc_howto_type *howto)
-++   reloc_howto_type *howto, enum elf_x86_error_type type)
-+ {
-+   const char *name;
-++  bool non_thread_local;
-+   if (h)
-+-    name = h->root.root.string;
-++    {
-++      non_thread_local = h->type != STT_TLS;
-++      name = h->root.root.string;
-++    }
-+   else
-+-    name = bfd_elf_sym_name (abfd, symtab_hdr, sym, NULL);
-+-  _bfd_error_handler
-+-    /* xgettext:c-format */
-+-    (_("%pB: relocation %s against thread local symbol `%s' in "
-+-       "invalid section `%pA'"), abfd, howto->name, name, sec);
-++    {
-++      non_thread_local = ELF_ST_TYPE (sym->st_info) != STT_TLS;
-++      name = bfd_elf_sym_name (abfd, symtab_hdr, sym, NULL);
-++      if (name[0] == '\0')
-++	name = "*unknown*";
+++    # Pathological margins make wrapping impossible.  In this case, complain
+++    # to the user and reset the margin to 0.
+++    if ($width <= 0) {
+++        my $error = 'Margin is wider than the output width';
+++        $self->whine($self->line_count(), $error);
+++        $spaces = q{};
+++        $width = $self->{opt_width};
 ++    }
 ++
-++  switch (type)
-++    {
-++    case elf_x86_error_tls:
-++      if (non_thread_local)
-++	_bfd_error_handler
-++	  /* xgettext:c-format */
-++	  (_("%pB: relocation %s against non-thread local symbol "
-++	     "`%s' in section `%pA'"),
-++	   abfd, howto->name, name, sec);
-++      else
-++	_bfd_error_handler
-++	  /* xgettext:c-format */
-++	  (_("%pB: relocation %s against thread local symbol `%s' in "
-++	     "invalid section `%pA'"), abfd, howto->name, name, sec);
-++      break;
+++    # Perform the wrapping.
++     while (length > $width) {
++         if (s/^([^\n]{0,$width})[ \t\n]+// || s/^([^\n]{$width})//) {
++             $output .= $spaces . $1 . "\n";
++@@ -1163,6 +1174,13 @@ and the input file it was given could not be opened.
++ constructor) was invalid.  A quote specification must be either one
++ character long or an even number (greater than one) characters long.
++ 
+++=item Margin is wider than the output width
 ++
-++    case elf_x86_error_non_alloc:
-++      _bfd_error_handler
-++	/* xgettext:c-format */
-++	(_("%pB: relocation %s against symbol `%s' in non-alloc "
-++	   "section `%pA'"),
-++	 abfd, howto->name, name, sec);
-++      break;
+++(W) The requested margin width, determined from the sum of indentations
+++requested by C<=over> and the baseline indentation for text, is equal to or
+++wider than the desired output width specified with C<width>.  The text will
+++be formatted as if the margin was set to zero.
 ++
-++    default:
-++      abort ();
-++      break;
++ =item POD document had syntax errors
++ 
++ (F) The POD document being formatted had syntax errors and the C<errors>
++diff --git a/cpan/podlators/lib/Pod/Text/Color.pm b/cpan/podlators/lib/Pod/Text/Color.pm
++index 5212763..16e02ff 100644
++--- a/cpan/podlators/lib/Pod/Text/Color.pm
+++++ b/cpan/podlators/lib/Pod/Text/Color.pm
++@@ -85,6 +85,15 @@ sub wrap {
++     my $spaces = ' ' x $$self{MARGIN};
++     my $width = $$self{opt_width} - $$self{MARGIN};
++ 
+++    # Pathological margins make wrapping impossible. In this case, complain to
+++    # the user and reset the margin to 0.
+++    if ($width <= 0) {
+++        my $error = 'Margin is wider than the output width';
+++        $self->whine($self->line_count(), $error);
+++        $spaces = q{};
+++        $width = $self->{opt_width};
 ++    }
 ++
-+   bfd_set_error (bfd_error_bad_value);
-+ }
++     # $codes matches a single special sequence.  $char matches any number of
++     # special sequences preceding a single character other than a newline.
++     # $shortchar matches some sequence of $char ending in codes followed by
++@@ -191,7 +200,7 @@ Russ Allbery <rra@cpan.org>.
 + 
-+diff --git a/bfd/elfxx-x86.h b/bfd/elfxx-x86.h
-+index 4932b2e43c5..430d61d3097 100644
-+--- a/bfd/elfxx-x86.h
-++++ b/bfd/elfxx-x86.h
-+@@ -794,6 +794,12 @@ enum elf_x86_tls_error_type
-+   elf_x86_tls_error_yes
-+ };
++ =head1 COPYRIGHT AND LICENSE
 + 
-++enum elf_x86_error_type
-++{
-++  elf_x86_error_tls,
-++  elf_x86_error_non_alloc
-++};
++-Copyright 1999, 2001, 2004, 2006, 2008, 2009, 2018-2019, 2022, 2024 Russ
+++Copyright 1999, 2001, 2004, 2006, 2008, 2009, 2018-2019, 2022, 2024, 2026 Russ
++ Allbery <rra@cpan.org>
++ 
++ This program is free software; you may redistribute it and/or modify it
++diff --git a/cpan/podlators/lib/Pod/Text/Overstrike.pm b/cpan/podlators/lib/Pod/Text/Overstrike.pm
++index 8982c42..f24a32c 100644
++--- a/cpan/podlators/lib/Pod/Text/Overstrike.pm
+++++ b/cpan/podlators/lib/Pod/Text/Overstrike.pm
++@@ -103,6 +103,16 @@ sub wrap {
++     my $output = '';
++     my $spaces = ' ' x $$self{MARGIN};
++     my $width = $$self{opt_width} - $$self{MARGIN};
 ++
-+ /* Set if a relocation is converted from a GOTPCREL relocation.  */
-+ #define R_X86_64_converted_reloc_bit (1 << 7)
-+ 
-+@@ -951,9 +957,10 @@ extern void _bfd_x86_elf_link_report_tls_transition_error
-+    const Elf_Internal_Rela *, const char *, const char *,
-+    enum elf_x86_tls_error_type) ATTRIBUTE_HIDDEN;
-+ 
-+-extern void _bfd_x86_elf_link_report_tls_invalid_section_error
-++extern void _bfd_x86_elf_link_report_error
-+   (bfd *, asection *, Elf_Internal_Shdr *, struct elf_link_hash_entry *,
-+-   Elf_Internal_Sym *, reloc_howto_type *) ATTRIBUTE_HIDDEN;
-++   Elf_Internal_Sym *, reloc_howto_type *,
-++   enum elf_x86_error_type) ATTRIBUTE_HIDDEN;
-+ 
-+ extern bool
-+ _bfd_elf_x86_copy_special_section_fields
-diff --git a/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-3.patch b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-3.patch
-new file mode 100644
-index 00000000000..ffe27798b46
---- /dev/null
-+++ b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-3.patch
-@@ -0,0 +1,130 @@
-+From b7fff15e0fe5494490ea2d222b996f8495b15ad2 Mon Sep 17 00:00:00 2001
-+From: "H.J. Lu" <hjl.tools@gmail.com>
-+Date: Fri, 31 Jul 2026 05:47:15 +0800
-+Subject: [PATCH 3/5] x86: Improve relocation error reporting
-+
-+For bfd_reloc_outofrange relocation error, instead of
-+
-+ld: pr34448-bug_4.o(.debug_addr+0x7f000008): reloc against `.text.get_tls': error 4
-+
-+linker now reports:
-+
-+ld: pr34448-bug_4.o(.debug_addr+0x7f000008): relocation `R_X86_64_64' against `.text.get_tls': out of section range
-+
-+	PR ld/34448
-+	* elf32-i386.c (elf_i386_relocate_section): Call
-+	_bfd_x86_elf_link_report_relocation_error for relocation error.
-+	* elf64-x86-64.c (elf_x86_64_relocate_section): Likewise.
-+	* elfxx-x86.c (_bfd_x86_elf_link_report_relocation_error): New.
-+	* elfxx-x86.h (_bfd_x86_elf_link_report_relocation_error): New.
-+
-+Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
-+
-+CVE: CVE-2026-91782
-+Upstream-Status: Backport [https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=283d3198beda5110a8417fd09b336a34bbd2705c]
-+
-+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-+---
-+ bfd/elf32-i386.c   |  9 ++++-----
-+ bfd/elf64-x86-64.c |  9 ++++-----
-+ bfd/elfxx-x86.c    | 31 +++++++++++++++++++++++++++++++
-+ bfd/elfxx-x86.h    |  4 ++++
-+ 4 files changed, 43 insertions(+), 10 deletions(-)
-+
-+diff --git a/bfd/elf32-i386.c b/bfd/elf32-i386.c
-+index e9192ede6ac..adc641f5347 100644
-+--- a/bfd/elf32-i386.c
-++++ b/bfd/elf32-i386.c
-+@@ -3644,11 +3644,10 @@ elf_i386_relocate_section (struct bfd_link_info *info,
-+ 	       (bfd_vma) 0, input_bfd, input_section, rel->r_offset);
-+ 	  else
-+ 	    {
-+-	      _bfd_error_handler
-+-		/* xgettext:c-format */
-+-		(_("%pB(%pA+%#" PRIx64 "): reloc against `%s': error %d"),
-+-		 input_bfd, input_section,
-+-		 (uint64_t) rel->r_offset, name, (int) r);
-++	      _bfd_x86_elf_link_report_relocation_error (input_bfd,
-++							 input_section,
-++							 name, rel,
-++							 howto, r);
-+ 	      return false;
-+ 	    }
-+ 	}
-+diff --git a/bfd/elf64-x86-64.c b/bfd/elf64-x86-64.c
-+index 97661b9fc1e..dbabcf97d9b 100644
-+--- a/bfd/elf64-x86-64.c
-++++ b/bfd/elf64-x86-64.c
-+@@ -5151,11 +5151,10 @@ elf_x86_64_relocate_section (struct bfd_link_info *info,
-+ 	    }
-+ 	  else
-+ 	    {
-+-	      _bfd_error_handler
-+-		/* xgettext:c-format */
-+-		(_("%pB(%pA+%#" PRIx64 "): reloc against `%s': error %d"),
-+-		 input_bfd, input_section,
-+-		 (uint64_t) rel->r_offset, name, (int) r);
-++	      _bfd_x86_elf_link_report_relocation_error (input_bfd,
-++							 input_section,
-++							 name, rel,
-++							 howto, r);
-+ 	      return false;
-+ 	    }
-+ 	}
-+diff --git a/bfd/elfxx-x86.c b/bfd/elfxx-x86.c
-+index 1de8135c977..12af0e8ec7b 100644
-+--- a/bfd/elfxx-x86.c
-++++ b/bfd/elfxx-x86.c
-+@@ -3424,6 +3424,37 @@ _bfd_x86_elf_link_report_error
-+   bfd_set_error (bfd_error_bad_value);
-+ }
-+ 
-++/* Report link relocation error.  */
-++
-++void
-++_bfd_x86_elf_link_report_relocation_error (bfd *abfd, asection *sec,
-++					   const char *name,
-++					   Elf_Internal_Rela *rel,
-++					   reloc_howto_type *howto,
-++					   bfd_reloc_status_type status)
-++{
-++  const char *error_msg;
-++
-++  switch (status)
-++    {
-++    case bfd_reloc_outofrange:
-++      error_msg = _("out of section range");
-++      break;
-++
-++    case bfd_reloc_notsupported:
-++      error_msg = _("not supported");
-++      break;
-++
-++    default:
-++      abort ();
+++    # Pathological margins make wrapping impossible. In this case, complain to
+++    # the user and reset the margin to 0.
+++    if ($width <= 0) {
+++        my $error = 'Margin is wider than the output width';
+++        $self->whine($self->line_count(), $error);
+++        $spaces = q{};
+++        $width = $self->{opt_width};
 ++    }
 ++
-++  _bfd_error_handler
-++    /* xgettext:c-format */
-++    (_("%pB(%pA+%#" PRIx64 "): relocation `%s' against `%s': %s"),
-++     abfd, sec, (uint64_t) rel->r_offset, howto->name, name, error_msg);
-++}
-++
-+ /* Return TRUE if symbol should be hashed in the `.gnu.hash' section.  */
++     while (length > $width) {
++         # This regex represents a single character, that's possibly underlined
++         # or in bold (in which case, it's three characters; the character, a
++@@ -198,7 +208,7 @@ created by Russ Allbery <rra@cpan.org>.  Subsequently updated by Russ Allbery.
 + 
-+ bool
-+diff --git a/bfd/elfxx-x86.h b/bfd/elfxx-x86.h
-+index 430d61d3097..48e8ab4ad73 100644
-+--- a/bfd/elfxx-x86.h
-++++ b/bfd/elfxx-x86.h
-+@@ -962,6 +962,10 @@ extern void _bfd_x86_elf_link_report_error
-+    Elf_Internal_Sym *, reloc_howto_type *,
-+    enum elf_x86_error_type) ATTRIBUTE_HIDDEN;
++ Copyright 2000 Joe Smith <Joe.Smith@inwap.com>
 + 
-++extern void _bfd_x86_elf_link_report_relocation_error
-++  (bfd *, asection *, const char *, Elf_Internal_Rela *,
-++   reloc_howto_type *, bfd_reloc_status_type) ATTRIBUTE_HIDDEN;
-++
-+ extern bool
-+ _bfd_elf_x86_copy_special_section_fields
-+   (const bfd *, bfd *, const Elf_Internal_Shdr *,
-diff --git a/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-4.patch b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-4.patch
-new file mode 100644
-index 00000000000..dac9b3ba524
---- /dev/null
-+++ b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-4.patch
-@@ -0,0 +1,50 @@
-+From bde043c2c54d0c0fe230bd7e6e045b884178563d Mon Sep 17 00:00:00 2001
-+From: "H.J. Lu" <hjl.tools@gmail.com>
-+Date: Sat, 1 Aug 2026 11:23:39 +0800
-+Subject: [PATCH 4/5] x86: Check if needed dynamic relocation section is
-+ created
-+
-+Since elf_link_read_relocs_from_section aborts for bad relocation,
-+further relocations won't be processed and needed dynamic relocation
-+section won't be created.  Skip dynamic relocation count if needed
-+dynamic relocation section hasn't been created.
-+
-+	PR ld/34448
-+	* elfxx-x86.c (_bfd_x86_elf_late_size_sections): Skip dynamic
-+	relocation count if needed dynamic relocation section hasn't been
-+	created.
-+
-+Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
-+
-+CVE: CVE-2026-91782
-+Upstream-Status: Backport [https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=0a84e5602163e9f95a6f137ced28aff0507ce790]
-+
-+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-+---
-+ bfd/elfxx-x86.c | 13 +++++++++++++
-+ 1 file changed, 13 insertions(+)
-+
-+diff --git a/bfd/elfxx-x86.c b/bfd/elfxx-x86.c
-+index 12af0e8ec7b..79fb4b1535f 100644
-+--- a/bfd/elfxx-x86.c
-++++ b/bfd/elfxx-x86.c
-+@@ -2331,6 +2331,19 @@ _bfd_x86_elf_late_size_sections (struct bfd_link_info *info)
-+ 	      else if (p->count != 0)
-+ 		{
-+ 		  srel = elf_section_data (p->sec)->sreloc;
-++		  if (!srel)
-++		    {
-++		      /* NB: Since elf_link_read_relocs_from_section
-++			 aborts for bad relocation, further relocations
-++			 won't be processed and needed dynamic relocation
-++			 section won't be created afterwards.  */
-++		      _bfd_error_handler
-++			/* xgettext:c-format */
-++			(_("%pB: dynamic relocation section is needed "
-++			   "for section `%pA'"),
-++			 p->sec->owner, p->sec);
-++		      continue;
-++		    }
-+ 		  srel->size += p->count * htab->sizeof_reloc;
-+ 		  if ((p->sec->output_section->flags & SEC_READONLY) != 0
-+ 		      && (info->flags & DF_TEXTREL) == 0)
-diff --git a/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-5.patch b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-5.patch
-new file mode 100644
-index 00000000000..0a67d586dac
---- /dev/null
-+++ b/meta/recipes-devtools/binutils/binutils/CVE-2026-91782-5.patch
-@@ -0,0 +1,65 @@
-+From a153109ece5591bc4f7eede453168dc76b301d56 Mon Sep 17 00:00:00 2001
-+From: "H.J. Lu" <hjl.tools@gmail.com>
-+Date: Wed, 5 Aug 2026 16:43:05 +0800
-+Subject: [PATCH 5/5] ld: Check input section garbage collection error
-+
-+The ELF backend gc_mark_extra_sections function may return false for
-+error and bfd_gc_sections may return false on invalid input:
-+
-+ld: pr34448-bug_18.o: bad reloc symbol index (0xf2000005 >= 0x13) for offset 0x4 in section `.text.get_tls[get_tls]'
-+
-+Change bfd_elf_gc_sections to return false if gc_mark_extra_sections
-+return false.  Change lang_gc_sections to check bfd_gc_sections return
-+and report the fatal error.
-+
-+bfd/
-+	PR ld/34448
-+	* elflink.c (bfd_elf_gc_sections): Return false if
-+	gc_mark_extra_sections return false.
-+
-+ld/
-+	PR ld/34448
-+	* ldlang.c (lang_gc_sections): Check bfd_gc_sections return and
-+	report the fatal error.
-+
-+Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
-+
-+CVE: CVE-2026-91782
-+Upstream-Status: Backport [https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=a692a633d407995a5ce87e84a0b1032e9ac51360]
-+
-+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-+---
-+ bfd/elflink.c | 3 ++-
-+ ld/ldlang.c   | 5 +++--
-+ 2 files changed, 5 insertions(+), 3 deletions(-)
-+
-+diff --git a/bfd/elflink.c b/bfd/elflink.c
-+index 0af9837a28c..7f354520fc2 100644
-+--- a/bfd/elflink.c
-++++ b/bfd/elflink.c
-+@@ -14753,7 +14753,8 @@ bfd_elf_gc_sections (bfd *obfd, struct bfd_link_info *info)
++-Copyright 2001, 2004, 2008, 2014, 2018-2019, 2022, 2024 Russ Allbery
+++Copyright 2001, 2004, 2008, 2014, 2018-2019, 2022, 2024, 2026 Russ Allbery
++ <rra@cpan.org>
++ 
++ This program is free software; you may redistribute it and/or modify it
++diff --git a/cpan/podlators/lib/Pod/Text/Termcap.pm b/cpan/podlators/lib/Pod/Text/Termcap.pm
++index b628d7a..902edd4 100644
++--- a/cpan/podlators/lib/Pod/Text/Termcap.pm
+++++ b/cpan/podlators/lib/Pod/Text/Termcap.pm
++@@ -147,6 +147,15 @@ sub wrap {
++         return $self->SUPER::wrap($_);
 +     }
 + 
-+   /* Allow the backend to mark additional target specific sections.  */
-+-  obed->gc_mark_extra_sections (info, gc_mark_hook);
-++  if (!obed->gc_mark_extra_sections (info, gc_mark_hook))
-++    return false;
+++    # Pathological margins make wrapping impossible. In this case, complain to
+++    # the user and reset the margin to 0.
+++    if ($width <= 0) {
+++        my $error = 'Margin is wider than the output width';
+++        $self->whine($self->line_count(), $error);
+++        $spaces = q{};
+++        $width = $self->{opt_width};
+++    }
+++
++     # $code matches a single special sequence.  $char matches any number of
++     # special sequences preceding a single character other than a newline.
++     # $shortchar matches some sequence of $char ending in codes followed by
++@@ -263,7 +272,7 @@ Russ Allbery <rra@cpan.org>
++ =head1 COPYRIGHT AND LICENSE
 + 
-+   /* ... and mark SEC_EXCLUDE for those that go.  */
-+   return elf_gc_sweep (obfd, info);
-+diff --git a/ld/ldlang.c b/ld/ldlang.c
-+index 886c49a1861..65494acca00 100644
-+--- a/ld/ldlang.c
-++++ b/ld/ldlang.c
-+@@ -8165,8 +8165,9 @@ lang_gc_sections (void)
-+ 	}
++ Copyright 1999, 2001-2002, 2004, 2006, 2008-2009, 2014-2015, 2018-2019, 2022,
++-2024 Russ Allbery <rra@cpan.org>
+++2024, 2026 Russ Allbery <rra@cpan.org>
++ 
++ This program is free software; you may redistribute it and/or modify it
++ under the same terms as Perl itself.
++-- 
++2.35.6
+diff --git a/meta/recipes-devtools/perl/files/CVE-2026-82560_p2.patch b/meta/recipes-devtools/perl/files/CVE-2026-82560_p2.patch
+new file mode 100644
+index 00000000000..7a872af2a63
+--- /dev/null
++++ b/meta/recipes-devtools/perl/files/CVE-2026-82560_p2.patch
+@@ -0,0 +1,298 @@
++From 092070954c04cffeb6ffd57a78d796eed2f66e9c Mon Sep 17 00:00:00 2001
++From: Russ Allbery <rra@cpan.org>
++Date: Sat, 29 Aug 2026 10:38:02 -0700
++Subject: [PATCH] Test wrapping and fix Pod::Text::Overstrike
++
++Add tests for wrapping in Pod::Text and subclasses when the margin
++equals or exceeds the output width, and fix another bug discovered
++via that test in Pod::Text::Overstrike wrapping at a formatted space.
++Remove any partial space formatting or bold or underlined spaces from
++the start of the subsequent line.
++
++CVE: CVE-2026-82560
++Upstream-Status: Backport [https://github.com/rra/podlators/commit/092070954c04cffeb6ffd57a78d796eed2f66e9c]
++
++Backport Changes:
++- Omit the podlators 6.1.1 release-note hunk from Changes; Perl's
++  bundled copy retains its 6.0.2 distribution version and changelog.
++- Use a 71-test plan for the plain-text suite, which lacks upstream's
++  unrelated c-with-newline snippet and its two checks.
++- Apply that suite's copyright update to its existing 2024 notice.
++
++Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
++---
++ cpan/podlators/lib/Pod/Text/Overstrike.pm           | 15 ++++++++++-----
++ cpan/podlators/t/data/snippets/color/wrap-width     | 21 +++++++++++++++++++++
++ .../podlators/t/data/snippets/overstrike/wrap-width | 21 +++++++++++++++++++++
++ cpan/podlators/t/data/snippets/termcap/wrap-width   | 20 ++++++++++++++++++++
++ cpan/podlators/t/data/snippets/text/wrap-width      | 21 +++++++++++++++++++++
++ cpan/podlators/t/text/color.t                       |  7 ++++---
++ cpan/podlators/t/text/overstrike.t                  |  6 +++---
++ cpan/podlators/t/text/snippets.t                    |  6 +++---
++ cpan/podlators/t/text/termcap.t                     |  7 ++++---
++ 9 files changed, 107 insertions(+), 17 deletions(-)
++
++diff --git a/cpan/podlators/lib/Pod/Text/Overstrike.pm b/cpan/podlators/lib/Pod/Text/Overstrike.pm
++index f24a32c..b91f116 100644
++--- a/cpan/podlators/lib/Pod/Text/Overstrike.pm
+++++ b/cpan/podlators/lib/Pod/Text/Overstrike.pm
++@@ -113,14 +113,19 @@ sub wrap {
++         $width = $self->{opt_width};
 +     }
 + 
-+-  if (link_info.gc_sections)
-+-    bfd_gc_sections (link_info.output_bfd, &link_info);
-++  if (link_info.gc_sections
-++      && !bfd_gc_sections (link_info.output_bfd, &link_info))
-++    fatal (_("%P: --gc-sections failed: %E\n"));
+++    # This regex represents a single character, that's possibly underlined or
+++    # in bold (in which case, it's three characters; the character, a
+++    # backspace, and a character).  Use [^\n] rather than . to protect against
+++    # odd settings of $*.
+++    my $char = '(?:[^\n][\b])?[^\n]';
+++
+++    # Perform the wrapping.  After we find a break point, remove any
+++    # underlined or bold spaces left over in the input text after the break
+++    # point.
++     while (length > $width) {
++-        # This regex represents a single character, that's possibly underlined
++-        # or in bold (in which case, it's three characters; the character, a
++-        # backspace, and a character).  Use [^\n] rather than . to protect
++-        # against odd settings of $*.
++-        my $char = '(?:[^\n][\b])?[^\n]';
++         if (s/^((?>$char){0,$width})(?:\Z|[ \t\n]+)//) {
++             $output .= $spaces . $1 . "\n";
+++            s/^(?:[\b][ _])?(?:[ ][\b][ ])*//;
++         } else {
++             last;
++         }
++diff --git a/cpan/podlators/t/data/snippets/color/wrap-width b/cpan/podlators/t/data/snippets/color/wrap-width
++new file mode 100644
++index 0000000..0ca0e66
++--- /dev/null
+++++ b/cpan/podlators/t/data/snippets/color/wrap-width
++@@ -0,0 +1,21 @@
+++[name]
+++Wrap with too-long indent
+++
+++[input]
+++=over 72
+++
+++This paragraph cannot be wrapped because the total margin is equal to the
+++maximum width.
+++
+++=back
+++
+++[output]
+++This paragraph cannot be wrapped because the total margin is equal to the
+++maximum width.
+++
+++[1mPOD ERRORS[0m
+++    Hey! [1mThe above document had some coding errors, which are explained[0m
+++    [1mbelow:[0m
+++
+++    Around line 6:
+++        Margin is wider than the output width
++diff --git a/cpan/podlators/t/data/snippets/overstrike/wrap-width b/cpan/podlators/t/data/snippets/overstrike/wrap-width
++new file mode 100644
++index 0000000..4643b86
++--- /dev/null
+++++ b/cpan/podlators/t/data/snippets/overstrike/wrap-width
++@@ -0,0 +1,21 @@
+++[name]
+++Wrap with too-long indent
+++
+++[input]
+++=over 72
+++
+++This paragraph cannot be wrapped because the total margin is equal to the
+++maximum width.
+++
+++=back
+++
+++[output]
+++This paragraph cannot be wrapped because the total margin is equal to the
+++maximum width.
+++
+++PPOODD  EERRRROORRSS
+++    Hey! TThhee  aabboovvee  ddooccuummeenntt  hhaadd  ssoommee  ccooddiinngg  eerrrroorrss,,  wwhhiicchh  aarree  eexxppllaaiinneedd
+++    bbeellooww::
+++
+++    Around line 6:
+++        Margin is wider than the output width
++diff --git a/cpan/podlators/t/data/snippets/termcap/wrap-width b/cpan/podlators/t/data/snippets/termcap/wrap-width
++new file mode 100644
++index 0000000..251dce5
++--- /dev/null
+++++ b/cpan/podlators/t/data/snippets/termcap/wrap-width
++@@ -0,0 +1,20 @@
+++[name]
+++Wrap with too-long indent
+++
+++[input]
+++=over 76
+++
+++This paragraph cannot be wrapped because the total margin is equal to the
+++maximum width.
+++
+++=back
+++
+++[output]
+++This paragraph cannot be wrapped because the total margin is equal to the
+++maximum width.
+++
+++[1mPOD ERRORS[m
+++    Hey! [1mThe above document had some coding errors, which are explained below:[m
+++
+++    Around line 6:
+++        Margin is wider than the output width
++diff --git a/cpan/podlators/t/data/snippets/text/wrap-width b/cpan/podlators/t/data/snippets/text/wrap-width
++new file mode 100644
++index 0000000..2e3e45f
++--- /dev/null
+++++ b/cpan/podlators/t/data/snippets/text/wrap-width
++@@ -0,0 +1,21 @@
+++[name]
+++Wrap with too-long indent
+++
+++[input]
+++=over 72
+++
+++This paragraph cannot be wrapped because the total margin is equal to the
+++maximum width.
+++
+++=back
+++
+++[output]
+++This paragraph cannot be wrapped because the total margin is equal to the
+++maximum width.
+++
+++POD ERRORS
+++    Hey! The above document had some coding errors, which are explained
+++    below:
+++
+++    Around line 6:
+++        Margin is wider than the output width
++diff --git a/cpan/podlators/t/text/color.t b/cpan/podlators/t/text/color.t
++index e0edb79..2679c03
++--- a/cpan/podlators/t/text/color.t
+++++ b/cpan/podlators/t/text/color.t
++@@ -2,7 +2,7 @@
++ #
++ # Test Pod::Text::Color behavior with various snippets.
++ #
++-# Copyright 2002, 2004, 2006, 2009, 2012-2013, 2018-2019, 2023-2024
+++# Copyright 2002, 2004, 2006, 2009, 2012-2013, 2018-2019, 2023-2024, 2026
++ #     Russ Allbery <rra@cpan.org>
++ #
++ # This program is free software; you may redistribute it and/or modify it
++@@ -13,7 +13,7 @@ use warnings;
++ 
++ use lib 't/lib';
++ 
++-use Test::More tests => 13;
+++use Test::More tests => 15;
++ use Test::Podlators qw(test_snippet);
++ 
++ # Load the module.
++@@ -26,7 +26,8 @@ delete $ENV{NO_COLOR};
++ 
++ # List of snippets run by this test.
++ my @snippets = qw(
++-    escape-wrapping nonbreaking-wrap tag-width tag-wrapping width wrapping
+++    escape-wrapping nonbreaking-wrap tag-width tag-wrapping width wrap-width
+++    wrapping
++ );
++ 
++ # Run all the tests.
++diff --git a/cpan/podlators/t/text/overstrike.t b/cpan/podlators/t/text/overstrike.t
++index 16bd29d..ebb3ae5
++--- a/cpan/podlators/t/text/overstrike.t
+++++ b/cpan/podlators/t/text/overstrike.t
++@@ -2,7 +2,7 @@
++ #
++ # Test Pod::Text::Overstrike with various snippets.
++ #
++-# Copyright 2002, 2004, 2006, 2009, 2012-2013, 2018-2019, 2024
+++# Copyright 2002, 2004, 2006, 2009, 2012-2013, 2018-2019, 2024, 2026
++ #     Russ Allbery <rra@cpan.org>
++ #
++ # This program is free software; you may redistribute it and/or modify it
++@@ -15,7 +15,7 @@ use warnings;
++ 
++ use lib 't/lib';
++ 
++-use Test::More tests => 7;
+++use Test::More tests => 9;
++ use Test::Podlators qw(test_snippet);
++ 
++ BEGIN {
++@@ -23,7 +23,7 @@ BEGIN {
 + }
 + 
-+ /* Worker for lang_find_relro_sections_1.  */
++ # List of snippets run by this test.
++-my @snippets = qw(nonbreaking-wrap tag-width wrapping);
+++my @snippets = qw(nonbreaking-wrap tag-width wrap-width wrapping);
++ 
++ # Run all the tests.
++ for my $snippet (@snippets) {
++diff --git a/cpan/podlators/t/text/snippets.t b/cpan/podlators/t/text/snippets.t
++index 83e8ad0..f0532e3 100644
++--- a/cpan/podlators/t/text/snippets.t
+++++ b/cpan/podlators/t/text/snippets.t
++@@ -2,7 +2,7 @@
++ #
++ # Test Pod::Text behavior with various snippets.
++ #
++-# Copyright 2002, 2004, 2006-2009, 2012, 2018-2020, 2022, 2024
+++# Copyright 2002, 2004, 2006-2009, 2012, 2018-2020, 2022, 2024-2026
++ #     Russ Allbery <rra@cpan.org>
++ #
++ # This program is free software; you may redistribute it and/or modify it
++@@ -15,7 +15,7 @@ use warnings;
++ 
++ use lib 't/lib';
++ 
++-use Test::More tests => 69;
+++use Test::More tests => 71;
++ use Test::Podlators qw(test_snippet);
++ 
++ # Load the module.
++@@ -30,7 +30,7 @@ my @snippets = qw(
++     guesswork-no-quoting late-encoding link-rt link-url margin naive
++     name-quotes name-quotes-none non-latin nonbreaking-space
++     nonbreaking-space-l nonbreaking-wrap nourls periods quotes-opt
++-    s-whitespace sentence-spacing utf8 verbatim
+++    s-whitespace sentence-spacing utf8 verbatim wrap-width
++ );
++ 
++ # Run all the tests.
++diff --git a/cpan/podlators/t/text/termcap.t b/cpan/podlators/t/text/termcap.t
++index 57688ed..1914dd0
++--- a/cpan/podlators/t/text/termcap.t
+++++ b/cpan/podlators/t/text/termcap.t
++@@ -2,7 +2,7 @@
++ #
++ # Test Pod::Text::Termcap behavior with various snippets.
++ #
++-# Copyright 2002, 2004, 2006, 2009, 2012-2014, 2018-2019, 2022, 2024
+++# Copyright 2002, 2004, 2006, 2009, 2012-2014, 2018-2019, 2022, 2024, 2026
++ #     Russ Allbery <rra@cpan.org>
++ #
++ # This program is free software; you may redistribute it and/or modify it
++@@ -15,7 +15,7 @@ use warnings;
++ 
++ use lib 't/lib';
++ 
++-use Test::More tests => 17;
+++use Test::More tests => 19;
++ use Test::Podlators qw(test_snippet);
++ 
++ # Load the module.
++@@ -35,7 +35,8 @@ is($parser->format_regex(), "\\\e\\[1m|\\\e\\[4m|\\\e\\[m", 'Character regex');
++ 
++ # List of snippets run by this test.
++ my @snippets = qw(
++-    escape-wrapping nonbreaking-wrap tag-width tag-wrapping width wrapping
+++    escape-wrapping nonbreaking-wrap tag-width tag-wrapping width wrap-width
+++    wrapping
++ );
++ 
++ # Run all the tests.
++-- 
++2.35.6
+diff --git a/meta/recipes-devtools/perl/perl_5.44.0.bb b/meta/recipes-devtools/perl/perl_5.44.0.bb
+index 2c2e0755788..24381ee5558 100644
+--- a/meta/recipes-devtools/perl/perl_5.44.0.bb
++++ b/meta/recipes-devtools/perl/perl_5.44.0.bb
+@@ -15,6 +15,8 @@ SRC_URI = "https://www.cpan.org/src/5.0/perl-${PV}.tar.gz;name=perl \
+            file://perl-dynloader.patch \
+            file://0002-Constant-Fix-up-shebang.patch \
+            file://0001-cpan-Sys-Syslog-Makefile.PL-Fix-_PATH_LOG-for-determ.patch \
++           file://CVE-2026-82560_p1.patch \
++           file://CVE-2026-82560_p2.patch \
+            "
+ SRC_URI:append:class-native = " \
+            file://perl-configpm-switch.patch \
