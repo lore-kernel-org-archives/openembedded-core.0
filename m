@@ -1,63 +1,62 @@
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8403.1796855590161474202
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8405.1796855591029103264
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:33:10 -0800
+ Wed, 09 Dec 2026 14:33:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=VPyX8eD0;
- spf=pass (domain: smile.fr, ip: 209.85.221.47, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so9017f8f.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:09 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=k9ukux6M;
+ spf=pass (domain: smile.fr, ip: 209.85.221.41, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e3b22e971so821666f8f.0
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=smile.fr; s=google2; t=1796855589; x=1797460389; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xAKVyPK+8YTG5R8SVGRR0ZQexPKtmJmqQajYSKdnVcY=;
-        b=VPyX8eD0h7q0uKAKcIrEQgoLbYYFirfh37XT6Xo6ot+PTIyKHWWZLft0DujZtajE+5
-         GRHmRmdI8SWgiqK5PHRfxJviOyY7L3/f7xZHgHc1ZBtOSbLXq96kuMi1zptkmGk86hGS
-         VGyuvtyE9fVF6nDPPMLNcO8P8CMpFN3h66p8DhrP2/iziHJhCAepMFGb+B7x0GQE6F42
-         BwEFtljOe0ZNKYVaSh1y4ZgAy4bxyBNs4gjY8XzOoyzyR/XfOBXOkHqD+/i+xSeKjBKN
-         wRJaygljIzj+dNsCIIKvXl+z0LteXPu4JOEjwcdSfpIUSihH/iJmE2l8XOhpEoZ0zfzI
-         3Gtw==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9qym8gmPTba1i/owji8IckOyu9xyQV7H0kPRpmFTUC0=;
+        b=k9ukux6M43jKmVDMoj265VWPLDXlyvca69McPWo7Mdxm8UURooEPZGOzbdh0uAYa6W
+         lNgx1A0EMLVz3R/7kYJ8/43AFKBawy8HqP0PvUPC21XihULoDPfbIN3AMblZb6NVDe8l
+         5AwNZozX/tzjtijQvfLs1WCRC4vsIhYlPHl2i+pwNKRvl6qK3zYFVqqCgM1mTtn3ehTH
+         T6MECzEYnJpn6felFTZLINzww//r/mo4a9B9c3sRI4CR9SMtctXNCK5Gw/L8ByNA65gs
+         YQdCxK+pmTGt1I/GrEGhkJRLrKhsi5zzL2q70dNrIi8nv/mKbkKu8yQ13L7GBLzu3l1G
+         Jknw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796855589; x=1797460389;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xAKVyPK+8YTG5R8SVGRR0ZQexPKtmJmqQajYSKdnVcY=;
-        b=YDcbMDNy4+NvM+S6tNwIpttsk10VFKzUNcp4Gvi2jwpZQ4kKsDS6s1Q/NemJ1yFcvO
-         TfOPhOdInflpKwolhAWkXHrrYhk9sDFmB2HhRuedBr8W6rVG9AD8WZFcu380WbAprYwZ
-         8cfTSzwxw+iBuUHhWC453tmA1WcuH/PViyEoz8c2xpvZP9gzYwOZ1HwLuRCeuPElXfCn
-         eCkCrFXVGUipJmBs1sIZDkH34PudTn69XKdJkzdguc75QD2pE+Hro49G9Ewhm7aL4v/Y
-         nQrRHlKLUVoWpSBAeo7ymvzAnCtAMJWyDu6ewYB9Gh5Pbvc+mLpE3zjlctBzIx9nheFa
-         H3hQ==
-X-Gm-Message-State: APuU4Z9kjD01Wso/2ivewx/z5QgJWEQrEqvCzvHuhyWS5cQZoRKOk/xl
-	/rzGlKpYsGHQN+6UdE5egXq6ZGKHmmuP4JJImedwecMkGCyldt+PxAZwQt+eAwqW56+SEGI71lL
-	w31yZYg0=
-X-Gm-Gg: AZFdTZeZxYgL4S+VlRaXsOybbQbS9FsWq3cIk6Sn8zLB1AspNDlaRcJwuLgMY2KrEtR
-	+httj9nz1BHvpGgl1PN8uniIwDvsrtHIDDXV708kvD96qaSzUbEFYmasu7Baw/cZWQfqdEOMt9q
-	n+197+NWjRqmL8fb6FupVY1F5toGF8Z+oCsDS2EF0CdIskCfGFzh7qM4TVKjjTaWu+0p5Jq0WlO
-	5cjKNMK2Hg/jOK/isjnQcm1mQx3Qkyjs6e7zV9Uxg8DM0JqeDOURt/o4LSAQHvJ53YqFrwvmX4w
-	Sdssvty0Mt4lXZf6immNEiqxXVEamlkumRqD9h9WnD0ylz+TvqhVOT2PppP+xZoDrKPTfN72lP7
-	w5MESX00jdKq7GzV0T8EQI66PzxXRXawT7XVN+Yyt9CMjiJjvLGyyaBpVnchQXtrx6y5UV6jZaW
-	l4nDO2FKTiRkmCGpSMWrFFsBVeVo+86pQeAPb0CJsDL4lG8ThNOUL50ee4bgcJqPuD+LAVEeGoI
-	jmVaDYMjmIVVGk0G9WJhUuVXErPre3pagLogpX2CpBrLDagnwCe9/QpwM2hW75KqAlnkcj9bKwT
-	FXBfAeYt1l7AuMn0Gt8tIUpSAQxgoXbHOlXjT92npa6Zq6JLjAlKfF4eLHdHGU9EY2wxFU4jxKv
-	kdXj3T4mwmCSV3yHQ2jAz7RqPtyc2yQ==
-X-Received: by 2002:a05:600c:8b85:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bc0ed2ff94mr74776445e9.8.1796855588540;
-        Wed, 09 Dec 2026 14:33:08 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=9qym8gmPTba1i/owji8IckOyu9xyQV7H0kPRpmFTUC0=;
+        b=h+nenMbdBooL412kXKekXuhB1DXwbiawqkoY34kwp5OS1WqI8Alt5j6e3Smk6O8cCN
+         RpBMc1BHV13haOfXWaeusYxW5wYlig04WZch6yvHdGhLv6RDF2k/TQu9GRm3jOkLVHNx
+         h6lQz4u5tft/+xnSL4dxPOn7qQT4x/1Gov8BtBj99NtZQqIyL548lubCxOmf3zdWvujA
+         MKnLvkLUWGttmu68pDtCW/enbadoQGV7gQl35RyqL5YrgJDAJ+56ovWpYXeIMUF78efO
+         o7Pl56KllhreKYiPaxjqAAxXEyijedtOiUUxaLa4Unjqftchna8f7VPPhMYFaBUoqT4D
+         C3Fw==
+X-Gm-Message-State: APuU4Z/YjQAAeeU8yR4Nt8ehWdbqtdSIDE+Upgl4A8wM7+ylox++eRdH
+	YLQ7deYx56qL5UGajB3gRtP9DuAlufTLHppqjvNwrOAfRVgwpMRFWGPBhpY2mKUUJcdM4NOoLa+
+	ceqQm3t0=
+X-Gm-Gg: AZFdTZcdFjPpYP+FQMHr9LH0MZ4Qalwl5gvcR2y8XqOQ3bLIlQCPb6X1afa3ReKny2z
+	UkdfMIzqjKXhOIbHMWE9eNdHwc9mWE0UNIjtHlNp2ROjfCygcaUEn6oXFvxEwChpKaGV1K/JY83
+	P9pdbMtcUTc/LpeiZqlqF4/wCXUtYrmjc2Ah3YgcsSMcxQwK2yZrYiUMIoOQUsCkr7Zqtkl5fNV
+	R7UfJVSDV4ZImq8xmknefkfgnK1P8aAAzgBnfUR9rtBIysgbIIaQuwx+cxmWl4uKn141KN6H6GP
+	42LFxtrjLq+IPbZFCMji4lQe3wbj33P7NZRgCeYee5rIgecUyoLsclRTzOoTvfNseucH3IySyLM
+	hQPkY88j+6e3CMDjxWOnzU77cKYkkc0mRyVpUc5EguzZZMMDfV43i9BiQw7n/VClRB4NUFvlHoV
+	WngHETGx9GzxHGEyAEv7UZTKCpexS6b9iDkFNguT7YJb7r1/Kg5UhgxtWF4ymN70fwEnScdFMGx
+	wDxuAzE9UGkVB2MDJga9+ThzlVLTwbzvy1M1ruOyivaNuTPXaMxJGNcKNg3Mu8jmjDKiSBOAn0C
+	/rUVlZPO1x+YMqGIfujFCFR2Pa9CRCRWvkaLcYw5i0gqrjIbMYmLp+MYibwaBweqHdBgg8uRzkF
+	u4rPZqLQLnjcQYWSSqkcdfXellz9XOGHf16aCAiFtBWFu/WqdCQ==
+X-Received: by 2002:a05:600c:4694:b0:4bb:f078:9a47 with SMTP id 5b1f17b1804b1-4bc0ed114f1mr74498325e9.17.1796855589482;
+        Wed, 09 Dec 2026 14:33:09 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.33.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.33.09
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:33:08 -0800 (PST)
+        Wed, 09 Dec 2026 14:33:09 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 57/76] curl: fix CVE-2026-94266
-Date: Wed,  9 Dec 2026 23:31:58 +0100
-Message-ID: <fcab322622d1a2a950cfebac46ceb75872a2fcbc.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 59/76] busybox: patch CVE-2026-136411
+Date: Wed,  9 Dec 2026 23:32:00 +0100
+Message-ID: <43492845b06c46ce4d46b296fce2582ac1cff574.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -65,262 +64,123 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252463
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252465
 Content-Type: text/plain; charset="utf-8"
 
-From: João Marcos Costa (Schneider Electric) <joaomarcos.costa@bootlin.com>
+From: Peter Marko <peter.marko@siemens.com>
 
-This vulnerability, marked as High [1], was fixed upstream [2] since
-v8.23.0.
+Pick commit mentioned as "patch" in NVD CVE links.
 
-Backport the fix to curl v8.22.0.
-
-[1] https://nvd.nist.gov/vuln/detail/cve-2026-94266
-[2] https://curl.se/docs/CVE-2026-94266.html
-
-Signed-off-by: João Marcos Costa (Schneider Electric) <joaomarcos.costa@bootlin.com>
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit e0be2dba659b8ccc88f6ffeca3c2918eb9d7c262)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../curl/curl/CVE-2026-94266.patch            | 220 ++++++++++++++++++
- meta/recipes-support/curl/curl_8.22.0.bb      |   1 +
- 2 files changed, 221 insertions(+)
- create mode 100644 meta/recipes-support/curl/curl/CVE-2026-94266.patch
+ .../busybox/busybox/CVE-2026-136411.patch     | 84 +++++++++++++++++++
+ meta/recipes-core/busybox/busybox_1.38.0.bb   |  1 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
 
-diff --git a/meta/recipes-support/curl/curl/CVE-2026-94266.patch b/meta/recipes-support/curl/curl/CVE-2026-94266.patch
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch b/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
 new file mode 100644
-index 00000000000..dc4d33c5297
+index 00000000000..048bb867c4f
 --- /dev/null
-+++ b/meta/recipes-support/curl/curl/CVE-2026-94266.patch
-@@ -0,0 +1,220 @@
-+From 48e89204f431dc7ae52cf4d02ce7a8f38209ff6b Mon Sep 17 00:00:00 2001
-+From: Daniel Stenberg <daniel@haxx.se>
-+Date: Mon, 21 Sep 2026 11:13:13 +0200
-+Subject: [PATCH] getinfo: make sure CURLINFO_EFFECTIVE_URL does not contain
-+ creds
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
+@@ -0,0 +1,84 @@
++From b67f7b7d14ac98ca84491718d364b955d21a9cd5 Mon Sep 17 00:00:00 2001
++From: Denys Vlasenko <vda.linux@googlemail.com>
++Date: Fri, 6 Nov 2026 20:33:51 +0100
++Subject: [PATCH] tftpd: make DIR argiment work for non-root too, strip leading
++ /
 +
-+Reported-by: Joshua Rogers
++function                                             old     new   delta
++tftpd_main                                           573     589     +16
 +
-+Verified in test 1876
++Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
 +
-+Closes #23016
-+
-+CVE: CVE-2026-94266
-+Upstream-Status: Backport [https://github.com/curl/curl/commit/7a6bd027d0de2b6857472d35da090ef60cc29f19]
-+
-+Signed-off-by: João Marcos Costa <joaomarcos.costa@bootlin.com>
++CVE: CVE-2026-136411
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/b67f7b7d14ac98ca84491718d364b955d21a9cd5]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
 +---
-+ lib/getinfo.c          | 47 +++++++++++++++++++++++++----
-+ lib/transfer.c         |  1 +
-+ lib/url.c              |  1 +
-+ lib/urldata.h          |  1 +
-+ tests/data/Makefile.am |  2 +-
-+ tests/data/test1876    | 67 ++++++++++++++++++++++++++++++++++++++++++
-+ 6 files changed, 113 insertions(+), 6 deletions(-)
-+ create mode 100644 tests/data/test1876
++ networking/tftp.c | 29 +++++++++++++++++++++++------
++ 1 file changed, 23 insertions(+), 6 deletions(-)
 +
-+diff --git a/lib/getinfo.c b/lib/getinfo.c
-+index 23f1de2..eda62da 100644
-+--- a/lib/getinfo.c
-++++ b/lib/getinfo.c
-+@@ -63,6 +63,7 @@ void Curl_initinfo(struct Curl_easy *data)
++diff --git a/networking/tftp.c b/networking/tftp.c
++index 9771a8225..c617cb0eb 100644
++--- a/networking/tftp.c
+++++ b/networking/tftp.c
++@@ -362,8 +362,8 @@ static int tftp_protocol(
++ 	 * tftp -> "\0\4\0\1"
++ 	 * ...
++ 	 * Download with option of blksize 16384:
++-	 * tftp -> "\0\1FILENAME\0octet\0blksize\00016384\0"
++-	 *         "\0\6blksize\00016384\0" <- tftpd
+++	 * tftp -> "\0\1FILENAME\0octet\0blksize\0""16384\0"
+++	 *         "\0\6blksize\0""16384\0" <- tftpd
++ 	 * tftp -> "\0\4\0\0"
++ 	 *         "\0\3\0\1FILEDATA..." <- tftpd
++ 	 * tftp -> "\0\4\0\1"
++@@ -375,8 +375,8 @@ static int tftp_protocol(
++ 	 *         "\0\4\0\1" <- tftpd
++ 	 * ...
++ 	 * Upload with option of blksize 16384:
++-	 * tftp -> "\0\2FILENAME\0octet\0blksize\00016384\0"
++-	 *         "\0\6blksize\00016384\0" <- tftpd
+++	 * tftp -> "\0\2FILENAME\0octet\0blksize\0""16384\0"
+++	 *         "\0\6blksize\0""16384\0" <- tftpd
++ 	 * tftp -> "\0\3\0\1FILEDATA..."
++ 	 *         "\0\4\0\1" <- tftpd
++ 	 * ...
++@@ -916,7 +916,15 @@ int tftpd_main(int argc UNUSED_PARAM, char **argv)
++ 		G.pw = xgetpwnam(user_opt);
++ 	}
++ 	if (argv[0]) {
++-		xchroot(argv[0]);
+++		const char *DIR = argv[0];
+++		if (chroot(DIR) == 0)
+++			DIR = "/";
+++		/*
+++		 * If chroot failed, assume that we aren't root,
+++		 * and at least chdir to the specified DIR.
+++		 * If chroot worked, move current dir to new "/":
+++		 */
+++		xchdir(DIR);
++ 	}
 + 
-+   curlx_safefree(info->contenttype);
-+   curlx_safefree(info->wouldredirect);
-++  curlx_safefree(info->effective_url);
++ 	result = recv_from_to(STDIN_FILENO,
++@@ -944,12 +952,21 @@ int tftpd_main(int argc UNUSED_PARAM, char **argv)
++ 	G.block_buf_tail[0] = '\0';
 + 
-+   memset(&info->primary, 0, sizeof(info->primary));
-+   info->retry_after = 0;
-+@@ -76,15 +77,51 @@ void Curl_initinfo(struct Curl_easy *data)
-+ #endif
-+ }
-+ 
-++static CURLcode effective_url(struct Curl_easy *data,
-++                              const char **param_charp)
-++{
-++  const char *s = Curl_bufref_ptr(&data->state.url);
-++  *param_charp = s ? s : "";
-++  if(s) {
-++    char *url = NULL;
-++    /* Make a copy of the URL without credentials */
-++    CURLU *u = curl_url();
-++    CURLUcode uc;
-++    if(!u)
-++      return CURLE_OUT_OF_MEMORY;
++ 	local_file = G.block_buf + 2;
 ++
-++    uc = curl_url_set(u, CURLUPART_URL, s,
-++                      CURLU_NON_SUPPORT_SCHEME |
-++                      (data->set.path_as_is ? CURLU_PATH_AS_IS : 0));
-++    if(!uc)
-++      uc = curl_url_set(u, CURLUPART_USER, NULL, 0);
-++    if(!uc)
-++      uc = curl_url_set(u, CURLUPART_PASSWORD, NULL, 0);
-++    if(!uc)
-++      uc = curl_url_get(u, CURLUPART_URL, &url, CURLU_GET_EMPTY);
+++	/* If someone really wants to expose their entire filesystem, "tftpd /" is the way to do it.
+++	 * Most people don't want that.
+++	 * Prevent escape via absolute paths or /../:
+++	 */
+++	while (local_file[0] == '/')
+++		local_file++;
++ 	if (local_file[0] == '.' || strstr(local_file, "/.")) {
+++//TODO: disallow only ".."?
++ 		error_msg = "dot in file name";
++ 		goto err;
++ 	}
 ++
-++    curl_url_cleanup(u);
-++
-++    if(uc || !url)
-++      return CURLE_OUT_OF_MEMORY;
-++    if(strcmp(url, s)) {
-++      /* they are different */
-++      curlx_free(data->info.effective_url);
-++      data->info.effective_url = url;
-++      *param_charp = url;
-++    }
-++    else
-++      curl_free(url);
-++  }
-++  return CURLE_OK;
-++}
-++
-+ static CURLcode getinfo_char(struct Curl_easy *data, CURLINFO info,
-+                              const char **param_charp)
-+ {
-+   switch(info) {
-+-  case CURLINFO_EFFECTIVE_URL: {
-+-    const char *s = Curl_bufref_ptr(&data->state.url);
-+-    *param_charp = s ? s : "";
-+-  }
-+-    break;
-++  case CURLINFO_EFFECTIVE_URL:
-++    return effective_url(data, param_charp);
-+   case CURLINFO_EFFECTIVE_METHOD: {
-+     const char *m = CURL_EASY_STR(data, STRING_CUSTOMREQUEST);
-+     if(!m) {
-+diff --git a/lib/transfer.c b/lib/transfer.c
-+index 3b6c5c0..d940f8d 100644
-+--- a/lib/transfer.c
-++++ b/lib/transfer.c
-+@@ -503,6 +503,7 @@ CURLcode Curl_pretransfer(struct Curl_easy *data)
-+   data->state.authhost.want = data->set.httpauth;
-+   data->state.authproxy.want = data->set.proxyauth;
-+   curlx_safefree(data->info.wouldredirect);
-++  curlx_safefree(data->info.effective_url);
-+   Curl_data_priority_clear_state(data);
-+   if(data->set.http_auto_referer)
-+     Curl_bufref_free(&data->state.referer);
-+diff --git a/lib/url.c b/lib/url.c
-+index 6eeae43..61126a1 100644
-+--- a/lib/url.c
-++++ b/lib/url.c
-+@@ -267,6 +267,7 @@ CURLcode Curl_close(struct Curl_easy **datap)
-+   curlx_safefree(data->state.most_recent_ftp_entrypath);
-+   curlx_safefree(data->info.contenttype);
-+   curlx_safefree(data->info.wouldredirect);
-++  curlx_safefree(data->info.effective_url);
-+ 
-+   /* No longer a dirty share, if it exists */
-+   if(Curl_share_easy_unlink(data))
-+diff --git a/lib/urldata.h b/lib/urldata.h
-+index 1c01018..fb6df86 100644
-+--- a/lib/urldata.h
-++++ b/lib/urldata.h
-+@@ -409,6 +409,7 @@ struct PureInfo {
-+   curl_off_t numconnects; /* how many new connections libcurl created */
-+   char *contenttype; /* the content type of the object */
-+   char *wouldredirect; /* URL this would have been redirected to if asked to */
-++  char *effective_url; /* when needed */
-+   curl_off_t retry_after; /* info from Retry-After: header */
-+   const char *conn_scheme;
-+   int httpcode;  /* Recent HTTP, FTP, RTSP or SMTP response code */
-+diff --git a/tests/data/Makefile.am b/tests/data/Makefile.am
-+index e0ce23a..8cdeaf7 100644
-+--- a/tests/data/Makefile.am
-++++ b/tests/data/Makefile.am
-+@@ -1740,7 +1740,7 @@ TESTCASES = \
-+   test1849 \
-+   test1850 \
-+   test1851 \
-+-  \
-++  test1876 \
-+   test1900 \
-+   test1901 \
-+   test1902 \
-+diff --git a/tests/data/test1876 b/tests/data/test1876
-+new file mode 100644
-+index 0000000..4fc3b9f
-+--- /dev/null
-++++ b/tests/data/test1876
-+@@ -0,0 +1,67 @@
-++<?xml version="1.0" encoding="US-ASCII"?>
-++<testcase>
-++<info>
-++<keywords>
-++netrc
-++</keywords>
-++</info>
-++
-++# Server-side
-++<reply>
-++<data crlf="headers" nocheck="yes">
-++HTTP/1.1 301 redir
-++Content-Length: 0
-++Content-Type: text/html
-++Location: %TESTNUMBER0002
-++
-++</data>
-++
-++<data2 crlf="headers">
-++HTTP/1.1 200 OK
-++Content-Length: 0
-++Content-Type: text/html
-++
-++</data2>
-++
-++</reply>
-++
-++# Client-side
-++<client>
-++<server>
-++http
-++</server>
-++<name>
-++verify no credentials present in effective URL after redirect
-++</name>
-++<file name="%LOGDIR/netrc">
-++machine %HOSTIP
-++login netrcuser
-++password netrcSECRET123
-++</file>
-++
-++<command option="no-include">
-++http://%HOSTIP:%HTTPPORT/%TESTNUMBER --netrc-optional --netrc-file %LOGDIR/netrc -L -w 'EFFECTIVE_URL=%{url_effective}\n'
-++</command>
-++</client>
-++
-++# Verify data after the test has been "shot"
-++<verify>
-++<protocol crlf="headers">
-++GET /%TESTNUMBER HTTP/1.1
-++Host: %HOSTIP:%HTTPPORT
-++Authorization: Basic %b64[netrcuser:netrcSECRET123]b64%
-++User-Agent: curl/%VERSION
-++Accept: */*
-++
-++GET /%TESTNUMBER0002 HTTP/1.1
-++Host: %HOSTIP:%HTTPPORT
-++Authorization: Basic %b64[netrcuser:netrcSECRET123]b64%
-++User-Agent: curl/%VERSION
-++Accept: */*
-++
-++</protocol>
-++<stdout>
-++EFFECTIVE_URL=http://%HOSTIP:%HTTPPORT/%TESTNUMBER0002
-++</stdout>
-++</verify>
-++</testcase>
-diff --git a/meta/recipes-support/curl/curl_8.22.0.bb b/meta/recipes-support/curl/curl_8.22.0.bb
-index 6445aae4260..64397f1a778 100644
---- a/meta/recipes-support/curl/curl_8.22.0.bb
-+++ b/meta/recipes-support/curl/curl_8.22.0.bb
-@@ -20,6 +20,7 @@ SRC_URI = " \
-     file://CVE-2026-87865.patch \
-     file://CVE-2026-92386.patch \
-     file://CVE-2026-92391.patch \
-+    file://CVE-2026-94266.patch \
- "
- 
- SRC_URI:append:class-nativesdk = " \
++ 	mode = local_file + strlen(local_file) + 1;
++-	/* RFC 1350 says mode string is case independent */
+++	/* RFC 1350 says mode string is case insensitive */
++ 	if (mode >= G.block_buf + result || strcasecmp(mode, "octet") != 0) {
++ 		error_msg = "mode is not 'octet'";
++ 		goto err;
+diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-core/busybox/busybox_1.38.0.bb
+index a75c6394e9b..7a230542880 100644
+--- a/meta/recipes-core/busybox/busybox_1.38.0.bb
++++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
+@@ -60,6 +60,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
+            file://CVE-2025-60876.patch \
+            file://CVE-2024-58251.patch \
+            file://CVE-2026-38754.patch \
++           file://CVE-2026-136411.patch \
+            "
+ SRC_URI:append:libc-musl = " file://musl.cfg"
+ SRC_URI:append:x86-64 = " file://sha_accel.cfg"
