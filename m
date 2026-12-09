@@ -1,152 +1,202 @@
-Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6666.1796809667879283217
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.21])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6667.1796809669078291593
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 01:47:48 -0800
+ Wed, 09 Dec 2026 01:47:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=CWjqBjLj;
- spf=pass (domain: est.tech, ip: 52.101.65.51, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=KHannibN;
+ spf=pass (domain: est.tech, ip: 52.101.84.21, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=plhKF3g8widJmsRBoecaptaHpVnxAxbjbzHVBsuIFxjVvCRH3nvt9BqysFbOfqA7/w5TlouduATrjguoXo14i1MOE1CodTZtIvAforNYdfsufnhaV4jEfUgmLRokVrP1dfKj5Y2A8wJFj802qYi5yFhYOt9byu6aIUcLVH5Hl1cAxM772lH8QJB20KspqgFnH0vcO+2iLE0dVw9xo7Fsi5dQ4cbZucm5z7U4M5Uk4N0Ee0pEr0fpxEZkB1f0DJKqR34W62IutbsMXmJrtm90lQqy+gspWVoMgJHp6KlQU7u9EGn9BCp5C6dxz3D20agV1xbi8Mxis8+1HpQrIAurKg==
+ b=KCzNOe7+vK0mJhLiOnITlOUWP23J5Z8UkDucLuiRwFS0Y9dR+kjIvizcc0tAElg8DOdcyfiiM7iUG7YJeT3x8W4WyCcckXisXjmjw6gm2ykyMdM6SoIV1zcrehnvJ1qNfcf99dk6dT2lTDDB+l503mMzPWAeQo2BnHzqsAEZrDGqo0xEQlIxmH/hF/3/Srz1mLkp028rLGLBYrwJsjCEpJUE5xo4AZB67HeZqhkyJFZ9OevjoKf/96r/LR5yvwrO2nmyAznH7wcV9AsNgayGFBOXNlwLA0PDvx417OVv78NXgoJjy5gqbMjL22F60MvrTJe9r3+ydqxF281ccvXYeg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YqkMH2lr97TirV6ZE21qBmKS+r9xb+JxhhGteGVQsu4=;
- b=WUy2rNa818vfHV2NQHmH0Gg6YJZ7DCRc6GU5anBzadBggLIVu2HGpYe5iR0iqLaojUmUvA3k6tVhMI1wHJ8Ra+HGAlNtKinzpeidXzO9yeLNzVkbrwKfZLct8Jl4hHnZTGJbYRQvNX9gUbuEKPEI/3MlOb6uk8qGTyrX+z4Xw5hvzuCWe39Pq7E86BMJpC/LMJKbWI0JsB7OViPkCWgY8BZ2YhkAQWAoO6ZEgzH/hCo7zx8YJxcx4Xkw/FTtVh2Ha3rcAVVtohjSIZFCNwKDaa3aDN51yim4H7JTE0EJIEtc0Phv6G3pIfeVz33qUyHcGk2ayMtpEeodtLkvmgk8iA==
+ bh=084LfGJtF5gkzo3euFXuKkD5zqcyZNAkCMAHZfRGqkE=;
+ b=Qi4j4/bIrJ75uMD6PxRJWlp+pU4KQURNJjaJ4igBrsudQbHBTrnNHCEk8AuMGHfZiSfOO48duFO+U49Wag+hmErbnwkBwuERslHye8/TbCYGV8Upiwa5InWvaw7Gl57bKN0/Cv327b7aWUOCgBg3s9e+V/6do9bZ/aVd0FkwugA7HmRLTMT1cJhrXWbrCCmgF/BHZ0o7fphP3Tvsx2VdTjUGJ69ippgRch4LPfgRX0i/+lCO0M5v+D+3NZE78APAts5GroUNERQOcMT5TrJw7sRsoE5tH4zTjhk8QJRW85vm2T8N7saxLYHlt5wx0y70TpYrDRpFPRPG9yWeYoSzHQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YqkMH2lr97TirV6ZE21qBmKS+r9xb+JxhhGteGVQsu4=;
- b=CWjqBjLj3gqsWo5NZi0A8ULqfnJeJaBjcD8+lOHFpCfvIzBPcs1+pzKT+iEkrY6GT3f1Z/tmy/Iry/SBegDbd6JJTlkNxl/emc4BExzez56Mqt/mZjsRmf0KX3kpB1mbsf1zehEfJRaRpVW2FXas9d2kDYPYgIG5RJ/VkIV0QjOla8Fiz+CAIm2v1zfeMVM1yFlugliKJhYGd9l6uLN2tr/2/YLFv+v2Hk3WEQ730FgCUSwMg5Pcgwhhid00Htf+txouRlNZDl/bL67R2QV9U9PtAGYL+ZfO2J4b1ei6pFft+dv7BQ0087bLe4swe7k1FiXatOYcaId3RFZmY3YjHA==
+ bh=084LfGJtF5gkzo3euFXuKkD5zqcyZNAkCMAHZfRGqkE=;
+ b=KHannibNOAZRJx3xVnCAWRcOnUknI5+jthOgBF2B5Ekc3xyUV8XhOPs1tIZLuFAFLfqgSih94gDc9eoKkE0ISWJd+CiRuDfBTVCSR+gtMEMuQaU70W40uflc/40JwyavyGWMznf3tjX/UdKd5PT5dh5QTuruemF0zW5s86U2aV25u9g9letwnfgnHUBfPqhutwwvYt/xZQ3i4Bm9HALtxJ1brjv9UWuVqlGTeePw6iO93A54k/7rlkTPMc7UHPzEny1lgdeFtjomvpnu7Ai2gLdcEwptT+ySiLs8+BsM2h5zrlQrWTO87prpUMjM8Gy0qXi2DPBez9dpn77Ol6nqHw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by DB9P189MB1860.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 9 Dec 2026
- 09:47:42 +0000
+ by PRAP189MB1825.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 9 Dec 2026
+ 09:47:44 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 09:47:41 +0000
+ 09:47:44 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH v2 0/5] ptest-skip-executable: skip individual ptest executables with a reason
-Date: Wed,  9 Dec 2026 10:47:35 +0100
-Message-ID: <20261209094740.36789-1-jaipaul.cheernam@est.tech>
+Subject: [PATCH v2 2/5] strace: use ptest-skip-executable for the skipped ptests
+Date: Wed,  9 Dec 2026 10:47:37 +0100
+Message-ID: <20261209094740.36789-3-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261209094740.36789-1-jaipaul.cheernam@est.tech>
+References: <20261209094740.36789-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DUZPR01CA0258.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4b5::18) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DB7PR05CA0080.eurprd05.prod.outlook.com
+ (2603:10a6:10:36::41) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DB9P189MB1860:EE_
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|PRAP189MB1825:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: bdb1ddb3-e1fc-42ed-a13f-b72d7fdf31af
-request-id: eb9be232-ea3c-49bd-8e05-08df55d9779e
-X-MS-Office365-Filtering-Correlation-Id: eb9be232-ea3c-49bd-8e05-08df55d9779e
+client-request-id: 678794e2-78a2-49f9-8671-1a50bc32a047
+request-id: badb496b-3dfb-441b-687c-08df55d97983
+X-MS-Office365-Filtering-Correlation-Id: badb496b-3dfb-441b-687c-08df55d97983
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|18002099003|261102123227099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261022115727099003|10067099003|261009221227099003|261009223027099003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: /8RhmQ9bUTZ6hWVljnV+DSa1dmla//2F7xrZof09CNXZ6YXWLZiXHZ4GSUlhDNhDmfBVCTgb7KeDCmGlSJN7Ma6nvgpclKhFjkI6j0j/bwoc7XSGgD/h+8JZfRIIZPBaNypPgVfI1UP8A0ZrwXB/DtGOGFKcx2mhfE8uG0vdWXUYg7HkAeSLS0AqN6ST3x1zxD3VUOpq0A+w1pc6JCTkRl/MtxeS6p0pOuBB4CgNLfupqTPjqnpYMz8bj2TRxKh1LYpBQCd1xw2A7qVdCMdrJ8CQ8flb0GjtVnAny6Qp6AQ/Pz81kQzI8B82k7lbn3D+16JdW0VF8mP9pi0J6i3uTQiuEtqSf1htwqEr87SiSvKZ38kx6FRCvKlEgqCBvx3o6nh/XY35+ziR5b9tFfsa8EbaP8xPTAwDzAfMAD5vO3GZ8lqvcUOVuaZo26virF4wtb3+oUDTNrhZzAukxVcKTD6DDwiPkZFw98zsIbZjg/+7PPQnKaElu4E/5T51IPB9WE0n2gHE+CGkzG4fzddI45/GzvUefQ3UnN/4F9Xbkvd7oFDW6A1Cs61JDrzjipT3voE6GrrvzoUgNIw9HWgwjBcY5C0Eix6lagGR4gBAs6Scxga2dYAfemvgC8QKXeoRBtG1x4mKXmGDDnsM8KIyHGsj6na/+PR6ddRTTPPqiB8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(18002099003)(261102123227099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022115727099003)(10067099003)(261009221227099003)(261009223027099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261102130727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|18002099003|56012099006|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: KKFRj3lIR2UHrdbecdGT1ee/P+jOQua0GFutHOIz6tnyijhxEBIWajN8WfEAAu71xGbx7J3jNTouf993YI29mfY8By8g2LZPgMMaHNtdRWEoZVm3cPgWP7VQcBTyIu2J7eeUjwwSFc80MtkVX+nBkivRem5RlqgwaJOOtBjLNgldcgKQD13wcmTudGlFpKd+3ps4X2loC7KQWIcbFtQrjtWWadGylYwKKSj1pNl+UUbNr3zKQkSG9RjTI2WjASb1B6C7BLHRnciUu6bLwIXfbiep5vczwWI3IH0OBtWAuYhSGLDzxNcvVtB/i3dl2i+HmOCOQUMBtln1Szdrhv91ngWLim3PHPcpKOxLkD1U/HILuc8bie+JFB9jvpSfWuyO4fJiRviV+fUAxZ4iQkj39dTtJTTMDuf7mc5Lv96zeGjec7hji0/j1LoRciuk4aklSfkAdmPAr9q+aMplS6/mdkQ/EzyQBL6bRk9po/6x48svd5Zniy3CsX5jmPyCmfpNEQ07IjOdvLzB3XoxgqjDlfbiiGzPtENJMK0xM4aeDeTeexB9TBtJuJPO4HQ4LZWZZIEnwC3xkkjCUX8kqJirNCqstbJ0aJIG+7ya2EOHHfiWkgLvRco4aS1O9wtHS0j0hPN482LBWwzXCti13SC9/HA4iAqWQzsjIGUCCKFcW1E=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261102130727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(18002099003)(56012099006)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?chozephpbtgaAb01IpXDSgAIHu9L6d8wXGayUh5oPK2VkaDTXe2XhvugEU3M?=
- =?us-ascii?Q?HYmD7t9YKcvQhqFitkohQ7qkNUE7NvJQUujMs3uTHPPD5beimoPRHkYJ9VZ8?=
- =?us-ascii?Q?KUg8BBBLjE7gOaOMygLo49M6ml2OSmoUDklcVtRkcobEHWAAXpr82z23ViBS?=
- =?us-ascii?Q?BMXdz5SaCoVfti5qvq+Sl5KJxEX2tQuXHaiQE/K0lYh7QHzYcd/ZizvVm/Je?=
- =?us-ascii?Q?7LbR4FNhd3JaHbHAfXgZc5dyPCoOBrMzf1g8Netahd9KVBoNzC54fMru5EMB?=
- =?us-ascii?Q?yDEbGMKlFUC4V6rEwK6netyB3M/0fpngaA2OG5Swy/j+p0xFOTr9aMXYRLBl?=
- =?us-ascii?Q?ByxnGolt64indR33YPg7dy2UqBWs7QO/uI1qHPw2R81P35Y5g8Pmc+EvNod4?=
- =?us-ascii?Q?QqjOeYt+Xa6wKhtPpnDkeSk2VZ5dd1fs3eFr6pe+HW+zcS7zCzig5EDjPXnS?=
- =?us-ascii?Q?t5bhJs+DJ1Dk/Iqw6VhyJuwakoQTsTE5vQHv5LcwPBrlAabIk7nn2EPbd1Hx?=
- =?us-ascii?Q?ld7T84AIL/9qS1kRMSygkgVlnjKAj2MACU6h707we9xff8HafpLV2p8JyraK?=
- =?us-ascii?Q?4r1Hp6qGa2ZHZNhYAIcu2XeJtn8UemYYebPMXRRJXzmcwAxyaC82ZEPPsGbU?=
- =?us-ascii?Q?C1hwrYbDXcfUd+WZXNJ9EOG3VcOfl1hT3Xp3mRtWjpJeIADcCZRxyvXXMfm3?=
- =?us-ascii?Q?FNtqyieSV/JbAyCwaqhEekzK11ckBGNWgC8IRslSAYqBXiXGnM8vgTuXTE6G?=
- =?us-ascii?Q?UGXN/XMZENIwX5WH0xMoxyRje6a637fUugOL0G7BdUxE+OT25QIzNQaFS6bv?=
- =?us-ascii?Q?YQZ7aJM7XJ1KaywV3dbQtpNrPmkr+Wmy4li2GLspnzVvQRbysr3WFwMu85io?=
- =?us-ascii?Q?pzmzjfE4Sv3/XQtu23e5lspO12Za841AkUcIgWP672RIALo3UgNd02H7K75T?=
- =?us-ascii?Q?QLSoodLC3ifgp+2dpVMVZ4jSKZIX8X91G3oGbS+q5Bq2W7RhQYclykifBClr?=
- =?us-ascii?Q?KKp9tfkb7TxHaqchYeDNgW5Lqhx+L2Zf2FCcQcwtgPGLE8X07eA2MvXJ2jT+?=
- =?us-ascii?Q?/llame1+/ZBpb8GzsEPbTCn331ESOMwATHUmhm4Ab6UviRJoX8hJrEXo5boz?=
- =?us-ascii?Q?TFJr14fgkaRnHYpzKRenSe0koBpA0Dj2SLz8HULFXDEh40Nxg9Uanfo+jd3j?=
- =?us-ascii?Q?Dvnr6O2mnhujt20jD74YdK/Qniw6Vfagse6yfGBjBDj+1/KBMfgr/K9OCj0f?=
- =?us-ascii?Q?UBpw0a8jMBajOh1TalbNh7Zoy64ltj4H3CKfsa1ACcoMjoZYW8FKvjj9F8Co?=
- =?us-ascii?Q?d90aZetYEuceFEFDrmCbhU3AaO4aIjK0JCev+JYaJnedAFj0NCQ0qSdRCSwH?=
- =?us-ascii?Q?f/GVvZRbrluCyWQwhCm2roR6cvLX/CVxllfGKPp+R3tsR9tdG2RPlCn/6QOl?=
- =?us-ascii?Q?q/HVYafAeB3tp0w82137oOZaIQksVkRNCuvdENmlviOjWoX5SAedtGHphcnH?=
- =?us-ascii?Q?vXoPuhz4zPjktTXV3sGf2P6Qsj1cZMBtXvH2Y/ekZiBy7r4OhRb9InP15zLU?=
- =?us-ascii?Q?VBVgCH2L7x907V1Q6GpGnKU+Gq81EIPruRRmdc+wX7/aMU0K0XKiy4el/IdS?=
- =?us-ascii?Q?H0huLH2N/yVmC6oSho6nTzxP9rZGLwn+eJ0+fE74ykXLZzUuHTSXkabI229E?=
- =?us-ascii?Q?834+VOk8nl0qK3nmSonxWLqttEAD69W3jTA/7VlfsWlAnFvU5JoN3NP/KLtG?=
- =?us-ascii?Q?54lSU+er0g=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?LAKzhoY2a8Ka/OiaG1PZK9hfLA1SOikgv9yNKpQW1yM0RRd51EJ6t3DpGVal?=
+ =?us-ascii?Q?BM/+L8rUDpsIj31/P4d1Y8ifOOBWfzayaN3+bpyBhbkynB5TsVLu5Z6KDoFa?=
+ =?us-ascii?Q?Vu5RbqxYuM0O5C15qg8iqwXs+77nbnaKRTcG1BQJNCFB0nUIasT3LW/D5gKE?=
+ =?us-ascii?Q?wDRznjCxl5ALLzFuluXPhKbK7WIYl/3wNZD9HwtA7FYSzn+gmrjdIupMqMOM?=
+ =?us-ascii?Q?p9CoT9n/JILJKkfxRSKsfYT7QbFFX3mAv9AevlnPuY+CZ1CgaCD2Py8RraTO?=
+ =?us-ascii?Q?dHQ8y86X8DIdWZADdk9H3ieUYR2YKvlW4Yj1c5zwDhpottqI2srPo9T5coVN?=
+ =?us-ascii?Q?CBNBZZAT1SwYJlx/2vCDlN4KXL4+DGbxo/CIqG5QTWnzK8Pmc3/pE82gCkNk?=
+ =?us-ascii?Q?u/cNj4rLkTmjBaC+Ni8o6XSpVt7mFwl3pRhg0u1shDTjSeo0DQma6o7GZ4qX?=
+ =?us-ascii?Q?Hybjznl32ZpMSt7yEjB2YdZwf8XGRrtcd9SqcKMAdCHo7rM56EF0Q5mxj9u/?=
+ =?us-ascii?Q?zT4zxpAFGsHbOrexZD+j8aOXji1PIKzVes5Jbv3oKl67w4WguOXHRNLpGd9S?=
+ =?us-ascii?Q?2RGLJBtmPsgjB7nQp5MAGNU3XrCIWIW1oIoxLBKK6h2L2lUL8Wdq+yJ72IGB?=
+ =?us-ascii?Q?OU+3/X9ozSeMwo/6vSYA8yoZw6Y5AirlEWXjnENVsjWGnUfp9Nw+Mch8f0Yk?=
+ =?us-ascii?Q?nJYRsoVSJLGNz8KGyxq50/xXUnzDrgIb/DknVfgz++8YDIzN4A8514IO5ZCC?=
+ =?us-ascii?Q?/buvKLFupoP/OZH4EM0hC4KGXAVsrNVpLLgdPTVEnQ/S8fb0wV8Ufv+V4/Ay?=
+ =?us-ascii?Q?JM+1DEYI7q8psTlKFTFUc7FkpgFWFZ/LniX4uIYy3eJbIGl4XRPZKXC38/1T?=
+ =?us-ascii?Q?9q1vVQdtKSVMg7+5A4HQ4W36Eqy1BnjyvmV/waFilPNG1zoXdRyoanhtxDxG?=
+ =?us-ascii?Q?VONMyv/WuTtUsGq51oWzmXHNs6qUUjCeO/ZjqkBzjlE+NPjOOu9P8p0FQx2k?=
+ =?us-ascii?Q?bBxLhgArdHxbq+fGuf1soWTpMuBlPkx/BT4NZ02BBLT9uGA1unVQAAJix7yl?=
+ =?us-ascii?Q?ALyJ/JDDfoYSqDRSY8uoeaV/XE5CoOUhSDgfsJLQQL3WKMt6XDmeB1SD22dq?=
+ =?us-ascii?Q?0BXKokhYuaEB7d6d0XSrGMCptEqIx9V0s31KOgQjDRLZgTyKynAYKN+1kzsC?=
+ =?us-ascii?Q?3wYzJXVyi/ewsZJWUWMBfj9WxAGFKxzMJBpIAVjPbsxKhoY0xdq1NoCrojSt?=
+ =?us-ascii?Q?Zbuq5ukfGNcJqT1GoPLwwX/sVNxvnD8SuFcOmzsOGdT0de78edvXW18MEkq2?=
+ =?us-ascii?Q?K5hAUjpIyK+XOzwwsRVRDuxDwY6BzYBEnGQ6Hx2fM+ALOJQLplwXTsyIJb9P?=
+ =?us-ascii?Q?qQDh4Ny0ViknmrJPvcBf6SxGOAx50Q7XvhOZvj23GPB/+IV2MiNC8AmiN7vp?=
+ =?us-ascii?Q?PhAAiGjazWf5uF7JJI/e+AYLFYBsLItjY7HVmuZX7uQ2FBbyKQAnZSUO7zDv?=
+ =?us-ascii?Q?giNJAR3Dz59LarrImDfEJLfWytfUQixR9WluMn0HWhZkLpGEWdFePIoQBN4M?=
+ =?us-ascii?Q?pu5n2KNSbma1kIaG8W1JYT+684Q1nm/BUdLo3OsxT2K5FFZMhlQ4GwkaDXbp?=
+ =?us-ascii?Q?AEtzBYNZ44n7UmhQj+N9tyIxI1DummKtfHFhf5AihvfohpvWRW8ZENQMN0Nx?=
+ =?us-ascii?Q?uPIcz73p1bPg6LsdprCWriBUup+nZbRG+6VumMGCipNA86Q4uMNghOqUaP0M?=
+ =?us-ascii?Q?aBfCnAHhpA=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: eb9be232-ea3c-49bd-8e05-08df55d9779e
+X-MS-Exchange-CrossTenant-Network-Message-Id: badb496b-3dfb-441b-687c-08df55d97983
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:47:41.4854
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:47:44.6755
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fpWfIxf6yM0wUqQg/mr1PG7hD3oCWyKTVprKOZcU8+I355Gwi6dghZzML0/YrHkgm6w/zzJG7RABsb7OQCMSz9kDGz2NSUZ6qKysuSqnJnQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9P189MB1860
+X-MS-Exchange-CrossTenant-UserPrincipalName: R4kwg3wRyfWI2gwdLVz4XjJTkR1g9nIqSBGVov7dctW7w/GKd+Z0HuwnuDo0WelfMMS8bS+clCIN3wyn7bAiYx7zsGyuGSlgdR9ZnMT7Rxc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PRAP189MB1825
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 09:47:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252355
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252356
 Content-Type: text/plain; charset="utf-8"
 
-Recipes skip unreliable ptests each their own way (sed loops, deleting
-tests, patches); the reason is only a comment and skips silently break
-when a test is renamed. This adds a ptest-skip-executable class with
-PTEST_SKIP_EXECUTABLE[<test>] =3D "<reason>" and converts strace, elfutils
-and libsoup. A skipped test is replaced by a script that exits 77 and
-prints e.g.:
- =20
-   delay.test: skipped by PTEST_SKIP_EXECUTABLE: Test not reliable under lo=
-ad
- =20
-A missing, non-executable or symlinked entry fails the build.
- =20
-Changes since v1:
-  - Moved out of ptest.bbclass into its own class, named after what it
-    does, as it only suits executable tests run by a harness that treats
-    exit 77 as SKIP. Other runners keep their native mechanisms (cargo
-    RUST_TEST_ARGS, DejaGnu --ignore, pytest -k/--deselect).
-  - PTEST_SKIP -> PTEST_SKIP_EXECUTABLE, PTEST_SKIP_DIR ->
-    PTEST_SKIP_EXECUTABLE_BASEDIR.
-  - The message no longer starts with "SKIP", so log parsers don't count
-    it as an extra result.
-  - strace: print the reasons from test-driver's per-test logs.
-  - New: run-ptest in gnutls, libpam, libxcrypt, procps and wget now show
-    the output of skipped tests; gnutls counts only result lines.
- =20
-testimage on qemux86-64:
-     strace     PASSED 1173  SKIPPED 352  FAILED 0
-     elfutils   PASSED  262  SKIPPED  46  FAILED 0
-     libsoup    PASSED   34  SKIPPED   3  FAILED 0
-     gnutls     PASSED  379  SKIPPED  16  FAILED 0
+Also print the skip reasons from the per-test logs in run-ptest, as
+test-driver doesn't show test output.
 
+ptest-summary (qemux86-64):
+  PASSED: 1173, SKIPPED: 352, FAILED: 0
+  SKIPPED: clock_nanosleep.gen.test
+  SKIPPED: delay.test
+  SKIPPED: nanosleep.gen.test
+  SKIPPED: strace-r.test
+  delay.test: skipped by PTEST_SKIP_EXECUTABLE: Test not reliable under loa=
+d
+  strace--relative-timestamps.gen.test: strace-r.test: skipped by PTEST_SKI=
+P_EXECUTABLE: Test not reliable under load
 
-Jaipaul Cheernam (5):
-  classes/ptest-skip-executable: support skipping individual ptest
-    executables
-  strace: use ptest-skip-executable for the skipped ptests
-  elfutils: use ptest-skip-executable for run-stackprof-system.sh
-  libsoup: use ptest-skip-executable for the skipped ptests
-  recipes: print the reason for skipped ptests in run-ptest
+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+---
+ meta/recipes-devtools/strace/strace/run-ptest | 11 ++++++++++
+ meta/recipes-devtools/strace/strace_7.3.bb    | 21 +++++++++----------
+ 2 files changed, 21 insertions(+), 11 deletions(-)
 
- .../ptest-skip-executable.bbclass             | 93 +++++++++++++++++++
- meta/recipes-core/libxcrypt/files/run-ptest   |  2 +-
- .../elfutils/elfutils_0.197.bb                | 13 +--
- meta/recipes-devtools/strace/strace/run-ptest | 11 +++
- meta/recipes-devtools/strace/strace_7.3.bb    | 21 ++---
- meta/recipes-extended/pam/libpam/run-ptest    |  3 +-
- meta/recipes-extended/procps/procps/run-ptest |  1 +
- meta/recipes-extended/wget/wget/run-ptest     |  2 +-
- meta/recipes-support/gnutls/gnutls/run-ptest  | 17 ++--
- meta/recipes-support/libsoup/libsoup_3.8.1.bb | 36 +++----
- 10 files changed, 148 insertions(+), 51 deletions(-)
- create mode 100644 meta/classes-recipe/ptest-skip-executable.bbclass
-
+diff --git a/meta/recipes-devtools/strace/strace/run-ptest b/meta/recipes-d=
+evtools/strace/strace/run-ptest
+index 568f44e8a7..658b5aad13 100755
+--- a/meta/recipes-devtools/strace/strace/run-ptest
++++ b/meta/recipes-devtools/strace/strace/run-ptest
+@@ -5,6 +5,17 @@ set -u
+ export TIMEOUT_DURATION=3D900
+ make -j4 -B -C tests -k test-suite.log
+ res=3D$?
++# test-driver sends test output to per-test logs, so show why tests
++# skipped by PTEST_SKIP_EXECUTABLE were skipped. Some tests source a
++# skipped one, so prefix the line with the test that was actually run.
++for log in tests/*.log; do
++    t=3D$(basename "$log" .log).test
++    [ "$t" =3D test-suite.test ] && continue
++    awk -v t=3D"$t" '/skipped by PTEST_SKIP_EXECUTABLE/ {
++        if (index($0, t ": ") !=3D 1) $0 =3D t ": " $0
++        print "    " $0
++    }' "$log"
++done
+ if [ $res -ne 0 ]; then
+     cat tests/test-suite.log
+ fi
+diff --git a/meta/recipes-devtools/strace/strace_7.3.bb b/meta/recipes-devt=
+ools/strace/strace_7.3.bb
+index 8f1cc5fb93..990a7a339f 100644
+--- a/meta/recipes-devtools/strace/strace_7.3.bb
++++ b/meta/recipes-devtools/strace/strace_7.3.bb
+@@ -11,7 +11,6 @@ SRC_URI =3D "${GITHUB_BASE_URI}/download/v${PV}/strace-${=
+PV}.tar.xz \
+            file://run-ptest \
+            file://ptest-spacesave.patch \
+            file://0001-strace-fix-reproducibilty-issues.patch \
+-           file://skip-load.patch \
+            file://0001-configure-Use-autoconf-macro-to-detect-largefile-su=
+p.patch \
+            file://0002-tests-Replace-off64_t-with-off_t.patch \
+            file://0001-m4-Backport-ax_prog_cc_for_build.m4-macros.patch \
+@@ -20,7 +19,7 @@ SRC_URI =3D "${GITHUB_BASE_URI}/download/v${PV}/strace-${=
+PV}.tar.xz \
+            "
+ SRC_URI[sha256sum] =3D "529634c40910895a9a1f3c5c1e65da2ca9ed72fb158dfc4bcc=
+89efdf05e39b72"
+=20
+-inherit autotools github-releases ptest
++inherit autotools github-releases ptest ptest-skip-executable
+=20
+ # Not yet ported to rv32
+ COMPATIBLE_HOST:riscv32 =3D "null"
+@@ -56,17 +55,17 @@ do_install_ptest() {
+ 	    -i ${D}/${PTEST_PATH}/${TESTDIR}/Makefile
+ }
+=20
++PTEST_SKIP_EXECUTABLE_BASEDIR =3D "${PTEST_PATH}/tests"
++
++# These tests care about timing
++PTEST_SKIP_EXECUTABLE[clock_nanosleep.gen.test] =3D "Test not reliable und=
+er load"
++PTEST_SKIP_EXECUTABLE[delay.test] =3D "Test not reliable under load"
++PTEST_SKIP_EXECUTABLE[nanosleep.gen.test] =3D "Test not reliable under loa=
+d"
++PTEST_SKIP_EXECUTABLE[strace-r.test] =3D "Test not reliable under load"
++
+ # Too long without output for ptest-runner on qemuriscv64. Keyed on riscv6=
+4, as
+ # strace is not machine-specific, so also skipped on riscv64 hardware.
+-STRACE_PTEST_SKIP ?=3D ""
+-STRACE_PTEST_SKIP:riscv64 =3D "qual_fault-syscall"
+-
+-do_install_ptest:append() {
+-	for t in ${STRACE_PTEST_SKIP}; do
+-		sed -i -e '1a . "${srcdir=3D.}/init.sh"\nskip_ "Too slow under QEMU on r=
+iscv64"' \
+-		    ${D}${PTEST_PATH}/${TESTDIR}/$t.test
+-	done
+-}
++PTEST_SKIP_EXECUTABLE[qual_fault-syscall.test] =3D "${@ptest_skip_executab=
+le_if('riscv64', 'Too slow under QEMU on riscv64', d)}"
+=20
+ RDEPENDS:${PN}-ptest +=3D "make coreutils grep gawk sed locale-base-en-us"
+=20
