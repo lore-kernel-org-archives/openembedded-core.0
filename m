@@ -1,500 +1,287 @@
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8323.1796855579725172601
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8325.1796855580970260745
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:33:00 -0800
+ Wed, 09 Dec 2026 14:33:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=MB6iClHP;
- spf=pass (domain: smile.fr, ip: 209.85.128.53, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso14067955e9.3
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:59 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=VOzlO/Dg;
+ spf=pass (domain: smile.fr, ip: 209.85.128.46, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so7433935e9.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855578; x=1797460378; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855579; x=1797460379; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=/x610vAbX0R/nEP3qNxCSvCUAwbP/jjPIZNhUwsRWTg=;
-        b=MB6iClHPgPIWYH4KqOevMe1kx3thA+0AIvSNnP12w8U0wl+HhCIYGGOcBYdYcpCR5s
-         dzqWCn+KstHUvvVxocejgvxTKKFnaMhZB01Qv0nL9ssDoVS4Q2t95NYGizvGbghbHncR
-         U7VU7K6uz3eUFH9BL2Q1Re2uHuqW2wYO0dJieTewEgJjROURhLr7+4fmymlP852hAOwL
-         hVuiEyHSAli8GkKibWLF1vOa5E0FCMTsJwJlR0yCSiaYrdLrydeFQ0BhWwepO4apmg+6
-         7rZWjkfPvrW3JgW/LlN+luAq7iGX+9wf03ivTSmIR5fOD919E01HlZn5kb9UEQy12eak
-         862A==
+        bh=bHSF1WDWOi2UtSGZSKr5ywVU4bkhR4AduiHEwQPYP5c=;
+        b=VOzlO/Dgv8lPpYeWE3xrMQh6exuYU44j+bX1zta6t7y3CrqGauuw7STNeIEomc9+h4
+         wl2T1gu7PvOnJ06woyniKWH4yyhPZNDfFkGhEKTlEK7apGnz2R8XTfcwQBq5hcJ0y1+Q
+         fGlvD0ave/HSc+DXNZcszZ4fi7ebLjOBhdGURaVhRvmRCrJlDbzeJ75t8mYBA24ioPxI
+         gHABQSq8iJNLRqkmW35C6gthUbAgzidKgHC9zt/PpwmB1JAEe9sfVDkJCzPUE8f7xZo8
+         tCy4VckS5dFORpDRM8ZeCzsFaD20rENNqmjXEK9MU3XxGatCXQYqfcdRNMbLke/6oBKg
+         eeww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855578; x=1797460378;
+        d=1e100.net; s=20260707; t=1796855579; x=1797460379;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=/x610vAbX0R/nEP3qNxCSvCUAwbP/jjPIZNhUwsRWTg=;
-        b=Zm2o7Ez8yZHkbeHwHirea15y6laL0k9uFuhLJCtKDqCECk4e6QaW86Tqce3A5VV2bN
-         hiARmH2vwIdXqpQMvLeXcz1RWKj4dsbiu5DpJm71LL0OP6/YR4NiK7hANBz6owt4IqrL
-         RVI7C38MTD/ZbXbmPgWg2C3YwE9hFLKUHrx1wXFBKgdjftbnzUoVO59E2F/O1Z1pf54P
-         waAVcN0o5p2uxujdOHDJCTjfKtzELLMuBdH8txnUj4B9hUlt+ggjqmzrardTWfB97ndm
-         Hk3nGnNqxHPlRgBYi3IEHuR7/xZnd4qXDj4DMW/wuB+xlywhiq8zMRwHBVqiWZPbLnZl
-         3dbw==
-X-Gm-Message-State: APuU4Z9thSzcFXLcWbRlsdWJ7UL5u3MWENjTwhoT36N5syKmfSzMofQg
-	YCGqQKg5dZV8GtAlFTIfcwhKBHoaNyQf5PbLYRt9VqXue4y/PM3ubQb226Z7po2C7BEoTDskyjj
-	Esp3O2RM=
-X-Gm-Gg: AZFdTZd6Pu/+c4eZ5PwBw30k1lntVR85rYHw0QBO1Yrg264Qm5NEtfgmY71bRbFet23
-	Zeu5TZno5C2CFHA+X3lrsTvi3/LrLYbyKe4cF3WW0jZ/Xmn9Z0DJ3RPG89D6QvNcBpP4yMtJZUh
-	d6yG+mshMRsDWZHaemF1td7VINCT9iHbcBzYJKvpV4G0YsIb1KEgXYYe4rQyLYWC9HIAjkHmA8t
-	Oy4rH+oDSq8RPbRXcv0HaetwCgtQzrrm6ICsmio/Us1rkniGe29G8IidbqTOzu0q7t9TdQ4pIJB
-	sVDW9daW6qe5Gx80oszRAjnYWs4aIDkAVtJBkpfVTkSdhGbZC0misj6Q57k6FcioYAZjozWeZue
-	I4YG/c6I+sN5Y/xshLGy83T5HUJB/BQBa4paVnMx65xDiOxRfL5qtXMTUcNf0MM3O/ESwvN24lN
-	4NHdZhFhDHWG5OXOlFqDdQQaweIN+6skWdYh2VTTeH8nAHhW2TKsluEzS7gjI/SyDj5Z+86BOnI
-	7FSfZbQcZ92/Mf84gqTKwWKejTO+R1BpP66XLBO9/x8/QMPN5579Pe94xTdS4K4hEUb8SxXH49O
-	04QPiGuzBJe3QE18TDY4dftFBhdLDpauKJ0S23CWN+Hs8/Gu0I1ykuUromMZBN9Oc6a35Mheu55
-	ULd1Qg3EIJgRxRQ61fV5oq6FE2hj7sg==
-X-Received: by 2002:a05:600c:3510:b0:4bc:587:fd64 with SMTP id 5b1f17b1804b1-4bc0ed2ee71mr77347745e9.24.1796855578138;
-        Wed, 09 Dec 2026 14:32:58 -0800 (PST)
+        bh=bHSF1WDWOi2UtSGZSKr5ywVU4bkhR4AduiHEwQPYP5c=;
+        b=h/jL9FAeZZbCvATNhFCNTlv6kOVagLx6Xns09VN4mIcCAIhhwABBV3QROYYMOOAu6m
+         wkMrn8SSPUPJFqv70NRkcDoz29Lz+/XO/SDB0fcV9FGu0o52ABaZzRLEpN8OfQj+RATR
+         Gs6Y/u7tGbuoDus6Yf69JaghMnA8L9bnJ4ECfYQX/A84qY3WZzXMHrn4+YKJ0lpZQ3Od
+         bU18s3RVCsflzQJMNP0gGh9YWxcvILsgZM1cjerltgBcpQ4ZoTt6fKRbxm51lY3XnLXh
+         hTT9bAqAX2rbSBGOul1yX/52OWvGRsU5ysJnSTn+NiyCjJ9CVDwHQ8dmpxn6ZYblopQI
+         MLMw==
+X-Gm-Message-State: APuU4Z96WIakUoOXWrvh7RDGeAnjG2wdeXb6uDjxJynjDQd7q6G1eSI/
+	yWF8RM7M4MdtrAuyClKlX7TJVPMzPbISm0DaI6apdfUBD4FK9JrVveHg49JBJzOSWcalLOZwmZQ
+	tdCgGPpk=
+X-Gm-Gg: AZFdTZcSpIFJ4It/+5P7UxN8Rplb0ttwpvjFvYzxI1WY3Bx3MjDwT8pYbQ8/UEWf0yS
+	7yP+SVnSsBe/smALKmYDIeGfnFqGGu5QvR5V5fhd0w00HwowvqmUTuhR7pPD0Txmn1poPQSuA2E
+	RRyrZqwGGNGUIju0n/AF69LDF8PxCdeT9Q+3DNsQWng7+ar2FjIuXwBBK7KgAolTH9nU4azcZ72
+	OGQGsZNewKj64X9mFgaTvpE56C01WNk2JuxHJAaL8gy8rxyipO2u8LQiRmm5QI5qYKMnnWQuVZy
+	wkgQkZ+m7UJsUY12QfpMvXOa+aIuXtLuAUShwru1X3TyMFpogz/gEvicZgp/DHFX+b18T4gAxyC
+	qYr0VszsvTW3mIS1+xPnu8aNwLbCMSmhjtzZjeK4y/rORWch8QJTc88G9FoLrENVTQn3Woo26jS
+	51p1P/vQ6mU3cXeR169hckiTK5ZZqWQSel1NOQELlWR1nYcKeptbXAvYnGCxfiTioHTpckGU9ZA
+	XEwMSKdZx+FxwF8Rx9nbOTffkSxLPpwtoEfcwX43GCi3xTRFhM9B/3PLWhlt20muWEdqoRctJVx
+	YV8V7gedEMBRlrLduMGUfj8teKmzbaXvJH64S0AVWioUbsg96RWx6F3DXS8y2xmkcl84i8zQkQ9
+	rGZJAsvHsZ0ua7hkzTGvV/V9gvVVu
+X-Received: by 2002:a05:600c:8b6b:b0:4bc:aa2:3088 with SMTP id 5b1f17b1804b1-4bc0ecc4d49mr81069315e9.3.1796855579429;
+        Wed, 09 Dec 2026 14:32:59 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.59
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:32:57 -0800 (PST)
+        Wed, 09 Dec 2026 14:32:59 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 38/76] expat: fix CVE-2026-113351
-Date: Wed,  9 Dec 2026 23:31:39 +0100
-Message-ID: <230e42893ad5a4449f197df03cf9d5de24582fef.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 40/76] expat: fix CVE-2026-124317
+Date: Wed,  9 Dec 2026 23:31:41 +0100
+Message-ID: <f73f58921816f93813b7cde8538d780fff0d98db.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:01 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252444
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252445
 Content-Type: text/plain; charset="utf-8"
 
 From: Darsh Kelaiya <dkelaiya@cisco.com>
 
-Backport the allocation-tracking reset fix [1] from upstream PR [2],
-which is referenced by the NVD record [3].
+Backport the unknown-encoding decoder fix [1] identified by [2] to
+Expat 2.8.5. Applications registering multibyte unknown encodings can
+pass truncated input to the conversion callback, causing an
+out-of-bounds read.
 
-Snapshot retained allocations during XML_ParserReset() and exclude
-those bytes from the next document's allocation-amplification checks.
-Include the required counter extraction, accounting-settings
-correction and both upstream regression tests from the same PR.
-
-Retain Expat 2.8.5's XmlBigCount counters and adapt the accounting
-regression to its existing protection-setting APIs. Omit the PR's
-comment-only encoding-check change because the later check that it
-explains is absent from this source.
+Include the upstream regression test [3], adapted to the existing
+XML_GetBuffer and xcstrcmp interfaces. Its custom encoding handler
+asserts that conversion callbacks receive a complete sequence.
 
 Refreshed for Blacksail 5b458838c126051c884c8cb5225c7265d1483ea6.
 Source patches apply without fuzz. Builds and runtime tests were
 not rerun.
 
-[1] https://github.com/libexpat/libexpat/commit/a6cf8a6944b6c6d81e74c4cd95faa29132e67aa3
-[2] https://github.com/libexpat/libexpat/pull/1431
-[3] https://nvd.nist.gov/vuln/detail/CVE-2026-113351
+[1] https://github.com/libexpat/libexpat/commit/3d77567612994172f9d09b46f31bb604e16fb08d
+[2] https://nvd.nist.gov/vuln/detail/CVE-2026-124317
+[3] https://github.com/libexpat/libexpat/commit/05075975dc246f5f6c0757d532f22f518850e7af
 
 Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../expat/expat/CVE-2026-113351_p1.patch      | 40 ++++++++
- .../expat/expat/CVE-2026-113351_p2.patch      | 64 +++++++++++++
- .../expat/expat/CVE-2026-113351_p3.patch      | 77 +++++++++++++++
- .../expat/expat/CVE-2026-113351_p4.patch      | 94 +++++++++++++++++++
- .../expat/expat/CVE-2026-113351_p5.patch      | 71 ++++++++++++++
- meta/recipes-core/expat/expat_2.8.5.bb        |  5 +
- 6 files changed, 351 insertions(+)
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-113351_p1.patch
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-113351_p2.patch
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-113351_p3.patch
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-113351_p4.patch
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-113351_p5.patch
+ .../expat/expat/CVE-2026-124317_p1.patch      |  56 +++++++++
+ .../expat/expat/CVE-2026-124317_p2.patch      | 108 ++++++++++++++++++
+ meta/recipes-core/expat/expat_2.8.5.bb        |   2 +
+ 3 files changed, 166 insertions(+)
+ create mode 100644 meta/recipes-core/expat/expat/CVE-2026-124317_p1.patch
+ create mode 100644 meta/recipes-core/expat/expat/CVE-2026-124317_p2.patch
 
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-113351_p1.patch b/meta/recipes-core/expat/expat/CVE-2026-113351_p1.patch
+diff --git a/meta/recipes-core/expat/expat/CVE-2026-124317_p1.patch b/meta/recipes-core/expat/expat/CVE-2026-124317_p1.patch
 new file mode 100644
-index 00000000000..00868aab3b4
+index 00000000000..d37356d3090
 --- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-113351_p1.patch
-@@ -0,0 +1,40 @@
-+From 16b6b2d583f8de3fe204f5ce3c2a6b9f1e2b4cd7 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-core/expat/expat/CVE-2026-124317_p1.patch
+@@ -0,0 +1,56 @@
++From 3d77567612994172f9d09b46f31bb604e16fb08d Mon Sep 17 00:00:00 2001
 +From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Sat, 17 Oct 2026 20:43:01 +0200
-+Subject: [PATCH] lib: Extract variable `bytesAllocated`
++Date: Fri, 6 Nov 2026 18:35:50 +0100
++Subject: [PATCH] lib: Reject overread in `unknown_toUtf8` and
++ `unknown_toUtf16`
 +
-+CVE: CVE-2026-113351
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/16b6b2d583f8de3fe204f5ce3c2a6b9f1e2b4cd7]
++CVE: CVE-2026-124317
++Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/3d77567612994172f9d09b46f31bb604e16fb08d]
 +
-+Backport Changes:
-+- Retain XmlBigCount and its maximum-value overflow check instead of
-+  the newer size_t and SIZE_MAX allocation-counter representation.
-+
-+(cherry picked from commit 16b6b2d583f8de3fe204f5ce3c2a6b9f1e2b4cd7)
 +Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 +---
-+ lib/xmlparse.c | 6 ++++--
-+ 1 file changed, 4 insertions(+), 2 deletions(-)
++ lib/xmltok.c | 16 ++++++++++++----
++ 1 file changed, 12 insertions(+), 4 deletions(-)
 +
-+diff --git a/lib/xmlparse.c b/lib/xmlparse.c
-+index 0ece606716b5..2a1b5ef1c094 100644
-+--- a/lib/xmlparse.c
-++++ b/lib/xmlparse.c
-+@@ -846,11 +846,13 @@ expat_heap_increase_tolerable(XML_Parser rootParser, XmlBigCount increase,
-+   XmlBigCount newTotal = 0;
-+   bool tolerable = true;
-+ 
-++  const XmlBigCount bytesAllocated = rootParser->m_alloc_tracker.bytesAllocated;
-++
-+   // Detect integer overflow
-+-  if ((XmlBigCount)-1 - rootParser->m_alloc_tracker.bytesAllocated < increase) {
-++  if ((XmlBigCount)-1 - bytesAllocated < increase) {
-+     tolerable = false;
-+   } else {
-+-    newTotal = rootParser->m_alloc_tracker.bytesAllocated + increase;
-++    newTotal = bytesAllocated + increase;
-+ 
-+     if (newTotal >= rootParser->m_alloc_tracker.activationThresholdBytes) {
-+       assert(newTotal > 0);
++diff --git a/lib/xmltok.c b/lib/xmltok.c
++index a3bf5e0e95b0..72758d734a44 100644
++--- a/lib/xmltok.c
+++++ b/lib/xmltok.c
++@@ -1447,13 +1447,17 @@ unknown_toUtf8(const ENCODING *enc, const char **fromP, const char *fromLim,
++     utf8 = uenc->utf8[(unsigned char)**fromP];
++     n = *utf8++;
++     if (n == 0) {
+++      const size_t readLen
+++          = (AS_NORMAL_ENCODING(enc)->type[(unsigned char)**fromP]
+++             - (BT_LEAD2 - 2));
+++      if (readLen > (size_t)(fromLim - *fromP))
+++        return XML_CONVERT_INPUT_INCOMPLETE;
++       int c = uenc->convert(uenc->userData, *fromP);
++       n = XmlUtf8Encode(c, buf);
++       if (n > toLim - *toP)
++         return XML_CONVERT_OUTPUT_EXHAUSTED;
++       utf8 = buf;
++-      *fromP += (AS_NORMAL_ENCODING(enc)->type[(unsigned char)**fromP]
++-                 - (BT_LEAD2 - 2));
+++      *fromP += readLen;
++     } else {
++       if (n > toLim - *toP)
++         return XML_CONVERT_OUTPUT_EXHAUSTED;
++@@ -1471,9 +1475,13 @@ unknown_toUtf16(const ENCODING *enc, const char **fromP, const char *fromLim,
++   while (*fromP < fromLim && *toP < toLim) {
++     unsigned short c = uenc->utf16[(unsigned char)**fromP];
++     if (c == 0) {
+++      const size_t readLen
+++          = (AS_NORMAL_ENCODING(enc)->type[(unsigned char)**fromP]
+++             - (BT_LEAD2 - 2));
+++      if (readLen > (size_t)(fromLim - *fromP))
+++        return XML_CONVERT_INPUT_INCOMPLETE;
++       c = (unsigned short)uenc->convert(uenc->userData, *fromP);
++-      *fromP += (AS_NORMAL_ENCODING(enc)->type[(unsigned char)**fromP]
++-                 - (BT_LEAD2 - 2));
+++      *fromP += readLen;
++     } else
++       (*fromP)++;
++     *(*toP)++ = c;
 +-- 
 +2.35.6
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-113351_p2.patch b/meta/recipes-core/expat/expat/CVE-2026-113351_p2.patch
+diff --git a/meta/recipes-core/expat/expat/CVE-2026-124317_p2.patch b/meta/recipes-core/expat/expat/CVE-2026-124317_p2.patch
 new file mode 100644
-index 00000000000..753d45068d6
+index 00000000000..3d592808d6b
 --- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-113351_p2.patch
-@@ -0,0 +1,64 @@
-+From a6cf8a6944b6c6d81e74c4cd95faa29132e67aa3 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-core/expat/expat/CVE-2026-124317_p2.patch
+@@ -0,0 +1,108 @@
++From 05075975dc246f5f6c0757d532f22f518850e7af Mon Sep 17 00:00:00 2001
 +From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Sat, 17 Oct 2026 20:51:49 +0200
-+Subject: [PATCH] lib: Offset allocation tracking at `XML_ParserReset` time
++Date: Fri, 6 Nov 2026 18:22:39 +0100
++Subject: [PATCH] tests: Cover overread in `unknown_toUtf8`
 +
-+.. to enforce the same rules to later parses as to the first
-+
-+CVE: CVE-2026-113351
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/a6cf8a6944b6c6d81e74c4cd95faa29132e67aa3]
++CVE: CVE-2026-124317
++Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/05075975dc246f5f6c0757d532f22f518850e7af]
 +
 +Backport Changes:
-+- Retain XmlBigCount for the new reset snapshot and local byte count;
-+  Expat 2.8.5 uses this type for its allocation-tracking counters.
++- Use XML_GetBuffer instead of XML_GetBuffer64. Expat 2.8.5 lacks the
++  64-bit API; the fixed test document fits in int, so cast its length
++  for the existing XML_GetBuffer interface.
++- Use the existing xcstrcmp test helper from common.h for the
++  XML_Char encoding-name comparison.
 +
-+(cherry picked from commit a6cf8a6944b6c6d81e74c4cd95faa29132e67aa3)
 +Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 +---
-+ lib/xmlparse.c | 17 ++++++++++++++++-
-+ 1 file changed, 16 insertions(+), 1 deletion(-)
++ tests/misc_tests.c | 68 ++++++++++++++++++++++++++++++++++++++++++++++
++ 1 file changed, 68 insertions(+)
 +
-+diff --git a/lib/xmlparse.c b/lib/xmlparse.c
-+index 2a1b5ef1c094..0213243e8b00 100644
-+--- a/lib/xmlparse.c
-++++ b/lib/xmlparse.c
-+@@ -464,6 +464,7 @@ typedef struct accounting {
-+ typedef struct MALLOC_TRACKER {
-+   XmlBigCount bytesAllocated;
-+   XmlBigCount peakBytesAllocated; // updated live only for debug level >=2
-++  XmlBigCount bytesAllocatedWhenLastReset;
-+   unsigned long debugLevel;
-+   float maximumAmplificationFactor; // >=1.0
-+   XmlBigCount activationThresholdBytes;
-+@@ -846,7 +847,16 @@ expat_heap_increase_tolerable(XML_Parser rootParser, XmlBigCount increase,
-+   XmlBigCount newTotal = 0;
-+   bool tolerable = true;
-+ 
-+-  const XmlBigCount bytesAllocated = rootParser->m_alloc_tracker.bytesAllocated;
-++  // The idea is to subtract the amount of memory that was already
-++  // allocated the last time that `XML_ParserReset` was called for
-++  // this parser, the memory use of one document could skew the
-++  // memory statso of the next document.
-++  const XmlBigCount bytesAllocated
-++      = (rootParser->m_alloc_tracker.bytesAllocatedWhenLastReset
-++         > rootParser->m_alloc_tracker.bytesAllocated)
-++            ? 0
-++            : (rootParser->m_alloc_tracker.bytesAllocated
-++               - rootParser->m_alloc_tracker.bytesAllocatedWhenLastReset);
-+ 
-+   // Detect integer overflow
-+   if ((XmlBigCount)-1 - bytesAllocated < increase) {
-+@@ -1627,6 +1637,11 @@ XML_ParserReset(XML_Parser parser, const XML_Char *encodingName) {
-+   parser->m_protocolEncodingName = NULL;
-+   parserInit(parser, encodingName);
-+   dtdReset(parser->m_dtd, parser);
-++#if XML_GE == 1
-++  parser->m_alloc_tracker.bytesAllocatedWhenLastReset
-++      = parser->m_alloc_tracker.bytesAllocated;
-++#endif
-++
-+   return XML_TRUE;
-+ }
-+ 
-+-- 
-+2.35.6
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-113351_p3.patch b/meta/recipes-core/expat/expat/CVE-2026-113351_p3.patch
-new file mode 100644
-index 00000000000..a2adbac3639
---- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-113351_p3.patch
-@@ -0,0 +1,77 @@
-+From c400537c2df393161946d60bedbdc2c3a7e971ef Mon Sep 17 00:00:00 2001
-+From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Mon, 19 Oct 2026 17:55:36 +0200
-+Subject: [PATCH] tests/alloc_tests.c: Cover `XML_ParserReset` alloc tracker
-+ neutrality
-+
-+CVE: CVE-2026-113351
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/c400537c2df393161946d60bedbdc2c3a7e971ef]
-+
-+(cherry picked from commit c400537c2df393161946d60bedbdc2c3a7e971ef)
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
-+ tests/alloc_tests.c | 42 ++++++++++++++++++++++++++++++++++++++++++
-+ 1 file changed, 42 insertions(+)
-+
-+diff --git a/tests/alloc_tests.c b/tests/alloc_tests.c
-+index d206f11a1d8e..6dcfe93468a6 100644
-+--- a/tests/alloc_tests.c
-++++ b/tests/alloc_tests.c
-+@@ -2277,6 +2277,47 @@ START_TEST(test_alloc_tracker_api) {
++diff --git a/tests/misc_tests.c b/tests/misc_tests.c
++index 717cc2dd31aa..814fb84aa6d8 100644
++--- a/tests/misc_tests.c
+++++ b/tests/misc_tests.c
++@@ -894,6 +894,73 @@ START_TEST(test_misc_unknown_encoding_callbacks_protected) {
 + }
 + END_TEST
 + 
-++START_TEST(test_alloc_tracker_reset_neutrality) {
-++  // Speed up the test, chunk size expected to not matter in this test
-++  if (g_chunkSize != 0)
-++    return;
+++struct DecoderInfo {
+++  size_t docLen;
+++  const char *buffer;
+++};
 ++
-++  XML_Parser parser = XML_ParserCreate(NULL);
+++static int
+++decodeUnknownEncoding(void *data, const char *s) {
+++  struct DecoderInfo *const info = data;
+++  assert_true(info != NULL);
 ++
-++  const char *const small = "<hello/>";
+++  // Determine the sequence length in accordence with encoding map
+++  const unsigned char lead = (unsigned char)s[0];
+++  const int length = (lead == 0xC3) ? 2 : ((lead == 0xA9) ? 4 : 1);
 ++
-++  // Create a document that drives `parser->m_alloc_tracker.bytesAllocated`
-++  // towards the activation threshold
-++#if XML_GE == 1
-++  const size_t bigSizeBytes
-++      = (size_t)(1.1f * EXPAT_ALLOC_TRACKER_ACTIVATION_THRESHOLD_DEFAULT);
-++  const char *const before = "<doc a='";
-++  const char *const after = "'/>";
-++  char *const big = malloc(bigSizeBytes);
-++  assert_true(big != NULL);
-++  memset(big, 'X', bigSizeBytes);
-++  memcpy(big, before, strlen(before)); // without zero terminator
-++  strcpy(big + (bigSizeBytes - strlen(after) - 1),
-++         after);                                // with zero terminator
-++  assert_true(strlen(big) == bigSizeBytes - 1); // self-test
+++  const size_t offset = s - info->buffer;
+++  assert_true(offset + length <= info->docLen); // or we would overread
 ++
-++  assert_true(
-++      _XML_Parse_SINGLE_BYTES(parser, big, strlen(big), /*isFinal=*/XML_TRUE)
-++      == XML_STATUS_OK);
+++  if (lead == 0xC3 && (unsigned char)s[1] == 0xA9)
+++    return 0x49;
 ++
-++  free(big);
-++#endif // XML_GE == 1
+++  return -1;
+++}
 ++
-++  XML_ParserReset(parser, NULL);
+++static int
+++unknown_encoding_handler(void *data, const XML_Char *name, XML_Encoding *info) {
+++  XML_Char *const expectedEncodingName = xcsdup_str("x-q5");
+++  assert_true(expectedEncodingName != NULL);
+++  assert_true(xcstrcmp(name, expectedEncodingName) == 0);
+++  free(expectedEncodingName);
 ++
-++  assert_true(_XML_Parse_SINGLE_BYTES(parser, small, strlen(small),
-++                                      /*isFinal=*/XML_TRUE)
-++              == XML_STATUS_OK);
+++  for (int i = 0; i < 256; i++)
+++    info->map[i] = (i < 128) ? i : -1;
+++
+++  info->map[0xC3] = -2;
+++  info->map[0xA9] = -4;
+++
+++  info->convert = decodeUnknownEncoding;
+++  info->data = data;
+++  info->release = NULL;
+++
+++  return XML_STATUS_OK;
+++}
+++
+++START_TEST(test_misc_unknown_encoding_no_source_overread) {
+++  const char *const doc = "<?xml \xC3\xA9?>";
+++  const size_t docLen = strlen(doc);
+++
+++  XML_Char *const encodingName = xcsdup_str("x-q5");
+++  assert_true(encodingName != NULL);
+++
+++  XML_Parser parser = XML_ParserCreate(encodingName);
+++
+++  char *const buffer = XML_GetBuffer(parser, (int)docLen);
+++  assert_true(buffer != NULL);
+++  memcpy(buffer, doc, docLen);
+++
+++  struct DecoderInfo info = {docLen, buffer};
+++  XML_SetUnknownEncodingHandler(parser, unknown_encoding_handler, &info);
+++
+++  assert_true(XML_ParseBuffer(parser, docLen, /*isFinal=*/XML_TRUE)
+++              == XML_STATUS_ERROR);
 ++
 ++  XML_ParserFree(parser);
+++  free(encodingName);
 ++}
 ++END_TEST
 ++
-+ START_TEST(test_mem_api_cycle) {
-+   XML_Parser parser = XML_ParserCreate(NULL);
-+ 
-+@@ -2390,6 +2431,7 @@ make_alloc_test_case(Suite *s) {
-+   tcase_add_test__if_xml_ge(tc_alloc, test_alloc_tracker_threshold);
-+   tcase_add_test__if_xml_ge(tc_alloc, test_alloc_tracker_getbuffer_unlimited);
-+   tcase_add_test__if_xml_ge(tc_alloc, test_alloc_tracker_api);
-++  tcase_add_test__if_xml_ge(tc_alloc, test_alloc_tracker_reset_neutrality);
-+ 
-+   tcase_add_test(tc_alloc, test_mem_api_cycle);
-+   tcase_add_test__if_xml_ge(tc_alloc, test_mem_api_unlimited);
-+-- 
-+2.35.6
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-113351_p4.patch b/meta/recipes-core/expat/expat/CVE-2026-113351_p4.patch
-new file mode 100644
-index 00000000000..8d4c4e94095
---- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-113351_p4.patch
-@@ -0,0 +1,94 @@
-+From 8b722a1453b8179dbda9876df2af4ce62e34b00c Mon Sep 17 00:00:00 2001
-+From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Mon, 19 Oct 2026 19:17:06 +0200
-+Subject: [PATCH] lib: Stop `XML_ParserReset` from resetting accounting
-+ settings
-+
-+.. and debugging levels
-+
-+CVE: CVE-2026-113351
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/8b722a1453b8179dbda9876df2af4ce62e34b00c]
-+
-+(cherry picked from commit 8b722a1453b8179dbda9876df2af4ce62e34b00c)
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
-+ lib/xmlparse.c | 36 +++++++++++++++++++++++-------------
-+ 1 file changed, 23 insertions(+), 13 deletions(-)
-+
-+diff --git a/lib/xmlparse.c b/lib/xmlparse.c
-+index 0213243e8b00..fed2cf69a16e 100644
-+--- a/lib/xmlparse.c
-++++ b/lib/xmlparse.c
-+@@ -613,7 +613,8 @@ static XML_Parser parserCreate(const XML_Char *encodingName,
-+                                const XML_Char *nameSep, DTD *dtd,
-+                                XML_Parser parentParser);
-+ 
-+-static void parserInit(XML_Parser parser, const XML_Char *encodingName);
-++static void parserInit(XML_Parser parser, const XML_Char *encodingName,
-++                       bool isReset);
-+ 
-+ #if XML_GE == 1
-+ static float accountingGetCurrentAmplification(XML_Parser rootParser);
-+@@ -1458,7 +1459,7 @@ parserCreate(const XML_Char *encodingName,
-+ 
-+   poolInit(&parser->m_tempPool, parser);
-+   poolInit(&parser->m_temp2Pool, parser);
-+-  parserInit(parser, encodingName);
-++  parserInit(parser, encodingName, /*isReset=*/false);
-+ 
-+   if (encodingName && ! parser->m_protocolEncodingName) {
-+     if (dtd) {
-+@@ -1485,7 +1486,7 @@ parserCreate(const XML_Char *encodingName,
++ // General attack payload idea by Jason Kratzer of Mozilla
++ START_TEST(test_misc_low_surrogate_mozilla_bug_2053153) {
++   const char doc_before[] = "<\0!\0D\0O\0C\0T\0Y\0P\0E\0 \0d\0 \0[\0\n\0"
++@@ -992,6 +1059,7 @@ make_miscellaneous_test_case(Suite *s) {
++   tcase_add_test(tc_misc, test_misc_calls_forbidden_from_handlers);
++   tcase_add_test(tc_misc, test_misc_resume_parser_forbidden_from_handler);
++   tcase_add_test(tc_misc, test_misc_unknown_encoding_callbacks_protected);
+++  tcase_add_test(tc_misc, test_misc_unknown_encoding_no_source_overread);
++   tcase_add_test(tc_misc, test_misc_input_2gb);
++   tcase_add_test(tc_misc, test_misc_low_surrogate_mozilla_bug_2053153);
 + }
-+ 
-+ static void
-+-parserInit(XML_Parser parser, const XML_Char *encodingName) {
-++parserInit(XML_Parser parser, const XML_Char *encodingName, bool isReset) {
-+   parser->m_processor = prologInitProcessor;
-+   XmlPrologStateInit(&parser->m_prologState);
-+   if (encodingName != NULL) {
-+@@ -1566,15 +1567,24 @@ parserInit(XML_Parser parser, const XML_Char *encodingName) {
-+   parser->m_hash_secret_salt_set = XML_FALSE;
-+ 
-+ #if XML_GE == 1
-+-  memset(&parser->m_accounting, 0, sizeof(ACCOUNTING));
-+-  parser->m_accounting.debugLevel = getDebugLevel("EXPAT_ACCOUNTING_DEBUG", 0u);
-+-  parser->m_accounting.maximumAmplificationFactor
-+-      = EXPAT_BILLION_LAUGHS_ATTACK_PROTECTION_MAXIMUM_AMPLIFICATION_DEFAULT;
-+-  parser->m_accounting.activationThresholdBytes
-+-      = EXPAT_BILLION_LAUGHS_ATTACK_PROTECTION_ACTIVATION_THRESHOLD_DEFAULT;
-+-
-+-  memset(&parser->m_entity_stats, 0, sizeof(ENTITY_STATS));
-+-  parser->m_entity_stats.debugLevel = getDebugLevel("EXPAT_ENTITY_DEBUG", 0u);
-++  parser->m_accounting.countBytesDirect = 0;
-++  parser->m_accounting.countBytesIndirect = 0;
-++  if (! isReset) {
-++    parser->m_accounting.debugLevel
-++        = getDebugLevel("EXPAT_ACCOUNTING_DEBUG", 0u);
-++    parser->m_accounting.maximumAmplificationFactor
-++        = EXPAT_BILLION_LAUGHS_ATTACK_PROTECTION_MAXIMUM_AMPLIFICATION_DEFAULT;
-++    parser->m_accounting.activationThresholdBytes
-++        = EXPAT_BILLION_LAUGHS_ATTACK_PROTECTION_ACTIVATION_THRESHOLD_DEFAULT;
-++  }
-++
-++  parser->m_entity_stats.countEverOpened = 0;
-++  parser->m_entity_stats.currentDepth = 0;
-++  parser->m_entity_stats.maximumDepthSeen = 0;
-++  if (! isReset)
-++    parser->m_entity_stats.debugLevel = getDebugLevel("EXPAT_ENTITY_DEBUG", 0u);
-++#else
-++  UNUSED_P(isReset);
-+ #endif
-+ }
-+ 
-+@@ -1635,7 +1645,7 @@ XML_ParserReset(XML_Parser parser, const XML_Char *encodingName) {
-+   poolClear(&parser->m_temp2Pool);
-+   FREE(parser, (void *)parser->m_protocolEncodingName);
-+   parser->m_protocolEncodingName = NULL;
-+-  parserInit(parser, encodingName);
-++  parserInit(parser, encodingName, /*isReset=*/true);
-+   dtdReset(parser->m_dtd, parser);
-+ #if XML_GE == 1
-+   parser->m_alloc_tracker.bytesAllocatedWhenLastReset
-+-- 
-+2.35.6
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-113351_p5.patch b/meta/recipes-core/expat/expat/CVE-2026-113351_p5.patch
-new file mode 100644
-index 00000000000..95ac5e87d94
---- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-113351_p5.patch
-@@ -0,0 +1,71 @@
-+From f74501d61e09341a8a2899c65a03a5bbb1fa4535 Mon Sep 17 00:00:00 2001
-+From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Mon, 19 Oct 2026 18:35:15 +0200
-+Subject: [PATCH] tests/acc_tests.c: Cover `XML_ParserReset` accounting
-+ neutrality
-+
-+CVE: CVE-2026-113351
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/f74501d61e09341a8a2899c65a03a5bbb1fa4535]
-+
-+Backport Changes:
-+- Use the existing XML_SetBillionLaughsAttackProtection APIs and
-+  XML_TRUE return checks instead of the unavailable property APIs.
-+  Rewrap the calls for their older signatures and use the float limit.
-+
-+(cherry picked from commit f74501d61e09341a8a2899c65a03a5bbb1fa4535)
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
-+ tests/acc_tests.c | 31 +++++++++++++++++++++++++++++++
-+ 1 file changed, 31 insertions(+)
-+
-+diff --git a/tests/acc_tests.c b/tests/acc_tests.c
-+index 5e38dee0f5e2..d9f58a490bec 100644
-+--- a/tests/acc_tests.c
-++++ b/tests/acc_tests.c
-+@@ -440,6 +440,36 @@ START_TEST(test_amplification_isolated_external_parser) {
-+ }
-+ END_TEST
-+ 
-++START_TEST(test_amplification_reset_neutrality) {
-++  // Speed up the test, chunk size expected to not matter in this test
-++  if (g_chunkSize != 0)
-++    return;
-++
-++  const char *const doc
-++      = "<!DOCTYPE r [<!ENTITY e 'general entity'>]><r>&e;</r>";
-++  XML_Parser parser = XML_ParserCreate(NULL);
-++  assert_true(
-++      XML_SetBillionLaughsAttackProtectionMaximumAmplification(parser, 1.0f)
-++      == XML_TRUE);
-++  assert_true(XML_SetBillionLaughsAttackProtectionActivationThreshold(parser, 0)
-++              == XML_TRUE);
-++
-++  assert_true(_XML_Parse_SINGLE_BYTES(parser, doc, (int)strlen(doc),
-++                                      /*isFinal=*/XML_TRUE)
-++              == XML_STATUS_ERROR);
-++  assert_true(XML_GetErrorCode(parser) == XML_ERROR_AMPLIFICATION_LIMIT_BREACH);
-++
-++  assert_true(XML_ParserReset(parser, NULL) == XML_STATUS_OK);
-++
-++  assert_true(_XML_Parse_SINGLE_BYTES(parser, doc, (int)strlen(doc),
-++                                      /*isFinal=*/XML_TRUE)
-++              == XML_STATUS_ERROR);
-++  assert_true(XML_GetErrorCode(parser) == XML_ERROR_AMPLIFICATION_LIMIT_BREACH);
-++
-++  XML_ParserFree(parser);
-++}
-++END_TEST
-++
-+ #endif // XML_GE == 1
-+ 
-+ void
-+@@ -454,6 +484,7 @@ make_accounting_test_case(Suite *s) {
-+   tcase_add_test(tc_accounting, test_helper_unsigned_char_to_printable);
-+   tcase_add_test__ifdef_xml_dtd(tc_accounting,
-+                                 test_amplification_isolated_external_parser);
-++  tcase_add_test(tc_accounting, test_amplification_reset_neutrality);
-+ #else
-+   UNUSED_P(s);
-+ #endif /* XML_GE == 1 */
 +-- 
 +2.35.6
 diff --git a/meta/recipes-core/expat/expat_2.8.5.bb b/meta/recipes-core/expat/expat_2.8.5.bb
-index cca713d95f5..dc076dde825 100644
+index 37463f20e12..07ef150e946 100644
 --- a/meta/recipes-core/expat/expat_2.8.5.bb
 +++ b/meta/recipes-core/expat/expat_2.8.5.bb
-@@ -14,6 +14,11 @@ SRC_URI = "${GITHUB_BASE_URI}/download/R_${VERSION_TAG}/expat-${PV}.tar.bz2  \
-            file://CVE-2026-77214.patch \
-            file://CVE-2026-118370-01.patch \
-            file://CVE-2026-118370-02.patch \
-+           file://CVE-2026-113351_p1.patch \
-+           file://CVE-2026-113351_p2.patch \
-+           file://CVE-2026-113351_p3.patch \
-+           file://CVE-2026-113351_p4.patch \
-+           file://CVE-2026-113351_p5.patch \
+@@ -26,6 +26,8 @@ SRC_URI = "${GITHUB_BASE_URI}/download/R_${VERSION_TAG}/expat-${PV}.tar.bz2  \
+            file://CVE-2026-115506_p1.patch \
+            file://CVE-2026-115506_p2.patch \
+            file://CVE-2026-115506_p3.patch \
++           file://CVE-2026-124317_p1.patch \
++           file://CVE-2026-124317_p2.patch \
             "
  
  GITHUB_BASE_URI = "https://github.com/libexpat/libexpat/releases/"
