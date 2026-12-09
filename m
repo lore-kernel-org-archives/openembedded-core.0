@@ -1,62 +1,62 @@
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8380.1796855569968188699
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8381.1796855570699049075
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:32:50 -0800
+ Wed, 09 Dec 2026 14:32:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=c+Su2WSC;
- spf=pass (domain: smile.fr, ip: 209.85.221.49, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1122811f8f.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:49 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=ixNU2E0M;
+ spf=pass (domain: smile.fr, ip: 209.85.128.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so2980015e9.0
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855568; x=1797460368; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855569; x=1797460369; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Ed398u6OY4JL5ufjs8ot0vfnFEM2qxKLal9exi2kSG8=;
-        b=c+Su2WSC/xZxN/15ZQhsvDS4lKpbczqqzpcapq2uE+vWNLURqNhBPkMBblnn0PcEXD
-         PT5eymCScxoqNd4S6T1iGX8MytcLiqrnK8JVQ5cP/dT52/ZqHQuyv+H6XELXQhMNIyRQ
-         fdifINRIABnLgZkljz/rEWQZynYIRsGWq/vmZUYJWy2Aw3Lh6NMA/oVMC/G8bdx3arXK
-         7Lp29m7vn+AxaqxuRUQ5b/1dUyzM3r5dwLO9El8BnRl4PDtE+vZDbJCet6vLTETDjNAq
-         rux3ThWTnpPjHhqIWe74Gtq9EfRb5pBv9zY94aHved9ncwvGyW6TYZ35u6NOvCa9quE0
-         NhVg==
+        bh=S8dhc3fDSPMgG3f5uBK8qixz1wuYUhMvi5g1a/jBHbQ=;
+        b=ixNU2E0M3kKmZdBZ3dOtVkCA5Z9b4XiXYzLBFeyVEqBuhwjMXFRLsQ1Q12rWP0g4uY
+         TsQ7dGLBkDrsparx1k8kJihSB00N1R6iTUsGfxPUqoUGBlH8+v76iNnzCUlLPWvmxgD0
+         U6Cjs8R6GFpPcoyL5e009cRhJU9PhLX91ESyJKylydSoQB4dLFX5XVXpw66oo+es7HM2
+         F1v7mDtmT02AvmY/XI8KfeZEUVCUVgj+1VI2WlgP1GFLMyQweC+jfjAXRVAq/h/JYaqS
+         GKwGe7Q80Cf9ORXwl+TtdSULyzmoJN5Z1UDE9hBgVXYApy5Yww7I0Ds1F7l8m17kFaq5
+         CXvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855568; x=1797460368;
+        d=1e100.net; s=20260707; t=1796855569; x=1797460369;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Ed398u6OY4JL5ufjs8ot0vfnFEM2qxKLal9exi2kSG8=;
-        b=lYx+GRZGF7t9+5ltm9CEzYCto7Nn2U4JOsYHwIDvMVlbj/njp0iq/XH7p8cQ45XmBx
-         e3q0Th5aN44IdqCugaeK1xN+NewwPMz2CoSDkJqyaBEE2ZLrOl1cBPTwFrsJMUBifOG4
-         doyeEg+79gzlJcT46PwP6Z/JRHFmG6Oq9rz0IgdpUAE58O8PlmuuqrFEdFCnbhge4cuG
-         QzAiNlDEO0+JhHsGi15A04QaYmqxFTSkBhn8SYtngr2jQwejtjXsDKGcRT3enMyG7D8q
-         HnTvvTcaYvh/fVkXNjS7HDnobB501RXz2O7C52wWBTSJCrfZc1fb9V3lJ0XiXJApV9qG
-         uaJw==
-X-Gm-Message-State: APuU4Z/LsKRhLftiVZ6Sxf7SGwOjMLqEmOJDaImB7VYgQIVqMEjpdu2N
-	E1OE+44MoC8+cTE27nKSGHUd5pUlbnohjOialx65PWoByXdrteEdvRXbDY4QwXxXFayUXHA4Cwm
-	yiuMs/P4=
-X-Gm-Gg: AZFdTZfmlwqv4hc1C7ZN8USAEUAF181TV1aupIdXGXZLgxcK9PariQDBGJfb5e9zaNG
-	hn46AmpnaO/hTJru3F6KlxxhKnCNFcVPq04mEQWULd+RqZXTTLi3IffQhF+v23VUYHy6YCL3ynF
-	43E+EQ1CX2VxtsdUTk6fmEtsGc6CRAIWOKnYRp5J1DOCc84z9OTIGlBkBr6G76kalfGD8vVyrcp
-	z7muce2NCBE6gqXsZgBgOFMVUV1fbxxJugk7uFxc/0YG+VDI2Gj5p2YrkkXG7PHVejBtjhvXjZz
-	9IkYhq3DJQowKWFC2T93ixuirjjXtkjTHilt84SoHXelqjTeChnVQHS+txxxq1jomxOPFVvFyFa
-	SxniquoHBD0xGhCvUBcYHQ3jHXk95tNAHp28LkIWcSla41EwPE1jdUniAcIt7yIazUuPk6NYQJ6
-	qaDp/9XXOXsbOOdUOYKLdSn5FR8MO+cs2Ptdagp2EczZisV7EG+hGpa5JHxrfjeYznE8utZZkkY
-	t34XZqi4moi26xZ/pIF3iqtBlSMjkmHOtJagByZthoJCZSbNlLJkDLWG9oPTEsjQDV5JZt0YyX8
-	IQeNiu0rXF9bNbSW1QhJjL0waNgb5SUKaOj07DQnqIv2z+mblUUbZy9htjv9TV+nk3nCJAhCXj6
-	krMLcAQ+eTkavkBSVYW1xgDi5GsGPLcQGwOrqUH+ZQefIs7TmB+s=
-X-Received: by 2002:a05:600c:493:b0:4bc:1aec:986d with SMTP id 5b1f17b1804b1-4bc1aec9a37mr4269835e9.7.1796855568449;
-        Wed, 09 Dec 2026 14:32:48 -0800 (PST)
+        bh=S8dhc3fDSPMgG3f5uBK8qixz1wuYUhMvi5g1a/jBHbQ=;
+        b=SKp+TfUAVdq1nYeyleqCt+3uLBQs8lujAaphvDBflPcZFLcrefqAV4C+/bNBk5ksCh
+         gSSrX7RPyyim9Pbj14hWZd4R9OnmifHJeUAV5yOq/iXOgxukC01Fp4nheViSllx2D4C/
+         GvIFU9NXq49t94Ev+zhjzF69dvgDHDq723czdt91axBylZD7LldueiLb3InnNr5v4pqW
+         LOEttA/9o1WYBcGhnEIgmx/QE2Ew+KYYtHB199zdrxZYkl25DX7YWaf6/UWjgxSlNtyt
+         GHn6AaEpm8MsTOcHJLMWpgTx+MUjbwUuiYy/OQNoE4nu2mNCd8AG1g0qp7TUwUQ7/Iv6
+         ffJw==
+X-Gm-Message-State: APuU4Z9OP0VYJFT3b0h9L4CWUxdsDcmM+53WKQ+KhrKE/ir9nWq2T08a
+	6pSmJlzMbPb3/vAjyaM1ABi94CKBF5aelkv/PqexYnVeFcl94Ufq130KGerIJHM3eceKhQ2yBb7
+	GsNR5MyY=
+X-Gm-Gg: AZFdTZeRU9QiJXB/QQYUyaGGUbBMP+pB+gePAk7ozRwDJVWO2pI0RnejGbln9Wa5N4K
+	WifwWoRDoafN+TDGszJ2uq71nzWUEMjBQGEw6oed5PNFZkMn1ZAFpo7EkVu+KQoJJjpX/s8wnbF
+	2/8RTJn9nuDlztC07a0RjJXWLX2koETnr3tnx//LV/rKGQUzU/Fh4hWjH56j3eDUPghx+uHOAcD
+	aRWKcd7aPtaSmJdO6U2QprYKmugQOkBgAdeBegVgwS3aqXJp78VQR13KO9GgK/xIpYAXkeTgeq3
+	7lhFpC7F2sAlpPAepZCdzSC/KGK1cfFFOA/yY9jJjJYvKd812m3knPL4XRWbUfJQNQGM6nKONFq
+	s4gJ8ClLuWFyspGLMZAFqJ2K9HiDiDIN/YrPMHS0irbH/g5v7bR5vEqehYe5mS3e9GmJvrHfI7y
+	p4JJleDdebhm7b3Uf7t+J6VeVDX09ldSoeIiSTPu4H58x+GVNqNKBx7oSGNZ737hajgXWgSB2Ec
+	s7+4ERwwIiFw8S4jJliCPlu1x+V/52CrV67x/kMqtM/F/SqL6F0jJrVFqmV3tbrFS19ydI2JHpV
+	q5I85Rb6YoQ04D06aoOkqL6K4bwSTHZyP5LCB705uGKQE3Gtm5iZ0G/f2/1C2cB6TjGc42BvFSR
+	yZpMkuQrD/VTxTr5HitJCS3fAUeFZ
+X-Received: by 2002:a05:600c:8715:b0:4ba:4928:8aec with SMTP id 5b1f17b1804b1-4bc19d6bd7emr13089205e9.9.1796855569269;
+        Wed, 09 Dec 2026 14:32:49 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.48
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 09 Dec 2026 14:32:48 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 21/76] libxtst: Upgrade 1.2.5 -> 1.2.6
-Date: Wed,  9 Dec 2026 23:31:22 +0100
-Message-ID: <0d21cedf8e8331c819015deb0563e9261feab2d2.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 22/76] python3-pyasn1: upgrade 0.6.4 -> 0.6.5
+Date: Wed,  9 Dec 2026 23:31:23 +0100
+Message-ID: <2830e30bcdcb407d10f0527f8283de315af8fbdc.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -64,41 +64,56 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:32:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252427
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252428
 Content-Type: text/plain; charset="utf-8"
 
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 
-libXtst 1.2.6
-parse_reply_call_callback: reject zero-progress RECORD reply elements
-parse_reply_call_callback: check element size against remaining reply buffer
-gitlab CI: drop the ci-fairy check-mr job
+ChangeLog: https://github.com/pyasn1/pyasn1/blob/v0.6/CHANGES.rst#revision-065-released-26-10-2026
+
+Revision 0.6.5, released 26-10-2026
+---------------------------------------
+
+- GHSA-mm57-4v3p-rchx: Decoded binary REAL mantissas in linear time
+  instead of repeatedly shifting a growing integer and slicing the
+  remaining bytes (thanks for reporting, manus-use, manus-pi, ucsurf,
+  adriank31)
+- GHSA-2qm8-x737-gmw5: Reassembled constructed BIT STRING fragments
+  in linear time while preserving their decoded bit values, including
+  intermediate fragment padding (thanks for reporting, manus-use)
+- GHSA-9m75-vc3g-4x39: Reassembled constructed OCTET STRING and
+  character-string fragments and indefinite-length ANY content in
+  linear time. Nested constructed OCTET STRING fragments now contribute
+  their decoded octets (thanks for reporting, alimony, manus-pi, adriank31)
+- GHSA-fm9c-5rcf-2q5p: Bounded schemaless container type tracking
+  after two distinct tag sets to prevent quadratic CPU use from
+  colliding long tag IDs (thanks for reporting, droideck)
 
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(From OE-Core rev: 39e26025d22d408ca4d6bb36e80e506ac4da0848)
-Handles CVE-2026-109088 and CVE-2026-94286.
+(From OE-Core rev: 3be99337f4195aa4d005342f3098caeba78e02fc)
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Bastien Jauny <bastien.jauny@smile.fr>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../xorg-lib/{libxtst_1.2.5.bb => libxtst_1.2.6.bb}             | 2 +-
+ .../python/{python3-pyasn1_0.6.4.bb => python3-pyasn1_0.6.5.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/xorg-lib/{libxtst_1.2.5.bb => libxtst_1.2.6.bb} (86%)
+ rename meta/recipes-devtools/python/{python3-pyasn1_0.6.4.bb => python3-pyasn1_0.6.5.bb} (83%)
 
-diff --git a/meta/recipes-graphics/xorg-lib/libxtst_1.2.5.bb b/meta/recipes-graphics/xorg-lib/libxtst_1.2.6.bb
-similarity index 86%
-rename from meta/recipes-graphics/xorg-lib/libxtst_1.2.5.bb
-rename to meta/recipes-graphics/xorg-lib/libxtst_1.2.6.bb
-index df381b7d655..a59c5c69963 100644
---- a/meta/recipes-graphics/xorg-lib/libxtst_1.2.5.bb
-+++ b/meta/recipes-graphics/xorg-lib/libxtst_1.2.6.bb
-@@ -15,6 +15,6 @@ PROVIDES = "xtst"
- PE = "1"
+diff --git a/meta/recipes-devtools/python/python3-pyasn1_0.6.4.bb b/meta/recipes-devtools/python/python3-pyasn1_0.6.5.bb
+similarity index 83%
+rename from meta/recipes-devtools/python/python3-pyasn1_0.6.4.bb
+rename to meta/recipes-devtools/python/python3-pyasn1_0.6.5.bb
+index 086a21ffe87..08b8255a8ff 100644
+--- a/meta/recipes-devtools/python/python3-pyasn1_0.6.4.bb
++++ b/meta/recipes-devtools/python/python3-pyasn1_0.6.5.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "http://pyasn1.sourceforge.net/"
+ LICENSE = "BSD-2-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE.rst;md5=190f79253908c986e6cacf380c3a5f6d"
  
- XORG_PN = "libXtst"
--SRC_URI[sha256sum] = "b50d4c25b97009a744706c1039c598f4d8e64910c9fde381994e1cae235d9242"
-+SRC_URI[sha256sum] = "f94f0b37c07d80d877f3eda2c2405cc7e62aa9842f6310354aa349e3d66a4fe5"
+-SRC_URI[sha256sum] = "9c447d8431c947fe4c8febc4ed9e760bc29011a5b01e5c74b67025bd9fb8ce81"
++SRC_URI[sha256sum] = "6b11616a6bcf3a40e635f082bb232fa57b5e0dd7f517bd7ddd69ec3794508a47"
  
- BBCLASSEXTEND = "native nativesdk"
+ inherit pypi python_setuptools_build_meta ptest-python-pytest
+ 
