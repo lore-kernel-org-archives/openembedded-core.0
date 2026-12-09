@@ -1,41 +1,41 @@
-Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3976.1796795595151279971
+Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4035.1796795600768353789
  for <openembedded-core@lists.openembedded.org>;
- Tue, 08 Dec 2026 21:53:17 -0800
+ Tue, 08 Dec 2026 21:53:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=fCnkhQjn;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=v7/wSYjV;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a2595d026e-bdb32a1c-c61b-4426-81ae-bd00d1ac910b-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=ivAh1P/z;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=MTkIRTA8;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a2595d0d37-b473cab4-c486-49a3-882e-27ddc698b86d-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1796795597;
+	t=1796795600;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=aQQAFFVfrrMXRRwZf5CGt9cvkuIQrd9/Ed7KR+T6gbQ=;
-	b=fCnkhQjnOaha9SsjWBTz25UsAQJG7ZNOJPS4mGDKOMbrdYGfXrHl5nXInDB8d51F
-	hZ627oXo4n6TUO2QxtOR6zJB/1YFB1YR5xCLONyIZL/pez4fwAFuUqItIk4X64eRBDS
-	l5lR9LY1V4hGTbT2mlIS6EPkYHY8XhahBaAx4GlM=
+	bh=jy6Nrr63fqkJgDHwZgZPV4U222VJWagXYjy9GwUObBQ=;
+	b=ivAh1P/zwXOyhffY4j1PTfz5kL/Bvf9C3Dv/WZis2Z57euKz8B0BosvLRO/buAzx
+	QbQjPeK+jnVn4AByM4rr5vmNC0M9HjVO5Q/aeqeYKUErpsaFD2y/1upPCV2v0Zp3izI
+	IDRmiW8meubAL4wrfTZqqO3lgx+q7tStAeCbKbdA=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796795597;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796795600;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=aQQAFFVfrrMXRRwZf5CGt9cvkuIQrd9/Ed7KR+T6gbQ=;
-	b=v7/wSYjVaeMoHxs2sKEvVfCZuzjC8JWBQnn7ZFSuROK81ZJb3ebtSSk2APmUS8DE
-	LEvjkLkUOfpKuwUutohZMQQfr+6GxRYKOCDBPf/y/Bg92wXmMZ98Jj4KwtlRsB6f+pH
-	fVsZVHs15Z3n0a37jLoqWFmflT6W9WY7UjB93zlw=
-Content-Type: multipart/mixed; boundary="===============9044109448916509188=="
+	bh=jy6Nrr63fqkJgDHwZgZPV4U222VJWagXYjy9GwUObBQ=;
+	b=MTkIRTA8gNbNLnlOjEEP2TYYZAFOqJ+VU5S0v1Gw4p8GFtvt3q+o9nxwfu2Z+akG
+	3m/yJZJ76DCqzzVPYSEwpLXardr6CzBevxVaf4A8jupgwUPQAufZ3QXgcuzCG/UvYBE
+	mklTAb9OwntMa0YOXTGYpA2r34MiXVbrfparf0NE=
+Content-Type: multipart/mixed; boundary="===============0960912617071964526=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Marta Rybczynska <marta.rybczynska@ygreky.com>
+To: Tim Orling <tim.orling@konsulko.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-uritools: upgrading to 7.0.3 SUCCEEDED
-Message-ID: <010101a2595d026e-bdb32a1c-c61b-4426-81ae-bd00d1ac910b-000000@us-west-2.amazonses.com>
-Date: Wed, 9 Dec 2026 05:53:17 +0000
+Subject: [AUH] libtimedate-perl: upgrading to 2.36 SUCCEEDED
+Message-ID: <010101a2595d0d37-b473cab4-c486-49a3-882e-27ddc698b86d-000000@us-west-2.amazonses.com>
+Date: Wed, 9 Dec 2026 05:53:20 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.27.33
+X-SES-Outgoing: 2026.12.09-54.240.27.30
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 05:53:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252330
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252334
 
---===============9044109448916509188==
+--===============0960912617071964526==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-uritools* to *7.0.3* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *libtimedate-perl* to *2.36* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-python3-uritools-upgrade-7.0.0-7.0.3.patch
+    - apply the patch: git am 0001-libtimedate-perl-upgrade-2.35-2.36.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,194 +64,114 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 16a44c06645c9ea554296e6c50b644509ea92458 Mon Sep 17 00:00:00 2001
+From bed892f323714eed7de6943874d52f733a4ec45d Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 9 Dec 2026 05:18:12 +0000
-Subject: [PATCH] python3-uritools: upgrade 7.0.0 -> 7.0.3
+Date: Wed, 9 Dec 2026 05:33:48 +0000
+Subject: [PATCH] libtimedate-perl: upgrade 2.35 -> 2.36
 
-v7.0.3 (2026-12-08)
-===================
-
-- Restrict ``querysep`` in ``uricompose()`` to the reserved characters
-  allowed in a query, except ``=``.
-
-- Handle empty query names without values in ``uricompose()``.
-- Various test improvements.
-
-v7.0.2 (2026-12-06)
-===================
-
-- Raise ``TypeError`` instead of leaking ``AttributeError`` on a wrong
-  type in ``uridecode()``, ``uridefrag()``, ``urijoin()`` and
-  ``SplitResult.getquerylist()``.
-
-- Encode ``=`` in query parameter names in ``uricompose()``.
-- Various type stub, documentation, code and test improvements.
-- Update build environment.
-
-v7.0.1 (2026-11-19)
-===================
-
-- Remove percent-encoded dot-segments in ``SplitResult.getpath()``.
-- Minor performance improvements.
-- Update build environment.
-
-- Add URI classification methods and functions.
-  objects from ``SplitResult.gethost()`` instead.
-- Add ``SplitResult.getquerylist()`` and
-  ``SplitResult.getquerydict()``.
+2.36      2026-12-08 16:37:38-07:00 America/Denver
 ---
- .../{python3-uritools_7.0.0.bb => python3-uritools_7.0.3.bb}    | 2 +-
+ .../perl/{libtimedate-perl_2.35.bb => libtimedate-perl_2.36.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-uritools_7.0.0.bb => python3-uritools_7.0.3.bb} (79%)
+ rename meta/recipes-extended/perl/{libtimedate-perl_2.35.bb => libtimedate-perl_2.36.bb} (92%)
 
-diff --git a/meta/recipes-devtools/python/python3-uritools_7.0.0.bb b/meta/recipes-devtools/python/python3-uritools_7.0.3.bb
-similarity index 79%
-rename from meta/recipes-devtools/python/python3-uritools_7.0.0.bb
-rename to meta/recipes-devtools/python/python3-uritools_7.0.3.bb
-index a19949c721..e32d126230 100644
---- a/meta/recipes-devtools/python/python3-uritools_7.0.0.bb
-+++ b/meta/recipes-devtools/python/python3-uritools_7.0.3.bb
-@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/tkem/uritools/"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=079933dfba36eb60b5e3512ca0ab61ae"
+diff --git a/meta/recipes-extended/perl/libtimedate-perl_2.35.bb b/meta/recipes-extended/perl/libtimedate-perl_2.36.bb
+similarity index 92%
+rename from meta/recipes-extended/perl/libtimedate-perl_2.35.bb
+rename to meta/recipes-extended/perl/libtimedate-perl_2.36.bb
+index 269eff7cb4..b1efe74b63 100644
+--- a/meta/recipes-extended/perl/libtimedate-perl_2.35.bb
++++ b/meta/recipes-extended/perl/libtimedate-perl_2.36.bb
+@@ -9,7 +9,7 @@ LICENSE = "Artistic-1.0 OR GPL-1.0-or-later"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=785dacdd4fe95b580e7b020d087ce54e"
  
--SRC_URI[sha256sum] = "110b773e3f8fbaebcdcbe1377d04e418b1985adf69deeca4ed569f3e328cbf48"
-+SRC_URI[sha256sum] = "4b3583376a3c050028ff618130f6d9aa5a4a53326a0642c9c1dad851dd82bfb4"
+ SRC_URI = "${CPAN_MIRROR}/authors/id/A/AT/ATOOMIC/TimeDate-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "baddd0306ae2e86e9ec28d3de5439e514643e80b3735e43bd0fbb426d73304de"
++SRC_URI[sha256sum] = "e8ccf30d546da6ca52c92bb223775f0650c41b5202c1f141fdbff51ab6936c8d"
  
- inherit pypi python_setuptools_build_meta ptest-python-pytest
+ S = "${UNPACKDIR}/TimeDate-${PV}"
  
 -- 
 2.47.1
 
 
---===============9044109448916509188==
+--===============0960912617071964526==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-ptest: PKGSIZE changed from 58857 to 69157 (+18%)
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools: FILELIST: directory renamed /usr/lib/python3.15/site-packages/uritools-7.0.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/uritools-7.0.3.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/uritools-7.0.0.dist-info -> /usr/lib/python3.15/site-packages/uritools-7.0.3.dist-info
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools: PKGSIZE changed from 76377 to 84199 (+10%)
-Changes to packages/x86-64-v3-poky-linux/python3-uritools (sysroot):
-  /usr/lib/python3.15/site-packages/uritools-7.0.0.dist-info moved to /usr/lib/python3.15/site-packages/uritools-7.0.3.dist-info
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: FILELIST: added "/usr/lib/libtimedate-perl/ptest/t/ddmmyyyy.t /usr/lib/libtimedate-perl/ptest/t/czech-strftime.t /usr/lib/libtimedate-perl/ptest/t/wkyr.t /usr/lib/libtimedate-perl/ptest/t/ampm-validation.t /usr/lib/libtimedate-perl/ptest/t/gps-week.t /usr/lib/libtimedate-perl/ptest/t/iso-week-date.t /usr/lib/libtimedate-perl/ptest/t/gh9.t /usr/lib/libtimedate-perl/ptest/t/ghsa-978p-9q5g-2633.t /usr/lib/libtimedate-perl/ptest/t/gh125.t /usr/lib/libtimedate-perl/ptest/t/iso-week-number.t /usr/lib/libtimedate-perl/ptest/t/lang-str2time.t /usr/lib/libtimedate-perl/ptest/t/strftime-epoch.t /usr/lib/libtimedate-perl/ptest/t/frac-seconds.t"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: PKGSIZE changed from 79536 to 113169 (+42%)
 
---===============9044109448916509188==
+--===============0960912617071964526==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/python3-uritools: SRC_URI changed from "https://files.pythonhosted.org/packages/source/u/uritools/uritools-7.0.0.tar.gz" to "https://files.pythonhosted.org/packages/source/u/uritools/uritools-7.0.3.tar.gz"
-packages/x86-64-v3-poky-linux/python3-uritools: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-dbg: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-dbg: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-dev: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-dev: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-doc: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-doc: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-locale: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-locale: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-ptest: PKGSIZE changed from 58857 to 69157 (+18%)
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-ptest: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-ptest: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-src: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-src: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-staticdev: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools-staticdev: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools: PKGSIZE changed from 76377 to 84199 (+10%)
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools: FILELIST: directory renamed /usr/lib/python3.15/site-packages/uritools-7.0.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/uritools-7.0.3.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/uritools-7.0.0.dist-info -> /usr/lib/python3.15/site-packages/uritools-7.0.3.dist-info
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools: PV changed from "7.0.0" to "7.0.3"
-packages/x86-64-v3-poky-linux/python3-uritools/python3-uritools: PKGV changed from 7.0.0 [default] to 7.0.3 [default]
-Changes to packages/x86-64-v3-poky-linux/python3-uritools (sysroot):
-  /usr/lib/python3.15/site-packages/uritools-7.0.0.dist-info moved to /usr/lib/python3.15/site-packages/uritools-7.0.3.dist-info
+packages/x86-64-v3-poky-linux/libtimedate-perl: SRC_URI changed from "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.35.tar.gz file://ptest-perl/run-ptest" to "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.36.tar.gz file://ptest-perl/run-ptest"
+packages/x86-64-v3-poky-linux/libtimedate-perl: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl: PKGV changed from 2.35 [default] to 2.36 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-dbg: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-dbg: PKGV changed from 2.35 [default] to 2.36 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-dev: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-dev: PKGV changed from 2.35 [default] to 2.36 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-doc: PKGSIZE changed from 104457 to 105026 (+1%)
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-doc: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-doc: PKGV changed from 2.35 [default] to 2.36 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-locale: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-locale: PKGV changed from 2.35 [default] to 2.36 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: FILELIST: added "/usr/lib/libtimedate-perl/ptest/t/czech-strftime.t /usr/lib/libtimedate-perl/ptest/t/iso-week-date.t /usr/lib/libtimedate-perl/ptest/t/ampm-validation.t /usr/lib/libtimedate-perl/ptest/t/strftime-epoch.t /usr/lib/libtimedate-perl/ptest/t/gh9.t /usr/lib/libtimedate-perl/ptest/t/wkyr.t /usr/lib/libtimedate-perl/ptest/t/lang-str2time.t /usr/lib/libtimedate-perl/ptest/t/ddmmyyyy.t /usr/lib/libtimedate-perl/ptest/t/ghsa-978p-9q5g-2633.t /usr/lib/libtimedate-perl/ptest/t/iso-week-number.t /usr/lib/libtimedate-perl/ptest/t/frac-seconds.t /usr/lib/libtimedate-perl/ptest/t/gh125.t /usr/lib/libtimedate-perl/ptest/t/gps-week.t"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: PKGSIZE changed from 79536 to 113169 (+42%)
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: PKGV changed from 2.35 [default] to 2.36 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-src: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-src: PKGV changed from 2.35 [default] to 2.36 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-staticdev: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-staticdev: PKGV changed from 2.35 [default] to 2.36 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl: PKGSIZE changed from 106409 to 111717 (+5%)
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl: PV changed from "2.35" to "2.36"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl: PKGV changed from 2.35 [default] to 2.36 [default]
 
---===============9044109448916509188==
+--===============0960912617071964526==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="python3-uritools-changelog.txt"
+Content-Disposition: attachment; filename="libtimedate-perl-changelog.txt"
 
-v7.0.3 (2026-12-08)
-===================
+2.36      2026-12-08 16:37:38-07:00 America/Denver
 
-- Restrict ``querysep`` in ``uricompose()`` to the reserved characters
-  allowed in a query, except ``=``.
-
-- Handle empty query names without values in ``uricompose()``.
-- Various test improvements.
-
-v7.0.2 (2026-12-06)
-===================
-
-- Raise ``TypeError`` instead of leaking ``AttributeError`` on a wrong
-  type in ``uridecode()``, ``uridefrag()``, ``urijoin()`` and
-  ``SplitResult.getquerylist()``.
-
-- Encode ``=`` in query parameter names in ``uricompose()``.
-- Various type stub, documentation, code and test improvements.
-- Update build environment.
-
-v7.0.1 (2026-11-19)
-===================
-
-- Remove percent-encoded dot-segments in ``SplitResult.getpath()``.
-- Minor performance improvements.
-- Update build environment.
-
-- Add URI classification methods and functions.
-  objects from ``SplitResult.gethost()`` instead.
-- Add ``SplitResult.getquerylist()`` and
-  ``SplitResult.getquerydict()``.
-
---===============9044109448916509188==
+--===============0960912617071964526==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-python3-uritools-upgrade-7.0.0-7.0.3.patch"
+ filename="0001-libtimedate-perl-upgrade-2.35-2.36.patch"
 
-RnJvbSAxNmE0NGMwNjY0NWM5ZWE1NTQyOTZlNmM1MGI2NDQ1MDllYTkyNDU4IE1vbiBTZXAgMTcg
+RnJvbSBiZWQ4OTJmMzIzNzE0ZWVkN2RlNjk0Mzg3NGQ1MmY3MzNhNGVjNDVkIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgOSBEZWMgMjAyNiAwNToxODoxMiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
-dGhvbjMtdXJpdG9vbHM6IHVwZ3JhZGUgNy4wLjAgLT4gNy4wLjMKCnY3LjAuMyAoMjAyNi0xMi0w
-OCkKPT09PT09PT09PT09PT09PT09PQoKLSBSZXN0cmljdCBgYHF1ZXJ5c2VwYGAgaW4gYGB1cmlj
-b21wb3NlKClgYCB0byB0aGUgcmVzZXJ2ZWQgY2hhcmFjdGVycwogIGFsbG93ZWQgaW4gYSBxdWVy
-eSwgZXhjZXB0IGBgPWBgLgoKLSBIYW5kbGUgZW1wdHkgcXVlcnkgbmFtZXMgd2l0aG91dCB2YWx1
-ZXMgaW4gYGB1cmljb21wb3NlKClgYC4KLSBWYXJpb3VzIHRlc3QgaW1wcm92ZW1lbnRzLgoKdjcu
-MC4yICgyMDI2LTEyLTA2KQo9PT09PT09PT09PT09PT09PT09CgotIFJhaXNlIGBgVHlwZUVycm9y
-YGAgaW5zdGVhZCBvZiBsZWFraW5nIGBgQXR0cmlidXRlRXJyb3JgYCBvbiBhIHdyb25nCiAgdHlw
-ZSBpbiBgYHVyaWRlY29kZSgpYGAsIGBgdXJpZGVmcmFnKClgYCwgYGB1cmlqb2luKClgYCBhbmQK
-ICBgYFNwbGl0UmVzdWx0LmdldHF1ZXJ5bGlzdCgpYGAuCgotIEVuY29kZSBgYD1gYCBpbiBxdWVy
-eSBwYXJhbWV0ZXIgbmFtZXMgaW4gYGB1cmljb21wb3NlKClgYC4KLSBWYXJpb3VzIHR5cGUgc3R1
-YiwgZG9jdW1lbnRhdGlvbiwgY29kZSBhbmQgdGVzdCBpbXByb3ZlbWVudHMuCi0gVXBkYXRlIGJ1
-aWxkIGVudmlyb25tZW50LgoKdjcuMC4xICgyMDI2LTExLTE5KQo9PT09PT09PT09PT09PT09PT09
-CgotIFJlbW92ZSBwZXJjZW50LWVuY29kZWQgZG90LXNlZ21lbnRzIGluIGBgU3BsaXRSZXN1bHQu
-Z2V0cGF0aCgpYGAuCi0gTWlub3IgcGVyZm9ybWFuY2UgaW1wcm92ZW1lbnRzLgotIFVwZGF0ZSBi
-dWlsZCBlbnZpcm9ubWVudC4KCi0gQWRkIFVSSSBjbGFzc2lmaWNhdGlvbiBtZXRob2RzIGFuZCBm
-dW5jdGlvbnMuCiAgb2JqZWN0cyBmcm9tIGBgU3BsaXRSZXN1bHQuZ2V0aG9zdCgpYGAgaW5zdGVh
-ZC4KLSBBZGQgYGBTcGxpdFJlc3VsdC5nZXRxdWVyeWxpc3QoKWBgIGFuZAogIGBgU3BsaXRSZXN1
-bHQuZ2V0cXVlcnlkaWN0KClgYC4KLS0tCiAuLi4ve3B5dGhvbjMtdXJpdG9vbHNfNy4wLjAuYmIg
-PT4gcHl0aG9uMy11cml0b29sc183LjAuMy5iYn0gICAgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwg
-MSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZGV2dG9v
-bHMvcHl0aG9uL3tweXRob24zLXVyaXRvb2xzXzcuMC4wLmJiID0+IHB5dGhvbjMtdXJpdG9vbHNf
-Ny4wLjMuYmJ9ICg3OSUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhv
-bi9weXRob24zLXVyaXRvb2xzXzcuMC4wLmJiIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhv
-bi9weXRob24zLXVyaXRvb2xzXzcuMC4zLmJiCnNpbWlsYXJpdHkgaW5kZXggNzklCnJlbmFtZSBm
-cm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy11cml0b29sc183LjAuMC5i
-YgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXVyaXRvb2xz
-XzcuMC4zLmJiCmluZGV4IGExOTk0OWM3MjEuLmUzMmQxMjYyMzAgMTAwNjQ0Ci0tLSBhL21ldGEv
-cmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy11cml0b29sc183LjAuMC5iYgorKysgYi9t
-ZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtdXJpdG9vbHNfNy4wLjMuYmIKQEAg
-LTQsNyArNCw3IEBAIEhPTUVQQUdFID0gImh0dHBzOi8vZ2l0aHViLmNvbS90a2VtL3VyaXRvb2xz
-LyIKIExJQ0VOU0UgPSAiTUlUIgogTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRTtt
-ZDU9MDc5OTMzZGZiYTM2ZWI2MGI1ZTM1MTJjYTBhYjYxYWUiCiAKLVNSQ19VUklbc2hhMjU2c3Vt
-XSA9ICIxMTBiNzczZTNmOGZiYWViY2RjYmUxMzc3ZDA0ZTQxOGIxOTg1YWRmNjlkZWVjYTRlZDU2
-OWYzZTMyOGNiZjQ4IgorU1JDX1VSSVtzaGEyNTZzdW1dID0gIjRiMzU4MzM3NmEzYzA1MDAyOGZm
-NjE4MTMwZjZkOWFhNWE0YTUzMzI2YTA2NDJjOWMxZGFkODUxZGQ4MmJmYjQiCiAKIGluaGVyaXQg
-cHlwaSBweXRob25fc2V0dXB0b29sc19idWlsZF9tZXRhIHB0ZXN0LXB5dGhvbi1weXRlc3QKIAot
-LSAKMi40Ny4xCgo=
+CkRhdGU6IFdlZCwgOSBEZWMgMjAyNiAwNTozMzo0OCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGxp
+YnRpbWVkYXRlLXBlcmw6IHVwZ3JhZGUgMi4zNSAtPiAyLjM2CgoyLjM2ICAgICAgMjAyNi0xMi0w
+OCAxNjozNzozOC0wNzowMCBBbWVyaWNhL0RlbnZlcgotLS0KIC4uLi9wZXJsL3tsaWJ0aW1lZGF0
+ZS1wZXJsXzIuMzUuYmIgPT4gbGlidGltZWRhdGUtcGVybF8yLjM2LmJifSB8IDIgKy0KIDEgZmls
+ZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1ldGEvcmVj
+aXBlcy1leHRlbmRlZC9wZXJsL3tsaWJ0aW1lZGF0ZS1wZXJsXzIuMzUuYmIgPT4gbGlidGltZWRh
+dGUtcGVybF8yLjM2LmJifSAoOTIlKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1leHRlbmRl
+ZC9wZXJsL2xpYnRpbWVkYXRlLXBlcmxfMi4zNS5iYiBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9w
+ZXJsL2xpYnRpbWVkYXRlLXBlcmxfMi4zNi5iYgpzaW1pbGFyaXR5IGluZGV4IDkyJQpyZW5hbWUg
+ZnJvbSBtZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcGVybC9saWJ0aW1lZGF0ZS1wZXJsXzIuMzUuYmIK
+cmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1leHRlbmRlZC9wZXJsL2xpYnRpbWVkYXRlLXBlcmxfMi4z
+Ni5iYgppbmRleCAyNjllZmY3Y2I0Li5iMWVmZTc0YjYzIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lw
+ZXMtZXh0ZW5kZWQvcGVybC9saWJ0aW1lZGF0ZS1wZXJsXzIuMzUuYmIKKysrIGIvbWV0YS9yZWNp
+cGVzLWV4dGVuZGVkL3BlcmwvbGlidGltZWRhdGUtcGVybF8yLjM2LmJiCkBAIC05LDcgKzksNyBA
+QCBMSUNFTlNFID0gIkFydGlzdGljLTEuMCBPUiBHUEwtMS4wLW9yLWxhdGVyIgogTElDX0ZJTEVT
+X0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRTttZDU9Nzg1ZGFjZGQ0ZmU5NWI1ODBlN2IwMjBkMDg3
+Y2U1NGUiCiAKIFNSQ19VUkkgPSAiJHtDUEFOX01JUlJPUn0vYXV0aG9ycy9pZC9BL0FUL0FUT09N
+SUMvVGltZURhdGUtJHtQVn0udGFyLmd6IgotU1JDX1VSSVtzaGEyNTZzdW1dID0gImJhZGRkMDMw
+NmFlMmU4NmU5ZWMyOGQzZGU1NDM5ZTUxNDY0M2U4MGIzNzM1ZTQzYmQwZmJiNDI2ZDczMzA0ZGUi
+CitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiZThjY2YzMGQ1NDZkYTZjYTUyYzkyYmIyMjM3NzVmMDY1
+MGM0MWI1MjAyYzFmMTQxZmRiZmY1MWFiNjkzNmM4ZCIKIAogUyA9ICIke1VOUEFDS0RJUn0vVGlt
+ZURhdGUtJHtQVn0iCiAKLS0gCjIuNDcuMQoK
 
---===============9044109448916509188==--
+--===============0960912617071964526==--
