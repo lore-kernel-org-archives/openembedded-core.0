@@ -1,62 +1,62 @@
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8312.1796855572918000164
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8385.1796855574029370697
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:32:53 -0800
+ Wed, 09 Dec 2026 14:32:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=nGV34mfQ;
- spf=pass (domain: smile.fr, ip: 209.85.128.52, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so14004905e9.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:52 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=DhxAWlcm;
+ spf=pass (domain: smile.fr, ip: 209.85.128.54, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso10649515e9.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855571; x=1797460371; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855572; x=1797460372; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=aNX2oe5OzhjgWKo2AQZbZFuhjsmtLVOsTctQQr1oV3M=;
-        b=nGV34mfQgb+KABE9x/lamtA3pzltmiX1bccJoxNhlgn5sa3rzZz9J575mT75WBZys9
-         YFtked+VzCo4msqdT0hRTk1r9ydULeWYnNkrbnrET0brMe6bHvEu8Bbc9UkR9MyXoGZK
-         qnhDsuUp33pnCuhLRMLBrSmG5VIZVGUwNwx5XHJ9auiNEUMIXv9bKOIQeAJc8C6JCusJ
-         YbU8Gg85epY30DZEucaZHiyxCjce+spvb4Z58chUHexlXcDPXG/ItfZ1WTdy42Xwajip
-         2BYgcflrHBx4I2dg1pzKF0LNTFxjhl+FvQc2IJjqebmU7aTN1RIBGLUHcVNza5TTaO/X
-         tScA==
+        bh=vhUcoZL6t8/C9n8sQq+fI9/uDWghPt+JGPIBggVkQsI=;
+        b=DhxAWlcm6D/sGKNjszLLxbiQFjqxOqeqCPc8L3YYhei3hE4xgApp8GvgmXEO4lCRly
+         qlCrthmYZgEey2FuoduJS42w0DQFmTOw93wkwHkzAFjRYnFkzpRXKU6kgV+a5uF9lNkl
+         ziP8anEu2NqESJE9y6JkrQZaRhYwwGYmrjPseM+c8H8QbvlLHP65SMJWERufhTu/jb6y
+         AECsKGyzp3yAyiK5yvQiArPRTTRbHBpkYmIro8zcFHvX4dzfUDcTVpF3TdpYMzl/jDkI
+         jPH1XDh0hTUdsqDHST2fIpo+GQsywdbmvZ9xs7kVuTnU2XyuYp7SRR8XBaWtLVmv/Bhq
+         KBfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855571; x=1797460371;
+        d=1e100.net; s=20260707; t=1796855572; x=1797460372;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=aNX2oe5OzhjgWKo2AQZbZFuhjsmtLVOsTctQQr1oV3M=;
-        b=REZmxtA8GSO3uqT+CNHVZQg9YbJ01KCwLOFqnpF0u8ldhUyVqWYs3qOQARtGPBayoJ
-         s6B8Zd+zzd6LQIuPvKw5WDzAVe3xHSbtViUviHJPs9KM8l8fbbdvEWBXeBzemzNhxYdN
-         /4T4CkvH3MtaTztyphnBCADwA6K07K0C/ckQvGiDKsNjeVy389aEEt0Fqdihb+Puhcid
-         sCH/UkGWFyXO5CE5Sf3gzyBuKuQqdytxcyi5oGm1JMpYQ1q9G9qENlAsQnJAaYHfpjy0
-         JQl2my5j62bZyLAWZElS1/F99uKI2VlqQmUBAdln1PqoeyZb94q2/6tHXB336L37DJ/9
-         qSzQ==
-X-Gm-Message-State: APuU4Z+e+mhhDmDDIrCH7HbklNl7SKfdeLI7s1qFcYcwzopbZt8PkajC
-	JxDMho0guke6ZwTs/iYQ9KcfQdYM+lULs9TOn4ghBT2nRo8fbudbtbQ3FoF4ZuEPQF1iWzikN8x
-	sptzk6PE=
-X-Gm-Gg: AZFdTZeziL6i/kDOfKQyT3YOELiJWPGV6Q+IML5lgae0jIAa3caNS3mWb7UHE0Re0hg
-	Z4vlenWCSviuc45j/ZUnO63t501Jyk4km547JbZKDF93TQy1zJkdz5XdVpd3gzjgPpHuQQzvjBr
-	MJRw6jJ0XG+p5jUkviFRyw2BtsRPk3NS22LyL3hlsF20K5i+kD+w8ILXcZ1Y/fZl47PctGSZ3rL
-	m323ZsK3EI7mKipDan00swOVi1c22/+D5jlNJrhK7PIO1RUcu8iD916r/rOgjWVB60joKafoPAL
-	2ZJc+YvdROMbmdy/4TxGi87WbG/IH9GgVBu1SrPbrl0VHEQ6EJbdls/Aa7+kJ2RiptzD9zKPrV3
-	xV2zAeAZYLcdP6/ig8L3l3DnmLZwKBgZ62BWzkscomf9Z9IWgws7eLG8Q/gSAkOgY5n84L8+BZM
-	gN8RoyUlsuj4Y/5HN0BaNuWytkuHuRp/TH2W7bV1WlUovgJumdAA5Xs4LlQz5ve0mfjgO/ck+XC
-	dEW+0zAbxU5gcDlmhLg2MWHpQSOV1YVjA2MpWmb3kFOZW726oIyNVhyXeo36V/nbF2PxfUaFo83
-	FzOCwgDsemR6RrAYSN8szkqn4t16ANStccfyOCHSK5V4FyQoEGsv/AwNHKwLaT0UGfPWzPtTaVB
-	44kSAoBdj2UwEVvbNAY4O/plpgPbXZw==
-X-Received: by 2002:a05:600c:4f47:b0:4bb:5c92:ce12 with SMTP id 5b1f17b1804b1-4bc0ed4147bmr75368825e9.17.1796855571368;
-        Wed, 09 Dec 2026 14:32:51 -0800 (PST)
+        bh=vhUcoZL6t8/C9n8sQq+fI9/uDWghPt+JGPIBggVkQsI=;
+        b=tTO2y4VcBU0dphAnrXeyRgYNPPkhwyoD8Ph8dWfMItEP1nxPbhzPIJaTsZTJ4UDY4t
+         PUfmJZwPuJ1U9BZe20eQwVx78KajZ7dmzaPobFp62CThzdOYl9HWT+v0SH53jgN+REXR
+         qfCkGJNXJjsGkmReJckPDoDtYGWk5ESYhaQqvcSCtUMtOsHTwBacpImSMCxnygrGSHG2
+         CHhLEsJZ6G02iWkKkmeEVh7qW3wJgHTRkKevJSbQWCEL+943RMqEOeJ29c76e39HVXV5
+         fKwoFywdec6C1lyxT7RopMNok6oRj1j2bIyQX5Ie/wOXeVwANcjXYfCfyP2BRWbul7Qj
+         4YIQ==
+X-Gm-Message-State: APuU4Z+Hq6Uf4rpPmYo6OKWd4RsnVDP/LRyol+HBC4/7xoHKrbWgtm6O
+	141u8TQokrkhOUGhsRWZMd4l4xJB2mmCdQA1ZkaR/jvZttUS4YmaIGIldkrehdbi76ormILc7qK
+	vLk0vQ8I=
+X-Gm-Gg: AZFdTZfvh7jxBiXGaUy4nWhQO3ZjKWCVQTJM3b+2SciHzLy+ldlUkm0jW5IGpHg5MOx
+	SUrZR7TtZW0nrQZghds2HN1l3ZyKTRZAoImj4Q1wPz1O+MdctHNXKckH8LvD0ylI0yYTyNJpw/g
+	swrvk+otI1ebVEyFI+NAVDwfoFXlJcQOMhJTL0UGQeFv1wjjzPASYU8WJZyknJP+epV1PIPf1Hg
+	aN2ChhrH/45KuXppTYpNUz7RhuZHq2LmKyMv1Wv5r4++GCKCyxBFkgFm3YrbBJBaHmV5bfFcGxm
+	3CguF9Zt6PBChMYztafs+FPKcptLkPsIIT4bRFYgk3uQ9bpxMbQa+tHGidK07Dn4bWNdJZhjUAh
+	bXnqXzlqwnllclvqRQcEqxMbAuGccEU0L3K/B88/NVBl/ueZFVozt+ayGpdlWFFHqrDiMK6fKZd
+	dwQGOIIHvXSzV8NNboo5igQfV5heRnj6CSgkih2J2FUG/LYWhH699MoCwUtngeKuRNfXczIcZP7
+	aLRyIhmkp/rz9TFuyj26kAjV54CPgP35k6DilzjxZEan/v0SLsSRraz+QimzAvnIen4vZy5TvCV
+	NPjgUl5opBh1pAGERgABb4er23lLn3Rd6WSuH4GCVVkX7ZWpi1hPxJGu2cTurbbYGqYnOmeP48j
+	a1E18m/0d37U/qyKiDNlsXcJBdVCZ
+X-Received: by 2002:a7b:cc0e:0:b0:4bb:d58e:eaa8 with SMTP id 5b1f17b1804b1-4bc0ecc7b13mr58590355e9.1.1796855572373;
+        Wed, 09 Dec 2026 14:32:52 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.51
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:32:50 -0800 (PST)
+        Wed, 09 Dec 2026 14:32:52 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 26/76] libsoup: fix CVE-2026-0719
-Date: Wed,  9 Dec 2026 23:31:27 +0100
-Message-ID: <08f1d97098bef0f860cd0d8bf05fb3afbbf1a751.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 28/76] grub: fix CVE-2026-97876
+Date: Wed,  9 Dec 2026 23:31:29 +0100
+Message-ID: <20c906dd6c5cd4a288d76879e38c4db8b7b66f30.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -64,232 +64,281 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:32:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252432
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252434
 Content-Type: text/plain; charset="utf-8"
 
-From: Sai Sireesha T <saisireesha.t@windriver.com>
+From: Devansh Patel <devanshp@cisco.com>
 
-Backport the upstream fix [1], which explicitly mentions CVE-2026-0719
-and was merged into libsoup 3.8.1. The 3.6 stable series was not
-patched upstream, so a backport is needed.
+This patch applies the upstream GRUB master backport for
+CVE-2026-97876. The upstream fix commit is referenced in [1],
+and the public CVE advisory is referenced in [2].
 
-[1] https://github.com/GNOME/libsoup/commit/1972635264f1d9ab1823c8b6becf921b4125b513
+Validated with bitbake grub grub-efi for qemux86-64.
 
-Signed-off-by: Sai Sireesha T <saisireesha.t@windriver.com>
+[1] https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/26beaa3b2720fefdc4d04c1ae209b776fe6848d6
+[2] https://www.openwall.com/lists/oss-security/2026/09/13/5
+
+Signed-off-by: Devansh Patel <devanshp@cisco.com>
 Signed-off-by: Fabien Thomas <fabien.thomas@smile.fr>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../libsoup/libsoup/CVE-2026-0719.patch       | 191 ++++++++++++++++++
- meta/recipes-support/libsoup/libsoup_3.6.6.bb |   1 +
- 2 files changed, 192 insertions(+)
- create mode 100644 meta/recipes-support/libsoup/libsoup/CVE-2026-0719.patch
+ .../grub/files/CVE-2026-97876.patch           | 237 ++++++++++++++++++
+ meta/recipes-bsp/grub/grub2.inc               |   1 +
+ 2 files changed, 238 insertions(+)
+ create mode 100644 meta/recipes-bsp/grub/files/CVE-2026-97876.patch
 
-diff --git a/meta/recipes-support/libsoup/libsoup/CVE-2026-0719.patch b/meta/recipes-support/libsoup/libsoup/CVE-2026-0719.patch
+diff --git a/meta/recipes-bsp/grub/files/CVE-2026-97876.patch b/meta/recipes-bsp/grub/files/CVE-2026-97876.patch
 new file mode 100644
-index 00000000000..73e8121de27
+index 00000000000..bbe251aaab6
 --- /dev/null
-+++ b/meta/recipes-support/libsoup/libsoup/CVE-2026-0719.patch
-@@ -0,0 +1,191 @@
-+From 835d887ec7b37c45bda55df2cf575de5bcdcb652 Mon Sep 17 00:00:00 2001
-+From: Mike Gorse <mgorse@suse.com>
-+Date: Thu, 8 Jan 2026 16:19:37 -0600
-+Subject: [PATCH] soup-auth-ntlm: Reject excessively long passwords
++++ b/meta/recipes-bsp/grub/files/CVE-2026-97876.patch
+@@ -0,0 +1,237 @@
++From 6e77df4f6579eaf8ae6b494ff87cf78d6164d346 Mon Sep 17 00:00:00 2001
++From: Andrew Hamilton <adhamilt@gmail.com>
++Date: Tue, 15 Sep 2026 17:49:10 -0500
++Subject: [PATCH] term/serial: Reject caller-supplied port addresses under
++ lockdown
 +
-+According to
-+https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/ntlm-user-authentication,
-+the practical limit for a NTLM password is 128 Unicode characters, so it
-+should be safe to reject passwords longer than 256 bytes. Previously,
-+md4sum could overflow and cause an out-of-bounds memory access if an
-+extremely long password was provided. Also update md4sum to use unsigned
-+variables for size-related calculations, as a precaution.
++The serial command is available in lockdown mode and the port option
++accepts a raw port address or a raw mmio base address. This can be
++misused to allow an attacker to write to local memory and do things
++including disabling / bypassing secure boot as long as the
++console is available or an unsigned GRUB configuration is under
++the attacker's control.
 +
-+This is CVE-2026-0719.
++Update the serial logic to only accept a raw address in lockdown when
++a port is already registered at it, which means the platform described
++that UART: grub_ns8250_init() for the legacy com<N> ports,
++grub_pciserial_init() for an enumerated PCI device, or an ACPI SPCR
++UART once "auto" has parsed the table. Names that are not addresses
++are untouched, so "auto", efi<N> from grub_efiserial_init() - the
++route on arm64, which has neither ns8250 nor SPCR support - and
++lookups by registered name all keep working.
 +
-+Closes #477.
-+CVE: CVE-2026-0719
-+Upstream-Status: Backport [https://github.com/GNOME/libsoup/commit/1972635264f1d9ab1823c8b6becf921b4125b513]
-+Signed-off-by: SaiSireesha T <saisireesha.t@windriver.com>
++Behavior without lockdown (no secure boot) is unchanged.
++
++CVE: CVE-2026-97876
++Upstream-Status: Backport [https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/26beaa3b2720fefdc4d04c1ae209b776fe6848d6]
++
++Backport Changes:
++- The exact cherry-pick conflicts because GRUB 2.12 and 2.14 lack
++  the PL011 backend, introduced by upstream commit
++  fcff8f881bca5ce747fded03d624b9ba81a06f1c after these releases.
++  Omit grub-core/term/pl011.c, include/grub/pl011.h and the
++  PL011-only caller hunk in grub-core/term/serial.c.
++- Preserve all remaining upstream source/header changes unchanged.
++
++Assisted-by: Claude:Opus-5
++
++Signed-off-by: Andrew Hamilton <adhamilt@gmail.com>
++Suggested-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
++Reviewed-by: Leo Sandoval <lsandova@redhat.com>
++Part-of: <https://gitlab.freedesktop.org/gnu-grub/grub/-/merge_requests/266>
++Signed-off-by: Devansh Patel <devanshp@cisco.com>
 +---
-+ libsoup/auth/soup-auth-ntlm.c | 28 ++++++++++++-----
-+ tests/ntlm-test.c             | 59 +++++++++++++++++++++++++++++++++++
-+ 2 files changed, 80 insertions(+), 7 deletions(-)
++ grub-core/term/ns8250-spcr.c |  6 +++--
++ grub-core/term/ns8250.c      | 27 ++++++++++++++++---
++ grub-core/term/serial.c      | 50 ++++++++++++++++++++++++++++++++----
++ include/grub/serial.h        |  8 ++++--
++ 4 files changed, 78 insertions(+), 13 deletions(-)
 +
-+diff --git a/libsoup/auth/soup-auth-ntlm.c b/libsoup/auth/soup-auth-ntlm.c
-+index af416fd2..0b8accd9 100644
-+--- a/libsoup/auth/soup-auth-ntlm.c
-++++ b/libsoup/auth/soup-auth-ntlm.c
-+@@ -309,6 +309,7 @@ soup_auth_ntlm_update_connection (SoupConnectionAuth *auth, SoupMessage *msg,
-+ 	gboolean success = TRUE;
-+ 	GUri *uri;
-+ 	char *authority;
-++	static const guchar zero_hash[21] = { 0 };
++diff --git a/grub-core/term/ns8250-spcr.c b/grub-core/term/ns8250-spcr.c
++index d52b52c..ae20b07 100644
++--- a/grub-core/term/ns8250-spcr.c
+++++ b/grub-core/term/ns8250-spcr.c
++@@ -78,9 +78,11 @@ grub_ns8250_spcr_init (void)
++   switch (spcr->base_addr.space_id)
++     {
+++      /* The address comes from the platform's own ACPI table, so it is trusted. */
++       case GRUB_ACPI_GENADDR_MEM_SPACE:
++         return grub_serial_ns8250_add_mmio (spcr->base_addr.addr,
++-                                            spcr->base_addr.access_size, &config);
+++                                            spcr->base_addr.access_size, &config,
+++                                            true);
++       case GRUB_ACPI_GENADDR_IO_SPACE:
++-        return grub_serial_ns8250_add_port (spcr->base_addr.addr, &config);
+++        return grub_serial_ns8250_add_port (spcr->base_addr.addr, &config, true);
++       default:
++         return NULL;
++diff --git a/grub-core/term/ns8250.c b/grub-core/term/ns8250.c
++index 23e8e09..014bb04 100644
++--- a/grub-core/term/ns8250.c
+++++ b/grub-core/term/ns8250.c
++@@ -348,5 +348,6 @@ grub_ns8250_hw_get_port (const unsigned int unit)
 + 
-+ 	/* Note that we only return FALSE if some sort of parsing error
-+ 	 * occurs. Otherwise, the SoupAuth is still reusable (though it may
-+@@ -355,6 +356,14 @@ soup_auth_ntlm_update_connection (SoupConnectionAuth *auth, SoupMessage *msg,
-+ 		return FALSE;
-+ 	}
-+ 
-++	if (priv->password_state == SOUP_NTLM_PASSWORD_PROVIDED && !memcmp(priv->nt_hash, zero_hash, sizeof(zero_hash))) {
-++		/* This can happen if an excessively long password was
-++		 * provided, in which case we don't try to hash */
-++		conn->state = SOUP_NTLM_FAILED;
-++		priv->password_state = SOUP_NTLM_PASSWORD_REJECTED;
-++		return TRUE;
-++	}
-++
-+ 	if (!soup_ntlm_parse_challenge (auth_header + 5, &conn->nonce,
-+ 					priv->domain ? NULL : &priv->domain,
-+ 					&conn->ntlmv2_session, &conn->negotiate_target,
-+@@ -449,8 +458,10 @@ soup_auth_ntlm_authenticate (SoupAuth *auth, const char *username,
-+ 		priv->username = g_strdup (username);
-+ 	}
-+ 
-+-	soup_ntlm_nt_hash (password, priv->nt_hash);
-+-	soup_ntlm_lanmanager_hash (password, priv->lm_hash);
-++	if (strlen (password) < 256) {
-++		soup_ntlm_nt_hash (password, priv->nt_hash);
-++		soup_ntlm_lanmanager_hash (password, priv->lm_hash);
-++	}
-+ 
-+ 	priv->password_state = SOUP_NTLM_PASSWORD_PROVIDED;
-+ }
-+@@ -604,7 +615,7 @@ soup_auth_ntlm_class_init (SoupAuthNTLMClass *auth_ntlm_class)
-+ }
-+ 
-+ static void md4sum                (const unsigned char *in, 
-+-				   int                  nbytes, 
-++				   size_t               nbytes, 
-+ 				   unsigned char        digest[16]);
-+ 
-+ typedef guint32 DES_KS[16][2]; /* Single-key DES key schedule */
-+@@ -650,7 +661,7 @@ soup_ntlm_nt_hash (const char *password, guchar hash[21])
++ struct grub_serial_port *
++-grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config)
+++grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config,
+++			     bool trusted)
 + {
-+ 	unsigned char *buf, *p;
++   struct grub_serial_port *p;
++@@ -364,6 +365,11 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
++       }
 + 
-+-	p = buf = g_malloc (strlen (password) * 2);
-++	p = buf = g_malloc_n (strlen (password), 2);
+++  /*
+++   * use_mmio and port share a union with the private data of every other back
+++   * end, so they only mean anything on a port this driver registered.
+++   */
++   FOR_SERIAL_PORTS (p)
++-    if (p->use_mmio == false && p->port == port)
+++    if (p->driver == &grub_ns8250_driver
+++	&& p->use_mmio == false && p->port == port)
++       {
++         if (config != NULL)
++@@ -372,4 +378,8 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
++       }
 + 
-+ 	while (*password) {
-+ 		*p++ = *password++;
-+@@ -1092,15 +1103,16 @@ calc_response (const guchar *key, const guchar *plaintext, guchar *results)
-+ #define ROT(val, n) ( ((val) << (n)) | ((val) >> (32 - (n))) )
-+ 
-+ static void
-+-md4sum (const unsigned char *in, int nbytes, unsigned char digest[16])
-++md4sum (const unsigned char *in, size_t nbytes, unsigned char digest[16])
-+ {
-+ 	unsigned char *M;
-+ 	guint32 A, B, C, D, AA, BB, CC, DD, X[16];
-+-	int pbytes, nbits = nbytes * 8, i, j;
-++	size_t pbytes, nbits = nbytes * 8;
-++	int i, j;
-+ 
-+ 	/* There is *always* padding of at least one bit. */
-+ 	pbytes = ((119 - (nbytes % 64)) % 64) + 1;
-+-	M = alloca (nbytes + pbytes + 8);
-++	M = g_malloc (nbytes + pbytes + 8);
-+ 	memcpy (M, in, nbytes);
-+ 	memset (M + nbytes, 0, pbytes + 8);
-+ 	M[nbytes] = 0x80;
-+@@ -1200,6 +1212,8 @@ md4sum (const unsigned char *in, int nbytes, unsigned char digest[16])
-+ 	digest[13] = (D >>  8) & 0xFF;
-+ 	digest[14] = (D >> 16) & 0xFF;
-+ 	digest[15] = (D >> 24) & 0xFF;
+++  /* No port is registered here, so going on means probing the address. */
+++  if (grub_serial_reject_untrusted_address (trusted) == true)
+++    return NULL;
 ++
-++	g_free (M);
-+ }
++   grub_outb (0x5a, port + UART_SR);
++   if (grub_inb (port + UART_SR) != 0x5a)
++@@ -403,5 +413,5 @@ grub_serial_ns8250_add_port (grub_port_t port, struct grub_serial_config *config
++ struct grub_serial_port *
++ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
++-                             struct grub_serial_config *config)
+++                             struct grub_serial_config *config, bool trusted)
++ {
++   struct grub_serial_port *p;
++@@ -416,6 +426,11 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
++       }
 + 
+++  /*
+++   * use_mmio and mmio share a union with the private data of every other back
+++   * end, so they only mean anything on a port this driver registered.
+++   */
++   FOR_SERIAL_PORTS (p)
++-    if (p->use_mmio == true && p->mmio.base == addr)
+++    if (p->driver == &grub_ns8250_driver
+++	&& p->use_mmio == true && p->mmio.base == addr)
++       {
++         if (config != NULL)
++@@ -424,4 +439,8 @@ grub_serial_ns8250_add_mmio (grub_addr_t addr, unsigned int acc_size,
++       }
 + 
-+diff --git a/tests/ntlm-test.c b/tests/ntlm-test.c
-+index a92a21c8..4670532a 100644
-+--- a/tests/ntlm-test.c
-++++ b/tests/ntlm-test.c
-+@@ -714,6 +714,62 @@ do_retrying_test (TestServer *ts,
-+ 	soup_test_session_abort_unref (session);
-+ }
+++  /* No port is registered here, so going on means programming the address. */
+++  if (grub_serial_reject_untrusted_address (trusted) == true)
+++    return NULL;
+++
++   p = grub_malloc (sizeof (*p));
++   if (p == NULL)
++diff --git a/grub-core/term/serial.c b/grub-core/term/serial.c
++index 8260dcb..57039dd 100644
++--- a/grub-core/term/serial.c
+++++ b/grub-core/term/serial.c
++@@ -29,4 +29,5 @@
++ #include <grub/i18n.h>
++ #include <grub/list.h>
+++#include <grub/lockdown.h>
++ #ifdef GRUB_MACHINE_MIPS_LOONGSON
++ #include <grub/machine/kernel.h>
++@@ -141,4 +142,28 @@ static struct grub_term_output grub_serial_term_output =
++ 
 + 
-++static gboolean
-++long_password_test_authenticate (SoupMessage *msg,
-++			         SoupAuth    *auth,
-++			         gboolean     retrying,
-++			         gpointer user)
+++/*
+++ * An address that no port is registered at cannot be honored while lockdown
+++ * is enforced: the probe and programming sequences in the ns8250 and pl011
+++ * back ends write to fixed offsets from it with no way to tell a UART from
+++ * ordinary memory, so an address taken from an unauthenticated configuration
+++ * is a write primitive against whatever it points at.
+++ *
+++ * A back end calls this once its own lookup has found no port already
+++ * registered at the address, that is, at the point where it would otherwise
+++ * touch the hardware. TRUSTED is true when the address came from a platform
+++ * description -- grub_ns8250_init(), an ACPI SPCR table, PCI enumeration --
+++ * rather than from the caller.
+++ */
+++bool
+++grub_serial_reject_untrusted_address (bool trusted)
 ++{
-++	size_t l = 65536;
-++	char *password;
-++	char tmp[10000];
-++	size_t i;
+++  if (trusted == true || grub_is_lockdown () != GRUB_LOCKDOWN_ENABLED)
+++    return false;
 ++
-++	password = (char *)g_malloc (l);
-++
-++	for (i = 0; i < 10000; i++) {
-++		tmp[i] = 'A';
-++	}
-++	for (i = 0; i < l/10000; i++) {
-++		memcpy (password + i * 10000, tmp, 10000);
-++	}
-++	memcpy (password + l - 1 - 10000, tmp, 10000);
-++        
-++	soup_auth_authenticate (auth, "alice", password);
-++
-++	g_free (password);
-++	return TRUE;
+++  grub_error (GRUB_ERR_ACCESS_DENIED,
+++	      N_("serial port address is not permitted when lockdown is enforced"));
+++  return true;
 ++}
 ++
-++static void
-++do_long_password_test (TestServer *ts,
-++		  gconstpointer data)
-++{
-++	SoupSession *session;
-++	SoupMessage *msg;
-++	GUri *uri;
-++	GBytes *body;
-++
-++	session = soup_test_session_new (NULL);
-++        soup_session_add_feature_by_type (session, SOUP_TYPE_AUTH_NTLM);
-++        soup_session_set_proxy_resolver(session, NULL);
-++
-++	uri = g_uri_parse_relative (ts->uri, "/alice", SOUP_HTTP_URI_FLAGS, NULL);
-++	msg = soup_message_new_from_uri ("GET", uri);
-++	g_signal_connect (msg, "authenticate",
-++			  G_CALLBACK (long_password_test_authenticate), NULL);
-++	g_uri_unref (uri);
-++
-++	body = soup_session_send_and_read (session, msg, NULL, NULL);
-++
-++	soup_test_assert_message_status (msg, SOUP_STATUS_UNAUTHORIZED);
-++
-++	g_bytes_unref (body);
-++	g_object_unref (msg);
-++
-++	soup_test_session_abort_unref (session);
-++}
-++
-+ int
-+ main (int argc, char **argv)
-+ {
-+@@ -737,6 +793,9 @@ main (int argc, char **argv)
-+ 	g_test_add ("/ntlm/retry", TestServer, NULL,
-+ 		    setup_server, do_retrying_test, teardown_server);
++ struct grub_serial_port *
++ grub_serial_find (const char *name)
++@@ -155,4 +180,10 @@ grub_serial_find (const char *name)
++       return port;
 + 
-++	g_test_add ("/ntlm/long-password", TestServer, NULL,
-++		    setup_server, do_long_password_test, teardown_server);
-++
-+ 	ret = g_test_run ();
+++  /*
+++   * Everything below this point builds a port from an address the caller
+++   * gave us, so the back ends are told the address is untrusted: under
+++   * lockdown they hand back a port only if one is already registered at that
+++   * address, which means the platform described that UART.
+++   */
++ #if (defined(__mips__) || defined (__i386__) || defined (__x86_64__)) && !defined(GRUB_MACHINE_EMU) && !defined(GRUB_MACHINE_ARC)
++   if (grub_strncmp (name, "port", sizeof ("port") - 1) == 0
++@@ -160,5 +191,5 @@ grub_serial_find (const char *name)
++     {
++       port = grub_serial_ns8250_add_port (grub_strtoul (&name[sizeof ("port") - 1],
++-							0, 16), NULL);
+++							0, 16), NULL, false);
++       if (port != NULL)
++         return port;
++@@ -206,5 +237,5 @@ grub_serial_find (const char *name)
++           }
 + 
-+ 	test_cleanup ();
-+-- 
-+2.54.0
-+
-diff --git a/meta/recipes-support/libsoup/libsoup_3.6.6.bb b/meta/recipes-support/libsoup/libsoup_3.6.6.bb
-index e5c2d18ded7..c5805dd22f0 100644
---- a/meta/recipes-support/libsoup/libsoup_3.6.6.bb
-+++ b/meta/recipes-support/libsoup/libsoup_3.6.6.bb
-@@ -17,6 +17,7 @@ SRC_URI += "file://CVE-2025-32049-1.patch \
-             file://CVE-2025-32049-2.patch \
-             file://CVE-2025-32049-3.patch \
-             file://CVE-2025-32049-4.patch \
-+            file://CVE-2026-0719.patch \
-             file://CVE-2026-1539.patch \
-             file://CVE-2026-5119.patch \
-             file://CVE-2026-2708.patch \
++-      port = grub_serial_ns8250_add_mmio (addr, acc_size, NULL);
+++      port = grub_serial_ns8250_add_mmio (addr, acc_size, NULL, false);
++       if (port != NULL)
++         return port;
++@@ -276,7 +307,16 @@ grub_cmd_serial (grub_extcmd_context_t ctxt, int argc, char **args)
++   port = grub_serial_find (name);
++   if (!port)
++-    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++-		       N_("serial port `%s' isn't found"),
++-		       name);
+++    {
+++      /*
+++       * A back end that refused the port has already said why; keep that
+++       * rather than reporting a misleading "isn't found".
+++       */
+++      if (grub_errno == GRUB_ERR_ACCESS_DENIED)
+++	return grub_errno;
+++
+++      return grub_error (GRUB_ERR_BAD_ARGUMENT,
+++			 N_("serial port `%s' isn't found"),
+++			 name);
+++    }
++ 
++   config = port->config;
++diff --git a/include/grub/serial.h b/include/grub/serial.h
++index d7e0635..096209a 100644
++--- a/include/grub/serial.h
+++++ b/include/grub/serial.h
++@@ -189,12 +189,16 @@ grub_serial_config_defaults (struct grub_serial_port *port)
++ }
++ 
+++bool grub_serial_reject_untrusted_address (bool trusted);
+++
++ #if defined(__mips__) || defined (__i386__) || defined (__x86_64__)
++ void grub_ns8250_init (void);
++ struct grub_serial_port *grub_ns8250_spcr_init (void);
++ struct grub_serial_port *grub_serial_ns8250_add_port (grub_port_t port,
++-						      struct grub_serial_config *config);
+++						      struct grub_serial_config *config,
+++						      bool trusted);
++ struct grub_serial_port *grub_serial_ns8250_add_mmio (grub_addr_t addr,
++ 						      unsigned int acc_size,
++-						      struct grub_serial_config *config);
+++						      struct grub_serial_config *config,
+++						      bool trusted);
++ #endif
++ #ifdef GRUB_MACHINE_IEEE1275
+diff --git a/meta/recipes-bsp/grub/grub2.inc b/meta/recipes-bsp/grub/grub2.inc
+index 466c772e5bf..3297f4ab66f 100644
+--- a/meta/recipes-bsp/grub/grub2.inc
++++ b/meta/recipes-bsp/grub/grub2.inc
+@@ -19,6 +19,7 @@ SRC_URI = "${GNU_MIRROR}/grub/grub-${PV}.tar.gz \
+            file://0003-grub.d-10_linux.in-add-oe-s-kernel-name.patch \
+            file://0001-Revert-configure-Check-linker-for-image-base-support.patch \
+            file://0002-Revert-configure-Print-a-more-helpful-error-if-autoc.patch \
++           file://CVE-2026-97876.patch \
+ "
+ 
+ SRC_URI[sha256sum] = "d0415fbb3e739237064e173743a6e5f60c33a81ec02a069cc9152d80efff4967"
