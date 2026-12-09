@@ -1,104 +1,107 @@
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1087.1796837746780230801
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1070.1796837746780217410
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 09:35:48 -0800
+ Wed, 09 Dec 2026 09:35:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=cMXnuBsP;
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=BpLe+QgU;
  spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: m.felsch@pengutronix.de)
-Received: from dude06.red.stw.pengutronix.de (dude06.red.stw.4.pengutronix.de [10.17.1.27])
+Received: from dude06.red.stw.pengutronix.de (dude06.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::5c])
 	(Authenticated sender: relay-from-dude06.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id DE609202BA2;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CB9F6201B5A;
 	Wed, 09 Dec 2026 18:35:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796837740;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ni0h9FjGErExCkEpOg+94c3x2SeenehdoTfxkCpvDyQ=;
-	b=cMXnuBsPE819C931bPs5fDfFoWgRQXv9jNKgITrI4d1vSD9me9ULXkApA93pO4pPmAyvzL
-	/Ji7pwLerqfmPWWZOzUQUje1ukMJWLZQVMj/s1GxSlzoug72W8KbBj+IYtZVc2KM91ytUR
-	2yWctzFENL8IdTkmZiOTSIzG8HuK0RsMOcZkOj/LSuJipMLAjBD+DfaF1nEJbiIhFJUPY9
-	J4HvUQllIif641WExSAwvIodA7H8/TYHcb+xVMKjPIhEhmTqu5ZZzwTfelPnpl97Wz2WlB
-	wKm1UCLOWGfVB+iKaSJ19Xwqv7TiFF+SYSZ4Arrt6cnVxzURnx+pGj9ZidaRHw==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=1CGfsnakbaySx8yWRcS2NoNbI8YNnpECx2ahJSQjIKQ=;
+	b=BpLe+QgUCZT9KL0gEx4240SpihwCsg+Yem6FxqBi8hhmsEIojHuKmVrx2ucQKxc0z32TNv
+	ynID3hmBVxj1YbkI503bF7/zOtathXrf3r0mKHTUxC8qj3IgiAeGJNaO6uRmgw3cx+WjMR
+	FGUEbMjAB1WcYn+7lZCkSSlPv88puk70012AJnx+qOuN9xm2Wsm44gSC0zq6VZ6HpQgd2t
+	uOUwZxczqT3ah02Np1q7DruvzLzHbol1PosfpU3GYbCBvzCwhz5NdZ16tEv9lkErTNsT2f
+	BM4m0Pl8smX986NNCzOsIAwKWPFJC5+x+zURVXe44G7ZkPwlpgjQqYL0n4ZXSg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796837740;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ni0h9FjGErExCkEpOg+94c3x2SeenehdoTfxkCpvDyQ=;
-	b=CpIan5bv+YWBDMlhkih7STYXD9sYnjsjN+Y0duT+3hmSLR78LdxSkA94+6rnMNV4L32Con
-	Xh7wpMoEnwYcw5BCCoHpeD0L6rg/DAwAiJTMNi7iD2GFsAR/Uj9NGJvSjAfM/0suJJ6NXf
-	LiGkBE5U69zyB5QjGDG4f4ZGU5/1PFHiv1I1R+9Fl5N/fyrON2+vw5XayqhtlOkRSua3uF
-	BKZId4own9Gx+YoaMHYu/6LYZ/QzEZninrqMr3um+aQYykIRBh6uk1vlI4xPoaSdBaMMUI
-	F/U8C5c6Igxr5Xtn6x+mNciue52xghwh6k6WxL7AfuYL7ss8ykHeUqfb69HsvA==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=1CGfsnakbaySx8yWRcS2NoNbI8YNnpECx2ahJSQjIKQ=;
+	b=ZGxDdsl2RwOcTg59P/ipbDFgYFjTUK8wJ+WJkfHKCxIS1Sr/fqL/MHNUc+5HvAXiFJmqkS
+	Z50dLi9W20fXJJrfJLTj3yEzng/U7Qihx5Ay8ItYwqeeGPJidGNi9ti7HsqH4AVoM/Kv48
+	gsXU3P1leAAtWFPqtTLX6ewaWyr+Qo7pTXV/VwNNkCh5+8LrBcTfonBgYZcj5lstUjjxq3
+	d06AUxRyV5YEAHzqO1ADkGWfTvN5RsBD8Ovz+RulBZQtA7p4YimjqJmhKZ5qHuzu6/v3qT
+	wL4I3joil1Ph6+55YJ+np/BQs03mMVZYdiE9CQxmp9duK/LI6DKX8mTnEn8Pbw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude06.red.stw.pengutronix.de smtp.mailfrom=m.felsch@pengutronix.de
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796837740; a=rsa-sha256;
 	cv=none;
-	b=ed47I8XcwgWPjKLjWcOwtvVrkVH92X0BNIM8cxU6PQLE8EgRh3imCARaOJoELN+yO3es8+
-	ORqZCYSnWDaxLTe1oMt7IAcIITvDWFXnI5rO3p3qzs7A6MERpF4LBf+fhdbKq+7XaiEVBc
-	3rmR9uO3W+Z3gEbVc+YJTTTzwkrTka4Lri152YOEA9UNdcS7slEx3DUfdVN9DEmIkI14B2
-	NhsCnPawc7pzZbo82N0HLOprKUPG7U8koJQ/FkdDzvIfME0GvTUJvqcahiDSCee+ErRYvt
-	VMIJifVvcZ52KvUXcht6Iv45zGAe60eGrU5QYRWQAHnXY0d6Oo6d36w/Hfn4Bg==
+	b=QJhddJVMP4eioiQfa0RuC+u6/K4hrLgWH//71PwNwYufCJ6lyaRROQhQgOFkvVHUUbFxWX
+	yktPnAGkGJGXm0Ksst1ynFSo9mU9Sb6G6emSbMwlQJ+xo2s8Gkqp/Av3Mw2I0kCPOQ6Ts0
+	jTFFf8E7SKwiKuV+bDhtCog7TJSbNstpc77S0H+Kt+FMMfCHq2m4lVoZHsifEWeFT0cWHz
+	bUHw0zxP376yoN9U+UQaMhFqfqbdRAigtAYgdbpSUv5tTt/HlbwUkvwLY/HvYvcQBCaStS
+	VH4t+t+zhhwP6q+lCxuRtxZ2sluEz+tqWe/btzgootNZh3y3udZgg30E0pkcOw==
 Received: from dude06.red.stw.pengutronix.de (localhost [IPv6:::1])
-	by dude06.red.stw.pengutronix.de (Postfix) with ESMTP id C227264116A;
+	by dude06.red.stw.pengutronix.de (Postfix) with ESMTP id C157E640779;
 	Wed, 09 Dec 2026 18:35:40 +0100 (CET)
 From: Marco Felsch <m.felsch@pengutronix.de>
-Date: Wed, 09 Dec 2026 18:35:38 +0100
-Subject: [PATCH v2 2/3] rust-target-config.bbclass: enable outline-atomics
- on aarch64
+Subject: [PATCH v2 0/3] Add support for static linked glibc rust binaries
+Date: Wed, 09 Dec 2026 18:35:36 +0100
+Message-Id: <20261209-mfe-rust-static-glibc-v2-0-d5883b78d52b@pengutronix.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-mfe-rust-static-glibc-v2-2-d5883b78d52b@pengutronix.de>
-References: <20261209-mfe-rust-static-glibc-v2-0-d5883b78d52b@pengutronix.de>
-In-Reply-To: <20261209-mfe-rust-static-glibc-v2-0-d5883b78d52b@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAGiRGWsC/4WNTQ6CMBBGr0Jm7RimAv6svIdhge0UJtGWtIVgC
+ He3cgGX7yXf+1aIHIQj3IoVAs8SxbsM6lCAHjrXM4rJDKpUDdGpxLdlDFNMGFOXRGP/kqfG0uq
+ uIqsMNwR5Owa2suzdR5t5kJh8+Ow3M/3sv+JMSFhrVZnr+WJqtveRXT+l4J0sR8PQbtv2BdK80
+ Za/AAAA
+X-Change-ID: 20261130-mfe-rust-static-glibc-0fca41f2de61
 To: openembedded-core@lists.openembedded.org
 Cc: yocto@pengutronix.de, Marco Felsch <m.felsch@pengutronix.de>
 X-Mailer: b4 0.14.2
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 17:35:54 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252401
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252398
 
-Upstream rustc enables +outline-atomics for aarch64-unknown-linux-{gnu,musl},
-which also makes compiler_builtins provide the __aarch64_* outline atomic
-helpers.
+Add the moment only musl supports static builds albeit everything is in
+place to static link against glibc as well. Of course the static linked
+binary is not as small as musl builds, but a BSP can avoid multiconfig
+setups.
 
-The generated aarch64 target spec lacks it, which breaks statically
-linking against glibc on armv8.0 tunes: GCC builds libc.a with
--moutline-atomics, and objects pulled in by the trailing -lc of the libc
-crate's static link list (-lc -lgcc_eh -lgcc -lc) have nothing after
-them to resolve the helpers:
+I've tested this with rsinit, a Rust based initrd application which
+requires only a dm-verity params file in addition to the static linked
+Rust binary bundled as CPIO.
 
-  libc.a(pthread_cond_wait.o): undefined reference to `__aarch64_ldadd4_rel'
-
-Enable the feature like upstream. This also matches GCC's aarch64 default:
-std enables LSE in the helpers at startup when the CPU supports it.
+Regards,
+Marco
 
 Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
 ---
- meta/classes-recipe/rust-target-config.bbclass | 4 ++++
- 1 file changed, 4 insertions(+)
+Changes in v2:
+- Link to v1: https://lore.kernel.org/r/20261130-mfe-rust-static-glibc-v1-1-5c24d978d5ef@pengutronix.de
+- New Patch-1: improve static link test
+- New Patch-2: Address build issue
+  https://autobuilder.yoctoproject.org/valkyrie/#/builders/23/builds/5420
 
-diff --git a/meta/classes-recipe/rust-target-config.bbclass b/meta/classes-recipe/rust-target-config.bbclass
-index 89fbd19374696ef72f26568ec0b608ec785521ee..92ea0f86fa8df29331574f5c1ea6d98ce05b62ea 100644
---- a/meta/classes-recipe/rust-target-config.bbclass
-+++ b/meta/classes-recipe/rust-target-config.bbclass
-@@ -445,6 +445,10 @@ def rust_gen_target(d, thing, wd, arch):
-     # This matches the upstream aarch64-unknown-linux-gnu target in rustc.
-     if arch == "aarch64":
-         tspec['frame-pointer'] = "non-leaf"
-+        # Use outline atomics like the upstream aarch64-unknown-linux-{gnu,musl}
-+        # targets. This also makes compiler_builtins provide the __aarch64_*
-+        # helpers which are called by glibc's libc.a.
-+        tspec['features'] = ','.join(filter(None, [tspec.get('features'), "+outline-atomics"]))
- 
-     # write out the target spec json file
-     with open(wd + rustsys + '.json', 'w') as f:
+---
+Marco Felsch (3):
+      oeqa/selftest/rust: check static linking via ELF headers
+      rust-target-config.bbclass: enable outline-atomics on aarch64
+      rust: enable fully static linking with TCLIBC=glibc
 
+ .../rust/rust-static-musl-test/src/main.rs         |  3 --
+ .../Cargo.lock                                     |  2 +-
+ .../Cargo.toml                                     |  2 +-
+ .../rust/rust-static-test/src/main.rs              |  3 ++
+ ...ic-musl-test_0.1.bb => rust-static-test_0.1.bb} |  6 ++--
+ meta/classes-recipe/rust-target-config.bbclass     |  8 ++++-
+ meta/lib/oeqa/selftest/cases/rust.py               | 36 +++++++++++++---------
+ 7 files changed, 36 insertions(+), 24 deletions(-)
+---
+base-commit: da52530003a2467399bf7e15951692d2cf2c1206
+change-id: 20261130-mfe-rust-static-glibc-0fca41f2de61
+
+Best regards,
 -- 
-2.47.3
+Marco Felsch <m.felsch@pengutronix.de>
 
