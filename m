@@ -1,170 +1,233 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8107.1796816532722395143
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.70])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8268.1796817287193275116
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 03:42:14 -0800
+ Wed, 09 Dec 2026 03:54:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=UDfzK5Fo;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 59939C08CA0
-	for <openembedded-core@lists.openembedded.org>; Wed,  9 Dec 2026 11:42:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4C2D6601DE;
-	Wed,  9 Dec 2026 11:42:10 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A36E511ED0CBA;
-	Wed, 09 Dec 2026 12:42:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796816526; h=from:subject:date:message-id:to:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=YtUv74zrusU66IReDGxYRiiC+vRiGdEYOlWhii+AtCw=;
-	b=UDfzK5FoXjiqgLE0aFRhH9PPfRisz9RxsCyem+oF8dBxie/df7f5nq+QBMiO8rHQE+fMuB
-	mjPE+GBFbO8/dJcOil9x77yE5aBWFLa3ylJZdJBjUTVYsqC7wDDIkw4OqbYjTfVd/EWJTi
-	qkZsLAgEgbTN/BsewWo7UHr9ruaCtvWmJS/wWMW64ELclZgf5uCrpXeO1rLsutlzK4ZvmY
-	jSPRr8aa/+HtVs7TRkTgEZJMpt/+G/0OlS/z5rVrPlZsmAhex5rmnY6CVGqLliCsRiUkEz
-	xf0zzSpSN6hlpdnQDWk4/BVxEXKP3cUmcP8qHHinQN1kKeTa9fd+J3NM3cvqtA==
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 12:42:02 +0100
-Message-Id: <DNG6AR8NKNW2.2SKWTZMKGC27A@bootlin.com>
-From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
-To: <peter.marko@siemens.com>, <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core] [PATCH] python3: upgrade 3.15.2 -> 3.15.3
-X-Mailer: aerc 0.21.0-0-g5549850facc2
+ dkim=pass header.i=@siemens.com header.s=selector2 header.b=IiW0LXW5;
+ spf=pass (domain: siemens.com, ip: 52.101.84.70, mailfrom: peter.marko@siemens.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tA0ug/gjfEG5BL1vcNVPgmcOX9bNcBxHCy0PPbLBNblWKcTE1w8erqp+IbaNRNz4YHua555uo5ECaIINKkauAwfshHveKJVliz2P4WLce888nfcVNwNwl2FUo1MO0mRObCLx5gqOe7Lhfl2hfZ38/WTZYsew/1hQbi6lt21mu+ndPa3N2WCHOOg7BQe5RzVWIphZGSWhAOO+yYP9OqdhHhwo9c0uAQ+OvTbWMYaLdX117ohKAjWUHxrrdOgBJEowU6XUwTPlp6d5CutVnEFBJgJ2X/NXj+gsCYP3WyIdQhq03V1E6jXdXm+tacbRI6m9lTaSEYmtklbTT74QCqwnlg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1oY/xOzNJhiXuFy8kmQUrTqVGAP9ukAZ+IC8dQF5Bxc=;
+ b=ZMuu4iTn5fqbnFGeKGBppqXP5nkcSLSvYy1rtkg2gsp4ykyz+SMFJv3t+yY/JRqKAaerVhExKfZB1U9uIJ7TaZ7kzjz2MvjLLVOhL8W2U71Wcdi85zYpRX2p1EYx3RyfdenjN+GlD1MnAgS9kZXiallUiYnRzrglji1dlGBA5O2GCJkja0xpJAaPxTd4ButYMWVk1x+VW/z+9LkPq0+hbwuNxWaJ5l4qBKoVBEggA/OfryGPcgzBK6YkH7xiIP89J3j9tj0/LfTNJtztO7taDKFJ0VizkIPyyNafdUwv8FEbC7ojIDZIj6M0YR1QohLtVQ2co07dF53DzKFD2wF8qw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
+ dkim=pass header.d=siemens.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1oY/xOzNJhiXuFy8kmQUrTqVGAP9ukAZ+IC8dQF5Bxc=;
+ b=IiW0LXW55hX1ileK2oRQjqATKnugcWNftc8XRWV9VgYGmXE/q3MoofgPykgFY1GR2C+c76OjPuUAP7S3v/I42oWoHK4YYFlRv4Zx9FfzNz2GklQiVNLLbBNxfAYDd2aorufX44mh5Gji9pAKOp/nzREpOBBrQtvOHNAVlvLcK77I/kv4E5zL6C5sR99c8go/dW5sl8Xpg+5LVMF/cnpkpy3d3XEEtuKUcYnOa/w+29J1dCNCQZUc9yTh1DaUps6gjqRcpuukH/csieEZLLyy03rwzMdoKyAfTOXxJoqZLQEGprngD30ii6jPcRGhFkln5ZPu7YANEmn9gF5ykHoX8w==
+Received: from AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:420::16)
+ by DUZPR10MB8069.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 9 Dec 2026
+ 11:54:43 +0000
+Received: from AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::a905:57e5:8858:d008]) by AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::a905:57e5:8858:d008%6]) with mapi id 15.21.0731.000; Wed, 9 Dec 2026
+ 11:54:43 +0000
+From: "Marko, Peter" <Peter.Marko@siemens.com>
+To: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	"openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>
+Subject: RE: [OE-core] [PATCH] python3: upgrade 3.15.2 -> 3.15.3
+Thread-Topic: [OE-core] [PATCH] python3: upgrade 3.15.2 -> 3.15.3
+Thread-Index: AQHdh2xQdYwi0RN9SEOCCSNInk2GbLdUlcQAgAACsdA=
+Date: Wed, 9 Dec 2026 11:54:43 +0000
+Message-ID: <AS8PR10MB507386D8EA63A48BB0DBA9E0FD552@AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM>
 References: <20261208232800.1869917-1-peter.marko@siemens.com>
-In-Reply-To: <20261208232800.1869917-1-peter.marko@siemens.com>
-X-Last-TLS-Session-Version: TLSv1.3
+ <DNG6AR8NKNW2.2SKWTZMKGC27A@bootlin.com>
+In-Reply-To: <DNG6AR8NKNW2.2SKWTZMKGC27A@bootlin.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_ActionId=09d115bd-9dfe-4925-8709-0c0e4ae90b37;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_ContentBits=0;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Enabled=true;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Method=Standard;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Name=restricted;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_SetDate=2026-12-09T11:51:40Z;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_SiteId=38ae3bcd-9579-4fd4-adda-b42e1495d55a;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Tag=10,
+ 3, 0, 1;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siemens.com;
+x-ms-traffictypediagnostic: AS8PR10MB5073:EE_|DUZPR10MB8069:EE_
+x-ms-publictraffictype: Email
+client-request-id: 892c2ef8-12f5-468c-abd4-3a21f6b46ef8
+request-id: 6575be8a-7fef-41bd-69dd-08df55eb36bd
+x-ms-office365-filtering-correlation-id: 6575be8a-7fef-41bd-69dd-08df55eb36bd
+x-ms-exchange-atpmessageproperties: SA
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|55112099003|10067099003|38070700021|56012099006|261021133027099003|261021130227099003|261028144727099003|261026130827099003|261022113327099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261026140227099003|261026135527099003|261022115727099003|261022105027099003|261009223027099003|261102123227099003|261021135927099003|22082099003|18002099003|11063799006|4143699003|6133799003|3023799007;
+x-microsoft-antispam-message-info: iEKBWlgkzV398CXnfJcwL+Eade8/p4xVczXttFb+m5blZ18RuLka5woYbWUoIhP7HoDORH0HXHb4zDCnq9qs4b2wJUmFEuEJgUhWV0/HiyNhXFlsNDAvsu1ONCn8UqRc0/a3CqQ1HRTO/VZgi5gl0dT7qTl7V5zmTrIEZwjA8UNUHCBo7r5CKuelIRGAAfz7MbkD0QXeZXN6wb9A+bFPZwpTB8vNauCM2PdISQmnMKO0MqFC2fOOMArDfHCES2PmSIPMp7Znr9ZqQCg+nS9bjXvi2Wk+F7bB/OK69jGdeRXf1L9qyJrKIElReOkfrl6MAjW0fGh20QDDlDKmiFYEAKrceqDvL/Ge/mH2Y5Z51KAjGJKPSy8ePJlzYLCHlKrzt6Mz9C+whnVp4Ru/bN/3mwKXeiSncqxcUXBVjEisHzNrPlWTqyLAVw39S8D+yYs0OH9LqMg/5lLA1QSYUshbb0olc7SWeYbGulZ+qTdtWfXOFWyMUhlk1DBgwoGTl07/afYugkTmrnTBKblxK5tEyoYmvX2DQcr3ilXlXn8ScecIzYFI0W+trsOd+9KVvh5kfY81sTmuokjN9q6nywCKsoQra7aDrV4M0vM1UI31w9XDVTPm55VeJ7GxHxyKoRedu7vxJxE0rIhOR3sYVQ7A00J2OsZ4oZ1l7HlqdipI7dI=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(55112099003)(10067099003)(38070700021)(56012099006)(261021133027099003)(261021130227099003)(261028144727099003)(261026130827099003)(261022113327099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261026140227099003)(261026135527099003)(261022115727099003)(261022105027099003)(261009223027099003)(261102123227099003)(261021135927099003)(22082099003)(18002099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cEwyTkdhVTU4Q0dXVHVlanNLd2Fva0VTN1Ruc2wrT0oyMTlnNmFSR0I4cGxS?=
+ =?utf-8?B?MVR0empwWktGWmxGeXNqbWNlNjdBOFVLRVBmV0k3NzZBNDdvekhTR2VycTN5?=
+ =?utf-8?B?emJVdzFwdnN6eHpOcmRrVDEvY2laZmg3WVFDK0J0M2MxZXRKS3BsNEI1N1c5?=
+ =?utf-8?B?MVlDRitsVG9kYk5SOFFCVkplOU1DQ3RDU3BDQjM5clV3M0tJZ0JIV0M3dXJz?=
+ =?utf-8?B?M1RDWVFuUWM3RE9QYnRLY0lYdTdkenJ0OGp1ak4xRVdxaGRXdFozOFBZbUZv?=
+ =?utf-8?B?SGZFUHFidU5sL05aTFhUV09sb3BEMzNaeWxURnFBVTJyRjVtQ1FwMGNkNEsr?=
+ =?utf-8?B?VHY1UWpGOEtxeTdidnoxQlFrYjlWWHdma3ZscmdCcW1VVFlvTldHY041THN2?=
+ =?utf-8?B?QTNlY3QrUzMyMzBUQ1JuRUNBY3BBNWF3ZFRoc09zRFVYa1NtUmNGWmF5TGpm?=
+ =?utf-8?B?VUJ0bXc5R21YT2ZxZmwwZEFqK3pVSXVFeGEyci9NRTdQSTZNODdKVmRXa1Vx?=
+ =?utf-8?B?dW53YmFCMTJrajc5VVc1NXZ3clhTZWxiSWZmTEhtR2pUbUVWVHREdjZRV2lB?=
+ =?utf-8?B?ZVAyTDdhWFkwOTN4RmF4amtBQ2NDajYya1BPekM1a0NsTms0d0NRaUxKTGhs?=
+ =?utf-8?B?M05kQkwvcXZYQlozTXFSOEtnRUhFWndzMW1rdUtFQkIzN1lna3B0M0N1U2c3?=
+ =?utf-8?B?NU1aak9kbHpkc2krczVlM2VrdHZ2UGprMGxDME9KazRYMzB3S3Z1bFJVSTR0?=
+ =?utf-8?B?UmtCaHFadzhvaHBrVjA2blhHK29oM1kyaTE3Zmt3Q0RQa0I4NDJ4WkEza1VU?=
+ =?utf-8?B?UXUzcHZ0SjFPSHMyWmwrcU9OYVFYeFdpOEt6eldEVmlQRkY0Sk1UL1puandL?=
+ =?utf-8?B?OGc4TzJCZGR0dmxmYUNsM0tXRDRDQ2FQYWh5dkI1eEh2ek5yRlNWRUNySjdx?=
+ =?utf-8?B?ZWc5UjZCbStuaWhZKysrbnR0b2d1d2hDbE1Yc1h3bEZ4dzBDVlllUitHb2xX?=
+ =?utf-8?B?UTFNeXJBM1NQOGJOOHhJV2E1ME1MNk1sSWFtWXlCTVBYbyt2dkpadllZR1FW?=
+ =?utf-8?B?MWRZYWdtMmM5UFpPL3k4Ui9jemdPYU5Kc0dsTmNjdlBoUjhoZ2c1cG1LNVhh?=
+ =?utf-8?B?a2pYakswRXdKZ1BrQzB6OW1wY2UwZjBCdkJsSnZ2TDBuQ2JvRm1YZlpBZGd4?=
+ =?utf-8?B?TkR2Y094Wjk4eUN1ODIvQVNoc0J3MHphV3Y5TU83T1NyWkEwdnR4bXg3OHNN?=
+ =?utf-8?B?L0pzZ2hLbGNKaW1XOWNDQmp5bXZHekdQbHlKYlBGZ1BBRHkyVXUrVkdQdHZr?=
+ =?utf-8?B?Sll6aTRRN1g4WGJVUEtXNGRKOVVvSGE1Zy9hMXpXeU9JOFJvUVJhZG43L3FJ?=
+ =?utf-8?B?SXJxeEhDRDg0bUVOZmJYR0IySldTbG11TVY4TGxDK1dCalFxWDJWOWtGczZD?=
+ =?utf-8?B?T2lKTDB3YnpwbjVoTUN5WFJMWW5qT3JtdFdaYUtHWXcvZHpUZU9wa1V2cXdH?=
+ =?utf-8?B?S3hTekFWcjV1K2sxclVKMGhURWtrNTg2ODFGcFBRMyttc0YwbjZnTFVUTjdD?=
+ =?utf-8?B?QVlBQ0s1emRyTzR2QkJGQjRRczV5UEhwMFptZlhmTjJsd2d3aXdWZ3pRT0pS?=
+ =?utf-8?B?cGJXYlo5SDJGa0hncVZ2NDlZekRwekxjL00xU2dvSllBUWZSeHVwNit3NTYx?=
+ =?utf-8?B?YTI4MEV4SnYraCs0T0hzaFByWm1OT0FUT0t0ZHVLNmFpeGZ4MFNLYU5mN1Zo?=
+ =?utf-8?B?YmtweVdES3NYcTJXS1R3WEd5S0tsU3hVdXJsQ3pmZURZeDZIMDRBL2lrYWZ0?=
+ =?utf-8?B?Rk45eUttbjJYRWpTNlE4dTF0dzlURkpjVVF5MU50MmtJdWEzQXN2RTBuR1hp?=
+ =?utf-8?B?S1dYbDFrc2JldFA0ZkJrMm16S3g3d21TZ3QwNkpSNUxlM2dlUlBHaFI1NVhT?=
+ =?utf-8?B?NTQ3c3lMUjFYWmNCQW1DViszNUV6MC9zSHlPRjdDZkF4L2w2WlU1blFyMzdL?=
+ =?utf-8?B?MGV6T0NISjBkQ1ljblM0R2N6K1pTaXVaZDQ2K1RJY29xSmw2anlIT1E5dUFU?=
+ =?utf-8?B?NkxieVJYcG9BdnpEOHIvU0pBNnR1RzlQbHg0VjczZDBzTnBORTdwdkpyM09p?=
+ =?utf-8?B?YWhaeTJ1OGM4b2JUaFJPZCt0ZUNMZkJ1YkZ6Sm4rQit5ZUdnMHJYV0Z2dnVr?=
+ =?utf-8?B?SjZjdzdqVDlPeHNNTys3RldQQktraG55Y2trQVhTOUVzU1ZLUWRXc2hmdUtt?=
+ =?utf-8?B?c1VUZ2ZrNXVwTTlnOXYxcUt5OThkc0RDQ3paeGpwN0gzRVFMdStEb2lmaHdq?=
+ =?utf-8?B?VUdQVEZSNGw0bllTb3R6Vm51TkJ0OVVya1IwbWZ0TmZZQVdPcTNoQT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-OriginatorOrg: siemens.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6575be8a-7fef-41bd-69dd-08df55eb36bd
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 11:54:43.3627
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: bbAtee91o3k7btW4ysNegeHB2/7BSR/9MGeidMUpKSOALyCsxdSIIv7oTe64NCtnZtEsqUCv8dPW/YL4MouqUQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUZPR10MB8069
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 11:42:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252376
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 11:54:50 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252377
 
-On Wed Dec 9, 2026 at 12:27 AM CET, Peter Marko via openembedded-core wrote=
-:
-> From: Peter Marko <peter.marko@siemens.com>
->
-> Remove patches included in this release and refresh remaining ones with
-> devtool.
->
-> Release notes [1]:
-> Python 3.15.3 is the third maintenance release of 3.15, containing
-> around 423 bugfixes, build improvements and documentation changes from
-> 169 contributors since 3.15.2.
->
-> Detailed changelog [2] (list of security topics):
-> * gh-162577: Update zstd to v1.6.0 in Android, iOS, and Windows builds
->   to address CVE 2026-124851.
-> * gh-162493: Update bundled libexpat to version 2.11.0 for the fixes to
->   CVE 2026-124317, CVE 2026-128241, and CVE 2026-134703.
-> * CVE 2026-16052, gh-161707: http.cookies now raises CookieError on any
->   attempt to set a value string that contains the reserved separator
->   character ; to any attribute except comment.
-> * CVE 2026-115791, gh-161705: Remove sys.path[0] in gzip, tarfile and
->   ipfile command line interface to prevent shadowing standard library
->   modules from extracted files. Issue reported by Jelle Zijlstra, patch
->   by Gregory P. Smith and Victor Stinner.
-> * CVE 2026-124249, gh-161569: Fix http.cookiejar.CookieJar deleting a
->   stored cookie when a response from an unrelated host sets an already
->   expired cookie with a Domain or Path attribute pointing at that
->   cookie. The cookie policy is now consulted before an expired cookie is
->   allowed to delete an existing one.
-> * gh-161192: Update bundled libexpat to version 2.10.0 for the fixes to
->   CVE 2026-113351, CVE 2026-115506, CVE 2026-117610 and CVE 2026-118370.
-> * CVE 2026-116566, gh-160898: socket.getaddrinfo() now rejects null
->   bytes within host and port parameters as this previously caused the
->   values to be silently truncated.
-> * CVE 2026-115559, gh-160369: imaplib.IMAP4.starttls() now rejects
->   unexpected plaintext buffered after the STARTTLS response, preventing
->   it from being processed as TLS-protected data.
-> * gh-160499: Fix unbounded memory growth in asyncio TLS connections when
->   a peer stops reading but keeps sending records that make OpenSSL
->   generate its own replies (such as TLS 1.2 renegotiation alerts).
->   Reading from the peer is now paused when this output accumulates,
->   instead of only when application data does.
-> * gh-160506: Fix os.path.realpath() on Windows returning the wrong path
->   for a broken relative symbolic link reached through a symbolic link to
->   a directory. This allowed tarfile extraction with the 'data' or 'tar'
->   filter to create a file outside the destination directory.
-> * gh-161323: On Windows, the 'tar' and 'data' tarfile extraction filters
->   now refuse member names and link targets that have a drive but are not
->   absolute, such as C:foo, with AbsolutePathError or AbsoluteLinkError.
->   Such members could be extracted outside the destination directory.
->   Fixes CVE 2026-107784.
-> * gh-160420: Fix zoneinfo.ZoneInfo on Windows accepting keys in which a
->   component after a / starts with a drive letter, such as
->   America/C:\file. Such a key could open a file outside the tzdata
->   package; it now raises ValueError.
-> * gh-158907: ProxyBasicAuthHandler and ProxyDigestAuthHandler no longer
->   send credentials in response to 407 from a direct origin. A
->   scheme-less lookup against the origin host could match passwords
->   stored for an HTTPS URL and retry the cleartext request with
->   Proxy-Authorization.
-> * gh-158928: Fix a buffer overflow when initializing a bytearray from an =
-iterator.
->
-> [1] https://www.python.org/downloads/release/python-3153/
-> [2] https://docs.python.org/release/3.15.3/whatsnew/changelog.html
->
-> Signed-off-by: Peter Marko <peter.marko@siemens.com>
-> ---
-
-Hi Peter,
-
-Thanks for the upgrade.
-
-I can see ptest failures both on python3 and python3-jinja2. I suspect
-both are related with this upgrade:
-
-WARNING: core-image-ptest-python3-1.0-r0 do_testimage: There were failing p=
-tests.
-Traceback (most recent call last):
-  File "/srv/pokybuild/yocto-worker/qemux86-64-musl-ptest/build/layers/open=
-embedded-core/meta/lib/oeqa/runtime/cases/ptest.py", line 27, in test_ptest=
-runner_expectfail
-    self.do_ptestrunner()
-    ~~~~~~~~~~~~~~~~~~~^^
-  File "/srv/pokybuild/yocto-worker/qemux86-64-musl-ptest/build/layers/open=
-embedded-core/meta/lib/oeqa/runtime/cases/ptest.py", line 121, in do_ptestr=
-unner
-    self.fail(failmsg)
-    ~~~~~~~~~^^^^^^^^^
-AssertionError:
-Failed ptests:
-{'python3': ['test_callback_too_many_args',
-             'test_lru_recursion',
-             'test_max_level',
-             'test_deep_nested_struct_frozendict',
-             'test_deep_nested_struct_frozenset',
-             'test_deep_nested_struct_set',
-             'python3']}
-
-WARNING: core-image-ptest-python3-jinja2-1.0-r0 do_testimage: There were fa=
-iling ptests.
-Traceback (most recent call last):
-  File "/srv/pokybuild/yocto-worker/qemux86-64-musl-ptest/build/layers/open=
-embedded-core/meta/lib/oeqa/runtime/cases/ptest.py", line 27, in test_ptest=
-runner_expectfail
-    self.do_ptestrunner()
-    ~~~~~~~~~~~~~~~~~~~^^
-  File "/srv/pokybuild/yocto-worker/qemux86-64-musl-ptest/build/layers/open=
-embedded-core/meta/lib/oeqa/runtime/cases/ptest.py", line 121, in do_ptestr=
-unner
-    self.fail(failmsg)
-    ~~~~~~~~~^^^^^^^^^
-AssertionError:=20
-Failed ptests:
-{'python3-jinja2': ['tests/test_core_tags.py:TestIfCondition.test_elif_deep=
-']}
-
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/110/builds/1729
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/109/builds/1713
-
-Can you have a look at these failure?
-
-Thanks,
-Mathieu
-
---=20
-Mathieu Dubois-Briand, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogTWF0aGlldSBEdWJvaXMt
+QnJpYW5kIDxtYXRoaWV1LmR1Ym9pcy1icmlhbmRAYm9vdGxpbi5jb20+DQo+IFNlbnQ6IFdlZG5l
+c2RheSwgRGVjZW1iZXIgOSwgMjAyNiAxMjo0MiBQTQ0KPiBUbzogTWFya28sIFBldGVyIChGVCBE
+IEVVIFNLIEJGUzEpIDxQZXRlci5NYXJrb0BzaWVtZW5zLmNvbT47DQo+IG9wZW5lbWJlZGRlZC1j
+b3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmcNCj4gU3ViamVjdDogUmU6IFtPRS1jb3JlXSBbUEFU
+Q0hdIHB5dGhvbjM6IHVwZ3JhZGUgMy4xNS4yIC0+IDMuMTUuMw0KPiANCj4gT24gV2VkIERlYyA5
+LCAyMDI2IGF0IDEyOjI3IEFNIENFVCwgUGV0ZXIgTWFya28gdmlhIG9wZW5lbWJlZGRlZC1jb3Jl
+DQo+IHdyb3RlOg0KPiA+IEZyb206IFBldGVyIE1hcmtvIDxwZXRlci5tYXJrb0BzaWVtZW5zLmNv
+bT4NCj4gPg0KPiA+IFJlbW92ZSBwYXRjaGVzIGluY2x1ZGVkIGluIHRoaXMgcmVsZWFzZSBhbmQg
+cmVmcmVzaCByZW1haW5pbmcgb25lcyB3aXRoDQo+ID4gZGV2dG9vbC4NCj4gPg0KPiA+IFJlbGVh
+c2Ugbm90ZXMgWzFdOg0KPiA+IFB5dGhvbiAzLjE1LjMgaXMgdGhlIHRoaXJkIG1haW50ZW5hbmNl
+IHJlbGVhc2Ugb2YgMy4xNSwgY29udGFpbmluZw0KPiA+IGFyb3VuZCA0MjMgYnVnZml4ZXMsIGJ1
+aWxkIGltcHJvdmVtZW50cyBhbmQgZG9jdW1lbnRhdGlvbiBjaGFuZ2VzIGZyb20NCj4gPiAxNjkg
+Y29udHJpYnV0b3JzIHNpbmNlIDMuMTUuMi4NCj4gPg0KPiA+IERldGFpbGVkIGNoYW5nZWxvZyBb
+Ml0gKGxpc3Qgb2Ygc2VjdXJpdHkgdG9waWNzKToNCj4gPiAqIGdoLTE2MjU3NzogVXBkYXRlIHpz
+dGQgdG8gdjEuNi4wIGluIEFuZHJvaWQsIGlPUywgYW5kIFdpbmRvd3MgYnVpbGRzDQo+ID4gICB0
+byBhZGRyZXNzIENWRSAyMDI2LTEyNDg1MS4NCj4gPiAqIGdoLTE2MjQ5MzogVXBkYXRlIGJ1bmRs
+ZWQgbGliZXhwYXQgdG8gdmVyc2lvbiAyLjExLjAgZm9yIHRoZSBmaXhlcyB0bw0KPiA+ICAgQ1ZF
+IDIwMjYtMTI0MzE3LCBDVkUgMjAyNi0xMjgyNDEsIGFuZCBDVkUgMjAyNi0xMzQ3MDMuDQo+ID4g
+KiBDVkUgMjAyNi0xNjA1MiwgZ2gtMTYxNzA3OiBodHRwLmNvb2tpZXMgbm93IHJhaXNlcyBDb29r
+aWVFcnJvciBvbiBhbnkNCj4gPiAgIGF0dGVtcHQgdG8gc2V0IGEgdmFsdWUgc3RyaW5nIHRoYXQg
+Y29udGFpbnMgdGhlIHJlc2VydmVkIHNlcGFyYXRvcg0KPiA+ICAgY2hhcmFjdGVyIDsgdG8gYW55
+IGF0dHJpYnV0ZSBleGNlcHQgY29tbWVudC4NCj4gPiAqIENWRSAyMDI2LTExNTc5MSwgZ2gtMTYx
+NzA1OiBSZW1vdmUgc3lzLnBhdGhbMF0gaW4gZ3ppcCwgdGFyZmlsZSBhbmQNCj4gPiAgIGlwZmls
+ZSBjb21tYW5kIGxpbmUgaW50ZXJmYWNlIHRvIHByZXZlbnQgc2hhZG93aW5nIHN0YW5kYXJkIGxp
+YnJhcnkNCj4gPiAgIG1vZHVsZXMgZnJvbSBleHRyYWN0ZWQgZmlsZXMuIElzc3VlIHJlcG9ydGVk
+IGJ5IEplbGxlIFppamxzdHJhLCBwYXRjaA0KPiA+ICAgYnkgR3JlZ29yeSBQLiBTbWl0aCBhbmQg
+VmljdG9yIFN0aW5uZXIuDQo+ID4gKiBDVkUgMjAyNi0xMjQyNDksIGdoLTE2MTU2OTogRml4IGh0
+dHAuY29va2llamFyLkNvb2tpZUphciBkZWxldGluZyBhDQo+ID4gICBzdG9yZWQgY29va2llIHdo
+ZW4gYSByZXNwb25zZSBmcm9tIGFuIHVucmVsYXRlZCBob3N0IHNldHMgYW4gYWxyZWFkeQ0KPiA+
+ICAgZXhwaXJlZCBjb29raWUgd2l0aCBhIERvbWFpbiBvciBQYXRoIGF0dHJpYnV0ZSBwb2ludGlu
+ZyBhdCB0aGF0DQo+ID4gICBjb29raWUuIFRoZSBjb29raWUgcG9saWN5IGlzIG5vdyBjb25zdWx0
+ZWQgYmVmb3JlIGFuIGV4cGlyZWQgY29va2llIGlzDQo+ID4gICBhbGxvd2VkIHRvIGRlbGV0ZSBh
+biBleGlzdGluZyBvbmUuDQo+ID4gKiBnaC0xNjExOTI6IFVwZGF0ZSBidW5kbGVkIGxpYmV4cGF0
+IHRvIHZlcnNpb24gMi4xMC4wIGZvciB0aGUgZml4ZXMgdG8NCj4gPiAgIENWRSAyMDI2LTExMzM1
+MSwgQ1ZFIDIwMjYtMTE1NTA2LCBDVkUgMjAyNi0xMTc2MTAgYW5kIENWRSAyMDI2LQ0KPiAxMTgz
+NzAuDQo+ID4gKiBDVkUgMjAyNi0xMTY1NjYsIGdoLTE2MDg5ODogc29ja2V0LmdldGFkZHJpbmZv
+KCkgbm93IHJlamVjdHMgbnVsbA0KPiA+ICAgYnl0ZXMgd2l0aGluIGhvc3QgYW5kIHBvcnQgcGFy
+YW1ldGVycyBhcyB0aGlzIHByZXZpb3VzbHkgY2F1c2VkIHRoZQ0KPiA+ICAgdmFsdWVzIHRvIGJl
+IHNpbGVudGx5IHRydW5jYXRlZC4NCj4gPiAqIENWRSAyMDI2LTExNTU1OSwgZ2gtMTYwMzY5OiBp
+bWFwbGliLklNQVA0LnN0YXJ0dGxzKCkgbm93IHJlamVjdHMNCj4gPiAgIHVuZXhwZWN0ZWQgcGxh
+aW50ZXh0IGJ1ZmZlcmVkIGFmdGVyIHRoZSBTVEFSVFRMUyByZXNwb25zZSwgcHJldmVudGluZw0K
+PiA+ICAgaXQgZnJvbSBiZWluZyBwcm9jZXNzZWQgYXMgVExTLXByb3RlY3RlZCBkYXRhLg0KPiA+
+ICogZ2gtMTYwNDk5OiBGaXggdW5ib3VuZGVkIG1lbW9yeSBncm93dGggaW4gYXN5bmNpbyBUTFMg
+Y29ubmVjdGlvbnMgd2hlbg0KPiA+ICAgYSBwZWVyIHN0b3BzIHJlYWRpbmcgYnV0IGtlZXBzIHNl
+bmRpbmcgcmVjb3JkcyB0aGF0IG1ha2UgT3BlblNTTA0KPiA+ICAgZ2VuZXJhdGUgaXRzIG93biBy
+ZXBsaWVzIChzdWNoIGFzIFRMUyAxLjIgcmVuZWdvdGlhdGlvbiBhbGVydHMpLg0KPiA+ICAgUmVh
+ZGluZyBmcm9tIHRoZSBwZWVyIGlzIG5vdyBwYXVzZWQgd2hlbiB0aGlzIG91dHB1dCBhY2N1bXVs
+YXRlcywNCj4gPiAgIGluc3RlYWQgb2Ygb25seSB3aGVuIGFwcGxpY2F0aW9uIGRhdGEgZG9lcy4N
+Cj4gPiAqIGdoLTE2MDUwNjogRml4IG9zLnBhdGgucmVhbHBhdGgoKSBvbiBXaW5kb3dzIHJldHVy
+bmluZyB0aGUgd3JvbmcgcGF0aA0KPiA+ICAgZm9yIGEgYnJva2VuIHJlbGF0aXZlIHN5bWJvbGlj
+IGxpbmsgcmVhY2hlZCB0aHJvdWdoIGEgc3ltYm9saWMgbGluayB0bw0KPiA+ICAgYSBkaXJlY3Rv
+cnkuIFRoaXMgYWxsb3dlZCB0YXJmaWxlIGV4dHJhY3Rpb24gd2l0aCB0aGUgJ2RhdGEnIG9yICd0
+YXInDQo+ID4gICBmaWx0ZXIgdG8gY3JlYXRlIGEgZmlsZSBvdXRzaWRlIHRoZSBkZXN0aW5hdGlv
+biBkaXJlY3RvcnkuDQo+ID4gKiBnaC0xNjEzMjM6IE9uIFdpbmRvd3MsIHRoZSAndGFyJyBhbmQg
+J2RhdGEnIHRhcmZpbGUgZXh0cmFjdGlvbiBmaWx0ZXJzDQo+ID4gICBub3cgcmVmdXNlIG1lbWJl
+ciBuYW1lcyBhbmQgbGluayB0YXJnZXRzIHRoYXQgaGF2ZSBhIGRyaXZlIGJ1dCBhcmUgbm90DQo+
+ID4gICBhYnNvbHV0ZSwgc3VjaCBhcyBDOmZvbywgd2l0aCBBYnNvbHV0ZVBhdGhFcnJvciBvciBB
+YnNvbHV0ZUxpbmtFcnJvci4NCj4gPiAgIFN1Y2ggbWVtYmVycyBjb3VsZCBiZSBleHRyYWN0ZWQg
+b3V0c2lkZSB0aGUgZGVzdGluYXRpb24gZGlyZWN0b3J5Lg0KPiA+ICAgRml4ZXMgQ1ZFIDIwMjYt
+MTA3Nzg0Lg0KPiA+ICogZ2gtMTYwNDIwOiBGaXggem9uZWluZm8uWm9uZUluZm8gb24gV2luZG93
+cyBhY2NlcHRpbmcga2V5cyBpbiB3aGljaCBhDQo+ID4gICBjb21wb25lbnQgYWZ0ZXIgYSAvIHN0
+YXJ0cyB3aXRoIGEgZHJpdmUgbGV0dGVyLCBzdWNoIGFzDQo+ID4gICBBbWVyaWNhL0M6XGZpbGUu
+IFN1Y2ggYSBrZXkgY291bGQgb3BlbiBhIGZpbGUgb3V0c2lkZSB0aGUgdHpkYXRhDQo+ID4gICBw
+YWNrYWdlOyBpdCBub3cgcmFpc2VzIFZhbHVlRXJyb3IuDQo+ID4gKiBnaC0xNTg5MDc6IFByb3h5
+QmFzaWNBdXRoSGFuZGxlciBhbmQgUHJveHlEaWdlc3RBdXRoSGFuZGxlciBubyBsb25nZXINCj4g
+PiAgIHNlbmQgY3JlZGVudGlhbHMgaW4gcmVzcG9uc2UgdG8gNDA3IGZyb20gYSBkaXJlY3Qgb3Jp
+Z2luLiBBDQo+ID4gICBzY2hlbWUtbGVzcyBsb29rdXAgYWdhaW5zdCB0aGUgb3JpZ2luIGhvc3Qg
+Y291bGQgbWF0Y2ggcGFzc3dvcmRzDQo+ID4gICBzdG9yZWQgZm9yIGFuIEhUVFBTIFVSTCBhbmQg
+cmV0cnkgdGhlIGNsZWFydGV4dCByZXF1ZXN0IHdpdGgNCj4gPiAgIFByb3h5LUF1dGhvcml6YXRp
+b24uDQo+ID4gKiBnaC0xNTg5Mjg6IEZpeCBhIGJ1ZmZlciBvdmVyZmxvdyB3aGVuIGluaXRpYWxp
+emluZyBhIGJ5dGVhcnJheSBmcm9tIGFuIGl0ZXJhdG9yLg0KPiA+DQo+ID4gWzFdIGh0dHBzOi8v
+d3d3LnB5dGhvbi5vcmcvZG93bmxvYWRzL3JlbGVhc2UvcHl0aG9uLTMxNTMvDQo+ID4gWzJdIGh0
+dHBzOi8vZG9jcy5weXRob24ub3JnL3JlbGVhc2UvMy4xNS4zL3doYXRzbmV3L2NoYW5nZWxvZy5o
+dG1sDQo+ID4NCj4gPiBTaWduZWQtb2ZmLWJ5OiBQZXRlciBNYXJrbyA8cGV0ZXIubWFya29Ac2ll
+bWVucy5jb20+DQo+ID4gLS0tDQo+IA0KPiBIaSBQZXRlciwNCj4gDQo+IFRoYW5rcyBmb3IgdGhl
+IHVwZ3JhZGUuDQo+IA0KPiBJIGNhbiBzZWUgcHRlc3QgZmFpbHVyZXMgYm90aCBvbiBweXRob24z
+IGFuZCBweXRob24zLWppbmphMi4gSSBzdXNwZWN0DQo+IGJvdGggYXJlIHJlbGF0ZWQgd2l0aCB0
+aGlzIHVwZ3JhZGU6DQo+IA0KPiBXQVJOSU5HOiBjb3JlLWltYWdlLXB0ZXN0LXB5dGhvbjMtMS4w
+LXIwIGRvX3Rlc3RpbWFnZTogVGhlcmUgd2VyZSBmYWlsaW5nDQo+IHB0ZXN0cy4NCj4gVHJhY2Vi
+YWNrIChtb3N0IHJlY2VudCBjYWxsIGxhc3QpOg0KPiAgIEZpbGUgIi9zcnYvcG9reWJ1aWxkL3lv
+Y3RvLXdvcmtlci9xZW11eDg2LTY0LW11c2wtDQo+IHB0ZXN0L2J1aWxkL2xheWVycy9vcGVuZW1i
+ZWRkZWQtY29yZS9tZXRhL2xpYi9vZXFhL3J1bnRpbWUvY2FzZXMvcHRlc3QucHkiLCBsaW5lDQo+
+IDI3LCBpbiB0ZXN0X3B0ZXN0cnVubmVyX2V4cGVjdGZhaWwNCj4gICAgIHNlbGYuZG9fcHRlc3Ry
+dW5uZXIoKQ0KPiAgICAgfn5+fn5+fn5+fn5+fn5+fn5+fl5eDQo+ICAgRmlsZSAiL3Nydi9wb2t5
+YnVpbGQveW9jdG8td29ya2VyL3FlbXV4ODYtNjQtbXVzbC0NCj4gcHRlc3QvYnVpbGQvbGF5ZXJz
+L29wZW5lbWJlZGRlZC1jb3JlL21ldGEvbGliL29lcWEvcnVudGltZS9jYXNlcy9wdGVzdC5weSIs
+IGxpbmUNCj4gMTIxLCBpbiBkb19wdGVzdHJ1bm5lcg0KPiAgICAgc2VsZi5mYWlsKGZhaWxtc2cp
+DQo+ICAgICB+fn5+fn5+fn5eXl5eXl5eXl4NCj4gQXNzZXJ0aW9uRXJyb3I6DQo+IEZhaWxlZCBw
+dGVzdHM6DQo+IHsncHl0aG9uMyc6IFsndGVzdF9jYWxsYmFja190b29fbWFueV9hcmdzJywNCj4g
+ICAgICAgICAgICAgICd0ZXN0X2xydV9yZWN1cnNpb24nLA0KPiAgICAgICAgICAgICAgJ3Rlc3Rf
+bWF4X2xldmVsJywNCj4gICAgICAgICAgICAgICd0ZXN0X2RlZXBfbmVzdGVkX3N0cnVjdF9mcm96
+ZW5kaWN0JywNCj4gICAgICAgICAgICAgICd0ZXN0X2RlZXBfbmVzdGVkX3N0cnVjdF9mcm96ZW5z
+ZXQnLA0KPiAgICAgICAgICAgICAgJ3Rlc3RfZGVlcF9uZXN0ZWRfc3RydWN0X3NldCcsDQo+ICAg
+ICAgICAgICAgICAncHl0aG9uMyddfQ0KDQpPSywgSSdsbCB0ZXN0IHRoaXMgdXBncmFkZSBhbHNv
+IHdpdGggbXVzbCBpbiB0aGUgZXZlbmluZy4NCg0KPiANCj4gV0FSTklORzogY29yZS1pbWFnZS1w
+dGVzdC1weXRob24zLWppbmphMi0xLjAtcjAgZG9fdGVzdGltYWdlOiBUaGVyZSB3ZXJlDQo+IGZh
+aWxpbmcgcHRlc3RzLg0KPiBUcmFjZWJhY2sgKG1vc3QgcmVjZW50IGNhbGwgbGFzdCk6DQo+ICAg
+RmlsZSAiL3Nydi9wb2t5YnVpbGQveW9jdG8td29ya2VyL3FlbXV4ODYtNjQtbXVzbC0NCj4gcHRl
+c3QvYnVpbGQvbGF5ZXJzL29wZW5lbWJlZGRlZC1jb3JlL21ldGEvbGliL29lcWEvcnVudGltZS9j
+YXNlcy9wdGVzdC5weSIsIGxpbmUNCj4gMjcsIGluIHRlc3RfcHRlc3RydW5uZXJfZXhwZWN0ZmFp
+bA0KPiAgICAgc2VsZi5kb19wdGVzdHJ1bm5lcigpDQo+ICAgICB+fn5+fn5+fn5+fn5+fn5+fn5+
+Xl4NCj4gICBGaWxlICIvc3J2L3Bva3lidWlsZC95b2N0by13b3JrZXIvcWVtdXg4Ni02NC1tdXNs
+LQ0KPiBwdGVzdC9idWlsZC9sYXllcnMvb3BlbmVtYmVkZGVkLWNvcmUvbWV0YS9saWIvb2VxYS9y
+dW50aW1lL2Nhc2VzL3B0ZXN0LnB5IiwgbGluZQ0KPiAxMjEsIGluIGRvX3B0ZXN0cnVubmVyDQo+
+ICAgICBzZWxmLmZhaWwoZmFpbG1zZykNCj4gICAgIH5+fn5+fn5+fl5eXl5eXl5eXg0KPiBBc3Nl
+cnRpb25FcnJvcjoNCj4gRmFpbGVkIHB0ZXN0czoNCj4geydweXRob24zLWppbmphMic6IFsndGVz
+dHMvdGVzdF9jb3JlX3RhZ3MucHk6VGVzdElmQ29uZGl0aW9uLnRlc3RfZWxpZl9kZWVwJ119DQoN
+Ck11c2wgYWdhaW4sIHdpbGwgY2hlY2suLi4NCg0KDQo+IA0KPiBodHRwczovL2F1dG9idWlsZGVy
+LnlvY3RvcHJvamVjdC5vcmcvdmFsa3lyaWUvIy9idWlsZGVycy8xMTAvYnVpbGRzLzE3MjkNCj4g
+aHR0cHM6Ly9hdXRvYnVpbGRlci55b2N0b3Byb2plY3Qub3JnL3ZhbGt5cmllLyMvYnVpbGRlcnMv
+MTA5L2J1aWxkcy8xNzEzDQo+IA0KPiBDYW4geW91IGhhdmUgYSBsb29rIGF0IHRoZXNlIGZhaWx1
+cmU/DQo+IA0KPiBUaGFua3MsDQo+IE1hdGhpZXUNCj4gDQo+IC0tDQo+IE1hdGhpZXUgRHVib2lz
+LUJyaWFuZCwgQm9vdGxpbg0KPiBFbWJlZGRlZCBMaW51eCBhbmQgS2VybmVsIGVuZ2luZWVyaW5n
+DQo+IGh0dHBzOi8vYm9vdGxpbi5jb20NCg0K
