@@ -1,62 +1,62 @@
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8379.1796855569343431898
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8313.1796855573311313240
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:32:49 -0800
+ Wed, 09 Dec 2026 14:32:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=NJRtG4HJ;
- spf=pass (domain: smile.fr, ip: 209.85.128.52, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so12507395e9.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:49 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=mdUBvSZx;
+ spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso2466f8f.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855568; x=1797460368; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855572; x=1797460372; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=WuFQJAqwAYn/5CelNLseDXMOGLZYTHoQ/vu8fdmqKio=;
-        b=NJRtG4HJO/g1mBHfsCqKUM5W8LB/HBIXeDb9DVakIsWVuFZo8YyMedopTPV2xAdIEE
-         KcQ6iF0yry68EzDEwIHA6HgbVPbCPyqKSy8eXTmmTpkf2BnyJm55E6qB84Zi4XFzhbX9
-         eIGMNkSdV9GiH1ywtZiGaWvb+wehXo4cThQDBSm7V+DGADGqb2fihkUc171Fiwr3s4xa
-         tuZQOvjfxvNN6pPZwiKGspqEqVMNLl6GPZO/XMFF0kePJL+Tdcl4ja+Dk+XhZ+B4KDiN
-         sFRaglWUC0RFyXY4A6Fv7qTcQ46OqUFfNVFjid0kBShI7NjylFVlKBBBQYlYdxrnAhub
-         b4nw==
+        bh=LEwi1E9wLnqJPqaY8VLDkptIkRvrva4BV6fpmi6O1Gw=;
+        b=mdUBvSZxHgIXNHuohlCRW2tzGz2vFsAcmv94sKg3G6Es/Xxd5XcRv6p8EIKK6uBSvn
+         WDwXMz9smKtfbjchLOC5ZLladoX0tgjJ3HbjzL5IxiC0rZyG0LEsR/IbxyeOW16oX2o/
+         ugZgWdqIZKX5r92XxGypjbg9gEKPplbb1TRjnXu0AYROxIIlEUf1hsV1VzZ/oefwtLg1
+         aq85jjrq27TrXIjJrquRxE9lu2EV56xCSHTnAajE/J7198lHWDAMZ+ZM7PbutZfz12yV
+         vVslyqkkFs/a8GF5a61YlgeddBpQcwqolmrpKrhwrcnBLP8VNI09D9w1whlvi61NAz91
+         xWrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855568; x=1797460368;
+        d=1e100.net; s=20260707; t=1796855572; x=1797460372;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=WuFQJAqwAYn/5CelNLseDXMOGLZYTHoQ/vu8fdmqKio=;
-        b=z7SE8qUOI8JiLk9QsWcnf2fEbolCCO3cxlKgz4keK6hZhS7PjllpWt5FPI4pPdDEa1
-         56hN9u9PfFiybG2Vh8wKJkybPFu76td9RTkhoKIANCGt94mfZvruvLHrYpQFRvE2ZWJa
-         tmhcAx/v40OdvBdgxtW1yc2J5L5f3jkI/AtZOf9pprDMwg5ylOehluX7REjWE+u37Og+
-         CNLeTi/Cz2BtLPiZhSh46RkQzzj2GKu/VKaWFuo5XGYGk0158HZbTlc5JfxkDU1963mF
-         v6pp9KFQrtV+i6eV7+omi4vLoO3Ll/oQkEvMD5Y5EXlLNA75FTeuhFByQVAn5pVcyrmw
-         CP3g==
-X-Gm-Message-State: APuU4Z+epECHCzlGIb3SNR5hLDD7O7HHm4E4j//OGs/wIrE3sAf5a6W0
-	04n28dIrvungKU8buthCK0i/EV3XCsdOg0OQWbTLX1yFOH/nHblb83rXkTREGLCSth9HMf7KJzq
-	3V93HXw8=
-X-Gm-Gg: AZFdTZccwbUiCBlrfYW5b5nqEWDFW64+RnWU0vsh4UgsYSVQqoj7e3Pv9sPMuxrofQY
-	1FTgJ/Nfm5c01SzmwNDl16pQzjVxhG+pIl0q2FN7IbeBpeatYkdfWCvqHqEEBBygqL5zaLr7BYr
-	t0H3VxPavGgAUd5YUJaMKXBmWmC+12vEYJeoTINz+X/pZ1DEbx+X3Imew3p/iv/NyUjANucG3d+
-	WfNQvAVqeSwfJCQFNMB42lLOvEv7kxiYBIhMmA9HsSz97sa0Jz+ex81QOKiDgjqm0OY3etIL8Ny
-	HB4S0QRMqLK9iU71mOxgfyhZtE5k+Kb8rszpLEs1YdetRDqPTMaRHHz5qc0QsakeUKg7hogeM4b
-	SWJrDctiEle2Nj1AVc5tTt9gasOZ6l4NQBb3+T7jHT/VRrZ4pOH4vkBs60BRQVYmOsIJTf6vM66
-	NEAgcy/LftBLaPbXuSCfCvj2ZIU+yG5MbHmHcAv1jm0gE2scRHRR5/6YFKXpvZFK91ZrGD58NWx
-	4duOOvqMsGOaIXEHLY4fLXuIXqbDI/8MSSGBO+tvwaGtMCT4X/e3UY5Zj5JjBpnktPZrwbd72Xz
-	cAcLtiDPm7Al4dPnHthdsK10ilA/xGGAntNsDzkNBd5+L+fqEfQQtf5bNgtv++zhD+04LMRi1Cn
-	7tFkza6ADppBpNuLchuPrEEgySbvH
-X-Received: by 2002:a05:600c:620f:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bc0ed34186mr77142605e9.30.1796855567908;
-        Wed, 09 Dec 2026 14:32:47 -0800 (PST)
+        bh=LEwi1E9wLnqJPqaY8VLDkptIkRvrva4BV6fpmi6O1Gw=;
+        b=zhBFAtgMoHAcDO+wNSlZ967e69OMBqU3hJX6aRKUYJW662WhpKAcdz+EHi62OAtdhG
+         eDtcfpcMIAFDzK1oj4/l/o762yZGdjnoqnIy4Q7U6SSL/8p1so2rdhnxaJO+1Te+f62r
+         tSdgV3SSCjlofjiE2x7g/BkxMdjy8xDLMqLoWZ/e3tlnbqcvgAVDeccIsWly0edksfe/
+         ugmawmEa7fhSkgZK0qrHyl6o0et3xrIii9VIer6dohOrx5YJ34CcvpCr3c+F2wnhiWhE
+         2G4E/jqtaKoLlm7ZuWdRhnT+9PZ1WmABuvhjC6JC2PqBKh2IPhyr/mvWFkwnx4tfFNxy
+         jV1g==
+X-Gm-Message-State: APuU4Z/Teu5m7OARr/55d+bUXIvvVuJTycaceCGbbb56cuzwXSto4iqH
+	OY243uGMv4yMwRITJiMkop/NHN+WHIOWBX75rXiJgg+/gj2V2BZh98c2KmuHphn7z9eIFk7pHJe
+	oJ72wRjg=
+X-Gm-Gg: AZFdTZcbfmeEyS+Xe1K7Sxv1BINOjFuKC2u1XgD/VmrJR+BeCLBvZJ5FJ6WewZeOaHr
+	7nXUrgaRJLi67+WIYmPIT7dook9YLEbdPdakjsVFbiDLzgkYJYA0B84cDh3iD/QHCwST9V2DVmb
+	oXig2voV8FQCtsPxIsg91ggIu/L2X3UhmkdNctXIzLQOAnFbqGn3AXw7dKJdTJ2IdgfaILwOWK1
+	9/GCuFn0AMHWo3btpX4Geu/fPwwNPLrYG+xyZE4oaxRntH9AvmuYQ8HZ65uC4xbTVA2Di/bAxQ+
+	Td/NMbDBIOOl4WRVzbuBpwDuoMp9dH9MyYH//jDpWd0G/wHQBOvauT6tZkwlTiEyt94VHjC91RY
+	lz22JLrpOE7qIh/Nkbtw2ewSzOj6Fti3hsdzOTNBKXCyC8OgzlWlQGVWsK3E2tQsD0JZpDiplBo
+	zVJHZeXMboqOZEGaZ7C2sitmybYDEvcD1Rt61j+WkxzvLEysgO3kkZvqzeme7EZJJAshDWmaGS+
+	o6JTe8fJ4WJh0nwCduAykQzntizJhZG3RLpmAZGzod/vKHJDYylbL1UPnsVQwCY41Ns5raOBtuY
+	o5iv2X4wZtJjby4zPcb54nFa4KHgmhK5Pu29R/OnAsTZTAXR7+ZjJrdQX61h7FJWqUIXgBLsvSZ
+	nqxKeEFGgX6op/7GyOz02nQE+vp8x
+X-Received: by 2002:a05:600c:8b09:b0:4a1:fbd2:f689 with SMTP id 5b1f17b1804b1-4bc151a32d1mr25282865e9.7.1796855571868;
+        Wed, 09 Dec 2026 14:32:51 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.51
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:32:47 -0800 (PST)
+        Wed, 09 Dec 2026 14:32:51 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 20/76] libxrender: Upgrade 0.9.12 -> 0.9.13
-Date: Wed,  9 Dec 2026 23:31:21 +0100
-Message-ID: <394598e8a0cc2f84e84dd0b567f2898ae270cc28.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 27/76] image_types: keep the rootfs mtimes in ext2/3/4 images
+Date: Wed,  9 Dec 2026 23:31:28 +0100
+Message-ID: <70519bebb936119e53ab0e81ddcaeed6ae2cbba2.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -64,39 +64,62 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:32:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252426
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252433
 Content-Type: text/plain; charset="utf-8"
 
-From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+From: Alex Kiernan <alex.kiernan@gmail.com>
 
-libXrender 0.9.13
-Check numSubpixel against numScreens to avoid OOB writes (CVE-2026-88807)
-gitlab CI: drop the ci-fairy check-mr job
-meson: Add option to build with meson
+mke2fs reads SOURCE_DATE_EPOCH from the environment and clamps the time
+of every inode it creates to it. bitbake exports the image's
+SOURCE_DATE_EPOCH, which is older than the REPRODUCIBLE_TIMESTAMP_ROOTFS
+that reproducible_final_image_task gives every file, so an ext image
+carries different mtimes from a tar or squashfs image of the same rootfs,
+and anything recorded against the rootfs mtimes, such as the fontconfig
+caches, is wrong in it.
 
-Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+Give mke2fs the rootfs mtime instead, as oe_mksquashfs does for
+mksquashfs. It is just as fixed, so the image stays reproducible.
+
+This changes the times stamped into an ext image. Every inode's atime,
+ctime, mtime and crtime, and the superblock's created, last write and
+last checked times, move from the image's SOURCE_DATE_EPOCH to
+REPRODUCIBLE_TIMESTAMP_ROOTFS. An image recipe has no source of its own,
+so its SOURCE_DATE_EPOCH is SOURCE_DATE_EPOCH_FALLBACK; with the
+bitbake.conf defaults for that and REPRODUCIBLE_TIMESTAMP_ROOTFS, the
+times move from 1302044400 (2011-04-05) to 1520598896 (2018-03-09).
+
+Where a distro sets REPRODUCIBLE_TIMESTAMP_ROOTFS earlier than
+SOURCE_DATE_EPOCH the inode times were not clamped and only the
+superblock times change. The directory hash seed is still derived from
+SOURCE_DATE_EPOCH and does not change. An ext image therefore differs
+from one built before this change.
+
+AI-Generated: Claude Opus 5.5 (Claude Code)
+Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(From OE-Core rev: ac37616f068062e1d361f6e16e3c8274cf96caaa)
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
-Signed-off-by: Bastien Jauny <bastien.jauny@smile.fr>
+(cherry picked from commit 2096871145c16d3b534a252951b960f1306740c1)
+Signed-off-by: Hugo SIMELIERE (Schneider Electric) <hsimeliere.opensource@witekio.com>
+Signed-off-by: Fabien Thomas <fabien.thomas@smile.fr>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../xorg-lib/{libxrender_0.9.12.bb => libxrender_0.9.13.bb}     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/xorg-lib/{libxrender_0.9.12.bb => libxrender_0.9.13.bb} (87%)
+ meta/classes-recipe/image_types.bbclass | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/meta/recipes-graphics/xorg-lib/libxrender_0.9.12.bb b/meta/recipes-graphics/xorg-lib/libxrender_0.9.13.bb
-similarity index 87%
-rename from meta/recipes-graphics/xorg-lib/libxrender_0.9.12.bb
-rename to meta/recipes-graphics/xorg-lib/libxrender_0.9.13.bb
-index e946d9dd41a..667f469e690 100644
---- a/meta/recipes-graphics/xorg-lib/libxrender_0.9.12.bb
-+++ b/meta/recipes-graphics/xorg-lib/libxrender_0.9.13.bb
-@@ -18,5 +18,5 @@ PE = "1"
- XORG_PN = "libXrender"
+diff --git a/meta/classes-recipe/image_types.bbclass b/meta/classes-recipe/image_types.bbclass
+index c0b3a780131..a5637c2226c 100644
+--- a/meta/classes-recipe/image_types.bbclass
++++ b/meta/classes-recipe/image_types.bbclass
+@@ -92,6 +92,12 @@ oe_mkext234fs () {
+ 		extra_imagecmd=$@
+ 	fi
  
- BBCLASSEXTEND = "native nativesdk"
--SRC_URI[sha256sum] = "b832128da48b39c8d608224481743403ad1691bf4e554e4be9c174df171d1b97"
-+SRC_URI[sha256sum] = "3fe88c609df6782e1e7af2e4de36b2563d70cd70ff7dcb1cda561ad64912bb64"
- 
++	# mke2fs reads SOURCE_DATE_EPOCH itself and clamps every inode time to it,
++	# so give it the time the rootfs files carry, as oe_mksquashfs does.
++	if [ -n "$SOURCE_DATE_EPOCH" ]; then
++		export SOURCE_DATE_EPOCH=$(stat -c '%Y' ${IMAGE_ROOTFS})
++	fi
++
+ 	# For reproducible builds, make mke2fs/e2fsck deterministic: a fixed time and
+ 	# directory hash seed (the fsck "-D" pass reorders directories using it).
+ 	# This mirrors what wic does for its ext4 partitions.
