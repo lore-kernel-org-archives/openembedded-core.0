@@ -1,50 +1,50 @@
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8405.1796855591029103264
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8406.1796855591436651362
  for <openembedded-core@lists.openembedded.org>;
  Wed, 09 Dec 2026 14:33:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=k9ukux6M;
- spf=pass (domain: smile.fr, ip: 209.85.221.41, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e3b22e971so821666f8f.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:10 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=nUX+qL/q;
+ spf=pass (domain: smile.fr, ip: 209.85.221.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so1026961f8f.0
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855589; x=1797460389; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855590; x=1797460390; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=9qym8gmPTba1i/owji8IckOyu9xyQV7H0kPRpmFTUC0=;
-        b=k9ukux6M43jKmVDMoj265VWPLDXlyvca69McPWo7Mdxm8UURooEPZGOzbdh0uAYa6W
-         lNgx1A0EMLVz3R/7kYJ8/43AFKBawy8HqP0PvUPC21XihULoDPfbIN3AMblZb6NVDe8l
-         5AwNZozX/tzjtijQvfLs1WCRC4vsIhYlPHl2i+pwNKRvl6qK3zYFVqqCgM1mTtn3ehTH
-         T6MECzEYnJpn6felFTZLINzww//r/mo4a9B9c3sRI4CR9SMtctXNCK5Gw/L8ByNA65gs
-         YQdCxK+pmTGt1I/GrEGhkJRLrKhsi5zzL2q70dNrIi8nv/mKbkKu8yQ13L7GBLzu3l1G
-         Jknw==
+        bh=OYNhGr8vWTCvm3O1RE2bku9Mdik/oJ8/XmtHdi4VutM=;
+        b=nUX+qL/quBwHjpixiYni90KmqQgEsqyBVUMe6btS9Cy9qPRyEIaMts4TReukkS35HM
+         y4cyL/1Vdb19vR4IN06cNJ9UuoiRyE3n5GbbJLztLzfrX1bFnVZgNHYeFyGbSPJHEYM0
+         DzSDi71fonlSUQUb935vaUORvsPKZdLjDBPorMpJ+Wni9MI4ppvUcXwZSkFnpIPXu6GU
+         tD2aSaERxn/13TLfcP/E/3rpbCCz+w8pidulP9n5XxHLfAQ/lDDsIi37Zj1uj74qbeJR
+         pAuf96uEE6DVVHBpZE0uwclXknJtt0xOotDTb0PhrPeuo9z4EoR6ApopK4z48fKop8eG
+         QS+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855589; x=1797460389;
+        d=1e100.net; s=20260707; t=1796855590; x=1797460390;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=9qym8gmPTba1i/owji8IckOyu9xyQV7H0kPRpmFTUC0=;
-        b=h+nenMbdBooL412kXKekXuhB1DXwbiawqkoY34kwp5OS1WqI8Alt5j6e3Smk6O8cCN
-         RpBMc1BHV13haOfXWaeusYxW5wYlig04WZch6yvHdGhLv6RDF2k/TQu9GRm3jOkLVHNx
-         h6lQz4u5tft/+xnSL4dxPOn7qQT4x/1Gov8BtBj99NtZQqIyL548lubCxOmf3zdWvujA
-         MKnLvkLUWGttmu68pDtCW/enbadoQGV7gQl35RyqL5YrgJDAJ+56ovWpYXeIMUF78efO
-         o7Pl56KllhreKYiPaxjqAAxXEyijedtOiUUxaLa4Unjqftchna8f7VPPhMYFaBUoqT4D
-         C3Fw==
-X-Gm-Message-State: APuU4Z/YjQAAeeU8yR4Nt8ehWdbqtdSIDE+Upgl4A8wM7+ylox++eRdH
-	YLQ7deYx56qL5UGajB3gRtP9DuAlufTLHppqjvNwrOAfRVgwpMRFWGPBhpY2mKUUJcdM4NOoLa+
-	ceqQm3t0=
-X-Gm-Gg: AZFdTZcdFjPpYP+FQMHr9LH0MZ4Qalwl5gvcR2y8XqOQ3bLIlQCPb6X1afa3ReKny2z
-	UkdfMIzqjKXhOIbHMWE9eNdHwc9mWE0UNIjtHlNp2ROjfCygcaUEn6oXFvxEwChpKaGV1K/JY83
-	P9pdbMtcUTc/LpeiZqlqF4/wCXUtYrmjc2Ah3YgcsSMcxQwK2yZrYiUMIoOQUsCkr7Zqtkl5fNV
-	R7UfJVSDV4ZImq8xmknefkfgnK1P8aAAzgBnfUR9rtBIysgbIIaQuwx+cxmWl4uKn141KN6H6GP
-	42LFxtrjLq+IPbZFCMji4lQe3wbj33P7NZRgCeYee5rIgecUyoLsclRTzOoTvfNseucH3IySyLM
-	hQPkY88j+6e3CMDjxWOnzU77cKYkkc0mRyVpUc5EguzZZMMDfV43i9BiQw7n/VClRB4NUFvlHoV
-	WngHETGx9GzxHGEyAEv7UZTKCpexS6b9iDkFNguT7YJb7r1/Kg5UhgxtWF4ymN70fwEnScdFMGx
-	wDxuAzE9UGkVB2MDJga9+ThzlVLTwbzvy1M1ruOyivaNuTPXaMxJGNcKNg3Mu8jmjDKiSBOAn0C
-	/rUVlZPO1x+YMqGIfujFCFR2Pa9CRCRWvkaLcYw5i0gqrjIbMYmLp+MYibwaBweqHdBgg8uRzkF
-	u4rPZqLQLnjcQYWSSqkcdfXellz9XOGHf16aCAiFtBWFu/WqdCQ==
-X-Received: by 2002:a05:600c:4694:b0:4bb:f078:9a47 with SMTP id 5b1f17b1804b1-4bc0ed114f1mr74498325e9.17.1796855589482;
+        bh=OYNhGr8vWTCvm3O1RE2bku9Mdik/oJ8/XmtHdi4VutM=;
+        b=Jgz4bmglbm16uU3QMy9hDhAriWymc5uP/2scjeNfRqEOiRXkoCQiubTS5/ZHnc9gfT
+         Y9PLwtIVCQ0L/imAP4Dc9/TsmWbvTi6XNLso/r9A6WVgxEFdKsxZqGG983GT+aGNdh5a
+         SDW5e7zAjxYoybXEFIPrgw2yFeL30JSZPhulerBX8H6rHj2RmmgXQTZ+KBUPBZe7+CCf
+         r6RnEMFLdGErq8J+mPkvEiZMCp+HOaOaa4L9dRsdaF7dmDRuLGAVX9RBuARWVZEJVYvi
+         3fA/pjo5b79NT0OX1uD7yyk+X4rNaW6MS+yUI8aeLpdkI74pp202XqsHe7XRYleBqrAv
+         zl7A==
+X-Gm-Message-State: APuU4Z+04bE57flySrFa48qnIBd1HCwc23mJCl78blOU/VrHqS2qesD7
+	//MhjpEwMEfWn45kfgga209OvtlSJwgtQgL551qLQ7NPzvIDKJ/u2d87naId4U/Y0HJ6ljV6UMo
+	uD1gWTrg=
+X-Gm-Gg: AZFdTZdMEZAE3NgFHbZVwdTcQPperzGU44VisnyXjqWGj1a0XQ3Oh5Qaaw7ASOKk2VY
+	ZLbgv5J3IH+Zfj3Yogh7Rm0bXYc93yliASK72ucFqO81L8oMVErYARU66bRLmaMDI8LXIKWQMu+
+	UODEkTD5SUj3jOGzx1E9LYR6NqPUx42TzjaYS2GMllD7OoRVSX82AU62b5TRhcbx2GCbrL2697R
+	1a9yNiVSlJ9tJqBMOKRoyPl2MMoEavypMuFiaC+R0J1hgmjhRpiE5CJwKakcaJwQ9BmRH+ofI7Y
+	LHpWm28qqx9wHE0sqU4BGZJlIEsQODaGL3smP+N0vSV0hY0itq2NphjDilsTqecPK4E7EmXZQxQ
+	fDTPThyYK5Hf7wVRb16dq/1Kx2nIfCiYq2p6IST3GMdS++QMWmn4GJLy/n/671xWnEjAncHUv8A
+	V3byM/pULtkyqxXXrGPiwpb+PmrD7gbHwQJub4+NeDlIbo0sDgHZ92H2HtyEpkk3lyyowOPmcnD
+	9qEnGVVRBC9abJGBbG+TESJY7Tc0/WklSy5uyerh1p9N/yntMPOfTWSaaUCs11nZem8CMo1InKa
+	6eQmRcTuir5dt49KyBjD6/XbPARJwiy5Lq4Q6+rMw8U0pE7m8hoFdz0mYlRQlwXOrH7fMd9GcGE
+	/f5PB5oCrJUyD2ZEtPorJfUWsk98lj0S9tRU8TadG3Tc/byQafQ==
+X-Received: by 2002:a05:600c:8184:b0:4bb:d46d:a400 with SMTP id 5b1f17b1804b1-4bc0ed277d4mr72465945e9.25.1796855589977;
         Wed, 09 Dec 2026 14:33:09 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
@@ -54,9 +54,9 @@ Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wan
         Wed, 09 Dec 2026 14:33:09 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 59/76] busybox: patch CVE-2026-136411
-Date: Wed,  9 Dec 2026 23:32:00 +0100
-Message-ID: <43492845b06c46ce4d46b296fce2582ac1cff574.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 60/76] inetutils: patch CVE-2026-95510
+Date: Wed,  9 Dec 2026 23:32:01 +0100
+Message-ID: <76326d1d779649fce54a15a9ca82ac88735a23c0.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -64,123 +64,79 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252465
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252466
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
 
-Pick commit mentioned as "patch" in NVD CVE links.
+Pick patch referencing this CVE.
 
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit e0be2dba659b8ccc88f6ffeca3c2918eb9d7c262)
+(cherry picked from commit be8a31ed37bce05cffbf902faad589eedd9173c7)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../busybox/busybox/CVE-2026-136411.patch     | 84 +++++++++++++++++++
- meta/recipes-core/busybox/busybox_1.38.0.bb   |  1 +
- 2 files changed, 85 insertions(+)
- create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
+ .../inetutils/inetutils/CVE-2026-95510.patch  | 40 +++++++++++++++++++
+ .../inetutils/inetutils_2.8.bb                |  1 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 meta/recipes-connectivity/inetutils/inetutils/CVE-2026-95510.patch
 
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch b/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
+diff --git a/meta/recipes-connectivity/inetutils/inetutils/CVE-2026-95510.patch b/meta/recipes-connectivity/inetutils/inetutils/CVE-2026-95510.patch
 new file mode 100644
-index 00000000000..048bb867c4f
+index 00000000000..9160b0b618c
 --- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
-@@ -0,0 +1,84 @@
-+From b67f7b7d14ac98ca84491718d364b955d21a9cd5 Mon Sep 17 00:00:00 2001
-+From: Denys Vlasenko <vda.linux@googlemail.com>
-+Date: Fri, 6 Nov 2026 20:33:51 +0100
-+Subject: [PATCH] tftpd: make DIR argiment work for non-root too, strip leading
-+ /
++++ b/meta/recipes-connectivity/inetutils/inetutils/CVE-2026-95510.patch
+@@ -0,0 +1,40 @@
++From f756321da9b964fc27fc43652b73913117883047 Mon Sep 17 00:00:00 2001
++From: Brian Mak <brian.mak@hpe.com>
++Date: Mon, 14 Sep 2026 15:44:23 -0700
++Subject: [PATCH] libinetutils: zero-initialize sigactions and sigvecs
 +
-+function                                             old     new   delta
-+tftpd_main                                           573     589     +16
++This commit fixes CVE-2026-95510.
 +
-+Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
++* libinetutils/setsig.c (setsig): Initialize the siactions and sigvecs
++to zero.
++Copyright-paperwork-exempt: Yes
 +
-+CVE: CVE-2026-136411
-+Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/b67f7b7d14ac98ca84491718d364b955d21a9cd5]
++CVE: CVE-2026-95510
++Upstream-Status: Backport [https://cgit.git.savannah.gnu.org/cgit/inetutils.git/commit/?id=f756321da9b964fc27fc43652b73913117883047]
 +Signed-off-by: Peter Marko <peter.marko@siemens.com>
 +---
-+ networking/tftp.c | 29 +++++++++++++++++++++++------
-+ 1 file changed, 23 insertions(+), 6 deletions(-)
++ libinetutils/setsig.c | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
 +
-+diff --git a/networking/tftp.c b/networking/tftp.c
-+index 9771a8225..c617cb0eb 100644
-+--- a/networking/tftp.c
-++++ b/networking/tftp.c
-+@@ -362,8 +362,8 @@ static int tftp_protocol(
-+ 	 * tftp -> "\0\4\0\1"
-+ 	 * ...
-+ 	 * Download with option of blksize 16384:
-+-	 * tftp -> "\0\1FILENAME\0octet\0blksize\00016384\0"
-+-	 *         "\0\6blksize\00016384\0" <- tftpd
-++	 * tftp -> "\0\1FILENAME\0octet\0blksize\0""16384\0"
-++	 *         "\0\6blksize\0""16384\0" <- tftpd
-+ 	 * tftp -> "\0\4\0\0"
-+ 	 *         "\0\3\0\1FILEDATA..." <- tftpd
-+ 	 * tftp -> "\0\4\0\1"
-+@@ -375,8 +375,8 @@ static int tftp_protocol(
-+ 	 *         "\0\4\0\1" <- tftpd
-+ 	 * ...
-+ 	 * Upload with option of blksize 16384:
-+-	 * tftp -> "\0\2FILENAME\0octet\0blksize\00016384\0"
-+-	 *         "\0\6blksize\00016384\0" <- tftpd
-++	 * tftp -> "\0\2FILENAME\0octet\0blksize\0""16384\0"
-++	 *         "\0\6blksize\0""16384\0" <- tftpd
-+ 	 * tftp -> "\0\3\0\1FILEDATA..."
-+ 	 *         "\0\4\0\1" <- tftpd
-+ 	 * ...
-+@@ -916,7 +916,15 @@ int tftpd_main(int argc UNUSED_PARAM, char **argv)
-+ 		G.pw = xgetpwnam(user_opt);
-+ 	}
-+ 	if (argv[0]) {
-+-		xchroot(argv[0]);
-++		const char *DIR = argv[0];
-++		if (chroot(DIR) == 0)
-++			DIR = "/";
-++		/*
-++		 * If chroot failed, assume that we aren't root,
-++		 * and at least chdir to the specified DIR.
-++		 * If chroot worked, move current dir to new "/":
-++		 */
-++		xchdir(DIR);
-+ 	}
-+ 
-+ 	result = recv_from_to(STDIN_FILENO,
-+@@ -944,12 +952,21 @@ int tftpd_main(int argc UNUSED_PARAM, char **argv)
-+ 	G.block_buf_tail[0] = '\0';
-+ 
-+ 	local_file = G.block_buf + 2;
-++
-++	/* If someone really wants to expose their entire filesystem, "tftpd /" is the way to do it.
-++	 * Most people don't want that.
-++	 * Prevent escape via absolute paths or /../:
-++	 */
-++	while (local_file[0] == '/')
-++		local_file++;
-+ 	if (local_file[0] == '.' || strstr(local_file, "/.")) {
-++//TODO: disallow only ".."?
-+ 		error_msg = "dot in file name";
-+ 		goto err;
-+ 	}
-++
-+ 	mode = local_file + strlen(local_file) + 1;
-+-	/* RFC 1350 says mode string is case independent */
-++	/* RFC 1350 says mode string is case insensitive */
-+ 	if (mode >= G.block_buf + result || strcasecmp(mode, "octet") != 0) {
-+ 		error_msg = "mode is not 'octet'";
-+ 		goto err;
-diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-core/busybox/busybox_1.38.0.bb
-index a75c6394e9b..7a230542880 100644
---- a/meta/recipes-core/busybox/busybox_1.38.0.bb
-+++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
-@@ -60,6 +60,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://CVE-2025-60876.patch \
-            file://CVE-2024-58251.patch \
-            file://CVE-2026-38754.patch \
-+           file://CVE-2026-136411.patch \
++diff --git a/libinetutils/setsig.c b/libinetutils/setsig.c
++index de7fa7a5..29c6980e 100644
++--- a/libinetutils/setsig.c
+++++ b/libinetutils/setsig.c
++@@ -30,7 +30,7 @@ sighandler_t
++ setsig (int sig, sighandler_t handler)
++ {
++ #ifdef HAVE_SIGACTION
++-  struct sigaction sa, osa;
+++  struct sigaction sa = { 0 }, osa = { 0 };
++   sigemptyset (&sa.sa_mask);
++   sigemptyset (&osa.sa_mask);
++ # ifdef SA_RESTART
++@@ -42,7 +42,7 @@ setsig (int sig, sighandler_t handler)
++   return osa.sa_handler;
++ #else /* !HAVE_SIGACTION */
++ # ifdef HAVE_SIGVEC
++-  struct sigvec sv, osv;
+++  struct sigvec sv = { 0 }, osv = { 0 };
++   sigemptyset (&sv.sv_mask);
++   sigemptyset (&osv.sv_mask);
++   sv.sv_handler = handler;
+diff --git a/meta/recipes-connectivity/inetutils/inetutils_2.8.bb b/meta/recipes-connectivity/inetutils/inetutils_2.8.bb
+index b87c0ede43b..982940e4958 100644
+--- a/meta/recipes-connectivity/inetutils/inetutils_2.8.bb
++++ b/meta/recipes-connectivity/inetutils/inetutils_2.8.bb
+@@ -18,6 +18,7 @@ SRC_URI = "${GNU_MIRROR}/inetutils/inetutils-${PV}.tar.gz \
+            file://rsh.xinetd.inetutils \
+            file://telnet.xinetd.inetutils \
+            file://tftpd.xinetd.inetutils \
++           file://CVE-2026-95510.patch \
             "
- SRC_URI:append:libc-musl = " file://musl.cfg"
- SRC_URI:append:x86-64 = " file://sha_accel.cfg"
+ 
+ inherit autotools gettext update-alternatives texinfo
