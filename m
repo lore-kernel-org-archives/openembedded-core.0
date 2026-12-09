@@ -1,159 +1,218 @@
-Received: from MA0PR01CU012.outbound.protection.outlook.com (MA0PR01CU012.outbound.protection.outlook.com [40.107.57.8])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9088.1796820511983325337
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9990.1796823618063443583
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 04:48:32 -0800
+ Wed, 09 Dec 2026 05:40:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bmwtechworks.in header.s=selector1 header.b=2URVMqPC;
- spf=pass (domain: bmwtechworks.in, ip: 40.107.57.8, mailfrom: upstream_ip-am@bmwtechworks.in)
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=apOWG24F;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=68033d2592=harish.sadineni@windriver.com)
+Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AST4u1859912
+	for <openembedded-core@lists.openembedded.org>; Wed, 9 Dec 2026 05:40:17 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	PPS06212021; bh=ditEhERJUhgHdVVHYDyQikd/oJ8/BjkQKVOkuJnf6S8=; b=
+	apOWG24F8ttpw9lI5TceOlDjN2kFrk2mzi1K/IXZ+W+M5Jr/yEwgqEPz/XEjGIGl
+	kRQXCZ8H7b1ye/WZtyVc1wL/3oTGqSjDxuQjmj/HLo206YjwfBXmxTfnbG8wLwmK
+	5Ld4c9tot3mTnrosGOP5F1u8j+f6stBGP+h40TeF5p2vkZ7apP0PAJQuM/aSjkgB
+	K1XqE3/mee8aJlN/hVZSpWZxPynTvvI873JI/gF6iVTJJx+n888dCPYHog/sQOQ8
+	3/Idw6uqxh5/QeBvrNZBNKhm37LmTCOzKECJADgU0yB9Yn97sf9jI5tCXfAHaqRn
+	mASBmDlWHOEgUbjQ7wEG/w==
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11020079.outbound.protection.outlook.com [52.101.193.79])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jck0j6df2-2
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 05:40:17 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oUZgD+bG+0tLHp4v12Zyjh1fPOVM39DZ8Jgm/KrTDVKh/r1WXzdFa4fqsWyOoQbr+itTEaSs5xrGcb3PsTjNCr2ZzKZwqmi6w1/LszOm2izcBdmaRB2vcBBwgIfkj21s+euJkRzMcJqBCwiqXqV9yUq6gTIPc8ckLIUhFRBUTFyhyzctvHmxWq85mMVGQA3E5gNLUWnZSyXcMqAPOIqUmtiiQ0EPnReOJecSzGCvu4LgWK0ocAcq8NZywKw24rzHp9BgOoWa3/t+YpHnUTkI4ZTtYPAlIb694FiDijknX2gYIIxLSUm06trKec6pqLAVB4PtJ8UCZVXnpCxRyPDN2w==
+ b=LCfWjSACKCcQtpfnwElkmd0EseIYoJwXowR/+H+sLRju6rWqPNHR3XkaBiWGC5clpWma6NXgopOcLvoAbSO1wOHRJQbeZGu9I3jIFTH4kkcWha9DJtGmVXJ8GXkZo5qYh8uvUd9bhvwoP2UQDAGtbUDsSLXt58IjhwnExNEcKJmOVnopiOdoH8LTMqwkjbXSJjJAP/D1M8GvpDJy4dydzirET7gk+CDAm3FDqhAIQcbnsyN6L5z2cBrHLEUEtMkRlLh5Pglkj1z78x+tuX03sqy2f/DzAUUdfZR+sgJfIE7xUlyEdlKpD2tXPCxSbdlq2Y61nXSnqknue1qMiF+ztA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=u0rdtFgf0mXsKzM6hbnYwRf/tHbaKTFjSLEKSrB9At0=;
- b=f4M2iQB7gWfk2KRGiu6qQFjL9pQEvPl/vlsyoN6SHaX+TL/rS8VC6jjEPfw00Vn6oPP5ZaTmUeLZd4D7TNIzT4Kiz7pL7fwEE8HRkLVBTzx7poHzmXVKjqkcYLMVBYrgCzCUHbyijH/PrPNUUDe5NSP8jybuyNkvqMtzevDPPsGIja+dLkRoPZVlJfsCLMKAPVf9i17JxU5YH4XU33TXug2gcdjMO1OyrvAB4TXN8svlSgNvHqlCxosj+mb6pJtMbliG+CL7AgPEJPHcbD96uZR/1P0NB5GtTmWDg8KJMSBECQlYNwknue8oHl2dFrmAosw+0C36v0XIYStnIvIo0w==
+ bh=ditEhERJUhgHdVVHYDyQikd/oJ8/BjkQKVOkuJnf6S8=;
+ b=ZIWQH7Gmz1uxFsDfRC7/VrMM298cQjzo15zTjl1nNBGumnHfD/2PQzorZjyMPl5Rrw++w0HSJhFyaSDkb17Zq4KxUUUiszcgP1RM0+LaHTLazMoI+kpsF6znuH4vljUGPcbmHKP3592grkVb840Oqi+jLeLXjAUDt4RdQ2/UrM8h9rQkJZVZz+25NNhRTWy6s81pMUIpM23GypiXafalMyXiWoxMh7pP53u8HmkASn/d4gaqi1tJxzU25RR1rL3x06VLSFzzDm+NLYf8dAtcTSUTHT8WZbsRomh1ZXxaA4vFJreNLYNmg1kzGJPplgAVo1D3QlqkQRffRsKMAWCqUg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bmwtechworks.in; dmarc=pass action=none
- header.from=bmwtechworks.in; dkim=pass header.d=bmwtechworks.in; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bmwtechworks.in;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=u0rdtFgf0mXsKzM6hbnYwRf/tHbaKTFjSLEKSrB9At0=;
- b=2URVMqPCwHsosI25s6L6dJt78pLtl9OZLCn7Pz3sTEfUU7HlQbs3Ay2im679YP4onwzkt53fRVbLPyYDVgODfsJNxe6VPcJNTdRJSww91jmBakqQKXwJOTtWlmn12S4E38foWFwu2JWNaAxtuhkvd3JdVsEFPdKHNK5WlEifBqg3uAcLODsfgoiKzxhnfJh4nxbaE8r+keKpsbguqJDBbFKgp+ImXhIgm8vejlkqXgeZGkJIAxgA8SoB8t/REEapG6sml5oYRyum/gGm+XSZ+D6PRrxI1qsIp1S0jPcOup9+8x/WwzhDglcw20MhPr79Jbgzp/RlDmYhvsdqwHjyMw==
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bmwtechworks.in;
-Received: from PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM (2603:1096:c04:1::e1)
- by PN0P287MB1154.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:142::12) with
- Microsoft SMTP Server (version=TLS1_2,
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from SA3PR11MB346485.namprd11.prod.outlook.com
+ (2603:10b6:806:5a4::14) by DM3PPF1939049CF.namprd11.prod.outlook.com
+ (2603:10b6:f:fc00::f0b) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 12:48:24 +0000
-Received: from PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM
- ([fe80::7b16:4091:d0cd:58ea]) by PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM
- ([fe80::7b16:4091:d0cd:58ea%8]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 12:48:24 +0000
-From: AshishKumar Mishra <UpStream_IP-AM@bmwtechworks.in>
+ 13:40:13 +0000
+Received: from SA3PR11MB346485.namprd11.prod.outlook.com
+ ([fe80::7e79:2dbb:6903:6080]) by SA3PR11MB346485.namprd11.prod.outlook.com
+ ([fe80::7e79:2dbb:6903:6080%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 13:40:13 +0000
+From: Harish.Sadineni@windriver.com
 To: openembedded-core@lists.openembedded.org
-CC: AshishKumar Mishra <ashishkumar.mishra@bti.bmwgroup.com>
-Subject: [PATCH] vex: fix "same package twice" error after an interrupted build
-Date: Wed,  9 Dec 2026 12:48:13 +0000
-Message-ID: <20261209124813.3390305-1-UpStream_IP-AM@bmwtechworks.in>
-X-Mailer: git-send-email 2.43.0
-X-ClientProxiedBy: PN5PR01CA0019.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:c01:25e::11) To PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM
- (2603:1096:c04:1::e1)
-Return-Path: UpStream_IP-AM@bmwtechworks.in
+Cc: SunilKumar.Dora@windriver.com, Sundeep.Kokkonda@windriver.com
+Subject: [wrynose][PATCH v2 3/3] oeqa/sdk/cases/rust.py: Expand test to verify cargo build builds for target
+Date: Wed,  9 Dec 2026 05:39:50 -0800
+Message-ID: <20261209133950.186052-3-Harish.Sadineni@windriver.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261209133950.186052-1-Harish.Sadineni@windriver.com>
+References: <20261209133950.186052-1-Harish.Sadineni@windriver.com>
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SJ0PR03CA0174.namprd03.prod.outlook.com
+ (2603:10b6:a03:338::29) To SA3PR11MB346485.namprd11.prod.outlook.com
+ (2603:10b6:806:5a4::14)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PN3PPFF42E67540:EE_|PN0P287MB1154:EE_
-X-MS-Office365-Filtering-Correlation-Id: f053293e-45f2-42a1-1652-08df55f2b66f
-X-MS-Exchange-AtpMessageProperties: SA
+X-MS-TrafficTypeDiagnostic: SA3PR11MB346485:EE_|DM3PPF1939049CF:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6fc37c24-352c-4369-d2b5-08df55f9f383
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|52116014|1800799024|376014|366016|23010399003|18002099003|10067099003|261009223027099003|261022105027099003|261021123027099003|261021121427099003|261022075727099003|261022115727099003|261026121527099003|261026140227099003|55112099003|11063799006|5023799004|261028144727099003|56012099006|38350700014|261102123227099003;
-X-Microsoft-Antispam-Message-Info: dLK45lI+m0iK8ITHmNjvn/l1GIwkQR1l/bOtPSjQUZWbq1l8D5u7kPCcXoTdTA2puFWF9LYVyq9iUVYFIAqhditdRLatYQQdj/xAJznxOjFSctfaqzKWb5yf/uPGQMk8jPF1/upOR+d1dozd3zU1GF0Vh3U9WXKJ5ShD5HuqbuSGltsICVca+tykrjs7bPtWkDzLdbuGYIyeS6s8+CPE1NW25pedhFuyhPPm2isem+ZDQ+LDhXgDdOUFq9oC56nG7H1z6uQrNdwHiDNClHklJKRe1e5KQ+ipS9Ec9P2bkj7+D2fFZ9tUuOvizbfH7NoqYnjxNmUgmXw8uwtv64JwLHFVVcqDWwoArIxAhJZs9y4h79BJZxpSsr66iQQwZw5VF7HtGc6o6tFP+EJ+wIvEdSZ2wzMu6UNyHMBZA18/yRiFE2PAKBI8FcSr0IoURjzOOvdvSKkQS1FANZKntdlJJwaD9PViaaHdofg1nCxqzkWD9cpPxoV1suLYu7lzAEb1o5rkOF2IJeRXs1qxtlSEaKxXs77Fdp/pMnksaVPBGljG4ehc5P3LiFHm98wecg5sphjU6EZZ7kJFHzyIbgt7s+d1Bvoj3sVOAqG7puSbmPhGMiPBdFOWgNooKfrtJri/0VLYNc7rw1NYnL2/0YP55nyTCy2ftbQFikPC9dIoJzcxCmU5bxo8+7sbb0V05p3Snu3nVlFoTP9p1vuuf4iCkQ==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(52116014)(1800799024)(376014)(366016)(23010399003)(18002099003)(10067099003)(261009223027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022115727099003)(261026121527099003)(261026140227099003)(55112099003)(11063799006)(5023799004)(261028144727099003)(56012099006)(38350700014)(261102123227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|366016|52116014|1800799024|38350700014|10067099003|261021121427099003|261021123027099003|261102123227099003|261022075727099003|261009223027099003|56012099006|18002099003|22082099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: T3C4ZhabeGQ6bmjjQt0lZZ0Y0xxjlQQphNEfsep5Q11feL4RSU0059ZsSYxQsD86snA2me4Dn55kBSQWE4Qqv7NfeJOpZiC41oexarmS3XRsQOVZj+hA7/ELvSz+9gz+1r7EGKLmusHgMH/l2BFOcQWFvwnwaQUG5w88Imq2W246/0MuegHSIbB0BC1G4Lnc1WQIHH25Q1/d+f10svLBsLAT2HRIV1LRf5dk172wztVtqWvfjawR6bGZUc+WNWn2ZszEv9tasN5/pH5/LtgH3XaBP+Gm4LQH8ckPRMyve4qfEzuQg6YD5fScE4WxP8R045VHOnG5/1NyRAN9Wrk/p2LBS6gVsFaFUKIIuOf3txBb4A1ZuIMVWoiEbpCLDfGihUONyN1tJ+IFDmvz4ePeP5k4Qo7n0woZ17CkEQDUoJyssW77TP8VIzyjceHZTFebeANSJ3Xu+iPgf8xo8rveIFTC50Ssz9k/EEZcgoyrUEuNrF/C37+EI7Ewz6hBkzJhzWOJ9VKhn0uWaRt96A5esA5GTj3fLCB0QcN8YkZevIdTyH+JO2Wmmhkf2MwYRREkziQJ5R8ksjP3Ca7MxDZFFKYUYqk9G7X1dGNj4bISadV1ZKb9DL7L4aCOjuHggBalXuu+B6ym/V9rcCVwUDzyH4xyQ7YU8ktCxMQAehU0I2jcAbUm9c6STYoNKl27ZbTJD8XeHaAQR4qB5GgKbM0CYZp43jZSEkfIr4pIG01wGpw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR11MB346485.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(52116014)(1800799024)(38350700014)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261022075727099003)(261009223027099003)(56012099006)(18002099003)(22082099003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?IKX+cmjtYwSthM/e3JTZs/5xnOnRfAhXxchMVW6PQAH/5HjjnKNGLzA+rpyw?=
- =?us-ascii?Q?a3Bmi4L11VA92c8cgMsHlrQGk9WyHpWnEJ3/p4U7P4dtHT9I4aKQlxKFLxu7?=
- =?us-ascii?Q?LP4rOOwCj9Z+tflm6+cYXmYkYvVSUGAaM5wH5Sj7Ye2fvSQbpoHs9CHIbbOY?=
- =?us-ascii?Q?zTYT8H3X0zJUaeFERBYNdQrgI9qUZoKgikPyQymmAEc0QmgkgxvJoMncmSGb?=
- =?us-ascii?Q?seV6f//hzdT6Re+HLGGpx3lQP849sc9LpmjihQWDC2AQg4L5OTGlvYHAu/V/?=
- =?us-ascii?Q?uUglRd04fcwXQlYFy4xc6wll725DN6xqxNUC3su5IJddZXdwXCpop0jV4OQH?=
- =?us-ascii?Q?0zDj5AI3BTve/IH5uSGq6Szq1JkgpccccgZTPprR4L5kKJDykY+c+AyIiABO?=
- =?us-ascii?Q?gx3qTMMtDChxLrioisj1LZtQh15VxsK4ltb9/tzwzs4ke5BMI8aPO3hrj+bP?=
- =?us-ascii?Q?N5/KYxyfMT/nKHrSwqBmc4T9jcwW6I5Y8n8mg9XGQGkK0vDV88aDRVp0uQIX?=
- =?us-ascii?Q?ik9fcIOpbW/+2cavfSRAkdKab0F+RjxKiQKmMilgHwt7inBY5GA9RvYxdDEK?=
- =?us-ascii?Q?w2OkFeQZPllhqbgzY2Zu3bgyNCi3JQOaxew7dT4E89fcO5FvuBBEScZ5NnZc?=
- =?us-ascii?Q?n5rSbYdk7XegkAJzPAQbsBc4UBCJVyaqnBF66Yd5zjPs8MO+J1AKdK8MiV0/?=
- =?us-ascii?Q?CQnj6lgAPGKPscOrjSenCqjyAP5NeBNa2K8R6pSJ8FrGPZu6Nw/N6DDM0Kj7?=
- =?us-ascii?Q?CM7kD7yBGWH4blMXGzR4FvDCE3+I3e/QAqWEuln/TrEal3N/ZDlaoC7UkYMt?=
- =?us-ascii?Q?YKkyICPtVHym6anvfXDw1njttuMHW+kUy3mXkQpkJKDBpw4LnMN7vwakutNw?=
- =?us-ascii?Q?3jp5a2EYsucjy7OGIKDqDnOibmpV+yQ4Q+0iSFclbh3wGSSm+7u3MMWtCRZO?=
- =?us-ascii?Q?hEeV3r1TdDCYLFs+SUDzBfjHCXDqTFRYA/TsrbM6Owxw+wubNZBpTIBmoRYN?=
- =?us-ascii?Q?QoDdOQ/y3hq+ubU2lkLiLBlrxBTacYJeaTUUQ+spZfr8/mHsOKw7S9IhX/C/?=
- =?us-ascii?Q?yE14839mQr/keZ34lfcGkdkKFIDX0nHA5CTbHs9+8Q1NWw5xGg7FIflWS/Yp?=
- =?us-ascii?Q?31PcmzFY30ZmxrghXxv8W5jRGjhexBIbAxV+24gGGys0Gz+fKkOyeAwBeVJy?=
- =?us-ascii?Q?nxQyg+R1s+lKMPGwqOPdMrTq6tZO6Uo3YMw1KpskryIzp9qSB/P+x98bBvxG?=
- =?us-ascii?Q?uy1gHqnyJfKN2/7j4gOQIsmGaDmZHk60kTxDqocOS0HeG7tUGcCUcYLuYTPE?=
- =?us-ascii?Q?LuaYZKlvYksxWkOd9LTvglG+yguHpM3/aKFft9LL3qN461+Q+6mCIlGsO3U1?=
- =?us-ascii?Q?Uw7DrRe42mytPSftUi7D2B4+a7GguzVmPhP4vbmA5+ucKAk0WlG6cJ/H+8em?=
- =?us-ascii?Q?MjuxuSnvbdnmW+Re8iNVzhfgl342fnLLHVHMOeLlvIKsOC83KS2ddwSj1A0j?=
- =?us-ascii?Q?tw1L2qYntp7K/ARlY8FsU/9aVxmeewwaRMRX54PAG4/bmbLG0QLnnqRoIh4R?=
- =?us-ascii?Q?LiOc932EdjQubahbmrPlGguIRtRYz3zENsaC8ZrJDV4DHuzIDYcGoTaWAHyg?=
- =?us-ascii?Q?ntIU6a2iju1OsuR+hTZRqCjiRqo9be+pDjrVAGgx3of0Al48nca34ZHkb9EF?=
- =?us-ascii?Q?ZR8mzswrxNfX1Py5PjXklW6+P9BjXSbLwDGMpgz8m2L8O9HSGvcctdhROBz8?=
- =?us-ascii?Q?p+uFv9MTGterAxr/1wy18IKDp+elYkY=3D?=
-X-OriginatorOrg: bmwtechworks.in
-X-MS-Exchange-CrossTenant-Network-Message-Id: f053293e-45f2-42a1-1652-08df55f2b66f
-X-MS-Exchange-CrossTenant-AuthSource: PN3PPFF42E67540.INDP287.PROD.OUTLOOK.COM
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?luFesE+2+SunWrnQU4wiZXwkpE3EJkQIVsHviViJOav4OpY52e1I89KR8/aZ?=
+ =?us-ascii?Q?MF9qSkYFJptbCysm1n+HeqGclYuGDpTQKk6vOZ+zOsmrvmhHKMIyIz8fYr2O?=
+ =?us-ascii?Q?6uNdnqxOrUpi0BVB+BZ4wEtgX4nuC9gtB7mawvfqVi4hXH5oTSWAFA7vEWYr?=
+ =?us-ascii?Q?UvjW4tCKDRtXXE8Ea7KLTkQfL+ozanJ3IL3koXCeqLmqWwOmJCdur/QSv54r?=
+ =?us-ascii?Q?jPpLVOiXHWcOpHqxg5lDTP/CovNQqdm5SePne2drWQjHK9h40jSahRF+DSzm?=
+ =?us-ascii?Q?hkPp2x5jKqG1qfjQhzmfXenXZNZMw91x2iVo5R40qHW6QvCC5yRdbuJC29rP?=
+ =?us-ascii?Q?6ZlFWRTTRoWcWORKv+UveifgeAV/QZnOJhhs40BPvKIW/rZx/bGOHZues6Vs?=
+ =?us-ascii?Q?d/uO32EvfD3h0TQ2lFGcD0wCyvBxT91V0yie0vH21W3RSBnRIv16Zg5MIAA0?=
+ =?us-ascii?Q?ZgZrF6m9HSvpjSRT4ywSoIfEtqAdaUECY4irgWiIeUZDcAhRDcyq6SbYZH7d?=
+ =?us-ascii?Q?7ZuOZOpKIYrr8vPZVeSW5miHghPZ84J7IHq8Av8Y8rsrLlxsY3eJi0skJMax?=
+ =?us-ascii?Q?5lDZrSY+K24CsrcWzqDSa6i2HbKiDorg6l4wBAdPmt9LXSCCLvcjpbWEk0nD?=
+ =?us-ascii?Q?x2k5TqnF4TORMefPoyIsNoh2iaszW/o2yDT/JPhjgdoUWqw5teyeqS0DqdqL?=
+ =?us-ascii?Q?NQdAglobuBuBgcQ3d4hBDxshCJSL6VkzDqbvjvzc4mfZxiu3US/5HwUW16Kl?=
+ =?us-ascii?Q?Ux0gXutjygRk3XpiJwgCL4CAFoHxgKV/iOfCAl3YorvPQI7oMI/Lb0eudMmq?=
+ =?us-ascii?Q?GCSePy8eNMcU62cjp/n0+oISFnK0bv5kWXqIlK1Q4YDYc7HHQfun77C1kP0R?=
+ =?us-ascii?Q?T9NJR3x/ysaMhPnFeX6jk1Wak44as3WJ+fZGWJ9EtKmD51mpfL9vFTpthpgT?=
+ =?us-ascii?Q?zS/ait2dTS2Yt6CpsIHlnV4LMa69hr6XQ9uCblfi4WH5amOXfyTNJdfmAxPP?=
+ =?us-ascii?Q?EsnGNRf526pYt7PYxEk8Lbrw1zVpLqjTSGAUQ0FNNw6/CS3Ee06jI0hHBN4l?=
+ =?us-ascii?Q?DMbdP0NatSLNZhmqcCWXdcOdCuAW1DEWuxtjkXelBDkQWC9yw5NBEVNGGKhU?=
+ =?us-ascii?Q?/9ijXaLa3GMizcmBQ1mb5Pm6fVEU6QIOJYgA+jFBQIO2Bf2uUX7MBreyV6Uv?=
+ =?us-ascii?Q?3lBV+W6u9M7O+EMThzfuPfPARt27gHK/+A2KWcMEvhGpwzZd6Xhh7dAxbjXr?=
+ =?us-ascii?Q?yp/8crxsoZ0KR5A445c+Sf4RoJtodRSxrnvnoaw+ZeuHep78cGtj0HU6Xebc?=
+ =?us-ascii?Q?GrreudeeX3xLrIxg/rJo6neMvnBPiZO8TlfWex14sH6dPB3bhtaDmW02n0R+?=
+ =?us-ascii?Q?frGQdOdUexXBZ17BjnEARpAfS0m9WGpkxJWYQ9B8T5RhNHK0RqmY6hIBN79b?=
+ =?us-ascii?Q?UJbl9KsY3zJFaA/pRJmPepBTxWPvjo9LCcifjpASOxdbsxbnuIfadcZdAmzJ?=
+ =?us-ascii?Q?bD7O2xVfMTuKqAtfkHgY9uEY7p3IL7WSPc0NpWVDQ0GAehyHiEJjuo3b5mU5?=
+ =?us-ascii?Q?PbGtRIl9sMqEX6i2zzHwAqttpes0IMWCwJvFVISexcLB1C/edSUebAfcpJtD?=
+ =?us-ascii?Q?Zmx47tDocfG1QKsZ5f5msXvdA6lLOwAu1vhNKkgGR2wAFLVQON34JyinJWC0?=
+ =?us-ascii?Q?TUI33NzwESA6TlIt8ICMaNBhYy/tvQQ5Qh34El15aj1OSjjsDb+MHP5WB5o1?=
+ =?us-ascii?Q?Ez0miE62qRIbIJkInLBRrR92grPBe9w=3D?=
+X-Exchange-RoutingPolicyChecked: ifRJ96V4FNRRQ7ocbA87A2SJmP7yCwDD9+74L4I1MaXKKfBH409OZ3P7jhMZdClS+5ftXTL/2M4B/eD3tPF7OJQArwoNFJgfghOxDItcozdfhY01FQ3NwhmE8yu3O+dNrzXLsvmT8BPDcXJqsPexKLIgRC7Mqlo9/5JS2yOj0magGBIgTH+hyOLJcwv4w0FDSzJBe0qMogBEMrVeczbKw5iQPcKCojTPtn0yQANO7p6fWR5ENaAQpYwEvdAlayeF9gOP9Ix3iAu7J3gFZ0YM8EvtKjAVhWH45O9E7OjfTpB87WfeOoEficb4+TbMMPd+3yB1jMvHVIrvzSZvlOFSPw==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6fc37c24-352c-4369-d2b5-08df55f9f383
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR11MB346485.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 12:48:24.4494
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 13:40:13.1225
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 970fa6fd-1031-4cc6-8c56-488f3c61cd05
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nNdfX2n1poSc2uwnSYUuZD2R9dZDyLAdJa3xn85OHDhI/kHehDh5BBxQ19n4O0FLP3+1GdZtJmHnYrHh5HHq7HIIfLes6uuJ+iP2g+/IVRY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN0P287MB1154
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-CrossTenant-UserPrincipalName: VqRg0nb/cf31IuTaSKuF/ts0Miedi83Cl8AY7qYDYTYl5/pmFD7amw89sMsjMhlL7EOYfqce9OKA0ljklctnE3YKFh5gc62fT2lantxm6KU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PPF1939049CF
+X-Proofpoint-ORIG-GUID: 5QAAxFOJAUGNUskQQgPRXZWilIbVPiLR
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfX+jGl0gPi7hvV
+ x3H410Y0WJ83JqOatF/YxFaDXGgDyvXQVOcpVhEIczJhvQ0vK+KsFKVIW8i6Dh0s5uPhtu9k/Fy
+ qgRt92hSHRqRl8c69BfKBLmVbKvIGerc20YhE4gBhexKWq2ecB5p
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfX1odlxumWzQiT
+ CHixOrr/pSOSnBT3HTyEuMn4p4On6G8Ovpfh+oDZvhMZv3lcXDmodmBQueiRwH6VCcqBrOScQ6u
+ PQnt/6rSMPSuXy3IL4iIrYZJwW/5mYUdSbYcU708zvVT+bQRAkzX3NHMTL3jO7lOYyJ7N/XDXTU
+ iY+gCsXK81bgCdRzpcrsNiGHeNWukoExWVmhoElS+fNwa3vNATn5icXDiXedrlJS8SsFi2NxOIe
+ Q14mfM/3Zle2fY+qkI5JUcYsDoPoSnwHZeh+gLCjNiUt6qCYecV04Ccgdo1P2nGezHW7Sz7sCkG
+ YKAQbKaEMnHpTesSHHVlhLLj/8CquOnOi+yJpZrX8DhUe9yG4fugiqvgpro8nA/tfzTxz6Z1wiL
+ zw5p4kOdh2T2Fhioi22FAB2mw/Sh5cDKpdLUZIecEpxktHtq5pC3Ff8uYnM6YIjhYktlmw7sDuX
+ 4L73KdSqMpllTcLWBbw==
+X-Authority-Analysis: v=2.4 cv=XvZvqlF9 c=1 sm=1 tr=0 ts=6b195a41 cx=c_pps
+ a=eu25Gv8CuaBvrl3+j+Cigg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=iKiJcTA2PjBS6x5JeXcw:22 a=t7CeM3EgAAAA:8
+ a=P-IC7800AAAA:8 a=ag1SF4gXAAAA:8 a=vbqt8YWObaADYMrP3jIA:9
+ a=FdTzh2GWekK77mhwV6Dw:22 a=d3PnA9EDa4IxuAV0gXij:22 a=Yupwre4RP9_Eg_Bd0iYG:22
+X-Proofpoint-GUID: 5QAAxFOJAUGNUskQQgPRXZWilIbVPiLR
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1015 suspectscore=0 phishscore=0 lowpriorityscore=0
+ impostorscore=0 adultscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090051
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 13:14:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252387
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 13:40:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252390
 Content-Type: text/plain; charset="utf-8"
 
-From: AshishKumar Mishra <ashishkumar.mishra@bti.bmwgroup.com>
+From: Harish Sadineni <Harish.Sadineni@windriver.com>
 
-do_generate_vex appends the path of each recipe's CVE JSON file to
-cve-summary-index.txt. The index is deleted by vex_cleanup, which runs
-on bb.event.BuildCompleted, so a build that is killed or interrupted
-(e.g. host shutdown) leaves it behind.
+Fixes [YOCTO #15061]
 
-The next build appends to the stale index, so any recipe whose
-do_generate_vex runs again is listed twice. This causes "Error adding
-the same package <PN> twice" for each repeat and BitBake exits with an
-error, although all tasks succeeded and the images are fine.
+Ensure that cargo build successfully builds the binary for the target by default.
+This test validates whether the default build process produces the expected output
+for the specified target.
 
-Merge each recipe JSON file only once, and skip blank lines
-A repeated path refers to the same, overwritten file, so nothing is lost
-A different file claiming the same package name is still reported
-
-Signed-off-by: AshishKumar Mishra <ashishkumar.mishra@bti.bmwgroup.com>
+Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 482cc0ad714e60adf670b07fdd5bd8b0255ab1f3)
 ---
- meta/classes/vex.bbclass | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ meta/lib/oeqa/sdk/cases/rust.py | 37 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 36 insertions(+), 1 deletion(-)
 
-diff --git a/meta/classes/vex.bbclass b/meta/classes/vex.bbclass
-index b4f78a5d49..c5110fe6e5 100644
---- a/meta/classes/vex.bbclass
-+++ b/meta/classes/vex.bbclass
-@@ -86,13 +86,20 @@ def generate_json_report(d, out_path, link_path):
-         bb.note("Generating JSON CVE summary")
-         index_file =3D d.getVar("CVE_CHECK_SUMMARY_INDEX_PATH")
-         summary =3D {"version":"1", "package": []}
--        with open(index_file) as f:
--            filename =3D f.readline()
--            while filename:
--                with open(filename.rstrip()) as j:
--                    data =3D json.load(j)
--                    cve_check_merge_jsons(summary, data)
--                filename =3D f.readline()
+diff --git a/meta/lib/oeqa/sdk/cases/rust.py b/meta/lib/oeqa/sdk/cases/rust.py
+index 4b115bebf5..b4a8a1b671 100644
+--- a/meta/lib/oeqa/sdk/cases/rust.py
++++ b/meta/lib/oeqa/sdk/cases/rust.py
+@@ -7,6 +7,10 @@
+ import os
+ import shutil
+ import unittest
++import json
++import subprocess
++import re
 +
-+        # The index lists one CVE fragment file per line and is append-onl=
-y.
-+        # After an interrupted build the same fragment can be listed more
-+        # than once, so merge each fragment only once.
-+        merged_fragments =3D set()
-+        with open(index_file) as index:
-+            for line in index:
-+                fragment_path =3D line.rstrip()
-+                if not fragment_path or fragment_path in merged_fragments:
-+                    continue
-+                merged_fragments.add(fragment_path)
+ 
+ from oeqa.sdk.case import OESDKTestCase
+ 
+@@ -32,8 +36,39 @@ class RustCompileTest(OESDKTestCase):
+ 
+     def test_cargo_build(self):
+         self._run('cd %s/hello; cargo add zstd' % (self.tc.sdk_dir))
+-        self._run('cd %s/hello; cargo build' % self.tc.sdk_dir)
++        result_env = self._run("echo $CARGO_BUILD_TARGET")
++        rust_target_sys = result_env.strip()
++        result = self._run(
++            "cd %s/hello; cargo build --message-format=json-render-diagnostics"
++            % self.tc.sdk_dir
++        )
 +
-+                with open(fragment_path) as fragment:
-+                    cve_check_merge_jsons(summary, json.load(fragment))
-=20
-         summary["package"].sort(key=3Dlambda d: d['name'])
-=20
---=20
-2.43.0
++        executable_path = None
++        for line in result.splitlines():
++            try:
++                msg = json.loads(line)
++            except json.JSONDecodeError:
++                continue
++
++            # Cargo emits multiple JSON messages; we want the executable
++            if isinstance(msg, dict) and msg.get("executable"):
++                executable_path = msg["executable"]
++
++        parts = executable_path.split(os.sep)
++        target_index = parts.index("target")
++        path_component = parts[target_index + 1]
++        if path_component in ("debug", "release"):
++            file_output = subprocess.check_output(["file", executable_path]).decode().strip()
++            match = re.search(r"/sysroots/([^/]+)/lib/", file_output)
++            target_triple = match.group(1) if match else None
++        else:
++            target_triple = path_component
+ 
++        self.assertTrue(
++            rust_target_sys == target_triple,
++            f"Cargo built natively for the nativesdk host instead of '{rust_target_sys}.\n"
++            f"Cargo build needs to build for target by default not nativesdk_host"
++        )
+ class RustHostCompileTest(OESDKTestCase):
+     td_vars = ['MACHINE', 'SDK_SYS']
+ 
+-- 
+2.49.0
 
