@@ -1,52 +1,52 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8414.1796855598189892277
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8415.1796855598714089008
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:33:18 -0800
+ Wed, 09 Dec 2026 14:33:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=Nyqo/1NG;
- spf=pass (domain: smile.fr, ip: 209.85.128.48, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso378545e9.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:17 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=V/u1xfrS;
+ spf=pass (domain: smile.fr, ip: 209.85.128.49, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so14011285e9.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=smile.fr; s=google2; t=1796855597; x=1797460397; darn=lists.openembedded.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IEfl0oQqJXrfzuZ2pH/nPxF1NEf8iZCmL381SzYxPJA=;
-        b=Nyqo/1NGnwicFj7KhGCi0u/wVQJy2w+5m8YUvUjqbM7vaQHQ1TnhvHMQCuke3LqPcj
-         hyR+x2hjUdRub01pNEs/cBfimOLohAWKBmbeHheAse6kMAHMtvhBZgy1mFObg1o7xe1x
-         lQydwvEu6ZM5pWpvFy2J78ZHwQ2/BJqCLas9d5cFnJDZWrNciyuz/uCw+gqTTtAybRRk
-         fznEs7YDWc4xWP2UOCLWIJ8RyPJmE+q3h2MqBVBf2+9UIwcFtf3DhEvKj9mr//8JHEWv
-         p2nDNkLNmJzdUkpUidHUOPXvBM8KwWy3Yy+w+h+3ZGvQQGY69CkCRfeOfcNc+HX+0AZn
-         ARRA==
+        bh=fh90w8mNTmJAMvXiSUfFQqSllcsAsD2IsRt+ZFUQBQs=;
+        b=V/u1xfrSWbV7HzYlprvwlDqEIb9sNtbTcqXPX7ckQkRb0wgTnuUEdKodns3SYz6iT2
+         x0OI3T9ZYWBPKq0j4gu1pMR6VkH264U+p2FubRqe4kQiZqtkb+AEWZCI4xKLRiexuzL5
+         OG05G17j0nPYvn4dR9H6YLCZLRq5cEZNcgRGJPSVSuTPWrqlZTSIhaD+imF1wzJ4pDdW
+         TZyWe/wbW+ihyx56ubhoUNjNypad2voZ38zmpVnZB246qlwL20F/CGIvQaaiDFSXKZlE
+         zWldxoiAnmb/dDHdVaZzSIRlpHjnqQ8sbpKymnjFNTgmnmnEWkP/i2GnqYRDfX3ZuqDc
+         OrWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796855597; x=1797460397;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IEfl0oQqJXrfzuZ2pH/nPxF1NEf8iZCmL381SzYxPJA=;
-        b=qku90BUBXIcCwQ8EHWRFRnHKDkTsR5dWUDmYJmKO4TJoqF4tLqFoVKkai0+GiH5NiI
-         1wBlAsXKsgeSNNusLjJ17MtKcs1VkAaBoG/hSITQ8Yhg9sp1JdIpWZOJWEysKeqdUIu0
-         yBLd0ZPNvzk0eP5rIIMw7PMnlFQdqyXEOsTgAYfSLZEktywLv2RGQck5/ei8CNij3tvp
-         NQYCr0Wwotw9p4ymIR44j5cdo/O9rNlvC0EasS1bpiXEgN4wcXbQctEUExSaEi6Y3cXf
-         5cgwbANyc/sKfVeVMfAhfDNA3lVHalNYZC3K9Hx6CugyKpn+KWdTSFn+eb0v1xdzmK91
-         oDIQ==
-X-Gm-Message-State: APuU4Z8QbwUrczx8kIxbbtuzInZuvZ66TTtXBbxNZ0j0CxkLtLc2ksvj
-	8ziHBTRMgBBRrBqIjLeZrU4aINndPtlVApt/oBTOud6OjdtQhqPcZV/+bFXJcD5Zr5+3iNDJ+So
-	H3CZNl4U=
-X-Gm-Gg: AZFdTZeRJ/VcXdFDa0s1QKRjP3iPZYTM0cQ6IaUQMRtdatWXJ5ZHWruuClK7YoOVvrO
-	HZNsPpU8lv4vfNNbEujXs5EQQSOCpbywuP4v3IPggdU1XkSMtOk5CoxNTQ3UdRu8nh84iAlUS45
-	X5iMZ4HZQuaBCko6zW0UnK/c2CHOwSFlHk93W5Dph4NwMCZAmjjKuttROxo55cy2g3UFEdubngu
-	uqcYa3d3h1yFjhHW3U/3Ac0mlv89xZlBBxveWY9mWyfRaPg5oaZrcYHzrXQpxolK8s1hS9MSZ6q
-	/QgEnlpxGObNaAPzY3Gycj4Z/Yel0wqQuT23NoQpFnCBLTUL0P+pOEjXx30ndsxXgRGw0/VaaYh
-	2uv8Y59e3Y7XCnY65ZHz71yIuCyX3ZJK9N2v8ZkEyzGILvsJb+JcJAIZNYkXsY2XtcJ3spT8pC0
-	P0ogxi35GeDEisMiPcRPgVWPp4C685ScyZwGlxOqfFA5O86gNuaTFDPmVyQPXDLHNFZp3WrwMB9
-	TtmTHNr7xnXPXElhLod2RjtM9lkgWRm12VVnMs2bzPgIvmA/mrGpevZaE6Jl1z4aqffXRIkS25X
-	xv/stLPmAz33qPANoBZVfdTE3RzffXDFUDCi/RJF0J5kyTHoEu8QsrWTStplPc8zK6SMbW0b2Zb
-	Bhdf5oSslJP2n4F9j9/78WCjxLtJE
-X-Received: by 2002:a05:600c:8b09:b0:4a1:fbd2:f689 with SMTP id 5b1f17b1804b1-4bc151a32d1mr25296755e9.7.1796855596695;
-        Wed, 09 Dec 2026 14:33:16 -0800 (PST)
+        bh=fh90w8mNTmJAMvXiSUfFQqSllcsAsD2IsRt+ZFUQBQs=;
+        b=jYOVL1qjlhy7GfwVKI8XT6SfrHSRt4M++rKxnqn8ewK2697el+oPRuqQhPJ+MGkSiM
+         uX0sFkKJ7xVnOYqziCrdl/KDoMt/ux7NRd3zWxtaAg8gstxIjb4o0Xkj5MO7akQNjmTJ
+         cxxAd50SqzEjqfI5Ff9QS3GmgvWgzKsu7BomMXNdf7jt2u8NCrFVUw+Xf1idvz8yeFW5
+         iyL0soUI+kjTyv1Xitza/rvvP7Wp8K9Ib+WXpcA3+b9JST7aVPinyaH98+JdYaoUS0HB
+         YpV1V4lIv73BPbrM0X1sVXqiwUWzGVWC2DziyLqkarPDBq1kfJfB6Gbs0H8UqWN6RCaf
+         W1Ng==
+X-Gm-Message-State: APuU4Z+FIaprb6+PhU2MZm/544y8nxlTpbrhTBWK52pcudGKsh0GdL6L
+	zOg1uSvAWPFn801H76vQnoWETliKj7wKkhWDb99qM8TfVWbR44UNHJJ4x31EIRJpxLpoyYlOw/s
+	jmuylL0c=
+X-Gm-Gg: AZFdTZdQEmLJs1GAIS5pJXw3SII2fTFHo8fWx+iZt0SqWvgBksQoG00sqSL/53y/Aml
+	pw+LLn04ZCCSw20YS6rh7D4bIl17KPlMMcAYshbMYuIuqgmlV9RpvVCP/yTYrDCEUA8ga6sBwRj
+	nRMcinbamCBEAfbCh06sfZ2bt30S+MHrA3E0QTTHEkeWVbO4cvhgZ18UHx5gS4SnTI/YefqPY2X
+	S3nCY8VjtTBqmA6GLHrjpNYgHT0B2xxIYHrLGqDA1kwmnt0QJ6e1TmdKADqWrqB3y0un7pY33Wh
+	pcoqCZusn4TdiYr4nBEaFQeHKR7zoXUkmoIiQxWLNqLb4GUkQBTy1RM4k8D5cwGL8MZF0xseYa1
+	yrx5ncq7mfBge3JXWgk4HTXivl5POZ5QtVDvRriPI9F0f+MPbXxhFZeEQcJcwq5RYx0i28mLWVq
+	WwNl+bB1DGWM/A9pz75caFRZOHaKddu4zu96Y7Vo2d+Nodkbmiicpmrin6TpHRxb343K/VWRoRj
+	dzPVl/Lm38ZTedRbgJLDMtZcwPMWJFYBtRuplL/R5+uO4FhLGCPkNJBuQcJWRlPu2rIvFW4r5O5
+	3scyY5jv9vVCtQOQXGcEab3vcRUzPsstcVCPd4U4B7tq87j1wGazNfuSVItZHQwNgsVhKf4eZhH
+	D9MXdqABKQ8TnvJawKejezz/QhuEU
+X-Received: by 2002:a05:600c:3e85:b0:4bb:872a:f500 with SMTP id 5b1f17b1804b1-4bc0ecd635cmr71660515e9.3.1796855597135;
+        Wed, 09 Dec 2026 14:33:17 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.33.16
@@ -55,9 +55,9 @@ Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wan
         Wed, 09 Dec 2026 14:33:16 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 72/76] gcc: Fix for CVE-2026-114691
-Date: Wed,  9 Dec 2026 23:32:13 +0100
-Message-ID: <d201561ab001886a85a57d671e3a5a593e7521ab.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 73/76] gcc: Fix for CVE-2026-115455
+Date: Wed,  9 Dec 2026 23:32:14 +0100
+Message-ID: <c52f70b62b445c5b2c7c83479b486c03c2bff623.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -65,355 +65,194 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252478
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252479
 Content-Type: text/plain; charset="utf-8"
 
 From: Harish Sadineni <Harish.Sadineni@windriver.com>
 
-libstdc++: Fix overflow in std::vector<bool> constructors (CVE-2026-114691)
+libstdc++: Fix stack corruption in std::bitset stream extraction [PR124370]
 
-Some std::vector<bool> constructors pass a user-provided size (or a
-distance derived from user-provided range) to the _S_nword function
-which does addition to find the number of words (of type unsigned long)
-that are needed for that number of bits. If the size is close to
-SIZE_MAX the addition wraps to zero and the number of words needed is
-incorrect.
+The __builtin_alloca argument didn't account for the size or alignment
+of wide characters.
+Replace __builtin_alloca with an array _CharT[small ? N : 1] which is
+used for small, or a heap allocation otherwise.
 
-This adds a new function for initializing from user-provided sizes which
-checks against max_size() so that out-of-range values are rejected
-before any call to _S_nword.
-
-The new function rejects negative values as well as large ones. For an
-invalid range the result of ranges::distance or std::distance could be a
-very large negative value that would become smaller than max_size() when
-converted to size_t. This detects some invalid inputs (last before
-first) at minimal cost.
-
-References:
-https://nvd.nist.gov/vuln/detail/cve-2026-114691
-https://gcc.gnu.org/cgit/gcc/patch/?id=2ab9ded76e8714b1654260ac68a815c20567cc09
+Refrences:
+https://nvd.nist.gov/vuln/detail/cve-2026-115455
+https://gcc.gnu.org/cgit/gcc/patch/?id=5d419c69ce2e6b86d7da75f18736904885674219
 
 Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 60210522ac5ed96edc3d62f206b94c9028819034)
+(cherry picked from commit e676909ba52071783279a49afa407ccf35ce14e5)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
  meta/recipes-devtools/gcc/gcc-16.2.inc        |   1 +
- .../gcc/gcc/0028-CVE-2026-114691.patch        | 296 ++++++++++++++++++
- 2 files changed, 297 insertions(+)
- create mode 100644 meta/recipes-devtools/gcc/gcc/0028-CVE-2026-114691.patch
+ .../gcc/gcc/0029-CVE-2026-115455.patch        | 147 ++++++++++++++++++
+ 2 files changed, 148 insertions(+)
+ create mode 100644 meta/recipes-devtools/gcc/gcc/0029-CVE-2026-115455.patch
 
 diff --git a/meta/recipes-devtools/gcc/gcc-16.2.inc b/meta/recipes-devtools/gcc/gcc-16.2.inc
-index 58becd62fae..2575f06a36f 100644
+index 2575f06a36f..a1d25925420 100644
 --- a/meta/recipes-devtools/gcc/gcc-16.2.inc
 +++ b/meta/recipes-devtools/gcc/gcc-16.2.inc
-@@ -77,6 +77,7 @@ SRC_URI = "${BASEURI} \
- 	   file://0026-CVE-2026-102010.patch \
+@@ -78,6 +78,7 @@ SRC_URI = "${BASEURI} \
  	   file://0027-CVE-2026-125709.patch \
  	   file://0027-CVE-2026-115456.patch \
-+	   file://0028-CVE-2026-114691.patch \
+ 	   file://0028-CVE-2026-114691.patch \
++	   file://0029-CVE-2026-115455.patch \
  "
  
  UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-diff --git a/meta/recipes-devtools/gcc/gcc/0028-CVE-2026-114691.patch b/meta/recipes-devtools/gcc/gcc/0028-CVE-2026-114691.patch
+diff --git a/meta/recipes-devtools/gcc/gcc/0029-CVE-2026-115455.patch b/meta/recipes-devtools/gcc/gcc/0029-CVE-2026-115455.patch
 new file mode 100644
-index 00000000000..12d3dcc4b2b
+index 00000000000..f2e56208bc2
 --- /dev/null
-+++ b/meta/recipes-devtools/gcc/gcc/0028-CVE-2026-114691.patch
-@@ -0,0 +1,296 @@
-+From 2ab9ded76e8714b1654260ac68a815c20567cc09 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-devtools/gcc/gcc/0029-CVE-2026-115455.patch
+@@ -0,0 +1,147 @@
++From 5d419c69ce2e6b86d7da75f18736904885674219 Mon Sep 17 00:00:00 2001
 +From: Jonathan Wakely <jwakely@redhat.com>
-+Date: Mon, 26 Oct 2026 17:21:01 +0000
-+Subject: [PATCH] libstdc++: Fix overflow in std::vector<bool> constructors
-+ (CVE-2026-114691)
++Date: Thu, 1 Oct 2026 22:50:13 +0100
++Subject: [PATCH] libstdc++: Fix stack corruption in std::bitset stream
++ extraction [PR124370]
 +MIME-Version: 1.0
 +Content-Type: text/plain; charset=UTF-8
 +Content-Transfer-Encoding: 8bit
 +
-+Some std::vector<bool> constructors pass a user-provided size (or a
-+distance derived from user-provided range) to the _S_nword function
-+which does addition to find the number of words (of type unsigned long)
-+that are needed for that number of bits. If the size is close to
-+SIZE_MAX the addition wraps to zero and the number of words needed is
-+incorrect.
-+
-+This adds a new function for initializing from user-provided sizes which
-+checks against max_size() so that out-of-range values are rejected
-+before any call to _S_nword.
-+
-+The new function rejects negative values as well as large ones. For an
-+invalid range the result of ranges::distance or std::distance could be a
-+very large negative value that would become smaller than max_size() when
-+converted to size_t. This detects some invalid inputs (last before
-+first) at minimal cost.
++The __builtin_alloca argument didn't account for the size or alignment
++of wide characters.
++Replace __builtin_alloca with an array _CharT[small ? N : 1] which is
++used for small, or a heap allocation otherwise.
 +
 +libstdc++-v3/ChangeLog:
 +
-+	* include/bits/stl_bvector.h (_M_check_and_initialize): New
-+	function.
-+	(vector(size_type, const bool&, const allocator_type&))
-+	(vector(from_range_t, R&&, const Alloc&))
-+	(_M_initialize_dispatch, _M_initialize_range): Use new function
-+	instead of _M_initialize.
-+	(_M_initialize): Add debug assertion.
-+	* testsuite/23_containers/vector/bool/prX.cc: New test.
++	PR libstdc++/124370
++	* include/std/bitset (operator>>): Use array inside _Buffer
++	instead of __builtin_alloca.
++	* testsuite/20_util/bitset/io/input.cc: Suppress pedwarn about
++	C++14 binary literal.
++	* testsuite/20_util/bitset/io/wchar_t.cc: New test.
 +
-+CVE: CVE-2026-114691
-+
-+Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=2ab9ded76e8714b1654260ac68a815c20567cc09]
++CVE: CVE-2026-115455
++Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/patch/?id=5d419c69ce2e6b86d7da75f18736904885674219]
 +
 +Reviewed-by: Tomasz Kamiński <tkaminsk@redhat.com>
 +Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
-+(cherry picked from commit 2fd8866591b5aea7098835f80ab7e176382175ae)
 +---
-+ libstdc++-v3/include/bits/stl_bvector.h       |  24 ++-
-+ .../23_containers/vector/bool/prX.cc          | 160 ++++++++++++++++++
-+ 2 files changed, 179 insertions(+), 5 deletions(-)
-+ create mode 100644 libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
++ libstdc++-v3/include/std/bitset               | 31 ++++++++-------
++ .../testsuite/20_util/bitset/io/input.cc      |  2 +
++ .../testsuite/20_util/bitset/io/wchar_t.cc    | 39 +++++++++++++++++++
++ 3 files changed, 57 insertions(+), 15 deletions(-)
++ create mode 100644 libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
 +
-+diff --git a/libstdc++-v3/include/bits/stl_bvector.h b/libstdc++-v3/include/bits/stl_bvector.h
-+index f190d1be5ce..24e5e7bf042 100644
-+--- a/libstdc++-v3/include/bits/stl_bvector.h
-++++ b/libstdc++-v3/include/bits/stl_bvector.h
-+@@ -715,6 +715,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+       { _M_impl._M_move_data(std::move(__x._M_impl)); }
-+ #endif
++diff --git a/libstdc++-v3/include/std/bitset b/libstdc++-v3/include/std/bitset
++index d581606e7dd..469c8da9ece 100644
++--- a/libstdc++-v3/include/std/bitset
+++++ b/libstdc++-v3/include/std/bitset
++@@ -1705,30 +1705,31 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
++       typedef std::basic_istream<_CharT, _Traits>  __istream_type;
++       typedef typename __istream_type::ios_base    __ios_base;
 + 
-++      // Caller must ensure the addition won't overflow.
-+       _GLIBCXX_CONSTEXPR
-+       static size_t
-+       _S_nword(size_t __n)
-+@@ -811,7 +812,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ #endif
-+       : _Base(__a)
-+       {
-+-	_M_initialize(__n);
-++	_M_check_and_initialize(__n);
-+ 	_M_initialize_value(__value);
-+       }
-+ 
-+@@ -909,7 +910,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	{
-+ 	  if constexpr (ranges::forward_range<_Rg> || ranges::sized_range<_Rg>)
-+ 	    {
-+-	      _M_initialize(size_type(ranges::distance(__rg)));
-++	      _M_check_and_initialize(ranges::distance(__rg));
-+ 	      ranges::copy(__rg, begin());
-+ 	    }
-+ 	  else
-+@@ -1553,6 +1554,9 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+       void
-+       _M_initialize(size_type __n)
-+       {
-++	// Caller must ensure this, to avoid overflow in _S_nword.
-++	_GLIBCXX_DEBUG_ASSERT(__n <= (size_t)-_S_word_bit);
++-#pragma GCC diagnostic push
++-#pragma GCC diagnostic ignored "-Wc++17-extensions" // if constexpr
+++      static const bool __use_local = _Nb * sizeof(_CharT) <= 256;
 ++
-+ 	if (__n)
-+ 	  {
-+ 	    _Bit_pointer __q = this->_M_allocate(__n);
-+@@ -1563,6 +1567,17 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	  }
-+       }
-+ 
-++      template<typename _SizeT>
-++	_GLIBCXX20_CONSTEXPR
-++	void
-++	_M_check_and_initialize(_SizeT __n)
++       struct _Buffer
++       {
++-	static _GLIBCXX_CONSTEXPR bool _S_use_alloca() { return _Nb <= 256; }
++-
++-	explicit _Buffer(_CharT* __p) : _M_ptr(__p) { }
+++#pragma GCC diagnostic push
+++#pragma GCC diagnostic ignored "-Wc++17-extensions" // if constexpr
+++	_Buffer() : _M_ptr(_M_local)
 ++	{
-++	  if (__n > max_size() || __n < 0)
-++	    __throw_length_error(
-++	      __N("Cannot create std::vector<bool> larger than max_size()"));
-++	  _M_initialize(static_cast<size_type>(__n));
+++	  if _GLIBCXX_CONSTEXPR (!__use_local)
+++	    _M_ptr = new _CharT[_Nb];
 ++	}
++ 
++ 	~_Buffer()
++ 	{
++-	  if _GLIBCXX_CONSTEXPR (!_S_use_alloca())
+++	  if _GLIBCXX_CONSTEXPR (!__use_local)
++ 	    delete[] _M_ptr;
++ 	}
++-
++-	_CharT* const _M_ptr;
++-      };
++-      _CharT* __ptr;
++-      if _GLIBCXX_CONSTEXPR (_Buffer::_S_use_alloca())
++-	__ptr = (_CharT*)__builtin_alloca(_Nb);
++-      else
++-	__ptr = new _CharT[_Nb];
++-      const _Buffer __buf(__ptr);
++ #pragma GCC diagnostic pop
++ 
+++	_CharT* _M_ptr;
+++	_CharT _M_local[__use_local && _Nb != 0 ? _Nb : 1];
+++      } __buf;
 ++
-+       _GLIBCXX20_CONSTEXPR
-+       void
-+       _M_initialize_value(bool __x) _GLIBCXX_NOEXCEPT
-+@@ -1588,7 +1603,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	void
-+ 	_M_initialize_dispatch(_Integer __n, _Integer __x, __true_type)
-+ 	{
-+-	  _M_initialize(static_cast<size_type>(__n));
-++	  _M_check_and_initialize(static_cast<size_type>(__n));
-+ 	  _M_initialize_value(__x);
-+ 	}
+++      _CharT* __ptr = __buf._M_ptr;
+++
++       // _GLIBCXX_RESOLVE_LIB_DEFECTS
++       // 303. Bitset input operator underspecified
++       const char_type __zero = __is.widen('0');
++diff --git a/libstdc++-v3/testsuite/20_util/bitset/io/input.cc b/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
++index b0e301a42b1..a01e48cf284 100644
++--- a/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
+++++ b/libstdc++-v3/testsuite/20_util/bitset/io/input.cc
++@@ -42,6 +42,8 @@ void test01()
++   VERIFY( ss.rdstate() == ios_base::goodbit ); // LWG 3199
++ }
 + 
-+@@ -1616,8 +1631,7 @@ _GLIBCXX_BEGIN_NAMESPACE_CONTAINER
-+ 	_M_initialize_range(_ForwardIterator __first, _ForwardIterator __last,
-+ 			    std::forward_iterator_tag)
-+ 	{
-+-	  const size_type __n = std::distance(__first, __last);
-+-	  _M_initialize(__n);
-++	  _M_check_and_initialize(std::distance(__first, __last));
-+ 	  std::copy(__first, __last, begin());
-+ 	}
-+ 
-+diff --git a/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc b/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
+++#pragma GCC diagnostic ignored "-Wc++14-extensions" // 0b literals
+++
++ void
++ test02()
++ {
++diff --git a/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc b/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
 +new file mode 100644
-+index 00000000000..bc97b9bfde5
++index 00000000000..6c7c496daa1
 +--- /dev/null
-++++ b/libstdc++-v3/testsuite/23_containers/vector/bool/prX.cc
-+@@ -0,0 +1,160 @@
+++++ b/libstdc++-v3/testsuite/20_util/bitset/io/wchar_t.cc
++@@ -0,0 +1,39 @@
 ++// { dg-do run }
 ++
-++#include <vector>
-++#include <ranges>
-++#include <stdexcept>
+++// C++98 23.3.5.3 bitset operators
+++
+++#include <bitset>
+++#include <sstream>
 ++#include <testsuite_hooks.h>
 ++
-++static void
-++test_n_element_ctor()
+++#pragma GCC diagnostic ignored "-Wc++14-extensions" // 0b literals
+++
+++// Bug 124370 - Out-of-bounds write for wistream >> bitset
+++void
+++test_pr124370()
 ++{
-++  try {
-++    std::vector<bool> v(-15, true);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
+++  std::wistringstream input(L"10011011001101");
+++  std::bitset<10> b;
+++  input >> b;
+++  VERIFY( b == std::bitset<10>(0b1001101100) );
 ++}
 ++
-++static void
-++test_n_element_ctor_dispatch()
+++// Round-trip through a wide stream.
+++template<int N>
+++void
+++test_round_trip()
 ++{
-++  try {
-++    std::vector<bool> v(-15, 1); // in C++98 this calls vector(Iter, Iter) ctor
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++}
-++
-++// A Cpp17RandomAccessIterator for which std::distance always returns an
-++// impossibly large distance. This implements the Cpp17RandomAccessIterator
-++// API but doesn't meet the semantic requirements.
-++// For the test below, all that matters is that the huge value from
-++// std::distance(first, last) causes std::length_error to be thrown.
-++struct FakeIterator
-++{
-++  typedef std::random_access_iterator_tag iterator_category;
-++  typedef bool value_type;
-++  typedef std::size_t difference_type; // should be a signed type
-++  typedef const bool* pointer;
-++  typedef const bool& reference;
-++
-++  FakeIterator() : val(true) { }
-++
-++  reference operator*() const { return val; }
-++  pointer   operator->() const { return &val; }
-++  reference operator[](difference_type) const { return val; }
-++
-++  FakeIterator& operator++() { return *this; }
-++  FakeIterator  operator++(int) { return *this; }
-++  FakeIterator& operator--() { return *this; }
-++  FakeIterator  operator--(int) { return *this; }
-++
-++  FakeIterator& operator+=(difference_type) { return *this; }
-++  FakeIterator& operator-=(difference_type) { return *this; }
-++
-++  FakeIterator operator+(difference_type) const { return *this; }
-++  FakeIterator operator-(difference_type) const { return *this; }
-++
-++  friend FakeIterator operator+(difference_type, FakeIterator i) { return i; }
-++
-++  // Return an impossibly large distance
-++  difference_type operator-(FakeIterator) const { return (std::size_t)-8; }
-++
-++  // These are meaningless results but not actually used by this test.
-++  bool operator==(const FakeIterator&) const { return false; }
-++  bool operator!=(const FakeIterator&) const { return true; }
-++  bool operator<(const FakeIterator&) const { return true; }
-++  bool operator>(const FakeIterator&) const { return false; }
-++  bool operator<=(const FakeIterator&) const { return true; }
-++  bool operator>=(const FakeIterator&) const { return false; }
-++
-++private:
-++  bool val;
-++};
-++
-++#ifdef __cpp_lib_ranges
-++// Wraps a std::random_access_iterator as a Cpp17RandomAccessIterator
-++// except for having an integer-like class type as difference_type.
-++// This one is _almost_ a real Cpp17RandomAccessIterator, except for the
-++// difference_type. Again, we only care that the huge distance is
-++// detected and std::length_error is thrown.
-++class Iterator
-++{
-++  using View = std::ranges::iota_view<std::size_t, std::size_t>;
-++  using ViewIter = std::ranges::iterator_t<View>;
-++
-++public:
-++  using iterator_category = std::random_access_iterator_tag;
-++  using value_type = bool;
-++  using difference_type = std::iter_difference_t<ViewIter>;
-++
-++  Iterator() = default;
-++
-++  explicit Iterator(ViewIter iter) : iter(iter) { }
-++
-++  const bool& operator*() const { return val; }
-++  const bool* operator->() const { return &val; }
-++  const bool& operator[](difference_type n) const { return *(*this + n); }
-++
-++  Iterator& operator++() { ++iter; return *this; }
-++  Iterator  operator++(int) { return Iterator(iter++); }
-++  Iterator& operator--() { --iter; return *this; }
-++  Iterator  operator--(int) { return Iterator(iter--); }
-++
-++  Iterator& operator+=(difference_type n) { iter += n; return *this; }
-++  Iterator& operator-=(difference_type n) { iter -= n; return *this; }
-++
-++  Iterator operator+(difference_type n) const { return Iterator(iter + n); }
-++  Iterator operator-(difference_type n) const { return Iterator(iter - n); }
-++
-++  friend Iterator operator+(difference_type n, Iterator i) { return i + n; }
-++  difference_type operator-(Iterator i) const { return iter - i.iter; }
-++
-++  bool operator==(const Iterator& i) const { return iter == i.iter; }
-++  auto operator<=>(const Iterator& i) const { return iter <=> i.iter; }
-++
-++private:
-++  ViewIter iter = ViewIter();
-++  bool val = true;
-++};
-++
-++static_assert( std::random_access_iterator<Iterator> );
-++#endif
-++
-++static void
-++test_range_ctors()
-++{
-++  try {
-++    FakeIterator x;
-++    std::vector<bool> v(x, x);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++
-++#ifdef __cpp_lib_ranges
-++  const std::size_t min = 0, max = -8;
-++  auto i = std::views::iota(min, max);
-++  try {
-++    Iterator first(std::ranges::begin(i));
-++    Iterator last(std::ranges::end(i));
-++    std::vector<bool> v(first, last);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++
-++#ifdef __cpp_lib_containers_ranges
-++  try {
-++    std::vector<bool> v(std::from_range, i);
-++    VERIFY(false);
-++  } catch (const std::length_error&) {
-++  }
-++#endif
-++#endif
+++  std::bitset<N> a(0b100110110011010101101010), b;
+++  std::wstringstream ss;
+++  ss << a;
+++  ss >> b;
+++  VERIFY( b == a );
 ++}
 ++
 ++int main()
 ++{
-++  test_n_element_ctor();
-++  test_n_element_ctor_dispatch();
-++  test_range_ctors();
+++  test_pr124370();
+++  test_round_trip<0>();
+++  test_round_trip<24>();
+++  test_round_trip<1024>();
 ++}
 +-- 
 +2.49.0
