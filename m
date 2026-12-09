@@ -1,50 +1,50 @@
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8376.1796855568036027258
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8377.1796855568418051670
  for <openembedded-core@lists.openembedded.org>;
  Wed, 09 Dec 2026 14:32:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=bigZIk2+;
- spf=pass (domain: smile.fr, ip: 209.85.128.45, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso14511525e9.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:47 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=fWwpzlyP;
+ spf=pass (domain: smile.fr, ip: 209.85.128.46, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so9838715e9.0
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855566; x=1797460366; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855567; x=1797460367; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=8+qN6Hb8HP1VY2lNi2UjXHZV5WirapPJQzrNwRMkhF8=;
-        b=bigZIk2+d5sqGbQJFNX1Z6J9UDqvdFKaOMWEvo9NpLf70dA7+D5Pga7PvOnFa3EDE7
-         /nnUkVP7QLFry49AZwvpfe5HxKHaKdywyC/mYHKMx3hG7NzxEWAw+DlIQutmvn9MHa/J
-         Nx2w6g4aV6qclPmlza5PIWdUtxqN/FJ+UZDSWLb9ay2ZzA2L70FvOn0dnNtbvCSck06B
-         wvudGhTeCm8Q769iyyBx/q5k/l5nsH1znqcAF52q91zdgs4zDBS1xL5KbbzAEKlaquhf
-         SwCC+w5eeNyag8E2OGFyj50k14B0ZDqxRhPiUtmzSVKqU3Tq4O0aMMXLwFBnklQEUX5C
-         XSFg==
+        bh=KsB3FjRmG3TkMi2k6eelIs/hnBE56irkZjyk/udbyx8=;
+        b=fWwpzlyPUnrrjOdLoPLofOMSND29ETmnWyigOqe6bh4K2vKmP4NagBmXuPAWkajbO+
+         Ce9vZAEAdMn0bJBd+6gplZqc/rXcuvhEjXz9+UCSnqoj0l3ju17OaaRU89d+xgw0h6ca
+         XdZfdM8ncJlzeRDkHoMx3nP+U7+EH+Yc5V3CFQTnlyvBvAUexkycPX7vUsg6lKMlv9SX
+         F68vORILONSdgMT2KdURCMAXbTJpdeyEvzvZVeiAxvk+EMAhtd3a6X5/9IjIYoZlwIgl
+         DkmzCUtFQE5c270kUgjX5B5oeypRvPBM2DM2MTDpsp73PzolX1xOjsCJmNEitycQ3OPO
+         ny9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855566; x=1797460366;
+        d=1e100.net; s=20260707; t=1796855567; x=1797460367;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=8+qN6Hb8HP1VY2lNi2UjXHZV5WirapPJQzrNwRMkhF8=;
-        b=JKlfNKbW7IAfvfuYKch4KIWNfmh1xZHvy8VYWFE76b+hLWH07OOEaGBLMj+uvop8aa
-         B3L4uDB4EcrrcB7arqPRAyYr6TN836GW+CjMopiG5r7cJpTsL+XYhkDsfLCII1RMjiVW
-         9EBj5XmrEzSXOlRBC1g4rnaTihCXgH8LOZ/s70dI5UxLyi0q2rMdhS9ST7XfZkD8HTuw
-         k9OviVxVJXigy5DRG5IECZAn5bRWFMhJ+IzPSaf9YYP2pyZZREnSeG7409IiORDAj7OT
-         2sJfx8f1gUmstXmCeTE/vgreDNKWOHHU/ZB4C0qKLpCtQPD0okVqWaZZEm4NB4C7G44v
-         DZZA==
-X-Gm-Message-State: APuU4Z8mBs+lBd3bjHIY3KA9/48AnbhhgT9KiYRKMRL0iNOeC0Mx73CH
-	HDGygReSRwKkl5B2pe/xDkq8nzKGay316R4TbbTAbA/A6Na72jHM2fJth3nGBlHLjQ7cHb6b+Pd
-	PbBWQ7ag=
-X-Gm-Gg: AZFdTZdmXsQP2cFAYpyXtfU4wr6otYWKeFtl+CCogwD9j7iXiBCWLHO3PGKyQ18gvJV
-	NGUL7Uy1OG/HT53qvMWhVpYFz2PK5+Uo27U0Xq00RDkpIns273wivfZTVdxInHvIP30S46XCAiv
-	3zXrxH6hadux/QMEHwHzqhaCwC5uqmpbwFzOwDxcnLs/aCgcOGbynzankpyhZLw4rm1JCOLO1eO
-	0kLPhY+OWVfDjl+it5Claio/kiyWLnyJsaB/jhtSQ1rn1cvZo4Pvnd/B8ZKa7I/FF1yJ5YITNw2
-	Cqjg57zbMyQjYBR4BaxvSqke2AO2Ukodyuj1DIsY/oDIpQpLOu6wFPOxm8keCey4KAg05vKl7UD
-	LIn4D+HoYyBjGvIHguKAm84yOgwrFHwD5P8WOtrqFEHgb4g9qfG4XIZwgeZgJAU3V/4FDyguXxn
-	wRckyxA7HznQCD5GdLR727TQSDX8rsdVVNRVQqYqdURGRUm8k24mNmIdiw5d0iV07DMpgiVLXut
-	Tyc1Stx57h0LWdfAbmN747cSKe0TrL0p+lHc2pwnmqoFx3yZzKm1ps5q041BVw5zxeWRwtl/0Fw
-	n9WbVchgAcmNnvLhS31nniGDlsi02D4pJpTv2GRWaWSr3jwleap/+/JGW2SUU9YUz0QGm2+YdmI
-	138oZzR0g8+MmFns4iq2aLEsN4U5o
-X-Received: by 2002:a05:600c:6d56:b0:4bb:c483:ecaf with SMTP id 5b1f17b1804b1-4bc0ecc7b1emr52832005e9.4.1796855566521;
+        bh=KsB3FjRmG3TkMi2k6eelIs/hnBE56irkZjyk/udbyx8=;
+        b=SiGDc5ch+Fck7EFv8bdivplj6XNw1tp/NbnoX996VjVDnwBvUfSY4yW6VnzELULu0V
+         Fy2sdV4qZCjbp0Xc0Wmc+2Akwt3x7o2HKGEPptz87W9IRwdZIy0jk0PgzwNVUuPUQpDX
+         WHVEiIP5o6ouC0+x9ftV6m04slsY5wQMt/yi7bYWi3bAjDW42k2rZESztv4Ge3IExgpI
+         udwzzIlYjLGrF2YusR8LCs+49jDN/hLRhqen19evAxAJPEnOvm9PkvNXmNcaPz7Q0w0O
+         Ti81wiTgGotKKikxOUN4qoy+H7PEBhA+pQUPVL+CAHZw5hDHIv+Qlsu/wZxODqBB37YT
+         FBIQ==
+X-Gm-Message-State: APuU4Z9K3/HEvrj6Er/vWCOpX0wHzsKFHqcnwyrl4+XmzFRXlCmcdQ8s
+	A3uhSSPYgI+DJ2XJPCvmRzwPyvG4hRUjorBCn7euk929MTSEUrGymK7LXdMT4IGVPxX3F5vQaC8
+	sNfaPax8=
+X-Gm-Gg: AZFdTZewBIXY3cs/wGfCnW2FCLBt6cJEFd8kdQjC9MWUI/qLeHvWEkSF1tmAxFZbagu
+	L742oiz4LrpN6esd92PPFn+9+IzAs0fApaZy+2yEaQ4xDu/MILIVxUbis1tiH4VqVvv+Bq5s8Xn
+	tx/Fy6w4WPb7LXnavBN3ZfiG8f8LRQl2DIULu1A7jQtFmCQ54zv3RXUjxX5IvA/NKiAaGTDKBS2
+	c8j6kLlKC8Yb2UguDwzk98035+qkOo9pPnlhNMWNdh7lmrHbSInZEriHkcb+T2PF3jGJJGrwT1J
+	ap/XVEu7MDqBK6KSL+F5PSQa2Od0VJvswVWeqdTuCK8CGfJDzQhkSzYV7XJMWYtXLFZfSiAO0sI
+	TLBvexs7Eya7XBbip9HirJ9tq/+wvlsb3co0SFO+Dcrks/+Y6G32R/nN/cOrYVYiqmWkYFbqYy1
+	P7wOj7nKrYDfhetkiDL9FBUVaAVPRs1xaXWh8eeTJWRYXi6OBKOAn9GsJfzqv8L9p9lWFqHX8l5
+	h7ndvd8+cy1wL89TVk0pVIHY7Wh9Yf25rWAKRqH7jTIiq/p6UtNc6pC9xuESLd0MalymU9TyaXa
+	jI2WUCmpVE7kXcGKEfJ+HxtvA82IHWxEoB+UwxR1jB1qRytnYhTgHZwWmC5mdFJG0+rojlVHTI+
+	Hwwqh7AIMXUChRtnUOCfQ3pPxqkCP
+X-Received: by 2002:a05:600c:314a:b0:4a1:e00b:a10b with SMTP id 5b1f17b1804b1-4bc0ed14c47mr73159525e9.7.1796855566952;
         Wed, 09 Dec 2026 14:32:46 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
@@ -54,56 +54,50 @@ Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wan
         Wed, 09 Dec 2026 14:32:46 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 17/76] libarchive: set status for CVE-2026-4111
-Date: Wed,  9 Dec 2026 23:31:18 +0100
-Message-ID: <63415a97e644176f0bd3d0af289f117db167fce2.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 18/76] apt: upgrade 3.0.3 -> 3.0.4
+Date: Wed,  9 Dec 2026 23:31:19 +0100
+Message-ID: <d7f71de851e51a03538b3a6af43ab0430df19fb7.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:32:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252423
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:32:58 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252424
 Content-Type: text/plain; charset="utf-8"
 
-From: Sai Sireesha T <saisireesha.t@windriver.com>
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-CVE-2026-4111 describes an infinite loop in the RAR5 decompressor
-(archive_read_support_format_rar5.c) caused by missing block_length
-validation in parse_filter().
+Changelog:
+https://metadata.ftp-master.debian.org/changelogs/main/a/apt/apt_3.0.4_changelog
 
-The fix first shipped in libarchive 3.8.6 (PR #2877). NVD has no
-CPE/version data for this CVE (Red Hat CNA filed it without version
-ranges), so sbom-cve-check reports it as unpatched on 3.8.9. Adding
-CVE_STATUS to record the fixed version.
-
-Both the fix and its test are present in the 3.8.9 tarball we build from:
-- archive_read_support_format_rar5.c (bounds check in parse_filter)
-- test/test_read_format_rar5_loop_bug.c
-
-References:
-https: //nvd.nist.gov/vuln/detail/CVE-2026-4111
-https: //github.com/libarchive/libarchive/releases/tag/v3.8.6
-https: //github.com/libarchive/libarchive/pull/2877
-https: //github.com/libarchive/libarchive/commit/7273d04803a1e5a482f26d8d0fbaf2b204a72168
-https: //github.com/libarchive/libarchive/commit/ef53e2023d75a205cf7cbddb5d01c4cc592e9ce4
-Signed-off-by: Sai Sireesha T <saisireesha.t@windriver.com>
+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(From OE-Core rev: 203c161188764e57677758e4d0cc7951428a208a)
+Fixes CVE-2026-109518.
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Bastien Jauny <bastien.jauny@smile.fr>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/recipes-extended/libarchive/libarchive_3.8.9.bb | 1 +
- 1 file changed, 1 insertion(+)
+ meta/recipes-devtools/apt/{apt_3.0.3.bb => apt_3.0.4.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-devtools/apt/{apt_3.0.3.bb => apt_3.0.4.bb} (98%)
 
-diff --git a/meta/recipes-extended/libarchive/libarchive_3.8.9.bb b/meta/recipes-extended/libarchive/libarchive_3.8.9.bb
-index 2eefa285326..b38f76bc8ec 100644
---- a/meta/recipes-extended/libarchive/libarchive_3.8.9.bb
-+++ b/meta/recipes-extended/libarchive/libarchive_3.8.9.bb
-@@ -95,6 +95,7 @@ do_install_ptest() {
+diff --git a/meta/recipes-devtools/apt/apt_3.0.3.bb b/meta/recipes-devtools/apt/apt_3.0.4.bb
+similarity index 98%
+rename from meta/recipes-devtools/apt/apt_3.0.3.bb
+rename to meta/recipes-devtools/apt/apt_3.0.4.bb
+index 393008f05e5..c56819f0990 100644
+--- a/meta/recipes-devtools/apt/apt_3.0.3.bb
++++ b/meta/recipes-devtools/apt/apt_3.0.4.bb
+@@ -23,7 +23,7 @@ SRC_URI:append:class-nativesdk = " \
+            file://0001-Revert-always-run-dpkg-configure-a-at-the-end-of-our.patch \
+            "
  
- RDEPENDS:${PN}-ptest += "bsdtar bsdcpio"
+-SRC_URI[sha256sum] = "5b5f6f6d26121742a83aa80d4ed0eb0c6ce9bea259518db412edefd95760e4ef"
++SRC_URI[sha256sum] = "e853aec49afbe520ebcd4dbcbc98e1c55262c6bf1c119cf43e6aec69752443c6"
+ LIC_FILES_CHKSUM = "file://COPYING.GPL;md5=b234ee4d69f5fce4486a80fdaf4a4263"
  
-+CVE_STATUS[CVE-2026-4111] = "fixed-version: fixed since 3.8.6"
- CVE_STATUS[CVE-2026-4424] = "fixed-version: fixed since 3.8.7"
- CVE_STATUS[CVE-2026-4426] = "fixed-version: fixed since 3.8.7"
- CVE_STATUS[CVE-2026-5121] = "fixed-version: fixed since 3.8.7"
+ # the package is taken from snapshots.debian.org; that source is static and goes stale
