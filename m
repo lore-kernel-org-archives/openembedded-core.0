@@ -1,62 +1,62 @@
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8404.1796855590442424297
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8389.1796855581471118342
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:33:10 -0800
+ Wed, 09 Dec 2026 14:33:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=PgWfM9gb;
- spf=pass (domain: smile.fr, ip: 209.85.128.53, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so9840855e9.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:10 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=KviITW92;
+ spf=pass (domain: smile.fr, ip: 209.85.221.53, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-49412eb1474so1018993f8f.3
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:33:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855589; x=1797460389; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855580; x=1797460380; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=es0O+4jf/WYqL/PYtNlTs8RnAYyBCSDXeS24tPZZd2E=;
-        b=PgWfM9gbB3O7g4GJkttWYULijuN+qBwaRSjEjuPj5C3JP0Pg8CpCKlNGo3EiTg2qtN
-         iSJV/OmorZ1DpWCmkfk9+fsbsUKhWyOCzXqBWJ4UqYOXgCe6CY4SURJHRvOgBH+tR0Bm
-         peTETm5qMXNLHVuA1ryun3DZThLRMtwz5+KafeS786akz9UvPmZcYLH1SVAWHU+XeIbr
-         /j8tKuubbRgo7w8ycwLxPtbesFpUxkjrDXUg+Bb6EErq4RFtHPysL/glV5H+6q9V7Mj2
-         bvzSgCmx+lfpUVJDYsgBY1CGL0pCoP26keFFKHM7kZIn0KlUODxmtJPuPXJrE4qReD4p
-         ugnQ==
+        bh=z58NCu4Gn/D0mDPDmk7bvgVj3G7R90zprWM/EAooGnM=;
+        b=KviITW92c4tDZxv8q/+6jSEs2HozMA/k7uFD5mKYIH3Jc/wiZ0wRbyJd2oYcAV6MhP
+         PbCltBRiNvOJcCdcEkVBOnoFLPPWkeHn1OU4zl7CVzkLcopPRXXIt6EBGSCxOIYd2TQR
+         dd3v7mGDdrzORKx0z1YbZ/Aw2d54x0XmszuEOqFwl8tuWYtFj5A/fmQWMMt1QoUpR31o
+         rxHZYaPZw4CFIULGIWG2jitOFJ0JmoptNoxTdQuEPiRSX86l22d73fP1MuBeDNAe7fQy
+         1A/iQ38vH1asyEBSEFpsiWzwbIBqJwOHyPyXNRH1EJd88c59kOHEW9zKGxgXY1d/mctu
+         zCAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855589; x=1797460389;
+        d=1e100.net; s=20260707; t=1796855580; x=1797460380;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=es0O+4jf/WYqL/PYtNlTs8RnAYyBCSDXeS24tPZZd2E=;
-        b=dm75tFU0kaI1kat4BxJAuni0o22/yF8mAAnH19RIYFFZAoalKNbtKpwpVvheD1mqlB
-         qK250N8wRTe/RE8FTBOwWiU61fkdlVnMEsoMYXPSBFkQPYBIXjlW0lYO6kwQRL2y0dqD
-         gwTm08U0D+jVEgZ1PyXoqb8JTGOirpufReC7fLzBW1XAo0I6je1gjpkjzI20Q+HiMAbu
-         L/TdhiBErsPWqQzMS1xC6ZIkp2DwfNBnZnCDigRO4Xvb6L9UaYLJNbMUftqi5sRxeO28
-         tWOMxfKJwXm5/PLAm2R3KDW5xM05INQLHeVb3nDl+fK9g0jSBTRRxdlclbD029hVqCsh
-         Y9vA==
-X-Gm-Message-State: APuU4Z+v38rSAUZsIjyq5XzWU+36XYusjZyRzzDwZVmIliGpdYEUw0VK
-	NuxvCmjheLNAU0mQw639QhSQxYS4lEu+5ZFpu5zL3Z9K8kQiTH02GtSpnI21yTikS4BDPnHeY8I
-	viDwvpEg=
-X-Gm-Gg: AZFdTZfiJxYKuuBFOMza2xUKraLEu4mPZsEa4BuS1aUS+Ix8sV/i3T4BZNXE8F5KDKb
-	nGSyxjYP2n9QxQno6Jf3tUru0DW+/Ra4w+pq0gB5pD5WqrMEAGqkjjjhDrzNPhoDVGwti0+rvIN
-	K1e/I2huZ3AmvYTv4Jh9enULbysmOl83XOPDhcESAP3HrhoG5SRLeb/tuoYD7hQfn71Kh9q1viy
-	8riLz6fCKJwt2ninnyx5mCcnK7P8sZSuq1UTOh1/gFWpBeurh061hUcG1/ytYZE2MldpWvUZcRr
-	u05Yv132tSCN4KvfCHjFlsvGJ8CxiogyqDUoiVITUt7OQyy95DiNBBTq9k7u2S6fC5lIJv4giz6
-	uDJpNo9pB2/hlaUPAgIRxyG2bRQwnz5Y7K2HLvkOX++o93nLki0A8Kg/ToOpMBiJD8zo3azSJOu
-	y1AeZzNcJP7wtJ5GXZ/w/FB9yEs+h/JM80uBBWjpe+UfIpVPWW3VC98prj0YLdfJpOxA095/h43
-	oVy4o9pLrc5BN3TsXfMtQgupY3HN0sCtH8tW9VUoz4obopXLGBPvyKOAe8fQv4Q5TLJXTlkH8pi
-	isXCGd9Z+9Uyh6lzGMxU6040e42zl9y8jCp4W5YpY9rkaBrlXWNFWt0F6aWz9Q0yjh6olvDs+T2
-	lT5zv0yOMPhvwxFN1E2hbU8qRYcBG
-X-Received: by 2002:a05:600c:c104:b0:4bb:e287:f4f3 with SMTP id 5b1f17b1804b1-4bc151a4671mr18176615e9.15.1796855589023;
-        Wed, 09 Dec 2026 14:33:09 -0800 (PST)
+        bh=z58NCu4Gn/D0mDPDmk7bvgVj3G7R90zprWM/EAooGnM=;
+        b=mi5+H1mJxIat4kV2dIvWScCmUUeDHq+l00M2l7kFs+bW+6osPq35/chNd9L6Xymdbo
+         qQRuPb2y5EPepYAuREs8f1jM6cxGjxAlsBjlrBZ2K5BtTn4Oe+FJ3/w2PHTxOROC0ZC8
+         qWPaNqfuQLziz6w7RsgVOQ3u/k6tdVUjPw3UWXSKadJKtN4okUIVlc4e+q4bIiaCmPww
+         NQqfDpnk/tl3mKDxkQlai2s3ULaHVQmCq7KD9osXOoLaU8axRvCo8Vz0+sr62duQLs5I
+         gcA5/Epw709BW6d2w0wQO5mWD1xzQqb50Iyc06dq5sT/fduSC1bnQCd1+iPBfiK7/wrU
+         sddQ==
+X-Gm-Message-State: APuU4Z9gnsThE1JmbsNQ08SNo+FJNfNHIU/6sqV29hc27M+NZnVMsES+
+	IpaoKHITU6MAfka/OYAbdBnQkSxbTt6/868JFL1YNT44IaaUf/M0PabXjBVWucb5hNEIjaCegFP
+	GAXIb6IE=
+X-Gm-Gg: AZFdTZc+bTOm1H3BQzZmhM9IBbuY9EFNLQQDa/bKz5mCODLXOUW/iVgbsEO0nnxrTS0
+	/1QUCzYIQQbRNwuA7+ONubz6HbVK/jrAuI4kn4ldYusDKKZahwRh6AmCFYNUvDoCn7n5pOOJ6ld
+	InV0VZZym0HL6igs1kr0yVhgOKn4/EHvJBZmkVR8ALjNCPDFQUaAhehyJuw92MXcwm4O5/ddlFP
+	e3K9s+F88JGfmNXflPW6q2M32BxApKaNevye4MW0LJC96RigOHifazeC5hPU6gwZBxYpiWqmdtR
+	+jhnJZpVjk9Ppkpme7Rb0LPIBy2F26WUvV5W/RKpNqC/XKxvPK5pSU8VZDWKULnk6Mr1mNF8Nbz
+	iUxy4sdRRL/cwcAe3NwlD8K3SSirDVIROw9rcTjjwBDBw68m9Tyt3r2vTlUcxR8Tw8LgH4z3eaO
+	BBTJrf9GoD+Bhe3Scu619hrnmLliYEfisQmP3Map9c4q2z34xkmCw1pjGB6LTDtDa5SDWp8Sz18
+	tgKJ3U+3WLDn4/IelvbTqoFuX4dllMpOjN3QbZMMGzpHOIUdvSgdwc9/1EcuZcRBUMCBC89XWti
+	mqufuEuLN3xwvUYZgAhLM+BgQDf4zlFINlyhMFq9OZH+eO6nVVrMtmgDSCC2fEKQfW/Sd/43MBE
+	/Q17h4J5pfOD6Um/dkLHgEynvWeq8
+X-Received: by 2002:a05:600c:3e83:b0:4bb:5f07:10d7 with SMTP id 5b1f17b1804b1-4bc0ed594f6mr81364075e9.26.1796855579885;
+        Wed, 09 Dec 2026 14:32:59 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.33.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.59
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:33:08 -0800 (PST)
+        Wed, 09 Dec 2026 14:32:59 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 58/76] pseudo: Upgrade 1.9.12+git -> 1.9.13
-Date: Wed,  9 Dec 2026 23:31:59 +0100
-Message-ID: <85978d15efc60df724ec87ce1f6a7e94655f5bc4.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 41/76] zip: patch CVE-2018-13410
+Date: Wed,  9 Dec 2026 23:31:42 +0100
+Message-ID: <4de0096e38f2fc966f9134fb61a36dedd72eb74c.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -64,66 +64,74 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:33:11 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252464
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252446
 Content-Type: text/plain; charset="utf-8"
 
-From: Yoann Congal <yoann.congal@smile.fr>
+From: Peter Marko <peter.marko@siemens.com>
 
-Changelog[0]:
-* test: Skip open_tree tests when the function or syscall is unavailable
-* makewrappers: Don't generate unused _int paths with noignore_path
-* ports/linux: Don't require <linux/mount.h>
-* configure: Require GCC 5 or later
-* pseudo_client: serialize path changes across clients
-* ports: hold the path lock in create and metadata wrappers
-* ports: check created files under the path lock before recording them
-* test-parallel-ops: Add a parallel create/rename/link/chmod test
-* README.security: Add information specific to file/process security
-* AGENTS.md: Add to assist future developers
-* Declare 1.9.13 version
+Pick patch from [1].
+This patch is a precondition for patching CVE-2026-130335.
+Remove related CVE_STATUS entry.
+Zip is not maintained anymore, so there is no upstream.
 
-[0]: https://git.yoctoproject.org/pseudo/log/?qt=range&q=e627b0dcb639f387db935fae1f9b93b30cded5e1..pseudo-1.9.13
+[1] https://salsa.debian.org/lts-team/packages/zip/-/blob/debian/3.0-12+deb11u1/debian/patches/15-buffer-overflow-cve-2018-13410.patch
 
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 14ebf5bf6d48c1908491d47b2cec1bf6cd8dcaf4)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch | 4 ++--
- meta/recipes-devtools/pseudo/pseudo_git.bb                   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../zip/zip-3.0/CVE-2018-13410.patch          | 24 +++++++++++++++++++
+ meta/recipes-extended/zip/zip_3.0.bb          |  2 +-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 meta/recipes-extended/zip/zip-3.0/CVE-2018-13410.patch
 
-diff --git a/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch b/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-index f42b32b8d9e..1540ac78e1a 100644
---- a/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-+++ b/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-@@ -25,7 +25,7 @@ Signed-off-by: Hongxu Jia <hongxu.jia@windriver.com>
- diff --git a/Makefile.in b/Makefile.in
- --- a/Makefile.in
- +++ b/Makefile.in
--@@ -120,7 +120,7 @@ $(PSEUDODB): pseudodb.o $(SHOBJS) $(DBOBJS) pseudo_ipc.o | $(BIN)
-+@@ -123,7 +123,7 @@ $(PSEUDODB): pseudodb.o $(SHOBJS) $(DBOBJS) pseudo_ipc.o | $(BIN)
-  libpseudo: $(LIBPSEUDO)
-  
-  $(LIBPSEUDO): $(WRAPOBJS) pseudo_client.o pseudo_client_scanf.o pseudo_ipc.o $(SHOBJS) | $(LIB)
-@@ -37,7 +37,7 @@ diff --git a/Makefile.in b/Makefile.in
- diff --git a/pseudo_wrappers.c b/pseudo_wrappers.c
- --- a/pseudo_wrappers.c
- +++ b/pseudo_wrappers.c
--@@ -100,10 +100,13 @@ static void libpseudo_atfork_child(void)
-+@@ -101,10 +101,13 @@ static void libpseudo_atfork_child(void)
-  	pseudo_mutex_holder = 0;
-  }
-  
-diff --git a/meta/recipes-devtools/pseudo/pseudo_git.bb b/meta/recipes-devtools/pseudo/pseudo_git.bb
-index 02e86799f7b..cca7c2d11fc 100644
---- a/meta/recipes-devtools/pseudo/pseudo_git.bb
-+++ b/meta/recipes-devtools/pseudo/pseudo_git.bb
-@@ -12,8 +12,8 @@ SRC_URI:append:class-nativesdk = " \
-     file://older-glibc-symbols.patch"
- SRC_URI[prebuilt.sha256sum] = "ed9f456856e9d86359f169f46a70ad7be4190d6040282b84c8d97b99072485aa"
+diff --git a/meta/recipes-extended/zip/zip-3.0/CVE-2018-13410.patch b/meta/recipes-extended/zip/zip-3.0/CVE-2018-13410.patch
+new file mode 100644
+index 00000000000..81c1f13286e
+--- /dev/null
++++ b/meta/recipes-extended/zip/zip-3.0/CVE-2018-13410.patch
+@@ -0,0 +1,24 @@
++From: Florent 'Skia' Jacquet <florent.jacquet@canonical.com>
++Subject: Fix buffer overflow when using '-T -TT'
++Bug-Debian: https://bugs.debian.org/1093629
++Bug-Ubuntu: https://launchpad.net/bugs/2093024
++Forwarded: https://sourceforge.net/p/infozip/bugs/81/
++
++strlen(unzip_path) + strlen(zipname) + " " + "'" + "'" + '\0'
++The additional space required in the `cmd` buffer is 4, not 3.
++
++CVE: CVE-2018-13410
++Upstream-Status: Inactive-Upstream [lastrelease: 2008]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++
++--- a/zip.c
+++++ b/zip.c
++@@ -1437,7 +1437,7 @@
++     /* Replace first {} with archive name.  If no {} append name to string. */
++     here = strstr(unzip_path, "{}");
++ 
++-    if ((cmd = malloc(strlen(unzip_path) + strlen(zipname) + 3)) == NULL) {
+++    if ((cmd = malloc(strlen(unzip_path) + strlen(zipname) + 4)) == NULL) {
++       ziperr(ZE_MEM, "building command string for testing archive");
++     }
++ 
+diff --git a/meta/recipes-extended/zip/zip_3.0.bb b/meta/recipes-extended/zip/zip_3.0.bb
+index d1092551f7f..30d33654a77 100644
+--- a/meta/recipes-extended/zip/zip_3.0.bb
++++ b/meta/recipes-extended/zip/zip_3.0.bb
+@@ -19,12 +19,12 @@ SRC_URI = "${SOURCEFORGE_MIRROR}/infozip/Zip%203.x%20%28latest%29/3.0/zip30.tar.
+            file://0001-unix-configure-use-_Static_assert-to-do-correct-dete.patch \
+            file://0001-configure-Include-dirent.h-for-closedir-opendir-APIs.patch \
+            file://0001-fileio.c-fix-a-buffer-overflow-detected-issue.patch \
++           file://CVE-2018-13410.patch \
+            "
+ UPSTREAM_VERSION_UNKNOWN = "1"
  
--SRCREV = "e627b0dcb639f387db935fae1f9b93b30cded5e1"
--PV = "1.9.12+git"
-+SRCREV = "26afebdaafa416eefa51553fc28d827719c5aed5"
-+PV = "1.9.13"
+ SRC_URI[sha256sum] = "f0e8bb1f9b7eb0b01285495a2699df3a4b766784c1765a8f1aeedf63c0806369"
  
- # largefile and 64bit time_t support adds these macros via compiler flags globally
- # remove them for pseudo since pseudo intercepts some of the functions which will be
+-CVE_STATUS[CVE-2018-13410] = "disputed: Disputed and also Debian doesn't consider a vulnerability"
+ CVE_STATUS[CVE-2018-13684] = "cpe-incorrect: Not for zip but for smart contract implementation for it"
+ 
+ # zip.inc sets CFLAGS, but what Makefile actually uses is
