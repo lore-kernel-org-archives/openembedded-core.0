@@ -1,63 +1,63 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8384.1796855571897300830
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8311.1796855572395720663
  for <openembedded-core@lists.openembedded.org>;
  Wed, 09 Dec 2026 14:32:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=CKTdx6vU;
- spf=pass (domain: smile.fr, ip: 209.85.128.48, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so14004785e9.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:51 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=ZFg4bslg;
+ spf=pass (domain: smile.fr, ip: 209.85.128.43, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so10507415e9.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855570; x=1797460370; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855571; x=1797460371; darn=lists.openembedded.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TiH/Wv6UiUNyoPA84fMn/0qZdfmq7fQIO80pK0kVyIE=;
-        b=CKTdx6vUECdlN8TLXgrtC5HPh9jkJURCtoR+NrVc4vVyUapYvR1z200Yzt8hMoPZ2q
-         pmsDNkISfSxqENBAXBPnvDpjz+M8295TPxV0xTLfysqNenrK/7p5Um0C3uQTkDkDCFf5
-         iU5cXZhsgwdGexXgz4HenIMRDdEphbjHg2172k4WyO61dYL5s2xaxfeZDdlmpkM8W+28
-         jkzKO0HSVCnQXpL0FNMXfxJgMN0dPC/5NPjJj7pZOm8KUbnF6Q8X5KGPYgLquE79a9zZ
-         pg+JGjhOEdmJ2SFABAJFNe9pnhHOU6SqbrfnPltGVxzlQDq7UUHkgBAUQ7WKDP8Aj2oT
-         /jPA==
+        bh=51uvB+NTB9vXahLUpJCzbSUkyfnFkN6gfTvdhG+ZBlY=;
+        b=ZFg4bslg76WkwbVBR+frRr5lQj+UaZpjwhYvZBJh+l6OCfmlgFUJKmGvk0pYvdoPvR
+         0p3+SdfOAjY5aQm2BEZDDvN14xYu8E2PQIpD2dOgZY8cXiHS7k+HFSCOD8zZdLW6BIT+
+         9RaR/E1K41Q5T0sgMZ2rm1IgG+miYIglAPSdoV0hiT9T3PSxCXiDFz/Ui9aGZGVNwBrP
+         BSUYqbOTrzuP4fbaA6gYy4tmy4fBcwM327rO2LKfu3DkFxs5jSMgHBOFt14Y6U/dkBHi
+         zqoHLItJIjvt68NtxSq9/9Ou63PP6EqhTHQUeH3RnlKnNuDZ/ajBC0Pbo3WSu2Kc5YIw
+         cP1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855570; x=1797460370;
+        d=1e100.net; s=20260707; t=1796855571; x=1797460371;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TiH/Wv6UiUNyoPA84fMn/0qZdfmq7fQIO80pK0kVyIE=;
-        b=efHxp9upBk5msN6P/y3sk5Mt9nSqdoDOtQPCo83KiB3oxm1hUv3CUQX3a4CWYSIrF7
-         xgWVadDxpZ9NIkkB1lMSgaKoIv4a9C7lsEGjQOzlCi5qn4stqMxaL75fzu+PCSHhUR23
-         k730i0kAHOQIyue7CeegNnj0qgOCyJG976xar+h5HZ94br3c5KIosqKARwd+aLejJ1/m
-         bHgMMWIuFcHXHy3USr0wVn6UzOLB9ukuwE8/uID3GVaZjdR/GET8hqJs9VsNgGhL7rdO
-         H0Ln7rx1nZSgvmabKJfYXmUtQxDnh9NDqdTMhJ9H2P6Q0sAsSaSYvTAPJRHN/rznlyWA
-         3tdw==
-X-Gm-Message-State: APuU4Z+5X2i+yIAFr3QAbY8yWuj/dOtZAS3dbwMh4J8MDV3N7OVyyI9T
-	oe+kbGuKD9Yyq6mVn1aBb8lnVx/pnNjeQCwFtCE1f9UK/1AFE5x0YpSIYiA5AFyIJRIgMF64iu5
-	yRtYEWUI=
-X-Gm-Gg: AZFdTZdotXaeKb9lsSL4/8eMGFFtdgL78l/EEj8E2ioKuOKTSzBXLz4Xvpi3c6v5sPy
-	tO0ACyKoKedF5uq1IoFs2EmjXAJewwOKW5S8FkQ88Wll4OiVsGUCWNI+aiAuOdsn9S/5Rf4D2Fr
-	d+tC1yv2HcbVlwNXjk6yECwprec5vZj/7q13I0IC40jwdXpz88J6lS0rXmftCu1A0pk5CFEeZ4r
-	jK7AvvPeVDktRNmgh6NDQZfp58JPFeP1/u+b3+lCQjPzIH6mDyx7z5g9CBrH3d5yHwAm0sJsXKl
-	EX+L5v2HN75MciLu/oLpknvc6UAjXRXA2N9WheuNvHFGm6/vOY8rLEaDK2cMp8Vv2PsjHpYqRql
-	WRyfZEiWDzdQVTC+vxqXaj9+Nf9FwH+A3X6ukCY2pZI4rkt5ktbcCvIhPeTSyDYrQrDQgCOv7OT
-	pN5sguuzCWHU6MJVKjGNscsll1SNvRq03p1fJYuXv1pL15Wd0YGID33tT9TTRviER8DmpWg75cV
-	wdyiOHU27QqFYuuqUmH7c9Hrff1QrnsBK6WfgEW7loyC5hulVcHUKavarftObHtAP1tm85deKcx
-	6qOeqen+XdPVxpNe+TIN+g3jHnqB9X4jOVjAgrTeK4euE+u1Ox3pPLdA/WyTnbHdYdRpxtrMF9D
-	t95W0tGNmz9mf/tzBYam8q/W2ctWq
-X-Received: by 2002:a05:600c:674f:b0:4a1:dda8:eb73 with SMTP id 5b1f17b1804b1-4bc0ed53296mr76437235e9.27.1796855570311;
+        bh=51uvB+NTB9vXahLUpJCzbSUkyfnFkN6gfTvdhG+ZBlY=;
+        b=jf4JEnj5+T/nGgzctkdwgb3YN1isWS1tzhh0PEYa3yBMJT57Q+/pVBM2Ov1IScjZtb
+         o0efM0ULQ0oXACv2unCrVtMAOsKZvtdeC+rbcW+RVuhbXxelxYo5AZ51oC6Sjv9koLdZ
+         uSY4XFB8b7jV1R8tKLkkJ/KB3DbmptJbt98HRWAivvjDO1lYSXD3r/nZcBk7E/aiL67p
+         PBbiS1eMYMzVEMjHd39+IfbuFHBUx2zLZ4Ove2Pi65T8WYDCwfXt0+0VerzVNLRgMJAD
+         hVb4iPI6HKJPwl8hzwEPyxtBuvVIme3zUdxIyvsccH7nqt2W7CkNjnILkMKXB4SwVBtR
+         +Xnw==
+X-Gm-Message-State: APuU4Z9cTNwhRaary1koKitc4/S4EePlMYQ2WL7Ez79sZQZtADvnw66e
+	AqgA+pRdOnWz8lmtho6+sqO7eQetjrQYY5ckdl03dYbBNp2gC98NUowW3K/tlH9hFBgbajxeASB
+	E2goyo5M=
+X-Gm-Gg: AZFdTZeH4eK9dqa+KyrQq6FYqvrzW7IH1RcgjfMrGhDrt2eXiDpQb6A7OoKXXDw2xEJ
+	NAQqKX7bLtVrRMggnIHr6dzE4ehAZSldxwT6QMfFLt8JzHSdGN0HFg51Vf24au+k3/SzErXKlqZ
+	7o882SwEEIwEKh2FEpswGyLurg4LpPfSrA1iFyVyxMv6QWWCD5UD8fQiIaLCtuf6gOFvleFGG/v
+	Tsv0/kekOpSUARCxxIS/IVS1qXEqgTWxAQXBzTmcmRq7jqdWuRwYk5Dk3gkUp1XuZDwyMK19tNd
+	68YtPs5wDQwtqytkNxeKeOQwmFCQmans2LdZBb2cQmNpDaSMFOatqj8qdq6ZzwD1FKHMWWedZz5
+	A8C0uKUAqrhrdsji1kNdJ88bKmzpIpHDLdZHvIg1B1ay2LCVmlc/0A3hDpjWIxF5Ky8s6GU9e63
+	yfVjRHC688wt1EnWaQPFrSOcvlb6wJh36254WfNVA1IsrW+p74P2ajnfIm7PoXWV2/eYPTe/394
+	szrAtiASy9vQ1P/6qYHpWUG0daIeUByxkB26VUKHoaSt2jMCdg2qQ4fSRCJ7ODSBrZwcyrpSKem
+	ngJ8srK/KqAEe4wgXP3i7QvTDZArlWC9AzsyXBzju27O0hSPpmP/rKwmFFoXuTDSx6X6x/1Rxql
+	Ktxs5c6wjAC1gQVN9opt24fK2Fit2vLNdF90Z4vfJBSL+EQz2CQ==
+X-Received: by 2002:a05:600c:290b:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bc0ed37829mr55701505e9.30.1796855570811;
         Wed, 09 Dec 2026 14:32:50 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.49
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.50
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:32:49 -0800 (PST)
+        Wed, 09 Dec 2026 14:32:50 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 24/76] expat: fix CVE-2026-118370
-Date: Wed,  9 Dec 2026 23:31:25 +0100
-Message-ID: <4fa33ce9e7de9a6079ed026ed8369c263d6e6591.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 25/76] gcc: Fix for CVE-2026-125709
+Date: Wed,  9 Dec 2026 23:31:26 +0100
+Message-ID: <cbae206c671e3a34c0964d55d6cfa5de7f051d1b.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -65,140 +65,430 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:32:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252430
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252431
 Content-Type: text/plain; charset="utf-8"
 
-From: João Marcos Costa (Schneider Electric) <joaomarcos.costa@bootlin.com>
+From: Harish Sadineni <Harish.Sadineni@windriver.com>
 
-This vulnerability, marked as High [1], was fixed upstream [2] since
-2.10.0.
+libstdc++: Fix buffer overflows in basic_filebuf::overflow [PR118099]
 
-Backport the fix to expat v2.8.5.
+If we fail to write the content of the buffer after inserting the
+overflow character into the end of it, then remove that overflow
+character before propagating the error back to the caller. Without this,
+the caller is left with pptr set past epptr, and successive calls to
+overflow will write further past the end of the managed buffer with each
+failure.
 
-[1] https://nvd.nist.gov/vuln/detail/cve-2026-118370
-[2] https://github.com/libexpat/libexpat/pull/1450
+References:
+https://nvd.nist.gov/vuln/detail/cve-2026-125709
+https://gcc.gnu.org/bugzilla/show_bug.cgi?id=118099
+https://bugzilla.redhat.com/show_bug.cgi?id=2569390
 
-Signed-off-by: João Marcos Costa (Schneider Electric) <joaomarcos.costa@bootlin.com>
-[FT: fix comment. This is a backport to v2.8.5 not v2.8.3]
+Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 40bb14c8363234f7b4e92f104a552633fd7d9335)
 Signed-off-by: Fabien Thomas <fabien.thomas@smile.fr>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../expat/expat/CVE-2026-118370-01.patch      | 58 +++++++++++++++++++
- .../expat/expat/CVE-2026-118370-02.patch      | 29 ++++++++++
- meta/recipes-core/expat/expat_2.8.5.bb        |  2 +
- 3 files changed, 89 insertions(+)
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-118370-01.patch
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-118370-02.patch
+ meta/recipes-devtools/gcc/gcc-16.2.inc        |   1 +
+ .../gcc/gcc/0027-CVE-2026-125709.patch        | 378 ++++++++++++++++++
+ 2 files changed, 379 insertions(+)
+ create mode 100644 meta/recipes-devtools/gcc/gcc/0027-CVE-2026-125709.patch
 
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-118370-01.patch b/meta/recipes-core/expat/expat/CVE-2026-118370-01.patch
-new file mode 100644
-index 00000000000..aa4fe2df281
---- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-118370-01.patch
-@@ -0,0 +1,58 @@
-+From a135244f77776c56d825cd81efd8f98abe014841 Mon Sep 17 00:00:00 2001
-+From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Tue, 27 Oct 2026 15:20:33 +0100
-+Subject: [PATCH] lib: Protect `attIndex` in `storeAtts` from signed integer
-+ overflow
-+
-+.. by migrating to `size_t`
-+
-+CVE: CVE-2026-118370
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/pull/1450]
-+
-+Signed-off-by: João Marcos Costa <joaomarcos.costa@bootlin.com>
-+---
-+ lib/xmlparse.c | 15 ++++++++++-----
-+ 1 file changed, 10 insertions(+), 5 deletions(-)
-+
-+diff --git a/lib/xmlparse.c b/lib/xmlparse.c
-+index cb8839be..dadf647a 100644
-+--- a/lib/xmlparse.c
-++++ b/lib/xmlparse.c
-+@@ -3858,7 +3858,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc, const char *attStr,
-+           TAG_NAME *tagNamePtr, BINDING **bindingsPtr,
-+           enum XML_Account account) {
-+   DTD *const dtd = parser->m_dtd; /* save one level of indirection */
-+-  int attIndex = 0;
-++  size_t attIndex = 0;
-+   XML_Char *uri;
-+   int nPrefixes = 0;
-+   BINDING *binding;
-+@@ -4037,11 +4037,16 @@ storeAtts(XML_Parser parser, const ENCODING *enc, const char *attStr,
-+   }
-+ 
-+   /* set-up for XML_GetSpecifiedAttributeCount and XML_GetIdAttributeIndex */
-+-  parser->m_nSpecifiedAtts = attIndex;
-++  // Detect and reject integer overflow
-++  if (attIndex > INT_MAX)
-++    return XML_ERROR_NO_MEMORY;
-++  parser->m_nSpecifiedAtts = (int)attIndex;
-+   if (elementType->idAtt && (elementType->idAtt->name)[-1]) {
-+-    for (int i = 0; i < attIndex; i += 2)
-++    for (size_t i = 0; i < attIndex; i += 2)
-+       if (appAtts[i] == elementType->idAtt->name) {
-+-        parser->m_idAttIndex = i;
-++        if (i > INT_MAX)
-++          return XML_ERROR_NO_MEMORY;
-++        parser->m_idAttIndex = (int)i;
-+         break;
-+       }
-+   } else
-+@@ -4074,7 +4079,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc, const char *attStr,
-+ 
-+   /* expand prefixed attribute names, check for duplicates,
-+      and clear flags that say whether attributes were specified */
-+-  int i = 0;
-++  size_t i = 0;
-+   if (nPrefixes) {
-+     unsigned int j; /* hash table index */
-+     unsigned long version = parser->m_nsAttsVersion;
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-118370-02.patch b/meta/recipes-core/expat/expat/CVE-2026-118370-02.patch
-new file mode 100644
-index 00000000000..1d8d1d49071
---- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-118370-02.patch
-@@ -0,0 +1,29 @@
-+From d39404514bc51901b1e673b88bf5ec5bc6bf657a Mon Sep 17 00:00:00 2001
-+From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Tue, 27 Oct 2026 17:57:19 +0100
-+Subject: [PATCH] lib: Protect `nPrefixes` in `storeAtts` from signed integer
-+ overflow
-+
-+.. by migrating to `size_t`
-+
-+CVE: CVE-2026-118370
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/pull/1450]
-+
-+Signed-off-by: João Marcos Costa <joaomarcos.costa@bootlin.com>
-+---
-+ lib/xmlparse.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/lib/xmlparse.c b/lib/xmlparse.c
-+index dadf647a..e248043e 100644
-+--- a/lib/xmlparse.c
-++++ b/lib/xmlparse.c
-+@@ -3860,7 +3860,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc, const char *attStr,
-+   DTD *const dtd = parser->m_dtd; /* save one level of indirection */
-+   size_t attIndex = 0;
-+   XML_Char *uri;
-+-  int nPrefixes = 0;
-++  size_t nPrefixes = 0;
-+   BINDING *binding;
-+   const XML_Char *localPart;
-+ 
-diff --git a/meta/recipes-core/expat/expat_2.8.5.bb b/meta/recipes-core/expat/expat_2.8.5.bb
-index 125d0e1f82e..cca713d95f5 100644
---- a/meta/recipes-core/expat/expat_2.8.5.bb
-+++ b/meta/recipes-core/expat/expat_2.8.5.bb
-@@ -12,6 +12,8 @@ SRC_URI = "${GITHUB_BASE_URI}/download/R_${VERSION_TAG}/expat-${PV}.tar.bz2  \
-            file://run-ptest \
-            file://CVE-2026-102633.patch \
-            file://CVE-2026-77214.patch \
-+           file://CVE-2026-118370-01.patch \
-+           file://CVE-2026-118370-02.patch \
-            "
+diff --git a/meta/recipes-devtools/gcc/gcc-16.2.inc b/meta/recipes-devtools/gcc/gcc-16.2.inc
+index 3497493619e..a629b48d958 100644
+--- a/meta/recipes-devtools/gcc/gcc-16.2.inc
++++ b/meta/recipes-devtools/gcc/gcc-16.2.inc
+@@ -75,6 +75,7 @@ SRC_URI = "${BASEURI} \
+            file://0001-mapper-localhost-might-not-be-known.patch \
+            file://0001-Fix-check-for-working-assembler-gdwarf-4-option.patch \
+ 	   file://0026-CVE-2026-102010.patch \
++	   file://0027-CVE-2026-125709.patch \
+ "
  
- GITHUB_BASE_URI = "https://github.com/libexpat/libexpat/releases/"
+ UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+diff --git a/meta/recipes-devtools/gcc/gcc/0027-CVE-2026-125709.patch b/meta/recipes-devtools/gcc/gcc/0027-CVE-2026-125709.patch
+new file mode 100644
+index 00000000000..cb3a4374752
+--- /dev/null
++++ b/meta/recipes-devtools/gcc/gcc/0027-CVE-2026-125709.patch
+@@ -0,0 +1,378 @@
++From 68b1b9056c70acb31f2964963b51c480ff820602 Mon Sep 17 00:00:00 2001
++From: Jonathan Wakely <jwakely@redhat.com>
++Date: Wed, 28 Oct 2026 10:34:17 +0000
++Subject: libstdc++: Fix buffer overflows in basic_filebuf::overflow [PR118099]
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++If we fail to write the content of the buffer after inserting the
++overflow character into the end of it, then remove that overflow
++character before propagating the error back to the caller. Without this,
++the caller is left with pptr set past epptr, and successive calls to
++overflow will write further past the end of the managed buffer with each
++failure.
++
++The new 118099-codecvt.cc tests were assisted by an LLM because I was
++too lazy to remember how to write codecvt facets.
++
++Assisted-by: LLM
++
++libstdc++-v3/ChangeLog:
++
++	PR libstdc++/118099
++	* include/bits/fstream.tcc (basic_filebuf::overflow): Rewind the
++	put position if outputting the put area fails.
++	* testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc:
++	New test.
++	* testsuite/27_io/basic_filebuf/overflow/char/118099.cc: New
++	test.
++	* testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc:
++	New test.
++	* testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc:
++	New test.
++
++CVE: CVE-2026-125709
++
++Upstream-Status: Backport [https://gcc.gnu.org/cgit/gcc/commit/?id=68b1b9056c70acb31f2964963b51c480ff820602]
++
++Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
++
++Reviewed-by: Tomasz Kamiński <tkaminsk@redhat.com>
++(cherry picked from commit 2d296e9f024edbb49cad1f3ebb5ae34c71ea5f7a)
++---
++ libstdc++-v3/include/bits/fstream.tcc              |  8 +++
++ .../basic_filebuf/overflow/char/118099-codecvt.cc  | 76 ++++++++++++++++++++++
++ .../27_io/basic_filebuf/overflow/char/118099.cc    | 57 ++++++++++++++++
++ .../overflow/wchar_t/118099-codecvt.cc             | 76 ++++++++++++++++++++++
++ .../27_io/basic_filebuf/overflow/wchar_t/118099.cc | 57 ++++++++++++++++
++ 5 files changed, 274 insertions(+)
++ create mode 100644 libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc
++ create mode 100644 libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099.cc
++ create mode 100644 libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc
++ create mode 100644 libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc
++
++diff --git a/libstdc++-v3/include/bits/fstream.tcc b/libstdc++-v3/include/bits/fstream.tcc
++index 99aa296b83c4..0d1d9491cb6a 100644
++--- a/libstdc++-v3/include/bits/fstream.tcc
+++++ b/libstdc++-v3/include/bits/fstream.tcc
++@@ -561,11 +561,18 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
++             }
++ 	  if (this->pbase() < this->pptr())
++ 	    {
+++	      struct _Guard {
+++		~_Guard() { if (_M_p) _M_p->pbump(-1); }
+++		basic_filebuf* _M_p;
+++	      };
+++	      _Guard __g = { };
+++
++ 	      // If appropriate, append the overflow char.
++ 	      if (!__testeof)
++ 		{
++ 		  *this->pptr() = traits_type::to_char_type(__c);
++ 		  this->pbump(1);
+++		  __g._M_p = this;
++ 		}
++ 
++ 	      // Convert pending sequence to external representation,
++@@ -573,6 +580,7 @@ _GLIBCXX_BEGIN_NAMESPACE_VERSION
++ 	      if (_M_convert_to_external(this->pbase(),
++ 					 this->pptr() - this->pbase()))
++ 		{
+++		  __g._M_p = 0;
++ 		  _M_set_buffer(0);
++ 		  __ret = traits_type::not_eof(__c);
++ 		}
++diff --git a/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc
++new file mode 100644
++index 000000000000..e4b1106b9b8d
++--- /dev/null
+++++ b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099-codecvt.cc
++@@ -0,0 +1,76 @@
+++// { dg-do run }
+++// { dg-require-fileio "" }
+++
+++// PR libstdc++/118099
+++// basic_filebuf::overflow leaves streambuf in inconsistent state on I/O error
+++//
+++// Companion test of 118099.cc testing the throwing failure path in overflow:
+++// a codecvt whose do_out always returns error makes _M_convert_to_external
+++// throw after the overflow character has been written to the end of put area.
+++// If the put pointer is advanced before the throw (and only rewound on the
+++// non-throwing error path), a caller that catches the exception and keeps
+++// writing will cause overflow(c) to write past the end of the managed buffer,
+++// just like the original PR libstdc++/118099 testcase.
+++
+++#include <fstream>
+++#include <locale>
+++#include <testsuite_hooks.h>
+++
+++typedef char C;
+++
+++struct failing_codecvt : std::codecvt<C, char, std::mbstate_t>
+++{
+++protected:
+++  result
+++  do_out(state_type&, const intern_type* from, const intern_type*,
+++	 const intern_type*& from_next,
+++	 extern_type* to, extern_type*, extern_type*& to_next) const
+++  {
+++    from_next = from;
+++    to_next = to;
+++    return error;
+++  }
+++
+++  bool do_always_noconv() const throw() { return false; }
+++};
+++
+++static void
+++test_pr118099_codecvt()
+++{
+++  const C val = C('x');
+++  const C canary = ~val;
+++  const int N = 8;
+++  C buf[N * 2];
+++  for (int i = 0; i < N * 2; ++i)
+++    buf[i] = canary;
+++
+++  std::basic_filebuf<C> fb;
+++  fb.pubimbue(std::locale(std::locale::classic(), new failing_codecvt));
+++  fb.pubsetbuf(buf, N); // filebuf can use buf[0..N]
+++  fb.open("tmp_118099_codecvt", std::ios_base::out | std::ios_base::trunc);
+++  VERIFY( fb.is_open() );
+++
+++  // Libstdc++ filebuf throws ios::failure for the codecvt error,
+++  // but the standard allows overflow to return eof instead.
+++  // To make this test portable, we check for either kind of error.
+++  bool got_error = false;
+++  for (int i = 0; i < N * 2; ++i)
+++    try {
+++      std::char_traits<C>::int_type r = fb.sputc(val);
+++      if (std::char_traits<C>::eq_int_type(r, std::char_traits<C>::eof()))
+++	got_error = true;
+++    } catch (const std::exception&) {
+++      got_error = true;
+++    }
+++  VERIFY( got_error ); // a codecvt error actually happened
+++
+++  for (int i = 0; i < N; ++i)
+++    VERIFY( buf[i] == val );
+++  for (int i = N; i < N * 2; ++i)
+++    VERIFY( buf[i] == canary ); // nothing was written past buf[0..N]
+++}
+++
+++int main()
+++{
+++  test_pr118099_codecvt();
+++}
++diff --git a/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099.cc b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099.cc
++new file mode 100644
++index 000000000000..2407119dcb1b
++--- /dev/null
+++++ b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/char/118099.cc
++@@ -0,0 +1,57 @@
+++// { dg-do run }
+++// { dg-require-fileio "" }
+++
+++// PR libstdc++/118099
+++// basic_filebuf::overflow leaves streambuf in inconsistent state on I/O error
+++
+++#include <fstream>
+++#include <testsuite_hooks.h>
+++
+++static void
+++test_pr118099()
+++{
+++  typedef char C;
+++
+++  // Only run if /dev/full already exists as a device: probe it with a
+++  // read-only open first, so we never accidentally create a regular file
+++  // named /dev/full on a hypothetical system with a writable /dev.
+++  {
+++    std::filebuf probe;
+++    if (!probe.open("/dev/full", std::ios_base::in))
+++      return; // no /dev/full here: nothing to test.
+++  }
+++
+++  const C val = C('x');
+++  const C canary = ~val;
+++  const int N = 8;
+++  C buf[N * 2] = { };
+++  for (int i = 0; i < N * 2; ++i)
+++    buf[i] = canary;
+++
+++  std::basic_filebuf<C> fb;
+++  fb.pubsetbuf(buf, N); // filebuf can use buf[0..N]
+++  fb.open("/dev/full", std::ios_base::out);
+++  VERIFY( fb.is_open() );
+++
+++  int i = 0;
+++  // Keep writing until overflow happens (and fails):
+++  while (fb.sputc(val) != std::char_traits<C>::eof())
+++    ++i;
+++  // There should have been N-1 successful calls before overflow failed:
+++  VERIFY( i == (N - 1) );
+++  // Overflow some more:
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++
+++  // Verify that only the first N positions in the buffer were changed:
+++  for (i = 0; i < N; ++i)
+++    VERIFY( buf[i] == val );
+++  for (; i < N * 2; ++i)
+++    VERIFY( buf[i] == canary );
+++}
+++
+++int main()
+++{
+++  test_pr118099();
+++}
++diff --git a/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc
++new file mode 100644
++index 000000000000..add23cc99500
++--- /dev/null
+++++ b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099-codecvt.cc
++@@ -0,0 +1,76 @@
+++// { dg-do run }
+++// { dg-require-fileio "" }
+++
+++// PR libstdc++/118099
+++// basic_filebuf::overflow leaves streambuf in inconsistent state on I/O error
+++//
+++// Companion test of 118099.cc testing the throwing failure path in overflow:
+++// a codecvt whose do_out always returns error makes _M_convert_to_external
+++// throw after the overflow character has been written to the end of put area.
+++// If the put pointer is advanced before the throw (and only rewound on the
+++// non-throwing error path), a caller that catches the exception and keeps
+++// writing will cause overflow(c) to write past the end of the managed buffer,
+++// just like the original PR libstdc++/118099 testcase.
+++
+++#include <fstream>
+++#include <locale>
+++#include <testsuite_hooks.h>
+++
+++typedef wchar_t C;
+++
+++struct failing_codecvt : std::codecvt<C, char, std::mbstate_t>
+++{
+++protected:
+++  result
+++  do_out(state_type&, const intern_type* from, const intern_type*,
+++	 const intern_type*& from_next,
+++	 extern_type* to, extern_type*, extern_type*& to_next) const
+++  {
+++    from_next = from;
+++    to_next = to;
+++    return error;
+++  }
+++
+++  bool do_always_noconv() const throw() { return false; }
+++};
+++
+++static void
+++test_pr118099_codecvt()
+++{
+++  const C val = C('x');
+++  const C canary = ~val;
+++  const int N = 8;
+++  C buf[N * 2];
+++  for (int i = 0; i < N * 2; ++i)
+++    buf[i] = canary;
+++
+++  std::basic_filebuf<C> fb;
+++  fb.pubimbue(std::locale(std::locale::classic(), new failing_codecvt));
+++  fb.pubsetbuf(buf, N); // filebuf can use buf[0..N]
+++  fb.open("tmp_118099_codecvt", std::ios_base::out | std::ios_base::trunc);
+++  VERIFY( fb.is_open() );
+++
+++  // Libstdc++ filebuf throws ios::failure for the codecvt error,
+++  // but the standard allows overflow to return eof instead.
+++  // To make this test portable, we check for either kind of error.
+++  bool got_error = false;
+++  for (int i = 0; i < N * 2; ++i)
+++    try {
+++      std::char_traits<C>::int_type r = fb.sputc(val);
+++      if (std::char_traits<C>::eq_int_type(r, std::char_traits<C>::eof()))
+++	got_error = true;
+++    } catch (const std::exception&) {
+++      got_error = true;
+++    }
+++  VERIFY( got_error ); // a codecvt error actually happened
+++
+++  for (int i = 0; i < N; ++i)
+++    VERIFY( buf[i] == val );
+++  for (int i = N; i < N * 2; ++i)
+++    VERIFY( buf[i] == canary ); // nothing was written past buf[0..N]
+++}
+++
+++int main()
+++{
+++  test_pr118099_codecvt();
+++}
++diff --git a/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc
++new file mode 100644
++index 000000000000..bcbbd58ee9c1
++--- /dev/null
+++++ b/libstdc++-v3/testsuite/27_io/basic_filebuf/overflow/wchar_t/118099.cc
++@@ -0,0 +1,57 @@
+++// { dg-do run }
+++// { dg-require-fileio "" }
+++
+++// PR libstdc++/118099
+++// basic_filebuf::overflow leaves streambuf in inconsistent state on I/O error
+++
+++#include <fstream>
+++#include <testsuite_hooks.h>
+++
+++static void
+++test_pr118099()
+++{
+++  typedef wchar_t C;
+++
+++  // Only run if /dev/full already exists as a device: probe it with a
+++  // read-only open first, so we never accidentally create a regular file
+++  // named /dev/full on a hypothetical system with a writable /dev.
+++  {
+++    std::filebuf probe;
+++    if (!probe.open("/dev/full", std::ios_base::in))
+++      return; // no /dev/full here: nothing to test.
+++  }
+++
+++  const C val = C('x');
+++  const C canary = ~val;
+++  const int N = 8;
+++  C buf[N * 2] = { };
+++  for (int i = 0; i < N * 2; ++i)
+++    buf[i] = canary;
+++
+++  std::basic_filebuf<C> fb;
+++  fb.pubsetbuf(buf, N); // filebuf can use buf[0..N]
+++  fb.open("/dev/full", std::ios_base::out);
+++  VERIFY( fb.is_open() );
+++
+++  int i = 0;
+++  // Keep writing until overflow happens (and fails):
+++  while (fb.sputc(val) != std::char_traits<C>::eof())
+++    ++i;
+++  // There should have been N-1 successful calls before overflow failed:
+++  VERIFY( i == (N - 1) );
+++  // Cause some more calls to overflow, which should also fail:
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++  VERIFY( fb.sputc(val) == std::char_traits<C>::eof() );
+++
+++  // Verify that only the first N positions in the buffer were changed:
+++  for (i = 0; i < N; ++i)
+++    VERIFY( buf[i] == val );
+++  for (; i < N * 2; ++i)
+++    VERIFY( buf[i] == canary );
+++}
+++
+++int main()
+++{
+++  test_pr118099();
+++}
++-- 
++cgit 
++
