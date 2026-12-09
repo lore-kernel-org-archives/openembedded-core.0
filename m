@@ -1,62 +1,62 @@
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8375.1796855567593906814
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8318.1796855575410670247
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:32:47 -0800
+ Wed, 09 Dec 2026 14:32:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=jGCyoAo1;
- spf=pass (domain: smile.fr, ip: 209.85.128.46, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so9120115e9.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:47 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=Z1DXyI1a;
+ spf=pass (domain: smile.fr, ip: 209.85.128.41, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so7139945e9.3
+        for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 14:32:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796855566; x=1797460366; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1796855574; x=1797460374; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=hdxMVsOAQY2kszVrTX90yknj6Wibg2DGeKjc+KxoL3w=;
-        b=jGCyoAo1Lz6uZW5TNQd2X+iVqoFkctllq1D5O50yKyWwXhGgLq9TmbFe3iUbtI3B7T
-         Xcb8ohN1zbHyP4vdO+aXHsRPXJVta+x4YRifGNkeyQUWxLBEvNgyEuzBmeNt+63W8bEM
-         4V3OXRXB7O5I/MC2JD2NX7Gc9t58KR2aAj0S41Q5oHOA0nZSUOx3e2Aj6AbYTp/goYY5
-         zeBdlQeCy7yN05+rIMwZa+2u60wf2y/feJ2IKlmBOv2C3zunOo3IJ0aAeXVdrAkAyP0l
-         r0eRpuGuwkUStLY2W0jxG0rKl7R3fIZnGrjPc9E9s8IMrC5xKm5up1l/6zoY6BKbWOdS
-         tXdA==
+        bh=dWtqC9FwHMGUmZZ4vNPlxpEgULnuO4pDRG6+ZXN4G40=;
+        b=Z1DXyI1aCMBy4TbMe6OU/IXz7Pm1SEOyk0iZyTza0V4PP7s6I1zdF9IKKpMJCAuhU6
+         4cx+c7k/d+QZderbIHnJjp5BxGLM36wozdJ5BSa7aQ6XtB4tobQB4JXx6XVB3ag6Fy1k
+         nFMquX6567kP8Et0Q/ni0R4TQpjaaW5ymrpGiG9Fqm2KnkMsiB8oJEDfFdO6PPFZ9rUi
+         Y3Ljm0xe4UwGdHcPwYdFVoexPgSX+n1W4Qob//jKQTaRNtXQd6ijkJFhIyFW5kov5T+J
+         XcYjY/DGMBtDiaZxZkiwbHU37KtxHk2ZlmDNlJNZM5+vEQ3koqq9ij3sscpvkkKDHGyd
+         PFZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855566; x=1797460366;
+        d=1e100.net; s=20260707; t=1796855574; x=1797460374;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=hdxMVsOAQY2kszVrTX90yknj6Wibg2DGeKjc+KxoL3w=;
-        b=doqYzNBHqupwDS2ei+za003iAnANgepyhHH7xa7kcvp6YMHkRZlZ/pXgt3LSDu6siC
-         zqS2dK98DiTZaN2YG5sTC1eAzn5V7icpt6SXsZXKPMLIJK9Q9wWLmXyWctOeHL3kGlcV
-         vfTr/Gl6al7CPZsYy0unPLJ/mulCGBGYWRRHSEqv6jOU3iWEv7hSdtl3RwD9OoYO4pVy
-         tXLl8QrqCOTlJN+7U2kUwSBIqpiMsYQdUW00K1MUlVdH1H631c0rw82PAjrWco30rSuf
-         8G5Mzpz7toV5d3zLL+rwz32jeDDH3QqWF67aCKArRUfUhQSo3b10Q6P7l9TNzP8i7rRm
-         aV7A==
-X-Gm-Message-State: APuU4Z8ureHkcR/0oS9Irtg83/SiRAqM0MQUtQQ5HB9yEMdiEMVAlGaD
-	VjW5oUmne3rpeDQ19dKogX87fdnneqmh0mkUkDcMXEUig4ePEhjRTD8bgP40Yrag+R1fyoWUFcj
-	pp8MJGD8=
-X-Gm-Gg: AZFdTZcpMFE60hOjYrOu/j73nkzG9jnlWBq/2rZZsvmFtLHJoJa794tW/nPzNyy8B/7
-	h++YX3DiZA8y9SqR+n8H9ou1Fwag8Bvsl5JexPyDHF0qoJV/kH0NIQcIGtDm/zeWHPMvNIQh0gy
-	udgNaeTEee31LXF18XkG15c5F6ALnn2YGWOFvIGZVcA8QTwGlyHwacHR4L17kP/d4X1Zl6zKQaU
-	sZFb0BXu5BAdnM52ea99EIOK99HxjJI1LxfSJ7GTt3O19X7LA0MsQaaT38BcsBbmBbSnpNpEu4W
-	OT8yMbvmsIQAVbjn26sWpOJ4fN2miNbBagKXqQEQ6eo+EllU3QzfjZkmMq9NPZ19vz5APuPbhkf
-	3LDkkvXxVotSnWF/dQcTkvhyDLPZ/wi/qBfZbCZf71/xCJlIUINjHL0BdsOrVmXnDzSxsLZBRQf
-	wtQ4+/N6OPmnTRrcLANQ4dAJF7Yx7h5lxkcNCe0A0l5A7OIv3YvGpFMMSEYgIMsM00pDs8HsmO3
-	Yy5vssql+3G0PlsRlRXYrCVEUt0RyD2pSm6maZ+lf1nZDEXGSHbVE3bMNDJ+I/uAUYsyPdsstZC
-	h/ogR+/cWl8SGesLGTqtyZWZpqCXKFASyWW89of3u9xjqDVbXiIovRIyJ3eqFMP2H1gwOi6iqU6
-	HsvUYIUg6yNLFT/CiCCp7rLo7uopuu7H7nt+p0CCEqp71R3TqVw==
-X-Received: by 2002:a05:600c:1986:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bc0ed26b08mr76708985e9.20.1796855566084;
-        Wed, 09 Dec 2026 14:32:46 -0800 (PST)
+        bh=dWtqC9FwHMGUmZZ4vNPlxpEgULnuO4pDRG6+ZXN4G40=;
+        b=aGd85tv8yBsS8zkRTGwQiZrh7SESmp2pFdfkR2O79VxIklJhacdQCzHVMUPCKe9iKt
+         jEdz9Ir73yHXRiJ0FVx37LqKg/6DlkumMeodUsPPk9S6SUWmPcbheBbHMedISH0tHBlI
+         3XgBTcAft/t/mDSh9PDIX5KKcboADr84oWgrk6FZaP32EZeZQA2EaRD1TPIIIxXW6d7Q
+         RlkOmDAWrdwXtehpQeEter0jR1E9Oqkp6oQiiZz2i5HUJK7Hpl2LH4qJnYnRcTLErkwt
+         /DWhmYs3MMOk6bv/Btm/w79SvKgN4Hwsk8WKjfCeorQTvIcq0kNHQfDD77oO3mKjKrI2
+         gWUw==
+X-Gm-Message-State: APuU4Z+8KAb/B7m685RoKYQiwzsIGT3ChqzkRwCPbm3PdcdmC6Ihr4e8
+	u1GxQtlU2JTiMiFTjQ0K2drM96ibqNS7MjmYW1MGlr3A93Yn2J/N5ex+oPLVSXJvs9wMicZ9Z3s
+	/NkOOv+c=
+X-Gm-Gg: AZFdTZfG8vU4CjIzo1UORr4NF1Yej2BzZYWSA7mTWfrmCVwH8ypVtCq3uF7hOFNYuA/
+	qu8X+SJ4C+iPLyq0vaEh9I0aV9Zi1UxHpF8/Bz/sJ5AUrQXuPMWZ5b/H1RSvcyRIbKX7Vfa2G42
+	FMQe623m0FZDDPjgWFfP4AbfVLjhU2yyf/ycg6Bz+sDNxY4PNYs/S4Cyxl4nlbWy/Ogq/3C/5re
+	PoJQ9RhjreWujtO+Ur8Im8k7sGh7UcBt0WM01PJ9Iq4W+IkJjGF3Dnf1q/vxcYoJVUvtL7/nVGy
+	dd7nqLADkB+WbY6ezIt24rkjIHhoT+RPoOQwhcGSsgQD66C62WR8Gt0lHuppWlJLahYCUMwZs5U
+	prH84z6ItnAR0yNFuMKTXWFv9CLUd25o/H0IPQxBQkBkxPg0hX2wsYWBgj7TQAVmRl9GLGpGyeH
+	qsb9cX8hGrMfG7y9d5/N1qs8erxaaoa0/o22OHL7HUCfP7yH6S5iTMTjsLxlr7dWIjjuVJ9tp5r
+	LWj+uNP+erYJOkJIHlQ2eDRlgyCYfHJrXz03QXYo9T0DKifJ+BNt6EEcU+L2BC0i0R86rbXkyV/
+	pDR4Nru+jtukYMcShtMbxlOtOEI4eF+2cvoSY3T7OJuXdS36LzvEMRUEmEudrvS5qWTbZ/PbIFS
+	2/1gheLoBPy7fBAYiLtliQzwyF+VR
+X-Received: by 2002:a05:600d:a:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bc0ed5a9dbmr66563105e9.31.1796855574050;
+        Wed, 09 Dec 2026 14:32:54 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.45
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a981011sm6222315e9.1.2026.12.09.14.32.53
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:32:45 -0800 (PST)
+        Wed, 09 Dec 2026 14:32:53 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 16/76] libXi: upgrade 1.8.3 -> 1.8.4
-Date: Wed,  9 Dec 2026 23:31:17 +0100
-Message-ID: <074d222c30ea11180413bb6b9c2330ce20364586.1796836614.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 31/76] gstreamer1.0: set status for CVE-2026-111183
+Date: Wed,  9 Dec 2026 23:31:32 +0100
+Message-ID: <d284e2cbf731c22ad1b79dc3b5700c493fe5bc43.1796836614.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1796836614.git.yoann.congal@smile.fr>
 References: <cover.1796836614.git.yoann.congal@smile.fr>
@@ -64,52 +64,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:32:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252422
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252437
 Content-Type: text/plain; charset="utf-8"
 
-From: Omkar Patil <OmkarAbaji.Patil@windriver.com>
+From: Peter Marko <peter.marko@siemens.com>
 
-Security and bug-fix point release;
+Fixed release is mentioned in [1].
+CVE data is still incorrect more than a month after release.
 
-Fixes the following CVEs:
-*CVE-2026-93541: Out-of-bounds read in libXi's XQueryDeviceState().
-*CVE-2026-93542: Out-of-bounds read in libXi's XI2 class parsing via size_classes()
-                 and copy_classes().
-*CVE-2026-93543: Out-of-bounds read in libXi's XI2 class parser.
-*CVE-2026-93544: Out-of-bounds read in libXi's XI2 XIQueryDevice reply parsing.
-*CVE-2026-93545: Out-of-bounds read in libXi's XListInputDevices().
-*CVE-2026-94281: Out-of-bounds read in libXi's XListInputDevices() class parsing.
-*CVE-2026-94282: Out-of-bounds read in libXi's XI2 enter/leave/focus cookie conversion.
-*CVE-2026-109089: libXi XGetDeviceControl Control Type Mismatch Heap Buffer Overflow
-*CVE-2026-109090: libXi XGetDeviceControl DEVICE_ENABLE Heap Buffer Overflow
+[1] https://gstreamer.freedesktop.org/security/sa-2026-0088.html
 
-Reference:
-https://lists.x.org/archives/xorg-announce/2026-October/003752.html
-https://lists.x.org/archives/xorg-announce/2026-October/003754.html
-
-Signed-off-by: Omkar Patil <OmkarAbaji.Patil@windriver.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(From OE-Core rev: b6c5754865ea76ccb565c7209989352deaea2f3a)
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
-Signed-off-by: Bastien Jauny <bastien.jauny@smile.fr>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit f3a8e45aba52da31a524a3e9d49d2275d4fd9e0d)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../xorg-lib/{libxi_1.8.3.bb => libxi_1.8.4.bb}                 | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/xorg-lib/{libxi_1.8.3.bb => libxi_1.8.4.bb} (88%)
+ meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.9.bb | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/meta/recipes-graphics/xorg-lib/libxi_1.8.3.bb b/meta/recipes-graphics/xorg-lib/libxi_1.8.4.bb
-similarity index 88%
-rename from meta/recipes-graphics/xorg-lib/libxi_1.8.3.bb
-rename to meta/recipes-graphics/xorg-lib/libxi_1.8.4.bb
-index 240215379fe..fb89e3e5262 100644
---- a/meta/recipes-graphics/xorg-lib/libxi_1.8.3.bb
-+++ b/meta/recipes-graphics/xorg-lib/libxi_1.8.4.bb
-@@ -18,6 +18,6 @@ PE = "1"
- XORG_PN = "libXi"
- XORG_EXT = "tar.xz"
+diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.9.bb b/meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.9.bb
+index 3a97ee009ec..0bff1e17ad8 100644
+--- a/meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.9.bb
++++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.9.bb
+@@ -74,5 +74,6 @@ CVE_PRODUCT = "gstreamer"
+ CVE_STATUS[CVE-2026-5056] = "cpe-stable-backport: Fixed since 1.28.2"
+ CVE_STATUS[CVE-2026-12891] = "cpe-stable-backport: Fixed since 1.28.5"
+ CVE_STATUS[CVE-2026-12892] = "cpe-stable-backport: Fixed since 1.28.5"
++CVE_STATUS[CVE-2026-111183] = "cpe-stable-backport: Fixed since 1.28.8"
  
--SRC_URI[sha256sum] = "7ad60056f01af4f786cfe93b3a7707447711626fc8da2637bec71a90409babe5"
-+SRC_URI[sha256sum] = "ddd6057b89a91903bc2f884d55c8467440906945e482c36547260dff28661afc"
- 
- BBCLASSEXTEND = "native nativesdk"
+ PTEST_BUILD_HOST_FILES = ""
