@@ -1,252 +1,350 @@
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.17550.1796896625254455724
+Received: from aer-iport-5.cisco.com (aer-iport-5.cisco.com [173.38.203.67])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17605.1796896869433768188
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 01:57:05 -0800
+ Thu, 10 Dec 2026 02:01:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=MF6Xkhvm;
- spf=pass (domain: smile.fr, ip: 209.85.221.41, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so445091f8f.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 01:57:05 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=dKGazE+5;
+ spf=pass (domain: cisco.com, ip: 173.38.203.67, mailfrom: dkelaiya@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796896623; x=1797501423; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=W4I2TMSPWYU369UWAypWNy5RwZ9nr0oequ5J+4tt3wM=;
-        b=MF6Xkhvma9szxrBPqb3MhuaTt9qqnw7KmxomVS3dszlJMcnHySmSUHYF+H9MfvdGWC
-         QOAf/HwngQX73g+/V2tYM0ZYtGbsbfH/e7HZYB/Foox9Xnt1H12cXULSzKlQo57vuJoj
-         qjRSQOFkEwoqQDkQcvESE66CrflgGnBrvD3o425VhnANL0vp+N58ghm52BfpYAP47BM/
-         DLPEc7GO/E77h0cv9A/4l3966MrRijtOGgnHysowqWb8R1icv75y7G+XIvmRj6+MetTf
-         DANa3rAKpp2FJ6keBfMBCj/i6tMVlnf3kx5t8wmmjVRTeswngtM8Tcz3ORJhf1vBOXHR
-         53GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796896623; x=1797501423;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W4I2TMSPWYU369UWAypWNy5RwZ9nr0oequ5J+4tt3wM=;
-        b=scidFEafd1MncrtXCiGKwo5HJ6bivEeZM8aPUnUbXT8qUSyTPygg6MuHiILMY46ACc
-         4vXKNA2cJhHp7ES8emv+UgZqBiz9bYekVrVHLfFMy9DmXU1QAxgOySJqp2fj7eUDKtow
-         hbtu7UqO9RDEtawySepWfh+L56G+EYM85yRH1B+CtywTDUs2L0youGvfAnoqEPlaGC3T
-         LWPRnB5A63PmzVX4cdljpvD+H/WT3wo0OmQFh2qx1LslsdU79RQP97I3ks7Cy7lXFxot
-         xfI8AWr8yfIzMq/jVtNYfys6P6qn6q+CbD9qkXl+b8DOkcPaGZcP3xQTOamdkbo+OefD
-         Oswg==
-X-Forwarded-Encrypted: i=1; AL+hErHTBBiN3qd8fWhaon3m3Y2F2GRiJ8Dyjh7IEkLjeXcauHMDDgK0QpXFJW9zdhjl5isSX+03lB6ANul6n4OAzh2tVQ==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uEN2XDjeC+dlta4u1A+RmA+2BUGjTEOFXjZcxRNatRk3cfSn76L
-	adFzvU0HnJOTeZQ1R1sqi5efH6XdUnHSRzptkCfnAErSyGea3ZinJJaDOlzv8kHqGpY=
-X-Gm-Gg: AZFdTZeizFPcgd3OG6sG1RLa/W2f/nW4o2grseFZrlcu0EmepB0XATwMH63dsgm/hpn
-	W2aay6i7sp2vkMlhCpesXQJ28AFV1snrzTGRSZmv0qnvtaqBiz7nONMAS1B7DiIWCqwu5pt5eJK
-	0p+KP0yuf+p+mt9OCQDkqG23ezRYd7Stv8GXbha4AK8xVRAjEgjQaRMQj+JTAgimPw18WEES7yg
-	WOVpLi80Q9PDPPYS5a9aZwqSl0BFZHEUaaviR4vtoGpPdgH9Zkm5OrA+Sckeopil0/gX1z7tq0z
-	X9iIxPch6tEo/B9uGda50s+lO74OfKZhZYvu+9H9MyxYnGrSFycFaECsjqmaJfZT4uQlRC29uWo
-	Jh2MMmbe7njN8rPOyQ/dXNuB9KAmKtuglT5Jdczx/AuhHcaxfHEdWfk76rDAfQY3Xv56iWQG3Jq
-	0hgDjr/nK77d/4/tX9/4w2tAq80217RR5c62ZijZCCh4P5cIqjQNMKulF2teajX5fK23Mf09teU
-	KDj1C+92YSb4y+wKaXZV4SQN/9kassj3nHOiLWwwB/gwbYWzOg7cncPJ0oALElIIaL38IMMI4+j
-	/UsQZtwdcmhTZgV/q9BaFXJZHR5SXrWwcdB47Aeg3Y/Y2aFxibX3eOn66UpfT5ohdyAQVH2dxbu
-	FEjwD/foQWSiVZ9gw
-X-Received: by 2002:a5d:594a:0:b0:4cd:bb56:3cad with SMTP id ffacd0b85a97d-4e1b9abfd66mr2234488f8f.11.1796896623314;
-        Thu, 10 Dec 2026 01:57:03 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885b26bsm11644532f8f.28.2026.12.10.01.57.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 01:57:02 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 10:57:02 +0100
-Message-Id: <DNGYOWHDHEBJ.296ZTKEBHZPM@smile.fr>
-Subject: Re: [OE-core] [blacksail][PATCH] rsync: fix CVE-2026-119741
-From: "Yoann Congal" <yoann.congal@smile.fr>
-To: <dkelaiya@cisco.com>, <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.20.0
-References: <20261206181925.3321541-1-dkelaiya@cisco.com>
- <DNG1KE2W4RB9.3FBWHJJXEZ38Y@smile.fr>
- <218985.1796893097095847899@lists.openembedded.org>
-In-Reply-To: <218985.1796893097095847899@lists.openembedded.org>
+  d=cisco.com; i=@cisco.com; l=10655; q=dns/txt;
+  s=iport01; t=1796896869; x=1798106469;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=XM+3fhbqN5hMaxTqjiouwxGb3cADYFRgiL9tDgFQlhY=;
+  b=dKGazE+5lrExGIITkpPONq04pOV1m7Z4xJUxxcIhLAgbdpfl5v1LWH/N
+   kPVGGZ9WgkQ8lLzO8comvVIPO3FoE9RwI6Aj925busnbTQ8d0X5NQG+5Z
+   1ga01ZHXg4+AWU6XzyUAZzwKIso5nPObLYAtu/O/sQwxg67KKiN2patyf
+   9HqiBges09gnCTNRwADAoLwCGD4MJfDpXqdVC4BVOOaEc0Cm2L5ikBj4a
+   RNftHR7+C6u+r5uqSBo15e5hcB/QnO6+4z4RuqyT9s49OQZ67YNPk/vO9
+   FSETo4nukIKOwWEpcUFj+XlO1qtNhQU0LQR9/kGCNp6aGAJHPGKRx1cm4
+   g==;
+X-CSE-ConnectionGUID: 0VmAvjWYSt2tc/NyWTYijQ==
+X-CSE-MsgGUID: 93HjVbPzSJalP0z9xUGheA==
+X-IPAS-Result: =?us-ascii?q?A0BNAgCCdxpr/9VK/pBaglmCGD91YENJA5ZKkVOIVIQFg?=
+ =?us-ascii?q?X4PAQEBDy4WDQQBAYUFjiYCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBA?=
+ =?us-ascii?q?QECAQcFgQ4Thk8NkBIBAgEEJgsBGAEtLAMBAlYEIyGDAgGCdAMRuV+BeTOBA?=
+ =?us-ascii?q?YMpAYFU2zMBCxQBgTiFQognXRgBhH8nGxuBcoEVg2qBBYFcAQECGIEwhlwEg?=
+ =?us-ascii?q?iKBDIFUHmSMDAKBSIoDSIEeA1ksAVUTDQoLBwWBaAM1EioVbjIdgSM7F4EHG?=
+ =?us-ascii?q?wYFgRyBHoESgQNbgSsmXQEhgQaBdgKCUIIAAgFGQQ4HRVMJJUMSRyQiCBIJA?=
+ =?us-ascii?q?RMaLAqBGjU8CSY/FQxnCxoFYQgCDQxyORAwHCQvBRcmPBsHgQwnHRsXDgIoB?=
+ =?us-ascii?q?hUhC4ELGgUHbQcVGA1IESw3FRkEPm4HlS14gggNARI9FjsBByQgAmN6LSKSb?=
+ =?us-ascii?q?x0JCJAVgiGBNZ4egT4KKIN7jCaNP4d8GjOqcwuYfYoLKoNWFpUjNGiEa4FoP?=
+ =?us-ascii?q?IFZcBWDIglKGQ+OLgsLgRQBCYJChRPJRicyAgkDLwEBBwIHDgMLgWiQAYF/A?=
+ =?us-ascii?q?QE?=
+IronPort-Data: A9a23:6ykqEauVeWB3HUaJXaEHozCD8efnVAJfMUV32f8akzHdYApBsoF/q
+ tZmKT/SO/uIZjDwc9BwOoS3oBtTv5ODzN4xHAtrrys8RigXgMeUXt7xwmUckM+xwmwvaGo9s
+ q3yv/GZdJhcokf0/0nrb/656ykmiMlkf5KkYMbcICd9WAR4fykojBNnioYRj5Vh6TSDK1vlV
+ eja/YuFaTdJ5xYuajhKsvja8Es21BjPkGpwUmIWNKgjUGD2zxH5PLpHTYmtIn3xRJVjH+LSb
+ 47r0LGj82rFyAwmA9Wjn6yTWhVirmn6ZFXmZtJ+AsBOszAazsAA+v9T2Mk0NS+7vw60c+VZk
+ 72hg3AfpTABZcUgkMxFO/VR/roX0aduoNcrKlDn2SCfItGvn3bEm51T4E8K0YIwothyKH9My
+ s0jNGoRZVellt2K8bO5c7w57igjBJGD0II3s3x6iDWcBvE8TNWaGePB5MRT23E7gcUm8fT2P
+ pZFL2AyMFKfP1sVYwx/5JEWxI9EglHzcDBcoVOErII84nPYy0p6172F3N/9JIfTGZ8MwhvwS
+ mTurj/ZAC8QDM6k6zOByiq+1//ysiP2cddHfFG/3rsw6LGJ/UQUEBAQWF6xrPW1h0L7UNVFJ
+ mQQ+zEytu417EGtQ9z3UhG0rXLCuQQTM+e8CMUz5RvIzu/f5ByUQzFeCDVAc9ch8sQxQFTGy
+ 2O0oj8gPhQ32JX9dJ5X3u78Qe+aUcTNEVI/WA==
+IronPort-HdrOrdr: A9a23:W4OY8aqUFTxzeVKMhvisGREaV5odeYIsimQD101hICG9vPb2qy
+ nIpoV/6faaslcssR0b9OxoW5PwI080i6QU3WB5B97LN2PbUQCTQr2Kg7GP/9SZIVycysdtkY
+ F9bqN5FNr8SXJ+jcr8/U2ENuxI+qjizEht7t2uqUuEimpRGsZd0zs=
+X-Talos-CUID: 9a23:vaHK+GwxVzsMRJqLHAvaBgVMJMUMbH/i/UzMeVOzTkB4d4GkSF2prfY=
+X-Talos-MUID: =?us-ascii?q?9a23=3AdqQsGww4oLvkfDyl0FchfKSNL1OaqPX1KEIzm60?=
+ =?us-ascii?q?UgOuNMRQoKWaNsRu3T6Zyfw=3D=3D?=
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,89,1794873600"; 
+   d="scan'208";a="63142145"
+Received: from aer-l-core-12.cisco.com ([144.254.74.213])
+  by aer-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 10 Dec 2026 10:01:07 +0000
+Received: from sjc-ads-5675.cisco.com (sjc-ads-5675.cisco.com [10.28.88.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aer-l-core-12.cisco.com (Postfix) with ESMTPS id 22A4618000AFC;
+	Thu, 10 Dec 2026 10:01:07 +0000 (GMT)
+Received: by sjc-ads-5675.cisco.com (Postfix, from userid 1887444)
+	id BEF2DCC1611; Thu, 10 Dec 2026 02:01:05 -0800 (PST)
+From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Darsh Kelaiya <dkelaiya@cisco.com>
+Subject: [OE-core][blacksail][PATCH v2 1/2] perl: fix CVE-2026-15534
+Date: Thu, 10 Dec 2026 02:01:02 -0800
+Message-Id: <20261210100102.2269820-1-dkelaiya@cisco.com>
+X-Mailer: git-send-email 2.35.6
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-5675.cisco.com [10.28.88.189];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.28.88.189, sjc-ads-5675.cisco.com
+X-Outbound-Node: aer-l-core-12.cisco.com
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 09:57:10 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252496
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 10:01:20 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252497
+Content-Type: text/plain; charset="utf-8"
 
-On Thu Dec 10, 2026 at 9:58 AM CET, Darsh Kelaiya -X (dkelaiya - E INFOCHIP=
-S PRIVATE LIMITED at Cisco) via openembedded-core wrote:
-> Hi Yoann,
->
-> The rsync recipe does not enable ptest. These are upstream source-tree
-> regression tests, so the successful BitBake build did not run them. I
-> built the patched 3.5.1 source natively and ran:
->
-> python3.11 runtests.py hashsearch-dup-chain hashsearch-collision-skip
->
-> Both tests passed.
->
-> The tests deliberately create blocks with matching weak checksums but
-> different strong checksums. They check that long duplicate chains and
-> --inplace entries still find valid matches, and that collision runs do
-> not cause excessive hash-search work or skip valid blocks. The second
-> patch only adjusts the tests to parse locale-formatted statistics.
->
-> I prefer to retain the tests with the fix. They are part of the
-> upstream regression coverage.
+From: Darsh Kelaiya <dkelaiya@cisco.com>
 
-Ok, but as I said: Outside of the expected ptest/oe-selftest, the
-test "tricks" like this one should be explained: please send a new
-version with how to run those tests in the commit message.
+Backport the two upstream regex cache changes [1,2] identified in the
+CVE announcement [3]. The first adjusts the countdown states so the
+second can use STRLEN counters and guard cache allocation arithmetic.
+The follow-up discussion clarifies the affected version range [4].
 
-Thanks!
+The same source changes are merged on OE-Core master [5].
 
-> Regards,
-> Darsh
->
-> On Wed, Dec 9, 2026 at 01:29 PM, Yoann Congal wrote:
->
->>=20
->> On Sun Dec 6, 2026 at 7:19 PM CET, Darsh Kelaiya -X (dkelaiya - E
->> INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
->>=20
->>> From: Darsh Kelaiya <dkelaiya@cisco.com>
->>>=20
->>> Backport the upstream hash_search() collision-work fix [1] to rsync
->>> 3.5.1. A malicious receiver can exhaust sender CPU by supplying weak
->>> checksum collisions with non-matching strong checksums [2].
->>>=20
->>> Bound consecutive failed rolling-offset checks and remove redundant
->>> entries from collision chains while preserving --inplace protections.
->>> Include both upstream regression tests and their locale correction
->>> [3] so period-separated statistics are parsed correctly. Limit the
->>> follow-up to those two tests.
->>>=20
->>> [1] https://github.com/RsyncProject/rsync/commit/a7404a9a633cff28ee1602=
-f328b9c3fa69cdbd04
->>>=20
->>> [2] https://nvd.nist.gov/vuln/detail/CVE-2026-119741
->>> [3] https://github.com/RsyncProject/rsync/commit/8718cd28c542985129aa6f=
-5375d970f3b9c86bb1
->>>=20
->>>=20
->>> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->>> ---
->>> .../rsync/files/CVE-2026-119741_p1.patch | 659 +++++++++++++++++++++
->>> .../rsync/files/CVE-2026-119741_p2.patch | 72 +++
->>> meta/recipes-devtools/rsync/rsync_3.5.1.bb | 2 +
->>> 3 files changed, 733 insertions(+)
->>> create mode 100644
->>> meta/recipes-devtools/rsync/files/CVE-2026-119741_p1.patch
->>> create mode 100644
->>> meta/recipes-devtools/rsync/files/CVE-2026-119741_p2.patch
->>>=20
->>> diff --git a/meta/recipes-devtools/rsync/files/CVE-2026-119741_p1.patch
->>> b/meta/recipes-devtools/rsync/files/CVE-2026-119741_p1.patch
->>> new file mode 100644
->>> index 0000000000..81f19a8d6a
->>> --- /dev/null
->>> +++ b/meta/recipes-devtools/rsync/files/CVE-2026-119741_p1.patch
->>> @@ -0,0 +1,659 @@
->>> +From a7404a9a633cff28ee1602f328b9c3fa69cdbd04 Mon Sep 17 00:00:00 2001
->>> +From: Omar Elsayed <omarelsayed161@gmail.com>
->>> +Date: Tue, 20 Oct 2026 10:28:03 +0300
->>> +Subject: [PATCH] match: bound hash_search collision work (#1132)
->>> +
->>> +* Fix hash_search() duplicate-chain regression (#1115) and collision
->>> flood
->>> +
->>> +When a hash chain contains > MAX_CHAIN_LEN identical colliding blocks
->>> +(such as 0x00 sparse regions colliding with 0xFF blocks at 64K/128K
->>> +block sizes), walking every duplicate entry exhausts MAX_CHAIN_LEN bef=
-ore
->>>=20
->>> +reaching valid matching blocks further down the chain (#1115).
->>> +
->>> +Track the strong checksum of the last failed chain entry
->>> (last_false_sum2)
->>> +and unlink subsequent duplicate entries sharing the same strong checks=
-um
->>> +(unless protected by SUMFLG_SAME_OFFSET in --inplace mode) so duplicat=
-es
->>> +are neither re-walked nor counted repeatedly against MAX_CHAIN_LEN.
->>> +
->>> +Additionally, if 4 consecutive 1-byte rolling offsets experience a
->>> +weak-checksum collision where the entire chain fails to match, advance
->>> +offset by a full block rather than computing a full strong checksum on
->>> +every single byte.
->>> +
->>> +* Split hash_search() collision tests and add boundary/--inplace cover=
-age
->>>=20
->>> +
->>> +Split testsuite/collision_test.py into two dedicated regression suites=
-:
->>> +
->>> +1. testsuite/hashsearch-dup-chain_test.py:
->>> + - Verifies forward chains (> MAX_CHAIN_LEN duplicates),
->>> + multi-group interleaved duplicate chains, and --inplace
->>> + SUMFLG_SAME_OFFSET preservation when mutating the chain after a
->>> + subsequent duplicate is overwritten on disk.
->>> +
->>> +2. testsuite/hashsearch-collision-skip_test.py:
->>> +- Asserts explicit O(N/B) hash_hits CPU bounds and exact literal/match=
-ed
->>> + bandwidth bounds across skip boundaries (3, BLOCK, BLOCK+3, BLOCK+4,
->>> + 2*BLOCK+3, 2*BLOCK+6, and 10*BLOCK+137) in both standard and
->>> + --inplace modes, and documents the bunched-perturbation hazard case.
->>> +
->>> +* Unlink redundant SUMFLG_SAME_OFFSET duplicates in hash_search()
->>> +
->>> +In --inplace mode, when > MAX_CHAIN_LEN identical basis blocks match
->>> +at their aligned offsets (such as 0x00 sparse runs), every matching
->>> +entry acquires SUMFLG_SAME_OFFSET. Skipping deduplication for all
->>> +SUMFLG_SAME_OFFSET entries left all pinned duplicates in the chain,
->>> +exhausting MAX_CHAIN_LEN, inflating false_alarms, and hiding valid
->>> +basis blocks behind them.
->>> +
->>> +Track the flags of the entry that set last_false_sum2 (last_false_flag=
-s).
->>>=20
->>> +Once a SUMFLG_SAME_OFFSET entry has been retained as last_false_sum2,
->>> +unlink subsequent duplicate entries carrying SUMFLG_SAME_OFFSET as wel=
-l,
->>> +while still preventing unpinned entries from unlinking a pinned entry.
->>> +
->>> +Add Case 4 to testsuite/hashsearch-dup-chain_test.py to verify that
->>> +> MAX_CHAIN_LEN pinned duplicate blocks are unlinked and trailing vali=
-d
->>> +blocks behind them are matched with 0 extra literal bytes.
->>> +
->>> +CVE: CVE-2026-119741
->>> +Upstream-Status: Backport [ https://github.com/RsyncProject/rsync/comm=
-it/a7404a9a633cff28ee1602f328b9c3fa69cdbd04
->>> ]
->>> +
->>> +Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->>> +---
->>> + match.c | 54 ++++-
->>> + testsuite/hashsearch-collision-skip_test.py | 234 +++++++++++++++++++=
+[1] https://github.com/Perl/perl5/commit/568e6fd238867bb9e99fa3f47cba3169009239e0
+[2] https://github.com/Perl/perl5/commit/54cf3d44cbbedd17d774e9a37921963e8fd5d0cb
+[3] https://www.openwall.com/lists/oss-security/2026/08/09/12
+[4] https://www.openwall.com/lists/oss-security/2026/08/09/13
+[5] https://git.openembedded.org/openembedded-core/commit/?id=490e4b309d15a5653d61371608972ac2000ecfc9
+
+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
+---
+Changes in v2:
+- Justify the local changes in p2's Backport Changes section.
+- Keep the source hunks unchanged and cite the OE-Core master fix.
+---
+ .../perl/files/CVE-2026-15534_p1.patch        |  79 ++++++++++
+ .../perl/files/CVE-2026-15534_p2.patch        | 136 ++++++++++++++++++
+ meta/recipes-devtools/perl/perl_5.44.0.bb     |   2 +
+ 3 files changed, 217 insertions(+)
+ create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-15534_p1.patch
+ create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch
+
+diff --git a/meta/recipes-devtools/perl/files/CVE-2026-15534_p1.patch b/meta/recipes-devtools/perl/files/CVE-2026-15534_p1.patch
+new file mode 100644
+index 00000000000..5cfd64e9bcf
+--- /dev/null
++++ b/meta/recipes-devtools/perl/files/CVE-2026-15534_p1.patch
+@@ -0,0 +1,79 @@
++From 568e6fd238867bb9e99fa3f47cba3169009239e0 Mon Sep 17 00:00:00 2001
++From: David Mitchell <davem@iabyn.com>
++Date: Tue, 30 Jun 2026 11:19:45 +0100
++Subject: [PATCH] regex super-linear cache: make countdown unsigned
 +
->>> + testsuite/hashsearch-dup-chain_test.py | 225 +++++++++++++++++++
->>> + 3 files changed, 504 insertions(+), 9 deletions(-)
->>> + create mode 100644 testsuite/hashsearch-collision-skip_test.py
->>> + create mode 100644 testsuite/hashsearch-dup-chain_test.py
->>> +
->>> +diff --git a/match.c b/match.c
->>=20
->> Hello,
->>=20
->> The 50 lines hunks on match.c is the gist of the fix. The remainder of
->> your patch
->> (~500 lines of p1 and whole p2) are only testsuite patches, but the
->> current recipe does not inherit ptest:
->> * Did you test those? Outside of the expected ptest/oe-selftest, the
->> test tricks should be explained IMHO.
->> * How would you feel about downsizing the patch to only the fix parts
->> (excluding tests)?
->>=20
->> Regards,
->> --
->> Yoann Congal
->> Smile ECS
-
-
---=20
-Yoann Congal
-Smile ECS
-
++The super-linear cache is a block of flag bits malloc()ed during regex
++execution for patterns such as:
++
++    ((aaa)+)+
++
++which can go exponential in run time. The idea is that after the pattern
++has been executing for a while, the cache is malloced(), and subsequent
++failed iterations set a flag in the cache indicating a fail at this
++position, so that it can be failed quickly if a similar point is
++reached again after backtracking.
++
++The "executing for a while" bit is determined by setting a counter to a
++largish value, then counting down each time a WHILEM node is executed.
++When the count reaches zero, the cache is malloc()ed. When the count
++reaches -1, the cache becomes active, and no more decrements are done.
++
++This commit changes it so that the zero and -1 above become 1 and 0.
++This will allow the counter be made unsigned.
++
++This commit's only side effect is that the SLC will become active one
++iteration earlier than it did before. This isn't really an issue, as the
++current count start value is an extremely vague heuristic: the value
++used at the moment is (string length) x (the number of WHILEM nodes
++which can participate in the SLC).
++
++Actually changing the counter's type to unsigned will be done in the
++next commit.
++
++CVE: CVE-2026-15534
++Upstream-Status: Backport [https://github.com/Perl/perl5/commit/568e6fd238867bb9e99fa3f47cba3169009239e0]
++
++Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
++---
++ regexec.c | 8 +++++---
++ 1 file changed, 5 insertions(+), 3 deletions(-)
++
++diff --git a/regexec.c b/regexec.c
++index 61b5c4a..53987b7 100644
++--- a/regexec.c
+++++ b/regexec.c
++@@ -9142,7 +9142,8 @@ NULL
++                     reginfo->poscache_iter = reginfo->poscache_maxiter;
++                 }
++ 
++-                if (reginfo->poscache_iter-- == 0) {
+++                if (reginfo->poscache_iter == 1) {
+++                    reginfo->poscache_iter--;
++                     /* initialise cache */
++                     const SSize_t size = (reginfo->poscache_maxiter + 7)/8;
++                     regmatch_info_aux *const aux = reginfo->info_aux;
++@@ -9163,11 +9164,10 @@ NULL
++                     );
++                 }
++ 
++-                if (reginfo->poscache_iter < 0) {
+++                if (reginfo->poscache_iter == 0) {
++                     /* have we already failed at this position? */
++                     SSize_t offset, mask;
++ 
++-                    reginfo->poscache_iter = -1; /* stop eventual underflow */
++                     offset  = (FLAGS(scan) & 0xf) - 1
++                                 +   (locinput - reginfo->strbeg)
++                                   * (FLAGS(scan)>>4);
++@@ -9183,6 +9183,8 @@ NULL
++                     ST.cache_offset = offset;
++                     ST.cache_mask   = mask;
++                 }
+++                else
+++                    reginfo->poscache_iter--;
++             }
++ 
++             /* Prefer B over A for minimal matching. */
++-- 
++2.35.6
+diff --git a/meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch b/meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch
+new file mode 100644
+index 00000000000..5ef6a80804e
+--- /dev/null
++++ b/meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch
+@@ -0,0 +1,136 @@
++From 54cf3d44cbbedd17d774e9a37921963e8fd5d0cb Mon Sep 17 00:00:00 2001
++From: David Mitchell <davem@iabyn.com>
++Date: Tue, 30 Jun 2026 12:14:52 +0100
++Subject: [PATCH] regex: make superlinear cache 64-bit clean
++
++(See the previous commit for an explanation of what the SLC is).
++
++The iter and maxiter variables associated with the SLC are currently
++declared as I32. This causes various possible issues, including
++potential out of bounds reads and writes of the cache in the presence of
++very large strings and many WHILEM nodes: for example when the string is
++over 128Mb and there are 16 nodes (the max).
++
++Following on from the previous commit which made iter never be negative,
++this commit changes the variables' type to STRLEN (typically equal to
++U64 on 64-bit systems) and does calculations in a way to avoid potential
++overflows. If an overflow *could* occur, the cache isn't enabled.
++
++Previously, a -ve overflow was "fixed" by setting maxiter to I32_MAX, and
+++ve overflows weren't detected.
++
++No tests are added, since this code only affects very large strings
++using lots of memory and iterations, and such tests would crash on small
++memory machines.
++
++CVE: CVE-2026-15534
++Upstream-Status: Backport [https://github.com/Perl/perl5/commit/54cf3d44cbbedd17d774e9a37921963e8fd5d0cb]
++
++Backport Changes:
++- Use STRLEN for computed and saved cache offsets, and cast the
++  pointer difference before multiplication. The cache bit count is
++  bounded as STRLEN, but a signed computed offset can overflow on
++  32-bit systems and an I32 saved offset can truncate a valid index.
++  The cast keeps multiplication in the guard's unsigned width.
++- Skip cache processing when the allocation guard rejects the size.
++  Otherwise a zero countdown can be treated as an active cache and
++  access storage not allocated for this match. Ordinary WHILEM
++  matching continues without the cache.
++
++Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
++---
++ regexec.c | 31 ++++++++++++++++++++-----------
++ regexp.h  |  6 +++---
++ 2 files changed, 23 insertions(+), 14 deletions(-)
++
++diff --git a/regexec.c b/regexec.c
++index 53987b7..e265e95 100644
++--- a/regexec.c
+++++ b/regexec.c
++@@ -9133,22 +9133,29 @@ NULL
++                 if (!reginfo->poscache_maxiter) {
++                     /* start the countdown: Postpone detection until we
++                      * know the match is not *that* much linear. */
++-                    reginfo->poscache_maxiter
++-                        =    (reginfo->strend - reginfo->strbeg + 1)
++-                           * (FLAGS(scan)>>4);
++-                    /* possible overflow for long strings and many CURLYX's */
++-                    if (reginfo->poscache_maxiter < 0)
++-                        reginfo->poscache_maxiter = I32_MAX;
++-                    reginfo->poscache_iter = reginfo->poscache_maxiter;
+++                    STRLEN len = reginfo->strend - reginfo->strbeg;
+++                    /* number of participating WHILEMs */
+++                    U8 n = (FLAGS(scan)>>4);
+++
+++                    /* Only do the calculations and enable the cache if it
+++                     * won't overflow. This test is equivalent to:
+++                     *    ((len + 1) * n  + 7) <= max(STRLEN)
+++                     */
+++                    if (len < ((~(STRLEN)0) - 7)/n) {
+++                        reginfo->poscache_maxiter = (len + 1) * n;
+++                        reginfo->poscache_iter = reginfo->poscache_maxiter;
+++                    }
+++                    else
+++                        goto whilem_no_cache;
++                 }
++ 
++                 if (reginfo->poscache_iter == 1) {
++                     reginfo->poscache_iter--;
++                     /* initialise cache */
++-                    const SSize_t size = (reginfo->poscache_maxiter + 7)/8;
+++                    const STRLEN size = (reginfo->poscache_maxiter + 7)/8;
++                     regmatch_info_aux *const aux = reginfo->info_aux;
++                     if (aux->poscache) {
++-                        if ((SSize_t)reginfo->poscache_size < size) {
+++                        if (reginfo->poscache_size < size) {
++                             Renew(aux->poscache, size, char);
++                             reginfo->poscache_size = size;
++                         }
++@@ -9166,10 +9173,11 @@ NULL
++ 
++                 if (reginfo->poscache_iter == 0) {
++                     /* have we already failed at this position? */
++-                    SSize_t offset, mask;
+++                    STRLEN offset;
+++                    SSize_t mask;
++ 
++                     offset  = (FLAGS(scan) & 0xf) - 1
++-                                +   (locinput - reginfo->strbeg)
+++                                +   (STRLEN)(locinput - reginfo->strbeg)
++                                   * (FLAGS(scan)>>4);
++                     mask    = 1 << (offset % 8);
++                     offset /= 8;
++@@ -9187,6 +9195,7 @@ NULL
++                     reginfo->poscache_iter--;
++             }
++ 
+++          whilem_no_cache:
++             /* Prefer B over A for minimal matching. */
++ 
++             if (cur_curlyx->u.curlyx.minmod) {
++diff --git a/regexp.h b/regexp.h
++index fbe89eb..6d8fc6f 100644
++--- a/regexp.h
+++++ b/regexp.h
++@@ -830,8 +830,8 @@ typedef struct {
++     char *cutpoint;      /* (*COMMIT) position (if any) */
++     regmatch_info_aux      *info_aux; /* extra fields that need cleanup */
++     regmatch_info_aux_eval *info_aux_eval; /* extra saved state for (?{}) */
++-    I32  poscache_maxiter; /* how many whilems todo before S-L cache kicks in */
++-    I32  poscache_iter;    /* current countdown from _maxiter to zero */
+++    STRLEN poscache_maxiter; /* how many whilems todo before S-L cache kicks in */
+++    STRLEN poscache_iter;    /* current countdown from _maxiter to zero */
++     STRLEN poscache_size;  /* size of regmatch_info_aux.poscache */
++     bool intuit;    /* re_intuit_start() is the top-level caller */
++     bool is_utf8_pat;    /* regex is utf8 */
++@@ -1044,7 +1044,7 @@ typedef struct regmatch_state {
++             CHECKPOINT  cp;             /* see note above "struct branchlike" */
++             CHECKPOINT  lastcp;         /* see note above "struct branchlike" */
++             char        *save_lastloc;  /* previous curlyx.lastloc */
++-            I32		cache_offset;
+++            STRLEN      cache_offset;
++             I32		cache_mask;
++         } whilem;
++ 
++-- 
++2.35.6
+diff --git a/meta/recipes-devtools/perl/perl_5.44.0.bb b/meta/recipes-devtools/perl/perl_5.44.0.bb
+index 2c2e0755788..8b301a851c3 100644
+--- a/meta/recipes-devtools/perl/perl_5.44.0.bb
++++ b/meta/recipes-devtools/perl/perl_5.44.0.bb
+@@ -15,6 +15,8 @@ SRC_URI = "https://www.cpan.org/src/5.0/perl-${PV}.tar.gz;name=perl \
+            file://perl-dynloader.patch \
+            file://0002-Constant-Fix-up-shebang.patch \
+            file://0001-cpan-Sys-Syslog-Makefile.PL-Fix-_PATH_LOG-for-determ.patch \
++           file://CVE-2026-15534_p1.patch \
++           file://CVE-2026-15534_p2.patch \
+            "
+ SRC_URI:append:class-native = " \
+            file://perl-configpm-switch.patch \
+-- 
+2.35.6
