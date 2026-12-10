@@ -1,223 +1,183 @@
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4393.1796933722289706406
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4230.1796933722594432319
  for <openembedded-core@lists.openembedded.org>;
  Thu, 10 Dec 2026 12:15:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Fw9rqCQM;
- spf=pass (domain: gmail.com, ip: 209.85.128.51, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so1407815e9.1
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=F96SzxIe;
+ spf=pass (domain: gmail.com, ip: 209.85.128.49, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso1748985e9.2
         for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 12:15:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796933721; x=1797538521; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wRLJgHoZVfJiYA5Y+5Zx1g72yt6m1949dpHiNvdLNrY=;
-        b=Fw9rqCQMoNugNsDtsr72X/8KjbOWcpTXmZ4yj2WZFxs/57RDte4v1qabgG4742uZzV
-         2x7ehbJuqAkZ8tQMpBznHwhVr8jTwXaTdqJT8wNlkFxwLWSVmMoF8CA8scHUcOVzlD0k
-         d85AbI+6T8BrBMYLxAH7yopfL4uZCc4k6Ycj3wSYg+rxJ/ZsXLkO4FA7zHPtOA9fFyzq
-         LEFVaiEP1y3qFDtVrgaEGHknrjMBrjKs7YqFGrgnvk3GUrXRPWkGpkevbrVjYMnTDdUE
-         khYA6mz++fdecj0WzBj9jebML7vnmIcBYNeXJ14/lnSHV9XjHajy9jrnyonK5/JOZe8p
-         YrdQ==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NMXsRuHRgSGTTmv0d4AZFCbn3O9YazonGbkhUJI93cw=;
+        b=F96SzxIeQGsC9NpuEts5bxp15GcNZQkHjkrOI2XS+xlYBmNtuF65Rv1M306D3uD2pL
+         jqjbLY1i8P8zuoRNaNYS8btaJo/xsOZ5i0ahNwxlIUJodxh85DAVnugqjCiyVS67+nHN
+         DXVkV+gKgagtK4vcRJT3NhwsNASWih476/QrkM/YtOJTn4qWw98sina1iQi8OIURzWuS
+         wAqI+TwQTZsJTZtowTXqz/aMDMpVENAvvbOTrwzl6onWr4eBJgxpbgeAsS5pKlLZ4rte
+         NBbFqJamdWe+eeTBQEmIrRWzf42fN2wA3ghzLTNtEwHNPYCLCocKy/d0azWJvU8/MseX
+         7QGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796933721; x=1797538521;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wRLJgHoZVfJiYA5Y+5Zx1g72yt6m1949dpHiNvdLNrY=;
-        b=LqXEksNY0Nzry2JBUlBO2nGqMXLyjqctubKDQhnj+MH3Ngab9oEzT/SXZeESNKUQ93
-         B4HqzLDfhsK4J/mtYTkqv4DFom/C4fdYWFaIPW+aemtwxQJirVG8DAfF5QkTY2Mei1la
-         LcnP5E/+oFPcaeCqeYN3VAZFcmkmhTEcEuQ9xWX4Xw+BnGjubiqfzCaMStUdSvGuVnJU
-         pBF4QzeY0Rb5VTrrV1CMKqCxbDqopa1IUgRq8cR7lmDVT3sG3JKhL3OZOf8hZNCIkj0o
-         35fQZGLdmn2p2QO29mZK5WZogFFSG0fNwvGY99Hjt+vFhmP6VyEo3wC2GmrMf8dtrTZs
-         lCIg==
-X-Gm-Message-State: APuU4Z8n6t+dxzUG71zrHsUsLW5fk1PzSQeJGWhRqdPIh+wwDdUEUOb7
-	iYLRwQU7tXP6Vy++U2GNRv52NfDTTfYPJ4fmEXXR7es9PJGR022jKYG62WVNpw==
-X-Gm-Gg: AZFdTZc4O6fFSEm0mbUkrSDIMzPQMuRqcrSgiNZFHdJlsYJi9MtqJ1z6ofoWk8285ou
-	ePFU4vlIgXkQcUEopx6gCbXmtT6bD+GmPe4tTJFgd6Qzb/Rl2vblzDxGcT0rJiZcihLWO/OF4uv
-	v96cMuTvWDwj1UpTjgcWBHDHhpdp3dsTNe9QQ/FoJxvv+IIh4cdOl7FTC5WkBpXOVrfAONtaDCa
-	CQCP17SyojJFBOUwN/cOzo6Hxpj4/zG4evmcyLCwxkCr/uYHq4RVnMSTjjQnuPOvlmm3MbmrADQ
-	0nMbcOqhRuryHUsE//loINhd9AwcC6qPBS2mEgIl06YxziYAS5TPnVqfUAjA/qDv1Wc7R/CW/p8
-	yLZwX9eyW3gR0VFqX4wffWm88eleByjGM3gN3FUdtXnfzTLb7YaJdrnY4wWfUomwHEMzJaF5b3K
-	SI5HW6V2NbrmFeoU7Htpd5bKlHW49ZwT/5Ec2XzxnyJRaqTdjn+wGLl0YBOdFObTBRhwud6j9Fe
-	p635ZTs4NIpdk2ad2QqF30Q0TZp4ntlBtJLibab5WIJ14M7TwhlR9Yeo12Szfpn+UR3HyKvvawL
-	urCHNBZZ1poiWEfsgZigKGTzz6FJ9Cc755Ck2tJK/+7ABWinBjDka5CtrTbOcQDDfg==
-X-Received: by 2002:a05:600c:19d4:b0:4a4:3a2d:15da with SMTP id 5b1f17b1804b1-4bc27a0d8e5mr8460545e9.15.1796933720275;
-        Thu, 10 Dec 2026 12:15:20 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NMXsRuHRgSGTTmv0d4AZFCbn3O9YazonGbkhUJI93cw=;
+        b=c7YJXP08seytaSEZBjnHkvj5iaTs1pklcqULUgSTE8S4d3aOrIHccdhKoDPMOyPPiD
+         QYFqkLm80/ikWuRIEVB1H2rGjccDyQAUHZKMeOQfM0jbXT6mr2eBswYEnDzCnVlY12si
+         5rNTEwImXqxVJGTZBYI/EpeUe9FNvBiiKC3/LaCd3T7W/iM79ysrJahaRLMPfQM+KySa
+         iH1UwEmPAfwoqiryyi9XyDNJzFviqVXzO1E9fwEhzHNBN16hXyOBSjHI58KDLPrsucZd
+         J2GXPPNELIw7SLCkU0ZwWZ4H0bUmnd0JwcUgnu5YlQLYAS1wq/rdO27GtMlygixU7KUd
+         jpVA==
+X-Gm-Message-State: APuU4Z9zmBPbf135QUjF2U/o/yiB5Mup/ySjza6DrO0Y0Y5oiVHP/2oG
+	nUqwrBXezVj8IqKRyIPuC5hPAhkgNoa/Z/yCh65t/c2icF+kVrCLjOiXLizxjQ==
+X-Gm-Gg: AZFdTZfWo0MpKzYdckjYLeNeQeX5h4LH/DwZTDRIcEYGS9OmtjhRGFCXWNMfI3eTvbG
+	L36TiODNO+k514F+y8UlF0n712Sg7JRB3fEItvFgANDOsx+PGSoSB6mYr3zHhre0PWlwpCIWag9
+	YO8MCxkoBiQISyXFRjJE0saStVVlQoOT0m6chwoj2KdDhbGpdgIlEcj77L+KxHVElnjbrrcqCdo
+	JhVLgjTfyhRtIaKhV8Zu9/lj6CUdFl0kf2JTy9EfQO3wHYAYFq22USZArhvV0aWM4l/LtLa/pl7
+	YgRruMoneMNC/aJe6JTFkrqHLscwNYradoU8LujbiebEuvD7qa2iHkvDmJSi9MAEtdXza9jBtBp
+	Vj3uZAw3eYONwVaripUASS/xrbdfWFT8umlCFqYKzHfKZ94fZ9BWU4wmRDwJzQG2iVwF86kGeXs
+	+3vw4DRum5ZO8fkeU6mvwcj0YhqmAOwQQrapkAxYsxF4xdYTjypv0L255g23iYv1oz/ndagBXvF
+	D3dIiCSCPLewoy0jESpLVLSJNOcQCkd0AuIF7czXDcu4hgHt1uDlQi6s2RwPfXA5Zq/7cV2JjSz
+	MzENkWaEs1WPi393564+/iUNvTdT14GXDp2jSuAnHetS71ZWoMpoT79oHjo5M1vAok4nB5GKrMg
+	hzkFAPhCTEFA=
+X-Received: by 2002:a05:600c:4e8c:b0:4bc:2633:65a7 with SMTP id 5b1f17b1804b1-4bc279fdd3amr8647915e9.7.1796933721084;
+        Thu, 10 Dec 2026 12:15:21 -0800 (PST)
 Return-Path: <alex.kanavin@gmail.com>
 Received: from Zen2.lab.linutronix.de. (drugstore.linutronix.de. [80.153.143.164])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27d31477sm8408145e9.1.2026.12.10.12.15.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27d31477sm8408145e9.1.2026.12.10.12.15.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:15:19 -0800 (PST)
+        Thu, 10 Dec 2026 12:15:20 -0800 (PST)
 From: Alexander Kanavin <alex.kanavin@gmail.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Alexander Kanavin <alex@linutronix.de>
-Subject: [PATCH 01/25] gawk: upgrade 5.4.1 -> 5.4.2
-Date: Thu, 10 Dec 2026 21:14:51 +0100
-Message-ID: <20261210201515.809939-1-alex.kanavin@gmail.com>
+Subject: [PATCH 02/25] less: upgrade 704 -> 710, correct a zstd ptest that is using less
+Date: Thu, 10 Dec 2026 21:14:52 +0100
+Message-ID: <20261210201515.809939-2-alex.kanavin@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210201515.809939-1-alex.kanavin@gmail.com>
+References: <20261210201515.809939-1-alex.kanavin@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 20:15:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252559
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252560
 Content-Type: text/plain; charset="utf-8"
 
 From: Alexander Kanavin <alex@linutronix.de>
 
-Install an additional file for ptest and disable more ptests.
+Do not set LESSTEST=1 globally, as this build and installs the main
+less executable in 'test mode' which isn't correct. Rather, build
+and install test-specific less after the fact in install_ptest task
+(this avoids possible confusion in main install task).
 
-Changelog:
-
-Remove memory status from arrdbg.ok* results. The numbers
-will vary.
-
-Clean up running tests from a different build directory.
-
-Refactor use of checkmany.sh in order to be able to add
-z/OS tests.
-
-Move the *-mpfr.ok files to be *.ok-mpfr so that checkmany.sh
-can be used with them.  Or at least as much as possible.
-
-Simplify handling tests with multiple OK files.
+Correct a zstd ptest that is using less.
 
 Signed-off-by: Alexander Kanavin <alex@linutronix.de>
 ---
- ...ure.ac-re-enable-disabled-printf-features.patch |  8 ++++----
- ...d-undefined-behavior-converting-out-of-ra.patch | 13 +++++--------
- .../gawk/{gawk_5.4.1.bb => gawk_5.4.2.bb}          | 14 ++++++++++----
- 3 files changed, 19 insertions(+), 16 deletions(-)
- rename meta/recipes-extended/gawk/{gawk_5.4.1.bb => gawk_5.4.2.bb} (87%)
+ meta/recipes-extended/less/files/run-ptest    |  2 +-
+ .../less/{less_704.bb => less_710.bb}         | 11 +++----
+ ...h-suppress-non-zero-exit-code-when-r.patch | 29 +++++++++++++++++++
+ meta/recipes-extended/zstd/zstd_1.6.0.bb      |  1 +
+ 4 files changed, 35 insertions(+), 8 deletions(-)
+ rename meta/recipes-extended/less/{less_704.bb => less_710.bb} (88%)
+ create mode 100644 meta/recipes-extended/zstd/zstd/0001-tests-zstdless.sh-suppress-non-zero-exit-code-when-r.patch
 
-diff --git a/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch b/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
-index 882edca1122..697b78499ad 100644
---- a/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
-+++ b/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
-@@ -1,4 +1,4 @@
--From 53808cbdab1d12c99a4fbadf4ea134b98664e8c7 Mon Sep 17 00:00:00 2001
-+From 5f019690e4f723b9250a82f77f3c4888944ac494 Mon Sep 17 00:00:00 2001
- From: Alexander Kanavin <alex@linutronix.de>
- Date: Fri, 22 Nov 2024 12:13:58 +0100
- Subject: [PATCH] configure.ac: re-enable disabled printf features
-@@ -12,10 +12,10 @@ Signed-off-by: Alexander Kanavin <alex@linutronix.de>
-  1 file changed, 2 insertions(+), 2 deletions(-)
+diff --git a/meta/recipes-extended/less/files/run-ptest b/meta/recipes-extended/less/files/run-ptest
+index 42a2869c844..52a231b8218 100644
+--- a/meta/recipes-extended/less/files/run-ptest
++++ b/meta/recipes-extended/less/files/run-ptest
+@@ -1,3 +1,3 @@
+ #! /bin/sh
  
- diff --git a/configure.ac b/configure.ac
--index 471fbc1..d7d173a 100644
-+index 77a12b8..6cd5f50 100644
- --- a/configure.ac
- +++ b/configure.ac
--@@ -402,7 +402,7 @@ int main()
-+@@ -397,7 +397,7 @@ int main()
-  ])],
-  	has_f_format=yes,
-  	has_f_format=no,
-@@ -24,7 +24,7 @@ index 471fbc1..d7d173a 100644
-  )
-  if test "$has_f_format" = yes
-  then
--@@ -431,7 +431,7 @@ int main()
-+@@ -426,7 +426,7 @@ int main()
-  ])],
-  	has_a_format=yes,
-  	has_a_format=no,
-diff --git a/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch b/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
-index 1a6f4fa3692..9b34518155a 100644
---- a/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
-+++ b/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
-@@ -1,4 +1,4 @@
--From e00db6a8ee76f2618f38c0dde477cb111fb0df41 Mon Sep 17 00:00:00 2001
-+From ad870ae0dd773aef358ad004befbdef920bfb836 Mon Sep 17 00:00:00 2001
- From: Khem Raj <khem.raj@oss.qualcomm.com>
- Date: Fri, 16 Oct 2026 08:14:03 +0000
- Subject: [PATCH] printf: Avoid undefined behavior converting out of range
-@@ -22,13 +22,13 @@ Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-  1 file changed, 12 insertions(+), 17 deletions(-)
- 
- diff --git a/printf.c b/printf.c
--index 0264692..dd80b80 100644
-+index 0264692..28463e6 100644
- --- a/printf.c
- +++ b/printf.c
- @@ -925,26 +925,21 @@ format_integer_digits(NODE *arg, struct flags *flags, bool *used_float)
-  		// octal or hex or unsigned decimal
-  		chbuf = (flags->format == 'X' ? Uchbuf : lchbuf);
--
-+ 
- -		if (tmpval < 0) {
- -			uval = (uintmax_t) (intmax_t) tmpval;
- -			if ((AWKNUM)(intmax_t)uval != double_to_int(tmpval)) {
-@@ -50,12 +50,12 @@ index 0264692..dd80b80 100644
- +			flags->format = 'g';
- +			free((void *) buf);
- +			*used_float = true;
--
-+ 
- -				return format_float(arg, flags);
- -			}
- +			return format_float(arg, flags);
-  		}
--
-+ 
- +		if (tmpval < 0)
- +			uval = (uintmax_t) (intmax_t) tmpval;
- +		else
-@@ -64,6 +64,3 @@ index 0264692..dd80b80 100644
-  		// generate the digits backwards.
-  		do {
-  			if (cp >= buf + buflen)
----
--2.43.0
--
-diff --git a/meta/recipes-extended/gawk/gawk_5.4.1.bb b/meta/recipes-extended/gawk/gawk_5.4.2.bb
-similarity index 87%
-rename from meta/recipes-extended/gawk/gawk_5.4.1.bb
-rename to meta/recipes-extended/gawk/gawk_5.4.2.bb
-index d1a5114a4d4..d3e414412be 100644
---- a/meta/recipes-extended/gawk/gawk_5.4.1.bb
-+++ b/meta/recipes-extended/gawk/gawk_5.4.2.bb
-@@ -31,7 +31,7 @@ SRC_URI = "${GNU_MIRROR}/gawk/gawk-${PV}.tar.xz \
-            file://0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch \
+-./runtest -l /usr/bin/less -t lesstest -O d lt/*
++./runtest -l ./less_t -t lesstest -O d lt/*
+diff --git a/meta/recipes-extended/less/less_704.bb b/meta/recipes-extended/less/less_710.bb
+similarity index 88%
+rename from meta/recipes-extended/less/less_704.bb
+rename to meta/recipes-extended/less/less_710.bb
+index dc841a9ae66..d0cc5f47220 100644
+--- a/meta/recipes-extended/less/less_704.bb
++++ b/meta/recipes-extended/less/less_710.bb
+@@ -29,25 +29,22 @@ SRC_URI = "http://www.greenwoodsoftware.com/${BPN}/${BPN}-${PV}.tar.gz \
+            file://run-ptest \
             "
  
--SRC_URI[sha256sum] = "07f6f7342b7febe4313fc2c2542ad93d64fe20ad8717200109f105a826f5fd37"
-+SRC_URI[sha256sum] = "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a"
+-SRC_URI[sha256sum] = "20a0b0a2bb2525fa53c7eee9beb854b4c9cf172eabb209af7020743547bfe9fb"
++SRC_URI[sha256sum] = "d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a"
  
- inherit autotools gettext texinfo update-alternatives
+ UPSTREAM_CHECK_URI = "http://www.greenwoodsoftware.com/less/download.html"
  
-@@ -67,7 +67,7 @@ do_install_ptest() {
- 	ln -s ${bindir}/gawk ${D}${PTEST_PATH}/gawk
- 	# The list of tests is all targets in Maketests, apart from the dummy Gt-dummy
- 	TESTS=$(awk -F: '$1 == "Gt-dummy" { next } /[[:alnum:]]+:$/ { print $1 }' ${S}/test/Maketests)
--	for i in $TESTS Maketests inclib.awk; do
-+	for i in $TESTS Maketests inclib.awk checkmany.sh; do
- 		cp ${S}/test/$i* ${D}${PTEST_PATH}/test
- 	done
- 	sed -i \
-@@ -92,7 +92,11 @@ do_install_ptest() {
- 	# Reported upstream: https://lists.gnu.org/archive/html/bug-gawk/2021-02/msg00005.html
- 	rm -f ${D}${PTEST_PATH}/test/clos1way2.*
- 	rm -f ${D}${PTEST_PATH}/test/clos1way6.*
--	for t in time timeout randtest clos1way2 clos1way6; do
-+	# Requires an old 8 bit greek locale with euro sign, which does exist (in glibc only), but
-+	# even in glibc its name is not matching what upstream uses or Debian generates
-+	# (so easier to just disable).
-+	rm -f ${D}${PTEST_PATH}/test/greek-8bit.*
-+	for t in time timeout randtest clos1way2 clos1way6 greek-8bit; do
- 		echo $t >> ${D}${PTEST_PATH}/test/skipped.txt
- 	done
+ inherit autotools ptest update-alternatives
+ 
+-EXTRA_OEMAKE += "LESSTEST=1"
+-
+ inherit autotools update-alternatives
+ 
+-do_compile_ptest () {
+-        oe_runmake -C ${S}/lesstest
+-}
+-
+ do_install_ptest () {
++        LESSTEST=1 oe_runmake
++        LESSTEST=1 oe_runmake -C ${S}/lesstest
+         cp ${S}/lesstest/lesstest ${D}${PTEST_PATH}
+         cp ${S}/lesstest/runtest ${D}${PTEST_PATH}
+         cp ${S}/lesstest/lt_screen ${D}${PTEST_PATH}
+         cp -r ${S}/lesstest/lt ${D}${PTEST_PATH}
++        cp ${B}/less_t ${D}${PTEST_PATH}
  }
-@@ -105,7 +109,9 @@ do_install_ptest:append:libc-musl() {
- 	# The below two need LANG=C inside the make rule for musl
- 	rm -f ${D}${PTEST_PATH}/test/rebt8b1.*
- 	rm -f ${D}${PTEST_PATH}/test/regx8bit.*
--	for t in backsmalls1 commas rebt8b1 regx8bit; do
-+	# Needs en_US.UTF-8 but then does not work with musl
-+	rm -f ${D}${PTEST_PATH}/test/case-check.*
-+	for t in backsmalls1 commas rebt8b1 regx8bit case-check; do
- 		echo $t >> ${D}${PTEST_PATH}/test/skipped.txt
- 	done
- }
+ 
+ RDEPENDS:${PN}-ptest:append = " perl-module-getopt-std perl-module-cwd perl-module-file-basename locale-base-en-us"
+diff --git a/meta/recipes-extended/zstd/zstd/0001-tests-zstdless.sh-suppress-non-zero-exit-code-when-r.patch b/meta/recipes-extended/zstd/zstd/0001-tests-zstdless.sh-suppress-non-zero-exit-code-when-r.patch
+new file mode 100644
+index 00000000000..4550bf0a711
+--- /dev/null
++++ b/meta/recipes-extended/zstd/zstd/0001-tests-zstdless.sh-suppress-non-zero-exit-code-when-r.patch
+@@ -0,0 +1,29 @@
++From 52614a2915561e7528ce632496542d68be801757 Mon Sep 17 00:00:00 2001
++From: Alexander Kanavin <alex@linutronix.de>
++Date: Tue, 8 Dec 2026 11:00:34 +0100
++Subject: [PATCH] tests/zstdless.sh: suppress non-zero exit code when reading a
++ non-existent file
++
++Newer versions of less started returning one in this case, and the test
++started failing with an unexpected exit code:
++https://github.com/gwsw/less/commit/7c85230feb5007ec37d930f465b53fb5336a634c
++
++Force it to zero, so that all versions of less are supported (and any possible
++future lines after the failing one are still executed).
++
++Upstream-Status: Submitted [https://github.com/meta/zstd/pull/5143]
++Signed-off-by: Alexander Kanavin <alex@linutronix.de>
++---
++ tests/cli-tests/cltools/zstdless.sh | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/tests/cli-tests/cltools/zstdless.sh b/tests/cli-tests/cltools/zstdless.sh
++index a0697bde6..71fa0b9e0 100755
++--- a/tests/cli-tests/cltools/zstdless.sh
+++++ b/tests/cli-tests/cltools/zstdless.sh
++@@ -7,4 +7,4 @@ zstdless file.zst
++ println "+ pass parameters"
++ zstdless -N file.zst # This parameter does not produce line #s when piped, but still serves to test that the flag went to less and not zstd
++ println "+ bad path"
++-zstdless bad.zst >&2
+++zstdless bad.zst >&2 || true
+diff --git a/meta/recipes-extended/zstd/zstd_1.6.0.bb b/meta/recipes-extended/zstd/zstd_1.6.0.bb
+index 6e4e07050a2..249d9b84fbe 100644
+--- a/meta/recipes-extended/zstd/zstd_1.6.0.bb
++++ b/meta/recipes-extended/zstd/zstd_1.6.0.bb
+@@ -15,6 +15,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=0822a32f7acdbe013606746641746ee8 \
+ SRC_URI = "git://github.com/facebook/zstd.git;branch=release;protocol=https;tag=v${PV} \
+            file://run-ptest \
+            file://0001-cli-tests-skip-zstd-max-level-when-memory-is-insuffi.patch \
++           file://0001-tests-zstdless.sh-suppress-non-zero-exit-code-when-r.patch \
+            "
+ 
+ SRCREV = "916e8e70b33317d469a41ee837e47317807815c8"
 -- 
 2.47.3
 
