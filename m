@@ -1,41 +1,41 @@
-Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14961.1796881990793070591
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.14962.1796881991294812137
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 21:53:10 -0800
+ Wed, 09 Dec 2026 21:53:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=QASjzk0f;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=PO37GxBg;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a25e834296-1e7c8a73-7a61-40d6-819c-651eb00ac207-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=MEwwdt3e;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=T9u9P6MB;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a25e834279-85ff5396-7cf2-44d7-b511-0b35b1640174-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796881990;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=zMDwGFYfcmBK7KlYul80uARVqsjlkcWy6WCia3FGA3s=;
-	b=QASjzk0fRn6JVt01NYAUIGIwPqz1gbH77oK43u1Qtk/7NlvTHZIqRMVxwj6W2ZJ2
-	keHNu/obyIr35bk/WSIQW9d9eInqqDSapiJlbKFE0CvXfnTt0td8SRTbg7eP+NxezcY
-	QhXIVRQRvzdSFyROqci4rcoiRU1nmI9Mai88imAE=
+	bh=EEb4XWA8/mw21QiDeJEUziiP2IXxeLX6ZRWIo6MteWM=;
+	b=MEwwdt3ebfoFcHLpqm2jXBfrWSWx/zQUfcveioDdrdAV+gdWOWlQfbo7JZ0+jXUl
+	VktNVo4KGWKb5reD0+uOB14O8DFLxLEmAe5nftipFx9LdRLQ4dlk8UjEKmE+t04VXzW
+	DEe2UOrlHn1A3Elfh4QY1JCMOcsYCOOPlprwSYjs=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796881990;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=zMDwGFYfcmBK7KlYul80uARVqsjlkcWy6WCia3FGA3s=;
-	b=PO37GxBgK66cAhyNzuFScsmXzPRLwqBcT6IdsKc9bkmWfkaeBgY0wca6Kww4AMPv
-	8MYF6YP5AA/bLkKq+s/lwKrEBr2p53VSq7OqukPBlKuKFr6gp2run57gHars8bWHFyO
-	DKVN37MQgLbA8PLgk/Ua86BCE6BNMmBiE+YLd2+Y=
-Content-Type: multipart/mixed; boundary="===============2100276942529023349=="
+	bh=EEb4XWA8/mw21QiDeJEUziiP2IXxeLX6ZRWIo6MteWM=;
+	b=T9u9P6MBaUtMut3tXE7D9FPSaAE10SmTNnZcSyuTzMgWdlOxnnBvNsZN9jSLkzqP
+	fYraI3KFbflnfzfc6Uv4ubBbym20Wd+AuK95UqowTgPHABMhUbU+qeGQg4LC18LsJ0H
+	39BsSuzYxEyb2CGdIm3YsFrV25Sq+98rfDAWRLZI=
+Content-Type: multipart/mixed; boundary="===============2247575986918603948=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Robert Joslyn <robert.joslyn@redrectangle.org>
+To: Harish Kore <harish.kore@windriver.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] curl: upgrading to 8.24.0 SUCCEEDED
-Message-ID: <010101a25e834296-1e7c8a73-7a61-40d6-819c-651eb00ac207-000000@us-west-2.amazonses.com>
+Subject: [AUH] gnupg: upgrading to 2.5.25 SUCCEEDED
+Message-ID: <010101a25e834279-85ff5396-7cf2-44d7-b511-0b35b1640174-000000@us-west-2.amazonses.com>
 Date: Thu, 10 Dec 2026 05:53:10 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-54.240.27.31
+X-SES-Outgoing: 2026.12.10-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 05:53:16 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252489
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252490
 
---===============2100276942529023349==
+--===============2247575986918603948==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *curl* to *8.24.0* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *gnupg* to *2.5.25* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-curl-upgrade-8.23.0-8.24.0.patch
+    - apply the patch: git am 0001-gnupg-upgrade-2.5.24-2.5.25.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,231 +64,620 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 98fb01e72a6b520582b4133cd2ed719749c183cf Mon Sep 17 00:00:00 2001
+From e32336f0d9182de1cad303c61b8626a5524d0386 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Thu, 10 Dec 2026 05:48:45 +0000
-Subject: [PATCH] curl: upgrade 8.23.0 -> 8.24.0
+Date: Thu, 10 Dec 2026 05:53:03 +0000
+Subject: [PATCH] gnupg: upgrade 2.5.24 -> 2.5.25
 
-September: removed support for SMB and NTLM
+Release 2.5.25.
+gpgsm: Add fix for missing constants in Libgcrypt < 1.12.3.
+Require KSBA 1.8.0.
+gpg: Switch default 'pqc' algo from kyber768_bp256 to kyber768_bp384.
+gpg-proctect-tool: Improve detection of the advanced format.
+gpg: Enable protection for the second part of a composite key.
+agent: Fix last commit.
+agent: Make protection of the Kyber part work again.
+scd:piv: Show the holder and the key in the PIN prompt.
+gpg: Allow kyber key generation using a transient-key.
+common: Use the SSH names of NIST curves in SSH key blobs.
+common:iobuf: Fix a memory leak on an error.
+gpgsm: Restrict the cases with weaker hash for ECC even more.
+dirmngr: Use internal validate_chain for OCSP.
+po: Update Czech translation.
+gpg,gpgsm: Enable --pinentry-mode=loopback if --passphrase is used.
+agent: New option --ignore-passphrase-constraints.
+gpgsm: Use AES256 and hmacWithSHA256 for pkcs#12 cert encryption.
+gpgsm: Use AES256 and hmacWithSHA256 for pkcs#12 privkey encryption.
+gpgsm:  Modernize the build_key_bag and build_cert_bag code.
+gpg: Remove useless item in --list-packets.
+gpgsm: Use a table to get the MLKEM algorithm OID.
+gpgsm: Support import and export of ML-KEM composite keys.
+gpgsm: New debug flag "der" to be used for pkcs#12.
+scd:piv: Support X25519 keys.
+scd:piv: Support Ed25519 keys.
+scd:piv: Compare keygrips when writing a certificate.
+scd:piv: Pad ECC private keys to the curve size on import.
+scd:piv: Allow key import on all cards.
+Fix the previous commit.
+gpgsm: Handle the cases with weaker hash for ECC.
+dirmngr: Fix a possible hang on parsing a malicious DNS name.
+gpgsm: New option --passphrase.
+agent: Use CONFIRM --focus=ok for SSH, card and other confirmation.
+scd:piv: Support the administration key of the Nitrokey 3.
+gpgsm: Make -K work for composite keys.
+gpgsm: Change default cipher mode to AES256-GCM.
+gpgsm: Fix a debug output.
+gpgsm: Avoid padding for GCM.
+gpgsm: Implement composite PQC encryption.
+scd:piv: Support 4096 bit RSA keys.
+scd:piv: Support AES administration keys.
+scd:piv: Let the card decide whether signing needs a PIN.
+gpgsm: Use a separate source file also for KEM based encryption.
+gpg:gpgv: Fix partial file handling.
+gpgsm: Implement composite PQC decryption.
+gpgsm: Add SKI search mode and allow for composite keygrips.
+common: Factor KEM related defs out to a new header.
+gpgsm: Use a separate source file for KEM functions.
+gpgsm: Allow a certificate using ECDSA P-521 and SHA-384.
+common: Allow the use of the newer ksba_parser_t functions.
+scd: Add askpin_inquiry for app-openpgp, not enabled for now.
+gpg: Fix colon listing for ietf25 and ietf27 curves.
+scd: Factor out pinpad_prompt, clean-up for app-openpgp.
+agent: Implement ASKPIN/NEXTPIN/FINISHPIN inquiry in the agent side.
+Silence the compiler and add OIDs to gpgsm.
+gpg: Fill the curve field also for the RFC9980 algos.
+gpg:tdbio: Release the lock on error path.
+gpgsm: Support creation of verification of ML-DSA signatures.
+gpgsm: Basic support for ML-DSA certificates.
+gpgsm: Change signing fallback hash from SHA1 to SHA256.
+gpgconf: Make gpg option --throw-keyids available.
+Simplify the call-chain to scd_getpin.
+agent: Expose scd_getpin and remove getpin_cb callback.
+scd: Simplify not to use internal PIN_CB callback.
+scd:piv: Check PIN Policy to decide about the verification.
+Cleanup some minor compiler warnings.
+gpgconf: Avoid warnings on macOS with --show-configs.
+tpm2d:intel: Fix use of Esys_TRSess_SetAttributes.
+tpm2d: Add GETINFO command to support concurrent requests.
+gpg,sm: Do not use the partial fileguard for /dev/null.
+agent,dirmngr,g13,kbx,scd,gpgsm,tools: Fix help/usage strings.
+tests: Add a test for T8469.
+gpg: Use the canoncial name in imported unprotected private keys.
+gpg: Fix import of unprotected ECDH keys.
+scd: Fix pinpad handling for macOS.
 ---
- meta/recipes-support/curl/curl/no-test-timeout.patch         | 4 ++--
- meta/recipes-support/curl/{curl_8.23.0.bb => curl_8.24.0.bb} | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
- rename meta/recipes-support/curl/{curl_8.23.0.bb => curl_8.24.0.bb} (98%)
+ ...verride-init-is-not-needed-with-gcc-9.patch |  2 +-
+ ...e-a-custom-value-for-the-location-of-.patch |  4 ++--
+ ...-use-pkgconfig-instead-of-npth-config.patch |  2 +-
+ .../recipes-support/gnupg/gnupg/relocate.patch | 18 +++++++++---------
+ .../gnupg/{gnupg_2.5.24.bb => gnupg_2.5.25.bb} |  2 +-
+ 5 files changed, 14 insertions(+), 14 deletions(-)
+ rename meta/recipes-support/gnupg/{gnupg_2.5.24.bb => gnupg_2.5.25.bb} (97%)
 
-diff --git a/meta/recipes-support/curl/curl/no-test-timeout.patch b/meta/recipes-support/curl/curl/no-test-timeout.patch
-index 93c2627bdd..f0d7a880cc 100644
---- a/meta/recipes-support/curl/curl/no-test-timeout.patch
-+++ b/meta/recipes-support/curl/curl/no-test-timeout.patch
+diff --git a/meta/recipes-support/gnupg/gnupg/0001-Woverride-init-is-not-needed-with-gcc-9.patch b/meta/recipes-support/gnupg/gnupg/0001-Woverride-init-is-not-needed-with-gcc-9.patch
+index 4d6e364a65..198d68cafb 100644
+--- a/meta/recipes-support/gnupg/gnupg/0001-Woverride-init-is-not-needed-with-gcc-9.patch
++++ b/meta/recipes-support/gnupg/gnupg/0001-Woverride-init-is-not-needed-with-gcc-9.patch
 @@ -1,4 +1,4 @@
--From 4bc84380d2d0d85ed5a57cf9f78286531a19de48 Mon Sep 17 00:00:00 2001
-+From 4a9bbcfef268eda140a8def463c5da714cd4597e Mon Sep 17 00:00:00 2001
- From: Ross Burton <ross.burton@arm.com>
- Date: Fri, 15 Mar 2024 14:37:37 +0000
- Subject: [PATCH] Set the max-time timeout to 600 so the timeout is 10 minutes
-@@ -12,7 +12,7 @@ Signed-off-by: Ross Burton <ross.burton@arm.com>
+-From abe388c8f38df7cd2f0641f17c6f872dd847c330 Mon Sep 17 00:00:00 2001
++From 721e1eb75c89ad2267fb70f5f619edfde6a4a822 Mon Sep 17 00:00:00 2001
+ From: Khem Raj <raj.khem@gmail.com>
+ Date: Thu, 20 Dec 2018 17:37:48 -0800
+ Subject: [PATCH] Woverride-init is not needed with gcc 9
+diff --git a/meta/recipes-support/gnupg/gnupg/0001-configure.ac-use-a-custom-value-for-the-location-of-.patch b/meta/recipes-support/gnupg/gnupg/0001-configure.ac-use-a-custom-value-for-the-location-of-.patch
+index 95f62ff26d..f933b4d438 100644
+--- a/meta/recipes-support/gnupg/gnupg/0001-configure.ac-use-a-custom-value-for-the-location-of-.patch
++++ b/meta/recipes-support/gnupg/gnupg/0001-configure.ac-use-a-custom-value-for-the-location-of-.patch
+@@ -1,4 +1,4 @@
+-From f8d096e62c06085e93a339bc2d7421a65c437e6f Mon Sep 17 00:00:00 2001
++From ffe23e9b4f367e06f0df4c550389c645e7a9a2e9 Mon Sep 17 00:00:00 2001
+ From: Alexander Kanavin <alex.kanavin@gmail.com>
+ Date: Mon, 22 Jan 2018 18:00:21 +0200
+ Subject: [PATCH] configure.ac: use a custom value for the location of
+@@ -13,7 +13,7 @@ Signed-off-by: Alexander Kanavin <alex.kanavin@gmail.com>
   1 file changed, 1 insertion(+), 1 deletion(-)
  
- diff --git a/tests/servers.pm b/tests/servers.pm
--index 99db988..81a7572 100644
-+index 814ba75..391da7f 100644
- --- a/tests/servers.pm
- +++ b/tests/servers.pm
- @@ -123,7 +123,7 @@ my $sshdverstr;    # for socks server, ssh daemon version string
-diff --git a/meta/recipes-support/curl/curl_8.23.0.bb b/meta/recipes-support/curl/curl_8.24.0.bb
-similarity index 98%
-rename from meta/recipes-support/curl/curl_8.23.0.bb
-rename to meta/recipes-support/curl/curl_8.24.0.bb
-index ad0ad408a1..d83de7f8de 100644
---- a/meta/recipes-support/curl/curl_8.23.0.bb
-+++ b/meta/recipes-support/curl/curl_8.24.0.bb
-@@ -20,7 +20,7 @@ SRC_URI:append:class-nativesdk = " \
-     file://environment.d-curl.sh \
- "
+ diff --git a/configure.ac b/configure.ac
+-index 51ffbc6..39924db 100644
++index d0caf4d..fe5fb80 100644
+ --- a/configure.ac
+ +++ b/configure.ac
+ @@ -1910,7 +1910,7 @@ AC_DEFINE_UNQUOTED(GPGCONF_DISP_NAME, "GPGConf",
+diff --git a/meta/recipes-support/gnupg/gnupg/0002-use-pkgconfig-instead-of-npth-config.patch b/meta/recipes-support/gnupg/gnupg/0002-use-pkgconfig-instead-of-npth-config.patch
+index 6b2cfc2503..6b4e6c4a3f 100644
+--- a/meta/recipes-support/gnupg/gnupg/0002-use-pkgconfig-instead-of-npth-config.patch
++++ b/meta/recipes-support/gnupg/gnupg/0002-use-pkgconfig-instead-of-npth-config.patch
+@@ -1,4 +1,4 @@
+-From 7d42cbba53eddce53d1763d7ffe70e728d7b0445 Mon Sep 17 00:00:00 2001
++From 5a821194787c57a319e1dd699540ddaf4e5889cc Mon Sep 17 00:00:00 2001
+ From: Saul Wold <sgw@linux.intel.com>
+ Date: Wed, 16 Aug 2017 11:16:30 +0800
+ Subject: [PATCH] use pkgconfig instead of npth config
+diff --git a/meta/recipes-support/gnupg/gnupg/relocate.patch b/meta/recipes-support/gnupg/gnupg/relocate.patch
+index 0bffeb0a69..6234d01266 100644
+--- a/meta/recipes-support/gnupg/gnupg/relocate.patch
++++ b/meta/recipes-support/gnupg/gnupg/relocate.patch
+@@ -1,4 +1,4 @@
+-From 4c4068e6f8a180737d1b28c6914387bc0a485df3 Mon Sep 17 00:00:00 2001
++From aed702f599e4e20c14994ff420ba0edb67b1ff74 Mon Sep 17 00:00:00 2001
+ From: Ross Burton <ross.burton@intel.com>
+ Date: Wed, 19 Sep 2018 14:44:40 +0100
+ Subject: [PATCH] Allow the environment to override where gnupg looks for its
+@@ -13,10 +13,10 @@ Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+  1 file changed, 7 insertions(+), 7 deletions(-)
  
--SRC_URI[sha256sum] = "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5"
-+SRC_URI[sha256sum] = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+ diff --git a/common/homedir.c b/common/homedir.c
+-index 7538642..92e8125 100644
++index 9c1f02b..6d00e93 100644
+ --- a/common/homedir.c
+ +++ b/common/homedir.c
+-@@ -1575,7 +1575,7 @@ gnupg_socketdir (void)
++@@ -1574,7 +1574,7 @@ gnupg_socketdir (void)
+    if (!name)
+      {
+        unsigned int dummy;
+@@ -25,7 +25,7 @@ index 7538642..92e8125 100644
+        gpgrt_annotate_leaked_object (name);
+      }
+  
+-@@ -1604,7 +1604,7 @@ gnupg_sysconfdir (void)
++@@ -1603,7 +1603,7 @@ gnupg_sysconfdir (void)
+    if (dir)
+      return dir;
+    else
+@@ -34,7 +34,7 @@ index 7538642..92e8125 100644
+  #endif /*!HAVE_W32_SYSTEM*/
+  }
+  
+-@@ -1640,7 +1640,7 @@ gnupg_bindir (void)
++@@ -1639,7 +1639,7 @@ gnupg_bindir (void)
+        return name;
+      }
+    else
+@@ -43,7 +43,7 @@ index 7538642..92e8125 100644
+  #endif /*!HAVE_W32_SYSTEM*/
+  }
+  
+-@@ -1667,7 +1667,7 @@ gnupg_libexecdir (void)
++@@ -1666,7 +1666,7 @@ gnupg_libexecdir (void)
+        return name;
+      }
+    else
+@@ -52,7 +52,7 @@ index 7538642..92e8125 100644
+  #endif /*!HAVE_W32_SYSTEM*/
+  }
+  
+-@@ -1697,7 +1697,7 @@ gnupg_libdir (void)
++@@ -1696,7 +1696,7 @@ gnupg_libdir (void)
+        return name;
+      }
+    else
+@@ -61,7 +61,7 @@ index 7538642..92e8125 100644
+  #endif /*!HAVE_W32_SYSTEM*/
+  }
+  
+-@@ -1728,7 +1728,7 @@ gnupg_datadir (void)
++@@ -1727,7 +1727,7 @@ gnupg_datadir (void)
+        return name;
+      }
+    else
+@@ -70,7 +70,7 @@ index 7538642..92e8125 100644
+  #endif /*!HAVE_W32_SYSTEM*/
+  }
+  
+-@@ -1760,7 +1760,7 @@ gnupg_localedir (void)
++@@ -1759,7 +1759,7 @@ gnupg_localedir (void)
+        return name;
+      }
+    else
+diff --git a/meta/recipes-support/gnupg/gnupg_2.5.24.bb b/meta/recipes-support/gnupg/gnupg_2.5.25.bb
+similarity index 97%
+rename from meta/recipes-support/gnupg/gnupg_2.5.24.bb
+rename to meta/recipes-support/gnupg/gnupg_2.5.25.bb
+index 3e562250d7..ce76cb14be 100644
+--- a/meta/recipes-support/gnupg/gnupg_2.5.24.bb
++++ b/meta/recipes-support/gnupg/gnupg_2.5.25.bb
+@@ -25,7 +25,7 @@ SRC_URI:append:class-native = " file://0001-configure.ac-use-a-custom-value-for-
+                                 file://relocate.patch"
+ SRC_URI:append:class-nativesdk = " file://relocate.patch"
  
- # Curl has used many names over the years...
- CVE_PRODUCT = "haxx:curl haxx:libcurl curl:curl curl:libcurl libcurl:libcurl daniel_stenberg:curl"
+-SRC_URI[sha256sum] = "bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039"
++SRC_URI[sha256sum] = "cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091"
+ 
+ EXTRA_OECONF = "--disable-ldap \
+ 		--disable-ccid-driver \
 -- 
 2.47.1
 
 
---===============2100276942529023349==
+--===============2247575986918603948==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="curl-changelog.txt"
+Content-Disposition: attachment; filename="gnupg-changelog.txt"
 
-September: removed support for SMB and NTLM
+Release 2.5.25.
+gpgsm: Add fix for missing constants in Libgcrypt < 1.12.3.
+Require KSBA 1.8.0.
+gpg: Switch default 'pqc' algo from kyber768_bp256 to kyber768_bp384.
+gpg-proctect-tool: Improve detection of the advanced format.
+gpg: Enable protection for the second part of a composite key.
+agent: Fix last commit.
+agent: Make protection of the Kyber part work again.
+scd:piv: Show the holder and the key in the PIN prompt.
+gpg: Allow kyber key generation using a transient-key.
+common: Use the SSH names of NIST curves in SSH key blobs.
+common:iobuf: Fix a memory leak on an error.
+gpgsm: Restrict the cases with weaker hash for ECC even more.
+dirmngr: Use internal validate_chain for OCSP.
+po: Update Czech translation.
+gpg,gpgsm: Enable --pinentry-mode=loopback if --passphrase is used.
+agent: New option --ignore-passphrase-constraints.
+gpgsm: Use AES256 and hmacWithSHA256 for pkcs#12 cert encryption.
+gpgsm: Use AES256 and hmacWithSHA256 for pkcs#12 privkey encryption.
+gpgsm:  Modernize the build_key_bag and build_cert_bag code.
+gpg: Remove useless item in --list-packets.
+gpgsm: Use a table to get the MLKEM algorithm OID.
+gpgsm: Support import and export of ML-KEM composite keys.
+gpgsm: New debug flag "der" to be used for pkcs#12.
+scd:piv: Support X25519 keys.
+scd:piv: Support Ed25519 keys.
+scd:piv: Compare keygrips when writing a certificate.
+scd:piv: Pad ECC private keys to the curve size on import.
+scd:piv: Allow key import on all cards.
+Fix the previous commit.
+gpgsm: Handle the cases with weaker hash for ECC.
+dirmngr: Fix a possible hang on parsing a malicious DNS name.
+gpgsm: New option --passphrase.
+agent: Use CONFIRM --focus=ok for SSH, card and other confirmation.
+scd:piv: Support the administration key of the Nitrokey 3.
+gpgsm: Make -K work for composite keys.
+gpgsm: Change default cipher mode to AES256-GCM.
+gpgsm: Fix a debug output.
+gpgsm: Avoid padding for GCM.
+gpgsm: Implement composite PQC encryption.
+scd:piv: Support 4096 bit RSA keys.
+scd:piv: Support AES administration keys.
+scd:piv: Let the card decide whether signing needs a PIN.
+gpgsm: Use a separate source file also for KEM based encryption.
+gpg:gpgv: Fix partial file handling.
+gpgsm: Implement composite PQC decryption.
+gpgsm: Add SKI search mode and allow for composite keygrips.
+common: Factor KEM related defs out to a new header.
+gpgsm: Use a separate source file for KEM functions.
+gpgsm: Allow a certificate using ECDSA P-521 and SHA-384.
+common: Allow the use of the newer ksba_parser_t functions.
+scd: Add askpin_inquiry for app-openpgp, not enabled for now.
+gpg: Fix colon listing for ietf25 and ietf27 curves.
+scd: Factor out pinpad_prompt, clean-up for app-openpgp.
+agent: Implement ASKPIN/NEXTPIN/FINISHPIN inquiry in the agent side.
+Silence the compiler and add OIDs to gpgsm.
+gpg: Fill the curve field also for the RFC9980 algos.
+gpg:tdbio: Release the lock on error path.
+gpgsm: Support creation of verification of ML-DSA signatures.
+gpgsm: Basic support for ML-DSA certificates.
+gpgsm: Change signing fallback hash from SHA1 to SHA256.
+gpgconf: Make gpg option --throw-keyids available.
+Simplify the call-chain to scd_getpin.
+agent: Expose scd_getpin and remove getpin_cb callback.
+scd: Simplify not to use internal PIN_CB callback.
+scd:piv: Check PIN Policy to decide about the verification.
+Cleanup some minor compiler warnings.
+gpgconf: Avoid warnings on macOS with --show-configs.
+tpm2d:intel: Fix use of Esys_TRSess_SetAttributes.
+tpm2d: Add GETINFO command to support concurrent requests.
+gpg,sm: Do not use the partial fileguard for /dev/null.
+agent,dirmngr,g13,kbx,scd,gpgsm,tools: Fix help/usage strings.
+tests: Add a test for T8469.
+gpg: Use the canoncial name in imported unprotected private keys.
+gpg: Fix import of unprotected ECDH keys.
+scd: Fix pinpad handling for macOS.
 
---===============2100276942529023349==
+--===============2247575986918603948==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-curl-upgrade-8.23.0-8.24.0.patch"
+ filename="0001-gnupg-upgrade-2.5.24-2.5.25.patch"
 
-RnJvbSA5OGZiMDFlNzJhNmI1MjA1ODJiNDEzM2NkMmVkNzE5NzQ5YzE4M2NmIE1vbiBTZXAgMTcg
+RnJvbSBlMzIzMzZmMGQ5MTgyZGUxY2FkMzAzYzYxYjg2MjZhNTUyNGQwMzg2IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFRodSwgMTAgRGVjIDIwMjYgMDU6NDg6NDUgKzAwMDAKU3ViamVjdDogW1BBVENIXSBj
-dXJsOiB1cGdyYWRlIDguMjMuMCAtPiA4LjI0LjAKClNlcHRlbWJlcjogcmVtb3ZlZCBzdXBwb3J0
-IGZvciBTTUIgYW5kIE5UTE0KLS0tCiBtZXRhL3JlY2lwZXMtc3VwcG9ydC9jdXJsL2N1cmwvbm8t
-dGVzdC10aW1lb3V0LnBhdGNoICAgICAgICAgfCA0ICsrLS0KIG1ldGEvcmVjaXBlcy1zdXBwb3J0
-L2N1cmwve2N1cmxfOC4yMy4wLmJiID0+IGN1cmxfOC4yNC4wLmJifSB8IDIgKy0KIDIgZmlsZXMg
-Y2hhbmdlZCwgMyBpbnNlcnRpb25zKCspLCAzIGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVj
-aXBlcy1zdXBwb3J0L2N1cmwve2N1cmxfOC4yMy4wLmJiID0+IGN1cmxfOC4yNC4wLmJifSAoOTgl
-KQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1zdXBwb3J0L2N1cmwvY3VybC9uby10ZXN0LXRp
-bWVvdXQucGF0Y2ggYi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9jdXJsL2N1cmwvbm8tdGVzdC10aW1l
-b3V0LnBhdGNoCmluZGV4IDkzYzI2MjdiZGQuLmYwZDdhODgwY2MgMTAwNjQ0Ci0tLSBhL21ldGEv
-cmVjaXBlcy1zdXBwb3J0L2N1cmwvY3VybC9uby10ZXN0LXRpbWVvdXQucGF0Y2gKKysrIGIvbWV0
-YS9yZWNpcGVzLXN1cHBvcnQvY3VybC9jdXJsL25vLXRlc3QtdGltZW91dC5wYXRjaApAQCAtMSw0
-ICsxLDQgQEAKLUZyb20gNGJjODQzODBkMmQwZDg1ZWQ1YTU3Y2Y5Zjc4Mjg2NTMxYTE5ZGU0OCBN
-b24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gNGE5YmJjZmVmMjY4ZWRhMTQwYThkZWY0NjNj
-NWRhNzE0Y2Q0NTk3ZSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IFJvc3MgQnVydG9u
-IDxyb3NzLmJ1cnRvbkBhcm0uY29tPgogRGF0ZTogRnJpLCAxNSBNYXIgMjAyNCAxNDozNzozNyAr
-MDAwMAogU3ViamVjdDogW1BBVENIXSBTZXQgdGhlIG1heC10aW1lIHRpbWVvdXQgdG8gNjAwIHNv
-IHRoZSB0aW1lb3V0IGlzIDEwIG1pbnV0ZXMKQEAgLTEyLDcgKzEyLDcgQEAgU2lnbmVkLW9mZi1i
-eTogUm9zcyBCdXJ0b24gPHJvc3MuYnVydG9uQGFybS5jb20+CiAgMSBmaWxlIGNoYW5nZWQsIDEg
-aW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiAKIGRpZmYgLS1naXQgYS90ZXN0cy9zZXJ2ZXJz
-LnBtIGIvdGVzdHMvc2VydmVycy5wbQotaW5kZXggOTlkYjk4OC4uODFhNzU3MiAxMDA2NDQKK2lu
-ZGV4IDgxNGJhNzUuLjM5MWRhN2YgMTAwNjQ0CiAtLS0gYS90ZXN0cy9zZXJ2ZXJzLnBtCiArKysg
-Yi90ZXN0cy9zZXJ2ZXJzLnBtCiBAQCAtMTIzLDcgKzEyMyw3IEBAIG15ICRzc2hkdmVyc3RyOyAg
-ICAjIGZvciBzb2NrcyBzZXJ2ZXIsIHNzaCBkYWVtb24gdmVyc2lvbiBzdHJpbmcKZGlmZiAtLWdp
-dCBhL21ldGEvcmVjaXBlcy1zdXBwb3J0L2N1cmwvY3VybF84LjIzLjAuYmIgYi9tZXRhL3JlY2lw
-ZXMtc3VwcG9ydC9jdXJsL2N1cmxfOC4yNC4wLmJiCnNpbWlsYXJpdHkgaW5kZXggOTglCnJlbmFt
-ZSBmcm9tIG1ldGEvcmVjaXBlcy1zdXBwb3J0L2N1cmwvY3VybF84LjIzLjAuYmIKcmVuYW1lIHRv
-IG1ldGEvcmVjaXBlcy1zdXBwb3J0L2N1cmwvY3VybF84LjI0LjAuYmIKaW5kZXggYWQwYWQ0MDhh
-MS4uZDgzZGU3ZjhkZSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLXN1cHBvcnQvY3VybC9jdXJs
-XzguMjMuMC5iYgorKysgYi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9jdXJsL2N1cmxfOC4yNC4wLmJi
-CkBAIC0yMCw3ICsyMCw3IEBAIFNSQ19VUkk6YXBwZW5kOmNsYXNzLW5hdGl2ZXNkayA9ICIgXAog
-ICAgIGZpbGU6Ly9lbnZpcm9ubWVudC5kLWN1cmwuc2ggXAogIgogCi1TUkNfVVJJW3NoYTI1NnN1
-bV0gPSAiOGRhZGQ3ZDI1MzZhMzE0Zjk4MmFkMDVhNjUxYjcxM2Y0MjZiZjdkMDJjYzJjNzZjZmZi
-OTc5NmYyMjE4ZTZjNSIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICJmYzIxODY4MTdhMzk2NmNjOTk1
-NjdkYTVkNzI4NGJjZDVlZDA1MzhkNjU0YTYzNGY2NjZlYmVlZWViZTRiMTc0IgogCiAjIEN1cmwg
-aGFzIHVzZWQgbWFueSBuYW1lcyBvdmVyIHRoZSB5ZWFycy4uLgogQ1ZFX1BST0RVQ1QgPSAiaGF4
-eDpjdXJsIGhheHg6bGliY3VybCBjdXJsOmN1cmwgY3VybDpsaWJjdXJsIGxpYmN1cmw6bGliY3Vy
-bCBkYW5pZWxfc3RlbmJlcmc6Y3VybCIKLS0gCjIuNDcuMQoK
+CkRhdGU6IFRodSwgMTAgRGVjIDIwMjYgMDU6NTM6MDMgKzAwMDAKU3ViamVjdDogW1BBVENIXSBn
+bnVwZzogdXBncmFkZSAyLjUuMjQgLT4gMi41LjI1CgpSZWxlYXNlIDIuNS4yNS4KZ3Bnc206IEFk
+ZCBmaXggZm9yIG1pc3NpbmcgY29uc3RhbnRzIGluIExpYmdjcnlwdCA8IDEuMTIuMy4KUmVxdWly
+ZSBLU0JBIDEuOC4wLgpncGc6IFN3aXRjaCBkZWZhdWx0ICdwcWMnIGFsZ28gZnJvbSBreWJlcjc2
+OF9icDI1NiB0byBreWJlcjc2OF9icDM4NC4KZ3BnLXByb2N0ZWN0LXRvb2w6IEltcHJvdmUgZGV0
+ZWN0aW9uIG9mIHRoZSBhZHZhbmNlZCBmb3JtYXQuCmdwZzogRW5hYmxlIHByb3RlY3Rpb24gZm9y
+IHRoZSBzZWNvbmQgcGFydCBvZiBhIGNvbXBvc2l0ZSBrZXkuCmFnZW50OiBGaXggbGFzdCBjb21t
+aXQuCmFnZW50OiBNYWtlIHByb3RlY3Rpb24gb2YgdGhlIEt5YmVyIHBhcnQgd29yayBhZ2Fpbi4K
+c2NkOnBpdjogU2hvdyB0aGUgaG9sZGVyIGFuZCB0aGUga2V5IGluIHRoZSBQSU4gcHJvbXB0Lgpn
+cGc6IEFsbG93IGt5YmVyIGtleSBnZW5lcmF0aW9uIHVzaW5nIGEgdHJhbnNpZW50LWtleS4KY29t
+bW9uOiBVc2UgdGhlIFNTSCBuYW1lcyBvZiBOSVNUIGN1cnZlcyBpbiBTU0gga2V5IGJsb2JzLgpj
+b21tb246aW9idWY6IEZpeCBhIG1lbW9yeSBsZWFrIG9uIGFuIGVycm9yLgpncGdzbTogUmVzdHJp
+Y3QgdGhlIGNhc2VzIHdpdGggd2Vha2VyIGhhc2ggZm9yIEVDQyBldmVuIG1vcmUuCmRpcm1uZ3I6
+IFVzZSBpbnRlcm5hbCB2YWxpZGF0ZV9jaGFpbiBmb3IgT0NTUC4KcG86IFVwZGF0ZSBDemVjaCB0
+cmFuc2xhdGlvbi4KZ3BnLGdwZ3NtOiBFbmFibGUgLS1waW5lbnRyeS1tb2RlPWxvb3BiYWNrIGlm
+IC0tcGFzc3BocmFzZSBpcyB1c2VkLgphZ2VudDogTmV3IG9wdGlvbiAtLWlnbm9yZS1wYXNzcGhy
+YXNlLWNvbnN0cmFpbnRzLgpncGdzbTogVXNlIEFFUzI1NiBhbmQgaG1hY1dpdGhTSEEyNTYgZm9y
+IHBrY3MjMTIgY2VydCBlbmNyeXB0aW9uLgpncGdzbTogVXNlIEFFUzI1NiBhbmQgaG1hY1dpdGhT
+SEEyNTYgZm9yIHBrY3MjMTIgcHJpdmtleSBlbmNyeXB0aW9uLgpncGdzbTogIE1vZGVybml6ZSB0
+aGUgYnVpbGRfa2V5X2JhZyBhbmQgYnVpbGRfY2VydF9iYWcgY29kZS4KZ3BnOiBSZW1vdmUgdXNl
+bGVzcyBpdGVtIGluIC0tbGlzdC1wYWNrZXRzLgpncGdzbTogVXNlIGEgdGFibGUgdG8gZ2V0IHRo
+ZSBNTEtFTSBhbGdvcml0aG0gT0lELgpncGdzbTogU3VwcG9ydCBpbXBvcnQgYW5kIGV4cG9ydCBv
+ZiBNTC1LRU0gY29tcG9zaXRlIGtleXMuCmdwZ3NtOiBOZXcgZGVidWcgZmxhZyAiZGVyIiB0byBi
+ZSB1c2VkIGZvciBwa2NzIzEyLgpzY2Q6cGl2OiBTdXBwb3J0IFgyNTUxOSBrZXlzLgpzY2Q6cGl2
+OiBTdXBwb3J0IEVkMjU1MTkga2V5cy4Kc2NkOnBpdjogQ29tcGFyZSBrZXlncmlwcyB3aGVuIHdy
+aXRpbmcgYSBjZXJ0aWZpY2F0ZS4Kc2NkOnBpdjogUGFkIEVDQyBwcml2YXRlIGtleXMgdG8gdGhl
+IGN1cnZlIHNpemUgb24gaW1wb3J0LgpzY2Q6cGl2OiBBbGxvdyBrZXkgaW1wb3J0IG9uIGFsbCBj
+YXJkcy4KRml4IHRoZSBwcmV2aW91cyBjb21taXQuCmdwZ3NtOiBIYW5kbGUgdGhlIGNhc2VzIHdp
+dGggd2Vha2VyIGhhc2ggZm9yIEVDQy4KZGlybW5ncjogRml4IGEgcG9zc2libGUgaGFuZyBvbiBw
+YXJzaW5nIGEgbWFsaWNpb3VzIEROUyBuYW1lLgpncGdzbTogTmV3IG9wdGlvbiAtLXBhc3NwaHJh
+c2UuCmFnZW50OiBVc2UgQ09ORklSTSAtLWZvY3VzPW9rIGZvciBTU0gsIGNhcmQgYW5kIG90aGVy
+IGNvbmZpcm1hdGlvbi4Kc2NkOnBpdjogU3VwcG9ydCB0aGUgYWRtaW5pc3RyYXRpb24ga2V5IG9m
+IHRoZSBOaXRyb2tleSAzLgpncGdzbTogTWFrZSAtSyB3b3JrIGZvciBjb21wb3NpdGUga2V5cy4K
+Z3Bnc206IENoYW5nZSBkZWZhdWx0IGNpcGhlciBtb2RlIHRvIEFFUzI1Ni1HQ00uCmdwZ3NtOiBG
+aXggYSBkZWJ1ZyBvdXRwdXQuCmdwZ3NtOiBBdm9pZCBwYWRkaW5nIGZvciBHQ00uCmdwZ3NtOiBJ
+bXBsZW1lbnQgY29tcG9zaXRlIFBRQyBlbmNyeXB0aW9uLgpzY2Q6cGl2OiBTdXBwb3J0IDQwOTYg
+Yml0IFJTQSBrZXlzLgpzY2Q6cGl2OiBTdXBwb3J0IEFFUyBhZG1pbmlzdHJhdGlvbiBrZXlzLgpz
+Y2Q6cGl2OiBMZXQgdGhlIGNhcmQgZGVjaWRlIHdoZXRoZXIgc2lnbmluZyBuZWVkcyBhIFBJTi4K
+Z3Bnc206IFVzZSBhIHNlcGFyYXRlIHNvdXJjZSBmaWxlIGFsc28gZm9yIEtFTSBiYXNlZCBlbmNy
+eXB0aW9uLgpncGc6Z3BndjogRml4IHBhcnRpYWwgZmlsZSBoYW5kbGluZy4KZ3Bnc206IEltcGxl
+bWVudCBjb21wb3NpdGUgUFFDIGRlY3J5cHRpb24uCmdwZ3NtOiBBZGQgU0tJIHNlYXJjaCBtb2Rl
+IGFuZCBhbGxvdyBmb3IgY29tcG9zaXRlIGtleWdyaXBzLgpjb21tb246IEZhY3RvciBLRU0gcmVs
+YXRlZCBkZWZzIG91dCB0byBhIG5ldyBoZWFkZXIuCmdwZ3NtOiBVc2UgYSBzZXBhcmF0ZSBzb3Vy
+Y2UgZmlsZSBmb3IgS0VNIGZ1bmN0aW9ucy4KZ3Bnc206IEFsbG93IGEgY2VydGlmaWNhdGUgdXNp
+bmcgRUNEU0EgUC01MjEgYW5kIFNIQS0zODQuCmNvbW1vbjogQWxsb3cgdGhlIHVzZSBvZiB0aGUg
+bmV3ZXIga3NiYV9wYXJzZXJfdCBmdW5jdGlvbnMuCnNjZDogQWRkIGFza3Bpbl9pbnF1aXJ5IGZv
+ciBhcHAtb3BlbnBncCwgbm90IGVuYWJsZWQgZm9yIG5vdy4KZ3BnOiBGaXggY29sb24gbGlzdGlu
+ZyBmb3IgaWV0ZjI1IGFuZCBpZXRmMjcgY3VydmVzLgpzY2Q6IEZhY3RvciBvdXQgcGlucGFkX3By
+b21wdCwgY2xlYW4tdXAgZm9yIGFwcC1vcGVucGdwLgphZ2VudDogSW1wbGVtZW50IEFTS1BJTi9O
+RVhUUElOL0ZJTklTSFBJTiBpbnF1aXJ5IGluIHRoZSBhZ2VudCBzaWRlLgpTaWxlbmNlIHRoZSBj
+b21waWxlciBhbmQgYWRkIE9JRHMgdG8gZ3Bnc20uCmdwZzogRmlsbCB0aGUgY3VydmUgZmllbGQg
+YWxzbyBmb3IgdGhlIFJGQzk5ODAgYWxnb3MuCmdwZzp0ZGJpbzogUmVsZWFzZSB0aGUgbG9jayBv
+biBlcnJvciBwYXRoLgpncGdzbTogU3VwcG9ydCBjcmVhdGlvbiBvZiB2ZXJpZmljYXRpb24gb2Yg
+TUwtRFNBIHNpZ25hdHVyZXMuCmdwZ3NtOiBCYXNpYyBzdXBwb3J0IGZvciBNTC1EU0EgY2VydGlm
+aWNhdGVzLgpncGdzbTogQ2hhbmdlIHNpZ25pbmcgZmFsbGJhY2sgaGFzaCBmcm9tIFNIQTEgdG8g
+U0hBMjU2LgpncGdjb25mOiBNYWtlIGdwZyBvcHRpb24gLS10aHJvdy1rZXlpZHMgYXZhaWxhYmxl
+LgpTaW1wbGlmeSB0aGUgY2FsbC1jaGFpbiB0byBzY2RfZ2V0cGluLgphZ2VudDogRXhwb3NlIHNj
+ZF9nZXRwaW4gYW5kIHJlbW92ZSBnZXRwaW5fY2IgY2FsbGJhY2suCnNjZDogU2ltcGxpZnkgbm90
+IHRvIHVzZSBpbnRlcm5hbCBQSU5fQ0IgY2FsbGJhY2suCnNjZDpwaXY6IENoZWNrIFBJTiBQb2xp
+Y3kgdG8gZGVjaWRlIGFib3V0IHRoZSB2ZXJpZmljYXRpb24uCkNsZWFudXAgc29tZSBtaW5vciBj
+b21waWxlciB3YXJuaW5ncy4KZ3BnY29uZjogQXZvaWQgd2FybmluZ3Mgb24gbWFjT1Mgd2l0aCAt
+LXNob3ctY29uZmlncy4KdHBtMmQ6aW50ZWw6IEZpeCB1c2Ugb2YgRXN5c19UUlNlc3NfU2V0QXR0
+cmlidXRlcy4KdHBtMmQ6IEFkZCBHRVRJTkZPIGNvbW1hbmQgdG8gc3VwcG9ydCBjb25jdXJyZW50
+IHJlcXVlc3RzLgpncGcsc206IERvIG5vdCB1c2UgdGhlIHBhcnRpYWwgZmlsZWd1YXJkIGZvciAv
+ZGV2L251bGwuCmFnZW50LGRpcm1uZ3IsZzEzLGtieCxzY2QsZ3Bnc20sdG9vbHM6IEZpeCBoZWxw
+L3VzYWdlIHN0cmluZ3MuCnRlc3RzOiBBZGQgYSB0ZXN0IGZvciBUODQ2OS4KZ3BnOiBVc2UgdGhl
+IGNhbm9uY2lhbCBuYW1lIGluIGltcG9ydGVkIHVucHJvdGVjdGVkIHByaXZhdGUga2V5cy4KZ3Bn
+OiBGaXggaW1wb3J0IG9mIHVucHJvdGVjdGVkIEVDREgga2V5cy4Kc2NkOiBGaXggcGlucGFkIGhh
+bmRsaW5nIGZvciBtYWNPUy4KLS0tCiAuLi52ZXJyaWRlLWluaXQtaXMtbm90LW5lZWRlZC13aXRo
+LWdjYy05LnBhdGNoIHwgIDIgKy0KIC4uLmUtYS1jdXN0b20tdmFsdWUtZm9yLXRoZS1sb2NhdGlv
+bi1vZi0ucGF0Y2ggfCAgNCArKy0tCiAuLi4tdXNlLXBrZ2NvbmZpZy1pbnN0ZWFkLW9mLW5wdGgt
+Y29uZmlnLnBhdGNoIHwgIDIgKy0KIC4uLi9yZWNpcGVzLXN1cHBvcnQvZ251cGcvZ251cGcvcmVs
+b2NhdGUucGF0Y2ggfCAxOCArKysrKysrKystLS0tLS0tLS0KIC4uLi9nbnVwZy97Z251cGdfMi41
+LjI0LmJiID0+IGdudXBnXzIuNS4yNS5iYn0gfCAgMiArLQogNSBmaWxlcyBjaGFuZ2VkLCAxNCBp
+bnNlcnRpb25zKCspLCAxNCBkZWxldGlvbnMoLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtc3VwcG9y
+dC9nbnVwZy97Z251cGdfMi41LjI0LmJiID0+IGdudXBnXzIuNS4yNS5iYn0gKDk3JSkKCmRpZmYg
+LS1naXQgYS9tZXRhL3JlY2lwZXMtc3VwcG9ydC9nbnVwZy9nbnVwZy8wMDAxLVdvdmVycmlkZS1p
+bml0LWlzLW5vdC1uZWVkZWQtd2l0aC1nY2MtOS5wYXRjaCBiL21ldGEvcmVjaXBlcy1zdXBwb3J0
+L2dudXBnL2dudXBnLzAwMDEtV292ZXJyaWRlLWluaXQtaXMtbm90LW5lZWRlZC13aXRoLWdjYy05
+LnBhdGNoCmluZGV4IDRkNmUzNjRhNjUuLjE5OGQ2OGNhZmIgMTAwNjQ0Ci0tLSBhL21ldGEvcmVj
+aXBlcy1zdXBwb3J0L2dudXBnL2dudXBnLzAwMDEtV292ZXJyaWRlLWluaXQtaXMtbm90LW5lZWRl
+ZC13aXRoLWdjYy05LnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1zdXBwb3J0L2dudXBnL2dudXBn
+LzAwMDEtV292ZXJyaWRlLWluaXQtaXMtbm90LW5lZWRlZC13aXRoLWdjYy05LnBhdGNoCkBAIC0x
+LDQgKzEsNCBAQAotRnJvbSBhYmUzODhjOGYzOGRmN2NkMmYwNjQxZjE3YzZmODcyZGQ4NDdjMzMw
+IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSA3MjFlMWViNzVjODlhZDIyNjdmYjcwZjVm
+NjE5ZWRmZGU2YTRhODIyIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogS2hlbSBSYWog
+PHJhai5raGVtQGdtYWlsLmNvbT4KIERhdGU6IFRodSwgMjAgRGVjIDIwMTggMTc6Mzc6NDggLTA4
+MDAKIFN1YmplY3Q6IFtQQVRDSF0gV292ZXJyaWRlLWluaXQgaXMgbm90IG5lZWRlZCB3aXRoIGdj
+YyA5CmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtc3VwcG9ydC9nbnVwZy9nbnVwZy8wMDAxLWNv
+bmZpZ3VyZS5hYy11c2UtYS1jdXN0b20tdmFsdWUtZm9yLXRoZS1sb2NhdGlvbi1vZi0ucGF0Y2gg
+Yi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9nbnVwZy9nbnVwZy8wMDAxLWNvbmZpZ3VyZS5hYy11c2Ut
+YS1jdXN0b20tdmFsdWUtZm9yLXRoZS1sb2NhdGlvbi1vZi0ucGF0Y2gKaW5kZXggOTVmNjJmZjI2
+ZC4uZjkzM2I0ZDQzOCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLXN1cHBvcnQvZ251cGcvZ251
+cGcvMDAwMS1jb25maWd1cmUuYWMtdXNlLWEtY3VzdG9tLXZhbHVlLWZvci10aGUtbG9jYXRpb24t
+b2YtLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1zdXBwb3J0L2dudXBnL2dudXBnLzAwMDEtY29u
+ZmlndXJlLmFjLXVzZS1hLWN1c3RvbS12YWx1ZS1mb3ItdGhlLWxvY2F0aW9uLW9mLS5wYXRjaApA
+QCAtMSw0ICsxLDQgQEAKLUZyb20gZjhkMDk2ZTYyYzA2MDg1ZTkzYTMzOWJjMmQ3NDIxYTY1YzQz
+N2U2ZiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gZmZlMjNlOWI0ZjM2N2UwNmYwZGY0
+YzU1MDM4OWM2NDVlN2E5YTJlOSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IEFsZXhh
+bmRlciBLYW5hdmluIDxhbGV4LmthbmF2aW5AZ21haWwuY29tPgogRGF0ZTogTW9uLCAyMiBKYW4g
+MjAxOCAxODowMDoyMSArMDIwMAogU3ViamVjdDogW1BBVENIXSBjb25maWd1cmUuYWM6IHVzZSBh
+IGN1c3RvbSB2YWx1ZSBmb3IgdGhlIGxvY2F0aW9uIG9mCkBAIC0xMyw3ICsxMyw3IEBAIFNpZ25l
+ZC1vZmYtYnk6IEFsZXhhbmRlciBLYW5hdmluIDxhbGV4LmthbmF2aW5AZ21haWwuY29tPgogIDEg
+ZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogCiBkaWZmIC0tZ2l0
+IGEvY29uZmlndXJlLmFjIGIvY29uZmlndXJlLmFjCi1pbmRleCA1MWZmYmM2Li4zOTkyNGRiIDEw
+MDY0NAoraW5kZXggZDBjYWY0ZC4uZmU1ZmI4MCAxMDA2NDQKIC0tLSBhL2NvbmZpZ3VyZS5hYwog
+KysrIGIvY29uZmlndXJlLmFjCiBAQCAtMTkxMCw3ICsxOTEwLDcgQEAgQUNfREVGSU5FX1VOUVVP
+VEVEKEdQR0NPTkZfRElTUF9OQU1FLCAiR1BHQ29uZiIsCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lw
+ZXMtc3VwcG9ydC9nbnVwZy9nbnVwZy8wMDAyLXVzZS1wa2djb25maWctaW5zdGVhZC1vZi1ucHRo
+LWNvbmZpZy5wYXRjaCBiL21ldGEvcmVjaXBlcy1zdXBwb3J0L2dudXBnL2dudXBnLzAwMDItdXNl
+LXBrZ2NvbmZpZy1pbnN0ZWFkLW9mLW5wdGgtY29uZmlnLnBhdGNoCmluZGV4IDZiMmNmYzI1MDMu
+LjZiNGU2YzRhM2YgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1zdXBwb3J0L2dudXBnL2dudXBn
+LzAwMDItdXNlLXBrZ2NvbmZpZy1pbnN0ZWFkLW9mLW5wdGgtY29uZmlnLnBhdGNoCisrKyBiL21l
+dGEvcmVjaXBlcy1zdXBwb3J0L2dudXBnL2dudXBnLzAwMDItdXNlLXBrZ2NvbmZpZy1pbnN0ZWFk
+LW9mLW5wdGgtY29uZmlnLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSA3ZDQyY2JiYTUzZWRk
+Y2U1M2QxNzYzZDdmZmU3MGU3MjhkN2IwNDQ1IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJv
+bSA1YTgyMTE5NDc4N2M1N2EzMTllMWRkNjk5NTQwZGRhZjRlNTg4OWNjIE1vbiBTZXAgMTcgMDA6
+MDA6MDAgMjAwMQogRnJvbTogU2F1bCBXb2xkIDxzZ3dAbGludXguaW50ZWwuY29tPgogRGF0ZTog
+V2VkLCAxNiBBdWcgMjAxNyAxMToxNjozMCArMDgwMAogU3ViamVjdDogW1BBVENIXSB1c2UgcGtn
+Y29uZmlnIGluc3RlYWQgb2YgbnB0aCBjb25maWcKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1z
+dXBwb3J0L2dudXBnL2dudXBnL3JlbG9jYXRlLnBhdGNoIGIvbWV0YS9yZWNpcGVzLXN1cHBvcnQv
+Z251cGcvZ251cGcvcmVsb2NhdGUucGF0Y2gKaW5kZXggMGJmZmViMGE2OS4uNjIzNGQwMTI2NiAx
+MDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLXN1cHBvcnQvZ251cGcvZ251cGcvcmVsb2NhdGUucGF0
+Y2gKKysrIGIvbWV0YS9yZWNpcGVzLXN1cHBvcnQvZ251cGcvZ251cGcvcmVsb2NhdGUucGF0Y2gK
+QEAgLTEsNCArMSw0IEBACi1Gcm9tIDRjNDA2OGU2ZjhhMTgwNzM3ZDFiMjhjNjkxNDM4N2JjMGE0
+ODVkZjMgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tIGFlZDcwMmY1OTllNGUyMGMxNDk5
+NGZmNDIwYmEwZWRiNjdiMWZmNzQgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCiBGcm9tOiBSb3Nz
+IEJ1cnRvbiA8cm9zcy5idXJ0b25AaW50ZWwuY29tPgogRGF0ZTogV2VkLCAxOSBTZXAgMjAxOCAx
+NDo0NDo0MCArMDEwMAogU3ViamVjdDogW1BBVENIXSBBbGxvdyB0aGUgZW52aXJvbm1lbnQgdG8g
+b3ZlcnJpZGUgd2hlcmUgZ251cGcgbG9va3MgZm9yIGl0cwpAQCAtMTMsMTAgKzEzLDEwIEBAIFNp
+Z25lZC1vZmYtYnk6IEFsZXhhbmRlciBLYW5hdmluIDxhbGV4QGxpbnV0cm9uaXguZGU+CiAgMSBm
+aWxlIGNoYW5nZWQsIDcgaW5zZXJ0aW9ucygrKSwgNyBkZWxldGlvbnMoLSkKIAogZGlmZiAtLWdp
+dCBhL2NvbW1vbi9ob21lZGlyLmMgYi9jb21tb24vaG9tZWRpci5jCi1pbmRleCA3NTM4NjQyLi45
+MmU4MTI1IDEwMDY0NAoraW5kZXggOWMxZjAyYi4uNmQwMGU5MyAxMDA2NDQKIC0tLSBhL2NvbW1v
+bi9ob21lZGlyLmMKICsrKyBiL2NvbW1vbi9ob21lZGlyLmMKLUBAIC0xNTc1LDcgKzE1NzUsNyBA
+QCBnbnVwZ19zb2NrZXRkaXIgKHZvaWQpCitAQCAtMTU3NCw3ICsxNTc0LDcgQEAgZ251cGdfc29j
+a2V0ZGlyICh2b2lkKQogICAgaWYgKCFuYW1lKQogICAgICB7CiAgICAgICAgdW5zaWduZWQgaW50
+IGR1bW15OwpAQCAtMjUsNyArMjUsNyBAQCBpbmRleCA3NTM4NjQyLi45MmU4MTI1IDEwMDY0NAog
+ICAgICAgIGdwZ3J0X2Fubm90YXRlX2xlYWtlZF9vYmplY3QgKG5hbWUpOwogICAgICB9CiAgCi1A
+QCAtMTYwNCw3ICsxNjA0LDcgQEAgZ251cGdfc3lzY29uZmRpciAodm9pZCkKK0BAIC0xNjAzLDcg
+KzE2MDMsNyBAQCBnbnVwZ19zeXNjb25mZGlyICh2b2lkKQogICAgaWYgKGRpcikKICAgICAgcmV0
+dXJuIGRpcjsKICAgIGVsc2UKQEAgLTM0LDcgKzM0LDcgQEAgaW5kZXggNzUzODY0Mi4uOTJlODEy
+NSAxMDA2NDQKICAjZW5kaWYgLyohSEFWRV9XMzJfU1lTVEVNKi8KICB9CiAgCi1AQCAtMTY0MCw3
+ICsxNjQwLDcgQEAgZ251cGdfYmluZGlyICh2b2lkKQorQEAgLTE2MzksNyArMTYzOSw3IEBAIGdu
+dXBnX2JpbmRpciAodm9pZCkKICAgICAgICByZXR1cm4gbmFtZTsKICAgICAgfQogICAgZWxzZQpA
+QCAtNDMsNyArNDMsNyBAQCBpbmRleCA3NTM4NjQyLi45MmU4MTI1IDEwMDY0NAogICNlbmRpZiAv
+KiFIQVZFX1czMl9TWVNURU0qLwogIH0KICAKLUBAIC0xNjY3LDcgKzE2NjcsNyBAQCBnbnVwZ19s
+aWJleGVjZGlyICh2b2lkKQorQEAgLTE2NjYsNyArMTY2Niw3IEBAIGdudXBnX2xpYmV4ZWNkaXIg
+KHZvaWQpCiAgICAgICAgcmV0dXJuIG5hbWU7CiAgICAgIH0KICAgIGVsc2UKQEAgLTUyLDcgKzUy
+LDcgQEAgaW5kZXggNzUzODY0Mi4uOTJlODEyNSAxMDA2NDQKICAjZW5kaWYgLyohSEFWRV9XMzJf
+U1lTVEVNKi8KICB9CiAgCi1AQCAtMTY5Nyw3ICsxNjk3LDcgQEAgZ251cGdfbGliZGlyICh2b2lk
+KQorQEAgLTE2OTYsNyArMTY5Niw3IEBAIGdudXBnX2xpYmRpciAodm9pZCkKICAgICAgICByZXR1
+cm4gbmFtZTsKICAgICAgfQogICAgZWxzZQpAQCAtNjEsNyArNjEsNyBAQCBpbmRleCA3NTM4NjQy
+Li45MmU4MTI1IDEwMDY0NAogICNlbmRpZiAvKiFIQVZFX1czMl9TWVNURU0qLwogIH0KICAKLUBA
+IC0xNzI4LDcgKzE3MjgsNyBAQCBnbnVwZ19kYXRhZGlyICh2b2lkKQorQEAgLTE3MjcsNyArMTcy
+Nyw3IEBAIGdudXBnX2RhdGFkaXIgKHZvaWQpCiAgICAgICAgcmV0dXJuIG5hbWU7CiAgICAgIH0K
+ICAgIGVsc2UKQEAgLTcwLDcgKzcwLDcgQEAgaW5kZXggNzUzODY0Mi4uOTJlODEyNSAxMDA2NDQK
+ICAjZW5kaWYgLyohSEFWRV9XMzJfU1lTVEVNKi8KICB9CiAgCi1AQCAtMTc2MCw3ICsxNzYwLDcg
+QEAgZ251cGdfbG9jYWxlZGlyICh2b2lkKQorQEAgLTE3NTksNyArMTc1OSw3IEBAIGdudXBnX2xv
+Y2FsZWRpciAodm9pZCkKICAgICAgICByZXR1cm4gbmFtZTsKICAgICAgfQogICAgZWxzZQpkaWZm
+IC0tZ2l0IGEvbWV0YS9yZWNpcGVzLXN1cHBvcnQvZ251cGcvZ251cGdfMi41LjI0LmJiIGIvbWV0
+YS9yZWNpcGVzLXN1cHBvcnQvZ251cGcvZ251cGdfMi41LjI1LmJiCnNpbWlsYXJpdHkgaW5kZXgg
+OTclCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1zdXBwb3J0L2dudXBnL2dudXBnXzIuNS4yNC5i
+YgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLXN1cHBvcnQvZ251cGcvZ251cGdfMi41LjI1LmJiCmlu
+ZGV4IDNlNTYyMjUwZDcuLmNlNzZjYjE0YmUgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1zdXBw
+b3J0L2dudXBnL2dudXBnXzIuNS4yNC5iYgorKysgYi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9nbnVw
+Zy9nbnVwZ18yLjUuMjUuYmIKQEAgLTI1LDcgKzI1LDcgQEAgU1JDX1VSSTphcHBlbmQ6Y2xhc3Mt
+bmF0aXZlID0gIiBmaWxlOi8vMDAwMS1jb25maWd1cmUuYWMtdXNlLWEtY3VzdG9tLXZhbHVlLWZv
+ci0KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZmlsZTovL3JlbG9jYXRlLnBhdGNo
+IgogU1JDX1VSSTphcHBlbmQ6Y2xhc3MtbmF0aXZlc2RrID0gIiBmaWxlOi8vcmVsb2NhdGUucGF0
+Y2giCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJiZjE0OWQwMWEyYjlmY2MwZTQ1ODliOGFlODY5
+N2QzZDVjNTU3ZWE0OGVkOTVhM2ZhNTVkZDNiMTE4N2U2MDM5IgorU1JDX1VSSVtzaGEyNTZzdW1d
+ID0gImNiOTJmOWRkNDgxNWQyMjA2NjgyYTBlYjkzZTlkZWM4ODRjZjliY2VhZDM3NGFlNmE3Y2E5
+MWRmOWYyNTAwOTEiCiAKIEVYVFJBX09FQ09ORiA9ICItLWRpc2FibGUtbGRhcCBcCiAJCS0tZGlz
+YWJsZS1jY2lkLWRyaXZlciBcCi0tIAoyLjQ3LjEKCg==
 
---===============2100276942529023349==
+--===============2247575986918603948==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/all-poky-linux/ca-certificates/ca-certificates-dev: FILES: removed "/lib/*.la /lib/*.o /lib/lib*.so"
-packages/all-poky-linux/ca-certificates/ca-certificates-staticdev: FILES: removed "/lib/*.a"
-packages/all-poky-linux/ca-certificates/ca-certificates: FILES: removed "/bin/* /sbin/* /lib/*.so.*", added "/usr/lib/*.so.*"
-packages/all-poky-linux/wayland-protocols/wayland-protocols-dev: FILES: removed "/lib/*.la /lib/*.o /lib/lib*.so"
-packages/all-poky-linux/wayland-protocols/wayland-protocols-staticdev: FILES: removed "/lib/*.a"
-packages/all-poky-linux/wayland-protocols/wayland-protocols: FILES: removed "/bin/* /sbin/* /lib/*.so.*", added "/usr/lib/*.so.*"
-packages/x86-64-v3-poky-linux/curl/curl-dbg: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/curl-dbg: PKGSIZE changed from 7302632 to 7457536 (+2%)
-packages/x86-64-v3-poky-linux/curl/curl-dbg: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl/curl-dev: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/curl-dev: PKGSIZE changed from 276186 to 276149 (-0%)
-packages/x86-64-v3-poky-linux/curl/curl-dev: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl/curl-doc: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/curl-doc: PKGSIZE changed from 1754626 to 1762278 (+0%)
-packages/x86-64-v3-poky-linux/curl/curl-doc: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl/curl-locale: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/curl-locale: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl/curl-ptest: FILELIST: removed "/usr/lib/curl/ptest/tests/data/test936 /usr/lib/curl/ptest/tests/data/test933 /usr/lib/curl/ptest/tests/data/test834 /usr/lib/curl/ptest/tests/data/test1215 /usr/lib/curl/ptest/tests/data/test1008 /usr/lib/curl/ptest/tests/data/test831 /usr/lib/curl/ptest/tests/data/test1021 /usr/lib/curl/ptest/tests/data/test170 /usr/lib/curl/ptest/tests/data/test176 /usr/lib/curl/ptest/tests/data/test159 /usr/lib/curl/ptest/tests/data/test90 /usr/lib/curl/ptest/tests/data/test91 /usr/lib/curl/ptest/tests/data/test239 /usr/lib/curl/ptest/tests/data/test213 /usr/lib/curl/ptest/tests/data/test155 /usr/lib/curl/ptest/tests/data/test150 /usr/lib/curl/ptest/tests/data/test548 /usr/lib/curl/ptest/tests/data/test547 /usr/lib/curl/ptest/tests/data/test1419 /usr/lib/curl/ptest/tests/data/test1418 /usr/lib/curl/ptest/tests/data/test1615 /usr/lib/curl/ptest/tests/data/test1611 /usr/lib/curl/ptest/tests/data/test69 /usr/lib/curl/ptest/tests/data/
- test68 /usr/lib/curl/ptest/tests/data/test67 /usr/lib/curl/ptest/tests/data/test1097 /usr/lib/curl/ptest/tests/data/test76 /usr/lib/curl/ptest/tests/data/test1612 /usr/lib/curl/ptest/tests/data/test2029 /usr/lib/curl/ptest/tests/data/test1100 /usr/lib/curl/ptest/tests/data/test880 /usr/lib/curl/ptest/tests/data/test2028 /usr/lib/curl/ptest/tests/data/test2025 /usr/lib/curl/ptest/tests/data/test868 /usr/lib/curl/ptest/tests/data/test822 /usr/lib/curl/ptest/tests/data/test921 /usr/lib/curl/ptest/tests/data/test827 /usr/lib/curl/ptest/tests/data/test162 /usr/lib/curl/ptest/tests/data/test81 /usr/lib/curl/ptest/tests/data/test82 /usr/lib/curl/ptest/tests/data/test169 /usr/lib/curl/ptest/tests/data/test89 /usr/lib/curl/ptest/tests/data/test775 /usr/lib/curl/ptest/tests/data/test776 /usr/lib/curl/ptest/tests/data/test555 /usr/lib/curl/ptest/tests/data/test267 /usr/lib/curl/ptest/tests/data/test265 /usr/lib/curl/ptest/tests/data/test243 /usr/lib/curl/ptest/tests/data/test873 /usr/lib/curl/
- ptest/tests/data/test1600 /usr/lib/curl/ptest/tests/data/test877 /usr/lib/curl/ptest/tests/data/test2030 /usr/lib/curl/ptest/tests/data/test2031 /usr/lib/curl/ptest/tests/data/test2032", added "/usr/lib/curl/ptest/tests/data/test3990 /usr/lib/curl/ptest/tests/data/test3991 /usr/lib/curl/ptest/tests/data/test2607 /usr/lib/curl/ptest/tests/data/test3612 /usr/lib/curl/ptest/tests/data/test2194 /usr/lib/curl/ptest/tests/data/test2968 /usr/lib/curl/ptest/tests/data/test382 /usr/lib/curl/ptest/tests/data/test1792 /usr/lib/curl/ptest/tests/data/test1949 /usr/lib/curl/ptest/tests/data/test3903 /usr/lib/curl/ptest/tests/data/test1718 /usr/lib/curl/ptest/tests/data/test1719 /usr/lib/curl/ptest/tests/data/test3173 /usr/lib/curl/ptest/tests/data/test1878 /usr/lib/curl/ptest/tests/data/test3980 /usr/lib/curl/ptest/tests/data/test4271 /usr/lib/curl/ptest/tests/data/test4272 /usr/lib/curl/ptest/tests/data/test4273 /usr/lib/curl/ptest/tests/data/test4274 /usr/lib/curl/ptest/tests/data/test2471 /usr
- /lib/curl/ptest/tests/data/test1717 /usr/lib/curl/ptest/tests/data/test3240 /usr/lib/curl/ptest/tests/data/test3042 /usr/lib/curl/ptest/tests/data/test3040 /usr/lib/curl/ptest/tests/data/test3041 /usr/lib/curl/ptest/tests/data/test2622 /usr/lib/curl/ptest/tests/test1792.pl /usr/lib/curl/ptest/tests/test3500.pl /usr/lib/curl/ptest/tests/test1022.pl /usr/lib/curl/ptest/tests/data/test4658 /usr/lib/curl/ptest/tests/data/test1923 /usr/lib/curl/ptest/tests/data/test1925 /usr/lib/curl/ptest/tests/data/test1924 /usr/lib/curl/ptest/tests/data/test1737 /usr/lib/curl/ptest/tests/data/test3059 /usr/lib/curl/ptest/tests/data/test2343 /usr/lib/curl/ptest/tests/data/test3598 /usr/lib/curl/ptest/tests/test307.pl /usr/lib/curl/ptest/tests/data/test3110 /usr/lib/curl/ptest/tests/data/test3111 /usr/lib/curl/ptest/tests/data/test3112 /usr/lib/curl/ptest/tests/data/test4645 /usr/lib/curl/ptest/tests/data/test1817 /usr/lib/curl/ptest/tests/data/test1816 /usr/lib/curl/ptest/tests/data/test2111 /usr/lib/c
- url/ptest/tests/data/test1726 /usr/lib/curl/ptest/tests/data/test3307 /usr/lib/curl/ptest/tests/data/test2096 /usr/lib/curl/ptest/tests/data/test2724 /usr/lib/curl/ptest/tests/data/test1699 /usr/lib/curl/ptest/tests/data/test1698 /usr/lib/curl/ptest/tests/data/test465 /usr/lib/curl/ptest/tests/data/test1695 /usr/lib/curl/ptest/tests/data/test1694 /usr/lib/curl/ptest/tests/data/test1697 /usr/lib/curl/ptest/tests/data/test1696 /usr/lib/curl/ptest/tests/data/test2120 /usr/lib/curl/ptest/tests/data/test2121 /usr/lib/curl/ptest/tests/test610.pl /usr/lib/curl/ptest/tests/data/test4702 /usr/lib/curl/ptest/tests/data/test3039 /usr/lib/curl/ptest/tests/test3990.pl /usr/lib/curl/ptest/tests/data/test1701 /usr/lib/curl/ptest/tests/data/test3772 /usr/lib/curl/ptest/tests/data/test3773 /usr/lib/curl/ptest/tests/data/test3774 /usr/lib/curl/ptest/tests/test613.pl /usr/lib/curl/ptest/tests/data/test2786 /usr/lib/curl/ptest/tests/data/test2785 /usr/lib/curl/ptest/tests/data/test5032 /usr/lib/curl/pt
- est/tests/data/test2267 /usr/lib/curl/ptest/tests/data/test1990 /usr/lib/curl/ptest/tests/data/test1997 /usr/lib/curl/ptest/tests/test1013.pl /usr/lib/curl/ptest/tests/data/test4999 /usr/lib/curl/ptest/tests/data/test4998 /usr/lib/curl/ptest/tests/data/test2952 /usr/lib/curl/ptest/tests/data/test3150 /usr/lib/curl/ptest/tests/data/test4997 /usr/lib/curl/ptest/tests/test3772.pl /usr/lib/curl/ptest/tests/data/test5035 /usr/lib/curl/ptest/tests/data/test2642 /usr/lib/curl/ptest/tests/data/test2641 /usr/lib/curl/ptest/tests/data/test2640 /usr/lib/curl/ptest/tests/data/test5034 /usr/lib/curl/ptest/tests/data/test5037 /usr/lib/curl/ptest/tests/data/test2313 /usr/lib/curl/ptest/tests/data/test2312 /usr/lib/curl/ptest/tests/data/test5031 /usr/lib/curl/ptest/tests/data/test5033 /usr/lib/curl/ptest/tests/data/test2155 /usr/lib/curl/ptest/tests/data/test5036"
-packages/x86-64-v3-poky-linux/curl/curl-ptest: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/curl-ptest: PKGSIZE changed from 4057383 to 3908485 (-4%)
-packages/x86-64-v3-poky-linux/curl/curl-ptest: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl/curl-src: FILELIST: directory renamed /usr/src/debug/curl/8.23.0/include/curl -> /usr/src/debug/curl/8.24.0/include/curl, directory renamed /usr/src/debug/curl/8.23.0/lib/curlx -> /usr/src/debug/curl/8.24.0/lib/curlx, directory renamed /usr/src/debug/curl/8.23.0/lib/vdns -> /usr/src/debug/curl/8.24.0/lib/vdns, directory renamed /usr/src/debug/curl/8.23.0/lib/vssh -> /usr/src/debug/curl/8.24.0/lib/vssh, directory renamed /usr/src/debug/curl/8.23.0/src/toolx -> /usr/src/debug/curl/8.24.0/src/toolx, directory renamed /usr/src/debug/curl/8.23.0/lib/vtls -> /usr/src/debug/curl/8.24.0/lib/vtls, directory renamed /usr/src/debug/curl/8.23.0/tests/server -> /usr/src/debug/curl/8.24.0/tests/server, removed "/usr/src/debug/curl/8.23.0/lib/vquic/cf-capsule.h /usr/src/debug/curl/8.23.0/lib/content_encoding.h /usr/src/debug/curl/8.23.0/lib/content_encoding.c /usr/src/debug/curl/8.23.0/lib/vquic/cf-capsule.c /usr/src/debug/curl/8.23.0/lib/vauth/gsasl.c /usr/src/de
- bug/curl/8.23.0/lib/request.h /usr/src/debug/curl/8.23.0/lib/request.c /usr/src/debug/curl/8.23.0/lib/ptrarray.h /usr/src/debug/curl/8.23.0/lib/ptrarray.c /usr/src/debug/curl/8.23.0/lib/strequal.c /usr/src/debug/curl/8.23.0/lib/strerror.c /usr/src/debug/curl/8.23.0/lib/cw-out.h /usr/src/debug/curl/8.23.0/lib/u8_strset.h /usr/src/debug/curl/8.23.0/src/tool_paramhlp.h /usr/src/debug/curl/8.23.0/lib/u8_strset.c /usr/src/debug/curl/8.23.0/src/tool_paramhlp.c /usr/src/debug/curl/8.23.0/lib/cw-out.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1523.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1540.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1541.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1515.c /usr/src/debug/curl/8.23.0/lib/splay.h /usr/src/debug/curl/8.23.0/lib/splay.c /usr/src/debug/curl/8.23.0/src/tool_operhlp.c /usr/src/debug/curl/8.23.0/src/tool_operhlp.h /usr/src/debug/curl/8.23.0/tests/libtest/lib552.c /usr/src/debug/curl/8.23.0/tests/libtest/lib553.c /usr/src/debug/curl/8.23
- .0/tests/libtest/lib554.c /usr/src/debug/curl/8.23.0/tests/libtest/lib555.c /usr/src/debug/curl/8.23.0/tests/libtest/lib556.c /usr/src/debug/curl/8.23.0/tests/libtest/lib557.c /usr/src/debug/curl/8.23.0/tests/libtest/lib558.c /usr/src/debug/curl/8.23.0/tests/libtest/lib517.c /usr/src/debug/curl/8.23.0/tests/libtest/lib518.c /usr/src/debug/curl/8.23.0/tests/libtest/lib519.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2118.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2301.c /usr/src/debug/curl/8.23.0/lib/cfilters.c /usr/src/debug/curl/8.23.0/tests/libtest/cli_upload_pausing.c /usr/src/debug/curl/8.23.0/src/tool_cfgable.c /usr/src/debug/curl/8.23.0/src/tool_progress.c /usr/src/debug/curl/8.23.0/src/tool_writeout_json.c /usr/src/debug/curl/8.23.0/src/tool_cfgable.h /usr/src/debug/curl/8.23.0/lib/cfilters.h /usr/src/debug/curl/8.23.0/src/tool_writeout_json.h /usr/src/debug/curl/8.23.0/src/tool_progress.h /usr/src/debug/curl/8.23.0/lib/curl_hmac.h /usr/src/debug/curl/8.23.0/lib/imap.c /u
- sr/src/debug/curl/8.23.0/tests/libtest/cli_ev_download.c /usr/src/debug/curl/8.23.0/tests/libtest/cli_hx_download.c /usr/src/debug/curl/8.23.0/lib/amigaos.c /usr/src/debug/curl/8.23.0/lib/curl_sasl.c /usr/src/debug/curl/8.23.0/lib/curl_sspi.c /usr/src/debug/curl/8.23.0/lib/psl.c /usr/src/debug/curl/8.23.0/lib/psl.h /usr/src/debug/curl/8.23.0/lib/curl_printf.h /usr/src/debug/curl/8.23.0/tests/libtest/cli_hx_upload.c /usr/src/debug/curl/8.23.0/src/tool_filetime.h /usr/src/debug/curl/8.23.0/src/tool_filetime.c /usr/src/debug/curl/8.23.0/lib/tftp.c /usr/src/debug/curl/8.23.0/lib/vauth/cram.c /usr/src/debug/curl/8.23.0/lib/vauth/ntlm.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1550.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1551.c /usr/src/debug/curl/8.23.0/src/tool_cb_soc.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1552.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1553.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1554.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1555.c /usr/sr
- c/debug/curl/8.23.0/src/tool_cb_soc.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1506.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1507.c /usr/src/debug/curl/8.23.0/tests/libtest/lib654.c /usr/src/debug/curl/8.23.0/tests/libtest/lib655.c /usr/src/debug/curl/8.23.0/lib/mime.c /usr/src/debug/curl/8.23.0/lib/curl_endian.c /usr/src/debug/curl/8.23.0/tests/libtest/cli_ws_data.c /usr/src/debug/curl/8.23.0/lib/http_httpsig.c /usr/src/debug/curl/8.23.0/lib/mime.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1518.c /usr/src/debug/curl/8.23.0/lib/curl_range.c /usr/src/debug/curl/8.23.0/lib/curl_share.c /usr/src/debug/curl/8.23.0/lib/curl_range.h /usr/src/debug/curl/8.23.0/lib/curl_share.h /usr/src/debug/curl/8.23.0/lib/easygetopt.c /usr/src/debug/curl/8.23.0/lib/u32_ptrset.c /usr/src/debug/curl/8.23.0/lib/rand.c /usr/src/debug/curl/8.23.0/lib/parsedate.c /usr/src/debug/curl/8.23.0/lib/u32_ptrset.h /usr/src/debug/curl/8.23.0/lib/parsedate.h /usr/src/debug/curl/8.23.0/lib/rand.h /usr/src/debug
- /curl/8.23.0/lib/bufq.h /usr/src/debug/curl/8.23.0/lib/bufq.c /usr/src/debug/curl/8.23.0/src/tool_parsecfg.h /usr/src/debug/curl/8.23.0/tests/libtest/cli_h2_upgrade_extreme.c /usr/src/debug/curl/8.23.0/src/tool_parsecfg.c /usr/src/debug/curl/8.23.0/src/tool_setopt.c /usr/src/debug/curl/8.23.0/lib/api.c /usr/src/debug/curl/8.23.0/lib/api.h /usr/src/debug/curl/8.23.0/lib/idn.h /usr/src/debug/curl/8.23.0/lib/idn.c /usr/src/debug/curl/8.23.0/lib/md5.c /usr/src/debug/curl/8.23.0/src/terminal.c /usr/src/debug/curl/8.23.0/src/terminal.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1517.c /usr/src/debug/curl/8.23.0/tests/libtest/cli_h2_pausing.c /usr/src/debug/curl/8.23.0/lib/smtp.c /usr/src/debug/curl/8.23.0/lib/vauth/digest_sspi.c /usr/src/debug/curl/8.23.0/tests/libtest/cli_h2_serverpush.c /usr/src/debug/curl/8.23.0/lib/urlapi.c /usr/src/debug/curl/8.23.0/lib/dynhds.c /usr/src/debug/curl/8.23.0/lib/cw-pause.c /usr/src/debug/curl/8.23.0/lib/cw-pause.h /usr/src/debug/curl/8.23.0/lib/dynhds.
- h /usr/src/debug/curl/8.23.0/src/tool_dirhie.c /usr/src/debug/curl/8.23.0/lib/netrc.c /usr/src/debug/curl/8.23.0/lib/openldap.c /usr/src/debug/curl/8.23.0/src/tool_dirhie.h /usr/src/debug/curl/8.23.0/lib/netrc.h /usr/src/debug/curl/8.23.0/lib/version.c /usr/src/debug/curl/8.23.0/src/tool_libinfo.c /usr/src/debug/curl/8.23.0/src/tool_libinfo.h /usr/src/debug/curl/8.23.0/lib/md4.c /usr/src/debug/curl/8.23.0/lib/ftp.c /usr/src/debug/curl/8.23.0/lib/vquic/vquic.c /usr/src/debug/curl/8.23.0/lib/vquic/capsule.h /usr/src/debug/curl/8.23.0/lib/ftp.h /usr/src/debug/curl/8.23.0/lib/vquic/capsule.c /usr/src/debug/curl/8.23.0/lib/socketpair.c /usr/src/debug/curl/8.23.0/lib/sockaddr.h /usr/src/debug/curl/8.23.0/lib/setopt.h /usr/src/debug/curl/8.23.0/lib/socketpair.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1970.c /usr/src/debug/curl/8.23.0/lib/setopt.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1971.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1972.c /usr/src/debug/curl/8.23.0/tests/libtes
- t/lib1973.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1974.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1975.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1977.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1978.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1556.c /usr/src/debug/curl/8.23.0/src/tool_cb_rea.c /usr/src/debug/curl/8.23.0/lib/select.c /usr/src/debug/curl/8.23.0/src/tool_cb_rea.h /usr/src/debug/curl/8.23.0/lib/fake_addrinfo.c /usr/src/debug/curl/8.23.0/lib/select.h /usr/src/debug/curl/8.23.0/src/tool_cb_see.h /usr/src/debug/curl/8.23.0/src/tool_cb_see.c /usr/src/debug/curl/8.23.0/src/tool_hugehelp.c /usr/src/debug/curl/8.23.0/src/tool_listhelp.c /usr/src/debug/curl/8.23.0/lib/memdebug.c /usr/src/debug/curl/8.23.0/lib/curl_addrinfo.h /usr/src/debug/curl/8.23.0/tests/libtest/first.c /usr/src/debug/curl/8.23.0/lib/curl_addrinfo.c /usr/src/debug/curl/8.23.0/tests/libtest/first.h /usr/src/debug/curl/8.23.0/tests/libtest/memptr.c /usr/src/debug/curl/8.23.0/src/tool_help.c /u
- sr/src/debug/curl/8.23.0/src/tool_ipfs.c /usr/src/debug/curl/8.23.0/src/tool_main.c /usr/src/debug/curl/8.23.0/src/tool_msgs.c /usr/src/debug/curl/8.23.0/src/tool_ssls.c /usr/src/debug/curl/8.23.0/src/tool_ssls.h /usr/src/debug/curl/8.23.0/src/tool_util.h /usr/src/debug/curl/8.23.0/src/tool_help.h /usr/src/debug/curl/8.23.0/src/tool_ipfs.h /usr/src/debug/curl/8.23.0/src/tool_msgs.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1967.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1542.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1545.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1549.c /usr/src/debug/curl/8.23.0/lib/url.h /usr/src/debug/curl/8.23.0/lib/cookie.c /usr/src/debug/curl/8.23.0/lib/socks_gssapi.c /usr/src/debug/curl/8.23.0/lib/cookie.h /usr/src/debug/curl/8.23.0/lib/url.c /usr/src/debug/curl/8.23.0/lib/telnet.c /usr/src/debug/curl/8.23.0/lib/cf-recvbuf.c /usr/src/debug/curl/8.23.0/lib/vauth/krb5_gssapi.c /usr/src/debug/curl/8.23.0/src/tool_cb_hdr.c /usr/src/debug/curl/8.23.0/s
- rc/tool_cb_hdr.h /usr/src/debug/curl/8.23.0/tests/libtest/cli_tls_session_reuse.c /usr/src/debug/curl/8.23.0/lib/multi.c /usr/src/debug/curl/8.23.0/lib/vauth/digest.c /usr/src/debug/curl/8.23.0/src/tool_getparam.c /usr/src/debug/curl/8.23.0/lib/curl_get_line.c /usr/src/debug/curl/8.23.0/lib/curl_sha512_256.h /usr/src/debug/curl/8.23.0/src/tool_cb_prg.h /usr/src/debug/curl/8.23.0/lib/curl_get_line.h /usr/src/debug/curl/8.23.0/lib/curl_sha512_256.c /usr/src/debug/curl/8.23.0/src/tool_cb_prg.c /usr/src/debug/curl/8.23.0/src/tool_getparam.h /usr/src/debug/curl/8.23.0/tests/libtest/libtests.c /usr/src/debug/curl/8.23.0/lib/vauth/cleartext.c /usr/src/debug/curl/8.23.0/lib/ratelimit.c /usr/src/debug/curl/8.23.0/src/tool_ca_embed.c /usr/src/debug/curl/8.23.0/lib/ratelimit.h /usr/src/debug/curl/8.23.0/lib/peer.c /usr/src/debug/curl/8.23.0/lib/cf-h1-proxy.c /usr/src/debug/curl/8.23.0/lib/cf-h2-proxy.c /usr/src/debug/curl/8.23.0/lib/peer.h /usr/src/debug/curl/8.23.0/lib/vquic/cf-ngtcp2-proxy.c
-  /usr/src/debug/curl/8.23.0/lib/cf-h1-proxy.h /usr/src/debug/curl/8.23.0/src/config2setopts.c /usr/src/debug/curl/8.23.0/tests/libtest/testtrace.h /usr/src/debug/curl/8.23.0/src/config2setopts.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1538.c /usr/src/debug/curl/8.23.0/tests/libtest/testtrace.c /usr/src/debug/curl/8.23.0/lib/multi_ev.c /usr/src/debug/curl/8.23.0/lib/multi_ev.h /usr/src/debug/curl/8.23.0/lib/if2ip.c /usr/src/debug/curl/8.23.0/lib/cf-ip-happy.h /usr/src/debug/curl/8.23.0/lib/if2ip.h /usr/src/debug/curl/8.23.0/lib/cf-ip-happy.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1901.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1902.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1903.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1905.c /usr/src/debug/curl/8.23.0/src/tool_helpers.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1906.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1907.c /usr/src/debug/curl/8.23.0/src/tool_util.c /usr/src/debug/curl/8.23.0/src/tool_helpers.c /usr/
- src/debug/curl/8.23.0/lib/macos.c /usr/src/debug/curl/8.23.0/src/tool_formparse.h /usr/src/debug/curl/8.23.0/tests/libtest/lib516.c /usr/src/debug/curl/8.23.0/tests/libtest/lib568.c /usr/src/debug/curl/8.23.0/tests/libtest/lib678.c /usr/src/debug/curl/8.23.0/tests/libtest/lib694.c /usr/src/debug/curl/8.23.0/tests/libtest/lib695.c /usr/src/debug/curl/8.23.0/tests/libtest/lib751.c /usr/src/debug/curl/8.23.0/tests/libtest/lib753.c /usr/src/debug/curl/8.23.0/tests/libtest/lib757.c /usr/src/debug/curl/8.23.0/tests/libtest/lib758.c /usr/src/debug/curl/8.23.0/tests/libtest/lib766.c /usr/src/debug/curl/8.23.0/src/tool_formparse.c /usr/src/debug/curl/8.23.0/lib/vquic/vquic-tls.c /usr/src/debug/curl/8.23.0/lib/http1.h /usr/src/debug/curl/8.23.0/lib/http1.c /usr/src/debug/curl/8.23.0/lib/http_digest.c /usr/src/debug/curl/8.23.0/lib/getenv.c /usr/src/debug/curl/8.23.0/lib/http_digest.h /usr/src/debug/curl/8.23.0/src/tool_urlglob.h /usr/src/debug/curl/8.23.0/src/tool_urlglob.c /usr/src/debug/cur
- l/8.23.0/lib/vauth/vauth.c /usr/src/debug/curl/8.23.0/lib/http2.c /usr/src/debug/curl/8.23.0/lib/vauth/vauth.h /usr/src/debug/curl/8.23.0/lib/rtsp.c /usr/src/debug/curl/8.23.0/lib/mprintf.c /usr/src/debug/curl/8.23.0/lib/altsvc.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1508.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1509.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1500.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1501.c /usr/src/debug/curl/8.23.0/lib/altsvc.c /usr/src/debug/curl/8.23.0/src/tool_writeout.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1502.c /usr/src/debug/curl/8.23.0/src/tool_sdecls.h /usr/src/debug/curl/8.23.0/src/tool_writeout.h /usr/src/debug/curl/8.23.0/lib/http_ntlm.c /usr/src/debug/curl/8.23.0/lib/multiif.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1156.c /usr/src/debug/curl/8.23.0/tests/libtest/lib520.c /usr/src/debug/curl/8.23.0/tests/libtest/lib521.c /usr/src/debug/curl/8.23.0/tests/libtest/lib523.c /usr/src/debug/curl/8.23.0/tests/libtest/lib524.
- c /usr/src/debug/curl/8.23.0/tests/libtest/lib525.c /usr/src/debug/curl/8.23.0/tests/libtest/lib526.c /usr/src/debug/curl/8.23.0/tests/libtest/lib500.c /usr/src/debug/curl/8.23.0/tests/libtest/lib501.c /usr/src/debug/curl/8.23.0/tests/libtest/lib502.c /usr/src/debug/curl/8.23.0/tests/libtest/lib503.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2023.c /usr/src/debug/curl/8.23.0/tests/libtest/lib5000.c /usr/src/debug/curl/8.23.0/tests/libtest/lib5004.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2032.c /usr/src/debug/curl/8.23.0/lib/cf-setup.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2082.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2095.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2270.c /usr/src/debug/curl/8.23.0/src/var.c /usr/src/debug/curl/8.23.0/lib/cf-setup.h /usr/src/debug/curl/8.23.0/src/var.h /usr/src/debug/curl/8.23.0/lib/hmac.c /usr/src/debug/curl/8.23.0/src/tool_findfile.c /usr/src/debug/curl/8.23.0/lib/vauth/spnego_gssapi.c /usr/src/debug/curl/8.23.0/src/tool_findfi
- le.h /usr/src/debug/curl/8.23.0/lib/curl_sha256.h /usr/src/debug/curl/8.23.0/lib/headers.c /usr/src/debug/curl/8.23.0/lib/sigpipe.h /usr/src/debug/curl/8.23.0/lib/headers.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1598.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1599.c /usr/src/debug/curl/8.23.0/lib/pingpong.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1939.c /usr/src/debug/curl/8.23.0/lib/pingpong.c /usr/src/debug/curl/8.23.0/tests/libtest/lib559.c /usr/src/debug/curl/8.23.0/tests/libtest/lib570.c /usr/src/debug/curl/8.23.0/tests/libtest/lib571.c /usr/src/debug/curl/8.23.0/tests/libtest/lib572.c /usr/src/debug/curl/8.23.0/tests/libtest/lib573.c /usr/src/debug/curl/8.23.0/tests/libtest/lib574.c /usr/src/debug/curl/8.23.0/tests/libtest/lib575.c /usr/src/debug/curl/8.23.0/tests/libtest/lib576.c /usr/src/debug/curl/8.23.0/tests/libtest/lib578.c /usr/src/debug/curl/8.23.0/tests/libtest/lib533.c /usr/src/debug/curl/8.23.0/lib/curl_gssapi.c /usr/src/debug/curl/8.23.0/lib/cf-socket.c
-  /usr/src/debug/curl/8.23.0/tests/libtest/lib536.c /usr/src/debug/curl/8.23.0/tests/libtest/lib537.c /usr/src/debug/curl/8.23.0/tests/libtest/lib539.c /usr/src/debug/curl/8.23.0/tests/libtest/lib540.c /usr/src/debug/curl/8.23.0/tests/libtest/lib541.c /usr/src/debug/curl/8.23.0/tests/libtest/lib542.c /usr/src/debug/curl/8.23.0/tests/libtest/lib543.c /usr/src/debug/curl/8.23.0/tests/libtest/lib544.c /usr/src/debug/curl/8.23.0/tests/libtest/lib547.c /usr/src/debug/curl/8.23.0/tests/libtest/lib549.c /usr/src/debug/curl/8.23.0/lib/cf-socket.h /usr/src/debug/curl/8.23.0/lib/connect.c /usr/src/debug/curl/8.23.0/lib/connect.h /usr/src/debug/curl/8.23.0/lib/uint-table.h /usr/src/debug/curl/8.23.0/lib/bufref.c /usr/src/debug/curl/8.23.0/tests/libtest/lib582.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1589.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1557.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1558.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1742.c /usr/src/debug/curl/8.23.0/tests/
- libtest/lib1744.c /usr/src/debug/curl/8.23.0/tests/libtest/lib583.c /usr/src/debug/curl/8.23.0/tests/libtest/lib586.c /usr/src/debug/curl/8.23.0/tests/libtest/lib589.c /usr/src/debug/curl/8.23.0/tests/libtest/lib508.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1576.c /usr/src/debug/curl/8.23.0/lib/bufref.h /usr/src/debug/curl/8.23.0/lib/vquic/cf-ngtcp2.c /usr/src/debug/curl/8.23.0/tests/libtest/lib530.c /usr/src/debug/curl/8.23.0/lib/uint-bset.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1510.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1511.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1512.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1513.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1591.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1592.c /usr/src/debug/curl/8.23.0/lib/uint-bset.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1593.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1594.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1597.c /usr/src/debug/curl/8.23.0/tests/libtest/cli
- _ftp_upload.c /usr/src/debug/curl/8.23.0/lib/curl_ntlm_core.c /usr/src/debug/curl/8.23.0/lib/cf-https-connect.h /usr/src/debug/curl/8.23.0/lib/file.h /usr/src/debug/curl/8.23.0/lib/uint-table.c /usr/src/debug/curl/8.23.0/tests/libtest/lib464.c /usr/src/debug/curl/8.23.0/lib/cf-https-connect.c /usr/src/debug/curl/8.23.0/lib/file.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1910.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1911.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1912.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1913.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1915.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1916.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1918.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1919.c /usr/src/debug/curl/8.23.0/lib/http_proxy.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1900.c /usr/src/debug/curl/8.23.0/lib/curl_fnmatch.c /usr/src/debug/curl/8.23.0/lib/http_proxy.c /usr/src/debug/curl/8.23.0/lib/curl_fnmatch.h /usr/src/debug/curl/8.23.0
- /tests/libtest/lib3010.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3025.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3026.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3027.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3033.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3034.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3100.c /usr/src/debug/curl/8.23.0/lib/llist.h /usr/src/debug/curl/8.23.0/lib/slist.h /usr/src/debug/curl/8.23.0/tests/libtest/cli_ws_write_err.c /usr/src/debug/curl/8.23.0/lib/llist.c /usr/src/debug/curl/8.23.0/lib/slist.c /usr/src/debug/curl/8.23.0/lib/vauth/krb5_sspi.c /usr/src/debug/curl/8.23.0/lib/curl_trc.c /usr/src/debug/curl/8.23.0/src/curlinfo.c /usr/src/debug/curl/8.23.0/lib/ftp-int.h /usr/src/debug/curl/8.23.0/lib/curl_md5.h /usr/src/debug/curl/8.23.0/lib/curl_trc.h /usr/src/debug/curl/8.23.0/lib/proxy.h /usr/src/debug/curl/8.23.0/tests/libtest/cli_ws_pingpong.c /usr/src/debug/curl/8.23.0/lib/pop3.c /usr/src/debug/curl/8.23.0/lib/transfer.h /usr/src/debug
- /curl/8.23.0/lib/curl_memrchr.c /usr/src/debug/curl/8.23.0/lib/proxy.c /usr/src/debug/curl/8.23.0/lib/transfer.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1920.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1921.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1922.c /usr/src/debug/curl/8.23.0/lib/thrdqueue.h /usr/src/debug/curl/8.23.0/lib/uint-spbset.h /usr/src/debug/curl/8.23.0/lib/thrdqueue.c /usr/src/debug/curl/8.23.0/lib/uint-spbset.c /usr/src/debug/curl/8.23.0/tests/libtest/lib509.c /usr/src/debug/curl/8.23.0/tests/libtest/lib510.c /usr/src/debug/curl/8.23.0/tests/libtest/lib677.c /usr/src/debug/curl/8.23.0/tests/libtest/lib569.c /usr/src/debug/curl/8.23.0/tests/libtest/lib658.c /usr/src/debug/curl/8.23.0/tests/libtest/lib659.c /usr/src/debug/curl/8.23.0/tests/libtest/lib670.c /usr/src/debug/curl/8.23.0/tests/libtest/lib674.c /usr/src/debug/curl/8.23.0/tests/libtest/lib676.c /usr/src/debug/curl/8.23.0/tests/libtest/lib579.c /usr/src/debug/curl/8.23.0/lib/conncache.c /usr/src/deb
- ug/curl/8.23.0/lib/conncache.h /usr/src/debug/curl/8.23.0/lib/sha256.c /usr/src/debug/curl/8.23.0/src/tool_getpass.h /usr/src/debug/curl/8.23.0/lib/vauth/spnego_sspi.c /usr/src/debug/curl/8.23.0/src/tool_getpass.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1956.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1957.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1958.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1959.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2502.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2504.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2505.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2506.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1559.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1560.c /usr/src/debug/curl/8.23.0/lib/easy.c /usr/src/debug/curl/8.23.0/src/tool_easysrc.c /usr/src/debug/curl/8.23.0/lib/gopher.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2302.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2304.c /usr/src/debug/curl/8.23.0/tests/libtest/lib230
- 6.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2308.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2309.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2380.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1955.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1582.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1587.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1588.c /usr/src/debug/curl/8.23.0/src/tool_stderr.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1514.c /usr/src/debug/curl/8.23.0/lib/vauth/oauth2.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1947.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1948.c /usr/src/debug/curl/8.23.0/lib/curl_threads.h /usr/src/debug/curl/8.23.0/src/tool_stderr.c /usr/src/debug/curl/8.23.0/lib/curl_threads.c /usr/src/debug/curl/8.23.0/lib/socks.c /usr/src/debug/curl/8.23.0/lib/socks.h /usr/src/debug/curl/8.23.0/lib/creds.c /usr/src/debug/curl/8.23.0/lib/creds.h /usr/src/debug/curl/8.23.0/src/tool_setup.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1525.c /usr
- /src/debug/curl/8.23.0/tests/libtest/lib1526.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1527.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1528.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1529.c /usr/src/debug/curl/8.23.0/lib/ftplistparser.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1520.c /usr/src/debug/curl/8.23.0/lib/multi_ntfy.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1521.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1522.c /usr/src/debug/curl/8.23.0/lib/multi_ntfy.c /usr/src/debug/curl/8.23.0/lib/easy_lock.h /usr/src/debug/curl/8.23.0/lib/escape.c /usr/src/debug/curl/8.23.0/src/tool_cb_wrt.c /usr/src/debug/curl/8.23.0/lib/escape.h /usr/src/debug/curl/8.23.0/tests/libtest/lib661.c /usr/src/debug/curl/8.23.0/tests/libtest/lib666.c /usr/src/debug/curl/8.23.0/tests/libtest/lib667.c /usr/src/debug/curl/8.23.0/tests/libtest/lib668.c /usr/src/debug/curl/8.23.0/tests/libtest/lib643.c /usr/src/debug/curl/8.23.0/tests/libtest/lib650.c /usr/src/debug/curl/8.23.0/tests/libtest/
- lib651.c /usr/src/debug/curl/8.23.0/src/tool_cb_wrt.h /usr/src/debug/curl/8.23.0/tests/libtest/lib652.c /usr/src/debug/curl/8.23.0/tests/libtest/lib653.c /usr/src/debug/curl/8.23.0/src/tool_xattr.c /usr/src/debug/curl/8.23.0/lib/curl_ed25519.c /usr/src/debug/curl/8.23.0/src/tool_vms.c /usr/src/debug/curl/8.23.0/src/tool_xattr.h /usr/src/debug/curl/8.23.0/lib/curl_gethostname.c /usr/src/debug/curl/8.23.0/lib/http.h /usr/src/debug/curl/8.23.0/lib/http.c /usr/src/debug/curl/8.23.0/lib/cf-haproxy.c /usr/src/debug/curl/8.23.0/lib/cf-haproxy.h /usr/src/debug/curl/8.23.0/lib/ldap.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1933.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1934.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1301.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1308.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1396.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1398.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1935.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1936.c /usr/sr
- c/debug/curl/8.23.0/tests/libtest/lib1937.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1938.c /usr/src/debug/curl/8.23.0/lib/cshutdn.c /usr/src/debug/curl/8.23.0/lib/fileinfo.h /usr/src/debug/curl/8.23.0/lib/urlapi-int.h /usr/src/debug/curl/8.23.0/lib/fileinfo.c /usr/src/debug/curl/8.23.0/lib/cshutdn.h /usr/src/debug/curl/8.23.0/src/tool_doswin.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1451.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1485.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1605.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1616.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1647.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1648.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1649.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1662.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1678.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1686.c /usr/src/debug/curl/8.23.0/lib/http_negotiate.c /usr/src/debug/curl/8.23.0/lib/ftplistparser.h /usr/src/debug/curl/8.23.0/tests/libtest/l
- ib1564.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1565.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1567.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1568.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1569.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1571.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1960.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1964.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1965.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2700.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2402.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2404.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2405.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2412.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2414.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2453.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2805.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2924.c /usr/src/debug/curl/8.23.0/tests/libtest/lib2397.c /usr/src/debug/curl/8.23.0/lib/thrdpool.h /usr/src/debug/curl/8.23.0/l
- ib/dict.c /usr/src/debug/curl/8.23.0/lib/thrdpool.c /usr/src/debug/curl/8.23.0/lib/strcase.c /usr/src/debug/curl/8.23.0/lib/vauth/ntlm_sspi.c /usr/src/debug/curl/8.23.0/lib/strcase.h /usr/src/debug/curl/8.23.0/tests/libtest/lib3101.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3102.c /usr/src/debug/curl/8.23.0/src/slist_wc.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3103.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3104.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3105.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3107.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3595.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3596.c /usr/src/debug/curl/8.23.0/lib/http_aws_sigv4.c /usr/src/debug/curl/8.23.0/lib/http_aws_sigv4.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1530.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1531.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1532.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1533.c /usr/src/debug/curl/8.23.0/lib/vquic/cf-ngtcp2-cmn.c /usr/src/de
- bug/curl/8.23.0/tests/libtest/lib1534.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1535.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1536.c /usr/src/debug/curl/8.23.0/src/tool_cb_dbg.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1537.c /usr/src/debug/curl/8.23.0/src/tool_cb_dbg.c /usr/src/debug/curl/8.23.0/lib/mqtt.c /usr/src/debug/curl/8.23.0/lib/curl_setup.h /usr/src/debug/curl/8.23.0/lib/formdata.h /usr/src/debug/curl/8.23.0/lib/formdata.c /usr/src/debug/curl/8.23.0/tests/libtest/lib590.c /usr/src/debug/curl/8.23.0/tests/libtest/lib591.c /usr/src/debug/curl/8.23.0/tests/libtest/lib597.c /usr/src/debug/curl/8.23.0/tests/libtest/lib598.c /usr/src/debug/curl/8.23.0/lib/hash.c /usr/src/debug/curl/8.23.0/tests/libtest/lib599.c /usr/src/debug/curl/8.23.0/lib/hash.h /usr/src/debug/curl/8.23.0/lib/ws.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1745.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1791.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1908.c /usr/src/debug/curl/8.23.0/tests/
- libtest/lib1985.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1989.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3207.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3208.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3231.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3233.c /usr/src/debug/curl/8.23.0/tests/libtest/lib3234.c /usr/src/debug/curl/8.23.0/lib/progress.h /usr/src/debug/curl/8.23.0/lib/socks_sspi.c /usr/src/debug/curl/8.23.0/lib/protocol.h /usr/src/debug/curl/8.23.0/lib/progress.c /usr/src/debug/curl/8.23.0/lib/protocol.c /usr/src/debug/curl/8.23.0/tests/libtest/lib1940.c /usr/src/debug/curl/8.23.0/lib/getinfo.h /usr/src/debug/curl/8.23.0/tests/libtest/lib1945.c /usr/src/debug/curl/8.23.0/lib/curl_fopen.c /usr/src/debug/curl/8.23.0/lib/hsts.c /usr/src/debug/curl/8.23.0/lib/vquic/cf-quiche.c /usr/src/debug/curl/8.23.0/src/tool_operate.c /usr/src/debug/curl/8.23.0/lib/hsts.h /usr/src/debug/curl/8.23.0/lib/curl_fopen.h /usr/src/debug/curl/8.23.0/lib/getinfo.c /usr/src/debug/cur
- l/8.23.0/lib/urldata.h /usr/src/debug/curl/8.23.0/src/tool_operate.h /usr/src/debug/curl/8.23.0/tests/libtest/lib560.c /usr/src/debug/curl/8.23.0/tests/libtest/lib562.c /usr/src/debug/curl/8.23.0/tests/libtest/lib564.c /usr/src/debug/curl/8.23.0/tests/libtest/lib566.c /usr/src/debug/curl/8.23.0/tests/libtest/lib567.c /usr/src/debug/curl/8.23.0/tests/libtest/lib511.c /usr/src/debug/curl/8.23.0/tests/libtest/lib512.c /usr/src/debug/curl/8.23.0/tests/libtest/lib513.c /usr/src/debug/curl/8.23.0/tests/libtest/lib514.c /usr/src/debug/curl/8.23.0/tests/libtest/lib515.c /usr/src/debug/curl/8.23.0/tests/libtest/cli_ws_pause.c /usr/src/debug/curl/8.23.0/tests/libtest/lib504.c /usr/src/debug/curl/8.23.0/tests/libtest/lib505.c /usr/src/debug/curl/8.23.0/tests/libtest/lib506.c /usr/src/debug/curl/8.23.0/tests/libtest/lib507.c /usr/src/debug/curl/8.23.0/lib/multihandle.h /usr/src/debug/curl/8.23.0/lib/easyoptions.c /usr/src/debug/curl/8.23.0/tests/libtest/testutil.c /usr/src/debug/curl/8.23.0/lib
- /easyoptions.h /usr/src/debug/curl/8.23.0/lib/http_chunks.c /usr/src/debug/curl/8.23.0/lib/sendf.c /usr/src/debug/curl/8.23.0/lib/vquic/vquic.h /usr/src/debug/curl/8.23.0/lib/sendf.h /usr/src/debug/curl/8.23.0/lib/http_chunks.h", added "/usr/src/debug/curl/8.24.0/lib/vquic/cf-capsule.h /usr/src/debug/curl/8.24.0/lib/content_encoding.h /usr/src/debug/curl/8.24.0/lib/content_encoding.c /usr/src/debug/curl/8.24.0/lib/vquic/cf-capsule.c /usr/src/debug/curl/8.24.0/lib/vauth/gsasl.c /usr/src/debug/curl/8.24.0/lib/request.h /usr/src/debug/curl/8.24.0/lib/request.c /usr/src/debug/curl/8.24.0/lib/ptrarray.h /usr/src/debug/curl/8.24.0/lib/ptrarray.c /usr/src/debug/curl/8.24.0/lib/strequal.c /usr/src/debug/curl/8.24.0/lib/strerror.c /usr/src/debug/curl/8.24.0/lib/cw-out.h /usr/src/debug/curl/8.24.0/lib/u8_strset.h /usr/src/debug/curl/8.24.0/src/tool_paramhlp.h /usr/src/debug/curl/8.24.0/lib/u8_strset.c /usr/src/debug/curl/8.24.0/src/tool_paramhlp.c /usr/src/debug/curl/8.24.0/lib/cw-out.c /usr/
- src/debug/curl/8.24.0/tests/libtest/lib1523.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1540.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1541.c /usr/src/debug/curl/8.24.0/lib/splay.h /usr/src/debug/curl/8.24.0/lib/splay.c /usr/src/debug/curl/8.24.0/src/tool_operhlp.c /usr/src/debug/curl/8.24.0/src/tool_operhlp.h /usr/src/debug/curl/8.24.0/tests/libtest/lib553.c /usr/src/debug/curl/8.24.0/tests/libtest/lib554.c /usr/src/debug/curl/8.24.0/tests/libtest/lib556.c /usr/src/debug/curl/8.24.0/tests/libtest/lib557.c /usr/src/debug/curl/8.24.0/tests/libtest/lib558.c /usr/src/debug/curl/8.24.0/tests/libtest/lib559.c /usr/src/debug/curl/8.24.0/tests/libtest/lib517.c /usr/src/debug/curl/8.24.0/tests/libtest/lib518.c /usr/src/debug/curl/8.24.0/tests/libtest/lib519.c /usr/src/debug/curl/8.24.0/tests/libtest/lib530.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2343.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2380.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2397.c /usr/src/debug/curl/8.24.0
- /tests/libtest/lib2118.c /usr/src/debug/curl/8.24.0/lib/cfilters.c /usr/src/debug/curl/8.24.0/tests/libtest/cli_upload_pausing.c /usr/src/debug/curl/8.24.0/src/tool_cfgable.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2120.c /usr/src/debug/curl/8.24.0/src/tool_progress.c /usr/src/debug/curl/8.24.0/src/tool_writeout_json.c /usr/src/debug/curl/8.24.0/src/tool_cfgable.h /usr/src/debug/curl/8.24.0/lib/cfilters.h /usr/src/debug/curl/8.24.0/src/tool_writeout_json.h /usr/src/debug/curl/8.24.0/src/tool_progress.h /usr/src/debug/curl/8.24.0/lib/curl_hmac.h /usr/src/debug/curl/8.24.0/lib/imap.c /usr/src/debug/curl/8.24.0/tests/libtest/cli_ev_download.c /usr/src/debug/curl/8.24.0/tests/libtest/cli_hx_download.c /usr/src/debug/curl/8.24.0/lib/amigaos.c /usr/src/debug/curl/8.24.0/lib/curl_sasl.c /usr/src/debug/curl/8.24.0/lib/curl_sspi.c /usr/src/debug/curl/8.24.0/lib/psl.c /usr/src/debug/curl/8.24.0/lib/psl.h /usr/src/debug/curl/8.24.0/lib/curl_printf.h /usr/src/debug/curl/8.24.0/tests/libtest
- /cli_hx_upload.c /usr/src/debug/curl/8.24.0/src/tool_filetime.h /usr/src/debug/curl/8.24.0/src/tool_filetime.c /usr/src/debug/curl/8.24.0/lib/tftp.c /usr/src/debug/curl/8.24.0/lib/vauth/cram.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1550.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1551.c /usr/src/debug/curl/8.24.0/src/tool_cb_soc.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1552.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1553.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1554.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1555.c /usr/src/debug/curl/8.24.0/src/tool_cb_soc.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1506.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1507.c /usr/src/debug/curl/8.24.0/tests/libtest/lib654.c /usr/src/debug/curl/8.24.0/tests/libtest/lib655.c /usr/src/debug/curl/8.24.0/lib/mime.c /usr/src/debug/curl/8.24.0/tests/libtest/cli_ws_data.c /usr/src/debug/curl/8.24.0/lib/http_httpsig.c /usr/src/debug/curl/8.24.0/lib/mime.h /usr/src/debug/curl/8.24.0/li
- b/curl_range.c /usr/src/debug/curl/8.24.0/lib/curl_share.c /usr/src/debug/curl/8.24.0/lib/curl_range.h /usr/src/debug/curl/8.24.0/lib/curl_share.h /usr/src/debug/curl/8.24.0/lib/easygetopt.c /usr/src/debug/curl/8.24.0/lib/u32_ptrset.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3107.c /usr/src/debug/curl/8.24.0/lib/rand.c /usr/src/debug/curl/8.24.0/lib/parsedate.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3173.c /usr/src/debug/curl/8.24.0/lib/u32_ptrset.h /usr/src/debug/curl/8.24.0/lib/parsedate.h /usr/src/debug/curl/8.24.0/lib/rand.h /usr/src/debug/curl/8.24.0/lib/bufq.h /usr/src/debug/curl/8.24.0/lib/bufq.c /usr/src/debug/curl/8.24.0/src/tool_parsecfg.h /usr/src/debug/curl/8.24.0/tests/libtest/cli_h2_upgrade_extreme.c /usr/src/debug/curl/8.24.0/src/tool_parsecfg.c /usr/src/debug/curl/8.24.0/src/tool_setopt.c /usr/src/debug/curl/8.24.0/lib/api.c /usr/src/debug/curl/8.24.0/lib/api.h /usr/src/debug/curl/8.24.0/lib/idn.h /usr/src/debug/curl/8.24.0/lib/idn.c /usr/src/debug/curl/8.24.
- 0/lib/md5.c /usr/src/debug/curl/8.24.0/src/terminal.c /usr/src/debug/curl/8.24.0/src/terminal.h /usr/src/debug/curl/8.24.0/tests/libtest/cli_h2_pausing.c /usr/src/debug/curl/8.24.0/lib/smtp.c /usr/src/debug/curl/8.24.0/lib/vauth/digest_sspi.c /usr/src/debug/curl/8.24.0/tests/libtest/cli_h2_serverpush.c /usr/src/debug/curl/8.24.0/lib/urlapi.c /usr/src/debug/curl/8.24.0/lib/dynhds.c /usr/src/debug/curl/8.24.0/lib/cw-pause.c /usr/src/debug/curl/8.24.0/lib/frzn_strs.c /usr/src/debug/curl/8.24.0/lib/cw-pause.h /usr/src/debug/curl/8.24.0/lib/dynhds.h /usr/src/debug/curl/8.24.0/lib/frzn_strs.h /usr/src/debug/curl/8.24.0/src/tool_dirhie.c /usr/src/debug/curl/8.24.0/lib/netrc.c /usr/src/debug/curl/8.24.0/lib/openldap.c /usr/src/debug/curl/8.24.0/src/tool_dirhie.h /usr/src/debug/curl/8.24.0/lib/netrc.h /usr/src/debug/curl/8.24.0/lib/version.c /usr/src/debug/curl/8.24.0/src/tool_libinfo.c /usr/src/debug/curl/8.24.0/src/tool_libinfo.h /usr/src/debug/curl/8.24.0/lib/ftp.c /usr/src/debug/curl/8.2
- 4.0/lib/vquic/vquic.c /usr/src/debug/curl/8.24.0/lib/vquic/capsule.h /usr/src/debug/curl/8.24.0/lib/ftp.h /usr/src/debug/curl/8.24.0/lib/vquic/capsule.c /usr/src/debug/curl/8.24.0/lib/socketpair.c /usr/src/debug/curl/8.24.0/lib/sockaddr.h /usr/src/debug/curl/8.24.0/lib/setopt.h /usr/src/debug/curl/8.24.0/lib/socketpair.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1970.c /usr/src/debug/curl/8.24.0/lib/setopt.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1971.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1972.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1973.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1974.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1975.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1977.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1978.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1556.c /usr/src/debug/curl/8.24.0/src/tool_cb_rea.c /usr/src/debug/curl/8.24.0/lib/select.c /usr/src/debug/curl/8.24.0/src/tool_cb_rea.h /usr/src/debug/curl/8.24.0/lib/fake_addrinfo.
- c /usr/src/debug/curl/8.24.0/lib/select.h /usr/src/debug/curl/8.24.0/src/tool_cb_see.h /usr/src/debug/curl/8.24.0/src/tool_cb_see.c /usr/src/debug/curl/8.24.0/src/tool_hugehelp.c /usr/src/debug/curl/8.24.0/src/tool_listhelp.c /usr/src/debug/curl/8.24.0/lib/memdebug.c /usr/src/debug/curl/8.24.0/lib/curl_addrinfo.h /usr/src/debug/curl/8.24.0/tests/libtest/first.c /usr/src/debug/curl/8.24.0/lib/curl_addrinfo.c /usr/src/debug/curl/8.24.0/tests/libtest/first.h /usr/src/debug/curl/8.24.0/tests/libtest/memptr.c /usr/src/debug/curl/8.24.0/src/tool_help.c /usr/src/debug/curl/8.24.0/src/tool_ipfs.c /usr/src/debug/curl/8.24.0/src/tool_main.c /usr/src/debug/curl/8.24.0/src/tool_msgs.c /usr/src/debug/curl/8.24.0/src/tool_ssls.c /usr/src/debug/curl/8.24.0/src/tool_util.h /usr/src/debug/curl/8.24.0/src/tool_help.h /usr/src/debug/curl/8.24.0/src/tool_ipfs.h /usr/src/debug/curl/8.24.0/src/tool_msgs.h /usr/src/debug/curl/8.24.0/src/tool_ssls.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1967.c /usr/s
- rc/debug/curl/8.24.0/tests/libtest/lib1542.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1545.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1549.c /usr/src/debug/curl/8.24.0/lib/url.h /usr/src/debug/curl/8.24.0/lib/cookie.c /usr/src/debug/curl/8.24.0/lib/socks_gssapi.c /usr/src/debug/curl/8.24.0/lib/cookie.h /usr/src/debug/curl/8.24.0/lib/url.c /usr/src/debug/curl/8.24.0/lib/telnet.c /usr/src/debug/curl/8.24.0/lib/cf-recvbuf.c /usr/src/debug/curl/8.24.0/lib/vauth/krb5_gssapi.c /usr/src/debug/curl/8.24.0/lib/protocol.h /usr/src/debug/curl/8.24.0/src/tool_cb_hdr.c /usr/src/debug/curl/8.24.0/src/tool_cb_hdr.h /usr/src/debug/curl/8.24.0/tests/libtest/cli_tls_session_reuse.c /usr/src/debug/curl/8.24.0/lib/multi.c /usr/src/debug/curl/8.24.0/lib/vauth/digest.c /usr/src/debug/curl/8.24.0/src/tool_getparam.c /usr/src/debug/curl/8.24.0/lib/curl_get_line.c /usr/src/debug/curl/8.24.0/lib/curl_sha512_256.h /usr/src/debug/curl/8.24.0/src/tool_cb_prg.h /usr/src/debug/curl/8.24.0/lib/curl_get_line.
- h /usr/src/debug/curl/8.24.0/lib/curl_sha512_256.c /usr/src/debug/curl/8.24.0/src/tool_cb_prg.c /usr/src/debug/curl/8.24.0/src/tool_getparam.h /usr/src/debug/curl/8.24.0/tests/libtest/libtests.c /usr/src/debug/curl/8.24.0/lib/vauth/cleartext.c /usr/src/debug/curl/8.24.0/lib/ratelimit.c /usr/src/debug/curl/8.24.0/src/tool_ca_embed.c /usr/src/debug/curl/8.24.0/lib/ratelimit.h /usr/src/debug/curl/8.24.0/lib/peer.c /usr/src/debug/curl/8.24.0/lib/cf-h1-proxy.c /usr/src/debug/curl/8.24.0/lib/cf-h2-proxy.c /usr/src/debug/curl/8.24.0/lib/peer.h /usr/src/debug/curl/8.24.0/lib/vquic/cf-ngtcp2-proxy.c /usr/src/debug/curl/8.24.0/lib/cf-h1-proxy.h /usr/src/debug/curl/8.24.0/src/config2setopts.c /usr/src/debug/curl/8.24.0/tests/libtest/testtrace.h /usr/src/debug/curl/8.24.0/src/config2setopts.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1538.c /usr/src/debug/curl/8.24.0/tests/libtest/testtrace.c /usr/src/debug/curl/8.24.0/lib/multi_ev.c /usr/src/debug/curl/8.24.0/lib/multi_ev.h /usr/src/debug/cu
- rl/8.24.0/lib/if2ip.c /usr/src/debug/curl/8.24.0/lib/cf-ip-happy.h /usr/src/debug/curl/8.24.0/lib/if2ip.h /usr/src/debug/curl/8.24.0/lib/cf-ip-happy.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1900.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1901.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1902.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1903.c /usr/src/debug/curl/8.24.0/src/tool_helpers.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1905.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1906.c /usr/src/debug/curl/8.24.0/src/tool_util.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1907.c /usr/src/debug/curl/8.24.0/src/tool_helpers.c /usr/src/debug/curl/8.24.0/lib/macos.c /usr/src/debug/curl/8.24.0/src/tool_formparse.h /usr/src/debug/curl/8.24.0/tests/libtest/lib560.c /usr/src/debug/curl/8.24.0/tests/libtest/lib562.c /usr/src/debug/curl/8.24.0/tests/libtest/lib678.c /usr/src/debug/curl/8.24.0/tests/libtest/lib695.c /usr/src/debug/curl/8.24.0/tests/libtest/lib751.c /usr/src/debug/cu
- rl/8.24.0/tests/libtest/lib753.c /usr/src/debug/curl/8.24.0/tests/libtest/lib757.c /usr/src/debug/curl/8.24.0/tests/libtest/lib758.c /usr/src/debug/curl/8.24.0/tests/libtest/lib766.c /usr/src/debug/curl/8.24.0/tests/libtest/lib582.c /usr/src/debug/curl/8.24.0/src/tool_formparse.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1518.c /usr/src/debug/curl/8.24.0/lib/vquic/vquic-tls.c /usr/src/debug/curl/8.24.0/lib/http1.h /usr/src/debug/curl/8.24.0/lib/http1.c /usr/src/debug/curl/8.24.0/lib/http_digest.c /usr/src/debug/curl/8.24.0/lib/getenv.c /usr/src/debug/curl/8.24.0/lib/http_digest.h /usr/src/debug/curl/8.24.0/src/tool_urlglob.h /usr/src/debug/curl/8.24.0/src/tool_urlglob.c /usr/src/debug/curl/8.24.0/lib/vauth/vauth.c /usr/src/debug/curl/8.24.0/lib/http2.c /usr/src/debug/curl/8.24.0/lib/vauth/vauth.h /usr/src/debug/curl/8.24.0/lib/rtsp.c /usr/src/debug/curl/8.24.0/lib/mprintf.c /usr/src/debug/curl/8.24.0/lib/altsvc.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1508.c /usr/src/debug/cu
- rl/8.24.0/tests/libtest/lib1509.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1500.c /usr/src/debug/curl/8.24.0/lib/vquic/ngtcp2_shim.c /usr/src/debug/curl/8.24.0/lib/altsvc.c /usr/src/debug/curl/8.24.0/src/tool_writeout.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1501.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1502.c /usr/src/debug/curl/8.24.0/src/tool_sdecls.h /usr/src/debug/curl/8.24.0/src/tool_writeout.h /usr/src/debug/curl/8.24.0/lib/multiif.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1156.c /usr/src/debug/curl/8.24.0/tests/libtest/lib520.c /usr/src/debug/curl/8.24.0/tests/libtest/lib521.c /usr/src/debug/curl/8.24.0/tests/libtest/lib523.c /usr/src/debug/curl/8.24.0/tests/libtest/lib524.c /usr/src/debug/curl/8.24.0/tests/libtest/lib525.c /usr/src/debug/curl/8.24.0/tests/libtest/lib526.c /usr/src/debug/curl/8.24.0/tests/libtest/lib500.c /usr/src/debug/curl/8.24.0/tests/libtest/lib501.c /usr/src/debug/curl/8.24.0/tests/libtest/lib502.c /usr/src/debug/curl/8.24.0/tests/libte
- st/lib503.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2023.c /usr/src/debug/curl/8.24.0/tests/libtest/lib5000.c /usr/src/debug/curl/8.24.0/tests/libtest/lib5004.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2082.c /usr/src/debug/curl/8.24.0/lib/cf-setup.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2095.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2267.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2270.c /usr/src/debug/curl/8.24.0/src/var.c /usr/src/debug/curl/8.24.0/lib/cf-setup.h /usr/src/debug/curl/8.24.0/src/var.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1515.c /usr/src/debug/curl/8.24.0/lib/hmac.c /usr/src/debug/curl/8.24.0/src/tool_findfile.c /usr/src/debug/curl/8.24.0/lib/vauth/spnego_gssapi.c /usr/src/debug/curl/8.24.0/src/tool_findfile.h /usr/src/debug/curl/8.24.0/lib/curl_sha256.h /usr/src/debug/curl/8.24.0/lib/headers.c /usr/src/debug/curl/8.24.0/lib/sigpipe.h /usr/src/debug/curl/8.24.0/lib/headers.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1598.c /usr/src/debug/
- curl/8.24.0/tests/libtest/lib1599.c /usr/src/debug/curl/8.24.0/lib/pingpong.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1939.c /usr/src/debug/curl/8.24.0/lib/pingpong.c /usr/src/debug/curl/8.24.0/tests/libtest/lib571.c /usr/src/debug/curl/8.24.0/tests/libtest/lib572.c /usr/src/debug/curl/8.24.0/tests/libtest/lib573.c /usr/src/debug/curl/8.24.0/tests/libtest/lib574.c /usr/src/debug/curl/8.24.0/tests/libtest/lib575.c /usr/src/debug/curl/8.24.0/tests/libtest/lib576.c /usr/src/debug/curl/8.24.0/tests/libtest/lib578.c /usr/src/debug/curl/8.24.0/tests/libtest/lib579.c /usr/src/debug/curl/8.24.0/tests/libtest/lib533.c /usr/src/debug/curl/8.24.0/tests/libtest/lib536.c /usr/src/debug/curl/8.24.0/lib/curl_gssapi.c /usr/src/debug/curl/8.24.0/lib/cf-socket.c /usr/src/debug/curl/8.24.0/tests/libtest/lib537.c /usr/src/debug/curl/8.24.0/tests/libtest/lib539.c /usr/src/debug/curl/8.24.0/tests/libtest/lib540.c /usr/src/debug/curl/8.24.0/tests/libtest/lib541.c /usr/src/debug/curl/8.24.0/tests/libte
- st/lib542.c /usr/src/debug/curl/8.24.0/tests/libtest/lib543.c /usr/src/debug/curl/8.24.0/tests/libtest/lib544.c /usr/src/debug/curl/8.24.0/tests/libtest/lib549.c /usr/src/debug/curl/8.24.0/tests/libtest/lib551.c /usr/src/debug/curl/8.24.0/tests/libtest/lib552.c /usr/src/debug/curl/8.24.0/lib/cf-socket.h /usr/src/debug/curl/8.24.0/lib/connect.c /usr/src/debug/curl/8.24.0/lib/connect.h /usr/src/debug/curl/8.24.0/lib/uint-table.h /usr/src/debug/curl/8.24.0/lib/bufref.c /usr/src/debug/curl/8.24.0/tests/libtest/lib583.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1589.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1557.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1558.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1742.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1744.c /usr/src/debug/curl/8.24.0/tests/libtest/lib586.c /usr/src/debug/curl/8.24.0/tests/libtest/lib589.c /usr/src/debug/curl/8.24.0/tests/libtest/lib508.c /usr/src/debug/curl/8.24.0/tests/libtest/lib509.c /usr/src/debug/curl/8
- .24.0/tests/libtest/lib1576.c /usr/src/debug/curl/8.24.0/lib/bufref.h /usr/src/debug/curl/8.24.0/lib/vquic/cf-ngtcp2.c /usr/src/debug/curl/8.24.0/lib/uint-bset.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1510.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1511.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1512.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1513.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1591.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1592.c /usr/src/debug/curl/8.24.0/lib/uint-bset.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1593.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1594.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1597.c /usr/src/debug/curl/8.24.0/tests/libtest/cli_ftp_upload.c /usr/src/debug/curl/8.24.0/lib/cf-https-connect.h /usr/src/debug/curl/8.24.0/lib/file.h /usr/src/debug/curl/8.24.0/lib/uint-table.c /usr/src/debug/curl/8.24.0/tests/libtest/lib464.c /usr/src/debug/curl/8.24.0/lib/cf-https-connect.c /usr/src/debug/curl/8.24.0/lib/file.c /usr/
- src/debug/curl/8.24.0/tests/libtest/lib1910.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1911.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1912.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1913.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1915.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1916.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1918.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1919.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1990.c /usr/src/debug/curl/8.24.0/lib/http_proxy.h /usr/src/debug/curl/8.24.0/lib/curl_fnmatch.c /usr/src/debug/curl/8.24.0/lib/http_proxy.c /usr/src/debug/curl/8.24.0/lib/curl_fnmatch.h /usr/src/debug/curl/8.24.0/tests/libtest/lib3233.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3234.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3010.c /usr/src/debug/curl/8.24.0/tests/libtest/cli_ws_meta.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3025.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3026.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3027.c /u
- sr/src/debug/curl/8.24.0/tests/libtest/lib3033.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3034.c /usr/src/debug/curl/8.24.0/lib/llist.h /usr/src/debug/curl/8.24.0/lib/slist.h /usr/src/debug/curl/8.24.0/tests/libtest/cli_ws_write_err.c /usr/src/debug/curl/8.24.0/lib/llist.c /usr/src/debug/curl/8.24.0/lib/slist.c /usr/src/debug/curl/8.24.0/lib/vauth/krb5_sspi.c /usr/src/debug/curl/8.24.0/lib/curl_trc.c /usr/src/debug/curl/8.24.0/src/curlinfo.c /usr/src/debug/curl/8.24.0/lib/ftp-int.h /usr/src/debug/curl/8.24.0/lib/curl_md5.h /usr/src/debug/curl/8.24.0/lib/curl_trc.h /usr/src/debug/curl/8.24.0/lib/proxy.h /usr/src/debug/curl/8.24.0/tests/libtest/cli_ws_pingpong.c /usr/src/debug/curl/8.24.0/lib/pop3.c /usr/src/debug/curl/8.24.0/lib/transfer.h /usr/src/debug/curl/8.24.0/lib/curl_memrchr.c /usr/src/debug/curl/8.24.0/lib/proxy.c /usr/src/debug/curl/8.24.0/lib/transfer.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1920.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1921.c /usr/src/debug/c
- url/8.24.0/tests/libtest/lib1922.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1923.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1924.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1925.c /usr/src/debug/curl/8.24.0/lib/thrdqueue.h /usr/src/debug/curl/8.24.0/lib/uint-spbset.h /usr/src/debug/curl/8.24.0/lib/thrdqueue.c /usr/src/debug/curl/8.24.0/lib/uint-spbset.c /usr/src/debug/curl/8.24.0/tests/libtest/lib510.c /usr/src/debug/curl/8.24.0/tests/libtest/lib511.c /usr/src/debug/curl/8.24.0/tests/libtest/lib677.c /usr/src/debug/curl/8.24.0/tests/libtest/lib658.c /usr/src/debug/curl/8.24.0/tests/libtest/lib659.c /usr/src/debug/curl/8.24.0/tests/libtest/lib670.c /usr/src/debug/curl/8.24.0/tests/libtest/lib674.c /usr/src/debug/curl/8.24.0/tests/libtest/lib676.c /usr/src/debug/curl/8.24.0/tests/libtest/lib590.c /usr/src/debug/curl/8.24.0/tests/libtest/lib570.c /usr/src/debug/curl/8.24.0/lib/conncache.c /usr/src/debug/curl/8.24.0/lib/conncache.h /usr/src/debug/curl/8.24.0/lib/sha256.c /usr/sr
- c/debug/curl/8.24.0/src/tool_getpass.h /usr/src/debug/curl/8.24.0/lib/vauth/spnego_sspi.c /usr/src/debug/curl/8.24.0/src/tool_getpass.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2786.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2402.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1956.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1957.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1958.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1568.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1959.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2502.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2504.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2505.c /usr/src/debug/curl/8.24.0/lib/easy.c /usr/src/debug/curl/8.24.0/src/tool_easysrc.c /usr/src/debug/curl/8.24.0/lib/gopher.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2301.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2302.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2304.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2306.c /usr/src/debug/curl/8.2
- 4.0/tests/libtest/lib2308.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2309.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1955.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1582.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1587.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1588.c /usr/src/debug/curl/8.24.0/src/tool_stderr.h /usr/src/debug/curl/8.24.0/lib/vauth/oauth2.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1947.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1948.c /usr/src/debug/curl/8.24.0/lib/curl_threads.h /usr/src/debug/curl/8.24.0/src/tool_stderr.c /usr/src/debug/curl/8.24.0/lib/curl_threads.c /usr/src/debug/curl/8.24.0/lib/socks.c /usr/src/debug/curl/8.24.0/lib/socks.h /usr/src/debug/curl/8.24.0/lib/creds.c /usr/src/debug/curl/8.24.0/lib/creds.h /usr/src/debug/curl/8.24.0/src/tool_setup.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1525.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1526.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1527.c /usr/src/debug/curl/8.24.0/test
- s/libtest/lib1528.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1529.c /usr/src/debug/curl/8.24.0/lib/ftplistparser.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1520.c /usr/src/debug/curl/8.24.0/lib/multi_ntfy.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1521.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1522.c /usr/src/debug/curl/8.24.0/lib/multi_ntfy.c /usr/src/debug/curl/8.24.0/lib/easy_lock.h /usr/src/debug/curl/8.24.0/lib/escape.c /usr/src/debug/curl/8.24.0/src/tool_cb_wrt.c /usr/src/debug/curl/8.24.0/lib/escape.h /usr/src/debug/curl/8.24.0/tests/libtest/lib661.c /usr/src/debug/curl/8.24.0/tests/libtest/lib666.c /usr/src/debug/curl/8.24.0/tests/libtest/lib667.c /usr/src/debug/curl/8.24.0/tests/libtest/lib668.c /usr/src/debug/curl/8.24.0/tests/libtest/lib643.c /usr/src/debug/curl/8.24.0/tests/libtest/lib650.c /usr/src/debug/curl/8.24.0/tests/libtest/lib651.c /usr/src/debug/curl/8.24.0/src/tool_cb_wrt.h /usr/src/debug/curl/8.24.0/tests/libtest/lib652.c /usr/src/debug/curl/8.24.
- 0/tests/libtest/lib653.c /usr/src/debug/curl/8.24.0/src/tool_xattr.c /usr/src/debug/curl/8.24.0/lib/curl_ed25519.c /usr/src/debug/curl/8.24.0/src/tool_vms.c /usr/src/debug/curl/8.24.0/src/tool_xattr.h /usr/src/debug/curl/8.24.0/lib/curl_gethostname.c /usr/src/debug/curl/8.24.0/lib/http.h /usr/src/debug/curl/8.24.0/lib/http.c /usr/src/debug/curl/8.24.0/lib/cf-haproxy.c /usr/src/debug/curl/8.24.0/lib/cf-haproxy.h /usr/src/debug/curl/8.24.0/lib/ldap.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1933.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1934.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1301.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1308.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1396.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1398.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1935.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1936.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1937.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1938.c /usr/src/debug/curl/8.24.0/lib/csh
- utdn.c /usr/src/debug/curl/8.24.0/lib/fileinfo.h /usr/src/debug/curl/8.24.0/lib/urlapi-int.h /usr/src/debug/curl/8.24.0/lib/fileinfo.c /usr/src/debug/curl/8.24.0/lib/cshutdn.h /usr/src/debug/curl/8.24.0/src/tool_doswin.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1514.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1451.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1485.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1605.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1616.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1647.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1648.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1649.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1662.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1678.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1686.c /usr/src/debug/curl/8.24.0/lib/http_negotiate.c /usr/src/debug/curl/8.24.0/lib/ftplistparser.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1560.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1564.c /usr/src/debug/cur
- l/8.24.0/tests/libtest/lib1565.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1567.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1569.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1571.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1960.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1964.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1965.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2700.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2404.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2405.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2412.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2414.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2453.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2805.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2924.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2968.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2313.c /usr/src/debug/curl/8.24.0/lib/thrdpool.h /usr/src/debug/curl/8.24.0/lib/dict.c /usr/src/debug/curl/8.24.0/lib/thrdpool.c /usr/src/debug/curl/8.24.0
- /tests/libtest/lib1517.c /usr/src/debug/curl/8.24.0/lib/strcase.c /usr/src/debug/curl/8.24.0/lib/strcase.h /usr/src/debug/curl/8.24.0/tests/libtest/lib3595.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3596.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3598.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3100.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3101.c /usr/src/debug/curl/8.24.0/src/slist_wc.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3102.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3103.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3104.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3105.c /usr/src/debug/curl/8.24.0/src/slist_wc.h /usr/src/debug/curl/8.24.0/lib/http_aws_sigv4.c /usr/src/debug/curl/8.24.0/lib/http_aws_sigv4.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1530.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1531.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1532.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1533.c /usr/src/debug/curl/8.24.0/lib/vquic/cf-ngtcp2-
- cmn.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1534.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1535.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1536.c /usr/src/debug/curl/8.24.0/src/tool_cb_dbg.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1537.c /usr/src/debug/curl/8.24.0/src/tool_cb_dbg.c /usr/src/debug/curl/8.24.0/lib/curl_refcount.c /usr/src/debug/curl/8.24.0/lib/mqtt.c /usr/src/debug/curl/8.24.0/lib/curl_refcount.h /usr/src/debug/curl/8.24.0/lib/curl_setup.h /usr/src/debug/curl/8.24.0/lib/formdata.h /usr/src/debug/curl/8.24.0/lib/formdata.c /usr/src/debug/curl/8.24.0/lib/ngh2_shim.c /usr/src/debug/curl/8.24.0/tests/libtest/lib591.c /usr/src/debug/curl/8.24.0/tests/libtest/lib597.c /usr/src/debug/curl/8.24.0/tests/libtest/lib598.c /usr/src/debug/curl/8.24.0/tests/libtest/lib599.c /usr/src/debug/curl/8.24.0/lib/hash.c /usr/src/debug/curl/8.24.0/lib/hash.h /usr/src/debug/curl/8.24.0/lib/ws.c /usr/src/debug/curl/8.24.0/tests/libtest/lib2506.c /usr/src/debug/curl/8.24.0/test
- s/libtest/lib1559.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1745.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1791.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1908.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1985.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1989.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3207.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3208.c /usr/src/debug/curl/8.24.0/tests/libtest/lib3231.c /usr/src/debug/curl/8.24.0/lib/progress.h /usr/src/debug/curl/8.24.0/lib/socks_sspi.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1949.c /usr/src/debug/curl/8.24.0/lib/progress.c /usr/src/debug/curl/8.24.0/lib/protocol.c /usr/src/debug/curl/8.24.0/tests/libtest/lib1940.c /usr/src/debug/curl/8.24.0/lib/getinfo.h /usr/src/debug/curl/8.24.0/tests/libtest/lib1945.c /usr/src/debug/curl/8.24.0/lib/curl_fopen.c /usr/src/debug/curl/8.24.0/lib/hsts.c /usr/src/debug/curl/8.24.0/lib/vquic/cf-quiche.c /usr/src/debug/curl/8.24.0/src/tool_operate.c /usr/src/debug/curl/8.24.0/l
- ib/hsts.h /usr/src/debug/curl/8.24.0/lib/curl_fopen.h /usr/src/debug/curl/8.24.0/lib/getinfo.c /usr/src/debug/curl/8.24.0/lib/urldata.h /usr/src/debug/curl/8.24.0/src/tool_operate.h /usr/src/debug/curl/8.24.0/tests/libtest/lib564.c /usr/src/debug/curl/8.24.0/tests/libtest/lib566.c /usr/src/debug/curl/8.24.0/tests/libtest/lib567.c /usr/src/debug/curl/8.24.0/tests/libtest/lib568.c /usr/src/debug/curl/8.24.0/tests/libtest/lib569.c /usr/src/debug/curl/8.24.0/tests/libtest/lib512.c /usr/src/debug/curl/8.24.0/tests/libtest/lib513.c /usr/src/debug/curl/8.24.0/tests/libtest/lib514.c /usr/src/debug/curl/8.24.0/tests/libtest/lib515.c /usr/src/debug/curl/8.24.0/tests/libtest/lib516.c /usr/src/debug/curl/8.24.0/tests/libtest/cli_ws_pause.c /usr/src/debug/curl/8.24.0/tests/libtest/lib504.c /usr/src/debug/curl/8.24.0/tests/libtest/lib505.c /usr/src/debug/curl/8.24.0/tests/libtest/lib506.c /usr/src/debug/curl/8.24.0/tests/libtest/lib507.c /usr/src/debug/curl/8.24.0/lib/multihandle.h /usr/src/debug
- /curl/8.24.0/lib/easyoptions.c /usr/src/debug/curl/8.24.0/tests/libtest/testutil.c /usr/src/debug/curl/8.24.0/lib/easyoptions.h /usr/src/debug/curl/8.24.0/lib/http_chunks.c /usr/src/debug/curl/8.24.0/lib/sendf.c /usr/src/debug/curl/8.24.0/lib/vquic/vquic.h /usr/src/debug/curl/8.24.0/lib/sendf.h /usr/src/debug/curl/8.24.0/lib/http_chunks.h"
-packages/x86-64-v3-poky-linux/curl/curl-src: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/curl-src: PKGSIZE changed from 9030034 to 9088517 (+1%)
-packages/x86-64-v3-poky-linux/curl/curl-src: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl/curl-staticdev: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/curl-staticdev: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl/curl: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/curl: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl: SRC_URI changed from "https://curl.se/download/curl-8.23.0.tar.xz file://run-ptest file://disable-tests file://no-test-timeout.patch" to "https://curl.se/download/curl-8.24.0.tar.xz file://run-ptest file://disable-tests file://no-test-timeout.patch"
-packages/x86-64-v3-poky-linux/curl: PV changed from "8.23.0" to "8.24.0"
-packages/x86-64-v3-poky-linux/curl/libcurl: PKGV changed from 8.23.0 [default] to 8.24.0 [default]
-packages/x86-64-v3-poky-linux/curl/libcurl: PKGSIZE changed from 811312 to 827824 (+2%)
-packages/x86-64-v3-poky-linux/curl/libcurl: PV changed from "8.23.0" to "8.24.0"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-dbg: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-dbg: PKGSIZE changed from 22589520 to 22694144 (+0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-dbg: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-dev: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-dev: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-doc: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-doc: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-gpg: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-gpg: PKGSIZE changed from 1793192 to 1805512 (+1%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-gpg: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ca: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ca: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-cs: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-cs: PKGSIZE changed from 240953 to 244652 (+2%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-cs: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-da: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-da: PKGSIZE changed from 130594 to 129847 (-1%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-da: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-de: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-de: PKGSIZE changed from 249329 to 248368 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-de: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-el: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-el: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-en+boldquot: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-en+boldquot: PKGSIZE changed from 227099 to 226593 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-en+boldquot: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-en+quot: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-en+quot: PKGSIZE changed from 224683 to 224177 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-en+quot: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-eo: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-eo: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-es: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-es: PKGSIZE changed from 213743 to 212950 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-es: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-et: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-et: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-fi: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-fi: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-fr: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-fr: PKGSIZE changed from 253276 to 252143 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-fr: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-gl: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-gl: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-hu: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-hu: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-id: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-id: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-it: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-it: PKGSIZE changed from 234794 to 233829 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-it: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ja: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ja: PKGSIZE changed from 256410 to 255671 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ja: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ka: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ka: PKGSIZE changed from 205256 to 203952 (-1%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ka: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-nb: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-nb: PKGSIZE changed from 208882 to 208136 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-nb: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-nl: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-nl: PKGSIZE changed from 248362 to 247365 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-nl: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-pl: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-pl: PKGSIZE changed from 243695 to 242727 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-pl: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-pt: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-pt: PKGSIZE changed from 239436 to 238557 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-pt: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ro: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ro: PKGSIZE changed from 82389 to 82278 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ro: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ru: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ru: PKGSIZE changed from 288312 to 287125 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-ru: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-sk: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-sk: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-sv: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-sv: PKGSIZE changed from 238067 to 237038 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-sv: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-tr: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-tr: PKGSIZE changed from 241870 to 240920 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-tr: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-uk: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-uk: PKGSIZE changed from 293603 to 292441 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-uk: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-zh-cn: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-zh-cn: PKGSIZE changed from 218941 to 218010 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-zh-cn: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-zh-tw: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-zh-tw: PKGSIZE changed from 219290 to 218294 (-0%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-locale-zh-tw: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-src: FILELIST: directory renamed /usr/src/debug/gnupg/2.5.24/dirmngr -> /usr/src/debug/gnupg/2.5.25/dirmngr, directory renamed /usr/src/debug/gnupg/2.5.24/g10 -> /usr/src/debug/gnupg/2.5.25/g10, directory renamed /usr/src/debug/gnupg/2.5.24/regexp -> /usr/src/debug/gnupg/2.5.25/regexp, directory renamed /usr/src/debug/gnupg/2.5.24/kbx -> /usr/src/debug/gnupg/2.5.25/kbx, directory renamed /usr/src/debug/gnupg/2.5.24/tools -> /usr/src/debug/gnupg/2.5.25/tools, directory renamed /usr/src/debug/gnupg/2.5.24/agent -> /usr/src/debug/gnupg/2.5.25/agent, directory renamed /usr/src/debug/gnupg/2.5.24/scd -> /usr/src/debug/gnupg/2.5.25/scd, removed "/usr/src/debug/gnupg/2.5.24/common/sysutils.h /usr/src/debug/gnupg/2.5.24/common/sysutils.c /usr/src/debug/gnupg/2.5.24/common/openpgp-fpr.c /usr/src/debug/gnupg/2.5.24/common/status.c /usr/src/debug/gnupg/2.5.24/common/status.h /usr/src/debug/gnupg/2.5.24/sm/delete.c /usr/src/debug/gnupg/2.5.24/common/stat
+ us-codes.h /usr/src/debug/gnupg/2.5.24/common/exechelp-posix.c /usr/src/debug/gnupg/2.5.24/common/i18n.c /usr/src/debug/gnupg/2.5.24/common/init.c /usr/src/debug/gnupg/2.5.24/common/localename.c /usr/src/debug/gnupg/2.5.24/common/zb32.c /usr/src/debug/gnupg/2.5.24/sm/misc.c /usr/src/debug/gnupg/2.5.24/common/i18n.h /usr/src/debug/gnupg/2.5.24/common/init.h /usr/src/debug/gnupg/2.5.24/common/util.h /usr/src/debug/gnupg/2.5.24/common/dotlock.h /usr/src/debug/gnupg/2.5.24/common/zb32.h /usr/src/debug/gnupg/2.5.24/common/exectool.c /usr/src/debug/gnupg/2.5.24/sm/decrypt.c /usr/src/debug/gnupg/2.5.24/common/server-help.h /usr/src/debug/gnupg/2.5.24/common/exechelp.h /usr/src/debug/gnupg/2.5.24/common/mischelp.h /usr/src/debug/gnupg/2.5.24/common/exectool.h /usr/src/debug/gnupg/2.5.24/common/dotlock.c /usr/src/debug/gnupg/2.5.24/common/tlv-parser.c /usr/src/debug/gnupg/2.5.24/common/mischelp.c /usr/src/debug/gnupg/2.5.24/sm/sign.c /usr/src/debug/gnupg/2.5.24/common/server-help.c /usr/src/
+ debug/gnupg/2.5.24/common/userids.c /usr/src/debug/gnupg/2.5.24/common/userids.h /usr/src/debug/gnupg/2.5.24/sm/certreqgen.c /usr/src/debug/gnupg/2.5.24/sm/fingerprint.c /usr/src/debug/gnupg/2.5.24/sm/call-agent.c /usr/src/debug/gnupg/2.5.24/common/openpgpdefs.h /usr/src/debug/gnupg/2.5.24/common/mapstrings.c /usr/src/debug/gnupg/2.5.24/sm/certdump.c /usr/src/debug/gnupg/2.5.24/sm/certlist.c /usr/src/debug/gnupg/2.5.24/common/homedir.c /usr/src/debug/gnupg/2.5.24/sm/certchain.c /usr/src/debug/gnupg/2.5.24/sm/certcheck.c /usr/src/debug/gnupg/2.5.24/common/openpgp-s2k.c /usr/src/debug/gnupg/2.5.24/sm/minip12.h /usr/src/debug/gnupg/2.5.24/common/simple-pwquery.h /usr/src/debug/gnupg/2.5.24/common/compliance.h /usr/src/debug/gnupg/2.5.24/common/simple-pwquery.c /usr/src/debug/gnupg/2.5.24/sm/minip12.c /usr/src/debug/gnupg/2.5.24/common/compliance.c /usr/src/debug/gnupg/2.5.24/sm/keydb.c /usr/src/debug/gnupg/2.5.24/sm/keydb.h /usr/src/debug/gnupg/2.5.24/sm/server.c /usr/src/debug/gnupg/2
+ .5.24/common/gettime.h /usr/src/debug/gnupg/2.5.24/sm/passphrase.c /usr/src/debug/gnupg/2.5.24/common/gettime.c /usr/src/debug/gnupg/2.5.24/sm/passphrase.h /usr/src/debug/gnupg/2.5.24/common/pkscreening.c /usr/src/debug/gnupg/2.5.24/common/pkscreening.h /usr/src/debug/gnupg/2.5.24/common/strlist.c /usr/src/debug/gnupg/2.5.24/common/comopt.h /usr/src/debug/gnupg/2.5.24/common/tlv.h /usr/src/debug/gnupg/2.5.24/common/tlv-builder.c /usr/src/debug/gnupg/2.5.24/common/tlv.c /usr/src/debug/gnupg/2.5.24/common/comopt.c /usr/src/debug/gnupg/2.5.24/common/strlist.h /usr/src/debug/gnupg/2.5.24/common/kem.c /usr/src/debug/gnupg/2.5.24/common/mbox-util.c /usr/src/debug/gnupg/2.5.24/common/mbox-util.h /usr/src/debug/gnupg/2.5.24/common/iobuf.h /usr/src/debug/gnupg/2.5.24/common/audit.h /usr/src/debug/gnupg/2.5.24/common/ttyio.h /usr/src/debug/gnupg/2.5.24/common/types.h /usr/src/debug/gnupg/2.5.24/common/sexp-parse.h /usr/src/debug/gnupg/2.5.24/sm/encrypt.c /usr/src/debug/gnupg/2.5.24/sm/import.
+ c /usr/src/debug/gnupg/2.5.24/common/audit.c /usr/src/debug/gnupg/2.5.24/common/helpfile.c /usr/src/debug/gnupg/2.5.24/common/iobuf.c /usr/src/debug/gnupg/2.5.24/common/ttyio.c /usr/src/debug/gnupg/2.5.24/common/yesno.c /usr/src/debug/gnupg/2.5.24/common/asshelp2.c /usr/src/debug/gnupg/2.5.24/common/ksba-io-support.c /usr/src/debug/gnupg/2.5.24/common/common-defs.h /usr/src/debug/gnupg/2.5.24/common/ksba-io-support.h /usr/src/debug/gnupg/2.5.24/common/host2net.h /usr/src/debug/gnupg/2.5.24/sm/gpgsm.h /usr/src/debug/gnupg/2.5.24/common/asshelp.c /usr/src/debug/gnupg/2.5.24/sm/export.c /usr/src/debug/gnupg/2.5.24/sm/gpgsm.c /usr/src/debug/gnupg/2.5.24/common/asshelp.h /usr/src/debug/gnupg/2.5.24/common/session-env.h /usr/src/debug/gnupg/2.5.24/common/session-env.c /usr/src/debug/gnupg/2.5.24/common/membuf.h /usr/src/debug/gnupg/2.5.24/common/name-value.h /usr/src/debug/gnupg/2.5.24/common/membuf.c /usr/src/debug/gnupg/2.5.24/common/name-value.c /usr/src/debug/gnupg/2.5.24/common/conve
+ rt.c /usr/src/debug/gnupg/2.5.24/common/logging.h /usr/src/debug/gnupg/2.5.24/common/stringhelp.c /usr/src/debug/gnupg/2.5.24/common/utilproto.h /usr/src/debug/gnupg/2.5.24/common/stringhelp.h /usr/src/debug/gnupg/2.5.24/sm/verify.c /usr/src/debug/gnupg/2.5.24/common/fwddecl.h /usr/src/debug/gnupg/2.5.24/common/get-passphrase.h /usr/src/debug/gnupg/2.5.24/common/sexputil.c /usr/src/debug/gnupg/2.5.24/common/ccparray.h /usr/src/debug/gnupg/2.5.24/common/get-passphrase.c /usr/src/debug/gnupg/2.5.24/common/ccparray.c /usr/src/debug/gnupg/2.5.24/common/agent-opt.c /usr/src/debug/gnupg/2.5.24/common/utf8conv.h /usr/src/debug/gnupg/2.5.24/common/audit-events.h /usr/src/debug/gnupg/2.5.24/common/utf8conv.c /usr/src/debug/gnupg/2.5.24/common/recsel.c /usr/src/debug/gnupg/2.5.24/common/signal.c /usr/src/debug/gnupg/2.5.24/common/openpgp-oid.c /usr/src/debug/gnupg/2.5.24/common/recsel.h /usr/src/debug/gnupg/2.5.24/common/xreadline.c /usr/src/debug/gnupg/2.5.24/sm/call-dirmngr.c /usr/src/debug
+ /gnupg/2.5.24/common/ssh-utils.c /usr/src/debug/gnupg/2.5.24/sm/qualified.c /usr/src/debug/gnupg/2.5.24/common/shareddefs.h /usr/src/debug/gnupg/2.5.24/common/ssh-utils.h /usr/src/debug/gnupg/2.5.24/common/miscellaneous.c /usr/src/debug/gnupg/2.5.24/sm/certreqgen-ui.c /usr/src/debug/gnupg/2.5.24/common/percent.c /usr/src/debug/gnupg/2.5.24/common/xasprintf.c /usr/src/debug/gnupg/2.5.24/sm/keylist.c /usr/src/debug/gnupg/2.5.24/common/gpgrlhelp.c", added "/usr/src/debug/gnupg/2.5.25/common/sysutils.h /usr/src/debug/gnupg/2.5.25/common/sysutils.c /usr/src/debug/gnupg/2.5.25/common/openpgp-fpr.c /usr/src/debug/gnupg/2.5.25/common/status.c /usr/src/debug/gnupg/2.5.25/common/status.h /usr/src/debug/gnupg/2.5.25/sm/delete.c /usr/src/debug/gnupg/2.5.25/common/status-codes.h /usr/src/debug/gnupg/2.5.25/common/exechelp-posix.c /usr/src/debug/gnupg/2.5.25/common/i18n.c /usr/src/debug/gnupg/2.5.25/common/init.c /usr/src/debug/gnupg/2.5.25/common/localename.c /usr/src/debug/gnupg/2.5.25/common/z
+ b32.c /usr/src/debug/gnupg/2.5.25/sm/misc.c /usr/src/debug/gnupg/2.5.25/common/i18n.h /usr/src/debug/gnupg/2.5.25/common/init.h /usr/src/debug/gnupg/2.5.25/common/util.h /usr/src/debug/gnupg/2.5.25/common/dotlock.h /usr/src/debug/gnupg/2.5.25/common/zb32.h /usr/src/debug/gnupg/2.5.25/common/exectool.c /usr/src/debug/gnupg/2.5.25/sm/decrypt.c /usr/src/debug/gnupg/2.5.25/common/server-help.h /usr/src/debug/gnupg/2.5.25/common/exechelp.h /usr/src/debug/gnupg/2.5.25/common/mischelp.h /usr/src/debug/gnupg/2.5.25/common/exectool.h /usr/src/debug/gnupg/2.5.25/common/dotlock.c /usr/src/debug/gnupg/2.5.25/common/tlv-parser.c /usr/src/debug/gnupg/2.5.25/common/mischelp.c /usr/src/debug/gnupg/2.5.25/sm/sign.c /usr/src/debug/gnupg/2.5.25/common/server-help.c /usr/src/debug/gnupg/2.5.25/common/userids.c /usr/src/debug/gnupg/2.5.25/common/userids.h /usr/src/debug/gnupg/2.5.25/sm/certreqgen.c /usr/src/debug/gnupg/2.5.25/sm/fingerprint.c /usr/src/debug/gnupg/2.5.25/sm/call-agent.c /usr/src/debug/gn
+ upg/2.5.25/common/openpgpdefs.h /usr/src/debug/gnupg/2.5.25/common/mapstrings.c /usr/src/debug/gnupg/2.5.25/sm/certdump.c /usr/src/debug/gnupg/2.5.25/sm/certlist.c /usr/src/debug/gnupg/2.5.25/common/homedir.c /usr/src/debug/gnupg/2.5.25/sm/certchain.c /usr/src/debug/gnupg/2.5.25/sm/certcheck.c /usr/src/debug/gnupg/2.5.25/sm/decrypt-kem.c /usr/src/debug/gnupg/2.5.25/common/openpgp-s2k.c /usr/src/debug/gnupg/2.5.25/sm/encrypt-kem.c /usr/src/debug/gnupg/2.5.25/sm/minip12.h /usr/src/debug/gnupg/2.5.25/common/simple-pwquery.h /usr/src/debug/gnupg/2.5.25/common/compliance.h /usr/src/debug/gnupg/2.5.25/common/simple-pwquery.c /usr/src/debug/gnupg/2.5.25/sm/minip12.c /usr/src/debug/gnupg/2.5.25/common/compliance.c /usr/src/debug/gnupg/2.5.25/sm/keydb.c /usr/src/debug/gnupg/2.5.25/sm/keydb.h /usr/src/debug/gnupg/2.5.25/sm/server.c /usr/src/debug/gnupg/2.5.25/common/gettime.h /usr/src/debug/gnupg/2.5.25/sm/passphrase.c /usr/src/debug/gnupg/2.5.25/common/gettime.c /usr/src/debug/gnupg/2.5.25/s
+ m/passphrase.h /usr/src/debug/gnupg/2.5.25/common/pkscreening.c /usr/src/debug/gnupg/2.5.25/common/pkscreening.h /usr/src/debug/gnupg/2.5.25/common/strlist.c /usr/src/debug/gnupg/2.5.25/common/comopt.h /usr/src/debug/gnupg/2.5.25/common/tlv.h /usr/src/debug/gnupg/2.5.25/common/tlv-builder.c /usr/src/debug/gnupg/2.5.25/common/tlv.c /usr/src/debug/gnupg/2.5.25/common/comopt.c /usr/src/debug/gnupg/2.5.25/common/strlist.h /usr/src/debug/gnupg/2.5.25/common/kem.c /usr/src/debug/gnupg/2.5.25/common/mbox-util.c /usr/src/debug/gnupg/2.5.25/common/mbox-util.h /usr/src/debug/gnupg/2.5.25/common/types.h /usr/src/debug/gnupg/2.5.25/common/iobuf.h /usr/src/debug/gnupg/2.5.25/common/audit.h /usr/src/debug/gnupg/2.5.25/common/ttyio.h /usr/src/debug/gnupg/2.5.25/common/sexp-parse.h /usr/src/debug/gnupg/2.5.25/sm/encrypt.c /usr/src/debug/gnupg/2.5.25/sm/import.c /usr/src/debug/gnupg/2.5.25/common/audit.c /usr/src/debug/gnupg/2.5.25/common/helpfile.c /usr/src/debug/gnupg/2.5.25/common/iobuf.c /usr/sr
+ c/debug/gnupg/2.5.25/common/ttyio.c /usr/src/debug/gnupg/2.5.25/common/yesno.c /usr/src/debug/gnupg/2.5.25/common/asshelp2.c /usr/src/debug/gnupg/2.5.25/common/ksba-io-support.c /usr/src/debug/gnupg/2.5.25/common/common-defs.h /usr/src/debug/gnupg/2.5.25/common/ksba-io-support.h /usr/src/debug/gnupg/2.5.25/common/host2net.h /usr/src/debug/gnupg/2.5.25/sm/gpgsm.h /usr/src/debug/gnupg/2.5.25/common/asshelp.c /usr/src/debug/gnupg/2.5.25/sm/export.c /usr/src/debug/gnupg/2.5.25/sm/gpgsm.c /usr/src/debug/gnupg/2.5.25/common/asshelp.h /usr/src/debug/gnupg/2.5.25/common/kemhelp.h /usr/src/debug/gnupg/2.5.25/common/session-env.h /usr/src/debug/gnupg/2.5.25/common/session-env.c /usr/src/debug/gnupg/2.5.25/common/membuf.h /usr/src/debug/gnupg/2.5.25/common/name-value.h /usr/src/debug/gnupg/2.5.25/common/membuf.c /usr/src/debug/gnupg/2.5.25/common/name-value.c /usr/src/debug/gnupg/2.5.25/common/convert.c /usr/src/debug/gnupg/2.5.25/common/logging.h /usr/src/debug/gnupg/2.5.25/common/stringhelp.
+ c /usr/src/debug/gnupg/2.5.25/common/utilproto.h /usr/src/debug/gnupg/2.5.25/common/stringhelp.h /usr/src/debug/gnupg/2.5.25/sm/verify.c /usr/src/debug/gnupg/2.5.25/common/fwddecl.h /usr/src/debug/gnupg/2.5.25/common/get-passphrase.h /usr/src/debug/gnupg/2.5.25/common/sexputil.c /usr/src/debug/gnupg/2.5.25/common/ccparray.h /usr/src/debug/gnupg/2.5.25/common/get-passphrase.c /usr/src/debug/gnupg/2.5.25/common/ccparray.c /usr/src/debug/gnupg/2.5.25/common/agent-opt.c /usr/src/debug/gnupg/2.5.25/common/utf8conv.h /usr/src/debug/gnupg/2.5.25/common/audit-events.h /usr/src/debug/gnupg/2.5.25/common/utf8conv.c /usr/src/debug/gnupg/2.5.25/common/recsel.c /usr/src/debug/gnupg/2.5.25/common/signal.c /usr/src/debug/gnupg/2.5.25/common/openpgp-oid.c /usr/src/debug/gnupg/2.5.25/common/recsel.h /usr/src/debug/gnupg/2.5.25/common/xreadline.c /usr/src/debug/gnupg/2.5.25/sm/call-dirmngr.c /usr/src/debug/gnupg/2.5.25/common/ssh-utils.c /usr/src/debug/gnupg/2.5.25/sm/qualified.c /usr/src/debug/gnupg
+ /2.5.25/common/shareddefs.h /usr/src/debug/gnupg/2.5.25/common/ssh-utils.h /usr/src/debug/gnupg/2.5.25/common/miscellaneous.c /usr/src/debug/gnupg/2.5.25/sm/certreqgen-ui.c /usr/src/debug/gnupg/2.5.25/common/percent.c /usr/src/debug/gnupg/2.5.25/common/xasprintf.c /usr/src/debug/gnupg/2.5.25/sm/keylist.c /usr/src/debug/gnupg/2.5.25/common/gpgrlhelp.c"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-src: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-src: PKGSIZE changed from 9296473 to 9388014 (+1%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg-src: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg-staticdev: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg-staticdev: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg/gnupg: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg/gnupg: PKGSIZE changed from 4815985 to 4848817 (+1%)
+packages/x86-64-v3-poky-linux/gnupg/gnupg: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg: PKGV changed from 2.5.24 [default] to 2.5.25 [default]
+packages/x86-64-v3-poky-linux/gnupg: PV changed from "2.5.24" to "2.5.25"
+packages/x86-64-v3-poky-linux/gnupg: SRC_URI changed from "https://www.gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2 file://0002-use-pkgconfig-instead-of-npth-config.patch file://0001-Woverride-init-is-not-needed-with-gcc-9.patch" to "https://www.gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.25.tar.bz2 file://0002-use-pkgconfig-instead-of-npth-config.patch file://0001-Woverride-init-is-not-needed-with-gcc-9.patch"
 
---===============2100276942529023349==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/curl/curl-ptest: FILELIST: removed "/usr/lib/curl/ptest/tests/data/test1615 /usr/lib/curl/ptest/tests/data/test827 /usr/lib/curl/ptest/tests/data/test921 /usr/lib/curl/ptest/tests/data/test1611 /usr/lib/curl/ptest/tests/data/test822 /usr/lib/curl/ptest/tests/data/test1612 /usr/lib/curl/ptest/tests/data/test170 /usr/lib/curl/ptest/tests/data/test239 /usr/lib/curl/ptest/tests/data/test1021 /usr/lib/curl/ptest/tests/data/test176 /usr/lib/curl/ptest/tests/data/test555 /usr/lib/curl/ptest/tests/data/test1008 /usr/lib/curl/ptest/tests/data/test1100 /usr/lib/curl/ptest/tests/data/test880 /usr/lib/curl/ptest/tests/data/test213 /usr/lib/curl/ptest/tests/data/test76 /usr/lib/curl/ptest/tests/data/test90 /usr/lib/curl/ptest/tests/data/test91 /usr/lib/curl/ptest/tests/data/test2029 /usr/lib/curl/ptest/tests/data/test2028 /usr/lib/curl/ptest/tests/data/test868 /usr/lib/curl/ptest/tests/data/test2025 /usr/lib/curl/ptest/tests/data/test243 /usr/lib/curl/ptest/tests/dat
- a/test1600 /usr/lib/curl/ptest/tests/data/test1215 /usr/lib/curl/ptest/tests/data/test1097 /usr/lib/curl/ptest/tests/data/test834 /usr/lib/curl/ptest/tests/data/test831 /usr/lib/curl/ptest/tests/data/test265 /usr/lib/curl/ptest/tests/data/test267 /usr/lib/curl/ptest/tests/data/test548 /usr/lib/curl/ptest/tests/data/test162 /usr/lib/curl/ptest/tests/data/test547 /usr/lib/curl/ptest/tests/data/test776 /usr/lib/curl/ptest/tests/data/test169 /usr/lib/curl/ptest/tests/data/test775 /usr/lib/curl/ptest/tests/data/test159 /usr/lib/curl/ptest/tests/data/test67 /usr/lib/curl/ptest/tests/data/test89 /usr/lib/curl/ptest/tests/data/test150 /usr/lib/curl/ptest/tests/data/test69 /usr/lib/curl/ptest/tests/data/test68 /usr/lib/curl/ptest/tests/data/test81 /usr/lib/curl/ptest/tests/data/test155 /usr/lib/curl/ptest/tests/data/test82 /usr/lib/curl/ptest/tests/data/test873 /usr/lib/curl/ptest/tests/data/test936 /usr/lib/curl/ptest/tests/data/test877 /usr/lib/curl/ptest/tests/data/test933 /usr/lib/curl/p
- test/tests/data/test1419 /usr/lib/curl/ptest/tests/data/test1418 /usr/lib/curl/ptest/tests/data/test2030 /usr/lib/curl/ptest/tests/data/test2031 /usr/lib/curl/ptest/tests/data/test2032", added "/usr/lib/curl/ptest/tests/data/test3150 /usr/lib/curl/ptest/tests/test3990.pl /usr/lib/curl/ptest/tests/data/test2622 /usr/lib/curl/ptest/tests/data/test1878 /usr/lib/curl/ptest/tests/data/test4645 /usr/lib/curl/ptest/tests/data/test382 /usr/lib/curl/ptest/tests/data/test3612 /usr/lib/curl/ptest/tests/data/test3598 /usr/lib/curl/ptest/tests/data/test5031 /usr/lib/curl/ptest/tests/data/test5033 /usr/lib/curl/ptest/tests/data/test5032 /usr/lib/curl/ptest/tests/data/test5035 /usr/lib/curl/ptest/tests/data/test5034 /usr/lib/curl/ptest/tests/data/test4658 /usr/lib/curl/ptest/tests/data/test5036 /usr/lib/curl/ptest/tests/data/test5037 /usr/lib/curl/ptest/tests/test613.pl /usr/lib/curl/ptest/tests/test1792.pl /usr/lib/curl/ptest/tests/data/test2786 /usr/lib/curl/ptest/tests/data/test2785 /usr/lib/cu
- rl/ptest/tests/data/test1990 /usr/lib/curl/ptest/tests/data/test1997 /usr/lib/curl/ptest/tests/data/test3039 /usr/lib/curl/ptest/tests/data/test2607 /usr/lib/curl/ptest/tests/data/test1695 /usr/lib/curl/ptest/tests/data/test1694 /usr/lib/curl/ptest/tests/data/test1697 /usr/lib/curl/ptest/tests/data/test1696 /usr/lib/curl/ptest/tests/test610.pl /usr/lib/curl/ptest/tests/data/test1699 /usr/lib/curl/ptest/tests/data/test1698 /usr/lib/curl/ptest/tests/test3500.pl /usr/lib/curl/ptest/tests/data/test2120 /usr/lib/curl/ptest/tests/data/test2121 /usr/lib/curl/ptest/tests/data/test4702 /usr/lib/curl/ptest/tests/data/test2194 /usr/lib/curl/ptest/tests/data/test2968 /usr/lib/curl/ptest/tests/data/test3903 /usr/lib/curl/ptest/tests/data/test3772 /usr/lib/curl/ptest/tests/data/test3773 /usr/lib/curl/ptest/tests/data/test3774 /usr/lib/curl/ptest/tests/data/test2724 /usr/lib/curl/ptest/tests/data/test1726 /usr/lib/curl/ptest/tests/data/test1925 /usr/lib/curl/ptest/tests/data/test1924 /usr/lib/curl
- /ptest/tests/data/test1923 /usr/lib/curl/ptest/tests/data/test2111 /usr/lib/curl/ptest/tests/test307.pl /usr/lib/curl/ptest/tests/data/test3110 /usr/lib/curl/ptest/tests/data/test3111 /usr/lib/curl/ptest/tests/data/test3112 /usr/lib/curl/ptest/tests/data/test2952 /usr/lib/curl/ptest/tests/test3772.pl /usr/lib/curl/ptest/tests/test1013.pl /usr/lib/curl/ptest/tests/data/test4274 /usr/lib/curl/ptest/tests/data/test1737 /usr/lib/curl/ptest/tests/data/test4271 /usr/lib/curl/ptest/tests/data/test4272 /usr/lib/curl/ptest/tests/data/test4273 /usr/lib/curl/ptest/tests/data/test3059 /usr/lib/curl/ptest/tests/data/test2343 /usr/lib/curl/ptest/tests/data/test3980 /usr/lib/curl/ptest/tests/data/test3307 /usr/lib/curl/ptest/tests/data/test1701 /usr/lib/curl/ptest/tests/data/test465 /usr/lib/curl/ptest/tests/test1022.pl /usr/lib/curl/ptest/tests/data/test1949 /usr/lib/curl/ptest/tests/data/test4997 /usr/lib/curl/ptest/tests/data/test2267 /usr/lib/curl/ptest/tests/data/test4999 /usr/lib/curl/ptest/
- tests/data/test4998 /usr/lib/curl/ptest/tests/data/test3042 /usr/lib/curl/ptest/tests/data/test3040 /usr/lib/curl/ptest/tests/data/test3041 /usr/lib/curl/ptest/tests/data/test3990 /usr/lib/curl/ptest/tests/data/test3991 /usr/lib/curl/ptest/tests/data/test1718 /usr/lib/curl/ptest/tests/data/test1719 /usr/lib/curl/ptest/tests/data/test3173 /usr/lib/curl/ptest/tests/data/test3240 /usr/lib/curl/ptest/tests/data/test1717 /usr/lib/curl/ptest/tests/data/test1792 /usr/lib/curl/ptest/tests/data/test2471 /usr/lib/curl/ptest/tests/data/test1817 /usr/lib/curl/ptest/tests/data/test1816 /usr/lib/curl/ptest/tests/data/test2096 /usr/lib/curl/ptest/tests/data/test2155 /usr/lib/curl/ptest/tests/data/test2313 /usr/lib/curl/ptest/tests/data/test2312 /usr/lib/curl/ptest/tests/data/test2642 /usr/lib/curl/ptest/tests/data/test2641 /usr/lib/curl/ptest/tests/data/test2640"
-
---===============2100276942529023349==--
+--===============2247575986918603948==--
