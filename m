@@ -1,193 +1,133 @@
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18492.1796900650106747624
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18685.1796901505157570036
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 03:04:10 -0800
+ Thu, 10 Dec 2026 03:18:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=mtait5/f;
- spf=pass (domain: smile.fr, ip: 209.85.128.45, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso4780075e9.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 03:04:09 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ochX0DBe;
+ spf=pass (domain: gmail.com, ip: 209.85.160.171, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5569551d19dso9309831cf.0
+        for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 03:18:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796901504; cv=none;
+        d=google.com; s=arc-20260327;
+        b=U7KdlDc0g/bv2fo98b3xnK90Q0OirYzwFPwxibzaoo0CMCzVJXSlU2p518t9lImrRz
+         Kgxzs7F4BUxHoCw7qrSibzRUfmewJsMb1RC5TYBk804tx8jxxSIO58aPJvcsl/sTJLq8
+         +1dfvXQBnsaXSIfFrG/wmhmmkzBkED0AuBZd/poDjbla+zLo5kw76FbVkf2RUR1XIray
+         vOkbTZFKcR5E46SPOgnpBb0MIVEn7ifmieOMsWZgVq0GZrfsN9vprq5ZnqiFV3dFQjgs
+         TlZQTLIG6zab2p+bWk8IqZcGicBklVOCrDeHkh47hpUkKnwX6tYGSem1591L3zbvmmw6
+         du/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=bPkxO9en0DgTWg7kWSjiTkBrxgcbcZDDy6wDUwQrhLU=;
+        fh=tkmBYPk+f2dQF6QxGVFnNK2GYneAfESWzhqzI0cbFpI=;
+        b=hwbaQWr+WoLkA745OPXP/iQbzQsWDjNi2v+O2yFHhQhRUaijU28JDLNYc6H8TtpBTC
+         vQsxD6J4+z0X1XVicIlgRDODj76/V/4YzBFalkIZCr6mnuBIF3vUWlU0ErZ1hTqTuYzR
+         ImA/dLZVHSh2otOH6vkhLrHwIo4aIl0MdVbFvysj3jMvxBj9jzGpZE3woNeJGZcae3Kb
+         q2TGETr0nMDNEWauDvWvE5Ku5rtPNIzCM1xcf5f70Ji46qMOxUmp+Ea7qkcXrwEYSrFV
+         KqaXN+qeiXiX8z/KDdQhTklAN1zPGsIkQzp7pv9ZF6ClFc20EERj9E2LAPWJaqVyVmJo
+         OBsg==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796900648; x=1797505448; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Pt1QQ2lXug9R7dE13M3N1FBTBG0nLa2wWZg8tAwbrwo=;
-        b=mtait5/fJQNpDm/L1FyHZPj5eIuruYvyKcnwV9uAaM9XFOtrPXFupxwgAImEj4tlON
-         RsCJzqU00oWKZPcXLF3hUKobldbCByWyisweueoujIDmh1iuOaCT4uh+M4BEg5VdzsWC
-         MuZyJ00Y8nMRKKkpYM458nJ3/LPPFYvY/ruekMoQENpiZFAueme+pT3A2jx8cewFqSOk
-         Fkx+mMwP1tjNNKdK5jBQB8tbTW/PNm3uMCqImgpAzzCG5Wh3jLpx0wvzjXLWpToQQU2M
-         h4hxU0ZuG/OXMFs+xev8dUfGxTpxyH+lDcBsgdb09E9jdm4NVOIpPpw1JzAswDtvVUFk
-         2kcQ==
+        d=gmail.com; s=20260707; t=1796901504; x=1797506304; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bPkxO9en0DgTWg7kWSjiTkBrxgcbcZDDy6wDUwQrhLU=;
+        b=ochX0DBeDbSBrxpZb3LX+MKCnOi5/Uog93rHm7Gsj6fpSy201uppU8L/R4CPcBjmQD
+         n6UysiN9lNVNX4UroOxnAW5/JYWpHMgiSm4zn6d/VEI9JA13LqT4Zt+Qz850XXZVEuEc
+         a+WRawvqAwvPmrxGKidjvrA+NXzZLuJQpVE5WO4aW6PAT7RpIkv2uf6dpdM6rUI7/LAI
+         V4NBF7itJe+YjRnmSrQxIJXAwAUKt0WHURhRFEMUUdYvz4/sCNfWu2irLGIKcdY80IfP
+         PX2qA1E1JNrAXk4GDyVJDLKr6ALpRsygPF9ulzisKPfPoUX7wu3qC3BlmOwiaKbg9ova
+         NRJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796900648; x=1797505448;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pt1QQ2lXug9R7dE13M3N1FBTBG0nLa2wWZg8tAwbrwo=;
-        b=mIAPAOHc+vTvh+dNCp0BqDWwPb9VoutPkFxoF//6zJ8L+OQazHD3SgWXcFI9cKpB+N
-         LcUQlvvshf/FYjmOIJQKtelifVPAReL11AjnibL4BD/6NZvcpBjgEMfTcZ9EO3odq9F6
-         +PfF13ZHGeuNzrDFvj8OxFfY72PfiUhXejd3jxwyEiScVG7LvBbxMjITPFfmlJb1Th5/
-         1Oz5TEcwKTgvYJAZ6OzLaB7ESdcNN5lrKALSuZ892HzAV/KJkjmOBNs4lLrIVQ7mT80d
-         eY6taBuxP5pHono06BlWgFc2j4epPLMBNpmHOYXI77x1/WDNdR3IFomrWA5ngGJPLhRO
-         Macw==
-X-Forwarded-Encrypted: i=1; AL+hErGzR/Y4/E79eQP7lHriYfGkrtCmIVFvaWZ1q0eu/AjsiCpXXSxjlSmQrYmjgarEUu1v7u43HMRrlf0TVrz5O5ScXw==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z+bRuJ88TOHkOr18JtqtF/L9pwS/TJwaFarI/naWEeq/Eop/9vi
-	bik7Zsf0l2Qhe5SVE6NzhTapdJRc6lz2jXF78+01k8cpXc87kBy4Mtz6XHp5q90PsSA=
-X-Gm-Gg: AZFdTZcl/Hncc5TWLh/OLJZfRnGK7pORafPqoO1BGMzvbc44TPhcO8S/W+SiO5YqFLb
-	BgMzX/5FAwfM6IBBY1mKXkRNPKy2Pac/5Qmwxp1FNZral0TLiAZl8ai1GRqRlkQCOyNEZsZCj3d
-	BV+0G7WbecTMNzJypN5+5tCt5+MrQYrBE9bU/YWAOiKM0cSndG9wPUjaiJKBJPke6URUJUQ6g9A
-	faaK41+fNZ+sBcynMLA96bkn22wmQbdLvcfKl+mI23plcrHgmovmVW00YqjaPP9X+NiEfyza72Y
-	cHpePjPjCAxOpTxqOvkNil2NIt4OoiZYTzXQduWoQy9AFoyLvfG3vkRMzKVbyn6TcQvVCSZS/Up
-	VYXCQQCzxGw7hmw/504mcbJ7e3pAcBiDWSP1ULG+VEMQ+rVk5LoXZeYHz0lt2JGcMQ3fpfdfhjW
-	T7YfI6Njshn76gGSMRERtHzrR25NMNTnuqD9e62rjtGxtIDhEL6heSgtKcLw9LLQQvQwMVC1A+k
-	8Bx/jvXbil3TLi6P9GoqGPSwTMv1DBGuJSZraCyYj2Szb7exHHJVUkRDU1GYcs6WZk+8NUyscYK
-	zpxZbFesVZ91m2z3hv8bmAKkB7Bm2d8rTCAkU5zp/bKgGm6NBd1Z79VNrzzYPQpM7WuJ9fiM93C
-	clax9UJVGmuv/EXju
-X-Received: by 2002:a05:600c:1daa:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc1aec999cmr34487225e9.20.1796900648314;
-        Thu, 10 Dec 2026 03:04:08 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1be4dd2esm47737325e9.10.2026.12.10.03.04.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 03:04:07 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 12:04:07 +0100
-Message-Id: <DNH049K0HGLW.24YG7ZUTLKA1R@smile.fr>
-Subject: Re: [OE-core][wrynose][PATCH 00/12] curl: Security fixes
-From: "Yoann Congal" <yoann.congal@smile.fr>
-To: "Yoann Congal" <yoann.congal@smile.fr>, <dkelaiya@cisco.com>,
- <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.20.0
-References: <20261104073627.302002-1-dkelaiya@cisco.com>
- <DMW79VTU7UZH.9OJQQU5DBTZL@smile.fr>
-In-Reply-To: <DMW79VTU7UZH.9OJQQU5DBTZL@smile.fr>
+        d=1e100.net; s=20260707; t=1796901504; x=1797506304;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bPkxO9en0DgTWg7kWSjiTkBrxgcbcZDDy6wDUwQrhLU=;
+        b=1LDm4Svr1cTYzL37sPqrTsG0uReBqXBgSZS+GAZTZXn3kx/f/OW/eGSkYlnEs9qW14
+         sQHp1GUJ0hgWO3a2xdnyST30PllB7G7h64v/80O1sw8UhhLm2r4H+6XVS0/Wk3t2CYgo
+         OBnhNQreEealD/VLKm0X17ZkehEy00WXR8pOJ4hzB+eHvW0lQcytkbX1vivFmsLThHOa
+         xqrw4ddkcSpt/bOyjsDG1n6UWoR3XsK5pWIqH7Hw7HUDOMfZYXbMs/DL6tUoj60Lw5DC
+         WCsR7lViw1ZsuHp9IRLCOUU+MUtVHWhhPHt4FgruBeqbcrMA1R3NoZzGArRUeJz8Ufm1
+         dJrw==
+X-Gm-Message-State: APuU4Z/7+wCP68tBuG9NlhRKaJJYFgMQB9uWnewQWZtEJHzpna9OY9ya
+	XYciIbFnGbIexsu0apUBces8hizOiBfT3QHRTRYjq+U9kzZa7buXhNdal4rsOZavl3AsA3fONx9
+	lur5Kff0Mc2KYzA8vDFUsmydtp9gZeI0=
+X-Gm-Gg: AZFdTZcek5CfIm7bE6VdFxsJLZg5ABefh4H2ecvQ+hTxg5/s9SrTBW6GcLenroSGSRT
+	cg4uJd+UnU2v1LtDFpGfbmwbV87w/bh6SQ7EwyHqPMsa+TyrAAoU4MUV4mXnrvN3Dxvy7AgefbU
+	wQkN24Shk/sYOlFNrYxfjHRyGz1uyCmEDENd2VZmqv51mNB7Y29KujULUKsnvip4J0NGHm3wzJO
+	Zit2SVztev6qFm1eKgZOQ7A71E9LcRnc9kNVMlzUKb91kq/535s5EWP9Z7OL73KuUw2rR8Z9TTU
+	4/wE6eK4aHhBS28wk7JpdstHvQLzFdPlTg6d0Oxzu9XM7LolMzR5cULpUa3lRTdmSl5tk2Jp4hw
+	jhTUXQ7Kav1eON+969Ud9s5SmACd9coArGsitTgq9Bk71NT3X/T6oMpz4eskpfHlikz9Yvakr
+X-Received: by 2002:a05:622a:5908:b0:55d:3367:edcd with SMTP id
+ d75a77b69052e-55e8aa2922dmr34831971cf.20.1796901504032; Thu, 10 Dec 2026
+ 03:18:24 -0800 (PST)
+MIME-Version: 1.0
+References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
+ <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
+In-Reply-To: <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Thu, 10 Dec 2026 12:18:11 +0100
+X-Gm-Features: Aa3M54rsBRqcDeMtNkSfQAatB7lG_cUTSHEEtptGKiTakqc8LtER-eXFO1xvDOo
+Message-ID: <CANNYZj8v_+2kD44JgULOCWX9yHcyME+=qMRxFV=RZMO=ct_OfQ@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
+ support v1 Cargo.lock format
+To: m.felsch@pengutronix.de
+Cc: openembedded-core@lists.openembedded.org, peter.kjellerstedt@axis.com, 
+	paul@pbarker.dev, antoine.lubineau@tld-robotics.com, yocto@pengutronix.de
+Content-Type: multipart/alternative; boundary="000000000000d83254066245bb27"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:04:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252501
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:18:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252502
 
-On Mon Nov 16, 2026 at 1:14 AM CET, Yoann Congal wrote:
-> On Wed Nov 4, 2026 at 8:36 AM CET, Darsh Kelaiya -X (dkelaiya - E INFOCHI=
-PS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
->> From: Darsh Kelaiya <dkelaiya@cisco.com>
->>
->> Backport eleven security fixes to curl 8.19.0 on Wrynose and add
->> a configuration-dependent status for CVE-2026-19931.
->>
->> This series applies on top of my submitted five-patch curl v2
->> series, "curl: backport security fixes" [1]. Apply all five patches
->> from that series first.
->>
->> The source fixes address proxy authentication, AWS SigV4 reset,
->> HSTS imports, control-response processing, cookie-jar loading,
->> GnuTLS sends, IMAP APPEND, TFTP direction checks, hashed known_hosts
->> matching and HTTP/2 push-handle share ownership.
->>
->> The CVE-2026-92386 backport includes the upstream correction for
->> serialized cookie-jar record limits. The CVE-2026-87865 backport
->> includes the follow-up that avoids repeated known_hosts scans.
->>
->> The CVE-2026-18924 fix replaces the earlier Wrynose submission [2]
->> that failed compilation in the pull review [3]. It uses the available
->> curl_easy_setopt() share setter with a CURLSH * cast instead of
->> Curl_share_easy_link().
->>
->> For CVE-2026-19931, record not-applicable-config if either krb5 or
->> negotiate-auth is absent from PACKAGECONFIG. Builds enabling both
->> options retain unpatched status pending a source backport.
->>
->> [1] https://lists.openembedded.org/g/openembedded-core/message/248493
->> [2] https://lists.openembedded.org/g/openembedded-core/message/245495
->> [3] https://lists.openembedded.org/g/openembedded-core/message/246648
->>
->> Darsh Kelaiya (12):
->>   curl: fix CVE-2026-86414
->>   curl: fix CVE-2026-86409
->>   curl: fix CVE-2026-87862
->>   curl: fix CVE-2026-92387
->>   curl: fix CVE-2026-86412
->>   curl: fix CVE-2026-92386
->>   curl: fix CVE-2026-107928
->>   curl: fix CVE-2026-87864
->>   curl: fix CVE-2026-92389
->>   curl: fix CVE-2026-87865
->>   curl: set CVE_STATUS for CVE-2026-19931
->>   curl: fix CVE-2026-18924
->>
->>  .../curl/curl/CVE-2026-107928.patch           |  40 ++++
->>  .../curl/curl/CVE-2026-18924.patch            |  57 +++++
->>  .../curl/curl/CVE-2026-86409.patch            |  88 +++++++
->>  .../curl/curl/CVE-2026-86412.patch            |  34 +++
->>  .../curl/curl/CVE-2026-86414.patch            | 155 ++++++++++++
->>  .../curl/curl/CVE-2026-87862.patch            | 147 ++++++++++++
->>  .../curl/curl/CVE-2026-87864.patch            |  55 +++++
->>  .../curl/curl/CVE-2026-87865_p1.patch         | 225 ++++++++++++++++++
->>  .../curl/curl/CVE-2026-87865_p2.patch         |  89 +++++++
->>  .../curl/curl/CVE-2026-92386_p1.patch         |  33 +++
->>  .../curl/curl/CVE-2026-92386_p2.patch         | 146 ++++++++++++
->>  .../curl/curl/CVE-2026-92387.patch            |  43 ++++
->>  .../curl/curl/CVE-2026-92389.patch            |  56 +++++
->>  meta/recipes-support/curl/curl_8.19.0.bb      |  16 ++
->>  14 files changed, 1184 insertions(+)
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-107928.patch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-18924.patch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-86409.patch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-86412.patch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-86414.patch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-87862.patch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-87864.patch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-87865_p1.pat=
-ch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-87865_p2.pat=
-ch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-92386_p1.pat=
-ch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-92386_p2.pat=
-ch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-92387.patch
->>  create mode 100644 meta/recipes-support/curl/curl/CVE-2026-92389.patch
->
-> Hello,
->
-> I think there are a few issues with this series:
-> - patches 01, 03-07, 10/12 are needed for blacksail but no backport was
->   sent for them (I don't think the curl upgrade master did is OK for
->   stable)
-> - 8/12 is a duplicate of an earlier patch=20
->   https://patchwork.yoctoproject.org/project/oe-core/patch/20261030085350=
-.13089-1-adarsh.jagadish.kamini@est.tech/
-> - 9/12 is a duplicate of an earlier patch=20
->   https://patchwork.yoctoproject.org/project/oe-core/patch/20261030095124=
-.32916-1-adarsh.jagadish.kamini@est.tech/
-> - for both I plan to continue with the earlier patch, please
->   review/compare it with yours to spot issues.
-> - I took 02, 11, 12/12 patches into my review series.
->
-> Please shout if you disagree with the above
->
-> For reference, patch number <-> CVE:
->  [wrynose,01/12] curl: fix CVE-2026-86414
->  [wrynose,02/12] curl: fix CVE-2026-86409
->  [wrynose,03/12] curl: fix CVE-2026-87862
->  [wrynose,04/12] curl: fix CVE-2026-92387
->  [wrynose,05/12] curl: fix CVE-2026-86412
->  [wrynose,06/12] curl: fix CVE-2026-92386
->  [wrynose,07/12] curl: fix CVE-2026-107928
->  [wrynose,08/12] curl: fix CVE-2026-87864
->  [wrynose,09/12] curl: fix CVE-2026-92389
->  [wrynose,10/12] curl: fix CVE-2026-87865
->  [wrynose,11/12] curl: set CVE_STATUS for CVE-2026-19931
->  [wrynose,12/12] curl: fix CVE-2026-18924=20
+--000000000000d83254066245bb27
+Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+On Tue, 1 Dec 2026 at 17:21, Marco Felsch via openembedded-core <m.felsch=
+pengutronix.de@lists.openembedded.org> wrote:
 
-I will now drop the unmerged part of this series. Please send a new
-*rebased* submission if the above situation changes.
+> Cargo.lock files in the old v1 format don't store a checksum per
+> [[package]] but collect them in the [metadata] table as
+> "checksum <name> <version> (<source>)" = "<sha256>". do_update_crates
+> only read the per-package field, so it emitted crate:// entries without
+> SRC_URI[...sha256sum] for such lockfiles. Fall back to the [metadata]
+> checksums and skip "<none>" entries used for e.g. git sources.
 
-Regards,
---=20
-Yoann Congal
-Smile ECS
 
+v2 format was introduced (and made default) almost 7 years ago:
+https://blog.rust-lang.org/2020/01/30/Rust-1.41.0/#less-conflict-prone-cargo-lock-format
+
+Is there some archaic software you have to maintain? Is it built with some
+equally old yocto release? In other words, what prompted writing this patch?
+
+Alex
+
+--000000000000d83254066245bb27
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
+=3D"ltr" class=3D"gmail_attr">On Tue, 1 Dec 2026 at 17:21, Marco Felsch via=
+ openembedded-core &lt;m.felsch=3D<a href=3D"mailto:pengutronix.de@lists.op=
+enembedded.org">pengutronix.de@lists.openembedded.org</a>&gt; wrote:<br></d=
+iv><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bord=
+er-left:1px solid rgb(204,204,204);padding-left:1ex">Cargo.lock files in th=
+e old v1 format don&#39;t store a checksum per<br>
+[[package]] but collect them in the [metadata] table as<br>
+&quot;checksum &lt;name&gt; &lt;version&gt; (&lt;source&gt;)&quot; =3D &quo=
+t;&lt;sha256&gt;&quot;. do_update_crates<br>
+only read the per-package field, so it emitted crate:// entries without<br>
+SRC_URI[...sha256sum] for such lockfiles. Fall back to the [metadata]<br>
+checksums and skip &quot;&lt;none&gt;&quot; entries used for e.g. git sourc=
+es.</blockquote><div><br></div><div>v2 format was introduced (and made defa=
+ult) almost 7 years ago:</div><div><a href=3D"https://blog.rust-lang.org/20=
+20/01/30/Rust-1.41.0/#less-conflict-prone-cargo-lock-format">https://blog.r=
+ust-lang.org/2020/01/30/Rust-1.41.0/#less-conflict-prone-cargo-lock-format<=
+/a></div><div><br></div><div>Is there some archaic software you have to mai=
+ntain? Is it built with some equally old yocto release? In other words, wha=
+t prompted writing this patch?</div><div><br></div><div>Alex</div><div><br>=
+</div><div>=C2=A0</div></div></div>
+
+--000000000000d83254066245bb27--
