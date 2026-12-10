@@ -1,70 +1,70 @@
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.21783.1796912322503403289
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.21649.1796912322738302133
  for <openembedded-core@lists.openembedded.org>;
  Thu, 10 Dec 2026 06:18:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=n98TVhMD;
- spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=FzFZfCSO;
+ spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 77C5F629AE;
-	Thu, 10 Dec 2026 14:18:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7DADC45AC2;
+	Thu, 10 Dec 2026 14:18:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796912321;
-	b=IoppwX1CY3+FtLauF7ln+NZj4D8O1/0tYLj15tkJA0t8WyJxt9dNKGcbWnfjBtAky7rI
-	 5pif41AC3HXnOzqi7aDeqpNYH0etAlkH8Lf8l7ipaTL4rL4ot63gR76CEMDBjhz1Ks5qq
-	 HipzNSKVNcdOEq9pItgfhux2dIxeAVGi0jlCgRvgV7JkuDG1I6DFe9RhTFdmDEjdXcHrs
-	 sNrp8Nrpl0oEeDSggX9h3+zsx4s2cOrny6XyabtImUMZAdPQR7X7x5ZYkuKs5VIZWklCC
-	 zrd6IiZ/kFutVlcD6YAvWVk1cmlryS2BatnwCYOfRQL3QGJ/b8LSZB1OFwfJacWye4w==
+	t=1796912322;
+	b=xURI+YpQ5k+VpdOsZSKB1M4n0+FNMGTZFitydVR+Vl0cVn9awNExQGwxUiffCazHcg2a
+	 Rxoop4dbAs4iycdGwB5QGgr7Pl2EtCd/TUirwV6JRfQ+PNqz9E26NH+UCWmYkAEr0BTw1
+	 xyu01YH9PcuRpgmjrxOPQJ8Si+OwaGa6qBxKoWOA5KypI35PuP1oJ5km9l2H9texdz6n8
+	 fSiZbtfNH+KMnCZ12rVlR/CIA3Fc+pQraiIrErRcW1gvTQsr/Levy7TgVJrV8p9gEOBE7
+	 SUThrpW7KiXGFDT43HwBKbAfaYnHdiW9txgu4BnWSZEz39TvB+ZqBG7ZF5rX40RFpzw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796912321;
+	c=relaxed/relaxed; t=1796912322;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2WZOtYxSzvFMrJXQDjSWVQvheSGtADDqs2CtCdoeBHM=;
-	b=0NOVgP2r2/K9c20fNNiI+ORuR2U3cxdtAkzcWbq/MM4cH8VOcKqq/xSDNlwahjcDp+O8
-	 jDI/cbMjUbiU8jwyu3KyFnSooGMtyN5BXlzkxrlWOiiivyE2jqdQ8kr0toKA51gUIgV7a
-	 93ocWtdnqKJekiMDL8VvV+wTA4EKcB+0M4KuQ37oFg+sg4onv1LF19gmGE+F9ZjylXqZA
-	 7oX3CzSoTvaDFPNa/uA1Tj7aKq/uAYj0KOsfPc0D0espmOpiiVGkopIS0q5Nl4aQ/H26v
-	 urp6AsK97rEzTglm2TsjSPPVmyv2uUIlHseUMc/5v+T/f9QN6cX1cqZTy/bnTGQMkpg==
+	bh=qkdOM4T4jQRn4x0e+cGPI2f8PRKnRMWVA4kbLlUySQg=;
+	b=OSadqgLVTyVvHmf8OARd0r5AMYrA7lFW1Hckm5LaGn+dmp06y1AFTub0xv4pf7vHtYon
+	 O03vNJiGENPzBwZffpb88NkW+I1lLZzu68kIKVyjZi62+5KBj/E5CdJLEQc0lhH/EbuQT
+	 QAiBY+sE8gyn4lUUiZ6K7dGgB9Ugyrgl/pC2GQ+rgW36r8588A+8wBlzpDIeiHEwokNoL
+	 riOThU/VAdEBZqmMrkXV+IxKVYXS8JIJ8/wdsArVZk98NRI3NZhKza0anI6V75V47ei3s
+	 cqx+s/n+JjkNtjVHJ9tz4rXraE96hYENcAUs3myI942BdYdOfsP42HzpEcEcaccSNMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 41EEF1F00A06;
-	Thu, 10 Dec 2026 14:18:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0BA261F00A12;
+	Thu, 10 Dec 2026 14:18:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912321;
-	bh=2WZOtYxSzvFMrJXQDjSWVQvheSGtADDqs2CtCdoeBHM=;
+	s=k20260515; t=1796912322;
+	bh=qkdOM4T4jQRn4x0e+cGPI2f8PRKnRMWVA4kbLlUySQg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n98TVhMDVuV51jzkJczJhsu25KgTbTDTmjWHhrNoXhZP0yOwzPPnb+Gnbd5NzerfK
-	 VyxAEcIgGbDq471jw8kABuCLuF2WWYv6x0SzWTO17e7McFDFKrt8gsf8Bp+UsbRuH7
-	 v38lYyZ+aLJxlbGoniuSToAn8c5Rfdll2Zo9L3sYGpV7G4CLLmR49GPSJ8ZCeulFpF
-	 T2YHfGF3BlaLH0N2IETxMETc45Mblg80ESxR6BbNMZMuWlUvCxjWXwxQ1BqvUdEGzN
-	 V6QLF5xzAFeSnM6Zi3q1d5/R31ZRkPwxj2d0PNjAherXdWNVgJwtnb2TiyF8Wh/hPa
-	 4FjBKUn7W7gIQ==
+	b=FzFZfCSOhE1eGuGqH5ZXLqvHWPhudRV9GSRFOQtUmKMtWPHPekUOmvB7zI2wZawYo
+	 aqMMFMUF5Qd2omQy73xLOKaToxp/VANcOCAEaJ8/yTWxoIfjklhh6UWQvFMD752CCD
+	 +y2aKv5NgmXV09Xp6jVgVKxLkhysceEok6xFPpZKoSN55Yr5/0fche8k4/kD49ojJF
+	 jOvxvC/Gb5WSpV85hkJoq130SjLP5aYHy9LL8Y+k+kt1WBSYldufxSChu5ReoznkQt
+	 wCnzuAhOiKgdKKo1jqysbFjcXfOCeOPnA9K1995mBon/b35HnmGJp4X8B2U8K0yUKq
+	 ZcYeJ9ko4PzCg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C3FAD520CC;
-	Thu, 10 Dec 2026 14:18:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 86601520DF;
+	Thu, 10 Dec 2026 14:18:40 +0000 (UTC)
 From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Thu, 10 Dec 2026 14:18:32 +0000
-Subject: [scarthgap][PATCH 2/7] busybox: fix CVE-2026-88832
+Date: Thu, 10 Dec 2026 14:18:36 +0000
+Subject: [scarthgap][PATCH 6/7] busybox: fix CVE-2026-124742
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-busybox-cves-v1-2-22abfadcb8f6@ericsson.com>
+Message-Id: <20261210-busybox-cves-v1-6-22abfadcb8f6@ericsson.com>
 References: <20261210-busybox-cves-v1-0-22abfadcb8f6@ericsson.com>
 In-Reply-To: <20261210-busybox-cves-v1-0-22abfadcb8f6@ericsson.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Daniel Turull <daniel.turull@ericsson.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912318; l=3725;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912318; l=8489;
  i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=SGpls/UMXuJFySdaU/3eb/A6c++46PNh3ZFeFhS/gZA=;
- b=yfj5WJZtqUOeMMvS2as093jMzvFKLGhhBPdmOWbrHUHYA+bQLNDAt4WYR0sew8n+T2bG+SIfH
- WcgtDYPrMRiDWKy7ibFm1WWSA05V12ssKY4Di5GDYg+01658XsWylEo
+ bh=wzJAz3GXYmSqOnttP00KGZjag6rnsMgeV4w8GfuSQQs=;
+ b=b7iAxP7OOZGKj6CqAZKvl3hl44MLbm1ygH4bda3bSuYpIYiZhIyb3xb2ksP9AFhS2XWg/0BUp
+ zTGvOA6diSyAEWjGewLonhwaF4yQOQZnkAXdEQBUJJ+waWs8A60AstD
 X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
  pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
 X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
@@ -74,17 +74,19 @@ Reply-To: daniel.turull@ericsson.com
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 14:18:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252540
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252541
 
 From: Daniel Turull <daniel.turull@ericsson.com>
 
-Backport patch to fix CVE-2026-88832.
+Backport patch to fix CVE-2026-124742.
 
 References:
-  https://nvd.nist.gov/vuln/detail/CVE-2026-88832
+  https://nvd.nist.gov/vuln/detail/CVE-2026-124742
+  https://www.cve.org/CVERecord?id=CVE-2026-124742
+  https://osv.dev/list?q=CVE-2026-124742
 
 Upstream fix:
-  https://github.com/vda-linux/busybox_mirror/commit/9073c1d15c9953c6f1e39145815fc5dccfa6081c
+  https://github.com/vda-linux/busybox_mirror/commit/b7c89c4 [nvd]
 
 Tested with ptest:
 Before: PASSED: 622, FAILED: 0, SKIPPED: 90, ABORTED: 0
@@ -92,77 +94,197 @@ After: PASSED: 622, FAILED: 0, SKIPPED: 90, ABORTED: 0
 
 Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
- .../busybox/busybox/CVE-2026-88832.patch           | 52 ++++++++++++++++++++++
- meta/recipes-core/busybox/busybox_1.36.1.bb        |  1 +
- 2 files changed, 53 insertions(+)
+ .../busybox/busybox/CVE-2026-124742.patch          | 172 +++++++++++++++++++++
+ meta/recipes-core/busybox/busybox_1.36.1.bb        |   1 +
+ 2 files changed, 173 insertions(+)
 
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88832.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88832.patch
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-124742.patch b/meta/recipes-core/busybox/busybox/CVE-2026-124742.patch
 new file mode 100644
-index 0000000000..1826f30087
+index 0000000000..03c3bdc015
 --- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/CVE-2026-88832.patch
-@@ -0,0 +1,52 @@
-+From 2f1c5f22e8fb5298446eeb1777590295763a7716 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-124742.patch
+@@ -0,0 +1,172 @@
++From d237a6db106f3cbe56223e65a7d90561c6c2d683 Mon Sep 17 00:00:00 2001
 +From: Denys Vlasenko <vda.linux@googlemail.com>
-+Date: Mon, 21 Sep 2026 05:34:19 +0200
-+Subject: [PATCH] volume_id/romfs: limit the maximum size of label to
-+ VOLUME_ID_LABEL_SIZE
++Date: Sun, 8 Nov 2026 18:25:22 +0100
++Subject: [PATCH] volume_id/fat: prevent possible division by zero and crash
 +
 +function                                             old     new   delta
-+volume_id_set_label_string                            71      81     +10
-+volume_id_probe_romfs                                 94      97      +3
-+------------------------------------------------------------------------------
-+(add/remove: 0/0 grow/shrink: 2/0 up/down: 13/0)               Total: 13 bytes
++volume_id_probe_vfat                                 830     841     +11
 +
 +Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
 +
-+CVE: CVE-2026-88832
-+Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/9073c1d15c9953c6f1e39145815fc5dccfa6081c]
++CVE: CVE-2026-124742
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/b7c89c4]
 +Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 +---
-+ util-linux/volume_id/romfs.c | 4 ++--
-+ util-linux/volume_id/util.c  | 4 ++++
-+ 2 files changed, 6 insertions(+), 2 deletions(-)
++ util-linux/volume_id/fat.c | 91 +++++++++++++++++++-------------------
++ 1 file changed, 46 insertions(+), 45 deletions(-)
 +
-+diff --git a/util-linux/volume_id/romfs.c b/util-linux/volume_id/romfs.c
-+index bd74fda8d..475144c43 100644
-+--- a/util-linux/volume_id/romfs.c
-++++ b/util-linux/volume_id/romfs.c
-+@@ -44,8 +44,8 @@ int FAST_FUNC volume_id_probe_romfs(struct volume_id *id /*,uint64_t off*/)
-+ 	if (rfs == NULL)
++diff --git a/util-linux/volume_id/fat.c b/util-linux/volume_id/fat.c
++index fe3750880..176d33655 100644
++--- a/util-linux/volume_id/fat.c
+++++ b/util-linux/volume_id/fat.c
++@@ -39,41 +39,43 @@
++ 
++ struct vfat_super_block {
++ 	uint8_t		boot_jump[3];
++-	uint8_t		sysid[8];
++-	uint16_t	sector_size_bytes;
++-	uint8_t		sectors_per_cluster;
++-	uint16_t	reserved_sct;
++-	uint8_t		fats;
++-	uint16_t	dir_entries;
++-	uint16_t	sectors;
++-	uint8_t		media;
++-	uint16_t	fat_length;
++-	uint16_t	secs_track;
++-	uint16_t	heads;
++-	uint32_t	hidden;
++-	uint32_t	total_sect;
+++	uint8_t		sysid[8];            /* 003 name - can be used to special case partition manager volumes */
+++	uint16_t	sector_size_bytes;   /* 00b bytes per logical sector */
+++	uint8_t		sectors_per_cluster; /* 00d sectors/cluster */
+++	uint16_t	reserved_sct;        /* 00e reserved sectors (sector offset of 1st FAT relative to volume start) */
+++	uint8_t		fats;                /* 010 number of FATs */
+++	uint16_t	dir_entries;         /* 011 root directory entries */
+++	uint16_t	sectors;             /* 013 volume size in sectors */
+++	uint8_t		media;               /* 015 media code */
+++	uint16_t	fat_length;          /* 016 sectors/FAT, must be 0 for FAT32 */
+++	uint16_t	secs_track;          /* 018 sectors per track */
+++	uint16_t	heads;               /* 01a number of heads */
+++	uint32_t	hidden;              /* 01c hidden sectors (sector offset of volume within physical disk) */
+++	uint32_t	total_sect;          /* 020 volume size in sectors (if sectors == 0 at offset 013) */
++ 	union {
++ 		struct fat_super_block {
++-			uint8_t		unknown[3];
++-			uint8_t		serno[4];
++-			uint8_t		label[11];
++-			uint8_t		magic[8];
+++			uint8_t		unknown[3];      /* 024 drive number,flags,ext_boot_sign(0x28/0x29)*/
+++			uint8_t		serno[4];        /* 027 volume serial number */
+++			uint8_t		label[11];       /* 02b volume label (exists if ext_boot_sign=0x29) */
+++			uint8_t		magic[8];        /* 036 typically "FATnn" (exists if ext_boot_sign=0x29) */
++ 			uint8_t		dummy2[192];
++ 			uint8_t		pmagic[2];
++ 		} PACKED fat;
++ 		struct fat32_super_block {
++-			uint32_t	fat32_length;
++-			uint16_t	flags;
++-			uint8_t		version[2];
++-			uint32_t	root_cluster;
++-			uint16_t	insfo_sector;
++-			uint16_t	backup_boot;
++-			uint16_t	reserved2[6];
++-			uint8_t		unknown[3];
++-			uint8_t		serno[4];
++-			uint8_t		label[11];
++-			uint8_t		magic[8];
++-			uint8_t		dummy2[164];
+++			uint32_t	fat32_length;    /* 024 sectors/FAT */
+++			uint16_t	flags;           /* 028 bit 8: fat mirroring, low 4: active fat */
+++			uint8_t		version[2];      /* 02a major, minor filesystem version (I see 0,0) */
+++			uint32_t	root_cluster;    /* 02c first cluster in root directory */
+++			uint16_t	insfo_sector;    /* 030 filesystem info sector (usually 1) */
+++			uint16_t	backup_boot;     /* 032 backup boot sector (usually 6) */
+++			uint16_t	reserved2[6];    /* 034 unused */
+++			uint8_t		drive_number;    /* 040 BIOS drive number */
+++			uint8_t		reserved3;       /* 041 unused */
+++			uint8_t		ext_boot_sign;   /* 042 0x29 if fields below exist (DOS 3.3+) */
+++			uint8_t		serno[4];        /* 043 volume serial number */
+++			uint8_t		label[11];       /* 047 volume label */
+++			uint8_t		magic[8];        /* 052 typically "FATnn" */
+++			uint8_t		dummy2[164];     /* 05a */
++ 			uint8_t		pmagic[2];
++ 		} PACKED fat32;
++ 	} PACKED type;
++@@ -152,24 +154,27 @@ int FAST_FUNC volume_id_probe_vfat(struct volume_id *id /*,uint64_t fat_partitio
++ 	if (vs == NULL)
 + 		return -1;
 + 
-+-	if (memcmp(rfs->magic, "-rom1fs-", 4) == 0) {
-+-		size_t len = strlen((char *)rfs->name);
-++	if (memcmp(rfs->magic, "-rom1fs-", 8) == 0) {
-++		size_t len = strnlen((char *)rfs->name, VOLUME_ID_LABEL_SIZE);
-+ 
-+ 		if (len) {
-+ //			volume_id_set_label_raw(id, rfs->name, len);
-+diff --git a/util-linux/volume_id/util.c b/util-linux/volume_id/util.c
-+index 061545fde..ce86d831d 100644
-+--- a/util-linux/volume_id/util.c
-++++ b/util-linux/volume_id/util.c
-+@@ -116,6 +116,10 @@ void volume_id_set_label_string(struct volume_id *id, const uint8_t *buf, size_t
-+ {
-+ 	unsigned i;
-+ 
-++	/* Do not overflow label[VOLUME_ID_LABEL_SIZE+1] */
-++	if (count > VOLUME_ID_LABEL_SIZE)
-++		count = VOLUME_ID_LABEL_SIZE;
+++	/* cluster size check */
+++	if (vs->sectors_per_cluster == 0
+++	 || (vs->sectors_per_cluster & (vs->sectors_per_cluster-1))
+++	) {
+++		return -1;
+++	}
+++	/* ^^^ ensuring nonzero _before_ "goto valid"s below, or else DIV/0 later */
 ++
-+ 	memcpy(id->label, buf, count);
++ 	/* believe only that's fat, don't trust the version
++ 	 * the cluster_count will tell us
++ 	 */
++ 	if (memcmp(vs->sysid, "NTFS", 4) == 0)
++ 		return -1;
++-
++ 	if (memcmp(vs->type.fat32.magic, "MSWIN", 5) == 0)
++ 		goto valid;
++-
++ 	if (memcmp(vs->type.fat32.magic, "FAT32   ", 8) == 0)
++ 		goto valid;
++-
++ 	if (memcmp(vs->type.fat.magic, "FAT16   ", 8) == 0)
++ 		goto valid;
++-
++ 	if (memcmp(vs->type.fat.magic, "MSDOS", 5) == 0)
++ 		goto valid;
++-
++ 	if (memcmp(vs->type.fat.magic, "FAT12   ", 8) == 0)
++ 		goto valid;
 + 
-+ 	/* remove trailing whitespace */
++@@ -184,23 +189,15 @@ int FAST_FUNC volume_id_probe_vfat(struct volume_id *id /*,uint64_t fat_partitio
++ 	) {
++ 		return -1;
++ 	}
++-
+++//TODO: the above check is bogus, FAT partitions are not required to contain boot code
++ 	/* heads check */
++ 	if (vs->heads == 0)
++ 		return -1;
++-
++-	/* cluster size check */
++-	if (vs->sectors_per_cluster == 0
++-	 || (vs->sectors_per_cluster & (vs->sectors_per_cluster-1))
++-	) {
++-		return -1;
++-	}
++-
+++//TODO: the heads value is meaningless (and unused) on most modern storage
++ 	/* media check */
++ 	if (vs->media < 0xf8 && vs->media != 0xf0)
++ 		return -1;
++-
++-	/* fat count*/
+++	/* fat count */
++ 	if (vs->fats != 2)
++ 		return -1;
++ 
++@@ -227,6 +224,7 @@ int FAST_FUNC volume_id_probe_vfat(struct volume_id *id /*,uint64_t fat_partitio
++ 	fat_size_sct = le16_to_cpu(vs->fat_length);
++ 	if (fat_size_sct == 0)
++ 		fat_size_sct = le32_to_cpu(vs->type.fat32.fat32_length);
+++//TODO: zero here means it's not a FAT volume (FAT table can't have zero sectors). > 0x7fffffff bogus too
++ 	fat_size_sct *= vs->fats;
++ 	dbg("fat_size_sct 0x%x", fat_size_sct);
++ 
++@@ -250,6 +248,9 @@ int FAST_FUNC volume_id_probe_vfat(struct volume_id *id /*,uint64_t fat_partitio
++ 	if (cluster_count > FAT16_MAX)
++ 		goto fat32;
++ 
+++//TODO: check "dir_entries != 0"? It can't be zero for FAT12/16
+++//TODO: check "vs->fat_length != 0"? FAT12/16 must use this 16-bit field for FAT sector count, only FAT32 can fall back to vs->type.fat32.fat32_length
+++
++ 	/* the label may be an attribute in the root directory */
++ 	root_start_off = (reserved_sct + fat_size_sct) * sector_size_bytes;
++ 	dbg("root dir start 0x%llx", (unsigned long long) root_start_off);
 diff --git a/meta/recipes-core/busybox/busybox_1.36.1.bb b/meta/recipes-core/busybox/busybox_1.36.1.bb
-index 93ce455241..7a7d9ffc3f 100644
+index bc50b23a90..8ec7432372 100644
 --- a/meta/recipes-core/busybox/busybox_1.36.1.bb
 +++ b/meta/recipes-core/busybox/busybox_1.36.1.bb
-@@ -69,6 +69,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://CVE-2026-38754.patch \
-            file://CVE-2024-58251.patch \
-            file://CVE-2026-88830.patch \
-+           file://CVE-2026-88832.patch \
+@@ -73,6 +73,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
+            file://CVE-2026-88839.patch \
+            file://CVE-2026-88831.patch \
+            file://CVE-2026-108119.patch \
++           file://CVE-2026-124742.patch \
             "
  SRC_URI:append:libc-musl = " file://musl.cfg "
  # TODO http://lists.busybox.net/pipermail/busybox/2023-January/090078.html
