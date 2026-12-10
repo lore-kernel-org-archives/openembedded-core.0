@@ -1,123 +1,137 @@
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20199.1796907780027218891
+Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.20877.1796910111528266819
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 05:03:00 -0800
+ Thu, 10 Dec 2026 05:41:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=A8iUUaae;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=sILgmb9r;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.146, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 16CEEEC011D
-	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 08:02:59 -0500 (EST)
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=FnH8YECg;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=MRY5CwKR;
+ spf=pass (domain: pbarker.dev, ip: 103.168.172.153, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 683361400238
+	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 08:41:50 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 08:02:59 -0500
+  by phl-compute-05.internal (MEProxy); Thu, 10 Dec 2026 08:41:50 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796907779;
-	 x=1796994179; bh=RUES9CWC1NhNM+Pa3l08OkCrBtwurpF3U41cqPJBrQg=; b=
-	A8iUUaaeWeyUroh99mxD1MFvUKUic/avEERZ/0BQPkU0d2EW68e9C431x9iWicdW
-	Ky8pQPSJlLT7xQlyTt9oXVcQDLGcJ96PZJMV6vd8xxT/8I+1mV2NY3ziKSgfHycO
-	Jb2usubv1pAHIvh3lmjbZgnp0Ymo/JpnZGslg7iY0LX+xS0rjc24b+0zPnlJ76BP
-	S3G82Q3VtAnE2OnSS8d1xSuW+DQG8CW2sH3cWB3+VSTppTkGQEQK1VqF+xdNvaBV
-	yZd6RuMSuaxvhcW1krqzJQ5zq3yQkK/m3DwA+BY4BHlHD3mHz4tsn+Hl8CDl9XzW
-	tyTb4uBIWu0+Wdyr7U1FaA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
+	cc:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796907779; x=
-	1796994179; bh=RUES9CWC1NhNM+Pa3l08OkCrBtwurpF3U41cqPJBrQg=; b=s
-	ILgmb9ry4Lqm888IGEUDaW2FbEjXjazFmK5YSo/XyS9tk1zW24vt4XGkSRGwpcql
-	owxim53AWySKrFRH5be7EyHgonw9YAkfnYcUiDQ7y9ipAWRIEJuSuF9HAfyMo8lJ
-	BC5AN7TOxfQCbp+K3CYzfJwwLohi55WIP/JCbyq9oCeq0huTgVYLjhpAldBDPel6
-	QMOkCvkEyAN5G9IzbNzn2ngUZuQQVHfw/Kb8SDFg2TYp9CAq4FCCCfFwT3ZlH7gF
-	9jnIsh3A5DzKpHXc3aRhaDhxZd7sWEFZ6bm9Bqr1mAbGLbpgDqXtW0qpKeZxNy1J
-	h5Ik3aJU5VXIIej1eWM1g==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796910110;
+	 x=1796996510; bh=rBjH28NzCW9Ia1RM1/btKliv3O9m8xxRHWqG7+eZhko=; b=
+	FnH8YECg4RKZhKn2+QYzOMH1ULzhp94fZkAmiaoHL4uZvlc6g4MAX6DpQbX54C9G
+	AeY4b9M/79SDS6dAPNw87tzOvtKQG5N5aDSP69L7AZN5W+r6LVPyNLpUM4duT3K9
+	orHAJ+art+Kr1+wz6dl0oAonrAuqZUXUYIDUL3brppmVWJUVcBE/drc81yNqD8AQ
+	FUfpRp3QY/WLygISph5hG1AS49IYYU+Uj6c/Tin4OmwC1bXg/vT3fkYJCFwKWanX
+	a0VkyC19SOMyac1xhH5QEiS+4X0OAmOMV8zZZ1vDh2xP56DZT5JIpVhsNgW64bNn
+	ayenXMlsv1oPZHBTC1TimA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1796910110; x=1796996510; bh=r
+	BjH28NzCW9Ia1RM1/btKliv3O9m8xxRHWqG7+eZhko=; b=MRY5CwKR3hTihXVPm
+	j5NZA2v3k9id6LsxsPAmGlNXDGGsauxD2UxM8k3JFdxfYQXX8jVqd9cNgdajOv/J
+	NN8kvKk/WXpxfB2otDczn91QG5Dl0QB53MIE7OI8EcFAKu9UhP9cI1vJHh1VK7Tb
+	Ex//jBd+M5CR0aqCrGzBVmwrfL0slPQN07fl68OcjoCOitgiQ0tPmrBMt5o2yaGM
+	aF6mhGpcSddERu4Mq2XJMreeVtDQTfnYchjThOl8qvfI0uGQKrzvUiKZKWwbSDvB
+	tucdKljz3eSW49TQpqT8W2+ylbof/EIFah40svAixBgyoOqMwcF8ROchtsB2hUma
+	zAcKg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796907779; d=pbarker.dev;
+DKIM2-Signature: i=1; m=1; t=1796910110; d=pbarker.dev;
 	mf=PHBhdWxAcGJhcmtlci5kZXY+;
 	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:mWtkIaoAk6DfS9hQb8tLlspeXnuS1+MAiAzMgHEbIZB0dGL
-	NYpCqo/VtFI3/cHJ1GW0S2k2ZewgU9+pjKUyiyQ83s0mqqrflyBGaX0U0f/EcKq6
-	lNNFS7pzgX8th1ybzq8vLSYhq/v1uqzUP43ieErP7yDGPIogL2uQTS0XzSwntW+t
-	l8akZW2eWldiy4EJPP0mHOPaKvrrzCZZDdvXJutLTgrT+zhxL67rjmHVRkmCG7zt
-	xreT72xDqIOjLIcPYlG821wPi9hkrsMlZG7ENkWd8CllgXm92J6/MFPUR0vJVa9S
-	RNvSljYGjaqvd8GmWdEeiu+UnT3cwTMrlDf4YDQ==;
+	s=fm2:rsa-sha256:IYAP1oumvdRX1Y0jz/6w4gn7l5LKY3GFdGdbjBtuVtxEHlJ
+	pxLRMykYNKYW0kiMrblk2ojoVMb7K10BXBcz0JV4qucYqu4t/hEiHSmIaTAYPyZm
+	F5wLtxqQxJu6PTWiX+l14fdClqs2w6hcF41+NjboPQso4/WTDcfwHR8yk7JNhZDi
+	kG408NQgjJHxgB+4RQ+8Kjixvu6rKYNAy7nEJrGt8N4B97rBovf40dtKIv+6AW0r
+	cBifPXTVq7pOGPaINlhqLCJaQ8RQpklXHcIjj0utPJAZOJAqn8G6xH0js8SCdHl9
+	5QAkrnW37CgT+SAafUMTOs0LyiEaAjWe67/sGsQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:oWGsNIwEqA49NucwucPUfE9rrPCL7AtbWLWQ+jiBTBQ=:RUES9CWC1NhNM+Pa3l08OkCrBtwurpF3U41cqPJBrQg=;
-X-ME-Sender: <xms:AqMaa_Ue2uf21xQ0VNzk718jawfvjO0rNlqALYo_KpRFKcWQs0ruhQ>
-    <xme:AqMaa_BDXWE4SFOsFHAh7MSu7YxbRq9UZeC5WUrE7t2JdfhWRitKfGOXpPqDfr-9Y
-    Evoik9fp47i1p5wavQWaWYSbZwkDOABQg8iEEqMrFkwRILBcxKMvIyniQ>
-X-ME-Received: <xmr:AqMaa4yVfTWUXAB9Ph0gl_6IBjuTnzYH2hcYdvxaMJVMeSen-gtvtY4yDAKskMx96V06zaWTAEb9FvkPMKrAXXjY29Ts>
-X-ME-Proxy-Cause: dmFkZTEBfFnwerf/OiW1B68xJ0xmI2REwXR8uTTzlXxKRw9Eyioa08vlBtfeeD98/bfTXf
-    pPuJZUYt9nxA5BCkTFNOa75ObaCUiVb1kQNFhA26vVGTFFNBD1pFKuycYVswLK3kft0a4n
-    VlEsiiN94TZ1IhnV0GwOKYStuHmMA0B1P2cjDxMzGYH8BQ3ESeoqQX68L2ha7povpEugiW
-    Z8eK9YP7jEiJ4THagR9EDUFyx6+Dw8sI790XEDvP8DpM55l7da+oQqVf1GRPi8v9DCZEWD
-    yin+Ex/Pv/DGQ+AMoNbE/rw5G0bxNGxY3ojDEaIit08aV2vTh2W8qyU2ZD18Lq2bPX6Gm4
-    usBdZ3u6zFP8pKmdwcxCN+pNpSFcAVMOXx72QFxZTCf9IMPyfndY9uOM4V2T0kc2wYNFLJ
-    S1g3mV8v+b5AAmysEhMSv0ZZulzi/wRqh8qL5s9T7AHyqV/RGpjXZLzN+DqlaQBdlt6yeY
-    hwFjOidFJd84yZ2II3mEo/LLzQPHByO27LBG4HWmd5xbZFDrMx783/oJ2gzrPfkhon16sA
-    062FPhZlyG5ORppiTEqP1A88W3EAIVJ1bwnmEt8QeH8MEXx0Stsnt5g7HcB4pF42WbnWvy
-    RgXVeX9D6gHShbn7bEjSVNBR/IVQsQSpTE3DuU/MIc1PR4kSU5HfYq/p3EEw
-X-ME-Proxy: <xmx:AqMaa0D4rsg1MyMoNQJ1DUrgN02PuslSh4nWxWNau61fSyAflYP5PQ>
-    <xmx:AqMaa9au6moZ50qNo1GAZwatJoSVkr-TImvs2LQkcAWDZoQEAAb-qg>
-    <xmx:AqMaa0g22io7ASrG7kTNLr9Is_PrTDwCrj60YGBTIDqQrVoi1xLVBA>
-    <xmx:AqMaa37W4DOzEyOGBpyorTRrKxhfperURlbpfuOLi09uKEFYTtwYgg>
-    <xmx:A6MaazA6XfkP3vSnLZw0U_lHgmFbjHi9qVXVqq27O8EPISmcnqonQy-q>
+	action=mi-m=1; hc=11;
+	hn=content-transfer-encoding,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:hUK35JBrKIFzVTabj7C4CQFcQBbzvF5XXLgjn2+DyNQ=:LsGpYXxX6GzTcg+sDEO3hb66uiMiUr+9KAXB4XBK9C4=;
+X-ME-Sender: <xms:Hqwaa6eSt31NUstANS4GKVCSo16cCC90wpPQ2nJ7HGSqVeOD0wE4kg>
+    <xme:Hqwaa6Mac1G5okBb705qA91HQabu5PpR5WVq1XHm7SI50kmFiSjJSxmB4_-n3OmFq
+    EzFdrokG1wVURDevMu5l-E5ApH9VHkpVOD96xCQURNkz819muS3eS8>
+X-ME-Received: <xmr:Hqwaa5K_fTTcDCueEUQQLlxrQFpZr2vp-govqW2un54FE6crki2vIRSuMiM6dc4XPReV1ZiM6LP2hP_dQCqGSBNri3wh>
+X-ME-Proxy-Cause: dmFkZTEx0ZGfzN6NJWr4zKyWKhpkiY586CqWkZBuTLJPcFIDTyLYwb8b/gUmcJbSo7sOLK
+    tMTyz6Kc31lrNPX1SfeDjtsYjMTCTiX4FO1e4R46GYlzt8HBm9c1Co6aEXCe43ozumRlTr
+    pcTyhYNxSiTuAQCL2jOfx5D1Pj20A25kAuf/7dg7iGQYDRnrQErFRA8zbJG27k9z8AAkG2
+    OjAyBty2jOSCQOSqgNPFMoIvLci0G1O8oOEgSIqYrdiuekubsNzQxHmVa6hJG7uVJ0fdx9
+    JjK7A8MVHRsD/c/WaPIiZJxDTyggxnBlVEL1dsz2ifxBLvhVa4cDeRkZivBGgWnyo+7oCf
+    L61HAXQob25NFOXjVJG0rHTvlfhpImJRl7HY5y2ELytMi7NlmvfJju5UjK1rUSuCQpMdgU
+    85TETfuIOw2UtufT2WZ5lHMcLo01Ci38nVDn/OqTiQkRsyDScEXMVLuH5x634elkySQy3X
+    XqlJGOXh8N4iYSTh9WTX7LbQrsegsxc+6D16tDYX8HnHI/UF4Cth+xvbVONbQZiNlLLfCJ
+    nWaZuc1A2Py7gXR5gX8hJvbe69WU3RRhsm1kedOAIkBkXFEfANj0ChAI2cgxM2YaBnFw4L
+    xLTURLRlERCNM0ooFsZp0TpOv7lfRLm7YzA2JlazhP7C6OlpLqL0Yt8nhkMA
+X-ME-Proxy: <xmx:HqwaazEGGrLKrO5YAFm1TAewCdSnFydgMhsDjiGL1OUV31QYbmV9fw>
+    <xmx:Hqwaa5Qml1PAWdtVbpfJBXEUGVaqYYEmc-wXbd2RVhZPWeuF4B_x4g>
+    <xmx:Hqwaa3FQDOqocABN6sdEZbu6xLjBuuE0z9r7MemuIc0fgyyGU3hr7A>
+    <xmx:Hqwaa994RLlWmX3baX_UsIpuLwIyOcbZFdFwqPjopOSatqVF6ASRaQ>
+    <xmx:Hqwaay3dQl53AJfSSH0ppRBrXKvzzKtS04vhGd3WzetT0AQgNwUkQeZT>
 Feedback-ID: i51494658:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 08:02:58 -0500 (EST)
+ 10 Dec 2026 08:41:49 -0500 (EST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 13:02:56 +0000
-Message-Id: <DNH2N8N3G2MD.1OBMB077L43UG@pbarker.dev>
-Cc: <adrian.freihofer@siemens.com>
-Subject: Re: [RFC][PATCH] uboot-sign: migrate from rsa2048 to rsa3072
+Date: Thu, 10 Dec 2026 13:41:48 +0000
+Message-Id: <DNH3GZPL5T4N.FR3ZDZFQKBDA@pbarker.dev>
+Subject: Re: [PATCH] sbom-cve-check: Read the SBOM through IMAGE_LINK_NAME
+ if it is set
 From: "Paul Barker" <paul@pbarker.dev>
-To: "Marta Rybczynska" <rybczynska@gmail.com>,
+To: "Esa Jaaskela" <esa.jaaskela@suomi24.fi>,
  <openembedded-core@lists.openembedded.org>
 X-Mailer: aerc 0.22.0
-References: <20261209062153.7816-1-rybczynska@gmail.com>
-In-Reply-To: <20261209062153.7816-1-rybczynska@gmail.com>
+References: <20261204183008.1948784-1-esa.jaaskela@suomi24.fi>
+In-Reply-To: <20261204183008.1948784-1-esa.jaaskela@suomi24.fi>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 13:03:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252517
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 13:41:53 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252518
 
-On Wed Dec 9, 2026 at 6:21 AM GMT, Marta Rybczynska wrote:
-> Increase the default RSA key size from 2048 to 3072 bits for FIT image si=
-gning.
+On Fri Dec 4, 2026 at 6:30 PM GMT, Esa Jaaskela wrote:
+> If the image content stays constant and only the CVE databases change,
+> which the AUTOREV in the sbom-cve-check fragment makes common, the
+> do_sbom_cve_check task runs again in a new build while
+> do_create_image_sbom_spdx task is not re-run. This in turn results in a
+> failure, as an SBOM with the full IMAGE_NAME containing the timestamp
+> cannot be found.
 >
-> This is not (yet) a migration to post-quantum.
+> Read the SBOM through the ${IMAGE_LINK_NAME}.spdx.json link if it is
+> set. It points to the SBOM of the latest do_create_image_sbom_spdx run.
+> Fall back to ${IMAGE_NAME}.spdx.json if IMAGE_LINK_NAME is empty.
 >
-> Background:
-> Security organizations recomment moving to larger RSA sizes, for example:
-> - NIST SP 800-57 Part 1 Rev. 5 beyond 2030
-> - ANSSI-PG-083 v3.00 considers it already the best practice
+> Signed-off-by: Esa Jaaskela <esa.jaaskela@suomi24.fi>
+> ---
+>  meta/classes-recipe/sbom-cve-check.bbclass | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> Given the lifetime of embedded devices, we should already consider the si=
-tuation
-> beyond 2030. This length is already supported by U-Boot without changes t=
-o the FIT
-> format.
->
-> References:
-> - NIST SP800 https://doi.org/10.6028/NIST.SP.800-57pt1r5
-> - ANSSI guide https://messervices.cyber.gouv.fr/documents-guides/anssi-gu=
-ide-mecanismes-crypto-3.00.pdf
+> diff --git a/meta/classes-recipe/sbom-cve-check.bbclass b/meta/classes-re=
+cipe/sbom-cve-check.bbclass
+> index 451595f1d7..3a9fb39df6 100644
+> --- a/meta/classes-recipe/sbom-cve-check.bbclass
+> +++ b/meta/classes-recipe/sbom-cve-check.bbclass
+> @@ -14,9 +14,9 @@ python do_sbom_cve_check() {
+>      """
+>      Task: Run sbom-cve-check analysis on SBOM.
+>      """
+> -    sbom_path =3D d.expand("${DEPLOY_DIR_IMAGE}/${IMAGE_NAME}.spdx.json"=
+)
+>      image_name =3D d.getVar("IMAGE_NAME")
+>      link_name =3D d.getVar("IMAGE_LINK_NAME")
+> +    sbom_path =3D d.expand("${DEPLOY_DIR_IMAGE}/%s.spdx.json" % (link_na=
+me or image_name))
+>      run_sbom_cve_check(d, sbom_path, image_name, link_name)
+>  }
+> =20
 
-Hi Marta,
+Hi,
 
-I know this was an RFC patch, but we decided to merge it anyway to
-improve the security margin of the default settings.
+It would be simpler to always use ${IMAGE_LINK_NAME}. Do you have any
+actual use case where IMAGE_LINK_NAME is not set?
 
 Best regards,
 
