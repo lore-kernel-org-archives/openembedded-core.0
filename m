@@ -1,70 +1,70 @@
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.21704.1796912076228782031
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.21706.1796912076715205500
  for <openembedded-core@lists.openembedded.org>;
  Thu, 10 Dec 2026 06:14:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=lqLWCz4/;
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=eijxhUgS;
  spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3951462987;
-	Thu, 10 Dec 2026 14:14:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 159E362985;
+	Thu, 10 Dec 2026 14:14:36 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796912074;
-	b=EaQAr2sps/z2ManNZ40Qv2cMbrYFefxArr+W/jZvqLxxkwvKKYy/J4begtiQ1xKwHWOw
-	 7ZJFLLZ0mvfhIgGT5zDeJ2UuMsNyQQkX4/D0HV3iAvSryYuX544pxDKlcAonU9GTLzQ3S
-	 HYAWCg1UwE6CASXfpCAh04oTCaRpByh42gIHFU74P4d17rX3IMCaseVAYI4TIyUGy73Ut
-	 /gcpL4SpcfTN2Tl6lftz7LcEB4f99mwFHpgVCWZCN29wWmZEzzHNT4DT5mmLj3u7TfL4G
-	 66uXAGmSLHIJF6CjvQFZ7ylXB8eb6PyvoAVHfyZC0Zh0anHSsQjGzN/y6iZK6j5TeTA==
+	t=1796912075;
+	b=BNxbkzsMaEMJlBmUD6yn03tnbL6KwGsmytpozAQTwSE+wxYnLF0t8EeqOjbdrZJgn7n/
+	 ofgRHB03cYx1UbCkIIOWP2COj3w3HT0zPGa0KVFRBDL0fY3MIfL7kIiWljy4UrOo0DPyX
+	 TTbfD+9eIkWvc4UoP+2Q11BkdiBgGrM/q6zE+TrwryhVCMADxWXgQ6rxlwc7+HyGtHSqn
+	 rZEoGsy4LwidTffRPw8llo9PO/ann/Te5sNTAf3hnDl+NSsoPRne5IR2op8LsUd6Cp1Iy
+	 jbnYsE41kR7bFFEQkKyHiNMR5tVz5PPPmHiGNYBfdYhF99Jttayx/RXVxg2xd8FVJ4A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796912074;
+	c=relaxed/relaxed; t=1796912075;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Z8jai4GSrfRsDAqwKkvucMwyu3039XqsM19GlD8baJw=;
-	b=aRRbx9/7/pmtUXVjNbaOYA5DnErdr5oERRyo7y9vVFPx2ihY1yRhRoFjOH1WncrqoLVO
-	 75L/Uj2hEk6jNog8amjg77b9/+a77995eAUc/C5qQDKRqilQkkw0wYdIgPHJzaPqZ6VW1
-	 x0uewkdKc5DlBWOJvwDDXHqgchROvguAiduOzqHNwWNgdYUw55xKgLR73tdTXaIbxdOUG
-	 Q9EjgRO4c9urUlJoA30calXLjCwlGEAG3a+x4yVKLfuxQLft1xTbNFlP+GJHntNo/94ld
-	 C60Mv/hqk847th0MxUZA+IaruWk2PL0VQC8Y0AhDZE0lNBoa4QuaIdPj3qbxM5aJTcg==
+	bh=Zh9Nqxd66ztmTsFXLXzhJpwxzGiVLZ/SBsSMUFDLxkE=;
+	b=C0QuyX5Ddo5QHB2lgLqtcCDCKdEIKUjLHYQC1rxnDa/jLOFxBjb9PDfZMpBjhgghDwym
+	 orAtciQ07Ng/je+b5coxicL8dICO920FPMUlWbS3w16zB6+ZDUBYEaJQtc3kfBLDjTV2i
+	 EPhrq7ExAd4Fy7RXJI7heMBIEIPwI77YWmwQkIrtFOtWHSc6avWrHXcQr1FB0OOYL+hrz
+	 50T/ZpWK65pqXkfTWfihaQTxBTFX6pEYTcTpycj75GaxS+nB3DFwDHgPJGiQXRBXQHVbw
+	 XqCGqxUo2VC4AgvU6J4u5wk6B9mlCIlBQQv3igBrYfM9u6w+T2JEnp59tMA8gAem3BA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 015FA1F00A06;
+	by smtp.kernel.org (Postfix) with ESMTPS id 762F11F0092B;
 	Thu, 10 Dec 2026 14:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912074;
-	bh=Z8jai4GSrfRsDAqwKkvucMwyu3039XqsM19GlD8baJw=;
+	s=k20260515; t=1796912075;
+	bh=Zh9Nqxd66ztmTsFXLXzhJpwxzGiVLZ/SBsSMUFDLxkE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lqLWCz4/RGem9elpktl/+y7OZ5ylPPM61nemwqjPAhxvL7u7+OrlP/SAua1PhqQjH
-	 aG7EnV2Fgp8PEx/lA4CNMn6VjTUvSoO+KacuYPDvAJFkrNUSmHkHgMzr/+HXBZSSSo
-	 4VpbbVDZxnkkmUluzw1w8I0YGUk7ykAtVDpPOU0ZAd0JpKZJUerYv8FJoq9IkI+IIo
-	 Q/P5K6bpZ4oKv/5qZ8yT7BE+3JY3yaCKvurNtYJOFXMeTLxE1T3EqqwPA2iLZONUHQ
-	 Ad3LbMNrn3moDf2gHe+X4RdGwlZmfbzf5juUsu7Yi/+En3XAII4n0YVNX3w2ED9hh3
-	 zKVbo6b0q+/Hw==
+	b=eijxhUgSGZUGSRC0hxY5R3t3CFOhXzB5BXg+huqSRpMwUmrhwhMIgUCQ6mIC5kZ//
+	 9XCH9gUrqwrAGvKKK0i6pZtcjVOkPGErazDlN+sSficzuySmLPZ7EYRx+JelPvr4JJ
+	 OERv86v/JbvlXlOiEet5g6kzLWuRBFiD3wXFs1ItzTKWZcm96Ro87jWeT1mOele2CF
+	 wYDMw2pDmxElYhNWNNtfPybR7Ni8arpeGUnNAN2QV29du/cFPfZ2cDbVAGBiCE6MPC
+	 A5T276NUZxow18gKNEBIE6J7IN20i/bQYB2s0/7+t07k6uJiSqDH3tECXJCtvHQkfK
+	 BTHUhXtGa4ijg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8166D5209C;
+	by lkml.kernel.org (Postfix) with ESMTP id E2DDC520A4;
 	Thu, 10 Dec 2026 14:14:33 +0000 (UTC)
 From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Thu, 10 Dec 2026 14:14:22 +0000
-Subject: [blacksail][PATCH 3/8] busybox: fix CVE-2026-88839
+Date: Thu, 10 Dec 2026 14:14:24 +0000
+Subject: [blacksail][PATCH 5/8] busybox: fix CVE-2026-88831
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-busybox-cves-v1-3-ad6613d300d8@ericsson.com>
+Message-Id: <20261210-busybox-cves-v1-5-ad6613d300d8@ericsson.com>
 References: <20261210-busybox-cves-v1-0-ad6613d300d8@ericsson.com>
 In-Reply-To: <20261210-busybox-cves-v1-0-ad6613d300d8@ericsson.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Daniel Turull <daniel.turull@ericsson.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912072; l=2813;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912072; l=6736;
  i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=tT5Xv9yF2eeg8iDrZCCRKHezXS+udWzsn6gfOjfCerk=;
- b=PI7IzDwq/7uOyN+r/u2YGj5wcdMEQZ3m7jPy0AR8yfTXGg1FBQRC7KDHy1/qyK7ekKUsRjBIK
- SqvCBF/QBHeAWmUQlYRSQJCNi9AeBXvjzaBJvJ6eZNostYP62nBuKCg
+ bh=GAl+M2er2EoJy7G+tKNOyXPPCVb47Z5Y9AHRogvgsOE=;
+ b=za+bjdQop3GwcsRzIyeHI0clU+AGda/8/d9eIi4vz64FtrIIggtRHu4/NIvxX0JcRl0k5Gm6q
+ ubTncjweReFD6vH6E3vOeJB0E69RezpJPsglWcy+F+an62veEZR3fJt
 X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
  pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
 X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
@@ -74,77 +74,181 @@ Reply-To: daniel.turull@ericsson.com
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 14:14:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252524
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252525
 
 From: Daniel Turull <daniel.turull@ericsson.com>
 
-Backport patch to fix CVE-2026-88839.
+Backport patch to fix CVE-2026-88831.
 
 References:
-  https://nvd.nist.gov/vuln/detail/CVE-2026-88839
+  https://nvd.nist.gov/vuln/detail/CVE-2026-88831
 
 Upstream fix:
-  https://github.com/vda-linux/busybox_mirror/commit/c2dec52d37380d27d89827cf01a770f6b3b04e3a
+  https://github.com/vda-linux/busybox_mirror/commit/339e3c62f5bcf252839c8abca5325f48a22f21aa
 
 Tested with ptest:
-Before: PASSED: 700, FAILED: 0, SKIPPED: 94, ABORTED: 0
-After: PASSED: 700, FAILED: 0, SKIPPED: 94, ABORTED: 0
+Before: PASSED: 701, FAILED: 0, SKIPPED: 94, ABORTED: 0
+After: PASSED: 701, FAILED: 0, SKIPPED: 94, ABORTED: 0
 
 Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
- .../busybox/busybox/CVE-2026-88839.patch           | 34 ++++++++++++++++++++++
- meta/recipes-core/busybox/busybox_1.38.0.bb        |  1 +
- 2 files changed, 35 insertions(+)
+ .../busybox/busybox/CVE-2026-88831.patch           | 138 +++++++++++++++++++++
+ meta/recipes-core/busybox/busybox_1.38.0.bb        |   1 +
+ 2 files changed, 139 insertions(+)
 
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88839.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88839.patch
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88831.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88831.patch
 new file mode 100644
-index 0000000000..0191f51f71
+index 0000000000..8a3babd677
 --- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/CVE-2026-88839.patch
-@@ -0,0 +1,34 @@
-+From fb200c3cfa981cb576027541372d32ed66fbe978 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-88831.patch
+@@ -0,0 +1,138 @@
++From 17349ae6d43e7a737bd2e543b569cbf68f80bf54 Mon Sep 17 00:00:00 2001
 +From: Denys Vlasenko <vda.linux@googlemail.com>
-+Date: Tue, 22 Sep 2026 02:19:06 +0200
-+Subject: [PATCH] libpwdgrp: tokenizer fix for trailing whitespace removeal.
++Date: Mon, 21 Sep 2026 04:40:37 +0200
++Subject: [PATCH] httpd: fix handling of "D:1.2.3/999"
 +
-+The tokenize() function trims trailing whitespace via
-+overlapping_strcpy() but continues to reference the stale *end
-+pointer. Fixing this.
++An error in allow/deny rule should be interpreted as D:0/0
++("deny all") but was interpreted as D:IP/0. Fix this.
 +
 +function                                             old     new   delta
-+tokenize                                             120     119      -1
++parse_conf                                          1323    1330      +7
 +
 +Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
 +
-+CVE: CVE-2026-88839
-+Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/c2dec52d37380d27d89827cf01a770f6b3b04e3a]
++CVE: CVE-2026-88831
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/339e3c62f5bcf252839c8abca5325f48a22f21aa]
 +Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 +---
-+ libpwdgrp/pwd_grp.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ networking/httpd.c | 32 ++++++++++++++++++--------------
++ 1 file changed, 18 insertions(+), 14 deletions(-)
 +
-+diff --git a/libpwdgrp/pwd_grp.c b/libpwdgrp/pwd_grp.c
-+index 10debbcdb..48a49fc24 100644
-+--- a/libpwdgrp/pwd_grp.c
-++++ b/libpwdgrp/pwd_grp.c
-+@@ -171,7 +171,7 @@ static int tokenize(char *buffer, int ch)
-+ 			if (p != end)
-+ 				overlapping_strcpy(p, end);
-+ 			num_fields++;
-+-			if (*end == '\0') {
-++			if (*p == '\0') {
-+ 				S.tokenize_end = p + 1;
-+ 				return num_fields;
++diff --git a/networking/httpd.c b/networking/httpd.c
++index ad59493d7..bc446a838 100644
++--- a/networking/httpd.c
+++++ b/networking/httpd.c
++@@ -41,7 +41,7 @@
++  * H:/serverroot     # define the server root. It will override -h
++  * A:172.20.         # Allow address from 172.20.0.0/16
++  * A:10.0.0.0/25     # Allow any address from 10.0.0.0-10.0.0.127
++- * A:10.0.0.0/255.255.255.128  # Allow any address that previous set
+++ * A:10.0.0.0/255.255.255.128  # Same as the previous
++  * A:127.0.0.1       # Allow local loopback connections
++  * D:*               # Deny from other IP connections
++  * E404:/path/e404.html # /path/e404.html is the 404 (not found) error page
++@@ -63,7 +63,7 @@
++  * Deny/Allow IP logic:
++  *  - Default is to allow all (Allow all (A:*) is a no-op).
++  *  - Deny rules take precedence over allow rules.
++- *  - "Deny all" rule (D:*) is applied last.
+++ *  - However, "Deny all" rule (D:*) is applied last.
++  *
++  * Example:
++  *   1. Allow only specified addresses
++@@ -381,8 +381,8 @@ typedef struct Htaccess {
++ /* Must have "next" as a first member */
++ typedef struct Htaccess_IP {
++ 	struct Htaccess_IP *next;
++-	unsigned ip;
++-	unsigned mask;
+++	uint32_t ip;   /* host-endian */
+++	uint32_t mask; /* host-endian */
++ 	int allow_deny;
++ } Htaccess_IP;
++ #endif
++@@ -653,11 +653,11 @@ static ALWAYS_INLINE void free_Htaccess_IP_list(Htaccess_IP **pptr)
++ #if ENABLE_FEATURE_HTTPD_ACL_IP
++ /* Returns presumed mask width in bits or < 0 on error.
++  * Updates strp, stores IP at provided pointer */
++-static int scan_ip(const char **strp, unsigned *ipp, unsigned char endc)
+++static int scan_ip(const char **strp, uint32_t *ipp, unsigned char endc)
++ {
++ 	const char *p = *strp;
++ 	int auto_mask = 8;
++-	unsigned ip = 0;
+++	uint32_t ip = 0;
++ 	int j;
++ 
++ 	if (*p == '/')
++@@ -695,10 +695,10 @@ static int scan_ip(const char **strp, unsigned *ipp, unsigned char endc)
++ }
++ 
++ /* Returns 0 on success. Stores IP and mask at provided pointers */
++-static int scan_ip_mask(const char *str, unsigned *ipp, unsigned *maskp)
+++static int scan_ip_mask(const char *str, uint32_t *ipp, uint32_t *maskp)
++ {
++ 	int i;
++-	unsigned mask;
+++	uint32_t mask;
++ 	char *p;
++ 
++ 	i = scan_ip(&str, ipp, '/');
++@@ -713,15 +713,16 @@ static int scan_ip_mask(const char *str, unsigned *ipp, unsigned *maskp)
++ 			/* (return 0 (success) only if it has N.N.N.N form) */
++ 			return scan_ip(&str, maskp, '\0') - 32;
++ 		}
++-		if (*p)
+++		if (*p) /* 'xxx' had something apart from just digits */
++ 			return -1;
++ 	}
+++	//else: i = "automask" (the count of explicit IP components: "10.0[.]" = 16)
++ 
++ 	if (i > 32)
++ 		return -1;
++ 
++-	if (sizeof(unsigned) == 4 && i == 32) {
++-		/* mask >>= 32 below may not work */
+++	if (i == 32) {
+++		/* mask >>= 32 below may not work (according to C standard) */
++ 		mask = 0;
++ 	} else {
++ 		mask = 0xffffffff;
++@@ -890,15 +891,18 @@ static int parse_conf(const char *path, int flag)
++ 			if (scan_ip_mask(after_colon, &pip->ip, &pip->mask)) {
++ 				/* IP{/mask} syntax error detected, protect all */
++ 				ch = 'D';
+++				//bb_error_msg("ERR");
+++				pip->ip = 0; /* could be set before error is detected - zero it (again) */
++ 				pip->mask = 0;
 + 			}
+++			//bb_error_msg_and_die("ip:0x%08x mask:0x%08x", pip->ip, pip->mask);
++ 			pip->allow_deny = ch;
++ 			if (ch == 'D') {
++ 				/* Deny:from_IP - prepend */
++ 				pip->next = G.ip_a_d;
++ 				G.ip_a_d = pip;
++ 			} else {
++-				/* A:from_IP - append (thus all D's precedes A's) */
+++				/* A:from_IP - append (thus all D's precede A's) */
++ 				Htaccess_IP *prev_IP = G.ip_a_d;
++ 				if (prev_IP == NULL) {
++ 					G.ip_a_d = pip;
++@@ -2045,7 +2049,7 @@ static NOINLINE void send_file_and_exit(const char *url, int what)
++ }
++ 
++ #if ENABLE_FEATURE_HTTPD_ACL_IP
++-static void if_ip_denied_send_HTTP_FORBIDDEN_and_exit(unsigned remote_ip)
+++static void if_ip_denied_send_HTTP_FORBIDDEN_and_exit(uint32_t remote_ip)
++ {
++ 	Htaccess_IP *cur;
++ 
++@@ -2337,7 +2341,7 @@ static void handle_incoming_and_exit(const len_and_sockaddr *fromAddr)
++ 	char *urlp;
++ 	char *tptr;
++ #if ENABLE_FEATURE_HTTPD_ACL_IP
++-	unsigned remote_ip;
+++	uint32_t remote_ip;
++ #endif
++ #if ENABLE_FEATURE_HTTPD_CGI
++ 	unsigned total_headers_len;
 diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-core/busybox/busybox_1.38.0.bb
-index c401a32274..aa933baa01 100644
+index ade802b232..fc300ff53c 100644
 --- a/meta/recipes-core/busybox/busybox_1.38.0.bb
 +++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
-@@ -63,6 +63,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://CVE-2026-136411.patch \
-            file://CVE-2026-88830.patch \
+@@ -65,6 +65,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
             file://CVE-2026-88832.patch \
-+           file://CVE-2026-88839.patch \
+            file://CVE-2026-88839.patch \
+            file://CVE-2026-108119.patch \
++           file://CVE-2026-88831.patch \
             "
  SRC_URI:append:libc-musl = " file://musl.cfg"
  SRC_URI:append:x86-64 = " file://sha_accel.cfg"
