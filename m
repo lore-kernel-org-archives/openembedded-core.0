@@ -1,267 +1,151 @@
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2806.1796930486230925006
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.9])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3423.1796932147111241380
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 11:21:26 -0800
+ Thu, 10 Dec 2026 11:49:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=LOumkXIG;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=rGnc4mwb;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.150, mailfrom: paul@pbarker.dev)
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfout.phl.internal (Postfix) with ESMTP id F3208EC0358
-	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 14:21:24 -0500 (EST)
-Received: from ams-imap-01 ([10.64.2.21])
-  by ams-compute-01.internal (MEProxy); Thu, 10 Dec 2026 14:21:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796930483;
-	 x=1797016883; bh=IEh227rSwGRvhJHvuxTm8HGPwv5pYR//cIbdVMZXv2o=; b=
-	LOumkXIGwDdILt2HMZyCCSsjjD1aDAEpPqXeWuCBCVBAjyuxrnjODEQYbPpunE6t
-	PDUUMH4xOlfctScEY72HcSS3ry8OG7UILe0WAX3OuKsvTayEjDUgHpgaN3wwDF5m
-	9gHww2JqJvkfgDJIr1Ry6Tmv3ZigsYFucLDzORBLux/yhXXJZmX+qrMJSxIA2Zz+
-	5RGK7iqQWDWaaCpOobtq5mOgzyqcqj9mPCwVjeeIH0O17ViKIKK/5M5QIbsZen/l
-	RJwS+b1alelCzU5GTlTavMNiXMKSMfSRA34qYaglvwY+xwvlVjKvLl/ckRJ6iMMl
-	xYqkRTfFSwOnCRLBlFmgKg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796930483; x=1797016883; bh=I
-	Eh227rSwGRvhJHvuxTm8HGPwv5pYR//cIbdVMZXv2o=; b=rGnc4mwbSQOeqx3CT
-	8x4DSquH1FlTln1wnipVpgShxqxYywQ5Z5vW6f1IXW8oBmROJX08rEwr0IODst9M
-	x5uxKr/dZtky3qES9rc0azshwpK9dK/iVBPpdqqtN/c+VYG+q9u90TfbXpZnFXRG
-	Q2NxoIT8L0MVeHXptWY7TYPZJec3zQNSRzAfsF0HZnmYycMNyE50IUG7xMmoCpH2
-	L64zsKsOIwi73anLr2EuhB6Cuq3jwRGRWwGVBzkWVjRXvEu2gEgJGjmGYk0M+BxM
-	mMwDycozkbvjSiM3POhp8IAPGaKr6XVl7fuX4dop59nTO9I/DM9LlBjQFlBSyNB0
-	m5DFQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796930483; d=pbarker.dev;
-	mf=PHBhdWxAcGJhcmtlci5kZXY+;
-	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:duIISyW13Tjto8XmsotMNh+j7H7l86F2KyrAa7bZIQPGb+d
-	TTQHI+eTKyTri0XT0AMG0UQ2a1rmA/1LFFc4DXadKcyy9Nl1E/hyiOYYbBYcAWVg
-	rsk6RA/yK+G7S4R/OPwjE66w+A5/2fmUfLTCHVz46EQx1ihZ2wIt+pll6Rl1Drpu
-	nnkMlE9GIJ1b77nRV9zErMGaaGTSjjCj7sO6g+YLj60eKW/2Lp4inkt6UpZkXroW
-	tlBNVcyzxjZ7Gfhy4XgP6gga9YizKwp0gAdzaI9f2DTGtDFvdwA0XbkmAv6zyOYT
-	rooufrVx7NCZ4aPkQQ6kxjVDyPXvUrfXwhGa0dw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:u6VohD3PmUL/1MC0wx1Di84hUwly51ECBTYJGmYtdbw=:EEqDwCkZxM2bVF2KpBNDQd7gMRD9wKUJw8ctzPNrupI=;
-X-ME-Sender: <xms:sfsaaxR5vKp2v9Xrw5bAj1xDBfx9Xs51pNv2MTZpEz0WgRSMI5sCYA>
-    <xme:sfsaa1lZBtl6Tzulvk2bN1-NkW-KxLQCBoF43NHWRnqmv5h8cpILPpwwEELdPp5aH
-    DUaJEpefzNHqZYlVtq5WMVqOjOH436pL7nSSEi7EliQ0i_QhbZXmYX7KQ>
-X-ME-Proxy-Cause: dmFkZTGfhMYeo30kBde6FJm4u/OueK1gynvGcU+gaa2iczbUFtvSQckspwcpnpNEJ+RMAT
-    /RD33u4M+cmdF8qrLOrtJLXnTJmtdQ/IDj7rT2InzpxwWktT1jkTZhlHxoaNylu2UrNnzT
-    s5JtyknZtMUCqT4yRw23+fYmuszduZI8QxQGhOqb7ZAx1HnnXFA7ZCF4kdVixMMG9T07vH
-    7fNJJYtlUc/RqnZSCrbxSjn01wD29CNd1MSB3tMvQB3hg30cOG6hH//Tjfag7vMkf23CRR
-    3OQIKOqir7iV9bYXEO3CTto4X5AWqbBH+oSwMCXvqe7bF6bm6XLiTfHcIpGxWy65RxWMpC
-    hdjsAwa9eETrl2ygdfZx5hQQg0Crn/Ec6O0o0fpZHS0p5+BGCAoPPu7/P0jZ3yuss3xUya
-    138mE1F/Bi6YMhrq1J45Znswm94TtbCxNkBkWRHpX26W7ymAVlVScFboSmbHRsXr99ITlq
-    wZe8NZ5dWkgMZh/UmZG6suL5V44EarpLjOqynqvctiyGRwDRGtouZAHBlFbvSTTG9Alb8t
-    Wta2lT0PekjkMdyUj/G2+MUbjgNWP67UJpf2iXMf8lWBitnOuTo64sxfk0llS0MvMGGg04
-    1fcO4GZeYq32E4X+je6vX9Q+OJT0HDT/qR6BATsLsI+SA50w/0OngicuWFlw
-X-ME-Proxy: <xmx:svsaaz9NJytgvK3Qr0tEcL8OG-Ntt_l-3_jk6cXNJn0SoHO5NAf1Mw>
-    <xmx:svsaa9rGEK8VUpDJfYPHtLt2y6POSbQWjnzFaveYwl77s8XyC6fqoA>
-    <xmx:svsaa4kEi-OiCfuA9jF-_by31VSFm_Kh39vvjTUCnJVqmTBHmqRbeQ>
-    <xmx:svsaa8LvJ2KzVJ7InMqOE6boeJ4IZcaC5-rwsZid78kDd1VfH2V3pw>
-    <xmx:s_saa598_TUpj0Sah9bKORZpjJRfC1HWLbkOx8qNc5kBmI6AoDr1f7_j>
-Feedback-ID: i51494658:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 2AE61FA0096; Thu, 10 Dec 2026 14:21:21 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-Mime-Version: 1.0
+ dkim=pass header.i=@arm.com header.s=selector1 header.b=A6hrQTd7;
+ dkim=pass header.i=@arm.com header.s=selector1 header.b=A6hrQTd7;
+ spf=pass (domain: arm.com, ip: 52.101.84.9, mailfrom: ross.burton@arm.com)
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=YHQ+2WmLFtfu3BZIc5DRzGqlBo4VqRR3Xn4aDdY7Tr69Q7L2jvjAHceVe113Bn/dW2cFEV8TKcEUIsAIB4xig3C9RhBfu50BFiALaQq4DKOESn7sUNllDD3ktNuy2jHQ+8djqqxoFsriEmVcxVDrnJ03pWkmuz3pQ0l/TeL5mFPVJbUhwLvJefbg4W4xz/Gw4IDEdbCkwLTTYIjIZcQJDd9/SAl/YTX9jDH7Yj4vOb83gu6ezgOOwXnth/R6QBHOlLP3jFaz42IQojlCS2aNjxNvsQ1Q81qAhlsf65SHxKC0S3Po2KAV4IIFtP6EJJ8V7gVOyCYiNtChXjksGSOdig==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ISnZd6ODQEPj8Efc6/dokt8Dr17WgM7FRyvzSbRMPCk=;
+ b=uYp68ggNDPwojb846lTSdnwtC7gCErEv1LrN5jxcuN2nJHg1ck7qQAXIE/07lacTH3GiQws27vIkOshNR84VR8d4b9TboRDAjnUir4aC9ZL7wX794NjuP5JshMKUr1t3IMtcgZ2ZPmM/Jn9OfmRDbBuy0FTMpQU3zFzuBKqI5IUqsn7u2gngvEG19OIhg0pjisNgAw4pFQN7UsCBvtZCZ3IdB0p3mGifZ3uH7BzdqRu+6j8y3O9EcCi1ASI3/UnDWxi3irQ3a0ILuAzHqetLv/TOinZwPavtEo43dHo7idVxij3IblSFA7YukdDpP1Ii7+80/Wr2y1zmzT4FWM09og==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=axis.com smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ISnZd6ODQEPj8Efc6/dokt8Dr17WgM7FRyvzSbRMPCk=;
+ b=A6hrQTd7k95DkWS5aPRj1rG01r1tGbcr9aQZWO7IddFcuoqNdDHSVe4H2f/ilVavv+xNhoqEy4gg9aczj+BHR/F9UKYbmwYN3U3GxlFDozjCnZL+d5lEm5Av/oJbnSljcMDVQzBhX7Kd+9LAcbBlF/KaknS0F28P3YntFNzqGDc=
+Received: from MI1PEPF00000AE6.ITAP293.PROD.OUTLOOK.COM (2603:10a6:298:1::4b8)
+ by GV1PR08MB8155.eurprd08.prod.outlook.com (2603:10a6:150:91::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 19:48:59 +0000
+Received: from MI3PEPF00008489.eurprd02.prod.outlook.com (2603:10a6:298:1::48)
+ by MI1PEPF00000AE6.outlook.office365.com (2603:10a6:298:1::4b8) with
+ Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
+ 15.21.709.11 via Frontend Transport; Thu, 10 Dec 2026 19:48:59 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ MI3PEPF00008489.mail.protection.outlook.com (10.167.240.136) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Thu, 10 Dec 2026 19:48:58 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=F0GhtaYxireqygeDUPHl4tb0GMKeSEiBfI7ScQD3+3krC63oZ4hSBiYzcfTFOgBa2CGIlMoJG8Rx1m6QGggwU5GaUTbCGj3EMbK3Eq1o13z8VQT2KBOSWalqgAnFsjePq97EeHACRvCqwux0veOFxM1/Boqf/ORw1ik01XciBs66cmyMMcZQ/nPCZ/WZzS67nBXuNyAC/t7WflBpzDjrO8WFvO2QBTNAViLxJ5bIV2T1Sm9HrbXI44Bp7yQJiPXH569rJUHNPC9TypJGW8jJHD+utnSLq0IG1end79B1s1ycE8rpZDd1XR6nk3mLlNu2AqdDhRExjGwMjO5nqRFDCg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ISnZd6ODQEPj8Efc6/dokt8Dr17WgM7FRyvzSbRMPCk=;
+ b=UC7QD4hDiRHvbXzi4XwmUyYGMs3DptqVRTSf62U92MhwYvhCknu8zzZbyA48JYsoW+EJemJEpHa64BM5S/Lo1KlRDd79dpw8ouDSlXhWXxTZt8VE9PrS9n70mBSE+rRL8jPz5/aIBjyNwYQufCFy9NyeVJxjHx6+XCQCCMsHSLTfdQZ32Tqj3Y65xrGX1ZKFAnHx1o6fmgUfW+SCa8yXUdZqCAphU2AoAkNayQj7iyHRuvnuhUjSxuDLDBsuIV/xL4xqippglLExa0ydXLW2x8CcH+v+7GZLcibHJn4yRkZRoKIfqzDkws4WOCc9LXBNt/VqgFGXHOOXMyj/7kQiMA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ISnZd6ODQEPj8Efc6/dokt8Dr17WgM7FRyvzSbRMPCk=;
+ b=A6hrQTd7k95DkWS5aPRj1rG01r1tGbcr9aQZWO7IddFcuoqNdDHSVe4H2f/ilVavv+xNhoqEy4gg9aczj+BHR/F9UKYbmwYN3U3GxlFDozjCnZL+d5lEm5Av/oJbnSljcMDVQzBhX7Kd+9LAcbBlF/KaknS0F28P3YntFNzqGDc=
+Received: from AS8PR08MB9410.eurprd08.prod.outlook.com (2603:10a6:20b:5a9::13)
+ by ZR6PR08MB999902.eurprd08.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
+ 2026 19:48:25 +0000
+Received: from AS8PR08MB9410.eurprd08.prod.outlook.com
+ ([fe80::1f2c:bae7:a4d3:fefb]) by AS8PR08MB9410.eurprd08.prod.outlook.com
+ ([fe80::1f2c:bae7:a4d3:fefb%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 19:48:25 +0000
+From: Ross Burton <Ross.Burton@arm.com>
+To: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
+CC: "reatmon@ti.com" <reatmon@ti.com>,
+	"openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core] [PATCH v3 3/4] pipewire: rewrite dynamic packaging
+Thread-Topic: [OE-core] [PATCH v3 3/4] pipewire: rewrite dynamic packaging
+Thread-Index: AQHdhAS3AO1/s8uFRk+YJ4Sd9GrLM7dVlmAAgAEBYoCAAB7/gA==
+Date: Thu, 10 Dec 2026 19:48:25 +0000
+Message-ID: <C470728C-E7C3-4EF5-9D44-823F58692DC7@arm.com>
+References: <20261204153201.710211-1-ross.burton@arm.com>
+ <20261204153201.710211-3-ross.burton@arm.com>
+ <115d8fef-4b9b-4ffb-8958-8bc81f04d6a4@ti.com>
+ <DB5PR02MB1021376D8997A9C5907DBED51EF542@DB5PR02MB10213.eurprd02.prod.outlook.com>
+In-Reply-To: <DB5PR02MB1021376D8997A9C5907DBED51EF542@DB5PR02MB10213.eurprd02.prod.outlook.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-mailer: Apple Mail (2.3901.200.71.1.16)
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic: AS8PR08MB9410:EE_|ZR6PR08MB999902:EE_|MI3PEPF00008489:EE_|GV1PR08MB8155:EE_
+client-request-id: 9f8b839e-3f4b-4100-8220-db103470b3e1
+request-id: 69dc758a-ff80-4e14-42cd-08df56f68df4
+X-MS-Office365-Filtering-Correlation-Id: 391ca618-6c3c-4ecc-0aa9-08df56f6a1f1
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|4143699003|11063799006|18002099003|22082099003|10067099003|56012099006|261022075727099003|38070700021;
+X-Microsoft-Antispam-Message-Info-Original: QpVuectk5TduMyMqHUK0/JRbBmxs9ins6i6Ch1tLvpcNjbv+LK48U5DqwZCqLSPMOHREziJbOtygQqZWZNYG1zCI/0Df9FWB47kzgBEJbgG5yzBsEznGd9oOnl5p6dXTE9kxBYVIFVZXIvpV/Ljb+pskC0e919fuPdxdH3kdoweUd9CqB1S4rWWQUY99lwwhVA6CmGYebI6CcdetacoyIU7UOh/rKXqLO2D+0SD86csq7yz7YRoGznL0qoIELQf22/3Hq6PvArzNyr8bxUj+CXEksa50WMy1my8YCZOLjxPE5exzlIjjMitDtOPwkc+9O7rmW308STbiSiHzIg/Kp6Rm5zmI/jPBviJWZoYNzCV/eaZu2UddjU5O0/spAyImCpm4O3RCYJOYNVn35NcMvJD/VDSmJOHoZ5kATQR3aFIHePBMp6eTIoHoZrkprQJizHbgpWpiUzXmadmtMtkAEIJY0meQZCSd4ynp9K36+Dzs7LFOByLYBDN2p9CzKwVBo2uip3HoPCg3pIjSBChguSx1oGEkr9gAPSN4z48xpkQaTvnWdwvHkctCz9E3eugoTi3nEvVrWpgCOqdo+zUQoxPi5hjadve3kxqJfRU9OIfeBMa4sevl0irRUZRy/VINlb6lHoZ9d0kPJvN3AzUOQYEclKHIfzWGh2+TVfp2lKHQfJHoeR9PgdxXZGrQG8qF7/sRbH6SkiEAE8nkkAP0IUrhDSmK9MwhHFf3tCf0qEU=
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261022075727099003)(38070700021);DIR:OUT;SFP:1101;
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <0B914E0CAA03BA4AA209E0279507A957@eurprd08.prod.outlook.com>
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 19:21:20 +0000
-Message-Id: <DNHAOYNQHLEB.2G74I1LUNU7L6@pbarker.dev>
-Subject: Re: [OE-core] [PATCH 09/10] oeqa/selftest: checklayer: Test common
- checks with bad layers
-From: "Paul Barker" <paul@pbarker.dev>
-To: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>,
- <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.22.0
-References: <20261210-checklayer-v1-0-70756034ea55@pbarker.dev>
- <20261210-checklayer-v1-9-70756034ea55@pbarker.dev>
- <DNH9SJDB6B5F.2I35XUGPSOG24@bootlin.com>
-In-Reply-To: <DNH9SJDB6B5F.2I35XUGPSOG24@bootlin.com>
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: pHPzaWPISDaJMu7sJDNZUDFBcptM2aR1pvGKlB1DgOz7D8ULvHtMYYjsEaN8Ziv2tXYG65j0D8txvYbw60Of//aeZmlDDvba7X8Gf45qHAACTQ8KZi6BpJtofABgF/d9q0eN4Ymzyj7aNLyihTTMuo935nBr16xgMX1qRynjhXK4PT9iM9Xl0urVhbjnqMnrWMqLPJT5eWjgU5pFYIuj6s+VYIL5xPrsnPW9NsBzgmm1aBqnrNz7ti3D1SLconrsrZJLI7DkoLKkqhc5G6HVlOHzjRrIOl2QhTwGAcrHb48WvJ/bykimQ6W8CsDfnuSoTvYQggw/zfQXHS0AKkIbzw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR6PR08MB999902
+Return-Path: Ross.Burton@arm.com
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: MI3PEPF00008489.eurprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 69dc758a-ff80-4e14-42cd-08df56f68df4
+X-Microsoft-Antispam: BCL:0;ARA:13230040|35042699022|14060799003|82310400026|1800799024|376014|36860700016|23010399003|56012099006|11063799006|18002099003|4143699003|22082099003|10067099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info: BYJx9UMVu6qUuHMGjQoe4Kt1R+JPD4Jvp94Q2f3oM+FhypVmqSq6+CpV7YUWlsfG/SI5r1GqLyEolGq+vZoihcwNdwrB1eICn26mRsbR5qTI1JEbpJiMx+y4nNCyob/ssK6V/zs0/Z4ikchnxGLjI2A5/h7SX19eI8hL9CLWWMWoSCnSlUNjrzsQjzwQZGkraNJ7ljcCbMKS4HazTIdywMZMaFwf4/0aBBjEKd2uSlZeo3LSKXE1rknXRJPwxjd0PkrUmbEBEzdbB8cBWRzPRGdzncVuB8AHqKJNNAvqtsGYj/biTdOPMn+nhmFRrq03mgboDx1Mja2WpClSZWh5xvNiTBRqvGFRfdxlc6tUZu5MxvFBoGmweCdk7WtlWwqBXLf17rNfHgzFqKlbjpu0mtWNFzQhsKMXK/4RKaRZD7De+/Kh7hipSak7gVBCThG4eiARkCEU2eZDtcEzs4r97/+u3fUh9EcLj6OzfuR056U0fDU0J2gKMQTeE936aKQ/RIROCunpxLDYIrCTIeUNdE5+phLEbOOUrIRlgxWu1QZAtNx1vey+RUa3Lqn7piYRYPYdocNmaCLST9xbzuymCNhSK5VTHct7NSn1mQ2VlOkg/vZTMVIlOanIrxZJtEY3oprt69GNjPQwJ6Z6jDBJZfA08qoWGd/pOnUVprt6uf8lDq8cOyO5nCIDLpqYR/0qIdPFyx+Ea6MvTUcFp89dsw==
+X-Forefront-Antispam-Report: CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(35042699022)(14060799003)(82310400026)(1800799024)(376014)(36860700016)(23010399003)(56012099006)(11063799006)(18002099003)(4143699003)(22082099003)(10067099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: cBYSPb29BsXCbYqAoVkD4j7PClbT92ZvA0b1OnzcMqvtn0NHLFc4v9szGLtAAt0koQ8Ww1A6dVQ/8RqfMu8S2Jfbs0Q+rKTPa+ZVEK7K6chKIh7aJNtqAlNHuSJznjCcHa2uCUy05PcXhrkTbD1qkd24Xpe31Jlh+ZzCB0asTR+5dI8EwT7mOTT7KFWJiA+MdhxjFkhe5gnC/qjI4TjiowaoEgZUhJLXjNJGBngJZwMFV6u1eZWUuHyF7k+2zLjMFDyajMPrFpb5BHakCCQfcQ1Ewv0+rFuvwAw23utQKxFu8FRiYDhhNsNnX9r2rO3pkWO7XQruAplHu3qap+Z7aqt/TXo6/efNL+YGMRAZsi9kLRRxYvQPpEJlU/7ou2tdsEBCkOrxqGlcTsef85urEvxfEvQg+kT5zMrLzMf+B/zIlY9GzpmOolngfw8am0wd
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:48:58.7020
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 391ca618-6c3c-4ecc-0aa9-08df56f6a1f1
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008489.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR08MB8155
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 19:21:33 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252557
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 19:49:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252558
 
-On Thu Dec 10, 2026 at 6:39 PM GMT, Mathieu Dubois-Briand wrote:
-> On Thu Dec 10, 2026 at 12:42 PM CET, Paul Barker wrote:
->> Add tests covering:
->> - an empty layer
->> - a layer with a recipe which doesn't parse
->> - a layer whose layervars.conf doesn't parse
->> - a bad software layer
->>
->> Between them these make each common test case except
->> test_show_environment fail, and cover every way test_readme and
->> test_patches_upstream_status can fail.
->>
->> Check the status of each yocto-check-layer test case run. Where a test
->> case can fail for multiple reasons, check that its failure report names
->> the expected file, recipe or task. Deliberately avoid checking the
->> wording of failure messages so that we can continue to improve the user
->> experience without having to re-write all the test cases.
->>
->> AI-Generated: Claude Code (Claude Opus 5.5)
->> Signed-off-by: Paul Barker <paul@pbarker.dev>
->> ---
->
-> Hi Paul,
->
-> Do you recognize this error?
->
-> 2026-12-10 15:07:50,694 - oe-selftest - INFO - checklayer.CheckLayerTests=
-.test_bad_software_layer (subunit.RemotedTestCase)
-> 2026-12-10 15:07:50,695 - oe-selftest - INFO -  ... FAIL
->
-> Stderr:
-> NOTE: Reconnecting to bitbake server...
-> 2026-12-10 15:07:50,695 - oe-selftest - INFO - 4: 3/108 124/887 (548.85s)=
- (1 failed) (checklayer.CheckLayerTests.test_bad_software_layer)
-> 2026-12-10 15:07:50,695 - oe-selftest - INFO - testtools.testresult.real.=
-_StringException: Traceback (most recent call last):
->   File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/layers/opene=
-mbedded-core/meta/lib/oeqa/selftest/cases/checklayer.py", line 312, in test=
-_bad_software_layer
->     self.assertCheckFailed(result, 'test_world_inherit_class',
->   File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/layers/opene=
-mbedded-core/meta/lib/oeqa/selftest/cases/checklayer.py", line 130, in asse=
-rtCheckFailed
->     self.assertIn(e, report, msg=3D'%s failure did not report "%s":\n%s' =
-% (test, e, report))
->   File "/usr/lib64/python3.12/unittest/case.py", line 1152, in assertIn
->     self.fail(self._formatMessage(msg, standardMsg))
->   File "/usr/lib64/python3.12/unittest/case.py", line 715, in fail
->     raise self.failureException(msg)
-> AssertionError: 'bad-software-qa' not found in 'INFO: -------------------=
----------------------------------------------------\nINFO: Traceback (most =
-recent call last):\n  File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/=
-build/layers/openembedded-core/scripts/lib/checklayer/cases/common.py", lin=
-e 124, in test_world_inherit_class\n    self.fail(\'\\n\'.join(msg))\nAsser=
-tionError: Layer meta-bad-software failed additional checks from yocto-chec=
-k-layer.bbclass\nSee below log for specific recipe parsing errors:\n\nGener=
-ating signatures failed. This might be due to some parse error and/or gener=
-al layer incompatibilities.\nCommand: BB_ENV_PASSTHROUGH_ADDITIONS=3D"$BB_E=
-NV_PASSTHROUGH_ADDITIONS BB_SIGNATURE_HANDLER" BB_SIGNATURE_HANDLER=3D"OEBa=
-sicHash" BB_ENV_PASSTHROUGH_ADDITIONS=3D"$BB_ENV_PASSTHROUGH_ADDITIONS INHE=
-RIT" INHERIT=3D"yocto-check-layer" bitbake -k -S lockedsigs world\nOutput:\=
-nNOTE: Reconnecting to bitbake server...\nLoading cache...done.\nLoaded 213=
-7 entries from dependency cache.\nNOTE: Resolving any missing task queue de=
-pendencies\nERROR: Nothing PROVIDES \'bad-software-missing-dependency\' (bu=
-t /srv/pokybuild/yocto-worker/oe-selftest-fedora/build/build-st-1978116/che=
-cklayer-j7phn8kf/meta-bad-software/recipes-bad/bad-software-depends/bad-sof=
-tware-depends.bb DEPENDS on or otherwise requires it). Close matches:\n  ba=
-d-software-depends\nERROR: Nothing RPROVIDES \'bad-software-depends\' (but =
-/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/build-st-1978116/check=
-layer-j7phn8kf/meta-bad-software/recipes-bad/bad-software-depends/bad-softw=
-are-depends.bb RDEPENDS on or otherwise requires it)\nNo eligible RPROVIDER=
-s exist for \'bad-software-depends\'\nNOTE: Runtime target \'bad-software-d=
-epends\' is unbuildable, removing...\nMissing or unbuildable dependency cha=
-in was: [\'bad-software-depends\']\nERROR: Nothing RPROVIDES \'bad-software=
--depends-dev\' (but /srv/pokybuild/yocto-worker/oe-selftest-fedora/build/bu=
-ild-st-1978116/checklayer-j7phn8kf/meta-bad-software/recipes-bad/bad-softwa=
-re-depends/bad-software-depends.bb RDEPENDS on or otherwise requires it)\nN=
-o eligible RPROVIDERs exist for \'bad-software-depends-dev\'\nNOTE: Runtime=
- target \'bad-software-depends-dev\' is unbuildable, removing...\nMissing o=
-r unbuildable dependency chain was: [\'bad-software-depends-dev\']\nNOTE: M=
-ultiple providers are available for runtime pipewire-modules-protocol-nativ=
-e (pipewire, pipewire-native)\nConsider defining a PREFERRED_RPROVIDER entr=
-y to match pipewire-modules-protocol-native\n\nBuild Configuration:\nBB_VER=
-SION           =3D "2.21.0"\nBUILD_SYS            =3D "x86_64-linux"\nNATIV=
-ELSBSTRING      =3D "universal"\nTARGET_SYS           =3D "x86_64-poky-linu=
-x"\nMACHINE              =3D "qemux86-64"\nSDKMACHINE           =3D "x86_64=
-"\nDISTRO               =3D "poky"\nDISTRO_VERSION       =3D "6.1.99+snapsh=
-ot-3b509cd4d190a0665a31436c9566d82e3ce63cf8"\nTUNE_FEATURES        =3D "m64=
- x86-64-v3"\nmeta                 =3D "mathieu/master-next:3b509cd4d190a066=
-5a31436c9566d82e3ce63cf8"\nmeta-yocto-bsp       \nmeta-poky            =3D =
-"contrib/mathieu/master-next:feaa49282f3da1e39194d78ee12258e536afecdb"\nmet=
-a-selftest        =3D "master:bf2fa415557334b9df8919a4a3da73aca06f56f2"\nme=
-ta-bad-software    =3D "<unknown>:<unknown>"\n\nInitialising tasks...NOTE: =
-The /proc/pressure files can\'t be read. Continuing build without monitorin=
-g pressure\nSstate summary: Wanted 10671 Local 7777 Mirrors 0 Missed 2894 C=
-urrent 20 (72% match, 72% complete)\ndone.\nNOTE: Writing task signature fi=
-les\nWriting locked sigs to /srv/pokybuild/yocto-worker/oe-selftest-fedora/=
-build/build-st-1978116/locked-sigs.inc\nNOTE: Tasks Summary: Attempted 0 ta=
-sks of which 0 didn\'t need to be rerun and all succeeded.\n\nSummary: Ther=
-e were 3 ERROR messages, returning a non-zero exit code.\n\n---------------=
--------------------------------------------------------' : test_world_inher=
-it_class failure did not report "bad-software-qa":
-> INFO: -------------------------------------------------------------------=
----
-> INFO: Traceback (most recent call last):
->   File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/layers/opene=
-mbedded-core/scripts/lib/checklayer/cases/common.py", line 124, in test_wor=
-ld_inherit_class
->     self.fail('\n'.join(msg))
-> AssertionError: Layer meta-bad-software failed additional checks from yoc=
-to-check-layer.bbclass
-> See below log for specific recipe parsing errors:
->
-> Generating signatures failed. This might be due to some parse error and/o=
-r general layer incompatibilities.
-> Command: BB_ENV_PASSTHROUGH_ADDITIONS=3D"$BB_ENV_PASSTHROUGH_ADDITIONS BB=
-_SIGNATURE_HANDLER" BB_SIGNATURE_HANDLER=3D"OEBasicHash" BB_ENV_PASSTHROUGH=
-_ADDITIONS=3D"$BB_ENV_PASSTHROUGH_ADDITIONS INHERIT" INHERIT=3D"yocto-check=
--layer" bitbake -k -S lockedsigs world
-> Output:
-> NOTE: Reconnecting to bitbake server...
-> Loading cache...done.
-> Loaded 2137 entries from dependency cache.
-> NOTE: Resolving any missing task queue dependencies
-> ERROR: Nothing PROVIDES 'bad-software-missing-dependency' (but /srv/pokyb=
-uild/yocto-worker/oe-selftest-fedora/build/build-st-1978116/checklayer-j7ph=
-n8kf/meta-bad-software/recipes-bad/bad-software-depends/bad-software-depend=
-s.bb DEPENDS on or otherwise requires it). Close matches:
->   bad-software-depends
-> ERROR: Nothing RPROVIDES 'bad-software-depends' (but /srv/pokybuild/yocto=
--worker/oe-selftest-fedora/build/build-st-1978116/checklayer-j7phn8kf/meta-=
-bad-software/recipes-bad/bad-software-depends/bad-software-depends.bb RDEPE=
-NDS on or otherwise requires it)
-> No eligible RPROVIDERs exist for 'bad-software-depends'
-> NOTE: Runtime target 'bad-software-depends' is unbuildable, removing...
-> Missing or unbuildable dependency chain was: ['bad-software-depends']
-> ERROR: Nothing RPROVIDES 'bad-software-depends-dev' (but /srv/pokybuild/y=
-octo-worker/oe-selftest-fedora/build/build-st-1978116/checklayer-j7phn8kf/m=
-eta-bad-software/recipes-bad/bad-software-depends/bad-software-depends.bb R=
-DEPENDS on or otherwise requires it)
-> No eligible RPROVIDERs exist for 'bad-software-depends-dev'
-> NOTE: Runtime target 'bad-software-depends-dev' is unbuildable, removing.=
-..
-> Missing or unbuildable dependency chain was: ['bad-software-depends-dev']
-> NOTE: Multiple providers are available for runtime pipewire-modules-proto=
-col-native (pipewire, pipewire-native)
-> Consider defining a PREFERRED_RPROVIDER entry to match pipewire-modules-p=
-rotocol-native
->
-> https://autobuilder.yoctoproject.org/valkyrie/#/builders/48/builds/5248
-> https://autobuilder.yoctoproject.org/valkyrie/#/builders/35/builds/5445
+On 10 Dec 2026, at 17:57, Peter Kjellerstedt <peter.kjellerstedt@axis.com> =
+wrote:
+>> There is a problem with this patch.  We are turning on the pipeware-jack
+>> config option and with the above line no longer gating the dynamic
+>> packages to not apply to native/nativesdk  we are getting build errors
+>> where the tool cannot find a jack-native package to depend on.
+>> Previously we were depending on the the -meta packages and everything
+>> built fine, with this patch I am having to force several packages to
+>> build native versions.
+>>=20
+>> Not sure what the best solution is...
+>=20
+> I have noticed this too. I have sent a patch to restore the=20
+>=20
+> PACKAGES_DYNAMIC:class-native =3D ""
+>=20
+> line that was removed during the migration. This solves the problems for=
+=20
+> me at least.
 
-Hi Mathieu,
+Can I ask why people are building pipewire-native at all?
 
-The actual failure message is:
-    test_world_inherit_class failure did not report "bad-software-qa"
-
-I believe this is due to the same underlying issue as "AB-INT:
-check-layer: unexplained changed signatures" [1].
-
-I've discussed this with Richard, I think we know what the cause of that
-is now. It will need a patch to bitbake to fix it. I'll update the
-AB-INT bug with some thoughts.
-
-[1]: https://bugzilla.yoctoproject.org/show_bug.cgi?id=3D16285
-
-Best regards,
-
---=20
-Paul Barker
-
+Ross=
