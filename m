@@ -1,70 +1,70 @@
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.21706.1796912076715205500
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.21708.1796912077120241353
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 06:14:36 -0800
+ Thu, 10 Dec 2026 06:14:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=eijxhUgS;
- spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=awDfiDgJ;
+ spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 159E362985;
+	by sea.source.kernel.org (Postfix) with ESMTP id DB37D42ADA;
 	Thu, 10 Dec 2026 14:14:36 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796912075;
-	b=BNxbkzsMaEMJlBmUD6yn03tnbL6KwGsmytpozAQTwSE+wxYnLF0t8EeqOjbdrZJgn7n/
-	 ofgRHB03cYx1UbCkIIOWP2COj3w3HT0zPGa0KVFRBDL0fY3MIfL7kIiWljy4UrOo0DPyX
-	 TTbfD+9eIkWvc4UoP+2Q11BkdiBgGrM/q6zE+TrwryhVCMADxWXgQ6rxlwc7+HyGtHSqn
-	 rZEoGsy4LwidTffRPw8llo9PO/ann/Te5sNTAf3hnDl+NSsoPRne5IR2op8LsUd6Cp1Iy
-	 jbnYsE41kR7bFFEQkKyHiNMR5tVz5PPPmHiGNYBfdYhF99Jttayx/RXVxg2xd8FVJ4A==
+	t=1796912076;
+	b=WDPRjLwOxr9X12Q9bQKsjeRBVbecLfyp0/eE0sSEPffeUCLn23PPkQjCb8KMzn2Wzxfe
+	 WynQa5f4IptL1Al41zLraOCzeYRzo5JwePQ5qlnxgsss33lE6Hx4CqLgX+DyAUHIAe8ad
+	 wPePvaR6p4mdbV4rQnHt4q+fRn02HISQoEuMlC1Qi/SEHS58i1ENysoWeYbkjTtnoyXX/
+	 I5+Hmm2SqySWPiRUWU1yHiaV9LvZy2eY83M3hQ3lAilD9NiXiwKIBU/3XiVdpnKD/wFKP
+	 +G2odAJtNp1JLenCGQSlikymb5MLzLBK9JoM0UbTtag1KCs9M5VKKIODDlTHkWxFhmw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796912075;
+	c=relaxed/relaxed; t=1796912076;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Zh9Nqxd66ztmTsFXLXzhJpwxzGiVLZ/SBsSMUFDLxkE=;
-	b=C0QuyX5Ddo5QHB2lgLqtcCDCKdEIKUjLHYQC1rxnDa/jLOFxBjb9PDfZMpBjhgghDwym
-	 orAtciQ07Ng/je+b5coxicL8dICO920FPMUlWbS3w16zB6+ZDUBYEaJQtc3kfBLDjTV2i
-	 EPhrq7ExAd4Fy7RXJI7heMBIEIPwI77YWmwQkIrtFOtWHSc6avWrHXcQr1FB0OOYL+hrz
-	 50T/ZpWK65pqXkfTWfihaQTxBTFX6pEYTcTpycj75GaxS+nB3DFwDHgPJGiQXRBXQHVbw
-	 XqCGqxUo2VC4AgvU6J4u5wk6B9mlCIlBQQv3igBrYfM9u6w+T2JEnp59tMA8gAem3BA==
+	bh=agcbSTPYuGA7zMDzECygm/kT6qTTMJLPqIAX3PjOE0M=;
+	b=FwRwzruazIH2FSR/p4yIaSNOnDXr8dOYlxsLI0L8bS7WNUKqeukTmonTaMtf0fqtYTdC
+	 /jUk0weZFthUWO1ZtdBDJ9AwJIFW/jb6UGN0kuBsN6dc2RTZzSZRzbA/X54QTdRavQUCs
+	 RlespkZi+oiOpfoDVJwKFj2WeWkj/dOiczC01TDghbxcQ3ldlbFfHU9OxWOFws/nYTMWm
+	 GkVBBkTrsvGkL53ZP0DaSb4KJnjF4nTF2WqixzSzkk3y9f77BwnHpJeU8Ne5i+gZfk+g7
+	 Y0Zu6tlF4lyOz+mIprGjQ2X3I+kV6ojQk7KQcmCpdyhhI2eET3DBSp/RE8gKwMrvzIA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 762F11F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0062C1F00A04;
 	Thu, 10 Dec 2026 14:14:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912075;
-	bh=Zh9Nqxd66ztmTsFXLXzhJpwxzGiVLZ/SBsSMUFDLxkE=;
+	s=k20260515; t=1796912076;
+	bh=agcbSTPYuGA7zMDzECygm/kT6qTTMJLPqIAX3PjOE0M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eijxhUgSGZUGSRC0hxY5R3t3CFOhXzB5BXg+huqSRpMwUmrhwhMIgUCQ6mIC5kZ//
-	 9XCH9gUrqwrAGvKKK0i6pZtcjVOkPGErazDlN+sSficzuySmLPZ7EYRx+JelPvr4JJ
-	 OERv86v/JbvlXlOiEet5g6kzLWuRBFiD3wXFs1ItzTKWZcm96Ro87jWeT1mOele2CF
-	 wYDMw2pDmxElYhNWNNtfPybR7Ni8arpeGUnNAN2QV29du/cFPfZ2cDbVAGBiCE6MPC
-	 A5T276NUZxow18gKNEBIE6J7IN20i/bQYB2s0/7+t07k6uJiSqDH3tECXJCtvHQkfK
-	 BTHUhXtGa4ijg==
+	b=awDfiDgJkbv22TzRFU4p7c1p3TT8pAAnbNqxFcHykzvPJ87me2m0fpeW1zMqI0Xa5
+	 CytM/V7ovKTAqESg0o17MQ+hVT0NXSbXjkcvv7SiaffPzNcnM2bGXw/NMj6reTj+ma
+	 YaPa31wUEPQV56jpVDN7hCKdxYXLGwS8iB/GqMXkNqrLoRGNcNuFy2F2+fQROGCImn
+	 LUmsVHbjxDmbPH91AnDs6zWK3wcq8nEJUQ0paIEs9bRSxFroGeCr6siX3HM4Wgk8au
+	 Pq9DGPVySUtwB0GQ33KiheZ4lDm/Ew0Qwn3Mp6cX09AtA67H+XkHqcX7rH2MAAUHcQ
+	 sFanx/6JXGK3w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E2DDC520A4;
-	Thu, 10 Dec 2026 14:14:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 851EE520AF;
+	Thu, 10 Dec 2026 14:14:34 +0000 (UTC)
 From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Thu, 10 Dec 2026 14:14:24 +0000
-Subject: [blacksail][PATCH 5/8] busybox: fix CVE-2026-88831
+Date: Thu, 10 Dec 2026 14:14:27 +0000
+Subject: [blacksail][PATCH 8/8] busybox: fix CVE-2026-88834
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-busybox-cves-v1-5-ad6613d300d8@ericsson.com>
+Message-Id: <20261210-busybox-cves-v1-8-ad6613d300d8@ericsson.com>
 References: <20261210-busybox-cves-v1-0-ad6613d300d8@ericsson.com>
 In-Reply-To: <20261210-busybox-cves-v1-0-ad6613d300d8@ericsson.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Daniel Turull <daniel.turull@ericsson.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912072; l=6736;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912072; l=3807;
  i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=GAl+M2er2EoJy7G+tKNOyXPPCVb47Z5Y9AHRogvgsOE=;
- b=za+bjdQop3GwcsRzIyeHI0clU+AGda/8/d9eIi4vz64FtrIIggtRHu4/NIvxX0JcRl0k5Gm6q
- ubTncjweReFD6vH6E3vOeJB0E69RezpJPsglWcy+F+an62veEZR3fJt
+ bh=vOaxd7ixbe3YNdG2qzB7Tmfk7lDuczkpAeFg5vkh68A=;
+ b=rEZhhgI2hbWenjDy9xbl1z5ZHga/MWcqbn9PFE6Ncu/ZAyevkFSjJnMqDa9v5uh65v4jmkzZt
+ PyYrkc/wTCJBQcJaarq9QJ2ZEZLRTj7/ZwDNXKu2Ph07Wh0dger+5a9
 X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
  pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
 X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
@@ -74,181 +74,99 @@ Reply-To: daniel.turull@ericsson.com
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 14:14:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252525
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252526
 
 From: Daniel Turull <daniel.turull@ericsson.com>
 
-Backport patch to fix CVE-2026-88831.
+Backport patch to fix CVE-2026-88834.
 
 References:
-  https://nvd.nist.gov/vuln/detail/CVE-2026-88831
+  https://nvd.nist.gov/vuln/detail/CVE-2026-88834
 
 Upstream fix:
-  https://github.com/vda-linux/busybox_mirror/commit/339e3c62f5bcf252839c8abca5325f48a22f21aa
+  https://github.com/vda-linux/busybox_mirror/commit/b829bba95095b87834628adb38ea14b5885c0fbc
 
 Tested with ptest:
-Before: PASSED: 701, FAILED: 0, SKIPPED: 94, ABORTED: 0
-After: PASSED: 701, FAILED: 0, SKIPPED: 94, ABORTED: 0
+Before: PASSED: 700, FAILED: 0, SKIPPED: 94, ABORTED: 0
+After: PASSED: 700, FAILED: 0, SKIPPED: 94, ABORTED: 0
 
 Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
- .../busybox/busybox/CVE-2026-88831.patch           | 138 +++++++++++++++++++++
- meta/recipes-core/busybox/busybox_1.38.0.bb        |   1 +
- 2 files changed, 139 insertions(+)
+ .../busybox/busybox/CVE-2026-88834.patch           | 56 ++++++++++++++++++++++
+ meta/recipes-core/busybox/busybox_1.38.0.bb        |  1 +
+ 2 files changed, 57 insertions(+)
 
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88831.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88831.patch
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88834.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88834.patch
 new file mode 100644
-index 0000000000..8a3babd677
+index 0000000000..e395a1084d
 --- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/CVE-2026-88831.patch
-@@ -0,0 +1,138 @@
-+From 17349ae6d43e7a737bd2e543b569cbf68f80bf54 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-88834.patch
+@@ -0,0 +1,56 @@
++From 8be385fb3a1fc742cc496256be395a555dfb50db Mon Sep 17 00:00:00 2001
 +From: Denys Vlasenko <vda.linux@googlemail.com>
-+Date: Mon, 21 Sep 2026 04:40:37 +0200
-+Subject: [PATCH] httpd: fix handling of "D:1.2.3/999"
++Date: Mon, 5 Oct 2026 22:59:11 +0200
++Subject: [PATCH] httpd: do not try to use obviously bogus password from
++ /etc/passwd
 +
-+An error in allow/deny rule should be interpreted as D:0/0
-+("deny all") but was interpreted as D:IP/0. Fix this.
++If password is 'x' or '*' and yet, /etc/shadow has no entry,
++do not run the crypt machinery - go to the next entry.
 +
 +function                                             old     new   delta
-+parse_conf                                          1323    1330      +7
++check_user_passwd                                    444     462     +18
 +
 +Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
 +
-+CVE: CVE-2026-88831
-+Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/339e3c62f5bcf252839c8abca5325f48a22f21aa]
++CVE: CVE-2026-88834
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/b829bba95095b87834628adb38ea14b5885c0fbc]
 +Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 +---
-+ networking/httpd.c | 32 ++++++++++++++++++--------------
-+ 1 file changed, 18 insertions(+), 14 deletions(-)
++ networking/httpd.c | 10 ++++------
++ 1 file changed, 4 insertions(+), 6 deletions(-)
 +
 +diff --git a/networking/httpd.c b/networking/httpd.c
-+index ad59493d7..bc446a838 100644
++index ad59493d7..76594b013 100644
 +--- a/networking/httpd.c
 ++++ b/networking/httpd.c
-+@@ -41,7 +41,7 @@
-+  * H:/serverroot     # define the server root. It will override -h
-+  * A:172.20.         # Allow address from 172.20.0.0/16
-+  * A:10.0.0.0/25     # Allow any address from 10.0.0.0-10.0.0.127
-+- * A:10.0.0.0/255.255.255.128  # Allow any address that previous set
-++ * A:10.0.0.0/255.255.255.128  # Same as the previous
-+  * A:127.0.0.1       # Allow local loopback connections
-+  * D:*               # Deny from other IP connections
-+  * E404:/path/e404.html # /path/e404.html is the 404 (not found) error page
-+@@ -63,7 +63,7 @@
-+  * Deny/Allow IP logic:
-+  *  - Default is to allow all (Allow all (A:*) is a no-op).
-+  *  - Deny rules take precedence over allow rules.
-+- *  - "Deny all" rule (D:*) is applied last.
-++ *  - However, "Deny all" rule (D:*) is applied last.
-+  *
-+  * Example:
-+  *   1. Allow only specified addresses
-+@@ -381,8 +381,8 @@ typedef struct Htaccess {
-+ /* Must have "next" as a first member */
-+ typedef struct Htaccess_IP {
-+ 	struct Htaccess_IP *next;
-+-	unsigned ip;
-+-	unsigned mask;
-++	uint32_t ip;   /* host-endian */
-++	uint32_t mask; /* host-endian */
-+ 	int allow_deny;
-+ } Htaccess_IP;
-+ #endif
-+@@ -653,11 +653,11 @@ static ALWAYS_INLINE void free_Htaccess_IP_list(Htaccess_IP **pptr)
-+ #if ENABLE_FEATURE_HTTPD_ACL_IP
-+ /* Returns presumed mask width in bits or < 0 on error.
-+  * Updates strp, stores IP at provided pointer */
-+-static int scan_ip(const char **strp, unsigned *ipp, unsigned char endc)
-++static int scan_ip(const char **strp, uint32_t *ipp, unsigned char endc)
-+ {
-+ 	const char *p = *strp;
-+ 	int auto_mask = 8;
-+-	unsigned ip = 0;
-++	uint32_t ip = 0;
-+ 	int j;
++@@ -2173,7 +2173,6 @@ static int check_user_passwd(const char *path, char *user_and_passwd)
++ # if ENABLE_FEATURE_SHADOWPASSWDS && !ENABLE_PAM
++ 			char sp_buf[256];
++ # endif
++-
++ 			colon_after_user = strchr(user_and_passwd, ':');
++ 			if (!colon_after_user)
++ 				goto bad_input;
++@@ -2228,8 +2227,9 @@ static int check_user_passwd(const char *path, char *user_and_passwd)
++ 					 * At least glibc 2.4 does this. Be extra paranoid here. */
++ 					struct spwd *result = NULL;
++ 					r = getspnam_r(pw->pw_name, &spw, sp_buf, sizeof(sp_buf), &result);
++-					if (r == 0 && result)
++-						passwd = result->sp_pwdp;
+++					if (r != 0 || !result)
+++						continue; /* no shadow, and passwd entry is bogus one-char string */
+++					passwd = result->sp_pwdp;
++ 				}
++ #  endif
++ 				/* In this case, passwd is ALWAYS encrypted:
++@@ -2242,9 +2242,7 @@ static int check_user_passwd(const char *path, char *user_and_passwd)
 + 
-+ 	if (*p == '/')
-+@@ -695,10 +695,10 @@ static int scan_ip(const char **strp, unsigned *ipp, unsigned char endc)
-+ }
-+ 
-+ /* Returns 0 on success. Stores IP and mask at provided pointers */
-+-static int scan_ip_mask(const char *str, unsigned *ipp, unsigned *maskp)
-++static int scan_ip_mask(const char *str, uint32_t *ipp, uint32_t *maskp)
-+ {
-+ 	int i;
-+-	unsigned mask;
-++	uint32_t mask;
-+ 	char *p;
-+ 
-+ 	i = scan_ip(&str, ipp, '/');
-+@@ -713,15 +713,16 @@ static int scan_ip_mask(const char *str, unsigned *ipp, unsigned *maskp)
-+ 			/* (return 0 (success) only if it has N.N.N.N form) */
-+ 			return scan_ip(&str, maskp, '\0') - 32;
-+ 		}
-+-		if (*p)
-++		if (*p) /* 'xxx' had something apart from just digits */
-+ 			return -1;
-+ 	}
-++	//else: i = "automask" (the count of explicit IP components: "10.0[.]" = 16)
-+ 
-+ 	if (i > 32)
-+ 		return -1;
-+ 
-+-	if (sizeof(unsigned) == 4 && i == 32) {
-+-		/* mask >>= 32 below may not work */
-++	if (i == 32) {
-++		/* mask >>= 32 below may not work (according to C standard) */
-+ 		mask = 0;
-+ 	} else {
-+ 		mask = 0xffffffff;
-+@@ -890,15 +891,18 @@ static int parse_conf(const char *path, int flag)
-+ 			if (scan_ip_mask(after_colon, &pip->ip, &pip->mask)) {
-+ 				/* IP{/mask} syntax error detected, protect all */
-+ 				ch = 'D';
-++				//bb_error_msg("ERR");
-++				pip->ip = 0; /* could be set before error is detected - zero it (again) */
-+ 				pip->mask = 0;
-+ 			}
-++			//bb_error_msg_and_die("ip:0x%08x mask:0x%08x", pip->ip, pip->mask);
-+ 			pip->allow_deny = ch;
-+ 			if (ch == 'D') {
-+ 				/* Deny:from_IP - prepend */
-+ 				pip->next = G.ip_a_d;
-+ 				G.ip_a_d = pip;
-+ 			} else {
-+-				/* A:from_IP - append (thus all D's precedes A's) */
-++				/* A:from_IP - append (thus all D's precede A's) */
-+ 				Htaccess_IP *prev_IP = G.ip_a_d;
-+ 				if (prev_IP == NULL) {
-+ 					G.ip_a_d = pip;
-+@@ -2045,7 +2049,7 @@ static NOINLINE void send_file_and_exit(const char *url, int what)
-+ }
-+ 
-+ #if ENABLE_FEATURE_HTTPD_ACL_IP
-+-static void if_ip_denied_send_HTTP_FORBIDDEN_and_exit(unsigned remote_ip)
-++static void if_ip_denied_send_HTTP_FORBIDDEN_and_exit(uint32_t remote_ip)
-+ {
-+ 	Htaccess_IP *cur;
-+ 
-+@@ -2337,7 +2341,7 @@ static void handle_incoming_and_exit(const len_and_sockaddr *fromAddr)
-+ 	char *urlp;
-+ 	char *tptr;
-+ #if ENABLE_FEATURE_HTTPD_ACL_IP
-+-	unsigned remote_ip;
-++	uint32_t remote_ip;
-+ #endif
-+ #if ENABLE_FEATURE_HTTPD_CGI
-+ 	unsigned total_headers_len;
++ 			if (passwd[0] == '$' && isdigit(passwd[1])) {
++ 				char *encrypted;
++-# if !ENABLE_PAM
++- check_encrypted:
++-# endif
+++ IF_NOT_PAM(check_encrypted:)
++ 				/* encrypt pwd from peer and check match with local one */
++ 				encrypted = pw_encrypt(
++ 					/* pwd (from peer): */  colon_after_user + 1,
 diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-core/busybox/busybox_1.38.0.bb
-index ade802b232..fc300ff53c 100644
+index d8dca1a1eb..8656918ff3 100644
 --- a/meta/recipes-core/busybox/busybox_1.38.0.bb
 +++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
-@@ -65,6 +65,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://CVE-2026-88832.patch \
-            file://CVE-2026-88839.patch \
-            file://CVE-2026-108119.patch \
-+           file://CVE-2026-88831.patch \
+@@ -68,6 +68,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
+            file://CVE-2026-88831.patch \
+            file://CVE-2026-88840.patch \
+            file://CVE-2026-124742.patch \
++           file://CVE-2026-88834.patch \
             "
  SRC_URI:append:libc-musl = " file://musl.cfg"
  SRC_URI:append:x86-64 = " file://sha_accel.cfg"
