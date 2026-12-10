@@ -1,140 +1,295 @@
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20877.1796910111528266819
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.21707.1796912077084535135
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 05:41:51 -0800
+ Thu, 10 Dec 2026 06:14:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=FnH8YECg;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=MRY5CwKR;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.153, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 683361400238
-	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 08:41:50 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Thu, 10 Dec 2026 08:41:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796910110;
-	 x=1796996510; bh=rBjH28NzCW9Ia1RM1/btKliv3O9m8xxRHWqG7+eZhko=; b=
-	FnH8YECg4RKZhKn2+QYzOMH1ULzhp94fZkAmiaoHL4uZvlc6g4MAX6DpQbX54C9G
-	AeY4b9M/79SDS6dAPNw87tzOvtKQG5N5aDSP69L7AZN5W+r6LVPyNLpUM4duT3K9
-	orHAJ+art+Kr1+wz6dl0oAonrAuqZUXUYIDUL3brppmVWJUVcBE/drc81yNqD8AQ
-	FUfpRp3QY/WLygISph5hG1AS49IYYU+Uj6c/Tin4OmwC1bXg/vT3fkYJCFwKWanX
-	a0VkyC19SOMyac1xhH5QEiS+4X0OAmOMV8zZZ1vDh2xP56DZT5JIpVhsNgW64bNn
-	ayenXMlsv1oPZHBTC1TimA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796910110; x=1796996510; bh=r
-	BjH28NzCW9Ia1RM1/btKliv3O9m8xxRHWqG7+eZhko=; b=MRY5CwKR3hTihXVPm
-	j5NZA2v3k9id6LsxsPAmGlNXDGGsauxD2UxM8k3JFdxfYQXX8jVqd9cNgdajOv/J
-	NN8kvKk/WXpxfB2otDczn91QG5Dl0QB53MIE7OI8EcFAKu9UhP9cI1vJHh1VK7Tb
-	Ex//jBd+M5CR0aqCrGzBVmwrfL0slPQN07fl68OcjoCOitgiQ0tPmrBMt5o2yaGM
-	aF6mhGpcSddERu4Mq2XJMreeVtDQTfnYchjThOl8qvfI0uGQKrzvUiKZKWwbSDvB
-	tucdKljz3eSW49TQpqT8W2+ylbof/EIFah40svAixBgyoOqMwcF8ROchtsB2hUma
-	zAcKg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796910110; d=pbarker.dev;
-	mf=PHBhdWxAcGJhcmtlci5kZXY+;
-	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:IYAP1oumvdRX1Y0jz/6w4gn7l5LKY3GFdGdbjBtuVtxEHlJ
-	pxLRMykYNKYW0kiMrblk2ojoVMb7K10BXBcz0JV4qucYqu4t/hEiHSmIaTAYPyZm
-	F5wLtxqQxJu6PTWiX+l14fdClqs2w6hcF41+NjboPQso4/WTDcfwHR8yk7JNhZDi
-	kG408NQgjJHxgB+4RQ+8Kjixvu6rKYNAy7nEJrGt8N4B97rBovf40dtKIv+6AW0r
-	cBifPXTVq7pOGPaINlhqLCJaQ8RQpklXHcIjj0utPJAZOJAqn8G6xH0js8SCdHl9
-	5QAkrnW37CgT+SAafUMTOs0LyiEaAjWe67/sGsQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:hUK35JBrKIFzVTabj7C4CQFcQBbzvF5XXLgjn2+DyNQ=:LsGpYXxX6GzTcg+sDEO3hb66uiMiUr+9KAXB4XBK9C4=;
-X-ME-Sender: <xms:Hqwaa6eSt31NUstANS4GKVCSo16cCC90wpPQ2nJ7HGSqVeOD0wE4kg>
-    <xme:Hqwaa6Mac1G5okBb705qA91HQabu5PpR5WVq1XHm7SI50kmFiSjJSxmB4_-n3OmFq
-    EzFdrokG1wVURDevMu5l-E5ApH9VHkpVOD96xCQURNkz819muS3eS8>
-X-ME-Received: <xmr:Hqwaa5K_fTTcDCueEUQQLlxrQFpZr2vp-govqW2un54FE6crki2vIRSuMiM6dc4XPReV1ZiM6LP2hP_dQCqGSBNri3wh>
-X-ME-Proxy-Cause: dmFkZTEx0ZGfzN6NJWr4zKyWKhpkiY586CqWkZBuTLJPcFIDTyLYwb8b/gUmcJbSo7sOLK
-    tMTyz6Kc31lrNPX1SfeDjtsYjMTCTiX4FO1e4R46GYlzt8HBm9c1Co6aEXCe43ozumRlTr
-    pcTyhYNxSiTuAQCL2jOfx5D1Pj20A25kAuf/7dg7iGQYDRnrQErFRA8zbJG27k9z8AAkG2
-    OjAyBty2jOSCQOSqgNPFMoIvLci0G1O8oOEgSIqYrdiuekubsNzQxHmVa6hJG7uVJ0fdx9
-    JjK7A8MVHRsD/c/WaPIiZJxDTyggxnBlVEL1dsz2ifxBLvhVa4cDeRkZivBGgWnyo+7oCf
-    L61HAXQob25NFOXjVJG0rHTvlfhpImJRl7HY5y2ELytMi7NlmvfJju5UjK1rUSuCQpMdgU
-    85TETfuIOw2UtufT2WZ5lHMcLo01Ci38nVDn/OqTiQkRsyDScEXMVLuH5x634elkySQy3X
-    XqlJGOXh8N4iYSTh9WTX7LbQrsegsxc+6D16tDYX8HnHI/UF4Cth+xvbVONbQZiNlLLfCJ
-    nWaZuc1A2Py7gXR5gX8hJvbe69WU3RRhsm1kedOAIkBkXFEfANj0ChAI2cgxM2YaBnFw4L
-    xLTURLRlERCNM0ooFsZp0TpOv7lfRLm7YzA2JlazhP7C6OlpLqL0Yt8nhkMA
-X-ME-Proxy: <xmx:HqwaazEGGrLKrO5YAFm1TAewCdSnFydgMhsDjiGL1OUV31QYbmV9fw>
-    <xmx:Hqwaa5Qml1PAWdtVbpfJBXEUGVaqYYEmc-wXbd2RVhZPWeuF4B_x4g>
-    <xmx:Hqwaa3FQDOqocABN6sdEZbu6xLjBuuE0z9r7MemuIc0fgyyGU3hr7A>
-    <xmx:Hqwaa994RLlWmX3baX_UsIpuLwIyOcbZFdFwqPjopOSatqVF6ASRaQ>
-    <xmx:Hqwaay3dQl53AJfSSH0ppRBrXKvzzKtS04vhGd3WzetT0AQgNwUkQeZT>
-Feedback-ID: i51494658:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 08:41:49 -0500 (EST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 13:41:48 +0000
-Message-Id: <DNH3GZPL5T4N.FR3ZDZFQKBDA@pbarker.dev>
-Subject: Re: [PATCH] sbom-cve-check: Read the SBOM through IMAGE_LINK_NAME
- if it is set
-From: "Paul Barker" <paul@pbarker.dev>
-To: "Esa Jaaskela" <esa.jaaskela@suomi24.fi>,
- <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.22.0
-References: <20261204183008.1948784-1-esa.jaaskela@suomi24.fi>
-In-Reply-To: <20261204183008.1948784-1-esa.jaaskela@suomi24.fi>
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=TM5xpli5;
+ spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 6FA2A62983;
+	Thu, 10 Dec 2026 14:14:36 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796912076;
+	b=nATfCUxPWsqEWfZlv/onaEw+fxSgbBtYvNT1sMHyEPtXGZiclseXE0tyWtWlOg+5FxRb
+	 adQ0nC6GVZLOcqbBPexKOHGgzNLJ84s7umq3lS3iluJEOjezdMsTTEMUCqLfB5RpqEbRW
+	 oJ8HqkA7a2rO+JCuw6Hxz8nC2eRWnCwxT8mrdfzFoMCF1Z3VojMA0vX6WDvBPzV7TJqAD
+	 srQtxwb29FIn0FNSqGYnMv/SfZ5TpU5vx0X9MzkPL5Re3fbWiziEF4WWxNnz+QyIJdB2W
+	 mMJHPlDc4z6O7m9X13oisO7WVHsGdY1vl6ewhsJTlVMK9i78qXa86pkH/1txk+Zhi3Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796912076;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DdzKUa9/iAL/EW8J7GB73Jr2ZT2SB+h7b7GytsX5mbU=;
+	b=sIrrfL0Btn71O/DyquKTbZH8bCHrWJUKcmG9AHWs7qQ3VrHOvHItvSQ2jO9x45HSP9cA
+	 eqJniqUmoH6mFX5e5oQ2KswpQ3/IWJ+/qZbd3jRIJFqkKeW8F7Rzjma5IsJpmdQ9U1OBj
+	 uDHY5S2HDzQ0gGxfQieKqMrFvcYhT6ZPYKSAgjsSIq2EslHWX529cBN5BotfXHDWizBN0
+	 6qDs5PP2ECVORCiNbLvTkX5vteRKFLjGV/uSGbMoPc0qU0XXs/6uMpyoKsJU11Lzq8it0
+	 Gr6JRy0RgoX5JXYpGI+4BuMImuNdXhVCFVkfcsXoEj5/e03iZEsmaJuxxfGAJ4igT0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D8E671F00A11;
+	Thu, 10 Dec 2026 14:14:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912076;
+	bh=DdzKUa9/iAL/EW8J7GB73Jr2ZT2SB+h7b7GytsX5mbU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TM5xpli5VjCcgpU0CAVQMnAeKapg1nCtdRlExhzHKPTQ54liLJTVThSJKebcafwOc
+	 z+piLCGew69AHzZhBP6af+MJnpragNxoYxuSjKkCa9rA3pHL0mMo1cFrFeq4cVX/K0
+	 HObZsFijkftyRhZGjIq9UoowUh1tbPIKKyM1mvufgaPdPVHy+6JSyaWguxkyJAHc4D
+	 GovVG7nameccsl2uSijxLBl/UY1Upv+A/24DNmnqsJPs3ekAoACSkcSGIjp58Jw0Zq
+	 yU5lmVn8FQOzjEoYWaUjkhQlXreR0tS69GiFJdVJ5JfDaarVlRLKtvFB+/wNQPv200
+	 eXo3+71TB4CwA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 573FD520AB;
+	Thu, 10 Dec 2026 14:14:34 +0000 (UTC)
+From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
+Date: Thu, 10 Dec 2026 14:14:26 +0000
+Subject: [blacksail][PATCH 7/8] busybox: fix CVE-2026-124742
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-busybox-cves-v1-7-ad6613d300d8@ericsson.com>
+References: <20261210-busybox-cves-v1-0-ad6613d300d8@ericsson.com>
+In-Reply-To: <20261210-busybox-cves-v1-0-ad6613d300d8@ericsson.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Daniel Turull <daniel.turull@ericsson.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912072; l=8461;
+ i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
+ bh=e1QytCcPMG14GNAkz+H7GpUEeZ6hplNijQKXiB3S8+I=;
+ b=gvmXAe6lI2Fs8JdhNsi/ZGz/tRqbqKA60pIJCHfRCLVG6M6u+q8q9AV91OKf3uj8GnbZRapTI
+ Pr3k4iLxa1rA2Wicxf2Dd5KLjrn06J6KZQ8xDiS53YPoPwcn6gTeIct
+X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
+ pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
+X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
+ with auth_id=1240
+X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
+Reply-To: daniel.turull@ericsson.com
+Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 13:41:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252518
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 14:14:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252527
 
-On Fri Dec 4, 2026 at 6:30 PM GMT, Esa Jaaskela wrote:
-> If the image content stays constant and only the CVE databases change,
-> which the AUTOREV in the sbom-cve-check fragment makes common, the
-> do_sbom_cve_check task runs again in a new build while
-> do_create_image_sbom_spdx task is not re-run. This in turn results in a
-> failure, as an SBOM with the full IMAGE_NAME containing the timestamp
-> cannot be found.
->
-> Read the SBOM through the ${IMAGE_LINK_NAME}.spdx.json link if it is
-> set. It points to the SBOM of the latest do_create_image_sbom_spdx run.
-> Fall back to ${IMAGE_NAME}.spdx.json if IMAGE_LINK_NAME is empty.
->
-> Signed-off-by: Esa Jaaskela <esa.jaaskela@suomi24.fi>
-> ---
->  meta/classes-recipe/sbom-cve-check.bbclass | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/meta/classes-recipe/sbom-cve-check.bbclass b/meta/classes-re=
-cipe/sbom-cve-check.bbclass
-> index 451595f1d7..3a9fb39df6 100644
-> --- a/meta/classes-recipe/sbom-cve-check.bbclass
-> +++ b/meta/classes-recipe/sbom-cve-check.bbclass
-> @@ -14,9 +14,9 @@ python do_sbom_cve_check() {
->      """
->      Task: Run sbom-cve-check analysis on SBOM.
->      """
-> -    sbom_path =3D d.expand("${DEPLOY_DIR_IMAGE}/${IMAGE_NAME}.spdx.json"=
-)
->      image_name =3D d.getVar("IMAGE_NAME")
->      link_name =3D d.getVar("IMAGE_LINK_NAME")
-> +    sbom_path =3D d.expand("${DEPLOY_DIR_IMAGE}/%s.spdx.json" % (link_na=
-me or image_name))
->      run_sbom_cve_check(d, sbom_path, image_name, link_name)
->  }
-> =20
+From: Daniel Turull <daniel.turull@ericsson.com>
 
-Hi,
+Backport patch to fix CVE-2026-124742.
 
-It would be simpler to always use ${IMAGE_LINK_NAME}. Do you have any
-actual use case where IMAGE_LINK_NAME is not set?
+References:
+  https://nvd.nist.gov/vuln/detail/CVE-2026-124742
+  https://www.cve.org/CVERecord?id=CVE-2026-124742
+  https://osv.dev/list?q=CVE-2026-124742
 
-Best regards,
+Upstream fix:
+  https://github.com/vda-linux/busybox_mirror/commit/b7c89c4 [nvd]
 
---=20
-Paul Barker
+Tested with ptest:
+Before: PASSED: 700, FAILED: 0, SKIPPED: 94, ABORTED: 0
+After: PASSED: 700, FAILED: 0, SKIPPED: 94, ABORTED: 0
+
+Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
+---
+ .../busybox/busybox/CVE-2026-124742.patch          | 172 +++++++++++++++++++++
+ meta/recipes-core/busybox/busybox_1.38.0.bb        |   1 +
+ 2 files changed, 173 insertions(+)
+
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-124742.patch b/meta/recipes-core/busybox/busybox/CVE-2026-124742.patch
+new file mode 100644
+index 0000000000..87714e1476
+--- /dev/null
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-124742.patch
+@@ -0,0 +1,172 @@
++From f61b5115264b91881d926fd240b3d1f51eb96937 Mon Sep 17 00:00:00 2001
++From: Denys Vlasenko <vda.linux@googlemail.com>
++Date: Sun, 8 Nov 2026 18:25:22 +0100
++Subject: [PATCH] volume_id/fat: prevent possible division by zero and crash
++
++function                                             old     new   delta
++volume_id_probe_vfat                                 830     841     +11
++
++Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
++
++CVE: CVE-2026-124742
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/b7c89c4]
++Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
++---
++ util-linux/volume_id/fat.c | 91 +++++++++++++++++++-------------------
++ 1 file changed, 46 insertions(+), 45 deletions(-)
++
++diff --git a/util-linux/volume_id/fat.c b/util-linux/volume_id/fat.c
++index fe3750880..176d33655 100644
++--- a/util-linux/volume_id/fat.c
+++++ b/util-linux/volume_id/fat.c
++@@ -39,41 +39,43 @@
++ 
++ struct vfat_super_block {
++ 	uint8_t		boot_jump[3];
++-	uint8_t		sysid[8];
++-	uint16_t	sector_size_bytes;
++-	uint8_t		sectors_per_cluster;
++-	uint16_t	reserved_sct;
++-	uint8_t		fats;
++-	uint16_t	dir_entries;
++-	uint16_t	sectors;
++-	uint8_t		media;
++-	uint16_t	fat_length;
++-	uint16_t	secs_track;
++-	uint16_t	heads;
++-	uint32_t	hidden;
++-	uint32_t	total_sect;
+++	uint8_t		sysid[8];            /* 003 name - can be used to special case partition manager volumes */
+++	uint16_t	sector_size_bytes;   /* 00b bytes per logical sector */
+++	uint8_t		sectors_per_cluster; /* 00d sectors/cluster */
+++	uint16_t	reserved_sct;        /* 00e reserved sectors (sector offset of 1st FAT relative to volume start) */
+++	uint8_t		fats;                /* 010 number of FATs */
+++	uint16_t	dir_entries;         /* 011 root directory entries */
+++	uint16_t	sectors;             /* 013 volume size in sectors */
+++	uint8_t		media;               /* 015 media code */
+++	uint16_t	fat_length;          /* 016 sectors/FAT, must be 0 for FAT32 */
+++	uint16_t	secs_track;          /* 018 sectors per track */
+++	uint16_t	heads;               /* 01a number of heads */
+++	uint32_t	hidden;              /* 01c hidden sectors (sector offset of volume within physical disk) */
+++	uint32_t	total_sect;          /* 020 volume size in sectors (if sectors == 0 at offset 013) */
++ 	union {
++ 		struct fat_super_block {
++-			uint8_t		unknown[3];
++-			uint8_t		serno[4];
++-			uint8_t		label[11];
++-			uint8_t		magic[8];
+++			uint8_t		unknown[3];      /* 024 drive number,flags,ext_boot_sign(0x28/0x29)*/
+++			uint8_t		serno[4];        /* 027 volume serial number */
+++			uint8_t		label[11];       /* 02b volume label (exists if ext_boot_sign=0x29) */
+++			uint8_t		magic[8];        /* 036 typically "FATnn" (exists if ext_boot_sign=0x29) */
++ 			uint8_t		dummy2[192];
++ 			uint8_t		pmagic[2];
++ 		} PACKED fat;
++ 		struct fat32_super_block {
++-			uint32_t	fat32_length;
++-			uint16_t	flags;
++-			uint8_t		version[2];
++-			uint32_t	root_cluster;
++-			uint16_t	insfo_sector;
++-			uint16_t	backup_boot;
++-			uint16_t	reserved2[6];
++-			uint8_t		unknown[3];
++-			uint8_t		serno[4];
++-			uint8_t		label[11];
++-			uint8_t		magic[8];
++-			uint8_t		dummy2[164];
+++			uint32_t	fat32_length;    /* 024 sectors/FAT */
+++			uint16_t	flags;           /* 028 bit 8: fat mirroring, low 4: active fat */
+++			uint8_t		version[2];      /* 02a major, minor filesystem version (I see 0,0) */
+++			uint32_t	root_cluster;    /* 02c first cluster in root directory */
+++			uint16_t	insfo_sector;    /* 030 filesystem info sector (usually 1) */
+++			uint16_t	backup_boot;     /* 032 backup boot sector (usually 6) */
+++			uint16_t	reserved2[6];    /* 034 unused */
+++			uint8_t		drive_number;    /* 040 BIOS drive number */
+++			uint8_t		reserved3;       /* 041 unused */
+++			uint8_t		ext_boot_sign;   /* 042 0x29 if fields below exist (DOS 3.3+) */
+++			uint8_t		serno[4];        /* 043 volume serial number */
+++			uint8_t		label[11];       /* 047 volume label */
+++			uint8_t		magic[8];        /* 052 typically "FATnn" */
+++			uint8_t		dummy2[164];     /* 05a */
++ 			uint8_t		pmagic[2];
++ 		} PACKED fat32;
++ 	} PACKED type;
++@@ -152,24 +154,27 @@ int FAST_FUNC volume_id_probe_vfat(struct volume_id *id /*,uint64_t fat_partitio
++ 	if (vs == NULL)
++ 		return -1;
++ 
+++	/* cluster size check */
+++	if (vs->sectors_per_cluster == 0
+++	 || (vs->sectors_per_cluster & (vs->sectors_per_cluster-1))
+++	) {
+++		return -1;
+++	}
+++	/* ^^^ ensuring nonzero _before_ "goto valid"s below, or else DIV/0 later */
+++
++ 	/* believe only that's fat, don't trust the version
++ 	 * the cluster_count will tell us
++ 	 */
++ 	if (memcmp(vs->sysid, "NTFS", 4) == 0)
++ 		return -1;
++-
++ 	if (memcmp(vs->type.fat32.magic, "MSWIN", 5) == 0)
++ 		goto valid;
++-
++ 	if (memcmp(vs->type.fat32.magic, "FAT32   ", 8) == 0)
++ 		goto valid;
++-
++ 	if (memcmp(vs->type.fat.magic, "FAT16   ", 8) == 0)
++ 		goto valid;
++-
++ 	if (memcmp(vs->type.fat.magic, "MSDOS", 5) == 0)
++ 		goto valid;
++-
++ 	if (memcmp(vs->type.fat.magic, "FAT12   ", 8) == 0)
++ 		goto valid;
++ 
++@@ -184,23 +189,15 @@ int FAST_FUNC volume_id_probe_vfat(struct volume_id *id /*,uint64_t fat_partitio
++ 	) {
++ 		return -1;
++ 	}
++-
+++//TODO: the above check is bogus, FAT partitions are not required to contain boot code
++ 	/* heads check */
++ 	if (vs->heads == 0)
++ 		return -1;
++-
++-	/* cluster size check */
++-	if (vs->sectors_per_cluster == 0
++-	 || (vs->sectors_per_cluster & (vs->sectors_per_cluster-1))
++-	) {
++-		return -1;
++-	}
++-
+++//TODO: the heads value is meaningless (and unused) on most modern storage
++ 	/* media check */
++ 	if (vs->media < 0xf8 && vs->media != 0xf0)
++ 		return -1;
++-
++-	/* fat count*/
+++	/* fat count */
++ 	if (vs->fats != 2)
++ 		return -1;
++ 
++@@ -227,6 +224,7 @@ int FAST_FUNC volume_id_probe_vfat(struct volume_id *id /*,uint64_t fat_partitio
++ 	fat_size_sct = le16_to_cpu(vs->fat_length);
++ 	if (fat_size_sct == 0)
++ 		fat_size_sct = le32_to_cpu(vs->type.fat32.fat32_length);
+++//TODO: zero here means it's not a FAT volume (FAT table can't have zero sectors). > 0x7fffffff bogus too
++ 	fat_size_sct *= vs->fats;
++ 	dbg("fat_size_sct 0x%x", fat_size_sct);
++ 
++@@ -250,6 +248,9 @@ int FAST_FUNC volume_id_probe_vfat(struct volume_id *id /*,uint64_t fat_partitio
++ 	if (cluster_count > FAT16_MAX)
++ 		goto fat32;
++ 
+++//TODO: check "dir_entries != 0"? It can't be zero for FAT12/16
+++//TODO: check "vs->fat_length != 0"? FAT12/16 must use this 16-bit field for FAT sector count, only FAT32 can fall back to vs->type.fat32.fat32_length
+++
++ 	/* the label may be an attribute in the root directory */
++ 	root_start_off = (reserved_sct + fat_size_sct) * sector_size_bytes;
++ 	dbg("root dir start 0x%llx", (unsigned long long) root_start_off);
+diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-core/busybox/busybox_1.38.0.bb
+index e1fe7522b4..d8dca1a1eb 100644
+--- a/meta/recipes-core/busybox/busybox_1.38.0.bb
++++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
+@@ -67,6 +67,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
+            file://CVE-2026-108119.patch \
+            file://CVE-2026-88831.patch \
+            file://CVE-2026-88840.patch \
++           file://CVE-2026-124742.patch \
+            "
+ SRC_URI:append:libc-musl = " file://musl.cfg"
+ SRC_URI:append:x86-64 = " file://sha_accel.cfg"
+
+-- 
+2.43.0
+
 
