@@ -1,350 +1,233 @@
-Received: from aer-iport-5.cisco.com (aer-iport-5.cisco.com [173.38.203.67])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.17605.1796896869433768188
+Received: from MA0PR01CU012.outbound.protection.outlook.com (MA0PR01CU012.outbound.protection.outlook.com [40.107.57.4])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17559.1796896667232034226
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 02:01:10 -0800
+ Thu, 10 Dec 2026 01:57:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=dKGazE+5;
- spf=pass (domain: cisco.com, ip: 173.38.203.67, mailfrom: dkelaiya@cisco.com)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=10655; q=dns/txt;
-  s=iport01; t=1796896869; x=1798106469;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=XM+3fhbqN5hMaxTqjiouwxGb3cADYFRgiL9tDgFQlhY=;
-  b=dKGazE+5lrExGIITkpPONq04pOV1m7Z4xJUxxcIhLAgbdpfl5v1LWH/N
-   kPVGGZ9WgkQ8lLzO8comvVIPO3FoE9RwI6Aj925busnbTQ8d0X5NQG+5Z
-   1ga01ZHXg4+AWU6XzyUAZzwKIso5nPObLYAtu/O/sQwxg67KKiN2patyf
-   9HqiBges09gnCTNRwADAoLwCGD4MJfDpXqdVC4BVOOaEc0Cm2L5ikBj4a
-   RNftHR7+C6u+r5uqSBo15e5hcB/QnO6+4z4RuqyT9s49OQZ67YNPk/vO9
-   FSETo4nukIKOwWEpcUFj+XlO1qtNhQU0LQR9/kGCNp6aGAJHPGKRx1cm4
-   g==;
-X-CSE-ConnectionGUID: 0VmAvjWYSt2tc/NyWTYijQ==
-X-CSE-MsgGUID: 93HjVbPzSJalP0z9xUGheA==
-X-IPAS-Result: =?us-ascii?q?A0BNAgCCdxpr/9VK/pBaglmCGD91YENJA5ZKkVOIVIQFg?=
- =?us-ascii?q?X4PAQEBDy4WDQQBAYUFjiYCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBA?=
- =?us-ascii?q?QECAQcFgQ4Thk8NkBIBAgEEJgsBGAEtLAMBAlYEIyGDAgGCdAMRuV+BeTOBA?=
- =?us-ascii?q?YMpAYFU2zMBCxQBgTiFQognXRgBhH8nGxuBcoEVg2qBBYFcAQECGIEwhlwEg?=
- =?us-ascii?q?iKBDIFUHmSMDAKBSIoDSIEeA1ksAVUTDQoLBwWBaAM1EioVbjIdgSM7F4EHG?=
- =?us-ascii?q?wYFgRyBHoESgQNbgSsmXQEhgQaBdgKCUIIAAgFGQQ4HRVMJJUMSRyQiCBIJA?=
- =?us-ascii?q?RMaLAqBGjU8CSY/FQxnCxoFYQgCDQxyORAwHCQvBRcmPBsHgQwnHRsXDgIoB?=
- =?us-ascii?q?hUhC4ELGgUHbQcVGA1IESw3FRkEPm4HlS14gggNARI9FjsBByQgAmN6LSKSb?=
- =?us-ascii?q?x0JCJAVgiGBNZ4egT4KKIN7jCaNP4d8GjOqcwuYfYoLKoNWFpUjNGiEa4FoP?=
- =?us-ascii?q?IFZcBWDIglKGQ+OLgsLgRQBCYJChRPJRicyAgkDLwEBBwIHDgMLgWiQAYF/A?=
- =?us-ascii?q?QE?=
-IronPort-Data: A9a23:6ykqEauVeWB3HUaJXaEHozCD8efnVAJfMUV32f8akzHdYApBsoF/q
- tZmKT/SO/uIZjDwc9BwOoS3oBtTv5ODzN4xHAtrrys8RigXgMeUXt7xwmUckM+xwmwvaGo9s
- q3yv/GZdJhcokf0/0nrb/656ykmiMlkf5KkYMbcICd9WAR4fykojBNnioYRj5Vh6TSDK1vlV
- eja/YuFaTdJ5xYuajhKsvja8Es21BjPkGpwUmIWNKgjUGD2zxH5PLpHTYmtIn3xRJVjH+LSb
- 47r0LGj82rFyAwmA9Wjn6yTWhVirmn6ZFXmZtJ+AsBOszAazsAA+v9T2Mk0NS+7vw60c+VZk
- 72hg3AfpTABZcUgkMxFO/VR/roX0aduoNcrKlDn2SCfItGvn3bEm51T4E8K0YIwothyKH9My
- s0jNGoRZVellt2K8bO5c7w57igjBJGD0II3s3x6iDWcBvE8TNWaGePB5MRT23E7gcUm8fT2P
- pZFL2AyMFKfP1sVYwx/5JEWxI9EglHzcDBcoVOErII84nPYy0p6172F3N/9JIfTGZ8MwhvwS
- mTurj/ZAC8QDM6k6zOByiq+1//ysiP2cddHfFG/3rsw6LGJ/UQUEBAQWF6xrPW1h0L7UNVFJ
- mQQ+zEytu417EGtQ9z3UhG0rXLCuQQTM+e8CMUz5RvIzu/f5ByUQzFeCDVAc9ch8sQxQFTGy
- 2O0oj8gPhQ32JX9dJ5X3u78Qe+aUcTNEVI/WA==
-IronPort-HdrOrdr: A9a23:W4OY8aqUFTxzeVKMhvisGREaV5odeYIsimQD101hICG9vPb2qy
- nIpoV/6faaslcssR0b9OxoW5PwI080i6QU3WB5B97LN2PbUQCTQr2Kg7GP/9SZIVycysdtkY
- F9bqN5FNr8SXJ+jcr8/U2ENuxI+qjizEht7t2uqUuEimpRGsZd0zs=
-X-Talos-CUID: 9a23:vaHK+GwxVzsMRJqLHAvaBgVMJMUMbH/i/UzMeVOzTkB4d4GkSF2prfY=
-X-Talos-MUID: =?us-ascii?q?9a23=3AdqQsGww4oLvkfDyl0FchfKSNL1OaqPX1KEIzm60?=
- =?us-ascii?q?UgOuNMRQoKWaNsRu3T6Zyfw=3D=3D?=
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.29,89,1794873600"; 
-   d="scan'208";a="63142145"
-Received: from aer-l-core-12.cisco.com ([144.254.74.213])
-  by aer-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 10 Dec 2026 10:01:07 +0000
-Received: from sjc-ads-5675.cisco.com (sjc-ads-5675.cisco.com [10.28.88.189])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by aer-l-core-12.cisco.com (Postfix) with ESMTPS id 22A4618000AFC;
-	Thu, 10 Dec 2026 10:01:07 +0000 (GMT)
-Received: by sjc-ads-5675.cisco.com (Postfix, from userid 1887444)
-	id BEF2DCC1611; Thu, 10 Dec 2026 02:01:05 -0800 (PST)
-From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bmwtechworks.in header.s=selector1 header.b=Uvr4dfZC;
+ spf=pass (domain: bmwtechworks.in, ip: 40.107.57.4, mailfrom: upstream_ip-sk@bmwtechworks.in)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=n5tkYZGhl6B/03OpDtg+5VNI/Rb9zsC8Q/x0QEbb7XeSJ1QFzOFT5K0U01Ww2FCF6cSs13BTNVVRXNcrJCLxIycFkkqoTR7WGWMzav0dJo9B4CPQ808FuevmSm9smBCm8lORkHJzXm1Uj5AYcV5sgE1pH3H/metHYvTFmSynzvEpB+Fwha6iaECbUpfNqmzvKusMaWZ6eal6w2Ae4weerOxXVHzflBoKZ/CvsXPQkLM/bfUW0dJKwam0LqS8pS4akXWb2QAxUu/p9OnMdvqa1vC2nb47yU5ofOa+u+AbbZ+en7XF0a8tpbAkYtzCx86XzvjR0bwPEyY8hKgGcP/Z3Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yGHWn9V+Huk+jR3eF2z294NBzNgQBId/10rsDs8SERY=;
+ b=K87tPObIdCqKrLXe1Nv1rVBeK3M9C3SnR48hzhDt/l71BQT3pu3U8iUCRtnZHPDIVYMYcVXtumEY3ZpTnexHk+pLUw7+7ByRtyX3/UMtWa952rgv4LpCj5ywyc8k43SMzruJwI9sJk510Ibaq0kGF1u9uDUfx86R0si0IDEA5IFffsuUM5DGY16JWGxTGw81JpMw32TOTwwt1RGTLCfv2oifKuehHKL7xJcxnMypnIBM48dr+H5oUJPGI3rkb9snQ4xe4R8Inyod45mcAPeURSvE/Zaz94ZyTDuPTBQMtYXCYQerB6A4oB9NgFjKUt077jetQby9w7enJBjPJkKJAA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bmwtechworks.in; dmarc=pass action=none
+ header.from=bmwtechworks.in; dkim=pass header.d=bmwtechworks.in; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bmwtechworks.in;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yGHWn9V+Huk+jR3eF2z294NBzNgQBId/10rsDs8SERY=;
+ b=Uvr4dfZCPKKqMqAUYSTpurFMbLbZOjMN6WLmER/wUO22GcTrLMeYxxI90CWr1uSS34RGqMWMDXRHAjVglawfb5m1KEOqHE6/9ecbyDO2vuJsQKu6iqk8b7CegDR9n24IdmZq6S3iKWJsQg+511GZDywAM+jn30dPlMviC58vx3Mm87hvgeAq/6EEhE8mAVDrdDuD1btIs7AZvllOM95kaVG+YndMG5W1bzQEVOl++P7SCgoxIWBsDoWZKVdH4+RczHuXKjt5l3HwduTy0VzVrKJjC1rmNdpBgNnVtmYkavxlssNfQRKUBXKE5LyXFH/kLQiVNjXFL/gos9Fnfj3BXg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bmwtechworks.in;
+Received: from MAYP287MB3754.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:148::9)
+ by PN2P287MB1503.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:1b4::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
+ 2026 09:43:11 +0000
+Received: from MAYP287MB3754.INDP287.PROD.OUTLOOK.COM
+ ([fe80::ef09:5a67:49d7:9504]) by MAYP287MB3754.INDP287.PROD.OUTLOOK.COM
+ ([fe80::ef09:5a67:49d7:9504%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 09:43:11 +0000
+From: Sana Kazi <UpStream_IP-SK@bmwtechworks.in>
 To: openembedded-core@lists.openembedded.org
-Cc: Darsh Kelaiya <dkelaiya@cisco.com>
-Subject: [OE-core][blacksail][PATCH v2 1/2] perl: fix CVE-2026-15534
-Date: Thu, 10 Dec 2026 02:01:02 -0800
-Message-Id: <20261210100102.2269820-1-dkelaiya@cisco.com>
-X-Mailer: git-send-email 2.35.6
+CC: Sana Kazi <Kazi.S@bmwtechworks.in>
+Subject: [oe-core][master][PATCHv4] alsa-lib: Add ptest
+Date: Thu, 10 Dec 2026 15:13:03 +0530
+Message-ID: <20261210094303.1470619-1-UpStream_IP-SK@bmwtechworks.in>
+X-Mailer: git-send-email 2.43.0
+X-ClientProxiedBy: PN4PR01CA0085.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:2ae::6) To MAYP287MB3754.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:148::9)
+Return-Path: UpStream_IP-SK@bmwtechworks.in
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-5675.cisco.com [10.28.88.189];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 10.28.88.189, sjc-ads-5675.cisco.com
-X-Outbound-Node: aer-l-core-12.cisco.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MAYP287MB3754:EE_|PN2P287MB1503:EE_
+X-MS-Office365-Filtering-Correlation-Id: fdee4f1c-a9f6-462c-12dc-08df56a20128
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|376014|52116014|1800799024|23010399003|18002099003|55112099003|38350700014|260925021911599003|10067099003|260925021311599003|260925022911599003|261022115727099003|261022075727099003|261026140227099003|261022113327099003|261022105027099003|261021130227099003|261102123227099003|261009223027099003|261021123027099003|261021121427099003|261021135927099003|261026130827099003|261026121527099003|261028144727099003|12006099003|11063799006|56012099006|6133799003;
+X-Microsoft-Antispam-Message-Info: 0FjORs0Ewzjaf4H7RUlsB5/owGQQJJP4v277GtrWGqWDDueCvm9yE+qbDZq7H19OQyj3pVYHfV6vYP7ztNlqbDvr9SlQv5e0d45eM9uNvx9MjkIImNp11uHVQDFPWzPC7v042ZlsxZNrE+ufigCdrFs+gmFVR/c1I4mall80BhL59HQkDwZ+l3BKaoy7nkVM+usZ7VB4sYqJWXRitTCIjbwS/5YoaAkL0McvxRSzVF/ZcEQpax1GeeLaJCvYFwsi+xyEKCHs+dGY82bYzfw0eOEth5S1En+ANoawod0yA+P3EKJEiw70q+nB/O8yFCbH7RI8Ea+PzqMTBwhtuBLKnTR/bg5COC0PSp3+qW1AYhHvtVy/ChLvCyxxbq6Qu46nLmPiPj/L4cBEHadMnU2lrupeLxA2VZPDeoP3I9j8wXAZMhhBz4RW5jd/4ziXrU5C+03B+d+ZyVLkqLIRvRQn2269Dqw6dfPqaphgshLk3+f6pG9vLRzWjpLHkaSAen0yn2uGCa+EjUtEWET2NkilfLNT8fo8lddGshtOC+V4Ls62k3GXRs6L/oonrizndIXGARHlkYMpezDT9tnGanlVWCJg8dBhFATy+2V+lH8qCN04dOUgJ3lPDpalAsJkPwmY5wm19vYU9pXucErFqSf3vnE2quUqA90cbTA80welK3c=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MAYP287MB3754.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(52116014)(1800799024)(23010399003)(18002099003)(55112099003)(38350700014)(260925021911599003)(10067099003)(260925021311599003)(260925022911599003)(261022115727099003)(261022075727099003)(261026140227099003)(261022113327099003)(261022105027099003)(261021130227099003)(261102123227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261021135927099003)(261026130827099003)(261026121527099003)(261028144727099003)(12006099003)(11063799006)(56012099006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?28Dfp+s3IODcmBOQvbANEgWCREhqM/8pwcqZnhdFieCttNWIVuJmxS5oY894?=
+ =?us-ascii?Q?qxyUNGA32gxHfbIK28Tui8SHyPyotNXqjhuRSpajaTitNy6ZjkHP+hcb1kDS?=
+ =?us-ascii?Q?cr9/kWRiy1ds2yIiL12YMBFVTA9cIls1gtq/weMt7w1nJFBzyisxsBKmH1du?=
+ =?us-ascii?Q?JrPqD0LcFAJOFmEN74udCRWRp6A5sYKrouArslb/LiA+Ak4z1+eQh1xhCYiM?=
+ =?us-ascii?Q?GW7CyVErCl1/24KEXlsaXXVpkMuyktN7yLLh4nF6CbFWJLRyM59kKg1sX0Mm?=
+ =?us-ascii?Q?FBg1A3u5bzuALiZWeU7pktmdzIrTtI+UKzaFelmIuMivicUSVegTENwb8PWz?=
+ =?us-ascii?Q?WUSPsGhaxt8yRD1yjB4aU0Wp2B5vjo8z+dF8NNsGO/3ChdXHFdV+2fCElZ07?=
+ =?us-ascii?Q?M3UtFArpqnkquonh3GyZ/S+2PfYy6iPNOPHEtgNzfZrjRvvmhZVCNjGYzLod?=
+ =?us-ascii?Q?XmeakFotypyRbGj7yIj/3oHJrcGhn9hPFgWnc8m5mKiSYBjO0wn8ASPnrrUL?=
+ =?us-ascii?Q?82BZ7RC6L+ZWm0I1INXGTzjQnLI3U7PZDxlkmlTVg9fTfJWEV3PqXgDs68Du?=
+ =?us-ascii?Q?Hd8QTeORco4l587vxwzbFAsi+h5BOsUaPjE6uvNf+jqZZ8Ru9j3L2xAK4VLH?=
+ =?us-ascii?Q?br980ovvdm6gzO6tCrJYDxQqlEjxyR0uaDCxM4nUGqtc23xEJkFmLVz3Asih?=
+ =?us-ascii?Q?wmB/bgVix7bvlwyRfjEagDOR5y3XeuKlq+2u4z/kygn66xanzqVFhz/VJYgH?=
+ =?us-ascii?Q?KTMkmoZRd/6JqzKNU8WujDIUaPtjQKj6940p3K8tEk69sUHS4B7hxMLF+HwD?=
+ =?us-ascii?Q?+RUZw4T9m9MXts2xIG3iP1iIX/IRt9pnjk3P6T7NlZlt+FptD0xP5yE9sW5w?=
+ =?us-ascii?Q?MpMTz5Qoor8SGFz2VMTgC/rZDBda4H2KG9TzHi9YRS3JlGU3S7INN47zzQ6A?=
+ =?us-ascii?Q?JclZwXcUalBT1MdAN0nABQD1B82sIe7M/2Ltd3xfZBMtCS8Tgyj7oD2/FMoN?=
+ =?us-ascii?Q?R/L0kaZWwNZx0QmVtl5eFKj6mtK7mYYA78TrJy1FltgicZHlIthwfT6Sw6Vt?=
+ =?us-ascii?Q?s9iwiZBplOz1COLtrMgUyJqPwnm3G++Mo7M/CD4nYUqSb8M2jV+A8TsJh0N5?=
+ =?us-ascii?Q?cJ7znMYQXufs+pcNVLe2Bt+/+8Jb7MmHOIs8cfQF5LToNSJgl3CdeC9gUAZS?=
+ =?us-ascii?Q?huUIlwy7PvhiWkgy85oXxeMkzjJsWEdThNlrOQaieBiRinq4i1+AsjXTxSQY?=
+ =?us-ascii?Q?MJlKlLPm976SMvIE/Mm/Qk1s+CmDcAisjw3a9zSGeARTOz6qqsThQJkey5WZ?=
+ =?us-ascii?Q?C5T+dssxBBDodQkRA+pTyay0QrSqSPtZZSU4NtNLMLg2idf5p5OR1YnTwtRG?=
+ =?us-ascii?Q?ULVF3zJJ4sVyKiPdIdM5dQX3PjIv4JILNjuaiI9R/HrRmr5hPAp+0Vi3/onx?=
+ =?us-ascii?Q?26ydLFWrUzYXabjJnFgiPWrKkZbckkA24TdPzIec8P67+axPcCAX53O6GPiD?=
+ =?us-ascii?Q?dNJ851jI6bzpL2f8kfe48q9VYNLN4gw931nDCFBzDTefFcur/XGr9DQsJwlS?=
+ =?us-ascii?Q?D0qji0MmKM9j3h/yN3YZmjM2b0KYwmMs4CERvKBthSJt+61k0g2BMxkxO6wr?=
+ =?us-ascii?Q?KofxzXarSdRrn5ASTNjNHeYYF24T0LrnGPvHUERN14UC8K4Vg3UcF2wykRnE?=
+ =?us-ascii?Q?bBciAlNQ2X8r4CJ+oCbarGYrvxW8o57wu4LwvPHfhvJ7rSsjfjcbLtehUQ81?=
+ =?us-ascii?Q?qqUkbhMq1LiVS0gBxyIBsu5NE/XTlMM=3D?=
+X-OriginatorOrg: bmwtechworks.in
+X-MS-Exchange-CrossTenant-Network-Message-Id: fdee4f1c-a9f6-462c-12dc-08df56a20128
+X-MS-Exchange-CrossTenant-AuthSource: MAYP287MB3754.INDP287.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 09:43:11.6298
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 970fa6fd-1031-4cc6-8c56-488f3c61cd05
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5KbMQGR9rxuy6FcOiOVRvjckYH81wiZjUXwczf7dgPNY+vYKwydQ3JYxwqBsqCh4yxsz07gN31TY1svxzgklzcjLrM1blhWkoD4r4BFpm7k=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN2P287MB1503
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 10:01:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252497
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 10:30:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252498
 Content-Type: text/plain; charset="utf-8"
 
-From: Darsh Kelaiya <dkelaiya@cisco.com>
+From: Sana Kazi <Kazi.S@bmwtechworks.in>
 
-Backport the two upstream regex cache changes [1,2] identified in the
-CVE announcement [3]. The first adjusts the countdown states so the
-second can use STRLEN counters and guard cache allocation arithmetic.
-The follow-up discussion clarifies the affected version range [4].
+alsa-lib is a user space library that provides audio and MIDI
+functionality apis for simplifying application programming
+and provide higher level functionality
 
-The same source changes are merged on OE-Core master [5].
+ptest executes below binaries on target:
+1. config
+2. control
+3. client_event_filter
+4. midi_event
 
-[1] https://github.com/Perl/perl5/commit/568e6fd238867bb9e99fa3f47cba3169009239e0
-[2] https://github.com/Perl/perl5/commit/54cf3d44cbbedd17d774e9a37921963e8fd5d0cb
-[3] https://www.openwall.com/lists/oss-security/2026/08/09/12
-[4] https://www.openwall.com/lists/oss-security/2026/08/09/13
-[5] https://git.openembedded.org/openembedded-core/commit/?id=490e4b309d15a5653d61371608972ac2000ecfc9
+The rest tests (pcm, seq, rawmidi, timer, latency, chmap, audio_time,
+etc.) either require real PCM/sequencer/timer/rawmidi hardware
+and hang or fail without it, or are manual CLI tools needing
+explicit device arguments, so they're unsuitable for unattended
+ptest runs.
 
-Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
+Signed-off-by: Sana Kazi <Kazi.S@bmwtechworks.in>
 ---
-Changes in v2:
-- Justify the local changes in p2's Backport Changes section.
-- Keep the source hunks unchanged and cite the OE-Core master fix.
----
- .../perl/files/CVE-2026-15534_p1.patch        |  79 ++++++++++
- .../perl/files/CVE-2026-15534_p2.patch        | 136 ++++++++++++++++++
- meta/recipes-devtools/perl/perl_5.44.0.bb     |   2 +
- 3 files changed, 217 insertions(+)
- create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-15534_p1.patch
- create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch
+ .../distro/include/ptest-packagelists.inc     |  1 +
+ .../alsa/alsa-lib/run-ptest                   | 16 ++++++++
+ .../alsa/alsa-lib_1.2.16.1.bb                 | 40 ++++++++++++++++++-
+ 3 files changed, 56 insertions(+), 1 deletion(-)
+ create mode 100644 meta/recipes-multimedia/alsa/alsa-lib/run-ptest
 
-diff --git a/meta/recipes-devtools/perl/files/CVE-2026-15534_p1.patch b/meta/recipes-devtools/perl/files/CVE-2026-15534_p1.patch
+diff --git a/meta/conf/distro/include/ptest-packagelists.inc b/meta/conf/di=
+stro/include/ptest-packagelists.inc
+index 6c8ff85fd0..b597ad6675 100644
+--- a/meta/conf/distro/include/ptest-packagelists.inc
++++ b/meta/conf/distro/include/ptest-packagelists.inc
+@@ -5,6 +5,7 @@
+ #
+ PTESTS_FAST =3D "\
+     acl \
++    alsa-lib \
+     apr-util \
+     attr \
+     avahi \
+diff --git a/meta/recipes-multimedia/alsa/alsa-lib/run-ptest b/meta/recipes=
+-multimedia/alsa/alsa-lib/run-ptest
 new file mode 100644
-index 00000000000..5cfd64e9bcf
+index 0000000000..dcf44e9fa9
 --- /dev/null
-+++ b/meta/recipes-devtools/perl/files/CVE-2026-15534_p1.patch
-@@ -0,0 +1,79 @@
-+From 568e6fd238867bb9e99fa3f47cba3169009239e0 Mon Sep 17 00:00:00 2001
-+From: David Mitchell <davem@iabyn.com>
-+Date: Tue, 30 Jun 2026 11:19:45 +0100
-+Subject: [PATCH] regex super-linear cache: make countdown unsigned
++++ b/meta/recipes-multimedia/alsa/alsa-lib/run-ptest
+@@ -0,0 +1,16 @@
++#!/bin/sh
++set -eu
 +
-+The super-linear cache is a block of flag bits malloc()ed during regex
-+execution for patterns such as:
-+
-+    ((aaa)+)+
-+
-+which can go exponential in run time. The idea is that after the pattern
-+has been executing for a while, the cache is malloced(), and subsequent
-+failed iterations set a flag in the cache indicating a fail at this
-+position, so that it can be failed quickly if a similar point is
-+reached again after backtracking.
-+
-+The "executing for a while" bit is determined by setting a counter to a
-+largish value, then counting down each time a WHILEM node is executed.
-+When the count reaches zero, the cache is malloc()ed. When the count
-+reaches -1, the cache becomes active, and no more decrements are done.
-+
-+This commit changes it so that the zero and -1 above become 1 and 0.
-+This will allow the counter be made unsigned.
-+
-+This commit's only side effect is that the SLC will become active one
-+iteration earlier than it did before. This isn't really an issue, as the
-+current count start value is an extremely vague heuristic: the value
-+used at the moment is (string length) x (the number of WHILEM nodes
-+which can participate in the SLC).
-+
-+Actually changing the counter's type to unsigned will be done in the
-+next commit.
-+
-+CVE: CVE-2026-15534
-+Upstream-Status: Backport [https://github.com/Perl/perl5/commit/568e6fd238867bb9e99fa3f47cba3169009239e0]
-+
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
-+ regexec.c | 8 +++++---
-+ 1 file changed, 5 insertions(+), 3 deletions(-)
-+
-+diff --git a/regexec.c b/regexec.c
-+index 61b5c4a..53987b7 100644
-+--- a/regexec.c
-++++ b/regexec.c
-+@@ -9142,7 +9142,8 @@ NULL
-+                     reginfo->poscache_iter = reginfo->poscache_maxiter;
-+                 }
-+ 
-+-                if (reginfo->poscache_iter-- == 0) {
-++                if (reginfo->poscache_iter == 1) {
-++                    reginfo->poscache_iter--;
-+                     /* initialise cache */
-+                     const SSize_t size = (reginfo->poscache_maxiter + 7)/8;
-+                     regmatch_info_aux *const aux = reginfo->info_aux;
-+@@ -9163,11 +9164,10 @@ NULL
-+                     );
-+                 }
-+ 
-+-                if (reginfo->poscache_iter < 0) {
-++                if (reginfo->poscache_iter == 0) {
-+                     /* have we already failed at this position? */
-+                     SSize_t offset, mask;
-+ 
-+-                    reginfo->poscache_iter = -1; /* stop eventual underflow */
-+                     offset  = (FLAGS(scan) & 0xf) - 1
-+                                 +   (locinput - reginfo->strbeg)
-+                                   * (FLAGS(scan)>>4);
-+@@ -9183,6 +9183,8 @@ NULL
-+                     ST.cache_offset = offset;
-+                     ST.cache_mask   = mask;
-+                 }
-++                else
-++                    reginfo->poscache_iter--;
-+             }
-+ 
-+             /* Prefer B over A for minimal matching. */
-+-- 
-+2.35.6
-diff --git a/meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch b/meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch
-new file mode 100644
-index 00000000000..5ef6a80804e
---- /dev/null
-+++ b/meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch
-@@ -0,0 +1,136 @@
-+From 54cf3d44cbbedd17d774e9a37921963e8fd5d0cb Mon Sep 17 00:00:00 2001
-+From: David Mitchell <davem@iabyn.com>
-+Date: Tue, 30 Jun 2026 12:14:52 +0100
-+Subject: [PATCH] regex: make superlinear cache 64-bit clean
-+
-+(See the previous commit for an explanation of what the SLC is).
-+
-+The iter and maxiter variables associated with the SLC are currently
-+declared as I32. This causes various possible issues, including
-+potential out of bounds reads and writes of the cache in the presence of
-+very large strings and many WHILEM nodes: for example when the string is
-+over 128Mb and there are 16 nodes (the max).
-+
-+Following on from the previous commit which made iter never be negative,
-+this commit changes the variables' type to STRLEN (typically equal to
-+U64 on 64-bit systems) and does calculations in a way to avoid potential
-+overflows. If an overflow *could* occur, the cache isn't enabled.
-+
-+Previously, a -ve overflow was "fixed" by setting maxiter to I32_MAX, and
-++ve overflows weren't detected.
-+
-+No tests are added, since this code only affects very large strings
-+using lots of memory and iterations, and such tests would crash on small
-+memory machines.
-+
-+CVE: CVE-2026-15534
-+Upstream-Status: Backport [https://github.com/Perl/perl5/commit/54cf3d44cbbedd17d774e9a37921963e8fd5d0cb]
-+
-+Backport Changes:
-+- Use STRLEN for computed and saved cache offsets, and cast the
-+  pointer difference before multiplication. The cache bit count is
-+  bounded as STRLEN, but a signed computed offset can overflow on
-+  32-bit systems and an I32 saved offset can truncate a valid index.
-+  The cast keeps multiplication in the guard's unsigned width.
-+- Skip cache processing when the allocation guard rejects the size.
-+  Otherwise a zero countdown can be treated as an active cache and
-+  access storage not allocated for this match. Ordinary WHILEM
-+  matching continues without the cache.
-+
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
-+ regexec.c | 31 ++++++++++++++++++++-----------
-+ regexp.h  |  6 +++---
-+ 2 files changed, 23 insertions(+), 14 deletions(-)
-+
-+diff --git a/regexec.c b/regexec.c
-+index 53987b7..e265e95 100644
-+--- a/regexec.c
-++++ b/regexec.c
-+@@ -9133,22 +9133,29 @@ NULL
-+                 if (!reginfo->poscache_maxiter) {
-+                     /* start the countdown: Postpone detection until we
-+                      * know the match is not *that* much linear. */
-+-                    reginfo->poscache_maxiter
-+-                        =    (reginfo->strend - reginfo->strbeg + 1)
-+-                           * (FLAGS(scan)>>4);
-+-                    /* possible overflow for long strings and many CURLYX's */
-+-                    if (reginfo->poscache_maxiter < 0)
-+-                        reginfo->poscache_maxiter = I32_MAX;
-+-                    reginfo->poscache_iter = reginfo->poscache_maxiter;
-++                    STRLEN len = reginfo->strend - reginfo->strbeg;
-++                    /* number of participating WHILEMs */
-++                    U8 n = (FLAGS(scan)>>4);
-++
-++                    /* Only do the calculations and enable the cache if it
-++                     * won't overflow. This test is equivalent to:
-++                     *    ((len + 1) * n  + 7) <= max(STRLEN)
-++                     */
-++                    if (len < ((~(STRLEN)0) - 7)/n) {
-++                        reginfo->poscache_maxiter = (len + 1) * n;
-++                        reginfo->poscache_iter = reginfo->poscache_maxiter;
-++                    }
-++                    else
-++                        goto whilem_no_cache;
-+                 }
-+ 
-+                 if (reginfo->poscache_iter == 1) {
-+                     reginfo->poscache_iter--;
-+                     /* initialise cache */
-+-                    const SSize_t size = (reginfo->poscache_maxiter + 7)/8;
-++                    const STRLEN size = (reginfo->poscache_maxiter + 7)/8;
-+                     regmatch_info_aux *const aux = reginfo->info_aux;
-+                     if (aux->poscache) {
-+-                        if ((SSize_t)reginfo->poscache_size < size) {
-++                        if (reginfo->poscache_size < size) {
-+                             Renew(aux->poscache, size, char);
-+                             reginfo->poscache_size = size;
-+                         }
-+@@ -9166,10 +9173,11 @@ NULL
-+ 
-+                 if (reginfo->poscache_iter == 0) {
-+                     /* have we already failed at this position? */
-+-                    SSize_t offset, mask;
-++                    STRLEN offset;
-++                    SSize_t mask;
-+ 
-+                     offset  = (FLAGS(scan) & 0xf) - 1
-+-                                +   (locinput - reginfo->strbeg)
-++                                +   (STRLEN)(locinput - reginfo->strbeg)
-+                                   * (FLAGS(scan)>>4);
-+                     mask    = 1 << (offset % 8);
-+                     offset /= 8;
-+@@ -9187,6 +9195,7 @@ NULL
-+                     reginfo->poscache_iter--;
-+             }
-+ 
-++          whilem_no_cache:
-+             /* Prefer B over A for minimal matching. */
-+ 
-+             if (cur_curlyx->u.curlyx.minmod) {
-+diff --git a/regexp.h b/regexp.h
-+index fbe89eb..6d8fc6f 100644
-+--- a/regexp.h
-++++ b/regexp.h
-+@@ -830,8 +830,8 @@ typedef struct {
-+     char *cutpoint;      /* (*COMMIT) position (if any) */
-+     regmatch_info_aux      *info_aux; /* extra fields that need cleanup */
-+     regmatch_info_aux_eval *info_aux_eval; /* extra saved state for (?{}) */
-+-    I32  poscache_maxiter; /* how many whilems todo before S-L cache kicks in */
-+-    I32  poscache_iter;    /* current countdown from _maxiter to zero */
-++    STRLEN poscache_maxiter; /* how many whilems todo before S-L cache kicks in */
-++    STRLEN poscache_iter;    /* current countdown from _maxiter to zero */
-+     STRLEN poscache_size;  /* size of regmatch_info_aux.poscache */
-+     bool intuit;    /* re_intuit_start() is the top-level caller */
-+     bool is_utf8_pat;    /* regex is utf8 */
-+@@ -1044,7 +1044,7 @@ typedef struct regmatch_state {
-+             CHECKPOINT  cp;             /* see note above "struct branchlike" */
-+             CHECKPOINT  lastcp;         /* see note above "struct branchlike" */
-+             char        *save_lastloc;  /* previous curlyx.lastloc */
-+-            I32		cache_offset;
-++            STRLEN      cache_offset;
-+             I32		cache_mask;
-+         } whilem;
-+ 
-+-- 
-+2.35.6
-diff --git a/meta/recipes-devtools/perl/perl_5.44.0.bb b/meta/recipes-devtools/perl/perl_5.44.0.bb
-index 2c2e0755788..8b301a851c3 100644
---- a/meta/recipes-devtools/perl/perl_5.44.0.bb
-+++ b/meta/recipes-devtools/perl/perl_5.44.0.bb
-@@ -15,6 +15,8 @@ SRC_URI = "https://www.cpan.org/src/5.0/perl-${PV}.tar.gz;name=perl \
-            file://perl-dynloader.patch \
-            file://0002-Constant-Fix-up-shebang.patch \
-            file://0001-cpan-Sys-Syslog-Makefile.PL-Fix-_PATH_LOG-for-determ.patch \
-+           file://CVE-2026-15534_p1.patch \
-+           file://CVE-2026-15534_p2.patch \
++# The list of tests is substituted by do_install_ptest() in the recipe so
++# that it is only defined in one place.
++for t in @TESTS@
++do
++    if "./$t" > "alsa-lib_$t.log" 2>&1
++    then
++        echo "PASS: $t"
++    else
++        echo "FAIL: $t"
++        cat "alsa-lib_$t.log"
++    fi
++    rm "alsa-lib_$t.log"
++done
+diff --git a/meta/recipes-multimedia/alsa/alsa-lib_1.2.16.1.bb b/meta/recip=
+es-multimedia/alsa/alsa-lib_1.2.16.1.bb
+index 30a5d3bb57..4a0c0df263 100644
+--- a/meta/recipes-multimedia/alsa/alsa-lib_1.2.16.1.bb
++++ b/meta/recipes-multimedia/alsa/alsa-lib_1.2.16.1.bb
+@@ -13,10 +13,11 @@ SRC_URI =3D "https://www.alsa-project.org/files/pub/lib=
+/${BP}.tar.bz2 \
+            file://CVE-2026-90781.patch \
+            file://CVE-2026-96674.patch \
+            file://CVE-2026-96675.patch \
++           file://run-ptest \
             "
- SRC_URI:append:class-native = " \
-            file://perl-configpm-switch.patch \
--- 
-2.35.6
+ SRC_URI[sha256sum] =3D "f740db7f488255944ffd4428416ee3390a96742856916433df=
+468c281436480e"
+=20
+-inherit autotools pkgconfig
++inherit autotools pkgconfig ptest
+=20
+ EXTRA_OECONF +=3D " \
+     ${@bb.utils.contains('TARGET_FPU', 'soft', '--with-softfloat', '', d)}=
+ \
+@@ -45,4 +46,41 @@ RPROVIDES:alsa-conf =3D "alsa-conf-base"
+ RREPLACES:alsa-conf =3D "alsa-conf-base"
+ RCONFLICTS:alsa-conf =3D "alsa-conf-base"
+=20
++ALSA_LIB_PTEST_SKIP =3D "pcm pcm_min latency seq seq-ump-example playmidi1=
+ \
++                       timer rawmidi midiloop umpinfo oldapi queue_timer \
++                       namehint chmap audio_time user-ctl-element-set \
++                       pcm-multi-thread"
++
++alsa_lib_ptest_progs() {
++    for p in $(makefile-getvar ${B}/test/Makefile check_PROGRAMS); do
++        case " ${ALSA_LIB_PTEST_SKIP} " in
++        *" $p "*) continue ;;
++        esac
++        echo "$p"
++    done
++}
++
++do_compile_ptest() {
++    for p in $(alsa_lib_ptest_progs); do
++        oe_runmake -C ${B}/test AM_CPPFLAGS=3D"-I${S}/include" $p
++    done
++    for t in $(makefile-getvar ${B}/test/lsb/Makefile TESTS); do
++        oe_runmake -C ${B}/test/lsb AM_CPPFLAGS=3D"-I${S}/include" $t
++    done
++}
++
++do_install_ptest() {
++    names=3D""
++    for p in $(alsa_lib_ptest_progs); do
++        names=3D"$names${names:+ }$p"
++        ${B}/libtool --mode=3Dinstall install -m 0755 ${B}/test/$p ${D}${P=
+TEST_PATH}/$p
++    done
++    for t in $(makefile-getvar ${B}/test/lsb/Makefile TESTS); do
++        names=3D"$names${names:+ }$t"
++        ${B}/libtool --mode=3Dinstall install -m 0755 ${B}/test/lsb/$t ${D=
+}${PTEST_PATH}/$t
++    done
++
++    sed -i -e "s#@TESTS@#$names#" ${D}${PTEST_PATH}/run-ptest
++}
++
+ BBCLASSEXTEND =3D "native nativesdk"
+--=20
+2.43.0
+
