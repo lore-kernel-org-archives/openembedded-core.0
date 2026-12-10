@@ -1,127 +1,142 @@
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18998.1796902946451337149
+Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18999.1796902947157052461
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 03:42:26 -0800
+ Thu, 10 Dec 2026 03:42:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=c4ZxzxEV;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=3JcXdd/K;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.151, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id BFBE3EC0465
-	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 06:42:25 -0500 (EST)
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=iYtIkmbc;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=Wcn3/4tv;
+ spf=pass (domain: pbarker.dev, ip: 103.168.172.152, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 6BC7014001C1
+	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 06:42:26 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Thu, 10 Dec 2026 06:42:25 -0500
+  by phl-compute-03.internal (MEProxy); Thu, 10 Dec 2026 06:42:26 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796902945;
-	 x=1796989345; bh=3URv4RqCypjUVbxXJQguGgeQkpM59zIC7AtLhgpv6Dw=; b=
-	c4ZxzxEVijRLoYn4KKI5ub0stuYhsapf2SLHWe+bpX/BrZrjxQLzvLk7bD8q62xW
-	udFgVUY/Kb0WS7shsysBqPNmG/B/30Ane+3mImbSAJ1MAthl0VWKd/B2jGDqeAfK
-	7RbOejKp03M+DsbpbTHI+zh5quUg8Sq9w1uGvChJaksnsRNqm//zn99EQPMbpnRP
-	DvHEkalx2bGZRHkmDXWIZwHk2oBIOiQIwnPcd8yTxpVp1WQjf8AnP6GTRP+fAozF
-	HyF+JK0vE1HCI9591Mi9BmjhEE7/p3H0bXCuytQXNpb9FV2tEgrHTGM823SS7Wm6
-	8gSeIN9Pf/Ty6EkBAuz2Tg==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796902946;
+	 x=1796989346; bh=/cKsqiWTo9H2lh/KTbipsqNlX3gkSZWSfRIbDSCoyc8=; b=
+	iYtIkmbcbLbPoDfg1jLSzdjWdjv/Pz3m1dOMDDXAO18gHJ8CMbswLz4Mw+Pmpfzi
+	Nql3aRvLAwfm80K4V2L4rL6CG5GIrFiciRK4prWjPvfWl/L/E9CtaYJH7Vk+mX9A
+	UejEqzujEl6E7fjCT1yAYkqfg50opkPAEsUSDeLXieJNUttXaj1gziC+PuCtslBu
+	SL1lpuQlymMAzpIS+4hbFBoxJecMY2LW3aOLyCpGOTBwBSlqG3cAUwrm5ntrcx4k
+	ccanv6A6gd1+LAMG6Z7EBj0jHzWE1EGCoMsBXOLFoHl2HnJsQBLwihuHkI2mFCY/
+	cmMLjGLR+dkiHC+mWis14A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796902945; x=
-	1796989345; bh=3URv4RqCypjUVbxXJQguGgeQkpM59zIC7AtLhgpv6Dw=; b=3
-	JcXdd/KGiwroRjVm6vCQOCyMXj1hiKt2yIEh09PssjbBzv3qQS7EscU6IpcP+mKL
-	HqPGecYliHkBlqdCYE4QqPUCGaowVfLHryFcnC+3gmjQi/E1Jx+xS6/vF+D3taIs
-	z/BVBXo+TLoXL4QAqeuMJMLBVuuFIfgQAs57t0hKJxyr5zqIO8p39Lsg/kQsNY8/
-	lD8DnSh9mNKPyLXR9VuiJKDkh0zaUSTVPG58JrwZUFojADEaAfYh2kGFQcbngQUv
-	2kwPOm1Z1GrZ5cNUQ+K1eh5kLNjhLcbXHkdywjYqqDAjeCSmxThWPeXXCDG9hh41
-	r3bJ/iSCw5xhDwfvgJfJQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796902946; x=
+	1796989346; bh=/cKsqiWTo9H2lh/KTbipsqNlX3gkSZWSfRIbDSCoyc8=; b=W
+	cn3/4tvMKJNgXVewnKmQ85TPhczfS12/bRZvhJk2P1IvaAmHV7tzRtEJE1YLL384
+	9aLvktdjog/sFQz12QhIu27DG0UPNz3oK7r6m+5SLz4FBRqWPs8by92hg5ne5gJY
+	uZs5gDMkd9DLYJWJDnCwgwHe/RmSTAWCFIvv0eVD2NOj7UmffyFa5YPdzJUG/QPM
+	7zjnx5NJ2Bf3Ihjf9gb7kcULUR++1A243Mi3kQZmIFInduYmBVWGsOu/5VA2kTLN
+	phcVFL6Z6MYHqT6m/AIuUBe+y7P5iiPKau6RO5zfKXrU7dlN9bIFWBIucEntHrdM
+	dSbEsFBuxvjKCm+n630fg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796902945; d=pbarker.dev;
+DKIM2-Signature: i=1; m=1; t=1796902946; d=pbarker.dev;
 	mf=PHBhdWxAcGJhcmtlci5kZXY+;
 	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:P1JVF2G4TlUafXdCKtZGYNYIkNCAAb62q7Fk/Md7JpKXYJd
-	ygpxgguNVQpJ6j+Zd1ueJ5ZmgIsuqGNYCcQJppIA811wxeqWobz7Qaw0iAygcgDa
-	unpT+bPGIpLoNHaeWb5LWV4T0eJuAuQ8pvHKSzjIUBeTh+jMgfP0/O12AzEKbQ35
-	oBRPqq3VgwTV/xFpIcoWWN8lPA8tuB+xSsyyIB77rdhs+x1Upf4Oj1FIR+vNFxSx
-	OkwgORK8XJP3LUIXGwmQtPrEvM57g/+7n/b9+MUb+GYLbwKV5Fb7z9wtCWGUXJU+
-	8XlgYzJOA8k+772WHfx8ZAfGvVL/ozZ4KbZfEiQ==;
+	s=fm2:rsa-sha256:c9U9B9dsuoVskxPgghw1Qke33LMXNKXDVujBeBEjat4rXGl
+	jp+JNmfsJvxrfpppf1CwAr4vkpSY175HANk6LVT+wUxqv9JEjnZGyplZth0Vs3HO
+	1tA/KusEC6R+HznhhI3oAAmudu1NIrOh58g87K1tU8aqjlVYh3j4gBT5FYOtswL6
+	DZAoD1guplud/NLUnIfXDoEcDlaK8RVLMfnJ7Vr78YYUo+rhSsMN9nOQwj42J7ar
+	gTTADuAUVVtW51zZHbf1WabOt3+2SsX/nDAj4GOP3v+u2JHwPQqHF1Az3YT4c51X
+	v/RYZM3et3Y4m0clM165CAWqUjG5qceFSgXKj9w==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:PHJVNBrZUeBiNLil8JShE80QSv6HJyMx33IU0DcCXjY=:ycX2KM2Ijq67z00rSPRoNHsBItBNhp5MA5/jonIViaM=;
-X-ME-Sender: <xms:IZAaax603ZpEqRKno0SSNzL8R9ttSxGq1vvonoPSrwp0eEf5sE1LWQ>
-    <xme:IZAaa05EdAj-Y_JZIkftE8mtl_oypIjU49PD-zv_RnkC9LVlbTrZyXUqyAvf2oXPo
-    fGEOJy8EvU6wCS__1KdQMBUkIAASt2SccVrwx0t4nTtA0aePUxd2MmJ>
-X-ME-Received: <xmr:IZAaa2EfEN-kFVbxLZjEWZyi5hSAfI6n73R-ZbOdlnREVLF4yy8ZCVCFWxOcGZG_oCTMqiwDHeQrJNc_j9CFbDxFk6SMmG6d8hItjScK>
-X-ME-Proxy-Cause: dmFkZTFv72JsG9H56pmGn4en/Z/9AGuT4jxN344nyDVSksY1bSnsJMvroTUM/WGJ2Un2QP
-    xxPi5ZxJ3+qvQv/MtbT/hC8ygVmuls21XHdU1gAl0BLhSe+Nkw1FIvI0jrXyPdXu1uOneW
-    2AcKSOhiuCLsHZgVznK9rFq4WtQ4AO01ROzjE57/rkBRtIdi8Fm+KXRM9mtpvVXoODaFMB
-    YP+ekQ3f4h+TM9hbJ71ExtQ95Ag3SuZEqNyLDh8q8lie9+RSwiG70g6VtzduUZdyRHUZUt
-    6+zYl1hXXmpxHJhdG9q6obKU3RaIsu5JLckmamsy+nic1DOQjcvHdP/ZdpAMH7/MwKV9o4
-    0RuXYP/TSImUVQgYEA6tB12PwjfGpfNEKxA4G+246LsoVptZT0fdv3bgGGiD2rTdiC3wf/
-    TVhj3iYdkJtHLg9T4yhxok9tFzHKIpJJIfG4sXuj7B/DDJBDHHs0+ca1M+dx7poZ9KK0K8
-    K8oUOyNgIFyLpOjk4EMOkAmXMVq8fmw2XAHcekiEY/KLUuyTCmiFV7zk8y4LpjeLtZXEwY
-    bjx6V1eYStBcN22AcflXAarORXFLMblXe8Bxs+xjjEywI1Ih1pOrdPyqsOm6BcvTT9BaCk
-    AIonsBysO+dAJ9aPj0X9gENQ5+4t6zAQ1pEl/xhlZVOpmjlUWYCEYYFg896g
-X-ME-Proxy: <xmx:IZAaa1TLVKlV8KS1EficX9J5OdFuoVfxf5rhIYvV5ML8Ml1YJ6ak0A>
-    <xmx:IZAaa3uI_npdD1B6jv7MhgC5g8O0yOK_MOhvGg8wi2-M-SbmHjnqbQ>
-    <xmx:IZAaa8yJ-iXuGfc4NU384pSfTuxqOcG5Pr0wuXKvL3Q4lLOFchc4Jg>
-    <xmx:IZAaa56mHg-47k5BSkwihWxzuAUOAYpxZmOQj5L82lASlH1wMKNCBw>
-    <xmx:IZAaa0eq4WXoNDgOLd6lQ_MjjKNmfTGCsFJfLGVwDxpx2b4MEGN9QBuF>
+Message-Instance: m=1; h=sha256:K3qG9HkF3CCga7hzoN8CY5UTFz/B6eRP/OAVbzrLAmc=:lo8y+0qgMHWq6JdcrN4ZpbL+lCjAr7kjJaEBbEh9IVU=;
+X-ME-Sender: <xms:IpAaaxbbZ_RDMhbTVDXp3wAcHL45hWkmQ89XGFY85aaKHDOoHN83kA>
+    <xme:IpAaa-ar6UN-zQQpmlE0r_GYmzl-l62kWue87YpRHBa9nrF496Fs9BzlNChrfzM_L
+    PwN_-5hFQvotbO0GkILyi58WHdZqqmgQxzhH3dN7Ygz9BSWEkz7cQ>
+X-ME-Received: <xmr:IpAaaxnLP_sRnHgmpB8igofrhB5ndFDq1JU_Fqh0EwcpwJI1P8MWCyc8pCxFuhJHVI1039zw2ajPOzt5U4dgBqKDqfIMAcWgFnsmcFuI>
+X-ME-Proxy-Cause: dmFkZTEb/nHuaS6d9F4moLCcAUj+bSc6ysQbkfLc29KpZ/9lwYtlgARjKs3zL3wwAdkLqA
+    l6RBo7CFKBqM0Uovsx2HE4+CbmZ1e4GoEfSOwowSCUr9hfvo8NcbiGZtLlmxbIUKxm2saC
+    +2lBNJxHbO+bi3LDS9Xcov1qIS0Ta4aikisg03Y3NTTEYPHrcbnCs9nOALjxrGMfbHFobJ
+    /rUBK5wdaXRHJ31EqL+hWMfTZ6UjGj45+xfrsCl+zMCxZxq2pX0EgMOy3+gNEg0Lu8+XIX
+    b8e43Ub89dYGxpTXMBR5iqSfkLYVnhqgSIIBkAArmPQZFhgSXKm6u7A03AS9OZ42yYQ0Z7
+    dib3AZ0KkX32FcaqnDzniTwyMVAdmmbYQBXCWr3z1D0K8k3ejy4LcYcfrjzOtaO/dzoMgQ
+    9pNsLQlK3jMr+6Eel8iqARLDLlS/8btD79dkIZyeqK5vqwezltnOksLc9/+S7W2hVkoWt1
+    xZ9xEo5Sr4cQe84L4PvCXOFBnlNfHyJ6NeH6zx8owDO//cNXZlw6hpHK6G7MYYbkqedgr3
+    2ptPVcdVwkNo4xfioUZtgmm/WpfEjjBAgTnKzhsswTjn8XdWUhPcpUoRiPgXSLEAqYzqKU
+    uUHx87u/5shFm/op0O3QgXT7NAp5g4SB3Ei588wuabUuSMIYj/ZxyX0zwyZA
+X-ME-Proxy: <xmx:IpAaa6w4iFuL5EfhXvPY6EBZ3u5jfIuy0P__GEIsTpMfSvKzLJDf1A>
+    <xmx:IpAaa_MmQaxwlTQ9NkuhlHDiNjtXp0LWS5OlAanp4nMgIxcMZc_sqw>
+    <xmx:IpAaa-TSVyAAbasvr8-4v_R8gH6S-vCAQwgsBEQPBy1lPbgPgsvhVg>
+    <xmx:IpAaa9ZVoqqlk-tKTBPkeckEn6gD78XB1nVt3k2AFBVcbi1oIMVUfA>
+    <xmx:IpAaa7_k7NFsQCTO84x-RqvYssuFWUoyy7lkAM_VsaDIh5v5GoPOw_La>
 Feedback-ID: i51494658:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
  10 Dec 2026 06:42:25 -0500 (EST)
 From: Paul Barker <paul@pbarker.dev>
-Date: Thu, 10 Dec 2026 11:42:05 +0000
-Subject: [PATCH 01/10] checklayer: common: Fix readme file selection
+Date: Thu, 10 Dec 2026 11:42:06 +0000
+Subject: [PATCH 02/10] checklayer: common: Do not dump whole readme file if
+ info is missing
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-checklayer-v1-1-70756034ea55@pbarker.dev>
+Message-Id: <20261210-checklayer-v1-2-70756034ea55@pbarker.dev>
 References: <20261210-checklayer-v1-0-70756034ea55@pbarker.dev>
 In-Reply-To: <20261210-checklayer-v1-0-70756034ea55@pbarker.dev>
 To: openembedded-core@lists.openembedded.org
 Cc: Paul Barker <paul@pbarker.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1796902943; l=1004;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1796902943; l=1743;
  i=paul@pbarker.dev; s=id_piv_33200296; h=from:subject:message-id;
- bh=ycX2KM2Ijq67z00rSPRoNHsBItBNhp5MA5/jonIViaM=;
+ bh=lo8y+0qgMHWq6JdcrN4ZpbL+lCjAr7kjJaEBbEh9IVU=;
  b=U1NIU0lHAAAAAQAAAGgAAAATZWNkc2Etc2hhMi1uaXN0cDI1NgAAAAhuaXN0cDI1NgAAAEEEQ
  dOfZ4fCf9WdA7cHWnYqW4P6zifYTwJ18a3l28hvdGt3M0CTKu/FWpwoh+x5E487TvYA9iW0goTM
- GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGUAAAATZWNkc2Etc2hhMi1uaXN0cDI
- 1NgAAAEoAAAAhAKOWXEasMJZiuYiqRTbC9z4LBFIlQ6Pe8URhPDxoNEhnAAAAIQCrNuPMoUTFyr
- c8RhDta2t1qbUqXifzo5OW1Ux55KMhQA==
+ GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGQAAAATZWNkc2Etc2hhMi1uaXN0cDI
+ 1NgAAAEkAAAAgT9xwayenVAdpr/AP3GLk5Z7VJka0/Ohrfk/xJGpizR8AAAAhAMzSqJ+K7e0sK6
+ lTbY7JKWPUeOVE40isjRBKcYbtcXCY
 X-Developer-Key: i=paul@pbarker.dev; a=openssh;
  fpr=SHA256:IlqExt9TPtGqXrqYg/YPMlsWlOGC6AVubz/PwuYw6KY
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:42:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252506
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252507
 
-The comment says that the readme file with the shortest name is
-considered the "main" one, but that was not what the code was selecting.
+unittest's assert functions print their arguments if the assertion
+fails, in test_readme() this results in the whole of the readme text
+being dumped to the log in escaped form (i.e. newlines become '\n',
+etc).
+
+Instead we can just print a simple failure message. We can also give the
+name of the readme file that we checked to avoid ambiguity.
 
 Signed-off-by: Paul Barker <paul@pbarker.dev>
 ---
- scripts/lib/checklayer/cases/common.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ scripts/lib/checklayer/cases/common.py | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/scripts/lib/checklayer/cases/common.py b/scripts/lib/checklayer/cases/common.py
-index 67610fa36bab..ecd6462df4d1 100644
+index ecd6462df4d1..372abff6f6e6 100644
 --- a/scripts/lib/checklayer/cases/common.py
 +++ b/scripts/lib/checklayer/cases/common.py
-@@ -38,7 +38,7 @@ class CommonCheckLayer(OECheckLayerTestCase):
-         # There might be more than one file matching the file pattern above
-         # (for example, README.rst and README-COPYING.rst). The one with the shortest
-         # name is considered the "main" one.
--        readme_file = sorted(readme_files)[0]
-+        readme_file = min(readme_files, key=len)
-         data = ''
-         with open(readme_file, 'r') as f:
-             data = f.read()
+@@ -50,11 +50,14 @@ class CommonCheckLayer(OECheckLayerTestCase):
+             print("Layer README references another README; skipping further README checks.")
+             return
+ 
+-        self.assertIn('maintainer', data.lower(), msg="No maintainer info found in README.")
+-        self.assertIn('patch', data.lower(), msg="No patching information found in README.")
++        if 'maintainer' not in data.lower():
++            self.fail("No maintainer info found in %s." % readme_file)
++        if 'patch' not in data.lower():
++            self.fail("No patching info found in %s." % readme_file)
+         # Check that there is an email address in the README
+         email_regex = re.compile(r"[^@]+@[^@]+")
+-        self.assertTrue(email_regex.search(data), msg="No email address found in README.")
++        if not email_regex.search(data):
++            self.fail("No email address found in %s." % readme_file)
+ 
+     def find_file_by_name(self, globs):
+         """
 
 -- 
 2.56.1
