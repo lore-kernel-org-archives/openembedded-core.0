@@ -1,60 +1,61 @@
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4401.1796933730315250057
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4233.1796933725726280043
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 12:15:30 -0800
+ Thu, 10 Dec 2026 12:15:26 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=K/111J/A;
- spf=pass (domain: gmail.com, ip: 209.85.128.53, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so41865e9.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 12:15:30 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=O1ecdyYG;
+ spf=pass (domain: gmail.com, ip: 209.85.128.52, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so2367545e9.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 12:15:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796933729; x=1797538529; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796933724; x=1797538524; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j0reralzKeVzo0SWRWx/gSMEfr/YxalVzmO0RvaJ6Es=;
-        b=K/111J/AbT1UAGIW76QYp4QbvQNVzwd9MQU9a19rJIAoF6Iy7us8RztpjgkIR78YNC
-         5Gi2hapg/nqo0IHDJD0aZhd00Mdd4IdjhY/lZdDS52DHuLhS46zYRTtvieMI+BQma/sa
-         n7M/ibSo988Bfu/RlEI7kRNf6ZCylt57W4DSIhDu9Ns4e+XV3PIIg7Z1rlrrFcspJnlt
-         ZwsDdtMWfNSQaFHimpMfLKwsI53z0q7VrTQZbuwZZdL8PdvPIdWOLwRKhndEiD7wDx9A
-         6otMLJZ7tf+s8y6OSwLfvV7+4ldLtxH6kMyaiUfs84WiJdu8SPKNEaLijUoMUtbb1lK9
-         h5ZQ==
+        bh=umgEccnocHgxhO4WmlNxVSyx1+/VwUaHcWKwOv2sZeY=;
+        b=O1ecdyYGeZdGm2mKbPwG3/+JZXIT4bNEu/3R6VBkdSNcGXYplIzfCIJmfhthQLr4x6
+         efxwyyw4QqIki4IbPdplscpIXkg5wAW8G/ZhzNIIpSMzLTQbjOHvJz5gt3RZ4sMS6Bq6
+         dc+uL9kbUzWwNSI9O73xF+WEpWeHyluqOH7b+7cRRYbI7o8V7aqXJchueZdTRPE+N61U
+         JOFCfzmvp1WAZ5Fp0tWhK3uenYwM5AYb/5+7hmncMdudsM4gnVOTcj2NAaU+1NblaVC9
+         uEmY2Kom1mateLKMAvl0xfkVcfrw8VIQiVcSlWe6NO5SpMLczdk7n1/M+4MIb4SKr93A
+         UVcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796933729; x=1797538529;
+        d=1e100.net; s=20260707; t=1796933724; x=1797538524;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j0reralzKeVzo0SWRWx/gSMEfr/YxalVzmO0RvaJ6Es=;
-        b=XmcP1+RUgZXxYkXGJiDY6E96jv4E8Opze0zYolxQen6tF/pIXQ1laA0Tnbm78R3lCX
-         ZqeOvSPoG0Nyzlda3HwcV/wS9w8nQLGbsuin2RM2/mkZPk0bQ5MT1qXAvWTicsH0SnPD
-         18lksxE8Wwbw0V4stQBEBqgQEFqCfXgujeTBdauVZM16wAadrOUH+PzzsPHsSynj4Dxz
-         ojCAx0yOHZrB+eOKVA6sW7XNM+uByrEXOXk7LofhE08gd8JeFo2XtKGD3YwHX2CpcnA0
-         swKGdfxgi3Bp6MXwBhSoxBHUI7IN6NfMQYrSHOeiyQ88LUFW6qAx5CJc32ukD0j4HivM
-         uh5w==
-X-Gm-Message-State: APuU4Z/rbfiNZH5Ff3YefSOfJRy1QAxJhOTUS+Gq3JuyJtbsNkBJIM3+
-	dmB6XN2ku3Iyi/H9mfbOzlul8CUtiRka7fHDc/bA3nzb31PKha9f0aejAqnnpA==
-X-Gm-Gg: AZFdTZfieciylHR0rgdcwqtUcxde6sSH7wb+1o2RrR6qhJHG0ZlKpIbQNatWQu83bse
-	iMyX+rTh7PXIpRbK6fGYwQK1FvYOBh0Ihl8FTYJKqtwLe1LkA8COfL1dDM5oGhXt18wG6nzbiLc
-	U61F5pGCc/zIoDbmG5KRCVS9rMPLyQYepl8KbOqU028gJvww+pDoaUjiUwzOfmhNedHvsTod/BJ
-	shyVVVE5JrLuOq6MMI+8hAZYqaDhuNn3OBCi6EBPZYWt5UyWhBN7cJvOugQfwowtWCZy09UXKKM
-	PV1ddxleOYrv2SeoTWBZ0lropnjI9knvSfWp//ROoUR4o2u4jytEMHVdVFTQQjwqzkWdl80U+mJ
-	o4k5ZmZuFC45/zEJMGcnqqgpAmHPlqRM+yH0l0ZBH5zeode3InLu/4U99N2E5ZANU1TYi/FjEU8
-	Sk6CnH92rtV4r0gdZdNEWgzexGHLLAVQOlnCvnkNcZcoX9kFWE7u3P7HSwxw4mO4j82j1y/vonQ
-	6aE7/GCgg7TeDVb7A68Vyr3DFKnieZIPlhw1w9t55adiXjJYO4pPgrdZ6zKurYZ31ZL1T8i5McL
-	5klPYTepzNHowEwpqbUP2wsi4ScrCGE3DL588gr+dL5n3RpveNTC9sH1l7DwuFADvME=
-X-Received: by 2002:a05:600c:630f:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bc286e088fmr3401235e9.15.1796933728624;
-        Thu, 10 Dec 2026 12:15:28 -0800 (PST)
+        bh=umgEccnocHgxhO4WmlNxVSyx1+/VwUaHcWKwOv2sZeY=;
+        b=Q7PIV0AwFIGNWY6zjqPZwk47GxK81XfRlcv9Xa2l/eqbQTOEzSyJvrG/0SShcaH1L3
+         gYwX5wleAs9ahut68git/ycYfHoVjFQihT3rg/GHaZgvETW+P8RhLmmiXiR5iODzovI6
+         LSgj9KVmhgQOYuG+kE5Xe3rmq+7Vi4hmoOLvFaeeopAVvHlvcF33OimsuOWEu5VjK0k0
+         tDi6Qudanv3+i4377bujWh4qFiRHuIJ5NzcrC9MfdHRED5IWrYyJnMd+sDPS0aoJULOl
+         uPkCZqSEOJ1EQhAvJEHYIHsQjhgAMv/oTwPq6BMPgZHKwog1XDVJcJ1wLstQoWJ5mOKK
+         qx5g==
+X-Gm-Message-State: APuU4Z8mWFblX3q4M+T0U5rszferRIK+JvAtfSDoK49LBn8q9C4ZsbWD
+	0pnB6nATwH7whidHSW1mZAtMnD4x2vEt/8jDwAev3Jp0N1CIHsL1lcRzX/4eaA==
+X-Gm-Gg: AZFdTZdavPUYKtbeCY2p044yLohhoqycT9zEujo76ghRjudXYdMbrVJ070S/MXCgXaF
+	eWVamEDPVPLAudoy1XWCiAYakJMZKC/wMZ9gJz5h0bAc/BkeUkjMqUelQZfd/ZPR/Uoh/KhHN93
+	edkzD6MzqpzvKh6hBCyGZuJnTFqe1GarXX/WGx72NO2rTQq7ubNfWG3tfqaM6HtbJDH6KxSf3BV
+	4e8Lohkpm7cYFQTFv1DCAMvN8p0G81CGoHIXgQ8mtatlIY+7AP5DcEnJI1Kt48hV297AE5Hqet0
+	vPauK+CNdFX2Oj2tPNX+/tqb2o8HC5RTccLvEs02/lOcTUgZZKP0oeKPIHCCIPBnHtNs/0/6Exu
+	im2DiJdItxdcvVRqMg6nerAMmDgMHGmQmb2pd2ffxZgSjbKHcJLNt/L1OdpFXnMoc/PVqhy7MYx
+	3uqjmwRiNYhDu9E8dzdaPNgqJ2Mbf/T6LSSnHQgO/a8fMTSXtodypduX/Z7kLLfe023zv+5axID
+	AU6FcnOQ4divm3jEX9zYQcJMYzFS7Pzf0tZp1attV4Wt21ldapqcqdKL8qOoNvGkUhEc//N151e
+	x4juHmBFUtwq6BGiFZKPZHmBL/38R1RwUk75VNkMYjUPCseFd2LMFdl8bxiPJMvwWmIGuBddTSo
+	r0a790CW5JVE=
+X-Received: by 2002:a05:600c:4f15:b0:4bb:685e:cc41 with SMTP id 5b1f17b1804b1-4bc279f9bf9mr8592855e9.8.1796933724225;
+        Thu, 10 Dec 2026 12:15:24 -0800 (PST)
 Return-Path: <alex.kanavin@gmail.com>
 Received: from Zen2.lab.linutronix.de. (drugstore.linutronix.de. [80.153.143.164])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27d31477sm8408145e9.1.2026.12.10.12.15.28
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27d31477sm8408145e9.1.2026.12.10.12.15.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:15:28 -0800 (PST)
+        Thu, 10 Dec 2026 12:15:23 -0800 (PST)
 From: Alexander Kanavin <alex.kanavin@gmail.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Alexander Kanavin <alex@linutronix.de>
-Subject: [PATCH 12/25] python3-libarchive-c: upgrade 5.1 -> 5.3
-Date: Thu, 10 Dec 2026 21:15:02 +0100
-Message-ID: <20261210201515.809939-12-alex.kanavin@gmail.com>
+Subject: [PATCH 06/25] pango: upgrade 1.58.2 -> 1.58.3
+Date: Thu, 10 Dec 2026 21:14:56 +0100
+Message-ID: <20261210201515.809939-6-alex.kanavin@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210201515.809939-1-alex.kanavin@gmail.com>
 References: <20261210201515.809939-1-alex.kanavin@gmail.com>
@@ -62,198 +63,77 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 20:15:33 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252570
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252564
 Content-Type: text/plain; charset="utf-8"
 
 From: Alexander Kanavin <alex@linutronix.de>
 
-Drop patch merged upstream.
-
-Add a couple patches to address ptest failures.
+Drop backport.
 
 Signed-off-by: Alexander Kanavin <alex@linutronix.de>
 ---
- ...s-test_entry.py-disable-digests-test.patch | 30 ++++++++++++
- ...y-do-not-expect-an-exception-when-ad.patch | 49 +++++++++++++++++++
- .../python3-libarchive-c/new-libarchive.patch | 41 ----------------
- ...e-c_5.1.bb => python3-libarchive-c_5.3.bb} | 16 +++---
- 4 files changed, 86 insertions(+), 50 deletions(-)
- create mode 100644 meta/recipes-devtools/python/python3-libarchive-c/0001-tests-test_entry.py-disable-digests-test.patch
- create mode 100644 meta/recipes-devtools/python/python3-libarchive-c/0002-tests-test_rwx.py-do-not-expect-an-exception-when-ad.patch
- delete mode 100644 meta/recipes-devtools/python/python3-libarchive-c/new-libarchive.patch
- rename meta/recipes-devtools/python/{python3-libarchive-c_5.1.bb => python3-libarchive-c_5.3.bb} (71%)
+ ...ror-on-clang-s-unused-but-set-global.patch | 33 -------------------
+ .../{pango_1.58.2.bb => pango_1.58.3.bb}      |  3 +-
+ 2 files changed, 1 insertion(+), 35 deletions(-)
+ delete mode 100644 meta/recipes-graphics/pango/pango/0001-meson-don-t-error-on-clang-s-unused-but-set-global.patch
+ rename meta/recipes-graphics/pango/{pango_1.58.2.bb => pango_1.58.3.bb} (89%)
 
-diff --git a/meta/recipes-devtools/python/python3-libarchive-c/0001-tests-test_entry.py-disable-digests-test.patch b/meta/recipes-devtools/python/python3-libarchive-c/0001-tests-test_entry.py-disable-digests-test.patch
-new file mode 100644
-index 00000000000..d48f928eeb0
---- /dev/null
-+++ b/meta/recipes-devtools/python/python3-libarchive-c/0001-tests-test_entry.py-disable-digests-test.patch
-@@ -0,0 +1,30 @@
-+From e97087624267039340752c9aab794889a6e3dae0 Mon Sep 17 00:00:00 2001
-+From: Alexander Kanavin <alex@linutronix.de>
-+Date: Tue, 8 Dec 2026 12:30:30 +0100
-+Subject: [PATCH] tests/test_entry.py: disable digests test
-+
-+This is failing for reasons that hopefully upstream will help with. Issue
-+reported at https://github.com/Changaco/python-libarchive-c/issues/148
-+
-+Upstream-Status: Inappropriate [needs upstream investigation]
-+Signed-off-by: Alexander Kanavin <alex@linutronix.de>
-+---
-+ tests/test_entry.py | 2 --
-+ 1 file changed, 2 deletions(-)
-+
-+diff --git a/tests/test_entry.py b/tests/test_entry.py
-+index 8cc9dd8..e83c227 100644
-+--- a/tests/test_entry.py
-++++ b/tests/test_entry.py
-+@@ -176,8 +176,6 @@ def test_reading_entry_digests(tmpdir):
-+ 
-+ 
-+ @pytest.mark.xfail(
-+-    condition=ffi.version_number() < 3008000,
-+-    reason="libarchive < 3.8",
-+ )
-+ def test_writing_entry_digests(tmpdir):
-+     archive_path = str(tmpdir / 'mtree')
-+-- 
-+2.47.3
-+
-diff --git a/meta/recipes-devtools/python/python3-libarchive-c/0002-tests-test_rwx.py-do-not-expect-an-exception-when-ad.patch b/meta/recipes-devtools/python/python3-libarchive-c/0002-tests-test_rwx.py-do-not-expect-an-exception-when-ad.patch
-new file mode 100644
-index 00000000000..6cde6cac3e2
---- /dev/null
-+++ b/meta/recipes-devtools/python/python3-libarchive-c/0002-tests-test_rwx.py-do-not-expect-an-exception-when-ad.patch
-@@ -0,0 +1,49 @@
-+From c188cc4da3b7c6fc15f70aa7ca02160602ce97c3 Mon Sep 17 00:00:00 2001
-+From: Alexander Kanavin <alex@linutronix.de>
-+Date: Tue, 8 Dec 2026 11:36:18 +0100
-+Subject: [PATCH] tests/test_rwx.py: do not expect an exception when adding an
-+ unreadable symlink
-+
-+With libarchive 3.8.11 this does not happen.
-+
-+Upstream-Status: Submitted [https://github.com/Changaco/python-libarchive-c/pull/149]
-+Signed-off-by: Alexander Kanavin <alex@linutronix.de>
-+---
-+ tests/test_rwx.py | 14 +++++++++-----
-+ 1 file changed, 9 insertions(+), 5 deletions(-)
-+
-+diff --git a/tests/test_rwx.py b/tests/test_rwx.py
-+index bac04eb..59873f8 100644
-+--- a/tests/test_rwx.py
-++++ b/tests/test_rwx.py
-+@@ -194,12 +194,12 @@ def test_symlinks(tmpdir):
-+ 
-+     os.symlink('empty', 'symlink-to-empty')
-+     os.symlink('unreadable', 'symlink-to-unreadable')
-++    os.symlink('unreadable', 'symlink-to-unreadable-physical')
-+ 
-+     with libarchive.file_writer('archive.tar', 'gnutar') as archive:
-+         archive.add_files('symlink-to-empty', symlink_mode='hybrid')
-+-        with pytest.raises(libarchive.ArchiveError):
-+-            archive.add_files('symlink-to-unreadable', symlink_mode='logical')
-+-        archive.add_files('symlink-to-unreadable', symlink_mode='physical')
-++        archive.add_files('symlink-to-unreadable', symlink_mode='logical')
-++        archive.add_files('symlink-to-unreadable-physical', symlink_mode='physical')
-+ 
-+     with libarchive.file_reader('archive.tar') as archive:
-+         entries = iter(archive)
-+@@ -209,5 +209,9 @@ def test_symlinks(tmpdir):
-+         assert e1.size == 0
-+         e2 = next(entries)
-+         assert e2.pathname == 'symlink-to-unreadable'
-+-        assert e2.issym
-+-        assert e2.linkpath == 'unreadable'
-++        assert not e2.issym
-++        assert not e2.linkpath
-++        e3 = next(entries)
-++        assert e3.pathname == 'symlink-to-unreadable-physical'
-++        assert e3.issym
-++        assert e3.linkpath == 'unreadable'
-+-- 
-+2.47.3
-+
-diff --git a/meta/recipes-devtools/python/python3-libarchive-c/new-libarchive.patch b/meta/recipes-devtools/python/python3-libarchive-c/new-libarchive.patch
+diff --git a/meta/recipes-graphics/pango/pango/0001-meson-don-t-error-on-clang-s-unused-but-set-global.patch b/meta/recipes-graphics/pango/pango/0001-meson-don-t-error-on-clang-s-unused-but-set-global.patch
 deleted file mode 100644
-index 681e03a465b..00000000000
---- a/meta/recipes-devtools/python/python3-libarchive-c/new-libarchive.patch
+index 66c5b331c33..00000000000
+--- a/meta/recipes-graphics/pango/pango/0001-meson-don-t-error-on-clang-s-unused-but-set-global.patch
 +++ /dev/null
-@@ -1,41 +0,0 @@
--From adb206946721a4f5bd1190ab9c975bab4373e35c Mon Sep 17 00:00:00 2001
--From: Changaco <changaco@changaco.oy.lc>
--Date: Fri, 27 Sep 2024 11:51:22 +0200
--Subject: [PATCH] update a test failing with new libarchive versions
+@@ -1,33 +0,0 @@
+-From 919d0b32c02a7d0aa9739473349c73ac5f63ec10 Mon Sep 17 00:00:00 2001
+-From: Matthias Clasen <mclasen@redhat.com>
+-Date: Thu, 5 Nov 2026 11:40:45 -0500
+-Subject: [PATCH] build: Don't promote unused globals to errors with clang
 -
--fixes #130
+-Clang 23 includes -Wunused-but-set-global in -Wunused-but-set-variable.
+-GLib type macros create parent-class globals that are legitimately unused
+-in some types, so Pango fails when the latter warning group is promoted
+-to an error. Keep the warning visible but do not make its global variant
+-fatal.
 -
--Upstream-Status: Submitted [https://github.com/Changaco/python-libarchive-c/pull/131]
+-Based on a patch by David Nylander (!927).
+-
+-Upstream-Status: Backport [https://gitlab.gnome.org/GNOME/pango/-/issues/900]
 -Signed-off-by: Ross Burton <ross.burton@arm.com>
 ----
-- tests/test_entry.py | 10 ++++++++--
-- 1 file changed, 8 insertions(+), 2 deletions(-)
+- meson.build | 1 +
+- 1 file changed, 1 insertion(+)
 -
--diff --git a/tests/test_entry.py b/tests/test_entry.py
--index 419cecb..34543a5 100644
----- a/tests/test_entry.py
--+++ b/tests/test_entry.py
--@@ -9,7 +9,7 @@
+-diff --git a/meson.build b/meson.build
+-index 9a5dc9ed1..58faa8496 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -148,6 +148,7 @@ elif cc.get_id() == 'gcc' or cc.get_id() == 'clang'
+-     '-Werror=empty-body',
+-     '-Werror=write-strings',
+-     '-Werror=unused-but-set-variable',
+-+    '-Wno-error=unused-but-set-global',
+-     '-Wundef', # FIXME: https://bugzilla.gnome.org/show_bug.cgi?id=792481
+-   ]
 - 
-- import pytest
-- 
---from libarchive import memory_reader, memory_writer
--+from libarchive import ArchiveError, memory_reader, memory_writer
-- from libarchive.entry import ArchiveEntry, ConsumedArchiveEntry, PassedArchiveEntry
-- 
-- from . import data_dir, get_entries, get_tarinfos
--@@ -64,7 +64,13 @@ def test_check_ArchiveEntry_against_TarInfo():
-- 
-- 
-- def test_check_archiveentry_using_python_testtar():
---    check_entries(join(data_dir, 'testtar.tar'))
--+    # This test behaves differently depending on the libarchive version:
--+    # 3.5, 3.6 and presumably all future versions reject the archive as damaged,
--+    # whereas older versions accepted it.
--+    try:
--+        check_entries(join(data_dir, 'testtar.tar'))
--+    except ArchiveError as e:
--+        assert e.msg == "Damaged tar archive"
-- 
-- 
-- def test_check_archiveentry_with_unicode_and_binary_entries_tar():
-diff --git a/meta/recipes-devtools/python/python3-libarchive-c_5.1.bb b/meta/recipes-devtools/python/python3-libarchive-c_5.3.bb
-similarity index 71%
-rename from meta/recipes-devtools/python/python3-libarchive-c_5.1.bb
-rename to meta/recipes-devtools/python/python3-libarchive-c_5.3.bb
-index ed2ea91e8c3..b43201f3c73 100644
---- a/meta/recipes-devtools/python/python3-libarchive-c_5.1.bb
-+++ b/meta/recipes-devtools/python/python3-libarchive-c_5.3.bb
-@@ -5,18 +5,16 @@ HOMEPAGE = "https://github.com/Changaco/python-libarchive-c"
- LICENSE = "CC0-1.0"
- LIC_FILES_CHKSUM = "file://LICENSE.md;md5=bcab380227a83bc147350b40a81e6ffc"
+--- 
+-GitLab
+diff --git a/meta/recipes-graphics/pango/pango_1.58.2.bb b/meta/recipes-graphics/pango/pango_1.58.3.bb
+similarity index 89%
+rename from meta/recipes-graphics/pango/pango_1.58.2.bb
+rename to meta/recipes-graphics/pango/pango_1.58.3.bb
+index 597be07a0d0..f1e6560f191 100644
+--- a/meta/recipes-graphics/pango/pango_1.58.2.bb
++++ b/meta/recipes-graphics/pango/pango_1.58.3.bb
+@@ -18,8 +18,7 @@ UPSTREAM_CHECK_REGEX = "pango-(?P<pver>\d+\.(?!9\d+)\d+\.\d+)"
+ GIR_MESON_ENABLE_FLAG = "enabled"
+ GIR_MESON_DISABLE_FLAG = "disabled"
  
--SRC_URI += " \
--        file://new-libarchive.patch \
--        file://0001-fix-tests-for-libarchive-3.8.10.patch \
--        file://0001-ffi-Insert-a-replacable-anchor-for-find_library.patch \
--        file://run-ptest \
--"
-+SRC_URI += "file://0001-fix-tests-for-libarchive-3.8.10.patch \
-+           file://0001-ffi-Insert-a-replacable-anchor-for-find_library.patch \
-+           file://run-ptest \
-+           file://0001-tests-test_entry.py-disable-digests-test.patch \
-+           file://0002-tests-test_rwx.py-do-not-expect-an-exception-when-ad.patch \
-+           "
+-SRC_URI += "file://0001-meson-don-t-error-on-clang-s-unused-but-set-global.patch"
+-SRC_URI[archive.sha256sum] = "342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a"
++SRC_URI[archive.sha256sum] = "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac"
  
- inherit pypi setuptools3 ptest-python-pytest
- 
--PYPI_PACKAGE_SDIST = "libarchive-c"
--
--SRC_URI[sha256sum] = "7bcce24ea6c0fa3bc62468476c6d2f6264156db2f04878a372027c10615a2721"
-+SRC_URI[sha256sum] = "5ddb42f1a245c927e7686545da77159859d5d4c6d00163c59daff4df314dae82"
- 
- DEPENDS += "patchelf-native libarchive"
- # Avoid using find_library API which needs ldconfig and ld/objdump
+ DEPENDS = "glib-2.0 glib-2.0-native fontconfig freetype virtual/libiconv cairo harfbuzz fribidi"
+ DEPENDS += "${@' python3-docutils-native' if d.getVar('GIDOCGEN_ENABLED') == 'True' else ''}"
 -- 
 2.47.3
 
