@@ -1,151 +1,223 @@
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.9])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3423.1796932147111241380
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4393.1796933722289706406
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 11:49:08 -0800
+ Thu, 10 Dec 2026 12:15:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@arm.com header.s=selector1 header.b=A6hrQTd7;
- dkim=pass header.i=@arm.com header.s=selector1 header.b=A6hrQTd7;
- spf=pass (domain: arm.com, ip: 52.101.84.9, mailfrom: ross.burton@arm.com)
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=YHQ+2WmLFtfu3BZIc5DRzGqlBo4VqRR3Xn4aDdY7Tr69Q7L2jvjAHceVe113Bn/dW2cFEV8TKcEUIsAIB4xig3C9RhBfu50BFiALaQq4DKOESn7sUNllDD3ktNuy2jHQ+8djqqxoFsriEmVcxVDrnJ03pWkmuz3pQ0l/TeL5mFPVJbUhwLvJefbg4W4xz/Gw4IDEdbCkwLTTYIjIZcQJDd9/SAl/YTX9jDH7Yj4vOb83gu6ezgOOwXnth/R6QBHOlLP3jFaz42IQojlCS2aNjxNvsQ1Q81qAhlsf65SHxKC0S3Po2KAV4IIFtP6EJJ8V7gVOyCYiNtChXjksGSOdig==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ISnZd6ODQEPj8Efc6/dokt8Dr17WgM7FRyvzSbRMPCk=;
- b=uYp68ggNDPwojb846lTSdnwtC7gCErEv1LrN5jxcuN2nJHg1ck7qQAXIE/07lacTH3GiQws27vIkOshNR84VR8d4b9TboRDAjnUir4aC9ZL7wX794NjuP5JshMKUr1t3IMtcgZ2ZPmM/Jn9OfmRDbBuy0FTMpQU3zFzuBKqI5IUqsn7u2gngvEG19OIhg0pjisNgAw4pFQN7UsCBvtZCZ3IdB0p3mGifZ3uH7BzdqRu+6j8y3O9EcCi1ASI3/UnDWxi3irQ3a0ILuAzHqetLv/TOinZwPavtEo43dHo7idVxij3IblSFA7YukdDpP1Ii7+80/Wr2y1zmzT4FWM09og==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=axis.com smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ISnZd6ODQEPj8Efc6/dokt8Dr17WgM7FRyvzSbRMPCk=;
- b=A6hrQTd7k95DkWS5aPRj1rG01r1tGbcr9aQZWO7IddFcuoqNdDHSVe4H2f/ilVavv+xNhoqEy4gg9aczj+BHR/F9UKYbmwYN3U3GxlFDozjCnZL+d5lEm5Av/oJbnSljcMDVQzBhX7Kd+9LAcbBlF/KaknS0F28P3YntFNzqGDc=
-Received: from MI1PEPF00000AE6.ITAP293.PROD.OUTLOOK.COM (2603:10a6:298:1::4b8)
- by GV1PR08MB8155.eurprd08.prod.outlook.com (2603:10a6:150:91::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 19:48:59 +0000
-Received: from MI3PEPF00008489.eurprd02.prod.outlook.com (2603:10a6:298:1::48)
- by MI1PEPF00000AE6.outlook.office365.com (2603:10a6:298:1::4b8) with
- Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
- 15.21.709.11 via Frontend Transport; Thu, 10 Dec 2026 19:48:59 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MI3PEPF00008489.mail.protection.outlook.com (10.167.240.136) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Thu, 10 Dec 2026 19:48:58 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=F0GhtaYxireqygeDUPHl4tb0GMKeSEiBfI7ScQD3+3krC63oZ4hSBiYzcfTFOgBa2CGIlMoJG8Rx1m6QGggwU5GaUTbCGj3EMbK3Eq1o13z8VQT2KBOSWalqgAnFsjePq97EeHACRvCqwux0veOFxM1/Boqf/ORw1ik01XciBs66cmyMMcZQ/nPCZ/WZzS67nBXuNyAC/t7WflBpzDjrO8WFvO2QBTNAViLxJ5bIV2T1Sm9HrbXI44Bp7yQJiPXH569rJUHNPC9TypJGW8jJHD+utnSLq0IG1end79B1s1ycE8rpZDd1XR6nk3mLlNu2AqdDhRExjGwMjO5nqRFDCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ISnZd6ODQEPj8Efc6/dokt8Dr17WgM7FRyvzSbRMPCk=;
- b=UC7QD4hDiRHvbXzi4XwmUyYGMs3DptqVRTSf62U92MhwYvhCknu8zzZbyA48JYsoW+EJemJEpHa64BM5S/Lo1KlRDd79dpw8ouDSlXhWXxTZt8VE9PrS9n70mBSE+rRL8jPz5/aIBjyNwYQufCFy9NyeVJxjHx6+XCQCCMsHSLTfdQZ32Tqj3Y65xrGX1ZKFAnHx1o6fmgUfW+SCa8yXUdZqCAphU2AoAkNayQj7iyHRuvnuhUjSxuDLDBsuIV/xL4xqippglLExa0ydXLW2x8CcH+v+7GZLcibHJn4yRkZRoKIfqzDkws4WOCc9LXBNt/VqgFGXHOOXMyj/7kQiMA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ISnZd6ODQEPj8Efc6/dokt8Dr17WgM7FRyvzSbRMPCk=;
- b=A6hrQTd7k95DkWS5aPRj1rG01r1tGbcr9aQZWO7IddFcuoqNdDHSVe4H2f/ilVavv+xNhoqEy4gg9aczj+BHR/F9UKYbmwYN3U3GxlFDozjCnZL+d5lEm5Av/oJbnSljcMDVQzBhX7Kd+9LAcbBlF/KaknS0F28P3YntFNzqGDc=
-Received: from AS8PR08MB9410.eurprd08.prod.outlook.com (2603:10a6:20b:5a9::13)
- by ZR6PR08MB999902.eurprd08.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 19:48:25 +0000
-Received: from AS8PR08MB9410.eurprd08.prod.outlook.com
- ([fe80::1f2c:bae7:a4d3:fefb]) by AS8PR08MB9410.eurprd08.prod.outlook.com
- ([fe80::1f2c:bae7:a4d3:fefb%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 19:48:25 +0000
-From: Ross Burton <Ross.Burton@arm.com>
-To: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
-CC: "reatmon@ti.com" <reatmon@ti.com>,
-	"openembedded-core@lists.openembedded.org"
-	<openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core] [PATCH v3 3/4] pipewire: rewrite dynamic packaging
-Thread-Topic: [OE-core] [PATCH v3 3/4] pipewire: rewrite dynamic packaging
-Thread-Index: AQHdhAS3AO1/s8uFRk+YJ4Sd9GrLM7dVlmAAgAEBYoCAAB7/gA==
-Date: Thu, 10 Dec 2026 19:48:25 +0000
-Message-ID: <C470728C-E7C3-4EF5-9D44-823F58692DC7@arm.com>
-References: <20261204153201.710211-1-ross.burton@arm.com>
- <20261204153201.710211-3-ross.burton@arm.com>
- <115d8fef-4b9b-4ffb-8958-8bc81f04d6a4@ti.com>
- <DB5PR02MB1021376D8997A9C5907DBED51EF542@DB5PR02MB10213.eurprd02.prod.outlook.com>
-In-Reply-To: <DB5PR02MB1021376D8997A9C5907DBED51EF542@DB5PR02MB10213.eurprd02.prod.outlook.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-mailer: Apple Mail (2.3901.200.71.1.16)
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic: AS8PR08MB9410:EE_|ZR6PR08MB999902:EE_|MI3PEPF00008489:EE_|GV1PR08MB8155:EE_
-client-request-id: 9f8b839e-3f4b-4100-8220-db103470b3e1
-request-id: 69dc758a-ff80-4e14-42cd-08df56f68df4
-X-MS-Office365-Filtering-Correlation-Id: 391ca618-6c3c-4ecc-0aa9-08df56f6a1f1
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|4143699003|11063799006|18002099003|22082099003|10067099003|56012099006|261022075727099003|38070700021;
-X-Microsoft-Antispam-Message-Info-Original: QpVuectk5TduMyMqHUK0/JRbBmxs9ins6i6Ch1tLvpcNjbv+LK48U5DqwZCqLSPMOHREziJbOtygQqZWZNYG1zCI/0Df9FWB47kzgBEJbgG5yzBsEznGd9oOnl5p6dXTE9kxBYVIFVZXIvpV/Ljb+pskC0e919fuPdxdH3kdoweUd9CqB1S4rWWQUY99lwwhVA6CmGYebI6CcdetacoyIU7UOh/rKXqLO2D+0SD86csq7yz7YRoGznL0qoIELQf22/3Hq6PvArzNyr8bxUj+CXEksa50WMy1my8YCZOLjxPE5exzlIjjMitDtOPwkc+9O7rmW308STbiSiHzIg/Kp6Rm5zmI/jPBviJWZoYNzCV/eaZu2UddjU5O0/spAyImCpm4O3RCYJOYNVn35NcMvJD/VDSmJOHoZ5kATQR3aFIHePBMp6eTIoHoZrkprQJizHbgpWpiUzXmadmtMtkAEIJY0meQZCSd4ynp9K36+Dzs7LFOByLYBDN2p9CzKwVBo2uip3HoPCg3pIjSBChguSx1oGEkr9gAPSN4z48xpkQaTvnWdwvHkctCz9E3eugoTi3nEvVrWpgCOqdo+zUQoxPi5hjadve3kxqJfRU9OIfeBMa4sevl0irRUZRy/VINlb6lHoZ9d0kPJvN3AzUOQYEclKHIfzWGh2+TVfp2lKHQfJHoeR9PgdxXZGrQG8qF7/sRbH6SkiEAE8nkkAP0IUrhDSmK9MwhHFf3tCf0qEU=
-X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261022075727099003)(38070700021);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <0B914E0CAA03BA4AA209E0279507A957@eurprd08.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Fw9rqCQM;
+ spf=pass (domain: gmail.com, ip: 209.85.128.51, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so1407815e9.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 12:15:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796933721; x=1797538521; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wRLJgHoZVfJiYA5Y+5Zx1g72yt6m1949dpHiNvdLNrY=;
+        b=Fw9rqCQMoNugNsDtsr72X/8KjbOWcpTXmZ4yj2WZFxs/57RDte4v1qabgG4742uZzV
+         2x7ehbJuqAkZ8tQMpBznHwhVr8jTwXaTdqJT8wNlkFxwLWSVmMoF8CA8scHUcOVzlD0k
+         d85AbI+6T8BrBMYLxAH7yopfL4uZCc4k6Ycj3wSYg+rxJ/ZsXLkO4FA7zHPtOA9fFyzq
+         LEFVaiEP1y3qFDtVrgaEGHknrjMBrjKs7YqFGrgnvk3GUrXRPWkGpkevbrVjYMnTDdUE
+         khYA6mz++fdecj0WzBj9jebML7vnmIcBYNeXJ14/lnSHV9XjHajy9jrnyonK5/JOZe8p
+         YrdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796933721; x=1797538521;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wRLJgHoZVfJiYA5Y+5Zx1g72yt6m1949dpHiNvdLNrY=;
+        b=LqXEksNY0Nzry2JBUlBO2nGqMXLyjqctubKDQhnj+MH3Ngab9oEzT/SXZeESNKUQ93
+         B4HqzLDfhsK4J/mtYTkqv4DFom/C4fdYWFaIPW+aemtwxQJirVG8DAfF5QkTY2Mei1la
+         LcnP5E/+oFPcaeCqeYN3VAZFcmkmhTEcEuQ9xWX4Xw+BnGjubiqfzCaMStUdSvGuVnJU
+         pBF4QzeY0Rb5VTrrV1CMKqCxbDqopa1IUgRq8cR7lmDVT3sG3JKhL3OZOf8hZNCIkj0o
+         35fQZGLdmn2p2QO29mZK5WZogFFSG0fNwvGY99Hjt+vFhmP6VyEo3wC2GmrMf8dtrTZs
+         lCIg==
+X-Gm-Message-State: APuU4Z8n6t+dxzUG71zrHsUsLW5fk1PzSQeJGWhRqdPIh+wwDdUEUOb7
+	iYLRwQU7tXP6Vy++U2GNRv52NfDTTfYPJ4fmEXXR7es9PJGR022jKYG62WVNpw==
+X-Gm-Gg: AZFdTZc4O6fFSEm0mbUkrSDIMzPQMuRqcrSgiNZFHdJlsYJi9MtqJ1z6ofoWk8285ou
+	ePFU4vlIgXkQcUEopx6gCbXmtT6bD+GmPe4tTJFgd6Qzb/Rl2vblzDxGcT0rJiZcihLWO/OF4uv
+	v96cMuTvWDwj1UpTjgcWBHDHhpdp3dsTNe9QQ/FoJxvv+IIh4cdOl7FTC5WkBpXOVrfAONtaDCa
+	CQCP17SyojJFBOUwN/cOzo6Hxpj4/zG4evmcyLCwxkCr/uYHq4RVnMSTjjQnuPOvlmm3MbmrADQ
+	0nMbcOqhRuryHUsE//loINhd9AwcC6qPBS2mEgIl06YxziYAS5TPnVqfUAjA/qDv1Wc7R/CW/p8
+	yLZwX9eyW3gR0VFqX4wffWm88eleByjGM3gN3FUdtXnfzTLb7YaJdrnY4wWfUomwHEMzJaF5b3K
+	SI5HW6V2NbrmFeoU7Htpd5bKlHW49ZwT/5Ec2XzxnyJRaqTdjn+wGLl0YBOdFObTBRhwud6j9Fe
+	p635ZTs4NIpdk2ad2QqF30Q0TZp4ntlBtJLibab5WIJ14M7TwhlR9Yeo12Szfpn+UR3HyKvvawL
+	urCHNBZZ1poiWEfsgZigKGTzz6FJ9Cc755Ck2tJK/+7ABWinBjDka5CtrTbOcQDDfg==
+X-Received: by 2002:a05:600c:19d4:b0:4a4:3a2d:15da with SMTP id 5b1f17b1804b1-4bc27a0d8e5mr8460545e9.15.1796933720275;
+        Thu, 10 Dec 2026 12:15:20 -0800 (PST)
+Return-Path: <alex.kanavin@gmail.com>
+Received: from Zen2.lab.linutronix.de. (drugstore.linutronix.de. [80.153.143.164])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27d31477sm8408145e9.1.2026.12.10.12.15.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:15:19 -0800 (PST)
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Alexander Kanavin <alex@linutronix.de>
+Subject: [PATCH 01/25] gawk: upgrade 5.4.1 -> 5.4.2
+Date: Thu, 10 Dec 2026 21:14:51 +0100
+Message-ID: <20261210201515.809939-1-alex.kanavin@gmail.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: pHPzaWPISDaJMu7sJDNZUDFBcptM2aR1pvGKlB1DgOz7D8ULvHtMYYjsEaN8Ziv2tXYG65j0D8txvYbw60Of//aeZmlDDvba7X8Gf45qHAACTQ8KZi6BpJtofABgF/d9q0eN4Ymzyj7aNLyihTTMuo935nBr16xgMX1qRynjhXK4PT9iM9Xl0urVhbjnqMnrWMqLPJT5eWjgU5pFYIuj6s+VYIL5xPrsnPW9NsBzgmm1aBqnrNz7ti3D1SLconrsrZJLI7DkoLKkqhc5G6HVlOHzjRrIOl2QhTwGAcrHb48WvJ/bykimQ6W8CsDfnuSoTvYQggw/zfQXHS0AKkIbzw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR6PR08MB999902
-Return-Path: Ross.Burton@arm.com
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: MI3PEPF00008489.eurprd02.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: 69dc758a-ff80-4e14-42cd-08df56f68df4
-X-Microsoft-Antispam: BCL:0;ARA:13230040|35042699022|14060799003|82310400026|1800799024|376014|36860700016|23010399003|56012099006|11063799006|18002099003|4143699003|22082099003|10067099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info: BYJx9UMVu6qUuHMGjQoe4Kt1R+JPD4Jvp94Q2f3oM+FhypVmqSq6+CpV7YUWlsfG/SI5r1GqLyEolGq+vZoihcwNdwrB1eICn26mRsbR5qTI1JEbpJiMx+y4nNCyob/ssK6V/zs0/Z4ikchnxGLjI2A5/h7SX19eI8hL9CLWWMWoSCnSlUNjrzsQjzwQZGkraNJ7ljcCbMKS4HazTIdywMZMaFwf4/0aBBjEKd2uSlZeo3LSKXE1rknXRJPwxjd0PkrUmbEBEzdbB8cBWRzPRGdzncVuB8AHqKJNNAvqtsGYj/biTdOPMn+nhmFRrq03mgboDx1Mja2WpClSZWh5xvNiTBRqvGFRfdxlc6tUZu5MxvFBoGmweCdk7WtlWwqBXLf17rNfHgzFqKlbjpu0mtWNFzQhsKMXK/4RKaRZD7De+/Kh7hipSak7gVBCThG4eiARkCEU2eZDtcEzs4r97/+u3fUh9EcLj6OzfuR056U0fDU0J2gKMQTeE936aKQ/RIROCunpxLDYIrCTIeUNdE5+phLEbOOUrIRlgxWu1QZAtNx1vey+RUa3Lqn7piYRYPYdocNmaCLST9xbzuymCNhSK5VTHct7NSn1mQ2VlOkg/vZTMVIlOanIrxZJtEY3oprt69GNjPQwJ6Z6jDBJZfA08qoWGd/pOnUVprt6uf8lDq8cOyO5nCIDLpqYR/0qIdPFyx+Ea6MvTUcFp89dsw==
-X-Forefront-Antispam-Report: CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(35042699022)(14060799003)(82310400026)(1800799024)(376014)(36860700016)(23010399003)(56012099006)(11063799006)(18002099003)(4143699003)(22082099003)(10067099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: cBYSPb29BsXCbYqAoVkD4j7PClbT92ZvA0b1OnzcMqvtn0NHLFc4v9szGLtAAt0koQ8Ww1A6dVQ/8RqfMu8S2Jfbs0Q+rKTPa+ZVEK7K6chKIh7aJNtqAlNHuSJznjCcHa2uCUy05PcXhrkTbD1qkd24Xpe31Jlh+ZzCB0asTR+5dI8EwT7mOTT7KFWJiA+MdhxjFkhe5gnC/qjI4TjiowaoEgZUhJLXjNJGBngJZwMFV6u1eZWUuHyF7k+2zLjMFDyajMPrFpb5BHakCCQfcQ1Ewv0+rFuvwAw23utQKxFu8FRiYDhhNsNnX9r2rO3pkWO7XQruAplHu3qap+Z7aqt/TXo6/efNL+YGMRAZsi9kLRRxYvQPpEJlU/7ou2tdsEBCkOrxqGlcTsef85urEvxfEvQg+kT5zMrLzMf+B/zIlY9GzpmOolngfw8am0wd
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:48:58.7020
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 391ca618-6c3c-4ecc-0aa9-08df56f6a1f1
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008489.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR08MB8155
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 19:49:13 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252558
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 20:15:23 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252559
+Content-Type: text/plain; charset="utf-8"
 
-On 10 Dec 2026, at 17:57, Peter Kjellerstedt <peter.kjellerstedt@axis.com> =
-wrote:
->> There is a problem with this patch.  We are turning on the pipeware-jack
->> config option and with the above line no longer gating the dynamic
->> packages to not apply to native/nativesdk  we are getting build errors
->> where the tool cannot find a jack-native package to depend on.
->> Previously we were depending on the the -meta packages and everything
->> built fine, with this patch I am having to force several packages to
->> build native versions.
->>=20
->> Not sure what the best solution is...
->=20
-> I have noticed this too. I have sent a patch to restore the=20
->=20
-> PACKAGES_DYNAMIC:class-native =3D ""
->=20
-> line that was removed during the migration. This solves the problems for=
-=20
-> me at least.
+From: Alexander Kanavin <alex@linutronix.de>
 
-Can I ask why people are building pipewire-native at all?
+Install an additional file for ptest and disable more ptests.
 
-Ross=
+Changelog:
+
+Remove memory status from arrdbg.ok* results. The numbers
+will vary.
+
+Clean up running tests from a different build directory.
+
+Refactor use of checkmany.sh in order to be able to add
+z/OS tests.
+
+Move the *-mpfr.ok files to be *.ok-mpfr so that checkmany.sh
+can be used with them.  Or at least as much as possible.
+
+Simplify handling tests with multiple OK files.
+
+Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+---
+ ...ure.ac-re-enable-disabled-printf-features.patch |  8 ++++----
+ ...d-undefined-behavior-converting-out-of-ra.patch | 13 +++++--------
+ .../gawk/{gawk_5.4.1.bb => gawk_5.4.2.bb}          | 14 ++++++++++----
+ 3 files changed, 19 insertions(+), 16 deletions(-)
+ rename meta/recipes-extended/gawk/{gawk_5.4.1.bb => gawk_5.4.2.bb} (87%)
+
+diff --git a/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch b/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
+index 882edca1122..697b78499ad 100644
+--- a/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
++++ b/meta/recipes-extended/gawk/gawk/0001-configure.ac-re-enable-disabled-printf-features.patch
+@@ -1,4 +1,4 @@
+-From 53808cbdab1d12c99a4fbadf4ea134b98664e8c7 Mon Sep 17 00:00:00 2001
++From 5f019690e4f723b9250a82f77f3c4888944ac494 Mon Sep 17 00:00:00 2001
+ From: Alexander Kanavin <alex@linutronix.de>
+ Date: Fri, 22 Nov 2024 12:13:58 +0100
+ Subject: [PATCH] configure.ac: re-enable disabled printf features
+@@ -12,10 +12,10 @@ Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+  1 file changed, 2 insertions(+), 2 deletions(-)
+ 
+ diff --git a/configure.ac b/configure.ac
+-index 471fbc1..d7d173a 100644
++index 77a12b8..6cd5f50 100644
+ --- a/configure.ac
+ +++ b/configure.ac
+-@@ -402,7 +402,7 @@ int main()
++@@ -397,7 +397,7 @@ int main()
+  ])],
+  	has_f_format=yes,
+  	has_f_format=no,
+@@ -24,7 +24,7 @@ index 471fbc1..d7d173a 100644
+  )
+  if test "$has_f_format" = yes
+  then
+-@@ -431,7 +431,7 @@ int main()
++@@ -426,7 +426,7 @@ int main()
+  ])],
+  	has_a_format=yes,
+  	has_a_format=no,
+diff --git a/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch b/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
+index 1a6f4fa3692..9b34518155a 100644
+--- a/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
++++ b/meta/recipes-extended/gawk/gawk/0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch
+@@ -1,4 +1,4 @@
+-From e00db6a8ee76f2618f38c0dde477cb111fb0df41 Mon Sep 17 00:00:00 2001
++From ad870ae0dd773aef358ad004befbdef920bfb836 Mon Sep 17 00:00:00 2001
+ From: Khem Raj <khem.raj@oss.qualcomm.com>
+ Date: Fri, 16 Oct 2026 08:14:03 +0000
+ Subject: [PATCH] printf: Avoid undefined behavior converting out of range
+@@ -22,13 +22,13 @@ Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+  1 file changed, 12 insertions(+), 17 deletions(-)
+ 
+ diff --git a/printf.c b/printf.c
+-index 0264692..dd80b80 100644
++index 0264692..28463e6 100644
+ --- a/printf.c
+ +++ b/printf.c
+ @@ -925,26 +925,21 @@ format_integer_digits(NODE *arg, struct flags *flags, bool *used_float)
+  		// octal or hex or unsigned decimal
+  		chbuf = (flags->format == 'X' ? Uchbuf : lchbuf);
+-
++ 
+ -		if (tmpval < 0) {
+ -			uval = (uintmax_t) (intmax_t) tmpval;
+ -			if ((AWKNUM)(intmax_t)uval != double_to_int(tmpval)) {
+@@ -50,12 +50,12 @@ index 0264692..dd80b80 100644
+ +			flags->format = 'g';
+ +			free((void *) buf);
+ +			*used_float = true;
+-
++ 
+ -				return format_float(arg, flags);
+ -			}
+ +			return format_float(arg, flags);
+  		}
+-
++ 
+ +		if (tmpval < 0)
+ +			uval = (uintmax_t) (intmax_t) tmpval;
+ +		else
+@@ -64,6 +64,3 @@ index 0264692..dd80b80 100644
+  		// generate the digits backwards.
+  		do {
+  			if (cp >= buf + buflen)
+---
+-2.43.0
+-
+diff --git a/meta/recipes-extended/gawk/gawk_5.4.1.bb b/meta/recipes-extended/gawk/gawk_5.4.2.bb
+similarity index 87%
+rename from meta/recipes-extended/gawk/gawk_5.4.1.bb
+rename to meta/recipes-extended/gawk/gawk_5.4.2.bb
+index d1a5114a4d4..d3e414412be 100644
+--- a/meta/recipes-extended/gawk/gawk_5.4.1.bb
++++ b/meta/recipes-extended/gawk/gawk_5.4.2.bb
+@@ -31,7 +31,7 @@ SRC_URI = "${GNU_MIRROR}/gawk/gawk-${PV}.tar.xz \
+            file://0002-printf-Avoid-undefined-behavior-converting-out-of-ra.patch \
+            "
+ 
+-SRC_URI[sha256sum] = "07f6f7342b7febe4313fc2c2542ad93d64fe20ad8717200109f105a826f5fd37"
++SRC_URI[sha256sum] = "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a"
+ 
+ inherit autotools gettext texinfo update-alternatives
+ 
+@@ -67,7 +67,7 @@ do_install_ptest() {
+ 	ln -s ${bindir}/gawk ${D}${PTEST_PATH}/gawk
+ 	# The list of tests is all targets in Maketests, apart from the dummy Gt-dummy
+ 	TESTS=$(awk -F: '$1 == "Gt-dummy" { next } /[[:alnum:]]+:$/ { print $1 }' ${S}/test/Maketests)
+-	for i in $TESTS Maketests inclib.awk; do
++	for i in $TESTS Maketests inclib.awk checkmany.sh; do
+ 		cp ${S}/test/$i* ${D}${PTEST_PATH}/test
+ 	done
+ 	sed -i \
+@@ -92,7 +92,11 @@ do_install_ptest() {
+ 	# Reported upstream: https://lists.gnu.org/archive/html/bug-gawk/2021-02/msg00005.html
+ 	rm -f ${D}${PTEST_PATH}/test/clos1way2.*
+ 	rm -f ${D}${PTEST_PATH}/test/clos1way6.*
+-	for t in time timeout randtest clos1way2 clos1way6; do
++	# Requires an old 8 bit greek locale with euro sign, which does exist (in glibc only), but
++	# even in glibc its name is not matching what upstream uses or Debian generates
++	# (so easier to just disable).
++	rm -f ${D}${PTEST_PATH}/test/greek-8bit.*
++	for t in time timeout randtest clos1way2 clos1way6 greek-8bit; do
+ 		echo $t >> ${D}${PTEST_PATH}/test/skipped.txt
+ 	done
+ }
+@@ -105,7 +109,9 @@ do_install_ptest:append:libc-musl() {
+ 	# The below two need LANG=C inside the make rule for musl
+ 	rm -f ${D}${PTEST_PATH}/test/rebt8b1.*
+ 	rm -f ${D}${PTEST_PATH}/test/regx8bit.*
+-	for t in backsmalls1 commas rebt8b1 regx8bit; do
++	# Needs en_US.UTF-8 but then does not work with musl
++	rm -f ${D}${PTEST_PATH}/test/case-check.*
++	for t in backsmalls1 commas rebt8b1 regx8bit case-check; do
+ 		echo $t >> ${D}${PTEST_PATH}/test/skipped.txt
+ 	done
+ }
+-- 
+2.47.3
+
