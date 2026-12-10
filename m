@@ -1,582 +1,408 @@
-Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8670.1796856387508159052
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10566.1796862742900624109
  for <openembedded-core@lists.openembedded.org>;
- Wed, 09 Dec 2026 14:46:27 -0800
+ Wed, 09 Dec 2026 16:32:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=VCgexqoU;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.178.238, mailfrom: prvs=68039bef41=venkatasainath.ravikanti@windriver.com)
-Received: from pps.filterd (m0250812.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9HLs311183765;
-	Wed, 9 Dec 2026 22:46:14 GMT
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=nou20lT7;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=68047749a0=venkatasainath.ravikanti@windriver.com)
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9L73I32518526
+	for <openembedded-core@lists.openembedded.org>; Wed, 9 Dec 2026 16:32:22 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=fbcQ7uOms
-	Zi0bpL/GVxJ5vtcctutipPQe0XAfq10z0s=; b=VCgexqoUHadcsXPozVBrMxvs9
-	MTeEOspc2/9ZAMRCyIUQ9QEOveVfDEVkytJG0lFA/kYRzgwYY/1RiHIe+tqt5Lic
-	CEIyI2sO7bS360idEiAuHIVA8w8JV9jVRAEyMMSWfQudE1gFXfVHE4TNvoHrJvXQ
-	zIfD/MDUAB83OQTL/nk6gihIUyyBpP4Ff8Mj3A/er81xjwmypxZTlZGG8sadZkwQ
-	oWbzlHFqTLXIy2myeYehDitoDlo+dqQpTWCwV6d5qn5zWxVKyJQOjijA1a5JsmI1
-	bkDqZB2afbn7kiOsyIJAHcOwMKGSgxQNa0tCz79hQ5WZcV4Aeu3jQnlHW3HXA==
-Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jc9k3yxaa-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 22:46:13 +0000 (GMT)
-Received: from ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.1.2507.61; Wed, 9 Dec 2026 14:46:12 -0800
-Received: from oak-lpgbuild10.wrs.com (10.11.232.110) by
- ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) with Microsoft SMTP Server id
- 15.1.2507.61 via Frontend Transport; Wed, 9 Dec 2026 14:46:12 -0800
-From: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: <jaipaul.cheernam@est.tech>, <mathieu.dubois-briand@bootlin.com>
-Subject: [PATCH] flex: upgrade 2.6.4 -> 2.7.18
-Date: Wed, 9 Dec 2026 22:46:12 +0000
-Message-ID: <20261209224612.2139757-1-venkatasainath.ravikanti@windriver.com>
-X-Mailer: git-send-email 2.54.0
+	 h=content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=PPS06212021; bh=uRoxmhXaZzxm0GyR5ZAJRQ
+	qTMbq4iiIrrCqOK40U//8=; b=nou20lT74rJ1MEDsw+QAHG3v6RVbbUjDtHsJ4P
+	IC/mHgtNormJm3C8R7Wpl/ExJdwv6/aJmOzu7wKUzgua7KtJIIX9JOeFmGXsCbBv
+	1iKUomW1IkiwaUXfr0YmrI7f9+DCa/KyyUrbyuMviY8Oiw6N2S78styGrXv3ezph
+	DftG9lFJx5Es0b0VoKRWIqsfL1tu2QHVguto5qOrd0ha3SRlt5ZQdo/9Chx0DqSC
+	6CjZTc6xkkLeNeQ0MdVzm2VGIo8h3n/Nsn6XMhyv1Srxu3aWlEAi8v35pazpCxzm
+	1wC56qj/nKSfeJDQtM2G0wTVBg8fN2+jZgg2bT+gYlMDeydw==
+Received: from dm1pr04cu001.outbound.protection.outlook.com (mail-centralusazon11020122.outbound.protection.outlook.com [52.101.61.122])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jces57smy-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 16:32:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Hx94uFSlHacKPuwYof1qAAEl6bterAU4e0MMllFhJU3BGqf3yUTdfLKuZKnxgW79xVQiDTRM+ycjhwrffgXndUut0kGX17pNaO+B3FzsIhO9klL/rZvuYEbbrnjzWHWeV5YVlbfLjrjCfVH+LMghTgwq40xVoFmc91xZ9Vax3s2hYmf3w8gEVkSSOJiuMubxggJAIE3CuO74N40njxLu9mRM//W9xcNgYvQTQZhxBCDDn8hwpJRR2XWuj5ixKoNPWfmdL9AbRbdHZYZoH8OBQ8jO07xhqoFmFa/v1eyZaIfwRi+SJ4w7/HlyBSqOCgMLH5APBYUVThJfkRmQZyWwfw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uRoxmhXaZzxm0GyR5ZAJRQqTMbq4iiIrrCqOK40U//8=;
+ b=WyWYo3UOm/IATojyE30nyjfZYyB98ePGlwE/hCAEN2vtGQbRuksUUvguWIyq+Mrly46xsqqyhqgjlIZE1/dNs67BIhC6KLOarBlXGf9h7doGe7L2yo+fwbItssiojlfSieq4BdKIZ+y+3jKedB7JjBmwuez+WF2HnjPb2ZT58/S0Gtd1taGnFR5YVYbnefZ0+YDSoI08LNAdJLYp8knijsbCPUuWeM73pQRik6X16iLdAO3pjP+CDvzUefmQOqS9UlAH+YEStiJUOSYqbQiPcU6pedXqZWVzX/pp+iutWmEHwmA4C5S+t+93L+l0SZjzXe34fzvip3hbVNGOIR9Oww==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+Received: from CO1PR11MB4867.namprd11.prod.outlook.com (2603:10b6:303:9a::13)
+ by DS0PR11MB8762.namprd11.prod.outlook.com (2603:10b6:8:1a9::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 00:32:16 +0000
+Received: from CO1PR11MB4867.namprd11.prod.outlook.com
+ ([fe80::8dce:1914:71fa:4d6b]) by CO1PR11MB4867.namprd11.prod.outlook.com
+ ([fe80::8dce:1914:71fa:4d6b%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 00:32:16 +0000
+From: "Ravikanti, Venkatasainath" <Venkatasainath.Ravikanti@windriver.com>
+To: "mathieu.dubois-briand@bootlin.com" <mathieu.dubois-briand@bootlin.com>,
+        Jaipaul Cheernam <jaipaul.cheernam@est.tech>,
+        "openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core] [PATCH v2] flex: upgrade 2.6.4 -> 2.7.15
+Thread-Topic: [OE-core] [PATCH v2] flex: upgrade 2.6.4 -> 2.7.15
+Thread-Index: AQHdhvKOpXvR2/SzUUq+MohozGGqUbdU0P0AgACc7gA=
+Date: Thu, 10 Dec 2026 00:32:16 +0000
+Message-ID: <be6b5bac-01b5-4573-94af-44ce499d8976@windriver.com>
+References: <20261207063214.5535-3-jaipaul.cheernam@est.tech>
+ <20261208085939.16225-1-jaipaul.cheernam@est.tech>
+ <DNGAQFV48S6J.1K9MNFMVIRKLK@bootlin.com>
+In-Reply-To: <DNGAQFV48S6J.1K9MNFMVIRKLK@bootlin.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4867:EE_|DS0PR11MB8762:EE_
+x-ms-office365-filtering-correlation-id: 11953819-c8ab-406a-27a1-08df56550b0e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|376014|4022899009|23010399003|366016|22082099003|18002099003|38070700021|10067099003|261102124527099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261022075727099003|261021121427099003|261009223027099003|4143699003|11063799006|5023799004|6133799003|13003099007|8096899003|3023799007;
+x-microsoft-antispam-message-info: Asoj/Y1N2nNT+ETHyadVZjxa3XponC8OKYwcCR7EqZroaHb3yQ0/wLy6BDY0u1mznhVzN6SRp/bY4SMj1sz6t+0eRSPUAO7D22I6fkR+6Vo+VI3B7L1UmRf0Mcl4YI+02kPoj/kksXW5EyuVvAR2MpHTNFMMB04hlp3IGoHF5853DAMQf8VSvOJdZpVmDGkKJMco7l73CjRMOimRaf1j4E5UEOPIUERzIfOlzDVJgDVgYLBnN0XNOObRlrq+iDphUpAwafle58fioNHckSzAmbaTTG/oq6USvRwDLTctAqn7Dir8bZi6rpJMEaHpWVXao16Dx17M3s7Nvl5pugZ8KiCpxlvnjviStwbinYAk5BzangUMLVbYkwe2vMMuuP5nsM/ECYjkkpQHkfRVhMJ1jtCzqAAxUZuWOFEX7SDqGEAipiD3C/wbIp4CoO1/SAcKyb8XVcxq5APiNtT0q8uCoNlFpTvqgkqBT7/MaTQHAF0SJgr8Uv/fYR8PJZKfqQwqMqIPxCXryqWblIyl5PoRvt5DO1j1HD/T8rjszXWXzUnn8pjMd7+YOhcvoeCvTZmRbNBy443sFejjLEA84e/IBWcnmI1bKF3ETfcXrDvXPIkQY3Tb4/WlWwfM7mlspWknNworF5ZfXYZLIBLfw+ZeCb8qxcL9IrvrJcW9nGPJvXM=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4867.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(4022899009)(23010399003)(366016)(22082099003)(18002099003)(38070700021)(10067099003)(261102124527099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022075727099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006)(5023799004)(6133799003)(13003099007)(8096899003)(3023799007);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?OVVQZnp4NFo5TXplUjZOYVR6RG5FTlFIeWlGSG9MeHBCVlI4d1VkOGZBUmE3?=
+ =?utf-8?B?WW9Oci9BdjdBdGxTb1ZnYTMxeVE4L00rQ0R0aGc4Yno1VEM1RUhqYlV5bG5G?=
+ =?utf-8?B?TWRCZ0tOYTFLczdWZGpER0dTM05lN3k4b1Z5a1M2VlVXZjBtSmVqVFVoY0d2?=
+ =?utf-8?B?bW4wQmJ4QXRlbXMwTUlWeHJWNlYwZWZJUVVaL0dlK0ZIbEUrMFN0YVhSWHll?=
+ =?utf-8?B?NEVkT0l6VWVYRTBLQ3NvZ0l0LzNRSUlQUG1udDlPK211RkF3Q0F6L2xGWG5m?=
+ =?utf-8?B?cEc5NzVreXl0eWY4TEl6VW1MV0orb3N0dkJrREYrNTRwc1pITHoyMG4vSDlI?=
+ =?utf-8?B?N01Dd0U0Q2swN3BmYWd5NWRiMUZrWlI1TjI3SG1pRTdxN3p2a0NkK1hYK0lE?=
+ =?utf-8?B?Y3VZbWdLRlM3WDA5aDBTdlk4TElZZEgwcHp0ZytvdDQ5YlBGOFVMbjZUU3JF?=
+ =?utf-8?B?VTRQZUZmT3I4VFB6ampoUHUvd3BFaS9FcGl0NktJb0JUSFU5WEpGMDNuQS9Q?=
+ =?utf-8?B?ekcrR01HTE9KSGFsMTUxL290WlE3eXlnVHp2Zi9EY1FKNUtxeTJjSTRBK056?=
+ =?utf-8?B?QXFpWHp3dWk2czROY1hlbWNoZVNiMXZtODlLNUJ4WWpVYU5RUWN1Q0c2cE5L?=
+ =?utf-8?B?YSt6NG1ST1hkT3dZMzcxN0w5V3liUVRGd0dkTVZmN0QzZVJ3RWJTTnl5T3d1?=
+ =?utf-8?B?bzE0dFM0ZFQzbkxBa3BrZ0ZXVFNjaVJNQTRScVJpL3ZXeFI1WFlHaE14YUVW?=
+ =?utf-8?B?aWpsN3A3cXFhb0FheW5iSU1NQTNCazVyZWtaanF1UVQvbzNPOGlZOEF5eU1V?=
+ =?utf-8?B?ZHhqZzZGOHVndGFOVXpVWS9DT3ZsMGlkZE0zdkVJeHJqbVNRSjBxd1dLK3JM?=
+ =?utf-8?B?b1BXWVViY2lVa0ZqWmw2WjNpb3FGUjE1a3JOcTJ0ZGdSdXBqWG9sS1BHbEpv?=
+ =?utf-8?B?a0VPbUVmbGl3T2dqUHlxR3JRdFdEcmNTTk9Hc2QvRmlnSUVGUmVGRXZkSnhs?=
+ =?utf-8?B?ektOQS9ocUpjSEYycVVaOFFOVkE0eTZwSVMzeXZ6L21CTjI5QU96bnB2Qldp?=
+ =?utf-8?B?QXVwbWJBT29NVVVQYmpxM1VmOFl6WTBIUC9XV0Q1Uk5vY1M0VTlUZmFzYmtl?=
+ =?utf-8?B?eS9nMWwxNVFZOCtzMjg1UEFGNTZjVytBd1J3Z3ArZFJYSTk2ZFA2L0xOTzQw?=
+ =?utf-8?B?RXA0Q1pRS3FFQkQzQ2NPWjJnNmhiWmdtamg2SUl3bHY2YlNrYWtpcnBMak84?=
+ =?utf-8?B?YTNMdFp6VDd1Q29pdEdvOWpHT01raHpIeFZIMHdlZEFXQ0NaMVZoQzRmUnNU?=
+ =?utf-8?B?R3dOYmJrS2ZGNzNtOVlBWjJJSGYxd1ZUNkI0NUQwV3I1OUhpUnNXTmc1dmU2?=
+ =?utf-8?B?VlBqRy9haUJIZWtuL0R3dXFMbW91NGZ2YnpFUGlUMnJuQllWdHF1cC9KQ1Vj?=
+ =?utf-8?B?QUNjYXM0Vjk4MzBVV2tNUGhlN1NNcTlpWm9hcUJlNWxmL0RHV3BZeHBXYzBU?=
+ =?utf-8?B?MmxmOEJUWGdkTjhhcFRuODNhKzZuR1BhNC9YT0xId2tVUTZ6SVUrWkdzejE5?=
+ =?utf-8?B?cWdOOXZteE05WFNWUlVaRGJrRmxOSEF6aGYwZTF6M3k3VDhzaHVwZ1JSZmNR?=
+ =?utf-8?B?d1RBQW93Vm4rR1RSYXdiTlZKazVUSVFpcFFRWGZnQm5GOGRWa2RJSmZZK0ds?=
+ =?utf-8?B?UFp2L2UzRnBvMkJ2NjVaVHJQNnRDSjR4TFBzckNXNGZTMEVjdUIvWmRVNGdF?=
+ =?utf-8?B?VGFoMFlkUy8vbk1uRklOWkg3aUFsd0liZm5iQTU4eE9LeEpDR0pONXNDWFZa?=
+ =?utf-8?B?ZnkrejNxSldwbWpIUjE0cXF3QzlLWEFLL3Z3ZnQ0eTYyb21WQ0E3MkpRNXdk?=
+ =?utf-8?B?aHVjK1RUWWpTc2VWT0E0anNkYWdHUU1nMlNqby9XeTlYK0xzMXNhSVh4WDJ0?=
+ =?utf-8?B?U3RsVjJxQnNxZ1Bmd2pObHFzckRjWUxJa2RoWjJTSlNBdWhtS21DVGhITG5Y?=
+ =?utf-8?B?ZzZ1SVFNS28xbjc4UnpVNjJKZW5zU1lMMDFSZFpha1hXeGpmNGFJMWYwZkto?=
+ =?utf-8?B?azV4d1FoZzI0WTJoRS8raUwxVVJVbVVOQ0FBdUF1eW5RaURqZ3h4aEtBQUQw?=
+ =?utf-8?B?MU1lL0R5cWRHN0pCNCtLTFBlTDdoTlBwWGJFSGxaRFhsVjFOZkNaUzI0SCtp?=
+ =?utf-8?B?cW5hQ1ppSW0xeGQyS3pENVdmMVBRRFJzNkpKYmxaNzM5UjlqVTVjaGhrN0w2?=
+ =?utf-8?B?RXB1L2NrbE0rKzZnTDlxODVucG9sb1dIcG1nbnJJNC93NDVXUVF3U1FrK2ox?=
+ =?utf-8?B?ZmQwZmxuTzhYYndyTDZkQmkzQ0Y2NktPajIraFNjbGJmRkVPbWlyaUtiY1RU?=
+ =?utf-8?Q?wgsIpvj95kwCl+/R/PaC81FLWv88eWorVOYjQwsCGSR08?=
+x-ms-exchange-antispam-messagedata-1: 2N3ZetYpILSIMw==
+Content-Type: multipart/alternative;
+	boundary="_000_be6b5bac01b5457394af44ce499d8976windrivercom_"
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA4NiBTYWx0ZWRfXymKqmnJVYuKq
- VE029ZEC1Lik/8v05wMUyxJJRd8yBnvOpDr7hpJEiGXTCxYddeCp2hfUUa0U403LIH9YtBiuJQo
- J9lIRU6jCnzL3VmLJzlcUdjj57A8hN/TGZ4nFWp+ak3iGSz6JbJfKRYexGfgz4yxDFSthx15grn
- IXPhHybRnFbFGRwSDDgDtI4iYHjrxLdRxzeMPpfn44ai9EvaZaSnUzD1Cx0c8FEgtNnr5BpoFSI
- O8AdkDV/8p4e7riEqaQGovVAnUQLm6AcRmFoXuWez5/9UJRE3Z7ap7WYPogv0sQFHdnGG/hfHS5
- D3BqN/ZWfmJBhuROYg/hL84mEstDKBL2Sv6zV4IW2tcLL2htWgGvf2Rm3PYhnM/IQz/4yXnW/Sf
- bP1yNeiuRXylpVd6giJkkMh+5eSu6u6CWmu9LZPcOTbnVxdIsaJ2uCjqeI8Jx2QbR1DPrmMoL8B
- spvEq+b793CDrbJ5FLQ==
-X-Proofpoint-GUID: FFNLZjXOa0YoGwyuHeSFINlQ6u2vB59_
-X-Authority-Analysis: v=2.4 cv=ROUmjIi+ c=1 sm=1 tr=0 ts=6b19da36 cx=c_pps
- a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
- a=fTW__CHxibyLmBMfj2wP:22 a=BINUdPhRAAAA:20 a=NEAV23lmAAAA:8 a=mDV3o1hIAAAA:8
- a=t7CeM3EgAAAA:8 a=AUd_NHdVAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
- a=FP58Ms26AAAA:8 a=7CQSdrXTAAAA:8 a=u_o9_tpwAAAA:8 a=omOdbC7AAAAA:8
- a=MCenrtr20z780C48Ml4A:9 a=MU-x3rr0QzMZm3bE:21 a=FdTzh2GWekK77mhwV6Dw:22
- a=a-qgeE7W1pNrGK8U0ZQC:22 a=soVfbJ1gJpTQAXIVnEm1:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA4NiBTYWx0ZWRfX3YC0yTRKlDId
- R8H4HcmnqInxpkGZK9twSC5A684MLLWscrIx9bTZO494hRcl6A3hkRU69QUs0Da0nWynbNAErsg
- 1bvk8Hq/dCTLkMlHYqvgxfKMs5SFJSb0cMxQzBLj5r8RHTGR+pxe
-X-Proofpoint-ORIG-GUID: FFNLZjXOa0YoGwyuHeSFINlQ6u2vB59_
+X-Exchange-RoutingPolicyChecked: ReVWXCf5S57l9bgaNSw3dVwNobUlPiD8XtTMCrJ4zEZEJJawzel5Vmik8C5RJg4ZXEFauCFPz4e2FD4b7vcUmQcWv1ZrCmAWB6rrC4VMIvGCz/p5M3cq6/e5a8cToHEmZTz4Y9T65mb5fWINZ2VVqx1nGSSRxt5No1I45Jn+3nhbubTafOC+Kxua721eAwLKXkCZrSFg66R6vAp2PfiGI7o1m1F4vRgGUxhgoMk5f28Ltjr2SxlV07ufqPhAwhCBruLQ3CDzjh9/tEFnTmTsR1S4S77YUupF8J2pGZfCgAqn1UWo+5lqOejEka/Wqaf6udF2dRsbuNka+iMVORc6jQ==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4867.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 11953819-c8ab-406a-27a1-08df56550b0e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 00:32:16.7183
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: tkodij8y2qZfFWosHZpyz7lNW6zTZW1dcBmF+EnjVrS9d2OEJys83buSFWlB9rBSiEQ2vuCfCTCM/DW/tI7ndUTvdnFFwAyRYXI8DdmqBOVxvc2L2qDWTMI+00ULw+h4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB8762
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwMSBTYWx0ZWRfX67Zqw1rv/5W/
+ BN4CfKTlg12XiLgI8wq1Ucd/36Q57EM5OikbWMSHukTfCH+4JLzkq9MvL1myxF6/BHhlB4eFSER
+ lMCvJrvfA9QHTNHMSXCNFEiTmHc91Vjd7pdpaAe/lyZjEtlO5jQI
+X-Proofpoint-ORIG-GUID: 57G-8Tyrgt6BOk5NHgTR6byN4NwXbGFP
+X-Authority-Analysis: v=2.4 cv=HJFWhYtv c=1 sm=1 tr=0 ts=6b19f316 cx=c_pps
+ a=BuIXzXdkr/R64TaiMYXo5w==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22
+ a=BINUdPhRAAAA:20 a=NEAV23lmAAAA:8 a=iGHA9ds3AAAA:8 a=1NWNoF9oAAAA:8
+ a=P-IC7800AAAA:8 a=Q4-j1AaZAAAA:8 a=t7CeM3EgAAAA:8 a=VwQbUJbxAAAA:8
+ a=T7AwjF0K-_ArJgr5DFkA:9 a=lqcHg5cX4UMA:10 a=QEXdDO2ut3YA:10
+ a=u2KdRDfU7r54TiHR:21 a=_W_S_7VecoQA:10 a=nM-MV4yxpKKO9kiQg6Ot:22
+ a=97APRTa-CG6DvPMFVxHL:22 a=d3PnA9EDa4IxuAV0gXij:22 a=9H3Qd4_ONW2Ztcrla5EB:22
+ a=FdTzh2GWekK77mhwV6Dw:22 a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-GUID: RBs8mwACdDP8lnqf2s5WpXEF-bLD9PL_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwMSBTYWx0ZWRfX09Ww3Ra8lNsD
+ 0FxI+bn2YoN0lGromtsNqrruSdA1yqdtT2+8l3AvmDC2+k2YyWQxi4Mu5OqkrLlvlQJJ9oFUIPW
+ lHKW3sQ1qfF8tH97o0W0wwlfA61jGlXBvNy0ptiC+tNGHhTGvGFyOt48bo5axFbndlpXrrx/tAC
+ vYBEduK+Tl54Rnqa8yHWaNAm1Gu2U0XWFwIma+MCesq5glNcWO9VNYH+ecV8EcnMZl5UYaX+ITh
+ fXc2nrsI11EPRI931wCkTW3vLp6To3CJKbobfJ6q7OJuskCTv/EvbmUQf9H8PFNme1g0pfYh6jM
+ 6n15s+kYHNm7ifcvEqjFZCT74FB9vbYVSds9KoGTftHBHaYDGzaqJ7Hs8+4+D6Hl8mQcJtPrfJk
+ 0kiO358XLNiGxMPk8iz3C5DDkFWCud+wiaGjNLBnl38wzp/zisU7zuq39fNVmfozk7F769Kp6MB
+ eDm4MCVLAYGfUeTkz4g==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 lowpriorityscore=0 impostorscore=0
- adultscore=0 suspectscore=0 clxscore=1011 phishscore=0 spamscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090086
+ adultscore=0 spamscore=0 phishscore=0 priorityscore=1501 bulkscore=0
+ malwarescore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100001
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 09 Dec 2026 22:46:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252483
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 00:32:28 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252484
+
+--_000_be6b5bac01b5457394af44ce499d8976windrivercom_
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 
-AUH has been unable to upgrade flex because its rebase of the recipe
-patches onto the new release hits conflicts in configure.ac.
+T24gMjAyNi0xMi0wOSAxMDoxMCwgTWF0aGlldSBEdWJvaXMtQnJpYW5kIHZpYSBvcGVuZW1iZWRk
+ZWQtY29yZSB3cm90ZToNCg0KQ0FVVElPTjogVGhpcyBlbWFpbCBjb21lcyBmcm9tIGEgbm9uIFdp
+bmQgUml2ZXIgZW1haWwgYWNjb3VudCENCkRvIG5vdCBjbGljayBsaW5rcyBvciBvcGVuIGF0dGFj
+aG1lbnRzIHVubGVzcyB5b3UgcmVjb2duaXplIHRoZSBzZW5kZXIgYW5kIGtub3cgdGhlIGNvbnRl
+bnQgaXMgc2FmZS4NCg0KT24gVHVlIERlYyA4LCAyMDI2IGF0IDk6NTkgQU0gQ0VULCBKYWlwYXVs
+IENoZWVybmFtIHdyb3RlOg0KDQoNClJlbGVhc2VOb3RlczogWzFdDQoNCkRyb3BwZWQgcGF0Y2hl
+cywgaW5jbHVkZWQgaW4gdGhpcyByZWxlYXNlOg0KLSAwMDAxLU1hdGNoLW1hbGxvYy1zaWduYXR1
+cmUtdG8taXRzLXVzZS5wYXRjaA0KLSAwMDAxLWF4X3Byb2dfY2NfZm9yX2J1aWxkLVN1cHBvcnQt
+YWNfLWN2Xy1idWlsZF9wcm9nX2NjX3MucGF0Y2gNCi0gMDAwMS1idWlsZC1BQ19VU0VfU1lTVEVN
+X0VYVEVOU0lPTlMtaW4tY29uZmlndXJlLmFjLnBhdGNoDQotIDAwMDEtYnVpbGQtdGVzdHMtYWRk
+LW1pc3NpbmctcGFyc2VyLXNjYW5uZXItZGVwZW5kZW5jaWVzLnBhdGNoDQotIGNoZWNrLWZ1bmNz
+LnBhdGNoDQoNCkRyb3BwZWQgcGF0Y2hlcywgb2Jzb2xldGUgYXMgdXBzdHJlYW0gY29kZSBjaGFu
+Z2VkOg0KLSAwMDAxLUVtaXQtbm8tbGluZS1kaXJlY3RpdmVzLWlmLWdlbl9saW5lX2RpcnMtaXMt
+ZmFsc2UucGF0Y2gNCiAgKGJ1Zl9saW5lZGlyKCkgd2FzIHJlbW92ZWQsIGxpbmVfZGlyZWN0aXZl
+X291dCgpIGhhbmRsZXMgaXQgY29ycmVjdGx5KSBbMl0NCg0KUmVwbGFjZSAwMDAxLXRlc3RzLWFk
+ZC1hLXRhcmdldC1mb3ItYnVpbGRpbmctdGVzdHMtd2l0aG91dC1ydW5uaW4ucGF0Y2gNCndpdGgg
+ImNoZWNrIFRFU1RTPSIgaW4gZG9fY29tcGlsZV9wdGVzdC4NCg0KTmV3IHB0ZXN0cyBjb21waWxl
+IHNjYW5uZXJzIG9uIHRhcmdldCwgc28gYWRkIHRoZSB0b29sY2hhaW4gdG8gcHRlc3QNClJERVBF
+TkRTLCBpbnN0YWxsIEZsZXhMZXhlci5oIGFuZCBmaXggdGhlIGZsZXggcGF0aCBpbiB0ZXN0LXl5
+ZGVjbC0qLnNoLg0KDQpzdGFnZTFmbGV4IHJ1bnMgb24gdGhlIGJ1aWxkIGhvc3Qgd2l0aCB0aGUg
+dGFyZ2V0IC91c3IvYmluL200IGJha2VkIGluLCBhbmQNCmZsZXggMi42LjUgZHJvcHBlZCBpdHMg
+JFBBVEggZmFsbGJhY2sgWzNdLCBzbyBwYXNzIE00PTxuYXRpdmUgbTQ+IHRvIG1ha2UuDQoNCkRy
+b3AgTTQ6Y2xhc3MtbmF0aXZlLCBhcyAke2JpbmRpcn0gYWxyZWFkeSBpcyAke1NUQUdJTkdfQklO
+RElSX05BVElWRX0NCmZvciBuYXRpdmUuDQoNCkxpY2Vuc2UtVXBkYXRlOiBjb3B5cmlnaHQgeWVh
+cnMgYW5kIHNrZWxldG9uIGV4Y2VwdGlvbiB3b3JkaW5nIHVwZGF0ZWQNCmluIENPUFlJTkcsIG5v
+IGxpY2Vuc2UgY2hhbmdlLiBbNF0NCg0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KVGVzdHN1aXRlIHN1
+bW1hcnkgZm9yIHRoZSBmYXN0IGxleGljYWwgYW5hbHlzZXIgZ2VuZXJhdG9yIDIuNy4xNQ0KPT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PQ0KIyBUT1RBTDogMjg4DQojIFBBU1M6ICAyODgNCiMgU0tJUDogIDAN
+CiMgWEZBSUw6IDANCiMgRkFJTDogIDANCiMgWFBBU1M6IDANCiMgRVJST1I6IDANCj09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT0NCg0KWzFdIGh0dHBzOi8vZ2l0aHViLmNvbS93ZXN0ZXMvZmxleC9yZWxlYXNl
+cy90YWcvdjIuNy4xNQ0KWzJdIGh0dHBzOi8vZ2l0aHViLmNvbS93ZXN0ZXMvZmxleC9jb21taXQv
+NjRjZjAzMjgwNjNjZDk3ZGVjMDk1MzZhOGYyYmIzNWNlNzM1MGZmZQ0KWzNdIGh0dHBzOi8vZ2l0
+aHViLmNvbS93ZXN0ZXMvZmxleC9jb21taXQvZGFkYTQwYjUwZjZiNTEyMWNlNDM5MjQ1ODE1MjE2
+ZDUyYWZiNTM3ZQ0KWzRdIGh0dHBzOi8vZ2l0aHViLmNvbS93ZXN0ZXMvZmxleC9jb21taXQvYjdi
+YzVhYjQwYmQzM2Q5NGQwZDg2OWFiMDM5ODRkMGQxNzFiNjc0Yg0KICAgIGh0dHBzOi8vZ2l0aHVi
+LmNvbS93ZXN0ZXMvZmxleC9jb21taXQvMWNmNjE2MWUyZjgzMTgzNjYwOWM1NzhlMDE4NzIwYzU1
+NGUxNmZlMw0KDQpTaWduZWQtb2ZmLWJ5OiBKYWlwYXVsIENoZWVybmFtIDxqYWlwYXVsLmNoZWVy
+bmFtQGVzdC50ZWNoPjxtYWlsdG86amFpcGF1bC5jaGVlcm5hbUBlc3QudGVjaD4NCi0tLQ0KDQoN
+Cg0KSGkgSmFpcGF1bCwNCg0KVGhhbmtzIGZvciB0aGUgdjIuIEl0IGxvb2tzIGJldHRlciwgYnV0
+IG5vdyB3ZSBoYXZlIHJlcHJvZHVjaWJpbGl0eQ0KaXNzdWVzOg0KDQpBc3NlcnRpb25FcnJvcjog
+VGhlIGZvbGxvd2luZyBkZWIgcGFja2FnZXMgYXJlIGRpZmZlcmVudCBhbmQgbm90IGluIGV4Y2x1
+c2lvbiBsaXN0Og0KL3Nydi9wb2t5YnVpbGQveW9jdG8td29ya2VyL3JlcHJvZHVjaWJsZS9idWls
+ZC9idWlsZC1zdC9yZXByb2R1Y2libGVCLWV4dGVuZGVkL3RtcC9kZXBsb3kvZGViLy4veDg2LTY0
+LXYzL2ZsZXgtcHRlc3RfMi43LjE1LXIwX2FtZDY0LmRlYg0KVGhlIGZvbGxvd2luZyBpcGsgcGFj
+a2FnZXMgYXJlIGRpZmZlcmVudCBhbmQgbm90IGluIGV4Y2x1c2lvbiBsaXN0Og0KL3Nydi9wb2t5
+YnVpbGQveW9jdG8td29ya2VyL3JlcHJvZHVjaWJsZS9idWlsZC9idWlsZC1zdC9yZXByb2R1Y2li
+bGVCLWV4dGVuZGVkL3RtcC9kZXBsb3kvaXBrLy4veDg2LTY0LXYzL2ZsZXgtcHRlc3RfMi43LjE1
+LXIwX3g4Ni02NC12My5pcGsNClRoZSBmb2xsb3dpbmcgcnBtIHBhY2thZ2VzIGFyZSBkaWZmZXJl
+bnQgYW5kIG5vdCBpbiBleGNsdXNpb24gbGlzdDoNCi9zcnYvcG9reWJ1aWxkL3lvY3RvLXdvcmtl
+ci9yZXByb2R1Y2libGUvYnVpbGQvYnVpbGQtc3QvcmVwcm9kdWNpYmxlQi1leHRlbmRlZC90bXAv
+ZGVwbG95L3JwbS8uL3g4Nl82NF92My9mbGV4LXB0ZXN0LTIuNy4xNS1yMC54ODZfNjRfdjMucnBt
+DQoNCkkgY2FuIHNlZSB0d28gaXNzdWVzIGluIGRpZmZvc2NvcGUgb3V0cHV0Og0KLSBBIHRlc3Qt
+c3VpdGUubG9nIGZpbGUgdGhhdCBjb250YWlucyB0aGUgd29ya2VyIGNvbmZpZ3VyYXRpb24uDQot
+IEEgTWFrZWZpbGUgd2l0aCBkaWZmZXJlbnQgQ0NfRk9SX0JVSUxEIHZhbHVlcy4NCg0KaHR0cHM6
+Ly9hdXRvYnVpbGRlci55b2N0b3Byb2plY3Qub3JnL3ZhbGt5cmllLyMvYnVpbGRlcnMvMzcvYnVp
+bGRzLzU1MjkNCmh0dHBzOi8vdmFsa3lyaWUueW9jdG8uaW8vcHViL3JlcHJvLWZhaWwvb2UtcmVw
+cm9kdWNpYmxlLTIwMjYxMjA5LXpkbHR1cHQ1L3BhY2thZ2VzL2RpZmYtaHRtbC8NCg0KQ2FuIHlv
+dSBoYXZlIGEgbG9vayBhdCB0aGUgaXNzdWU/DQoNClRoYW5rcywNCk1hdGhpZXUNCg0KLS0NCk1h
+dGhpZXUgRHVib2lzLUJyaWFuZCwgQm9vdGxpbg0KRW1iZWRkZWQgTGludXggYW5kIEtlcm5lbCBl
+bmdpbmVlcmluZw0KaHR0cHM6Ly9ib290bGluLmNvbQ0KDQoNCg0KDQoNCi09LT0tPS09LT0tPS09
+LT0tPS09LT0tDQpMaW5rczogWW91IHJlY2VpdmUgYWxsIG1lc3NhZ2VzIHNlbnQgdG8gdGhpcyBn
+cm91cC4NClZpZXcvUmVwbHkgT25saW5lICgjMjUyMzkxKTogaHR0cHM6Ly9saXN0cy5vcGVuZW1i
+ZWRkZWQub3JnL2cvb3BlbmVtYmVkZGVkLWNvcmUvbWVzc2FnZS8yNTIzOTENCk11dGUgVGhpcyBU
+b3BpYzogaHR0cHM6Ly9saXN0cy5vcGVuZW1iZWRkZWQub3JnL210LzEyMjY1MTM0MS8xMDQ0MzA5
+OA0KR3JvdXAgT3duZXI6IG9wZW5lbWJlZGRlZC1jb3JlK293bmVyQGxpc3RzLm9wZW5lbWJlZGRl
+ZC5vcmc8bWFpbHRvOm9wZW5lbWJlZGRlZC1jb3JlK293bmVyQGxpc3RzLm9wZW5lbWJlZGRlZC5v
+cmc+DQpVbnN1YnNjcmliZTogaHR0cHM6Ly9saXN0cy5vcGVuZW1iZWRkZWQub3JnL2cvb3BlbmVt
+YmVkZGVkLWNvcmUvdW5zdWIgW1ZlbmthdGFzYWluYXRoLlJhdmlrYW50aUB3aW5kcml2ZXIuY29t
+PG1haWx0bzpWZW5rYXRhc2FpbmF0aC5SYXZpa2FudGlAd2luZHJpdmVyLmNvbT5dDQotPS09LT0t
+PS09LT0tPS09LT0tPS09LQ0KDQoNCkhpIE1hdGhpZXUsIEphaXBhdWwsDQoNCkkgaGFkIGJlZW4g
+d29ya2luZyBvbiB0aGUgc2FtZSB1cGdyYWRlIChJIHJlcGxpZWQgdG8gdGhlIEFVSCB0aHJlYWQg
+aW4NCk5vdmVtYmVyKSwgYW5kIEkgaGF2ZSBub3cgc2VudCBhIHBhdGNoIHRoYXQgdXBncmFkZXMg
+ZmxleCB0byAyLjcuMTgsDQp0aGUgbGF0ZXN0IHJlbGVhc2U6DQoNCiAgW1BBVENIXSBmbGV4OiB1
+cGdyYWRlIDIuNi40IC0+IDIuNy4xOA0KICBodHRwczovL2xvcmUua2VybmVsLm9yZy9vcGVuZW1i
+ZWRkZWQtY29yZS8yMDI2MTIwOTIyNDYxMi4yMTM5NzU3LTEtdmVua2F0YXNhaW5hdGgucmF2aWth
+bnRpQHdpbmRyaXZlci5jb20vDQoNCkl0IGhhcyB0aGUgc2FtZSBNNCBmaXggYXMgdGhpcyB2Miwg
+YW5kIEkgY2hlY2tlZCBpdCBhZ2FpbnN0IGJvdGggb2YNCnRoZSByZXByb2R1Y2liaWxpdHkgaXNz
+dWVzIGFib3ZlOg0KDQotIHRlc3Qtc3VpdGUubG9nOiBpdCBkb2VzIG5vdCBydW4gIm1ha2UgY2hl
+Y2siIGF0IGJ1aWxkIHRpbWUuIEl0DQogIGtlZXBzIHRoZSBleGlzdGluZyBidWlsZHRlc3RzIHRh
+cmdldCwgc28gbm8gdGVzdC1zdWl0ZS5sb2cgaXMNCiAgcGFja2FnZWQuDQotIENDX0ZPUl9CVUlM
+RDogY29uZmlndXJlIGFkZHMgLXN0ZD1nbnUyMyB0byBDQ19GT1JfQlVJTEQgb24gaG9zdHMNCiAg
+d2l0aCBhbiBvbGRlciBnY2MuIFRoZSBwYXRjaCBibGFua3MgQ0NfRk9SX0JVSUxEIGFuZCBDUFBf
+Rk9SX0JVSUxEDQogIGluIHRoZSBpbnN0YWxsZWQgcHRlc3QgTWFrZWZpbGUsIGFzIHRoZSByZWNp
+cGUgYWxyZWFkeSBkb2VzIGZvcg0KICBMREZMQUdTX0ZPUl9CVUlMRC4gVGhlIHRlc3RzIGRvIG5v
+dCB1c2UgdGhlbS4NCg0KVGhlIG90aGVyIGRpZmZlcmVuY2UgaXMgdGhhdCBpdCBza2lwcyB0aGUg
+Y29tcGlsZXIgYmFzZWQgdGVzdHMgb24gYQ0KdGFyZ2V0IHdpdGhvdXQgYSBjb21waWxlciwgaW5z
+dGVhZCBvZiBhZGRpbmcgdGhlIHRvb2xjaGFpbiB0byB0aGUNCnB0ZXN0IFJERVBFTkRTLiBPbiBx
+ZW11eDg2LTY0IHRoZSBwdGVzdCBnaXZlcyAyOTAgUEFTUyBhbmQgNSBTS0lQIG91dA0Kb2YgMjk1
+LCBhbmQgYWxsIDI5NSBwYXNzIHdpdGggYSBjb21waWxlciBvbiB0aGUgaG9zdC4NCg0KSmFpcGF1
+bCwgc29ycnkgZm9yIHRoZSBvdmVybGFwLiBJJ20gaGFwcHkgdG8gZ28gd2l0aCB3aGljaGV2ZXIg
+dmVyc2lvbg0KdGhlIG1haW50YWluZXJzIHByZWZlciwgb3IgdG8gZm9sZCB5b3VyIHB0ZXN0IGFw
+cHJvYWNoIGludG8gYSB2MiBvZg0KbWluZS4NCg0KVGhhbmtzLA0KVmVua2F0YXNhaW5hdGggUmF2
+aWthbnRpIChWZW5reSkNCldpbmRyaXZlcg0K
 
-Release notes:
-https://github.com/westes/flex/blob/v2.7.18/NEWS
+--_000_be6b5bac01b5457394af44ce499d8976windrivercom_
+Content-Type: text/html; charset="utf-8"
+Content-ID: <500D346025EBBA4EB8012916DF263218@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 
-The 2.6.5 to 2.7.18 releases fix a number of scanner and generator
-bugs, including m4 macros in #line file names and %option values being
-run while flex executes.
+PCFET0NUWVBFIGh0bWw+DQo8aHRtbD4NCjxoZWFkPg0KPG1ldGEgaHR0cC1lcXVpdj0iQ29udGVu
+dC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgiPg0KPC9oZWFkPg0KPGJv
+ZHk+DQo8ZGl2IGNsYXNzPSJtb3otY2l0ZS1wcmVmaXgiPk9uIDIwMjYtMTItMDkgMTA6MTAsIE1h
+dGhpZXUgRHVib2lzLUJyaWFuZCB2aWEgb3BlbmVtYmVkZGVkLWNvcmUgd3JvdGU6PGJyPg0KPC9k
+aXY+DQo8YmxvY2txdW90ZSB0eXBlPSJjaXRlIiBjaXRlPSJtaWQ6RE5HQVFGVjQ4UzZKLjFLOU1O
+Rk1WSVJLTEtAYm9vdGxpbi5jb20iPg0KPHByZSB3cmFwPSIiIGNsYXNzPSJtb3otcXVvdGUtcHJl
+Ij5DQVVUSU9OOiBUaGlzIGVtYWlsIGNvbWVzIGZyb20gYSBub24gV2luZCBSaXZlciBlbWFpbCBh
+Y2NvdW50IQ0KRG8gbm90IGNsaWNrIGxpbmtzIG9yIG9wZW4gYXR0YWNobWVudHMgdW5sZXNzIHlv
+dSByZWNvZ25pemUgdGhlIHNlbmRlciBhbmQga25vdyB0aGUgY29udGVudCBpcyBzYWZlLg0KDQpP
+biBUdWUgRGVjIDgsIDIwMjYgYXQgOTo1OSBBTSBDRVQsIEphaXBhdWwgQ2hlZXJuYW0gd3JvdGU6
+DQo8L3ByZT4NCjxibG9ja3F1b3RlIHR5cGU9ImNpdGUiPg0KPHByZSB3cmFwPSIiIGNsYXNzPSJt
+b3otcXVvdGUtcHJlIj5SZWxlYXNlTm90ZXM6IFsxXQ0KDQpEcm9wcGVkIHBhdGNoZXMsIGluY2x1
+ZGVkIGluIHRoaXMgcmVsZWFzZToNCi0gMDAwMS1NYXRjaC1tYWxsb2Mtc2lnbmF0dXJlLXRvLWl0
+cy11c2UucGF0Y2gNCi0gMDAwMS1heF9wcm9nX2NjX2Zvcl9idWlsZC1TdXBwb3J0LWFjXy1jdl8t
+YnVpbGRfcHJvZ19jY19zLnBhdGNoDQotIDAwMDEtYnVpbGQtQUNfVVNFX1NZU1RFTV9FWFRFTlNJ
+T05TLWluLWNvbmZpZ3VyZS5hYy5wYXRjaA0KLSAwMDAxLWJ1aWxkLXRlc3RzLWFkZC1taXNzaW5n
+LXBhcnNlci1zY2FubmVyLWRlcGVuZGVuY2llcy5wYXRjaA0KLSBjaGVjay1mdW5jcy5wYXRjaA0K
+DQpEcm9wcGVkIHBhdGNoZXMsIG9ic29sZXRlIGFzIHVwc3RyZWFtIGNvZGUgY2hhbmdlZDoNCi0g
+MDAwMS1FbWl0LW5vLWxpbmUtZGlyZWN0aXZlcy1pZi1nZW5fbGluZV9kaXJzLWlzLWZhbHNlLnBh
+dGNoDQogIChidWZfbGluZWRpcigpIHdhcyByZW1vdmVkLCBsaW5lX2RpcmVjdGl2ZV9vdXQoKSBo
+YW5kbGVzIGl0IGNvcnJlY3RseSkgWzJdDQoNClJlcGxhY2UgMDAwMS10ZXN0cy1hZGQtYS10YXJn
+ZXQtZm9yLWJ1aWxkaW5nLXRlc3RzLXdpdGhvdXQtcnVubmluLnBhdGNoDQp3aXRoICZxdW90O2No
+ZWNrIFRFU1RTPSZxdW90OyBpbiBkb19jb21waWxlX3B0ZXN0Lg0KDQpOZXcgcHRlc3RzIGNvbXBp
+bGUgc2Nhbm5lcnMgb24gdGFyZ2V0LCBzbyBhZGQgdGhlIHRvb2xjaGFpbiB0byBwdGVzdA0KUkRF
+UEVORFMsIGluc3RhbGwgRmxleExleGVyLmggYW5kIGZpeCB0aGUgZmxleCBwYXRoIGluIHRlc3Qt
+eXlkZWNsLSouc2guDQoNCnN0YWdlMWZsZXggcnVucyBvbiB0aGUgYnVpbGQgaG9zdCB3aXRoIHRo
+ZSB0YXJnZXQgL3Vzci9iaW4vbTQgYmFrZWQgaW4sIGFuZA0KZmxleCAyLjYuNSBkcm9wcGVkIGl0
+cyAkUEFUSCBmYWxsYmFjayBbM10sIHNvIHBhc3MgTTQ9Jmx0O25hdGl2ZSBtNCZndDsgdG8gbWFr
+ZS4NCg0KRHJvcCBNNDpjbGFzcy1uYXRpdmUsIGFzICR7YmluZGlyfSBhbHJlYWR5IGlzICR7U1RB
+R0lOR19CSU5ESVJfTkFUSVZFfQ0KZm9yIG5hdGl2ZS4NCg0KTGljZW5zZS1VcGRhdGU6IGNvcHly
+aWdodCB5ZWFycyBhbmQgc2tlbGV0b24gZXhjZXB0aW9uIHdvcmRpbmcgdXBkYXRlZA0KaW4gQ09Q
+WUlORywgbm8gbGljZW5zZSBjaGFuZ2UuIFs0XQ0KDQo9PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQpUZXN0
+c3VpdGUgc3VtbWFyeSBmb3IgdGhlIGZhc3QgbGV4aWNhbCBhbmFseXNlciBnZW5lcmF0b3IgMi43
+LjE1DQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09DQojIFRPVEFMOiAyODgNCiMgUEFTUzogIDI4OA0KIyBT
+S0lQOiAgMA0KIyBYRkFJTDogMA0KIyBGQUlMOiAgMA0KIyBYUEFTUzogMA0KIyBFUlJPUjogMA0K
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PQ0KDQpbMV0gPGEgY2xhc3M9Im1vei10eHQtbGluay1mcmVldGV4
+dCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL3dlc3Rlcy9mbGV4L3JlbGVhc2VzL3RhZy92Mi43
+LjE1Ij5odHRwczovL2dpdGh1Yi5jb20vd2VzdGVzL2ZsZXgvcmVsZWFzZXMvdGFnL3YyLjcuMTU8
+L2E+DQpbMl0gPGEgY2xhc3M9Im1vei10eHQtbGluay1mcmVldGV4dCIgaHJlZj0iaHR0cHM6Ly9n
+aXRodWIuY29tL3dlc3Rlcy9mbGV4L2NvbW1pdC82NGNmMDMyODA2M2NkOTdkZWMwOTUzNmE4ZjJi
+YjM1Y2U3MzUwZmZlIj5odHRwczovL2dpdGh1Yi5jb20vd2VzdGVzL2ZsZXgvY29tbWl0LzY0Y2Yw
+MzI4MDYzY2Q5N2RlYzA5NTM2YThmMmJiMzVjZTczNTBmZmU8L2E+DQpbM10gPGEgY2xhc3M9Im1v
+ei10eHQtbGluay1mcmVldGV4dCIgaHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL3dlc3Rlcy9mbGV4
+L2NvbW1pdC9kYWRhNDBiNTBmNmI1MTIxY2U0MzkyNDU4MTUyMTZkNTJhZmI1MzdlIj5odHRwczov
+L2dpdGh1Yi5jb20vd2VzdGVzL2ZsZXgvY29tbWl0L2RhZGE0MGI1MGY2YjUxMjFjZTQzOTI0NTgx
+NTIxNmQ1MmFmYjUzN2U8L2E+DQpbNF0gPGEgY2xhc3M9Im1vei10eHQtbGluay1mcmVldGV4dCIg
+aHJlZj0iaHR0cHM6Ly9naXRodWIuY29tL3dlc3Rlcy9mbGV4L2NvbW1pdC9iN2JjNWFiNDBiZDMz
+ZDk0ZDBkODY5YWIwMzk4NGQwZDE3MWI2NzRiIj5odHRwczovL2dpdGh1Yi5jb20vd2VzdGVzL2Zs
+ZXgvY29tbWl0L2I3YmM1YWI0MGJkMzNkOTRkMGQ4NjlhYjAzOTg0ZDBkMTcxYjY3NGI8L2E+DQog
+ICAgPGEgY2xhc3M9Im1vei10eHQtbGluay1mcmVldGV4dCIgaHJlZj0iaHR0cHM6Ly9naXRodWIu
+Y29tL3dlc3Rlcy9mbGV4L2NvbW1pdC8xY2Y2MTYxZTJmODMxODM2NjA5YzU3OGUwMTg3MjBjNTU0
+ZTE2ZmUzIj5odHRwczovL2dpdGh1Yi5jb20vd2VzdGVzL2ZsZXgvY29tbWl0LzFjZjYxNjFlMmY4
+MzE4MzY2MDljNTc4ZTAxODcyMGM1NTRlMTZmZTM8L2E+DQoNClNpZ25lZC1vZmYtYnk6IEphaXBh
+dWwgQ2hlZXJuYW0gPGEgY2xhc3M9Im1vei10eHQtbGluay1yZmMyMzk2RSIgaHJlZj0ibWFpbHRv
+OmphaXBhdWwuY2hlZXJuYW1AZXN0LnRlY2giPiZsdDtqYWlwYXVsLmNoZWVybmFtQGVzdC50ZWNo
+Jmd0OzwvYT4NCi0tLQ0KPC9wcmU+DQo8L2Jsb2NrcXVvdGU+DQo8cHJlIHdyYXA9IiIgY2xhc3M9
+Im1vei1xdW90ZS1wcmUiPg0KSGkgSmFpcGF1bCwNCg0KVGhhbmtzIGZvciB0aGUgdjIuIEl0IGxv
+b2tzIGJldHRlciwgYnV0IG5vdyB3ZSBoYXZlIHJlcHJvZHVjaWJpbGl0eQ0KaXNzdWVzOg0KDQpB
+c3NlcnRpb25FcnJvcjogVGhlIGZvbGxvd2luZyBkZWIgcGFja2FnZXMgYXJlIGRpZmZlcmVudCBh
+bmQgbm90IGluIGV4Y2x1c2lvbiBsaXN0Og0KL3Nydi9wb2t5YnVpbGQveW9jdG8td29ya2VyL3Jl
+cHJvZHVjaWJsZS9idWlsZC9idWlsZC1zdC9yZXByb2R1Y2libGVCLWV4dGVuZGVkL3RtcC9kZXBs
+b3kvZGViLy4veDg2LTY0LXYzL2ZsZXgtcHRlc3RfMi43LjE1LXIwX2FtZDY0LmRlYg0KVGhlIGZv
+bGxvd2luZyBpcGsgcGFja2FnZXMgYXJlIGRpZmZlcmVudCBhbmQgbm90IGluIGV4Y2x1c2lvbiBs
+aXN0Og0KL3Nydi9wb2t5YnVpbGQveW9jdG8td29ya2VyL3JlcHJvZHVjaWJsZS9idWlsZC9idWls
+ZC1zdC9yZXByb2R1Y2libGVCLWV4dGVuZGVkL3RtcC9kZXBsb3kvaXBrLy4veDg2LTY0LXYzL2Zs
+ZXgtcHRlc3RfMi43LjE1LXIwX3g4Ni02NC12My5pcGsNClRoZSBmb2xsb3dpbmcgcnBtIHBhY2th
+Z2VzIGFyZSBkaWZmZXJlbnQgYW5kIG5vdCBpbiBleGNsdXNpb24gbGlzdDoNCi9zcnYvcG9reWJ1
+aWxkL3lvY3RvLXdvcmtlci9yZXByb2R1Y2libGUvYnVpbGQvYnVpbGQtc3QvcmVwcm9kdWNpYmxl
+Qi1leHRlbmRlZC90bXAvZGVwbG95L3JwbS8uL3g4Nl82NF92My9mbGV4LXB0ZXN0LTIuNy4xNS1y
+MC54ODZfNjRfdjMucnBtDQoNCkkgY2FuIHNlZSB0d28gaXNzdWVzIGluIGRpZmZvc2NvcGUgb3V0
+cHV0Og0KLSBBIHRlc3Qtc3VpdGUubG9nIGZpbGUgdGhhdCBjb250YWlucyB0aGUgd29ya2VyIGNv
+bmZpZ3VyYXRpb24uDQotIEEgTWFrZWZpbGUgd2l0aCBkaWZmZXJlbnQgQ0NfRk9SX0JVSUxEIHZh
+bHVlcy4NCg0KPGEgY2xhc3M9Im1vei10eHQtbGluay1mcmVldGV4dCIgaHJlZj0iaHR0cHM6Ly9h
+dXRvYnVpbGRlci55b2N0b3Byb2plY3Qub3JnL3ZhbGt5cmllLyMvYnVpbGRlcnMvMzcvYnVpbGRz
+LzU1MjkiPmh0dHBzOi8vYXV0b2J1aWxkZXIueW9jdG9wcm9qZWN0Lm9yZy92YWxreXJpZS8jL2J1
+aWxkZXJzLzM3L2J1aWxkcy81NTI5PC9hPg0KPGEgY2xhc3M9Im1vei10eHQtbGluay1mcmVldGV4
+dCIgaHJlZj0iaHR0cHM6Ly92YWxreXJpZS55b2N0by5pby9wdWIvcmVwcm8tZmFpbC9vZS1yZXBy
+b2R1Y2libGUtMjAyNjEyMDktemRsdHVwdDUvcGFja2FnZXMvZGlmZi1odG1sLyI+aHR0cHM6Ly92
+YWxreXJpZS55b2N0by5pby9wdWIvcmVwcm8tZmFpbC9vZS1yZXByb2R1Y2libGUtMjAyNjEyMDkt
+emRsdHVwdDUvcGFja2FnZXMvZGlmZi1odG1sLzwvYT4NCg0KQ2FuIHlvdSBoYXZlIGEgbG9vayBh
+dCB0aGUgaXNzdWU/DQoNClRoYW5rcywNCk1hdGhpZXUNCg0KLS0NCk1hdGhpZXUgRHVib2lzLUJy
+aWFuZCwgQm9vdGxpbg0KRW1iZWRkZWQgTGludXggYW5kIEtlcm5lbCBlbmdpbmVlcmluZw0KPGEg
+Y2xhc3M9Im1vei10eHQtbGluay1mcmVldGV4dCIgaHJlZj0iaHR0cHM6Ly9ib290bGluLmNvbSI+
+aHR0cHM6Ly9ib290bGluLmNvbTwvYT4NCjwvcHJlPg0KPGJyPg0KPGZpZWxkc2V0IGNsYXNzPSJt
+b3otbWltZS1hdHRhY2htZW50LWhlYWRlciI+PC9maWVsZHNldD4NCjxwcmUgd3JhcD0iIiBjbGFz
+cz0ibW96LXF1b3RlLXByZSI+DQotPS09LT0tPS09LT0tPS09LT0tPS09LQ0KTGlua3M6IFlvdSBy
+ZWNlaXZlIGFsbCBtZXNzYWdlcyBzZW50IHRvIHRoaXMgZ3JvdXAuDQpWaWV3L1JlcGx5IE9ubGlu
+ZSAoIzI1MjM5MSk6IDxhIGNsYXNzPSJtb3otdHh0LWxpbmstZnJlZXRleHQiIGhyZWY9Imh0dHBz
+Oi8vbGlzdHMub3BlbmVtYmVkZGVkLm9yZy9nL29wZW5lbWJlZGRlZC1jb3JlL21lc3NhZ2UvMjUy
+MzkxIj5odHRwczovL2xpc3RzLm9wZW5lbWJlZGRlZC5vcmcvZy9vcGVuZW1iZWRkZWQtY29yZS9t
+ZXNzYWdlLzI1MjM5MTwvYT4NCk11dGUgVGhpcyBUb3BpYzogPGEgY2xhc3M9Im1vei10eHQtbGlu
+ay1mcmVldGV4dCIgaHJlZj0iaHR0cHM6Ly9saXN0cy5vcGVuZW1iZWRkZWQub3JnL210LzEyMjY1
+MTM0MS8xMDQ0MzA5OCI+aHR0cHM6Ly9saXN0cy5vcGVuZW1iZWRkZWQub3JnL210LzEyMjY1MTM0
+MS8xMDQ0MzA5ODwvYT4NCkdyb3VwIE93bmVyOiA8YSBjbGFzcz0ibW96LXR4dC1saW5rLWFiYnJl
+dmlhdGVkIiBocmVmPSJtYWlsdG86b3BlbmVtYmVkZGVkLWNvcmUrb3duZXJAbGlzdHMub3BlbmVt
+YmVkZGVkLm9yZyI+b3BlbmVtYmVkZGVkLWNvcmUrb3duZXJAbGlzdHMub3BlbmVtYmVkZGVkLm9y
+ZzwvYT4NClVuc3Vic2NyaWJlOiA8YSBjbGFzcz0ibW96LXR4dC1saW5rLWZyZWV0ZXh0IiBocmVm
+PSJodHRwczovL2xpc3RzLm9wZW5lbWJlZGRlZC5vcmcvZy9vcGVuZW1iZWRkZWQtY29yZS91bnN1
+YiI+aHR0cHM6Ly9saXN0cy5vcGVuZW1iZWRkZWQub3JnL2cvb3BlbmVtYmVkZGVkLWNvcmUvdW5z
+dWI8L2E+IFs8YSBjbGFzcz0ibW96LXR4dC1saW5rLWFiYnJldmlhdGVkIiBocmVmPSJtYWlsdG86
+VmVua2F0YXNhaW5hdGguUmF2aWthbnRpQHdpbmRyaXZlci5jb20iPlZlbmthdGFzYWluYXRoLlJh
+dmlrYW50aUB3aW5kcml2ZXIuY29tPC9hPl0NCi09LT0tPS09LT0tPS09LT0tPS09LT0tDQo8L3By
+ZT4NCjwvYmxvY2txdW90ZT4NCjxwPjxmb250IGZhY2U9IkpldEJyYWlucyBNb25vIE5MIj5IaSBN
+YXRoaWV1LCBKYWlwYXVsLDxicj4NCjxicj4NCkkgaGFkIGJlZW4gd29ya2luZyBvbiB0aGUgc2Ft
+ZSB1cGdyYWRlIChJIHJlcGxpZWQgdG8gdGhlIEFVSCB0aHJlYWQgaW48YnI+DQpOb3ZlbWJlciks
+IGFuZCBJIGhhdmUgbm93IHNlbnQgYSBwYXRjaCB0aGF0IHVwZ3JhZGVzIGZsZXggdG8gMi43LjE4
+LDxicj4NCnRoZSBsYXRlc3QgcmVsZWFzZTo8YnI+DQo8YnI+DQombmJzcDsgW1BBVENIXSBmbGV4
+OiB1cGdyYWRlIDIuNi40IC0mZ3Q7IDIuNy4xODxicj4NCiZuYnNwOyA8YSBjbGFzcz0ibW96LXR4
+dC1saW5rLWZyZWV0ZXh0IiBocmVmPSJodHRwczovL2xvcmUua2VybmVsLm9yZy9vcGVuZW1iZWRk
+ZWQtY29yZS8yMDI2MTIwOTIyNDYxMi4yMTM5NzU3LTEtdmVua2F0YXNhaW5hdGgucmF2aWthbnRp
+QHdpbmRyaXZlci5jb20vIj4NCmh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL29wZW5lbWJlZGRlZC1j
+b3JlLzIwMjYxMjA5MjI0NjEyLjIxMzk3NTctMS12ZW5rYXRhc2FpbmF0aC5yYXZpa2FudGlAd2lu
+ZHJpdmVyLmNvbS88L2E+PGJyPg0KPGJyPg0KSXQgaGFzIHRoZSBzYW1lIE00IGZpeCBhcyB0aGlz
+IHYyLCBhbmQgSSBjaGVja2VkIGl0IGFnYWluc3QgYm90aCBvZjxicj4NCnRoZSByZXByb2R1Y2li
+aWxpdHkgaXNzdWVzIGFib3ZlOjxicj4NCjxicj4NCi0gdGVzdC1zdWl0ZS5sb2c6IGl0IGRvZXMg
+bm90IHJ1biAmcXVvdDttYWtlIGNoZWNrJnF1b3Q7IGF0IGJ1aWxkIHRpbWUuIEl0PGJyPg0KJm5i
+c3A7IGtlZXBzIHRoZSBleGlzdGluZyBidWlsZHRlc3RzIHRhcmdldCwgc28gbm8gdGVzdC1zdWl0
+ZS5sb2cgaXM8YnI+DQombmJzcDsgcGFja2FnZWQuPGJyPg0KLSBDQ19GT1JfQlVJTEQ6IGNvbmZp
+Z3VyZSBhZGRzIC1zdGQ9Z251MjMgdG8gQ0NfRk9SX0JVSUxEIG9uIGhvc3RzPGJyPg0KJm5ic3A7
+IHdpdGggYW4gb2xkZXIgZ2NjLiBUaGUgcGF0Y2ggYmxhbmtzIENDX0ZPUl9CVUlMRCBhbmQgQ1BQ
+X0ZPUl9CVUlMRDxicj4NCiZuYnNwOyBpbiB0aGUgaW5zdGFsbGVkIHB0ZXN0IE1ha2VmaWxlLCBh
+cyB0aGUgcmVjaXBlIGFscmVhZHkgZG9lcyBmb3I8YnI+DQombmJzcDsgTERGTEFHU19GT1JfQlVJ
+TEQuIFRoZSB0ZXN0cyBkbyBub3QgdXNlIHRoZW0uPGJyPg0KPGJyPg0KVGhlIG90aGVyIGRpZmZl
+cmVuY2UgaXMgdGhhdCBpdCBza2lwcyB0aGUgY29tcGlsZXIgYmFzZWQgdGVzdHMgb24gYTxicj4N
+CnRhcmdldCB3aXRob3V0IGEgY29tcGlsZXIsIGluc3RlYWQgb2YgYWRkaW5nIHRoZSB0b29sY2hh
+aW4gdG8gdGhlPGJyPg0KcHRlc3QgUkRFUEVORFMuIE9uIHFlbXV4ODYtNjQgdGhlIHB0ZXN0IGdp
+dmVzIDI5MCBQQVNTIGFuZCA1IFNLSVAgb3V0PGJyPg0Kb2YgMjk1LCBhbmQgYWxsIDI5NSBwYXNz
+IHdpdGggYSBjb21waWxlciBvbiB0aGUgaG9zdC48YnI+DQo8YnI+DQpKYWlwYXVsLCBzb3JyeSBm
+b3IgdGhlIG92ZXJsYXAuIEknbSBoYXBweSB0byBnbyB3aXRoIHdoaWNoZXZlciB2ZXJzaW9uPGJy
+Pg0KdGhlIG1haW50YWluZXJzIHByZWZlciwgb3IgdG8gZm9sZCB5b3VyIHB0ZXN0IGFwcHJvYWNo
+IGludG8gYSB2MiBvZjxicj4NCm1pbmUuPGJyPg0KPGJyPg0KVGhhbmtzLDxicj4NClZlbmthdGFz
+YWluYXRoIFJhdmlrYW50aSAoVmVua3kpPGJyPg0KV2luZHJpdmVyPC9mb250PjwvcD4NCjwvYm9k
+eT4NCjwvaHRtbD4NCg==
 
-Patches dropped as they are included in the new release:
- - 0001-Match-malloc-signature-to-its-use.patch
- - 0001-ax_prog_cc_for_build-Support-ac_-cv_-build_prog_cc_s.patch
- - 0001-build-AC_USE_SYSTEM_EXTENSIONS-in-configure.ac.patch
- - 0001-build-tests-add-missing-parser-scanner-dependencies.patch
- - check-funcs.patch
-
-Patch dropped as obsolete, buf_linedir() no longer exists and the
-remaining #line writers check gen_line_dirs correctly:
- - 0001-Emit-no-line-directives-if-gen_line_dirs-is-false.patch
-
-The OE specific buildtests patch is rebased. A new patch makes
-names_compat.nc skip, as the other compiler based tests already do,
-when the target has no C compiler. It fails there otherwise.
-
-License-Update: copyright years and a note about the scanner skeletons
-updated in COPYING, no license change.
-
-The new bootstrap stage1flex is built for the build host and runs m4
-during the build, but configure hardcodes the target path of m4 into
-it, which does not exist when building nativesdk-flex (the
-autobuilder failure reported on the 2.7.15 upgrade). flex uses $M4
-when it is set, so pass the native m4 as M4 to make. The generated
-test-yydecl-*.sh ptest scripts embed the path of the native flex, so
-strip the sysroot prefix from them.
-
-Blank CC_FOR_BUILD and CPP_FOR_BUILD in the installed ptest Makefile,
-as LDFLAGS_FOR_BUILD already is. configure adds -std=gnu23 to
-CC_FOR_BUILD on hosts with an older gcc, so flex-ptest otherwise
-differs between build hosts (the reproducibility failure reported on
-the 2.7.15 v2). The tests do not use either variable.
-
-Tested on qemux86-64: flex, flex-native and nativesdk-flex build, and
-core-image-minimal boots with no kernel oops or call trace. Before the
-M4 change, the nativesdk-flex stage1flex fails exactly as on the
-autobuilder ("exec of .../usr/bin/m4 failed", status 141); with it,
-the build passes. ptest on the target gives 290 PASS, 5 SKIP and 0
-FAIL out of 295, the skips being tests that need a compiler. All 295
-tests pass with a compiler on the host. Recipes using flex-native
-(iproute2, libpcap, libconfig, acpica, bc, at, libpam, libnl, kbd,
-libcgroup, unfs3, libxkbcommon, babeltrace2, gobject-introspection,
-vala) still build.
-
-AI-Generated: Kiro CLI (model selected automatically by the service)
-Signed-off-by: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
----
- ...directives-if-gen_line_dirs-is-false.patch | 32 ---------
- ...01-Match-malloc-signature-to-its-use.patch | 25 -------
- ...uild-Support-ac_-cv_-build_prog_cc_s.patch | 52 --------------
- ...SE_SYSTEM_EXTENSIONS-in-configure.ac.patch | 32 ---------
- ...-missing-parser-scanner-dependencies.patch | 51 --------------
- ...ip-the-test-when-the-C-compiler-cann.patch | 39 +++++++++++
- ...et-for-building-tests-without-runnin.patch | 10 +--
- .../flex/flex/check-funcs.patch               | 67 -------------------
- .../flex/{flex_2.6.4.bb => flex_2.7.18.bb}    | 20 +++---
- 9 files changed, 55 insertions(+), 273 deletions(-)
- delete mode 100644 meta/recipes-devtools/flex/flex/0001-Emit-no-line-directives-if-gen_line_dirs-is-false.patch
- delete mode 100644 meta/recipes-devtools/flex/flex/0001-Match-malloc-signature-to-its-use.patch
- delete mode 100644 meta/recipes-devtools/flex/flex/0001-ax_prog_cc_for_build-Support-ac_-cv_-build_prog_cc_s.patch
- delete mode 100644 meta/recipes-devtools/flex/flex/0001-build-AC_USE_SYSTEM_EXTENSIONS-in-configure.ac.patch
- delete mode 100644 meta/recipes-devtools/flex/flex/0001-build-tests-add-missing-parser-scanner-dependencies.patch
- create mode 100644 meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
- delete mode 100644 meta/recipes-devtools/flex/flex/check-funcs.patch
- rename meta/recipes-devtools/flex/{flex_2.6.4.bb => flex_2.7.18.bb} (77%)
-
-diff --git a/meta/recipes-devtools/flex/flex/0001-Emit-no-line-directives-if-gen_line_dirs-is-false.patch b/meta/recipes-devtools/flex/flex/0001-Emit-no-line-directives-if-gen_line_dirs-is-false.patch
-deleted file mode 100644
-index c8202b6bd5..0000000000
---- a/meta/recipes-devtools/flex/flex/0001-Emit-no-line-directives-if-gen_line_dirs-is-false.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--From 440f3f55739468cd26e22f31871eca8cbbd53294 Mon Sep 17 00:00:00 2001
--From: Oleksiy Obitotskyy <oobitots@cisco.com>
--Date: Wed, 6 Jan 2021 06:12:14 -0800
--Subject: [PATCH] Emit no #line directives if gen_line_dirs is false
--
--If we set --noline we should not print line directives.
--But setting --noline means gen_line_dirs is false.
--
--Upstream-Status: Submitted
--Signed-off-by: Oleksiy Obitotskyy <oobitots@cisco.com>
-----
-- src/buf.c | 4 ++--
-- 1 file changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/src/buf.c b/src/buf.c
--index 185083c..4439e28 100644
----- a/src/buf.c
--+++ b/src/buf.c
--@@ -95,8 +95,8 @@ struct Buf *buf_linedir (struct Buf *buf, const char* filename, int lineno)
--     const char *src;
--     size_t tsz;
-- 
---    if (gen_line_dirs)
---	return buf;
--+    if (!gen_line_dirs)
--+        return buf;
-- 
--     tsz = strlen("#line \"\"\n")                +   /* constant parts */
--                2 * strlen (filename)            +   /* filename with possibly all backslashes escaped */
---- 
--2.26.2.Cisco
--
-diff --git a/meta/recipes-devtools/flex/flex/0001-Match-malloc-signature-to-its-use.patch b/meta/recipes-devtools/flex/flex/0001-Match-malloc-signature-to-its-use.patch
-deleted file mode 100644
-index fc3b8c563d..0000000000
---- a/meta/recipes-devtools/flex/flex/0001-Match-malloc-signature-to-its-use.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--From cec508013706ef06dbac036905a90cbe075fa03d Mon Sep 17 00:00:00 2001
--From: Richard Barnes <rbarnes@umn.edu>
--Date: Wed, 2 Oct 2024 10:35:09 -0700
--Subject: [PATCH] Match `malloc` signature to its use
--
--Upstream-Status: Submitted [https://github.com/westes/flex/pull/674]
--
--Signed-off-by: Martin Jansa <martin.jansa@gmail.com>
-----
-- lib/malloc.c | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/lib/malloc.c b/lib/malloc.c
--index 75e8ef9..701b9b3 100755
----- a/lib/malloc.c
--+++ b/lib/malloc.c
--@@ -3,7 +3,7 @@
--      
--      #include <sys/types.h>
--      
---     void *malloc ();
--+     void *malloc (size_t n);
--      
--      /* Allocate an N-byte block of memory from the heap.
--         If N is zero, allocate a 1-byte block.  */
-diff --git a/meta/recipes-devtools/flex/flex/0001-ax_prog_cc_for_build-Support-ac_-cv_-build_prog_cc_s.patch b/meta/recipes-devtools/flex/flex/0001-ax_prog_cc_for_build-Support-ac_-cv_-build_prog_cc_s.patch
-deleted file mode 100644
-index be7cc5ff5d..0000000000
---- a/meta/recipes-devtools/flex/flex/0001-ax_prog_cc_for_build-Support-ac_-cv_-build_prog_cc_s.patch
-+++ /dev/null
-@@ -1,52 +0,0 @@
--From 41f4c52fa5661551842c5a57a2b6f93382176bd6 Mon Sep 17 00:00:00 2001
--From: Kang-Che Sung <explorer09@gmail.com>
--Date: Wed, 16 Oct 2024 21:56:44 +0800
--Subject: [PATCH] ax_prog_cc_for_build: Support ac_{,cv_}build_prog_cc_stdc
--
--Improve compatibility with Autoconf 2.70 and later. Add support for
--these variables for indicating build compiler capabilities:
--* ac_cv_build_prog_cc_stdc (corresponding to ac_cv_prog_cc_stdc;
--  Autoconf 2.70)
--* ac_build_prog_cc_stdc (corresponding to ac_prog_cc_stdc;
--  Autoconf 2.70)
--* ac_cv_build_prog_cc_c23 (corresponding to ac_cv_prog_cc_c23;
--  Autoconf 2.73)
--
--Upstream-Status: Backport [https://github.com/autoconf-archive/autoconf-archive/commit/8a970ce96721f516fef4226e5eca8da341159765]
--Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-----
-- m4/ax_prog_cc_for_build.m4 | 6 ++++++
-- 1 file changed, 6 insertions(+)
--
--diff --git a/m4/ax_prog_cc_for_build.m4 b/m4/ax_prog_cc_for_build.m4
--index 77fd346..d48e622 100644
----- a/m4/ax_prog_cc_for_build.m4
--+++ b/m4/ax_prog_cc_for_build.m4
--@@ -45,9 +45,12 @@ dnl Use the standard macros, but make them use other variable names
-- dnl
-- pushdef([ac_cv_prog_CPP], ac_cv_build_prog_CPP)dnl
-- pushdef([ac_cv_prog_gcc], ac_cv_build_prog_gcc)dnl
--+pushdef([ac_cv_prog_cc_c23], ac_cv_build_prog_cc_c23)dnl
--+pushdef([ac_cv_prog_cc_stdc], ac_cv_build_prog_cc_stdc)dnl
-- pushdef([ac_cv_prog_cc_works], ac_cv_build_prog_cc_works)dnl
-- pushdef([ac_cv_prog_cc_cross], ac_cv_build_prog_cc_cross)dnl
-- pushdef([ac_cv_prog_cc_g], ac_cv_build_prog_cc_g)dnl
--+pushdef([ac_prog_cc_stdc], ac_build_prog_cc_stdc)dnl
-- pushdef([ac_cv_exeext], ac_cv_build_exeext)dnl
-- pushdef([ac_cv_objext], ac_cv_build_objext)dnl
-- pushdef([ac_exeext], ac_build_exeext)dnl
--@@ -105,11 +108,14 @@ popdef([CPP])dnl
-- popdef([CC])dnl
-- popdef([ac_objext])dnl
-- popdef([ac_exeext])dnl
--+popdef([ac_prog_cc_stdc])dnl
-- popdef([ac_cv_objext])dnl
-- popdef([ac_cv_exeext])dnl
-- popdef([ac_cv_prog_cc_g])dnl
-- popdef([ac_cv_prog_cc_cross])dnl
-- popdef([ac_cv_prog_cc_works])dnl
--+popdef([ac_cv_prog_cc_stdc])dnl
--+popdef([ac_cv_prog_cc_c23])dnl
-- popdef([ac_cv_prog_gcc])dnl
-- popdef([ac_cv_prog_CPP])dnl
--
-diff --git a/meta/recipes-devtools/flex/flex/0001-build-AC_USE_SYSTEM_EXTENSIONS-in-configure.ac.patch b/meta/recipes-devtools/flex/flex/0001-build-AC_USE_SYSTEM_EXTENSIONS-in-configure.ac.patch
-deleted file mode 100644
-index 60bf7ce8cf..0000000000
---- a/meta/recipes-devtools/flex/flex/0001-build-AC_USE_SYSTEM_EXTENSIONS-in-configure.ac.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
--From ed1f7e9de0d6a1d5a9e581e02a63593d22cf1e52 Mon Sep 17 00:00:00 2001
--From: Explorer09 <explorer09@gmail.com>
--Date: Mon, 4 Sep 2017 10:47:33 +0800
--Subject: [PATCH] build: AC_USE_SYSTEM_EXTENSIONS in configure.ac.
--
--This would, e.g. define _GNU_SOURCE in config.h, enabling the
--reallocarray() prototype in glibc 2.26+ on Linux systems with that
--version of glibc.
--
--Fixes #241.
--
--Upstream-Status: Backport
--Signed-off-by: Alexander Kanavin <alex.kanavin@gmail.com>
-----
-- configure.ac | 2 ++
-- 1 file changed, 2 insertions(+)
--
--diff --git a/configure.ac b/configure.ac
--index 55e774b..c879fe1 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -25,8 +25,10 @@
-- # autoconf requirements and initialization
-- 
-- AC_INIT([the fast lexical analyser generator],[2.6.4],[flex-help@lists.sourceforge.net],[flex])
--+AC_PREREQ([2.60])
-- AC_CONFIG_SRCDIR([src/scan.l])
-- AC_CONFIG_AUX_DIR([build-aux])
--+AC_USE_SYSTEM_EXTENSIONS
-- LT_INIT
-- AM_INIT_AUTOMAKE([1.11.3 -Wno-portability foreign check-news std-options dist-lzip parallel-tests subdir-objects])
-- AC_CONFIG_HEADER([src/config.h])
-diff --git a/meta/recipes-devtools/flex/flex/0001-build-tests-add-missing-parser-scanner-dependencies.patch b/meta/recipes-devtools/flex/flex/0001-build-tests-add-missing-parser-scanner-dependencies.patch
-deleted file mode 100644
-index 130eccc9b4..0000000000
---- a/meta/recipes-devtools/flex/flex/0001-build-tests-add-missing-parser-scanner-dependencies.patch
-+++ /dev/null
-@@ -1,51 +0,0 @@
--From 47e3916842ffefd7def84ae85758fdcceeb77839 Mon Sep 17 00:00:00 2001
--From: Ross Burton <ross.burton@arm.com>
--Date: Thu, 20 Mar 2025 12:16:50 +0000
--Subject: [PATCH] build(tests): add missing parser->scanner dependencies
--
--With sufficient parallelism and `make --shuffle` to reorder builds the
--test suite occasionally fails to build with errors like this:
--
-- tests/bison_yylval_parser.y:36:10: fatal error: bison_yylval_scanner.h: No such file or directory
--    36 | #include "bison_yylval_scanner.h"
--
--Solve this by adding the missing dependencies to the *_parser.o targets
--on the _scanner.h files.
--
--Upstream-Status: Submitted [https://github.com/westes/flex/pull/702]
--Signed-off-by: Ross Burton <ross.burton@arm.com>
-----
-- tests/Makefile.am | 3 +++
-- 1 file changed, 3 insertions(+)
--
--diff --git a/tests/Makefile.am b/tests/Makefile.am
--index 2cb51df..d0c199d 100644
----- a/tests/Makefile.am
--+++ b/tests/Makefile.am
--@@ -343,6 +343,7 @@ FLEX = $(top_builddir)/src/flex
-- 
-- bison_nr_main.$(OBJEXT): bison_nr_parser.h bison_nr_scanner.h
-- bison_nr_scanner.$(OBJEXT): bison_nr_parser.h
--+bison_nr_parser.$(OBJEXT): bison_nr_scanner.h
-- 
-- bison_nr_scanner.h: bison_nr_scanner.c
-- 	@if test ! -f $@; then rm -f $<; else :; fi
--@@ -350,6 +351,7 @@ bison_nr_scanner.h: bison_nr_scanner.c
-- 
-- bison_yylloc_main.$(OBJEXT): bison_yylloc_parser.h bison_yylloc_scanner.h
-- bison_yylloc_scanner.$(OBJEXT): bison_yylloc_parser.h
--+bison_yylloc_parser.$(OBJEXT): bison_yylloc_scanner.h
-- 
-- bison_yylloc_scanner.h: bison_yylloc_scanner.c
-- 	@if test ! -f $@; then rm -f $<; else :; fi
--@@ -357,6 +359,7 @@ bison_yylloc_scanner.h: bison_yylloc_scanner.c
-- 
-- bison_yylval_main.$(OBJEXT): bison_yylval_parser.h bison_yylval_scanner.h
-- bison_yylval_scanner.$(OBJEXT): bison_yylval_parser.h
--+bison_yylval_parser.$(OBJEXT): bison_yylval_scanner.h
-- 
-- bison_yylval_scanner.h: bison_yylval_scanner.c
-- 	@if test ! -f $@; then rm -f $<; else :; fi
---- 
--2.43.0
--
-diff --git a/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch b/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
-new file mode 100644
-index 0000000000..b4f0ffe213
---- /dev/null
-+++ b/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
-@@ -0,0 +1,39 @@
-+From f24fd4fe4e5fd9011b1aa9d7d2e6560d39487a07 Mon Sep 17 00:00:00 2001
-+From: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
-+Date: Mon, 30 Nov 2026 20:03:41 +0000
-+Subject: [PATCH] names_compat.nc: skip the test when the C compiler cannot
-+ compile
-+
-+The other compiler-dependent tests exit with status 77 (skipped) when
-+they cannot compile a trivial file, for example when the test suite is
-+run on a target that has no compiler installed. names_compat.nc runs the
-+compiler unconditionally and reports a failure instead.
-+
-+Probe the compiler first and skip, in the same way as flexlexer_header.hdr.
-+
-+Upstream-Status: Pending
-+Signed-off-by: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
-+---
-+ tests/names_compat.nc | 6 ++++++
-+ 1 file changed, 6 insertions(+)
-+
-+diff --git a/tests/names_compat.nc b/tests/names_compat.nc
-+index 0693548..6bdaf0f 100644
-+--- a/tests/names_compat.nc
-++++ b/tests/names_compat.nc
-+@@ -27,6 +27,12 @@ esac
-+ work=$(mktemp -d "${TMPDIR:-/tmp}/nc.XXXXXX") || exit 99
-+ trap 'rm -rf "$work"' EXIT HUP INT QUIT TERM
-+ 
-++printf 'int main(void) { return 0; }\n' > "$work/trivial.c"
-++if ! $CC_ARG -c -o "$work/trivial.o" "$work/trivial.c" >/dev/null 2>&1; then
-++    echo "note: skipping $CC_ARG (cannot compile a trivial file)" >&2
-++    exit 77
-++fi
-++
-+ cat > "$work/own_type.l" <<'EOT'
-+ %top{
-+ struct yyguts_t;
-+-- 
-+2.54.0
-+
-diff --git a/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch b/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
-index 556c240b24..56ae496c9c 100644
---- a/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
-+++ b/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
-@@ -10,19 +10,19 @@ Signed-off-by: Alexander Kanavin <alex.kanavin@gmail.com>
-  1 file changed, 3 insertions(+)
- 
- diff --git a/tests/Makefile.am b/tests/Makefile.am
--index 4ac3c17..0025cfe 100644
-+index 84aa370..0d95090 100644
- --- a/tests/Makefile.am
- +++ b/tests/Makefile.am
--@@ -21,6 +21,9 @@
-+@@ -23,6 +23,9 @@ AM_CFLAGS = $(WARNINGFLAGS)
-  
-- TESTS = $(check_PROGRAMS) options.cn
-+ TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp define_option.def call_arguments.ca
-  
- +# This allows building tests without running them
- +buildtests: $(TESTS)
- +
-  # The script testwrapper.sh will run most tests as is. A couple tests
-- # in the suite end in .reject, .table and the like so that we can pass
-+ # in the suite end in .direct, .cn. and the like so that we can pass
-  # different arguments to the test runner. We list those extensions so
- -- 
--2.6.2
-+2.54.0
- 
-diff --git a/meta/recipes-devtools/flex/flex/check-funcs.patch b/meta/recipes-devtools/flex/flex/check-funcs.patch
-deleted file mode 100644
-index 762275e7f8..0000000000
---- a/meta/recipes-devtools/flex/flex/check-funcs.patch
-+++ /dev/null
-@@ -1,67 +0,0 @@
--Subject: build: Move dnl comments out of AC_CHECK_FUNCS
--
--Due to a bug, autoheader (2.69) will treat M4 dnl comments in a quoted
--argument of AC_CHECK_FUNCS as function tokens and generate a lot of
--redundant and useless HAVE_* macros in config.h.in.
--(Examples: HAVE_DNL, HAVE_AVAILABLE_, HAVE_BY)
--
--It seems to be this commit dbb4e94dc7bacbcfd4acef4f085ef752fe1aa03f of
--mine that revealed this autoheader bug, and the affected config.h.in
--had been shipped within flex-2.6.4 release tarball.
--
--I have reported the autoheader bug here:
--<https://lists.gnu.org/archive/html/bug-autoconf/2018-02/msg00005.html>
--
--As a workaround, let's move comments out of AC_CHECK_FUNCS.
--
--Upstream-Status: Backport
--Signed-off-by: Ross Burton <ross.burton@arm.com>
--
--Signed-off-by: Kang-Che Sung <explorer09@gmail.com>
--Signed-off-by: Zang Ruochen <zangrc.fnst@cn.fujitsu.com>
-----
-- configure.ac | 28 +++++++++++++---------------
-- 1 file changed, 13 insertions(+), 15 deletions(-)
--
--diff --git a/configure.ac b/configure.ac
--index 55e774b..5ea3a93 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -153,21 +153,19 @@ AC_FUNC_REALLOC
-- AS_IF([test "$cross_compiling" = yes],
--    AC_MSG_WARN([result $ac_cv_func_realloc_0_nonnull guessed because of cross compilation]))
-- 
---AC_CHECK_FUNCS([dup2 dnl
---memset dnl
---regcomp dnl
---strcasecmp dnl
---strchr dnl
---strdup dnl
---strtol dnl
---], [], [AC_MSG_ERROR(required library function not found on your system)])
---
---# Optional library functions
---AC_CHECK_FUNCS([dnl
---pow dnl           Used only by "examples/manual/expr"
---setlocale dnl     Needed only if NLS is enabled
---reallocarray dnl  OpenBSD function. We have replacement if not available.
---])
--+dnl Autoheader (<= 2.69) bug: "dnl" comments in a quoted argument of
--+dnl AC_CHECK_FUNCS will expand wierdly in config.h.in.
--+dnl (https://lists.gnu.org/archive/html/bug-autoconf/2018-02/msg00005.html)
--+
--+AC_CHECK_FUNCS([dup2 memset regcomp strcasecmp strchr strdup strtol], [],
--+  [AC_MSG_ERROR(required library function not found on your system)])
--+
--+# Optional library functions:
--+# pow - Used only by "examples/manual/expr".
--+# setlocale - Needed only if NLS is enabled.
--+# reallocarr - NetBSD function. Use reallocarray if not available.
--+# reallocarray - OpenBSD function. We have replacement if not available.
--+AC_CHECK_FUNCS([pow setlocale reallocarr reallocarray])
-- 
-- AC_CONFIG_FILES(
-- Makefile
---- 
--2.25.1
--
-diff --git a/meta/recipes-devtools/flex/flex_2.6.4.bb b/meta/recipes-devtools/flex/flex_2.7.18.bb
-similarity index 77%
-rename from meta/recipes-devtools/flex/flex_2.6.4.bb
-rename to meta/recipes-devtools/flex/flex_2.7.18.bb
-index ca040442af..6ab0c9d84f 100644
---- a/meta/recipes-devtools/flex/flex_2.6.4.bb
-+++ b/meta/recipes-devtools/flex/flex_2.7.18.bb
-@@ -9,21 +9,16 @@ LICENSE:${PN}-libfl = "BSD-3-Clause"
- DEPENDS = "${@bb.utils.contains('PTEST_ENABLED', '1', 'bison-native flex-native', '', d)}"
- BBCLASSEXTEND = "native nativesdk"
- 
--LIC_FILES_CHKSUM = "file://COPYING;md5=e4742cf92e89040b39486a6219b68067 \
-+LIC_FILES_CHKSUM = "file://COPYING;md5=2bd5c4986acf2ffb98ed66dc59d8e967 \
-                     file://src/gettext.h;beginline=1;endline=17;md5=9c05dda2f58d89b850c399cf22e1a00c"
- 
- SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/flex-${PV}.tar.gz \
-            file://run-ptest \
-            file://0001-tests-add-a-target-for-building-tests-without-runnin.patch \
--           file://0001-build-AC_USE_SYSTEM_EXTENSIONS-in-configure.ac.patch \
--           file://check-funcs.patch \
--           file://0001-Emit-no-line-directives-if-gen_line_dirs-is-false.patch \
--           file://0001-build-tests-add-missing-parser-scanner-dependencies.patch \
--           file://0001-Match-malloc-signature-to-its-use.patch \
--		   file://0001-ax_prog_cc_for_build-Support-ac_-cv_-build_prog_cc_s.patch \
-+           file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch \
-            "
- 
--SRC_URI[sha256sum] = "e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
-+SRC_URI[sha256sum] = "c4c3c44ba8b8688b5004224a4667ba86a5a896b513ed67559bc63f474e58f261"
- 
- GITHUB_BASE_URI = "https://github.com/westes/flex/releases"
- 
-@@ -38,7 +33,10 @@ M4 = "${bindir}/m4"
- M4:class-native = "${STAGING_BINDIR_NATIVE}/m4"
- EXTRA_OECONF += "ac_cv_path_M4=${M4} ac_cv_func_reallocarray=no"
- 
--EXTRA_OEMAKE += "m4=${STAGING_BINDIR_NATIVE}/m4"
-+# stage1flex is built for the build host and runs m4 while the build is still in
-+# progress. Tell it to use the native m4 (flex honors the M4 environment variable)
-+# instead of the target/SDK path that configure hardcodes into config_for_build.h.
-+EXTRA_OEMAKE += "m4=${STAGING_BINDIR_NATIVE}/m4 M4=${STAGING_BINDIR_NATIVE}/m4"
- 
- EXTRA_OEMAKE += "${@bb.utils.contains('PTEST_ENABLED', '1', 'FLEX=${STAGING_BINDIR_NATIVE}/flex', '', d)}"
- 
-@@ -70,12 +68,16 @@ do_install_ptest() {
- 	    -e 's|${DEBUG_PREFIX_MAP}||g' \
- 	    -e 's:${HOSTTOOLS_DIR}/::g' \
- 	    -e 's:\(^LDFLAGS_FOR_BUILD =\).*:\1:g' \
-+	    -e 's:\(^CC_FOR_BUILD =\).*:\1:g' \
-+	    -e 's:\(^CPP_FOR_BUILD =\).*:\1:g' \
- 	    -e 's:${RECIPE_SYSROOT_NATIVE}::g' \
- 	    -e 's:${BASE_WORKDIR}/${MULTIMACH_TARGET_SYS}::g' \-e 's/^Makefile:/_Makefile:/' \
- 	    -e 's/^srcdir = \(.*\)/srcdir = ./' -e 's/^top_srcdir = \(.*\)/top_srcdir = ./' \
- 	    -e 's/^builddir = \(.*\)/builddir = ./' -e 's/^top_builddir = \(.*\)/top_builddir = ./' \
- 	    -e 's:${UNINATIVE_LOADER}:${base_bindir}/false:g' \
- 	    -i ${D}${PTEST_PATH}/Makefile
-+	# The generated test scripts embed the path of the flex used to build them
-+	sed -i -e 's:${RECIPE_SYSROOT_NATIVE}::g' ${D}${PTEST_PATH}/test-yydecl-*.sh
- }
- # The uninative loader is different on i386 & x86_64 hosts. Since it is only
- # being replaced with /bin/false anyway, it doesn't need to be part of the task
--- 
-2.54.0
-
+--_000_be6b5bac01b5457394af44ce499d8976windrivercom_--
