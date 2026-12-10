@@ -1,354 +1,321 @@
-Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.19002.1796902950294604014
+Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.19004.1796902951605140561
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 03:42:30 -0800
+ Thu, 10 Dec 2026 03:42:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=hpVchxgf;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=PWbz8GUJ;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.151, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 95670EC03FD
-	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 06:42:29 -0500 (EST)
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=b6lxAwDI;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=WVRDRylm;
+ spf=pass (domain: pbarker.dev, ip: 103.168.172.152, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id DFA9F14001C1
+	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 06:42:30 -0500 (EST)
 Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 06:42:29 -0500
+  by phl-compute-05.internal (MEProxy); Thu, 10 Dec 2026 06:42:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796902949;
-	 x=1796989349; bh=bJw5LY8lgF/+7CAOTvJGZArPGEW5cWo1gaOFRqKVRn0=; b=
-	hpVchxgf3zNaGl8PA067AiP/BBg5VYOO45QT1MP2PD6KF7ru72nuehX9S/AQ76Sv
-	EkyfId0zpi9Z3Z6v2GZMAwST6ckK+azXX7lwtUwf6qR/xcnCnC9mkoykIEQk//fa
-	mphk/AxkLuLYZToYQyb2tH4tdCuaEqQLhkoyR+XtUYrncW6XGr29h08JD2M513mC
-	urcFtFNIV/jfGJfDVOrXBKLCBl8oiXO5GbPDIAhRsEhGYFNldLbZG6JRIrYMN0Ny
-	VZxtpDxWwM/Upv1qh1Oq4TfxdX4HRSl34CIkLo3GBEU11yAuI9qgB0ofCl8ZKdOv
-	nNQKRLvKOrlFDxeXwp5M3Q==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796902950;
+	 x=1796989350; bh=qI0wT5G9FpzW76MFC0JqXsDaDTvWNfA68CPd5G50luU=; b=
+	b6lxAwDI6XNSikRWSgjSUv75L34QVCNCNakDCRGJtb0nqofQBRx9rn+RoTUfIsL5
+	//C4vrAtl2zRlC9qTAPapy8dQSKsJcpwb/UD0fRLFOuzyZQ+bkx3kiW28rEnuP+5
+	twGql+tiTNGFr42SdRhbDmJqHY1zryl6kL3m15YasKsDYTN0NCiNinti/oj9Oq+n
+	7rSl7q3j3R71HuB2m16eDtmWylThOs2HTw4Eqtz1OqQT/ux3yEWwnbH1zQFGQuTh
+	t8IcpqdvGdqiGA+0r+HddQMyygUYqxAjb/oMukZTAo6m6r+P3TTj/2hRChvI2nfu
+	3ihByauHnaxwGBTb8lFS6A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796902949; x=
-	1796989349; bh=bJw5LY8lgF/+7CAOTvJGZArPGEW5cWo1gaOFRqKVRn0=; b=P
-	Wbz8GUJdP0wxUcpM5XNB+wTTSLXs6XOnR7+9IHMnADaQIKFla+3x6Mos0E8JWAVe
-	KfI1KoMKIP0I9s8SbISnXNsY6mF1xiaDmpw/LZ0RZ5IaNxOidZs/Mo0KsXtgGVAi
-	18hcy0YiuxEhe6TkgE434BXWovaJiG7ScNJrWUxN+bzsxSpHHDq4/Ec6I3WnD2Oc
-	ZneRWbqbB8GHYrLUpToPiUOMnGrh3gmhFYYO922NeTDB8YPWZO1coGon/o3uBkIc
-	az4sQlgck5NjYTbduix19Plo0ccWktEFTnvhVCdM0KkvOzre7ZMiXjirMbtEyBFE
-	V/L9BuZx7unLePCqARgAg==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796902950; x=
+	1796989350; bh=qI0wT5G9FpzW76MFC0JqXsDaDTvWNfA68CPd5G50luU=; b=W
+	VRDRylmW5f1CWPs90i8OPNXuHcHXRvX65uBQ6iK2eAqYDU5XIxFhVWoJTQb5GXXc
+	TAdAst6OGNiM0rPQAWaM1PfYHsXmJ2X/JYew6di9VO26J2r8u76yz/YCUUYds/uZ
+	7kvObsZXPJUgFDynNElLsTZetrd+pSwRK3A6aoBD1XcGJF9/1kJJEejLzSKP9dWQ
+	Jnt1lWnldA9pTMhisTo4WUKgFIRLfXwuN6EvZieHPLcC2b3vBPTwo7vee0H1ADH6
+	GcMzfjlUia7qsKb4hjnOZT41DqaIDxoXluE26n7gPg+Bq5clYjK2hGbgMmyEuEKm
+	Ug1UFrUAfysH+PAaFPUcg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796902949; d=pbarker.dev;
+DKIM2-Signature: i=1; m=1; t=1796902950; d=pbarker.dev;
 	mf=PHBhdWxAcGJhcmtlci5kZXY+;
 	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:fiOAX5qCNuYcbKkX5cWwwcuflfN9F4E+62ik4hmOOZ7VZvk
-	LgOR+iIY3/j5CdPBLsvwdnpOfWtmYYNPumQ50mvzLXuF8jeny2aeY8nrDV00Ljv9
-	t3WMslmLC5TAHFf8zlhLtX2F6EPkBEq1PCvubHdjGSRnjJevRk5Eb9loM094dC4C
-	K6XnUZtu2tJgsHFlZC6lG/bS4DXPVIAY7e6gFD/yC8aAcwY+UGPqMAaC+qFqVOMK
-	vI+7IcMW/qeyfPgswxNqQPQyFdbs9E1MIhaZYLmoQggdgsv5e4ShPgeaAcwQ3a4+
-	XAA7RHa1fku7/oY0TYd1Jqa+gHLqJlcc1HgpJ6w==;
+	s=fm2:rsa-sha256:YxkhjxOEt3FcNx1dUBioHZcON6WcBiSHNemvdIh5QBikR5W
+	HHJbUZKdW2EJRd68naw8JXMfiiYPp2M2n8J/fSogUnvpnBBYaW+CjE9toPSI59l/
+	llQZnlaXIDFEgQMdabupqbNpIhy/ZAwbXBoQ7JuAlIb6orJIEnZs5FAiD1hUxI04
+	oeJZEwKoF4aWW7DIrSbkwuXsp46flwDMh0bval9NvtTEYKISMADp01ceoieriaQp
+	GybLdZH2pFehyoAOkwt3aV9FrsOwzlPA2PQn1nZADbMZsUkCLRU0r9pPJ8tGTDqI
+	+DVBX0EqOZOgonXTXuRt4AUx0POHPp+f8Fk30+g==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:qCiAbLtL8vYcA/WSRbXAXCh4gY4sqJGt2xsAVAFJ4cY=:/8O+/a8MpfedS3QS+F3n4u32JYQcDShlTW3yyoZr2Us=;
-X-ME-Sender: <xms:JZAaa_hZli9Yp5IubgeD942e6PllSZ03o8DLl5MABg0cBY5raAw6Eg>
-    <xme:JZAaayC-DDFFFL6MXK1NqZPiZ2u6PVqYiqj8BVhs-_4ZHhxNA2fPp3-zmhGd5A7mV
-    kJLgRNDgOgjQmYEAVG4hww3baP37YV8h5iPVLbA4_k1FWgH_iD_fZqX>
-X-ME-Received: <xmr:JZAaa8upBo_36TpB-zJm6IKl84Gp7rKb_YQ3mww0hWFk9gbBQwPkUBj-kfSxt0joMXa6xQOo1YP8iZBwE5G_5zFecsq9OuHE0HkTvHnr>
-X-ME-Proxy-Cause: dmFkZTFylfDM/UTXbry3oWmMv9PlYpEWLhEvCnNrBnk9Zt+YlXG6nu0Q7goNQ+tJbs6G41
-    eNYmo2ffAlhyB86PFQGeLUAIwB1Ysa1KlJIIQ5WFxpXsLLDXXHuwuZ/bIx8ZVyXksPItSu
-    2oHlApl/whril/8SS98KZ6RNrCwH7aVlCFdLxlNMGjRDYWdN7ztxvbO12B7gOCEndD2rth
-    ftchE1tuXhtlaf83oLU9uaKlzaL8uCBYjhKLetypkRw0UBygknBUdq+pvtPY4p19sOT7ve
-    oGsl0kweBBm5j9lRQmIBK0RTlMUx/OHxxg6BbwNoAaNs2PG5uHa70WBHg+/J7q7J57g3Sq
-    JD6zFDEzCVM8oIrQz5ddvGJKhSe6TAasaYW5b9wtLwnDFJW6vZ8rAeWUTtuifx/O6AcpAe
-    r8rbMc8VSNKTbGJuqVRLa6XBbkvHravRoRbdjtMC45RdPalYyf3COXUqb36wSGW9c/W+SP
-    tV500zaRLG26JpqSd4FeWwiu6NnxuKsclt8306GRMmaoX/euB3orrqyh6ALHnnt460tqHm
-    3ILqvD2nPjNi1HoB/AvKxQ+oo4yqYET9ogea7gyMyRpcqhvM2inWw/pmSdSbJKoGSOgqv5
-    VdhzCEOXQl4LLQR14a7Q1MoKXv8tqAaWeZwD824R6QS9Pal1IOLrE4aSQYeQ
-X-ME-Proxy: <xmx:JZAaa3b2YJugRwouO0cklMJZE7F0g2CG-AM-KIVkbqbF5BeJrVCdlA>
-    <xmx:JZAaa_VxRbiev78nATeHwuhErxioyay44bXsqPso3QyLKl0K_Y2d4w>
-    <xmx:JZAaa76OZ_vAG3MQtKaKTq6Cy_zzR7iWFS9PfCeLHO575Y8_6VsqXA>
-    <xmx:JZAaa6gtE0z4PLRQ-9QBA5F1b5ce2vRbI_iUnWgYGJFrrjavQwieow>
-    <xmx:JZAaa8HYzDpCbXIi9i8PZp2MYY7fI-sEGnwlEKxOzJETObW4dpTCmapI>
+Message-Instance: m=1; h=sha256:ipJTfQLoxARgZE7+LmV3SKt1Ej42XkkV6bS2TQ2oWX8=:Kg4HZzmem8IT4uCAmflpe7YWd/slsHfgYA+B+QOEch4=;
+X-ME-Sender: <xms:JpAaaxkNblOtPNIuouYQMS6u0hTENcWIdectWLWt5veo76BTPqB01g>
+    <xme:JpAaay2pP__Zfy6ENJTHKUfSXbANrzQT5GLILjlQzMh6Ua4-NgGJZjUXTAJvznNFR
+    LLX3ZWGtb2MCOdZjrNKAXLQMiPJE0I8zuV5DFiKKfkXdRKDEPooT8s>
+X-ME-Received: <xmr:JpAaa1Rs3g9a4ywMUsmXCWvxowVYb8HaLPZXfbOr36dRKFcR2PvrfzLmvxPwqmZfnmdYNIxyDcby0j1PPd4BKwxEoX07z3TkhkrSJvCs>
+X-ME-Proxy-Cause: dmFkZTGSXwznapOl4tSj83vlgjRHtqCgaD+sZ90UScnSyMPMN2/nbnIwrHKV1sa/e/fHkQ
+    G9mLM1YDAtkFCuZfRAsk0VNwjAMXnpzQ1xvgWckdS0Cji8GcGI+MhgcwW7M2hKM82JG3u8
+    xv9nHzXibKXsOwMPC/aIrbcIAks2GS+6/n2TjEUSFOJIPpnAxULDpdEUWxqatyowvMcTkG
+    lKk4ZsHQ0UzDOJiZEcfcuFT5tjTrziKhyhXdNNLgmFC8ySD+jY7ovLpOT+URS7k7ZB/VVh
+    JWwpU1fcUdaRAqa67zk6Rz5bZq1LS4XzMuz9BJzpwz2NOdzugmZiJ3YDh6gdtcD+6N/NEG
+    cs3QT0j9go2t3gN4Qhoysd7ZhbiFIUiMrUybPvpr18YmffhzUOHqRGVC8+gp0bZOH4iM5j
+    sy312lwHNSnzpD3fW51Y3o6fpFL8nnXaQmcZKWcn0+R19OSeK/VOWxNF5Wn3Vzzx7lQarN
+    tW77F/HWvy6y3EPipxZx9SfsNPMeNvGzkLUsLqnlRLtG4pse23UbhuEUJPb0480J4bUcPV
+    ktZ6WTRJb8XjVUSBBYkSLsAud1FkXuJNZroIZAOix50AOiQvpGUqfOw+Z+Y/vVm/uXpjB9
+    EQip8UMXwXGcijwXYddaM2cwq1FBo9NmiVMgxSC0BzZ1D6kC7p/pjvYjDdfQ
+X-ME-Proxy: <xmx:JpAaa8vgUXSZ3mpQT27SCoNcxQ_66OTokCvuv_2Ys0px1ILyPNgLWQ>
+    <xmx:JpAaayaWvUWth9WvqaA-W91bPvNQTeVwHz2uxKbYkmVR_vVZixD4fw>
+    <xmx:JpAaa5v9PgPNdUiTAzKHrX5AC1oE3n8S3mq567F2pDY1BcKevi9Jng>
+    <xmx:JpAaa8HvIwqOtLnp34sjOUwEOzUFAgk5pyOE0NW2C6pDPm18-wDiqg>
+    <xmx:JpAaa3LphxI2eZSemIphV-fOmu9asZOpukkdsT_9vqdBanCQdsFRvZ29>
 Feedback-ID: i51494658:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 06:42:29 -0500 (EST)
+ 10 Dec 2026 06:42:30 -0500 (EST)
 From: Paul Barker <paul@pbarker.dev>
-Date: Thu, 10 Dec 2026 11:42:11 +0000
-Subject: [PATCH 07/10] checklayer: Improve initial layer validation
+Date: Thu, 10 Dec 2026 11:42:13 +0000
+Subject: [PATCH 09/10] oeqa/selftest: checklayer: Test common checks with
+ bad layers
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-checklayer-v1-7-70756034ea55@pbarker.dev>
+Message-Id: <20261210-checklayer-v1-9-70756034ea55@pbarker.dev>
 References: <20261210-checklayer-v1-0-70756034ea55@pbarker.dev>
 In-Reply-To: <20261210-checklayer-v1-0-70756034ea55@pbarker.dev>
 To: openembedded-core@lists.openembedded.org
 Cc: Paul Barker <paul@pbarker.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1796902943; l=10587;
+X-Developer-Signature: v=1; a=openssh-sha256; t=1796902943; l=10781;
  i=paul@pbarker.dev; s=id_piv_33200296; h=from:subject:message-id;
- bh=/8O+/a8MpfedS3QS+F3n4u32JYQcDShlTW3yyoZr2Us=;
+ bh=Kg4HZzmem8IT4uCAmflpe7YWd/slsHfgYA+B+QOEch4=;
  b=U1NIU0lHAAAAAQAAAGgAAAATZWNkc2Etc2hhMi1uaXN0cDI1NgAAAAhuaXN0cDI1NgAAAEEEQ
  dOfZ4fCf9WdA7cHWnYqW4P6zifYTwJ18a3l28hvdGt3M0CTKu/FWpwoh+x5E487TvYA9iW0goTM
- GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGQAAAATZWNkc2Etc2hhMi1uaXN0cDI
- 1NgAAAEkAAAAgO7ZCXqQfzba3vUPIvih0LM+5rmKhia/MvFO8+1JpoFIAAAAhAJ2MNxKmM+ZAVK
- 7JF8iFACssj9Es5bCJZqpVvpo+jTbq
+ GGtdemFzVgAAAAZwYXRhdHQAAAAAAAAABnNoYTUxMgAAAGMAAAATZWNkc2Etc2hhMi1uaXN0cDI
+ 1NgAAAEgAAAAfElS9uGOjGduOPkb2wJuwHo/ginvbzX//otaWvIREKAAAACEAycgOe74O7fTHNY
+ mnUNydHAkZ0CEK9CyyRCyepPehJQQ=
 X-Developer-Key: i=paul@pbarker.dev; a=openssh;
  fpr=SHA256:IlqExt9TPtGqXrqYg/YPMlsWlOGC6AVubz/PwuYw6KY
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:42:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252512
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:42:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252514
 
-Do not drop invalid layers early, instead keep them in the layers list
-until we actually start testing. This ensures that running
-yocto-check-layer for invalid layers always gives a non-zero exit code.
+Add tests covering:
+- an empty layer
+- a layer with a recipe which doesn't parse
+- a layer whose layervars.conf doesn't parse
+- a bad software layer
 
-For layers which have both machines and distros, do not abort the
-testing early. Continue to run all the bsp and distro test cases so that
-users can see all their problems in one go. Add a new
-test_not_bsp_and_distro case which will fail for these layers,
-excluding oe-core.
+Between them these make each common test case except
+test_show_environment fail, and cover every way test_readme and
+test_patches_upstream_status can fail.
 
-To support this, replace the LayerType enumeration with a few simple
-boolean values - is_valid, is_bsp and is_distro.
+Check the status of each yocto-check-layer test case run. Where a test
+case can fail for multiple reasons, check that its failure report names
+the expected file, recipe or task. Deliberately avoid checking the
+wording of failure messages so that we can continue to improve the user
+experience without having to re-write all the test cases.
 
+AI-Generated: Claude Code (Claude Opus 5.5)
 Signed-off-by: Paul Barker <paul@pbarker.dev>
 ---
- scripts/lib/checklayer/__init__.py     | 37 ++++++++--------------------------
- scripts/lib/checklayer/cases/bsp.py    |  4 ++--
- scripts/lib/checklayer/cases/common.py | 11 +++++++---
- scripts/lib/checklayer/cases/distro.py |  3 +--
- scripts/yocto-check-layer              | 31 +++++++++-------------------
- 5 files changed, 28 insertions(+), 58 deletions(-)
+ meta/lib/oeqa/selftest/cases/checklayer.py | 170 +++++++++++++++++++++++++++++
+ 1 file changed, 170 insertions(+)
 
-diff --git a/scripts/lib/checklayer/__init__.py b/scripts/lib/checklayer/__init__.py
-index 3166593e10db..3b71b0f0689b 100644
---- a/scripts/lib/checklayer/__init__.py
-+++ b/scripts/lib/checklayer/__init__.py
-@@ -12,14 +12,6 @@ from enum import Enum
+diff --git a/meta/lib/oeqa/selftest/cases/checklayer.py b/meta/lib/oeqa/selftest/cases/checklayer.py
+index 7f1919da18cd..32e4e6caa35c 100644
+--- a/meta/lib/oeqa/selftest/cases/checklayer.py
++++ b/meta/lib/oeqa/selftest/cases/checklayer.py
+@@ -11,6 +11,15 @@ import tempfile
+ from oeqa.selftest.case import OESelftestTestCase
+ from oeqa.utils.commands import runCmd, get_bb_var
  
- import bb.tinfoil
- 
--class LayerType(Enum):
--    BSP = 0
--    DISTRO = 1
--    SOFTWARE = 2
--    CORE = 3
--    ERROR_NO_LAYER_CONF = 98
--    ERROR_BSP_DISTRO = 99
--
- def _get_configurations(path):
-     configs = []
- 
-@@ -84,44 +76,31 @@ def _detect_layer(layer_path):
-     layer['name'] = layer_name
-     layer['path'] = layer_path
-     layer['conf'] = {}
-+    layer['is_bsp'] = False
-+    layer['is_distro'] = False
-+    layer['is_valid'] = False
- 
-     if not os.path.isfile(os.path.join(layer_path, 'conf', 'layer.conf')):
--        layer['type'] = LayerType.ERROR_NO_LAYER_CONF
-         return layer
-+    layer['is_valid'] = True
- 
-     machine_conf = os.path.join(layer_path, 'conf', 'machine')
-     distro_conf = os.path.join(layer_path, 'conf', 'distro')
- 
--    is_bsp = False
--    is_distro = False
--
-     if os.path.isdir(machine_conf):
-         machines = _get_configurations(machine_conf)
-         if machines:
--            is_bsp = True
-+            layer['is_bsp'] = True
-+            layer['conf']['machines'] = machines
- 
-     if os.path.isdir(distro_conf):
-         distros = _get_configurations(distro_conf)
-         if distros:
--            is_distro = True
-+            layer['is_distro'] = True
-+            layer['conf']['distros'] = distros
- 
-     layer.update(_get_layer_info(layer['path']))
- 
--    if layer_name == "meta" and layer['layername'] == "oe-core":
--        layer['type'] = LayerType.CORE
--        layer['conf']['machines'] = machines
--        layer['conf']['distros'] = distros
--    elif is_bsp and is_distro:
--        layer['type'] = LayerType.ERROR_BSP_DISTRO
--    elif is_bsp:
--        layer['type'] = LayerType.BSP
--        layer['conf']['machines'] = machines
--    elif is_distro:
--        layer['type'] = LayerType.DISTRO
--        layer['conf']['distros'] = distros
--    else:
--        layer['type'] = LayerType.SOFTWARE
--
-     return layer
- 
- def detect_layers(layer_directories, no_auto):
-diff --git a/scripts/lib/checklayer/cases/bsp.py b/scripts/lib/checklayer/cases/bsp.py
-index 05a3d89178fc..40822b1788f3 100644
---- a/scripts/lib/checklayer/cases/bsp.py
-+++ b/scripts/lib/checklayer/cases/bsp.py
-@@ -5,13 +5,13 @@
- 
- import unittest
- 
--from checklayer import LayerType, get_signatures, check_command, get_depgraph
-+from checklayer import get_signatures, check_command, get_depgraph
- from checklayer.case import OECheckLayerTestCase
- 
- class BSPCheckLayer(OECheckLayerTestCase):
-     @classmethod
-     def setUpClass(self):
--        if self.tc.layer['type'] not in (LayerType.BSP, LayerType.CORE):
-+        if not self.tc.layer["is_bsp"]:
-             raise unittest.SkipTest("BSPCheckLayer: Layer %s isn't BSP one." %\
-                 self.tc.layer['name'])
-         # test_machine_world and test_machine_signatures share one world
-diff --git a/scripts/lib/checklayer/cases/common.py b/scripts/lib/checklayer/cases/common.py
-index 37b7c62779d5..39c44fff76db 100644
---- a/scripts/lib/checklayer/cases/common.py
-+++ b/scripts/lib/checklayer/cases/common.py
-@@ -7,7 +7,7 @@ import glob
- import os
- import unittest
- import re
--from checklayer import get_signatures, LayerType, check_command, compare_signatures, get_git_toplevel
-+from checklayer import get_signatures, check_command, compare_signatures, get_git_toplevel
- from checklayer.case import OECheckLayerTestCase
- 
- class CommonCheckLayer(OECheckLayerTestCase):
-@@ -27,7 +27,7 @@ class CommonCheckLayer(OECheckLayerTestCase):
-         5. The README contains at least one email address
-         If the README references another README file, steps 3, 4, and 5 are skipped.
-         """
--        if self.tc.layer['type'] == LayerType.CORE:
-+        if self.tc.layer["layername"] == "oe-core":
-             raise unittest.SkipTest("Core layer's README is top level")
- 
-         # The top-level README file may have a suffix (like README.rst or README.txt).
-@@ -82,7 +82,7 @@ class CommonCheckLayer(OECheckLayerTestCase):
-         Test that the layer has a SECURITY.md (or similar) file, either in the
-         layer itself or at the top of the containing git repository.
-         """
--        if self.tc.layer["type"] == LayerType.CORE:
-+        if self.tc.layer["layername"] == "oe-core":
-             raise unittest.SkipTest("Core layer's SECURITY is top level")
- 
-         filename = self.find_file_by_name(("SECURITY", "SECURITY.*"))
-@@ -151,3 +151,8 @@ class CommonCheckLayer(OECheckLayerTestCase):
-     def test_layerseries_compat(self):
-         self.assertTrue(self.tc.layer['compat'], "Layer %s (%s) does not set compatible oe-core versions via LAYERSERIES_COMPAT." \
-              % (self.tc.layer['layername'], self.tc.layer['name']))
++LICENSE_MIT = """\
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
++"""
 +
-+    def test_not_bsp_and_distro(self):
-+        if (self.tc.layer["is_bsp"] and self.tc.layer["is_distro"]) \
-+                and not self.tc.layer["layername"] == "oe-core":
-+            self.fail("Layer %s is both a BSP and a DISTRO layer, this is not valid." % self.tc.layer["name"])
-diff --git a/scripts/lib/checklayer/cases/distro.py b/scripts/lib/checklayer/cases/distro.py
-index 49ea7167b694..9d05db0b2031 100644
---- a/scripts/lib/checklayer/cases/distro.py
-+++ b/scripts/lib/checklayer/cases/distro.py
-@@ -5,13 +5,12 @@
++GOOD_SECURITY = """\
++Report security issues to the maintainer.
++"""
++
  
- import unittest
+ class CheckLayerResult:
+     def __init__(self, result):
+@@ -105,6 +114,25 @@ class CheckLayerTests(OESelftestTestCase):
+         for e in expected:
+             self.assertIn(e, result.output)
  
--from checklayer import LayerType
- from checklayer.case import OECheckLayerTestCase
- 
- class DistroCheckLayer(OECheckLayerTestCase):
-     @classmethod
-     def setUpClass(self):
--        if self.tc.layer['type'] not in (LayerType.DISTRO, LayerType.CORE):
-+        if not self.tc.layer["is_distro"]:
-             raise unittest.SkipTest("DistroCheckLayer: Layer %s isn't Distro one." %\
-                 self.tc.layer['name'])
- 
-diff --git a/scripts/yocto-check-layer b/scripts/yocto-check-layer
-index 23a01022562b..5b14e2314adc 100755
---- a/scripts/yocto-check-layer
-+++ b/scripts/yocto-check-layer
-@@ -24,7 +24,7 @@ import scriptpath
- scriptpath.add_oe_lib_path()
- scriptpath.add_bitbake_lib_path()
- 
--from checklayer import LayerType, detect_layers, add_layers, add_layer_dependencies, get_layer_dependencies, get_signatures, check_bblayers, sanity_check_layers
-+from checklayer import detect_layers, add_layers, add_layer_dependencies, get_layer_dependencies, get_signatures, check_bblayers, sanity_check_layers
- from oeqa.utils.commands import get_bb_vars
- 
- PROGNAME = 'yocto-check-layer'
-@@ -47,22 +47,6 @@ def dump_layer_debug(layer):
-     if "layername" in layer:
-         logger.debug("%s layer name: %s" % (layer["name"], layer["layername"]))
- 
--def validate_layers(layers):
--    valid_layers = []
--    for layer in layers:
--        if layer['type'] == LayerType.ERROR_BSP_DISTRO:
--            logger.error("%s: Can't be DISTRO and BSP type at the same time."\
--                     " Both conf/distro and conf/machine folders were found."\
--                     % layer['name'])
--        elif layer['type'] == LayerType.ERROR_NO_LAYER_CONF:
--            logger.info("%s: Doesn't have conf/layer.conf file, so ignoring"\
--                     % layer['name'])
--        else:
--            logger.info("%s: %s, %s" % (layer['name'], layer['type'],
--                layer['path']))
--            valid_layers.append(layer)
--    return valid_layers
--
- def main():
-     parser = argparse.ArgumentParser(
-             description="Yocto Project layer checking tool",
-@@ -136,7 +120,8 @@ def main():
-         return 1
- 
-     logger.info("Detected layers:")
--    layers = validate_layers(layers)
-+    for layer in layers:
-+        logger.info("%s: %s" % (layer['name'], layer['path']))
-     # Keep dep_layers in sync when it previously shared the layers list.
-     if not args.dependency:
-         dep_layers = layers
-@@ -170,13 +155,16 @@ def main():
-     results_status = collections.OrderedDict()
- 
-     for layer in layers:
--        if layer['type'] in (LayerType.ERROR_NO_LAYER_CONF, LayerType.ERROR_BSP_DISTRO):
-+        if not layer["is_valid"]:
-+            logger.info('Skipping invalid layer %s.' % layer['name'])
-+            results[layer['path']] = None
-+            results_status[layer['path']] = 'FAIL (Invalid layer)'
-             continue
- 
-         # Reset to a clean backup copy for each run
-         shutil.copyfile(bblayersconf + '.backup', bblayersconf)
- 
--        if layer['type'] not in (LayerType.CORE, ) and check_bblayers(bblayersconf, layer['path'], logger):
-+        if layer['layername'] != "oe-core" and check_bblayers(bblayersconf, layer['path'], logger):
-             logger.info("%s already in %s. To capture initial signatures, layer under test should not present "
-                "in BBLAYERS. Please remove %s from BBLAYERS." % (layer['name'], bblayersconf, layer['name']))
-             results[layer['path']] = None
-@@ -184,8 +172,7 @@ def main():
-             continue
- 
-         logger.info('')
--        logger.info("Setting up for %s(%s), %s" % (layer['name'], layer['type'],
--            layer['path']))
-+        logger.info("Setting up for %s, %s" % (layer['name'], layer['path']))
- 
-         missing_dependencies = not add_layer_dependencies(bblayersconf, layer, dep_layers, logger)
-         if not missing_dependencies:
++    def run_check_layer_tests(self, layer, tests):
++        """Run the given yocto-check-layer test cases on layer"""
++        return self.run_check_layer(layer, '--run-tests %s' % ' '.join(tests))
++
++    def assertCheckFailed(self, result, test, *expected):
++        """
++        Check that a yocto-check-layer test case failed, and that its failure
++        report includes each of the expected strings.
++        """
++        self.assertIn(result.statuses.get(test), ('FAIL', 'ERROR'),
++                      msg='%s did not fail:\n%s' % (test, result.output))
++        report = result.reports.get(test, '')
++        for e in expected:
++            self.assertIn(e, report, msg='%s failure did not report "%s":\n%s' % (test, e, report))
++
++    def assertCheckPassed(self, result, test):
++        self.assertEqual(result.statuses.get(test), 'ok',
++                         msg='%s did not pass:\n%s' % (test, result.output))
++
+     def test_empty_directory(self):
+         """An empty directory is not detected as a layer at all"""
+         layer = self.create_layer('meta-empty-dir', {})
+@@ -147,3 +175,145 @@ class CheckLayerTests(OESelftestTestCase):
+         # results from the invalid layer.
+         result = self.run_check_layer('%s %s' % (invalid, valid), '--run-tests distro')
+         self.assertNotEqual(result.status, 0, msg=result.output)
++
++    def test_empty_layer(self):
++        """A layer with an empty layer.conf and no other content"""
++        layer = self.create_layer('meta-empty', {'conf/layer.conf': ''})
++        result = self.run_check_layer_tests(layer, [
++            'common.CommonCheckLayer.test_layername',
++            'common.CommonCheckLayer.test_layerseries_compat',
++            'common.CommonCheckLayer.test_readme',
++            'common.CommonCheckLayer.test_security',
++            'common.CommonCheckLayer.test_parse',
++        ])
++        self.assertNotEqual(result.status, 0, msg=result.output)
++        self.assertCheckFailed(result, 'test_layername')
++        self.assertCheckFailed(result, 'test_layerseries_compat')
++        self.assertCheckFailed(result, 'test_readme')
++        self.assertCheckFailed(result, 'test_security')
++        # bitbake should fail to parse a layer without LAYERNAME
++        self.assertCheckFailed(result, 'test_parse', os.path.realpath(layer))
++
++    def test_recipe_parse_error(self):
++        """A layer with a recipe that fails to parse"""
++        layer = self.create_layer('meta-bad-parse', {
++            'conf/layer.conf': self.layer_conf('bad-parse'),
++            # Give the readme file maintainer and patch info, but no email address
++            'README': 'Maintainer: Check Layer\n\nSend patches to the maintainer.\n',
++            'SECURITY.md': GOOD_SECURITY,
++            'recipes-bad/bad-parse/bad-parse.bb': LICENSE_MIT +
++                'this line is not valid bitbake syntax\n',
++        })
++        result = self.run_check_layer_tests(layer, [
++            'common.CommonCheckLayer.test_parse',
++            'common.CommonCheckLayer.test_show_environment',
++            'common.CommonCheckLayer.test_world',
++            'common.CommonCheckLayer.test_world_inherit_class',
++            'common.CommonCheckLayer.test_signatures',
++            'common.CommonCheckLayer.test_readme',
++        ])
++        self.assertNotEqual(result.status, 0, msg=result.output)
++        self.assertCheckFailed(result, 'test_parse', 'bad-parse.bb')
++        self.assertCheckFailed(result, 'test_world', 'bad-parse.bb')
++        self.assertCheckFailed(result, 'test_world_inherit_class', 'bad-parse.bb')
++        self.assertCheckFailed(result, 'test_signatures', 'bad-parse.bb')
++        self.assertCheckFailed(result, 'test_readme')
++
++        # The configuration is valid, so test_show_environment should still
++        # pass.
++        self.assertCheckPassed(result, 'test_show_environment')
++
++    def test_layervars_parse_error(self):
++        """A layer whose layervars.conf can't be parsed"""
++        layer = self.create_layer('meta-bad-layervars', {
++            'conf/layer.conf': self.layer_conf('bad-layervars'),
++            'conf/layervars.conf': 'this line is not valid bitbake syntax\n',
++            'README': '',
++            'SECURITY.md': '',
++            # layervars.conf is only parsed with the layer's own recipes
++            'recipes-bad/bad-layervars/bad-layervars.bb': LICENSE_MIT +
++                'INHIBIT_DEFAULT_DEPS = "1"\n',
++        })
++        result = self.run_check_layer_tests(layer, [
++            'common.CommonCheckLayer.test_show_environment',
++            'common.CommonCheckLayer.test_parse',
++            'common.CommonCheckLayer.test_readme',
++            'common.CommonCheckLayer.test_security',
++        ])
++        self.assertNotEqual(result.status, 0, msg=result.output)
++        self.assertCheckFailed(result, 'test_parse', 'meta-bad-layervars/conf/layervars.conf')
++        self.assertCheckFailed(result, 'test_readme')
++        self.assertCheckFailed(result, 'test_security')
++
++        # The global configuration doesn't include the bad layervars.conf, so
++        # test_show_environment should still pass.
++        self.assertCheckPassed(result, 'test_show_environment')
++
++    def test_bad_software_layer(self):
++        """A software layer with recipes that break the common checks"""
++        layer = self.create_layer('meta-bad-software', {
++            # Changes the provider for every recipe depending on it
++            'conf/layer.conf': self.layer_conf('bad-software') +
++                'PREFERRED_PROVIDER_python3-sphinx-native = "bad-software-sphinx-native"\n',
++            # Readme file contains patch info and email address, but no maintainer info
++            'README': 'Send patches to <check-layer@example.com>.\n',
++            # No SECURITY.md
++            'recipes-bad/bad-software-qa/bad-software-qa.bb': LICENSE_MIT +
++                'INHIBIT_DEFAULT_DEPS = "1"\n'
++                'INSANE_SKIP:${PN} = "installed-vs-shipped"\n',
++            'recipes-bad/bad-software-qa/files/0001-no-upstream-status.patch':
++                'Subject: [PATCH] A patch without upstream status\n'
++                '\n'
++                '--- a/file\n'
++                '+++ b/file\n'
++                '@@ -1 +1 @@\n'
++                '-a\n'
++                '+b\n',
++            'recipes-bad/bad-software-qa/files/0002-malformed-upstream-status.patch':
++                'Subject: [PATCH] A patch with a malformed upstream status\n'
++                '\n'
++                'Upstream-Status: Not-a-status\n'
++                '\n'
++                '--- a/file\n'
++                '+++ b/file\n'
++                '@@ -1 +1 @@\n'
++                '-a\n'
++                '+b\n',
++            'recipes-bad/bad-software-network/bad-software-network.bb': LICENSE_MIT +
++                'INHIBIT_DEFAULT_DEPS = "1"\n'
++                'do_compile[network] = "1"\n',
++            'recipes-bad/bad-software-depends/bad-software-depends.bb': LICENSE_MIT +
++                'INHIBIT_DEFAULT_DEPS = "1"\n'
++                'DEPENDS = "bad-software-missing-dependency"\n',
++            'recipes-bad/bad-software-sphinx/bad-software-sphinx-native.bb': LICENSE_MIT +
++                'INHIBIT_DEFAULT_DEPS = "1"\n'
++                'PROVIDES = "python3-sphinx-native"\n'
++                'inherit native\n',
++            'recipes-bad/less/less_%.bbappend':
++                'do_install:append() {\n'
++                '    install -d ${D}${datadir}/bad-software\n'
++                '}\n',
++        })
++        result = self.run_check_layer_tests(layer, [
++            'common.CommonCheckLayer.test_readme',
++            'common.CommonCheckLayer.test_security',
++            'common.CommonCheckLayer.test_patches_upstream_status',
++            'common.CommonCheckLayer.test_world',
++            'common.CommonCheckLayer.test_world_inherit_class',
++            'common.CommonCheckLayer.test_signatures',
++        ])
++        self.assertNotEqual(result.status, 0, msg=result.output)
++        self.assertCheckFailed(result, 'test_readme')
++        self.assertCheckFailed(result, 'test_security')
++        self.assertCheckFailed(result, 'test_patches_upstream_status',
++                               '0001-no-upstream-status.patch',
++                               '0002-malformed-upstream-status.patch')
++        self.assertCheckFailed(result, 'test_world', 'bad-software-missing-dependency')
++        self.assertCheckFailed(result, 'test_world_inherit_class',
++                               'bad-software-qa', 'bad-software-network')
++
++        # less: Signature will change due to bbappend.
++        # mmc-utils: Signature will change due to new provider of
++        # python3-sphinx-native and PREFERRED_PROVIDER setting in layer.conf.
++        self.assertCheckFailed(result, 'test_signatures',
++                               'less:do_install', 'mmc-utils:do_prepare_recipe_sysroot')
 
 -- 
 2.56.1
