@@ -1,133 +1,882 @@
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18685.1796901505157570036
+Received: from aer-iport-8.cisco.com (aer-iport-8.cisco.com [173.38.203.70])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.18616.1796901952774300983
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 03:18:25 -0800
+ Thu, 10 Dec 2026 03:25:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ochX0DBe;
- spf=pass (domain: gmail.com, ip: 209.85.160.171, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5569551d19dso9309831cf.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 03:18:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796901504; cv=none;
-        d=google.com; s=arc-20260327;
-        b=U7KdlDc0g/bv2fo98b3xnK90Q0OirYzwFPwxibzaoo0CMCzVJXSlU2p518t9lImrRz
-         Kgxzs7F4BUxHoCw7qrSibzRUfmewJsMb1RC5TYBk804tx8jxxSIO58aPJvcsl/sTJLq8
-         +1dfvXQBnsaXSIfFrG/wmhmmkzBkED0AuBZd/poDjbla+zLo5kw76FbVkf2RUR1XIray
-         vOkbTZFKcR5E46SPOgnpBb0MIVEn7ifmieOMsWZgVq0GZrfsN9vprq5ZnqiFV3dFQjgs
-         TlZQTLIG6zab2p+bWk8IqZcGicBklVOCrDeHkh47hpUkKnwX6tYGSem1591L3zbvmmw6
-         du/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=bPkxO9en0DgTWg7kWSjiTkBrxgcbcZDDy6wDUwQrhLU=;
-        fh=tkmBYPk+f2dQF6QxGVFnNK2GYneAfESWzhqzI0cbFpI=;
-        b=hwbaQWr+WoLkA745OPXP/iQbzQsWDjNi2v+O2yFHhQhRUaijU28JDLNYc6H8TtpBTC
-         vQsxD6J4+z0X1XVicIlgRDODj76/V/4YzBFalkIZCr6mnuBIF3vUWlU0ErZ1hTqTuYzR
-         ImA/dLZVHSh2otOH6vkhLrHwIo4aIl0MdVbFvysj3jMvxBj9jzGpZE3woNeJGZcae3Kb
-         q2TGETr0nMDNEWauDvWvE5Ku5rtPNIzCM1xcf5f70Ji46qMOxUmp+Ea7qkcXrwEYSrFV
-         KqaXN+qeiXiX8z/KDdQhTklAN1zPGsIkQzp7pv9ZF6ClFc20EERj9E2LAPWJaqVyVmJo
-         OBsg==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=HJCuCacx;
+ spf=pass (domain: cisco.com, ip: 173.38.203.70, mailfrom: dkelaiya@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796901504; x=1797506304; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bPkxO9en0DgTWg7kWSjiTkBrxgcbcZDDy6wDUwQrhLU=;
-        b=ochX0DBeDbSBrxpZb3LX+MKCnOi5/Uog93rHm7Gsj6fpSy201uppU8L/R4CPcBjmQD
-         n6UysiN9lNVNX4UroOxnAW5/JYWpHMgiSm4zn6d/VEI9JA13LqT4Zt+Qz850XXZVEuEc
-         a+WRawvqAwvPmrxGKidjvrA+NXzZLuJQpVE5WO4aW6PAT7RpIkv2uf6dpdM6rUI7/LAI
-         V4NBF7itJe+YjRnmSrQxIJXAwAUKt0WHURhRFEMUUdYvz4/sCNfWu2irLGIKcdY80IfP
-         PX2qA1E1JNrAXk4GDyVJDLKr6ALpRsygPF9ulzisKPfPoUX7wu3qC3BlmOwiaKbg9ova
-         NRJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901504; x=1797506304;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bPkxO9en0DgTWg7kWSjiTkBrxgcbcZDDy6wDUwQrhLU=;
-        b=1LDm4Svr1cTYzL37sPqrTsG0uReBqXBgSZS+GAZTZXn3kx/f/OW/eGSkYlnEs9qW14
-         sQHp1GUJ0hgWO3a2xdnyST30PllB7G7h64v/80O1sw8UhhLm2r4H+6XVS0/Wk3t2CYgo
-         OBnhNQreEealD/VLKm0X17ZkehEy00WXR8pOJ4hzB+eHvW0lQcytkbX1vivFmsLThHOa
-         xqrw4ddkcSpt/bOyjsDG1n6UWoR3XsK5pWIqH7Hw7HUDOMfZYXbMs/DL6tUoj60Lw5DC
-         WCsR7lViw1ZsuHp9IRLCOUU+MUtVHWhhPHt4FgruBeqbcrMA1R3NoZzGArRUeJz8Ufm1
-         dJrw==
-X-Gm-Message-State: APuU4Z/7+wCP68tBuG9NlhRKaJJYFgMQB9uWnewQWZtEJHzpna9OY9ya
-	XYciIbFnGbIexsu0apUBces8hizOiBfT3QHRTRYjq+U9kzZa7buXhNdal4rsOZavl3AsA3fONx9
-	lur5Kff0Mc2KYzA8vDFUsmydtp9gZeI0=
-X-Gm-Gg: AZFdTZcek5CfIm7bE6VdFxsJLZg5ABefh4H2ecvQ+hTxg5/s9SrTBW6GcLenroSGSRT
-	cg4uJd+UnU2v1LtDFpGfbmwbV87w/bh6SQ7EwyHqPMsa+TyrAAoU4MUV4mXnrvN3Dxvy7AgefbU
-	wQkN24Shk/sYOlFNrYxfjHRyGz1uyCmEDENd2VZmqv51mNB7Y29KujULUKsnvip4J0NGHm3wzJO
-	Zit2SVztev6qFm1eKgZOQ7A71E9LcRnc9kNVMlzUKb91kq/535s5EWP9Z7OL73KuUw2rR8Z9TTU
-	4/wE6eK4aHhBS28wk7JpdstHvQLzFdPlTg6d0Oxzu9XM7LolMzR5cULpUa3lRTdmSl5tk2Jp4hw
-	jhTUXQ7Kav1eON+969Ud9s5SmACd9coArGsitTgq9Bk71NT3X/T6oMpz4eskpfHlikz9Yvakr
-X-Received: by 2002:a05:622a:5908:b0:55d:3367:edcd with SMTP id
- d75a77b69052e-55e8aa2922dmr34831971cf.20.1796901504032; Thu, 10 Dec 2026
- 03:18:24 -0800 (PST)
+  d=cisco.com; i=@cisco.com; l=33327; q=dns/txt;
+  s=iport01; t=1796901952; x=1798111552;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=IF0ovcVZoeUpOHzejTq+EAju4yOKmMUsjp5dD12J1l4=;
+  b=HJCuCacxunSXUaDIc5wSim7xpYszKfalKr545u62Mhv201W8I01phcBQ
+   /okI1J3qJpDIWKijVVC8QgdD9v8M2MPPnlxeHyDIePdkfTEaogO6/7prf
+   cuNS2xvG1/dA3WsVmR2sFe/aC0CX11PuHexJRph9SuJ1HwjxRVQweO6jU
+   bpFIObf5WCCOpjQg40OJuTXOt6UjLobm3qfhDeou5qLenk/oVkUX7qV7U
+   1RNJ3rjNvp5NpiD1ibWFZ8qD7O0rSGt61VooW5hg4ydTyje5k31hjr6+8
+   dEjcD3JyIQT2mJI8dVQbu9z/EUBfcMPQ1q86pAWx9GJVbErmvb+e8SZbK
+   Q==;
+X-CSE-ConnectionGUID: VeLOM6ZaS8WzXMafDC09qw==
+X-CSE-MsgGUID: aZe/bKF7QKCuq1uOeGvkFw==
+X-IPAS-Result: =?us-ascii?q?A0BHAgCrixpr/8xK/pBaHgEBCxIMggULgld1YENJlk2La?=
+ =?us-ascii?q?ZJDgX4PAQEBD0QNBAEBhQWOJgImNAkOAQIEAwIDAQEBAQEBAQEBAQEBCgEBB?=
+ =?us-ascii?q?QEBAQIBBwWBDhOGTw2QEgECAR0BDAsBGAEtLAMBAk8LIxgJgwIBgjoDNwMRu?=
+ =?us-ascii?q?HsbN4F5M4EBgykBPwJDUNhMDYJaAQsUAYE4hUKDAIUnXRgBhH8nGxuBcoEUA?=
+ =?us-ascii?q?YEXJIIvgQWBGkIBAQOBFxMLToYgBIINFXoSgVQBHV+FOYZYAoFIigNIgR4DW?=
+ =?us-ascii?q?SwBVRMNCgsHBYFoAzUSKhVuMh2BIzsXgQcbBgWBHIEegRKBA1uBKyZdASGBB?=
+ =?us-ascii?q?oF2AoJQggACAUZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJj8VDGcLGgVhC?=
+ =?us-ascii?q?AINDHI5EDAcJC8FFyY8GweBDCcdGxcOAigGFSELgQsaBQdtBxUYDUgRLDcVG?=
+ =?us-ascii?q?QQ+bgeVLXiCCBkHASwsCgEqAQcDISAmLQgKUChRGA8CA5JeAgcKkjaBNYk+l?=
+ =?us-ascii?q?S1xCiiDe4wmjz+FfBozhVulGAuYfY4LhAuRbV2Ea4FoPIFHCwdwFYMiCUoZD?=
+ =?us-ascii?q?44rAgELC4NggX+DFFHIdycyAgkyAQEHAgcOAwuBaJABgR9gAQE?=
+IronPort-Data: A9a23:2tGUV6wIEoTdq5D69Mx6t+djxyrEfRIJ4+MujC+fZmUNrF6WrkVSm
+ mpLCmHTPanZYGWnLthyPo/kox8BuJ6EnYUwGwFv+VhgHilAwSbn6Xt1DatR0we6dJCroJdPt
+ p1GAjX4BJlqCCKa/lH9aOWJQUBUjcmgXqD7BPPPJhd/TAplTDZJoR94kobVuKYw6TSCK13L4
+ 4KaT/H3Ygf/hWcuazpMsspvlTs21BjMkGJA1rABTagjUG/2zxE9EJ8ZLKetGHr0KqE8NvK6X
+ evK0Iai9Wrf+Ro3Yvv9+losWhRXKlJ6FVHmZkt+A8BOsDAbzsAB+vpT2M4nVKtio27hc+adZ
+ zl6ncfYpQ8BZsUgkQmGOvVSO3kW0aZuoNcrLZUj2CCe5xWuTpfi/xlhJH87Gao9pNR+OjFx5
+ 8w9IT4hRUjSnv3jldpXSsE07igiBMDmJsYb/3pn1zycVa1gSpHYSKKM7thdtNsyrpkSQbCEO
+ pZfNmYpNkycC/FMEg9/5JYWkOSlgnD+YjRwo1OOrq1x6G/WpOB0+Oa2aYSLJIfbLSlTtk+qq
+ yXM3EqmOzIxKcXG1B2I3WyvqPCayEsXX6pXTtVU7MVCh0WewGEWAhAaWVa35PK+kEOWX9NEN
+ 1dS/TIjq6U3/kGnQtTxGRqirxa5UgU0UtdKVul/4waXx++MuECSB3MPSXhKb9lOWNIKeAHGH
+ 2Shx7vBbQGDepXMIZ5B3t94dQ+PBBU=
+IronPort-HdrOrdr: A9a23:KCeT6q2uK68c89Mc1rV5EwqjBIQkLtp133Aq2lEZdPWaSKOlfq
+ eV7ZEmPHDP6Qr5NEtMpTniAtjjfZqjz/5ICOAqVN/INjUO01HHEGgN1+ffKkXbak7D398Y87
+ t8eK5jD9C1J117gcHmpDScKb8bsb26GGTCv5a585+rJjsaDJ1d0w==
+X-Talos-CUID: =?us-ascii?q?9a23=3AepuapWiH/bLY8DXlwhEDmLAWfDJuTHD561KOEUa?=
+ =?us-ascii?q?DWVl7eJicR3O7oPJ9jJ87?=
+X-Talos-MUID: 9a23:enQt1AoDo+b5fnaWs5IezzhQOYBiwIrxMWMmjIxfpu6JGjJzFSjI2Q==
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,89,1794873600"; 
+   d="scan'208";a="63166639"
+Received: from aer-l-core-03.cisco.com ([144.254.74.204])
+  by aer-iport-8.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 10 Dec 2026 11:25:50 +0000
+Received: from sjc-ads-5675.cisco.com (sjc-ads-5675.cisco.com [10.28.88.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aer-l-core-03.cisco.com (Postfix) with ESMTPS id DE42A180006C3;
+	Thu, 10 Dec 2026 11:25:49 +0000 (GMT)
+Received: by sjc-ads-5675.cisco.com (Postfix, from userid 1887444)
+	id 8581CCC1611; Thu, 10 Dec 2026 03:25:48 -0800 (PST)
+From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Darsh Kelaiya <dkelaiya@cisco.com>
+Subject: [OE-core][blacksail][PATCH v2] rsync: fix CVE-2026-119741
+Date: Thu, 10 Dec 2026 03:25:10 -0800
+Message-Id: <20261210112510.3810716-1-dkelaiya@cisco.com>
+X-Mailer: git-send-email 2.35.6
 MIME-Version: 1.0
-References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
- <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
-In-Reply-To: <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Thu, 10 Dec 2026 12:18:11 +0100
-X-Gm-Features: Aa3M54rsBRqcDeMtNkSfQAatB7lG_cUTSHEEtptGKiTakqc8LtER-eXFO1xvDOo
-Message-ID: <CANNYZj8v_+2kD44JgULOCWX9yHcyME+=qMRxFV=RZMO=ct_OfQ@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
- support v1 Cargo.lock format
-To: m.felsch@pengutronix.de
-Cc: openembedded-core@lists.openembedded.org, peter.kjellerstedt@axis.com, 
-	paul@pbarker.dev, antoine.lubineau@tld-robotics.com, yocto@pengutronix.de
-Content-Type: multipart/alternative; boundary="000000000000d83254066245bb27"
+Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-5675.cisco.com [10.28.88.189];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.28.88.189, sjc-ads-5675.cisco.com
+X-Outbound-Node: aer-l-core-03.cisco.com
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:18:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252502
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:25:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252503
+Content-Type: text/plain; charset="utf-8"
 
---000000000000d83254066245bb27
-Content-Type: text/plain; charset="UTF-8"
+From: Darsh Kelaiya <dkelaiya@cisco.com>
 
-On Tue, 1 Dec 2026 at 17:21, Marco Felsch via openembedded-core <m.felsch=
-pengutronix.de@lists.openembedded.org> wrote:
+Backport the upstream hash_search() collision-work fix [1] to
+rsync 3.5.1.
 
-> Cargo.lock files in the old v1 format don't store a checksum per
-> [[package]] but collect them in the [metadata] table as
-> "checksum <name> <version> (<source>)" = "<sha256>". do_update_crates
-> only read the per-package field, so it emitted crate:// entries without
-> SRC_URI[...sha256sum] for such lockfiles. Fall back to the [metadata]
-> checksums and skip "<none>" entries used for e.g. git sources.
+A malicious receiver can exhaust sender CPU by supplying weak checksum
+collisions with non-matching strong checksums [2].
 
+Bound consecutive failed rolling-offset checks and remove redundant
+entries from collision chains while preserving --inplace protections.
+Include both upstream hash-search regression tests and their locale
+correction [3] so comma- or period-separated statistics are parsed
+correctly. Limit the follow-up to those two tests.
 
-v2 format was introduced (and made default) almost 7 years ago:
-https://blog.rust-lang.org/2020/01/30/Rust-1.41.0/#less-conflict-prone-cargo-lock-format
+The recipe does not enable ptest. Run the retained source-tree tests
+from a native build of the patched rsync 3.5.1 source. On a host
+without the optional OpenSSL and xxhash development headers, use:
 
-Is there some archaic software you have to maintain? Is it built with some
-equally old yocto release? In other words, what prompted writing this patch?
+    ./configure --disable-openssl --disable-xxhash
+    make -j4 check-progs
+    python3.11 runtests.py hashsearch-dup-chain \
+        hashsearch-collision-skip
 
-Alex
+The tests construct blocks with the same weak checksum but different
+strong checksums. They check duplicate chains beyond MAX_CHAIN_LEN,
+--inplace matching, bounded collision work, and correct matches at
+skip boundaries. Both source tests passed (2/2) on the native build.
 
---000000000000d83254066245bb27
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+[1] https://github.com/RsyncProject/rsync/commit/a7404a9a633cff28ee1602f328b9c3fa69cdbd04
+[2] https://nvd.nist.gov/vuln/detail/CVE-2026-119741
+[3] https://github.com/RsyncProject/rsync/commit/8718cd28c542985129aa6f5375d970f3b9c86bb1
 
-<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
-=3D"ltr" class=3D"gmail_attr">On Tue, 1 Dec 2026 at 17:21, Marco Felsch via=
- openembedded-core &lt;m.felsch=3D<a href=3D"mailto:pengutronix.de@lists.op=
-enembedded.org">pengutronix.de@lists.openembedded.org</a>&gt; wrote:<br></d=
-iv><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bord=
-er-left:1px solid rgb(204,204,204);padding-left:1ex">Cargo.lock files in th=
-e old v1 format don&#39;t store a checksum per<br>
-[[package]] but collect them in the [metadata] table as<br>
-&quot;checksum &lt;name&gt; &lt;version&gt; (&lt;source&gt;)&quot; =3D &quo=
-t;&lt;sha256&gt;&quot;. do_update_crates<br>
-only read the per-package field, so it emitted crate:// entries without<br>
-SRC_URI[...sha256sum] for such lockfiles. Fall back to the [metadata]<br>
-checksums and skip &quot;&lt;none&gt;&quot; entries used for e.g. git sourc=
-es.</blockquote><div><br></div><div>v2 format was introduced (and made defa=
-ult) almost 7 years ago:</div><div><a href=3D"https://blog.rust-lang.org/20=
-20/01/30/Rust-1.41.0/#less-conflict-prone-cargo-lock-format">https://blog.r=
-ust-lang.org/2020/01/30/Rust-1.41.0/#less-conflict-prone-cargo-lock-format<=
-/a></div><div><br></div><div>Is there some archaic software you have to mai=
-ntain? Is it built with some equally old yocto release? In other words, wha=
-t prompted writing this patch?</div><div><br></div><div>Alex</div><div><br>=
-</div><div>=C2=A0</div></div></div>
+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
+---
+Changes in v2:
+- Document the native commands for the retained regression tests.
+---
+ .../rsync/files/CVE-2026-119741_p1.patch      | 659 ++++++++++++++++++
+ .../rsync/files/CVE-2026-119741_p2.patch      |  72 ++
+ meta/recipes-devtools/rsync/rsync_3.5.1.bb    |   2 +
+ 3 files changed, 733 insertions(+)
+ create mode 100644 meta/recipes-devtools/rsync/files/CVE-2026-119741_p1.patch
+ create mode 100644 meta/recipes-devtools/rsync/files/CVE-2026-119741_p2.patch
 
---000000000000d83254066245bb27--
+diff --git a/meta/recipes-devtools/rsync/files/CVE-2026-119741_p1.patch b/meta/recipes-devtools/rsync/files/CVE-2026-119741_p1.patch
+new file mode 100644
+index 00000000000..81f19a8d6a5
+--- /dev/null
++++ b/meta/recipes-devtools/rsync/files/CVE-2026-119741_p1.patch
+@@ -0,0 +1,659 @@
++From a7404a9a633cff28ee1602f328b9c3fa69cdbd04 Mon Sep 17 00:00:00 2001
++From: Omar Elsayed <omarelsayed161@gmail.com>
++Date: Tue, 20 Oct 2026 10:28:03 +0300
++Subject: [PATCH] match: bound hash_search collision work (#1132)
++
++* Fix hash_search() duplicate-chain regression (#1115) and collision flood
++
++When a hash chain contains > MAX_CHAIN_LEN identical colliding blocks
++(such as 0x00 sparse regions colliding with 0xFF blocks at 64K/128K
++block sizes), walking every duplicate entry exhausts MAX_CHAIN_LEN before
++reaching valid matching blocks further down the chain (#1115).
++
++Track the strong checksum of the last failed chain entry (last_false_sum2)
++and unlink subsequent duplicate entries sharing the same strong checksum
++(unless protected by SUMFLG_SAME_OFFSET in --inplace mode) so duplicates
++are neither re-walked nor counted repeatedly against MAX_CHAIN_LEN.
++
++Additionally, if 4 consecutive 1-byte rolling offsets experience a
++weak-checksum collision where the entire chain fails to match, advance
++offset by a full block rather than computing a full strong checksum on
++every single byte.
++
++* Split hash_search() collision tests and add boundary/--inplace coverage
++
++Split testsuite/collision_test.py into two dedicated regression suites:
++
++1. testsuite/hashsearch-dup-chain_test.py:
++  - Verifies forward chains (> MAX_CHAIN_LEN duplicates),
++     multi-group interleaved duplicate chains, and --inplace
++     SUMFLG_SAME_OFFSET preservation when mutating the chain after a
++     subsequent duplicate is overwritten on disk.
++
++2. testsuite/hashsearch-collision-skip_test.py:
++- Asserts explicit O(N/B) hash_hits CPU bounds and exact literal/matched
++     bandwidth bounds across skip boundaries (3, BLOCK, BLOCK+3, BLOCK+4,
++     2*BLOCK+3, 2*BLOCK+6, and 10*BLOCK+137) in both standard and
++     --inplace modes, and documents the bunched-perturbation hazard case.
++
++* Unlink redundant SUMFLG_SAME_OFFSET duplicates in hash_search()
++
++In --inplace mode, when > MAX_CHAIN_LEN identical basis blocks match
++at their aligned offsets (such as 0x00 sparse runs), every matching
++entry acquires SUMFLG_SAME_OFFSET. Skipping deduplication for all
++SUMFLG_SAME_OFFSET entries left all pinned duplicates in the chain,
++exhausting MAX_CHAIN_LEN, inflating false_alarms, and hiding valid
++basis blocks behind them.
++
++Track the flags of the entry that set last_false_sum2 (last_false_flags).
++Once a SUMFLG_SAME_OFFSET entry has been retained as last_false_sum2,
++unlink subsequent duplicate entries carrying SUMFLG_SAME_OFFSET as well,
++while still preventing unpinned entries from unlinking a pinned entry.
++
++Add Case 4 to testsuite/hashsearch-dup-chain_test.py to verify that
++> MAX_CHAIN_LEN pinned duplicate blocks are unlinked and trailing valid
++blocks behind them are matched with 0 extra literal bytes.
++
++CVE: CVE-2026-119741
++Upstream-Status: Backport [https://github.com/RsyncProject/rsync/commit/a7404a9a633cff28ee1602f328b9c3fa69cdbd04]
++
++Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
++---
++ match.c                                     |  54 ++++-
++ testsuite/hashsearch-collision-skip_test.py | 234 ++++++++++++++++++++
++ testsuite/hashsearch-dup-chain_test.py      | 225 +++++++++++++++++++
++ 3 files changed, 504 insertions(+), 9 deletions(-)
++ create mode 100644 testsuite/hashsearch-collision-skip_test.py
++ create mode 100644 testsuite/hashsearch-dup-chain_test.py
++
++diff --git a/match.c b/match.c
++index 6202920..f174c19 100644
++--- a/match.c
+++++ b/match.c
++@@ -166,7 +166,9 @@ static void hash_search(int f,struct sum_struct *s,
++ 	OFF_T offset, aligned_offset, end;
++ 	int32 k, want_i, aligned_i, backup;
++ 	char sum2[MAX_DIGEST_LEN];
+++	int32 consecutive_false_offsets = 0;
++ 	uint32 s1, s2, sum;
+++	uchar last_false_flags = 0;
++ 	int more;
++ 	schar *map;
++ 
++@@ -203,6 +205,8 @@ static void hash_search(int f,struct sum_struct *s,
++ 
++ 	do {
++ 		int done_csum2 = 0;
+++		int matched_block = 0;
+++		const char *last_false_sum2 = NULL;
++ 		uint32 hash_entry;
++ 		int32 i, *prev;
++ 		int32 chain_len = 0;
++@@ -214,14 +218,18 @@ static void hash_search(int f,struct sum_struct *s,
++ 
++ 		if (tablesize == TRADITIONAL_TABLESIZE) {
++ 			hash_entry = SUM2HASH2(s1,s2);
++-			if ((i = hash_table[hash_entry]) < 0)
+++			if ((i = hash_table[hash_entry]) < 0) {
+++				consecutive_false_offsets = 0;
++ 				goto null_hash;
+++			}
++ 			sum = (s1 & 0xffff) | (s2 << 16);
++ 		} else {
++ 			sum = (s1 & 0xffff) | (s2 << 16);
++ 			hash_entry = BIG_SUM2HASH(sum);
++-			if ((i = hash_table[hash_entry]) < 0)
+++			if ((i = hash_table[hash_entry]) < 0) {
+++				consecutive_false_offsets = 0;
++ 				goto null_hash;
+++			}
++ 		}
++ 		prev = &hash_table[hash_entry];
++ 
++@@ -237,10 +245,20 @@ static void hash_search(int f,struct sum_struct *s,
++ 				*prev = s->sums[i].chain;
++ 				continue;
++ 			}
++-			prev = &s->sums[i].chain;
+++            l = (int32)MIN((OFF_T)s->blength, len-offset);
+++			if (sum != s->sums[i].sum1 || l != s->sums[i].len) {
+++				prev = &s->sums[i].chain;
+++				continue;
+++			}
++ 
++-			if (sum != s->sums[i].sum1)
+++			if (last_false_sum2
+++			 && (!(s->sums[i].flags & SUMFLG_SAME_OFFSET)
+++			  || (last_false_flags & SUMFLG_SAME_OFFSET))
+++			 && memcmp(sum2_at(s, i), last_false_sum2, s->s2length) == 0) {
+++				*prev = s->sums[i].chain;
++ 				continue;
+++			}
+++			prev = &s->sums[i].chain;
++ 
++ 			/* Bound the work spent on a single pathological hash
++ 			 * bucket.  If this weak checksum matches more than
++@@ -250,11 +268,6 @@ static void hash_search(int f,struct sum_struct *s,
++ 			if (++chain_len > MAX_CHAIN_LEN)
++ 				break;
++ 
++-			/* also make sure the two blocks are the same length */
++-			l = (int32)MIN((OFF_T)s->blength, len-offset);
++-			if (l != s->sums[i].len)
++-				continue;
++-
++ 			if (DEBUG_GTE(DELTASUM, 3)) {
++ 				rprintf(FINFO,
++ 					"potential match at %s i=%ld sum=%08x\n",
++@@ -269,6 +282,8 @@ static void hash_search(int f,struct sum_struct *s,
++ 
++ 			if (memcmp(sum2, sum2_at(s, i), s->s2length) != 0) {
++ 				false_alarms++;
+++				last_false_sum2 = sum2_at(s, i);
+++				last_false_flags = s->sums[i].flags;
++ 				continue;
++ 			}
++ 
++@@ -341,8 +356,29 @@ static void hash_search(int f,struct sum_struct *s,
++ 			s1 = sum & 0xFFFF;
++ 			s2 = sum >> 16;
++ 			matches++;
+++			matched_block = 1;
+++			consecutive_false_offsets = 0;
++ 			break;
++ 		} while ((i = s->sums[i].chain) >= 0);
+++		/* If we computed a strong checksum (weak collision) and the entire
+++		 * chain failed to match, don't let repeated collisions force a
+++		 * 1-byte walk with a full strong-checksum calculation on every byte. */
+++		if (!matched_block && (done_csum2 || chain_len > MAX_CHAIN_LEN)) {
+++			if (++consecutive_false_offsets >= 4 && k > 1) {
+++				OFF_T skip = MIN((OFF_T)(k - 1), end - 1 - offset);
+++				if (skip > 0) {
+++					offset += skip;
+++					k = (int32)MIN((OFF_T)s->blength, len-offset);
+++					map = (schar *)map_ptr(buf, offset, k);
+++					sum = get_checksum1((char *)map, k);
+++					s1 = sum & 0xFFFF;
+++					s2 = sum >> 16;
+++				}
+++				consecutive_false_offsets = 3;
+++			}
+++		}
+++		else if (!matched_block)
+++			consecutive_false_offsets = 0;
++ 
++ 	  null_hash:
++ 		backup = (int32)(offset - last_match);
++diff --git a/testsuite/hashsearch-collision-skip_test.py b/testsuite/hashsearch-collision-skip_test.py
++new file mode 100644
++index 0000000..34aa1f4
++--- /dev/null
+++++ b/testsuite/hashsearch-collision-skip_test.py
++@@ -0,0 +1,234 @@
+++#!/usr/bin/env python3
+++"""Regression test for hash_search() collision-flood bounds and skip boundaries.
+++
+++Verifies that when rolling across unmatched constant-checksum collision runs:
+++1. CPU work (hash_hits and false_alarms) is strictly bounded at O(N / blength)
+++   rather than computing a strong checksum on every byte O(N).
+++2. Bandwidth (Literal data vs Matched data) is exact: valid basis blocks placed
+++   immediately after colliding runs at every critical skip boundary are 100%
+++   matched without skipping a single valid block:
+++   - Sub-threshold collision run (3 bytes < 4-offset threshold)
+++   - Exact 1-block boundary (BLOCK bytes)
+++   - Exact 1st-skip landing boundary (BLOCK + 3 bytes)
+++   - 1-byte past 1st-skip landing boundary (BLOCK + 4 bytes)
+++   - Exact 2nd-skip landing boundary (2 * BLOCK + 3 bytes)
+++   - Multi-skip + sub-threshold roll (2 * BLOCK + 6 bytes)
+++   - Long multi-block flood + arbitrary unaligned offset (10 * BLOCK + 137 bytes)
+++3. `--inplace` mode preserves exact boundary matches across collision skips.
+++4. Crafted weak-checksum collisions with bunched perturbations (e.g., (+1, -2, +1)
+++   at bytes 0..2) trigger premature boundary skips due to partial window overlap,
+++   resulting in *increased literal data* (safely falling back to literal transmission
+++   rather than corrupting the file or hanging the CPU).
+++"""
+++
+++import re
+++
+++from rsyncfns import (
+++    FROMDIR, TODIR, assert_same, rmtree, run_rsync, test_fail,
+++)
+++
+++BLOCK = 704
+++C_BYTE = 100
+++
+++
+++def make_spread_colliding_block(delta: int, fill: int = C_BYTE) -> bytes:
+++    b = bytearray([fill]) * BLOCK
+++    b[0] = fill + delta
+++    b[351] = fill - delta
+++    b[352] = fill - delta
+++    b[703] = fill + delta
+++    return bytes(b)
+++
+++
+++def make_block(perturb_offset: int = -1, fill: int = C_BYTE) -> bytes:
+++    """Crafted weak-checksum collision block ((+1, -2, +1) perturbation at 0..2).
+++    Because perturbations are bunched at the start, partial boundary windows
+++    falsely collide, triggering premature skips and resulting in increased literal data.
+++    """
+++    b = bytearray([fill]) * BLOCK
+++    if perturb_offset >= 0:
+++        b[perturb_offset] = fill + 1
+++        b[perturb_offset + 1] = fill - 2
+++        b[perturb_offset + 2] = fill + 1
+++    return bytes(b)
+++
+++
+++def parse_stats(out: str):
+++    m_delta = re.search(r'hash_hits=(\d+)\s+false_alarms=(\d+)', out)
+++    m_lit = re.search(r'Literal data:\s*([\d,]+)\s*bytes', out)
+++    m_match = re.search(r'Matched data:\s*([\d,]+)\s*bytes', out)
+++    if not m_delta or not m_lit or not m_match:
+++        test_fail(f"could not find deltasum/stats in rsync output:\n{out}")
+++    return (
+++        int(m_delta.group(1)),
+++        int(m_delta.group(2)),
+++        int(m_lit.group(1).replace(',', '')),
+++        int(m_match.group(1).replace(',', '')),
+++    )
+++
+++
+++block_a = make_spread_colliding_block(5)
+++block_d = make_spread_colliding_block(9)
+++
+++rmtree(FROMDIR)
+++rmtree(TODIR)
+++FROMDIR.mkdir(parents=True, exist_ok=True)
+++TODIR.mkdir(parents=True, exist_ok=True)
+++
+++# ---------------------------------------------------------------------------
+++# Case 1: Skip-boundary match preservation + CPU/bandwidth bounds
+++# ---------------------------------------------------------------------------
+++src1 = FROMDIR / 'skip_boundaries.bin'
+++dst1 = TODIR / 'skip_boundaries.bin'
+++
+++dst1_payload = (block_a * 2) + (block_d * 2) + (block_a * 14) + (block_d * 14)
+++dst1.write_bytes(dst1_payload)
+++
+++boundary_runs = [
+++    bytes([C_BYTE]) * 3,                  # < 4 misses (no skip, rolls into match)
+++    bytes([C_BYTE]) * BLOCK,              # Exact 1-block boundary
+++    bytes([C_BYTE]) * (BLOCK + 3),        # Exact landing offset of 1st skip (3 + BLOCK)
+++    bytes([C_BYTE]) * (BLOCK + 4),        # 1 byte after 1st skip landing
+++    bytes([C_BYTE]) * (2 * BLOCK + 3),    # Exact landing offset of 2nd consecutive skip
+++    bytes([C_BYTE]) * (2 * BLOCK + 6),    # 2 skips + 3-byte sub-threshold roll
+++    bytes([C_BYTE]) * (10 * BLOCK + 137), # Long flood + unaligned remainder
+++]
+++
+++src1_parts = [(block_a * 2) + (block_d * 2)]
+++for idx, run in enumerate(boundary_runs):
+++    valid_group = (block_d * 4) if (idx % 2 == 0) else (block_a * 4)
+++    src1_parts.append(run)
+++    src1_parts.append(valid_group)
+++
+++src1_payload = b''.join(src1_parts)
+++src1.write_bytes(src1_payload)
+++
+++proc1 = run_rsync('-a', '-I', '--no-whole-file', f'--block-size={BLOCK}',
+++                  '--no-compress', '--stats', '--debug=deltasum1',
+++                  f'{src1}', f'{dst1}', capture_output=True)
+++
+++hash_hits1, false_alarms1, literal1, matched1 = parse_stats(
+++    proc1.stdout + proc1.stderr
+++)
+++
+++total_valid_blocks = 4 * (1 + len(boundary_runs))  # 32 blocks = 22,528 bytes
+++expected_matched1 = total_valid_blocks * BLOCK
+++expected_literal1 = sum(len(r) for r in boundary_runs)
+++
+++if matched1 != expected_matched1 or literal1 != expected_literal1:
+++    test_fail(
+++        f"Case 1 skip boundary missed valid basis blocks: "
+++        f"matched={matched1} (expected {expected_matched1}), "
+++        f"literal={literal1} (expected {expected_literal1})"
+++    )
+++
+++MAX_EXPECTED_HITS1 = 160
+++if hash_hits1 > MAX_EXPECTED_HITS1:
+++    test_fail(
+++        f"Case 1 collision flood rolled 1 byte at a time: hash_hits={hash_hits1} "
+++        f"(expected <= {MAX_EXPECTED_HITS1})"
+++    )
+++
+++assert_same(dst1, src1, label='Case 1: collision skip-boundary transfer')
+++
+++# ---------------------------------------------------------------------------
+++# Case 2: Pure unmatched collision flood CPU bound (O(N/B) vs O(N))
+++# ---------------------------------------------------------------------------
+++src2 = FROMDIR / 'pure_flood.bin'
+++dst2 = TODIR / 'pure_flood.bin'
+++
+++N_FLOOD = 12
+++dst2.write_bytes(block_a * N_FLOOD)
+++src2.write_bytes(bytes([C_BYTE]) * (N_FLOOD * BLOCK))
+++
+++proc2 = run_rsync('-a', '-I', '--no-whole-file', f'--block-size={BLOCK}',
+++                  '--no-compress', '--stats', '--debug=deltasum1',
+++                  f'{src2}', f'{dst2}', capture_output=True)
+++
+++hash_hits2, false_alarms2, literal2, matched2 = parse_stats(
+++    proc2.stdout + proc2.stderr
+++)
+++
+++MAX_EXPECTED_HITS2 = N_FLOOD * 3
+++if hash_hits2 > MAX_EXPECTED_HITS2:
+++    test_fail(
+++        f"Case 2 pure flood rolled 1 byte at a time: hash_hits={hash_hits2} "
+++        f"(expected <= {MAX_EXPECTED_HITS2})"
+++    )
+++
+++assert_same(dst2, src2, label='Case 2: pure collision flood transfer')
+++
+++# ---------------------------------------------------------------------------
+++# Case 3: Skip-boundary match preservation under --inplace
+++# ---------------------------------------------------------------------------
+++src3 = FROMDIR / 'inplace_skip.bin'
+++dst3 = TODIR / 'inplace_skip.bin'
+++
+++dst3.write_bytes(dst1_payload)
+++src3.write_bytes(src1_payload)
+++
+++proc3 = run_rsync('-a', '-I', '--inplace', '--no-whole-file',
+++                  f'--block-size={BLOCK}', '--no-compress',
+++                  '--stats', '--debug=deltasum1',
+++                  f'{src3}', f'{dst3}', capture_output=True)
+++
+++hash_hits3, _, literal3, matched3 = parse_stats(proc3.stdout + proc3.stderr)
+++
+++if matched3 != expected_matched1 or literal3 != expected_literal1:
+++    test_fail(
+++        f"Case 3 (--inplace skip boundaries) missed valid matches: "
+++        f"matched={matched3} (expected {expected_matched1}), "
+++        f"literal={literal3} (expected {expected_literal1})"
+++    )
+++
+++if hash_hits3 > MAX_EXPECTED_HITS1:
+++    test_fail(
+++        f"Case 3 (--inplace) rolled 1 byte at a time: hash_hits={hash_hits3} "
+++        f"(expected <= {MAX_EXPECTED_HITS1})"
+++    )
+++
+++assert_same(dst3, src3, label='Case 3: --inplace collision skip-boundary transfer')
+++
+++# ---------------------------------------------------------------------------
+++# Case 4: Bunched-perturbation hazard demonstration (make_block vs spread)
+++# ---------------------------------------------------------------------------
+++# Documents that if a colliding block uses bunched perturbations (like (+1, -2, +1)
+++# at bytes 0..2), partial overlapping boundary windows falsely trigger premature
+++# skips, jumping over valid blocks and resulting in *increased literal data*
+++# (safe fallback to network transfer) while preserving 100% file integrity.
+++# Odd block sizes here should not result in more literal data.
+++src4 = FROMDIR / 'bunched_hazard.bin'
+++dst4 = TODIR / 'bunched_hazard.bin'
+++
+++# Valid block built with bunched perturbation (make_block)
+++bunched_block = make_block(0)
+++
+++dst4.write_bytes(bunched_block * 16)
+++
+++# Interleave pure C_BYTE gaps with bunched blocks
+++src4_payload = (
+++    (bunched_block * 2)
+++    + (bytes([C_BYTE]) * BLOCK)  # 1-block boundary gap
+++    + (bunched_block * 4)
+++)
+++src4.write_bytes(src4_payload)
+++
+++proc4 = run_rsync('-a', '-I', '--no-whole-file', f'--block-size={BLOCK}',
+++                  '--no-compress', '--stats', '--debug=deltasum1',
+++                  f'{src4}', f'{dst4}', capture_output=True)
+++
+++hash_hits4, _, literal4, matched4 = parse_stats(proc4.stdout + proc4.stderr)
+++
+++# Because bunched perturbations trigger premature skips, literal data is
+++# higher than the exact gap length (> 704 bytes), but file integrity holds.
+++EXPECTED_BASE_LITERAL = BLOCK + 10
+++if literal4 <= EXPECTED_BASE_LITERAL:
+++    test_fail(f"Case 4 expected bunched perturbation to cause literal data inflation, got {literal4} bytes")
+++
+++assert_same(dst4, src4, label='Case 4: bunched-perturbation hazard transfer')
+++
+++print(
+++    f"collision-skip test passed: boundary_hits={hash_hits1}, "
+++    f"flood_hits={hash_hits2}, inplace_hits={hash_hits3}, "
+++    f"bunched_literal={literal4} (exceeded {EXPECTED_BASE_LITERAL} due to premature skip)"
+++)
++diff --git a/testsuite/hashsearch-dup-chain_test.py b/testsuite/hashsearch-dup-chain_test.py
++new file mode 100644
++index 0000000..a98426f
++--- /dev/null
+++++ b/testsuite/hashsearch-dup-chain_test.py
++@@ -0,0 +1,225 @@
+++"""Regression test for duplicate-chain unlinking in hash_search() (issue #1115).
+++
+++Covers:
+++1. Forward layout (#1115): valid blocks at the beginning of the basis file
+++   sitting behind > MAX_CHAIN_LEN (1024) duplicate colliding blocks.
+++2. Multi-group interleaved layout: multiple distinct valid block types (A, D)
+++   buried behind > MAX_CHAIN_LEN duplicate colliding blocks (B, E) in the same
+++   hash bucket.
+++3. `--inplace` SUMFLG_SAME_OFFSET preservation: mutating the chain on duplicate
+++   false alarms must never let an unpinned node unlink a basis block carrying
+++   SUMFLG_SAME_OFFSET when the unpinned duplicate later gets overwritten.
+++4. `--inplace` duplicate SUMFLG_SAME_OFFSET unlinking: when > MAX_CHAIN_LEN
+++   duplicate blocks all match in-place (earning SUMFLG_SAME_OFFSET), keeping
+++   the first pinned representative must unlink the remaining pinned duplicates
+++   so valid blocks behind them are still reached and matched with bounded
+++   false_alarms.
+++"""
+++
+++import re
+++
+++from rsyncfns import (
+++    FROMDIR, TODIR, assert_same, rmtree, run_rsync, test_fail,
+++)
+++
+++BLOCK = 704
+++C_BYTE = 100
+++
+++
+++def make_block(perturb_offset: int = -1, fill: int = C_BYTE) -> bytes:
+++    b = bytearray([fill]) * BLOCK
+++    if perturb_offset >= 0:
+++        # (+1, -2, +1) preserves get_checksum1 (both s1 and s2) while
+++        # producing a distinct strong checksum.
+++        b[perturb_offset] = fill + 1
+++        b[perturb_offset + 1] = fill - 2
+++        b[perturb_offset + 2] = fill + 1
+++    return bytes(b)
+++
+++
+++def parse_stats(out: str):
+++    m_delta = re.search(r'hash_hits=(\d+)\s+false_alarms=(\d+)', out)
+++    m_lit = re.search(r'Literal data:\s*([\d,]+)\s*bytes', out)
+++    m_match = re.search(r'Matched data:\s*([\d,]+)\s*bytes', out)
+++    if not m_delta or not m_lit or not m_match:
+++        test_fail(f"could not find deltasum/stats in rsync output:\n{out}")
+++    return (
+++        int(m_delta.group(1)),
+++        int(m_delta.group(2)),
+++        int(m_lit.group(1).replace(',', '')),
+++        int(m_match.group(1).replace(',', '')),
+++    )
+++
+++
+++# Blocks A, B, D, E all share the exact same 32-bit weak checksum (sum1)
+++# but have distinct strong checksums (sum2).
+++block_a = make_block(0)
+++block_b = make_block(4)
+++block_d = make_block(8)
+++block_e = make_block(12)
+++
+++# Distinct non-colliding blocks for --inplace overwrite testing
+++block_x = make_block(-1, fill=88)
+++block_y = make_block(-1, fill=69)
+++
+++rmtree(FROMDIR)
+++rmtree(TODIR)
+++FROMDIR.mkdir(parents=True, exist_ok=True)
+++TODIR.mkdir(parents=True, exist_ok=True)
+++
+++# ---------------------------------------------------------------------------
+++# Case 1: Forward layout (#1115) -- Valid blocks behind 1,500 duplicate B blocks
+++# ---------------------------------------------------------------------------
+++src1 = FROMDIR / 'forward1115.bin'
+++dst1 = TODIR / 'forward1115.bin'
+++
+++N_HEAD = 8
+++N_DUP = 1500  # > MAX_CHAIN_LEN (1024)
+++
+++payload1 = (block_a * N_HEAD) + (block_b * N_DUP)
+++src1.write_bytes(payload1)
+++dst1.write_bytes(payload1)
+++
+++proc1 = run_rsync('-a', '-I', '--no-whole-file', f'--block-size={BLOCK}',
+++                  '--no-compress', '--stats', '--debug=deltasum1',
+++                  f'{src1}', f'{dst1}', capture_output=True)
+++
+++_, false_alarms1, literal1, matched1 = parse_stats(proc1.stdout + proc1.stderr)
+++
+++if literal1 != 0 or matched1 != len(payload1):
+++    test_fail(
+++        f"Case 1 (#1115 forward) failed: literal={literal1} (expected 0), "
+++        f"matched={matched1} (expected {len(payload1)})")
+++
+++if false_alarms1 > N_HEAD * 2:
+++    test_fail(
+++        f"Case 1 duplicate chain entries were not unlinked: "
+++        f"false_alarms={false_alarms1} (expected <= {N_HEAD * 2})")
+++
+++assert_same(dst1, src1, label='Case 1: #1115 forward layout')
+++
+++# ---------------------------------------------------------------------------
+++# Case 2: Multi-group interleaved duplicates in a single hash chain
+++# ---------------------------------------------------------------------------
+++src2 = FROMDIR / 'interleaved1115.bin'
+++dst2 = TODIR / 'interleaved1115.bin'
+++
+++# Basis chain has 4 colliding groups stacked > MAX_CHAIN_LEN deep:
+++# [600 x E] -> [4 x D] -> [600 x B] -> [4 x A]  (total chain = 1,208 > 1024)
+++dst2_payload = (block_a * 4) + (block_b * 600) + (block_d * 4) + (block_e * 600)
+++# Source requests A first, then D, then B, then E:
+++src2_payload = (block_a * 4) + (block_d * 4) + (block_b * 4) + (block_e * 4)
+++
+++dst2.write_bytes(dst2_payload)
+++src2.write_bytes(src2_payload)
+++
+++proc2 = run_rsync('-a', '-I', '--no-whole-file', f'--block-size={BLOCK}',
+++                  '--no-compress', '--stats', '--debug=deltasum1',
+++                  f'{src2}', f'{dst2}', capture_output=True)
+++
+++_, false_alarms2, literal2, matched2 = parse_stats(proc2.stdout + proc2.stderr)
+++
+++if literal2 != 0 or matched2 != len(src2_payload):
+++    test_fail(
+++        f"Case 2 (multi-group chain) failed: literal={literal2} (expected 0), "
+++        f"matched={matched2} (expected {len(src2_payload)})")
+++
+++if false_alarms2 > 64:
+++    test_fail(
+++        f"Case 2 excessive false_alarms={false_alarms2} (expected <= 64)")
+++
+++assert_same(dst2, src2, label='Case 2: multi-group duplicate unlinking')
+++
+++# ---------------------------------------------------------------------------
+++# Case 3: --inplace SUMFLG_SAME_OFFSET preservation when mutating chain
+++# ---------------------------------------------------------------------------
+++src3 = FROMDIR / 'inplace_preserve.bin'
+++dst3 = TODIR / 'inplace_preserve.bin'
+++
+++N_TAIL = 20
+++
+++# Basis has A at Block 0 (offset 0) and Block 2 (offset 2*BLOCK), plus 1,200
+++# duplicate B blocks at the end so the chain is > MAX_CHAIN_LEN:
+++# Chain order: [1200 x B] -> [Block 2: A] -> [Block 0: A]
+++dst3.write_bytes(block_a + block_y + block_a + (block_y * N_TAIL) + (block_b * 1200))
+++
+++# Source:
+++# - Block 0: A (matches Block 0 in-place -> sets SUMFLG_SAME_OFFSET on Block 0,
+++#   and unlinks the 1,199 duplicate B blocks ahead of it)
+++# - Block 1: D (collides with A & B -> walks [B -> Block 2 (A) -> Block 0 (A)];
+++#   must NOT let unpinned Block 2 unlink pinned Block 0!)
+++# - Block 2: X (overwrites Block 2 on disk, expiring Block 2 once offset > 2*BLOCK)
+++# - Blocks 3..22: 20 blocks of A (must match surviving Block 0!)
+++src3.write_bytes(block_a + block_d + block_x + (block_a * N_TAIL))
+++
+++proc3 = run_rsync('-a', '-I', '--inplace', '--no-whole-file',
+++                  f'--block-size={BLOCK}', '--no-compress',
+++                  '--stats', '--debug=deltasum1',
+++                  f'{src3}', f'{dst3}', capture_output=True)
+++
+++_, _, literal3, matched3 = parse_stats(proc3.stdout + proc3.stderr)
+++
+++expected_literal3 = 2 * BLOCK          # Only Block 1 (D) and Block 2 (X)
+++expected_matched3 = (1 + N_TAIL) * BLOCK  # Block 0 (A) + 20 trailing A blocks
+++
+++if literal3 != expected_literal3 or matched3 != expected_matched3:
+++    test_fail(
+++        f"Case 3 (--inplace SUMFLG_SAME_OFFSET preservation) failed: "
+++        f"literal={literal3} (expected {expected_literal3}), "
+++        f"matched={matched3} (expected {expected_matched3})")
+++
+++assert_same(dst3, src3, label='Case 3: --inplace SUMFLG_SAME_OFFSET preservation')
+++
+++# ---------------------------------------------------------------------------
+++# Case 4: --inplace unlinking of > MAX_CHAIN_LEN pinned SUMFLG_SAME_OFFSET dups
+++# ---------------------------------------------------------------------------
+++src4 = FROMDIR / 'inplace_pinned_dups.bin'
+++dst4 = TODIR / 'inplace_pinned_dups.bin'
+++
+++N_PINNED_DUPS = 1500  # > MAX_CHAIN_LEN (1024)
+++N_TRAIL_A = 16
+++
+++# DST: [Block 0: A] + [Blocks 1..1500: B] + [Block 1501: A]
+++# Chain starts as: [1501: A] -> [1500..1: B] -> [0: A]
+++# - At Block 0 (A): matches [1501: A] at chain head, swaps to aligned_i = 0,
+++#   setting SUMFLG_SAME_OFFSET on Block 0 (A) without walking [1500..1: B].
+++# - At Blocks 1..1500 (B): matches [1500: B], swaps to aligned_i = 1..1500,
+++#   setting SUMFLG_SAME_OFFSET on ALL 1,500 B blocks!
+++# - At Block 1501 (X): overwrites Block 1501 on disk (expiring [1501: A]).
+++# - At Blocks 1502..1517 (16 x A): [1501: A] is expired, and all 1,500 B blocks
+++#   carry SUMFLG_SAME_OFFSET. Keeping [1500: B] (last_false_flags & SUMFLG_SAME_OFFSET)
+++#   must unlink the other 1,499 pinned B blocks so [0: A] is reached and matched!
+++dst4.write_bytes(block_a + (block_b * N_PINNED_DUPS) + block_a)
+++src4.write_bytes(block_a + (block_b * N_PINNED_DUPS) + block_x + (block_a * N_TRAIL_A))
+++
+++proc4 = run_rsync('-a', '-I', '--inplace', '--no-whole-file',
+++                  f'--block-size={BLOCK}', '--no-compress',
+++                  '--stats', '--debug=deltasum1',
+++                  f'{src4}', f'{dst4}', capture_output=True)
+++
+++_, false_alarms4, literal4, matched4 = parse_stats(proc4.stdout + proc4.stderr)
+++
+++expected_literal4 = 1 * BLOCK             # Only Block 1501 (X)
+++expected_matched4 = (1 + N_PINNED_DUPS + N_TRAIL_A) * BLOCK
+++
+++if literal4 != expected_literal4 or matched4 != expected_matched4:
+++    test_fail(
+++        f"Case 4 (--inplace pinned duplicate unlinking) failed: "
+++        f"literal={literal4} (expected {expected_literal4}), "
+++        f"matched={matched4} (expected {expected_matched4})")
+++
+++# 1,500 B blocks each hit [1501: A] once (1,500), plus 16 trailing A blocks
+++# each hit [1500: B] once (16) = 1,516 false_alarms (vs > 17,000 if not unlinked).
+++MAX_EXPECTED_ALARMS4 = N_PINNED_DUPS + (N_TRAIL_A * 2)
+++if false_alarms4 > MAX_EXPECTED_ALARMS4:
+++    test_fail(
+++        f"Case 4 pinned duplicates were not unlinked: "
+++        f"false_alarms={false_alarms4} (expected <= {MAX_EXPECTED_ALARMS4})")
+++
+++assert_same(dst4, src4, label='Case 4: --inplace pinned duplicate unlinking')
+++
+++print(
+++    f"dup-chain test passed: forward_alarms={false_alarms1}, "
+++    f"interleaved_alarms={false_alarms2}, inplace_matched={matched3}, "
+++    f"pinned_dups_matched={matched4} (alarms={false_alarms4})"
+++)
++-- 
++2.35.6
+diff --git a/meta/recipes-devtools/rsync/files/CVE-2026-119741_p2.patch b/meta/recipes-devtools/rsync/files/CVE-2026-119741_p2.patch
+new file mode 100644
+index 00000000000..c6c186080ab
+--- /dev/null
++++ b/meta/recipes-devtools/rsync/files/CVE-2026-119741_p2.patch
+@@ -0,0 +1,72 @@
++From 8718cd28c542985129aa6f5375d970f3b9c86bb1 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Michael=20Me=C3=9F?= <michael@michaelmess.de>
++Date: Fri, 30 Oct 2026 07:20:29 +0100
++Subject: [PATCH] testsuite: handle locale-specific number separators (#1142)
++
++* correct some locale dependent test cases comparing decimal numbers in human readable form
++* add __pycache__ to .gitignore
++
++CVE: CVE-2026-119741
++Upstream-Status: Backport [https://github.com/RsyncProject/rsync/commit/8718cd28c542985129aa6f5375d970f3b9c86bb1]
++
++Backport Changes:
++- Omit .gitignore, output-options_test.py and
++  write-touched-blocks_test.py changes, which are unrelated to the
++  hashsearch regression tests added for CVE-2026-119741.
++
++Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
++---
++ testsuite/hashsearch-collision-skip_test.py | 8 ++++----
++ testsuite/hashsearch-dup-chain_test.py      | 8 ++++----
++ 2 files changed, 8 insertions(+), 8 deletions(-)
++
++diff --git a/testsuite/hashsearch-collision-skip_test.py b/testsuite/hashsearch-collision-skip_test.py
++index 34aa1f4..2f6192e 100644
++--- a/testsuite/hashsearch-collision-skip_test.py
+++++ b/testsuite/hashsearch-collision-skip_test.py
++@@ -55,15 +55,15 @@ def make_block(perturb_offset: int = -1, fill: int = C_BYTE) -> bytes:
++ 
++ def parse_stats(out: str):
++     m_delta = re.search(r'hash_hits=(\d+)\s+false_alarms=(\d+)', out)
++-    m_lit = re.search(r'Literal data:\s*([\d,]+)\s*bytes', out)
++-    m_match = re.search(r'Matched data:\s*([\d,]+)\s*bytes', out)
+++    m_lit = re.search(r'Literal data:\s*([\d,.]+)\s*bytes', out)
+++    m_match = re.search(r'Matched data:\s*([\d,.]+)\s*bytes', out)
++     if not m_delta or not m_lit or not m_match:
++         test_fail(f"could not find deltasum/stats in rsync output:\n{out}")
++     return (
++         int(m_delta.group(1)),
++         int(m_delta.group(2)),
++-        int(m_lit.group(1).replace(',', '')),
++-        int(m_match.group(1).replace(',', '')),
+++        int(m_lit.group(1).replace(',', '').replace('.', '')),
+++        int(m_match.group(1).replace(',', '').replace('.', '')),
++     )
++ 
++ 
++diff --git a/testsuite/hashsearch-dup-chain_test.py b/testsuite/hashsearch-dup-chain_test.py
++index a98426f..183f97e 100644
++--- a/testsuite/hashsearch-dup-chain_test.py
+++++ b/testsuite/hashsearch-dup-chain_test.py
++@@ -39,15 +39,15 @@ def make_block(perturb_offset: int = -1, fill: int = C_BYTE) -> bytes:
++ 
++ def parse_stats(out: str):
++     m_delta = re.search(r'hash_hits=(\d+)\s+false_alarms=(\d+)', out)
++-    m_lit = re.search(r'Literal data:\s*([\d,]+)\s*bytes', out)
++-    m_match = re.search(r'Matched data:\s*([\d,]+)\s*bytes', out)
+++    m_lit = re.search(r'Literal data:\s*([\d,.]+)\s*bytes', out)
+++    m_match = re.search(r'Matched data:\s*([\d,.]+)\s*bytes', out)
++     if not m_delta or not m_lit or not m_match:
++         test_fail(f"could not find deltasum/stats in rsync output:\n{out}")
++     return (
++         int(m_delta.group(1)),
++         int(m_delta.group(2)),
++-        int(m_lit.group(1).replace(',', '')),
++-        int(m_match.group(1).replace(',', '')),
+++        int(m_lit.group(1).replace(',', '').replace('.', '')),
+++        int(m_match.group(1).replace(',', '').replace('.', '')),
++     )
++ 
++ 
++-- 
++2.35.6
+diff --git a/meta/recipes-devtools/rsync/rsync_3.5.1.bb b/meta/recipes-devtools/rsync/rsync_3.5.1.bb
+index 6b121ab1a87..5743c302b01 100644
+--- a/meta/recipes-devtools/rsync/rsync_3.5.1.bb
++++ b/meta/recipes-devtools/rsync/rsync_3.5.1.bb
+@@ -15,6 +15,8 @@ SRC_URI = "https://download.samba.org/pub/${BPN}/src/${BP}.tar.gz \
+            file://makefile-no-rebuild.patch \
+            file://determism.patch \
+            file://0001-Add-missing-prototypes-to-function-declarations.patch \
++           file://CVE-2026-119741_p1.patch \
++           file://CVE-2026-119741_p2.patch \
+            "
+ SRC_URI[sha256sum] = "c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb0d63724d25c37bef"
+ 
+-- 
+2.35.6
