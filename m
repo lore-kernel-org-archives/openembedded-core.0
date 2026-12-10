@@ -1,133 +1,98 @@
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18338.1796899962225687742
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18439.1796900448856269909
  for <openembedded-core@lists.openembedded.org>;
- Thu, 10 Dec 2026 02:52:42 -0800
+ Thu, 10 Dec 2026 03:00:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=K/X7aKTZ;
- spf=pass (domain: smile.fr, ip: 209.85.221.44, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491971ac844so325399f8f.2
-        for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 02:52:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1796899960; x=1797504760; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BacU+iPpNglGU/1M11icYvfAA0QM2FTAy6VBXzNSod4=;
-        b=K/X7aKTZCFoFo/1EPHj2/4+05WHmdgS500MKlLTVhkC7vVVQ8a9KCR+PaROYg5/Cs7
-         q4SxbZdwTVe+PV30FAeA3F9ec+jesiDQnJGlj+kxD8Fwpdgktfw4uFOWDerk/0Z7npke
-         iKRDbKIw+Ikz3e/zvzAUg1/fWE91p9DWsa1IxhTncQHEpaRRuQRbqrw5AVFICn1gZfUL
-         4bG0GdJJwwbDgJaMQAkFIu1R4QfeP7cwFzD4x9nxnWnqnHs7nuVLK9H17M8ojvtv5xlR
-         mSJHeUr0k+5icwvPPBFWjQHgIoGJsFonADp7aZWspkxdbZ8i/kl2INQ+W1sQ+i5FWs6j
-         O3Lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899960; x=1797504760;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BacU+iPpNglGU/1M11icYvfAA0QM2FTAy6VBXzNSod4=;
-        b=YSh+Tvg61ZR0NK7dhdG5FgsmnmmZoDcj0NzZTTl7NxaTTBK9Pz1YH3BTufdf/GZvZO
-         PPxLM0MivR0CcLs8Jv40b/T/dxVemNyzVyCYXrlPFhQQhhjgW8FyhS4GI6XG9zURgEXZ
-         D2sAHmykQmLsoYTj3vEQx8YIsgovj0s+tWcl2lTo4mPsaKBRddrtl8E6FSqUnJQ0AOSJ
-         kZ4GRW4Yv84rvMygb+ld6IZhAGaAd8NjPqfgORu3xePntDzRED9pM9BsUUvXlkeTBuqr
-         2VLEbI3Ej+jRJRPdDAsT4fn/9xzr2LGDfltv/5O/14E0TWhe9ovgDs9wZZ2ol2KGUICu
-         k93Q==
-X-Forwarded-Encrypted: i=1; AL+hErEwhxg2r967JC0QGmz+FVhpbzvx7Bc+taWywcXdiC7sS2xRN1Ts4FmbBYbZ5D1KkXCD/rUIoc/MrL0ROn3Sk7hSoQ==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uF9VP/5l1EgUOlsX/DrOsg8Ac8l9fp7+xYMj95H/AGcFJhlNby7
-	feNH1/83G4GZVkLOCYigFO+Eu3WADAKwgsVWBWO+xJVB7OAGHSNzBvK5MB+Gi2oik2Y=
-X-Gm-Gg: AZFdTZehKyKR8XPYk3ysGNFIjCyoUGG6qtnNidpZ28C1Rgfo5r0hImEJL78FXi5ociZ
-	RKIQeldqwBQHo41f0FHeOjAHV/rFKz/E4UBjh04GAPJt4o4eFHltjHU2Xv5DIdvZnoz/gSc1xrZ
-	JeHEb+yBNZoEc9gqiCgSpcn3YPVfqhW8VP5UAPYUE/Oen3bTneg5CcCRs64xMJGPSoQPPl9JHgm
-	6gh293HBTNg8COadhCkskttW6iWkWga4YcuewC9VVCD2MP7xe1OLIO2wmMmyXrT2iEBNgyQw7pt
-	o4B3YSxLMuRoZOIW3cMTAL6SYEOxvVaI0CvkS79s/Gy0YBRyKZ3L4ZHB5CXM69rFq/GIGfFOlXx
-	mXDTtyFrL2Bi3IpVabrLVif1CQ5tQGU8FccrcrcY57JzGgdezIXtFKqM17x6L7OeMLw7pEckuok
-	yWJoKBkntGlWJbN0H5nju/xXDdPae3xWXSX2/1szIHsYH/Ilpjz/dnVPm7czxa3RfPJCurpc82i
-	C8cUB7pZ3Ieo/6UHirJ7yLIU/8hgYxBrFvuoXPwcNEaL9JvWLJ81WMwccbbV8yH3OI3+CYvsdwz
-	+ADVF50rAn7x0il0iwkDtk0VurQajazLkn8qn79BK+PE4JtrVgOW+XOjo61ErJVA4q5NVpG5qEe
-	VmHJz04aGnLDU+bly
-X-Received: by 2002:a5d:5d89:0:b0:488:7dc6:4e9 with SMTP id ffacd0b85a97d-4e04737de41mr10579919f8f.10.1796899960552;
-        Thu, 10 Dec 2026 02:52:40 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f1608sm12553245f8f.40.2026.12.10.02.52.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 02:52:40 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 11:52:39 +0100
-Message-Id: <DNGZVHL0IX4V.Q3ZBLV0433A3@smile.fr>
-Subject: Re: [OE-core][wrynose][PATCH 1/3] busybox: fix CVE-2026-38752
-From: "Yoann Congal" <yoann.congal@smile.fr>
-To: "Yoann Congal" <yoann.congal@smile.fr>, <dkelaiya@cisco.com>,
- <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.20.0
-References: <20261016065314.3923094-1-dkelaiya@cisco.com>
- <DM8WCGGVI4ZL.3I5WIFP214YLF@smile.fr>
-In-Reply-To: <DM8WCGGVI4ZL.3I5WIFP214YLF@smile.fr>
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=XrMHN9mt;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id B9FED1A1A10
+	for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:00:46 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9039D604ED;
+	Thu, 10 Dec 2026 11:00:46 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 17DE411ED26F8;
+	Thu, 10 Dec 2026 12:00:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796900442; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=IVuQmywSyLo0JpwxvRZ9W+DeHUyNAiBO7dAKT6G1nTs=;
+	b=XrMHN9mteTlWr3itiwjY6uiassS2a9rJs/VTR3BJY0DooZJf2IBoNI3RtcWcOzxxlkFfvx
+	9toPYlcR5GWwB+QwvMyENF12qWYk5Hyr50UochyRqhq8PRwHmaFUDSeVURkHmiv8mDkfmt
+	BFVX63HQ/Y1e8PcLfaXVJ7fhKUg9TmM6g+6VoQRJgT+LyYJyQzpQRveteE/PXwzxerZrDB
+	6CQmOtZHNpNypHN4/4URhj93i5VQVogQtXLvtkTLRLPPt3bq0lmHDXIpX+eRi+9fBqmfsv
+	kprso3ie+T+Zo4kafdfLpB9OAb+xkOlK1b8cGAFtMpqojIntN0gt0X+Nk+nf7Q==
+From: Antonin Godard <antonin.godard@bootlin.com>
+Date: Thu, 10 Dec 2026 12:00:08 +0100
+Subject: [PATCH] lib/oe/types: fix a docs highlighting failure
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-fix-rst-highlighting-failure-v1-1-44c19b5bc562@bootlin.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBCF4auUWTvQhBLBq4iLaZ0kIyXKJC1C6
+ d071cVbfPD4N6iswhVu3QbKq1R5F4O7dDBlKolRnmbwvQ/Oux6jfFFrwywpz7YmJWEkmRdlpPH
+ KgWgIFAewxEfZ/r/8/fF3XcYXT+1swr4fLYlyjYAAAAA=
+X-Change-ID: 20261210-fix-rst-highlighting-failure-ab7e6aa46af4
+To: openembedded-core@lists.openembedded.org
+Cc: Trevor Woerner <twoerner@gmail.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Antonin Godard <antonin.godard@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1209;
+ i=antonin.godard@bootlin.com; h=from:subject:message-id;
+ bh=qFUK7MspSw8Bh4OE5xXc1I6+n37lhyvAItYPX8WzcwY=;
+ b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrGoZVDM2m6huV77PjjuqjCphxZ54f/l8oLRS2n
+ fUfJJGKZ8GJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCaxqGVQAKCRDRgEFAKaOo
+ NqkYD/9G5mmVOxFhEhAFXzCFV8ZTcqVHCUnnXEB1OYPx4dWsTXjG51qJopMe5OoxBD2mSIVeTOY
+ AaH+yRNN9J2hpj20lWqInr1oKsXcywGRmIDX/3Izt7zWtB1mli422sP3uwizuJBMmD5cGbK6aQp
+ dlF14SE2G7cdxNO9BLnl7Pc1VpW3BYM9914CjCqBPkztayBbcfPZW8A7sKfxavZDVlhPpQ3KeKu
+ Msl9RNWvQJngjBOPlQGU0ynCxFY9id26cTpf+4zlaMajFZW3BrTyyoAKcNViXpEYR4Zfssu38sK
+ +s6qIl6eRjHxX26eD7gOEw3JVZiZwri3sRpQ0JVLDOFO+k/j++F3uukKqrs8GnkrEL/j/8Oa4oG
+ Zn2GZ2PW4hfalDd2pidd0Acc/7meJwOn4Tz2xvkGMt4cpmZhZbDxZJlXuuXyrkcYoAnKcDnkrd6
+ fgj0Fhuy8YfPTfMF+kcbUpL6BlA2zpcnjMHW8oSiQMEptfT4pxWyQYlFL0Zm46A6cv2ImhA2iud
+ B6O9n5WNIGzeiwzEy47lloVnrEoHbFLE3fhRosjBhiB4H4tlEXXNTLkHRk7unWJCr06e0vf+s7G
+ 48dQs4ite6Sy3Xuqbp0vIPf9NzGAuLbkqkpvpG3w7AoNtSxWVyi/hqTCVSXSjy/82RywCA0RqdX
+ pUWH9dVydDFlymQ==
+X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
+ fpr=8648725188DD401BB9A0D3FFD180414029A3A836
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 10:52:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252499
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 10 Dec 2026 11:00:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252500
 
-On Mon Oct 19, 2026 at 4:49 PM CEST, Yoann Congal wrote:
-> On Fri Oct 16, 2026 at 8:53 AM CEST, Darsh Kelaiya -X (dkelaiya - E INFOC=
-HIPS PRIVATE LIMITED at Cisco) via lists.openembedded.org wrote:
->> From: Darsh Kelaiya <dkelaiya@cisco.com>
->>
->> This patch applies the upstream fix shown in [1].
->> The advisory identifying the fix is referenced in [2].
->>
->> [1] https://lists.busybox.net/pipermail/busybox/2026-June/092351.html
->> [2] https://nvd.nist.gov/vuln/detail/cve-2026-38752
->>
->> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->> ---
->>  .../busybox/busybox/CVE-2026-38752.patch      | 83 +++++++++++++++++++
->>  meta/recipes-core/busybox/busybox_1.37.0.bb   |  1 +
->>  2 files changed, 84 insertions(+)
->>  create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38752.pat=
-ch
->>
->> diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-38752.patch b/me=
-ta/recipes-core/busybox/busybox/CVE-2026-38752.patch
->> new file mode 100644
->> index 00000000000..52cba2417e7
->> --- /dev/null
->> +++ b/meta/recipes-core/busybox/busybox/CVE-2026-38752.patch
->> @@ -0,0 +1,83 @@
->> +From e886726a2f0ad397666687a5fc65c4e80240f964 Mon Sep 17 00:00:00 2001
->> +From: Sanghyun Park <sanghyun.park.cnu@gmail.com>
->> +Date: Tue, 16 Jun 2026 12:16:05 +0900
->> +Subject: [PATCH] awk: fix stack overflow in evaluate()
->> +
->> +Recursive awk functions can keep re-entering evaluate() until the
->> +process stack is exhausted. Track active function-call depth and report=
- a
->> +normal awk error once the limit is reached instead of overflowing the
->> +stack.
->> +
->> +CVE: CVE-2026-38752
->> +Upstream-Status: Submitted [https://lists.busybox.net/pipermail/busybox=
-/2026-June/092351.html]
->> +
->> +Signed-off-by: Sanghyun Park <sanghyun.park.cnu@gmail.com>
->> +Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->
-> Hello,
->
-> For the whole series:
-> Those patches are needed for master and blacksail.
->
-> Also, I don't like using new "Submitted" patches in stable for maintained
-> project. I know busybox maintenance is not ideal right now but maybe we
-> should ping/help upstream to get these fixes merged?
+This code block fails to be highlighted by the BitBake lexer. The
+BitBake lexer will be introduced by the series [1] as the default
+highlight language for the Yocto Project documentation. It has some
+shortcomings still which may be fixed upstream in the future - until
+then, do not highlight this block.
 
-Hello,
+[1]: https://lore.kernel.org/r/20261210021957.659483-1-twoerner@gmail.com
 
-I will now drop this series. Please send a new submission if the above
-situation changes.
+Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+---
+ meta/lib/oe/types.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Regards,
---=20
-Yoann Congal
-Smile ECS
+diff --git a/meta/lib/oe/types.py b/meta/lib/oe/types.py
+index 7fe9e9d8a4..4b972e2d2e 100644
+--- a/meta/lib/oe/types.py
++++ b/meta/lib/oe/types.py
+@@ -87,7 +87,13 @@ def regex(value, regexflags=None):
+ 
+     The variable can then be used with :py:func:`oe.data.typed_value`.
+ 
+-    For example::
++    For example:
++
++    ..
++       Shown as text: the Pygments BitBake lexer misreads this block because of
++       the regular expression.
++
++    .. code-block:: text
+ 
+         FOO = "^foo[0-9]+$"
+         FOO[type] = "regex"
+
+---
+base-commit: da52530003a2467399bf7e15951692d2cf2c1206
+change-id: 20261210-fix-rst-highlighting-failure-ab7e6aa46af4
 
