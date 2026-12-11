@@ -1,41 +1,40 @@
-Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6574.1796970923263366394
+Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6475.1796970920451337653
  for <openembedded-core@lists.openembedded.org>;
  Thu, 10 Dec 2026 22:35:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=nfUejvPA;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=iag6xeUF;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a263d04273-7baa3c7a-f10b-4775-a4ed-e4b3ec7fe3f5-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=lTg5v+Uj;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=WVbqWR9+;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a263d0433e-3aa788f9-0e8c-454e-90d6-66a27d1f5c3a-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796970922;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=URl3fy6rmjdXiPdB/vVIJwI7Ptm8rNgmSYLmzL/8J/Y=;
-	b=nfUejvPAF3RohWPfDXqYIyji5DqR6ca4JAXpPyLdJiqgyD/jdkWj46rFqE78N8+v
-	fMk8bqeB/zpdjQCbToYN0AUtqhZyK9FgnSIOPoyer3iNCJi3pYKQvLjebPOtNrQvWQe
-	kr//f8lCPCJJwfNRODsLBBwqXbilHcYZeREdt8AA=
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=qTEKpX1xCgp+x6mPDSpbotDuB1dfrLmqZ9sS29IB2wA=;
+	b=lTg5v+UjK+jbsY9Fnh+a4dri3RRcIWNHfThB0GBQRx2FctzfwMEgc+ah34N7E4h+
+	ZxSsWj475q52znDRnpT+Rssr1FF2i5KxtGTXO11nTDuZpuDhTVnRQ0R45tLHcZW5UqR
+	JgWc+3ZHWsLcakgnZaFr4aqIWoPugDsYDjBGd+M8=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796970922;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=URl3fy6rmjdXiPdB/vVIJwI7Ptm8rNgmSYLmzL/8J/Y=;
-	b=iag6xeUFiGzYkBSOfkhZRqkTRUTPo104bYvVFejBeOzj285Eo8KZMfNx/UCJaQgA
-	5LJ45Bc3l6jtQT+rK9fvTYMBUwizFaUsawr4vKlsR35eQ8/IK5lqyoc67DkB+SeBw07
-	u1zDrmrkPbgrF/P5RLNoZiDs6NYaYjXP3PHNzQD4=
-Content-Type: multipart/mixed; boundary="===============4292881800984191987=="
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=qTEKpX1xCgp+x6mPDSpbotDuB1dfrLmqZ9sS29IB2wA=;
+	b=WVbqWR9+M/7PMK49cFTus0HhmqEgROi64ItPbdH/oSps/+xVwr8erwsEoV0Wax5R
+	VHaI4W5NP/Gf8bhmWmEzVmN3cd7kwkdDYYX829Xi0ejc+vFj2BXJN0fOmP3M92q3D/+
+	9e+d/s52Nd1/92xV76Fbr+BVPQVFrdEwOgGgVwIE=
+Content-Type: multipart/mixed; boundary="===============5114717044115542515=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Ross Burton <ross.burton@arm.com>
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] gtk-update-icon-cache-native: upgrading to 4.25.1 FAILED
-Message-ID: <010101a263d04273-7baa3c7a-f10b-4775-a4ed-e4b3ec7fe3f5-000000@us-west-2.amazonses.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] procps: upgrading to 4.0.8 SUCCEEDED
+Message-ID: <010101a263d0433e-3aa788f9-0e8c-454e-90d6-66a27d1f5c3a-000000@us-west-2.amazonses.com>
 Date: Fri, 11 Dec 2026 06:35:22 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.11-54.240.27.192
+X-SES-Outgoing: 2026.12.11-54.240.27.33
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 06:35:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252594
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 06:35:31 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252595
 
---===============4292881800984191987==
+--===============5114717044115542515==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,16 +42,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *gtk-update-icon-cache-native* to *4.25.1* has Failed(do_compile).
-
-Detailed error information:
-
-do_compile failed
-
-
+that the automatic attempt to upgrade the recipe(s) *procps* to *4.0.8* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-gtk-update-icon-cache-native-upgrade-3.24.52-4.25.1.patch
+    - apply the patch: git am 0001-procps-upgrade-4.0.7-4.0.8.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -70,599 +63,229 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From ecc8e836c8aa8d57271593876916d3511bdb8a49 Mon Sep 17 00:00:00 2001
+From de329dd57a9efa425f5fe57cfab3552377ee8ff9 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 11 Dec 2026 06:01:15 +0000
-Subject: [PATCH] gtk-update-icon-cache-native: upgrade 3.24.52 -> 4.25.1
+Date: Fri, 11 Dec 2026 05:58:45 +0000
+Subject: [PATCH] procps: upgrade 4.0.7 -> 4.0.8
 
-Overview of Changes in 4.25.1, 19-11-2026
-=========================================
-
-Overview of Changes in 4.25.0, 05-11-2026
-=========================================
-
-Overview of Changes in 4.24.1, 01-10-2026
-=========================================
-
-Overview of Changes in 4.24.0, 11-09-2026
-=========================================
-
-Overview of Changes in 4.23.4, 01-09-2026
-=========================================
-
-Overview of Changes in 4.23.3, 02-08-2026
-=========================================
-
-Overview of Changes in 4.23.2, 27-06-2026
-=========================================
-
-Overview of Changes in 4.23.1, 29-05-2026
-=========================================
-
-Overview of Changes in 4.23.0, 14-04-2026
-=========================================
-
-Overview of Changes in 4.22.0, 06-03-2026
-=========================================
-
-Overview of Changes in 4.21.6, 27-02-2026
-=========================================
-
-Overview of Changes in 4.21.5, 30-01-2026
-=========================================
-
-Overview of Changes in 4.21.4, 05-01-2026
-=========================================
-
-Overview of Changes in 4.21.3, 24-11-2025
-=========================================
-
-This is quick follow-up release to address some memory leaks and
-other issues with the new backdrop-filter functionality.
-
-Overview of Changes in 4.21.2, 20-11-2025
-=========================================
-
-Overview of Changes in 4.21.1, 29-10-2025
-=========================================
-
-  https://docs.gtk.org/gtk4/icon-format.html
-  GDK_DEBUG=session-mgmt
-
-Overview of Changes in 4.20.1, 08-09-2025
-=========================================
-
-Overview of Changes in 4.20.0, 29-08-2025
-=========================================
-
-Overview of Changes in 4.19.4, 18-08-2025
-=========================================
-
-Overview of Changes in 4.19.3, 03-08-2025
-=========================================
-
-Overview of Changes in 4.19.2, 27-06-2025
-=========================================
-
-Note: This release makes GTK rely on the Wayland text protocol
-for input method support. For compositors without that protocol,
-you can manually set GTK_IM_MODULE=simple to get back support for
-X11-style compose sequences and dead keys.
-
-   GDK_DISABLE=d3d11,d3d12,dcomp
-
-Overview of Changes in 4.19.1, 02-05-2025
-=========================================
-
-Overview of Changes in 4.19.0, 06-04-2025
-=========================================
-
-Overview of Changes in 4.18.3, 29-03-2025
-=========================================
-
-Overview of Changes in 4.18.2, 16-03-2025
-=========================================
-
-Overview of Changes in 4.18.1, 14-03-2025
-=========================================
-
-Note: This release makes the use of the Wayland color-management protocol
-opt-in, since our code is not quite ready for being used by default yet.
-To enable the color management protocol, use GDK_DEBUG=color-mgmt.
-
-Overview of Changes in 4.17.6, 04-03-2025
-=========================================
-
-Note: The buffer sizing fixes in this release are known to
-not work with fractional scales on macOS. This will hopefully
-be fixed soon. In the meantime, you can use the cairo renderer.
-
-Overview of Changes in 4.17.5, 23-02-2025
-=========================================
-
-Overview of Changes in 4.17.4, 01-02-2025
-=========================================
-
-This release introduces a new backend, which allows running
-GTK applications on Android phones. It is still considered
-experimental. Feedback and improvements are welcome!
-
-We have a ci job that produces signed apks for gtk4-demo,
-to make it easy to try this out.
-
-Overview of Changes in 4.17.3, 16-01-2025
-=========================================
-
-Overview of Changes in 4.16.2, 09-25-2024
-=========================================
-
-We believe that most of the problems reported with the new renderers
-during the 4.13 and 4.15 development cycles have been addressed by now.
-
-But the new renderers and dmabuf support are using graphics drivers
-in different ways than the old gl renderer, and trigger new driver bugs.
-Therefore, it is recommended to use the latest mesa release (24.2)
-with the new renderers.
-
-Overview of Changes in 4.11.4, 03-07-2023
-=========================================
-
-Overview of Changes in 4.9.4, 12-02-2023
-========================================
-
-Overview of Changes in 4.7.1, 12-07-2022
-========================================
-
-Overview of Changes in 4.1.1
-============================
+procps-ng-4.0.8
+---------------
 ---
- ...=> gtk-update-icon-cache-native_4.25.1.bb} | 44 +++++++++++++++++--
- 1 file changed, 40 insertions(+), 4 deletions(-)
- rename meta/recipes-gnome/gtk+/{gtk-update-icon-cache-native_3.24.52.bb => gtk-update-icon-cache-native_4.25.1.bb} (49%)
+ ...estsuite-skip-pgrep-full-process-name-match-test.patch | 4 ++--
+ .../0001-testsuite-skip-signal-based-kill-tests.patch     | 8 ++++----
+ .../procps/{procps_4.0.7.bb => procps_4.0.8.bb}           | 2 +-
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+ rename meta/recipes-extended/procps/{procps_4.0.7.bb => procps_4.0.8.bb} (99%)
 
-diff --git a/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_3.24.52.bb b/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb
-similarity index 49%
-rename from meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_3.24.52.bb
-rename to meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb
-index 276b1981e9..a0edb00548 100644
---- a/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_3.24.52.bb
-+++ b/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb
-@@ -1,3 +1,38 @@
-+# FIXME: the LIC_FILES_CHKSUM values have been updated by 'devtool upgrade'.
-+# The following is the difference between the old and the new license text.
-+# Please update the LICENSE value if needed, and summarize the changes in
-+# the commit message via 'License-Update:' tag.
-+# (example: 'License-Update: copyright years updated.')
-+#
-+# The changes:
-+#
-+# --- gtk/gtk.h
-+# +++ gtk/gtk.h
-+# @@ -22,4 +22,4 @@
-+#   * GTK+ at ftp://ftp.gtk.org/pub/gtk/.
-+#   */
-+#  
-+# -#ifndef __GTK_H__
-+# +#pragma once
-+# --- gdk/gdk.h
-+# +++ gdk/gdk.h
-+# @@ -22,4 +22,4 @@
-+#   * GTK+ at ftp://ftp.gtk.org/pub/gtk/.
-+#   */
-+#  
-+# -#ifndef __GDK_H__
-+# +#pragma once
-+# --- tests/testgtk.c
-+# +++ tests/testgtk.c
-+# @@ -1,4 +1,4 @@
-+# -/* GTK - The GIMP Toolkit
-+# +  /* GTK - The GIMP Toolkit
-+#   * Copyright (C) 1995-1997 Peter Mattis, Spencer Kimball and Josh MacDonald
-+#   *
-+#   * This library is free software; you can redistribute it and/or
-+# 
-+#
-+
- SUMMARY = "Tool to create GTK icon caches"
- HOMEPAGE = "http://www.gtk.org"
- DEPENDS = "gdk-pixbuf-native glib-2.0-native"
-@@ -8,11 +43,12 @@ DEPENDS = "gdk-pixbuf-native glib-2.0-native"
+diff --git a/meta/recipes-extended/procps/procps/0001-testsuite-skip-pgrep-full-process-name-match-test.patch b/meta/recipes-extended/procps/procps/0001-testsuite-skip-pgrep-full-process-name-match-test.patch
+index 7c2a4ea3c5..4a8f13283d 100644
+--- a/meta/recipes-extended/procps/procps/0001-testsuite-skip-pgrep-full-process-name-match-test.patch
++++ b/meta/recipes-extended/procps/procps/0001-testsuite-skip-pgrep-full-process-name-match-test.patch
+@@ -1,4 +1,4 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From e1db38409d5bd4d9e1f4ebde02fbeba45ba885bf Mon Sep 17 00:00:00 2001
+ From: Pratik Farkase <pratik.farkase@est.tech>
+ Date: Mon, 17 Aug 2026 10:00:00 +0000
+ Subject: [PATCH] testsuite: skip pgrep full process name match test
+@@ -21,7 +21,7 @@ Signed-off-by: Pratik Farkase <pratik.farkase@est.tech>
+  1 file changed, 3 insertions(+), 3 deletions(-)
  
- LICENSE = "LGPL-2.0-only AND LGPL-2.0-or-later AND LGPL-2.1-or-later"
- LIC_FILES_CHKSUM = "file://COPYING;md5=5f30f0716dfdd0d91eb439ebec522ec2 \
--                    file://gtk/gtk.h;endline=25;md5=1d8dc0fccdbfa26287a271dce88af737 \
--                    file://gdk/gdk.h;endline=25;md5=c920ce39dc88c6f06d3e7c50e08086f2 \
--                    file://tests/testgtk.c;endline=25;md5=cb732daee1d82af7a2bf953cf3cf26f1"
-+                    file://gtk/gtk.h;endline=25;md5=61900d77e8d5bc67cf15ad93de9a3490 \
-+                    file://gdk/gdk.h;endline=25;md5=a0fb26c1f6b94e66d148279e192c333f \
-+                    file://tests/testgtk.c;endline=25;md5=49d06770681b8322466b52ed19d29fb2 \
-+                    "
+ diff --git a/testsuite/pgrep.test/pgrep.exp b/testsuite/pgrep.test/pgrep.exp
+-index 54e75df..66edbaa 100644
++index df970968..0524e796 100644
+ --- a/testsuite/pgrep.test/pgrep.exp
+ +++ b/testsuite/pgrep.test/pgrep.exp
+ @@ -35,9 +35,9 @@ set test "pgrep with : delimiter"
+diff --git a/meta/recipes-extended/procps/procps/0001-testsuite-skip-signal-based-kill-tests.patch b/meta/recipes-extended/procps/procps/0001-testsuite-skip-signal-based-kill-tests.patch
+index 6d28f5c36a..46ddb7b36c 100644
+--- a/meta/recipes-extended/procps/procps/0001-testsuite-skip-signal-based-kill-tests.patch
++++ b/meta/recipes-extended/procps/procps/0001-testsuite-skip-signal-based-kill-tests.patch
+@@ -1,4 +1,4 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From 32e5bc7ef557a18343eb27686f421c64de58f833 Mon Sep 17 00:00:00 2001
+ From: Pratik Farkase <pratik.farkase@est.tech>
+ Date: Mon, 17 Aug 2026 08:00:00 +0000
+ Subject: [PATCH] testsuite: skip signal-based kill tests
+@@ -17,11 +17,11 @@ https://bugzilla.yoctoproject.org/show_bug.cgi?id=16263
+ Upstream-Status: Inappropriate [upstream ticket: https://gitlab.com/procps-ng/procps/-/issues/423]
+ Signed-off-by: Pratik Farkase <pratik.farkase@est.tech>
+ ---
+- testsuite/kill.test/kill.exp | 21 +++++++--------------
+- 1 file changed, 7 insertions(+), 14 deletions(-)
++ testsuite/kill.test/kill.exp | 24 ++++++------------------
++ 1 file changed, 6 insertions(+), 18 deletions(-)
  
--SRC_URI[archive.sha256sum] = "80931fa472a77b9a164f6740e3c0b444fac6770054632d35a7ff9d679e5e7b9f"
-+SRC_URI[archive.sha256sum] = "223e0aaa0b483e65660bbddea2b2ffb278868d954b7558cc794cd7a847b3a158"
+ diff --git a/testsuite/kill.test/kill.exp b/testsuite/kill.test/kill.exp
+-index 49bac96..30a602f 100644
++index 49bac966..30a602f5 100644
+ --- a/testsuite/kill.test/kill.exp
+ +++ b/testsuite/kill.test/kill.exp
+ @@ -45,21 +45,9 @@ set test "kill convert signal number to name with space"
+diff --git a/meta/recipes-extended/procps/procps_4.0.7.bb b/meta/recipes-extended/procps/procps_4.0.8.bb
+similarity index 99%
+rename from meta/recipes-extended/procps/procps_4.0.7.bb
+rename to meta/recipes-extended/procps/procps_4.0.8.bb
+index 9b66e78848..e1e8fd90ab 100644
+--- a/meta/recipes-extended/procps/procps_4.0.7.bb
++++ b/meta/recipes-extended/procps/procps_4.0.8.bb
+@@ -18,7 +18,7 @@ SRC_URI = "git://gitlab.com/procps-ng/procps.git;protocol=https;branch=master;ta
+            file://0001-testsuite-skip-pgrep-full-process-name-match-test.patch \
+            file://run-ptest \
+            "
+-SRCREV = "66b48a3720d46f304f0fa76f720ca925fa48d97e"
++SRCREV = "6ff6549fe68d1d1211570f0784e29a4de35b478b"
  
- GNOMEBN = "gtk"
- S = "${UNPACKDIR}/${GNOMEBN}-${PV}"
+ # Upstream has a custom autogen.sh which invokes po/update-potfiles as they
+ # don't ship a po/POTFILES.in (which is silly).  Without that file gettext
 -- 
 2.47.1
 
 
---===============4292881800984191987==
+--===============5114717044115542515==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
+Content-Disposition: attachment; filename="procps-changelog.txt"
 
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2021 targets, 42 skipped, 0 masked, 0 errors.
-Removing 1 recipes from the x86_64 sysroot...done.
-NOTE: Resolving any missing task queue dependencies
+procps-ng-4.0.8
+---------------
 
-Build Configuration:
-BB_VERSION           = "2.21.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-52b22d97b6ba4813754ca4e0dc63f05dadaf8359"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:52b22d97b6ba4813754ca4e0dc63f05dadaf8359"
-meta-yocto-bsp       
-meta-poky            = "master:b7d7bec28cbfd0de0ab3563480d2b625d21db65b"
-workspace            = "<unknown>:<unknown>"
+--===============5114717044115542515==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 67 Local 60 Mirrors 0 Missed 7 Current 214 (89% match, 97% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Setscene tasks completed
-NOTE: Running task 624 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_recipe_qa)
-NOTE: Running task 689 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_create_recipe_spdx)
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_recipe_qa: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_create_recipe_spdx: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 690 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_fetch)
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_fetch: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_fetch: Succeeded
-NOTE: Running task 691 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_unpack)
-NOTE: Running task 692 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_prepare_recipe_sysroot)
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_unpack: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_unpack: Succeeded
-NOTE: Running task 693 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_patch)
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_patch: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_patch: Succeeded
-NOTE: Running task 694 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_deploy_source_date_epoch)
-NOTE: Running task 695 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_populate_lic)
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_populate_lic: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_populate_lic: Succeeded
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: Running task 696 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_configure)
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_configure: Started
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_configure: Succeeded
-NOTE: Running task 697 of 702 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_compile)
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_compile: Started
-Log data follows:
-| DEBUG: Executing shell function do_compile
-| cc1: fatal error: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/sources/gtk-4.25.1/gtk/updateiconcache.c: No such file or directory
-| compilation terminated.
-| WARNING: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/temp/run.do_compile.568273:143 exit 1 from 'gcc -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/recipe-sysroot-native/usr/include -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/recipe-sysroot-native/usr/include -O2 -pipe -L/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/recipe-sysroot-native/usr/lib -L/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/recipe-sysroot-native/lib -Wl,--enable-new-dtags -Wl,-rpath-link,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/recipe-sysroot-native/usr/lib -Wl,-rpath-link,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-
- native/4.25.1/recipe-sysroot-native/lib -Wl,-rpath,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/recipe-sysroot-native/usr/lib -Wl,-rpath,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/recipe-sysroot-native/lib -Wl,-O1 -Wl,--allow-shlib-undefined -Wl,--dynamic-linker=/srv/pokybuild/yocto-worker/auh/build/build/tmp/sysroots-uninative/x86_64-linux/lib/ld-linux-x86-64.so.2 -pthread /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/sources/gtk-4.25.1/gtk/updateiconcache.c -o /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/gtk-update-icon-cache -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/sources/gtk-4.25.1 -DGETTEXT_PACKAGE=\"gtk30\" $(pkg-config --cflags --libs glib-2.0 gdk-pixbuf-2.0)'
-| WARNING: Backtrace (BB generated script):
-| 	#1: do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/temp/run.do_compile.568273, line 143
-| 	#2: main, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/temp/run.do_compile.568273, line 150
-NOTE: recipe gtk-update-icon-cache-native-4.25.1-r0: task do_compile: Failed
-NOTE: Tasks Summary: Attempted 697 tasks of which 687 didn't need to be rerun and 1 failed.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261211060102.txt
-You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261211060102.txt [-s server]
-NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
+packages/x86-64-v3-poky-linux/procps: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps: SRC_URI changed from "git://gitlab.com/procps-ng/procps.git;protocol=https;branch=master;tag=v4.0.7 file://sysctl.conf file://0001-testsuite-skip-signal-based-kill-tests.patch file://0001-testsuite-skip-pgrep-full-process-name-match-test.patch file://run-ptest" to "git://gitlab.com/procps-ng/procps.git;protocol=https;branch=master;tag=v4.0.8 file://sysctl.conf file://0001-testsuite-skip-signal-based-kill-tests.patch file://0001-testsuite-skip-pgrep-full-process-name-match-test.patch file://run-ptest"
+packages/x86-64-v3-poky-linux/procps/procps-dbg: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-dbg: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-dbg: FILELIST: removed "/usr/lib/.debug/libproc2.so.1.0.2", added "/usr/lib/.debug/libproc2.so.1.0.3"
+packages/x86-64-v3-poky-linux/procps/procps-dbg: PKGSIZE changed from 2804576 to 2809856 (+0%)
+packages/x86-64-v3-poky-linux/procps/procps-dev: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-dev: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-doc: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-doc: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-doc: PKGSIZE changed from 255908 to 256382 (+0%)
+packages/x86-64-v3-poky-linux/procps/procps-lib: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-lib: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-lib: FILELIST: removed "/usr/lib/libproc2.so.1.0.2", added "/usr/lib/libproc2.so.1.0.3"
+packages/x86-64-v3-poky-linux/procps/procps-locale: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-locale: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-ps: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-ps: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-ptest: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-ptest: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-ptest: FILELIST: added "/usr/lib/procps/ptest/src/pidof /usr/lib/procps/ptest/testsuite/pidof.test/pidof.exp"
+packages/x86-64-v3-poky-linux/procps/procps-ptest: PKGSIZE changed from 300624 to 303534 (+1%)
+packages/x86-64-v3-poky-linux/procps/procps-src: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-src: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-src: FILELIST: directory renamed /usr/src/debug/procps/4.0.7/src/top -> /usr/src/debug/procps/4.0.8/src/top, directory renamed /usr/src/debug/procps/4.0.7/testsuite/ps.test -> /usr/src/debug/procps/4.0.8/testsuite/ps.test, directory renamed /usr/src/debug/procps/4.0.7/src/ps -> /usr/src/debug/procps/4.0.8/src/ps, directory renamed /usr/src/debug/procps/4.0.7/local -> /usr/src/debug/procps/4.0.8/local, directory renamed /usr/src/debug/procps/4.0.7/library/include -> /usr/src/debug/procps/4.0.8/library/include, directory renamed /usr/src/debug/procps/4.0.7/src -> /usr/src/debug/procps/4.0.8/src, directory renamed /usr/src/debug/procps/4.0.7/src/tests -> /usr/src/debug/procps/4.0.8/src/tests, directory renamed /usr/src/debug/procps/4.0.7/library -> /usr/src/debug/procps/4.0.8/library, directory renamed /usr/src/debug/procps/4.0.7/library/tests -> /usr/src/debug/procps/4.0.8/library/tests
+packages/x86-64-v3-poky-linux/procps/procps-src: PKGSIZE changed from 1503090 to 1506449 (+0%)
+packages/x86-64-v3-poky-linux/procps/procps-staticdev: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-staticdev: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps-sysctl: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps-sysctl: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps: PV changed from "4.0.7" to "4.0.8"
+packages/x86-64-v3-poky-linux/procps/procps: PKGV changed from 4.0.7 [default] to 4.0.8 [default]
+packages/x86-64-v3-poky-linux/procps/procps: PKGSIZE changed from 705624 to 705656 (+0%)
+Changes to packages/x86-64-v3-poky-linux/procps (sysroot):
+  /usr/lib/libproc2.so.1 changed symlink target from libproc2.so.1.0.2 to libproc2.so.1.0.3
+  /usr/lib/libproc2.so changed symlink target from libproc2.so.1.0.2 to libproc2.so.1.0.3
+  /usr/lib/libproc2.so.1.0.2 moved to /usr/lib/libproc2.so.1.0.3
 
-Summary: 1 task failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_compile
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/temp/log.do_compile.568273
-Summary: There was 1 ERROR message, returning a non-zero exit code.
-ERROR: gtk-update-icon-cache-native-4.25.1-r0 do_compile: Execution of '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/temp/run.do_compile.568273' failed with exit code 1
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86_64-linux/gtk-update-icon-cache-native/4.25.1/temp/log.do_compile.568273
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk+/gtk-update-icon-cache-native_4.25.1.bb:do_compile) failed with exit code '1'
+--===============5114717044115542515==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
---===============4292881800984191987==
+packages/x86-64-v3-poky-linux/procps/procps-lib: FILELIST: removed "/usr/lib/libproc2.so.1.0.2", added "/usr/lib/libproc2.so.1.0.3"
+packages/x86-64-v3-poky-linux/procps/procps-ptest: FILELIST: added "/usr/lib/procps/ptest/src/pidof /usr/lib/procps/ptest/testsuite/pidof.test/pidof.exp"
+Changes to packages/x86-64-v3-poky-linux/procps (sysroot):
+  /usr/lib/libproc2.so.1 changed symlink target from libproc2.so.1.0.2 to libproc2.so.1.0.3
+  /usr/lib/libproc2.so changed symlink target from libproc2.so.1.0.2 to libproc2.so.1.0.3
+  /usr/lib/libproc2.so.1.0.2 moved to /usr/lib/libproc2.so.1.0.3
+
+--===============5114717044115542515==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-gtk-update-icon-cache-native-upgrade-3.24.52-4.25.1.patch"
+ filename="0001-procps-upgrade-4.0.7-4.0.8.patch"
 
-RnJvbSBlY2M4ZTgzNmM4YWE4ZDU3MjcxNTkzODc2OTE2ZDM1MTFiZGI4YTQ5IE1vbiBTZXAgMTcg
+RnJvbSBkZTMyOWRkNTdhOWVmYTQyNWY1ZmU1N2NmYWIzNTUyMzc3ZWU4ZmY5IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMTEgRGVjIDIwMjYgMDY6MDE6MTUgKzAwMDAKU3ViamVjdDogW1BBVENIXSBn
-dGstdXBkYXRlLWljb24tY2FjaGUtbmF0aXZlOiB1cGdyYWRlIDMuMjQuNTIgLT4gNC4yNS4xCgpP
-dmVydmlldyBvZiBDaGFuZ2VzIGluIDQuMjUuMSwgMTktMTEtMjAyNgo9PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PQoKT3ZlcnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjI1LjAs
-IDA1LTExLTIwMjYKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCk92
-ZXJ2aWV3IG9mIENoYW5nZXMgaW4gNC4yNC4xLCAwMS0xMC0yMDI2Cj09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09CgpPdmVydmlldyBvZiBDaGFuZ2VzIGluIDQuMjQuMCwg
-MTEtMDktMjAyNgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKT3Zl
-cnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjIzLjQsIDAxLTA5LTIwMjYKPT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT0KCk92ZXJ2aWV3IG9mIENoYW5nZXMgaW4gNC4yMy4zLCAw
-Mi0wOC0yMDI2Cj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpPdmVy
-dmlldyBvZiBDaGFuZ2VzIGluIDQuMjMuMiwgMjctMDYtMjAyNgo9PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PQoKT3ZlcnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjIzLjEsIDI5
-LTA1LTIwMjYKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCk92ZXJ2
-aWV3IG9mIENoYW5nZXMgaW4gNC4yMy4wLCAxNC0wNC0yMDI2Cj09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09CgpPdmVydmlldyBvZiBDaGFuZ2VzIGluIDQuMjIuMCwgMDYt
-MDMtMjAyNgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKT3ZlcnZp
-ZXcgb2YgQ2hhbmdlcyBpbiA0LjIxLjYsIDI3LTAyLTIwMjYKPT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT0KCk92ZXJ2aWV3IG9mIENoYW5nZXMgaW4gNC4yMS41LCAzMC0w
-MS0yMDI2Cj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpPdmVydmll
-dyBvZiBDaGFuZ2VzIGluIDQuMjEuNCwgMDUtMDEtMjAyNgo9PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PQoKT3ZlcnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjIxLjMsIDI0LTEx
-LTIwMjUKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KClRoaXMgaXMg
-cXVpY2sgZm9sbG93LXVwIHJlbGVhc2UgdG8gYWRkcmVzcyBzb21lIG1lbW9yeSBsZWFrcyBhbmQK
-b3RoZXIgaXNzdWVzIHdpdGggdGhlIG5ldyBiYWNrZHJvcC1maWx0ZXIgZnVuY3Rpb25hbGl0eS4K
-Ck92ZXJ2aWV3IG9mIENoYW5nZXMgaW4gNC4yMS4yLCAyMC0xMS0yMDI1Cj09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpPdmVydmlldyBvZiBDaGFuZ2VzIGluIDQuMjEu
-MSwgMjktMTAtMjAyNQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoK
-ICBodHRwczovL2RvY3MuZ3RrLm9yZy9ndGs0L2ljb24tZm9ybWF0Lmh0bWwKICBHREtfREVCVUc9
-c2Vzc2lvbi1tZ210CgpPdmVydmlldyBvZiBDaGFuZ2VzIGluIDQuMjAuMSwgMDgtMDktMjAyNQo9
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKT3ZlcnZpZXcgb2YgQ2hh
-bmdlcyBpbiA0LjIwLjAsIDI5LTA4LTIwMjUKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT0KCk92ZXJ2aWV3IG9mIENoYW5nZXMgaW4gNC4xOS40LCAxOC0wOC0yMDI1Cj09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpPdmVydmlldyBvZiBDaGFu
-Z2VzIGluIDQuMTkuMywgMDMtMDgtMjAyNQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PQoKT3ZlcnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjE5LjIsIDI3LTA2LTIwMjUKPT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCk5vdGU6IFRoaXMgcmVsZWFz
-ZSBtYWtlcyBHVEsgcmVseSBvbiB0aGUgV2F5bGFuZCB0ZXh0IHByb3RvY29sCmZvciBpbnB1dCBt
-ZXRob2Qgc3VwcG9ydC4gRm9yIGNvbXBvc2l0b3JzIHdpdGhvdXQgdGhhdCBwcm90b2NvbCwKeW91
-IGNhbiBtYW51YWxseSBzZXQgR1RLX0lNX01PRFVMRT1zaW1wbGUgdG8gZ2V0IGJhY2sgc3VwcG9y
-dCBmb3IKWDExLXN0eWxlIGNvbXBvc2Ugc2VxdWVuY2VzIGFuZCBkZWFkIGtleXMuCgogICBHREtf
-RElTQUJMRT1kM2QxMSxkM2QxMixkY29tcAoKT3ZlcnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjE5LjEs
-IDAyLTA1LTIwMjUKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCk92
-ZXJ2aWV3IG9mIENoYW5nZXMgaW4gNC4xOS4wLCAwNi0wNC0yMDI1Cj09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09CgpPdmVydmlldyBvZiBDaGFuZ2VzIGluIDQuMTguMywg
-MjktMDMtMjAyNQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKT3Zl
-cnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjE4LjIsIDE2LTAzLTIwMjUKPT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT0KCk92ZXJ2aWV3IG9mIENoYW5nZXMgaW4gNC4xOC4xLCAx
-NC0wMy0yMDI1Cj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgpOb3Rl
-OiBUaGlzIHJlbGVhc2UgbWFrZXMgdGhlIHVzZSBvZiB0aGUgV2F5bGFuZCBjb2xvci1tYW5hZ2Vt
-ZW50IHByb3RvY29sCm9wdC1pbiwgc2luY2Ugb3VyIGNvZGUgaXMgbm90IHF1aXRlIHJlYWR5IGZv
-ciBiZWluZyB1c2VkIGJ5IGRlZmF1bHQgeWV0LgpUbyBlbmFibGUgdGhlIGNvbG9yIG1hbmFnZW1l
-bnQgcHJvdG9jb2wsIHVzZSBHREtfREVCVUc9Y29sb3ItbWdtdC4KCk92ZXJ2aWV3IG9mIENoYW5n
-ZXMgaW4gNC4xNy42LCAwNC0wMy0yMDI1Cj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09CgpOb3RlOiBUaGUgYnVmZmVyIHNpemluZyBmaXhlcyBpbiB0aGlzIHJlbGVhc2Ug
-YXJlIGtub3duIHRvCm5vdCB3b3JrIHdpdGggZnJhY3Rpb25hbCBzY2FsZXMgb24gbWFjT1MuIFRo
-aXMgd2lsbCBob3BlZnVsbHkKYmUgZml4ZWQgc29vbi4gSW4gdGhlIG1lYW50aW1lLCB5b3UgY2Fu
-IHVzZSB0aGUgY2Fpcm8gcmVuZGVyZXIuCgpPdmVydmlldyBvZiBDaGFuZ2VzIGluIDQuMTcuNSwg
-MjMtMDItMjAyNQo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKT3Zl
-cnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjE3LjQsIDAxLTAyLTIwMjUKPT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT0KClRoaXMgcmVsZWFzZSBpbnRyb2R1Y2VzIGEgbmV3IGJh
-Y2tlbmQsIHdoaWNoIGFsbG93cyBydW5uaW5nCkdUSyBhcHBsaWNhdGlvbnMgb24gQW5kcm9pZCBw
-aG9uZXMuIEl0IGlzIHN0aWxsIGNvbnNpZGVyZWQKZXhwZXJpbWVudGFsLiBGZWVkYmFjayBhbmQg
-aW1wcm92ZW1lbnRzIGFyZSB3ZWxjb21lIQoKV2UgaGF2ZSBhIGNpIGpvYiB0aGF0IHByb2R1Y2Vz
-IHNpZ25lZCBhcGtzIGZvciBndGs0LWRlbW8sCnRvIG1ha2UgaXQgZWFzeSB0byB0cnkgdGhpcyBv
-dXQuCgpPdmVydmlldyBvZiBDaGFuZ2VzIGluIDQuMTcuMywgMTYtMDEtMjAyNQo9PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKT3ZlcnZpZXcgb2YgQ2hhbmdlcyBpbiA0
-LjE2LjIsIDA5LTI1LTIwMjQKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT0KCldlIGJlbGlldmUgdGhhdCBtb3N0IG9mIHRoZSBwcm9ibGVtcyByZXBvcnRlZCB3aXRoIHRo
-ZSBuZXcgcmVuZGVyZXJzCmR1cmluZyB0aGUgNC4xMyBhbmQgNC4xNSBkZXZlbG9wbWVudCBjeWNs
-ZXMgaGF2ZSBiZWVuIGFkZHJlc3NlZCBieSBub3cuCgpCdXQgdGhlIG5ldyByZW5kZXJlcnMgYW5k
-IGRtYWJ1ZiBzdXBwb3J0IGFyZSB1c2luZyBncmFwaGljcyBkcml2ZXJzCmluIGRpZmZlcmVudCB3
-YXlzIHRoYW4gdGhlIG9sZCBnbCByZW5kZXJlciwgYW5kIHRyaWdnZXIgbmV3IGRyaXZlciBidWdz
-LgpUaGVyZWZvcmUsIGl0IGlzIHJlY29tbWVuZGVkIHRvIHVzZSB0aGUgbGF0ZXN0IG1lc2EgcmVs
-ZWFzZSAoMjQuMikKd2l0aCB0aGUgbmV3IHJlbmRlcmVycy4KCk92ZXJ2aWV3IG9mIENoYW5nZXMg
-aW4gNC4xMS40LCAwMy0wNy0yMDIzCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09CgpPdmVydmlldyBvZiBDaGFuZ2VzIGluIDQuOS40LCAxMi0wMi0yMDIzCj09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCk92ZXJ2aWV3IG9mIENoYW5nZXMgaW4g
-NC43LjEsIDEyLTA3LTIwMjIKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PQoKT3ZlcnZpZXcgb2YgQ2hhbmdlcyBpbiA0LjEuMQo9PT09PT09PT09PT09PT09PT09PT09PT09
-PT09Ci0tLQogLi4uPT4gZ3RrLXVwZGF0ZS1pY29uLWNhY2hlLW5hdGl2ZV80LjI1LjEuYmJ9IHwg
-NDQgKysrKysrKysrKysrKysrKystLQogMSBmaWxlIGNoYW5nZWQsIDQwIGluc2VydGlvbnMoKyks
-IDQgZGVsZXRpb25zKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWdub21lL2d0aysve2d0ay11cGRh
-dGUtaWNvbi1jYWNoZS1uYXRpdmVfMy4yNC41Mi5iYiA9PiBndGstdXBkYXRlLWljb24tY2FjaGUt
-bmF0aXZlXzQuMjUuMS5iYn0gKDQ5JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZ25vbWUv
-Z3RrKy9ndGstdXBkYXRlLWljb24tY2FjaGUtbmF0aXZlXzMuMjQuNTIuYmIgYi9tZXRhL3JlY2lw
-ZXMtZ25vbWUvZ3RrKy9ndGstdXBkYXRlLWljb24tY2FjaGUtbmF0aXZlXzQuMjUuMS5iYgpzaW1p
-bGFyaXR5IGluZGV4IDQ5JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZ25vbWUvZ3RrKy9ndGst
-dXBkYXRlLWljb24tY2FjaGUtbmF0aXZlXzMuMjQuNTIuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBl
-cy1nbm9tZS9ndGsrL2d0ay11cGRhdGUtaWNvbi1jYWNoZS1uYXRpdmVfNC4yNS4xLmJiCmluZGV4
-IDI3NmIxOTgxZTkuLmEwZWRiMDA1NDggMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1nbm9tZS9n
-dGsrL2d0ay11cGRhdGUtaWNvbi1jYWNoZS1uYXRpdmVfMy4yNC41Mi5iYgorKysgYi9tZXRhL3Jl
-Y2lwZXMtZ25vbWUvZ3RrKy9ndGstdXBkYXRlLWljb24tY2FjaGUtbmF0aXZlXzQuMjUuMS5iYgpA
-QCAtMSwzICsxLDM4IEBACisjIEZJWE1FOiB0aGUgTElDX0ZJTEVTX0NIS1NVTSB2YWx1ZXMgaGF2
-ZSBiZWVuIHVwZGF0ZWQgYnkgJ2RldnRvb2wgdXBncmFkZScuCisjIFRoZSBmb2xsb3dpbmcgaXMg
-dGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgb2xkIGFuZCB0aGUgbmV3IGxpY2Vuc2UgdGV4dC4K
-KyMgUGxlYXNlIHVwZGF0ZSB0aGUgTElDRU5TRSB2YWx1ZSBpZiBuZWVkZWQsIGFuZCBzdW1tYXJp
-emUgdGhlIGNoYW5nZXMgaW4KKyMgdGhlIGNvbW1pdCBtZXNzYWdlIHZpYSAnTGljZW5zZS1VcGRh
-dGU6JyB0YWcuCisjIChleGFtcGxlOiAnTGljZW5zZS1VcGRhdGU6IGNvcHlyaWdodCB5ZWFycyB1
-cGRhdGVkLicpCisjCisjIFRoZSBjaGFuZ2VzOgorIworIyAtLS0gZ3RrL2d0ay5oCisjICsrKyBn
-dGsvZ3RrLmgKKyMgQEAgLTIyLDQgKzIyLDQgQEAKKyMgICAqIEdUSysgYXQgZnRwOi8vZnRwLmd0
-ay5vcmcvcHViL2d0ay8uCisjICAgKi8KKyMgIAorIyAtI2lmbmRlZiBfX0dUS19IX18KKyMgKyNw
-cmFnbWEgb25jZQorIyAtLS0gZ2RrL2dkay5oCisjICsrKyBnZGsvZ2RrLmgKKyMgQEAgLTIyLDQg
-KzIyLDQgQEAKKyMgICAqIEdUSysgYXQgZnRwOi8vZnRwLmd0ay5vcmcvcHViL2d0ay8uCisjICAg
-Ki8KKyMgIAorIyAtI2lmbmRlZiBfX0dES19IX18KKyMgKyNwcmFnbWEgb25jZQorIyAtLS0gdGVz
-dHMvdGVzdGd0ay5jCisjICsrKyB0ZXN0cy90ZXN0Z3RrLmMKKyMgQEAgLTEsNCArMSw0IEBACisj
-IC0vKiBHVEsgLSBUaGUgR0lNUCBUb29sa2l0CisjICsgIC8qIEdUSyAtIFRoZSBHSU1QIFRvb2xr
-aXQKKyMgICAqIENvcHlyaWdodCAoQykgMTk5NS0xOTk3IFBldGVyIE1hdHRpcywgU3BlbmNlciBL
-aW1iYWxsIGFuZCBKb3NoIE1hY0RvbmFsZAorIyAgICoKKyMgICAqIFRoaXMgbGlicmFyeSBpcyBm
-cmVlIHNvZnR3YXJlOyB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IKKyMgCisjCisKIFNV
-TU1BUlkgPSAiVG9vbCB0byBjcmVhdGUgR1RLIGljb24gY2FjaGVzIgogSE9NRVBBR0UgPSAiaHR0
-cDovL3d3dy5ndGsub3JnIgogREVQRU5EUyA9ICJnZGstcGl4YnVmLW5hdGl2ZSBnbGliLTIuMC1u
-YXRpdmUiCkBAIC04LDExICs0MywxMiBAQCBERVBFTkRTID0gImdkay1waXhidWYtbmF0aXZlIGds
-aWItMi4wLW5hdGl2ZSIKIAogTElDRU5TRSA9ICJMR1BMLTIuMC1vbmx5IEFORCBMR1BMLTIuMC1v
-ci1sYXRlciBBTkQgTEdQTC0yLjEtb3ItbGF0ZXIiCiBMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6
-Ly9DT1BZSU5HO21kNT01ZjMwZjA3MTZkZmRkMGQ5MWViNDM5ZWJlYzUyMmVjMiBcCi0gICAgICAg
-ICAgICAgICAgICAgIGZpbGU6Ly9ndGsvZ3RrLmg7ZW5kbGluZT0yNTttZDU9MWQ4ZGMwZmNjZGJm
-YTI2Mjg3YTI3MWRjZTg4YWY3MzcgXAotICAgICAgICAgICAgICAgICAgICBmaWxlOi8vZ2RrL2dk
-ay5oO2VuZGxpbmU9MjU7bWQ1PWM5MjBjZTM5ZGM4OGM2ZjA2ZDNlN2M1MGUwODA4NmYyIFwKLSAg
-ICAgICAgICAgICAgICAgICAgZmlsZTovL3Rlc3RzL3Rlc3RndGsuYztlbmRsaW5lPTI1O21kNT1j
-YjczMmRhZWUxZDgyYWY3YTJiZjk1M2NmM2NmMjZmMSIKKyAgICAgICAgICAgICAgICAgICAgZmls
-ZTovL2d0ay9ndGsuaDtlbmRsaW5lPTI1O21kNT02MTkwMGQ3N2U4ZDViYzY3Y2YxNWFkOTNkZTlh
-MzQ5MCBcCisgICAgICAgICAgICAgICAgICAgIGZpbGU6Ly9nZGsvZ2RrLmg7ZW5kbGluZT0yNTtt
-ZDU9YTBmYjI2YzFmNmI5NGU2NmQxNDgyNzllMTkyYzMzM2YgXAorICAgICAgICAgICAgICAgICAg
-ICBmaWxlOi8vdGVzdHMvdGVzdGd0ay5jO2VuZGxpbmU9MjU7bWQ1PTQ5ZDA2NzcwNjgxYjgzMjI0
-NjZiNTJlZDE5ZDI5ZmIyIFwKKyAgICAgICAgICAgICAgICAgICAgIgogCi1TUkNfVVJJW2FyY2hp
-dmUuc2hhMjU2c3VtXSA9ICI4MDkzMWZhNDcyYTc3YjlhMTY0ZjY3NDBlM2MwYjQ0NGZhYzY3NzAw
-NTQ2MzJkMzVhN2ZmOWQ2NzllNWU3YjlmIgorU1JDX1VSSVthcmNoaXZlLnNoYTI1NnN1bV0gPSAi
-MjIzZTBhYWEwYjQ4M2U2NTY2MGJiZGRlYTJiMmZmYjI3ODg2OGQ5NTRiNzU1OGNjNzk0Y2Q3YTg0
-N2IzYTE1OCIKIAogR05PTUVCTiA9ICJndGsiCiBTID0gIiR7VU5QQUNLRElSfS8ke0dOT01FQk59
-LSR7UFZ9IgotLSAKMi40Ny4xCgo=
+CkRhdGU6IEZyaSwgMTEgRGVjIDIwMjYgMDU6NTg6NDUgKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
+cm9jcHM6IHVwZ3JhZGUgNC4wLjcgLT4gNC4wLjgKCnByb2Nwcy1uZy00LjAuOAotLS0tLS0tLS0t
+LS0tLS0KLS0tCiAuLi5lc3RzdWl0ZS1za2lwLXBncmVwLWZ1bGwtcHJvY2Vzcy1uYW1lLW1hdGNo
+LXRlc3QucGF0Y2ggfCA0ICsrLS0KIC4uLi8wMDAxLXRlc3RzdWl0ZS1za2lwLXNpZ25hbC1iYXNl
+ZC1raWxsLXRlc3RzLnBhdGNoICAgICB8IDggKysrKy0tLS0KIC4uLi9wcm9jcHMve3Byb2Nwc180
+LjAuNy5iYiA9PiBwcm9jcHNfNC4wLjguYmJ9ICAgICAgICAgICB8IDIgKy0KIDMgZmlsZXMgY2hh
+bmdlZCwgNyBpbnNlcnRpb25zKCspLCA3IGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVjaXBl
+cy1leHRlbmRlZC9wcm9jcHMve3Byb2Nwc180LjAuNy5iYiA9PiBwcm9jcHNfNC4wLjguYmJ9ICg5
+OSUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWV4dGVuZGVkL3Byb2Nwcy9wcm9jcHMvMDAw
+MS10ZXN0c3VpdGUtc2tpcC1wZ3JlcC1mdWxsLXByb2Nlc3MtbmFtZS1tYXRjaC10ZXN0LnBhdGNo
+IGIvbWV0YS9yZWNpcGVzLWV4dGVuZGVkL3Byb2Nwcy9wcm9jcHMvMDAwMS10ZXN0c3VpdGUtc2tp
+cC1wZ3JlcC1mdWxsLXByb2Nlc3MtbmFtZS1tYXRjaC10ZXN0LnBhdGNoCmluZGV4IDdjMmE0ZWEz
+YzUuLjRhOGYxMzI4M2QgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1leHRlbmRlZC9wcm9jcHMv
+cHJvY3BzLzAwMDEtdGVzdHN1aXRlLXNraXAtcGdyZXAtZnVsbC1wcm9jZXNzLW5hbWUtbWF0Y2gt
+dGVzdC5wYXRjaAorKysgYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcHJvY3BzL3Byb2Nwcy8wMDAx
+LXRlc3RzdWl0ZS1za2lwLXBncmVwLWZ1bGwtcHJvY2Vzcy1uYW1lLW1hdGNoLXRlc3QucGF0Y2gK
+QEAgLTEsNCArMSw0IEBACi1Gcm9tIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAw
+MDAwMDAgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tIGUxZGIzODQwOWQ1YmQ0ZDllMWY0
+ZWJkZTAyZmJlYmE0NWJhODg1YmYgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCiBGcm9tOiBQcmF0
+aWsgRmFya2FzZSA8cHJhdGlrLmZhcmthc2VAZXN0LnRlY2g+CiBEYXRlOiBNb24sIDE3IEF1ZyAy
+MDI2IDEwOjAwOjAwICswMDAwCiBTdWJqZWN0OiBbUEFUQ0hdIHRlc3RzdWl0ZTogc2tpcCBwZ3Jl
+cCBmdWxsIHByb2Nlc3MgbmFtZSBtYXRjaCB0ZXN0CkBAIC0yMSw3ICsyMSw3IEBAIFNpZ25lZC1v
+ZmYtYnk6IFByYXRpayBGYXJrYXNlIDxwcmF0aWsuZmFya2FzZUBlc3QudGVjaD4KICAxIGZpbGUg
+Y2hhbmdlZCwgMyBpbnNlcnRpb25zKCspLCAzIGRlbGV0aW9ucygtKQogCiBkaWZmIC0tZ2l0IGEv
+dGVzdHN1aXRlL3BncmVwLnRlc3QvcGdyZXAuZXhwIGIvdGVzdHN1aXRlL3BncmVwLnRlc3QvcGdy
+ZXAuZXhwCi1pbmRleCA1NGU3NWRmLi42NmVkYmFhIDEwMDY0NAoraW5kZXggZGY5NzA5NjguLjA1
+MjRlNzk2IDEwMDY0NAogLS0tIGEvdGVzdHN1aXRlL3BncmVwLnRlc3QvcGdyZXAuZXhwCiArKysg
+Yi90ZXN0c3VpdGUvcGdyZXAudGVzdC9wZ3JlcC5leHAKIEBAIC0zNSw5ICszNSw5IEBAIHNldCB0
+ZXN0ICJwZ3JlcCB3aXRoIDogZGVsaW1pdGVyIgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWV4
+dGVuZGVkL3Byb2Nwcy9wcm9jcHMvMDAwMS10ZXN0c3VpdGUtc2tpcC1zaWduYWwtYmFzZWQta2ls
+bC10ZXN0cy5wYXRjaCBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9wcm9jcHMvcHJvY3BzLzAwMDEt
+dGVzdHN1aXRlLXNraXAtc2lnbmFsLWJhc2VkLWtpbGwtdGVzdHMucGF0Y2gKaW5kZXggNmQyOGY1
+YzM2YS4uNDZkZGI3YjM2YyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWV4dGVuZGVkL3Byb2Nw
+cy9wcm9jcHMvMDAwMS10ZXN0c3VpdGUtc2tpcC1zaWduYWwtYmFzZWQta2lsbC10ZXN0cy5wYXRj
+aAorKysgYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcHJvY3BzL3Byb2Nwcy8wMDAxLXRlc3RzdWl0
+ZS1za2lwLXNpZ25hbC1iYXNlZC1raWxsLXRlc3RzLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJv
+bSAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIE1vbiBTZXAgMTcgMDA6
+MDA6MDAgMjAwMQorRnJvbSAzMmU1YmM3ZWY1NTdhMTgzNDNlYjI3Njg2ZjQyMWM2NGRlNThmODMz
+IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogUHJhdGlrIEZhcmthc2UgPHByYXRpay5m
+YXJrYXNlQGVzdC50ZWNoPgogRGF0ZTogTW9uLCAxNyBBdWcgMjAyNiAwODowMDowMCArMDAwMAog
+U3ViamVjdDogW1BBVENIXSB0ZXN0c3VpdGU6IHNraXAgc2lnbmFsLWJhc2VkIGtpbGwgdGVzdHMK
+QEAgLTE3LDExICsxNywxMSBAQCBodHRwczovL2J1Z3ppbGxhLnlvY3RvcHJvamVjdC5vcmcvc2hv
+d19idWcuY2dpP2lkPTE2MjYzCiBVcHN0cmVhbS1TdGF0dXM6IEluYXBwcm9wcmlhdGUgW3Vwc3Ry
+ZWFtIHRpY2tldDogaHR0cHM6Ly9naXRsYWIuY29tL3Byb2Nwcy1uZy9wcm9jcHMvLS9pc3N1ZXMv
+NDIzXQogU2lnbmVkLW9mZi1ieTogUHJhdGlrIEZhcmthc2UgPHByYXRpay5mYXJrYXNlQGVzdC50
+ZWNoPgogLS0tCi0gdGVzdHN1aXRlL2tpbGwudGVzdC9raWxsLmV4cCB8IDIxICsrKysrKystLS0t
+LS0tLS0tLS0tLQotIDEgZmlsZSBjaGFuZ2VkLCA3IGluc2VydGlvbnMoKyksIDE0IGRlbGV0aW9u
+cygtKQorIHRlc3RzdWl0ZS9raWxsLnRlc3Qva2lsbC5leHAgfCAyNCArKysrKystLS0tLS0tLS0t
+LS0tLS0tLS0KKyAxIGZpbGUgY2hhbmdlZCwgNiBpbnNlcnRpb25zKCspLCAxOCBkZWxldGlvbnMo
+LSkKIAogZGlmZiAtLWdpdCBhL3Rlc3RzdWl0ZS9raWxsLnRlc3Qva2lsbC5leHAgYi90ZXN0c3Vp
+dGUva2lsbC50ZXN0L2tpbGwuZXhwCi1pbmRleCA0OWJhYzk2Li4zMGE2MDJmIDEwMDY0NAoraW5k
+ZXggNDliYWM5NjYuLjMwYTYwMmY1IDEwMDY0NAogLS0tIGEvdGVzdHN1aXRlL2tpbGwudGVzdC9r
+aWxsLmV4cAogKysrIGIvdGVzdHN1aXRlL2tpbGwudGVzdC9raWxsLmV4cAogQEAgLTQ1LDIxICs0
+NSw5IEBAIHNldCB0ZXN0ICJraWxsIGNvbnZlcnQgc2lnbmFsIG51bWJlciB0byBuYW1lIHdpdGgg
+c3BhY2UiCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcHJvY3BzL3Byb2Nwc180
+LjAuNy5iYiBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9wcm9jcHMvcHJvY3BzXzQuMC44LmJiCnNp
+bWlsYXJpdHkgaW5kZXggOTklCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1leHRlbmRlZC9wcm9j
+cHMvcHJvY3BzXzQuMC43LmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcHJvY3Bz
+L3Byb2Nwc180LjAuOC5iYgppbmRleCA5YjY2ZTc4ODQ4Li5lMWU4ZmQ5MGFiIDEwMDY0NAotLS0g
+YS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcHJvY3BzL3Byb2Nwc180LjAuNy5iYgorKysgYi9tZXRh
+L3JlY2lwZXMtZXh0ZW5kZWQvcHJvY3BzL3Byb2Nwc180LjAuOC5iYgpAQCAtMTgsNyArMTgsNyBA
+QCBTUkNfVVJJID0gImdpdDovL2dpdGxhYi5jb20vcHJvY3BzLW5nL3Byb2Nwcy5naXQ7cHJvdG9j
+b2w9aHR0cHM7YnJhbmNoPW1hc3Rlcjt0YQogICAgICAgICAgICBmaWxlOi8vMDAwMS10ZXN0c3Vp
+dGUtc2tpcC1wZ3JlcC1mdWxsLXByb2Nlc3MtbmFtZS1tYXRjaC10ZXN0LnBhdGNoIFwKICAgICAg
+ICAgICAgZmlsZTovL3J1bi1wdGVzdCBcCiAgICAgICAgICAgICIKLVNSQ1JFViA9ICI2NmI0OGEz
+NzIwZDQ2ZjMwNGYwZmE3NmY3MjBjYTkyNWZhNDhkOTdlIgorU1JDUkVWID0gIjZmZjY1NDlmZTY4
+ZDFkMTIxMTU3MGYwNzg0ZTI5YTRkZTM1YjQ3OGIiCiAKICMgVXBzdHJlYW0gaGFzIGEgY3VzdG9t
+IGF1dG9nZW4uc2ggd2hpY2ggaW52b2tlcyBwby91cGRhdGUtcG90ZmlsZXMgYXMgdGhleQogIyBk
+b24ndCBzaGlwIGEgcG8vUE9URklMRVMuaW4gKHdoaWNoIGlzIHNpbGx5KS4gIFdpdGhvdXQgdGhh
+dCBmaWxlIGdldHRleHQKLS0gCjIuNDcuMQoK
 
---===============4292881800984191987==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="gtk-update-icon-cache-native-changelog.txt"
-
-Overview of Changes in 4.25.1, 19-11-2026
-=========================================
-
-Overview of Changes in 4.25.0, 05-11-2026
-=========================================
-
-Overview of Changes in 4.24.1, 01-10-2026
-=========================================
-
-Overview of Changes in 4.24.0, 11-09-2026
-=========================================
-
-Overview of Changes in 4.23.4, 01-09-2026
-=========================================
-
-Overview of Changes in 4.23.3, 02-08-2026
-=========================================
-
-Overview of Changes in 4.23.2, 27-06-2026
-=========================================
-
-Overview of Changes in 4.23.1, 29-05-2026
-=========================================
-
-Overview of Changes in 4.23.0, 14-04-2026
-=========================================
-
-Overview of Changes in 4.22.0, 06-03-2026
-=========================================
-
-Overview of Changes in 4.21.6, 27-02-2026
-=========================================
-
-Overview of Changes in 4.21.5, 30-01-2026
-=========================================
-
-Overview of Changes in 4.21.4, 05-01-2026
-=========================================
-
-Overview of Changes in 4.21.3, 24-11-2025
-=========================================
-
-This is quick follow-up release to address some memory leaks and
-other issues with the new backdrop-filter functionality.
-
-Overview of Changes in 4.21.2, 20-11-2025
-=========================================
-
-Overview of Changes in 4.21.1, 29-10-2025
-=========================================
-
-  https://docs.gtk.org/gtk4/icon-format.html
-  GDK_DEBUG=session-mgmt
-
-Overview of Changes in 4.20.1, 08-09-2025
-=========================================
-
-Overview of Changes in 4.20.0, 29-08-2025
-=========================================
-
-Overview of Changes in 4.19.4, 18-08-2025
-=========================================
-
-Overview of Changes in 4.19.3, 03-08-2025
-=========================================
-
-Overview of Changes in 4.19.2, 27-06-2025
-=========================================
-
-Note: This release makes GTK rely on the Wayland text protocol
-for input method support. For compositors without that protocol,
-you can manually set GTK_IM_MODULE=simple to get back support for
-X11-style compose sequences and dead keys.
-
-   GDK_DISABLE=d3d11,d3d12,dcomp
-
-Overview of Changes in 4.19.1, 02-05-2025
-=========================================
-
-Overview of Changes in 4.19.0, 06-04-2025
-=========================================
-
-Overview of Changes in 4.18.3, 29-03-2025
-=========================================
-
-Overview of Changes in 4.18.2, 16-03-2025
-=========================================
-
-Overview of Changes in 4.18.1, 14-03-2025
-=========================================
-
-Note: This release makes the use of the Wayland color-management protocol
-opt-in, since our code is not quite ready for being used by default yet.
-To enable the color management protocol, use GDK_DEBUG=color-mgmt.
-
-Overview of Changes in 4.17.6, 04-03-2025
-=========================================
-
-Note: The buffer sizing fixes in this release are known to
-not work with fractional scales on macOS. This will hopefully
-be fixed soon. In the meantime, you can use the cairo renderer.
-
-Overview of Changes in 4.17.5, 23-02-2025
-=========================================
-
-Overview of Changes in 4.17.4, 01-02-2025
-=========================================
-
-This release introduces a new backend, which allows running
-GTK applications on Android phones. It is still considered
-experimental. Feedback and improvements are welcome!
-
-We have a ci job that produces signed apks for gtk4-demo,
-to make it easy to try this out.
-
-Overview of Changes in 4.17.3, 16-01-2025
-=========================================
-
-Overview of Changes in 4.16.2, 09-25-2024
-=========================================
-
-We believe that most of the problems reported with the new renderers
-during the 4.13 and 4.15 development cycles have been addressed by now.
-
-But the new renderers and dmabuf support are using graphics drivers
-in different ways than the old gl renderer, and trigger new driver bugs.
-Therefore, it is recommended to use the latest mesa release (24.2)
-with the new renderers.
-
-Overview of Changes in 4.11.4, 03-07-2023
-=========================================
-
-Overview of Changes in 4.9.4, 12-02-2023
-========================================
-
-Overview of Changes in 4.7.1, 12-07-2022
-========================================
-
-Overview of Changes in 4.1.1
-============================
-
---===============4292881800984191987==--
+--===============5114717044115542515==--
