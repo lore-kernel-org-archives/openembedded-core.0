@@ -1,40 +1,41 @@
-Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6575.1796970923501856124
+Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6477.1796970923584192951
  for <openembedded-core@lists.openembedded.org>;
  Thu, 10 Dec 2026 22:35:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=Zlm37Fd3;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=IgYy5abw;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a263d042b7-32ea9ec3-2d80-4474-ab73-edad9969d74e-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=su/TljN0;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Z7EmwYzT;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a263d04257-05cde7a3-3891-4478-acf1-b1bfe6b22279-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796970922;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=Yc/eN/cBvG6w8zyOHiFQj8vUNmO4HIZndbkuZsmdHNM=;
-	b=Zlm37Fd3TKciCm9shFfjiLVdQvCRprmTwIwzBMkBCg3fkoH/vWGkrVUc0wvpZpbL
-	X3W2Imxi0SvTcaVc9fjH6puObhCefJcYSdg0kFirxyYla0/dcN2P3DUH7ck87lRskAF
-	OtX34c64eF5QGZgmNF5/LWt/+rU1KQDBBx3wQMM8=
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=Hg+EoOOvYt20H99Qb5oGzESWctS7D0uauaoFATmPT0g=;
+	b=su/TljN08sRUv4jS5r4NNZ/lQVzag1yK+fg35tyjpaWDbzjNBGucNcbruMblQAMx
+	osLbrvqiH8Li37K0MLfDKYFme4GcmqOOlmaCWfTpFUZMZb0AIVzKKtfLkRwYiOHAcZ+
+	OCLYgSxQkawVxvCgrM+wSW0MJA7v+HMpY91/cG4E=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796970922;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=Yc/eN/cBvG6w8zyOHiFQj8vUNmO4HIZndbkuZsmdHNM=;
-	b=IgYy5abwEr3wXj0gx1rb8PdFBuqv8hJ8cvf4pc0q9XIa9zRPnSjaKCUyY1Hm9hgu
-	UqNahjJJi9MFHel3HftDGUNL3RQbRSNB2pYfa5oIVNsyOocU/HpH+OZXqRRVivEpTzv
-	d7GkRaEpELroVDu/9na5bekNNjLHUEMDUvtyVOUE=
-Content-Type: multipart/mixed; boundary="===============1421541955373194974=="
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=Hg+EoOOvYt20H99Qb5oGzESWctS7D0uauaoFATmPT0g=;
+	b=Z7EmwYzT5WhCF0TgkC1SpLsKUUrvHywZbXayEfnhdy9K8AdV3x5zLPlTdtU2cVQk
+	aUuHTFn5cSie9YLyQejkXmloAxg0lZngRO3H6+CfHDbxIjZ6JxQlTVWIr/X7gpBDRIb
+	UGBjRoZ+1LaaZL8ZLjuynRXYQX1CP/0D4Qyh8HLE=
+Content-Type: multipart/mixed; boundary="===============6339169209600575945=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] mpg123: upgrading to 1.34.1 SUCCEEDED
-Message-ID: <010101a263d042b7-32ea9ec3-2d80-4474-ab73-edad9969d74e-000000@us-west-2.amazonses.com>
+To: Leon Anavi <leon.anavi@konsulko.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] python3-xmltodict: upgrading to 1.1.1 SUCCEEDED
+Message-ID: <010101a263d04257-05cde7a3-3891-4478-acf1-b1bfe6b22279-000000@us-west-2.amazonses.com>
 Date: Fri, 11 Dec 2026 06:35:22 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.11-54.240.27.29
+X-SES-Outgoing: 2026.12.11-54.240.27.30
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 06:35:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252596
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252597
 
---===============1421541955373194974==
+--===============6339169209600575945==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *mpg123* to *1.34.1* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-xmltodict* to *1.1.1* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-mpg123-upgrade-1.34.0-1.34.1.patch
+    - apply the patch: git am 0001-python3-xmltodict-upgrade-1.1.0-1.1.1.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,105 +64,106 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 16a5cdf746dc5ecdc838fef09e3b252014af84bb Mon Sep 17 00:00:00 2001
+From ddb86dfc3f40944f279877f98d4f611fad55fcbc Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 11 Dec 2026 06:26:17 +0000
-Subject: [PATCH] mpg123: upgrade 1.34.0 -> 1.34.1
+Date: Fri, 11 Dec 2026 05:55:38 +0000
+Subject: [PATCH] python3-xmltodict: upgrade 1.1.0 -> 1.1.1
 
-1.34.1
-------
-- compat: build fix on win32 without unistd.h (stray define, sorry)
 ---
- .../mpg123/{mpg123_1.34.0.bb => mpg123_1.34.1.bb}               | 2 +-
+ .../{python3-xmltodict_1.1.0.bb => python3-xmltodict_1.1.1.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-multimedia/mpg123/{mpg123_1.34.0.bb => mpg123_1.34.1.bb} (96%)
+ rename meta/recipes-devtools/python/{python3-xmltodict_1.1.0.bb => python3-xmltodict_1.1.1.bb} (82%)
 
-diff --git a/meta/recipes-multimedia/mpg123/mpg123_1.34.0.bb b/meta/recipes-multimedia/mpg123/mpg123_1.34.1.bb
-similarity index 96%
-rename from meta/recipes-multimedia/mpg123/mpg123_1.34.0.bb
-rename to meta/recipes-multimedia/mpg123/mpg123_1.34.1.bb
-index f7c7e839ac..f5f977c4ed 100644
---- a/meta/recipes-multimedia/mpg123/mpg123_1.34.0.bb
-+++ b/meta/recipes-multimedia/mpg123/mpg123_1.34.1.bb
-@@ -10,7 +10,7 @@ LICENSE = "LGPL-2.1-only"
- LIC_FILES_CHKSUM = "file://COPYING;md5=e7b9c15fcfb986abb4cc5e8400a24169"
+diff --git a/meta/recipes-devtools/python/python3-xmltodict_1.1.0.bb b/meta/recipes-devtools/python/python3-xmltodict_1.1.1.bb
+similarity index 82%
+rename from meta/recipes-devtools/python/python3-xmltodict_1.1.0.bb
+rename to meta/recipes-devtools/python/python3-xmltodict_1.1.1.bb
+index 1edd154f3d..7cbcad16e5 100644
+--- a/meta/recipes-devtools/python/python3-xmltodict_1.1.0.bb
++++ b/meta/recipes-devtools/python/python3-xmltodict_1.1.1.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/martinblech/xmltodict"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=01441d50dc74476db58a41ac10cb9fa2"
  
- SRC_URI = "https://www.mpg123.de/download/${BP}.tar.bz2"
--SRC_URI[sha256sum] = "1973178986722c26d960ff706607fa409f657c06fba33b085cdf86e76a495e57"
-+SRC_URI[sha256sum] = "e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad"
+-SRC_URI[sha256sum] = "5e4286de30b4379722733b782c6e2aa9f18aa5194abef49cd2c11e7f65246a35"
++SRC_URI[sha256sum] = "3a039b00d42d599c1d558cfde30e53b803f3cb4328631b56cd2b154f86998445"
  
- UPSTREAM_CHECK_REGEX = "mpg123-(?P<pver>\d+(\.\d+)+)\.tar"
+ CVE_PRODUCT = "xmltodict:xmltodict"
  
 -- 
 2.47.1
 
 
---===============1421541955373194974==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="mpg123-changelog.txt"
-
-1.34.1
-------
-- compat: build fix on win32 without unistd.h (stray define, sorry)
-
---===============1421541955373194974==
+--===============6339169209600575945==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-mpg123-upgrade-1.34.0-1.34.1.patch"
+ filename="0001-python3-xmltodict-upgrade-1.1.0-1.1.1.patch"
 
-RnJvbSAxNmE1Y2RmNzQ2ZGM1ZWNkYzgzOGZlZjA5ZTNiMjUyMDE0YWY4NGJiIE1vbiBTZXAgMTcg
+RnJvbSBkZGI4NmRmYzNmNDA5NDRmMjc5ODc3Zjk4ZDRmNjExZmFkNTVmY2JjIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMTEgRGVjIDIwMjYgMDY6MjY6MTcgKzAwMDAKU3ViamVjdDogW1BBVENIXSBt
-cGcxMjM6IHVwZ3JhZGUgMS4zNC4wIC0+IDEuMzQuMQoKMS4zNC4xCi0tLS0tLQotIGNvbXBhdDog
-YnVpbGQgZml4IG9uIHdpbjMyIHdpdGhvdXQgdW5pc3RkLmggKHN0cmF5IGRlZmluZSwgc29ycnkp
-Ci0tLQogLi4uL21wZzEyMy97bXBnMTIzXzEuMzQuMC5iYiA9PiBtcGcxMjNfMS4zNC4xLmJifSAg
-ICAgICAgICAgICAgIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRl
-bGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvbXBnMTIzL3ttcGcxMjNf
-MS4zNC4wLmJiID0+IG1wZzEyM18xLjM0LjEuYmJ9ICg5NiUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9y
-ZWNpcGVzLW11bHRpbWVkaWEvbXBnMTIzL21wZzEyM18xLjM0LjAuYmIgYi9tZXRhL3JlY2lwZXMt
-bXVsdGltZWRpYS9tcGcxMjMvbXBnMTIzXzEuMzQuMS5iYgpzaW1pbGFyaXR5IGluZGV4IDk2JQpy
-ZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9tcGcxMjMvbXBnMTIzXzEuMzQuMC5i
-YgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvbXBnMTIzL21wZzEyM18xLjM0LjEu
-YmIKaW5kZXggZjdjN2U4MzlhYy4uZjVmOTc3YzRlZCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVz
-LW11bHRpbWVkaWEvbXBnMTIzL21wZzEyM18xLjM0LjAuYmIKKysrIGIvbWV0YS9yZWNpcGVzLW11
-bHRpbWVkaWEvbXBnMTIzL21wZzEyM18xLjM0LjEuYmIKQEAgLTEwLDcgKzEwLDcgQEAgTElDRU5T
-RSA9ICJMR1BMLTIuMS1vbmx5IgogTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vQ09QWUlORztt
-ZDU9ZTdiOWMxNWZjZmI5ODZhYmI0Y2M1ZTg0MDBhMjQxNjkiCiAKIFNSQ19VUkkgPSAiaHR0cHM6
-Ly93d3cubXBnMTIzLmRlL2Rvd25sb2FkLyR7QlB9LnRhci5iejIiCi1TUkNfVVJJW3NoYTI1NnN1
-bV0gPSAiMTk3MzE3ODk4NjcyMmMyNmQ5NjBmZjcwNjYwN2ZhNDA5ZjY1N2MwNmZiYTMzYjA4NWNk
-Zjg2ZTc2YTQ5NWU1NyIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICJlOTZmZjE5NzhhNjA1MTFmYTJl
-MjNjMDZiY2QwNTZkODFmNTdlMmExMWRlN2QzZGNiYmFjYTcxOTc1ZmNiMGFkIgogCiBVUFNUUkVB
-TV9DSEVDS19SRUdFWCA9ICJtcGcxMjMtKD9QPHB2ZXI+XGQrKFwuXGQrKSspXC50YXIiCiAKLS0g
-CjIuNDcuMQoK
+CkRhdGU6IEZyaSwgMTEgRGVjIDIwMjYgMDU6NTU6MzggKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
+eXRob24zLXhtbHRvZGljdDogdXBncmFkZSAxLjEuMCAtPiAxLjEuMQoKLS0tCiAuLi4ve3B5dGhv
+bjMteG1sdG9kaWN0XzEuMS4wLmJiID0+IHB5dGhvbjMteG1sdG9kaWN0XzEuMS4xLmJifSAgfCAy
+ICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFt
+ZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLXhtbHRvZGljdF8xLjEuMC5i
+YiA9PiBweXRob24zLXhtbHRvZGljdF8xLjEuMS5iYn0gKDgyJSkKCmRpZmYgLS1naXQgYS9tZXRh
+L3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMteG1sdG9kaWN0XzEuMS4wLmJiIGIvbWV0
+YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXhtbHRvZGljdF8xLjEuMS5iYgpzaW1p
+bGFyaXR5IGluZGV4IDgyJQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9u
+L3B5dGhvbjMteG1sdG9kaWN0XzEuMS4wLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9v
+bHMvcHl0aG9uL3B5dGhvbjMteG1sdG9kaWN0XzEuMS4xLmJiCmluZGV4IDFlZGQxNTRmM2QuLjdj
+YmNhZDE2ZTUgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9u
+My14bWx0b2RpY3RfMS4xLjAuYmIKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9w
+eXRob24zLXhtbHRvZGljdF8xLjEuMS5iYgpAQCAtMyw3ICszLDcgQEAgSE9NRVBBR0UgPSAiaHR0
+cHM6Ly9naXRodWIuY29tL21hcnRpbmJsZWNoL3htbHRvZGljdCIKIExJQ0VOU0UgPSAiTUlUIgog
+TElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRTttZDU9MDE0NDFkNTBkYzc0NDc2ZGI1
+OGE0MWFjMTBjYjlmYTIiCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICI1ZTQyODZkZTMwYjQzNzk3
+MjI3MzNiNzgyYzZlMmFhOWYxOGFhNTE5NGFiZWY0OWNkMmMxMWU3ZjY1MjQ2YTM1IgorU1JDX1VS
+SVtzaGEyNTZzdW1dID0gIjNhMDM5YjAwZDQyZDU5OWMxZDU1OGNmZGUzMGU1M2I4MDNmM2NiNDMy
+ODYzMWI1NmNkMmIxNTRmODY5OTg0NDUiCiAKIENWRV9QUk9EVUNUID0gInhtbHRvZGljdDp4bWx0
+b2RpY3QiCiAKLS0gCjIuNDcuMQoK
 
---===============1421541955373194974==
+--===============6339169209600575945==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/mpg123: PV changed from "1.34.0" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123: SRC_URI changed from "https://www.mpg123.de/download/mpg123-1.34.0.tar.bz2" to "https://www.mpg123.de/download/mpg123-1.34.1.tar.bz2"
-packages/x86-64-v3-poky-linux/mpg123: PKGV changed from 1.34.0 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dbg: PV changed from "1.34.0" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dbg: PKGV changed from 1.34.0 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dev: PV changed from "1.34.0" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-dev: PKGV changed from 1.34.0 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-doc: PV changed from "1.34.0" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-doc: PKGV changed from 1.34.0 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-locale: PV changed from "1.34.0" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-locale: PKGV changed from 1.34.0 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-src: PV changed from "1.34.0" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-src: PKGSIZE changed from 1940261 to 1940253 (-0%)
-packages/x86-64-v3-poky-linux/mpg123/mpg123-src: PKGV changed from 1.34.0 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123-src: FILELIST: directory renamed /usr/src/debug/mpg123/1.34.0/src/include -> /usr/src/debug/mpg123/1.34.1/src/include, directory renamed /usr/src/debug/mpg123/1.34.0/src -> /usr/src/debug/mpg123/1.34.1/src, directory renamed /usr/src/debug/mpg123/1.34.0/src/libmpg123 -> /usr/src/debug/mpg123/1.34.1/src/libmpg123, directory renamed /usr/src/debug/mpg123/1.34.0/src/common -> /usr/src/debug/mpg123/1.34.1/src/common, directory renamed /usr/src/debug/mpg123/1.34.0/src/libout123 -> /usr/src/debug/mpg123/1.34.1/src/libout123, directory renamed /usr/src/debug/mpg123/1.34.0/src/libsyn123 -> /usr/src/debug/mpg123/1.34.1/src/libsyn123, directory renamed /usr/src/debug/mpg123/1.34.0/src/compat -> /usr/src/debug/mpg123/1.34.1/src/compat, directory renamed /usr/src/debug/mpg123/1.34.0/src/libout123/modules -> /usr/src/debug/mpg123/1.34.1/src/libout123/modules
-packages/x86-64-v3-poky-linux/mpg123/mpg123-staticdev: PV changed from "1.34.0" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123-staticdev: PKGV changed from 1.34.0 [default] to 1.34.1 [default]
-packages/x86-64-v3-poky-linux/mpg123/mpg123: PV changed from "1.34.0" to "1.34.1"
-packages/x86-64-v3-poky-linux/mpg123/mpg123: PKGV changed from 1.34.0 [default] to 1.34.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict: SRC_URI changed from "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.1.0.tar.gz" to "https://files.pythonhosted.org/packages/source/x/xmltodict/xmltodict-1.1.1.tar.gz"
+packages/x86-64-v3-poky-linux/python3-xmltodict: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dbg: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-dev: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-doc: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-locale: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-ptest: PKGSIZE changed from 63835 to 64356 (+1%)
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-src: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict-staticdev: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PV changed from "1.1.0" to "1.1.1"
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGV changed from 1.1.0 [default] to 1.1.1 [default]
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: PKGSIZE changed from 74819 to 75227 (+1%)
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.1.1.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.1.1.dist-info
+Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
+  /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.1.1.dist-info
 
---===============1421541955373194974==--
+--===============6339169209600575945==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/python3-xmltodict/python3-xmltodict: FILELIST: directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info -> /usr/lib/python3.15/site-packages/xmltodict-1.1.1.dist-info, directory renamed /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/xmltodict-1.1.1.dist-info/licenses
+Changes to packages/x86-64-v3-poky-linux/python3-xmltodict (sysroot):
+  /usr/lib/python3.15/site-packages/xmltodict-1.1.0.dist-info moved to /usr/lib/python3.15/site-packages/xmltodict-1.1.1.dist-info
+
+--===============6339169209600575945==--
