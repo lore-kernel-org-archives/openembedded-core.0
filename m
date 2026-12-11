@@ -1,70 +1,70 @@
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.20384.1797019191090487683
+Received: from mail-vk1-f178.google.com (mail-vk1-f178.google.com [209.85.221.178])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.20423.1797019193821069850
  for <openembedded-core@lists.openembedded.org>;
- Fri, 11 Dec 2026 11:59:51 -0800
+ Fri, 11 Dec 2026 11:59:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=xaKvsV9q;
- spf=pass (domain: gmail.com, ip: 209.85.221.170, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f0390b0faeso541744e0c.0
-        for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 11:59:50 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=YkhS+Too;
+ spf=pass (domain: gmail.com, ip: 209.85.221.178, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-vk1-f178.google.com with SMTP id 71dfb90a1353d-5f0389a4086so767502e0c.1
+        for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 11:59:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797019190; x=1797623990; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797019193; x=1797623993; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nuQAAENLAo5jNx37P0YW3BjIPt3QwToQU14XMzkfSvo=;
-        b=xaKvsV9qFHsa0+jdCiu4l2NaK6XdLpDCSKQ/twNvL+vdlD8SfkgOwxQFsm0o62eSNy
-         cxTYuj5p3A+4bWjb2XfAax88f1ISD0U1jfYdHFGxJpmaTBgfCfWHc3XhhsATKjLfuiRO
-         hZM0P1h9UijiG6foZw2H6F18zcJZ2JmYLcUeabNtO09zSR0J8Nc5vUHIckZjHWavC8R7
-         h7VmHuXl/JhaGDpg9x/Ny+5ThngiBwV3KilMOwXVb9fcQ00rpHRIVAysHYpYM4uuz2yN
-         Ar5qGJLD+z0va+peaTnjqjKSAxwmhGZd2fPBLOMBlRTdBqpgQw46X0oAI7CbuKcyTnMp
-         F4lw==
+        bh=NYgFnNvNi9BvHX3Ohcyz3fzVUqqYVbkJabnq+JmLecU=;
+        b=YkhS+TooKEHYRprnAiDPv1gUESPhFSfyuoz7YsqlROk21JO2+K7yNzwcJ0BWfkekrR
+         Wx61b6rXzUVx+82PqT/Dhj1G8ZsfrVVlo9Va/AcNvQwypwVDdGfx9OYTGhl7RWupKzEb
+         Bot08tWZshXeExti8JOScZPAJj6sJTMjYKTDiFYRxc8vkbOuHUXH+O1hrHvDhnX2TCuA
+         aw/n3F2COsoHxvtsAvPTZQy+HJJt8D43rXpzvWHlNkwb4nK+HEO+QAp5VPOg8lNGbzk9
+         fZJ0hPEyS0QhUPIdvVJU0/mpwQVk2HKif5Bf4zg5Koiu/LhPousGOXlRFzLdDO6CYDOX
+         LATg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797019190; x=1797623990;
+        d=1e100.net; s=20260707; t=1797019193; x=1797623993;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nuQAAENLAo5jNx37P0YW3BjIPt3QwToQU14XMzkfSvo=;
-        b=HDC60YjnTcfYJA7rpgywTkA/aqusmurRCvpd++tk3DfOvl5CjJhP/P1Y5a/zgAXQi6
-         6/isoKwZx4qnSUBkSIfeGoJEV3j0Z1wij/GuHE4Mk+3QF+JosLXs56D5YCjrxN+VQBMQ
-         NlXIGUqdkplyrdZ+HoF8OmPwUE2xm6+e0y3YdsewtHg9kbRl6QEdWfz58YfE+zbUyBhM
-         HNYO7veY/1e1uM2JH0VFpcUR+wgAw52PYr/J+NpkC3EtuJN4Dc9Qw0JeGmGLe27kUM1l
-         LzM0Cpj/LuG45TuY0VLjdSZc20B76saqrwpyEmLcm1qcTOBNCWWYl22T15fGynXRQFHb
-         yf2A==
-X-Gm-Message-State: AB4q+uE+71vAN6tUn6mUBn2wk9MFaHRBWkt30D6yQ3h7jIGYVJN9YUip
-	VCOdg9yUZogFSltNQWH8QJK98gIPkJxXBwtEmNniocu0N5nYWol2vCeOdYSIfa/xKDA=
-X-Gm-Gg: AZFdTZejgo8Kfv7/gBJbDS6KT6ru8HS8Q9/BHH3nCi8uHG9WdIwEizasc6XeIT64x+D
-	huNB50anDLzyNaI6B1L2xOB1QfkofiqWnzyeRNFRb3uj7PJ8G01fOTzYAreTwVS+2IGaLk0pmOz
-	441L1qZGlYdB35xPhc5kl2P+QkGx8qNjBnLsMCv/GLX4yyxc5avkpd6swW2EvrcGAluslQyh9xW
-	5Ev+gUH28RFeVStvEablJiV08Nm+/2dbIOzX3Tz7zRluDnlX2lMxoYoX9d5Gi31WCR+rAmWcxaJ
-	f1gd1Bc4VIyA7UhDAtZg3k110cVFdgmwO7difhE3P0iyDiR5x9XFUm1ksxatb++Z1+QC58XJm5n
-	YRNlrCZnz4r/p2oFxR39pIPFZH1iqlu4gitxzDWdpjzmt02U+l8pFpTFGdunDaOrGtbIGPUzWVK
-	3aPNtO/hikfV4i5FU1bkZAG/1UDXyLb9y2yZcRvTzX1hIZFGTu2y6rFo6r20IJJ6HEYktkORErz
-	Kx1VdBey1xFZfxzVsX1HrFunNZwUm3co9CUUKOCmeJ2lkRRlBpP6e3oFpF1Wl1zCslLu9nStnJl
-	oI1WYPdAlbdJloKdKbYwtMSs251PynHjUmq5c8LhTUyA8+cpBRD0tmJsbPi/ejC2ic8mEGHMQ4D
-	kGRtzBQuqdOJVefbyHdB3j3t41hBg2XGwudy7VNHlKwT9yeXvpK84PfgBFOQtdqLUr534c2O546
-	cP/4QhLaIlR7fsDcdIH5BdWVNxUyQkBT9XkWg+hk+l9XS54C7enOkfQn5gWl1iIv04
-X-Received: by 2002:a05:6122:8d4:b0:5ec:e237:b17a with SMTP id 71dfb90a1353d-5f06763661dmr3779397e0c.15.1797019189005;
-        Fri, 11 Dec 2026 11:59:49 -0800 (PST)
+        bh=NYgFnNvNi9BvHX3Ohcyz3fzVUqqYVbkJabnq+JmLecU=;
+        b=agxLyBQa+hI66vM51NrQxZIZMGpOptATA7IIjinRQcwwAaQwLIjBLHkWMO+8K0/UHn
+         +zr5J59JU1CE1e0FldXcBlj55VFtfWkAIASk6zHQgXHGv3S9ZBE5UdA9c94ia1wuZbbS
+         stuDVEIGPA3Fqxv7hzSGWpgnMWRnJp14VXqbbbtR9ptlOtsS2lApXLqF+iC9SsmArQuK
+         90a5YGxM5ljDdaNlL00EYVBDJwD4vbDNotxo05KtKV5kwoAwOE0ETmqu44VshdvI76L5
+         6ZnOtzpXefMl9gcM7esWiKKDaSTXJ92SV+kLCx3qt+c7k4b+y5EUJmrir6bYwg0MSFoz
+         gpVA==
+X-Gm-Message-State: AB4q+uErLScuXVVMz/ItFJ2t/oj4VE2Tb6lae4EJ8qHFE7BMSErx5wSS
+	Ks12zhlLXWRQDh9uwEV/4Cm6kxQ9G3Z3uVnXT2Ed28ar3ZacV67z7ehbxh7Q158OWbc=
+X-Gm-Gg: AZFdTZd6Ulyhk4A0XT0kHGLv4JxsVw+jSYESZQaZT6NuyOiIwnMnSNKOutsaRmL2HDi
+	Cog4klFWRtFotOhLKzRsH+PWi9LI25EZbSpWX2RjzYZOpHPX5ZdAXwuc8VhNxWiLw0icpODsHz6
+	v/oa670ciYe0kHB0ZqLj4260xAwHdTfQ0jjwgNj8t0YeZmLe/rSe/yZv3BS+JHpw/VU/5UcmuBx
+	7aarBf42eYTcmHLI4jlQ+4l5jqrNwMqB0Rcbl62UsfkydTpsG14HxUTFprMngVkrPcxpeP/gvwU
+	dw720lOXOi82jfvhSVBNdmP4MTCp3SiBojooiMUueqLW3en9Xephm404kpBIuf4Y+x3a3awiGr+
+	cc+ax3Cm/kA9rbJCOBAmkl3osKI+KJpQioxY+bF1+OUF9JusQX1ce0g62Q/YsLd5t/2lTzLnHGl
+	gA5FEItI8XaXk1YFh9KKp2uh9Yriu8sIzObv7g77KgCwlGVrU4mIx1/bsbZiV4ph1lByD9qcRn4
+	9dESucD2tur0wLCl4lWCQ1KuLP7S1a13sJL85dLYH7lSPJwIXbfgBSqrdr7H5ZdTPAfcy/AojrH
+	andVFALv6BOZpARuuz2BCd405gLhWpdnulkMzmp8ZWEdbubz0yzDgxKmjZSfJux12m6FRs4T9bM
+	AVq0YJSLjmsNO80/mPl2vR2F9q/UK5VCTT2/V/o4el4jnSGTa3AX8QJdmRkOffBPV8WM8CpNHsV
+	1ZaaKU86c99T8ePEL1ZWvE5dgwZnrPmdLQun3TGdCXRPo=
+X-Received: by 2002:a05:6122:1b0d:b0:5f0:2897:6e96 with SMTP id 71dfb90a1353d-5f06761ed76mr3796807e0c.19.1797019191782;
+        Fri, 11 Dec 2026 11:59:51 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from bruce-XPS-8940.localdomain (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17c5e9f27sm114366e0c.8.2026.12.11.11.59.47
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f17c5e9f27sm114366e0c.8.2026.12.11.11.59.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:59:47 -0800 (PST)
+        Fri, 11 Dec 2026 11:59:50 -0800 (PST)
 From: bruce.ashfield@gmail.com
 To: richard.purdie@linuxfoundation.org
 Cc: openembedded-core@lists.openembedded.org
-Subject: [openembedded-core][PATCH 02/04] linux-yocto/6.18: update to v6.18.67
-Date: Fri, 11 Dec 2026 14:59:42 -0500
-Message-ID: <20261211195944.2875453-3-bruce.ashfield@gmail.com>
+Subject: [meta-yocto][PATCH 04/04] yocto-bsps: update to v6.18.67
+Date: Fri, 11 Dec 2026 14:59:44 -0500
+Message-ID: <20261211195944.2875453-5-bruce.ashfield@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261211195944.2875453-1-bruce.ashfield@gmail.com>
 References: <20261211195944.2875453-1-bruce.ashfield@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 19:59:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252676
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 20:00:00 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252678
 Content-Type: text/plain; charset="utf-8"
 
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
@@ -1765,106 +1765,19 @@ the following commits:
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
 ---
- .../linux/linux-yocto-rt_6.18.bb              |  6 ++---
- .../linux/linux-yocto-tiny_6.18.bb            |  6 ++---
- meta/recipes-kernel/linux/linux-yocto_6.18.bb | 24 +++++++++----------
- 3 files changed, 18 insertions(+), 18 deletions(-)
+ meta-yocto-bsp/recipes-kernel/linux/linux-yocto_6.18.bbappend | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta/recipes-kernel/linux/linux-yocto-rt_6.18.bb b/meta/recipes-kernel/linux/linux-yocto-rt_6.18.bb
-index 6a2c524204..c913940ac3 100644
---- a/meta/recipes-kernel/linux/linux-yocto-rt_6.18.bb
-+++ b/meta/recipes-kernel/linux/linux-yocto-rt_6.18.bb
-@@ -15,13 +15,13 @@ python () {
-         raise bb.parse.SkipRecipe("Set PREFERRED_PROVIDER_virtual/kernel to linux-yocto-rt to enable it")
- }
+diff --git a/meta-yocto-bsp/recipes-kernel/linux/linux-yocto_6.18.bbappend b/meta-yocto-bsp/recipes-kernel/linux/linux-yocto_6.18.bbappend
+index 9d01728..6e340d7 100644
+--- a/meta-yocto-bsp/recipes-kernel/linux/linux-yocto_6.18.bbappend
++++ b/meta-yocto-bsp/recipes-kernel/linux/linux-yocto_6.18.bbappend
+@@ -8,4 +8,4 @@ KMACHINE:genericx86 ?= "common-pc"
+ KMACHINE:genericx86-64 ?= "common-pc-64"
  
--SRCREV_machine ?= "cfe4ddee11496702805671c4053237dc6cde5a80"
--SRCREV_meta ?= "8bae3441da640a5c98bf84b470a17243840fc8ee"
-+SRCREV_machine ?= "033151ce313abe9b673cd2f4ada61bbf966e18e5"
-+SRCREV_meta ?= "b543d50d558c92a177e8c018d284711690a49d5a"
- 
- SRC_URI = "git://git.yoctoproject.org/linux-yocto.git;branch=${KBRANCH};name=machine;protocol=https \
-            git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=yocto-6.18;destsuffix=${KMETA};protocol=https"
- 
--LINUX_VERSION ?= "6.18.65"
-+LINUX_VERSION ?= "6.18.67"
- 
- LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
- 
-diff --git a/meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb b/meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb
-index b38fa54fa2..7decc61bf9 100644
---- a/meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb
-+++ b/meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb
-@@ -9,7 +9,7 @@ require recipes-kernel/linux/linux-yocto.inc
- include recipes-kernel/linux/cve-exclusion.inc
- include recipes-kernel/linux/cve-exclusion_6.18.inc
- 
--LINUX_VERSION ?= "6.18.65"
-+LINUX_VERSION ?= "6.18.67"
- LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
- 
- DEPENDS += "${@bb.utils.contains('ARCH', 'x86', 'elfutils-native', '', d)}"
-@@ -18,8 +18,8 @@ DEPENDS += "openssl-native util-linux-native"
- KMETA = "kernel-meta"
- KCONF_BSP_AUDIT_LEVEL = "2"
- 
--SRCREV_machine ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
--SRCREV_meta ?= "8bae3441da640a5c98bf84b470a17243840fc8ee"
-+SRCREV_machine ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
-+SRCREV_meta ?= "b543d50d558c92a177e8c018d284711690a49d5a"
- 
- PV = "${LINUX_VERSION}+git"
- 
-diff --git a/meta/recipes-kernel/linux/linux-yocto_6.18.bb b/meta/recipes-kernel/linux/linux-yocto_6.18.bb
-index 65ff8c1bca..80d59edaf2 100644
---- a/meta/recipes-kernel/linux/linux-yocto_6.18.bb
-+++ b/meta/recipes-kernel/linux/linux-yocto_6.18.bb
-@@ -17,25 +17,25 @@ KBRANCH:qemux86-64 ?= "v6.18/standard/base"
- KBRANCH:qemuloongarch64  ?= "v6.18/standard/base"
- KBRANCH:qemumips64 ?= "v6.18/standard/mti-malta"
- 
--SRCREV_machine:qemuarm ?= "686646306d57bc71775d237ed8ea9b4ed83d00e9"
--SRCREV_machine:qemuarm64 ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
--SRCREV_machine:qemuloongarch64 ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
-+SRCREV_machine:qemuarm ?= "736806e9e550603b153cfe5dec9cb43e2a463f5b"
-+SRCREV_machine:qemuarm64 ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
-+SRCREV_machine:qemuloongarch64 ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
- SRCREV_machine:qemumips ?= "62ea92a539f58803a222be98b81118403074206e"
--SRCREV_machine:qemuppc ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
--SRCREV_machine:qemuriscv64 ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
--SRCREV_machine:qemuriscv32 ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
--SRCREV_machine:qemux86 ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
--SRCREV_machine:qemux86-64 ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
-+SRCREV_machine:qemuppc ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
-+SRCREV_machine:qemuriscv64 ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
-+SRCREV_machine:qemuriscv32 ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
-+SRCREV_machine:qemux86 ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
-+SRCREV_machine:qemux86-64 ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
- SRCREV_machine:qemumips64 ?= "9fb4ff0187c85426f21fd40d4c61b742800f65c4"
--SRCREV_machine ?= "e280c895274949f8e71b2fb1b738158597e1bfb7"
--SRCREV_meta ?= "8bae3441da640a5c98bf84b470a17243840fc8ee"
-+SRCREV_machine ?= "ff53f64fb1121a108c81bb88d47300c9cc933f48"
-+SRCREV_meta ?= "b543d50d558c92a177e8c018d284711690a49d5a"
- 
- # set your preferred provider of linux-yocto to 'linux-yocto-upstream', and you'll
- # get the <version>/base branch, which is pure upstream -stable, and the same
- # meta SRCREV as the linux-yocto-standard builds. Select your version using the
- # normal PREFERRED_VERSION settings.
- BBCLASSEXTEND = "devupstream:target"
--SRCREV_machine:class-devupstream ?= "4700e3adf3b24b39dd4929e9c6d62811ba3ccea8"
-+SRCREV_machine:class-devupstream ?= "18432203ad73e7a43af5a25973d8c8f0746a8121"
- PN:class-devupstream = "linux-yocto-upstream"
- KBRANCH:class-devupstream = "v6.18/base"
- 
-@@ -43,7 +43,7 @@ SRC_URI = "git://git.yoctoproject.org/linux-yocto.git;name=machine;branch=${KBRA
-            git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=yocto-6.18;destsuffix=${KMETA};protocol=https"
- 
- LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
--LINUX_VERSION ?= "6.18.65"
-+LINUX_VERSION ?= "6.18.67"
- 
- PV = "${LINUX_VERSION}+git"
- 
+ KBRANCH:genericarm64 ?= "v6.18/standard/genericarm64"
+-SRCREV_machine:genericarm64 ?= "c4fb83fc62161263d34646f9fc0aa00e96c30f9b"
++SRCREV_machine:genericarm64 ?= "5cf81dd57f5240d2957ca955953163583f93f8ef"
 -- 
 2.43.0
 
