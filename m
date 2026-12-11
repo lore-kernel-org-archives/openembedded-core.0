@@ -1,40 +1,40 @@
-Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6576.1796970923756259064
+Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6478.1796970924305076612
  for <openembedded-core@lists.openembedded.org>;
  Thu, 10 Dec 2026 22:35:24 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=NyhWuX9u;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=LLDlO2jq;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a263d044aa-f45bd347-118d-443a-a991-c9f6a69876ef-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=dUKF/6YK;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=4PrRmsoO;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a263d04574-890e5c3c-6ca1-473c-beb1-edd6add5c9cf-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1796970923;
 	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=Sga/OTalpnBuzW+YRp2pxA5xSkBsxDRa+LXC/n3157U=;
-	b=NyhWuX9uyouOE3Gis0AovkMGZDKUkwxjUPI7PPLkN+g5W3fZmxoQmg8e9st4UJ3F
-	4z+jA8lORqtuYvEk9uwWnIiuVCAsLWPaF4wBpif/vM4oX6QoAVKKJOx0rCN6OIIanKJ
-	TXqdL2XzQGptXiX5vuCfuGZ3TlsLrjvCQQgHyvMs=
+	bh=aY3NR55yZy62I/4uLwwwGe+VTgaytlXC/522zEcrG9M=;
+	b=dUKF/6YKrACaA6Y74BeaxsXCDMK7mBLuI6DKgxBrDdduanJZ47m4wsNivAL7y1Hi
+	eE5JZLp9cm+YtUcLurX444IQJ905YAk+dlZ9TzCkTyKgT6gKTA8nIgVFIaMQVXVx8xJ
+	Pk276Yvx5qygl/4KlN+aJhhteDkXsJTYckS6rk68=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796970923;
 	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=Sga/OTalpnBuzW+YRp2pxA5xSkBsxDRa+LXC/n3157U=;
-	b=LLDlO2jqjmzZeRKXgqJ4nh8UuTUhJr8E6cAOdSDYtUKWqt8RmmgeiwCUOUmGS5KQ
-	OtfkvHPGaQ6uXlmPMwV7mjFV8RHhNyixS9kY5oIMRShuZR3/dRi34eN10xsvTuY8AAg
-	APes06XWNbWzjri79H0SjjSCT62fmGv+N8nhHMXA=
-Content-Type: multipart/mixed; boundary="===============5622227518728797958=="
+	bh=aY3NR55yZy62I/4uLwwwGe+VTgaytlXC/522zEcrG9M=;
+	b=4PrRmsoOmVJItfTy8VbwtgyTkO4wQgjmI3Xxb76wAu9MkhSMKYPOoJFR+L1oYBcT
+	JT2nNXoGXONB1NqcPUPKLE3S4HgWP6HNCxVcB+3PANPRR1tWyfdJPxfdDH23zREFyhj
+	mU1X0dV/VTUszgHlx2kqANplkzvbj2RB3DjQpI14=
+Content-Type: multipart/mixed; boundary="===============3783009272202600390=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
 To: openembedded-core@lists.openembedded.org
-Subject: [AUH] gstreamer1.0-libav: upgrading to 1.28.10 SUCCEEDED
-Message-ID: <010101a263d044aa-f45bd347-118d-443a-a991-c9f6a69876ef-000000@us-west-2.amazonses.com>
+Subject: [AUH] gstreamer1.0: upgrading to 1.28.10 SUCCEEDED
+Message-ID: <010101a263d04574-890e5c3c-6ca1-473c-beb1-edd6add5c9cf-000000@us-west-2.amazonses.com>
 Date: Fri, 11 Dec 2026 06:35:23 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.11-54.240.27.45
+X-SES-Outgoing: 2026.12.11-54.240.27.33
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 06:35:32 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252602
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 06:35:33 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252604
 
---===============5622227518728797958==
+--===============3783009272202600390==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +42,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *gstreamer1.0-libav* to *1.28.10* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *gstreamer1.0* to *1.28.10* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-gstreamer1.0-libav-upgrade-1.28.9-1.28.10.patch
+    - apply the patch: git am 0001-gstreamer1.0-upgrade-1.28.9-1.28.10.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,41 +63,193 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From eaed662d41bc6d25dc27108bc643566b1343c568 Mon Sep 17 00:00:00 2001
+From 4209570d0db34bdb1289bdf7b8a14392e4ec5c55 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 11 Dec 2026 06:15:25 +0000
-Subject: [PATCH] gstreamer1.0-libav: upgrade 1.28.9 -> 1.28.10
+Date: Fri, 11 Dec 2026 06:23:14 +0000
+Subject: [PATCH] gstreamer1.0: upgrade 1.28.9 -> 1.28.10
 
 ---
- ...treamer1.0-libav_1.28.9.bb => gstreamer1.0-libav_1.28.10.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-multimedia/gstreamer/{gstreamer1.0-libav_1.28.9.bb => gstreamer1.0-libav_1.28.10.bb} (91%)
+ .../0001-tests-respect-the-idententaion-used-in-meson.patch   | 2 +-
+ .../0002-tests-add-support-for-install-the-tests.patch        | 4 ++--
+ .../0003-tests-use-a-dictionaries-for-environment.patch       | 2 +-
+ ...4-tests-add-helper-script-to-run-the-installed_tests.patch | 2 +-
+ .../{gstreamer1.0_1.28.9.bb => gstreamer1.0_1.28.10.bb}       | 2 +-
+ 5 files changed, 6 insertions(+), 6 deletions(-)
+ rename meta/recipes-multimedia/gstreamer/{gstreamer1.0_1.28.9.bb => gstreamer1.0_1.28.10.bb} (97%)
 
-diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0-libav_1.28.9.bb b/meta/recipes-multimedia/gstreamer/gstreamer1.0-libav_1.28.10.bb
-similarity index 91%
-rename from meta/recipes-multimedia/gstreamer/gstreamer1.0-libav_1.28.9.bb
-rename to meta/recipes-multimedia/gstreamer/gstreamer1.0-libav_1.28.10.bb
-index bc4394acd4..b2cbf3a665 100644
---- a/meta/recipes-multimedia/gstreamer/gstreamer1.0-libav_1.28.9.bb
-+++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0-libav_1.28.10.bb
-@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=69333daa044cb77e486cc36129f7a770 \
-                     "
+diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0/0001-tests-respect-the-idententaion-used-in-meson.patch b/meta/recipes-multimedia/gstreamer/gstreamer1.0/0001-tests-respect-the-idententaion-used-in-meson.patch
+index 211dcdc505..af28867b42 100644
+--- a/meta/recipes-multimedia/gstreamer/gstreamer1.0/0001-tests-respect-the-idententaion-used-in-meson.patch
++++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0/0001-tests-respect-the-idententaion-used-in-meson.patch
+@@ -1,4 +1,4 @@
+-From 3866886ce146491529ca290477c3edb9eab0add2 Mon Sep 17 00:00:00 2001
++From 95d5f6379c107cffe5d617ba12f75493f7cf5b2b Mon Sep 17 00:00:00 2001
+ From: Jose Quaresma <quaresma.jose@gmail.com>
+ Date: Sun, 11 Apr 2021 19:48:13 +0100
+ Subject: [PATCH] tests: respect the idententaion used in meson
+diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0/0002-tests-add-support-for-install-the-tests.patch b/meta/recipes-multimedia/gstreamer/gstreamer1.0/0002-tests-add-support-for-install-the-tests.patch
+index af5adbd733..0e831ed32e 100644
+--- a/meta/recipes-multimedia/gstreamer/gstreamer1.0/0002-tests-add-support-for-install-the-tests.patch
++++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0/0002-tests-add-support-for-install-the-tests.patch
+@@ -1,4 +1,4 @@
+-From 633e0fdf280427c03df201df92d845e4046f4f9e Mon Sep 17 00:00:00 2001
++From 3e5787afd28e2ab356af66d11da914f8a71841ba Mon Sep 17 00:00:00 2001
+ From: Jose Quaresma <quaresma.jose@gmail.com>
+ Date: Sun, 11 Apr 2021 19:48:13 +0100
+ Subject: [PATCH] tests: add support for install the tests
+@@ -19,7 +19,7 @@ Signed-off-by: Jose Quaresma <quaresma.jose@gmail.com>
+  create mode 100644 tests/check/template.test.in
  
- SRC_URI = "https://gstreamer.freedesktop.org/src/gst-libav/gst-libav-${PV}.tar.xz"
--SRC_URI[sha256sum] = "4b3df21fa70972a80891d2298cf32c14a62c3db4483d545c7ac018230399186b"
-+SRC_URI[sha256sum] = "0a1988dff6fee52a238544187c58a843091d054b2c93bcb559cb505153930153"
+ diff --git a/meson.build b/meson.build
+-index ab64da1..1edc3da 100644
++index 7cf8cf2..8eb3849 100644
+ --- a/meson.build
+ +++ b/meson.build
+ @@ -665,6 +665,10 @@ if bashcomp_dep.found()
+diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0/0003-tests-use-a-dictionaries-for-environment.patch b/meta/recipes-multimedia/gstreamer/gstreamer1.0/0003-tests-use-a-dictionaries-for-environment.patch
+index 600eeac108..4aad59e298 100644
+--- a/meta/recipes-multimedia/gstreamer/gstreamer1.0/0003-tests-use-a-dictionaries-for-environment.patch
++++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0/0003-tests-use-a-dictionaries-for-environment.patch
+@@ -1,4 +1,4 @@
+-From 6dc17915211d1d30ec118de118582df4a1f72d90 Mon Sep 17 00:00:00 2001
++From 2347df682d0a50c56d37b294acd1579748cd2363 Mon Sep 17 00:00:00 2001
+ From: Jose Quaresma <quaresma.jose@gmail.com>
+ Date: Sat, 24 Apr 2021 10:34:47 +0100
+ Subject: [PATCH] tests: use a dictionaries for environment
+diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0/0004-tests-add-helper-script-to-run-the-installed_tests.patch b/meta/recipes-multimedia/gstreamer/gstreamer1.0/0004-tests-add-helper-script-to-run-the-installed_tests.patch
+index 0b2f6b2ca3..534e01067e 100644
+--- a/meta/recipes-multimedia/gstreamer/gstreamer1.0/0004-tests-add-helper-script-to-run-the-installed_tests.patch
++++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0/0004-tests-add-helper-script-to-run-the-installed_tests.patch
+@@ -1,4 +1,4 @@
+-From b2427856fe10265ac71699020730306c1075ef0e Mon Sep 17 00:00:00 2001
++From 9ff8eeef20018105c4cd089ba8dfad181adf5d36 Mon Sep 17 00:00:00 2001
+ From: Jose Quaresma <quaresma.jose@gmail.com>
+ Date: Sun, 2 May 2021 01:58:01 +0100
+ Subject: [PATCH] tests: add helper script to run the installed_tests
+diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.9.bb b/meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.10.bb
+similarity index 97%
+rename from meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.9.bb
+rename to meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.10.bb
+index 0bff1e17ad..6bf33115dc 100644
+--- a/meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.9.bb
++++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0_1.28.10.bb
+@@ -22,7 +22,7 @@ SRC_URI = "https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-${PV}.tar.x
+            file://0003-tests-use-a-dictionaries-for-environment.patch \
+            file://0004-tests-add-helper-script-to-run-the-installed_tests.patch \
+            "
+-SRC_URI[sha256sum] = "6dbf744f583131a34845cc641e803843766a9ba80ce00378a9043fd6d8d5fb38"
++SRC_URI[sha256sum] = "041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8"
  
- S = "${UNPACKDIR}/gst-libav-${PV}"
- 
+ PACKAGECONFIG ??= "${@bb.utils.contains('PTEST_ENABLED', '1', 'tests', '', d)} \
+                    check \
 -- 
 2.47.1
 
 
---===============5622227518728797958==
+--===============3783009272202600390==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-gstreamer1.0-upgrade-1.28.9-1.28.10.patch"
+
+RnJvbSA0MjA5NTcwZDBkYjM0YmRiMTI4OWJkZjdiOGExNDM5MmU0ZWM1YzU1IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgMTEgRGVjIDIwMjYgMDY6MjM6MTQgKzAwMDAKU3ViamVjdDogW1BBVENIXSBn
+c3RyZWFtZXIxLjA6IHVwZ3JhZGUgMS4yOC45IC0+IDEuMjguMTAKCi0tLQogLi4uLzAwMDEtdGVz
+dHMtcmVzcGVjdC10aGUtaWRlbnRlbnRhaW9uLXVzZWQtaW4tbWVzb24ucGF0Y2ggICB8IDIgKy0K
+IC4uLi8wMDAyLXRlc3RzLWFkZC1zdXBwb3J0LWZvci1pbnN0YWxsLXRoZS10ZXN0cy5wYXRjaCAg
+ICAgICAgfCA0ICsrLS0KIC4uLi8wMDAzLXRlc3RzLXVzZS1hLWRpY3Rpb25hcmllcy1mb3ItZW52
+aXJvbm1lbnQucGF0Y2ggICAgICAgfCAyICstCiAuLi40LXRlc3RzLWFkZC1oZWxwZXItc2NyaXB0
+LXRvLXJ1bi10aGUtaW5zdGFsbGVkX3Rlc3RzLnBhdGNoIHwgMiArLQogLi4uL3tnc3RyZWFtZXIx
+LjBfMS4yOC45LmJiID0+IGdzdHJlYW1lcjEuMF8xLjI4LjEwLmJifSAgICAgICB8IDIgKy0KIDUg
+ZmlsZXMgY2hhbmdlZCwgNiBpbnNlcnRpb25zKCspLCA2IGRlbGV0aW9ucygtKQogcmVuYW1lIG1l
+dGEvcmVjaXBlcy1tdWx0aW1lZGlhL2dzdHJlYW1lci97Z3N0cmVhbWVyMS4wXzEuMjguOS5iYiA9
+PiBnc3RyZWFtZXIxLjBfMS4yOC4xMC5iYn0gKDk3JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lw
+ZXMtbXVsdGltZWRpYS9nc3RyZWFtZXIvZ3N0cmVhbWVyMS4wLzAwMDEtdGVzdHMtcmVzcGVjdC10
+aGUtaWRlbnRlbnRhaW9uLXVzZWQtaW4tbWVzb24ucGF0Y2ggYi9tZXRhL3JlY2lwZXMtbXVsdGlt
+ZWRpYS9nc3RyZWFtZXIvZ3N0cmVhbWVyMS4wLzAwMDEtdGVzdHMtcmVzcGVjdC10aGUtaWRlbnRl
+bnRhaW9uLXVzZWQtaW4tbWVzb24ucGF0Y2gKaW5kZXggMjExZGNkYzUwNS4uYWYyODg2N2I0MiAx
+MDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVhbWVyL2dzdHJlYW1lcjEu
+MC8wMDAxLXRlc3RzLXJlc3BlY3QtdGhlLWlkZW50ZW50YWlvbi11c2VkLWluLW1lc29uLnBhdGNo
+CisrKyBiL21ldGEvcmVjaXBlcy1tdWx0aW1lZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjAvMDAw
+MS10ZXN0cy1yZXNwZWN0LXRoZS1pZGVudGVudGFpb24tdXNlZC1pbi1tZXNvbi5wYXRjaApAQCAt
+MSw0ICsxLDQgQEAKLUZyb20gMzg2Njg4NmNlMTQ2NDkxNTI5Y2EyOTA0NzdjM2VkYjllYWIwYWRk
+MiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gOTVkNWY2Mzc5YzEwN2NmZmU1ZDYxN2Jh
+MTJmNzU0OTNmN2NmNWIyYiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IEpvc2UgUXVh
+cmVzbWEgPHF1YXJlc21hLmpvc2VAZ21haWwuY29tPgogRGF0ZTogU3VuLCAxMSBBcHIgMjAyMSAx
+OTo0ODoxMyArMDEwMAogU3ViamVjdDogW1BBVENIXSB0ZXN0czogcmVzcGVjdCB0aGUgaWRlbnRl
+bnRhaW9uIHVzZWQgaW4gbWVzb24KZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1tdWx0aW1lZGlh
+L2dzdHJlYW1lci9nc3RyZWFtZXIxLjAvMDAwMi10ZXN0cy1hZGQtc3VwcG9ydC1mb3ItaW5zdGFs
+bC10aGUtdGVzdHMucGF0Y2ggYi9tZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9nc3RyZWFtZXIvZ3N0
+cmVhbWVyMS4wLzAwMDItdGVzdHMtYWRkLXN1cHBvcnQtZm9yLWluc3RhbGwtdGhlLXRlc3RzLnBh
+dGNoCmluZGV4IGFmNWFkYmQ3MzMuLjBlODMxZWQzMmUgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBl
+cy1tdWx0aW1lZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjAvMDAwMi10ZXN0cy1hZGQtc3VwcG9y
+dC1mb3ItaW5zdGFsbC10aGUtdGVzdHMucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLW11bHRpbWVk
+aWEvZ3N0cmVhbWVyL2dzdHJlYW1lcjEuMC8wMDAyLXRlc3RzLWFkZC1zdXBwb3J0LWZvci1pbnN0
+YWxsLXRoZS10ZXN0cy5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gNjMzZTBmZGYyODA0Mjdj
+MDNkZjIwMWRmOTJkODQ1ZTQwNDZmNGY5ZSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20g
+M2U1Nzg3YWZkMjhlMmFiMzU2YWY2NmQxMWRhOTE0ZjhhNzE4NDFiYSBNb24gU2VwIDE3IDAwOjAw
+OjAwIDIwMDEKIEZyb206IEpvc2UgUXVhcmVzbWEgPHF1YXJlc21hLmpvc2VAZ21haWwuY29tPgog
+RGF0ZTogU3VuLCAxMSBBcHIgMjAyMSAxOTo0ODoxMyArMDEwMAogU3ViamVjdDogW1BBVENIXSB0
+ZXN0czogYWRkIHN1cHBvcnQgZm9yIGluc3RhbGwgdGhlIHRlc3RzCkBAIC0xOSw3ICsxOSw3IEBA
+IFNpZ25lZC1vZmYtYnk6IEpvc2UgUXVhcmVzbWEgPHF1YXJlc21hLmpvc2VAZ21haWwuY29tPgog
+IGNyZWF0ZSBtb2RlIDEwMDY0NCB0ZXN0cy9jaGVjay90ZW1wbGF0ZS50ZXN0LmluCiAKIGRpZmYg
+LS1naXQgYS9tZXNvbi5idWlsZCBiL21lc29uLmJ1aWxkCi1pbmRleCBhYjY0ZGExLi4xZWRjM2Rh
+IDEwMDY0NAoraW5kZXggN2NmOGNmMi4uOGViMzg0OSAxMDA2NDQKIC0tLSBhL21lc29uLmJ1aWxk
+CiArKysgYi9tZXNvbi5idWlsZAogQEAgLTY2NSw2ICs2NjUsMTAgQEAgaWYgYmFzaGNvbXBfZGVw
+LmZvdW5kKCkKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1tdWx0aW1lZGlhL2dzdHJlYW1lci9n
+c3RyZWFtZXIxLjAvMDAwMy10ZXN0cy11c2UtYS1kaWN0aW9uYXJpZXMtZm9yLWVudmlyb25tZW50
+LnBhdGNoIGIvbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVhbWVyL2dzdHJlYW1lcjEuMC8w
+MDAzLXRlc3RzLXVzZS1hLWRpY3Rpb25hcmllcy1mb3ItZW52aXJvbm1lbnQucGF0Y2gKaW5kZXgg
+NjAwZWVhYzEwOC4uNGFhZDU5ZTI5OCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLW11bHRpbWVk
+aWEvZ3N0cmVhbWVyL2dzdHJlYW1lcjEuMC8wMDAzLXRlc3RzLXVzZS1hLWRpY3Rpb25hcmllcy1m
+b3ItZW52aXJvbm1lbnQucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVh
+bWVyL2dzdHJlYW1lcjEuMC8wMDAzLXRlc3RzLXVzZS1hLWRpY3Rpb25hcmllcy1mb3ItZW52aXJv
+bm1lbnQucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIDZkYzE3OTE1MjExZDFkMzBlYzExOGRl
+MTE4NTgyZGY0YTFmNzJkOTAgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tIDIzNDdkZjY4
+MmQwYTUwYzU2ZDM3YjI5NGFjZDE1Nzk3NDhjZDIzNjMgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAx
+CiBGcm9tOiBKb3NlIFF1YXJlc21hIDxxdWFyZXNtYS5qb3NlQGdtYWlsLmNvbT4KIERhdGU6IFNh
+dCwgMjQgQXByIDIwMjEgMTA6MzQ6NDcgKzAxMDAKIFN1YmplY3Q6IFtQQVRDSF0gdGVzdHM6IHVz
+ZSBhIGRpY3Rpb25hcmllcyBmb3IgZW52aXJvbm1lbnQKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBl
+cy1tdWx0aW1lZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjAvMDAwNC10ZXN0cy1hZGQtaGVscGVy
+LXNjcmlwdC10by1ydW4tdGhlLWluc3RhbGxlZF90ZXN0cy5wYXRjaCBiL21ldGEvcmVjaXBlcy1t
+dWx0aW1lZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjAvMDAwNC10ZXN0cy1hZGQtaGVscGVyLXNj
+cmlwdC10by1ydW4tdGhlLWluc3RhbGxlZF90ZXN0cy5wYXRjaAppbmRleCAwYjJmNmIyY2EzLi41
+MzRlMDEwNjdlIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9nc3RyZWFtZXIv
+Z3N0cmVhbWVyMS4wLzAwMDQtdGVzdHMtYWRkLWhlbHBlci1zY3JpcHQtdG8tcnVuLXRoZS1pbnN0
+YWxsZWRfdGVzdHMucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVhbWVy
+L2dzdHJlYW1lcjEuMC8wMDA0LXRlc3RzLWFkZC1oZWxwZXItc2NyaXB0LXRvLXJ1bi10aGUtaW5z
+dGFsbGVkX3Rlc3RzLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSBiMjQyNzg1NmZlMTAyNjVh
+YzcxNjk5MDIwNzMwMzA2YzEwNzVlZjBlIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSA5
+ZmY4ZWVlZjIwMDE4MTA1YzRjZDA4OWJhOGRmYWQxODFhZGY1ZDM2IE1vbiBTZXAgMTcgMDA6MDA6
+MDAgMjAwMQogRnJvbTogSm9zZSBRdWFyZXNtYSA8cXVhcmVzbWEuam9zZUBnbWFpbC5jb20+CiBE
+YXRlOiBTdW4sIDIgTWF5IDIwMjEgMDE6NTg6MDEgKzAxMDAKIFN1YmplY3Q6IFtQQVRDSF0gdGVz
+dHM6IGFkZCBoZWxwZXIgc2NyaXB0IHRvIHJ1biB0aGUgaW5zdGFsbGVkX3Rlc3RzCmRpZmYgLS1n
+aXQgYS9tZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9nc3RyZWFtZXIvZ3N0cmVhbWVyMS4wXzEuMjgu
+OS5iYiBiL21ldGEvcmVjaXBlcy1tdWx0aW1lZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjBfMS4y
+OC4xMC5iYgpzaW1pbGFyaXR5IGluZGV4IDk3JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtbXVs
+dGltZWRpYS9nc3RyZWFtZXIvZ3N0cmVhbWVyMS4wXzEuMjguOS5iYgpyZW5hbWUgdG8gbWV0YS9y
+ZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVhbWVyL2dzdHJlYW1lcjEuMF8xLjI4LjEwLmJiCmluZGV4
+IDBiZmYxZTE3YWQuLjZiZjMzMTE1ZGMgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1tdWx0aW1l
+ZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjBfMS4yOC45LmJiCisrKyBiL21ldGEvcmVjaXBlcy1t
+dWx0aW1lZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjBfMS4yOC4xMC5iYgpAQCAtMjIsNyArMjIs
+NyBAQCBTUkNfVVJJID0gImh0dHBzOi8vZ3N0cmVhbWVyLmZyZWVkZXNrdG9wLm9yZy9zcmMvZ3N0
+cmVhbWVyL2dzdHJlYW1lci0ke1BWfS50YXIueAogICAgICAgICAgICBmaWxlOi8vMDAwMy10ZXN0
+cy11c2UtYS1kaWN0aW9uYXJpZXMtZm9yLWVudmlyb25tZW50LnBhdGNoIFwKICAgICAgICAgICAg
+ZmlsZTovLzAwMDQtdGVzdHMtYWRkLWhlbHBlci1zY3JpcHQtdG8tcnVuLXRoZS1pbnN0YWxsZWRf
+dGVzdHMucGF0Y2ggXAogICAgICAgICAgICAiCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiNmRiZjc0
+NGY1ODMxMzFhMzQ4NDVjYzY0MWU4MDM4NDM3NjZhOWJhODBjZTAwMzc4YTkwNDNmZDZkOGQ1ZmIz
+OCIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICIwNDEzMjBlMTg4OWE5OThhZjg0MDg0NTQ2ZGJjNDAy
+OGQ5Nzc3MjdjNGI5ZTI0N2U2N2I2NzE2ZGMwZTU5N2Y4IgogCiBQQUNLQUdFQ09ORklHID8/PSAi
+JHtAYmIudXRpbHMuY29udGFpbnMoJ1BURVNUX0VOQUJMRUQnLCAnMScsICd0ZXN0cycsICcnLCBk
+KX0gXAogICAgICAgICAgICAgICAgICAgIGNoZWNrIFwKLS0gCjIuNDcuMQoK
+
+--===============3783009272202600390==
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="gstreamer1.0-libav-changelog.txt"
+Content-Disposition: attachment; filename="gstreamer1.0-changelog.txt"
 
 LS0tCnRpdGxlOiAiR1N0cmVhbWVyIDEuMjggcmVsZWFzZSBub3RlcyIKc2VyaWVzOiAiMS4yOCIK
 YWxpYXNlczoKICAtIC9yZWxlYXNlcy8xLjI4L3JlbGVhc2Utbm90ZXMtMS4yOC5odG1sCnN0YXR1
@@ -4858,64 +5010,164 @@ YXVuaWVyLCBWw61jdG9yIE1hbnVlbCBKw6FxdWV6IExlYWwsIGFuZCBYYXZpZXIgQ2xhZXNzZW5z
 KgoKKkxpY2Vuc2U6IFtDQyBCWS1TQSA0LjBdKGh0dHA6Ly9jcmVhdGl2ZWNvbW1vbnMub3JnL2xp
 Y2Vuc2VzL2J5LXNhLzQuMC8pKgo=
 
---===============5622227518728797958==
+--===============3783009272202600390==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-dbg: PKGSIZE changed from 1016648 to 1017136 (+0%)
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-dbg: PV changed from "1.28.9" to "1.28.10"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-dbg: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-dev: PV changed from "1.28.9" to "1.28.10"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-dev: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-doc: PV changed from "1.28.9" to "1.28.10"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-doc: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-locale: PV changed from "1.28.9" to "1.28.10"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-locale: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-src: PKGSIZE changed from 567506 to 567612 (+0%)
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-src: FILELIST: directory renamed /usr/src/debug/gstreamer1.0-libav/1.28.9/ext/libav -> /usr/src/debug/gstreamer1.0-libav/1.28.10/ext/libav
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-src: PV changed from "1.28.9" to "1.28.10"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-src: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-staticdev: PV changed from "1.28.9" to "1.28.10"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav-staticdev: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav: PV changed from "1.28.9" to "1.28.10"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav/gstreamer1.0-libav: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav: SRC_URI changed from "https://gstreamer.freedesktop.org/src/gst-libav/gst-libav-1.28.9.tar.xz" to "https://gstreamer.freedesktop.org/src/gst-libav/gst-libav-1.28.10.tar.xz"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav: PV changed from "1.28.9" to "1.28.10"
-packages/x86-64-v3-poky-linux/gstreamer1.0-libav: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-bash-completion: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-bash-completion: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-dbg: FILELIST: removed "/usr/lib/.debug/libgstcontroller-1.0.so.0.2809.0 /usr/share/gdb/auto-load/usr/lib/libgstreamer-1.0.so.0.2809.0-gdb.py /usr/lib/.debug/libgstreamer-1.0.so.0.2809.0 /usr/lib/.debug/libgstcheck-1.0.so.0.2809.0 /usr/lib/.debug/libgstnet-1.0.so.0.2809.0 /usr/lib/.debug/libgstbase-1.0.so.0.2809.0", added "/usr/share/gdb/auto-load/usr/lib/libgstreamer-1.0.so.0.2810.0-gdb.py /usr/lib/.debug/libgstreamer-1.0.so.0.2810.0 /usr/lib/.debug/libgstnet-1.0.so.0.2810.0 /usr/lib/.debug/libgstbase-1.0.so.0.2810.0 /usr/lib/.debug/libgstcontroller-1.0.so.0.2810.0 /usr/lib/.debug/libgstcheck-1.0.so.0.2810.0"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-dbg: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-dbg: PKGSIZE changed from 19239223 to 19306487 (+0%)
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-dbg: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-dev: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-dev: PKGSIZE changed from 6783523 to 6783550 (+0%)
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-dev: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-doc: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-doc: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-af: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-af: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ar: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ar: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ast: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ast: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-az: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-az: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-be: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-be: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-bg: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-bg: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ca: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ca: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-cs: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-cs: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-da: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-da: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-de: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-de: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-el: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-el: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-en-gb: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-en-gb: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-eo: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-eo: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-es: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-es: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-eu: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-eu: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-fi: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-fi: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-fr: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-fr: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-fur: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-fur: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-gl: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-gl: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-hr: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-hr: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-hu: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-hu: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-id: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-id: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-it: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-it: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ja: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ja: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ka: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ka: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-kk: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-kk: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ko: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ko: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-lt: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-lt: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-lv: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-lv: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-nb: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-nb: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-nl: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-nl: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-pl: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-pl: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-pt-br: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-pt-br: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ro: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ro: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ru: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-ru: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-rw: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-rw: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sk: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sk: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sl: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sl: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sq: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sq: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sr: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sr: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sv: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-sv: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-tr: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-tr: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-uk: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-uk: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-vi: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-vi: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-zh-cn: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-zh-cn: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-zh-tw: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-locale-zh-tw: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-ptest: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-ptest: PKGSIZE changed from 4247730 to 4268290 (+0%)
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-ptest: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-src: FILELIST: directory renamed /usr/src/debug/gstreamer1.0/1.28.9/tests/check/elements -> /usr/src/debug/gstreamer1.0/1.28.10/tests/check/elements, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/gst -> /usr/src/debug/gstreamer1.0/1.28.10/gst, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/libs/gst/controller -> /usr/src/debug/gstreamer1.0/1.28.10/libs/gst/controller, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/tools -> /usr/src/debug/gstreamer1.0/1.28.10/tools, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/tests/validate -> /usr/src/debug/gstreamer1.0/1.28.10/tests/validate, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/libs/gst/base -> /usr/src/debug/gstreamer1.0/1.28.10/libs/gst/base, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/tests/check/generic -> /usr/src/debug/gstreamer1.0/1.28.10/tests/check/generic, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/plugins/elements -> /us
+ r/src/debug/gstreamer1.0/1.28.10/plugins/elements, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/libs/gst/check/libcheck -> /usr/src/debug/gstreamer1.0/1.28.10/libs/gst/check/libcheck, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/libs/gst/check -> /usr/src/debug/gstreamer1.0/1.28.10/libs/gst/check, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/gst/printf -> /usr/src/debug/gstreamer1.0/1.28.10/gst/printf, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/tests/check/gst -> /usr/src/debug/gstreamer1.0/1.28.10/tests/check/gst, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/tests/check/libs -> /usr/src/debug/gstreamer1.0/1.28.10/tests/check/libs, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/tests/check/tools -> /usr/src/debug/gstreamer1.0/1.28.10/tests/check/tools, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/tests/check/pipelines -> /usr/src/debug/gstreamer1.0/1.28.10/tests/check/pipelines, directory renamed /usr/src/debug/gstreamer1.0/1.2
+ 8.9/libs/gst/helpers -> /usr/src/debug/gstreamer1.0/1.28.10/libs/gst/helpers, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/libs/gst/net -> /usr/src/debug/gstreamer1.0/1.28.10/libs/gst/net, directory renamed /usr/src/debug/gstreamer1.0/1.28.9/gst/parse -> /usr/src/debug/gstreamer1.0/1.28.10/gst/parse
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-src: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-src: PKGSIZE changed from 10089642 to 10113914 (+0%)
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-src: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-staticdev: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0-staticdev: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0: FILELIST: removed "/usr/lib/libgstcontroller-1.0.so.0.2809.0 /usr/lib/libgstcheck-1.0.so.0.2809.0 /usr/lib/libgstnet-1.0.so.0.2809.0 /usr/lib/libgstbase-1.0.so.0.2809.0 /usr/lib/libgstreamer-1.0.so.0.2809.0", added "/usr/lib/libgstcontroller-1.0.so.0.2810.0 /usr/lib/libgstbase-1.0.so.0.2810.0 /usr/lib/libgstnet-1.0.so.0.2810.0 /usr/lib/libgstreamer-1.0.so.0.2810.0 /usr/lib/libgstcheck-1.0.so.0.2810.0"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0: PKGSIZE changed from 3527990 to 3532086 (+0%)
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0: PV changed from "1.28.9" to "1.28.10"
+packages/x86-64-v3-poky-linux/gstreamer1.0: PKGV changed from 1.28.9 [default] to 1.28.10 [default]
+packages/x86-64-v3-poky-linux/gstreamer1.0: SRC_URI changed from "https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-1.28.9.tar.xz file://run-ptest file://0001-tests-respect-the-idententaion-used-in-meson.patch file://0002-tests-add-support-for-install-the-tests.patch file://0003-tests-use-a-dictionaries-for-environment.patch file://0004-tests-add-helper-script-to-run-the-installed_tests.patch" to "https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-1.28.10.tar.xz file://run-ptest file://0001-tests-respect-the-idententaion-used-in-meson.patch file://0002-tests-add-support-for-install-the-tests.patch file://0003-tests-use-a-dictionaries-for-environment.patch file://0004-tests-add-helper-script-to-run-the-installed_tests.patch"
+Changes to packages/x86-64-v3-poky-linux/gstreamer1.0 (sysroot):
+  /usr/lib/libgstbase-1.0.so.0 changed symlink target from libgstbase-1.0.so.0.2809.0 to libgstbase-1.0.so.0.2810.0
+  /usr/lib/libgstcheck-1.0.so.0 changed symlink target from libgstcheck-1.0.so.0.2809.0 to libgstcheck-1.0.so.0.2810.0
+  /usr/lib/libgstcontroller-1.0.so.0 changed symlink target from libgstcontroller-1.0.so.0.2809.0 to libgstcontroller-1.0.so.0.2810.0
+  /usr/lib/libgstnet-1.0.so.0 changed symlink target from libgstnet-1.0.so.0.2809.0 to libgstnet-1.0.so.0.2810.0
+  /usr/lib/libgstreamer-1.0.so.0 changed symlink target from libgstreamer-1.0.so.0.2809.0 to libgstreamer-1.0.so.0.2810.0
+  /usr/lib/libgstbase-1.0.so.0.2809.0 moved to /usr/lib/libgstbase-1.0.so.0.2810.0
+  /usr/lib/libgstcheck-1.0.so.0.2809.0 moved to /usr/lib/libgstcheck-1.0.so.0.2810.0
+  /usr/lib/libgstcontroller-1.0.so.0.2809.0 moved to /usr/lib/libgstcontroller-1.0.so.0.2810.0
+  /usr/lib/libgstnet-1.0.so.0.2809.0 moved to /usr/lib/libgstnet-1.0.so.0.2810.0
+  /usr/lib/libgstreamer-1.0.so.0.2809.0 moved to /usr/lib/libgstreamer-1.0.so.0.2810.0
+  /usr/share/gdb/auto-load/usr/lib/libgstreamer-1.0.so.0.2809.0-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libgstreamer-1.0.so.0.2810.0-gdb.py
 
---===============5622227518728797958==
-Content-Type: application/octet-stream
+--===============3783009272202600390==
+Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-gstreamer1.0-libav-upgrade-1.28.9-1.28.10.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-RnJvbSBlYWVkNjYyZDQxYmM2ZDI1ZGMyNzEwOGJjNjQzNTY2YjEzNDNjNTY4IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMTEgRGVjIDIwMjYgMDY6MTU6MjUgKzAwMDAKU3ViamVjdDogW1BBVENIXSBn
-c3RyZWFtZXIxLjAtbGliYXY6IHVwZ3JhZGUgMS4yOC45IC0+IDEuMjguMTAKCi0tLQogLi4udHJl
-YW1lcjEuMC1saWJhdl8xLjI4LjkuYmIgPT4gZ3N0cmVhbWVyMS4wLWxpYmF2XzEuMjguMTAuYmJ9
-IHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiBy
-ZW5hbWUgbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVhbWVyL3tnc3RyZWFtZXIxLjAtbGli
-YXZfMS4yOC45LmJiID0+IGdzdHJlYW1lcjEuMC1saWJhdl8xLjI4LjEwLmJifSAoOTElKQoKZGlm
-ZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1tdWx0aW1lZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjAt
-bGliYXZfMS4yOC45LmJiIGIvbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVhbWVyL2dzdHJl
-YW1lcjEuMC1saWJhdl8xLjI4LjEwLmJiCnNpbWlsYXJpdHkgaW5kZXggOTElCnJlbmFtZSBmcm9t
-IG1ldGEvcmVjaXBlcy1tdWx0aW1lZGlhL2dzdHJlYW1lci9nc3RyZWFtZXIxLjAtbGliYXZfMS4y
-OC45LmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtbXVsdGltZWRpYS9nc3RyZWFtZXIvZ3N0cmVh
-bWVyMS4wLWxpYmF2XzEuMjguMTAuYmIKaW5kZXggYmM0Mzk0YWNkNC4uYjJjYmYzYTY2NSAxMDA2
-NDQKLS0tIGEvbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVhbWVyL2dzdHJlYW1lcjEuMC1s
-aWJhdl8xLjI4LjkuYmIKKysrIGIvbWV0YS9yZWNpcGVzLW11bHRpbWVkaWEvZ3N0cmVhbWVyL2dz
-dHJlYW1lcjEuMC1saWJhdl8xLjI4LjEwLmJiCkBAIC0xMiw3ICsxMiw3IEBAIExJQ19GSUxFU19D
-SEtTVU0gPSAiZmlsZTovL0NPUFlJTkc7bWQ1PTY5MzMzZGFhMDQ0Y2I3N2U0ODZjYzM2MTI5Zjdh
-NzcwIFwKICAgICAgICAgICAgICAgICAgICAgIgogCiBTUkNfVVJJID0gImh0dHBzOi8vZ3N0cmVh
-bWVyLmZyZWVkZXNrdG9wLm9yZy9zcmMvZ3N0LWxpYmF2L2dzdC1saWJhdi0ke1BWfS50YXIueHoi
-Ci1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiNGIzZGYyMWZhNzA5NzJhODA4OTFkMjI5OGNmMzJjMTRh
-NjJjM2RiNDQ4M2Q1NDVjN2FjMDE4MjMwMzk5MTg2YiIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICIw
-YTE5ODhkZmY2ZmVlNTJhMjM4NTQ0MTg3YzU4YTg0MzA5MWQwNTRiMmM5M2JjYjU1OWNiNTA1MTUz
-OTMwMTUzIgogCiBTID0gIiR7VU5QQUNLRElSfS9nc3QtbGliYXYtJHtQVn0iCiAKLS0gCjIuNDcu
-MQoK
+packages/x86-64-v3-poky-linux/gstreamer1.0/gstreamer1.0: FILELIST: removed "/usr/lib/libgstbase-1.0.so.0.2809.0 /usr/lib/libgstreamer-1.0.so.0.2809.0 /usr/lib/libgstnet-1.0.so.0.2809.0 /usr/lib/libgstcontroller-1.0.so.0.2809.0 /usr/lib/libgstcheck-1.0.so.0.2809.0", added "/usr/lib/libgstcheck-1.0.so.0.2810.0 /usr/lib/libgstnet-1.0.so.0.2810.0 /usr/lib/libgstcontroller-1.0.so.0.2810.0 /usr/lib/libgstreamer-1.0.so.0.2810.0 /usr/lib/libgstbase-1.0.so.0.2810.0"
+Changes to packages/x86-64-v3-poky-linux/gstreamer1.0 (sysroot):
+  /usr/lib/libgstbase-1.0.so.0 changed symlink target from libgstbase-1.0.so.0.2809.0 to libgstbase-1.0.so.0.2810.0
+  /usr/lib/libgstcheck-1.0.so.0 changed symlink target from libgstcheck-1.0.so.0.2809.0 to libgstcheck-1.0.so.0.2810.0
+  /usr/lib/libgstcontroller-1.0.so.0 changed symlink target from libgstcontroller-1.0.so.0.2809.0 to libgstcontroller-1.0.so.0.2810.0
+  /usr/lib/libgstnet-1.0.so.0 changed symlink target from libgstnet-1.0.so.0.2809.0 to libgstnet-1.0.so.0.2810.0
+  /usr/lib/libgstreamer-1.0.so.0 changed symlink target from libgstreamer-1.0.so.0.2809.0 to libgstreamer-1.0.so.0.2810.0
+  /usr/lib/libgstbase-1.0.so.0.2809.0 moved to /usr/lib/libgstbase-1.0.so.0.2810.0
+  /usr/lib/libgstcheck-1.0.so.0.2809.0 moved to /usr/lib/libgstcheck-1.0.so.0.2810.0
+  /usr/lib/libgstcontroller-1.0.so.0.2809.0 moved to /usr/lib/libgstcontroller-1.0.so.0.2810.0
+  /usr/lib/libgstnet-1.0.so.0.2809.0 moved to /usr/lib/libgstnet-1.0.so.0.2810.0
+  /usr/lib/libgstreamer-1.0.so.0.2809.0 moved to /usr/lib/libgstreamer-1.0.so.0.2810.0
+  /usr/share/gdb/auto-load/usr/lib/libgstreamer-1.0.so.0.2809.0-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libgstreamer-1.0.so.0.2810.0-gdb.py
 
---===============5622227518728797958==--
+--===============3783009272202600390==--
