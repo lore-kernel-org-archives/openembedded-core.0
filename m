@@ -1,189 +1,149 @@
-Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.18])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10976.1796993010940565341
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.60])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10978.1796993013988473139
  for <openembedded-core@lists.openembedded.org>;
- Fri, 11 Dec 2026 04:43:31 -0800
+ Fri, 11 Dec 2026 04:43:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=cMVfbHgB;
- spf=pass (domain: est.tech, ip: 40.107.130.18, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=fWHpcLVe;
+ spf=pass (domain: est.tech, ip: 52.101.84.60, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UzopfRT2mcpA+OrFwS6nI7HNQUW9cG4+36NNDzJI/3l8a9cko7bNHO3/px2fG0DO7sYji4Kfk0qr9iIOCQD1WAiSLXYzLJmaZo73eTaUAUD7iGJkqs6WWwc9WmNvVk4+OAE+5EpGFT29d/Ibg6b4Uq9xysGS6FAV/QBfR4nHwN5Q3VhiZJOeuCT0auAgh0nRDaSG521+TSSHx59UNOcNQKYh+dTM63CEmW5Yx1jIIBfsbS5yyNbJ0/k5Ha0dysJMHUj7y6khS76FcMwiGFO9C07jVWcYVcEqNNehmgI7abOwo8hWEwwVqSHlO0EKr7fx00kOOCpnvfB3kAdkn+uQ1w==
+ b=YkFhYQS7rkiU4tYvDjznCi8JDMVgjOaBoZ7a0XmExDwFP72gQPFV8mVV5HsOBaiwtVGMEfxhZEUHVoEJjokRO7Vurco2mqxB/19w8v4aCDjjowxv2tw1fq8VT1AL5JJ2C3cM9LYhSVRsCdQYvfs6fBVMgw4g6LZauqeckrNHvBrvrnvME++ZPrXaG9nDR/6pkCK3jj+U4GTevXWK1dQxqiUHmNsKR4BEq20XUJ5/BCUucsAWT+/Sx9GaUWRvUrB0g0uFDCrfX9a9TO1f/2E3mz+FJ6E6zTZ5yDl/lPQXfZ1Df+h6yE6IO/hdxVEjsA8j27SZ6KG6kVoLESpiZf6Bbw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MTDxyGl27G62MLD/+JHrtTbpbKpbRnK1OsfnXgaXGi8=;
- b=QCBhLPOEjzPoiVj+9fn967H0yw+O8qXjLJ9ZfV/1ae6c8rnK0z5+F+PZ+A9DvTD4GsF/+YkNBDH4yXGiEHp+dvEPSBXUzvKt7Sdd2OKojdzHsAjvuH2cyq1Fb0r0tZZ5o55MM8/vvmM6QUvUq+KPcEK0yGnc5W+hzCe1wU9VEF43xVv3xWO4FYIrLrYzEfWiU2Y53HKgnYJVEF4MSIqoYvoEFMgvafSVd+OdWDf7aBUZaEQv1CU/Qx4nK9IllXegtRn924d1Sdr36EyAivIZ3OC7Kl/ZDZAgtx5IYm3SD4Gyf/GB3y42G+32YqgNp58PRxfj2y53zwawzzGgZOTr6Q==
+ bh=3f1zoODzpknqdT+eiB5A2Gf1qgO3uBwvNlXph6NYG50=;
+ b=X0hET1cjKDtwxUIv3W9WrXZd6ox61q6W4FedpFn7fx82QDZC3qzTfh7XY792536FEkEFC0oV3GmYOaibY8bSXtajuQNlTqgG5ITO6eyIp5EwUdEna48l8yNHkFJl9owzemwKBdVjQWci+2yTwaw1G7NeE8ZxUVBfcFInmCdLSv9K8YhdDgm97/70/bW56XXgQc8v3WYawiRsr3RdUec/v6NNqkrKYOTTCznU6Gc5WE3fzRTPUB3Hwg6utaMLXsq58eIcZeqgtuMtqdGiEG1pHlfpQdm2fbySRKYfAVJCVJhDKMREzIOIqQjWeJnInqXkejvHrBr+1ftOtdFp7NCixQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MTDxyGl27G62MLD/+JHrtTbpbKpbRnK1OsfnXgaXGi8=;
- b=cMVfbHgBp4UzI5hrwZ/dIOW6VRfIrsoQGK+17vVzHstfbnqfiX00FU12WALfxaK2Gr/5HTFsebuIb9Set5xPOSALBYtTNLWbtwoeRi0pMvYh949NZv527Q49K8xz4WY8kgrNwALsnps30sMkoopRkgr9UKsrBhSFTInw4sYgQCPcDUlLlyF9jlADJ6gxhQ4K2sVFlvjYAJAOeWOJczb6PzmNVyphAzcnUV/W4a8XFdeEgPXLZ6EMKVBkTQ0bEnbaBWjit+5kH8+2in+JMDCHyXd7w8eWNw/PB7PZ1IFxN80/oqKjL3kHrTTCLNLz/NW7/bUcrQ81mOru3jEt9XGHQA==
+ bh=3f1zoODzpknqdT+eiB5A2Gf1qgO3uBwvNlXph6NYG50=;
+ b=fWHpcLVebQoAZ4urgv+G4o5/rTtzsNYayPGnVY3c4Pv4wWfIkpsrFU2SIjlJ3u56W2zJwjfZP1voWynBK0TPyaXp2Tp6SX8GPtXEAAk4ZkSxUdJZgr+vLN16fQr1pjmoWJbFxZO4TvtIpFjgiNhG9GuexAUIorGsvcC/gfViw86/ktZYeI2+Sfm5wH/A+7mpdhydy5DOsOcCqfQXmVpJgLISZi8veAI3t23XZ+DoP015nfuQU7F5JYJr3eiz8aFQSBfKtIPtsK5bHAKB2u+uF+/TlVDZd4gtN6X2I3WvowJGkCEqDTPBbrdk9hdKtMNC3oBcVO5SRJKca4HKKc0LnQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by DU0P189MB2017.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 11 Dec 2026
- 12:43:26 +0000
+ by PAWP189MB2327.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 11 Dec 2026
+ 12:43:29 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 12:43:26 +0000
+ 12:43:29 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org,
 	daniel.turull@ericsson.com
-Subject: [PATCH 0/3] use https for SRC_URI
-Date: Fri, 11 Dec 2026 13:43:21 +0100
-Message-ID: <20261211124324.72512-1-jaipaul.cheernam@est.tech>
+Subject: [PATCH 2/3] mc,popt: use https for SRC_URI
+Date: Fri, 11 Dec 2026 13:43:23 +0100
+Message-ID: <20261211124324.72512-3-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261211124324.72512-1-jaipaul.cheernam@est.tech>
+References: <20261211124324.72512-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: LO4P123CA0595.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:295::12) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: LO4P265CA0224.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:315::8) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DU0P189MB2017:EE_
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|PAWP189MB2327:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: d4c1c390-3258-4aee-a3ff-db9de328c7ee
-request-id: 899caedd-da25-49a7-a34f-08df578459b7
-X-MS-Office365-Filtering-Correlation-Id: 899caedd-da25-49a7-a34f-08df578459b7
+client-request-id: 5be3d60b-8e2f-46ee-bd00-622b60498c97
+request-id: 3be8c314-030d-4aef-7534-08df57845bb8
+X-MS-Office365-Filtering-Correlation-Id: 3be8c314-030d-4aef-7534-08df57845bb8
 X-LD-Processed: d2585e63-66b9-44b6-a76e-4f4b217d97fd,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|261022105027099003|261026140227099003|261009223027099003|261021123027099003|261102123227099003|261021121427099003|261021135927099003|261028144727099003|10067099003|261026121527099003|56012099006|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: KwW0577pnDztpIPcDWP52DNcACavCMihg51vs27eCbkVbqTWPic/9W+j6biv0BIJPWagfBmfRNCgx7gmdENNMTZXhyTGw+kKVr66Bg5whvb1gtbGw2PjLYjFQQfxcHexEyDJYFekTQ6ZBtLSPXg3CCgo9AxTtm3XcVGnura4asrvbYUlQfwUcTs7XqpDWaD+CLh97vx75eZ9ubdNzqrUdXmvkjbIZe1ROVj4eDxR8MAcVvxpOVaw8J4BRgPKCUfgV8618AeJZ33I7VZU5WX0AzVZ95qgaPFjcDghIURaiCFgVJ89e3uGZkD9WYYHMkyLxtXn2a5+EVUZQz0hXDc1/bmI8d9ofMqI64L1t6KNLC+strbTOsGbj16BndviosMXH8sKgxb6/L4MQkESO6KNceVh4hrCRpQ+k+hfZAWzWfbZ8KR49dlXm5ug9of4Gxv7FiLX2IXKWwDs6Goe8uELQ4YWA8HPybzpq77c//B4+exFrSih1JH8mZB/gLb/D7xL/zEUWFKPahNnuw2jiWWRO3EX0ivqbscqjYA0w7AlpwGyFKR4ttr/coGxaM8KYY4W2C/YoYiLq/yfQ/253KxHcNDzZ95W/cADBm/uHfrZhRjfDtrSiIrds9ltlBZxec41bT6GF6ohP1L4G21j0QUtHEsiIGYGyMzHZi0xD2yBGTg=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(261022105027099003)(261026140227099003)(261009223027099003)(261021123027099003)(261102123227099003)(261021121427099003)(261021135927099003)(261028144727099003)(10067099003)(261026121527099003)(56012099006)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|11063799006|18002099003|56012099006|12006099003|22082099003|261021121427099003|261102123227099003|261026121527099003|261021123027099003|10067099003|261028144727099003|261009223027099003|261026140227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: BWTs94q+b2lRSJYrdXhJiAfR24P66UWY9lgW6V96+bH4vezBDcOPDFGeHlkvKMhEPgVbAIh/yQaBzw0O+dQOeCh8O3xgze8dj3AgQjwo5MKIXcNy1Ese40L2o7Q7KVFOEkxElBUjxnSC1+zPFQERWfw9w1o40hjFQaY8ktMMfOlcl+YKr8NsbACE+vAWe5k77KQWm2pcifpe2p0J+Yae63LE7G4uNrOy3VcBGdoMlSxPlgBBmWJKGInf+uuCixK4smL9GqqXlpHuZZHdxRm8kDh8MVWAYJ5GqsAavSDEEfSXfdBlmyDM215kLLhRDSo6TLTJ3fENKHa8dXgLwOofOlbt55BGIuSkf/t6MAsFeQYbyE+uGpAKSjvN0t5UNAysFvUfzZpk4aZd/fSeYi6PSxdfh03e4S3jls+FrmgIsGKozNHZkGf9KO0GFqP26ONiyzox+WTXRTk/2LOFPGi8MPKcQcjtjczqLW/5j+/ta+aD6UVVDnm/FwJUfUSbRtRyKMek2GFqkMb1VJd+bvujy7ml9gbyDVUBz4jztsgU/5PU802stxyhcz9sGLaDdXcSIl01QmuAZ6MQ9XFm3/m/hU+CFmbuQxXAcLKJ3yqWqzGyFoG0u2zTqHzC92r5IvRn
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(11063799006)(18002099003)(56012099006)(12006099003)(22082099003)(261021121427099003)(261102123227099003)(261026121527099003)(261021123027099003)(10067099003)(261028144727099003)(261009223027099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?nfQ2jMiyqmc1p1nXDHz0umfjRy3CW+/elUrlBXMGqu7UBSBz6exexsAEN/uR?=
- =?us-ascii?Q?ZbJZb2feE5xMlj3EBDsBKn0u+1ZbJdxBpH9Gm9gyUbkqAPeS4KK5YzQlT0oN?=
- =?us-ascii?Q?vC2huwXwIkqpcOgHex2TFfc2InyYRua88zU771GsWbhsvDFhpwA+pl/1Ml4G?=
- =?us-ascii?Q?idLCBs+wpLGefIO2D7ZfHpOR10j1Psl8G7gtFhHs7d0IVKNag0FTWJDzZw4I?=
- =?us-ascii?Q?pcuAty+VSe/raXRLQA92V8sIlHmTDmDuSU3TWVtamW2782OldTcV7MLzEoQ/?=
- =?us-ascii?Q?fLPfN8JFKx5SKE0ayXD/w1VWPj7PWypaSQtiNR9CSCyP06I3rECuYQ6xx56T?=
- =?us-ascii?Q?zQ9AQzLjxZvGnObdy1FynY3o/0A/6OpY1kTn20EU8JfrvmanfomLACFdsLTL?=
- =?us-ascii?Q?JxMARPixyoBuCFcMrpMk66o2UtT/+lX+7kkMIikU/rcloCiqufzH90IOdvn2?=
- =?us-ascii?Q?m2lfTcam9DoNvBD9sGhxAkI9Te/h64pr4oXYLJy3wKn9Dm5tYvDHJVa6JZ+i?=
- =?us-ascii?Q?2+d070mAdPvbN3ed8a83Zsm8QkhYdxaY5Sj63P4dEWpvzYzJJ1Vrwrcc5Dih?=
- =?us-ascii?Q?or6mP5pO/wmOODYbkqp1+vxSYoeEHkuluX4EpCZvpsgASRvlUWgj2bvvBMkG?=
- =?us-ascii?Q?Uy52E0TCwVOx7A6xm60FXRn1Q+tJ7asBuQz85KsdJ1GIrdCLnTBFpmAPO8Xm?=
- =?us-ascii?Q?ySxA8yuA+niwdHxLZRW5i9Ntb4h7t2zcy1zCAMCzAotUuXGP9QjooMogTuqy?=
- =?us-ascii?Q?JKcd3r+SATA1vOOHxCfFaVZY2tmm3hhD/nctSnE+1Azeu+wolo46L4Q5TUjx?=
- =?us-ascii?Q?GVwqsIibDbnCBQr7hJMCgVK8n5mOnd/21/pxfUxhAhC+gh0xaXuKYwW63dPt?=
- =?us-ascii?Q?HQdjNgoawyuw6igvmm7rde/TvPD3YgcNvFZhkYlWXU5K5OtXTInQeUSRLumL?=
- =?us-ascii?Q?5i0SzrsLfQa42F8t0gbk2zUkxDpFAG8xXgjLv8YLfeT1+B3t64SY0l0RxXrL?=
- =?us-ascii?Q?LutTx+AMebiOEwGLWNuhbcc/Kk1XoyVgeSizSQMQvfqF8yPIHea57/g/vmIV?=
- =?us-ascii?Q?zTn40MoQtuQWt3AAd2wSrAHUf7H4ingZws2cGBnusuViN/KNHyHzD6J0dOFO?=
- =?us-ascii?Q?LT5bHy2Am9za95NCJx1RjUWbqSEHFd3+q2QEqWPKTZqI0mKyKzwGU0A/Q54f?=
- =?us-ascii?Q?JPIBak1XtNSEl2/f3MuDi2WJNS/wodI96yi95J5vaN4naisa9AcrZm7IU2Tj?=
- =?us-ascii?Q?Rg3sEWU0stkdE/SkyaZ0q14uPN/k581ibhT6d0aXcboY2sXBbR6ZPv1QAeKs?=
- =?us-ascii?Q?f54GhRHT/UCDMU2vYNCenS79V6UywRQ7Tu1cgbY2HtOKgED7wvkhR4GR68SL?=
- =?us-ascii?Q?GNSnQpxGxIGONiqvFWlGJyNkqGBmthfN0NUYWox/cygOEv9tvILi5Z7nDbJi?=
- =?us-ascii?Q?RM44ioFquDNGYN3XJXRSXL0mTRFos0OWWPYCfOHs5qApzO3VDjUMwRgaLHZl?=
- =?us-ascii?Q?Pg684kzHXc697R9ZYllX8eMFuJiSt1E2hlhlOQ7lpULKvRyvK8CXVnUGqQVv?=
- =?us-ascii?Q?rAGPlEOkydGGwuj1rXLvPpPMJ4JphVaqvR8UOVy+fvgX9oMyNuQDqqKDDZj5?=
- =?us-ascii?Q?2O2qwUu++FT0fkhclVTAQMKgXMRQgnGr7//saEbJ2/uVEeAvo8FJ/FHlzIOK?=
- =?us-ascii?Q?VpBWvXaqgSRMGVPknq1SfjhFsxOKmR6mImyJiWMpk49DKrpwVRlrWtMO52qI?=
- =?us-ascii?Q?Np4waBof0A=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?jhg9FvNUZYCWARRx83ATkdkzP5pnIu1k1wOf4O7NS0wZ35P77EJ0z706hrF6?=
+ =?us-ascii?Q?79INbZC+k71YUyUpsvvaniaujMCkW1KTBC6hzh+VEf42DDp9IO57VuIzoDSv?=
+ =?us-ascii?Q?vhlv3Qc7H9GEeqAfRB5K28RbPCr9ZZJpK21rhiun9j9Q71aK0SMG2O9H+C76?=
+ =?us-ascii?Q?hSaMdUahBytT1kaBP3S8YXL+eZZjhz9d953jnpXVuR1NMzXmwdfdojEKfox/?=
+ =?us-ascii?Q?PY0irvAgw3Eyfu6WtP0lC8qD28MzoIOQ2fLnB9OsImvMP5joNEqHhD+oeSMu?=
+ =?us-ascii?Q?4LnGA0mpeq0pCSDTBC7og6+AQ10LwWU0D1UVknUmkTCmK/8dp+cNVeVTxBsJ?=
+ =?us-ascii?Q?12rJDuPcvseeQi5lqOo3rDHaPrxJ2IiQExyoxAi8N6U98tFOLxTZIAKGzB+A?=
+ =?us-ascii?Q?KJd6WCz01BMo2dwgIbyljhGiDjK/zGrCjS/ahlPJYGNMEAXQgQ4Fk+6eP82u?=
+ =?us-ascii?Q?h9dVY3yJBUITPVOfeQKe5JCGK6HMhnX3SVmCzAtbPl/wNeX90AvXtc6pnUjA?=
+ =?us-ascii?Q?DgZMC8/ojMn9p1VYZNvpljQDn4eVN58UNnY0L18pdeifu+V5oaSsC09EHxiX?=
+ =?us-ascii?Q?0nu7Md0EsBpjhn7UljQI5Ci4iTt/APF4G92Y+c0z2FRKZmXHr/4nvFYfznAa?=
+ =?us-ascii?Q?/aYrnxbj0RLYk8Y/LAOSlTSUCsa9Gyv3XFlJiRmcxyRTe2vWlND3y/vaXCW3?=
+ =?us-ascii?Q?SPPhY7tQ6/p8I6v03977KAoJvhRPEwOln79VaGikBH83QFBH54FaINk1ctMW?=
+ =?us-ascii?Q?XoSGSJPKmrV0OkX8KF/bjV7dney2zHCvlAk8ZdB2fKFvEsvxi8ozLXdAfcbp?=
+ =?us-ascii?Q?qt0LaCRCmO4wt5Cxv6uO3xtaYnxBqc+kHpLBcMFiYtronVJvWuLidIGdZiRj?=
+ =?us-ascii?Q?QTMk69WpxSpLxbe4kW9TTK0C4/uGOLzmPPy06g8PsKNkSCZUP9K3nVa/t5nq?=
+ =?us-ascii?Q?x3SeJCMZnqgeOLB8/2KnYi2hqxocCkOiP4Fze9BNT/rDiOoZBqrdgwoRBuPu?=
+ =?us-ascii?Q?eFST9SK9hImwtcslacRRNa+LpfUcGTuVU+ueIXjWfWuITyKFohETX/in6hVc?=
+ =?us-ascii?Q?ZCMtHFFrhSlbd+44cLb/XEuVhuEMroFwKucB/V5/S1/PjbHCp/q9mp1qQcvz?=
+ =?us-ascii?Q?A4UWt25FGM8T4Q7Mc9m81LGtVLdrOkmL+kAg4OpCI+KR+4wAaxLXvpi7FkVo?=
+ =?us-ascii?Q?yxKVdsUQXY42X+YgVvpY/yI+p9msoQiV0r4hEw6BNP+t9LS/ZfeocxNPv1kr?=
+ =?us-ascii?Q?KAI0iopUGrhVm/xqjZn4Aw1R3QNQ6iEsc8n7NXJY0c/jzI8wIAw93gLX/7yE?=
+ =?us-ascii?Q?fFSqZ0q9256bd/Rrh49Grbvy74yxgW6CKPX1zsfr56s2B0/mVwSkKHgeqmn9?=
+ =?us-ascii?Q?MMNHfkR9pcKOODQwoDfLhJsVYXJuCVIji4xgQHHTcWNlIwBJa1b5oHRIRZm+?=
+ =?us-ascii?Q?qS/B5oO1fq4JD6t3iVFi1H1QrC40HgfO8TA/3jT4Hwp7ePCEyfF40mVAiB9M?=
+ =?us-ascii?Q?A9iO7OknVpy3E1L++I0ewcUNrUHZxDBZmEsoVYYILtBgcfLFcQYBJrI3BXW3?=
+ =?us-ascii?Q?bRBT7YshEid0dxJEvicdRIaFAX+xIF3U5EN3JjapwPyYcFoOzHmb2bsrTi/p?=
+ =?us-ascii?Q?9hsfGDuDDp5dYTvIBEUm5VQuY95Cx8OTgCTaDgzy0zGzy4YnbrQa6nFAME/T?=
+ =?us-ascii?Q?2zbQ5vKS3TlrNhaw/1Sgv4Azwe3eDzmkyvuVskDXCxpFheqYsSnL+x+53R37?=
+ =?us-ascii?Q?Js1O8LhYLw=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 899caedd-da25-49a7-a34f-08df578459b7
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3be8c314-030d-4aef-7534-08df57845bb8
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 12:43:26.4381
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 12:43:29.7179
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aYYZJYqYYQSo6tKycFBuBnfhjsBHTOCIGDINYorDgFvhwl0wH9FgJ5lX/oo7nqUtFB5ZxjiznqxEggWMhfhIbejk2sA7IjACcZmyoyg2J5E=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0P189MB2017
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8+a5YAQJRrg2CKcMjbXiQZAWTa58aymORLvGsJnvjr/AR7kUxDDxlv23VXrUDO/roQLuk4FWGWeAeRqW1cElGUobTtSISkIcbCTxXF0x9zc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWP189MB2327
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 12:43:33 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252619
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 12:43:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252620
 Content-Type: text/plain; charset="utf-8"
 
-Move oe-core recipes from plain http and git:// to https, as was done
-for meta-openembedded.
+ftp.midnight-commander.org and ftp.rpm.org are aliases of ftp.osuosl.org
+but their certificates do not cover those names, so fetch from
+ftp.osuosl.org directly. The checksums are unchanged.
 
-Patch 1 is a straight http -> https swap
-Patches 2-3 change the host or path where the original does not serve https=
-.
-socat and libacpi stay on http as their hosts have no valid https.
+Verified with 'bitbake -c fetch mc popt' from an empty DL_DIR.
 
-Verified with 'bitbake -c fetch' from an empty DL_DIR with mirrors disabled
+Suggested-by: Daniel Turull <daniel.turull@ericsson.com>
+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+---
+ meta/recipes-extended/mc/mc_4.8.33.bb  | 2 +-
+ meta/recipes-support/popt/popt_1.19.bb | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Jaipaul Cheernam (3):
-  recipes: use https for SRC_URI
-  mc,popt: use https for SRC_URI
-  musl,mtd-utils,linux-yocto-custom: use https for git SRC_URI
-
- .../recipes-devtools/mtd/mtd-utils-selftest_git.bb          | 2 +-
- .../recipes-test/devtool/devtool-test-local_6.03.bb         | 2 +-
- meta-selftest/recipes-test/devtool/devtool-test-patch-gz.bb | 2 +-
- .../recipes-test/devtool/devtool-upgrade-test1_1.5.3.bb     | 2 +-
- .../devtool/devtool-upgrade-test1_1.5.3.bb.upgraded         | 2 +-
- .../recipes-test/devtool/devtool-upgrade-test3_1.5.3.bb     | 2 +-
- .../devtool/devtool-upgrade-test3_1.5.3.bb.upgraded         | 2 +-
- .../recipes-test/devtool/devtool-upgrade-test4_1.5.3.bb     | 2 +-
- .../devtool/devtool-upgrade-test4_1.5.3.bb.upgraded         | 2 +-
- meta-selftest/recipes-test/recipeutils/recipeutils-test.inc | 2 +-
- meta-skeleton/recipes-kernel/linux/linux-yocto-custom.bb    | 2 +-
- meta/lib/oeqa/selftest/cases/devtool.py                     | 6 +++---
- meta/recipes-bsp/pm-utils/pm-utils_1.4.1.bb                 | 2 +-
- meta/recipes-bsp/v86d/v86d_0.1.10.bb                        | 2 +-
- meta/recipes-connectivity/iw/iw_6.17.bb                     | 2 +-
- meta/recipes-connectivity/kea/kea_3.2.1.bb                  | 2 +-
- meta/recipes-connectivity/openssl/openssl_4.1.1.bb          | 2 +-
- .../wpa-supplicant/wpa-supplicant_2.12.2.bb                 | 2 +-
- meta/recipes-core/dropbear/dropbear_2026.94.bb              | 2 +-
- meta/recipes-core/libxml/libxml2_2.15.4.bb                  | 2 +-
- meta/recipes-core/musl/musl_git.bb                          | 2 +-
- .../desktop-file-utils/desktop-file-utils_0.29.bb           | 2 +-
- meta/recipes-devtools/diffstat/diffstat_1.69.bb             | 2 +-
- meta/recipes-devtools/intltool/intltool_0.51.0.bb           | 2 +-
- meta/recipes-devtools/libedit/libedit_20260512-3.1.bb       | 2 +-
- meta/recipes-devtools/lua/lua_5.5.1.bb                      | 4 ++--
- meta/recipes-devtools/mtd/mtd-utils_2.3.1.bb                | 2 +-
- meta/recipes-devtools/nasm/nasm_3.02.bb                     | 2 +-
- meta/recipes-devtools/opkg/opkg_0.10.0.bb                   | 2 +-
- meta/recipes-devtools/orc/orc_0.4.44.bb                     | 2 +-
- meta/recipes-devtools/perl/libxml-perl_0.08.bb              | 2 +-
- meta/recipes-devtools/perl/libxml-simple-perl_2.25.bb       | 2 +-
- meta/recipes-devtools/pseudo/pseudo_git.bb                  | 4 ++--
- meta/recipes-devtools/python/python3_3.15.2.bb              | 2 +-
- meta/recipes-devtools/ruby/ruby_4.0.10.bb                   | 2 +-
- meta/recipes-devtools/unifdef/unifdef_2.12.bb               | 2 +-
- meta/recipes-extended/iptables/iptables_1.8.13.bb           | 2 +-
- meta/recipes-extended/less/less_704.bb                      | 2 +-
- meta/recipes-extended/lighttpd/lighttpd_1.4.85.bb           | 2 +-
- meta/recipes-extended/mc/mc_4.8.33.bb                       | 2 +-
- meta/recipes-extended/pigz/pigz_2.8.bb                      | 2 +-
- meta/recipes-extended/slang/slang_2.3.3.bb                  | 2 +-
- meta/recipes-extended/timezone/timezone.inc                 | 4 ++--
- meta/recipes-graphics/cairo/cairo_1.18.6.bb                 | 2 +-
- meta/recipes-graphics/drm/libdrm_2.4.134.bb                 | 2 +-
- .../startup-notification/startup-notification_0.12.bb       | 2 +-
- meta/recipes-graphics/wayland/mtdev_1.1.7.bb                | 2 +-
- meta/recipes-graphics/xorg-lib/libpthread-stubs_0.5.bb      | 2 +-
- meta/recipes-graphics/xorg-lib/libxcb_1.17.0.bb             | 2 +-
- meta/recipes-graphics/xorg-lib/xcb-util.inc                 | 2 +-
- meta/recipes-graphics/xorg-lib/xcb-util_0.4.1.bb            | 2 +-
- meta/recipes-graphics/xrestop/xrestop_0.4.bb                | 2 +-
- meta/recipes-multimedia/flac/flac_1.5.0.bb                  | 2 +-
- meta/recipes-multimedia/libogg/libogg_1.3.6.bb              | 2 +-
- meta/recipes-multimedia/libtheora/libtheora_1.2.0.bb        | 2 +-
- meta/recipes-multimedia/libtiff/tiff_4.7.2.bb               | 2 +-
- meta/recipes-multimedia/libvorbis/libvorbis_1.3.7.bb        | 2 +-
- meta/recipes-multimedia/speex/speex_1.2.1.bb                | 2 +-
- meta/recipes-multimedia/speex/speexdsp_1.2.1.bb             | 2 +-
- meta/recipes-sato/libptytty/libptytty_2.0.bb                | 2 +-
- meta/recipes-sato/rxvt-unicode/rxvt-unicode.inc             | 2 +-
- meta/recipes-support/itstool/itstool_2.0.7.bb               | 2 +-
- meta/recipes-support/libdaemon/libdaemon_0.14.bb            | 2 +-
- meta/recipes-support/libevdev/libevdev_1.14.0.bb            | 2 +-
- meta/recipes-support/libssh2/libssh2_1.11.1.bb              | 2 +-
- meta/recipes-support/liburcu/liburcu_0.15.7.bb              | 2 +-
- meta/recipes-support/lzo/lzo_2.10.bb                        | 2 +-
- meta/recipes-support/lzop/lzop_1.04.bb                      | 2 +-
- meta/recipes-support/popt/popt_1.19.bb                      | 2 +-
- meta/recipes-support/sqlite/sqlite3_3.55.0.bb               | 2 +-
- meta/recipes-support/taglib/taglib_2.3.2.bb                 | 2 +-
- 71 files changed, 76 insertions(+), 76 deletions(-)
-
+diff --git a/meta/recipes-extended/mc/mc_4.8.33.bb b/meta/recipes-extended/=
+mc/mc_4.8.33.bb
+index b09416415a..8f4af28d05 100644
+--- a/meta/recipes-extended/mc/mc_4.8.33.bb
++++ b/meta/recipes-extended/mc/mc_4.8.33.bb
+@@ -8,7 +8,7 @@ DEPENDS =3D "ncurses glib-2.0 util-linux file-replacement-n=
+ative"
+ RDEPENDS:${PN} =3D "ncurses-terminfo-base"
+ RRECOMMENDS:${PN} =3D "ncurses-terminfo"
+=20
+-SRC_URI =3D "http://ftp.midnight-commander.org/${BPN}-${PV}.tar.xz \
++SRC_URI =3D "https://ftp.osuosl.org/pub/midnightcommander/${BPN}-${PV}.tar=
+.xz \
+            file://nomandate.patch \
+            "
+ SRC_URI[sha256sum] =3D "cae149d42f844e5185d8c81d7db3913a8fa214c65f852200a9=
+d896b468af164c"
+diff --git a/meta/recipes-support/popt/popt_1.19.bb b/meta/recipes-support/=
+popt/popt_1.19.bb
+index 6161d4a7c4..114521aa40 100644
+--- a/meta/recipes-support/popt/popt_1.19.bb
++++ b/meta/recipes-support/popt/popt_1.19.bb
+@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM =3D "file://COPYING;md5=3De0206ac9471d0666=
+7e076212db20c5f4"
+=20
+ DEPENDS =3D "virtual/libiconv"
+=20
+-SRC_URI =3D "http://ftp.rpm.org/popt/releases/popt-1.x/${BP}.tar.gz \
++SRC_URI =3D "https://ftp.osuosl.org/pub/rpm/popt/releases/popt-1.x/${BP}.t=
+ar.gz \
+            file://run-ptest \
+            file://CVE-2026-18743.patch \
+            file://CVE-2026-18739.patch \
