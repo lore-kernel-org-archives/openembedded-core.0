@@ -1,162 +1,92 @@
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8116.1796980576638379838
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8670.1796983469958446465
  for <openembedded-core@lists.openembedded.org>;
- Fri, 11 Dec 2026 01:16:16 -0800
+ Fri, 11 Dec 2026 02:04:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=jcJxyX5c;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=Le1j1hEV;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.158, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id BC7A314001AD
-	for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 04:16:15 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Fri, 11 Dec 2026 04:16:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796980575;
-	 x=1797066975; bh=P+KPDEnW8C3FbJFeriitS8RCRpyMpRlpiE5svzlqyOM=; b=
-	jcJxyX5c5yXf7zVtXZ04YYJn8XE2+gCrF6q5J2HsFMUYL/WLzKySr+YnMtsFOFOe
-	S7K6GoBNbudx5F5kmpfEkn7bu33swMoLa+/MPh+LrBuDxTlPBMbK13y7aDjpXkdn
-	h4M04Inpop/4rH/2kQt/7qXKAgc5wiRJGdQu9vsTkNOBpvoggw1+p4eEwtc3j8lS
-	uEGtUADvQ3cLydyIpy6xZ0lipJUa2NbJL9Ox+hmKFUJ5OcBjFU2hMXYreqX4b4ra
-	IpW9o1CDW6vhjcDPU240oo8KVY2DIQC2AG3vNEUbRfcecdELbnuhV2OahjakMrL+
-	8vhkXyJ/6l95CZLpQeyWcQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1796980575; x=1797066975; bh=P
-	+KPDEnW8C3FbJFeriitS8RCRpyMpRlpiE5svzlqyOM=; b=Le1j1hEVlaK9kZ805
-	d7O747vFvA7XmqxSFdJQKNIlITQJrr/bDtC6xeqmLhsh2Vjw4t2xwv0/owBBIics
-	ipNvcTcYU0LjPciMIOk3XV1jZvaNBPw79TT7LHoLMSiRrxOQixsRgGoNCC3lMx3e
-	gH1HX8WlDpoepQMImmvL/6VixIHMVvgs1mrsEo8RGGX5QsL/xBOFwk/TCbQ1mdFR
-	T8GE+mnBiwki5gULK+GEFYAO5/qJeo1BrHX+/AZWSwvOsugd4VKdqPiUSMGThjpq
-	iGV6XFuvkYFh5/ZBDxta+pSGIZ0HLTUxbGMgcho4zPOZTSfi5+QaYcCps2rli7l7
-	FocPQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796980575; d=pbarker.dev;
-	mf=PHBhdWxAcGJhcmtlci5kZXY+;
-	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:MvxTBikXB7afz7Z7JXXgSSfbzHH51uurum7bvVf0B4mkyVx
-	eZjySFpF9g7GGaC8Ms3g4P9jzgcA7+N6Plzx9Kf8V9ZqwY9G+dTeCxO5p+pk7yrk
-	mO+SuSUpB3CozVNpwZKwhSHtL+ZD1ZC7xfXWkxvKs3qcIDLAveAnoQIbwy/AObRk
-	hKuFkkZR20WztEiWMkyhtSfjIco/FVKrC/Jm8VCljgMXi4SBBhAXKun80bsyNxZ2
-	LaIVsGYu1U83Y3sMpjH2uLJ99bNbO7qgN/ouAUTmQxK11GQPfVkt5cXNntGGguV8
-	Z1L1WR3K1XttWWqI0ny2wJ/3DeaYGrs5FjLmuuQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:J1j7CMbNWIQu4JG2/CqCnbZ2I03Em+jsZhEtAKoA7Mc=:sHfsFqHKWKROmS1ttCWkE0dxgFngLElgZJrMCkYDqSQ=;
-X-ME-Sender: <xms:X78bay7jRkoAurHTzGHfv4QvFqh9zqC0ZwRwyTVahXFe2oxA5SkEGQ>
-    <xme:X78bazUGhFQI5JtbqHk0S-aGuODZQ83LwMXbaN1atrsfDuqepQhbKOA4hFXp19E7T
-    tnZrREwq8m2_QUyXvN5wfmPqhOT071D3jlIpNIRmjXJkEifoOK-LDPw>
-X-ME-Received: <xmr:X78ba-1KJH3sg6xe9O9t93bxRBCICaE7XbhYFjIjzCxnK3hEhVAmo3DF7eQCdQgrBOH__CHDPhCe7Tuv-6dLw4HBYMon>
-X-ME-Proxy-Cause: dmFkZTFl3RYRlShEVrx3NLYgat/joyKjwUMW1k42S/yPcG5UJdABGzlmzCbj5BkLW8rSah
-    vLQsPUwnXGkKzmgg437gabEWoh2eRgAtOCE8HtJ/7IRRjG6OG9eqiuPpm0TXeXyTyJTrqL
-    rB7+012R9vFJTl1EeK+qu+aDuNh5eM2z48E/FMTaP60TaHHcgr8EONg49dBEgURSVbmL6/
-    hDZuHv8R/faFsADBrwh5qJVVHQb0VgtWjtq1AGcGaWssEzuXUsAYtpeuV0NpS+TV1q8X12
-    RPzRHQNKuU45YK+TOsaunl3lDZmzys0C0MuMeygPnLVYGSd5ywwwVwPGdfymg3rSm2aVQi
-    xgpBGpy9wJj6mplB5zt4Y+bypyLFTrhMqQMsCchmKKnTlHXd8vD0v0clQwqsKmHC2xR6ai
-    aqZ1WGd9EAMl8o4COIXrsRFLwm0KtihVMMA+3wgRwtkoKYVBQ/ynSPScpU0+kKrA1d94S6
-    49aK4CEJs60x7TABfAGDVUZ20XOV6xm2JQp7lsm2r9/3TeDaPBTwyHl1rwoCI5kPyjFtjz
-    lf1rEPrBH7fo2QfpBYE+tGmXoO6SOIybqClEFYbpgwPpUfviVxhGOwaj+IGi3EHn+Yt365
-    dc0ql4lszRjDDv9ZLgeDrMOv8zDWPJQc07Rj/hOyK0lxBn9H/r5HxUqN05Bw
-X-ME-Proxy: <xmx:X78ba41YC2UDZQF8bOdkIPBDfdsUBJ39-5OI1oUo6Aj-0Nj1HvLXMg>
-    <xmx:X78ba5_dwIlenMWuJp59-_Ng7InZqnaFlOVuQL02FYH8A4XrY-9S5w>
-    <xmx:X78ba923YCnFIGbdSsprPxJDtM-o_MfaZTNnLSyAnma9zUdnyVYK2Q>
-    <xmx:X78ba-_g7Rb7d96Ksgl6cbqcgcpN9Vb01-d3xNGvatPoKr4cy8cw1A>
-    <xmx:X78ba6COkyjEKKh-gieiv74ixYYDM_WpUIOoG2DmfZgQy_W25OJdt6Gv>
-Feedback-ID: i51494658:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 04:16:14 -0500 (EST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 09:16:13 +0000
-Message-Id: <DNHSG6TD0ZTM.36NU33SJF3DJD@pbarker.dev>
-From: "Paul Barker" <paul@pbarker.dev>
-To: "Niko Mauno" <niko.mauno@vaisala.com>, "Esa Jaaskela"
- <esa.jaaskela@suomi24.fi>, <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core] [PATCH] sbom-cve-check: Read the SBOM through
- IMAGE_LINK_NAME if it is set
-X-Mailer: aerc 0.22.0
-References: <20261204183008.1948784-1-esa.jaaskela@suomi24.fi>
- <DNH3GZPL5T4N.FR3ZDZFQKBDA@pbarker.dev>
- <94bd4607-7bc3-41f6-90dc-823852098a32@vaisala.com>
-In-Reply-To: <94bd4607-7bc3-41f6-90dc-823852098a32@vaisala.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=d0UsUO0s;
+ spf=pass (domain: gmail.com, ip: 209.85.221.54, mailfrom: martin.jansa@gmail.com)
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so550987f8f.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 02:04:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796983468; x=1797588268; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x5Gk3B2TlDfcTNAuJNTaWJc1q3hgrRQLzm/Jgey6ROU=;
+        b=d0UsUO0sDZXRcscAEVMEd//CQxthZp1Zg2gE9KSu3VC2S/NoGIuHPLWK+xqrxE2zVF
+         Ve+4FpFyd1riHxBZCJFvlbdLxiTjJFw9Z3ri3TrCorkfk5o/tXjRBq4pcWbkTvvrIasi
+         guQt/0i1QtZPJKNc/lApBgOETRQa/uVyJ783GMUMq0WIBSQIdMC4Cey7GCY53UHDapg/
+         SAw/N2gDySfh09tbosnWXOGX2EBRTvE/VFqll4h3nQFXZ30gNFgB8ef+zUOFT2ccMlFw
+         Y645B2wYbD53dAiNcz0U4WZyfYVhg44e9DXKIpgcJc5SbEFaWd0d9SkQS6c33j0rwdtz
+         NVfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796983468; x=1797588268;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x5Gk3B2TlDfcTNAuJNTaWJc1q3hgrRQLzm/Jgey6ROU=;
+        b=cgGfip8h7bLs16zfOmB7XREZ+OYByD0h/C3cqDMIz9aLaaqQu2zxt7DQIjb1S/T4Zo
+         mCMbzHV1rR69hGqWDi0Xh9/J96GqEWVRxkJAPeuZV84+Qxb13+MuMfLOrV4GrCLJbWb7
+         ySIFrw52key0Y7DCMPK7WzQMF6K0q+YubrBD1i0aAweo6QxyZ9flaxeQ2fV1X5J1X6PY
+         eUOqMXuT7AN4SWiNBwdWwhnCRKTay/7xJb6gCWC7Z4ZEBbZ/UyEoW83uvA2nvgzVqEUY
+         yXBMt4z092N6kQokKglSsNRglT+csfFWnciFIQH8f+aIqpW1xTK4sT9FDceOzr0joIIX
+         PUDQ==
+X-Gm-Message-State: APuU4Z83hWdvUTEvhOOhrowOmdaphqbPcdnGZC/MyvSW2pj25FnbV35P
+	8FRy0A7D9NAC/QExRq/xw8bjYPdosVhafZpf1cbImCtvZpO4BePzba/h5T7Hhmsu
+X-Gm-Gg: AZFdTZfM2VTsZDJTU07Ub/KiHC+T5rKlKqAXTRftOdBRqFuv83X2OphNWqnNHMKQ240
+	MLK80DW21YQPhj/vvqnZf7miJtbtaS4OvujIlU4/0hkjbbw5VlKK95XhhCPuL7ytsWfWvHI1wYi
+	K8yvq0MtkOuXg2ZWCLfSuT1QLqLKWGCMXGYPvyfpPqWhXfx3qGNG2qw5GL0isB9uP++ITUl2t6T
+	fB7zZ7nWYKPCCe74JjkutbJ2NhE3r75s0pQ2j9g7fceLlF8lyNZ4KZ4IZCPuj0071kAY3Z8ql76
+	H/CN8dZqWH/OZRORHTgyawd05QlDkvmxz/ihwFBJdZqJ3Dp63WzYIddAV7GvaGEnlVSLo56DLTM
+	17N7vo8lZXc3KAsKbnQ58P3XLxLtQOczKMFa6zXahqB7TFQRexCfIFq8C2m+WqYHAjJpZ1RIC60
+	qP8vOgpISHZ3TRXAqqts49cEqBSXTCrG07F9RGiDhE4pQGJdZDq0Ph51Q/9WbpTUC6LBz1uGaIP
+	6eYCmf6GxSGNJqtqLuWxksJMcnUEoHKKNmgId6btB93Xj+78ukPpU2r5E5AbNJQlLaWbz/mBaTD
+	n61WS8yvCk3Wj0MB/Z1w7OI9v5MKx6MQvUoTgIcUojxJ17youRK4E+Z/eNhsYXyu2VnIq7EIBNO
+	dbS9LQZNw6w==
+X-Received: by 2002:a05:600c:8b0e:b0:4bc:2bf9:ed2c with SMTP id 5b1f17b1804b1-4bc2bf9eeb5mr18753615e9.4.1796983467960;
+        Fri, 11 Dec 2026 02:04:27 -0800 (PST)
+Return-Path: <martin.jansa@gmail.com>
+Received: from localhost ([109.238.212.54])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bc1a66sm30529785e9.1.2026.12.11.02.04.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:04:27 -0800 (PST)
+From: martin.jansa@gmail.com
+To: openembedded-core@lists.openembedded.org
+Cc: Martin Jansa <martin.jansa@gmail.com>
+Subject: [PATCH] base.bbclass: add ssh to RECIPE_HOSTTOOLS for git:// with protocol=ssh
+Date: Fri, 11 Dec 2026 11:04:21 +0100
+Message-ID: <20261211100421.379755-1-martin.jansa@gmail.com>
+X-Mailer: git-send-email 2.56.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 09:16:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252609
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 10:04:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252610
+Content-Type: text/plain; charset="utf-8"
 
-On Thu Dec 10, 2026 at 2:44 PM GMT, Niko Mauno wrote:
-> On 12/10/26 3:41 PM, Paul Barker via openembedded-core wrote:
->> On Fri Dec 4, 2026 at 6:30 PM GMT, Esa Jaaskela wrote:
->>> If the image content stays constant and only the CVE databases change,
->>> which the AUTOREV in the sbom-cve-check fragment makes common, the
->>> do_sbom_cve_check task runs again in a new build while
->>> do_create_image_sbom_spdx task is not re-run. This in turn results in a
->>> failure, as an SBOM with the full IMAGE_NAME containing the timestamp
->>> cannot be found.
->>>
->>> Read the SBOM through the ${IMAGE_LINK_NAME}.spdx.json link if it is
->>> set. It points to the SBOM of the latest do_create_image_sbom_spdx run.
->>> Fall back to ${IMAGE_NAME}.spdx.json if IMAGE_LINK_NAME is empty.
->>>
->>> Signed-off-by: Esa Jaaskela <esa.jaaskela@suomi24.fi>
->>> ---
->>>   meta/classes-recipe/sbom-cve-check.bbclass | 2 +-
->>>   1 file changed, 1 insertion(+), 1 deletion(-)
->>>
->>> diff --git a/meta/classes-recipe/sbom-cve-check.bbclass b/meta/classes-=
-recipe/sbom-cve-check.bbclass
->>> index 451595f1d7..3a9fb39df6 100644
->>> --- a/meta/classes-recipe/sbom-cve-check.bbclass
->>> +++ b/meta/classes-recipe/sbom-cve-check.bbclass
->>> @@ -14,9 +14,9 @@ python do_sbom_cve_check() {
->>>       """
->>>       Task: Run sbom-cve-check analysis on SBOM.
->>>       """
->>> -    sbom_path =3D d.expand("${DEPLOY_DIR_IMAGE}/${IMAGE_NAME}.spdx.jso=
-n")
->>>       image_name =3D d.getVar("IMAGE_NAME")
->>>       link_name =3D d.getVar("IMAGE_LINK_NAME")
->>> +    sbom_path =3D d.expand("${DEPLOY_DIR_IMAGE}/%s.spdx.json" % (link_=
-name or image_name))
->>>       run_sbom_cve_check(d, sbom_path, image_name, link_name)
->>>   }
->>>  =20
->>=20
->> Hi,
->>=20
->> It would be simpler to always use ${IMAGE_LINK_NAME}. Do you have any
->> actual use case where IMAGE_LINK_NAME is not set?
->>=20
->
-> Hi,
->
-> Regarding actual use case, we for one build with IMAGE_LINK_NAME =3D "" t=
-o reduce the number of files published under DEPLOY_DIR_IMAGE, with IMAGE_N=
-AME set to a value which does not contain a timestamp.
->
-> Also on related note, https://docs.yoctoproject.org/ref-manual/variables.=
-html#term-IMAGE_LINK_NAME states "It is possible to set this to "" to disab=
-le symlink creation".
+From: Martin Jansa <martin.jansa@gmail.com>
 
-I discussed this with Richard and we probably need to change the docs to
-not suggest disabling symlink creation. We rely on IMAGE_LINK_NAME being
-valid in many places, and we don't want to complicate the code by adding
-conditionals to every one of those.
+Otherwise do_fetch fails with such SRC_URI fails with:
+error: cannot run ssh: No such file or directory
+fatal: unable to fork
 
-In your use case, how much do you save by clearing IMAGE_LINK_NAME?
+after ssh was removed from global HOSTTOOLS_NONFATAL in:
+https://git.openembedded.org/openembedded-core/commit/?id=4b4fc6d149e030f8d2d60f6a4e44a44d56cb8082
 
-Best regards,
+Signed-off-by: Martin Jansa <martin.jansa@gmail.com>
+---
+ meta/classes-global/base.bbclass | 2 ++
+ 1 file changed, 2 insertions(+)
 
---=20
-Paul Barker
-
+diff --git a/meta/classes-global/base.bbclass b/meta/classes-global/base.bbclass
+index b9a3c9146f5..4d0e5c0ad43 100644
+--- a/meta/classes-global/base.bbclass
++++ b/meta/classes-global/base.bbclass
+@@ -664,6 +664,8 @@ python () {
+         # Git packages should DEPEND on git-native
+         elif uri.scheme in ("git", "gitsm"):
+             d.appendVarFlag('do_fetch', 'depends', ' git-native:do_populate_sysroot')
++            if uri.params.get("protocol") == "ssh":
++                d.appendVar("RECIPE_HOSTTOOLS", ' ssh')
+ 
+         # Mercurial packages should DEPEND on mercurial-native
+         elif uri.scheme == "hg":
