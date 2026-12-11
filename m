@@ -1,264 +1,344 @@
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12272.1796996707269306201
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12186.1796996821690722059
  for <openembedded-core@lists.openembedded.org>;
- Fri, 11 Dec 2026 05:45:07 -0800
+ Fri, 11 Dec 2026 05:47:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=c0zdibK5;
- spf=pass (domain: gmail.com, ip: 74.125.82.41, mailfrom: otavio.salvador@gmail.com)
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so2294235c88.0
-        for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 05:45:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796996707; x=1797601507; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VPbwcxcMmMTi3kLYS6l+o4S0quLmZZEcIiYFeDz4gQs=;
-        b=c0zdibK5n5i/MmPK0lmq9FXTsiX20Z6o7m0ROXnO36DPehfq1zOe5DZXuENuFNbgjI
-         7ieTX6app58PQfTcrwQS+asWTUioEnotX9dxXjuz/DB2IvlBhEUj31au9kF5dqzF5pZf
-         cJ94DLP1chqEjJ0EuYtSUquHmtcj6vRRe/eRtSgNO69cN7qXkjYWbNUPbeH48WfXDTAR
-         Chkm+NEklVCuxSUaDzPR08D0+FqiUiSxIfpTo6TIsQQ2WpTpFUfkOldpe3orpBpXXMRg
-         dntnaaBsyXHjP+OTOUSCZV7DsPTL2oNhx0WAqNN/J6XIFUKs3p3XfgZ+/dfMhQmbQDIR
-         Oe0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796996707; x=1797601507;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VPbwcxcMmMTi3kLYS6l+o4S0quLmZZEcIiYFeDz4gQs=;
-        b=2NMvv8efVqDEEurrUXasjA6O2q3q4wUQphsL3v1t6uKdpMunOlmjwaPmn5qfJoAXGs
-         Q12Ug7J0yfc2HFrcwcJTTsu7mkDbfVGR+n2aBnd75a9VG7hz1XFypmfDXegmQIOu6Ije
-         4wm4PlfRI614Wz4LLv354CqbDzYZ6LNbt/6/g3qgWgJdg+D2QeFPy8rL/7cE4i2SdLk1
-         jfYiTOxxbPZPd+9pWKqHpvAdXytSYYKXlkXNK0woFy49pxM3EiVlWAA+6KGxxH4MGGVt
-         60Jj4UHQXe1bgGf1HHcQ19k9DPrzflunKNODsY5WxN2yvivFEfMFF2kKoOBAmlrNUlsz
-         lfLQ==
-X-Gm-Message-State: APuU4Z+TdfdXeOdOTjrJq5kWOedaQbNGn8tU9hV+5SB5SX+ro2IJSeDl
-	+X2m+GL3fsMVFlZSYzKR+cTQ8kEEmHpX5Y3hZqZdwXxvSJCRh0pGj9B1G3CCIw==
-X-Gm-Gg: AZFdTZdmRwXg4hj/ukTKk2DTnm9Fn+ri+Ck+DRKVcv7UEBac1wzAYdziDimOm8Rm1aV
-	5MLiGWo8Rrcv6iHpZXCwbrybqb6tITAfjVEW1txjs7U6Xa+g6FADwlvutBZU2EA7nYLm9Cu4DYv
-	dgGR9B2SggFLFMjvCqrtWC0TcEOhoPCp4g+1ANMYakPsFYjnyI0MJ/pdbMRUV0C6wFc54U4BwQO
-	1PjRYbXlQQJwtab6gDezRwlxLHuYRYp88PiZQJkBDQwbobWiSKZ+7C6cDunY/aWV54Tx6yfessy
-	POttIPGiUXYVQEOSAD7naKjTD1nObkDtHOlX9hu84zk0FXTs6XOICdXJy+cNqzMU2/OWzHaorfT
-	aSaTzzzKW9Brp7E4a+7csE6WQEHvAxh4MI1paz7agPfrSJGqKE8GNNazmXFu1sKPD3h/q2TjE//
-	CS1gWwudSvdS2GaG9ezTqvU567UQgXSuF9G0kyRGGuXhREba+NlAosVclchKCIAnXGwNBBCz/1e
-	vfRDaMK8yY0NErAT0K4+23IggyrmcmEXfjQhqzqEFsYWVnNcCTD7UqOFxGn9bZ8+XRCxMw0ZOG2
-	oTrGP/82yfepuOCHKV6x9zOdTbQcdiwRsnFMngNJAvTCm2uUgtTcH2m952+9mHVnBdiPcmXLEqV
-	YX/9weBzkAFCjcHBmGIG0HtI7HIfmmYDPZo1vmrCOGz61cGTXZsfbNM+3rHcC47tcEW50DHi7AU
-	vkismmvI8lLnLtOYly56finQMK4tIEYp8DKDjHBSV1wKsWL53HsGRbCfPiyhYnHu2ax/yByg==
-X-Received: by 2002:a05:701a:cc06:20b0:1b6:19f9:2320 with SMTP id a92af1059eb24-1b619f92732mr944077c88.10.1796996706357;
-        Fri, 11 Dec 2026 05:45:06 -0800 (PST)
-Return-Path: <otavio.salvador@gmail.com>
-Received: from localhost (200-163-147-15.user3p.v-tal.net.br. [200.163.147.15])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618941210sm6939059c88.2.2026.12.11.05.45.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:45:05 -0800 (PST)
-Sender: Otavio Salvador <otavio.salvador@gmail.com>
-From: Otavio Salvador <otavio.salvador@ossystems.tech>
-X-Google-Original-From: Otavio Salvador <otavio@ossystems.tech>
-To: openembedded-core@lists.openembedded.org
-Cc: Khem Raj <raj.khem@gmail.com>
-Subject: [PATCH] gcc: Make the arm parsecpu.awk output independent of the host awk
-Date: Fri, 11 Dec 2026 10:45:02 -0300
-Message-ID: <20261211134502.864968-1-otavio@ossystems.tech>
-X-Mailer: git-send-email 2.54.0
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=ZZl5ZYDF;
+ spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id AD97560087;
+	Fri, 11 Dec 2026 13:47:00 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796996820;
+	b=0Nzkw8ILE9+nd/nF+P3KTETOdzFlIxyB0u04VyLrFRvGCcMJTvf1CNu1t19ZO93bsrCs
+	 6LwKWldyQdfII44uDLQpw6sQ+6VjXLvrDt38mY4ciBfs1/OerUg4Msfkjlydob7lvthhW
+	 TRuj5dVE5vq8rF++c5/5D+9sEYBncbQM0PACWHXZtAG1CrhbX7BL4XkfanJ/RsZKP74n8
+	 PXfLT65leEfzeU4G9yFkeyMgdFoL9QExxV2t0fvLdxNDXmPvoZ7tjA7G1aeHW8L9nqlvZ
+	 LSibHfjo+JjuBJBPym9qjZHO0TmKsEVPCfUoede21amJ3/QhyvCcjvfIz3Gnu0ZsJ+A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796996820;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+Fg0cmFrtOS7ymt+Sky5WKVndIeuhjl2VeV3DgXf5Co=;
+	b=kHJD5CBrbSC3Jj45YxZgiQH2Cn/GwTsw84CQ/bi8ceXL3n3DfJ1P/zmYEE5R7p87Sb2f
+	 q1SXRVwNnWzILMBdTD6y+boHZkZgxPKQC64hUKGkD68VUh1PRXgmdxozioYkX43tyYVL0
+	 axVwll48kHXhSMp88oS8vi8BSJC8wRA5T6laASDfqf8RHrLUs1oC+1PqXLSq/DR0sBU9H
+	 2qBdTgxFiQdj7+tWcsHcosgWHHoxQIxJ2476/8LzQwkBZJoyLaq3UIRVme2dY+oBbVETX
+	 bBbRujEEdQh8q2bXhscx+/k+MJ9uz5LRiC36ROxwPqRvyvXX/EsgjFykx0/N4w/XX0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1F2B51F00A04;
+	Fri, 11 Dec 2026 13:46:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996820;
+	bh=+Fg0cmFrtOS7ymt+Sky5WKVndIeuhjl2VeV3DgXf5Co=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZZl5ZYDFY87Lj6FRz7xaLCI18gxuuZl+HcgqKKOnMamzzObJpQouuqTwIkTQb8T8u
+	 ZRAfcz85MUTjmea2BTv3qz/Ld0RNVgrvA6sjVuiKKTUoDQySdu/0ZGjwnmocm4Jq+6
+	 rvaEjDmuH7c53+9hLP6Dfm5njBgkLCCQG+HkZrB4acJFa7TD/hHh/aJtZtN9Rj6C8x
+	 psLE53yb34VWgpQGBOQh562ArokFMi69lFsGQgA3kdQPc4bXZv1vdTQUELHcCCISVa
+	 egMAURt+GThl8F9JqOCoZx2efWo4LAwHY9unPee9bSlrfWL/XHNJteps0DtSDWp8uU
+	 VAEVr4Bc2gvog==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9ECCA52856;
+	Fri, 11 Dec 2026 13:46:58 +0000 (UTC)
+From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
+Date: Fri, 11 Dec 2026 13:46:43 +0000
+Subject: [PATCH 2/2] spdx30: add upstream backport refs to patch files
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 13:45:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252627
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-spdx-upstream-v1-2-73b9255b3213@ericsson.com>
+References: <20261211-spdx-upstream-v1-0-73b9255b3213@ericsson.com>
+In-Reply-To: <20261211-spdx-upstream-v1-0-73b9255b3213@ericsson.com>
+To: JPEWhacker@gmail.com, openembedded-core@lists.openembedded.org
+Cc: Daniel Turull <daniel.turull@ericsson.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796996817; l=10998;
+ i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
+ bh=IJsMWqXM8+KmnxHw26mDCVuDZyJqH8UlFp5kZOslbLA=;
+ b=OkQQohZrKWPVYS6mhGefwGCgr44yoeU4aV2k2OcewD87Vghc6J/c8yFZc3i8eJ+FWVbdaqMLs
+ PIasjnT5eTyApBS9pTAl76BdKs2oOsubUdnNbJA1f9/vGUgrlu6RcIo
+X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
+ pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
+X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
+ with auth_id=1240
+X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
+Reply-To: daniel.turull@ericsson.com
+Content-Transfer-Encoding: 7bit
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 13:47:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252630
 
-gcc/config/arm/parsecpu.awk prints the isa_feature enum, the ISA_*
-feature groups, the all_implied_fbits table and the vendor tables in
-the order of "for (key in array)" loops. Awk does not define this
-order, and it changes between awk implementations and versions. The
-generated arm-isa.h goes into the libgcc startup files, so crtbegin.o
-and crtend.o, and every ARM binary linked with them, depend on the awk
-of the host that built the compiler.
+From: Daniel Turull <daniel.turull@ericsson.com>
 
-A static binary built on a host with gawk 5.1.1 to 5.3.1 and the same
-binary built on a host with gawk 5.3.2 or later differ in the
-all_implied_fbits table, with identical code. mawk and busybox awk give
-other results again.
+Patches with "Upstream-Status: Backport [...]" get a vcs ExternalRef per
+upstream URL on their software_File, so that SBOM consumers can trace
+patches back to upstream. As with the vcs reference of git downloads,
+the locator is only the repository or commit URL. A commit that follows
+a URL is added to the comment. It is done in the build document and in the
+static one, where the VEX data links the CVEs to the patch files.
 
-Add a patch that prints the keys in sorted order, with an insertion
-sort that works in any POSIX awk. With the patch, all seven parsecpu.awk
-commands give the same output with gawk 5.1.1, 5.3.1 and 5.4.1, mawk
-and busybox awk on the GCC 16.2.0 sources. Only the order of the
-entries changes.
+Headers that spread the URLs over several lines are not handled.
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
+No recipe in meta-selftest has a backported patch, so add the
+spdx-backport-test recipe with patches for the different header forms.
+
+Tested with oe-selftest -r spdx.SPDX30Check.test_patch_upstream_backport_refs.
+
+AI-Generated: Uses Kiro (claude-sonnet-5.5)
+Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
-Tested on a wrynose build with GCC 15.3.0 for an ARM machine. The
-script is the same in 15.3.0 and 16.2.0 except for the copyright years.
-Without the patch, building gcc-cross with gawk 5.1.1 and with gawk 5.4.1
-gives different crtbeginT.o and crtend.o, and so different static
-binaries. With the patch, both give byte-identical crtbeginT.o, crtend.o
-and binaries.
+ .../spdx/files/0001-backport-cve.patch             |  9 +++++
+ .../spdx/files/0002-backport-two-urls.patch        |  8 ++++
+ .../spdx/files/0003-backport-bare.patch            |  8 ++++
+ .../spdx/files/0004-backport-git.patch             |  8 ++++
+ .../spdx/files/0005-backport-punctuation.patch     |  8 ++++
+ .../spdx/files/0006-backport-gitweb.patch          |  8 ++++
+ .../recipes-test/spdx/spdx-backport-test_1.0.bb    | 19 +++++++++
+ meta/lib/oe/spdx30_tasks.py                        | 45 +++++++++++++++++-----
+ meta/lib/oeqa/selftest/cases/spdx.py               | 39 +++++++++++++++++++
+ 9 files changed, 142 insertions(+), 10 deletions(-)
 
- meta/recipes-devtools/gcc/gcc-16.2.inc        |   1 +
- ...u.awk-output-independent-of-the-awk-.patch | 141 ++++++++++++++++++
- 2 files changed, 142 insertions(+)
- create mode 100644 meta/recipes-devtools/gcc/gcc/0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch
-
-diff --git a/meta/recipes-devtools/gcc/gcc-16.2.inc b/meta/recipes-devtools/gcc/gcc-16.2.inc
-index f6ad0b3ea2..7835df77c7 100644
---- a/meta/recipes-devtools/gcc/gcc-16.2.inc
-+++ b/meta/recipes-devtools/gcc/gcc-16.2.inc
-@@ -80,6 +80,7 @@ SRC_URI = "${BASEURI} \
- 	   file://0029-CVE-2026-114691.patch \
- 	   file://0030-CVE-2026-115455.patch \
- 	   file://0031-arm-Limit-NEON-vector-misalignment-handling-to-vecto.patch \
-+	   file://0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch \
- "
- 
- UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-diff --git a/meta/recipes-devtools/gcc/gcc/0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch b/meta/recipes-devtools/gcc/gcc/0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch
+diff --git a/meta-selftest/recipes-test/spdx/files/0001-backport-cve.patch b/meta-selftest/recipes-test/spdx/files/0001-backport-cve.patch
 new file mode 100644
-index 0000000000..1868eeff23
+index 0000000000..d07a3d56da
 --- /dev/null
-+++ b/meta/recipes-devtools/gcc/gcc/0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch
-@@ -0,0 +1,141 @@
-+From 2b19be2a60e1b8a0514bffb812f6548756bb023e Mon Sep 17 00:00:00 2001
-+From: Otavio Salvador <otavio@ossystems.tech>
-+Date: Fri, 11 Dec 2026 10:03:45 -0300
-+Subject: [PATCH] arm: Make parsecpu.awk output independent of the awk
-+ implementation
++++ b/meta-selftest/recipes-test/spdx/files/0001-backport-cve.patch
+@@ -0,0 +1,9 @@
++Fix something
 +
-+parsecpu.awk prints several tables in the order of "for (key in array)"
-+loops.  POSIX does not define this order, and it changes between awk
-+implementations and versions.  The generated arm-isa.h therefore depends
-+on the awk of the build host.  For example, gawk 5.1.1 to 5.3.1 and
-+gawk 5.3.2 and later number the isa_feature bits differently and order
-+all_implied_fbits differently, and mawk and busybox awk give two more
-+results.  arm-isa.h is included in the libgcc startup files, so
-+crtbegin.o and crtend.o, and with them every program built with the
-+compiler, are not the same when the compiler is built on different
-+hosts.
++CVE: CVE-2099-0001
++Upstream-Status: Backport [https://git.example.com/proj/commit/?id=1111]
 +
-+Print the keys in sorted order.  The new sort_keys function collects
-+the keys of an array and sorts them with an insertion sort, which works
-+in any POSIX awk.  All the generated files now have the same content
-+with gawk 5.1.1, 5.3.1 and 5.4.1, gawk --posix, mawk and busybox awk.
-+Only the order of the entries changes; the sets of entries are the same.
++--- /dev/null
+++++ b/file1
++@@ -0,0 +1 @@
+++file1
+diff --git a/meta-selftest/recipes-test/spdx/files/0002-backport-two-urls.patch b/meta-selftest/recipes-test/spdx/files/0002-backport-two-urls.patch
+new file mode 100644
+index 0000000000..32952954c2
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0002-backport-two-urls.patch
+@@ -0,0 +1,8 @@
++Fix something else
 +
-+gcc/ChangeLog:
++Upstream-Status: Backport [https://example.com/c/aaaa, https://example.com/c/bbbb]
 +
-+	* config/arm/parsecpu.awk (sort_keys): New function.
-+	(print_isa_bits_for): Print the bits in sorted order.
-+	(gen_isa): Print the features, the feature groups, the bits of
-+	each group and the implied bits in sorted order.
-+	(gen_native): Print the vendors in sorted order.
++--- /dev/null
+++++ b/file2
++@@ -0,0 +1 @@
+++file2
+diff --git a/meta-selftest/recipes-test/spdx/files/0003-backport-bare.patch b/meta-selftest/recipes-test/spdx/files/0003-backport-bare.patch
+new file mode 100644
+index 0000000000..6f75478588
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0003-backport-bare.patch
+@@ -0,0 +1,8 @@
++Fix something without a reference
 +
-+Upstream-Status: Pending
++Upstream-Status: Backport
 +
-+Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
-+---
-+ gcc/config/arm/parsecpu.awk | 46 ++++++++++++++++++++++++++++---------
-+ 1 file changed, 35 insertions(+), 11 deletions(-)
++--- /dev/null
+++++ b/file3
++@@ -0,0 +1 @@
+++file3
+diff --git a/meta-selftest/recipes-test/spdx/files/0004-backport-git.patch b/meta-selftest/recipes-test/spdx/files/0004-backport-git.patch
+new file mode 100644
+index 0000000000..b510352e76
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0004-backport-git.patch
+@@ -0,0 +1,8 @@
++Fix something from a git repository
 +
-+diff --git a/gcc/config/arm/parsecpu.awk b/gcc/config/arm/parsecpu.awk
-+index bb67ff1..e3e72bb 100644
-+--- a/gcc/config/arm/parsecpu.awk
-++++ b/gcc/config/arm/parsecpu.awk
-+@@ -86,6 +86,20 @@ function tune_flag_pfx (f) {
-+     return "TF_" f
-+ }
-+ 
-++# Store the indices of ARR in KEYS[1..N], sorted, and return N.  The
-++# order of "for (i in arr)" is not defined, and depends on the awk
-++# implementation and version, so use this for any output.
-++function sort_keys (arr, keys,    k, n, i, j, t) {
-++    n = 0
-++    for (k in arr) keys[++n] = k
-++    for (i = 2; i <= n; i++) {
-++	t = keys[i]
-++	for (j = i - 1; j > 0 && keys[j] > t; j--) keys[j + 1] = keys[j]
-++	keys[j + 1] = t
-++    }
-++    return n
-++}
-++
-+ # Print out the bits for the features in FLIST, which may be a
-+ # mixture of fgroup and individual bits.  Print each feature needed
-+ # exactly once.  Terminate the list with isa_nobit.  Prefix each line by
-+@@ -110,8 +124,9 @@ function print_isa_bits_for (flist, indent) {
-+     print indent "{\n" indent "  "
-+     ORS = ", "
-+     count = 0
-+-    for (bname in pbit) {
-+-	print "isa_bit_" bname
-++    npbit = sort_keys(pbit, pbit_keys)
-++    for (k = 1; k <= npbit; k++) {
-++	print "isa_bit_" pbit_keys[k]
-+ 	count++
-+ 	if (count == 4) {
-+ 	    count = 0
-+@@ -167,19 +182,23 @@ function gen_isa () {
-+     boilerplate("C")
-+     print "enum isa_feature {"
-+     print "  isa_nobit = 0,"
-+-    for (fbit in features) {
-+-	print "  isa_bit_" fbit ","
-++    nfbit = sort_keys(features, fbit_keys)
-++    for (k = 1; k <= nfbit; k++) {
-++	print "  isa_bit_" fbit_keys[k] ","
-+     }
-+     print "  isa_num_bits"
-+     print "};\n"
-+ 
-+-    for (fgrp in fgroup) {
-++    nfgrp = sort_keys(fgroup, fgrp_keys)
-++    for (g = 1; g <= nfgrp; g++) {
-++	fgrp = fgrp_keys[g]
-+ 	print "#define ISA_"fgrp " \\"
-+ 	z = ORS
-+ 	ORS = ""
-+ 	first = 1
-+-	for (bitcomb in fgrp_bits) {
-+-	    split (bitcomb, bitsep, SUBSEP)
-++	nbitcomb = sort_keys(fgrp_bits, bitcomb_keys)
-++	for (k = 1; k <= nbitcomb; k++) {
-++	    split (bitcomb_keys[k], bitsep, SUBSEP)
-+ 	    if (bitsep[1] == fgrp) {
-+ 		if (first) {
-+ 		    first = 0
-+@@ -201,8 +220,9 @@ function gen_isa () {
-+     print "};\n"
-+     print "static const struct fbit_implication all_implied_fbits[] ="
-+     print "{"
-+-    for (impl in implied_bits) {
-+-      split (impl, impl_parts, SUBSEP)
-++    nimpl = sort_keys(implied_bits, impl_keys)
-++    for (k = 1; k <= nimpl; k++) {
-++      split (impl_keys[k], impl_parts, SUBSEP)
-+       print "  { isa_bit_" impl_parts[2] ", isa_bit_" impl_parts[1] " },"
-+     }
-+     print "  { isa_nobit, isa_nobit }"
-+@@ -428,7 +448,9 @@ function gen_comm_data () {
-+ function gen_native () {
-+     boilerplate("C")
-+ 
-+-    for (vendor in vendor_ids) {
-++    nvendor = sort_keys(vendor_ids, vendor_keys)
-++    for (v = 1; v <= nvendor; v++) {
-++	vendor = vendor_keys[v]
-+ 	print "static struct vendor_cpu vendor"vendor"_cpu_table[] = {"
-+ 	ncpus = split (cpu_list, cpus)
-+ 
-+@@ -443,7 +465,9 @@ function gen_native () {
-+     }
-+ 
-+     print "\nstatic struct vendor vendors_table[] = {"
-+-    for (vendor in vendor_ids) {
-++    nvendor = sort_keys(vendor_ids, vendor_keys)
-++    for (v = 1; v <= nvendor; v++) {
-++	vendor = vendor_keys[v]
-+ 	print "  {\"0x"vendor"\", vendor"vendor"_cpu_table},"
-+     }
-+     print "  {NULL, NULL}"
-+-- 
-+2.54.0
++Upstream-Status: Backport [git://git.example.com/proj.git 0123456789abcdef0123456789abcdef01234567]
 +
++--- /dev/null
+++++ b/file4
++@@ -0,0 +1 @@
+++file4
+diff --git a/meta-selftest/recipes-test/spdx/files/0005-backport-punctuation.patch b/meta-selftest/recipes-test/spdx/files/0005-backport-punctuation.patch
+new file mode 100644
+index 0000000000..be2ffd16c5
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0005-backport-punctuation.patch
+@@ -0,0 +1,8 @@
++Fix something with a noisy header
++
++Upstream-Status: Backport [https://example.com/c/cccc 20230101, https://example.com/c/dddd deadbeef, https://example.com/c/eeee 0123456789abcdef0123456789abcdef0123456, https://example.com/c/ffff 0123456789abcdef0123456789abcdef012345678), see https://example.com/c/cccc.]
++
++--- /dev/null
+++++ b/file5
++@@ -0,0 +1 @@
+++file5
+diff --git a/meta-selftest/recipes-test/spdx/files/0006-backport-gitweb.patch b/meta-selftest/recipes-test/spdx/files/0006-backport-gitweb.patch
+new file mode 100644
+index 0000000000..ed65818bf7
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0006-backport-gitweb.patch
+@@ -0,0 +1,8 @@
++Fix something from a gitweb URL
++
++Upstream-Status: Backport [https://git.example.com/?p=proj.git;a=commit;h=0123abcd]
++
++--- /dev/null
+++++ b/file6
++@@ -0,0 +1 @@
+++file6
+diff --git a/meta-selftest/recipes-test/spdx/spdx-backport-test_1.0.bb b/meta-selftest/recipes-test/spdx/spdx-backport-test_1.0.bb
+new file mode 100644
+index 0000000000..d79966474c
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/spdx-backport-test_1.0.bb
+@@ -0,0 +1,19 @@
++SUMMARY = "Test recipe for the upstream references of backported patches in SPDX"
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
++
++INHIBIT_DEFAULT_DEPS = "1"
++
++SRC_URI = "file://0001-backport-cve.patch \
++           file://0002-backport-two-urls.patch \
++           file://0003-backport-bare.patch \
++           file://0004-backport-git.patch \
++           file://0005-backport-punctuation.patch \
++           file://0006-backport-gitweb.patch \
++           "
++
++S = "${UNPACKDIR}"
++
++inherit nopackages
++
++EXCLUDE_FROM_WORLD = "1"
+diff --git a/meta/lib/oe/spdx30_tasks.py b/meta/lib/oe/spdx30_tasks.py
+index 8f4e3dc4fc..ef46895ff8 100644
+--- a/meta/lib/oe/spdx30_tasks.py
++++ b/meta/lib/oe/spdx30_tasks.py
+@@ -463,6 +463,28 @@ def enrich_source_package(d, dl, fd, file_name, primary_purpose):
+             )
+ 
+ 
++def add_patch_upstream_refs(spdx_file, patch_file):
++    """Add the upstream URLs of a backported patch as external references."""
++    status = oe.patch.get_upstream_status(patch_file)
++    if not status or status[0] != "Backport":
++        return
++
++    seen = {url for r in spdx_file.externalRef for url in r.locator}
++    # A URL, which does not end in punctuation, and the full commit hash that may follow it
++    for url, rev in re.findall(r"((?:https?|git)://[^\s\]<>)]*[^\s\]<>).,;:'\"])(?:\s+([0-9a-f]{40})\b)?", status[1]):
++        if url in seen:
++            continue
++
++        seen.add(url)
++        spdx_file.externalRef.append(
++            oe.spdx30.ExternalRef(
++                externalRefType=oe.spdx30.ExternalRefType.vcs,
++                locator=[url],
++                comment="Upstream-Status: Backport" + (", commit " + rev if rev else ""),
++            )
++        )
++
++
+ def set_package_identity(d, dl, fd):
+     """Set name, version and PURL of a download that names a package.
+ 
+@@ -525,6 +547,8 @@ def add_download_files(d, objset):
+                     fd.localpath,
+                     purposes=[primary_purpose],
+                 )
++                if primary_purpose == oe.spdx30.software_SoftwarePurpose.patch:
++                    add_patch_upstream_refs(file, fd.localpath)
+                 inputs.add(file)
+ 
+         else:
+@@ -872,17 +896,18 @@ def create_recipe_spdx(d):
+                 )
+                 patches = []
+                 for idx, filepath in enumerate(resources):
+-                    patches.append(
+-                        recipe_objset.new_file(
+-                            recipe_objset.new_spdxid(
+-                                "patch", str(idx), os.path.basename(filepath)
+-                            ),
+-                            os.path.basename(filepath),
+-                            filepath,
+-                            purposes=[oe.spdx30.software_SoftwarePurpose.patch],
+-                            hashfile=os.path.isfile(filepath),
+-                        )
++                    patch = recipe_objset.new_file(
++                        recipe_objset.new_spdxid(
++                            "patch", str(idx), os.path.basename(filepath)
++                        ),
++                        os.path.basename(filepath),
++                        filepath,
++                        purposes=[oe.spdx30.software_SoftwarePurpose.patch],
++                        hashfile=os.path.isfile(filepath),
+                     )
++                    if os.path.isfile(filepath):
++                        add_patch_upstream_refs(patch, filepath)
++                    patches.append(patch)
+ 
+                 if patches:
+                     recipe_objset.new_scoped_relationship(
+diff --git a/meta/lib/oeqa/selftest/cases/spdx.py b/meta/lib/oeqa/selftest/cases/spdx.py
+index 17484df591..505d5bfc03 100644
+--- a/meta/lib/oeqa/selftest/cases/spdx.py
++++ b/meta/lib/oeqa/selftest/cases/spdx.py
+@@ -397,6 +397,45 @@ class SPDX30Check(SPDX3CheckBase, OESelftestTestCase):
+             f"in SPDX output (defensive handling verified)"
+         )
+ 
++    def test_patch_upstream_backport_refs(self):
++        """Test that the upstream URLs of backported patches are external references."""
++        vcs = oe.spdx30.ExternalRefType.vcs
++        comment = "Upstream-Status: Backport"
++        url = "https://git.example.com/proj/commit/?id=1111"
++
++        def patch_refs(objset):
++            return {
++                f.name: [(r.externalRefType, r.locator[0], r.comment) for r in f.externalRef]
++                for f in objset.foreach_type(oe.spdx30.software_File)
++            }
++
++        refs = patch_refs(self.check_recipe_spdx(
++            "spdx-backport-test",
++            "{DEPLOY_DIR_SPDX}/{SSTATE_PKGARCH}/builds/build-spdx-backport-test.spdx.json",
++        ))
++        self.assertEqual(refs["0001-backport-cve.patch"], [(vcs, url, comment)])
++        self.assertCountEqual(refs["0002-backport-two-urls.patch"], [
++            (vcs, "https://example.com/c/aaaa", comment),
++            (vcs, "https://example.com/c/bbbb", comment),
++        ])
++        self.assertEqual(refs["0003-backport-bare.patch"], [])
++        self.assertEqual(refs["0004-backport-git.patch"], [
++            (vcs, "git://git.example.com/proj.git", f"{comment}, commit 0123456789abcdef0123456789abcdef01234567"),
++        ])
++        self.assertEqual(refs["0005-backport-punctuation.patch"], [
++            (vcs, f"https://example.com/c/{c}", comment) for c in ("cccc", "dddd", "eeee", "ffff")
++        ])
++        self.assertEqual(refs["0006-backport-gitweb.patch"], [
++            (vcs, "https://git.example.com/?p=proj.git;a=commit;h=0123abcd", comment),
++        ])
++
++        refs = patch_refs(self.check_recipe_spdx(
++            "spdx-backport-test",
++            "{DEPLOY_DIR_SPDX}/{SSTATE_PKGARCH}/static/static-spdx-backport-test.spdx.json",
++            task="create_recipe_spdx",
++        ))
++        self.assertEqual(refs["0001-backport-cve.patch"], [(vcs, url, comment)])
++
+     def test_version_extraction_patterns(self):
+         """Test that version extraction works for various package formats.
+ 
+
 -- 
-2.54.0
+2.51.0
+
 
