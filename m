@@ -1,28 +1,29 @@
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14819.1797003968403071533
+Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.14818.1797003968402994861
  for <openembedded-core@lists.openembedded.org>;
  Fri, 11 Dec 2026 07:46:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm2 header.b=F7xdcLQH;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-1329275-202612111546057a81f32ef40002078b-vks523@rts-flowmailer.siemens.com)
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 202612111546057a81f32ef40002078b
+ dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm2 header.b=ZYNwMt5d;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.225, mailfrom: fm-1329275-20261211154605110fc2d913000207d6-zpr7ww@rts-flowmailer.siemens.com)
+Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 20261211154605110fc2d913000207d6
         for <openembedded-core@lists.openembedded.org>;
-        Fri, 11 Dec 2026 16:46:05 +0100
+        Fri, 11 Dec 2026 16:46:06 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=adrian.freihofer@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=ZPh+3duNpDAeZ8ThdQJNBi1FkMk2y/88hMWxa98lJxE=;
- b=F7xdcLQH1gS9/3SraH0ZSUKt3hWSULVov4HqY8taxv+cmoDNPI7RiU+0aqetibvPUyse1T
- VG4s6KS2xeie7qSew3TRAyr1a4GdsStBIuMwOD15RD6meYQE2ECIvNSr1y/tBVmD/8ykZrN2
- T0D9TP5P9l3S0ywWRL6+aJ9pbk8jLDLjk7Xu/dNQzmB52/8hLdpb55Jc6jhEXkLPhg/eGQUZ
- kP4YVtuZp0E6/IjGxgR/ZpDB6RSoUueDIWaIpkUrpuCcpBhHHSsdjeNT3RiPNVoHABklkWAe
- bTJVYGBRyoo5QKfkytgr4Av8Hy2/MvvhhBOP0gmTgMOB5lKxUjGKYoMQ==;
+ bh=7djgyR/hGEWhIZVHwzqJnKyYjz1MeJV/WioTQ/OefYA=;
+ b=ZYNwMt5dG20pbCc2CHgWnpv8lN2b8mWGBnDA36k+Yq8kC13tEn+1RWKJfvE6I5VpYkYr5N
+ inejkiSQdYbO0h5bFXb7vKC0SPzeY9qPRVF0vKDXcdLYUYpx38YpsUO56KFRqNqf+6jLBuUz
+ PpuyEmaDPpjfZWy46g2pI/ZNq6NAPKlIC0+YeQKybwOPZV17kp0LmfNni6/Irylx0XdDMiC/
+ 5Ob6kiNw5NkNWXD7cGiShOzddu53uKOfGfHdaOcWYhV5w7tweGvr0TzsXRD4otFzpfYIzpDZ
+ Q+KRYseGdpMeMlGXiT6sBf2ZiFn3AY6FfDmgzkvmyNRk6Occ9rRvTQKA==;
 From: Adrian Freihofer <adrian.freihofer@siemens.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Adrian Freihofer <adrian.freihofer@siemens.com>
-Subject: [PATCH v5 1/8] oe-selftest: fitimage: derive expected DTBs from test-dtbs-as-ext variables
-Date: Fri, 11 Dec 2026 16:44:32 +0100
-Message-ID: <20261211154540.1894803-2-adrian.freihofer@siemens.com>
+Cc: Vahid Gharaee <vgharaee@gmail.com>,
+	Adrian Freihofer <adrian.freihofer@siemens.com>
+Subject: [PATCH v5 5/8] oe.fitimage: support multiple kernels and custom configurations
+Date: Fri, 11 Dec 2026 16:44:36 +0100
+Message-ID: <20261211154540.1894803-6-adrian.freihofer@siemens.com>
 In-Reply-To: <20261211154540.1894803-1-adrian.freihofer@siemens.com>
 References: <20261211154540.1894803-1-adrian.freihofer@siemens.com>
 MIME-Version: 1.0
@@ -31,191 +32,238 @@ X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1329275:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 15:46:16 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252651
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252652
 Content-Type: text/plain; charset="utf-8"
 
-The expected DTBs and DTB symlinks of the test-dtbs-as-ext recipe were
-hardcoded in the tests. The configuration nodes of the symlinks were
-derived from the "-alias" naming convention.
+From: Vahid Gharaee <vgharaee@gmail.com>
 
-Declare the DTBs and the symlinks with their targets in DT_FILES and the
-new TEST_DTB_SYMLINKS variable of the recipe, and use them to build and
-deploy the files. The tests get the expected DTBs and symlinks from
-these variables, rather than from whatever files happen to be deployed.
-Kernel DTBs that are overridden by an external DTB with the same name
-are skipped, as kernel-fit-image.bbclass does. This allows testing
-other DTB and symlink layouts.
+Allow adding more than one kernel image node to a FIT image, e.g. a
+regular and a real-time kernel, and configurations selecting them.
 
-No functional change for the existing test cases.
+The first kernel added is referenced by the configurations generated per
+DTB. fitimage_emit_section_config_custom() adds a configuration referring
+to any kernel and optionally to a DTB or DTB alias, looked up by the id
+used to add it rather than by the node name. fitimage_set_default_config()
+selects the default configuration by name.
 
-Based on a patch by Vahid Gharaee <vgharaee@gmail.com>.
+The default configuration is now written by write_its_file() instead of
+fitimage_emit_section_config(), so that it can still be changed after the
+configurations have been emitted. Duplicate image node, DTB and
+configuration names are rejected, as well as selecting a kernel for a
+devicetree overlay configuration, which never refers to a kernel.
 
+Signed-off-by: Vahid Gharaee <vgharaee@gmail.com>
 Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
 ---
- .../recipes-test/ext-dtb/test-dtbs-as-ext.bb  | 16 ++++-
- meta/lib/oeqa/selftest/cases/fitimage.py      | 68 ++++++++++++-------
- 2 files changed, 58 insertions(+), 26 deletions(-)
+ meta/lib/oe/fitimage.py | 95 +++++++++++++++++++++++++++++++++++------
+ 1 file changed, 82 insertions(+), 13 deletions(-)
 
-diff --git a/meta-selftest/recipes-test/ext-dtb/test-dtbs-as-ext.bb b/meta-selftest/recipes-test/ext-dtb/test-dtbs-as-ext.bb
-index 217ca36235..7add82d48f 100644
---- a/meta-selftest/recipes-test/ext-dtb/test-dtbs-as-ext.bb
-+++ b/meta-selftest/recipes-test/ext-dtb/test-dtbs-as-ext.bb
-@@ -15,11 +15,21 @@ SRC_URI = "\
-     file://test-overlay.dts \
- "
+diff --git a/meta/lib/oe/fitimage.py b/meta/lib/oe/fitimage.py
+index f2f4b9055b..00ae9d53b3 100644
+--- a/meta/lib/oe/fitimage.py
++++ b/meta/lib/oe/fitimage.py
+@@ -145,8 +145,11 @@ class ItsNodeConfiguration(ItsNode):
+ class ItsNodeRootKernel(ItsNode):
+     """Create FIT images for the kernel
  
--# Sym-links are handled as extra configuration nodes in FIT images.
-+# The DTBs and DTB symlinks (<symlink>:<target>) provided by this recipe.
-+# The fitimage oe-selftests expect them in the FIT image.
-+DT_FILES = "test-ext.dtb test-overlay.dtbo"
-+TEST_DTB_SYMLINKS = "test-ext-alias.dtb:test-ext.dtb"
-+
-+test_dtbs_add_extra() {
-+    for symlink in ${TEST_DTB_SYMLINKS}; do
-+        ln -sf "${symlink#*:}" "$1/${symlink%%:*}"
-+    done
-+}
-+
- do_install:append() {
--    ln -sf test-ext.dtb "${D}/boot/devicetree/test-ext-alias.dtb"
-+    test_dtbs_add_extra "${D}/boot/devicetree"
- }
+-    Currently only a single kernel (no less or more) can be added to the FIT
+-    image along with 0 or more device trees and 0 or 1 ramdisk.
++    One or more kernels can be added to the FIT image along with 0 or more
++    device trees and 0 or 1 ramdisk. The first kernel added is the default
++    kernel referenced by the automatically generated configurations.
++    Additional configurations referring to other kernels can be added with
++    fitimage_emit_section_config_custom().
  
- do_deploy:append() {
--    ln -sf test-ext.dtb "${DEPLOYDIR}/devicetree/test-ext-alias.dtb"
-+    test_dtbs_add_extra "${DEPLOYDIR}/devicetree"
- }
-diff --git a/meta/lib/oeqa/selftest/cases/fitimage.py b/meta/lib/oeqa/selftest/cases/fitimage.py
-index e30aa95d44..bf6ad7ca27 100644
---- a/meta/lib/oeqa/selftest/cases/fitimage.py
-+++ b/meta/lib/oeqa/selftest/cases/fitimage.py
-@@ -432,25 +432,47 @@ class FitImageTestCase(OESelftestTestCase):
-             mapped_name = dtb.replace('/', '_')
-         return mapped_name
+     If a device tree included in the FIT image, the default configuration is the
+     firt DTB. If there is no dtb present than the default configuation the kernel.
+@@ -190,7 +193,10 @@ class ItsNodeRootKernel(ItsNode):
  
-+    # Variables of the test-dtbs-as-ext recipe describing the DTBs it provides
-+    EXT_DTB_RECIPE = "test-dtbs-as-ext"
-+    EXT_DTB_VARS = ('DT_FILES', 'TEST_DTB_SYMLINKS')
+         self._dtbs = []
+         self._dtb_alias = []
+-        self._kernel = None
++        # DTB ids as passed to fitimage_emit_section_dtb(_alias) mapped to their nodes
++        self._dtbs_by_id = {}
++        self._default_conf = None
++        self._kernels = {}
+         self._ramdisk = None
+         self._bootscr = None
+         self._setup = None
+@@ -210,11 +216,18 @@ class ItsNodeRootKernel(ItsNode):
+                 bb.fatal("FIT image signing is enabled for individual images but no image key name is provided.")
+ 
+     def write_its_file(self, itsfile):
++        if self._default_conf:
++            self.configurations.add_property('default', self._default_conf)
+         with open(itsfile, 'w') as f:
+             f.write("/dts-v1/;\n\n")
+             self.emit(f, 0)
+ 
++    def _check_image_id_unique(self, image_id):
++        if any(node.name == image_id for node in self.images.sub_nodes):
++            bb.fatal("Image node '%s' already exists in the ITS file." % image_id)
 +
-+    @staticmethod
-+    def _get_external_dtb_files(bb_vars):
-+        """Return the DTBs and DTB symlinks {symlink: target} provided by test-dtbs-as-ext
+     def its_add_node_image(self, image_id, description, image_type, compression, opt_props):
++        self._check_image_id_unique(image_id)
+         image_node = ItsNodeImage(
+             image_id,
+             self.images,
+@@ -239,6 +252,7 @@ class ItsNodeRootKernel(ItsNode):
+         return image_node
+ 
+     def its_add_node_dtb(self, image_id, description, image_type, compression, opt_props, compatible):
++        self._check_image_id_unique(image_id)
+         dtb_node = ItsNodeDtb(
+             image_id,
+             self.images,
+@@ -264,10 +278,10 @@ class ItsNodeRootKernel(ItsNode):
+         return dtb_node
+ 
+     def fitimage_emit_section_kernel(self, kernel_id, kernel_path, compression,
+-        load, entrypoint, mkimage_kernel_type, entrysymbol=None):
++        load, entrypoint, mkimage_kernel_type, entrysymbol=None, description="Linux kernel"):
+         """Emit the fitImage ITS kernel section"""
+-        if self._kernel:
+-            bb.fatal("Kernel section already exists in the ITS file.")
++        if kernel_id in self._kernels:
++            bb.fatal("Kernel section '%s' already exists in the ITS file." % kernel_id)
+         if entrysymbol:
+             result = subprocess.run([self._host_prefix + "nm", "vmlinux"], capture_output=True, text=True)
+             for line in result.stdout.splitlines():
+@@ -287,16 +301,18 @@ class ItsNodeRootKernel(ItsNode):
+ 
+         kernel_node = self.its_add_node_image(
+             kernel_id,
+-            "Linux kernel",
++            description,
+             mkimage_kernel_type,
+             compression,
+             opt_props,
+         )
+-        self._kernel = kernel_node
++        self._kernels[kernel_id] = kernel_node
+ 
+     def fitimage_emit_section_dtb(self, dtb_id, dtb_path, dtb_loadaddress=None,
+                                   dtbo_loadaddress=None, add_compatible=False):
+         """Emit the fitImage ITS DTB section"""
++        if dtb_id in self._dtbs_by_id:
++            bb.fatal("DTB '%s' already exists in the ITS file." % dtb_id)
+         load=None
+         dtb_ext = os.path.splitext(dtb_path)[1]
+         if dtb_ext == ".dtbo":
+@@ -326,9 +342,12 @@ class ItsNodeRootKernel(ItsNode):
+             compatible
+         )
+         self._dtbs.append(dtb_node)
++        self._dtbs_by_id[dtb_id] = dtb_node
+ 
+     def fitimage_emit_section_dtb_alias(self, dtb_alias_id, dtb_path, add_compatible=False):
+         """Add a configuration node referring to another DTB"""
++        if dtb_alias_id in self._dtbs_by_id:
++            bb.fatal("DTB '%s' already exists in the ITS file." % dtb_alias_id)
+         # Preserve the DTB's compatible string to be added to the configuration node
+         compatible = None
+         if add_compatible:
+@@ -337,6 +356,7 @@ class ItsNodeRootKernel(ItsNode):
+         dtb_id = os.path.basename(dtb_path)
+         dtb_alias_node = ItsNodeDtbAlias("fdt-" + dtb_id, dtb_alias_id, compatible)
+         self._dtb_alias.append(dtb_alias_node)
++        self._dtbs_by_id[dtb_alias_id] = dtb_alias_node
+ 
+     def fitimage_emit_section_boot_script(self, bootscr_id, bootscr_path):
+         """Emit the fitImage ITS u-boot script section"""
+@@ -425,7 +445,7 @@ class ItsNodeRootKernel(ItsNode):
+ 
+         self._loadables.append(loadable_node)
+ 
+-    def _fitimage_emit_one_section_config(self, conf_node_name, dtb=None):
++    def _fitimage_emit_one_section_config(self, conf_node_name, dtb=None, kernel=None):
+         """Emit the fitImage ITS configuration section"""
+         opt_props = {}
+         conf_desc = []
+@@ -438,9 +458,11 @@ class ItsNodeRootKernel(ItsNode):
+             include_kernel = 0
+             include_loadables = 0
+ 
+-        if self._kernel and include_kernel:
++        selected_kernel = kernel if kernel is not None else next(iter(self._kernels.values()), None)
 +
-+        The names are taken from the variables of the recipe. They are sorted like
-+        kernel-fit-image.bbclass sorts the files of EXTERNAL_KERNEL_DEVICETREE.
++        if selected_kernel and include_kernel:
+             conf_desc.append("Linux kernel")
+-            opt_props["kernel"] = self._kernel.name
++            opt_props["kernel"] = selected_kernel.name
+             if self._sign_enable:
+                 sign_entries.append("kernel")
+ 
+@@ -506,6 +528,9 @@ class ItsNodeRootKernel(ItsNode):
+             )
+ 
+     def fitimage_emit_section_config(self, default_dtb_image=None, mappings=None):
++        if self.configurations.sub_nodes:
++            bb.fatal("Standard FIT configurations must be emitted before custom configurations")
++
+         if self._dtbs:
+             dtb_extra_confs = []
+             dtb_confs = {}
+@@ -563,13 +588,57 @@ class ItsNodeRootKernel(ItsNode):
+                 )
+                 bb.fatal("FIT configuration mapping(s) not matched with any DTB: %s" % ', '.join(unused_conf))
+         else:
+-            # Currently exactly one kernel is supported.
++            # Without DTBs, emit one configuration for the default kernel
+             self._fitimage_emit_one_section_config(self._conf_prefix + "1")
+ 
++        # The caller must emit standard configurations before custom ones.
++        # The first configuration is the default unless overridden by
++        # default_dtb_image or a later call to fitimage_set_default_config().
+         default_conf = self.configurations.sub_nodes[0].name
+         if default_dtb_image and self._dtbs:
+             default_conf = self._conf_prefix + default_dtb_image
+-        self.configurations.add_property('default', default_conf)
++        self._default_conf = default_conf
++
++    def fitimage_emit_section_config_custom(self, conf_id, kernel_id=None, dtb_id=None):
++        """Emit an additional configuration node for a specific kernel and optional DTB
++
++        kernel_id is the name of a kernel image node, the default kernel is used if not set.
++        dtb_id is the id passed to fitimage_emit_section_dtb or fitimage_emit_section_dtb_alias.
 +        """
-+        dtbs = (bb_vars.get('DT_FILES') or "").split()
-+        aliases = dict(s.split(':', 1) for s in (bb_vars.get('TEST_DTB_SYMLINKS') or "").split())
-+        return sorted(dtbs), dict(sorted(aliases.items()))
++        conf_node_name = self._conf_prefix + conf_id
++        if any(conf.name == conf_node_name for conf in self.configurations.sub_nodes):
++            bb.fatal("FIT configuration '%s' already exists in the ITS file." % conf_node_name)
 +
-     @staticmethod
-     def _get_dtb_files(bb_vars):
--        """Return a list of devicetree names
-+        """Return a list of devicetree names and a dict of DTB aliases {alias: target DTB}
- 
-         The list should be used to check the dtb and conf nodes in the FIT image or its file.
--        In addition to the entries from KERNEL_DEVICETREE, the external devicetree and the
--        external devicetree overlay added by the test recipe test-dtbs-as-ext are handled as well.
-+        In addition to the entries from KERNEL_DEVICETREE, the external devicetrees, overlays
-+        and symlinks of the test recipe test-dtbs-as-ext are handled as well. The order
-+        matches the order of the nodes generated by kernel-fit-image.bbclass.
-         """
-         kernel_devicetree = bb_vars.get('KERNEL_DEVICETREE')
-+        ext_dtbs = []
-+        ext_aliases = {}
-+        if bb_vars.get('PREFERRED_PROVIDER_virtual/dtb') == FitImageTestCase.EXT_DTB_RECIPE:
-+            ext_dtbs, ext_aliases = FitImageTestCase._get_external_dtb_files(bb_vars)
++        kernel = None
++        if kernel_id:
++            kernel = self._kernels.get(kernel_id)
++            if not kernel:
++                bb.fatal("FIT configuration '%s' refers to unknown kernel '%s'. Available kernels: %s" %
++                         (conf_node_name, kernel_id, ' '.join(self._kernels)))
 +
-         all_dtbs = []
--        dtb_symlinks = []
-+        dtb_aliases = dict(ext_aliases)
-         if kernel_devicetree:
--            all_dtbs += [FitImageTestCase._apply_dtbvendored(bb_vars, dtb) for dtb in kernel_devicetree.split()]
--        # Support only the test recipe which provides 1 devicetree and 1 devicetree overlay
--        pref_prov_dtb = bb_vars.get('PREFERRED_PROVIDER_virtual/dtb')
--        if pref_prov_dtb == "test-dtbs-as-ext":
--            all_dtbs += ["test-ext.dtb", "test-overlay.dtbo"]
--            dtb_symlinks.append("test-ext-alias.dtb")
--        return (all_dtbs, dtb_symlinks)
-+            for dtb in kernel_devicetree.split():
-+                dtb_name = os.path.basename(dtb)
-+                mapped_name = FitImageTestCase._apply_dtbvendored(bb_vars, dtb)
-+                # External DTBs override kernel DTBs with the same file name
-+                if dtb_name not in ext_dtbs and dtb_name not in ext_aliases:
-+                    all_dtbs.append(mapped_name)
-+        all_dtbs += ext_dtbs
-+        return (all_dtbs, dtb_aliases)
++        dtb = None
++        if dtb_id:
++            dtb = self._dtbs_by_id.get(dtb_id)
++            if not dtb:
++                bb.fatal("FIT configuration '%s' refers to unknown DTB '%s'. Available DTBs: %s" %
++                         (conf_node_name, dtb_id, ' '.join(self._dtbs_by_id)))
++
++        if kernel_id and dtb and os.path.splitext(dtb.name)[1] == ".dtbo":
++            bb.fatal(
++                "FIT configuration '%s' cannot select kernel '%s' "
++                "with device tree overlay '%s'" %
++                (conf_node_name, kernel_id, dtb_id)
++            )
++
++        self._fitimage_emit_one_section_config(conf_node_name, dtb, kernel)
++
++    def fitimage_set_default_config(self, conf_id):
++        """Select the default configuration, overriding the one chosen by fitimage_emit_section_config"""
++        conf_node_name = self._conf_prefix + conf_id
++        if not any(conf.name == conf_node_name for conf in self.configurations.sub_nodes):
++            bb.fatal("FIT default configuration '%s' does not exist. Available configurations: %s" %
++                     (conf_node_name, ' '.join(conf.name for conf in self.configurations.sub_nodes)))
++        self._default_conf = conf_node_name
  
-     @staticmethod
-     def _get_loadables(bb_vars):
-@@ -718,6 +740,8 @@ class KernelFitImageBase(FitImageTestCase):
-         bb_vars, bb_flags = get_bb_vars_flags([*internal_used, *additional_vars], flags, self.kernel_recipe)
-         bb_vars = {var: val or None for var, val in bb_vars.items()}
-         bb_vars.update(bb_flags)
-+        if bb_vars['PREFERRED_PROVIDER_virtual/dtb'] == FitImageTestCase.EXT_DTB_RECIPE:
-+            bb_vars.update(get_bb_vars(FitImageTestCase.EXT_DTB_VARS, FitImageTestCase.EXT_DTB_RECIPE))
-         self.logger.debug("bb_vars: %s" % pprint.pformat(bb_vars, indent=4))
-         return bb_vars
- 
-@@ -944,10 +968,9 @@ class KernelFitImageBase(FitImageTestCase):
-                 if not dtb.endswith('.dtbo'):
-                     its_field_check.append('kernel = "kernel-1";')
-                 its_field_check.append('fdt = "fdt-%s";' % dtb)
--            for dtb in dtb_symlinks:
-+            for dtb, target in dtb_symlinks.items():
-                 its_field_check.append('kernel = "kernel-1";')
--                # Works only for tests were the symlink is with -alias suffix
--                its_field_check.append('fdt = "fdt-%s";' % dtb.replace('-alias', ''))
-+                its_field_check.append('fdt = "fdt-%s";' % target)
- 
-             if initramfs_image and initramfs_image_bundle != "1":
-                 its_field_check.append('ramdisk = "ramdisk-1";')
-@@ -1038,11 +1061,10 @@ class KernelFitImageBase(FitImageTestCase):
-                 req_sections[loadable]['Entry Point'] = entrypoint
-         # Create a configuration section for each DTB
-         if dtb_files:
--            for dtb in dtb_files + dtb_symlinks:
-+            for dtb in dtb_files + list(dtb_symlinks):
-                 conf_name = bb_vars['FIT_CONF_PREFIX'] + dtb
--                # Assume that DTBs with an "-alias" in its name are symlink DTBs created e.g. by the
--                # test-dtbs-as-ext test recipe. Make the configuration node pointing to the real DTB.
--                real_dtb = dtb.replace("-alias", "")
-+                # Configuration nodes of DTB symlinks refer to the DTB the symlink points to
-+                real_dtb = dtb_symlinks.get(dtb, dtb)
-                 # dtb overlays do not refer to a kernel (yet?)
-                 if dtb.endswith('.dtbo'):
-                     req_sections[conf_name] = {
-@@ -1099,7 +1121,7 @@ class KernelFitImageBase(FitImageTestCase):
-         fit_hash_alg_len = FitImageTestCase.MKIMAGE_HASH_LENGTHS[fit_hash_alg]
-         fit_sign_alg_len = FitImageTestCase.MKIMAGE_SIGNATURE_LENGTHS[fit_sign_alg]
-         dtb_files, dtb_symlinks = FitImageTestCase._get_dtb_files(bb_vars)
--        all_dtb_names = set(dtb_files + dtb_symlinks)
-+        all_dtb_names = set(dtb_files) | set(dtb_symlinks)
-         # The public key is always injected into UBOOT_DTB_IMAGE (-K flag in
-         # uboot-sign.bbclass concat_dtb).  For DTB-based configurations, the
-         # same key is also injected into each per-configuration DTB, so either
-@@ -1549,6 +1571,9 @@ class FitImagePyTests(KernelFitImageBase):
-             # x86 kernels produce a setup.bin section; set to the file name to
-             # enable it, or to "" / omit the key to suppress it.
-             'KERNEL_SETUP_BIN': 'setup1.bin',
-+            # test-dtbs-as-ext
-+            'DT_FILES': "test-ext.dtb test-overlay.dtbo",
-+            'TEST_DTB_SYMLINKS': "test-ext-alias.dtb:test-ext.dtb",
-         }
-         if bb_vars_overrides:
-             bb_vars.update(bb_vars_overrides)
-@@ -1578,10 +1603,7 @@ class FitImagePyTests(KernelFitImageBase):
-             root_node.fitimage_emit_section_dtb(dtb, os.path.join("a-dir", dtb),
-                 bb_vars.get("UBOOT_DTB_LOADADDRESS"), bb_vars.get("UBOOT_DTBO_LOADADDRESS"))
- 
--        for dtb_symlink in dtb_symlinks:
--            # For test purposes, assume each symlink points to a DTB with the same basename minus "-alias"
--            # In this case, "test-ext-alias.dtb" -> "test-ext.dtb"
--            dtb_target = dtb_symlink.replace("-alias", "")
-+        for dtb_symlink, dtb_target in dtb_symlinks.items():
-             root_node.fitimage_emit_section_dtb_alias(dtb_symlink, os.path.join("a-dir", dtb_target))
- 
-         if bb_vars.get('FIT_UBOOT_ENV'):
+     def run_mkimage_assemble(self, itsfile, fitfile):
+         cmd = [
 -- 
 2.56.1
 
