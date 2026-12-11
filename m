@@ -1,109 +1,109 @@
 Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13520.1797000404428444501
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13818.1797001193803231876
  for <openembedded-core@lists.openembedded.org>;
- Fri, 11 Dec 2026 06:46:44 -0800
+ Fri, 11 Dec 2026 06:59:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=bTX56zYp;
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=j1NsqJ5E;
  spf=pass (domain: smile.fr, ip: 209.85.221.51, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so642296f8f.0
-        for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 06:46:44 -0800 (PST)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a9be758734so497543f8f.1
+        for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 06:59:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797000403; x=1797605203; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DbrzlCw5+iuK6O+FCItLp6vZd+eYecGTgrvIOagQbbw=;
-        b=bTX56zYplz2vqSInOr3CNkZ7lZcG/R20tTmDAHiSWY8tj9kfpkNx98o622sWh4tVP/
-         XdA+z8DHKoyQz2kpICjXFoPUMDoxkmO64mwjaIbKHYS8dkUdH8Jw+0wmoJousV8xAnXy
-         BaqAfdHLaj564takiFbYar2/Qee5V9wZaR8zcSQjUUoL6jdqKnZEmbU1TNtA8uKaOu1U
-         BIl8nS1g3cj451Q/gMABDERH9d1Z4Tc+lEUrVWLmfIddSJF5CNGfrNK/uCG/rQfK9RIJ
-         Oz6AJjwSYpmTOoGtIKZWAmwcckV4RT7Nkg+OkOdNipTsRh/5DGxkr0W1A9U/E338GBXq
-         9Rcw==
+        d=smile.fr; s=google2; t=1797001192; x=1797605992; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=dFyHQV04XAxhPaS2vbeQqNDxw9WBXwp6XYN/2uofA+w=;
+        b=j1NsqJ5En21EMmJg2aVQGDAgNuvF4Kdzo+1K1K9wF2h5OzXE8F9dLp+N8fZZvEQLMU
+         gO+MeN14cnLgarAVhmsVi7NTcukSoQ/Gs6gXOgNEmpkopnv0icO8Pp0tFOHy/QrwHgUM
+         xsiz7rRhJF/H+3xRoaIAQRCp0/Nfs1IVhmV0XJQGnmgkOLyTAJiuONF2JCJirnoKGGm/
+         2Fi+yEAkK5CkHWae/45YuRcK3H4W0+kn+6s98rlDkKRVvy/ml+2aiQrYE+aZPHkxCr9p
+         o6Gov4u9NwjE0DopNB7CmABZ2+WSRWz+9DevT8fJpcHOTexGBxJAS7ME/FMWZKazkl79
+         f2bA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797000403; x=1797605203;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DbrzlCw5+iuK6O+FCItLp6vZd+eYecGTgrvIOagQbbw=;
-        b=QVQSLHELiKAShnXBNiDhsk9ei8KRFdlzKMpQen3tDiWzusPs3aZ4ZUtE+BUYT48eoq
-         KLeQDb1Itd4C+Pmo7jmSOwbBoyviar2HQFM2zR3DJ6ItRWB5/eL9zNoUx3tWskOZ1/Fr
-         laCM8ajP827SMVInrPoI9RFU1Nb/vQGaUinyYIk0TUk/CdD3uzoRjcENHxu2J9Sc28iL
-         pxgk28PICUeNo/OXRkIsa3QfcYj0FtK09igpQDNTwosU5J9ut0rHl7nNG7Rev5bngUDa
-         CVxCl/OI8h14PkDDZfuxN9a1d3jJBGGHY+h6sNfUnZ3ESoQt4MdiR40uUjg97KwruMxy
-         HZQA==
-X-Forwarded-Encrypted: i=1; AL+hErGifiIAU+TH2p2ZUIV0xwFtd0W6SCJ94mX26pPa4e5nqVcFR23wCwV4k3NQ3LCxS06zu/dye2C+nHLRTb5TuFam/g==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uEeR2vnG5YtQtCLiESU4ycnAcJEf9JoRY9TVNlfMu/5gQkzwABq
-	4BNdWhf8C+2PtEuUl85MqKjNQWfsonqHu+YIqvrX/kx2S0kZeg0SeUgy5reYLoOnjMA=
-X-Gm-Gg: AZFdTZfF4bbT9xRAEaBU3ZBDKdaiDxSn7FOaPj84Atl2avN3+fOpnQ9WxjhtiYmQAs6
-	s3CbySCBdgihTRGXjmtJsTIhkm1rylhL4QXQuYXw9O7XofBJysuD/Hcje6WM3fJgICzsUakSrXC
-	KkjV35JShf9rnzOKp3OyZok/aEo0GTCJurNegnBHrZNZMVoKlFHQdgP23AkuJWaIxEaIoZhoLJ8
-	OXAofYpJUIy8HTRk6EvwCoXDmDtLfoE6qnmTFowG6IVAKr/wlo7ySnZzlOIaZY2xoouMp07O5AB
-	oCB8je4PqPR6chfYYC77vndcAZpzSMFmXzHvymSrIPR32NB3wHqrjSqHOmekk9A93qV8z/QoHuh
-	8vzvxYVo4p33PuHkdEFMjryv4zHWVDlrb758MIvvWQn9XdoZs2LclHK6+M8Bcvcy0f6WAjYHv1d
-	fyd2UZmtCCym4KSw4WkXPKVKPVX/8VE+ZGn8VJPO4VQ/o2TLvtiqMC0ic/7QfVlRIX3xT/mTUIO
-	WD7hbYgOCettTds4VrOrcYiXL/nDMIuLklj7/LA+mXIHPao0B3i60X5JBt2h37Lko2X0bcNsbi0
-	SSj2PJm7+Ii/nnJG8rkU1S95E9WYbUOTL7JlXr3pqLN10uO2MSRd2bEHhsosb8RS601u8Nh+Rof
-	BxB7fJVyBXDXkUQz1IAwqMS0XfW+o3CUXS4AaUw==
-X-Received: by 2002:a05:6000:18a5:b0:487:b50:101c with SMTP id ffacd0b85a97d-4e33a14037fmr4878064f8f.5.1797000402733;
-        Fri, 11 Dec 2026 06:46:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797001192; x=1797605992;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dFyHQV04XAxhPaS2vbeQqNDxw9WBXwp6XYN/2uofA+w=;
+        b=S+I0F0UQpcwhlsrstASaWW6O9YStdV5tZOauuxsvCX5nJbQ+Uv6zzfZyNjpDpJwLSu
+         yBvkJt9AKdkv+eXavyjb4i0l6NA7g8o+dhsb7tx3EIhWSUkaGbywhLDzr5C09IOILgt0
+         j4hynL9i+oqLGXjyLt4UT3EMh6axNTTc7IFwWk6K8IkOD+GKLtW8Chw9m2HhINjlzUDq
+         UPeKnVgkwGIRQ2FV1Wm9iC9yvMNl50Lkaag5pMQCrfIjP1wZ6+S7wBGIFRPkpSlotxWD
+         jQ2P8cgRMd3wsA2StQ2mlMNJPrcNETlg/N8W3gica6xEMN96M230hwzAAgS15g+SnsNG
+         EXAA==
+X-Forwarded-Encrypted: i=1; AL+hErEIhq1lVhXtWRUQ7YnBZDtidvBX2yv7mWh1c+ZwrDlmDIn7IZc/zWmFIYNju01Df/3efD2nJXx7dfb3TUpcjd+itA==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGkBQdJzxsBl9swGPFPtieqraH41y7TSsIGre7/tH4c+BAjNJMq
+	7nRtystF1gcO9xhhM8JXwI88RcwCjiF2CG/epA2NZN/OPx9hF8NvXUyB8lK1ioQagRs=
+X-Gm-Gg: AZFdTZdNtcaWA2hKzVv6DatVthxGQXsnthec7b9f8Kyv+jrvuDs5RF46CDzlM/XEMqZ
+	rDmog6Hp5vjytqR8B6AkE0zzE2217n20s2iEAmDj7fNnGsMd4bkEond0yAKXZfBWySBgJosf9f6
+	Lj1Nubg3+wsi9G2E8n+KAqLw87/aLeTXf76T3yTQZnN+HeGYE3rrd2daWiaPfhD7N9TzQCFLCXJ
+	EDn7G1JlhbUOSjeJz3rYPfFX4SQBR1U9CDLmZyn+tJT6TRNlLDD0wJ2YPfvmy+mXSWy7gXbrQgw
+	WioUh+LYmmHmsGq6kz8OuNSO+pQBDxR4cKEq14zBes1g6Y+eAjuONjXr4d1ZH4rm+Yua7Dc7u8t
+	PeXBiuC2UdGf7KSWi2dl89YHmziTWSAd4Yig6ZwRlxxO8nGADeYXOjUfDjh8lG08a6RN/xaauys
+	FoOtZxRvVVHH2vK/099vEnLa4ABr3Gr+QJzzrKg8huqv49W1jYjQR7kVJagW9EbI1k4fmdDfrcB
+	ScxhrmJmSsl0kle2q9/REMwv7ZrgWO8EG/yC1if9VOfkkD35MRHz8khOZOvElFtgl798oZc9YMi
+	E5BSdCF8lT371F3PsFeZv2JQMn3nVp4hx/mEVkqRoWxEqYYxKpHeph2lMMkFh2X8hF1IIKRWTDG
+	eozJUjRSN28oF1u2rEZ480vVbx3WHHCb7OkjFjg==
+X-Received: by 2002:a05:6000:2207:b0:4e0:79db:232d with SMTP id ffacd0b85a97d-4e33d82b9a6mr5614203f8f.37.1797001192299;
+        Fri, 11 Dec 2026 06:59:52 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3f7dc4089sm2809112f8f.42.2026.12.11.06.46.42
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341f6fed5sm5800007f8f.29.2026.12.11.06.59.51
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 06:46:42 -0800 (PST)
+        Fri, 11 Dec 2026 06:59:51 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 15:46:42 +0100
-Message-Id: <DNHZH84CIB8H.3TNK71R73MMM3@smile.fr>
-Subject: Re: [OE-core] [wrynose][PATCH v2] ghostscript: fix CVE-2026-39919
+Date: Fri, 11 Dec 2026 15:59:51 +0100
+Message-Id: <DNHZRAULWUJF.234S0RK07926D@smile.fr>
+Subject: Re: [wrynose][PATCH 1/2] spdx30_tasks: include the SDK target
+ packages in the SDK SBOM
 From: "Yoann Congal" <yoann.congal@smile.fr>
-To: <Poornima.Lokesh@windriver.com>,
+Cc: "Prasanth R" <ragaprasanth@gmail.com>, "Prasanth R"
+ <prasanth.r@lineo.co.jp>, "Mathieu Dubois-Briand"
+ <mathieu.dubois-briand@bootlin.com>, "Richard Purdie"
+ <richard.purdie@linuxfoundation.org>, "Alexandre Marques"
+ <alexandre.marques@ctw.bmwgroup.com>
+To: "Alexandre Marques" <c137.marques@gmail.com>,
  <openembedded-core@lists.openembedded.org>
 X-Mailer: aerc 0.20.0
-References: <20261201122606.3868406-1-Poornima.Lokesh@windriver.com>
-In-Reply-To: <20261201122606.3868406-1-Poornima.Lokesh@windriver.com>
+References: <20261128005009.4101905-1-c137.marques@gmail.com>
+ <20261128005009.4101905-2-c137.marques@gmail.com>
+In-Reply-To: <20261128005009.4101905-2-c137.marques@gmail.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 14:46:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252637
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 14:59:55 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252638
 
-On Tue Dec 1, 2026 at 1:26 PM CET, Poornima via openembedded-core Lokesh wr=
-ote:
-> Ghostscript before 10.08.0 contains a heap-based buffer overflow
-> vulnerability in the JPEG 2000 output adapter (base/sjpx_openjpeg.c)
-> that allows attackers to cause memory corruption by supplying a crafted
-> PDF containing a JPEG 2000 image with mismatched component subsampling
-> factors. When image components declare different subsampling values, the
-> non-samescale sub-byte-depth output path allocates a row buffer sized
-> for packed output but writes a full byte per output column regardless of
-> bit depth, overflowing the allocation and corrupting internal
-> chunk-allocator metadata to achieve code execution.
+On Sat Nov 28, 2026 at 1:50 AM CET, Alexandre Marques wrote:
+> From: Prasanth R <ragaprasanth@gmail.com>
+>
+> The SDK target and host parts both write sdk-rootfs.spdx.json. The host
+> part runs last and overwrites the target one, so the SDK SBOM lists the
+> nativesdk packages but none of the target sysroot packages.
+>
+> Write separate target and host documents, with their own build IDs, and
+> include both in the SDK SBOM.
+>
+> SPDX 2.2 wrote separate host and target SBOMs, so this was lost when
+> the SDK SBOM moved to SPDX 3.0.
+>
+> AI-Generated: Uses Claude
+> Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+> Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+> (cherry picked from commit 06452702d0694c13534555e7097a772641c39f19)
+> Signed-off-by: Alexandre Marques <alexandre.marques@ctw.bmwgroup.com>
+> ---
+>  meta/lib/oe/spdx30_tasks.py | 34 ++++++++++++++++++++++------------
+>  1 file changed, 22 insertions(+), 12 deletions(-)
 
 Hello,
 
-> Fixed in 10.08.0, which master already has through the upgrade.
-
-True, but I think blacksail is vulnerable. Can you send a fix there as
-well?
+I think the 2 patches of this series should be applied to blacksail as
+well can you send the patches there please?
 
 Thanks!
-
->
-> Reference:
-> [https://nvd.nist.gov/vuln/detail/CVE-2026-39919]
-> [https://security-tracker.debian.org/tracker/CVE-2026-39919]
->
-> Backport the patch to fix CVE-2026-39919
-> [https://github.com/ArtifexSoftware/ghostpdl/commit/8ddaa67d13daeca55aa13=
-e9e3262172fa93b72f7]
->
-> Signed-off-by: Poornima Lokesh <Poornima.Lokesh@windriver.com>
-> ---
->  .../ghostscript/CVE-2026-39919.patch          | 77 +++++++++++++++++++
->  .../ghostscript/ghostscript_10.06.0.bb        |  1 +
->  2 files changed, 78 insertions(+)
->  create mode 100644 meta/recipes-extended/ghostscript/ghostscript/CVE-202=
-6-39919.patch
 --=20
 Yoann Congal
 Smile ECS
