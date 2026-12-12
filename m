@@ -1,126 +1,94 @@
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.24242.1797030474503028198
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28995.1797053310806642620
  for <openembedded-core@lists.openembedded.org>;
- Fri, 11 Dec 2026 15:07:55 -0800
+ Fri, 11 Dec 2026 21:28:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=hD2boMR/;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.52, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso12884835e9.1
-        for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 15:07:54 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=YowMoX7A;
+ spf=pass (domain: gmail.com, ip: 209.85.215.181, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cded3aee68bso704995a12.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 21:28:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797030473; x=1797635273; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=l3iO8fnX9oiD3ICJPVh0rGWV20il56Ibpt3XzfM7vw4=;
-        b=hD2boMR/GyNuboDlCYEzyT6Kn8Up10bVXA0ONGyB0MsfOwJt2Oy4rVqQyGYsbi4UZq
-         bK3S7Oz1qLm4odfAbb/vhcyksVnrZKSzv+mYEW0xwvDN5OvRLHWkD4Z7JxkE2T8Bc9fd
-         QojwKZRx1kmwwsBSGQ4FtFY+7tyX21InBsY+4=
+        d=gmail.com; s=20260707; t=1797053310; x=1797658110; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lWCy5l2JstIy8NCKx7ULK0LgMpLfj32Cp1/ZN1YCWx8=;
+        b=YowMoX7A7LXVg/ALO6rBlinBtL62a/3Uf6WoYTOpvmcff1V2GTJQRrPKPna9ZU2V1Q
+         jQfUtnTnQdfj+Zx2L0Jh53S3fX8rcIbq/iUqhDy/EQmE9NKQvIuF/BpSOBIDXDMU4ilk
+         7GTUSi4yXGaM1B0yseI30h9bN5t81kSeHlWbAuvSxgnE++RE4JNEOAqY1Jp7ohITsy4Q
+         C2Uf2bMM6i2reMwwa9AeQyPY4XsOOeUGC8jyW3QK9Z1Y4SZMcKF8r4Gz8KOfeYuBRR2d
+         /yPtGmsspib34mYmHnJrTQIPC6eJYa14GwfAGkPL24whaD4rb77ljSwWNDfF3YDA9bCJ
+         9nwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797030473; x=1797635273;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=l3iO8fnX9oiD3ICJPVh0rGWV20il56Ibpt3XzfM7vw4=;
-        b=Gndgog/1i7J9SVKRdO4YI/q/tFucePR5HB7XLBD90DP58/7fQeJ8gfiqlkARsE2Dc5
-         C4ifyY6JtAmLsHBe9NM0c4gEEf6OeYESm7MXRFCZPyqFgsJtI0MqSwdRWr+qBxusMxpx
-         x4sOY2p+BjTPc36BrGMYZtvvOhqMPJP6aflOktwe3wrZJ+iNNAodC5SjSBd6yzCIPjMx
-         JcPHQWGu8lDT15TXWIzF39rcM63dzWUjLRAdyJU4X8jN30EYy1qhN/3z7Diw+mERG3l8
-         wWomBU7GmS9GQUUkp4RdiaGQJx2jd7UmxzGmi/kC0d02Hyjw6e0sf+cYP2Q//ZOmYmCq
-         /qbQ==
-X-Gm-Message-State: APuU4Z/NhKcx92xfqwvi4m6mCBlC05mn5ZjlmFCzE3TKDIy5S2grv8nh
-	I0YrOG1j5nI2qN6aso72KZFWXXFn6B6ffi9+rLZNw4MCsjCM23+wqFfQW4lCHTo4DH6RL+TRInF
-	Jmud3Bsk=
-X-Gm-Gg: AZFdTZcjjR1iqbsHT0A+TLJJUFhjt92g99RT9Vtsx3du1HVwuXUpz9K+rCYp9w8fJtF
-	5/o5azg2fPjGw1Z2jfY/mnSKd3KW0IYHG1le/V+D3iDmaRnIWtwByDYKO3n5pFKRKkerRoCBTpR
-	n9gvfi7vphbS2OppHk7vkNerYlggk9vUs5FZn+pc+e2Ds6f4m0edqKTHBwKXXgjEFukNz83Osht
-	/bAnfCr9jPRsar6eGvNBqBRCUfR78n9TXJM+VVFz//gv3n6qPsQNVREwwnmhL5Jp90Lvyw9Gzmr
-	XtpQcDiyupGC1iCn2oakTtfcD+f4UD5pMPnOfEx2pgAUMA6rDNYJYUBqXmH2g7IKOkzxqI0qp9b
-	hZkROU8rLXyz4Dxhb4GwEXqeXCoAJxjzBVM6377epGkfGS3UM/A4nv97htb4LPe6HvEovyqFzUl
-	+Su3HJgzWwugs3B3+rYdS0P49E//ho8tgJtfRYG/vS1RIkODNAhXW/MDDkGpa3MxSCZnfMrdjXC
-	F7RGc/a5RVwxW1iZfAp0w9FwzRdoUJX7sYSZYhRSZGingovLQZ7bovbTBoR5j8S53lSg2F/oVbY
-	s5QC3UfW0dXWkUpDKKeBWHiErVZF8Cyma2nsUM6erXNurPcKmWyTCQsLDKE=
-X-Received: by 2002:a05:600c:c104:b0:4bc:1bdd:f603 with SMTP id 5b1f17b1804b1-4bc27a59114mr81249365e9.11.1797030472694;
-        Fri, 11 Dec 2026 15:07:52 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:2d57:2457:b247:88f6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ab67bsm64084435e9.13.2026.12.11.15.07.51
-        for <openembedded-core@lists.openembedded.org>
+        d=1e100.net; s=20260707; t=1797053310; x=1797658110;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lWCy5l2JstIy8NCKx7ULK0LgMpLfj32Cp1/ZN1YCWx8=;
+        b=N/I9lLHodgUgj9oIKpwXTZSSrJvtazJvA+YN9JY8UdAszlp7XEw4E+4v2Xj9R1QZGO
+         7tFadJwWcDWZeiU/ziR07eTPESuhWIaZF5ww4P3soemVUbig0XBlSXfcMqqHPOPs/HkS
+         7QU7LgfJ6mCGqWQwk8afCDXkF77sEFTh/jaKz3kPtoQaiEqmE3XYI7RksB4eAaXptm+S
+         6MfyVwqUTR3MYJD91OZEX9v0FSadzWR5ovPaAxVvP3fd2ULSaByP4jbXGwxm0Gh7oqSL
+         0hk2i/AFfH4/EquIZP/+pmIRzsMRB/6Qznh4q9OQgHWXxbwsafurHTfiL+9E9VTGbqay
+         gKPA==
+X-Gm-Message-State: AB4q+uE+wk3vLB/EZw3bW7DRb7BrZQKeLVoC29Y9whUvdDCb1Dium28m
+	Hqy+m09RtyRu55g71oukeW60RyjIWYNfvy4F2/od7yV6bohum9NzpFnFmAFkaA==
+X-Gm-Gg: AZFdTZeFFroBWEW2Dad5FhKGePx+VbVbxuugAFs8Ov/A3HoVc3A9GhuK9prIIWVu66i
+	PUhjX0nOFxgGh3TRz5NrVUaGNadNRZPk0JFPywUsWLO5U0vM7DAq2yPU4Sz0M8+qwXBT89Dotqh
+	W2ofaLV9wvcAvTSJUeJYPS77leWTveBfvz6l2r/fCCyvyJW5d8OIl+QJdCbl0RCl8DdwXWCyu1Z
+	lb9TgFFqTurIXYQlcZEA7HS13X3CLC+fLTU7VP8xd48J9QcvNTFSmsWEgzwzzaoeSUr1N/yNhlm
+	20yk4oBRZNHY3Ig9GrXNFWvyvodL/3fUhsWEXS8Mk4+yk8UnVomNkkCABbkaBNDFkWb5Jl4742X
+	7WhoBPfvD2mV0Jz1TY9sUFzy/nxZXzmI3JCG5xi7Cc+fJVn0q82y34624QgGys4UxKFFo64TccR
+	eHcw/+wrAh2Fp/ZETr7GsO8PC0CAaRig5EVPpdHNFg0fGjBv6im4av0u+YP9rdb4ayZGjzkULOM
+	i9/oDf9+T22RVOQ0JSCbTd8Jef3hFEuz0cFO1emE18dRrB3ntbAGLiWV5zINBNkOdzxskVJ2QTR
+	0ol7H23VxBd27rwes28wyRqWTE0nBs42ssb7mCOvQy76cRNnl9hEQkfGtuJa+tzrO/Gxhw54ky5
+	sqWeR2APf
+X-Received: by 2002:a17:90b:5910:b0:3b0:9310:b255 with SMTP id 98e67ed59e1d1-3b8dd7af8eemr536865a91.36.1797053310038;
+        Fri, 11 Dec 2026 21:28:30 -0800 (PST)
+Return-Path: <bbnpreetsingh@gmail.com>
+Received: from localhost.localdomain ([108.180.159.198])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b926ca34sm4081937a91.1.2026.12.11.21.28.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 15:07:51 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
+        Fri, 11 Dec 2026 21:28:29 -0800 (PST)
+From: Babanpreet Singh <bbnpreetsingh@gmail.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH] pipewire: Remove problematic -native package
-Date: Fri, 11 Dec 2026 23:07:50 +0000
-Message-ID: <20261211230750.3019568-1-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
+Cc: =?UTF-8?q?Juhandr=C3=A9=20Knoetze?= <juhandre.knoetze@windriver.com>,
+	Babanpreet Singh <bbnpreetsingh@gmail.com>
+Subject: [PATCH] libsdl2: add alsa-lib to PACKAGECONFIG rdepends
+Date: Sat, 12 Dec 2026 05:28:28 +0000
+Message-ID: <20261212052828.7-1-bbnpreetsingh@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 11 Dec 2026 23:07:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252683
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 12 Dec 2026 05:28:40 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252684
 Content-Type: text/plain; charset="utf-8"
 
-A module ending with -native, in this case libpipewire-module-protocol-native is
-problemtic with our -native dependencies, we can't really use that namespace.
+The runtime dependency on alsa-lib is not added automatically and SDL audio fails to start if
+alsa-lib is not in the image:
 
-Since it is mandatory anyway, just place it into the libpipewire package
-directly.
+  Failed loading libasound.so.2: libasound.so.2: cannot open shared object file: No such file or directory
 
-This removes the warning:
+Add it to the alsa PACKAGECONFIG rdepends.
 
-NOTE: Multiple providers are available for runtime pipewire-modules-protocol-native (pipewire, pipewire-native)
-Consider defining a PREFERRED_RPROVIDER entry to match pipewire-modules-protocol-native
-
-Update the dependency in wireplumber to match.
-
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
 ---
- meta/recipes-multimedia/pipewire/pipewire_1.6.12.bb       | 6 ++++--
- meta/recipes-multimedia/wireplumber/wireplumber_0.5.20.bb | 2 +-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ meta/recipes-graphics/libsdl2/libsdl2_2.32.10.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta/recipes-multimedia/pipewire/pipewire_1.6.12.bb b/meta/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-index e31f2e2443d..040df519e63 100644
---- a/meta/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-+++ b/meta/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-@@ -185,7 +185,7 @@ python split_dynamic_packages () {
- 
-     # Create packages for each PipeWire module.
-     pw_module_libdir = d.expand('${libdir}/${PW_MODULE_SUBDIR}')
--    packages = do_split_packages(d, pw_module_libdir, r'^libpipewire-module-(.*)\.so$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', extra_depends='', recursive=False)
-+    packages = do_split_packages(d, pw_module_libdir, r'^libpipewire-module-(?!protocol-native\.so$)(.*)\.so$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', extra_depends='', recursive=False)
-     d.setVar(f'RRECOMMENDS:{pn}-modules', ' '.join(packages))
- }
- PACKAGESPLITFUNCS:prepend = " split_dynamic_packages "
-@@ -228,16 +228,18 @@ FILES:${PN}-dev += " \
+diff --git a/meta/recipes-graphics/libsdl2/libsdl2_2.32.10.bb b/meta/recipes-graphics/libsdl2/libsdl2_2.32.10.bb
+index 6038d3eb1d..aec9509f32 100644
+--- a/meta/recipes-graphics/libsdl2/libsdl2_2.32.10.bb
++++ b/meta/recipes-graphics/libsdl2/libsdl2_2.32.10.bb
+@@ -65,7 +65,7 @@ PACKAGECONFIG ??= " \
+     ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'wayland gles2', '', d)} \
+     ${@bb.utils.contains("TUNE_FEATURES", "neon","arm-neon","",d)} \
  "
- 
- CONFFILES:libpipewire += "${datadir}/pipewire/client.conf"
-+# Include module-protocol-native here since it is always needed and creating
-+# a XXX-native package creates problems when trying to depend on it.
- FILES:libpipewire = " \
-     ${datadir}/pipewire/client.conf \
-     ${libdir}/libpipewire-*.so.* \
-     ${libdir}/${SPA_SUBDIR}/libspa.so \
-+    ${libdir}/${PW_MODULE_SUBDIR}/libpipewire-module-protocol-native.so \
- "
- # Add the bare minimum modules and plugins required to be able
- # to use libpipewire. Without these, it is essentially unusable.
- RDEPENDS:libpipewire += " \
-     ${PN}-modules-client-node \
--    ${PN}-modules-protocol-native \
-     ${PN}-spa-plugins-support \
- "
- 
-diff --git a/meta/recipes-multimedia/wireplumber/wireplumber_0.5.20.bb b/meta/recipes-multimedia/wireplumber/wireplumber_0.5.20.bb
-index 24a7dbde089..e96391e7c0f 100644
---- a/meta/recipes-multimedia/wireplumber/wireplumber_0.5.20.bb
-+++ b/meta/recipes-multimedia/wireplumber/wireplumber_0.5.20.bb
-@@ -177,6 +177,6 @@ FILES:${PN}-modules = ""
- RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
- 
- FILES:${PN}-ptest += "${datadir}/wireplumber/scripts/lib/test-utils.lua ${datadir}/wireplumber/scripts/lib/suspend-test-utils.lua ${datadir}/wireplumber/scripts/testlib.lua"
--RDEPENDS:${PN}-ptest += "${MLPREFIX}pipewire-modules-protocol-native ${PN}-scripts \
-+RDEPENDS:${PN}-ptest += "${MLPREFIX}libpipewire ${PN}-scripts \
-     ${@'dbus' if d.getVar('WP_DBUS_TESTS') == 'true' else ''} \
- "
+-PACKAGECONFIG[alsa]       = "-DSDL_ALSA=ON,-DSDL_ALSA=OFF,alsa-lib,"
++PACKAGECONFIG[alsa]       = "-DSDL_ALSA=ON,-DSDL_ALSA=OFF,alsa-lib,alsa-lib"
+ PACKAGECONFIG[arm-neon]   = "-DSDL_ARMNEON=ON,-DSDL_ARMNEON=OFF"
+ PACKAGECONFIG[directfb]   = "-DSDL_DIRECTFB=ON,-DSDL_DIRECTFB=OFF,directfb,directfb"
+ PACKAGECONFIG[gles2]      = "-DSDL_OPENGLES=ON,-DSDL_OPENGLES=OFF,virtual/libgles2"
+-- 
+2.43.0
+
