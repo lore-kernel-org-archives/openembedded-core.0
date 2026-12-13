@@ -1,74 +1,57 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.51773.1797154614314862913
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.57092.1797178444876334538
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 01:36:55 -0800
+ Sun, 13 Dec 2026 08:14:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=cjyAEaIw;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id DF691C0A2A0;
-	Sun, 13 Dec 2026 09:37:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0BAE460887;
-	Sun, 13 Dec 2026 09:36:51 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F2C3411ED00DB;
-	Sun, 13 Dec 2026 10:36:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797154610; h=from:subject:date:message-id:to:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=O3Keu7wkwyDui8ypxXtMl/RnwU544z3bP4KPJT6tKwU=;
-	b=cjyAEaIw1I86f/2nldICVQjdLJEismxqv/YAAw+2RtwXUp0WFFBniz6TZnpQ01l1p36gZV
-	BBbCRgwO0o+QtI8k5zs8CkeIewDg7WviyHVMyQ6Snq4NXYbY+M20FpSsbM2m7m5VnA+HWM
-	O53s4P4wx4pVbSMKVWMe3LGQHYAL6IU9w8lg+EinGoHvY0O2e1L+CYONXZjJOlleLaNalV
-	xaukac/oCJjpXb8/773iA9RbyDfdWbpZlWeuOgD7cidK8u4A2tS9GT57tl4f+xOvHZpkZb
-	yeZ2IAQhpl+gnFAbeX1JrtVj6tomro7glrY0vJGamKM3I/TD1x9y2CqTthlhiA==
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Sun, 13 Dec 2026 10:36:49 +0100
-Message-Id: <DNJI51UOQMTM.298RBSFT4070X@bootlin.com>
-Subject: Re: [OE-core] [PATCH] unzip: remove recipe (moving to meta-oe)
-From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
-To: <ross.burton@arm.com>, <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261211182042.2368768-1-ross.burton@arm.com>
-In-Reply-To: <20261211182042.2368768-1-ross.burton@arm.com>
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=cJS0fprL;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.226, mailfrom: fm-256628-20261213161401bd153ba9da00020718-t2se3r@rts-flowmailer.siemens.com)
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261213161401bd153ba9da00020718
+        for <openembedded-core@lists.openembedded.org>;
+        Sun, 13 Dec 2026 17:14:02 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=p63B64uj36Oixx743NRYJhp8fnbua9oOuK1XJVnJ1kc=;
+ b=cJS0fprLOARPM2rhmjMNEBJZk0mg3nEQ7YbFBKCGUk7r4ji2VNWCUu4rpDiUySSpTAUj08
+ pWeAbORoEAfb8luSrFciM7UoBZAmq9y1ApoOnpUtsnL+Yp8BlvHDp5Ibi5amprK6raUQSVu7
+ DW4l/b9+dREA6QteFfPFR/vqRISLL+JYQBCnbWt91JRtemFEVXUnzf8H4TRVyoGBNj8N9QJK
+ FnnLtdfQuyUBtPjW+IPNt4j5h6zBzTdMbYStTqJHTwJusfITHXpChIdpMUPiw1DXJol7JM7V
+ FTTAQHD5oyhVmmlgvip+DX7VwSmDfxpxxwrpsWNALGO3/hMikpG7xDLA==;
+From: Peter Marko <peter.marko@siemens.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [PATCH] grub: fix upstream check version
+Date: Sun, 13 Dec 2026 17:13:46 +0100
+Message-ID: <20261213161346.49295-1-peter.marko@siemens.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 09:37:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252711
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 16:14:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252712
+Content-Type: text/plain; charset="utf-8"
 
-On Fri Dec 11, 2026 at 7:20 PM CET, Ross Burton via openembedded-core wrote=
-:
-> Nothing in core uses unzip, now that unpacking is done with libarchive's
-> bsdunzip.
->
-> As this is a source of security issues and has been unmaintained since
-> 2009, remove it from oe-core.
->
-> Signed-off-by: Ross Burton <ross.burton@arm.com>
-> ---
+From: Peter Marko <peter.marko@siemens.com>
 
-Hi Ross,
+Currently latest version is reported as 2.18 due to presence of tag
+2.18-rc1. Adapt regex to only report full tags.
 
-I'm not sure if I forgot to pick a patch or if more work is needed: it
-looks like python still has a dependency on unzip:
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
+---
+ meta/recipes-bsp/grub/grub2.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-ERROR: Nothing RPROVIDES 'unzip' (but /srv/pokybuild/yocto-worker/genericx8=
-6-64/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.=
-15.3.bb, /srv/pokybuild/yocto-worker/genericx86-64/build/layers/openembedde=
-d-core/meta/recipes-extended/ltp/ltp_20260930.bb RDEPENDS on or otherwise r=
-equires it)
-
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/4/builds/5222
-
-Noting this, I will have a closer look at it tomorrow.
-
-Thanks,
-Mathieu
-
---=20
-Mathieu Dubois-Briand, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+diff --git a/meta/recipes-bsp/grub/grub2.inc b/meta/recipes-bsp/grub/grub2.inc
+index ad5708d582..962596689c 100644
+--- a/meta/recipes-bsp/grub/grub2.inc
++++ b/meta/recipes-bsp/grub/grub2.inc
+@@ -23,7 +23,7 @@ SRC_URI = "https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic
+ SRC_URI[sha256sum] = "f0db0104927df0b9a48bc41b735c702936190d17eb2d73d3018fa77474a0cabe"
+ 
+ UPSTREAM_CHECK_URI = "https://gitlab.freedesktop.org/gnu-grub/grub/-/tags"
+-UPSTREAM_CHECK_REGEX = "grub-(?P<pver>\d+(\.\d+)+)"
++UPSTREAM_CHECK_REGEX = "grub-(?P<pver>\d+(\.\d+)+)$"
+ 
+ CVE_STATUS[CVE-2019-14865] = "not-applicable-platform: applies only to RHEL"
+ CVE_STATUS[CVE-2023-4001]  = "not-applicable-platform: Applies only to RHEL/Fedora"
