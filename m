@@ -1,35 +1,35 @@
-Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.60279.1797189394072400117
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.60282.1797189403750409050
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 11:16:35 -0800
+ Sun, 13 Dec 2026 11:16:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=JqaZ4rnO;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.226, mailfrom: fm-256628-20261213191631ccffe2e8d500020745-ttmrut@rts-flowmailer.siemens.com)
-Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261213191631ccffe2e8d500020745
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=cxKo7qb7;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.227, mailfrom: fm-256628-20261213191641f14c87f87b000207c0-_bbtdi@rts-flowmailer.siemens.com)
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 20261213191641f14c87f87b000207c0
         for <openembedded-core@lists.openembedded.org>;
-        Sun, 13 Dec 2026 20:16:31 +0100
+        Sun, 13 Dec 2026 20:16:41 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=peter.marko@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=ju6NTWDDiTfmKYJx3SXso9IWAKfrmjK2HBKptXY3jCI=;
- b=JqaZ4rnOB/CKDgUSIIf8F6ZMmMdvg5OXrYpeYuIOcb8TsPhD6IR5bHo8DgT2+CV/04e7fo
- XlVEpzMp64SNX7eoYQn906orAdshI1W9dK7hErByV1qHc2ysu4qtYtSJ/AubHLmF+/3KxhK7
- e56IukWZtohgSUx1R7/DjKK09DEvgtfRuECppg3dg/7npXfigLfkRL5vLFA78wavdEvut/FF
- ktS4sE+yphiSXsKIWpgJOIzVS7evWldBw4ahAu1JTsUXOKlJt8GAowXmDepaXZDJAy5rQXvA
- 7TQcsc463aqDhT9kDDqIUeewyehFGlQx9X3Fxocj9Xr9+VDSrDQkzibQ==;
+ bh=F9L0LZUnTZKLiurxpZvhJij8apcPVES0YP7eyc3UWWM=;
+ b=cxKo7qb7k+BMt58K1n7UbDu4l+jLUrH9ZJhKLrPeIJS3Xey+CAH1iS/+jqXyaBSNybQPNf
+ ZAibbqDZBWAvLoazMw6fxU8XrvhqOBIEomq8AxPd7zOqkav2CYOzMmEIK8rYOR//4C9XqL3k
+ 4LmjVKvkDJscf76JbPyniKIBQhz9JLApsjGJ2fZkOL+pDqKd0y1oaiSSuaKtFHtTu7fWuviG
+ IHrJuyDWSkRdBErA9N5c7KAAfPWm06HNSynx6+EbsYqapxaaHLfRdygvHR1P+JwzhwNPhghM
+ BDCQUyO2OXz+Xcfdj/0P1uQHhQuxJAc8nH72p+hBC7tW3+1pkCqo4frA==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [PATCH] grub: patch CVE-2026-103945
-Date: Sun, 13 Dec 2026 20:15:42 +0100
-Message-ID: <20261213191542.1941913-1-peter.marko@siemens.com>
+Subject: [blacksail][PATCH] grub: patch CVE-2026-103945
+Date: Sun, 13 Dec 2026 20:15:51 +0100
+Message-ID: <20261213191551.1942168-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 19:16:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252716
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 19:16:53 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252717
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
@@ -205,14 +205,14 @@ index 0000000000..ec1d166f12
 + 
 + 	  err = grub_netbuff_pull (nb_top, (grub_be_to_cpu16 (tcph->flags)
 diff --git a/meta/recipes-bsp/grub/grub2.inc b/meta/recipes-bsp/grub/grub2.inc
-index ad5708d582..2812072a3d 100644
+index 3297f4ab66..2a19035474 100644
 --- a/meta/recipes-bsp/grub/grub2.inc
 +++ b/meta/recipes-bsp/grub/grub2.inc
-@@ -18,6 +18,7 @@ SRC_URI = "https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic
-            file://0002-grub-module-explicitly-keeps-symbole-.module_license.patch \
-            file://0003-grub.d-10_linux.in-add-oe-s-kernel-name.patch \
-            file://0001-Revert-arm64-Limit-memory-allocations-to-4GB-boundar.patch \
+@@ -20,6 +20,7 @@ SRC_URI = "${GNU_MIRROR}/grub/grub-${PV}.tar.gz \
+            file://0001-Revert-configure-Check-linker-for-image-base-support.patch \
+            file://0002-Revert-configure-Print-a-more-helpful-error-if-autoc.patch \
+            file://CVE-2026-97876.patch \
 +           file://CVE-2026-103945.patch \
  "
  
- SRC_URI[sha256sum] = "f0db0104927df0b9a48bc41b735c702936190d17eb2d73d3018fa77474a0cabe"
+ SRC_URI[sha256sum] = "d0415fbb3e739237064e173743a6e5f60c33a81ec02a069cc9152d80efff4967"
