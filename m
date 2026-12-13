@@ -1,218 +1,56 @@
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.60285.1797189421725794017
+Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.60594.1797190817541889213
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 11:17:02 -0800
+ Sun, 13 Dec 2026 11:40:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=fn1qPAfq;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.225, mailfrom: fm-256628-20261213191659dda7fbc17100020778-fckyem@rts-flowmailer.siemens.com)
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 20261213191659dda7fbc17100020778
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=boE2BcD/;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.228, mailfrom: fm-256628-202612131940148f31110bed000207b6-yrrdcs@rts-flowmailer.siemens.com)
+Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 202612131940148f31110bed000207b6
         for <openembedded-core@lists.openembedded.org>;
-        Sun, 13 Dec 2026 20:16:59 +0100
+        Sun, 13 Dec 2026 20:40:15 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=peter.marko@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=M3mzQt9a9nmyhDnh56xnjrSabDiy+Iya20c15Q/+93M=;
- b=fn1qPAfq4hshKm5f2WafJ9Q03wpEhtlmT3pzVH+WzQRQDVpOtyEjOgT7xmAgm2QLzLxSIQ
- ++m7f150FL3IWCKNnW9DWAxBBxBdUip1+/ouibVNo8VNBh4WahGzGv/fAomZLcF5Q9GeuQMz
- C3CqkJyQOrAD10ENV+9XGodGBjKBGWojKlT8VCclDC82BeFHuBIlBeyxgWy97RhrJzIeoTWN
- 5iNFpNzMw5TIf2GIKKUBftp4wS2NV9l9FJ/2e2R1C4vZWXXtE6ypectds393q82IJHzNUMAQ
- ckVOGCI0TdpO6uMtoDuY7WTgn6/Y1wdj+jfzDfpLJsPAg8IGBgTKR8Ww==;
+ bh=hvI2T2ZIOMCYzu4UjXY8TY2hTFl2cadVaaH30MwVRms=;
+ b=boE2BcD/Iw9BaE1e2NAiMM5em/HvGJJmjfXDwFC7t1SojmStyVF+bC7DGeDlZa6hwu5iF/
+ HPcPHnapDpEXLjIArixIgfRWs+JWR5K5/ZQWiG03LHefoa6XD8BkLTSUdEL4uNMnBcBxOiVP
+ FlETdzQmTdCnvnd6at80GcPZLb2/jQ5plAc59EHfBJYo2DuaJfBct+rUQBs4UVNdqtYbxneU
+ wpGNeuCzOoanE2u+BlFcHiE0bGBAcp5HwXLABBjtCHL//aroq4pEJ3nWBc1Lc4LabouA9hyo
+ 5OIeMB0kGWFcqkJALU3ns0ifJCKKl1UNk1AOXuIEixpxtIXq1EPZCx3w==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [scarthgap][PATCH] grub: patch CVE-2026-103945
-Date: Sun, 13 Dec 2026 20:16:47 +0100
-Message-ID: <20261213191647.1942373-1-peter.marko@siemens.com>
+Subject: [PATCH] glib-networking: set status for CVE-2026-2574
+Date: Sun, 13 Dec 2026 20:40:04 +0100
+Message-ID: <20261213194004.1950527-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 19:17:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252719
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 19:40:23 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252720
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
 
-Pick patch mentioned in CVE reposrt and referecnsing the CVE ID.
+This is a RedHat version-less CVE.
+Set fixed version per [1].
+
+[1] https://gitlab.gnome.org/GNOME/glib-networking/-/blob/2.90.0/NEWS?ref_type=tags
 
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
- .../grub/files/CVE-2026-103945.patch          | 155 ++++++++++++++++++
- meta/recipes-bsp/grub/grub2.inc               |   1 +
- 2 files changed, 156 insertions(+)
- create mode 100644 meta/recipes-bsp/grub/files/CVE-2026-103945.patch
+ meta/recipes-core/glib-networking/glib-networking_2.90.1.bb | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/meta/recipes-bsp/grub/files/CVE-2026-103945.patch b/meta/recipes-bsp/grub/files/CVE-2026-103945.patch
-new file mode 100644
-index 00000000000..a1ddb0660d9
---- /dev/null
-+++ b/meta/recipes-bsp/grub/files/CVE-2026-103945.patch
-@@ -0,0 +1,155 @@
-+From bb490645a1cca7f8512dc9c5f82e91ea609e8b4b Mon Sep 17 00:00:00 2001
-+From: Rui Marques <rui.marques@canonical.com>
-+Date: Fri, 25 Sep 2026 15:19:00 +0100
-+Subject: [PATCH] net/tcp: bound out-of-order segment retention and make
-+ sequence comparisons wrap-aware
-+
-+Three changes to grub-core/net/tcp.c:
-+
-+1. Wrap-aware sequence comparisons: add GRUB_TCP_SEQ_LT/GRUB_TCP_SEQ_GEQ
-+   (RFC 1982 style) and use them in the priority queue cmp() (removing
-+   the 'FIXME: overflow') and in the old-segment test in
-+   grub_net_recv_tcp_packet, so sequence arithmetic is correct across
-+   the 2^32 wrap boundary.
-+
-+2. Window check: drop segments at or beyond their_cur_seq + my_window
-+   before queueing, instead of retaining them unboundedly.  Such
-+   segments can never be delivered, so ack and free them immediately.
-+
-+3. Retention bound: track pq_bytes/pq_count per socket and refuse to
-+   queue out-of-order segments once the queued payload exceeds
-+   my_window or GRUB_TCP_MAX_QUEUED_SEGMENTS (256) segments are held.
-+   In-order segments (seqnr == their_cur_seq) are always admitted so
-+   the queue can drain.  Accounting is decremented at both
-+   grub_priority_queue_pop sites in the drain path.
-+
-+This fixes unbounded heap growth when a peer floods out-of-window or
-+duplicate/out-of-order segments during a TCP (e.g. HTTP) transfer,
-+which previously exhausted the pre-OS heap ('out of memory').
-+
-+Fixes: CVE-2026-103945
-+
-+Co-authored-by: aniziki <ani@aniziki.com>
-+Co-authored-by: Artie Poole <stuart.poole@canonical.com>
-+Signed-off-by: Rui Marques <rui.marques@canonical.com>
-+Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
-+Reviewed-by: Leo Sandoval <lsandova@redhat.com>
-+Signed-off-by: Peter Marko <peter.marko@siemens.com>
-+
-+CVE: CVE-2026-103945
-+Upstream-Status: Backport [https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/bb490645a1cca7f8512dc9c5f82e91ea609e8b4b]
-+Signed-off-by: Peter Marko <peter.marko@siemens.com>
-+---
-+ grub-core/net/tcp.c | 42 +++++++++++++++++++++++++++++++++++++-----
-+ 1 file changed, 37 insertions(+), 5 deletions(-)
-+
-+diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
-+index 064c0ff08..746827c74 100644
-+--- a/grub-core/net/tcp.c
-++++ b/grub-core/net/tcp.c
-+@@ -28,6 +28,12 @@
-+ #define TCP_RETRANSMISSION_TIMEOUT GRUB_NET_INTERVAL
-+ #define TCP_RETRANSMISSION_COUNT GRUB_NET_TRIES
-+ 
-++/* Wrap-aware TCP sequence number comparisons (RFC 1982).  */
-++#define GRUB_TCP_SEQ_LT(a,b) ((grub_int32_t)((grub_uint32_t)(a) - (grub_uint32_t)(b)) < 0)
-++#define GRUB_TCP_SEQ_GEQ(a,b) ((grub_int32_t)((grub_uint32_t)(a) - (grub_uint32_t)(b)) >= 0)
-++/* Bound on out-of-order segments retained per socket.  */
-++#define GRUB_TCP_MAX_QUEUED_SEGMENTS 256
-++
-+ struct unacked
-+ {
-+   struct unacked *next;
-+@@ -78,6 +84,8 @@ struct grub_net_tcp_socket
-+   struct grub_net_network_level_interface *inf;
-+   grub_net_packets_t packs;
-+   grub_priority_queue_t pq;
-++  grub_uint32_t pq_bytes;
-++  grub_uint32_t pq_count;
-+ };
-+ 
-+ struct grub_net_tcp_listen
-+@@ -460,7 +468,6 @@ grub_net_ip_transport_checksum (struct grub_net_buff *nb,
-+   return grub_cpu_to_be16 (~c);
-+ }
-+ 
-+-/* FIXME: overflow. */
-+ static int
-+ cmp (const void *a__, const void *b__)
-+ {
-+@@ -469,9 +476,9 @@ cmp (const void *a__, const void *b__)
-+   struct tcphdr *a = (struct tcphdr *) a_->data;
-+   struct tcphdr *b = (struct tcphdr *) b_->data;
-+   /* We want the first elements to be on top.  */
-+-  if (grub_be_to_cpu32 (a->seqnr) < grub_be_to_cpu32 (b->seqnr))
-++  if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (a->seqnr), grub_be_to_cpu32 (b->seqnr)))
-+     return +1;
-+-  if (grub_be_to_cpu32 (a->seqnr) > grub_be_to_cpu32 (b->seqnr))
-++  if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (b->seqnr), grub_be_to_cpu32 (a->seqnr)))
-+     return -1;
-+   return 0;
-+ }
-+@@ -868,7 +875,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
-+ 	  sock->unack_last = NULL;
-+       }
-+ 
-+-    if (grub_be_to_cpu32 (tcph->seqnr) < sock->their_cur_seq)
-++    if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (tcph->seqnr), sock->their_cur_seq))
-+       {
-+ 	ack (sock);
-+ 	grub_netbuff_free (nb);
-+@@ -881,12 +888,33 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
-+ 	reset (sock);
-+       }
-+ 
-++    /* Drop segments entirely beyond the receive window (wrap-aware).  */
-++    if (GRUB_TCP_SEQ_GEQ (grub_be_to_cpu32 (tcph->seqnr),
-++			  sock->their_cur_seq + sock->my_window))
-++      {
-++	ack (sock);
-++	grub_netbuff_free (nb);
-++	return GRUB_ERR_NONE;
-++      }
-++    /* Bound retention of out-of-order segments; always admit the
-++       in-order segment so the queue can drain.  */
-++    if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq
-++	&& (sock->pq_bytes + (grub_uint32_t)(nb->tail - nb->data) > sock->my_window
-++	    || sock->pq_count >= GRUB_TCP_MAX_QUEUED_SEGMENTS))
-++      {
-++	ack (sock);
-++	grub_netbuff_free (nb);
-++	return GRUB_ERR_NONE;
-++      }
-++
-+     err = grub_priority_queue_push (sock->pq, &nb);
-+     if (err)
-+       {
-+ 	grub_netbuff_free (nb);
-+ 	return err;
-+       }
-++    sock->pq_bytes += nb->tail - nb->data;
-++    sock->pq_count++;
-+ 
-+     {
-+       struct grub_net_buff **nb_top_p, *nb_top;
-+@@ -899,8 +927,10 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
-+ 	    return GRUB_ERR_NONE;
-+ 	  nb_top = *nb_top_p;
-+ 	  tcph = (struct tcphdr *) nb_top->data;
-+-	  if (grub_be_to_cpu32 (tcph->seqnr) >= sock->their_cur_seq)
-++	  if (GRUB_TCP_SEQ_GEQ (grub_be_to_cpu32 (tcph->seqnr), sock->their_cur_seq))
-+ 	    break;
-++	  sock->pq_bytes -= nb_top->tail - nb_top->data;
-++	  sock->pq_count--;
-+ 	  grub_netbuff_free (nb_top);
-+ 	  grub_priority_queue_pop (sock->pq);
-+ 	}
-+@@ -919,6 +949,8 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
-+ 
-+ 	  if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq)
-+ 	    break;
-++	  sock->pq_bytes -= nb_top->tail - nb_top->data;
-++	  sock->pq_count--;
-+ 	  grub_priority_queue_pop (sock->pq);
-+ 
-+ 	  err = grub_netbuff_pull (nb_top, (grub_be_to_cpu16 (tcph->flags)
-diff --git a/meta/recipes-bsp/grub/grub2.inc b/meta/recipes-bsp/grub/grub2.inc
-index d51e413436b..9db459a908a 100644
---- a/meta/recipes-bsp/grub/grub2.inc
-+++ b/meta/recipes-bsp/grub/grub2.inc
-@@ -43,6 +43,7 @@ SRC_URI = "${GNU_MIRROR}/grub/grub-${PV}.tar.gz \
-            file://CVE-2025-61662.patch \
-            file://CVE-2025-61663_61664.patch \
-            file://CVE-2026-97876.patch \
-+           file://CVE-2026-103945.patch \
- "
+diff --git a/meta/recipes-core/glib-networking/glib-networking_2.90.1.bb b/meta/recipes-core/glib-networking/glib-networking_2.90.1.bb
+index b214bab78c..8c8de83ab1 100644
+--- a/meta/recipes-core/glib-networking/glib-networking_2.90.1.bb
++++ b/meta/recipes-core/glib-networking/glib-networking_2.90.1.bb
+@@ -45,3 +45,5 @@ FILES:${PN}-staticdev += "${libdir}/gio/modules/libgio*.a"
+ RDEPENDS:${PN}-ptest += "bash"
  
- # remove at next version upgrade or when output changes
+ BBCLASSEXTEND = "native nativesdk"
++
++CVE_STATUS[CVE-2026-2574] = "fixed-version: Fixed from version 2.90.0"
