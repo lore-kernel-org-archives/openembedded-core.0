@@ -1,230 +1,218 @@
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.59342.1797186129979509227
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.60279.1797189394072400117
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 10:22:10 -0800
+ Sun, 13 Dec 2026 11:16:35 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=QTwwGOww;
- spf=pass (domain: konsulko.com, ip: 209.85.221.51, mailfrom: filipe.pires@konsulko.com)
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1330110f8f.0
-        for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 10:22:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797186128; x=1797790928; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aaLs0+d1MZjMZFUZ1Vl+HkQ0wtFexqVP6NMpuMxb0+E=;
-        b=QTwwGOww4NnriokHS3oTHgFOH4fx98TmYW6dMP9uyNLChVeBFfrIOs6vnUyuYlvRFV
-         iZ5h04c1o14ZVyFZB05lEBnRHfBvLJZYjRxTA/OR2xRrXaS5S7jbzyXnMHGziD5TIsqd
-         WkkOTWxIUTqesr2JFawoSGh8XgQn2iBfSEhl4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797186128; x=1797790928;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aaLs0+d1MZjMZFUZ1Vl+HkQ0wtFexqVP6NMpuMxb0+E=;
-        b=IcH22GJRTW730g3GtXmjQjk5MWzyFz4bNQmC8AeqySnFu5qWXHLeb5VvxxtEUst0eS
-         L0eQo125aA67+HRiuBVjSKiQr9wgSYXAv8PANaaSS5UPxSP2je90XTPkJ7TvQxbsXOM6
-         JnVrF69o2eCvvRe0lHVM5MEl2jtR+i4CW8VFDXoWCJOfWi1QxzQSm9Kb0U1sAemKZs4C
-         NPDT4sWpNQaRnOtnUKRuHPD4HBj0KfhUrvMB/UVFVgXSOjxDY4mIUBms7JrzWmfTN/oh
-         diCYboqILGDQZwtrX22j/oark21lXzrjUVVURJBWocWLu3VT9gDtF+wWBEOqcyWem3sP
-         cF0A==
-X-Gm-Message-State: APuU4Z92uHWJwuv6J1cL91XyPWxwR6blynpU28YodVhC5dkyY0yY05uJ
-	ozTaGZuZ3mS79T7suNEExcNWxPUVgVCT59JUfAaD23PcyBSe86PjIRL6KiGHpi045hXG+nS5eyS
-	emZS4GWkasw==
-X-Gm-Gg: AZFdTZckaa5yg2D6hS87Cgl11AAJp60v9s8jmvLRa/g5T9BVGI00swvAzfYu2ekxLh3
-	2+fo/FoC0pOAs0jNr7oBKEY+shoA0svxM6WxhTRtV3R9tVKXRa0uPGOeMQmIg+ISrvFTBmpIy/t
-	LAINLFgdcXGIAIX75OLPDG4kMneHm+GX+ye83cWZtMRaUA+p6guqCDHPe+yYTkMZHJKi46jrB4b
-	zxjPX53niJMPU8pWNIgww0egjV4ZVDs5wgYrDLCByOqiplTv93SCCUHbxh5q7PWpkSCYux3gSX+
-	pvzHEZFeHJr8gee5cDPCE2H2VTbfONEgRmb+KyUWoaNANcnXzpAGPQ+ztBwM7AObRG/2jdKJ9d8
-	pJJpwQl8OKu/HtwtwDmXGHVVOln2U1hu9S18jFwlqvZ9qhEljyEtGsnO13mgE7aC+49fSC7IxeE
-	8CJ56rwMQ3wwLjntiFFVEMgUNugFLsMBrCPZocdqXCR1egsEO+NmGOeVDSZ4YFuMJ3lJZP+1zTD
-	sVV+R+0JpzWesHcWOOGAjZp9AxxQjEN5AjDu6/mSy+4MZLhoOjZvKkE9B9PywQ3ZG9QCmphjjHG
-	p9ZFcutuuihdyME3dwwLmQF4hQD9eihciWv7KaFBAJ6WCVJHjnHyL72Ro9fZByFV8pxmuWFzSbb
-	DMkFtMXtzY/2Pzt2g0zQFIe5ditzn6hWOhhE5dXFJBZEhA4sp
-X-Received: by 2002:a05:600c:17cf:b0:4bd:7f88:421f with SMTP id 5b1f17b1804b1-4bd7f8842ddmr22396185e9.1.1797186127718;
-        Sun, 13 Dec 2026 10:22:07 -0800 (PST)
-Return-Path: <filipe.pires@konsulko.com>
-Received: from thinkpad.lan (184.87.114.89.rev.vodafone.pt. [89.114.87.184])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ca77sm4772502f8f.34.2026.12.13.10.22.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 10:22:06 -0800 (PST)
-From: Filipe Pires <filipe.pires@konsulko.com>
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=JqaZ4rnO;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.226, mailfrom: fm-256628-20261213191631ccffe2e8d500020745-ttmrut@rts-flowmailer.siemens.com)
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261213191631ccffe2e8d500020745
+        for <openembedded-core@lists.openembedded.org>;
+        Sun, 13 Dec 2026 20:16:31 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=ju6NTWDDiTfmKYJx3SXso9IWAKfrmjK2HBKptXY3jCI=;
+ b=JqaZ4rnOB/CKDgUSIIf8F6ZMmMdvg5OXrYpeYuIOcb8TsPhD6IR5bHo8DgT2+CV/04e7fo
+ XlVEpzMp64SNX7eoYQn906orAdshI1W9dK7hErByV1qHc2ysu4qtYtSJ/AubHLmF+/3KxhK7
+ e56IukWZtohgSUx1R7/DjKK09DEvgtfRuECppg3dg/7npXfigLfkRL5vLFA78wavdEvut/FF
+ ktS4sE+yphiSXsKIWpgJOIzVS7evWldBw4ahAu1JTsUXOKlJt8GAowXmDepaXZDJAy5rQXvA
+ 7TQcsc463aqDhT9kDDqIUeewyehFGlQx9X3Fxocj9Xr9+VDSrDQkzibQ==;
+From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
-Cc: ross.burton@arm.com,
-	denis@denix.org,
-	MohammedRizwan.AShaikh@windriver.com,
-	mathieu.dubois-briand@bootlin.com,
-	Filipe Pires <filipe.pires@konsulko.com>
-Subject: [PATCH v2 2/2] bzip2: drop the bzip2-replacement-native provider
-Date: Sun, 13 Dec 2026 18:22:04 +0000
-Message-ID: <20261213182204.960566-2-filipe.pires@konsulko.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261213182204.960566-1-filipe.pires@konsulko.com>
-References: <20261213182204.960566-1-filipe.pires@konsulko.com>
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [PATCH] grub: patch CVE-2026-103945
+Date: Sun, 13 Dec 2026 20:15:42 +0100
+Message-ID: <20261213191542.1941913-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 18:22:13 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252715
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 19:16:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252716
 Content-Type: text/plain; charset="utf-8"
 
-Now that bzip2-native is no longer in ASSUME_PROVIDED, recipes can
-depend on it directly. Switch the users of bzip2-replacement-native
-to bzip2-native and install the native binaries in the normal bindir.
-Drop the bzip2-native appends in perl, rpm and pbzip2, which already
-get it through bzip2 in DEPENDS.
+From: Peter Marko <peter.marko@siemens.com>
 
-[YOCTO #16255]
+Pick patch mentioned in CVE reposrt and referecnsing the CVE ID.
 
-Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
- meta/recipes-devtools/cmake/cmake-native_4.5.1.bb     | 2 +-
- meta/recipes-devtools/dpkg/dpkg.inc                   | 2 +-
- meta/recipes-devtools/elfutils/elfutils_0.197.bb      | 2 +-
- meta/recipes-devtools/file/file_5.48.bb               | 2 +-
- meta/recipes-devtools/perl/perl_5.44.0.bb             | 1 -
- meta/recipes-devtools/python/python3_3.15.2.bb        | 2 +-
- meta/recipes-devtools/rpm/rpm_6.1.0.bb                | 2 +-
- meta/recipes-extended/bzip2/bzip2_1.0.8.bb            | 4 ----
- meta/recipes-extended/libarchive/libarchive_3.8.11.bb | 2 +-
- meta/recipes-extended/pbzip2/pbzip2_1.1.13.bb         | 1 -
- 10 files changed, 7 insertions(+), 13 deletions(-)
+ .../grub/files/CVE-2026-103945.patch          | 155 ++++++++++++++++++
+ meta/recipes-bsp/grub/grub2.inc               |   1 +
+ 2 files changed, 156 insertions(+)
+ create mode 100644 meta/recipes-bsp/grub/files/CVE-2026-103945.patch
 
-diff --git a/meta/recipes-devtools/cmake/cmake-native_4.5.1.bb b/meta/recipes-devtools/cmake/cmake-native_4.5.1.bb
-index 48362195..b90670cb 100644
---- a/meta/recipes-devtools/cmake/cmake-native_4.5.1.bb
-+++ b/meta/recipes-devtools/cmake/cmake-native_4.5.1.bb
-@@ -1,7 +1,7 @@
- require cmake.inc
- inherit native
+diff --git a/meta/recipes-bsp/grub/files/CVE-2026-103945.patch b/meta/recipes-bsp/grub/files/CVE-2026-103945.patch
+new file mode 100644
+index 0000000000..ec1d166f12
+--- /dev/null
++++ b/meta/recipes-bsp/grub/files/CVE-2026-103945.patch
+@@ -0,0 +1,155 @@
++From bb490645a1cca7f8512dc9c5f82e91ea609e8b4b Mon Sep 17 00:00:00 2001
++From: Rui Marques <rui.marques@canonical.com>
++Date: Fri, 25 Sep 2026 15:19:00 +0100
++Subject: [PATCH] net/tcp: bound out-of-order segment retention and make
++ sequence comparisons wrap-aware
++
++Three changes to grub-core/net/tcp.c:
++
++1. Wrap-aware sequence comparisons: add GRUB_TCP_SEQ_LT/GRUB_TCP_SEQ_GEQ
++   (RFC 1982 style) and use them in the priority queue cmp() (removing
++   the 'FIXME: overflow') and in the old-segment test in
++   grub_net_recv_tcp_packet, so sequence arithmetic is correct across
++   the 2^32 wrap boundary.
++
++2. Window check: drop segments at or beyond their_cur_seq + my_window
++   before queueing, instead of retaining them unboundedly.  Such
++   segments can never be delivered, so ack and free them immediately.
++
++3. Retention bound: track pq_bytes/pq_count per socket and refuse to
++   queue out-of-order segments once the queued payload exceeds
++   my_window or GRUB_TCP_MAX_QUEUED_SEGMENTS (256) segments are held.
++   In-order segments (seqnr == their_cur_seq) are always admitted so
++   the queue can drain.  Accounting is decremented at both
++   grub_priority_queue_pop sites in the drain path.
++
++This fixes unbounded heap growth when a peer floods out-of-window or
++duplicate/out-of-order segments during a TCP (e.g. HTTP) transfer,
++which previously exhausted the pre-OS heap ('out of memory').
++
++Fixes: CVE-2026-103945
++
++Co-authored-by: aniziki <ani@aniziki.com>
++Co-authored-by: Artie Poole <stuart.poole@canonical.com>
++Signed-off-by: Rui Marques <rui.marques@canonical.com>
++Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
++Reviewed-by: Leo Sandoval <lsandova@redhat.com>
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++
++CVE: CVE-2026-103945
++Upstream-Status: Backport [https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/bb490645a1cca7f8512dc9c5f82e91ea609e8b4b]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++---
++ grub-core/net/tcp.c | 42 +++++++++++++++++++++++++++++++++++++-----
++ 1 file changed, 37 insertions(+), 5 deletions(-)
++
++diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
++index 064c0ff08..746827c74 100644
++--- a/grub-core/net/tcp.c
+++++ b/grub-core/net/tcp.c
++@@ -29,6 +29,12 @@
++ #define TCP_RETRANSMISSION_TIMEOUT GRUB_NET_INTERVAL
++ #define TCP_RETRANSMISSION_COUNT GRUB_NET_TRIES
++ 
+++/* Wrap-aware TCP sequence number comparisons (RFC 1982).  */
+++#define GRUB_TCP_SEQ_LT(a,b) ((grub_int32_t)((grub_uint32_t)(a) - (grub_uint32_t)(b)) < 0)
+++#define GRUB_TCP_SEQ_GEQ(a,b) ((grub_int32_t)((grub_uint32_t)(a) - (grub_uint32_t)(b)) >= 0)
+++/* Bound on out-of-order segments retained per socket.  */
+++#define GRUB_TCP_MAX_QUEUED_SEGMENTS 256
+++
++ struct unacked
++ {
++   struct unacked *next;
++@@ -79,6 +85,8 @@ struct grub_net_tcp_socket
++   struct grub_net_network_level_interface *inf;
++   grub_net_packets_t packs;
++   grub_priority_queue_t pq;
+++  grub_uint32_t pq_bytes;
+++  grub_uint32_t pq_count;
++ };
++ 
++ struct grub_net_tcp_listen
++@@ -461,7 +469,6 @@ grub_net_ip_transport_checksum (struct grub_net_buff *nb,
++   return grub_cpu_to_be16 (~c);
++ }
++ 
++-/* FIXME: overflow. */
++ static int
++ cmp (const void *a__, const void *b__)
++ {
++@@ -470,9 +477,9 @@ cmp (const void *a__, const void *b__)
++   struct tcphdr *a = (struct tcphdr *) a_->data;
++   struct tcphdr *b = (struct tcphdr *) b_->data;
++   /* We want the first elements to be on top.  */
++-  if (grub_be_to_cpu32 (a->seqnr) < grub_be_to_cpu32 (b->seqnr))
+++  if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (a->seqnr), grub_be_to_cpu32 (b->seqnr)))
++     return +1;
++-  if (grub_be_to_cpu32 (a->seqnr) > grub_be_to_cpu32 (b->seqnr))
+++  if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (b->seqnr), grub_be_to_cpu32 (a->seqnr)))
++     return -1;
++   return 0;
++ }
++@@ -905,7 +912,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++ 	  sock->unack_last = NULL;
++       }
++ 
++-    if (grub_be_to_cpu32 (tcph->seqnr) < sock->their_cur_seq)
+++    if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (tcph->seqnr), sock->their_cur_seq))
++       {
++ 	ack (sock);
++ 	grub_netbuff_free (nb);
++@@ -918,12 +925,33 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++ 	reset (sock);
++       }
++ 
+++    /* Drop segments entirely beyond the receive window (wrap-aware).  */
+++    if (GRUB_TCP_SEQ_GEQ (grub_be_to_cpu32 (tcph->seqnr),
+++			  sock->their_cur_seq + sock->my_window))
+++      {
+++	ack (sock);
+++	grub_netbuff_free (nb);
+++	return GRUB_ERR_NONE;
+++      }
+++    /* Bound retention of out-of-order segments; always admit the
+++       in-order segment so the queue can drain.  */
+++    if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq
+++	&& (sock->pq_bytes + (grub_uint32_t)(nb->tail - nb->data) > sock->my_window
+++	    || sock->pq_count >= GRUB_TCP_MAX_QUEUED_SEGMENTS))
+++      {
+++	ack (sock);
+++	grub_netbuff_free (nb);
+++	return GRUB_ERR_NONE;
+++      }
+++
++     err = grub_priority_queue_push (sock->pq, &nb);
++     if (err)
++       {
++ 	grub_netbuff_free (nb);
++ 	return err;
++       }
+++    sock->pq_bytes += nb->tail - nb->data;
+++    sock->pq_count++;
++ 
++     {
++       struct grub_net_buff **nb_top_p, *nb_top;
++@@ -936,8 +964,10 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++ 	    return GRUB_ERR_NONE;
++ 	  nb_top = *nb_top_p;
++ 	  tcph = (struct tcphdr *) nb_top->data;
++-	  if (grub_be_to_cpu32 (tcph->seqnr) >= sock->their_cur_seq)
+++	  if (GRUB_TCP_SEQ_GEQ (grub_be_to_cpu32 (tcph->seqnr), sock->their_cur_seq))
++ 	    break;
+++	  sock->pq_bytes -= nb_top->tail - nb_top->data;
+++	  sock->pq_count--;
++ 	  grub_netbuff_free (nb_top);
++ 	  grub_priority_queue_pop (sock->pq);
++ 	}
++@@ -956,6 +986,8 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++ 
++ 	  if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq)
++ 	    break;
+++	  sock->pq_bytes -= nb_top->tail - nb_top->data;
+++	  sock->pq_count--;
++ 	  grub_priority_queue_pop (sock->pq);
++ 
++ 	  err = grub_netbuff_pull (nb_top, (grub_be_to_cpu16 (tcph->flags)
+diff --git a/meta/recipes-bsp/grub/grub2.inc b/meta/recipes-bsp/grub/grub2.inc
+index ad5708d582..2812072a3d 100644
+--- a/meta/recipes-bsp/grub/grub2.inc
++++ b/meta/recipes-bsp/grub/grub2.inc
+@@ -18,6 +18,7 @@ SRC_URI = "https://gitlab.freedesktop.org/api/v4/projects/26558/packages/generic
+            file://0002-grub-module-explicitly-keeps-symbole-.module_license.patch \
+            file://0003-grub.d-10_linux.in-add-oe-s-kernel-name.patch \
+            file://0001-Revert-arm64-Limit-memory-allocations-to-4GB-boundar.patch \
++           file://CVE-2026-103945.patch \
+ "
  
--DEPENDS += "bzip2-replacement-native xz-native zlib-native ncurses-native zstd-native openssl-native"
-+DEPENDS += "bzip2-native xz-native zlib-native ncurses-native zstd-native openssl-native"
- 
- SRC_URI += "file://OEToolchainConfig.cmake \
-             file://environment.d-cmake.sh \
-diff --git a/meta/recipes-devtools/dpkg/dpkg.inc b/meta/recipes-devtools/dpkg/dpkg.inc
-index b4e96671..e5a04da7 100644
---- a/meta/recipes-devtools/dpkg/dpkg.inc
-+++ b/meta/recipes-devtools/dpkg/dpkg.inc
-@@ -5,7 +5,7 @@ DESCRIPTION = "The primary interface for the dpkg suite is the dselect program.
- SECTION = "base"
- 
- DEPENDS = "zlib bzip2 perl ncurses libmd"
--DEPENDS:class-native = "bzip2-replacement-native zlib-native virtual/update-alternatives-native gettext-native perl-native libmd-native"
-+DEPENDS:class-native = "bzip2-native zlib-native virtual/update-alternatives-native gettext-native perl-native libmd-native"
- RDEPENDS:${PN} = "${VIRTUAL-RUNTIME_update-alternatives} perl"
- RDEPENDS:${PN}:class-native = ""
- 
-diff --git a/meta/recipes-devtools/elfutils/elfutils_0.197.bb b/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-index e5e62c39..c24b2b6b 100644
---- a/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-+++ b/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-@@ -31,7 +31,7 @@ EXTRA_OECONF = "--program-prefix=eu-"
- # Only used at runtime for make check but we want deterministic makefiles for ptest so hardcode
- CACHED_CONFIGUREVARS += "ac_cv_prog_HAVE_BUNZIP2=yes"
- 
--DEPENDS_BZIP2 = "bzip2-replacement-native"
-+DEPENDS_BZIP2 = "bzip2-native"
- DEPENDS_BZIP2:class-target = "bzip2"
- 
- PACKAGECONFIG ??= "${@bb.utils.contains('DISTRO_FEATURES', 'debuginfod', 'debuginfod libdebuginfod', '', d)} \
-diff --git a/meta/recipes-devtools/file/file_5.48.bb b/meta/recipes-devtools/file/file_5.48.bb
-index 827227ff..e05feb53 100644
---- a/meta/recipes-devtools/file/file_5.48.bb
-+++ b/meta/recipes-devtools/file/file_5.48.bb
-@@ -9,7 +9,7 @@ LICENSE = "BSD-2-Clause"
- LIC_FILES_CHKSUM = "file://COPYING;beginline=2;md5=0251eaec1188b20d9a72c502ecfdda1b"
- 
- DEPENDS = "file-replacement-native"
--DEPENDS:class-native = "bzip2-replacement-native"
-+DEPENDS:class-native = "bzip2-native"
- 
- GIT_TAG = "FILE${@d.getVar('PV').replace('.', '_')}"
- SRC_URI = "git://github.com/file/file.git;branch=master;protocol=https;tag=${GIT_TAG} \
-diff --git a/meta/recipes-devtools/perl/perl_5.44.0.bb b/meta/recipes-devtools/perl/perl_5.44.0.bb
-index 5f2560ce..5dbee9f8 100644
---- a/meta/recipes-devtools/perl/perl_5.44.0.bb
-+++ b/meta/recipes-devtools/perl/perl_5.44.0.bb
-@@ -34,7 +34,6 @@ B = "${WORKDIR}/perl-${PV}-build"
- inherit upstream-version-is-even update-alternatives upstream-stable-release-point
- 
- DEPENDS += "perlcross-native bzip2 zlib virtual/crypt"
--DEPENDS:append:class-native = " bzip2-replacement-native"
- 
- # make 4.1 has race issues with the double-colon usage of MakeMaker, see #14096
- DEPENDS += "make-native"
-diff --git a/meta/recipes-devtools/python/python3_3.15.2.bb b/meta/recipes-devtools/python/python3_3.15.2.bb
-index 6eb74163..ab955986 100644
---- a/meta/recipes-devtools/python/python3_3.15.2.bb
-+++ b/meta/recipes-devtools/python/python3_3.15.2.bb
-@@ -61,7 +61,7 @@ ALTERNATIVE_TARGET[python3-config] = "${bindir}/python${PYTHON_MAJMIN}-config-${
- DEPENDS = "\
-     autoconf-archive-native \
-     bzip2 \
--    bzip2-replacement-native \
-+    bzip2-native \
-     expat \
-     libffi \
-     ncurses \
-diff --git a/meta/recipes-devtools/rpm/rpm_6.1.0.bb b/meta/recipes-devtools/rpm/rpm_6.1.0.bb
-index 3c97b4d8..ca0d5c87 100644
---- a/meta/recipes-devtools/rpm/rpm_6.1.0.bb
-+++ b/meta/recipes-devtools/rpm/rpm_6.1.0.bb
-@@ -48,7 +48,7 @@ PE = "1"
- SRCREV = "f832c7e69945248dd5bcfcacfd10c176ee300fa2"
- 
- DEPENDS = "lua libgcrypt file popt xz bzip2 elfutils python3 sqlite3 zstd scdoc-native"
--DEPENDS:append:class-native = " file-replacement-native bzip2-replacement-native"
-+DEPENDS:append:class-native = " file-replacement-native"
- 
- EXTRA_OECMAKE:append = " -D__CURL:FILEPATH=curl"
- EXTRA_OECMAKE:append:libc-musl = " -DENABLE_NLS=OFF -DENABLE_OPENMP=OFF"
-diff --git a/meta/recipes-extended/bzip2/bzip2_1.0.8.bb b/meta/recipes-extended/bzip2/bzip2_1.0.8.bb
-index 3bc74d74..4e3f97bc 100644
---- a/meta/recipes-extended/bzip2/bzip2_1.0.8.bb
-+++ b/meta/recipes-extended/bzip2/bzip2_1.0.8.bb
-@@ -44,9 +44,6 @@ inherit autotools update-alternatives ptest
- ALTERNATIVE_PRIORITY = "100"
- ALTERNATIVE:${PN} = "bunzip2 bzcat bzip2"
- 
--#install binaries to bzip2-native under sysroot for replacement-native
--EXTRA_OECONF:append:class-native = " --bindir=${STAGING_BINDIR_NATIVE}/${PN}"
--
- do_configure:prepend () {
-     sed -i -e "s|%BZIP2_VERSION%|${PV}|" ${S}/configure.ac
- }
-@@ -69,5 +66,4 @@ RDEPENDS:${PN}-ptest += "make bash"
- 
- CVE_PRODUCT = "bzip:bzip2 bzip2:bzip2"
- 
--PROVIDES:append:class-native = " bzip2-replacement-native"
- BBCLASSEXTEND = "native nativesdk"
-diff --git a/meta/recipes-extended/libarchive/libarchive_3.8.11.bb b/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
-index 59863eb6..e236a41b 100644
---- a/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
-+++ b/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
-@@ -9,7 +9,7 @@ DEPENDS = "e2fsprogs-native"
- 
- PACKAGECONFIG ?= "zlib bz2 xz zstd ${@bb.utils.filter('DISTRO_FEATURES', 'acl xattr', d)}"
- 
--DEPENDS_BZIP2 = "bzip2-replacement-native"
-+DEPENDS_BZIP2 = "bzip2-native"
- DEPENDS_BZIP2:class-target = "bzip2"
- 
- PACKAGECONFIG[acl] = "--enable-acl,--disable-acl,acl,"
-diff --git a/meta/recipes-extended/pbzip2/pbzip2_1.1.13.bb b/meta/recipes-extended/pbzip2/pbzip2_1.1.13.bb
-index 063f600b..d5d01eea 100644
---- a/meta/recipes-extended/pbzip2/pbzip2_1.1.13.bb
-+++ b/meta/recipes-extended/pbzip2/pbzip2_1.1.13.bb
-@@ -9,7 +9,6 @@ LICENSE = "bzip2-1.0.6"
- LIC_FILES_CHKSUM = "file://COPYING;md5=398b8832c6f840cfebd20ab2be6a3743"
- 
- DEPENDS = "bzip2"
--DEPENDS:append:class-native = " bzip2-replacement-native"
- 
- SRC_URI = "https://launchpad.net/${BPN}/1.1/${PV}/+download/${BP}.tar.gz \
-            file://0001-pbzip2-Fix-invalid-suffix-on-literal-C-11-warning.patch \
--- 
-2.49.0
-
+ SRC_URI[sha256sum] = "f0db0104927df0b9a48bc41b735c702936190d17eb2d73d3018fa77474a0cabe"
