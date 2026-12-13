@@ -1,35 +1,35 @@
-Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.60188.1797189413868052561
+Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.60285.1797189421725794017
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 11:16:54 -0800
+ Sun, 13 Dec 2026 11:17:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=AnRAQ1ai;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.228, mailfrom: fm-256628-20261213191651850a959a2700020716-ff7vku@rts-flowmailer.siemens.com)
-Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 20261213191651850a959a2700020716
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=fn1qPAfq;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.225, mailfrom: fm-256628-20261213191659dda7fbc17100020778-fckyem@rts-flowmailer.siemens.com)
+Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 20261213191659dda7fbc17100020778
         for <openembedded-core@lists.openembedded.org>;
-        Sun, 13 Dec 2026 20:16:51 +0100
+        Sun, 13 Dec 2026 20:16:59 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=peter.marko@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=F9L0LZUnTZKLiurxpZvhJij8apcPVES0YP7eyc3UWWM=;
- b=AnRAQ1ai/eIz+jx+ASSchi/CPCVdkFhFojZ1JksnGLpUSBQJhd0MvmE41zOQmxmvGXfegD
- muQkhetC1DRZ0T52ci+iJIiV4YnXZqWrCvcVPN8+q8mW7VapI4f74UHHGPZU1ay2RYI/rhRl
- bGdiX6Tj7VBUV8LiLg+c4bRyomLENFrrzwIEaL75Dpb946jCWlpWM6nnLm89wg9Hv9HlNXf/
- xvSp1hCmX7DzN6i/Z/DyockzoGdMbTKGdwaciFku9FXh3r/4HZEO3kjR51EZ5Vo9PL9VaTpQ
- GqxFV4LFIlXnm6egiPiy3tEZ+MZ/OJcvCTdChwUw1At1UEiYo5Y3Dwpg==;
+ bh=M3mzQt9a9nmyhDnh56xnjrSabDiy+Iya20c15Q/+93M=;
+ b=fn1qPAfq4hshKm5f2WafJ9Q03wpEhtlmT3pzVH+WzQRQDVpOtyEjOgT7xmAgm2QLzLxSIQ
+ ++m7f150FL3IWCKNnW9DWAxBBxBdUip1+/ouibVNo8VNBh4WahGzGv/fAomZLcF5Q9GeuQMz
+ C3CqkJyQOrAD10ENV+9XGodGBjKBGWojKlT8VCclDC82BeFHuBIlBeyxgWy97RhrJzIeoTWN
+ 5iNFpNzMw5TIf2GIKKUBftp4wS2NV9l9FJ/2e2R1C4vZWXXtE6ypectds393q82IJHzNUMAQ
+ ckVOGCI0TdpO6uMtoDuY7WTgn6/Y1wdj+jfzDfpLJsPAg8IGBgTKR8Ww==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [wrynose][PATCH] grub: patch CVE-2026-103945
-Date: Sun, 13 Dec 2026 20:16:39 +0100
-Message-ID: <20261213191639.1942336-1-peter.marko@siemens.com>
+Subject: [scarthgap][PATCH] grub: patch CVE-2026-103945
+Date: Sun, 13 Dec 2026 20:16:47 +0100
+Message-ID: <20261213191647.1942373-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 19:17:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252718
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252719
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
@@ -45,7 +45,7 @@ Signed-off-by: Peter Marko <peter.marko@siemens.com>
 
 diff --git a/meta/recipes-bsp/grub/files/CVE-2026-103945.patch b/meta/recipes-bsp/grub/files/CVE-2026-103945.patch
 new file mode 100644
-index 0000000000..ec1d166f12
+index 00000000000..a1ddb0660d9
 --- /dev/null
 +++ b/meta/recipes-bsp/grub/files/CVE-2026-103945.patch
 @@ -0,0 +1,155 @@
@@ -98,7 +98,7 @@ index 0000000000..ec1d166f12
 +index 064c0ff08..746827c74 100644
 +--- a/grub-core/net/tcp.c
 ++++ b/grub-core/net/tcp.c
-+@@ -29,6 +29,12 @@
++@@ -28,6 +28,12 @@
 + #define TCP_RETRANSMISSION_TIMEOUT GRUB_NET_INTERVAL
 + #define TCP_RETRANSMISSION_COUNT GRUB_NET_TRIES
 + 
@@ -111,7 +111,7 @@ index 0000000000..ec1d166f12
 + struct unacked
 + {
 +   struct unacked *next;
-+@@ -79,6 +85,8 @@ struct grub_net_tcp_socket
++@@ -78,6 +84,8 @@ struct grub_net_tcp_socket
 +   struct grub_net_network_level_interface *inf;
 +   grub_net_packets_t packs;
 +   grub_priority_queue_t pq;
@@ -120,7 +120,7 @@ index 0000000000..ec1d166f12
 + };
 + 
 + struct grub_net_tcp_listen
-+@@ -461,7 +469,6 @@ grub_net_ip_transport_checksum (struct grub_net_buff *nb,
++@@ -460,7 +468,6 @@ grub_net_ip_transport_checksum (struct grub_net_buff *nb,
 +   return grub_cpu_to_be16 (~c);
 + }
 + 
@@ -128,7 +128,7 @@ index 0000000000..ec1d166f12
 + static int
 + cmp (const void *a__, const void *b__)
 + {
-+@@ -470,9 +477,9 @@ cmp (const void *a__, const void *b__)
++@@ -469,9 +476,9 @@ cmp (const void *a__, const void *b__)
 +   struct tcphdr *a = (struct tcphdr *) a_->data;
 +   struct tcphdr *b = (struct tcphdr *) b_->data;
 +   /* We want the first elements to be on top.  */
@@ -140,7 +140,7 @@ index 0000000000..ec1d166f12
 +     return -1;
 +   return 0;
 + }
-+@@ -905,7 +912,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++@@ -868,7 +875,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
 + 	  sock->unack_last = NULL;
 +       }
 + 
@@ -149,7 +149,7 @@ index 0000000000..ec1d166f12
 +       {
 + 	ack (sock);
 + 	grub_netbuff_free (nb);
-+@@ -918,12 +925,33 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++@@ -881,12 +888,33 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
 + 	reset (sock);
 +       }
 + 
@@ -183,7 +183,7 @@ index 0000000000..ec1d166f12
 + 
 +     {
 +       struct grub_net_buff **nb_top_p, *nb_top;
-+@@ -936,8 +964,10 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++@@ -899,8 +927,10 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
 + 	    return GRUB_ERR_NONE;
 + 	  nb_top = *nb_top_p;
 + 	  tcph = (struct tcphdr *) nb_top->data;
@@ -195,7 +195,7 @@ index 0000000000..ec1d166f12
 + 	  grub_netbuff_free (nb_top);
 + 	  grub_priority_queue_pop (sock->pq);
 + 	}
-+@@ -956,6 +986,8 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++@@ -919,6 +949,8 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
 + 
 + 	  if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq)
 + 	    break;
@@ -205,14 +205,14 @@ index 0000000000..ec1d166f12
 + 
 + 	  err = grub_netbuff_pull (nb_top, (grub_be_to_cpu16 (tcph->flags)
 diff --git a/meta/recipes-bsp/grub/grub2.inc b/meta/recipes-bsp/grub/grub2.inc
-index 3297f4ab66..2a19035474 100644
+index d51e413436b..9db459a908a 100644
 --- a/meta/recipes-bsp/grub/grub2.inc
 +++ b/meta/recipes-bsp/grub/grub2.inc
-@@ -20,6 +20,7 @@ SRC_URI = "${GNU_MIRROR}/grub/grub-${PV}.tar.gz \
-            file://0001-Revert-configure-Check-linker-for-image-base-support.patch \
-            file://0002-Revert-configure-Print-a-more-helpful-error-if-autoc.patch \
+@@ -43,6 +43,7 @@ SRC_URI = "${GNU_MIRROR}/grub/grub-${PV}.tar.gz \
+            file://CVE-2025-61662.patch \
+            file://CVE-2025-61663_61664.patch \
             file://CVE-2026-97876.patch \
 +           file://CVE-2026-103945.patch \
  "
  
- SRC_URI[sha256sum] = "d0415fbb3e739237064e173743a6e5f60c33a81ec02a069cc9152d80efff4967"
+ # remove at next version upgrade or when output changes
