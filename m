@@ -1,35 +1,35 @@
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.64451.1797203835710028233
+Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.64541.1797203842035220009
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 15:17:16 -0800
+ Sun, 13 Dec 2026 15:17:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=CBcQoSMC;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-256628-2026121323171331d59d3da600020794-7gheg8@rts-flowmailer.siemens.com)
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 2026121323171331d59d3da600020794
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=D20RsBF2;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.225, mailfrom: fm-256628-2026121323171939044a7fc7000207e4-o5iw87@rts-flowmailer.siemens.com)
+Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 2026121323171939044a7fc7000207e4
         for <openembedded-core@lists.openembedded.org>;
-        Mon, 14 Dec 2026 00:17:13 +0100
+        Mon, 14 Dec 2026 00:17:19 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=peter.marko@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=0Mnj+NEjj3PcGnz+QAi2js4zATDpc+saZmCF/XHO7SA=;
- b=CBcQoSMCZoFllL2J1Hd7CgtPmRJazZe3S0Km9K088YrjQ8zlacbYwLr7jK33KSkmrR0caI
- Oi62RWtv1nElsTO5DwnSa7xzjxHCqVrToj37Nb0aehGkM/LuNqmizfc4W0RKLd1buxbhuJxe
- lmsbz7TWZNKyKeFTasNt3vNODSVxbLlAx7vTgBHpYla52/9nA3GMoTY6/5kXku3Y8IVGtgQA
- Zs1ya0exAvgJs0YCoTfuRCycMkEO3Spk/87+WFHHyrnKEqycrKGfyO8ZRY8k0dBl1U6euWJy
- x9LJGUexbnN0+9+Gg0GgwS7LeoTTiqDsx6xFfNzuSXt7IdceM6VA+/fw==;
+ bh=PjJVBSJ2ByrE6tBeCtl1BRnCsYusLsDoyD4WqYmw0XA=;
+ b=D20RsBF2i/kp9ncoPlgLpA/NSPEpgkoOMTui66Vx2AOGO6Q7qNoaHnZEb/xavsGCumPYUq
+ z9/iYwwtkSOQC7uVesA9/Dx8urPaiM6tJ3Ss4O/e1fohOE2yujN1kUWAAjnMmfA8zm1AdnHh
+ vltH0/5YTUbNSH29ug/Gq3Nq/Q0mN1OhHpgk4l5Rgzbhqi5VSeajzFJoOD9PXm0c8+G8+PDK
+ SMyBWym9zQ4czOk1U+pG0jnbUGuxIw8w4Y8GQVRtkacwTO7us5lzxLlM1PyvGpsRhQPg/Bs3
+ BBfyeyej5Ht9a5J3qGxNULuWTP+byaPx+IQ3IUEWgcwrzBvgrg6hxU0w==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [blacksail][PATCH] perl: patch CVE-2026-148636
-Date: Mon, 14 Dec 2026 00:16:34 +0100
-Message-ID: <20261213231634.1570739-1-peter.marko@siemens.com>
+Subject: [wrynose][PATCH] perl: patch CVE-2026-148636
+Date: Mon, 14 Dec 2026 00:16:43 +0100
+Message-ID: <20261213231643.1570778-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 23:17:22 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252731
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 23:17:32 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252732
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
@@ -50,7 +50,7 @@ points to [2] which points to [3] with CVE-2026-147192.
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
  .../perl/files/CVE-2026-148636.patch          | 34 +++++++++++++++++++
- meta/recipes-devtools/perl/perl_5.44.0.bb     |  1 +
+ meta/recipes-devtools/perl/perl_5.42.3.bb     |  1 +
  2 files changed, 35 insertions(+)
  create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-148636.patch
 
@@ -94,11 +94,11 @@ index 0000000000..8e43e3d69d
 + 
 +     # Explitic null/undef
 +     return undef if $string eq '~';
-diff --git a/meta/recipes-devtools/perl/perl_5.44.0.bb b/meta/recipes-devtools/perl/perl_5.44.0.bb
-index 24381ee555..8e1ef8fd31 100644
---- a/meta/recipes-devtools/perl/perl_5.44.0.bb
-+++ b/meta/recipes-devtools/perl/perl_5.44.0.bb
-@@ -17,6 +17,7 @@ SRC_URI = "https://www.cpan.org/src/5.0/perl-${PV}.tar.gz;name=perl \
+diff --git a/meta/recipes-devtools/perl/perl_5.42.3.bb b/meta/recipes-devtools/perl/perl_5.42.3.bb
+index 92c3ea4273..7d506cd00d 100644
+--- a/meta/recipes-devtools/perl/perl_5.42.3.bb
++++ b/meta/recipes-devtools/perl/perl_5.42.3.bb
+@@ -18,6 +18,7 @@ SRC_URI = "https://www.cpan.org/src/5.0/perl-${PV}.tar.gz;name=perl \
             file://0001-cpan-Sys-Syslog-Makefile.PL-Fix-_PATH_LOG-for-determ.patch \
             file://CVE-2026-82560_p1.patch \
             file://CVE-2026-82560_p2.patch \
