@@ -1,183 +1,194 @@
-Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.0])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.77587.1797261768254057345
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.77661.1797261968935328409
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:22:49 -0800
+ Mon, 14 Dec 2026 07:26:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nokia.com header.s=selector1 header.b=BUs3aTZ1;
- spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: nokia.com, ip: 52.101.70.0, mailfrom: jakub.szczudlo@nokia.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SO5dSKj/pgcIFVOR9rFEsXDKdygJWmNpsvBVsbC4Y3E2TRwT+TBpgAxAUpwm3X7f7USSKjJbmvN9z25RVPimPX/IkTseNaeiMh+DZ0J3gCDUoiCjMcf09DSUFarxaQGXu5jG2OBCFxwuT9sQMdlnkBFeBTVT8mxkMpvCvEJvKZ4PX2Nk9v3BHsioxMPUHehHL1YrHiukz+61gLExOqK1/uoMFWgQRx9DuyhDm/AKxB0L/8tAH65XQ7aDUWgah8oohGMoqXnYbI2YDyedSeJXipUqFb/AtbALqvFJ/kUPrA0DDd8Z4CFXKErzoViSoSCDF1F51PJ8g5Fjm/H9qF1IIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sOvp5Xdq2EKON+xIV+M2pdvYHKyLJ4MI16RiuArhres=;
- b=oXactLJrDp2S1gdYKcDWlk6jBOVnQ7iqwufFSbriPqQPbSC5PZfP2g2ccFl+On7UwGjBrq0VvL+sAkDV2RKIXQVUO/Q42rAf5rN3dutKfx9O3DkziKFUPP/zWhZcGMt+/KO9ngSi1+oWMBU5mJWtYjN/+TmGC3J/Ojv/CEDYQXNp8cGbm1lJjOTPnsWJHO617ZUGjxvYHC1g1eEpNCDjgKeh3IgiiEtx4SgXZdqi3ZkEkj6d53HTUDNemUTo7myX7TWvKajidvE9JfX6ps8nA1Wa63whW2lFWNnpppHw1bLfYCDu/BmsaLYNk3lyhEtcgguG80RmlQm+5TKIinakUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
- dkim=pass header.d=nokia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sOvp5Xdq2EKON+xIV+M2pdvYHKyLJ4MI16RiuArhres=;
- b=BUs3aTZ1J3YeYigbspiMoQhKKOyS1GGu0vNMNlJeDeZV11mVmd1SX4arCGAfokvzjQA9W6PUBoYtWMDjloSrNwn0RZrvlAAfp/6grkCiIkdZqoGe57NBNIofOTgFQ1K1ZCJfBq0/KWwGYGXO1DteM95DyQo2Tm9ei8jQ1r5LI7OSk2iL1q8ALiEDyert+WoZWzB2JCinMc4CqBlcGjW9nmItPtjIRRcx9Zgsgt1rV+YKnn4wJuVmuleulUffMT+/0CQbV5CYN2XwA7ALTcjeL2wjAKGwLeEN8XrND2ySX/lQar1qb9ZgyAkOArIIilUmJXvBNx8lvs9LIr9wJBGRJQ==
-Received: from GV2PR07MB11919.eurprd07.prod.outlook.com
- (2603:10a6:150:357::20) by GV2PR07MB11223.eurprd07.prod.outlook.com with HTTP
- via P2P; Mon, 14 Dec 2026 15:22:12 +0000
-Received: from GV2PR07MB11919.eurprd07.prod.outlook.com
- ([fe80::159a:9a82:1362:e680]) by GV2PR07MB11919.eurprd07.prod.outlook.com
- ([fe80::159a:9a82:1362:e680%6]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
- 15:22:11 +0000
-From: "Jakub Szczudlo (Nokia)" <jakub.szczudlo@nokia.com>
-To: "openembedded-core@lists.openembedded.org"
-	<openembedded-core@lists.openembedded.org>
-CC: "yoann.congal@smile.fr" <yoann.congal@smile.fr>, "Jakub Szczudlo (Nokia)"
-	<jakub.szczudlo@nokia.com>
-Subject: [scarthgap][PATCH 1/2] sqlite3: fix CVE-2026-50812
-Thread-Topic: [scarthgap][PATCH 1/2] sqlite3: fix CVE-2026-50812
-Thread-Index: AQHdi97kd7UrqmMiXk6xAKClKbDZPA==
-Date: Mon, 14 Dec 2026 15:22:11 +0000
-Message-ID: <20261214152208.26233-1-jakub.szczudlo@nokia.com>
-Accept-Language: en-US, en-150
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nokia.com;
-x-ms-traffictypediagnostic: GV2PR07MB11919:EE_|GV2PR07MB11223:EE_
-x-ms-publictraffictype: Email
-client-request-id: a3306249-cb07-4cf1-a678-f468514bcb5d
-request-id: b644cdae-1cae-47c3-bb3c-08df59f606b4
-x-ms-office365-filtering-correlation-id: b644cdae-1cae-47c3-bb3c-08df59f606b4
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|12006099003|13003099007|38070700021|18002099003|260925021911599003|260925022911599003|260925021311599003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
-x-microsoft-antispam-message-info: Hi7JzIfWXHNWQNJpWX1Ltx7uNILDF2V/7LCN7XL6AzAkmNQjVUxLsHLlAKU4jz7WiAux0jb/9BsZD8JDHYq3u3LK2PW3ps4svgHjd1D+HIfY1jvYg6PLgbstlghYwOkYjoM72HFk0ZydOaQto6gkO4s92Ih/7pVRcwBvyX28Josm3YmfPQQzd2XUE/ynW0erUQt1zbAd0CPusvSZp2NsEfx1nfnUMb6GE50wmYk1i0beHqz7K72sy52oSWDf48HzJoPhL21c4kiopj8nrd5F+hDIKEiPwwHN62wB7G1ne8aNm3sOLf6/LuYnqBLRj4x3acWVhhqrc3WSi2P9y7JYcHnPj19OSQdUnkWmf5f0XKSKUZoce1woAEcHwQz7hGElojjvBw+4prJ0uDztbbCZ+jlD2brprk1wbbrXB20WA6NKj8c2MeH7MSz6myNafxIGCHTcyNvw2yYA6hror1ANI/pAS0TOfWEjMz0y1C7uKOcy1G9aAA1t5gaCMxA9E4TaEmuSbx3MTZespzzsnruIbq0t+J8Y2nr5yNgrUDwroy/dfMzODGgzFMBzEQgI0p5zqbIiAZ67N7hVKEwV1+uzBATTuvGzAtdrP+Yuc8OU/JdBPGftXpgep+Z5OTkzu0/V1BOUj+RfEQJcFNoyTVHxainvTWn3s7N0Zdl3ijZJ/05ffVVsUojVdcyLFB1h6RkH
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(12006099003)(13003099007)(38070700021)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?ONsI2yXbAWKmnKTwU5CnGn5GKEPDs0VpvLUMfxI37lEL40H3HFAjhCzDHi?=
- =?iso-8859-1?Q?2mpdL3e0O8+JwGZ5c1B4zqppORYJ10+BMuyVuB5ukJRN899OqQrJm79KY9?=
- =?iso-8859-1?Q?HXzNKuQk8yktyU8A8xKl1feWTJOT5esEU0Y22JzPLz1gWfo3D/WVLB8776?=
- =?iso-8859-1?Q?jdMj4GT0b/gt4Ia2jddZISZjWloZIXVNXubVIVsUuSCVcosg6+djdcJ2B6?=
- =?iso-8859-1?Q?ESd9YnbsYlDbDiuEsghbujgE0DwJ0bvJY5TNM8woTzyIB+y64Klae/Kogs?=
- =?iso-8859-1?Q?pzfAmNjaIGFpnX1SaTocXpFN8f7IhKbqtB+lUPeb5X+goP67a9zLW0yXG3?=
- =?iso-8859-1?Q?f8F49yfBk/o1Q65LitEA1b0PheX81Cma0ASPaw+fmNmtyPFSQ+M1yTJNmq?=
- =?iso-8859-1?Q?qVqrNIfOujred2lkIbSZvJ/9HXIGFs0plageLuMDLysTxh2FHnVkT07msJ?=
- =?iso-8859-1?Q?WCFORW51LtgBKXWtZPsDj2HW1IH9finCs1BwM1TQ7H93KatJ2skdLewyYf?=
- =?iso-8859-1?Q?X3AqwhtKGaFkz1bZnNdtJZFvozR+gWwwWwYlLGg5hYG7IrMDfGLnJY1Ez8?=
- =?iso-8859-1?Q?rZib+cFp0CH7SoelVVwevLed33VMN2YXS2Rozo2f1szzknq6OikatK1Mvb?=
- =?iso-8859-1?Q?C7tJ4026lYZMbosiunpH+PGU4XQAf40Bb1svvV2uu4ClA5EzH7DpLX+QW1?=
- =?iso-8859-1?Q?TJhQMWR3TuN3b4oYYeRRj8rge/DCMDN5Vuut7PkLDLWn9DMNPbICpDpdvi?=
- =?iso-8859-1?Q?+I+PMFj5m52/3Ze6xgb50F3QAF0SjdfRUJRDeS6RUE3bNZMSZ8WYKZzhFh?=
- =?iso-8859-1?Q?6X+IVntvjkiTsD0025fifBzjXLKU3TAmP1srDVsbOSl6dfBRUwlzB5++UU?=
- =?iso-8859-1?Q?Ymb1pf8SDdiRwyf3O6NjabyLG7a0JbiCLqR3NaVwBR0zdyU7gUbrvoLMu1?=
- =?iso-8859-1?Q?XCodmFzeMVvYrVthoJeJpH83HLEHcwUaUbwNne5rU2WtrqjnHi4iEt6aUQ?=
- =?iso-8859-1?Q?TKLzUmaiJN9GjeUg4N5Yb9fGxplybuJs6pwBviWp/LKnpN1q87c75Hrb6z?=
- =?iso-8859-1?Q?9XwI7u6XsgwGtwbQHKiDOvUjxDwBNXZG0Beg/PQJlcQld1gzXR26U9phrH?=
- =?iso-8859-1?Q?Y60SoHmhTxMYV2bms9dEl+mkV0dz4Nll5TIm546xm8RiGUc6olTmkVQF21?=
- =?iso-8859-1?Q?eNpN16xoLCzntVL133spWCoIiJOnhThPHMyUdUw6Mura3ITwh6fz+0jLKn?=
- =?iso-8859-1?Q?j1FGu4uEqJ782TIJ7Cbb6eZ6zvfZfpAEbyCbIaO9hblirgKsPWerlxjmVh?=
- =?iso-8859-1?Q?prEQbSq5NH2o19u3oL0Y7yQkaEjRAlo3T0KfVvlhGeGqt7MVnSYeDRZAzk?=
- =?iso-8859-1?Q?LL50W37aWBS0foCNkxjWqTFEhBmnmOETd8Facy0X5MyOgVbn0jw9nYzwEW?=
- =?iso-8859-1?Q?6//XiZR1hQIR2Dq+K5e4sIazG7yrAeLlvMFb7F1xcwIsBGYNLNGFK0ZiYl?=
- =?iso-8859-1?Q?UPPJxUKGZsgilHsru88Lej6txOpkacQMliFWEj3Woo5gYx/eJUORnh4Twx?=
- =?iso-8859-1?Q?27z+i51SUkwu0LGbLmM0Z/xokZTTrcNp3VUlf25g045yMWDyXZqopfzpZn?=
- =?iso-8859-1?Q?r5ckthf5t0hTxAUV9wnS3Rxk/PAzptPNWTSr/pKPDdQgqzEitOn8Vrx/c0?=
- =?iso-8859-1?Q?bl3TzmmUEgrc2gsf/fnKpCv/a4cwvZaaQ280Ozu7HRnny3EeyZ4adO8RlV?=
- =?iso-8859-1?Q?IqHKVhNFtEFs5cHGEFVQKC9g6cfz7+GtJd323eghgA6xnb4eU6R5qqXkGP?=
- =?iso-8859-1?Q?w4xzyPY00A=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=dfQOQ1oa;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=DaGwcdPl;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: jose.quaresma@oss.qualcomm.com)
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjuEe962910
+	for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:26:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=JIBP6xSJyru
+	9yLEYE5zEQbw4y2B1KzVJw/c2+9KbRT8=; b=dfQOQ1oaqZFDJA+e+qopjYjRB/1
+	yRLWoUm2Otz6+4nNVd/i6dy0W96QKPJFfMEmf8t7kXAicJg1QeS0a9agVOLeVgNr
+	R0RHkHNuipWkZntA8RCN/nJtelJEizdW2UPMUYJaUqJco9hS/fjp6P3nVIpyATmH
+	Q2mN48j7Hcpqrosjofnis4PumYBIXvxHGEilAJWDqe46bLFdjzLPTJEDXAHZHPoP
+	mvouNP/v53qv/qgODfAAI89gY7u6r+y4DtuOhV7lSiVP/nh8QuHFHGzh+Z2Q8XdW
+	Wn4IYny941Qqfi6QxBOve9KzFOlS+szoKBkGkNtSsbw9Z6onywfk0H1RhsA==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsjvks-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:26:07 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-9a129f08557so2632071241.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:26:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797261967; x=1797866767; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JIBP6xSJyru9yLEYE5zEQbw4y2B1KzVJw/c2+9KbRT8=;
+        b=DaGwcdPlDSjh5mmCthPbJIfJZEdcGoR4MMXPkboI+mgVGcvA01VSTSYx1hlcSrtj8c
+         GODr5S/XLppdY8R7nkoei8fnYFVAzJfqtDpNW8+nHWMqmvRhz6EZsZbCPQN0lNdu1Zsd
+         DNT3whCGQb8AlbBvXsTuWqExtACkAaDWaW4F70P8O9yyw1MT0+Nau7It2dPj7fsj1tsp
+         7D7g0yrn+yuv0VvYGznvJpcHFWZEh4eBKKPonliQm5mFsTMxOAhLDON/mZbG1TqGRmyA
+         QsKOxDv8saX24piEmmgUWIVEe/tAEc9Mybc3A1B00rcx2a0oSU7miCFuqKtTRk090jtt
+         ISJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797261967; x=1797866767;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JIBP6xSJyru9yLEYE5zEQbw4y2B1KzVJw/c2+9KbRT8=;
+        b=t1XAdQBWldbt1Vxvd2hF/H1S43bGGNGs2PPx3c1/oW08u3hI/T9u8yXftar5Xuc7N7
+         MlCqsLRJ335CBjsfUBnrpDqaG1niX8vxbiLtl4WCskWvS077DFBg0loduMzSZfrsoVa2
+         q/a/g9zGYUrt5jZ0XJ7acEdynGTdn2NUfkfZYpBZz6YJDeXIWfYpYEVm7ah6QzvdpMzJ
+         wmcai7vdU+RpSBX/qLubwYZShsFJTLXzByiQLCC47rInUWIBTVMSDXfQzVp6P/zrvxhk
+         kgQ5Oqn/0XhvSdiT9voD162AsUtUoMdMwfzDlyYE0TpljuSW99OsPZpXfnK+597DJlLH
+         cE4w==
+X-Gm-Message-State: AB4q+uF8VYengWRlunQQX4SQ9JMldBX/2pA7dbZD0j+fRZhaiAOPPq10
+	v9/RR/Ejh55+0txYL32mQRW68duZT6NxhDOj+PlLOf2fgakTx5YY+8Q53yZINq3lBWVmXywOxUy
+	GKMi64hZUAXlmUxiM3LGPz1Ao0/bVTqa30jeBCyjU0jMqYI0RBHmyf9BubYqaZ0+/PIs1S8M9m5
+	oYthbWxO9wLRAf7y/mc17f
+X-Gm-Gg: AZFdTZfJZgip+oBVFivqQaN3VrG55VRuDL7lla7GJS+OJSkrl67nwvJX2MgPp/McAhU
+	F1BfOZti729JDhbXr0xyMHwXxmP4McD2Thj0O5VnPFX8DU84f1yYP5/lfjJMtCjeb+byHweAlWa
+	r1Ss0nZq2EQmw7dBKVMrxpL3EpL7s+wt47//u/i0b4t77bZK/U/VKJ44R6UizcxpvZZfIenUu+G
+	hFNg1d9nWKdfOobaIh4LDgjiZBUWlE5ATKegnG8PqiBpVfCNIWpmZ9UWPuMn9I2X7Rv3Mox2JXF
+	t5Y6lXTcUfWjV00mh/p0SNMroIuDVpbpf1LUWexBfQYw/pM6NsHbTeH2nYgTCq1BLLz/ABXtabC
+	ZzFyVe40LR2hv68J8eqzsV9da6YqUxaEXyw+8IX8m3vu35t7+ERqiXebW/tGTX+0MA02Gi1hL
+X-Received: by 2002:a05:6102:5129:b0:7db:56a:eb07 with SMTP id ada2fe7eead31-7db88dbbc72mr3337154137.36.1797261966968;
+        Mon, 14 Dec 2026 07:26:06 -0800 (PST)
+X-Received: by 2002:a05:6102:5129:b0:7db:56a:eb07 with SMTP id ada2fe7eead31-7db88dbbc72mr3337111137.36.1797261966101;
+        Mon, 14 Dec 2026 07:26:06 -0800 (PST)
+Received: from toster.lan ([185.228.162.89])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64c6d97cfsm10975627f8f.27.2026.12.14.07.26.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 07:26:05 -0800 (PST)
+From: Jose Quaresma <jose.quaresma@oss.qualcomm.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+        Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+        Richard Purdie <richard.purdie@linuxfoundation.org>,
+        Jose Quaresma <jose.quaresma@oss.qualcomm.com>
+Subject: [wrynose][PATCH 2/5] yocto-check-layer: don't skip entries when dropping invalid layers
+Date: Mon, 14 Dec 2026 15:25:57 +0000
+Message-ID: <20261214152600.2536-2-jose.quaresma@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214152600.2536-1-jose.quaresma@oss.qualcomm.com>
+References: <20261214152600.2536-1-jose.quaresma@oss.qualcomm.com>
 MIME-Version: 1.0
-X-OriginatorOrg: nokia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: GV2PR07MB11919.eurprd07.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b644cdae-1cae-47c3-bb3c-08df59f606b4
-X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 15:22:11.9034
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 5d471751-9675-428d-917b-70f44f9630b0
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: jeFIwty7+SImrvS6chInwVE0OOeF4jfZcFNCuKKVt9NnBi4rx4G1WpkZa5jtuutqw3vzJyUH3uerxe0vPvboe5AmwBLEeCRAs4aQZM04cfI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR07MB11223
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MSBTYWx0ZWRfX2cULMx4AMnBD
+ pEkGaXCs2papmKuJztM3Svu0PmoRi4j+6wUkwCkERECTIemG0EjPUgKE19MsCrFd0i2J981OhZm
+ Vb+DLCSmnU5lcjSFamLq9Pnm4v7RtjM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MSBTYWx0ZWRfX1IfSIQDh5Vst
+ akBAjVlZ4mQ87avW6PPEzEe44TLVurZOUutafjsT8+/HjeHSo3zZJ2VdE3Xy2GpQe0zpUp6dIDN
+ ftW09vDq5HDcNSzHp3y+Ngp6x5+dStGp1J0hlsPNkWy2vP4Zx9abeTcahWL6Hh+5B66dl6EPqy4
+ VdEooEnFEIXpalApM30WEibC7Lw764yEeTyTv2aQUVq5oI7+043Q4aD1vFyfbjodML3qX8dxFeT
+ yKjUXzlbgjYMwUMjokIt30XLM4MI0m5WRfiaYqNEGZulMeLTHCGj+Hlg5ZRd6vbgVIB0f1uZQEk
+ lOB4cdP472mTCahGQQzIG7/msAgC57bzPNCIWs3QWgFkkxFkZpELsg6aZQ9horOWWvzt+/fqWiW
+ AIQ89DpLby/gxRYk044DUoYJ/XvtWi4AO0BNk4yawi0ZSZqFuQwZhZBdGcTKAY8l6SpRJ8LPYN5
+ Y6FQDuv5d1hu7im/RVw==
+X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b200a8f cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=lcQ8hDyUdvDxvO85RFQ6JQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=pGLkceISAAAA:8
+ a=P-IC7800AAAA:8 a=ag1SF4gXAAAA:8 a=EUspDBNiAAAA:8 a=2V6DY6BgAAAA:8
+ a=OreDpC4mTmnKIuOQwSkA:9 a=1WsBpfsz9X-RYQiigVTh:22 a=d3PnA9EDa4IxuAV0gXij:22
+ a=Yupwre4RP9_Eg_Bd0iYG:22 a=ldqKKs2zR4t-S6fqr-1n:22
+X-Proofpoint-ORIG-GUID: pPop7yQecSM6KQThhN3mQj4YuIbACF7e
+X-Proofpoint-GUID: pPop7yQecSM6KQThhN3mQj4YuIbACF7e
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612140061
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:22:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252840
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:26:15 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252842
+Content-Type: text/plain; charset="utf-8"
 
-Backport patch to fix CVE-2026-50812.
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 
-References:
-  https://nvd.nist.gov/vuln/detail/CVE-2026-50812
+The "Detected layers" loop removes invalid entries from the list it's
+iterating over. When two invalid layers are adjacent, removing the
+first skips the second, leaving it in the list.
 
-Upstream fix:
-  https://github.com/sqlite/sqlite/commit/b869ed6b067d623cb1383549f2a18aa35=
-508385d
+A skipped entry without conf/layer.conf makes the dependency pass fail
+with KeyError: 'collections'. A skipped BSP+DISTRO entry isn't
+reported. If no other layer is left to test, the script exits 0.
 
-Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
+Move the filtering into validate_layers(), which builds a new list
+containing only valid layers. Keep validation at its original position
+and update dep_layers when it previously shared the same list, without
+changing the existing dependency handling.
+
+Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 6050ce9f129ad20ad395c35380855bafb79c530f)
+Signed-off-by: Jose Quaresma <jose.quaresma@oss.qualcomm.com>
 ---
- .../sqlite/sqlite3/CVE-2026-50812.patch       | 33 +++++++++++++++++++
- meta/recipes-support/sqlite/sqlite3_3.45.3.bb |  1 +
- 2 files changed, 34 insertions(+)
- create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-50812.patc=
-h
+ scripts/yocto-check-layer | 33 ++++++++++++++++++++-------------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-50812.patch b/met=
-a/recipes-support/sqlite/sqlite3/CVE-2026-50812.patch
-new file mode 100644
-index 0000000000..b0674b0359
---- /dev/null
-+++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-50812.patch
-@@ -0,0 +1,33 @@
-+From b869ed6b067d623cb1383549f2a18aa35508385d Mon Sep 17 00:00:00 2001
-+From: dan <Dan Kennedy>
-+Date: Wed, 20 May 2026 15:06:34 +0000
-+Subject: [PATCH] Fix a bug causing the session module to dereference a NUL=
-L pointer
-+ when applying a corrupt changeset.
+diff --git a/scripts/yocto-check-layer b/scripts/yocto-check-layer
+index 8c8b4dbcad..ca4ada0f35 100755
+--- a/scripts/yocto-check-layer
++++ b/scripts/yocto-check-layer
+@@ -48,6 +48,22 @@ def dump_layer_debug(layer):
+     if collections:
+         logger.debug("%s collections: %s" % (layer["name"], ", ".join(collections)))
+ 
++def validate_layers(layers):
++    valid_layers = []
++    for layer in layers:
++        if layer['type'] == LayerType.ERROR_BSP_DISTRO:
++            logger.error("%s: Can't be DISTRO and BSP type at the same time."\
++                     " Both conf/distro and conf/machine folders were found."\
++                     % layer['name'])
++        elif layer['type'] == LayerType.ERROR_NO_LAYER_CONF:
++            logger.info("%s: Doesn't have conf/layer.conf file, so ignoring"\
++                     % layer['name'])
++        else:
++            logger.info("%s: %s, %s" % (layer['name'], layer['type'],
++                layer['path']))
++            valid_layers.append(layer)
++    return valid_layers
 +
-+FossilOrigin-Name: e807d4e3798efd532b3d78d1dfe513ed4fbd3cb793dd0ae5c30cae6=
-031422b10
-+
-+CVE: CVE-2026-50812
-+Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/b869ed6=
-b067d623cb1383549f2a18aa35508385d]
-+
-+Backport Changes:
-+- Omitted ext/session/session9.test, manifest and manifest.uuid because
-+  the autoconf tarball does not carry them
-+
-+Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
-+---
-+ sqlite3.c | 2 +-
-+ 1 file changed, 1 insertions(+), 1 deletions(-)
-+
-+diff --git a/sqlite3.c b/sqlite3.c
-+index 08c593e55..adaafeb7e 100644
-+--- a/sqlite3.c
-++++ b/sqlite3.c
-+@@ -228158,7 +228158,7 @@
-+     for(i=3D0; rc=3D=3DSQLITE_OK && i<nCol; i++){
-+       sqlite3_value *pOld =3D sessionChangesetOld(pIter, i);
-+       sqlite3_value *pNew =3D sessionChangesetNew(pIter, i);
-+-      if( p->abPK[i] || (bPatchset=3D=3D0 && pOld) ){
-++      if( pOld && (p->abPK[i] || bPatchset=3D=3D0) ){
-+         rc =3D sessionBindValue(pUp, i*2+2, pOld);
-+       }
-+       if( rc=3D=3DSQLITE_OK && pNew ){
-diff --git a/meta/recipes-support/sqlite/sqlite3_3.45.3.bb b/meta/recipes-s=
-upport/sqlite/sqlite3_3.45.3.bb
-index 3befa41c1c..30c872cee5 100644
---- a/meta/recipes-support/sqlite/sqlite3_3.45.3.bb
-+++ b/meta/recipes-support/sqlite/sqlite3_3.45.3.bb
-@@ -24,6 +24,7 @@ SRC_URI =3D "http://www.sqlite.org/2024/sqlite-autoconf-$=
-{SQLITE_PV}.tar.gz \
-            file://CVE-2026-119371-dependent.patch \
-            file://CVE-2026-119371.patch \
-            file://CVE-2026-119591.patch \
-+           file://CVE-2026-50812.patch \
-           "
- SRC_URI[sha256sum] =3D "b2809ca53124c19c60f42bf627736eae011afdcc205bb48270=
-a5ee9a38191531"
-=20
---=20
-2.45.0
+ def main():
+     parser = argparse.ArgumentParser(
+             description="Yocto Project layer checking tool",
+@@ -125,19 +141,10 @@ def main():
+         return 1
+ 
+     logger.info("Detected layers:")
+-    for layer in layers:
+-        if layer['type'] == LayerType.ERROR_BSP_DISTRO:
+-            logger.error("%s: Can't be DISTRO and BSP type at the same time."\
+-                     " Both conf/distro and conf/machine folders were found."\
+-                     % layer['name'])
+-            layers.remove(layer)
+-        elif layer['type'] == LayerType.ERROR_NO_LAYER_CONF:
+-            logger.info("%s: Doesn't have conf/layer.conf file, so ignoring"\
+-                     % layer['name'])
+-            layers.remove(layer)
+-        else:
+-            logger.info("%s: %s, %s" % (layer['name'], layer['type'],
+-                layer['path']))
++    layers = validate_layers(layers)
++    # Keep dep_layers in sync when it previously shared the layers list.
++    if not args.dependency:
++        dep_layers = layers
+     if not layers:
+         return 1
+ 
+-- 
+2.56.1
 
