@@ -1,293 +1,199 @@
 Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.73262.1797248598797028979
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.73314.1797248597897876780
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 03:43:19 -0800
+ Mon, 14 Dec 2026 03:43:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@schnwalter.eu header.s=fm2 header.b=DK7GyS5X;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=ovjx5GjV;
+ dkim=pass header.i=@schnwalter.eu header.s=fm2 header.b=iI2NDYKa;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=dPtdvkzV;
  spf=pass (domain: schnwalter.eu, ip: 103.168.172.148, mailfrom: contact@schnwalter.eu)
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.phl.internal (Postfix) with ESMTP id 15B36EC023C
-	for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 06:43:18 -0500 (EST)
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 1D87EEC022D
+	for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 06:43:17 -0500 (EST)
 Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Mon, 14 Dec 2026 06:43:18 -0500
+  by phl-compute-06.internal (MEProxy); Mon, 14 Dec 2026 06:43:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schnwalter.eu;
 	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
-	 t=1797248598; x=1797334998; bh=z2YxdyovCV/tdlnCjVGkJ0ZQjeqOaSre
-	FnU6LBAW0y4=; b=DK7GyS5XrSVQV8Cfd2S3MNRsw6u9Nn7CX2emXBPjRBRkOjba
-	CaATq5AcP7RGNjI/K/Ol4LZyNg3GzbUcNocRMpnfFqdPvwA2ctanLZAm/7ZjuBvA
-	+uH7KXdLHS8JUySmPvCJ3StWrXgLTsa0ZAVpVKhDQRdrx1+9hIkDfdgmSdWombUa
-	O8YjwKMtDtFl8T5YLsn1U1WU1XUwTnLvsM/swNCsW3zuKnx/IunY1lscHt+cTKWQ
-	t3itxw0qeiuczRnYW6n/bS9ikNubNgbAEzxwgIF+F/EZ+KoLul44NEOX16gJtCWB
-	KwvelqIPD9wRtEvVBIid26yj/UswtbOFXDhMPA==
+	:date:date:from:from:in-reply-to:message-id:mime-version
+	:reply-to:subject:subject:to:to; s=fm2; t=1797248597; x=
+	1797334997; bh=8pQpO1fwGNSytfyEOHtG5jvBwn2p+9pE0zHQI9KLL0U=; b=i
+	I2NDYKa/cbSpkQNubWRNM6C9uRq7mmLhO8NZezblf4iaUs9XzWE9zHqd/Hc/eJlU
+	iIu/7xzU2fT0M/AQcZKgY33CXWIr4hPo077yKRPzdjpY4v4niaCT5GcICwwwydtB
+	yDkSSoMuTuP1VvXtFl0P4X24zWvRAM4AwqURpxbUAbPDBOwlTcTLe3SyIPB0TEea
+	b2aHYWCihwcOR0+hq884fkfx5REeZ3NHpEJl/eLIWr45N4Z/Sak4PjQh8gDeZVP9
+	xw1fDD3bkkULBMJ601AYZR1RQoNi3z5t6Kl7W0m/BsKo/rlfBF/OsgDu4l+mnKpl
+	ZA0NQYt6CLPPD/q67OwDw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797248598; x=
-	1797334998; bh=z2YxdyovCV/tdlnCjVGkJ0ZQjeqOaSreFnU6LBAW0y4=; b=o
-	vjx5GjV/BrxfnHE0SoPQLFUB9iy/szMsGaZqq/U05Y7v2JdysvmdbjthrasSi3ng
-	Ebu8vHB18oWMtZ287MarLlhPEQeZMoEnmvHLCd5FRspdd4OGhjlsbXvdQrT1w8VT
-	UA/utCeplORz3A549nXSSVNZoLpEbyfhffGp3IhQ7e4s8ytnnNp/q8nYnWGZZytb
-	xNpcglwyn+fD1Yu74bhnQy69VOYWMlRkem8JJNuMKwhUPr2wCsBcEwZxRPzA0fRm
-	8Xog+dmISMbgqhz1VZlb3Zz3gtTJ48MEEkhNx4Lu4vTcqs8VIxWhF6LtlzDTjO/9
-	pfkdrPyCvobXR7Yeer0hQ==
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797248597; x=1797334997; bh=8pQpO1fwGNSytfyEOHtG5jvBwn2p
+	+9pE0zHQI9KLL0U=; b=dPtdvkzVGTNCNJkBj6JwCdjqbCA+FLqXkt/ZzVkn0Xzt
+	Db5rKorEQtZUT+vYjIAMExzHvu4+SW9oliKgOqaby0Ufj97GGByfQH69QoE1eDlz
+	paVXk6E97ajeQP29+481c8hjpt5sF8nzTKm7LK12lze/Ft1PnDp+mZdN7cg7dhBS
+	8tcIrT8gp2l3MVSI0QTLreIhcxd+5Xb8JtiYRYBD58MKGiWvmXfySFxPTQMCHF04
+	EpgvojOk5tkY4hk1PBNr+TkEhunca9d5tg/zHwE1KgTFcvu2zNQF7oDj65xWzbAK
+	WZtOGwodI7TEILU3qHWKOwldnRbMXr+59Gspn9HlCg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=schnwalter.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797248598; d=schnwalter.eu;
+DKIM2-Signature: i=1; m=1; t=1797248597; d=schnwalter.eu;
 	mf=PGNvbnRhY3RAc2NobndhbHRlci5ldT4=;
 	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:adMYhbY2QBmiRUmByoiE4F18L9K5ZRERXP7aRhhhQdapzGh
-	tUGqlfgk2vW+BrT10hNUqVqg8TmrUc/A5WtJU8sRjLGdCUJzl/G1G6IXZ5UUXtbm
-	seK16R1RY6tJZffewwUoTrH2G+0RSqVouLirz7GRkZdcZnkHQ6hvL0M37hrDKRnr
-	v3tPybZ5B7lvfZar+4BwNxJApCFcBt1CnKS0NJ+wKVrBulm4hSN+1sUSlYV3otMw
-	gFl9L+S5kMtFMDt2+z64iD2qU2K+96hQWRGc3GaHyjcEYfKsfEpLTWoaJJCb+lj/
-	T1IeL+G38fE64YfMif20LelBuwWHNA5TiLl8L4g==;
+	s=fm2:rsa-sha256:dF84rsRp0qlYLaeJtvMDSNAQB/2m7Or1r1imwbu7yWhSsOK
+	mq+0g0KYHUvNThlJqwyRoNWclCwPhNpFoUsKmkiAQ6yRh86WUV3Kq+rmhBNX0/lF
+	hvyuYs4mywO5VKe1ZRdki8UE0oHat20hT4N1n6SEansXSirfl8QJA+Y+HXNL0fv+
+	Zp/0ApydH4CVweWk7nOncpxvYrve3QsGopijTua9qD9uX+g6RCdWUuFvEpXa7V6U
+	szizqAp3zOlb7fCTpfiE/vlJgMzGNX0w+PtuDSxSEeRWbKsHAOke0Tuc4Q0i2gps
+	iehM2i5/dIG7wTSuedfavXQwk1ZqrqBguNzVpAQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
+	action=mi-m=1; hc=10;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4zkTsdbkbbv99zWa1ZbgcOr7zkLwP8XIGUjpoqfCY3M=:sX68tCIcxO3bi+YCDIOslTT93Otiq/jvl3YRT8WXUMo=;
-X-ME-Sender: <xms:VdYfa4qvm1UAdzTZUW_xkjyYIaZYjkjpuvpEcbJvTccjftmWoJzn-w>
-    <xme:VdYfa0pZy6oefXPX8vdkq8LzrYs6LEm6ut6BBKscL7wG0If27tvGebYx7BxcoJfiy
-    Ew0Nz4BbUy6pv9pDYLLg7XbrP5QGFpyb4PVZ0LoZoY8e7YdRaHyFMY>
-X-ME-Received: <xmr:VdYfa612ThvKc3tjHuJETjMfHIR9lZiW7vHwJ4Y_mTx7nLX9tJxGgn8epBHek_vxvBA>
-X-ME-Proxy-Cause: dmFkZTEFwdPgjKmC1lo92CgpXBi8+o3L4v0h9itaF5EHcFshTIdOhtjBuJu/bnLT5K59be
-    Bv0OGlFf0x/+3JVaH57FLmV3tTiNCyAiRyFDDLlSyGr76RCZQMYs1P05e/qm5IQxc4D9Vu
-    F1sXgqqsG4KpmOqGLaAFS/SD+9BhPfg1OnBE7w1tZPuLSRfDaT8V8rGuLwOvv9O1v38ZRN
-    rhQNH9EcJ38h51hMgK1sk2hZPFvFheq9qE1/Rr0EBYs5DSQcAvnxGsOSfKPjelRwlkXIUO
-    Mm2n89mL5KIFNCfxxfeeKYMJOAOeCfsW080MgIf4DSnNg/0hRNojvobOGCQqbxDHHInsUW
-    iCVLZJ/T9nKY6GUTwwOSTxqNPNaAzHKWVe/dRhvTjl4U6VPc00beYMdK5P+Y+ipQ4v80wY
-    Lecl3XxDE+Hm2sb4D4XFDoOs9MUZw8k3LbnbnVxeI3mj6bRHoUYlh1u2BtzQHPcX1LXClr
-    FH85uq4XzdNKXH6IWvjnxiFCE/QKBCtPfCPbeK5KqvICrVw+3+vXxhajcb6H76n+PSc2KT
-    3tPxsn/V8LdXt7iEPcB0LLIvyyANOt+cUSGt2eQpDE4IENrmqGnT3thBbuvQFtS3lkm9uf
-    b3YA9rGnwH9jJ1+lSW/KZ03atEpOAvzTNYtmBMrO8pUarjVO01GmBgju9Bjw
-X-ME-Proxy: <xmx:VdYfa7A-XrRfbujeJfbPprFInFtpzZtHY-OBT_KWzOAxhjLjRJK-Lg>
-    <xmx:VdYfa6dOecwhOTK4CvcDfcFLsFvOG1X8aKTfUNfce2C4PSiOJG0aiw>
-    <xmx:VdYfa4hy3P2DlAHCZDCWlOhIa4yQjLEmcuHDw9yqBXKCyG4zMu69DA>
-    <xmx:VdYfa6qmt4a2cUzYMDR-QeDKKyE5juSUKtTmgqTjzQdzKJ6ZrcVYsw>
-    <xmx:VtYfa3P29jqfl1TRsGJ9_t02sDTtXBbQiAdJeeat3o1IGQEP8Qe4ovXg>
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:YkW4dH7m2+nNIVygXOWAibafn7J/Tbl5Gnx7B66y8Fk=:LnxTQf/KXsnzCVoclfu8XPH1b4dKRDAtx09xY8Tzcfk=;
+X-ME-Sender: <xms:VNYfa8Qwu93tVfMeHMf9OHhGlS7jSDJlhgTa8D12lyMAA5mgCcpEVw>
+    <xme:VNYfa_x6x1vGI0ZNzqq_VCMwyeRZmJFc_rPp7mXRY06as-vGoEzhklqhVTpaka42b
+    FXmGo33L3uUdLzi6cEV-w8m3B2P6u_BKveMmVVruC9HzLFEE5flBI8>
+X-ME-Received: <xmr:VNYfa3e7BmnyANUPWRHWn6Fqng2nQ_mRp3-IZQyBZ6NYgd63nqPGrXydTmYqwbMpHYQ>
+X-ME-Proxy-Cause: dmFkZTENlbZExeEtNMKKo/nmgE4/rgjiOYwfDRKlGdUMHwFmdNnGrmOsA6VhVkI7/s0+z8
+    ve35Kobd5MGVa10sf4tU7WujtRg40FNy+r/nXXwR1WPLx8orrVHVZRDxfg9S+FEMiwVGaK
+    p46rxDpcvp6x8JUH1aY5/pwUwNxTskZ14ursKZoCRSOsiKOw+7p7FmiGD38oPnib+QB/+L
+    Qv1XkJuH5EylXh/2JmoEQ3CIgEDZliGBmsKBJSCmUlNJp5+KHbsq9LCD6cxRzK8yRaqE4S
+    OT0G49Ebe6PX1My8DbXjppEgUZD5U3xzXqBfq7rmZVLUlpQNaU+oBNu6tdLPs8s/gl/XIz
+    9kZJ1y6AoE2Gra7TykHw/JTv8BK/E9DJ/zsn5R7gbcPVZdCyJSx9RSwZaJffbOoFxGfZv4
+    iBcF6Q0quBDqvqmk6FzSO1prP2tI6HHBsm3lLV1/b2FNKT/sbEueiJvSPBs/UfcnMt0tRR
+    9BfQHyuLD5SLkoE4fLJGTJfYJRIN7RGT9KOnG8C/wcup8aqPxOaf7zEap+i0Cb2hlBed45
+    X/VC9rzk6ZW3jK2/JVzNDrfrppOs109ZjMKXvTQh247r+Pk/C/S8Pct4lsZoTmqkiKZ3zB
+    a32RHhwJjDPqvUIxAqfQaRZE9YdFXi8u/0SVIMROo4Kn4P7OFTO246mcJ3Rg
+X-ME-Proxy: <xmx:VNYfa7IE2e_5k7RdnzkoM5doeQdgHZB8-mZQQ3PBsalpFQkE9fQe8w>
+    <xmx:VNYfa4FpfbP9cbI--M3SwAipVPJVAWACgIx3MBxgd8NsZ6dVFlCm5Q>
+    <xmx:VNYfa1q9s9eYr3yJFsXdu7qv5gkyZu87BvIoZ7t00k5WMde45-00jQ>
+    <xmx:VNYfaxQuM8qHPBx6zHlzXDq2100_D4TbafpcicemPST4elbuZ1ZRnw>
+    <xmx:VdYfa02G89WX3ZWBMAb4AJbYiMS8xYdvQ5C88CRP7U0drjlckKP_zFhS>
 Feedback-ID: i455149b6:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 06:43:17 -0500 (EST)
+ 14 Dec 2026 06:43:16 -0500 (EST)
 From: Walter Werner Schneider <contact@schnwalter.eu>
-Date: Mon, 14 Dec 2026 13:43:02 +0200
-Subject: [PATCH RFC 1/2] gpt-guid.conf: Add GPT GUIDs defined by vendors
+Subject: [PATCH RFC 0/2] List of GPT GUIDs for partitioning images
+Date: Mon, 14 Dec 2026 13:43:01 +0200
+Message-Id: <20261214-gpt-part-guid-list-v1-0-1bb4c1380434@schnwalter.eu>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-gpt-part-guid-list-v1-1-1bb4c1380434@schnwalter.eu>
-References: <20261214-gpt-part-guid-list-v1-0-1bb4c1380434@schnwalter.eu>
-In-Reply-To: <20261214-gpt-part-guid-list-v1-0-1bb4c1380434@schnwalter.eu>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swturKV6FfwAr+Khptu4IjVkU
+ xFK/92oxxmYmWGSVAz7akaSl5o+xwK8quBv3RiEtC8Mt3YNO95QiJlilzKFSXt6qGVqh5ob5nr
+ Xbj1KGJMM+v5NzzgdD7j8pU3Xu/j83WFZPgoLMOt7AAAA
+X-Change-ID: 20261213-gpt-part-guid-list-8f416114985c
 To: openembedded-core@lists.openembedded.org
 Cc: Walter Werner Schneider <contact@schnwalter.eu>
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248596; l=9547;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797248596; l=3984;
  i=contact@schnwalter.eu; s=20251106; h=from:subject:message-id;
- bh=sX68tCIcxO3bi+YCDIOslTT93Otiq/jvl3YRT8WXUMo=;
- b=SE0O7JHmGf2tIEXuk3rdpk383+wSyBoGFgqaF4+UCeBm6ydTSkMPRmYaD6qUrW1O2OReq1dT8
- mRLIisJMWeFBzt6dBgjGB+kjsDDQ/JWsakYct+cen3kphHZnrc6ry4C
+ bh=LnxTQf/KXsnzCVoclfu8XPH1b4dKRDAtx09xY8Tzcfk=;
+ b=wwGMiqeuJnpiODgp4Vay+43Foea5RqM/IKB1AF8VNMclX3vRyF1blyjM8/xwy/hcU/YUuQI6a
+ hwtCvutkxhbA2pj0/Wg4/VutQXbvv/MdzuMbMeH6X1OSfCdvWXcxxHF
 X-Developer-Key: i=contact@schnwalter.eu; a=ed25519;
  pk=OoafUGtB7zQJLYhKA7ALCjqddXAaem/uP/eb3GGNkTI=
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 11:43:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252764
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252763
 
-Added a list of GPT partition type GUIDs defined by the GPT
-specification or by vendors.
+While working on fixing the boot for my SBC in meta-riscv, I've noticed
+that there is no GUID for describing a GPT partition that is meant to 
+contain binary data as is, without using a file system or a dm-crypt
+container and I think OE is the right place to add such a GUID.
 
-Disk-management tools use these to discover and configure
-partitions or to suggest or limit available actions that can
-be performed on them.
+The GPT specification encouranges "OS vendors" to define their own GUIDs
+for the various partition types they use. 
 
-Signed-off-by: Walter Werner Schneider <contact@schnwalter.eu>
+In this patch set I've gathered a few GUIDs and documented their provenance
+and I've also generated a new GUID to solve the issue I've mentioned above.
+
+I'm thinking that I now need to update all qemu wks files to use these new
+GUIDs and add some selftest to prevent regressions. Adding GUIDs to partitions
+for an exising image, will cause boot problems if the system expects the
+old root partition GUID to still be present.
+
+Note that this is the "Partition GUID", not the "Partition unique GUID". Multiple
+partitions can have the same 'Partition GUID', see this gdisk output:
+
+==========
+Command (? for help): o
+This option deletes all partitions and creates a new protective MBR.
+Proceed? (Y/N): y
+
+Command (? for help): n
+Partition number (1-128, default 1): 1
+First sector (34-204766, default = 2048) or {+-}size{KMGTP}: +2M
+Last sector (6144-204766, default = 202751) or {+-}size{KMGTP}: +4M
+Current type is 8300 (Linux filesystem)
+Hex code or GUID (L to show codes, Enter = 8300): 8301
+Changed type of partition to 'Linux reserved'
+
+Command (? for help): n
+Partition number (2-128, default 2): 
+First sector (34-204766, default = 14336) or {+-}size{KMGTP}: 
+Last sector (14336-204766, default = 202751) or {+-}size{KMGTP}: 
+Current type is 8300 (Linux filesystem)
+
+Command (? for help): i
+Partition number (1-2): 1
+Partition GUID code: 8DA63339-0007-60C0-C436-083AC8230908 (Linux reserved)
+Partition unique GUID: A4EB2A12-A222-48B1-A2C8-D8EF3E50DBF3
+First sector: 6144 (at 3.0 MiB)
+Last sector: 14335 (at 7.0 MiB)
+Partition size: 8192 sectors (4.0 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'Linux reserved'
+
+Command (? for help): i
+Partition number (1-2): 2
+Partition GUID code: 0FC63DAF-8483-4772-8E79-3D69D8477DE4 (Linux filesystem)
+Partition unique GUID: 0FA7BF8E-4E16-4894-929F-63F29163A810
+First sector: 14336 (at 7.0 MiB)
+Last sector: 202751 (at 99.0 MiB)
+Partition size: 188416 sectors (92.0 MiB)
+Attribute flags: 0000000000000000
+Partition name: 'Linux filesystem'
+==========
+
+And I'm thinking that breaking everybodys builds by updating the other
+images is not worth it. Maybe introducing some new ones would be better.
+Instead of core-image-minimal, we could have oe-image-minimal, or something.
+
+As mentioned in the comments and commit messages, these GUIDs are used
+by various tools that deal with GPT disks (mounting, formatting, etc).
+
+In the patch of GUIDs I skipped several GUIDs that that exist in the
+wikipedia GPT page:
+- Linux reserved, for this GUID, man gdisk references wikipedia but I
+  couldn't find the actual origin of the GUID.
+- GUIDs for all platforms that support LE and BE endianess, didn't know
+  how to define them in the conf file, see first patch.
+
+Please let me know if this is something appropriate for OE so I know if
+I should continue working on this.
+
+P.S. I also plan to define a few GUIDs in maineline u-boot and improve
+partition detection in u-boot, but this OE patch is my starting point,
+so I can test things out.
+
+Thanks for your time,
+
 ---
+Walter Werner Schneider (2):
+      gpt-guid.conf: Add GPT GUIDs defined by vendors
+      gpt-guid.conf: Define an OE specific GPT GUID.
+
  meta/classes-recipe/image_types_wic.bbclass |   3 +
- meta/conf/gpt-guid.conf                     | 149 ++++++++++++++++++++++++++++
- 2 files changed, 152 insertions(+)
+ meta/conf/gpt-guid.conf                     | 157 ++++++++++++++++++++++++++++
+ 2 files changed, 160 insertions(+)
+---
+base-commit: 3c0c9fea37b22807bc31f92ecfbe89e50ceb0428
+change-id: 20261213-gpt-part-guid-list-8f416114985c
 
-diff --git a/meta/classes-recipe/image_types_wic.bbclass b/meta/classes-recipe/image_types_wic.bbclass
-index cc7cf69edb..8c15175032 100644
---- a/meta/classes-recipe/image_types_wic.bbclass
-+++ b/meta/classes-recipe/image_types_wic.bbclass
-@@ -4,6 +4,8 @@
- # SPDX-License-Identifier: MIT
- #
- 
-+include conf/gpt-guid.conf
-+
- # The WICVARS variable is used to define list of bitbake variables used in wic code
- # variables from this list is written to <image>.env file
- WICVARS ?= "\
-@@ -40,6 +42,7 @@ WICVARS ?= "\
- 	STAGING_DIR_HOST \
- 	STAGING_LIBDIR \
- 	TARGET_SYS \
-+	${GPT_PART_GUID_LIST} \
- "
- 
- inherit_defer ${@bb.utils.contains('INITRAMFS_IMAGE_BUNDLE', '1', 'kernel-artifact-names', '', d)}
-diff --git a/meta/conf/gpt-guid.conf b/meta/conf/gpt-guid.conf
-new file mode 100644
-index 0000000000..f6b07b31c1
---- /dev/null
-+++ b/meta/conf/gpt-guid.conf
-@@ -0,0 +1,149 @@
-+# List of GUIDs for the GUID Partition Table (GPT) disk layout.
-+#
-+# NOTE: GPT_PART_GUID_LIST needs to be updated when making changes.
-+
-+################################################################
-+# UEFI Specification
-+################################################################
-+
-+# UEFI GPT Disk Layout Specification defined partition GUIDs:
-+# See: https://uefi.org/specs/UEFI/2.11/05_GUID_Partition_Table_Format.html
-+# Unused Entry, reserved for emtpy slots in the partition table.
-+GPT_PART_GUID_UNUSED = "00000000-0000-0000-0000-000000000000"
-+# EFI System Partition
-+GPT_PART_GUID_ESP = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b"
-+# MBR partition scheme
-+GPT_PART_GUID_LEGACY_MBR = "024dee41-33e7-11d3-9d69-0008c781f39f"
-+
-+################################################################
-+# The Linux Userspace API (UAPI) Group
-+################################################################
-+
-+# Linux UAPI.1 The Boot Loader Specification defined partition GUIDs:
-+# See: https://uapi-group.org/specifications/specs/boot_loader_specification/
-+# Extended Boot Loader Partition
-+GPT_PART_GUID_XBOOTLDR = "bc13c2ff-59e6-4262-a352-b275fd6f7172"
-+
-+# Linux UAPI.2 The Discoverable Partitions Specification defined partition GUIDs:
-+# See: https://uapi-group.org/specifications/specs/discoverable_partitions_specification/
-+GPT_PART_GUID_LINUX_GENERIC = "0fc63daf-8483-4772-8e79-3d69d8477de4"
-+GPT_PART_GUID_LINUX_HOME = "933ac7e1-2eb4-4f13-b844-0e14e2aef915"
-+GPT_PART_GUID_LINUX_SRV = "3b8f8425-20e0-4f3b-907f-1a25a76f98e8"
-+GPT_PART_GUID_LINUX_SWAP = "0657fd6d-a4ab-43c4-84e5-0933c84b4f4f"
-+GPT_PART_GUID_LINUX_TMP = "7ec6f557-3bc5-4aca-b293-16ef5df639d1"
-+GPT_PART_GUID_LINUX_VAR = "4d21b016-b534-45c2-a9fb-5c16e091fd2d"
-+
-+# Partition containing the per-user home file system.
-+GPT_PART_GUID_LINUX_USER_HOME = "773f91ef-66d4-49b5-bd83-d683bf40ad16"
-+
-+# Partition containing the root file system.
-+GPT_PART_GUID_LINUX_ROOT = "${GPT_PART_GUID_LINUX_GENERIC}"
-+GPT_PART_GUID_LINUX_ROOT:arm = "69dad710-2ce4-4e3c-b16c-21a1d49abed3"
-+GPT_PART_GUID_LINUX_ROOT:aarch64 = "b921b045-1df0-41c3-af44-4c6f280d3fae"
-+GPT_PART_GUID_LINUX_ROOT:loongarch64 = "77055800-792c-4f94-b39a-98c91b762bb6"
-+GPT_PART_GUID_LINUX_ROOT:riscv32 = "60d5a7fe-8e7d-435c-b714-3dd8162144e1"
-+GPT_PART_GUID_LINUX_ROOT:riscv64 = "72ec70a6-cf74-40e6-bd49-4bda08e8f224"
-+GPT_PART_GUID_LINUX_ROOT:x86 = "44479540-f297-41b2-9af7-d131d5f0458a"
-+GPT_PART_GUID_LINUX_ROOT:x86-64 = "4f68bce3-e8cd-4db1-96e7-fbcaf984b709"
-+# Partition containing the root verity data.
-+GPT_PART_GUID_LINUX_ROOT_VERITY = "${GPT_PART_GUID_LINUX_GENERIC}"
-+GPT_PART_GUID_LINUX_ROOT_VERITY:arm = "7386cdf2-203c-47a9-a498-f2ecce45a2d6"
-+GPT_PART_GUID_LINUX_ROOT_VERITY:aarch64 = "df3300ce-d69f-4c92-978c-9bfb0f38d820"
-+GPT_PART_GUID_LINUX_ROOT_VERITY:loongarch64 = "f3393b22-e9af-4613-a948-9d3bfbd0c535"
-+GPT_PART_GUID_LINUX_ROOT_VERITY:riscv32 = "ae0253be-1167-4007-ac68-43926c14c5de"
-+GPT_PART_GUID_LINUX_ROOT_VERITY:riscv64 = "b6ed5582-440b-4209-b8da-5ff7c419ea3d"
-+GPT_PART_GUID_LINUX_ROOT_VERITY:x86 = "d13c5d3b-b5d1-422a-b29f-9454fdc89d76"
-+GPT_PART_GUID_LINUX_ROOT_VERITY:x86-64 = "2c7357ed-ebd2-46d9-aec1-23d437ec2bf5"
-+# Partition containing the root verity signature.
-+GPT_PART_GUID_LINUX_ROOT_VERITY_SIG = "${GPT_PART_GUID_LINUX_GENERIC}"
-+GPT_PART_GUID_LINUX_ROOT_VERITY_SIG:arm = "42b0455f-eb11-491d-98d3-56145ba9d037"
-+GPT_PART_GUID_LINUX_ROOT_VERITY_SIG:aarch64 = "6db69de6-29f4-4758-a7a5-962190f00ce3"
-+GPT_PART_GUID_LINUX_ROOT_VERITY_SIG:loongarch64 = "5afb67eb-ecc8-4f85-ae8e-ac1e7c50e7d0"
-+GPT_PART_GUID_LINUX_ROOT_VERITY_SIG:riscv32 = "3a112a75-8729-4380-b4cf-764d79934448"
-+GPT_PART_GUID_LINUX_ROOT_VERITY_SIG:riscv64 = "efe0f087-ea8d-4469-821a-4c2a96a8386a"
-+GPT_PART_GUID_LINUX_ROOT_VERITY_SIG:x86 = "5996fc05-109c-48de-808b-23fa0830b676"
-+GPT_PART_GUID_LINUX_ROOT_VERITY_SIG:x86-64 = "41092b05-9fc8-4523-994f-2def0408b176"
-+
-+# Partition containing the /usr file system.
-+GPT_PART_GUID_LINUX_USR = "${GPT_PART_GUID_LINUX_GENERIC}"
-+GPT_PART_GUID_LINUX_USR:arm = "7d0359a3-02b3-4f0a-865c-654403e70625"
-+GPT_PART_GUID_LINUX_USR:aarch64 = "b0e01050-ee5f-4390-949a-9101b17104e9"
-+GPT_PART_GUID_LINUX_USR:loongarch64 = "e611c702-575c-4cbe-9a46-434fa0bf7e3f"
-+GPT_PART_GUID_LINUX_USR:riscv32 = "b933fb22-5c3f-4f91-af90-e2bb0fa50702"
-+GPT_PART_GUID_LINUX_USR:riscv64 = "beaec34b-8442-439b-a40b-984381ed097d"
-+GPT_PART_GUID_LINUX_USR:x86 = "75250d76-8cc6-458e-bd66-bd47cc81a812"
-+GPT_PART_GUID_LINUX_USR:x86-64 = "8484680c-9521-48c6-9c11-b0720656f69e"
-+# Partition containing the /usr verity data.
-+GPT_PART_GUID_LINUX_USR_VERITY = "${GPT_PART_GUID_LINUX_GENERIC}"
-+GPT_PART_GUID_LINUX_USR_VERITY:arm = "c215d751-7bcd-4649-be90-6627490a4c05"
-+GPT_PART_GUID_LINUX_USR_VERITY:aarch64 = "6e11a4e7-fbca-4ded-b9e9-e1a512bb664e"
-+GPT_PART_GUID_LINUX_USR_VERITY:loongarch64 = "f46b2c26-59ae-48f0-9106-c50ed47f673d"
-+GPT_PART_GUID_LINUX_USR_VERITY:riscv32 = "cb1ee4e3-8cd0-4136-a0a4-aa61a32e8730"
-+GPT_PART_GUID_LINUX_USR_VERITY:riscv64 = "8f1056be-9b05-47c4-81d6-be53128e5b54"
-+GPT_PART_GUID_LINUX_USR_VERITY:x86 = "8f461b0d-14ee-4e81-9aa9-049b6fb97abd"
-+GPT_PART_GUID_LINUX_USR_VERITY:x86-64 = "77ff5f63-e7b6-4633-acf4-1565b864c0e6"
-+# Partition containing the /usr verity signature.
-+GPT_PART_GUID_LINUX_USR_VERITY_SIG = "${GPT_PART_GUID_LINUX_GENERIC}"
-+GPT_PART_GUID_LINUX_USR_VERITY_SIG:arm = "d7ff812f-37d1-4902-a810-d76ba57b975a"
-+GPT_PART_GUID_LINUX_USR_VERITY_SIG:aarch64 = "c23ce4ff-44bd-4b00-b2d4-b41b3419e02a"
-+GPT_PART_GUID_LINUX_USR_VERITY_SIG:loongarch64 = "b024f315-d330-444c-8461-44bbde524e99"
-+GPT_PART_GUID_LINUX_USR_VERITY_SIG:riscv32 = "c3836a13-3137-45ba-b583-b16c50fe5eb4"
-+GPT_PART_GUID_LINUX_USR_VERITY_SIG:riscv64 = "d2f9000a-7a18-453f-b5cd-4d32f77a7b32"
-+GPT_PART_GUID_LINUX_USR_VERITY_SIG:x86 = "974a71c0-de41-43c3-be5d-5c5ccd1ad2c0"
-+GPT_PART_GUID_LINUX_USR_VERITY_SIG:x86-64 = "e7bb33fb-06cf-4e81-8273-e543b413e2e2"
-+
-+################################################################
-+# Other projects
-+################################################################
-+
-+# Partition containing LVM data.
-+# See: man pvcreate
-+GPT_PART_GUID_LVM = "e6d6d379-f507-44c2-a23c-238f2a3df928"
-+
-+# Partition containing LUKS encrypted data.
-+# See: dm-crypt mailing list archives
-+GPT_PART_GUID_DM_CRYPT = "7ffec5c9-2d00-49b7-8941-3ea10a5586b7"
-+GPT_PART_GUID_DM_CRYPT_LUKS = "ca7d7ccb-63ed-4c53-861c-1742536059cc"
-+
-+# U-Boot defined GUIDs:
-+# See: u-boot/include/part_efi.h
-+# NOTE: u-boot, u-boot SPL and u-boot TPL are not stored on GPT defined partitions.
-+# Partition containing u-boot environment data.
-+GPT_PART_GUID_UBOOT_ENV = "3de21764-95bd-54bd-a5c3-4abe786f38a8"
-+
-+# Microsoft defined GUIDs:
-+# See: PARTITION_INFORMATION_GPT struct from the Win32 API
-+# Microsoft reserved partition.
-+GPT_PART_GUID_MS_RESERVED = "e3c9e316-0b5c-4db8-817d-f92df00215ae"
-+# Microsoft data partition, only partitions of this type can be assigned drive letters in Windows.
-+GPT_PART_GUID_MS_BASIC_DATA = "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7"
-+
-+################################################################
-+# List of GPT_PART_GUID_* variable names for WICVARS
-+################################################################
-+
-+GPT_PART_GUID_LIST = " \
-+    GPT_PART_GUID_UNUSED \
-+    GPT_PART_GUID_ESP \
-+    GPT_PART_GUID_LEGACY_MBR \
-+    GPT_PART_GUID_XBOOTLDR \
-+    GPT_PART_GUID_LINUX_GENERIC \
-+    GPT_PART_GUID_LINUX_HOME \
-+    GPT_PART_GUID_LINUX_SRV \
-+    GPT_PART_GUID_LINUX_SWAP \
-+    GPT_PART_GUID_LINUX_TMP \
-+    GPT_PART_GUID_LINUX_VAR \
-+    GPT_PART_GUID_LINUX_USER_HOME \
-+    GPT_PART_GUID_LINUX_ROOT \
-+    GPT_PART_GUID_LINUX_ROOT_VERITY \
-+    GPT_PART_GUID_LINUX_ROOT_VERITY_SIG \
-+    GPT_PART_GUID_LINUX_USR \
-+    GPT_PART_GUID_LINUX_USR_VERITY \
-+    GPT_PART_GUID_LINUX_USR_VERITY_SIG \
-+    GPT_PART_GUID_LVM \
-+    GPT_PART_GUID_DM_CRYPT \
-+    GPT_PART_GUID_DM_CRYPT_LUKS \
-+    GPT_PART_GUID_UBOOT_ENV \
-+    GPT_PART_GUID_MS_RESERVED \
-+    GPT_PART_GUID_MS_BASIC_DATA \
-+"
-
--- 
-2.56.1
+Best regards,
+--  
+Walter Werner Schneider <contact@schnwalter.eu>
 
