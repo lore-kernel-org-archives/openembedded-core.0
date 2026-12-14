@@ -1,95 +1,186 @@
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.77541.1797261725504859463
+Received: from PA4PR04CU001.outbound.protection.outlook.com (PA4PR04CU001.outbound.protection.outlook.com [40.107.162.8])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.77553.1797261724535081451
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:22:05 -0800
+ Mon, 14 Dec 2026 07:22:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Jimaid4y;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.50, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so22415515e9.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797261724; x=1797866524; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=dLIVEf/BrudMwIqXsSAoOAef8vJWEDwiahg1WHG5DMY=;
-        b=Jimaid4yVnzJ6xg1m4esmGnK1qx7ksNXciLrToen1qKvj7cBANMqjbFYcpc1hvWXGT
-         k37mtuFdJLU5aeM3uq9mEapNEKrISgbz8kNFDALVWYYyM824EGxsQwi+0z5xxZQlRnEz
-         U1725EbXFiD3VxH26ri/AbRmjsoGGwcZRlJuE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261724; x=1797866524;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=dLIVEf/BrudMwIqXsSAoOAef8vJWEDwiahg1WHG5DMY=;
-        b=pB11xCLpvgIc1MFhQe+3qXBCQkHvDGv2WCd9t6kv8Y7gFo/AjTUk34zOmghacN3gYv
-         3QnqOsqeLuC6h8TaaUeHFIJ2aIYDN/uF9hJCr6BUHKuu0qTvU11pwGbncfsqQU19DFeC
-         h/7+XsruxVnkPIN/Y1mM5YnbYLLwlerd95NHa5Bsch8imwfD2ZIVILE4cmNBH0nyoLDY
-         5XWGzCk0noLNcf2PcQhhe4zwXbs6TrcgA2ZaAi42L5YTwd8QA4FgmxVu5uTdkb88iygC
-         m6uAU0Zl6JUw6Gkb9kFT4X3SRQQOfTWkSkYBjpyNXE0QMPkGSvEqLnhki6d1DxR3he6o
-         zpbA==
-X-Gm-Message-State: APuU4Z8inYiIDdZlTMtm56DnJwJohA4e7oIhRJRVfvd/QeMBkq80jAh/
-	UM8ucaFsVZi1mnKTErm3fbeJ5FlZjm27lz/JhQxA9V4MnZOHychRp5EwVyqgC/BUfYSVk5XFhgX
-	toRdTxU0=
-X-Gm-Gg: AZFdTZff2uQdg+77C4enVWqR4i7Nrl0kqYnnNVLicj5g32zsuaXeeeRjlCbk81vR2LV
-	DtOExHLFRyzMUFOHikRSUdZXsw1LhAE/1ewpaYx89Wgk4AsUSKLXoLS/VUmdBeZ7AyBcJkRaFUR
-	Oinb8kbukTrF3zAdfa6btKibCJKEhkhziGHkYdtapKQ4IfLkg/su+tQh2gYPhlLslNg57vnrNZS
-	Y48prSBTaXVZkVALiGIDd6/Xry8pjcJH0tKrYJOL+IiiOPhXmP1bNhx1EUT8x+bJQdLz4As6J6Q
-	gFiBzaYX0BztlG6SdDDT6fHaCsKlub0Q2IQtdxW9FbghJslSOOUkFdNHOVaSsulCJtYKj9JEfDB
-	qqP/5UrL8E2XM0ZMp59KnHBOE/tLKT/NRJ/I5jOSjbJMqEZP5fUqa0bHBjbBF0yk8gnwW52doMi
-	V2KOyQ5P4nyj7kZ6Qsbsy35ENtJH3oxY4vBMVDopVxdxck5/fmHLuiMLvTAq1XOgbv4rb/z/zpi
-	V4Yx6i1kK10yT/aJvYl9pDQiJLfUoIfg2jSKIj/D3zODdIfNMJ4TEcrNFqocxH80FBZm8C0c/vA
-	54bxhwgzQohNsXMBBI2v2PjpJISlaQpdQa3LgaorGhTXUP3aliP+RNaM
-X-Received: by 2002:a05:600c:8012:b0:4bc:32b9:c413 with SMTP id 5b1f17b1804b1-4bc3681e7d6mr116423435e9.1.1797261723972;
-        Mon, 14 Dec 2026 07:22:03 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:3156:10ef:b35:2278])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.03
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:22:03 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 05/26] sbom-cve-check-common: Use getBool() for SBOM_CVE_CHECK_SHOW_WARNINGS
-Date: Mon, 14 Dec 2026 15:21:36 +0000
-Message-ID: <20261214152157.592491-5-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
-References: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
+ dkim=pass header.i=@nokia.com header.s=selector1 header.b=mJ7PGsbH;
+ spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: nokia.com, ip: 40.107.162.8, mailfrom: jakub.szczudlo@nokia.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CsiKlUaNLUYoDwCZa71trq0evjO+al6HSFZD99Dy5PIfTUUEGprVZpb3ZarvfmmnbFJC9Zmesa0LWLQr1jfRH9E/eGcjZbIMnRIVU2oPGlvNGLyvBH4+7lL/N/5QLJKF4oBiIJyNR1oXDltE7eAZlKCgrF5FmpED8wfwsEycuX62gk1Cf3RP3SPAOwYqx4lm18i3jgULf+HPkmx//U0TPsz3XzUfi4xZ38ENDv7fLRp5n5VzjzZhA51OtqAh4iXEMvERYtnk9hjFEptEbByChtqwap2czUlPukAWDaBOxdB61xaUx5I+eMtDRSJWKCNjs7yT6+pO0WlbJLM+jgB2qA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pIs40MHMp1Zn8KkufWkL4mOymyP9zIvlwJ9k9hclL4E=;
+ b=RabUi52ohcS+LxS/cFWMGhuZeQucdOP55GNq1irYn2P13H1mDXxUS5oKOKzj0rBDo10RaLrVeXqH0WnEJZmQ/lJcTf9A6esseY8ktIo1kzNy6HYdkhm9E19b7TFm/ek/grFyweHfA7jV3YwRCQxI5FjprzmgKA7JFfrWR6UqlawCVs8YeBQyBNrqXL20awuWMIDzg6bsUI3FQX1KDEzOG6dWyA/u+oD1mSQhAo+u47XRf5/+vxWcgWZP5QyuIzpkbY931PWnwbIV2wjRNTrKw2g+j4Zs0zJSENk5eO1n46LS7oguxoGU7FzjRFxdHzJiLUcnucDz8mMkwzueSwww0Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pIs40MHMp1Zn8KkufWkL4mOymyP9zIvlwJ9k9hclL4E=;
+ b=mJ7PGsbHpVEwZCC6xJ4/Hr7vQm6gtnp3iuCjVeSlakaOihJdYcFQt4gK3OoM2d5gglLSF1keDKLpdDeQNSQu6Ux7xdKnXKWBSIsZ6/fpzlKWkskNM3thHSP0dCa109MHe/nOH0s8DxeeQglxn60ChJt/hRpUDaXpQG75kWC+cd7XWRu+RyM7IG6CvPX3AtQ/CrqZzpTGlInd5pJ40PZ/Y5pbtHPfiUjy7sx6fPonaLiLCmgUirZLb1np6Hjv8GHN2tn/MH1TNxoPPAmtrsCBt3OKHlyJVKoTVmesNGCe0aF1p47DhsbF4OCHa9SOu07qG+G8dDvBZTD0/n+MDtwDpQ==
+Received: from GV2PR07MB11919.eurprd07.prod.outlook.com
+ (2603:10a6:150:357::20) by AS8PR07MB7688.eurprd07.prod.outlook.com with HTTP
+ via P2P; Mon, 14 Dec 2026 15:22:01 +0000
+Received: from GV2PR07MB11919.eurprd07.prod.outlook.com
+ ([fe80::159a:9a82:1362:e680]) by GV2PR07MB11919.eurprd07.prod.outlook.com
+ ([fe80::159a:9a82:1362:e680%6]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
+ 15:22:01 +0000
+From: "Jakub Szczudlo (Nokia)" <jakub.szczudlo@nokia.com>
+To: "openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>
+CC: "yoann.congal@smile.fr" <yoann.congal@smile.fr>, "Jakub Szczudlo (Nokia)"
+	<jakub.szczudlo@nokia.com>
+Subject: [wrynose][PATCH 2/2] sqlite3: fix CVE-2026-50813
+Thread-Topic: [wrynose][PATCH 2/2] sqlite3: fix CVE-2026-50813
+Thread-Index: AQHdi97dI2Phd7vONEqyauXz5yymDg==
+Date: Mon, 14 Dec 2026 15:22:00 +0000
+Message-ID: <20261214152154.26060-2-jakub.szczudlo@nokia.com>
+References: <20261214152154.26060-1-jakub.szczudlo@nokia.com>
+In-Reply-To: <20261214152154.26060-1-jakub.szczudlo@nokia.com>
+Accept-Language: en-US, en-150
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+x-ms-traffictypediagnostic: GV2PR07MB11919:EE_|AS8PR07MB7688:EE_
+x-ms-publictraffictype: Email
+client-request-id: 3192a17b-fd97-4205-b170-9db636efb787
+request-id: 7007921b-b88a-4535-e0e0-08df59f60039
+x-ms-office365-filtering-correlation-id: 7007921b-b88a-4535-e0e0-08df59f60039
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|56012099006|11063799006|261009223027099003|13003099007|38070700021|18002099003|22082099003|260925021311599003|260925022911599003|260925021911599003|261022075727099003|261028144727099003|261102123227099003|261026121527099003|261021123027099003|261022105027099003|261026140227099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info: 6SY6IrwhLpkHwWv+TnatoSm7tobNQ8ak4Si4WUxzgcajgCdF7hDWtC0EORZi7yt/s58xBZPnYoAl07t3ZfmVBvwKvl5SQc+23JKMec+CZIGUs0NNQzVGVpIal+n36WqFL5BafJQnF3yrQLaM3eCQGKQ2jYabYU/ifHlqtSslr0smIqsiSqLm1jzioxtxcxvgoPsDmAJzE9zEhZ+VxZ+jrxDbABo6ZmX2fNst8pdwhGzY/2NSBOeuh39KlGATnHsQSFgKRbT4rI1fSG+yeA7N+4bXemdvY780eTPscdXzK+NsTXe2ddV+5UkovyEaxpy6YosJiyaJOOHI7rW7EK0k2tB+ch66HGQtN8ztiR0qFIhej2wqaBBK4UqY7VroPaIoZeegcED1nemP31Zt0/g+h+sv77YlTRImQ3UNdEjcm7C14WPOsQk4crbEfqbuwQ4gG2PU2gLMhqkqOA72u19++uIg1eR8OmfzS0j4heWHeINJV3wHOm5JaM17A9Qu48mT11HNjUhhXHxIiCc1HdczRsDAG+v2VwcyiCdSCk8hPjeQgPTQi39o0vU8VIEhKoxZVld1bfMA6ukRE1oOS61n7nREXX4C7osdX7lKIbLVbYlq1CIMuAYL1F+2IDz2Mjnp2cSG0M8dN2KOkveTtwiwfOFfxpPlAQEMl0zaLJYGbe1wYQyizRDJxkSG1/oLeT4/HzgE9svdBrkL+DEAbqJ2ZgsTd8YIojpbfkWaiQXWZY4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(56012099006)(11063799006)(261009223027099003)(13003099007)(38070700021)(18002099003)(22082099003)(260925021311599003)(260925022911599003)(260925021911599003)(261022075727099003)(261028144727099003)(261102123227099003)(261026121527099003)(261021123027099003)(261022105027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?fhzK/XIu3XvzuQJ/6/GPu10gFDkblNbYtzqCIcJMJ0RRaV6tHi5bmfNRRe?=
+ =?iso-8859-1?Q?leATs03MAoKGprBPHh5LPdMmVRV67SqaF2p+WugviEsuPNdTyln3JJeDmL?=
+ =?iso-8859-1?Q?i5J7YmiDj2AJFYxnba2qj6SM5emT6u9JLvBiKP0YhGaOKCkf7DKTLGvXGP?=
+ =?iso-8859-1?Q?/AVdjCGdx5cd0bKWPWkFAjuy3CYFRWdf4qln9Lbxabmzl3eLieKjpereW7?=
+ =?iso-8859-1?Q?y/bbIC4KaIHePVgReUMYVDh7yyEu8IWJd3ErigoH/IMw/LFwvVAFfnpsJ9?=
+ =?iso-8859-1?Q?FUfCBK2obN/e1+RQBvf7mHH9M0seyahv4w17WFpyI4fEpYYJ67o3EACMxl?=
+ =?iso-8859-1?Q?u9xBVQ1AhWYOLzdak3yTl7lpAbkF8JPhAZhz+vLFRFS98Cm8CuKxhsPE+T?=
+ =?iso-8859-1?Q?wDBf8D316ZVORvpodDab7nEBkwsmkjoDdm+wRENNybgDp58a93cftDAPyp?=
+ =?iso-8859-1?Q?n2siQ+OIzlb5z/hMJXasw5Vybj8dN6fkjipi6LnENZSyr6Dy0fZotPJH4o?=
+ =?iso-8859-1?Q?3NqSu8d+Fs6PeL9sm0sB8qybTLjpIruSh3g4c66FJ89ko3U92VoB28/7Sk?=
+ =?iso-8859-1?Q?qDnu4TEs5+UirV/apOAme5DnbRyHqt+NaELWhKPBnS4mO1tcMGomv3tZ6k?=
+ =?iso-8859-1?Q?UC5k4t/dBnbG5aSfurNs64Ed7h2lVOfv6KKXidUHep5q3n5wg7NnuVlrje?=
+ =?iso-8859-1?Q?us9TCuyWl3nzy0ftEs2FXI5Yz1KlA2w3CxB+lO1X+A0oPEPZDHk/N1Gsxd?=
+ =?iso-8859-1?Q?3t2Ccd6ysvLQj/HknwrUX/CRLZI4Kurh8kfa4F7rToChm9KwIPE0PMJjaH?=
+ =?iso-8859-1?Q?nYYS6oJnmXFbfYsG0WDd4qBSL851kpZly1o8ADnzaN5XWSt5NMWkg/1ibl?=
+ =?iso-8859-1?Q?E8L14MsFDvt+clexqyJe36GyZb3cWiwKN/v8/VFg1FZkl4i6nKU3JpAp+S?=
+ =?iso-8859-1?Q?73feekhlX46k+/ySqWiQqOPEyE9nP9XhHUlSyTa+ymJ4VM34l9bjQfANkj?=
+ =?iso-8859-1?Q?lnoJTI3a7GVcSIzxZElUz8eqiJO3gxCNkBjdKwBhuNyptkGD28dm5Ais/j?=
+ =?iso-8859-1?Q?LYJYv452xCXzlrXtaQ78sH9RmYISZnAkySRsOD3tEkiRooCX9KMMpCarOv?=
+ =?iso-8859-1?Q?nocJm8GKJ9zDxYgdDnkUBaw089ZYHqG6q2xffuyH4RoHx1WktjFiBnPvmj?=
+ =?iso-8859-1?Q?e3cU7sFgnIe3lE2+zz9zddj1Rn/9/BU0AndDscmJ5O/CmnljBTYujZkrmy?=
+ =?iso-8859-1?Q?wVbXhKk1tm0sANYqDohEtgutV93zho3xHox0bvyymwAvqSzIKzOfeULOAN?=
+ =?iso-8859-1?Q?eEKVMzBXimE59dLDwL2hvgpjWFDLEGcMecvy1VCMoGYf2wwoKhy3EZHlBX?=
+ =?iso-8859-1?Q?QwHT6s+QAyDtrhRov8W+T6zgaDt6Ev6o3xXYmW+q6soczMMKKTtx7hhW0/?=
+ =?iso-8859-1?Q?18YnHHH6y8cM1bHRDakCLzpDIMOgIt0tza8FBr4rZ9Tde+8hMtKcbUHpe6?=
+ =?iso-8859-1?Q?KVE583dxFfumM52mvOiePP9jPbTraplaWNublCYD9tDNiJnm6LqVM3sk9p?=
+ =?iso-8859-1?Q?ilHLkZOHog3Fd/5ruRuBpdLLoLuacEMPI2UmTup9ru3vIkXnVnMreu8l5v?=
+ =?iso-8859-1?Q?KCDx9SPfMKdj9KZVrpWN/DsuOQTlrtY064wPTxERap7Ltpc67Jy6wITOIB?=
+ =?iso-8859-1?Q?WdQWn+URxPS0cN1/2C/7ySkH0gmy4l+1yqVe62mBQWQ8pO6SdXMgRAVJ4h?=
+ =?iso-8859-1?Q?5uLzBz6VKMWdR/he+33HIzs2C1F/pHWX1kZ4lAGwZOP2jvJ7bch6R4dMcO?=
+ =?iso-8859-1?Q?7U15OFjf1g=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR07MB11919.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7007921b-b88a-4535-e0e0-08df59f60039
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 15:22:00.9980
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: NcbNDHqWUNl+fK0MJTF3pa9ybzXJNnpBEcz8BSb+k6Sq+xAuKY94tF19XxjYXgEa0OWo0K4tK4Y9pgVzoQWtpKoToL0G1T2dzSJQG8y3Kgo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR07MB7688
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:22:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252816
-Content-Type: text/plain; charset="utf-8"
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252817
 
-Convert to use a boolean value and getBool as the access mechanism.
+Backport patch to fix CVE-2026-50813.
 
-AI-Generated: Uses Claude Opus 5.5
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+References:
+  https://nvd.nist.gov/vuln/detail/CVE-2026-50813
+
+Upstream fix:
+  https://github.com/sqlite/sqlite/commit/c597ed79d1bd03f57198d10d1f431adda=
+293cf2e
+
+Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
 ---
- meta/classes/sbom-cve-check-common.bbclass | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sqlite/sqlite3/CVE-2026-50813.patch       | 38 +++++++++++++++++++
+ meta/recipes-support/sqlite/sqlite3_3.51.3.bb |  1 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patc=
+h
 
-diff --git a/meta/classes/sbom-cve-check-common.bbclass b/meta/classes/sbom-cve-check-common.bbclass
-index 7918cb25f2a..914576b60fb 100644
---- a/meta/classes/sbom-cve-check-common.bbclass
-+++ b/meta/classes/sbom-cve-check-common.bbclass
-@@ -48,7 +48,7 @@ SBOM_CVE_CHECK_UPDATE_DB_DEPENDENCIES ?= " \
-     sbom-cve-check-update-nvd-native:do_patch \
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch b/met=
+a/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch
+new file mode 100644
+index 0000000000..e71bf78cf0
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch
+@@ -0,0 +1,38 @@
++From c597ed79d1bd03f57198d10d1f431adda293cf2e Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Thu, 21 May 2026 14:58:36 +0000
++Subject: [PATCH] Fix a buffer overread in the session module that could oc=
+cur when
++ processing a corrupt changeset.
++
++FossilOrigin-Name: 869a51ae84dfaaf824c872e4b3024f35eea7fa67bb584759a2d42eb=
+f8404ef6e
++
++CVE: CVE-2026-50813
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/c597ed7=
+9d1bd03f57198d10d1f431adda293cf2e]
++
++Backport Changes:
++- Omitted the sessionVarintGetSafe() hunk (getVarint32() ->
++  sessionVarintGet()) because that function does not exist in SQLite
++  3.45.3; it was added later (3.52.0).
++- Omitted ext/session/sessionC.test, manifest and manifest.uuid because
++  the autoconf tarball does not carry them
++
++Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
++---
++ sqlite3.c | 4 +++-
++ 1 file changed, 3 insertions(+), 1 deletions(-)
++
++diff --git a/sqlite3.c b/sqlite3.c
++index 08c593e55..8abc159a1 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -223580,7 +223580,9 @@
++ ** bytes read.
++ */
++ static int sessionVarintGet(const u8 *aBuf, int *piVal){
++-  return getVarint32(aBuf, *piVal);
+++  int ret =3D getVarint32(aBuf, *piVal);
+++  *piVal =3D (*piVal & 0x7FFFFFFF);
+++  return ret;
++ }
++=20
++ /* Load an unaligned and unsigned 32-bit integer */
+diff --git a/meta/recipes-support/sqlite/sqlite3_3.51.3.bb b/meta/recipes-s=
+upport/sqlite/sqlite3_3.51.3.bb
+index 68cee4033b..5c51c6f06c 100644
+--- a/meta/recipes-support/sqlite/sqlite3_3.51.3.bb
++++ b/meta/recipes-support/sqlite/sqlite3_3.51.3.bb
+@@ -24,4 +24,5 @@ SRC_URI +=3D "\
+ 	file://CVE-2026-119371.patch \
+ 	file://CVE-2026-119591.patch \
+ 	file://CVE-2026-50812.patch \
++	file://CVE-2026-50813.patch \
  "
- 
--SBOM_CVE_CHECK_SHOW_WARNINGS ?= "1"
-+SBOM_CVE_CHECK_SHOW_WARNINGS ?= True
- SBOM_CVE_CHECK_SHOW_WARNINGS[doc] = "Show warning messages when unpatched CVEs are found. \
- Requires the SBOM_CVE_CHECK_EXPORT_CVECHECK report type to be enabled"
- 
-@@ -120,7 +120,7 @@ def run_sbom_cve_check(d, sbom_path, export_base_name, export_link_name=None):
-     except bb.process.ExecutionError as e:
-         bb.fatal(f"sbom-cve-check failed: {e}")
- 
--    show_warnings = bb.utils.to_boolean(d.getVar("SBOM_CVE_CHECK_SHOW_WARNINGS"))
-+    show_warnings = d.getBool("SBOM_CVE_CHECK_SHOW_WARNINGS")
- 
-     for export_type, export_file, export_link in export_files:
-         bb.note(f"sbom-cve-check exported: {export_file}")
+--=20
+2.45.0
+
