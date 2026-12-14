@@ -1,88 +1,147 @@
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.67873.1797219071036936253
+Received: from mail-oa1-f48.google.com (mail-oa1-f48.google.com [209.85.160.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.68403.1797222337491724780
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 19:31:11 -0800
+ Sun, 13 Dec 2026 20:25:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=mk6qp+LT;
- spf=pass (domain: gmail.com, ip: 209.85.210.173, mailfrom: ericyunlinchiang@gmail.com)
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1836872b3a.3
-        for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 19:31:10 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=QsMr9sg9;
+ spf=pass (domain: gmail.com, ip: 209.85.160.48, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-oa1-f48.google.com with SMTP id 586e51a60fabf-4a85c656c58so1473287fac.3
+        for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 20:25:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797222337; cv=none;
+        d=google.com; s=arc-20260327;
+        b=py/wHq0zQtcTHCGu0fcGnkeIoVm0jNLoKNl4CVxxKYwJ+mD9WKd0gENhvZ4yvAwTwW
+         ETuPbgWA+9e3HRsRzfkN1FzEn1u5wDJI/jNsFwSd7x6PP59+5BT4JepO3xSlLW23LKGJ
+         EcfmmmaUrRkeSZaG/bxRQmKt6N1Di3woTrUWIrF/GVsIg1BMo4WzZfbpwbqaOiQ7rLjJ
+         WNStGqcaMYOJTueTj57D9PLuoG08OknfHHYi73E6nRde4QxB5N+FP7Btzw+4b+EqxlZT
+         hd+lXSoUnhUqRxNjV68wY+ThhBzYMK6dld0Rc9L3uA5T6sI6Nr1/6ENpQYi4EHW40gth
+         bvrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zUqUJBvoc9m57Dhvz8XSoHrvBUAIbX9NaGjdaCiIjXw=;
+        fh=tAifJ+ZD9pKgrEmflar95Wh+zetnGQE8wEIJ1vQv51w=;
+        b=cKrZjsYKkDOdGOu8Tgpiwgd36kIZpse7JDFfHAO2+vsm0HiqZFoNN22bvkElgeIR2j
+         e5hhWVOZy4vsSjfO++QK0BnlqbnRaeKGkqhfRqCKmLVmSnjkTEWZ5GMRRCzayVrSOOvL
+         dPO1ZLfBp3WrXpH+abeN19Q8nZhPSwJj8eOQuzGa5hbVicrLmz6PNCAGuXxNFGkG5Q9M
+         96JxW5aoiYndTFvOCT8RRqc4mbtG1CjZzzPJlruj3hhG/qptq9361YkHchX4FRjG+DLD
+         lZy4P4rcMCmDHoo8c187VfXwD6WFVQKye2yG1arYfj3eBfn2V3tuUipQmdnEqEfrTRyX
+         YbUg==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797219070; x=1797823870; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zuLStU8C0xyGH6BLZH0SzHRwhITV7MJrVfWJlsR0FlE=;
-        b=mk6qp+LTxlI+8ZKTCIfZGgUZWivQn94RnJ0Cb4IFpAF5hgdsfjddCXY9krPCqIXroy
-         UmHFPYhXyY6t+fvBrXFou1Q1uHxZL9EshlJmuYQGm5dQvf0Ztjm6eTTUlmNryUOCEoej
-         pjIiMmSBJ7DfLQ68UIMIyD8sqzva43ADF1O/Yhu+Wfl93m1JgMnllxGKKHE9HYhkwJit
-         rE/MwZ95ByWkQ19sK0lkd4WkkkcY/vvD+7tr//uq0sP5ftIGIyb65YA3y3RsEpzpGG1R
-         T+Q4k79tba6oURtHj2FVvlqnYg7tDaid65wH1W2NC0OccRcn28wHVmpRAcClcWKQulzc
-         EaLg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797219070; x=1797823870;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797222337; x=1797827137; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zuLStU8C0xyGH6BLZH0SzHRwhITV7MJrVfWJlsR0FlE=;
-        b=GqVtdNkjtwQuF3ngVBhVpE0UNPBDhKHGoc0dt9w10oOzxE6cszUFoKA7gAC8exWSTJ
-         hsFDUr1U8THvkfvb47/wvndYOzqP20WTFXkCR0d1IszbsMvw2zOFMZqs79rsekduPmsJ
-         cNIQSXacLiG4YY6PDhb7JK4TMh9Q5fR0F4HavRei0bfwUS2jcEZWouZTLIEdFIW3+D24
-         AefCsUUL4dw712FC0t+fRg/9kW9qnEAdDa9Wc4meKZVqtA3lLG+svQpXPKU+atQN9tnm
-         96ACY4iJYRl+ouhKWVpZl5afMl9rRB0Xf8b3TUKMndLZtTPL3w7lFAIcoSqrUtA0h3xT
-         1kCg==
-X-Gm-Message-State: AB4q+uFK3zDuO6MoDTsDSWzm013jyUzhNIhsPZc/JsBPqnENc9Hdb3uy
-	1A1HWlZOQt3vu500wOH1cMgincnLfAKyRf9mO6sBVsJtjbty0fw3Pd7I
-X-Gm-Gg: AZFdTZdxxWVrwvT0p/jnyEs7ohRT4tONkBpWnhDYFAFGxtgJWChsANgr52WfEDQ57hg
-	cJImXO1CnlaD1/dTEyY0WWFu9bbWnHu5yO6hHxNNCXNucMk3hTjsAS7FHamrlxGg8BlDy1P2VTP
-	mK0Qiz2StLcdhQ2b7DoW4mo9RUnOyEQ8fUat3XWVeJDD2eXOKCvdNuSz0mmgS+uJKwOgnXTJngh
-	URwj70XImdpEJ85kEgQksWw04hGf4R2sRrIMiQudypHeiqsO9rROxaothDoS0ut/JnL1QY9Y2TK
-	xjL0xHe8TiHKHcmtBPfAMMNTYg6nTo1nqBro14wv0DyCJIu0Ci0A0+NiYUad3CBxc4z33Hm0soc
-	uJwnzZFHSdFDSa+iAmZ0cYToe0lfWbjwS9QySBpHD3mQTpmr8Dwqx9Y7OguZQl9w2Mb/8h31sDb
-	2kWzp8GUZlf5O9g4DMbV0g89By92oOl/R9/qPU6KqlqwAquVm8vuEIm69NWmCUZFIAroImKwkif
-	Pb0AM1c1WyjYWANIe7sONBqEAWfgeCmXbDdckolDSA1V7VorJDU5+bX5f1R8RP5FZuqLoarNH+/
-	zZbI98oxfm7/N+2uaifGJ20JZRv40wPlUM6j9HmL1lbO2Uo/RI9o0AFfGQFMITiF2pR0ta1TWNL
-	+phr03/QB26A=
-X-Received: by 2002:a05:6a00:4f91:b0:892:e080:4edb with SMTP id d2e1a72fcca58-8e9eaac264dmr3286616b3a.60.1797219070331;
-        Sun, 13 Dec 2026 19:31:10 -0800 (PST)
-Return-Path: <ericyunlinchiang@gmail.com>
-Received: from localhost.localdomain (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea448b2a6fsm2222850b3a.19.2026.12.13.19.31.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 19:31:09 -0800 (PST)
-Sender: Eric Yun Lin Chiang <ericchiangq@gmail.com>
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: ankur.tyagi85@gmail.com
-Cc: openembedded-core@lists.openembedded.org
-Subject: Re: [OE-core][PATCH 6/6] drobear: upgrade 2026.94 -> 2026.95
-Date: Mon, 14 Dec 2026 11:30:33 +0800
-Message-ID: <20261214033033.1351070-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212121135.416772-6-ankur.tyagi85@gmail.com>
-References: <20261212121135.416772-1-ankur.tyagi85@gmail.com> <20261212121135.416772-6-ankur.tyagi85@gmail.com>
+        bh=zUqUJBvoc9m57Dhvz8XSoHrvBUAIbX9NaGjdaCiIjXw=;
+        b=QsMr9sg9ZBXdp9CVpmGb6jfwRIDHsv37DOY/y1nwdw5h1UivEOw4N2fpHPD8qbHOgh
+         aRAbhjyMu0IppvtEq69a4lPNio49GixHtIOlmu0bZ1+599ti/3Bw8Ly1M4thEcSRkFFs
+         IDVnhb60SgtalIDktlfV0aD3zB87pqFD+mGoDZwP1oAbW9lkeaMPXExDBctiTb1D9ufj
+         BkQ7qVfGmv1tJgbeEMlIMFTiYZEfwJQ1Ui+7BxKEU055xacfFmPDo/7JCKO52wcYRaO6
+         yCZci7KFwe46eFbdQPUvMYedP1gY0NS4ubRnAGpmdG9tB9/eepUg+JWu89lvN43VmUkG
+         jN5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797222337; x=1797827137;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zUqUJBvoc9m57Dhvz8XSoHrvBUAIbX9NaGjdaCiIjXw=;
+        b=xZlqLyS972oxHRk5kTbOJ1BjUbs2A9We9krdddnTouEPCjjYEs1D6ddwsVBbl2MKzb
+         vjHVpEWa+2dWKyQTVnO35rYcYeHFKxulzDONUxjXFmx0tyIW//oeOQLX6Yq+d3nqhVj/
+         G/hSngjoIdc7jCXqoebPBZY9MfPqoR3jTvUBc5ksZ0ZMcvnMy+XCd6601MCA6yqIESMi
+         GVmLV1y9BVZpw5A4ppqVMassJe4eXE7Hlec5vW6/G64/tTu15gHO64IjQlMDy10xVSvQ
+         jGK6CvhyaIUrIXkbohtt758P5HCAr08QDYgrG9o79J852o7o0y4SQXjHTxsvEp2AsOsw
+         rkaA==
+X-Gm-Message-State: AB4q+uHi7lwvLWWq316urDLE3T1BcsOmsMRpsIYfIScn9OV8Zmlt1Nea
+	9cUa/Dn0xXSTpCjn6tStAGJzZzhWehFm2uzpAhu0yH9n9IM5RzK0o1nn+RPHnFIe6IxTRDUX/xQ
+	ED6Dglga9WhRnG9pRDGKX7/tWvQta9Ys=
+X-Gm-Gg: AZFdTZcnmC1koEWe2fGbuggL1fNBW2dWwdj/JIwg+CDcWf0SyNh0EDnquRs5dHUwuyr
+	i2zfmb5IsnrKt6GwVFS8/3bU4sdXbJWZsmOX0HRwzBLgUS0kd2FBDH8QfjE4VZ78+osP6Jd2Aaj
+	j2tPyXlUgi/NLohnMCy9PwQPmSQCL7lXzY34gGyA3O2+49d2ZRuHpYr/5g7NcLqN7QzDh/te4dt
+	J8fdhOlJHNUETwvMKvzhOPygiARGZw7sjbpmsrByJNlQvsCniLZ37F7LFAN2850xwSTjSaDOwlJ
+	e0PCoZ+2ksYHhNH5sW9NaNPSaIZNeQe/ceG2V7PgPAE+kR5O75LKks1B7Jn+lZP5kjnK6/1Hge5
+	1fxdtTJwwh9zJUfYo2LSKGYiQf23XiS0iullAcKK9xWY2gS/OuNCl3c4wVdouLVtIqn01/ZBl3r
+	N3EXTHsiElMvr0JzZesUV8svIWwshfeiQ10JIGPQEb9+g=
+X-Received: by 2002:a05:6871:3414:b0:4a7:4ba7:21df with SMTP id
+ 586e51a60fabf-4fe248c0368mr5812055fac.5.1797222336728; Sun, 13 Dec 2026
+ 20:25:36 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261212121135.416772-1-ankur.tyagi85@gmail.com>
+ <20261212121135.416772-6-ankur.tyagi85@gmail.com> <20261214033033.1351070-1-ericyunlinchiang@gmail.com>
+In-Reply-To: <20261214033033.1351070-1-ericyunlinchiang@gmail.com>
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Date: Mon, 14 Dec 2026 17:25:25 +1300
+X-Gm-Features: Aa3M54qGlYIQuGgLoGC0nptB_ekn2x0GtmbFYBk4eu6XPuTqbEE8cNFTql35bOA
+Message-ID: <CADySD0Ecpm52+jGOvtM5bz1jafiMcuFXr5nGAOyDaOTQF4oq7Q@mail.gmail.com>
+Subject: Re: [OE-core][PATCH 6/6] drobear: upgrade 2026.94 -> 2026.95
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+Cc: openembedded-core@lists.openembedded.org
+Content-Type: multipart/alternative; boundary="000000000000f691f50662906e60"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 03:31:13 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252734
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 04:25:43 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252735
 
-Hi Ankur,
+--000000000000f691f50662906e60
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-FYI, 2026.95 includes the upstream fix for CVE-2026-146431. From the
-2026.95 entry in Dropbear's CHANGES [1]:
+Thanks Eric, I will submit v2
 
-  "Security: Fix network-visible timing variation in ecdsa signing that
-  could expose private keys."
-  [...]
-  "Tracked as CVE-2026-146431"
+On Mon, Dec 14, 2026 at 4:31=E2=80=AFPM Eric Yun Lin Chiang <
+ericyunlinchiang@gmail.com> wrote:
 
-It might be worth naming the CVE in the commit message (and fixing the
-"drobear" typo in the subject), which would also help if the fix is
-considered for the stable branches.
+> Hi Ankur,
+>
+> FYI, 2026.95 includes the upstream fix for CVE-2026-146431. From the
+> 2026.95 entry in Dropbear's CHANGES [1]:
+>
+>   "Security: Fix network-visible timing variation in ecdsa signing that
+>   could expose private keys."
+>   [...]
+>   "Tracked as CVE-2026-146431"
+>
+> It might be worth naming the CVE in the commit message (and fixing the
+> "drobear" typo in the subject), which would also help if the fix is
+> considered for the stable branches.
+>
+> [1] https://matt.ucc.asn.au/dropbear/CHANGES
+>
+> Thanks,
+> Eric Chiang
+>
 
-[1] https://matt.ucc.asn.au/dropbear/CHANGES
+--000000000000f691f50662906e60
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thanks,
-Eric Chiang
+<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_default" style=3D"fon=
+t-family:verdana,sans-serif">Thanks Eric, I will submit v2</div></div><br><=
+div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"g=
+mail_attr">On Mon, Dec 14, 2026 at 4:31=E2=80=AFPM Eric Yun Lin Chiang &lt;=
+<a href=3D"mailto:ericyunlinchiang@gmail.com">ericyunlinchiang@gmail.com</a=
+>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px=
+ 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">Hi =
+Ankur,<br>
+<br>
+FYI, 2026.95 includes the upstream fix for CVE-2026-146431. From the<br>
+2026.95 entry in Dropbear&#39;s CHANGES [1]:<br>
+<br>
+=C2=A0 &quot;Security: Fix network-visible timing variation in ecdsa signin=
+g that<br>
+=C2=A0 could expose private keys.&quot;<br>
+=C2=A0 [...]<br>
+=C2=A0 &quot;Tracked as CVE-2026-146431&quot;<br>
+<br>
+It might be worth naming the CVE in the commit message (and fixing the<br>
+&quot;drobear&quot; typo in the subject), which would also help if the fix =
+is<br>
+considered for the stable branches.<br>
+<br>
+[1] <a href=3D"https://matt.ucc.asn.au/dropbear/CHANGES" rel=3D"noreferrer"=
+ target=3D"_blank">https://matt.ucc.asn.au/dropbear/CHANGES</a><br>
+<br>
+Thanks,<br>
+Eric Chiang<br>
+</blockquote></div></div>
+
+--000000000000f691f50662906e60--
