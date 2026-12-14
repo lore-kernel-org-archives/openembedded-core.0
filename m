@@ -1,269 +1,190 @@
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.77545.1797261728242945709
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.77561.1797261732403495887
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:22:08 -0800
+ Mon, 14 Dec 2026 07:22:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=UF/vjy0n;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.47, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso28239085e9.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:08 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=DjYkXQ5q;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.52, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so10043405e9.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797261727; x=1797866527; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797261731; x=1797866531; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=rBF4JdQBm9O1fRd/84WIHYXP0AmD09YdtkafB6/e/Lw=;
-        b=UF/vjy0nPdKYZ8pFlrHfrbepNsgpUazv6NwafJg9M+6WdaxfFtTHOyWFo3EK3kj6iX
-         Me7Y9bR3bU5XjyLCnyeMj5xwlNNFQTW+1kbDzWzDJYqYRkidOfcJR0GFv4lq0+V2o+Zo
-         ohIC1JA6SNxcN1BzrIO95J+O8PIS4f5phUuOs=
+        bh=peW+o/jOxgL35eABrdJwzJzqM4uBwlL3YUSYBsWAuhE=;
+        b=DjYkXQ5qmTUe7knxwuoZdZ0wrM9gS3yr2CaCXLvbXlu0jUWqMtZidq7foKxQM92+lX
+         KXaC8smKPYeBuIePPnE29+5h4zp02aP8ixYOptuzIOkoQYfRGr5GwZGl4aUXS7VjQIVJ
+         tRs3iIveZHB7gshWu+0g4XxKFRjCekNdSaW1A=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261727; x=1797866527;
+        d=1e100.net; s=20260707; t=1797261731; x=1797866531;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=rBF4JdQBm9O1fRd/84WIHYXP0AmD09YdtkafB6/e/Lw=;
-        b=i/+u9RMuoWTgQ1wgVSiOmLQZXyoykWXXnoS2GzJm0Z4UVTEgNIRf4s/x3k6VvtdOj1
-         MeouHH6u7NXp5PJ81q2rx+B2Es8SgVkp6DQ2MBsbWjqrIo5bEiEaNemL2Exj+V7J61Px
-         tdZDhVaxhbkSuHfn1XZZvalqJO0TAOlF2QiChxFW22vjoJd9Sxz57PEhRKl6ht9WGSM3
-         uEmEL2+3mmohmMyGtPrukET1bOuPTqHYxGLZ2R3/Hp0/mEedI8ECQfiyIEAvqiK/1Ir2
-         y/d+S/KpVy/6tJ/z7Csrfu1iGyvDYHU2E+QxkDe+IgiryIlRH6VVaiA4uAoEIr9OJFGN
-         D/1w==
-X-Gm-Message-State: APuU4Z9hloPPGNGXr959JSUNbeXEfxFWt3VgnhIu8Qoipi5I7+BHowWY
-	miZ+mwFxZq/PWZfK1APVJteRyIjVxcOGoxV3jrJuhYcwz3jXKNedeeiFMrWCwKnHSuHeu5EmBZV
-	6BY7cD+k=
-X-Gm-Gg: AZFdTZexA7KrOKlqVm+KVauL4bALWCTECZ5ebkubAqe18wr76UvAMuAv4QI6PyPQomk
-	zNVvrrkHo1pgFnCKQl6YFxASuYYmACefy8dE4ZasKDJVT47i/dn+NY5OGVJG/TI+mlf845rE98z
-	E44OZB9U3FtE5TJvZcCWFSU3nAj29iGwWF4dHYuAOt7TXFf7LytZzDjT8UDFkw9yGO5fyN0rUX8
-	mgUnbMn7svGFpPLvFi8BfF1ZxbC9A//4CIWaBGNEmCAXD4dt8Q66HxYx3wGm7v97gMMapxH/4R6
-	e9f2jTUhfyW2PRcylg+iPY7r9TQ/6vglsyd8cYnRcvM5nlghRKAPJQ9pQWNYt2jnxWEAV3QzB7s
-	Rf7oj90P0iKazguN06br/o+cbMIVI0IWg0kZqkQcFr6bZJf6889HKRzfpDyB3NCylde8SXspr5i
-	aLwmI8wSw4RGEeu7T7mxhLa2FiQXZ9dWlayjY0u56rKsE/Z0T1A+jko3KGWBN3XXHKbwIF0sq5Z
-	3pm76qVSsVnqTpEJqlSizsj3Y4t0wszd3VzqIFLTCV5LEekkuylZXuHIdCWjmF1NnJgUp789l28
-	GVLoaR9Ij40/RgSSGe0uIU4NBEXdX4uMk+gFglyQ+eReOcAS96ZhyNep
-X-Received: by 2002:a05:600c:c172:b0:4bd:8156:d080 with SMTP id 5b1f17b1804b1-4bd8156d39fmr65128095e9.7.1797261726665;
-        Mon, 14 Dec 2026 07:22:06 -0800 (PST)
+        bh=peW+o/jOxgL35eABrdJwzJzqM4uBwlL3YUSYBsWAuhE=;
+        b=auBr5a+fpYE2823Fx5rQjkxcXjwstUD1mB4wYfvfpKlUce1lXvaQO2IfVsBO8Cwc8B
+         a5vvl1K/2677ot3TKUzcKQLjqD144z+YqQpSv7ULsaPa/ZOe6OQd1O5MVPYRQEB4/5Jv
+         E9FBlYFzUoUfIb2Q+q+ifMVYcZoTsTLz9AZ8YLYHEJTaX6thDZ+pLb44j0QsxIl3h904
+         muGzEHY4Pdu+i5ZxHTS484QzphyMBVpxaRa6lrtmbewuwVma1yrHzHCf8DFXqRRaqTgr
+         0bkr9cnd6CF0OUI4rZ3k2SRZ9nZ24rftyaTgWuEtPJ6H7ptDM1wq5VcM032S9EUkPJMb
+         qwpg==
+X-Gm-Message-State: APuU4Z8xpKnTjTp/cCyH19r4c2SIvsmUKbqf7bZwtLhYbIL/sZB9Holi
+	yOdZB54Ral1EkB6qQmV0EfuddmwcDOP81W5s5f2BhtP8NP/103ZR1G7fxgKqc3l4rIYhyl4FtPe
+	PGmuCr/E=
+X-Gm-Gg: AZFdTZcFgvilciWz6GNsFYcamIpllAT99fuUOKD1RvuSgdcx9lGA/1qZHV6l0Q6FRF8
+	CSRka/k1aG3GIFxHJrlb4y35bsS8eXbYS+wBXfTWRW+MoDLmAt3aODumZeHYmGrFhJ2kvlfIBvH
+	ZsOvA62alnIxwuzC9t+bZaTGxbIBlZesh1IkSc3LgmmPPv1+5WGxlSs+cFFUUcf6UB/rYYDViey
+	3I7Be94gDIgdJXc3e7M05giRPhzEVovd444bCLxw0+IdXr4SQTNBRIZI4rHufKvbMEeiwHTSHpp
+	i58ualPJ/i9TV4O9ATlS2/s0QYftm5HjHdQRcTyFtj7YLlBHc/7a3Q7J3OVoiRjHFfTQeOg/mS1
+	9uXt5IKEiE2OfQmyTMT8B6sW1niBsS6Arsb3R3H9D4Npykn1aU+jxIebugeks5xGx5ZQh0X3PM5
+	0dFRGS7BxDt4mC6baq8Q2jmBEAvg26urAd2hWbNi3JuNLSgjoojLfVA/xKJvS9ONd741BxVthqL
+	gH9IcE6qlbA5xa1EWKMu5sZE+0HKHvFyCh7bRxuDvWUc9pATxjGQzQ8ZEtx+LKVHQgDXDA8zldF
+	excZd/ojzuk9zKVW4sJRSRQ8siCw2Dui5RElkHPD3d71ESfu/VbqGgAl
+X-Received: by 2002:a05:600c:a108:b0:4bc:38f2:7019 with SMTP id 5b1f17b1804b1-4bc38f27146mr87190695e9.3.1797261730862;
+        Mon, 14 Dec 2026 07:22:10 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:3156:10ef:b35:2278])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.04
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.10
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:22:05 -0800 (PST)
+        Mon, 14 Dec 2026 07:22:10 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 06/26] testimage/testsdk: Use getBool() for TESTIMAGE_AUTO and QEMU_USE_KVM
-Date: Mon, 14 Dec 2026 15:21:37 +0000
-Message-ID: <20261214152157.592491-6-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 10/26] ccache: Use getBool() for CCACHE_DISABLE
+Date: Mon, 14 Dec 2026 15:21:41 +0000
+Message-ID: <20261214152157.592491-10-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
 References: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:22:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252818
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:22:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252822
 Content-Type: text/plain; charset="utf-8"
 
-Convert to use boolean values and getBool as the access mechanism.
+Convert to use a boolean value and getBool as the access mechanism.
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta/classes-recipe/testimage.bbclass                | 12 ++++++------
- meta/classes-recipe/testsdk.bbclass                  |  2 +-
- .../fragments/yocto-autobuilder/autobuilder.conf     |  2 +-
- meta/conf/templates/default/local.conf.sample        |  2 +-
- meta/lib/oeqa/selftest/cases/barebox.py              |  2 +-
- meta/lib/oeqa/selftest/cases/sdk.py                  |  2 +-
- meta/lib/oeqa/selftest/cases/uboot.py                |  4 ++--
- meta/lib/oeqa/selftest/cases/uki.py                  |  4 ++--
- meta/lib/oeqa/selftest/cases/wic.py                  |  2 +-
- meta/lib/oeqa/targetcontrol.py                       |  2 +-
- 10 files changed, 17 insertions(+), 17 deletions(-)
+ meta/classes-recipe/goarch.bbclass                           | 2 +-
+ meta/classes-recipe/kernel-yocto-rust.bbclass                | 2 +-
+ meta/classes/ccache.bbclass                                  | 4 ++--
+ meta/recipes-devtools/go/go-cross.inc                        | 2 +-
+ meta/recipes-graphics/piglit/piglit_git.bb                   | 2 +-
+ meta/recipes-kernel/lttng/babeltrace2_2.1.2.bb               | 2 +-
+ meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb | 2 +-
+ meta/recipes-sato/webkit/webkitgtk_2.54.4.bb                 | 2 +-
+ 8 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/meta/classes-recipe/testimage.bbclass b/meta/classes-recipe/testimage.bbclass
-index 35eadef1f6d..95f7bab9fba 100644
---- a/meta/classes-recipe/testimage.bbclass
-+++ b/meta/classes-recipe/testimage.bbclass
-@@ -14,9 +14,9 @@ inherit image-artifact-names
- # - then bitbake core-image-sato -c testimage. That will run a standard suite of tests.
- #
- # The tests can be run automatically each time an image is built if you set
--# TESTIMAGE_AUTO = "1"
-+# TESTIMAGE_AUTO = True
+diff --git a/meta/classes-recipe/goarch.bbclass b/meta/classes-recipe/goarch.bbclass
+index 0e9ef3a6ec6..b384d0948ff 100644
+--- a/meta/classes-recipe/goarch.bbclass
++++ b/meta/classes-recipe/goarch.bbclass
+@@ -68,7 +68,7 @@ SECURITY_NOPIE_CFLAGS ??= ""
  
--TESTIMAGE_AUTO ??= "0"
-+TESTIMAGE_AUTO ??= False
+ # go can't be built with ccache:
+ # gcc: fatal error: no input files
+-CCACHE_DISABLE ?= "1"
++CCACHE_DISABLE ?= True
  
- # Skip the default initramfs image in auto
- TESTIMAGE_AUTO_SKIP_IMAGES ??= "${INITRAMFS_IMAGE}"
-@@ -55,7 +55,7 @@ TESTIMAGE_FAILED_QA_ARTIFACTS += "${@bb.utils.contains('DISTRO_FEATURES', 'ptest
- # TEST_OVERALL_TIMEOUT can be used to set the maximum time in seconds the tests will be allowed to run (defaults to no limit).
- # TEST_QEMUPARAMS can be used to pass extra parameters to qemu, e.g. "-m 1024" for setting the amount of ram to 1 GB.
- # TEST_RUNQEMUPARAMS can be used to pass extra parameters to runqemu, e.g. "gl" to enable OpenGL acceleration.
--# QEMU_USE_KVM can be set to "" to disable the use of kvm (by default it is enabled if target_arch == build_arch or both of them are x86 archs)
-+# QEMU_USE_KVM can be set to False to disable the use of kvm (by default it is enabled if target_arch == build_arch or both of them are x86 archs)
- 
- # TESTIMAGE_BOOT_PATTERNS can be used to override certain patterns used to communicate with the target when booting,
- # if a pattern is not specifically present on this variable a default will be used when booting the target.
-@@ -97,7 +97,7 @@ TEST_SUITES ?= "${DEFAULT_TEST_SUITES}"
- 
- RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
- 
--QEMU_USE_KVM ?= "1"
-+QEMU_USE_KVM ?= True
- TEST_QEMUBOOT_TIMEOUT ?= "1000"
- TEST_OVERALL_TIMEOUT ?= ""
- TEST_TARGET ?= "qemu"
-@@ -290,7 +290,7 @@ def testimage_main(d):
-     boottime = int(d.getVar("TEST_QEMUBOOT_TIMEOUT"))
- 
-     # Get use_kvm
--    kvm = oe.qemu.qemu_use_kvm(d.getVar('QEMU_USE_KVM'), d.getVar('TARGET_ARCH'))
-+    kvm = oe.qemu.qemu_use_kvm(d.getBool('QEMU_USE_KVM'), d.getVar('TARGET_ARCH'))
- 
-     # Get OVMF
-     ovmf = d.getVar("QEMU_USE_OVMF")
-@@ -525,7 +525,7 @@ def package_extraction(d, test_suites):
- testimage_main[vardepsexclude] += "BB_ORIGENV DATETIME"
+ def go_map_arch(a, d):
+     arch = oe.go.map_arch(a)
+diff --git a/meta/classes-recipe/kernel-yocto-rust.bbclass b/meta/classes-recipe/kernel-yocto-rust.bbclass
+index c7dc01ba1c7..24fd7a2214a 100644
+--- a/meta/classes-recipe/kernel-yocto-rust.bbclass
++++ b/meta/classes-recipe/kernel-yocto-rust.bbclass
+@@ -24,7 +24,7 @@ do_kernel_configme:append () {
+ # Quick summary: There are 2 issues: $HOSTCC is not escaped and rustc expect a path (and not a command)
+ # More details in: https://lists.openembedded.org/g/openembedded-core/message/229336
+ # Disable ccache for kernel build if kernel rust support is enabled to workaround this.
+-CCACHE_DISABLE ?= "1"
++CCACHE_DISABLE ?= True
  
  python () {
--    if oe.types.boolean(d.getVar("TESTIMAGE_AUTO") or "False") and \
-+    if d.getBool("TESTIMAGE_AUTO") and \
-       d.getVar("PN") not in d.getVar("TESTIMAGE_AUTO_SKIP_IMAGES").split():
-         bb.build.addtask("testimage", "do_build", "do_image_complete", d)
- }
-diff --git a/meta/classes-recipe/testsdk.bbclass b/meta/classes-recipe/testsdk.bbclass
-index 3cecdf63dab..0f3bf3b4cb8 100644
---- a/meta/classes-recipe/testsdk.bbclass
-+++ b/meta/classes-recipe/testsdk.bbclass
-@@ -52,7 +52,7 @@ do_testsdkext[nostamp] = "1"
- do_testsdkext[network] = "1"
- 
- python () {
--    if oe.types.boolean(d.getVar("TESTIMAGE_AUTO") or "False"):
-+    if d.getBool("TESTIMAGE_AUTO"):
-         bb.build.addtask("testsdk", None, "do_populate_sdk", d)
-         bb.build.addtask("testsdkext", None, "do_populate_sdk_ext", d)
- }
-diff --git a/meta/conf/fragments/yocto-autobuilder/autobuilder.conf b/meta/conf/fragments/yocto-autobuilder/autobuilder.conf
-index 1f16c87d98a..73ae20ab45e 100644
---- a/meta/conf/fragments/yocto-autobuilder/autobuilder.conf
-+++ b/meta/conf/fragments/yocto-autobuilder/autobuilder.conf
-@@ -1,7 +1,7 @@
- BB_CONF_FRAGMENT_SUMMARY = "Set default variables for Yocto Project Autobuilder builds"
- BB_CONF_FRAGMENT_DESCRIPTION = "Default variables for Yocto Project Autobuilder builds"
- 
--QEMU_USE_KVM ?= 'True'
-+QEMU_USE_KVM ?= True
- INHERIT += 'report-error'
- PREMIRRORS = ''
- BB_GENERATE_MIRROR_TARBALLS = '1'
-diff --git a/meta/conf/templates/default/local.conf.sample b/meta/conf/templates/default/local.conf.sample
-index a4178edff11..0e903e42ec8 100644
---- a/meta/conf/templates/default/local.conf.sample
-+++ b/meta/conf/templates/default/local.conf.sample
-@@ -145,7 +145,7 @@ USER_CLASSES ?= "buildstats"
- # run tests against any SDK that are built. To enable this uncomment these lines.
- # See meta/classes-recipe/test{image,sdk}.bbclass for further details.
- #IMAGE_CLASSES += "testimage testsdk"
--#TESTIMAGE_AUTO:qemuall = "1"
-+#TESTIMAGE_AUTO:qemuall = True
- 
+     if d.getVar('TARGET_ARCH') == 'riscv64' and d.getVar('TOOLCHAIN') != 'clang':
+diff --git a/meta/classes/ccache.bbclass b/meta/classes/ccache.bbclass
+index f6bd972ff42..c8e866e1889 100644
+--- a/meta/classes/ccache.bbclass
++++ b/meta/classes/ccache.bbclass
+@@ -12,7 +12,7 @@
  #
- # Interactive shell configuration
-diff --git a/meta/lib/oeqa/selftest/cases/barebox.py b/meta/lib/oeqa/selftest/cases/barebox.py
-index 3f8f232432d..a209d28e4ad 100644
---- a/meta/lib/oeqa/selftest/cases/barebox.py
-+++ b/meta/lib/oeqa/selftest/cases/barebox.py
-@@ -29,7 +29,7 @@ class BareboxTest(OESelftestTestCase):
-         self.write_config("""
- QB_DEFAULT_KERNEL = "barebox-dt-2nd.img"
- PREFERRED_PROVIDER_virtual/bootloader = "barebox"
--QEMU_USE_KVM = "False"
-+QEMU_USE_KVM = False
- """)
+ # - Disable ccache for a recipe
+ #   Add the following line to the recipe if it can't be built with ccache:
+-#   CCACHE_DISABLE = "1"
++#   CCACHE_DISABLE = True
+ #
+ # - Share ccache files between different builds
+ #   Set CCACHE_TOP_DIR to a shared dir
+@@ -51,7 +51,7 @@ python() {
+     Enable ccache for the recipe
+     """
+     pn = d.getVar('PN')
+-    if (not bb.utils.to_boolean(d.getVar('CCACHE_DISABLE')) and
++    if (not d.getBool('CCACHE_DISABLE') and
+         ("ccache" in d.getVar("HOSTTOOLS").split() or
+         pn in d.getVar('CCACHE_NATIVE_RECIPES_ALLOWED') or
+         not bb.data.inherits_class("native", d))):
+diff --git a/meta/recipes-devtools/go/go-cross.inc b/meta/recipes-devtools/go/go-cross.inc
+index ebee2e53cde..09260a43e2c 100644
+--- a/meta/recipes-devtools/go/go-cross.inc
++++ b/meta/recipes-devtools/go/go-cross.inc
+@@ -5,7 +5,7 @@ DEPENDS = "go-native"
  
-         bitbake("virtual/bootloader core-image-minimal")
-diff --git a/meta/lib/oeqa/selftest/cases/sdk.py b/meta/lib/oeqa/selftest/cases/sdk.py
-index ec1690e1277..61c9acb38c9 100644
---- a/meta/lib/oeqa/selftest/cases/sdk.py
-+++ b/meta/lib/oeqa/selftest/cases/sdk.py
-@@ -94,7 +94,7 @@ IMAGE_INSTALL:append = " selftest-hello"
+ PN = "go-cross-${TUNE_PKGARCH}"
  
-         image = "core-image-minimal"
+-CCACHE_DISABLE = "1"
++CCACHE_DISABLE = True
  
--        self.write_config('QEMU_USE_KVM = "1"')
-+        self.write_config('QEMU_USE_KVM = True')
+ export GOCACHE = "${B}/.cache"
+ CC = "${@d.getVar('BUILD_CC').strip()}"
+diff --git a/meta/recipes-graphics/piglit/piglit_git.bb b/meta/recipes-graphics/piglit/piglit_git.bb
+index 539eb7b5a9a..8ed812a9649 100644
+--- a/meta/recipes-graphics/piglit/piglit_git.bb
++++ b/meta/recipes-graphics/piglit/piglit_git.bb
+@@ -72,4 +72,4 @@ INSANE_SKIP:${PN} += "dev-so already-stripped"
+ SYSROOT_DIRS:remove = "${libdir}"
  
-         # generate image and SDK
-         bitbake(f"{image}")
-diff --git a/meta/lib/oeqa/selftest/cases/uboot.py b/meta/lib/oeqa/selftest/cases/uboot.py
-index 556b1277330..cea76eab90b 100644
---- a/meta/lib/oeqa/selftest/cases/uboot.py
-+++ b/meta/lib/oeqa/selftest/cases/uboot.py
-@@ -34,7 +34,7 @@ class UBootTest(OESelftestTestCase):
-         self.write_config("""
- QB_DEFAULT_BIOS = "u-boot.bin"
- PREFERRED_PROVIDER_virtual/bootloader = "u-boot"
--QEMU_USE_KVM = "False"
-+QEMU_USE_KVM = False
- """)
-         bitbake("virtual/bootloader core-image-minimal")
+ # Can't be built with ccache
+-CCACHE_DISABLE = "1"
++CCACHE_DISABLE = True
+diff --git a/meta/recipes-kernel/lttng/babeltrace2_2.1.2.bb b/meta/recipes-kernel/lttng/babeltrace2_2.1.2.bb
+index dcababa8ac3..1d7d581729c 100644
+--- a/meta/recipes-kernel/lttng/babeltrace2_2.1.2.bb
++++ b/meta/recipes-kernel/lttng/babeltrace2_2.1.2.bb
+@@ -26,7 +26,7 @@ inherit autotools pkgconfig ptest setuptools3-base upstream-stable-release-point
  
-@@ -64,7 +64,7 @@ QEMU_USE_KVM = "False"
-         self.assertEqual(host_arch, build_arch, 'HOST_ARCH %s and BUILD_ARCH %s must match for KVM' % (host_arch, build_arch))
+ EXTRA_OECONF = "--disable-debug-info --disable-Werror --enable-python-plugins --enable-python-bindings"
  
-         self.write_config("""
--QEMU_USE_KVM = "1"
-+QEMU_USE_KVM = True
+-CCACHE_DISABLE = "1"
++CCACHE_DISABLE = True
  
- # Using u-boot in EFI mode, need ESP partition for grub/systemd-boot/kernel etc
- IMAGE_FSTYPES:pn-core-image-minimal:append = " wic"
-diff --git a/meta/lib/oeqa/selftest/cases/uki.py b/meta/lib/oeqa/selftest/cases/uki.py
-index 47ca26a9489..ae48e18ea22 100644
---- a/meta/lib/oeqa/selftest/cases/uki.py
-+++ b/meta/lib/oeqa/selftest/cases/uki.py
-@@ -48,7 +48,7 @@ QB_DEFAULT_KERNEL = "none"
- UKI_CMDLINE = "rootwait root=LABEL=root console=${KERNEL_CONSOLE}"
+ export DISTSETUPOPTS = " --install-lib=${PYTHON_SITEPACKAGES_DIR}"
  
- # disable kvm, breaks boot
--QEMU_USE_KVM = ""
-+QEMU_USE_KVM = False
+diff --git a/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb b/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb
+index 18768c1ec4a..98c72a72c60 100644
+--- a/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb
++++ b/meta/recipes-kernel/make-mod-scripts/make-mod-scripts_1.0.bb
+@@ -45,7 +45,7 @@ do_configure() {
+ # Quick summary: There are 2 issues: $HOSTCC is not escaped and rustc expect a path (and not a command)
+ # More details in: https://lists.openembedded.org/g/openembedded-core/message/229336
+ # Disable ccache for kernel build if kernel rust support is enabled to workaround this
+-CCACHE_DISABLE ?= "${@bb.utils.contains('KERNEL_FEATURES', 'rust', "1", "0", d)}"
++CCACHE_DISABLE ?= "${@bb.utils.contains('KERNEL_FEATURES', 'rust', "True", "False", d)}"
  
- IMAGE_CLASSES:remove = 'testimage'
- """ % (image))
-@@ -110,7 +110,7 @@ UKI_CMDLINE = "rootwait root=LABEL=root console=${KERNEL_CONSOLE}"
- UKI_DEVICETREE = ""
+ #Fixes buildpath issues when compiling rust-out-of-tree module
+ RUST_DEBUG_REMAP ?= "--remap-path-prefix=${TMPDIR}/work-shared=${TARGET_DBGSRC_DIR} \
+diff --git a/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb b/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
+index adc6476fb06..ef1d293fd34 100644
+--- a/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
++++ b/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
+@@ -162,7 +162,7 @@ GI_DATA_ENABLED:libc-musl:armv7a = False
+ GI_DATA_ENABLED:libc-musl:armv7ve = False
  
- # disable kvm, breaks boot
--QEMU_USE_KVM = ""
-+QEMU_USE_KVM = False
+ # Can't be built with ccache
+-CCACHE_DISABLE = "1"
++CCACHE_DISABLE = True
  
- IMAGE_CLASSES:remove = 'testimage'
- """
-diff --git a/meta/lib/oeqa/selftest/cases/wic.py b/meta/lib/oeqa/selftest/cases/wic.py
-index 1ce3255407e..b29b8a2d27c 100644
---- a/meta/lib/oeqa/selftest/cases/wic.py
-+++ b/meta/lib/oeqa/selftest/cases/wic.py
-@@ -1681,7 +1681,7 @@ QB_DEFAULT_BIOS = "u-boot.bin"
- QB_DRIVE_TYPE = "/dev/vd"
- 
- # disable kvm, breaks boot
--QEMU_USE_KVM = ""
-+QEMU_USE_KVM = False
- 
- IMAGE_CLASSES:remove = 'testimage'
- """
-diff --git a/meta/lib/oeqa/targetcontrol.py b/meta/lib/oeqa/targetcontrol.py
-index 6510f9fcd08..6e3fa6003ce 100644
---- a/meta/lib/oeqa/targetcontrol.py
-+++ b/meta/lib/oeqa/targetcontrol.py
-@@ -108,7 +108,7 @@ class QemuTarget(BaseTarget):
-         dump_dir = d.getVar("TESTIMAGE_DUMP_DIR")
-         if not dump_dir:
-             dump_dir = os.path.join(d.getVar('LOG_DIR'), 'runtime-hostdump')
--        use_kvm = oe.qemu.qemu_use_kvm(d.getVar('QEMU_USE_KVM'), d.getVar('TARGET_ARCH'))
-+        use_kvm = oe.qemu.qemu_use_kvm(d.getBool('QEMU_USE_KVM'), d.getVar('TARGET_ARCH'))
- 
-         # Log QemuRunner log output to a file
-         import oe.path
+ PACKAGE_PREPROCESS_FUNCS += "src_package_preprocess"
+ src_package_preprocess () {
