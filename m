@@ -1,197 +1,205 @@
 Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.7])
  by mx.groups.io with SMTP id smtpd.msgproc02-g2.74324.1797252661079391072
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 04:51:01 -0800
+ Mon, 14 Dec 2026 04:51:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=KYpsAqHS;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=TdlA4iBG;
  spf=pass (domain: est.tech, ip: 52.101.65.7, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KozbM8hFmTLkBZML3ybFBd3zb7X9/hOrKfNulkgt9jnjnRzwC+8NkyatILnUUUptsAxWogrMrIRtA1/K4HKvFG92r9xivaTYI0n3na3byP8tKkWK5xXvpstC2mZxOQ9JVhUhKVK8XrDBHnfVnqqQChyN7HMkH/SptNHURSDCxgUe3lbPnapxUuEX4EzdP8FHXBy9a0kEf2xHf/0mDvW8y5ZHdG/gcq9v2HkOzT7Vc9OhWcyLec4WKUxjUA9Lt/CRIdTqf+Ufb1xbe4rudAlkEpUqh1nGXSZ7HvlFpUmDPhSSkD7lU9vBlPBjL3RTbHhvHlI49V34tmkmvH3QNzufRA==
+ b=GAMXKB5jWuzUXRhHrWPjJwgXyvIoSOJ7ghCFuA6e5mG/eogmgIOeFRFZWP7Znw45gnMvkbIOKdHixKqjK+MyR6M9R6bWqYWtbtSOkhng2byrkGmiNr4h8+tvG5Nk8hQ9qTZXTlsZTfjWhizXGRvJ3My7f2Jys4pz6KjhDdpZfGU5TNzIxlrY5BBH38jOggkoMJKJv9ZIbhC6xm0TZvFQkwwttY1yKfD9ACRn8dgBSCd+h14Ko1DIpXAzehpuCG42VgIWIAu6Ct+oPJLLTSJUJSM4I49ajOobUwRxshAYQlgougZAHPIayKeSgANAi/UUn8ii8V3MyeUxTDW3M5HFrA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Amq46HSVg/MrqLM/UgxNhTS7pnxxEm7T+oXLY4wYFFs=;
- b=cQOyHD9lVOsyCd5qMgazFmWqzQSTAv20YNjNcRAdtigaamILU/0XIdeWKPG4MTIfYmhSDVlgnFILI7jKRO9+TQPC3zSKWcdFW6IdImpDjFtmpiLRhwoWiTSmMAjtsMMzU44UMO38kagL7tmDaIdNjbhFpxCoUBOvmqb41+BHXXHg5gIKHFBgpyDo3UfVq+QMBOm8Dqcuq9uXxw9jA6IulEIHBpgCLH9hnFgzTHJw1Ofi+Y0PZzyVKHNPd/TiH2fnUu6DgIDGxcfsiDl9ocMVJL+n9shU9icjMAsvYM3dDGlkW4/lgT8YSCPYXIKDyIys0xPtSnZeyaW7z+agVM0leA==
+ bh=tDy30FneYoeGvIbKmu0w4oFPVLShURy23bY25NPmRlU=;
+ b=P+JU5BJ74d3onElJ1o1Jg1V1Da1qrgEJqb66vSz4I5+m676agI60NNj44gzKLs3Vf9nBBFXNk7hnPxA2DlexkltY9wllThkCUulr8jsBn6kUwt5F8K0SgykIWt8AdXp+xLVzeOZyM77okiHX1eWDffLbi9SsoesoUt9t8oIw4JFijuzMi5s0W4JBUVh6OcdipY+V6cLClDboLVjLXUAZW1krSWU7yJuMairl9/s725K2mqzVk3XpiH5fkfvB0LELMPtzurXZaxTMGTXSdkd5c7kefCLkdHLTlXWXKHEZSBMLj6TKLI9mq3f9xXqYuZGL9jZ/PvuEJNy9OpVTI8DgPw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Amq46HSVg/MrqLM/UgxNhTS7pnxxEm7T+oXLY4wYFFs=;
- b=KYpsAqHSvO26qsfAJzAjCykADYf5VC/Y4BTjB3aoxMHyhD5+4wLwkU7X6yVedLPW39nv1E+mq4BGReG0FXwMYSUeyy81hU+S8QRyeddNXH1TBUCIJk3h5oxxSFSIrYcqHfZ30t9sczcgBWrMDrd6x2U/i8qNpssNpF2hllZ6DeXoUS1bcy2oIQocBLY/dTbM0f87z+45dW5JFZv5+LveU1WjHOJBkBT3YWYteR13m1smZSLuNL+uzsLXfl9Ymqwt6xbn8mzPHcnp0UEFePN4V6s9DsvjisFPBCYguQ0mKk5rR+G82z8uN5J2jsn4AUooIcetjg6R+kN/MPLQSTsTFg==
+ bh=tDy30FneYoeGvIbKmu0w4oFPVLShURy23bY25NPmRlU=;
+ b=TdlA4iBGAdXizgSMhXizqojQjUuKVVeWUQuh2Oh2R9QHGz7Ff2fgWvXxYl1iWc4MjMX77VXRvtK9iFPB1AjNPg9tIRqjYF2cFvgUCtH2BGdYvR17XY/wgqetpBJbYMYD7CLPd3/Eat3GhiqjmdY+Mf4TvcgUatxP/MGE8DXW0wpnD+7hZabi64IGVthYuA7rO7wHpkviLCGYIp5/HH+P8B5lbqb2q6s6MSBUgc6/ofgNC6h9Vmb9+r4QpxB2fTO+ECt2mDjAvWCxaNub2lrlbMuWmlK3Hz9dzDe4xoCRiRC4iwt7NFJ7cI2Mkr3uvsokZdC6G6jdF/dmLViXw/OFyg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
  by GV4P189MB3558.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 14 Dec 2026
- 12:50:56 +0000
+ 12:50:57 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 12:50:56 +0000
+ 12:50:57 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
 CC: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-Subject: [PATCH 17/29] e2fsprogs: drop remove.ldconfig.call.patch
-Date: Mon, 14 Dec 2026 13:49:07 +0100
-Message-ID: <20261214124919.96271-18-jaipaul.cheernam@est.tech>
+Subject: [PATCH 20/29] nettle: drop buildtest patch
+Date: Mon, 14 Dec 2026 13:49:10 +0100
+Message-ID: <20261214124919.96271-21-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261214124919.96271-1-jaipaul.cheernam@est.tech>
 References: <20261214124919.96271-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: LO4P265CA0323.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:390::11) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: LO4P123CA0028.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:151::15) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
 X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|GV4P189MB3558:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 58452771-aed0-4c7e-b45f-9c701852885c
-request-id: 09c8219c-5bcf-48b5-fb6c-08df59e0c450
-X-MS-Office365-Filtering-Correlation-Id: 09c8219c-5bcf-48b5-fb6c-08df59e0c450
+client-request-id: 8f00f46c-c21e-4ffd-b585-02745114517a
+request-id: 0805aa34-755e-48a4-51d8-08df59e0cae2
+X-MS-Office365-Filtering-Correlation-Id: 0805aa34-755e-48a4-51d8-08df59e0cae2
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|261009223027099003|6133799003|3023799007|18002099003|22082099003|261022075727099003|261028144727099003|261102123227099003|261021123027099003|261022115727099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: G8sqom3TuBrxg9xweRdOyd1f9N1CsOLd53e5SRonUiJqkjXs7FTBMOZFcpVk+v7gPx8NmdsJoNvaVpRkVTYs51rl61sL9MtDhsR4uxGZcPH4vML1Me9hxRuBybmTil06Hkpc0Xqs7CkPCj3+APKrmLcFyR9kmRWbJTRXlmd9btpsN9Ykk6oG0WObyHG4rwGGwT8ElCq+n/RY6f1qL9Kv7/CvsOHP7L5B5c95jCG1TyKRJcIpZCrohsGe3YQFnZJHyZzW6gbbXdrDA60F7cUtT3nP7FcIm9Cr6Egd4yGoiZhN3ukags7AEhtg/VrpqZT+6WeLUtPOHd8pDjzAuvrZs0zl5jAQsThX2BBBeyqCFhloqAUmCHinM6Jm1mgnGA393KW/TqGzkNR73Q4L+HhPM6i43JTjRiuRfGwzNzkukSGDo52pt0XXXvxJ6x4ZK0ZwJnfBdCQlS/Mhrpo+XNVMfJNCwMtylETn36VgMQUqnyFJ2Lp30r9hTHjgEx0x6BaN64joDt/LSGsjixnhocHFW3c1VXHbOny/eJwY6ysawPLYcActnj8sD5OeMQxMskSHjY4OUHF1nwBRfcxoyhGAWcTLFwo+UyvzPfoP9wFiyWhZNsWsXrKkVqmlycBuqtrS4t9pUCS1zFl4hJfFiDK+avSAgVf6nwwPg36C43fy8TE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021123027099003)(261022115727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|261009223027099003|18002099003|22082099003|261022075727099003|261028144727099003|261102123227099003|261021123027099003|261022115727099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: JuG4Dg9HzMS7RKc+OZVv0Y7QRULtg7I0+8XqyDhfjDBL97BTlmn2x52zNfGhOWtFN7rQ57pT/XmOLnXZ6hVueKGfvvvsl5DtIkAp/XJFU8PmqzLiCGtkBeYkxN1bsAz8zMlyrOSRQm6bd3/X3dZ4QdwCUQY6GvPCQODu4JyBWukxvTCNmE9ccAgH1/MiEv2uJI9S3rry0n1XCZHabu941TVCFYqMyoqD4wIup9pFUsjw3ePP1IW9pHrquw9j6LpExnSVWuVZ8V9+IZDiTIET76y1liNgmn15p6NX/IwONgnj4j6tvzMu/COIW90A7ZOS0U7vXrrSBuUEsXjOZk3sz8AI5X1xwO21LFDMom7YAOuT+YXCvcjkageGFkOsZrogX/pxY41xWkPLYbLiRy3PLErwiL5W2DSWWcJ73R/zKTCt0HKQwzHKkENfTtG8uQ/y0FK67P30HkyN7b8Yn7jQbC7iLoHVeKuZGQ4YqX5f74xSGn53uTOdU3d8X6sEeboH0PpskERTakzsvPyZAbJZ9tuqMrUhZ3XS6bXvFXtd8VM4NUiLdcny8ZXhUYjnkP1tylmzw9HbW+B/U143PX78ePS3LcuPxaxxBS7q3Nnxqd3DmUI9quGCKKlr42fdkIXvGYUnocRvi4QTzSErXe3czS+YH9Xbw9IbibT43iwpNTE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021123027099003)(261022115727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+mrD+QYhjmzqYhlXHkG/9Z8yvlLp27dLKDpSsKD8N+B3IUCoETNga8/furCq?=
- =?us-ascii?Q?m+xbF5gU+JsR1xgUX4L2wXvaZXpVHr8flkyEtRnWZhcVXkk+lV3P6iaD88Ab?=
- =?us-ascii?Q?OQHLfLSi8HvszSOm+Z8Hgpwu6iZQUkt5C1aAQuGE1lj+UeEGbnI7tRo4Cj3k?=
- =?us-ascii?Q?zsIOnpFUYiR0Y6zupE3SlwEy57JaTkdPm4wDvlI+pTBAA+hT0jp6iMrLtae7?=
- =?us-ascii?Q?1d95QjR9uxhP+JBfQjpYg6LEpc/uLxnGRSAF166KV0mGYouxyREH8oSeGw2M?=
- =?us-ascii?Q?t9t09dwM97OVMIFBXtigksTeQh/YKdDS7vuxR7YORMQQuXGCqCFOD6vWRlXt?=
- =?us-ascii?Q?4TgIQjVYiiJe5qHuXqguvfa3IGzmY88Pn3wPWQjL6urwPLrt4sdytPxJGgLM?=
- =?us-ascii?Q?eCC71zua+0uLR2nT+dwx6RJhnMQM8bVKCFSwQPubgTo04i80GKud/5qE6TyB?=
- =?us-ascii?Q?4Ol5GPKEF1WHRPqDAN5nWcxA49Wo+js5tZv6Obx+NI4bVhXfTFnqqN6WD4lb?=
- =?us-ascii?Q?LLeV/IbEhMo1zq4owKht/qK1+a2MRPWiNoQsDWhAUxQJ8vVV7G5hgZSqMqbo?=
- =?us-ascii?Q?uptSeaMCydl+sYV+uyA3mwAqFT+Ft358oHPH8DI5z2BSiRzqjnpj8Ktb2la8?=
- =?us-ascii?Q?xnXkT0xJzJ4F6M26e1oggkqbM1axo9CoIv41qDMM362v11Zd4pCnyKZOWgjt?=
- =?us-ascii?Q?s211hLG4+azH1NsQdRDEMmDI+LM0tE66RM3jy/3s9Jz7DQLz5+gkFYRah5wC?=
- =?us-ascii?Q?tcaYtlYsRfZKdhhGI1/m4IEXMuCNXkTNUWTHiO7kPwCXFsk0FhkgT5C/uaTv?=
- =?us-ascii?Q?W7WuaMzt04GMsxJomc1oskx7WqjtmvM9FmXYgqLVfv59RF92NhFMvKaumsPH?=
- =?us-ascii?Q?iyjT8RZEuzzsVVocPaDo0Wsm44NateplpdBPqg87LN4QuaIKQ17t6rJwuq1C?=
- =?us-ascii?Q?W4oAX/gmeEW+hiuHZx9NTCl8fref8kL303OgOmP3Yndj62JF2Ecceez1Vhou?=
- =?us-ascii?Q?vYSLS7gSOWQ6W5xq0YueU7ycuiVHVudblXLAQ9JAa2VrFYtj2V0s0OqrWjVf?=
- =?us-ascii?Q?zZI1So4+u4C4vBZYn1I9MbXsE0BSXcvx+7cIkOTAwGcPS4dcjQ59feq52WRO?=
- =?us-ascii?Q?YbqMN8GegC2kOwKd8A2y9twmz+zrNZjEOurIdg4UvdAxJx9KMumzkwGDJHtO?=
- =?us-ascii?Q?XJaF4OPLYCXkgWB5VbFHujxcuePe1ph8PqSLfarpXRhQfq87A0CzLgJghZoq?=
- =?us-ascii?Q?KCSTO6s0yxp1g8R/cJKRSVOLFIzJ+EwCoNBcJVMB1nEz6L3Rzp676IWk8brA?=
- =?us-ascii?Q?rzjC5Tw1P0lPqd42RxNqhIFFiAofb0MdF4dQw/qUlhcn+ZeE1RmxCpaVlpfo?=
- =?us-ascii?Q?g6OwtrWEqwQFsK0WHOkIjJsfSWMwsrxbvUJ4cGZ6UyIKM5YvzeduLLn0GV1L?=
- =?us-ascii?Q?4P5bioyqInofbFOSbmAqOCXSOB0F48SgRhpfFt5/KGYO3LSryuS03mClc5CL?=
- =?us-ascii?Q?bn66wl0rk9BUqHX2r21JlozhZx+i9JBpIkK2tnDofj00T13FzqOROn7ONdg8?=
- =?us-ascii?Q?rT+LRfSUA6EetzxCzK5Pk8yxrhdSbd6j+RhATmLsNYqbZBGnCZDcXrKuVcPb?=
- =?us-ascii?Q?LXsHPwwjdtcPUy1wH8z00QgafulBp6+C0dZa9eJWN4O2OpvE8X5uHwBozWYh?=
- =?us-ascii?Q?aCCwkAt8cBoe2jCQ5qtEKQTZAE9zrFyTFTcUnANOjYw2iYZGXRyeDvwUbD0f?=
- =?us-ascii?Q?yrpy+FMAHQ=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?AJfJuq0ru8/uHg0lj6y/2l5N2dlH/sx5ENsnOrqpgUkcBeP0fZE2Nepw1dfi?=
+ =?us-ascii?Q?J0QylCbLy0BJX/WQ6xlo15t9AAA1+tk0gEHaEsvwVL/RLmkGTO6sGN6jtoF/?=
+ =?us-ascii?Q?UpIDoM1VKhmx83xrvLrehIVMcx1lMffJlTD1p24Ct9glCOca/iH/QMPcCBDI?=
+ =?us-ascii?Q?gciWNj5jSKDOINLWRPO0TOblyMqOQA4i0UrNFR+qQrRgm9kddG4wDq1KSdME?=
+ =?us-ascii?Q?v1EkeOqksf1+bdx8MvoT9usdInix4gBiiZXDjxzOiM+EIFsz9uoAA9ieY1pU?=
+ =?us-ascii?Q?4JdF28/BUQZW+kYTb2XFtbUJTMrcga5gBEdxzKoHR0x7ZBPLe3zYmYry+Eqz?=
+ =?us-ascii?Q?TQOyex7Pjbq8cHEh45PM9m/lbG3hVZKHDJvaVOBeOh2vbhDIwj1EO6vmBXex?=
+ =?us-ascii?Q?d6VbO56oRqkZOzsL8gcwrYv4ygNleH3UzTjTfG26dg8HDMatruRMozXATGZT?=
+ =?us-ascii?Q?e8+KuuDHdo3002nfGIEpMXqRZmDe1bkwfbb/4rY2Od3+op402O5Kt0B9PEey?=
+ =?us-ascii?Q?9DzPW/WgyQyWWJtjYTBAjMad3iwQvgDjFWox1Rj7ctqvPkdgF/XCy/bXCbpG?=
+ =?us-ascii?Q?I83Oiu+qFtHscIA13/KlBmsTOkVHzoPD3aDAmumItrvvSgO4tLUWxs6M2njS?=
+ =?us-ascii?Q?qzZ4eUFLB0Ig9ReBdCa7eHIgNcOMzzsIXUZMJUCIKpzA76BmPW6q/knXGdUb?=
+ =?us-ascii?Q?ZCAM/TTVL9cnAKyGswupLm1d9/lwCrm7+3DQwLbPz5NnSBoRGldfyyVo/Uco?=
+ =?us-ascii?Q?Z9xBZ6p4cypHVp8hV9kQ1Svbe5VNelr5NxWyvB+IdVkRX52Oudpp+nJ54QdA?=
+ =?us-ascii?Q?tGFOJkoR59EswzjpJt+vuEUWbEkMBAsZyZzUWGVswijB75iZF93W0u+nwZDO?=
+ =?us-ascii?Q?kiZFOfJwvAoHOv8COlHAQkd1dZrsXpCnlD2bCLolUOqy6vyF1p6K0C9/XRvT?=
+ =?us-ascii?Q?2GegFrJjuKNm1nJ/nr1we8ICRZKSeggW2L3odvCAXd9olyzKMCBoK6fxmpOI?=
+ =?us-ascii?Q?iz3vk/PzL/fjWKkeZL7H3u+spRmQNUzC/Rxaf/NW+JUoJnpXc6G1NfdLvH10?=
+ =?us-ascii?Q?uEk1gTJu8bmVPBl4EPp5+54OuyQHoNxL+Ne8SrYDdvYECWPHV+cSdBR5Znby?=
+ =?us-ascii?Q?RR++LAK22BpBOaJizYuxvyuD0BGv5FsbsPBdPoU36vLM6GFiZFyuUdOBr5yz?=
+ =?us-ascii?Q?XUKt6NrPsrrXGC6JVdCyji4Tto3ZNkbt5az2DyCmKuRGhQUe80WoO4qudw66?=
+ =?us-ascii?Q?QyKtG2nAVU54+Chb66BtltFPtw5jr8/VMbWMhlsU0FupQTXsdfHi0LnPnytl?=
+ =?us-ascii?Q?1eooAw6EagM8wYrTiHi6O3tK/g2QxIg21/CN0lUowft69KmpSuor8V5wtrMT?=
+ =?us-ascii?Q?9r2TRxJNF2a1YR27XWULxad2dzGK5d2s+jDhfdvESPnCmbyhuWtZgaBxNao4?=
+ =?us-ascii?Q?s0bgvJ8iY9Gpteq5Y9jgW/9eN6E6Xbrfv7i/FY0VeXcZnPyVmEKHFkx8Znk2?=
+ =?us-ascii?Q?Bfq1iubHADvUcUoTMcOjWPNdDAkA544OGHNyOlGrJ4RDhSyySTp3LpUq5Gum?=
+ =?us-ascii?Q?jrYxDusLqHfKfeZmBm6RKgI10X4C2pSqCvGiihxSL3W9SZJ6JgaQOkAM7MfJ?=
+ =?us-ascii?Q?H7Zpntq2tivhEaLrh7/c/vX+fPQ4PzmhllnwBpXR5G0NjtocEeePEaVluGY1?=
+ =?us-ascii?Q?3Kj45kNJOPuRmNGb8rFhFdiMpc87j7oOMmB1EI/s3rpDZy5qhKt03PNQL1VH?=
+ =?us-ascii?Q?mhxKW1wVkw=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 09c8219c-5bcf-48b5-fb6c-08df59e0c450
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0805aa34-755e-48a4-51d8-08df59e0cae2
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:50:01.2619
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:50:12.3866
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GjZNJAFDb5Aelxp2zu/T8qzQQs1Kn/75EfcLQshMXd3N1U89Nwr33YfPaF4qyh8fw31YfP7JAds/8MI4z2I9RTgq74YBvA6mUiCrJDgWLPs=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 32BFaJJVzAVYwh76zUuCXVPqlD/z8ZSQvQJvIu5nUmduZnH54NkoiYvoCYVLrOG+XdvMwOlcDw1ZzCxlGC0fYr/wOrXGeIXyy5jK4H9f7fE=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4P189MB3558
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 12:51:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252783
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252784
 Content-Type: text/plain; charset="utf-8"
 
-The patch stops make install from running ldconfig on the build host.
-Set ac_cv_path_LDCONFIG=3D: instead, and append the native fsverity
-setting so it does not override it.
+Build TS_ALL with makefile-getvar instead of the patch's buildtest
+target.
 
-Built and verified  e2fsprogs and e2fsprogs-native.
+core-image-ptest-nettle: 115 passed, 15 skipped, 0 failed.
 
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- .../e2fsprogs/remove.ldconfig.call.patch      | 41 -------------------
- .../e2fsprogs/e2fsprogs_1.47.4.bb             |  7 ++--
- 2 files changed, 4 insertions(+), 44 deletions(-)
- delete mode 100644 meta/recipes-devtools/e2fsprogs/e2fsprogs/remove.ldconf=
-ig.call.patch
+ ...get-to-only-build-tests-not-run-them.patch | 49 -------------------
+ meta/recipes-support/nettle/nettle_4.0.bb     |  5 +-
+ 2 files changed, 3 insertions(+), 51 deletions(-)
+ delete mode 100644 meta/recipes-support/nettle/nettle/Add-target-to-only-b=
+uild-tests-not-run-them.patch
 
-diff --git a/meta/recipes-devtools/e2fsprogs/e2fsprogs/remove.ldconfig.call=
-.patch b/meta/recipes-devtools/e2fsprogs/e2fsprogs/remove.ldconfig.call.pat=
-ch
+diff --git a/meta/recipes-support/nettle/nettle/Add-target-to-only-build-te=
+sts-not-run-them.patch b/meta/recipes-support/nettle/nettle/Add-target-to-o=
+nly-build-tests-not-run-them.patch
 deleted file mode 100644
-index 307088d42b4..00000000000
---- a/meta/recipes-devtools/e2fsprogs/e2fsprogs/remove.ldconfig.call.patch
+index 7e1d26b125a..00000000000
+--- a/meta/recipes-support/nettle/nettle/Add-target-to-only-build-tests-not=
+-run-them.patch
 +++ /dev/null
-@@ -1,41 +0,0 @@
--From 972086935d6c7f6e603004fd7f94bd13a65f470c Mon Sep 17 00:00:00 2001
--From: Andrei Dinu <andrei.adrianx.dinu@intel.com>
--Date: Wed, 30 Jan 2013 15:22:04 +0200
--Subject: [PATCH] When /etc/ld.so.cache is writeable by user running bitbak=
-e
-- then it creates invalid cache (in my case libstdc++.so cannot be found af=
-ter
-- building zlib(-native) and I have to call touch */libstdc++.so &&
-- /sbin/ldconfig to fix it.
+@@ -1,49 +0,0 @@
+-From 232da891d3468acfeb80eaf6fa1fad9454242ed6 Mon Sep 17 00:00:00 2001
+-From: Trevor Gamblin <tgamblin@baylibre.com>
+-Date: Fri, 2 Aug 2024 09:48:43 -0400
+-Subject: [PATCH] Makefile.in: Add target to only build tests (not run them=
+)
 -
--So remove ldconfig call from make install-libs
+-Not sending upstream as this is only a start of a solution to
+-installable tests: It's useful for us already as is.
 -
--Patch authored by Martin Jansa.
+-Upstream-Status: Inappropriate [not a complete solution]
 -
--Upstream-Status: Inappropriate [disable feature]
+-Signed-off-by: Jussi Kukkonen <jussi.kukkonen@intel.com>
+-Refactored for 3.4
+-Signed-off-by: Armin Kuster <akuster@mvista.com>
 -
--Signed-off-by: Scott Garman <scott.a.garman@intel.com>
--Signed-off-by: Andrei Dinu <andrei.adrianx.dinu@intel.com>
+-Refactor for 3.10, including turning it into an mbox for easier use.
+-
+-Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
 ----
-- lib/Makefile.elf-lib | 3 ---
-- 1 file changed, 3 deletions(-)
+- Makefile.in           | 3 +++
+- testsuite/Makefile.in | 2 ++
+- 2 files changed, 5 insertions(+)
 -
--diff --git a/lib/Makefile.elf-lib b/lib/Makefile.elf-lib
--index f850f3dd..cc1e6a70 100644
----- a/lib/Makefile.elf-lib
--+++ b/lib/Makefile.elf-lib
--@@ -50,8 +50,6 @@ install-shlibs install:: $(ELF_LIB) installdirs-elf-lib =
-$(DEP_INSTALL_SYMLINK)
-- 	$(E) "	SYMLINK $(libdir)/$(ELF_IMAGE).so"
-- 	$(Q) $(INSTALL_SYMLINK) $(ELF_INSTALL_DIR)/$(ELF_SONAME) \
-- 		$(libdir)/$(ELF_IMAGE).so $(DESTDIR)
---	$(E) "	LDCONFIG"
---	$(Q) -$(LDCONFIG)
+-diff --git a/Makefile.in b/Makefile.in
+-index 9399985..4d4046e 100644
+---- a/Makefile.in
+-+++ b/Makefile.in
+-@@ -56,6 +56,9 @@ clean distclean mostlyclean maintainer-clean tags:
+- 	  echo "Making $@ in $$d" ; (cd $$d && $(MAKE) $@); done
+- 	$(MAKE) $@-here
 -=20
-- install-strip: install
-- 	$(E) "	STRIP-LIB $(ELF_INSTALL_DIR)/$(ELF_LIB)"
--@@ -67,7 +65,6 @@ uninstall-shlibs uninstall::
-- 	$(RM) -f $(DESTDIR)$(ELF_INSTALL_DIR)/$(ELF_LIB) \
-- 		$(DESTDIR)$(ELF_INSTALL_DIR)/$(ELF_SONAME) \
-- 		$(DESTDIR)$(libdir)/$(ELF_IMAGE).so
---	-$(LDCONFIG)
+-+buildtest:
+-+	echo "Making $@ in testsuite" ; (cd testsuite && $(MAKE) $@)
+-+
+- check-here:
+- 	true
 -=20
-- clean::
-- 	$(RM) -rf elfshared
-diff --git a/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.4.bb b/meta/rec=
-ipes-devtools/e2fsprogs/e2fsprogs_1.47.4.bb
-index 2850196e6c5..f9aad7002b1 100644
---- a/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.4.bb
-+++ b/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.4.bb
-@@ -1,7 +1,6 @@
- require e2fsprogs.inc
+-diff --git a/testsuite/Makefile.in b/testsuite/Makefile.in
+-index b2f0518..c93b9b6 100644
+---- a/testsuite/Makefile.in
+-+++ b/testsuite/Makefile.in
+-@@ -144,6 +144,8 @@ $(TARGETS) $(EXTRA_TARGETS): testutils.$(OBJEXT) ../no=
+n-nettle.$(OBJEXT) \
+- # data.
+- VALGRIND =3D valgrind --error-exitcode=3D1 --leak-check=3Dfull --show-rea=
+chable=3Dyes @IF_ASM@ --partial-loads-ok=3Dyes
+-=20
+-+buildtest: $(TS_ALL)
+-+
+- check: $(TS_ALL) $(TS_ALL:sc-%=3D%)
+- 	TEST_SHLIB_DIR=3D"$(TEST_SHLIB_DIR)" \
+- 	  srcdir=3D"$(srcdir)" \
+diff --git a/meta/recipes-support/nettle/nettle_4.0.bb b/meta/recipes-suppo=
+rt/nettle/nettle_4.0.bb
+index 374433b9764..1b5bb181618 100644
+--- a/meta/recipes-support/nettle/nettle_4.0.bb
++++ b/meta/recipes-support/nettle/nettle_4.0.bb
+@@ -16,7 +16,6 @@ LIC_FILES_CHKSUM =3D "file://COPYING.LESSERv3;md5=3D30002=
+08d539ec061b899bce1d9ce9404
+ DEPENDS +=3D "gmp"
 =20
--SRC_URI +=3D "file://remove.ldconfig.call.patch \
--           file://run-ptest \
-+SRC_URI +=3D "file://run-ptest \
-            file://ptest.patch \
-            file://0001-lib-Fix-parallel-library-build-ordering.patch \
+ SRC_URI =3D "${GNU_MIRROR}/${BPN}/${BP}.tar.gz \
+-           file://Add-target-to-only-build-tests-not-run-them.patch \
+            file://run-ptest \
+            file://check-header-files-of-openssl-only-if-enable_.patch \
             "
-@@ -24,8 +23,10 @@ CFLAGS:append:riscv32 =3D " -D_FILE_OFFSET_BITS=3D64"
- PACKAGECONFIG ??=3D ""
- PACKAGECONFIG[fuse] =3D '--enable-fuse2fs,--disable-fuse2fs,fuse'
+@@ -33,7 +32,9 @@ EXTRA_OECONF:append:armv7a =3D "${@bb.utils.contains("TUN=
+E_FEATURES","neon",""," -
+ EXTRA_OECONF:append:armv7ve =3D "${@bb.utils.contains("TUNE_FEATURES","neo=
+n",""," --disable-arm-neon --disable-fat",d)}"
 =20
-+# Don't run ldconfig from make install, whether or not the build host has =
-it
-+CACHED_CONFIGUREVARS +=3D "ac_cv_path_LDCONFIG=3D:"
- # Fix e2fsprogs-native do_compile error with old kernel such as 5.10
--CACHED_CONFIGUREVARS:class-native =3D "ac_cv_header_linux_fsverity_h=3Dno"
-+CACHED_CONFIGUREVARS:append:class-native =3D " ac_cv_header_linux_fsverity=
-_h=3Dno"
+ do_compile_ptest() {
+-        oe_runmake buildtest
++        # testsuite/Makefile includes ../config.make, so it must be read f=
+rom
++        # inside the testsuite directory
++        oe_runmake -C testsuite $(cd ${B}/testsuite && makefile-getvar Mak=
+efile TS_ALL)
+ }
 =20
- # make locale rules sometimes fire, sometimes don't as git doesn't preserv=
-e
- # file mktime. Touch the files introducing non-determinism to the build
+ do_install:append() {
