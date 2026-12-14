@@ -1,165 +1,149 @@
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.63])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.75353.1797256165574728600
+Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.75416.1797256185661581826
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 05:49:25 -0800
+ Mon, 14 Dec 2026 05:49:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=Dnug5esQ;
- spf=pass (domain: est.tech, ip: 52.101.84.63, mailfrom: david.nystrom@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=odZSn+PP;
+ spf=pass (domain: est.tech, ip: 40.107.130.54, mailfrom: david.nystrom@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ILwy3RlzOH3LEy9w7lzLx3+0rXWUTFYsts2ae0m2URznZ7NzpPBEXDYFFewFVvD5jnOcqdEQ4q6FLBiGZE7N6AQDsUf7A3hT7Bj4piZudhHNqiiMIyDEVZgSgxPFxuTDxQM94yI8TU0Gsejp+5xEZEciZaJSeDrkq31Tz23gEygquU+laVwndT/iVwYikWlK771vEwASM11BMmUHCUbxTRt7oBpdu/74PlJ7gpF0Fr0a617yDpNSbgmrATSElzl9Gec6QInvkWH6rQX9omv2sna52CmSeqX1Bmxf9BNYAOpUHSNDaccHmkv205RZLIKVHFtbY+VgQCv/OvMaHGNH5w==
+ b=K44wmU+fQm030UJaSZRXVP1UgLkUhzUMwXAAWbcBlyQiJ+MQQabGz0D1ZMeFYAg+lcjoqFKmoRlXmrnjICNo/EgxiDxEIacgyQZSw5OMO/Mq9bJvswrGflCHp97N7KvunpXkzdX+vvtrM/H2ZiDjnDULf97eRLpRg3vzmlBfc7rOYNg+M1BusYvK/x0CX7mmWmU8E0A5V7Ni8hgnkSJXMh10A7PQUxb+/mCogYMy3HTKrl0USPbMY1Q6yb7N4x49VF9VpUXQ4A2tPgns66s4RFxEB89hO5BxdvlJXN2/JTw3loDHYFXzK9sNAAcmR4MYY22whMt4DaCTwJZ76AFu+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+E3P5iTfMhVGqInvg9jtWcVK3lqK4jkoW171eBhrKj4=;
- b=CtsROLahe6SQSws8mHKIx0hYpaHc41/G6ncs2g2bCZ742FMYatHSAvF6+pWu9lvoKO0wPRhD91Gf/GrVRkSNhhskYaFYaR+M17DHQ/6kbxV3+mbRu7uFHt+k3+XBjjL2IJWJCNIh7/u8bsZ0QsPywrXLEgPy/KNm4BDb+cIMrD1ci8yVT5Hdl1C86FnO1qqaiq1Z3XTjW72fDN8+VwVN8clFFDIRceWsKzDNkcumuiY1iwE/kpE9uS1/4VKSEF8RR6prNrbihx6t0Oz8qIQy5xBADnrdKsL/pDXq+kRqZcbzJL2V7dF/Krcf01gN7BXo5K222zr02HpxEHLTDSSZMg==
+ bh=Ioa043IOW7o32KAhiPzHY3ml/eCxlJHq38AN2vt7maw=;
+ b=JNbFX1FTk6YcTl+i3SoB8eP0u1Ys0j7Z3VuqBNbyGPKSjaYz+00/O/ZPYFGmkvE0VfL62FO0J7tg/Mw9pRWyt0Sb+qk6uHpIJtDMwY3ULy953E3oc1McgmIaIkoYw8lW0JfCsHisKA6Clm10dN5TnBzPMw1Nx7mP4s+v2lsMrLaO3vN8Wz0jqazTsPFBcR3nytT6aIa30z+ZgCOc0AccE9d0wRSLLa7CKTzkMEH84Hd+rtJPPmVyndwzKQv819+9dBvjZ/yYKXTxo5tL21z9IHY6g5XsmOqa2/yTLkXMZloSDMIxJ971efCiaIK5OzxFRgNPqYF55OdjTUxUNCFvIA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+E3P5iTfMhVGqInvg9jtWcVK3lqK4jkoW171eBhrKj4=;
- b=Dnug5esQrE25SSBM5cNBZofOUj5T24Os6eecMokw4p82oA5V+gFvVgqyeJpsq90jULV9xvsFtMzXMFuXkTi/oA38dvA9hoW8RRGccN2q9xeZXPtFgc64yHfao2mu7U8i3pNwRima1QcfK2hvdFuVBTIguRf5OTZPYjYwceeG2dWRFOSEfkYpJbdVyWAdNXN2kt+OpPNpuCmNG3kQaOEyNpQCoq9ui1RtOmlkQXo2M6qPKGNJjQX+JGeshuSu7+k2n99R2Hru65MrnZzr+Sq/0tFuLXx/5GwUhxk8ou9QgEmp6xHhBV7oDEWZAktdQA8S0wIv1fRaQ9qenbxrxaQtvw==
+ bh=Ioa043IOW7o32KAhiPzHY3ml/eCxlJHq38AN2vt7maw=;
+ b=odZSn+PPNSA3gaB2Ckg1ECHkStnBwswDplsyOt9QvvBkWKMa9hIivmEtZOaLrkUFceDk8eibhrVgKSryXwB+qtwhhakQ9mY04rCwqExAdZwaDzZ2lwOOmClF5ucnHDjp/HqtAQsm9ckM3lhlNCBGi5M7TIPKtrXB+Mdk43xOxYccjbuyrl3nMmPe9nxW648lHwd478LMRkID4Ph4D7bUxIdpbTpxWI8hApgYMUTfRqL6zESPtl4iu6heuZj7pCnCgEKGuO04G0MBsRwutXPQEm2ABaYuhyyFmp3oBG5KzmndDU5AhtysqTsCTkDY5zDCUHjVWI1uvNrL7M2iUA5EBg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18) by AM8P189MB1316.EURP189.PROD.OUTLOOK.COM with HTTP
- via P2P; Mon, 14 Dec 2026 13:49:11 +0000
+ (2603:10a6:150:606::18) by VI2P189MB2653.EURP189.PROD.OUTLOOK.COM with HTTP
+ via P2P; Mon, 14 Dec 2026 13:49:40 +0000
 Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 13:49:11 +0000
+ 13:49:40 +0000
 From: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
-Subject: [PATCH 0/6] kea: harden kea DHCP server
-Date: Mon, 14 Dec 2026 14:48:36 +0100
-Message-ID: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech>
+Date: Mon, 14 Dec 2026 14:48:42 +0100
+Subject: [PATCH 6/6] kea: package kea-shell in kea-python
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ND3YzEopTUvPjs1ERdw5RUU7NUc5NEM7M0JaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaABThQ7NuAAAA
-X-Change-ID: 20261211-harden_kea-1de56e74a66f
+Message-ID: <20261214-harden_kea-v1-6-a58c9f20f03e@est.tech>
+References: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech>
+In-Reply-To: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech>
 To: openembedded-core@lists.openembedded.org
 CC: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797256146; l=2215;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797256147; l=1597;
  i=david.nystrom@est.tech; s=20251215; h=from:subject:message-id;
- bh=6EPJHU0dJQZsISE/S+CRAm7obVIRhC1ErBy5ucSAv9A=;
- b=UF/LU0Anc63jDp4Dn5o2+3bhHcoNuiqXvmazywSRBUCmu+r2vDV9jpbLrYNW2TJMuiwvAGjT1
- 5WBxIJNBo2DDcdZNQnytll63vAqdy3OKlkpOAYOvdU8FFCbuzFzyYgE
+ bh=EAknpo9RnaFWDdcv+AbUfIxPKI/1Adu9sp/zrN1zwhM=;
+ b=anOjDUGw7RNCnKafAwHC0zhPuqgU5bX9FXuAQqRMFQnS1iBVmo2DEoXZyeciekWQcmGjMx9ni
+ nPFvSQxyi0qDw9mCRqm0SFVOnFmvGBugBuchNWQmqtoPULiABqxtXxP
 X-Developer-Key: i=david.nystrom@est.tech; a=ed25519;
  pk=4E3iRjA+3w+a4ykfCHDoL5z4ONs9OcY4IN3pTwIG7Bs=
-X-ClientProxiedBy: LO4P123CA0570.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:276::14) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: LO4P123CA0520.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:272::16) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:150:606::18)
 Return-Path: david.nystrom@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|AM8P189MB1316:EE_
+X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|VI2P189MB2653:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 9ed78581-6af2-4a25-b7e4-b901f58c1306
-request-id: e22a7474-4fae-4a0f-d6bd-08df59e9086f
-X-MS-Office365-Filtering-Correlation-Id: e22a7474-4fae-4a0f-d6bd-08df59e9086f
+client-request-id: 2a4a2d51-3125-493e-93f6-c79eb7d91719
+request-id: 1ac7791b-5978-48e8-4794-08df59e919ea
+X-MS-Office365-Filtering-Correlation-Id: 1ac7791b-5978-48e8-4794-08df59e919ea
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|10070799003|376014|1800799024|23010399003|366016|56012099006|11063799006|261009223027099003|6133799003|18002099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261021123027099003|261022113327099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: KsV46nUrjYtZbfL1i6C3IqREhDjoPi/2AKlqqJq4Vky40mtujBJ3HuPqjfHyt/8810hNXumCDk3ZsbQ3kPUkqSpfE8ZDMVfR/jwg/ivhGihUSehXeuAPzp/UkFHltzFNGJ6n6Vboxi2anCCBAw1rZTx4xOi40d7McUVHd7QLRfkgvMt3W/2dzCrPLwbiv2odIeEFn/2TKT025Vm6NSXw1fcHe3rXfKUfx4k3eYLEpYwwwZgxM152UFD1FrWqwxi9NFmRHeo1dSY8esP+09MRra3udO+gr1mTbzHDzfIGSNfhjGK+jvERFb/oOJJZ9ZLYC9aGn68NN6DpWtME85CmrsxGPmaLqX5lfQXS8jSbHPbJq8dFzdOWOD/yNChyRjHanw5QkKOQxoapKCPNHI36O/TAWYtPcV7LxKxzfc9s8WR2WpAd0tCGbkhSYxURZr4dMS5DwZkfKQQMCHLWFUpQyocQBBOYnoPKxstqAOnmcn3F4WvgVT0cf+RaIrnVuZX/SOt+aoZWkep+PPFZx05389V5tv4BhlJ+QOfU7XalI+14rXMJ9cZmakI4HXn7pV6Uu2/hBOHl33ZFGW3zCrCf4VsTZpQ/bt2FJjQpDhYWf1v6nVlmftdzmRPryQUAothY1f/wuobRY5uZqpf+BdWpT+/DC0z+/XdX9EnKmQp7e9I=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(6133799003)(18002099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261021123027099003)(261022113327099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|10070799003|56012099006|11063799006|261009223027099003|18002099003|22082099003|261026121527099003|261102123227099003|261028144727099003|261021121427099003|261026140227099003|261022075727099003|261022105027099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: gSpNaq5i3nrHpAZzfWkef6pXBgOB6lmE3M4tkw6WnWvSwdV+ssDSe5L6G2Ery8HSjJMEY1oSUxh/KAzgT/AFsNw78tu5wo/U7laWXj8k+Rn623bW4COgHnY3Cj+Ckkq0PkQfQh5CxaidsoRGPw9TAaHZ7Cc0HLlEkr0Pyw1xdlb3qDL+i8EF0e3v3NeUD3Wxz3tWvx3EI5jAv14UP14AXm/FiM7OVb+3m4q4hOHq/Q45dMjsQhzE+E1036bmfruHpvWo0/OIIucdT+v57sA+1EUmW45GExieykwDwezHBouwMd+Ph8yVk5JODZ1s7i/Q4cuofwtUWvlr8b53DdQcpGslIrp0gbl2BA3iXqFg1CBAOWnEDCN0l0gLuXGXdWjP2eaOwutfONmziLFtWapOtymP4ie26otnaj2ccDifcmbH7d3B5agAbjfpBvvqUdUKuWdHF7ks+SBALUpNAutZjcNQi37sJsWvtWyhy+K3TApXckNApy1GyE4mfJqBoarhUO6s+e/Rh48KJeGmaRflDSld5fV8vmp82zm1bZ2b8/6Ko9HZN/lwr7kkscW7gu24evmAShZa7DwBJixeMBIxA+zGsOBSImdQqDEpTInyjNhdZN/cE/52SqjOOosnvWX3iLUBbnB9S8wKVnxMIzO7nbryH/vWQdd4V0wK4hq9MBY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(10070799003)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261102123227099003)(261028144727099003)(261021121427099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ubKHkxPndE8LGl90pydzWbK7vJJCLGhQ7jN1mKPPWUS/33dKsGsPiok3YwTr?=
- =?us-ascii?Q?6L89ylo5+YJYxJGZdzbj4BLq6cP2BBUeA6RcTpQXnuF0/r8+uWdK+588Zf3v?=
- =?us-ascii?Q?r+LsACl4kBKEqNizkVhvX/MSaCJKcBAYB5SdvD/houCn1aUpNwds58yZifBN?=
- =?us-ascii?Q?ES6HvJEVD0U1/7xT+9c26IeFoAsco6UWE29Um9DPdbVcdXPgKmiGSxu0Afn3?=
- =?us-ascii?Q?L0VcwjKYKyWYFEt+ugOIJSVq/SD3VlTFIwaMEO/w5x0JmC0rKnAR2gsE7QKc?=
- =?us-ascii?Q?Ke0NzTY9Vl6UXI+RpNC1/fv33lCW6cAxj2mFs8j9zy7qtaHnqQ4cnZ+AdWK/?=
- =?us-ascii?Q?tFNGG6xJFessZrOoldJNxlAX/RNYE4DeNRCNis8idQPKMJfbN07m7y9RujOw?=
- =?us-ascii?Q?KZwGWzBlhuJZHnKUTR7loX+bhc/dOUU9PRD689tyezYfG9bHcnfXowGAQ3Zu?=
- =?us-ascii?Q?wY+3yQrY3UOP5zgeonF9Va9CPUAjSK0g2xX4gfhzufV03U3I6oLRXQGgNB4F?=
- =?us-ascii?Q?hY5zDGKbHfC9pCD1ouD+XMwZJDTfIM7W19NEjKG14rrB8KuVjgr5BWyLUSVJ?=
- =?us-ascii?Q?rOPbwBR49tuO1rlrRhlzw+xo5coOS8EZxsBAVvwQbozhw/tkCuHFpuZX2CIr?=
- =?us-ascii?Q?UBNe72JwslRkQroDQu60A8O8JfcZim8x57nal0SYmg2v5SSiqUUeIrZ/vvTN?=
- =?us-ascii?Q?2P7xoQ9/hd23pVAFWrJ7/BhxdDsSkJoN5aw0+5hMOtGLHJoTWjSuAInWdjoy?=
- =?us-ascii?Q?2ui9u5ITog57Uw3+S6wQxNI6eRYFk33l+Km8UMnS4gT8hp8vRy2K0GY9NfUW?=
- =?us-ascii?Q?v2FlGntLaRblbkwBy7lE6rbEE/t8rk+5qg9R6VVtkZ2nXqhDYAIQNW0vlgWv?=
- =?us-ascii?Q?RAysVUEDA9hqS6yWNMy9HSKMnw1esaWD1nakt79/hYDLj6HvUUuIWZ8j5Ns+?=
- =?us-ascii?Q?uuMl16cfsRi4vGlmt2ZDACmeiqpGK1Pl/idhlIUyE2An+Di5tzKF3bxfAS7e?=
- =?us-ascii?Q?9INZUHGNmGTTfrx3RNXMvhfJZupqaUAKztyUCVhFkMKmrsVgTMUbvLKNh3bx?=
- =?us-ascii?Q?kf6/GpE8mLgru6TT21uLvsZ9c7catcNiRrrYtCF+GKvHg8TM9vp7uYiGwVLx?=
- =?us-ascii?Q?WC/hrY7STGn/CB/MDm+mvT535OgvtIQUPf0tbNh8DDlziDoZVBKhFadlNy2t?=
- =?us-ascii?Q?Zdz5NNFespqj9gB2jbq0bTdvG8G7T1VCsHjiOKxEnZo22m9W3E6RS7lR9sTZ?=
- =?us-ascii?Q?Tzjg1FmNQ7YViQo8W9IvIPHjn3tKiaDqRvUYpKgbMhFpjIcpAqZaB8tckrzM?=
- =?us-ascii?Q?mdC7oRkWY9kH/DtkBoTAlVL52vfk2IiNbsAXxWWkI4e7DwVaBhISgLphfTee?=
- =?us-ascii?Q?Ncev3/FwSya7EocbcizRj41B9lslw7pOOrXUDRW7x33zuxbeCmB1+3B9T8O0?=
- =?us-ascii?Q?NwVFgx5hJ6vlbcjFLVvJB/MuUDwjvmzzj/AZDdrUjiS1mipzeTe2FJZdHX0l?=
- =?us-ascii?Q?ewakTIyYXnx/URzLWDUlrQQkRTxqI4u0US7AhxShHOLNQ8lnjL6tJeYM3Uax?=
- =?us-ascii?Q?UGkm4GOqCBRJsAs9V2LmrxEVFTbyuvAtNuOXVrSpnh0f5ZAQ0hINUEGnBHeO?=
- =?us-ascii?Q?OwQTjXdQqw75PrxZIlBfj5wrQWzD6LJfDGRqajKDwjoTRGNl1vLWtJ7b9b/c?=
- =?us-ascii?Q?FX5PokeVv17bZd4n/8WbsRKnBI+d4wRXdgfAUU6mcIFsxxsJpXurmpQmUdON?=
- =?us-ascii?Q?IvdViOP9mUnq4m7uI12Tb0R64X62DEE+cYMi7BJ30oepGgvYAnzK0Z1dWbsp?=
-X-MS-Exchange-AntiSpam-MessageData-1: iUK2J9qMBeikNg==
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Ae4PcnQMpZ0f9zn09qifSsgaqzeHydd9jswInGDq/2i04f/qbAxN14GUBEwA?=
+ =?us-ascii?Q?VVM6imHpui0rb9xrQufjgCjnm/sAZMJnXglE5I5WDglPDEStYYVvzfnblIVZ?=
+ =?us-ascii?Q?PQYzoOjRnp93tO2wRNhkQ0ZKkLoricPZelWJPHYNUigqwA+IzCs76cly5ga/?=
+ =?us-ascii?Q?bC/4H+YZnKbc6cUoT6Luzq01VQLO9wjikXrDHqaZi1De9Mzgh6Jn1MBLKzwK?=
+ =?us-ascii?Q?3KeeLJfwkQrHI5UlUlMp4nA3uxGRS4wM1alSPAO+fQLcpKfkhGuDNl7Prztk?=
+ =?us-ascii?Q?yWrwvDpLrOWnxeUpfzKfF+sx/KORScH7gmggaTVLqnk3thF2l1uX3y77ByWm?=
+ =?us-ascii?Q?ZMo1Dla4KvjY+EfiggPxe3WWauQRZjkMys3rdpuvx2GvY/9cVJdMR8xy9RG5?=
+ =?us-ascii?Q?rhRCuYis3TKb2xt7uZ+/HqP8dCYOU0cGiKN2cnQ9kcTX70iuOLbngJZ0woiT?=
+ =?us-ascii?Q?yWgROeM3rl62YycMOMI0BC1tt4oGpvan3f5rloK/ktGKnWntfuhH8ZXCzAWJ?=
+ =?us-ascii?Q?Yl27xltpLQvlXBw68gR0GgrFYrCjnweu4CjnsbylzzWUNukH9A8YVGsycfpB?=
+ =?us-ascii?Q?/APwUPaYwhOyWfp0gv3qxt3cDCqqPRty2E5vfd4V4j0l5pYkPyJQXm5zeOel?=
+ =?us-ascii?Q?9swFwdmsAQF6LIQTg2wkLSga25yJBcTIMsm54H9tZxvMeFhvx9HOA2t8UqLZ?=
+ =?us-ascii?Q?3tM3+okDCA3mi0B6/U0ae78mv9esKfhtCUX53bK0Eh1h4E+YTzcusiMZGEki?=
+ =?us-ascii?Q?Kwe1k7gPBrXmwLMtLWhWjxUiPJaafWSvghBbTtLWUGi1R75LKKDl1TFu2xNd?=
+ =?us-ascii?Q?PXgvRwxXa3qAUbZY4yZayzlX1TxGCqijOA42Mx765ob6iJoRWFaCju0Qpq7b?=
+ =?us-ascii?Q?W4tbyL/7syezFQpBtJe4QpNh5P3arA+AESXVP5zsQgGkHldPbCeHXJFf79s3?=
+ =?us-ascii?Q?TE6PFX91UmEBLvcABTGEt8NUsWaH8WuEKWe0cQhF1rJG6yIYr17VtwoG2TY7?=
+ =?us-ascii?Q?0xlH3HDpN3O7npncY99t+FEhI0Oo4gbxzRszBZd4c18TGzr9z5zR4+edHUyI?=
+ =?us-ascii?Q?Ro7i1HTQ4t+X3Z4hSRjAANzWtvee1qbAYoJUObPk2/LlVg0bhsu/lf6efFVj?=
+ =?us-ascii?Q?TDCuMQSxbXQL5D71qxxTmFffyDgvLHI6eNVzV1yT02Gm53VbTZFuyAhjsi+N?=
+ =?us-ascii?Q?tz3DrawZFgse+shDaOcxE3kQuR9NTuTeuyaisVkIQfRh1uqMahbFt3MVx6wY?=
+ =?us-ascii?Q?VZ1S0dmZLFp9bkWH5JPpwKAIeumoXja0LfbKY4LCUJI7qWKPUELewFyOZuOg?=
+ =?us-ascii?Q?5Bj2Guu69x17mr8iIuHC2YDnmTKLfkEOuyUezn+uMQ1DnJuGtzf9z/jqA4mv?=
+ =?us-ascii?Q?cKb0Z46cJ//tf6lx2lbzcSVD+wHgOW7gN3+pXjq1529ZbKKYnXV2Dptk5Rus?=
+ =?us-ascii?Q?/hM2TWcqmPpwTZ/7S0avoEgoV5u6J7SVMIgMOrS0DyhbDsROr+BRzittZ7Dd?=
+ =?us-ascii?Q?6f1rtkWUpZA5YLjzaenu06DNmJs3n+Y3o1L4zgPvz0CVvZBPOLuUz0O2fTmN?=
+ =?us-ascii?Q?TvNzyt319CyYGFmfgI2e9yJ3verVW36IqhSg4IJbeqCoR4RG62o50OzMyhZu?=
+ =?us-ascii?Q?t2q/MusF+eHBR5UJJXrYHbYyr2rGrtQAGNtAXZO9c1bJnS0Zia+wzfNu0Q1o?=
+ =?us-ascii?Q?dHBPV4nfOMLXciuxnvMZodi6aZpk0+M+PHJVx0ivVuWOahNxhtugF1pBw0Pp?=
+ =?us-ascii?Q?pAcTwYFUsSuG+6/WTHVJS9dVRl0T8S4UxIPRySruYOebA4FInda3py056079?=
+X-MS-Exchange-AntiSpam-MessageData-1: l9Li7aWGdY1DPA==
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: e22a7474-4fae-4a0f-d6bd-08df59e9086f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ac7791b-5978-48e8-4794-08df59e919ea
 X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:49:11.5045
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:49:40.7707
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: oRdx1NjwMOtDzzPwNS/d957BwRwE8lfymwmpY5seORNBkZ7S2sokIZy3C1mg1pll4KMR1NvdU0DGSLk9awVZdQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P189MB1316
+X-MS-Exchange-CrossTenant-UserPrincipalName: Po2/MLyvxy9y0uOynOX7Ix2RgT7UmjaEUwOsSmE1/XM1WAfQ9mFTRYD/20jpTYYEx989RfwrHt/9NfIaWqSv1A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2P189MB2653
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 13:49:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252796
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 13:49:46 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252799
 
-Start as non-root user, and grant limited default capabilities.
+kea-shell is a Python script which imports the kea_conn and
+kea_connector3 modules, so it cannot run without them. The modules are
+packaged in kea-python, but kea-shell itself ended up in kea, which has
+no runtime dependency on kea-python or on Python at all, leaving
+kea-shell broken unless kea-python happens to be installed as well.
 
-kea has a runtime API allowing daemon config writes, which is
-adhered to.
+Package kea-shell in kea-python, which already depends on python3, so
+that it comes with everything it needs and kea stays free of the Python
+dependency. As PACKAGES prepends kea-python, it gets the script before
+the kea package does.
 
-There is also hook plugin architecture. Custom hooks, which might need
-to work outside the allowed security policy. Such a bbappend=20
-would need to relax the policy according to hook content.
-
-Define the default security policy after the hooks supported by
-openembedded via its default PACKAGECONFIG(static in this case)
-sysvinit:s policy is limited to user+caps, due to init system
-limitations.
-
-Adds syscall filter @sandbox, which would allow the daemon to=20
-restrict itself further, like dhcpd is planning to do.
-
-Tested with runqemu (nographic snapshot slirp) for qemuarm64 against a
-baseline build: no new failed units, service functional checks, restarts
-and clean shutdown unchanged. The server starts, runs as kea with the
-expected capabilities and writes its leases, pid files, sockets, logs
-and supports config-write.=20
-
+AI-Generated: Uses Kiro CLI (Claude Opus 5.5)
 Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
 ---
-David Nystr=C3=B6m (6):
-      kea: fix the sysvinit volatile directories
-      kea: run kea-dhcp4 unprivileged and harden the service
-      kea: run kea-dhcp6 unprivileged and harden the service
-      kea: run kea-dhcp-ddns unprivileged and harden the service
-      kea: run the sysvinit daemons unprivileged
-      kea: package kea-shell in kea-python
+ meta/recipes-connectivity/kea/kea_3.2.1.bb | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- .../kea/files/kea-dhcp-ddns-server                 | 15 +++++++++-
- .../kea/files/kea-dhcp-ddns.service                | 35 ++++++++++++++++++=
-++++
- .../kea/files/kea-dhcp4-server                     | 15 +++++++++-
- .../kea/files/kea-dhcp4.service                    | 35 ++++++++++++++++++=
-++++
- .../kea/files/kea-dhcp6-server                     | 15 +++++++++-
- .../kea/files/kea-dhcp6.service                    | 35 ++++++++++++++++++=
-++++
- meta/recipes-connectivity/kea/files/kea.volatiles  |  5 ++--
- meta/recipes-connectivity/kea/kea_3.2.1.bb         | 19 ++++++++++--
- 8 files changed, 167 insertions(+), 7 deletions(-)
----
-base-commit: 3c0c9fea37b22807bc31f92ecfbe89e50ceb0428
-change-id: 20261211-harden_kea-1de56e74a66f
+diff --git a/meta/recipes-connectivity/kea/kea_3.2.1.bb b/meta/recipes-conn=
+ectivity/kea/kea_3.2.1.bb
+index 98a4447817..fad240d9f0 100644
+--- a/meta/recipes-connectivity/kea/kea_3.2.1.bb
++++ b/meta/recipes-connectivity/kea/kea_3.2.1.bb
+@@ -109,8 +109,9 @@ CONFFILES:${PN} =3D "${sysconfdir}/kea/kea-ctrl-agent.c=
+onf \
+ # The sysvinit scripts use setpriv to drop privileges
+ RDEPENDS:${PN} +=3D "${@bb.utils.contains('DISTRO_FEATURES', 'sysvinit', '=
+util-linux-setpriv', '', d)}"
+=20
++# kea-shell is a Python script importing the modules in this package
+ PACKAGES =3D+ "${PN}-python"
+-FILES:${PN}-python =3D "${PYTHON_SITEPACKAGES_DIR}"
++FILES:${PN}-python =3D "${PYTHON_SITEPACKAGES_DIR} ${sbindir}/kea-shell"
+ RDEPENDS:${PN}-python =3D "python3"
+=20
+ FILES:${PN} +=3D "${libdir}/hooks/*.so"
 
-Best regards,
--- =20
-David Nystr=C3=B6m <david.nystrom@est.tech>
+--=20
+2.53.0
 
