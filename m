@@ -1,59 +1,58 @@
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.77550.1797261721890902194
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.77545.1797261728242945709
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:22:02 -0800
+ Mon, 14 Dec 2026 07:22:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=K2c8w8s2;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.45, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a32576da88so2165753f8f.3
-        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:01 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=UF/vjy0n;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.47, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso28239085e9.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797261720; x=1797866520; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797261727; x=1797866527; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=tjRX07pzDZQgHnZD75UQhG45vfivkMudNuAizQyL2aU=;
-        b=K2c8w8s2Mr/qnBmfzjl9FOnc9kRE7j6kE1CPTHkfueHit5a+FygIN7+5//C1IWsCxv
-         +gJHSraxDFNA6MskOKOyTvUSJgtjYtROvqDD3Zo/ogI4Z4LfbLxcfu36GJ7IYEjikVRP
-         wKpkfGjsXJF3YSwYt4Tju4TBkikFKeQM9eBC8=
+        bh=rBF4JdQBm9O1fRd/84WIHYXP0AmD09YdtkafB6/e/Lw=;
+        b=UF/vjy0nPdKYZ8pFlrHfrbepNsgpUazv6NwafJg9M+6WdaxfFtTHOyWFo3EK3kj6iX
+         Me7Y9bR3bU5XjyLCnyeMj5xwlNNFQTW+1kbDzWzDJYqYRkidOfcJR0GFv4lq0+V2o+Zo
+         ohIC1JA6SNxcN1BzrIO95J+O8PIS4f5phUuOs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261720; x=1797866520;
+        d=1e100.net; s=20260707; t=1797261727; x=1797866527;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=tjRX07pzDZQgHnZD75UQhG45vfivkMudNuAizQyL2aU=;
-        b=cNfWIWivNpzIaRq+SVAopXGf0ELBYf1m408H6pHHC65AgatNYhb9JiuQaygYTtaMan
-         defEv4DtCN22zNgmMKBnRMhc7ulXE811jIb3iT2DvaZIOV3B/AvUbKu7E5Qku467o8Vc
-         LcOPB2+L6xoyiCTGhyUWlXlwUuf3BTNGC1Fvythe1sGAtaYqgaO9oSyh0CKpI5ccTPKV
-         0F2XpGgI3L/PzU8t+Tqv4FUgIQd0sz5i2z6/9yukBbxOWnhgcnpnOQk12uhdOdWr5yzH
-         wDghy7hgGoxsbUp1sntO+AqQQRm12i0A63EdFB7VKXfXiCOrjdYao14aEqJPKpHZ2kko
-         jeaA==
-X-Gm-Message-State: APuU4Z8n8M/eFKijLVryBrbjjcQlUaH155c8jGAKC+wo06KWEssGfclj
-	APTFXlz/K88Chi74M5rMZlVnxkMwXAAhaOcLswQeFeZvZZBSooA6BdUZMV8RQoNmjWbYko4lvPe
-	pJzslE3k=
-X-Gm-Gg: AZFdTZfsdLKiJ+U4LtjkhCJg5Ain54rM0RJPP7DB0WEsVjitbVYBBp9uCK70xHFTtc/
-	i0u0/tqTHtOGrqghibyz+5bLxvXq4Gy9wEflidYLYljPJEhTW2/7aMDD3bB+zsw+SZsSJUIuCzp
-	lFt+hYDZv6eWlJRRzFjegJT7xC3iVE1+H9MSMRRQM7mqnn5ND5QXfpTuXLRX74a2YiQOZulc8Uw
-	6SYft7t0VMiXgw814ZKO6HMI85k1mtSXR8CcG5MvbBasaPC5RcFbkH3TghsacpCCESAt9doyaDo
-	wGMyE3NMau4UoJwkocJGNbf0Uz9kcvVKIw9j0hUjqb7nQLQFkrlqzzFRmzKqsJucHq0ptlj57va
-	Ku+FL0dEMJ/Ftq4+tYeYO9J0k2gdf8y6Wj2JjQRWMVrb5X+pahFXZIGji3XX4DB7jKa5oYJC9/Q
-	U5PFCcdPt6BLcZ6qDowoxBmyv/pJ1fp9Biflzv1qU//bdm/ZyVKElgBZjPi3FTm4Rn64U2pz99m
-	vFhhRtpQrz++/te9CmZVe2CSH0huUc05uFp97BDr9QjSqDkgYBJFIOa01eVQIznWCrXkVLXWUTW
-	iw1R0WMa48/Vxq+SDNiQgBtm87cKHY6SS0/nBj8UZiAy3tEuMDOm6UfvHZLWAtx69tgRY6AfJPy
-	CKA==
-X-Received: by 2002:a05:600c:83c7:b0:4bc:252a:19f7 with SMTP id 5b1f17b1804b1-4bc368cae19mr103362655e9.27.1797261719908;
-        Mon, 14 Dec 2026 07:21:59 -0800 (PST)
+        bh=rBF4JdQBm9O1fRd/84WIHYXP0AmD09YdtkafB6/e/Lw=;
+        b=i/+u9RMuoWTgQ1wgVSiOmLQZXyoykWXXnoS2GzJm0Z4UVTEgNIRf4s/x3k6VvtdOj1
+         MeouHH6u7NXp5PJ81q2rx+B2Es8SgVkp6DQ2MBsbWjqrIo5bEiEaNemL2Exj+V7J61Px
+         tdZDhVaxhbkSuHfn1XZZvalqJO0TAOlF2QiChxFW22vjoJd9Sxz57PEhRKl6ht9WGSM3
+         uEmEL2+3mmohmMyGtPrukET1bOuPTqHYxGLZ2R3/Hp0/mEedI8ECQfiyIEAvqiK/1Ir2
+         y/d+S/KpVy/6tJ/z7Csrfu1iGyvDYHU2E+QxkDe+IgiryIlRH6VVaiA4uAoEIr9OJFGN
+         D/1w==
+X-Gm-Message-State: APuU4Z9hloPPGNGXr959JSUNbeXEfxFWt3VgnhIu8Qoipi5I7+BHowWY
+	miZ+mwFxZq/PWZfK1APVJteRyIjVxcOGoxV3jrJuhYcwz3jXKNedeeiFMrWCwKnHSuHeu5EmBZV
+	6BY7cD+k=
+X-Gm-Gg: AZFdTZexA7KrOKlqVm+KVauL4bALWCTECZ5ebkubAqe18wr76UvAMuAv4QI6PyPQomk
+	zNVvrrkHo1pgFnCKQl6YFxASuYYmACefy8dE4ZasKDJVT47i/dn+NY5OGVJG/TI+mlf845rE98z
+	E44OZB9U3FtE5TJvZcCWFSU3nAj29iGwWF4dHYuAOt7TXFf7LytZzDjT8UDFkw9yGO5fyN0rUX8
+	mgUnbMn7svGFpPLvFi8BfF1ZxbC9A//4CIWaBGNEmCAXD4dt8Q66HxYx3wGm7v97gMMapxH/4R6
+	e9f2jTUhfyW2PRcylg+iPY7r9TQ/6vglsyd8cYnRcvM5nlghRKAPJQ9pQWNYt2jnxWEAV3QzB7s
+	Rf7oj90P0iKazguN06br/o+cbMIVI0IWg0kZqkQcFr6bZJf6889HKRzfpDyB3NCylde8SXspr5i
+	aLwmI8wSw4RGEeu7T7mxhLa2FiQXZ9dWlayjY0u56rKsE/Z0T1A+jko3KGWBN3XXHKbwIF0sq5Z
+	3pm76qVSsVnqTpEJqlSizsj3Y4t0wszd3VzqIFLTCV5LEekkuylZXuHIdCWjmF1NnJgUp789l28
+	GVLoaR9Ij40/RgSSGe0uIU4NBEXdX4uMk+gFglyQ+eReOcAS96ZhyNep
+X-Received: by 2002:a05:600c:c172:b0:4bd:8156:d080 with SMTP id 5b1f17b1804b1-4bd8156d39fmr65128095e9.7.1797261726665;
+        Mon, 14 Dec 2026 07:22:06 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:3156:10ef:b35:2278])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.21.59
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.04
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:21:59 -0800 (PST)
+        Mon, 14 Dec 2026 07:22:05 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 02/26] classes/recipes: Use getBool() for GI_DATA_ENABLED and GIDOCGEN_ENABLED
-Date: Mon, 14 Dec 2026 15:21:33 +0000
-Message-ID: <20261214152157.592491-2-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 06/26] testimage/testsdk: Use getBool() for TESTIMAGE_AUTO and QEMU_USE_KVM
+Date: Mon, 14 Dec 2026 15:21:37 +0000
+Message-ID: <20261214152157.592491-6-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
 References: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
@@ -61,344 +60,210 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:22:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252812
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252818
 Content-Type: text/plain; charset="utf-8"
 
-Convert both variables to use boolean value and getBool as the access
-mechanism.
+Convert to use boolean values and getBool as the access mechanism.
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta/classes-recipe/gi-docgen.bbclass                     | 8 ++++----
- meta/classes-recipe/gobject-introspection.bbclass         | 6 +++---
- meta/recipes-connectivity/bluez5/bluez5.inc               | 2 +-
- meta/recipes-connectivity/ofono/ofono_2.19.bb             | 2 +-
- meta/recipes-core/glib-2.0/glib.inc                       | 4 ++--
- meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb   | 2 +-
- meta/recipes-devtools/python/python3-pygobject_3.58.1.bb  | 2 +-
- .../blueprint-compiler/blueprint-compiler_0.22.2.bb       | 2 +-
- meta/recipes-gnome/gcr/gcr_4.4.1.bb                       | 2 +-
- .../gobject-introspection/gobject-introspection_1.86.0.bb | 2 +-
- meta/recipes-gnome/libadwaita/libadwaita_1.10.0.bb        | 2 +-
- meta/recipes-gnome/libportal/libportal_0.11.0.bb          | 2 +-
- meta/recipes-gnome/librsvg/librsvg_2.63.4.bb              | 2 +-
- meta/recipes-graphics/pango/pango_1.58.3.bb               | 2 +-
- .../gstreamer/gstreamer1.0-python_1.28.9.bb               | 2 +-
- meta/recipes-sato/webkit/webkitgtk_2.54.4.bb              | 8 ++++----
- meta/recipes-support/appstream/appstream_1.2.3.bb         | 2 +-
- meta/recipes-support/atk/at-spi2-core_2.62.2.bb           | 2 +-
- meta/recipes-support/libical/libical_4.0.9.bb             | 2 +-
- meta/recipes-support/vte/vte_0.84.3.bb                    | 6 +++---
- 20 files changed, 31 insertions(+), 31 deletions(-)
+ meta/classes-recipe/testimage.bbclass                | 12 ++++++------
+ meta/classes-recipe/testsdk.bbclass                  |  2 +-
+ .../fragments/yocto-autobuilder/autobuilder.conf     |  2 +-
+ meta/conf/templates/default/local.conf.sample        |  2 +-
+ meta/lib/oeqa/selftest/cases/barebox.py              |  2 +-
+ meta/lib/oeqa/selftest/cases/sdk.py                  |  2 +-
+ meta/lib/oeqa/selftest/cases/uboot.py                |  4 ++--
+ meta/lib/oeqa/selftest/cases/uki.py                  |  4 ++--
+ meta/lib/oeqa/selftest/cases/wic.py                  |  2 +-
+ meta/lib/oeqa/targetcontrol.py                       |  2 +-
+ 10 files changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/meta/classes-recipe/gi-docgen.bbclass b/meta/classes-recipe/gi-docgen.bbclass
-index b178d1c3877..1404d86d235 100644
---- a/meta/classes-recipe/gi-docgen.bbclass
-+++ b/meta/classes-recipe/gi-docgen.bbclass
-@@ -15,8 +15,8 @@ GIDOCGEN_ENABLED ?= "${@bb.utils.contains('DISTRO_FEATURES', 'api-documentation
+diff --git a/meta/classes-recipe/testimage.bbclass b/meta/classes-recipe/testimage.bbclass
+index 35eadef1f6d..95f7bab9fba 100644
+--- a/meta/classes-recipe/testimage.bbclass
++++ b/meta/classes-recipe/testimage.bbclass
+@@ -14,9 +14,9 @@ inherit image-artifact-names
+ # - then bitbake core-image-sato -c testimage. That will run a standard suite of tests.
+ #
+ # The tests can be run automatically each time an image is built if you set
+-# TESTIMAGE_AUTO = "1"
++# TESTIMAGE_AUTO = True
  
- # When building native recipes, disable gi-docgen, as it is not necessary,
- # pulls in additional dependencies, and makes build times longer
--GIDOCGEN_ENABLED:class-native = "False"
--GIDOCGEN_ENABLED:class-nativesdk = "False"
-+GIDOCGEN_ENABLED:class-native = False
-+GIDOCGEN_ENABLED:class-nativesdk = False
+-TESTIMAGE_AUTO ??= "0"
++TESTIMAGE_AUTO ??= False
  
- # meson: default option name to enable/disable gi-docgen. This matches most
- # projects' configuration. In doubts - check meson_options.txt in project's
-@@ -26,7 +26,7 @@ GIDOCGEN_MESON_ENABLE_FLAG ?= 'true'
- GIDOCGEN_MESON_DISABLE_FLAG ?= 'false'
+ # Skip the default initramfs image in auto
+ TESTIMAGE_AUTO_SKIP_IMAGES ??= "${INITRAMFS_IMAGE}"
+@@ -55,7 +55,7 @@ TESTIMAGE_FAILED_QA_ARTIFACTS += "${@bb.utils.contains('DISTRO_FEATURES', 'ptest
+ # TEST_OVERALL_TIMEOUT can be used to set the maximum time in seconds the tests will be allowed to run (defaults to no limit).
+ # TEST_QEMUPARAMS can be used to pass extra parameters to qemu, e.g. "-m 1024" for setting the amount of ram to 1 GB.
+ # TEST_RUNQEMUPARAMS can be used to pass extra parameters to runqemu, e.g. "gl" to enable OpenGL acceleration.
+-# QEMU_USE_KVM can be set to "" to disable the use of kvm (by default it is enabled if target_arch == build_arch or both of them are x86 archs)
++# QEMU_USE_KVM can be set to False to disable the use of kvm (by default it is enabled if target_arch == build_arch or both of them are x86 archs)
  
- # Auto enable/disable based on GIDOCGEN_ENABLED
--EXTRA_OEMESON:prepend = "-D${GIDOCGEN_MESON_OPTION}=${@bb.utils.contains('GIDOCGEN_ENABLED', 'True', '${GIDOCGEN_MESON_ENABLE_FLAG}', '${GIDOCGEN_MESON_DISABLE_FLAG}', d)} "
-+EXTRA_OEMESON:prepend = "-D${GIDOCGEN_MESON_OPTION}=${@'${GIDOCGEN_MESON_ENABLE_FLAG}' if d.getBool('GIDOCGEN_ENABLED') else '${GIDOCGEN_MESON_DISABLE_FLAG}'} "
+ # TESTIMAGE_BOOT_PATTERNS can be used to override certain patterns used to communicate with the target when booting,
+ # if a pattern is not specifically present on this variable a default will be used when booting the target.
+@@ -97,7 +97,7 @@ TEST_SUITES ?= "${DEFAULT_TEST_SUITES}"
  
--DEPENDS:append = "${@' gi-docgen-native gi-docgen' if d.getVar('GIDOCGEN_ENABLED') == 'True' else ''}"
-+DEPENDS:append = "${@' gi-docgen-native gi-docgen' if d.getBool('GIDOCGEN_ENABLED') else ''}"
+ RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
  
-diff --git a/meta/classes-recipe/gobject-introspection.bbclass b/meta/classes-recipe/gobject-introspection.bbclass
-index 3f6ccaa02e2..675fae3095e 100644
---- a/meta/classes-recipe/gobject-introspection.bbclass
-+++ b/meta/classes-recipe/gobject-introspection.bbclass
-@@ -21,10 +21,10 @@ GIR_MESON_ENABLE_FLAG ?= 'true'
- GIR_MESON_DISABLE_FLAG ?= 'false'
+-QEMU_USE_KVM ?= "1"
++QEMU_USE_KVM ?= True
+ TEST_QEMUBOOT_TIMEOUT ?= "1000"
+ TEST_OVERALL_TIMEOUT ?= ""
+ TEST_TARGET ?= "qemu"
+@@ -290,7 +290,7 @@ def testimage_main(d):
+     boottime = int(d.getVar("TEST_QEMUBOOT_TIMEOUT"))
  
- # Define g-i options such that they can be disabled completely when GIR_MESON_OPTION is empty
--GIRMESONTARGET = "-D${GIR_MESON_OPTION}=${@bb.utils.contains('GI_DATA_ENABLED', 'True', '${GIR_MESON_ENABLE_FLAG}', '${GIR_MESON_DISABLE_FLAG}', d)} "
-+GIRMESONTARGET = "-D${GIR_MESON_OPTION}=${@'${GIR_MESON_ENABLE_FLAG}' if d.getBool('GI_DATA_ENABLED') else '${GIR_MESON_DISABLE_FLAG}'} "
- GIRMESONBUILD = "-D${GIR_MESON_OPTION}=${GIR_MESON_DISABLE_FLAG} "
- # Auto enable/disable based on GI_DATA_ENABLED
--EXTRA_OECONF:prepend:class-target = "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '--enable-introspection', '--disable-introspection', d)} "
-+EXTRA_OECONF:prepend:class-target = "${@'--enable-introspection' if d.getBool('GI_DATA_ENABLED') else '--disable-introspection'} "
- EXTRA_OEMESON:prepend:class-target = "${@['', '${GIRMESONTARGET}'][d.getVar('GIR_MESON_OPTION') != '']}"
- # When building native recipes, disable introspection, as it is not necessary,
- # pulls in additional dependencies, and makes build times longer
-@@ -35,7 +35,7 @@ EXTRA_OEMESON:prepend:class-nativesdk = "${@['', '${GIRMESONBUILD}'][d.getVar('G
+     # Get use_kvm
+-    kvm = oe.qemu.qemu_use_kvm(d.getVar('QEMU_USE_KVM'), d.getVar('TARGET_ARCH'))
++    kvm = oe.qemu.qemu_use_kvm(d.getBool('QEMU_USE_KVM'), d.getVar('TARGET_ARCH'))
  
- # Generating introspection data depends on a combination of native and target
- # introspection tools, and qemu to run the target tools.
--DEPENDS:append:class-target = " ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'gobject-introspection qemu-native', '', d)}"
-+DEPENDS:append:class-target = " ${@'gobject-introspection qemu-native' if d.getBool('GI_DATA_ENABLED') else ''}"
+     # Get OVMF
+     ovmf = d.getVar("QEMU_USE_OVMF")
+@@ -525,7 +525,7 @@ def package_extraction(d, test_suites):
+ testimage_main[vardepsexclude] += "BB_ORIGENV DATETIME"
  
- # Even when introspection is disabled, the gobject-introspection package is still needed for m4 macros.
- DEPENDS:append = " gobject-introspection-native"
-diff --git a/meta/recipes-connectivity/bluez5/bluez5.inc b/meta/recipes-connectivity/bluez5/bluez5.inc
-index 5339ec753b7..5f1d4178cdf 100644
---- a/meta/recipes-connectivity/bluez5/bluez5.inc
-+++ b/meta/recipes-connectivity/bluez5/bluez5.inc
-@@ -142,7 +142,7 @@ def get_noinst_tools_paths (d, bb, tools):
- FILES:${PN}-noinst-tools = "${@get_noinst_tools_paths(d, bb, d.getVar('NOINST_TOOLS'))}"
- 
- RDEPENDS:${PN}-testtools += "python3-core python3-dbus"
--RDEPENDS:${PN}-testtools += "${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'python3-pygobject', '', d)}"
-+RDEPENDS:${PN}-testtools += "${@'python3-pygobject' if d.getBool('GI_DATA_ENABLED') else ''}"
- 
- SYSTEMD_SERVICE:${PN} = "${@bb.utils.contains('PACKAGECONFIG', 'systemd', 'bluetooth.service', '', d)}"
- INITSCRIPT_PACKAGES = "${PN}"
-diff --git a/meta/recipes-connectivity/ofono/ofono_2.19.bb b/meta/recipes-connectivity/ofono/ofono_2.19.bb
-index 74fa70f609b..d8f9fa63ea2 100644
---- a/meta/recipes-connectivity/ofono/ofono_2.19.bb
-+++ b/meta/recipes-connectivity/ofono/ofono_2.19.bb
-@@ -41,7 +41,7 @@ FILES:${PN}-tests = "${libdir}/${BPN}/test"
- RDEPENDS:${PN}-tests = "\
-     python3-core \
-     python3-dbus \
--    ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'python3-pygobject', '', d)} \
-+    ${@'python3-pygobject' if d.getBool('GI_DATA_ENABLED') else ''} \
- "
- 
- RRECOMMENDS:${PN} += "kernel-module-tun mobile-broadband-provider-info"
-diff --git a/meta/recipes-core/glib-2.0/glib.inc b/meta/recipes-core/glib-2.0/glib.inc
-index ba9bf2a7701..fb62258a908 100644
---- a/meta/recipes-core/glib-2.0/glib.inc
-+++ b/meta/recipes-core/glib-2.0/glib.inc
-@@ -39,7 +39,7 @@ S = "${UNPACKDIR}/${GNOMEBN}-${PV}"
- GIDOCGEN_MESON_OPTION = "documentation"
- 
- PACKAGECONFIG ??= "libmount \
--                   ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'introspection', '', d)} \
-+                   ${@'introspection' if d.getBool('GI_DATA_ENABLED') else ''} \
-                    ${@bb.utils.contains('PTEST_ENABLED', '1', 'tests', '', d)}"
- PACKAGECONFIG:class-native = ""
- 
-@@ -189,7 +189,7 @@ RDEPENDS:${PN}-ptest += "\
-             ${PN}-utils \
-             python3-core \
-             python3-modules \
--            ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'python3-dbusmock', '', d)} \
-+            ${@'python3-dbusmock' if d.getBool('GI_DATA_ENABLED') else ''} \
-             ${PN}-codegen \
-             locale-base-de-de \
-             locale-base-es-es \
-diff --git a/meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb b/meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
-index dc9d9c8664e..cf3eefe5403 100644
---- a/meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
-+++ b/meta/recipes-devtools/python/python3-dbusmock_0.38.2.bb
-@@ -19,6 +19,6 @@ RDEPENDS:${PN} += "\
-     python3-xml \
-     "
- 
--RRECOMMENDS:${PN} = "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '${MLPREFIX}python3-pygobject', '', d)}"
-+RRECOMMENDS:${PN} = "${@'${MLPREFIX}python3-pygobject' if d.getBool('GI_DATA_ENABLED') else ''}"
- 
- BBCLASSEXTEND = "native"
-diff --git a/meta/recipes-devtools/python/python3-pygobject_3.58.1.bb b/meta/recipes-devtools/python/python3-pygobject_3.58.1.bb
-index a26c7b182c6..e2100df8c3b 100644
---- a/meta/recipes-devtools/python/python3-pygobject_3.58.1.bb
-+++ b/meta/recipes-devtools/python/python3-pygobject_3.58.1.bb
-@@ -10,7 +10,7 @@ GIR_MESON_OPTION = ""
- inherit gnomebase setuptools3-base gobject-introspection upstream-version-is-even ptest-python-pytest
- 
- python() {
--    if d.getVar('CLASSOVERRIDE') == "class-target" and not bb.utils.to_boolean(d.getVar("GI_DATA_ENABLED")):
-+    if d.getVar('CLASSOVERRIDE') == "class-target" and not d.getBool("GI_DATA_ENABLED"):
-         raise bb.parse.SkipRecipe("GI not available")
+ python () {
+-    if oe.types.boolean(d.getVar("TESTIMAGE_AUTO") or "False") and \
++    if d.getBool("TESTIMAGE_AUTO") and \
+       d.getVar("PN") not in d.getVar("TESTIMAGE_AUTO_SKIP_IMAGES").split():
+         bb.build.addtask("testimage", "do_build", "do_image_complete", d)
  }
+diff --git a/meta/classes-recipe/testsdk.bbclass b/meta/classes-recipe/testsdk.bbclass
+index 3cecdf63dab..0f3bf3b4cb8 100644
+--- a/meta/classes-recipe/testsdk.bbclass
++++ b/meta/classes-recipe/testsdk.bbclass
+@@ -52,7 +52,7 @@ do_testsdkext[nostamp] = "1"
+ do_testsdkext[network] = "1"
  
-diff --git a/meta/recipes-gnome/blueprint-compiler/blueprint-compiler_0.22.2.bb b/meta/recipes-gnome/blueprint-compiler/blueprint-compiler_0.22.2.bb
-index 4fd655f335d..f16e41bd1bf 100644
---- a/meta/recipes-gnome/blueprint-compiler/blueprint-compiler_0.22.2.bb
-+++ b/meta/recipes-gnome/blueprint-compiler/blueprint-compiler_0.22.2.bb
-@@ -11,7 +11,7 @@ inherit python_mesonpy pkgconfig gobject-introspection-data
- # The compiler needs python3-pygobject on target, which is skipped without
- # GI data (which also depends on qemu-usermode), so skip along with it.
- python() {
--    if d.getVar('CLASSOVERRIDE') == "class-target" and not bb.utils.to_boolean(d.getVar("GI_DATA_ENABLED")):
-+    if d.getVar('CLASSOVERRIDE') == "class-target" and not d.getBool("GI_DATA_ENABLED"):
-         raise bb.parse.SkipRecipe("GI not available")
+ python () {
+-    if oe.types.boolean(d.getVar("TESTIMAGE_AUTO") or "False"):
++    if d.getBool("TESTIMAGE_AUTO"):
+         bb.build.addtask("testsdk", None, "do_populate_sdk", d)
+         bb.build.addtask("testsdkext", None, "do_populate_sdk_ext", d)
  }
+diff --git a/meta/conf/fragments/yocto-autobuilder/autobuilder.conf b/meta/conf/fragments/yocto-autobuilder/autobuilder.conf
+index 1f16c87d98a..73ae20ab45e 100644
+--- a/meta/conf/fragments/yocto-autobuilder/autobuilder.conf
++++ b/meta/conf/fragments/yocto-autobuilder/autobuilder.conf
+@@ -1,7 +1,7 @@
+ BB_CONF_FRAGMENT_SUMMARY = "Set default variables for Yocto Project Autobuilder builds"
+ BB_CONF_FRAGMENT_DESCRIPTION = "Default variables for Yocto Project Autobuilder builds"
  
-diff --git a/meta/recipes-gnome/gcr/gcr_4.4.1.bb b/meta/recipes-gnome/gcr/gcr_4.4.1.bb
-index f2f7e5633d0..63573389d75 100644
---- a/meta/recipes-gnome/gcr/gcr_4.4.1.bb
-+++ b/meta/recipes-gnome/gcr/gcr_4.4.1.bb
-@@ -18,7 +18,7 @@ UPSTREAM_CHECK_REGEX = "gcr-(?P<pver>\d+\.\d+\.(?!9\d+)\d+(\.\d+)?)"
+-QEMU_USE_KVM ?= 'True'
++QEMU_USE_KVM ?= True
+ INHERIT += 'report-error'
+ PREMIRRORS = ''
+ BB_GENERATE_MIRROR_TARBALLS = '1'
+diff --git a/meta/conf/templates/default/local.conf.sample b/meta/conf/templates/default/local.conf.sample
+index a4178edff11..0e903e42ec8 100644
+--- a/meta/conf/templates/default/local.conf.sample
++++ b/meta/conf/templates/default/local.conf.sample
+@@ -145,7 +145,7 @@ USER_CLASSES ?= "buildstats"
+ # run tests against any SDK that are built. To enable this uncomment these lines.
+ # See meta/classes-recipe/test{image,sdk}.bbclass for further details.
+ #IMAGE_CLASSES += "testimage testsdk"
+-#TESTIMAGE_AUTO:qemuall = "1"
++#TESTIMAGE_AUTO:qemuall = True
  
- SRC_URI[archive.sha256sum] = "c4442c15d4330f17a1f5194df08c576877af68412ab2521446a93bd5e24c931b"
+ #
+ # Interactive shell configuration
+diff --git a/meta/lib/oeqa/selftest/cases/barebox.py b/meta/lib/oeqa/selftest/cases/barebox.py
+index 3f8f232432d..a209d28e4ad 100644
+--- a/meta/lib/oeqa/selftest/cases/barebox.py
++++ b/meta/lib/oeqa/selftest/cases/barebox.py
+@@ -29,7 +29,7 @@ class BareboxTest(OESelftestTestCase):
+         self.write_config("""
+ QB_DEFAULT_KERNEL = "barebox-dt-2nd.img"
+ PREFERRED_PROVIDER_virtual/bootloader = "barebox"
+-QEMU_USE_KVM = "False"
++QEMU_USE_KVM = False
+ """)
  
--PACKAGECONFIG ??= "${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'vapi', '', d)}"
-+PACKAGECONFIG ??= "${@'vapi' if d.getBool('GI_DATA_ENABLED') else ''}"
- PACKAGECONFIG[ssh_agent] = "-Dssh_agent=true,-Dssh_agent=false,libsecret"
- # Socket activation for the ssh-agent
- PACKAGECONFIG[systemd] = "-Dsystemd=enabled,-Dsystemd=disabled,systemd"
-diff --git a/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb b/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb
-index b03a9cf4156..5e6eceeb060 100644
---- a/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb
-+++ b/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb
-@@ -48,7 +48,7 @@ EXTRA_OEMESON:append:class-target = " \
-     -Dgi_cross_binary_wrapper=${B}/g-ir-scanner-qemuwrapper \
-     -Dgi_cross_ldd_wrapper=${B}/g-ir-scanner-lddwrapper \
-     -Dgi_cross_pkgconfig_sysroot_path=${PKG_CONFIG_SYSROOT_DIR} \
--    ${@bb.utils.contains('GI_DATA_ENABLED', 'True', '-Dbuild_introspection_data=true', '-Dbuild_introspection_data=false', d)} \
-+    ${@'-Dbuild_introspection_data=true' if d.getBool('GI_DATA_ENABLED') else '-Dbuild_introspection_data=false'} \
-     ${@'-Dgir_dir_prefix=${libdir}' if d.getVar('MULTILIBS') else ''} \
- "
+         bitbake("virtual/bootloader core-image-minimal")
+diff --git a/meta/lib/oeqa/selftest/cases/sdk.py b/meta/lib/oeqa/selftest/cases/sdk.py
+index ec1690e1277..61c9acb38c9 100644
+--- a/meta/lib/oeqa/selftest/cases/sdk.py
++++ b/meta/lib/oeqa/selftest/cases/sdk.py
+@@ -94,7 +94,7 @@ IMAGE_INSTALL:append = " selftest-hello"
  
-diff --git a/meta/recipes-gnome/libadwaita/libadwaita_1.10.0.bb b/meta/recipes-gnome/libadwaita/libadwaita_1.10.0.bb
-index 21c0395b844..2f74f961c95 100644
---- a/meta/recipes-gnome/libadwaita/libadwaita_1.10.0.bb
-+++ b/meta/recipes-gnome/libadwaita/libadwaita_1.10.0.bb
-@@ -25,4 +25,4 @@ PACKAGECONFIG[examples] = "-Dexamples=true,-Dexamples=false"
+         image = "core-image-minimal"
  
- FILES:${PN} += "${datadir}/metainfo"
+-        self.write_config('QEMU_USE_KVM = "1"')
++        self.write_config('QEMU_USE_KVM = True')
  
--EXTRA_OEMESON += "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '-Dvapi=true', '-Dvapi=false', d)}"
-+EXTRA_OEMESON += "${@'-Dvapi=true' if d.getBool('GI_DATA_ENABLED') else '-Dvapi=false'}"
-diff --git a/meta/recipes-gnome/libportal/libportal_0.11.0.bb b/meta/recipes-gnome/libportal/libportal_0.11.0.bb
-index 9e5e84947e0..a942d126658 100644
---- a/meta/recipes-gnome/libportal/libportal_0.11.0.bb
-+++ b/meta/recipes-gnome/libportal/libportal_0.11.0.bb
-@@ -22,7 +22,7 @@ PACKAGECONFIG ??= "${@oe.utils.vartrue('CAN_GTK', 'gtk3', '', d)} \
- PACKAGECONFIG[gtk3] = "-Dbackend-gtk3=enabled,-Dbackend-gtk3=disabled,gtk+3"
- PACKAGECONFIG[gtk4] = "-Dbackend-gtk4=enabled,-Dbackend-gtk4=disabled,gtk4"
+         # generate image and SDK
+         bitbake(f"{image}")
+diff --git a/meta/lib/oeqa/selftest/cases/uboot.py b/meta/lib/oeqa/selftest/cases/uboot.py
+index 556b1277330..cea76eab90b 100644
+--- a/meta/lib/oeqa/selftest/cases/uboot.py
++++ b/meta/lib/oeqa/selftest/cases/uboot.py
+@@ -34,7 +34,7 @@ class UBootTest(OESelftestTestCase):
+         self.write_config("""
+ QB_DEFAULT_BIOS = "u-boot.bin"
+ PREFERRED_PROVIDER_virtual/bootloader = "u-boot"
+-QEMU_USE_KVM = "False"
++QEMU_USE_KVM = False
+ """)
+         bitbake("virtual/bootloader core-image-minimal")
  
--EXTRA_OEMESON = "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '-Dvapi=true', '-Dvapi=false', d)} \
-+EXTRA_OEMESON = "${@'-Dvapi=true' if d.getBool('GI_DATA_ENABLED') else '-Dvapi=false'} \
-                  -Dbackend-qt5=disabled -Dbackend-qt6=disabled"
+@@ -64,7 +64,7 @@ QEMU_USE_KVM = "False"
+         self.assertEqual(host_arch, build_arch, 'HOST_ARCH %s and BUILD_ARCH %s must match for KVM' % (host_arch, build_arch))
  
- PACKAGES =+ "${PN}-gtk3 ${PN}-gtk4"
-diff --git a/meta/recipes-gnome/librsvg/librsvg_2.63.4.bb b/meta/recipes-gnome/librsvg/librsvg_2.63.4.bb
-index a6fd4cea286..94ab29ea928 100644
---- a/meta/recipes-gnome/librsvg/librsvg_2.63.4.bb
-+++ b/meta/recipes-gnome/librsvg/librsvg_2.63.4.bb
-@@ -57,7 +57,7 @@ BUILD_LDFLAGS += " -ldl"
+         self.write_config("""
+-QEMU_USE_KVM = "1"
++QEMU_USE_KVM = True
  
- PACKAGECONFIG ??= "gdkpixbuf gdkpixbuf-loader \
-                    ${@bb.utils.contains('PTEST_ENABLED', '1', 'apitest', '', d)} \
--                   ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'vala', '', d)}"
-+                   ${@'vala' if d.getBool('GI_DATA_ENABLED') else ''}"
+ # Using u-boot in EFI mode, need ESP partition for grub/systemd-boot/kernel etc
+ IMAGE_FSTYPES:pn-core-image-minimal:append = " wic"
+diff --git a/meta/lib/oeqa/selftest/cases/uki.py b/meta/lib/oeqa/selftest/cases/uki.py
+index 47ca26a9489..ae48e18ea22 100644
+--- a/meta/lib/oeqa/selftest/cases/uki.py
++++ b/meta/lib/oeqa/selftest/cases/uki.py
+@@ -48,7 +48,7 @@ QB_DEFAULT_KERNEL = "none"
+ UKI_CMDLINE = "rootwait root=LABEL=root console=${KERNEL_CONSOLE}"
  
- PACKAGECONFIG[avif] = "-Davif=enabled,-Davif=disabled,dav1d"
- PACKAGECONFIG[gdkpixbuf] = "-Dpixbuf=enabled,-Dpixbuf=disabled,gdk-pixbuf"
-diff --git a/meta/recipes-graphics/pango/pango_1.58.3.bb b/meta/recipes-graphics/pango/pango_1.58.3.bb
-index f1e6560f191..1eb9851a2da 100644
---- a/meta/recipes-graphics/pango/pango_1.58.3.bb
-+++ b/meta/recipes-graphics/pango/pango_1.58.3.bb
-@@ -21,7 +21,7 @@ GIR_MESON_DISABLE_FLAG = "disabled"
- SRC_URI[archive.sha256sum] = "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac"
+ # disable kvm, breaks boot
+-QEMU_USE_KVM = ""
++QEMU_USE_KVM = False
  
- DEPENDS = "glib-2.0 glib-2.0-native fontconfig freetype virtual/libiconv cairo harfbuzz fribidi"
--DEPENDS += "${@' python3-docutils-native' if d.getVar('GIDOCGEN_ENABLED') == 'True' else ''}"
-+DEPENDS += "${@' python3-docutils-native' if d.getBool('GIDOCGEN_ENABLED') else ''}"
+ IMAGE_CLASSES:remove = 'testimage'
+ """ % (image))
+@@ -110,7 +110,7 @@ UKI_CMDLINE = "rootwait root=LABEL=root console=${KERNEL_CONSOLE}"
+ UKI_DEVICETREE = ""
  
- PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'x11', d)}"
+ # disable kvm, breaks boot
+-QEMU_USE_KVM = ""
++QEMU_USE_KVM = False
  
-diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0-python_1.28.9.bb b/meta/recipes-multimedia/gstreamer/gstreamer1.0-python_1.28.9.bb
-index 08ba2e30b56..7d10f0d4847 100644
---- a/meta/recipes-multimedia/gstreamer/gstreamer1.0-python_1.28.9.bb
-+++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0-python_1.28.9.bb
-@@ -32,6 +32,6 @@ REQUIRED_DISTRO_FEATURES = "gobject-introspection-data"
- # python3-pygobject is skipped without GI data, which also depends on
- # qemu-usermode in MACHINE_FEATURES, so skip along with it.
- python() {
--    if not bb.utils.to_boolean(d.getVar("GI_DATA_ENABLED")):
-+    if not d.getBool("GI_DATA_ENABLED"):
-         raise bb.parse.SkipRecipe("GI not available")
- }
-diff --git a/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb b/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
-index 505b58aa592..adc6476fb06 100644
---- a/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
-+++ b/meta/recipes-sato/webkit/webkitgtk_2.54.4.bb
-@@ -86,8 +86,8 @@ PACKAGECONFIG[bubblewrap] = "-DENABLE_BUBBLEWRAP_SANDBOX=ON -DBWRAP_EXECUTABLE=$
+ IMAGE_CLASSES:remove = 'testimage'
+ """
+diff --git a/meta/lib/oeqa/selftest/cases/wic.py b/meta/lib/oeqa/selftest/cases/wic.py
+index 1ce3255407e..b29b8a2d27c 100644
+--- a/meta/lib/oeqa/selftest/cases/wic.py
++++ b/meta/lib/oeqa/selftest/cases/wic.py
+@@ -1681,7 +1681,7 @@ QB_DEFAULT_BIOS = "u-boot.bin"
+ QB_DRIVE_TYPE = "/dev/vd"
  
- EXTRA_OECMAKE = " \
-                  -DPORT=GTK \
--                 ${@oe.utils.vartrue('GI_DATA_ENABLED', '-DENABLE_INTROSPECTION=ON', '-DENABLE_INTROSPECTION=OFF', d)} \
--                 ${@oe.utils.vartrue('GIDOCGEN_ENABLED', '-DENABLE_DOCUMENTATION=ON', '-DENABLE_DOCUMENTATION=OFF', d)} \
-+                 ${@'-DENABLE_INTROSPECTION=ON' if d.getBool('GI_DATA_ENABLED') else '-DENABLE_INTROSPECTION=OFF'} \
-+                 ${@'-DENABLE_DOCUMENTATION=ON' if d.getBool('GIDOCGEN_ENABLED') else '-DENABLE_DOCUMENTATION=OFF'} \
-                  ${@oe.utils.vartrue('DEBUG_BUILD', '-DWEBKIT_NO_INLINE_HINTS=ON', '-DWEBKIT_NO_INLINE_HINTS=OFF', d)} \
-                  -DENABLE_MINIBROWSER=ON \
-                  -DUSE_GTK4=ON \
-@@ -158,8 +158,8 @@ COMPATIBLE_HOST:x86 = "null"
+ # disable kvm, breaks boot
+-QEMU_USE_KVM = ""
++QEMU_USE_KVM = False
  
- # introspection inside qemu-arm hangs forever on musl/arm builds
- # therefore disable GI_DATA
--GI_DATA_ENABLED:libc-musl:armv7a = "False"
--GI_DATA_ENABLED:libc-musl:armv7ve = "False"
-+GI_DATA_ENABLED:libc-musl:armv7a = False
-+GI_DATA_ENABLED:libc-musl:armv7ve = False
+ IMAGE_CLASSES:remove = 'testimage'
+ """
+diff --git a/meta/lib/oeqa/targetcontrol.py b/meta/lib/oeqa/targetcontrol.py
+index 6510f9fcd08..6e3fa6003ce 100644
+--- a/meta/lib/oeqa/targetcontrol.py
++++ b/meta/lib/oeqa/targetcontrol.py
+@@ -108,7 +108,7 @@ class QemuTarget(BaseTarget):
+         dump_dir = d.getVar("TESTIMAGE_DUMP_DIR")
+         if not dump_dir:
+             dump_dir = os.path.join(d.getVar('LOG_DIR'), 'runtime-hostdump')
+-        use_kvm = oe.qemu.qemu_use_kvm(d.getVar('QEMU_USE_KVM'), d.getVar('TARGET_ARCH'))
++        use_kvm = oe.qemu.qemu_use_kvm(d.getBool('QEMU_USE_KVM'), d.getVar('TARGET_ARCH'))
  
- # Can't be built with ccache
- CCACHE_DISABLE = "1"
-diff --git a/meta/recipes-support/appstream/appstream_1.2.3.bb b/meta/recipes-support/appstream/appstream_1.2.3.bb
-index 84e5791e650..0a01c9b11a4 100644
---- a/meta/recipes-support/appstream/appstream_1.2.3.bb
-+++ b/meta/recipes-support/appstream/appstream_1.2.3.bb
-@@ -37,7 +37,7 @@ PACKAGECONFIG[wayland] = "-Ddisplay-detection=wayland,-Ddisplay-detection=none,w
- 
- FILES:${PN} += "${datadir}"
- 
--EXTRA_OEMESON += "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '-Dvapi=true', '-Dvapi=false', d)} -Dman=false"
-+EXTRA_OEMESON += "${@'-Dvapi=true' if d.getBool('GI_DATA_ENABLED') else '-Dvapi=false'} -Dman=false"
- 
- BBCLASSEXTEND = "native"
- 
-diff --git a/meta/recipes-support/atk/at-spi2-core_2.62.2.bb b/meta/recipes-support/atk/at-spi2-core_2.62.2.bb
-index bc9c8fa0c21..802d3ee0b1b 100644
---- a/meta/recipes-support/atk/at-spi2-core_2.62.2.bb
-+++ b/meta/recipes-support/atk/at-spi2-core_2.62.2.bb
-@@ -16,7 +16,7 @@ DEPENDS = " \
- 	glib-2.0 \
- 	glib-2.0-native \
- 	libxml2 \
--	${@'python3-sphinx-native' if d.getVar('GIDOCGEN_ENABLED') == 'True' else ''} \
-+	${@'python3-sphinx-native' if d.getBool('GIDOCGEN_ENABLED') else ''} \
- "
- 
- # For backwards compatibility
-diff --git a/meta/recipes-support/libical/libical_4.0.9.bb b/meta/recipes-support/libical/libical_4.0.9.bb
-index ca8c129da85..b00034ab15b 100644
---- a/meta/recipes-support/libical/libical_4.0.9.bb
-+++ b/meta/recipes-support/libical/libical_4.0.9.bb
-@@ -18,7 +18,7 @@ inherit cmake pkgconfig gobject-introspection vala github-releases
- DEPENDS += "libical-native"
- 
- PACKAGECONFIG ??= "icu glib \
--                   ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'introspection vala', '', d)}"
-+                   ${@'introspection vala' if d.getBool('GI_DATA_ENABLED') else ''}"
- PACKAGECONFIG[bdb] = ",-DCMAKE_DISABLE_FIND_PACKAGE_BerkeleyDB=True,db"
- PACKAGECONFIG[glib] = "-DLIBICAL_GLIB=True,-DLIBICAL_GLIB=False,glib-2.0-native libxml2-native glib-2.0 libxml2"
- # ICU is used for RSCALE (RFC7529) support
-diff --git a/meta/recipes-support/vte/vte_0.84.3.bb b/meta/recipes-support/vte/vte_0.84.3.bb
-index af6b16b8df6..4e387cc08c7 100644
---- a/meta/recipes-support/vte/vte_0.84.3.bb
-+++ b/meta/recipes-support/vte/vte_0.84.3.bb
-@@ -24,8 +24,8 @@ SRC_URI[archive.sha256sum] = "eb3cfccf16d394956ab3f339115aa20b0c736ffbd279daf980
- 
- ANY_OF_DISTRO_FEATURES = "${GTK3DISTROFEATURES}"
- 
--EXTRA_OEMESON += "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '-Dvapi=true', '-Dvapi=false', d)}"
--EXTRA_OEMESON:append = " ${@bb.utils.contains('GI_DATA_ENABLED', 'False', '-Ddocs=false', '', d)}"
-+EXTRA_OEMESON += "${@'-Dvapi=true' if d.getBool('GI_DATA_ENABLED') else '-Dvapi=false'}"
-+EXTRA_OEMESON:append = " ${@'' if d.getBool('GI_DATA_ENABLED') else '-Ddocs=false'}"
- 
- PACKAGECONFIG ??= " \
- 	gnutls \
-@@ -61,4 +61,4 @@ FILES:${PN}-dev += "${datadir}/glade/"
- # Bail out! VTE:ERROR:../sources/vte-0.80.3/src/vtegtk.cc:158:void style_provider_parsing_error_cb(GtkCssProvider *, void *, GError *): assertion failed (error == NULL): Expected an identifier (gtk-css-parser-error-quark, 1)
- # qemu: uncaught target signal 6 (Aborted) - core dumped
- # https://gitlab.gnome.org/GNOME/vte/-/issues/2910
--GI_DATA_ENABLED:toolchain-clang:arm = "False"
-+GI_DATA_ENABLED:toolchain-clang:arm = False
+         # Log QemuRunner log output to a file
+         import oe.path
