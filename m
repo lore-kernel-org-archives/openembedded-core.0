@@ -1,180 +1,221 @@
-Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.38])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.77849.1797262359515775853
+Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.66])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.77892.1797262449982246069
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:32:39 -0800
+ Mon, 14 Dec 2026 07:34:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=jPd9vwwa;
- spf=pass (domain: est.tech, ip: 52.101.72.38, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=cpMt/vqR;
+ spf=pass (domain: est.tech, ip: 52.101.72.66, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aN+FyLv+Dlv3UOyKHlh3HltQhCJT8y2NT0OGsRtY/0MX1e5qfiTzB3CEbFjHWOgNtuDrs/4Sn8cXqp0ttzLKJKAAS6kzORZwSNchRrB/wJS8NPlrsB3mHti7bc0OCvDTNMOsd29Ezgq4Ul2QMJxtCEY4PWPOF1uJJqw/OYAhV/NfHrU4P+h4yCLxkuANRafDhdW/Nn6x/1n+wSWjS+scxIJelT6RluFU8yx3cosCn1CIorU9/xIufCb8Q0VrOhEDUNGYEINuHNJpye4jyCL0eHsIiz5IOoSt5ynZq5lo9CfIzc7t6tUccrkLG3ASU8Thc2E3WRTNkW1G/12WSfONDw==
+ b=WGoj56A1TwE2faP1jOHqe1aIAGpOs1b9MEQ2QBZwki6ZXsbBYoPMftcsL1FhxQt97E/8NjaMa5099NsVsPx1CPgKuv65B7nQEDdZ6v2XLoSShptNOu5/S9cd2eOEmbnkbPXjWEItD2igV+wyVKO5CSGVYfEh4zqo8D9VPeGhTKR6RMtII8mphpctRW92ctAxdNCE4/uWzoVYalNctEPL9S6XREAzjw2mci5qR73ztRtTM8hrnJS97GxK9cq8LgjyKFPv+OtVOz4djfl2BK1Y1pHfaRaa8eSMQT9LXS3Jf0CKPjcQfNsiI4S6WZkPCS1r8pEjQn/SXQ0H8ZTLqbgx6w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BvfLIiVt0TkqE6n8MU+9mGHcT6eYt2h+0j9QIIQqX8I=;
- b=tn/hRcagLUY87lDthCosbPTQiIz4ytHq6bmgGH5bW0mMcS2zQ/TRBZ7h70+ptEhEU5Rdg9T2f1VO9FRvlDJIqzgjGEPnGhGFFuGaqqFVRgKrjIaJD6qHGkDt4kPnY/HI7yM3dtdcUrDklGwiYLrDG99XU5m0EY5X2l/x9M0VujzT68aIzKp0grEtdAXUIz3tKZwn0qQGwWt3Jd2d0xmuicvKxDH9NTWJTo38Yf+CWZvahbOidrsrIYzVXnURXXKu0eWPEahtUw6o5o6PyVE8IAYHnHviHhMyt+ApHzfhIk90QbzvG/ASA/zUwDO/jq8kAGQkzc124JtWT+xk+wPe7g==
+ bh=oZU/22iJ2Ev8kHK+fGIFdTsP3mRR+zc6MnKtzVgTDxA=;
+ b=Mxf1jj6DgNKnFJ6wqaBYJ8Epm+OCfpVol24pjwR7sown15E+RftC4WJybOqJylhKjEQNbQhzjJGOpZmJxvOZK9YeC01vP/vm/ydEuu5qPp629jYCZS0eC20bBzSLPkvRBccmJZxAGrvmCB1Ab7p1WTbMuUjWWzpln6vdy/Rr6l2Q442IyUZLRSuWkrPARNsqmuQDqoN15Qrblj0jbomTv/6Atc2xSDWQHDuXJU/HxphqQrEv+hSxitf3uQNOyTzp0x+nPPlDFkTWNt20mqX4zweYp06JNc6UNiBNE1xbXeStmathrgQahzHV4nRyCMUJWEs/eN/Loqw4EyhM0DPd/A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BvfLIiVt0TkqE6n8MU+9mGHcT6eYt2h+0j9QIIQqX8I=;
- b=jPd9vwwab2PVYnypgqCZzDkErRaaC5lbYpOWN7zQ99tq23HoyPerNqphiF6ezGTBIMJQIdLnMn5S0kHpmBdiJlSIj6eFG0p9WIRtQQcSrpcCxw+8kBSHMGXDScofJEPL2iKz9zzgwNDohrJ5WpzW1Bo8SyUbDU/78ggRP9Ow4FzNkfD2pc//udZcbpi7jyHsk9iYi5Z4nOSs6jNeBK3uWK4nlx5VmQLRtS6147kK0DgLKSsozv5SqH3KP8dHDct5Bv5HTZS/Luwc3yLjunl3r2pj9zWc+nARbAjAbvPm2jew+JhejxJjqVR5KgRtWZ1aK9N/vQQCUm1HSwVYt1Dqaw==
+ bh=oZU/22iJ2Ev8kHK+fGIFdTsP3mRR+zc6MnKtzVgTDxA=;
+ b=cpMt/vqRo2vP1g8I2h4owBg71Y3ieChs+F72+tqjO3m9hxIycDhKsZZndkjp8ANq04S/QHcmOx/jhkdogK+dTPuz2sVr+ViaFZ3/cGhNS3vVVOjQt7wCrZ1hUf1/nNC2fvKA1dLHRyM+yxdzE5fQu1pRDpCG1xGQSg1a/afewg/PgZp9aTArmxT4Aj9ZlwbmtvK8K+WCc6fTVgrsGz48t2EwmWA0Eprx1q3Q9WKj2e+BM3RN8Zb9sQSS9k4pP/w7kqaqo3GTweF/zGpoMa3GuF0OYI37w0bMkpgKpy9OFOnZXCga9aPFaNtsShYMxRolkIgf5JJPEd6jQ7Jg1UH6/A==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by DB4P189MB2413.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 14 Dec 2026
- 15:32:02 +0000
+ by AM8P189MB1171.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 14 Dec 2026
+ 15:33:11 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 15:32:02 +0000
+ 15:33:11 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH v2 1/2] elfutils: replace test_nlist CFLAGS patch with a make override
-Date: Mon, 14 Dec 2026 16:31:59 +0100
-Message-ID: <20261214153159.98543-1-jaipaul.cheernam@est.tech>
+Subject: [PATCH v2 2/2] elfutils: use upstream's parallel test harness for ptest
+Date: Mon, 14 Dec 2026 16:33:09 +0100
+Message-ID: <20261214153309.98582-1-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261204120821.88472-5-jaipaul.cheernam@est.tech>
-References: <20261204120821.88472-5-jaipaul.cheernam@est.tech>
+In-Reply-To: <20261204120821.88472-6-jaipaul.cheernam@est.tech>
+References: <20261204120821.88472-6-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: LO0P265CA0002.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:355::15) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DUZPR01CA0344.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b8::9) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DB4P189MB2413:EE_
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|AM8P189MB1171:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: beb233b0-89ab-4324-a350-644baf5cf536
-request-id: 3b791542-5266-4e93-470d-08df59f7664f
-X-MS-Office365-Filtering-Correlation-Id: 3b791542-5266-4e93-470d-08df59f7664f
+client-request-id: ef02f551-941b-4688-ae2d-f15bf95a57de
+request-id: ce104314-952a-4086-4549-08df59f78f6b
+X-MS-Office365-Filtering-Correlation-Id: ce104314-952a-4086-4549-08df59f78f6b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|56012099006|11063799006|12006099003|29003799003|261009223027099003|25016099003|6133799003|3023799007|18002099003|22082099003|261022075727099003|261028144727099003|261102123227099003|261021123027099003|261026140227099003|261021121427099003|261022105027099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: q8FmC4MsZOP1+rMb833LMwNMOWBOMZKJg/v7XE7iWx5yeBJrw1xIk7VRTLCyCHB2AeL3eZNA4BwDgUWxm9mC7kSEDrO3CuMOq8pacsmH6xSQQsWKTJFLogvGzuixZ/ZZt1cbLDgfk3lWV72ZYqiETuwigOBfF1W1Olca79US+ytvVOIqax1euNNrmIuyUS19EOe5+9rFtYwhN+SiA+CaUmDnHD1TA47nXl+GCKmOoXRszk5Ns0LvVmqv2uSC5fv7RtQVtr23coRSo/1+3wj7filVzb1hwpkAZ0TDQ2Q5WDD9ZPe2Cn9e2wsgcqI1c+PGMnliQ90lme+RIIzdAGhdy5DdkA9c5mfHvx8GmDh15WLkepV30iya8R67yE2xdvQrzEgJTkQi+435gStAyXRWIJbhn6GnapmMFaFjgVX6Zpvh/TPUX67MtBha/py060awecSP/+B/sLwYmludz8Z/b3jVNvB2RS461osCGzGpL9pbYmhGKDFrCu6RlwkSvYQCPc+qLwEAGV8KvFX/+Hb2UhqGY9LePNlles8YyPB0/YzoQNZCN5sKA/HBGTZ51lkE3ECZd2E7EGTvrfUsgLDWzOA4PoPGdbRqEueZyJlR+ijxHX35/cGiLlwMJ0Z/9/sel6m0ntl5eD7oseGxH74YPo5bEU3ssfuY3VN4jGpsdBk=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(11063799006)(12006099003)(29003799003)(261009223027099003)(25016099003)(6133799003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021123027099003)(261026140227099003)(261021121427099003)(261022105027099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|56012099006|11063799006|10086099003|261009223027099003|6133799003|3023799007|18002099003|22082099003|261022115727099003|261102124527099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261021123027099003|261022113327099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 3nfWW6lIwEF+h1ipuZYsB5UwCGDht4UFvYZCD/tIQG3krzQGN18igK/z0uWkj53siShxXIpNmhj0+aRNsmKGu008nmANT/Of72xenNRGuc/CDcPnTEK0vDl9IwvJyd2JW9KIaRseEwQhMto080RauU7uGZIAKWDdDljHJcBvZ33ds2dYSIGBhdMgSyEYCEkrKoV2LiX486cC8mNYnkKpfTwtc/7DguL5EN6aT8DsvHQ5qmgU/lz178RcGKw6WeY6yPJRcCnbQFgJs7dMFO7JfY8OrLrk89dg1MlNQh91HDtE1w71McFQ5cLQqU3iquXgQ2bIrRKv3hhJPqeA7Wvk6UGTG/oHPndmPChIGp+i9hBbYwVrmfapBjUlVbeI/j2LVz0QsJfouEH1VrrTsg9tnKh7s1Yeuz3AQ4OJtFeqvPi3nRhO9ghMUCjMxvLwS6vQO6EHEXf+zV9289Ao4QOtix4KdbpiOrP9yI/9N5XHWFU7rzKHIdz9QcHbhdqaeKJFhvGzZkbNFJy3t++af9bAeZ8vfDA0ab01BezBnd6mCkCHPPyLRO8DRrI+HCrXqW8nbPDhc338b5VSAlaCF2aujI86SDVEwEuAc3JKM8+hHSSXXq5iqvMrEZMbtabPTDlSl4KxDnA83GSTRs4ts9AtzuYUgYu3cFIIjDxbs1Lp8Iw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(10086099003)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261022115727099003)(261102124527099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261021123027099003)(261022113327099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2/BEgL6fD51fZu5u7ku9voGwCUtcPpPzKo3T7kkxhbXg8XYlpLq/FkGrtp1s?=
- =?us-ascii?Q?MzDrWcPK6PQMdDCM7sVYfI7qexEkX/S8/Kvz3g3ePWTKWDrsaA6syN1YgqI0?=
- =?us-ascii?Q?+ih+jt+I8ScVU/n7N2mx33ikdEWwJ+VOVIj9zpS2Sbj6c8KSE+AXdwPv7DOQ?=
- =?us-ascii?Q?pdos6l0HLr5nySQm//XcY8fxgU6NZPsCN8brW7Z9AJaV7RzweSfK1W/hLSwm?=
- =?us-ascii?Q?k0Y1PBqx2jeNqTas/5jXHq4uTZZ1RVXlMuQnGrqMZJjOOzwE6DdZCTFWrq3e?=
- =?us-ascii?Q?aoma4KEcSqaxSe42ANFd7cOwilU+vhxjlQgvKFKXExGnnDOCh3VZPk2Y384G?=
- =?us-ascii?Q?kDUrmsPZFSm/bsfRlPWZv7D/ParnNXtHvSPZUT/c0MS7ID+jUC9zSb5FeDbt?=
- =?us-ascii?Q?2lzntZnYg848UemuUz5r4/5o97pNoybH7XiulDmUya9HbRHm3hjYtlh8mkDZ?=
- =?us-ascii?Q?y4PfhTXoFc+OIDNLhPGOrIm4pj9xCE06ysbnKKqU5URQCUoyNyddMplGpyrO?=
- =?us-ascii?Q?kOF9OcdxpLcDTy8Da5u0eOjLXN1ODfEcdiEMPZSJZqxK0HwFR8cJQp5zkKWk?=
- =?us-ascii?Q?K9goJp1N0G2vjnHvKJta3fA9DKwzuk/QikfxIXhbKCzrWDiJ/j+wdEORZuLz?=
- =?us-ascii?Q?ohfv6yP2juLdwhs4TwtXbYltFbFnjkMM+ma7Fk0cR1zOs5tg5PQhOcweS+07?=
- =?us-ascii?Q?HfQN6hzfUSFUzldN/7L0F4sEbaPPim/kJ674QjEU2XsNwTgAg52E7ry7a1vl?=
- =?us-ascii?Q?aRkG9zWuwPGn268RHHlIHVWR1LHB2dMwGeyIzr+LOHe0WyFEdwdEXwpspxwx?=
- =?us-ascii?Q?iRK06jUtqYJXssLj4cFfeVFTg2ftGazarWFLbGxOSxj1EaUuGxZuuYHqs1ew?=
- =?us-ascii?Q?8m+eqvFfaep+aMl51MmeQQHTbUKy9FaPm65oMD+qh3QJCy7QXyYy+OWntfyP?=
- =?us-ascii?Q?J1ZrMJ05/3n8ou9gkIHKdgw3ovFQmYkGw9HwKbYX4zIbvSTIDdKa9h7AOmlT?=
- =?us-ascii?Q?VTyQIHAiwsQVkWYB6WrQIJlMeA0EX60OYb9k8wQharXUOSAsTAd7O+2EE0+e?=
- =?us-ascii?Q?NGmxwxAc+K02KTkuuqICIkWsZTo70gk+g3Xu+ngD0ndWrueqMLPq0k4r0qee?=
- =?us-ascii?Q?JiH6lZXbjzZE+6CpuRDuefIodTXkZcVxl2GqThCvjEYe+R34oF97B9RrZ+EY?=
- =?us-ascii?Q?MH2XH6eds31aIBAF/m8rvSJEk9DSN7P7+JWCrx+ve31rGjkmyVXgTVQIN36v?=
- =?us-ascii?Q?rj5ubhYHDFiGHR6ak3qqcDts55YdFh4IgeBiGKuILKAYS0jUPPARJbDTQcFW?=
- =?us-ascii?Q?mBSHjq3b3c0fN2erytgDKuvj/Lqkm/LN9a4uW1U/rLvGR/GZjLPXNYk1pNxb?=
- =?us-ascii?Q?OqlXDQ6byNkUi4TpKKSqF3KuR21ID8TcQOAOVcQ2DBO+ngaLA74czTgIQ4HF?=
- =?us-ascii?Q?vLDWx3HxadKNzZ0H88gp9qv+/bwp9zGJSEz5EJ/yhkuN7rAOEviRUxYL8IP6?=
- =?us-ascii?Q?WalwCqS6xugf5WHTmyDrXkN4LRzTbTa4rZ4YvguCgrGgCN/w/1ZddmV5VptE?=
- =?us-ascii?Q?MahZIIjQbzFO9ebCbEFdaP+F1LU7YobFmYDulsLIHb45j8N4HUshY6mdF/GV?=
- =?us-ascii?Q?FtJxrGUSz8dTe5iIqcR4zLPnCqdPNXfLy9Pq7FnMsocYwE5GULB5DTCpDyuv?=
- =?us-ascii?Q?feG0kqxOwN0ktMVxPnYlF8e3rXqibxhz5tSJeO39SrQpWz2Fy68beO1ojx+i?=
- =?us-ascii?Q?9GEVM+Wx2d8sKYQdld6nSF2DYAHIzkQ=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?M2+g0vpp+YoYkF7/figPicrXdS053Gy76IJV8BLhb2K6z7Chvu82wjyfBgo3?=
+ =?us-ascii?Q?ItkOD/NiAApQYvYHpL5bMCfpnt/G5foze983l7HaxtIYANAVJFcYjLROHHy9?=
+ =?us-ascii?Q?BwSc/An0u4FqDFufd/Unp8tS3vmXZVo7oTrJsil3zHFXt24f1NuhWM++aIce?=
+ =?us-ascii?Q?4JY52KAT8ZfjK7J1t0a+FmON1kN4NQCRZsA2khCm33a6/kNxcSESdxUun44H?=
+ =?us-ascii?Q?cXqFQZKNEq4yiPFnihafpn9J/P3djZSvv8evcB6DxVURyv2lL1o6tA2Vp8x6?=
+ =?us-ascii?Q?NyzNR9fC348FSLHL+cSuNRLIUZ3OeyjCARM6XRyOPdcs0FWSodO4gNCEGL0G?=
+ =?us-ascii?Q?Wk6lA9b4pFUgroJmN2qfDqG4rHWgaGjzyuVBmQMVRRZOBQDL+Fd2yMwrBLjj?=
+ =?us-ascii?Q?zJZb5et3zvAwVc5fCNkegXjs0IcIgiHwSZdE+FVFmz2uop7yPjZB1eSTUZJn?=
+ =?us-ascii?Q?tJJOGC/oxwUNa5sbL6L9uEAdcJ7vPC9QcV+cYtPwVRaUQrx6fXSTEjI+AR/c?=
+ =?us-ascii?Q?lqBiGFFCbQ1J4mj28W8MH26rXTOfLTk/qlA8jSi6MVZa+Hy88e5bnSSsX/qF?=
+ =?us-ascii?Q?YxtWVFpjdqzVciS+gkFv4Y3e/qQAUgDCTPulSI/FlgnxN/gkB4XN6XKGO7EM?=
+ =?us-ascii?Q?SbutUEuJt3q3lOMsTh2wRPUQSokXzwqE6zapdY/9A9Z7Q4w14NYQPpikw+Tt?=
+ =?us-ascii?Q?FlRolJlSsq/wppdgCnSmeT/kjhm1uLLpOz0wB6c6fSdwgYVW5pZW4yJn4HxD?=
+ =?us-ascii?Q?1K/O0V0sFKK0UYtb9O20GirVft/EhmhyVQDqHn/3KDYlgmMQS6u77DaOZq+N?=
+ =?us-ascii?Q?SGc9BJpfWYX0dr/jPVUUdV4ciDr1PTEOW9ybG84K2tTv+Tv+mvIBB7NXCnAe?=
+ =?us-ascii?Q?QQUp6Y6d2qW0X/oYjyD3EHaWDF66nuyZqUJRhLbhEu4ZhdFc1BfP+Xp+VvSo?=
+ =?us-ascii?Q?vw7iyE4BURi22A2+5QB/3FqsibMyDT+mRQWGztYOYHXrTx0KSimTpJMus3sK?=
+ =?us-ascii?Q?1d9E3iNuZRlvAZUk3bTP4E0GF4497uqFjXk3/2wOw7ZeFFL595AEEfhgPHRB?=
+ =?us-ascii?Q?fZgCRzSM5LkHmywfoz51lfj4odCoZCLNGalXM4IUm04jds5tR/GLmU3KYRQ2?=
+ =?us-ascii?Q?ovhRMyl81NSI2rPlPl+jKk7DYyS+WK67rGwy1oRGIbIMFYb4wUN1ehUq5HEL?=
+ =?us-ascii?Q?beya/1Z/wPIBVUPwP6eR/jjxvI4arwjabSVYOZaTnGmUeGIAbNP7tEyfzEQ5?=
+ =?us-ascii?Q?986mfvo0isjMb5hM6DJWmQj0V46MpsCwgkCbeE/aOxI0PQOnNRkcf1wzRyse?=
+ =?us-ascii?Q?32HUHh5eyRyXfdyHolNt7YwRxZG4bxvVyIDlHNfb92TEhb+IEPO1bjqmqFF+?=
+ =?us-ascii?Q?Wfs6F7L6CE6BoYP7C2dBWB5Lt7DKgbHIUvbUmLTazX5eE24pzTB3hhhkjzkN?=
+ =?us-ascii?Q?HmjRU24OoKSXJbpJi3BVNalkTe79By7hN40D8TKVPnBQUxzuNz0wS0ixeagx?=
+ =?us-ascii?Q?KR5kzpzAULSE7FqluY3lKUFXXU/MiGcXDMI4qNlKYABeLnsBIzjdo92KQPT2?=
+ =?us-ascii?Q?vNlsdoqfs2G+6c3SQ4eOYzt0cm2VexEqijIWn6yavaAFkYQ5LYAxO9RPnTij?=
+ =?us-ascii?Q?YloStfN/UyJSalpc5HeZDZ7jXqYHbHCC81mA1Kp28F+3AXl46/opsHM/DVWl?=
+ =?us-ascii?Q?1T2mvQFtfNl8T1G5IXSc9FRyVD9KvK42ejyLsTR5cQwGziNYaCehvN6e5NAc?=
+ =?us-ascii?Q?hjcSf2NqyQ=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3b791542-5266-4e93-470d-08df59f7664f
+X-MS-Exchange-CrossTenant-Network-Message-Id: ce104314-952a-4086-4549-08df59f78f6b
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:32:01.9602
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 15:33:10.9288
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5v+izlVMzYaInBjrW+Pvg1ogYkk2Ci0jXf2hD5qbLEajzZGmjaijOwO9fTr47xfyuHT+liHZjE8TyCM4UgECRz6ldlKrMTrBIx6nyONVBP4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB4P189MB2413
+X-MS-Exchange-CrossTenant-UserPrincipalName: 00tle9uh6TTlrCBv4aZSG1rMOtOnb2KSyLqOj7ZaitcrDmbvd3hlOEJUYnnzw7jfCSu8iBexhMQj/EwQu3D9h7FVCuV7Ayzyrf0hhKttdq4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P189MB1171
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:32:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252846
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:34:16 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252847
 Content-Type: text/plain; charset="utf-8"
 
-Override test_nlist_CFLAGS with $(CFLAGS) so test-nlist gets the debug
-prefix maps; the binary is bit-identical.
+run-ptest uses installcheck-local, so serial-tests is no longer needed.
+Install config/test-driver, pass AWK=3Dawk and print test-suite.log on
+failure.
+
+core-image-ptest-elfutils on qemux86-64, passed before -> after:
+  glibc: 261 -> 257, 0 failed
+  musl:  254 -> 250, 0 failed
+
+The 4 dropped passes were PASS: lines printed by elf-from-memory and
+ar-getarsym-mem, miscounted as tests. Both still run and pass.
 
 AI-Generated: Uses Kiro CLI (claude-opus-5.5)
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- .../elfutils/elfutils_0.197.bb                |  5 ++--
- ...m-compile-test_nlist-with-standard-C.patch | 27 -------------------
- 2 files changed, 3 insertions(+), 29 deletions(-)
- delete mode 100644 meta/recipes-devtools/elfutils/files/0001-tests-Makefil=
-e.am-compile-test_nlist-with-standard-C.patch
+ .../elfutils/elfutils_0.197.bb                |  3 ++-
+ .../elfutils/files/ptest.patch                | 23 ++++---------------
+ .../recipes-devtools/elfutils/files/run-ptest |  7 +++++-
+ 3 files changed, 12 insertions(+), 21 deletions(-)
 
 diff --git a/meta/recipes-devtools/elfutils/elfutils_0.197.bb b/meta/recipe=
 s-devtools/elfutils/elfutils_0.197.bb
-index e5e62c3991e..2171d41c1f5 100644
+index 2171d41c1f5..1718da14b58 100644
 --- a/meta/recipes-devtools/elfutils/elfutils_0.197.bb
 +++ b/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-@@ -15,7 +15,6 @@ SRC_URI =3D "https://sourceware.org/elfutils/ftp/${PV}/${=
-BP}.tar.bz2 \
-            file://0002-Fix-elf_cvt_gunhash-if-dest-and-src-are-same.patch =
-\
-            file://0003-fixheadercheck.patch \
-            file://ptest.patch \
--           file://0001-tests-Makefile.am-compile-test_nlist-with-standard-=
-C.patch \
-            file://0001-config-eu.am-do-not-force-Werror.patch \
-            file://0001-tests-run-stackprof-system-.sh-run-stackprof-with-t=
-i.patch \
-            "
-@@ -56,7 +55,9 @@ INSANE_SKIP:${PN}-ptest =3D "debug-deps dev-deps"
-=20
- do_compile_ptest() {
+@@ -57,7 +57,7 @@ do_compile_ptest() {
  	cd ${B}/tests
--	oe_runmake buildtest-TESTS oecheck
-+	# test-nlist has a custom rule using test_nlist_CFLAGS (-g -O0), which la=
+ 	# test-nlist has a custom rule using test_nlist_CFLAGS (-g -O0), which la=
 cks
-+	# the debug prefix maps and leaks build paths; use the standard CFLAGS
-+	oe_runmake buildtest-TESTS oecheck 'test_nlist_CFLAGS=3D$(CFLAGS)'
+ 	# the debug prefix maps and leaks build paths; use the standard CFLAGS
+-	oe_runmake buildtest-TESTS oecheck 'test_nlist_CFLAGS=3D$(CFLAGS)'
++	oe_runmake oecheck 'test_nlist_CFLAGS=3D$(CFLAGS)'
  }
  PTEST_PARALLEL_MAKE =3D ""
 =20
-diff --git a/meta/recipes-devtools/elfutils/files/0001-tests-Makefile.am-co=
-mpile-test_nlist-with-standard-C.patch b/meta/recipes-devtools/elfutils/fil=
-es/0001-tests-Makefile.am-compile-test_nlist-with-standard-C.patch
-deleted file mode 100644
-index d5a1f281b0e..00000000000
---- a/meta/recipes-devtools/elfutils/files/0001-tests-Makefile.am-compile-t=
-est_nlist-with-standard-C.patch
-+++ /dev/null
-@@ -1,27 +0,0 @@
--From 4af78e885d764bcc4078ccf810c125159ad327f2 Mon Sep 17 00:00:00 2001
--From: Alexander Kanavin <alex.kanavin@gmail.com>
--Date: Tue, 23 Jun 2020 07:49:35 +0000
--Subject: [PATCH] tests/Makefile.am: compile test_nlist with standard CFLAG=
-S
--
--Otherwise, it will contain build paths in it and wont
--be reproducible.
--
--Upstream-Status: Inappropriate [oe-core specific]
--Signed-off-by: Alexander Kanavin <alex.kanavin@gmail.com>
-----
-- tests/Makefile.am | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/tests/Makefile.am b/tests/Makefile.am
--index bb36d3a..3e98162 100644
----- a/tests/Makefile.am
--+++ b/tests/Makefile.am
--@@ -122,7 +122,7 @@ endif
-- test-nlist$(EXEEXT): test-nlist.c
-- 	$(AM_V_CC)$(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) \
-- 	  $(AM_CPPFLAGS) $(CPPFLAGS) \
---	  $(test_nlist_CFLAGS) $(GCOV_FLAGS) -o $@ $< $(test_nlist_LDADD)
--+	  $(CFLAGS) $(GCOV_FLAGS) -o $@ $< $(test_nlist_LDADD)
+@@ -105,6 +105,7 @@ do_install_ptest() {
+ 	cp -r ${B}/tests/*                      ${D}${PTEST_PATH}/tests
+ 	cp -r ${B}/config.h                     ${D}${PTEST_PATH}
+ 	cp -r ${B}/config/profile.sh            ${D}${PTEST_PATH}/config
++	cp ${S}/config/test-driver               ${D}${PTEST_PATH}/config
+ 	cp -r ${B}/backends                     ${D}${PTEST_PATH}
+ 	cp -r ${B}/debuginfod                   ${D}${PTEST_PATH}
+ 	sed -i '/^Makefile:/c Makefile:'        ${D}${PTEST_PATH}/tests/Makefile
+diff --git a/meta/recipes-devtools/elfutils/files/ptest.patch b/meta/recipe=
+s-devtools/elfutils/files/ptest.patch
+index 771a6470ac5..9dfa21eae2e 100644
+--- a/meta/recipes-devtools/elfutils/files/ptest.patch
++++ b/meta/recipes-devtools/elfutils/files/ptest.patch
+@@ -3,36 +3,21 @@ From: Richard Purdie <richard.purdie@linuxfoundation.org>
+ Date: Wed, 1 May 2019 16:37:48 +0100
+ Subject: [PATCH] Changes to allow ptest to run standalone on target:
+=20
+-a) Run the tests serially
+-b) Use the standalone test mode which allows the tests to be run in their
++a) Use the standalone test mode which allows the tests to be run in their
+   'installled' locations on target (but not any of the standalone build pi=
+eces)
+-c) We want to use the binaries from their installed locations so the run-s=
+ubr
++b) We want to use the binaries from their installed locations so the run-s=
+ubr
+    script needs tweaking to run them like that. The rpath conditional isn'=
+t
+    enough since we want the second entry in the case statement.
+-d) Add an oecheck make target which we can use to build the test binaries =
+we need
++c) Add an oecheck make target which we can use to build the test binaries =
+we need
+=20
+ Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+=20
+ Upstream-Status: Inappropriate [oe specific]
+ ---
+- configure.ac       | 2 +-
+  tests/Makefile.am  | 2 ++
+  tests/test-subr.sh | 6 ------
+- 3 files changed, 3 insertions(+), 7 deletions(-)
++ 2 files changed, 2 insertions(+), 6 deletions(-)
+=20
+-diff --git a/configure.ac b/configure.ac
+-index d3c0292..76bdda2 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -43,7 +43,7 @@ AC_COPYRIGHT([Copyright (C) 1996-2026 The elfutils devel=
+opers.])
+- AC_PREREQ(2.69)			dnl Minimum Autoconf version required.
 -=20
-- TESTS =3D run-arextract.sh run-arsymtest.sh run-ar.sh newfile test-nlist =
-\
-- 	run-ar-N.sh \
+- dnl We use GNU make extensions; automake 1.10 defaults to -Wportability.
+--AM_INIT_AUTOMAKE([gnits 1.11 -Wno-portability dist-bzip2 no-dist-gzip par=
+allel-tests])
+-+AM_INIT_AUTOMAKE([gnits 1.11 -Wno-portability dist-bzip2 no-dist-gzip ser=
+ial-tests])
+- AM_MAINTAINER_MODE
+-=20
+- AM_SILENT_RULES([yes])
+ diff --git a/tests/Makefile.am b/tests/Makefile.am
+ index 261649f..bb36d3a 100644
+ --- a/tests/Makefile.am
+diff --git a/meta/recipes-devtools/elfutils/files/run-ptest b/meta/recipes-=
+devtools/elfutils/files/run-ptest
+index 3c6c14e47f9..4be9ff7f035 100644
+--- a/meta/recipes-devtools/elfutils/files/run-ptest
++++ b/meta/recipes-devtools/elfutils/files/run-ptest
+@@ -3,4 +3,9 @@
+ #This script is used to run elfutils test suites
+ cd tests
+=20
+-make -k installcheck-local CC=3Dgcc abs_srcdir=3D$PWD abs_builddir=3D$PWD =
+srcdir=3D$PWD top_srcdir=3D$PWD/../ abs_top_builddir=3D$PWD/../ elfutils_te=
+strun=3Dinstalled elfutils_tests_rpath=3Dno program_transform_name=3Ds,^,eu=
+-, XFAIL_TESTS=3D"@XFAIL_TESTS@"
++make -k installcheck-local CC=3Dgcc AWK=3Dawk abs_srcdir=3D$PWD abs_buildd=
+ir=3D$PWD srcdir=3D$PWD top_srcdir=3D$PWD/../ abs_top_builddir=3D$PWD/../ e=
+lfutils_testrun=3Dinstalled elfutils_tests_rpath=3Dno program_transform_nam=
+e=3Ds,^,eu-, XFAIL_TESTS=3D"@XFAIL_TESTS@" || {
++	rc=3D$?
++	# The parallel harness writes test output to log files; show it on failur=
+e
++	[ -f test-suite.log ] && cat test-suite.log
++	exit $rc
++}
