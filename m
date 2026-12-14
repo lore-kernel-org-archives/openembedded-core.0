@@ -1,190 +1,179 @@
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.77559.1797261729304223086
+Received: from GVXPR05CU001.outbound.protection.outlook.com (GVXPR05CU001.outbound.protection.outlook.com [52.101.83.68])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.77537.1797261723321537503
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:22:09 -0800
+ Mon, 14 Dec 2026 07:22:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=MYbPRAVt;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.46, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so6962845e9.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797261728; x=1797866528; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=E+IQLmp7GKqA8nSCClr2UMMUbz10QLYtSC9lTl54ACE=;
-        b=MYbPRAVt1JnHuMwKcVKTEUilKWuAbxJ5hEmPgjnsYUgM+WWLcrO/UvILRY0nm2TUvn
-         AKc93HvJJTAwL5NiMOtOq1DEzs/3xRT8rFVK711ZKq+uEhkiy1BamOSMjKZk8ZCRHvvW
-         5rZtxUis4P+aM4sezO4oRxHNm+28jSjnUVSMc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261728; x=1797866528;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=E+IQLmp7GKqA8nSCClr2UMMUbz10QLYtSC9lTl54ACE=;
-        b=smtIwuQ12be8kNYWnR7hCF9fL3Un4rifOZ+4XyWARAsy4VLWvvBQhhfa7TktGM2G63
-         J9KnRymnHO27O6ymWPcqLQxWxD664koCwlcpCfbG+hPSophlcrA0D1FIeJr+/qzR/s9c
-         EQjTF+8d/iGMzgDG7Rev22LYa8ZT1TmFgQH54q7QiY2uWyPhSIH1aH/+Q1l6ul5CDrJG
-         2yffJkizhFE9Nkfywj+SmP5m4daouclS4Kto1hYJ7sVnNwiy6dpxcg3jXPShk0OnAy93
-         OfShN0C5P41dkY5pXDqVELGC+tPCOXdNjVgtnGlK6I74nQ2PNPLZzeirLFYx7GIns2D8
-         6LQw==
-X-Gm-Message-State: APuU4Z/pU+BRFkB9duGXoj+Ksnwe1GMmwT+y9A9+W44BqojDyvXxu4jn
-	co5j3psMhN8bTI14fPmfns3tP5eCHRVJUaKYHSBPHhFzt8c2BEmYKbg69zQ5K9yHGGJDyNYu+E6
-	zDq3gtx4=
-X-Gm-Gg: AZFdTZeRxM4bknIANuvWmsR4f+xsYE5k2cFJ+WNqz5iTt656f1mvIiO5JcHYWvZKCxF
-	2ltuDly+z8mgNW2rQVn5PIjbKnnrivctPqntd0TiZ/Dk+IDFaI2rtVdg9ewiX8gcQ4P3OnubCj1
-	SgWRz10/Q6x3l5cLTaai4gzg4ccRs5eGjVHXx6+j6T4ZWoasvTz1usreyHOaoMxPZ+PX6f4mKBA
-	+DK+F+/s+2exbYsF/amuaFXHPKZE3HeyPXJRjvz6q8+7XvEDgopZgHd8ajJZpxP1kWbW2C6RbHR
-	+XGNXB1f25lRETqCHGPlKGUaKc04og8CvBxm13ietiUUXPGBXN28rTIYIM8/YqFaccXgLWgDS0g
-	zd+LNAWiHA0/VMprqio0dHj6t8/k1lM5qe1hToHB4ptDWTt4+D0xy2IuUyVF6dW4F4TAgo0GjRR
-	KcslcvoWA7fjoVsqQNSw4c7rSJDVQYXGKeJUw/Fdt0VwdRiCbmwDO9LFvrr8kMhD7qhyk7uUYQR
-	EcJCkkVylBCmfKuYwbZ3sPsP8iuo74NUHoKve9+vI34ivbzN3Zr3cfKq/4ahZtf6s07lly9LBjD
-	EFeEfRmBiFI85LG77jkEWzncKGsheTIxMndN8RGPgyVLCcOMFpRxd8Fn
-X-Received: by 2002:a05:600c:354b:b0:4a4:3a2d:15da with SMTP id 5b1f17b1804b1-4bc34d3bd78mr146390975e9.15.1797261727673;
-        Mon, 14 Dec 2026 07:22:07 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:3156:10ef:b35:2278])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.06
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:22:07 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 07/26] overlayfs-etc: Use getBool() for its boolean settings
-Date: Mon, 14 Dec 2026 15:21:38 +0000
-Message-ID: <20261214152157.592491-7-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
-References: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
+ dkim=pass header.i=@nokia.com header.s=selector1 header.b=X//RFL28;
+ spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: nokia.com, ip: 52.101.83.68, mailfrom: jakub.szczudlo@nokia.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iXtzL9fX5S0cfgqUUT3pBOJz+vI7zwvBWH8VWP2rPRkf0hgE3mxj7nPdJjjwn/eaH/Joz2FEs2mifHxSxsayHanNVOMKymzKxbp5EcVKpMFaWu7ef+ahFJi3aWlBl5bE2ybLzT+y8xKanHghLq1xX2dQ5ZxVwMJEqUiy6yek/jZLwFOvooxTFP26RKSlcTEYN0S7WToHqHV+Dr9ewGAUhkGNcp2w+zTRQQggLzyeiJGcfGzOIiJHnEUSW/TeywSZp/qF0ocM/8kr/C2KjiLiHW/+72AZkMKFNmWOH3jT7zUejJ9GoHRVeIApDqe1e9HTdOE1Lkf2upIgMlI913kj7g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=naXYrHDWTIGwAdSU2Fv9n/fVxGCov3U2PfDY3j8Lt4E=;
+ b=F3DLJYE+xmwOL7j4HZI8ybivyEYlnoICSz+5ZLnfUDCNi/75OkWlCrqloiwcKPqjutVUDlqDFgtZ0aGd6rw1+EVPI1m9gD90Gb9OfF7m+tj+Rr9gIxYlfL3m8+fmXnWTCEwfmKmZAhXZHsz9B7DGEHNhkA6hqL4O1zwC4YWnkNbf2DyiXyfptIXN963Eyaxz5ilgHo7USBssMIdKyD/6YC64gIqYWe8fgt0Rv+E3Lmb0IKMdcbTAvDfmFUXTXf+2S85zTrfPUg420MnQSKpVfRBjIB3Vd9PaR/7siqHclPstSDoBvILpxFPTzY/K1VFREYbMCXiyq7Mb20FRAlU1tA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=naXYrHDWTIGwAdSU2Fv9n/fVxGCov3U2PfDY3j8Lt4E=;
+ b=X//RFL28fpNi0q1+twewPpbY6rDWUJqP5VaNjVIsBfLmpiSgA3X/WcChBJqJekZ4nYbGEpVOaabyXdatzvQ+NbIXeCjvyHXP+2eV6VFcvW3d+bWB/Dep4dugUkEPCVCnJZp+tWSOdlbxaWqAeZOERUJDm8Fp2wBHsRp2Z7O5z2OiaDWlLmdy1UiacCzGgsOkA742PLMMza1JhgomsVVK5mU/mQswA/FxbdtdZ8Bdn2YXmylNsH9mJjcxFMNifNBTLF+hHxE8lY36K1FY9UuEFU9vSnVetQnfwH7URgnIQRcBxNzF22QlLDL4NT3RIIGKlYvva2cWmYxOY32xAhSy+g==
+Received: from GV2PR07MB11919.eurprd07.prod.outlook.com
+ (2603:10a6:150:357::20) by GV2PR07MB11506.eurprd07.prod.outlook.com with HTTP
+ via P2P; Mon, 14 Dec 2026 15:21:58 +0000
+Received: from GV2PR07MB11919.eurprd07.prod.outlook.com
+ ([fe80::159a:9a82:1362:e680]) by GV2PR07MB11919.eurprd07.prod.outlook.com
+ ([fe80::159a:9a82:1362:e680%6]) with mapi id 15.21.0709.009; Mon, 14 Dec 2026
+ 15:21:58 +0000
+From: "Jakub Szczudlo (Nokia)" <jakub.szczudlo@nokia.com>
+To: "openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>
+CC: "yoann.congal@smile.fr" <yoann.congal@smile.fr>, "Jakub Szczudlo (Nokia)"
+	<jakub.szczudlo@nokia.com>
+Subject: [wrynose][PATCH 1/2] sqlite3: fix CVE-2026-50812
+Thread-Topic: [wrynose][PATCH 1/2] sqlite3: fix CVE-2026-50812
+Thread-Index: AQHdi97c6ZFGnbrTHEKvudv5b4l3ew==
+Date: Mon, 14 Dec 2026 15:21:58 +0000
+Message-ID: <20261214152154.26060-1-jakub.szczudlo@nokia.com>
+Accept-Language: en-US, en-150
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+x-ms-traffictypediagnostic: GV2PR07MB11919:EE_|GV2PR07MB11506:EE_
+x-ms-publictraffictype: Email
+client-request-id: 129fbc36-928e-486c-ad62-935c1a0f81eb
+request-id: 76a8b4bd-fbd6-4563-4a33-08df59f5fead
+x-ms-office365-filtering-correlation-id: 76a8b4bd-fbd6-4563-4a33-08df59f5fead
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|38070700021|10067099003|260925021311599003|260925022911599003|260925021911599003|261009223027099003|261021121427099003|261102123227099003|261022075727099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261026140227099003|11063799006|56012099006|13003099007;
+x-microsoft-antispam-message-info: +/jfovk9ciJkEzAcvefatWxZdguN8eF35EnHvV23GepzF7xR91h6MAFddH6T4WxSIpqAtrtiL77D1LqU8zFP9PNBLROj+8nzpvjm3qufMMuHb1kn0XJ5qEsoOi7KZFMwlm3bv+VhCw08uAtOibeY3BdtqwxrZMUDERu3znVoW1qs/EOkzL/WWydfsYMNoJws2PQYakyv55H7Pkgu6sHCPCNnAUtROoneXl6Wfz0MbpchUWaRnyEIGLFo4Jof12v5EDAQ+WP78fsukSVGKVlN3LOPponePl1We/3BoNqiTpkBapTQfREhWA1178Sgo1je4dRyN/z5Coz4koqh0hlKhpUWzJcs8m8IGPH9FlLu16dLuGlbHrFl95pzWOusyq2m9q3dIo6WCz7KujRF54o+lYjs08XAHLCUkFeEiP+DnVh9TXNgrFCKnpR5TIGrO19Js+YVc7M025CH7Nf65Sz/eTh5aRElhDsiJ0CzOBHvD57bZV9cJ9e5Zm1WIqvYiyjiDBvjxMW7mvVOtQSWjuNfTg8RZaZWuThtCefEGlGvLlYWyz2rYPiMRuFLIyiHpTqla776noB/iym6dIZ4GsYz2b7zyPXMxjg2N19EwR+nsKjpgkoTb7DZ7ISNJERZHqn3EpXpdtitE5kWph8bGMwA7+lb0eHGcUO2K3YHdWXV1VBU4b/UoMB3U2e/spBMoHY9+e1RGEnuFno1f0tCRIjEgVnDos8Xbora4kBbQ0+WQWE=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(38070700021)(10067099003)(260925021311599003)(260925022911599003)(260925021911599003)(261009223027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261026140227099003)(11063799006)(56012099006)(13003099007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?2L5EeB/KaKvqAwdj6J+2Tc4a1zLDwAQorNkiDnkoOddCU2uZqyCqeG0cqo?=
+ =?iso-8859-1?Q?ObxGFDXOOwYzAdUKL1KqdoGbnv+6N5/czclIG/7eFaLy+/R5St0fpx1Tz9?=
+ =?iso-8859-1?Q?x//g7u/sqbcl00/ZBI+1zLGDgiZKC4plp0ZbcOjDvenEbsh8nCoE/5D0OB?=
+ =?iso-8859-1?Q?tDMi/9UQgX16lJBjWr+5LT1u86bVnpkkXAcdbhzRxTfIUm+gvNv9LlP+ki?=
+ =?iso-8859-1?Q?eHh1Q3OOhx5/Cwtn6B7XbCyzMpWldMc5+f6l6u4E+mViCbtTX5SGxgwwaS?=
+ =?iso-8859-1?Q?D+9SilF/bQ99T/Fw4HRUifoJHqF8DL767/sh8LSxm/+yi2Fm5dY0CAHekC?=
+ =?iso-8859-1?Q?GTC57gSMRRppBmScSL0YufefCCZnZffbsdDM9AyFEiFC56eEK4DIyQD+O0?=
+ =?iso-8859-1?Q?vUSHLJXPSsfQVDogahWiPCi8/4+j93yDZGY/4Pvy3upBPUlMamMch6cjPw?=
+ =?iso-8859-1?Q?O6RHMK+Q2AUrHgBmBsyspkuH0mxsTXgBFnlV633cPO1JyZ/z0ohtJzJHo1?=
+ =?iso-8859-1?Q?S42el49y0rnF3KxtvEB/TMlq/ERe31ehpJnp2enb6jffmHYT4hekO5m9RE?=
+ =?iso-8859-1?Q?Y7aiAQxTaucqXfC7hQ0b1OWLGTh12LYv7sM9Stwo8P1vySOBwZO8GYYPQ3?=
+ =?iso-8859-1?Q?idHFfHdytr3ZxKA76gqNEd3ICRUlOXCUb+N8PfK6rqhEX/T9u87g7/VVll?=
+ =?iso-8859-1?Q?VPqKjw8YIbUlDikj36oz0NPaFuGRCxhOPRFWalMJASazzyt6YNJxmxXA4V?=
+ =?iso-8859-1?Q?WlPIugF5nbDWrRD+3WVwHaBZ2MF4SI4EnOWPtKjeMd/y0HtyVfWFrFwGo3?=
+ =?iso-8859-1?Q?5fqWJwLSTfR768BvzbEeo+9gMqGOXVeNx+uEZ/g9P1KctyeBfpzuP12O1J?=
+ =?iso-8859-1?Q?GyvP0Kmw4/bXUH6QHxCXu9/Uvd0cpjjfTu+ftIhFsJUgCCOwZM4Kr1nEPh?=
+ =?iso-8859-1?Q?PhBkanBiJTTuFamqLcuoiBFiPj4lF0x8pDHoz4PENaQwC/vK9BWh+Dl3Wx?=
+ =?iso-8859-1?Q?9izUUXLFN0+SO6v3iM0N0cS89MULmWPVGxOV4m4kuK4fDD3rndtS4deaVP?=
+ =?iso-8859-1?Q?kaAFqjwnPUpOcuCS4QA7ynBhWFr5QcRmC8STSxLzO3kDjqtKVYdTMleDH2?=
+ =?iso-8859-1?Q?ONmmqbjIoZd2b8uAECyfFLHOqXoFE4lue5WU5FRs342QIcCrzV2T6ZgNeW?=
+ =?iso-8859-1?Q?zJxkiy5rFIFeelNAf98Hhg1yaPjxboGFxu4f9LKg4dV51rlNHy7GUj0Mks?=
+ =?iso-8859-1?Q?mkTfVHGYrBThqEVb17BFQ5W4eu4/9t6TDCPBIyENVEbKJSh3SCs8tpCasf?=
+ =?iso-8859-1?Q?+WletiZbzY83865GX/pyBvcE/TQ5SSGeUPjWpG2QfHBpi0mbIQ/bO1WVOE?=
+ =?iso-8859-1?Q?xTUQSzWJRr0JnRDtHALjw10udmUQIVd61KoYLIaE6Jiul/bc+AYCM+BEaM?=
+ =?iso-8859-1?Q?7F5Ty6mni8qLuu0kUGiZdevrwsk2cudWm2vdSCc/Eb3xsLD/UI7bIwDbSG?=
+ =?iso-8859-1?Q?0N4edCwtgxw6QReaC3kJ7EDKrAQTJJWGxdKpngju8LfKUQkR/wwWKQtn5V?=
+ =?iso-8859-1?Q?jd2XZUHQ0NbPs9c4pboGwqyn2C3ZqyvdOhkPc2bXQ+zONuECAmZx2oZepE?=
+ =?iso-8859-1?Q?NxFsP6HuWmW6u1sO1ud4474fqa1jfEjZRO+l1+wEw6hpU2Aa6Gl6ipeChn?=
+ =?iso-8859-1?Q?CiLJXV1nKtfwq1Jfa9VuCJ6cRJUT92sbydKW9H8cd7B3VXnkl5OPOpTLP6?=
+ =?iso-8859-1?Q?A1h//vbw0MHyTjDRiz0qnpqLJK6LoniL5Q6+MZOD54a6lqXR67MbQzEVul?=
+ =?iso-8859-1?Q?2TJLmQDR9Q=3D=3D?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR07MB11919.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 76a8b4bd-fbd6-4563-4a33-08df59f5fead
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 15:21:58.4140
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: FjjF/4qlxBE1JhFixh5ldLhMW9YDtPoebOEfMXDPQu7km7PAyh6nRUr7q2YagNs3EwTTwaJlNjRPyYf6SWQW96tweQtPC8BQ93Mwbq9S82A=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR07MB11506
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:22:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252819
-Content-Type: text/plain; charset="utf-8"
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252813
 
-Convert to use boolean values and getBool as the access mechanism.
+Backport patch to fix CVE-2026-50812.
 
-AI-Generated: Uses Claude Opus 5.5
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+References:
+  https://nvd.nist.gov/vuln/detail/CVE-2026-50812
+
+Upstream fix:
+  https://github.com/sqlite/sqlite/commit/b869ed6b067d623cb1383549f2a18aa35=
+508385d
+
+Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
 ---
- meta/classes-recipe/overlayfs-etc.bbclass | 16 ++++++++--------
- meta/lib/oeqa/selftest/cases/overlayfs.py | 18 +++++++++---------
- 2 files changed, 17 insertions(+), 17 deletions(-)
+ .../sqlite/sqlite3/CVE-2026-50812.patch       | 33 +++++++++++++++++++
+ meta/recipes-support/sqlite/sqlite3_3.51.3.bb |  1 +
+ 2 files changed, 34 insertions(+)
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-50812.patc=
+h
 
-diff --git a/meta/classes-recipe/overlayfs-etc.bbclass b/meta/classes-recipe/overlayfs-etc.bbclass
-index 6ee97fb30cd..73ab2dca4ec 100644
---- a/meta/classes-recipe/overlayfs-etc.bbclass
-+++ b/meta/classes-recipe/overlayfs-etc.bbclass
-@@ -24,7 +24,7 @@
- #    parameters in order to make it work, but it poses a restriction that package-management can't
- #    be used, becaause updating init manager would remove generated script
- # 2. If you are would like to keep original init as is, you can set
--#    OVERLAYFS_ETC_USE_ORIG_INIT_NAME = "0"
-+#    OVERLAYFS_ETC_USE_ORIG_INIT_NAME = False
- #    Then generated init will be named /sbin/preinit and you would need to extend you kernel parameters
- #    manually in your bootloader configuration.
- #
-@@ -32,16 +32,16 @@
- # overlay is out of scope of this class
- 
- ROOTFS_POSTPROCESS_COMMAND += '${@bb.utils.contains("IMAGE_FEATURES", "overlayfs-etc", "create_overlayfs_etc_preinit", "", d)}'
--IMAGE_FEATURES_CONFLICTS_overlayfs-etc = "${@ 'package-management' if bb.utils.to_boolean(d.getVar('OVERLAYFS_ETC_USE_ORIG_INIT_NAME'), True) else ''}"
-+IMAGE_FEATURES_CONFLICTS_overlayfs-etc = "${@ 'package-management' if d.getBool('OVERLAYFS_ETC_USE_ORIG_INIT_NAME', default=True) else ''}"
- 
- OVERLAYFS_ETC_MOUNT_POINT ??= ""
- OVERLAYFS_ETC_FSTYPE ??= ""
- OVERLAYFS_ETC_DEVICE ??= ""
--OVERLAYFS_ETC_USE_ORIG_INIT_NAME ??= "1"
-+OVERLAYFS_ETC_USE_ORIG_INIT_NAME ??= True
- OVERLAYFS_ETC_MOUNT_OPTIONS ??= "defaults"
- OVERLAYFS_ETC_INIT_TEMPLATE ??= "${COREBASE}/meta/files/overlayfs-etc-preinit.sh.in"
--OVERLAYFS_ETC_EXPOSE_LOWER ??= "0"
--OVERLAYFS_ETC_CREATE_MOUNT_DIRS ??= "1"
-+OVERLAYFS_ETC_EXPOSE_LOWER ??= False
-+OVERLAYFS_ETC_CREATE_MOUNT_DIRS ??= True
- 
- do_rootfs[file-checksums] += "${OVERLAYFS_ETC_INIT_TEMPLATE}:True"
- 
-@@ -60,12 +60,12 @@ python create_overlayfs_etc_preinit() {
-     with open(d.getVar("OVERLAYFS_ETC_INIT_TEMPLATE"), "r") as f:
-         PreinitTemplate = f.read()
- 
--    useOrigInit = oe.types.boolean(d.getVar('OVERLAYFS_ETC_USE_ORIG_INIT_NAME'))
-+    useOrigInit = d.getBool('OVERLAYFS_ETC_USE_ORIG_INIT_NAME')
-     preinitPath = oe.path.join(d.getVar("IMAGE_ROOTFS"), d.getVar("base_sbindir"), "preinit")
-     initBaseName = oe.path.join(d.getVar("base_sbindir"), "init")
-     origInitNameSuffix = ".orig"
--    exposeLower = oe.types.boolean(d.getVar('OVERLAYFS_ETC_EXPOSE_LOWER'))
--    createMoundDirs = oe.types.boolean(d.getVar('OVERLAYFS_ETC_CREATE_MOUNT_DIRS'))
-+    exposeLower = d.getBool('OVERLAYFS_ETC_EXPOSE_LOWER')
-+    createMoundDirs = d.getBool('OVERLAYFS_ETC_CREATE_MOUNT_DIRS')
- 
-     args = {
-         'OVERLAYFS_ETC_MOUNT_POINT': overlayEtcMountPoint,
-diff --git a/meta/lib/oeqa/selftest/cases/overlayfs.py b/meta/lib/oeqa/selftest/cases/overlayfs.py
-index d0a3bfdd3c7..4280a046947 100644
---- a/meta/lib/oeqa/selftest/cases/overlayfs.py
-+++ b/meta/lib/oeqa/selftest/cases/overlayfs.py
-@@ -393,9 +393,9 @@ OVERLAYFS_ROOTFS_TYPE = "ext4"
- 
-         args = {
-             'OVERLAYFS_INIT_OPTION': "" if origInit else "init=/sbin/preinit",
--            'OVERLAYFS_ETC_USE_ORIG_INIT_NAME': int(origInit == True),
-+            'OVERLAYFS_ETC_USE_ORIG_INIT_NAME': origInit == True,
-             'OVERLAYFS_ROOTFS_TYPE': rootfsType,
--            'OVERLAYFS_ETC_CREATE_MOUNT_DIRS': int(rootfsType == "ext4")
-+            'OVERLAYFS_ETC_CREATE_MOUNT_DIRS': rootfsType == "ext4"
-         }
- 
-         self.write_config(config.format(**args))
-@@ -441,16 +441,16 @@ OVERLAYFS_ROOTFS_TYPE = "ext4"
-         config = self.get_working_config()
- 
-         configLower = """
--OVERLAYFS_ETC_EXPOSE_LOWER = "1"
-+OVERLAYFS_ETC_EXPOSE_LOWER = True
- IMAGE_INSTALL:append = " overlayfs-user"
- """
-         testFile = "lower-layer-test.txt"
- 
-         args = {
-             'OVERLAYFS_INIT_OPTION': "",
--            'OVERLAYFS_ETC_USE_ORIG_INIT_NAME': 1,
-+            'OVERLAYFS_ETC_USE_ORIG_INIT_NAME': True,
-             'OVERLAYFS_ROOTFS_TYPE': "ext4",
--            'OVERLAYFS_ETC_CREATE_MOUNT_DIRS': 1
-+            'OVERLAYFS_ETC_CREATE_MOUNT_DIRS': True
-         }
- 
-         self.write_config(config.format(**args))
-@@ -491,9 +491,9 @@ IMAGE_INSTALL:append = " overlayfs-user"
- 
-         args = {
-             'OVERLAYFS_INIT_OPTION': "",
--            'OVERLAYFS_ETC_USE_ORIG_INIT_NAME': 1,
-+            'OVERLAYFS_ETC_USE_ORIG_INIT_NAME': True,
-             'OVERLAYFS_ROOTFS_TYPE': "ext4",
--            'OVERLAYFS_ETC_CREATE_MOUNT_DIRS': 1
-+            'OVERLAYFS_ETC_CREATE_MOUNT_DIRS': True
-         }
- 
-         # read-only-rootfs is already set in get_working_config()
-@@ -522,7 +522,7 @@ KERNEL_EXTRA_FEATURES:append = " \
- IMAGE_FSTYPES += "wic"
- OVERLAYFS_INIT_OPTION = "{OVERLAYFS_INIT_OPTION}"
- OVERLAYFS_ROOTFS_TYPE = "{OVERLAYFS_ROOTFS_TYPE}"
--OVERLAYFS_ETC_CREATE_MOUNT_DIRS = "{OVERLAYFS_ETC_CREATE_MOUNT_DIRS}"
-+OVERLAYFS_ETC_CREATE_MOUNT_DIRS = {OVERLAYFS_ETC_CREATE_MOUNT_DIRS}
- WKS_FILE = "overlayfs_etc.wks.in"
- 
- EXTRA_IMAGE_FEATURES += "read-only-rootfs"
-@@ -532,7 +532,7 @@ IMAGE_FEATURES:remove = "package-management"
- OVERLAYFS_ETC_MOUNT_POINT = "/data"
- OVERLAYFS_ETC_FSTYPE = "ext4"
- OVERLAYFS_ETC_DEVICE = "/dev/sda3"
--OVERLAYFS_ETC_USE_ORIG_INIT_NAME = "{OVERLAYFS_ETC_USE_ORIG_INIT_NAME}"
-+OVERLAYFS_ETC_USE_ORIG_INIT_NAME = {OVERLAYFS_ETC_USE_ORIG_INIT_NAME}
- 
- ROOTFS_POSTPROCESS_COMMAND += "{OVERLAYFS_ROOTFS_TYPE}_rootfs"
- 
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-50812.patch b/met=
+a/recipes-support/sqlite/sqlite3/CVE-2026-50812.patch
+new file mode 100644
+index 0000000000..b0674b0359
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-50812.patch
+@@ -0,0 +1,33 @@
++From b869ed6b067d623cb1383549f2a18aa35508385d Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Wed, 20 May 2026 15:06:34 +0000
++Subject: [PATCH] Fix a bug causing the session module to dereference a NUL=
+L pointer
++ when applying a corrupt changeset.
++
++FossilOrigin-Name: e807d4e3798efd532b3d78d1dfe513ed4fbd3cb793dd0ae5c30cae6=
+031422b10
++
++CVE: CVE-2026-50812
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/b869ed6=
+b067d623cb1383549f2a18aa35508385d]
++
++Backport Changes:
++- Omitted ext/session/session9.test, manifest and manifest.uuid because
++  the autoconf tarball does not carry them
++
++Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
++---
++ sqlite3.c | 2 +-
++ 1 file changed, 1 insertions(+), 1 deletions(-)
++
++diff --git a/sqlite3.c b/sqlite3.c
++index 08c593e55..adaafeb7e 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -228158,7 +228158,7 @@
++     for(i=3D0; rc=3D=3DSQLITE_OK && i<nCol; i++){
++       sqlite3_value *pOld =3D sessionChangesetOld(pIter, i);
++       sqlite3_value *pNew =3D sessionChangesetNew(pIter, i);
++-      if( p->abPK[i] || (bPatchset=3D=3D0 && pOld) ){
+++      if( pOld && (p->abPK[i] || bPatchset=3D=3D0) ){
++         rc =3D sessionBindValue(pUp, i*2+2, pOld);
++       }
++       if( rc=3D=3DSQLITE_OK && pNew ){
+diff --git a/meta/recipes-support/sqlite/sqlite3_3.51.3.bb b/meta/recipes-s=
+upport/sqlite/sqlite3_3.51.3.bb
+index 6347fcd8d5..68cee4033b 100644
+--- a/meta/recipes-support/sqlite/sqlite3_3.51.3.bb
++++ b/meta/recipes-support/sqlite/sqlite3_3.51.3.bb
+@@ -23,4 +23,5 @@ SRC_URI +=3D "\
+ 	file://CVE-2026-119371-dependent.patch \
+ 	file://CVE-2026-119371.patch \
+ 	file://CVE-2026-119591.patch \
++	file://CVE-2026-50812.patch \
+ "
+--=20
+2.45.0
+
