@@ -1,228 +1,165 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.55])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.75410.1797256169783194290
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.63])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.75353.1797256165574728600
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 05:49:30 -0800
+ Mon, 14 Dec 2026 05:49:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=ODEaQznR;
- spf=pass (domain: est.tech, ip: 40.107.159.55, mailfrom: david.nystrom@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=Dnug5esQ;
+ spf=pass (domain: est.tech, ip: 52.101.84.63, mailfrom: david.nystrom@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sLOCmDO91kRxpmZoSyYbMF+b2vXHJ6w+Q5uvBTSBxETxfn/sVz/O93HMbxDBMANYvZBtZryxZJCVVGj9KDnnCq/1at1y7L66n7DDLWJsRy2HRCGiBTUozf2sU3Z1Z7xFJ4SKJ/l5IqyURnoZDu/ekrG/2LyPozpCI2HkqrQ/AO519q76q4o1dBNBgIGyvwCMhC0Cq72W+3NgSslPgfpezJ8YO1d/eTyms+OqshOR8TuT9BDAEiN+x3jkTJZp9oCda+7ts8UjiUD7ej7/Gxt2AGJb/I64rIZ+ilzCvmEbCXnHbtM6k5IXqN84pjuSwdpvpAZAjI9APVoG6bEvFR4gqg==
+ b=ILwy3RlzOH3LEy9w7lzLx3+0rXWUTFYsts2ae0m2URznZ7NzpPBEXDYFFewFVvD5jnOcqdEQ4q6FLBiGZE7N6AQDsUf7A3hT7Bj4piZudhHNqiiMIyDEVZgSgxPFxuTDxQM94yI8TU0Gsejp+5xEZEciZaJSeDrkq31Tz23gEygquU+laVwndT/iVwYikWlK771vEwASM11BMmUHCUbxTRt7oBpdu/74PlJ7gpF0Fr0a617yDpNSbgmrATSElzl9Gec6QInvkWH6rQX9omv2sna52CmSeqX1Bmxf9BNYAOpUHSNDaccHmkv205RZLIKVHFtbY+VgQCv/OvMaHGNH5w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=gRuoZmt8D+Wer1I8kScZjpHlhXnkKCS5Jqyu1/9xd+k=;
- b=cYr59B8xRmuaX1YAAxSOUUpzwVqHuLGhZjEIJJhets0ETIEo2wsqBxJThig47Oz3YF+UaJUW5C0MWfLefuISRan43LBAXBblTTejzsEMAdrd4yjFtzh/u1CBLDeRXESs4+WeM/EgsM+MW3EZrM4kJQ6VOa0IGJTqw4vIFHuiwqnci2Ql5Ckf1XeY6LeQYgDjGwluYVYBNMBt2LRbGaZVHBLBkzXhEn3ElCUP3rh5fp6YolGetNWa1jLwBJL8K1/fnJJVgSnkBQyGoSLthSH7OYnKHYKHgzPFXW12RhrIupSoRB/68UlKtviaUgvUncXdAyLVDTJgCAnPdBc3vVa1+Q==
+ bh=+E3P5iTfMhVGqInvg9jtWcVK3lqK4jkoW171eBhrKj4=;
+ b=CtsROLahe6SQSws8mHKIx0hYpaHc41/G6ncs2g2bCZ742FMYatHSAvF6+pWu9lvoKO0wPRhD91Gf/GrVRkSNhhskYaFYaR+M17DHQ/6kbxV3+mbRu7uFHt+k3+XBjjL2IJWJCNIh7/u8bsZ0QsPywrXLEgPy/KNm4BDb+cIMrD1ci8yVT5Hdl1C86FnO1qqaiq1Z3XTjW72fDN8+VwVN8clFFDIRceWsKzDNkcumuiY1iwE/kpE9uS1/4VKSEF8RR6prNrbihx6t0Oz8qIQy5xBADnrdKsL/pDXq+kRqZcbzJL2V7dF/Krcf01gN7BXo5K222zr02HpxEHLTDSSZMg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=gRuoZmt8D+Wer1I8kScZjpHlhXnkKCS5Jqyu1/9xd+k=;
- b=ODEaQznRhNBnU9J/djJAi1x+wDK7z1xnTqLgJnq2S7mw9RqvF9tGLGwVGHejOEJL1K/zm8m+K+cC/KYpXjD3nsdc1Bud6BJM9IQhcv9ifKWBhA7bOH5ZMiZBYIWzqAHxfj5NNmxCUGx3HH3zWgiXs6795spOTsQhS3sHW+iVGb/1f9QGRzBg9FZ5RACxql/gi0scQuP0r7/Nlaani6hNolu2XUn/Trfbr1S6qlhU5OHxmrG66ng1tdSJzy/22XtpwyvBZ3VSmO3ANOYaLNNfhDr4EIR8a1MJhYdfRcHdHyJgmEBuYGct8S4ozZhj4Fj5EbdK5xlxgBva8ZhzrAQYxA==
+ bh=+E3P5iTfMhVGqInvg9jtWcVK3lqK4jkoW171eBhrKj4=;
+ b=Dnug5esQrE25SSBM5cNBZofOUj5T24Os6eecMokw4p82oA5V+gFvVgqyeJpsq90jULV9xvsFtMzXMFuXkTi/oA38dvA9hoW8RRGccN2q9xeZXPtFgc64yHfao2mu7U8i3pNwRima1QcfK2hvdFuVBTIguRf5OTZPYjYwceeG2dWRFOSEfkYpJbdVyWAdNXN2kt+OpPNpuCmNG3kQaOEyNpQCoq9ui1RtOmlkQXo2M6qPKGNJjQX+JGeshuSu7+k2n99R2Hru65MrnZzr+Sq/0tFuLXx/5GwUhxk8ou9QgEmp6xHhBV7oDEWZAktdQA8S0wIv1fRaQ9qenbxrxaQtvw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18) by AS8P189MB1207.EURP189.PROD.OUTLOOK.COM with HTTP
- via P2P; Mon, 14 Dec 2026 13:49:25 +0000
+ (2603:10a6:150:606::18) by AM8P189MB1316.EURP189.PROD.OUTLOOK.COM with HTTP
+ via P2P; Mon, 14 Dec 2026 13:49:11 +0000
 Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 13:49:25 +0000
+ 13:49:11 +0000
 From: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
-Date: Mon, 14 Dec 2026 14:48:38 +0100
-Subject: [PATCH 2/6] kea: run kea-dhcp4 unprivileged and harden the service
+Subject: [PATCH 0/6] kea: harden kea DHCP server
+Date: Mon, 14 Dec 2026 14:48:36 +0100
+Message-ID: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-Message-ID: <20261214-harden_kea-v1-2-a58c9f20f03e@est.tech>
-References: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech>
-In-Reply-To: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ND3YzEopTUvPjs1ERdw5RUU7NUc5NEM7M0JaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaABThQ7NuAAAA
+X-Change-ID: 20261211-harden_kea-1de56e74a66f
 To: openembedded-core@lists.openembedded.org
 CC: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797256146; l=4490;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797256146; l=2215;
  i=david.nystrom@est.tech; s=20251215; h=from:subject:message-id;
- bh=uyusbWqwxzNn+gDx/vFfdQrVCK/RjzW84WncDCSuO0I=;
- b=bvx3vJ2fEgnKGIZ3oUSoWYYjFTyTBP+twh+pwBnIHgHwCNGzLHgJa7lttNOTi4iahyNZhjfj5
- lcEELjrjO2sD34heMe92EG9FKOjQLpajunGtvdc2BE4BlXa2jygxYlS
+ bh=6EPJHU0dJQZsISE/S+CRAm7obVIRhC1ErBy5ucSAv9A=;
+ b=UF/LU0Anc63jDp4Dn5o2+3bhHcoNuiqXvmazywSRBUCmu+r2vDV9jpbLrYNW2TJMuiwvAGjT1
+ 5WBxIJNBo2DDcdZNQnytll63vAqdy3OKlkpOAYOvdU8FFCbuzFzyYgE
 X-Developer-Key: i=david.nystrom@est.tech; a=ed25519;
  pk=4E3iRjA+3w+a4ykfCHDoL5z4ONs9OcY4IN3pTwIG7Bs=
-X-ClientProxiedBy: LN2PEPF0002021D.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:608:1::5fa) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: LO4P123CA0570.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:276::14) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:150:606::18)
 Return-Path: david.nystrom@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|AS8P189MB1207:EE_
+X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|AM8P189MB1316:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 9a35d7d1-c1c7-4d49-a365-3afcfc3aacf7
-request-id: deb94091-a223-4b83-4d46-08df59e91079
-X-MS-Office365-Filtering-Correlation-Id: deb94091-a223-4b83-4d46-08df59e91079
+client-request-id: 9ed78581-6af2-4a25-b7e4-b901f58c1306
+request-id: e22a7474-4fae-4a0f-d6bd-08df59e9086f
+X-MS-Office365-Filtering-Correlation-Id: e22a7474-4fae-4a0f-d6bd-08df59e9086f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|10070799003|10067099003|3023799007|6133799003|261022105027099003|261021135927099003|261102123227099003|261028144727099003|261021123027099003|261022075727099003|261022113327099003|261021121427099003|261026140227099003|261009223027099003|261026121527099003|11063799006|29003799003|25016099003|12006099003|56012099006|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: k7CUHYCrDqh/X+ITxvBl57KjsdC66ig70WXvpN82EFJ2uj5p/d7CVyKj5dCvQvQrl6+6bYicQINl87TzEWDAFLI9dTRbhrxy+c8igjDX7nCicG5DItaRX4rcza7pj7iwW/1eswAknPswf+nNK3r0Z+QQDv6drN535wfY2K2NFbKMgl5YaGeJ6QsGVhnjQg4aV0KWPW0yKVjQBRNvnC57DR9YB91DhtjQTyz/bXspvEwaA3z4i7Qsgd6NoIgWQWZ/+y0Vlf+WPOgVsmsXMb301V7Hr57sTi4ocXHEMMV9X51F6zCY9PEAU7A+OeDW2ZrU7cDWh+YmwoUUV0SBLLfbWoKTkb+3RsrgE1+5+ZWtR6LZ9SkAmg3AxXPNshQkrt/5GlKqej7bQzCWnBq3sXhOtHWk9ZSTvZ/gfDBIbLFZXmQ51EjkUM7Pb5NAOfAttWydUzaHCwRtV4nhGWGtQ8zWWfkuR5nN4uQukptIQUsmcEsWZ/QV0Pb1e203jW5hs7rmgAJQnozvZ7+ltm9bcvFxTQIKgVufhLyMZhK/+RfVlQkYNF7m6c+E30Jg6uqmkZujrkVYmgO2vXzs0gKMwck2m9l5SLHjL5543L2fFsY75O8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(10070799003)(10067099003)(3023799007)(6133799003)(261022105027099003)(261021135927099003)(261102123227099003)(261028144727099003)(261021123027099003)(261022075727099003)(261022113327099003)(261021121427099003)(261026140227099003)(261009223027099003)(261026121527099003)(11063799006)(29003799003)(25016099003)(12006099003)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|10070799003|376014|1800799024|23010399003|366016|56012099006|11063799006|261009223027099003|6133799003|18002099003|261028144727099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261021123027099003|261022113327099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: KsV46nUrjYtZbfL1i6C3IqREhDjoPi/2AKlqqJq4Vky40mtujBJ3HuPqjfHyt/8810hNXumCDk3ZsbQ3kPUkqSpfE8ZDMVfR/jwg/ivhGihUSehXeuAPzp/UkFHltzFNGJ6n6Vboxi2anCCBAw1rZTx4xOi40d7McUVHd7QLRfkgvMt3W/2dzCrPLwbiv2odIeEFn/2TKT025Vm6NSXw1fcHe3rXfKUfx4k3eYLEpYwwwZgxM152UFD1FrWqwxi9NFmRHeo1dSY8esP+09MRra3udO+gr1mTbzHDzfIGSNfhjGK+jvERFb/oOJJZ9ZLYC9aGn68NN6DpWtME85CmrsxGPmaLqX5lfQXS8jSbHPbJq8dFzdOWOD/yNChyRjHanw5QkKOQxoapKCPNHI36O/TAWYtPcV7LxKxzfc9s8WR2WpAd0tCGbkhSYxURZr4dMS5DwZkfKQQMCHLWFUpQyocQBBOYnoPKxstqAOnmcn3F4WvgVT0cf+RaIrnVuZX/SOt+aoZWkep+PPFZx05389V5tv4BhlJ+QOfU7XalI+14rXMJ9cZmakI4HXn7pV6Uu2/hBOHl33ZFGW3zCrCf4VsTZpQ/bt2FJjQpDhYWf1v6nVlmftdzmRPryQUAothY1f/wuobRY5uZqpf+BdWpT+/DC0z+/XdX9EnKmQp7e9I=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(261009223027099003)(6133799003)(18002099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261021123027099003)(261022113327099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?6Oztv2bJNQql0SNRm1XEsoutNArMuwo1Pmu3qkmxcsIRaepGiuXAyyP3kqJu?=
- =?us-ascii?Q?uuEheUpbn/v4RbgUtXI2ZezBW1fzV11nvg+dhnTptnka9BdQqQu8tbpuHOm1?=
- =?us-ascii?Q?YWgAe7Slj+kgToOe7neBEBCH3Rg2TRRJ3M4PE1rSWZegwB33X/iqxOOEwqJ9?=
- =?us-ascii?Q?/mcFRCWGuFXvvk/aajXBn6PL4CK9fThvZkTjbdS2NIX9WspCNk6Up/jomTHt?=
- =?us-ascii?Q?pZflC6QblWnohVyHgAY17kh7/oB74teaELxmY9KctYI5prbxyoxyrA5vmzos?=
- =?us-ascii?Q?4v8HyE1NrrGJckt52bQskNY60gWyR7TSIVTlkdyhyevQXrtIQnxsYphH+59v?=
- =?us-ascii?Q?uQzONFRqdN5zgaBqT2MzHatE5MXqJk4UTcBZVyeKllkYwr+9Og7LASq6wZFa?=
- =?us-ascii?Q?Svhl6heB61cgH611IgePAnVWUMQKaMVOWaShqti2m3T/4iYItwUG7ruwv7uB?=
- =?us-ascii?Q?h76nXoLfbLlGpvnncC2ob8Ys76vEHNlfT7NuibGQDKOe0ZtpCbl9z2ECoALS?=
- =?us-ascii?Q?DPUm+h5wqV4pKAhA/AR8jor5rZfCKJ9QOhgoEU1qyofROIWJpmFlKLN1zZE+?=
- =?us-ascii?Q?U5btWiXh8AIlDmCwJ9jHbds6fBRDa/0j/MATboodj//GbQn9heJvrlnbhGs4?=
- =?us-ascii?Q?FzitkhL3A/EGNNBTOPIt1etK/dXU7K9vp891uyS2dcnguDVgfGhekgiyAC3S?=
- =?us-ascii?Q?KGb3Ym36MnC5YegjlfOH8nRu53HGIQtnwXs6Dt1KQKclKRgYLx6tsMIWYQuD?=
- =?us-ascii?Q?CX5y4cHpdPy7XewWoxMZyIIApFUg8e1rYYv7WgXaC3fw5Kzs4EazM35uoRqe?=
- =?us-ascii?Q?RwK+GmvhKFcjq5hUQXjRZmTsQLarUdJ0JKjmaIoOV/Z5rhjnAPtBuHi6EW5F?=
- =?us-ascii?Q?eoDk3KU5mgwTH8r5Mb6AGsMrYNhkuhXkaPvcq2JY4xWfChrjexIGSl64OPyz?=
- =?us-ascii?Q?d4i5xwOLbYrpi47gbZ8VisxNYskpSnpTLS6mKq9XpGqIiDdbuYR/0FqlkFko?=
- =?us-ascii?Q?z+bpRvGE5jor+i8brvZkbAmVz/p4YYVq4c2TXZR1HhwbUpxjKqJRtSFd9SMi?=
- =?us-ascii?Q?xLKeN+Ir136snPc69bylclKn5wh+/cPqMK3dqIYwiX899mxa/Oksv3k+hTeL?=
- =?us-ascii?Q?kAZLDZCOp5gnrTEs//Rjr2l+r/17T5vrmIm21ftlC8cc6rVMPOvRwBwJSNtT?=
- =?us-ascii?Q?TNOmPDiNqlihKULo9IliY5A278guSL8mxrGsoxB7p4Ry1BlbEY36ndhkUChR?=
- =?us-ascii?Q?bKeTkV8ldWeAVFeiQMJ2NAHf373XhtEm0n1Rbgqn3mpt8lkzlbLVJxfGVCOM?=
- =?us-ascii?Q?J1JrCbyHtBXtkp5LatMuGDwf4guALNBi97H1V5K0p+2NvCc2SIwcUv4IoKRy?=
- =?us-ascii?Q?97ilAsg+efsmPttpubU5qq2WuvHbdLNJPAIQC/hyezBqMtGRfSm5/KS/jWA1?=
- =?us-ascii?Q?5RGsG7M4zbmiYNkh9qbVFdRpFuSsfyoLN+lmazO16Q7K2JCZcgXjN07eXtNz?=
- =?us-ascii?Q?vXgdfgRMbwvkSsQz5vXNcWcPTd30uywr519ypMYErNeNpO2gnRzAyreCyeST?=
- =?us-ascii?Q?hCPCJL3R3vs2fiy3ohI65b9pfLkEYLJLolrZX/Fq3rpQDe18PccuUQbNUUUI?=
- =?us-ascii?Q?nb3Xk743pnH3QuCq9hhIsLi7nfRHVLYq4yxGeRNcw5dqLHhs536OpHg3e2Ib?=
- =?us-ascii?Q?YyGP0Z/re7NVF6Ah7BU+IQukx4mOvet9exnPct0fRgga/65AhrG3S6Bipeuk?=
- =?us-ascii?Q?8lXjpXMU3PBjTYryCwAiGiCrEb6b80sfM+OK7GOJ9/M3su7+5nVhAL+fyCBn?=
-X-MS-Exchange-AntiSpam-MessageData-1: W/mdaJeRT+vtVA==
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ubKHkxPndE8LGl90pydzWbK7vJJCLGhQ7jN1mKPPWUS/33dKsGsPiok3YwTr?=
+ =?us-ascii?Q?6L89ylo5+YJYxJGZdzbj4BLq6cP2BBUeA6RcTpQXnuF0/r8+uWdK+588Zf3v?=
+ =?us-ascii?Q?r+LsACl4kBKEqNizkVhvX/MSaCJKcBAYB5SdvD/houCn1aUpNwds58yZifBN?=
+ =?us-ascii?Q?ES6HvJEVD0U1/7xT+9c26IeFoAsco6UWE29Um9DPdbVcdXPgKmiGSxu0Afn3?=
+ =?us-ascii?Q?L0VcwjKYKyWYFEt+ugOIJSVq/SD3VlTFIwaMEO/w5x0JmC0rKnAR2gsE7QKc?=
+ =?us-ascii?Q?Ke0NzTY9Vl6UXI+RpNC1/fv33lCW6cAxj2mFs8j9zy7qtaHnqQ4cnZ+AdWK/?=
+ =?us-ascii?Q?tFNGG6xJFessZrOoldJNxlAX/RNYE4DeNRCNis8idQPKMJfbN07m7y9RujOw?=
+ =?us-ascii?Q?KZwGWzBlhuJZHnKUTR7loX+bhc/dOUU9PRD689tyezYfG9bHcnfXowGAQ3Zu?=
+ =?us-ascii?Q?wY+3yQrY3UOP5zgeonF9Va9CPUAjSK0g2xX4gfhzufV03U3I6oLRXQGgNB4F?=
+ =?us-ascii?Q?hY5zDGKbHfC9pCD1ouD+XMwZJDTfIM7W19NEjKG14rrB8KuVjgr5BWyLUSVJ?=
+ =?us-ascii?Q?rOPbwBR49tuO1rlrRhlzw+xo5coOS8EZxsBAVvwQbozhw/tkCuHFpuZX2CIr?=
+ =?us-ascii?Q?UBNe72JwslRkQroDQu60A8O8JfcZim8x57nal0SYmg2v5SSiqUUeIrZ/vvTN?=
+ =?us-ascii?Q?2P7xoQ9/hd23pVAFWrJ7/BhxdDsSkJoN5aw0+5hMOtGLHJoTWjSuAInWdjoy?=
+ =?us-ascii?Q?2ui9u5ITog57Uw3+S6wQxNI6eRYFk33l+Km8UMnS4gT8hp8vRy2K0GY9NfUW?=
+ =?us-ascii?Q?v2FlGntLaRblbkwBy7lE6rbEE/t8rk+5qg9R6VVtkZ2nXqhDYAIQNW0vlgWv?=
+ =?us-ascii?Q?RAysVUEDA9hqS6yWNMy9HSKMnw1esaWD1nakt79/hYDLj6HvUUuIWZ8j5Ns+?=
+ =?us-ascii?Q?uuMl16cfsRi4vGlmt2ZDACmeiqpGK1Pl/idhlIUyE2An+Di5tzKF3bxfAS7e?=
+ =?us-ascii?Q?9INZUHGNmGTTfrx3RNXMvhfJZupqaUAKztyUCVhFkMKmrsVgTMUbvLKNh3bx?=
+ =?us-ascii?Q?kf6/GpE8mLgru6TT21uLvsZ9c7catcNiRrrYtCF+GKvHg8TM9vp7uYiGwVLx?=
+ =?us-ascii?Q?WC/hrY7STGn/CB/MDm+mvT535OgvtIQUPf0tbNh8DDlziDoZVBKhFadlNy2t?=
+ =?us-ascii?Q?Zdz5NNFespqj9gB2jbq0bTdvG8G7T1VCsHjiOKxEnZo22m9W3E6RS7lR9sTZ?=
+ =?us-ascii?Q?Tzjg1FmNQ7YViQo8W9IvIPHjn3tKiaDqRvUYpKgbMhFpjIcpAqZaB8tckrzM?=
+ =?us-ascii?Q?mdC7oRkWY9kH/DtkBoTAlVL52vfk2IiNbsAXxWWkI4e7DwVaBhISgLphfTee?=
+ =?us-ascii?Q?Ncev3/FwSya7EocbcizRj41B9lslw7pOOrXUDRW7x33zuxbeCmB1+3B9T8O0?=
+ =?us-ascii?Q?NwVFgx5hJ6vlbcjFLVvJB/MuUDwjvmzzj/AZDdrUjiS1mipzeTe2FJZdHX0l?=
+ =?us-ascii?Q?ewakTIyYXnx/URzLWDUlrQQkRTxqI4u0US7AhxShHOLNQ8lnjL6tJeYM3Uax?=
+ =?us-ascii?Q?UGkm4GOqCBRJsAs9V2LmrxEVFTbyuvAtNuOXVrSpnh0f5ZAQ0hINUEGnBHeO?=
+ =?us-ascii?Q?OwQTjXdQqw75PrxZIlBfj5wrQWzD6LJfDGRqajKDwjoTRGNl1vLWtJ7b9b/c?=
+ =?us-ascii?Q?FX5PokeVv17bZd4n/8WbsRKnBI+d4wRXdgfAUU6mcIFsxxsJpXurmpQmUdON?=
+ =?us-ascii?Q?IvdViOP9mUnq4m7uI12Tb0R64X62DEE+cYMi7BJ30oepGgvYAnzK0Z1dWbsp?=
+X-MS-Exchange-AntiSpam-MessageData-1: iUK2J9qMBeikNg==
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: deb94091-a223-4b83-4d46-08df59e91079
+X-MS-Exchange-CrossTenant-Network-Message-Id: e22a7474-4fae-4a0f-d6bd-08df59e9086f
 X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:49:24.9715
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 13:49:11.5045
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: LH8VWZMzdYqfe9b29tHwFjTpqOkos73RpLGmx/p1p93JhNwER6XsshnnGjFXquUaO9rYMTOkYEuz7iXsEbRzAA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8P189MB1207
+X-MS-Exchange-CrossTenant-UserPrincipalName: oRdx1NjwMOtDzzPwNS/d957BwRwE8lfymwmpY5seORNBkZ7S2sokIZy3C1mg1pll4KMR1NvdU0DGSLk9awVZdQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P189MB1316
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 13:49:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252797
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252796
 
-Like Debian/Ubuntu, run the server as a dedicated kea system user, added
-by the recipe, with only CAP_NET_BIND_SERVICE and CAP_NET_RAW as ambient
-capabilities, and use a kea owned log directory. On top of what Ubuntu
-does, the capability bounding set is limited and the service gets a
-read-only system, private /tmp and /dev, kernel and cgroup protections,
-NoNewPrivileges and seccomp restrictions.
+Start as non-root user, and grant limited default capabilities.
 
-The config-write control command writes the configuration to the
-directory of the config file, so make /etc/kea writable for the service
-and, as the server runs as kea, group owned by kea with group writable
-config files. The config files, which can contain database passwords
-and TSIG keys, are no longer world readable.
+kea has a runtime API allowing daemon config writes, which is
+adhered to.
 
-systemd-analyze security exposure: 9.6 -> 1.8.
+There is also hook plugin architecture. Custom hooks, which might need
+to work outside the allowed security policy. Such a bbappend=20
+would need to relax the policy according to hook content.
 
-AI-Generated: Uses Kiro CLI (Claude Opus 5.5)
+Define the default security policy after the hooks supported by
+openembedded via its default PACKAGECONFIG(static in this case)
+sysvinit:s policy is limited to user+caps, due to init system
+limitations.
+
+Adds syscall filter @sandbox, which would allow the daemon to=20
+restrict itself further, like dhcpd is planning to do.
+
+Tested with runqemu (nographic snapshot slirp) for qemuarm64 against a
+baseline build: no new failed units, service functional checks, restarts
+and clean shutdown unchanged. The server starts, runs as kea with the
+expected capabilities and writes its leases, pid files, sockets, logs
+and supports config-write.=20
+
 Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
 ---
+David Nystr=C3=B6m (6):
+      kea: fix the sysvinit volatile directories
+      kea: run kea-dhcp4 unprivileged and harden the service
+      kea: run kea-dhcp6 unprivileged and harden the service
+      kea: run kea-dhcp-ddns unprivileged and harden the service
+      kea: run the sysvinit daemons unprivileged
+      kea: package kea-shell in kea-python
+
+ .../kea/files/kea-dhcp-ddns-server                 | 15 +++++++++-
+ .../kea/files/kea-dhcp-ddns.service                | 35 ++++++++++++++++++=
+++++
+ .../kea/files/kea-dhcp4-server                     | 15 +++++++++-
  .../kea/files/kea-dhcp4.service                    | 35 ++++++++++++++++++=
 ++++
- meta/recipes-connectivity/kea/kea_3.2.1.bb         | 12 +++++++-
- 2 files changed, 46 insertions(+), 1 deletion(-)
+ .../kea/files/kea-dhcp6-server                     | 15 +++++++++-
+ .../kea/files/kea-dhcp6.service                    | 35 ++++++++++++++++++=
+++++
+ meta/recipes-connectivity/kea/files/kea.volatiles  |  5 ++--
+ meta/recipes-connectivity/kea/kea_3.2.1.bb         | 19 ++++++++++--
+ 8 files changed, 167 insertions(+), 7 deletions(-)
+---
+base-commit: 3c0c9fea37b22807bc31f92ecfbe89e50ceb0428
+change-id: 20261211-harden_kea-1de56e74a66f
 
-diff --git a/meta/recipes-connectivity/kea/files/kea-dhcp4.service b/meta/r=
-ecipes-connectivity/kea/files/kea-dhcp4.service
-index ce1256cf26..4db740d034 100644
---- a/meta/recipes-connectivity/kea/files/kea-dhcp4.service
-+++ b/meta/recipes-connectivity/kea/files/kea-dhcp4.service
-@@ -12,5 +12,40 @@ StateDirectory=3Dkea
- StateDirectoryMode=3D0750
- ExecStart=3D@SBINDIR@/kea-dhcp4 -c @SYSCONFDIR@/kea/kea-dhcp4.conf
-=20
-+# Run unprivileged, as Debian/Ubuntu do; only the capabilities needed to
-+# bind the DHCP ports (and, for DHCPv4, open raw sockets) are kept.
-+User=3Dkea
-+Group=3Dkea
-+AmbientCapabilities=3DCAP_NET_BIND_SERVICE CAP_NET_RAW
-+CapabilityBoundingSet=3DCAP_NET_BIND_SERVICE CAP_NET_RAW
-+Environment=3D"KEA_LOCKFILE_DIR=3D/run/kea"
-+LogsDirectory=3Dkea
-+LogsDirectoryMode=3D0750
-+NoNewPrivileges=3Dyes
-+ProtectSystem=3Dstrict
-+# The config-write control command rewrites the configuration in the
-+# directory of the active config file
-+ReadWritePaths=3D@SYSCONFDIR@/kea
-+ProtectHome=3Dyes
-+PrivateTmp=3Dyes
-+PrivateDevices=3Dyes
-+ProtectKernelTunables=3Dyes
-+ProtectKernelModules=3Dyes
-+ProtectKernelLogs=3Dyes
-+ProtectControlGroups=3Dyes
-+ProtectClock=3Dyes
-+ProtectHostname=3Dyes
-+RestrictAddressFamilies=3DAF_UNIX AF_INET AF_INET6 AF_NETLINK AF_PACKET
-+RestrictNamespaces=3Dyes
-+RestrictRealtime=3Dyes
-+RestrictSUIDSGID=3Dyes
-+LockPersonality=3Dyes
-+MemoryDenyWriteExecute=3Dyes
-+SystemCallArchitectures=3Dnative
-+SystemCallFilter=3D@system-service
-+SystemCallFilter=3D@sandbox
-+SystemCallFilter=3D~@privileged
-+SystemCallErrorNumber=3DEPERM
-+
- [Install]
- WantedBy=3Dmulti-user.target
-diff --git a/meta/recipes-connectivity/kea/kea_3.2.1.bb b/meta/recipes-conn=
-ectivity/kea/kea_3.2.1.bb
-index 3e98e33433..b5d84508d9 100644
---- a/meta/recipes-connectivity/kea/kea_3.2.1.bb
-+++ b/meta/recipes-connectivity/kea/kea_3.2.1.bb
-@@ -22,7 +22,7 @@ SRC_URI =3D "http://ftp.isc.org/isc/kea/${PV}/${BP}.tar.x=
-z \
-            "
- SRC_URI[sha256sum] =3D "3478220be62b3aa361a2c7f97d5d2989b934f7864e82d4bd17=
-056e1e208b9735"
-=20
--inherit meson pkgconfig systemd update-rc.d upstream-version-is-even pytho=
-n3-dir
-+inherit meson pkgconfig systemd update-rc.d upstream-version-is-even pytho=
-n3-dir useradd
-=20
- EXTRA_OEMESON +=3D "-Dcrypto=3Dopenssl -Drunstatedir=3D${runtimedir} -Dkrb=
-5=3Ddisabled -Dnetconf=3Ddisabled"
-=20
-@@ -32,6 +32,10 @@ INITSCRIPT_PARAMS =3D "defaults 30"
- SYSTEMD_SERVICE:${PN} =3D "kea-dhcp4.service kea-dhcp6.service kea-dhcp-dd=
-ns.service"
- SYSTEMD_AUTO_ENABLE =3D "disable"
-=20
-+# The systemd services run the daemons as this unprivileged user
-+USERADD_PACKAGES =3D "${PN}"
-+USERADD_PARAM:${PN} =3D "--system --home-dir ${localstatedir}/lib/kea --no=
--create-home --shell /bin/false --user-group kea"
-+
- DEBUG_OPTIMIZATION:remove:mips =3D " -Og"
- DEBUG_OPTIMIZATION:append:mips =3D " -O"
- BUILD_OPTIMIZATION:remove:mips =3D " -Og"
-@@ -77,6 +81,12 @@ do_install:append() {
-             ${D}${systemd_system_unitdir}/kea-dhcp*service
-     fi
-=20
-+    # The daemons run as kea and the config-write control command rewrites
-+    # the config file, or writes a new one, in ${sysconfdir}/kea
-+    chown root:kea ${D}${sysconfdir}/kea ${D}${sysconfdir}/kea/*.conf
-+    chmod 0770 ${D}${sysconfdir}/kea
-+    chmod 0660 ${D}${sysconfdir}/kea/*.conf
-+
-     sed -i -e "s:${B}:@abs_top_builddir_placeholder@:g" \
-            -e "s:${S}:@abs_top_srcdir_placeholder@:g" \
-            ${D}${sbindir}/kea-admin
-
---=20
-2.53.0
+Best regards,
+-- =20
+David Nystr=C3=B6m <david.nystrom@est.tech>
 
