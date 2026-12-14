@@ -1,58 +1,58 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.77561.1797261749823889889
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.77570.1797261745165310814
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:22:30 -0800
+ Mon, 14 Dec 2026 07:22:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=YHnIsI0N;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.48, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so35636435e9.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:29 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=VANLBcbw;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.50, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so2529448f8f.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797261748; x=1797866548; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797261744; x=1797866544; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=SWzlNhTzlcLwe0SrNLKFSBnqeXHGytkRBHhJEteIHZE=;
-        b=YHnIsI0N65bdE230Noqev8pfynwJFw10NmMTPV7SbUJ/+1m7qTWnUISuirS9mXcIB2
-         HiyHmIIq8GaBCuvsTm3VC99qmelx1uEE5d4pHfPpZZ3OZfMw1IoeL5gpZdHlQrzhggjK
-         H2ACe9TQi58SeF7DPxhSZhwZ0f+zg5xVDwyVs=
+        bh=hVbrudTkljjv4jqksF8UIiy5018nNqxtgpkY25YtqfQ=;
+        b=VANLBcbwvz9fBbMx6CBnSTKIMVHxS3dBXCmfDLWU0tgs3Wgd49BdPDsZVFU602N2SQ
+         HRj+MDC+O+4Ziyi+3GLKAZie3BrlnnSGjBeynGe1GlmOzOX3nwllsCkfkc96fIeh1BI1
+         YpB97/VWeQsZ0U7SOdcJomAOKrZ/OlSi7l63E=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261748; x=1797866548;
+        d=1e100.net; s=20260707; t=1797261744; x=1797866544;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=SWzlNhTzlcLwe0SrNLKFSBnqeXHGytkRBHhJEteIHZE=;
-        b=tMq5BN5dZ7RBC68T7rejbCo/gqvh/kgwph17J/HWJvOIEzHJ0CafjF9JuO3Slr1Z5W
-         HJfVgg3qk9x9MT1F7Co1noalJuUtK4xFXM3adaBzvoe0Uu8lOf7PXSKfCtJzthQAfs9j
-         vynXzTgO4uUEnRmYtBKaUiyDMLE98O5wNeDwAgydENLkLipt5hN/rjnxRyeuwkg5N1FP
-         gLpkQSSkKj9qW3ihoo4Zt8db/Jm6CNLa514PHVQb4myRN485rUruDl7aCtiDnzX7O0QE
-         TyYE9bUQ5ZoEiJ0pKTcNvgTTLEjyNSqYI1ZfKyWiwyobyDNzqB9323tKz4cvawScywYN
-         Sbag==
-X-Gm-Message-State: APuU4Z8OcWOoUx9v+QFLrn3j9mToG+ZfOS6mCZXcIHLkauYvCbqGe+RR
-	S4aMz8IqywbyGQTUN1KS2R8lwHMkKf3gqZ4CLY//6RxvVKzAVbmtD7UpYmP3BTs/YvVvx0kYfIK
-	Le6OnFN0=
-X-Gm-Gg: AZFdTZfwuKifbkUztfp0GDJm1UQOGlqgfbAjT6L88xnsWF1sBUz+I9xdzs5HIUQrkfI
-	ZsXZ4vQTq4KFnKj1HGkJEifSZTXYbaq2WNkb5aXIyTk4jn76YKlk3920q4Ujq4NR9zPyB8YGwnp
-	xu1KMNOt3oDFinEa1GHnDJc179cRlz91VkWx3AibKeeNyWfGMsYRPqJL+bH9gQB85Sgb3BIfKmt
-	VHndBE7XslWZkrxXneiGS8f5WTb4sB0WEVkqnYezFBTDxlN3ie8TLWvUYVzSkVZ1cJ6S1lpqf7A
-	g674xFafj44tOT9az6N1jX7KTxAL8iJqxIHZ35NQy6N2pYwqHfVR6GKYn3scxR87vZCLKbSmROp
-	XL5PrhN5qEwl71efgAGb78mzSOhpFEA3d3p0gmRCQsLsvF0qx3Oma/1elSFXR2qnu6Qxx0k9e2i
-	AkdmD1MMxDe2wdzBtv4Zgc+6ZxIiL3S/R1ceFYu98ucnxVsnSceCHAv/dBeHnp7jmu7mSyU4SL4
-	fWS41/0WJ+eDyV4jBAnI3OhYWXafvk8ZhAneeHHaI2qwQHQjC4reXMl8DX5DI4zCn3y3n78Ni/n
-	wXLz6ri6Zn/AI2nDT0JXGy3ewBPkS8RgoUYEoYWbu1Gn9z8EPPXbbUqV
-X-Received: by 2002:a05:600c:4e01:b0:4b8:d17e:da27 with SMTP id 5b1f17b1804b1-4bc368b8f55mr116213545e9.27.1797261747963;
-        Mon, 14 Dec 2026 07:22:27 -0800 (PST)
+        bh=hVbrudTkljjv4jqksF8UIiy5018nNqxtgpkY25YtqfQ=;
+        b=CDkHVTwH4thF5Wru9ofhRih29FvXq7JONVuX0x7SsGPdauP9oFE+NKLUJlFC/rSaDg
+         bt5CPzEgCVn9gcI8QwUksa358fi0R1IfzgCp0gB4n3ECne7IWScvBSybABT8u4QzMFCe
+         NlxchU/Ip4VxRxESU/0aTzj9b9JLPhCHqAXM0QyquRxhtzhMJHRQm2hcGWfR0loul1Oq
+         7aV9jplqjv70HxHnNlUEVTIHoxaxahudITiZ6Q/zZ8kZRMawGR3oz7ChbWDY4DxusNL9
+         FkoghIEOde8XEBubkT/uFV2vB2uzgKfiovC1uVXVgcxiF6b+ircy0C2IxCX6CjpJqI9+
+         DR3Q==
+X-Gm-Message-State: APuU4Z9qf+JJyjagU3CSQRfiHGsawOrmo84Fr+T/XNPxxNWBcglXVc8x
+	oUn3VbvCGentonCb1IC0EvbsIw1CrIKenA7mLlvdn6nGDfLi3jUNk5+u/71hcrG2w++aOKCmClU
+	ShZpI76U=
+X-Gm-Gg: AZFdTZeO2uDQeRpb30iXwNjnTaSF+hwM9JeZMLkXe0awtXbp1AcKgmIw5Jyw2CgLSZS
+	pt5ersQ3qRX8mWXpVPV9pF4UgfccRA8KM7XuNPmbuakROv9Sivwlc8XCAjkXs/ucuSI+bjLK951
+	eCR1yiPx2REo4Ud3A6JCPZ229gDo+sSfu4V38ey+uXoRsdcuoJoOXYcJIsIoD8XvCHob3IEwAsU
+	9XFYodNw45nBunIoFNcvquRUt0ckQ0bnVHw2cBhNcKJ89wN+mfNBxs+sxXXjicC8CUBkbZmv2La
+	8Sg5ngCLu1CeAkmnymFwLjgG2b6yEfcVYJi8vnPFFM3j77ZDHBSHDQvWxgZgiNvcYU0vBE4r4Wv
+	MBroveRCrCx7ucIKczX1+bRUKgdfF/AYVJlNQW7k/kscqQYJmsvXWNaMmRvcElf9NNzHRL8qarv
+	L8KFmHIRyF3Oou+1J0fSpn5sfY8D9YONglUqs+uoxpxNpQr8kycI3AP1USUk/Mv9Ch7FY7mOEp0
+	EOnbv008l6qRjPvG4wHHgsVLHOAdODBOYCyMVj4gbK9WkTyHZcu9i9X56yrV5DW2bY0xfP9VcYf
+	03C6WWSi9ce5hQSr4MHfsWhbXSuTKD22GKjIspDf5KK2tOlW0C7kCEFWvA==
+X-Received: by 2002:a05:600c:468a:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bc368748b5mr124160705e9.11.1797261743247;
+        Mon, 14 Dec 2026 07:22:23 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:3156:10ef:b35:2278])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.26
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.22
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:22:27 -0800 (PST)
+        Mon, 14 Dec 2026 07:22:22 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 23/26] classes/lib/scripts: Use booleans for func/python/task/export/unexport flags
-Date: Mon, 14 Dec 2026 15:21:54 +0000
-Message-ID: <20261214152157.592491-23-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 19/26] kernel: Use getBool() for INITRAMFS_IMAGE_BUNDLE
+Date: Mon, 14 Dec 2026 15:21:50 +0000
+Message-ID: <20261214152157.592491-19-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
 References: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
@@ -60,376 +60,330 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:22:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252836
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252832
 Content-Type: text/plain; charset="utf-8"
 
-BitBake has updated to use booleans for these task flags so we need to update
-the metadata references to match.
+Convert to use a boolean value and getBool as the access mechanism.
 
-The python task flag needs special care since it also used by PACKAGECONFIG
-entries so we need to ensure it is only referenced for functions.
+The fitimage selftests set True and interpret the bitbake -e output with
+bb.utils.to_boolean().
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta/classes-global/package_rpm.bbclass   |  2 +-
- meta/classes-global/sstate.bbclass        |  2 +-
- meta/classes-recipe/cml1.bbclass          |  2 +-
- meta/classes-recipe/go.bbclass            | 12 ++++++------
- meta/classes-recipe/image.bbclass         |  8 ++++----
- meta/classes-recipe/native.bbclass        |  4 ++--
- meta/classes/archiver.bbclass             |  2 +-
- meta/classes/externalsrc.bbclass          |  2 +-
- meta/classes/terminal.bbclass             |  8 ++++----
- meta/conf/bitbake.conf                    |  2 +-
- meta/lib/oe/data.py                       |  2 +-
- meta/lib/oeqa/utils/commands.py           |  2 +-
- meta/recipes-bsp/gnu-efi/gnu-efi_4.0.4.bb |  2 +-
- meta/recipes-multimedia/x264/x264_git.bb  |  2 +-
- scripts/contrib/bbvars.py                 |  2 +-
- scripts/lib/devtool/ide_sdk.py            | 10 +++++-----
- scripts/lib/devtool/menuconfig.py         |  2 +-
- scripts/lib/devtool/standard.py           |  2 +-
- scripts/lib/recipetool/append.py          |  2 +-
- scripts/verify-bashisms                   |  2 +-
- 20 files changed, 36 insertions(+), 36 deletions(-)
+ meta/classes-recipe/image_types_wic.bbclass   |  6 ++--
+ meta/classes-recipe/kernel-fit-image.bbclass  |  8 ++---
+ meta/classes-recipe/kernel-uboot.bbclass      |  2 +-
+ meta/classes-recipe/kernel.bbclass            |  8 ++---
+ meta/classes-recipe/qemuboot.bbclass          |  6 ++--
+ .../default/local.conf.sample.extended        |  2 +-
+ meta/lib/oeqa/selftest/cases/fitimage.py      | 36 +++++++++----------
+ 7 files changed, 34 insertions(+), 34 deletions(-)
 
-diff --git a/meta/classes-global/package_rpm.bbclass b/meta/classes-global/package_rpm.bbclass
-index c3ee66b28c6..58540387b10 100644
---- a/meta/classes-global/package_rpm.bbclass
-+++ b/meta/classes-global/package_rpm.bbclass
-@@ -625,7 +625,7 @@ python do_package_rpm () {
+diff --git a/meta/classes-recipe/image_types_wic.bbclass b/meta/classes-recipe/image_types_wic.bbclass
+index cc7cf69edb7..bc460fb10d1 100644
+--- a/meta/classes-recipe/image_types_wic.bbclass
++++ b/meta/classes-recipe/image_types_wic.bbclass
+@@ -42,7 +42,7 @@ WICVARS ?= "\
+ 	TARGET_SYS \
+ "
  
-     # Build the rpm package!
-     d.setVar('BUILDSPEC', cmd + "\n" + cleanupcmd + "\n")
--    d.setVarFlag('BUILDSPEC', 'func', '1')
-+    d.setVarFlag('BUILDSPEC', 'func', True)
-     bb.build.exec_func('BUILDSPEC', d)
+-inherit_defer ${@bb.utils.contains('INITRAMFS_IMAGE_BUNDLE', '1', 'kernel-artifact-names', '', d)}
++inherit_defer ${@'kernel-artifact-names' if d.getBool('INITRAMFS_IMAGE_BUNDLE') else ''}
  
-     if d.getVar('RPM_SIGN_PACKAGES') == '1':
-diff --git a/meta/classes-global/sstate.bbclass b/meta/classes-global/sstate.bbclass
-index ae490b0e8a3..217d7cfafb3 100644
---- a/meta/classes-global/sstate.bbclass
-+++ b/meta/classes-global/sstate.bbclass
-@@ -456,7 +456,7 @@ python sstate_hardcode_path_unpack () {
- def sstate_clean_cachefile(ss, d):
-     import oe.path
+ WKS_FILE ??= "${IMAGE_BASENAME}.${MACHINE}.wks"
+ WKS_FILES ?= "${WKS_FILE} ${IMAGE_BASENAME}.wks"
+@@ -192,11 +192,11 @@ python () {
+                 bb.build.addtask('do_write_wks_template', 'do_image_wic', 'do_image', d)
+         bb.build.addtask('do_image_wic', 'do_image_complete', None, d)
  
--    if d.getVarFlag('do_%s' % ss['task'], 'task'):
-+    if d.getBoolFlag('do_%s' % ss['task'], 'task'):
-         d.setVar("SSTATE_PATH_CURRTASK", ss['task'])
-         sstatepkgfile = d.getVar('SSTATE_PATHSPEC')
-         bb.note("Removing %s" % sstatepkgfile)
-diff --git a/meta/classes-recipe/cml1.bbclass b/meta/classes-recipe/cml1.bbclass
-index cf89c004fd0..bcfb4a194ef 100644
---- a/meta/classes-recipe/cml1.bbclass
-+++ b/meta/classes-recipe/cml1.bbclass
-@@ -53,7 +53,7 @@ python do_menuconfig() {
-     # setup native pkg-config variables (kconfig scripts call pkg-config directly, cannot generically be overriden to pkg-config-native)
-     d.setVar("PKG_CONFIG_PATH", "")
-     d.setVar("PKG_CONFIG_LIBDIR", "${STAGING_LIBDIR_NATIVE}/pkgconfig:${STAGING_DATADIR_NATIVE}/pkgconfig")
--    d.setVarFlag("PKG_CONFIG_SYSROOT_DIR", "unexport", "1")
-+    d.setVarFlag("PKG_CONFIG_SYSROOT_DIR", "unexport", True)
-     # ensure that environment variables are overwritten with this tasks 'd' values
-     d.appendVar("OE_TERMINAL_EXPORTS", " PKG_CONFIG_PATH PKG_CONFIG_LIBDIR PKG_CONFIG_SYSROOT_DIR")
+-        # If the INITRAMFS_IMAGE is set and the INITRAMFS_IMAGE_BUNDLE is set to 1, the initramfs
++        # If the INITRAMFS_IMAGE is set and the INITRAMFS_IMAGE_BUNDLE is set to True, the initramfs
+         # image is expected to be built as part of the kernel. Otherwise, the standalone image
+         # must be requestd to be in the deployed artifacts for the wic image to be built.
+         initramfs_image = d.getVar('INITRAMFS_IMAGE')
+-        if initramfs_image and not bb.utils.to_boolean(d.getVar('INITRAMFS_IMAGE_BUNDLE')):
++        if initramfs_image and not d.getBool('INITRAMFS_IMAGE_BUNDLE'):
+             initramfs_multiconfig = d.getVar('INITRAMFS_MULTICONFIG')
+             if initramfs_multiconfig:
+                 d.appendVarFlag('do_image_wic', 'mcdepends', ' mc:%s:%s:%s:do_image_complete' %
+diff --git a/meta/classes-recipe/kernel-fit-image.bbclass b/meta/classes-recipe/kernel-fit-image.bbclass
+index c88621d0f7a..10fde6c66f3 100644
+--- a/meta/classes-recipe/kernel-fit-image.bbclass
++++ b/meta/classes-recipe/kernel-fit-image.bbclass
+@@ -17,7 +17,7 @@ DEPENDS += "\
  
-diff --git a/meta/classes-recipe/go.bbclass b/meta/classes-recipe/go.bbclass
-index b540471ba2d..b2da547b054 100644
---- a/meta/classes-recipe/go.bbclass
-+++ b/meta/classes-recipe/go.bbclass
-@@ -26,17 +26,17 @@ export GOHOSTARCH = "${BUILD_GOARCH}"
- export GOHOSTOS = "${BUILD_GOOS}"
- export GOWORK = "off"
+ python () {
+     image = d.getVar('INITRAMFS_IMAGE')
+-    if image and d.getVar('INITRAMFS_IMAGE_BUNDLE') != '1':
++    if image and not d.getBool('INITRAMFS_IMAGE_BUNDLE'):
+         if d.getVar('INITRAMFS_MULTICONFIG'):
+             mc = d.getVar('BB_CURRENT_MC')
+             d.appendVarFlag('do_compile', 'mcdepends', ' mc:' + mc + ':${INITRAMFS_MULTICONFIG}:${INITRAMFS_IMAGE}:do_image_complete')
+@@ -144,7 +144,7 @@ python do_compile() {
  
--GOARM[export] = "0"
-+GOARM[export] = False
- GOARM:arm:class-target = "${TARGET_GOARM}"
--GOARM:arm:class-target[export] = "1"
-+GOARM:arm:class-target[export] = True
+     # Prepare a ramdisk section.
+     initramfs_image = d.getVar('INITRAMFS_IMAGE')
+-    if initramfs_image and d.getVar("INITRAMFS_IMAGE_BUNDLE") != '1':
++    if initramfs_image and not d.getBool("INITRAMFS_IMAGE_BUNDLE"):
+         # Find and use the first initramfs image archive type we find
+         found = False
+         for img in d.getVar("FIT_SUPPORTED_INITRAMFS_FSTYPES").split():
+@@ -233,7 +233,7 @@ do_deploy() {
+     install -m 0644 "${B}/fitImage" "$deploy_dir/fitImage"
+     install -m 0644 "${B}/fit-image.its" "$deploy_dir/fit-image.its"
  
--GO386[export] = "0"
-+GO386[export] = False
- GO386:x86:class-target = "${TARGET_GO386}"
--GO386:x86:class-target[export] = "1"
-+GO386:x86:class-target[export] = True
+-    if [ "${INITRAMFS_IMAGE_BUNDLE}" != "1" ]; then
++    if [ "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" != "True" ]; then
+         ln -snf fit-image.its "$deploy_dir/fitImage-its-${KERNEL_FIT_NAME}.its"
+         if [ -n "${KERNEL_FIT_LINK_NAME}" ] ; then
+             ln -snf fit-image.its "$deploy_dir/fitImage-its-${KERNEL_FIT_LINK_NAME}"
+@@ -246,7 +246,7 @@ do_deploy() {
+             ln -snf fit-image.its "$deploy_dir/fitImage-its-${INITRAMFS_IMAGE_NAME}-${KERNEL_FIT_LINK_NAME}"
+         fi
  
--GOMIPS[export] = "0"
-+GOMIPS[export] = False
- GOMIPS:mips:class-target = "${TARGET_GOMIPS}"
--GOMIPS:mips:class-target[export] = "1"
-+GOMIPS:mips:class-target[export] = True
+-        if [ "${INITRAMFS_IMAGE_BUNDLE}" != "1" ]; then
++        if [ "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" != "True" ]; then
+             ln -snf fitImage "$deploy_dir/fitImage-${INITRAMFS_IMAGE_NAME}-${KERNEL_FIT_NAME}${KERNEL_FIT_BIN_EXT}"
+             if [ -n "${KERNEL_FIT_LINK_NAME}" ] ; then
+                 ln -snf fitImage "$deploy_dir/fitImage-${INITRAMFS_IMAGE_NAME}-${KERNEL_FIT_LINK_NAME}"
+diff --git a/meta/classes-recipe/kernel-uboot.bbclass b/meta/classes-recipe/kernel-uboot.bbclass
+index fa28be17154..a9c4f79b785 100644
+--- a/meta/classes-recipe/kernel-uboot.bbclass
++++ b/meta/classes-recipe/kernel-uboot.bbclass
+@@ -32,7 +32,7 @@ uboot_prep_kimage() {
+ 		# Use vmlinux.initramfs for $linux_bin when INITRAMFS_IMAGE_BUNDLE set
+ 		# As per the implementation in kernel.bbclass.
+ 		# See do_bundle_initramfs function
+-		if [ "${INITRAMFS_IMAGE_BUNDLE}" = "1" ] && [ -e vmlinux.initramfs ]; then
++		if [ "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" = "True" ] && [ -e vmlinux.initramfs ]; then
+ 			vmlinux_path="vmlinux.initramfs"
+ 		fi
+ 		linux_comp="${FIT_KERNEL_COMP_ALG}"
+diff --git a/meta/classes-recipe/kernel.bbclass b/meta/classes-recipe/kernel.bbclass
+index 44223a4712f..052a97018e1 100644
+--- a/meta/classes-recipe/kernel.bbclass
++++ b/meta/classes-recipe/kernel.bbclass
+@@ -45,7 +45,7 @@ INHIBIT_DEFAULT_DEPS = "1"
+ KERNEL_IMAGETYPE ?= "zImage"
+ INITRAMFS_IMAGE ?= ""
+ INITRAMFS_TASK ?= ""
+-INITRAMFS_IMAGE_BUNDLE ?= ""
++INITRAMFS_IMAGE_BUNDLE ?= False
+ INITRAMFS_DEPLOY_DIR_IMAGE ?= "${DEPLOY_DIR_IMAGE}"
+ INITRAMFS_MULTICONFIG ?= ""
  
- DEPENDS_GOLANG:class-target = "virtual/${TUNE_PKGARCH}-go virtual/${TARGET_PREFIX}go-runtime"
- DEPENDS_GOLANG:class-native = "go-native"
-diff --git a/meta/classes-recipe/image.bbclass b/meta/classes-recipe/image.bbclass
-index 58ba40612e1..3834b61e381 100644
---- a/meta/classes-recipe/image.bbclass
-+++ b/meta/classes-recipe/image.bbclass
-@@ -266,7 +266,7 @@ fakeroot python do_rootfs () {
-     progress_reporter.next_stage()
+@@ -152,7 +152,7 @@ set -e
+ """ % (type, type, type))
  
-     # generate rootfs
--    d.setVarFlag('REPRODUCIBLE_TIMESTAMP_ROOTFS', 'export', '1')
-+    d.setVarFlag('REPRODUCIBLE_TIMESTAMP_ROOTFS', 'export', True)
-     create_rootfs(d, progress_reporter=progress_reporter, logcatcher=logcatcher)
  
-     progress_reporter.finish()
-@@ -279,7 +279,7 @@ addtask rootfs after do_prepare_recipe_sysroot
- fakeroot python do_image () {
-     from oe.utils import execute_pre_post_process
+-    if d.getVar('INITRAMFS_IMAGE') and bb.utils.to_boolean(d.getVar('INITRAMFS_IMAGE_BUNDLE')):
++    if d.getVar('INITRAMFS_IMAGE') and d.getBool('INITRAMFS_IMAGE_BUNDLE'):
+         if d.getVar('INITRAMFS_MULTICONFIG'):
+             d.appendVarFlag('do_bundle_initramfs', 'mcdepends', ' mc:${BB_CURRENT_MC}:${INITRAMFS_MULTICONFIG}:${INITRAMFS_IMAGE}:do_image_complete')
+         else:
+@@ -471,7 +471,7 @@ kernel_do_install() {
+ 	# bundle_initramfs runs after do_install before do_deploy. do_deploy does what's needed therefore.
+ 	#
+ 	for imageType in ${KERNEL_IMAGETYPES} ; do
+-		if [ "${INITRAMFS_IMAGE_BUNDLE}" != "1" ] ; then
++		if [ "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" != "True" ] ; then
+ 			install -m 0644 ${KERNEL_OUTPUT_DIR}/$imageType ${D}/${KERNEL_IMAGEDEST}/$imageType-${KERNEL_VERSION}
+ 		fi
+ 	done
+@@ -824,7 +824,7 @@ kernel_do_deploy() {
+ 		fi
+ 	fi
  
--    d.setVarFlag('REPRODUCIBLE_TIMESTAMP_ROOTFS', 'export', '1')
-+    d.setVarFlag('REPRODUCIBLE_TIMESTAMP_ROOTFS', 'export', True)
-     pre_process_cmds = d.getVar("IMAGE_PREPROCESS_COMMAND")
+-	if [ ! -z "${INITRAMFS_IMAGE}" -a x"${INITRAMFS_IMAGE_BUNDLE}" = x1 ]; then
++	if [ ! -z "${INITRAMFS_IMAGE}" -a "${@d.getBool('INITRAMFS_IMAGE_BUNDLE')}" = "True" ]; then
+ 		for imageType in ${KERNEL_IMAGETYPES} ; do
+ 			initramfsBaseName=$imageType-${INITRAMFS_NAME}
+ 			install -m 0644 ${KERNEL_OUTPUT_DIR}/$imageType.initramfs $deployDir/$initramfsBaseName${KERNEL_IMAGE_BIN_EXT}
+diff --git a/meta/classes-recipe/qemuboot.bbclass b/meta/classes-recipe/qemuboot.bbclass
+index 72cad65adbc..53cd1bb1027 100644
+--- a/meta/classes-recipe/qemuboot.bbclass
++++ b/meta/classes-recipe/qemuboot.bbclass
+@@ -13,7 +13,7 @@
+ # QB_OPT_APPEND: options to append to qemu, e.g., "-device usb-mouse"
+ #
+ # QB_DEFAULT_KERNEL: default kernel to boot, e.g., "bzImage"
+-#                                            e.g., "bzImage-initramfs-qemux86-64.bin" if INITRAMFS_IMAGE_BUNDLE is set to 1.
++#                                            e.g., "bzImage-initramfs-qemux86-64.bin" if INITRAMFS_IMAGE_BUNDLE is set to True.
+ #
+ # QB_DEFAULT_FSTYPE: default FSTYPE to boot, e.g., "ext4"
+ #
+@@ -96,7 +96,7 @@
+ QB_MEM ?= "-m 256"
+ QB_SMP ?= ""
+ QB_SERIAL_OPT ?= "-serial mon:stdio -serial null"
+-QB_DEFAULT_KERNEL ?= "${@bb.utils.contains("INITRAMFS_IMAGE_BUNDLE", "1", "${KERNEL_IMAGETYPE}-${INITRAMFS_LINK_NAME}.bin", "${KERNEL_IMAGETYPE}", d)}"
++QB_DEFAULT_KERNEL ?= "${@'${KERNEL_IMAGETYPE}-${INITRAMFS_LINK_NAME}.bin' if d.getBool('INITRAMFS_IMAGE_BUNDLE') else '${KERNEL_IMAGETYPE}'}"
+ QB_DEFAULT_FSTYPE ?= "ext4.zst"
+ QB_RNG ?= "-object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0"
+ QB_OPT_APPEND ?= ""
+@@ -128,7 +128,7 @@ inherit image-artifact-names
  
-     execute_pre_post_process(d, pre_process_cmds)
-@@ -524,7 +524,7 @@ python () {
-         task = "do_image_%s" % t.replace("-", "_").replace(".", "_")
+ # Create qemuboot.conf
+ addtask do_write_qemuboot_conf after do_image before do_image_complete
+-do_write_qemuboot_conf[depends] += "${@ '' if bb.utils.to_boolean(d.getVar('INITRAMFS_IMAGE_BUNDLE')) else (d.getVar('KERNEL_DEPLOY_DEPEND') or '')}"
++do_write_qemuboot_conf[depends] += "${@ '' if d.getBool('INITRAMFS_IMAGE_BUNDLE') else (d.getVar('KERNEL_DEPLOY_DEPEND') or '')}"
  
-         d.setVar(task, '\n'.join(cmds))
--        d.setVarFlag(task, 'func', '1')
-+        d.setVarFlag(task, 'func', True)
-         d.setVarFlag(task, 'fakeroot', True)
-         d.setVarFlag(task, 'imagetype', t)
- 
-@@ -602,7 +602,7 @@ def get_rootfs_size(d):
- python set_image_size () {
-         rootfs_size = get_rootfs_size(d)
-         d.setVar('ROOTFS_SIZE', str(rootfs_size))
--        d.setVarFlag('ROOTFS_SIZE', 'export', '1')
-+        d.setVarFlag('ROOTFS_SIZE', 'export', True)
- }
+ def qemuboot_vars(d):
+     build_vars = ['MACHINE', 'TUNE_ARCH', 'DEPLOY_DIR_IMAGE',
+diff --git a/meta/conf/templates/default/local.conf.sample.extended b/meta/conf/templates/default/local.conf.sample.extended
+index 4ae5a4b0d25..ab3d114b170 100644
+--- a/meta/conf/templates/default/local.conf.sample.extended
++++ b/meta/conf/templates/default/local.conf.sample.extended
+@@ -324,7 +324,7 @@
+ #       INITRAMFS_IMAGE_BUNDLE can only be set in a conf file.
+ #
+ #INITRAMFS_IMAGE = "core-image-minimal-initramfs"
+-#INITRAMFS_IMAGE_BUNDLE = "1"
++#INITRAMFS_IMAGE_BUNDLE = True
  
  #
-diff --git a/meta/classes-recipe/native.bbclass b/meta/classes-recipe/native.bbclass
-index f043a05e740..b37ca15b711 100644
---- a/meta/classes-recipe/native.bbclass
-+++ b/meta/classes-recipe/native.bbclass
-@@ -102,8 +102,8 @@ STAGING_DIR_TARGET = ""
- EXTRA_NATIVE_PKGCONFIG_PATH ?= ""
- PKG_CONFIG_PATH .= "${EXTRA_NATIVE_PKGCONFIG_PATH}"
- PKG_CONFIG_SYSROOT_DIR = ""
--PKG_CONFIG_SYSTEM_LIBRARY_PATH[unexport] = "1"
--PKG_CONFIG_SYSTEM_INCLUDE_PATH[unexport] = "1"
-+PKG_CONFIG_SYSTEM_LIBRARY_PATH[unexport] = True
-+PKG_CONFIG_SYSTEM_INCLUDE_PATH[unexport] = True
+ # IPK Hierarchical feed
+diff --git a/meta/lib/oeqa/selftest/cases/fitimage.py b/meta/lib/oeqa/selftest/cases/fitimage.py
+index 86f2702e972..8cf930a4609 100644
+--- a/meta/lib/oeqa/selftest/cases/fitimage.py
++++ b/meta/lib/oeqa/selftest/cases/fitimage.py
+@@ -761,20 +761,20 @@ class KernelFitImageBase(FitImageTestCase):
+         # Find the right its file and the final fitImage and check if both files are available
+         deploy_dir_image = bb_vars['DEPLOY_DIR_IMAGE']
+         initramfs_image = bb_vars['INITRAMFS_IMAGE']
+-        initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
++        initramfs_image_bundle = bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE'])
+         initramfs_image_name = bb_vars['INITRAMFS_IMAGE_NAME']
+         kernel_fit_link_name = bb_vars['KERNEL_FIT_LINK_NAME']
+-        if not initramfs_image and initramfs_image_bundle != "1":
++        if not initramfs_image and not initramfs_image_bundle:
+             fitimage_its_name = "fitImage-its-%s" % kernel_fit_link_name
+             fitimage_name = "fitImage"
+-        elif initramfs_image and initramfs_image_bundle != "1":
++        elif initramfs_image and not initramfs_image_bundle:
+             fitimage_its_name = "fitImage-its-%s-%s" % (initramfs_image_name, kernel_fit_link_name)
+             fitimage_name = "fitImage-%s-%s" % (initramfs_image_name, kernel_fit_link_name)
+-        elif initramfs_image and initramfs_image_bundle == "1":
++        elif initramfs_image and initramfs_image_bundle:
+             fitimage_its_name = "fitImage-its-%s-%s" % (initramfs_image_name, kernel_fit_link_name)
+             fitimage_name = "fitImage"  # or fitImage-${KERNEL_IMAGE_LINK_NAME}${KERNEL_IMAGE_BIN_EXT}
+         else:
+-            self.fail('Invalid configuration: INITRAMFS_IMAGE_BUNDLE = "1" and not INITRAMFS_IMAGE')
++            self.fail('Invalid configuration: INITRAMFS_IMAGE_BUNDLE = True and not INITRAMFS_IMAGE')
+         kernel_deploysubdir = bb_vars['KERNEL_DEPLOYSUBDIR']
+         if kernel_deploysubdir:
+             fitimage_its_path = os.path.realpath(os.path.join(deploy_dir_image, kernel_deploysubdir, fitimage_its_name))
+@@ -808,7 +808,7 @@ class KernelFitImageBase(FitImageTestCase):
+         fit_sign_individual = bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL'])
+         fit_uboot_env = bb_vars['FIT_UBOOT_ENV']
+         initramfs_image = bb_vars['INITRAMFS_IMAGE']
+-        initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
++        initramfs_image_bundle = bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE'])
+         loadables = FitImageTestCase._get_loadables(bb_vars)
+         uboot_sign_enable = bb.utils.to_boolean(bb_vars.get('FIT_KERNEL_SIGN_ENABLE'))
  
- # we dont want libc-*libc to kick in for native recipes
- LIBCOVERRIDE = ""
-diff --git a/meta/classes/archiver.bbclass b/meta/classes/archiver.bbclass
-index f34d52d3000..cbc03bb9a9c 100644
---- a/meta/classes/archiver.bbclass
-+++ b/meta/classes/archiver.bbclass
-@@ -583,7 +583,7 @@ python do_dumpdata () {
-         bb.data.emit_env(f, d, True)
-         # emit the metadata which isn't valid shell
-         for e in d.keys():
--            if d.getVarFlag(e, "python", False):
-+            if d.getBoolFlag(e, "func", False) and d.getBoolFlag(e, "python", False):
-                 f.write("\npython %s () {\n%s}\n" % (e, d.getVar(e, False)))
- }
+@@ -833,7 +833,7 @@ class KernelFitImageBase(FitImageTestCase):
+         else:
+             not_images.append('setup-1')
  
-diff --git a/meta/classes/externalsrc.bbclass b/meta/classes/externalsrc.bbclass
-index e3c59be6fbb..df86f64af46 100644
---- a/meta/classes/externalsrc.bbclass
-+++ b/meta/classes/externalsrc.bbclass
-@@ -97,7 +97,7 @@ python () {
-         if d.getVar('CONFIGUREOPT_DEPTRACK') == '--disable-dependency-tracking':
-             d.setVar('CONFIGUREOPT_DEPTRACK', '')
+-        if initramfs_image and initramfs_image_bundle != "1":
++        if initramfs_image and not initramfs_image_bundle:
+             images.append('ramdisk-1')
+         else:
+             not_images.append('ramdisk-1')
+@@ -910,7 +910,7 @@ class KernelFitImageBase(FitImageTestCase):
  
--        tasks = filter(lambda k: d.getVarFlag(k, "task"), d.keys())
-+        tasks = filter(lambda k: d.getBoolFlag(k, "task"), d.keys())
+     def _get_req_its_fields(self, bb_vars):
+         initramfs_image = bb_vars['INITRAMFS_IMAGE']
+-        initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
++        initramfs_image_bundle = bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE'])
+         uboot_rd_loadaddress = bb_vars.get('UBOOT_RD_LOADADDRESS')
+         uboot_rd_entrypoint = bb_vars.get('UBOOT_RD_ENTRYPOINT')
  
-         for task in tasks:
-             if os.path.realpath(d.getVar('S')) == os.path.realpath(d.getVar('B')):
-diff --git a/meta/classes/terminal.bbclass b/meta/classes/terminal.bbclass
-index 3e5bd7964c3..f3a44abbed3 100644
---- a/meta/classes/terminal.bbclass
-+++ b/meta/classes/terminal.bbclass
-@@ -24,7 +24,7 @@ def emit_terminal_func(command, envdata, d):
-     cmd_func = 'do_terminal'
+@@ -925,7 +925,7 @@ class KernelFitImageBase(FitImageTestCase):
+             'load = <' + str(bb_vars['UBOOT_LOADADDRESS']) + '>;',
+             'entry = <' + str(bb_vars['UBOOT_ENTRYPOINT']) + '>;',
+         ]
+-        if initramfs_image and initramfs_image_bundle != "1":
++        if initramfs_image and not initramfs_image_bundle:
+             its_field_check.append('type = "ramdisk";')
+             if uboot_rd_loadaddress:
+                 its_field_check.append("load = <%s>;" % uboot_rd_loadaddress)
+@@ -950,11 +950,11 @@ class KernelFitImageBase(FitImageTestCase):
+                 # Works only for tests were the symlink is with -alias suffix
+                 its_field_check.append('fdt = "fdt-%s";' % dtb.replace('-alias', ''))
  
-     envdata.setVar(cmd_func, 'exec ' + command)
--    envdata.setVarFlag(cmd_func, 'func', '1')
-+    envdata.setVarFlag(cmd_func, 'func', True)
+-            if initramfs_image and initramfs_image_bundle != "1":
++            if initramfs_image and not initramfs_image_bundle:
+                 its_field_check.append('ramdisk = "ramdisk-1";')
+         else:
+             its_field_check.append('kernel = "kernel-1";')
+-            if initramfs_image and initramfs_image_bundle != "1":
++            if initramfs_image and not initramfs_image_bundle:
+                 its_field_check.append('ramdisk = "ramdisk-1";')
  
-     runfmt = d.getVar('BB_RUNFMT') or "run.{func}.{pid}"
-     runfile = runfmt.format(func=cmd_func, task=cmd_func, taskfunc=cmd_func, pid=os.getpid())
-@@ -51,14 +51,14 @@ def oe_terminal(command, title, d):
+         return its_field_check
+@@ -967,7 +967,7 @@ class KernelFitImageBase(FitImageTestCase):
+         dtb_files, _ = FitImageTestCase._get_dtb_files(bb_vars)
+         if dtb_files:
+             sign_images += ', "fdt"'
+-        if bb_vars['INITRAMFS_IMAGE'] and bb_vars['INITRAMFS_IMAGE_BUNDLE'] != "1":
++        if bb_vars['INITRAMFS_IMAGE'] and not bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE']):
+             sign_images += ', "ramdisk"'
+         if bb_vars['FIT_UBOOT_ENV']:
+             sign_images += ', "script"'
+@@ -998,7 +998,7 @@ class KernelFitImageBase(FitImageTestCase):
+         fit_sign_individual = bb.utils.to_boolean(bb_vars['FIT_SIGN_INDIVIDUAL'])
+         fit_uboot_env = bb_vars['FIT_UBOOT_ENV']
+         initramfs_image = bb_vars['INITRAMFS_IMAGE']
+-        initramfs_image_bundle = bb_vars['INITRAMFS_IMAGE_BUNDLE']
++        initramfs_image_bundle = bb.utils.to_boolean(bb_vars['INITRAMFS_IMAGE_BUNDLE'])
+         loadables = FitImageTestCase._get_loadables(bb_vars)
+         uboot_sign_enable = bb.utils.to_boolean(bb_vars['FIT_KERNEL_SIGN_ENABLE'])
+         uboot_sign_img_keyname = bb_vars['FIT_KERNEL_SIGN_IMG_KEYNAME']
+@@ -1024,7 +1024,7 @@ class KernelFitImageBase(FitImageTestCase):
+         if bb_vars.get('KERNEL_SETUP_BIN'):
+             req_sections['setup-1'] = { "Type": "x86 setup.bin" }
+         # Add the initramfs
+-        if initramfs_image and initramfs_image_bundle != "1":
++        if initramfs_image and not initramfs_image_bundle:
+             req_sections['ramdisk-1'] = {
+                 "Type": "RAMDisk Image",
+                 "Load Address": bb_vars['UBOOT_RD_LOADADDRESS'],
+@@ -1054,7 +1054,7 @@ class KernelFitImageBase(FitImageTestCase):
+                         "Kernel": "kernel-1",
+                         "FDT": 'fdt-' + real_dtb,
+                     }
+-                if initramfs_image and initramfs_image_bundle != "1":
++                if initramfs_image and not initramfs_image_bundle:
+                     req_sections[conf_name]['Init Ramdisk'] = "ramdisk-1"
+                 if loadables:
+                     req_sections[conf_name]['Loadables'] = ",".join(loadables)
+@@ -1063,7 +1063,7 @@ class KernelFitImageBase(FitImageTestCase):
+             req_sections[conf_name] = {
+                 "Kernel": "kernel-1"
+             }
+-            if initramfs_image and initramfs_image_bundle != "1":
++            if initramfs_image and not initramfs_image_bundle:
+                 req_sections[conf_name]['Init Ramdisk'] = "ramdisk-1"
+             if loadables:
+                 req_sections[conf_name]['Loadables'] = ",".join(loadables)
+@@ -1436,7 +1436,7 @@ FIT_HASH_ALG = "sha256"
  
-     for v in os.environ:
-         envdata.setVar(v, os.environ[v])
--        envdata.setVarFlag(v, 'export', '1')
-+        envdata.setVarFlag(v, 'export', True)
+         machine = self._get_machine_or_skip()
+         config = """
+-INITRAMFS_IMAGE_BUNDLE = "1"
++INITRAMFS_IMAGE_BUNDLE = True
+ INITRAMFS_IMAGE = "core-image-minimal-initramfs"
+ INITRAMFS_SCRIPTS = ""
+ UBOOT_SIGN_ENABLE = True
+@@ -1592,7 +1592,7 @@ class FitImagePyTests(KernelFitImageBase):
+         if bb_vars.get('KERNEL_SETUP_BIN'):
+             root_node.fitimage_emit_section_setup("setup-1", bb_vars['KERNEL_SETUP_BIN'])
  
-     for export in oe.data.typed_value('OE_TERMINAL_EXPORTS', d):
-         value = d.getVar(export)
-         if value is not None:
-             os.environ[export] = str(value)
-             envdata.setVar(export, str(value))
--            envdata.setVarFlag(export, 'export', '1')
-+            envdata.setVarFlag(export, 'export', True)
-         if export == "PSEUDO_DISABLED":
-             if "PSEUDO_UNLOAD" in os.environ:
-                 del os.environ["PSEUDO_UNLOAD"]
-@@ -74,7 +74,7 @@ def oe_terminal(command, title, d):
-         if value is not None:
-             os.environ[key] = str(value)
-             envdata.setVar(key, str(value))
--            envdata.setVarFlag(key, 'export', '1')
-+            envdata.setVarFlag(key, 'export', True)
- 
-     # Use original PATH as a fallback
-     path = d.getVar('PATH') + ":" + origbbenv.getVar('PATH')
-diff --git a/meta/conf/bitbake.conf b/meta/conf/bitbake.conf
-index ee0833bc047..71555125479 100644
---- a/meta/conf/bitbake.conf
-+++ b/meta/conf/bitbake.conf
-@@ -920,7 +920,7 @@ BAD_RECOMMENDATIONS ?= ""
- # Make sure SHELL isn't exported
- # (can break any number of things if the user's shell isn't POSIX-compliant,
- # including the flock command). The user's shell shouldn't affect our builds.
--SHELL[unexport] = "1"
-+SHELL[unexport] = True
- 
- # Used by canadian-cross to handle string conversions on TARGET_ARCH where needed
- TRANSLATED_TARGET_ARCH ??= "${@d.getVar('TARGET_ARCH').replace("_", "-")}"
-diff --git a/meta/lib/oe/data.py b/meta/lib/oe/data.py
-index 00ed0961bbf..575afd4e679 100644
---- a/meta/lib/oe/data.py
-+++ b/meta/lib/oe/data.py
-@@ -64,7 +64,7 @@ def export2json(d, json_file, expand=True, searchString="",replaceString=""):
-             continue
-         elif key.startswith("do_"):
-             continue
--        elif d.getVarFlag(key, "func"):
-+        elif d.getBoolFlag(key, "func"):
-             continue
- 
-         keys2export.append(key)
-diff --git a/meta/lib/oeqa/utils/commands.py b/meta/lib/oeqa/utils/commands.py
-index 35459358535..9144601d840 100644
---- a/meta/lib/oeqa/utils/commands.py
-+++ b/meta/lib/oeqa/utils/commands.py
-@@ -291,7 +291,7 @@ def get_bb_vars_flags(variables=None, flags=None, target=None, postconfig=None):
- 
-         if variables is None:
-             for var in d.keys():
--                if var.startswith('__') or d.getVarFlag(var, 'func'):
-+                if var.startswith('__') or d.getBoolFlag(var, 'func'):
-                     continue
-                 val = d.getVar(var)
-                 if val is not None:
-diff --git a/meta/recipes-bsp/gnu-efi/gnu-efi_4.0.4.bb b/meta/recipes-bsp/gnu-efi/gnu-efi_4.0.4.bb
-index 13ee39a2d77..0cd6a73ae0d 100644
---- a/meta/recipes-bsp/gnu-efi/gnu-efi_4.0.4.bb
-+++ b/meta/recipes-bsp/gnu-efi/gnu-efi_4.0.4.bb
-@@ -51,7 +51,7 @@ EXTRA_OEMAKE = "'V=1' 'ARCH=${@gnu_efi_arch(d)}' \
- 
- # gnu-efi's Makefile treats prefix as toolchain prefix, so don't
- # export it.
--prefix[unexport] = "1"
-+prefix[unexport] = True
- 
- do_install() {
-         oe_runmake install INSTALLROOT="${D}"
-diff --git a/meta/recipes-multimedia/x264/x264_git.bb b/meta/recipes-multimedia/x264/x264_git.bb
-index f0278cae646..fde8ce50299 100644
---- a/meta/recipes-multimedia/x264/x264_git.bb
-+++ b/meta/recipes-multimedia/x264/x264_git.bb
-@@ -56,6 +56,6 @@ do_install() {
-     oe_runmake install DESTDIR=${D}
- }
- 
--AS[unexport] = "1"
-+AS[unexport] = True
- 
- COMPATIBLE_HOST:x86-x32 = "null"
-diff --git a/scripts/contrib/bbvars.py b/scripts/contrib/bbvars.py
-index a9cdf082ab9..d4fc356bd08 100755
---- a/scripts/contrib/bbvars.py
-+++ b/scripts/contrib/bbvars.py
-@@ -114,7 +114,7 @@ def main():
-         def bbvars_update(data):
-             if prog.match(data):
-                 bbvars.add(data)
--            if tinfoil.config_data.getVarFlag(data, 'python'):
-+            if tinfoil.config_data.getBoolFlag(data, 'func') and tinfoil.config_data.getBoolFlag(data, 'python'):
-                 try:
-                     parser.parse_python(tinfoil.config_data.getVar(data))
-                 except bb.data_smart.ExpansionError:
-diff --git a/scripts/lib/devtool/ide_sdk.py b/scripts/lib/devtool/ide_sdk.py
-index 8a28f434d90..ff511c8fda2 100644
---- a/scripts/lib/devtool/ide_sdk.py
-+++ b/scripts/lib/devtool/ide_sdk.py
-@@ -1308,13 +1308,13 @@ class RecipeModified:
-         exported_vars = {}
- 
-         vars = (key for key in d.keys() if not key.startswith(
--            "__") and not d.getVarFlag(key, "func", False))
-+            "__") and not d.getBoolFlag(key, "func", False))
-         for var in sorted(vars):
--            func = d.getVarFlag(var, "func", False)
--            if d.getVarFlag(var, 'python', False) and func:
-+            func = d.getBoolFlag(var, "func", False)
-+            if func and d.getBoolFlag(var, 'python', False):
-                 continue
--            export = d.getVarFlag(var, "export", False)
--            unexport = d.getVarFlag(var, "unexport", False)
-+            export = d.getBoolFlag(var, "export")
-+            unexport = d.getBoolFlag(var, "unexport")
-             if not export and not unexport and not func:
-                 continue
-             if unexport:
-diff --git a/scripts/lib/devtool/menuconfig.py b/scripts/lib/devtool/menuconfig.py
-index 97463797f37..cb169b69737 100644
---- a/scripts/lib/devtool/menuconfig.py
-+++ b/scripts/lib/devtool/menuconfig.py
-@@ -37,7 +37,7 @@ def menuconfig(args, config, basepath, workspace):
-         check_workspace_recipe(workspace, args.component)
-         pn = rd.getVar('PN')
- 
--        if not rd.getVarFlag('do_menuconfig','task'):
-+        if not rd.getBoolFlag('do_menuconfig', 'task'):
-             raise DevtoolError("This recipe does not support menuconfig option")
-     finally:
-         tinfoil.shutdown()
-diff --git a/scripts/lib/devtool/standard.py b/scripts/lib/devtool/standard.py
-index 9038a1b66ca..0a637840a37 100644
---- a/scripts/lib/devtool/standard.py
-+++ b/scripts/lib/devtool/standard.py
-@@ -918,7 +918,7 @@ def modify(args, config, basepath, workspace):
-                         '        mv ${S}/.config ${S}/.config.old\n'
-                         '    fi\n'
-                         '}\n')
--            if rd.getVarFlag('do_menuconfig', 'task'):
-+            if rd.getBoolFlag('do_menuconfig', 'task'):
-                 f.write('\ndo_configure:append() {\n'
-                 '    if [ ${@d.getBool("KCONFIG_CONFIG_ENABLE_MENUCONFIG")} = True ]; then\n'
-                 '        cp ${KCONFIG_CONFIG_ROOTDIR}/.config ${S}/.config.baseline\n'
-diff --git a/scripts/lib/recipetool/append.py b/scripts/lib/recipetool/append.py
-index 076a449e426..0e30dd23d98 100644
---- a/scripts/lib/recipetool/append.py
-+++ b/scripts/lib/recipetool/append.py
-@@ -185,7 +185,7 @@ def get_func_deps(func, d):
-     deps |= set((d.getVarFlag(func, "vardeps") or "").split())
-     funcdeps = []
-     for dep in deps:
--        if d.getVarFlag(dep, 'func'):
-+        if d.getBoolFlag(dep, 'func'):
-             funcdeps.append(dep)
-     return funcdeps
- 
-diff --git a/scripts/verify-bashisms b/scripts/verify-bashisms
-index fc3677c6ed0..9530d104268 100755
---- a/scripts/verify-bashisms
-+++ b/scripts/verify-bashisms
-@@ -140,7 +140,7 @@ if __name__=='__main__':
-                 pns.add(realfn)
-                 data = tinfoil.parse_recipe_file(realfn)
-                 for key in data.keys():
--                    if data.getVarFlag(key, "func") and not data.getVarFlag(key, "python"):
-+                    if data.getBoolFlag(key, "func") and not data.getBoolFlag(key, "python"):
-                         script = data.getVar(key, False)
-                         if script:
-                             filename = data.getVarFlag(key, "filename")
+-        if bb_vars.get('INITRAMFS_IMAGE') and bb_vars.get("INITRAMFS_IMAGE_BUNDLE") != "1":
++        if bb_vars.get('INITRAMFS_IMAGE') and not bb.utils.to_boolean(bb_vars.get("INITRAMFS_IMAGE_BUNDLE")):
+             root_node.fitimage_emit_section_ramdisk("ramdisk-1", "a-dir/a-initramfs-1",
+                 "core-image-minimal-initramfs",
+                 bb_vars.get("UBOOT_RD_LOADADDRESS"), bb_vars.get("UBOOT_RD_ENTRYPOINT"))
