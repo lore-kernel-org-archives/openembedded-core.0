@@ -1,142 +1,139 @@
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.71458.1797240021755574355
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.71573.1797240128606317499
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 01:20:22 -0800
+ Mon, 14 Dec 2026 01:22:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=ds2py0F6;
- spf=pass (domain: smile.fr, ip: 209.85.128.49, mailfrom: bastien.jauny@smile.fr)
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so31553555e9.3
-        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 01:20:21 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=GdkVryTs;
+ spf=pass (domain: smile.fr, ip: 209.85.221.50, mailfrom: bastien.jauny@smile.fr)
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a32576da88so1848682f8f.3
+        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 01:22:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797240020; x=1797844820; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797240127; x=1797844927; darn=lists.openembedded.org;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Qg/2K2/BAGOHqJrlW3LyKAz6N18NjxfTRhQA2GM3v7Y=;
-        b=ds2py0F6qXpMaoePeguX4s+WaBEtni+pk9F0rA8OPlH3mnnYv5ECjHlX5Tr9I9eQk1
-         SlfZeUCgxvDff18/cGwrMUKY/6/zyhvquHfI9GWz07Yjg2MRWITdHTx+/f3XoswGkxLW
-         LY+7vPVj/hrHk6A7sfCTtSbHSqBRkSuipFJwwAbJiKEUH9IpHPlhIaJjcdbJlm7xEzgp
-         t6OC4m77dPlvm4CBqr36VLawG306bm0hdhnaFL/EG+O/2mL8XhVWJ8iZgLrvmW62cEub
-         aPUelUB1RVBilts8TyvQrnzHGS3u4zGGrejnfyGu2oVjpRkg5v9DIyjgnLfvgiFd6Mlh
-         dEYA==
+        bh=mKQGyZ5lz/vHsQNEzxxzZSJasoCugWX8cnTVUKGDE14=;
+        b=GdkVryTs2bu1TY3Uv5BZC5GluZG5HzjkZZHQu2vJlQcduJU1QN0L7UNy1pw2NbR1Fj
+         l7hQTHcMR6kKXfUukA0MAsiqVUAlrrbzsfAqxVh7Q0ODvEXi2ypL6vrS2lug3beAMQjj
+         SJnjOWmRLCDRFTzzSQX/d8AnMDxJO/jwcrGKUDW0YN8IWxncKb9rMGMyVi4b4Kgr3ber
+         b2GtM6gpm2aQWa3Vzq4mNEahnBJzKYBh3LdPAzh8/3ElFFYwpuBVJSDOf+/GUQFzJQIV
+         cqajA596MJ/ItXOsLCe6MEAgkDf3Xum/M9JQBFbxv4kz4fDkxQ5y2uPH0yrSLjXWFYcy
+         PXtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240020; x=1797844820;
+        d=1e100.net; s=20260707; t=1797240127; x=1797844927;
         h=in-reply-to:references:to:from:subject:cc:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Qg/2K2/BAGOHqJrlW3LyKAz6N18NjxfTRhQA2GM3v7Y=;
-        b=d8V2uwMLAeZlxl9RnTmCPjEpCfhGpOyugJISOhffBVYt1ceiC1iVAqOLiPrm4X56NQ
-         vEuwCI51D6GO9jiRME5EhlB1gzvPypb0b4vXUb/Kbc7ciF2OzzAdUfMUmB9vJ/UGI2p8
-         UH9NdP9CAE0gtrquIpGPZrVXm38EXW8yTRUvfVUT1guZq8akm0pUz98z67RlZCPdksRf
-         fxcudZux9DGctnXmZJLdcHFmPUFHqIyzpDlxm47Z8K9rBRpytMkthckSwRXBiKL7Hoat
-         vi25f+wsnKOS0tq1lQ/0HC8ueHSJkfGXPg7kOQMEIbclnrsQuCZn0pQS/pd71MpA9PMu
-         +cIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgKLPLdu5wmsojyX72V9EWCM5PiTccBOYFq6k1rw99Mh1I9g/kcCJWW49GprHBbuYQCxEPSdsXXZyT+5G63d2Iig==@lists.openembedded.org
-X-Gm-Message-State: APuU4Z8/Z4MmGzfYqAzzKSrCf99tB/H6qxFqe1vPU2S6+BSUxP1AEuAr
-	/NJLJvkJD95pN0YfQlSUHviAU7wGaO1FWw1yjiiJUS9Ycp9Edx+xVR+t4QZ0D/1Ftbk=
-X-Gm-Gg: AZFdTZdKxEDTlUcmGaz+eAcZIDw+JBVp4QqCZ7xyuEl1V/DG6VWcEFSduB6ObN2YFHi
-	4kmqW7OF71ytfe3v0aQFjo2haF+rwwr7BCEuI+QZMH1OWsjuH3HqrpCAKlagGeqeQB5gxRl7ev6
-	wEjcFSKpi8ejbMpk3nI60aMRKYqSVli0Rb7oVWe3/p+e9ujaxVNDqmWNBm/+lhF4LWVrF4aIyxF
-	X98bSp+k/pRmFXUlysOTuXamwiT58KbtaUuWl2KWaIlNQdrJwAW8WeFT3+UOj4SkH8phrRmvGfG
-	2No6LPeSWiEElUx107adz2tBB8j/X/tc4f4L6FlUY9g4dFXSwdzb5WHAtHY5xhxEDsW6L3O4gJf
-	/qY2Ay3uU/dlNAmx3ObyYAlTZlCH4djsrAp9fYjsfHG7HaIcLn9TKVXIb7jJUg5CdSkeKIbcIae
-	xxCLqwfukCCT+y7ElF1+S0uc+L9EMSMwi+Ze5C2YXOzVo18FSamn+D+6BjGgy/+igrTWO0am1E0
-	6BIG4krhrENKh+d6WPOCBoII3b9fENVrRl47mwepgkw1PsHIMm7uv+yt89YthjxGgLQ7rpPi3Vo
-	BlYbIV4piU1leQYaFKHfnh0RmjdG9w65RFX8pyEjZ8js4naa/Ou3pOvyXU80RRoaVK2dFoMvcP+
-	YI/BZiVRerM8NpwbK2s7Ma+flEdsH+utr/unrOtl440zKL4MqD6wpU6WKOyOq/rK40LAdbw==
-X-Received: by 2002:a05:600c:1d9c:b0:4bd:7f34:689d with SMTP id 5b1f17b1804b1-4bd7f346a6cmr55196535e9.25.1797240020165;
-        Mon, 14 Dec 2026 01:20:20 -0800 (PST)
+        bh=mKQGyZ5lz/vHsQNEzxxzZSJasoCugWX8cnTVUKGDE14=;
+        b=XP+I9PpiczyxlX0Y6J1S4LaVDJisgIdxDkkDCTwib6VEnp+Gmk0qjAyHnAJIhUcdER
+         3NL6+vyyfn4T7xIyw+DhzC1X8geDMvp5sukUbcVt065CZl7xOxIvHK2cu1jKYFe6Cvia
+         naVur6rWeudZo3Z1U5YVZ4E2YDrk+LpyhTreomrziK7oNYa69S/ON8np4N0W0Xzwv1NU
+         n3Ij9UGJSLurMud1vcT1dCqOd0Ww8aqENRhYO45VQq1+RehrbTn6kSQFMHkL4LYkUiHO
+         VAwH/VSTb7Q9epS3kzARBwhXQvevqUWC/2oI0ArOTdNYYXZL2T3xT0Mizv6n8+ewXRmb
+         edjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJHVGSRmz19nIVO9s6jTWDCbINcnbKrw8yfzucD9ctSw+BQSWBvHRIov+ihxY3L4vr4IW6DHmZ34MVC2kTK5qs3Q==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uE3Z0S3jl1+RLnPK0u/WsJBawLXIDtHkghr8lnv04jDgdXPfzWM
+	94m4qg0zIbv8iunUNiDcFRb0gwQ+xuWS1XyCI3prnOr3oRX7/4qrf+eLtSUUJTY6VuE=
+X-Gm-Gg: AZFdTZc8SbxUmsKd5mSzdnFvEtHEiqovSxsVbuyAHPN2HJTWybWgkaE1ui5gj7fe9sV
+	FRM8mftXnLdCbsVKSUe7l8yZgYk31eiPSC83Y9V4Iqw2G9Ktn4Jcmc0pBDmnyuXm9jFn4PF+oVR
+	Qweqli9zRrT6wnYAcGN5hPmOA7VYou8nKmAPUbGQbMMT/ZJt1mbUUHIt+y/BBKF+cZjyQGwqiCY
+	AcHpcJKje+r0jL8OeCtZNF+rKmItqAKe008E+O/MWwUcGwSnJR0zJBYVx3xc0Srd2W6IZmo0gRs
+	bcpwXS2W4ACsOhNxMgwz/NXHA2KSeDY1Q0gWYxDfIo6ScVuPgERfZeCtQ9p1cxrs4HSwR4MndqY
+	fQTh5RNgV1NFReY+Oi4M/nrvDR7WDK7Op/lA8Ugvc4TKuI6xddjEeY2phiHOYqDNj7sWrX87lxB
+	+hG+PTJFxeg4paaorCCW+Jdq/Q62P6QHh64XUK6deREQU0LzrPlR1HDEGHXS9LFTTgozdccpNWK
+	w7sQRW9i69J2XTVdvq/zVMHgxcPrhM5sfSC3Zt73UBda8Yw8OOGTJtfhl0S3glA18BuT68EDJMY
+	wjsF2MZ2cBwRm7jkSMIn0gNXjUiOrGSW4o5rMC97YDc741Rysu2yfa+IS5ugiPHK8X5T11RcLhv
+	Em1vnSjNIqqXGve4098AFz25xaLjErPArBq8p/MCD3vGOuWli
+X-Received: by 2002:a05:6000:2389:b0:4b7:760c:71ac with SMTP id ffacd0b85a97d-4e55ad9a073mr9525782f8f.24.1797240127003;
+        Mon, 14 Dec 2026 01:22:07 -0800 (PST)
 Return-Path: <bastien.jauny@smile.fr>
 Received: from localhost (2a02-8434-bfe9-7501-cdd7-1f5e-0fa2-9d0f.rev.sfr.net. [2a02:8434:bfe9:7501:cdd7:1f5e:fa2:9d0f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a4d8dacsm225567745e9.15.2026.12.14.01.20.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9cbb9sm9254761f8f.38.2026.12.14.01.22.06
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:20:19 -0800 (PST)
+        Mon, 14 Dec 2026 01:22:06 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 14 Dec 2026 10:20:18 +0100
-Message-Id: <DNKCEY95TBEQ.2Y3XJURV1CS7C@smile.fr>
+Date: Mon, 14 Dec 2026 10:22:06 +0100
+Message-Id: <DNKCGBUEXLCE.3USBJYX7RWU65@smile.fr>
 Cc: <cheng.jiang@oss.qualcomm.com>, <wei.deng@oss.qualcomm.com>,
  <shuai.zhang@oss.qualcomm.com>, <xiuzhuo.shang@oss.qualcomm.com>
-Subject: Re: [OE-core] [wrynose][PATCH] bluez5: Fix use-after-free in
- connection_lost
+Subject: Re: [OE-core] [wrynose][PATCH] bluez5: backport obexd
+ phonebook-dummy and NewMissedCalls fixes
 From: "Bastien Jauny" <bastien.jauny@smile.fr>
 To: "Jinwang Li" <jinwang.li@oss.qualcomm.com>,
  <openembedded-core@lists.openembedded.org>, <yoann.congal@smile.fr>
 X-Mailer: aerc 0.17.0
-References: <20261124021709.3368726-1-jinwang.li@oss.qualcomm.com>
- <DNFBACLUPXAN.15Y6IYJUI3XNJ@smile.fr>
- <5f63e872-fa94-4f29-ac60-c8129edc2173@oss.qualcomm.com>
-In-Reply-To: <5f63e872-fa94-4f29-ac60-c8129edc2173@oss.qualcomm.com>
+References: <20261124032429.3477445-1-jinwang.li@oss.qualcomm.com>
+ <DNFDHWTBS4IY.2IQQAWIWMMZGD@smile.fr>
+ <b96816ef-f190-4aec-85a5-920f46a64f57@oss.qualcomm.com>
+In-Reply-To: <b96816ef-f190-4aec-85a5-920f46a64f57@oss.qualcomm.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 09:20:22 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252751
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 09:22:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252752
 
 On Mon Dec 14, 2026 at 9:57 AM CET, Jinwang Li wrote:
 > Hi Bastien,
 >
-> On 12/8/2026 7:23 PM, Bastien Jauny wrote:
-> > On Tue Nov 24, 2026 at 3:17 AM CET, Jinwang Li via openembedded-core wr=
+> On 12/8/2026 9:07 PM, Bastien Jauny wrote:
+> > On Tue Nov 24, 2026 at 4:24 AM CET, Jinwang Li via openembedded-core wr=
 ote:
-> >> A sink may start reverse discovery when processing a remote stream
-> >> configuration. If the signaling channel disconnects after the stream i=
-s
-> >> configured and discovery holds the last setup reference, stream cleanu=
-p
-> >> frees that setup before the pending discovery callback runs, causing a
-> >> use-after-free.
-> >>
-> >> Complete discovery with the disconnect error before releasing streams
-> >> so the callback runs while its setup is still valid.
+> >> Backport three obexd fixes from upstream:
+> >> - Fix FILE* leak in phonebook-dummy
+> >> - Fix the size of the PBAP NewMissedCalls parameter (uint8, not uint16=
+)
+> >> - Report NewMissedCalls for the mch folder in the dummy backend
 > >>
 > >> Signed-off-by: Jinwang Li <jinwang.li@oss.qualcomm.com>
 > >> ---
-> >>   meta/recipes-connectivity/bluez5/bluez5.inc   |  1 +
-> >>   ...ix-use-after-free-in-connection_lost.patch | 43 +++++++++++++++++=
+> >>   meta/recipes-connectivity/bluez5/bluez5.inc   |   3 +
+> >>   ...exd-Fix-FILE-leak-in-phonebook-dummy.patch |  47 ++++++++
+> >>   ...ap-Fix-NewMissedCalls-parameter-size.patch | 110 ++++++++++++++++=
 ++
-> >>   2 files changed, 44 insertions(+)
-> >>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-avdt=
-p-Fix-use-after-free-in-connection_lost.patch
+> >>   ...d-pbap-Report-NewMissedCalls-for-mch.patch |  74 ++++++++++++
+> >>   4 files changed, 234 insertions(+)
+> >>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obex=
+d-Fix-FILE-leak-in-phonebook-dummy.patch
+> >>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obex=
+d-pbap-Fix-NewMissedCalls-parameter-size.patch
+> >>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obex=
+d-pbap-Report-NewMissedCalls-for-mch.patch
 > >=20
-> > Hi Jinwang,
+> > Hi,
 > >=20
-> > A few remarks:
-> > - could you reference the commit it's backported from? You can look at
-> >    other submissions to see how it's usually formatted.
-> I've referenced the original commit in=20
-> meta/recipes-connectivity/bluez5/bluez5/0001-avdtp-Fix-use-after-free-in-=
-connection_lost.patch.
+> > This patch will need the same treatment as the precedent, could you
+> > please:
+> > - state the backported commits
+> I've referenced the original commit in
+> meta/recipes-connectivity/bluez5/bluez5/0001-obexd-Fix-FILE-leak-in-phone=
+book-dummy.patch
+> meta/recipes-connectivity/bluez5/bluez5/0001-obexd-pbap-Fix-NewMissedCall=
+s-parameter-size.patch
+> meta/recipes-connectivity/bluez5/bluez5/0001-obexd-pbap-Report-NewMissedC=
+alls-for-mch.patch
 >
-> > - is wrynose really affected by this? The original bug seems to indicat=
-e
-> >    that it depends on certain features to be relevant.
+> > - check the applicability to the wrynose version
 > I found this issue in the wrynose/master branch and reproduced it in a=20
-> PTS test case. If the devices disconnect before the discovery response=20
-> is received, the crash occurs.
+> PTS test case. The PBAP NewMissedCalls parameter size does not match the=
+=20
+> specification.
 >
-> > - we have an "upstream first" rule that would block this if blacksail i=
-s
-> >    also affected. Can you please check if this is the case? And submit =
-a
-> >    blacksail patch if need be?
-> This patch has already been merged into the master branch. And I can=20
-> sent it to blacksail.
-> https://github.com/openembedded/openembedded-core/commit/7ba11107098869f1=
-41890305e88d95559c424bd2
->
+> > - submit an adjacent blacksail patch if needed
+> This patch was previously merged into the master branch but was later=20
+> reverted when BlueZ was upgraded to version 5.88. And I can sent it to=20
+> blacksail.
+> https://github.com/openembedded/openembedded-core/commit/75d7c3a71f6e8b44=
+6006345a956e8344e138b8b2
 > >=20
-> > Thanks,
+> > Thank you,
 
-Hi Jinwang,
+Hi,
 
-Thanks for the clarifications. I will just ask to rewrite the commit
-message a bit. I would like to see more of "why the backport is needed"
-and less of "how the (original) commit fixes the bug" if you see what I
-mean. What's important for traceability is the integration process more=20
-than the bugfix (that already has been justified upstream).
+As with the other bluez5 patch, please reword the commit message with an
+integrator point of view.
 
-Blacksail would be needed indeed.
+Blacksail would be needed too.
 
 Thanks,
 --=20
