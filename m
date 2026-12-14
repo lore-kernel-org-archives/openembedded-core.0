@@ -1,41 +1,41 @@
-Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.68895.1797225620255359992
+Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.68973.1797225622889682869
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 21:20:20 -0800
+ Sun, 13 Dec 2026 21:20:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=IoFrfO5n;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=oD4LLgFJ;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a272fe9fbf-3f64009b-5281-4d9e-be65-869b4619b56c-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=Q9WuISjk;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=4nbpRs9A;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a272feaa39-6ea7f1cc-1125-4c8a-9de4-e6f5ded2c3dc-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797225619;
+	t=1797225622;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=6GAvYOO+Yys6/z9H+IAJkQ/eJlWv1fTDPvjIMjWD/c8=;
-	b=IoFrfO5n74aKSBQidsnkS3vv1LuWxNd576qdOHpbh/N00Z/z8GNdjBGfIo70/5LC
-	aPO+T+cBMZ/fQF4T2zJcD4wk7DXLa/X+MyXMOSl06iSqaFfrAQhX886KQ3V+xLWHnQa
-	muFYReMZly9l1DDWPkiRbgMCt9RfhQYq3qVehYoQ=
+	bh=dZsIgvRbmssDlyMZD+TTo2aLxnbO9s8Be7vivnzgeWQ=;
+	b=Q9WuISjkBl/s0jjuh8SLLdNFRbqWLHpJUTmhHGI1I130agxfu/D32wOC2gLDLn2J
+	VHVEw2uFECmMxFnUL6+UAY+9S1pnd7riHBON492tn1ifVppYMtL2fZpU/29yX9qNNKT
+	lfGCm6yGochpOxXeQgCzx2KLaAM9drVCr/BUTiPU=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797225619;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797225622;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=6GAvYOO+Yys6/z9H+IAJkQ/eJlWv1fTDPvjIMjWD/c8=;
-	b=oD4LLgFJce7ZRZWYqu9ofFoilg5BH3XGEGZgPsJmU4/P+ke8RO+/E+V6edv8XikY
-	f6MLs8m/dvCP3B6q0J6dqZBHZlCImy7e3twN5Xf0ED57o10zr/A0/DD7MaIj1g2Wkh2
-	4FQ28yyF86W0jdRF6e4HC2M1c7azfh5jvHBLnIAo=
-Content-Type: multipart/mixed; boundary="===============1499901135431514441=="
+	bh=dZsIgvRbmssDlyMZD+TTo2aLxnbO9s8Be7vivnzgeWQ=;
+	b=4nbpRs9AfUw5AbCY8TZORbaAqIPoDCo66m8VW4Khz+MibhVaT9w3Oxcfs6tmiZJk
+	aoRN8q2Polil8faWN3rqub9FUJhR8ugXYKdrrg7kwzm44i4WkXIEnJ+S64EqTwTQwrA
+	EUp9bEdTc5DeS4wqWJV/13z4Ev99SPpoyBppCLdc=
+Content-Type: multipart/mixed; boundary="===============7931475323969006032=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Trevor Gamblin <tgamblin@baylibre.com>
+To: Tim Orling <tim.orling@konsulko.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-hypothesis: upgrading to 6.173.3 SUCCEEDED
-Message-ID: <010101a272fe9fbf-3f64009b-5281-4d9e-be65-869b4619b56c-000000@us-west-2.amazonses.com>
-Date: Mon, 14 Dec 2026 05:20:19 +0000
+Subject: [AUH] libtimedate-perl: upgrading to 2.38 SUCCEEDED
+Message-ID: <010101a272feaa39-6ea7f1cc-1125-4c8a-9de4-e6f5ded2c3dc-000000@us-west-2.amazonses.com>
+Date: Mon, 14 Dec 2026 05:20:22 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.14-54.240.27.30
+X-SES-Outgoing: 2026.12.14-54.240.27.31
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 05:20:25 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252737
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252739
 
---===============1499901135431514441==
+--===============7931475323969006032==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-hypothesis* to *6.173.3* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *libtimedate-perl* to *2.38* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-python3-hypothesis-upgrade-6.170.33-6.173.3.patch
+    - apply the patch: git am 0001-libtimedate-perl-upgrade-2.35-2.38.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,299 +64,123 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From ab665d263353b0b7652d12dcf764881b8854c42d Mon Sep 17 00:00:00 2001
+From 7905eea5b1ff0813525230696e6085cef7b6bfa7 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Mon, 14 Dec 2026 05:10:52 +0000
-Subject: [PATCH] python3-hypothesis: upgrade 6.170.33 -> 6.173.3
+Date: Mon, 14 Dec 2026 05:16:51 +0000
+Subject: [PATCH] libtimedate-perl: upgrade 2.35 -> 2.38
 
+2.38      2026-12-13 21:10:42-07:00 America/Denver
+2.37      2026-12-13 10:27:41-07:00 America/Denver
+2.36      2026-12-08 16:37:38-07:00 America/Denver
 ---
- ...on3-hypothesis_6.170.33.bb => python3-hypothesis_6.173.3.bb} | 2 +-
+ .../perl/{libtimedate-perl_2.35.bb => libtimedate-perl_2.38.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-hypothesis_6.170.33.bb => python3-hypothesis_6.173.3.bb} (91%)
+ rename meta/recipes-extended/perl/{libtimedate-perl_2.35.bb => libtimedate-perl_2.38.bb} (92%)
 
-diff --git a/meta/recipes-devtools/python/python3-hypothesis_6.170.33.bb b/meta/recipes-devtools/python/python3-hypothesis_6.173.3.bb
-similarity index 91%
-rename from meta/recipes-devtools/python/python3-hypothesis_6.170.33.bb
-rename to meta/recipes-devtools/python/python3-hypothesis_6.173.3.bb
-index 3c2a6ea508..326c485c70 100644
---- a/meta/recipes-devtools/python/python3-hypothesis_6.170.33.bb
-+++ b/meta/recipes-devtools/python/python3-hypothesis_6.173.3.bb
-@@ -16,7 +16,7 @@ SRC_URI += " \
-     file://test_rle.py \
-     "
+diff --git a/meta/recipes-extended/perl/libtimedate-perl_2.35.bb b/meta/recipes-extended/perl/libtimedate-perl_2.38.bb
+similarity index 92%
+rename from meta/recipes-extended/perl/libtimedate-perl_2.35.bb
+rename to meta/recipes-extended/perl/libtimedate-perl_2.38.bb
+index 269eff7cb4..3a6d5e9847 100644
+--- a/meta/recipes-extended/perl/libtimedate-perl_2.35.bb
++++ b/meta/recipes-extended/perl/libtimedate-perl_2.38.bb
+@@ -9,7 +9,7 @@ LICENSE = "Artistic-1.0 OR GPL-1.0-or-later"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=785dacdd4fe95b580e7b020d087ce54e"
  
--SRC_URI[sha256sum] = "43c6d93ee12c52099c6399a23dae37be418994fd1dac4549dc53929924ec42da"
-+SRC_URI[sha256sum] = "3b8a69432c5edccb0aeda909b57f816300d4ee6954ddfe4c532260c0da0110dd"
+ SRC_URI = "${CPAN_MIRROR}/authors/id/A/AT/ATOOMIC/TimeDate-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "baddd0306ae2e86e9ec28d3de5439e514643e80b3735e43bd0fbb426d73304de"
++SRC_URI[sha256sum] = "390d13af631d51043492057841d021e4ccc0af96ff806af7472eeabebf68ad4d"
  
- RDEPENDS:${PN} += " \
-     python3-attrs \
+ S = "${UNPACKDIR}/TimeDate-${PV}"
+ 
 -- 
 2.47.1
 
 
---===============1499901135431514441==
+--===============7931475323969006032==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGSIZE changed from 4741627 to 6083841 (+28%)
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: FILELIST: directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info -> /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info, directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses -> /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/licenses, added "/usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/vendor-Db2X_J4P.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/patching.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/utils.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/internal/invertstring.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-512x512.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/utils.cpython-315.pyc /usr/lib/py
- thon3.15/site-packages/hypothesis/extra/hypofuzz/entrypoint.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/THIRD_PARTY_LICENSES.txt /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/apple-touch-icon.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/dashboard.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/state.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/models.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/websocket.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/bayes.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/utils.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/detection.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/database.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothe
- sis/extra/hypofuzz/dashboard/patching.py /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/entrypoint.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-Dce0lqV_.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-CLRna3-A.css /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/models.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/collection.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon-96x96.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/coverage.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis
- /extra/hypofuzz/dashboard/dashboard.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/jsonWorker-DikcdRn_.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/state.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/bayes.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/corpus.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/mutator.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/inprocess.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.svg /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/index.html /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/invertstring.cpython-315.pyc /u
- sr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/test.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/database.py /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/lowlevel.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/d3-DfGPKUIz.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/models.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/hypofuzz.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/api.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/inprocess.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/provider.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/low
- level/lowlevel.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/corpus.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/detection.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/mutator.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/websocket.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-192x192.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/provider.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/coverage.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.ico /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/react-jY7NyK-3.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/site.webmanifest /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/test.py /usr/lib/python3.15/site-package
- s/hypothesis/extra/hypofuzz/dashboard/models.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/collection.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/utils.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/api.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/hypofuzz.py"
-Changes to packages/x86-64-v3-poky-linux/python3-hypothesis (sysroot):
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/entry_points.txt was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/licenses was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/licenses/LICENSE.txt was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/METADATA was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/WHEEL was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/bayes.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/collection.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/corpus.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/coverage.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/api.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/dashboard.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/inprocess.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/models.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/patching.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__ was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/api.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/dashboard.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/inprocess.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/models.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/patching.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/state.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/test.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/websocket.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/state.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/test.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/websocket.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/database.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__init__.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/models.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__ was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/database.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/__init__.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/models.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/utils.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/utils.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/detection.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/entrypoint.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/d3-DfGPKUIz.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-CLRna3-A.css was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-Dce0lqV_.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/jsonWorker-DikcdRn_.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/react-jY7NyK-3.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/vendor-Db2X_J4P.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/apple-touch-icon.png was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon-96x96.png was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.ico was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.svg was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/site.webmanifest was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-192x192.png was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-512x512.png was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/index.html was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/THIRD_PARTY_LICENSES.txt was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/hypofuzz.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__init__.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/mutator.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/provider.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__ was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/bayes.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/collection.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/corpus.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/coverage.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/detection.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/entrypoint.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/hypofuzz.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/__init__.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/mutator.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/provider.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/utils.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/utils.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/internal/invertstring.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/invertstring.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__init__.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/lowlevel.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__ was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/__init__.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/lowlevel.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/entry_points.txt was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses/LICENSE.txt was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/METADATA was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/WHEEL was removed
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: FILELIST: added "/usr/lib/libtimedate-perl/ptest/t/gps-week.t /usr/lib/libtimedate-perl/ptest/t/iso-week-date.t /usr/lib/libtimedate-perl/ptest/t/epoch-zero.t /usr/lib/libtimedate-perl/ptest/t/iso-week-number.t /usr/lib/libtimedate-perl/ptest/t/strftime-epoch.t /usr/lib/libtimedate-perl/ptest/t/wkyr.t /usr/lib/libtimedate-perl/ptest/t/undef-zone.t /usr/lib/libtimedate-perl/ptest/t/ascii-digits.t /usr/lib/libtimedate-perl/ptest/t/ghsa-g2g8-nested-parens.t /usr/lib/libtimedate-perl/ptest/t/frac-seconds.t /usr/lib/libtimedate-perl/ptest/t/ghsa-7m4f-whitespace.t /usr/lib/libtimedate-perl/ptest/t/strftime-lang.t /usr/lib/libtimedate-perl/ptest/t/lang-str2time.t /usr/lib/libtimedate-perl/ptest/t/ghsa-978p-9q5g-2633.t /usr/lib/libtimedate-perl/ptest/t/tzn-cache-bound.t /usr/lib/libtimedate-perl/ptest/t/iso-ordinal-date.t /usr/lib/libtimedate-perl/ptest/t/ampm-validation.t /usr/lib/libtimedate-perl/ptest/t/time2str-tz-epo
+ ch.t /usr/lib/libtimedate-perl/ptest/t/czech-strftime.t /usr/lib/libtimedate-perl/ptest/t/gh125.t /usr/lib/libtimedate-perl/ptest/t/gh145.t /usr/lib/libtimedate-perl/ptest/t/gh153.t /usr/lib/libtimedate-perl/ptest/t/gh9.t /usr/lib/libtimedate-perl/ptest/t/tz-restore.t /usr/lib/libtimedate-perl/ptest/t/ddmmyyyy.t /usr/lib/libtimedate-perl/ptest/t/strptime-to-epoch.t /usr/lib/libtimedate-perl/ptest/t/format-z-sign.t"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: PKGSIZE changed from 79536 to 161452 (+103%)
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl: PKGSIZE changed from 106409 to 120870 (+14%)
 
---===============1499901135431514441==
+--===============7931475323969006032==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/python3-hypothesis: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis: SRC_URI changed from "https://files.pythonhosted.org/packages/source/h/hypothesis/hypothesis-6.170.33.tar.gz crate://crates.io/cfg-if/1.0.4 crate://crates.io/crunchy/0.2.4 crate://crates.io/getrandom/0.3.4 crate://crates.io/half/2.7.1 crate://crates.io/heck/0.5.0 crate://crates.io/libc/0.2.186 crate://crates.io/once_cell/1.21.4 crate://crates.io/portable-atomic/1.13.1 crate://crates.io/ppv-lite86/0.2.21 crate://crates.io/proc-macro2/1.0.106 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.46 crate://crates.io/r-efi/5.3.0 crate://crates.io/rand/0.9.4 crate://crates.io/rand_chacha/0.9.0 crate://crates.io/rand_core/0.9.5 crate://crates.io/syn/2.0.118 crate://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/unicode-ident/1.0.24 crate://crates.io
- /wasip2/1.0.4+wasi-0.2.12 crate://crates.io/wit-bindgen/0.57.1 crate://crates.io/zerocopy/0.8.53 crate://crates.io/zerocopy-derive/0.8.53 file://test_binary_search.py file://test_rle.py" to "https://files.pythonhosted.org/packages/source/h/hypothesis/hypothesis-6.173.3.tar.gz crate://crates.io/cfg-if/1.0.4 crate://crates.io/crunchy/0.2.4 crate://crates.io/getrandom/0.3.4 crate://crates.io/half/2.7.1 crate://crates.io/heck/0.5.0 crate://crates.io/libc/0.2.186 crate://crates.io/once_cell/1.21.4 crate://crates.io/portable-atomic/1.13.1 crate://crates.io/ppv-lite86/0.2.21 crate://crates.io/proc-macro2/1.0.106 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.46 crate://crates.io/r-efi/5.3.0 crate://crates.io/rand/0.9.4 crate://crates.io/rand_chacha/0.9.0 crate://crates.io/rand_core/0.9.5 crate://crates.io/syn/2.0.118 crate
- ://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/unicode-ident/1.0.24 crate://crates.io/wasip2/1.0.4+wasi-0.2.12 crate://crates.io/wit-bindgen/0.57.1 crate://crates.io/zerocopy/0.8.53 crate://crates.io/zerocopy-derive/0.8.53 file://test_binary_search.py file://test_rle.py"
-packages/x86-64-v3-poky-linux/python3-hypothesis: PV changed from "6.170.33" to "6.173.3"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PV changed from "6.170.33" to "6.173.3"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dev: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dev: PV changed from "6.170.33" to "6.173.3"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-doc: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-doc: PV changed from "6.170.33" to "6.173.3"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-locale: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-locale: PV changed from "6.170.33" to "6.173.3"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-ptest: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-ptest: PV changed from "6.170.33" to "6.173.3"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-src: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-src: PV changed from "6.170.33" to "6.173.3"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-staticdev: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-staticdev: PV changed from "6.170.33" to "6.173.3"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGSIZE changed from 4741627 to 6083841 (+28%)
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: FILELIST: directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info -> /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info, directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses -> /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/licenses, added "/usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/utils.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/entrypoint.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/THIRD_PARTY_LICENSES.txt /usr/lib/python3.15/site-packages/hypothesis/internal/invertstring.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-512x512.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/vendor-Db2X_J4P.js /usr/lib/python3.15/site-packages/hypot
- hesis/extra/hypofuzz/__pycache__/utils.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/patching.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-Dce0lqV_.js /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-CLRna3-A.css /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/models.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/collection.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/detection.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/database.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/patching.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/entrypoi
- nt.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/dashboard.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/state.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/websocket.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/models.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/utils.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/bayes.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/apple-touch-icon.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/database.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/d3-DfGPKUIz.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/models.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothe
- sis/lowlevel/__pycache__/lowlevel.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/hypofuzz.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/test.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/inprocess.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/index.html /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/invertstring.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.svg /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/corpus.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon-96
- x96.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/coverage.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/dashboard.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/jsonWorker-DikcdRn_.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/state.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/mutator.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/bayes.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/utils.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/hypofuzz.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/api.cpython-315.pyc /usr/l
- ib/python3.15/site-packages/hypothesis/extra/hypofuzz/provider.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/react-jY7NyK-3.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/coverage.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/site.webmanifest /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/test.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.ico /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/models.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/collection.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/lowlevel/lowlevel.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/corpus.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/websocket.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/detect
- ion.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-192x192.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/api.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/mutator.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/inprocess.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/provider.cpython-315.pyc"
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGV changed from 6.170.33 [default] to 6.173.3 [default]
-packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PV changed from "6.170.33" to "6.173.3"
-Changes to packages/x86-64-v3-poky-linux/python3-hypothesis (sysroot):
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/entry_points.txt was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/licenses was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/licenses/LICENSE.txt was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/METADATA was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.173.3.dist-info/WHEEL was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/bayes.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/collection.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/corpus.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/coverage.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/api.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/dashboard.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/inprocess.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/models.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/patching.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__ was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/api.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/dashboard.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/inprocess.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/models.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/patching.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/state.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/test.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/websocket.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/state.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/test.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/websocket.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/database.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__init__.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/models.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__ was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/database.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/__init__.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/models.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/utils.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/utils.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/detection.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/entrypoint.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/d3-DfGPKUIz.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-CLRna3-A.css was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-Dce0lqV_.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/jsonWorker-DikcdRn_.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/react-jY7NyK-3.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/vendor-Db2X_J4P.js was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/apple-touch-icon.png was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon-96x96.png was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.ico was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.svg was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/site.webmanifest was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-192x192.png was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-512x512.png was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/index.html was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/THIRD_PARTY_LICENSES.txt was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/hypofuzz.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__init__.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/mutator.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/provider.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__ was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/bayes.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/collection.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/corpus.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/coverage.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/detection.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/entrypoint.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/hypofuzz.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/__init__.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/mutator.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/provider.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/utils.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/utils.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/internal/invertstring.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/invertstring.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__init__.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/lowlevel.py was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__ was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/__init__.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/lowlevel.cpython-315.pyc was added
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/entry_points.txt was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses/LICENSE.txt was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/METADATA was removed
-  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/WHEEL was removed
+packages/x86-64-v3-poky-linux/libtimedate-perl: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl: SRC_URI changed from "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.35.tar.gz file://ptest-perl/run-ptest" to "https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/TimeDate-2.38.tar.gz file://ptest-perl/run-ptest"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-dbg: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-dbg: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-dev: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-dev: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-doc: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-doc: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-doc: PKGSIZE changed from 104457 to 109503 (+5%)
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-locale: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-locale: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: FILELIST: added "/usr/lib/libtimedate-perl/ptest/t/ddmmyyyy.t /usr/lib/libtimedate-perl/ptest/t/gh145.t /usr/lib/libtimedate-perl/ptest/t/gh125.t /usr/lib/libtimedate-perl/ptest/t/strptime-to-epoch.t /usr/lib/libtimedate-perl/ptest/t/gh153.t /usr/lib/libtimedate-perl/ptest/t/lang-str2time.t /usr/lib/libtimedate-perl/ptest/t/ampm-validation.t /usr/lib/libtimedate-perl/ptest/t/ascii-digits.t /usr/lib/libtimedate-perl/ptest/t/tzn-cache-bound.t /usr/lib/libtimedate-perl/ptest/t/ghsa-7m4f-whitespace.t /usr/lib/libtimedate-perl/ptest/t/format-z-sign.t /usr/lib/libtimedate-perl/ptest/t/iso-week-number.t /usr/lib/libtimedate-perl/ptest/t/ghsa-g2g8-nested-parens.t /usr/lib/libtimedate-perl/ptest/t/frac-seconds.t /usr/lib/libtimedate-perl/ptest/t/tz-restore.t /usr/lib/libtimedate-perl/ptest/t/undef-zone.t /usr/lib/libtimedate-perl/ptest/t/czech-strftime.t /usr/lib/libtimedate-perl/ptest/t/gps-week.t /usr/lib/libtimedate-per
+ l/ptest/t/wkyr.t /usr/lib/libtimedate-perl/ptest/t/epoch-zero.t /usr/lib/libtimedate-perl/ptest/t/time2str-tz-epoch.t /usr/lib/libtimedate-perl/ptest/t/strftime-epoch.t /usr/lib/libtimedate-perl/ptest/t/strftime-lang.t /usr/lib/libtimedate-perl/ptest/t/ghsa-978p-9q5g-2633.t /usr/lib/libtimedate-perl/ptest/t/gh9.t /usr/lib/libtimedate-perl/ptest/t/iso-week-date.t /usr/lib/libtimedate-perl/ptest/t/iso-ordinal-date.t"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-ptest: PKGSIZE changed from 79536 to 161452 (+103%)
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-src: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-src: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-staticdev: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl-staticdev: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl: PV changed from "2.35" to "2.38"
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl: PKGV changed from 2.35 [default] to 2.38 [default]
+packages/x86-64-v3-poky-linux/libtimedate-perl/libtimedate-perl: PKGSIZE changed from 106409 to 120870 (+14%)
 
---===============1499901135431514441==
+--===============7931475323969006032==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="libtimedate-perl-changelog.txt"
+
+2.38      2026-12-13 21:10:42-07:00 America/Denver
+2.37      2026-12-13 10:27:41-07:00 America/Denver
+2.36      2026-12-08 16:37:38-07:00 America/Denver
+
+--===============7931475323969006032==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-python3-hypothesis-upgrade-6.170.33-6.173.3.patch"
+ filename="0001-libtimedate-perl-upgrade-2.35-2.38.patch"
 
-RnJvbSBhYjY2NWQyNjMzNTNiMGI3NjUyZDEyZGNmNzY0ODgxYjg4NTRjNDJkIE1vbiBTZXAgMTcg
+RnJvbSA3OTA1ZWVhNWIxZmYwODEzNTI1MjMwNjk2ZTYwODVjZWY3YjZiZmE3IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IE1vbiwgMTQgRGVjIDIwMjYgMDU6MTA6NTIgKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
-eXRob24zLWh5cG90aGVzaXM6IHVwZ3JhZGUgNi4xNzAuMzMgLT4gNi4xNzMuMwoKLS0tCiAuLi5v
-bjMtaHlwb3RoZXNpc182LjE3MC4zMy5iYiA9PiBweXRob24zLWh5cG90aGVzaXNfNi4xNzMuMy5i
-Yn0gfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkK
-IHJlbmFtZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLWh5cG90aGVzaXNf
-Ni4xNzAuMzMuYmIgPT4gcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTczLjMuYmJ9ICg5MSUpCgpkaWZm
-IC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWh5cG90aGVzaXNf
-Ni4xNzAuMzMuYmIgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtaHlwb3Ro
-ZXNpc182LjE3My4zLmJiCnNpbWlsYXJpdHkgaW5kZXggOTElCnJlbmFtZSBmcm9tIG1ldGEvcmVj
-aXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcwLjMzLmJiCnJlbmFt
-ZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtaHlwb3RoZXNpc182LjE3
-My4zLmJiCmluZGV4IDNjMmE2ZWE1MDguLjMyNmM0ODVjNzAgMTAwNjQ0Ci0tLSBhL21ldGEvcmVj
-aXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcwLjMzLmJiCisrKyBi
-L21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTczLjMu
-YmIKQEAgLTE2LDcgKzE2LDcgQEAgU1JDX1VSSSArPSAiIFwKICAgICBmaWxlOi8vdGVzdF9ybGUu
-cHkgXAogICAgICIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjQzYzZkOTNlZTEyYzUyMDk5YzYz
-OTlhMjNkYWUzN2JlNDE4OTk0ZmQxZGFjNDU0OWRjNTM5Mjk5MjRlYzQyZGEiCitTUkNfVVJJW3No
-YTI1NnN1bV0gPSAiM2I4YTY5NDMyYzVlZGNjYjBhZWRhOTA5YjU3ZjgxNjMwMGQ0ZWU2OTU0ZGRm
-ZTRjNTMyMjYwYzBkYTAxMTBkZCIKIAogUkRFUEVORFM6JHtQTn0gKz0gIiBcCiAgICAgcHl0aG9u
-My1hdHRycyBcCi0tIAoyLjQ3LjEKCg==
+CkRhdGU6IE1vbiwgMTQgRGVjIDIwMjYgMDU6MTY6NTEgKzAwMDAKU3ViamVjdDogW1BBVENIXSBs
+aWJ0aW1lZGF0ZS1wZXJsOiB1cGdyYWRlIDIuMzUgLT4gMi4zOAoKMi4zOCAgICAgIDIwMjYtMTIt
+MTMgMjE6MTA6NDItMDc6MDAgQW1lcmljYS9EZW52ZXIKMi4zNyAgICAgIDIwMjYtMTItMTMgMTA6
+Mjc6NDEtMDc6MDAgQW1lcmljYS9EZW52ZXIKMi4zNiAgICAgIDIwMjYtMTItMDggMTY6Mzc6Mzgt
+MDc6MDAgQW1lcmljYS9EZW52ZXIKLS0tCiAuLi4vcGVybC97bGlidGltZWRhdGUtcGVybF8yLjM1
+LmJiID0+IGxpYnRpbWVkYXRlLXBlcmxfMi4zOC5iYn0gfCAyICstCiAxIGZpbGUgY2hhbmdlZCwg
+MSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZXh0ZW5k
+ZWQvcGVybC97bGlidGltZWRhdGUtcGVybF8yLjM1LmJiID0+IGxpYnRpbWVkYXRlLXBlcmxfMi4z
+OC5iYn0gKDkyJSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcGVybC9saWJ0
+aW1lZGF0ZS1wZXJsXzIuMzUuYmIgYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcGVybC9saWJ0aW1l
+ZGF0ZS1wZXJsXzIuMzguYmIKc2ltaWxhcml0eSBpbmRleCA5MiUKcmVuYW1lIGZyb20gbWV0YS9y
+ZWNpcGVzLWV4dGVuZGVkL3BlcmwvbGlidGltZWRhdGUtcGVybF8yLjM1LmJiCnJlbmFtZSB0byBt
+ZXRhL3JlY2lwZXMtZXh0ZW5kZWQvcGVybC9saWJ0aW1lZGF0ZS1wZXJsXzIuMzguYmIKaW5kZXgg
+MjY5ZWZmN2NiNC4uM2E2ZDVlOTg0NyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWV4dGVuZGVk
+L3BlcmwvbGlidGltZWRhdGUtcGVybF8yLjM1LmJiCisrKyBiL21ldGEvcmVjaXBlcy1leHRlbmRl
+ZC9wZXJsL2xpYnRpbWVkYXRlLXBlcmxfMi4zOC5iYgpAQCAtOSw3ICs5LDcgQEAgTElDRU5TRSA9
+ICJBcnRpc3RpYy0xLjAgT1IgR1BMLTEuMC1vci1sYXRlciIKIExJQ19GSUxFU19DSEtTVU0gPSAi
+ZmlsZTovL0xJQ0VOU0U7bWQ1PTc4NWRhY2RkNGZlOTViNTgwZTdiMDIwZDA4N2NlNTRlIgogCiBT
+UkNfVVJJID0gIiR7Q1BBTl9NSVJST1J9L2F1dGhvcnMvaWQvQS9BVC9BVE9PTUlDL1RpbWVEYXRl
+LSR7UFZ9LnRhci5neiIKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJiYWRkZDAzMDZhZTJlODZlOWVj
+MjhkM2RlNTQzOWU1MTQ2NDNlODBiMzczNWU0M2JkMGZiYjQyNmQ3MzMwNGRlIgorU1JDX1VSSVtz
+aGEyNTZzdW1dID0gIjM5MGQxM2FmNjMxZDUxMDQzNDkyMDU3ODQxZDAyMWU0Y2NjMGFmOTZmZjgw
+NmFmNzQ3MmVlYWJlYmY2OGFkNGQiCiAKIFMgPSAiJHtVTlBBQ0tESVJ9L1RpbWVEYXRlLSR7UFZ9
+IgogCi0tIAoyLjQ3LjEKCg==
 
---===============1499901135431514441==--
+--===============7931475323969006032==--
