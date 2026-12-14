@@ -1,58 +1,58 @@
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.77558.1797261745888322418
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.77562.1797261750557609148
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:22:26 -0800
+ Mon, 14 Dec 2026 07:22:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=UA//EseH;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.51, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so99788f8f.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:25 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=OPuBStlj;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.49, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so21219865e9.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 07:22:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797261744; x=1797866544; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797261749; x=1797866549; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Zcr3ZSArVKMVlz3IQ54wikPkfskTeVGlQPlkMeQyFgw=;
-        b=UA//EseHXAkhrvWilFN+uAkLYlc5k9DovBeAIBT+2zbQMfGL6b2I3lHFFFrhQqjSDi
-         Gf5QUFxDI7i+0EuygpzNVbNKTY4jlmBcELXtOfTOOyA0N0HYMNicPi7onsRMPMzpYRIa
-         IGY1iVJ7XXZdKlXY8OoVPK/P8HVZ4wYrxf3oE=
+        bh=VZZ1nnOfFxRi4br05J9uBVryA/t/rcFRmVCIBELUAho=;
+        b=OPuBStljEnws2zAJ37W4LHQxYyvZA537fjj5N3GKmJhAgsQfgY2YEO7eOhNwVDcdcR
+         KY8Rm3qAdpmsQDOfSCbRY2M7JUe9szn8UEI+fxwaQdlpwnMFhcCkI+9X/bGN7Cj61BvN
+         rFvIWwowaHCa8lRxqxyxDBUuMd4Z8B/Un9dVU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261744; x=1797866544;
+        d=1e100.net; s=20260707; t=1797261749; x=1797866549;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Zcr3ZSArVKMVlz3IQ54wikPkfskTeVGlQPlkMeQyFgw=;
-        b=m6LQSVpVcIYksn+YYK/82l8TnY3gcjIQsEqk+INVkiWJzjYipILlwgL4QMkalqgevX
-         u5d9fLwyboXVrsHZFhh/1HquvBLoPYn0p9rBDaDOxdzherC7BFh5Bytul9JZgHWYIUIK
-         hgEzHBJx66Tk0HM4uJtxRmKZ930wluSFcQ6ail9l0hBVCkBgELHd49tDJTiXLCJzY6HC
-         aaed9DuF0mcxow/YzDqf8NpBGGXgO4Yox2EqJEK1vXFuG4R2qYf9AgKrhKzX+2RXJlve
-         uZYNCQqy2bHrovl6x8dQJlJoHK9MeQTqnCgjddYDNokmC+OqYmvVWFAtiPaRdcPAh6CV
-         dmzA==
-X-Gm-Message-State: APuU4Z8fYbtKb+pVrycyiskCUHDlnZZadnPwyPcXTFh9SP+K55I+QkJO
-	7khHg3wnHsRSqosPY4Sn1zcScZWfm0zGqU1Q2rNTL7V0BZ9nH/iJRudwC5FTxU6NDjHG4hXXvq5
-	9Nk6ld/k=
-X-Gm-Gg: AZFdTZc36y8YApWgOrV043huZD4Czs11QzGukvBCoP7ZiVbDy666btdqOQBJA0HUcF+
-	+tLqYKHJvVeHM9d3g3m7qmx6lwS5hVcxnKvKGcT+j9ClxGqcBHT8quaZtgQytD2+/H7GWbhln5E
-	EeH9EzMmDA4mWSTW/98PtaFn9uA9uzZMod8KcyQyRxr0WlYh9eOaVd8twDQJI1fINfot154Ssme
-	5moD90w6T4+GeyjQdD/px2B7jwf2YJChz3di4nO5pq8vfKnW065rbSaBcUm8Spv1nn4ZyvnLHx3
-	VOTP5FaT1YfDupdcTxddjknBjO3NmM670EjtDiX/iyFVwurUnVPJKCF4Mh+IMGoJt8o7tCkjcXM
-	POsFRKBq5NqMkHJ9BkOB0bxOJUpT5A0TcGc+R9fJ3xrtLnHFLudiye61SRRhr7CkbcVVZPbNLJw
-	KYN3rTUKs92H41BTo5nvq6H+YOMF/dL9i4wF4L1RcJxG0Xdfb8zidtB1EdLNGoEMGhwcS6f6Fce
-	rq0j4WI11yPuzBwfhFLD02SoxvcDdzWOrJTZStWNX+FpS1ytX+4WvzuB4pOavTs3lBOUS8QQWv4
-	/vuOHzYx+6kskHKus5B2h4CW+wIS+VzF4eklIZeRtwmCLlXb8czQ97MR
-X-Received: by 2002:a05:600c:1d08:b0:4bc:237b:f2aa with SMTP id 5b1f17b1804b1-4bd8969846amr7903835e9.11.1797261744224;
-        Mon, 14 Dec 2026 07:22:24 -0800 (PST)
+        bh=VZZ1nnOfFxRi4br05J9uBVryA/t/rcFRmVCIBELUAho=;
+        b=tGsEldAMK0RB7qmO/XteP8Y3P5gUjZrKFWnccB+PVVvk01o5YxJ6MzReFwFyUElq0p
+         r36I7U7ct6VycYFIFMo3e/xL9+IG7rfiqYJvJmV9RZojqgiUL0cIQ5gaq9Peyfa+tBE3
+         sWN4+Q7mTI+BBNBor0DJqK5HoHkUvF0cMcMYPmCugFM8BK16BzFw924sLpDEYyVsec+F
+         hiCLGsrbLywYmTAbHZUKE8beTtEBPEbkbKqgtWC/1KVHCvAUROXSIHaFskmNgeVnnF8e
+         TvRpFTNF8KoOw+38JRmtw1iM8LVlWEgdA95ZFiq0wAOqZrEDAZbpR4HmZ0dUeWHZGNqa
+         neAA==
+X-Gm-Message-State: APuU4Z8ZZb/HKMbGSCpwUUnNfRQhvW6yWMNbmhDyklCE2cQDh0QwElpZ
+	T6AYrlQ544VbruQ6EyPtr/nX4OnCeHI38f/XNBPutaa6QGxOx4g+1F9iL7MNip2ia8szGzFmm+P
+	l7elwZKI=
+X-Gm-Gg: AZFdTZcYZ/jhhD+/6cBhJXYuiwY1GassguCB9AulA0NzOMT996QuN/3fIF8lxBmqixv
+	ebLzOCycgz/c5z1gN4Ibt2ZjhcjWQP4U4Pxxwi4ujM9cxnLlZXWAwvPp3O/U80IMLYseIDM+/Fk
+	OispHzKTTzP3ROwtV7xQC1cLAwyZ9/5ae6cDQ4L3UjcVh01nyKrbupggkTojCB4HMQJbLIkUelv
+	tP0Ty7pFE4LqaA0wzKTMV1vnhIrgpPATOdyeY4AaJjWytTcPwxYnoRECks9pKIN9XCrYX5rFXb2
+	sJ93t4Db9VHvyv6nmMejgHdhCSV4Oq2EdCHRKOTdk3L64b3oXzfh9aGVV4sDYKStGQ89+neNCPw
+	QCpFpk5giCkctXcF9KcMS8FPgBsPa4jW8fGh7d4ZUpA9gs1ilFyypyZ9O2LuFd962N8OutgxymG
+	UpEKCKTjdtFXY3GhCpbas42a6Ud/CJBrEGlshD2bz1pgkd+vPvS10VHGxTzf/R8+nWEo5hOtJgz
+	LXRVQb3QWu8MAoWtUR81XWrswcrmxDCqwthytkej8NLBuVcwP3MheczkreutzKippczPYgjgmhU
+	U09sfcFqSei7AwO8qxM+QVgOTmVp9g4kI/NnXvAlfJaLsqugH13TCfZm
+X-Received: by 2002:a05:600c:524c:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bc34d1a5f3mr143119185e9.11.1797261749146;
+        Mon, 14 Dec 2026 07:22:29 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:3156:10ef:b35:2278])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.23
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88439372sm16577845e9.1.2026.12.14.07.22.28
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:22:23 -0800 (PST)
+        Mon, 14 Dec 2026 07:22:28 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 20/26] u-boot: Use getBool() for UBOOT_INITIAL_ENV_BINARY and _REDUND
-Date: Mon, 14 Dec 2026 15:21:51 +0000
-Message-ID: <20261214152157.592491-20-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 24/26] package: Use a boolean for the nodeprrecs flag
+Date: Mon, 14 Dec 2026 15:21:55 +0000
+Message-ID: <20261214152157.592491-24-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
 References: <20261214152157.592491-1-richard.purdie@linuxfoundation.org>
@@ -60,143 +60,55 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 15:22:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252833
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252837
 Content-Type: text/plain; charset="utf-8"
 
-Convert to use a boolean value and getBool as the access mechanism.
+Set RRECOMMENDS[nodeprrecs] to use a boolean value and access with getBoolFlag().
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta/classes-recipe/uboot-config.bbclass |  8 ++++----
- meta/lib/oeqa/selftest/cases/uboot.py    |  8 ++++----
- meta/recipes-bsp/u-boot/u-boot.inc       | 16 ++++++++--------
- 3 files changed, 16 insertions(+), 16 deletions(-)
+ meta/classes-recipe/kernel-module-split.bbclass | 2 +-
+ meta/lib/oe/package.py                          | 2 +-
+ meta/recipes-core/coreutils/coreutils_9.12.bb   | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/meta/classes-recipe/uboot-config.bbclass b/meta/classes-recipe/uboot-config.bbclass
-index 1ba5c18a2c1..b3b0e823c5d 100644
---- a/meta/classes-recipe/uboot-config.bbclass
-+++ b/meta/classes-recipe/uboot-config.bbclass
-@@ -106,10 +106,10 @@ UBOOT_ENV_SYMLINK ?= "${UBOOT_ENV}-${MACHINE}.${UBOOT_ENV_SUFFIX}"
- # Enable the build of the U-Boot initial env binary image. The binary size is
- # required (i.e. the U-Boot partition environment size). Since the environment
- # layout with multiple copies is different, set UBOOT_INITIAL_ENV_BINARY_REDUND
--# to "1" if the U-Boot environment redundancy is enabled.
--UBOOT_INITIAL_ENV_BINARY ?= "0"
-+# to True if the U-Boot environment redundancy is enabled.
-+UBOOT_INITIAL_ENV_BINARY ?= False
- UBOOT_INITIAL_ENV_BINARY_SIZE ?= ""
--UBOOT_INITIAL_ENV_BINARY_REDUND ?= "0"
-+UBOOT_INITIAL_ENV_BINARY_REDUND ?= False
+diff --git a/meta/classes-recipe/kernel-module-split.bbclass b/meta/classes-recipe/kernel-module-split.bbclass
+index b10e9315ba8..66c04e8041b 100644
+--- a/meta/classes-recipe/kernel-module-split.bbclass
++++ b/meta/classes-recipe/kernel-module-split.bbclass
+@@ -248,7 +248,7 @@ python split_kernel_module_packages () {
+         d.setVar('RDEPENDS:' + pkg, bb.utils.join_deps(rdepends, commasep=False))
  
- # U-Boot EXTLINUX variables. U-Boot searches for /boot/extlinux/extlinux.conf
- # to find EXTLINUX conf file.
-@@ -124,7 +124,7 @@ UBOOT_DTB ?= ""
- UBOOT_DTB_BINARY ??= ""
+         # Avoid automatic -dev recommendations for modules ending with -dev.
+-        d.setVarFlag('RRECOMMENDS:' + pkg, 'nodeprrecs', 1)
++        d.setVarFlag('RRECOMMENDS:' + pkg, 'nodeprrecs', True)
  
- python () {
--    if bb.utils.to_boolean(d.getVar('UBOOT_INITIAL_ENV_BINARY')) and d.getVar('UBOOT_INITIAL_ENV_BINARY_SIZE') == "":
-+    if d.getBool('UBOOT_INITIAL_ENV_BINARY') and d.getVar('UBOOT_INITIAL_ENV_BINARY_SIZE') == "":
-         bb.fatal("UBOOT_INITIAL_ENV_BINARY requires setting the U-Boot partition environment size with the UBOOT_INITIAL_ENV_BINARY_SIZE variable")
+         # Provide virtual package without postfix
+         providevirt = d.getVar('KERNEL_MODULE_PROVIDE_VIRTUAL')
+diff --git a/meta/lib/oe/package.py b/meta/lib/oe/package.py
+index 535925f1e69..cfa008d0521 100644
+--- a/meta/lib/oe/package.py
++++ b/meta/lib/oe/package.py
+@@ -2093,7 +2093,7 @@ def process_depchains(pkgfiles, d):
  
-     ubootmachine = d.getVar("UBOOT_MACHINE")
-diff --git a/meta/lib/oeqa/selftest/cases/uboot.py b/meta/lib/oeqa/selftest/cases/uboot.py
-index 4813c6f487b..67e80b2f4c1 100644
---- a/meta/lib/oeqa/selftest/cases/uboot.py
-+++ b/meta/lib/oeqa/selftest/cases/uboot.py
-@@ -152,9 +152,9 @@ QB_DRIVE_TYPE = "/dev/vd"
-         """
- 
-         self.write_config(textwrap.dedent("""
--            UBOOT_INITIAL_ENV_BINARY = "1"
-+            UBOOT_INITIAL_ENV_BINARY = True
-             UBOOT_INITIAL_ENV_BINARY_SIZE = "0x4000"
--            UBOOT_INITIAL_ENV_BINARY_REDUND = "1"
-+            UBOOT_INITIAL_ENV_BINARY_REDUND = True
-         """))
- 
-         bitbake("u-boot")
-@@ -180,9 +180,9 @@ QB_DRIVE_TYPE = "/dev/vd"
-             UBOOT_CONFIG = "test"
-             UBOOT_CONFIG[test] := "{uboot_machine}"
-             UBOOT_MACHINE = ""
--            UBOOT_INITIAL_ENV_BINARY = "1"
-+            UBOOT_INITIAL_ENV_BINARY = True
-             UBOOT_INITIAL_ENV_BINARY_SIZE = "0x4000"
--            UBOOT_INITIAL_ENV_BINARY_REDUND = "1"
-+            UBOOT_INITIAL_ENV_BINARY_REDUND = True
-         """))
- 
-         bitbake("u-boot")
-diff --git a/meta/recipes-bsp/u-boot/u-boot.inc b/meta/recipes-bsp/u-boot/u-boot.inc
-index af602b7ab01..4e495c2e836 100644
---- a/meta/recipes-bsp/u-boot/u-boot.inc
-+++ b/meta/recipes-bsp/u-boot/u-boot.inc
-@@ -4,7 +4,7 @@ PROVIDES = "virtual/bootloader"
- PACKAGE_ARCH = "${MACHINE_ARCH}"
- 
- DEPENDS += "${@bb.utils.contains('UBOOT_ENV_SUFFIX', 'scr', 'u-boot-mkimage-native', '', d)}"
--DEPENDS += "${@ 'u-boot-mkenvimage-native' if bb.utils.to_boolean(d.getVar('UBOOT_INITIAL_ENV_BINARY')) else ''}"
-+DEPENDS += "${@ 'u-boot-mkenvimage-native' if d.getBool('UBOOT_INITIAL_ENV_BINARY') else ''}"
- 
- inherit uboot-config uboot-extlinux-config uboot-sign deploy python3native
- 
-@@ -98,7 +98,7 @@ uboot_compile_config () {
-     if [ -n "${UBOOT_INITIAL_ENV}" ]; then
-         oe_runmake -C ${S} O=${B}/${builddir} u-boot-initial-env
-         cp ${B}/${builddir}/u-boot-initial-env ${B}/${builddir}/u-boot-initial-env-${type}
--        if [ "${UBOOT_INITIAL_ENV_BINARY}" = "1" ] ; then
-+        if [ "${@d.getBool('UBOOT_INITIAL_ENV_BINARY')}" = "True" ] ; then
-             uboot_compile_initial_env_binary
-             cp ${B}/${builddir}/u-boot-initial-env.bin ${B}/${builddir}/u-boot-initial-env-${type}.bin
-         fi
-@@ -121,7 +121,7 @@ uboot_compile () {
-     # Generate the uboot-initial-env
-     if [ -n "${UBOOT_INITIAL_ENV}" ]; then
-         oe_runmake -C ${S} O=${B} u-boot-initial-env
--        if [ "${UBOOT_INITIAL_ENV_BINARY}" = "1" ] ; then
-+        if [ "${@d.getBool('UBOOT_INITIAL_ENV_BINARY')}" = "True" ] ; then
-             uboot_compile_initial_env_binary
-         fi
-     fi
-@@ -129,7 +129,7 @@ uboot_compile () {
- 
- uboot_compile_initial_env_binary() {
-     redund=""
--    if [ "${UBOOT_INITIAL_ENV_BINARY_REDUND}" = "1" ] ; then
-+    if [ "${@d.getBool('UBOOT_INITIAL_ENV_BINARY_REDUND')}" = "True" ] ; then
-         redund="-r"
-     fi
-     uboot-mkenvimage -s ${UBOOT_INITIAL_ENV_BINARY_SIZE} ${redund} -o ${B}/${builddir}/u-boot-initial-env.bin ${B}/${builddir}/u-boot-initial-env
-@@ -455,13 +455,13 @@ uboot_deploy_config () {
-     # Deploy the uboot-initial-env
-     if [ -n "${UBOOT_INITIAL_ENV}" ]; then
-         install -D -m 644 ${B}/${builddir}/u-boot-initial-env-${type} ${DEPLOYDIR}/${UBOOT_INITIAL_ENV}-${MACHINE}-${type}-${UBOOT_VERSION}
--        if [ "${UBOOT_INITIAL_ENV_BINARY}" = "1" ]; then
-+        if [ "${@d.getBool('UBOOT_INITIAL_ENV_BINARY')}" = "True" ]; then
-             install -D -m 644 ${B}/${builddir}/u-boot-initial-env-${type}.bin ${DEPLOYDIR}/${UBOOT_INITIAL_ENV}-${MACHINE}-${type}-${UBOOT_VERSION}.bin
-         fi
-         cd ${DEPLOYDIR}
-         ln -sf ${UBOOT_INITIAL_ENV}-${MACHINE}-${type}-${UBOOT_VERSION} ${UBOOT_INITIAL_ENV}-${MACHINE}-${type}
-         ln -sf ${UBOOT_INITIAL_ENV}-${MACHINE}-${type}-${UBOOT_VERSION} ${UBOOT_INITIAL_ENV}-${type}
--        if [ "${UBOOT_INITIAL_ENV_BINARY}" = "1" ]; then
-+        if [ "${@d.getBool('UBOOT_INITIAL_ENV_BINARY')}" = "True" ]; then
-             ln -sf ${UBOOT_INITIAL_ENV}-${MACHINE}-${type}-${UBOOT_VERSION}.bin ${UBOOT_INITIAL_ENV}-${MACHINE}-${type}.bin
-             ln -sf ${UBOOT_INITIAL_ENV}-${MACHINE}-${type}-${UBOOT_VERSION}.bin ${UBOOT_INITIAL_ENV}-${type}.bin
-         fi
-@@ -479,13 +479,13 @@ uboot_deploy () {
-     # Deploy the uboot-initial-env
-     if [ -n "${UBOOT_INITIAL_ENV}" ]; then
-         install -D -m 644 ${B}/u-boot-initial-env ${DEPLOYDIR}/${UBOOT_INITIAL_ENV}-${MACHINE}-${UBOOT_VERSION}
--        if [ "${UBOOT_INITIAL_ENV_BINARY}" = "1" ]; then
-+        if [ "${@d.getBool('UBOOT_INITIAL_ENV_BINARY')}" = "True" ]; then
-             install -D -m 644 ${B}/u-boot-initial-env.bin ${DEPLOYDIR}/${UBOOT_INITIAL_ENV}-${MACHINE}-${UBOOT_VERSION}.bin
-         fi
-         cd ${DEPLOYDIR}
-         ln -sf ${UBOOT_INITIAL_ENV}-${MACHINE}-${UBOOT_VERSION} ${UBOOT_INITIAL_ENV}-${MACHINE}
-         ln -sf ${UBOOT_INITIAL_ENV}-${MACHINE}-${UBOOT_VERSION} ${UBOOT_INITIAL_ENV}
--        if [ "${UBOOT_INITIAL_ENV_BINARY}" = "1" ]; then
-+        if [ "${@d.getBool('UBOOT_INITIAL_ENV_BINARY')}" = "True" ]; then
-             ln -sf ${UBOOT_INITIAL_ENV}-${MACHINE}-${UBOOT_VERSION}.bin ${UBOOT_INITIAL_ENV}-${MACHINE}.bin
-             ln -sf ${UBOOT_INITIAL_ENV}-${MACHINE}-${UBOOT_VERSION}.bin ${UBOOT_INITIAL_ENV}.bin
-         fi
+     for suffix in pkgs:
+         for pkg in pkgs[suffix]:
+-            if d.getVarFlag('RRECOMMENDS:' + pkg, 'nodeprrecs'):
++            if d.getBoolFlag('RRECOMMENDS:' + pkg, 'nodeprrecs'):
+                 continue
+             (base, func) = pkgs[suffix][pkg]
+             if suffix == "-dev":
+diff --git a/meta/recipes-core/coreutils/coreutils_9.12.bb b/meta/recipes-core/coreutils/coreutils_9.12.bb
+index 6686021341e..78c71e87321 100644
+--- a/meta/recipes-core/coreutils/coreutils_9.12.bb
++++ b/meta/recipes-core/coreutils/coreutils_9.12.bb
+@@ -170,7 +170,7 @@ RDEPENDS:${PN}-ptest += "bash findutils gawk make perl perl-modules python3-core
+ # -dev automatic dependencies fails as we don't want libmodule-build-perl-dev, its too heavy
+ # may need tweaking if DEPENDS changes
+ # Can't use ${PN}-dev here since flags with overrides and key expansion not supported
+-RRECOMMENDS:coreutils-dev[nodeprrecs] = "1"
++RRECOMMENDS:coreutils-dev[nodeprrecs] = True
+ DEVDEPS = "acl-dev attr-dev gmp-dev libcap-dev bash-dev findutils-dev gawk-dev shadow-dev"
+ DEVDEPS:class-native = ""
+ RRECOMMENDS:${PN}-dev += "${DEVDEPS}"
