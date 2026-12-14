@@ -1,83 +1,98 @@
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.79213.1797265818577204028
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.81238.1797270440819656519
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 08:30:19 -0800
+ Mon, 14 Dec 2026 09:47:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=B4pvwDOi;
- spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 18FE41476
-	for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 08:30:15 -0800 (PST)
-Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 6547E3F628
-	for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 08:30:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797265817; bh=Pd/3bNbKjNsGFvtNsrSSgebnDY5rW9VOSdRIzYmYM5k=;
-	h=From:To:Subject:Date:From;
-	b=B4pvwDOisHQIrufp9zRlnXV8wb1509KoX1+r4LV+dfZXC1Ch0DdSWBERJBqxQxmoA
-	 xn7abFNmzIjPheA77FZH5Dvtd1nLVel79S4Jj/VvMLptJi2k1BgFCvNZhkyFVUL3Jg
-	 7rrg1maPJJENQr/FtnH02bfUzB5rr0f7mOnRLpe8=
-From: Ross Burton <ross.burton@arm.com>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH v2] gzip: clean up DEFS assignment
-Date: Mon, 14 Dec 2026 16:30:12 +0000
-Message-ID: <20261214163013.2027625-1-ross.burton@arm.com>
-X-Mailer: git-send-email 2.43.0
-MIME-Version: 1.0
-X-ARM-No-Footer: NoDisclaimer
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=EFmQxVVy;
+ spf=pass (domain: smile.fr, ip: 209.85.221.42, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4e8cea62795so53555f8f.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 09:47:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=smile.fr; s=google2; t=1797270439; x=1797875239; darn=lists.openembedded.org;
+        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ORwERS/DSI6LzcAtcP73cmqbdkIt2R/qN2h38wUFHeI=;
+        b=EFmQxVVyGGjkW+z6fHG3+/kK3kURuI81ZrQPGk9+1BDRE4/RYH/E0h9pq3Vz0sBxds
+         91mlkp+boxzbnLMtHS+rqkZYf7jUqkG7d4RoY6RJ3R12+wRc/Y52HKCmrC7lcV93Un8l
+         1zL32zu1n8wa6lUFgjpPIl5jjOrT2tcskJ3y9WhQ2Xu2SNBBkuXqXpJleNVjVfqqNhQS
+         SqAzT1dTXhwrTwuFEWtesed7UafIX7idxAoJkLF33Lh7ElyYRkaP1vScEA9Qdxx3tbUt
+         HkHY7UYvIHwcxKiASKNL+vAfUEdFsp6GirQMjKC/JftSNqLMLOPecc1lLQr/66E82uH+
+         dbOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797270439; x=1797875239;
+        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ORwERS/DSI6LzcAtcP73cmqbdkIt2R/qN2h38wUFHeI=;
+        b=vRNLF6oQiOhJjqDUlMfyx8XgZVc4ug8ddAdqG6sJ6C4j3I3nk/5bMuvaEh4W+xua2t
+         oFPJxstP+XJfAmV8NLyvFCVH58eazitU7ZxUqprGYbnQ/Mtq+XDuqkmqJVTA9HiFStJh
+         I6inMSiA0wPSbIr9wfn1BXBCa+WBPnthUSxaNevTBPd58HGzIMAi72hWjXgUr3ya86r/
+         x6mzl0mCE6/87p4L0xAPDZnmUvRyB1ml/d8kofxS5QzI7U25G4z1V6zGUcHqQeAZIab4
+         ETeXRoJZpEwBOYKQQliffMTfiOF8xGYaKhTkxvq77zxnRligjHSGMjuubLO1xMvAUZE5
+         3+Hg==
+X-Forwarded-Encrypted: i=1; AL+hErFSeLW0VoQ/v8PhnF1xUjSLwTvf4j3wGfY43Bia9jVWJs7nxyMLQOSprVQmvnHWfrjtxadWEmIbHNQU78x+aRqAtQ==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGkGjvVOP1eCt7ivAwTluc19uTjmcuATWToMLekjAlIcEJRl7nu
+	+9sArZz89WvnEys6kpiBMoPO0tsS9BT54If3J8BpXf21ExHR1bjOuBqdP+5M/osf210=
+X-Gm-Gg: AZFdTZfkgnWYV64pGnHRrlX/cRcNmWmuGif+T4qsCVmEAnsaQ0km2jRhxa1D6FRva5g
+	2n2QI/aYHH4JmztumCWz6H8QayIGZbmvmzbPGO6U4cdbCnmeciC3dnG3fJXr6/GCD0TtyHzrDsW
+	g8zffL1MBKRHUyu7PoPxYp5O9HIHru+iWz+/k0qAhG55NYdbt7gyMF5/Xv2T8s2Ku3BGxqypOTQ
+	rLsEFGzEgEjMsrbvQOGeEBaQZJPglNfiGtU7J4di725/Xhafvk16uwfJv1tf0IqOMczrg27LEJN
+	Aa/r1xcJ23WvPbDM3SKYdn7cniIzIyx1wqyGQc6j9zrPElCf4y65bpVHfbgdpnrTaRCqd5UwjPP
+	PD6/Kj3kMRu/cTUw7Uw5Oak254oaPcj7DmH4LlXzyMqkuPNsT69jEUeu+o9N+n0JT+DR3OkBAGc
+	w3ygayj6xveb08qNNO744xePV5GnokKs/YBSdbOnoxDuTZm/IXMXIJFqfWD8lRrlJYf8BoAkHwB
+	M+1viy6Biy92BDkfzD+6Bt0zXK8arIjXt6ibkeerRGdSHsznz/QR5koVChrij25y14i4/V2eFMc
+	wvgBR4AEdDoIX22bnotq7GGjb7Pi0L/rc+Tgs7wazsM6/n5zKKFxoz1kkoq0kdEqLQToZiGMU8l
+	pQkUy4iAARgXDdtJL5pkDK8eeHmiab2delJ7bAQ==
+X-Received: by 2002:a05:6000:603:b0:4ba:a47a:f21c with SMTP id ffacd0b85a97d-4e8a787718dmr1775433f8f.5.1797270439258;
+        Mon, 14 Dec 2026 09:47:19 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e8dc403fd0sm207235f8f.1.2026.12.14.09.47.18
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 09:47:18 -0800 (PST)
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 14 Dec 2026 18:47:18 +0100
+Message-Id: <DNKN752P2OAT.3O4SVODBU3SN3@smile.fr>
+To: "Jakub Szczudlo (Nokia)" <jakub.szczudlo@nokia.com>,
+ "openembedded-core@lists.openembedded.org"
+ <openembedded-core@lists.openembedded.org>
+Subject: Re: [wrynose][PATCH 2/2] sqlite3: fix CVE-2026-50813
+From: "Yoann Congal" <yoann.congal@smile.fr>
+X-Mailer: aerc 0.20.0
+References: <20261214152154.26060-1-jakub.szczudlo@nokia.com>
+ <20261214152154.26060-2-jakub.szczudlo@nokia.com>
+In-Reply-To: <20261214152154.26060-2-jakub.szczudlo@nokia.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 16:30:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252850
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 17:47:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252851
 
-This recipe sets DEFS=3D"NO_ASM" to because if assembler is supported and
-the target is 32-bit x86 with musl, TEXTRELs are generated that broke
-musl[1]. This case is now detected upstream in 1.15[2], so we shouldn't
-need to disable assembler code anymore.
+On Mon Dec 14, 2026 at 4:22 PM CET, Jakub Szczudlo (Nokia) wrote:
+> Backport patch to fix CVE-2026-50813.
+>
+> References:
+>   https://nvd.nist.gov/vuln/detail/CVE-2026-50813
+>
+> Upstream fix:
+>   https://github.com/sqlite/sqlite/commit/c597ed79d1bd03f57198d10d1f431ad=
+da293cf2e
+>
+> Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
+> ---
+>  .../sqlite/sqlite3/CVE-2026-50813.patch       | 38 +++++++++++++++++++
+>  meta/recipes-support/sqlite/sqlite3_3.51.3.bb |  1 +
+>  2 files changed, 39 insertions(+)
+>  create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.pa=
+tch
 
-However, since this was added we now warn on any TEXTRELs, so enabling
-the assembler results in build warnings on x86.  I suspect the hand-coded
-assembler is not significantly faster than the C when compiled with a
-modern compiler as the assembler for x86 was added in at least 1993.
+Hello,
 
-Switch from a slightly mysterious export of DEFS to a configure cached
-variable assignment, add a comment explaining the situation, and move
-the other cached value to match.
+AFAIK, this one also impacts blacksail, can you send the fix there so I
+can review it for wrynose?
 
-[1] oe-core cc41d3b14c7 ("gzip: Fix build with musl")
-[2] gzip 3d8a75c ("build: Fix broken executable on 32-bit x86 systems
-    with musl libc")
-
-Signed-off-by: Ross Burton <ross.burton@arm.com>
----
- meta/recipes-extended/gzip/gzip.inc | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/meta/recipes-extended/gzip/gzip.inc b/meta/recipes-extended/=
-gzip/gzip.inc
-index 12232dd4dac..fecb3ab68c7 100644
---- a/meta/recipes-extended/gzip/gzip.inc
-+++ b/meta/recipes-extended/gzip/gzip.inc
-@@ -5,11 +5,14 @@ HOMEPAGE =3D "http://www.gnu.org/software/gzip/"
- SECTION =3D "console/utils"
-=20
- inherit autotools texinfo
--export DEFS =3D "NO_ASM"
-+
-+# The hand-coded assembler is only for x86/680x0/ia64, doesn't work on m=
-usl,
-+# and causes TEXTREL warnings with glibc. Disable it.
-+CACHED_CONFIGUREVARS =3D "gzip_cv_assembler=3Dno"
-+CACHED_CONFIGUREVARS:append:libc-musl =3D " gl_cv_func_fflush_stdin=3Dye=
-s"
-=20
- EXTRA_OEMAKE:class-target =3D "GREP=3D${base_bindir}/grep"
- EXTRA_OEMAKE:append:class-nativesdk =3D " GREP=3Dgrep"
--EXTRA_OECONF:append:libc-musl =3D " gl_cv_func_fflush_stdin=3Dyes "
-=20
- do_install:append () {
- 	if [ "${base_bindir}" !=3D "${bindir}" ]; then
+Thanks!
 --=20
-2.43.0
-
+Yoann Congal
+Smile ECS
