@@ -1,165 +1,181 @@
-Received: from DUZPR83CU001.outbound.protection.outlook.com (DUZPR83CU001.outbound.protection.outlook.com [52.101.66.32])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.74306.1797252622454457948
+Received: from PA4PR04CU001.outbound.protection.outlook.com (PA4PR04CU001.outbound.protection.outlook.com [40.107.162.33])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.74309.1797252626360786913
  for <openembedded-core@lists.openembedded.org>;
- Mon, 14 Dec 2026 04:50:22 -0800
+ Mon, 14 Dec 2026 04:50:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=iGroKT+0;
- spf=pass (domain: est.tech, ip: 52.101.66.32, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=cIMbBVkL;
+ spf=pass (domain: est.tech, ip: 40.107.162.33, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GtNxVta0OvHdOrCg+K1rYLWHICSyGQSPyob1CL1OyMcBJ/nOUA30SzUiBNQwQUWwWuw2XeNhdnOk8hxY5ECm/zxferniKGDYwjRI/dKeLuBlC0WOWFT80ogjJpLYhsjZhRVa6J7EW6mwMb7EU+OkG8A2DFjkYWxss29m4y+k6+vp5NptAKIeY/rWphcVvUd2SCH3qvaG433vzB5cXGgMbbc82cq5KRFVEjQVxqmcF3J0OYj5iUhraY8l5N2cTu4kPlbg5SPzqMxUY+KQlPbwbWVHBPbewPrqA+S3mmeYoIt3zNloqTeQo8bjg/4iEFKizUTQXfWJF5LuxBaj1EZGKQ==
+ b=GMIWqy7X1Xyhr/zl/pS1y3fxO7S2jmVauDOihNSfEhu4B2UDRb6Z5Jjv5cn54pEJpo3XlqI54/U2VDphN5qYhVf4BB3mgeu4Rv0/pFErWfLAZjmo1IoHnlo3wcJDcNabkhfFvk44rGuMsXZWoPtzNX37NtEL15wA6mzvhU2af6oMIzXFKxwDuhtZD7/BGPiVvKVtpFc4Hn+NA6arqcoVA9tM4VgHnwak5HMuD+4OeTBTlc5XMGkc1V/wYjirwvSpc7EdaK28SbD7OppxJGgAoTdDH9FEA6I7FwdrBl+C3cnvyuU1F4tLvt8fxKis36RNi54KEAczNJAujDnm0tTZkw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nfMHvoOiWoy6ac1zjLh7Rp9LDzxKI/23BRMVIE+xolM=;
- b=kjhpJsYNg7cOHINhehxVaoXwB+5HHnFmUeOBKnXmWDeFf+NMssUX542lqwT/HanFJFlFkT3ObEtTWqNyUEwx2QE20KXJ205GLJCyeqzH0b2cVVB7k5FNxGywpgh7kAKZ3k+vgKUQaksTFH1nEECp8ZgOBNyfBLplIuODOhiBN6cckPNE/RGje7+6SoWZ53v0+4h8Ym9AfPFMNKwdWM+IlKQTD1K0qUcqpzr1c2oyHQtRvtplXu3bepriUYAYHebuHHuwCLJ7wuBOM5NJP8trQc8fx6Dzv1JRSU5SMWCFfkwAbRwqeEoCm8mqSXKfRcJpxjgmgKn9F73+PY1THGPdDw==
+ bh=tf4w/DGzqCIM21IAIh2nFw6EUv9Gvitd14cYtUywEQ4=;
+ b=rh2nC7b7PFuiJ2iEKnpionQiTOHxCUBFzw1BAQaIymtLryA4pOvsCKnBSYoN9YeM0SWf3JPYsLrOj0Bs+GdicFBnPhIW3NKr3viktkPfem8gLBNp1fZnl739qBfcnx9JHpz126HO/Bd09tDyRdClHf0dMu/MA1djsgd1MB+reLL/Htjk9QoGO+r5wbCFOvBSFMmUq3HA9EYSUNAxiXNDmOduWP+s9dZW0OxZBq4lIjC0varAkX54JLBdYy2XcSa7niW0MjRqi+7AjSbnoSy41qGjRfOlFcjmH+xQGGEOimqgvHhnJDfMx68wX00w+dHeh0Cwod+0F2IOAQOGX5z+Xw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nfMHvoOiWoy6ac1zjLh7Rp9LDzxKI/23BRMVIE+xolM=;
- b=iGroKT+0fiRNmD8IrSgotgDtQbAAC3FPrJUj28IEq0utlhnblnd+ICR4j1manHRgMGPP2Bpj6bW99cyD6jXga+dbVm9HYVdkDkRWmrPzsFSSEjiRvKTUOm/YvdzOJ7J9wdpVxpgstoFFLboFt+GbdfnADh9EkX0aCn77r3i79vmBQ4Cp4U2vgk2MCN6nJCQ2Ljbp7+lpzVIVzx4jfF8OMekp2Vx7EyZm/ygDx8Cgp2tMo8zp0HFeUCM3zDqUZ6yKPNmNazLjI4bZVEhhG9afmfUb3YhONoDDHng0OPnH8INLRCitg0s8O5deZZw9eOSo9tCGd3QHCfZMOhOniEujlQ==
+ bh=tf4w/DGzqCIM21IAIh2nFw6EUv9Gvitd14cYtUywEQ4=;
+ b=cIMbBVkL26zEprqOPa/taiL/C6nIFqKzyq9lzEGU2KoN/s0AmIMK4Ze4E4o1UArmYjA0DLn8nbzQ8DA762mSLF8WtihiaxRJ12xPoMmdXnPiZA2YZIT3pbmlPaZum48x30VMsUM5wLsgswndjHi+D6J3YnqAA2ovsvk3baBy3DFyYUtKlPhKlW++IiyjuAs+vPjkIfjyvY/IrGm2Cy4OIUKXeRDPlRKDFaPaqAM8kH5/vgkeodilNTSys4DZ3g8gpHT6Y34VQadeMC5qBDoS4V7G8x5kZSm1mVKixoEr63LO69IEUROKlT3iV61ZTOdwvYxHgYhxipNH3tI7eo3Ibg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by PA1P189MB3626.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 14 Dec 2026
- 12:50:18 +0000
+ by AM8P189MB3143.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 14 Dec 2026
+ 12:50:22 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 12:50:17 +0000
+ 12:50:22 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
 CC: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-Subject: [PATCH 05/29] ruby: drop 0002-Obey-LDFLAGS-for-the-link-of-libruby.patch
-Date: Mon, 14 Dec 2026 13:48:55 +0100
-Message-ID: <20261214124919.96271-6-jaipaul.cheernam@est.tech>
+Subject: [PATCH 10/29] make: drop getloadavg.m4 AIX patch
+Date: Mon, 14 Dec 2026 13:49:00 +0100
+Message-ID: <20261214124919.96271-11-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261214124919.96271-1-jaipaul.cheernam@est.tech>
 References: <20261214124919.96271-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: LO4P265CA0042.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2ac::7) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: LO6P123CA0010.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:338::14) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|PA1P189MB3626:EE_
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|AM8P189MB3143:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 917b6a47-2f7b-4d03-8a50-99f134f987ed
-request-id: 390d2357-e8f5-4648-fdeb-08df59e0b44d
-X-MS-Office365-Filtering-Correlation-Id: 390d2357-e8f5-4648-fdeb-08df59e0b44d
+client-request-id: 3028c46e-9999-401a-aee3-1de7d8646643
+request-id: dcce12a8-69fe-493e-1703-08df59e0bcdf
+X-MS-Office365-Filtering-Correlation-Id: dcce12a8-69fe-493e-1703-08df59e0bcdf
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|11063799006|56012099006|18002099003|22082099003|12006099003|6133799003|10067099003|261022075727099003|261022105027099003|261021123027099003|261026140227099003|261021121427099003|261026121527099003|261009223027099003|261028144727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: gbDpAZEMn7b0iuK2///ec1h5b6AZ7sy9vUEIoxV/VG3pnZInGjI6tAXtrxtPJq/M2IYTWEkIvXKeb+rcyrRA/tX5W/+fG+Vs0GnlllvAKK+KdbGmZeDvVbAc9HCCPRbheg55/loclQcKmC7QtskJc5A2EJs1SfoQUmszrnLQrslbxbwPX0s26ZyzAPP1oqJSaDet61gWzARzGOJPfw7suQJHrn6m8Mb3WNdJ90EKdwy04nK3qY71RTmKFzZqQn2+buBp4oT97TimpBwNGc6QaGBP2PaPWPURxCsy1NLET/uxpG+bHhulxdBxXXeRAE2xhSoY9mc51lNuSM6hWbmRD1rMYTYNydzuBvvNO4eIDqXJsfgGWr0LV2EVDCupQV+5Bcc6quPIwV2l0cIpcYPyI/RmprIoGo6zCurtOqEJ1LRRAORgrkg4Rt3jol7NuErnagIQ2TpbisJtW4GEnpjjRo5tSHNJid88EpY8WCPFHazfBV52v9OaGLmmEr+/3t4BR2HhZYeFxbA5srmD0glMMA79wgrwWGQksK1vZNjVhcuTVnfGZRjC7MlAYRyUUhU1T8ytQ58yWrCjYBxWQZDLRgT81seFokR4bQre0AO2irjpGOMjAoXaZ2/AOO9WktjE
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(56012099006)(18002099003)(22082099003)(12006099003)(6133799003)(10067099003)(261022075727099003)(261022105027099003)(261021123027099003)(261026140227099003)(261021121427099003)(261026121527099003)(261009223027099003)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|11063799006|261009223027099003|6133799003|22082099003|18002099003|260925021311599003|260925021911599003|260925022911599003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: wkdgu9XGxV3eufoC94xt/H9CWbopL6rF4oQ7KJ0EXIV2qDCEjElT/6NV1pS3IwHYwBPNsK3PMPkc2XJZ6++Yw4h9+t+6NaistMZB2JI+2LSEcmpbhyiJKDfCBPLh7KytZTBx4k61bXKd0ts5UoKF8fY2gsNX350EZzuJfHZlfXf4ztPw8m4Wm4mgd8vzOEDQnu6BXx2O/S+LQaXlWpUQftBP5eFyLwpHFq9tszbR9NkLHb7l/55cRBVEQXepGDPorgOjRPiON4dTohC61wxcfHCajSrBI1zpuvmka2zRpfjQ9RIYMsS97tkE/Uu9N9floVsBHLMPSKrwioSVpo/FhBWPQoqNArqMpVixsrLz/3Y2vWYGuYVeIJGZm/hwfH1zfZfxULsoJ2gtbMEl7JyxwdwrVAZBzpQ5eWz4P1lH/f6TSDeuCD+0XRlW+90cOot0xR31sHx8K08IwMCPwQo8F3SuDa2/zFUN6Wd95x3yc63Rn+MM6rjwFWHKhTYQE2P2UCsWglYlQW3T9pw8ETl+6Yd1nBF2mueb4wDiDeqvQ3tCpuswU+t5xtSSSBcp8fCqosmAX+TOuuCT0qHTSGm52s0uTlXZ0Lqv2f41o/V851XlPhWFcZe6v+vMJkuNAYQJ
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(261009223027099003)(6133799003)(22082099003)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?PA83o1c9eTLNsJLp2zCUESE97fZk8xS3JgKp6UiiAutfxAqOx84/Jg3Han1R?=
- =?us-ascii?Q?mdoiritdMSt3Q7zPemKY99ImfuNS4A9FPQEWgPauioqA2xBflyFxDKWOTrPW?=
- =?us-ascii?Q?aseOPq31RRei7KlXFXDmG+voE821n/DFAFZhvOLxkNsJHnVE9b9fzN1OAvNl?=
- =?us-ascii?Q?qYTnrsDJhETxdCrXl4ZCPecGyvYD7MoQKT/XoK92vMS4IDa8MXPor22ueoFA?=
- =?us-ascii?Q?ekzSCipSZF73XMWzPD36zSux4aed3uumuWzYZqq46zg8JaWdjb+nJqt5eGqp?=
- =?us-ascii?Q?8BphrJMr3qmB/C24NLOxhRP22Cr/KejyxBZYPK6xkJBkYd41WyIseKZ4xLbM?=
- =?us-ascii?Q?7vAKMBUusBxQ47b6TYfUOiEj8mQS1cq/MEZ9ePtWGgBCjgzs8TXAtmzOMUxM?=
- =?us-ascii?Q?tWSKF+YN5af0lvLcJlLkGDXeTnQJfbggzg0rOrnTCH5VhISzETatCXRlyyOc?=
- =?us-ascii?Q?M+WAq6DC1zyl6YwFWBID9wH8eMKYiBefKeELsX1ZjersSnYO91BUgdWpqKyQ?=
- =?us-ascii?Q?knmU1Zj1O/rY1D2P3NxCsgQ0JdFgzufv9zfuRioZqNVWCVBI2Ln+Cddd++iq?=
- =?us-ascii?Q?Yd5Gh9K5/ozLETzrxZVZcmYTJbjrtJH4qHd0sbzzIi1amX7p2gt5zRJj+8D3?=
- =?us-ascii?Q?vBZuMfNHka/LQNSwfu+HgpMYymvxt8qyT+crhsnI0u/FK95hMGRR/k1WnaT+?=
- =?us-ascii?Q?EXGs+D7uG3whU22tq/OTYr9c5dHlYFJbxQLzSVcT29BgUBqFhrpKQTKBldD4?=
- =?us-ascii?Q?01+nsWlLuqp4ISuE/CiHgtHXGzT36UDnUL5Fe61hjDN+3hMdrxfm7Ywm3v1W?=
- =?us-ascii?Q?f+KAfDq6brmgNGUZeOfOak4NnwRoxypzRVahmQhIiY5jfXCcNGqbNG4KaFzX?=
- =?us-ascii?Q?Tojq81a+O4DEe+a+Y0ajF/hJbjB50ICCaBBXMJqLJSlkpxF3906jFhOpMteN?=
- =?us-ascii?Q?touYFoh2nShurJ/snLz2SbpuZGIfw1VYj0gMMqqM1B3ceVh/4DtQhriY7div?=
- =?us-ascii?Q?RFCupz53zFs97N7s59b4DMDzJPvJEyGbjxM8Uj6mhuNVOkuqZQEVbWqblYL6?=
- =?us-ascii?Q?8b9rZ1lwJSQ7e4XJqm5iP4bJ7EX17jZJSmDyCe+HsgLQ7ofb1++YwbsPhtvM?=
- =?us-ascii?Q?BR+8cbnU8dlKO0OubFKA7LDwlbh14iqVGWpDiK/RhW5d4wHPt7hCydj3AYFV?=
- =?us-ascii?Q?/uzI4w3duTv+g8Ret/J2youL0IMLzkUp1nOBTAqux//ZOuZDtuTOSD+HuJpR?=
- =?us-ascii?Q?lmg4ZHJfAbvFI0s2kyP0inwmVzV8MYunVotV4TSH1waKPAt8ckzTzClfaEAi?=
- =?us-ascii?Q?jXlHpgxbk8TI8Ea6du//gtZWYWuFzFXofJxKdlo/ZdxkXLcOYNzOCgVI1LDs?=
- =?us-ascii?Q?V5z2UbXHmfLDCD48WqPN6JamrXkhbIfFcTyHpdCayTGBH8Fvyw4nuqpB7rHo?=
- =?us-ascii?Q?j7cbyiSxoVh9So/aZuGI3KIB1bOyof4sfyPG+uslMQe0Wn7uyB6P8FhlQ0IY?=
- =?us-ascii?Q?22yba8jw+DOcjKg5tfAOjXmfcfowFDgW8BfQcAdx07ToWxolB015K258XwEd?=
- =?us-ascii?Q?mID2njVZoqL7sFkVt69YZPVSpZG5lKo13wZrTRdIkNIKyfiP5M3AGtuesEjo?=
- =?us-ascii?Q?Zh1qaoAR5fraaCPFLicEzNJVC3/dn4xaxt4PLtA171rh/QSL2m/MEiG0lPws?=
- =?us-ascii?Q?lFrbm+6oZEzFSe4uNnQj6njJElPW1btlprLgQArwono4p2GHqMisDP0a89Qr?=
- =?us-ascii?Q?e8bw+h76xA=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?2HjYfte1c7IGa3sYGYWuuduhUHAIqHBt6KdhuHydPAaxL04zTPeZB7yxwzV0?=
+ =?us-ascii?Q?kV7Fj54OV8QKgPH7CWtad4VWDE4M0KYSoCxUtuhNoQ3q5+bBNZsZZAOccjfC?=
+ =?us-ascii?Q?Hb2cNmtJAAaQ6OQC/QcaQD5c1TX4gvk6HGF7lOHsiWYVAMgL48XvjIuFDnkh?=
+ =?us-ascii?Q?WtuvLPJBYspg0pxINI2ZYWaXDgKCgRGqn0FwghcJlnspkXIFCXlT+AvdZNXq?=
+ =?us-ascii?Q?oFfr8X3LrSI/vR0HwPkwBj2P76EJDpU8lZT6XuWkx0hoPti8+P3vvOvt++2W?=
+ =?us-ascii?Q?677h0imK81moaWrcBAIj0OGmoJ9kj0OynxDiJT3sZWn0eQCg8j7WxNzMrL8y?=
+ =?us-ascii?Q?8jqk3CXoG/LpjMghDD5UvoJ4Ue8SF8KXafS+WrbSNUWqtmsY2WNLKJF3IQYV?=
+ =?us-ascii?Q?LqJUDQUkVU8/lGYYL1Xz5gGBNbjad3K2kg5YJtspkc/PmqwWjNVr0feCqrP/?=
+ =?us-ascii?Q?4hYAOuILMkpy3M+7fkzm3bjYDtBkjWIMaWYcFwjdNX9tpOumdbKkSVBQXdUQ?=
+ =?us-ascii?Q?EszVmbj/bV/vSOCQedZ8vQ+VT0+yQezxoTEsS/0DT9h0Sc6DDifDbL8ME7C3?=
+ =?us-ascii?Q?A6bBZZVBr1Z7JMQh5NqrRbK0zToJNfe36R6wiAyGz6maoglxkBUwbkGu1GqI?=
+ =?us-ascii?Q?BcsIWm8uUon4UR9eozfCry6pu8ftRbCD9EXdwlBDriSBtS1Iv63P/BwhGTA0?=
+ =?us-ascii?Q?OCUEGjJEGA+/dzpzQYxmdlFd74wND48mX+koHAtTjlBvHhgP/Ir12p8DguY9?=
+ =?us-ascii?Q?K5I+BtWuEQH65Ty2xmb2FrGbFtAoORMq+bHPlP+PO5qNMUefvuIxwrCTqpSe?=
+ =?us-ascii?Q?5pPCQzQTX9AfcAPOBmwKW6LoSfyLiTOEZpZUSL7xzFzGGP4aqEXlKM7NQ4ZN?=
+ =?us-ascii?Q?DiOC42lEtME0T2qCdk4c4Eu4zeRFbpFVgTnmvbPY30Isv6RLUZ854sYhXywB?=
+ =?us-ascii?Q?jrUCCih5woDL2Ifp8hoD5fI4pskcutFqqysP+A/BoXKLInOsDvjQJKVmnOe6?=
+ =?us-ascii?Q?YbKkPjqkXeovgZSj1kaC9bv8vPtiG3A/ty/0zJMC+UGnLvETm1fIOVajYmhm?=
+ =?us-ascii?Q?7Fzl6rVMRcIL+gz9zjWtpbZvj1MLb1GxP4xOzU8QSPQwGD1qDtLPI/A2Ke1P?=
+ =?us-ascii?Q?KlNMFcFhzju69aa8CwjcVypIjM2cA3oupik3qjpohSqkz0IB8n9lwIxsTcIg?=
+ =?us-ascii?Q?h8AgHEIgZz8EZIMgOE91uqtjRTGfTZNAKRsOUkASIrIIG64OwVjvyPw7KR+o?=
+ =?us-ascii?Q?xpC/UTw3DXu9psRjgL5zVarYXUcWIjp5mILp7IzijlL0QLRSPIUl9qS07ov0?=
+ =?us-ascii?Q?pXIceIrNGZmguGfy+ySpfDds6ZV2UmxLxBe5C1dweZUxf4GVG6aelRbxEplT?=
+ =?us-ascii?Q?MOF20QfgO6jtNiOBCZeOXU9w75QtwJhjpGO0Kpmgqjpq+lWT+p/Ci/G/HtMo?=
+ =?us-ascii?Q?jnrL1BL1lZtCR8vVMvkZp+xf/KGBA6TUeto/DVBs2yyscO8Y6i56grz6iI5C?=
+ =?us-ascii?Q?llXF8cMZBrk+r8e56GIAaVfIcIMOJaf0wKoXrB/gwVumb4e4nei2nC38jDIf?=
+ =?us-ascii?Q?bRzE3wvSsR7DH5cCt3wN+cAgdlFbO3FlSnjTJewFtHVbZn7ieftxrE5joqps?=
+ =?us-ascii?Q?R1LLFbkX6Q2fKO+znvntmBqc+KBeecBspylML2kt8u5OfikLfVGe2MYN1hjS?=
+ =?us-ascii?Q?aPZKVC1TKmXXFsV6hSiA03YGdpPaRRqizgR2KNhdCLSRkJtp+0wRg3owneM0?=
+ =?us-ascii?Q?YTMH36oWfA=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 390d2357-e8f5-4648-fdeb-08df59e0b44d
+X-MS-Exchange-CrossTenant-Network-Message-Id: dcce12a8-69fe-493e-1703-08df59e0bcdf
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:49:34.4211
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 12:49:48.8568
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1P6BB8ds9P2j7LZ0HGWmZ51SEqRZj3KRb4K/AR8FVBDv0AZ+rjOd80M+OVJOvcd5rgz0LZdsSUPWleI14fe5mRdeT5iEVpdYkc1g8v7wUSI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1P189MB3626
+X-MS-Exchange-CrossTenant-UserPrincipalName: k0Ju8q9NOmRAN796jhA2GTtKbyRCmQKywBkLJK7peZG7MlfTIYrfiJwH651ouAweRzTweOqj8N1OHUk/N2Q9ACEx4talcnqv2FslND5i+Js=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8P189MB3143
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 12:50:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252770
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 12:50:33 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252773
 Content-Type: text/plain; charset="utf-8"
 
-ruby 2.4.0, configure defaults DLDFLAGS to LDFLAGS [1], so
-libruby is already linked with LDFLAGS.
+gnulib fixed the same cross-compile issue [1], and make 4.4.1 ships
+that getloadavg.m4: -L/usr/local/lib is only added when not
+cross-compiling.
 
-[1] https://github.com/ruby/ruby/commit/5caaef7ad9b384969a037284272645939ec=
-3c9c6
+[1] https://git.savannah.gnu.org/cgit/gnulib.git/commit/?id=3Dd279bc6d9f932=
+3e19ad8c32b6d12ff96dfb0f5ba
 
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- ...Obey-LDFLAGS-for-the-link-of-libruby.patch | 24 -------------------
- meta/recipes-devtools/ruby/ruby_4.0.10.bb     |  1 -
- 2 files changed, 25 deletions(-)
- delete mode 100644 meta/recipes-devtools/ruby/ruby/0002-Obey-LDFLAGS-for-t=
-he-link-of-libruby.patch
+ ...m4-restrict-AIX-specific-test-on-AIX.patch | 38 -------------------
+ meta/recipes-devtools/make/make_4.4.1.bb      |  1 -
+ 2 files changed, 39 deletions(-)
+ delete mode 100644 meta/recipes-devtools/make/make/0001-m4-getloadavg.m4-r=
+estrict-AIX-specific-test-on-AIX.patch
 
-diff --git a/meta/recipes-devtools/ruby/ruby/0002-Obey-LDFLAGS-for-the-link=
--of-libruby.patch b/meta/recipes-devtools/ruby/ruby/0002-Obey-LDFLAGS-for-t=
-he-link-of-libruby.patch
+diff --git a/meta/recipes-devtools/make/make/0001-m4-getloadavg.m4-restrict=
+-AIX-specific-test-on-AIX.patch b/meta/recipes-devtools/make/make/0001-m4-g=
+etloadavg.m4-restrict-AIX-specific-test-on-AIX.patch
 deleted file mode 100644
-index d76a31cdec4..00000000000
---- a/meta/recipes-devtools/ruby/ruby/0002-Obey-LDFLAGS-for-the-link-of-lib=
-ruby.patch
+index 096bcfdf780..00000000000
+--- a/meta/recipes-devtools/make/make/0001-m4-getloadavg.m4-restrict-AIX-sp=
+ecific-test-on-AIX.patch
 +++ /dev/null
-@@ -1,24 +0,0 @@
--From 1093a46b7a4b9e7981921ead5818bccd03e05830 Mon Sep 17 00:00:00 2001
--From: Christopher Larson <chris_larson@mentor.com>
--Date: Thu, 5 May 2016 10:59:07 -0700
--Subject: [PATCH] Obey LDFLAGS for the link of libruby
+@@ -1,38 +0,0 @@
+-From 8309601775d9442416329a77f7dcfd8aa799e9a6 Mon Sep 17 00:00:00 2001
+-From: Jens Rehsack <sno@netbsd.org>
+-Date: Fri, 21 Feb 2020 17:39:56 +0100
+-Subject: [PATCH 1/2] m4/getloadavg.m4: restrict AIX specific test on AIX
 -
--Signed-off-by: Christopher Larson <chris_larson@mentor.com>
--Upstream-Status: Pending
+-When cross compiling for a system without getloadavg, do not try add
+-additional linker paths unless it's absolutely necessary.
+-
+-Signed-off-by: Jens Rehsack <sno@netbsd.org>
 ----
-- template/Makefile.in | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
+-Upstream-Status: Pending
+- m4/getloadavg.m4 | 3 +++
+- 1 file changed, 3 insertions(+)
 -
--diff --git a/template/Makefile.in b/template/Makefile.in
--index 443c394..5f706db 100644
----- a/template/Makefile.in
--+++ b/template/Makefile.in
--@@ -129,7 +129,7 @@ ENABLE_SHARED =3D @ENABLE_SHARED@
-- LDSHARED =3D @LIBRUBY_LDSHARED@
-- DLDSHARED =3D @DLDSHARED@
-- XDLDFLAGS =3D @DLDFLAGS@
---DLDFLAGS =3D @LIBRUBY_DLDFLAGS@ $(XLDFLAGS) $(ARCH_FLAG)
--+DLDFLAGS =3D @LIBRUBY_DLDFLAGS@ @LDFLAGS@ $(XLDFLAGS) $(ARCH_FLAG)
-- SOLIBS =3D @SOLIBS@
-- ENABLE_DEBUG_ENV =3D @ENABLE_DEBUG_ENV@
-- MAINLIBS =3D @MAINLIBS@
-diff --git a/meta/recipes-devtools/ruby/ruby_4.0.10.bb b/meta/recipes-devto=
-ols/ruby/ruby_4.0.10.bb
-index 3151cbbccf9..02e5c0ef568 100644
---- a/meta/recipes-devtools/ruby/ruby_4.0.10.bb
-+++ b/meta/recipes-devtools/ruby/ruby_4.0.10.bb
-@@ -20,7 +20,6 @@ DEPENDS:append:class-nativesdk =3D " ruby-native"
- SHRT_VER =3D "${@oe.utils.trim_version("${PV}", 2)}"
- SRC_URI =3D "http://cache.ruby-lang.org/pub/ruby/${SHRT_VER}/ruby-${PV}.ta=
-r.gz \
-            file://0001-extmk-fix-cross-compilation-of-external-gems.patch =
-\
--           file://0002-Obey-LDFLAGS-for-the-link-of-libruby.patch \
-            file://run-ptest \
-            file://0003-rdoc-build-reproducible-documentation.patch \
-            file://0004-lib-mkmf.rb-sort-list-of-object-files-in-generated-=
-M.patch \
+-diff --git a/m4/getloadavg.m4 b/m4/getloadavg.m4
+-index 3bd2a14..696c5de 100644
+---- a/m4/getloadavg.m4
+-+++ b/m4/getloadavg.m4
+-@@ -42,6 +42,8 @@ AC_CHECK_FUNC([getloadavg], [],
+-    fi
+-=20
+-    if test $gl_func_getloadavg_done =3D no; then
+-+     AS_CASE([$host_os],
+-+             [aix*], [
+-      # There is a commonly available library for RS/6000 AIX.
+-      # Since it is not a standard part of AIX, it might be installed loca=
+lly.
+-      gl_getloadavg_LIBS=3D$LIBS
+-@@ -49,6 +51,7 @@ AC_CHECK_FUNC([getloadavg], [],
+-      AC_CHECK_LIB([getloadavg], [getloadavg],
+-                   [LIBS=3D"-lgetloadavg $LIBS" gl_func_getloadavg_done=3D=
+yes],
+-                   [LIBS=3D$gl_getloadavg_LIBS])
+-+       ], [:])
+-    fi
+-=20
+-    # Set up the replacement function if necessary.
+---=20
+-2.17.1
+-
+diff --git a/meta/recipes-devtools/make/make_4.4.1.bb b/meta/recipes-devtoo=
+ls/make/make_4.4.1.bb
+index 0879b3baa92..ce6ab4a2f86 100644
+--- a/meta/recipes-devtools/make/make_4.4.1.bb
++++ b/meta/recipes-devtools/make/make_4.4.1.bb
+@@ -3,7 +3,6 @@ LIC_FILES_CHKSUM =3D "file://COPYING;md5=3Dc678957b0c8e964a=
+a6c70fd77641a71e"
+ require make.inc
+=20
+ SRC_URI +=3D " \
+-           file://0001-m4-getloadavg.m4-restrict-AIX-specific-test-on-AIX.=
+patch \
+            file://0001-Fix-signatures-for-getenv-getopt.patch \
+            "
+=20
