@@ -1,108 +1,88 @@
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.64541.1797203842035220009
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.67873.1797219071036936253
  for <openembedded-core@lists.openembedded.org>;
- Sun, 13 Dec 2026 15:17:25 -0800
+ Sun, 13 Dec 2026 19:31:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=bHuT2WpW;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.225, mailfrom: fm-256628-202612132317245be0b709490002072d-wkfi34@rts-flowmailer.siemens.com)
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 202612132317245be0b709490002072d
-        for <openembedded-core@lists.openembedded.org>;
-        Mon, 14 Dec 2026 00:17:24 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=peter.marko@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=20gs/zadmwtuy4eQcbwi9NjCHVuv/urw4Spa+Nw0unU=;
- b=bHuT2WpWLs9u1C4CRtWDxhAILw6VUT2zbgUMzUGMkmPVBa4ut2Xq8zykH62mIo902LXwhv
- Xkc9OVeAjJYmsOOAsI/quRnnBhshXBkLeQO1JLABfyS/53JV8jgJZFlIFon0o0S1bzSVibiM
- eI+J2HtqJvEykJu+tRU1xlyzsWHKxxBqs+8xinXRzj2AGmoms+XelG1I7O/KjIIOnkQHN8eY
- iqHae2yg1IJWT0C/a6GlAAVW0SwapQTG2OyvrTeCcLWaPzxN3LCRZbkrMehaxcNYwchC3p6S
- NmsXgfST6RsH8XiCAFLoHovuFymAnkCyS41hd1NX7vJXDf/DERWGbgRA==;
-From: Peter Marko <peter.marko@siemens.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [scarthgap][PATCH] perl: patch CVE-2026-148636
-Date: Mon, 14 Dec 2026 00:16:52 +0100
-Message-ID: <20261213231652.1570813-1-peter.marko@siemens.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mk6qp+LT;
+ spf=pass (domain: gmail.com, ip: 209.85.210.173, mailfrom: ericyunlinchiang@gmail.com)
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so1836872b3a.3
+        for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 19:31:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797219070; x=1797823870; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zuLStU8C0xyGH6BLZH0SzHRwhITV7MJrVfWJlsR0FlE=;
+        b=mk6qp+LTxlI+8ZKTCIfZGgUZWivQn94RnJ0Cb4IFpAF5hgdsfjddCXY9krPCqIXroy
+         UmHFPYhXyY6t+fvBrXFou1Q1uHxZL9EshlJmuYQGm5dQvf0Ztjm6eTTUlmNryUOCEoej
+         pjIiMmSBJ7DfLQ68UIMIyD8sqzva43ADF1O/Yhu+Wfl93m1JgMnllxGKKHE9HYhkwJit
+         rE/MwZ95ByWkQ19sK0lkd4WkkkcY/vvD+7tr//uq0sP5ftIGIyb65YA3y3RsEpzpGG1R
+         T+Q4k79tba6oURtHj2FVvlqnYg7tDaid65wH1W2NC0OccRcn28wHVmpRAcClcWKQulzc
+         EaLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797219070; x=1797823870;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zuLStU8C0xyGH6BLZH0SzHRwhITV7MJrVfWJlsR0FlE=;
+        b=GqVtdNkjtwQuF3ngVBhVpE0UNPBDhKHGoc0dt9w10oOzxE6cszUFoKA7gAC8exWSTJ
+         hsFDUr1U8THvkfvb47/wvndYOzqP20WTFXkCR0d1IszbsMvw2zOFMZqs79rsekduPmsJ
+         cNIQSXacLiG4YY6PDhb7JK4TMh9Q5fR0F4HavRei0bfwUS2jcEZWouZTLIEdFIW3+D24
+         AefCsUUL4dw712FC0t+fRg/9kW9qnEAdDa9Wc4meKZVqtA3lLG+svQpXPKU+atQN9tnm
+         96ACY4iJYRl+ouhKWVpZl5afMl9rRB0Xf8b3TUKMndLZtTPL3w7lFAIcoSqrUtA0h3xT
+         1kCg==
+X-Gm-Message-State: AB4q+uFK3zDuO6MoDTsDSWzm013jyUzhNIhsPZc/JsBPqnENc9Hdb3uy
+	1A1HWlZOQt3vu500wOH1cMgincnLfAKyRf9mO6sBVsJtjbty0fw3Pd7I
+X-Gm-Gg: AZFdTZdxxWVrwvT0p/jnyEs7ohRT4tONkBpWnhDYFAFGxtgJWChsANgr52WfEDQ57hg
+	cJImXO1CnlaD1/dTEyY0WWFu9bbWnHu5yO6hHxNNCXNucMk3hTjsAS7FHamrlxGg8BlDy1P2VTP
+	mK0Qiz2StLcdhQ2b7DoW4mo9RUnOyEQ8fUat3XWVeJDD2eXOKCvdNuSz0mmgS+uJKwOgnXTJngh
+	URwj70XImdpEJ85kEgQksWw04hGf4R2sRrIMiQudypHeiqsO9rROxaothDoS0ut/JnL1QY9Y2TK
+	xjL0xHe8TiHKHcmtBPfAMMNTYg6nTo1nqBro14wv0DyCJIu0Ci0A0+NiYUad3CBxc4z33Hm0soc
+	uJwnzZFHSdFDSa+iAmZ0cYToe0lfWbjwS9QySBpHD3mQTpmr8Dwqx9Y7OguZQl9w2Mb/8h31sDb
+	2kWzp8GUZlf5O9g4DMbV0g89By92oOl/R9/qPU6KqlqwAquVm8vuEIm69NWmCUZFIAroImKwkif
+	Pb0AM1c1WyjYWANIe7sONBqEAWfgeCmXbDdckolDSA1V7VorJDU5+bX5f1R8RP5FZuqLoarNH+/
+	zZbI98oxfm7/N+2uaifGJ20JZRv40wPlUM6j9HmL1lbO2Uo/RI9o0AFfGQFMITiF2pR0ta1TWNL
+	+phr03/QB26A=
+X-Received: by 2002:a05:6a00:4f91:b0:892:e080:4edb with SMTP id d2e1a72fcca58-8e9eaac264dmr3286616b3a.60.1797219070331;
+        Sun, 13 Dec 2026 19:31:10 -0800 (PST)
+Return-Path: <ericyunlinchiang@gmail.com>
+Received: from localhost.localdomain (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea448b2a6fsm2222850b3a.19.2026.12.13.19.31.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 19:31:09 -0800 (PST)
+Sender: Eric Yun Lin Chiang <ericchiangq@gmail.com>
+From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+To: ankur.tyagi85@gmail.com
+Cc: openembedded-core@lists.openembedded.org
+Subject: Re: [OE-core][PATCH 6/6] drobear: upgrade 2026.94 -> 2026.95
+Date: Mon, 14 Dec 2026 11:30:33 +0800
+Message-ID: <20261214033033.1351070-1-ericyunlinchiang@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212121135.416772-6-ankur.tyagi85@gmail.com>
+References: <20261212121135.416772-1-ankur.tyagi85@gmail.com> <20261212121135.416772-6-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 13 Dec 2026 23:17:32 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252733
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 14 Dec 2026 03:31:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252734
 Content-Type: text/plain; charset="utf-8"
 
-From: Peter Marko <peter.marko@siemens.com>
+Hi Ankur,
 
-Pick patch from YAML-Tiny, which got to perl in [1].
-We don't want to pick the whole update, only CVE fix.
+FYI, 2026.95 includes the upstream fix for CVE-2026-146431. From the
+2026.95 entry in Dropbear's CHANGES [1]:
 
-Bote that this CVE is tracked as CVE-2026-147192 in YAML-Tiny and as
-CVE-2026-148636 in Perl.
-Problem description is the same.
-CVE-2026-148636 references also CPAN-Meta-YAML<0.021 as CVE, which
-points to [2] which points to [3] with CVE-2026-147192.
+  "Security: Fix network-visible timing variation in ecdsa signing that
+  could expose private keys."
+  [...]
+  "Tracked as CVE-2026-146431"
 
-[1] https://github.com/Perl/perl5/commit/98aa60e8324f81895d49f27dbddc626437aeeb36a
-[2] https://metacpan.org/release/ETHER/CPAN-Meta-YAML-0.021/changes
-[3] https://metacpan.org/release/ETHER/YAML-Tiny-1.77/changes
+It might be worth naming the CVE in the commit message (and fixing the
+"drobear" typo in the subject), which would also help if the fix is
+considered for the stable branches.
 
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
----
- .../perl/files/CVE-2026-148636.patch          | 34 +++++++++++++++++++
- meta/recipes-devtools/perl/perl_5.38.4.bb     |  1 +
- 2 files changed, 35 insertions(+)
- create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-148636.patch
+[1] https://matt.ucc.asn.au/dropbear/CHANGES
 
-diff --git a/meta/recipes-devtools/perl/files/CVE-2026-148636.patch b/meta/recipes-devtools/perl/files/CVE-2026-148636.patch
-new file mode 100644
-index 00000000000..8e43e3d69d6
---- /dev/null
-+++ b/meta/recipes-devtools/perl/files/CVE-2026-148636.patch
-@@ -0,0 +1,34 @@
-+From 625bd31b27159f9b56eaf4d106ec47f6ea76b128 Mon Sep 17 00:00:00 2001
-+From: Karen Etheridge <ether@cpan.org>
-+Date: Tue, 8 Dec 2026 11:52:48 -0700
-+Subject: [PATCH] fix substitution regex for efficiency (CVE-2026-147192)
-+
-+loading a line with a long interior run of whitespace
-+takes quadratic time
-+
-+A simple PoC:
-+
-+perl -MYAML::Tiny -MTime::HiRes=time -E 'for my $n (20000, 40000,
-+100000) { my $t = time; YAML::Tiny->read_string("---\nk: x" . (" " x $n)
-+. "y\n"); printf "%d spaces: %.2f s\n", $n, time - $t }'
-+
-+CVE: CVE-2026-148636
-+Upstream-Status: Backport [https://github.com/Perl-Toolchain-Gang/YAML-Tiny/commit/625bd31b27159f9b56eaf4d106ec47f6ea76b128]
-+Signed-off-by: Peter Marko <peter.marko@siemens.com>
-+---
-+ cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm b/cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm
-+index 13d46efadb..a8228c9dc5 100644
-+--- a/cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm
-++++ b/cpan/CPAN-Meta-YAML/lib/CPAN/Meta/YAML.pm
-+@@ -327,7 +327,7 @@ sub _load_scalar {
-+     my ($self, $string, $indent, $lines) = @_;
-+ 
-+     # Trim trailing whitespace
-+-    $string =~ s/\s*\z//;
-++    $string =~ s/\s+\z//;
-+ 
-+     # Explitic null/undef
-+     return undef if $string eq '~';
-diff --git a/meta/recipes-devtools/perl/perl_5.38.4.bb b/meta/recipes-devtools/perl/perl_5.38.4.bb
-index 59df6f7b285..98518ee6264 100644
---- a/meta/recipes-devtools/perl/perl_5.38.4.bb
-+++ b/meta/recipes-devtools/perl/perl_5.38.4.bb
-@@ -29,6 +29,7 @@ SRC_URI = "https://www.cpan.org/src/5.0/perl-${PV}.tar.gz;name=perl \
-            file://CVE-2026-15534_p2.patch \
-            file://CVE-2026-82560_p1.patch \
-            file://CVE-2026-82560_p2.patch \
-+           file://CVE-2026-148636.patch \
-            "
- SRC_URI:append:class-native = " \
-            file://perl-configpm-switch.patch \
+Thanks,
+Eric Chiang
