@@ -1,171 +1,176 @@
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2277.1797359101093585467
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2502.1797359855055775146
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 10:25:01 -0800
+ Tue, 15 Dec 2026 10:37:35 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=hLaFrRKX;
- spf=pass (domain: gmail.com, ip: 209.85.160.173, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-560292028e5so7732301cf.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 10:25:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797359100; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PMMLJIoN79KYSrDXuP54MmLncyDqFuuTV36KPmLP5z7CQUOTqeDhwNch7qpM36iKzB
-         yzp/WphIGxxiHKoR0/TiuF1vrbnVHPe4WvVwbbvxvffUxf5ALxohd/gMuXdN3oWbDE7j
-         /2RSqjsDpkvy9FkVN2UshVMzhprXe2+toA2wMiPNRHUPXyD8q+yHn8P2euD0HnAqXqzg
-         q4CMGRQta7aoXjT1HhMrodOiuYTcJbZ0iJY70GY/8OnzhsBqumzJ/uay07GxE3Z69Q4Q
-         I3oNUcbsFXZS6dpEMbOft1RuU0k0JUCpqGBi9k8ZvE3xrRQc5jXztXwISu90cP65WHAQ
-         pU1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=AlClIvNadSV8cbpkWoH7sxZ99vLxI+scZmBwQa0kiPY=;
-        fh=cd5F8yb5LRyfjqYMiywqittpSOP0dA8j82gsNb7/kDo=;
-        b=WfIR4oGnYbdxuKglwOb3krfFzXOUPo85QbhSiVzkCXg3+xkKHl4jwhPnTwCIYKCz2h
-         IOjjLlogxaY1m7eRGbMqTNDkgogpkgxotRmeienvxxkTcJF3TJyovzaG8Zgw4fpreaT0
-         yJ68CgI/3Nrwi5/PNuyQUUrYl0dfNQJySwilcSm+nQkuYvtSTkgTU2d31uqBP6qZEFoy
-         YVCOKc/ncRkp3f7fiFUgvkeBw1I1jUpGKTprbsVK8mvBVfO3z+NsbFEdOxEX4hUxv4Dn
-         qP3TpvFpytX5VlWpcxExfSon86rBybLByHhZb0mcJbTADwLSDA9UIoXhYJ2P/onBUNp8
-         6hsg==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Vt2mytPh;
+ spf=pass (domain: gmail.com, ip: 74.125.82.47, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso1454395c88.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 10:37:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797359100; x=1797963900; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AlClIvNadSV8cbpkWoH7sxZ99vLxI+scZmBwQa0kiPY=;
-        b=hLaFrRKXeZldLAdry0B2ZPZX1qDfURCIbEBBPmCQjamU79O9IubSpxkZzgIsacq3jJ
-         oPIswDL+8lTET25U7BJA2ghUC0s5sX5wWwuLW2phXQR1GvU8dijm1ZZG2UblTMrJgEyX
-         Mh0RTl0o8w/Qzh4oprthX13rIr/ha9O3eifN+TSYRHOAaoj6OxVXfddBxYZz3PUXLmsw
-         LWtLUWgUNNqNtgEFXQusKZzSWgaLc2VbmTmpONLnIw4K/FzUlkCD47oZhbBHiCKz0uCJ
-         RiIFpFQQIkU4XInWhqa8QByi/Tx5ZyDJtSc5InsonQ/Zx4hTGqQv2cgna5hZGSCwvqa8
-         3qqQ==
+        d=gmail.com; s=20260707; t=1797359854; x=1797964654; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b9e+3beTvZ3l39tRUeQgjc9oiUmK6IJS6GEaILqVnMk=;
+        b=Vt2mytPhg9DAgRBMUzfIiZg9wAeDQJUlm14Z3Anu11608WZVCkoErSlAhtgpxyzRte
+         LAG7aFBI0FI9gSSBiUaP0CPbrA0CiySIOWAtCJhrDc8CSIvXvGP7x0gNEPrE4ExIXqy5
+         ff+EFrtOWL3bRvQlQTu6GswxRO6xSbu+OAVwruSs45QTluvNQSG5TukFdxjkFSQ2yW5s
+         KJAWwQCSckaYHPs4wgU84fLaICm4f4J7cQxFzeIG+sLh7FqmRgSjPxY1uG1TxkaXZkti
+         lp9fHA8/+opsNAAZQW2Qh8tUsUUsyzMhZi6Yvium1GuF1ZOffpqGy7pgV4PPnALzZW72
+         ugRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797359100; x=1797963900;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=AlClIvNadSV8cbpkWoH7sxZ99vLxI+scZmBwQa0kiPY=;
-        b=yj/+ANUkr6TL1tGzGL59kX4p4XGz7o+/4uHsIMXPOrqPnwUOgA3s1gwHFwF/1MZa8r
-         rxgnvnLanf5IzSK3FW+06DM09jcV46dBq+Q01z6puDHujkGFuxTtppWhZGqMYu4+eCiC
-         2Bo3FOcKrGi+FHR3/lwx1AQUCtd1ktZ17GeVahvc/EtrFhu8N/AkO3ciH41KDqUCJJsQ
-         uPJzQlatcKpCYVVj1q0V8g+Oa8IsL6+Hw/8bemKDQAwG1smgapLvFIYEUBM2MeuIanFG
-         rvCOIH7av/ta6HuTSqOJ/sg2krPtF7bLGB2PaaMv1m0A+pU64bQSdFtomz4CG8xpr9D0
-         DgoQ==
-X-Forwarded-Encrypted: i=1; AL+hErE1jY+Qvxq3bkuq7KPFxfFPtq0kQhAWl7SsZ+I6YQWBfwyt9YSvb73wLII91hJANq2teECa1RIgaF3/pW2nMtQ3Hg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uE8zE9JVcflZ3aCLLo3NhNm/Gt6KWxie40dSZsc6LjiMVBEIe+w
-	EGMfjVECJeCC1xPWnBCiIJRxfXwtur4EBxWYe+6/JEYluMoWigM9hOWvQHb3Us65eNqjYr37U35
-	JOZO8NrXZ1vl1pOih1AeFiWCNpITQNNJ3w3b/
-X-Gm-Gg: AZFdTZd0LAYtwb8oU1qi+Ll5t5IlLijpu7dYONjJ7mjB9yxr+obi2pzedUf4X5UfUud
-	XAqOyqxXgAm++vAcuiGzh+DyjBRoOYKnhxxIWwPT+EoXvQrc1uoCk7GWsHuTGzVNvykHs0rWjg0
-	6CoyH9tS4jAgkzDoUONygzWImzV+BLzq95gDMrc7pWH1hpOOCcI0TAMURVSUKvBRn23u06nhkZO
-	pk9g7NSRL4DOPGJj1MBmGeP3O+wWP5eNjtIdwq4jrOPn5DQGlUg816CO4Iura1A5gbIEjqdTQpo
-	50t6e5+2bEDkN7Ji7zl/sTKrHVEk88fC1NzwLk6fkNV3enzWp5wv3sWzljWISWGhpIElJx2kPKA
-	rkbnvapDyAAnlgq4RCp7iBnP359z6I+ucLJ2mqJTOtEWCAA6WRg2wA00p/GMVZKecfDDmdcI=
-X-Received: by 2002:a05:620a:2688:b0:94c:adca:8f0e with SMTP id
- af79cd13be357-94cadca9719mr578318985a.55.1797359099983; Tue, 15 Dec 2026
- 10:24:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797359854; x=1797964654;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b9e+3beTvZ3l39tRUeQgjc9oiUmK6IJS6GEaILqVnMk=;
+        b=hVPEBgilBedwdiwIxj/raL5dLQBu2z1xL59AdWCuY9T+p7dEz8FDaZIL5vDO8DQVz2
+         SvcuWZGOqR2FtSRnZQASPow4+JVEG6F7/l91Hs9cAOstLTlaS+7iL2XXYnFsWENc/Fjd
+         XYfTO8iz1a8JV76PgPGN45tiL0XKDZq3WFGE9pPnxVlfhkLoIg45pnpjY+liQgtqFk3h
+         DdfYa4HJ2HhrX7YhchNfYGmdunXTyWRKxLATsLUv8NwJF5nFfXQVJs9lndA8i/8f8b1k
+         1atcjl4y77EyCtsi0erFgxpmkBnwYKmzrhN42JOZhc0yTtd3kxL/YPEwUEsoMxhMcp24
+         eDJQ==
+X-Gm-Message-State: AB4q+uGfoFs03zhzEnyoB3ERDimNKArXqd2++bcHZQJaVPQK0WosZYR2
+	EPeyU7SQE8yH8Ba2EC/jJP7iC9g0Xi8MCQeIoxS9v/AAcIKzRDdtNhIM2IAmwLcErMg=
+X-Gm-Gg: AZFdTZdyLSIKpq1NmyDQdAGhcbQmmfaGaAClQo25+/SxvnKrLDnNXunPrX5Hq75pSRJ
+	BjylrlmVy02FVq9U0my+aaKxFDZwKsymi55GOqv8hNH6aaHJnTTH7A49uk4PWcLP+H9I02T64SK
+	OAwFV970y7u6aOuCGQzDup3bgsfkOjFA2VgpvX/W668SmMedNzTY67hau8f5YmeqwvWzxv/L9f3
+	J+DA/XtECwPJ3965SZKnCQzgSHQaJ5Dh7PV0YS2btKtnMqwEB5bphdmv4X7G0JJyBINkuc65doR
+	n5mdJdJE+6Ve5WugFrutaCtS+9vH2PGEbHNtG8THOp6oVB4XO5zrO9ai0jrXmUuwgSqPy6E+Mbt
+	sfRdZ4GoXBh2tDnPwy5D1bx/68ZJjwLWZqBvJMVIa6YC8Ga2+CnJhvGy7KY7vZ8xrJLntQBsP56
+	4JZHCmVTpAh/6PGSzQuRqQOdiB4+5/KI0/gETFBnerFXjH95Wi4ykwbJxOitAzpaCLiaqofrnhs
+	dXhp0EqgWmP9BC01o+B++YeDvtkGubFrV/QQKTQ5noeKuQKGYw0vuZD9hhihSDtrYkFXKJwaSye
+	aTtlJMmLKtCfovu46DNmone3bthRs14B8+Tt3MMe6uKELX64MIXEoGlktmj5DxqQmIaqWd2EiKB
+	mPUvu9GqWW6pF7EV+qEtGdAJ/MGye1xf5uC2d/BCg4uLCoSWE6i2cFMi8+XkXeG0DTbpAr4+f8H
+	iSjjRV9qA+P4ls80qxVhSaP25GgB+OiUkwlA+VPkGp+oB2y8TGYPcKcfvrJUyGxWLCVUO9BB4Om
+	WPIlhD9HjWmhNyiN7dwUrx8aYVDgHjfYgaKywqa4KiGyhzsd1i4xgPm4K+lFXkw/LTvMx1XyRIu
+	dOT3DxXrLjdF8072iv6u5U8g8w==
+X-Received: by 2002:a05:7023:c9c8:20b0:1b7:7f4e:7fd2 with SMTP id a92af1059eb24-1b85aa484acmr361877c88.32.1797359854284;
+        Tue, 15 Dec 2026 10:37:34 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841bdb5csm5355018c88.9.2026.12.15.10.37.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:37:33 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [PATCH] clang: Accept gnuabin32 environment version in N32 ABI patch
+Date: Tue, 15 Dec 2026 10:37:30 -0800
+Message-ID: <20261215183730.1526574-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
-References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
- <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
- <CANNYZj8v_+2kD44JgULOCWX9yHcyME+=qMRxFV=RZMO=ct_OfQ@mail.gmail.com>
- <mttnh5heo7umbsbryljyyojom6r5ckpeeudzgeozrzf26mjw6l@ytviq4wovxpg>
- <CANNYZj9=pAeEqnOf6PatezPo9qrJx0iiN8hjyUeWCL_hkNFNPQ@mail.gmail.com>
- <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
- <DNKBG1210Y2C.1WV8ASNVGJG2M@pbarker.dev> <emtozfp37q7mdsdpl5a6wobj4joe76xjkq7y5gmxmilm3r3agm@mspfe3ksjzbz>
- <DNLBZQZPLW8Q.SAKBYFE5FO20@pbarker.dev>
-In-Reply-To: <DNLBZQZPLW8Q.SAKBYFE5FO20@pbarker.dev>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Tue, 15 Dec 2026 19:24:49 +0100
-X-Gm-Features: Aa3M54oJBFMDg81ZJg11Bdbyn0UFgl-U-rOMJLPDlqCcEQ2gsX7IofUDDkESizY
-Message-ID: <CANNYZj_F=2ADKjSYo+s5s34BLheXqrBvAn8YZ_gcEKwKcp08SA@mail.gmail.com>
-Subject: Re: [yocto] [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
- support v1 Cargo.lock format
-To: Paul Barker <paul@pbarker.dev>
-Cc: Marco Felsch <m.felsch@pengutronix.de>, yocto@pengutronix.de, 
-	antoine.lubineau@tld-robotics.com, peter.kjellerstedt@axis.com, 
-	openembedded-core@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="000000000000b03ca40662b04670"
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 18:25:02 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252934
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 18:37:42 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252935
+Content-Type: text/plain; charset="utf-8"
 
---000000000000b03ca40662b04670
-Content-Type: text/plain; charset="UTF-8"
+The OE N32 patch renames the GNUABIN32 environment to "gnun32" and
+keeps "gnuabin32" parsing through an extra StartsWith alias. But
+Triple::getEnvironmentVersionString() strips only the canonical name
+"gnun32" from the environment component, so for a standard Debian-style
+triple such as mips64-linux-gnuabin32 the whole "gnuabin32" string is
+left over and parsed as a version:
 
-On Tue, 15 Dec 2026 at 14:13, Paul Barker <paul@pbarker.dev> wrote:
+  clang: error: version 'gnuabin32' in target triple
+  'mips64-unknown-linux-gnuabin32' is invalid
 
-> Thanks for the extra info.
->
-> The tarball rustc-1.100.1-src.tar.xz contains vendored versions of
-> cfg-if with Cargo.lock files, both of which are in the obsolete v1
-> format. These are:
->
->     vendor/cfg-if-1.0.1/Cargo.lock
->     vendor/cfg-if-1.0.4/Cargo.lock
->
-> Looking at cfg-if-1.0.4.crate as downloaded from crates.io, this also
-> includes the v1 format Cargo.lock file.
->
-> This Cargo.lock file is not present in the cfg-if source repository [1],
-> so it must have been added during the crate release process. Since
-> cfg-if is now obsolete and will not be updated, we're stuck with this
-> until all dependencies on cfg-if are removed across the Rust ecosystem.
->
-> Given that, I think we do have to add support for the obsolete v1
-> format, even though it's annoying to have to support a format that went
-> obsolete years ago.
->
-> [1]: https://github.com/rust-lang/cfg-if
+Strip the "gnuabin32" spelling as well when the canonical name does not
+match. With this, mips64{,el}-linux-gnuabin32 select the n32 ABI again,
+and the OE gnun32 triples keep working.
 
+The series still applies on llvmorg-23.1.7. Tested with the same change
+on LLVM main: the TargetParser unit tests pass, and clang -target
+mips64-linux-gnuabin32, mips64el-linux-gnuabin32 and
+mips64el-yoe-linux-gnun32 give -target-abi n32.
 
-Wait a moment. I'm still reviewing Marco's response to me [1] that came in
-a few hours ago, so I do not greenlit this yet.
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ ...d-OE-specific-ABI-triple-for-N32-ABI.patch | 30 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
-[1] https://lists.openembedded.org/g/openembedded-core/message/252895
-
-Alex
-
---000000000000b03ca40662b04670
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr">On Tue, 15 Dec 2026 at 14:13, Paul Barker=
- &lt;<a href=3D"mailto:paul@pbarker.dev">paul@pbarker.dev</a>&gt; wrote:</d=
-iv><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"gm=
-ail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,=
-204,204);padding-left:1ex">Thanks for the extra info.<br>
-<br>
-The tarball rustc-1.100.1-src.tar.xz contains vendored versions of<br>
-cfg-if with Cargo.lock files, both of which are in the obsolete v1<br>
-format. These are:<br>
-<br>
-=C2=A0 =C2=A0 vendor/cfg-if-1.0.1/Cargo.lock<br>
-=C2=A0 =C2=A0 vendor/cfg-if-1.0.4/Cargo.lock<br>
-<br>
-Looking at cfg-if-1.0.4.crate as downloaded from <a href=3D"http://crates.i=
-o" rel=3D"noreferrer" target=3D"_blank">crates.io</a>, this also<br>
-includes the v1 format Cargo.lock file.<br>
-<br>
-This Cargo.lock file is not present in the cfg-if source repository [1],<br=
->
-so it must have been added during the crate release process. Since<br>
-cfg-if is now obsolete and will not be updated, we&#39;re stuck with this<b=
-r>
-until all dependencies on cfg-if are removed across the Rust ecosystem.<br>
-<br>
-Given that, I think we do have to add support for the obsolete v1<br>
-format, even though it&#39;s annoying to have to support a format that went=
-<br>
-obsolete years ago.<br>
-<br>
-[1]: <a href=3D"https://github.com/rust-lang/cfg-if" rel=3D"noreferrer" tar=
-get=3D"_blank">https://github.com/rust-lang/cfg-if</a></blockquote><div><br=
-></div><div>Wait a moment. I&#39;m still reviewing Marco&#39;s response to =
-me [1] that came in a few hours ago, so I do not greenlit this yet.</div><d=
-iv><br></div><div>[1]=C2=A0<a href=3D"https://lists.openembedded.org/g/open=
-embedded-core/message/252895">https://lists.openembedded.org/g/openembedded=
--core/message/252895</a></div><div><br></div><div>Alex=C2=A0</div></div></d=
-iv>
-
---000000000000b03ca40662b04670--
+diff --git a/meta/recipes-devtools/clang/clang/0021-clang-llvm-Add-OE-specific-ABI-triple-for-N32-ABI.patch b/meta/recipes-devtools/clang/clang/0021-clang-llvm-Add-OE-specific-ABI-triple-for-N32-ABI.patch
+index 6577380978..f251c430c4 100644
+--- a/meta/recipes-devtools/clang/clang/0021-clang-llvm-Add-OE-specific-ABI-triple-for-N32-ABI.patch
++++ b/meta/recipes-devtools/clang/clang/0021-clang-llvm-Add-OE-specific-ABI-triple-for-N32-ABI.patch
+@@ -1,4 +1,3 @@
+-From 33988376d79f9eca5f54000cdcc558c8dc3d89ba Mon Sep 17 00:00:00 2001
+ From: Khem Raj <raj.khem@gmail.com>
+ Date: Sat, 3 Feb 2024 16:47:10 -0800
+ Subject: [PATCH] clang/llvm: Add OE specific ABI triple for N32 ABI
+@@ -11,14 +10,14 @@ Signed-off-by: Khem Raj <raj.khem@gmail.com>
+  clang/lib/Driver/ToolChains/Gnu.cpp           | 1 +
+  clang/lib/Driver/ToolChains/Linux.cpp         | 4 ++--
+  llvm/include/llvm/TargetParser/TripleName.def | 2 +-
+- llvm/lib/TargetParser/Triple.cpp              | 2 ++
+- 4 files changed, 6 insertions(+), 3 deletions(-)
++ llvm/lib/TargetParser/Triple.cpp              | 6 +++++-
++ 4 files changed, 9 insertions(+), 4 deletions(-)
+ 
+ diff --git a/clang/lib/Driver/ToolChains/Gnu.cpp b/clang/lib/Driver/ToolChains/Gnu.cpp
+-index 6a2b362..05d1c44 100644
++index 2b948663640e..51d5820a69f3 100644
+ --- a/clang/lib/Driver/ToolChains/Gnu.cpp
+ +++ b/clang/lib/Driver/ToolChains/Gnu.cpp
+-@@ -2416,6 +2416,7 @@ void Generic_GCC::GCCInstallationDetector::AddDefaultGCCPrefixes(
++@@ -2429,6 +2429,7 @@ void Generic_GCC::GCCInstallationDetector::AddDefaultGCCPrefixes(
+  
+    static const char *const MIPSN32LibDirs[] = {"/lib32"};
+    static const char *const MIPSN32Triples[] = {"mips64-linux-gnuabin32",
+@@ -27,7 +26,7 @@ index 6a2b362..05d1c44 100644
+    static const char *const MIPSN32ELLibDirs[] = {"/lib32"};
+    static const char *const MIPSN32ELTriples[] = {
+ diff --git a/clang/lib/Driver/ToolChains/Linux.cpp b/clang/lib/Driver/ToolChains/Linux.cpp
+-index 5f8b7fd..ac7bd3a 100644
++index 5f8b7fd334d9..ac7bd3a2ae48 100644
+ --- a/clang/lib/Driver/ToolChains/Linux.cpp
+ +++ b/clang/lib/Driver/ToolChains/Linux.cpp
+ @@ -139,7 +139,7 @@ std::string Linux::getMultiarchTriple(const Driver &D,
+@@ -49,7 +48,7 @@ index 5f8b7fd..ac7bd3a 100644
+        return MT;
+      if (D.getVFS().exists(concat(SysRoot, "/lib/mips64el-linux-gnu")))
+ diff --git a/llvm/include/llvm/TargetParser/TripleName.def b/llvm/include/llvm/TargetParser/TripleName.def
+-index bbc03b3..081d8ff 100644
++index bbc03b318801..081d8ffc0cd3 100644
+ --- a/llvm/include/llvm/TargetParser/TripleName.def
+ +++ b/llvm/include/llvm/TargetParser/TripleName.def
+ @@ -102,7 +102,7 @@ TRIPLE_OS(H2, "h2")
+@@ -62,10 +61,10 @@ index bbc03b3..081d8ff 100644
+  TRIPLE_ENV(GNUEABIHFT64, "gnueabihft64")
+  TRIPLE_ENV(GNUEABIHF, "gnueabihf")
+ diff --git a/llvm/lib/TargetParser/Triple.cpp b/llvm/lib/TargetParser/Triple.cpp
+-index 883e654..aa2bb35 100644
++index 5be1cff2c42a..be796285b41b 100644
+ --- a/llvm/lib/TargetParser/Triple.cpp
+ +++ b/llvm/lib/TargetParser/Triple.cpp
+-@@ -755,6 +755,7 @@ static Triple::OSType parseOS(StringRef OSName) {
++@@ -758,6 +758,7 @@ static Triple::OSType parseOS(StringRef OSName) {
+  
+  static Triple::EnvironmentType parseEnvironment(StringRef EnvironmentName) {
+    return StringSwitch<Triple::EnvironmentType>(EnvironmentName)
+@@ -73,7 +72,7 @@ index 883e654..aa2bb35 100644
+  #define TRIPLE_ENV(Enum, Name) .StartsWith(Name, Triple::Enum)
+  #include "llvm/TargetParser/TripleName.def"
+        .Default(Triple::UnknownEnvironment);
+-@@ -1106,6 +1107,7 @@ Triple::Triple(std::string &&Str) : Data(std::move(Str)) {
++@@ -1111,6 +1112,7 @@ Triple::Triple(std::string &&Str) : Data(std::move(Str)) {
+        Environment =
+            StringSwitch<Triple::EnvironmentType>(Components[0])
+                .StartsWith("mipsn32", Triple::GNUABIN32)
+@@ -81,3 +80,14 @@ index 883e654..aa2bb35 100644
+                .StartsWith("mips64", Triple::GNUABI64)
+                .StartsWith("mipsisa64", Triple::GNUABI64)
+                .StartsWith("mipsisa32", Triple::GNU)
++@@ -1507,7 +1509,9 @@ StringRef Triple::getEnvironmentVersionString() const {
++     return "";
++ 
++   StringRef EnvironmentTypeName = getEnvironmentTypeName(getEnvironment());
++-  EnvironmentName.consume_front(EnvironmentTypeName);
+++  if (!EnvironmentName.consume_front(EnvironmentTypeName) &&
+++      getEnvironment() == Triple::GNUABIN32)
+++    EnvironmentName.consume_front("gnuabin32");
++ 
++   if (EnvironmentName.contains("-")) {
++     // -obj is the suffix
