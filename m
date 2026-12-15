@@ -1,133 +1,201 @@
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.101273.1797345677747773257
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.46])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.101276.1797345682949723357
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 06:41:18 -0800
+ Tue, 15 Dec 2026 06:41:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@nokia.com header.s=selector1 header.b=nywIV9Qq;
- spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: nokia.com, ip: 52.101.84.47, mailfrom: jakub.szczudlo@nokia.com)
+ dkim=pass header.i=@nokia.com header.s=selector1 header.b=hBSQvbBL;
+ spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: nokia.com, ip: 52.101.65.46, mailfrom: jakub.szczudlo@nokia.com)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fATRhk0e0SF1VsyED4v3tNot/ekwvklv5I/QPER1MVEkv3t1oNP4WiQ6zpunK1Fll496EQbuqUvx+I+oFXkaEFJJ9O1C2k7HUJn2uSsEKCratAdZCgbwIO0tTt3lvcnJA+RerO5vI6cr2ZMDLJ0RAtD6kTypilafch/L07msxBZXyva7p+cYxSC9SPh4bhLop0C/fssF+w88mjzQgStVe9VbL9WT878YEASZC5y8LEPKHZcaqk/6qKthtKCukV6dSlEE04o+WD1m2M7dA3l6/4J06o46AHX9U9IEP1CCRqmyGLbHohJESdWoiWUB6mbnpWlWQLzwu04E3b0w1UBdPw==
+ b=ibBHvqfYuJlWNW/BB7CZmyyCbveA07JVW/F23QpTw1A/zsFLuwpB23jxw6eVWzy3l8XDbk6ips8w+h8yXqa9pwv8/rAs07fYoxIctRDSQzujEb8Qk4q6eJz8IyVwSSgSO3Ftt5GTmnjWM5Ez2qQSPs2crj0GJdjcXtZsbWezl07YbW0t9rdB9yzWeV6h8X5y5iTUyoL12/6VXR1YBxE+aDmH6ol4GD2InENsaer740czVPid//RLfaAaupNNRziXUrJS+7zPwZ30/cJVVKoiMlmNeu1TITDCCOe05Pm/KVnEbWqL0VMtg7bTIJxPyGHQYLfpnAHJltSYyesdO2Cg5g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TF5Y2GfU+zN1onr3alphepxC6lhkhxfutGHJol25kGs=;
- b=pT3F4zjovc2+S/dCTFF6f/xWDbwMNPTiswfbtPcfG6F8jN2b8JlqtmyL0P3dRskjVRAlj1Md/OKFOqf7qbYeW/d7bIU30btEz2Rr1xRmFYnYq4C050T7/8ysiP+Sik++w+m9eXuDBicr0pcg05E/4u9nZNe4aM3cWWCseTG+2Vwq7YZcsl5AQIDZvAxJGJxw1IMZQaXlCbS/HDlOOaqZC/7LiWuy2/Aci0eI6nqC3oNnL1cOgoj4ED8yRkzVMCGix5Izi4bDHkYkyvnU8e81JvKX3YwedKll3P+blQOYDboi9JKK6IGs8bw1XtOydZynQOJg8DWLVYRdofaaeRr/jQ==
+ bh=D6PRdiFwA04c1lL8otAxoMIe736B8qMviT0dBGYmaK4=;
+ b=sNY0mj9PV9Ff8YWVDUypzAjOb/HsYy19LxoJZYBZ/bwLZurSD5L42Qf+NsEmEnXGls4vjQy72odSs7Rv5FvRLrfVdu1x02880tbRDi0mavU/oagjAH0p4l+Pdy7mB+7pAH9FhKFa8rjiZNIr6FM0/5E9YIt1RHLNiqj2QUr8puAmF/VpOB63H7RFVNfJRr5BE9JjmzvqvgU2xvDww8jABjuT3w34wTnsl3SFkJfnUhH8QWe2RBeUBKTnmihov4+97f5A+yW7BqqqhfnV3L1jIKNK5xfTKrgQ8FLlase5gKtjjfHC8AMJL8AtO53kwr9V0qax2JkoNKRxMN9tQ8SB3w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
  dkim=pass header.d=nokia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TF5Y2GfU+zN1onr3alphepxC6lhkhxfutGHJol25kGs=;
- b=nywIV9Qq2dNlhYntmBd3wlU0/MXfU+f6uiSB7qr7sMpCs0JOYOj5rrYRyCSRsER29golufy2ldxtzkqrx9lFL9cNCFaTUEicJ3yGYf3A+Y8FSZ9Arv8ehmb5PjtARVMc+THr1YZPjx6mwow38r4GxBmNn4iiDl0+BiTOYTR6HEDWmfjuzMF8j9Ie8TqISQg2+VN7JA+cbp2G4tig4xyMytyJuLHhHyWg+W+YJ6PyNIUiR+c7oSmOFPLcorKtczC8s2BWOI8GWkdQgrfrBGThnrCLNWQENpWTf8wHRg4eTaiPEyLCb1fatYCoXp3R40IbUVFl9AJhGVWTT4qA5sWiZg==
+ bh=D6PRdiFwA04c1lL8otAxoMIe736B8qMviT0dBGYmaK4=;
+ b=hBSQvbBL3teXZzA+kp3Tg9ITg17OOqKsE0PC0JCEwmmPGPKcOc3C9LYdDQULLNdcOp4gqTo9SvppuypYtxpmAtvaVOhntx6vwvLKuKXAmfpqpF5h8uHRGgWzlOfy1V3tFf8dDZiVwDd1pFFZiy/YZ18uSmxVWWPozu4qFxVSOgyM4lzrkFSmk+rNEurDJs5Nku0TSkbFBFTxGy4VOMKWVsz+fFLwBDshEAxbt+wMuoGAZUcn8XStu57v5WltItP8fjq6GU6UDOKcxhEEmzG2DXylNP4m/6fSPEKvj/qawUiZL7f/oMbNWXiJhEu/QFbgYWi/S1OdWpvmmCYkDt45Tw==
 Received: from GV2PR07MB11919.eurprd07.prod.outlook.com
- (2603:10a6:150:357::20) by AM7PR07MB6230.eurprd07.prod.outlook.com with HTTP
- via P2P; Tue, 15 Dec 2026 14:41:14 +0000
+ (2603:10a6:150:357::20) by AMBPR07MB11786.eurprd07.prod.outlook.com with HTTP
+ via P2P; Tue, 15 Dec 2026 14:41:19 +0000
 Received: from GV2PR07MB11919.eurprd07.prod.outlook.com
  ([fe80::159a:9a82:1362:e680]) by GV2PR07MB11919.eurprd07.prod.outlook.com
  ([fe80::159a:9a82:1362:e680%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 14:41:14 +0000
+ 14:41:19 +0000
 From: "Jakub Szczudlo (Nokia)" <jakub.szczudlo@nokia.com>
 To: "openembedded-core@lists.openembedded.org"
 	<openembedded-core@lists.openembedded.org>
 CC: "yoann.congal@smile.fr" <yoann.congal@smile.fr>, "Jakub Szczudlo (Nokia)"
 	<jakub.szczudlo@nokia.com>
-Subject: [blacksail][PATCH 1/2] sqlite3: set status for CVE-2026-50812
-Thread-Topic: [blacksail][PATCH 1/2] sqlite3: set status for CVE-2026-50812
-Thread-Index: AQHdjKJV9tYUTMlcb0+OqxkzvR77VQ==
-Date: Tue, 15 Dec 2026 14:41:13 +0000
-Message-ID: <20261215144105.4632-1-jakub.szczudlo@nokia.com>
+Subject: [blacksail][PATCH 2/2] sqlite3: fix CVE-2026-50813
+Thread-Topic: [blacksail][PATCH 2/2] sqlite3: fix CVE-2026-50813
+Thread-Index: AQHdjKJYUCpNNu5A0kOOJFiyOvbz7w==
+Date: Tue, 15 Dec 2026 14:41:19 +0000
+Message-ID: <20261215144105.4632-2-jakub.szczudlo@nokia.com>
+References: <20261215144105.4632-1-jakub.szczudlo@nokia.com>
+In-Reply-To: <20261215144105.4632-1-jakub.szczudlo@nokia.com>
 Accept-Language: en-US, en-150
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nokia.com;
-x-ms-traffictypediagnostic: GV2PR07MB11919:EE_|AM7PR07MB6230:EE_
+x-ms-traffictypediagnostic: GV2PR07MB11919:EE_|AMBPR07MB11786:EE_
 x-ms-publictraffictype: Email
-client-request-id: 3d7f939a-adaf-4007-be6d-066bea6fc909
-request-id: 3b3395f0-f124-4ec1-e213-08df5ab97808
-x-ms-office365-filtering-correlation-id: 3b3395f0-f124-4ec1-e213-08df5ab97808
+client-request-id: e2b35682-4923-487c-80ff-250268538ca0
+request-id: c57c6b9f-5554-460b-dcd8-08df5ab97b76
+x-ms-office365-filtering-correlation-id: c57c6b9f-5554-460b-dcd8-08df5ab97b76
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|18002099003|38070700021|10067099003|261022105027099003|261021121427099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|11063799006|56012099006|261009223027099003;
-x-microsoft-antispam-message-info: 01rylEXgz9VFfIZyFFiJcp9+CfjRv8gukbMLDtddiImTcX4PSau/tFnMNCzhRfk8f2roL+fEzB709j0hvOYRRk6mWO4q2xTULNPM3Aewz9Re62VSI5BA3p4ojndGJM+/SOao3qSwgMJsp1gaVeorgPS8bfJfb3pdNeow5r7nHUyaCzuKljQVNbYfisGF0e1GCqJnvXG3pYBMKB6/thfNLOsDMvU90bu8r7vzyzyKqJOeACqJEif9QY9MzmgJjuwYsxjSrO4EGWJ610b79UsiqwApJuS9dppYiZX5ki/2LxmxS1aRHwiMrrnG/OpDGxlgZ4Twp5QgdCWCl3KXRH992CAHdBIOSQWGCyBjWPDuKJsbNyGBDWBugXhB6Kgm+cdc846l/qvFxp2NeCuGJPOmgt6qwjFQDsVBf439Ik2eNDdgdHn2aqk1sboB7aEjYf0vpFXRtfG2sLIY246p0NuZ89vMLAH0trR1vU2/O14ngKXG/sULI+3270nkO/yHJnOLVMyaX/o8nv3jc4hdwKioElJzlbQt1ndTd9RJ1D0lqtcc0PLhX00pARxIASwy5McaS8NoBnZjoL9pgCnf2RZaeb2Wf8d4VqGj5Q6rNBB0mgx6ccxWwP7s7cbLIMgJlexFaX5R2obkgD2cZkbebQi9ag0sydC925n/AQ4nvgSqz2P/l2xPAl0JoeOe4TuL5TOX82JtgNRUc71kxnwH5meY5bIUUvX2lmSmdg5wdx27t9M=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(18002099003)(38070700021)(10067099003)(261022105027099003)(261021121427099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(11063799006)(56012099006)(261009223027099003);DIR:OUT;SFP:1101;
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|22082099003|18002099003|38070700021|261102123227099003|10067099003|260925021911599003|56012099006|260925022911599003|260925021311599003|261028144727099003|261009223027099003|261022075727099003|261021135927099003|261021130227099003|261021133027099003|261021123027099003|261022115727099003|261026121527099003|261021121427099003|261026140227099003|261026135527099003|261022113327099003|261026130827099003|11063799006|13003099007|261022105027099003;
+x-microsoft-antispam-message-info: CD9Y4KjTTJRnLq31Filmv1VYT7PopOuUlI+TUwJNBQ3upmT8R6xy6k9m6SuGUaJFxp/3rx5SfekJUfxi3qkVZPVWJVtL7crwdrIuzSpCRylN8mBNJzOAWpmGAQepVEdS41GXnO8lxg87aBaQuXwKDtqTWMZ5Ii2myxs8TecHVzQdIN2v93kWRjZHH1Dwgyj/6svS/h3bqg/gz8ja7bQXUrhTrzFr/NtwK9BFriQ3mViSA+NAR840DyGn/DK2A2Tepgfx5dYMk7cB1vhmKWvngNy8fHGDc3znn885+8ifRoyJpvjXWm8f2vbCimLBthNP6J89+A25T6gdjIYAYa0YNiovLX+I6b6sSWgTjGT1ZnJ9L5w7oYG8EQkMpOW/adUQfxeuexAsRO1L2xu8fKR9E3sv2/eyOxlVa8iTJGlZQ90QaWNOqxqUAD84ouocx/rQnsUWIs0J2pEeRK1YYDRmzgmAK2OWARmC/ZtCUTKC+KAt4HvF/pSA0gmB2U1LzeFRDZWpGYJCjpIfBoWkVLlCXzzqmAcyKAXky7FOZITZgYhUNpy9qs28Lwv3e+xyLWWBZ6zVZJRs8iQHyxtLlzfe/RZ29+FoYnq3mGdsPjIq0LfUBOyKokGTMiKKWaIoiWEB9pvPNlJ+7U8Gb7H63AoF2mVW2uqEgBzqimJzAWO2XVIEFXs3O8NUHESW1DJFo9ojrx8A842vh4sZFHDidbNTeNGebEMqlOXEsYHpogURL3w=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(22082099003)(18002099003)(38070700021)(261102123227099003)(10067099003)(260925021911599003)(56012099006)(260925022911599003)(260925021311599003)(261028144727099003)(261009223027099003)(261022075727099003)(261021135927099003)(261021130227099003)(261021133027099003)(261021123027099003)(261022115727099003)(261026121527099003)(261021121427099003)(261026140227099003)(261026135527099003)(261022113327099003)(261026130827099003)(11063799006)(13003099007)(261022105027099003);DIR:OUT;SFP:1101;
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?0BfFCXPAlmeJX0xopF2FGavgG7j0L+RN6L+9rYKU4mSE18lfdtdsSxi1FJ?=
- =?iso-8859-1?Q?TK3RIyedL/7CnLVdyNXyZvY30L0wMytWnB5sKB7zxDkzBJTYX0gb2Oudwd?=
- =?iso-8859-1?Q?FF5jbPhwnss2dn3Z3aa4+reA5Laj+8AT0Gp9WzCr+04wVZFGzSTxuR571a?=
- =?iso-8859-1?Q?4C9eq/TI0nHpVzpGn6EoSvIblWAd47cOKSigOgFYuJkOD5W99uLglq9sA2?=
- =?iso-8859-1?Q?uP0turjWezutqShkxvHwXGlaNqEmfDGdMnMmyHM5AnbfyA45fu6HwAt0hv?=
- =?iso-8859-1?Q?3aG1oHXzs4oEfOx1bzThg138Hbvcsnyyl8fgP7kIcJSewm9Xmcoq0cD/q1?=
- =?iso-8859-1?Q?bX0lCIRaqCKiwwfABt7j0inGrZ4yVK9BTRKIITf557w/JyvqrldvkXoGM9?=
- =?iso-8859-1?Q?jNY9lJQjCrIwP3r9IcPgnjfUl6knw5sWwc9EkEWqrpLreXm7MLuJ1B6Vrk?=
- =?iso-8859-1?Q?ZaiVmNVT0VX14q5Ha6N3XCI1iYRlhYw9gPpmb/n/uSahvn0/oNf4yBdRw6?=
- =?iso-8859-1?Q?RnFy7l7R0VS1BFtZjaWIF1I/ZomsX7VVZMK4kRTIic+IPW2jgVUyNABbuI?=
- =?iso-8859-1?Q?ZUtHYfn6wpOcR5oXtn8+tyuR9+TDnEzGkGMDh6IfguVS6zmkCD+9xsGVMR?=
- =?iso-8859-1?Q?kiPs1M07NR+9UgtZTez686UwQtDCwfEaI7BNVAGBLsLTuf+zW6C6awzZSx?=
- =?iso-8859-1?Q?SvvbtlzIyra7gseGHO1oadYEyIpLYMrmSiBFbmdQsV/wmsMtjxaIyHGSq5?=
- =?iso-8859-1?Q?p1JE86xiDGRhvFEBKxLw2AiqUcB77mfWLtPhH3j6HK6ldTpLaTQIawlTj/?=
- =?iso-8859-1?Q?U8LbSpjywPIcsXFvXFgIaRw9CsqTJ+W19WSOTeeAPvGlwAGaXiJwHt7iCp?=
- =?iso-8859-1?Q?wFq6FC2rXwf6MGhmH6+4zNDN40femWyi8WbmsdnmdSTea9myEQwzz+8uCb?=
- =?iso-8859-1?Q?z7ckHY97Hg5SMFF5SQeofQ/eGIRm/FG1DXUWYmzUQ/dYmRKOkR6n3i9vrs?=
- =?iso-8859-1?Q?24S1kPs7h9DgHGRXr8JU/vYV2X6eZF2gzyQH1bijnKJYiCpNUYUJGaaa3p?=
- =?iso-8859-1?Q?w+IDlLfVI3rsFjvMqhsfg9h+NeM9Why57EKNM0ZeE/0zdCaBoEZh3qA1rO?=
- =?iso-8859-1?Q?Fhxlin0XTqmQSe4SlhQ0LJOcXYc9kdfisgUnXGDTFV1EX3cVsfwooar8q4?=
- =?iso-8859-1?Q?NQwv4lI1GMNVFpfZ7KmoAX/GjXFZlmyFCzjibiMK278haf/r04sqlpO30N?=
- =?iso-8859-1?Q?ya5vWq8VJ4vBVD+a9DVmWWNWTF81n/yocYVv/4mTHCU3rIvuKnM9MRssho?=
- =?iso-8859-1?Q?QAUgzESka6icdazlcItKOvseuiRLjHoGu9eOr6IHxfyJ8mNrWtGlO8f3UB?=
- =?iso-8859-1?Q?enrkkQQ9DLq6fbodZ23PgMHmvCCdm2XtQTFHEcTTL/oZdiqLu8ZbKWJs8I?=
- =?iso-8859-1?Q?m45ahAFVpxXU6/j+H0lE5WdB58FWrG3VMJ5X9UsLam0Ne07mF8WICSgtuK?=
- =?iso-8859-1?Q?z3K7owSR2Ii/4h6UZqNUXKj+zesP9NR/JVAZHlbTd5IFlUb4YUoLM/pGKE?=
- =?iso-8859-1?Q?Wi8SVC54jVCpfogMgAGUpFXmZ1uM90CamTqJUWbkDPhKHtqDHhx8HlufF2?=
- =?iso-8859-1?Q?4WLbx0MGtvChYC+FrE10cNsH2cbtoVd7ZnMQ3skD7BxiDixYQwdUqbm2Ug?=
- =?iso-8859-1?Q?F79sKYy8K0xvSgPOfdHRHEx0y8sRg2ExuLt7tRQrdoH6IwjzzEVy4D2jDa?=
- =?iso-8859-1?Q?R+ZF7odwbtOIi0qg2vomg9ncT1dYQ78iLpbDNEf6reid+lFNYvu3wzv7i7?=
- =?iso-8859-1?Q?srXhHTLRyQ=3D=3D?=
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?dyDwHQVc0ceKUpZZSL4Pfe/sSRQqaMd9K3eZRjLtcQQpWvCm026CcRyY/m?=
+ =?iso-8859-1?Q?S4iv5ixE8Y0evqsywaLoCrsvZ+8MXkyqcxayhY0dCHt0cbF/RRSMHF7Bpy?=
+ =?iso-8859-1?Q?ciZ20GtBMGK04t1QzWb/hSHPwMGqZubVfdcDUOIL3br6IXQTQg9HB2moqz?=
+ =?iso-8859-1?Q?2cJXWmVROI45pXMBmGOeFI0WCkFNZqtykF5cm1Lk8qjVSzT37fH4aZNTbP?=
+ =?iso-8859-1?Q?LJz4XYIx/Xyf9kWRsETaYxSW+tUz8WOJhMXjVOp+XuIYntUYVoFb5W5W04?=
+ =?iso-8859-1?Q?DOoe2cOvxe+Np76WGjuQDxl3dj+WlHypiiCia2FKd2SDqlVQhiZnl5AP9F?=
+ =?iso-8859-1?Q?9NXfR8AKH+vC6eDPIiHvXVZ485VQZupeOS+E2allrVldRD1kh2fSGGKCS3?=
+ =?iso-8859-1?Q?3uwp8z0+gIDY+upAiyNeW3SBIMju+jPS6Q5YgN4ObK4yuBoknAA/m5W448?=
+ =?iso-8859-1?Q?xoQGARTSLxWYmYxFStRMTpmWhilUwCASo6Ddm9Bhh6mCTxQ3ytIsFnTw6p?=
+ =?iso-8859-1?Q?fV1GEEVaZ6MZJwkPDDnea23DngFFFARHFYbW7LHNoPEVx9Z+MSWCml4hdw?=
+ =?iso-8859-1?Q?l+xeQLiq4gQgeVOYyoAV5fwBfRWVhDBZq+dD14y4xuTDqsI2AISZbo3Fxj?=
+ =?iso-8859-1?Q?qY0EFrv0Wryix5Y4hsYSZKfZHzpbFC3NTwk0LO96PBMTe6g8gBzBkvgTc3?=
+ =?iso-8859-1?Q?PVN8d7P3lXUREGP1ljso3Epu3UcHp3/lWYhoGihxu3sLrOtMr4k8KKaxre?=
+ =?iso-8859-1?Q?Yfv/NlfOGLC71Szuy8avK1zvSATnn1W2Sg8xDvVX8hEil0DDDspFscnoEy?=
+ =?iso-8859-1?Q?w7R51BrFAVSmND9daAZvzbI6o4PDq1YX6A5Tp96b/IXZmOmb6YVurzS19m?=
+ =?iso-8859-1?Q?+Lk0vlx2R+NOX6YncoYWlM9Oc8vePeL4vrcWVs7rL8jiEViYSvOgb2bPLR?=
+ =?iso-8859-1?Q?guT6oC/vujR3Fk1HM1XyU81Oypz1mLyRfXufIR5h34Ud9VKKKrBsoxwCeU?=
+ =?iso-8859-1?Q?5R0CW8dwIQnwGsZbCdZV+TyORgq8U5TtIbIhnAQwGMET1525x3YFSfKkKN?=
+ =?iso-8859-1?Q?l7Zg/Y4GR7KUluYx7qdzol0ZYLsZOf/T9XIJykzjFOMn+Y+rhasPSFaFaL?=
+ =?iso-8859-1?Q?hqAFb4+zND8XU+PPulSXL2Euh5g/f+5MpVN32/IziDM0c2tZCuzO/I9Msq?=
+ =?iso-8859-1?Q?F5Ik/ptD4YBCo877AmLWtPB7HJXVWg376KjAJoaYMyUaUqYPjyL+fARJcl?=
+ =?iso-8859-1?Q?Td5Wf9abmgf9IhqGZWNtsrOv4LxmCIwO/IiF+lJz5zRg+nZPUwHtjukX9T?=
+ =?iso-8859-1?Q?Z3nMC+g1qG5iQ4j7BzRiav9UQTLYlZaU93HBpN8QIWQDACbf1TjGngfzs4?=
+ =?iso-8859-1?Q?Pbzs0uav+ucHqoAL195Td4SOBJJN8A62sTg9uzMWHEN8oncczqPAX6rmd/?=
+ =?iso-8859-1?Q?PoGPOfqoXH9dgvd/szGqYOJLD6FT0jFWjg8ph86Ai9C/6g7w67dC6UvMEJ?=
+ =?iso-8859-1?Q?KNVVzaUG33LGdArT4GhbDQo0jaTDz9bXVEAf/QlgCJjrl33Y+x63ulUm89?=
+ =?iso-8859-1?Q?B2JOVhbiGQLU/IsCuTI0Nf5YrXhQzS1+YFSlRSewtWrERzLnYad1Wdv9Ba?=
+ =?iso-8859-1?Q?+G8w897rlV6xMXNOW7wno2h7x+05E1Qj0uS931GPj4wKHYgsNiYCcbVnmK?=
+ =?iso-8859-1?Q?8gXn4vDPHtneY/5DdaixEu3RJyFsjUzmYISdNeNXbQ8f6CfitM8V8kD90O?=
+ =?iso-8859-1?Q?YQe0LIMFDEzuk6HRbwMtXXCgmeV2G2KYtnBNjA1RoYq3mNxMlMAk2L/r5E?=
+ =?iso-8859-1?Q?CbXXpEZq9A=3D=3D?=
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
 X-OriginatorOrg: nokia.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: GV2PR07MB11919.eurprd07.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3b3395f0-f124-4ec1-e213-08df5ab97808
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 14:41:13.8594
+X-MS-Exchange-CrossTenant-Network-Message-Id: c57c6b9f-5554-460b-dcd8-08df5ab97b76
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 14:41:19.6274
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 5d471751-9675-428d-917b-70f44f9630b0
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 3zIytatUmbKOxhZaw6ODsEt5bZF7TH0KgmQqBO/a9I+D9fSXf1SKMhI8thIf2Cvi0F0fmPK2943/oY0h/1kjsKAeJZtdW5nb++sXx5c6lVM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR07MB6230
+X-MS-Exchange-CrossTenant-userprincipalname: cxQhnQlaPZ/GjN94IQyTK3ydbPy/ZaWIuUcbGRIhcqHHtxpULd316EKyjHS4BDUu2cBMw3xF/0UbU85oltzYz0phLSfnb1Aef/2CIORL+80=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR07MB11786
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 14:41:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252901
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 14:41:30 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252902
 
-Set status for CVE-2026-50812 as it is already fixed in 3.52.2
+Backport patch to fix CVE-2026-50813.
 
 References:
-  https://nvd.nist.gov/vuln/detail/CVE-2026-50812
+  https://nvd.nist.gov/vuln/detail/CVE-2026-50813
 
 Upstream fix:
-  https://github.com/sqlite/sqlite/commit/b869ed6b067d623cb1383549f2a18aa35=
-508385d
+  https://github.com/sqlite/sqlite/commit/c597ed79d1bd03f57198d10d1f431adda=
+293cf2e
 
 Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
 ---
- meta/recipes-support/sqlite/sqlite3_3.53.4.bb | 2 ++
- 1 file changed, 2 insertions(+)
+ .../sqlite/sqlite3/CVE-2026-50813.patch       | 48 +++++++++++++++++++
+ meta/recipes-support/sqlite/sqlite3_3.53.4.bb |  1 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patc=
+h
 
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch b/met=
+a/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch
+new file mode 100644
+index 0000000000..ec99bc7dd6
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch
+@@ -0,0 +1,48 @@
++From c597ed79d1bd03f57198d10d1f431adda293cf2e Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Thu, 21 May 2026 14:58:36 +0000
++Subject: [PATCH] Fix a buffer overread in the session module that could oc=
+cur when
++ processing a corrupt changeset.
++
++FossilOrigin-Name: 869a51ae84dfaaf824c872e4b3024f35eea7fa67bb584759a2d42eb=
+f8404ef6e
++
++CVE: CVE-2026-50813
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/c597ed7=
+9d1bd03f57198d10d1f431adda293cf2e]
++
++Backport Changes:
++- Regenerated the hunks against the sqlite3.c of the 3.53.4 autoconf
++  tarball; unlike 3.45.3/3.51.3, 3.53.4 already contains
++  sessionVarintGetSafe() (added in 3.52.0), so both hunks of the
++  upstream commit apply.
++- Omitted ext/session/sessionC.test, manifest and manifest.uuid because
++  the autoconf tarball does not carry them
++
++Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
++---
++ sqlite3.c | 6 ++++--
++ 1 file changed, 4 insertions(+), 2 deletions(-)
++
++diff --git a/sqlite3.c b/sqlite3.c
++index 0644a39..79b517e 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -234100,7 +234100,9 @@ static int sessionVarintLen(int iVal){
++ ** bytes read.
++ */
++ static int sessionVarintGet(const u8 *aBuf, int *piVal){
++-  return getVarint32(aBuf, *piVal);
+++  int ret =3D getVarint32(aBuf, *piVal);
+++  *piVal =3D (*piVal & 0x7FFFFFFF);
+++  return ret;
++ }
++=20
++ /*
++@@ -234115,7 +234117,7 @@ static int sessionVarintGetSafe(const u8 *aBuf, =
+int nBuf, int *piVal){
++     memcpy(aCopy, aBuf, nBuf);
++     aRead =3D aCopy;
++   }
++-  return getVarint32(aRead, *piVal);
+++  return sessionVarintGet(aRead, piVal);
++ }
++=20
++ /* Load an unaligned and unsigned 32-bit integer */
 diff --git a/meta/recipes-support/sqlite/sqlite3_3.53.4.bb b/meta/recipes-s=
 upport/sqlite/sqlite3_3.53.4.bb
-index f616c70073..ea5d690c74 100644
+index ea5d690c74..5df951aaaf 100644
 --- a/meta/recipes-support/sqlite/sqlite3_3.53.4.bb
 +++ b/meta/recipes-support/sqlite/sqlite3_3.53.4.bb
-@@ -109,3 +109,5 @@ do_install() {
- }
+@@ -34,6 +34,7 @@ SRC_URI +=3D "file://0001-Add-option-to-disable-zlib.patc=
+h \
+ 	file://CVE-2026-119376.patch \
+ 	file://CVE-2026-119371.patch \
+ 	file://CVE-2026-119591.patch \
++	file://CVE-2026-50813.patch \
+ "
+ SRC_URI[sha256sum] =3D "0e9483900e92cd5de8fd48d16bf9200145a61f7fd5be542a5a=
+c81d8a9516eb9c"
 =20
- BBCLASSEXTEND =3D "native nativesdk"
-+
-+CVE_STATUS[CVE-2026-50812] =3D "fixed-version: fixed in version 3.53.2"
 --=20
 2.45.0
 
