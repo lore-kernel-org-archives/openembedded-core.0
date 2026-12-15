@@ -1,67 +1,204 @@
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.884.1797375921308035711
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1054.1797376458364838984
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:05:21 -0800
+ Tue, 15 Dec 2026 15:14:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=bor2dYuT;
- spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EE923143D
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:05:17 -0800 (PST)
-Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 391973F632
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:05:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797375920; bh=6hY9EWw3Yn5KJPxgDLjBm9QogOUQ29nwit1HKHfphcc=;
-	h=From:To:Subject:Date:From;
-	b=bor2dYuT/i8Z9C/qKtyrLLnrE+YpH1nKcB3Pk3tpWBm3XolDTUTXkhjkuOkjJRpyY
-	 xp114fBqc/gYvv9ctd6PyfPHT889IK3J78qaGn9TqORX1PaAyErWSTK1sRHki8P9MF
-	 2dS9nytratDVnqgGJ8L5iV2BBSYZGGBNzIU1z8gs=
-From: Ross Burton <ross.burton@arm.com>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH] libx11: remove redundant xorgproto-native DEPENDS
-Date: Tue, 15 Dec 2026 23:05:12 +0000
-Message-ID: <20261215230512.2547392-1-ross.burton@arm.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=AtsrXXFM;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 06EAA200207;
+	Wed, 16 Dec 2026 00:14:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797376452;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BMBbgJS2Tm/AL9WXag294GIB9dVDGEoocB8WGyQtp9I=;
+	b=AtsrXXFMEdGbx/qHrwF4SeyWSxu+P3wleJLlRdX0L4hqINdohldIZ/8wEok6nG8hmgTuDi
+	UpK+/AOZGaqg5+tod7CgywGKz+S6EAtRBMGgxtWTqVJWkQ9sqWzWnWSuXGszwQYUV4/+UA
+	8ug7VrSx7z6BISxQCmdmoiFiGyCVQzmqhLcAHEetEX37+Csn8PdLAoq/Ii/84MsfL+nVrC
+	qDoPORvPJG+QF0h3/hVu9CCEozT6oQ1jrl7/Cq4tjuUq8FMgFLzdOMoHgyRmDvcVYIJ+aa
+	xbLbnBQKCUMhp8N6xo1FpFbAAZ87e9/yMPj9ngUNkFzbK48yOnDXM5WsNydh1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797376452;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BMBbgJS2Tm/AL9WXag294GIB9dVDGEoocB8WGyQtp9I=;
+	b=Q5n7C+vX+n19HGq0Amgnk1nwOhaBPzPVKNJup6EMx4HRCH5V+xE/BsnfUOZldjhlOHt8WR
+	kB/kYtfN33C5CKv4/c+fGWt+0RyiD0V1Jqh0n2Z7JKpvPWGiyx9WNMVVEJHAO+CaUKVPCB
+	pWTOLozvchnsccrwn+PBiKJ82iKm6GltxLDO304M4tVfQScqvSCXKXnfC/eTM6Vtl9vDVN
+	HYAO0CMHgbOXofzKIdz+P3Uylwxh/pwCWRE0O0lZJwtXEcPGzGADd3Uqc6VSQ6n4LAAFRH
+	DyFVfu4E5rsiyb7DHgQz2k8OFmGT46lePjtQ4DiCIROhL8DpcmhDr1HIrp9n1A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797376452; a=rsa-sha256;
+	cv=none;
+	b=IokganBHkWD29y4ANFVxXQhP/rdaGf7h/FfSLXeOnuqt6tvvEO2ViZtJcl4JXJyLpND59S
+	kkWhKT2+rYOrXEpBYBaEnorKwLKIu1wW2UFLZiqUwI/CskbfSk/fusXey16ESpOhmDn2+H
+	vVVdIoYgi+NUXDyuiy8XckG25vmG3rRXCPWcsYuIeKTYjUPJe7lGBtLZ6j8R8aGrma7l1s
+	muJ/NPj5nJMidzpxEpdiqej0RXSOQ+J/ARCbU0JM8GzLXYFNI1xP3EBrKIQs0oh5Ynvy0X
+	E6NcWWRnx8IwKKuoublCP4hj7ST8EK/I5PtFudVnWmmqBhGATpaY9S/dv6YzqQ==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
+	id D4AA91BF719; Wed, 16 Dec 2026 00:14:11 +0100 (CET)
+Date: Wed, 16 Dec 2026 00:14:11 +0100
+From: Marco Felsch <m.felsch@pengutronix.de>
+To: Alexander Kanavin <alex.kanavin@gmail.com>
+Cc: peter.kjellerstedt@axis.com, paul@pbarker.dev, 
+	antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, openembedded-core@lists.openembedded.org
+Subject: Re: [yocto] [OE-core] [PATCH v5 2/4]
+ classes/cargo-update-recipe-crates: support v1 Cargo.lock format
+Message-ID: <dqw4qqiofgtorzaczgr6sftiiuzrr5tuid46rmdidna46bntac@l5eawrc3wdrl>
+References: <mttnh5heo7umbsbryljyyojom6r5ckpeeudzgeozrzf26mjw6l@ytviq4wovxpg>
+ <CANNYZj9=pAeEqnOf6PatezPo9qrJx0iiN8hjyUeWCL_hkNFNPQ@mail.gmail.com>
+ <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
+ <CANNYZj_Y7hX-t3K+pY7ReM3KvohDXBGw_=9XnyVScJXJ1Htv+w@mail.gmail.com>
+ <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
+ <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com>
+ <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
+ <CANNYZj8qgZDqbpA6v9DETZUDX8K9ZbPboxoar-BF8NSuDkjh3w@mail.gmail.com>
+ <usvy6eeaehhimagavbpvexhuiokg4hyykmkm6yanvk2fwffhbn@zlie7tx5nanz>
+ <CANNYZj8=PBYnfKtp8a07nDsnpyzB3d8ntEnhqfZ++mGtLbNk5g@mail.gmail.com>
 MIME-Version: 1.0
-X-ARM-No-Footer: NoDisclaimer
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CANNYZj8=PBYnfKtp8a07nDsnpyzB3d8ntEnhqfZ++mGtLbNk5g@mail.gmail.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:05:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252955
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:14:28 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252956
 
-Since libX11 1.6.8[1] the native tool makekeys doesn't depend on X
-headers being available, so we no longer need to depend on
-xorgproto-native.
+On 26-12-15 22:45, Alexander Kanavin wrote:
+> On Tue, 15 Dec 2026 at 22:02, Marco Felsch <m.felsch@pengutronix.de> wrote:
+> 
+> > > Before we discuss further, I forgot to mention another problem: if
+> > oe-core
+> > > updates the rust recipe to a newer version, then the list of standard
+> > > library crates generated by update_crates task from a previous version's
+> > > sysroot installation and written into SRC_URI in a recipe becomes
+> > > mismatched with it. And that will invite trouble and mysterious failures.
+> >
+> > The recipe would need to run update_crates in this case, of course. Is
+> > this really an issue? Layers are updated on purpose and during such an
+> > layer update, you can run the update_crates. E.g. the CI runs dependabot
+> > and $user needs to fix the fallout. No rust ecosystem version bump -> no
+> > changes, bumps exist -> run update_crates.
+> >
+> 
+> This creates a never-ending cycle of breakage followed by fixing, and
+> tightly couples your layer to a particular set of revisions in oe-core
+> where things 'work', and I am strongly against that. Layers and recipes
 
-[1] libx11 a121b7b0 ("Remove makekeys dependency on X headers")
+The final solution would be to have my recipe of interest part of
+oe-core too. That beeing said, the layers in a Yocto BSP are always
+tightly coupled. However, I get your point.
 
-Signed-off-by: Ross Burton <ross.burton@arm.com>
----
- meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+> should be written to be resilient against changes in other layers, and not
+> in a way that actively invites breakage and needs exactly matching specific
+> revisions (prescribed by bitbake-setup, or kas, or some horrid custom shell
+> script) to work.
 
-diff --git a/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb b/meta/recip=
-es-graphics/xorg-lib/libx11_1.8.14.bb
-index 3f02ffd2461..18ba53245ca 100644
---- a/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb
-+++ b/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb
-@@ -9,11 +9,7 @@ require xorg-lib-common.inc
- LICENSE =3D "BSD-1-Clause AND HPND AND HPND-sell-variant AND ISC AND MIT=
-"
- LIC_FILES_CHKSUM =3D "file://COPYING;md5=3D8f2a1d92c4a50eedcf7c12672b908=
-851"
-=20
--DEPENDS +=3D "xorgproto \
--            xtrans \
--            libxcb \
--            xorgproto-native \
--            "
-+DEPENDS +=3D "xorgproto xtrans libxcb"
-=20
- PROVIDES =3D "virtual/libx11"
-=20
---=20
-2.43.0
+That's maybe the ideal version but never the case else you wouldn't need
+the tools in the first place.
 
+> Adding a new layer to an existing yocto build by directly cloning it
+> by hand should 'just work' without having to figure out why bitbake is
+> failing.
+> 
+> > Sorry but I don't get this. OE-Core provide a certain rust version. In
+> > case the version is updated, the recipe needs to be updated as well.
+> > OE-Core defines the rust version to use. I've never seen a multi
+> > rust-version case. Either the whole system uses 1.98.1 or 1.100.1 but
+> > not both.
+> >
+> 
+> Oe-core has only one rust version, but you can obtain other versions for
+> example from here
+> https://git.yoctoproject.org/meta-lts-mixins/refs/
+> 
+> So one user may want to use the standard stable oe-core rust, and another
+> may want newer rust from the lts-mixin layer. With hard-coded list of
+> crates you can't support more than one.
+
+A user pulling in lts-mixin layer does this by the intend of updating
+the whole toolchain e.g. rust. If a recipe which is tightly coupled to a
+toolchain fails afterward, it should be obious.
+
+That beeing said, after this discussion I should have considered an
+approach better to decouple this better. I have another idea, but you
+already agreed to the below version :)
+
+> > I've checked rust-source.inc and common-source.inc you mentioned
+> > previously. This doesn't fit my use-case for my-package_1.0.bb since it
+> > is supposed to be used for the rust ecosystem recipes and not for
+> > arbitrary rust application/libraries recipes.
+> >
+> 
+> Yes, I didn't look at them carefully. They're not generally reusable.
+> 
+> 
+> >
+> > What I've thought about is something like this:
+> >  - a small class, say cargo-build-std.bbclass:
+> >
+> >    DEPENDS += "rust-native"
+> >    do_configure:append() {
+> >        for c in ${STAGING_LIBDIR_NATIVE}/rustlib/src/rust/vendor/*; do
+> >            [ -e ${CARGO_VENDORING_DIRECTORY}/$(basename $c) ] || \
+> >                ln -s $c ${CARGO_VENDORING_DIRECTORY}/
+> >        done
+> >    }
+> >
+> >  - and the recipe pulls it via cargo-build-std
+> >
+> > I think this goes in the same direction as you mentioned. Either way is
+> > fine for me but it's important to have a mainline solution. I don't want
+> > hacks nor local workarounds.
+> >
+> 
+> Yes, something like this should work. If this build-std feature graduates
+> from the unstable, nightly-only status that it's currently in [1], then we
+> can think of supporting it directly in oe-core, maybe via PACKAGECONFIG in
+> rust that pushes the vendored crates to sysroot.
+
+The sysroot doesn't help. Since we override the cargo registry to point
+to a recipe local builddir dir, the crates need to available there.
+
+Furtermore and more important, it's not necessary to use the unstable
+channel for the whole BSP just because one static linked package uses
+this feature.
+
+Therefore the recipe needs to be able to pull in the sources on demand
+and regardless of the global rust configuration.
+
+If everyone agrees to the above version (my snippet) I would drop the
+multidir patch in favor of the above version. If you have something
+other in mind, please share more insights.
+
+> [1] https://doc.rust-lang.org/cargo/reference/unstable.html#build-std
+> 
+> > That being said, the cfg-if v1 issue isn't solved by this. Sure I can
+> > ignore it since I'm no longer triggered with a solution I've suggested
+> > above, but other could still trigger it.
+> 
+> If they do then we can reconsider. In normal, intended usage of the
+> update-crates class and task (building a supported, maintained rust
+> application) v1 lockfiles should never happen.
+
+So you root for: "OK, now we're aware of this corner-case bug. Yes this
+patch fixes it but we don't need it till $someone else stumbles across
+the same issue again"
+
+TBH, I don't get this very strict dislike for the v1 handling. This is
+just a small patch and not very complex. It fixes a real problem.
+
+However, I will drop it in the next version, which introduces the
+cargo-build-std.bbclass since this is and always was my main focus with
+this patchset.
+
+Regards,
+  Marco
+
+> 
+> Alex
