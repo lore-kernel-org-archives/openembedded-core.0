@@ -1,172 +1,96 @@
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4710.1797366000553940068
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4983.1797366825883220087
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 12:20:00 -0800
+ Tue, 15 Dec 2026 12:33:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Q6nZ/UFi;
- spf=pass (domain: gmail.com, ip: 209.85.219.50, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9217fbf97fbso10314846d6.2
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:20:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797366000; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KDF5jxmKNSN+HS1UXz3sAsn12i5YXTYu0mPORn9SdKv/O6lCmYwBzwndq4XFpCo68V
-         IlY8YpnljAooyG+F/gunT+F4ZUvb0vOSKOeiiJ3nvE4q/14hdWaz+Qldp2RYx51zolgN
-         oXz5EngdExd7cJwdsvmcAPJLuY6aIuHwgCWL4Y0j8HH/R3u7mJF/BAPRWFhKMcfDF9b2
-         ureSDX1cZWqUARLKZbbz0t1IAdo9MflRczquSBp6l2J5PuCzktlv1K874S2Oe80QCDFi
-         NpxEcEgytlTA5rfbRIFu317c/OD0YLHXnarvgBsQsPt5x2lLzUBqnMHShp0kDP07zUYp
-         AyjQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ireO/IZmxZZKJnUNRMGhyGxeOuVgUXoQBkrQAPVvBp4=;
-        fh=z/SCAR2/gBSi9u6haJaAnv8Tj0scfpqDZoXMmw5d3CE=;
-        b=ed8ETzTWcxUxQXy2ygp1ooVMo1+oRwXTH31Nh9ukxB4d0KGE5xW71wUiA2n2q8ryxz
-         TGlvR65W2TZcIVMHttV4nVQ3RTIx3CR2CETkAQpt2E2vzH/a4/5wAOAhPnvJ9te9Z8J3
-         k5ag5k40P/k2u1L4T83+sBT5vECFA7Y1qrjvjSZyQBpFUMWJMjPDC+7b2UHrwZmG41tG
-         iTF8A60f0CNZ8c6thXe9Lffgy75Fb1ucLOmq7dy6mqFwIfEE7rtFFO46QdVZ/KhfhoTl
-         RtsmaA2gffnNNFHX1/FUgR8RazOMVgdE6psIZETQzcxPvQIIt6pNeSt7fw1KGb1nG/WC
-         bPRQ==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=ZweYdwDu;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.53, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so12398935e9.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:33:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797366000; x=1797970800; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ireO/IZmxZZKJnUNRMGhyGxeOuVgUXoQBkrQAPVvBp4=;
-        b=Q6nZ/UFiEYcTFlZaM5F7HnVKTwdhgldCIN/NuwAMMkY9hd2mF6A+traaL4QUH4Hkov
-         7O2ywr9lCcFTLyxYkkfhMhT5AYXeOgoC7UsZl5cZXKlMKJ11ajUlmW7pHLEZRtRCl4RD
-         gxHPx9wELgkdgydL4Kof6L8o4iAK0zgvDmCVO4D+J1Ymc3zJrRBJMf24m85pvP1MNwqJ
-         /9Jr7j3+qRTV5U7NCa5aK7PzIrzNgST1e+p8mbldhlWQjwrIDihTeOPL4oY3jYcX5J2P
-         ZmCdwDQdQjFg8iU/jeS+SIBeK4VMQw45AeYpeXYzUyTMcctfafI7enCWWxMwFGI+kFiH
-         D8cA==
+        d=linuxfoundation.org; s=google; t=1797366824; x=1797971624; darn=lists.openembedded.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=xV4M62UsypRRxr+SvxGnAwoHMjwbc6QQafXuKw8Ah+w=;
+        b=ZweYdwDu2ANnbApUu8rZt9dG/7rADnm+pBT1v2yrw2AkxzxOTnZGy3TfuJixADFctm
+         tnCFLMzju/nWvl3Gh0g89EHi9Ev/U5y4aZnAitD3z4CMHBgEpSevwPdgwk4tc81H5qZy
+         OVZpWtBL+BZzAmwDOkghNhzxds0LHXe60YmC0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366000; x=1797970800;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ireO/IZmxZZKJnUNRMGhyGxeOuVgUXoQBkrQAPVvBp4=;
-        b=jsS4TINeyC8sEerojGTaq7EJEyteAYQCc+JiDCXHC/XDtAG8IF3jedeFx1Gdnml+/h
-         FqNl6fzpmSEQa+d2HyzLggqLRo307gGFC6kIuo6ahUiZM5Qh2jKG1vQVQej/b34b4/8T
-         dyut5twGxHYOXT5LvFuTcoJoQnZxrs3AlepAND8VpPu3+YMQC3NTIGzP/bAzjyIuJ+rJ
-         f1g9Cjbfe0+8UuRqxKJli/wwIbZCfhrvtRUVwfmLOkpIg92Cls+R94oY2as1QT11x+C8
-         VT+YQzK8sxsdgbNJbDImorTldK8DQTcFIMEEN2Mxvy02SXd8KTEpdx5nID4aAQmi12T/
-         ubVg==
-X-Forwarded-Encrypted: i=1; AL+hErHL55aVg3PoY23BWCowawF2WJJ+yfvTZU5fS5u9NrHbBLA2aiKUD3eUTIvZvK3DdbWrNittsXvLyApXHrazwvx+ew==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uGocLC+3xWaY9cu45AFLCErz+1ai7ewKxJHs1ciKrZ44arl4g67
-	n3qMINnvAdU5BFYSFycfzY52+PX+8eV7hVRmXQeHrPURGEkWAB9/2hVLFH7b4u6qJI9dlFJNULR
-	vAHVxZi5RWwDl+Bp/TAvcmenPSYWJDbk=
-X-Gm-Gg: AZFdTZeS7RmthcZoJ4MVWCzznXWhYDSBwXILyPKkkdfunMngNKsCQM9rbOJzQ7KzHa6
-	MC9qEKkGi1b/OHMXVAF5tTOpWc0Gm8/UPlrssHqdBQUxQ23hbU7OedZf2RbzjtV8w8EpSswLz2E
-	Is1OOwWiyQ8PL9vHttLxmFvQf0VWQ9JZlQAHCrub6ckgcyISJvyKcW6XpbzoUkkng5Sx8DcpgCi
-	9QFnmQFgRrgnbFZb7El+KkDAOHyJphF8Cuf2RgpN/x9/yiaG6f1UmpvF8QjlZbjwyaFP7+m5e8J
-	YgiMbHbnwpT0MWNib9GMIQsIAEFgQVPxf/voqvaZiAYWwf5TTWUNeOtgnyRjcPOm+j5hMMcX7g/
-	Je3NCMpLLbXxEEA6pzQMYVICt923zzfmn2hgd29dYoW2t+XH8Vfotyogsk9CeEF3AJXcwitw=
-X-Received: by 2002:ad4:5d62:0:b0:923:f05d:8dfa with SMTP id
- 6a1803df08f44-9243599bd39mr6398786d6.54.1797365999660; Tue, 15 Dec 2026
- 12:19:59 -0800 (PST)
-MIME-Version: 1.0
-References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
- <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
- <CANNYZj8v_+2kD44JgULOCWX9yHcyME+=qMRxFV=RZMO=ct_OfQ@mail.gmail.com>
- <mttnh5heo7umbsbryljyyojom6r5ckpeeudzgeozrzf26mjw6l@ytviq4wovxpg>
- <CANNYZj9=pAeEqnOf6PatezPo9qrJx0iiN8hjyUeWCL_hkNFNPQ@mail.gmail.com>
- <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
- <CANNYZj_Y7hX-t3K+pY7ReM3KvohDXBGw_=9XnyVScJXJ1Htv+w@mail.gmail.com>
- <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
- <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com> <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
-In-Reply-To: <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Tue, 15 Dec 2026 21:19:47 +0100
-X-Gm-Features: Aa3M54quOuPQogNDis8rmMb39SKgfZhKO4IQPKPM06kAAksMQro6oDYjdUjZs9U
-Message-ID: <CANNYZj8qgZDqbpA6v9DETZUDX8K9ZbPboxoar-BF8NSuDkjh3w@mail.gmail.com>
-Subject: Re: [yocto] [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
- support v1 Cargo.lock format
-To: Marco Felsch <m.felsch@pengutronix.de>
-Cc: antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, paul@pbarker.dev, 
-	peter.kjellerstedt@axis.com, openembedded-core@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="000000000000f0f4450662b1e103"
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 20:20:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252948
-
---000000000000f0f4450662b1e103
+        d=1e100.net; s=20260707; t=1797366824; x=1797971624;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xV4M62UsypRRxr+SvxGnAwoHMjwbc6QQafXuKw8Ah+w=;
+        b=Vt2Nc4U8+Klf3Hg+Ep2J/GE6t+Fe3uQHIqxRezYFwsYRpKJpH50gPpf+OdyZCi97/+
+         69OB1xZWw8VQwxnJbJ33r7nDvv3OPPZIR9dY0XAkSG+D0k1lpbkElHatqkqPTawUMt8Z
+         kKlpv98/QIO7O04jmOzf1FxHK88bU9HDOUwna1stx6f8NQcD30NfeVgT/LvfWP3xt84L
+         tZJVEpf1luHpGYdycZeVUoCFzSQKbjMkao46jQjd2OvW3eUiO6yNMYz5g/+Jf1mB92LJ
+         WDegWGdVUVgNcfrrLt21Y8mU3N6HUTGAlTM91KdT4IVZx8Rn/xF/yzsTS8v7i6Mj34Mt
+         mDww==
+X-Gm-Message-State: AB4q+uELB9hvgB8CL4h80A3Ymh9/vxjLYQjyDD83QI7P23BjhW0odgnA
+	woneXUNXiK5zteH8RnMMt0DVdDTiu8k1G0yAkvCvH2A+tNf6zuuAPR9QgrlkoqNGoQo=
+X-Gm-Gg: AZFdTZe4xpObgUMA31AKWr13ZEMhe5zpp7uvOAlCoThAtIHcIJPu6iEnkO4JDwT0Afs
+	JAZC2YEpRxZ6Ccy/iTNd4B1yWg8mCGTW24kLsVvxED+l4jnILxN11qhE2wY7+W2KDlh2wZjrEyw
+	qE1FMZ0VD2glvoPJYBCvyD+/ljcP38f/cz1ObHU0TlYwFcphskCG2YrDEKpjWpJvSxOPCa5euXZ
+	xQvkEQlYToyU194TZZ9n8GGTgRVWXQwBgeipLV3LWOT6bLxBIrsO4Isc57YTIoN37AnL1brnH7M
+	ekxaVL034Ft83aNzJJQHdA08g5HJbgtqRP7iDYrWPaM+MuNjlC0/Swvtra7UY6PqA1dvOZpJepL
+	+depDMimzXzu0SKYXNElWP5RUNwRFAQd3mDe03Y54SYXkkeCdewsHcbM+WPJQfqQb9J9E159ROF
+	GZ/kZkfL3FUjHULfmAz8wCem9CvODEIXq2GGxv7dZSTosFhpIdXZStpUQccuPYRQTETKe9p6tf8
+	q5JdPsYc8vCqzM8O/JsRGid5umRTPtIkX8EP43cmQVqgJzf6h2xDdmu2e7GGEmVxOXweWozL1QN
+	ejFHNVk/jPG6gE6ywdNwxsS4151HGA0SwcPE8huQAEBiyZ2aS6pUhsHQxkcpm1UT/Q31gwawypM
+	HBkTn578ysJHclI9bog==
+X-Received: by 2002:a05:600c:5247:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd936cbe10mr2629135e9.28.1797366824296;
+        Tue, 15 Dec 2026 12:33:44 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from ?IPv6:2001:8b0:aba:5f3c:7b7f:e569:642c:d475? ([2001:8b0:aba:5f3c:7b7f:e569:642c:d475])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7ec72sm102732495e9.2.2026.12.15.12.33.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 12:33:43 -0800 (PST)
+Message-ID: <fd97fbeb364ed5c53af91a9eaa3d5a03214ad11e.camel@linuxfoundation.org>
+Subject: Re: [OE-core] [PATCH] meta-skeleton: add an example selftest
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
+To: alex.kanavin@gmail.com, antonin.godard@bootlin.com
+Cc: openembedded-core@lists.openembedded.org, Thomas Petazzoni
+	 <thomas.petazzoni@bootlin.com>
+Date: Tue, 15 Dec 2026 20:33:43 +0000
+In-Reply-To: <CANNYZj9-QAh8G-MbyNXpC6cVkRK2Hb-q9JHbVYGB6Cp-FWoaxg@mail.gmail.com>
+References: <20261215-meta-skeleton-tests-v1-1-230ee883474a@bootlin.com>
+	 <CANNYZj9-QAh8G-MbyNXpC6cVkRK2Hb-q9JHbVYGB6Cp-FWoaxg@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
-
-On Tue, 15 Dec 2026 at 20:30, Marco Felsch <m.felsch@pengutronix.de> wrote:
-
-> Can you please elaborate (small snippet for hello-rs) how this would fit
-> my need to pull in:
->   1) the package sources and
->   2) the rust std sources
->
-> IMHO the cfg-if issue can still be triggered.
->
-> If your package pulls in the cfg-if package as depedency and no one
-> pulls in in the rustc-std-workspace-core, you would never add it
-> rustc-std-workspace-core to the cargo source list which gets pulled by
-> bitbake to build the local cargo registry or did I miss something?
->
-
-Before we discuss further, I forgot to mention another problem: if oe-core
-updates the rust recipe to a newer version, then the list of standard
-library crates generated by update_crates task from a previous version's
-sysroot installation and written into SRC_URI in a recipe becomes
-mismatched with it. And that will invite trouble and mysterious failures.
-Basically Cargo.lock of the standard library will ask for one set of
-versions, the recipe will provide a different set, and cargo will not be
-able to find what is locked, and fail. Is this the case?
-
-If it is, then the only idea I have right now, is to adjust the rust recipe
-(via .bbappend) to put all the crates from the unpacked source into the
-sysroot, and then have the recipe that needs to use -Z build-std to get
-them from the sysroot and place them into ${WORKDIR} in a layout identical
-to what the crate fetcher would do. Heavy and horrible but guarantees that
-they will match. You can probably speed it up by using hard links.
-
-Alex
-
-Alex
-
---000000000000f0f4450662b1e103
-Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-10build1 
+MIME-Version: 1.0
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 20:33:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252949
 
-<div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr">On Tue, 15 Dec 2026 at 2=
-0:30, Marco Felsch &lt;<a href=3D"mailto:m.felsch@pengutronix.de" target=3D=
-"_blank">m.felsch@pengutronix.de</a>&gt; wrote:</div><div dir=3D"ltr"><div =
-class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0px=
- 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">
-Can you please elaborate (small snippet for hello-rs) how this would fit<br=
->
-my need to pull in:<br>
-=C2=A0 1) the package sources and<br>
-=C2=A0 2) the rust std sources<br>
-<br>
-IMHO the cfg-if issue can still be triggered.<br>
-<br>
-If your package pulls in the cfg-if package as depedency and no one<br>
-pulls in in the rustc-std-workspace-core, you would never add it<br>
-rustc-std-workspace-core to the cargo source list which gets pulled by<br>
-bitbake to build the local cargo registry or did I miss something?<br></blo=
-ckquote><br></div><div class=3D"gmail_quote">Before we discuss further, I f=
-orgot to mention another problem: if oe-core updates the rust recipe to a n=
-ewer version, then the list of standard library crates generated by update_=
-crates task from a previous version&#39;s sysroot installation and written =
-into SRC_URI in a recipe becomes mismatched with it. And that will invite t=
-rouble and mysterious failures. Basically Cargo.lock of the standard librar=
-y will ask for one set of versions, the recipe will provide a different set=
-, and cargo will not be able to find what is locked, and fail. Is this the =
-case?</div><div class=3D"gmail_quote"><br></div><div class=3D"gmail_quote">=
-If it is, then the only idea I have right now, is to adjust the rust recipe=
- (via .bbappend) to put all the crates from the unpacked source into the sy=
-sroot, and then have the recipe that needs to use -Z build-std to get them =
-from the sysroot and place them into ${WORKDIR} in a layout identical to wh=
-at the crate fetcher would do. Heavy and horrible but guarantees that they =
-will match. You can probably speed it up by using hard links.</div><div cla=
-ss=3D"gmail_quote"><br></div><div class=3D"gmail_quote">Alex</div><div clas=
-s=3D"gmail_quote"><br></div><div class=3D"gmail_quote">Alex</div></div>
-</div>
-</div>
+On Tue, 2026-12-15 at 19:16 +0100, Alexander Kanavin via openembedded-
+core wrote:
+> On Tue, 15 Dec 2026 at 11:47, Antonin Godard via openembedded-core
+> <antonin.godard=3Dbootlin.com@lists.openembedded.org> wrote:
+> > In meta-skeletin, show how layers can add their own selftests by
+> > simply
+> > creating the expected directory layout in lib/.
+> >=20
+>=20
+>=20
+> I wonder if we should have a selftest for this selftest, e.g. one of
+> the tests in=C2=A0meta/lib/oeqa/selftest/cases/bblayers.py that adds meta=
+-
+> skeleton could run 'oe-selftest -l' and verify that this selftest is
+> in the output?
+>=20
 
---000000000000f0f4450662b1e103--
+In theory the test reports we get from release builds will list it as
+missing on a regression report if it were not to run and had
+previously.
+
+Whether we'd notice that is a different question but that is the
+theory. There is a lot of noise at the moment but that is slowly being
+worked on and improving.
+
+Cheers,
+
+Richard
