@@ -1,62 +1,62 @@
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1540.1797378011429309853
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1550.1797378015275947101
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:40:11 -0800
+ Tue, 15 Dec 2026 15:40:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=VS3rjV/D;
- spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so341440f8f.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:11 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=Zp4kcQVV;
+ spf=pass (domain: smile.fr, ip: 209.85.128.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so12207865e9.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797378010; x=1797982810; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797378014; x=1797982814; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=5rjk6qGTM7uhnLsAF5wFv7R1qQudPZFxuc9OGON9gxA=;
-        b=VS3rjV/DAm/3F8Po8zFWIgEwZf/GUWWquOdn1kMhVBnOA9uAhYWFRpmr5CV6TYzkHG
-         LeLQKQDsUWV5nShbg/QFNjb44lxYAylAS1RdadvKGwW369PS/YWBxj8XO67Sp3D/6g4K
-         CTO/vUBQPWhNWl05x88/DUS8Jaw5uXjdq7cyYcmke73Lm+X0nV2UKETRUOjmgIpIw5cW
-         b5YN9ejH/3PS1zlMqoztQ5SFC/CzSQfYA519vR3Bfj9M6Cc8+QAYXCKx7sGhi+SEYbL5
-         wK4dUxtNDQ5iCC9Mll852wZLM8DgQ+FXKlxHRNrBLAVA7kR5jymQERrtgZ0LHZkUO7x/
-         8c/Q==
+        bh=ZBhXGH+nwWp1MXBZwu0M3j3mkLqM5H/LesoeEU0r1So=;
+        b=Zp4kcQVVhe6l50KLALvG0SHluypZq2ydohQwnbaj7iPIngkg7OBx83VsLozgX15uAP
+         oMZkOOvwVNFRvsfZ4rPbKvMFVwyqletnch7U+U4dpwVpUr9nin4H+Hv3oR1CKbLPXire
+         J4gfc0OSPFvZWFyPRjyaLMhztvLl2iUjw8B/IgC6NEWy4wGyPnW5xEAyXYpehlTTJUAx
+         dyOETthPfqESYav8HwTuMHkmABl6B/hINZ6PZ9Eaeug9Q2IpUEUDpYwINYaO1aAoBCTv
+         tLYN5hX2VeQGOQp3wuz/MLGvzJZAssZEDxL28jnA0LHnKsk1qviVUvGY9ym9b0F05dkp
+         XD/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378010; x=1797982810;
+        d=1e100.net; s=20260707; t=1797378014; x=1797982814;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=5rjk6qGTM7uhnLsAF5wFv7R1qQudPZFxuc9OGON9gxA=;
-        b=h3RTrvdJnCp/ayrTNI4fc7/2nz32BTSTL/bnIw0a72NypWSHim9geZNc3rHTgEfHUO
-         HqqKXhhNdVPTwNCFSpr6jsiFkW/NlQZjBgMn0rF+UFLVAj0zNWYpku3jhaxajfAsUuni
-         Gti1JBTC+KaXDherwQdSO6DE5yVHwYWT5ebF12QaRCWOibFUrm51+QbZ4AGGvx5lBFmO
-         iMobcgmkOqSz4F2AKe0CVyBtfjkoL4z2JTI4dc9AEZWmYOcJ11vgoeoGM9aaRYoMF19x
-         zDj2BSRGyMndbGlnjm8VVWBpbAZ7iJdZEBk5K/fa498hDToCGNE8BAsrqA8wWObdHJ69
-         fa6w==
-X-Gm-Message-State: AB4q+uEEA3O5+Bmbdt9G5IE28FTLUbikFntJoVAAd/GWzwc2gDYHQ02C
-	beqf4JJQYOhczh8h2rPDZL0gmNoL/GZACDontunGSmLYLglkjKSCObKzN2boELIu7boMorxvubC
-	QP+38eVE=
-X-Gm-Gg: AZFdTZf8YMAAGZ+JQBhCC4vuPMvAPWUcgp41a11ni4XGrENsIbNlWln6EqorW6Npob0
-	8ExAObN2eyPOdFWThbOcKtg06Tq9tCmgcsjoXTYgwGOzTpVa8oyWJw8aA74qZPkGLySPzg1b+AH
-	F9QYM6VZ6mBo/HeD+5ne+/IS1c4GqFkbm1kiD7xNiZyvN0GouClUYOX3OyFH3C1uIRZke8WlTmF
-	rDN0mvhNiuCoOnJ0vAbp5XSNWDaA8Whv7pATDhAfS7zt6OmZdWEnCqkqebYNFQATGa4Vum0rlAo
-	vZNUtqgjp8sM/KGMCJt0dnrojQMyLHIQ3aM3qXvRjQw8Zu0IyUmw8jG+A4cUYu78rwzc9HnmoEB
-	bZ5oHTTpS7aMXxWZMih5Ge1fwV3fs6PanMX+gLmAraWgCjUpFIcnlmX19sMsEbEYe8glQZDwK7J
-	wtXS8LY/dMt+1GwBFGSNkzfIOaDYFu9ZBsuWJKoouZwiDzmSD4JEjkt4JzPINp6L6Vp8EK9hM4l
-	LFXhLx1shVuM7Dnwx9JQdedRYbm84VRBuYmDjjE/1S5mFNac9EZG1X6yMKp8x9C+FND8NfbRa/J
-	vVl7cDp7b1OLrYAEiliMUsJVtx7OdeWCr74yrTbcQ6Gly8OLD4a3Ueq7vxVouyyj4bC748ff72Q
-	aqK0Fw9QDNVfE7ptkxECJS8ea1q78S5D2QQt7bwNcEJ6+sSLCfw==
-X-Received: by 2002:a05:6000:388:b0:4d1:41c0:23ad with SMTP id ffacd0b85a97d-4ea7f0a83d9mr749199f8f.24.1797378010030;
-        Tue, 15 Dec 2026 15:40:10 -0800 (PST)
+        bh=ZBhXGH+nwWp1MXBZwu0M3j3mkLqM5H/LesoeEU0r1So=;
+        b=RsPR4XbHhAHbWUC6YDtx2m95ak0W3pGith0MGyHVPqiGjXamYQEyNMkCUGLWwEkLTL
+         Dp1vbvrd+DblclcbBSxtdhvWoPYx/VIfI7IeRzS9SMsQLji8uu5WbByjumqVVyeLWOyH
+         mcNxFA/uw0Vkn97GDgnoebnZxz9SZNAeu+g2uHKxB+k54p6pNcHVhvPICI5RLVOGyDyp
+         wBpMdeLBdXeQ4CzOSwwhH0p9Ype10jGGmSW3viepJOPIbsOtlL9mg/MYpMigV2xCd14M
+         zaWDlVHLwDFzL5y72NZj+nsLpFJSlERmDTp1RDdPMdQDlwkuUo3upEHO4GCPb2XNMxH0
+         BMtA==
+X-Gm-Message-State: AB4q+uEvwIHI95fLFbrHX2KpzoOnxQQlMNB+pl0eliwRvPG8jhqZpdNh
+	jVMEOceFusu+P5oVSx2Lqw8wST3l02LG9GgKkiOsQw+I+esmbQGexp9ypQZBOQq4c7RqsSD0+p6
+	3e7wpzgg=
+X-Gm-Gg: AZFdTZeykoc6AdHvNPujdy6gG1RN7i1mR/T7qkeIo9WOKhkRuoxP8mCLLgBXv5Xje+M
+	BAdOVAR4tcuf7aTt3kgWESGKoXCQE+R0vcNQPoVjJ6jDf6q3hemlLUGqTQQxpU1MRYyQyPiOm63
+	7YiH8SpTUVstpdyn6GrRe6q4C+sjYtaoOQhRYL1n+rFuH+nyF/G7xrZniW2BfHcKNeuKVzhFllk
+	ouZUpKOGqaWTgIFRcV9x8rNg4u/I8KUq+JKKNrY4AmWOPq+PkcQfKI1ASAlEh+a1BTVAAc+ombj
+	xpoQbrzDIymtNz3r0ofhz3fAN/qHBNI8e6/6kz2Cq1guKUpgkoIVNP+NTC2S6fywju72zKQNRSY
+	NMr7IwWm6kQsnqllTTa97WOKBhtBD9VVG4TmQnTeyC1S+YCsTJivn9qurSK2aJo2xBc2vvRWoA4
+	0MUfudpMMKLncXNocbItOk6t1KJrucVUE3fZphlzYhlh1iPS3o0gX4ekXNDD7eIWhvikvFmqFFP
+	M+eSajoBvKBvfu/Hz0hV0QDNz4xobnksa/V8c4a2deGlvkXLk/xzx2Mpn1nI0AfSCxgeVvD/8A/
+	t+Z1J5ke93LwlpNIqP7Vn5MHRRERJPkbJGd16vwDVywCg0eICLQA2apsxH8VDtQiFvZrjDPLehW
+	Bmt+2a2a/cNXSlOs7NGIuCPBw47ciuscvmoQaqvaJEFZ2hkTxag==
+X-Received: by 2002:a05:600c:c168:b0:4bd:8d60:42e7 with SMTP id 5b1f17b1804b1-4bd93a17689mr8555615e9.10.1797378013957;
+        Tue, 15 Dec 2026 15:40:13 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.13
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:40:09 -0800 (PST)
+        Tue, 15 Dec 2026 15:40:13 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 64/78] gnutls: patch CVE-2026-127040
-Date: Wed, 16 Dec 2026 00:38:59 +0100
-Message-ID: <087e6f006d58d30223ae58a27a6cf3ea4fe2af93.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 72/78] python3: set status of CVE-2026-19672
+Date: Wed, 16 Dec 2026 00:39:07 +0100
+Message-ID: <fec7efee3e00c741b988f9becb767ca3ea2b740b.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,69 +64,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253021
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253029
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
 
-Pick patch referencing this CVE.
+CVE DB has this CVE as fixed in 3.16, backports to older releases is not
+recognized.
+Exact commits and their tags can be found in [1].
+For 3.14 branch it's v3.14.8.
+
+[1] https://security-tracker.debian.org/tracker/CVE-2026-19672
 
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
+[YC: fixed a 3.15 -> 3.14 typo]
 ---
- .../gnutls/gnutls/CVE-2026-127040.patch       | 33 +++++++++++++++++++
- meta/recipes-support/gnutls/gnutls_3.8.12.bb  |  1 +
- 2 files changed, 34 insertions(+)
- create mode 100644 meta/recipes-support/gnutls/gnutls/CVE-2026-127040.patch
+ meta/recipes-devtools/python/python3_3.14.11.bb | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/meta/recipes-support/gnutls/gnutls/CVE-2026-127040.patch b/meta/recipes-support/gnutls/gnutls/CVE-2026-127040.patch
-new file mode 100644
-index 00000000000..8733ce30f77
---- /dev/null
-+++ b/meta/recipes-support/gnutls/gnutls/CVE-2026-127040.patch
-@@ -0,0 +1,33 @@
-+From 8767518753a633e5ef59f112310db8dc9ff6771a Mon Sep 17 00:00:00 2001
-+From: Zoltan Fridrich <zfridric@redhat.com>
-+Date: Tue, 5 May 2026 14:51:00 +0200
-+Subject: [PATCH] rsa_psk.c: add missing return
-+
-+Fixes: #1868
-+Fixes: CVE-2026-127040
-+Fixes: GNUTLS-SA-2026-11-18-2
-+Severity: Low
-+Introduced-in: f032324af70b8420f7b550f3277efd4a9cd2b2dd 3.7.7
-+Reported-by: Joshua Rogers of AISLE Research Team <joshua@joshua.hu>
-+Signed-off-by: Zoltan Fridrich <zfridric@redhat.com>
-+
-+CVE: CVE-2026-127040
-+Upstream-Status: Backport [https://gitlab.com/gnutls/gnutls/-/commit/8767518753a633e5ef59f112310db8dc9ff6771a]
-+Signed-off-by: Peter Marko <peter.marko@siemens.com>
-+---
-+ lib/auth/rsa_psk.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/lib/auth/rsa_psk.c b/lib/auth/rsa_psk.c
-+index bf88cad0b..240558f55 100644
-+--- a/lib/auth/rsa_psk.c
-++++ b/lib/auth/rsa_psk.c
-+@@ -298,7 +298,7 @@ static int _gnutls_proc_rsa_psk_client_kx(gnutls_session_t session,
-+ 
-+ 	ret = _gnutls_copy_psk_username(info, username);
-+ 	if (ret < 0)
-+-		gnutls_assert_val(ret);
-++		return gnutls_assert_val(ret);
-+ 
-+ 	/* Adjust data so it points to EncryptedPreMasterSecret */
-+ 	data += username.size + 2;
-diff --git a/meta/recipes-support/gnutls/gnutls_3.8.12.bb b/meta/recipes-support/gnutls/gnutls_3.8.12.bb
-index 4fd9106ca21..6cb085be036 100644
---- a/meta/recipes-support/gnutls/gnutls_3.8.12.bb
-+++ b/meta/recipes-support/gnutls/gnutls_3.8.12.bb
-@@ -52,6 +52,7 @@ SRC_URI = "https://www.gnupg.org/ftp/gcrypt/gnutls/v${SHRT_VER}/gnutls-${PV}.tar
-            file://CVE-2026-5260_p1.patch \
-            file://CVE-2026-5260_p2.patch \
-            file://CVE-2026-127039.patch \
-+           file://CVE-2026-127040.patch \
-            "
+diff --git a/meta/recipes-devtools/python/python3_3.14.11.bb b/meta/recipes-devtools/python/python3_3.14.11.bb
+index 1875304b9bb..d02dde9ec06 100644
+--- a/meta/recipes-devtools/python/python3_3.14.11.bb
++++ b/meta/recipes-devtools/python/python3_3.14.11.bb
+@@ -51,6 +51,8 @@ inherit upstream-stable-release-point
  
- SRC_URI[sha256sum] = "a7b341421bfd459acf7a374ca4af3b9e06608dcd7bd792b2bf470bea012b8e51"
+ CVE_PRODUCT = "python:python python_software_foundation:python cpython"
+ 
++CVE_STATUS[CVE-2026-19672] = "cpe-stable-backport: Fixed from version 3.14.8"
++
+ PYTHON_MAJMIN = "3.14"
+ 
+ S = "${UNPACKDIR}/Python-${PV}"
