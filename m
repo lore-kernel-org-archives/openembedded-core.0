@@ -1,177 +1,190 @@
-Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3015.1797361262074345354
+Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.16])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3606.1797362766224429853
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 11:01:02 -0800
+ Tue, 15 Dec 2026 11:26:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=jf5MrQnR;
- spf=none, err=permanent DNS error (domain: oak-lpgbuild13.wrs.com, ip: 205.220.178.238, mailfrom: prvs=6809e3408a=vgarigan@oak-lpgbuild13.wrs.com)
-Received: from pps.filterd (m0250812.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFH0DpX281248
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 19:01:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=104dalw9c
-	2McvoWqP6J292X3IhDm8EhIRLCYzGxR+Rg=; b=jf5MrQnRLssvAuTNZ7b0giLKK
-	CZsjlrAZymTBY+jZIgoDVTOgN6V1SPDoe6ftVFsgoORiswZ1MGrh63/St3nGSUZ7
-	DWg1qXIQc4acvywPrbqK/hV2B0VPTVG6PQXiNx3Nj6swcUS7C5FLqfVnsD5bbv3s
-	zzslUGK0q/1IVLXCw9mORUQhDLgZunuwfopxgJGInZqxwIaIGlcmzU9yyBuZYZwH
-	Bjj3bFPEyfeGzF+YksjCWNWPuPcc78shbczXSaY6b0mNfsQ22DuyB5069S4OXLW8
-	7riiErxjnSdFngtBgn/+QlE+g3HGRmNq3nuiGyGGeNJNnGTYKa3WSb//umz1w==
-Received: from ala-exchng02.corp.ad.wrs.com (ala-exchng02.wrs.com [128.224.246.37])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jgyat458y-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 19:01:00 +0000 (GMT)
-Received: from ala-p2exch01.corp.ad.wrs.com (10.11.226.101) by
- ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.1.2507.61; Tue, 15 Dec 2026 11:00:59 -0800
-Received: from ala-exchng01.corp.ad.wrs.com (10.11.224.121) by
- ala-p2exch01.corp.ad.wrs.com (10.11.226.101) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.46; Tue, 15 Dec 2026 11:00:59 -0800
-Received: from oak-lpgbuild13.wrs.com (10.11.232.110) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server id
- 15.1.2507.61 via Frontend Transport; Tue, 15 Dec 2026 11:00:58 -0800
-Received: by oak-lpgbuild13.wrs.com (Postfix, from userid 1762445478)
-	id 099B44BC04D7; Tue, 15 Dec 2026 19:00:59 +0000 (UTC)
-From: Venkata Gariganti <venkata.gariganti@windriver.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: Venkata Gariganti <venkata.gariganti@windriver.com>
-Subject: [blacksail][PATCH] libfontenc: patch CVE-2026-109908
-Date: Tue, 15 Dec 2026 19:00:57 +0000
-Message-ID: <20261215190057.4161347-1-venkata.gariganti@windriver.com>
-X-Mailer: git-send-email 2.52.0
+ dkim=pass header.i=@est.tech header.s=selector1 header.b=OPhhmH2i;
+ spf=pass (domain: est.tech, ip: 40.107.159.16, mailfrom: david.nystrom@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JexGXREHBXhWDEj4RdglGyYJezSOJd1Y9z8YQH7+aoP8tmljFI1feawwHiW6w+bnShar7XylLRtASekXtUB8fR0YvJcE3jeilW7UFLEKmdCbr+hy3a/GbvIgIbm3DQEg/Kb+037rW2WcZyCxyFD5olPRHY8n14PgJukPDBshWPyO6ToFFZmI/F4beh/++lvwFe1KcmGPocbe3CDvEUkD6Mc4X0EOdsg7bA6S1GNl6ubCGcEAkWH6lSdwPTToFVLINdUbk/31prnX50kbiNXwwE29+5mRAIMefD6W8wRK3srq50eMdipyu4ZdYdBadN3tGEKe4fT0tte8VtlO0sy1Hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rlqtg8d1OmIPRCxE268IoOU8XGAZjPEW9s8uPNJjl90=;
+ b=HKRVWxUM1Mvg16TPuQyzEY9c/wus0EHTU3B6oTJdplvM/4eG3UPf21gV/s7B89TSDR6o+EsQXPq2YI/b+OshHzjABoeGrLUm2OvO2xPRLjZ13ZJNwhG2E7XSfnWif6W4wmuVBeDjvSKyRS0Bz9KVaiWvEBPUL4E3AOEO53xZW9G1BT1E4EZcApHTCm7cTA+bynFYukwguZgfY4ofVtqAu9gZyJy17tGSmGMcvSDbYa6gJ3QL0/ATT8iy66BlyoWwrzWt77ORr8H1Mp9o7/ofsIO5GQiJnf2xh6OIoQd1ftdOPmPrAHmAjCoCrkAxC8HT5L0iGFQ2VTPzt+IRvu/sbw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rlqtg8d1OmIPRCxE268IoOU8XGAZjPEW9s8uPNJjl90=;
+ b=OPhhmH2iop4PcY6dI3Zx6CdybhM5aO3sqxGttZrbBbDuykn1+gdkMaJBGsAfmdQk/6ZwzFIaIGwZXQ+GagR23LG3jRmSZezi1YC0vjyTaLsFghcL34vzzhMwQBq6VVWjW76ShvaqeCfvFcRXWg3oR3mERA599IvCJ/15Cztzx7Az8urFnYPuCv9qYL0udwc0g5mjvqGj729PHarQsOooF6KS/OF6RdD9c3/3g60KWGCIkl1xmjUAaxKxWyNx5pTZI+MFDlKRRGdOFOGFPd/I9E5jCGVnMJxpS9PqsI+pI26oJug8DkS94ovNajdYxRJVI8Aa78XxtZZy0udk0CzgIg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:150:606::18) by DU4P189MB3752.EURP189.PROD.OUTLOOK.COM with HTTP
+ via P2P; Tue, 15 Dec 2026 19:26:01 +0000
+Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+ ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+ ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 19:26:01 +0000
+Date: Tue, 15 Dec 2026 20:25:52 +0100 (CET)
+From: =?ISO-8859-15?Q?David_Nystr=F6m?= <david.nystrom@est.tech>
+To: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+cc: =?ISO-8859-15?Q?David_Nystr=F6m?= <david.nystrom@est.tech>, 
+    openembedded-core@lists.openembedded.org
+Subject: Re: [OE-core] [PATCH 2/6] kea: run kea-dhcp4 unprivileged and harden
+ the service
+In-Reply-To: <DNLFQ2KNPZPQ.9VBCQHTTFL64@bootlin.com>
+Message-ID: <7ab27a38-9cff-f369-a2fb-e72ba903dd65@est.tech>
+References: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech> <20261214-harden_kea-v1-2-a58c9f20f03e@est.tech> <DNLFQ2KNPZPQ.9VBCQHTTFL64@bootlin.com>
+Content-Type: multipart/mixed; boundary=832332917759627111797362752399627
+X-ClientProxiedBy: GV2PEPF000467F4.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:158:400::38e) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:150:606::18)
+Return-Path: david.nystrom@est.tech
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3NSBTYWx0ZWRfX/r3dbMG8dBgi
- zNp/fFlStyqoIvoahD4FdQCyCqbvgmlfypoO7ZKfWQojeJHhAQEJsb+MxpLMEfEbke1JmdeBN+k
- lnkkgNt1Q/nsUiySnz5/kcjiJugnYXbb/47owdtOgSVsR0x8vHFj
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3NSBTYWx0ZWRfX8V0oSgK9mbwj
- NnUMgYwtSceqPNRT87MXcn7lyEtwl9CNo7h4HpoYJkbjmnE1KjCvKDj4SLseI6fQNtmq0HstqfY
- CufkjkYRglnt9fpZNHtAjHfFt9tK2zThUuKv3ZLCQd+rRnvdpsH/vq1k63UDr7GUQuO8BpG0Omu
- oeQxMzZ/75nL+QHQP0zZvznAStIGzBX26P4uM2QjJEsvDwg2+wj1ZyN2GAUeHGrU4jm6y1/Z+4k
- vWYercVJuW43WGtMi6rpVIWJAG0yWZgBNxTmPSBWlBYWljXxN5MImnfs6YSfCMUKt4xXpADtCSf
- aPdIZ8NzC/0bRn2IV9qYAAbVIr3OohA8neYa/DtpNSi/aGTdf0e9WIHIoQn352ggzN4/0LDbtiV
- sLlO589eF8CiGE+HLUNkCOxcGSvDEa6QB0IZZbKMwKvAJ2hDBuJuyCASiU1ZPwZjbAJ+p9a1EXu
- sujxGMUOztFoOMiwhhA==
-X-Proofpoint-ORIG-GUID: BAJWatMHM-ysnYn5hTN4Drz1k5GMk9US
-X-Authority-Analysis: v=2.4 cv=MJ31C8Zl c=1 sm=1 tr=0 ts=6b218e6c cx=c_pps
- a=Lg6ja3A245NiLSnFpY5YKQ==:117 a=Lg6ja3A245NiLSnFpY5YKQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
- a=fTW__CHxibyLmBMfj2wP:22 a=xNf9USuDAAAA:8 a=PYnjg3YJAAAA:8 a=aR16PxjQAAAA:8
- a=e5mUnYsNAAAA:8 a=t7CeM3EgAAAA:8 a=D31QgfloAAAA:8 a=rfdWysSoURDlw0jm_nkA:9
- a=zbFvvTOBjyH4ze5LlUjX:22 a=Vxmtnl_E_bksehYqCbjh:22 a=FdTzh2GWekK77mhwV6Dw:22
- a=I6paTPn9_Px6ARgSWtWf:22
-X-Proofpoint-GUID: BAJWatMHM-ysnYn5hTN4Drz1k5GMk9US
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 adultscore=0 impostorscore=0 lowpriorityscore=0
- phishscore=0 malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1011
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150075
+X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|DU4P189MB3752:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: e0576ff2-b4a0-4375-a37f-29f3fec71894
+request-id: 1d30eefa-5db4-4d33-e2d9-08df5ae140dd
+X-MS-Office365-Filtering-Correlation-Id: 1d30eefa-5db4-4d33-e2d9-08df5ae140dd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|10070799003|1800799024|23010399003|366016|4143699003|11063799006|56012099006|29003799003|12006099003|25016099003|6133799003|3023799007|18002099003|22082099003|261102123227099003|261022075727099003|261026121527099003|261022113327099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 68Ax3Y9ZSl1VrlCJYlV1qyJAXbiHR4wal3p4q+AZciAbm+cvvM9Bh/hQf7bYDD999XoXTu9tVUCd7uaOkQ04Bvyl/Ld9Zry8f6Nn/dw23fnHR+24BQzjMIU8sVjcs9UUNYDzow2porGtoenmuZldOHXvX/H2tBolPcXvd20kx8wOESbl3ZR/HJcsOnzeJ0i9moFElSyn5GCyU2CQAVvZmE/FtZ2XYAnSkrcCq5ASLir+jHtYFY378HyZEm8iX9K1jb/SQZYDFo8AB52PvNj+7F44H7+FbbI+1oGKltC2n5uIKxfOQuIR+IZZe2LpHBKa28gKbLZE8ZgM6CkBkvA3jC0SrgaI0olN7c6WhiLDnWCP1z1on+tp2ddhNlBHoPwn0CRurLpUaQ4OzwcL4r67zN06OL6B04Lu0QnpbZD7vBs85VhKh2dI+ypefMyrvGddb2t01avBbR9IJTMAKcr/+snjlQ98nEQW8ZYcoiQculeZvZ5kqIUARy4AC2tTg9Am0OeFRBhAFgVe3Oy6BSnBnIPBOcv901aQj5xMZfZCeSeCM8v225KI0klFUzHQCOm2Ev8ntCD3q3oCTgaQSsO1Ga9qv92uYsAZp3JQOUaxjBs=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(1800799024)(23010399003)(366016)(4143699003)(11063799006)(56012099006)(29003799003)(12006099003)(25016099003)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261022075727099003)(261026121527099003)(261022113327099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z2kya055YzM2Q0dxVk9VRVd1T0c0UE9taW1zOWZ6OHJ5S05DeGNvb2phL3N1?=
+ =?utf-8?B?ajY5N3krcEFHUHc5ak16UnB3V05iV29iZ0dKWlNYbHdlcm5HeVFtQWg3NmNq?=
+ =?utf-8?B?SUVMTngxTEJoSUh1VjkzalF3eVNDaURvRktHdlhEbnBPakkzTUpjditIVmdD?=
+ =?utf-8?B?SzNmR0k1Zi9LbWtOVURzK1o1bUMrZ3F4bDVrYVlYeGpDUEZMYXFNL2pnZi9C?=
+ =?utf-8?B?bHBlSXRuQ0pKNTUwY240WE5McVF4VXFia1FOMHU3YVFHRHpsVTV4dTFUeTlE?=
+ =?utf-8?B?eU5qUlV5M3NBdnBWRWZqbWllSFl4MW9BVTVVZUphYnQyM01MRWRHUm93UitQ?=
+ =?utf-8?B?RlNEbTlENWNraW83ZlM1UHp1SHBJRHNpRkNrQUZYb3V0TFdkM3NDdUVUZHJC?=
+ =?utf-8?B?RWhDRjdsU05lSEUxVm9oeU1JdU05dVE0TXhPM2JTK2l1WStQbUpqeWZIY0VQ?=
+ =?utf-8?B?akQyb01mMndCTWxFZDBsWndzSUJtcFF4dGJ3Q2pxaG1XUnlhK1dLd3g0RGox?=
+ =?utf-8?B?cWVhUkx1NDRqOVFJNXlLcU0rNTIrSTNhQWdrU3VhNmJGak5iMkNjS1MwMjk4?=
+ =?utf-8?B?NFcybW15WVVvcTVDK1U2TFBlTGZoMTNubFk4bUNnOTM5T0JwUm1qKzk5bm5U?=
+ =?utf-8?B?OVJ3NDN2WnMvZE9lZklwNG1BcjMvTkkvUmJ0d2hmZmZoenNTOXNhbTh2MXpN?=
+ =?utf-8?B?OWlLZlFBWFY2UHhmT3BEaDZOSFZyS2lKejRTYmVqSmxtNjd4RklVMGxZMWtv?=
+ =?utf-8?B?dHNGU0wzQmNyei9POUFWUzdyTEpjSEhzVkMwbHpobDFiL2kyNzh1UURGOXRZ?=
+ =?utf-8?B?MUtNODJ2ay95aHJiUVJEQmpwNVY4enZIUWY5WDBnRFdCRVhpRzllRk9ScVR6?=
+ =?utf-8?B?UHJreTNiUVpvTmRqRHB1VTZ6NFlVWkppM1RJaHFzOU1ZV1YxcHo0QlVYU0VR?=
+ =?utf-8?B?TFRZMjd0UmNqbE9yZHlDb0h4dnVMVFd5ZGlrVUtTcXIxOU5NOVZ6SU5mOHQ3?=
+ =?utf-8?B?Ry9WL0ZpY1RQUnBQdTNxUERORFFBVlN3WVRwTm42V0ZhVTdVUGlhOEVQSDJJ?=
+ =?utf-8?B?QXFEZGt2WWMxazBVa2lWQktlb3BhZmJYbUFnZHA2blNmSlF4RnBrdkpETFdr?=
+ =?utf-8?B?dFZrYTJNU3BNRi9ZSDBlUmFvOFd3S1NLa1IwU3M4bUhnY3hzVm1nOWdXSy9h?=
+ =?utf-8?B?S0dLVWJmcEFyNEpqRlRrMHRYODRTaytEUHcxTmIzeS9IellpQ0V0aExDRDA1?=
+ =?utf-8?B?TWJsN093VUU2bXlUTEdBc3lsTks2OHp0eVUyZEptQnp2ZkhKZG9sdE9sd0dU?=
+ =?utf-8?B?N3VLYUpsb1IyR2NES3czOTVmdkJhUzRMZ1lrRWl3R1REeVlHQktJWkhpdzRa?=
+ =?utf-8?B?czFQQ2FQcGM0ck9OTStFSk56R3lCOEZkVXpnRWVxTG45ZmI2aWtRY3Y4TFhs?=
+ =?utf-8?B?c28vUmxMVHphTmgzTkp3NlNURHRzZjNlNGEyakFJcE14aXM2RGJlR0Z0TzA3?=
+ =?utf-8?B?cTFNRDBtYk9PR0NBRUdmNTlkWEdiclBJSWUxVDZPemw2aDZCUHNHeVFlbVNI?=
+ =?utf-8?B?Qi82ckdtemNsODZTQ2NKTFhreEJuc3pHTkJjKzk5akkrUE0xMVEveTN0UDdM?=
+ =?utf-8?B?UHNJZUt3eGtvYmJkanQ4K2FmTnBHdncwOEl5SmE5bDdmVE9Cd1pYY3FFZWdq?=
+ =?utf-8?B?dEd2YUNnemhFcWZMZFZLYTFvYnhJR2J5dzhGZkpUL2U4dFF3eUJvY0k2dEdk?=
+ =?utf-8?B?UGwyOEFsd0VTMmY5VnA1d2xqSHhFbTBGVkJlM25VSTBjeFVtVEREY2xTUWVL?=
+ =?utf-8?B?ekFhMitIdXVhazZiSER4cWw1MC9ZMTVqVGM2QmJIL0h2WFFWTWQvUUZ0RnlZ?=
+ =?utf-8?B?QU52WFp3YytNZ3NXNGpMWWhKZHFaMnFNMENEa0lncXJFV3JGSmJiK0pwaWVX?=
+ =?utf-8?B?bVJPSlNUcjdsanhPejJhd3lMV0xsUGRkQytxZWYvUGN3eWJMZVIxSzRGR0h3?=
+ =?utf-8?B?V1BWSHo4VVRVSWp1aUt2K09kTDduVE81b3RNTU5PLzVkTHRCQTBYTFdRc1My?=
+ =?utf-8?B?Y21PY0hqcUpwT0x0QXZhZ0pIbmRZbzhUVTZDaXI1SXFFVXhUaWpZSHZJMjZj?=
+ =?utf-8?B?VDV5czNPRllZR1BPbHRZcXBWbjVIc1pxL1lUZlloYnV6dGx5ajFaTmpHcHFv?=
+ =?utf-8?B?TXVLTVVtVHVXZkJ4L2JrdUw0VW12aHlJSTVHUHBPVWVrZzNWTlM4TUFKd2RI?=
+ =?utf-8?B?MWJ4T3ptenBCNTY2VjlBVjJVRzA0VXhOemF2cUwvbHZNRUJ5dGlzUGErZmh0?=
+ =?utf-8?B?UElaNUxMb0Ywd2c4Y3FLckhDcldkOVNKc3FDalZMRmZ4Vm42a0ZreHU2Y3cw?=
+ =?utf-8?Q?pIA3NEUz+5rUgBvFuk95zZbY+2wUo1WuamHFEXK6mcGFY?=
+X-MS-Exchange-AntiSpam-MessageData-1: ti5EEVslsOG5aw==
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d30eefa-5db4-4d33-e2d9-08df5ae140dd
+X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:26:01.3300
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yYBj6bGwpCfiwIbzzQnRVXg6h4rLBzzh870mHKBixSynLVdVl/mgycM1KAxn4PVjMPZKGm+xdlyHC3AUVNfA8A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4P189MB3752
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 19:01:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252942
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 19:26:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252943
 
-Pick the patch per [1]. It is the fix referenced by NVD [2] and the
-X.Org advisory [3], explicitly mentions CVE-2026-109908, and is part of
-libfontenc 1.1.10. Master is fixed by the upgrade to 1.1.10 (commit
-598a06889d in openembedded-core).
+--832332917759627111797362752399627
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-Tested by building libfontenc, libfontenc-native and mkfontscale.
 
-[1] https://security-tracker.debian.org/tracker/CVE-2026-109908
-[2] https://nvd.nist.gov/vuln/detail/CVE-2026-109908
-[3] https://lists.x.org/archives/xorg-announce/2026-November/003765.html
 
-Signed-off-by: Venkata Gariganti <venkata.gariganti@windriver.com>
----
- .../xorg-lib/libfontenc/CVE-2026-109908.patch | 62 +++++++++++++++++++
- .../xorg-lib/libfontenc_1.1.9.bb              |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 meta/recipes-graphics/xorg-lib/libfontenc/CVE-2026-109908.patch
+On Tue, 15 Dec 2026, Mathieu Dubois-Briand wrote:
 
-diff --git a/meta/recipes-graphics/xorg-lib/libfontenc/CVE-2026-109908.patch b/meta/recipes-graphics/xorg-lib/libfontenc/CVE-2026-109908.patch
-new file mode 100644
-index 0000000000..0931f39d5f
---- /dev/null
-+++ b/meta/recipes-graphics/xorg-lib/libfontenc/CVE-2026-109908.patch
-@@ -0,0 +1,62 @@
-+From 5920c6ee144fffff84b62f5b479171f734f15316 Mon Sep 17 00:00:00 2001
-+From: Peter Hutterer <peter.hutterer@who-t.net>
-+Date: Wed, 16 Sep 2026 15:24:17 +1000
-+Subject: [PATCH] encparse: fix heap out-of-bounds write in setCode()
-+
-+setCode() computes a destination index from two attacker-controlled
-+values taken from the .enc encoding file:
-+
-+    index = (from >> 8) * row_size + (from & 0xFF);
-+
-+The "from" parameter is <= 0xFFFF (see the check a few lines above), so
-+from >> 8 can reach 0xFF. row_size comes straight from the SIZE line of
-+the encoding file.
-+
-+The destination buffer is allocated with a size capped at 0x10000
-+entries. At row_size > 256, the index exceeds the allocation, causing a
-+heap out-of-bounds write.
-+
-+For example, SIZE 256 258 and mapping 0xff00 -> 0 gives:
-+  index = 255 * 258 + 0 = 65790, allocation = 65536 entries
-+
-+Additionally, the column bounds check incorrectly tested the global
-+variable "value1" instead of the function parameter "from".  For
-+CODE_LINE this happens to be the same value, but for CODE_RANGE_LINE
-+and CODE_UNDEFINE_LINE the loop calls setCode() with different values
-+of "from" while value1 remains unchanged.
-+
-+This vulnerability was discovered by:
-+  Adam Bedard working with TrendAI Zero Day Initiative
-+
-+CVE-2026-109908, ZDI-CAN-31888
-+
-+Assisted-by: AI
-+Part-of: <https://gitlab.freedesktop.org/xorg/lib/libfontenc/-/merge_requests/20>
-+
-+CVE: CVE-2026-109908
-+Upstream-Status: Backport [https://gitlab.freedesktop.org/xorg/lib/libfontenc/-/commit/5920c6ee144fffff84b62f5b479171f734f15316]
-+Signed-off-by: Venkata Gariganti <venkata.gariganti@windriver.com>
-+---
-+ src/encparse.c | 4 +++-
-+ 1 file changed, 3 insertions(+), 1 deletion(-)
-+
-+diff --git a/src/encparse.c b/src/encparse.c
-+index 39dbc89..8949fd4 100644
-+--- a/src/encparse.c
-++++ b/src/encparse.c
-+@@ -455,9 +455,11 @@ setCode(unsigned from, unsigned to, unsigned row_size,
-+     if (row_size == 0)
-+         index = from;
-+     else {
-+-        if ((value1 & 0xFF) >= row_size)
-++        if ((from & 0xFF) >= row_size)
-+             return 0;           /* ignore out of range mappings */
-+         index = (from >> 8) * row_size + (from & 0xFF);
-++        if (index > 0xFFFF)
-++            return 0;           /* ignore mappings that exceed the encoding size */
-+     }
-+ 
-+     /* Optimize away useless identity mappings.  This is only expected
-+-- 
-+GitLab
-+
-diff --git a/meta/recipes-graphics/xorg-lib/libfontenc_1.1.9.bb b/meta/recipes-graphics/xorg-lib/libfontenc_1.1.9.bb
-index d5c1ed54eb..86b2ec1e8f 100644
---- a/meta/recipes-graphics/xorg-lib/libfontenc_1.1.9.bb
-+++ b/meta/recipes-graphics/xorg-lib/libfontenc_1.1.9.bb
-@@ -14,6 +14,8 @@ XORGBUILDCLASS = "meson"
- 
- PE = "1"
- 
-+SRC_URI += "file://CVE-2026-109908.patch"
-+
- SRC_URI[sha256sum] = "9d8392705cb10803d5fe1d27d236cbab3f664e26841ce01916bbbe430cf273e2"
- 
- BBCLASSEXTEND = "native"
+> On Mon Dec 14, 2026 at 2:48 PM CET, David Nystr=C3=B6m wrote:
+>> Like Debian/Ubuntu, run the server as a dedicated kea system user, added
+>> by the recipe, with only CAP_NET_BIND_SERVICE and CAP_NET_RAW as ambient
+>> capabilities, and use a kea owned log directory. On top of what Ubuntu
+>> does, the capability bounding set is limited and the service gets a
+>> read-only system, private /tmp and /dev, kernel and cgroup protections,
+>> NoNewPrivileges and seccomp restrictions.
+>>
+>> The config-write control command writes the configuration to the
+>> directory of the config file, so make /etc/kea writable for the service
+>> and, as the server runs as kea, group owned by kea with group writable
+>> config files. The config files, which can contain database passwords
+>> and TSIG keys, are no longer world readable.
+>>
+>> systemd-analyze security exposure: 9.6 -> 1.8.
+>>
+>> AI-Generated: Uses Kiro CLI (Claude Opus 5.5)
+>> Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
+>> ---
+>
+> Hi David,
+>
+> Thanks for your patch.
+>
+>> diff --git a/meta/recipes-connectivity/kea/kea_3.2.1.bb b/meta/recipes-c=
+onnectivity/kea/kea_3.2.1.bb
+>> index 3e98e33433..b5d84508d9 100644
+>> --- a/meta/recipes-connectivity/kea/kea_3.2.1.bb
+>> +++ b/meta/recipes-connectivity/kea/kea_3.2.1.bb
+>> @@ -22,7 +22,7 @@ SRC_URI =3D "http://ftp.isc.org/isc/kea/${PV}/${BP}.ta=
+r.xz \
+>>             "
+>>  SRC_URI[sha256sum] =3D "3478220be62b3aa361a2c7f97d5d2989b934f7864e82d4b=
+d17056e1e208b9735"
+>>
+>> -inherit meson pkgconfig systemd update-rc.d upstream-version-is-even py=
+thon3-dir
+>> +inherit meson pkgconfig systemd update-rc.d upstream-version-is-even py=
+thon3-dir useradd
+>>
+>>  EXTRA_OEMESON +=3D "-Dcrypto=3Dopenssl -Drunstatedir=3D${runtimedir} -D=
+krb5=3Ddisabled -Dnetconf=3Ddisabled"
+>>
+>> @@ -32,6 +32,10 @@ INITSCRIPT_PARAMS =3D "defaults 30"
+>>  SYSTEMD_SERVICE:${PN} =3D "kea-dhcp4.service kea-dhcp6.service kea-dhcp=
+-ddns.service"
+>>  SYSTEMD_AUTO_ENABLE =3D "disable"
+>>
+>> +# The systemd services run the daemons as this unprivileged user
+>> +USERADD_PACKAGES =3D "${PN}"
+>> +USERADD_PARAM:${PN} =3D "--system --home-dir ${localstatedir}/lib/kea -=
+-no-create-home --shell /bin/false --user-group kea"
+>
+> Please add the corresponding entry to meta-selftest/files/static-passwd.
+
+Thanks for the pointer.
+Will send a v2.
+
+> Thanks,
+> Mathieu
+>
+> --=20
+> Mathieu Dubois-Briand, Bootlin
+> Embedded Linux and Kernel engineering
+> https://bootlin.com
+>
+>=
+
+--832332917759627111797362752399627--
