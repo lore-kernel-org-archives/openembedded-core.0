@@ -1,51 +1,51 @@
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1547.1797378011112297154
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1540.1797378011429309853
  for <openembedded-core@lists.openembedded.org>;
  Tue, 15 Dec 2026 15:40:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=d4Q8i7sU;
- spf=pass (domain: smile.fr, ip: 209.85.221.53, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-490d59c3edaso871711f8f.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:10 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=VS3rjV/D;
+ spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so341440f8f.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=smile.fr; s=google2; t=1797378010; x=1797982810; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=5eWggV08C99eRbYdmTFOFMgW+V2zElyqa2wqE1VH20c=;
-        b=d4Q8i7sUqlRwWWheZ/PfKyH/Tq1MlxCB9b2vmHUXzG5wYQlsr3rJZVsJBqXU4pgaqx
-         BWoHqpIwdF+rwjpv7DyOqUDLtMcAn0Ia7VFqg/HKgSboH5ILUFiqBQt3I6FIHZtYbQfA
-         Z3C79xuNNZ4OoXM40E2rc8nWoZaHK6bAFIH5To75mWP1o1XMVFNXvJdYxVLYroiNUQ1I
-         a3k2823d/zNc6h7YaF0ZokBwGIDdrZa1IqwRMzJLU3BUFfNK6E14ZuCkjhDSY276FSwo
-         4DrKehksc93p8R+TH7NqgiWLwwBtQ0rLmVwHQgKaaJiG9+1X80twe8pTvLHc57mzsVfA
-         eFew==
+        bh=5rjk6qGTM7uhnLsAF5wFv7R1qQudPZFxuc9OGON9gxA=;
+        b=VS3rjV/DAm/3F8Po8zFWIgEwZf/GUWWquOdn1kMhVBnOA9uAhYWFRpmr5CV6TYzkHG
+         LeLQKQDsUWV5nShbg/QFNjb44lxYAylAS1RdadvKGwW369PS/YWBxj8XO67Sp3D/6g4K
+         CTO/vUBQPWhNWl05x88/DUS8Jaw5uXjdq7cyYcmke73Lm+X0nV2UKETRUOjmgIpIw5cW
+         b5YN9ejH/3PS1zlMqoztQ5SFC/CzSQfYA519vR3Bfj9M6Cc8+QAYXCKx7sGhi+SEYbL5
+         wK4dUxtNDQ5iCC9Mll852wZLM8DgQ+FXKlxHRNrBLAVA7kR5jymQERrtgZ0LHZkUO7x/
+         8c/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797378010; x=1797982810;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=5eWggV08C99eRbYdmTFOFMgW+V2zElyqa2wqE1VH20c=;
-        b=X0X79kKnggHoi9KE6oYVZZk+qPjvPAKAsw1lrohRlJljxdR79BUj1nkzmSrzgmSnQh
-         bIEPRM+CqxveQL9jS9RWJ3qybt3ve/sCDMG3NhRQayjYKGUNfpiVb2rocndCTQUuOxDA
-         hvzr3J6xfzBUcvC2BojmDMY1FcL+p+ya7XnR4Lk7l2tiWbPaA9SgBe1+13RYR6a6E/zW
-         IWGSW2xAGqjbMjksdTmpiDizbbIVFVpS/QQwzJqVq8WUkx/LMp+43zU132GCL6EK4qv3
-         PfWEIna17DrUUJo4NddzmkUO/AOvwUP4zwlUlpt+9dcedNa7oPoxwtkUqLklTfwD3IGw
-         0+0A==
-X-Gm-Message-State: AB4q+uF5woGnzu+6XFJvvpI3xTdtA0AgEHrt/Au4enfHJf50xgGlmQ3K
-	tvp4CKvyq8AYzpDILnjOQIe0Xj+1wy932463qpSxGfmH5d8sE34OVMzecSDOycYzqntn/L/Reeq
-	zBb62VKM=
-X-Gm-Gg: AZFdTZfzr8EXEbjwg9kmeE8IMIBJHHDJjMk0za1A1Mw2O6QChzkY0WdFwW9j4/xUb49
-	nKrEEu4T8BwJIfVA9M0qbTRI8SrF5ykCTY/+Ww66B9RQADSAE7RXmMV0RSewfT78E4Jz2DED3Xn
-	xbjuSzLwIjot1UE5M6O4Fk1/bbsrs3StwC9htBOIfuq7Mm/V3DIVpF/qxaBJDhc/wMGQJL3Q6WN
-	uYzuETDqt9CwrkFAtWk2YGDPJB8JfbsCBKFtRE9a4EO/uyywEJwljdyHm1qThw3sf70iQ7Bss+h
-	rB2meCEcwH/5s/baD8NuF28ULUZsEAIKfi5E9i+WgKHDGXGvMR8nnlvtEN1F96G7toqmtCjDBUP
-	XvWm5BAdcXQJRRVochAXOYTPfOKrhe7JFtBEfN7mYzG6q+XUgEsxQNusR2/+BHtIz0yveNdJksM
-	zkM6t49H7q+X4GCNWB5gK9aRXwXgQWr74vMRWSb+7md3LNPTuyG8swcKXhEXLjrb+8B+snzX9f8
-	nlYKGPLjvlmE4nYyMAZg4u0YUaqXqITm8/50by88cWdW5unXSfByp0l9oC6N0ud6uSZyXiOcz1S
-	rLOALtgnu+3aH/qPmDRPixUNVWLtUL73deykG36e0d8c4kdYDiey1+pCjcvQrMEKTeY5k0Wfm4X
-	MaLnDlL5Xa1vDwgdQyVkpGv8xChrBzruUuVrxeKKyN2G9qMLuIg==
-X-Received: by 2002:adf:f84f:0:b0:4d0:3569:6982 with SMTP id ffacd0b85a97d-4ea7d7a94a2mr551534f8f.21.1797378009624;
-        Tue, 15 Dec 2026 15:40:09 -0800 (PST)
+        bh=5rjk6qGTM7uhnLsAF5wFv7R1qQudPZFxuc9OGON9gxA=;
+        b=h3RTrvdJnCp/ayrTNI4fc7/2nz32BTSTL/bnIw0a72NypWSHim9geZNc3rHTgEfHUO
+         HqqKXhhNdVPTwNCFSpr6jsiFkW/NlQZjBgMn0rF+UFLVAj0zNWYpku3jhaxajfAsUuni
+         Gti1JBTC+KaXDherwQdSO6DE5yVHwYWT5ebF12QaRCWOibFUrm51+QbZ4AGGvx5lBFmO
+         iMobcgmkOqSz4F2AKe0CVyBtfjkoL4z2JTI4dc9AEZWmYOcJ11vgoeoGM9aaRYoMF19x
+         zDj2BSRGyMndbGlnjm8VVWBpbAZ7iJdZEBk5K/fa498hDToCGNE8BAsrqA8wWObdHJ69
+         fa6w==
+X-Gm-Message-State: AB4q+uEEA3O5+Bmbdt9G5IE28FTLUbikFntJoVAAd/GWzwc2gDYHQ02C
+	beqf4JJQYOhczh8h2rPDZL0gmNoL/GZACDontunGSmLYLglkjKSCObKzN2boELIu7boMorxvubC
+	QP+38eVE=
+X-Gm-Gg: AZFdTZf8YMAAGZ+JQBhCC4vuPMvAPWUcgp41a11ni4XGrENsIbNlWln6EqorW6Npob0
+	8ExAObN2eyPOdFWThbOcKtg06Tq9tCmgcsjoXTYgwGOzTpVa8oyWJw8aA74qZPkGLySPzg1b+AH
+	F9QYM6VZ6mBo/HeD+5ne+/IS1c4GqFkbm1kiD7xNiZyvN0GouClUYOX3OyFH3C1uIRZke8WlTmF
+	rDN0mvhNiuCoOnJ0vAbp5XSNWDaA8Whv7pATDhAfS7zt6OmZdWEnCqkqebYNFQATGa4Vum0rlAo
+	vZNUtqgjp8sM/KGMCJt0dnrojQMyLHIQ3aM3qXvRjQw8Zu0IyUmw8jG+A4cUYu78rwzc9HnmoEB
+	bZ5oHTTpS7aMXxWZMih5Ge1fwV3fs6PanMX+gLmAraWgCjUpFIcnlmX19sMsEbEYe8glQZDwK7J
+	wtXS8LY/dMt+1GwBFGSNkzfIOaDYFu9ZBsuWJKoouZwiDzmSD4JEjkt4JzPINp6L6Vp8EK9hM4l
+	LFXhLx1shVuM7Dnwx9JQdedRYbm84VRBuYmDjjE/1S5mFNac9EZG1X6yMKp8x9C+FND8NfbRa/J
+	vVl7cDp7b1OLrYAEiliMUsJVtx7OdeWCr74yrTbcQ6Gly8OLD4a3Ueq7vxVouyyj4bC748ff72Q
+	aqK0Fw9QDNVfE7ptkxECJS8ea1q78S5D2QQt7bwNcEJ6+sSLCfw==
+X-Received: by 2002:a05:6000:388:b0:4d1:41c0:23ad with SMTP id ffacd0b85a97d-4ea7f0a83d9mr749199f8f.24.1797378010030;
+        Tue, 15 Dec 2026 15:40:10 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.09
@@ -54,9 +54,9 @@ Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wan
         Tue, 15 Dec 2026 15:40:09 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 63/78] gnutls: patch CVE-2026-127039
-Date: Wed, 16 Dec 2026 00:38:58 +0100
-Message-ID: <099e3981192afcf9b6e99066e7108ae09f4cd43f.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 64/78] gnutls: patch CVE-2026-127040
+Date: Wed, 16 Dec 2026 00:38:59 +0100
+Message-ID: <087e6f006d58d30223ae58a27a6cf3ea4fe2af93.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,7 +64,7 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253020
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253021
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
@@ -74,91 +74,59 @@ Pick patch referencing this CVE.
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../gnutls/gnutls/CVE-2026-127039.patch       | 65 +++++++++++++++++++
+ .../gnutls/gnutls/CVE-2026-127040.patch       | 33 +++++++++++++++++++
  meta/recipes-support/gnutls/gnutls_3.8.12.bb  |  1 +
- 2 files changed, 66 insertions(+)
- create mode 100644 meta/recipes-support/gnutls/gnutls/CVE-2026-127039.patch
+ 2 files changed, 34 insertions(+)
+ create mode 100644 meta/recipes-support/gnutls/gnutls/CVE-2026-127040.patch
 
-diff --git a/meta/recipes-support/gnutls/gnutls/CVE-2026-127039.patch b/meta/recipes-support/gnutls/gnutls/CVE-2026-127039.patch
+diff --git a/meta/recipes-support/gnutls/gnutls/CVE-2026-127040.patch b/meta/recipes-support/gnutls/gnutls/CVE-2026-127040.patch
 new file mode 100644
-index 00000000000..798aaa20140
+index 00000000000..8733ce30f77
 --- /dev/null
-+++ b/meta/recipes-support/gnutls/gnutls/CVE-2026-127039.patch
-@@ -0,0 +1,65 @@
-+From 0cf60141ca2c1289e96847261ff355010cb6f3a8 Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-support/gnutls/gnutls/CVE-2026-127040.patch
+@@ -0,0 +1,33 @@
++From 8767518753a633e5ef59f112310db8dc9ff6771a Mon Sep 17 00:00:00 2001
 +From: Zoltan Fridrich <zfridric@redhat.com>
-+Date: Mon, 4 May 2026 11:33:15 +0200
-+Subject: [PATCH] _gnutls_pcert_to_auth_info: always zeroize cert list after
-+ cleaning it up
++Date: Tue, 5 May 2026 14:51:00 +0200
++Subject: [PATCH] rsa_psk.c: add missing return
 +
-+Fixes: #1863
-+Fixes: CVE-2026-127039
-+Fixes: GNUTLS-SA-2026-11-18-1
++Fixes: #1868
++Fixes: CVE-2026-127040
++Fixes: GNUTLS-SA-2026-11-18-2
 +Severity: Low
-+Introduced-in: bb3bc56370e3b291219695bec5d4e1cbfc3241be 2.5.9
++Introduced-in: f032324af70b8420f7b550f3277efd4a9cd2b2dd 3.7.7
 +Reported-by: Joshua Rogers of AISLE Research Team <joshua@joshua.hu>
 +Signed-off-by: Zoltan Fridrich <zfridric@redhat.com>
 +
-+CVE: CVE-2026-127039
-+Upstream-Status: Backport [https://gitlab.com/gnutls/gnutls/-/commit/0cf60141ca2c1289e96847261ff355010cb6f3a8]
++CVE: CVE-2026-127040
++Upstream-Status: Backport [https://gitlab.com/gnutls/gnutls/-/commit/8767518753a633e5ef59f112310db8dc9ff6771a]
 +Signed-off-by: Peter Marko <peter.marko@siemens.com>
 +---
-+ lib/auth/cert.c | 21 ++++++++-------------
-+ 1 file changed, 8 insertions(+), 13 deletions(-)
++ lib/auth/rsa_psk.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/lib/auth/cert.c b/lib/auth/cert.c
-+index 71f87c237..fbdc84036 100644
-+--- a/lib/auth/cert.c
-++++ b/lib/auth/cert.c
-+@@ -83,31 +83,26 @@ enum CertificateSigTypeFlags {
-+ int _gnutls_pcert_to_auth_info(cert_auth_info_t info, gnutls_pcert_st *certs,
-+ 			       size_t ncerts)
-+ {
-+-	size_t i, j;
-+-
-+ 	if (info->raw_certificate_list != NULL) {
-+-		for (j = 0; j < info->ncerts; j++)
-+-			_gnutls_free_datum(&info->raw_certificate_list[j]);
-++		for (size_t i = 0; i < info->ncerts; i++)
-++			_gnutls_free_datum(&info->raw_certificate_list[i]);
-+ 		gnutls_free(info->raw_certificate_list);
-+ 	}
-++	info->raw_certificate_list = NULL;
-++	info->ncerts = 0;
++diff --git a/lib/auth/rsa_psk.c b/lib/auth/rsa_psk.c
++index bf88cad0b..240558f55 100644
++--- a/lib/auth/rsa_psk.c
+++++ b/lib/auth/rsa_psk.c
++@@ -298,7 +298,7 @@ static int _gnutls_proc_rsa_psk_client_kx(gnutls_session_t session,
 + 
-+-	if (ncerts == 0) {
-+-		info->raw_certificate_list = NULL;
-+-		info->ncerts = 0;
-++	if (ncerts == 0)
-+ 		return 0;
-+-	}
++ 	ret = _gnutls_copy_psk_username(info, username);
++ 	if (ret < 0)
++-		gnutls_assert_val(ret);
+++		return gnutls_assert_val(ret);
 + 
-+ 	info->raw_certificate_list =
-+ 		gnutls_calloc(ncerts, sizeof(gnutls_datum_t));
-+-	if (info->raw_certificate_list == NULL) {
-+-		gnutls_assert();
-+-		return GNUTLS_E_MEMORY_ERROR;
-+-	}
-++	if (info->raw_certificate_list == NULL)
-++		return gnutls_assert_val(GNUTLS_E_MEMORY_ERROR);
-+ 
-+ 	info->cert_type = certs[0].type;
-+ 	info->ncerts = ncerts;
-+ 
-+-	for (i = 0; i < ncerts; i++) {
-++	for (size_t i = 0; i < ncerts; i++) {
-+ 		info->raw_certificate_list[i].data = certs[i].cert.data;
-+ 		info->raw_certificate_list[i].size = certs[i].cert.size;
-+ 		certs[i].cert.data = NULL;
++ 	/* Adjust data so it points to EncryptedPreMasterSecret */
++ 	data += username.size + 2;
 diff --git a/meta/recipes-support/gnutls/gnutls_3.8.12.bb b/meta/recipes-support/gnutls/gnutls_3.8.12.bb
-index 069e3f447b6..4fd9106ca21 100644
+index 4fd9106ca21..6cb085be036 100644
 --- a/meta/recipes-support/gnutls/gnutls_3.8.12.bb
 +++ b/meta/recipes-support/gnutls/gnutls_3.8.12.bb
-@@ -51,6 +51,7 @@ SRC_URI = "https://www.gnupg.org/ftp/gcrypt/gnutls/v${SHRT_VER}/gnutls-${PV}.tar
-            file://CVE-2026-42015.patch \
+@@ -52,6 +52,7 @@ SRC_URI = "https://www.gnupg.org/ftp/gcrypt/gnutls/v${SHRT_VER}/gnutls-${PV}.tar
             file://CVE-2026-5260_p1.patch \
             file://CVE-2026-5260_p2.patch \
-+           file://CVE-2026-127039.patch \
+            file://CVE-2026-127039.patch \
++           file://CVE-2026-127040.patch \
             "
  
  SRC_URI[sha256sum] = "a7b341421bfd459acf7a374ca4af3b9e06608dcd7bd792b2bf470bea012b8e51"
