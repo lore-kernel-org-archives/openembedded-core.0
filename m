@@ -1,62 +1,62 @@
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1543.1797378008556130298
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1547.1797378015850426559
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:40:08 -0800
+ Tue, 15 Dec 2026 15:40:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=eLiEGHj7;
- spf=pass (domain: smile.fr, ip: 209.85.221.42, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e47347279so978540f8f.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:08 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=Reu1gnRk;
+ spf=pass (domain: smile.fr, ip: 209.85.221.54, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4e8cea62795so699230f8f.0
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797378007; x=1797982807; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797378014; x=1797982814; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=JxYi0J86cIvi1m0Rf+lM7VUPgUnv3MKYUPeJ4OsU2dw=;
-        b=eLiEGHj7qYr8bdIOeMWwQldvAKOBy20Pabw5r5v+odAOsuxuFMr85uxn9hzPpsz5jX
-         6imCDZByHurGcboukHEoBr0TKbolZSv5+rBwBhJNZcwxBINEIaqDt+9GODO5xmuAbXtr
-         bv0ChrhWiZ2S8HQez5Wp95c2+B1jJRvq3UNJBgBHP+dO4J+1JToEbZKD3TZxGBugUmiq
-         QcBRXOcB3LkIc7FUNxS2eJ8Kb40kGTG5rDfvxIlc8u9uL+z1WK8MKd3YV4onkOl4OyaF
-         9SssWecewrsonHKOtY0KEcK/qwH5TGmFsJkDtS5uMhcuA7aA+qFG6iBzeR5TtIQQJlQ4
-         UzPg==
+        bh=8/7ZQ53Z77sCXpI3LK2OO3Ob2icxXM7ZdFvWpsPFOzM=;
+        b=Reu1gnRkUyyocV2zrxyOPACglYo74/Q9EJ5qCMb/RUcjSmmuIJReBR2L4jYOjbSpEw
+         ufo1MAXAop/SFrxKd7KNlbLQ8SJiGojuWSyErfOKXJp8y2LfEd/QjPZUabIPE+7jEkKQ
+         03kAuIzeBvxKmwyUFCJiTSD8fC9bhhV+VisAKL1l/zTtG6V/ktzpH5pHvawjqp28fKqr
+         CdWt4GBO8w8lZTtDSHVwr7PJCxHT7vcn3ItRoIxbgfFLy+c+MkPrD3QW/QeQ9/HU+xRi
+         8DIbR9oHvAvVbfsV70VfDxjXj80540pYCUxwjO9vMeQYL+GdQ2dpmYW+6KEv02Lxe+e7
+         bixw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378007; x=1797982807;
+        d=1e100.net; s=20260707; t=1797378014; x=1797982814;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=JxYi0J86cIvi1m0Rf+lM7VUPgUnv3MKYUPeJ4OsU2dw=;
-        b=SquuOImeXUZ1bLBE6UCIwa6hT6OK0MDd9PlHOXR16wfkrh34GPWijIQqgu5A6BuYYc
-         e7A0ZpQXW7V1kg/Uzy5wrl/7xexQtDzR7t6lO7QjRYJf/h8qLQfHxPYiTfYtVEFXvfPO
-         o3x4GRvJHu3jzFHwJo4avfAsCqYkOxpnMgg+d9PR34AnT8LGjbO1E+vCu9oAewwWisCL
-         aoZ/3FfjmoSkdMTLta3yJcYWQzAFe6iU1rDmvrAQoLzHRZASppIUBr4kBRPMAP8WnOrc
-         HTR5PMyYVTfAdoAww4csRedfv+luRzr/MhuoU1lJRkSVwEgJaaPNXOrADISS8OsxCfmV
-         OgAQ==
-X-Gm-Message-State: AB4q+uF/0wNkQW1/NlCOGuGvH8lnON67k5pdFSJaDnNplzLYsjsXSrUk
-	aeOG73FFItwgmscHI9uORNwcUd09TCmTe6zQwwHEeumHdrm9FgyYdfe/WopLA4vAALpw88g17I4
-	ggmmh0/s=
-X-Gm-Gg: AZFdTZedxdWeLSmFcy42QgygBNgkenqBfvUxci68/616ZQdC8/k2YfVI/Q5H3ivUTdM
-	4ONtV8SzDviuFNOxz10I475FPo7DFXJcC9Usqb7QAESKKtvSViX/jiWvA2dGRnoeU541TmrI8FJ
-	/6hNpk5QpWGEUjMYhPhCxB7uiFYqSZGPOSX6+7DdiTSy1WTO71uVUcKxQ27vx742iVc1skDR9/3
-	HQbudWXNhr+k0XJbPUy9MKYnhxR2tEth3hReGs90ZsQV6Z4GtSmDaDfI6B7EIqgujY80ww1AH0k
-	Up8F3KOlN1PAO07pKunV3u/ELHeQczujqWukNmNGtF4LmUvGFWC/7FChRuRquH6wH7kdpeFipYB
-	BHvAEWxameB5JXEXQPH824e51IKLirFT2cYvOYxadE2kvNcRLj6Aw0avBVU0/f4MvJ/X67UUA33
-	at44JwYMM5S9cuJ+EGzEp4029IKap1LKCtH6zvBZh4SObWRL2Sicy9+fVuZ77xJk2MY1Q3V6VAt
-	U7AIgkMqX6TKdlcDoXcclXKQ9vEciVi1afrczD1oD9+n2M6XYe7niRqeIBRgI5IApG2VHOzP3yj
-	qlZ6uuyIm4eM40zjTLNYsroYFCp3IdA6pTvKHxTQttxn5E3TanZqZrSLgugwV8tIsxLpgI5tlPR
-	WQ+3EEIVUEWsbZrqXYS/EAAI9DTPRVhzHc3cEdWAmlB8irCfCJGOmxZtjiwYVYxZ4+186gVM=
-X-Received: by 2002:a05:6000:2dc2:b0:4b7:760c:71ac with SMTP id ffacd0b85a97d-4ea7ce1106dmr788566f8f.24.1797378006828;
-        Tue, 15 Dec 2026 15:40:06 -0800 (PST)
+        bh=8/7ZQ53Z77sCXpI3LK2OO3Ob2icxXM7ZdFvWpsPFOzM=;
+        b=vxqoS1a/bqtNXGYMZwwnVhXmaDRBE9jMX4SUDzCOh0D1ckLSC5h6E1prBOQVsz3Edb
+         XgMyNKNAEDju/zh42odfm0c2reJdwF/71c/+A5iSRtlzVKGv+F8ibFDK/6zCCzAL7ajr
+         EKOYVBcuWKdLLrJ0D97M0p73qBzeDY8Nu5KJ9oIQlrV565y+PLZO7jvzHHHxvZ+BtAs7
+         60Q1VZ7AhKH/r7vjG54e8LgJvh2CPJwr3la+nPFlt2CfAD2AXwihI5fUJ/2JF0x4LdqX
+         MKYkkNBY1zkX6dgXpkpyQTtyh1XoS5/uQKdu5OufQLQSmQpSJPwm/FdLcYE12QfERvXk
+         gcZA==
+X-Gm-Message-State: AB4q+uHVsjL96HasdVRJ0bgv9DKKgFAKvzFYLRMtV9DcS9z21yhPWz5R
+	KlfjYYYqRhlMSBZCn4JSBepD1RLyYPTtCtv/BvkMfn072/LrC5tDRtYBulZGTAoYGSwaM1QgHOq
+	K5xadetQ=
+X-Gm-Gg: AZFdTZf2mJICxHnkbKkMJQkxjnXSe0tfdpAXf4Ak0EuSh+//tzjx83VFVRi5emBPKnh
+	UFT0Ke5BO0s2UO5QyR788YCyg7wfqvzMEgeTIpyPrXBxwTm4M9YAfsUY3+MeLNob2jhRssmE55I
+	XtI+gNtXpDpuqx9twfCDU4THAMPuCvWPIkfM5bBpmlFjRL5bqb9S0xNXkkh1fJy7eP9AISi+GZl
+	wBkMfdnV02Zf660DklmZHErXmSAycj87+PqQ8VAmMlIl5SDqK6WEgNu6jQ2XfZCLosa9CLu2tTG
+	M2eS2L9ANy4+Q4PPGOzG+wvkZW5uN7ZAresu8aX/FFN11UBKQYwX+16a+QDQwmtAes+dPirK2O2
+	MwbEREsuVwiExhoui5JP0+C9Chuqej4+NU87tNLNrmtFcDS2EnQCZ4Ki6vItr9kYL64TZacOLty
+	CTXusXLlg26aG7k8/RqchU9+PEocYChHzRJaHZ0xVntrk/ZYjwIH4ExabJQ+wATXN277Am051eR
+	2WZou5i1pKhQ8qZJM/zIH0sqtukkqL4dza+x6P6ng/tfKG68dvxooLZ2QBYDtwPs9LCPkKpDsnV
+	kQKggvAhu/fobcZCemow5zm6SLt8cXdLdenrIsQVs7sP/d0J7JgXAFktRLYQTUtql2JSCLZsFu7
+	22qcvhBT6/CNI4J7rEwriArC23JdymZpez15dXcSwCq/Xu8MD2Q==
+X-Received: by 2002:a5d:5592:0:b0:4e9:7ebf:a678 with SMTP id ffacd0b85a97d-4ea830f1de5mr527201f8f.14.1797378014421;
+        Tue, 15 Dec 2026 15:40:14 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.14
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:40:06 -0800 (PST)
+        Tue, 15 Dec 2026 15:40:14 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 59/78] busybox: patch CVE-2026-136411
-Date: Wed, 16 Dec 2026 00:38:54 +0100
-Message-ID: <f4a5745353050e77de0952a99ceafd34b1503a52.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 73/78] image-buildinfo.bbclass: add missing vardeps to buildinfo_target function
+Date: Wed, 16 Dec 2026 00:39:08 +0100
+Message-ID: <b1df17036c34cf7358d70c3878236eeafeb9bce1.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,123 +64,41 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253016
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253030
 Content-Type: text/plain; charset="utf-8"
 
-From: Peter Marko <peter.marko@siemens.com>
+From: Rasmus Villemoes <ravi@prevas.dk>
 
-Pick commit mentioned as "patch" in NVD CVE links.
+Bitbake does see that buildinfo_target depends on the value of
+${IMAGE_BUILDINFO_VARS} itself. So adding an element to that list does
+cause do_rootfs to run again.
 
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
+But bitbake does not know that the value is a list of variable names
+whose values are fetched, so changing one of the mentioned variables
+does not guarantee that do_rootfs gets re-run.
+
+Fix that by adding all the ${IMAGE_BUILDINFO_VARS} as [vardeps] for
+buildinfo_target.
+
+Signed-off-by: Rasmus Villemoes <ravi@prevas.dk>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit e0be2dba659b8ccc88f6ffeca3c2918eb9d7c262)
+(cherry picked from commit 69543bcbcebef81e2797a0cf5662602876998ca4)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../busybox/busybox/CVE-2026-136411.patch     | 84 +++++++++++++++++++
- meta/recipes-core/busybox/busybox_1.37.0.bb   |  1 +
- 2 files changed, 85 insertions(+)
- create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
+ meta/classes/image-buildinfo.bbclass | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch b/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
-new file mode 100644
-index 00000000000..048bb867c4f
---- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
-@@ -0,0 +1,84 @@
-+From b67f7b7d14ac98ca84491718d364b955d21a9cd5 Mon Sep 17 00:00:00 2001
-+From: Denys Vlasenko <vda.linux@googlemail.com>
-+Date: Fri, 6 Nov 2026 20:33:51 +0100
-+Subject: [PATCH] tftpd: make DIR argiment work for non-root too, strip leading
-+ /
+diff --git a/meta/classes/image-buildinfo.bbclass b/meta/classes/image-buildinfo.bbclass
+index b83ce650ad4..eded3de7191 100644
+--- a/meta/classes/image-buildinfo.bbclass
++++ b/meta/classes/image-buildinfo.bbclass
+@@ -41,6 +41,8 @@ def buildinfo_target(d):
+         vars = (d.getVar("IMAGE_BUILDINFO_VARS") or "")
+         return image_buildinfo_outputvars(vars, d)
+ 
++buildinfo_target[vardeps] += "${IMAGE_BUILDINFO_VARS}"
 +
-+function                                             old     new   delta
-+tftpd_main                                           573     589     +16
-+
-+Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
-+
-+CVE: CVE-2026-136411
-+Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/b67f7b7d14ac98ca84491718d364b955d21a9cd5]
-+Signed-off-by: Peter Marko <peter.marko@siemens.com>
-+---
-+ networking/tftp.c | 29 +++++++++++++++++++++++------
-+ 1 file changed, 23 insertions(+), 6 deletions(-)
-+
-+diff --git a/networking/tftp.c b/networking/tftp.c
-+index 9771a8225..c617cb0eb 100644
-+--- a/networking/tftp.c
-++++ b/networking/tftp.c
-+@@ -362,8 +362,8 @@ static int tftp_protocol(
-+ 	 * tftp -> "\0\4\0\1"
-+ 	 * ...
-+ 	 * Download with option of blksize 16384:
-+-	 * tftp -> "\0\1FILENAME\0octet\0blksize\00016384\0"
-+-	 *         "\0\6blksize\00016384\0" <- tftpd
-++	 * tftp -> "\0\1FILENAME\0octet\0blksize\0""16384\0"
-++	 *         "\0\6blksize\0""16384\0" <- tftpd
-+ 	 * tftp -> "\0\4\0\0"
-+ 	 *         "\0\3\0\1FILEDATA..." <- tftpd
-+ 	 * tftp -> "\0\4\0\1"
-+@@ -375,8 +375,8 @@ static int tftp_protocol(
-+ 	 *         "\0\4\0\1" <- tftpd
-+ 	 * ...
-+ 	 * Upload with option of blksize 16384:
-+-	 * tftp -> "\0\2FILENAME\0octet\0blksize\00016384\0"
-+-	 *         "\0\6blksize\00016384\0" <- tftpd
-++	 * tftp -> "\0\2FILENAME\0octet\0blksize\0""16384\0"
-++	 *         "\0\6blksize\0""16384\0" <- tftpd
-+ 	 * tftp -> "\0\3\0\1FILEDATA..."
-+ 	 *         "\0\4\0\1" <- tftpd
-+ 	 * ...
-+@@ -916,7 +916,15 @@ int tftpd_main(int argc UNUSED_PARAM, char **argv)
-+ 		G.pw = xgetpwnam(user_opt);
-+ 	}
-+ 	if (argv[0]) {
-+-		xchroot(argv[0]);
-++		const char *DIR = argv[0];
-++		if (chroot(DIR) == 0)
-++			DIR = "/";
-++		/*
-++		 * If chroot failed, assume that we aren't root,
-++		 * and at least chdir to the specified DIR.
-++		 * If chroot worked, move current dir to new "/":
-++		 */
-++		xchdir(DIR);
-+ 	}
-+ 
-+ 	result = recv_from_to(STDIN_FILENO,
-+@@ -944,12 +952,21 @@ int tftpd_main(int argc UNUSED_PARAM, char **argv)
-+ 	G.block_buf_tail[0] = '\0';
-+ 
-+ 	local_file = G.block_buf + 2;
-++
-++	/* If someone really wants to expose their entire filesystem, "tftpd /" is the way to do it.
-++	 * Most people don't want that.
-++	 * Prevent escape via absolute paths or /../:
-++	 */
-++	while (local_file[0] == '/')
-++		local_file++;
-+ 	if (local_file[0] == '.' || strstr(local_file, "/.")) {
-++//TODO: disallow only ".."?
-+ 		error_msg = "dot in file name";
-+ 		goto err;
-+ 	}
-++
-+ 	mode = local_file + strlen(local_file) + 1;
-+-	/* RFC 1350 says mode string is case independent */
-++	/* RFC 1350 says mode string is case insensitive */
-+ 	if (mode >= G.block_buf + result || strcasecmp(mode, "octet") != 0) {
-+ 		error_msg = "mode is not 'octet'";
-+ 		goto err;
-diff --git a/meta/recipes-core/busybox/busybox_1.37.0.bb b/meta/recipes-core/busybox/busybox_1.37.0.bb
-index 6cabd625265..9066f43eb59 100644
---- a/meta/recipes-core/busybox/busybox_1.37.0.bb
-+++ b/meta/recipes-core/busybox/busybox_1.37.0.bb
-@@ -69,6 +69,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://CVE-2026-38754.patch \
-            file://0001-lineedit-fix-printing-lines-during-tab-completion.patch \
-            file://0002-lineedit-fix-left-over-print-to-stdout.patch \
-+           file://CVE-2026-136411.patch \
-            "
- SRC_URI:append:libc-musl = " file://musl.cfg"
- SRC_URI:append:x86-64 = " file://sha_accel.cfg"
+ python buildinfo() {
+     if not d.getVar('IMAGE_BUILDINFO_FILE'):
+         return
