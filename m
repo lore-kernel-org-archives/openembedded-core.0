@@ -1,91 +1,92 @@
-Received: from mx08-0040c702.pphosted.com (mx08-0040c702.pphosted.com [185.183.31.154])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.102628.1797348831717862646
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.102982.1797349564275468519
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 07:33:52 -0800
+ Tue, 15 Dec 2026 07:46:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@karlstorz.com header.s=S-DKIM-20210427 header.b=P44xygvZ;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: karlstorz.com, ip: 185.183.31.154, mailfrom: prvs=2809c0bddf=pascal.weisser.ext@karlstorz.com)
-Received: from pps.filterd (m0267678.ppops.net [127.0.0.1])
-	by mx07-0040c702.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFEIGj94040846
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:33:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=karlstorz.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	S-DKIM-20210427; bh=Vyul+oqcZHgaOPhJsAZ7S9tjYBY1jubW9ATWNv/0UyE=; b=
-	P44xygvZQmfpiJst5VDapabh+99esQoR2+UNyiypUpyCCH64AgFvj4eMKAZ5/vAY
-	Qvw1PXR99vd82G3a/ygCogsqDDyki8Usb/LxmBqeOUPZ+OzsEDLy0LmAPhslIEXb
-	E6g6RGi52IYor9GeTZuoqVo2a2TS8u66dhcQ1KGw4i8dii27SLcpiz7ERYZEoU3J
-	M4U7KRVHqYVM66QwqSI8/2IiLXdHz7IbdBXPhJKJpqEbMMeMEd3a5B9mkf7pc16E
-	/DFAKjcpY5vCwDLhEVneleV7h38eu9rtOfgN4oN6jg1UMyoeD8qOh47lDqAOfGP4
-	EqQB9QIMZqeAnjB3tG/+EA==
-Received: from tut-ex01-pv.kstg.corp ([62.134.76.232])
-	by mx07-0040c702.pphosted.com (PPS) with ESMTPS id 4jk76s8d4q-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:33:48 +0000 (GMT)
-Received: from TUT-EX01-PV.KSTG.corp (10.0.10.190) by TUT-EX01-PV.KSTG.corp
- (10.0.10.190) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 16:33:48 +0100
-Received: from TUTN-GJJX4N4.fritz.box (10.0.10.41) by
- InternalSMTPRelay.KSTG.corp (10.0.10.190) with Microsoft SMTP Server id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 16:33:48 +0100
-From: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>
-Subject: [PATCH] opkg-arch-config: provide LIC_FILES_CHECKSUM
-Date: Tue, 15 Dec 2026 16:33:23 +0100
-Message-ID: <20261215153323.192373-2-pascal.weisser.ext@karlstorz.com>
-X-Mailer: git-send-email 2.56.1
+ dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=L4dxBuIO;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=ZmwYG1ax;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a27a61dc73-2fea44b2-9a2b-4f86-aa0a-69656b9a5208-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1797349563; i=@automation.yoctoproject.org;
+	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
+	bh=2jhFnFy0XCb4Ig3HQfKYluUAUB2N1272gqmJygdUIrI=;
+	b=L4dxBuIOIubTIUpRGUtGn3OVefZMzSNMPRVcA9BVlN31oMaxEDKcWN71g1rs614f
+	HFIk59Hl3Bk/TVDtErc+rSAbOCSnplrqiheAvtvAHJTdEpvcWRjvC2EPgFdjKgSWzM5
+	P+xXczul0F/9WlM+qvUx+KBUvhvi9l1oRkmKmHa4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797349563;
+	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
+	bh=2jhFnFy0XCb4Ig3HQfKYluUAUB2N1272gqmJygdUIrI=;
+	b=ZmwYG1ax3C42MY5l+4CafofFS6Abj9BkVXnAQih92SrckC6TrHMzLBUJsrwBd+Gm
+	5FBib0fYNu3+Q621SBw/yMgbINl9SLOSK8zwtTsz6Ax6C28TbmWSQ9ryJWzE++98KlK
+	wcrEJ0d4+bCdLTUPWEFomLTVcF5M3+Uyvp0X6vfw=
+From: patchtest@automation.yoctoproject.org
+To: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>
+CC: openembedded-core@lists.openembedded.org
+Subject: Patchtest results for [PATCH] opkg-arch-config: provide LIC_FILES_CHECKSUM
 In-Reply-To: <20261215153323.192373-1-pascal.weisser.ext@karlstorz.com>
 References: <20261215153323.192373-1-pascal.weisser.ext@karlstorz.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=AfskjHXG c=1 sm=1 tr=0 ts=6b215ddc cx=c_pps
- a=OToaj9FDvIz41JSycRbD4A==:117 a=OToaj9FDvIz41JSycRbD4A==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=DBWTBMGyQNCzyBkTEoZL:22
- a=-VCclSYHLTda9MBvNMHz:22 a=iGHA9ds3AAAA:8 a=n9SCklZpAAAA:8
- a=mYcsNQsIuXN1n0v2jxkA:9 a=nM-MV4yxpKKO9kiQg6Ot:22 a=MDYma9B3dblYkEs0OMj2:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX5A0gLzzRsRG9
- lNsiTc49xat3fyfhIBZNHZIUWwNBP1BicXTgyZ75EPEcfi3zqp0FWwozKAP15UJnAPt9PEN4ids
- C+GC0j/zYa2gFADcl6gq8jOtr2xjAUL1/0sPoP9McIOUBxLHxo4xXfAVNWcemSt7nwj24azWyNy
- HKd2cQnoMFt+2IwrB1zilTXr2BvX0xtAA+SurFGS9pncDn+z/3shycBCI0TnXqez6BmUwvzZJ9R
- GXhXZH/H2lDmHbxzFmnvUF11fWER4XMRBD8N5E3vzTEBVcCtLcoRxYL77zCLsvLj3qt3uWJJFjI
- e7KLMGJleeBNdBNsesXfGwru57OXUeWT7V1h4JAAIpbY/yY92XiBdXifi37T/xwHhTHzdA6pr1I
- CzaIEogeCPTYdTvjL9hJx2tYfp8GQ2ik6PmzOUfzswakNS4RSsEUG7eP0jW/pNXU+7HILPTnSd+
- 0HBDPAa2SPUt8RN2gDA==
-X-Proofpoint-GUID: QBJUGk7DJAANJONn-zFRU3GlRUC5VVKE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX0bubIVSHB9GJ
- RR/rCwbdwgQPxbSF9HH71x5QDe91DggL9FIvT1eEGFidh0VQeJn0r1f+eH/Rbm4gR4/8zTABvPQ
- RvmTBcHIOCpoUQTUKI4kwsv6TZ6JUWvOslyKb+CeZ7utJOdxjSln
-X-Proofpoint-ORIG-GUID: QBJUGk7DJAANJONn-zFRU3GlRUC5VVKE
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+MIME-Version: 1.0" +         "
+Content-type: Multipart/Mixed;boundary="NextPart"
+Message-ID: <010101a27a61dc73-2fea44b2-9a2b-4f86-aa0a-69656b9a5208-000000@us-west-2.amazonses.com>
+Date: Tue, 15 Dec 2026 15:46:03 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.12.15-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:33:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252909
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:46:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252910
 
-The variable LIC_FILES_CHECKSUM is mandatory for all recipes unless LICENSE
-is set to "CLOSED" according to the documentation.
+--NextPart
+Content-Type: text/plain
 
-Signed-off-by: Weisser, Pascal <pascal.weisser.ext@karlstorz.com>
+Thank you for your submission. Patchtest identified one
+or more issues with the patch. Please see the log below for
+more information:
+
 ---
- meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb | 1 +
- 1 file changed, 1 insertion(+)
+Testing patch /home/patchtest/share/mboxes/opkg-arch-config-provide-LIC_FILES_CHECKSUM.patch
 
-diff --git a/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb b/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb
-index 4034a6ddec..901a1656be 100644
---- a/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb
-+++ b/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb
-@@ -1,6 +1,7 @@
- SUMMARY = "Architecture-dependent configuration for opkg"
- HOMEPAGE = "https://git.yoctoproject.org/opkg/"
- LICENSE = "MIT"
-+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384361b4de20420"
- PACKAGE_ARCH = "${MACHINE_ARCH}"
- 
- S = "${UNPACKDIR}"
--- 
-2.56.1
+FAIL: test lic files chksum modified not mentioned: LIC_FILES_CHKSUM changed without "License-Update:" tag and description in commit message (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
 
+PASS: pretest src uri left files (test_metadata.TestMetadata.pretest_src_uri_left_files)
+PASS: test CVE check ignore (test_metadata.TestMetadata.test_cve_check_ignore)
+PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
+PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
+PASS: test author valid (test_mbox.TestMbox.test_author_valid)
+PASS: test commit message presence (test_mbox.TestMbox.test_commit_message_presence)
+PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
+PASS: test max line length (test_metadata.TestMetadata.test_max_line_length)
+PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
+PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
+PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
+PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
+PASS: test src uri left files (test_metadata.TestMetadata.test_src_uri_left_files)
+PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
+
+SKIP: pretest pylint: No python related patches, skipping test (test_python_pylint.PyLint.pretest_pylint)
+SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
+SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
+SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
+SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
+SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
+SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
+SKIP: test pylint: No python related patches, skipping test (test_python_pylint.PyLint.test_pylint)
+SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
+SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
+
+---
+
+Please address the issues identified and
+submit a new revision of the patch, or alternatively, reply to this
+email with an explanation of why the patch should be accepted. If you
+believe these results are due to an error in patchtest, please submit a
+bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
+under 'Yocto Project Subprojects'). For more information on specific
+failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
+you!
+
+--NextPart
+
+
+--NextPart--
