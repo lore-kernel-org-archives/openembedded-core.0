@@ -1,253 +1,171 @@
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2078.1797358576597674200
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2277.1797359101093585467
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 10:16:16 -0800
+ Tue, 15 Dec 2026 10:25:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=PHmGRTze;
- spf=pass (domain: gmail.com, ip: 209.85.219.50, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-923e570583cso7883676d6.2
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 10:16:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797358575; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=hLaFrRKX;
+ spf=pass (domain: gmail.com, ip: 209.85.160.173, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-560292028e5so7732301cf.0
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 10:25:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797359100; cv=none;
         d=google.com; s=arc-20260327;
-        b=NJS8LMM7NlEQ7BD3VYL4xMJVJVRfW/zlRrr1SvUqXLfpKUJKQ32PFJFCx2uwKSvgzS
-         6tcpht++hEUVE/TyeQvG/6b9pxUV5ALfCapmygZjQ/zKEPcjnniN71l/C4zCyKxo3XSE
-         WYhkQ3iwtAagHKtZWQGPr4/CzrV94BqewYgcCeEmeo3c5tRuFPFge0DXo4WrgRvHnV8b
-         io7qfsqmEVW95UjZkAi6EQH+6g8qFMF/Rg/PT4k4or27DfxvnqGHLnU9nDCmqJ0IRQO8
-         5DpqO33icin5QP2ZmyDuNdB7GdFvpL1mMj2/5yPj+M0uShfpCxCtCd5SSjheU4NLN9Sj
-         667g==
+        b=PMMLJIoN79KYSrDXuP54MmLncyDqFuuTV36KPmLP5z7CQUOTqeDhwNch7qpM36iKzB
+         yzp/WphIGxxiHKoR0/TiuF1vrbnVHPe4WvVwbbvxvffUxf5ALxohd/gMuXdN3oWbDE7j
+         /2RSqjsDpkvy9FkVN2UshVMzhprXe2+toA2wMiPNRHUPXyD8q+yHn8P2euD0HnAqXqzg
+         q4CMGRQta7aoXjT1HhMrodOiuYTcJbZ0iJY70GY/8OnzhsBqumzJ/uay07GxE3Z69Q4Q
+         I3oNUcbsFXZS6dpEMbOft1RuU0k0JUCpqGBi9k8ZvE3xrRQc5jXztXwISu90cP65WHAQ
+         pU1w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=vcPWMSR3f27dkHhlD+edT6MWrbmduRTSTe9j+DAGGm0=;
-        fh=Al63iBqpnWdxoGOyXQs96BAws153C5gqvfsj//rJxCE=;
-        b=ahu61CJ86QuZPqVOiJQPk1g3Cm3mDSKxAbIpwpYQvpg3KQs+rbjlWb1VnayOOMoX//
-         PTHd2N7KSuQqFkg780gcdVfTt/JfCg1InmKjokExYT2JRZwaWLgn5lmboZozD9IoDKq3
-         0TU6xwzOkeiG7yF6UjY1uqM10SQWUozrzTQn3AMlWGB6bsiZ5/FwMETrH7/178fHFNsD
-         jD5x+yzdvj9OSZ5uFj9zYDcz4l2p4SjwFFC+tu/RIuI8bTrRFkYEoDgkkLiJg/5QC4kr
-         TM0UjY5DaBPtbRLzbtvxklP0yD4gqf8kAXeZPhCTpU/oHMaoe6mY/BcVcQPiI0bUy1ZQ
-         5m8g==;
+        bh=AlClIvNadSV8cbpkWoH7sxZ99vLxI+scZmBwQa0kiPY=;
+        fh=cd5F8yb5LRyfjqYMiywqittpSOP0dA8j82gsNb7/kDo=;
+        b=WfIR4oGnYbdxuKglwOb3krfFzXOUPo85QbhSiVzkCXg3+xkKHl4jwhPnTwCIYKCz2h
+         IOjjLlogxaY1m7eRGbMqTNDkgogpkgxotRmeienvxxkTcJF3TJyovzaG8Zgw4fpreaT0
+         yJ68CgI/3Nrwi5/PNuyQUUrYl0dfNQJySwilcSm+nQkuYvtSTkgTU2d31uqBP6qZEFoy
+         YVCOKc/ncRkp3f7fiFUgvkeBw1I1jUpGKTprbsVK8mvBVfO3z+NsbFEdOxEX4hUxv4Dn
+         qP3TpvFpytX5VlWpcxExfSon86rBybLByHhZb0mcJbTADwLSDA9UIoXhYJ2P/onBUNp8
+         6hsg==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797358575; x=1797963375; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797359100; x=1797963900; darn=lists.openembedded.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vcPWMSR3f27dkHhlD+edT6MWrbmduRTSTe9j+DAGGm0=;
-        b=PHmGRTzey6WtK0uYyHSbSPraW3dGVbM8o2ehyNHf0eZxAdqYhBraYDkVjy6U39ClDp
-         EczEIPqweuXpLwQBVL0V4B5SpfS88/c6ANc31WnRB/y3ftsMvl5STI6KTY5ZHliEjytt
-         XdFdhLxoxiTbpWwdHl81G2XfenTpstsjFZz2NP8sT4c1lEMA+PVivGKdhTeKkjXMjabO
-         1omwDXTScKnDmC/OA8DW2q3h/y+lQ/emkJhpedwzdGNrP14XhtPs66fyHTEZ9aZ/M9aG
-         tPEQIdzMeJYsbKGyweyzvaCYTIICmYbsnrHC32CoJxS9nL6PsBf/sZBU+zvTbzJoaXJS
-         EwMQ==
+        bh=AlClIvNadSV8cbpkWoH7sxZ99vLxI+scZmBwQa0kiPY=;
+        b=hLaFrRKXeZldLAdry0B2ZPZX1qDfURCIbEBBPmCQjamU79O9IubSpxkZzgIsacq3jJ
+         oPIswDL+8lTET25U7BJA2ghUC0s5sX5wWwuLW2phXQR1GvU8dijm1ZZG2UblTMrJgEyX
+         Mh0RTl0o8w/Qzh4oprthX13rIr/ha9O3eifN+TSYRHOAaoj6OxVXfddBxYZz3PUXLmsw
+         LWtLUWgUNNqNtgEFXQusKZzSWgaLc2VbmTmpONLnIw4K/FzUlkCD47oZhbBHiCKz0uCJ
+         RiIFpFQQIkU4XInWhqa8QByi/Tx5ZyDJtSc5InsonQ/Zx4hTGqQv2cgna5hZGSCwvqa8
+         3qqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358575; x=1797963375;
+        d=1e100.net; s=20260707; t=1797359100; x=1797963900;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=vcPWMSR3f27dkHhlD+edT6MWrbmduRTSTe9j+DAGGm0=;
-        b=DhPDuJMe7EDteNcmDNoCAqcbKFLvI6Vc+PBXVZ5PoszanhSnQ64SfzgiqQtoBDraTC
-         33WbCEIunHPG7YHLtipfS69kLpocf+bzf27kz70CRj0Bs0W1x8upBJcDc4iO3/0Cjy/O
-         kbe0cgVL0DZrmjUroZnRFbRIwPnhtKWlZjrtGF1mkLdIrMLz2E/3aODCSuW0m1aLB1tw
-         SOjRb0WL6D60NRa/VnJBFZyXQcOnKpscpTuRX/q0bouQYo62tasvR83cepk6NhRlSHCx
-         au+RerTlCqvAJW8PpyQ/b+1l36nYXnyxp6cVXxS+m3V0hoMX82akD1bANXfscUrBiqIW
-         lBBg==
-X-Gm-Message-State: AB4q+uGkxoAPzImwWOZWPr9voKTuDR5WTnzAR2tL919zR0Yw73BIoY3a
-	Qq60LyBqww2OC+HmqnAjTADZSILoE/iu3H/uLqJDyBX12OH07vz3YJ/hBtCqUU4G7jLzdLtmc42
-	ElWA3BsUMsUjVjfejeHOVCVK8nCCDHis=
-X-Gm-Gg: AZFdTZeW9UWl+sFTGAJ6Yzv+VSNNKN6WDghw1cK+ia22JPRx9j2LWk5oI7wRXYaL9mg
-	eMyfLWHH2HmT0+YoIgStreoRE4bNRubwgxhcE61SdNWgFZja9f0w4s/3CquGsUMT92aIDeUShBF
-	+Vnh+85oxPqfptTppZWX2ZOv7jMbs6yzADqjuPdZS003+XfOjNRIyL/kM5lbman4sXEhz1YM9I/
-	LIaF1afli05ftJtTgd3sDUnmIXv2kHGDqYpTfSm4nLgrejHyn47MeT+ZOcS2Sm4mGBvbXHmJdZc
-	XYU89jjEFiNopMbc6yFAIXKFb6WOVgDg4p1HDKWwAJVN+6qK5w0p2yNPMNGvCDIKOYjo51NZINr
-	7xjTE84Fj6XKNO5dsRbH+8Lfkl9UD9Y4N0xZD74l2+7S/NcOY7W5XESPRZ/Qwc1KimdskfGHs
-X-Received: by 2002:a05:6214:3bc3:b0:91c:81c4:e662 with SMTP id
- 6a1803df08f44-924356195f5mr1461216d6.8.1797358575398; Tue, 15 Dec 2026
- 10:16:15 -0800 (PST)
+        bh=AlClIvNadSV8cbpkWoH7sxZ99vLxI+scZmBwQa0kiPY=;
+        b=yj/+ANUkr6TL1tGzGL59kX4p4XGz7o+/4uHsIMXPOrqPnwUOgA3s1gwHFwF/1MZa8r
+         rxgnvnLanf5IzSK3FW+06DM09jcV46dBq+Q01z6puDHujkGFuxTtppWhZGqMYu4+eCiC
+         2Bo3FOcKrGi+FHR3/lwx1AQUCtd1ktZ17GeVahvc/EtrFhu8N/AkO3ciH41KDqUCJJsQ
+         uPJzQlatcKpCYVVj1q0V8g+Oa8IsL6+Hw/8bemKDQAwG1smgapLvFIYEUBM2MeuIanFG
+         rvCOIH7av/ta6HuTSqOJ/sg2krPtF7bLGB2PaaMv1m0A+pU64bQSdFtomz4CG8xpr9D0
+         DgoQ==
+X-Forwarded-Encrypted: i=1; AL+hErE1jY+Qvxq3bkuq7KPFxfFPtq0kQhAWl7SsZ+I6YQWBfwyt9YSvb73wLII91hJANq2teECa1RIgaF3/pW2nMtQ3Hg==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uE8zE9JVcflZ3aCLLo3NhNm/Gt6KWxie40dSZsc6LjiMVBEIe+w
+	EGMfjVECJeCC1xPWnBCiIJRxfXwtur4EBxWYe+6/JEYluMoWigM9hOWvQHb3Us65eNqjYr37U35
+	JOZO8NrXZ1vl1pOih1AeFiWCNpITQNNJ3w3b/
+X-Gm-Gg: AZFdTZd0LAYtwb8oU1qi+Ll5t5IlLijpu7dYONjJ7mjB9yxr+obi2pzedUf4X5UfUud
+	XAqOyqxXgAm++vAcuiGzh+DyjBRoOYKnhxxIWwPT+EoXvQrc1uoCk7GWsHuTGzVNvykHs0rWjg0
+	6CoyH9tS4jAgkzDoUONygzWImzV+BLzq95gDMrc7pWH1hpOOCcI0TAMURVSUKvBRn23u06nhkZO
+	pk9g7NSRL4DOPGJj1MBmGeP3O+wWP5eNjtIdwq4jrOPn5DQGlUg816CO4Iura1A5gbIEjqdTQpo
+	50t6e5+2bEDkN7Ji7zl/sTKrHVEk88fC1NzwLk6fkNV3enzWp5wv3sWzljWISWGhpIElJx2kPKA
+	rkbnvapDyAAnlgq4RCp7iBnP359z6I+ucLJ2mqJTOtEWCAA6WRg2wA00p/GMVZKecfDDmdcI=
+X-Received: by 2002:a05:620a:2688:b0:94c:adca:8f0e with SMTP id
+ af79cd13be357-94cadca9719mr578318985a.55.1797359099983; Tue, 15 Dec 2026
+ 10:24:59 -0800 (PST)
 MIME-Version: 1.0
-References: <20261215-meta-skeleton-tests-v1-1-230ee883474a@bootlin.com>
-In-Reply-To: <20261215-meta-skeleton-tests-v1-1-230ee883474a@bootlin.com>
+References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
+ <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
+ <CANNYZj8v_+2kD44JgULOCWX9yHcyME+=qMRxFV=RZMO=ct_OfQ@mail.gmail.com>
+ <mttnh5heo7umbsbryljyyojom6r5ckpeeudzgeozrzf26mjw6l@ytviq4wovxpg>
+ <CANNYZj9=pAeEqnOf6PatezPo9qrJx0iiN8hjyUeWCL_hkNFNPQ@mail.gmail.com>
+ <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
+ <DNKBG1210Y2C.1WV8ASNVGJG2M@pbarker.dev> <emtozfp37q7mdsdpl5a6wobj4joe76xjkq7y5gmxmilm3r3agm@mspfe3ksjzbz>
+ <DNLBZQZPLW8Q.SAKBYFE5FO20@pbarker.dev>
+In-Reply-To: <DNLBZQZPLW8Q.SAKBYFE5FO20@pbarker.dev>
 From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Tue, 15 Dec 2026 19:16:03 +0100
-X-Gm-Features: Aa3M54qOSi9VsK0IPpV2PCGxJDvk8XXBKPHxFGUo4k4n5B335xH2P4fqTm1ERfU
-Message-ID: <CANNYZj9-QAh8G-MbyNXpC6cVkRK2Hb-q9JHbVYGB6Cp-FWoaxg@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] meta-skeleton: add an example selftest
-To: antonin.godard@bootlin.com
-Cc: openembedded-core@lists.openembedded.org, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Content-Type: multipart/alternative; boundary="0000000000006bb4740662b0277e"
+Date: Tue, 15 Dec 2026 19:24:49 +0100
+X-Gm-Features: Aa3M54oJBFMDg81ZJg11Bdbyn0UFgl-U-rOMJLPDlqCcEQ2gsX7IofUDDkESizY
+Message-ID: <CANNYZj_F=2ADKjSYo+s5s34BLheXqrBvAn8YZ_gcEKwKcp08SA@mail.gmail.com>
+Subject: Re: [yocto] [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
+ support v1 Cargo.lock format
+To: Paul Barker <paul@pbarker.dev>
+Cc: Marco Felsch <m.felsch@pengutronix.de>, yocto@pengutronix.de, 
+	antoine.lubineau@tld-robotics.com, peter.kjellerstedt@axis.com, 
+	openembedded-core@lists.openembedded.org
+Content-Type: multipart/alternative; boundary="000000000000b03ca40662b04670"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 18:16:22 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252933
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 18:25:02 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252934
 
---0000000000006bb4740662b0277e
+--000000000000b03ca40662b04670
 Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 15 Dec 2026 at 11:47, Antonin Godard via openembedded-core
-<antonin.godard=bootlin.com@lists.openembedded.org> wrote:
+On Tue, 15 Dec 2026 at 14:13, Paul Barker <paul@pbarker.dev> wrote:
 
-> In meta-skeletin, show how layers can add their own selftests by simply
-> creating the expected directory layout in lib/.
+> Thanks for the extra info.
 >
+> The tarball rustc-1.100.1-src.tar.xz contains vendored versions of
+> cfg-if with Cargo.lock files, both of which are in the obsolete v1
+> format. These are:
+>
+>     vendor/cfg-if-1.0.1/Cargo.lock
+>     vendor/cfg-if-1.0.4/Cargo.lock
+>
+> Looking at cfg-if-1.0.4.crate as downloaded from crates.io, this also
+> includes the v1 format Cargo.lock file.
+>
+> This Cargo.lock file is not present in the cfg-if source repository [1],
+> so it must have been added during the crate release process. Since
+> cfg-if is now obsolete and will not be updated, we're stuck with this
+> until all dependencies on cfg-if are removed across the Rust ecosystem.
+>
+> Given that, I think we do have to add support for the obsolete v1
+> format, even though it's annoying to have to support a format that went
+> obsolete years ago.
+>
+> [1]: https://github.com/rust-lang/cfg-if
 
-I wonder if we should have a selftest for this selftest, e.g. one of the
-tests in meta/lib/oeqa/selftest/cases/bblayers.py that adds meta-skeleton
-could run 'oe-selftest -l' and verify that this selftest is in the output?
+
+Wait a moment. I'm still reviewing Marco's response to me [1] that came in
+a few hours ago, so I do not greenlit this yet.
+
+[1] https://lists.openembedded.org/g/openembedded-core/message/252895
 
 Alex
 
-
-> [YOCTO #12292]
->
-> Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
-> ---
->  .../lib/oeqa/selftest/cases/skeleton_test.py       | 26
-> ++++++++++++++++++++++
->  1 file changed, 26 insertions(+)
->
-> diff --git a/meta-skeleton/lib/oeqa/selftest/cases/skeleton_test.py
-> b/meta-skeleton/lib/oeqa/selftest/cases/skeleton_test.py
-> new file mode 100644
-> index 0000000000..6fd092e292
-> --- /dev/null
-> +++ b/meta-skeleton/lib/oeqa/selftest/cases/skeleton_test.py
-> @@ -0,0 +1,26 @@
-> +from oeqa.selftest.case import OESelftestTestCase
-> +
-> +class SkeletonTest(OESelftestTestCase):
-> +
-> +    def test_skeleton_test(self):
-> +        """
-> +        Summary:  This is a fake test for meta-skeleton, for demo
-> purposes.
-> +        Expected: Expected result of the test should be described here.
-> +        Product:  name of the layer here.
-> +        Author:   Optional author name.
-> +        """
-> +
-> +        # You can run bitbake command with the bitbake() helper.
-> +        bitbake('somerecipe -c sometask')
-> +
-> +        # You can obtain variable values too.
-> +        get_bb_var('SOMEVAR', 'somerecipe')
-> +
-> +        # Otherwise, you can run specific commands, get the result.
-> +        result = runCmd('somecommand')
-> +
-> +        # And make some comparisons with it, using helpers from the pytest
-> +        # Python module.
-> +        self.assertEqual(result.output, "somestring")
-> +
-> +        # See other tests in openembedded-core for more examples.
->
-> ---
-> base-commit: 558ccd383871d5a9e6e9189f0335dea3401b45e2
-> change-id: 20261215-meta-skeleton-tests-3e7b40e48b24
->
->
-> -=-=-=-=-=-=-=-=-=-=-=-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#252873):
-> https://lists.openembedded.org/g/openembedded-core/message/252873
-> Mute This Topic: https://lists.openembedded.org/mt/122772384/1686489
-> Group Owner: openembedded-core+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [
-> alex.kanavin@gmail.com]
-> -=-=-=-=-=-=-=-=-=-=-=-
->
->
-
---0000000000006bb4740662b0277e
+--000000000000b03ca40662b04670
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div dir=3D"ltr">On Tue, 15 Dec 2026 at 11:47, Antonin God=
-ard via openembedded-core &lt;antonin.godard=3D<a href=3D"mailto:bootlin.co=
-m@lists.openembedded.org">bootlin.com@lists.openembedded.org</a>&gt; wrote:=
-</div><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D=
-"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(2=
-04,204,204);padding-left:1ex">In meta-skeletin, show how layers can add the=
-ir own selftests by simply<br>
-creating the expected directory layout in lib/.<br></blockquote><div><br></=
-div><div>I wonder if we should have a selftest for this selftest, e.g. one =
-of the tests in=C2=A0meta/lib/oeqa/selftest/cases/bblayers.py that adds met=
-a-skeleton could run &#39;oe-selftest -l&#39; and verify that this selftest=
- is in the output?</div><div><br></div><div>Alex</div><div>=C2=A0</div><blo=
-ckquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left=
-:1px solid rgb(204,204,204);padding-left:1ex">
-[YOCTO #12292]<br>
+<div dir=3D"ltr"><div dir=3D"ltr">On Tue, 15 Dec 2026 at 14:13, Paul Barker=
+ &lt;<a href=3D"mailto:paul@pbarker.dev">paul@pbarker.dev</a>&gt; wrote:</d=
+iv><div class=3D"gmail_quote gmail_quote_container"><blockquote class=3D"gm=
+ail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,=
+204,204);padding-left:1ex">Thanks for the extra info.<br>
 <br>
-Signed-off-by: Antonin Godard &lt;<a href=3D"mailto:antonin.godard@bootlin.=
-com" target=3D"_blank">antonin.godard@bootlin.com</a>&gt;<br>
----<br>
-=C2=A0.../lib/oeqa/selftest/cases/skeleton_test.py=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0| 26 ++++++++++++++++++++++<br>
-=C2=A01 file changed, 26 insertions(+)<br>
+The tarball rustc-1.100.1-src.tar.xz contains vendored versions of<br>
+cfg-if with Cargo.lock files, both of which are in the obsolete v1<br>
+format. These are:<br>
 <br>
-diff --git a/meta-skeleton/lib/oeqa/selftest/cases/skeleton_test.py b/meta-=
-skeleton/lib/oeqa/selftest/cases/skeleton_test.py<br>
-new file mode 100644<br>
-index 0000000000..6fd092e292<br>
---- /dev/null<br>
-+++ b/meta-skeleton/lib/oeqa/selftest/cases/skeleton_test.py<br>
-@@ -0,0 +1,26 @@<br>
-+from oeqa.selftest.case import OESelftestTestCase<br>
-+<br>
-+class SkeletonTest(OESelftestTestCase):<br>
-+<br>
-+=C2=A0 =C2=A0 def test_skeleton_test(self):<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 Summary:=C2=A0 This is a fake test for meta-sk=
-eleton, for demo purposes.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 Expected: Expected result of the test should b=
-e described here.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 Product:=C2=A0 name of the layer here.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 Author:=C2=A0 =C2=A0Optional author name.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # You can run bitbake command with the bitbake=
-() helper.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 bitbake(&#39;somerecipe -c sometask&#39;)<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # You can obtain variable values too.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 get_bb_var(&#39;SOMEVAR&#39;, &#39;somerecipe&=
-#39;)<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # Otherwise, you can run specific commands, ge=
-t the result.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 result =3D runCmd(&#39;somecommand&#39;)<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # And make some comparisons with it, using hel=
-pers from the pytest<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # Python module.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 self.assertEqual(result.output, &quot;somestri=
-ng&quot;)<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 # See other tests in openembedded-core for mor=
-e examples.<br>
+=C2=A0 =C2=A0 vendor/cfg-if-1.0.1/Cargo.lock<br>
+=C2=A0 =C2=A0 vendor/cfg-if-1.0.4/Cargo.lock<br>
 <br>
----<br>
-base-commit: 558ccd383871d5a9e6e9189f0335dea3401b45e2<br>
-change-id: 20261215-meta-skeleton-tests-3e7b40e48b24<br>
+Looking at cfg-if-1.0.4.crate as downloaded from <a href=3D"http://crates.i=
+o" rel=3D"noreferrer" target=3D"_blank">crates.io</a>, this also<br>
+includes the v1 format Cargo.lock file.<br>
 <br>
+This Cargo.lock file is not present in the cfg-if source repository [1],<br=
+>
+so it must have been added during the crate release process. Since<br>
+cfg-if is now obsolete and will not be updated, we&#39;re stuck with this<b=
+r>
+until all dependencies on cfg-if are removed across the Rust ecosystem.<br>
 <br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#252873): <a href=3D"https://lists.openembedded.org/g/op=
-enembedded-core/message/252873" rel=3D"noreferrer" target=3D"_blank">https:=
-//lists.openembedded.org/g/openembedded-core/message/252873</a><br>
-Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122772384/168=
-6489" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/m=
-t/122772384/1686489</a><br>
-Group Owner: <a href=3D"mailto:openembedded-core%2Bowner@lists.openembedded=
-.org" target=3D"_blank">openembedded-core+owner@lists.openembedded.org</a><=
-br>
-Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-core/=
-unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/=
-g/openembedded-core/unsub</a> [<a href=3D"mailto:alex.kanavin@gmail.com" ta=
-rget=3D"_blank">alex.kanavin@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+Given that, I think we do have to add support for the obsolete v1<br>
+format, even though it&#39;s annoying to have to support a format that went=
 <br>
-</blockquote></div></div>
+obsolete years ago.<br>
+<br>
+[1]: <a href=3D"https://github.com/rust-lang/cfg-if" rel=3D"noreferrer" tar=
+get=3D"_blank">https://github.com/rust-lang/cfg-if</a></blockquote><div><br=
+></div><div>Wait a moment. I&#39;m still reviewing Marco&#39;s response to =
+me [1] that came in a few hours ago, so I do not greenlit this yet.</div><d=
+iv><br></div><div>[1]=C2=A0<a href=3D"https://lists.openembedded.org/g/open=
+embedded-core/message/252895">https://lists.openembedded.org/g/openembedded=
+-core/message/252895</a></div><div><br></div><div>Alex=C2=A0</div></div></d=
+iv>
 
---0000000000006bb4740662b0277e--
+--000000000000b03ca40662b04670--
