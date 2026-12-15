@@ -1,118 +1,134 @@
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.103036.1797349666025675234
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.103037.1797349667104664833
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 07:47:46 -0800
+ Tue, 15 Dec 2026 07:47:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@baylibre.com header.s=google header.b=FF0l3xOq;
- spf=pass (domain: baylibre.com, ip: 209.85.222.169, mailfrom: tgamblin@baylibre.com)
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c71ef500aso65128385a.2
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 07:47:45 -0800 (PST)
+ dkim=pass header.i=@baylibre.com header.s=google header.b=XRD3M3uz;
+ spf=pass (domain: baylibre.com, ip: 209.85.222.171, mailfrom: tgamblin@baylibre.com)
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94b067cc4bdso115772985a.0
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 07:47:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797349665; x=1797954465; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nic/oHYfUFTYGs7sZtbgCY0JcFZyOy/VEpbkimkR4YM=;
-        b=FF0l3xOqjWO50pSInh3JrZI4CY8t3HlfOw0zQ9PbcK9Sbr9X+IWq3plGTwg2szZfpx
-         bAOdSWUIyPY10gNajcol5VdX8/9Bbs2CDBGMjp+LGPsB1YrduXwzL/SHxsA8DZhRX1uW
-         /Q9ulxNn1fGhSXhn1KZqmh1UXYFlUtoZ/xpw60Ir8WmODfk+TVuCoXkd3TQaJS6+ZILG
-         nslzlDaC/SHc6mznyxkFd1/JeCD9Lj9Ay8itpi9wNTq7Ek7myDKA5hwPaRY8NzDl30tX
-         OPxSYe0ldmSxCQxXH6TaTTeZLixWeiCvi/f9nTwgnkQCq1hKYGL3b/V+qB1QWMLHdFCO
-         7yPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349665; x=1797954465;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=baylibre.com; s=google; t=1797349666; x=1797954466; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Nic/oHYfUFTYGs7sZtbgCY0JcFZyOy/VEpbkimkR4YM=;
-        b=O4kZJRw5m1y5+gK2jOwHQBC8Bd1qDiwY2CNmld9eNkNKZLuX10UJus6v+YXF7cMSON
-         d5BvTyrFKWvoxbnb/hEpJkFgaVVjByTYxVBJ7V69GedOfO2IMtulMEgr70CASMtmD8wO
-         V9VlmrQ0rUGuGMWxIrdl6K9l9Zo8b/OOMvKDdVCQAix8kr+a6Qg+gcjYZ02v9bTxl2Dp
-         yNiSpLkJVMJR+9xi2lmfBRko2J2jThyu0grs2UgXVS6nYAV4KwAygKVynmxOdBt+VtGx
-         v3NsffaegJc6gALdPjB8aBJN4ag9ennXxdMnILUjxNupTsyf/ow2MObWeK+r6qnSS+2v
-         WPUA==
-X-Gm-Message-State: AB4q+uGdaeNfmpFUieEmhZiFPCqnWcXouAbf8Hxpi6G199aKEd0a8BoE
-	w7w3v/F7DbqPM7JOQul3Wjrj+B9Assgw0vZq6jdohQMIv6Fj+IDX7ww/uHOWkr1pZr4HgvqNkbA
-	7uwXUh5I=
-X-Gm-Gg: AZFdTZeacp67QFhhlCO8nayMWEfnx0dkNjP11zyLwnaRg8HJDOZ2zLOJc0/FdbBNiJY
-	n0+JDSOEdyx7FdcQbbS6+oCPavCPI1TFMZJV0+XzL0UZ3shtYYF9tcxS6fVqF7TN4+9c+r5C+ks
-	XVwOBq+zob2TC15ODWc+LWAmUXlvqwLvzyVx7EbLyMqzDS0v6RRGf0yS2Ebxr2m39XZ9F+Pu2cj
-	ALEE8so5vPu55w36W56tA9FGZMqikCE36qPiYHpSjDu6yNs1ERSbfY9/CsCsRYHw+PeX9BwGpDo
-	4I2SZBtdpmM4cH4MsJ7NV5UrN0JQ8HNm381dBOX77l30CRKyTxjfSp6wRpid8u6QzcB6cxeMcXY
-	MnEe9DEFywCPrXYOc8YdOZzocAJxRLf77KgBNig1MFZ4EQk6ntUakMBZ2M2FTTZmOkRRPq5OuHh
-	SnzoQFDvVA8FN9cRMvgV6H2w3ekT+vv4/q5cps72E1uoeKtxdkeCj7nPO3BjkPpD7GUyvfnkHNZ
-	W94hP0Fdf+oURWpnzWOH/3WOh4RQFb5ohb051YI+KyExFBSiY4t26fs5YYOVvkfw+kdSxfSNHsZ
-	p78x5VzNQUCRaiCEv4ji65fqoRUm3B6VZ+eQzoUXjwGrbAkByyXF1Pt94COqWCnxtYznVnxXfvp
-	0z2WsL6h8xQ==
-X-Received: by 2002:a05:620a:44d3:b0:94c:901c:85c3 with SMTP id af79cd13be357-94c901c88c1mr1407540785a.51.1797349664795;
-        Tue, 15 Dec 2026 07:47:44 -0800 (PST)
+        bh=/0f8zr3zVseUQC30VifmZrpLCx3r6AMqEaGfLeyX6BI=;
+        b=XRD3M3uzdtB7oQDVnjQi+/1+7QMz9PiqnvLv5mfySk18W/i+wZ5o8bEnaLHwfY08Do
+         ncX55F9zZ8Dii5qM/NO7Y3/OQJXnyxQH589OOr9UTlwjHBh+fqN0k5ipkbpRJQQB0PHZ
+         HBybKovcTesMfEFhGBM8SLcIaZ/JzQtQytd/+aMudrooBbXI5aCYbVDxVoa+ZpzaZyQ7
+         y7m2N5r1ADWvJhHzgGVVOrkFpXQEy45zmxynYpoWwV5bA/TPSN5epkXgrVnClnK26v8s
+         6WvhwbCd/jMQEYPbqDNZxa+NJJWHXHMzUytkGDm0r2Cit/V954adPv/DXA9JTG948Qit
+         mH1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797349666; x=1797954466;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/0f8zr3zVseUQC30VifmZrpLCx3r6AMqEaGfLeyX6BI=;
+        b=og46EmgGs0+3E6X9iUA1SBGzwvkot+m/OEk5x5hV/d2Q8o7bTWXL3UyJatpM7DG5Zp
+         cX0v79YG28JCKN76DqWBznkx8MOMkQu5IxL50+d+3q8gCrEA7X5mjZm1V9VkAWF76zy5
+         wRQcznPDQzcQbiwDg5hBgsNVvAC0s16rqZtJV99iAX6yDdazYuXsL2DhgWichz9aM1VA
+         7SCNb6EKrg3Kj36XGLEthQWIrsvETJ8U2UUt3FyklKX8C5YNlBLhvZuKKczyoowVO95G
+         BUhyRPYq5gIzLxlWUMJTHF0yNW3dT9JmadrG0AgBMKQ8GGk9knriBem1mIAthJniCbqN
+         6MRw==
+X-Gm-Message-State: AB4q+uEs1fPJUlU9+jkz/hSEkD8XdeDwHTQBIEvQIiwS0V4KjtGTCqLj
+	TP2z41RmuqFZ1FIlobb7iAiZingBHCkGTnKLFlvZdNciYg729MGHYgyzfoEN1/9BrW0ncj0HE2P
+	GE27BAwM=
+X-Gm-Gg: AZFdTZdepm4tdZttewA0kWabv3Zkku+Bz5eJNWeozRLmhjARb9csiaLjrKR4ePWRMKv
+	2Wd5ipzzmz9EZZcswUA6GocVomDt45ZHMH1HOdS6GCQbgkB19YNCvZUDaA1ATjOhSQTFR6ZRc7Z
+	x5Gam6urrme4bVnC2QYULHlUUy0B0uikw5kpq1i+//4dwxIhV9/uD+/edkITiwSyiwD+rJmYgDm
+	g1TD1MqviVvwqtxjNNXtg7JsZS+js7M+y/20FPkXyYsc5WDXH+cl10OubPiEjo8H5lkUs1EYpA0
+	MbOpg9SnP5Es9L3WehCa1vCgHs7NRLtvOseJpKtJIuMDcvnqVC0rH0zfZ4xYjP4kSRyPFI+cgyX
+	SPQdxpxRlR6LgVMmatBz1oAhhpVUgM0oopUfEYj/Z04L0n5+9W4MlDseTDZwJNZk2sbUCtEFWpA
+	dyv4UG6mJCcgEh6VYDD9y65AawoLsg0wIqfKwX7EPwWCJpU/zDYRqrSU9DaSfAgI4QJgFRj6r0l
+	m/nKnMSIhWvqeoWdN9pXQgJkZPehLoY+sul5RQ05XERCWpXmDlXw2oPxJDOhPpe1iOhL6bIP/3+
+	BNo+/+N1WKewdBLtxJZDs2b5hG7dZZOFX7Sll5P3IxNpeCLuGAfD6YCBXejd3370yLZFWFXsfF7
+	5eV4zsnOonQ==
+X-Received: by 2002:a05:620a:408c:b0:94c:9b36:73f2 with SMTP id af79cd13be357-94cae9152f2mr496453585a.16.1797349665943;
+        Tue, 15 Dec 2026 07:47:45 -0800 (PST)
 Return-Path: <tgamblin@baylibre.com>
 Received: from megalith.oryx-coho.ts.net ([2001:1970:3847:e000:e8bd:ca0f:c232:9f10])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb3043fe7sm141571385a.43.2026.12.15.07.47.43
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb3043fe7sm141571385a.43.2026.12.15.07.47.45
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:47:44 -0800 (PST)
+        Tue, 15 Dec 2026 07:47:45 -0800 (PST)
 From: Trevor Gamblin <tgamblin@baylibre.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][PATCH 1/2] gcc-target: default to the tune's -march and -mabi on RISC-V
-Date: Tue, 15 Dec 2026 10:47:41 -0500
-Message-ID: <20261215154742.1986325-1-tgamblin@baylibre.com>
+Subject: [OE-core][PATCH 2/2] oeqa/selftest/riscvtunes: test the target gcc's default -march/-mabi
+Date: Tue, 15 Dec 2026 10:47:42 -0500
+Message-ID: <20261215154742.1986325-2-tgamblin@baylibre.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215154742.1986325-1-tgamblin@baylibre.com>
+References: <20261215154742.1986325-1-tgamblin@baylibre.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:47:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252911
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:47:53 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252912
 Content-Type: text/plain; charset="utf-8"
 
-For RISC-V, gcc built and installed on target systems reflects the default
-tuning ('riscv64gc') even when a different one is set. For example, set the
-following in local.conf and build core-image-minimal:
+Check that gcc built to run on the target is configured with the same
+-march and -mabi as the cross compiler is passed in TUNE_CCARGS, and that
+the ABI is the expected one, including lp64 for the no-float riscv64nf
+tune. Do this by checking the variables to keep the test from requiring
+a full build of gcc for each tuning.
 
-|DEFAULTTUNE = "rva23u64"
-|IMAGE_INSTALL:append = " gcc"
+With the test added:
 
-Then:
-
-|root@qemuriscv64:~# riscv64-oe-linux-gcc -Q --help=target | grep -E '^ +-m(arch|abi)='
-|  -mabi=                                lp64d
-|  -march=                               rv64imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd
-|  -march=help                           [disabled]
-
-gcc-target.inc already sets --with-arch or --with-cpu for ARM, ARC and x86-64,
-but not RISC-V. Pass TUNE_RISCV_MARCH and TUNE_RISCV_ABI, which TUNE_CCARGS is
-built from, as --with-arch and --with-abi. gcc's configure accepts any -march
-string starting with rv32 or rv64, as the tune's are, and canonicalizes it with
-config/riscv/arch-canonicalize.
-
-With the change, '-mabi' and '-march' show:
-
-|root@qemuriscv64:~# riscv64-oe-linux-gcc -Q --help=target | grep -E '^ +-m(arch|abi)='
-|  -mabi=                                lp64d
-|  -march=                               rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zmmul_za64rs_zaamo_zalrsc_zawrs_zfa_zfhmin_zca_zcb_zcd_z
-|cmop_zba_zbb_zbs_zkt_zvbb_zve32f_zve32x_zve64d_zve64f_zve64x_
-|  -march=help                           [disabled]
+|2026-12-15 08:56:15,401 - oe-selftest - INFO - Ran 6 tests in 147.974s
+|2026-12-15 08:56:15,401 - oe-selftest - INFO - OK
+|NOTE: Starting bitbake server...
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - RESULTS:
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - RESULTS - riscvtunes.RiscvTunesTests.test_riscv_default_tunes: PASSED (11.95s)
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - RESULTS - riscvtunes.RiscvTunesTests.test_riscv_pkgarch_fallback: PASSED (2.96s)
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - RESULTS - riscvtunes.RiscvTunesTests.test_riscv_profile_ccargs: PASSED (3.17s)
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - RESULTS - riscvtunes.RiscvTunesTests.test_riscv_rust_target_features: PASSED (28.27s)
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - RESULTS - riscvtunes.RiscvTunesTests.test_riscv_target_gcc_defaults: PASSED (41.97s)
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - RESULTS - riscvtunes.RiscvTunesTests.test_riscv_unusual_tunes: PASSED (53.89s)
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - SUMMARY:
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - oe-selftest () - Ran 6 tests in 147.974s
+|2026-12-15 08:56:16,455 - oe-selftest - INFO - oe-selftest - OK - All required tests passed (successes=6, skipped=0, failures=0, errors=0)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
 ---
- meta/recipes-devtools/gcc/gcc-target.inc | 4 ++++
- 1 file changed, 4 insertions(+)
+ meta/lib/oeqa/selftest/cases/riscvtunes.py | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/meta/recipes-devtools/gcc/gcc-target.inc b/meta/recipes-devtools/gcc/gcc-target.inc
-index 40e026f59e..c15e8727d2 100644
---- a/meta/recipes-devtools/gcc/gcc-target.inc
-+++ b/meta/recipes-devtools/gcc/gcc-target.inc
-@@ -19,6 +19,10 @@ EXTRA_OECONF:append:armv7a:class-target = " --with-arch=armv7-a${ARMFPARCHEXT}"
- EXTRA_OECONF:append:armv7ve:class-target = " --with-arch=armv7ve${ARMFPARCHEXT}"
- EXTRA_OECONF:append:arc:class-target = " --with-cpu=${TUNE_PKGARCH}"
- EXTRA_OECONF:append:x86-64:class-target = " ${@get_gcc_x86_64_arch_setting(bb, d)}"
-+# On RISC-V, the ABI also depends on the tune: the no-float tunes use
-+# ilp32/lp64, which gcc's default (ilp32d/lp64d) doesn't match
-+EXTRA_OECONF:append:riscv32:class-target = " --with-arch=${TUNE_RISCV_MARCH} --with-abi=${TUNE_RISCV_ABI}"
-+EXTRA_OECONF:append:riscv64:class-target = " --with-arch=${TUNE_RISCV_MARCH} --with-abi=${TUNE_RISCV_ABI}"
- 
- # libcc1 requres gcc_cv_objdump when cross build, but gcc_cv_objdump is
- # set in subdir gcc, so subdir libcc1 can't use it, export it here to
+diff --git a/meta/lib/oeqa/selftest/cases/riscvtunes.py b/meta/lib/oeqa/selftest/cases/riscvtunes.py
+index 7e30e50a75..24a579c931 100644
+--- a/meta/lib/oeqa/selftest/cases/riscvtunes.py
++++ b/meta/lib/oeqa/selftest/cases/riscvtunes.py
+@@ -174,3 +174,29 @@ class RiscvTunesTests(OESelftestTestCase):
+                 if tune == 'riscv64gc':
+                     # The features of the existing tunes must not change
+                     self.assertEqual(features, ['+m', '+a', '+f', '+d', '+c', '+zicsr', '+zifencei'])
++
++    def test_riscv_target_gcc_defaults(self):
++        """
++        Check that gcc built to run on the target is configured to default to
++        the -march and -mabi of the tune, as it isn't always passed
++        TUNE_CCARGS there.
++        """
++        expected_abi = {
++            'riscv64gc': 'lp64d',
++            'riscv64nf': 'lp64',
++            'rva20u64': 'lp64d',
++            'rva22u64': 'lp64d',
++            'rva23u64': 'lp64d',
++            'riscv32gc': 'ilp32d',
++        }
++        for tune, abi in expected_abi.items():
++            with self.subTest(tune=tune):
++                # Only variables are checked here, so the riscv32 tunes can
++                # use the same machine
++                self.write_config(self._machine_config() + 'DEFAULTTUNE = "%s"\n' % tune)
++                v = get_bb_vars(['EXTRA_OECONF', 'TUNE_CCARGS'], 'gcc')
++                oeconf = v['EXTRA_OECONF'].split()
++                # The defaults match what the cross compiler is passed
++                self.assertIn('--with-arch=' + v['TUNE_CCARGS'].split('-march=')[1].split()[0], oeconf)
++                self.assertIn('--with-abi=' + abi, oeconf)
++                self.assertIn('-mabi=' + abi, v['TUNE_CCARGS'].split())
 -- 
 2.56.1
 
