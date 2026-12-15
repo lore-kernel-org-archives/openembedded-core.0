@@ -1,62 +1,62 @@
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1514.1797377992325963221
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1515.1797377992734525143
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:39:52 -0800
+ Tue, 15 Dec 2026 15:39:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=Rckq+c36;
- spf=pass (domain: smile.fr, ip: 209.85.221.54, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so889710f8f.3
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=kcAP0FLA;
+ spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1189668f8f.0
         for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:39:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=smile.fr; s=google2; t=1797377991; x=1797982791; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=4GfySUKzoLB5tLBt03uFhvP5SeAtCs1/acl8o9vYvY8=;
-        b=Rckq+c36C7fTKjHchgfLBnvbdzkHoU+Vldh8xTWrZp7NALGS0LhdxGGfqbR8VnHV4/
-         1fPSInWDRgESvlYzLdXFGu+uSUtSH1ofceqfKmMjxGrix/GB7BeHmzEUPXe6AShGHJBR
-         o5YKkripPQVL4cJM5NjKp+JI4U1DafJu+MOoh6E3u+5kxlJNUXVeqcvndFbzr07YYQoA
-         jrhfUkE2iO+PfHqgGwGHeOcLez+sGHoNnqjqkxT/JE8tNZ9XVQzWI/vEB/opXOQeknY0
-         5TN9ypEH6u3krI6qfQCtRYs7O+Is1tyBeZb0VEgP8vj5aNai/rkOL5MusMBTrB/ifEMG
-         yAhw==
+        bh=C1hPHo6F288LaFgBQ89FULD2US9QHojoddSFK5SjD+I=;
+        b=kcAP0FLAM8zukcwQV7HHViQu9t10WzM+uNA3gNrcI/SB1NLGPCTTYHPifhKQ00IGl9
+         Bs/r5wXjQODpUCkrsQG8yNDhjieX5Uo9F8QN3DJZJcZndAFCWhyvZs9kDgF0Eige/IsT
+         lARuK6ugcGOSIXMKdpg1X7lQQy57P0wZNlvliTtOs+RqYWwXbxTnspmk58AFyFDzdEw/
+         bcacFnchjcSrH9Xq2Rt7oYcCDAvuaGs0hmowmNJOCUP2Pf3AZt1cKIc3AB1oUAGtwhf9
+         3fD4WK4JIEwNU8wMt0CpcOjBNH7rkL/7idFOWkvr9qGNm55Qgcymw4jVdhD8i4GOKBHi
+         oBDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797377991; x=1797982791;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=4GfySUKzoLB5tLBt03uFhvP5SeAtCs1/acl8o9vYvY8=;
-        b=yT0n+CNHAdpXo02FX7kRzv6pMnsq2we4cx86jI7SHlOEqrE21jR1L+Fmij22TwqFqv
-         so5mrTpJfrxMRzuWEUENq3HwRSSQVSH7o6rHlKVWXlAEUKUpcEUePb2PcpjJavxk0xsZ
-         qpJ6u+nqPDXFhKkgVLJexx6v99lDwZW/q9JLuP10AdjR9L/UNwelmLeyz58XurHrpm5Q
-         7eNgvFTxvysi6O5Z//f1Gz4CIFUKA5xJujdMfGvX2x/m3PsVW1gQ3t92RhvcG3ahzFv2
-         QU3i+XIfIFZO89+FOzLj204c6lF+gT6AMGsb2Osjq0KfjGlkVMPs59J/nQd2N6DaEo7e
-         TPww==
-X-Gm-Message-State: AB4q+uHGyGVVo6i2vcB7XY6c2YfASj8oNhyCZPDJ8ccaIc/qXY0BI8ls
-	5XlcSWqQRq6V2IUmQ2yXurUrnzQtQ2mShzIYF+Pv9d6MfVRVv2+nzA7kzt3LbafGP1G2yN+3uwN
-	bdpRp9ew=
-X-Gm-Gg: AZFdTZdvx1donY/3URF7uq3YmEHq7yNUl0UtYEpG6dW9liiymS9yYwXlftfewu2O1hF
-	mfVb8GxpYIMnr67ISuUIYPv9uVRVLWX875R+NFrlN669mQ+4LeLPpXEjnLP71ZNJNh0mLmMzvS6
-	cr3224To/mz12/ztnQzSEn+olXbYE1JEX6WTfA+1bMcXgz25YB6iMudJtWIDOuV/17l7AtL7tJ1
-	veCbiOr7iknBCh0pP2ygN5N0+EaK9K/RapwlHLx1ujBkkn1d0NL9Dr7ar0+fpigd2xuWG9d3uVw
-	cB5TvHQI6ai2Z1nXdnRJ9E0pCzHLCJYIsid3D3CSOwYGbHHMR3sPN1Foh4oCMs7m3kMPSPY7o+G
-	C/+3Wgz6TjTj6fwc56gjO1Ipt077UrFmIjABXpfC5FV/MkENqIr/oPM++izpWb1wamisYJ6q9AM
-	bgs0uYgmuX4MvyKersTETtXkjBRHtKEgV1N34WLd13KPl+JHxUGrjm2eakqkIPD1cql/r7Qc4u0
-	IHQLxMZGiQap4QZgw6JBTbP1FQ1l8C5HrDUF1Xf0N4LQ4GssRziCM9CWKyhfAHrJBoVwUKcsFG3
-	1/Mk2k5tcg13f01a6IP8RxxUPePxShENc2XEHIlNvYxKk33j7pbEWU9TU7jd6pgF/fIK783Y9ir
-	8cbghO+3oJXxxi8Jlyo8e/u55ppybTi9+oZKmk9ow8Hov2DXskQ4IHVV87oa2pCKZUgo7Kds=
-X-Received: by 2002:a05:6000:144d:b0:492:820d:1e with SMTP id ffacd0b85a97d-4ea7ebdc916mr678387f8f.11.1797377990852;
-        Tue, 15 Dec 2026 15:39:50 -0800 (PST)
+        bh=C1hPHo6F288LaFgBQ89FULD2US9QHojoddSFK5SjD+I=;
+        b=j+kTq2kwaCCIZXr+EAxts7N+sAMixLutPujEtLlr2Wmu7aNCsd024kn7G2dyN6Jwn0
+         hgVULyMQxTV+QiQoqJjE4wxQzgO3dEKUOZhH7vLlTO+/gznqWs7XKyG2FQTRtC+vjzJ+
+         axV15vt7zaEa2eQ7jQuIez9seYeZp0F57krVqbyMubswWRa47Rbg4q5BbVQQ6t6xflTh
+         DUhPmB8/81i4mI9BsNIm6OIRmQT8BK0OPivN6HWSVHW2DsD/VY+hSkb+luPT+zLAGdiu
+         ksXsKUdjBUFCsNOWRM91sdQYDZr5/uKhi3ZssO9SOj4+x0CBFyPX1wCsNx1BKk2a8kEM
+         +m8w==
+X-Gm-Message-State: AB4q+uFGzVggnuysb/ysVHk5R1OqJmY2myYW1ao6CcpBrukF+aKCTpMV
+	zuhUJil8QNA3Zba7vGWM+9AprZrOA3JGtK0TImHlZD/eOnPCstV6gVEmBovxe5Al6oRUjGohxJw
+	navGVBzA=
+X-Gm-Gg: AZFdTZdOfHo85QMOSztZKferF77HGAaycPGAKG1oefSWGmSGKxD6xx7UoGqjV4cmlta
+	ysAX/dy18gfL8TZHUWEwQqHGC0zb9HnurfxJnTP1nmpMrqWmigR3nN1//WzaMFnpYg9sZGLSiDA
+	mVXKXbZJ6eGi26XGC95uP5YE1vIDi3FZrAMyywnam5k9uCCq20rFMnZk2/dOOdmwKN6NHR/ZUUi
+	N2OggANLGqJKRkJounrDXvku76OdO0LKOPUPGzY1kOI1LL02hXkiTagYn+CqLypSx/zD+pSM0HK
+	dhU2PXtIEdwmABMpZrSoWhPJ2VeFMJH82eCLCHcIL6Lh5GQiYKcwj7JtWs3RNc2aILlKs+MiVoo
+	Mdwh0RnQxgBixq/fR55qULWXfmMYHhz5wCRe2quyp7Ji0HY2lbFJUjrmVRa1+QUUYKxK7D2xSuc
+	Ufv4kK8TDAX1LJbZQ/qGOBPuY7h0JKfFlGIfCS1wLNw041bGicyxnQUU9vvT2kD6HgQLr90ktLn
+	Io/eVQnqyhL0cDnvv65Xti+K6hwP6g4H8Z+0+mHMrQpDgYfwKGN01/Xz5GviKHzBbJUO5s6bo/E
+	rsu/ZbzE+RJcVlgJ7el8ZM5+j7e8jTnQZPPxwH3UeL9I7MZADRjmt/dwGnnpIHaluxKRiL7SMvK
+	3qZ09z4LBaXq1sU/MPOf1X6V3yj1LKC+B1bEkjaI97DSfDI6D9A==
+X-Received: by 2002:a05:6000:1ac5:b0:4a4:da59:aa60 with SMTP id ffacd0b85a97d-4ea801f2e28mr788295f8f.3.1797377991278;
+        Tue, 15 Dec 2026 15:39:51 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.39.50
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:39:50 -0800 (PST)
+        Tue, 15 Dec 2026 15:39:51 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 29/78] ffmpeg: fix CVE-2026-75143
-Date: Wed, 16 Dec 2026 00:38:24 +0100
-Message-ID: <a123355fe810bf6368b4d040198dcf11cdd122e2.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 30/78] multilib: make preferred_provider mirroring deterministic
+Date: Wed, 16 Dec 2026 00:38:25 +0100
+Message-ID: <3fe70a593039715e91c3bce8fd6575ba982464ea.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,79 +64,48 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:39:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252986
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252987
 Content-Type: text/plain; charset="utf-8"
 
-From: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
+From: Efe Can Icoz <efecanicoz@gmail.com>
 
-Heap buffer overflow vulnerability in the RIST protocol reader
-(libavformat/librist.c) of FFmpeg.
-This issue affects FFmpeg: before commit 1c10bcc.
+Sort PREFERRED_PROVIDER_ and PREFERRED_RPROVIDER_ lists before iterating over
+them to make multilib mirroring deterministic. Otherwise ordering becomes
+random and if base version comes after overriden version, new created
+multilib-base version is wiping previously created multilib-overriden versions
+in setVar function.
 
-Backport patch to fix CVE-2026-75143.
+Sorting providers and rproviders makes sure that base versions of any variable
+comes before any of it's override definitions.
 
-References:
-[https://nvd.nist.gov/vuln/detail/CVE-2026-75143]
-
-Upstream fix:
-[https://github.com/FFmpeg/FFmpeg/commit/1c10bcc2e17255dacb717a25ab3db142ce390602]
-
-Signed-off-by: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
+Signed-off-by: Efe Can Icoz <efe.canicoz@atlascopco.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 0b41c42c0258c005194ca8322a9b373e2f2e063d)
+Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../ffmpeg/ffmpeg/CVE-2026-75143.patch        | 33 +++++++++++++++++++
- .../recipes-multimedia/ffmpeg/ffmpeg_8.0.3.bb |  1 +
- 2 files changed, 34 insertions(+)
- create mode 100644 meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-75143.patch
+ meta/classes/multilib_global.bbclass | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-75143.patch b/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-75143.patch
-new file mode 100644
-index 00000000000..93021c1b6a3
---- /dev/null
-+++ b/meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-75143.patch
-@@ -0,0 +1,33 @@
-+From 1c10bcc2e17255dacb717a25ab3db142ce390602 Mon Sep 17 00:00:00 2001
-+From: Joshua Rogers <MegaManSec@users.noreply.github.com>
-+Date: Tue, 4 Aug 2026 12:11:55 +0000
-+Subject: [PATCH] avformat/librist: honor the caller buffer size in
-+ librist_read
-+
-+librist_read() ignored its size argument and copied the full payload_len,
-+overflowing a smaller destination (e.g. via the async: wrapper). Clamp the
-+copy to the caller-provided buffer size.
-+
-+Fixes: out of array access
-+
-+CVE: CVE-2026-75143
-+Upstream-Status: Backport [https://github.com/FFmpeg/FFmpeg/commit/1c10bcc2e17255dacb717a25ab3db142ce390602]
-+
-+Signed-off-by: Abhishek Bachiphale <Abhishek.Bachiphale@windriver.com>
-+---
-+ libavformat/librist.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/libavformat/librist.c b/libavformat/librist.c
-+index 9669d5b5df5a5..3c4b5e3e5b96f 100644
-+--- a/libavformat/librist.c
-++++ b/libavformat/librist.c
-+@@ -226,7 +226,7 @@ static int librist_read(URLContext *h, uint8_t *buf, int size)
-+         }
-+     }
-+ 
-+-    size = data_block->payload_len;
-++    size = FFMIN(data_block->payload_len, size);
-+     memcpy(buf, data_block->payload, size);
-+ out_free:
-+     rist_receiver_data_block_free2(&data_block);
-diff --git a/meta/recipes-multimedia/ffmpeg/ffmpeg_8.0.3.bb b/meta/recipes-multimedia/ffmpeg/ffmpeg_8.0.3.bb
-index b92676d4dbb..fe6286f7dcc 100644
---- a/meta/recipes-multimedia/ffmpeg/ffmpeg_8.0.3.bb
-+++ b/meta/recipes-multimedia/ffmpeg/ffmpeg_8.0.3.bb
-@@ -43,6 +43,7 @@ SRC_URI = "https://www.ffmpeg.org/releases/${BP}.tar.xz \
-            file://CVE-2026-66036_p1.patch \
-            file://CVE-2026-66036_p2.patch \
-            file://CVE-2026-66041.patch \
-+           file://CVE-2026-75143.patch \
-            "
+diff --git a/meta/classes/multilib_global.bbclass b/meta/classes/multilib_global.bbclass
+index d9372d9ed1a..d936dfe7878 100644
+--- a/meta/classes/multilib_global.bbclass
++++ b/meta/classes/multilib_global.bbclass
+@@ -67,7 +67,7 @@ def preferred_ml_updates(d):
+     sort_versions(required_versions, "REQUIRED")
+     sort_versions(preferred_versions, "PREFERRED")
  
- SRC_URI[sha256sum] = "6136812ea6d4e68bdba27e33c2a94382711cdf4f8602ffef056ff792bd6f9818"
+-    for prov in providers:
++    for prov in sorted(providers):
+         val = d.getVar(prov, False)
+         pkg = prov.replace("PREFERRED_PROVIDER_", "")
+         if pkg.endswith("-native") or "-crosssdk-" in pkg or pkg.startswith(("nativesdk-", "virtual/nativesdk-")):
+@@ -112,7 +112,7 @@ def preferred_ml_updates(d):
+         if prov != provexp and d.getVar(prov, False):
+             d.renameVar(prov, provexp)
+ 
+-    for prov in rproviders:
++    for prov in sorted(rproviders):
+         val = d.getVar(prov, False)
+         pkg = prov.replace("PREFERRED_RPROVIDER_", "")
+         for p in prefixes:
