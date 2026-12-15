@@ -1,194 +1,166 @@
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.103367.1797350481586657501
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.103418.1797350475135391200
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 08:01:21 -0800
+ Tue, 15 Dec 2026 08:01:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Nan3biL9;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.53, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so93225f8f.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 08:01:21 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=WsAiREpH;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.51, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492690dd5daso773963f8f.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 08:01:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797350480; x=1797955280; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yGQv64Vm2eApXmiK+/3cz5rkTh8A611UToMPSdvi148=;
-        b=Nan3biL9GuqryjmVDELTFe6OZFEo+194O/ex2oQaLior8TQsCODWs5OPmaL3MQvLQY
-         vWOMi4/1jiFRY3FA1cStqNRx54i3gBqRZm5GCaTAyRai7o4rwaroM6h7JSD3i74VUTEe
-         G+ktpOKH9NXM2Hor5XNar+AUJeY/XC+HPOlp4=
+        d=linuxfoundation.org; s=google; t=1797350473; x=1797955273; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=67VjST4KrBqAI5krxVj7Ig/AxVC/8UcGkRO4XII5TFc=;
+        b=WsAiREpHLVO3qbdrg2QiWAdt/tvG7Hyr1AUB1fxSUV4tntDuBP5HIhSz/DNb+QwgmN
+         ARaguTL169ploqjRYIH9O4YxgScI75aCNZ46Hgd7YOf/4ZhZXFflGhIqH/N6dz430HKL
+         5/lYsL9vxK8UKxMo3IZ4ojICEkoWk2cfmeLnQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350480; x=1797955280;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=yGQv64Vm2eApXmiK+/3cz5rkTh8A611UToMPSdvi148=;
-        b=OADyPxjlj9mPa+8PeMbc6sezNgPbsOat/YBK9mLZXy9nCvbWc+rHaltFiY6bT/AWwS
-         7+fDIMgSK/S6kK9/AJWV+Z8EAi5Jtb5+KtizPGM6i33srz4B29w3krjBnSnqRS3EM5pv
-         OEohHqiCRpgHzgJuC0KcGs47u2tl9vhbxSfb2oRGXGiaY5UOeQOWIzESY5UUR00i47Hf
-         rw4o3R5WgxMg9y8xyhrINm9EOoZlbNf0VejAFuqO42Fib0ycHz8Z9S8I6AK/x77U1T6V
-         Yn3C+F/fB+eRcKmcMVW/drpD0Hwu5o4CnxHny8UhkbOEsOFCObJGsccHVaNzKSYxyivB
-         ONUQ==
-X-Gm-Message-State: AB4q+uHWJovBGJ1Snf/k3oT4tMvm1C+O7hM/aKKqy9+pbmmk2m8lP6hO
-	/BPvAvs9MJTYxFbbw9NAqv1sCxtui4lvmjaHKSvx7rmBe/gID7s4jSe8+WwzryLr0doPhrcAHab
-	IjHTQ528=
-X-Gm-Gg: AZFdTZdP6yyhooLdvHVrePE8GABqhgE2jPJ5phs0pNqsXtegZt3Jn3uVD+b6I2kopcV
-	2jiwiXAHQmdrIcvgQ+pJONAbYbNjVDkOSwTBrFcuJmMKCm7rimGygls5XGxCOKcGAoS7f7dgIqv
-	NRHr1QiajZ2Crn0Xeys8Ou2vFYXYBWt4WQpE8Qkmu0gcXj0yks+rRowUCaq8ZJrK1+ZqzQdOUFk
-	LWQN75rSB8FbmBM5mYFUv7W/JM13a4IcpTuahrO+7qW9FwQjv6WPOAtMZLqUGp0jzdHQsS2uoIk
-	g/1MJniJsVagz3URVMp+5XKwlzuCCTLVc70F/Az6tsWyLXF1rtz3YQstrcX9ANTvfBXwncF4on8
-	0GucqlfOOvbzO6tbbFQqhro3fGa+5Wom34HVTvDSR3JmKUYo1A0fSdclJUXt5I68yfe38JXrBlw
-	6lU2tlxevvgUcZCkp1XzgufJ6+iRIjc4YYn32eZg/MmywmPjJFmcy2Z19GidObUwgjG4o6rgabu
-	MQ/x8b5KL1mo3lQ86k7vgTSbnOPMiCcGJcd1Ezi5JMlRKQs6NHCYyzfVpwFa31+qHlGtWqP6ccv
-	RpgZkeyenQUD2jRFE4W0lx4kkCdc3BXPD3G8ostCTDfReUdUyu3/7vYV
-X-Received: by 2002:a05:6000:1448:b0:4c4:64b0:9379 with SMTP id ffacd0b85a97d-4e5590ceb61mr20148447f8f.57.1797350478832;
-        Tue, 15 Dec 2026 08:01:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797350473; x=1797955273;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=67VjST4KrBqAI5krxVj7Ig/AxVC/8UcGkRO4XII5TFc=;
+        b=xRI7aYAvSYuae6btnqIPOOEOKA/UykGG4vbXHbKOgKwq/6/u/YoRZFF7Vz4/c4ebtQ
+         KxoWopEwKV1hRAy6wPBTHsQrJxc1bFLFMs6dOJilnL0Y+Os/E8QThLMC4zkwkE6aK0Pt
+         ocrb4cEB8ylPqUrz2KMJItvbmORJM04I06x1sqmRhmqWYakFWbzLK6WnF51+5yS3PrUU
+         /zCy5ZZbHXC2lHMDObTBOeBahiGg2DWf+/IeizmRgxD9EofrjVWGJidG7kryPQNjuvQ4
+         EG4I8A5+cQlNLK/95uPfBkbHuGZlogCPXFdI/SZKJ07v4drWbFjepGLPP/nAp1egKYa2
+         qa3A==
+X-Gm-Message-State: AB4q+uGZmqZN5Dte+GguBkZwRkxdsz0mt5pt721V2qSH7ueVaK83/atb
+	/OmckFVqQTzYJrjH2ASKu31Dz1NDb6IZdvjmqkkhj2Nw5EwH66izMO0t0GMCU8+2LRnMUhsErJB
+	z+Ra+Ulw=
+X-Gm-Gg: AZFdTZfrcebvxxZneXVq3Obp38SsfKLr/MEmsQFhthF/0e5CKHQgBRnf8ubRMzT5yxL
+	sAzPqUUPAyMxJ5pWXdaCED8pV9voHNFIHLOK9Nbc3+IPuXx5IS6DBdIhSJbkYCsrSCskFEsxc+R
+	wPTOHfhNMR3vk/OWY7f+3B1HD5uI0z6cK99DegjxLBN+HluVJH1yMb/wpZJeqGbx62jTJ2h+PdL
+	cYvYgNO+LdIqSaF1v3SAlcWkcX9xerNBkCtdP8f5TWTEphIB1hsjRha3ZL7IeBSaRLecs5UIYt4
+	gn26sNxPA7hBoPHYiDwXFB29PcWK534cbS67bNZz0EpePdnBULtE11fbG09JtRzzAnKYyEz8fIO
+	PUN2hFcfLnocgVxBbW4KGBBjVuR+mNIpVpjp+L88iMKf9W4+c42D91rEmbeEbWlkwTC6VHCCa+a
+	Zmr3lyLRP7I0YenrmUcvFrH572XGgxHf6bKagapPuQI8qxrVD5QMgY7iB+iQBk12LF6ICTI8Tlq
+	VPv4x9p3JnJ8OXJTqgFczfaQ88wCJy/ieum+KRasj9ZWBrazZfThDwUQMfJjb2XacT3wjhKcYPl
+	AMRT88iYgbxVghv8XdAf6NH2ApRo20A3IV8xtM6vpLUVghm+gksrYA3/f6fs3EZM6qV22nhn3Nn
+	B/Q==
+X-Received: by 2002:a5d:588d:0:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e5588f3344mr17914500f8f.30.1797350473172;
+        Tue, 15 Dec 2026 08:01:13 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:bee:5c92:494d:deb6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e42947bsm4419846f8f.16.2026.12.15.08.01.17
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e42947bsm4419846f8f.16.2026.12.15.08.01.12
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:01:17 -0800 (PST)
+        Tue, 15 Dec 2026 08:01:12 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 4/6] classes/recipes: Use booleans for the SPDX variables
-Date: Tue, 15 Dec 2026 16:01:09 +0000
-Message-ID: <20261215160111.477877-4-richard.purdie@linuxfoundation.org>
+Subject: [PATCH 1/6] classes/lib: Use bb.utils.to_boolean() for the SPDX variables
+Date: Tue, 15 Dec 2026 16:01:06 +0000
+Message-ID: <20261215160111.477877-1-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261215160111.477877-1-richard.purdie@linuxfoundation.org>
-References: <20261215160111.477877-1-richard.purdie@linuxfoundation.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:01:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252916
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252913
 Content-Type: text/plain; charset="utf-8"
 
-Switch the values for SPDX_PRETTY, SPDX_INCLUDE_BITBAKE_PARENT_BUILD,
-SPDX_INCLUDE_BUILD_VARIABLES, SPDX_INCLUDE_COMPILED_SOURCES and
-SPDX_INCLUDE_SOURCES are to use booleans.
+We now have boolean type support so convert the boolean variables
+to accept boolean values.
 
-Update the [doc] strings, tests and comment to match.
+These changes show how to adapt code to transition to bool values.
+to_boolean() conversions are added for now, which accept both boolean values
+and the other style string ones. In due course we can then swap the accesses
+to d.getBool().
+
+This coverts SPDX_INCLUDE_SOURCES, SPDX_INCLUDE_COMPILED_SOURCES, SPDX_PRETTY,
+SPDX_INCLUDE_BITBAKE_PARENT_BUILD and SPDX_INCLUDE_BUILD_VARIABLES.
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta/classes/create-spdx-3.0.bbclass          |  6 +++---
- meta/classes/spdx-common.bbclass              | 14 +++++++-------
- meta/conf/fragments/yocto/sbom-cve-check.conf |  2 +-
- meta/lib/oeqa/selftest/cases/spdx.py          |  8 ++++----
- scripts/contrib/improve_kernel_cve_report.py  |  2 +-
- 5 files changed, 16 insertions(+), 16 deletions(-)
+ meta/classes/spdx-common.bbclass | 4 ++--
+ meta/lib/oe/sbom30.py            | 6 +++---
+ meta/lib/oe/spdx30_tasks.py      | 6 +++---
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/meta/classes/create-spdx-3.0.bbclass b/meta/classes/create-spdx-3.0.bbclass
-index 1318eddfb27..058de417bf8 100644
---- a/meta/classes/create-spdx-3.0.bbclass
-+++ b/meta/classes/create-spdx-3.0.bbclass
-@@ -11,12 +11,12 @@ SPDX_VERSION = "3.0.1"
- # The list of SPDX profiles generated documents will conform to
- SPDX_PROFILES ?= "core build software simpleLicensing security"
- 
--SPDX_INCLUDE_BUILD_VARIABLES ??= "0"
--SPDX_INCLUDE_BUILD_VARIABLES[doc] = "If set to '1', the bitbake variables for a \
-+SPDX_INCLUDE_BUILD_VARIABLES ??= False
-+SPDX_INCLUDE_BUILD_VARIABLES[doc] = "If set to True, the bitbake variables for a \
-     recipe will be included in the Build object. This will most likely result \
-     in non-reproducible SPDX output"
- 
--SPDX_INCLUDE_BITBAKE_PARENT_BUILD ??= "0"
-+SPDX_INCLUDE_BITBAKE_PARENT_BUILD ??= False
- SPDX_INCLUDE_BITBAKE_PARENT_BUILD[doc] = "Report the parent invocation of bitbake \
-     for each Build object. This allows you to know who invoked bitbake to perform \
-     a build, but will result in non-reproducible SPDX output."
 diff --git a/meta/classes/spdx-common.bbclass b/meta/classes/spdx-common.bbclass
-index 222c1b8fbec..5ca6fc113ad 100644
+index 13839aac3a8..222c1b8fbec 100644
 --- a/meta/classes/spdx-common.bbclass
 +++ b/meta/classes/spdx-common.bbclass
-@@ -27,13 +27,13 @@ SPDXRUNTIMEDEPLOY = "${SPDXDIR}/runtime-deploy"
- SPDXRECIPESBOMDEPLOY = "${SPDXDIR}/recipes-bom-deploy"
- SPDXDEPLOYSBOMDEPLOY = "${SPDXDIR}/deploy-bom-deploy"
- 
--SPDX_INCLUDE_SOURCES ??= "0"
--SPDX_INCLUDE_SOURCES[doc] = "If set to '1', include source code files in the \
-+SPDX_INCLUDE_SOURCES ??= False
-+SPDX_INCLUDE_SOURCES[doc] = "If set to True, include source code files in the \
-     SPDX output. This will create File objects for all source files used during \
-     the build. Note: This significantly increases SBOM size and generation time."
- 
--SPDX_INCLUDE_COMPILED_SOURCES ??= "0"
--SPDX_INCLUDE_COMPILED_SOURCES[doc] = "If set to '1', include compiled source \
-+SPDX_INCLUDE_COMPILED_SOURCES ??= False
-+SPDX_INCLUDE_COMPILED_SOURCES[doc] = "If set to True, include compiled source \
-     files (object files, etc.) in the SPDX output. This automatically enables \
-     SPDX_INCLUDE_SOURCES. Note: This significantly increases SBOM size."
- 
-@@ -46,8 +46,8 @@ SPDX_NAMESPACE_PREFIX ??= "http://spdx.org/spdxdocs"
- SPDX_NAMESPACE_PREFIX[doc] = "The URI prefix used for SPDX document namespaces. \
-     Combined with other identifiers to create unique document URIs."
- 
--SPDX_PRETTY ??= "0"
--SPDX_PRETTY[doc] = "If set to '1', generate human-readable formatted JSON output \
-+SPDX_PRETTY ??= False
-+SPDX_PRETTY[doc] = "If set to True, generate human-readable formatted JSON output \
-     with indentation and line breaks. If '0', generate compact JSON output. \
-     Pretty formatting makes files larger but easier to read."
- 
-@@ -93,7 +93,7 @@ python () {
+@@ -92,7 +92,7 @@ SPDX_FILE_EXCLUDE_PATTERNS[doc] = "Space-separated list of Python regular \
+ python () {
      from oe.cve_check import extend_cve_status
      extend_cve_status(d)
-     if bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_COMPILED_SOURCES")):
--        d.setVar("SPDX_INCLUDE_SOURCES", "1")
-+        d.setVar("SPDX_INCLUDE_SOURCES", True)
+-    if d.getVar("SPDX_INCLUDE_COMPILED_SOURCES") == "1":
++    if bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_COMPILED_SOURCES")):
+         d.setVar("SPDX_INCLUDE_SOURCES", "1")
  }
  
- def create_spdx_source_deps(d):
-diff --git a/meta/conf/fragments/yocto/sbom-cve-check.conf b/meta/conf/fragments/yocto/sbom-cve-check.conf
-index df439995720..90a97e59454 100644
---- a/meta/conf/fragments/yocto/sbom-cve-check.conf
-+++ b/meta/conf/fragments/yocto/sbom-cve-check.conf
-@@ -18,4 +18,4 @@ SRC_URI:pn-sbom-cve-check-update-cvelist-native = "git://github.com/CVEProject/c
- SRC_URI:pn-sbom-cve-check-update-nvd-native = "git://github.com/fkie-cad/nvd-json-data-feeds.git;branch=main;protocol=https;destsuffix="
+@@ -100,7 +100,7 @@ def create_spdx_source_deps(d):
+     import oe.spdx_common
  
- SPDX_INCLUDE_VEX = "all"
--SPDX_INCLUDE_COMPILED_SOURCES:pn-linux-yocto = "1"
-+SPDX_INCLUDE_COMPILED_SOURCES:pn-linux-yocto = True
-diff --git a/meta/lib/oeqa/selftest/cases/spdx.py b/meta/lib/oeqa/selftest/cases/spdx.py
-index 17484df5919..41cba2ff9f0 100644
---- a/meta/lib/oeqa/selftest/cases/spdx.py
-+++ b/meta/lib/oeqa/selftest/cases/spdx.py
-@@ -105,7 +105,7 @@ class SPDX30Check(SPDX3CheckBase, OESelftestTestCase):
-             "gcc",
-             "{DEPLOY_DIR_SPDX}/{SSTATE_PKGARCH}/builds/build-gcc.spdx.json",
-             extraconf="""\
--                SPDX_INCLUDE_SOURCES = "1"
-+                SPDX_INCLUDE_SOURCES = True
-                 """,
+     deps = []
+-    if d.getVar("SPDX_INCLUDE_SOURCES") == "1":
++    if bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_SOURCES")):
+         pn = d.getVar('PN')
+         if oe.spdx_common.is_work_shared_spdx(d) and \
+            oe.spdx_common.process_sources(d):
+diff --git a/meta/lib/oe/sbom30.py b/meta/lib/oe/sbom30.py
+index 62e181b9706..e6fa2b3813b 100644
+--- a/meta/lib/oe/sbom30.py
++++ b/meta/lib/oe/sbom30.py
+@@ -848,7 +848,7 @@ class ObjectSet(oe.spdx30.SHACLObjectSet):
+             )
          )
  
-@@ -178,11 +178,11 @@ class SPDX30Check(SPDX3CheckBase, OESelftestTestCase):
-             SPDX_IMPORTS += "host"
-             SPDX_IMPORTS_host_spdxid = "{HOST_SPDXID}"
+-        if self.d.getVar("SPDX_INCLUDE_BITBAKE_PARENT_BUILD") == "1":
++        if bb.utils.to_boolean(self.d.getVar("SPDX_INCLUDE_BITBAKE_PARENT_BUILD")):
+             bitbake_build = self.import_bitbake_build()
  
--            SPDX_INCLUDE_BUILD_VARIABLES = "1"
--            SPDX_INCLUDE_BITBAKE_PARENT_BUILD = "1"
-+            SPDX_INCLUDE_BUILD_VARIABLES = True
-+            SPDX_INCLUDE_BITBAKE_PARENT_BUILD = True
-             SPDX_INCLUDE_TIMESTAMPS = "1"
+             self.new_relationship(
+@@ -857,7 +857,7 @@ class ObjectSet(oe.spdx30.SHACLObjectSet):
+                 [build],
+             )
  
--            SPDX_PRETTY = "1"
-+            SPDX_PRETTY = True
-             """
+-        if self.d.getVar("SPDX_INCLUDE_BUILD_VARIABLES") == "1":
++        if bb.utils.to_boolean(self.d.getVar("SPDX_INCLUDE_BUILD_VARIABLES")):
+             for varname in sorted(self.d.keys()):
+                 if varname.startswith("__"):
+                     continue
+@@ -1102,7 +1102,7 @@ def write_jsonld_doc(d, objset, dest):
+ 
+     dest.parent.mkdir(exist_ok=True, parents=True)
+ 
+-    if d.getVar("SPDX_PRETTY") == "1":
++    if bb.utils.to_boolean(d.getVar("SPDX_PRETTY")):
+         serializer = oe.spdx30.JSONLDSerializer(
+             indent=2,
          )
-         extraconf_hash = hashlib.sha1(EXTRACONF.encode("utf-8")).hexdigest()
-diff --git a/scripts/contrib/improve_kernel_cve_report.py b/scripts/contrib/improve_kernel_cve_report.py
-index 0b15395e360..7732b9ce73e 100755
---- a/scripts/contrib/improve_kernel_cve_report.py
-+++ b/scripts/contrib/improve_kernel_cve_report.py
-@@ -10,7 +10,7 @@
- # It creates a new json file with updated CVE information
- #
- # Compiled files can be extracted adding the following in local.conf
--# SPDX_INCLUDE_COMPILED_SOURCES:pn-linux-yocto = "1"
-+# SPDX_INCLUDE_COMPILED_SOURCES:pn-linux-yocto = True
- #
- # Tested with the following CVE sources:
- # - https://git.kernel.org/pub/scm/linux/security/vulns.git
+diff --git a/meta/lib/oe/spdx30_tasks.py b/meta/lib/oe/spdx30_tasks.py
+index 8f4e3dc4fca..448910eb26d 100644
+--- a/meta/lib/oe/spdx30_tasks.py
++++ b/meta/lib/oe/spdx30_tasks.py
+@@ -137,7 +137,7 @@ def add_package_files(
+         bb.note(f"Skip {topdir}")
+         return spdx_files, set()
+ 
+-    check_compiled_sources = d.getVar("SPDX_INCLUDE_COMPILED_SOURCES") == "1"
++    check_compiled_sources = bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_COMPILED_SOURCES"), False)
+     if check_compiled_sources:
+         compiled_sources, types = oe.spdx_common.get_compiled_sources(d)
+         bb.debug(1, f"Total compiled files: {len(compiled_sources)}")
+@@ -956,7 +956,7 @@ def create_spdx(d):
+     pn = d.getVar("PN")
+     deploydir = Path(d.getVar("SPDXDEPLOY"))
+     spdx_workdir = Path(d.getVar("SPDXWORK"))
+-    include_sources = d.getVar("SPDX_INCLUDE_SOURCES") == "1"
++    include_sources = bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_SOURCES"), False)
+     is_native = get_is_native(d)
+ 
+     recipe, recipe_objset = load_recipe_spdx(d)
+@@ -1395,7 +1395,7 @@ def write_bitbake_spdx(d):
+     invoked_by = objset.new_agent("SPDX_INVOKED_BY", add=False)
+     on_behalf_of = objset.new_agent("SPDX_ON_BEHALF_OF", add=False)
+ 
+-    if d.getVar("SPDX_INCLUDE_BITBAKE_PARENT_BUILD") == "1":
++    if bb.utils.to_boolean(d.getVar("SPDX_INCLUDE_BITBAKE_PARENT_BUILD")):
+         # Since the Build objects are unique, we may as well set the creation
+         # time to the current time instead of the fallback SDE
+         objset.doc.creationInfo.created = datetime.now(timezone.utc)
