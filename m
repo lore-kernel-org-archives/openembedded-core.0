@@ -1,50 +1,51 @@
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1515.1797377985057055519
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1505.1797377985498184012
  for <openembedded-core@lists.openembedded.org>;
  Tue, 15 Dec 2026 15:39:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=TtxDzlb+;
- spf=pass (domain: smile.fr, ip: 209.85.221.47, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so1044084f8f.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:39:44 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=USf8B907;
+ spf=pass (domain: smile.fr, ip: 209.85.221.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so851698f8f.0
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:39:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797377983; x=1797982783; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=aTkfxxXlysl+cEHGW+cL1Vkwq9anaJwVMR7g8B6V3fk=;
-        b=TtxDzlb+kyvFWuiOxigdXoJ66GtMfEvT9M0T4KX2+4UihmE0Nfyc/GvstwMkTIsqt+
-         c5upaIY8Vjt4bt7zUwOXlCequ7TnmdoDX9oRIjPfQG4lTpwHn5J0uK1w8mx7grtcMpVK
-         n66iq2ClME4YFTTCU5wyh05POtCm9eNWRp7XC36v6PsJRy0LhURIzAy/Af1B2PXicgjL
-         U+prb+Nv2rmBRnFkugRSIzoHhXqKXO+a3K+QodqHFO2735RSruub3Ao2eYi9CX1/susE
-         /ZENixL3DEum64zYEYn32iu6RVyW7rZijWICYMpiBwOoy4gYCgJip+0vrGW/TsxBn7K0
-         xfAA==
+        d=smile.fr; s=google2; t=1797377984; x=1797982784; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AYpcCOGe1MXmNb1JrAcwY5tWdJTBcI72OkM/53qZri8=;
+        b=USf8B90736czOZSB9UhRNIqbmvtbPKXcjuw6VJT6MinhhPjlC6gSR9XB6Tt6D4ZH6d
+         tbCzqBUdpKOf4nsCeatzG/aJw1eHDtoTnMGpVsBEDHnFqrmssYFy/wx5rHtqLEMpAvPz
+         ioIuS0EMxk0caNXRVada1fbxL9ZSEESzY02tIZq4L/urDVWY+MD/cguYsgK/s/Cr8qTI
+         +v9Es/UB+1nVG4vqORBCoQBp23gjFVu7wbO9ccOf40jxLxi9MUh/POW0/t/LbuhmfAH+
+         googhDcFq5nO/xQkci5tz96GyubHIjL1t9X+0bWycwBSqMO0gMBj+LEtb9AV6SqR/xvF
+         HmpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377983; x=1797982783;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=aTkfxxXlysl+cEHGW+cL1Vkwq9anaJwVMR7g8B6V3fk=;
-        b=O1UZAaLV6AOEhCC8WLL0cEP+uCjizUhx96pHno/Eq2r+2R6D/oRx0j45uqGQGf2bDY
-         g91/kOX+UY9LU9X5nCgIBL7RXp5pgokv+DCE33jibuGzvyztySDFJmQQSFnCr0TA3ygj
-         ogTQ0QelU8Jwn4WaWd7PZPTZNvX1yDKfP7y+N/l1wkD45ISJ8rgedeaNPZqkWZS529U6
-         HHCsKObhsPb53B/Zk5E+dMjByqKhYhF3PSlY5o9PVfL8At5c8gRmO943feOfxo0y6S29
-         l9M5X756XEG8qs+umA0uzMB1XQ2RpIsp4+DSmnOb3zf85J5axuaHgQeqcwYwfzvYZwWP
-         a5hA==
-X-Gm-Message-State: AB4q+uHrx8P+Wsk/YD4G83pbzx2icCEylEYvm82X2swS9ioUGSc/aFQ6
-	lQU/5dzPiEZ90CCWwsYLZ5kRRUo0UaCVc69BSdndfMNB7R2Vxk5qvvRznWFo8ghdPgsXzAZNRFL
-	0EqGrYu8=
-X-Gm-Gg: AZFdTZfz1MmujV2UEsOHttFZNeeOnrCB1490m5I52NrDMSq4aEHG4hBTwJQqgN4uLWx
-	xUmYQFkXzLMqBrLxylGxOJfi3Du7/apR+AASKUkch0BO7tey/UywJjE1Q5k6ip27NQML/amLUEw
-	ebwb5ZgRpdpJ8ZquT4/m/mceF6MGyigopIAGRo57VKr8Dw1fD+UMashH6UGYpvS1x6QJ9YCzwCd
-	9om7R6rU7IoS1va8S7kwV4kL0apsJjozNcI7zHbGiptTDisFjZAPM2PK2T3mgXmX03pdGMeqZ5g
-	k9pddHJdmNA0eOur+sPgZUsm3aUffeGAwUrKpk1PJS2dYL8IuoswkI5kgDyTJvWaIF1yIPigN+x
-	tVORVo2P+83Gd7JbcAJx/XXphd426EFlzgOFiasRKM38xbU4EnqlXs7aTBwFjcw9BnjzrLXv7aP
-	TUHPebGSQIBrnfBMg2QNa2XlwwF1B4HSqUy2vJeXuYAvyosuhasINJyMTsoPxU8QN7/XUIEym8w
-	4sAPA3AupNpmdAlMiAT023ZIie8PGoh2B1r1ZTurbrALi7Eac/KUwXpSxhafia/TodB31QJvyme
-	6qhQNgf564OTDzKBvBsyIihGauXUYKAyvmNIOVAmK2efRqzkiBJO0vyOixi5sa5w6X+wuKsdZeC
-	inMfqcRBALmLlm6KmrnEAE56G+FBoDAY6dX8zrP62DHU+dNgpMA==
-X-Received: by 2002:a5d:6f0b:0:b0:4e4:64f9:46d6 with SMTP id ffacd0b85a97d-4ea7fc2c8a1mr717605f8f.49.1797377983466;
+        d=1e100.net; s=20260707; t=1797377984; x=1797982784;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AYpcCOGe1MXmNb1JrAcwY5tWdJTBcI72OkM/53qZri8=;
+        b=OLiP4nWztiFgE6/2rJ4Nm3zaSoFeihiBL3CBb81NgZkjHBch2mKwTvSquHaxxbSQhL
+         TDwBkreZAT7w4I+liTBf94XxtGz3l4aw+Ydf+UMdabr+JnHNT/ecUAOG2G0+5BKCsvAf
+         PwWzKKhZsfQT5Ar9VPjo84ZW6QLmNdq9z9aKQqvfR4Ifldoxi1cKznXS5Q8SGgMCrd6u
+         fM+L1cLWpo8XcO9G5Uq0TjJBnj+W+HmhJwNhfwlGSrdvXaA9KslpmPNEQxy3RoGJ9oG3
+         mm/S5hKNjPqe9QpxKoXxBPEDcC8kyxqqLOzFK7M8Q/bIkNBxYSrOzgtaPQXLxW/Hg4S4
+         beSA==
+X-Gm-Message-State: AB4q+uFUaG+n1irBL02O92kE9IpPwBv1cb9Kzo3oCJ5gBvcgcVwsSksu
+	5cz+9P0wIWIM4fE6UL47C2sB0pGjPHF/XY6Jy/Ig/jAHw1UHJxjuLSiZawPbHExW3n6WfpDxf3h
+	ShnUdK/4=
+X-Gm-Gg: AZFdTZfplHWRcaX+2WjReh+M2nIk+fjQBPhlHHWM5d1G4cwnD0G57g8xZehdHtXNZs7
+	uQkQ1uj8mEz7FLE+ZU9GiTOxzkQ/bfvXd9YQEbFABGXLFpprvM0ViigR+lkmkttdSDzPnWo2CsB
+	CkNvUMt3/KY4hrLLoqSifBvg6WsJNMDzilBtz0MJTIiboQyb5ojvDUqWZsbTn2hAA461sabFZyC
+	h97niZQo68ZM6GyO35ejJWYt/DRQ5k1BHegJgKWBadgCvReeKNM/e8puX7XeUsR51LYCn8jZ1Ta
+	4mr1Baeps5w/vuljRjpvWcR5/DU52x/ItBhtxxOZF7ejV24G2Aad2aYpkOEt6jjDBmiM/CN8PnG
+	RVHlPuhyNwNcwcwrxs+5ff8vqFIpF7hGK/f6bVov3xGAaWLLYudURRKxeswebek1biAPrjCUogB
+	ur4cmQ0fSMH5VYin5ykzyKcKaodBDzulpG1oWReH7mGU1XAPUo45SzigZFr7IlZoipqL8YYzIKP
+	72W3uvdgj3eDou1KowLjXCBokXWEMhHvj8VmiO4Hb1pFeWiXkN4Q8okTwm95Hn2Hdsb02n4tU0q
+	bPKcLmYkVPFWCkVCyd37GWSQ+T/E0rQDPSqf0IKDKneNhBxoQL3AZ45hbGwq42aB88nq9GjB4rS
+	8GzxSvQMuYmfp62gix2bFGX0K4Cxg5yuqnEkW8BQWjZPpr/3x34VYtP5DgDhlYzheubFGXOo=
+X-Received: by 2002:a05:6000:240c:b0:4a2:edb3:5d45 with SMTP id ffacd0b85a97d-4ea7f94e049mr751958f8f.41.1797377983947;
         Tue, 15 Dec 2026 15:39:43 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
@@ -54,9 +55,9 @@ Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wan
         Tue, 15 Dec 2026 15:39:43 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 15/78] qemu: fix CVE-2026-3195
-Date: Wed, 16 Dec 2026 00:38:10 +0100
-Message-ID: <2127f1343d3c42d9ee1d6aa5193322a4c8ed2a07.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 16/78] qemu: fix CVE-2026-3196
+Date: Wed, 16 Dec 2026 00:38:11 +0100
+Message-ID: <c3b922e5089fc07627c5d1a52185dc7eaaf7cba6.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,156 +65,140 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:39:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252972
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252973
 Content-Type: text/plain; charset="utf-8"
 
 From: Devansh Patel <devanshp@cisco.com>
 
-This patch applies the upstream stable-10.2 backport for CVE-2026-3195.
+This patch applies the upstream stable-10.2 backport for CVE-2026-3196.
 The upstream fix commit is referenced in [1], and the public CVE
 advisory is referenced in [2]. The individual backported commit links
 are recorded in the embedded patch headers when the fix expands to
 multiple commits.
 
-[1] https://github.com/qemu/qemu/commit/a730f98a7a199706c44dd86a39d961e80e2ad18f
-[2] https://nvd.nist.gov/vuln/detail/CVE-2026-3195
+[1] https://github.com/qemu/qemu/commit/d84fbf241d0322f19adfbe466c60bed5f50de262
+[2] https://nvd.nist.gov/vuln/detail/CVE-2026-3196
 
 Signed-off-by: Devansh Patel <devanshp@cisco.com>
 Signed-off-by: Bastien Jauny <bastien.jauny@smile.fr>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/recipes-devtools/qemu/qemu.inc           |  2 +
- .../qemu/qemu/CVE-2026-3195_p1.patch          | 48 ++++++++++++++++
- .../qemu/qemu/CVE-2026-3195_p2.patch          | 55 +++++++++++++++++++
- 3 files changed, 105 insertions(+)
- create mode 100644 meta/recipes-devtools/qemu/qemu/CVE-2026-3195_p1.patch
- create mode 100644 meta/recipes-devtools/qemu/qemu/CVE-2026-3195_p2.patch
+ meta/recipes-devtools/qemu/qemu.inc           |  1 +
+ .../qemu/qemu/CVE-2026-3196.patch             | 96 +++++++++++++++++++
+ 2 files changed, 97 insertions(+)
+ create mode 100644 meta/recipes-devtools/qemu/qemu/CVE-2026-3196.patch
 
 diff --git a/meta/recipes-devtools/qemu/qemu.inc b/meta/recipes-devtools/qemu/qemu.inc
-index 6a217cdaeba..f40a14db5c0 100644
+index f40a14db5c0..3f494e11bb3 100644
 --- a/meta/recipes-devtools/qemu/qemu.inc
 +++ b/meta/recipes-devtools/qemu/qemu.inc
-@@ -43,6 +43,8 @@ SRC_URI = "https://download.qemu.org/${BPN}-${PV}.tar.xz \
-            file://CVE-2025-14876_p2.patch \
-            file://0012-linux-user-Check-if-RESOLVE_CACHED-flag-is-defined-b.patch \
+@@ -45,6 +45,7 @@ SRC_URI = "https://download.qemu.org/${BPN}-${PV}.tar.xz \
             file://CVE-2026-48914.patch \
-+           file://CVE-2026-3195_p1.patch \
-+           file://CVE-2026-3195_p2.patch \
+            file://CVE-2026-3195_p1.patch \
+            file://CVE-2026-3195_p2.patch \
++           file://CVE-2026-3196.patch \
             "
  # file index at download.qemu.org isn't reliable: https://gitlab.com/qemu-project/qemu-web/-/issues/9
  UPSTREAM_CHECK_URI = "https://www.qemu.org"
-diff --git a/meta/recipes-devtools/qemu/qemu/CVE-2026-3195_p1.patch b/meta/recipes-devtools/qemu/qemu/CVE-2026-3195_p1.patch
+diff --git a/meta/recipes-devtools/qemu/qemu/CVE-2026-3196.patch b/meta/recipes-devtools/qemu/qemu/CVE-2026-3196.patch
 new file mode 100644
-index 00000000000..e4037a3a389
+index 00000000000..0c067c1559d
 --- /dev/null
-+++ b/meta/recipes-devtools/qemu/qemu/CVE-2026-3195_p1.patch
-@@ -0,0 +1,48 @@
-+From 3e37ca953a3da622e96f85912e162d22a7b11c1d Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-devtools/qemu/qemu/CVE-2026-3196.patch
+@@ -0,0 +1,96 @@
++From 7fde9475930e90376791e87c5c99dbb7baf18c36 Mon Sep 17 00:00:00 2001
 +From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-+Date: Fri, 20 Feb 2026 11:40:15 +0200
-+Subject: [PATCH] virtio-snd: fix max_size bounds check in input cb
++Date: Fri, 20 Feb 2026 11:40:14 +0200
++Subject: [PATCH] virtio-snd: handle 5.14.6.2 for PCM_INFO properly
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
-+In 98e77e3d we calculated the max size and checked that each buffer is smaller than it.
++The section 5.14.6.2 of the VIRTIO spec says:
 +
-+We neglected to subtract the size of the virtio_snd_pcm_status header
-+from the max size, and max_size was thus larger than the correct value,
-+leading to potential OOB writes.
++  5.14.6.2 Driver Requirements: Item Information Request
 +
-+If the buffer cannot fit the header or can fit only the header, return
-+the buffer immediately.
++  - The driver MUST NOT set start_id and count such that start_id +
++    count is greater than the total number of particular items that is
++    indicated in the device configuration space.
 +
-+CVE: CVE-2026-3195
-+Upstream-Status: Backport [https://github.com/qemu/qemu/commit/a730f98a7a199706c44dd86a39d961e80e2ad18f]
++  - The driver MUST provide a buffer of sizeof(struct virtio_snd_hdr) +
++    count * size bytes for the response.
++
++While we performed some check for the second requirement, it failed to
++check for integer overflow.
++
++Add also a check for the first requirement, which should limit exposure
++to any overflow, since realistically the number of streams will be low
++enough in value such that overflow is improbable.
++
++CVE: CVE-2026-3196
++Upstream-Status: Backport [https://github.com/qemu/qemu/commit/d84fbf241d0322f19adfbe466c60bed5f50de262]
 +
 +Cc: qemu-stable@nongnu.org
-+Fixes: 98e77e3dd8dd6e7aa9a7dffa60f49c8c8a49d4e3 ("virtio-snd: add max size bounds check in input cb")
-+Reported-by: DARKNAVY <vr@darknavy.com>
++Reported-by: 罗铭源 <myluo24@m.fudan.edu.cn>
 +Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
 +Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
 +Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-+Message-Id: <20260220-virtio-snd-series-v1-4-207c4f7200a2@linaro.org>
-+(cherry picked from commit bcb53328aa70023f1405fade4e253e7f77567261)
++Message-Id: <20260220-virtio-snd-series-v1-3-207c4f7200a2@linaro.org>
++(cherry picked from commit 61679d7dcfa2dffc8fb115aa19b09e0e7cf5ea5c)
 +Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
 +Signed-off-by: Devansh Patel <devanshp@cisco.com>
 +---
-+ hw/audio/virtio-snd.c | 6 ++++++
-+ 1 file changed, 6 insertions(+)
++ hw/audio/virtio-snd.c | 31 +++++++++++++++++++++++++++----
++ 1 file changed, 27 insertions(+), 4 deletions(-)
 +
 +diff --git a/hw/audio/virtio-snd.c b/hw/audio/virtio-snd.c
-+index 9101560f3..d07b2614d 100644
++index eecf3c3de..ede3cd5b8 100644
 +--- a/hw/audio/virtio-snd.c
 ++++ b/hw/audio/virtio-snd.c
-+@@ -1253,6 +1253,12 @@ static void virtio_snd_pcm_in_cb(void *data, int available)
-+             }
-+ 
-+             max_size = iov_size(buffer->elem->in_sg, buffer->elem->in_num);
-++            if (max_size <= sizeof(virtio_snd_pcm_status)) {
-++                return_rx_buffer(stream, buffer);
-++                continue;
-++            }
-++            max_size -= sizeof(virtio_snd_pcm_status);
-++
-+             for (;;) {
-+                 if (buffer->size >= max_size) {
-+                     return_rx_buffer(stream, buffer);
-diff --git a/meta/recipes-devtools/qemu/qemu/CVE-2026-3195_p2.patch b/meta/recipes-devtools/qemu/qemu/CVE-2026-3195_p2.patch
-new file mode 100644
-index 00000000000..b17803387d5
---- /dev/null
-+++ b/meta/recipes-devtools/qemu/qemu/CVE-2026-3195_p2.patch
-@@ -0,0 +1,55 @@
-+From ee0153e8c5bfd59afade37cad98e84d4d7d547a0 Mon Sep 17 00:00:00 2001
-+From: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-+Date: Fri, 20 Feb 2026 11:40:16 +0200
-+Subject: [PATCH] virtio-snd: tighten read amount in in_cb
-+
-+The amount of bytes to read passed to AUD_read() should never surpass
-+the maximum available buffer length. Tighten the current amount by
-+MIN(<amount>, max_size - <existing size>).
-+
-+CVE: CVE-2026-3195
-+Upstream-Status: Backport [https://github.com/qemu/qemu/commit/298986525140149bd749c236c17cfbb507c69e23]
-+
-+Cc: qemu-stable@nongnu.org
-+Fixes: 98e77e3dd8dd6e7aa9a7dffa60f49c8c8a49d4e3 ("virtio-snd: add max size bounds check in input cb")
-+Reported-by: DARKNAVY <vr@darknavy.com>
-+Signed-off-by: Manos Pitsidianakis <manos.pitsidianakis@linaro.org>
-+Reviewed-by: Michael S. Tsirkin <mst@redhat.com>
-+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-+Message-Id: <20260220-virtio-snd-series-v1-5-207c4f7200a2@linaro.org>
-+(cherry picked from commit 7994203bb1b83a6604f3ab00fe9598909bb66164)
-+Signed-off-by: Michael Tokarev <mjt@tls.msk.ru>
-+Signed-off-by: Devansh Patel <devanshp@cisco.com>
-+---
-+ hw/audio/virtio-snd.c | 10 ++++++----
-+ 1 file changed, 6 insertions(+), 4 deletions(-)
-+
-+diff --git a/hw/audio/virtio-snd.c b/hw/audio/virtio-snd.c
-+index d07b2614d..eecf3c3de 100644
-+--- a/hw/audio/virtio-snd.c
-++++ b/hw/audio/virtio-snd.c
-+@@ -1238,7 +1238,7 @@ static void virtio_snd_pcm_in_cb(void *data, int available)
++@@ -156,7 +156,7 @@ static virtio_snd_pcm_set_params *virtio_snd_pcm_get_params(VirtIOSound *s,
++ static void virtio_snd_handle_pcm_info(VirtIOSound *s,
++                                        virtio_snd_ctrl_command *cmd)
 + {
-+     VirtIOSoundPCMStream *stream = data;
-+     VirtIOSoundPCMBuffer *buffer;
-+-    size_t size, max_size;
-++    size_t size, max_size, to_read;
++-    uint32_t stream_id, start_id, count, size;
+++    uint32_t stream_id, start_id, count, size, tmp;
++     virtio_snd_pcm_info val;
++     virtio_snd_query_info req;
++     VirtIOSoundPCMStream *stream = NULL;
++@@ -182,14 +182,37 @@ static void virtio_snd_handle_pcm_info(VirtIOSound *s,
++     count = le32_to_cpu(req.count);
++     size = le32_to_cpu(req.size);
 + 
-+     WITH_QEMU_LOCK_GUARD(&stream->queue_mutex) {
-+         while (!QSIMPLEQ_EMPTY(&stream->queue)) {
-+@@ -1264,10 +1264,12 @@ static void virtio_snd_pcm_in_cb(void *data, int available)
-+                     return_rx_buffer(stream, buffer);
-+                     break;
-+                 }
-++                to_read = stream->params.period_bytes - buffer->size;
-++                to_read = MIN(to_read, available);
-++                to_read = MIN(to_read, max_size - buffer->size);
-+                 size = AUD_read(stream->voice.in,
-+-                        buffer->data + buffer->size,
-+-                        MIN(available, (stream->params.period_bytes -
-+-                                        buffer->size)));
-++                                buffer->data + buffer->size,
-++                                to_read);
-+                 if (!size) {
-+                     available = 0;
-+                     break;
++-    if (iov_size(cmd->elem->in_sg, cmd->elem->in_num) <
++-        sizeof(virtio_snd_hdr) + size * count) {
+++    /*
+++     * 5.14.6.2 Driver Requirements: Item Information Request
+++     * "The driver MUST NOT set start_id and count such that start_id + count
+++     * is greater than the total number of particular items that is indicated
+++     * in the device configuration space."
+++     */
+++    if (start_id > s->snd_conf.streams
+++        || !g_uint_checked_add(&tmp, start_id, count)
+++        || start_id + count > s->snd_conf.streams) {
+++        error_report("pcm info: start_id + count is greater than the total "
+++                     "number of streams, got: start_id = %u, count = %u",
+++                     start_id, count);
+++        cmd->resp.code = cpu_to_le32(VIRTIO_SND_S_BAD_MSG);
+++        return;
+++    }
+++
+++    /*
+++     * 5.14.6.2 Driver Requirements: Item Information Request
+++     * "The driver MUST provide a buffer of sizeof(struct virtio_snd_hdr) +
+++     * count * size bytes for the response."
+++     */
+++    if (!g_uint_checked_mul(&tmp, size, count)
+++        || !g_uint_checked_add(&tmp, tmp, sizeof(virtio_snd_hdr))
+++        || iov_size(cmd->elem->in_sg, cmd->elem->in_num) <
+++           sizeof(virtio_snd_hdr) + size * count) {
++         /*
++          * TODO: do we need to set DEVICE_NEEDS_RESET?
++          */
++         error_report("pcm info: buffer too small, got: %zu, needed: %zu",
++                 iov_size(cmd->elem->in_sg, cmd->elem->in_num),
++-                sizeof(virtio_snd_pcm_info));
+++                sizeof(virtio_snd_pcm_info) * count);
++         cmd->resp.code = cpu_to_le32(VIRTIO_SND_S_BAD_MSG);
++         return;
++     }
