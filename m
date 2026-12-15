@@ -1,254 +1,200 @@
-Received: from naesa03.arrow.com (naesa03.arrow.com [216.150.161.23])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.98727.1797337654020156255
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.98732.1797337668276812278
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 04:27:34 -0800
+ Tue, 15 Dec 2026 04:27:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@einfochips.com header.s=NAESA-Selector1 header.b=k3yp3UwA;
- spf=pass (domain: einfochips.com, ip: 216.150.161.23, mailfrom: parth.kansara@einfochips.com)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=einfochips.com; i=@einfochips.com; l=8751; q=dns/txt;
-  s=NAESA-Selector1; t=1797337654; x=1828873654;
-  h=from:to:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=QrXeIdWiZmyyIwdtwDt9YsOMTvfDSsWTzJ+S2islCPk=;
-  b=k3yp3UwAqU9pBeT1mWAK5fUfO6mIhSpNYuON+VrON72jpR42bSHMLNBT
-   qo4qMLBJx1BQ50WJi4kTeFuAUR8yzW9VKdZ3JvtuGn8YJM0U98mOS5xtv
-   rRYZ0XiwfeV6vYoWlWPNXtGMu24ZSKp9/wSaZTJphYd2DInC6Xi1k953d
-   uTrEwjhJlrtJyNV1+zfEtJ+AgJ0pIcrNDBK+luyqym2MNaLvp0QmgjKOr
-   i7Qvhq7S2fWmdseoacNCX4gHlJUgDsqSsPQsooAyo3w2x9CUXUbldiYZc
-   XZeupQ/LzhLIduhjWJoI3UTx2zKQnyi+UhU32qTMxbXQWtDHzjaxG27ms
-   Q==;
-X-CSE-ConnectionGUID: GHfI7XP+RcSH/b85E1eGFA==
-X-CSE-MsgGUID: pbJ2IBDyQ4m5+ULRfJ8QFQ==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="130481263"
-Received: from unknown (HELO AHMCPU2478.ap.corp.arrow.com) ([10.126.18.101])
-  by naesa03out.arrow.com with ESMTP; 15 Dec 2026 05:27:32 -0700
-From: Parth Kansara <parth.kansara@einfochips.com>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH] screen: Fix for CVE-2026-71409 CVE-2026-71410 CVE-2026-71411
-Date: Tue, 15 Dec 2026 17:57:26 +0530
-Message-ID: <20261215122731.3016487-1-parth.kansara@einfochips.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@kernel.org header.s=k20260515 header.b=c7b0+jIQ;
+ spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5E6D240833;
+	Tue, 15 Dec 2026 12:27:47 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797337667;
+	b=QL8tGwGGV4LS6uHn+STOqY1/aGoWbK/0sLaC90quCAXDHscKkMXB/OI3wGTddGp4cODM
+	 YopM+YzrwF/TEr+LPytqtq4VBjeWZf/4w38K1BuvMh1xy6Kl908XkQGk6mYwLhXLYaY38
+	 uPlY8PKEYSA6J+/KFQ775WF0Oq3ykAkIts90xHUiJlkWKAuTQiNEV3bshRJfgy24b84Rz
+	 ndbNDgbl6Q9pF6YEo16Vpy8eB4GvlxY+JvVTrwisRnvNaZvmrI1sncWy7dNOXkjHvLV1H
+	 +M2h4ibCSnLJtu+4eGiVaQffBsqgHLn15enbNCyo05YRWGdGdeIa5OKYc4s2zgykM/Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797337667;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GCHzKpGxM69ZYKph72rhvev005+kAg7w5NLHEI6yixI=;
+	b=hKecgcWbmyv7E9jkgJADFRY4LiU4Oy9Gu/IhNxQ76fVqNHIPe0tf0av3kAOtVeZY2Xf4
+	 MeEpTgvVEIGVM2d/VxwqRqHG56e9rA1gyqG8hMi/l6FeroaQ7j2A5J+M7QFE1w2gwMYIa
+	 uUU/2uv6EK/XZ1HHAD7YcUoALBN2FVxdsvOoIP6FbPxuPNztkudX/O8JJYPAz0dnlziN2
+	 oeD6s20oMjmEK4IGXBX92nh1un2LJwwhcQjPEiOHWnv7VGTBSrPA/Bbj/w8oP+a7MjpXJ
+	 QdrUCvRNmqKFcH+cAH/ebux6Q/5+805oDXaA5O4iY7prb1n4lx568cl5VcYyW7dU6yg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AAECB1F01564;
+	Tue, 15 Dec 2026 12:27:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797337667;
+	bh=GCHzKpGxM69ZYKph72rhvev005+kAg7w5NLHEI6yixI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=c7b0+jIQlCc4fBM1DUOuAmChiHARD217LwX6zDAUsWgMQ2lh8+EZ5ft2P8wWJyUsk
+	 e4j78ZTPG1k4jjAGiz1hkvzKwrMF2tA5TmubjIqMauOVu7mLNiQyCnQY0V9XnpJ0Yn
+	 xQAqMvxEGDPrZymYLuV9QSiaA40wf80ywAuc5RvaUm9rOJ1xAn9bIZ1ULCf/xvuCoW
+	 F6qXy2VJtxMS2jkEPERElogSGkj8bCi6AabdlLW3F5VTEDBUSbWKBfRAbqVimuulF0
+	 dKf6Ya8zKuU/E6V2oxb4me8yAa+00ii1BVD5GeV+EqxmTL0VfaazRe8K6ABnUEphVs
+	 M6GIw2wbfB/9w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0CB5C540EB;
+	Tue, 15 Dec 2026 12:27:46 +0000 (UTC)
+From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
+Date: Tue, 15 Dec 2026 12:27:39 +0000
+Subject: [scarthgap][PATCH] wget: fix CVE-2026-16599
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:27:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252881
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-wget-cves-v1-1-cca712a2823a@ericsson.com>
+X-B4-Tracking: v=1; b=H4sIADoyIWsC/yXMQQqDMBBA0avIrBtIpjRIryIu4mSM48JKJlVBv
+ HvTdvng809QzsIKz+aEzJuovJYKd2uAprAkNhKrAS16h7Y1e+JiaGM1ZH1Ed8f48CPUfs08yvF
+ 7df3f+h5mpvIddEohlymFtYfr+gAKELpJeAAAAA==
+X-Change-ID: 20261208-wget-cves-c06d2132d56f
+To: openembedded-core@lists.openembedded.org
+Cc: Daniel Turull <daniel.turull@ericsson.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797337665; l=4014;
+ i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
+ bh=phNvV5sAey5CRID50s0DNSmhKL9GFUXQcX4LeD5kHI8=;
+ b=m3406VkdH0btdq7arSqHCOvk2WVV0VOT9Z2eMKrm1tYaYFooIEbWE73/XKuGfpcv0j81xRv0+
+ smSf1C54kXUD0L8d+Ci410nAIfV3yy8Omqpq4OxfS0k3mdNTMQjCtgz
+X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
+ pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
+X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
+ with auth_id=1240
+X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
+Reply-To: daniel.turull@ericsson.com
+Content-Transfer-Encoding: quoted-printable
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:27:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252882
 
-Pick the patch from [1], [2], and [3] , also referenced in the NVD report [4], [5] and [6].
+From: Daniel Turull <daniel.turull@ericsson.com>
 
-[1] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=screen-v5&id=15a1481ad85309835c466a49f99a55537a78d596
-[2] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=screen-v5&id=21aef43ea720b5c810b913830e3add075e517dbb
-[3] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=screen-v5&id=3dea5ff20c58ad497062d094b6a9b80a7535a7db
-[4] https://nvd.nist.gov/vuln/detail/cve-2026-71409
-[5] https://nvd.nist.gov/vuln/detail/cve-2026-71410
-[6] https://nvd.nist.gov/vuln/detail/cve-2026-71411
+Backport patch to fix CVE-2026-16599.
 
-Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+References:
+  https://nvd.nist.gov/vuln/detail/CVE-2026-16599
+  https://osv.dev/list?q=3DCVE-2026-16599
+
+Upstream fix:
+  https://gitlab.com/gnuwget/wget/commit/e9697d98e7249b0f68a6be040a4f3dcc=
+5bc101fa [osv]
+
+Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
- .../screen/screen/CVE-2026-71409.patch        | 44 +++++++++++++
- ...-71409_CVE-2026-71410_CVE-2026-71411.patch | 65 +++++++++++++++++++
- .../CVE-2026-71410_CVE-2026-71411.patch       | 51 +++++++++++++++
- meta/recipes-extended/screen/screen_5.0.1.bb  |  3 +
- 4 files changed, 163 insertions(+)
- create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-71409.patch
- create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch
- create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-71410_CVE-2026-71411.patch
+Backport CVE fixes for wget to scarthgap:
 
-diff --git a/meta/recipes-extended/screen/screen/CVE-2026-71409.patch b/meta/recipes-extended/screen/screen/CVE-2026-71409.patch
+wget: fix CVE-2026-16599
+---
+ .../wget/wget/CVE-2026-16599.patch                 | 63 ++++++++++++++++=
+++++++
+ meta/recipes-extended/wget/wget_1.21.4.bb          |  1 +
+ 2 files changed, 64 insertions(+)
+
+diff --git a/meta/recipes-extended/wget/wget/CVE-2026-16599.patch b/meta/=
+recipes-extended/wget/wget/CVE-2026-16599.patch
 new file mode 100644
-index 0000000000..3a71724bc1
+index 0000000000..d1c0db5f4b
 --- /dev/null
-+++ b/meta/recipes-extended/screen/screen/CVE-2026-71409.patch
-@@ -0,0 +1,44 @@
-+From 04ad6e62f7ae136b983d06237bc7af613b82fd31 Mon Sep 17 00:00:00 2001
-+From: Alexander Naumov <alexander_naumov@opensuse.org>
-+Date: Mon, 21 Sep 2026 22:27:13 +0200
-+Subject: [PATCH] add SocketPath size check
-+
-+(cherry picked from commit 15a1481ad85309835c466a49f99a55537a78d596)
-+
-+CVE: CVE-2026-71409 CVE-2026-71410 CVE-2026-71411
-+Upstream-Status: Backport [https://code.videolan.org/videolan/vlc/-/commit/15a1481ad85309835c466a49f99a55537a78d596]
-+
-+Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
-+---
-+ socket.c | 9 +++++++--
-+ 1 file changed, 7 insertions(+), 2 deletions(-)
-+
-+diff --git a/socket.c b/socket.c
-+index 94508a7..c3cfe07 100644
-+--- a/socket.c
-++++ b/socket.c
-+@@ -444,14 +444,19 @@ void SendCreateMsg(char *sty, struct NewWindow *nwin)
-+ 	int s;
-+ 	Message m;
-+ 	char *p;
-+-	size_t len, n;
-++	size_t len, n, used;
-+ 	char **av;
-+ 
-+ 	if (strlen(sty) > FILENAME_MAX)
-+ 		sty[FILENAME_MAX] = 0;
-+ 	if (strlen(sty) > 2 * MAXSTR - 1)
-+ 		sty[2 * MAXSTR - 1] = 0;
-+-	sprintf(SocketPath + strlen(SocketPath), "/%s", sty);
-++
-++	used = strlen(SocketPath);
-++	if (used + 1 + strlen(sty) >= sizeof(SocketPath))
-++	    Panic(0, "Socket path too long.");
-++	snprintf(SocketPath + used, sizeof(SocketPath) - used, "/%s", sty);
-++
-+ 	if ((s = MakeClientSocket(1)) == -1)
-+ 		exit(1);
-+ 	memset((char *)&m, 0, sizeof(Message));
-+-- 
-+2.43.0
-+
-diff --git a/meta/recipes-extended/screen/screen/CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch b/meta/recipes-extended/screen/screen/CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch
-new file mode 100644
-index 0000000000..9388a5951a
---- /dev/null
-+++ b/meta/recipes-extended/screen/screen/CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch
-@@ -0,0 +1,65 @@
-+From 800bccfb805adb4caa93b61a1a8c6bd0c880d0f4 Mon Sep 17 00:00:00 2001
-+From: Alexander Naumov <alexander_naumov@opensuse.org>
-+Date: Sun, 28 Jun 2026 13:53:36 +0200
-+Subject: [PATCH] =?UTF-8?q?fix=20buffer=20overflow=20=E2=80=94=20SendCmdMe?=
-+ =?UTF-8?q?ssage()?=
++++ b/meta/recipes-extended/wget/wget/CVE-2026-16599.patch
+@@ -0,0 +1,63 @@
++From 2fa19d10b77ca0315f34aa92ed86b4ffa8aa8a71 Mon Sep 17 00:00:00 2001
++From: =3D?UTF-8?q?Tim=3D20R=3DC3=3DBChsen?=3D <tim.ruehsen@gmx.de>
++Date: Sat, 20 Jun 2026 14:39:54 +0200
++Subject: [PATCH] Fix server-controlled unbounded MD5 loop in FTP OPIE
 +MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
++Content-Type: text/plain; charset=3DUTF-8
 +Content-Transfer-Encoding: 8bit
 +
-+When a user invokes screen with the -Q flag (query mode)
-+and the STY environment variable is set,
-+the function appends "/{sty}" to the global SocketPath
-+buffer using a plain sprintf() without first verifying
-+that the resulting string fits within the buffer's bounds.
++* src/ftp-basic.c (ftp_login): Limit the skey sequence to 9999.
 +
-+Thanks for reporting to Michał Majchrowicz <mmajchrowicz@afine.com>
++Report:
++wget accepts an unbounded server-controlled integer as the iteration
++count for its OPIE/S-KEY MD5 key-derivation loop. No upper bound is
++enforced on the sequence number supplied by the server in the FTP
++challenge line. The value is passed directly to skey_response() as a
++loop counter, causing wget to perform up to ~2.1 billion full MD5
++computations before responding to the authentication challenge.
 +
-+Signed-off-by: Alexander Naumov <alexander_naumov@opensuse.org>
-+(cherry picked from commit 21aef43ea720b5c810b913830e3add075e517dbb)
++Reported-by: Micha=C5=82 Majchrowicz and Marcin Wyczechowski
 +
-+CVE: CVE-2026-71409
-+Upstream-Status: Backport [https://code.videolan.org/videolan/vlc/-/commit/21aef43ea720b5c810b913830e3add075e517dbb]
-+
-+Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
++CVE: CVE-2026-16599
++Upstream-Status: Backport [https://gitlab.com/gnuwget/wget/commit/e9697d=
+98e7249b0f68a6be040a4f3dcc5bc101fa]
++Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 +---
-+ attacher.c | 7 ++++++-
-+ socket.c   | 4 +++-
-+ 2 files changed, 9 insertions(+), 2 deletions(-)
++ src/ftp-basic.c | 15 +++++++++++----
++ 1 file changed, 11 insertions(+), 4 deletions(-)
 +
-+diff --git a/attacher.c b/attacher.c
-+index f2b60f0..5372fb7 100644
-+--- a/attacher.c
-++++ b/attacher.c
-+@@ -431,7 +431,12 @@ void SendCmdMessage(char *sty, char *match, char **av, int query)
-+ 			sty[FILENAME_MAX] = 0;
-+ 		if (strlen(sty) > 2 * MAXSTR - 1)
-+ 			sty[2 * MAXSTR - 1] = 0;
-+-		sprintf(SocketPath + strlen(SocketPath), "/%s", sty);
++diff --git a/src/ftp-basic.c b/src/ftp-basic.c
++index d999027a..f648f9e7 100644
++--- a/src/ftp-basic.c
+++++ b/src/ftp-basic.c
++@@ -204,12 +204,11 @@ ftp_login (int csock, const char *acc, const char =
+*pass)
++       "331 s/key ",
++       "331 opiekey "
++     };
++-    size_t i;
++     const char *seed =3D NULL;
++=20
++-    for (i =3D 0; i < countof (skey_head); i++)
+++    for (size_t i =3D 0; i < countof (skey_head); i++)
++       {
++-        int l =3D strlen (skey_head[i]);
+++        size_t l =3D strlen (skey_head[i]);
++         if (0 =3D=3D c_strncasecmp (skey_head[i], respline, l))
++           {
++             seed =3D respline + l;
++@@ -222,7 +221,15 @@ ftp_login (int csock, const char *acc, const char *=
+pass)
++=20
++         /* Extract the sequence from SEED.  */
++         for (; c_isdigit (*seed); seed++)
++-          skey_sequence =3D 10 * skey_sequence + *seed - '0';
+++          {
+++            skey_sequence =3D 10 * skey_sequence + *seed - '0';
+++            if (skey_sequence > 9999)
+++              {
+++                xfree (respline);
+++                return FTPLOGREFUSED;
+++              }
+++          }
 ++
-++        size_t used = strlen(SocketPath);
-++        if (used + 1 + strlen(sty) >= sizeof(SocketPath))
-++            Panic(0, "Socket path too long.");
-++        snprintf(SocketPath + used, sizeof(SocketPath) - used, "/%s", sty);
-++
-+ 		if ((s = MakeClientSocket(1)) == -1)
-+ 			exit(1);
-+ 	}
-+diff --git a/socket.c b/socket.c
-+index c3cfe07..5f298e9 100644
-+--- a/socket.c
-++++ b/socket.c
-+@@ -193,7 +193,9 @@ int FindSocket(int *fdp, int *nfoundp, int *notherp, char *match)
-+ 			} else
-+ 				cmatch = (*(n + matchlen) == 0);
-+ 		}
-+-		sprintf(SocketPath + sdirlen, "/%s", name);
-++        if (sdirlen + 1 + strlen(name) >= sizeof(SocketPath))
-++            continue;   /* skip entry — path would be too long */
-++        snprintf(SocketPath + sdirlen, sizeof(SocketPath) - sdirlen, "/%s", name);
-+ 
-+ 		errno = 0;
-+ 		if (stat(SocketPath, &st)) {
-+-- 
-+2.43.0
-+
-diff --git a/meta/recipes-extended/screen/screen/CVE-2026-71410_CVE-2026-71411.patch b/meta/recipes-extended/screen/screen/CVE-2026-71410_CVE-2026-71411.patch
-new file mode 100644
-index 0000000000..bf3d382d8e
---- /dev/null
-+++ b/meta/recipes-extended/screen/screen/CVE-2026-71410_CVE-2026-71411.patch
-@@ -0,0 +1,51 @@
-+From 9d4513c567bd51d58652c07c2c1b6de3ae3467ad Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Micha=C5=82=20Majchrowicz?= <mmajchrowicz@afine.com>
-+Date: Sun, 28 Jun 2026 14:22:50 +0200
-+Subject: [PATCH] TOCTOU + chown-follows-symlink in socket directory creation
-+
-+Replace the access()+mkdir()+chown() sequence in screen.c
-+with a pattern that eliminates the TOCTOU race and uses
-+lchown() to prevent symlink following.
-+
-+Changes:
-+  - Remove access(SocketPath, F_OK): mkdir() itself is the atomic
-+    test-and-create; no separate existence check is needed.
-+  - Replace chown() with lchown(): lchown() does not follow symlinks,
-+    so a symlink placed at SocketPath between access() and chown() can
-+    no longer redirect ownership to an arbitrary target.
-+  - Only call lchown() when mkdir() succeeds (returns 0): this guarantees
-+    we are chowning a directory we just created, not one that already
-+    existed or a symlink that was raced in.
-+  - Retain Panic() on errno != EEXIST to preserve existing error handling.
-+(cherry picked from commit 3dea5ff20c58ad497062d094b6a9b80a7535a7db)
-+
-+CVE: CVE-2026-71410 CVE-2026-71411
-+Upstream-Status: Backport [https://code.videolan.org/videolan/vlc/-/commit/3dea5ff20c58ad497062d094b6a9b80a7535a7db]
-+
-+Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
-+---
-+ screen.c | 8 ++++----
-+ 1 file changed, 4 insertions(+), 4 deletions(-)
-+
-+diff --git a/screen.c b/screen.c
-+index bc6cc3e..a79463c 100644
-+--- a/screen.c
-++++ b/screen.c
-+@@ -852,10 +852,10 @@ int main(int argc, char **argv)
-+ 					Panic(0, "Directory '%s' must have mode %03o.", SocketDir, n);
-+ 			}
-+ 			sprintf(SocketPath, "%s/S-%s", SocketDir, LoginName);
-+-			if (access(SocketPath, F_OK)) {
-+-				if (mkdir(SocketPath, 0700) == -1 && errno != EEXIST)
-+-					Panic(errno, "Cannot make directory '%s'", SocketPath);
-+-				(void)chown(SocketPath, real_uid, real_gid);
-++			if (mkdir(SocketPath, 0700) == 0) {
-++				(void)lchown(SocketPath, real_uid, real_gid);
-++			} else if (errno != EEXIST) {
-++				Panic(errno, "Cannot make directory '%s'", SocketPath);
-+ 			}
-+ 		}
-+ #endif
-+-- 
-+2.43.0
-+
-diff --git a/meta/recipes-extended/screen/screen_5.0.1.bb b/meta/recipes-extended/screen/screen_5.0.1.bb
-index 0155ece374..2d4e72e39c 100644
---- a/meta/recipes-extended/screen/screen_5.0.1.bb
-+++ b/meta/recipes-extended/screen/screen_5.0.1.bb
-@@ -18,6 +18,9 @@ RDEPENDS:${PN} = "base-files"
- 
- SRC_URI = "${GNU_MIRROR}/screen/screen-${PV}.tar.gz \
-            ${@bb.utils.contains('DISTRO_FEATURES', 'pam', 'file://screen.pam', '', d)} \
-+           file://CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch \
-+           file://CVE-2026-71409.patch \
-+           file://CVE-2026-71410_CVE-2026-71411.patch \
-            "
- 
- SRC_URI[sha256sum] = "2dae36f4db379ffcd14b691596ba6ec18ac3a9e22bc47ac239789ab58409869d"
--- 
-2.43.0
++         if (*seed =3D=3D ' ')
++           ++seed;
++         else
+diff --git a/meta/recipes-extended/wget/wget_1.21.4.bb b/meta/recipes-ext=
+ended/wget/wget_1.21.4.bb
+index 6ae0fc75b1..e755e04860 100644
+--- a/meta/recipes-extended/wget/wget_1.21.4.bb
++++ b/meta/recipes-extended/wget/wget_1.21.4.bb
+@@ -10,6 +10,7 @@ SRC_URI =3D "${GNU_MIRROR}/wget/wget-${PV}.tar.gz \
+            file://CVE-2026-58472-regression.patch \
+            file://CVE-2026-58470.patch \
+            file://CVE-2026-58470-regression.patch \
++          file://CVE-2026-16599.patch \
+           "
+=20
+ SRC_URI[sha256sum] =3D "81542f5cefb8faacc39bbbc6c82ded80e3e4a88505ae72ea=
+51df27525bcde04c"
+
+---
+base-commit: f8a0c99b3a8130d2ce60ecdec01f0b6c4b79b305
+change-id: 20261208-wget-cves-c06d2132d56f
+
+Best regards,
+-- =20
+Daniel Turull <daniel.turull@ericsson.com>
+
 
