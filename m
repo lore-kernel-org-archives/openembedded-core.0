@@ -1,157 +1,172 @@
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1528.1797378001760191622
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1530.1797378002296008436
  for <openembedded-core@lists.openembedded.org>;
  Tue, 15 Dec 2026 15:40:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=bL26t1kf;
- spf=pass (domain: smile.fr, ip: 209.85.221.46, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e3b22e971so837087f8f.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:01 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=o+g9WOzx;
+ spf=pass (domain: smile.fr, ip: 209.85.221.53, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so937138f8f.3
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797378000; x=1797982800; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=54L40Y14ivcfcPQ8EY381Gk8a1SUnDYzojqHJxuUBgU=;
-        b=bL26t1kf8gWsl54ZNbv/trJl619+g7bzD+2Idsw2N4cMZ9kQgZvq74devp2Xm+dC0u
-         t5cZ0QfeAtW8djVBZ91EnlA3FXBh/YT9yy+SejvlWvg3nFHWgkSUsGSP6RIHTTNM6Xgl
-         3/E0sk6IQ+YHvD87lYMKydWz/nkkQJTfj5c9YKc4qKdHnTDQXBr8AXbb6gnNEJmYiuoY
-         sjRJ+fk2dxOfqDxFmJFXq63ZW37UBs3RFqrNhQvGaVu32umRxyNQQiVs7qTRNhUi4qEf
-         VKRcm/SH0YuBLnGlLWBFk1DUWM/4HRUT8GfeSmkt0RGHM2d4tKtORBaJLPm7oQnvbxzZ
-         gXNQ==
+        d=smile.fr; s=google2; t=1797378001; x=1797982801; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0dEYWb6HQO5PQWyiYZzWAHnWzSK3DqBaDFqFjzl+X3g=;
+        b=o+g9WOzxLD6UwM2Zb5pgI3aDK5eGAxSCvVWf+is39RQqHqBYKru/WeVC0Tua4sQIdg
+         mjRumJU1nTXuvySKc0SS3B2Tevk5xad8gQGdoIJ0BbNnjNn3IRxn1Cfi73aY/QcXgim+
+         eje+Dh8J3JLxVdGK47G58uNwmQ3QMofFYHlfokkN8ewbjE6oINUGDWg15zXy0mgfWxCV
+         JeOBSo+u0sKNK6bDVN7huMUUAebBSFUiVv4og76Q1xk+vxvltkdorKJ0tCk3P+CguLcJ
+         5hFF/RegcVEoMN5+UCELExrG7niNkln2fSSGi9NvPM4qmDejMuPF1NUXKjJ8yBtF5dP8
+         h57w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378000; x=1797982800;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=54L40Y14ivcfcPQ8EY381Gk8a1SUnDYzojqHJxuUBgU=;
-        b=dN7v5RALkeknep00dorN/bM+fyt5MU/uZteq3h4JVsib2iPDOpbSQoDY1q16k3j84Y
-         NnfC7iaG5rOwsmMaRJZiiCEMThgBFTRRm6xBqDNZEBtYDWDucXk6PlmNY27OTrvgxVsI
-         7/N7GMf7aDfzBn7lCVFeOZfFc0xfhdChdEn8VyA9T+LoMalNwv+MFu7R37rsCYwto+5c
-         ljZLLAtnNq1ZzRKvz6JUK8t6sNnMr2D1dKENuLs9qiH85kK64exQX8NYqVFUEzfqpI9S
-         ENJKO9SGA9NZTq7I3wIX5epzhaDVW3DBQQ7HIUM92jhGvshTIyJtLuO2RdiVydbboaB8
-         wQXg==
-X-Gm-Message-State: AB4q+uGi5zomJOYoBpCj1BswNLZa3+5MCEb+JCnOMxP9tSsMVN2nFz0g
-	tAc4/lHlXSGAg97fyNUc9asd8C/RYUw6fg+N+ZCFGMlaygo3iVUGvx1RVApfr5Xz3pRbMQ/s5cL
-	9+GM7Yg4=
-X-Gm-Gg: AZFdTZc3Mq19E7V+X4OwI3IQsZRrCL2XowMgiuS6VmdnQTgMBbcdma0bKdwcSYxYYYa
-	6d1m1NDzSUASxo/t0GFlmoNHxSMIjahMjlicfklsy7fQiGeNFr14MBljwP8Y/RoTW+f6jlXHDDJ
-	uDFI1kUL7UMzFbdC7lh+8AJSMCgg4PycDZl3npOvTmpccnNWT08SODxPnDuZx0w7DcBu5Og0PCb
-	TETmH/K+peSdDekF8lXNkQrdM52RQut9i2hvdYYifBxBzYyqsffOFoGLF/6eJyHsSTYX6s2QF4b
-	bB22rA+6qXIWwSuCxifbfZhz6XMZby176W59F1+3hGShH5+WFNglUO4fPxP4YSf/dA9P4a2Y3fK
-	UWdl+x0RL1I1cOPUQfl+i0Vqnrrsaza1PaorOYPQ/gMrcHwVsXi7RXRTLJWs6NrDYwxiWCGlz6C
-	98ugH1iAs4fXXeWCDRVE9RSpqCVw+7XWf1EG9f5lSM5eOt08owenax9aHiN2An0Ikm5/y905Fme
-	/VXaniQtvNA3LOZ+Qr7QNEXsxlSARACMuZKA+sRL3Bd/j3uKSfRxVxWyI3P2if5/4KoMjBGVA0j
-	eR5WCb16ANoICA5p3/Q9ahYrXWpzHX1o5PeZybcCJljUHbj507wNWruzdxXQR3F05ILUNFH8dpU
-	QariVoTt9OlPLTSk+EDOR0qKO8dqDap7Zxaw2b/ohlj1L09VWpQ==
-X-Received: by 2002:a05:6000:40c8:b0:4a4:4229:c3a2 with SMTP id ffacd0b85a97d-4ea5ccbf41cmr1610603f8f.11.1797378000324;
+        d=1e100.net; s=20260707; t=1797378001; x=1797982801;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=0dEYWb6HQO5PQWyiYZzWAHnWzSK3DqBaDFqFjzl+X3g=;
+        b=s6xucq62qBI52uJS8yWfNxuo7zaxx58Fo9pw7tblxLhN5rGEYQIPCmGhTmRuTaq9Zi
+         tB9ztG/Yg7t730oa9yJM3i+xLl7p6cPcTr6Oo9yT0KLLMmEG1As1iqdmNneYF8LsH0gW
+         9WKGexKx9LDMWlIdmEeWkNQliztO/6QhSs/39binF+fvEml3qwKmJc2nimjI6aiE/nU9
+         bDXpgq3RV1nrQa131b8eGTtvHYQ6u/vRPafu95keOCPx48Cg8RhNnXIcOw5qw4qEbBEC
+         j5CKBtDtbw71BJnOuo3h960Wj/iIWNGecw7klLHfMnOsqdSQSA11oiNlRPzbGC1ERC2d
+         vJeQ==
+X-Gm-Message-State: AB4q+uFVnJxOShhTIycLXajj4f+ZuwVJwAntHfRroPKG1klK0srPt5FR
+	bi0de4pLsO23UFHxZmt7yp+QLB8NZv6RyPI6jDqCPG1WIpfdNDw2KJ2HR+H9Lpi5QyRekwmUagz
+	Hs+JSgiY=
+X-Gm-Gg: AZFdTZd0o6pMJ4sLTm0fZwPs7cjPzTEK2Z6x4/t7DRNA3kdNFGNs631MEYu2gQKTkn0
+	2F/8RgonJ3w+S+ANbtYIqTB6jLRf+HScKljFuluFDDhvQGOwTDTms/gEGyYwTkpZM4wslbriOGC
+	NLcCsl89n4xgVUkBIkBi4HF4ojJ/DPJw/V5R/RwsFH6TWK8QHjKpI6EcRLE979bbcmMxlzdVcZ5
+	hWkRtVGpq7S8eGScMfuH2ZtZogQl7ifjgKX+DW6Jc1Icy44xeI1fXUmZ6/Pmx0CVE0TChCs3tFc
+	BhW3bSrxEHP97/ka7k68wNnh0TvOeCQagf44HK28sBLcb3tV3k1edH7CEYdMVYwkqNPn2Msc2dH
+	IjOQ9shdFKccTWOOI6UDZGCwApLStBWNO1JrGHmy1ulojDsPXeHMe5fLDR2KYVIOqzg24sokYxF
+	AYUEhKxwUTRZ3Ivs3JfLw0Wis3aKllUMZJtLTkP18jVp2joepMg7+CXpXliRztjCXhI/d0PtGCZ
+	ovr9/6lB0PMGGnGZcR7EH095OGVVHgGqdOhjhxBgSg5cG+2JX7R/JPymiAayB+ORsP1E2Vi466e
+	TyX7bPPErAiIZf+Sn/dg0zeHnib2uDG/9J4ntTxpdki6s1ydRMRmd1Ume4vuIzpp0dKfBVZpWQv
+	x1e7n756PZs2o3bN+slhYcE9QHL4VKuTKwoAif6WLBfJrpAVtbA==
+X-Received: by 2002:a05:6000:4618:b0:4a5:33ad:8721 with SMTP id ffacd0b85a97d-4ea77e3eb1bmr854263f8f.0.1797378000779;
         Tue, 15 Dec 2026 15:40:00 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.39.59
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.00
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Tue, 15 Dec 2026 15:40:00 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 46/78] u-boot: Fix CVE-2025-70293
-Date: Wed, 16 Dec 2026 00:38:41 +0100
-Message-ID: <2cf186f79d9ef2677adeedd073ceaa4c4de16330.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 47/78] u-boot: Fix CVE-2026-15390
+Date: Wed, 16 Dec 2026 00:38:42 +0100
+Message-ID: <594adba2bc7c58d145c9d300a55903149c6ba500.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253003
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253004
 Content-Type: text/plain; charset="utf-8"
 
 From: Mandar Kamble <MandarMahesh.Kamble@windriver.com>
 
-An issue was discovered in Denx U-Boot before 2026.04. An integer
-overflow vulnerability exists in function ext4fs_get_bgdtable, the size
-calculation can lead to under allocation and this underallocated buffer
-will be used in memcpy() which could lead to arbitrary code execution, a
-Denial of service, or other unspecified impacts.
+Das U-Boot with CONFIG_IP_DEFRAG=y parameter fails to clear IP
+reassembly state after delivering a complete datagram. An attacker who
+can deliver fragmented IP traffic can execute arbitrary code by sending
+duplicated last-fragment IP packets. This issue was fixed in commit
+b1aec609bb5e0d08c25c888c91935287ab4ee5fa in version 2026.07.
 
-Upstream patch:
-[https://git.u-boot-project.org//u-boot/u-boot/-/commit/fc16c847a1c9c6e0ee1f605849cc500a04c21602]
+Upstream Patch:
+[https://git.u-boot-project.org//u-boot/u-boot/-/commit/b1aec609bb5e0d08c25c888c91935287ab4ee5fa]
 
 Reference:
-[https://nvd.nist.gov/vuln/detail/cve-2025-70293]
-[https://security-tracker.debian.org/tracker/CVE-2025-70293]
+[https://nvd.nist.gov/vuln/detail/cve-2026-15390]
 
 Signed-off-by: Mandar Kamble <MandarMahesh.Kamble@windriver.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../u-boot/files/CVE-2025-70293.patch         | 46 +++++++++++++++++++
+ .../u-boot/files/CVE-2026-15390.patch         | 63 +++++++++++++++++++
  meta/recipes-bsp/u-boot/u-boot_2026.01.bb     |  1 +
- 2 files changed, 47 insertions(+)
- create mode 100644 meta/recipes-bsp/u-boot/files/CVE-2025-70293.patch
+ 2 files changed, 64 insertions(+)
+ create mode 100644 meta/recipes-bsp/u-boot/files/CVE-2026-15390.patch
 
-diff --git a/meta/recipes-bsp/u-boot/files/CVE-2025-70293.patch b/meta/recipes-bsp/u-boot/files/CVE-2025-70293.patch
+diff --git a/meta/recipes-bsp/u-boot/files/CVE-2026-15390.patch b/meta/recipes-bsp/u-boot/files/CVE-2026-15390.patch
 new file mode 100644
-index 00000000000..4287f4e6803
+index 00000000000..e3cc208aa4d
 --- /dev/null
-+++ b/meta/recipes-bsp/u-boot/files/CVE-2025-70293.patch
-@@ -0,0 +1,46 @@
-+From fc16c847a1c9c6e0ee1f605849cc500a04c21602 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Timo=20tp=20Prei=C3=9Fl?= <t.preissl@proton.me>
-+Date: Fri, 9 Jan 2026 11:25:07 +0000
-+Subject: [PATCH] fs: prevent integer overflow in ext4fs_get_bgdtable
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
++++ b/meta/recipes-bsp/u-boot/files/CVE-2026-15390.patch
+@@ -0,0 +1,63 @@
++From b1aec609bb5e0d08c25c888c91935287ab4ee5fa Mon Sep 17 00:00:00 2001
++From: Mateusz Furdyna <mateusz.furdyna@nokia.com>
++Date: Wed, 10 Jun 2026 16:25:33 +0200
++Subject: [PATCH] net: clear IP defragmentation state after returning a
++ complete packet
 +
-+An integer overflow in gdsize_total calculation could lead
-+to under-allocation and heap buffer overflow.
++During the IP defragmentation process, after the reassembly is finished
++with the last packet arriving with MF=0, the reassembly state wrt.
++static counters is not cleared. In case this last arriving packet with
++MF=0 gets duplicated, payload bytes are mistakenly treated as hole data.
 +
-+Signed-off-by: Timo tp Preißl <t.preissl@proton.me>
-+Reviewed-by: Simon Glass <simon.glass@canonical.com>
-+Reviewed-by: Tom Rini <trini@konsulko.com>
++A malicious actor who can deliver fragmented IP traffic to a U-Boot
++instance with CONFIG_IP_DEFRAG=y can corrupt memory via out-of-bound
++writes and redirect control flow into attacker-supplied payload bytes
++that already sit in `pkt_buff[]`.
 +
-+CVE: CVE-2025-70293
++Publicly available AI models are able to generate a reproducer based
++on the provided information.
 +
-+Upstream-Status: Backport [https://git.u-boot-project.org//u-boot/u-boot/-/commit/fc16c847a1c9c6e0ee1f605849cc500a04c21602]
++Fix: once the assembled packet has been handed back to the caller, mark
++the reassembly state empty so that any further fragment (duplicate,
++replay, or a brand-new datagram that happens to reuse the `ip_id`) goes
++through the normal re-init path and rebuilds a clean hole list instead
++of dereferencing payload bytes as struct hole.
++
++Fixes: 5cfaa4e54d0e ("net: defragment IP packets")
++Reported-by: Mariusz Madej <mariusz.madej@nokia.com>
++Reviewed-by: Simon Glass <sjg@chromium.org>
++Acked-by: Alessandro Rubini <rubini@gnudd.com>
++Signed-off-by: Mateusz Furdyna <mateusz.furdyna@nokia.com>
++
++CVE: CVE-2026-15390
++
++Upstream-Status: Backport [https://git.u-boot-project.org//u-boot/u-boot/-/commit/b1aec609bb5e0d08c25c888c91935287ab4ee5fa]
 +
 +Signed-off-by: Mandar Kamble <MandarMahesh.Kamble@windriver.com>
 +---
-+ fs/ext4/ext4_write.c | 8 +++++++-
-+ 1 file changed, 7 insertions(+), 1 deletion(-)
++ net/net.c | 9 +++++++++
++ 1 file changed, 9 insertions(+)
 +
-+diff --git a/fs/ext4/ext4_write.c b/fs/ext4/ext4_write.c
-+index 5b290f0d80d..1483e9955c0 100644
-+--- a/fs/ext4/ext4_write.c
-++++ b/fs/ext4/ext4_write.c
-+@@ -108,7 +108,13 @@ int ext4fs_get_bgdtable(void)
-+ {
-+ 	int status;
-+ 	struct ext_filesystem *fs = get_fs();
-+-	int gdsize_total = ROUND(fs->no_blkgrp * fs->gdsize, fs->blksz);
-++	size_t alloc;
-++	size_t gdsize_total;
-++
-++	if (__builtin_mul_overflow(fs->no_blkgrp, fs->gdsize, &alloc))
-++		return -1;
-++
-++	gdsize_total = ROUND(alloc, fs->blksz);
-+ 	fs->no_blk_pergdt = gdsize_total / fs->blksz;
++diff --git a/net/net.c b/net/net.c
++index ae3b977781f..61c5a6ef6c4 100644
++--- a/net/net.c
+++++ b/net/net.c
++@@ -1103,6 +1103,15 @@ static struct ip_udp_hdr *__net_defragment(struct ip_udp_hdr *ip, int *lenp)
 + 
-+ 	/* allocate memory for gdtable */
++ 	*lenp = total_len + IP_HDR_SIZE;
++ 	localip->ip_len = htons(*lenp);
+++
+++	/*
+++	 * Mark the reassembly state empty so that any further
+++	 * fragment goes through the normal re-init path and
+++	 * rebuilds a clean hole list
+++	 */
+++	total_len = 0;
+++	first_hole = 0;
+++
++ 	return localip;
++ }
++ 
 +-- 
 +GitLab
 +
 diff --git a/meta/recipes-bsp/u-boot/u-boot_2026.01.bb b/meta/recipes-bsp/u-boot/u-boot_2026.01.bb
-index 409e5b67900..ca7126b4854 100644
+index ca7126b4854..381fcb8e7ee 100644
 --- a/meta/recipes-bsp/u-boot/u-boot_2026.01.bb
 +++ b/meta/recipes-bsp/u-boot/u-boot_2026.01.bb
-@@ -6,6 +6,7 @@ DEPENDS += "bc-native dtc-native gnutls-native python3-pyelftools-native"
- SRC_URI += "file://CVE-2026-46728.patch \
+@@ -7,6 +7,7 @@ SRC_URI += "file://CVE-2026-46728.patch \
              file://CVE-2026-29009.patch \
              file://CVE-2025-70290.patch \
-+            file://CVE-2025-70293.patch \
+             file://CVE-2025-70293.patch \
++            file://CVE-2026-15390.patch \
  "
  
  CVE_STATUS[CVE-2026-33243] = "cpe-incorrect: NVD currently maps this CVE to denx:u-boot, but that mapping is incorrect for U-Boot; the U-Boot-side FIT issue is tracked separately as CVE-2026-46728 and is fixed by the included U-Boot backport."
