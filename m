@@ -1,92 +1,106 @@
-Received: from mx08-0040c702.pphosted.com (mx08-0040c702.pphosted.com [185.183.31.154])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.103550.1797350682873599265
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.103580.1797350921624855625
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 08:04:43 -0800
+ Tue, 15 Dec 2026 08:08:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@karlstorz.com header.s=S-DKIM-20210427 header.b=iztDmTAU;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: karlstorz.com, ip: 185.183.31.154, mailfrom: prvs=2809c0bddf=pascal.weisser.ext@karlstorz.com)
-Received: from pps.filterd (m0267678.ppops.net [127.0.0.1])
-	by mx07-0040c702.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFEIMCS4041252
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:04:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=karlstorz.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=S-DKIM-20210427; bh=My75w
-	1LabkmGu1lawsB9NlGMaTXzeQ0ENYtrTcbaBmQ=; b=iztDmTAUbHNTX84ejeIkC
-	u2kZraD6Xcl1VsSaYwA5v/cKkUp/bcAQrcE0dENHUc9p0e1Kc4LfEXogbj9CloAf
-	KpPbXX8od81EXqmi7+0UT0IB7+EVv7uBQ9LzThVKaLfIebe3HQQj7CBHvq/pWUNu
-	rw/Kkd2nvERyjPpdqrmGH9+6RWHVfGsJvlu/ke6w20nCopqqRygr9znMA5IA0Kf1
-	Ofk30r727BBZvbmzxCyN1j7ukEfadGQnNs737GawCaqiHejNc9Ti1B0FlBKoQLZE
-	UcGZC3Xl7/aBbn7YwYoKZaTzTlupaKs9M/uMNztEKAxh7PpgybqB//paRLf4dpnh
-	A==
-Received: from tut-ex02-pv.kstg.corp ([62.134.76.232])
-	by mx07-0040c702.pphosted.com (PPS) with ESMTPS id 4jk76s8hn0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:04:40 +0000 (GMT)
-Received: from TUT-EX01-PV.KSTG.corp (10.0.10.190) by TUT-EX02-PV.KSTG.corp
- (10.0.10.191) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 17:04:40 +0100
-Received: from TUTN-GJJX4N4.fritz.box (10.0.10.41) by
- InternalSMTPRelay.KSTG.corp (10.0.10.190) with Microsoft SMTP Server id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 17:04:40 +0100
-From: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>
-Subject: [PATCH v2] opkg-arch-config: provide LIC_FILES_CHECKSUM
-Date: Tue, 15 Dec 2026 17:04:25 +0100
-Message-ID: <20261215160425.210684-1-pascal.weisser.ext@karlstorz.com>
-X-Mailer: git-send-email 2.56.1
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=AfskjHXG c=1 sm=1 tr=0 ts=6b216518 cx=c_pps
- a=OToaj9FDvIz41JSycRbD4A==:117 a=OToaj9FDvIz41JSycRbD4A==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=DBWTBMGyQNCzyBkTEoZL:22
- a=-VCclSYHLTda9MBvNMHz:22 a=iGHA9ds3AAAA:8 a=n9SCklZpAAAA:8
- a=mYcsNQsIuXN1n0v2jxkA:9 a=nM-MV4yxpKKO9kiQg6Ot:22 a=MDYma9B3dblYkEs0OMj2:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX6mONExltPIdI
- 893Gf51OJg1u/V0tMPxYWjwj8/Nbf79zyEzyOG8OEaynHopAYPmyJeJ6o+HUHXScvWr14mQpueV
- QHf1QHtFuGLrAMLj4dVO8MBto5WCttIFll+zb4NEXosbaTg7Kg8cSzrSzt9TmCMrI9cC533RdWU
- mx467k98Il3IfNtTECWTrMUuD+n3SdFS+S7Obs1g2Fs5XzDtlH/Y9NX5V53xF96XXT2kQVh6no6
- DbOYkL5OrilYWm8LuzS1qLYkJ6g4Ifpws2B1NnApb8IHjXEe5KF+8ED3iv54pB51Ip4TF+lX7i4
- FUIbMQU+9YNR+Fb1122UF1yjCZ2dFnjTFhmT8rhu6wloylJuxDndDmcxvf7GtOONT8vXMY2wqWC
- ID36K3I86hTsyaJKeMsFljMEB9UtPd2On51RtAVYsIp4JYjaK/AWIYIq2n3LxcyQIzrs1HjlS0f
- eqtjuKeVbgZyowbx/Ow==
-X-Proofpoint-GUID: cztFxXoN9BSNnE1CGsLD1QWZNjUQcbT2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX3Vn3W/ra83FC
- ymtNRinhPmFmM+2Sso0nI+8zf9pJm7aqKEVI+lTVx/3lyeXiHO6MKh/xM5RfvSuk2+p5OSzdBXO
- FIldruJM5q2RrCkzCzxH4pVuzuaAeXvTJDagSo4T01kJfudEEX9T
-X-Proofpoint-ORIG-GUID: cztFxXoN9BSNnE1CGsLD1QWZNjUQcbT2
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=23CQXlAf;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: mathieu.dubois-briand@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 7BC0B1A1ADC
+	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:08:39 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 508EC60080;
+	Tue, 15 Dec 2026 16:08:39 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C7DF3103C17FA;
+	Tue, 15 Dec 2026 17:08:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797350914; h=from:subject:date:message-id:to:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=oxUoot+wm3PDoJDKG55HFw1JkSXz3ve5+kXo89+Rh8U=;
+	b=23CQXlAfGZS+tHACnVkUTjH4XHYMfIgHJMxXq/SPYpkdioEOZQmJvGO5XJt9lS6rSv/7lR
+	JCnm7mTesTSgPzUmNhxiabbvU92tOdQXcaydLlz4XILDAatdrFBBM/B3sTut0dpLCssRIX
+	037rW1/P3gTFCy1XL/G+vQIOFGHXwpp/aYdj9TUogiwE49BMCyV8lwcXNW0hXDj1/QBNnT
+	RKw85u5UZMw65atuqG+xsW/Wcm4Vfdw1PINXSDxsSCqBH/5k0iOrARlWco4D/iVGlZdMtv
+	NqB5XxIew0xrHn73BoWabjoueCBLjil+rxlzHsiL3JxLa9h3kH6LBUKc0dQEQw==
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 17:08:32 +0100
+Message-Id: <DNLFQ2KNPZPQ.9VBCQHTTFL64@bootlin.com>
+To: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>,
+ <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core] [PATCH 2/6] kea: run kea-dhcp4 unprivileged and
+ harden the service
+From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech>
+ <20261214-harden_kea-v1-2-a58c9f20f03e@est.tech>
+In-Reply-To: <20261214-harden_kea-v1-2-a58c9f20f03e@est.tech>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:04:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252921
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:08:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252922
 
-The variable LIC_FILES_CHECKSUM is mandatory for all recipes unless LICENSE
-is set to "CLOSED" according to the documentation.
+On Mon Dec 14, 2026 at 2:48 PM CET, David Nystr=C3=B6m wrote:
+> Like Debian/Ubuntu, run the server as a dedicated kea system user, added
+> by the recipe, with only CAP_NET_BIND_SERVICE and CAP_NET_RAW as ambient
+> capabilities, and use a kea owned log directory. On top of what Ubuntu
+> does, the capability bounding set is limited and the service gets a
+> read-only system, private /tmp and /dev, kernel and cgroup protections,
+> NoNewPrivileges and seccomp restrictions.
+>
+> The config-write control command writes the configuration to the
+> directory of the config file, so make /etc/kea writable for the service
+> and, as the server runs as kea, group owned by kea with group writable
+> config files. The config files, which can contain database passwords
+> and TSIG keys, are no longer world readable.
+>
+> systemd-analyze security exposure: 9.6 -> 1.8.
+>
+> AI-Generated: Uses Kiro CLI (Claude Opus 5.5)
+> Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
+> ---
 
-License-Update: no change of license, just provided missing
-LIC_FILES_CHECKSUM for opkg-arch-config
+Hi David,
 
-Signed-off-by: Weisser, Pascal <pascal.weisser.ext@karlstorz.com>
----
- meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for your patch.
 
-diff --git a/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb b/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb
-index 4034a6ddec..901a1656be 100644
---- a/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb
-+++ b/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb
-@@ -1,6 +1,7 @@
- SUMMARY = "Architecture-dependent configuration for opkg"
- HOMEPAGE = "https://git.yoctoproject.org/opkg/"
- LICENSE = "MIT"
-+LIC_FILES_CHKSUM = "file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384361b4de20420"
- PACKAGE_ARCH = "${MACHINE_ARCH}"
- 
- S = "${UNPACKDIR}"
--- 
-2.56.1
+> diff --git a/meta/recipes-connectivity/kea/kea_3.2.1.bb b/meta/recipes-co=
+nnectivity/kea/kea_3.2.1.bb
+> index 3e98e33433..b5d84508d9 100644
+> --- a/meta/recipes-connectivity/kea/kea_3.2.1.bb
+> +++ b/meta/recipes-connectivity/kea/kea_3.2.1.bb
+> @@ -22,7 +22,7 @@ SRC_URI =3D "http://ftp.isc.org/isc/kea/${PV}/${BP}.tar=
+.xz \
+>             "
+>  SRC_URI[sha256sum] =3D "3478220be62b3aa361a2c7f97d5d2989b934f7864e82d4bd=
+17056e1e208b9735"
+> =20
+> -inherit meson pkgconfig systemd update-rc.d upstream-version-is-even pyt=
+hon3-dir
+> +inherit meson pkgconfig systemd update-rc.d upstream-version-is-even pyt=
+hon3-dir useradd
+> =20
+>  EXTRA_OEMESON +=3D "-Dcrypto=3Dopenssl -Drunstatedir=3D${runtimedir} -Dk=
+rb5=3Ddisabled -Dnetconf=3Ddisabled"
+> =20
+> @@ -32,6 +32,10 @@ INITSCRIPT_PARAMS =3D "defaults 30"
+>  SYSTEMD_SERVICE:${PN} =3D "kea-dhcp4.service kea-dhcp6.service kea-dhcp-=
+ddns.service"
+>  SYSTEMD_AUTO_ENABLE =3D "disable"
+> =20
+> +# The systemd services run the daemons as this unprivileged user
+> +USERADD_PACKAGES =3D "${PN}"
+> +USERADD_PARAM:${PN} =3D "--system --home-dir ${localstatedir}/lib/kea --=
+no-create-home --shell /bin/false --user-group kea"
+
+Please add the corresponding entry to meta-selftest/files/static-passwd.
+
+Thanks,
+Mathieu
+
+--=20
+Mathieu Dubois-Briand, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
