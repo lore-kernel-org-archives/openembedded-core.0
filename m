@@ -1,62 +1,62 @@
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1549.1797378014916870946
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1543.1797378008556130298
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:40:15 -0800
+ Tue, 15 Dec 2026 15:40:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=JAHyBlPj;
- spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e3b22e971so837134f8f.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:14 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=eLiEGHj7;
+ spf=pass (domain: smile.fr, ip: 209.85.221.42, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e47347279so978540f8f.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797378013; x=1797982813; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797378007; x=1797982807; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=aeBF3EKMMDeuuEEk5KwKRsdB7d8sxhzd7VnEP4gDUcY=;
-        b=JAHyBlPjFin0Pl6f90UxFq43Jmr0HT+3Fc/dPx+9C7u6W9+S9GX1O1PU/LRnKeb7Ar
-         JDtdnUmwD1XIFTRiU3XvZUKJXVTAnjsymYPQOIqkTmIyoJMwwJi9Cm79J49p3eFBU7kd
-         KZLyp36zkcjyFCVktyc+33wK/iOS14FNV27qzgsB1rLMxAMZ2hS0u3vAKDKwKGcT3v2+
-         y975U/csVzn/Q7dgQKVVcmqND50f/U0k45cbwJdvYBevJtYZ7kuz9TWXnkR30w0aCWIL
-         UXba5A3MGzcoeN0Ex+TSc0vXk9WDErX8aXibh+WNqOdg/cR48w5WzOfLOhHrDwWFu0+S
-         EQhg==
+        bh=JxYi0J86cIvi1m0Rf+lM7VUPgUnv3MKYUPeJ4OsU2dw=;
+        b=eLiEGHj7qYr8bdIOeMWwQldvAKOBy20Pabw5r5v+odAOsuxuFMr85uxn9hzPpsz5jX
+         6imCDZByHurGcboukHEoBr0TKbolZSv5+rBwBhJNZcwxBINEIaqDt+9GODO5xmuAbXtr
+         bv0ChrhWiZ2S8HQez5Wp95c2+B1jJRvq3UNJBgBHP+dO4J+1JToEbZKD3TZxGBugUmiq
+         QcBRXOcB3LkIc7FUNxS2eJ8Kb40kGTG5rDfvxIlc8u9uL+z1WK8MKd3YV4onkOl4OyaF
+         9SssWecewrsonHKOtY0KEcK/qwH5TGmFsJkDtS5uMhcuA7aA+qFG6iBzeR5TtIQQJlQ4
+         UzPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378013; x=1797982813;
+        d=1e100.net; s=20260707; t=1797378007; x=1797982807;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=aeBF3EKMMDeuuEEk5KwKRsdB7d8sxhzd7VnEP4gDUcY=;
-        b=FoO0Tpr8N3hDfbSfnLTwzWxplauPOSdbI3YZ6pXEdmNoAvcd0Ygi/uptE+ukgUsIBn
-         USi52NXWIGqPKBGWxoUSUDr131qGXRi0eDDUfG4OCMJ6wB6py7eZvFBWVFt3CN2qmeEr
-         +RoYjYeY7E+vyTxmhSUr81lIVGJ0y+7QQNvbUMiwgzLOBOIXt/2llrPx5YqSH+0zxlbs
-         yWG+YS7yy9xLoM4R3BGorf5kqJgQWHcDVyuyBGDPI5Q8sXjKWsJ7/YRry8nbo5e5Y7WM
-         B27wNHoiIO1vWuqTxxKfXU3APWRQJeVAQ1a2o2oXLCRYOPfnFZHMIucLBlBS/vypN17X
-         /1oQ==
-X-Gm-Message-State: AB4q+uGlzj1QZF2vbWwdj8mzjh/CN4xYXqor4CqwoP3FqMFZ2v0uoQve
-	Zs7DnYpADw63YYBxHD8Q3zTe0U3r392JqTgpwTULZOLtexidqnnA2figA5b6H6IV9gUtV58Jz1N
-	jOcgpK30=
-X-Gm-Gg: AZFdTZcJZ9ugQaAFelFIIYIlO+a/T9AONGh0rIFZhXrBsyvDgw5hlP60DG+qKzfAugb
-	iAJ23HUd2hyNbzMLFD+IGU7ipxjvr0rErk4Bzx8IJgwQjBKIJwOJQ5UW1mRXmQWpenkdHC0v98g
-	HZH4UXKdSnYLEJanU+hmBQ9a8iiZtGSEXhWK3XqBud8C87wIxUQF31f4Jdf5RVQpnO1TtB88/6x
-	VXPAv6L3YOAZir4wRi73x0ZuMpch99uopOKzAJLF32vD59fR8d69T5kBSUjwY91/33fZilRZpOz
-	d77P4Q+kwOxq0ZJr0bTsai8Yllr7yrXN2vlb/AyXL9bRuo1crccT+ag1Ztl/ww4jfNstJLT/RaA
-	9H4imD1BuOA9m87kE9lvOZpvnfYer54yBWAlbqcWSf2d2TXqZBH2gmCIovilGxi2lux/9zN+XLG
-	e2ArZ670DbPPCcqC4IJHSvVR3YrcjauiupVnhedGRglgsntJqfIiYu3a3A5Mf6Wmt+bF0YFH6De
-	Ui1jmcjjeTIV5Pbq/sBK04c0i0p7508t13ZnXQptYqOGrnSzQNNXeYU7pPJzNzQ4dWQWAzzTs1c
-	eHi7KVVHwks44yIZgQCch8L3sJbwXzE9L1xAFReIAgjSLD2ycwokemtf0GkM0Wmg0TfzfoS43Cn
-	uR9NEQCcIRkozwpHphvu2BUbHWVwe3YeGyk034pwZdx94Wo5bhA==
-X-Received: by 2002:a05:6000:40cd:b0:48f:d7cd:a5ac with SMTP id ffacd0b85a97d-4ea57249ddamr1613730f8f.0.1797378013442;
-        Tue, 15 Dec 2026 15:40:13 -0800 (PST)
+        bh=JxYi0J86cIvi1m0Rf+lM7VUPgUnv3MKYUPeJ4OsU2dw=;
+        b=SquuOImeXUZ1bLBE6UCIwa6hT6OK0MDd9PlHOXR16wfkrh34GPWijIQqgu5A6BuYYc
+         e7A0ZpQXW7V1kg/Uzy5wrl/7xexQtDzR7t6lO7QjRYJf/h8qLQfHxPYiTfYtVEFXvfPO
+         o3x4GRvJHu3jzFHwJo4avfAsCqYkOxpnMgg+d9PR34AnT8LGjbO1E+vCu9oAewwWisCL
+         aoZ/3FfjmoSkdMTLta3yJcYWQzAFe6iU1rDmvrAQoLzHRZASppIUBr4kBRPMAP8WnOrc
+         HTR5PMyYVTfAdoAww4csRedfv+luRzr/MhuoU1lJRkSVwEgJaaPNXOrADISS8OsxCfmV
+         OgAQ==
+X-Gm-Message-State: AB4q+uF/0wNkQW1/NlCOGuGvH8lnON67k5pdFSJaDnNplzLYsjsXSrUk
+	aeOG73FFItwgmscHI9uORNwcUd09TCmTe6zQwwHEeumHdrm9FgyYdfe/WopLA4vAALpw88g17I4
+	ggmmh0/s=
+X-Gm-Gg: AZFdTZedxdWeLSmFcy42QgygBNgkenqBfvUxci68/616ZQdC8/k2YfVI/Q5H3ivUTdM
+	4ONtV8SzDviuFNOxz10I475FPo7DFXJcC9Usqb7QAESKKtvSViX/jiWvA2dGRnoeU541TmrI8FJ
+	/6hNpk5QpWGEUjMYhPhCxB7uiFYqSZGPOSX6+7DdiTSy1WTO71uVUcKxQ27vx742iVc1skDR9/3
+	HQbudWXNhr+k0XJbPUy9MKYnhxR2tEth3hReGs90ZsQV6Z4GtSmDaDfI6B7EIqgujY80ww1AH0k
+	Up8F3KOlN1PAO07pKunV3u/ELHeQczujqWukNmNGtF4LmUvGFWC/7FChRuRquH6wH7kdpeFipYB
+	BHvAEWxameB5JXEXQPH824e51IKLirFT2cYvOYxadE2kvNcRLj6Aw0avBVU0/f4MvJ/X67UUA33
+	at44JwYMM5S9cuJ+EGzEp4029IKap1LKCtH6zvBZh4SObWRL2Sicy9+fVuZ77xJk2MY1Q3V6VAt
+	U7AIgkMqX6TKdlcDoXcclXKQ9vEciVi1afrczD1oD9+n2M6XYe7niRqeIBRgI5IApG2VHOzP3yj
+	qlZ6uuyIm4eM40zjTLNYsroYFCp3IdA6pTvKHxTQttxn5E3TanZqZrSLgugwV8tIsxLpgI5tlPR
+	WQ+3EEIVUEWsbZrqXYS/EAAI9DTPRVhzHc3cEdWAmlB8irCfCJGOmxZtjiwYVYxZ4+186gVM=
+X-Received: by 2002:a05:6000:2dc2:b0:4b7:760c:71ac with SMTP id ffacd0b85a97d-4ea7ce1106dmr788566f8f.24.1797378006828;
+        Tue, 15 Dec 2026 15:40:06 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.06
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:40:12 -0800 (PST)
+        Tue, 15 Dec 2026 15:40:06 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 71/78] python3-sbom-cve-check: update to version 1.4.0
-Date: Wed, 16 Dec 2026 00:39:06 +0100
-Message-ID: <a679bb0f8872366b0a0a548dbaa7280870f8c9f5.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 59/78] busybox: patch CVE-2026-136411
+Date: Wed, 16 Dec 2026 00:38:54 +0100
+Message-ID: <f4a5745353050e77de0952a99ceafd34b1503a52.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,43 +64,123 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253028
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253016
 Content-Type: text/plain; charset="utf-8"
 
-From: Benjamin Robin (Schneider Electric) <benjamin.robin@bootlin.com>
+From: Peter Marko <peter.marko@siemens.com>
 
-For details on this new release, see:
-https://github.com/bootlin/sbom-cve-check/releases/tag/v1.4.0
+Pick commit mentioned as "patch" in NVD CVE links.
 
-Signed-off-by: Benjamin Robin (Schneider Electric) <benjamin.robin@bootlin.com>
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 959f011adb075841228b3b5becb2a7193155b259)
+(cherry picked from commit e0be2dba659b8ccc88f6ffeca3c2918eb9d7c262)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
-[YC: Extracted from Benjamin's submission:
-> This release introduces an OpenVEX export type and fixes various issues.
-> Most importantly, it corrects the CVE assessment for the Linux kernel:
-> previously, a large number of CVEs were incorrectly marked as fixed when
-> they should have been marked as affected.
-]
 ---
- ...-sbom-cve-check_1.3.5.bb => python3-sbom-cve-check_1.4.0.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/sbom-cve-check/{python3-sbom-cve-check_1.3.5.bb => python3-sbom-cve-check_1.4.0.bb} (82%)
+ .../busybox/busybox/CVE-2026-136411.patch     | 84 +++++++++++++++++++
+ meta/recipes-core/busybox/busybox_1.37.0.bb   |  1 +
+ 2 files changed, 85 insertions(+)
+ create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
 
-diff --git a/meta/recipes-devtools/sbom-cve-check/python3-sbom-cve-check_1.3.5.bb b/meta/recipes-devtools/sbom-cve-check/python3-sbom-cve-check_1.4.0.bb
-similarity index 82%
-rename from meta/recipes-devtools/sbom-cve-check/python3-sbom-cve-check_1.3.5.bb
-rename to meta/recipes-devtools/sbom-cve-check/python3-sbom-cve-check_1.4.0.bb
-index 83d420835da..49054655975 100644
---- a/meta/recipes-devtools/sbom-cve-check/python3-sbom-cve-check_1.3.5.bb
-+++ b/meta/recipes-devtools/sbom-cve-check/python3-sbom-cve-check_1.4.0.bb
-@@ -5,7 +5,7 @@ LICENSE = "GPL-2.0-or-later"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=570a9b3749dd0463a1778803b12a6dce"
- 
- PYPI_PACKAGE = "sbom_cve_check"
--SRC_URI[sha256sum] = "9ed8b0e9c46015444cd3e30332d9558e0be5f5fec97f6df47c6760166a314167"
-+SRC_URI[sha256sum] = "b0dfd6a60c715d7b4694897fdde5dddac0524e9bb25bc6736160712ce1d91e86"
- 
- inherit pypi python_hatchling
- 
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch b/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
+new file mode 100644
+index 00000000000..048bb867c4f
+--- /dev/null
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-136411.patch
+@@ -0,0 +1,84 @@
++From b67f7b7d14ac98ca84491718d364b955d21a9cd5 Mon Sep 17 00:00:00 2001
++From: Denys Vlasenko <vda.linux@googlemail.com>
++Date: Fri, 6 Nov 2026 20:33:51 +0100
++Subject: [PATCH] tftpd: make DIR argiment work for non-root too, strip leading
++ /
++
++function                                             old     new   delta
++tftpd_main                                           573     589     +16
++
++Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
++
++CVE: CVE-2026-136411
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/b67f7b7d14ac98ca84491718d364b955d21a9cd5]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++---
++ networking/tftp.c | 29 +++++++++++++++++++++++------
++ 1 file changed, 23 insertions(+), 6 deletions(-)
++
++diff --git a/networking/tftp.c b/networking/tftp.c
++index 9771a8225..c617cb0eb 100644
++--- a/networking/tftp.c
+++++ b/networking/tftp.c
++@@ -362,8 +362,8 @@ static int tftp_protocol(
++ 	 * tftp -> "\0\4\0\1"
++ 	 * ...
++ 	 * Download with option of blksize 16384:
++-	 * tftp -> "\0\1FILENAME\0octet\0blksize\00016384\0"
++-	 *         "\0\6blksize\00016384\0" <- tftpd
+++	 * tftp -> "\0\1FILENAME\0octet\0blksize\0""16384\0"
+++	 *         "\0\6blksize\0""16384\0" <- tftpd
++ 	 * tftp -> "\0\4\0\0"
++ 	 *         "\0\3\0\1FILEDATA..." <- tftpd
++ 	 * tftp -> "\0\4\0\1"
++@@ -375,8 +375,8 @@ static int tftp_protocol(
++ 	 *         "\0\4\0\1" <- tftpd
++ 	 * ...
++ 	 * Upload with option of blksize 16384:
++-	 * tftp -> "\0\2FILENAME\0octet\0blksize\00016384\0"
++-	 *         "\0\6blksize\00016384\0" <- tftpd
+++	 * tftp -> "\0\2FILENAME\0octet\0blksize\0""16384\0"
+++	 *         "\0\6blksize\0""16384\0" <- tftpd
++ 	 * tftp -> "\0\3\0\1FILEDATA..."
++ 	 *         "\0\4\0\1" <- tftpd
++ 	 * ...
++@@ -916,7 +916,15 @@ int tftpd_main(int argc UNUSED_PARAM, char **argv)
++ 		G.pw = xgetpwnam(user_opt);
++ 	}
++ 	if (argv[0]) {
++-		xchroot(argv[0]);
+++		const char *DIR = argv[0];
+++		if (chroot(DIR) == 0)
+++			DIR = "/";
+++		/*
+++		 * If chroot failed, assume that we aren't root,
+++		 * and at least chdir to the specified DIR.
+++		 * If chroot worked, move current dir to new "/":
+++		 */
+++		xchdir(DIR);
++ 	}
++ 
++ 	result = recv_from_to(STDIN_FILENO,
++@@ -944,12 +952,21 @@ int tftpd_main(int argc UNUSED_PARAM, char **argv)
++ 	G.block_buf_tail[0] = '\0';
++ 
++ 	local_file = G.block_buf + 2;
+++
+++	/* If someone really wants to expose their entire filesystem, "tftpd /" is the way to do it.
+++	 * Most people don't want that.
+++	 * Prevent escape via absolute paths or /../:
+++	 */
+++	while (local_file[0] == '/')
+++		local_file++;
++ 	if (local_file[0] == '.' || strstr(local_file, "/.")) {
+++//TODO: disallow only ".."?
++ 		error_msg = "dot in file name";
++ 		goto err;
++ 	}
+++
++ 	mode = local_file + strlen(local_file) + 1;
++-	/* RFC 1350 says mode string is case independent */
+++	/* RFC 1350 says mode string is case insensitive */
++ 	if (mode >= G.block_buf + result || strcasecmp(mode, "octet") != 0) {
++ 		error_msg = "mode is not 'octet'";
++ 		goto err;
+diff --git a/meta/recipes-core/busybox/busybox_1.37.0.bb b/meta/recipes-core/busybox/busybox_1.37.0.bb
+index 6cabd625265..9066f43eb59 100644
+--- a/meta/recipes-core/busybox/busybox_1.37.0.bb
++++ b/meta/recipes-core/busybox/busybox_1.37.0.bb
+@@ -69,6 +69,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
+            file://CVE-2026-38754.patch \
+            file://0001-lineedit-fix-printing-lines-during-tab-completion.patch \
+            file://0002-lineedit-fix-left-over-print-to-stdout.patch \
++           file://CVE-2026-136411.patch \
+            "
+ SRC_URI:append:libc-musl = " file://musl.cfg"
+ SRC_URI:append:x86-64 = " file://sha_accel.cfg"
