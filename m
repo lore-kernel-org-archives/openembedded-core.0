@@ -1,62 +1,62 @@
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1537.1797378006515836262
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1540.1797378006899317561
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:40:06 -0800
+ Tue, 15 Dec 2026 15:40:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=c6ExZj7X;
- spf=pass (domain: smile.fr, ip: 209.85.221.47, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1099175f8f.3
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=Tmx+AONG;
+ spf=pass (domain: smile.fr, ip: 209.85.221.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso740247f8f.1
         for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=smile.fr; s=google2; t=1797378005; x=1797982805; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=5qTmSdKkrMRvGF/Ste2lZrgSTnQxYGNaY8sgOfdyW2I=;
-        b=c6ExZj7XvaxhXDwXFSRBqBNjFB+TkkXhZVqc0lYvfRW4uvJtSKQAxo+X8vXt+Dir/e
-         qmFVIFk8C/C6WLT/cktQ1QAfxoszP2PM3omEWDzIBTC/qit3PvSyHpfBrkVEmMTB//BT
-         irl6OZAATEVWVQb1eZ9tfyvBP5wYiJ+bY9PiVauAna1HGIK28FXKGkeCByinVZI7R48D
-         4cs9O0ejoZdo7IRuCtQ/5WpxGZietwyUW1VODR4MNld3GWTiL2RRKUPA52WxSmB5/YnY
-         AeGoNp9Ke89OcYKWcAHQu1qBeeIuyRbvPDzctR/Nnld/ZseSFzzO0WC7qapNo+cHcRWH
-         1q9A==
+        bh=yft0ooKtk41gqkc8vqtg7SJB9eo10maXq41kB3SYd9E=;
+        b=Tmx+AONGGwfuoUG8MceRKP4Wk9jpi+YuTshswhJ+VyI/bPTjoIs0ov2qJna5Ai36oy
+         IlAUQb/RVsbb8NwcnTGXh26N9WoTlovyUZmwAaavoF3PTdWACP8NZiGvoGkgbN86epEU
+         oGk0vgbKAtvX00gyq6xAE8EKeFt+B6KXdCSmfGaSpcoSRzPcnvpypnzxGtnuWxHXpMCM
+         ols1Ft+ZChVFSd4pEyjst0GMnA4Ay84N6pC/16Urmaj19ozJ1B7b+63t693Ipb+B/umL
+         4QFQRJfKinewvfbfZ/MnNvZ6Ia86f5PAt44p0iB8DtJfhAjq1poYVX5vN3ZwtkzjuhGZ
+         QpJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797378005; x=1797982805;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=5qTmSdKkrMRvGF/Ste2lZrgSTnQxYGNaY8sgOfdyW2I=;
-        b=zPk5Li3tALeuet49/lqGIwrHsXTpDvW+2Gu8YBpTlgHY19aRz7qUdAaQ9FGTNq0GBv
-         MVQX7Redaj6dxkFBIZN3niB6x0nX3fMYKVeShsOWNaGo2/Mn8+Kxz7RbEhtIXgyAazKz
-         etVylGW3y9fa1ezNerq4ZMNTjujw4GeI2POApeeR5WRkA+5eh9m6l0KBVv2H10tWOUm0
-         U0R/HztHvWv4TFSEDRAj8znAVZDuBd/jAD8YzOxHiZ0lproikgA0J4yN7uE+Eb9UIUFZ
-         ZVAxBDentaMdnIR0e/+fmJHc33X8+21Gn0ItdTyjc5M84KRRRae7ZhSaWfHfg3JAtQfg
-         nogA==
-X-Gm-Message-State: AB4q+uEpFFIoCb7Sbur1q+9cp1EOoG6IxC59vZULCrsZQ5RjYZFlrV/w
-	YEEOAP33436KCfDZHkMPWSArhP5xZ4thj7Oml41XEokQoDAuUwAXig/DedwId+Ewi9JezsgNklO
-	FVsN6T+k=
-X-Gm-Gg: AZFdTZfW0GyIX5uceXYCrXQwEj3jcsBvK6x5pytKwPkWko4ISkJN31xLOCVCrfyJwgT
-	kQynI1yjARn28X/K/04PClK+9RoOcpRW9Y5H3a1eVtI65olYlAK60i07uzCxkqeqh32e/CP5bFR
-	+o24pJ9Ug++UQSp9m7qfkcJukQuaAG98JjLZG2rpQ2c/vYMg91RadjPeQ/xJM377Ej3ck5WBZKG
-	R+VaJ6opHTUOtYQiI74Fx0ZyOy/zkqtjxs7Q6F9R2S/D1C0d1KrqgLbeTsMeGpiLlLpGAecuZYm
-	OksuPqN8dzMvkU26EAVFxxkVbYgX7eRnoqlpTKKJFk0oi1+z/GrgAILa5IMPIH8pJQCzTKgolbf
-	9KYPBnSAvoE4e61+LdQyF+aEco0yVi4DuMHPRaujtZNvAGq602hl+lzgmEJT3Nfw3/xcHtusaSU
-	5FVXQNzshGIkgVWN8KWsNenM2ovys+KYE2wr4EkNZQJPoNPEU0Ws0hM/kV8qlP/56Xjavd7iHA6
-	I2aPuAwnccIH1o+nHEPp6zu8seGX9I2UMW7wmgrJsCLZblK7EbRiSK1on4qYVaoy87qEQj6FaGw
-	u4njOp+QoKDxiwIMDYpkr5GI5zOvlP2qRKTtVFOMdm1V1bIqx5VMW1JEEsiURpyimF0Ix2+RYMz
-	gJM3eSzH6/0XSY0No5X7m2OSi/CgooRRRPRLqzzBXVYvpUq+/4Z0=
-X-Received: by 2002:a05:6000:22c2:b0:4a6:5a2a:f4c4 with SMTP id ffacd0b85a97d-4ea7ff10b7fmr651625f8f.37.1797378004988;
-        Tue, 15 Dec 2026 15:40:04 -0800 (PST)
+        bh=yft0ooKtk41gqkc8vqtg7SJB9eo10maXq41kB3SYd9E=;
+        b=B45XBcu7jcmUEEx2sSsCtGF9BrGelUmD++brRlsNmYwzZe0vGR8X1TgNR+RHiZVViH
+         8TMSeBi/FV/ICOTW0AVPVJd/pDGbpOatDqJUvQNe6sj3UNtzCUIYJ9MS+aW1+Fc/nlIq
+         mj53cUMQS6ofxI+0X4BM88aQ0uYQT7z99JUPOy8zUbBQpl5TfHb1O4F85jhIyIpitC32
+         Rzf6AdRp9DXf/ZwM37Sh7cRwFz83eHNRROUug7wLzoTELIohYHPHUxNBDPDAWIg0fLCt
+         ThHKtzaaE/qFOLVhc2rOWS5UI//d2BSdyHTe3X0kzHXuNieem4l2my2l2oWtcOhko0hf
+         UVNw==
+X-Gm-Message-State: AB4q+uGySqmewmX9BSDolau/0CUy4Y1LE+cQuU6neBEvmxAkue1NfrU2
+	3fHb5967vtHpZ+KxkzouXYxMVHRO+v2RsQzBbZvHyTzc5ri1+tw9RTHUnBmSZJZwDonUpCJrKvr
+	nG2huYhs=
+X-Gm-Gg: AZFdTZc/T7iYY32BHwPZWlFO/Vu1SsnYfdy/aQeMkfUXPhkx1Cvb7s3yd0vR90YkJB3
+	tGXykXSKzCFPrlij/DCUkOw40uFCgXAgVITfI6ZEISAJb/Kup1Pc5d+/E087xdTNkpTW7dV9St7
+	NhEWF4Pa4fa9bv+kkmENS/lmPcAv9nyPmVejlu+mwtxvvWd4KQTqcY+li6g6G+8Sr1u89/ViTBZ
+	5uqD4VdVMIKWGi88u6gfJWQGFuHqR9QkB370iVDv+/MEYhrZ91OBR9Mk9BcnS3M9r6eKKmapMya
+	Vy8NApJfYUc6oUTFVMkJSOPApjBsSWdnVyHE38S9EQEF0ks+YqZ1aA58ZDJyiIXFPxmOxxKIizx
+	usY+94o+WqN+sdcRZeEdZIReGAKoE1qbvPMzJJ2sIIF86JnRNgkvtd4LwepDgGyW3UwrOWPg90O
+	g+OG20n+iO5u4oippW3ceQqp9D3df1WP0Gc+aeN8aV70XuoSffhBo76ymWEszxTqjtP2QP75NZR
+	5gdLCLHCu3Tku8jwLQK+9BYjy4e4humJMLvdwGAUe3/z/Nm6Yl87u2Nn0W7lwTls4HTVc+CZnoq
+	AJRPom+yHxWffKemLJ22DzCSLgFvt95dcEvVhp4CDXF1G3CwcqYFOgx8TsC30kKRdvPnQVHS/8G
+	BNc42fqmC8wgu0I37y7Bn2V+v9GKJiRY82+rn9GSTOxrzrL0+ow==
+X-Received: by 2002:a05:600c:4454:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bd92e614d6mr15458885e9.25.1797378005467;
+        Tue, 15 Dec 2026 15:40:05 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.05
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:40:04 -0800 (PST)
+        Tue, 15 Dec 2026 15:40:05 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 55/78] toolchain-scripts: source target-specific environment setup scripts
-Date: Wed, 16 Dec 2026 00:38:50 +0100
-Message-ID: <3bac08b85c8de96858c191544f182a1adfcf008d.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 56/78] rust-cross-canadian: install target-specific env scripts and fix rustlib lookup
+Date: Wed, 16 Dec 2026 00:38:51 +0100
+Message-ID: <dbcf62eea182da335a44f49832d1ce55fdb755c0.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,45 +64,55 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253012
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253013
 Content-Type: text/plain; charset="utf-8"
 
 From: Harish Sadineni <Harish.Sadineni@windriver.com>
 
 Fixes [YOCTO #15061]
 
-Source any *.sh files from environment-setup.d/${TARGET_ARCH} in
-addition to the existing environment-setup.d directory in the generated
-SDK and tree environment setup scripts.
+Fixes 32-bit Cargo build failures when using multilib-enabled SDKs.
 
-This complements the rust-cross-canadian changes, where Rust
-environment setup scripts are installed under a target-specific
-directory. By sourcing only the scripts that match the active target,
-the SDK avoids loading environment settings for other target variants,
-such as mixing 32-bit and 64-bit configurations in multilib SDKs.
+Store the generated environment setup script in a target-specific
+subdirectory so that sourcing the SDK environment always loads the
+matching script for the selected target, avoiding accidental reuse of
+the 64-bit configuration when building for a 32-bit target.
+
+Also update CARGO_TARGET_<TRIPLE>_RUSTFLAGS to add an explicit -L
+search path to the target rustlib directory inside the sysroot. This
+ensures Cargo can locate the correct target-specific Rust libraries
+during cross-compilation with the cross-canadian toolchain.
 
 Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit d4d39fede00aba9210f38fd780b7fdaee99fa33c)
+(cherry picked from commit 4ded97c2905d1c4ec7911d904cad3a5fce98255f)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/classes-recipe/toolchain-scripts.bbclass | 5 +++++
- 1 file changed, 5 insertions(+)
+ meta/recipes-devtools/rust/rust-cross-canadian.inc | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/meta/classes-recipe/toolchain-scripts.bbclass b/meta/classes-recipe/toolchain-scripts.bbclass
-index 3c1ceb32bf7..809eb91f65f 100644
---- a/meta/classes-recipe/toolchain-scripts.bbclass
-+++ b/meta/classes-recipe/toolchain-scripts.bbclass
-@@ -174,6 +174,11 @@ if [ -d "\$OECORE_NATIVE_SYSROOT/environment-setup.d" ]; then
- 	    . \$envfile
-     done
- fi
-+if [ -d "\$OECORE_NATIVE_SYSROOT/environment-setup.d/\$OECORE_TARGET_ARCH" ]; then
-+    for envfile in \$OECORE_NATIVE_SYSROOT/environment-setup.d/\$OECORE_TARGET_ARCH/*.sh; do
-+            . \$envfile
-+    done
-+fi
- EOF
- }
+diff --git a/meta/recipes-devtools/rust/rust-cross-canadian.inc b/meta/recipes-devtools/rust/rust-cross-canadian.inc
+index f083bcda823..689ffa7efda 100644
+--- a/meta/recipes-devtools/rust/rust-cross-canadian.inc
++++ b/meta/recipes-devtools/rust/rust-cross-canadian.inc
+@@ -51,14 +51,15 @@ do_install () {
+     chmod +x "$outfile"
+     create_sdk_wrapper "${SYS_BINDIR}/target-rust-ccld-wrapper" "CC"
  
+-    ENV_SETUP_DIR=${D}${base_prefix}/environment-setup.d
+-    mkdir "${ENV_SETUP_DIR}"
+-    RUST_ENV_SETUP_SH="${ENV_SETUP_DIR}/${RUST_TARGET_SYS}_rust.sh"
++    ENV_SETUP_DIR=${D}${base_prefix}/environment-setup.d/${TARGET_ARCH}
++    mkdir -p "${ENV_SETUP_DIR}"
++    RUST_ENV_SETUP_SH="${ENV_SETUP_DIR}/rust.sh"
+ 
+     RUST_TARGET_TRIPLE=`echo ${RUST_TARGET_SYS} | tr '[:lower:]' '[:upper:]' | sed 's/-/_/g'`
+ 
+     cat <<- EOF > "${RUST_ENV_SETUP_SH}"
+-	export CARGO_TARGET_${RUST_TARGET_TRIPLE}_RUSTFLAGS="--sysroot=\$OECORE_TARGET_SYSROOT/usr -C link-arg=--sysroot=\$OECORE_TARGET_SYSROOT"
++	LIB_PATH="\$OECORE_TARGET_SYSROOT/usr/${baselib}/rustlib/${RUST_TARGET_SYS}/lib"
++	export CARGO_TARGET_${RUST_TARGET_TRIPLE}_RUSTFLAGS="--sysroot=\$OECORE_TARGET_SYSROOT/usr -C link-arg=--sysroot=\$OECORE_TARGET_SYSROOT -L \$LIB_PATH"
+ 	export CARGO_BUILD_TARGET="${RUST_TARGET_SYS}"
+ 	export RUST_TARGET_PATH="\$OECORE_NATIVE_SYSROOT/usr/lib/${TARGET_SYS}/rustlib"
+ 	EOF
