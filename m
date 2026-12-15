@@ -1,62 +1,62 @@
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1521.1797377990358012983
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1522.1797377991059754123
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:39:50 -0800
+ Tue, 15 Dec 2026 15:39:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=iJTQzmhV;
- spf=pass (domain: smile.fr, ip: 209.85.221.46, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so937071f8f.3
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=pqwQvnTn;
+ spf=pass (domain: smile.fr, ip: 209.85.221.43, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a357b1c649so982197f8f.3
         for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:39:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797377989; x=1797982789; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797377990; x=1797982790; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=PVYsdAsPoy3mmUTofSlok46RsCFsV4HD0BllCohr2Hg=;
-        b=iJTQzmhVx6lR79Geo0CJQfyMvDgUvQAMrJoy4mAkpXtkk8qJu1E7i+yQrASW44g7xW
-         K8GQmoFPeJOrm3EKF4OKlPm19+RdegFPVcKTxJZwncwJMzZL8NWjk1QBtVhCGuTtQb23
-         oQNSYp7PD+SKezxeQPzFAvJRelD/O+2KqP8rEx27DIdNphbW9MJ/mSI1zX6hoaFwe91W
-         epQACGdbet4spugLtc210Q4HiRqUwBOefQnQprp90FCuoDdNBcnlM/IJDvm/aga4LqL7
-         Ili6itByEBWkuKa9oC0KMD3q6+Cua0xEFIyZ9vugc1zIs+9QHMcyczfRumj2golzpg/e
-         i+FA==
+        bh=49Dp8feGRYskF7RU7QbbH+2BXVT+k3xzj6+/pWZEOUw=;
+        b=pqwQvnTnX58UWtWL2PfjbIEbffVMe+sT9j7N4+PCOSTgopPQMh+ZZCpgcgWIF9uxhZ
+         D6E3zRayW8Mf/drfa20lHs0AbKa3ublpp8IwQHSmAzTLxEgqxNf07G0XkPkzX7GNsbXZ
+         Sk8xuBzBIa23wZRSydjd06NItP7+ygi1h7LzFsZfvXedHNBZ/DLpt9TcSpxxfY7WeS8M
+         vGLBAG6xXPQEWAZWhMAllVx2vLdTh3Mes+/jhpfTVSZUg/YtIxyY+ZgwdFx2YLmxWZxq
+         CWVfWbUEMEDAAMqNEdvRI8rtIuaLHnWbl8aWearN4cLr3dnV8/dtEKIm0fUXNyR27ji3
+         MHMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377989; x=1797982789;
+        d=1e100.net; s=20260707; t=1797377990; x=1797982790;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=PVYsdAsPoy3mmUTofSlok46RsCFsV4HD0BllCohr2Hg=;
-        b=s2iP9TgoZ3aAcHbpGCrfBuJzq/dvcrujEL4QQbF0060oGs1iVz7d1L6V2MmeLgHx1n
-         0+seaGS3bPPEX5Don9uaGs7/TQNtYMAQ60NCBxcjwEG84QZpYw1rZCFgjsvzQPc6ZQ0q
-         lA76fNXAQSdKZzaZTCjwg422YjWv+znyhHJjhw/9Ot8pOr3PQatDU+RVAWkrjKld2o/Y
-         l/RQh7vQJ0gMxNcYJanOhvWI39Ho9Kqrn4JhJcwLpSWVRl6QFckzaMi8jzJ1EARoamJ+
-         K9XDVx9E+cKaKBFkscvBm4KGrlToLkfj8lAfVDj4zW7O5JcwjGrWe1i/Vd7Dl8dG20KO
-         ebog==
-X-Gm-Message-State: AB4q+uGudb00pRc/vkl5a3LboY4azDc1EdBweyfMYNaJASOG8L/Mp2iX
-	bmF5G1TihBwNxj7dg0wJKtV7PpWHQynfZ0MWdNpQYBVyXMPP9vZ4SBOi+9K/G1IXFUhocjlTHAD
-	FrEOS9DY=
-X-Gm-Gg: AZFdTZeNvpuNQk7eppBeK9KqIPgl/oK6+x22H0EQ6uzVNjBDriAghyqWO4XuhJ8+Nnb
-	k9i2iD2jY0r6+uCivc1a94dx3irqwpJ5rFXs3kK6RaYovXuX5kJ5aKncP/TVp4bIWlpytjmgr8R
-	TL4czz61h/KdQ3IQlvw4xri46xhm/zX8eUUsLtKSI21NIe0/Dqmy9ipzXqi7UNfOOBUYEVsVGqR
-	WlNH7Yl3582bRnwIX1JWtP/At/wmb1J3Liycg0gU1w5d2wMHX0uBDolGcGRDLwDbgPJzqM7UlEf
-	cGBd0x+mspYtxnrYzj3VZoH7fhREGqGu2TasjxWQEIS+dwm5Qk9ejoMizEaPbJI1aepClH1+A3u
-	u8G52uTCvupIKtCy0sdKW6dG0+o7414CFywgATUr4vh1J+aBvwxH7p6ZEr1PyTg41/BOqa+0g2n
-	e8jLfMDgu/jcO10fp7Xie+QmIO21AppoGc+IS40U9wZVDbG/XbuArANZu5EfDIKFuPqnjWC2hH8
-	EdyjUyo3hsN4bpFbAGdn5vgJPgFVi7y7yQaRifjmGwujMoDDPLTZlgYWe1qpDdUurH1jpg4ChrE
-	z9EdKbZoZbwT3dxDCwFaHelwGxeC2Z4BJiLh3Yv7wsKNL1U2R17ThchOeZMQEl3NCeoNat+KvX2
-	JHDKQi3k7PBPNXHXRxwjUx7PvCwcmMr3jndmqbvEvEqpRElWAlQ==
-X-Received: by 2002:a05:6000:1868:b0:4bc:ae6f:3b64 with SMTP id ffacd0b85a97d-4ea7ecd25b4mr717430f8f.13.1797377988833;
-        Tue, 15 Dec 2026 15:39:48 -0800 (PST)
+        bh=49Dp8feGRYskF7RU7QbbH+2BXVT+k3xzj6+/pWZEOUw=;
+        b=GAuyh3Gw/XKhDNFUMTTS+2BTgmLa5L5G8tYprXgE6+2Eonc+2DE9/Yg4NoFKd33kS1
+         o6O7783V9o8flawdlGtpNKhA3QIKhjAZM0yn6uvqfDqHmVmmYzqoxx7SvCUabKHLhA5g
+         kk1Kym7G78VtGOfQ+5MU6OrqSSu28OF9Ns8xfxH6sH4/U9wqnFcTbSjwbeoR9yupNDKl
+         0LR8+JJPGVuxkLMpfb0XrkckDTiGUkHCL/B2S5ykWKtd6g29mnd9XSAXtyTlGAKMY+Wi
+         pk5TkLfBwy36FI61VexftPF9lknidzOwRIdbYN8IVXqAP6u5Vd+lXGnM3Nyc9UA89Pzl
+         RvSA==
+X-Gm-Message-State: AB4q+uHcXyAaHQzfMHlAknVes4GIGxqFS66kYJqDPIgjorxumJMeYf9f
+	Pal+mtic7MowSo3MPugbamU+2PIrZGd4rpez7vSTKZNzi4R9NeFB0UwnU40M+ggzRY8XDerTZSr
+	NCCgzr5U=
+X-Gm-Gg: AZFdTZfD0Q06xqsyR6tkvb6DBOpS/w0plrNO7R6oNnw4LbGA9mXlnAXng4Puetp4jmr
+	ytQZKAvxLneP9l0HPHwpRHgFhLpJztCLRH6H/XrqbWC+Zp01byX1FLkyhY9o8gh0PsPHchNo5rm
+	eFLEnae7CbiwvpKvFPc8SNsg7dT3oQXiuyZyhYd9vwiptoVUx99audhU5w3wz19iMj4gS9Xi6uG
+	BJnW3bv7uPKo8Rl38sgD33ZpF5i9uGFrcByWwS+RqpkjMGW26a7ZLwj8GQLHdPWE2TDSD3kqoNI
+	XZbWwaxznQ1kpF+IJ/TiakrRa02p02D/p6W5CS5GPlaBWojdB+2mQY5MM5FTnX96pX/MQtNot85
+	OUMrj0PTRo5H54NcX5EGyFxvo9VMI7Y/kHNyDPO7KrARLGg4jYPrzC40HEQ7COINTAf40yI19SS
+	GK5tq8wNrSqlEbKvAIrrBp+72k7yjod33j3CiRmbaxVnai6YFx7UNJsI8QLu/evFZ0kHoJBdV1a
+	mj5fSiF1P2odiqt/NV0Q8PSgKzDcxZIxuly87505K9GAf4t6Vi5+iSY3Jx216eE+nrB3l6PHnkO
+	ro8/Ly/TrmZj8W35e0LSWKAbpYCqXqpZnTZ9n0gQWDd2OgfSZsrwzzJDgdgQxOlzqEDgxf3IBua
+	eJGWyFOH27Sm6kc71SJn5o0ivo1I+KzJfbJOG0JcaV0BqoA9Z4A==
+X-Received: by 2002:a05:6000:4508:b0:48d:f95e:6e8 with SMTP id ffacd0b85a97d-4ea59f8977cmr847291f8f.1.1797377989564;
+        Tue, 15 Dec 2026 15:39:49 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.39.48
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:39:48 -0800 (PST)
+        Tue, 15 Dec 2026 15:39:49 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 25/78] yocto-check-layer: don't skip entries when dropping invalid layers
-Date: Wed, 16 Dec 2026 00:38:20 +0100
-Message-ID: <8589962b154bf302ff9915af2c10e036a8ab192c.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 26/78] yocto-check-layer: Add --run-tests to select the tests to run
+Date: Wed, 16 Dec 2026 00:38:21 +0100
+Message-ID: <babf7d0710f888f7c548e4371269257224637f51.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,82 +64,67 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:39:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252982
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252983
 Content-Type: text/plain; charset="utf-8"
 
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+From: Otavio Salvador <otavio@ossystems.com.br>
 
-The "Detected layers" loop removes invalid entries from the list it's
-iterating over. When two invalid layers are adjacent, removing the
-first skips the second, leaving it in the list.
+The common and distro tests ignore --machines, so a BSP layer checked in
+several runs, one per group of machines, repeats them in each. Add
+--run-tests, taking <module>[.<class>[.<name>]] as oe-test does, so the
+common tests can run once and only the BSP ones in the others. A name
+matching no test is an error rather than a run that checked nothing.
 
-A skipped entry without conf/layer.conf makes the dependency pass fail
-with KeyError: 'collections'. A skipped BSP+DISTRO entry isn't
-reported. If no other layer is left to test, the script exits 0.
+Tested on meta-freescale with "--run-tests common distro" and
+"--run-tests bsp --machines imx8mm-ddr4-evk imx8mn-ddr4-evk".
 
-Move the filtering into validate_layers(), which builds a new list
-containing only valid layers. Keep validation at its original position
-and update dep_layers when it previously shared the same list, without
-changing the existing dependency handling.
-
-Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Suggested-by: Luciano Dittgen <luciano.dittgen@ossystems.com.br>
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 6050ce9f129ad20ad395c35380855bafb79c530f)
+(cherry picked from commit a72b58e99fcb3d873cabf0c29f07585fbd2de2e4)
 Signed-off-by: Jose Quaresma <jose.quaresma@oss.qualcomm.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- scripts/yocto-check-layer | 33 ++++++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+ scripts/yocto-check-layer | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/scripts/yocto-check-layer b/scripts/yocto-check-layer
-index 8c8b4dbcad9..ca4ada0f35e 100755
+index ca4ada0f35e..4634672162d 100755
 --- a/scripts/yocto-check-layer
 +++ b/scripts/yocto-check-layer
-@@ -48,6 +48,22 @@ def dump_layer_debug(layer):
-     if collections:
-         logger.debug("%s collections: %s" % (layer["name"], ", ".join(collections)))
+@@ -32,14 +32,14 @@ CASES_PATHS = [os.path.join(os.path.abspath(os.path.dirname(__file__)),
+                 'lib', 'checklayer', 'cases')]
+ logger = scriptutils.logger_create(PROGNAME, stream=sys.stdout)
  
-+def validate_layers(layers):
-+    valid_layers = []
-+    for layer in layers:
-+        if layer['type'] == LayerType.ERROR_BSP_DISTRO:
-+            logger.error("%s: Can't be DISTRO and BSP type at the same time."\
-+                     " Both conf/distro and conf/machine folders were found."\
-+                     % layer['name'])
-+        elif layer['type'] == LayerType.ERROR_NO_LAYER_CONF:
-+            logger.info("%s: Doesn't have conf/layer.conf file, so ignoring"\
-+                     % layer['name'])
-+        else:
-+            logger.info("%s: %s, %s" % (layer['name'], layer['type'],
-+                layer['path']))
-+            valid_layers.append(layer)
-+    return valid_layers
-+
- def main():
-     parser = argparse.ArgumentParser(
-             description="Yocto Project layer checking tool",
-@@ -125,19 +141,10 @@ def main():
-         return 1
+-def test_layer(td, layer, test_software_layer_signatures):
++def test_layer(td, layer, test_software_layer_signatures, run_tests):
+     from checklayer.context import CheckLayerTestContext
+     logger.info("Starting to analyze: %s" % layer['name'])
+     logger.info('Distro: %s' % td['bbvars']["DISTRO"])
+     logger.info("----------------------------------------------------------------------")
  
-     logger.info("Detected layers:")
--    for layer in layers:
--        if layer['type'] == LayerType.ERROR_BSP_DISTRO:
--            logger.error("%s: Can't be DISTRO and BSP type at the same time."\
--                     " Both conf/distro and conf/machine folders were found."\
--                     % layer['name'])
--            layers.remove(layer)
--        elif layer['type'] == LayerType.ERROR_NO_LAYER_CONF:
--            logger.info("%s: Doesn't have conf/layer.conf file, so ignoring"\
--                     % layer['name'])
--            layers.remove(layer)
--        else:
--            logger.info("%s: %s, %s" % (layer['name'], layer['type'],
--                layer['path']))
-+    layers = validate_layers(layers)
-+    # Keep dep_layers in sync when it previously shared the layers list.
-+    if not args.dependency:
-+        dep_layers = layers
-     if not layers:
-         return 1
+     tc = CheckLayerTestContext(td=td, logger=logger, layer=layer, test_software_layer_signatures=test_software_layer_signatures)
+-    tc.loadTests(CASES_PATHS)
++    tc.loadTests(CASES_PATHS, modules=run_tests, modules_required=run_tests)
+     return tc.runTests()
  
+ def dump_layer_debug(layer):
+@@ -86,6 +86,8 @@ def main():
+                        help='check that software layers do not change signatures (on by default)')
+     group.add_argument('--without-software-layer-signature-check', action='store_false', dest='test_software_layer_signatures',
+                        help='disable signature checking for software layers')
++    parser.add_argument('--run-tests', nargs='+', metavar='TEST', default=[],
++            help='Tests to run, as <module>[.<class>[.<name>]] (default: all)')
+     parser.add_argument('-n', '--no-auto', help='Disable auto layer discovery',
+             action='store_true')
+     parser.add_argument('-d', '--debug', help='Enable debug output',
+@@ -235,7 +237,7 @@ def main():
+             layers_tested = layers_tested + 1
+             continue
+ 
+-        result = test_layer(td, layer, args.test_software_layer_signatures)
++        result = test_layer(td, layer, args.test_software_layer_signatures, args.run_tests)
+         results[layer['name']] = result
+         results_status[layer['name']] = 'PASS' if results[layer['name']].wasSuccessful() else 'FAIL'
+         layers_tested = layers_tested + 1
