@@ -1,190 +1,113 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.16])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3606.1797362766224429853
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3648.1797363010445229851
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 11:26:06 -0800
+ Tue, 15 Dec 2026 11:30:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@est.tech header.s=selector1 header.b=OPhhmH2i;
- spf=pass (domain: est.tech, ip: 40.107.159.16, mailfrom: david.nystrom@est.tech)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JexGXREHBXhWDEj4RdglGyYJezSOJd1Y9z8YQH7+aoP8tmljFI1feawwHiW6w+bnShar7XylLRtASekXtUB8fR0YvJcE3jeilW7UFLEKmdCbr+hy3a/GbvIgIbm3DQEg/Kb+037rW2WcZyCxyFD5olPRHY8n14PgJukPDBshWPyO6ToFFZmI/F4beh/++lvwFe1KcmGPocbe3CDvEUkD6Mc4X0EOdsg7bA6S1GNl6ubCGcEAkWH6lSdwPTToFVLINdUbk/31prnX50kbiNXwwE29+5mRAIMefD6W8wRK3srq50eMdipyu4ZdYdBadN3tGEKe4fT0tte8VtlO0sy1Hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rlqtg8d1OmIPRCxE268IoOU8XGAZjPEW9s8uPNJjl90=;
- b=HKRVWxUM1Mvg16TPuQyzEY9c/wus0EHTU3B6oTJdplvM/4eG3UPf21gV/s7B89TSDR6o+EsQXPq2YI/b+OshHzjABoeGrLUm2OvO2xPRLjZ13ZJNwhG2E7XSfnWif6W4wmuVBeDjvSKyRS0Bz9KVaiWvEBPUL4E3AOEO53xZW9G1BT1E4EZcApHTCm7cTA+bynFYukwguZgfY4ofVtqAu9gZyJy17tGSmGMcvSDbYa6gJ3QL0/ATT8iy66BlyoWwrzWt77ORr8H1Mp9o7/ofsIO5GQiJnf2xh6OIoQd1ftdOPmPrAHmAjCoCrkAxC8HT5L0iGFQ2VTPzt+IRvu/sbw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rlqtg8d1OmIPRCxE268IoOU8XGAZjPEW9s8uPNJjl90=;
- b=OPhhmH2iop4PcY6dI3Zx6CdybhM5aO3sqxGttZrbBbDuykn1+gdkMaJBGsAfmdQk/6ZwzFIaIGwZXQ+GagR23LG3jRmSZezi1YC0vjyTaLsFghcL34vzzhMwQBq6VVWjW76ShvaqeCfvFcRXWg3oR3mERA599IvCJ/15Cztzx7Az8urFnYPuCv9qYL0udwc0g5mjvqGj729PHarQsOooF6KS/OF6RdD9c3/3g60KWGCIkl1xmjUAaxKxWyNx5pTZI+MFDlKRRGdOFOGFPd/I9E5jCGVnMJxpS9PqsI+pI26oJug8DkS94ovNajdYxRJVI8Aa78XxtZZy0udk0CzgIg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18) by DU4P189MB3752.EURP189.PROD.OUTLOOK.COM with HTTP
- via P2P; Tue, 15 Dec 2026 19:26:01 +0000
-Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 19:26:01 +0000
-Date: Tue, 15 Dec 2026 20:25:52 +0100 (CET)
-From: =?ISO-8859-15?Q?David_Nystr=F6m?= <david.nystrom@est.tech>
-To: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-cc: =?ISO-8859-15?Q?David_Nystr=F6m?= <david.nystrom@est.tech>, 
-    openembedded-core@lists.openembedded.org
-Subject: Re: [OE-core] [PATCH 2/6] kea: run kea-dhcp4 unprivileged and harden
- the service
-In-Reply-To: <DNLFQ2KNPZPQ.9VBCQHTTFL64@bootlin.com>
-Message-ID: <7ab27a38-9cff-f369-a2fb-e72ba903dd65@est.tech>
-References: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech> <20261214-harden_kea-v1-2-a58c9f20f03e@est.tech> <DNLFQ2KNPZPQ.9VBCQHTTFL64@bootlin.com>
-Content-Type: multipart/mixed; boundary=832332917759627111797362752399627
-X-ClientProxiedBy: GV2PEPF000467F4.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:158:400::38e) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18)
-Return-Path: david.nystrom@est.tech
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=b4yueF+w;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id ECB88202B03;
+	Tue, 15 Dec 2026 20:30:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797363003;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=30UGbc0UmbWu2eO+Kgq4Fqgw1idGrse9veLLKAtWrLU=;
+	b=b4yueF+wMXiA6Zti+VOE9vdR9PCTizOjJxZrBuR4gYyNwkPo88j4ATrtULt5eudMyCDWJc
+	NFifYBY5JCkY6ARfMe/yYpOe36MOIdxeECyXW2wJx9+TJz0ua6jAl3buRonPXsSEZDhUjl
+	cXjzXpMU3AXmliozpFlq93lGgzbpfFa3rdpZ+gBDkix98AACgx65D+Q7DiEnwqnV2KMyGJ
+	Mz9HHXr/BiFZtelZnZMF4Aip7VfBeZ4kFDv2R6gcG/Z9mzU+3qUjXSZuDTDG0N3Md58qsS
+	ZlOoj57eeJi77Rq6Uxmb6IeDoB48gBYythblOIq0Ekx7ES53WVFFnFyH6SrS2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797363003;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=30UGbc0UmbWu2eO+Kgq4Fqgw1idGrse9veLLKAtWrLU=;
+	b=JTbQYp98ccy0hfc7LtF25vcvMnfUFsaDd9YPh1c2EnKfCJDp09ZgloFk9lmXsLIk5iCFJN
+	Cie0YTBmWO196oopjNxa1oI8TBaYSIMTbfRNhWngY0NODmlOedcLLCJ50QRvtt47pZjscA
+	20McX33PkgJQM/2w0QzNON8HmbyA3SXYYyMGbb453QAfeAJjI3IKGjbWdJW3FEWTo7zz5q
+	/1qQJS9Tlk6b7rhZDrP7R1YhVHLMMB4NveicopL/jVkD3KIvTXd1rbxq68cMSdbLTsXKd9
+	BpwKmYooNhSH/U4kWHcs9fTMzuY3/KX6P9y+zUKzf+O262cBkvS9NPbv41sNKQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797363003; a=rsa-sha256;
+	cv=none;
+	b=dsLJFZXbgIll+Ndyk/CcH/J1BcIul3ajDlU/ZnPc78ESKhU720WU46WunS2wB5mRzWE+8w
+	m7/yN/w+KDUkud3O58HRHlCiTyiBS62iT7ghvW2fZEPKoqStwDmaSsILWQk6j7bdR3q6qV
+	PT40lW+xUOgVilZjV1zCgOcvV50qOEgqGMDT2lKrSgllsaMxttqFCm4hZnzUU/BNeDoH2Y
+	+8xuQtxP1nuEGZm0Y18EoFYnh8I499lJsezBBRZnQG4/8SI1dHrW3vPQ3U/1o3AViyHGXs
+	7QtkMGdPhifGaXtHg3BSjFkYWARDZxNm+pUmJIrXTyz5eqxvN1PnSQkofsuN1g==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
+	id D054C1BF8CA; Tue, 15 Dec 2026 20:30:03 +0100 (CET)
+Date: Tue, 15 Dec 2026 20:30:03 +0100
+From: Marco Felsch <m.felsch@pengutronix.de>
+To: Alexander Kanavin <alex.kanavin@gmail.com>
+Cc: antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, 
+	paul@pbarker.dev, peter.kjellerstedt@axis.com, 
+	openembedded-core@lists.openembedded.org
+Subject: Re: [yocto] [OE-core] [PATCH v5 2/4]
+ classes/cargo-update-recipe-crates: support v1 Cargo.lock format
+Message-ID: <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
+References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
+ <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
+ <CANNYZj8v_+2kD44JgULOCWX9yHcyME+=qMRxFV=RZMO=ct_OfQ@mail.gmail.com>
+ <mttnh5heo7umbsbryljyyojom6r5ckpeeudzgeozrzf26mjw6l@ytviq4wovxpg>
+ <CANNYZj9=pAeEqnOf6PatezPo9qrJx0iiN8hjyUeWCL_hkNFNPQ@mail.gmail.com>
+ <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
+ <CANNYZj_Y7hX-t3K+pY7ReM3KvohDXBGw_=9XnyVScJXJ1Htv+w@mail.gmail.com>
+ <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
+ <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|DU4P189MB3752:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: e0576ff2-b4a0-4375-a37f-29f3fec71894
-request-id: 1d30eefa-5db4-4d33-e2d9-08df5ae140dd
-X-MS-Office365-Filtering-Correlation-Id: 1d30eefa-5db4-4d33-e2d9-08df5ae140dd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|10070799003|1800799024|23010399003|366016|4143699003|11063799006|56012099006|29003799003|12006099003|25016099003|6133799003|3023799007|18002099003|22082099003|261102123227099003|261022075727099003|261026121527099003|261022113327099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 68Ax3Y9ZSl1VrlCJYlV1qyJAXbiHR4wal3p4q+AZciAbm+cvvM9Bh/hQf7bYDD999XoXTu9tVUCd7uaOkQ04Bvyl/Ld9Zry8f6Nn/dw23fnHR+24BQzjMIU8sVjcs9UUNYDzow2porGtoenmuZldOHXvX/H2tBolPcXvd20kx8wOESbl3ZR/HJcsOnzeJ0i9moFElSyn5GCyU2CQAVvZmE/FtZ2XYAnSkrcCq5ASLir+jHtYFY378HyZEm8iX9K1jb/SQZYDFo8AB52PvNj+7F44H7+FbbI+1oGKltC2n5uIKxfOQuIR+IZZe2LpHBKa28gKbLZE8ZgM6CkBkvA3jC0SrgaI0olN7c6WhiLDnWCP1z1on+tp2ddhNlBHoPwn0CRurLpUaQ4OzwcL4r67zN06OL6B04Lu0QnpbZD7vBs85VhKh2dI+ypefMyrvGddb2t01avBbR9IJTMAKcr/+snjlQ98nEQW8ZYcoiQculeZvZ5kqIUARy4AC2tTg9Am0OeFRBhAFgVe3Oy6BSnBnIPBOcv901aQj5xMZfZCeSeCM8v225KI0klFUzHQCOm2Ev8ntCD3q3oCTgaQSsO1Ga9qv92uYsAZp3JQOUaxjBs=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(1800799024)(23010399003)(366016)(4143699003)(11063799006)(56012099006)(29003799003)(12006099003)(25016099003)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261022075727099003)(261026121527099003)(261022113327099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Z2kya055YzM2Q0dxVk9VRVd1T0c0UE9taW1zOWZ6OHJ5S05DeGNvb2phL3N1?=
- =?utf-8?B?ajY5N3krcEFHUHc5ak16UnB3V05iV29iZ0dKWlNYbHdlcm5HeVFtQWg3NmNq?=
- =?utf-8?B?SUVMTngxTEJoSUh1VjkzalF3eVNDaURvRktHdlhEbnBPakkzTUpjditIVmdD?=
- =?utf-8?B?SzNmR0k1Zi9LbWtOVURzK1o1bUMrZ3F4bDVrYVlYeGpDUEZMYXFNL2pnZi9C?=
- =?utf-8?B?bHBlSXRuQ0pKNTUwY240WE5McVF4VXFia1FOMHU3YVFHRHpsVTV4dTFUeTlE?=
- =?utf-8?B?eU5qUlV5M3NBdnBWRWZqbWllSFl4MW9BVTVVZUphYnQyM01MRWRHUm93UitQ?=
- =?utf-8?B?RlNEbTlENWNraW83ZlM1UHp1SHBJRHNpRkNrQUZYb3V0TFdkM3NDdUVUZHJC?=
- =?utf-8?B?RWhDRjdsU05lSEUxVm9oeU1JdU05dVE0TXhPM2JTK2l1WStQbUpqeWZIY0VQ?=
- =?utf-8?B?akQyb01mMndCTWxFZDBsWndzSUJtcFF4dGJ3Q2pxaG1XUnlhK1dLd3g0RGox?=
- =?utf-8?B?cWVhUkx1NDRqOVFJNXlLcU0rNTIrSTNhQWdrU3VhNmJGak5iMkNjS1MwMjk4?=
- =?utf-8?B?NFcybW15WVVvcTVDK1U2TFBlTGZoMTNubFk4bUNnOTM5T0JwUm1qKzk5bm5U?=
- =?utf-8?B?OVJ3NDN2WnMvZE9lZklwNG1BcjMvTkkvUmJ0d2hmZmZoenNTOXNhbTh2MXpN?=
- =?utf-8?B?OWlLZlFBWFY2UHhmT3BEaDZOSFZyS2lKejRTYmVqSmxtNjd4RklVMGxZMWtv?=
- =?utf-8?B?dHNGU0wzQmNyei9POUFWUzdyTEpjSEhzVkMwbHpobDFiL2kyNzh1UURGOXRZ?=
- =?utf-8?B?MUtNODJ2ay95aHJiUVJEQmpwNVY4enZIUWY5WDBnRFdCRVhpRzllRk9ScVR6?=
- =?utf-8?B?UHJreTNiUVpvTmRqRHB1VTZ6NFlVWkppM1RJaHFzOU1ZV1YxcHo0QlVYU0VR?=
- =?utf-8?B?TFRZMjd0UmNqbE9yZHlDb0h4dnVMVFd5ZGlrVUtTcXIxOU5NOVZ6SU5mOHQ3?=
- =?utf-8?B?Ry9WL0ZpY1RQUnBQdTNxUERORFFBVlN3WVRwTm42V0ZhVTdVUGlhOEVQSDJJ?=
- =?utf-8?B?QXFEZGt2WWMxazBVa2lWQktlb3BhZmJYbUFnZHA2blNmSlF4RnBrdkpETFdr?=
- =?utf-8?B?dFZrYTJNU3BNRi9ZSDBlUmFvOFd3S1NLa1IwU3M4bUhnY3hzVm1nOWdXSy9h?=
- =?utf-8?B?S0dLVWJmcEFyNEpqRlRrMHRYODRTaytEUHcxTmIzeS9IellpQ0V0aExDRDA1?=
- =?utf-8?B?TWJsN093VUU2bXlUTEdBc3lsTks2OHp0eVUyZEptQnp2ZkhKZG9sdE9sd0dU?=
- =?utf-8?B?N3VLYUpsb1IyR2NES3czOTVmdkJhUzRMZ1lrRWl3R1REeVlHQktJWkhpdzRa?=
- =?utf-8?B?czFQQ2FQcGM0ck9OTStFSk56R3lCOEZkVXpnRWVxTG45ZmI2aWtRY3Y4TFhs?=
- =?utf-8?B?c28vUmxMVHphTmgzTkp3NlNURHRzZjNlNGEyakFJcE14aXM2RGJlR0Z0TzA3?=
- =?utf-8?B?cTFNRDBtYk9PR0NBRUdmNTlkWEdiclBJSWUxVDZPemw2aDZCUHNHeVFlbVNI?=
- =?utf-8?B?Qi82ckdtemNsODZTQ2NKTFhreEJuc3pHTkJjKzk5akkrUE0xMVEveTN0UDdM?=
- =?utf-8?B?UHNJZUt3eGtvYmJkanQ4K2FmTnBHdncwOEl5SmE5bDdmVE9Cd1pYY3FFZWdq?=
- =?utf-8?B?dEd2YUNnemhFcWZMZFZLYTFvYnhJR2J5dzhGZkpUL2U4dFF3eUJvY0k2dEdk?=
- =?utf-8?B?UGwyOEFsd0VTMmY5VnA1d2xqSHhFbTBGVkJlM25VSTBjeFVtVEREY2xTUWVL?=
- =?utf-8?B?ekFhMitIdXVhazZiSER4cWw1MC9ZMTVqVGM2QmJIL0h2WFFWTWQvUUZ0RnlZ?=
- =?utf-8?B?QU52WFp3YytNZ3NXNGpMWWhKZHFaMnFNMENEa0lncXJFV3JGSmJiK0pwaWVX?=
- =?utf-8?B?bVJPSlNUcjdsanhPejJhd3lMV0xsUGRkQytxZWYvUGN3eWJMZVIxSzRGR0h3?=
- =?utf-8?B?V1BWSHo4VVRVSWp1aUt2K09kTDduVE81b3RNTU5PLzVkTHRCQTBYTFdRc1My?=
- =?utf-8?B?Y21PY0hqcUpwT0x0QXZhZ0pIbmRZbzhUVTZDaXI1SXFFVXhUaWpZSHZJMjZj?=
- =?utf-8?B?VDV5czNPRllZR1BPbHRZcXBWbjVIc1pxL1lUZlloYnV6dGx5ajFaTmpHcHFv?=
- =?utf-8?B?TXVLTVVtVHVXZkJ4L2JrdUw0VW12aHlJSTVHUHBPVWVrZzNWTlM4TUFKd2RI?=
- =?utf-8?B?MWJ4T3ptenBCNTY2VjlBVjJVRzA0VXhOemF2cUwvbHZNRUJ5dGlzUGErZmh0?=
- =?utf-8?B?UElaNUxMb0Ywd2c4Y3FLckhDcldkOVNKc3FDalZMRmZ4Vm42a0ZreHU2Y3cw?=
- =?utf-8?Q?pIA3NEUz+5rUgBvFuk95zZbY+2wUo1WuamHFEXK6mcGFY?=
-X-MS-Exchange-AntiSpam-MessageData-1: ti5EEVslsOG5aw==
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d30eefa-5db4-4d33-e2d9-08df5ae140dd
-X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:26:01.3300
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yYBj6bGwpCfiwIbzzQnRVXg6h4rLBzzh870mHKBixSynLVdVl/mgycM1KAxn4PVjMPZKGm+xdlyHC3AUVNfA8A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4P189MB3752
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 19:26:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252943
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 19:30:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252944
 
---832332917759627111797362752399627
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+On 26-12-15 19:48, Alexander Kanavin wrote:
+> On Tue, 15 Dec 2026 at 13:44, Marco Felsch <m.felsch@pengutronix.de> wrote:
+> 
+> >
+> > +do_update_crates[depends] += "rust-native:do_populate_sysroot"
+> > +CARGO_LOCK_SRC_DIR = "${STAGING_LIBDIR_NATIVE}/rustlib/src/rust/library"
+> > +
+> >
+> 
+> This is the piece I was looking for. Doing this is hacky and there are no
+> promises that this will continue to work: the library sources are installed
+> by the rust recipe to that location for the purpose of building the kernel
+> (specifically being able to run 'make rustavailable'), and shouldn't be
+> used for other goals.
+> 
+> I'd suggest you rather follow what the main rust recipes do, and include
+> rust-source.inc/common-source.inc directly into the needed recipe, so the
+> complete set of crates is available in ${WORKDIR} and you don't need to
+> separately maintain and fetch them in SRC_URI. This allows dropping both
+> the v1 support patch and the multidir patch that add code without tests for
+> what honestly is a marginal use case with a single user.
+
+Can you please elaborate (small snippet for hello-rs) how this would fit
+my need to pull in:
+  1) the package sources and
+  2) the rust std sources
+
+IMHO the cfg-if issue can still be triggered.
+
+If your package pulls in the cfg-if package as depedency and no one
+pulls in in the rustc-std-workspace-core, you would never add it
+rustc-std-workspace-core to the cargo source list which gets pulled by
+bitbake to build the local cargo registry or did I miss something?
+
+Regards,
+  Marco
 
 
-
-On Tue, 15 Dec 2026, Mathieu Dubois-Briand wrote:
-
-> On Mon Dec 14, 2026 at 2:48 PM CET, David Nystr=C3=B6m wrote:
->> Like Debian/Ubuntu, run the server as a dedicated kea system user, added
->> by the recipe, with only CAP_NET_BIND_SERVICE and CAP_NET_RAW as ambient
->> capabilities, and use a kea owned log directory. On top of what Ubuntu
->> does, the capability bounding set is limited and the service gets a
->> read-only system, private /tmp and /dev, kernel and cgroup protections,
->> NoNewPrivileges and seccomp restrictions.
->>
->> The config-write control command writes the configuration to the
->> directory of the config file, so make /etc/kea writable for the service
->> and, as the server runs as kea, group owned by kea with group writable
->> config files. The config files, which can contain database passwords
->> and TSIG keys, are no longer world readable.
->>
->> systemd-analyze security exposure: 9.6 -> 1.8.
->>
->> AI-Generated: Uses Kiro CLI (Claude Opus 5.5)
->> Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
->> ---
->
-> Hi David,
->
-> Thanks for your patch.
->
->> diff --git a/meta/recipes-connectivity/kea/kea_3.2.1.bb b/meta/recipes-c=
-onnectivity/kea/kea_3.2.1.bb
->> index 3e98e33433..b5d84508d9 100644
->> --- a/meta/recipes-connectivity/kea/kea_3.2.1.bb
->> +++ b/meta/recipes-connectivity/kea/kea_3.2.1.bb
->> @@ -22,7 +22,7 @@ SRC_URI =3D "http://ftp.isc.org/isc/kea/${PV}/${BP}.ta=
-r.xz \
->>             "
->>  SRC_URI[sha256sum] =3D "3478220be62b3aa361a2c7f97d5d2989b934f7864e82d4b=
-d17056e1e208b9735"
->>
->> -inherit meson pkgconfig systemd update-rc.d upstream-version-is-even py=
-thon3-dir
->> +inherit meson pkgconfig systemd update-rc.d upstream-version-is-even py=
-thon3-dir useradd
->>
->>  EXTRA_OEMESON +=3D "-Dcrypto=3Dopenssl -Drunstatedir=3D${runtimedir} -D=
-krb5=3Ddisabled -Dnetconf=3Ddisabled"
->>
->> @@ -32,6 +32,10 @@ INITSCRIPT_PARAMS =3D "defaults 30"
->>  SYSTEMD_SERVICE:${PN} =3D "kea-dhcp4.service kea-dhcp6.service kea-dhcp=
--ddns.service"
->>  SYSTEMD_AUTO_ENABLE =3D "disable"
->>
->> +# The systemd services run the daemons as this unprivileged user
->> +USERADD_PACKAGES =3D "${PN}"
->> +USERADD_PARAM:${PN} =3D "--system --home-dir ${localstatedir}/lib/kea -=
--no-create-home --shell /bin/false --user-group kea"
->
-> Please add the corresponding entry to meta-selftest/files/static-passwd.
-
-Thanks for the pointer.
-Will send a v2.
-
-> Thanks,
-> Mathieu
->
-> --=20
-> Mathieu Dubois-Briand, Bootlin
-> Embedded Linux and Kernel engineering
-> https://bootlin.com
->
->=
-
---832332917759627111797362752399627--
+> 
+> @Paul Barker <paul@pbarker.dev> FYI.
+> 
+> Alex
