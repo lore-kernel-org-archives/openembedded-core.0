@@ -1,92 +1,118 @@
-Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.102982.1797349564275468519
+Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.103036.1797349666025675234
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 07:46:04 -0800
+ Tue, 15 Dec 2026 07:47:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=L4dxBuIO;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=ZmwYG1ax;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a27a61dc73-2fea44b2-9a2b-4f86-aa0a-69656b9a5208-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797349563; i=@automation.yoctoproject.org;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=2jhFnFy0XCb4Ig3HQfKYluUAUB2N1272gqmJygdUIrI=;
-	b=L4dxBuIOIubTIUpRGUtGn3OVefZMzSNMPRVcA9BVlN31oMaxEDKcWN71g1rs614f
-	HFIk59Hl3Bk/TVDtErc+rSAbOCSnplrqiheAvtvAHJTdEpvcWRjvC2EPgFdjKgSWzM5
-	P+xXczul0F/9WlM+qvUx+KBUvhvi9l1oRkmKmHa4=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797349563;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=2jhFnFy0XCb4Ig3HQfKYluUAUB2N1272gqmJygdUIrI=;
-	b=ZmwYG1ax3C42MY5l+4CafofFS6Abj9BkVXnAQih92SrckC6TrHMzLBUJsrwBd+Gm
-	5FBib0fYNu3+Q621SBw/yMgbINl9SLOSK8zwtTsz6Ax6C28TbmWSQ9ryJWzE++98KlK
-	wcrEJ0d4+bCdLTUPWEFomLTVcF5M3+Uyvp0X6vfw=
-From: patchtest@automation.yoctoproject.org
-To: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>
-CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [PATCH] opkg-arch-config: provide LIC_FILES_CHECKSUM
-In-Reply-To: <20261215153323.192373-1-pascal.weisser.ext@karlstorz.com>
-References: <20261215153323.192373-1-pascal.weisser.ext@karlstorz.com>
-MIME-Version: 1.0" +         "
-Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a27a61dc73-2fea44b2-9a2b-4f86-aa0a-69656b9a5208-000000@us-west-2.amazonses.com>
-Date: Tue, 15 Dec 2026 15:46:03 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.15-54.240.27.193
+ dkim=pass header.i=@baylibre.com header.s=google header.b=FF0l3xOq;
+ spf=pass (domain: baylibre.com, ip: 209.85.222.169, mailfrom: tgamblin@baylibre.com)
+Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c71ef500aso65128385a.2
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 07:47:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797349665; x=1797954465; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nic/oHYfUFTYGs7sZtbgCY0JcFZyOy/VEpbkimkR4YM=;
+        b=FF0l3xOqjWO50pSInh3JrZI4CY8t3HlfOw0zQ9PbcK9Sbr9X+IWq3plGTwg2szZfpx
+         bAOdSWUIyPY10gNajcol5VdX8/9Bbs2CDBGMjp+LGPsB1YrduXwzL/SHxsA8DZhRX1uW
+         /Q9ulxNn1fGhSXhn1KZqmh1UXYFlUtoZ/xpw60Ir8WmODfk+TVuCoXkd3TQaJS6+ZILG
+         nslzlDaC/SHc6mznyxkFd1/JeCD9Lj9Ay8itpi9wNTq7Ek7myDKA5hwPaRY8NzDl30tX
+         OPxSYe0ldmSxCQxXH6TaTTeZLixWeiCvi/f9nTwgnkQCq1hKYGL3b/V+qB1QWMLHdFCO
+         7yPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797349665; x=1797954465;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Nic/oHYfUFTYGs7sZtbgCY0JcFZyOy/VEpbkimkR4YM=;
+        b=O4kZJRw5m1y5+gK2jOwHQBC8Bd1qDiwY2CNmld9eNkNKZLuX10UJus6v+YXF7cMSON
+         d5BvTyrFKWvoxbnb/hEpJkFgaVVjByTYxVBJ7V69GedOfO2IMtulMEgr70CASMtmD8wO
+         V9VlmrQ0rUGuGMWxIrdl6K9l9Zo8b/OOMvKDdVCQAix8kr+a6Qg+gcjYZ02v9bTxl2Dp
+         yNiSpLkJVMJR+9xi2lmfBRko2J2jThyu0grs2UgXVS6nYAV4KwAygKVynmxOdBt+VtGx
+         v3NsffaegJc6gALdPjB8aBJN4ag9ennXxdMnILUjxNupTsyf/ow2MObWeK+r6qnSS+2v
+         WPUA==
+X-Gm-Message-State: AB4q+uGdaeNfmpFUieEmhZiFPCqnWcXouAbf8Hxpi6G199aKEd0a8BoE
+	w7w3v/F7DbqPM7JOQul3Wjrj+B9Assgw0vZq6jdohQMIv6Fj+IDX7ww/uHOWkr1pZr4HgvqNkbA
+	7uwXUh5I=
+X-Gm-Gg: AZFdTZeacp67QFhhlCO8nayMWEfnx0dkNjP11zyLwnaRg8HJDOZ2zLOJc0/FdbBNiJY
+	n0+JDSOEdyx7FdcQbbS6+oCPavCPI1TFMZJV0+XzL0UZ3shtYYF9tcxS6fVqF7TN4+9c+r5C+ks
+	XVwOBq+zob2TC15ODWc+LWAmUXlvqwLvzyVx7EbLyMqzDS0v6RRGf0yS2Ebxr2m39XZ9F+Pu2cj
+	ALEE8so5vPu55w36W56tA9FGZMqikCE36qPiYHpSjDu6yNs1ERSbfY9/CsCsRYHw+PeX9BwGpDo
+	4I2SZBtdpmM4cH4MsJ7NV5UrN0JQ8HNm381dBOX77l30CRKyTxjfSp6wRpid8u6QzcB6cxeMcXY
+	MnEe9DEFywCPrXYOc8YdOZzocAJxRLf77KgBNig1MFZ4EQk6ntUakMBZ2M2FTTZmOkRRPq5OuHh
+	SnzoQFDvVA8FN9cRMvgV6H2w3ekT+vv4/q5cps72E1uoeKtxdkeCj7nPO3BjkPpD7GUyvfnkHNZ
+	W94hP0Fdf+oURWpnzWOH/3WOh4RQFb5ohb051YI+KyExFBSiY4t26fs5YYOVvkfw+kdSxfSNHsZ
+	p78x5VzNQUCRaiCEv4ji65fqoRUm3B6VZ+eQzoUXjwGrbAkByyXF1Pt94COqWCnxtYznVnxXfvp
+	0z2WsL6h8xQ==
+X-Received: by 2002:a05:620a:44d3:b0:94c:901c:85c3 with SMTP id af79cd13be357-94c901c88c1mr1407540785a.51.1797349664795;
+        Tue, 15 Dec 2026 07:47:44 -0800 (PST)
+Return-Path: <tgamblin@baylibre.com>
+Received: from megalith.oryx-coho.ts.net ([2001:1970:3847:e000:e8bd:ca0f:c232:9f10])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb3043fe7sm141571385a.43.2026.12.15.07.47.43
+        for <openembedded-core@lists.openembedded.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:47:44 -0800 (PST)
+From: Trevor Gamblin <tgamblin@baylibre.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [OE-core][PATCH 1/2] gcc-target: default to the tune's -march and -mabi on RISC-V
+Date: Tue, 15 Dec 2026 10:47:41 -0500
+Message-ID: <20261215154742.1986325-1-tgamblin@baylibre.com>
+X-Mailer: git-send-email 2.56.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:46:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252910
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:47:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252911
+Content-Type: text/plain; charset="utf-8"
 
---NextPart
-Content-Type: text/plain
+For RISC-V, gcc built and installed on target systems reflects the default
+tuning ('riscv64gc') even when a different one is set. For example, set the
+following in local.conf and build core-image-minimal:
 
-Thank you for your submission. Patchtest identified one
-or more issues with the patch. Please see the log below for
-more information:
+|DEFAULTTUNE = "rva23u64"
+|IMAGE_INSTALL:append = " gcc"
 
+Then:
+
+|root@qemuriscv64:~# riscv64-oe-linux-gcc -Q --help=target | grep -E '^ +-m(arch|abi)='
+|  -mabi=                                lp64d
+|  -march=                               rv64imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd
+|  -march=help                           [disabled]
+
+gcc-target.inc already sets --with-arch or --with-cpu for ARM, ARC and x86-64,
+but not RISC-V. Pass TUNE_RISCV_MARCH and TUNE_RISCV_ABI, which TUNE_CCARGS is
+built from, as --with-arch and --with-abi. gcc's configure accepts any -march
+string starting with rv32 or rv64, as the tune's are, and canonicalizes it with
+config/riscv/arch-canonicalize.
+
+With the change, '-mabi' and '-march' show:
+
+|root@qemuriscv64:~# riscv64-oe-linux-gcc -Q --help=target | grep -E '^ +-m(arch|abi)='
+|  -mabi=                                lp64d
+|  -march=                               rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zmmul_za64rs_zaamo_zalrsc_zawrs_zfa_zfhmin_zca_zcb_zcd_z
+|cmop_zba_zbb_zbs_zkt_zvbb_zve32f_zve32x_zve64d_zve64f_zve64x_
+|  -march=help                           [disabled]
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
 ---
-Testing patch /home/patchtest/share/mboxes/opkg-arch-config-provide-LIC_FILES_CHECKSUM.patch
+ meta/recipes-devtools/gcc/gcc-target.inc | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-FAIL: test lic files chksum modified not mentioned: LIC_FILES_CHKSUM changed without "License-Update:" tag and description in commit message (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
+diff --git a/meta/recipes-devtools/gcc/gcc-target.inc b/meta/recipes-devtools/gcc/gcc-target.inc
+index 40e026f59e..c15e8727d2 100644
+--- a/meta/recipes-devtools/gcc/gcc-target.inc
++++ b/meta/recipes-devtools/gcc/gcc-target.inc
+@@ -19,6 +19,10 @@ EXTRA_OECONF:append:armv7a:class-target = " --with-arch=armv7-a${ARMFPARCHEXT}"
+ EXTRA_OECONF:append:armv7ve:class-target = " --with-arch=armv7ve${ARMFPARCHEXT}"
+ EXTRA_OECONF:append:arc:class-target = " --with-cpu=${TUNE_PKGARCH}"
+ EXTRA_OECONF:append:x86-64:class-target = " ${@get_gcc_x86_64_arch_setting(bb, d)}"
++# On RISC-V, the ABI also depends on the tune: the no-float tunes use
++# ilp32/lp64, which gcc's default (ilp32d/lp64d) doesn't match
++EXTRA_OECONF:append:riscv32:class-target = " --with-arch=${TUNE_RISCV_MARCH} --with-abi=${TUNE_RISCV_ABI}"
++EXTRA_OECONF:append:riscv64:class-target = " --with-arch=${TUNE_RISCV_MARCH} --with-abi=${TUNE_RISCV_ABI}"
+ 
+ # libcc1 requres gcc_cv_objdump when cross build, but gcc_cv_objdump is
+ # set in subdir gcc, so subdir libcc1 can't use it, export it here to
+-- 
+2.56.1
 
-PASS: pretest src uri left files (test_metadata.TestMetadata.pretest_src_uri_left_files)
-PASS: test CVE check ignore (test_metadata.TestMetadata.test_cve_check_ignore)
-PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
-PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
-PASS: test author valid (test_mbox.TestMbox.test_author_valid)
-PASS: test commit message presence (test_mbox.TestMbox.test_commit_message_presence)
-PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
-PASS: test max line length (test_metadata.TestMetadata.test_max_line_length)
-PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
-PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
-PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
-PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
-PASS: test src uri left files (test_metadata.TestMetadata.test_src_uri_left_files)
-PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
-
-SKIP: pretest pylint: No python related patches, skipping test (test_python_pylint.PyLint.pretest_pylint)
-SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
-SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
-SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
-SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
-SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
-SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
-SKIP: test pylint: No python related patches, skipping test (test_python_pylint.PyLint.test_pylint)
-SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
-SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
-
----
-
-Please address the issues identified and
-submit a new revision of the patch, or alternatively, reply to this
-email with an explanation of why the patch should be accepted. If you
-believe these results are due to an error in patchtest, please submit a
-bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
-under 'Yocto Project Subprojects'). For more information on specific
-failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
-you!
-
---NextPart
-
-
---NextPart--
