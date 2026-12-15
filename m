@@ -1,193 +1,254 @@
-Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.98862.1797337487303276655
+Received: from naesa03.arrow.com (naesa03.arrow.com [216.150.161.23])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.98727.1797337654020156255
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 04:24:48 -0800
+ Tue, 15 Dec 2026 04:27:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@arm.com header.s=selector1 header.b=nYPsrAN+;
- dkim=pass header.i=@arm.com header.s=selector1 header.b=nYPsrAN+;
- spf=pass (domain: arm.com, ip: 40.107.130.52, mailfrom: ross.burton@arm.com)
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=TDqkdnCplZbHudgfFE3Fkl+6CN5KpwUPV6hILWhl8UTyvmtDN0kZO5SVobh5ayzRlDd/hb5BHG1Xlek/8YuFPdGnPxSKYaANKdrL/TkdzsVpQGpnzbCsrOs1ZIqjQc4aiRIR5PWf0RmAdMFFQBWG99QIp5BAgbeZswatytmivt04FvnnBQjJINUjYW3QRWFHMKNUZXKMwYz7zaD8kALHHTvS5GxW/11557p+JoXo/RRdHcfIsYw4DYQSKk7pHgIk64IJAjrj7f/bkGnLZL4F5wSJ5ejqXFPgyT6/5g8vLoMPLmZ9f55XSfDAc590TW51PL2sfeXtipMEYcTReCZ8pg==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7UE0Tn/2m9uyu5xdUVcmT1GTbuS/YsMyrJvhANTBhC0=;
- b=vTSAmOwhS/1oru1wm9/aZjolmA2aGlk8zyirx5NWZlbTCyM3AuXiLg/5wXy2o55XAW4uV3x8Ha4qaE3LJkGn9tPY6fJgVH1qw/0l+VfXKCqfCK7zdG8JBu5vxy5ENMi3GWCneQa3StEDNjCrwi/QIM0+c4KQ0vkJFCZoRinmCWRzqICj9GoQNwZ8rox2QkNRoDKxwWSYZDAMG7hq40xp6CjmhXcNc1Vtc3nTGrvKhdj4J0L6rTIGAc43fg/V5DPm4mhZ386Wc1IqyTXdHJSa1gbnj5s75eKaVizOleHoiTUeLWm7dLfAevHlpouZWHharowh4aU4l9Y36/5ijd1gUA==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=linuxfoundation.org smtp.mailfrom=arm.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
- dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7UE0Tn/2m9uyu5xdUVcmT1GTbuS/YsMyrJvhANTBhC0=;
- b=nYPsrAN+EgZ7GYGcXhgTXpe1/kaTLJZzmsXjrnjLxxgCOaV0nrE2+f4DI2uGBdXRtxkADN22XimundBMhNAb8uoq6Pumr8Qu78Bfow8HD/qqyUh9t9AgI0rx/NerpUdrwLVRBR3Wl8qzJWWIrCWRQZf6/hefcWpKtoueqIgMtEU=
-Received: from DB9PR05CA0029.eurprd05.prod.outlook.com (2603:10a6:10:1da::34)
- by PAXPR08MB6430.eurprd08.prod.outlook.com (2603:10a6:102:156::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 12:24:39 +0000
-Received: from DU2PEPF00028D0B.eurprd03.prod.outlook.com
- (2603:10a6:10:1da:cafe::19) by DB9PR05CA0029.outlook.office365.com
- (2603:10a6:10:1da::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 15
- Dec 2026 12:24:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- DU2PEPF00028D0B.mail.protection.outlook.com (10.167.242.171) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.6
- via Frontend Transport; Tue, 15 Dec 2026 12:24:39 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xAKkW+HptEZPTE9HiIN5RsPEt+yc1fvfF8FNjbRqKkVVI9nFw/iG1WREwGkLOWzFwclcrbPx+fQzcF0UXOb408OcLw/G2DsXvOz7/iLKBuBab7GQmH7Eh3IVYnavp/EDpd7/8GqyTrhDTX3D7rA7jFHMtroqsHJliLaYS9TRE7Hbw9/dAhpGvI+/oXfSx8C5aQim0IZKGS2rj1EgU6zomx/aoQLIqg5akcUItLsbN/LeiAyGJWQKEoiqZClgXeJWY1hw/le4mu4l3UVeLYzFg2YZo9qpD3cXhiaJkH3QGYxn47naI2Ad5802ePnXy4gy2Y6CRz1zWq9jFY6gIIluBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7UE0Tn/2m9uyu5xdUVcmT1GTbuS/YsMyrJvhANTBhC0=;
- b=W0Nr9apTbi85giFI5RlqNJtEZjBXVIBMidgZkm1MH2rhvb3WOOyYZ31wreEJz4teXUGwn2DGKKLLmnEFEHYC85rTGksiai2t4JCVAnkn+pSLyNV/55sFiDngBIE79oiTFFVExPJ8Spf7rNt2kOarQ2nM1hxDdSse5STYmoHUm90kixpW9EBTp/11Ewqxbnr/ux0atq224mKdKzuFTDsGnaXjJHD958ITIwZ1QeQGKVA26j8rLEii6ApESvFRdvc/uXbEldftiKWyLMPeoPuNjMwQ0gaHcy48Hk35qN6/B9WuKUoy9uGgAThxVVwUXIQz7RIbeVhcts/A95tm5aZyIA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7UE0Tn/2m9uyu5xdUVcmT1GTbuS/YsMyrJvhANTBhC0=;
- b=nYPsrAN+EgZ7GYGcXhgTXpe1/kaTLJZzmsXjrnjLxxgCOaV0nrE2+f4DI2uGBdXRtxkADN22XimundBMhNAb8uoq6Pumr8Qu78Bfow8HD/qqyUh9t9AgI0rx/NerpUdrwLVRBR3Wl8qzJWWIrCWRQZf6/hefcWpKtoueqIgMtEU=
-Received: from AS8PR08MB9410.eurprd08.prod.outlook.com (2603:10a6:20b:5a9::13)
- by DB8PR08MB5323.eurprd08.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 12:24:06 +0000
-Received: from AS8PR08MB9410.eurprd08.prod.outlook.com
- ([fe80::1f2c:bae7:a4d3:fefb]) by AS8PR08MB9410.eurprd08.prod.outlook.com
- ([fe80::1f2c:bae7:a4d3:fefb%5]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 12:24:06 +0000
-From: Ross Burton <Ross.Burton@arm.com>
-To: Richard Purdie <richard.purdie@linuxfoundation.org>
-CC: bitbake-devel <bitbake-devel@lists.openembedded.org>, openembedded-core
-	<openembedded-core@lists.openembedded.org>, openembedded-architecture
-	<openembedded-architecture@lists.openembedded.org>
-Subject: Re: [Openembedded-architecture] [bitbake-devel] Boolean values
- changes merged
-Thread-Topic: [Openembedded-architecture] [bitbake-devel] Boolean values
- changes merged
-Thread-Index: AQHdjI41gTiGvTWmcUiD5FvrXcp/57deBTGA
-Date: Tue, 15 Dec 2026 12:24:06 +0000
-Message-ID: <1F82DDD2-1D01-490F-9183-923242D8C6A6@arm.com>
-References: <18F1420D6258DCE6.537320@lists.openembedded.org>
- <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
-In-Reply-To: <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-mailer: Apple Mail (2.3901.200.71.1.16)
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic: AS8PR08MB9410:EE_|DB8PR08MB5323:EE_|DU2PEPF00028D0B:EE_|PAXPR08MB6430:EE_
-client-request-id: fe559f9f-7531-4495-a703-aa78acd58846
-request-id: 3e94efc4-6caa-4223-1572-08df5aa64ffa
-X-MS-Office365-Filtering-Correlation-Id: cb08b54a-c26d-485f-ac7b-08df5aa663b3
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|22082099003|18002099003|38070700021|10067099003|261021121427099003|261022115727099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261102130727099003|261028144727099003|261102123227099003|6133799003|4143699003|56012099006|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info-Original: Qcu2/hL1rsTbBr9bHfrEHyl9SpvoHGBXCNEP0DvBFCyAmeFDekvQamf6n4+qeVvCvGQRHgNwPYPq1haUM+hPnVbSy3CR3EUc64FLviMsGihC5Pvj2Rzhe0vHmmxCbOUo2xcGf+fLOLPSgHRaibqOk0ixO+uRt9e+dTTdzYrODp6qr4ACtGrOoG+HKoHJo8/dUoRdIte3l84js9lEsowUvk/alCEzok9isbbLKs9b+QLz+nSK7UFtGQjHW5BxOcjPviuouFRsCNwwNtubTkozttSRN+rdK7EOO6QHRuXzp/HwKG1JuYeX7zAw+bEAgw1Z6G6fre72IjuAPTZ1NLrLFJSgB09mvINCw6h/wIxiwelNdmbJJDYWwm49mKc6MHBG7QtUgrUihtP8gkDUljrWr7cIbWOtyLdYeaszSBoUHO4BFTclOksc7AperF5Wz5QEmH3Bih+bqZ/5acIqBSaR9Sq0Ml28KZayIP5dhvl0TKdCaE2ndIdwExui46ZwmnR1Xy0ixjtnGy1hbgoUtQUqgy1TYvNpKF9Hh1X7Oh4zeXCSqWE4sldb5ErC8PPztXddmNmAJb8RG3V4gpznl/P3q7oRo7yQRVxMJD4wUBA9zsg5UpLMLzsxD9mDH6XCpEQ7pBv5jTUSnSlAxZSaW84Oi3pImvQBjhMi70FR4oeESriB1hkAfTmRcIxrpMJt3WcTgbDGZ4Oo8Dpl5IGIYJH+sCpQSemPEscLdpegew3lI+E=
-X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(22082099003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261022115727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261102130727099003)(261028144727099003)(261102123227099003)(6133799003)(4143699003)(56012099006)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <2F8D9890D0846840A4D2A2D698770CF2@eurprd08.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@einfochips.com header.s=NAESA-Selector1 header.b=k3yp3UwA;
+ spf=pass (domain: einfochips.com, ip: 216.150.161.23, mailfrom: parth.kansara@einfochips.com)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=einfochips.com; i=@einfochips.com; l=8751; q=dns/txt;
+  s=NAESA-Selector1; t=1797337654; x=1828873654;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=QrXeIdWiZmyyIwdtwDt9YsOMTvfDSsWTzJ+S2islCPk=;
+  b=k3yp3UwAqU9pBeT1mWAK5fUfO6mIhSpNYuON+VrON72jpR42bSHMLNBT
+   qo4qMLBJx1BQ50WJi4kTeFuAUR8yzW9VKdZ3JvtuGn8YJM0U98mOS5xtv
+   rRYZ0XiwfeV6vYoWlWPNXtGMu24ZSKp9/wSaZTJphYd2DInC6Xi1k953d
+   uTrEwjhJlrtJyNV1+zfEtJ+AgJ0pIcrNDBK+luyqym2MNaLvp0QmgjKOr
+   i7Qvhq7S2fWmdseoacNCX4gHlJUgDsqSsPQsooAyo3w2x9CUXUbldiYZc
+   XZeupQ/LzhLIduhjWJoI3UTx2zKQnyi+UhU32qTMxbXQWtDHzjaxG27ms
+   Q==;
+X-CSE-ConnectionGUID: GHfI7XP+RcSH/b85E1eGFA==
+X-CSE-MsgGUID: pbJ2IBDyQ4m5+ULRfJ8QFQ==
+X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
+   d="scan'208";a="130481263"
+Received: from unknown (HELO AHMCPU2478.ap.corp.arrow.com) ([10.126.18.101])
+  by naesa03out.arrow.com with ESMTP; 15 Dec 2026 05:27:32 -0700
+From: Parth Kansara <parth.kansara@einfochips.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH] screen: Fix for CVE-2026-71409 CVE-2026-71410 CVE-2026-71411
+Date: Tue, 15 Dec 2026 17:57:26 +0530
+Message-ID: <20261215122731.3016487-1-parth.kansara@einfochips.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: g4nOrCeKymXpHdi3J+CFEHluSSvDchMUqgvZhf1ny/O9txMthIDOINH1n3JwE25f5MlNnYIz9wp0suFr1T2IhY8ytqceOBaEcBJynbAh3bO/O7W6rLLTPcTfzHHa+QGAcZRdrzyK1fdc5Nh578RiMwV/FVUgXWouZRxVYu3DjCUG58YjU7AHOP8OAMquhnaIW6qZenCxxzQjlOJfdsaU6jewmEg9YLIUwxuC3Wt3aVe9g1ett+Qv64F//ornBxqEOQ2tfmtEeWmMa6OXTF2oREFA7Ws96DzljWbcKh881HuKbFKfXRtqaqmWAFCzjWtZih0548H+qaKtzuOHcU6qGg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR08MB5323
-Return-Path: Ross.Burton@arm.com
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: DU2PEPF00028D0B.eurprd03.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: 3e94efc4-6caa-4223-1572-08df5aa64ffa
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|82310400026|35042699022|36860700016|14060799003|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|6133799003|18002099003|22082099003|261102123227099003|261028144727099003|261022075727099003|261026140227099003|261026121527099003|261102130727099003|261022105027099003|261022115727099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: TY9w141mbpWb0ERoZYz1wpvy0pDjj/sKwgFU5XvtQ+bcNHoPRefoRBPnog/pBRMAyNWB98FXf6TAAaReecj166QdkJUPM7oestSIRsW+/hdSYgELKee6N5tZErFT1Wy5FNtJQnJEa1Rrw69+lIXc3KUg4uy3fXjij6OciOnO0ilrAbe6bHPXN5g5ThJIKFj60JNR7TzqVv6esvms80wm+1DyH4hQRczTK0gZrpplwO4aoiaX4rL+BWOHX69bV4k1jpszkE7NLFSsUogdBdsOWAMvgCBOtgWtGBGqWzvQ2rVBDTldVRNzoKPIYqUni4h0HZaIZEVs1SH0INBktPjhXzJyU1DGti+btonTPU+mybuVVFxRYPnGK/VgMt/u23ZaMTXLd/pbnrtKagqsSFFxW7jr/bS98RspI2WmoWrDFiezkoeqGyJ70o8oUMO138W0QsWDVx2tf8iuMeM6T4bo7k8kuoEgiZszAF/yXGo+OWkq9mW0d4xSQ0hcX8qCqyGaHZZC0loJrrC6MCfK0uOxR50YcKGAT4YILmPyEnv+KJMph47Ui4TJn6DT2BVZ7eVEaF5h00ochDdkiRg+pcAld3ky42ehJqPooHG7P06wwxqVfmlx4ua7MzhgkUrn/CtrMQz6DHzlCVIj35LJmaLrmJDfH09EgwVFam5TomkJ+S2ZsQg11/TPH62gi3KN5tdlieijOvKraGTrHJCe4jGnbw==
-X-Forefront-Antispam-Report: CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(35042699022)(36860700016)(14060799003)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261022075727099003)(261026140227099003)(261026121527099003)(261102130727099003)(261022105027099003)(261022115727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: /JhaTMfXR6IB4qKF7NOmFduYDCi3Q392NozQ4Xr5ARTs7xI+wCwMt959oGOAhmkf5G+ZM3Qf9w0cDvW6XsOjmg4w4ZkEaR1C/3T6q16B5Xfi8sl477ksgUhBbuwbnj45XWf7xSNkj/W3vEdr1t7QaZC9V9Wb15ByHgmzHmLnr9aeYTCVQEgIl36Gs66M0Rh76zx1Bgb8G7MUy8KY5vtjo6IclyjIhETWuZqhD7cBnZSnJ/iSFEpfAo3MUmm0D6khl6sV9E6UDkL0HAqplZHme9cOGH+7fMlJdUJKPO6SuYKD0TW2fuzqG/x5aGThlDWPtJv5c4xdIQtMaZ9gYE4wdfqJyyBMWXIBYAI1Gldzgp6mfBTUxyddeOB6zUM6A/zOtSn8U/59sPKJZNncLqjApnT28YqwDU7z5SxUeWOtQ5gQXDR38mwUhtLqWSo+2ukf
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 12:24:39.2671
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: cb08b54a-c26d-485f-ac7b-08df5aa663b3
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028D0B.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR08MB6430
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:24:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252880
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:27:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252881
+Content-Type: text/plain; charset="utf-8"
 
-On 15 Dec 2026, at 12:16, Richard Purdie via openembedded-architecture <ric=
-hard.purdie=3Dlinuxfoundation.org@lists.openembedded.org> wrote:
->=20
-> CCACHE_DISABLE, CLEANBROKEN, DEBUG_BUILD
-> INHIBIT_DEFAULT_DEPS, INHIBIT_PACKAGE_DEBUG_SPLIT,
-> INHIBIT_SYSROOT_STRIP
-> SSTATE_SKIP_CREATION, SSTATE_VERIFY_SIG
-> LICENSE_CREATE_PACKAGE, NPM_INSTALL_DEV, SBOM_CVE_CHECK_SHOW_WARNINGS
-> UPSTREAM_CHECK_COMMITS, UPSTREAM_VERSION_UNKNOWN
+Pick the patch from [1], [2], and [3] , also referenced in the NVD report [4], [5] and [6].
 
-Sadly, UPSTREAM_CHECK_COMMITS and UPSTREAM_VERSION_UNKNOWN are not in fact =
-changed in master, unless you have local changes.
+[1] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=screen-v5&id=15a1481ad85309835c466a49f99a55537a78d596
+[2] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=screen-v5&id=21aef43ea720b5c810b913830e3add075e517dbb
+[3] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=screen-v5&id=3dea5ff20c58ad497062d094b6a9b80a7535a7db
+[4] https://nvd.nist.gov/vuln/detail/cve-2026-71409
+[5] https://nvd.nist.gov/vuln/detail/cve-2026-71410
+[6] https://nvd.nist.gov/vuln/detail/cve-2026-71411
 
-A hand-curated list of variables and flags that were changed as of current =
-master:
+Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+---
+ .../screen/screen/CVE-2026-71409.patch        | 44 +++++++++++++
+ ...-71409_CVE-2026-71410_CVE-2026-71411.patch | 65 +++++++++++++++++++
+ .../CVE-2026-71410_CVE-2026-71411.patch       | 51 +++++++++++++++
+ meta/recipes-extended/screen/screen_5.0.1.bb  |  3 +
+ 4 files changed, 163 insertions(+)
+ create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-71409.patch
+ create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch
+ create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-71410_CVE-2026-71411.patch
 
-[export]
-[fakeroot]
-[func]
-[network]
-[nodeprrecs]
-[noexec]
-[nostamp]
-[python]
-[quieterrors]
-[task]
-[unexport]
-ARCHIVER_MODE[diff]
-ARCHIVER_MODE[dumpdata]
-ARCHIVER_MODE[recipe]
-BB_GENERATE_MIRROR_TARBALLS
-BB_GENERATE_SHALLOW_TARBALLS
-BB_LOG_HOST_STAT_ON_FAILURE
-BB_LOG_HOST_STAT_ON_INTERVAL
-CCACHE_DISABLE
-DEBUG_BUILD
-ENABLE_WIDEC
-EXEWRAPPER_ENABLED
-FIT_KERNEL_SIGN_ENABLE
-FIT_SIGN_INDIVIDUAL
-GI_DATA_ENABLED
-GIDOCGEN_ENABLED
-GTKDOC_ENABLED
-INHIBIT_SYSROOT_STRIP
-INITRAMFS_IMAGE_BUNDLE
-KCONFIG_CONFIG_ENABLE_MENUCONFIG
-KERNEL_DEBUG
-KERNEL_DTBVENDORED
-LICENSE_CREATE_PACKAGE
-NPM_INSTALL_DEV
-OVERLAYFS_ETC_CREATE_MOUNT_DIRS
-OVERLAYFS_ETC_EXPOSE_LOWER
-OVERLAYFS_ETC_USE_ORIG_INIT_NAME
-PTEST_EXPECT_FAILURE
-QEMU_USE_KVM
-SBOM_CVE_CHECK_SHOW_WARNINGS
-SKIP_LDCONFIG_POSTINST_FRAGMENT
-SSTATE_VERIFY_SIG
-TESTIMAGE_AUTO
-UBOOT_INITIAL_ENV_BINARY
-UBOOT_INITIAL_ENV_BINARY_REDUND
-UBOOT_SIGN_ENABLE
+diff --git a/meta/recipes-extended/screen/screen/CVE-2026-71409.patch b/meta/recipes-extended/screen/screen/CVE-2026-71409.patch
+new file mode 100644
+index 0000000000..3a71724bc1
+--- /dev/null
++++ b/meta/recipes-extended/screen/screen/CVE-2026-71409.patch
+@@ -0,0 +1,44 @@
++From 04ad6e62f7ae136b983d06237bc7af613b82fd31 Mon Sep 17 00:00:00 2001
++From: Alexander Naumov <alexander_naumov@opensuse.org>
++Date: Mon, 21 Sep 2026 22:27:13 +0200
++Subject: [PATCH] add SocketPath size check
++
++(cherry picked from commit 15a1481ad85309835c466a49f99a55537a78d596)
++
++CVE: CVE-2026-71409 CVE-2026-71410 CVE-2026-71411
++Upstream-Status: Backport [https://code.videolan.org/videolan/vlc/-/commit/15a1481ad85309835c466a49f99a55537a78d596]
++
++Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
++---
++ socket.c | 9 +++++++--
++ 1 file changed, 7 insertions(+), 2 deletions(-)
++
++diff --git a/socket.c b/socket.c
++index 94508a7..c3cfe07 100644
++--- a/socket.c
+++++ b/socket.c
++@@ -444,14 +444,19 @@ void SendCreateMsg(char *sty, struct NewWindow *nwin)
++ 	int s;
++ 	Message m;
++ 	char *p;
++-	size_t len, n;
+++	size_t len, n, used;
++ 	char **av;
++ 
++ 	if (strlen(sty) > FILENAME_MAX)
++ 		sty[FILENAME_MAX] = 0;
++ 	if (strlen(sty) > 2 * MAXSTR - 1)
++ 		sty[2 * MAXSTR - 1] = 0;
++-	sprintf(SocketPath + strlen(SocketPath), "/%s", sty);
+++
+++	used = strlen(SocketPath);
+++	if (used + 1 + strlen(sty) >= sizeof(SocketPath))
+++	    Panic(0, "Socket path too long.");
+++	snprintf(SocketPath + used, sizeof(SocketPath) - used, "/%s", sty);
+++
++ 	if ((s = MakeClientSocket(1)) == -1)
++ 		exit(1);
++ 	memset((char *)&m, 0, sizeof(Message));
++-- 
++2.43.0
++
+diff --git a/meta/recipes-extended/screen/screen/CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch b/meta/recipes-extended/screen/screen/CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch
+new file mode 100644
+index 0000000000..9388a5951a
+--- /dev/null
++++ b/meta/recipes-extended/screen/screen/CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch
+@@ -0,0 +1,65 @@
++From 800bccfb805adb4caa93b61a1a8c6bd0c880d0f4 Mon Sep 17 00:00:00 2001
++From: Alexander Naumov <alexander_naumov@opensuse.org>
++Date: Sun, 28 Jun 2026 13:53:36 +0200
++Subject: [PATCH] =?UTF-8?q?fix=20buffer=20overflow=20=E2=80=94=20SendCmdMe?=
++ =?UTF-8?q?ssage()?=
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++When a user invokes screen with the -Q flag (query mode)
++and the STY environment variable is set,
++the function appends "/{sty}" to the global SocketPath
++buffer using a plain sprintf() without first verifying
++that the resulting string fits within the buffer's bounds.
++
++Thanks for reporting to Michał Majchrowicz <mmajchrowicz@afine.com>
++
++Signed-off-by: Alexander Naumov <alexander_naumov@opensuse.org>
++(cherry picked from commit 21aef43ea720b5c810b913830e3add075e517dbb)
++
++CVE: CVE-2026-71409
++Upstream-Status: Backport [https://code.videolan.org/videolan/vlc/-/commit/21aef43ea720b5c810b913830e3add075e517dbb]
++
++Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
++---
++ attacher.c | 7 ++++++-
++ socket.c   | 4 +++-
++ 2 files changed, 9 insertions(+), 2 deletions(-)
++
++diff --git a/attacher.c b/attacher.c
++index f2b60f0..5372fb7 100644
++--- a/attacher.c
+++++ b/attacher.c
++@@ -431,7 +431,12 @@ void SendCmdMessage(char *sty, char *match, char **av, int query)
++ 			sty[FILENAME_MAX] = 0;
++ 		if (strlen(sty) > 2 * MAXSTR - 1)
++ 			sty[2 * MAXSTR - 1] = 0;
++-		sprintf(SocketPath + strlen(SocketPath), "/%s", sty);
+++
+++        size_t used = strlen(SocketPath);
+++        if (used + 1 + strlen(sty) >= sizeof(SocketPath))
+++            Panic(0, "Socket path too long.");
+++        snprintf(SocketPath + used, sizeof(SocketPath) - used, "/%s", sty);
+++
++ 		if ((s = MakeClientSocket(1)) == -1)
++ 			exit(1);
++ 	}
++diff --git a/socket.c b/socket.c
++index c3cfe07..5f298e9 100644
++--- a/socket.c
+++++ b/socket.c
++@@ -193,7 +193,9 @@ int FindSocket(int *fdp, int *nfoundp, int *notherp, char *match)
++ 			} else
++ 				cmatch = (*(n + matchlen) == 0);
++ 		}
++-		sprintf(SocketPath + sdirlen, "/%s", name);
+++        if (sdirlen + 1 + strlen(name) >= sizeof(SocketPath))
+++            continue;   /* skip entry — path would be too long */
+++        snprintf(SocketPath + sdirlen, sizeof(SocketPath) - sdirlen, "/%s", name);
++ 
++ 		errno = 0;
++ 		if (stat(SocketPath, &st)) {
++-- 
++2.43.0
++
+diff --git a/meta/recipes-extended/screen/screen/CVE-2026-71410_CVE-2026-71411.patch b/meta/recipes-extended/screen/screen/CVE-2026-71410_CVE-2026-71411.patch
+new file mode 100644
+index 0000000000..bf3d382d8e
+--- /dev/null
++++ b/meta/recipes-extended/screen/screen/CVE-2026-71410_CVE-2026-71411.patch
+@@ -0,0 +1,51 @@
++From 9d4513c567bd51d58652c07c2c1b6de3ae3467ad Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Micha=C5=82=20Majchrowicz?= <mmajchrowicz@afine.com>
++Date: Sun, 28 Jun 2026 14:22:50 +0200
++Subject: [PATCH] TOCTOU + chown-follows-symlink in socket directory creation
++
++Replace the access()+mkdir()+chown() sequence in screen.c
++with a pattern that eliminates the TOCTOU race and uses
++lchown() to prevent symlink following.
++
++Changes:
++  - Remove access(SocketPath, F_OK): mkdir() itself is the atomic
++    test-and-create; no separate existence check is needed.
++  - Replace chown() with lchown(): lchown() does not follow symlinks,
++    so a symlink placed at SocketPath between access() and chown() can
++    no longer redirect ownership to an arbitrary target.
++  - Only call lchown() when mkdir() succeeds (returns 0): this guarantees
++    we are chowning a directory we just created, not one that already
++    existed or a symlink that was raced in.
++  - Retain Panic() on errno != EEXIST to preserve existing error handling.
++(cherry picked from commit 3dea5ff20c58ad497062d094b6a9b80a7535a7db)
++
++CVE: CVE-2026-71410 CVE-2026-71411
++Upstream-Status: Backport [https://code.videolan.org/videolan/vlc/-/commit/3dea5ff20c58ad497062d094b6a9b80a7535a7db]
++
++Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
++---
++ screen.c | 8 ++++----
++ 1 file changed, 4 insertions(+), 4 deletions(-)
++
++diff --git a/screen.c b/screen.c
++index bc6cc3e..a79463c 100644
++--- a/screen.c
+++++ b/screen.c
++@@ -852,10 +852,10 @@ int main(int argc, char **argv)
++ 					Panic(0, "Directory '%s' must have mode %03o.", SocketDir, n);
++ 			}
++ 			sprintf(SocketPath, "%s/S-%s", SocketDir, LoginName);
++-			if (access(SocketPath, F_OK)) {
++-				if (mkdir(SocketPath, 0700) == -1 && errno != EEXIST)
++-					Panic(errno, "Cannot make directory '%s'", SocketPath);
++-				(void)chown(SocketPath, real_uid, real_gid);
+++			if (mkdir(SocketPath, 0700) == 0) {
+++				(void)lchown(SocketPath, real_uid, real_gid);
+++			} else if (errno != EEXIST) {
+++				Panic(errno, "Cannot make directory '%s'", SocketPath);
++ 			}
++ 		}
++ #endif
++-- 
++2.43.0
++
+diff --git a/meta/recipes-extended/screen/screen_5.0.1.bb b/meta/recipes-extended/screen/screen_5.0.1.bb
+index 0155ece374..2d4e72e39c 100644
+--- a/meta/recipes-extended/screen/screen_5.0.1.bb
++++ b/meta/recipes-extended/screen/screen_5.0.1.bb
+@@ -18,6 +18,9 @@ RDEPENDS:${PN} = "base-files"
+ 
+ SRC_URI = "${GNU_MIRROR}/screen/screen-${PV}.tar.gz \
+            ${@bb.utils.contains('DISTRO_FEATURES', 'pam', 'file://screen.pam', '', d)} \
++           file://CVE-2026-71409_CVE-2026-71410_CVE-2026-71411.patch \
++           file://CVE-2026-71409.patch \
++           file://CVE-2026-71410_CVE-2026-71411.patch \
+            "
+ 
+ SRC_URI[sha256sum] = "2dae36f4db379ffcd14b691596ba6ec18ac3a9e22bc47ac239789ab58409869d"
+-- 
+2.43.0
 
-Ross=
