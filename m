@@ -1,129 +1,201 @@
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1542.1797378007830608510
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1546.1797378010886641164
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:40:08 -0800
+ Tue, 15 Dec 2026 15:40:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=j0OeRjp3;
- spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492690dd5daso1073467f8f.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:07 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=Lw7AbK2Y;
+ spf=pass (domain: smile.fr, ip: 209.85.128.47, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so9773645e9.3
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797378006; x=1797982806; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797378009; x=1797982809; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=es0O+4jf/WYqL/PYtNlTs8RnAYyBCSDXeS24tPZZd2E=;
-        b=j0OeRjp39kGpCW6CEZMcoNOkgnEZ6nVBb14Rvl968uarDYc0croy0IlRxlZgde8ukL
-         eOu8/fmxsqc7Kro9UDbN28wQi9i0mgB6+Ru7loLNhl2mikzl/9v6dR1d7vbr8LlxrGGc
-         iNQNDAWPLX4Polo2Bsxh/KV99/ktHjjgujc4plpK4waFxjkO9PRhm8gVCSMVSboLK8hc
-         8KGL0MN4tYARJRPf1LRJNwza05LaeZeiSKMztu3Bx3LssOXl0jbldv/GHp1kROMkXD0/
-         i37+vbL/uKSEPuE5/n4aLI2zJYxXozWKqjtmXIgaPkLtlPMETjbnLSgvnwl10zrOxCsE
-         PcoQ==
+        bh=a5ldPUrSflke1//YmYghFUk8mtHB7/fQnjwOEJvoptk=;
+        b=Lw7AbK2YWRMyEQqcFlxEcOm6hYSi7deTuMmfBHAq9ufA1oPILCIGQi5c/BKHadQ+aK
+         GhnWj8gDpyWzA57X3iX5mdht+lbEhjasouPbPOI+gDuNFv4wDSUxakc2H9rbxbRmBhxM
+         IU9AOs4yI36FSTl0od8x6QTEdqIxzy9qOslg2DhXOgWCijzinEf0IdhIZ+NOFL1CZz9b
+         Nd9ARotyolcXYZ5LPpaFMR1GQl7sIga58I/IKQfeOD5SepzOo2H7Q7pLcIvATGPqwBOA
+         uRl62F9PagwW/ShC4EKR4GsjERNkkSBYQYjg/T9KqnuzS2o+P6aQQ5cnOw+Rf/hdiLec
+         EZGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378006; x=1797982806;
+        d=1e100.net; s=20260707; t=1797378009; x=1797982809;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=es0O+4jf/WYqL/PYtNlTs8RnAYyBCSDXeS24tPZZd2E=;
-        b=cZVUWvQ0FYQ+i9tvBohzck0A64EejGVEsdbJC3MkhPEI6CpEvn9dsdaaRaPtSf68oq
-         XVrSVdeJQFOAr70j0PYo/FNTLLcvPK6kFnS1FLu77g7t8cok1OKYNWQg8w5dLhrdgNHI
-         S+ITDUHWErAzeb3rA5niEYlw/YmCS0Vfyz7YRDbPzT44ZWkK/seyPHPEK0zmNCLWDY3e
-         2VQoCgG0IciwME8Qd3Ehl5D1rzYjwVcXbzM6gzm9MFwA0NnTyoaziqxCi98lfxwPKULV
-         KhjkN+vwkDVqqt6VELbzSFqyAjEIqIWsUGZBia4YJUxMF5AhSstL/bRKJc3APORVNHGf
-         fIhA==
-X-Gm-Message-State: AB4q+uEv1YuTh1hpXvZcMxfL7lTDA03ur8/QP5Xj9x9Hbeqiwzgkbw2q
-	9Oig1i60ZB+mf5lgMxP80xPUrDVDFOjIMzYdEpf47mk9UlrgJPFJIPPpul4bMgfdyUiKXWFOSzt
-	iQb8f3Ns=
-X-Gm-Gg: AZFdTZebg+v6m8xNjsaqx9+R2+b0myF7jKpizrz2mzsu1erOM8Jt6YnVgS48HbPlt58
-	IgShHzQA16rAn3002RW/fq6vSIv5HEodryYMwZsIWQKBXtmvaCfXd7f2gXr1389W5MiauHPdwNJ
-	O1L7USBxj1w7lmNQobsoQt4gvJSHFYO4tLcZjgatEhMvd1FV0IGy8SJu2/V2/0PAId8UYaEoGE4
-	cG7DKB3NZH/IhS7llbeNvQSL/stMMUSXd99fjOgHXpGEXIv5uaBJiONS7wvLhu4k9DkclOV8qWz
-	jv6coEYZHBfmjTAoAbGoOzHY10FULSHiZziVWKgqw35UE4q4FFSTsbN2mEciDnwX744oyRemVjp
-	tQlcWp/38waG+MltykGre22mhdC8SIgr4hsaQmjeSndcb6dVm9hKtIJjp8cs+yz3r5ZfqBNhKFh
-	LhTYwO0XnxgkKQXRqm9bwEvNJ0A6vn0ty35e7+LL3T04h37nX78PU8LEKe+QvunBUsOzUSio9xE
-	lo+8+ThxeWUgH54MKWAvDSFEkxlt4T9mOxaivQBofLZLfZedw358Z8dA1yG4e91NP8wi1pJyeAa
-	LbgT2i8NXGKWTniPRJXvICsmtkMOpOhEduN0Xa0ZndfH10TaqvAlxyWMWYOnPyS6ylVbL171sQN
-	zoHUt7yn+yTtVNkRYk7vUnxkQ07q1uly44T9gdLkla6Oyk5Ts+Ko=
-X-Received: by 2002:adf:e198:0:b0:4dd:46df:f17d with SMTP id ffacd0b85a97d-4ea7efb142fmr672143f8f.40.1797378006368;
-        Tue, 15 Dec 2026 15:40:06 -0800 (PST)
+        bh=a5ldPUrSflke1//YmYghFUk8mtHB7/fQnjwOEJvoptk=;
+        b=wrnJRzjzHEogCl1PihxPhJOJepaJepUgKIdKiEKdOx+gvdEJdkSL0i032nHgyDBD0G
+         w+2w3j+Xzm1Wh49MGRk6gK6w+Uhuoi+yS/B/4YHPuFslRvIE/T48Blt0IB07Eghjmncr
+         +idiNuFjzDCyQFlurQ8/iuEd6i/swvBV+FhTkkiviJBqZJcwZy142h5XlYCWFZU/VCjY
+         eVwosQCJGkPbttxCRB0/M1k62nj+khaNSadALURFV1lMqkX7Xl7T7N6dzvPUybraGRiL
+         3wxQbzI4Wlb3JAT8JAH6cVCtNRg7EchaeNFZGHcxSfA7xEenbKcwjXI5cDXTtladLWL8
+         yEmg==
+X-Gm-Message-State: AB4q+uEzIzrJ8jLbXtyEqI3C6uoT/Ui1mWJZbBI3ZHknalofq7v7dVOI
+	tsE7M+7tHiBdBvYcK/049z7W365+xwNvPtkg+YUYcxoCovYqox43kcr88A8vyhavutuiYHlq1Le
+	CV6hy7ws=
+X-Gm-Gg: AZFdTZex11eP0o2sq9rzSmI85xxxHrYf61YTBoIvwXOsgp849nPiSB6YWlVVrt5qwDO
+	EYWKmhC34AuSXhQEYvadO2RsJuIMvdKFaWn96P3nun3/66Q7xHfOgt6mBsdvy2SEdLkepRZ78LU
+	v0lrWiPor8bZi8Jc30zc8+bLTFycFpd5/hIL8MrcjF80+DkAATKCHsq5m6lOT/weFmMRrOvIRji
+	0sUZDj9R1FTdAYIbvjvthlTh+hK2hNN06wQfYbR/7SI/BvrnpX+A2QlWPLGzhBiHEjqJDnffxdg
+	n906UjPjCYap41cgHAniGlyvLrRvBFdLLY2OeFHpfvrBZEE2Spb3oZKfFKvTfqu5MwjlGuwY7Sr
+	WBt2dXMgyC0+HdgQqq8s6MMgM96mBh9NQdHwcjNG+3wM0bhAmf7TCAWfh0WD9LXT6lSEv6N2b+A
+	li5yHwbkGZGjBCYVAUzgZiD/0OSywnj8z1dWe9OkcPdNzsbEPrjooRgdx7P8bkrQFgpU32DTcx/
+	Pqore+85y58vV89amPWLgEhbnnhaozEPQ2ZpL1/QId2lZHyDLZ3IqWKIuNmIpJx2EPf7nSgSPZ5
+	p26k8cN+lccdYYxV1AnSGshfC7c/AG/le3AKJrqsQCXQx2N/rtotLwUZk7IchDb6iWnrWGve5DK
+	7f9KcwnWZjESM5piClMlH8B5WdZRBgj5o1oYP9JzDAFWTfnw9Xw==
+X-Received: by 2002:a05:600c:4e15:b0:4bd:9166:4634 with SMTP id 5b1f17b1804b1-4bd936bc865mr9052235e9.18.1797378009151;
+        Tue, 15 Dec 2026 15:40:09 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.08
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:40:06 -0800 (PST)
+        Tue, 15 Dec 2026 15:40:08 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 58/78] pseudo: Upgrade 1.9.12+git -> 1.9.13
-Date: Wed, 16 Dec 2026 00:38:53 +0100
-Message-ID: <918386bc352aec15ede4b0c7439544a6713714eb.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 62/78] zstd: patch CVE-2026-124851
+Date: Wed, 16 Dec 2026 00:38:57 +0100
+Message-ID: <cab04bed977534125053f84a99240b61b3e93d57.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253015
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:18 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253019
 Content-Type: text/plain; charset="utf-8"
 
-From: Yoann Congal <yoann.congal@smile.fr>
+From: Peter Marko <peter.marko@siemens.com>
 
-Changelog[0]:
-* test: Skip open_tree tests when the function or syscall is unavailable
-* makewrappers: Don't generate unused _int paths with noignore_path
-* ports/linux: Don't require <linux/mount.h>
-* configure: Require GCC 5 or later
-* pseudo_client: serialize path changes across clients
-* ports: hold the path lock in create and metadata wrappers
-* ports: check created files under the path lock before recording them
-* test-parallel-ops: Add a parallel create/rename/link/chmod test
-* README.security: Add information specific to file/process security
-* AGENTS.md: Add to assist future developers
-* Declare 1.9.13 version
+Pick patch per https://security-tracker.debian.org/tracker/CVE-2026-124851
 
-[0]: https://git.yoctoproject.org/pseudo/log/?qt=range&q=e627b0dcb639f387db935fae1f9b93b30cded5e1..pseudo-1.9.13
-
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch | 4 ++--
- meta/recipes-devtools/pseudo/pseudo_git.bb                   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../zstd/zstd/CVE-2026-124851.patch           | 98 +++++++++++++++++++
+ meta/recipes-extended/zstd/zstd_1.5.7.bb      |  5 +-
+ 2 files changed, 102 insertions(+), 1 deletion(-)
+ create mode 100644 meta/recipes-extended/zstd/zstd/CVE-2026-124851.patch
 
-diff --git a/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch b/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-index f42b32b8d9e..1540ac78e1a 100644
---- a/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-+++ b/meta/recipes-devtools/pseudo/files/older-glibc-symbols.patch
-@@ -25,7 +25,7 @@ Signed-off-by: Hongxu Jia <hongxu.jia@windriver.com>
- diff --git a/Makefile.in b/Makefile.in
- --- a/Makefile.in
- +++ b/Makefile.in
--@@ -120,7 +120,7 @@ $(PSEUDODB): pseudodb.o $(SHOBJS) $(DBOBJS) pseudo_ipc.o | $(BIN)
-+@@ -123,7 +123,7 @@ $(PSEUDODB): pseudodb.o $(SHOBJS) $(DBOBJS) pseudo_ipc.o | $(BIN)
-  libpseudo: $(LIBPSEUDO)
-  
-  $(LIBPSEUDO): $(WRAPOBJS) pseudo_client.o pseudo_client_scanf.o pseudo_ipc.o $(SHOBJS) | $(LIB)
-@@ -37,7 +37,7 @@ diff --git a/Makefile.in b/Makefile.in
- diff --git a/pseudo_wrappers.c b/pseudo_wrappers.c
- --- a/pseudo_wrappers.c
- +++ b/pseudo_wrappers.c
--@@ -100,10 +100,13 @@ static void libpseudo_atfork_child(void)
-+@@ -101,10 +101,13 @@ static void libpseudo_atfork_child(void)
-  	pseudo_mutex_holder = 0;
-  }
-  
-diff --git a/meta/recipes-devtools/pseudo/pseudo_git.bb b/meta/recipes-devtools/pseudo/pseudo_git.bb
-index 02e86799f7b..cca7c2d11fc 100644
---- a/meta/recipes-devtools/pseudo/pseudo_git.bb
-+++ b/meta/recipes-devtools/pseudo/pseudo_git.bb
-@@ -12,8 +12,8 @@ SRC_URI:append:class-nativesdk = " \
-     file://older-glibc-symbols.patch"
- SRC_URI[prebuilt.sha256sum] = "ed9f456856e9d86359f169f46a70ad7be4190d6040282b84c8d97b99072485aa"
+diff --git a/meta/recipes-extended/zstd/zstd/CVE-2026-124851.patch b/meta/recipes-extended/zstd/zstd/CVE-2026-124851.patch
+new file mode 100644
+index 00000000000..23d9c99d540
+--- /dev/null
++++ b/meta/recipes-extended/zstd/zstd/CVE-2026-124851.patch
+@@ -0,0 +1,98 @@
++From 0c9d297531a9f15a717ff24604afc0843b3b1427 Mon Sep 17 00:00:00 2001
++From: Nick Terrell <terrelln@fb.com>
++Date: Fri, 6 Nov 2026 08:53:26 -0800
++Subject: [PATCH] decompress: prevent stale literal leaks after output buffer
++ wraps
++
++After the streaming output buffer wraps, the external dictionary and
++current prefix must share the frame history window. Retaining expired
++history can allow malformed offsets to expose uninitialized bytes or
++literals from earlier decompressions on the same context.
++
++Once a full window has been decoded, limit external history to the
++portion not occupied by the current prefix. Apply this bound before
++subsequent blocks even when output remains contiguous. Also zero the
++wildcopy padding after decoder-owned literals, including both parts of a
++split literal buffer, so permitted over-reads only see initialized bytes.
++
++CVE: CVE-2026-124851
++Upstream-Status: Backport [https://github.com/meta/zstd/commit/0c9d297531a9f15a717ff24604afc0843b3b1427]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++---
++ lib/decompress/zstd_decompress_block.c | 35 ++++++++++++++++++++++++++
++ 1 file changed, 35 insertions(+)
++
++diff --git a/lib/decompress/zstd_decompress_block.c b/lib/decompress/zstd_decompress_block.c
++index 7b02e9658..6c7ef11cc 100644
++--- a/lib/decompress/zstd_decompress_block.c
+++++ b/lib/decompress/zstd_decompress_block.c
++@@ -123,6 +123,25 @@ static void ZSTD_allocateLiteralsBuffer(ZSTD_DCtx* dctx, void* const dst, const
++     }
++ }
++ 
+++/**
+++ * Zeros the bytes directly after the decompressed literals so that over-reads
+++ * only read zeros, rather than potentially uninitialized memory, or bytes from
+++ * prior decompressions.
+++ */
+++static void ZSTD_zeroLiteralsBufferPadding(ZSTD_DCtx* dctx, size_t litSize)
+++{
+++    if (dctx->litBufferLocation == ZSTD_split) {
+++        BYTE* const litBufferEnd = dctx->litBuffer + litSize - ZSTD_LITBUFFEREXTRASIZE;
+++        assert(litBufferEnd == dctx->litBufferEnd);
+++        ZSTD_memset(litBufferEnd, 0, WILDCOPY_OVERLENGTH);
+++        ZSTD_memset(dctx->litExtraBuffer + ZSTD_LITBUFFEREXTRASIZE, 0, WILDCOPY_OVERLENGTH);
+++    } else {
+++        BYTE* const litBufferEnd = dctx->litBuffer + litSize;
+++        assert(litBufferEnd == dctx->litBufferEnd);
+++        ZSTD_memset(litBufferEnd, 0, WILDCOPY_OVERLENGTH);
+++    }
+++}
+++
++ /*! ZSTD_decodeLiteralsBlock() :
++  * Where it is possible to do so without being stomped by the output during decompression, the literals block will be stored
++  * in the dstBuffer.  If there is room to do so, it will be stored in full in the excess dst space after where the current
++@@ -240,6 +259,7 @@ static size_t ZSTD_decodeLiteralsBlock(ZSTD_DCtx* dctx,
++ 
++                 RETURN_ERROR_IF(HUF_isError(hufSuccess), corruption_detected, "");
++ 
+++                ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
++                 dctx->litPtr = dctx->litBuffer;
++                 dctx->litSize = litSize;
++                 dctx->litEntropy = 1;
++@@ -283,6 +303,7 @@ static size_t ZSTD_decodeLiteralsBlock(ZSTD_DCtx* dctx,
++                     {
++                         ZSTD_memcpy(dctx->litBuffer, istart + lhSize, litSize);
++                     }
+++                    ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
++                     dctx->litPtr = dctx->litBuffer;
++                     dctx->litSize = litSize;
++                     return lhSize+litSize;
++@@ -329,6 +350,7 @@ static size_t ZSTD_decodeLiteralsBlock(ZSTD_DCtx* dctx,
++                 {
++                     ZSTD_memset(dctx->litBuffer, istart[lhSize], litSize);
++                 }
+++                ZSTD_zeroLiteralsBufferPadding(dctx, litSize);
++                 dctx->litPtr = dctx->litBuffer;
++                 dctx->litSize = litSize;
++                 return lhSize+1;
++@@ -2183,6 +2205,19 @@ void ZSTD_checkContinuity(ZSTD_DCtx* dctx, const void* dst, size_t dstSize)
++         dctx->prefixStart = dst;
++         dctx->previousDstEnd = dst;
++     }
+++    /* The external dictionary and current prefix share the frame window.
+++     * As the prefix grows after a wrap, retaining a full external window
+++     * could let corrupt offsets alias the destination and expose stale literals.
+++     * decodedSize > 0 ensures the frame header has initialized windowSize.
+++     * Only kicks in after decoding windowSize bytes because the entire dictionary is
+++     * valid as long as a single byte of the dictionary is in the window.
+++     */
+++    if (dstSize > 0 && dctx->isFrameDecompression && dctx->decodedSize > 0 && dctx->decodedSize >= dctx->fParams.windowSize) {
+++        size_t const prefixSize = (size_t)((const char*)dctx->previousDstEnd - (const char*)dctx->prefixStart);
+++        size_t const extDictSize = (size_t)((const char*)dctx->prefixStart - (const char*)dctx->virtualStart);
+++        U64 const maxExtDictSize = prefixSize < dctx->fParams.windowSize ? dctx->fParams.windowSize - prefixSize : 0;
+++        dctx->virtualStart = (const char*)dctx->prefixStart - (size_t)MIN((U64)extDictSize, maxExtDictSize);
+++    }
++ }
++ 
++ 
+diff --git a/meta/recipes-extended/zstd/zstd_1.5.7.bb b/meta/recipes-extended/zstd/zstd_1.5.7.bb
+index 0e872b95aaf..86030f8acae 100644
+--- a/meta/recipes-extended/zstd/zstd_1.5.7.bb
++++ b/meta/recipes-extended/zstd/zstd_1.5.7.bb
+@@ -10,7 +10,10 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=0822a32f7acdbe013606746641746ee8 \
+                     file://COPYING;md5=39bba7d2cf0ba1036f2a6e2be52fe3f0 \
+                     "
  
--SRCREV = "e627b0dcb639f387db935fae1f9b93b30cded5e1"
--PV = "1.9.12+git"
-+SRCREV = "26afebdaafa416eefa51553fc28d827719c5aed5"
-+PV = "1.9.13"
+-SRC_URI = "git://github.com/facebook/zstd.git;branch=release;protocol=https"
++SRC_URI = " \
++    git://github.com/facebook/zstd.git;branch=release;protocol=https \
++    file://CVE-2026-124851.patch \
++"
  
- # largefile and 64bit time_t support adds these macros via compiler flags globally
- # remove them for pseudo since pseudo intercepts some of the functions which will be
+ SRCREV = "f8745da6ff1ad1e7bab384bd1f9d742439278e99"
+ UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
