@@ -1,62 +1,62 @@
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1511.1797377988717002811
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1512.1797377989234757096
  for <openembedded-core@lists.openembedded.org>;
  Tue, 15 Dec 2026 15:39:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=GGp6IXle;
- spf=pass (domain: smile.fr, ip: 209.85.221.42, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso1002887f8f.2
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=lOEKmI4r;
+ spf=pass (domain: smile.fr, ip: 209.85.221.49, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so889699f8f.3
         for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:39:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797377987; x=1797982787; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797377988; x=1797982788; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=EWWem6R3zFMbDaHc2NBx60lN5UsWdIq3XV4BvAx3DFw=;
-        b=GGp6IXleAoYiYA2ycqvRFSBRApiX0rgUtLY7dncPz3y/iwzxqN9u5hPCs/HpUccf1s
-         9lHO2inxd6mTSuRu88T00sdFivySn5Dc4EivR4PcjkvIG+ehc2eZN4j9Tz5CqKwSdOMn
-         I1h5z4PEJZycVC35pATRKxFzsbSC8PXDzqz93r4rFX+ToVK9xv3D+pkaAsT0Y2WUkxA6
-         zqlLiqpovYo/CZxFFsTdogue5hGMwu0AhK6UCpljYr6O+BkVeV3XrSVz+GKBgpSUGkCx
-         CbJAt7hRhBJyz4pJhSqh8uu+/fDPgr9fLO/xpLyhvIL9ByTRW93gsiewkDYDErG8JQKx
-         gf3A==
+        bh=ofN1UcZi1gVIm9b1zgwMc+sJvQR0/MbAxxl0HAxKiqA=;
+        b=lOEKmI4rPAUec4WTYMDhySN+6xfzJyqOhsleZJ4Gfu7HN6gxvFaoEeEj8i9qrVOCan
+         8gtcTVJzehAOAqu1o1MtlX9i3/je7iJeDBOKTANRTTTuHP0fFjtdOwMJWpHKaOTT/hKg
+         S8kui0VOuz/mzc6OiPYO58y/h22WYd8VKL6wmyN88yd8pSayUWvjZN7V/1SItee35Vx5
+         xssPEAmMl0Zr39bDSPk7DQ20MoYJaxREM7c3iYhwlnvz65WfdhamkuJkrBIcmJPJuNx2
+         oV/Lyk5FUZh/+zPzkhZgmnraH8AvJSdhyU1BGVERla0ipZ493Q9lWFIaua4stAX07h2i
+         +B6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377987; x=1797982787;
+        d=1e100.net; s=20260707; t=1797377988; x=1797982788;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=EWWem6R3zFMbDaHc2NBx60lN5UsWdIq3XV4BvAx3DFw=;
-        b=ReAVVCV5cPLgYQoYV+My/CMab7/WnYNbxCt9yd5RPhuJnsNPkNM64IUsQaZR7y/Fkk
-         yrcYxXXEhdRe5ry939krgo0HUcwAEFlf1xmFJym/jUHxj/sKKJgfZ3CeXL7WBTz+HpdD
-         1rfMeYwu3HOl41ToQRs4iFs7Dhuk38W/4Ul2Dru73IgPKDHkSYz6zuI5ESnt/6cernvH
-         L622iA+6IJ8Q4dyhRfc8hIoNP+iWIs2gDzwTIomfRymCvpFdUgNNKlUXVcYJsB+La7t+
-         pJTyWn82OWdsP6iXSfJJC0qNfOqN+dN9jLtuNMsJqSueFr0C6t/php29dDC/+Z+Puo5D
-         3sAw==
-X-Gm-Message-State: AB4q+uEug8TYdMntu7uUKbGCp4taWM/wuvMlOjtrhCmnvxrW9eRuKamh
-	WFwCnlwALiIRn3fjhEu0wa73t8CWx73m6VXQ85U4APyBoCM/6BoPGf3agMVjIXLBBxyWwnwC3Xc
-	XhQ2PYUQ=
-X-Gm-Gg: AZFdTZedguEzhXie8171qnifQgt73kc+UK7qvkaXN+LCZ1k2v+3Iodx1K+mC8geRC80
-	kpAUbpfxzS1oCFEcKSTjVVMsZr6hutXL2ebpouvYpY8hOsnajHGGUor9jjPCSjwTT6lFjWIv3G3
-	J3ZFYGQW9OcrDD8H+F0RNZyAyynHCDbU3UW2VjOrqrFYC51UCNdp4Tv4kX7FIwYyl6IFBJEtXDh
-	PKEnQJuJbb8Sd/hyciDhCfTu5DCRC/eV09eed/z+A9/MGNM+BmK/8TJcqeZoa6iBLe8HuqdHNVw
-	2EH1NEnI2PGFTuSoK+LXjUv2hZ/HjeOvVz/L/RsdudoJxQypFveLG8yjgmjIgkOH/zoNDc3zMkB
-	EJuSk5CHhQPAQQs7Upo0slgTQHeKXhtcUD9b3QKWxE8N8RIm98UOOvbAMC1Ucwdg7fE7ziDxaPd
-	dRfoCdLl7jvFNG0ZPZyhIqml6GRltDuJAZxu9BfUidmHGdhqjzsH6KEqIcOf6kBE3HCsUVciH5g
-	9j44MaOGzjTZG7/j8aKIyP7THRAMryFb64xZe+1ogKMSBKDk8sYTm2BZh/53JJu9evk36t4kP1b
-	pNnrbTChAeLPDVw48W4fc7d+T9tsgPREL4PJr3d/lZA0VQiBVTfmBJbvGp3taA5xU9M+a0lEMpa
-	lfmd0HfGvEqtZOHp80zrLL0l6QFQDe3bsniLLKa4am1iveXEfnQ==
-X-Received: by 2002:a05:6000:2086:b0:4e3:326d:105f with SMTP id ffacd0b85a97d-4ea7f94d18emr766009f8f.24.1797377987217;
+        bh=ofN1UcZi1gVIm9b1zgwMc+sJvQR0/MbAxxl0HAxKiqA=;
+        b=Fc5bxVKcSQOwkHYjthzwBB2Mm0p5VDNFY1q9WT+H2vDt5nFnC8Pdu35VWsY2dfvZS+
+         1hyrFDoqFeBCuGxjVYshUKkyRQV0UrvOfnqwMMsNGrtYTqKvPXN7oc1rJh2hs/VGBcdQ
+         R+6vMeaiXsx67I7AzDE0j7sHA+50ktVNzT8LJqC0FOEnCKCEaXPHgl0Q+PZpsRvSKv6y
+         wu4xPgFgbn1F772+0eFGB5WA8Tip1zHQn3rY9XaTM/WOkPciwCjjqLEp+ScuZfiDQTqg
+         LRRQUNFQxoCM5ZgA+PwN2ub6QSimptp6LPxRVz7d7IcEMlD8j9HBG5WQStzEmaBtJ3xW
+         QdrA==
+X-Gm-Message-State: AB4q+uHUWYftr422plMcPrz0sqnz5axn7THNfbKyjZAjcRsHDZAR9xmU
+	EMNEeS7ywXGXNljk0shef+Q0kws0uzMgiqhOWsg98g1DnLL8/U0v3CKqmUP/CDYotAnVRcRKwPe
+	T5HLS8vI=
+X-Gm-Gg: AZFdTZdsLbV9NEXKJkv5EBtOWV8nnIUf5KbA0xP8D8TcEm/fXbi29eOLS7n3FqbfQ7j
+	NYjkE+y1EkjxAabXF9jSiHkD1YAXHs2caVOqskKPdMfg6oVcJoA+PYyYpeoxKEkGUjOAMosqGHc
+	z77/2TdaKpu07BTANZwODzvASJJzIhWxSaNv3xwRDfCDix1aEFC93Yhx9dt5u6j1OKD/0Tk1U2a
+	uvd06BJ1mB2e4T1D7w7amaimsY89hCwmjjGTCp/MXRKMGucOxF3s57Cjv54KCE54MtOak+Nko41
+	kBRX+FaIMySWQ5QnrTuMcZ0BICkp1fZAvHgsidAc2kjWHSSV0oiwY4gPXssZItdG1+jyZDsae9v
+	rSA0I3Cc2BLgwuPL53KWHejdqxXpaaFXh0qYXSsM9uiaG177tvzZrOLPP8Xxtpn7KtGaDmlaxYl
+	vquSZkpmnYxr0ckWLVP3hIc8PO5Tnfy4AFvMN8b1e9B7sP7FtzA8hi6Ng+Dm/c0sgQa4itvrQzh
+	EY/G8VbGlo+HrczqTFeZNwgCGal6OXOaEiwGyBHGUfVgw6cf2Xoalnu7uedU6y+u9t2++Y9z8TA
+	y/3BVA93qixwxltY6vra0hXPrW28wgpEJbPgbvRHNzX83zSyD88/PwtFJJ5KRGKt3bM5OkqReyt
+	IYJKzDF0Fv4wbYU7iArHPGQfs+2CZHO0qYUaLMXlRBnZrd/rhMg==
+X-Received: by 2002:a05:6000:4386:b0:4e8:c223:fad5 with SMTP id ffacd0b85a97d-4ea7f0a82c2mr699620f8f.22.1797377987692;
         Tue, 15 Dec 2026 15:39:47 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.39.46
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.39.47
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:39:46 -0800 (PST)
+        Tue, 15 Dec 2026 15:39:47 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 22/78] libarchive: set status for CVE-2026-4111
-Date: Wed, 16 Dec 2026 00:38:17 +0100
-Message-ID: <294cbb50916b95055bf991083c978136836e9fcd.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 23/78] archiver: Fix diff mode for recipes without S
+Date: Wed, 16 Dec 2026 00:38:18 +0100
+Message-ID: <ea0f088391b5d23956fe3f40b310f6ee7e0cd028.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
@@ -64,45 +64,74 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:39:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252979
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252980
 Content-Type: text/plain; charset="utf-8"
 
-From: Sai Sireesha T <saisireesha.t@windriver.com>
+From: Niko Mauno <niko.mauno@vaisala.com>
 
-CVE-2026-4111 describes an infinite loop in the RAR5 decompressor
-(archive_read_support_format_rar5.c) caused by missing block_length
-validation in parse_filter().
+With ARCHIVER_MODE[diff] = "1", do_unpack_and_patch copies S to S.orig
+unconditionally, so a recipe without sources whose S is never created,
+such as systemd-serialgetty or perf, fails:
 
-The fix first shipped in libarchive 3.8.6 (PR #2877). NVD has no
-CPE/version data for this CVE (Red Hat CNA filed it without version
-ranges), so sbom-cve-check reports it as unpatched on 3.8.7. Adding
-CVE_STATUS to record the fixed version.
+  ERROR: systemd-serialgetty-1.0-r0 do_unpack_and_patch: Error executing a python function in exec_func_python() autogenerated:
+  ...
+  tar: .../systemd-serialgetty/1.0/archiver-work//sources/systemd-serialgetty-1.0: Cannot open: No such file or directory
 
-Both the fix and its test are present in the 3.8.7 tarball we build from:
-- archive_read_support_format_rar5.c (bounds check in parse_filter)
-- test/test_read_format_rar5_loop_bug.c
+do_unpack no longer creates such an S since
+commit b84eec5c4cbf ("base: Switch UNPACKDIR to a subdir of WORKDIR")
+changed its cleandirs from S to UNPACKDIR; perf fills S from the kernel
+only in do_configure.
 
-References:
-https://nvd.nist.gov/vuln/detail/CVE-2026-4111
-https://github.com/libarchive/libarchive/releases/tag/v3.8.6
-https://github.com/libarchive/libarchive/pull/2877
-https://github.com/libarchive/libarchive/commit/7273d04803a1e5a482f26d8d0fbaf2b204a72168
-https://github.com/libarchive/libarchive/commit/ef53e2023d75a205cf7cbddb5d01c4cc592e9ce4
-Signed-off-by: Sai Sireesha T <saisireesha.t@windriver.com>
+Skip the copy when S doesn't exist; create_diff_gz() already returns
+early when either directory is missing. A recipe with sources whose S
+is missing is still reported by do_qa_unpack after its own do_unpack.
+Print the "Creating diff gz..." note only when a diff is created.
+
+Tested with ARCHIVER_MODE[src] = "original" and ARCHIVER_MODE[diff] =
+"1": do_unpack_and_patch of systemd-serialgetty now succeeds on master
+and wrynose, as does that of perf on wrynose, and zlib still gets its
+diff.gz on master.
+
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Niko Mauno <niko.mauno@vaisala.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 5bfcb79bb3fc784619f3d90cc4e5891388312b17)
+Signed-off-by: Niko Mauno <niko.mauno@vaisala.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/recipes-extended/libarchive/libarchive_3.8.7.bb | 1 +
- 1 file changed, 1 insertion(+)
+ meta/classes/archiver.bbclass | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/meta/recipes-extended/libarchive/libarchive_3.8.7.bb b/meta/recipes-extended/libarchive/libarchive_3.8.7.bb
-index dea22287fce..5ee625bd6b1 100644
---- a/meta/recipes-extended/libarchive/libarchive_3.8.7.bb
-+++ b/meta/recipes-extended/libarchive/libarchive_3.8.7.bb
-@@ -90,6 +90,7 @@ do_install_ptest() {
+diff --git a/meta/classes/archiver.bbclass b/meta/classes/archiver.bbclass
+index 1f1ee45bd7a..e8e2a9e6e11 100644
+--- a/meta/classes/archiver.bbclass
++++ b/meta/classes/archiver.bbclass
+@@ -450,6 +450,8 @@ def create_diff_gz(d, src_orig, src, ar_outdir):
+     if not os.path.isdir(src) or not os.path.isdir(src_orig):
+         return
  
- RDEPENDS:${PN}-ptest += "bsdtar bsdcpio"
++    bb.note('Creating diff gz...')
++
+     # The diff --exclude can't exclude the file with path, so we copy
+     # the patched source, and remove the files that we'd like to
+     # exclude.
+@@ -506,7 +508,9 @@ python do_unpack_and_patch() {
+     if d.getVarFlag('ARCHIVER_MODE', 'diff') == '1':
+         src = d.getVar('S').rstrip('/')
+         src_orig = '%s.orig' % src
+-        oe.path.copytree(src, src_orig)
++        # A recipe without sources may have no S
++        if os.path.isdir(src):
++            oe.path.copytree(src, src_orig)
  
-+CVE_STATUS[CVE-2026-4111] = "fixed-version: fixed since 3.8.6"
- CVE_STATUS[CVE-2026-4424] = "fixed-version: fixed since 3.8.7"
- CVE_STATUS[CVE-2026-4426] = "fixed-version: fixed since 3.8.7"
- CVE_STATUS[CVE-2026-5121] = "fixed-version: fixed since 3.8.7"
+     if bb.data.inherits_class('dos2unix', d):
+         bb.build.exec_func('do_convert_crlf_to_lf', d)
+@@ -517,7 +521,6 @@ python do_unpack_and_patch() {
+ 
+     # Create the patches
+     if d.getVarFlag('ARCHIVER_MODE', 'diff') == '1':
+-        bb.note('Creating diff gz...')
+         create_diff_gz(d, src_orig, src, ar_outdir)
+         bb.utils.remove(src_orig, recurse=True)
+ }
