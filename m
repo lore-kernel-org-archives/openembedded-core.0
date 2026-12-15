@@ -1,183 +1,146 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.71])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.97946.1797333524447098072
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.98454.1797335706545037868
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 03:18:44 -0800
+ Tue, 15 Dec 2026 03:55:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@siemens.com header.s=selector2 header.b=NRVYdUBQ;
- spf=pass (domain: siemens.com, ip: 40.107.159.71, mailfrom: peter.marko@siemens.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DTclPLXZR2nKebybDG6T6GCdRSO8TXV+7NQSp9NRupnQ+zg94FWYrjMUWSVmZROWA041Jy1hn+R6jVU6wiVhnfKDlj4hTIPRDtz1SaHwro6Wgyafm97jpXYpDAouIviR7tT4qCwdNkNRW368EYwyED695nH6N/f+O2ru3SgCZSotHGip6wVekno/5s2eDZowiKnoszZcS86wYq4+hqeHyrQyZNWH/IdyiaYDafU2SaWWslVISmLVOusKXeGwyQmslhXnAXcw6yv+96Q9f4zSbEa8KHOYRixr4EFbVrhmBkMNSRkKL6dPasvyk0rmuPGZrhuq7+mx/TasUg7is+4AlQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HY9spH6FnLsLplJBmGoC6oEaYTlHU2Sj9lT2ASfXO8s=;
- b=C4xK00nHOCIrqa5OMaW9ehmKpiIYx+cZbXbYXQUdUxOhI8k2MK+zzwNiEbdOaO6d+yav/eSZ3U1tMdun3Us9UpRa6Gf/16NzOx8qrXvVPhJYfSKQjzm+eYXf/ZLZgTAk19rA88P/TLbbAU+kw883DsUwr1oUs5OYJA6dQHRvhGOwkF2MOEzcqxrOrxu71Ma5IUgUhYj0yd4t81auMqJQE0lp/vYWZKUq//S6g7m2opk2wIu1qSi8P1U8iF6Yr8CTh0kn/KixQW16XHuYsoeB5XsDNlqxjMzLj1BpM1TEVNISf+23QktC8j2X8w69hp34NuS7dySMuYr85ErfcsoV3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HY9spH6FnLsLplJBmGoC6oEaYTlHU2Sj9lT2ASfXO8s=;
- b=NRVYdUBQLukPkkHimod17fEVCGNNs8otZrw2x45dlhL71JCl+fqHPucHs6ZZB6b88zfnwTX9dLd337SQFU1dwwTkqcNA8d1gQRVXaQ4wGa8M7mvVQU8lPBhklcKt9ueR6bsEQ3DggX0EJo72rT7hGCHEG5z26iFGfBiWRC6z5ZY+1KqF/mk7JZBWumUWgpUiDNlBG/kxKqsAFRmgGRZeF9xv31O0ysPxi/Avsh/qaqgv9ETbA0E0MbScDYXXiPXfrrp8k9xdaAaOE1vk/qxzwPJYQFW7/zRIFyi7Zw9B+Xq1+zUUl3x8DiqfG9EiLETv0yepTAxNy+JQM/VNf4ez0A==
-Received: from AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:420::16)
- by DU4PR10MB9831.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 15 Dec
- 2026 11:18:39 +0000
-Received: from AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a905:57e5:8858:d008]) by AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::a905:57e5:8858:d008%6]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
- 11:18:37 +0000
-From: "Marko, Peter" <Peter.Marko@siemens.com>
-To: Yoann Congal <yoann.congal@smile.fr>,
-	"openembedded-core@lists.openembedded.org"
-	<openembedded-core@lists.openembedded.org>
-Subject: RE: [OE-core] [wrynose][PATCH] glibc: stable 2.44 branch updates to
- c35a0335ca
-Thread-Topic: [OE-core] [wrynose][PATCH] glibc: stable 2.44 branch updates to
- c35a0335ca
-Thread-Index: AQHdhQZ2FTRt7c8WjU2PYRt60r63t7deASAAgAAAyvA=
-Date: Tue, 15 Dec 2026 11:18:37 +0000
-Message-ID: <AS8PR10MB5073F8E81CE1DD93EF9D391CFD5F2@AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM>
-References: <20261205221742.1706473-1-peter.marko@siemens.com>
- <DNL9HOAT7S2X.5HWXBUJY1YGG@smile.fr>
-In-Reply-To: <DNL9HOAT7S2X.5HWXBUJY1YGG@smile.fr>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_ActionId=f1fdb45e-5c7b-409d-a143-c90e585446e6;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_ContentBits=0;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Enabled=true;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Method=Standard;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Name=restricted;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_SetDate=2026-12-15T11:18:16Z;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_SiteId=38ae3bcd-9579-4fd4-adda-b42e1495d55a;MSIP_Label_9d258917-277f-42cd-a3cd-14c4e9ee58bc_Tag=10,
- 3, 0, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-x-ms-traffictypediagnostic: AS8PR10MB5073:EE_|DU4PR10MB9831:EE_
-x-ms-publictraffictype: Email
-client-request-id: 56d5dba1-2819-4c60-9f26-1798a616cc59
-request-id: 57412374-6712-4b0c-ed9d-08df5a9d2a5a
-x-ms-office365-filtering-correlation-id: 57412374-6712-4b0c-ed9d-08df5a9d2a5a
-x-ms-exchange-atpmessageproperties: SA
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|11063799006|4143699003|261009223027099003|38070700021|18002099003|55112099003|22082099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261021121427099003|261022075727099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
-x-microsoft-antispam-message-info: bnDSVaqLHNN+T5tj8EoAqLzYPrfOMYGMKlNKwGlt/FGWhYqcg6xt7wcRcwHFOaMVO3i2xjW+FzFe/R/wGcUq3+1HWdLIcySeCKZMz0okk1E3ZBFrXz0fNbs4T65pPVUJbC1F/zqQpQL2KKtltQcsx+yatoQT5AXOE7vgxB39v66gs1Gd7ShD3Qf9PV8jTAKBbcBCEIDkfjTGux0esXqccReKS3ITeczPZMMCLq1OWl1GOksTrZVqSMyEyHiU1tNkfieZEQks0ZpJkEviAU3bMvgG/9s7h7EPxMQX1zpXbwM+GkWlIa7koYYZLnqDpt9QU2UCHz8iXbe5h2rjg83sv9p78g+a186lH2bJDdyHdeABMHNNMVu3AGT5ILSkf/ZCQhJ6o0BBNvp04p/mDo8jVvjkDfSedX2QluSJWpBNHLzju8z0b16+UjgNCE+cAEwvY8G+bamxJmpeaFP8uT7Q0YQyjMYtnCHz5GAnEOTcC3QLaNFNzj/Vb5tv+6qinvBENU5sXBpt7Y/cZzNfaTG8cmzZriecCFUe+hNKbPZI0Odw5VA7Z+xu8uG/uN36Y8T4K7l8wRzK9G9UQGOMBBhT98nP2eOykipwv2N1v4Ni2IKpBtN/78eAJtkk33DP3/ejvmOeM5QIARvzcR0zXsqgsiOpxAiybPEH1M083R6pu7M=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(11063799006)(4143699003)(261009223027099003)(38070700021)(18002099003)(55112099003)(22082099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?dHFZV1BINWxaS21rakJRSGVDNEFHdHRZQjY3eFIwdktuUEdsbHhpeEJ5V0FE?=
- =?utf-8?B?Z3A0ZCt2K2Jqam10UG5qbHZWYW5rd1ZTT0dCSXN1RGdGc3V4eW51NGliejAv?=
- =?utf-8?B?NHZjaHAwT0dqd2hmK3VvbGNPSUtxa3BnSHYyZ1BPVG1SOHVyRnFIZWlmdEI2?=
- =?utf-8?B?cjl5VWtMQzZrdXpjZmw0dEQ0b2NWdFdxYWVJVXdYZmVMSlRkRUZKVjljR1NY?=
- =?utf-8?B?VDUvZmtFMjBaTDhYdDNLWkhqMHBLS21uUTdpOVl6cTRzdjRBMzBjM3Nsb2Iv?=
- =?utf-8?B?clZRNFYvODUvWHd4OHErUFNqOXUwWUp3Wm1FNDdLeW54SWFUcElIOHFXVTBU?=
- =?utf-8?B?SndpZlhQVFdkdEtvUCtjTmxta0plZTRTQlZ1SHhmdWZ2Qy94NFpMa3BYamd1?=
- =?utf-8?B?eXlSQWU2VzA3TG5rRklOQ29NejVESWYyYndwcmw4ZFVrcmdCblBMQU9neFQ5?=
- =?utf-8?B?SUpqMDhkby9BQ0g0elFrcnhMck5nOFBMSlNxT29mSERJMUV3UndUQ0ZDMjFs?=
- =?utf-8?B?V1Bydk5iZkZaODZUZ28zNlVjakN6Vk1MRU5ZVW1pMkpWMHYxZktQMjhkdmxQ?=
- =?utf-8?B?L3pUZnJpUUx0bkVVUVE3NGxSUTVQMk5OMzhEV3dpMHZrbEJhUFprOGYvcVRF?=
- =?utf-8?B?dGtqK0plNVk2ZTRoVEpVWFhPZndEVStYL2F5RzQzR2dpZ3V2WTlidFhYbi9i?=
- =?utf-8?B?TWVsM2NLTUhMNEw4Z3lEU2NPZ0U4ZnJiRTc3d2EwR2toVzhqc2lVUHMxbFdp?=
- =?utf-8?B?eURvbG1yWjFUSHAvdmV4S3IvTytJU3dOZHh0UGNZdVJKSExPTU9POTdid00w?=
- =?utf-8?B?NkJlcTg5Z0JRS2FOSFRiamRJRjVIaEJSNHRUMnFpVDRTZkl1c0VRbUNLVm1O?=
- =?utf-8?B?aXFkTXN0eDZSNlZhZ2Vhc3dqcDF2LzBXa3ExbHpGb2dka3EvNmVKbGNTZTRw?=
- =?utf-8?B?SjdpUnNIQnhwR0pBYmNyaThJdVJvSkdsbTE3L3NRTzRUSlR5dVFWU25JVTFU?=
- =?utf-8?B?SjEzVjhEamRtdkhlL0FWSHJnMWU4UkpDNUtRdjliWlhsbkV1MEZ2QkpUUlNI?=
- =?utf-8?B?MnI4WlcrVlI3SGtETDRsaTI3RzJHamxWanExVzlEZE1UMDFpOHBhVnFMUlVL?=
- =?utf-8?B?d2g3Sm1UL2NxWXo4OStqOWd3Y25mVzY5YmJJd2J3ZVUvOVcvc3Z3aDVKOWg0?=
- =?utf-8?B?NzI3VFdURXlqcW5aK2p3ai8reHFtaFVZVXN6R3ZHNjJRN2srL0FUQURzMjE1?=
- =?utf-8?B?QktiZkFrWTdLcm1sM3J0eXFiOUdzNjlNTXppa2xiU2ZaanpScHpiM1lmbGgy?=
- =?utf-8?B?OFFZUDQ5WGFtL3BPTUJ2NkpONTFxUms5RmdXTmU0eDZXdVdjc3l3c3JTQjJy?=
- =?utf-8?B?eEtOSHBIU0pWdGtydTFQTzVxYmN2TEttRHUzYWpaMjA4K2MxZXVJSkFXQUhq?=
- =?utf-8?B?WDNsUkR0NUtaZHhzd0dBUGtDMGYzN0x5T2FHck1VVzg5OUxEZnE1MGtGSnVD?=
- =?utf-8?B?L0dnQnQxZ2ZMMlJOZFMvN01UQklZZEcxQmg3enE4VmdWOUJaTDhqRm4xdVMy?=
- =?utf-8?B?QWZwMXdPd3VmeGFqYy9pOXhjejVoR1BhOVg0dkF6VGVRaGFtRWFRUk1zU3lp?=
- =?utf-8?B?UmR4MkZyTnBnTDdwYWJDa2taS1pDZ1E5REpXQ0JoYmQrWmt6KzdlSlREYXdU?=
- =?utf-8?B?Y0w2dmdyR2wvMzZLUkxmaGF0Y2dJd0xzTi9UQ1NjQ0tFZHovMmRGa3NTUVAy?=
- =?utf-8?B?ZXVMVU5jQUoyTzRlbklDQzZaMG9oZVhrZjdCWmlBeU5YMm1IbWJyazZlQzhE?=
- =?utf-8?B?WlNWUmRrODVSbUV3cEdmZU9WRC9BdUV4REVyeEhoSVFQRUtsMmxaS2orU3NN?=
- =?utf-8?B?bnlBYVpVbDM4dXYzblhwMUR3cUZtU0YyNzZzTDRhUEJ3ZExoU0k3MFhveU1Z?=
- =?utf-8?B?d3BleFFqeXcrUGJzaTNKblRYSXdublR6QVg2Z0ZJTVZLNUcxcXJ2eHZ3UWRH?=
- =?utf-8?B?YUZ2RG96eGxDc1paOXJpN01WcXpsaXZJNytIeVdVNGNVWFcxMFhwR3hHSnVo?=
- =?utf-8?B?YU1lUmdjeXZrL3p6eFpQSko5S2hkWlYvcHBhN0M2MmtDWHY1MWxuNG5FYWpT?=
- =?utf-8?B?b2tWZlJaRDNJSkg2ZDJ6UDFVeDNaaHVpUkpKTjFBWmIyNWhNWDFhNXNrL2Uw?=
- =?utf-8?B?djUveFBtOWovMFVsd0R5c0NSNGhoS1ZvdElyanpESEdPWjcvSkxUZlNnV2Vi?=
- =?utf-8?B?K3JRMW1WRFFRTVRtdzJXQm53eElPc1dxdHd4S2U0VjhrUlZOUThPdWZtSlRO?=
- =?utf-8?B?aEZnWEJ2aFY2RTd6OXNscTFEY05Ea1Z4UE5Ec3FhNE9lU2QwRGFsZz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=AjALSjv6;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D3365201F1A;
+	Tue, 15 Dec 2026 12:55:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797335703;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MaJ+40nmJhBXNuUE+8zuFEnlz7R3IGMtxakjY21160w=;
+	b=AjALSjv6iUuRxHXHFTeQkIom0QlqixZJvfDzZgzMu+tvuaGpSygS/gJK4RXKl36e+AKNA4
+	VnwloPfVAFiAp6mh9rBQPuSAlM30EhFlBbtJQa4taqkIzyZmzX1m/8G6jNrO1cM0YkgmfL
+	P+vfQwNVj83PH4Ctw7e8U6+3qxMsxZ6GiKbj0WNxoR/Oc/e7zuVFZ5D+G+0PDoObP8J2Es
+	yQLQ2rUwY8+Z2+KX2uehflz4iNHzuDhX/ERUxGH44JTNPh4eTbX1gjaGxpZkTHiwMjGeoG
+	JTpF6j2n7nfy0GsaRmRLrrjnJxryEjLs3JGLN/J8joDAEstpWmns/aVUnEjahA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797335703;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MaJ+40nmJhBXNuUE+8zuFEnlz7R3IGMtxakjY21160w=;
+	b=WK6v2CQOxUuE/fgkh1lu2J0V+UIUOVEamjdldj8Bo1gfGM14fnwYdzG59ufaSjX4WCWnt8
+	VxuPTIybW3miQcPrwFs1FmEszpaVkkyCg8tLda4mfjVNV7FEoY3fJVj+YbnW03gC4g06ec
+	Cyhdi/p9M777e/ZDPp/+KWo7Cr6IsI4dsxjBADJ42S48liC0YLY1iWM6PtKUYy4DT1OWR+
+	ufT+41JIycavziE71YUQ7FHwDCrhWE5SP5SAafAwuIG9VR/7mK4JKHYj5ylpfjKQrm4P7Q
+	hRiqhbKoF3oIxAW69C5fNFZ4xfnbPFkSnezIMlfqY+gHPYoak6Z5FvmAjzzXHA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797335703; a=rsa-sha256;
+	cv=none;
+	b=Re9uiPm3ZnwCVb8TMDfx/kx0+D2YCj1UBIaDO+dCPfNGscTlwoVbGaleNB6i3TjfU53wkq
+	uQCfQWATtRaVnfUUny8aiOz8t9X5DxZacPoZZs2C8QyTO6yprJkalSDQ0ofdxhQkvHYp+X
+	csRRS1P42e5A5ycMx42QCvXHAnM4WzbM6L0aYq0RENklqlG57dlHLmQK2IfcaJzkGvNQBM
+	gmOnLpdpJRcXcfBqH+eOsvfM4qGVShBjMuQauzBJdQdN5ro+VhONt8jkA9KgfTcWq0kqRw
+	9vSPA/qGFHooeg7ikJhMIpxpeAQ8aTG1leqGHacEsZdD1rncXUy7z1joS3QAaQ==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
+	id B1AC01BF554; Tue, 15 Dec 2026 12:55:03 +0100 (CET)
+Date: Tue, 15 Dec 2026 12:55:03 +0100
+From: Marco Felsch <m.felsch@pengutronix.de>
+To: Paul Barker <paul@pbarker.dev>
+Cc: Alexander Kanavin <alex.kanavin@gmail.com>, yocto@pengutronix.de, 
+	antoine.lubineau@tld-robotics.com, peter.kjellerstedt@axis.com, 
+	openembedded-core@lists.openembedded.org
+Subject: Re: [yocto] [OE-core] [PATCH v5 2/4]
+ classes/cargo-update-recipe-crates: support v1 Cargo.lock format
+Message-ID: <emtozfp37q7mdsdpl5a6wobj4joe76xjkq7y5gmxmilm3r3agm@mspfe3ksjzbz>
+References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
+ <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
+ <CANNYZj8v_+2kD44JgULOCWX9yHcyME+=qMRxFV=RZMO=ct_OfQ@mail.gmail.com>
+ <mttnh5heo7umbsbryljyyojom6r5ckpeeudzgeozrzf26mjw6l@ytviq4wovxpg>
+ <CANNYZj9=pAeEqnOf6PatezPo9qrJx0iiN8hjyUeWCL_hkNFNPQ@mail.gmail.com>
+ <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
+ <DNKBG1210Y2C.1WV8ASNVGJG2M@pbarker.dev>
 MIME-Version: 1.0
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 57412374-6712-4b0c-ed9d-08df5a9d2a5a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 11:18:37.6218
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 0HvDvSdmvC8PXQfWagT4cIv4QHFxihFw9CENwzD7AhevMRoz/1lwUz9apZGYLZTvVcIUJF+iXDdfiq0oBBb2oA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR10MB9831
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DNKBG1210Y2C.1WV8ASNVGJG2M@pbarker.dev>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 11:18:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252876
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 11:55:16 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252877
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogWW9hbm4gQ29uZ2FsIDx5
-b2Fubi5jb25nYWxAc21pbGUuZnI+DQo+IFNlbnQ6IFR1ZXNkYXksIERlY2VtYmVyIDE1LCAyMDI2
-IDEyOjE1IFBNDQo+IFRvOiBNYXJrbywgUGV0ZXIgKEZUIEQgRVUgU0sgQkZTMSkgPFBldGVyLk1h
-cmtvQHNpZW1lbnMuY29tPjsNCj4gb3BlbmVtYmVkZGVkLWNvcmVAbGlzdHMub3BlbmVtYmVkZGVk
-Lm9yZw0KPiBTdWJqZWN0OiBSZTogW09FLWNvcmVdIFt3cnlub3NlXVtQQVRDSF0gZ2xpYmM6IHN0
-YWJsZSAyLjQ0IGJyYW5jaCB1cGRhdGVzIHRvDQo+IGMzNWEwMzM1Y2ENCj4gDQo+IE9uIFNhdCBE
-ZWMgNSwgMjAyNiBhdCAxMToxNyBQTSBDRVQsIFBldGVyIE1hcmtvIHZpYSBvcGVuZW1iZWRkZWQt
-Y29yZQ0KPiB3cm90ZToNCj4gPiBGcm9tOiBQZXRlciBNYXJrbyA8cGV0ZXIubWFya29Ac2llbWVu
-cy5jb20+DQo+ID4NCj4gPiBVcGRhdGUgU1JDUkVWIHRvIHB1bGwgdGhlIGxhdGVzdCBmaXhlcyBm
-cm9tIHRoZSB1cHN0cmVhbQ0KPiA+IHJlbGVhc2UvMi40NC9tYXN0ZXIgYnJhbmNoLCBpbmNsdWRp
-bmcgZml4ZXMgZm9yIHRoZSBmb2xsb3dpbmcgQ1ZFczoNCj4gPiAqIENWRS0yMDI2LTEyMTc1NyBD
-VkUgbWFya2VkIGluIGNvbW1pdCBtZXNzYWdlIGluIGNvbW1pdCBsaXN0IGJlbG93DQo+ID4gKiBD
-VkUtMjAyNi0xMjE3NTggKGh0dHBzOi8vc291cmNld2FyZS5vcmcvYnVnemlsbGEvc2hvd19idWcu
-Y2dpP2lkPTM0Nzc0KQ0KPiA+ICogQ1ZFLTIwMjYtMTI0MDI0IChodHRwczovL3NvdXJjZXdhcmUu
-b3JnL2J1Z3ppbGxhL3Nob3dfYnVnLmNnaT9pZD0zNDkxNCkNCj4gPiAqIENWRS0yMDI2LTEyNjc2
-NSAoaHR0cHM6Ly9zb3VyY2V3YXJlLm9yZy9idWd6aWxsYS9zaG93X2J1Zy5jZ2k/aWQ9MzQ5OTMp
-DQo+ID4gICBwZXINCj4gaHR0cHM6Ly9zb3VyY2V3YXJlLm9yZy9naXQvP3A9Z2xpYmMuZ2l0O2E9
-Y29tbWl0ZGlmZjtoPTQxYTQ4OWQwNTMyZDE0NTYwMWY3NDgNCj4gMDlhMDNmOGMzZGY5NzFhMGI2
-DQo+ID4NCj4gPiBDb21taXRzIGJldHdlZW4gdGhlIG9sZCBTUkNSRVYgKDEyNGU5YWRjZDQpIGFu
-ZCB0aGUgbmV3IFNSQ1JFVg0KPiAoYzM1YTAzMzVjYSk6DQo+ID4NCj4gPiBjMzVhMDMzNWNhIENW
-RS0yMDI2LTEyMTc1NzogQXZvaWQgYWR2YW5jaW5nIHJlYWQgcG9pbnRlciB0d2ljZSBvbg0KPiBV
-SEMvQ1A5NDkgZGVjb2RlIGVycm9yIChidWcgMzUwMTYpDQo+ID4gMTMyZmZhMDg4NCBucHRsOiBS
-ZWxlYXNlIHJvYnVzdCBtdXRleCBhZnRlciB0cnlsb2NrIHJldHVybnMNCj4gRU5PVFJFQ09WRVJB
-QkxFIChCWiAjMjc0NTgpDQo+ID4gMzNkZDA1ODQ1MSBpY29udmRhdGE6IElCTTEzOTAvSUJNMTM5
-OSBlbmNvZGVycyByZWFkIHBhc3QgaW5wdXQgYm91bmRzDQo+IChidWcgMzQ5MTQpDQo+ID4gMzQ5
-MmY0NDc1ZiBtYXRoOiBTeW5jIGVyZmMgd2l0aCBDT1JFLU1BVEggYWMxOTkzZDggKEJaIDM1MDUy
-KQ0KPiA+IDQxYTQ4OWQwNTMgQWRkIEJaIGVudHJpZXMgZm9yIHJlY2VudCBjb21taXQgdG8gTkVX
-Uw0KPiA+IDVmZjUzYzliMWEgbWF0aDogRG8gbm90IHNldCBzaWduZ2FtIGluIGxnYW1tYWZAR0xJ
-QkNfMi4yMyAoQlogMzUwNTMpDQo+ID4gYjQyZGE2NTEwZiBtYXRoOiBTeW5jIHRnYW1tYSB3aXRo
-IENPUkUtTUFUSA0KPiA+IDUzMWE2ODJmZTMgbWF0aDogU3luYyBsZ2FtbWEgd2l0aCBDT1JFLU1B
-VEgNCj4gPiA4Zjg2YzAwMDkzIG1hdGg6IFN5bmMgYWNvc2ggd2l0aCBDT1JFLU1BVEggODg3Y2Fi
-NmYNCj4gPiA5NWEwNDljOWVmIHBvc2l4OiBGaXggZG91YmxlIGZyZWUgYWZ0ZXIgYWxsb2NhdGlv
-biBmYWlsdXJlIGluIGdsb2IgKEJaIDM0OTkzKQ0KPiA+IDg3YjMxZjhlZjggcG93ZXJwYzogRml4
-IHN0YWNrIGJ1ZmZlciBvdmVyZmxvdyBpbiBsb2FkZXIgZXJyb3IgbWVzc2FnZXMgKGJ1Zw0KPiAz
-NDU0MSkNCj4gPiA3ZDA4ZTgzMmU4IGVsZjogQ29uc3VtZSBoZXggYXJndW1lbnRzIGluIF9kbF9l
-eGNlcHRpb25fY3JlYXRlX2Zvcm1hdA0KPiBsZW5ndGggcGFzcw0KPiA+IGU3ODc5NDgxYjYgRml4
-IHJlc29sdmVkIGJ1ZyBsaXN0IGluZGVudGF0aW9uIGluIE5FV1MNCj4gPiBiMjU5NzA4Zjg2IEFk
-ZCBhIGZldyBCWiBlbnRyaWVzIHRvIE5FV1MNCj4gPiA1ZjdjYzEwMmE3IGljb252OiBJU08tMjAy
-Mi1DTi1FWFQ6IGZpeCBTTyBoYW5kbGluZyB3aXRob3V0IGEgZGVzaWduYXRpb24NCj4gKGJ1ZyAz
-NDc3NCkNCj4gPiBmODBjYzE4Y2ZmIG1hbGxvYzogRml4IG1yZW1hcF9jaHVuayBzdGF0aXN0aWNz
-IFtCWiAjMzQ3MDZdDQo+ID4gN2UzM2YzYTY1MyBtYWxsb2M6IFByZXNlcnZlIGVycm5vIGluIHRj
-YWNoZV9mcmVlX2luaXQgW0JaICMzNDg5MF0NCj4gPiA4MWE3YmQ1MGM5IEFkZCBhIGZldyBCWiBl
-bnRyaWVzIHRvIE5FV1MNCj4gPg0KPiA+IFRlc3RpbmcgUmVzdWx0czoNCj4gPiArLS0tLS0tLS0t
-LS0tLS0rLS0tLS0tLS0rLS0tLS0tLS0rLS0tLS0tKw0KPiA+IHwgUmVzdWx0ICAgICAgIHwgQmVm
-b3JlIHwgQWZ0ZXIgIHwgRGlmZiB8DQo+ID4gKy0tLS0tLS0tLS0tLS0tKy0tLS0tLS0tKy0tLS0t
-LS0tKy0tLS0tLSsNCj4gPiB8IEZBSUwgICAgICAgICB8IDExMSAgICB8IDExMiAgICB8ICsxICAg
-fA0KPiA+IHwgUEFTUyAgICAgICAgIHwgNjYzMyAgIHwgNjYzNyAgIHwgKzQgICB8DQo+ID4gfCBY
-RkFJTCAgICAgICAgfCAxNiAgICAgfCAxNiAgICAgfCAgMCAgIHwNCj4gPiB8IFhQQVNTICAgICAg
-ICB8IDQgICAgICB8IDQgICAgICB8ICAwICAgfA0KPiA+IHwgVU5TVVBQT1JURUQgIHwgNTYxICAg
-IHwgNTYxICAgIHwgIDAgICB8DQo+ID4gKy0tLS0tLS0tLS0tLS0tKy0tLS0tLS0tKy0tLS0tLS0t
-Ky0tLS0tLSsNCj4gPg0KPiA+IENoYW5nZXMgaW4gdGVzdGNhc2VzOiAgICAgICAgICAgICAgICBC
-ZWZvcmUgIEFmdGVyDQo+ID4gaWNvbnZkYXRhL3RzdC1idWczNTAxNiAgICAgICAgICAgICAgICAg
-IC0tLSAgUEFTUw0KPiA+IGljb252ZGF0YS90c3QtaWNvbnYtaWJtMTM5MCAgICAgICAgICAgICAt
-LS0gIFBBU1MNCj4gPiBtYXRoL3Rlc3Qtc2lnbmdhbS1jb21wYXQgICAgICAgICAgICAgICAgLS0t
-ICBQQVNTDQo+ID4gbnB0bC90c3Qtcm9idXN0LXRyeWxvY2stbm90cmVjb3ZlcmFibGUgIC0tLSAg
-RkFJTA0KPiA+IHBvc2l4L3RzdC1nbG9iLW5vc3BhY2UgICAgICAgICAgICAgICAgICAtLS0gIFBB
-U1MNCj4gPg0KPiA+IFNpZ25lZC1vZmYtYnk6IFBldGVyIE1hcmtvIDxwZXRlci5tYXJrb0BzaWVt
-ZW5zLmNvbT4NCj4gPiAtLS0NCj4gPiAgbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYmMvZ2xpYmMtdmVy
-c2lvbi5pbmMgfCAyICstDQo+ID4gIG1ldGEvcmVjaXBlcy1jb3JlL2dsaWJjL2dsaWJjXzIuNDMu
-YmIgICAgIHwgMyArKy0NCj4gPiAgMiBmaWxlcyBjaGFuZ2VkLCAzIGluc2VydGlvbnMoKyksIDIg
-ZGVsZXRpb25zKC0pDQo+IA0KPiBIZWxsbywNCj4gDQo+IFlvdSBtZWFuIDIuNDMgaW5zdGVhZCBv
-ZiAyLjQ0LCByaWdodD8gSSdsbCBmaXggdGhhdCBpbiBteSBicmFuY2guDQoNCkNvcnJlY3QuDQoN
-Cj4gDQo+IFRoYW5rcyENCj4gLS0NCj4gWW9hbm4gQ29uZ2FsDQo+IFNtaWxlIEVDUw0KDQo=
+On 26-12-14 08:34, Paul Barker wrote:
+> On Fri Dec 11, 2026 at 2:02 PM GMT, Marco Felsch wrote:
+> > On 26-12-11 14:42, Alexander Kanavin wrote:
+> >> On Fri, 11 Dec 2026 at 13:57, Marco Felsch <m.felsch@pengutronix.de> wrote:
+> >> 
+> >> > The cfg-if crate still uses the old syntax. The crate depends on
+> >> > rustc-std-workspace-core 1.0.1. With other crates already pulled this
+> >> > dependency, it becomes 'seen'. Once 'seen', the checksum has to match.
+> >> > With the old syntax of cfg-if it doesn't match, because the class can't
+> >> > determine the checksum.
+> >> >
+> >> 
+> >> I'm afraid I still don't understand the problem. What recipe are you
+> >> running the update_crates task on, where cfg-if's lockfile in an obsolete
+> >> format becomes a problem? Why is it  a problem for that task, if the task
+> >> operates on the lock file of that recipe, which is presumably in the
+> >> supported, recent format, and recursively lists everything needed?
+> >
+> > In our particular case, we rebuild the rust stdlib with size optimized
+> > options and generate a static linked binary. In this particular case the
+> > Cargo.lock files of the whole rust stdlib are checked.
+> >
+> > I think the below example will show the issue:
+> >
+> >  - crate-a
+> >    cargo.lock file version 2+
+> >    deps:
+> >      - rustc-std-workspace-core 1.0.1
+> >      - ...
+> >
+> > is parsed first. The rustc-std-workspace-core+version dep incl. the
+> > checksum is added to the crates.inc file and from now on it's enforced
+> > that all other crates with the same deps
+> > rustc-std-workspace-core+version need to match the checksum.
+> >
+> > Since we rebuild the rust stblib with, cfg-if gets checked too:
+> >
+> >  - cfg-if crate
+> >    cargo.lock file version 1
+> >    deps:
+> >      - rustc-std-workspace-core 1.0.1
+> >
+> > Since we can't parse the checksum for this crate version, the checksum
+> > check (explained above) isn't meet.
+> >
+> > I hope this helped explaining the issue.
+> >
+> > Regards,
+> >   Marco
+> 
+> Hi Marco,
+> 
+> Rust library crates typically don't ship with Cargo.lock files, this is
+> usually restricted to application crates, i.e. where a final executable
+> is built.
+> 
+> Where does the version 1 Cargo.lock file come from? If this is in a
+> public library then a link to this would be really helpful.
+
+The Rust stdlib ships cfg-if, as described above. cfg-if used the old
+format to be compatible with old Rust versions till it was deprecated,
+we need to be able to parse it too.
+
+We pull in and rebuild the stdlib(/crate) with size optimized options
+for our static built binary.
+
+Regards,
+  Marco
+
+> 
+> Best regards,
+> 
+> -- 
+> Paul Barker
+> 
+> 
+> 
