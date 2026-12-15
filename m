@@ -1,51 +1,51 @@
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1517.1797377995147731711
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1518.1797377995777022163
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:39:55 -0800
+ Tue, 15 Dec 2026 15:39:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=CcYcR75q;
- spf=pass (domain: smile.fr, ip: 209.85.221.49, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1052315f8f.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:39:54 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=CGzesLMd;
+ spf=pass (domain: smile.fr, ip: 209.85.221.43, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so889727f8f.3
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:39:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=smile.fr; s=google2; t=1797377994; x=1797982794; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=MDZAkIqsrQUkcuYOhTQuDkmOCH14Ug3lbS89GjNJ3bg=;
-        b=CcYcR75qYWm0Lywy4LDo90dyMHnlyeBM9i78XDQ0psTz4v2dXWVdHdLcJ2gnzSMoCn
-         3oyvpUoMDndYK+El69dPsSjHK0F3LAk+RaFiitQOmEFDOLayGB88mmCUerVOYOG+tUTO
-         xKl7zB6RxEmK2QFLne2B73SruQd6rNR6rmKFSfhJcjoMU5tXPmS4i6crF9K1Dmu7nA9q
-         Qv3y+KdE9pHnNrOnREMRYoUL3frUwB0g9fmF30Ha7kOOghy644NOHJo0QLc81Ldyqr7G
-         hqXASB1JdsbCGX+XRHPaXcG4mDQmWswXqQ6OHO5qDlxyO+wy3DpWGA2G4+BqFYWqofGH
-         4+wQ==
+        bh=9E0IWYFyiet34GUIRVMyGpLW32yjKEtgrFC1/r6rNKU=;
+        b=CGzesLMduubLrglqTOrk625/28yMNbBRx2TLqCXAGcZIPX2zbbIoiO9CTii5ZCpHXN
+         a0c9g2I/cZqx/qw+QHayjyAavH5aQ6eiwTgwX5Dejt4QG/CByQEgcROTQgsimo+/ClH/
+         AGjf+RoaamehtR7kmFthAFTxtn5odTr0zqP+ZeCa16c6E1hY3htKaHZ1msvqWT/X+76l
+         LkDmg6natn6/rG7IF+bGy4PxNVWqy3Y1EMplsM8CY+dVj97S94UH4gHxZBapo6n6YIKy
+         awRfo+e9nOtcK6IV8fWcqMTqkiaNz3eeKQpdO521DhFmXpB10NLpRHYpNBCcMACevh0x
+         024A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797377994; x=1797982794;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=MDZAkIqsrQUkcuYOhTQuDkmOCH14Ug3lbS89GjNJ3bg=;
-        b=DygITuj6mb84H9HTArrFfR0/OHUhkhJh1Oj9cvGcQs92L2KU/1MyCn0PgyUPeVjYHn
-         5BPFut4h2J/8vjgVpmUNxDvS3F31dDDfrFg7DAwwg+LaNb8ViQ1g10Hwp4cXknRXfHyx
-         M8a750hiI0hwKolJZGov271dJqLHRbJxeoslGvu4rc8znW5P11aaW6zbU/NkTRfT7E5Z
-         IA/c8QRAU6Kf1AYb26y6Aho7MjcyIf7Da1tsKkdLO7uNDQFx/qg9j7qK5dZiEiZhnNZk
-         ctxWsDsNuEMfa7VXtQVRmhG07R/y18dv/xWtQxny9yqsNghcyx1X5rpG9pHnYeQUF9FI
-         s5aQ==
-X-Gm-Message-State: AB4q+uEXSR8qNbuvj2T/ZahaJtFqYqlFZ96Ym//RY+s/ziy8PmTyJ5Po
-	l5E7aVQTn2MADnyqD2hiDRlNxZSZKc1hvSnE3npEgXA/tFGP6M3XapiMPJCOc95VhAGOYyeCo17
-	F/GWwun8=
-X-Gm-Gg: AZFdTZdxsMHoQgWS0qjRMWmzioqASy3adiA4mmmHb/DT9P/7Y4FnTaR1npHQst5lxMW
-	C1pLbH0QfOHcNw3WIia8PcodWMpAj34BMrdZnxpP8FcmpBFBzMj2LnwuDqJWZ2lfscbd7lv9c6q
-	G8LJuIGxSEjxI+iD5gLEhz7p9tz2mV+VPw2BQ+trPO9jrUbcPuSUJDgXje+QhJk4Av9EQwnUuyF
-	EHIXtAw9GKV/jb0QJHfccZJ1aJtN5fr/TJa9FL5lpGXjhZbkm9jpZi2cV0q7xy4rsO6HjvhsNjI
-	nGxKqO6XCpEcgsd7ScYyoz9vsNrryHCr+bX92LTCQCYDjbtz69ZKxVl6OB4YN4zJin2Dw8Z+M7P
-	bgxdK11euOMwegeUSHPvPgxm4z9ytKPVU2xD2odGSkTFIgFWQoJr7RlMO7yCnBWy3I0elfGUPoT
-	pYSqYxUxpprv2VzJgZSRS59R/667XxkfI9PA5p79oKiS23UkckKJLTJWnU9Gha8KmumMDPwbWhA
-	krBjlNC7Kvf77+nWM9+3ocoHamAc0shp4HV7jjrQtstxw8zWpTBv1Uu9eoed2/UWJ9h6/VYKcxm
-	QcXPkte2WENN/pPWXnHpNsCF/c+FE0qq8gNsxRNG9j+stSG5z+J+mkMIpE0JWwdOPXZsLOBQLHi
-	Gb6cxQxvNeg4NNma2Gv7HEK6e/FIjZl88gBvHGuKKHSy+47mslg==
-X-Received: by 2002:a5d:6f0b:0:b0:48d:ee35:b3fe with SMTP id ffacd0b85a97d-4ea7a7921d4mr727264f8f.8.1797377993700;
-        Tue, 15 Dec 2026 15:39:53 -0800 (PST)
+        bh=9E0IWYFyiet34GUIRVMyGpLW32yjKEtgrFC1/r6rNKU=;
+        b=DNsC1qwwtQdMxv4ALxxPCk7okiVBflEhb5YYw42dSBDQJ+Q35zsZ4yLAXz9u1OhJnf
+         JrRbIpJxBvyjX0z6Wot034Xg+2ZGATg4djK4dNK3C/70bAO9vPa8SUhmqotW5E1Pm33J
+         Y2Iu39iFmL/yvSkWfI8a01IqSSwebv0PaKlY1SuP5EIpw8p0Zc88gcA0xG0H9DFMf1JN
+         M7ecNSF8fY5fsMuLIL9jfx2R7Tx7lMn3W69C8djH+VLHhh9FaGXuslcqM3dJpyrvFN1M
+         mgeD+sj2cB5ekXKZlJVkfiuOU2eS+jmLPPg+TJnaanYNqd3nC28F7ViDYLv83JV+cVa6
+         41QQ==
+X-Gm-Message-State: AB4q+uE+hWoXwOKqd0Nkhfch4EfC4k1rK7yC1rnb8CxdV6tYBVTmATlY
+	o0R4U7avTSYYE2dTHeHxx0B7dtCz5kvO5YCzVj+44YLalloBoy2+ooipjTTzxWC8o6cQUhUp9zu
+	j0AeI0y4=
+X-Gm-Gg: AZFdTZeKi0BPuAIUEgB9EmBfmce90/wzN3J2Ln5wbA6vXrlkyYhVMEgfb3RaTw8HtjP
+	Ye6YkgmP6/O6HJoRSSDa7pUoeVcT/f56iuFQHoDYq9E3ilKh0JX/tB7tZxgG97zrMIjaaG+d+wJ
+	GGIXZS/7oWgvp6MtYHEFghutHoDz841jZ0mv7dWWmCG0Y7o2sfOzWb44kPti1kjd9noE8ha3O8E
+	Y57pxK0WkxLWqCONEe5TFrjbaZGo0niwsNxBOHSRL7F5SA9wnelrjTHYTT95Togva1wUeccI0+P
+	Qj3RbfEugj9w4HXAdszsbzCqTOb9wP0+0mGkFQjqbYj/oMxyGIHNSM8uQLfDT5jZUReSF13h2GK
+	tQy8Dm/wLgjnAI7jXrI7lhUP6fYVFyuT+Ox9DIcT0MEF9BreHePIeU73vBBJeIcxIxGuE5hZTRK
+	AbUjrRCLFCgKtgkmjNNZ/W0Nxn60muiV1Ro5XW5FkOKI6+GrU0IoDIPaFEHVVanvHVhuArhJHS+
+	Tbd0+3kh7zfJBD3klHurvj4YrzswSACDr5pg4z0zW/sVDaMU21TZv9AJo1W3cSbli9JwibHa0AO
+	nOvYxKrd7WYBfZMHhnt/WtsSz8cr7B/xadlm8vNibRAlXqAOGNuGqgZ65fstDkkofDBxK7++NlY
+	i474HTphcRJ7oH8JKm10ifmOS1lD1JwtxmCyWl7Kh07VBFL2Z1Q==
+X-Received: by 2002:a05:6000:4912:b0:4a6:4f35:1bdb with SMTP id ffacd0b85a97d-4ea7f575c67mr812560f8f.39.1797377994332;
+        Tue, 15 Dec 2026 15:39:54 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.39.53
@@ -54,129 +54,91 @@ Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wan
         Tue, 15 Dec 2026 15:39:53 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 34/78] busybox: fix garbled ash tab completion
-Date: Wed, 16 Dec 2026 00:38:29 +0100
-Message-ID: <3ee6359b4f4f600533c515ed2995b191c8b0a17b.1797373627.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 35/78] spdx30_tasks: fix missing SPDX runtime dependencies
+Date: Wed, 16 Dec 2026 00:38:30 +0100
+Message-ID: <5af1dff4b63363cb158e209e02983491519b88ce.1797373627.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
 References: <cover.1797373627.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252991
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252992
 Content-Type: text/plain; charset="utf-8"
 
-From: Alex Kiernan <alex.kiernan@gmail.com>
+From: Pascal Eberhard <pascal.eberhard@se.com>
 
-busybox 1.37 moved line editing to stderr (fd47f056765a) but left the tab
-completion list on stdout, so a double-tab completion garbles the command
-line and leaves the cursor a line low. Backport the two upstream fixes,
-which are in 1.38.
+The runtime dependsOn relationship entries between software_Package
+is missing from the generated SPDX files.
 
-AI-Generated: Claude Code (Claude Opus 5.5)
-Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
+Remove the subpkgdata lookup as the final pkg_name is already resolved
+by collect_package_providers().
+
+Rename variables to avoid shadowing the 'dep' variable and to make it
+explicit which package/pkg name is being used.
+
+Signed-off-by: Pascal Eberhard <pascal.eberhard@se.com>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit a67f44021f39b19f42791441616ba57d522f1d00)
+[Adjusted context: wrynose does not have 28ffcc0653 ("spdx: Reformat")]
+Signed-off-by: Alexandre Marques <alexandre.marques@ctw.bmwgroup.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- ...printing-lines-during-tab-completion.patch | 37 +++++++++++++++++++
- ...needit-fix-left-over-print-to-stdout.patch | 33 +++++++++++++++++
- meta/recipes-core/busybox/busybox_1.37.0.bb   |  2 +
- 3 files changed, 72 insertions(+)
- create mode 100644 meta/recipes-core/busybox/busybox/0001-lineedit-fix-printing-lines-during-tab-completion.patch
- create mode 100644 meta/recipes-core/busybox/busybox/0002-lineedit-fix-left-over-print-to-stdout.patch
+ meta/lib/oe/spdx30_tasks.py | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/meta/recipes-core/busybox/busybox/0001-lineedit-fix-printing-lines-during-tab-completion.patch b/meta/recipes-core/busybox/busybox/0001-lineedit-fix-printing-lines-during-tab-completion.patch
-new file mode 100644
-index 00000000000..59ced37744d
---- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/0001-lineedit-fix-printing-lines-during-tab-completion.patch
-@@ -0,0 +1,37 @@
-+From 7e469dc3697df810973394b5cfaf81fbe48bc330 Mon Sep 17 00:00:00 2001
-+From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-+Date: Tue, 15 Apr 2025 23:45:54 +0200
-+Subject: [PATCH] lineedit: fix printing lines during tab completion
-+
-+Indentation and escape characters are all output to stderr now, but the
-+matches themself remained on stdout leading to garbled output on Tab
-+completion.
-+
-+Print the results to stderr as well to fix this.
-+
-+Fixes: fd47f056765a ("lineedit: print prompt and editing operations to stderr")
-+Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
-+Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
-+Upstream-Status: Backport [https://git.busybox.net/busybox/commit/?id=37abfb919dfa92132bc7a14c583016a46026729b]
-+Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
-+---
-+ libbb/lineedit.c | 5 +++--
-+ 1 file changed, 3 insertions(+), 2 deletions(-)
-+
-+diff --git a/libbb/lineedit.c b/libbb/lineedit.c
-+index 543a3f11c3e4..1f4b011008b6 100644
-+--- a/libbb/lineedit.c
-++++ b/libbb/lineedit.c
-+@@ -1170,9 +1170,10 @@ static void showfiles(void)
-+ 			);
-+ 		}
-+ 		if (ENABLE_UNICODE_SUPPORT)
-+-			puts(printable_string(matches[n]));
-++			fputs(printable_string(matches[n]), stderr);
-+ 		else
-+-			puts(matches[n]);
-++			fputs(matches[n], stderr);
-++		bb_putchar_stderr('\n');
-+ 	}
-+ }
-+ 
-diff --git a/meta/recipes-core/busybox/busybox/0002-lineedit-fix-left-over-print-to-stdout.patch b/meta/recipes-core/busybox/busybox/0002-lineedit-fix-left-over-print-to-stdout.patch
-new file mode 100644
-index 00000000000..03edb41f457
---- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/0002-lineedit-fix-left-over-print-to-stdout.patch
-@@ -0,0 +1,33 @@
-+From d19748647d03ca9a067119ce6e040fbd7b45c695 Mon Sep 17 00:00:00 2001
-+From: Ahmad Fatoum <a.fatoum@pengutronix.de>
-+Date: Tue, 15 Apr 2025 23:45:55 +0200
-+Subject: [PATCH] lineedit: fix left-over print to stdout
-+
-+There's code printing to stderr both before and after the single call to
-+puts inside put_cur_glyph_and_inc_cursor().
-+
-+This is likely an oversight as we want everything to go through the
-+same file descriptor, so switch it over to fputs.
-+
-+Fixes: fd47f056765a ("lineedit: print prompt and editing operations to stderr")
-+Signed-off-by: Ahmad Fatoum <a.fatoum@pengutronix.de>
-+Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
-+Upstream-Status: Backport [https://git.busybox.net/busybox/commit/?id=952a7b9cececa314b2f5a9827dac8213b1a74460]
-+Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
-+---
-+ libbb/lineedit.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/libbb/lineedit.c b/libbb/lineedit.c
-+index 1f4b011008b6..206fc36ef5c0 100644
-+--- a/libbb/lineedit.c
-++++ b/libbb/lineedit.c
-+@@ -451,7 +451,7 @@ static void put_cur_glyph_and_inc_cursor(void)
-+ 		 * have automargin (IOW: it is moving cursor to next line
-+ 		 * by itself (which is wrong for VT-10x terminals)),
-+ 		 * this will break things: there will be one extra empty line */
-+-		puts("\r"); /* + implicit '\n' */
-++		fputs("\r\n", stderr);
-+ #else
-+ 		/* VT-10x terminals don't wrap cursor to next line when last char
-+ 		 * on the line is printed - cursor stays "over" this char.
-diff --git a/meta/recipes-core/busybox/busybox_1.37.0.bb b/meta/recipes-core/busybox/busybox_1.37.0.bb
-index b020c923be3..6cabd625265 100644
---- a/meta/recipes-core/busybox/busybox_1.37.0.bb
-+++ b/meta/recipes-core/busybox/busybox_1.37.0.bb
-@@ -67,6 +67,8 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://CVE-2026-29004-01.patch \
-            file://CVE-2026-29004-02.patch \
-            file://CVE-2026-38754.patch \
-+           file://0001-lineedit-fix-printing-lines-during-tab-completion.patch \
-+           file://0002-lineedit-fix-left-over-print-to-stdout.patch \
-            "
- SRC_URI:append:libc-musl = " file://musl.cfg"
- SRC_URI:append:x86-64 = " file://sha_accel.cfg"
+diff --git a/meta/lib/oe/spdx30_tasks.py b/meta/lib/oe/spdx30_tasks.py
+index 62fc41f51a0..d7e2593f659 100644
+--- a/meta/lib/oe/spdx30_tasks.py
++++ b/meta/lib/oe/spdx30_tasks.py
+@@ -1129,9 +1129,13 @@ def create_spdx(d):
+ 
+ def create_package_spdx(d):
+     deploydir = Path(d.getVar("SPDXRUNTIMEDEPLOY"))
++    pkgdatadir = Path(d.getVar('PKGDATA_DIR'))
+ 
+     direct_deps = oe.spdx_common.collect_direct_deps(d, "do_create_spdx")
+ 
++    # providers[package_name] = pkg_name, where:
++    # - package_name is the name in the recipe in PACKAGES/RDEPENDS, and
++    # - pkg_name is the final name given by the package manager.
+     providers = oe.spdx_common.collect_package_providers(d, direct_deps)
+     pkg_arch = d.getVar("SSTATE_PKGARCH")
+ 
+@@ -1185,26 +1189,24 @@ def create_package_spdx(d):
+             if dep not in providers:
+                 continue
+ 
+-            (dep, _) = providers[dep]
++            dep_pkg_name, _ = providers[dep]
+ 
+-            if not oe.packagedata.packaged(dep, localdata):
++            if not os.path.exists(pkgdatadir / "runtime-reverse" / dep_pkg_name):
++                bb.debug(1, f"pkg_name {dep_pkg_name}, package {dep} missing for {package}")
+                 continue
+ 
+-            dep_pkg_data = oe.packagedata.read_subpkgdata_dict(dep, d)
+-            dep_pkg = dep_pkg_data["PKG"]
+-
+-            if dep in dep_package_cache:
+-                dep_spdx_package = dep_package_cache[dep]
++            if dep_pkg_name in dep_package_cache:
++                dep_spdx_package = dep_package_cache[dep_pkg_name]
+             else:
+-                bb.debug(1, "Searching for %s" % dep_pkg)
++                bb.debug(1, "Searching for %s" % dep_pkg_name)
+                 dep_spdx_package, _ = oe.sbom30.find_root_obj_in_jsonld(
+                     d,
+                     "packages-staging",
+-                    "package-" + dep_pkg,
++                    "package-" + dep_pkg_name,
+                     oe.spdx30.software_Package,
+                     software_primaryPurpose=oe.spdx30.software_SoftwarePurpose.install,
+                 )
+-                dep_package_cache[dep] = dep_spdx_package
++                dep_package_cache[dep_pkg_name] = dep_spdx_package
+ 
+             runtime_spdx_deps.add(dep_spdx_package)
+             seen_deps.add(dep)
