@@ -1,161 +1,183 @@
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.98565.1797337022983601459
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.98626.1797337167149296341
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 04:17:03 -0800
+ Tue, 15 Dec 2026 04:19:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=SAWc7cZk;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.41, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so6312175e9.2
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 04:17:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797337021; x=1797941821; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=G+KbV2uwmYyKnGmSmTtieJUMvIr/EEAEvHRwh4lCKGY=;
-        b=SAWc7cZkaWUMxYKeL9Q9bu3q7o0GKTniOhXQG53e0j6BHGUxJCPswQVgNuQdRS1ex3
-         jV/ljExVNSjYdydj1D8us0KLANkqTL+eLsoHrHex2ungw8Cb0F1nnsHHkm3s21l9hZiR
-         EWPzXTszayyJ+i9plAzqc4vMGRaZyl71MzH6k=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797337021; x=1797941821;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G+KbV2uwmYyKnGmSmTtieJUMvIr/EEAEvHRwh4lCKGY=;
-        b=VLDtH0Kx6ltNfMosMioybaqeEKi4kWJBB2KbnMDOTyVTqrY+bWHRJzUUaYADCDgUoa
-         SbGJ4XUCKKKjqYQQpwgEOedaB7yRh5F9zqBQaKnLl60NS2I4nZGWSb6xHdJ2Hluwu3+J
-         BR9SLS9mX/8LqRnFe/eNOzrWkr1k8AE1NC3l+7Y05wkjy4s+n6bqA2eczIQruENA+pYw
-         toaHgCHgemeBJODLBziL2J7PUDBmAnHnzxFn2irM1vO5yVWSawpA0YJJqiPY4/GYoVsA
-         CNcx+tDupS43EzK5edUoZC4ZWJPzQbn9Xhh6Yh8HbkpqMJEmWawm3BfzjfpD+FiGaCs8
-         axpw==
-X-Forwarded-Encrypted: i=1; AL+hErFwBvFWwF/NtcilUnxJXncNJUnwthMZsTSuUGA3miPOt0WdN34hgRNYEZogBqwRVuAq2i7vDN5PCJLnqXQSfb6/uQ==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uG4PYsVFF6McgN7kjDziP124GF3WeloVqbJPx0eSm+KPTPhDEoN
-	Qgj4o+1lH1cvdDaZppuYh0h+H0rwCYEXq5Lp4fafTEBGRlwxYDlEmVNLF1BVQkonSuE=
-X-Gm-Gg: AZFdTZep8p++euvD8b4QbVMOOpfvUyjijbsPgEWZ1KSR5wfO7YjmQijeZxxqdudN2FA
-	NEX5UhWAZZc6shL5Sqcaj0DG4U15y5zsit8gwpI2EvwLfepN0Ony3EaW2tv/DwKIPuY9A0HtmIJ
-	FkpkqIP8qJ9V9dODO+6VPVZeGsZUouI69tbSRO99QGtzfLcsbAaeZCLZ45LNvIuxR/RKFfD6N4w
-	n0/AmVSnasdffeQwx3jeRrNn5olRjYmW9++vHNNQMK6NRD++RX8TIukxnNhYhO2TsZlZzqss7fo
-	vweKg5dndmydsPLk0WbcrS63J3wHnnQloL8WF6a+R+/iNMjD9XMysANKYjq0+/ySRFzpX1zdZqF
-	CqYnlT7AGKteAbCWHubbK/1C0xcAUxNHjoCtZGHfoQxckBk4edKBOEGBoamhzdEc7c/jlRzaXxn
-	lrvQ6i24dB15725VXbBl+opZJnO1Y0tPx3We9dbw1vXqtfyJ91CcX+Mzbcxe8QfS9WN6pHzY1YV
-	tVFlGNV3oCp98ijHje6EcwOH1fb5IaTkQX4uMccLd7KurZ2RDcaZwFTN30gZj/4+UhNFH3v4ilc
-	rxJHkO5+5TzodPAzOsqiBrW3NnUmtakwJLvn7QW9mnF7zYuPxosqPze8YDVB1PcKIQ8MdxbTOgG
-	9lo0AVAgLTHfrH6A=
-X-Received: by 2002:a05:600c:b8d:b0:4bc:2f0e:b8 with SMTP id 5b1f17b1804b1-4bc36785d6fmr191593445e9.0.1797337021266;
-        Tue, 15 Dec 2026 04:17:01 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:bee:5c92:494d:deb6? ([2001:8b0:aba:5f3c:bee:5c92:494d:deb6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f2952fcsm3242064f8f.49.2026.12.15.04.17.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:17:00 -0800 (PST)
-Message-ID: <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
-Subject: Re: [bitbake-devel] Boolean values changes merged
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: bitbake-devel <bitbake-devel@lists.openembedded.org>, openembedded-core
-	 <openembedded-core@lists.openembedded.org>, openembedded-architecture
-	 <openembedded-architecture@lists.openembedded.org>
-Date: Tue, 15 Dec 2026 12:16:59 +0000
-In-Reply-To: <18F1420D6258DCE6.537320@lists.openembedded.org>
-References: <18F1420D6258DCE6.537320@lists.openembedded.org>
-Content-Type: text/plain; charset="UTF-8"
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=MemWbcDv;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 019D5C08CAC
+	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:19:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4AE9C60080;
+	Tue, 15 Dec 2026 12:19:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A16B1103C1B9F;
+	Tue, 15 Dec 2026 13:19:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797337159; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Ef6WbFRPjcy3o+GRt8G5QDDDpASZyQy0pCBcQOS32bg=;
+	b=MemWbcDvVp4XRouLTDRn6YQ0RVinIzeSC1fR+KefAsQmiXWGVEnXnWtSHsDs7h4lx0/Qeq
+	wFf+mwZIByx0DjYieo42y0o5rOtBjJlmBSLW10GOLvMHdHKBkgxVae9EA0GrC782Sc732R
+	pbANyh71U74O6jtenDuXiBcKf69fXndbw4EaHL6hx8HQbY1JvrcgPH81DhNiI9VQ7Vfg26
+	qArVPJ3oaq3pXDrgtlVdvfZhSjAt3jgxL73IjPXoS0yUDmTa6lMZwsHykMCks8sJJ30/6U
+	swKN3aOzHWxsr/p2cF7j3QVx3kCptSiKlqyX5ERLJibR/SsQyLqNNsmO4WlnUw==
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
-MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 13:19:17 +0100
+Message-Id: <DNLAUJI4IQGB.186UAC768HPMO@bootlin.com>
+Cc: "Michal Sieron" <michal.sieron@nokia.com>
+From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+To: <michalwsieron@gmail.com>, <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core] [PATCH 2/2] oe/utils: Clear TARGET_VENDOR in
+ make_arch_independent
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261214-allarch-case-v1-0-c06accef7177@nokia.com>
+ <20261214-allarch-case-v1-2-c06accef7177@nokia.com>
+In-Reply-To: <20261214-allarch-case-v1-2-c06accef7177@nokia.com>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:17:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252878
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:19:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252879
 
-On Mon, 2026-12-14 at 23:19 +0000, Richard Purdie via bitbake-devel wrote:
-> I just wanted to let people know, I merged the boolean type support
-> into bitbake and updated OE-Core to use boolean values in many places.
->=20
-> It has been under discussion for a while, things felt ready. I wanted
-> to do it now, before we get any closer to the holidays, rather than
-> wait and then have to defer until January.=C2=A0
->=20
-> I also wanted to keep it close to the layer changes, we may as well
-> migrate these things together.
->=20
-> The biggest impact is on task flags like nostamp and noexec. Hopefully
-> things shouldn't be too hard to convert and core had the significant
-> share of references. I did send migration patches for meta-openembedded
-> and meta-virtualization since I had them from testing.
+On Mon Dec 14, 2026 at 12:42 PM CET, Michal Sieron via openembedded-core wr=
+ote:
+> With this stamp dirs for allarch recipes are vendor independent,
+> the same way ${TMPDIR}/sysroots-components/all is.
+>
+> Fixes [YOCTO #16556]
+>
+> Signed-off-by: Michal Sieron <michal.sieron@nokia.com>
+> ---
 
-I have a few extra changes I think we need to make, probably
-EXCLUDE_FROM_WORLD will have the most impact but I think we should also
-get it done now. I'll send these shortly.
+Hi Michal,
 
-I was was asked for and agree a list of the changed variables would be
-useful. As things stand, I have changed or plan to change:
+Thanks for your patches. Yet, I believe the fix is introducing another
+issue:
 
-BitBake
+ERROR: lib32-libcxx-23.1.7-r0 do_compile: Execution of '/srv/pokybuild/yoct=
+o-worker/qemux86-world/build/build/tmp/work/x86-pokymllib32-linux/lib32-lib=
+cxx/23.1.7/temp/run.do_compile.1505390' failed with exit code 1
+...
+| [1777/1845] : && /srv/pokybuild/yocto-worker/qemux86-world/build/build/tm=
+p/work/x86-pokymllib32-linux/lib32-libcxx/23.1.7/recipe-sysroot-native/usr/=
+bin/i686-pokymllib32-linux/i686-pokymllib32-linux-clang++ --sysroot=3D/srv/=
+pokybuild/yocto-worker/qemux86-world/build/build/tmp/work/x86-pokymllib32-l=
+inux/lib32-libcxx/23.1.7/lib32-recipe-sysroot -fPIC -m32  -D_TIME_BITS=3D64=
+ -D_FILE_OFFSET_BITS=3D64 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=
+=3D2 -Wformat -Wformat-security -Werror=3Dformat-security  --sysroot=3D/srv=
+/pokybuild/yocto-worker/qemux86-world/build/build/tmp/work/x86-pokymllib32-=
+linux/lib32-libcxx/23.1.7/lib32-recipe-sysroot  -O2 -g   -ffile-prefix-map=
+=3D/srv/pokybuild/yocto-worker/qemux86-world/build/build/tmp/work-shared/ll=
+vm-project-source-23.1.7-r0/sources/llvm-project-23.1.7.src=3D/usr/src/debu=
+g/lib32-libcxx/23.1.7  -ffile-prefix-map=3D/srv/pokybuild/yocto-worker/qemu=
+x86-world/build/build/tmp/work/x86-pokymllib32-linux/lib32-libcxx/23.1.7/bu=
+ild=3D/usr/src/debug/lib32-libcxx/23.1.7  -ffile-prefix-map=3D/srv/pokybuil=
+d/yocto-worker/qemux86-world/build/build/tmp/work/x86-pokymllib32-linux/lib=
+32-libcxx/23.1.7/lib32-recipe-sysroot=3D  -ffile-prefix-map=3D/srv/pokybuil=
+d/yocto-worker/qemux86-world/build/build/tmp/work/x86-pokymllib32-linux/lib=
+32-libcxx/23.1.7/recipe-sysroot-native=3D  -pipe -fvisibility-inlines-hidde=
+n -Werror=3Ddate-time -Werror=3Dunguarded-availability-new -Wall -Wextra -W=
+no-unused-parameter -Wwrite-strings -Wcast-qual -Wmissing-field-initializer=
+s -Wimplicit-fallthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-=
+virtual-dtor -Wdelete-non-virtual-dtor -Wno-comment -Wstring-conversion -Wn=
+o-pass-failed -fdiagnostics-color -ffunction-sections -fdata-sections -Xcla=
+ng -fno-pch-timestamp  -O2 -g -DNDEBUG  -shared -Wl,-O1 -Wl,--hash-style=3D=
+gnu -Wl,--as-needed -Wl,-z,relro,-z,now -Wl,-z,defs -Wl,-z,nodelete -Wl,-so=
+name,libc++abi.so.1 -o lib/libc++abi.so.1.0 libcxxabi/src/CMakeFiles/cxxabi=
+_shared_objects.dir/cxa_aux_runtime.cpp.o libcxxabi/src/CMakeFiles/cxxabi_s=
+hared_objects.dir/cxa_default_handlers.cpp.o libcxxabi/src/CMakeFiles/cxxab=
+i_shared_objects.dir/cxa_demangle.cpp.o libcxxabi/src/CMakeFiles/cxxabi_sha=
+red_objects.dir/cxa_exception_storage.cpp.o libcxxabi/src/CMakeFiles/cxxabi=
+_shared_objects.dir/cxa_guard.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_=
+objects.dir/cxa_handlers.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objec=
+ts.dir/cxa_vector.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/=
+cxa_virtual.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib=
+_exception.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_=
+stdexcept.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_t=
+ypeinfo.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/abort_mess=
+age.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/fallback_mallo=
+c.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/private_typeinfo=
+.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_new_delete=
+.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_exception.cpp=
+.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_personality.cpp.o=
+ libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_thread_atexit.cpp.o=
+   && :
+| FAILED: [code=3D1] lib/libc++abi.so.1.0
+| : && /srv/pokybuild/yocto-worker/qemux86-world/build/build/tmp/work/x86-p=
+okymllib32-linux/lib32-libcxx/23.1.7/recipe-sysroot-native/usr/bin/i686-pok=
+ymllib32-linux/i686-pokymllib32-linux-clang++ --sysroot=3D/srv/pokybuild/yo=
+cto-worker/qemux86-world/build/build/tmp/work/x86-pokymllib32-linux/lib32-l=
+ibcxx/23.1.7/lib32-recipe-sysroot -fPIC -m32  -D_TIME_BITS=3D64 -D_FILE_OFF=
+SET_BITS=3D64 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=3D2 -Wformat =
+-Wformat-security -Werror=3Dformat-security  --sysroot=3D/srv/pokybuild/yoc=
+to-worker/qemux86-world/build/build/tmp/work/x86-pokymllib32-linux/lib32-li=
+bcxx/23.1.7/lib32-recipe-sysroot  -O2 -g   -ffile-prefix-map=3D/srv/pokybui=
+ld/yocto-worker/qemux86-world/build/build/tmp/work-shared/llvm-project-sour=
+ce-23.1.7-r0/sources/llvm-project-23.1.7.src=3D/usr/src/debug/lib32-libcxx/=
+23.1.7  -ffile-prefix-map=3D/srv/pokybuild/yocto-worker/qemux86-world/build=
+/build/tmp/work/x86-pokymllib32-linux/lib32-libcxx/23.1.7/build=3D/usr/src/=
+debug/lib32-libcxx/23.1.7  -ffile-prefix-map=3D/srv/pokybuild/yocto-worker/=
+qemux86-world/build/build/tmp/work/x86-pokymllib32-linux/lib32-libcxx/23.1.=
+7/lib32-recipe-sysroot=3D  -ffile-prefix-map=3D/srv/pokybuild/yocto-worker/=
+qemux86-world/build/build/tmp/work/x86-pokymllib32-linux/lib32-libcxx/23.1.=
+7/recipe-sysroot-native=3D  -pipe -fvisibility-inlines-hidden -Werror=3Ddat=
+e-time -Werror=3Dunguarded-availability-new -Wall -Wextra -Wno-unused-param=
+eter -Wwrite-strings -Wcast-qual -Wmissing-field-initializers -Wimplicit-fa=
+llthrough -Wcovered-switch-default -Wno-noexcept-type -Wnon-virtual-dtor -W=
+delete-non-virtual-dtor -Wno-comment -Wstring-conversion -Wno-pass-failed -=
+fdiagnostics-color -ffunction-sections -fdata-sections -Xclang -fno-pch-tim=
+estamp  -O2 -g -DNDEBUG  -shared -Wl,-O1 -Wl,--hash-style=3Dgnu -Wl,--as-ne=
+eded -Wl,-z,relro,-z,now -Wl,-z,defs -Wl,-z,nodelete -Wl,-soname,libc++abi.=
+so.1 -o lib/libc++abi.so.1.0 libcxxabi/src/CMakeFiles/cxxabi_shared_objects=
+.dir/cxa_aux_runtime.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.d=
+ir/cxa_default_handlers.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_object=
+s.dir/cxa_demangle.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir=
+/cxa_exception_storage.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects=
+.dir/cxa_guard.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa=
+_handlers.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_vect=
+or.cpp.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_virtual.cpp=
+.o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_exception.cpp.=
+o libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_stdexcept.cpp.o=
+ libcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_typeinfo.cpp.o l=
+ibcxxabi/src/CMakeFiles/cxxabi_shared_objects.dir/abort_message.cpp.o libcx=
+xabi/src/CMakeFiles/cxxabi_shared_objects.dir/fallback_malloc.cpp.o libcxxa=
+bi/src/CMakeFiles/cxxabi_shared_objects.dir/private_typeinfo.cpp.o libcxxab=
+i/src/CMakeFiles/cxxabi_shared_objects.dir/stdlib_new_delete.cpp.o libcxxab=
+i/src/CMakeFiles/cxxabi_shared_objects.dir/cxa_exception.cpp.o libcxxabi/sr=
+c/CMakeFiles/cxxabi_shared_objects.dir/cxa_personality.cpp.o libcxxabi/src/=
+CMakeFiles/cxxabi_shared_objects.dir/cxa_thread_atexit.cpp.o   && :
+| /srv/pokybuild/yocto-worker/qemux86-world/build/build/tmp/work/x86-pokyml=
+lib32-linux/lib32-libcxx/23.1.7/recipe-sysroot-native/usr/bin/i686-pokymlli=
+b32-linux/i686-pokymllib32-linux-ld: cannot find crtbeginS.o: No such file =
+or directory
+| /srv/pokybuild/yocto-worker/qemux86-world/build/build/tmp/work/x86-pokyml=
+lib32-linux/lib32-libcxx/23.1.7/recipe-sysroot-native/usr/bin/i686-pokymlli=
+b32-linux/i686-pokymllib32-linux-ld: cannot find -lstdc++: No such file or =
+directory
+| /srv/pokybuild/yocto-worker/qemux86-world/build/build/tmp/work/x86-pokyml=
+lib32-linux/lib32-libcxx/23.1.7/recipe-sysroot-native/usr/bin/i686-pokymlli=
+b32-linux/i686-pokymllib32-linux-ld: cannot find -lgcc: No such file or dir=
+ectory
+| i686-pokymllib32-linux-clang++: error: linker command failed with exit co=
+de 1 (use -v to see invocation)
 
-BB_GENERATE_MIRROR_TARBALLS, BB_GENERATE_SHALLOW_TARBALLS
-BB_LOG_HOST_STAT_ON_FAILURE, BB_LOG_HOST_STAT_ON_INTERVAL
-EXCLUDE_FROM_WORLD
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/59/builds/5223
 
-BitBake Flags
+It's even worse than that, as I can see some bad interaction with the
+sstate-cache while building locally: building with an empty sstate-cache
+will show the above error, but building with a cache populated by a
+previous build without this patch will retrieve the data from the cache
+and lead to a successful build.
 
-[noexec], [nostamp], [fakeroot], [manualfakeroot], [network],
-[selfstamp], [quieterrors]
-[func], [python], [task], [export], [unexport]
+Can you have a look at the issue?
 
-OE-Core: build behaviour
+Thanks,
+Mathieu
 
-CCACHE_DISABLE, CLEANBROKEN, DEBUG_BUILD
-INHIBIT_DEFAULT_DEPS, INHIBIT_PACKAGE_DEBUG_SPLIT,
-INHIBIT_SYSROOT_STRIP
-SSTATE_SKIP_CREATION, SSTATE_VERIFY_SIG
-LICENSE_CREATE_PACKAGE, NPM_INSTALL_DEV, SBOM_CVE_CHECK_SHOW_WARNINGS
-UPSTREAM_CHECK_COMMITS, UPSTREAM_VERSION_UNKNOWN
+--=20
+Mathieu Dubois-Briand, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-OE-Core: features
-
-GI_DATA_ENABLED, GIDOCGEN_ENABLED, GTKDOC_ENABLED, EXEWRAPPER_ENABLED,
-ENABLE_WIDEC, KCONFIG_CONFIG_ENABLE_MENUCONFIG,
-OVERLAYFS_ETC_CREATE_MOUNT_DIRS, OVERLAYFS_ETC_EXPOSE_LOWER,
-OVERLAYFS_ETC_USE_ORIG_INIT_NAME
-
-OE-Core: kernel, U-Boot and FIT
-
-KERNEL_DEBUG, KERNEL_DTBVENDORED, INITRAMFS_IMAGE_BUNDLE
-UBOOT_SIGN_ENABLE, UBOOT_INITIAL_ENV_BINARY,
-UBOOT_INITIAL_ENV_BINARY_REDUND, FIT_KERNEL_SIGN_ENABLE,
-FIT_SIGN_INDIVIDUAL
-
-OE-Core: testing
-
-TESTIMAGE_AUTO, QEMU_USE_KVM, PTEST_EXPECT_FAILURE
-
-
-and since we live in this brave new AI world, Claude suggests the
-following to find potential references that need fixing!
-
-VARS=3D'BB_GENERATE_MIRROR_TARBALLS|BB_GENERATE_SHALLOW_TARBALLS|BB_LOG_HOS=
-T_STAT_ON_FAILURE|BB_LOG_HOST_STAT_ON_INTERVAL|CCACHE_DISABLE|CLEANBROKEN|D=
-EBUG_BUILD|ENABLE_WIDEC|EXCLUDE_FROM_WORLD|EXEWRAPPER_ENABLED|FIT_KERNEL_SI=
-GN_ENABLE|FIT_SIGN_INDIVIDUAL|GIDOCGEN_ENABLED|GI_DATA_ENABLED|GTKDOC_ENABL=
-ED|INHIBIT_DEFAULT_DEPS|INHIBIT_PACKAGE_DEBUG_SPLIT|INHIBIT_SYSROOT_STRIP|I=
-NITRAMFS_IMAGE_BUNDLE|KCONFIG_CONFIG_ENABLE_MENUCONFIG|KERNEL_DEBUG|KERNEL_=
-DTBVENDORED|LICENSE_CREATE_PACKAGE|NPM_INSTALL_DEV|OVERLAYFS_ETC_CREATE_MOU=
-NT_DIRS|OVERLAYFS_ETC_EXPOSE_LOWER|OVERLAYFS_ETC_USE_ORIG_INIT_NAME|PTEST_E=
-XPECT_FAILURE|QEMU_USE_KVM|SBOM_CVE_CHECK_SHOW_WARNINGS|SSTATE_SKIP_CREATIO=
-N|SSTATE_VERIFY_SIG|TESTIMAGE_AUTO|UBOOT_INITIAL_ENV_BINARY|UBOOT_INITIAL_E=
-NV_BINARY_REDUND|UBOOT_SIGN_ENABLE|UPSTREAM_CHECK_COMMITS|UPSTREAM_VERSION_=
-UNKNOWN'
-FLAGS=3D'noexec|nostamp|fakeroot|manualfakeroot|network|selfstamp|quieterro=
-rs|func|python|task|export|unexport|nodeprrecs'
-INC=3D"--include=3D*.bb --include=3D*.bbappend --include=3D*.bbclass --incl=
-ude=3D*.inc --include=3D*.conf --include=3D*.py --include=3D*.sh"
-{
-  grep -rnwE "$VARS" $INC .
-  grep -rnE "\[($FLAGS)\]|VarFlag\([^)]*['\"]($FLAGS)['\"]|ARCHIVER_MODE\[(=
-diff|dumpdata|recipe)\]" $INC . | grep -v 'PACKAGECONFIG\['
-} | if [ -n "$ALL" ]; then cat; else grep -vE "[:=3D]\s*(True|False)\s*$|ge=
-tBool|, (True|False)\)|^\S+:\s*#"; fi
-
-
-Cheers,
-
-Richard
