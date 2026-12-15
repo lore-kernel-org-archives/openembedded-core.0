@@ -1,105 +1,78 @@
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.178.1797353804419815895
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.177.1797353804837715945
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 08:56:44 -0800
+ Tue, 15 Dec 2026 08:56:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=hq946JhB;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=ujF7w01r;
  spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 096B5497
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AD220143D
 	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 08:56:41 -0800 (PST)
 Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4D3513F632
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 05B643F632
 	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 08:56:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797353803; bh=PMGMg97cz4mr7sh1Empj5LoLnDWfjRPceP8Y0Mqf5U0=;
-	h=From:To:Subject:Date:From;
-	b=hq946JhBnXW48NOizeGnt6FGL4S8wRckTC+6JrlwJLPrrGXeZnmlwNJPnrGWV+bad
-	 UAzEyapmSm098mI5NiRVRMwTgT5OM8m2mZ7MlTlVM9wAMSSpPofBkmpPowSc6zFw7v
-	 ecYsThDNxGKGXTVcqNat+4HYEUmK8QVA/vc8P0H8=
+	t=1797353804; bh=1QE3L1P9WapckpZ06p5ucwM5tzbEglEwKq7LcTZz9ls=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=ujF7w01rFg7tJ4nCfMQsXq9Msy/EJ2TVMahF6gGbOXkv5nkAoLJcOyRurxh1vIboG
+	 qtud7cwF0XU16LvJhzsy4LrNT56fTManZhIVqtTeP90RMZulQi6qbV3yms0yJKoe0t
+	 fFKHb0DXWOII+w2RfscsLLkZR53ybrJrU45xX1Ek=
 From: Ross Burton <ross.burton@arm.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 1/8] classes/dlopen-rdepends: add class
-Date: Tue, 15 Dec 2026 16:56:31 +0000
-Message-ID: <20261215165638.3352156-1-ross.burton@arm.com>
+Subject: [PATCH 2/8] classes/dlopen-rdepends: clean up loop and warnings
+Date: Tue, 15 Dec 2026 16:56:32 +0000
+Message-ID: <20261215165638.3352156-2-ross.burton@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215165638.3352156-1-ross.burton@arm.com>
+References: <20261215165638.3352156-1-ross.burton@arm.com>
 MIME-Version: 1.0
 X-ARM-No-Footer: NoDisclaimer
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:56:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252925
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252926
 Content-Type: text/plain; charset="utf-8"
 
-There is more than just systemd using the ELF .note.dlopen metadata to
-expose what libraries will be opened using dlopen() at runtime, notably
-kbd and libSDL3.
-
-Move systemd/dlopen-deps.inc into a new class called dlopen-rdepends,
-and update systemd.bb to use it.
+Use for/else to avoid having a 'found' boolean, and show all of the
+dependency information (such as the description) when searching fails.
 
 Signed-off-by: Ross Burton <ross.burton@arm.com>
 ---
- .../dlopen-rdepends.bbclass}                           | 10 ++++++++--
- meta/recipes-core/systemd/systemd_262.2.bb             |  4 +---
- 2 files changed, 9 insertions(+), 5 deletions(-)
- rename meta/{recipes-core/systemd/dlopen-deps.inc =3D> classes-recipe/dl=
-open-rdepends.bbclass} (92%)
+ meta/classes-recipe/dlopen-rdepends.bbclass | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/meta/recipes-core/systemd/dlopen-deps.inc b/meta/classes-rec=
-ipe/dlopen-rdepends.bbclass
-similarity index 92%
-rename from meta/recipes-core/systemd/dlopen-deps.inc
-rename to meta/classes-recipe/dlopen-rdepends.bbclass
-index 18c5595d14e..16dcd24b011 100644
---- a/meta/recipes-core/systemd/dlopen-deps.inc
+diff --git a/meta/classes-recipe/dlopen-rdepends.bbclass b/meta/classes-r=
+ecipe/dlopen-rdepends.bbclass
+index 16dcd24b011..17adac0a902 100644
+--- a/meta/classes-recipe/dlopen-rdepends.bbclass
 +++ b/meta/classes-recipe/dlopen-rdepends.bbclass
-@@ -1,8 +1,14 @@
-+# Generate RDEPENDS based on .note.dlopen entries in ELF files,
-+# as described in this specification:
-+#
-+# https://uapi-group.org/specifications/specs/elf_dlopen_metadata/
-+#
-+# As the sonames are looked up in the pkgdata shlibs files, the
-+# providers of the libraries must be in DEPENDS.
-+
- PACKAGEFUNCS =3D+ "package_generate_dlopen_deps"
-=20
- python package_generate_dlopen_deps() {
--    # https://systemd.io/ELF_DLOPEN_METADATA/
--
-     import os, struct, json
-=20
-     def extract_segment(filename, segment):
-diff --git a/meta/recipes-core/systemd/systemd_262.2.bb b/meta/recipes-co=
-re/systemd/systemd_262.2.bb
-index 1331ea24948..17f493797b0 100644
---- a/meta/recipes-core/systemd/systemd_262.2.bb
-+++ b/meta/recipes-core/systemd/systemd_262.2.bb
-@@ -9,7 +9,7 @@ DEPENDS:append:libc-musl =3D " libucontext"
-=20
- SECTION =3D "base/shell"
-=20
--inherit useradd pkgconfig meson perlnative python3native update-rc.d upd=
-ate-alternatives systemd gettext bash-completion manpages features_check =
-mime
-+inherit useradd pkgconfig meson perlnative python3native update-rc.d upd=
-ate-alternatives systemd gettext bash-completion manpages features_check =
-mime dlopen-rdepends
-=20
- # unmerged-usr support is deprecated upstream, taints the system and wil=
-l be
- # removed in the near future. Fail the build if it is not enabled.
-@@ -951,8 +951,6 @@ pkg_prerm:udev-hwdb () {
- 	rm -f $D${sysconfdir}/udev/hwdb.bin
- }
-=20
--require dlopen-deps.inc
--
- python do_warn_musl() {
-     if d.getVar('TCLIBC') =3D=3D "musl":
-         bb.warn("Using systemd with musl is experimental, see https://gi=
-thub.com/systemd/systemd/blob/9ca4334/NEWS#L524 for details")
+@@ -74,17 +74,15 @@ python package_generate_dlopen_deps() {
+                     elf.open()
+                     for dep in parse(extract_segment(f, ".note.dlopen"),=
+ elf.isLittleEndian()):
+                         # soname list contains alternatives; find the fi=
+rst available provider
+-                        found =3D False
+                         for soname in dep["soname"]:
+                             if soname in shlibs:
+                                 package, version =3D list(shlibs[soname]=
+.values())[0]
+                                 dependency =3D dep_map[dep["priority"]]
+                                 bb.note(f"{pkg}: adding {dependency} on =
+{package} via .note.dlopen")
+                                 d.appendVar(f"{dependency}:{pkg}", f" {p=
+ackage} (>=3D {version})")
+-                                found =3D True
+                                 break
+-                        if not found:
+-                            bb.warn(f"cannot find any provider for dlope=
+n dependency: {dep['soname']}")
++                        else:
++                            bb.warn(f"cannot find any provider for dlope=
+n dependency: {dep}")
+                 except oe.qa.NotELFFileError as e:
+                     bb.note(f"Cannot extract ELF notes: {e}")
+                     pass
 --=20
 2.43.0
 
