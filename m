@@ -1,186 +1,172 @@
-Received: from mailout4.zoneedit.com (mailout4.zoneedit.com [64.68.198.64])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4507.1797365396889743432
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4710.1797366000553940068
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 12:09:57 -0800
+ Tue, 15 Dec 2026 12:20:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: denix.org, ip: 64.68.198.64, mailfrom: denis@denix.org)
-Received: from localhost (localhost [127.0.0.1])
-	by mailout4.zoneedit.com (Postfix) with ESMTP id BF29540A47;
-	Tue, 15 Dec 2026 20:09:55 +0000 (UTC)
-Received: from mailout4.zoneedit.com ([127.0.0.1])
-	by localhost (zmo14-pco.easydns.vpn [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id vm036v4EevFP; Tue, 15 Dec 2026 20:09:55 +0000 (UTC)
-Received: from mail.denix.org (pool-100-15-87-159.washdc.fios.verizon.net [100.15.87.159])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mailout4.zoneedit.com (Postfix) with ESMTPSA id 6028240761;
-	Tue, 15 Dec 2026 20:09:51 +0000 (UTC)
-Received: by mail.denix.org (Postfix, from userid 1000)
-	id 083F0164888; Tue, 15 Dec 2026 15:09:51 -0500 (EST)
-Date: Tue, 15 Dec 2026 15:09:50 -0500
-From: Denys Dmytriyenko <denis@denix.org>
-To: richard.purdie@linuxfoundation.org
-Cc: Peter Kjellerstedt <peter.kjellerstedt@axis.com>,
-	bitbake-devel <bitbake-devel@lists.openembedded.org>,
-	openembedded-core <openembedded-core@lists.openembedded.org>,
-	openembedded-architecture <openembedded-architecture@lists.openembedded.org>
-Subject: Re: [Openembedded-architecture] [bitbake-devel] Boolean values
- changes merged
-Message-ID: <20261215200950.GO6542@denix.org>
-References: <18F1420D6258DCE6.537320@lists.openembedded.org>
- <7fb2ec22cb5839f0ec82f8ba811537924f9890f3.camel@linuxfoundation.org>
- <DB5PR02MB102135728D67DD4E4E1D7A1D8EF5F2@DB5PR02MB10213.eurprd02.prod.outlook.com>
- <102d03f8d40978c901b37eb91a2ac2b9220165d7.camel@linuxfoundation.org>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Q6nZ/UFi;
+ spf=pass (domain: gmail.com, ip: 209.85.219.50, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9217fbf97fbso10314846d6.2
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 12:20:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797366000; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KDF5jxmKNSN+HS1UXz3sAsn12i5YXTYu0mPORn9SdKv/O6lCmYwBzwndq4XFpCo68V
+         IlY8YpnljAooyG+F/gunT+F4ZUvb0vOSKOeiiJ3nvE4q/14hdWaz+Qldp2RYx51zolgN
+         oXz5EngdExd7cJwdsvmcAPJLuY6aIuHwgCWL4Y0j8HH/R3u7mJF/BAPRWFhKMcfDF9b2
+         ureSDX1cZWqUARLKZbbz0t1IAdo9MflRczquSBp6l2J5PuCzktlv1K874S2Oe80QCDFi
+         NpxEcEgytlTA5rfbRIFu317c/OD0YLHXnarvgBsQsPt5x2lLzUBqnMHShp0kDP07zUYp
+         AyjQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ireO/IZmxZZKJnUNRMGhyGxeOuVgUXoQBkrQAPVvBp4=;
+        fh=z/SCAR2/gBSi9u6haJaAnv8Tj0scfpqDZoXMmw5d3CE=;
+        b=ed8ETzTWcxUxQXy2ygp1ooVMo1+oRwXTH31Nh9ukxB4d0KGE5xW71wUiA2n2q8ryxz
+         TGlvR65W2TZcIVMHttV4nVQ3RTIx3CR2CETkAQpt2E2vzH/a4/5wAOAhPnvJ9te9Z8J3
+         k5ag5k40P/k2u1L4T83+sBT5vECFA7Y1qrjvjSZyQBpFUMWJMjPDC+7b2UHrwZmG41tG
+         iTF8A60f0CNZ8c6thXe9Lffgy75Fb1ucLOmq7dy6mqFwIfEE7rtFFO46QdVZ/KhfhoTl
+         RtsmaA2gffnNNFHX1/FUgR8RazOMVgdE6psIZETQzcxPvQIIt6pNeSt7fw1KGb1nG/WC
+         bPRQ==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797366000; x=1797970800; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ireO/IZmxZZKJnUNRMGhyGxeOuVgUXoQBkrQAPVvBp4=;
+        b=Q6nZ/UFiEYcTFlZaM5F7HnVKTwdhgldCIN/NuwAMMkY9hd2mF6A+traaL4QUH4Hkov
+         7O2ywr9lCcFTLyxYkkfhMhT5AYXeOgoC7UsZl5cZXKlMKJ11ajUlmW7pHLEZRtRCl4RD
+         gxHPx9wELgkdgydL4Kof6L8o4iAK0zgvDmCVO4D+J1Ymc3zJrRBJMf24m85pvP1MNwqJ
+         /9Jr7j3+qRTV5U7NCa5aK7PzIrzNgST1e+p8mbldhlWQjwrIDihTeOPL4oY3jYcX5J2P
+         ZmCdwDQdQjFg8iU/jeS+SIBeK4VMQw45AeYpeXYzUyTMcctfafI7enCWWxMwFGI+kFiH
+         D8cA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797366000; x=1797970800;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ireO/IZmxZZKJnUNRMGhyGxeOuVgUXoQBkrQAPVvBp4=;
+        b=jsS4TINeyC8sEerojGTaq7EJEyteAYQCc+JiDCXHC/XDtAG8IF3jedeFx1Gdnml+/h
+         FqNl6fzpmSEQa+d2HyzLggqLRo307gGFC6kIuo6ahUiZM5Qh2jKG1vQVQej/b34b4/8T
+         dyut5twGxHYOXT5LvFuTcoJoQnZxrs3AlepAND8VpPu3+YMQC3NTIGzP/bAzjyIuJ+rJ
+         f1g9Cjbfe0+8UuRqxKJli/wwIbZCfhrvtRUVwfmLOkpIg92Cls+R94oY2as1QT11x+C8
+         VT+YQzK8sxsdgbNJbDImorTldK8DQTcFIMEEN2Mxvy02SXd8KTEpdx5nID4aAQmi12T/
+         ubVg==
+X-Forwarded-Encrypted: i=1; AL+hErHL55aVg3PoY23BWCowawF2WJJ+yfvTZU5fS5u9NrHbBLA2aiKUD3eUTIvZvK3DdbWrNittsXvLyApXHrazwvx+ew==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGocLC+3xWaY9cu45AFLCErz+1ai7ewKxJHs1ciKrZ44arl4g67
+	n3qMINnvAdU5BFYSFycfzY52+PX+8eV7hVRmXQeHrPURGEkWAB9/2hVLFH7b4u6qJI9dlFJNULR
+	vAHVxZi5RWwDl+Bp/TAvcmenPSYWJDbk=
+X-Gm-Gg: AZFdTZeS7RmthcZoJ4MVWCzznXWhYDSBwXILyPKkkdfunMngNKsCQM9rbOJzQ7KzHa6
+	MC9qEKkGi1b/OHMXVAF5tTOpWc0Gm8/UPlrssHqdBQUxQ23hbU7OedZf2RbzjtV8w8EpSswLz2E
+	Is1OOwWiyQ8PL9vHttLxmFvQf0VWQ9JZlQAHCrub6ckgcyISJvyKcW6XpbzoUkkng5Sx8DcpgCi
+	9QFnmQFgRrgnbFZb7El+KkDAOHyJphF8Cuf2RgpN/x9/yiaG6f1UmpvF8QjlZbjwyaFP7+m5e8J
+	YgiMbHbnwpT0MWNib9GMIQsIAEFgQVPxf/voqvaZiAYWwf5TTWUNeOtgnyRjcPOm+j5hMMcX7g/
+	Je3NCMpLLbXxEEA6pzQMYVICt923zzfmn2hgd29dYoW2t+XH8Vfotyogsk9CeEF3AJXcwitw=
+X-Received: by 2002:ad4:5d62:0:b0:923:f05d:8dfa with SMTP id
+ 6a1803df08f44-9243599bd39mr6398786d6.54.1797365999660; Tue, 15 Dec 2026
+ 12:19:59 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <102d03f8d40978c901b37eb91a2ac2b9220165d7.camel@linuxfoundation.org>
-User-Agent: Mutt/1.5.20 (2009-06-14)
-Content-Transfer-Encoding: quoted-printable
+References: <20261201-mfe-multi-cargo-lock-files-v5-0-6c4eae24ec27@pengutronix.de>
+ <20261201-mfe-multi-cargo-lock-files-v5-2-6c4eae24ec27@pengutronix.de>
+ <CANNYZj8v_+2kD44JgULOCWX9yHcyME+=qMRxFV=RZMO=ct_OfQ@mail.gmail.com>
+ <mttnh5heo7umbsbryljyyojom6r5ckpeeudzgeozrzf26mjw6l@ytviq4wovxpg>
+ <CANNYZj9=pAeEqnOf6PatezPo9qrJx0iiN8hjyUeWCL_hkNFNPQ@mail.gmail.com>
+ <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
+ <CANNYZj_Y7hX-t3K+pY7ReM3KvohDXBGw_=9XnyVScJXJ1Htv+w@mail.gmail.com>
+ <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
+ <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com> <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
+In-Reply-To: <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Tue, 15 Dec 2026 21:19:47 +0100
+X-Gm-Features: Aa3M54quOuPQogNDis8rmMb39SKgfZhKO4IQPKPM06kAAksMQro6oDYjdUjZs9U
+Message-ID: <CANNYZj8qgZDqbpA6v9DETZUDX8K9ZbPboxoar-BF8NSuDkjh3w@mail.gmail.com>
+Subject: Re: [yocto] [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
+ support v1 Cargo.lock format
+To: Marco Felsch <m.felsch@pengutronix.de>
+Cc: antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, paul@pbarker.dev, 
+	peter.kjellerstedt@axis.com, openembedded-core@lists.openembedded.org
+Content-Type: multipart/alternative; boundary="000000000000f0f4450662b1e103"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 20:10:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252947
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 20:20:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252948
 
-On Tue, Dec 15, 2026 at 08:04:51PM +0000, Richard Purdie via openembedded=
--architecture wrote:
-> On Tue, 2026-12-15 at 18:56 +0000, Peter Kjellerstedt wrote:
-> > > -----Original Message-----
-> > > From: Richard Purdie via openembedded-architecture
-> > > <richard.purdie=3Dlinuxfoundation.org@lists.openembedded.org>
-> > > Sent: den 15 december 2026 13:17
-> > > To: bitbake-devel <bitbake-devel@lists.openembedded.org>;
-> > > openembedded-core <openembedded-core@lists.openembedded.org>;
-> > > openembedded-architecture
-> > > <openembedded-architecture@lists.openembedded.org>
-> > > Subject: Re: [Openembedded-architecture] [bitbake-devel] Boolean
-> > > values changes merged
-> > >=20
-> > > On Mon, 2026-12-14 at 23:19 +0000, Richard Purdie via bitbake-devel
-> > > wrote:
-> > > > I just wanted to let people know, I merged the boolean type
-> > > > support
-> > > > into bitbake and updated OE-Core to use boolean values in many
-> > > > places.
-> > > >=20
-> > > > It has been under discussion for a while, things felt ready. I
-> > > > wanted
-> > > > to do it now, before we get any closer to the holidays, rather
-> > > > than
-> > > > wait and then have to defer until January.
-> > > >=20
-> > > > I also wanted to keep it close to the layer changes, we may as
-> > > > well
-> > > > migrate these things together.
-> > > >=20
-> > > > The biggest impact is on task flags like nostamp and noexec.
-> > > > Hopefully
-> > > > things shouldn't be too hard to convert and core had the
-> > > > significant
-> > > > share of references. I did send migration patches for meta-
-> > > > openembedded
-> > > > and meta-virtualization since I had them from testing.
-> > >=20
-> > > I have a few extra changes I think we need to make, probably
-> > > EXCLUDE_FROM_WORLD will have the most impact but I think we should
-> > > also
-> > > get it done now. I'll send these shortly.
-> > >=20
-> > > I was was asked for and agree a list of the changed variables would
-> > > be
-> > > useful. As things stand, I have changed or plan to change:
-> > >=20
-> > > BitBake
-> > >=20
-> > > BB_GENERATE_MIRROR_TARBALLS, BB_GENERATE_SHALLOW_TARBALLS
-> > > BB_LOG_HOST_STAT_ON_FAILURE, BB_LOG_HOST_STAT_ON_INTERVAL
-> > > EXCLUDE_FROM_WORLD
-> > >=20
-> > > BitBake Flags
-> > >=20
-> > > [noexec], [nostamp], [fakeroot], [manualfakeroot], [network],
-> > > [selfstamp], [quieterrors]
-> > > [func], [python], [task], [export], [unexport]
-> > >=20
-> > > OE-Core: build behaviour
-> > >=20
-> > > CCACHE_DISABLE, CLEANBROKEN, DEBUG_BUILD
-> > > INHIBIT_DEFAULT_DEPS, INHIBIT_PACKAGE_DEBUG_SPLIT,
-> > > INHIBIT_SYSROOT_STRIP
-> > > SSTATE_SKIP_CREATION, SSTATE_VERIFY_SIG
-> > > LICENSE_CREATE_PACKAGE, NPM_INSTALL_DEV,
-> > > SBOM_CVE_CHECK_SHOW_WARNINGS
-> > > UPSTREAM_CHECK_COMMITS, UPSTREAM_VERSION_UNKNOWN
-> > >=20
-> > > OE-Core: features
-> > >=20
-> > > GI_DATA_ENABLED, GIDOCGEN_ENABLED, GTKDOC_ENABLED,
-> > > EXEWRAPPER_ENABLED,
-> > > ENABLE_WIDEC, KCONFIG_CONFIG_ENABLE_MENUCONFIG,
-> > > OVERLAYFS_ETC_CREATE_MOUNT_DIRS, OVERLAYFS_ETC_EXPOSE_LOWER,
-> > > OVERLAYFS_ETC_USE_ORIG_INIT_NAME
-> > >=20
-> > > OE-Core: kernel, U-Boot and FIT
-> > >=20
-> > > KERNEL_DEBUG, KERNEL_DTBVENDORED, INITRAMFS_IMAGE_BUNDLE
-> > > UBOOT_SIGN_ENABLE, UBOOT_INITIAL_ENV_BINARY,
-> > > UBOOT_INITIAL_ENV_BINARY_REDUND, FIT_KERNEL_SIGN_ENABLE,
-> > > FIT_SIGN_INDIVIDUAL
-> > >=20
-> > > OE-Core: testing
-> > >=20
-> > > TESTIMAGE_AUTO, QEMU_USE_KVM, PTEST_EXPECT_FAILURE
-> > >=20
-> > >=20
-> > > and since we live in this brave new AI world, Claude suggests the
-> > > following to find potential references that need fixing!
-> > >=20
-> > > VARS=3D'BB_GENERATE_MIRROR_TARBALLS|BB_GENERATE_SHALLOW_TARBALLS|BB=
-_L
-> > > OG_HOST_STAT_ON_FAILURE|BB_LOG_HOST_STAT_ON_INTERVAL|CCACHE_DISABLE
-> > > |CLEANBROKEN|DEBUG_BUILD|ENABLE_WIDEC|EXCLUDE_FROM_WORLD|EXEWRAPPER
-> > > _ENABLED|FIT_KERNEL_SIGN_ENABLE|FIT_SIGN_INDIVIDUAL|GIDOCGEN_ENABLE
-> > > D|GI_DATA_ENABLED|GTKDOC_ENABLED|INHIBIT_DEFAULT_DEPS|INHIBIT_PACKA
-> > > GE_DEBUG_SPLIT|INHIBIT_SYSROOT_STRIP|INITRAMFS_IMAGE_BUNDLE|KCONFIG
-> > > _CONFIG_ENABLE_MENUCONFIG|KERNEL_DEBUG|KERNEL_DTBVENDORED|LICENSE_C
-> > > REATE_PACKAGE|NPM_INSTALL_DEV|OVERLAYFS_ETC_CREATE_MOUNT_DIRS|OVERL
-> > > AYFS_ETC_EXPOSE_LOWER|OVERLAYFS_ETC_USE_ORIG_INIT_NAME|PTEST_EXPECT
-> > > _FAILURE|QEMU_USE_KVM|SBOM_CVE_CHECK_SHOW_WARNINGS|SSTATE_SKIP_CREA
-> > > TION|SSTATE_VERIFY_SIG|TESTIMAGE_AUTO|UBOOT_INITIAL_ENV_BINARY|UBOO
-> > > T_INITIAL_ENV_BINARY_REDUND|UBOOT_SIGN_ENABLE|UPSTREAM_CHECK_COMMIT
-> > > S|UPSTREAM_VERSION_UNKNOWN'
-> > > FLAGS=3D'noexec|nostamp|fakeroot|manualfakeroot|network|selfstamp|q=
-ui
-> > > eterrors|func|python|task|export|unexport|nodeprrecs'
-> > > INC=3D"--include=3D*.bb --include=3D*.bbappend --include=3D*.bbclas=
-s --
-> > > include=3D*.inc --include=3D*.conf --include=3D*.py --include=3D*.s=
-h"
-> > > {
-> > > =A0 grep -rnwE "$VARS" $INC .
-> > > =A0 grep -rnE
-> > > "\[($FLAGS)\]|VarFlag\([^)]*['\"]($FLAGS)['\"]|ARCHIVER_MODE\[(diff
-> > > |dumpdata|recipe)\]" $INC . | grep -v 'PACKAGECONFIG\['
-> > > } | if [ -n "$ALL" ]; then cat; else grep -vE
-> > > "[:=3D]\s*(True|False)\s*$|getBool|, (True|False)\)|^\S+:\s*#"; fi
-> > >=20
-> > >=20
-> > > Cheers,
-> > >=20
-> > > Richard
-> >=20
-> > It would be appreciated if the above script was available in the=20
-> > openembedded-core repository, e.g., as=20
-> > `scripts/contrib/identify-boolean-variables.sh` and kept up-to-date=20
-> > with the variables as they are migrated. Because it is hard to keep=20
-> > up with what variables have been updated... E.g., I ran the above=20
-> > and started to update some of the variables in our layers, only to=20
-> > realize that they had in fact not been updated yet on master, only=20
-> > on master-next.
->=20
-> The intent was to merge those sooner but I ran into a failure, meetings
-> and real life. They will go in ASAP, sorry.
+--000000000000f0f4450662b1e103
+Content-Type: text/plain; charset="UTF-8"
 
-ALLOW_EMPTY?
+On Tue, 15 Dec 2026 at 20:30, Marco Felsch <m.felsch@pengutronix.de> wrote:
 
---=20
-Denys
+> Can you please elaborate (small snippet for hello-rs) how this would fit
+> my need to pull in:
+>   1) the package sources and
+>   2) the rust std sources
+>
+> IMHO the cfg-if issue can still be triggered.
+>
+> If your package pulls in the cfg-if package as depedency and no one
+> pulls in in the rustc-std-workspace-core, you would never add it
+> rustc-std-workspace-core to the cargo source list which gets pulled by
+> bitbake to build the local cargo registry or did I miss something?
+>
+
+Before we discuss further, I forgot to mention another problem: if oe-core
+updates the rust recipe to a newer version, then the list of standard
+library crates generated by update_crates task from a previous version's
+sysroot installation and written into SRC_URI in a recipe becomes
+mismatched with it. And that will invite trouble and mysterious failures.
+Basically Cargo.lock of the standard library will ask for one set of
+versions, the recipe will provide a different set, and cargo will not be
+able to find what is locked, and fail. Is this the case?
+
+If it is, then the only idea I have right now, is to adjust the rust recipe
+(via .bbappend) to put all the crates from the unpacked source into the
+sysroot, and then have the recipe that needs to use -Z build-std to get
+them from the sysroot and place them into ${WORKDIR} in a layout identical
+to what the crate fetcher would do. Heavy and horrible but guarantees that
+they will match. You can probably speed it up by using hard links.
+
+Alex
+
+Alex
+
+--000000000000f0f4450662b1e103
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr">On Tue, 15 Dec 2026 at 2=
+0:30, Marco Felsch &lt;<a href=3D"mailto:m.felsch@pengutronix.de" target=3D=
+"_blank">m.felsch@pengutronix.de</a>&gt; wrote:</div><div dir=3D"ltr"><div =
+class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0px=
+ 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">
+Can you please elaborate (small snippet for hello-rs) how this would fit<br=
+>
+my need to pull in:<br>
+=C2=A0 1) the package sources and<br>
+=C2=A0 2) the rust std sources<br>
+<br>
+IMHO the cfg-if issue can still be triggered.<br>
+<br>
+If your package pulls in the cfg-if package as depedency and no one<br>
+pulls in in the rustc-std-workspace-core, you would never add it<br>
+rustc-std-workspace-core to the cargo source list which gets pulled by<br>
+bitbake to build the local cargo registry or did I miss something?<br></blo=
+ckquote><br></div><div class=3D"gmail_quote">Before we discuss further, I f=
+orgot to mention another problem: if oe-core updates the rust recipe to a n=
+ewer version, then the list of standard library crates generated by update_=
+crates task from a previous version&#39;s sysroot installation and written =
+into SRC_URI in a recipe becomes mismatched with it. And that will invite t=
+rouble and mysterious failures. Basically Cargo.lock of the standard librar=
+y will ask for one set of versions, the recipe will provide a different set=
+, and cargo will not be able to find what is locked, and fail. Is this the =
+case?</div><div class=3D"gmail_quote"><br></div><div class=3D"gmail_quote">=
+If it is, then the only idea I have right now, is to adjust the rust recipe=
+ (via .bbappend) to put all the crates from the unpacked source into the sy=
+sroot, and then have the recipe that needs to use -Z build-std to get them =
+from the sysroot and place them into ${WORKDIR} in a layout identical to wh=
+at the crate fetcher would do. Heavy and horrible but guarantees that they =
+will match. You can probably speed it up by using hard links.</div><div cla=
+ss=3D"gmail_quote"><br></div><div class=3D"gmail_quote">Alex</div><div clas=
+s=3D"gmail_quote"><br></div><div class=3D"gmail_quote">Alex</div></div>
+</div>
+</div>
+
+--000000000000f0f4450662b1e103--
