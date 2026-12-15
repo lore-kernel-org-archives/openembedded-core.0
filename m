@@ -1,106 +1,118 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.103580.1797350921624855625
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.103710.1797351021733706868
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 08:08:42 -0800
+ Tue, 15 Dec 2026 08:10:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=23CQXlAf;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 7BC0B1A1ADC
-	for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:08:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 508EC60080;
-	Tue, 15 Dec 2026 16:08:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C7DF3103C17FA;
-	Tue, 15 Dec 2026 17:08:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797350914; h=from:subject:date:message-id:to:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=oxUoot+wm3PDoJDKG55HFw1JkSXz3ve5+kXo89+Rh8U=;
-	b=23CQXlAfGZS+tHACnVkUTjH4XHYMfIgHJMxXq/SPYpkdioEOZQmJvGO5XJt9lS6rSv/7lR
-	JCnm7mTesTSgPzUmNhxiabbvU92tOdQXcaydLlz4XILDAatdrFBBM/B3sTut0dpLCssRIX
-	037rW1/P3gTFCy1XL/G+vQIOFGHXwpp/aYdj9TUogiwE49BMCyV8lwcXNW0hXDj1/QBNnT
-	RKw85u5UZMw65atuqG+xsW/Wcm4Vfdw1PINXSDxsSCqBH/5k0iOrARlWco4D/iVGlZdMtv
-	NqB5XxIew0xrHn73BoWabjoueCBLjil+rxlzHsiL3JxLa9h3kH6LBUKc0dQEQw==
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 17:08:32 +0100
-Message-Id: <DNLFQ2KNPZPQ.9VBCQHTTFL64@bootlin.com>
-To: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>,
- <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core] [PATCH 2/6] kea: run kea-dhcp4 unprivileged and
- harden the service
-From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
-X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261214-harden_kea-v1-0-a58c9f20f03e@est.tech>
- <20261214-harden_kea-v1-2-a58c9f20f03e@est.tech>
-In-Reply-To: <20261214-harden_kea-v1-2-a58c9f20f03e@est.tech>
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=@baylibre.com header.s=google header.b=SvzmcU5R;
+ spf=pass (domain: baylibre.com, ip: 209.85.222.170, mailfrom: tgamblin@baylibre.com)
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c649bfeb0so80600285a.3
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 08:10:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797351021; x=1797955821; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ASRjg7hMbkyKxQQJfb9eGLlA3gLYy20wCMqxPkzMWdM=;
+        b=SvzmcU5RXgv/xRdMDw6fc9wsUKs84rWBNdODkV+HdOUacEKwNPzrr8E7U+7kdyBZQw
+         kYrfcpJtrLvgEifl5o1DuD5sr/41Jq9CzQ+i2AmTJHlzpVtazgvMteaQrkZyQn5wiBdo
+         DebxNi/AM5PL3YYC9yHfxq16Mj+NyzIeBsgOrcZvoADwrK7KTD+dCY9va1rLQ8/b7KFa
+         pBFFCzAs1CglbVwV1PKOvNzIXg1g+45/L+3drXhAuETeBWCv/ClJ9EP8Ni1Yn0Kv3CTg
+         Wyh4N7zoAbpIGYhPL2/Z2hYlRn82HEzo5sPZdzSmVnPh95qb8fH+Fb6J3d9c6OR1Y4A1
+         ZvnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797351021; x=1797955821;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ASRjg7hMbkyKxQQJfb9eGLlA3gLYy20wCMqxPkzMWdM=;
+        b=oe+MlA2hzPrH134DARYr7BMo2HCyDraXIsQqeSWl2DxDDePgN2XBMWQJyAdODEdxny
+         gUSJIwzM2g1+hMpaTpOH+UnvANpjUBmUKofIHeWeIErKBC+GENqzMZDMB3UUx2kL66LV
+         I/g5n1HmouZdzKTvcXRw4CMxcPUC8mGFYe5eJFulTjHNxiEHoRzdpMpwcFF7wN5fydAw
+         FzbJefOzM7O9N8SRwHbN2okmVopb3FglWOZVUQqgjUiCHZ9/oSdzncQlnSXm63Q2h3d+
+         LJCa52Hmbn7PC6JsJkQPhnnrx8ZKn63hPUC6v1TmA328bZXlyHkfTl2f/+onykjRA1ih
+         WbYQ==
+X-Gm-Message-State: AB4q+uGgtoAITvDSYQEVoPum+lPUk5VTRbEQR/G+LO6EGb1NZF7EzARz
+	KMvhSZ+hSe8wg1XbmKlKpHXlCr4K+we0jpNulWACYVMQt0s5NvVRXKzxI8jiL0M4wdsmguxz2yz
+	cfpdZPAM=
+X-Gm-Gg: AZFdTZcENN+7B5lYI8YgzinvJa+Fzg9W6MSvBeBYKhFjk9pst2uxouiWjqwfMRqMPCh
+	OCVeOUcL9/t7OvADrdLZ/7d0hx7ZbBqs2x+4lb56PMMOzXxn4VhGMwSZW26H32fBC1jLKCGfGoY
+	brV76sd03obzyK7wwASVu0zLkCNrviwwfuwxafB9vokQcFTnPdcj2oboCptmVqve7sMyizyXY1X
+	hyeASoWcc1DMcNJ8FG9/zyvSpl6XZIVzS1ajCHWRV2iHjTO/3OrxIISQi9SjpxZpsldINBI1Qco
+	1hGFhtsS2Xmv0Jo2wNpLQCQEogLS5EpnPi4CRUi8ked7h2wPQiqG1CqqEE1UAsVX4u73s/cSGbt
+	4+U/mSNmC4A+Vb0PhXXrRa/PXKfs9xYTN430HJ64SKwIZlIXYb3FAGSYp3EY64Qt26JDbvA43Pl
+	C3UM2P4S0z9nqFJzS5pEB3Pyhh6rFHPgRRePoQKEPZoEtTGIIo/8q/HxeZ2wZdzy49LMFBFXi1E
+	2Rdq2georIaqo2OxAMoY47TNZaV0Zeh4VePSPSU+kO8AsOOuP4wZZkWrfaNmAuOGgtJReZd1d1Q
+	IlVXrmQ3b9fjyo6IjbpBZcrEMLzXoheNidEZEoTBZIe9Sm2q5TOJ2bzCPM32rQnIXkxg5Ok3NSf
+	A3FIfrdqCxg==
+X-Received: by 2002:a05:620a:5384:20b0:94b:e58c:ddf6 with SMTP id af79cd13be357-94be58cef35mr1139224685a.4.1797351020658;
+        Tue, 15 Dec 2026 08:10:20 -0800 (PST)
+Return-Path: <tgamblin@baylibre.com>
+Received: from megalith.oryx-coho.ts.net ([2001:1970:3847:e000:e8bd:ca0f:c232:9f10])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2efae85sm147012285a.21.2026.12.15.08.10.19
+        for <openembedded-core@lists.openembedded.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:10:20 -0800 (PST)
+From: Trevor Gamblin <tgamblin@baylibre.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [OE-core][RESEND][PATCH 1/2] gcc-target: default to the tune's -march and -mabi on RISC-V
+Date: Tue, 15 Dec 2026 11:10:17 -0500
+Message-ID: <20261215161018.3427864-1-tgamblin@baylibre.com>
+X-Mailer: git-send-email 2.56.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:08:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252922
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 16:10:24 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/252923
+Content-Type: text/plain; charset="utf-8"
 
-On Mon Dec 14, 2026 at 2:48 PM CET, David Nystr=C3=B6m wrote:
-> Like Debian/Ubuntu, run the server as a dedicated kea system user, added
-> by the recipe, with only CAP_NET_BIND_SERVICE and CAP_NET_RAW as ambient
-> capabilities, and use a kea owned log directory. On top of what Ubuntu
-> does, the capability bounding set is limited and the service gets a
-> read-only system, private /tmp and /dev, kernel and cgroup protections,
-> NoNewPrivileges and seccomp restrictions.
->
-> The config-write control command writes the configuration to the
-> directory of the config file, so make /etc/kea writable for the service
-> and, as the server runs as kea, group owned by kea with group writable
-> config files. The config files, which can contain database passwords
-> and TSIG keys, are no longer world readable.
->
-> systemd-analyze security exposure: 9.6 -> 1.8.
->
-> AI-Generated: Uses Kiro CLI (Claude Opus 5.5)
-> Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
-> ---
+For RISC-V, gcc built and installed on target systems reflects the default
+tuning ('riscv64gc') even when a different one is set. For example, set the
+following in local.conf and build core-image-minimal:
 
-Hi David,
+|DEFAULTTUNE = "rva23u64"
+|IMAGE_INSTALL:append = " gcc"
 
-Thanks for your patch.
+Then:
 
-> diff --git a/meta/recipes-connectivity/kea/kea_3.2.1.bb b/meta/recipes-co=
-nnectivity/kea/kea_3.2.1.bb
-> index 3e98e33433..b5d84508d9 100644
-> --- a/meta/recipes-connectivity/kea/kea_3.2.1.bb
-> +++ b/meta/recipes-connectivity/kea/kea_3.2.1.bb
-> @@ -22,7 +22,7 @@ SRC_URI =3D "http://ftp.isc.org/isc/kea/${PV}/${BP}.tar=
-.xz \
->             "
->  SRC_URI[sha256sum] =3D "3478220be62b3aa361a2c7f97d5d2989b934f7864e82d4bd=
-17056e1e208b9735"
-> =20
-> -inherit meson pkgconfig systemd update-rc.d upstream-version-is-even pyt=
-hon3-dir
-> +inherit meson pkgconfig systemd update-rc.d upstream-version-is-even pyt=
-hon3-dir useradd
-> =20
->  EXTRA_OEMESON +=3D "-Dcrypto=3Dopenssl -Drunstatedir=3D${runtimedir} -Dk=
-rb5=3Ddisabled -Dnetconf=3Ddisabled"
-> =20
-> @@ -32,6 +32,10 @@ INITSCRIPT_PARAMS =3D "defaults 30"
->  SYSTEMD_SERVICE:${PN} =3D "kea-dhcp4.service kea-dhcp6.service kea-dhcp-=
-ddns.service"
->  SYSTEMD_AUTO_ENABLE =3D "disable"
-> =20
-> +# The systemd services run the daemons as this unprivileged user
-> +USERADD_PACKAGES =3D "${PN}"
-> +USERADD_PARAM:${PN} =3D "--system --home-dir ${localstatedir}/lib/kea --=
-no-create-home --shell /bin/false --user-group kea"
+|root@qemuriscv64:~# riscv64-oe-linux-gcc -Q --help=target | grep -E '^ +-m(arch|abi)='
+|  -mabi=                                lp64d
+|  -march=                               rv64imafdc_zicsr_zifencei_zmmul_zaamo_zalrsc_zca_zcd
+|  -march=help                           [disabled]
 
-Please add the corresponding entry to meta-selftest/files/static-passwd.
+gcc-target.inc already sets --with-arch or --with-cpu for ARM, ARC and x86-64,
+but not RISC-V. Pass TUNE_RISCV_MARCH and TUNE_RISCV_ABI, which TUNE_CCARGS is
+built from, as --with-arch and --with-abi. gcc's configure accepts any -march
+string starting with rv32 or rv64, as the tune's are, and canonicalizes it with
+config/riscv/arch-canonicalize.
 
-Thanks,
-Mathieu
+With the change, '-mabi' and '-march' show:
 
---=20
-Mathieu Dubois-Briand, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+|root@qemuriscv64:~# riscv64-oe-linux-gcc -Q --help=target | grep -E '^ +-m(arch|abi)='
+|  -mabi=                                lp64d
+|  -march=                               rv64imafdcbv_zic64b_zicbom_zicbop_zicboz_ziccamoa_ziccif_zicclsm_ziccrse_zicntr_zicond_zicsr_zifencei_zihintntl_zihintpause_zihpm_zimop_zmmul_za64rs_zaamo_zalrsc_zawrs_zfa_zfhmin_zca_zcb_zcd_z
+|cmop_zba_zbb_zbs_zkt_zvbb_zve32f_zve32x_zve64d_zve64f_zve64x_
+|  -march=help                           [disabled]
+
+AI-Generated: Uses Claude Code Opus 5.5
+Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+---
+ meta/recipes-devtools/gcc/gcc-target.inc | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/meta/recipes-devtools/gcc/gcc-target.inc b/meta/recipes-devtools/gcc/gcc-target.inc
+index 40e026f59e..c15e8727d2 100644
+--- a/meta/recipes-devtools/gcc/gcc-target.inc
++++ b/meta/recipes-devtools/gcc/gcc-target.inc
+@@ -19,6 +19,10 @@ EXTRA_OECONF:append:armv7a:class-target = " --with-arch=armv7-a${ARMFPARCHEXT}"
+ EXTRA_OECONF:append:armv7ve:class-target = " --with-arch=armv7ve${ARMFPARCHEXT}"
+ EXTRA_OECONF:append:arc:class-target = " --with-cpu=${TUNE_PKGARCH}"
+ EXTRA_OECONF:append:x86-64:class-target = " ${@get_gcc_x86_64_arch_setting(bb, d)}"
++# On RISC-V, the ABI also depends on the tune: the no-float tunes use
++# ilp32/lp64, which gcc's default (ilp32d/lp64d) doesn't match
++EXTRA_OECONF:append:riscv32:class-target = " --with-arch=${TUNE_RISCV_MARCH} --with-abi=${TUNE_RISCV_ABI}"
++EXTRA_OECONF:append:riscv64:class-target = " --with-arch=${TUNE_RISCV_MARCH} --with-abi=${TUNE_RISCV_ABI}"
+ 
+ # libcc1 requres gcc_cv_objdump when cross build, but gcc_cv_objdump is
+ # set in subdir gcc, so subdir libcc1 can't use it, export it here to
+-- 
+2.56.1
 
