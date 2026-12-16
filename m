@@ -1,114 +1,125 @@
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12572.1797434038451912786
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13736.1797437054560589314
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 07:13:59 -0800
+ Wed, 16 Dec 2026 08:04:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=V1/rcpRf;
- spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3DEA12007E0;
-	Wed, 16 Dec 2026 16:13:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797434032;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LfR40lOSPZCpZM/FUa5vk9VolLBBbDEVc5Qr/1RKFfw=;
-	b=V1/rcpRfTYOquBYe/37y9+ox5FytWb1QgX6gBdbrROeIwy+eK8j+XTIHV2LrdQWNXjT7u4
-	ogYQ9ch6AcYx6mCouhAsm6HmjqeZQbNBVIIxrvqW/RSq64GHnXN52Ot2g+k9WYhCgEqvu0
-	aUK2hW44iXlfQ696J2PppEf+cWR6cobmWWun1OdYcIFQR+Cz1H1Mkuun+mnSj5Ez2wMjY3
-	YoQiKTz+PspxAZdUhjlFfC30YLiESZyrOS6FZ9qU1c7La7cZq3C25IT/V6sKlavalWQwte
-	MhANd0ipgW1cwb4CXJmo76hsJg2cH3dJbAgHBFEQEwhqM5NNWJ6WmK4NuxCdsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797434032;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LfR40lOSPZCpZM/FUa5vk9VolLBBbDEVc5Qr/1RKFfw=;
-	b=EoEXp9gQojjm4COMKmGtpqjPi7+WMX/qAIWRresgucy27z44FY5NItZCBlLnwXCepJ+rGs
-	kjzaHHA7XL+7CFL9GHGfz7xvBmdVKd0aLf+eXOJ48Vu9kzwxaRBlmBul9DUxCA6KGbUFnb
-	q37HVYdx2s+RKiS9VOBsat3prT2ghkaOllQxh9/6yPhv0KD3STVEgEqwX2EOx9lsOzMt3T
-	eu0nFIZRgVnZ3YoO9FEu1Ugn/7JkKstx6Ttv9m8R9OcNaPQmIfZBMURLFEbf25GqF5XxOa
-	oY9NZloDlHzlDEzt67Ou1NC810WW/AhmYAJ6NgmIUuWLPk6IcMZKWSp+ICdTqQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797434032; a=rsa-sha256;
-	cv=none;
-	b=BrIgscyPTLGV4oreQN064dHjD3WfK2OABi6Ox/02QpBD1E4sggxYjzJM5s1SArC41RGP1e
-	5lmpOAtKQ9oQD8Ht861JcW64aiYqKZwF8XUJK/Kziiy/zhS+gYQTAb0VATgtD2i6QiVXtQ
-	OFUEJg7ZxcXvd7v+VtJet0PjZvEExG71Ygln3Dbn6YRWqxwCbAYO4tfVEmYWwkl96q5swI
-	vYvPArWIRE+8fpdbvk85AdNj/OiHI12NwXhBfO/8f8JFk8bc1T5MjURq+MuYrYzOZ9trak
-	3yswhjoQT78GqGDevOFQwPBSI7I6+roEFvEkjGSYP1KeuuExcoRif0wHV+BheQ==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
-	id 19FD81BFA60; Wed, 16 Dec 2026 16:13:52 +0100 (CET)
-Date: Wed, 16 Dec 2026 16:13:52 +0100
-From: Marco Felsch <m.felsch@pengutronix.de>
-To: Alexander Kanavin <alex.kanavin@gmail.com>
-Cc: peter.kjellerstedt@axis.com, paul@pbarker.dev, 
-	antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, openembedded-core@lists.openembedded.org
-Subject: Re: [yocto] [OE-core] [PATCH v5 2/4]
- classes/cargo-update-recipe-crates: support v1 Cargo.lock format
-Message-ID: <mf3hwd4yin2d3272vvbyzflpc4p6j7jjvb4v5mdvyxfjb54pxb@f54hw7dadcnc>
-References: <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
- <CANNYZj_Y7hX-t3K+pY7ReM3KvohDXBGw_=9XnyVScJXJ1Htv+w@mail.gmail.com>
- <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
- <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com>
- <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
- <CANNYZj8qgZDqbpA6v9DETZUDX8K9ZbPboxoar-BF8NSuDkjh3w@mail.gmail.com>
- <usvy6eeaehhimagavbpvexhuiokg4hyykmkm6yanvk2fwffhbn@zlie7tx5nanz>
- <CANNYZj8=PBYnfKtp8a07nDsnpyzB3d8ntEnhqfZ++mGtLbNk5g@mail.gmail.com>
- <dqw4qqiofgtorzaczgr6sftiiuzrr5tuid46rmdidna46bntac@l5eawrc3wdrl>
- <CANNYZj_n2S5Nmv1FujpkVVA-j3K87HRBKSpFPQE8skChAEqcNQ@mail.gmail.com>
+ dkim=pass header.i=@baylibre.com header.s=google header.b=b25blikh;
+ spf=pass (domain: baylibre.com, ip: 74.125.224.46, mailfrom: ddrake@baylibre.com)
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-680b4095e4bso325272d50.3
+        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 08:04:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797437053; x=1798041853; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2vCVrpp9tt4kT206RM5wbsJ2GL7ahHjxHZpOSb17OTA=;
+        b=b25blikh4am816D1cYxSCrvwnGgCZCLXe9toeh/RXf5mw1DMGpf0dkkvF+TiyuNvSR
+         T2hVkJbmduJfKQpdOoN6pzlgu3s0Tq4Wrm+g6/AO0b2wQ9nSN++b7JN0VKlK49E3ld7i
+         W60YkGePzgDGKeR2HTBAZG+uoL06zj9BOvol5E1MODSsEjQ+TIQjCfw/hkNpEZOCtWjg
+         b46ZWou/+q7uPntcQwB1ddWFzYgYRyL8RklLp2SwsGzi2wOTmCIiIQWrfBP8Sm2ez0YI
+         4VHwgnEylgMasw+vft2CKOn6kT8H3llVHZ/5ljv+bWfiPD2ROuXTv+fzEshhtjhgYNoz
+         Mmzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797437053; x=1798041853;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2vCVrpp9tt4kT206RM5wbsJ2GL7ahHjxHZpOSb17OTA=;
+        b=TEAXo/2B46P/l2m6qhyaf/5R/GHkIIohp1iBG3NJT0nQ0Qxs36wFZeh6GGutgjqL/2
+         uagnRF60S19KBW941nR4Krjt3bd5Jv1U7RQC5MEzQ+8tXaFL/yOZIsOdpIFCUmp2h275
+         EICF4IKYNVGybxwCaamm+dS3/IFyU7ZF05OwDNN+TymYUxnV9q9miIKj2KZGW7tVZVRv
+         im9Wz2yMG5M5KqGNHTk9KWqiTHjO4qkZWxmr5sv9JSJqoT+o+fxPM0fJUBjXtm49Gwyg
+         qGQCRnus72ZaBOw57mP/b/tIGKZpVluLUq095Hg5xaOxgId0ynIYCqEwhABsV/zufInR
+         rYJA==
+X-Gm-Message-State: AB4q+uEWUb7u7WrCnv/nNWP3E5WkttsGYXo18/xI9Dy6HFnzF3ctol5R
+	ACdmNPQy9ckY/e9bZZr8uIivggY0MeezFX/+Uh8KRP6w3eMXc9euhFtqIPFWHbuQB6f4vfHaoKL
+	e82UzrpcHjg==
+X-Gm-Gg: AZFdTZd+ao7gXqAenCQWjEugCPW253R5ZLLDYukTGQB5KnMiykU1DeUS16v9QII1IAb
+	uvfMXpoktKz4qH830eB3sQHflN9fhH0cFKjkuh/5WdFuRoxr/x6+BBYMplIoS6FVTx+AdXzlwJ+
+	vstscZ1f+lue9U7qxi1YYRBuZccQ8hJfG8Qm2kIzX6YIrVS5cNpEKAIN2CjIjmTHbrvSv90kVt6
+	QOhnWq/2J2QGYPurzIrwOKig9Y7xaA/i6syO2uj2oS075LZljuAXjGm0RbxjOUPPUfqQpyNF/0u
+	qJdavFsYs2y0BDliZTduacyZ1vGWDiGlg0u6RHEJ0zJkglNqdX40q78wEFEGaqsj8N8KQyRJAvv
+	tIqi9rQN7truSfdO4/kLkRkvVYWMQOiC0dKr5XOTqXwmuzWLAe6EOZtnq5BjeyUipJUru9sME+w
+	v/qRtQfj92KVO1iGr5Z6uPoq3WEvsKEi4yZQ9x/uttZEkLVquhaut8TtrB/7gUzs70C8MY/GNLc
+	7gOQbIYYpNuGDG5nDWYtMH9qw9P6L+1H1ZSgvrGzd4whqGxHE6ihKxxXJFbjXUUESnoTZ+5qN1e
+	NYiJSEAnO6xuiYSTCrqNkDWH7ycoGuCirTJve5Ig2VVFQg==
+X-Received: by 2002:a05:690e:169a:b0:679:9a1b:1f71 with SMTP id 956f58d0204a3-680a44cec79mr1279245d50.56.1797437053460;
+        Wed, 16 Dec 2026 08:04:13 -0800 (PST)
+Return-Path: <ddrake@baylibre.com>
+Received: from numbers ([2001:1308:2722:d00:60dc:54f3:7967:2ee2])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095382a78sm2034723d50.11.2026.12.16.08.04.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:04:12 -0800 (PST)
+From: Daniel Drake <ddrake@baylibre.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>,
+	Daniel Drake <ddrake@baylibre.com>
+Subject: [PATCH] mesa: add torx PACKAGECONFIG
+Date: Wed, 16 Dec 2026 12:04:05 -0400
+Message-ID: <20261216160405.105509-1-ddrake@baylibre.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CANNYZj_n2S5Nmv1FujpkVVA-j3K87HRBKSpFPQE8skChAEqcNQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 15:14:01 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253107
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 16:04:23 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253108
+Content-Type: text/plain; charset="utf-8"
 
-On 26-12-16 08:56, Alexander Kanavin wrote:
-> I feel that you need to reverse the order of doing things. Start with
-> describing what you are using this build-std for. What does it achieve? Why
-> is it unstable upstream? Will the community benefit from it? Do you have
-> prototype code for it that we can look at? You've been very cagey about the
-> ultimate use case, as if it's some kind of pengutronix special secret
-> sauce, and I don't particularly like that.
+Add a PACKAGECONFIG option for torx, Mesa's ExecuTorch backend that runs
+supported PyTorch ML models on NPU drivers. This requires executorch which
+is provided by meta-python-ai.
 
-Sorry, but this is not true at all. I've told you my use-case multiple
-times.
+Two packages are created:
+1. libtorx - this is the ExecuTorch backend used by apps to run
+   precompiled models.
+2. python3-torx - this contains the tools needed to export models for
+   Torx, usually done on a powerful host rather than on an embedded
+   device. It requires some components that are not currently packaged in
+   Yocto such as torchao.
 
-Again, we use it to build a static linked binary with a size optimized
-rust std crate.
+Signed-off-by: Daniel Drake <ddrake@baylibre.com>
+---
+ meta/recipes-graphics/mesa/mesa.inc | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-I have absolut zero influence why the -Z built-std feature isn't
-part of the Rust stable channel yet.
+diff --git a/meta/recipes-graphics/mesa/mesa.inc b/meta/recipes-graphics/mesa/mesa.inc
+index 4e68ddd0f9..3178c71b3e 100644
+--- a/meta/recipes-graphics/mesa/mesa.inc
++++ b/meta/recipes-graphics/mesa/mesa.inc
+@@ -236,6 +236,9 @@ PACKAGECONFIG[video-codecs] = "-Dvideo-codecs=${VIDEO_CODECS}, -Dvideo-codecs=''
+ 
+ PACKAGECONFIG[teflon] = "-Dteflon=true, -Dteflon=false"
+ 
++# ExecuTorch backend for NPU drivers, provided by meta-python-ai.
++PACKAGECONFIG[torx] = "-Dtorx=true, -Dtorx=false, executorch"
++
+ # llvmpipe is slow if compiled with -fomit-frame-pointer (e.g. -O2)
+ FULL_OPTIMIZATION:append = " -fno-omit-frame-pointer"
+ 
+@@ -255,6 +258,7 @@ RPROVIDES:libgles2-mesa += "libgles3-mesa"
+ RPROVIDES:libgles2-mesa-dev += "libgles3-mesa-dev"
+ 
+ RDEPENDS:libopencl-mesa += "${@bb.utils.contains('PACKAGECONFIG', 'opencl', 'mesa-libclc', '', d)}"
++RDEPENDS:python3-torx += "libtorx python3-ctypes"
+ 
+ PACKAGES =+ "libegl-mesa libegl-mesa-dev \
+              libgallium \
+@@ -266,6 +270,7 @@ PACKAGES =+ "libegl-mesa libegl-mesa-dev \
+              libgles2-mesa libgles2-mesa-dev \
+              libopencl-mesa \
+              libteflon \
++             libtorx python3-torx \
+              mesa-megadriver mesa-vulkan-drivers \
+              mesa-tools \
+             "
+@@ -359,6 +364,8 @@ FILES:libglapi-dev = "${libdir}/libglapi.*"
+ FILES:libgles1-mesa-dev = "${libdir}/libGLESv1*.* ${includedir}/GLES ${libdir}/pkgconfig/glesv1*.pc"
+ FILES:libgles2-mesa-dev = "${libdir}/libGLESv2.* ${includedir}/GLES2 ${includedir}/GLES3 ${libdir}/pkgconfig/glesv2.pc"
+ FILES:libteflon = "${libdir}/libteflon.so"
++FILES:libtorx = "${libdir}/libtorx.so"
++FILES:python3-torx = "${PYTHON_SITEPACKAGES_DIR}/torx"
+ # catch all to get all the tools and data
+ FILES:${PN}-tools = "${bindir} ${datadir}"
+ ALLOW_EMPTY:${PN}-tools = True
+-- 
+2.56.1
 
-The package, I'm interessted in is rsinit [1] and its no secret source
-at all. The package went into meta-oe by mistake. We agreed with Khem
-that fixes and features shall go into meta-oe first. Once everything is
-settled, the package could be transfered to OE-core [2].
-
-I wanted to do the OE-Core upstream changes for
-cargo-update-recipe-crates first and later on provide the required
-changes for the rsinit recipe. The other way around doesn't make any
-sense.
-
-The mechanism could have been used by others too, e.g. to provide a size
-optimized binary for storage-constrained devices. So its absolut no
-Pengutronix specific use-case. 
-
-However, the new approach decouples the build-std feature from
-cargo-update-recipe-crates.bbclass and therefore I no longer depend on
-OE-core.
-
-Regards,
-  Marco
-
-[1] https://github.com/pengutronix/rsinit
-[2] https://patchwork.yoctoproject.org/project/oe/patch/20261123101533.3325486-1-f.pflug@pengutronix.de/#43733
-
-> 
-> Alex
