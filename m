@@ -1,131 +1,111 @@
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8666.1797420949972443395
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8730.1797421272508194660
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 03:35:50 -0800
+ Wed, 16 Dec 2026 03:41:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=PKtc9fph;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=EojUKP6r;
- spf=pass (domain: pbarker.dev, ip: 202.12.124.147, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id 759731D0012D
-	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 06:35:49 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 06:35:49 -0500
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=hUcq01GG;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=jAuBLurj;
+ spf=pass (domain: pbarker.dev, ip: 202.12.124.158, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id C4B4B7A012D
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 06:41:11 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 06:41:11 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
 	cc:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797420949;
-	 x=1797507349; bh=2aW5s+q35QG2k6Upct7q5HixBqDpV3s9hmNZQHw2xK4=; b=
-	PKtc9fphbESl1g9kulk/vA7rpdSocvB57bEVtNdE8gRI4OC919R7VhwS+GG2EOV0
-	zt/VSQo3grCNXvP54l0s342JZJgAygTFOP8YQbjSJBLoHbU7KdhBXo6GW2UQ9mb5
-	DGHvRWBhPtx184tNgREWCwgMuAk35IQ2Cs4fZHkgaEj6CmlzPV0dcQE8A4uitz9N
-	afZhYQ5+2DYRXT5H6jKq/76tUL77zSwt4Tq5AGUIrYsfi3nzB+tQNLbRcf3akCZw
-	/W5aFI54OmFLlq4UOo+zB6a2E/8yAs464LBC3+dD6l3HAq4+JjsUVOrn1bD0G4e1
-	La4NsItDVY8nNRBXpGWVvg==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797421271;
+	 x=1797507671; bh=2VeJ++6ASgfo5IoFeM0hYNE5+4TawUfpP8zI4b/EoiI=; b=
+	hUcq01GG435JRoA62o+7XiIX3VDk9AuZp2LmvTMoj4P16+a/QXLD0swYzOb5NA7a
+	7m4rhUjhZ9u4Qrl8glMgchXhMe5IGB8slXtIjthUAnhjDMTbnqzgp4A24Qi1Le9V
+	XSw+qw6FFdZQxQ0Q9+ndYDA2mj+wcRhlx6INs/Zgg1uKBDTDNL5No0lAXNKAmO28
+	SEsQGiYJSKSi9veN5bN6KgAJPGo1lvNeDkjCPqI2KH+xXoXJD+6D2/9FLFk+Saq8
+	cH/CSpkolQ+zOltz/PSpH+FSUH7DvQrKnJezhjk3Kp4eoIjeCv1BxZyS7DI8LI+u
+	WyRGV2qbPhs+nN++HvEgew==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797420949; x=1797507349; bh=2
-	aW5s+q35QG2k6Upct7q5HixBqDpV3s9hmNZQHw2xK4=; b=EojUKP6rVpSRsiHle
-	Dfka/R9Hrk6USH20/fY5DMwJhCbhLeNLY+hkZBk/6DWvo5eH++7XAQFVUL65I7Ez
-	Pk3gdxiGHicLqQFVXLezjGx0/AJPFWiw4ij/K1dFdq/AbPkhy1xS1s4Mvq8o70Q7
-	n4fLrIECEZ/wzuZ29RvFm9xxgqJsJr0hswNME7ynYOeR4l7ofgghbM5YdLC6DXFM
-	OzvvE6QcvTJU6JWp8tPF6gKqNxWaIWSlT1+T+yGvDm2izoX5egsFQzxEaHB4e0T/
-	/oYoVmsJs+72cOM9Z1ovtbpqsfBWQy35q6/krAltBm6LKG+0459laSO7W9w6Yc5d
-	hOe4Q==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797421271; x=1797507671; bh=2
+	VeJ++6ASgfo5IoFeM0hYNE5+4TawUfpP8zI4b/EoiI=; b=jAuBLurjU9CyvaAmL
+	HscFVEE6ZOdEXM3tDl9pHNLIOFt8xA7T1oeP1/JPeWpqclaKf/mxGFM6DzOYFgEi
+	ExVMqVybHXfJw5HgIHEvCUt6GWkHfJbA0YCyMZ7sX0FrnyMxZwIgEgyJS//rX+xl
+	D6zVAY7Rv7HIuweNsto8FvutuNe0Fz0Qw22BY4b1G4qQGVAqZkNtm62z5FiA25Rh
+	gambH9lwLIW+9snBs8y3nRQYhGffKXnI2iGnTkQFnuhiQPSEnvZbO0bbrWec3sMJ
+	RnQ4TMYmgdRnjRbrsuE1mPHcrCwI1ZlR5u1wURvk2WQZEhmTpedHOR8dr8TPPV7U
+	hfZvg==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797420949; d=pbarker.dev;
+DKIM2-Signature: i=1; m=1; t=1797421271; d=pbarker.dev;
 	mf=PHBhdWxAcGJhcmtlci5kZXY+;
 	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:S7QHupcOCoxHz6/bZ5ihtQoITn35S2AqPHRnyVaGUN0CYQw
-	YGvnAf6gUVW/U5M7yASh3k93SGZj1uLeTZPY2DIcpuGzt4bA8PHWrTP7S5NPUpAe
-	/+MOXKUi3ez5uVShs25GJCMlY6FgFdWCZBrU05dHO/KFhiTh4W5V8O7ANq4fyHGx
-	ao2Y90d+KYfVYV4KAlWmKtO8VPAWZSB89tP6oEML7sAdAvZfqG6H+A1FE12F8GSK
-	ybPI0VnFFsY39mWkUxDZd8p0cAgjB5MQRP9Xsc+3E8fia5speSR8XpZKg67c6Umq
-	XLg6lkubVLxeanvoa/Z5NpKMR9SQq9Ge5SI9kaw==;
+	s=fm2:rsa-sha256:gY9G4PI7yTBSTfWllO/emluP96tfSs820BVzE14qvlA+44r
+	YPJJ2MAS60XbIOhWQ+oSFEldf272pXaSCr8zl9BzMbZSxxQeUedLfU/0JJJBeXmh
+	n7zfkHcXRbjCBYxocifJ6kOftTGKEZMxr6TdV9ld3UDTCN7so9BYXStNPYhZCLJB
+	c3ilNLFABHStQswyVBVSDKG4TV7aP6Gsexvje1NDpufORa/sXjriB3KyHMQNZH6e
+	pDF+hmnd48POpxJGdcBUa54QD22YDMrZc+YfOO3/VpQyElra7x93FyEuETFl2TwM
+	92gHB4AmYTGIvWUC3joUG/vP04EV8/6A5vd5T6A==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=content-transfer-encoding,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:k3UJpNz8eU4h86NLZZXrsTzyOWKeObERTiNfB5YLl24=:LlpyJqonzRswyd+nyvnDCn2GVcGioh3UAQN4tpIguF8=;
-X-ME-Sender: <xms:lHcia5LS_pYPuTtpn-IBDO3Lz3p4cY60D3SVHtuN03TZKXAyH3Un5A>
-    <xme:lHcia7Jz2s68-91Mzoocbs7uiocuPRGssEJxQYvi8jdYTyd7xS-kGY_BjiEJYcwty
-    w0L-RLjtL6FGHg6rpf1_pUPm18Eu1tVxpBCBMU1DRDC8hLu62jYxkI>
-X-ME-Received: <xmr:lHcia_UkVo_9i712A3rZDiQKPCiHbF9Q5hQWMLlQi_ZGK8KH9KjsTK1yBZLoKqDoCr16ulARWr7e5bfAtothtN7RrNvv>
-X-ME-Proxy-Cause: dmFkZTGwWYCCs5AWeFvBZ1yRgZzfzrDCW7unPiKqS1h/NiNhXO/P0CB9hxKHY+Q2aWNjgx
-    4wi9QB4vqRRm2sufX1ECAOgtAlQMG0Zd3qAlJkkMdyCwGCmKottUs3b8TCzRw3xu3j6xqN
-    MkpPRYHNPs/Ti04c3yf7UdeVC1aX03S91jiHGODpwjELbZ6lveuS1X3r3z6NwOzarsxXI7
-    hTxnaeRHJdfKay6a72paqllMOSK8pXyc9APNykb1euKniAlulCrwnrVsELw1WRZ+Te32Ay
-    7C6MBft4/bUw8j4vu2Q7vfGJ5xuSakdnUUbdNCP3R2DlDBcOYMxtviqrpIB5mKGvkHAIVI
-    wGdfZQ0FNmc4KgobG8iyJXfm35EGKfeK9CwZEGR5cIXPQcfX7WqWuKGKTiNG20Rc2edJgA
-    mt++8ql4i/CPflsv++aoZorIzdGiDa+x3cMR26m6IA0HGj2mhW8pd9AD9edCHVSkiVyAaW
-    xH9zMaXhSVJejeKAaV8+2zANvtPzQgsai9ZjBavTkhwlqJptFf6wYmBz9UWE74c+h8S07l
-    yTkxeEBCpLD9U5cbVC3BpxtaH8EFgCWxzjHAPf3QSpAHx0MyWRNG/nwDrjBQlyOpSVSrFT
-    hYdZnmhyVHjspnNZXZDwXl91WSCnfZfRIixa9tDtINuSwD2XW4MXQlvAktjQ
-X-ME-Proxy: <xmx:lHcia1gjmBw60_7udKa5KrYC_ul7ffqc__trWvRLLG5ns61HOoRXkA>
-    <xmx:lXciay-abqvaZlRRa-avNxvXl4lFDxLcZipaijWUnnTgKfVNgcrEfg>
-    <xmx:lXcia3DLid-W_efuEzg3ZfmSeqNh--_l8nnLXQoOAcZWxZ7Cg8ZkDw>
-    <xmx:lXcia3LxRoGiOcTa5BoUvGFRN84fi7pi8-vT6uBVmGkw1HSn7tbhqg>
-    <xmx:lXcia0pUAUmq2yriwbBlXrGyi5by6BW10YJKI-ZokSytEmtKbqXRU_0p>
+Message-Instance: m=1; h=sha256:wgvPqBWl9FkoNNO0DsLNJDZg87q6PJfyjRw212PrmVI=:2VeJ++6ASgfo5IoFeM0hYNE5+4TawUfpP8zI4b/EoiI=;
+X-ME-Sender: <xms:13gia1xapUtnuh1PGk9hNkHdH1V8ZjyiKvA2QZ-e3N184DMAt-StXg>
+    <xme:13gia7TA-bGXEpEXPHL9f5xph0g6oaX4GItuMkH_T9R62ssPpySRI9fkiyj-XUL_I
+    cgWDcaP_cobGosykz3dWAz9W6U8ec5eYVWWHabU8QBYAi65dC6Wjjqw>
+X-ME-Received: <xmr:13gia8-6sRwYRSxhgGtK_-abHX_JPkIY7Rk0Sy_ai_gabBGfgmpx65F7QXbuCX3ucZ3bXuqhP58UTjEdwE0HqJOmkDiR>
+X-ME-Proxy-Cause: dmFkZTF+iof5eIaotYcJK7kN55ho+pJP65VR8vtAQGkNtjN34GuqAuxVYKq6KVpx7B0iwl
+    TuzZAdDL5xSB3XT8xG4j1Lnp9Yq6FVlMmzbhBU9NMLBF9XznRmAwJrXsutideaU5dYUVea
+    c4v4hqtfdBEePgYqxwMRNTocOWfOGMwjWGYxaySqES13cA+2HrRjcj0UmdfYQP8m9xcvGs
+    2NPxe8r2sTL6MiaPz78cdlOMHuJXTvJM4oi+FrT8bj5uB0DKBh5j8+50D8l/gj0Of3M1bv
+    +a0c5Q7v6V10KHQjfTf7GBvZls9re3xX1HchAONFqnZYoanPoZ3bzAMJOLavSsY9Rkpbky
+    fmcVDTjwFbFBKc3oHkbg5gFPcSk2cLWRI/T5qBGonDKIfUOhq3v1N2aUax0dE3T3jnfds9
+    mFujtjbxlfwILsqq5Y1YpGfV+hM1mLxB8nl0Vq1cso04GKhuZxYR83e4ISASj4I7M3DqyP
+    dprX/J7ZWGwgjsDvQ4QpYYbhBrSqKa77awh79ljhtq6AnOsOUpqQUXz6pTvrfQEACAR5+h
+    z11MVX19kVFrevB21T2WG4wyJgOcRMV/K+anmq7yyyJs/cECPgNbUJ9xP9q0R/5F7X9OsS
+    /L8wcfdn/6+q6CSjm0/nG7s85yR9neOa3LDdKL7n9EYWC4U+fiIfhG55ELwA
+X-ME-Proxy: <xmx:13giayrNMMYGQfgpTjwrZoQIFmqGU_GPOdYUJqMJqGVO5G8DNw_Vdw>
+    <xmx:13gia5mUmbMhzEEvB2-hGMBo_rFL1GRA4guHBNYWb46BCZTtGnQl7w>
+    <xmx:13gia5KmibxqRZQ6qKor_X-VihZOvqX9VDRV25N31AAtXLOnh6PzxA>
+    <xmx:13gia-zKb_hlxOWS9d0KILhXokeXnmiJl_xQClTa3TTD685VVrlP8Q>
+    <xmx:13gia2Udu-xU9qIlw8EywfOnqLoWbQYofgCGsvmKNRKEi9lKiJQz-Fd6>
 Feedback-ID: i51494658:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 06:35:48 -0500 (EST)
+ 16 Dec 2026 06:41:10 -0500 (EST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 11:35:47 +0000
-Message-Id: <DNM4JS51TVLC.LDMCCNZ6VRPK@pbarker.dev>
-Subject: Re: [PATCH v2] opkg-arch-config: provide LIC_FILES_CHECKSUM
+Date: Wed, 16 Dec 2026 11:41:09 +0000
+Message-Id: <DNM4NVX4RVAJ.2EXRDSQIDTYMX@pbarker.dev>
+Subject: Re: [PATCH RFC 1/2] gpt-guid.conf: Add GPT GUIDs defined by vendors
 From: "Paul Barker" <paul@pbarker.dev>
-To: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>,
+To: "Walter Werner Schneider" <contact@schnwalter.eu>,
  <openembedded-core@lists.openembedded.org>
 X-Mailer: aerc 0.22.0
-References: <20261215160425.210684-1-pascal.weisser.ext@karlstorz.com>
-In-Reply-To: <20261215160425.210684-1-pascal.weisser.ext@karlstorz.com>
+References: <20261214-gpt-part-guid-list-v1-0-1bb4c1380434@schnwalter.eu>
+ <20261214-gpt-part-guid-list-v1-1-1bb4c1380434@schnwalter.eu>
+In-Reply-To: <20261214-gpt-part-guid-list-v1-1-1bb4c1380434@schnwalter.eu>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 11:35:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253086
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 11:41:16 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253087
 
-On Tue Dec 15, 2026 at 4:04 PM GMT, Pascal Weisser wrote:
-> The variable LIC_FILES_CHECKSUM is mandatory for all recipes unless LICEN=
-SE
-> is set to "CLOSED" according to the documentation.
+On Mon Dec 14, 2026 at 11:43 AM GMT, Walter Werner Schneider wrote:
+> Added a list of GPT partition type GUIDs defined by the GPT
+> specification or by vendors.
 >
-> License-Update: no change of license, just provided missing
-> LIC_FILES_CHECKSUM for opkg-arch-config
+> Disk-management tools use these to discover and configure
+> partitions or to suggest or limit available actions that can
+> be performed on them.
 >
-> Signed-off-by: Weisser, Pascal <pascal.weisser.ext@karlstorz.com>
-> ---
->  meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb b/meta/re=
-cipes-devtools/opkg/opkg-arch-config_1.0.bb
-> index 4034a6ddec..901a1656be 100644
-> --- a/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb
-> +++ b/meta/recipes-devtools/opkg/opkg-arch-config_1.0.bb
-> @@ -1,6 +1,7 @@
->  SUMMARY =3D "Architecture-dependent configuration for opkg"
->  HOMEPAGE =3D "https://git.yoctoproject.org/opkg/"
->  LICENSE =3D "MIT"
-> +LIC_FILES_CHKSUM =3D "file://${COREBASE}/meta/COPYING.MIT;md5=3D3da9cfbc=
-b788c80a0384361b4de20420"
->  PACKAGE_ARCH =3D "${MACHINE_ARCH}"
-> =20
->  S =3D "${UNPACKDIR}"
+> Signed-off-by: Walter Werner Schneider <contact@schnwalter.eu>
 
-Apologies, I replied to v1 before I saw there was a v2. Repeated here:
+Hi Walter,
 
-LIC_FILES_CHKSUM was dropped back in 2016 for recipes which lack
-SRC_URI [1]. I don't think it needs adding back here.
-
-[1]: https://git.openembedded.org/openembedded-core/commit/?id=3Db18fa5f2f2=
-f46afc6fdc58f4d29679dea9c36c43
+I think we need some example of how these new constants are intended to
+be used.
 
 Best regards,
 
