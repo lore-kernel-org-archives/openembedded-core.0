@@ -1,145 +1,103 @@
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6965.1797412869510832321
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7356.1797414779576821058
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 01:21:09 -0800
+ Wed, 16 Dec 2026 01:52:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=mEN2Z5Oz;
- spf=pass (domain: gmail.com, ip: 209.85.219.51, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-921cf98f9e4so9301786d6.3
-        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 01:21:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797412868; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JGTWUQY5l0Exo21zRIiSOH7ncc6vEw9gP2tqGeUBe1puujilYbQR5aLSUgioLkgm+u
-         kgz4oNs2du+1bI7dP4KAy/RRYk251CeGCDBS7BCbEavMVLibMEyTdgSCWFqi4gymqF8l
-         ZcjIuCRgPKw2g+tudmuIIJK5/IGlG6VAFlUqgJ/1HOer6+Go4t1VDTHtG1IAhgiOjEkC
-         3JepmhqIY1iIMIWeodUMPhHnlAz6tcNdtbTmGs4/qnafdB4Fyoe9A3s01cq32IUm0sBA
-         3Nc/+JxRkAXsX4M916Co8LBPGOlE3cW28EmIf6rqDy2bUhv4qFTJYqPjMuca/1j1oSAz
-         V0Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ycPjj8WOiRNTx2nKTSZnwiPpqxw46zPSj5tZu0WABOQ=;
-        fh=t3rt7xZP7qBVFFO88dxMH7DfTu7REmIcMq4t7Vx2ncI=;
-        b=BxH/QpbXbE7u2jQxgtv5ki2u01XErDNDzSpL8U4TUGVqJR123iNkxu5boGS2m0He5M
-         IdzYhJrph5Mp1VcUyANGWJMs/YkZ0446/8zfV7d9CnFBByhl4aLBevNCcxvBfWWHReMo
-         cP86eIG5OZ8neIieAEwrjP44LipZKM7YLL9uIPXFRN0aFAhbZLQOdr1LRU+zpCNoRVhd
-         serPwCz9vRG9XgNspSm7iXRGB1LqI+V2RFn380J/5Yt5qNrcBwRO99W1/FS1ofi+9scy
-         vN3gMe4wT9EF/gEpYw02you4SPIFqL/GxJai+IIsxEk1a8a26N14DA5DgYrwHHHypar6
-         6tQw==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=jWvYN0we;
+ spf=pass (domain: smile.fr, ip: 209.85.221.49, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e09aa5264so1144049f8f.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 01:52:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797412868; x=1798017668; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ycPjj8WOiRNTx2nKTSZnwiPpqxw46zPSj5tZu0WABOQ=;
-        b=mEN2Z5OzNphJgadHt7L5AP2Ec0BB//uN8amdYS3bCNqMB8nXdeMTiRU7uVfZTC6zaJ
-         JpcOXhl+rsnfmKUYsMjBhNtZrsvWC5O7Jt0VBG+AYux/5Y407RiUQqqQ493yYYKTAD09
-         u1pUMOvsnQDRW57Hzt16+aI1pfAFbZQL/eo47vrj79H9QZhgVPZNQmLklRfat/CFzZNJ
-         to8ej6c40Fagu3GTdZkvnmrGgy1/iHth4nACE9O2Xq85Ynkup2QKgtsZwATfg6w3Oair
-         8RCEs8922SDchNuovjifwizysBWoTQdNIIJEnpyu/l5VSyOqP7yf3UmrhWVSOeOBqIEN
-         93AQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797412868; x=1798017668;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=smile.fr; s=google2; t=1797414778; x=1798019578; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ycPjj8WOiRNTx2nKTSZnwiPpqxw46zPSj5tZu0WABOQ=;
-        b=RKqeh9MEdxyMX84JlDNmPfVk4E5Olmk7lG39YQysahnqqyic+cLprisibEXa9lYiMG
-         yEcybOgQaO0iYSe68VZppoM4+zuVlFXgWyMAFBUhZqqZm56m0y6Jgq3qslMhVKgynZGf
-         Zp+9H7MvwvBDYfUznYjwzE65HiedFLGtwRUr1mpQO/IzdpXA2OUsuAvq8vGwgX35AraG
-         pxU6CLgIqxBSt8Tn0BplyDROcXgXhlME8UYOF40UZXuGTtcxg+3Ek93m29vCOmEw3Urr
-         NRhX/OvT15kdF/rm+LlL2lsXfqpyNd+WwEb/5alWKCKcJtcZ2VwUh/HcmTRvm8Bgvtwp
-         L01Q==
-X-Gm-Message-State: AB4q+uFz7YQuekFGkLtkbCvEKBRekFxApZxL8YiOI2PaJtO9eHGESO2J
-	l7nj5jFXdslH3MA1LrgP547XP8ZeAaKTm0Ze3b0SFkCTkJGxTtk9eruaOdMUC3PDlV6pcAgyLL6
-	gJPC04uuz6zurfVC9ki+QYK1002MW2PE=
-X-Gm-Gg: AZFdTZcOq6f/5yWEcYgM3Uf9b1QAHrA33PkVu/W3h/SusC6xtSxS8Nh7yixEVCY1Grc
-	TlRNiCrik43wJnr+JHu1c/BuiS7z3rF/CCAzCPxkjo+51XaRkrlyEEjSxhPVhL/PB8HnbwLXYRh
-	sJpYnyx3fZFw492KS7+msc9j3pcQzCmJZLgdjMczzrcqyfqJ1ocV5+bH6+PgQv6EjmqcIUimjVz
-	5twalNclwW0mMDpo2yN3ZHW1dGe3AX8AblPKTrp7tH+ueT9KVC+DJJfajUig27uIq0ys0U0FmfF
-	9iurg0nOLf08QHqoew0i5giM0QiNBDQ6RG9288gaNehIwYoqPHjf7CHrCaUrZh5lzcBIxwkSZLP
-	07yHqlrS9NhblPwziznmmQ9lUbU6p/MoRcbb/WF66wLch74SdSiEteL/DqDxNEV/tQC5e7Buza3
-	1KRGrA3TrQionb2QalWaldA68Eekc4JZHSMY+XL64=
-X-Received: by 2002:a05:6214:ca7:b0:921:bc58:c185 with SMTP id
- 6a1803df08f44-924366a66f0mr33840556d6.32.1797412868567; Wed, 16 Dec 2026
- 01:21:08 -0800 (PST)
-MIME-Version: 1.0
-References: <20261216071735.90164-1-bkosuri@qti.qualcomm.com>
-In-Reply-To: <20261216071735.90164-1-bkosuri@qti.qualcomm.com>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Wed, 16 Dec 2026 10:20:57 +0100
-X-Gm-Features: Aa3M54pXuuG_GyG6ZoziprH5brBPGLtvwk6M-OEUWMvqynx4yXwcDr-7i1BAjJk
-Message-ID: <CANNYZj-NaETGAOtp3_0YjWabB_-CD6fpLvV4H8tPkVfdCGC76Q@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] gobject-introspection: add nativesdk support
-To: bkosuri@qti.qualcomm.com
-Cc: openembedded-core@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="0000000000008bb93d0662bccb98"
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 09:21:11 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253072
-
---0000000000008bb93d0662bccb98
-Content-Type: text/plain; charset="UTF-8"
-
-On Wed, 16 Dec 2026 at 09:21, Bala Sai Kosuri via openembedded-core
-<bkosuri=qti.qualcomm.com@lists.openembedded.org> wrote:
-
-> External SDK builds that generate GIR and typelib data need
-> g-ir-scanner and the related scanner support in the SDK host sysroot.
-> The existing recipe only provides native and target variants, so SDKs
-> cannot include those host-side tools.
->
-> Add a nativesdk variant, disable its own introspection data generation
-> to avoid a circular dependency, and install SDK wrappers matching the
-> existing target cross-introspection flow. The wrappers run target helper
-> binaries through qemu and prefer the SDK target objdump when resolving
-> shared library dependencies.
->
-> Tested with a qcom-multimedia-proprietary-image SDK build.
-
-
-Is it possible to see this SDK build or the recipes for it? I'd like to
-know how it's assembled and used.
-
-Also this needs to be tested in oe-core too, so it doesn't quietly regress.
-Can you include nativesdk-gobject-introspection into one of the standard
-SDK packagegroups? Can you add a test for it in meta/lib/oeqa/sdk/cases/ ?
-
-Alex
-
-Alex
-
---0000000000008bb93d0662bccb98
-Content-Type: text/html; charset="UTF-8"
+        bh=nRbIHY5UfXkUfDXLFu9L3ol58GMYklZcgQT4gapZyIM=;
+        b=jWvYN0weyJ9WmXhdThmDpF0QpHXsFrrNDqTvRZMQO299/Kq8X99hZFLiZ32hYr4299
+         HzPPCiC84I4kxJstQh1tVfETlhMftOII223VJZJ/MjAEz4CdCsqyzCznnTbYzBIFqz0k
+         pE17gYR4WHtodwcbPosIj0I7kIxFx1gNcALJGZ+hh3LL6urVJ/mBBF3nJlZuFvQ6SkDy
+         EfMaH/hMggtDyNazKWoAclWwN0VSd0gbJRKPTTKb5YRjBrwGvywIs7DnooeWa9KGKBf5
+         Qu0SwYsQQjK9F8cg48KGbgr+GcSy3PDzvH5P6TxC1MvjTAssUX6m1HgxJcQr19jzMPWl
+         Y3VA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797414778; x=1798019578;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nRbIHY5UfXkUfDXLFu9L3ol58GMYklZcgQT4gapZyIM=;
+        b=anjjFdmxL/IS+AsJSy3s5UWSnVP1LVts00K72c7x9dGa0oO5Ro1oRP4AjqZq5ZWLKB
+         KLl9tevuARv6NyFXolmLEqHwoFcGFCpykCyxgfbxrTdFK/L64mnKXbF8pICNWOzldgEF
+         LKWGq8umlEFSJxhxRTjyuFlDYRf7FaM0ZU/m70aIKOnx85m0bm6R1BEVDRNTg5Gw7WCh
+         Xu0QGGnSB8cD3ChLHIo8yNw1wIYcior1gm3YWx4aU9qOuJ1u2Er4Z2NsBzovtj3Aijhd
+         jYZx6576mJqliJtNFU1dgah4GaHuVAc/MtsEIRA4VH0fjRyOyV38ZjuhwO3JTzrCsU7H
+         4Y2w==
+X-Forwarded-Encrypted: i=1; AL+hErHSocKV92NUKhJSX0oU4A/bfkBhYypUryHYEyD2ZJdxR6KoVVIHTc1W9nST54WvHvh4DL1jZA56206noCjJUyhzJQ==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uEYkcPpJiNjpfVRtV3co9boZ3+oTDKYre9vDhvkHteNuBNkFiDR
+	GMB2qZpoiLM58TYXWFxMFrxdee+5mzppbr21IVe++EpxGjkJia6HiIYwzEpLexcsFiU=
+X-Gm-Gg: AZFdTZcbHrld4AzCPrBI8nr+clIfzVV23/QA88n0wCXhMadtcvw1aR7brhMFMNvmHse
+	Rzf1eYh01txLzSbW2n5feaJRT6Qy10FBOc6Hnzvh7/NEGluxHIsw+d455ZLOc6iqrNfINk78R6s
+	xnRD2KlUL5pDCWiw9ug1RjiNqt1esJwAlZ6zqKMr3kvJftEtOJTX7j4R30lte/jJE1QqWNh0g9F
+	LXOdcSn3IJ01sBmH46tJeN++tpM39nWsY5RMF2iIUzWcjp1mfKSU1FFZ0cK9wzhCry2uXUjipgt
+	+EUQ9AFyusV3P+LoKtOXe6I/+UYfHmyioIXiY0i0ig3D+8QSoSoqvkTGMLyQlbXoV9i1o1sxKuK
+	MVGSjw7Xf8UnmMPehWOfVgzdIEuMgi5HFPsTZ9ZHy3h+sBNqu+0kg5ZsAeFE/CjVS3oAtXuDMoj
+	Mx82gMVHlILO1E5oHszwlWEzMqxjg5CcENKnRbccWUbjH51ZzXKl/FgtvK2UTIBdFfAjMbJ39LY
+	xklVwHFQoLGztGlb5MxhlNBynrDDBV/VzojORYQA7+LKEBB/C0yoL7LH6o8NRzVB3L6nXrXcoVg
+	ARS55tLBurhxXXX0SB9KfHjJZdV09fOmqlz3RI8XUOKMcc3Dg7djAe1RFAf4iaKax4btTpxByU5
+	3KOht1PU5eP/V0lS8qwZtQvGdfQQfJXhYxT52IyYnqVAjmjXaVdbgW2ShMho=
+X-Received: by 2002:a05:6000:1445:b0:4a6:5a2a:f5a3 with SMTP id ffacd0b85a97d-4ea7ad5e69amr3002886f8f.3.1797414777978;
+        Wed, 16 Dec 2026 01:52:57 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e640sm4516808f8f.16.2026.12.16.01.52.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:52:57 -0800 (PST)
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 10:52:57 +0100
+Message-Id: <DNM2D1FFO0MM.P0FJVHS6Z008@smile.fr>
+Subject: Re: [OE-Core][wrynose][PATCH 4/8] cups: Fix CVE-2026-61702
+From: "Yoann Congal" <yoann.congal@smile.fr>
+Cc: <xe-linux-external@cisco.com>
+To: <asparmar@cisco.com>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261120105720.2197092-1-asparmar@cisco.com>
+ <20261120105720.2197092-5-asparmar@cisco.com>
+In-Reply-To: <20261120105720.2197092-5-asparmar@cisco.com>
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 09:53:01 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253073
 
-<div dir=3D"ltr"><div dir=3D"ltr">On Wed, 16 Dec 2026 at 09:21, Bala Sai Ko=
-suri via openembedded-core &lt;bkosuri=3D<a href=3D"mailto:qti.qualcomm.com=
-@lists.openembedded.org">qti.qualcomm.com@lists.openembedded.org</a>&gt; wr=
-ote:</div><div class=3D"gmail_quote gmail_quote_container"><blockquote clas=
-s=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid r=
-gb(204,204,204);padding-left:1ex">External SDK builds that generate GIR and=
- typelib data need<br>
-g-ir-scanner and the related scanner support in the SDK host sysroot.<br>
-The existing recipe only provides native and target variants, so SDKs<br>
-cannot include those host-side tools.<br>
-<br>
-Add a nativesdk variant, disable its own introspection data generation<br>
-to avoid a circular dependency, and install SDK wrappers matching the<br>
-existing target cross-introspection flow. The wrappers run target helper<br=
+On Fri Nov 20, 2026 at 11:57 AM CET, Ashishkumar Parmar X (asparmar - E INF=
+OCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
+> From: Ashishkumar Parmar <asparmar@cisco.com>
 >
-binaries through qemu and prefer the SDK target objdump when resolving<br>
-shared library dependencies.<br>
-<br>
-Tested with a qcom-multimedia-proprietary-image SDK build.</blockquote><div=
-><br></div><div>Is it possible to see this SDK build or the recipes for it?=
- I&#39;d like to know how it&#39;s assembled and used.</div><div><br></div>=
-<div>Also this needs to be tested in oe-core too, so it doesn&#39;t quietly=
- regress. Can you include nativesdk-gobject-introspection into one of the s=
-tandard SDK packagegroups? Can you add a test for it in=C2=A0meta/lib/oeqa/=
-sdk/cases/ ?</div><div><br></div><div>Alex</div><div><br></div><div>Alex</d=
-iv></div></div>
+> This patch applies the upstream fix referenced in [2], using the commit
+> shown in [1].
+>
+> [1] https://github.com/OpenPrinting/cups/commit/08a8a277ce2a8948a1af33552=
+247a1ac53b72df3
+> [2] https://github.com/OpenPrinting/cups/security/advisories/GHSA-gq9p-4w=
+7m-2f5g
+>
+> Signed-off-by: Ashishkumar Parmar <asparmar@cisco.com>
 
---0000000000008bb93d0662bccb98--
+Hello,
+
+Bastien noticed an issue with this patch: it looks like it caused a
+regression: https://github.com/OpenPrinting/cups/issues/1853
+
+Since equivalent fixes have already merged for blacksail/master, can
+you:
+1) Send regression fixes for master and then blacksail
+2) Rebase/update this series for wrynose with the regression fix
+   included? (Patches 1-3/8 are in the review series so they may merge
+   in the meantime)
+3) Update your scarthgap series
+
+Thanks!
+--=20
+Yoann Congal
+Smile ECS
+
