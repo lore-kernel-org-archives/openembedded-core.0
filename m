@@ -1,251 +1,182 @@
-Received: from AS8PR04CU009.outbound.protection.outlook.com (AS8PR04CU009.outbound.protection.outlook.com [52.101.70.8])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7847.1797417410011771324
+Received: from GVXPR05CU001.outbound.protection.outlook.com (GVXPR05CU001.outbound.protection.outlook.com [52.101.83.7])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7751.1797417418539657777
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 02:36:50 -0800
+ Wed, 16 Dec 2026 02:36:58 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=CR9kEU56;
- spf=pass (domain: est.tech, ip: 52.101.70.8, mailfrom: jaipaul.cheernam@est.tech)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=wf5ISXlG;
+ spf=pass (domain: est.tech, ip: 52.101.83.7, mailfrom: jaipaul.cheernam@est.tech)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dOmjTjFQjXnbAtMpmvcLssAR9ZnY48KYvmdkCGp6jwAJjYAv5tJ305WqJk6oGZP/a5PuNaUBghr8QSrYTfQYZ5vCNh8AKIdaMR+9fT/DQceG5qPRg1GqfZ0yzMiN/F9dwOQ8b/jQWU9ERMA+pVz/F3RYtunbN9M4b4ZNpuLTje7WWwzj+TxNgxR/I9cU92rPcJwlALr288Sl1SnldOhyshoX5keKo448aZPxTPDTaK9h6oIFRswv8mgPCdYXHeHHm6ttdCknovwkavunHF6BU0OeZkk0XYx/05W1eW9qD18stgxJ/l6osUrCml/RG0WoEdYbgudUji83QYpLIabFnQ==
+ b=bAKtt+mmh36o1hqIihberBTwbnZBXBPnFSeGkFIYOXeuPikqCPT8EMq/n3el1csrZPLxsUw7EQL5/kKY2pQe3TMe3ItE3in9py+tw6dwz8OJgxAgjMqIpHAV4ZJ81wmzXsOpwXQnS9LbE9UBAhU9tU4KzBDqRz+tdIyqSOhYtULoUy3JlJb/H3b25pvpo5ebaR6n2pqOO0yLqcgqp1WfWP6fivkmQ/Li29UvhsS7XnfujTpb4eMo/0ONry6n0rnml8tC1AjzLPAwXT9L06t0lglgBk8aFyrHMYzDoXU/GyQZtfZjsp3VL/5cJDyGuQUilm1gghOHH/5I3vBJOmKwqw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2muKaHGixE0KKEH/0yR5GyPM+ozIjyW0wAgxPqSPJqA=;
- b=gYJpDDoaqhYUS4vLn9yx3FaSNxipEu0YWTUMI+NwJ34YoG48933I6iC6GQBhWyHqY0lD2hVba8Y5RvODtzt3dRgtd8TBnmRBheNRU96yNPIGWLYSm7RDTjzCZjaamZYgo4dFi2cOhQl8Asj6feX3q2EVAuqMAH1a8RSxU30iXAjxprbFQED2E0Ta5Rbvpa1lRx41XnNtFWj3BKR4CSq8MooSdeMaCcrQ6KxB3nlLERqLAseOMU5v0GoLx78X1My/+cI/HyJybNBp7NMuVSKU3PRn1tJHt/HNPMNbavOOD51N/YpqwzA6MQEDnb7rFt/9S3OHIzOs8WNhu++eVhPqVw==
+ bh=vrqKnq4KCgKK9wkWHIAS009WZvelq6ehvwFZ9esItaY=;
+ b=d07fGB08FqGcmqeZKDVJ2ygvToNhwi1EvOnru6GrE+wFhfRMjwMBCoUts1icPZtlNcREvrKQnDj/Mp6hhpORs/tuYbfOGOs7dNXM4ZNpzs1NPILcrGETCu0bdu8fuX08EkKh9PHAmo9JIVczrje+s9aD7Vc4S7l3g54zn5uf9TjVUSHwokwftjAK3ydXRzz2KRGM60stmY/WfPqPylMk6WI7qn9UiN519D00tGnWfRqZCrzQLEzH35bWNaFv8r3DrYZnvXjjcQ5zE9Kq5qjl7k2okW1VbdPFM4FWua0CKIq98gEhkhxiu74GzDyB5La74d/xojllZSa6AxsGpns/qA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
  dkim=pass header.d=est.tech; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2muKaHGixE0KKEH/0yR5GyPM+ozIjyW0wAgxPqSPJqA=;
- b=CR9kEU5680W2X/Rw2pVB4xO8Mh8iR791KydbRTuYz2xmmzIgXa8qhPxVSSCKzBO9OxNJ84wgMRULv7iy/UXmqSturbneA/kGTzlXQFyz409rvUyLB3aoumsrEiAC9LZPWi8kuPaYPb4q780okCRDQE9RS0qwSepjz5oTK6H2NH1Qqfc+GIuYPr7dUCqf6J6+x4CTTh2GujbFZufjEVWJLVNHNAPN/Il1gxnXyIQG+U1GiBPn9sWZK6yKIm89aKAxdEjd/xPV1csMJAP2rLU+4yIzPrU6bCed996W70REy4uy4fJWskxbPLw1jikdsUEUH455csV1/AeHTl/zNCbDgg==
+ bh=vrqKnq4KCgKK9wkWHIAS009WZvelq6ehvwFZ9esItaY=;
+ b=wf5ISXlGmTc+Hoq6Ad8eJc3aU9wf3th5aGKFUA6c2yfvSlUL32x1kdcmmyl6DQJDRurdUeiWG0fDYyCWhnDJcM0mlw7s/JMkCg7GTyv/+sB8T03hdmK56xe1o1m6nDdJU3cqGgBiiCcPTMiIBgAYhN4+VWwqND7y7DDcWVgRNqyKXp4XzkutQX/a2GsTWcXXV8HdCuJ34AHmEP+buUK9Vjdnkes91uGW0QDRylOmN+rNFB+aQjOltjnsNwk6hHYxATrAHgyNmFScGzftMYPDPsw8LKrzhFfPwDvd5NeKQw4TbRjgdOPyS/pXLbnlAp4c9NUC4RlvCNh/2HeNxaFjgg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=est.tech;
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
- by DB9P189MB1836.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 16 Dec 2026
- 10:36:37 +0000
+ by DB9P189MB3525.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 16 Dec 2026
+ 10:36:39 +0000
 Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 10:36:37 +0000
+ 10:36:39 +0000
 From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 To: openembedded-core@lists.openembedded.org
-Subject: [wrynose][PATCH v4 1/3] systemd-systemctl-native: add systemd-hwdb
-Date: Wed, 16 Dec 2026 11:36:31 +0100
-Message-ID: <20261216103633.20201-2-jaipaul.cheernam@est.tech>
+Subject: [wrynose][PATCH v4 2/3] systemd: no need to use qemu for hwdb update
+Date: Wed, 16 Dec 2026 11:36:32 +0100
+Message-ID: <20261216103633.20201-3-jaipaul.cheernam@est.tech>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 In-Reply-To: <20261216103633.20201-1-jaipaul.cheernam@est.tech>
 References: <20261117115126.14374-1-jaipaul.cheernam@est.tech>
  <20261216103633.20201-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-X-ClientProxiedBy: DUZPR01CA0122.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4bc::26) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-ClientProxiedBy: DB9PR01CA0017.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:1d8::22) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
  (2603:10a6:20b:6c0::19)
 Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DB9P189MB1836:EE_
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|DB9P189MB3525:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 24bfbbfb-e29f-460c-98ee-561c2177c947
-request-id: 87ccbd1d-f736-41ad-c841-08df5b607678
-X-MS-Office365-Filtering-Correlation-Id: 87ccbd1d-f736-41ad-c841-08df5b607678
+client-request-id: c697db86-887b-402c-8c08-77254a5e5886
+request-id: 3a9404ad-715a-472d-d885-08df5b60779b
+X-MS-Office365-Filtering-Correlation-Id: 3a9404ad-715a-472d-d885-08df5b60779b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|56012099006|4143699003|261009223327099003|261009220027099003|261009221727099003|261009223027099003|6133799003|261009221227099003|13003099007|18002099003|22082099003|260925021311599003|260925022911599003|260925021911599003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|261022115727099003|261021121427099003|261102123227099003|261022105027099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 1aER5cAeljIcntNG8d0eGBXBljyTbZhAI9T63hgwrbVdcqOiEscisNd2Qb++AVPKT397xZP+84dgzPsAf7xODsG6j+H+guchhmmQZ0L1QcL+PzNytAcZmzCo5BwXhuQjAWMOzVSGsbZKjCkA6BZHbjlJVvczmWsuApUx/iIqA8IfN82rNZyhUGv20wSMDHogrxuTN/o+o3pp4IMsLYIyrWDtwr5aTZPE9cPhyjJjliejWKA1k3+obhZ1j1EEzxC+rQOcJtJPoKODd/Bj9LypHyQPQVQ9IouwDnUb/DLssv+ac/QVv/HtiBGsLcEFIxkplEdio/OCqyzzg6iC/uWTCSJovUcLa93tntDNOcE1qWeayGMb1Fk/VWwPX0XfJf40GJxROmN+mUvyd502L6CBaIJIsDInPD5Q8j0kqdEk3OBM1OHbXCAZmqbwFY5C+WcOX6pmTxt1qSVONaJh+Dr+AJ/MB8CGozzfoVUQsi8MpETV/vszewueFXUF3o/nH1zKDjzx3Pv58NnKdu9RSJO2H6gqa3cntynFPY+T+FAoYsOwMSQeDL2GgnV8uFA5se1B3e8G1SsJOD3UlkKrG6BT4OlbkwvZwkUAN3YHMiGHCRINB01hB9+gcv3MsJU4CQhUhnP2MXvH6kB4Q9zY0kcgFNNf2F/op2Z6zj4Mq0ESY7I=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(56012099006)(4143699003)(261009223327099003)(261009220027099003)(261009221727099003)(261009223027099003)(6133799003)(261009221227099003)(13003099007)(18002099003)(22082099003)(260925021311599003)(260925022911599003)(260925021911599003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022115727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|4143699003|11063799006|6133799003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261026121527099003|22082099003|18002099003|56012099006|261009223327099003|261009223027099003|261009220027099003|261009221727099003|261009221227099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: jOrk79cmz3d8FiXIE6eHiawaRsottVOa6Gr3CW8DwakMowGohIDiCHv4yD/ejowwyZW83hta2NhD/Bf1eEZNU2gXLiwidOaZBFq1dN7438FvykUT6jBUq23Ip+n5fu5LnjPdHcauvds/f7wiXDiZ2d/giVapONVPmx/q/Mt8sKOp+t3JYO7YAvt2H+qRCyZoDnYpjAI43qnaLekCOtNlj/LX1FrymyVgFWOrXalNmC+k26Er0MZWbIS+A45ysVYbSSbejDxd3nqYaZidupGMtSI/Ruw+yapAb97o8UuaAdonA/NVOmHFhUBmJroHNm28DW0QK+Imu3RdOMXzhJQ/ll8brpSmW62mb55HnOtOfXNTTzhJfNgS0JsFxGo4beq+vlZ0sqAnsLuadRwlXY6qy9SAsvL18cv7MZPNhDQoQjglovB5eZjCkECxsT/cDpAmdy16Zx2I1URBY7/nG1HlQ83cNgsaKoOklbTdR1xKnQt3R2+h1GH+YnEwd4MN/s7+mOtHCVpcCklWwCTFDsTAqYzfyL3jB2tYRvyzBPoMbZyaoUwILqDfwWIZ40LFhIBcIBVrqYNQI7FMAiQOtonxgkIbpPrL8yNCn/bzttrHwRqLyL+qodtTp1scWyMeBifsSnNaQez05J+nyNgY/UiBqqQxlaYwO342TUPyPXYjLgE=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(4143699003)(11063799006)(6133799003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261026121527099003)(22082099003)(18002099003)(56012099006)(261009223327099003)(261009223027099003)(261009220027099003)(261009221727099003)(261009221227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?zJw0XmFLoYCbU3v3sFYUH2z2ZX3HY0+N6Azb5UMwIBrz9+3b1Rkc88Ki0K3q?=
- =?us-ascii?Q?yA6IIjwfjf9zl3JkCLhLlkUND1mPzQ2IEdNcz5h6/alznQoheSyVgUgWHYDP?=
- =?us-ascii?Q?0eSj2NW74zuCYGAWGA85LYIFxNeYeZZPpJCLV9ke9trR+LYT7OHouwsOCLGv?=
- =?us-ascii?Q?F41UWqDaF4HNjFjBwoJXedVwULWLlX5e8oGTPCK9+2lmP23vP8pMCo9dnort?=
- =?us-ascii?Q?HkLXaaGoZ9IH3my9KAB0HrcCaKODresDd7kDWXrWi5Hmn4ExSaVMqFIR6dQ2?=
- =?us-ascii?Q?EGSdAitDfa1O6L6e5nOFTBkzIWjvY4yg0B79/meRU/YOI/Huxes3/JWnKC8d?=
- =?us-ascii?Q?jueneype2eaMKSHtmNBhZ/D3i+bdQv+Rk5N8jv+MZGEDzGSJw8fjG5z7QDdH?=
- =?us-ascii?Q?22jtcb4086Pnfx5PB9btz54AsQ5lcsiP7fvmsAUMaAPJ7Tef2Ryit9CeqqVu?=
- =?us-ascii?Q?kprEiKlN8bwG2oZjR8xnc3Gvb/nQKss0a92EvYYOSPNfu37kOtXLoLhKEVf3?=
- =?us-ascii?Q?gpP/B25wbp0TY2sDuQXsSZcAyM+6RMWduAtVEKP6SCK6ZDXrdLH9gO0fByfK?=
- =?us-ascii?Q?pqkRGsJbglAGpejZbyhW0qpyzozmxXtLHgi3bGsWXfMhoIRfkXashMFzcGeR?=
- =?us-ascii?Q?oFj16p7qmDEG3t79j0Q7ePqwuBXGlyqaXpoQEz0ZGNc0EIbkGEBGORHjeXyv?=
- =?us-ascii?Q?NhnVLeVlWzEwdTt/YyKGLk1vXIQeFunh6PekIQrSirU67Yz05d3X+L7rDHGE?=
- =?us-ascii?Q?hkS/e/P6gPP2c23lzth2X4fCHWDE3/Rb2AdL4BpQtbT9XFh9KNlwbAMoyyS5?=
- =?us-ascii?Q?FERKpPzWrN2w1dn0tX9foXpJRaWiTp1Sp+QgMvQ1a1vUY/j5uEOGFKPqv/bX?=
- =?us-ascii?Q?jIGmEWgenD6FBkampQ3PbwpBXYi3sfWjNZ0XFEKLo45hhLllYF52yUldIppn?=
- =?us-ascii?Q?aWWE0i11s7Ahvk6oIgLHZe3i7+SYPIHqWc1PbFvNMwzDiinPlhHbMEibDk2P?=
- =?us-ascii?Q?8Uy11UCyHxzi/yv3u6iV1C1hMI7LaiNwmZ5UzaCiv1p2KfOWmummVKNW4L+f?=
- =?us-ascii?Q?DIqFNLPk+9Lzo0ZK9Ddlvq99efAW8QMh2IDG1KhKqzEOwN/I+29swSr9k+wK?=
- =?us-ascii?Q?52PFXt8AKEJ8G85IeqDL5Ei33ipwRmI5KDw4i88xWMqlj7IyViYTAyWqiJPi?=
- =?us-ascii?Q?Fq2dMz49gImlWHD9cxE1aRLhYglEj9SqRi/EPU/mqhfseS4n0LfFIQMQnptA?=
- =?us-ascii?Q?aYvaGCSG0NoBi+pBP+CcSaXbVpYfIYLi3lzNXXYy/mL80/KqSa5oZh/JLfwb?=
- =?us-ascii?Q?Ugqu+BDwtT3kGO4rP97B6/1OGhhVwE48p1wuR8g/NkkwZa8rdPZvoByv7tp9?=
- =?us-ascii?Q?4hhjnK7pn/rgHwniuq8Vn1qW/CGJhlHzLFXMemgPYsk4O3G5Gk5cTFYXwJhI?=
- =?us-ascii?Q?9aU03nk1yxUKLulKEvhlaagcI3xCik3VwqbpHqAPliAeFZdPVSmTY6M9nX6W?=
- =?us-ascii?Q?oQ6eY99aOPEijnPUE872HsENH3930mVxsVkhwpKeeGz2cr7jkhJiClx+xsxV?=
- =?us-ascii?Q?k6++h+aIl0Wv4PUz/7T7MagLeotFtHmNV8KORtp+IsLLpeTt0mvyXSumRB26?=
- =?us-ascii?Q?NlmCefkTloWHaSruHfcTG3HkkSqCDMXov147mJOciGk+l6ZQtJQCTP9ZUcIV?=
- =?us-ascii?Q?e77AA5bKrMtF0gkBRMbVW1/Ife1AIEf+Av652NJc2uwEsHaEw2oIcd3NO6Nl?=
- =?us-ascii?Q?WnBA2Sx3PQ=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Ei6YLNuNWfUb9xe2z3fhizEgRkGGqSiwtAwwOuGzT0gBX6v4fM61tU3SCPXu?=
+ =?us-ascii?Q?GwuhqRwE9X8hJ4C8Xv2Vh+mVpczZ1GXYN9Fat+3F362vo+W8ZFGvqNg6QLdk?=
+ =?us-ascii?Q?3+TeiHUVCVmgTH8ckN/qiANzs25ug1/q3JBwGxRogKuw1kJu0d1eXHwCzt8n?=
+ =?us-ascii?Q?LpMl6aa3ze4tth52kBNDZl+bpjpsIuHwfq/pHpnLFneG95h9ZMoqVxTgob2p?=
+ =?us-ascii?Q?Vb6KgELA889FLLWbOp167vB88tXzOByGVATfxPMcNBAHkXXsQFi/8I0UX3kk?=
+ =?us-ascii?Q?oWhrGsga4j2h5sQ6+JtRGUYJiefAzWCKI2Mqm7awCCO5eiZsDnKWV4P6C5Kn?=
+ =?us-ascii?Q?SwEY4NP7a2HaBEjNmJk4F11b8glAk1fa4RZMEZccyq0+GV7Ls0PRqNfcQ8XG?=
+ =?us-ascii?Q?e/BBmkXoF7F/YxeaQuDBN+YsYuSGW2PJqkuWjkKUd94Hk1mKqheXhtfZgOUf?=
+ =?us-ascii?Q?J2wbJR52+25XgS/IVEQWvK9HmURug9fOyI9D5AiYX4EzB0MntTIh/RlJd7iJ?=
+ =?us-ascii?Q?gSsd8O9jeTwqESsnXhtdbq2FpvBzFtFlkEVKgpdNDPAW9LlQGXDC9D398S0e?=
+ =?us-ascii?Q?JDUZCpFETMJZnXRwlN4fhFBEMfuN/ddPIA7RjJXv3SuHsrKfFhJ61J/p9xOk?=
+ =?us-ascii?Q?fQ1LW4HE+8nSfJhLQ9CevVfY1gtxOJ1t9ScQslMyET6E9ZOwoM4H7hkpftuA?=
+ =?us-ascii?Q?bS15hHfODg/Nxp51DVHXE79nfO+Fmh+7qp6hiwTAf30Z8O/6W5q1tCShK6kS?=
+ =?us-ascii?Q?iC5HVemE83vlXTpBWJUMADI8zg0yzoYEIdXUaeod6g40Zmu1DCWf9W02ineu?=
+ =?us-ascii?Q?seNP6Siz0vMLdy+xerUI1aAHY0JwrLTrfJRdBdp+wqoWDqmecrs0ay1jPhM5?=
+ =?us-ascii?Q?4xqKvTSQ/dfT9A6adZXfc+fswR7WpeI6qa0Wz4u+JUM9x4nyXyBCnnpH/pRZ?=
+ =?us-ascii?Q?jkg/6LCfTh7+6IvGJOLrM7C8/ff92EkNiG97yWPt8/O+HSSo8WroYRUDQhsP?=
+ =?us-ascii?Q?0XzcYcfRkeJytR/w50DiJZ3DJWqMvQ57ukcCOh6KN6zJLoTMLaIgPtEFhAdq?=
+ =?us-ascii?Q?Khjg/jBb5ySH/P3BMdOhic00cS6Y3JyKqXUWfdKRJszNc2pr9OYjVFE4SKzk?=
+ =?us-ascii?Q?/APg8evH/K2cBDOvBn9uWB4yanUBTmizs35tqkaDSyLznK1geX+lVU01u7Iu?=
+ =?us-ascii?Q?fB03rf3fkGA142LwlH0etpwl7NYTrhAXDCbu16wIRkrU3Wya74kFsYFnFm/j?=
+ =?us-ascii?Q?uWuPRAVS5oEnkqdB2ApH5sj5hSeCHAQ3IxibyUbtHCIzL61n4o/C2U3FkDbt?=
+ =?us-ascii?Q?T3fCnBryopjAKzF3t5iOlv518RiVH0rZzhEqYsPG/kvSmgT6rOAYchpF1ECZ?=
+ =?us-ascii?Q?cc8JCAYW02oju6pf9qxslu4FOo3PSVynx4zlb1NlSYgolH3jNmpkaz4EG9up?=
+ =?us-ascii?Q?ACD22a4A+RMGsFzd/jfk2Wt378Hmm96eZtXAGKKzM37WhTN0WhpXF7k6uZJa?=
+ =?us-ascii?Q?JHcirym5ZqLfYNBBtGVVDE0K5A05DHFAmFASeHYIRSVGEMm2XJtnq+VP2C4c?=
+ =?us-ascii?Q?9frbbSHBvQAy/hV8qaDQeKO6GLw25QVv5Dl990rB1KV40Tcnpnf96jpFpVMU?=
+ =?us-ascii?Q?ohTAr8rlmGRILcDYgcEtChoRtlGd/iRINzMYzG53wHvC5kszL61rEZDGxDrb?=
+ =?us-ascii?Q?PMMoM8gPjDYya0YCTfFgXywt+im9S33EvnZnnyaFGwmL2YaWNa8yiGHHEIDP?=
+ =?us-ascii?Q?u/athWMezA=3D=3D?=
 X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 87ccbd1d-f736-41ad-c841-08df5b607678
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a9404ad-715a-472d-d885-08df5b60779b
 X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:36:37.4059
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:36:39.2993
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iIi0pcCwTcxUrfJiy9jNqmZ0YvJAt+YgKfaEbj2awlHEVUUYm/JReuRTEoj9Au9YlM7feH2E8HE1HqDvglx6eZXeSgE8HLFlgQ/8ClGTzt0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9P189MB1836
+X-MS-Exchange-CrossTenant-UserPrincipalName: KBGrTVZsEjf7mF5Yg+4oN+5Bwn0BVytoXyDWtRxLayA8ndiwzxCpubJ3YeM5WzRdtR/4LxudpYL8DMyLa/zxEDFNsbD5xWd3HwEPwSSdD1k=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9P189MB3525
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:36:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253081
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:37:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253082
 Content-Type: text/plain; charset="utf-8"
 
 From: Ross Burton <ross.burton@arm.com>
 
-Also build systemd-hwdb so that we can generate hwdb.bin at rootfs time
-with native code instead of using qemu-user. I've verified that the
-hwdb.bin format is word-size and endian agnosic, so we don't need to use
-qemu.
-
-Add a patch so that source file names in the hwdb.bin have the rootfs
-prefix stripped, so that build paths don't appear in the final image.
-
-This does mean we have to hardcode prefix=3D/usr sysconfdir=3D/etc as the
-target paths, but systemd effectively mandates these so hopefully this
-is not a problem in the real world.
-
-Partially based on work by Daniel Turull.
+Now that systemd-tools-native gives us a native systemd-hwdb, and the
+database format is known to be hardware-agnostic, we can simply run
+systemd-hwdb directly instead of running it inside qemu-user if we're
+using systemd instead of eudev.
 
 Signed-off-by: Ross Burton <ross.burton@arm.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 2a7c2ddd739db59bc14d781aa919bdd4724b365e)
+(cherry picked from commit 7807da168dc097081623b1609fb818e32ac54ae8)
 
-Note: applied to the wrynose systemd-systemctl-native recipe (not renamed t=
-o
-systemd-tools-native). Kept our MESON_TARGET ":executable" qualifier,
--Dpam=3Ddisabled and the systemd-sysv-install do_install; DEPENDS is left a=
-s-is.
-The strip-the-root patch is only needed on 259.5 and is dropped again in th=
-e
-259.10 uplift, where it is already upstream.
+Note: on wrynose the native systemd-hwdb is provided by
+systemd-systemctl-native (not renamed to systemd-tools-native).
 Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 ---
- .../systemd/systemd-systemctl-native_259.5.bb | 24 ++++++++---
- ...oot-from-filenames-when-generating-h.patch | 40 +++++++++++++++++++
- 2 files changed, 58 insertions(+), 6 deletions(-)
- create mode 100644 meta/recipes-core/systemd/systemd/0001-hwdb-strip-the-r=
-oot-from-filenames-when-generating-h.patch
+ meta/recipes-core/systemd/systemd_259.5.bb   |  6 ++----
+ scripts/postinst-intercepts/update_udev_hwdb | 18 +++++++++---------
+ 2 files changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/meta/recipes-core/systemd/systemd-systemctl-native_259.5.bb b/=
-meta/recipes-core/systemd/systemd-systemctl-native_259.5.bb
-index 3c0dcd35a3..34f64e2eb9 100644
---- a/meta/recipes-core/systemd/systemd-systemctl-native_259.5.bb
-+++ b/meta/recipes-core/systemd/systemd-systemctl-native_259.5.bb
-@@ -4,20 +4,28 @@ SUMMARY =3D "Systemctl executable from systemd"
-=20
- require systemd.inc
-=20
-+SRC_URI +=3D "file://0001-hwdb-strip-the-root-from-filenames-when-generati=
-ng-h.patch"
-+
- DEPENDS =3D "gperf-native libcap-native util-linux-native python3-jinja2-n=
-ative"
-=20
- inherit pkgconfig meson native
-=20
--MESON_TARGET =3D "systemctl:executable"
-+MESON_TARGET =3D "systemctl:executable systemd-hwdb:executable"
- MESON_INSTALL_TAGS =3D "systemctl"
--EXTRA_OEMESON +=3D "-Dlink-systemctl-shared=3Dfalse"
-+
-+# Link the binaries statically as we don't install libsystemd-shared.so
-+EXTRA_OEMESON +=3D "-Dlink-systemctl-shared=3Dfalse -Dlink-udev-shared=3Df=
-alse"
- EXTRA_OEMESON +=3D "-Dsysvinit-path=3D -Dsysvrcnd-path=3D"
- EXTRA_OEMESON +=3D "-Dpam=3Ddisabled"
-=20
--# Systemctl is supposed to operate on target, but the target sysroot is no=
-t
--# determined at run-time, but rather set during configure
--# More details are here https://github.com/systemd/systemd/issues/35897#is=
-suecomment-2665405887
--EXTRA_OEMESON +=3D "--sysconfdir ${sysconfdir_native}"
-+# Target-absolute paths that satisfy both tools from one meson configure:
-+#  - systemd-hwdb needs prefix=3D/usr so the compiled-in UDEVLIBEXECDIR
-+#    (/usr/lib/udev) matches the target rootfs layout, letting
-+#    "update --root $D --usr" find hwdb.d sources and write hwdb.bin there=
-.
-+#  - systemctl needs sysconfdir=3D/etc; it operates on the target rootfs b=
-ut the
-+#    sysroot is fixed at configure time rather than run time.
-+#    See https://github.com/systemd/systemd/issues/35897#issuecomment-2665=
-405887
-+EXTRA_OEMESON +=3D "--prefix /usr --sysconfdir /etc"
-=20
- do_install:append() {
- 	# Install systemd-sysv-install in /usr/bin rather than /usr/lib/systemd
-@@ -26,4 +34,8 @@ do_install:append() {
- 	# with version 259 of systemd and then this, and everything that was
- 	# added along with it, should be reverted.
- 	install -Dm 0755 ${S}/src/systemctl/systemd-sysv-install.SKELETON ${D}${b=
-indir}/systemd-sysv-install
-+
-+	# Can't install this with a tag "hwdb" also tries to install the hwdb
-+	# itself, and there's no separate tag for systemd-hwdb.
-+	install ${B}/systemd-hwdb ${D}${bindir}/systemd-hwdb
+diff --git a/meta/recipes-core/systemd/systemd_259.5.bb b/meta/recipes-core=
+/systemd/systemd_259.5.bb
+index 3c74754532..32bf6dc40d 100644
+--- a/meta/recipes-core/systemd/systemd_259.5.bb
++++ b/meta/recipes-core/systemd/systemd_259.5.bb
+@@ -912,12 +912,10 @@ pkg_prerm:${PN}:libc-glibc () {
+ 	fi
  }
-diff --git a/meta/recipes-core/systemd/systemd/0001-hwdb-strip-the-root-fro=
-m-filenames-when-generating-h.patch b/meta/recipes-core/systemd/systemd/000=
-1-hwdb-strip-the-root-from-filenames-when-generating-h.patch
-new file mode 100644
-index 0000000000..f11199c553
---- /dev/null
-+++ b/meta/recipes-core/systemd/systemd/0001-hwdb-strip-the-root-from-filen=
-ames-when-generating-h.patch
-@@ -0,0 +1,40 @@
-+From 0031715c560e8138cc320f017a0a2c7160b1f7fe Mon Sep 17 00:00:00 2001
-+From: Ross Burton <ross.burton@arm.com>
-+Date: Fri, 17 Jul 2026 17:25:31 +0100
-+Subject: [PATCH] hwdb: strip the root from filenames when generating hwdb.=
-bin
+=20
+-PACKAGE_WRITE_DEPS +=3D "qemuwrapper-cross"
+-
+ pkg_postinst:udev-hwdb () {
+ 	if test -n "$D"; then
+-		$INTERCEPT_DIR/postinst_intercept update_udev_hwdb ${PKG} mlprefix=3D${M=
+LPREFIX} binprefix=3D${MLPREFIX} \
+-			rootlibexecdir=3D"${nonarch_libdir}" PREFERRED_PROVIDER_udev=3D"${PREFE=
+RRED_PROVIDER_udev}" base_bindir=3D"${base_bindir}"
++		$INTERCEPT_DIR/postinst_intercept update_udev_hwdb ${PKG} mlprefix=3D${M=
+LPREFIX} \
++			PREFERRED_PROVIDER_udev=3D"${PREFERRED_PROVIDER_udev}"
+ 	else
+ 		systemd-hwdb update
+ 	fi
+diff --git a/scripts/postinst-intercepts/update_udev_hwdb b/scripts/postins=
+t-intercepts/update_udev_hwdb
+index 8b3f5de791..5b84adfe87 100644
+--- a/scripts/postinst-intercepts/update_udev_hwdb
++++ b/scripts/postinst-intercepts/update_udev_hwdb
+@@ -7,19 +7,19 @@ set -e
+=20
+ case "${PREFERRED_PROVIDER_udev}" in
+ 	systemd)
+-		UDEV_EXTRA_ARGS=3D"--usr"
+-		UDEVLIBDIR=3D"${rootlibexecdir}"
+-		UDEVADM=3D"${base_bindir}/udevadm"
++		echo Updating HWDB with native systemd-hwdb...
++		systemd-hwdb update --root $D --usr
+ 		;;
+=20
+ 	*)
+-		UDEV_EXTRA_ARGS=3D""
++		echo Updating HWDB with udevadm...
 +
-+The modern hwdb.bin format contains the filenames of the input data that
-+makes up the database.  This is useful but in offline builds where
-+--root is used, the filenames are the full build paths including the
-+specified root.  This introduces build paths and thus information
-+leakage and non-reproducible data.
+ 		UDEVLIBDIR=3D"${sysconfdir}"
+ 		UDEVADM=3D"${bindir}/udevadm"
 +
-+Solve this by stripping the root prefix off the original path when
-+passing to import_file.
-+
-+Upstream-Status: Backport [https://github.com/systemd/systemd/pull/43062]
-+Signed-off-by: Ross Burton <ross.burton@arm.com>
-+---
-+ src/shared/hwdb-util.c | 4 +++-
-+ 1 file changed, 3 insertions(+), 1 deletion(-)
-+
-+diff --git a/src/shared/hwdb-util.c b/src/shared/hwdb-util.c
-+index b42681a289..5386b4e9f4 100644
-+--- a/src/shared/hwdb-util.c
-++++ b/src/shared/hwdb-util.c
-+@@ -632,9 +632,11 @@ int hwdb_update(const char *root, const char *hwdb_bi=
-n_dir, bool strict, bool co
-+=20
-+         FOREACH_ARRAY(i, files, n_files) {
-+                 ConfFile *c =3D *i;
-++                char *path_in_root;
-+=20
-+                 log_debug("Reading file \"%s\" -> \"%s\"", c->original_pa=
-th, c->resolved_path);
-+-                RET_GATHER(ret, import_file(trie, c->fd, c->original_path=
-, file_priority++, compat));
-++                path_in_root =3D path_startswith_full(c->original_path, e=
-mpty_to_root(root), PATH_STARTSWITH_RETURN_LEADING_SLASH);
-++                RET_GATHER(ret, import_file(trie, c->fd, path_in_root, fi=
-le_priority++, compat));
-+         }
-+=20
-+         strbuf_complete(trie->strings);
-+--=20
-+2.43.0
-+
++		rm -f $D${UDEVLIBDIR}/udev/hwdb.bin
++		PSEUDO_UNLOAD=3D1 ${binprefix}qemuwrapper -L $D $D${UDEVADM} hwdb --upda=
+te --root $D ||
++			PSEUDO_UNLOAD=3D1 qemuwrapper -L $D $D${UDEVADM} hwdb --update --root $=
+D
++		chown root:root $D${UDEVLIBDIR}/udev/hwdb.bin
+ 		;;
+ esac
+-
+-rm -f $D${UDEVLIBDIR}/udev/hwdb.bin
+-PSEUDO_UNLOAD=3D1 ${binprefix}qemuwrapper -L $D $D${UDEVADM} hwdb --update=
+ --root $D ${UDEV_EXTRA_ARGS} ||
+-	PSEUDO_UNLOAD=3D1 qemuwrapper -L $D $D${UDEVADM} hwdb --update --root $D =
+${UDEV_EXTRA_ARGS}
+-chown root:root $D${UDEVLIBDIR}/udev/hwdb.bin
