@@ -1,121 +1,119 @@
-Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8692.1797421654271531184
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8739.1797421837564592783
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 03:47:34 -0800
+ Wed, 16 Dec 2026 03:50:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=ZFqTFRJN;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=GuSsdIp7;
- spf=pass (domain: pbarker.dev, ip: 202.12.124.158, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 72BF17A0147
-	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 06:47:33 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 06:47:33 -0500
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=k08W3R6P;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=b/V2tcCy;
+ spf=pass (domain: pbarker.dev, ip: 202.12.124.147, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id DA25B1D0014E
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 06:50:36 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 06:50:36 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
 	cc:content-transfer-encoding:content-type:content-type:date:date
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797421653;
-	 x=1797508053; bh=w48V/1AMssWTJUmJFyR1Bq0dNOjI6ipn7epON/ikg6w=; b=
-	ZFqTFRJNU7LYinJngdmUIPshiUQOyaQWF06lIYsFTafHgLV4+izaWgr3sS3cgTfr
-	KSohK4PfVWSkpijXoC7yHVU/dZlt3/iW/4lTTrQ6eBVQqepXOnF0jWJprxcITa7W
-	Xocblkg071k037HyQm7J4d14g4OxxtincSzYBNTe0lYfGhjfI3BHHoV1G+YSnRgo
-	SgS/hMqZcseA/TmU5cbZcc7//TFDZ5FxHbxjQXy0tEdnRYIiMU2vU17gF16hCqTt
-	F/Tz5sSuHPtathDOpkQjQaBLpysucAF6Y+7qWc1xUK1k4AG/HTlFQWiFh+RuH+HB
-	XMGTZeiK2nXPhx18d1dKgg==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797421836;
+	 x=1797508236; bh=t2fuGlryDpcP3Dt4NJR+6uYLUAlBo7Q7shCUS/lFqJQ=; b=
+	k08W3R6Pc4UgRoSOd2hn3jJ/YW/c8BpeyXvv0o32kQ5oBW0LbALumE3Vs/wET3d/
+	I7H1gXnFWP5i6sDNxITM7a1rqzF6nCgMaR/DD21c5nigznrqexHoZ1uLrrHNjkGk
+	mOdeWpkgnsjdYSrUkhQ9ThUBMw3etQKdeF63nPE7swv5+nwJwKXMb5Mcwueqm5xQ
+	9SM6W+ZHjvq5KwY5sg2Obo8WJ+nwEtucwHmEIRN1nBpHNsVmlTo7rZhfPOi8jw7Z
+	SYcbFf4gSvm4cXoQf5kloSNYQ5G9+u70UFgtfic+0dgYQor8qhdhUX1RftLZ/8rH
+	tcFzMBt4SgzPRG/25Xq4yA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797421653; x=1797508053; bh=w
-	48V/1AMssWTJUmJFyR1Bq0dNOjI6ipn7epON/ikg6w=; b=GuSsdIp7pG2mm/bKA
-	DJ+kc1K5HJ8tPTuYQvuY33k+m8lJOPsdEgK+gRnfBUROcysY8vyprftHlXqhk5Ao
-	g9DHIoTThYRNRekcE7DuA/bVpQZAQthGxJr0Er3CiVE11EqlVlnO48FBsdN9eYgZ
-	oQ0qg0s7/1dZWvKGne6s/lKWWqhXw21is4BdkV4njc3GPC2cDLZKYW4djkcI4fgF
-	yxp0ivEdqqtP2IgztBIOqQqQOaM+gX+NzZgmF/m+f4PfX4axdH/+7GqAgxCrUcFp
-	Ww39wMYe+glhMip9TPAMYwGU9CGVRtBFOzlycpmJT7/W3OgYLsHj8LC+H4WJ4jRn
-	wBDFw==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797421836; x=1797508236; bh=t
+	2fuGlryDpcP3Dt4NJR+6uYLUAlBo7Q7shCUS/lFqJQ=; b=b/V2tcCyfqQQUcndl
+	vNwEMtWMWsTTHLIUQMCVJL0cTQATevQO9Oia8BliQm1mWNsdaSlee0sNGeCjRDm7
+	lHql7NLXnuN2d+2XqphCKSKuo6M0jWy7qQXVEc4z0JbKNBcJWOj8b1WhIZ5xbYcW
+	4M6CtX8mT74d7YKSh9nqLYFOTjv5WVIr4Rw14i7AcMJ+E8sREDCCtN1A8YU/sbrP
+	2R/gxydNZtLGeBBRexV6jDFaGBS8ymd2Vzcodgv3SV77YQvUfoTpWmNNOxH8htuR
+	Lg6rN3Jz07EWZwH/NILAmw5yDx7RVHPA6h1keB9J6KjX4CWDsuiv9Ejsv8fD92O7
+	Nz+/w==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797421653; d=pbarker.dev;
+DKIM2-Signature: i=1; m=1; t=1797421836; d=pbarker.dev;
 	mf=PHBhdWxAcGJhcmtlci5kZXY+;
 	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:AQ7n1bZ2+2ECEF5z0aw6X5qKZVKPEXxJyKggKIoNfdY1xwr
-	1LjoN0TZWvOtr6vyvxifzLZWIn3tRH4abK5zhRmgca0reXc1kr8Qvr26QhNaaaNb
-	JQVxrkNWRA+gmYjZwbIn3bF2rW+gRWuhPWmlIbwNOGzDqWrpr+D0SlfD+CVJJPlp
-	qJdE5rf35/sKGNiD1xHJtNECBluCBd2NrS/G5MFPgTGkCKfEt6PlTMMfBaKHuz6m
-	8jRPgqlxmSZeK0BXnvtT1jppUyqs9t1XPlHB9yjD7Ub4mlX/SrNS6vb5flnWiurT
-	eQzwwIQvRJO7hSX3J6nT78NBpYnr7rDRkCZGhbw==;
+	s=fm2:rsa-sha256:cDA3WdizlJutZ6mB0MpYpC16oq72mILAUYmB9jbRxJJQELF
+	Ul74fCn2RsABd1mP8ey3QlJVRHZPzl3jC0dptMcMmIFbOylRuUgzXDUfF1AU7J0u
+	OjuO8axpq70XfBv4Vom9wVS0TmrNgF/RGRGwoREjAmlwwH5rUv1cs4rvCqS7KllD
+	MiCfXucdEqc08c6XBWm/LheFffmIhl1ShPJxPmWNLh6DOETLICL8lm/3wL90+m21
+	DVkjv3cAD6+LkkzwHx2TgJpV9XDcvDLwoEzlaWjwxPHUa944ahTNTzg0o9xQ/tfY
+	MuAIgohBFqfUQGqdNw+TvzEqPrVBJZQZPs5QLcQ==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=content-transfer-encoding,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:m9J7V5zoKM6d81Ihm+UK1H5hO+yZJjqbgyXaOBi2DRg=:Ob0zPkPxlaHKnplbentdjXalyKSaEfh2i3h8Z9JQeec=;
-X-ME-Sender: <xms:VXoia30-OccJ9f-HJXbpkCklxbHYMiGlNjSTNxDqo15Ab6QuB9vthg>
-    <xme:VXoia8GIUxvY_745wVaovMnkqF0AoIS6qK4OhdPtuDJkQ1_u9lCsVjlo9MoUZmdeW
-    CHHZHUGiB71fE7q2ZbuRDRNKmrs7fcb0YlODIKCQWB9BTwS74pEocw>
-X-ME-Received: <xmr:VXoia1iWo1OCNH0tzLQxQ4dA4VwjLehG-sW2zfDcZVWqtfGz9MR2i-43WgeyxriP_tOHICJylrcPi8c01fGVgA9Aijki>
-X-ME-Proxy-Cause: dmFkZTE75XkdMCXjk02k7bdh1KzmoGwcQOcNJdz6lxsYbiuKmnY9uFzbKihRT7q7ffssK5
-    UJzXzwSZXdl4O63KYjRLPGzCRWkDpPy6hVEF1tvVvmEgyMJXw3xDtAKfhp3N5gUJ5e3dJE
-    Lpn7N+EpSlvh3D2K6GWSEAbHC91tOuAo6lhEFGOun8ZlgjkxJoGqgBY8uQrzoaKg0+m5sl
-    /q0dlDFOw7tDIpzGAFTU14ejO/RAMxk6aWr3VmiG+oJdteMRR4CqSmR/OLN8hluvyRWQrj
-    MFypv8vUmvrTmRcECoV88qXvjhhAHzvUj2Q+x2XIld3KKoKUcZ9mOF6STaTYq6zCA8mkCz
-    64Naw38KwvJapM1jK71pAbj4dTbrpJ4cxy0CcMlV59ElvuVO2QcKifaFJXYeyKY2Nll5KS
-    uyCX8K2QoAbz+Jq4pVDySF4ts2GwQNYY5qrMYnm9ubo9swr7yK+n4AyJV6Cgr1ouLs2k7r
-    4M9TjRztrjaDp0rTLVGffK6O7BEvTMXVhZjs9b4/5zt3BW5HJOxbAk5RGcqgjWrxG92dEJ
-    W6rj/dYHaRU5KNDGjkG9AosJFCmr9aT7w02eJZefCtdvC2Af7+rM9tmdzQRoIk317hWSQs
-    TxIIKfZA0g+K8kbTteLv5q8jRtxDbggvYw8I5qG0oMlO/a0fUjbngKQHWoig
-X-ME-Proxy: <xmx:VXoia39ctKaK3q2W6OemFDEGNjyNj13wPS4jeCpnwJI7o1KJRwL43w>
-    <xmx:VXoia8r5v1YdrLkm5ziwhY4h0cB11KhawxRCK-aoN4oV95bsbi0ALA>
-    <xmx:VXoia2_C-HnZdlSc1QUmuDBLyzkMzQkS7oqV-SsTOQBjZr3OM8BgMQ>
-    <xmx:VXoiawU2g8mdfMY0K1KhTb716aDuQDCP3pc7g7S5lAkDGp2YYSk8lQ>
-    <xmx:VXoiaxbvWHtAC3f8oS1DmCds3AmnKW-EhIz71eS02ABXVA7I_HXDrTJf>
+Message-Instance: m=1; h=sha256:4PtkCU9fHM8x/fvU33cucxJJuI6h57YfTyoxQzXgWbk=:t2fuGlryDpcP3Dt4NJR+6uYLUAlBo7Q7shCUS/lFqJQ=;
+X-ME-Sender: <xms:C3sia33rirk2uQoOM8MQXXYujL6T7uQRtb3aqYx-Fe6j2UAcQGSRUg>
+    <xme:C3sia_Dr8FBbnnTKwjWwcr3Ku5sJd7OYM1ul2P6SO6sHYIVtnlIfkv4Y2uWVS0Eun
+    -uWY1TxvRVSwNBGxr43qngTN0X0ugMbkgMf3nDN9DturGl_ZHLjt9E>
+X-ME-Received: <xmr:C3siazddB-Jo9Q3yWZbXWyvrgYgi19bBa5HA7rXpLCZhhhYdA6onnn_TGmaX5ayTHLKIvM_A0K0Zo4xWaYsN7ExVMq78>
+X-ME-Proxy-Cause: dmFkZTGhKcZvuMYsFH4chI/dlTPE9Ga1b3uO56N8+5DfKzPQZVBZkM1jRDq6p9Kqh5KN3+
+    fZImseoe7aApuTtwrZp1M6/QSla/AT74AtbSRYr2ACgMuNdTGMkijzbSzu/25x8NRM3RdF
+    4ZOcMowu3e063auKxPFQDH1ildKumXVZOekNIhznMC9OheLIlsSUEqrV6DTzrxPcJjRFKa
+    kKnuPF6NcSA29mnoO3E7oxz9e/XLJlzMIfEY2oXKLP8XIfhc1if/v5WJU18XL6s8OmO8gE
+    M02RNvJig+ufvIYGuSBHNXS6rR+zU3Pvmjek1n2Fj+Z0btwQNciznBrDLUIG+3U6IoFYkA
+    YeYwbj/FFork6aK4kiD6SCscTPm8ws91KSKoeptKuWF6sbP1G98M3R+eyI4s0ucMfGVxQb
+    5Drq6Srk4lqFt94B0HM97CMgN41a187NoaibEa4Gd81fzfYUGLQgSwsPrTqVuqvf1WB1Q1
+    MFA/dAQEn5rTEUq4VpPQiU1NaVhAoezVzAGXnLLVdy1lSOqp4K4TPO7m8T7q43At+vVTcp
+    U6QXLSBsc9zdWEVw2YaJBMRYlk6iF3Y42z+5ohP8WBSFGyhvGiY/b+Sz1O7kh7YNkKhBJd
+    uvTO1hI9Jk4ytnQQ1bqRrd/Gmz2P26ods7jsNcDSySdcG69IuNSmeeO3jvbw
+X-ME-Proxy: <xmx:C3sia85bB3PZDmtqbNevDTa5WAQY3hlj6JGC4NcqYmrCJS_i0obf5A>
+    <xmx:C3sia2WFSCVtyZi0KYGgIjQN6mixnbF_1ibtwcaQYkOn6keoJX__tQ>
+    <xmx:C3sia775wnrk43pVTympFOGHaxcXx3_rmHiQz1WjXXSwW8mb3jxlJw>
+    <xmx:C3siaxrZAtclwB7dwZD_koyj7BWL0baJ_FZiItmEWWRM4xPIUlQfrQ>
+    <xmx:DHsia0annbWSopUssnqKyz-kaPacyWQkVPR_u0ux5eG29GCkdd-T8wrE>
 Feedback-ID: i51494658:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 06:47:32 -0500 (EST)
+ 16 Dec 2026 06:50:35 -0500 (EST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 11:47:31 +0000
-Message-Id: <DNM4SRHSTTA7.2WQB0H4S7M3TT@pbarker.dev>
-Subject: Re: [PATCH RFC 2/2] gpt-guid.conf: Define an OE specific GPT GUID.
+Date: Wed, 16 Dec 2026 11:50:34 +0000
+Message-Id: <DNM4V3HDAJEN.39GSMI94THEMH@pbarker.dev>
 From: "Paul Barker" <paul@pbarker.dev>
-To: "Walter Werner Schneider" <contact@schnwalter.eu>,
- <openembedded-core@lists.openembedded.org>
+To: "Ghosh, Debal" <debal.ghosh@intel.com>,
+ "qa-build-notification@lists.yoctoproject.org"
+ <qa-build-notification@lists.yoctoproject.org>, "Yocto-mailing-list"
+ <yocto@lists.yoctoproject.org>, "OE-Core ML"
+ <openembedded-core@lists.openembedded.org>, "Pokybuild User"
+ <pokybuild@yoctoproject.org>
+Subject: Re: [qa-build-notification] QA notification for completed
+ autobuilder build (yocto-6.2_M1.rc1)
 X-Mailer: aerc 0.22.0
-References: <20261214-gpt-part-guid-list-v1-0-1bb4c1380434@schnwalter.eu>
- <20261214-gpt-part-guid-list-v1-2-1bb4c1380434@schnwalter.eu>
-In-Reply-To: <20261214-gpt-part-guid-list-v1-2-1bb4c1380434@schnwalter.eu>
+References: <010101a25764cf6b-47c6f805-4232-49c0-bad7-0cfe5e03c0c9-000000@us-west-2.amazonses.com> <25155afb569da55ab1307fcaa25ed83a057e6788.camel@linuxfoundation.org> <DS4PR11MB3523034BA7AB196684672257CAF4502@DS4PR11MB352303.namprd11.prod.outlook.com> <DS4PR11MB352303CB78E9C5469987C2D20FF45E2@DS4PR11MB352303.namprd11.prod.outlook.com>
+In-Reply-To: <DS4PR11MB352303CB78E9C5469987C2D20FF45E2@DS4PR11MB352303.namprd11.prod.outlook.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 11:47:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253088
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 11:50:46 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253089
 
-On Mon Dec 14, 2026 at 11:43 AM GMT, Walter Werner Schneider wrote:
-> The UEFI 2.11 GPT Disk Layout Specification states: "OS vendors need to g=
-enerate their own Partition Type GUIDs to identify their partition types."
+On Wed Dec 16, 2026 at 9:59 AM GMT, Debal Ghosh wrote:
+> Hi All,
 >
->   https://uefi.org/specs/UEFI/2.11/05_GUID_Partition_Table_Format.html
+> QA for yocto-6.2_M1.rc1 is completed. This is the full report for this re=
+lease:=20
+> https://git.yoctoproject.org/yocto-testresults-contrib/tree/?h=3Dintel-yo=
+cto-testresults
 >
-> Since no other vendor has defined a GUID for storing generic binary data =
-inside a partition without using a file system, this commit introduces one =
-that is meant to be used for that purpose.
+> =3D=3D=3D=3D=3D=3D=3D Summary =3D=3D=3D=3D=3D=3D=3D=3D
+> No high milestone defects.
+>
+> No new issue found.
 
-Hi Walter,
+Hi Debal Ghosh,
 
-I don't see OpenEmbedded as an OS Vendor in this context. Instead,
-individual distros or downstream OS Vendors should be allocating any
-additional GUIDs that they need.
+Many thanks for the quick turnaround on this!
 
-I also think we should avoid defining a single "generic" GUID as that
-would be likely to be misused across the ecosystem where more
-appropriate GUIDs should actually be defined for different use cases.
-
-With that said, do we need to define any GUIDs in the context of poky as
-a reference/testing distro?
-
-Thanks,
+Best regards,
 
 --=20
 Paul Barker
