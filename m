@@ -1,141 +1,180 @@
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7642.1797416153004759689
+Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.40])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7749.1797417401512298811
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 02:15:53 -0800
+ Wed, 16 Dec 2026 02:36:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=Hw9NzhZh;
- spf=pass (domain: smile.fr, ip: 209.85.128.47, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so15393995e9.2
-        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 02:15:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797416151; x=1798020951; darn=lists.openembedded.org;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gdpobDNV2yKgGWNruDeyBl5HzGfKs5xA6HTCPlQ3nFY=;
-        b=Hw9NzhZhkDJp/YKEcg1Ozg1qEEzI+x/YHM/QmkwiAv5LELvCYyzFLDFScfLY9Jp6d+
-         Nj2D/alSuCwgrCLKQ5Plo44gRvudBEhySOTMVpgSZr00j+55WzCsBArRxdISsSSu/x8H
-         UouNQi5lzOB15Ha9XVfduQw+/fS+4lkbA5YkzbG352cBGUyGpIPkI2MFQB5guc+6TW7o
-         r31QDfwKmLi4yU5O0CAK1/Hd/A5ZlOH2ZQ48mnxPTS+pKnSnvfp0+hdzLN/oz1+FLKKc
-         3OcEu+p5PqLHFAntXtREqGy7OKuBM7L8yNFhgKsr6qO3hyXj6LxstNBTeQzD61NlIBkn
-         caTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416151; x=1798020951;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gdpobDNV2yKgGWNruDeyBl5HzGfKs5xA6HTCPlQ3nFY=;
-        b=q3UlLZD1C0ug/Jiip5AoaaM2KLef5ikkrKzbR3kPRWRzo8uUSuydAv2dFrp0ZdfsUd
-         Nqpp6fIbJ6w7nwf5N9HGCrO6gVf/K4elKRakKK7kZOj7TRPpmYTWS9EOpkYSdQo2kmM3
-         gqPsraPn+X63jKkojF8wptf7bieE4PbcSdWtvUq2N432EYNWTJ7ZYVh+CSbkXbltzV5d
-         8tlqWvyVtkVxx/K/YNVaLVhRWXxidDOljt7fXAL7vahC71/5Ma38t0by/sREB9k2NWRa
-         pe45oPrxU4GCz0hlf/LXmfQDvGaVO0aVO1Wv/pNwg+5jFW6cnZ2XvMEagMHpeuHyqS0g
-         wISQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0quiClYwdjSzcYk10WB5BRXlt8ybQPMnTWxBJDG3tEfP3VSzMtf4OfnIz9HaTbfYQPUqCFfp6Pj/hJyxRt6uOyg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uHU7A5EoQH7gbZqmD2Jd73KAfH16Anf4KPr45x2p+SHPSYH56kn
-	UCuXNf0szbQuHUNX1BcKG98JQbz1vD+qGa9JoeF3N3Z7+B6y4bxF/skYbcJMtGf8YkE=
-X-Gm-Gg: AZFdTZfUrZKfts+9jzGmIb/DxjasCHS3DzhBLduExCkVYpndNxZi0GgErlA7ZhSsrOd
-	MEHy4OjbTv8yfhKvhYKaXbFvoTZroPAhwdDmJHqmkRgFWsqGRdZdiQ+cuCo4Y5o8AxiXS5kIY13
-	lqMUSISe4qhINOBO8Cr64a9pLIVshggiMwy44P8TJNoLLI2dYdA6omZgD9Di4WxE4ZPwXvMNM+S
-	NwaNvbnSYj0HPiVmzFFi99klN2Jw4K5PVYkOpVtenGVwJafLBNNNuyKn5VUlvHxbNatsu/AgwUK
-	iGqAfvJVHxetbNTD01UqzqdnQ7GUw5FseDTEi9THwa7ayoPZCoSDZIGTmK+h3yoglECP5C6yPdY
-	875jwSk1wQn8kuaTtkqQvZIRT3/VomEMkPnFPdFZrsRKRFf0CoAio7JnVBMIDiCyVXM4hVE2OCW
-	FMU7wu8r+jifJPV2uLgcldFKUE/m0DvyTbyaxaWixEjNK8ZAIjaVSA5a4GFdoelZmKT+t7K3Tyd
-	Z9CGFgmEAoEKvmaWyE67V2Yb01DZriiygY+oZ5JxGz9cbjlQkNTJlnDaenvrDch4l3iggEjVylF
-	2BbYC3HHP6oXmhm1vbj7tf5d1x3vpns0Ct+jFbOwNqJBYZlOwGJ4zklbV4kWKCOPZN7ZxxuiGPI
-	aCyaN/GMZmaNS63a3WqypY7wnPYrAE337DlCJ53g=
-X-Received: by 2002:a05:600c:6749:b0:4a2:1612:637a with SMTP id 5b1f17b1804b1-4bd936bc73amr32061735e9.16.1797416150553;
-        Wed, 16 Dec 2026 02:15:50 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm128813195e9.0.2026.12.16.02.15.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 02:15:50 -0800 (PST)
-Mime-Version: 1.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=IasZKdH/;
+ spf=pass (domain: est.tech, ip: 52.101.65.40, mailfrom: jaipaul.cheernam@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uLTiyrqSiUZuJR7DGN4lKxx4CtyqUHESYBC3eA9wF96Sc0Uk+fPCpFBhkLqvfcrruUNkLkjYv6nPUvHU+krlZ1Z8gACQzMz3VUvpxV74WM40D/e/5A2mgqUBsvCRjRD+Pf7i8riF13h0+wNTUQMxAPDg5CtL2JT4ZqQBQ3da2j8iM1n5gisJeaE/DUuK7HCz6yZwV+WLC19xXWa1XQVBXoTYOAAS+WhSXuZvID6lAfwKJlQDJT6+EDImgDRMJYxMF8kuRE3oGLMaS/snDkyxeca43uYppZH8UkM3YjnA7QA5vtxvRH7tu0FFdJy9B2ePtQ0iMGAoWJaAJhLEniKoRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=06fyy+mXB5jUPhId6RYi6DsDFd2fho5WF3HAXiKceBg=;
+ b=ByrZ4VDrqLckpU+dYdMg3SxfXIsAG+IsA11765F3xMXQ3+Lx8l4LAq6GJje3MD+SORDplQsQQiJeQ9yNUTeeworOJg1tiTcjudJ4wsaUoM6zlodP4GebvHapEfVnkVeJDsboztn1xztAbz/WmanCMon/l/rsCtiHcnJPgFEPswUiHNHpN5STPQ8Ujp3dkm4AP4PcaDX7ezM4Eb5LVVKfVPLSXznq09yXTlW2LuJRQqDXB/5scHIfwQpyvJTyBq9pJ+gN6O9Gagi3EkZS+v15Pb+jtL2C0glZWF+lrvL8qQ0JQmz0Xp7xjxedVodtKdJsm4ykWI10z5fSvzts4ilp6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=06fyy+mXB5jUPhId6RYi6DsDFd2fho5WF3HAXiKceBg=;
+ b=IasZKdH/ahuVq1LqdFcVr4r8rUUWHn/LI25A9leUyWk17OwYZ6ptBMqyIK123y38TTx2e7qJqIDTMSyfs6y0aF5ui4ZS4zh87MpDtcgMiaDJLQvjr7CC/79kaAfjB7v5gepoNrTVqkxo/xpUZK8QhXFnrayq3n5hANWF0Mxdo7HQKNvHnobEtcLjft5A9TmHQX1ssaMdan0NXftDlWDfCAyg1JG9eU5R9AMMfOItTjD8HCCuHj242xWlMbM8qa2HcIZUoYUF1zIKnji44jd4CX7nmGDxHYHzT6OCeauwnt3Z/RKyB1nNIYdsHQfdTa/qEK88SfuV+PziNjvyT3BB5Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
+ by GVXP189MB2680.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 16 Dec 2026
+ 10:36:36 +0000
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 10:36:35 +0000
+From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+To: openembedded-core@lists.openembedded.org
+Subject: [wrynose][PATCH v4 0/3] Systemd 259.10 upgrade
+Date: Wed, 16 Dec 2026 11:36:30 +0100
+Message-ID: <20261216103633.20201-1-jaipaul.cheernam@est.tech>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261117115126.14374-1-jaipaul.cheernam@est.tech>
+References: <20261117115126.14374-1-jaipaul.cheernam@est.tech>
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 11:15:49 +0100
-Message-Id: <DNM2UK2BIA37.IQUA0ZCVUEH5@smile.fr>
-To: <asparmar@cisco.com>, <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core][scarthgap][PATCH 0/8] cups: backport eight CVE fixes
- (2026-11-24)
-From: "Yoann Congal" <yoann.congal@smile.fr>
-X-Mailer: aerc 0.20.0
-References: <20261124084033.72286-1-asparmar@cisco.com>
-In-Reply-To: <20261124084033.72286-1-asparmar@cisco.com>
+X-ClientProxiedBy: DUZPR01CA0266.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b9::29) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:6c0::19)
+Return-Path: jaipaul.cheernam@est.tech
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|GVXP189MB2680:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5e40a361-d03a-4cb2-8535-6ee88ae034a4
+request-id: 8d2831b6-5678-4a04-5072-08df5b607574
+X-MS-Office365-Filtering-Correlation-Id: 8d2831b6-5678-4a04-5072-08df5b607574
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|10067099003|11063799006|18002099003|22082099003|56012099006|261009220027099003|261009221227099003|261009223027099003|261009221727099003|261009223327099003|3023799007|261022115727099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: kb6nEC+3n6lJKLPtSZadJjDN6/DaQlWkalqFtcDcZnELu+CzAOEgHnkqDzNjkD6es/MtDqvRxD0tYvbv2ZViSj+zcYud4d3FIfiOvdNL0ADr9nLrD4714k5SRx/4ooYnTR3BuUk4Lhww8xAbUoNH6e0AOfnHWaBuBaZdCbxR5CL+VyECafZkXlHJyj3lifGYJD6k3YESgf9q01OFYkuO6I1q/WdLM5ZMpaz8PRdLKwc+ts6jRGk8OmFHXRgx8zS0Q0sK5Q2d9kvB9A8gu4NWYVQnz8odP9QK84IJ3oAdrY3fTeJ/mkufFyCaWNgusrFvj9l9ZjH1MWprtcUZ12r8GRtHqc3/1ZazAqxeLCnzlcW+NJoLBws1i8z3ricmGCQHrnEThaYiifLW3eA4X7gDLq0Z5VJ81Ysh9585km4m7oD+Iy5jxRIiQvAMZTJw3Qdy6nwzaow2at+rsc3NQFFz90e9QqX+puEaUry2A4GQU5YupFhBohnulbtNkL+DcVhi2laX49GPWz+9LQMG9oz8vTURIOVBtk11FvxOHWcRc+ESyQmVDxmkZCJdTUjA+mL7eaWXWJ99oZlbgP//5aopCK/F+mW7G+Nfz/u3wcHt92fiUJQ0NO3doDPfwp2pkyHt3xcdoLyZ8GP7RuquLXHCPKES04d/SGk062Zj7xwSF9k=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(10067099003)(11063799006)(18002099003)(22082099003)(56012099006)(261009220027099003)(261009221227099003)(261009223027099003)(261009221727099003)(261009223327099003)(3023799007)(261022115727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?8NU3S6ZXme2oJri0bxaxHkZz5twiKB+KFJrxn7OW6t5qg2bDMKqMoKc7Mhy2?=
+ =?us-ascii?Q?GdXYs4KlmnVlcbEZvIfGMr9B1eJETILzWyiqeekw1wkLtiHuCvr98QKCsvuT?=
+ =?us-ascii?Q?vB/a1PLS5oMcpGACjKzHud15ttlJNuZTRpiAfC0tqrGUyG/lJXOkOtpx/krO?=
+ =?us-ascii?Q?ReXVdvWALWRDnxQrb9zbV8DpJJOlnxRXiMn3Cv5w6uyF+Vu+NlZcNPqVfYxD?=
+ =?us-ascii?Q?+noWK3fApRRwQf/HgeKPpj3w4FWMlDvFao4I5y2asz+Zl1XpLzDUooLwBeiG?=
+ =?us-ascii?Q?S/XeWjaIsREaSmVs3l9oWI9t4GePkGwZtu+mpMPIM8b+FEGlDgVICfckU58S?=
+ =?us-ascii?Q?uhOQJbqLofLnzTEWJhdLOJntH8mV3OwyntUefPgI4IEfj4ewH/IkeGapfJMq?=
+ =?us-ascii?Q?7clnG+IGzaT6DDbK54BQplSGGduPHb7jAeUKeca3BaqCnHQbxpOzAMfXdFIv?=
+ =?us-ascii?Q?veQ0G+AOtDQHzav6YeiavYJGu29bLGECPjYo+ymM6+Wj9aEeqmly8F74Dg/k?=
+ =?us-ascii?Q?cphuCd6WIXD32A34RjjS6/PfF8NcOmSGaToGPKi/v7FAc16Fb8xSHUsQ26gm?=
+ =?us-ascii?Q?rCwHW6Tx2OpcQKWXH/YyUXZQL7hxYNawyOxSk6sjDhWykGuASkczYLDIwSzt?=
+ =?us-ascii?Q?fgqF+Mg29e91JVPHSKjBJFm21IlD4RZqV5u/FbsTk1CYM3nOTJXajGwxeqZb?=
+ =?us-ascii?Q?jZvyQjz2m3NXplr/bmQHdH9RKRVrH5JlKA08zPAGLLgOxdvfQ7QTvzoXmLJp?=
+ =?us-ascii?Q?05RR2/z5ESBfPi7X9J9gHx1y/8hTcf7vDZT/s3BfKYV9VTHgaZbEYpaP9eKt?=
+ =?us-ascii?Q?tEWLEwAq0sbA9+Iwv1194yGZbTfiTF9SHA5QuKWQDgL9FNM6xwPkjDBQJs2H?=
+ =?us-ascii?Q?iUuzmMuZwHplvz7L4GUATD224pbgGDu2giLCuVp5Co0FsCpmN4Rn9zF3OdUj?=
+ =?us-ascii?Q?D3dzF7vENBvGppayKWUQp0Aq7xubTWbSiLCsGHE14h34VwWcsCdB9R0PC6/6?=
+ =?us-ascii?Q?5ZizQJaEVI3ds67chROyppE930jWBa977A2eSavbWmrxPezvyVJ8BMnhKiIK?=
+ =?us-ascii?Q?Aeu4uBjWvepKRgiFbCRc1CgxFYatYAAjH8Pr2oemrhkZs/pnoUsfScxCipue?=
+ =?us-ascii?Q?16+ZLjo/RbedFyAYYGik4cOGPanS1gkgO4T1Bzc87bZe7qb+lbSYjKFye2XH?=
+ =?us-ascii?Q?7uugnL/oxO+qD6+5EjQBr4mdwZRsHi4PrjmIAZP9PpYDAxjii/3I+t8gLu7t?=
+ =?us-ascii?Q?/ZcCoJBe2HLSfFknsZjUtU0Ah+SXJeoa9USCHNwh7Qwc+itKm/EJ7lyeFMvj?=
+ =?us-ascii?Q?Fxp8onlZDPZAMPd28C6hPuhZATUcToU+Ds3YsAS71tARthJHR5C6MzLBCW3O?=
+ =?us-ascii?Q?F+0i7tORs/jkYEFiFcfEk4wSI/xKv81ZJbTxpC1xWCRL1mJSooNZ+o46iVF4?=
+ =?us-ascii?Q?pQzkoLtSM/9ZeiW+57HSi1s7OLDzglqdECQfNa1835YuZD7BMYyajotgyPlC?=
+ =?us-ascii?Q?HsgjKgF60COPVHucwieU+1wwRTSzlU1jWjV6MSq12ntWzMpck23PvvQkJ7J3?=
+ =?us-ascii?Q?Hrnay9mDZjQVL0oKKltFO/mwoS11bnDEJ8NBWGiPGIr0e0Fpiza9jCLElUD2?=
+ =?us-ascii?Q?etgh9KMrQFNdSR5gmU4JOWqQUftnnC2UdPfMWocpYVKTlnbtcpLsWQ1Ea86/?=
+ =?us-ascii?Q?g8/vDs1Gr1sXOcqgJNXLUAPfVwNKJwEyIfNaeSCeTg73XPcY8OYK7dvHkmNB?=
+ =?us-ascii?Q?6izUvtvMsg+HUjVHkztkm9Ovb9I7mgM=3D?=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d2831b6-5678-4a04-5072-08df5b607574
+X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 10:36:35.7623
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: X3RJoN+yNKa0fFEB4uNvmox0xygwQ11ZFJYF/M9k+ayR1r6ZjIYaqJaD9rg+I9L45uBUhSTdWGZuPsPbghg49RyGs6gDUoXjw32WYnFoihs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXP189MB2680
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:15:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253078
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:36:46 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253079
+Content-Type: text/plain; charset="utf-8"
 
-On Tue Nov 24, 2026 at 9:40 AM CET, Ashishkumar Parmar X (asparmar - E INFO=
-CHIPS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
-> From: Ashishkumar Parmar <asparmar@cisco.com>
->
-> Backport eight upstream CUPS security changes to the CUPS 2.4.11 recipe
-> in OE-Core scarthgap. The recipe version and source archive checksum
-> are unchanged.
->
-> The series contains:
->
-> - CVE-2026-55453: control characters in quoted IPP attribute strings.
-> - CVE-2026-55467: control characters in fax destination and pre-dial
->   strings.
-> - CVE-2026-55480: unsafe temporary PPD creation.
-> - CVE-2026-61702: missing attributes-natural-language validation.
-> - CVE-2026-107888: held jobs whose destination has disappeared.
-> - CVE-2026-107890: unnamed group separators in job creation requests.
-> - CVE-2026-107886: dangling class-printer array pointers after freeing.
-> - CVE-2026-107885: jobs held open beyond MultipleOperationTimeout.
->
-> Each change is carried as a separate source patch and added to SRC_URI
-> in cups.inc. The source patches retain their upstream messages and
-> release-note changes, with the corresponding CVE identifiers and
-> upstream commit URLs.
->
-> Ashishkumar Parmar (8):
->   cups: Fix CVE-2026-55453
->   cups: Fix CVE-2026-55467
->   cups: Fix CVE-2026-55480
->   cups: Fix CVE-2026-61702
->   cups: Fix CVE-2026-107888
->   cups: Fix CVE-2026-107890
->   cups: Fix CVE-2026-107886
->   cups: Fix CVE-2026-107885
->
->  meta/recipes-extended/cups/cups.inc           |  8 ++
->  .../cups/cups/CVE-2026-107885.patch           | 99 +++++++++++++++++++
->  .../cups/cups/CVE-2026-107886.patch           | 41 ++++++++
->  .../cups/cups/CVE-2026-107888.patch           | 61 ++++++++++++
->  .../cups/cups/CVE-2026-107890.patch           | 41 ++++++++
->  .../cups/cups/CVE-2026-55453.patch            | 52 ++++++++++
->  .../cups/cups/CVE-2026-55467.patch            | 70 +++++++++++++
->  .../cups/cups/CVE-2026-55480.patch            | 40 ++++++++
->  .../cups/cups/CVE-2026-61702.patch            | 73 ++++++++++++++
->  9 files changed, 485 insertions(+)
->  create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-107885.patch
->  create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-107886.patch
->  create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-107888.patch
->  create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-107890.patch
->  create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-55453.patch
->  create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-55467.patch
->  create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-55480.patch
->  create mode 100644 meta/recipes-extended/cups/cups/CVE-2026-61702.patch
->
->
-> base-commit: fc4316861becc9f0d41857b49f6438929ab4c291
+This series upgrades systemd from 259.5 to 259.10 (v259-stable).
 
-Hello,
+The upgrade on its own breaks image creation. With only the
+259.10 upgrade applied, core-image-minimal fails in do_rootfs when
+the update_udev_hwdb postinst intercept runs systemd-hwdb under
+qemu-user:
 
-I think this series has the same issues as the wyrnose one: see:
-Re: [OE-Core][wrynose][PATCH 4/8] cups: Fix CVE-2026-61702
-https://lore.kernel.org/openembedded-core/DNM2D1FFO0MM.P0FJVHS6Z008@smile.f=
-r/
-Re: [OE-Core][wrynose][PATCH 6/8] cups: Fix CVE-2026-107890
-https://lore.kernel.org/openembedded-core/DNM2OORUL66L.1BM3WVX5DYTT1@smile.=
-fr/
+  Failed to write database /usr/lib/udev/hwdb.bin: Bad address
+  ERROR: The postinstall intercept hook 'update_udev_hwdb' failed
 
-Regards,
---=20
-Yoann Congal
-Smile ECS
+The two hwdb backports from master are needed to fix this:
+
+* systemd-systemctl-native: add systemd-hwdb
+  Builds a native systemd-hwdb so hwdb.bin can be generated at
+  rootfs time without qemu-user. The hwdb.bin format is word-size
+  and endian agnostic, so the output is the same.
+
+* systemd: no need to use qemu for hwdb update
+  Makes the update_udev_hwdb intercept use the native systemd-hwdb
+  instead of running it under qemu-user.
+
+The first patch carries
+0001-hwdb-strip-the-root-from-filenames-when-generating-h.patch for
+259.5. The upgrade patch drops it again because the fix (a9397de9d2)
+is upstream in v259.8 and later.
+
+Changes in v4:
+- Drop "keymaps: remove obsolete systemd masking", not needed for 259.10
+- Drop "initscripts: remove obsolete systemd masking", not needed for 259.1=
+0
+- Drop "modutils-initscripts: remove obsolete systemd masking", not needed
+  for 259.10
+- Drop "systemd: move systemd-systemctl-native PACKAGE_WRITE_DEPS to
+  systemd.bb", not needed for 259.10
+- Drop "classes/systemd: remove obsolete DEPENDS", not needed for 259.10
+- Keep only the two hwdb patches required for the upgrade to build
+- Rebase on current wrynose
+
+Changes in v3:
+- Drop systemd-systemctl-native rename patches from v1
+
+Testing (qemux86-64, INIT_MANAGER =3D "systemd"):
+- Each commit built and tested on its own: bitbake core-image-minimal
+  and testimage (ping, ssh, systemd): 10 passed, 2 skipped, 0 failed
+- oe-selftest -r bbclasses.Systemd wic.Wic.test_systemd_bootdisk
+  uki.UkiTest.test_uki_boot_systemd: 4/4 passed
+
+Jaipaul Cheernam (1):
+  systemd: Upgrade 259.5 -> 259.10
+
+Ross Burton (2):
+  systemd-systemctl-native: add systemd-hwdb
+  systemd: no need to use qemu for hwdb update
+
+ ...259.5.bb =3D> systemd-boot-native_259.10.bb} |  0
+ ...d-boot_259.5.bb =3D> systemd-boot_259.10.bb} |  0
+ .../systemd-systemctl-native_259.10.bb        | 39 ++++++++++++
+ .../systemd/systemd-systemctl-native_259.5.bb | 29 ---------
+ meta/recipes-core/systemd/systemd.inc         |  2 +-
+ ...use-traffic-from-the-local-host-only.patch | 61 ------------------
+ ...il-fix-PCR-bank-guessing-without-EFI.patch | 62 -------------------
+ .../{systemd_259.5.bb =3D> systemd_259.10.bb}   |  8 +--
+ scripts/postinst-intercepts/update_udev_hwdb  | 18 +++---
+ 9 files changed, 51 insertions(+), 168 deletions(-)
+ rename meta/recipes-core/systemd/{systemd-boot-native_259.5.bb =3D> system=
+d-boot-native_259.10.bb} (100%)
+ rename meta/recipes-core/systemd/{systemd-boot_259.5.bb =3D> systemd-boot_=
+259.10.bb} (100%)
+ create mode 100644 meta/recipes-core/systemd/systemd-systemctl-native_259.=
+10.bb
+ delete mode 100644 meta/recipes-core/systemd/systemd-systemctl-native_259.=
+5.bb
+ delete mode 100644 meta/recipes-core/systemd/systemd/0001-Revert-resolve-r=
+efuse-traffic-from-the-local-host-only.patch
+ delete mode 100644 meta/recipes-core/systemd/systemd/0004-tpm2-util-fix-PC=
+R-bank-guessing-without-EFI.patch
+ rename meta/recipes-core/systemd/{systemd_259.5.bb =3D> systemd_259.10.bb}=
+ (99%)
 
