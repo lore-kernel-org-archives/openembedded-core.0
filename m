@@ -1,75 +1,126 @@
-Received: from mta-65-225.siemens.flowmailer.net (mta-65-225.siemens.flowmailer.net [185.136.65.225])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8905.1797462682627881844
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9715.1797465345214713206
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 15:11:24 -0800
+ Wed, 16 Dec 2026 15:55:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=P4PRMdil;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.225, mailfrom: fm-256628-20261216231120d97a6e58ee000207a0-ngt4j9@rts-flowmailer.siemens.com)
-Received: by mta-65-225.siemens.flowmailer.net with ESMTPSA id 20261216231120d97a6e58ee000207a0
-        for <openembedded-core@lists.openembedded.org>;
-        Thu, 17 Dec 2026 00:11:20 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=peter.marko@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=AWGvddhOcwOSHjl9oLAOBZ7DUPLmtsnVLTcBV1NUL80=;
- b=P4PRMdilgVjBH5qHiQ97qRGsK0DrQJQKpMtGlKHK7eSCqdP2rDpc3PzJHOi9M6w9BMf3A2
- oBvjCaYFenAbiZYH/ZWcdO9UoMHQvkha5y4W+Dpi3RKBUfAOHZTE6VqoRA4Za/AHnE+ptWRF
- ZD640at6pDaAGc/we4cqrXB4LPiwdO8+wYz0Kx94VnLMfbP44lSa9Nqx9UL7A6apdsE7c7uF
- vQ1qlYX90pwDr7thmTSZK/wCxgVwbxtbf6Q3ktrJmHFEWd5BUTLUeq+xRyVM5XO1MUIYKdDt
- oHYuSj7DhLlaiAAQlBWoVcvGXxVvCvM2dEyCVRVvP2bcQnY8XMw1P71Q==;
-From: Peter Marko <peter.marko@siemens.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [wrynose][PATCH] python3: set CVE_STATUS for CVEs handled in 3.14.11
-Date: Thu, 17 Dec 2026 00:10:42 +0100
-Message-ID: <20261216231042.489689-1-peter.marko@siemens.com>
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=aFPqhmyt;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9B0E420297B;
+	Thu, 17 Dec 2026 00:55:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797465338;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Z7+UsahhtRF3yDIUsz2cbxyO6wGitER0s/itJ4jQbdQ=;
+	b=aFPqhmytYD+JHUyIKwe+FqseVmVIu2HLJEIER1TAvxuOHWdhFWvyb3N/RuRDJGDHHFQynM
+	UpvO5oKikeP6v1I5EcCOZsA3UVjeDbBYrOhSsM5H1QAZs+31ypBoJVX+zfVeKDM74I0FFI
+	VPcErWhSUKqbYvvfn2kaQXaxuyojZHDnnZQXzjShd9FecHFjQ7+26ebenQnhxJXDsEmvpZ
+	F+gCOSnjfFuyLuHv4gGn3KOK0VpE/bZUZf03tcZEe+vt5qPQczWwap4e6KZrkZI6jHF2Dd
+	s1LuEOXGS3gff0crhC00nkwcip1x475OIY8X0uL75PaXMNJWKIuTSoLQ58rHEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797465338;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Z7+UsahhtRF3yDIUsz2cbxyO6wGitER0s/itJ4jQbdQ=;
+	b=e4T3gG5BTKa3Uu8/izl9mn9NIxkx4578wPXtuz6hQR06yrmtL1XG/0BlNcxaWu6z8nOhqF
+	fSX/tnsEfXentdkT4Z2fcdk6LmgPQQ9XHbRzaUreodSw+PN1BIDZiwb++RwF61d7Vj2clB
+	sfMLaoVThHT2oUm7B8UD/Pj795dixhdMO24dIqX9xewn6fYbnbunH3eQeugpETYbxXxtIQ
+	yoiEEpG3V9uBvto0MGEWLlEGg1WVSjwduJFJo+wGmTyU3n/R4ol5Hd+8AaoTalGEo+e53w
+	nWdOkfIe8egTBmWOoAmB/t0SXy2/zZTaznkk5w74DAofwoTcSC4Ezg6BjAU4RQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797465338; a=rsa-sha256;
+	cv=none;
+	b=fL9ojJkM0lgTAuRsGr4wAs4Jjla1kG4oIQJJjido3TbyeJorut2Ze74pYeKWFn7/m+BVOG
+	IbrsRQI5T00+dx5wWAD5XwOzcGeKs+Y1azyTvBSHy5I+taquvdDu4g0yR3xOKB6wGE3VvA
+	HAWVB5V3Mfl67CKRgNoVY5YjY5J1MRRo+aAcGyLnqvgE3uwKz3PKCkvzz5iTcaHJ6nVJik
+	l2aiPSOWJi0s3qBKEJ1JpF+6JwVZ/J5+QPmO9sCXHL0fEyNkKDoey4yWtAX19gJt6oa5db
+	pY79G7D/vOBAG/tzPM6y0XciMlpIZFDBitwy3Dx43qcXy7rNhr5f3LF4fGlA4A==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
+	id 70FF41BFA49; Thu, 17 Dec 2026 00:55:38 +0100 (CET)
+Date: Thu, 17 Dec 2026 00:55:38 +0100
+From: Marco Felsch <m.felsch@pengutronix.de>
+To: Alexander Kanavin <alex.kanavin@gmail.com>
+Cc: peter.kjellerstedt@axis.com, paul@pbarker.dev, 
+	antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, openembedded-core@lists.openembedded.org
+Subject: Re: [yocto] [OE-core] [PATCH v5 2/4]
+ classes/cargo-update-recipe-crates: support v1 Cargo.lock format
+Message-ID: <7qcgnf344s33u7hswxfefk3bcnw7en7xx3t5cnhp6zvwcsiult@wivg5bg6ekp7>
+References: <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
+ <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com>
+ <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
+ <CANNYZj8qgZDqbpA6v9DETZUDX8K9ZbPboxoar-BF8NSuDkjh3w@mail.gmail.com>
+ <usvy6eeaehhimagavbpvexhuiokg4hyykmkm6yanvk2fwffhbn@zlie7tx5nanz>
+ <CANNYZj8=PBYnfKtp8a07nDsnpyzB3d8ntEnhqfZ++mGtLbNk5g@mail.gmail.com>
+ <dqw4qqiofgtorzaczgr6sftiiuzrr5tuid46rmdidna46bntac@l5eawrc3wdrl>
+ <CANNYZj_n2S5Nmv1FujpkVVA-j3K87HRBKSpFPQE8skChAEqcNQ@mail.gmail.com>
+ <mf3hwd4yin2d3272vvbyzflpc4p6j7jjvb4v5mdvyxfjb54pxb@f54hw7dadcnc>
+ <CANNYZj_w93ay8LS_P+P2mse0coMVNbXkQang6ovJ940i=Lx4aQ@mail.gmail.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-256628:519-21489:flowmailer
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CANNYZj_w93ay8LS_P+P2mse0coMVNbXkQang6ovJ940i=Lx4aQ@mail.gmail.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 23:11:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253125
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 23:55:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253126
 
-From: Peter Marko <peter.marko@siemens.com>
+On 26-12-16 18:03, Alexander Kanavin wrote:
+> I didn't mean the order of doing the work. I meant the order in which you
+> explain the work to maintainers and reviewers, e.g. me or Paul.
+> 
+> In this situation it's really best to start with the core use case:
+> optimizing the footprint of an early initramfs executable, implemented in
+> Rust. You present the project which is being optimized, you show the
 
-These CVEs are still shown as open in cve metrics.
+It could be of interesset for any rust package, if you have size
+contrainted embedded devices not just for our initramfs rust
+application.
 
-Github issue is matched between NVD report and cpython commit message:
-* CVE-2026-103995: gh-150751 -> [1]
-* CVE-2026-107784: gh-161323 -> [2]
-* CVE-2026-115559: gh-160369 -> [3]
-* CVE-2026-115791: gh-161705 -> [4]
-* CVE-2026-116566: gh-160898 -> [5]
-* CVE-2026-16052: gh-161711 -> [6]
+> options used to optimized it, and you present the numbers before and after
+> (disk, memory, execution speed). If needed, you propose making it a general
 
-[1] https://github.com/python/cpython/commit/5398a0bf10293ffba423a69a9448d004cdb181d5
-[2] https://github.com/python/cpython/commit/6fea59a043a6467bfccc15f1c4c71c26aefd0a23
-[3] https://github.com/python/cpython/commit/823087b4f5df6f6e6bf70bfd231fb5c5ecfc40b7
-[4] https://github.com/python/cpython/commit/8aa5d657e4d3f1a4cca5ff6c976e2e868e0a9056
-[5] https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f
-[6] https://github.com/python/cpython/commit/48964cf2f96fa2aa047c8d010fc5da37cb03409b
+Does a OE-Core contribution require really this level of detail, or is
+just out of curiousity? If it is required you would need to do this
+level of detail for each PACKAGECONFIG default change, for each and
+every package in OE-Core.
 
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
----
- meta/recipes-devtools/python/python3_3.14.11.bb | 6 ++++++
- 1 file changed, 6 insertions(+)
+> function (if it's in a bbclass or other common place, or a recipe that you
+> intend to add to oe-core). Then, once we fully understand (and support)
+> your goals and design, we can start looking at patches, and I assure you,
+> the patch review would have been far smoother and quicker then.
 
-diff --git a/meta/recipes-devtools/python/python3_3.14.11.bb b/meta/recipes-devtools/python/python3_3.14.11.bb
-index d02dde9ec0..0591f3bda4 100644
---- a/meta/recipes-devtools/python/python3_3.14.11.bb
-+++ b/meta/recipes-devtools/python/python3_3.14.11.bb
-@@ -52,6 +52,12 @@ inherit upstream-stable-release-point
- CVE_PRODUCT = "python:python python_software_foundation:python cpython"
- 
- CVE_STATUS[CVE-2026-19672] = "cpe-stable-backport: Fixed from version 3.14.8"
-+CVE_STATUS[CVE-2026-103995] = "cpe-stable-backport: Fixed from version 3.14.11"
-+CVE_STATUS[CVE-2026-107784] = "cpe-stable-backport: Fixed from version 3.14.11"
-+CVE_STATUS[CVE-2026-115559] = "cpe-stable-backport: Fixed from version 3.14.11"
-+CVE_STATUS[CVE-2026-115791] = "cpe-stable-backport: Fixed from version 3.14.11"
-+CVE_STATUS[CVE-2026-116566] = "cpe-stable-backport: Fixed from version 3.14.11"
-+CVE_STATUS[CVE-2026-16052] = "cpe-stable-backport: Fixed from version 3.14.11"
- 
- PYTHON_MAJMIN = "3.14"
- 
+The intent of this patchset was pretty clear written in the last patch
+of this series. If you followed the earlier version, there were only two
+patches one adding a fix and one adding the multidir support.
+Yes, the approach had flaws but the first sentence of the last patch
+starts with:
+
+| Recipes using cargo's -Z build-std must also vendor the standard
+| library's dependencies.
+
+So obviously I want to build a rust package with a custom build std
+crate. Yes I could have added why build-std is used, but you never asked
+on this particular patch. Once you asked on this v1 fix which is _still_
+valid, I told you why we're rebuilding the std crate.
+
+> I'd still very much like to see those optimization options and numbers. Can
+> you show them?
+
+Numbers are:
+ - initramfs size and static linked rsinit (musl): ~90-100KB
+ - initramfs size and static linked rsinit (glibc): ~450-500KB
+ - initramfs size and dynamic linked rsinit (glibc): ~2-3MB
+
+Of course loading time is faster but I have no measurements on my hand
+currently.
+
+Execution time is also not measured because it also depends on the
+kernel to init the block device.
+
+Regards,
+  Marco
