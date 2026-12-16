@@ -1,110 +1,227 @@
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6505.1797410600377255641
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6506.1797410601022779771
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 00:43:20 -0800
+ Wed, 16 Dec 2026 00:43:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=0h7QRnW6;
- spf=pass (domain: gmail.com, ip: 209.85.218.46, mailfrom: michalwsieron@gmail.com)
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso312892766b.3
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=lg8QdSQC;
+ spf=pass (domain: gmail.com, ip: 209.85.218.48, mailfrom: michalwsieron@gmail.com)
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so279618966b.1
         for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 00:43:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797410599; x=1798015399; darn=lists.openembedded.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=EyyEgik8mtqGrMfb3AeIovBp6Ey9x6m5KFBZnBEF26M=;
-        b=0h7QRnW6wQziuiBm84FnifIOjf7m6Q0BPEWGWHRF83/WfTYh058qxI7r0M7RWNWbEI
-         xYGExlkL26o2RgqBl1lyvQWqFncsvwDdAobHrwM7qWB3F/twIIrEgvhieKXlniKMAu99
-         hlbwG80q5Onj8l7n2/CmKfe1JRnyERF1/l7ySVxMHFa17q6NrL86ufU1856fYpFdPbBT
-         graY4NwJHtmu9ih5JCqDc3gDBKBTaZMuIL/B1OuuBr6GwzHT8unQrK02PGj7au8ucV/y
-         +hGD9iuU63jKO5UG6iKeDCyjbAFl+C1Xmt245RwSrCjpckUuU0xOZLa5u73v8Z1zynF/
-         9J7Q==
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W5DEcOg6pHpVZsINIQJeMyT5K4YY3kuBfWxeE8cWPcA=;
+        b=lg8QdSQCChkQgarkmNWcJlDZxHqXH+roR/GSu+YeM6EPqpMvZA6H2UV7raLRlHyTcB
+         P2Vs6g1UeC9UWzHr7z9m5eRq2Jj+qkMQQ8hnzkV1VwV1FcMYp1AbF2l+FOrLYpkFFEzL
+         gWZ+fzUeLuOZSxSAJy1CC4cmdbF9PETVvNdikDo6NOpffKHZ51Mj9/clcOyaPpRhS4Z9
+         x/3eCyGR7oE9GjCOGUjDHGNnNvT5PZhs/r7MmlG98jVruFj7xgpEDJR7WqCANzd1/eMI
+         YcXyFOQoIseL58idYc4r41aoHdPL591e+Bd1ftY1brGynOJk/b8U+uUUkmi9uT/7WX70
+         qQIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797410599; x=1798015399;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EyyEgik8mtqGrMfb3AeIovBp6Ey9x6m5KFBZnBEF26M=;
-        b=TWH7Qpj8LuqGfcKW5q8fnD+rw2ahobLNGY58hwNWgdyCD0+t1hJwNV8By/DR4+0zf0
-         rK2uf+1HV2rQ80dxPm33vc2ONj9jUQrz/iVkHtKVdZzuoG4hzDMvTh81x/ecjg0PBLRr
-         UyBasXCXAaDAlnLaHS8kxayMFZE0r8vOdEcmmKTWsDCEbQz8DbQWo+abR4LMrvUo1TVI
-         wEct3vGrKI8ahOTQZrGrcM37VAQ6vuexqbeUxybs/vX2sdiPNMab9M5HpcirGlTa9HhX
-         gP5aGzKDEN951EvY/XGC54Ne5rFJ/hH0oyTnh0BWxURjeSbYggM1TpLtJ7uvpe7QwY7h
-         sQ8w==
-X-Gm-Message-State: AB4q+uGq+G/NXV+D/xaKarJWBcYklBrdU5G364pHkG1Tc6QnPKW/eK5B
-	hbWaM0w2h71ndqETOhugRt5GqF2R5SPsNRltm6ihjDZ/JV75tkO3Uujt
-X-Gm-Gg: AZFdTZdWisbnuFVwhBOkXkvXesqbvAnfIYWb3s02IUekjcr4M1y0XUPRQiMH/9d9q0T
-	rIBjWXv3vx3g9csxAlY1lgbRdr6Ypvn6mvhBlNGzzvYNqD1sK16IeiP4I18DwwLPcB8UGniUDCQ
-	IN77MIB/Jis6k2OOphY6MCV3yatinzZAxuv0Q7FCkY/5lnj82NHIf+t9VVeOnGfCtKaFeUmtiWv
-	XJR9PqduPr0yY+7aAnPH+P9Xqt0lfeP/tZyWpL3vAn5L5JYglMpdKgHVj8PimHPjN5A+itLddsb
-	mV2PaGd/g/0AUlFT8z/pg6f2pRoRTHInHM4AFWK1BiEyURKA+b3pe4SVmN2IosrbjjhQI9IhGPq
-	91FDDXKbutSabjvK8qy64JJ4PvBRItglUzCOzxXKxNgxWsez4+v3impju9MbGekZYf1xTR+nKWM
-	UIXPkb9uLtr2SRg62A6r8ZL8CLt6vAfBsSMwvirDbZkG6J+uHZTSbgX9TgpurFnt9IhPg7cwfay
-	y4DmMczC30GtAkQrQAE9uqR6Z9k0ENYCbyNbSjC8rbDzHu/JPgaNBkV4K2GWqu3w0pNwXDToAGx
-	ezLo1PQD9mR8N9sRq6G6pGqcYY4DTB0lUq54fuYk5VnxrjBNDOiD+A==
-X-Received: by 2002:a17:907:3e10:b0:c50:f0fe:438a with SMTP id a640c23a62f3a-c5675032604mr106173566b.8.1797410598503;
-        Wed, 16 Dec 2026 00:43:18 -0800 (PST)
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W5DEcOg6pHpVZsINIQJeMyT5K4YY3kuBfWxeE8cWPcA=;
+        b=kSDP58BqGm8ZfYmMKlsmh8Lj++tt1pR3JEyTrUljw1it8/aQ9IcNMK/HFTtsgSpyih
+         Kvbt996/AwhvHCY1+r2V7gU2KM+HGsltg79oNjhBpttA/GYXZBws/wsi2A0KCwjZ+OkL
+         u7Q80NvkaOXziMU6JyAV9Zn1u9iPotFkD4AVP9a7v6MHLMGVNFtFiTznoZPg23N6zsCI
+         sQ8+GiqKZET0e1Jps6QEZZ9QVSgzUz5jF3JO8ZZa23daf1N9vj7LlFgqBAa/y3YiRGvp
+         9JFttiVAg4T/53N5v3kcrpV2tQvuNDzuzMbinl/VhqbsmnfwjxeS//aRy1d6Go+brMv1
+         w4rw==
+X-Gm-Message-State: AB4q+uEj37c8k9xjYcLLBBrm9XUG/c0hmy9aI5cpCkBZWwdw3VxOvWSR
+	lfA2p2p/qLzlVu5QfQBf2RAmpKnRZGnTixjQ3XkOEWQXuTZj1L9QTSJ1
+X-Gm-Gg: AZFdTZcaSSIQ72UQqx/dPDvTEqI/PG/xF0b8bzcngosuKejKIxGtp4/h0kOrZSZSdDg
+	f89zBp72aMa7EfhT7T1pYQI5Ed35pU7FMt7rOZlzVOTXmvL8OLbcxoy/sdBQq8NGGBSLwjOhi83
+	Id7jAA2Pgd2u1P0N3MFk2/G4Xifph0Nt4lXd3HStpntleB7flWGtXUszkBbNIedzqukTV68RqFC
+	lbGvasOghbWA31uPyGnr5ogsI/PneeEbSLUhw6t2DVd9pCqqtUTlc88lYUGfIXVIpOeUg85v4md
+	3vKnYwFSJbqkKc68JnVBkqQDelaXRPo9584RGOV08gDbzMhkVMTUwCnaiH6DFobJWwTe36bLQj2
+	zFNMTGdHYudgoDn8gO7Vl/mUGaGrFejuNL6qj+Tb9Wa6yEtC2xs1T95c3W7zOvhFsjwCzBP+oCC
+	jkWpCPajrsWBBQXqcfgJO3vPsriX+BmukXqPdUpiccYBwWVBJtynzTsSYACc9HSBnEWgTMKSkP+
+	X5rHqBXpwEfpEuutrg/CIN7++hyNeYMNMDMZhxZl9TVBzG/3SjhI5Ciz3Ulr41e9NfAjvYmR9dS
+	PKsqnCZuFdAtcP7bneS0icURXNOW8z5FYbbfwdMRDCklvWdnPXIIjT5lfS4cW89c+iGQ+gJs6R0
+	=
+X-Received: by 2002:a17:907:948d:b0:c56:76f2:efe5 with SMTP id a640c23a62f3a-c5676f2f413mr89745266b.8.1797410599365;
+        Wed, 16 Dec 2026 00:43:19 -0800 (PST)
 Return-Path: <michalwsieron@gmail.com>
 Received: from [127.0.1.1] ([193.28.84.166])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb121bsm58877866b.35.2026.12.16.00.43.17
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb121bsm58877866b.35.2026.12.16.00.43.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 16 Dec 2026 00:43:18 -0800 (PST)
 From: Michal Sieron <michalwsieron@gmail.com>
 X-Google-Original-From: Michal Sieron <michal.sieron@nokia.com>
-Subject: [PATCH v2 0/3] Test and fix for [YOCTO #16556]
-Date: Wed, 16 Dec 2026 09:42:14 +0100
-Message-Id: <20261216-allarch-case-v2-0-3f66fbbf79d9@nokia.com>
+Date: Wed, 16 Dec 2026 09:42:15 +0100
+Subject: [PATCH v2 1/3] oeqa: New test for bug 16556
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOZOImsC/1WNwQ6CMBBEf4Xs2Zq2MYV48j8Mh2VdZBUpaZFoC
- P9ui/Hg8WVm3iwQOQhHOBYLBJ4lih8S2F0B1OFwZSWXxGC1dcYao7DvMVCnCCMrXVUpQLaNY0i
- TMXArr013rr8cn82NacqO3OgkTj68t7/Z5N5PffhXz0ZpRdohEbelKcvT4O+Ce/IPqNd1/QDnz
- /3AugAAAA==
-X-Change-ID: 20261211-allarch-case-088202ae2b6e
+Message-Id: <20261216-allarch-case-v2-1-3f66fbbf79d9@nokia.com>
+References: <20261216-allarch-case-v2-0-3f66fbbf79d9@nokia.com>
+In-Reply-To: <20261216-allarch-case-v2-0-3f66fbbf79d9@nokia.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
  Michal Sieron <michal.sieron@nokia.com>
 X-Mailer: b4 0.15.2
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 08:43:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253067
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253068
 
-We encountered this issue when building for two machines while jumping
-between git revisions for recipes being built.
-I used AI to generate Yocto test code. Description and fix are mine.
+When one builds an allarch recipe for two machines in the same build
+directory and the two machines have different TARGET_VENDOR, a situation
+can occur where sysroot-components (and recipe-sysroot in turn) can have
+incorrect content.
 
-While generating the test, AI also found that this issue is not specific
-to allarch and will hit all machines with the same PACKAGE_ARCH, but
-different TARGET_VENDOR. I tried tackling the general case, but too many
-issues started to appear and so I want to start with allarch specific
-fix and maybe discuss how/if general case can be handled.
+Steps to reproduce:
+0. Have 2 machines with different TARGET_VENDOR (e.g. A and B) and a
+   recipe, which inherits allarch.
+1. Have the recipe populate_sysroot with some content and build it for
+   machine with vendor A.
+2. Modify the recipe to produce different content and build it for the
+   second machine (vendor B).
+3. Revert changes from step 3. and build for first machine (vendor A)
+   once again.
 
+Expected behavior:
+The sysroot contains content that is described by the recipe from before
+step 2.
+
+Actual behavior:
+Sysroot still contains content from step 2.
+
+Basically, what happens is the stamp directory names contain
+TARGET_VENDOR, which means during step 2, bitbake tries to clear stamp
+for vendor B, and it leaves stamp A in place. During step 3, because
+stamp A is still there, bitbake does nothing and sysroot is left with
+content from step 2.
+
+AI-Generated: Uses Cursor with Claude Haiku 5.5
+Signed-off-by: Michal Sieron <michal.sieron@nokia.com>
 ---
-Changes in v2:
-- fixed CLANG_EXTRA_OE_VENDORS value by recording ORIG_TARGET_VENDOR in
-  llvm-project-source.inc
-- Link to v1: https://patch.msgid.link/20261214-allarch-case-v1-0-c06accef7177@nokia.com
-
-To: openembedded-core@lists.openembedded.org
-
----
-Michal Sieron (3):
-      oeqa: New test for bug 16556
-      oe/utils: Clear TARGET_VENDOR in make_arch_independent
-      llvm-project-source.inc: Record ORIG_TARGET_VENDOR
-
  meta-selftest/conf/machine/qemux86vendor.conf      |  5 ++
  .../sysroot-components-test-allarch_1.0.bb         | 21 ++++++++
- meta/lib/oe/utils.py                               |  1 +
  meta/lib/oeqa/selftest/cases/sysroot.py            | 57 +++++++++++++++++++++-
- .../recipes-devtools/clang/llvm-project-source.inc |  4 +-
- 5 files changed, 86 insertions(+), 2 deletions(-)
----
-base-commit: bf210b019c507112a26cff9358486f35169d8112
-change-id: 20261211-allarch-case-088202ae2b6e
+ 3 files changed, 82 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Michal Sieron <michal.sieron@nokia.com>
+diff --git a/meta-selftest/conf/machine/qemux86vendor.conf b/meta-selftest/conf/machine/qemux86vendor.conf
+new file mode 100644
+index 00000000000..699978151a8
+--- /dev/null
++++ b/meta-selftest/conf/machine/qemux86vendor.conf
+@@ -0,0 +1,5 @@
++require conf/machine/qemux86.conf
++
++# Same tune as qemux86 (so PACKAGE_ARCH is unchanged) but a different TARGET_VENDOR
++# Used by sysroot.SysrootTests.test_sysroot_components_allarch_vendor_switch
++TARGET_VENDOR = "-vendortest"
+diff --git a/meta-selftest/recipes-test/sysroot-test/sysroot-components-test-allarch_1.0.bb b/meta-selftest/recipes-test/sysroot-test/sysroot-components-test-allarch_1.0.bb
+new file mode 100644
+index 00000000000..ef094968367
+--- /dev/null
++++ b/meta-selftest/recipes-test/sysroot-test/sysroot-components-test-allarch_1.0.bb
+@@ -0,0 +1,21 @@
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
++
++do_fetch[noexec] = "1"
++do_unpack[noexec] = "1"
++do_patch[noexec] = "1"
++do_configure[noexec] = "1"
++do_compile[noexec] = "1"
++
++inherit allarch
++# Don't pull in the cross toolchain, which would need rebuilding for each TARGET_VENDOR
++POPULATESYSROOTDEPS = ""
++
++TESTSTRING ?= "1"
++
++do_install() {
++	install -d ${D}${includedir}
++	echo "// test ${TESTSTRING}" > ${D}${includedir}/sysroot-components-test.h
++}
++
++EXCLUDE_FROM_WORLD = "1"
+diff --git a/meta/lib/oeqa/selftest/cases/sysroot.py b/meta/lib/oeqa/selftest/cases/sysroot.py
+index bdf7ad35a53..c05b606efb9 100644
+--- a/meta/lib/oeqa/selftest/cases/sysroot.py
++++ b/meta/lib/oeqa/selftest/cases/sysroot.py
+@@ -4,10 +4,11 @@
+ # SPDX-License-Identifier: MIT
+ #
+ 
++import os
+ import uuid
+ 
+ from oeqa.selftest.case import OESelftestTestCase
+-from oeqa.utils.commands import bitbake
++from oeqa.utils.commands import bitbake, get_bb_vars_flags
+ 
+ class SysrootTests(OESelftestTestCase):
+     def test_sysroot_cleanup(self):
+@@ -38,6 +39,60 @@ TESTSTRING:pn-sysroot-test-arch2 = "%s"
+ """ % (uuid1, uuid2))
+         bitbake("sysroot-test")
+ 
++    def test_sysroot_components_allarch_vendor_switch(self):
++        """
++        Summary:   Check that sysroots-components content follows the most recent
++                   populate_sysroot for an allarch recipe when TARGET_VENDOR changes.
++        Expected:  Build 2 (different TARGET_VENDOR) stages different content into the
++                   shared sysroots-components directory. Build 3 goes back to the build
++                   1 configuration and must see build 1's content again.
++        """
++        recipe = "sysroot-components-test-allarch"
++        header = "sysroot-components-test.h"
++
++        def read_components_header():
++            bb_vars, bb_varflags = get_bb_vars_flags(
++                ['PACKAGE_ARCH', 'PN', 'includedir'],
++                {'do_populate_sysroot': ['sstate-outputdirs']},
++                recipe,
++            )
++            header_path = os.path.join(bb_varflags['do_populate_sysroot']['sstate-outputdirs'], bb_vars['includedir'].lstrip('/'), header)
++            try:
++                with open(header_path) as f:
++                    return f.read(), bb_vars
++            except FileNotFoundError:
++                return "", bb_vars
++
++        uuid1 = uuid.uuid4()
++        uuid2 = uuid.uuid4()
++
++        self.write_config("""
++MACHINE = "qemux86"
++TESTSTRING = "%s"
++""" % uuid1)
++        bitbake("%s -c populate_sysroot" % recipe)
++        content1, vars1 = read_components_header()
++        self.assertEqual(vars1['PACKAGE_ARCH'], "all", msg="PACKAGE_ARCH must be `all` in both builds")
++        self.assertIn(str(uuid1), content1, msg="Build 1 did not stage expected content")
++
++        self.write_config("""
++MACHINE = "qemux86vendor"
++TESTSTRING = "%s"
++""" % uuid2)
++        bitbake("%s -c populate_sysroot" % recipe)
++        content2, vars2 = read_components_header()
++        self.assertEqual(vars2['PACKAGE_ARCH'], "all", msg="PACKAGE_ARCH must be `all` in both builds")
++        self.assertIn(str(uuid2), content2, msg="Build 2 did not stage expected content")
++
++        self.write_config("""
++MACHINE = "qemux86"
++TESTSTRING = "%s"
++""" % uuid1)
++        bitbake("%s -c populate_sysroot" % recipe)
++        content3, _ = read_components_header()
++        self.assertIn(str(uuid1), content3,
++                      msg="Build 3 sysroots-components contains stale content from build 2: %s" % content3)
++
+     def test_sysroot_max_shebang(self):
+         """
+         Summary:   Check max shebang triggers. To confirm [YOCTO #11053] is closed.
+
+-- 
+2.43.0
 
