@@ -1,103 +1,92 @@
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6508.1797410602289126127
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6574.1797410812221103937
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 00:43:22 -0800
+ Wed, 16 Dec 2026 00:46:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=uhxxzb1X;
- spf=pass (domain: gmail.com, ip: 209.85.218.50, mailfrom: michalwsieron@gmail.com)
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c516a574bffso318839866b.3
-        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 00:43:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797410601; x=1798015401; darn=lists.openembedded.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qx3lVsA75C77vNHnTABwdckL6SaH4wCede+8pn/9o/E=;
-        b=uhxxzb1XZv5kmfexn4n5sRkeVvdRI9eWyMqfpleCBGFWNmHU+MEYrmcHFV52wQL/IZ
-         6ybTx2EEOxy+trWPcR1BCT2Cao/4hXlNyNBo0YKmEzfirDCTKnbEHkh8dmII05JL1FDb
-         EayYjnlt3o8/jCzYkT19faZ+gLsfB+TE7rQ4IAIeS79v3drOcSoZvip4JQTT5T8huRnu
-         yB72oVONkpGrfBobi/fHk+tXIc5sYE1y3MElje7khcvqOLE2ZrxwRL2SSUPG/H/ifUuQ
-         2tHpV7N3i5NEZqw6XFN2OtRRNeylppMOjBi7/txcSdoqm8CrM1KfWa/KJMgJGrPoBt6n
-         vSAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797410601; x=1798015401;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qx3lVsA75C77vNHnTABwdckL6SaH4wCede+8pn/9o/E=;
-        b=habKbAReNK9698Sbmu/i0JRwr0xO4FNZ97uQ9aSmHmB84n9lo9w0jS6/LccHGWo3SZ
-         C49wfNnaHyJybl15+1zZBf/nfdqx5carXc2qfvyU5iXzu3+3yu7OYjyzwx5bqJ+PQIN9
-         0pJAWiG9Ey8fIPp7puxMSYNeLi3K0SiDW7zedeVNG7O9V1+3ICnbtdM9S3IybLaesws1
-         AX3/j5RUb4XOPf02UYQ2qiwtD5FBOXcxKSKrE3iXr+h44VKEydXf70xd7gWxl9LRg4YD
-         3mfCGC8mCRDOPW8p92plG1TGQ8wcG4j0H786hpL+6zyvijXNVMneeIEzJOlDtr6IWkfa
-         LWiw==
-X-Gm-Message-State: AB4q+uH3LmgsOUXtoh8olGp6bqgPq9I8r1vI8yFi95FbllpiHGWMyJcO
-	EGdMgj2UDwtsSWfa9nNveIBVBDXMBXIKA/CE7KBy/PIWgcAn/n3PO/pa
-X-Gm-Gg: AZFdTZeBmLQYLyfF/pBSKPQIddenwWoasT1oJY/kkzZFlfNFms1trgLNaga0jSMptgF
-	rBXzlUqxrm5QI36CmmxMqOKp0jt867/Qe7Zm3rXJzKpMD+6G991W87ocl8PPNBGfH9p1YYWFXDo
-	lfYto8vcUPToghX3BAWCLxSrjk3aVP91iZmtyS2mb7tjUVdJqZzCiP/p7C5szsTPv83kOthx7FT
-	mmTzO7WxVZe5qv+A6em0FEeYlsWzOFW/8E1lR7rgDTYs9U7gdJRZm3h505j68Fc2m8AgeMkj1rR
-	x3Vy0thNFj6/J7A3EUTntC4HKYo4fWeZlcjpJv9AtLFKSVw6uHRc8gTZ7Va/5OhfUm5mCcAsD3k
-	aBSrEprluSrVpg2ajyT9j91/wK2kM56V2aeXSyE5u3XPtulFtTWIC72ozJ+hR+xpr2S/U/2BiNL
-	Mx2abJL+wp7egZePcI+ftv5Ac3RMWxLRrZ10y7TYqqEcHBvBd/nnyxkFQvrgs7s6EuoF8gKKnkf
-	iFIkEMyuMQGxylAlybmvzZqMevtvh885tPKtoAKR3oPaGb3w35wo2+Y6WsRLIbrhz0grhed4LaP
-	Rnh/du0x1SO+WvM3T+L1p/61lnecHy5/tiUKw7P40xHD4w6RqeFs+g==
-X-Received: by 2002:a17:907:1c98:b0:c42:3a77:80e5 with SMTP id a640c23a62f3a-c5675160dd7mr105500266b.29.1797410600473;
-        Wed, 16 Dec 2026 00:43:20 -0800 (PST)
-Return-Path: <michalwsieron@gmail.com>
-Received: from [127.0.1.1] ([193.28.84.166])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb121bsm58877866b.35.2026.12.16.00.43.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:43:20 -0800 (PST)
-From: Michal Sieron <michalwsieron@gmail.com>
-X-Google-Original-From: Michal Sieron <michal.sieron@nokia.com>
-Date: Wed, 16 Dec 2026 09:42:17 +0100
-Subject: [PATCH v2 3/3] llvm-project-source.inc: Record ORIG_TARGET_VENDOR
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-allarch-case-v2-3-3f66fbbf79d9@nokia.com>
-References: <20261216-allarch-case-v2-0-3f66fbbf79d9@nokia.com>
-In-Reply-To: <20261216-allarch-case-v2-0-3f66fbbf79d9@nokia.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-X-Mailer: b4 0.15.2
+ dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=qzTqFm6X;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=yDmyVpVR;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a27e086d6d-cb904a2a-aaa5-4527-ac17-855f9c8701c6-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1797410811; i=@automation.yoctoproject.org;
+	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
+	bh=ra0dgcF6RBg4hQWTqWMsYL5ZzxSJfeAiAP5QxmOk9aE=;
+	b=qzTqFm6X0DQRinqM7pprHvJHSh1I795r9d1HMdyy38ndVDNnY0Mzk9LCq1mONzps
+	+wVg6+88ef0rQyrTBUkFjj/hDL/BNhCXz8+dIh1/eSRaLDHcjZZI6Bc2hwH/370dyUe
+	KzVpm02WzyEAAmlDN//jDFWz4PMugOa+kVX2vK3A=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797410811;
+	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
+	bh=ra0dgcF6RBg4hQWTqWMsYL5ZzxSJfeAiAP5QxmOk9aE=;
+	b=yDmyVpVRL143lfWfAANKsQ4J+2nLzUcMqcYgdBbcwxvcTfcamyy5OkRg5ytVnXai
+	8ThET4xFZh+deKvhUOEiHh//G4eJ5PqBPxzOIQWXnbGImTC7iU0k6UydDB45AB1tMFf
+	Tbh2DtDUYHs1J92Lq6J54l5L3buFxhAZfIF2R8bo=
+From: patchtest@automation.yoctoproject.org
+To: Michal Sieron <michalwsieron@gmail.com>
+CC: openembedded-core@lists.openembedded.org
+Subject: Patchtest results for [PATCH v2 3/3] llvm-project-source.inc: Record ORIG_TARGET_VENDOR
+In-Reply-To: <20261216-allarch-case-v2-3-3f66fbbf79d9@nokia.com>
+References: <20261216-allarch-case-v2-3-3f66fbbf79d9@nokia.com>
+MIME-Version: 1.0" +         "
+Content-type: Multipart/Mixed;boundary="NextPart"
+Message-ID: <010101a27e086d6d-cb904a2a-aaa5-4527-ac17-855f9c8701c6-000000@us-west-2.amazonses.com>
+Date: Wed, 16 Dec 2026 08:46:51 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.12.16-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 08:43:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253070
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 08:47:00 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253071
 
-After clearing TARGET_VENDOR in oe.utils.make_arch_independent,
-multiconfig libcxx build started failing.
+--NextPart
+Content-Type: text/plain
 
-Turns out llvm-project-source (an allarch recipe) wasn't generating
-enough vendor/triple cases in do_preconfigure, because of the cleared
-TARGET_VENDOR.
+Thank you for your submission. Patchtest identified one
+or more issues with the patch. Please see the log below for
+more information:
 
-Recording ORIG_TARGET_VENDOR, preserves CLANG_EXTRA_OE_VENDORS content,
-which fixes the build.
 ---
- meta/recipes-devtools/clang/llvm-project-source.inc | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Testing patch /home/patchtest/share/mboxes/v2-3-3-llvm-project-source.inc-Record-ORIG_TARGET_VENDOR.patch
 
-diff --git a/meta/recipes-devtools/clang/llvm-project-source.inc b/meta/recipes-devtools/clang/llvm-project-source.inc
-index 370fbc493d..a922956478 100644
---- a/meta/recipes-devtools/clang/llvm-project-source.inc
-+++ b/meta/recipes-devtools/clang/llvm-project-source.inc
-@@ -21,9 +21,11 @@ PACKAGE_ARCH = "all"
- 
- B = "${WORKDIR}/build"
- 
-+# record original vendor before it gets cleared by oe.utils.make_arch_independent()
-+ORIG_TARGET_VENDOR := "${TARGET_VENDOR}"
- # space separated list of additional distro vendor values we want to support e.g.
- # "yoe webos" or "-yoe -webos" '-' is optional
--CLANG_EXTRA_OE_VENDORS ?= "${TARGET_VENDOR} ${SDK_VENDOR}"
-+CLANG_EXTRA_OE_VENDORS ?= "${ORIG_TARGET_VENDOR} ${SDK_VENDOR}"
- # Extra OE DISTRO that want to support as build host. space separated list of additional distro.
- # ":" separated the ID in "/etc/os-release" and the triple for finding gcc on this OE DISTRO.
- # eg: "poky:poky wrlinux:wrs"
+FAIL: test Signed-off-by presence: Mbox is missing Signed-off-by. Add it manually or with "git commit --amend -s" (test_mbox.TestMbox.test_signed_off_by_presence)
 
--- 
-2.43.0
+PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
+PASS: test author valid (test_mbox.TestMbox.test_author_valid)
+PASS: test commit message presence (test_mbox.TestMbox.test_commit_message_presence)
+PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
+PASS: test max line length (test_metadata.TestMetadata.test_max_line_length)
+PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
+PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
+PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
+PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
+PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
 
+SKIP: pretest pylint: No python related patches, skipping test (test_python_pylint.PyLint.pretest_pylint)
+SKIP: pretest src uri left files: No modified recipes, skipping pretest (test_metadata.TestMetadata.pretest_src_uri_left_files)
+SKIP: test CVE check ignore: No modified recipes or older target branch, skipping test (test_metadata.TestMetadata.test_cve_check_ignore)
+SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
+SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
+SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
+SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
+SKIP: test lic files chksum modified not mentioned: No modified recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
+SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
+SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
+SKIP: test pylint: No python related patches, skipping test (test_python_pylint.PyLint.test_pylint)
+SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
+SKIP: test src uri left files: No modified recipes, skipping test (test_metadata.TestMetadata.test_src_uri_left_files)
+SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
+
+---
+
+Please address the issues identified and
+submit a new revision of the patch, or alternatively, reply to this
+email with an explanation of why the patch should be accepted. If you
+believe these results are due to an error in patchtest, please submit a
+bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
+under 'Yocto Project Subprojects'). For more information on specific
+failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
+you!
+
+--NextPart
+
+
+--NextPart--
