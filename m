@@ -1,113 +1,105 @@
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1550.1797378019149641684
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3280.1797392609628751950
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 15:40:19 -0800
+ Tue, 15 Dec 2026 19:43:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=G7XkFshP;
- spf=pass (domain: smile.fr, ip: 209.85.221.53, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso1109864f8f.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 15:40:18 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=H2/7pkHk;
+ spf=pass (domain: gmail.com, ip: 74.125.224.41, mailfrom: colinmca242@gmail.com)
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-680abc553baso5871d50.0
+        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 19:43:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797392609; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TfQhEeWH/JxT0RK9i5pEeoI+WhpA+22/lopBO/MC0YuuWCKrpZpZYw6gcU00lcO8IK
+         6L+nwKlKIVIk03fZWf6hHlItmaUS9p7oE8NjFJ+ZxydoXKhECn6zv4oEVcMZFPAVaO3C
+         USyHlrYRq3U9F2Yu2iwYClZCyPPPaFOd5Bq6gKya+czDC49GbVTk0m655foWySWTdS8H
+         M2F1V1FnQHHxdCUphWDGreMI1uViWQQ/BoJUhc+oujB+bV2Zkzp5Jc8Ljm9qCuyWZvN9
+         4amDYhdTTIY1ty8lwQuOVdZVSm0VoUVywXjBDlM72sZu2/YVYAqNyY22izbTNNNEaZzF
+         rHGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=BQ8EvQ3FqCTSTm5dx3AB40DRhie7lz1ejZTR2D/UX2Q=;
+        fh=UxP1HceJM0T1LJz3AZ4pRYR3KesS3Uwc4ek1/I2Z9pE=;
+        b=swwAs8ZQUeRyJJE/jVIhqIHLGKrhNfTGgtF0+PaLmpfqC5rRTi99Jz5DPNN2XzXGoU
+         TTnZC4DdPtrPZo6YjRJwr37ULgTSbkkJDBpnqwe+w8l3pS79kECFTlDC8R9D8qHv5Utd
+         20kIYqM6fdcaKhBlOC+ZPfkh/tF1KbYRzJLjeiaf2T4w2hLZ0KP+ZmudkabvziHx+kY7
+         1OpFgEYdLDiDyM8cuX+E4kepAqDP4CCmQw84t+itwB0XAmbkUxUvZRI5MuTcYf0Z934p
+         gSzIY8NU3BCrpSYjuiSU2TzWoxhI3fxLvlgSfcGmQZjQ86fWSecfLwVfs4Yluk4uLZuL
+         9oJg==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797378018; x=1797982818; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0thoTU0TK3DccPK4uvdfY0x7R6htXSda9A+f9dAN3J4=;
-        b=G7XkFshPyl3YlDLB4pjmXVGa2MRAcZ5m4a4LtEyD4hnSSyc8jd+sK6Zbh68T59Wczq
-         ndLMN6hh2oCc1tOK/iZUhSzWITw/B/e7QFRza3R2/cdIisLWhzmApAsqNth6mX8H5Etz
-         Kmn29r6Vdy5TYx12u5KrNe/rHAhjacIoi3Ho87l0d+Bk3bt1pWVxK+LXA2HOCljrnorN
-         ERJ+RVkSnbkUgLX8YJ56AQVjKo8C/GXyQu7NIUCGCIkFr72LIZdCjQ58Fi5fl4q3IRr5
-         BFoArbWFLG1zH34fksyeqWVt0MbpvtskzSGDcHCbmACOA6pwcwtE/WVARrgu8incTl9J
-         L+Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378018; x=1797982818;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+        d=gmail.com; s=20260707; t=1797392609; x=1797997409; darn=lists.openembedded.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=0thoTU0TK3DccPK4uvdfY0x7R6htXSda9A+f9dAN3J4=;
-        b=cRC+hcDYIHzlHpD6QhPiefmNoFy441UEjulF4auTvAtet+s+LVvGE7tsMraAL8Nj6Z
-         dbka9SefZ2aSKm2KDqcyTw3+favg8WFWQU2yPV8YgHigimmfxU08HCDLjIiKU1FzAXwi
-         Tdg6tmNKseDRXgvGh7qR8VHrKx8CArGh62DzJPrVbG8cLrBB0eoBkaQ3IvOR0l+c5hsj
-         dAD7lPSswDlpq28eNMUhlnRQXm67r/T0mhOPMS2N2Pfl1EwidEqlUWwO+DhsrYpcOydM
-         yjTdQRUZdmklfZ6O62KZ4k876iqtm8JAf/jjCOZTgppZMDnHK5GleadlQoFqFr3mi/Yy
-         RoYQ==
-X-Gm-Message-State: AB4q+uFuHZflP1dkRTVoouvM8fOqOghYOOuoSyunlwFtV5TIBf4VLq7A
-	NkrD+OI5j5m0jB0So+vhSuTdTaZ9SSThZJOqALs8YDl4CbT7e6Rt4fk9HcD30cteC/QrIHuP7uO
-	76r9cDPE=
-X-Gm-Gg: AZFdTZfuCQ2Mcv6Ot1XuYs8T2vRKnrPwxXirYuy5QeQG9VYrAiV5Oc+6+mCuh86BqhG
-	Kv/xnq11ezhr5+fEPv8S96iarcQxZ//Z19KVi8HbU09/RN54w0h6uTSvvwOk4Wx9H6bE5cEu5R0
-	y9u+l5yebmgmFtXatqpx5rds/SFswM+YM+aPISrr+9MFRN04Q0XSiTTngglDbKINP8FuSZIoRW+
-	nBBMU5qDohc0grCHkCoTTB5nWVR17I99Eo0MdQWqCHkP04AfUA6Hjj7PnTQXKw9uHQAIOfj69Wm
-	M7hh8NmVOKLWRV63sXfTblOicNfTCH7mTZxEVP0v67p3Ee5z5KsC/txrdoro8swunVEpK/bipCE
-	eERy2h2hstjuv1JR9QPNlf51JzbT6Hpq5JVzsCFbTCOBmLvWCk5gF1OZTG2dwDorpIDznaZi4id
-	U9cWENfG9jI+CR/vtOFnOcdmzPNErEe/U0c7vJiKQAJvMApykvTie67zK8x4fc14w6/2ciiNpfL
-	gOB+2sAuMeMDZNOf1GIn1mKfgt1UZi3b1Bc10p5JJCWUubKVB1aT/oxRXauuKfe6sJ/LtRmr9A1
-	sUX+K/mYolNxtX2/wLaYe+6RjORukQk1y81LFz6QliGRvY8WWwaATVyFl6MZkgRGzg33ZX0t0sV
-	NY7ZbaIA5bPPGSa4DwF3BtXYzzL8m+IQxCHY0d2CyyUJCY/iMlA==
-X-Received: by 2002:a05:6000:4518:b0:492:b1c5:6db6 with SMTP id ffacd0b85a97d-4ea82574df8mr524476f8f.6.1797378017724;
-        Tue, 15 Dec 2026 15:40:17 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm1571071f8f.58.2026.12.15.15.40.17
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:40:17 -0800 (PST)
-From: Yoann Congal <yoann.congal@smile.fr>
-To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 78/78] libXi: upgrade 1.8.3 -> 1.8.4
-Date: Wed, 16 Dec 2026 00:39:13 +0100
-Message-ID: <18c8b341296f41c349a0595f14173fc970ff0f84.1797373627.git.yoann.congal@smile.fr>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1797373627.git.yoann.congal@smile.fr>
-References: <cover.1797373627.git.yoann.congal@smile.fr>
+        bh=BQ8EvQ3FqCTSTm5dx3AB40DRhie7lz1ejZTR2D/UX2Q=;
+        b=H2/7pkHku3I1UcqFpxmUV+/OhidBkGZyey4JIi0252O2EIufQz4Di4zd/BpxqaGvYH
+         BFFhBFudMptDR6klcefgb9UAmyULTwU3yugChmCqv876h7/z20mUWrwbyjE7QJzGkZAb
+         oXxmhAyiuk2ByapMmxf6qwF2C6wrAD+V1hY8VxZrwcmiYOb/mJpq6lkQzU2dpvaxnLHS
+         wAMdXDnmg5yP9E3QJ/RcbqzCYZWevOBlb1EuDgPcUkxxSihLWPTxqkeonAvME8qxhUEH
+         IAgsIwCXOPm9CbbCvRECysabEjz/oZmyD+v3eQbXHETbbk2DW5Wfln5quMbWd+nXgash
+         E85Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797392609; x=1797997409;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BQ8EvQ3FqCTSTm5dx3AB40DRhie7lz1ejZTR2D/UX2Q=;
+        b=jRnmmHesf4WweHToMUjhZfDqdP1Ppt36k+LJ9V2LK1Gx44emVicm6GV0akzLTGs92R
+         QRNiUsor2eU59NRfE6h1wy7Iq9TrXmFSPSls3hBW09OQWtDM2pT3ciHNyzc0RMjbnejG
+         iSrja2MUpf07N+tKZ+0ptvZ55+PviVQdztc+D4m6AI0NFqYLHW4Y8g3Pq8uQZ3+TBztA
+         6tCGhHP8pnP/ulH/aPBHTBYGIbhpZSso84SV3zb7PcVYN1cwaSuz68B7Ti84ekAdImJH
+         HCIkzw28tK4alEkHSMKF/F8wwY3CH4iHAyXb/QSHWe/YaEaAb/nc9MyaEgwZT4S3SiQ4
+         SgKw==
+X-Gm-Message-State: AB4q+uEsFrdbOonExAdO4ynKoZsmUiwpSsuFD3ql32bVcV24cpD67ZKx
+	egb6yyZ+m+B2g0l9MOtV/5eQf1xgVnlitPsRnab/SdcVK4rex5l+E67sQmhG9H8DBVOkHXRI2n0
+	ocmqM3SKlgCdFy5xj6TCYdycc9w/bT9aJHLwJHdc=
+X-Gm-Gg: AZFdTZdKI6nS23GNvztyjRa6Wwu2DNYHMktJV403/1WrOH5o1XlyJKLU7h/gdTG85y3
+	3eLBqLcSMqjKLPMtvXRveuGZ0iPoCN9k2s5hTGz2U3cFfwOCZhfEqjcoecvhQ7w8VZHiKsdjJ9m
+	ABLOEazcM3Z2jh5Tm3sMx+tvrNqQ2M6iBATtfvGk33SEto/7wz5ZTkXHQsdpgGem9cA+VCzQFPG
+	AGpmmLYhgbeZDB6OSYgJzkXYTuH+iF3gS3QVJ36gVafuca2rJGWXWxan8YVMebsI+V/yYgCzV9C
+	LZOUzp1rEPtAHD1Om9mP5WG2aH7AJISPp3oN77Sn86ycJ4F1uj8exqJPcptcRrqtUed6YvAIx2W
+	UGWznFnMFO2gNgKzPiXorS24NHhPdzzxL2xo7mYwlxWLw0UqB5Ka2f5h2SWWtFsx/IZkLJCxcpy
+	4aVw9kPoUBv/WY/XiTzitW5/UmrM+5LiBu
+X-Received: by 2002:a05:690e:418e:b0:67c:a77:3b69 with SMTP id
+ 956f58d0204a3-680a622c628mr268347d50.8.1797392608682; Tue, 15 Dec 2026
+ 19:43:28 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Colin <colinmca242@gmail.com>
+Date: Tue, 15 Dec 2026 21:43:17 -0600
+X-Gm-Features: Aa3M54rnf2SB-5gf_-gQ-sVqv-TGsWx6dcYeTGVpjaf41UeNOqk7lMSpjPnh0Xg
+Message-ID: <CAAyLwgQEDmj5cQAb=WJgUqdD8sefSwsxvZoYYGiwf8=r8N5VDg@mail.gmail.com>
+Subject: Don't be on Santa's naughty list: OpenEmbedded Workshop 2027
+To: openembedded-core@lists.openembedded.org
+Content-Type: text/plain; charset="UTF-8"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:40:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253035
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 03:43:35 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253036
 
-From: Omkar Patil <OmkarAbaji.Patil@windriver.com>
+Season's Greetings,
 
-Security and bug-fix point release;
+Santa's checking his list, and he's not fond of people who procrastinate
+on their CFP submissions. Don't end up on the naughty list: the
+OpenEmbedded Workshop CFP deadline is December 20th.
 
-Fixes the following CVEs:
-*CVE-2026-93541: Out-of-bounds read in libXi's XQueryDeviceState().
-*CVE-2026-93542: Out-of-bounds read in libXi's XI2 class parsing via size_classes()
-                 and copy_classes().
-*CVE-2026-93543: Out-of-bounds read in libXi's XI2 class parser.
-*CVE-2026-93544: Out-of-bounds read in libXi's XI2 XIQueryDevice reply parsing.
-*CVE-2026-93545: Out-of-bounds read in libXi's XListInputDevices().
-*CVE-2026-94281: Out-of-bounds read in libXi's XListInputDevices() class parsing.
-*CVE-2026-94282: Out-of-bounds read in libXi's XI2 enter/leave/focus cookie conversion.
-*CVE-2026-109089: libXi XGetDeviceControl Control Type Mismatch Heap Buffer Overflow
-*CVE-2026-109090: libXi XGetDeviceControl DEVICE_ENABLE Heap Buffer Overflow
+Treat yourselves for the holidays and buy a ticket to the workshop on
+February 1, 2027, at Silversquare Bailli (Avenue Louise 231), Brussels,
+the day after FOSDEM.
 
-Reference:
-https://lists.x.org/archives/xorg-announce/2026-October/003752.html
-https://lists.x.org/archives/xorg-announce/2026-October/003754.html
+YOUR TO-DO LIST BEFORE THE HOLIDAYS
 
-Signed-off-by: Omkar Patil <OmkarAbaji.Patil@windriver.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit b6c5754865ea76ccb565c7209989352deaea2f3a)
-Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
----
- .../xorg-lib/{libxi_1.8.3.bb => libxi_1.8.4.bb}                 | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/xorg-lib/{libxi_1.8.3.bb => libxi_1.8.4.bb} (88%)
+* Submit a talk before the deadline on December 20th:
+  https://pretalx.com/openembedded-workshop-2027/cfp
 
-diff --git a/meta/recipes-graphics/xorg-lib/libxi_1.8.3.bb b/meta/recipes-graphics/xorg-lib/libxi_1.8.4.bb
-similarity index 88%
-rename from meta/recipes-graphics/xorg-lib/libxi_1.8.3.bb
-rename to meta/recipes-graphics/xorg-lib/libxi_1.8.4.bb
-index d7e778610ec..23b3cf4bd11 100644
---- a/meta/recipes-graphics/xorg-lib/libxi_1.8.3.bb
-+++ b/meta/recipes-graphics/xorg-lib/libxi_1.8.4.bb
-@@ -18,6 +18,6 @@ PE = "1"
- XORG_PN = "libXi"
- XORG_EXT = "tar.xz"
- 
--SRC_URI[sha256sum] = "7ad60056f01af4f786cfe93b3a7707447711626fc8da2637bec71a90409babe5"
-+SRC_URI[sha256sum] = "ddd6057b89a91903bc2f884d55c8467440906945e482c36547260dff28661afc"
- 
- BBCLASSEXTEND = "native nativesdk"
+* Grab an early-bird ticket. 75 EUR until December 31 (or until the
+  first ten are gone), after that it's 100 EUR. Business tickets
+  are available too if your employer is footing the bill:
+  https://pretix.eu/OpenEmbedded/OEW27/
+
+* Tell your boss about sponsorship. We're still looking for sponsors
+  for the after-event social hour. Nothing says "we love embedded
+  Linux" more than providing other developers free beer and pizza.
+  There's also a supporter tier that includes a ticket and public
+  recognition. Reach out to board@openembedded.org or me directly.
+
+Happy holidays, and see you in Brussels!
+Colin
