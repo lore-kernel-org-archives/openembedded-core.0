@@ -1,141 +1,108 @@
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2487.1797444377792559095
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3396.1797447028191935854
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 10:06:18 -0800
+ Wed, 16 Dec 2026 10:50:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=GoRLREtc;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.45, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a32576da88so1504343f8f.3
-        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:06:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797444376; x=1798049176; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bvEJw3Y8o06uog8MUKD5bvGueq7CrAgyJJbG1isu0HI=;
-        b=GoRLREtckVoVPeXM0lfnHXFDrmY9iXR2+cutNZA183i8TPa6wzgsSWZEyCTQWdC+Wg
-         cjVAbSkNYPnrqD6RBSK6Gi8CuBdLBssqjT1/XrOx1qIs0dzCaExXr4pfRYyDaPsRFUmb
-         G3cpSXBJDOVYIF3IjLKoLraj6RHn8hWznnLDg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797444376; x=1798049176;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bvEJw3Y8o06uog8MUKD5bvGueq7CrAgyJJbG1isu0HI=;
-        b=jEQD5ywDLR120reuRVkZEYbpxRVH6AW0m6GrChB9rvGN51cctKpqv2HmswbJPJRJ9w
-         WOTqbCuK3cg5rdvrv4jX+4ZLFwzCf885Hzm3KIKZ+FSu4hFxnwYUZKF4AhEX3WuNGYGi
-         B9fNKD2TewZ6P0xuaU27MyR9kFPIWLcrg3MPNw7VzB6nYujuul9CUxuStGL4HPye5Qyg
-         Oyey+4wx3U+7mg6Z6uJt2QVQk9sQignYnlIm6oRj2FlKWQDLZnDQcjfhu9paKY9fcOCl
-         S51aam6o5cWAoj/uhW3JXKl1kIchUNPrCt/Ty8FtvRJMR4Q4lY/c+lerq8a01SOiwUAk
-         qhqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFHXSsm0iXGXLpNQ7ZkV//KGkpoKpbVq1Fius/xwM9n3gIuu6U/RHT0/zEUTXapZyl1AaqvF42aqgoydlTs81gnKg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uGwELrUyyJ40cWiyWQLBMto968miDdSx2eiKJf0G4Gcu3uc9kbH
-	6Ssjaqqyyw9pCEr4A369gbLCpw0CRcY4OoJM8TeZPMP7g3WhJNdIWbIQDy0v1rK1q6g=
-X-Gm-Gg: AZFdTZfZ8bf9U/92qcaOhR/ReQIdcOatUvMyz7CmDN4yq+mJnlpLFcuuWX8t0WGOE+n
-	HhwLSWbQB+SRF9+IxcL7SG65jfUuEZ9vd5MyjQ8CAFnQEza3fPYwKs17vUCkwBz9DheaXs1xWMb
-	Ue7Fye025ln3W6OYk6BDTKa7ixFq+Wa0NWgNN3Hk1XvYN9JspsP4bi9E856yH3UjSurH5ZFgMce
-	RdM0MQIC/4PXMURPbrlBgwTQQkvoqB+IepJcXPpPNJ1qG64d7/D9pzh8uxlpm6H7p2L2JHONQDI
-	OZPBsKH34B/YVx0XWMxQX9s3L9YR9cJxDpfTilZqYOjZcMqCjt+sBvU8bk1xJoH+MqcV+vtZov2
-	5m+En4/jOwxxjMtHE/RdCAOK4F2OFLufsLyq8hjZFMMsNqtNW/d4+qAFYz1tgsnAz5nWfLDukPr
-	Cv3+lJglGbTWQo5HLE5KgXQ5DGMvXYgVxD3Zd3hgT9Ail5XOEFProMgNYCoFDYqEpt6k/l4fBYN
-	PKp9ZeH41STV8ru55ITqKImtE9Kn9KR0kVjPYVHsLMYFB7Lle6Bi4zVIkJ5N4yo7qqNz3r2FpM7
-	qZdXOVEFsJh54q7cBP2byT8cCUTmcGNKlgXHf6P8yxUMfu4kUDFHm2fRSQQghlMi1m/WQ4H0m6F
-	eUjSA58B3mOQoXxmp1W3i1kQpPhkW+HTEqMy8b2w=
-X-Received: by 2002:a05:6000:604:b0:4bf:2f91:dc71 with SMTP id ffacd0b85a97d-4ea7d992cb5mr5638777f8f.42.1797444376175;
-        Wed, 16 Dec 2026 10:06:16 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:5e11:811e:ed6a:deef? ([2001:8b0:aba:5f3c:5e11:811e:ed6a:deef])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm6720798f8f.0.2026.12.16.10.06.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:06:15 -0800 (PST)
-Message-ID: <77c198f85bc7c708ce831e3c19ce0ba308f3a8e2.camel@linuxfoundation.org>
-Subject: Re: [OE-core] [PATCH] multilib.bbclass: Check COMPATIBLE_HOST and
- abort early
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: mark.hatle@amd.com, openembedded-core@lists.openembedded.org
-Date: Wed, 16 Dec 2026 18:06:14 +0000
-In-Reply-To: <18F1CDE439CB176B.1002276@lists.openembedded.org>
-References: <20261115221401.758706-1-mark.hatle@amd.com>
-	 <18F1CDE439CB176B.1002276@lists.openembedded.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=qC7Ylg7d;
+ spf=none, err=permanent DNS error (domain: oak-lpgbuild13.wrs.com, ip: 205.220.166.238, mailfrom: prvs=681051a573=aparupud@oak-lpgbuild13.wrs.com)
+Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFmwoe3297678
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:50:27 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=STYAMQjgV
+	6/NtrOp8ET8y75eOW8M4dvRGF17fZq0kCI=; b=qC7Ylg7dmBidtZfXz5gkGBnH1
+	RQIF25f+UCocn+MXbZNObgU8m0G+2VJK61UPcziCq8GMiL6ILSC240wkHN4fl/w0
+	Mk2fyZhs8mTlHC4QhRyNQT2phZtUAci6QTM+4flgQnsKS7V2JAYGeCwEdwFCimif
+	ITWcxkWDQPsvqNJkqYDjOdfLbXhSaxY71dKo3eQITFNUyPcThOaY1IBn0+148ZPV
+	Ngv3j7aFifPejkFly6BG4j7xGidFpwS1xKhEQrEX4FpBnhUWrutdGRL8gcaYq2Lp
+	FORf/WAqJGl53RO25azRj/Be5g05xbE+29yn92WBLKWonDnkMEGDLNpgl0k2w==
+Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jh6nhnnxa-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:50:27 -0800 (PST)
+Received: from ala-exchng01.corp.ad.wrs.com (10.11.224.121) by
+ ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.1.2507.61; Wed, 16 Dec 2026 10:50:26 -0800
+Received: from oak-lpgbuild13.wrs.com (10.11.232.110) by
+ ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server id
+ 15.1.2507.61 via Frontend Transport; Wed, 16 Dec 2026 10:50:26 -0800
+Received: by oak-lpgbuild13.wrs.com (Postfix, from userid 1762445442)
+	id D9E564BC039E; Wed, 16 Dec 2026 18:50:26 +0000 (UTC)
+From: Abinav Parupudi <abinav.parupudi@windriver.com>
+To: <openembedded-core@lists.openembedded.org>
+CC: <Randy.MacLeod@windriver.com>, <sumanth.gavini@windriver.com>,
+        "Abinav
+ Parupudi" <abinav.parupudi@windriver.com>
+Subject: [PATCH] cdrtools-native: ignore alpha releases in the upstream version check
+Date: Wed, 16 Dec 2026 18:50:24 +0000
+Message-ID: <20261216185024.1754686-1-abinav.parupudi@windriver.com>
+X-Mailer: git-send-email 2.52.0
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3NCBTYWx0ZWRfX4PB+kbyJiDRv
+ dlBTIMozcAkZgI6MjXuWYK8gy+MWkdeX5IkUqkwWnOB9jJqyHinn1puWp0il6DlFpHgSR4I42FT
+ o7PrFjTPZQvFOYIksfauUwlNTy0OUUrkbv3tHRfmoJbPh2XVd7eY
+X-Authority-Analysis: v=2.4 cv=MqTHeGae c=1 sm=1 tr=0 ts=6b22dd73 cx=c_pps
+ a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
+ a=iKiJcTA2PjBS6x5JeXcw:22 a=t7CeM3EgAAAA:8 a=7LH3LDlmm6k38Nak-isA:9
+ a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-ORIG-GUID: azguPZ1bvGJ-gzb90xTSa1UcAuJQmCXf
+X-Proofpoint-GUID: azguPZ1bvGJ-gzb90xTSa1UcAuJQmCXf
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3NCBTYWx0ZWRfXx1LHmZEJ7RMy
+ cVuOCkRaxpNZz6cXYgCUgx1BgYUZuQsBDkYyk9aSvN+3b7RUd51g/YOXtIkPiaOdBpGuhHgEUP9
+ o81iJCyCNGf+dzvhZ6zCjhmPFPq5I/33NmQCs3kSSIjPbosRN1wFXTjEhpQ50n2Ueao63G9SzYN
+ doLt+Z/K0Oi2ExvLJ6AvEebx+XzIVJKrlOI5lxpT0L9tB9GndZdEUmTvz6xQCyjoChUOOM0oboN
+ G+xmc1pWnmH2Jy6fLXFD7NaysuwXIFAbegycIKiXe04VBADGClZJmVyk2paLkhDbBYDIQVrGdTI
+ 4KTmFQjYhcXK4DiYRRHy8fjfR7BzNsgqWEu3bci8BeeL/VYWkh/DbvUOQMenlzAxLh3w/G66Pmn
+ OCbgbpRwBhO/GFwbDrR8NpsoUqVxeAxcjg+qrRxPT2zTdfOnGHu/pgu5q2oRpTamMSUI+Gb2Fqi
+ Oa1q01yfzHrcgcLLL0w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 malwarescore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160074
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 18:06:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253114
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 18:50:29 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253115
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, 2026-12-16 at 18:01 +0000, Richard Purdie via openembedded-core wro=
-te:
-> On Sun, 2026-11-15 at 15:14 -0700, Mark Hatle via openembedded-core wrote=
-:
-> > The change duplicates the base.bbclass COMPATIBLE_HOST check in the
-> > multilib.bbclass, after doing a basic expansion to quickly exit if
-> > there is no reason to expand this recipe into a multilib.
-> >=20
-> > For a baremetal SDK toolchain, there is a configuration that contains
-> > 54 multilibs.=C2=A0 This causes a pathalogical case of multilib expansi=
-on.
-> >=20
-> > To attempt to prevent unnecessary multlib expansion, the baremetal
-> > distribution sets:
-> >=20
-> > =C2=A0 COMPATOS =3D ""
-> > =C2=A0 # Set the regex for target recipes only, follow TARGET_OS defaul=
-t
-> > =C2=A0 COMPATOS:class-target =3D ".*-linux${LIBCEXTENSION}${ABIEXTENSIO=
-N}"
-> > =C2=A0 COMPATIBLE_HOST ?=3D "${COMPATOS}"
-> >=20
-> > Parse time still was taking almost 18 minutes.=C2=A0 It was determined =
-that
-> > the system was still expanding most recipes and then deciding the
-> > multilib was not useful in that environment.
-> >=20
-> > With the change, we now detect the COMPATIBLE_HOST sooner in the
-> > multilib expansion and raise an exception if it should not be expanded.
-> >=20
-> > This lowers the parse time down to about 90 seconds for the same
-> > configuration.
-> >=20
-> > AI-Generated: Uses GitHub Copilot
-> > Signed-off-by: Mark Hatle <mark.hatle@amd.com>
-> > ---
-> > The Clause via Copilot helped me determine this case.=C2=A0 In my barem=
-etal
-> > SDK for microblaze, I have a configuration with 54 multilibs defined.
-> > This takes an exteremly long time (18 minutes or so) to parse before
-> > any building begins.=C2=A0 With this change, it drops down to about 90s=
-.
-> >=20
-> > I've looked at this change, and I understand clearly what it's doing
-> > and why, but I'm not really sure if it's right.=C2=A0 Also I'm not sure
-> > if there may be additional checks that should also be done at this
-> > point to help reduce the number of multilibs being processed when it
-> > is not necessary.=C2=A0 (i.e. SKIP_RECIPE or other reasons.)
->=20
-> I had a look at this and the patch isn't ideal in its current form. I
-> really don't like the duplicate data store and override change in
-> particular.
->=20
-> Looking at the code, DEFAULTTUNE is actually set at the end of the
-> function you're changing, so perhaps if you move this check to later in
-> the function, you can actually drop that entirely? I can't see that
-> causing much of a performance impact compared to your version it is is
-> *much* more maintainable.
->=20
-> Can you try than and see if it still gives the performance boost you're
-> seeing?
+The SourceForge files page for cdrtools mentions cdrtools-3.02a09, an
+alpha from 2017, in its download banner. The version check picks it up
+and reports it as the latest release, so AUH proposes an upgrade from
+3.01 to 3.02a09. The proposed upgrade fails to fetch, because the
+tarball lives under alpha/ and not in the path used by SRC_URI.
 
-Sorry, and one other followup/question.
+Upstream has stopped developing cdrtools. Its README says to use
+schilytools instead, and 3.02a09 is the last alpha. Restrict the version
+check to plain numeric versions so alpha releases are not reported.
 
-Could/should we just move the base.bbclass code to a
-bb.event.RecipePreFinalise handler instead of duplicating it? The one
-challenge there may be ensuring the multilib code comes first, then the
-base class check.
+Tested with devtool latest-version cdrtools-native:
+  before: Latest version: 3.02a09
+  after:  Latest version: 3.01
 
-Cheers,
+Signed-off-by: Abinav Parupudi <abinav.parupudi@windriver.com>
+---
+ meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Richard
-
+diff --git a/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb b/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
+index 231f5cdd28..d716c18968 100644
+--- a/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
++++ b/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
+@@ -20,6 +20,9 @@ SRC_URI = " \
+ 
+ SRC_URI[sha256sum] = "ed282eb6276c4154ce6a0b5dee0bdb81940d0cbbfc7d03f769c4735ef5f5860f"
+ 
++# Upstream is abandoned; ignore the 3.02a* alpha releases listed on SourceForge
++UPSTREAM_CHECK_REGEX = "cdrtools-(?P<pver>\d+(\.\d+)+)\.tar"
++
+ EXTRA_OEMAKE = "-e MAKEFLAGS= CPPOPTX='${CPPFLAGS}' COPTX='${CFLAGS}' C++OPTX='${CXXFLAGS}' LDOPTX='${LDFLAGS}' GMAKE_NOWARN='true'"
+ 
+ # Stop failures when 'cc' can't be found
