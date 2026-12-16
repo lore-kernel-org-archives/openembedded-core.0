@@ -1,195 +1,214 @@
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5974.1797407793801790870
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5834.1797406896074384834
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 23:56:33 -0800
+ Tue, 15 Dec 2026 23:41:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=CyRK5M7V;
- spf=pass (domain: gmail.com, ip: 209.85.219.51, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-923e1902276so12709986d6.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 15 Dec 2026 23:56:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797407793; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VF7x4i8GrCUFhbeUGtTGPvy6iTgIxA/TlsTvpTsQ0djfbcplLQjMLIA2JaD1m0fM0l
-         TyjcvJpEZdTmyLo38PJN6MCNQ2pg7Ta8emNKo76YDDbQHzVA6KZ5OxmopZYAEfy5KH0O
-         +s2n7OFwTPwYap/9nSwpMgsQKVgViiXrC1AFdcbKuhmSPCBVvYhjqREKQTdchQC4sYca
-         FR4b6URiogJgwDmmpS7vOtI6V7r39d4Aoa1rQBSD9KxrCKiJap5U1l2lzHHi50K22K9Y
-         iFix23pKBsMt7MN0hGwU3UksswHDGqQQiYBWHbn9ySiskzBQbkMofMtF5TLo8g9uYfi4
-         s7ww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=jR26DAWjHjLJn3JSBNShaySN8HYgt+zZK5rjxDA+uHE=;
-        fh=Cqale7vu/TdtlGG7LQ8LdWlkF0HVOB12/KPkht6xhJo=;
-        b=GHMmwUze05FpWmAJnvRmLOXSStpjLxtZhImxftkb3BCLFmYzugaP/GeMkhDs5c5S3j
-         FIzlHk2krgZDjULfNsl9N1qNBgJFYNfpjY/+pyWrx9auZeya1k9axnXILAFrLj9ZKn5C
-         cEz1v8aB+T4Mm9XFleQerBzsdXMZvdG+qxb3n8B1a2avlERMTuhkGjGp58fGwZZXA6P0
-         F+L2N6c85duXPGK7wUXYX2U7o+ChbzqaucVHMIrMfZ1+4gnm0dnh29aSORyNnZuok8hj
-         yjQbbJKtDfnbv4anubB2WipR+5Au4v1IIlzGKQ76c2Acu1IrvPuSOCQMGAJRMMcqJbf0
-         ruBg==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797407793; x=1798012593; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jR26DAWjHjLJn3JSBNShaySN8HYgt+zZK5rjxDA+uHE=;
-        b=CyRK5M7V9BOtZoHUj8+A/HQOKqYtnhCXp0GySnFhnQpBf2C0Jl9TCF7MRRwwYf6NUE
-         KRpFgmnj0qm7e4NGEdp382+WwRxyU6Y+4Mjo8nIba5/lf52v+4EqnQ8H4SRkIBCbmF/U
-         OJWbAudkzwipUYA15e6sWOiWYH0NTpIL2VM7RzmPpv/Asd8gqo66LMf9DKO8RnnAH3DC
-         4WwpbBue8UsjXf3H1xNrKTnjOTQpWcwkS3OCq3x0uhS2H8cMqS3HPgMR+6cNcFeCym0v
-         83A8QZ7MxJPz7FCescGVYMhq48ynvwzN6f34+DW5K8FVltZkgfFQM9LvBGEmAoWugNVm
-         dcrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407793; x=1798012593;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jR26DAWjHjLJn3JSBNShaySN8HYgt+zZK5rjxDA+uHE=;
-        b=tox6FOJFEZ9Dn0FmH88a6W9aa90gmV1URrukSOTSiV10ZLT4ZslnKUUpzcvls8Yhcx
-         JD/tk2AMYlgdi+ZSPICKKvGCInHUetH+gBNjkV3vXt/Y3JXtt2FzIj4djN8HAemGQvQz
-         e+v9HaN6YyE5RTEFPwXNviCg1l+eeJ5abTZkJMczpsZ5N4f8EFjh4ctupo3lHjK9lvxx
-         qZg8tqiggU7ojcpjbdeOE5RWU52x/DooZP3FylSQUvBZyG+q7jyD0VzmN/upOYYewvBD
-         KCKzgosBqMDAXeuEb1yOaqgaTxjPbmgitK+E5gSfOaiAWbdrzbOjqnMmoT6E/xAHP6ZB
-         Pekg==
-X-Forwarded-Encrypted: i=1; AL+hErFVOjasimrj66+JHYHTwhpHfe6of87nkAFpY/DFunX4BOK+8VK9/TDSSqmlzP2ORvmXsDGAviEynOhCZq2BiUvJFA==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uFfEvu/cl8wOCLqt+ezxJQiT0uYEEK8ywdmpem6GnK/ZnBlkd20
-	/kphDOgnSU3V2lZwhPxv01xE20mAthoIrnHroDVOy/4K2tjSf68UtITMHHSiQDwYtDTaD6Ikuqx
-	GGpAo/rZLzwa8qLZOq0cy5YiLFacXDcg=
-X-Gm-Gg: AZFdTZeicDATLbzqAdNrI4VHT4+Q/c+d8cmGVW50N7+aIaE5xlw+PQHQ0TbuSl8Bky5
-	SDyfPUhe7SSCtgNVDlzsKdD/fubh150D6HnNa4s1vCAiflKiOY+SZ3G7SZV5+IsdEJ61Lke2kxo
-	aJhXAoeyf3lFaMcpMV/IZ7DvSvctuzDSuz6sIEi8ZeuYS/ugONqV9iJRc7ZtYnzgxLLUJhdL2ka
-	6KZGJ92x00a6+A9tQWXntxFQqMMvG0Q2NPyV2k2PdO5D4A60F+FbT0eYhaRe32MK1l+D5MFd2hW
-	xsCu2N9CrEXYQ9vbxAhfbQ9TRCsKKyH0JcpCeGfsw2Xwi/jL6yzkQvy4ZvjCFgiRIfhxMKeuZPo
-	6CI9rtTw6HCOrtpbwR530LmROSvri/SYayMyIrRb9hAFI0c3VfqcA5hdfAa/8lz5nXJB5nBeSVk
-	4zjKV/TD8Ir2YiYbmU
-X-Received: by 2002:a05:6214:21e5:b0:924:3318:107f with SMTP id
- 6a1803df08f44-924358b232emr36952736d6.24.1797407792756; Tue, 15 Dec 2026
- 23:56:32 -0800 (PST)
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=jmcgGSbs;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qti.qualcomm.com, ip: 205.220.180.131, mailfrom: bkosuri@qti.qualcomm.com)
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG5rNC8105849
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 07:17:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=8U6tuE4ApCuxJVEx8TpNyJlesqn8fmh6X3v
+	N2JF8CtE=; b=jmcgGSbsOB/z6sNIlVGjkAOhrR/fmMCEQ1Uqqv6PiVZzYNs7xYw
+	1M+agpPwgjtKwhfMfo46t3If1GM5NdQBLhL0dRYcG93WqYZpPaZsLBOf2toiATUG
+	viwVmB0rQj8Ylu9ZKqP24jAuNFQwXpFBNAywoEkN9kR8wAzfrGID5qgFFCBlsX4O
+	8DrrjCI+Z7vNNp9Xc7pOQKFVUnxQpAq4+Me8L0BKbQn0/OsiP/isAyUyeki1+MZZ
+	LErBGCXtiq9zPmHlYg16hu5A7/r/qW7DwhjJiLMyKHgs9N9yD2RkUVwZPOap8dan
+	qvHD1ycX2gyXuEBv4WKhQTtgWDaFV41qQjg==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkmw1ra7b-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 07:17:39 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7HaRp368500;
+	Wed, 16 Dec 2026 07:17:36 GMT
+Received: from hu-bkosuri-hyd.qualcomm.com (hu-bkosuri-hyd.qualcomm.com [10.147.255.80])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTP id 6BG7HZW4368494;
+	Wed, 16 Dec 2026 07:17:36 +0000 (GMT)
+From: Bala Sai Kosuri <bkosuri@qti.qualcomm.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Bala Sai Kosuri <bkosuri@qti.qualcomm.com>
+Subject: [PATCH] gobject-introspection: add nativesdk support
+Date: Wed, 16 Dec 2026 12:47:35 +0530
+Message-Id: <20261216071735.90164-1-bkosuri@qti.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
-References: <mttnh5heo7umbsbryljyyojom6r5ckpeeudzgeozrzf26mjw6l@ytviq4wovxpg>
- <CANNYZj9=pAeEqnOf6PatezPo9qrJx0iiN8hjyUeWCL_hkNFNPQ@mail.gmail.com>
- <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
- <CANNYZj_Y7hX-t3K+pY7ReM3KvohDXBGw_=9XnyVScJXJ1Htv+w@mail.gmail.com>
- <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
- <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com>
- <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
- <CANNYZj8qgZDqbpA6v9DETZUDX8K9ZbPboxoar-BF8NSuDkjh3w@mail.gmail.com>
- <usvy6eeaehhimagavbpvexhuiokg4hyykmkm6yanvk2fwffhbn@zlie7tx5nanz>
- <CANNYZj8=PBYnfKtp8a07nDsnpyzB3d8ntEnhqfZ++mGtLbNk5g@mail.gmail.com> <dqw4qqiofgtorzaczgr6sftiiuzrr5tuid46rmdidna46bntac@l5eawrc3wdrl>
-In-Reply-To: <dqw4qqiofgtorzaczgr6sftiiuzrr5tuid46rmdidna46bntac@l5eawrc3wdrl>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Wed, 16 Dec 2026 08:56:21 +0100
-X-Gm-Features: Aa3M54pLrllcuMMzXHdJRJ6BFbgVL8cXNO7dDAwThDOm6n29RhF77sCgqaDYR_o
-Message-ID: <CANNYZj_n2S5Nmv1FujpkVVA-j3K87HRBKSpFPQE8skChAEqcNQ@mail.gmail.com>
-Subject: Re: [yocto] [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
- support v1 Cargo.lock format
-To: Marco Felsch <m.felsch@pengutronix.de>
-Cc: peter.kjellerstedt@axis.com, paul@pbarker.dev, 
-	antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, 
-	openembedded-core@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="00000000000000fc4c0662bb9d55"
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfXycF1ZX9lWe4x
+ zxsUlh41JjNafSq3UGfjL/NtomJdwvqRQWe/djzmzjMIUhvSBeaIgNEWwz1eRgIX9PSTDQ0AT3d
+ ZIyMx5sspLyb5Pt6wJUMKd/tNkMIwdGdKtZfmX4WMKIUlT7P7bpBHs1trJeBSu7JDM9z/Q6dtRP
+ osVWSLDsf528S30w/SKt7kUHaQDwT9BjsY7QX3fIuYWDv3AvSwd3XiqlFiks12rWKHxOgK3q4vL
+ 33otL6I6KixVkKhpXqm1ow8n4+FzRgw8zB61JVVUOAJDyb3674arq88mT6c4QI8zb7cLB1LIRfu
+ 0/jlB+Tyz7c28BvBc1yklhvAP/S4WG1nVdLYpKP7if/e5KC+YS5v+Eh8JiJSjZBhTMy4+m4JZCl
+ x/1SAN+CAHf6dg2KWK/Z2g7UhaEl+4eQRDCKBEBdYR/eDicbdDZL2+DQku94M1ssrp+3fIjreT4
+ svIYgGIB818zS22ZO7w==
+X-Proofpoint-ORIG-GUID: elVgxPwHiYXnGiPDcE95lDjzzNs-wyvw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyOCBTYWx0ZWRfX9jqrJOs2AXM7
+ d0dScegE0Uf6Q5Iz77/5c9croGuTF3lJREdEaRT4Hds1OTBMDOKVXGsyeEpViJjVAxH7shorWZi
+ I6YEVRp9ls0XLJnkwvzjREITBkRVQwE=
+X-Proofpoint-GUID: elVgxPwHiYXnGiPDcE95lDjzzNs-wyvw
+X-Authority-Analysis: v=2.4 cv=LpcHWXdc c=1 sm=1 tr=0 ts=6b223b13 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8 a=FajUYo0WEMYg2m-N5sQA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 lowpriorityscore=0 clxscore=1011 malwarescore=0
+ phishscore=0 impostorscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160028
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 07:56:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253065
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 08:21:50 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253066
+Content-Type: text/plain; charset="utf-8"
 
---00000000000000fc4c0662bb9d55
-Content-Type: text/plain; charset="UTF-8"
+External SDK builds that generate GIR and typelib data need
+g-ir-scanner and the related scanner support in the SDK host sysroot.
+The existing recipe only provides native and target variants, so SDKs
+cannot include those host-side tools.
 
-On Wed, 16 Dec 2026 at 00:14, Marco Felsch <m.felsch@pengutronix.de> wrote:
+Add a nativesdk variant, disable its own introspection data generation
+to avoid a circular dependency, and install SDK wrappers matching the
+existing target cross-introspection flow. The wrappers run target helper
+binaries through qemu and prefer the SDK target objdump when resolving
+shared library dependencies.
 
->
-> > If they do then we can reconsider. In normal, intended usage of the
-> > update-crates class and task (building a supported, maintained rust
-> > application) v1 lockfiles should never happen.
->
-> So you root for: "OK, now we're aware of this corner-case bug. Yes this
-> patch fixes it but we don't need it till $someone else stumbles across
-> the same issue again"
->
+Tested with a qcom-multimedia-proprietary-image SDK build.
 
-Look, if someone needs handling of v1 lockfiles, then either they're doing
-something dubious at best, or something entirely wrong. Then we should
-figure out a better way to do what they're doing, instead of supporting a
-less than ideal way of doing things.
+AI-Generated: Uses Codex
+Signed-off-by: Bala Sai Kosuri <bkosuri@qti.qualcomm.com>
+---
+ .../gobject-introspection_1.86.0.bb           | 71 ++++++++++++++++++-
+ 1 file changed, 69 insertions(+), 2 deletions(-)
 
-It's also very likely that no one will actually need or use v1 support at
-all, in which case it's dead code that is never exercised. Oe-core has a
-policy: anything in it should be broadly used and broadly useful as a
-foundational piece of embedded stack, and we're constantly trying to clean
-things up in it to avoid boundless growth. Oe-core maintainers are very
-few, stretched very thin (or absent altogether for a lot of code and
-recipes). This clean-up is hard, because it's hard to tell if someone's
-build will break, and they'll come complaining. So where I can prevent
-adding code that is not going to be used, I will.
+diff --git a/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb b/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb
+index 5e6eceeb06..da8171a822 100644
+--- a/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb
++++ b/meta/recipes-gnome/gobject-introspection/gobject-introspection_1.86.0.bb
+@@ -25,6 +25,7 @@ MULTILIB_SCRIPTS = "${PN}-tools:${bindir}/g-ir-annotation-tool ${PN}-tools:${bin
+ 
+ DEPENDS += " libffi zlib flex-native bison-native"
+ DEPENDS:append:class-native = " glib-2.0"
++DEPENDS:append:class-nativesdk = " glib-2.0"
+ DEPENDS:append:class-target = " glib-2.0-initial"
+ 
+ # target build needs qemu to run temporary introspection binaries created
+@@ -40,6 +41,7 @@ PACKAGECONFIG ?= ""
+ PACKAGECONFIG[doctool] = "-Ddoctool=enabled,-Ddoctool=disabled,python3-mako,"
+ 
+ EXTRA_OEMESON = "-Dtests=false -Dcairo=disabled"
++EXTRA_OEMESON:append:class-nativesdk = " -Dbuild_introspection_data=false"
+ 
+ # Configure target build to use native tools of itself and to use a qemu wrapper
+ # and optionally to generate introspection data
+@@ -59,6 +61,12 @@ do_configure:prepend:class-native() {
+         sed -i -e '1s,#!.*,#!${USRBINPATH}/env python3,' ${S}/tools/g-ir-tool-template.in
+ }
+ 
++do_configure:prepend:class-nativesdk() {
++        # Tweak the nativesdk python scripts so they continue to work after
++        # the SDK is relocated.
++        sed -i -e '1s,#!.*,#!${USRBINPATH}/env python3,' ${S}/tools/g-ir-tool-template.in
++}
++
+ do_configure:prepend:class-target() {
+         # Write out a qemu wrapper that will be given to gi-scanner so that it
+         # can run target helper binaries through that.
+@@ -134,6 +142,63 @@ do_install:append:class-target() {
+         install ${B}/g-ir-scanner-lddwrapper ${D}${bindir}/
+ }
+ 
++do_install:append:class-nativesdk() {
++        install -d ${D}${bindir}/
++
++        cat > ${D}${bindir}/g-ir-scanner-lddwrapper << 'EOF'
++#!/bin/sh
++if [ -n "$TARGET_PREFIX" ] && command -v "$TARGET_PREFIX"objdump >/dev/null 2>&1; then
++    exec "$TARGET_PREFIX"objdump -p "$@"
++fi
++exec $OBJDUMP -p "$@"
++EOF
++        chmod +x ${D}${bindir}/g-ir-scanner-lddwrapper
++
++        cat > ${D}${bindir}/g-ir-scanner-qemuwrapper << 'EOF'
++#!/bin/sh
++export GIO_MODULE_DIR=${SDKTARGETSYSROOT}/usr/${OECORE_BASELIB}/gio/modules-dummy
++qemu_arch=$OECORE_TARGET_ARCH
++case "$qemu_arch" in
++    i?86) qemu_arch=i386 ;;
++    powerpc) qemu_arch=ppc ;;
++    powerpc64) qemu_arch=ppc64 ;;
++    powerpc64le) qemu_arch=ppc64le ;;
++esac
++qemuwrapper=$OECORE_NATIVE_SYSROOT/usr/bin/crossscripts/qemuwrapper
++if [ -x "$qemuwrapper" ]; then
++    exec "$qemuwrapper" \
++        -L ${SDKTARGETSYSROOT} \
++        -E LD_LIBRARY_PATH="${GIR_EXTRA_LIBS_PATH}:${SDKTARGETSYSROOT}/usr/${OECORE_BASELIB}:${SDKTARGETSYSROOT}/${OECORE_BASELIB}" \
++        "$@"
++fi
++exec "$OECORE_NATIVE_SYSROOT/usr/bin/qemu-$qemu_arch" \
++    -L ${SDKTARGETSYSROOT} \
++    -E LD_LIBRARY_PATH="${GIR_EXTRA_LIBS_PATH}:${SDKTARGETSYSROOT}/usr/${OECORE_BASELIB}:${SDKTARGETSYSROOT}/${OECORE_BASELIB}" \
++    "$@"
++EOF
++        chmod +x ${D}${bindir}/g-ir-scanner-qemuwrapper
++
++        cat > ${D}${bindir}/g-ir-scanner-wrapper << 'EOF'
++#!/bin/sh
++export GI_SCANNER_DISABLE_CACHE=1
++exec g-ir-scanner \
++    --lib-dirs-envvar=GIR_EXTRA_LIBS_PATH \
++    --use-binary-wrapper=${OECORE_NATIVE_SYSROOT}/usr/bin/g-ir-scanner-qemuwrapper \
++    --use-ldd-wrapper=${OECORE_NATIVE_SYSROOT}/usr/bin/g-ir-scanner-lddwrapper \
++    --add-include-path=${SDKTARGETSYSROOT}/usr/share/gir-1.0 \
++    --add-include-path=${SDKTARGETSYSROOT}/usr/${OECORE_BASELIB}/gir-1.0 \
++    "$@"
++EOF
++        chmod +x ${D}${bindir}/g-ir-scanner-wrapper
++
++        cat > ${D}${bindir}/g-ir-compiler-wrapper << 'EOF'
++#!/bin/sh
++exec ${OECORE_NATIVE_SYSROOT}/usr/bin/g-ir-scanner-qemuwrapper \
++    ${SDKTARGETSYSROOT}/usr/bin/g-ir-compiler "$@"
++EOF
++        chmod +x ${D}${bindir}/g-ir-compiler-wrapper
++}
++
+ # we need target versions of introspection tools in sysroot so that they can be run via qemu
+ # when building introspection files in other packages
+ SYSROOT_DIRS:append:class-target = " ${bindir}"
+@@ -160,7 +225,7 @@ gi_ldsoconf_sysroot_preprocess () {
+ }
+ 
+ # Remove wrapper files from the package, only used for cross-compiling
+-PACKAGE_PREPROCESS_FUNCS += "gi_package_preprocess"
++PACKAGE_PREPROCESS_FUNCS:append:class-target = " gi_package_preprocess"
+ gi_package_preprocess() {
+ 	rm -f ${PKGD}${bindir}/g-ir-scanner-qemuwrapper
+ 	rm -f ${PKGD}${bindir}/g-ir-scanner-wrapper
+@@ -179,6 +244,8 @@ FILES:${PN}-tools = "\
+     ${libdir}/gobject-introspection/giscanner \
+ "
+ 
++RDEPENDS:${PN}-tools:append:class-nativesdk = " nativesdk-qemu"
++
+ # .typelib files are needed at runtime and so they go to the main package
+ FILES:${PN}:append = " ${libdir}/girepository-*/*.typelib"
+ 
+@@ -210,4 +277,4 @@ RDEPENDS:${PN}-tools = "\
+     python3-xml \
+ "
+ 
+-BBCLASSEXTEND = "native"
++BBCLASSEXTEND = "native nativesdk"
+-- 
+2.34.1
 
-However, I will drop it in the next version, which introduces the
-> cargo-build-std.bbclass since this is and always was my main focus with
-> this patchset.
->
-
-I feel that you need to reverse the order of doing things. Start with
-describing what you are using this build-std for. What does it achieve? Why
-is it unstable upstream? Will the community benefit from it? Do you have
-prototype code for it that we can look at? You've been very cagey about the
-ultimate use case, as if it's some kind of pengutronix special secret
-sauce, and I don't particularly like that.
-
-After this description/proposal, present the core code that will fulfil the
-use case. And only then present the supporting pieces. So far the order has
-been the opposite, and that creates unneeded review friction.
-
-Alex
-
---00000000000000fc4c0662bb9d55
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr">On Wed, 16 Dec 2026 at 00:14, Marco Felsc=
-h &lt;<a href=3D"mailto:m.felsch@pengutronix.de">m.felsch@pengutronix.de</a=
->&gt; wrote:</div><div class=3D"gmail_quote gmail_quote_container"><blockqu=
-ote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px=
- solid rgb(204,204,204);padding-left:1ex"><br>
-&gt; If they do then we can reconsider. In normal, intended usage of the<br=
->
-&gt; update-crates class and task (building a supported, maintained rust<br=
->
-&gt; application) v1 lockfiles should never happen.<br>
-<br>
-So you root for: &quot;OK, now we&#39;re aware of this corner-case bug. Yes=
- this<br>
-patch fixes it but we don&#39;t need it till $someone else stumbles across<=
-br>
-the same issue again&quot;<br></blockquote><div><br></div><div>Look, if som=
-eone needs handling of v1 lockfiles, then either they&#39;re doing somethin=
-g dubious at best, or something entirely wrong. Then we should figure out a=
- better way to do what they&#39;re doing, instead of supporting a less than=
- ideal way of doing things.</div><div><br></div><div>It&#39;s also very lik=
-ely that no one will actually need or use v1 support at all, in which case =
-it&#39;s dead code that is never exercised. Oe-core has a policy: anything =
-in it should be broadly used and broadly useful as a foundational piece of =
-embedded stack, and we&#39;re constantly trying to clean things up in it to=
- avoid boundless growth. Oe-core maintainers are very few, stretched very t=
-hin (or absent altogether for a lot of code and recipes). This clean-up is =
-hard, because it&#39;s hard to tell if someone&#39;s build will break, and =
-they&#39;ll come complaining. So where I can prevent adding code that is no=
-t going to be used, I will.</div><div><br></div><blockquote class=3D"gmail_=
-quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,=
-204);padding-left:1ex">However, I will drop it in the next version, which i=
-ntroduces the<br>
-cargo-build-std.bbclass since this is and always was my main focus with<br>
-this patchset.<br></blockquote><br></div><div class=3D"gmail_quote gmail_qu=
-ote_container">I feel that you need to reverse the order of doing things. S=
-tart with describing what you are using this build-std for. What does it ac=
-hieve? Why is it unstable upstream? Will the community benefit from it? Do =
-you have prototype code for it that we can look at? You&#39;ve been very ca=
-gey about the ultimate use case, as if it&#39;s some kind of pengutronix sp=
-ecial secret sauce, and I don&#39;t particularly like that.</div><div class=
-=3D"gmail_quote gmail_quote_container"><br></div><div class=3D"gmail_quote =
-gmail_quote_container">After this description/proposal, present the core co=
-de that will fulfil the use case. And only then present the supporting piec=
-es. So far the order has been the opposite, and that creates unneeded revie=
-w friction.</div><div class=3D"gmail_quote gmail_quote_container"><br></div=
-><div class=3D"gmail_quote gmail_quote_container">Alex</div></div>
-
---00000000000000fc4c0662bb9d55--
