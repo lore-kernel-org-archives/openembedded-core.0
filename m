@@ -1,108 +1,230 @@
-Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3396.1797447028191935854
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3504.1797447365442205654
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 10:50:28 -0800
+ Wed, 16 Dec 2026 10:56:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=qC7Ylg7d;
- spf=none, err=permanent DNS error (domain: oak-lpgbuild13.wrs.com, ip: 205.220.166.238, mailfrom: prvs=681051a573=aparupud@oak-lpgbuild13.wrs.com)
-Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFmwoe3297678
-	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:50:27 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=STYAMQjgV
-	6/NtrOp8ET8y75eOW8M4dvRGF17fZq0kCI=; b=qC7Ylg7dmBidtZfXz5gkGBnH1
-	RQIF25f+UCocn+MXbZNObgU8m0G+2VJK61UPcziCq8GMiL6ILSC240wkHN4fl/w0
-	Mk2fyZhs8mTlHC4QhRyNQT2phZtUAci6QTM+4flgQnsKS7V2JAYGeCwEdwFCimif
-	ITWcxkWDQPsvqNJkqYDjOdfLbXhSaxY71dKo3eQITFNUyPcThOaY1IBn0+148ZPV
-	Ngv3j7aFifPejkFly6BG4j7xGidFpwS1xKhEQrEX4FpBnhUWrutdGRL8gcaYq2Lp
-	FORf/WAqJGl53RO25azRj/Be5g05xbE+29yn92WBLKWonDnkMEGDLNpgl0k2w==
-Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jh6nhnnxa-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:50:27 -0800 (PST)
-Received: from ala-exchng01.corp.ad.wrs.com (10.11.224.121) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.1.2507.61; Wed, 16 Dec 2026 10:50:26 -0800
-Received: from oak-lpgbuild13.wrs.com (10.11.232.110) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server id
- 15.1.2507.61 via Frontend Transport; Wed, 16 Dec 2026 10:50:26 -0800
-Received: by oak-lpgbuild13.wrs.com (Postfix, from userid 1762445442)
-	id D9E564BC039E; Wed, 16 Dec 2026 18:50:26 +0000 (UTC)
-From: Abinav Parupudi <abinav.parupudi@windriver.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: <Randy.MacLeod@windriver.com>, <sumanth.gavini@windriver.com>,
-        "Abinav
- Parupudi" <abinav.parupudi@windriver.com>
-Subject: [PATCH] cdrtools-native: ignore alpha releases in the upstream version check
-Date: Wed, 16 Dec 2026 18:50:24 +0000
-Message-ID: <20261216185024.1754686-1-abinav.parupudi@windriver.com>
-X-Mailer: git-send-email 2.52.0
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Wb7TtpPx;
+ spf=pass (domain: gmail.com, ip: 209.85.219.54, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9244388f85cso4334386d6.3
+        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:56:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797447364; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fjkJk3+Uw91wYmxZZtt2dDPlIa9blvodZsubIhU/EG3FeY9lXblik/Lc4zZ1oLHeqz
+         m1usYq/F3bW1DIW/aIOpg6n07KM9bjVc9Y70w/lVdJm4Fs4QsOGxmjGPh3xBUaAZtBJs
+         6M8J0aZmsoDDs60KdcxS9XXoq2jOlKC8MYjUycRNBrwy/mNAmaB7lJoNZGZUadDAMqAb
+         GHpsXpU7Ud91QBQ8UlJamIG9xWx2cUChqtaDpFzNl+oKDKGyfxKpUuaMg+LLhchicT+L
+         RqCWqD8CxYJNS58ZcWCq2jV26G6+k8gg8EVWAnVMeW6lqcjmEYHwkTBxrZ/J9D6X0vA6
+         3BDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=DYk9tVgEtpeOL4fMifhPr4gb6XcudYvfEw8HFcmD+To=;
+        fh=72SP/MtDYwOLJUBx5csHVWl1o3UDcDBPt/jLmflBm04=;
+        b=o4dANfSRUO9g5j+95OibQjyPlRFyimle4DZDaoX7eBFdKEmWcp02T2Z4aWdOVKwTcK
+         F72iJJcImYq1nqrcpYik0BmYry9OzWNmrBiozwVAe/5/HJ2P0T8bQMFGDMxuW6kh9KA2
+         tIB0a4XZmSWXCOaWDtLKlhqJ/MpI/rcYNdgBUIRUdvPPtEsFvq/b+dF3qn4IFk20w9mi
+         imwMOoYkTX/GM7o0PB8phZXSeqS1kHrVO2VsLKob7WMnj5FYio1lLfvZt79DDEf4fmew
+         KFqU5YZjbe1HgB/WE7eAJCv9dOKVGTpxs92c2muVKvyaEECkRpj52xDkYJ0xoofYS+Hi
+         xCGQ==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797447364; x=1798052164; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DYk9tVgEtpeOL4fMifhPr4gb6XcudYvfEw8HFcmD+To=;
+        b=Wb7TtpPxoOY63PLTK71MoMKhXZpg3oGBdJ0X4xQXyKLeGqwUaOWS2c1f+pxdgsHG7l
+         mI+SONHhJ+NwzXzNWihM/+0bJaP8KXtu7noNGpclalMP6D1KkYHVB9/emzxLKKe95+MQ
+         rw54qaaqx+W396ylJgG/tWI8rnZW7l3sHwJvXjGGOm+n0oGFc/PfmcCZTfiei1ou1N/8
+         wXw76ETZm0pKhEUN96ObcnjeK0aI+Am4fo7JBETa3aPI0jWssrIL/j6gkW1Pnle/5un2
+         aOTuVUhgnQ9eBulO/0R1IjGgnAoneoqxxvq6hnjUJJNa1Biu5yRTSu38DEdSpSU/airF
+         iN0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797447364; x=1798052164;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=DYk9tVgEtpeOL4fMifhPr4gb6XcudYvfEw8HFcmD+To=;
+        b=WH9iXcmkCUL3qomHqG0PZiJUpoOCt15zockBMhTapuxjri/4yW8ogejLlAKyRLhghE
+         GSq0MsXbPS/PwIiH/B61VV+Bc+9z6aomzjQBBV6RAJusY0Wxx7Zwv6YtIZnU/Q1Ge9fX
+         3JDkRhwbuZIsXYAXZlMicivuAuwNYRMOQxRiv36SsKyK437LIyqv/R45lJ91IQDjPFDx
+         HLtLCDStOYY5FTzRBGbthDPeVRMzC2g3ra8QnCEiDQ6+NW7+O7GnhFwQr3iDO6vlImYs
+         GvGvffh3zjycW9jPQMdX+K//9WkMkCRf5xksJw0oUw1QE5EGESHX6ad01SAlOq5rt6YH
+         UeFw==
+X-Gm-Message-State: AB4q+uG3HJFE763vvJM5SQPvVqQ5epO7CYW6LjLDfu2gwZriH1apNqND
+	jCG4goKTuM70y0+GHa41Rn/bWzKJj8mTbUm/9C947v1xSc4feHi0SZmBG86HBmpb+30GPhwY3/Y
+	hHt4+q37/Y8DR17jqBrkRlOnL4Ywv655U5g==
+X-Gm-Gg: AZFdTZd4udW3iqfZd5rlRNTnBclbFQKqidcQeCMXPGwtSKDxcq3CtSdyRIgURTeSi3M
+	ZkY/8I2y4o6K7MZSzmoPy9XjXXyJWkPvfckQecaOiTrbLyrHyU+0WloTUgIpjpw+/MOX2QTBzqL
+	HoUlFj9P/rQQ6dEA1/i2RE26Rd20XumAkC9bmRQHorOcikVRp13DvdaGWFKncGuFhrsO88T7P9T
+	z0FIOwHRXPjr/lMCAnPJSb/F9pqQuG7zgrbeFRxfpwDz8zYebZZ6/8VIk3euj0kzyvnSZV6gYY/
+	uHdAAx1TqNOViBGMjqpChmX93vDJdlnibKtR9rAeJbW7aVtY3a002MRccr5XJUbuzoox2ooMxqQ
+	sOiu6IzzTupDi9Sb1or+NnQrTobT0AhCX3PfcHiECycTXNjVgG4cJHErUBNV0A6bVKByznS24Gb
+	DHp7EUufRJbH0yOsow
+X-Received: by 2002:a05:6214:4689:b0:924:3f41:e319 with SMTP id
+ 6a1803df08f44-9243f41e4ebmr33695906d6.57.1797447364252; Wed, 16 Dec 2026
+ 10:56:04 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA3NCBTYWx0ZWRfX4PB+kbyJiDRv
- dlBTIMozcAkZgI6MjXuWYK8gy+MWkdeX5IkUqkwWnOB9jJqyHinn1puWp0il6DlFpHgSR4I42FT
- o7PrFjTPZQvFOYIksfauUwlNTy0OUUrkbv3tHRfmoJbPh2XVd7eY
-X-Authority-Analysis: v=2.4 cv=MqTHeGae c=1 sm=1 tr=0 ts=6b22dd73 cx=c_pps
- a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
- a=iKiJcTA2PjBS6x5JeXcw:22 a=t7CeM3EgAAAA:8 a=7LH3LDlmm6k38Nak-isA:9
- a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-ORIG-GUID: azguPZ1bvGJ-gzb90xTSa1UcAuJQmCXf
-X-Proofpoint-GUID: azguPZ1bvGJ-gzb90xTSa1UcAuJQmCXf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA3NCBTYWx0ZWRfXx1LHmZEJ7RMy
- cVuOCkRaxpNZz6cXYgCUgx1BgYUZuQsBDkYyk9aSvN+3b7RUd51g/YOXtIkPiaOdBpGuhHgEUP9
- o81iJCyCNGf+dzvhZ6zCjhmPFPq5I/33NmQCs3kSSIjPbosRN1wFXTjEhpQ50n2Ueao63G9SzYN
- doLt+Z/K0Oi2ExvLJ6AvEebx+XzIVJKrlOI5lxpT0L9tB9GndZdEUmTvz6xQCyjoChUOOM0oboN
- G+xmc1pWnmH2Jy6fLXFD7NaysuwXIFAbegycIKiXe04VBADGClZJmVyk2paLkhDbBYDIQVrGdTI
- 4KTmFQjYhcXK4DiYRRHy8fjfR7BzNsgqWEu3bci8BeeL/VYWkh/DbvUOQMenlzAxLh3w/G66Pmn
- OCbgbpRwBhO/GFwbDrR8NpsoUqVxeAxcjg+qrRxPT2zTdfOnGHu/pgu5q2oRpTamMSUI+Gb2Fqi
- Oa1q01yfzHrcgcLLL0w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 suspectscore=0 bulkscore=0 impostorscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160074
+References: <20261216185024.1754686-1-abinav.parupudi@windriver.com>
+In-Reply-To: <20261216185024.1754686-1-abinav.parupudi@windriver.com>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Wed, 16 Dec 2026 19:55:52 +0100
+X-Gm-Features: Aa3M54of5g9W_NCItUb4Wa8eTqMqVI3wOcuazImgyMLsJOMWXZHet97lNCIfbck
+Message-ID: <CANNYZj9d1srj7PKh5tXEzf8vdXRhSxhoirF6KOL2W+UBMyDZMg@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH] cdrtools-native: ignore alpha releases in the
+ upstream version check
+To: Abinav.Parupudi@windriver.com
+Cc: openembedded-core@lists.openembedded.org, Randy.MacLeod@windriver.com, 
+	sumanth.gavini@windriver.com
+Content-Type: multipart/alternative; boundary="000000000000a619370662c4d316"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 18:50:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253115
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 18:56:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253116
 
-The SourceForge files page for cdrtools mentions cdrtools-3.02a09, an
-alpha from 2017, in its download banner. The version check picks it up
-and reports it as the latest release, so AUH proposes an upgrade from
-3.01 to 3.02a09. The proposed upgrade fails to fetch, because the
-tarball lives under alpha/ and not in the path used by SRC_URI.
+--000000000000a619370662c4d316
+Content-Type: text/plain; charset="UTF-8"
 
-Upstream has stopped developing cdrtools. Its README says to use
-schilytools instead, and 3.02a09 is the last alpha. Restrict the version
-check to plain numeric versions so alpha releases are not reported.
+Thanks, the patch is fine, but we should also consider what to do with the
+recipe in general. I think Ross planned to replace it with cdrkit (e.g.
+Debian fork which I think is similarly not maintained anymore)? Or is there
+still valid use cases for this in 2026 at all?
 
-Tested with devtool latest-version cdrtools-native:
-  before: Latest version: 3.02a09
-  after:  Latest version: 3.01
+Alex
 
-Signed-off-by: Abinav Parupudi <abinav.parupudi@windriver.com>
----
- meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb | 3 +++
- 1 file changed, 3 insertions(+)
+On Wed, 16 Dec 2026 at 19:50, Abinav Parupudi via openembedded-core
+<Abinav.Parupudi=windriver.com@lists.openembedded.org> wrote:
 
-diff --git a/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb b/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
-index 231f5cdd28..d716c18968 100644
---- a/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
-+++ b/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
-@@ -20,6 +20,9 @@ SRC_URI = " \
- 
- SRC_URI[sha256sum] = "ed282eb6276c4154ce6a0b5dee0bdb81940d0cbbfc7d03f769c4735ef5f5860f"
- 
-+# Upstream is abandoned; ignore the 3.02a* alpha releases listed on SourceForge
-+UPSTREAM_CHECK_REGEX = "cdrtools-(?P<pver>\d+(\.\d+)+)\.tar"
-+
- EXTRA_OEMAKE = "-e MAKEFLAGS= CPPOPTX='${CPPFLAGS}' COPTX='${CFLAGS}' C++OPTX='${CXXFLAGS}' LDOPTX='${LDFLAGS}' GMAKE_NOWARN='true'"
- 
- # Stop failures when 'cc' can't be found
+> The SourceForge files page for cdrtools mentions cdrtools-3.02a09, an
+> alpha from 2017, in its download banner. The version check picks it up
+> and reports it as the latest release, so AUH proposes an upgrade from
+> 3.01 to 3.02a09. The proposed upgrade fails to fetch, because the
+> tarball lives under alpha/ and not in the path used by SRC_URI.
+>
+> Upstream has stopped developing cdrtools. Its README says to use
+> schilytools instead, and 3.02a09 is the last alpha. Restrict the version
+> check to plain numeric versions so alpha releases are not reported.
+>
+> Tested with devtool latest-version cdrtools-native:
+>   before: Latest version: 3.02a09
+>   after:  Latest version: 3.01
+>
+> Signed-off-by: Abinav Parupudi <abinav.parupudi@windriver.com>
+> ---
+>  meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb | 3 +++
+>  1 file changed, 3 insertions(+)
+>
+> diff --git a/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
+> b/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
+> index 231f5cdd28..d716c18968 100644
+> --- a/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
+> +++ b/meta/recipes-devtools/cdrtools/cdrtools-native_3.01.bb
+> @@ -20,6 +20,9 @@ SRC_URI = " \
+>
+>  SRC_URI[sha256sum] =
+> "ed282eb6276c4154ce6a0b5dee0bdb81940d0cbbfc7d03f769c4735ef5f5860f"
+>
+> +# Upstream is abandoned; ignore the 3.02a* alpha releases listed on
+> SourceForge
+> +UPSTREAM_CHECK_REGEX = "cdrtools-(?P<pver>\d+(\.\d+)+)\.tar"
+> +
+>  EXTRA_OEMAKE = "-e MAKEFLAGS= CPPOPTX='${CPPFLAGS}' COPTX='${CFLAGS}'
+> C++OPTX='${CXXFLAGS}' LDOPTX='${LDFLAGS}' GMAKE_NOWARN='true'"
+>
+>  # Stop failures when 'cc' can't be found
+>
+> -=-=-=-=-=-=-=-=-=-=-=-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#253115):
+> https://lists.openembedded.org/g/openembedded-core/message/253115
+> Mute This Topic: https://lists.openembedded.org/mt/122796487/1686489
+> Group Owner: openembedded-core+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [
+> alex.kanavin@gmail.com]
+> -=-=-=-=-=-=-=-=-=-=-=-
+>
+>
+
+--000000000000a619370662c4d316
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Thanks, the patch is fine, but we should also conside=
+r what to do with the recipe in general. I think Ross planned to replace it=
+ with cdrkit (e.g. Debian fork which I think is similarly not maintained an=
+ymore)? Or is there still valid use cases for this in 2026 at all?</div><di=
+v><br></div><div>Alex</div></div><br><div class=3D"gmail_quote gmail_quote_=
+container"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, 16 Dec 2026 at 19:=
+50, Abinav Parupudi via openembedded-core &lt;Abinav.Parupudi=3D<a href=3D"=
+mailto:windriver.com@lists.openembedded.org">windriver.com@lists.openembedd=
+ed.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"m=
+argin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left=
+:1ex">The SourceForge files page for cdrtools mentions cdrtools-3.02a09, an=
+<br>
+alpha from 2017, in its download banner. The version check picks it up<br>
+and reports it as the latest release, so AUH proposes an upgrade from<br>
+3.01 to 3.02a09. The proposed upgrade fails to fetch, because the<br>
+tarball lives under alpha/ and not in the path used by SRC_URI.<br>
+<br>
+Upstream has stopped developing cdrtools. Its README says to use<br>
+schilytools instead, and 3.02a09 is the last alpha. Restrict the version<br=
+>
+check to plain numeric versions so alpha releases are not reported.<br>
+<br>
+Tested with devtool latest-version cdrtools-native:<br>
+=C2=A0 before: Latest version: 3.02a09<br>
+=C2=A0 after:=C2=A0 Latest version: 3.01<br>
+<br>
+Signed-off-by: Abinav Parupudi &lt;<a href=3D"mailto:abinav.parupudi@windri=
+ver.com" target=3D"_blank">abinav.parupudi@windriver.com</a>&gt;<br>
+---<br>
+=C2=A0meta/recipes-devtools/cdrtools/<a href=3D"http://cdrtools-native_3.01=
+.bb" rel=3D"noreferrer" target=3D"_blank">cdrtools-native_3.01.bb</a> | 3 +=
+++<br>
+=C2=A01 file changed, 3 insertions(+)<br>
+<br>
+diff --git a/meta/recipes-devtools/cdrtools/<a href=3D"http://cdrtools-nati=
+ve_3.01.bb" rel=3D"noreferrer" target=3D"_blank">cdrtools-native_3.01.bb</a=
+> b/meta/recipes-devtools/cdrtools/<a href=3D"http://cdrtools-native_3.01.b=
+b" rel=3D"noreferrer" target=3D"_blank">cdrtools-native_3.01.bb</a><br>
+index 231f5cdd28..d716c18968 100644<br>
+--- a/meta/recipes-devtools/cdrtools/<a href=3D"http://cdrtools-native_3.01=
+.bb" rel=3D"noreferrer" target=3D"_blank">cdrtools-native_3.01.bb</a><br>
++++ b/meta/recipes-devtools/cdrtools/<a href=3D"http://cdrtools-native_3.01=
+.bb" rel=3D"noreferrer" target=3D"_blank">cdrtools-native_3.01.bb</a><br>
+@@ -20,6 +20,9 @@ SRC_URI =3D &quot; \<br>
+<br>
+=C2=A0SRC_URI[sha256sum] =3D &quot;ed282eb6276c4154ce6a0b5dee0bdb81940d0cbb=
+fc7d03f769c4735ef5f5860f&quot;<br>
+<br>
++# Upstream is abandoned; ignore the 3.02a* alpha releases listed on Source=
+Forge<br>
++UPSTREAM_CHECK_REGEX =3D &quot;cdrtools-(?P&lt;pver&gt;\d+(\.\d+)+)\.tar&q=
+uot;<br>
++<br>
+=C2=A0EXTRA_OEMAKE =3D &quot;-e MAKEFLAGS=3D CPPOPTX=3D&#39;${CPPFLAGS}&#39=
+; COPTX=3D&#39;${CFLAGS}&#39; C++OPTX=3D&#39;${CXXFLAGS}&#39; LDOPTX=3D&#39=
+;${LDFLAGS}&#39; GMAKE_NOWARN=3D&#39;true&#39;&quot;<br>
+<br>
+=C2=A0# Stop failures when &#39;cc&#39; can&#39;t be found<br>
+<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+Links: You receive all messages sent to this group.<br>
+View/Reply Online (#253115): <a href=3D"https://lists.openembedded.org/g/op=
+enembedded-core/message/253115" rel=3D"noreferrer" target=3D"_blank">https:=
+//lists.openembedded.org/g/openembedded-core/message/253115</a><br>
+Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122796487/168=
+6489" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/m=
+t/122796487/1686489</a><br>
+Group Owner: <a href=3D"mailto:openembedded-core%2Bowner@lists.openembedded=
+.org" target=3D"_blank">openembedded-core+owner@lists.openembedded.org</a><=
+br>
+Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-core/=
+unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/=
+g/openembedded-core/unsub</a> [<a href=3D"mailto:alex.kanavin@gmail.com" ta=
+rget=3D"_blank">alex.kanavin@gmail.com</a>]<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+<br>
+</blockquote></div>
+
+--000000000000a619370662c4d316--
