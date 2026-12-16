@@ -1,41 +1,41 @@
-Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5381.1797404084452069143
+Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5349.1797404081592897863
  for <openembedded-core@lists.openembedded.org>;
  Tue, 15 Dec 2026 22:54:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=VGO+d7XE;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=KSdNgOil;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a27da1c6af-05b9dc3a-4415-495e-a47a-5862e72e904c-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=CJQ/oemh;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=VNZaR7Vc;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a27da1c69e-6ca59061-8393-489a-9c34-4842652c6ba6-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1797404084;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=h9bSKXI1nenqcs3PlrMlrjHep2WyX4FGOUTlol0ZhbI=;
-	b=VGO+d7XEwp0E5MimGrA9fASl9B3n2M/08l9o4UaEof/gQPxlViQ53sYm7cRzydcn
-	bVVHLl0a9qqROE3NO5Y2+AQU64x46oCNrj63PMK3dX0uic44NJmnvjgC9I3XyN82xwR
-	m4lJC7qn4Qa5cdLTKJyXtT+4Z/to0S6s+WY25Gpo=
+	bh=wQ03tV5jYUQ7uDmLif03yLhdOJsU0gjYVlqHz7+4CtI=;
+	b=CJQ/oemh1WAo6kXIzZ0PBK8xUxYahf2ebSMorLu1gB+lp3cediae2Y3wkFKr0vAp
+	FrhDkE5MqA0izuI8S8RJSJBkAzKPl9/MDCJ/ucVwbL8dmlq/91OrvUm7fiT/JnPEfwG
+	mfdRHYKeaS0zo/J+/lYFIPC1CNsZJG9zMsswq0X0=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797404084;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=h9bSKXI1nenqcs3PlrMlrjHep2WyX4FGOUTlol0ZhbI=;
-	b=KSdNgOilRUrTUUkruTazk890/dNl0jkqOy15gklmaQBUcYcg9LvW3h8KkP+ws1RJ
-	Dnq1b/syrHi70l/Mx4P9wgYgh9APknz07vaP3Zz3cST6cs88jMfUjkQpzqIoYFXEm+V
-	cVxPzg0Ji2ySLZjr3DUS68tRD6xzDPLgGs1Pyvg8=
-Content-Type: multipart/mixed; boundary="===============1588130541419692965=="
+	bh=wQ03tV5jYUQ7uDmLif03yLhdOJsU0gjYVlqHz7+4CtI=;
+	b=VNZaR7VcEGI+dghi5UWq6Bnoe0Ie00S6j/jhqlOUoP1ePrpXnEV/bI3KHK7t5V+u
+	mo4Rp9Pypk0pzR0Of5UjdpNPcTHUFH18rzGnXfTRPwEGaYJ4wQ2Q5wRpnxOpdHnlp4k
+	dyCpC3PbrtUL2H4Pz9ZWv74EpdxFEdrNBjR0ufS8=
+Content-Type: multipart/mixed; boundary="===============2142983681717485189=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Vincent Davis Jr <vince@underview.tech>
+To: Jose Quaresma <quaresma.jose@gmail.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] vulkan-validation-layers: upgrading to 1.4.370.0 FAILED
-Message-ID: <010101a27da1c6af-05b9dc3a-4415-495e-a47a-5862e72e904c-000000@us-west-2.amazonses.com>
+Subject: [AUH] spirv-tools: upgrading to 1.4.370.0 FAILED
+Message-ID: <010101a27da1c69e-6ca59061-8393-489a-9c34-4842652c6ba6-000000@us-west-2.amazonses.com>
 Date: Wed, 16 Dec 2026 06:54:43 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.16-54.240.27.33
+X-SES-Outgoing: 2026.12.16-54.240.27.30
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 06:54:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253054
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253055
 
---===============1588130541419692965==
+--===============2142983681717485189==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,7 +43,7 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *vulkan-validation-layers* to *1.4.370.0* has Failed(do_compile).
+that the automatic attempt to upgrade the recipe(s) *spirv-tools* to *1.4.370.0* has Failed(do_compile).
 
 Detailed error information:
 
@@ -52,7 +52,7 @@ do_compile failed
 
 
 Next steps:
-    - apply the patch: git am 0001-vulkan-validation-layers-upgrade-1.4.363.1-1.4.370.0.patch
+    - apply the patch: git am 0001-spirv-tools-upgrade-1.4.363.0-1.4.370.0.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -70,23 +70,117 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 7a410e440b46a85b20dcdab08f121579607ce0ae Mon Sep 17 00:00:00 2001
+From d12be46eb7d7538bff31a7113eb1fef06a40551c Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 16 Dec 2026 06:38:47 +0000
-Subject: [PATCH] vulkan-validation-layers: upgrade 1.4.363.1 -> 1.4.370.0
+Date: Wed, 16 Dec 2026 06:23:46 +0000
+Subject: [PATCH] spirv-tools: upgrade 1.4.363.0 -> 1.4.370.0
 
+v2026.5 2026-11-23
+  - General
+    - Add BSD-3-Clause to LICENSE
+    - Fix finite-range checks and rounding carries in HexFloat::castTo
+    - CMake: install linter.hpp, order libraries in SPIRV-Tools.pc for static
+      linking, and fix Target vs Targets naming in exported config (#7000,
+      #6875, #6810)
+    - Bazel: remove WORKSPACE
+    - Improve build time by moving code to source files
+    - Various build system and dependency updates (Bazel, CMake, Abseil, SPIRV-
+      Headers)
+  - Optimizer
+    - Add pass to convert uniform buffers to push constants
+    - Add nonwritable-propagation pass
+    - Add constant folding for more GLSL.std.450 extended instructions,
+      including SAbs and FAbs (#6983, #6930)
+    - Add OpMemberDecorateIdEXT support
+    - Allow SPV_KHR_float_controls in local optimizations
+    - Handle OpTypeCooperativeMatrixNV and OpTypeVectorIdEXT in fix-storage-
+      class access chains (#6982, #6971)
+    - Harden passes against ID overflow and fix memory leaks on ID overflow
+      (#6877, #6878, #6887)
+    - Reduce memory usage in redundancy elimination
+    - Correctness fixes for constant folding: OpSelect with scalar condition,
+      8/16-bit constants without Int8/Int16, spec constants, OpCompositeInsert
+      index bounds, vector reciprocals, and fp8 (#6843, #6990, #6993, #6922,
+      #6936, #6677)
+    - Correctness fixes for combine-access-chains (#7030, #7031)
+    - Stability fixes for merge-return, loop dependence analysis, null composite
+      constants, cooperative matrix replicates, eliminate dead members, and
+      function declarations (#6885, #6985, #6984, #6975, #6916, #6995)
+  - Validator
+    - Allow BFloat16ArithmeticEXT to permit BFloat16 on arithmetic/relational
+      ops and OpenCL.std extended instructions
+    - Improve SPV_EXT_descriptor_heaps validation, including
+      OpImageTexelPointer, direct heap access, OpCopyMemory on opaque
+      descriptors, OffsetId/ArrayStrideId, and OpConstantSizeOfEXT (#7023,
+      #7028, #6929, #6937, #7029, #6949, #6939)
+    - Improve NonSemantic.Shader.DebugInfo validation and fix related crashes
+      (#6944, #6943, #7026, #6965, #6946, #6915)
+    - Require 32-bit cooperative matrix load/store strides and validate CoopMat
+      MulAdd float with Signed operands (#7033, #6924)
+    - Add ray tracing and ray query checks: static RayQuery/RayTracing values,
+      RayQuery in structs, OpCopyObject of RayQuery, RT Volatile memory model,
+      and SER capability requirements (#5567, #6898, #6952, #6868, #7007)
+    - Fix untyped pointer validation for OpLifetimeStart/Stop, variable-length
+      arrays, FPRoundingMode, and storage class operands (#7012, #6928, #6956,
+      #6940)
+    - Validate OpBranchConditional branch weights
+    - Add ExecutionModeTakesIdOperands validation
+    - Add Vulkan checks: Image mask 04865, OpUndef result type, banned
+      OpConstantNull, StencilRefReplacingEXT, Bool in PhysicalStorageBuffer, and
+      Component of array-of-arrays (#6961, #6931, #6960, #6917, #6935, #6866)
+    - Fix Mesh builtin validation and matrix explicit layouts (#6958, #6957,
+      #7020)
+    - Add OpenCL checks: reject Initializer for Workgroup OpVariable and printf
+      format pointers to arrays (#7006, #6942)
+    - Don't look through pointers when checking 8/16-bit types
+    - Performance improvements, reducing parsing passes and allocations (#6910,
+      #6906, #6907, #6909, #6908, #6904, #6905)
+    - Fix crashes in OpAbortKHR, pointer compare, and long vector
+      OpVectorShuffle (#6934, #6938, #6918)
+  - Disassembler
+    - Fix crash when reordering blocks with missing branch targets
+  - Fuzzer
+    - Restrict atomic loads and stores to scalar types and handle composites
+      without static index bounds (#6889, #6890)
 ---
- ... => vulkan-validation-layers_1.4.370.0.bb} | 52 +++++++++++++++++--
- 1 file changed, 49 insertions(+), 3 deletions(-)
- rename meta/recipes-graphics/vulkan/{vulkan-validation-layers_1.4.363.1.bb => vulkan-validation-layers_1.4.370.0.bb} (48%)
+ ...CMakeLists-Do-not-use-fno-exceptions.patch |  7 +--
+ ..._1.4.363.0.bb => spirv-tools_1.4.370.0.bb} | 50 ++++++++++++++++++-
+ 2 files changed, 50 insertions(+), 7 deletions(-)
+ rename meta/recipes-graphics/spir/{spirv-tools_1.4.363.0.bb => spirv-tools_1.4.370.0.bb} (42%)
 
-diff --git a/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb b/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb
-similarity index 48%
-rename from meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb
-rename to meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb
-index 9087e0c4f4..b9b5b818b9 100644
---- a/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.363.1.bb
-+++ b/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb
+diff --git a/meta/recipes-graphics/spir/spirv-tools/0001-CMakeLists-Do-not-use-fno-exceptions.patch b/meta/recipes-graphics/spir/spirv-tools/0001-CMakeLists-Do-not-use-fno-exceptions.patch
+index 1169a02646..b3e6632f88 100644
+--- a/meta/recipes-graphics/spir/spirv-tools/0001-CMakeLists-Do-not-use-fno-exceptions.patch
++++ b/meta/recipes-graphics/spir/spirv-tools/0001-CMakeLists-Do-not-use-fno-exceptions.patch
+@@ -1,4 +1,4 @@
+-From f11c932f15c91c3cb7579df8c8f9adf73a23f261 Mon Sep 17 00:00:00 2001
++From de48c80fe71228bc60c300358654b587c361164d Mon Sep 17 00:00:00 2001
+ From: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+ Date: Wed, 30 Sep 2026 11:21:27 +0000
+ Subject: [PATCH] CMakeLists: Do not use -fno-exceptions
+@@ -13,7 +13,7 @@ Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+  1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index b69ec9fb54f8..e666cf51111a 100644
++index f0ba65d7..f84c6ba7 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+ @@ -188,7 +188,7 @@ function(spvtools_default_compile_options TARGET)
+@@ -25,6 +25,3 @@ index b69ec9fb54f8..e666cf51111a 100644
+  
+      if(NOT ENABLE_RTTI)
+          add_compile_options(-fno-rtti)
+--- 
+-2.39.5
+-
+diff --git a/meta/recipes-graphics/spir/spirv-tools_1.4.363.0.bb b/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb
+similarity index 42%
+rename from meta/recipes-graphics/spir/spirv-tools_1.4.363.0.bb
+rename to meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb
+index 621b1cbc7f..59aa65e583 100644
+--- a/meta/recipes-graphics/spir/spirv-tools_1.4.363.0.bb
++++ b/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb
 @@ -1,3 +1,49 @@
 +# FIXME: the LIC_FILES_CHKSUM values have been updated by 'devtool upgrade'.
 +# The following is the difference between the old and the new license text.
@@ -96,145 +190,305 @@ index 9087e0c4f4..b9b5b818b9 100644
 +#
 +# The changes:
 +#
-+# --- LICENSE.txt
-+# +++ LICENSE.txt
-+# @@ -258,6 +258,32 @@
-+#  DEALINGS IN THE SOFTWARE.
-+#  
-+#  ===========================================================================================
-+# +File: layers/external/shader_abort/shader_abort_message.h
-+# +File: layers/external/shader_abort/shader_abort_message.cpp
-+# +
-+# +MIT License
-+# +
-+# +Copyright (c) 2026 Spencer Fricke
-+# +
-+# +Permission is hereby granted, free of charge, to any person obtaining a copy
-+# +of this software and associated documentation files (the "Software"), to deal
-+# +in the Software without restriction, including without limitation the rights
-+# +to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+# +copies of the Software, and to permit persons to whom the Software is
-+# +furnished to do so, subject to the following conditions:
-+# +
-+# +The above copyright notice and this permission notice shall be included in all
-+# +copies or substantial portions of the Software.
-+# +
-+# +THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+# +IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+# +FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+# +AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+# +LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+# +OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+# +SOFTWARE.
++# --- LICENSE
++# +++ LICENSE
++# @@ -200,3 +200,32 @@
++#     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++#     See the License for the specific language governing permissions and
++#     limitations under the License.
 +# +
 +# +===========================================================================================
-+#  File: layers/external/xxhash.h
-+#  
-+#  Copyright (c) 2020-2024 The Khronos Group Inc.
++# +File: utils/git-sync-deps
++# +
++# +Redistribution and use in source and binary forms, with or without
++# +modification, are permitted provided that the following conditions are
++# +met:
++# +
++# +   * Redistributions of source code must retain the above copyright
++# +notice, this list of conditions and the following disclaimer.
++# +   * Redistributions in binary form must reproduce the above
++# +copyright notice, this list of conditions and the following disclaimer
++# +in the documentation and/or other materials provided with the
++# +distribution.
++# +   * Neither the name of Google Inc. nor the names of its
++# +contributors may be used to endorse or promote products derived from
++# +this software without specific prior written permission.
++# +
++# +THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++# +"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++# +LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
++# +A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
++# +OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
++# +SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
++# +LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
++# +DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
++# +THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++# +(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++# +OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 +# 
 +#
 +
- SUMMARY = "Vulkan Validation layers"
- DESCRIPTION = "Khronos official Vulkan validation layers to assist developers \
- in verifying that their applications correctly use the Vulkan API"
-@@ -6,10 +52,10 @@ BUGTRACKER = "https://github.com/KhronosGroup/Vulkan-ValidationLayers"
- SECTION = "libs"
+ SUMMARY  = "The SPIR-V Tools project provides an API and commands for \
+ processing SPIR-V modules"
+ DESCRIPTION = "The project includes an assembler, binary module parser, \
+@@ -5,9 +51,9 @@ disassembler, validator, and optimizer for SPIR-V."
+ HOMEPAGE = "https://github.com/KhronosGroup/SPIRV-Tools"
+ SECTION = "graphics"
+ LICENSE  = "Apache-2.0"
+-LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
++LIC_FILES_CHKSUM = "file://LICENSE;md5=f13a56d7a3f3a23b7c32613bfa8487ad"
  
- LICENSE = "Apache-2.0 AND BSL-1.0 AND MIT AND BSD-2-Clause AND (Apache-2.0 WITH LLVM-exception)"
--LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=15158583155fe4efc33ea65c1370a177"
-+LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=6f1a1c582a3f2aa482b2a7640c4da04d"
- 
--SRC_URI = "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=vulkan-sdk-1.4.363;protocol=https;tag=vulkan-sdk-${PV}"
--SRCREV = "317cff060893783f96d4174f50491e6374eb3714"
-+SRC_URI = "git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;branch=main;protocol=https;tag=vulkan-sdk-${PV}"
-+SRCREV = "8f746234a8b4db6e0f1f2c24124b9135d7a4b81f"
- 
- REQUIRED_DISTRO_FEATURES = "vulkan"
- 
+-SRCREV = "ef96ed763b43b59b33b31b362f09a02b729fa1c9"
++SRCREV = "340b4c41f92610d914abbf3754ba2354856a580f"
+ SRC_URI = "git://github.com/KhronosGroup/SPIRV-Tools.git;branch=main;protocol=https;tag=vulkan-sdk-${PV} \
+     file://0001-CMakeLists-Do-not-use-fno-exceptions.patch \
+     "
 -- 
 2.47.1
 
 
---===============1588130541419692965==
+--===============2142983681717485189==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="spirv-tools-changelog.txt"
+
+v2026.5 2026-11-23
+  - General
+    - Add BSD-3-Clause to LICENSE
+    - Fix finite-range checks and rounding carries in HexFloat::castTo
+    - CMake: install linter.hpp, order libraries in SPIRV-Tools.pc for static
+      linking, and fix Target vs Targets naming in exported config (#7000,
+      #6875, #6810)
+    - Bazel: remove WORKSPACE
+    - Improve build time by moving code to source files
+    - Various build system and dependency updates (Bazel, CMake, Abseil, SPIRV-
+      Headers)
+  - Optimizer
+    - Add pass to convert uniform buffers to push constants
+    - Add nonwritable-propagation pass
+    - Add constant folding for more GLSL.std.450 extended instructions,
+      including SAbs and FAbs (#6983, #6930)
+    - Add OpMemberDecorateIdEXT support
+    - Allow SPV_KHR_float_controls in local optimizations
+    - Handle OpTypeCooperativeMatrixNV and OpTypeVectorIdEXT in fix-storage-
+      class access chains (#6982, #6971)
+    - Harden passes against ID overflow and fix memory leaks on ID overflow
+      (#6877, #6878, #6887)
+    - Reduce memory usage in redundancy elimination
+    - Correctness fixes for constant folding: OpSelect with scalar condition,
+      8/16-bit constants without Int8/Int16, spec constants, OpCompositeInsert
+      index bounds, vector reciprocals, and fp8 (#6843, #6990, #6993, #6922,
+      #6936, #6677)
+    - Correctness fixes for combine-access-chains (#7030, #7031)
+    - Stability fixes for merge-return, loop dependence analysis, null composite
+      constants, cooperative matrix replicates, eliminate dead members, and
+      function declarations (#6885, #6985, #6984, #6975, #6916, #6995)
+  - Validator
+    - Allow BFloat16ArithmeticEXT to permit BFloat16 on arithmetic/relational
+      ops and OpenCL.std extended instructions
+    - Improve SPV_EXT_descriptor_heaps validation, including
+      OpImageTexelPointer, direct heap access, OpCopyMemory on opaque
+      descriptors, OffsetId/ArrayStrideId, and OpConstantSizeOfEXT (#7023,
+      #7028, #6929, #6937, #7029, #6949, #6939)
+    - Improve NonSemantic.Shader.DebugInfo validation and fix related crashes
+      (#6944, #6943, #7026, #6965, #6946, #6915)
+    - Require 32-bit cooperative matrix load/store strides and validate CoopMat
+      MulAdd float with Signed operands (#7033, #6924)
+    - Add ray tracing and ray query checks: static RayQuery/RayTracing values,
+      RayQuery in structs, OpCopyObject of RayQuery, RT Volatile memory model,
+      and SER capability requirements (#5567, #6898, #6952, #6868, #7007)
+    - Fix untyped pointer validation for OpLifetimeStart/Stop, variable-length
+      arrays, FPRoundingMode, and storage class operands (#7012, #6928, #6956,
+      #6940)
+    - Validate OpBranchConditional branch weights
+    - Add ExecutionModeTakesIdOperands validation
+    - Add Vulkan checks: Image mask 04865, OpUndef result type, banned
+      OpConstantNull, StencilRefReplacingEXT, Bool in PhysicalStorageBuffer, and
+      Component of array-of-arrays (#6961, #6931, #6960, #6917, #6935, #6866)
+    - Fix Mesh builtin validation and matrix explicit layouts (#6958, #6957,
+      #7020)
+    - Add OpenCL checks: reject Initializer for Workgroup OpVariable and printf
+      format pointers to arrays (#7006, #6942)
+    - Don't look through pointers when checking 8/16-bit types
+    - Performance improvements, reducing parsing passes and allocations (#6910,
+      #6906, #6907, #6909, #6908, #6904, #6905)
+    - Fix crashes in OpAbortKHR, pointer compare, and long vector
+      OpVectorShuffle (#6934, #6938, #6918)
+  - Disassembler
+    - Fix crash when reordering blocks with missing branch targets
+  - Fuzzer
+    - Restrict atomic loads and stores to scalar types and handle composites
+      without static index bounds (#6889, #6890)
+
+--===============2142983681717485189==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-vulkan-validation-layers-upgrade-1.4.363.1-1.4.370.0.patch"
+ filename="0001-spirv-tools-upgrade-1.4.363.0-1.4.370.0.patch"
 
-RnJvbSA3YTQxMGU0NDBiNDZhODViMjBkY2RhYjA4ZjEyMTU3OTYwN2NlMGFlIE1vbiBTZXAgMTcg
+RnJvbSBkMTJiZTQ2ZWI3ZDc1MzhiZmYzMWE3MTEzZWIxZmVmMDZhNDA1NTFjIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgMTYgRGVjIDIwMjYgMDY6Mzg6NDcgKzAwMDAKU3ViamVjdDogW1BBVENIXSB2
-dWxrYW4tdmFsaWRhdGlvbi1sYXllcnM6IHVwZ3JhZGUgMS40LjM2My4xIC0+IDEuNC4zNzAuMAoK
-LS0tCiAuLi4gPT4gdnVsa2FuLXZhbGlkYXRpb24tbGF5ZXJzXzEuNC4zNzAuMC5iYn0gfCA1MiAr
-KysrKysrKysrKysrKysrKy0tCiAxIGZpbGUgY2hhbmdlZCwgNDkgaW5zZXJ0aW9ucygrKSwgMyBk
-ZWxldGlvbnMoLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZ3JhcGhpY3MvdnVsa2FuL3t2dWxrYW4t
-dmFsaWRhdGlvbi1sYXllcnNfMS40LjM2My4xLmJiID0+IHZ1bGthbi12YWxpZGF0aW9uLWxheWVy
-c18xLjQuMzcwLjAuYmJ9ICg0OCUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNz
-L3Z1bGthbi92dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40LjM2My4xLmJiIGIvbWV0YS9yZWNp
-cGVzLWdyYXBoaWNzL3Z1bGthbi92dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40LjM3MC4wLmJi
-CnNpbWlsYXJpdHkgaW5kZXggNDglCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1ncmFwaGljcy92
-dWxrYW4vdnVsa2FuLXZhbGlkYXRpb24tbGF5ZXJzXzEuNC4zNjMuMS5iYgpyZW5hbWUgdG8gbWV0
-YS9yZWNpcGVzLWdyYXBoaWNzL3Z1bGthbi92dWxrYW4tdmFsaWRhdGlvbi1sYXllcnNfMS40LjM3
-MC4wLmJiCmluZGV4IDkwODdlMGM0ZjQuLmI5YjViODE4YjkgMTAwNjQ0Ci0tLSBhL21ldGEvcmVj
-aXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2FuLXZhbGlkYXRpb24tbGF5ZXJzXzEuNC4zNjMuMS5i
-YgorKysgYi9tZXRhL3JlY2lwZXMtZ3JhcGhpY3MvdnVsa2FuL3Z1bGthbi12YWxpZGF0aW9uLWxh
-eWVyc18xLjQuMzcwLjAuYmIKQEAgLTEsMyArMSw0OSBAQAorIyBGSVhNRTogdGhlIExJQ19GSUxF
-U19DSEtTVU0gdmFsdWVzIGhhdmUgYmVlbiB1cGRhdGVkIGJ5ICdkZXZ0b29sIHVwZ3JhZGUnLgor
-IyBUaGUgZm9sbG93aW5nIGlzIHRoZSBkaWZmZXJlbmNlIGJldHdlZW4gdGhlIG9sZCBhbmQgdGhl
-IG5ldyBsaWNlbnNlIHRleHQuCisjIFBsZWFzZSB1cGRhdGUgdGhlIExJQ0VOU0UgdmFsdWUgaWYg
-bmVlZGVkLCBhbmQgc3VtbWFyaXplIHRoZSBjaGFuZ2VzIGluCisjIHRoZSBjb21taXQgbWVzc2Fn
-ZSB2aWEgJ0xpY2Vuc2UtVXBkYXRlOicgdGFnLgorIyAoZXhhbXBsZTogJ0xpY2Vuc2UtVXBkYXRl
-OiBjb3B5cmlnaHQgeWVhcnMgdXBkYXRlZC4nKQorIworIyBUaGUgY2hhbmdlczoKKyMKKyMgLS0t
-IExJQ0VOU0UudHh0CisjICsrKyBMSUNFTlNFLnR4dAorIyBAQCAtMjU4LDYgKzI1OCwzMiBAQAor
-IyAgREVBTElOR1MgSU4gVEhFIFNPRlRXQVJFLgorIyAgCisjICA9PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09CisjICtGaWxlOiBsYXllcnMvZXh0ZXJuYWwvc2hhZGVyX2Fib3J0L3No
-YWRlcl9hYm9ydF9tZXNzYWdlLmgKKyMgK0ZpbGU6IGxheWVycy9leHRlcm5hbC9zaGFkZXJfYWJv
-cnQvc2hhZGVyX2Fib3J0X21lc3NhZ2UuY3BwCisjICsKKyMgK01JVCBMaWNlbnNlCisjICsKKyMg
-K0NvcHlyaWdodCAoYykgMjAyNiBTcGVuY2VyIEZyaWNrZQorIyArCisjICtQZXJtaXNzaW9uIGlz
-IGhlcmVieSBncmFudGVkLCBmcmVlIG9mIGNoYXJnZSwgdG8gYW55IHBlcnNvbiBvYnRhaW5pbmcg
-YSBjb3B5CisjICtvZiB0aGlzIHNvZnR3YXJlIGFuZCBhc3NvY2lhdGVkIGRvY3VtZW50YXRpb24g
-ZmlsZXMgKHRoZSAiU29mdHdhcmUiKSwgdG8gZGVhbAorIyAraW4gdGhlIFNvZnR3YXJlIHdpdGhv
-dXQgcmVzdHJpY3Rpb24sIGluY2x1ZGluZyB3aXRob3V0IGxpbWl0YXRpb24gdGhlIHJpZ2h0cwor
-IyArdG8gdXNlLCBjb3B5LCBtb2RpZnksIG1lcmdlLCBwdWJsaXNoLCBkaXN0cmlidXRlLCBzdWJs
-aWNlbnNlLCBhbmQvb3Igc2VsbAorIyArY29waWVzIG9mIHRoZSBTb2Z0d2FyZSwgYW5kIHRvIHBl
-cm1pdCBwZXJzb25zIHRvIHdob20gdGhlIFNvZnR3YXJlIGlzCisjICtmdXJuaXNoZWQgdG8gZG8g
-c28sIHN1YmplY3QgdG8gdGhlIGZvbGxvd2luZyBjb25kaXRpb25zOgorIyArCisjICtUaGUgYWJv
-dmUgY29weXJpZ2h0IG5vdGljZSBhbmQgdGhpcyBwZXJtaXNzaW9uIG5vdGljZSBzaGFsbCBiZSBp
-bmNsdWRlZCBpbiBhbGwKKyMgK2NvcGllcyBvciBzdWJzdGFudGlhbCBwb3J0aW9ucyBvZiB0aGUg
-U29mdHdhcmUuCisjICsKKyMgK1RIRSBTT0ZUV0FSRSBJUyBQUk9WSURFRCAiQVMgSVMiLCBXSVRI
-T1VUIFdBUlJBTlRZIE9GIEFOWSBLSU5ELCBFWFBSRVNTIE9SCisjICtJTVBMSUVELCBJTkNMVURJ
-TkcgQlVUIE5PVCBMSU1JVEVEIFRPIFRIRSBXQVJSQU5USUVTIE9GIE1FUkNIQU5UQUJJTElUWSwK
-KyMgK0ZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFIEFORCBOT05JTkZSSU5HRU1FTlQu
-IElOIE5PIEVWRU5UIFNIQUxMIFRIRQorIyArQVVUSE9SUyBPUiBDT1BZUklHSFQgSE9MREVSUyBC
-RSBMSUFCTEUgRk9SIEFOWSBDTEFJTSwgREFNQUdFUyBPUiBPVEhFUgorIyArTElBQklMSVRZLCBX
-SEVUSEVSIElOIEFOIEFDVElPTiBPRiBDT05UUkFDVCwgVE9SVCBPUiBPVEhFUldJU0UsIEFSSVNJ
-TkcgRlJPTSwKKyMgK09VVCBPRiBPUiBJTiBDT05ORUNUSU9OIFdJVEggVEhFIFNPRlRXQVJFIE9S
-IFRIRSBVU0UgT1IgT1RIRVIgREVBTElOR1MgSU4gVEhFCisjICtTT0ZUV0FSRS4KKyMgKworIyAr
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQorIyAgRmlsZTogbGF5ZXJzL2V4dGVy
-bmFsL3h4aGFzaC5oCisjICAKKyMgIENvcHlyaWdodCAoYykgMjAyMC0yMDI0IFRoZSBLaHJvbm9z
-IEdyb3VwIEluYy4KKyMgCisjCisKIFNVTU1BUlkgPSAiVnVsa2FuIFZhbGlkYXRpb24gbGF5ZXJz
-IgogREVTQ1JJUFRJT04gPSAiS2hyb25vcyBvZmZpY2lhbCBWdWxrYW4gdmFsaWRhdGlvbiBsYXll
-cnMgdG8gYXNzaXN0IGRldmVsb3BlcnMgXAogaW4gdmVyaWZ5aW5nIHRoYXQgdGhlaXIgYXBwbGlj
-YXRpb25zIGNvcnJlY3RseSB1c2UgdGhlIFZ1bGthbiBBUEkiCkBAIC02LDEwICs1MiwxMCBAQCBC
-VUdUUkFDS0VSID0gImh0dHBzOi8vZ2l0aHViLmNvbS9LaHJvbm9zR3JvdXAvVnVsa2FuLVZhbGlk
-YXRpb25MYXllcnMiCiBTRUNUSU9OID0gImxpYnMiCiAKIExJQ0VOU0UgPSAiQXBhY2hlLTIuMCBB
-TkQgQlNMLTEuMCBBTkQgTUlUIEFORCBCU0QtMi1DbGF1c2UgQU5EIChBcGFjaGUtMi4wIFdJVEgg
-TExWTS1leGNlcHRpb24pIgotTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRS50eHQ7
-bWQ1PTE1MTU4NTgzMTU1ZmU0ZWZjMzNlYTY1YzEzNzBhMTc3IgorTElDX0ZJTEVTX0NIS1NVTSA9
-ICJmaWxlOi8vTElDRU5TRS50eHQ7bWQ1PTZmMWExYzU4MmEzZjJhYTQ4MmIyYTc2NDBjNGRhMDRk
-IgogCi1TUkNfVVJJID0gImdpdDovL2dpdGh1Yi5jb20vS2hyb25vc0dyb3VwL1Z1bGthbi1WYWxp
-ZGF0aW9uTGF5ZXJzLmdpdDticmFuY2g9dnVsa2FuLXNkay0xLjQuMzYzO3Byb3RvY29sPWh0dHBz
-O3RhZz12dWxrYW4tc2RrLSR7UFZ9IgotU1JDUkVWID0gIjMxN2NmZjA2MDg5Mzc4M2Y5NmQ0MTc0
-ZjUwNDkxZTYzNzRlYjM3MTQiCitTUkNfVVJJID0gImdpdDovL2dpdGh1Yi5jb20vS2hyb25vc0dy
-b3VwL1Z1bGthbi1WYWxpZGF0aW9uTGF5ZXJzLmdpdDticmFuY2g9bWFpbjtwcm90b2NvbD1odHRw
-czt0YWc9dnVsa2FuLXNkay0ke1BWfSIKK1NSQ1JFViA9ICI4Zjc0NjIzNGE4YjRkYjZlMGYxZjJj
-MjQxMjRiOTEzNWQ3YTRiODFmIgogCiBSRVFVSVJFRF9ESVNUUk9fRkVBVFVSRVMgPSAidnVsa2Fu
-IgogCi0tIAoyLjQ3LjEKCg==
+CkRhdGU6IFdlZCwgMTYgRGVjIDIwMjYgMDY6MjM6NDYgKzAwMDAKU3ViamVjdDogW1BBVENIXSBz
+cGlydi10b29sczogdXBncmFkZSAxLjQuMzYzLjAgLT4gMS40LjM3MC4wCgp2MjAyNi41IDIwMjYt
+MTEtMjMKICAtIEdlbmVyYWwKICAgIC0gQWRkIEJTRC0zLUNsYXVzZSB0byBMSUNFTlNFCiAgICAt
+IEZpeCBmaW5pdGUtcmFuZ2UgY2hlY2tzIGFuZCByb3VuZGluZyBjYXJyaWVzIGluIEhleEZsb2F0
+OjpjYXN0VG8KICAgIC0gQ01ha2U6IGluc3RhbGwgbGludGVyLmhwcCwgb3JkZXIgbGlicmFyaWVz
+IGluIFNQSVJWLVRvb2xzLnBjIGZvciBzdGF0aWMKICAgICAgbGlua2luZywgYW5kIGZpeCBUYXJn
+ZXQgdnMgVGFyZ2V0cyBuYW1pbmcgaW4gZXhwb3J0ZWQgY29uZmlnICgjNzAwMCwKICAgICAgIzY4
+NzUsICM2ODEwKQogICAgLSBCYXplbDogcmVtb3ZlIFdPUktTUEFDRQogICAgLSBJbXByb3ZlIGJ1
+aWxkIHRpbWUgYnkgbW92aW5nIGNvZGUgdG8gc291cmNlIGZpbGVzCiAgICAtIFZhcmlvdXMgYnVp
+bGQgc3lzdGVtIGFuZCBkZXBlbmRlbmN5IHVwZGF0ZXMgKEJhemVsLCBDTWFrZSwgQWJzZWlsLCBT
+UElSVi0KICAgICAgSGVhZGVycykKICAtIE9wdGltaXplcgogICAgLSBBZGQgcGFzcyB0byBjb252
+ZXJ0IHVuaWZvcm0gYnVmZmVycyB0byBwdXNoIGNvbnN0YW50cwogICAgLSBBZGQgbm9ud3JpdGFi
+bGUtcHJvcGFnYXRpb24gcGFzcwogICAgLSBBZGQgY29uc3RhbnQgZm9sZGluZyBmb3IgbW9yZSBH
+TFNMLnN0ZC40NTAgZXh0ZW5kZWQgaW5zdHJ1Y3Rpb25zLAogICAgICBpbmNsdWRpbmcgU0FicyBh
+bmQgRkFicyAoIzY5ODMsICM2OTMwKQogICAgLSBBZGQgT3BNZW1iZXJEZWNvcmF0ZUlkRVhUIHN1
+cHBvcnQKICAgIC0gQWxsb3cgU1BWX0tIUl9mbG9hdF9jb250cm9scyBpbiBsb2NhbCBvcHRpbWl6
+YXRpb25zCiAgICAtIEhhbmRsZSBPcFR5cGVDb29wZXJhdGl2ZU1hdHJpeE5WIGFuZCBPcFR5cGVW
+ZWN0b3JJZEVYVCBpbiBmaXgtc3RvcmFnZS0KICAgICAgY2xhc3MgYWNjZXNzIGNoYWlucyAoIzY5
+ODIsICM2OTcxKQogICAgLSBIYXJkZW4gcGFzc2VzIGFnYWluc3QgSUQgb3ZlcmZsb3cgYW5kIGZp
+eCBtZW1vcnkgbGVha3Mgb24gSUQgb3ZlcmZsb3cKICAgICAgKCM2ODc3LCAjNjg3OCwgIzY4ODcp
+CiAgICAtIFJlZHVjZSBtZW1vcnkgdXNhZ2UgaW4gcmVkdW5kYW5jeSBlbGltaW5hdGlvbgogICAg
+LSBDb3JyZWN0bmVzcyBmaXhlcyBmb3IgY29uc3RhbnQgZm9sZGluZzogT3BTZWxlY3Qgd2l0aCBz
+Y2FsYXIgY29uZGl0aW9uLAogICAgICA4LzE2LWJpdCBjb25zdGFudHMgd2l0aG91dCBJbnQ4L0lu
+dDE2LCBzcGVjIGNvbnN0YW50cywgT3BDb21wb3NpdGVJbnNlcnQKICAgICAgaW5kZXggYm91bmRz
+LCB2ZWN0b3IgcmVjaXByb2NhbHMsIGFuZCBmcDggKCM2ODQzLCAjNjk5MCwgIzY5OTMsICM2OTIy
+LAogICAgICAjNjkzNiwgIzY2NzcpCiAgICAtIENvcnJlY3RuZXNzIGZpeGVzIGZvciBjb21iaW5l
+LWFjY2Vzcy1jaGFpbnMgKCM3MDMwLCAjNzAzMSkKICAgIC0gU3RhYmlsaXR5IGZpeGVzIGZvciBt
+ZXJnZS1yZXR1cm4sIGxvb3AgZGVwZW5kZW5jZSBhbmFseXNpcywgbnVsbCBjb21wb3NpdGUKICAg
+ICAgY29uc3RhbnRzLCBjb29wZXJhdGl2ZSBtYXRyaXggcmVwbGljYXRlcywgZWxpbWluYXRlIGRl
+YWQgbWVtYmVycywgYW5kCiAgICAgIGZ1bmN0aW9uIGRlY2xhcmF0aW9ucyAoIzY4ODUsICM2OTg1
+LCAjNjk4NCwgIzY5NzUsICM2OTE2LCAjNjk5NSkKICAtIFZhbGlkYXRvcgogICAgLSBBbGxvdyBC
+RmxvYXQxNkFyaXRobWV0aWNFWFQgdG8gcGVybWl0IEJGbG9hdDE2IG9uIGFyaXRobWV0aWMvcmVs
+YXRpb25hbAogICAgICBvcHMgYW5kIE9wZW5DTC5zdGQgZXh0ZW5kZWQgaW5zdHJ1Y3Rpb25zCiAg
+ICAtIEltcHJvdmUgU1BWX0VYVF9kZXNjcmlwdG9yX2hlYXBzIHZhbGlkYXRpb24sIGluY2x1ZGlu
+ZwogICAgICBPcEltYWdlVGV4ZWxQb2ludGVyLCBkaXJlY3QgaGVhcCBhY2Nlc3MsIE9wQ29weU1l
+bW9yeSBvbiBvcGFxdWUKICAgICAgZGVzY3JpcHRvcnMsIE9mZnNldElkL0FycmF5U3RyaWRlSWQs
+IGFuZCBPcENvbnN0YW50U2l6ZU9mRVhUICgjNzAyMywKICAgICAgIzcwMjgsICM2OTI5LCAjNjkz
+NywgIzcwMjksICM2OTQ5LCAjNjkzOSkKICAgIC0gSW1wcm92ZSBOb25TZW1hbnRpYy5TaGFkZXIu
+RGVidWdJbmZvIHZhbGlkYXRpb24gYW5kIGZpeCByZWxhdGVkIGNyYXNoZXMKICAgICAgKCM2OTQ0
+LCAjNjk0MywgIzcwMjYsICM2OTY1LCAjNjk0NiwgIzY5MTUpCiAgICAtIFJlcXVpcmUgMzItYml0
+IGNvb3BlcmF0aXZlIG1hdHJpeCBsb2FkL3N0b3JlIHN0cmlkZXMgYW5kIHZhbGlkYXRlIENvb3BN
+YXQKICAgICAgTXVsQWRkIGZsb2F0IHdpdGggU2lnbmVkIG9wZXJhbmRzICgjNzAzMywgIzY5MjQp
+CiAgICAtIEFkZCByYXkgdHJhY2luZyBhbmQgcmF5IHF1ZXJ5IGNoZWNrczogc3RhdGljIFJheVF1
+ZXJ5L1JheVRyYWNpbmcgdmFsdWVzLAogICAgICBSYXlRdWVyeSBpbiBzdHJ1Y3RzLCBPcENvcHlP
+YmplY3Qgb2YgUmF5UXVlcnksIFJUIFZvbGF0aWxlIG1lbW9yeSBtb2RlbCwKICAgICAgYW5kIFNF
+UiBjYXBhYmlsaXR5IHJlcXVpcmVtZW50cyAoIzU1NjcsICM2ODk4LCAjNjk1MiwgIzY4NjgsICM3
+MDA3KQogICAgLSBGaXggdW50eXBlZCBwb2ludGVyIHZhbGlkYXRpb24gZm9yIE9wTGlmZXRpbWVT
+dGFydC9TdG9wLCB2YXJpYWJsZS1sZW5ndGgKICAgICAgYXJyYXlzLCBGUFJvdW5kaW5nTW9kZSwg
+YW5kIHN0b3JhZ2UgY2xhc3Mgb3BlcmFuZHMgKCM3MDEyLCAjNjkyOCwgIzY5NTYsCiAgICAgICM2
+OTQwKQogICAgLSBWYWxpZGF0ZSBPcEJyYW5jaENvbmRpdGlvbmFsIGJyYW5jaCB3ZWlnaHRzCiAg
+ICAtIEFkZCBFeGVjdXRpb25Nb2RlVGFrZXNJZE9wZXJhbmRzIHZhbGlkYXRpb24KICAgIC0gQWRk
+IFZ1bGthbiBjaGVja3M6IEltYWdlIG1hc2sgMDQ4NjUsIE9wVW5kZWYgcmVzdWx0IHR5cGUsIGJh
+bm5lZAogICAgICBPcENvbnN0YW50TnVsbCwgU3RlbmNpbFJlZlJlcGxhY2luZ0VYVCwgQm9vbCBp
+biBQaHlzaWNhbFN0b3JhZ2VCdWZmZXIsIGFuZAogICAgICBDb21wb25lbnQgb2YgYXJyYXktb2Yt
+YXJyYXlzICgjNjk2MSwgIzY5MzEsICM2OTYwLCAjNjkxNywgIzY5MzUsICM2ODY2KQogICAgLSBG
+aXggTWVzaCBidWlsdGluIHZhbGlkYXRpb24gYW5kIG1hdHJpeCBleHBsaWNpdCBsYXlvdXRzICgj
+Njk1OCwgIzY5NTcsCiAgICAgICM3MDIwKQogICAgLSBBZGQgT3BlbkNMIGNoZWNrczogcmVqZWN0
+IEluaXRpYWxpemVyIGZvciBXb3JrZ3JvdXAgT3BWYXJpYWJsZSBhbmQgcHJpbnRmCiAgICAgIGZv
+cm1hdCBwb2ludGVycyB0byBhcnJheXMgKCM3MDA2LCAjNjk0MikKICAgIC0gRG9uJ3QgbG9vayB0
+aHJvdWdoIHBvaW50ZXJzIHdoZW4gY2hlY2tpbmcgOC8xNi1iaXQgdHlwZXMKICAgIC0gUGVyZm9y
+bWFuY2UgaW1wcm92ZW1lbnRzLCByZWR1Y2luZyBwYXJzaW5nIHBhc3NlcyBhbmQgYWxsb2NhdGlv
+bnMgKCM2OTEwLAogICAgICAjNjkwNiwgIzY5MDcsICM2OTA5LCAjNjkwOCwgIzY5MDQsICM2OTA1
+KQogICAgLSBGaXggY3Jhc2hlcyBpbiBPcEFib3J0S0hSLCBwb2ludGVyIGNvbXBhcmUsIGFuZCBs
+b25nIHZlY3RvcgogICAgICBPcFZlY3RvclNodWZmbGUgKCM2OTM0LCAjNjkzOCwgIzY5MTgpCiAg
+LSBEaXNhc3NlbWJsZXIKICAgIC0gRml4IGNyYXNoIHdoZW4gcmVvcmRlcmluZyBibG9ja3Mgd2l0
+aCBtaXNzaW5nIGJyYW5jaCB0YXJnZXRzCiAgLSBGdXp6ZXIKICAgIC0gUmVzdHJpY3QgYXRvbWlj
+IGxvYWRzIGFuZCBzdG9yZXMgdG8gc2NhbGFyIHR5cGVzIGFuZCBoYW5kbGUgY29tcG9zaXRlcwog
+ICAgICB3aXRob3V0IHN0YXRpYyBpbmRleCBib3VuZHMgKCM2ODg5LCAjNjg5MCkKLS0tCiAuLi5D
+TWFrZUxpc3RzLURvLW5vdC11c2UtZm5vLWV4Y2VwdGlvbnMucGF0Y2ggfCAgNyArLS0KIC4uLl8x
+LjQuMzYzLjAuYmIgPT4gc3BpcnYtdG9vbHNfMS40LjM3MC4wLmJifSB8IDUwICsrKysrKysrKysr
+KysrKysrKy0KIDIgZmlsZXMgY2hhbmdlZCwgNTAgaW5zZXJ0aW9ucygrKSwgNyBkZWxldGlvbnMo
+LSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc3Bpci97c3BpcnYtdG9vbHNfMS40LjM2
+My4wLmJiID0+IHNwaXJ2LXRvb2xzXzEuNC4zNzAuMC5iYn0gKDQyJSkKCmRpZmYgLS1naXQgYS9t
+ZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc3Bpci9zcGlydi10b29scy8wMDAxLUNNYWtlTGlzdHMtRG8t
+bm90LXVzZS1mbm8tZXhjZXB0aW9ucy5wYXRjaCBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy9zcGly
+L3NwaXJ2LXRvb2xzLzAwMDEtQ01ha2VMaXN0cy1Eby1ub3QtdXNlLWZuby1leGNlcHRpb25zLnBh
+dGNoCmluZGV4IDExNjlhMDI2NDYuLmIzZTY2MzJmODggMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBl
+cy1ncmFwaGljcy9zcGlyL3NwaXJ2LXRvb2xzLzAwMDEtQ01ha2VMaXN0cy1Eby1ub3QtdXNlLWZu
+by1leGNlcHRpb25zLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy9zcGlyL3NwaXJ2
+LXRvb2xzLzAwMDEtQ01ha2VMaXN0cy1Eby1ub3QtdXNlLWZuby1leGNlcHRpb25zLnBhdGNoCkBA
+IC0xLDQgKzEsNCBAQAotRnJvbSBmMTFjOTMyZjE1YzkxYzNjYjc1NzlkZjhjOGY5YWRmNzNhMjNm
+MjYxIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSBkZTQ4YzgwZmU3MTIyOGJjNjBjMzAw
+MzU4NjU0YjU4N2MzNjExNjRkIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogTWF0aGll
+dSBEdWJvaXMtQnJpYW5kIDxtYXRoaWV1LmR1Ym9pcy1icmlhbmRAYm9vdGxpbi5jb20+CiBEYXRl
+OiBXZWQsIDMwIFNlcCAyMDI2IDExOjIxOjI3ICswMDAwCiBTdWJqZWN0OiBbUEFUQ0hdIENNYWtl
+TGlzdHM6IERvIG5vdCB1c2UgLWZuby1leGNlcHRpb25zCkBAIC0xMyw3ICsxMyw3IEBAIFNpZ25l
+ZC1vZmYtYnk6IE1hdGhpZXUgRHVib2lzLUJyaWFuZCA8bWF0aGlldS5kdWJvaXMtYnJpYW5kQGJv
+b3RsaW4uY29tPgogIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigt
+KQogCiBkaWZmIC0tZ2l0IGEvQ01ha2VMaXN0cy50eHQgYi9DTWFrZUxpc3RzLnR4dAotaW5kZXgg
+YjY5ZWM5ZmI1NGY4Li5lNjY2Y2Y1MTExMWEgMTAwNjQ0CitpbmRleCBmMGJhNjVkNy4uZjg0YzZi
+YTcgMTAwNjQ0CiAtLS0gYS9DTWFrZUxpc3RzLnR4dAogKysrIGIvQ01ha2VMaXN0cy50eHQKIEBA
+IC0xODgsNyArMTg4LDcgQEAgZnVuY3Rpb24oc3B2dG9vbHNfZGVmYXVsdF9jb21waWxlX29wdGlv
+bnMgVEFSR0VUKQpAQCAtMjUsNiArMjUsMyBAQCBpbmRleCBiNjllYzlmYjU0ZjguLmU2NjZjZjUx
+MTExYSAxMDA2NDQKICAKICAgICAgaWYoTk9UIEVOQUJMRV9SVFRJKQogICAgICAgICAgYWRkX2Nv
+bXBpbGVfb3B0aW9ucygtZm5vLXJ0dGkpCi0tLSAKLTIuMzkuNQotCmRpZmYgLS1naXQgYS9tZXRh
+L3JlY2lwZXMtZ3JhcGhpY3Mvc3Bpci9zcGlydi10b29sc18xLjQuMzYzLjAuYmIgYi9tZXRhL3Jl
+Y2lwZXMtZ3JhcGhpY3Mvc3Bpci9zcGlydi10b29sc18xLjQuMzcwLjAuYmIKc2ltaWxhcml0eSBp
+bmRleCA0MiUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NwaXIvc3BpcnYtdG9v
+bHNfMS40LjM2My4wLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc3Bpci9zcGly
+di10b29sc18xLjQuMzcwLjAuYmIKaW5kZXggNjIxYjFjYmM3Zi4uNTlhYTY1ZTU4MyAxMDA2NDQK
+LS0tIGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NwaXIvc3BpcnYtdG9vbHNfMS40LjM2My4wLmJi
+CisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy9zcGlyL3NwaXJ2LXRvb2xzXzEuNC4zNzAuMC5i
+YgpAQCAtMSwzICsxLDQ5IEBACisjIEZJWE1FOiB0aGUgTElDX0ZJTEVTX0NIS1NVTSB2YWx1ZXMg
+aGF2ZSBiZWVuIHVwZGF0ZWQgYnkgJ2RldnRvb2wgdXBncmFkZScuCisjIFRoZSBmb2xsb3dpbmcg
+aXMgdGhlIGRpZmZlcmVuY2UgYmV0d2VlbiB0aGUgb2xkIGFuZCB0aGUgbmV3IGxpY2Vuc2UgdGV4
+dC4KKyMgUGxlYXNlIHVwZGF0ZSB0aGUgTElDRU5TRSB2YWx1ZSBpZiBuZWVkZWQsIGFuZCBzdW1t
+YXJpemUgdGhlIGNoYW5nZXMgaW4KKyMgdGhlIGNvbW1pdCBtZXNzYWdlIHZpYSAnTGljZW5zZS1V
+cGRhdGU6JyB0YWcuCisjIChleGFtcGxlOiAnTGljZW5zZS1VcGRhdGU6IGNvcHlyaWdodCB5ZWFy
+cyB1cGRhdGVkLicpCisjCisjIFRoZSBjaGFuZ2VzOgorIworIyAtLS0gTElDRU5TRQorIyArKysg
+TElDRU5TRQorIyBAQCAtMjAwLDMgKzIwMCwzMiBAQAorIyAgICAgV0lUSE9VVCBXQVJSQU5USUVT
+IE9SIENPTkRJVElPTlMgT0YgQU5ZIEtJTkQsIGVpdGhlciBleHByZXNzIG9yIGltcGxpZWQuCisj
+ICAgICBTZWUgdGhlIExpY2Vuc2UgZm9yIHRoZSBzcGVjaWZpYyBsYW5ndWFnZSBnb3Zlcm5pbmcg
+cGVybWlzc2lvbnMgYW5kCisjICAgICBsaW1pdGF0aW9ucyB1bmRlciB0aGUgTGljZW5zZS4KKyMg
+KworIyArPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQorIyArRmlsZTogdXRpbHMv
+Z2l0LXN5bmMtZGVwcworIyArCisjICtSZWRpc3RyaWJ1dGlvbiBhbmQgdXNlIGluIHNvdXJjZSBh
+bmQgYmluYXJ5IGZvcm1zLCB3aXRoIG9yIHdpdGhvdXQKKyMgK21vZGlmaWNhdGlvbiwgYXJlIHBl
+cm1pdHRlZCBwcm92aWRlZCB0aGF0IHRoZSBmb2xsb3dpbmcgY29uZGl0aW9ucyBhcmUKKyMgK21l
+dDoKKyMgKworIyArICAgKiBSZWRpc3RyaWJ1dGlvbnMgb2Ygc291cmNlIGNvZGUgbXVzdCByZXRh
+aW4gdGhlIGFib3ZlIGNvcHlyaWdodAorIyArbm90aWNlLCB0aGlzIGxpc3Qgb2YgY29uZGl0aW9u
+cyBhbmQgdGhlIGZvbGxvd2luZyBkaXNjbGFpbWVyLgorIyArICAgKiBSZWRpc3RyaWJ1dGlvbnMg
+aW4gYmluYXJ5IGZvcm0gbXVzdCByZXByb2R1Y2UgdGhlIGFib3ZlCisjICtjb3B5cmlnaHQgbm90
+aWNlLCB0aGlzIGxpc3Qgb2YgY29uZGl0aW9ucyBhbmQgdGhlIGZvbGxvd2luZyBkaXNjbGFpbWVy
+CisjICtpbiB0aGUgZG9jdW1lbnRhdGlvbiBhbmQvb3Igb3RoZXIgbWF0ZXJpYWxzIHByb3ZpZGVk
+IHdpdGggdGhlCisjICtkaXN0cmlidXRpb24uCisjICsgICAqIE5laXRoZXIgdGhlIG5hbWUgb2Yg
+R29vZ2xlIEluYy4gbm9yIHRoZSBuYW1lcyBvZiBpdHMKKyMgK2NvbnRyaWJ1dG9ycyBtYXkgYmUg
+dXNlZCB0byBlbmRvcnNlIG9yIHByb21vdGUgcHJvZHVjdHMgZGVyaXZlZCBmcm9tCisjICt0aGlz
+IHNvZnR3YXJlIHdpdGhvdXQgc3BlY2lmaWMgcHJpb3Igd3JpdHRlbiBwZXJtaXNzaW9uLgorIyAr
+CisjICtUSElTIFNPRlRXQVJFIElTIFBST1ZJREVEIEJZIFRIRSBDT1BZUklHSFQgSE9MREVSUyBB
+TkQgQ09OVFJJQlVUT1JTCisjICsiQVMgSVMiIEFORCBBTlkgRVhQUkVTUyBPUiBJTVBMSUVEIFdB
+UlJBTlRJRVMsIElOQ0xVRElORywgQlVUIE5PVAorIyArTElNSVRFRCBUTywgVEhFIElNUExJRUQg
+V0FSUkFOVElFUyBPRiBNRVJDSEFOVEFCSUxJVFkgQU5EIEZJVE5FU1MgRk9SCisjICtBIFBBUlRJ
+Q1VMQVIgUFVSUE9TRSBBUkUgRElTQ0xBSU1FRC4gSU4gTk8gRVZFTlQgU0hBTEwgVEhFIENPUFlS
+SUdIVAorIyArT1dORVIgT1IgQ09OVFJJQlVUT1JTIEJFIExJQUJMRSBGT1IgQU5ZIERJUkVDVCwg
+SU5ESVJFQ1QsIElOQ0lERU5UQUwsCisjICtTUEVDSUFMLCBFWEVNUExBUlksIE9SIENPTlNFUVVF
+TlRJQUwgREFNQUdFUyAoSU5DTFVESU5HLCBCVVQgTk9UCisjICtMSU1JVEVEIFRPLCBQUk9DVVJF
+TUVOVCBPRiBTVUJTVElUVVRFIEdPT0RTIE9SIFNFUlZJQ0VTOyBMT1NTIE9GIFVTRSwKKyMgK0RB
+VEEsIE9SIFBST0ZJVFM7IE9SIEJVU0lORVNTIElOVEVSUlVQVElPTikgSE9XRVZFUiBDQVVTRUQg
+QU5EIE9OIEFOWQorIyArVEhFT1JZIE9GIExJQUJJTElUWSwgV0hFVEhFUiBJTiBDT05UUkFDVCwg
+U1RSSUNUIExJQUJJTElUWSwgT1IgVE9SVAorIyArKElOQ0xVRElORyBORUdMSUdFTkNFIE9SIE9U
+SEVSV0lTRSkgQVJJU0lORyBJTiBBTlkgV0FZIE9VVCBPRiBUSEUgVVNFCisjICtPRiBUSElTIFNP
+RlRXQVJFLCBFVkVOIElGIEFEVklTRUQgT0YgVEhFIFBPU1NJQklMSVRZIE9GIFNVQ0ggREFNQUdF
+LgorIyAKKyMKKwogU1VNTUFSWSAgPSAiVGhlIFNQSVItViBUb29scyBwcm9qZWN0IHByb3ZpZGVz
+IGFuIEFQSSBhbmQgY29tbWFuZHMgZm9yIFwKIHByb2Nlc3NpbmcgU1BJUi1WIG1vZHVsZXMiCiBE
+RVNDUklQVElPTiA9ICJUaGUgcHJvamVjdCBpbmNsdWRlcyBhbiBhc3NlbWJsZXIsIGJpbmFyeSBt
+b2R1bGUgcGFyc2VyLCBcCkBAIC01LDkgKzUxLDkgQEAgZGlzYXNzZW1ibGVyLCB2YWxpZGF0b3Is
+IGFuZCBvcHRpbWl6ZXIgZm9yIFNQSVItVi4iCiBIT01FUEFHRSA9ICJodHRwczovL2dpdGh1Yi5j
+b20vS2hyb25vc0dyb3VwL1NQSVJWLVRvb2xzIgogU0VDVElPTiA9ICJncmFwaGljcyIKIExJQ0VO
+U0UgID0gIkFwYWNoZS0yLjAiCi1MSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFO21k
+NT0zYjgzZWY5NjM4N2YxNDY1NWZjODU0ZGRjM2M2YmQ1NyIKK0xJQ19GSUxFU19DSEtTVU0gPSAi
+ZmlsZTovL0xJQ0VOU0U7bWQ1PWYxM2E1NmQ3YTNmM2EyM2I3YzMyNjEzYmZhODQ4N2FkIgogCi1T
+UkNSRVYgPSAiZWY5NmVkNzYzYjQzYjU5YjMzYjMxYjM2MmYwOWEwMmI3MjlmYTFjOSIKK1NSQ1JF
+ViA9ICIzNDBiNGM0MWY5MjYxMGQ5MTRhYmJmMzc1NGJhMjM1NDg1NmE1ODBmIgogU1JDX1VSSSA9
+ICJnaXQ6Ly9naXRodWIuY29tL0tocm9ub3NHcm91cC9TUElSVi1Ub29scy5naXQ7YnJhbmNoPW1h
+aW47cHJvdG9jb2w9aHR0cHM7dGFnPXZ1bGthbi1zZGstJHtQVn0gXAogICAgIGZpbGU6Ly8wMDAx
+LUNNYWtlTGlzdHMtRG8tbm90LXVzZS1mbm8tZXhjZXB0aW9ucy5wYXRjaCBcCiAgICAgIgotLSAK
+Mi40Ny4xCgo=
 
---===============1588130541419692965==
+--===============2142983681717485189==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -257,836 +511,255 @@ TARGET_SYS           = "x86_64-poky-linux"
 MACHINE              = "qemux86-64"
 SDKMACHINE           = "x86_64"
 DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-0255ff9b32ec03f8b566d40a7a33cd7f86fe61f8"
+DISTRO_VERSION       = "6.1.99+snapshot-6000a2875fd8c4dbc140b4a65721e4235ac97efe"
 TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:0255ff9b32ec03f8b566d40a7a33cd7f86fe61f8"
+meta                 = "tmp-auh-upgrades:6000a2875fd8c4dbc140b4a65721e4235ac97efe"
 meta-yocto-bsp       
 meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
 workspace            = "<unknown>:<unknown>"
 
 Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 156 Local 143 Mirrors 0 Missed 13 Current 429 (91% match, 97% complete)
+Sstate summary: Wanted 112 Local 99 Mirrors 0 Missed 13 Current 264 (88% match, 96% complete)
 done.
 NOTE: Executing Tasks
 NOTE: Setscene tasks completed
-NOTE: Running task 1297 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_recipe_qa)
-NOTE: Running task 1406 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_create_recipe_spdx)
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_recipe_qa: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_create_recipe_spdx: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 1419 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_fetch)
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_fetch: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_fetch: Succeeded
-NOTE: Running task 1420 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_unpack)
-NOTE: Running task 1421 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_prepare_recipe_sysroot)
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_unpack: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_unpack: Succeeded
-NOTE: Running task 1422 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_patch)
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_patch: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_patch: Succeeded
-NOTE: Running task 1423 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1424 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_generate_toolchain_file)
-NOTE: Running task 1425 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_populate_lic)
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_generate_toolchain_file: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_populate_lic: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_generate_toolchain_file: Succeeded
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: Running task 1426 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_configure)
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_populate_lic: Succeeded
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_configure: Started
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_configure: Succeeded
-NOTE: Running task 1427 of 1438 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_compile)
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_compile: Started
+NOTE: Running task 897 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_recipe_qa)
+NOTE: Running task 976 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_create_recipe_spdx)
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_recipe_qa: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 995 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_fetch)
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_fetch: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_fetch: Succeeded
+NOTE: Running task 996 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_unpack)
+NOTE: Running task 997 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_unpack: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_unpack: Succeeded
+NOTE: Running task 998 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_patch)
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_patch: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_patch: Succeeded
+NOTE: Running task 999 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_deploy_source_date_epoch)
+NOTE: Running task 1000 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_generate_toolchain_file)
+NOTE: Running task 1001 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_populate_lic)
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_generate_toolchain_file: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_populate_lic: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_generate_toolchain_file: Succeeded
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_populate_lic: Succeeded
+NOTE: Running task 1002 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_configure)
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_configure: Started
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_configure: Succeeded
+NOTE: Running task 1003 of 1014 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_compile)
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_compile: Started
 Log data follows:
 | DEBUG: Executing shell function do_compile
-| NOTE: VERBOSE=1 cmake --build /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build --target all --
-| Change Dir: '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build'
+| NOTE: VERBOSE=1 cmake --build /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build --target all --
+| Change Dir: '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build'
 | 
 | Run Build Command(s): ninja -v -j 16 all
-| [0/2] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot-native/usr/bin/cmake -P /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build/CMakeFiles/VerifyGlobs.cmake
-| [1/259] cd /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0 && /srv/pokybuild/yocto-worker/auh/build/buildtools/sysroots/x86_64-pokysdk-linux/usr/bin/python3 scripts/generate_settings.py
-| [2/259] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot -DVK_ENABLE_BETA_EXTENSIONS -DVK_USE_PLATFORM_WAYLAND_KHR -DVK_USE_PLATFORM_XCB_KHR -DVK_USE_PLATFORM_XLIB_KHR -DVK_USE_PLATFORM_XLIB_XRANDR_EXT -Dvvl_EXPORTS -isystem /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/external -isystem /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/. -isystem /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/v
- ulkan -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0=/usr/src/debug/vulkan-validation-layers/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build=/usr/src/debug/vulkan-validation-layers/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot-native=  -pipe
-  -fvisibility-inlines-hidden  -std=c++17 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpointer-arith -Wno-unused-parameter -MD -MT layers/CMakeFiles/vvl.dir/vvl.cpp.o -MF layers/CMakeFiles/vvl.dir/vvl.cpp.o.d -o layers/CMakeFiles/vvl.dir/vvl.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vvl.cpp
-| [3/259] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot -DSPV_ENABLE_UTILITY_CODE -DVK_ENABLE_BETA_EXTENSIONS -DVK_USE_PLATFORM_WAYLAND_KHR -DVK_USE_PLATFORM_XCB_KHR -DVK_USE_PLATFORM_XLIB_KHR -DVK_USE_PLATFORM_XLIB_XRANDR_EXT -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/. -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan -isystem /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/exter
- nal -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0=/usr/src/debug/vulkan-validation-layers/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build=/usr/src/debug/vulkan-validation-layers/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot-native=  -pipe -
- fvisibility-inlines-hidden  -std=c++17 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpointer-arith -Wno-unused-parameter -Winvalid-pch -x c++-header -include /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build/layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx -MD -MT layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.gch -MF layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.gch.d -o layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.gch -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build/layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.cxx
-| FAILED: [code=1] layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.gch
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot -DSPV_ENABLE_UTILITY_CODE -DVK_ENABLE_BETA_EXTENSIONS -DVK_USE_PLATFORM_WAYLAND_KHR -DVK_USE_PLATFORM_XCB_KHR -DVK_USE_PLATFORM_XLIB_KHR -DVK_USE_PLATFORM_XLIB_XRANDR_EXT -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/. -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan -isystem /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/external -m64
-  -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0=/usr/src/debug/vulkan-validation-layers/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build=/usr/src/debug/vulkan-validation-layers/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibil
- ity-inlines-hidden  -std=c++17 -fPIC -fvisibility=hidden -fvisibility-inlines-hidden -Wall -Wextra -Wpointer-arith -Wno-unused-parameter -Winvalid-pch -x c++-header -include /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build/layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx -MD -MT layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.gch -MF layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.gch.d -o layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.gch -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build/layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx.cxx
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/vk_dispatch_table_helper.h:32,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/./chassis/validation_object.h:44,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/state_tracker/state_tracker.h:25,
-|                  from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build/layers/CMakeFiles/vvl_core.dir/cmake_pch.hxx:36,
-|                  from <command-line>:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/vk_layer_dispatch_table.h:177:5: error: 'PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT' does not name a type; did you mean 'PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV'?
-|   177 |     PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesEXT GetPhysicalDeviceCooperativeVectorPropertiesEXT;
-|       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |     PFN_vkGetPhysicalDeviceCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/vk_layer_dispatch_table.h:199:5: error: 'PFN_vkGetPhysicalDeviceInternalHandleNV' does not name a type; did you mean 'PFN_vkGetPhysicalDeviceFeatures2'?
-|   199 |     PFN_vkGetPhysicalDeviceInternalHandleNV GetPhysicalDeviceInternalHandleNV;
-|       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |     PFN_vkGetPhysicalDeviceFeatures2
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/vk_layer_dispatch_table.h:871:5: error: 'PFN_vkConvertCooperativeVectorMatrixEXT' does not name a type; did you mean 'PFN_vkConvertCooperativeVectorMatrixNV'?
-|   871 |     PFN_vkConvertCooperativeVectorMatrixEXT ConvertCooperativeVectorMatrixEXT;
-|       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |     PFN_vkConvertCooperativeVectorMatrixNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/vk_layer_dispatch_table.h:873:5: error: 'PFN_vkCmdConvertCooperativeVectorMatrixEXT' does not name a type; did you mean 'PFN_vkCmdConvertCooperativeVectorMatrixNV'?
-|   873 |     PFN_vkCmdConvertCooperativeVectorMatrixEXT CmdConvertCooperativeVectorMatrixEXT;
-|       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |     PFN_vkCmdConvertCooperativeVectorMatrixNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/vk_layer_dispatch_table.h:925:5: error: 'PFN_vkGetDeviceInternalHandleNV' does not name a type
-|   925 |     PFN_vkGetDeviceInternalHandleNV GetDeviceInternalHandleNV;
-|       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/vk_layer_dispatch_table.h:926:5: error: 'PFN_vkGetQueueInternalHandleNV' does not name a type
-|   926 |     PFN_vkGetQueueInternalHandleNV GetQueueInternalHandleNV;
-|       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/vk_layer_dispatch_table.h:927:5: error: 'PFN_vkGetCommandBufferInternalHandleNV' does not name a type
-|   927 |     PFN_vkGetCommandBufferInternalHandleNV GetCommandBufferInternalHandleNV;
-|       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/./chassis/validation_object.h:45:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/./chassis/dispatch_object.h:122:5: error: 'VkPhysicalDeviceMaintenance12PropertiesKHR' does not name a type; did you mean 'VkPhysicalDeviceMaintenance10PropertiesKHR'?
-|   122 |     VkPhysicalDeviceMaintenance12PropertiesKHR maintenance12_props;
-|       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |     VkPhysicalDeviceMaintenance10PropertiesKHR
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/./chassis/dispatch_object.h:316:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_instance_methods.h:281:58: error: 'VkCooperativeVectorPropertiesEXT' has not been declared; did you mean 'VkCooperativeVectorPropertiesNV'?
-|   281 |                                                          VkCooperativeVectorPropertiesEXT* pProperties);
-|       |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                          VkCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_instance_methods.h:283:57: error: 'VkCooperativeVectorPropertiesEXT' has not been declared; did you mean 'VkCooperativeVectorPropertiesNV'?
-|   283 |                                                         VkCooperativeVectorPropertiesEXT* pProperties);
-|       |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                         VkCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_instance_methods.h:320:73: error: 'VkInternalHandleNV' has not been declared
-|   320 | void GetPhysicalDeviceInternalHandleNV(VkPhysicalDevice physicalDevice, VkInternalHandleNV* pHandle);
-|       |                                                                         ^~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/./chassis/dispatch_object.h:414:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_device_methods.h:1012:67: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  1012 | VkResult ConvertCooperativeVectorMatrixEXT(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo);
-|       |                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                   VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_device_methods.h:1013:66: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  1013 | VkResult ConvertCooperativeVectorMatrixNV(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo);
-|       |                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                  VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_device_methods.h:1015:49: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  1015 |                                           const VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
-|       |                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                 VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_device_methods.h:1017:48: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  1017 |                                          const VkConvertCooperativeVectorMatrixInfoEXT* pInfos);
-|       |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_device_methods.h:1106:49: error: 'VkInternalHandleNV' has not been declared
-|  1106 | void GetDeviceInternalHandleNV(VkDevice device, VkInternalHandleNV* pHandle);
-|       |                                                 ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_device_methods.h:1107:46: error: 'VkInternalHandleNV' has not been declared
-|  1107 | void GetQueueInternalHandleNV(VkQueue queue, VkInternalHandleNV* pHandle);
-|       |                                              ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/dispatch_object_device_methods.h:1108:70: error: 'VkInternalHandleNV' has not been declared
-|  1108 | void GetCommandBufferInternalHandleNV(VkCommandBuffer commandBuffer, VkInternalHandleNV* pHandle);
-|       |                                                                      ^~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/./chassis/validation_object.h:140:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1290:77: error: 'VkCooperativeVectorPropertiesEXT' has not been declared; did you mean 'VkCooperativeVectorPropertiesNV'?
-|  1290 |                                                                             VkCooperativeVectorPropertiesEXT* pProperties,
-|       |                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                             VkCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1295:75: error: 'VkCooperativeVectorPropertiesEXT' has not been declared; did you mean 'VkCooperativeVectorPropertiesNV'?
-|  1295 |                                                                           VkCooperativeVectorPropertiesEXT* pProperties,
-|       |                                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                           VkCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1299:76: error: 'VkCooperativeVectorPropertiesEXT' has not been declared; did you mean 'VkCooperativeVectorPropertiesNV'?
-|  1299 |                                                                            VkCooperativeVectorPropertiesEXT* pProperties,
-|       |                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                            VkCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1303:76: error: 'VkCooperativeVectorPropertiesEXT' has not been declared; did you mean 'VkCooperativeVectorPropertiesNV'?
-|  1303 |                                                                            VkCooperativeVectorPropertiesEXT* pProperties,
-|       |                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                            VkCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1308:74: error: 'VkCooperativeVectorPropertiesEXT' has not been declared; did you mean 'VkCooperativeVectorPropertiesNV'?
-|  1308 |                                                                          VkCooperativeVectorPropertiesEXT* pProperties,
-|       |                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                          VkCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1311:75: error: 'VkCooperativeVectorPropertiesEXT' has not been declared; did you mean 'VkCooperativeVectorPropertiesNV'?
-|  1311 |                                                                           VkCooperativeVectorPropertiesEXT* pProperties,
-|       |                                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                           VkCooperativeVectorPropertiesNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1451:96: error: 'VkInternalHandleNV' has not been declared
-|  1451 | virtual bool PreCallValidateGetPhysicalDeviceInternalHandleNV(VkPhysicalDevice physicalDevice, VkInternalHandleNV* pHandle,
-|       |                                                                                                ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1455:94: error: 'VkInternalHandleNV' has not been declared
-|  1455 | virtual void PreCallRecordGetPhysicalDeviceInternalHandleNV(VkPhysicalDevice physicalDevice, VkInternalHandleNV* pHandle,
-|       |                                                                                              ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_instance_methods.h:1457:95: error: 'VkInternalHandleNV' has not been declared
-|  1457 | virtual void PostCallRecordGetPhysicalDeviceInternalHandleNV(VkPhysicalDevice physicalDevice, VkInternalHandleNV* pHandle,
-|       |                                                                                               ^~~~~~~~~~~~~~~~~~
-| In file included from /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/./chassis/validation_object.h:448:
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6096:86: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6096 | virtual bool PreCallValidateConvertCooperativeVectorMatrixEXT(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo,
-|       |                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                                      VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6100:84: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6100 | virtual void PreCallRecordConvertCooperativeVectorMatrixEXT(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo,
-|       |                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                                    VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6102:85: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6102 | virtual void PostCallRecordConvertCooperativeVectorMatrixEXT(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo,
-|       |                                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                                     VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6104:85: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6104 | virtual bool PreCallValidateConvertCooperativeVectorMatrixNV(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo,
-|       |                                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                                     VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6108:83: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6108 | virtual void PreCallRecordConvertCooperativeVectorMatrixNV(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo,
-|       |                                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                                   VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6110:84: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6110 | virtual void PostCallRecordConvertCooperativeVectorMatrixNV(VkDevice device, const VkConvertCooperativeVectorMatrixInfoEXT* pInfo,
-|       |                                                                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                                    VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6113:72: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6113 |                                                                  const VkConvertCooperativeVectorMatrixInfoEXT* pInfos,
-|       |                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                        VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6118:70: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6118 |                                                                const VkConvertCooperativeVectorMatrixInfoEXT* pInfos,
-|       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                      VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6121:71: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6121 |                                                                 const VkConvertCooperativeVectorMatrixInfoEXT* pInfos,
-|       |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                       VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6124:71: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6124 |                                                                 const VkConvertCooperativeVectorMatrixInfoEXT* pInfos,
-|       |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                       VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6129:69: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6129 |                                                               const VkConvertCooperativeVectorMatrixInfoEXT* pInfos,
-|       |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                     VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6132:70: error: 'VkConvertCooperativeVectorMatrixInfoEXT' does not name a type; did you mean 'VkConvertCooperativeVectorMatrixInfoNV'?
-|  6132 |                                                                const VkConvertCooperativeVectorMatrixInfoEXT* pInfos,
-|       |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-|       |                                                                      VkConvertCooperativeVectorMatrixInfoNV
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6667:72: error: 'VkInternalHandleNV' has not been declared
-|  6667 | virtual bool PreCallValidateGetDeviceInternalHandleNV(VkDevice device, VkInternalHandleNV* pHandle,
-|       |                                                                        ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6671:70: error: 'VkInternalHandleNV' has not been declared
-|  6671 | virtual void PreCallRecordGetDeviceInternalHandleNV(VkDevice device, VkInternalHandleNV* pHandle, const RecordObject& record_obj) {}
-|       |                                                                      ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6672:71: error: 'VkInternalHandleNV' has not been declared
-|  6672 | virtual void PostCallRecordGetDeviceInternalHandleNV(VkDevice device, VkInternalHandleNV* pHandle, const RecordObject& record_obj) {
-|       |                                                                       ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6674:69: error: 'VkInternalHandleNV' has not been declared
-|  6674 | virtual bool PreCallValidateGetQueueInternalHandleNV(VkQueue queue, VkInternalHandleNV* pHandle,
-|       |                                                                     ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6678:67: error: 'VkInternalHandleNV' has not been declared
-|  6678 | virtual void PreCallRecordGetQueueInternalHandleNV(VkQueue queue, VkInternalHandleNV* pHandle, const RecordObject& record_obj) {}
-|       |                                                                   ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6679:68: error: 'VkInternalHandleNV' has not been declared
-|  6679 | virtual void PostCallRecordGetQueueInternalHandleNV(VkQueue queue, VkInternalHandleNV* pHandle, const RecordObject& record_obj) {}
-|       |                                                                    ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6680:93: error: 'VkInternalHandleNV' has not been declared
-|  6680 | virtual bool PreCallValidateGetCommandBufferInternalHandleNV(VkCommandBuffer commandBuffer, VkInternalHandleNV* pHandle,
-|       |                                                                                             ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6684:91: error: 'VkInternalHandleNV' has not been declared
-|  6684 | virtual void PreCallRecordGetCommandBufferInternalHandleNV(VkCommandBuffer commandBuffer, VkInternalHandleNV* pHandle,
-|       |                                                                                           ^~~~~~~~~~~~~~~~~~
-| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/sources/vulkan-validation-layers-1.4.370.0/layers/vulkan/generated/validation_object_device_methods.h:6686:92: error: 'VkInternalHandleNV' has not been declared
-|  6686 | virtual void PostCallRecordGetCommandBufferInternalHandleNV(VkCommandBuffer commandBuffer, VkInternalHandleNV* pHandle,
-|       |                                                                                            ^~~~~~~~~~~~~~~~~~
+| [1/385] cd /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build && /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/cmake -DCHANGES_FILE=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/CHANGES -DTEMPLATE_FILE=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/cmake/SPIRV-Tools.pc.in -DOUT_FILE=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/SPIRV-Tools.pc -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_INCLUDEDIR=include -DSPIRV_LIBRARIES=-lSPIRV-Tools-link\ -lSPIRV-Tools-opt\ -lSPIRV-Tools -P /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/cmake/write_pkg
+ _config.cmake
+| [2/385] cd /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build && /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/cmake -DCHANGES_FILE=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/CHANGES -DTEMPLATE_FILE=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/cmake/SPIRV-Tools-shared.pc.in -DOUT_FILE=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/SPIRV-Tools-shared.pc -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_INCLUDEDIR=include -DSPIRV_SHARED_LIBRARIES=-lSPIRV-Tools-shared -P /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/cmake/write_pkg_config.cma
+ ke
+| [3/385] cd /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/source && /srv/pokybuild/yocto-worker/auh/build/buildtools/sysroots/x86_64-pokysdk-linux/usr/bin/python3 /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/utils/generate_language_headers.py --extinst-grammar=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.debuginfo.grammar.json --extinst-output-path=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/DebugInfo.h
+| [4/385] cd /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/source && /srv/pokybuild/yocto-worker/auh/build/buildtools/sysroots/x86_64-pokysdk-linux/usr/bin/python3 /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/utils/generate_language_headers.py --extinst-grammar=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.opencl.debuginfo.100.grammar.json --extinst-output-path=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/OpenCLDebugInfo100.h
+| [5/385] cd /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/source && /srv/pokybuild/yocto-worker/auh/build/buildtools/sysroots/x86_64-pokysdk-linux/usr/bin/python3 /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/utils/update_build_version.py /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/CHANGES /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/build-version.inc
+| [6/385] cd /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/source && /srv/pokybuild/yocto-worker/auh/build/buildtools/sysroots/x86_64-pokysdk-linux/usr/bin/python3 /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/utils/ggt.py --core-tables-body-output=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/core_tables_body.inc --core-tables-header-output=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/core_tables_header.inc --spirv-core-grammar=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/spirv.core.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extin
+ st.glsl.std.450.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.opencl.std.100.grammar.json --extinst=CLDEBUG100_,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.opencl.debuginfo.100.grammar.json --extinst=SHDEBUG100_,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.nonsemantic.shader.debuginfo.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.spv-amd-shader-explicit-vertex-parameter.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.spv
+ -amd-shader-trinary-minmax.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.spv-amd-gcn-shader.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.spv-amd-shader-ballot.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.debuginfo.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.nonsemantic.clspvreflection.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.nonsemantic.vkspreflection.grammar.json -
+ -extinst=TOSA_,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.tosa.001000.1.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.arm.motion-engine.100.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.nonsemantic.graph.debuginfo.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.arm.experimental-ml-operations.grammar.json --extinst=,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/unified1/extinst.nonsemantic.debugprintf.grammar.json
+| [7/385] cd /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/source && /srv/pokybuild/yocto-worker/auh/build/buildtools/sysroots/x86_64-pokysdk-linux/usr/bin/python3 /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/utils/generate_registry_tables.py --xml=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot/usr/include/spirv/spir-v.xml --generator-output=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build/generators.inc
+| [8/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-prefi
+ x-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/software_version.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/software_version.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/
+ software_version.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/software_version.cpp
+| [9/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-prefi
+ x-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/spirv_endian.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/spirv_endian.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/spirv_en
+ dian.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/spirv_endian.cpp
+| [10/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/spirv_fuzzer_options.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/spirv_fuzzer_options.cpp.o.d -o source/CMakeFiles/SPIRV-T
+ ools.dir/spirv_fuzzer_options.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/spirv_fuzzer_options.cpp
+| [11/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/print.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/print.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/print.cpp.o -c /srv/p
+ okybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/print.cpp
+| [12/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/spirv_optimizer_options.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/spirv_optimizer_options.cpp.o.d -o source/CMakeFiles/S
+ PIRV-Tools.dir/spirv_optimizer_options.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/spirv_optimizer_options.cpp
+| [13/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/util/bit_vector.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/util/bit_vector.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/u
+ til/bit_vector.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/util/bit_vector.cpp
+| [14/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/ext_inst.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/ext_inst.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/ext_inst.cpp.o 
+ -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/ext_inst.cpp
+| [15/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/spirv_validator_options.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/spirv_validator_options.cpp.o.d -o source/CMakeFiles/S
+ PIRV-Tools.dir/spirv_validator_options.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/spirv_validator_options.cpp
+| [16/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/util/string_utils.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/util/string_utils.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.d
+ ir/util/string_utils.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/util/string_utils.cpp
+| [17/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/spirv_reducer_options.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/spirv_reducer_options.cpp.o.d -o source/CMakeFiles/SPIRV
+ -Tools.dir/spirv_reducer_options.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/spirv_reducer_options.cpp
+| [18/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/assembly_grammar.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/assembly_grammar.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir
+ /assembly_grammar.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/assembly_grammar.cpp
+| [19/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/extensions.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/extensions.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/extensions.
+ cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/extensions.cpp
+| [20/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/libspirv.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/libspirv.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/libspirv.cpp.o 
+ -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/libspirv.cpp
+| [21/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/opcode.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/opcode.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/opcode.cpp.o -c /sr
+ v/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/opcode.cpp
+| [22/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/diagnostic.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/diagnostic.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/diagnostic.
+ cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/diagnostic.cpp
+| [23/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/spirv_target_env.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/spirv_target_env.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir
+ /spirv_target_env.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/spirv_target_env.cpp
+| [24/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/to_string.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/to_string.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/to_string.cpp
+ .o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/to_string.cpp
+| [25/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/parsed_operand.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/parsed_operand.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/par
+ sed_operand.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/parsed_operand.cpp
+| [26/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/operand.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/operand.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/operand.cpp.o -c 
+ /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/operand.cpp
+| [27/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/table.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/table.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/table.cpp.o -c /srv/p
+ okybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/table.cpp
+| [28/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/table2.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/table2.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/table2.cpp.o -c /sr
+ v/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/table2.cpp
+| [29/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/binary.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/binary.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/binary.cpp.o -c /sr
+ v/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/binary.cpp
+| [30/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_adjacency.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_adjacency.cpp.o.d -o source/CMakeFiles/SPI
+ RV-Tools.dir/val/validate_adjacency.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_adjacency.cpp
+| [31/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/name_mapper.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/name_mapper.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/name_mapp
+ er.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/name_mapper.cpp
+| [32/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_barriers.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_barriers.cpp.o.d -o source/CMakeFiles/SPIRV
+ -Tools.dir/val/validate_barriers.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_barriers.cpp
+| [33/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_bitwise.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_bitwise.cpp.o.d -o source/CMakeFiles/SPIRV-T
+ ools.dir/val/validate_bitwise.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_bitwise.cpp
+| [34/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_atomics.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_atomics.cpp.o.d -o source/CMakeFiles/SPIRV-T
+ ools.dir/val/validate_atomics.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_atomics.cpp
+| [35/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/disassemble.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/disassemble.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/disassemb
+ le.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/disassemble.cpp
+| [36/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/text_handler.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/text_handler.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/text_ha
+ ndler.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/text_handler.cpp
+| [37/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/text.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/text.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/text.cpp.o -c /srv/poky
+ build/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/text.cpp
+| [38/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_capability.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_capability.cpp.o.d -o source/CMakeFiles/S
+ PIRV-Tools.dir/val/validate_capability.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_capability.cpp
+| [39/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_arithmetics.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_arithmetics.cpp.o.d -o source/CMakeFiles
+ /SPIRV-Tools.dir/val/validate_arithmetics.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_arithmetics.cpp
+| [40/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_annotation.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_annotation.cpp.o.d -o source/CMakeFiles/S
+ PIRV-Tools.dir/val/validate_annotation.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_annotation.cpp
+| [41/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/util/parse_number.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/util/parse_number.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.d
+ ir/util/parse_number.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/util/parse_number.cpp
+| [42/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/val/val
+ idate.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate.cpp
+| [43/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_debug.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_debug.cpp.o.d -o source/CMakeFiles/SPIRV-Tools
+ .dir/val/validate_debug.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_debug.cpp
+| [44/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_extensions.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_extensions.cpp.o.d -o source/CMakeFiles/S
+ PIRV-Tools.dir/val/validate_extensions.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_extensions.cpp
+| FAILED: [code=1] source/CMakeFiles/SPIRV-Tools.dir/val/validate_extensions.cpp.o
+| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-prefix-map  -
+ ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_extensions.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_extensions.cpp.o.d -o source/CMakeFiles/SPIRV-Tool
+ s.dir/val/validate_extensions.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_extensions.cpp
+| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_extensions.cpp: In function 'spv_result_t spvtools::val::{anonymous}::ValidateExtInstFloatEncoding(spvtools::val::ValidationState_t&, const spvtools::val::Instruction*, spv_ext_inst_type_t)':
+| /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_extensions.cpp:175:40: error: 'BFloat16ArithmeticEXT' is not a member of 'spv::Capability'
+|   175 |       _.HasCapability(spv::Capability::BFloat16ArithmeticEXT);
+|       |                                        ^~~~~~~~~~~~~~~~~~~~~
+| [45/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_composites.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_composites.cpp.o.d -o source/CMakeFiles/S
+ PIRV-Tools.dir/val/validate_composites.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_composites.cpp
+| [46/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_derivatives.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_derivatives.cpp.o.d -o source/CMakeFiles
+ /SPIRV-Tools.dir/val/validate_derivatives.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_derivatives.cpp
+| [47/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_execution_limitations.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_execution_limitations.cpp.o.d 
+ -o source/CMakeFiles/SPIRV-Tools.dir/val/validate_execution_limitations.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_execution_limitations.cpp
+| [48/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_constants.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_constants.cpp.o.d -o source/CMakeFiles/SPI
+ RV-Tools.dir/val/validate_constants.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_constants.cpp
+| [49/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_dot_product.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_dot_product.cpp.o.d -o source/CMakeFiles
+ /SPIRV-Tools.dir/val/validate_dot_product.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_dot_product.cpp
+| [50/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_conversion.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_conversion.cpp.o.d -o source/CMakeFiles/S
+ PIRV-Tools.dir/val/validate_conversion.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_conversion.cpp
+| [51/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_group.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_group.cpp.o.d -o source/CMakeFiles/SPIRV-Tools
+ .dir/val/validate_group.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_group.cpp
+| [52/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_function.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_function.cpp.o.d -o source/CMakeFiles/SPIRV
+ -Tools.dir/val/validate_function.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_function.cpp
+| [53/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_graph.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_graph.cpp.o.d -o source/CMakeFiles/SPIRV-Tools
+ .dir/val/validate_graph.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_graph.cpp
+| [54/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_id.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_id.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir/v
+ al/validate_id.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_id.cpp
+| [55/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_decorations.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_decorations.cpp.o.d -o source/CMakeFiles
+ /SPIRV-Tools.dir/val/validate_decorations.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_decorations.cpp
+| [56/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_explicit_layout.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_explicit_layout.cpp.o.d -o source/CM
+ akeFiles/SPIRV-Tools.dir/val/validate_explicit_layout.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_explicit_layout.cpp
+| [57/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_cfg.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_cfg.cpp.o.d -o source/CMakeFiles/SPIRV-Tools.dir
+ /val/validate_cfg.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_cfg.cpp
+| [58/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_image.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_image.cpp.o.d -o source/CMakeFiles/SPIRV-Tools
+ .dir/val/validate_image.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_image.cpp
+| [59/385] /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native/usr/bin/x86_64-poky-linux/x86_64-poky-linux-g++ --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot -DSPIRV_COLOR_TERMINAL -DSPIRV_TIMER_ENABLED -DSPIRV_Tools_EXPORTS -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0 -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/include -I/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security  --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot  -O2 -g -fcanon-pref
+ ix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build=/usr/src/debug/spirv-tools/1.4.370.0  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/recipe-sysroot-native=  -pipe -fvisibility-inlines-hidden -O2 -g -DNDEBUG -std=c++17 -fPIC -fno-rtti -Wall -Wextra -Wnon-virtual-dtor -Wno-missing-field-initializers -Werror -Wno-long-long -Wshadow -Wundef -Wconversion -Wno-sign-conversion -MD -MT source/CMakeFiles/SPIRV-Tools.dir/val/validate_builtins.cpp.o -MF source/CMakeFiles/SPIRV-Tools.dir/val/validate_builtins.cpp.o.d -o source/CMakeFiles/SPIRV
+ -Tools.dir/val/validate_builtins.cpp.o -c /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/sources/spirv-tools-1.4.370.0/source/val/validate_builtins.cpp
 | ninja: build stopped: subcommand failed.
 | 
-| WARNING: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/temp/run.do_compile.2056481:152 exit 1 from 'eval ${DESTDIR:+DESTDIR=${DESTDIR} }VERBOSE=1 cmake --build '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/build' "$@" -- ${EXTRA_OECMAKE_BUILD}'
+| WARNING: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/temp/run.do_compile.2003366:147 exit 1 from 'eval ${DESTDIR:+DESTDIR=${DESTDIR} }VERBOSE=1 cmake --build '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/build' "$@" -- ${EXTRA_OECMAKE_BUILD}'
 | WARNING: Backtrace (BB generated script):
-| 	#1: cmake_runcmake_build, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/temp/run.do_compile.2056481, line 152
-| 	#2: cmake_do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/temp/run.do_compile.2056481, line 146
-| 	#3: do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/temp/run.do_compile.2056481, line 141
-| 	#4: main, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/temp/run.do_compile.2056481, line 165
-NOTE: recipe vulkan-validation-layers-1.4.370.0-r0: task do_compile: Failed
-NOTE: Tasks Summary: Attempted 1427 tasks of which 1416 didn't need to be rerun and 1 failed.
+| 	#1: cmake_runcmake_build, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/temp/run.do_compile.2003366, line 147
+| 	#2: cmake_do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/temp/run.do_compile.2003366, line 141
+| 	#3: do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/temp/run.do_compile.2003366, line 136
+| 	#4: main, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/temp/run.do_compile.2003366, line 160
+NOTE: recipe spirv-tools-1_1.4.370.0-r0: task do_compile: Failed
+NOTE: Tasks Summary: Attempted 1003 tasks of which 992 didn't need to be rerun and 1 failed.
 NOTE: Writing buildhistory
 NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261216063811.txt
+NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261216062319.txt
 You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261216063811.txt [-s server]
+  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261216062319.txt [-s server]
 NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
 
 Summary: 1 task failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_compile
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/temp/log.do_compile.2056481
+  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_compile
+    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/temp/log.do_compile.2003366
 Summary: There was 1 ERROR message, returning a non-zero exit code.
-ERROR: vulkan-validation-layers-1.4.370.0-r0 do_compile: Execution of '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/temp/run.do_compile.2056481' failed with exit code 1
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/vulkan-validation-layers/1.4.370.0/temp/log.do_compile.2056481
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-validation-layers_1.4.370.0.bb:do_compile) failed with exit code '1'
+ERROR: spirv-tools-1_1.4.370.0-r0 do_compile: Execution of '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/temp/run.do_compile.2003366' failed with exit code 1
+ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/spirv-tools/1.4.370.0/temp/log.do_compile.2003366
+ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/spir/spirv-tools_1.4.370.0.bb:do_compile) failed with exit code '1'
 
---===============1588130541419692965==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename="vulkan-validation-layers-changelog.txt"
-
-layers: Improve acquire semaphore error messages
-layers: Fix if sre in copy descriptor is destroyed
-layers: Fix sampler not used in Combined Image Sampler
-layers: Add 371 VUID
-layers: Better stencil image error message
-layers: Fix layout check for secondary command buffer
-gpuav: Fix picked desc mode for validation pipes
-layers: Validate LOAD_OP_CLEAR with read-only image layouts
-gpuav: Fix shader stage create info acess
-gpuav: Fix pipeline robustness
-layers: Add missing VK_KHR_external_fence_fd VU
-sync: Enable fine-grained locking
-layers: Add rendering/fb object tracking
-gpuav: Fix Depth copy texel math
-layers: Remove CommandBufferSubState::NotifyInvalidate
-layers: Fix TransformFeedback bindingCount
-gpuav: Fix Variable ID clashing
-layers: Validate VkRenderingInfo in vkGetDynamicRenderingTilePropertiesQCOM
-gpuav: Spelling nit fixes
-layers: Fix implicit command buffer reset
-gpuav: Handle vkCreateFence failing
-gpuav: Handle empty DSL in Descriptor Buffer
-layers: Move registered acceleration structure into state map
-layers: Track acceleration structure addresses at creation
-layers: Fix VUID 01069 for negative lod biases
-gpuav: Handle Variable Descriptor Count
-layers: Coop Mat 08985 fix
-layers: Fix ShaderObject Subgroup
-layers: Add VK_EXT_external_semaphore_drm_syncobj
-layers: Fix GeoTess Point Size
-sync: Capture secondary recordings for replay
-layers: Handle destroyed image in command buffer
-sync: Assign opaque image addresses at bind time
-build: Workaround GN
-layers: Remove VK_KHR_portability_subset
-build: Update to header 1.4.370
-layers: Pass LogObjectList to VkRenderingInfo validation
-gpuav: Rename namespace glsl to shader
-tests: Test ds resolve attachment layout
-layers: Fix ds resolve attachment layout
-deps: Update SPIR-V for SDK
-sync: Store SyncEventState by value
-tests: Fix AMD coherent memory dependency
-layers: Handle destroyed pipelines
-gpuav: Handle pipeline robustness
-sync: Deep copy event state when validating secondary
-layers: Remove ASHostGeomCacheInitializer
-gpuav: Convert BDA pass to use AccessPath
-layers: Redo atexit workaround
-layers: Add missing object tracking for DGC
-gpuav: Fix DGC with VertexAttributeFetchOob pass
-sync: Lock statistics while reading them for a report
-layers: Fix Heap Reserved Range locking
-layers: Fix data race on queue debug labels
-layers: Fix reading VkRenderingInputAttachmentIndexInfo from CB
-layers: Fix vkSetLatencySleepModeNV threading
-layers: Move 03357 outside pSizes check
-scripts: Fix Slang compiltation
-layers: Use per-mip slice counts for 3d layout transitions
-layers: Refactor image mip extent helpers
-layers: Fix structs in interface locations
-gpuav: Fix not replacing Ids in AccessPath
-tests: Remove unused DescriptorPool::CreateInfo
-gpuav: Add ShaderAbort support
-layers: Fix template descriptor lifetime
-layers: Fix TaskPayload not handled with spec constant
-layers: Check nested structs in Location decorated blocks
-layers: Remove VK_AMD_draw_indirect_count
-thread: Prevent leaks in threading
-sync: Validate argument buffer reads for indirect count draws
-gpuav: Collect indirect draw counts for syncval
-layers: Handle aliased memory in DAC
-layers: Add DGC note around null layout
-layers: Fix DescriptorMode interaction logic
-layers: Ignore BufferBlock for Uniform 8/16-bit storage checks
-gpuav: Stop using VkBufferMemoryBarrier
-gpuav: Fix dumped file names
-layers: Better hint for 00997
-layers: Revert reserved range heap offset
-layers: Fix object tracker for reused oldSwapchain images
-tests: Fix mimalloc memory leak
-gpuav: Fix forward pointers
-gpuav: BDA atomic and off-by-one
-layers: Fix VUID function name for 09600
-tests: Test MSAA with WSI for 01430
-layers: Add maxShaderAbortMessageSize VU
-gpuav: Handle global undef pointers
-layers: Remove 01564
-tests: Fix GPU-AV Tess tests
-gpuav: Handle loop headers
-layers: Add CoopMat null descriptor check
-tests: Add a InitGpuAvFrameworkForRayTracing
-layers: Upstream shader object EXT fixes
-gpuav: Skip data race pass on Subgroup shared barriers
-layers: Add missing cmd validation
-gpuav: Skip opacity micromap builds in BLAS validation
-spirv: Use spirv.hpp result/type helper
-gpuav: Include count buffer offset in descriptor range
-scripts: Update deps
-tests: Test VK_NULL_HANDLE in AS reference
-layers: Allow VK_NULL_HANDLE instance references
-tests: Use VkDeviceQueueCreateFlags
-tests: Add option to initialize vkt::Device with a protected queue
-layers: Validate event 01182 VUID
-layers: Update VUs for 1.4.369
-layers: Breakup manual_PreCallValidateCreateGraphicsPipelines
-layers: Fix pipeline stage level robustness
-tests: Line rasterization with discard enable
-layers: Fix 02766 with rasterizerDiscardEnable
-build: Update to header 1.4.369
-layers: Pass ignored attachmentCount for Windows Intel bug
-layers: Fix ownership transfers for 3d images with maintenance9
-layers: Cache CanTransitionDepthSlices per image
-layers: Add hint for vkGetDeviceFaultReportsKHR
-layers: Fix subtle off by one issues
-tests: Test vkCreateRenderPass2
-layers: Add missing PostCallRecordCreateRenderPass2
-layers: Add missing alias functions
-sync: Track semaphores and fences in vkQueueBindSparse
-layers: Fix 06594 message loc
-tests: Use vkt::DescriptorHeap
-layers: Add new heap offset zero check
-tests: Add more deferred syncval tests
-Support for ARM64X builds (#13736)\
-layers: Upstream ShaderObject
-sync: Fix fence wait for wait-before-signal submits
-tests: Test deferred syncval state tracking
-layers: Nit fixes for DGC
-build: Stop disabling MSVC warning 4267 in tests
-layers: Normalize image layout ranges using encoder bounds
-docs: Update AGENTS.md for build/testing
-sync: Preserve state updates in deferred validation
-sync: Add deferred full validation option
-tests: Test MSRTSS with VkImageSwapchainCreateInfoKHR
-layers: Update valid swapchain flags
-layers: Upstream untyped pointer fixes
-tests: Test ignored lineStippleFactor
-layers: Fix 02767 checking wrong dynamic state
-build: Stop disabling MSVC warnings 4324, 4389, 4457 and 4702
-gpuav: Flush debug printf messages on device loss
-dump: Improve DGC
-gpuav: Try to log error buffers on device loss
-gpuav: Validate OpCopyMemorySized in Sanitizer pass
-tests: Use zero batches for empty queue submissions
-sync: Skip repeated timeline host waits
-sync: Execute queue commands
-tests: DGC helper
-gpuav: Document not supporting OpExpectKHR
-gpuav: Handle untyped pointers and fix AccessChain searching
-sync: Track when submit commands are ready for replay
-gpuav: Dedicated InstrumentationError out struct
-gpuav: Handle OpUndef casted
-layers: Skip layout checks for unaccessed descriptor array elements
-layers: Fix ci
-layers: Fix 13017 location
-gpuav: Add OpAssumeTrueKHR pass
-sync: Update validator state for replay
-sync: Keep image state for replay after view destruction
-sync: Preserve semaphore, fence and event data for replay
-gpuav: Fix immutable samplers handling
-layers: Handle garbage pAttachments in color blend
-sync: Use recordings instead of command buffer state
-layers: Comment zero id partial timing report limitation
-layers: Track early presentation timing completions
-layers: Fix stage count validation for ordered present queries
-layers: Match presentation timing reports by present id
-build: Copy slang DLLs once for all test executables
-layers: Synchronize access to presentation timing queries
-layers: Fix present timing retirement and ignore failed queries
-build: Skip the layer's import library with MSVC
-layers: Add missing VK_SPARSE_MEMORY_BIND_METADATA_BIT VU
-gpuav: Dont mix stringstream with printf
-layers: Split 01211 by aspectMask
-build: Build the layer as vvl_core plus a thin module
-layers: Add FDM/FSR with ShaderObject flag
-layers: Fix count-only presentation timing queries
-layers: Fix 11365 VUID for TF
-deps: Update SPIRV-Tools
-layers: Upstream future extension fixes
-sync: Account for color attachment write masks and enables
-layers: Handle maxDescriptorHeapEmbeddedSamplers with unique samplers
-sync: Fix assert for secondaries without debug labels
-gpuav: Fix QueueSubstate destruction
-layers: Move process-wide Tracy code to profiling_layer.cpp
-build: Regenerate chassis.cpp without exported entry points
-layers: Move exported entry points out of chassis.cpp
-sync: Misc refactors and renames
-sync: Store AccessLog as value
-sync: Remove AlternateResourceUsage
-layers: Fix StateObject::InUse deadlock
-layers: Fix vkCmdCopyMemoryKHR tracking
-tests: Upstream TestICD fixes
-sync: Remove command buffer context self-reference
-gpuav: Fix OpBitcast from OpSpecConstantComposite to BDA
-ci: Add VK_KHRONOS_PROFILES_PROFILE_CACHE
-layers: Fix SpecConstant for GetConstantValueById
-layers: Add VK_EXT_vertex_address_binding_unrestricted
-layers: Misc perf fixes for spirv parsing
-sync: Keep command buffer recordings for retire-time reporting
-build: Update to header 1.4.368
-layers: Add VK_QCOM_data_graph_model built-in model validation
-tests: Add positive test for issue 4646
-layers: Add VK_VALVE_video_encode_rgb_conversion
-ci: Shared TestICD Github runs
-sync: Add QueueSubmitCommand
-sync: Update ResolveLastBatch helper
-ci: Fix Github Cache thrashing
-layers: Remove StateObject::Invalid
-ci: Build dependency without ASAN
-ci: Seperate video runs
-tests: Speedup slow sync tests
-sync: Add AcquireNextImageCommand and cleanup
-layers: Add VK_QCOM_data_graph_model engine validation
-build: Link libnativewindow instead of libandroid
-sync: Add QueuePresentCommand
-sync: Add commands to replay semaphore and swapchain destruction
-sync: Add ResourceDestroyedCommand
-layers: Handle OpConstantSizeOf better
-layers: Add more missing VK_EXT_opacity_micromap
-dump: Upstream future fixes
-ci: Run Min/Max core only in UBSAN
-ci: Skip GPU-AV test in Github CI
-ci: Fix CI cache
-scripts: More misc tweaks to vendor unimplemented list
-scripts: List per-vendor for remaining VUs
-layers: Add VK_QCOM_data_graph_model cache validation
-layers: Fix vkSetLatencyMarkerNV
-settings: Update GPU-AV settings
-scripts: Fix generate_source.py
-scripts: Fix generate_settings.py
-layers: Fix present wait retires unsynchronized batches
-layers: Wait for removed submissions to finish retirement
-layers: Label VUID 12543
-layers: Handle ImageView destroyed in CB
-layesr: Fix null VkShaderCreateInfoEXT layout
-layers: Add VK_KHR_maintenance12
-layers: Fix VK_VALVE_fragment_density_map_layered
-layers: Fix VkRenderPassPerformanceCountersByRegionBeginInfoARM
-layers: Fix VUID Churn 366
-layers: Update DynamicState from 366 header
-layers: Fix externalFormatResolve false positive with GPL
-docs: Describe policy around ASAN issue reports
-tests: Size the vector in NegativeMemory.AllocationCount
-build: Update to header 1.4.367
-sync: Fix timeline host wait resolves wrong signal
-deps: Shallow clone deps
-layers: Fix VK_DYNAMIC_STATE_COLOR_BLEND_ADVANCED_EXT null check
-scripts: Improve tests.py
-build: Gate in-tree settings and SPIR-V codegen behind VVL_CODEGEN
-layers: Add 3D subresource checks for CopyMemoryToImageIndirect
-layers: Use switch over IsValueIn
-docs: Add a AGENTS.md to get better LLM issues
-deps: Update SPIRV-Tools
-deps: Update SPIRV-Header and use ToString helpers
-layers: Handle bad descriptor sets all the way in vkUpdateDescriptorSets
-gpuav: Fix RT in AccessPath
-tests: Enable safe mode for RT tests
-sync: Add HostResetEventCommand
-sync: Add SignalSemaphoreCommand
-tests: Add workaround for S24 QCOM bug
-sync: Add host wait commands
-sync: Add initial queue command support
-tests: Restrict event test to mock icd
-layers: Fix oldSwapchain created from a different VkSurface
-tests: Fix Mutable Descriptor tests
-layers: Handle DeviceAddressBindingReport
-layers: Handle VK_EXT_metal_object image bind error
-layers: Fix CoopMat int signedness
-gpuav: Fix null AS assignment in instrumentation
-tests: Fix MissingPresentModesCreateInfoFifoLatestReadyFeature
-tests: Remove bad external memory test
-gpuav: Per queue submission GpuResourcesManager
-layers: Cleanup FragmentShadingRate
-layers: Fix Multiview false positives
-layers: Fix vkCmdClearDepthStencilImage
-layers: VUID Churn 366
-layers: Add new Heap range overlap check
-build: Update to header 1.4.366
-layers: Upstream VK_EXT_descriptor_heap fixes
-tests: Fix on old Intel Mesa driver
-deps: Update VUL
-layers: Fix stateless render pass race condition
-sync: Report prior layout transition barrier
-layers: Add DAC support to Vertex Buffers
-layers: Check vertex attribute alignment for vkCmdBindVertexBuffers3KHR
-ci: Publish nightly builds of VVL
-legacy: Handle extension promotion
-sync: Add layouts and subresource range to barrier errors
-layers: Add ValidateMemoryRangeBarrier and check for zero size
-gpuav: Remove old DescriptorBuffer code
-gpuav: Do less work when settings are not enabled
-gpuav: Gate code behind GPU-AV setting
-layers: Fix maxComputeSharedMemorySize
-build: Add missing files to VS solution explorer
-sync: Hint when external dependency misses initial transition
-sync: Hint when external dependency misses final transition
-layers: Fix VkPipelineRenderingCreateInfo when ignore
-gpuav: Only allocate descriptor hashing when on
-layers: Fixed checks for VUIDs 9734, 9883, 9721
-layers: Better Depth copy comment
-gpuav: Fix Copying 5 bytes for D32S8
-layers: Skip 07609 for subpasses without color attachments
-gpuav: Support desc heaps in buffer validation
-layers: Allow more per-view render areas than views
-sync: Fix semaphore host wait for cross-queue synchronization
-sync: Fix compressed image range encoding
-layers: Handle video with OOB queueFamilyIndex
-layers: Fix shader object specialization loc
-tests: Fix cooperative matrix SPIR-V subgroup requirements
-layers: Fix Heap struct offset into maxPushDataSize
-layers: Handle 32-bit overflow vkCmdBindDescriptorSets
-layers: Catch Attachment Index OOB
-layers: Handle OpConstantComposite for ConstOffsets
-layers: Fix OpTypeCooperativeMatrixKHR check
-layers: Fix GPU Hang with copying VK_REMAINING_ARRAY_LAYERS
-bp: Fix various crashes
-layers: Fix MappedMemory VK_WHOLE_SIZE
-layers: Fix Win32 and Window external
-layers: Fix vertexAttributeInstanceRateDivisor
-layers: Small perf work for vertex/fragment draws
-layers: Fix matching combined image sampler binding
-layers: Skip dynamic rasterizationSamples check during custom resolve
-gpuav: Add frame ID to error messages
-layers: Fix dynamicRenderingUnusedAttachments false positive
-layers: Validate separate stencil usage in image barriers
-layers: Misc message cleanup
-layers: Add missing VK_NV_framebuffer_mixed_samples
-layers: Map MSRTSS swapchain flag to swapchain images
-tests: Test resource type sampler mapping
-layers: Fix matching sampler binding
-layers: Report command in image layout messages
-layers: Add DGC Heap maxPushDataSize
-layers: DAC stride when queryCount is 1
-layers: Handle empty Descriptor Buffer layout
-layers: Fix maxDrawCount off by one
-bp: Remove read-to-read barrier warnings
-layers: Validate advancedBlendOp
-layers: Fix Nested Secondary false positive
-layers: Add Copying Descriptor with zero count
-layers: Report the import VUID of the struct that was used
-layers: Handle UINT32_MAX bindings
-layers: Fix false positive advance blending
-layers: Add misc video fixes
-deps: Update SPIRV-Tools
-layers: Better message for missing features
-layers: Cleanup qfo_release_buffer_barrier_map
-layers: Fix more misc off by one
-layers: Fix Multiview off by one
-sync: Keep strided entries when resolving subpass contexts
-thread: Erase CB from map in DestroyCommandPool
-layers: Fix IMG Filter and CustomResolve feature
-layers: Better maintenance hints
-layers: Make sanitizer happy
-tests: Make sanitizer happy
-layers: Descriptor Buffer with Inline UBO
-layers: Add graphicsPipelineLibraryIndependentInterpolationDecoration
-layers: Fix graphics stateless data management
-layers: Erase Swapchain image debug names
-scripts: Fix regex in inspect_gpuav_spirv
-layers: Fix race with multithreaded deferred operations
-layers: Fix false positive for nested inherited framebuffer
-dump: Unify logic and misc fixes
-layers: Add DGC memoryTypeIndex check
-layers: Add missing Mesh DGC
-sync: Add strided entries to the access map
-gpuav: Handle ShaderObject with non descriptor mode
-gpuav: Fix leaking instrumented shaders SPIR-V
-layers: Fix stride with dynamic state and vkCmdBindVertexBuffers3KHR
-layers: RT Fixes
-gpuav: Rework scoped GPU-AV regex
-layers: Add Win32 WSI opaque handle
-layers: Allow present semaphore reuse after queue/device idle
-layers: Fix Tessellation Topology
-layers: Fix PointSize with Line Topology
-dump: Fix DGC copy info size
-dump: Remove explicit std::dec now
-dump: Add Hex helper
-layers: Fix OpArrayLength with PUSH_ADDRESS
-layers: Fix false positive for YCbCr indexing
-layers: Fix SharedMemory with multiple entry points
-layers: Fix DGC false positive
-layers: Fix ShaderObject not setting color blend state
-layers: Add Preserve Input checks
-layers: Fix false positive using null index buffer
-layers: Add missing AHB ExternalResolve
-layers: Fix groupCountZ being zero
-layers: Too complex to add RT VU
-layers: Fix Tessellation Location
-tests: GPL with dynamic ms state
-layers: Fix 06631 when ms state is dynamic
-layers: Fix clip cull
-layers: Fix using LogWarning
-layers: Fix Sparse Image false positive
-layers: Fix SampleMask dynamic state
-layers: Reject QUEUE_FAMILY_IGNORED in ownership transfers
-layers: Fix DSL ObjectLifetime
-layers: Check maintenance9 feature
-layers: Workaround VkImageCreateFlags2CreateInfoKHR::flag optional
-build: Skip GPU-AV shader compilation when cross compiling
-layers: Fix Descriptor Buffer usage
-layers: Fix PushDescriptor with Embedded samplers
-layers: Fix dynamic state false positives
-layers: Fix custom resolve subpass count
-layers: Fix RenderPass false positives
-layers: Fix various misc false positives
-sync: Reuse hazard detection routine
-layers: Fix vkResetQueryPool
-layers: Use UnwrapPnextChainHandles
-layers: Create layout range generators on demand
-layers: Reduce SPIRV copies and use move
-layers: Remove handles from DescriptorIdPool
-bp: Fix levelCount and event not clearing
-layers: Move Protected VUs to table
-layers: Use 32-bit subresource indices
-ci: Build with Profiles Library off
-docs: LLM fixes
-layers: Add <cmath> for std::nextafter
-layers: Add FormatProperty query cache
-layers: Skip null DSLs in FDM2 pipeline layout check
-layers: Comment on thread registration lifetime
-layers: Handle VK_INCOMPLETE in PostCallRecordCreatePipelineBinariesKHR
-bp: Track SortAndBind per command buffer
-sync: Erase access entries by state or range
-sync: Pass access states to hazard detectors
-sync: Pass access state to barrier callbacks
-ci: Up subject line length to 80
-build: Fix GN dependencies
-deps: Update SPIRV-Tools
-bp: Fix VendorSpecificTag use after free
-tests: Fix memory leaks
-layers: Fix reading colorAttachment when uninitialised
-tests: Fix 'validaiton' typos
-layers: Fix 'validaiton' typos
-docs: Fix 'validaiton' typos
-sync: Simplify access state resolution
-layers: Fix VK_EXT_device_memory_report handle wrapping
-gpuav: Fix C4706 for older MSVC compilers
-layers: Fix compute stateless data management
-tests: Cover all RT SPIR-V storage classes
-gpuav: Add entry point name to dumped shader files
-git: Update gitignore
-github: Remove `current` label on issue close
-layers: Add 03592
-layers: Remove VK_NV_ray_tracing
-layers: Improve vkGetDeviceProcAddr perf
-tests: Test in-use tracking with multiple host signals
-gpuav: Call spvContextDestroy in GpuValidateShader
-tests: Use explicit bad pointer in BDA test
-tests: Initialize indirect copy command in DestroyOne* tests
-tests: Use explicit bad pointer in GPL BDA tests
-tests: Remove advanced blending multiple color attachment assumption
-tests: Descriptor indexing test checks for update-after-bind
-tests: Fix device local/host visible mutual exclusion assumption
-tests: Ensure 1.0 instance does not use 1.1 entrypoint
-tests: Include <exception> for toolchains which don't include it indirectly
-tests: Clean up logic for caller-owned pnext chain
-tests: Fix gtest threadsafe helper exclusion
-build: Make VS test target at it was
-layers: Mark some external sync/memory VUs not possible
-layers: Use VUL SetCodeNoCopy
-layers: Add d3d11 external memory vuids
-layers: Split and rename subresource adapter
-layers: Handle GPL PreRaster with null stages
-layers: Fix OOB of mutable descriptor list
-tests: Fix descriptor heap tests
-settings: Remove GPU-AV and Core perf warning
-layers: Add missing LocalRead barriers
-layers: Fix build
-layers: Move local DataGraph state out of vvl::Pipeline
-layers: Fix memory leaking debug util names
-layers: Reduce memory for non-sparse buffer/images
-thread: Fix bogus CreateSharedSwapchainsKHR
-layers: Reduce wasteful spirv allocations
-layers: Remove VkFilterCubicImageViewImageFormatPropertiesEXT
-layers: Static empty DecorationSet
-layers: Ban direct heap access of data for EXT
-layers: Fix memory leak of dsl_read_only_map
-layers: Only register atext once
-deps: Update VUL and Profiles
-tests: Test GPL with dynamic rendering input attachment
-layers: Fix 09652 false positive
-tests: Fix CmdBuildPartitionedAccelerationStructuresNV
-tests: Fix more NV RT tests
-tests: Addd VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT test
-tests: Use compressed texture like comment says
-tests: Add FB Destroy test
-layers: Better image layout message
-bp: Fix ImageBarrierAccessLayout flags
-scripts: Remove feature_requirements_helper from verify check
-bp: Add SampleShading with FragmentShadingRate
-bp: Fix sync off-by-one
-build: Use PCH for VVL and tests
-bp: Better ImageBarrirAccessLayout message
-sync: Update all access states imported into a gap
-scripts: Fix appending the VulkanObject
-scripts: Add missing Dynamic State exclusiveScissorEnable
-scripts: Typo and spelling fixes
-scripts: Fix copying GetInstancePromotionInfoMap
-scripts: Remove unused code gen
-tests: Add SetVertexInput to pipeline helper
-build: Update to header v1.4.365
-gpuav: Use Pointer type size for coopmat stride
-build: Remove needless waits 2
-build: Change VVL source files compile order
-build: Remove needless waits
-build: Remove duplicated TUs
-tests: Speed up build time when modifying a test
-build: Move InitValidationObjects out of dispatch_object.cpp
-gpuav: Fix spirv generation
-layers: Validate memory backing of deferred swapchain images
-scripts: Fix density map stage ordering
-layers: Improve VUIDs file compilation
-scripts: Remove dedup sType
-scripts: Cleanup spirv validation
-tests: Remove wsi_state.h dependency
-gpuav: Fix Copy memory indirect validation
-scripts: INVALID_EMPTY string OOB
-legacy: Report vkEnumerateDeviceLayerProperties once
-scripts: VUID churn
-layers: Check dedicated export handle types at allocation
-sync: Separate video resource types
-gpuav: Validate BLAS are built in TLAS builds
-sync: Fix secondary draw validation
-gpuav: Validate mesh draws with device address commands
-sync: Remove swapchain reference from PresentedImageRecord
-scripts: Show where shaders are generated from
-scripts: Add Slang support on Mac
-tests: Add GPL vkt::Pipeline helper
-tests: More nit fixes
-tests: Remove InitHostVisibleWithData
-tests: Rename mapping helpers
-tests: Use helpers everywhere
-layers: Update AS description message
-tests: Misc fixes
-layers: ValidateDescriptorSetAndBindingMappingEXT
-sync: Fix tracking of synchronized present accesses 2
-gpuav: Clamp SetMeshOutputsEXT counts in safe mode
-tests: Add SetDynamicRendering helper for pipeline
-sync: Move barrier code
-layers: Allow color access for depth/stencil resolves in BP
-layers: Finish VK_EXT_graphics_pipeline_library
-docs: Cleanup debug_printf.md
-layers: Add 08899 for GPL
-layers: Revert heap props rename
-layers: Create common dynamic state functions
-layers: Validate 01586 for same-format plane views
-dump: Misc fixes and improvments
-tests: Fix vkGetDeviceFaultReportsKHR
-sync: Remove unused tag count
-dump: Fix grammar and spelling
-layers: Fix && instead of & for heap warning
-docs: Update syncval usage
-tests: Fix SharedMemory test on RADV
-build: Update to header v1.4.364
-
---===============1588130541419692965==--
+--===============2142983681717485189==--
