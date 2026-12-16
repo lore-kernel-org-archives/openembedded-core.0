@@ -1,175 +1,96 @@
-Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1026.1797440616136057724
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1077.1797440798878847142
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 09:03:36 -0800
+ Wed, 16 Dec 2026 09:06:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=mTkfRwod;
- spf=pass (domain: gmail.com, ip: 209.85.219.42, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-9243f3dfa76so4699386d6.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 09:03:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797440615; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hru8D555+KAPr7PlZNgOkbRAGiaB9Zw3J68jyv10Ao/U6a1DePNEC5uf0cgu7X/Gxu
-         QPuXLVbjuBql/ZVC5ArH6nEJD/u1T6DiLECuuOXz0t+Em4/MlObzNR8w17ZTEcYYCZJc
-         gXfW7IGIVR5clG3gUn0OUDuZQ+0V/MGjIxOwEiejmf0oOr4a11zAr0CcFNU1heRpXOEA
-         PXer8VljG6Kcyh9XB9lbp/X5SMIUGYXu8RrnOaHhp0cE7y0L+ulVrXwVPmwcpLN8sMC4
-         Bu9Klth4SUJQrOxxoG/5bslcvEuulAjJXWLY6VT80qTs9YbacNLRUvkRB0rVIosEjdOR
-         4OSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=srgUuyhKEQnpfk2vm0ZkJDTJ2RbiXooL961PxIWY3IA=;
-        fh=+pWC8nmhn6zM2tQ4Zg6KLkESeNP1fLALD9TDMVP6F88=;
-        b=XD4H2qPHs8cmQSTzq517fJvKVBgGlvwCkA59YI0I7wXoBSGKPmbUMee6JVITprBXYv
-         kdDrQf4uEvxEIaeLH31fHmIaEjupTqIbOvvZSjIMqwZ8bYoj6E+9Wk6UtynOTYBa8Qp6
-         X/mnbxsvUEfKZfJwBBhr/y6A1uADkR4j5jCrJKHDHLWTRObW/WRgDjr4X2OvLPr3kdn2
-         Re6VcQMRN0G7hjEWOGLfG21WFTlAHynYVCVWX0BHIIDS6H3ituqFXtio3YdIaAJRfcge
-         mrGlHHxncsdfVVbrPSdScxOiBWtx/d+r6VogY3wtVuh0WQK3uGhynp2PdsvR4UOg6uOp
-         zBEA==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@baylibre.com header.s=google header.b=QwOlS9Js;
+ spf=pass (domain: baylibre.com, ip: 209.85.160.171, mailfrom: tgamblin@baylibre.com)
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5365f9a04c5so23872001cf.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 09:06:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797440615; x=1798045415; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=srgUuyhKEQnpfk2vm0ZkJDTJ2RbiXooL961PxIWY3IA=;
-        b=mTkfRwodc8AMKr2OqervEKwrl44q776gxP4gJOFqFbytuT3ZweMeQ5D9u7zasj3+Qs
-         bX1uOJQIEK7ugq/gsiCUXFMUYgF8M/2RhqdNS3y/DH5FfGYkgyJ/Hd+b35lbfOcFaBqR
-         kmQstkGtIgyA1obtvkLJwwe5BCApjkjuv98lO6SmEl5wiwN4MiK7UopNvRfM15CPffCe
-         cxiOg2AOavTSbiz2G3UgjRfhQJucGw5R3o+LJ6suBne66jgKGmoDuvTvNg8bsXMnIQqI
-         NgRICCCZNjw/APHyP/bRPQAmgREY60tZ2KdZh+yEbj4gaWFCDFATMVguvUVzhbcAoSql
-         v0hA==
+        d=baylibre.com; s=google; t=1797440798; x=1798045598; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oqOwjoMygLWTuguLPTF3YgWzrcNHWZz3noJnmCYUERc=;
+        b=QwOlS9JsxFYjPScDcdO2iVuK3uVdMZa5LUsrFQk6Vi6Bl3jcC0JBdD1umrB1v6Y+bN
+         pPpx/vDrj1byCZeyOVBgACNgGTCvxo9njkWMrHrIAepkxyCTQgifHi69Ooim4HpGCFFl
+         c8FiInebySYDehUX1+x30auTvLTCRuKP791dL+6JfXSQjNMiDxZ3Yuz3R+xmV5AD+byL
+         mTMRknYGnbUa9ctw0aZ0wvBjmP/ggKlc0NJFM01zJ8KNxW610m5dPnwhFWKybIb1dPuy
+         DQm9uR75Ueo4JoRmJ1uqX0dX1nq2a0IlsveQpfOP8TlHWjG1WIt55znmH6ShpWX3eZAi
+         7DJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797440615; x=1798045415;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=srgUuyhKEQnpfk2vm0ZkJDTJ2RbiXooL961PxIWY3IA=;
-        b=RcGLgHvOc4pHuKseyCoqxNQaaW2NXSdrXppP4sphMj6DnF2O1p02XmBtQLA26qLnlm
-         YqAX+mnQbLbjwHGq75I61liCZlkyDiPUXZ6eMOYgTSmMfT8N5wjnwOEOcwEDeYQkq3OM
-         QIyx8t9pdIfj5vF9Awej7RMflA93WLfz3tRrjDau+FV24LSNjyJA8d6zTzHDArc3Bvc+
-         fydGm1QB2RD2eIhrfnPDw5D2rNHYc2vY2pXnN70Je4HVJn1sq/spvbsvetWz1QwauoPR
-         tiwGc8TPKsruE2sctJxM+dKVs8DCKi4c2UDsdWAe2fkvQ63zEmH1mpKZJ67F6GllWoas
-         R1Dg==
-X-Forwarded-Encrypted: i=1; AL+hErH3HyorvkKsKyg1XSdlUFIHUx3ZpeG/nS0kfjxzzQ2P1f14BI0nySzwnMWYfFT5mvk2bDgWzo8snIOBAbIQhT+N7Q==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uGLveIx1m/Q4S7mUwtiPBuPfSAvRqvD+4nmcfaMzQql1mP5yBZF
-	vdF6uQtfZXL2L1cJa+Mg/7nMDthrItingSkCnFWM36LYH1algw/U0bhAY0xNY4VvbZ64nErv7G5
-	DlMkX0+ECT2IoP06wd1qR1+QvmmK1FEw=
-X-Gm-Gg: AZFdTZf4IIcmVbdFs1CD0IVNIcWw0+247KFAqU+hG7NdFDn7+tDdYgQgN+EOtmpuQjA
-	2ROhLouG6U77R48QS1HZDsvbo790HwRq4CYc+EJnwx2D1jnGxTIQjG9htVlEA8Qom/V7wNLHUyV
-	eaV2orFsi0QaYeaWdGK1QCbn2wm2Anxnd0eM63y75y64/2YKRaK7OND3l4er/suCSxQQrEhVxuD
-	H708aMW33Alb0vZRCQeSFRAiMgPcHurOBiYpVqgYgEYcN65LCCHaL+FRGVUeJZBnxpr8nclMaFJ
-	zUZSCQ4vbfzyfYlXWfP8vo3ffcLlYv3Ibuuo4hsY7NwBvvKYANdGl6LKqZL7mJDQz+fmsH8N3bH
-	G2SaDurZ9z/ltwL79eTvICGe6pdWEFwEuHbRE8UfAdxaeM5M6jaTPsRAK84e3pGIL8F1JaU0ryA
-	uzz9UoALYWJeUi0bmiPw==
-X-Received: by 2002:a05:6214:2685:b0:924:20e5:8c70 with SMTP id
- 6a1803df08f44-924366823f4mr55835506d6.17.1797440615022; Wed, 16 Dec 2026
- 09:03:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797440798; x=1798045598;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oqOwjoMygLWTuguLPTF3YgWzrcNHWZz3noJnmCYUERc=;
+        b=mhLV0JRO4FS5vT3MGZbzcdFvAPalcHGlOvAH0mbHqiETI4c/4vku5Cpfm0EyQQVdkZ
+         ybhrQrliXvulTgq4NssJfIcCFT1ePpW+44AsoO0VTzi7zWP5PcPuL9XMVXPesUnq/d5X
+         XNM5ip4/ZCqGMZ8v4iulo89vikuPuSjL0O4gxrkIKGBWgHgAxqHAFlC55jMnIeuP8Nfz
+         43ASgN7+8aREhLXrG1Yq1H34HXRIL766JJ4LzQPSrNzEteo7MVrPA1O3zSizGw1sRYrh
+         DCwzH50PmZnLGlAUQdKQLgCEeEtI+UdwOMkBhIU6LS+C28fOzXZpcg9VJpc/aB6f5enx
+         Lv9A==
+X-Gm-Message-State: AB4q+uEFlAMb3QeN3gJaHXFVfs53GlZTVM9k4uizWuBCtTQRMgkXh6ci
+	fQrYs6OlcfTCAEm/e0Jo54AMdqMUsi8aXqtAg+XKy3dWa74s4hIn7JxDbjMMQqA8JWWX3Br2S0s
+	HnyslYyg=
+X-Gm-Gg: AZFdTZeD7orLaVUScAOL7AllzG2s/MAjBGGRzvyBxMhj7RhxuR/Ed4ChNLuJyIyXvEq
+	vS5zOEayPV2/t/5Z8Sm5D1DwrZKzOvHaTzWkOOQSbQMzl3Xj4B96UPeDB4uHU/6DrAbJL7AS/8X
+	qzyfjpVTot4YEQXlf4leYDkdWB8ytT+lwIVvigaaHi8C91nhIztXz8pVskRjMOps7vw8AObxfbf
+	9a3MHsaWtni7+01WQ2h66RQMZEWKDRcAyTjiE2z0lNdQ0UN9P9VfgJyoSDajrJdSJLvot/2J0gA
+	M/5smx7kSsoxDO3j1gnKehOSMtHDdvaVY/mErYFJlPgOA/xUt8w0gZIw1pvjbcBh6pj/GPeZQGO
+	+96TT1zWIIrNGuOuImGn3ZOpFdOTRNqeHQ7QxdvmX74+p9OePJZYVk9xSdoLVIViEAa1YOOCcBl
+	VBXvv6TnoalujSGjrlQ1YvPkQLeo2gWIhzYRA07xjDg5VFxOJ/LewyobRw4K+odtsmMF9QfU1LB
+	Yn0P7v+O3dtzt8HH6k7HNHSNCXpGL0m6gIGHi9KaYSuYArBkb0ZxPAfRp/NcAylV4qJrsBdYVZX
+	nOIkUGugkuMi9WpUHBT1Bhtv38GVewcW+Shz9Pfr+CC6ly9XS7HAKtktIVfWFMbcy6XRQsoitNB
+	uNNYwbE+Q3j/PP2Y5aJk5gynRfU8teOw=
+X-Received: by 2002:a05:622a:650:b0:560:3107:4186 with SMTP id d75a77b69052e-5603fd21edfmr47772941cf.2.1797440797701;
+        Wed, 16 Dec 2026 09:06:37 -0800 (PST)
+Return-Path: <tgamblin@baylibre.com>
+Received: from megalith.oryx-coho.ts.net ([2001:1970:3847:e000:e8bd:ca0f:c232:9f10])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086ed9sm23433131cf.4.2026.12.16.09.06.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:06:37 -0800 (PST)
+From: Trevor Gamblin <tgamblin@baylibre.com>
+To: openembedded-core@lists.openembedded.org
+Cc: bruce.ashfield@gmail.com,
+	khilman@baylibre.com
+Subject: [OE-core][PATCH 1/2] linux-yocto-tiny/6.18: add qemuriscv64 support
+Date: Wed, 16 Dec 2026 12:06:34 -0500
+Message-ID: <20261216170635.3833332-1-tgamblin@baylibre.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
-References: <vzffoje5jelkdlhu7ybgybfsrocf4y7d3lbi25gth5mdovt4k3@epqxf3h7s623>
- <CANNYZj_Y7hX-t3K+pY7ReM3KvohDXBGw_=9XnyVScJXJ1Htv+w@mail.gmail.com>
- <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
- <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com>
- <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
- <CANNYZj8qgZDqbpA6v9DETZUDX8K9ZbPboxoar-BF8NSuDkjh3w@mail.gmail.com>
- <usvy6eeaehhimagavbpvexhuiokg4hyykmkm6yanvk2fwffhbn@zlie7tx5nanz>
- <CANNYZj8=PBYnfKtp8a07nDsnpyzB3d8ntEnhqfZ++mGtLbNk5g@mail.gmail.com>
- <dqw4qqiofgtorzaczgr6sftiiuzrr5tuid46rmdidna46bntac@l5eawrc3wdrl>
- <CANNYZj_n2S5Nmv1FujpkVVA-j3K87HRBKSpFPQE8skChAEqcNQ@mail.gmail.com> <mf3hwd4yin2d3272vvbyzflpc4p6j7jjvb4v5mdvyxfjb54pxb@f54hw7dadcnc>
-In-Reply-To: <mf3hwd4yin2d3272vvbyzflpc4p6j7jjvb4v5mdvyxfjb54pxb@f54hw7dadcnc>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Wed, 16 Dec 2026 18:03:23 +0100
-X-Gm-Features: Aa3M54oBUKO2sHRadlJwtfc0YJOPWWDa9tZEyZB9oWXQKJmxHNOZ7WjwSttzqbg
-Message-ID: <CANNYZj_w93ay8LS_P+P2mse0coMVNbXkQang6ovJ940i=Lx4aQ@mail.gmail.com>
-Subject: Re: [yocto] [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
- support v1 Cargo.lock format
-To: Marco Felsch <m.felsch@pengutronix.de>
-Cc: peter.kjellerstedt@axis.com, paul@pbarker.dev, 
-	antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, 
-	openembedded-core@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="0000000000005d069e0662c341be"
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 17:03:38 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253109
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 17:06:48 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253110
+Content-Type: text/plain; charset="utf-8"
 
---0000000000005d069e0662c341be
-Content-Type: text/plain; charset="UTF-8"
+The yocto-kernel-cache now has a tiny ktype for qemuriscv64, so allow
+linux-yocto-tiny to be built for it. poky-tiny can then build images
+for qemuriscv64; until now no kernel provider was compatible with it.
 
-On Wed, 16 Dec 2026 at 16:13, Marco Felsch <m.felsch@pengutronix.de> wrote:
+This change depends on the yocto-kernel-cache changes in [1].
 
-> I wanted to do the OE-Core upstream changes for
-> cargo-update-recipe-crates first and later on provide the required
-> changes for the rsinit recipe. The other way around doesn't make any
-> sense.
->
-> The mechanism could have been used by others too, e.g. to provide a size
-> optimized binary for storage-constrained devices. So its absolut no
-> Pengutronix specific use-case.
->
-> However, the new approach decouples the build-std feature from
-> cargo-update-recipe-crates.bbclass and therefore I no longer depend on
-> OE-core.
->
+[1]: https://lists.yoctoproject.org/g/linux-yocto/topic/122793888
 
-I didn't mean the order of doing the work. I meant the order in which you
-explain the work to maintainers and reviewers, e.g. me or Paul.
+Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+---
+ meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-In this situation it's really best to start with the core use case:
-optimizing the footprint of an early initramfs executable, implemented in
-Rust. You present the project which is being optimized, you show the
-options used to optimized it, and you present the numbers before and after
-(disk, memory, execution speed). If needed, you propose making it a general
-function (if it's in a bbclass or other common place, or a recipe that you
-intend to add to oe-core). Then, once we fully understand (and support)
-your goals and design, we can start looking at patches, and I assure you,
-the patch review would have been far smoother and quicker then.
+diff --git a/meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb b/meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb
+index 7decc61bf9..a6a4e31f9a 100644
+--- a/meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb
++++ b/meta/recipes-kernel/linux/linux-yocto-tiny_6.18.bb
+@@ -26,7 +26,7 @@ PV = "${LINUX_VERSION}+git"
+ SRC_URI = "git://git.yoctoproject.org/linux-yocto.git;branch=${KBRANCH};name=machine;protocol=https \
+            git://git.yoctoproject.org/yocto-kernel-cache;type=kmeta;name=meta;branch=yocto-6.18;destsuffix=${KMETA};protocol=https"
+ 
+-COMPATIBLE_MACHINE = "^(qemux86|qemux86-64|qemuarm64|qemuarm|qemuarmv5)$"
++COMPATIBLE_MACHINE = "^(qemux86|qemux86-64|qemuarm64|qemuarm|qemuarmv5|qemuriscv64)$"
+ 
+ # Functionality flags
+ KERNEL_FEATURES:append:qemuall = " cfg/virtio.scc cfg/fs/ext4.scc"
+-- 
+2.56.1
 
-I'd still very much like to see those optimization options and numbers. Can
-you show them?
-
-Cheers,
-Alex
-
---0000000000005d069e0662c341be
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr">On Wed, 16 Dec 2026 at 1=
-6:13, Marco Felsch &lt;<a href=3D"mailto:m.felsch@pengutronix.de" target=3D=
-"_blank">m.felsch@pengutronix.de</a>&gt; wrote:</div><div class=3D"gmail_qu=
-ote"><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bo=
-rder-left:1px solid rgb(204,204,204);padding-left:1ex">
-I wanted to do the OE-Core upstream changes for<br>
-cargo-update-recipe-crates first and later on provide the required<br>
-changes for the rsinit recipe. The other way around doesn&#39;t make any<br=
->
-sense.<br>
-<br>
-The mechanism could have been used by others too, e.g. to provide a size<br=
->
-optimized binary for storage-constrained devices. So its absolut no<br>
-Pengutronix specific use-case. <br>
-<br>
-However, the new approach decouples the build-std feature from<br>
-cargo-update-recipe-crates.bbclass and therefore I no longer depend on<br>
-OE-core.<br></blockquote><br></div><div class=3D"gmail_quote">I didn&#39;t =
-mean the order of doing the work. I meant the order in which you explain th=
-e work to maintainers and reviewers, e.g. me or Paul.=C2=A0</div><div class=
-=3D"gmail_quote"><br></div><div class=3D"gmail_quote">In this situation it&=
-#39;s really best to start with the core use case: optimizing the footprint=
- of an early initramfs executable, implemented in Rust. You present the pro=
-ject which is being optimized, you show the options used to optimized it, a=
-nd you present the numbers before and after (disk, memory, execution speed)=
-. If needed, you propose making it a general function (if it&#39;s in a bbc=
-lass or other common place, or a recipe that you intend to add to oe-core).=
- Then, once we fully understand (and support) your goals and design, we can=
- start looking at patches, and I assure you, the patch review would have be=
-en far smoother and quicker then.</div><div class=3D"gmail_quote"><br></div=
-><div class=3D"gmail_quote">I&#39;d still very much like to see those optim=
-ization options and numbers. Can you show them?</div><div class=3D"gmail_qu=
-ote"><br></div><div class=3D"gmail_quote">Cheers,</div><div class=3D"gmail_=
-quote">Alex</div></div>
-</div>
-
---0000000000005d069e0662c341be--
