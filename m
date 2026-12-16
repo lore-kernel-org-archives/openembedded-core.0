@@ -1,120 +1,167 @@
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8739.1797421837564592783
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9306.1797423821154719997
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 03:50:37 -0800
+ Wed, 16 Dec 2026 04:23:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=k08W3R6P;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=b/V2tcCy;
- spf=pass (domain: pbarker.dev, ip: 202.12.124.147, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id DA25B1D0014E
-	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 06:50:36 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 06:50:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:content-transfer-encoding:content-type:content-type:date:date
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797421836;
-	 x=1797508236; bh=t2fuGlryDpcP3Dt4NJR+6uYLUAlBo7Q7shCUS/lFqJQ=; b=
-	k08W3R6Pc4UgRoSOd2hn3jJ/YW/c8BpeyXvv0o32kQ5oBW0LbALumE3Vs/wET3d/
-	I7H1gXnFWP5i6sDNxITM7a1rqzF6nCgMaR/DD21c5nigznrqexHoZ1uLrrHNjkGk
-	mOdeWpkgnsjdYSrUkhQ9ThUBMw3etQKdeF63nPE7swv5+nwJwKXMb5Mcwueqm5xQ
-	9SM6W+ZHjvq5KwY5sg2Obo8WJ+nwEtucwHmEIRN1nBpHNsVmlTo7rZhfPOi8jw7Z
-	SYcbFf4gSvm4cXoQf5kloSNYQ5G9+u70UFgtfic+0dgYQor8qhdhUX1RftLZ/8rH
-	tcFzMBt4SgzPRG/25Xq4yA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797421836; x=1797508236; bh=t
-	2fuGlryDpcP3Dt4NJR+6uYLUAlBo7Q7shCUS/lFqJQ=; b=b/V2tcCyfqQQUcndl
-	vNwEMtWMWsTTHLIUQMCVJL0cTQATevQO9Oia8BliQm1mWNsdaSlee0sNGeCjRDm7
-	lHql7NLXnuN2d+2XqphCKSKuo6M0jWy7qQXVEc4z0JbKNBcJWOj8b1WhIZ5xbYcW
-	4M6CtX8mT74d7YKSh9nqLYFOTjv5WVIr4Rw14i7AcMJ+E8sREDCCtN1A8YU/sbrP
-	2R/gxydNZtLGeBBRexV6jDFaGBS8ymd2Vzcodgv3SV77YQvUfoTpWmNNOxH8htuR
-	Lg6rN3Jz07EWZwH/NILAmw5yDx7RVHPA6h1keB9J6KjX4CWDsuiv9Ejsv8fD92O7
-	Nz+/w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797421836; d=pbarker.dev;
-	mf=PHBhdWxAcGJhcmtlci5kZXY+;
-	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:cDA3WdizlJutZ6mB0MpYpC16oq72mILAUYmB9jbRxJJQELF
-	Ul74fCn2RsABd1mP8ey3QlJVRHZPzl3jC0dptMcMmIFbOylRuUgzXDUfF1AU7J0u
-	OjuO8axpq70XfBv4Vom9wVS0TmrNgF/RGRGwoREjAmlwwH5rUv1cs4rvCqS7KllD
-	MiCfXucdEqc08c6XBWm/LheFffmIhl1ShPJxPmWNLh6DOETLICL8lm/3wL90+m21
-	DVkjv3cAD6+LkkzwHx2TgJpV9XDcvDLwoEzlaWjwxPHUa944ahTNTzg0o9xQ/tfY
-	MuAIgohBFqfUQGqdNw+TvzEqPrVBJZQZPs5QLcQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4PtkCU9fHM8x/fvU33cucxJJuI6h57YfTyoxQzXgWbk=:t2fuGlryDpcP3Dt4NJR+6uYLUAlBo7Q7shCUS/lFqJQ=;
-X-ME-Sender: <xms:C3sia33rirk2uQoOM8MQXXYujL6T7uQRtb3aqYx-Fe6j2UAcQGSRUg>
-    <xme:C3sia_Dr8FBbnnTKwjWwcr3Ku5sJd7OYM1ul2P6SO6sHYIVtnlIfkv4Y2uWVS0Eun
-    -uWY1TxvRVSwNBGxr43qngTN0X0ugMbkgMf3nDN9DturGl_ZHLjt9E>
-X-ME-Received: <xmr:C3siazddB-Jo9Q3yWZbXWyvrgYgi19bBa5HA7rXpLCZhhhYdA6onnn_TGmaX5ayTHLKIvM_A0K0Zo4xWaYsN7ExVMq78>
-X-ME-Proxy-Cause: dmFkZTGhKcZvuMYsFH4chI/dlTPE9Ga1b3uO56N8+5DfKzPQZVBZkM1jRDq6p9Kqh5KN3+
-    fZImseoe7aApuTtwrZp1M6/QSla/AT74AtbSRYr2ACgMuNdTGMkijzbSzu/25x8NRM3RdF
-    4ZOcMowu3e063auKxPFQDH1ildKumXVZOekNIhznMC9OheLIlsSUEqrV6DTzrxPcJjRFKa
-    kKnuPF6NcSA29mnoO3E7oxz9e/XLJlzMIfEY2oXKLP8XIfhc1if/v5WJU18XL6s8OmO8gE
-    M02RNvJig+ufvIYGuSBHNXS6rR+zU3Pvmjek1n2Fj+Z0btwQNciznBrDLUIG+3U6IoFYkA
-    YeYwbj/FFork6aK4kiD6SCscTPm8ws91KSKoeptKuWF6sbP1G98M3R+eyI4s0ucMfGVxQb
-    5Drq6Srk4lqFt94B0HM97CMgN41a187NoaibEa4Gd81fzfYUGLQgSwsPrTqVuqvf1WB1Q1
-    MFA/dAQEn5rTEUq4VpPQiU1NaVhAoezVzAGXnLLVdy1lSOqp4K4TPO7m8T7q43At+vVTcp
-    U6QXLSBsc9zdWEVw2YaJBMRYlk6iF3Y42z+5ohP8WBSFGyhvGiY/b+Sz1O7kh7YNkKhBJd
-    uvTO1hI9Jk4ytnQQ1bqRrd/Gmz2P26ods7jsNcDSySdcG69IuNSmeeO3jvbw
-X-ME-Proxy: <xmx:C3sia85bB3PZDmtqbNevDTa5WAQY3hlj6JGC4NcqYmrCJS_i0obf5A>
-    <xmx:C3sia2WFSCVtyZi0KYGgIjQN6mixnbF_1ibtwcaQYkOn6keoJX__tQ>
-    <xmx:C3sia775wnrk43pVTympFOGHaxcXx3_rmHiQz1WjXXSwW8mb3jxlJw>
-    <xmx:C3siaxrZAtclwB7dwZD_koyj7BWL0baJ_FZiItmEWWRM4xPIUlQfrQ>
-    <xmx:DHsia0annbWSopUssnqKyz-kaPacyWQkVPR_u0ux5eG29GCkdd-T8wrE>
-Feedback-ID: i51494658:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 06:50:35 -0500 (EST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 11:50:34 +0000
-Message-Id: <DNM4V3HDAJEN.39GSMI94THEMH@pbarker.dev>
-From: "Paul Barker" <paul@pbarker.dev>
-To: "Ghosh, Debal" <debal.ghosh@intel.com>,
- "qa-build-notification@lists.yoctoproject.org"
- <qa-build-notification@lists.yoctoproject.org>, "Yocto-mailing-list"
- <yocto@lists.yoctoproject.org>, "OE-Core ML"
- <openembedded-core@lists.openembedded.org>, "Pokybuild User"
- <pokybuild@yoctoproject.org>
-Subject: Re: [qa-build-notification] QA notification for completed
- autobuilder build (yocto-6.2_M1.rc1)
-X-Mailer: aerc 0.22.0
-References: <010101a25764cf6b-47c6f805-4232-49c0-bad7-0cfe5e03c0c9-000000@us-west-2.amazonses.com> <25155afb569da55ab1307fcaa25ed83a057e6788.camel@linuxfoundation.org> <DS4PR11MB3523034BA7AB196684672257CAF4502@DS4PR11MB352303.namprd11.prod.outlook.com> <DS4PR11MB352303CB78E9C5469987C2D20FF45E2@DS4PR11MB352303.namprd11.prod.outlook.com>
-In-Reply-To: <DS4PR11MB352303CB78E9C5469987C2D20FF45E2@DS4PR11MB352303.namprd11.prod.outlook.com>
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=TjgG0uFI;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=OMVR4UIn;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: dmitry.baryshkov@oss.qualcomm.com)
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb8rV2935588
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 12:23:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=mHh8B5hiNLzRxX9ISvnuSxDcUkwJDLB7gzc
+	kux7ffl4=; b=TjgG0uFIuofXcqKGA+4+Z3cDptxdwZjrnGdkaEB9BftLWIhVN0W
+	U8iQXQKne/mafh/bq/7XfQa9WVi7uq5dGf/Ys3dkHe/UQV6R6QOAl1Z5IXdPlKlW
+	wlqRClV5xzsg4fb4oelDy2syIxcnvSxiHWZRrdVVEqcniS3BMSVUlbXBweZ87boc
+	vkEwaMHh++wFpPtks20eiO/R4O0OthlEHVS2Q8cntQnqygCZDQKULypj+eijRltQ
+	m7a9w+GM53YZo1qGfJXCCqKhMJBe/f7A3r/Ed7uUvcZJ888RgpL1sLJknUkJAwvB
+	Ppox5+6wH96er8OcEuzP2rkSL1s/8B4KPxg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46gu2p-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 12:23:40 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-536778a8137so34703861cf.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 04:23:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797423819; x=1798028619; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mHh8B5hiNLzRxX9ISvnuSxDcUkwJDLB7gzckux7ffl4=;
+        b=OMVR4UInQb6CnweUMj3JMQUGhCLCTrD+PfURV42js4sRoZLYshGt8em4zrjCvhaFbU
+         Jv7jMkkx65+Q4v7FA7B1+iJqSwhJTAIVlEHwBXK18Z8ysHwK/Roc6c0Rczmy7U2VN9Pd
+         to7L3OZ5qzAxSicUmFN9k3k1qUtKhB07E2WK0SIezYMKNB1CHq3cL5/naKT65nfIL8LB
+         97tBDs7cGPf/qmFWUOi7suMAvw4dnGU+nhfYlT8pAl/Nw/BXnu7nUrukl1/uhPB0Gv6R
+         uOBBPMYqHgTGZ1eCZKdd8fxvxeTyeoJr/cQifMEGnflSSKgIBSkvihywkMpoIg4tE6y1
+         /giw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797423819; x=1798028619;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mHh8B5hiNLzRxX9ISvnuSxDcUkwJDLB7gzckux7ffl4=;
+        b=l1Ky3bIG7oqtuloo5xOmwHcOEZJdLc7rTVxsMczx/Xeuu4+BFMtCTcNfAMYVwCwh+A
+         yt6PtoNkjbLSHfUAr20I/AQGHrX+RRB3h+zlga81kmz2EG3ipW15OJ4sCS0xUAcdb+Uh
+         dsEXuJRmjANAogJWj+h4ISI2v1kl+k6BQw3PdVsslJ/SZ1gNu7bh+Z+WPfV4upX2ea3q
+         iUfAiLrFUrK8YVGdTXjCNm9Ph4RYeVEi+Tunp1I7KW5zrpUeEBWX9VDaIHyoId8EHRwb
+         eC9mQtGWCk+17iP2/JDanhtTx9ZkwH8St8C1jKlmMPc8a71KBJCkcYqtNuucMmavE9i+
+         EQWw==
+X-Gm-Message-State: AB4q+uHLl3tiadGg2kGVS8eiz85xWhufqUTPeg7g5ap8MXQU3yYMj6Li
+	YdQQNhUcyVml2IRrClQFNbYiI03iVrxuCJhYU41+RxZYKqLxcu86WI0iMzp/duBciBodNvI31je
+	WNWool400Km8uxrFLmVduBtaooxTdoWacDEENihQK1TAAke9k5AXEmjo/7Xcy68RQg1DUK/xnNB
+	8BQO5ckCXlhKH1Ju4=
+X-Gm-Gg: AZFdTZee5e/QBoH/8pyCzwSCmNbR37YWkhdAYHcQnMzqvj8u2BjKQjT8/kREp30w9R5
+	+PGek5ZOOB2RD+xSe/dL45KBhOa5VAYJw8i4u4WRy9d/tA7EsHxkWWf4OHjYbHv6d0rPhNGdYQS
+	3nbqzYwII4cvdU9YLMOCNTER5wR/rKT+SkjyKBEtlKDQJWSh8GEggYgOX+UQu5MNBjCR3WBJx7k
+	7CGCyIyey1H2JnMl2ePPqTojcTKaxxo7MnPUf9JAsdtzHtx2YjxwYVWvGBsNQeVp7ZEM4Jg38de
+	qL9rtJ9L3PLcysZtaaGu32321rHx188YtCVdYxW2zqLLr2POF5Wg+E6wsR3G5XhWIwbJ0PnFOcL
+	m6B7E3XHYOjTysC2Hfqj5qnn3qG8fCS7hdHNJH3cNQ/8NANRnZdkcWL+9hSysBt1a/vYWgM61vN
+	/QDP+tQJ6qg1hlkGmSL0j86DSoGinj69hPK5ApExNj5YkUyG5XBMAsG+e/Oxb1UF7j+ie4YFol
+X-Received: by 2002:a05:622a:1a8b:b0:55f:4ae0:e069 with SMTP id d75a77b69052e-5603fe3aa86mr30996451cf.19.1797423819225;
+        Wed, 16 Dec 2026 04:23:39 -0800 (PST)
+X-Received: by 2002:a05:622a:1a8b:b0:55f:4ae0:e069 with SMTP id d75a77b69052e-5603fe3aa86mr30995971cf.19.1797423818557;
+        Wed, 16 Dec 2026 04:23:38 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c540272419sm1193976e87.8.2026.12.16.04.23.36
+        for <openembedded-core@lists.openembedded.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:23:36 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH] buildhistory: handle images without packages
+Date: Wed, 16 Dec 2026 14:23:34 +0200
+Message-ID: <20261216122334.802910-1-dmitry.baryshkov@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b2282cc cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8 a=varjLVW4GY6quNpQZ-kA:9
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-GUID: 9EtTcT7tBuvw0fwt3w1LX9TVszFo0077
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX12sUPoFKOWBA
+ PuJiTckM2Bd2hyJVnHBBAxCQorRWgIhGR37GUCX3PLF6wo4JJwfenkJ549u9XclODfo6QkHNFtO
+ XQuKN4ageISAnQKAKEZxJSJ3+Nyqx7k=
+X-Proofpoint-ORIG-GUID: 9EtTcT7tBuvw0fwt3w1LX9TVszFo0077
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0OSBTYWx0ZWRfX7vTp6jd2FG/a
+ gGKUMhJjggfrmB7IyZGzjgFJetOl3mXwWGNslj6oaJWRXjqOtkjbEmSBxBrrgC+2J/uUIvIzaai
+ s2mzOJVaBbjpOs1MbIBQWRc/Yc5uzk31Tq/2yTLI+YsNGxXPv+GmwUJ13M75dul1J/axci1ju/i
+ iSdRIWAbPV+69ZbM6FCSvRgx8DmxYkpIt8V1ak6vlIbFbMLdHlAlhQ5I6RBo5EJ71X4366I1e1R
+ 2UDZ7IsoKDpSqhRK1UxTXDuOzq+dw/Lo+VSsm7hPVvMZ7DjdJTxB8oPf87c/DOnPo0HskzJ1u1s
+ Cv+6E9ozzBtHdPjGkRCTrPoTXCzBT8FD/H8VLy6736n64nDGEw/SyIaWunSjFyDNrWw/X0YGvVN
+ HmYP2EWc0ylbhmFmjsiTrTvGnXee9HctxHBtjSQEWpHuwjxztPABAcb+zkZ48GFDaOHnTa91VWF
+ g4LEZvUpoYLsCBaD40Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1011 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160049
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 11:50:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253089
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 12:23:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253090
+Content-Type: text/plain; charset="utf-8"
 
-On Wed Dec 16, 2026 at 9:59 AM GMT, Debal Ghosh wrote:
-> Hi All,
->
-> QA for yocto-6.2_M1.rc1 is completed. This is the full report for this re=
-lease:=20
-> https://git.yoctoproject.org/yocto-testresults-contrib/tree/?h=3Dintel-yo=
-cto-testresults
->
-> =3D=3D=3D=3D=3D=3D=3D Summary =3D=3D=3D=3D=3D=3D=3D=3D
-> No high milestone defects.
->
-> No new issue found.
+An image installing no packages, such as one containing only an EFI
+System Partition, fails in do_rootfs when its machine has no pkgdata
+directory yet, which happens when nothing else has been built for the
+machine:
 
-Hi Debal Ghosh,
+  ERROR: Unable to find pkgdata directory .../pkgdata/<machine>
 
-Many thanks for the quick turnaround on this!
+buildhistory_get_installed calls oe-pkgdata-util to read the package
+sizes and info even for an empty package list, and oe-pkgdata-util
+fails if the pkgdata directory does not exist.
 
-Best regards,
+Skip the lookups and write empty files when no packages are installed,
+as is already done for installed-packages.txt.
 
---=20
-Paul Barker
+Fixes: 51c24904cc1b ("classes/buildhistory: optimise getting package size list")
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ meta/classes/buildhistory.bbclass | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/meta/classes/buildhistory.bbclass b/meta/classes/buildhistory.bbclass
+index ce6ef8971a9e..dddebe0bd6b2 100644
+--- a/meta/classes/buildhistory.bbclass
++++ b/meta/classes/buildhistory.bbclass
+@@ -486,15 +486,20 @@ buildhistory_get_installed() {
+ 		pkgdatadir="${PKGDATA_DIR_SDK}"
+ 	fi
+ 
+-	# Produce installed package sizes list
+-	oe-pkgdata-util -p $pkgdatadir read-value "PKGSIZE" -n -f $pkgcache > $1/installed-package-sizes.tmp
+-	cat $1/installed-package-sizes.tmp | awk '{print $2 "\tKiB\t" $1}' | sort -n -r > $1/installed-package-sizes.txt
+-	rm $1/installed-package-sizes.tmp
+-
+-	# Produce package info: runtime_name, buildtime_name, recipe, version, size
+-	oe-pkgdata-util -p $pkgdatadir read-value "PACKAGE,PN,PV,PKGSIZE" -n -f $pkgcache > $1/installed-package-info.tmp
+-	cat $1/installed-package-info.tmp | sort -n -r -k 5 > $1/installed-package-info.txt
+-	rm $1/installed-package-info.tmp
++	if [ -s $pkgcache ] ; then
++		# Produce installed package sizes list
++		oe-pkgdata-util -p $pkgdatadir read-value "PKGSIZE" -n -f $pkgcache > $1/installed-package-sizes.tmp
++		cat $1/installed-package-sizes.tmp | awk '{print $2 "\tKiB\t" $1}' | sort -n -r > $1/installed-package-sizes.txt
++		rm $1/installed-package-sizes.tmp
++
++		# Produce package info: runtime_name, buildtime_name, recipe, version, size
++		oe-pkgdata-util -p $pkgdatadir read-value "PACKAGE,PN,PV,PKGSIZE" -n -f $pkgcache > $1/installed-package-info.tmp
++		cat $1/installed-package-info.tmp | sort -n -r -k 5 > $1/installed-package-info.txt
++		rm $1/installed-package-info.tmp
++	else
++		printf "" > $1/installed-package-sizes.txt
++		printf "" > $1/installed-package-info.txt
++	fi
+ 
+ 	# We're now done with the cache, delete it
+ 	rm $pkgcache
+-- 
+2.47.3
 
