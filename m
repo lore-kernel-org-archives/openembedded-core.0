@@ -1,105 +1,57 @@
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.9790.1797426167084907053
+Received: from cpanel10.indieserve.net (cpanel10.indieserve.net [199.212.143.9])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9869.1797426474394120297
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 05:02:47 -0800
+ Wed, 16 Dec 2026 05:07:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=eUksXuwr;
- spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 840561A1ADD
-	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 13:02:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 533F660887
-	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 13:02:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 91261103C1D1E;
-	Wed, 16 Dec 2026 14:02:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797426160; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=FpdCd+HR3ou0JcwJKczvmFouFzGb5ZPKiLJVrzyS2xE=;
-	b=eUksXuwrojUhnPAf7PVxfJj6NEmXMGrCvfprQwdRQIHPF7HtituK3zi1XqbIGuxvHuBj+P
-	XevQdQFN6nKQ3aZoPeOXxl5dPrMQK8KpVetH5BQeURQLJALob9OWsHeU9b7Q4/ApvDGhZn
-	rCR/w/968pIecaeelh1W67e+1/fJ6gcGXDQ/6T+VU/w6ivArzQffjlKpttSDiG/ObQibRv
-	6b18DBqoB4hF+HqbWunqQpFmEUuWH6EQ+t7z0GsEFYDb/g7AcGeYzhpQbxUKbKiXtltsOq
-	HiIvJGGmDIHvL5wz6jQh3I4hrqSU7z9BPCrA4Rory1NXbPMc2jDmYZnZnYNwxA==
-From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Wed, 16 Dec 2026 14:02:07 +0100
-Subject: [PATCH v2 1/2] meta-skeleton: add an example selftest
+ dkim=pass header.i=@crashcourse.ca header.s=default header.b=B/30pu2M;
+ spf=pass (domain: crashcourse.ca, ip: 199.212.143.9, mailfrom: rpjday@crashcourse.ca)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=crashcourse.ca; s=default; h=Content-Type:MIME-Version:References:
+	Message-ID:In-Reply-To:Subject:cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:
+	List-Owner:List-Archive; bh=VRpSfh4dSuQ2vUfl4GDetHbjWXHvTwbi0zHE777f1JE=; b=B
+	/30pu2MVjQErCR7CjlyaL0RGMo4N/5cttFYsM30ixHWLLYyM/ZgGY2KAbVC93Vp3ahZjD//7EK2/g
+	dz5aCbTmtdTRgZE5BDmGbhdPUZbKLwhSAAqqrfHFZLFBH1th1sQ4LsHZ0hkRxwwiJUWkoUVQh9RkE
+	VH9lrzNH8EvXo2xCzaaroB6DMFYkYn8smG1x37/6jTcC404UMUzS6zVsACevY+KZyMpsGqaXUE0uV
+	N2W/gPrw27utYciMXy2RRo3rXkaT+fzml30BJC8OnT4Ei5ULCwTBGDSwdgAfDgq0ORIlyjInPDiVt
+	ABj5qIs1qHFqyg5ImhPwgaW2bnuFFbRTA==;
+Received: from pool-174-115-33-180.cpe.net.cable.rogers.com ([174.115.33.180]:53688 helo=sheena)
+	by cpanel10.indieserve.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <rpjday@crashcourse.ca>)
+	id 1xdojY-000000011nO-1gjo;
+	Wed, 16 Dec 2026 08:07:53 -0500
+Date: Wed, 16 Dec 2026 08:06:05 -0500 (EST)
+From: "Robert P. J. Day" <rpjday@crashcourse.ca>
+To: Antonin Godard <antonin.godard@bootlin.com>
+cc: openembedded-core@lists.openembedded.org, 
+    Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [OE-core] [PATCH v2 1/2] meta-skeleton: add an example
+ selftest
+In-Reply-To: <20261216-meta-skeleton-tests-v2-1-1b56be1fb808@bootlin.com>
+Message-ID: <8e2cc01d-1814-d645-18ee-09bd56cfc135@crashcourse.ca>
+References: <20261216-meta-skeleton-tests-v2-0-1b56be1fb808@bootlin.com> <20261216-meta-skeleton-tests-v2-1-1b56be1fb808@bootlin.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-meta-skeleton-tests-v2-1-1b56be1fb808@bootlin.com>
-References: <20261216-meta-skeleton-tests-v2-0-1b56be1fb808@bootlin.com>
-In-Reply-To: <20261216-meta-skeleton-tests-v2-0-1b56be1fb808@bootlin.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Antonin Godard <antonin.godard@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1574;
- i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=qiZs3C7SOOmvNp4egQON3U3YKTWytji8fs/xIetqQNQ=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrIoviZd6EKPt+ArwDssoXAWKEAEC+r+9sNwdrY
- xjXkzfgHEaJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayKL4gAKCRDRgEFAKaOo
- NsJRD/4gLpntXG6aAfikGBzjHzJWqgYAmSBuVBpQDEK1oh+BqowZAf75kfV2WkSMspcJgkn7IRv
- OFCKHeaboZOENamZ9iCFK3OcNOSHGsbX1nJ4QfxpFKZotU/4zSXOvupo3dk0ftRt2pg1hvKh1SZ
- 3lRptPSjQbhqb6xy9twXv3H0991jkc/BVz5PAsjw3bx+/EBOR9g4rEEG9PijYM0zOaCz5czVVmx
- tpjAWO3lgCRHtwn5rTEXfAQzNcHRGAj7jhXzeFKdTF7aHzXB+g9JP+9qhmYqe7anyv6EUXDQPrH
- WAaVSxjFk6zZSn9xgPIvdADIWOvCCYTXrsiGeKeTWz+K3XtiK17QN+lcArFWoQhuLA5VFqDPzeX
- e1L/eTv1LuhiszpOsz+CbaECCaOCzTVD8wt/uGL+ym14i3ily1u3yfK17rm6ltJb7bS9TsAFOs/
- qkgYvNZfp0UKh7EfSdgx8uZ/TX64PlF9iwMRnFzPBwythB17UCZV6E70EWGquDeltWeBjViySZ/
- CgGMGTonlkvEjl5VJztAVaaW/5HWDCzy11zv8Xx93qcRvd5/BtOhlkv0wyhRt94n5/pXCWVC44n
- qRDt8yY0oOF26i+R1ss+wSa4WLxdTp7jq5Bfc6Jb+1te8eKxDVrE0OZpy+W+WYXpalK6LMSgS9Z
- BMM5NLcor/9t2tQ==
-X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
- fpr=8648725188DD401BB9A0D3FFD180414029A3A836
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cpanel10.indieserve.net
+X-AntiAbuse: Original Domain - lists.openembedded.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - crashcourse.ca
+X-Get-Message-Sender-Via: cpanel10.indieserve.net: authenticated_id: rpjday+crashcourse.ca/only user confirmed/virtual account not confirmed
+X-Authenticated-Sender: cpanel10.indieserve.net: rpjday@crashcourse.ca
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 13:02:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253102
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 13:07:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253104
 
-In meta-skeletin, show how layers can add their own selftests by simply
-creating the expected directory layout in lib/.
+On Wed, 16 Dec 2026, Antonin Godard via openembedded-core wrote:
 
-[YOCTO #12292]
+> In meta-skeletin, show how layers can add their own selftests by simply
+          ^^^^^^^^ skeleton
 
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
----
- .../lib/oeqa/selftest/cases/skeleton_test.py       | 26 ++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
-
-diff --git a/meta-skeleton/lib/oeqa/selftest/cases/skeleton_test.py b/meta-skeleton/lib/oeqa/selftest/cases/skeleton_test.py
-new file mode 100644
-index 0000000000..6fd092e292
---- /dev/null
-+++ b/meta-skeleton/lib/oeqa/selftest/cases/skeleton_test.py
-@@ -0,0 +1,26 @@
-+from oeqa.selftest.case import OESelftestTestCase
-+
-+class SkeletonTest(OESelftestTestCase):
-+
-+    def test_skeleton_test(self):
-+        """
-+        Summary:  This is a fake test for meta-skeleton, for demo purposes.
-+        Expected: Expected result of the test should be described here.
-+        Product:  name of the layer here.
-+        Author:   Optional author name.
-+        """
-+
-+        # You can run bitbake command with the bitbake() helper.
-+        bitbake('somerecipe -c sometask')
-+
-+        # You can obtain variable values too.
-+        get_bb_var('SOMEVAR', 'somerecipe')
-+
-+        # Otherwise, you can run specific commands, get the result.
-+        result = runCmd('somecommand')
-+
-+        # And make some comparisons with it, using helpers from the pytest
-+        # Python module.
-+        self.assertEqual(result.output, "somestring")
-+
-+        # See other tests in openembedded-core for more examples.
-
--- 
-2.56.0
-
+rday
