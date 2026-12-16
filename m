@@ -1,35 +1,35 @@
-Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9023.1797462677605680673
+Received: from mta-65-225.siemens.flowmailer.net (mta-65-225.siemens.flowmailer.net [185.136.65.225])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8905.1797462682627881844
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 15:11:17 -0800
+ Wed, 16 Dec 2026 15:11:24 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=XN2CsTRV;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.226, mailfrom: fm-256628-202612162311155d7b85fa66000207d7-8ojcme@rts-flowmailer.siemens.com)
-Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 202612162311155d7b85fa66000207d7
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=P4PRMdil;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.225, mailfrom: fm-256628-20261216231120d97a6e58ee000207a0-ngt4j9@rts-flowmailer.siemens.com)
+Received: by mta-65-225.siemens.flowmailer.net with ESMTPSA id 20261216231120d97a6e58ee000207a0
         for <openembedded-core@lists.openembedded.org>;
-        Thu, 17 Dec 2026 00:11:15 +0100
+        Thu, 17 Dec 2026 00:11:20 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=peter.marko@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=mmJXy5h2S+lPYWJqS1ubP+Liaa/kDuTVmmfWYthWJhg=;
- b=XN2CsTRVwaoMgLCpNSVdKpWoR3yG8u0M38C6JajWbEdBKqbhpYlhadaTXqpfNB15ISafyA
- 9y/8yoN/8ewoxqWvPN8ZdS/98YHA1uk2cPzlsatJvvPEtoqit6FhNclEiPQew39ti6yYiVye
- SrTchY7dK1ZblLtN2YBLn6a8mWr4bRnp18CetX/EUNw6DDqW2Mv8m2lS5qdOTLNAblRXKwBs
- 0cvI9qd5epoaEwln2iEsXpO0APiaF6msE55J7rwM5i97s7sFS8Oqmmolk1pfKIeXttW7TfeH
- 4mHUm95/v/kyzx2XqG7jatps39r+I2w6G3wp1dxpT2eD8dptAxL9I8bA==;
+ bh=AWGvddhOcwOSHjl9oLAOBZ7DUPLmtsnVLTcBV1NUL80=;
+ b=P4PRMdilgVjBH5qHiQ97qRGsK0DrQJQKpMtGlKHK7eSCqdP2rDpc3PzJHOi9M6w9BMf3A2
+ oBvjCaYFenAbiZYH/ZWcdO9UoMHQvkha5y4W+Dpi3RKBUfAOHZTE6VqoRA4Za/AHnE+ptWRF
+ ZD640at6pDaAGc/we4cqrXB4LPiwdO8+wYz0Kx94VnLMfbP44lSa9Nqx9UL7A6apdsE7c7uF
+ vQ1qlYX90pwDr7thmTSZK/wCxgVwbxtbf6Q3ktrJmHFEWd5BUTLUeq+xRyVM5XO1MUIYKdDt
+ oHYuSj7DhLlaiAAQlBWoVcvGXxVvCvM2dEyCVRVvP2bcQnY8XMw1P71Q==;
 From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Peter Marko <peter.marko@siemens.com>
-Subject: [blacksail][PATCH] python3: set CVE_STATUS for CVEs handled in 3.14.11
-Date: Thu, 17 Dec 2026 00:10:36 +0100
-Message-ID: <20261216231036.489650-1-peter.marko@siemens.com>
+Subject: [wrynose][PATCH] python3: set CVE_STATUS for CVEs handled in 3.14.11
+Date: Thu, 17 Dec 2026 00:10:42 +0100
+Message-ID: <20261216231042.489689-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 23:11:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253124
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 23:11:31 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253125
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
@@ -57,10 +57,10 @@ Signed-off-by: Peter Marko <peter.marko@siemens.com>
  1 file changed, 6 insertions(+)
 
 diff --git a/meta/recipes-devtools/python/python3_3.14.11.bb b/meta/recipes-devtools/python/python3_3.14.11.bb
-index 57201b7191..6864bb7487 100644
+index d02dde9ec0..0591f3bda4 100644
 --- a/meta/recipes-devtools/python/python3_3.14.11.bb
 +++ b/meta/recipes-devtools/python/python3_3.14.11.bb
-@@ -42,6 +42,12 @@ inherit upstream-stable-release-point
+@@ -52,6 +52,12 @@ inherit upstream-stable-release-point
  CVE_PRODUCT = "python:python python_software_foundation:python cpython"
  
  CVE_STATUS[CVE-2026-19672] = "cpe-stable-backport: Fixed from version 3.14.8"
