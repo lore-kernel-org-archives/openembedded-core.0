@@ -1,121 +1,140 @@
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10369.1797427822025421215
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12444.1797433849124514172
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 05:30:22 -0800
+ Wed, 16 Dec 2026 07:10:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@schnwalter.eu header.s=fm2 header.b=sUtYbcfS;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=YGNZ8pqu;
- spf=pass (domain: schnwalter.eu, ip: 103.168.172.155, mailfrom: contact@schnwalter.eu)
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 0249314001D0
-	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 08:30:20 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 08:30:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schnwalter.eu;
-	 h=cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797427820;
-	 x=1797514220; bh=q7nQ7omZXB2xAB93BQiRcz1bpOZTLhK1h61KA6YAytM=; b=
-	sUtYbcfSzJKZz5kuagqQUczyMBRM2KqJE4DVV3IjdD8JnHCB1iwGHLVSrJeXaSab
-	oKnqtLj10DE6Q33e9YHYD8BLSAs5QPmEZR3sbtSD28yQuX/p0AgTLy5Pw6DTkuxt
-	6mYgX2xtB9VUhQlNTU4uPzOrInMGSA9uW1q10jB9Uy5t5sdOZTkCt5Evk+YbhM6H
-	NkJAOcePumxGQPsrQi6XHMKTShHR0K4MC8rm8aiiP+wcYvGAer24JQJ+Tje15R84
-	LWdOpUoBwyvjFCr53mstEFSAcL9z5vw7ffKrcZ9xz2ILvMBqfwLRQMdAdNjU5gtB
-	NgK9cDGwSlSLlsh6OlgRnQ==
+ dkim=pass header.i=@pbarker.dev header.s=fm2 header.b=Po7TyRNZ;
+ dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=ZBYorzHn;
+ spf=pass (domain: pbarker.dev, ip: 202.12.124.152, mailfrom: paul@pbarker.dev)
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 6D4457A00A5
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 10:10:48 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 10:10:48 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
+	cc:content-transfer-encoding:content-type:content-type:date:date
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797433848;
+	 x=1797520248; bh=axHpRwF/0nEBVYEYUyvJvlvYw4p2lOVWqRQWDhudin0=; b=
+	Po7TyRNZf+7z2s9WrBYZcyb2gmWaifFjYHahqMVrJ3AyctCY12cXBCVuZ8kgAA7l
+	UU/y7UjA+EOhy5usnEYvsbE/+5F3MQuC9BxuQY8HzqyLxwNrxRtUbbJXFzkLDwdw
+	wuvYqVgmu+mme98B/0006uKvmeVfEX4Ss0mxyUFOVXo4bygWMmUt/7sjXpX9GYCB
+	aPiSKdhUm6AKs8uFghANL+6VBrV/aehMdZRFZEcntzRoyqP7SjJoLnBVvNFYCWO7
+	TrULXwTWRiYkp2fA5ZZGVQuwWPoXq5TZFFgm291Pdw3/THq2267u1xk6uRR5dI5/
+	UcVeu8F4ZrZVIvgjmUERsg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797427820; x=1797514220; bh=q
-	7nQ7omZXB2xAB93BQiRcz1bpOZTLhK1h61KA6YAytM=; b=YGNZ8pquDvZeLfveK
-	Zi4Me+1dkP7Hu/BZ6KucCetEQe/jvED2u0QGOoDNbhEpOb/F+3aXJUOzDIpYh7NC
-	9xsakxXlk/wfoZJAyagHOrBNUmgA4NAwR2CLMjVuriBfTqAhkD6zbSuFd4mgFNCi
-	RZ2wjXJAYCsqAIMPb2kkwDbxTtSRmfI/LPra8bhN43/Y698o8d9oI1lejHHaGlaV
-	4+lApV8npZDU1+1wGcOfY3sgdf4YDcwHBpCD3mKCavPV6MlzLT7zgv83HAtNtYiB
-	tDF6osy2i97WSYPrTeA3J9oXTHBpLoLF28cA62eLoq4YRE5knuBH2s72nTSwCz8r
-	DbySg==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797433848; x=1797520248; bh=a
+	xHpRwF/0nEBVYEYUyvJvlvYw4p2lOVWqRQWDhudin0=; b=ZBYorzHncfvH8yk8G
+	OEsaRsI+8tZv306WKGz464Y6eA0bKNOUi2jsR0wRSySIWweTias7Gp/p7gTsTJdq
+	RKW9KWltYH1FlPSbxh2LmfQjiApJFwYj9HN2RgsmN2ReHWv5PtDE6WfsACIQiEGq
+	VvQDoSETe/SGftbd42G0D1/+Dj/h7wXPlAQjT+4qmEOtj+iiwv6k7dswfmWLQb9V
+	sSHs87e0KKmUSRfWYbhh2WpUXOOT4MA74cpnP0NO5I7F8vQW5Xs0qCKcDKjtwnug
+	8Nossj6ind/b4WQQKdYSJpqt5KVQkMFd8WVcOkgP/C3R0oDrSWlujAtKBzMB9OTr
+	/VChQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=schnwalter.eu a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797427820; d=schnwalter.eu;
-	mf=PGNvbnRhY3RAc2NobndhbHRlci5ldT4=;
+	action=sign d=pbarker.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797433848; d=pbarker.dev;
+	mf=PHBhdWxAcGJhcmtlci5kZXY+;
 	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm2:rsa-sha256:l6zTO4daqCBK1k1ZZBKKT7w6xFLOs2Fi6GA48siy+lnS65z
-	/m4E0M0Bnnhc35fEn35dzIcf6iaGR28s6rC7cXf+b0fLjvbb/tB4oZWIpOpi9W4y
-	JYKbawZlp94HV/cuHuflPyTbkkA0KApTiJDJ1+6M0UanC9X2cxxi9SS6fzLg1w9D
-	GawpRUa/JH2Ed2f8TFhn1Jsiy+KY39mPKIHuDCjT6m17XCWcPsFEiQ4F0+88KcEu
-	NnMWdQjxABsJpFeiA0WyVetRLiSHW32xRlGElb8HEDl91SAA5Ik5sZjR0BtbLyUj
-	WgBWBvFxtnN0pDe6Ebgkj2ijO22qHXFAu1ebgIg==;
+	s=fm2:rsa-sha256:Ega5Izeby+AruenpzFpnEst4bTrYP5ax/2l/HxB7x3IA4W6
+	tRFBjplBZYpvIQlPLyUNF3FnwZ8+UyqhgK9lMzVau1ww4RFuVg0MyAM7Ji38Sife
+	URnl70X+9w/kC14+sHAPjN+FKIBaG6ds/jwozzt2jP1avPN0MlkWE2BlTF/dyZzO
+	b2oSHf/gTT+qqd2bNrn9u73Ow/WOibBCFJQ4A9pwvChXnBgP+CFPvmViz2xttyX4
+	ITQJKzuNlqK/wdJsSts7tYJKwnfzNTbrAdrGJFREaz+O3OzgIUybkZNRCGh4n7Gn
+	MQ0vLTn1JsELkLw3BmGctiy1+BI3VzmUszhN74Q==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=content-transfer-encoding,content-type,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:IxjAex8myZWinbuiHgTRt/luhaWUCCz782C6pb0oR+s=:m/cIccevZEgu2ylyInwOheiJKB1SJSHXGMke8RuJF0Y=;
-X-ME-Sender: <xms:aZIia_VHiP9tEFqcSYas1Y1tH5eQ5yjB-qwLdak5Ti_K9tDYeA5uLQ>
-    <xme:aZIiayaVF-U5jSoxRrSuOiXtQXZFlUALs1FzrySaW38yp2AIZSl-nCBt0UTSSr7MW
-    _HF_s6BwySRUtsi5Z1IXSs676NlZF-KlLwIJtOKqZV6xjm_S5TchBA>
-X-ME-Proxy-Cause: dmFkZTEvyg1bteikOYOt7u3J9RwKJaOTbnXDbZ03M6JkgPZmMQjfljaR7uQ8FyvpOABWjY
-    X+jb96gxSWP+KYQd6Yl0yMHLJ/A7KaRi3JgvXY1kF3sCeHlBFfslfEr/1pMqabMJApv3HB
-    50lq+d8YNiTVr6PbZ4qV0NsZ4HTGxgghzWEBw+Ih1MiCAv9wxIY2OWt+sIv/AojK8LILys
-    HSdokV1UZxg/u4zi0rgBoEdkn0473K+uE+0HhiMX9Ta1mXcQmIZoutrX3dpHJGx82PDunZ
-    nGoKFvckKLGJSnrk/b/k+SlqbFT9PQ9H2cjzraMWRrx+25ulXKvxKQt++7vaj2LjvyfaC6
-    WF7VGIWEBAXqy/EdCvJmt0zk3mvRAGEIV/thQZDI6r0UZ9ZjINtmIIpi/UCASwnTn30F7X
-    +EM9PBS4u5MnZ+sY8/HrKimJlYfQ/+q+WiKLo5up1sm4JLOJLDhqANJnM2w36Mn62t7Yfm
-    h+fmcSYHznCZBIAQBwRmmMdkkOE143j9oMCrjX049ohGV8nrLuFBF7w4cRv4lk2te6IPH1
-    SU3aHLaMmhb0JLe8Lrhx/slqaVHGVlp/pkkTB9cesFMA+wcQQ7gb2K7y/AvI+IGPTjnwhp
-    x61zD9SclQgVPiNMSEvEFzLsJ7THGnNuyX7VFQUjb/uLUjNk1HviD8WnW2Sw
-X-ME-Proxy: <xmx:apIia2CWeGg-J0xY-8S4Dv_TOXDGqTs3pb4mBsYqCPc3VfIEyNpNnw>
-    <xmx:apIia-ePzNop66p0HWdmMcYfahyzlV6FJvxSbHALexumuiEbDOPOBg>
-    <xmx:apIiaxJNHdf6P7wTdBhiFxv7hIAGao9IXL6xRdEWI6MrOka9XlmrvA>
-    <xmx:apIiaxfo5zChqG_fZwHo6fxqEI6wS1PrbZ7sVoe3f9KMmt9MYqh9EA>
-    <xmx:bJIiayzQW06bHTaBRcoksKu68c3FisNv3LM91Ab5VTaobDioycfwAXuS>
-Feedback-ID: i455149b6:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id C6AD62F8005A; Wed, 16 Dec 2026 08:30:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-MIME-Version: 1.0
-X-ThreadId: A0a-VGVW19Fk
-Date: Wed, 16 Dec 2026 15:29:57 +0200
-From: "Walter Werner SCHNEIDER" <contact@schnwalter.eu>
-To: "Paul Barker" <paul@pbarker.dev>, openembedded-core@lists.openembedded.org
-Message-Id: <5f63708e-e417-448f-be68-a41fd7db30ec@app.fastmail.com>
-In-Reply-To: <DNM4NVX4RVAJ.2EXRDSQIDTYMX@pbarker.dev>
+Message-Instance: m=1; h=sha256:I3MGMbhBEt3UX+3aXsqy8DP607uDCBVooMRqxUTNhlw=:Lj2jF0MbpMqWX1qwnV7zjbItHHuqyk4i7g7gatmRaGo=;
+X-ME-Sender: <xms:96kia4UIRHI77DdiSt8GwOsoXMqhx1DR_SqYWiC8bA2MhJzcj29vcg>
+    <xme:96kiaym-zs8cwcchLd9EyPgkLxBWPG_9YrXvJqWvpF5ISG66q821BVFOLuRxPui-8
+    eZ_x0tmTiXDrV_nqlE9F_vPgsjCFmPlZpCUj3tkjqHOx6BqXdyhlQ>
+X-ME-Received: <xmr:96kia6DD9Ek3nUGAaoiEwrbMn1IWupy5qoNbaIC0WaHxGE10ukRNgohy-53U5Usl5afdyeE_xMm0mhmyYthasNQwyk6G>
+X-ME-Proxy-Cause: dmFkZTGpXtsCZXYyhCov70XJdZHatfNyAbcBP2lNEFoDYX//yjb7pGrwf4AQttVdgLBwar
+    z9KEBx5CMZTBxY+Xi3z0xlle4B4lEbPjAe2MzdUeVAl8G96k5dHIw4S8M8vxrvLGmIrEXG
+    FG45pNI/BV00ntLVYYePWUik6Fi4/1hkx5COf2afhccXK3Ge1j5hfGuKlglm9zbOLbKHLQ
+    muu/Jgu5ANWfbczT7bELytJIIP2iMlnQ121Ot4RJRoUqOFrLohooN93OtAIVZod9iBICiD
+    bM9qlWkeTVHnz9wgMGLAvaEfiu04afFarc8eeC6lNmgBLhXwsN+3CF479/Vh5rWoSQOxX5
+    ehPpl6GElXuLFMZCKsKkej7K/NcPvAzEuD/PZb9yRvtCXXWC0cWUOACsuRWG4PoDK6C3hz
+    Zt5cXC5+pDQFYb+Vo1DleAgHCPlZuh8m+zFPu1vQJrlv9DKDSdt7yHqWrSmpOl3bvSwGVE
+    gthbtsyp+UtpSvRmIby9/UF7MkX8VDhdu0LS7pG/4y6K8xpaa1aGD+yzPk9rxDAkrLIHfm
+    esss6BigwRuSkTKFnXplfsSiK5GPKKHhXNTyAy5vi6osnEPra7borMExNC9tforQsMi4NU
+    vGVpVl6DfZbRfShV6jQOPw1Xycgb+RSt5ornpFTfvtlDH3Qt6ZeSOKgJcYIA
+X-ME-Proxy: <xmx:-KkiaydUU6Tti-KiBQ2Fv9X30elNAGBAebvMzPvTOFzgJtxiVtVUWw>
+    <xmx:-Kkia1Jc0CQ4vofy7HN7ZNI-_FU1ZuqQhkc-gEmcZKeUhl79g2dFgg>
+    <xmx:-Kkia1fm2LQYgwbPid-fdKb2-5fCvIH0pUrOrvj4So42UxvyX3jidw>
+    <xmx:-Kkia83vFIWs4v4Iv4bhlXrreavk4OTYIm0mQzAB8zG_jxyhR9P_zg>
+    <xmx:-Kkia541NSE605KDj2STlTyQyVDbwEy_dGlz1geFTmgNO5i1THKU_M8f>
+Feedback-ID: i51494658:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 10:10:47 -0500 (EST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 15:10:46 +0000
+Message-Id: <DNM94DLHQQQA.27NRDH8XBFMXN@pbarker.dev>
+Subject: Re: [PATCH RFC 1/2] gpt-guid.conf: Add GPT GUIDs defined by vendors
+From: "Paul Barker" <paul@pbarker.dev>
+To: "Walter Werner SCHNEIDER" <contact@schnwalter.eu>,
+ <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.22.0
 References: <20261214-gpt-part-guid-list-v1-0-1bb4c1380434@schnwalter.eu>
  <20261214-gpt-part-guid-list-v1-1-1bb4c1380434@schnwalter.eu>
  <DNM4NVX4RVAJ.2EXRDSQIDTYMX@pbarker.dev>
-Subject: Re: [PATCH RFC 1/2] gpt-guid.conf: Add GPT GUIDs defined by vendors
-Content-Transfer-Encoding: 7bit
+ <5f63708e-e417-448f-be68-a41fd7db30ec@app.fastmail.com>
+In-Reply-To: <5f63708e-e417-448f-be68-a41fd7db30ec@app.fastmail.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 13:30:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253105
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 15:10:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253106
 
-Hello Paul,
+On Wed Dec 16, 2026 at 1:29 PM GMT, Walter Werner SCHNEIDER wrote:
+> Hello Paul,
+>
+>> I think we need some example of how these new constants are intended to
+>> be used.
+>
+> OE core already includes the GUID of the EFI System Partition in:
+>
+>   meta/files/wic/efi-uki-bootdisk.wks.in
+>
+> I'll change the file to consume the GPT_PART_GUID_ESP variable, like so:
+>
+>   part /boot --source bootimg_efi --sourceparams=3D"loader=3D${EFI_PROVID=
+ER}" \
+>     --label boot --active --align 1024 --use-uuid --part-name=3D"ESP" \
+>     --part-type=3D"${GPT_PART_GUID_ESP}" --overhead-factor=3D1
+>
+> Without that GUID, the produced image SHOULD not be bootable, as per spec=
+s.=20
+> But the specs also requires a certain partition name, so the above line w=
+ill=20
+> produce an image that SHOULD not be bootable on EFI systems that follow=
+=20
+> the specs to the letter.
+>
+> In the next version of the patch I'll provide an elaborate wks example fi=
+le=20
+> explaining how everything should be used. And some examples on how these =
+GUIDs=20
+> are used by u-boot, systemd-boot, MS Windows, and various tools, but I'll=
+ need=20
+> some time to gather all the info I can find.
 
-> I think we need some example of how these new constants are intended to
-> be used.
+Hi Walter,
 
-OE core already includes the GUID of the EFI System Partition in:
+I don't think we need something elaborate that covers every use case. A
+simple example showing how to set the part-type for a rootfs to the
+appropriate GUID is probably good enough.
 
-  meta/files/wic/efi-uki-bootdisk.wks.in
+Best regards,
 
-I'll change the file to consume the GPT_PART_GUID_ESP variable, like so:
+--=20
+Paul Barker
 
-  part /boot --source bootimg_efi --sourceparams="loader=${EFI_PROVIDER}" \
-    --label boot --active --align 1024 --use-uuid --part-name="ESP" \
-    --part-type="${GPT_PART_GUID_ESP}" --overhead-factor=1
-
-Without that GUID, the produced image SHOULD not be bootable, as per specs. 
-But the specs also requires a certain partition name, so the above line will 
-produce an image that SHOULD not be bootable on EFI systems that follow 
-the specs to the letter.
-
-In the next version of the patch I'll provide an elaborate wks example file 
-explaining how everything should be used. And some examples on how these GUIDs 
-are used by u-boot, systemd-boot, MS Windows, and various tools, but I'll need 
-some time to gather all the info I can find.
-
-Thanks,
-Walter S.
