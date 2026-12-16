@@ -1,40 +1,41 @@
 Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5355.1797404084382778742
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5346.1797404081084150721
  for <openembedded-core@lists.openembedded.org>;
- Tue, 15 Dec 2026 22:54:44 -0800
+ Tue, 15 Dec 2026 22:54:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=W/EPsUOr;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=QNeLOflu;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a27da1c606-10267076-d8b8-4247-8218-230f308709bf-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=OWvtASXG;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=B9VotRs3;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a27da1b8c4-a769aa55-e849-421a-b695-9dedc544933e-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797404083;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=V2pbL52mGF7tt+Jc16bg7eMXO5++nX61KrILpOdw/6M=;
-	b=W/EPsUOr3/58ZIK+gVam2gVm/Zm0/X1GPSFy1NzQEAm+Kh7tstABUF8nTtjrnVTp
-	kACyC3jRs9/nFu8XAGOvIPRal+CbhA9R1pfDehegrC8b9B3yV8zdxnMn8AXkP8VXbP4
-	lFQZULSzCdmMW5Ia6nrwbxeX41JyLdNf1QjRWnFk=
+	t=1797404080;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=T6Z8iWSwk9fquMVJhcsKQDy2GmgY8o5vhV5lbAJhO6k=;
+	b=OWvtASXGT6qouWoe5f+V/jI0e1u0xs5mAKBjZCwPL/SRoJ63nBIvN+JZicqftCRh
+	ka1EqvrQ2A45iilCgCDMDsrFknNDKqg4Wi3cUtUi5HEML2R56qbxoVA3Z5BPUt3Z81p
+	eTQN7koMfhDS06SHvY7qDglbNwtIcX6QzELZPra0=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797404083;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=V2pbL52mGF7tt+Jc16bg7eMXO5++nX61KrILpOdw/6M=;
-	b=QNeLOfluVjVbC1CQrXtoQbhbDVjkD7aqaKF5VMEKdApzC1ylcquK20LIGPzYGmQb
-	qU57JrBuGYjYtKZglTfr2IO4YPHvaNACBVTJ1vibLNixlk8ht7aPJwd1CsKebNbLhkv
-	wqTW+IVu9go63sZ6/iGRFBsRqKAIQ7mVJsFAcgxs=
-Content-Type: multipart/mixed; boundary="===============6566195194843943744=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797404080;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=T6Z8iWSwk9fquMVJhcsKQDy2GmgY8o5vhV5lbAJhO6k=;
+	b=B9VotRs3CCnKkltJGbgaXf123wg2j0QIASQY3lqC13HhHnFB2XE8j4fpJGxGgBue
+	f0i/UTmtdZyyrWJhVjbZ0chI2GQhiGM0Wlo3kM/G0KjZh3DU7RxwANfRmsW9LgnmUzz
+	cDYzz9fg+FXKxFXeQl1csPXyyB05CRASWGgB8muQ=
+Content-Type: multipart/mixed; boundary="===============5022178895820436750=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] vulkan-volk: upgrading to 1.4.370.0 SUCCEEDED
-Message-ID: <010101a27da1c606-10267076-d8b8-4247-8218-230f308709bf-000000@us-west-2.amazonses.com>
-Date: Wed, 16 Dec 2026 06:54:43 +0000
+To: Trevor Gamblin <tgamblin@baylibre.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] python3-hypothesis: upgrading to 6.176.1 SUCCEEDED
+Message-ID: <010101a27da1b8c4-a769aa55-e849-421a-b695-9dedc544933e-000000@us-west-2.amazonses.com>
+Date: Wed, 16 Dec 2026 06:54:40 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
 X-SES-Outgoing: 2026.12.16-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 06:54:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253052
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253040
 
---===============6566195194843943744==
+--===============5022178895820436750==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *vulkan-volk* to *1.4.370.0* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-hypothesis* to *6.176.1* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-vulkan-volk-upgrade-1.4.363.0-1.4.370.0.patch
+    - apply the patch: git am 0001-python3-hypothesis-upgrade-6.170.33-6.176.1.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,376 +64,303 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 22b45936eedf3bf98f114fc4583e4ecbf2b67306 Mon Sep 17 00:00:00 2001
+From e08a586e798b59735c399cdece63d4ac0b43327b Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 16 Dec 2026 06:41:02 +0000
-Subject: [PATCH] vulkan-volk: upgrade 1.4.363.0 -> 1.4.370.0
+Date: Wed, 16 Dec 2026 05:32:18 +0000
+Subject: [PATCH] python3-hypothesis: upgrade 6.170.33 -> 6.176.1
 
-Merge pull request #319 from zeux/update/370
-Update to 1.4.370
-Merge pull request #318 from zeux/update/369
-Update to 1.4.369
-Fix include guard closing comment in volk.h
-Merge pull request #316 from zeux/update/368
-Update to 1.4.368
-Merge pull request #315 from zeux/update/367
-Update to 1.4.367
-Merge pull request #314 from zeux/update/366
-Update to 1.4.366
-Merge pull request #313 from zeux/update/365
-Update to 1.4.365
-Merge pull request #312 from zeux/update/364
-Update to 1.4.364
 ---
- .../{vulkan-volk_1.4.363.0.bb => vulkan-volk_1.4.370.0.bb}      | 2 +-
+ ...on3-hypothesis_6.170.33.bb => python3-hypothesis_6.176.1.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/vulkan/{vulkan-volk_1.4.363.0.bb => vulkan-volk_1.4.370.0.bb} (95%)
+ rename meta/recipes-devtools/python/{python3-hypothesis_6.170.33.bb => python3-hypothesis_6.176.1.bb} (91%)
 
-diff --git a/meta/recipes-graphics/vulkan/vulkan-volk_1.4.363.0.bb b/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb
-similarity index 95%
-rename from meta/recipes-graphics/vulkan/vulkan-volk_1.4.363.0.bb
-rename to meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb
-index b336428595..78339d5cba 100644
---- a/meta/recipes-graphics/vulkan/vulkan-volk_1.4.363.0.bb
-+++ b/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb
-@@ -10,7 +10,7 @@ LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE.md;md5=cfcbdd69e15396e371f639c69acf40bf"
+diff --git a/meta/recipes-devtools/python/python3-hypothesis_6.170.33.bb b/meta/recipes-devtools/python/python3-hypothesis_6.176.1.bb
+similarity index 91%
+rename from meta/recipes-devtools/python/python3-hypothesis_6.170.33.bb
+rename to meta/recipes-devtools/python/python3-hypothesis_6.176.1.bb
+index 3c2a6ea508..b18e76325f 100644
+--- a/meta/recipes-devtools/python/python3-hypothesis_6.170.33.bb
++++ b/meta/recipes-devtools/python/python3-hypothesis_6.176.1.bb
+@@ -16,7 +16,7 @@ SRC_URI += " \
+     file://test_rle.py \
+     "
  
- SRC_URI = "git://github.com/zeux/volk.git;branch=master;protocol=https;tag=vulkan-sdk-${PV}"
--SRCREV = "54fc0d7a72887cbfc5b030d26897b2b40ac53fb8"
-+SRCREV = "14a0f437cd0991f7615044b0664d2fc297e95363"
+-SRC_URI[sha256sum] = "43c6d93ee12c52099c6399a23dae37be418994fd1dac4549dc53929924ec42da"
++SRC_URI[sha256sum] = "5ab18afdc984dbf4e0672838ee00c781658540c93d61a7882c300ca248d226cf"
  
- REQUIRED_DISTRO_FEATURES = "vulkan"
- 
+ RDEPENDS:${PN} += " \
+     python3-attrs \
 -- 
 2.47.1
 
 
---===============6566195194843943744==
+--===============5022178895820436750==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/vulkan-volk: PV changed from "1.4.363.0" to "1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk: PKGV changed from 1.4.363.0 [default] to 1.4.370.0 [default]
-packages/x86-64-v3-poky-linux/vulkan-volk: SRC_URI changed from "git://github.com/zeux/volk.git;branch=master;protocol=https;tag=vulkan-sdk-1.4.363.0" to "git://github.com/zeux/volk.git;branch=master;protocol=https;tag=vulkan-sdk-1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-dbg: PV changed from "1.4.363.0" to "1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-dbg: PKGV changed from 1.4.363.0 [default] to 1.4.370.0 [default]
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-dev: PV changed from "1.4.363.0" to "1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-dev: PKGV changed from 1.4.363.0 [default] to 1.4.370.0 [default]
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-dev: PKGSIZE changed from 551469 to 556737 (+1%)
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-doc: PV changed from "1.4.363.0" to "1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-doc: PKGV changed from 1.4.363.0 [default] to 1.4.370.0 [default]
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-locale: PV changed from "1.4.363.0" to "1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-locale: PKGV changed from 1.4.363.0 [default] to 1.4.370.0 [default]
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-src: PV changed from "1.4.363.0" to "1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-src: PKGV changed from 1.4.363.0 [default] to 1.4.370.0 [default]
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-src: FILELIST: directory renamed /usr/src/debug/vulkan-volk/1.4.363.0 -> /usr/src/debug/vulkan-volk/1.4.370.0
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-src: PKGSIZE changed from 543356 to 548624 (+1%)
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-staticdev: PV changed from "1.4.363.0" to "1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-staticdev: PKGV changed from 1.4.363.0 [default] to 1.4.370.0 [default]
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk-staticdev: PKGSIZE changed from 857534 to 857702 (+0%)
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk: PV changed from "1.4.363.0" to "1.4.370.0"
-packages/x86-64-v3-poky-linux/vulkan-volk/vulkan-volk: PKGV changed from 1.4.363.0 [default] to 1.4.370.0 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis: SRC_URI changed from "https://files.pythonhosted.org/packages/source/h/hypothesis/hypothesis-6.170.33.tar.gz crate://crates.io/cfg-if/1.0.4 crate://crates.io/crunchy/0.2.4 crate://crates.io/getrandom/0.3.4 crate://crates.io/half/2.7.1 crate://crates.io/heck/0.5.0 crate://crates.io/libc/0.2.186 crate://crates.io/once_cell/1.21.4 crate://crates.io/portable-atomic/1.13.1 crate://crates.io/ppv-lite86/0.2.21 crate://crates.io/proc-macro2/1.0.106 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.46 crate://crates.io/r-efi/5.3.0 crate://crates.io/rand/0.9.4 crate://crates.io/rand_chacha/0.9.0 crate://crates.io/rand_core/0.9.5 crate://crates.io/syn/2.0.118 crate://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/unicode-ident/1.0.24 crate://crates.io
+ /wasip2/1.0.4+wasi-0.2.12 crate://crates.io/wit-bindgen/0.57.1 crate://crates.io/zerocopy/0.8.53 crate://crates.io/zerocopy-derive/0.8.53 file://test_binary_search.py file://test_rle.py" to "https://files.pythonhosted.org/packages/source/h/hypothesis/hypothesis-6.176.1.tar.gz crate://crates.io/cfg-if/1.0.4 crate://crates.io/crunchy/0.2.4 crate://crates.io/getrandom/0.3.4 crate://crates.io/half/2.7.1 crate://crates.io/heck/0.5.0 crate://crates.io/libc/0.2.186 crate://crates.io/once_cell/1.21.4 crate://crates.io/portable-atomic/1.13.1 crate://crates.io/ppv-lite86/0.2.21 crate://crates.io/proc-macro2/1.0.106 crate://crates.io/pyo3/0.30.1 crate://crates.io/pyo3-build-config/0.30.1 crate://crates.io/pyo3-ffi/0.30.1 crate://crates.io/pyo3-macros/0.30.1 crate://crates.io/pyo3-macros-backend/0.30.1 crate://crates.io/quote/1.0.46 crate://crates.io/r-efi/5.3.0 crate://crates.io/rand/0.9.4 crate://crates.io/rand_chacha/0.9.0 crate://crates.io/rand_core/0.9.5 crate://crates.io/syn/2.0.118 crate
+ ://crates.io/syn/3.0.9 crate://crates.io/target-lexicon/0.13.5 crate://crates.io/unicode-ident/1.0.24 crate://crates.io/wasip2/1.0.4+wasi-0.2.12 crate://crates.io/wit-bindgen/0.57.1 crate://crates.io/zerocopy/0.8.53 crate://crates.io/zerocopy-derive/0.8.53 file://test_binary_search.py file://test_rle.py"
+packages/x86-64-v3-poky-linux/python3-hypothesis: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dbg: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dev: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-dev: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-doc: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-doc: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-locale: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-locale: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-ptest: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-ptest: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-src: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-src: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-staticdev: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis-staticdev: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGV changed from 6.170.33 [default] to 6.176.1 [default]
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGSIZE changed from 4741627 to 6179291 (+30%)
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PV changed from "6.170.33" to "6.176.1"
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: FILELIST: directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses -> /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info -> /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info, added "/usr/lib/python3.15/site-packages/hypothesis/lowlevel/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/bayes.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/models.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/entrypoint.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/websocket.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/THIRD_PARTY_LICENSES.txt /usr
+ /lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-DmtEBILG.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon-96x96.png /usr/lib/python3.15/site-packages/hypothesis/internal/invertstring.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/database.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/internal/branches.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/collection.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/state.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/internal/conjecture/__pycache__/mutators.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/detection.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/collection.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/provider.cp
+ ython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/inprocess.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-512x512.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/websocket.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.ico /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/inprocess.py /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/branches.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/apple-touch-icon.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/api.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/database.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/s
+ tate.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/entrypoint.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/detection.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/models.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/lowlevel/lowlevel.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/utils.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/corpus.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/react-jY7NyK-3.js /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/vendor-Db2X_J4P.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/utils.cpython-315.pyc /usr/lib/python3.1
+ 5/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/patching.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/models.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/bayes.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/utils.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/jsonWorker-DikcdRn_.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/test.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/dashboard.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/corpus.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/lowlevel.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/invertstring.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/site.webmanifest /usr/lib/python3.15/
+ site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-192x192.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.svg /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/dashboard.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/index.html /usr/lib/python3.15/site-packages/hypothesis/observability.py /usr/lib/python3.15/site-packages/hypothesis/__pycache__/observability.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-CLRna3-A.css /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/models.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/test.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/patching.py
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/hypofuzz.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/provider.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/hypofuzz.py /usr/lib/python3.15/site-packages/hypothesis/internal/conjecture/mutators.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/utils.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/d3-DfGPKUIz.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/api.cpython-315.pyc"
+Changes to packages/x86-64-v3-poky-linux/python3-hypothesis (sysroot):
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/entry_points.txt was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/licenses was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/licenses/LICENSE.txt was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/METADATA was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/WHEEL was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/bayes.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/collection.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/corpus.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/api.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/dashboard.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/inprocess.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/models.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/patching.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__ was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/api.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/dashboard.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/inprocess.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/models.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/patching.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/state.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/test.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/websocket.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/state.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/test.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/websocket.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/database.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__init__.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/models.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__ was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/database.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/__init__.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/models.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/utils.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/utils.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/detection.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/entrypoint.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/d3-DfGPKUIz.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-CLRna3-A.css was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-DmtEBILG.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/jsonWorker-DikcdRn_.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/react-jY7NyK-3.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/vendor-Db2X_J4P.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/apple-touch-icon.png was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon-96x96.png was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.ico was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.svg was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/site.webmanifest was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-192x192.png was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-512x512.png was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/index.html was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/THIRD_PARTY_LICENSES.txt was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/hypofuzz.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__init__.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/provider.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__ was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/bayes.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/collection.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/corpus.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/detection.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/entrypoint.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/hypofuzz.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/__init__.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/provider.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/utils.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/utils.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/branches.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/conjecture/mutators.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/conjecture/__pycache__/mutators.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/invertstring.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/branches.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/invertstring.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__init__.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/lowlevel.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__ was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/__init__.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/lowlevel.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/observability.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/__pycache__/observability.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/entry_points.txt was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses/LICENSE.txt was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/METADATA was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/WHEEL was removed
 
---===============6566195194843943744==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemuarm_musl.txt"
-
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 963 .bb files complete (0 cached, 963 parsed). 2018 targets, 65 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.21.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "arm-poky-linux-musleabi"
-MACHINE              = "qemuarm"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-01e2f043469d91fd4f11ae6b17e7e1130a772620"
-TUNE_FEATURES        = "arm vfp cortexa15 neon thumb callconvention-hard"
-meta                 = "tmp-auh-upgrades:01e2f043469d91fd4f11ae6b17e7e1130a772620"
-meta-yocto-bsp       
-meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 149 Local 131 Mirrors 0 Missed 18 Current 233 (87% match, 95% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Running setscene task 246 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_populate_lic_setscene)
-NOTE: Running setscene task 329 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 335 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_recipe_qa_setscene)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_populate_lic_setscene: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running task 884 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_fetch)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_populate_lic_setscene: Succeeded
-NOTE: Running task 885 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_recipe_qa)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 337 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 338 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 339 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 340 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_spdx_setscene)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_fetch: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_recipe_qa: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 341 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 342 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 344 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_packagedata_setscene)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 886 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_fetch)
-NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_fetch: Succeeded
-NOTE: Running task 887 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_unpack)
-NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_fetch: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 345 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 346 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 347 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 348 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 349 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_unpack: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 351 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_packagedata_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 352 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 354 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_recipe_qa_setscene)
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Started
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: Running setscene task 355 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 356 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 357 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 358 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_fetch: Succeeded
-NOTE: Running task 888 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_unpack)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: Running setscene task 360 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 361 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_packagedata_setscene)
-NOTE: Running setscene task 362 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_packagedata_setscene)
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_unpack: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 363 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 364 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_recipe_qa_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Started
-NOTE: Running task 899 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_create_recipe_spdx)
-NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_create_recipe_spdx: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 371 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 373 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 374 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 375 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_recipe_qa_setscene)
-NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 378 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 380 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_recipe_qa_setscene)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_unpack: Succeeded
-NOTE: Running task 918 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_patch)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_create_recipe_spdx: Succeeded
-NOTE: Running task 919 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_create_recipe_spdx)
-NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 382 of 382 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_recipe_qa_setscene)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_patch: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_unpack: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running task 937 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_patch)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_create_recipe_spdx: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_patch: Succeeded
-NOTE: Running task 939 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_deploy_source_date_epoch)
-NOTE: Running task 940 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_generate_toolchain_file)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_patch: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Setscene tasks completed
-NOTE: Running task 998 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_prepare_recipe_sysroot)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_generate_toolchain_file: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_patch: Succeeded
-NOTE: Running task 1004 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1005 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_generate_toolchain_file)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_generate_toolchain_file: Succeeded
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_generate_toolchain_file: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_generate_toolchain_file: Succeeded
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_deploy_source_date_epoch unihash changed to f575383a8ed851628cf951af1a5dd16e89c8702a99e0fc811c61a1618a3b4881
-NOTE: Setscene tasks completed
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: Setscene tasks completed
-NOTE: Running task 1007 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_configure)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_configure: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_configure: Succeeded
-NOTE: Running task 1008 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_compile)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_compile: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_compile: Succeeded
-NOTE: Running task 1009 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_install)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_install: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_install: Succeeded
-NOTE: Running task 1010 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_package)
-NOTE: Running task 1011 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_populate_sysroot)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_populate_sysroot: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_package: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_populate_sysroot: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_populate_sysroot unihash changed to 6ba050eaa61af7bdebc127e153e0b5e953f42bdec1d05285486975d10d2e15ed
-NOTE: Setscene tasks completed
-NOTE: Running task 1012 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_prepare_recipe_sysroot)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1013 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_configure)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_configure: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_configure: Succeeded
-NOTE: Running task 1014 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_compile)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_compile: Started
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_package: Succeeded
-NOTE: Running task 1015 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_packagedata)
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_packagedata: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_compile: Succeeded
-NOTE: Running task 1016 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_install)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_install: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_install: Succeeded
-NOTE: Running task 1017 of 1027 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb:do_populate_sysroot)
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_populate_sysroot: Started
-NOTE: recipe vulkan-volk-1.4.370.0-r0: task do_populate_sysroot: Succeeded
-NOTE: recipe vulkan-headers-1.4.363.0-r0: task do_packagedata: Failed
-NOTE: Tasks Summary: Attempted 1017 tasks of which 992 didn't need to be rerun and 1 failed.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261216064046.txt
-You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261216064046.txt [-s server]
-NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
-
-Summary: 1 task failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_packagedata
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/cortexa15t2hf-neon-poky-linux-musleabi/vulkan-headers/1.4.363.0/temp/log.do_packagedata.2064606
-Summary: There were 8 ERROR messages, returning a non-zero exit code.
-ERROR: vulkan-headers-1.4.363.0-r0 do_packagedata: QA Issue: Package version for package vulkan-headers-src went backwards which would break package feeds (from 0:1.4.370.0-r0 to 0:1.4.363.0-r0) [version-going-backwards]
-ERROR: vulkan-headers-1.4.363.0-r0 do_packagedata: QA Issue: Package version for package vulkan-headers-dbg went backwards which would break package feeds (from 0:1.4.370.0-r0 to 0:1.4.363.0-r0) [version-going-backwards]
-ERROR: vulkan-headers-1.4.363.0-r0 do_packagedata: QA Issue: Package version for package vulkan-headers-staticdev went backwards which would break package feeds (from 0:1.4.370.0-r0 to 0:1.4.363.0-r0) [version-going-backwards]
-ERROR: vulkan-headers-1.4.363.0-r0 do_packagedata: QA Issue: Package version for package vulkan-headers-dev went backwards which would break package feeds (from 0:1.4.370.0-r0 to 0:1.4.363.0-r0) [version-going-backwards]
-ERROR: vulkan-headers-1.4.363.0-r0 do_packagedata: QA Issue: Package version for package vulkan-headers-doc went backwards which would break package feeds (from 0:1.4.370.0-r0 to 0:1.4.363.0-r0) [version-going-backwards]
-ERROR: vulkan-headers-1.4.363.0-r0 do_packagedata: QA Issue: Package version for package vulkan-headers-locale went backwards which would break package feeds (from 0:1.4.370.0-r0 to 0:1.4.363.0-r0) [version-going-backwards]
-ERROR: vulkan-headers-1.4.363.0-r0 do_packagedata: QA Issue: Package version for package vulkan-headers went backwards which would break package feeds (from 0:1.4.370.0-r0 to 0:1.4.363.0-r0) [version-going-backwards]
-ERROR: vulkan-headers-1.4.363.0-r0 do_packagedata: Fatal QA errors were found, failing task.
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/cortexa15t2hf-neon-poky-linux-musleabi/vulkan-headers/1.4.363.0/temp/log.do_packagedata.2064606
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/vulkan/vulkan-headers_1.4.363.0.bb:do_packagedata) failed with exit code '1'
-
---===============6566195194843943744==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="vulkan-volk-changelog.txt"
-
-Merge pull request #319 from zeux/update/370
-Update to 1.4.370
-Merge pull request #318 from zeux/update/369
-Update to 1.4.369
-Fix include guard closing comment in volk.h
-Merge pull request #316 from zeux/update/368
-Update to 1.4.368
-Merge pull request #315 from zeux/update/367
-Update to 1.4.367
-Merge pull request #314 from zeux/update/366
-Update to 1.4.366
-Merge pull request #313 from zeux/update/365
-Update to 1.4.365
-Merge pull request #312 from zeux/update/364
-Update to 1.4.364
-
---===============6566195194843943744==
+--===============5022178895820436750==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-vulkan-volk-upgrade-1.4.363.0-1.4.370.0.patch"
+ filename="0001-python3-hypothesis-upgrade-6.170.33-6.176.1.patch"
 
-RnJvbSAyMmI0NTkzNmVlZGYzYmY5OGYxMTRmYzQ1ODNlNGVjYmYyYjY3MzA2IE1vbiBTZXAgMTcg
+RnJvbSBlMDhhNTg2ZTc5OGI1OTczNWMzOTljZGVjZTYzZDRhYzBiNDMzMjdiIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgMTYgRGVjIDIwMjYgMDY6NDE6MDIgKzAwMDAKU3ViamVjdDogW1BBVENIXSB2
-dWxrYW4tdm9sazogdXBncmFkZSAxLjQuMzYzLjAgLT4gMS40LjM3MC4wCgpNZXJnZSBwdWxsIHJl
-cXVlc3QgIzMxOSBmcm9tIHpldXgvdXBkYXRlLzM3MApVcGRhdGUgdG8gMS40LjM3MApNZXJnZSBw
-dWxsIHJlcXVlc3QgIzMxOCBmcm9tIHpldXgvdXBkYXRlLzM2OQpVcGRhdGUgdG8gMS40LjM2OQpG
-aXggaW5jbHVkZSBndWFyZCBjbG9zaW5nIGNvbW1lbnQgaW4gdm9say5oCk1lcmdlIHB1bGwgcmVx
-dWVzdCAjMzE2IGZyb20gemV1eC91cGRhdGUvMzY4ClVwZGF0ZSB0byAxLjQuMzY4Ck1lcmdlIHB1
-bGwgcmVxdWVzdCAjMzE1IGZyb20gemV1eC91cGRhdGUvMzY3ClVwZGF0ZSB0byAxLjQuMzY3Ck1l
-cmdlIHB1bGwgcmVxdWVzdCAjMzE0IGZyb20gemV1eC91cGRhdGUvMzY2ClVwZGF0ZSB0byAxLjQu
-MzY2Ck1lcmdlIHB1bGwgcmVxdWVzdCAjMzEzIGZyb20gemV1eC91cGRhdGUvMzY1ClVwZGF0ZSB0
-byAxLjQuMzY1Ck1lcmdlIHB1bGwgcmVxdWVzdCAjMzEyIGZyb20gemV1eC91cGRhdGUvMzY0ClVw
-ZGF0ZSB0byAxLjQuMzY0Ci0tLQogLi4uL3t2dWxrYW4tdm9sa18xLjQuMzYzLjAuYmIgPT4gdnVs
-a2FuLXZvbGtfMS40LjM3MC4wLmJifSAgICAgIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5z
-ZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3Z1
-bGthbi97dnVsa2FuLXZvbGtfMS40LjM2My4wLmJiID0+IHZ1bGthbi12b2xrXzEuNC4zNzAuMC5i
-Yn0gKDk1JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZ3JhcGhpY3MvdnVsa2FuL3Z1bGth
-bi12b2xrXzEuNC4zNjMuMC5iYiBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2Fu
-LXZvbGtfMS40LjM3MC4wLmJiCnNpbWlsYXJpdHkgaW5kZXggOTUlCnJlbmFtZSBmcm9tIG1ldGEv
-cmVjaXBlcy1ncmFwaGljcy92dWxrYW4vdnVsa2FuLXZvbGtfMS40LjM2My4wLmJiCnJlbmFtZSB0
-byBtZXRhL3JlY2lwZXMtZ3JhcGhpY3MvdnVsa2FuL3Z1bGthbi12b2xrXzEuNC4zNzAuMC5iYgpp
-bmRleCBiMzM2NDI4NTk1Li43ODMzOWQ1Y2JhIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZ3Jh
-cGhpY3MvdnVsa2FuL3Z1bGthbi12b2xrXzEuNC4zNjMuMC5iYgorKysgYi9tZXRhL3JlY2lwZXMt
-Z3JhcGhpY3MvdnVsa2FuL3Z1bGthbi12b2xrXzEuNC4zNzAuMC5iYgpAQCAtMTAsNyArMTAsNyBA
-QCBMSUNFTlNFID0gIk1JVCIKIExJQ19GSUxFU19DSEtTVU0gPSAiZmlsZTovL0xJQ0VOU0UubWQ7
-bWQ1PWNmY2JkZDY5ZTE1Mzk2ZTM3MWY2MzljNjlhY2Y0MGJmIgogCiBTUkNfVVJJID0gImdpdDov
-L2dpdGh1Yi5jb20vemV1eC92b2xrLmdpdDticmFuY2g9bWFzdGVyO3Byb3RvY29sPWh0dHBzO3Rh
-Zz12dWxrYW4tc2RrLSR7UFZ9IgotU1JDUkVWID0gIjU0ZmMwZDdhNzI4ODdjYmZjNWIwMzBkMjY4
-OTdiMmI0MGFjNTNmYjgiCitTUkNSRVYgPSAiMTRhMGY0MzdjZDA5OTFmNzYxNTA0NGIwNjY0ZDJm
-YzI5N2U5NTM2MyIKIAogUkVRVUlSRURfRElTVFJPX0ZFQVRVUkVTID0gInZ1bGthbiIKIAotLSAK
-Mi40Ny4xCgo=
+CkRhdGU6IFdlZCwgMTYgRGVjIDIwMjYgMDU6MzI6MTggKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
+eXRob24zLWh5cG90aGVzaXM6IHVwZ3JhZGUgNi4xNzAuMzMgLT4gNi4xNzYuMQoKLS0tCiAuLi5v
+bjMtaHlwb3RoZXNpc182LjE3MC4zMy5iYiA9PiBweXRob24zLWh5cG90aGVzaXNfNi4xNzYuMS5i
+Yn0gfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkK
+IHJlbmFtZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLWh5cG90aGVzaXNf
+Ni4xNzAuMzMuYmIgPT4gcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTc2LjEuYmJ9ICg5MSUpCgpkaWZm
+IC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWh5cG90aGVzaXNf
+Ni4xNzAuMzMuYmIgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtaHlwb3Ro
+ZXNpc182LjE3Ni4xLmJiCnNpbWlsYXJpdHkgaW5kZXggOTElCnJlbmFtZSBmcm9tIG1ldGEvcmVj
+aXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcwLjMzLmJiCnJlbmFt
+ZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtaHlwb3RoZXNpc182LjE3
+Ni4xLmJiCmluZGV4IDNjMmE2ZWE1MDguLmIxOGU3NjMyNWYgMTAwNjQ0Ci0tLSBhL21ldGEvcmVj
+aXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTcwLjMzLmJiCisrKyBi
+L21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1oeXBvdGhlc2lzXzYuMTc2LjEu
+YmIKQEAgLTE2LDcgKzE2LDcgQEAgU1JDX1VSSSArPSAiIFwKICAgICBmaWxlOi8vdGVzdF9ybGUu
+cHkgXAogICAgICIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjQzYzZkOTNlZTEyYzUyMDk5YzYz
+OTlhMjNkYWUzN2JlNDE4OTk0ZmQxZGFjNDU0OWRjNTM5Mjk5MjRlYzQyZGEiCitTUkNfVVJJW3No
+YTI1NnN1bV0gPSAiNWFiMThhZmRjOTg0ZGJmNGUwNjcyODM4ZWUwMGM3ODE2NTg1NDBjOTNkNjFh
+Nzg4MmMzMDBjYTI0OGQyMjZjZiIKIAogUkRFUEVORFM6JHtQTn0gKz0gIiBcCiAgICAgcHl0aG9u
+My1hdHRycyBcCi0tIAoyLjQ3LjEKCg==
 
---===============6566195194843943744==--
+--===============5022178895820436750==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: PKGSIZE changed from 4741627 to 6179291 (+30%)
+packages/x86-64-v3-poky-linux/python3-hypothesis/python3-hypothesis: FILELIST: directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info -> /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info, directory renamed /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses -> /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/licenses, added "/usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/d3-DfGPKUIz.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/collection.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-DmtEBILG.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/THIRD_PARTY_LICENSES.txt /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/detection.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.ico /usr/lib/py
+ thon3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.svg /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/bayes.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/utils.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/api.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/dashboard.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/vendor-Db2X_J4P.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon-96x96.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/dashboard.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/branches.cpython-315.pyc /usr/lib/python3.15/site-packa
+ ges/hypothesis/extra/hypofuzz/dashboard/inprocess.py /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__init__.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/collection.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/api.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/bayes.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/utils.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/provider.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/site.webmanifest /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/state.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/react-jY7NyK-3.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/patching.cpython-315.pyc /usr/lib/python3.15/site
+ -packages/hypothesis/extra/hypofuzz/database/__pycache__/database.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/internal/conjecture/mutators.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/state.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-192x192.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/patching.py /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/invertstring.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/websocket.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/corpus.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/internal/invertstring.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__init__.py /usr/lib/python3.15/site-packages/hypothesis/internal/branches.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/
+ database/__pycache__/models.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/models.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/hypofuzz.py /usr/lib/python3.15/site-packages/hypothesis/observability.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/apple-touch-icon.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/test.py /usr/lib/python3.15/site-packages/hypothesis/internal/conjecture/__pycache__/mutators.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-512x512.png /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/__init__.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/hypofuzz.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/f
+ rontend/dist/index.html /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/test.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/websocket.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/jsonWorker-DikcdRn_.js /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/utils.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/database.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/models.py /usr/lib/python3.15/site-packages/hypothesis/__pycache__/observability.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/entrypoint.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/utils.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/models.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz
+ /corpus.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/entrypoint.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/lowlevel.cpython-315.pyc /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/provider.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/detection.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-CLRna3-A.css /usr/lib/python3.15/site-packages/hypothesis/lowlevel/lowlevel.py /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/inprocess.cpython-315.pyc"
+Changes to packages/x86-64-v3-poky-linux/python3-hypothesis (sysroot):
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/entry_points.txt was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/licenses was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/licenses/LICENSE.txt was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/METADATA was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.176.1.dist-info/WHEEL was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/bayes.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/collection.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/corpus.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/api.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/dashboard.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/inprocess.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/models.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/patching.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__ was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/api.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/dashboard.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/inprocess.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/models.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/patching.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/state.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/test.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/__pycache__/websocket.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/state.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/test.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/dashboard/websocket.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/database.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__init__.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/models.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__ was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/database.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/__init__.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/models.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/__pycache__/utils.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/database/utils.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/detection.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/entrypoint.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/d3-DfGPKUIz.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-CLRna3-A.css was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/index-DmtEBILG.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/jsonWorker-DikcdRn_.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/react-jY7NyK-3.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/assets/vendor-Db2X_J4P.js was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/apple-touch-icon.png was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon-96x96.png was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.ico was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/favicon.svg was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/site.webmanifest was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-192x192.png was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/favicon/web-app-manifest-512x512.png was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/index.html was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/frontend/dist/THIRD_PARTY_LICENSES.txt was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/hypofuzz.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__init__.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/provider.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__ was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/bayes.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/collection.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/corpus.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/detection.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/entrypoint.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/hypofuzz.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/__init__.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/provider.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/__pycache__/utils.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/extra/hypofuzz/utils.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/branches.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/conjecture/mutators.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/conjecture/__pycache__/mutators.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/invertstring.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/branches.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/internal/__pycache__/invertstring.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__init__.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/lowlevel.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__ was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/__init__.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/lowlevel/__pycache__/lowlevel.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis/observability.py was added
+  /usr/lib/python3.15/site-packages/hypothesis/__pycache__/observability.cpython-315.pyc was added
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/entry_points.txt was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/licenses/LICENSE.txt was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/METADATA was removed
+  /usr/lib/python3.15/site-packages/hypothesis-6.170.33.dist-info/WHEEL was removed
+
+--===============5022178895820436750==--
