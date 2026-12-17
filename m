@@ -1,107 +1,85 @@
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.22599.1797520524860010022
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.23172.1797521305018375999
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 07:15:25 -0800
+ Thu, 17 Dec 2026 07:28:26 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@baylibre.com header.s=google header.b=XrsQK4J5;
- spf=pass (domain: baylibre.com, ip: 209.85.219.53, mailfrom: tgamblin@baylibre.com)
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-921df7e7f36so9344896d6.3
-        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 07:15:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797520524; x=1798125324; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pkrgWfL8IWgFNDePGPvjxZied4FpY3owE/q19yhgrd0=;
-        b=XrsQK4J5irMzz/hbz0+Vo5UJ5CvIci0QKbarQS3oOQegBZmgeyjmYkxKlp2krZ/zJ4
-         NaQaJ9PQir8IjKDHYWo6ArnEKiuII6Toq0NKar7Cvr/xnIHuTEJQCafW27ta409JYKEn
-         u6hyHdNXz2xvqrszLJ9vBC4830RTHX9/c6HZQ/g/vAIX5yBXAl9vQa7qNGX2/FI4etF+
-         58xY6wyf9GTP6UV2PcnGzrOXB5T7oVQXMeEO4BsMuJ7Fsq0WIjmYQFc8sgzsqIr4zZgp
-         cRBtvgUk6oaFoOBPLKD3RXvBhDZMoPJcIoskmZTpBT+7U2MZOP87j3zpZ7KAKejtLBp9
-         z4uQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797520524; x=1798125324;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pkrgWfL8IWgFNDePGPvjxZied4FpY3owE/q19yhgrd0=;
-        b=SxOD8+tHxk2GUUexgO7cZeSP3tYmQPxlXReocgC158gza+gOoXf1h+pbMxjPiLXx2C
-         ORnY0Ed0buYTHBS5ENCAX0bi6+oGY+QtlrUFkatYbYTDXg/qzeWiU5tEHYUok3t0ptyt
-         ATozlWeMyoHzcp8J+rhIoRXdXhOYSkghMJvVENiAVzRyOzdYpBht5WAENcS/sR3U8q54
-         pFnUPLDRYiT5SQLpghdOZkMZHGBa3+qlMEVTY6Acv5ZTs/t6cE6a/0oXExR+p/s4J0CV
-         FemIBXqkBXKAJ4f+GfH4JJuK11D/d1eJjZzv+M3VfFI7Gww2VO1g3L83ky5EC8/haNb/
-         viZg==
-X-Gm-Message-State: AB4q+uF61rL4dz16n37HYZip2w20w0dc7Xid5bDTvwyHA58nyf+coF2+
-	GPxLHhpwxBKBht73t2PLmK4D7BVaHIqpXFWCIId+nPvM+bbCH/zUO6Dy01ivSKTCnML8vDohDL5
-	azxy7bkQ=
-X-Gm-Gg: AZFdTZdsWSzdNdQKX/LGcd6ayE41zyFo4g54RmPexnxKxWE0oMEClHLZ5QCIMgh70X+
-	/fjbyhCicGs2M7b7IH6nl8c+fRx0XB9Q7FTzZkeDT0xOeRZCPJupECM8zqvFKaU/ImiB5nPtdEC
-	B6V26HnJ4vFkzJ/X13LpR50ijS3rAQ7BXbFHBVpihdEd6CkemyeixW0UZzdzIQ/kWCp/0Ei23om
-	jXZn8arOSvi8YqaddYKIPVvgpfOhgnzdFUKSGTPJHdpYuw8UQn7N627chxF20w25SS+8Nx4CQtf
-	ooDXcL6m2pZyd6gXtrNhzYLpbIF2tVtwxY7Sill8tISh6R0Uk2kVgiOsPi1mXjyWKdJywb9qXyT
-	f2W/Al6mX/Hmsz929VYHl39WCXvN3YICkKX5VnSQTOilEURuxxmJOFJfE7JHik8GJa3QilXOno/
-	2KDtHizROOPkIokt3I0r57i8R3AkJbOwp0+IH+LVMq2G/fEda9ZrseLcUgnmJkf1YOVhJ8jZK3I
-	REOW9H2p1Y1d/BQNjtcdtVPlM9XYM1CE1Ii9Rudn1qZ4gmX+iEjbQA5Cnoy4NekNXC7KX6cYC5R
-	KSO23HKgyMEehZnAmH98UuDMH9PmjVZsI2tLMzje2nAbwCcHdmj9nJSKamrbc3nLyAlggAonP96
-	zmUvdFyG7+E9chtY1ERn5VruodnHXznQ=
-X-Received: by 2002:a05:6214:3f8c:b0:921:dcec:6561 with SMTP id 6a1803df08f44-924533bf263mr40421756d6.34.1797520523773;
-        Thu, 17 Dec 2026 07:15:23 -0800 (PST)
-Return-Path: <tgamblin@baylibre.com>
-Received: from megalith.oryx-coho.ts.net ([2001:1970:3847:e000:e8bd:ca0f:c232:9f10])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355bea5bsm45688056d6.4.2026.12.17.07.15.22
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 07:15:23 -0800 (PST)
-From: Trevor Gamblin <tgamblin@baylibre.com>
-To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][PATCH] busybox-inittab: don't open missing serial consoles from init
-Date: Thu, 17 Dec 2026 10:15:21 -0500
-Message-ID: <20261217151521.77063-1-tgamblin@baylibre.com>
-X-Mailer: git-send-email 2.56.1
+ dkim=fail reason="dkim: body hash did not verify" header.i=@pengutronix.de header.s=20260414 header.b=aGvtCbug;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: uol@pengutronix.de)
+Received: from dude03.red.stw.pengutronix.de (dude03.red.stw.4.pengutronix.de [10.17.1.7])
+	(Authenticated sender: relay-from-dude03.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9114F2020E6;
+	Thu, 17 Dec 2026 16:28:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797521298;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=oFplSEUhChbpOgrfhnWFGJ0bXq1AHD23FxKZQyaOAp8=;
+	b=aGvtCbugl9guNGyNdLKPWEQoW6EYt4jBsCFTVZNKV+BrDSXbXLYu/Xt2ceOqQurl06LYHd
+	BVxKW3SiDi8emABz+BLeVVor+a+VjGV9JB1x4azDRcPxioxMyQVG+41PeUH+2UaaRUSiFI
+	bGjDTUZMnC5oXbaAIgNn8HPdJnt2tp0USnhsPsaEVxolWvp+xMVRxfAXWBlgnEbl0ACs6Y
+	2Tke97yCYz1gRW/KTvEtDWs4tTKllEEImWwJ7ToiyLu+GJFPn5y6RGmz3NwkIau3/JoaMR
+	fea3MLRWBroXL5SP2rHL2T8tZ8Giquc5M1QQ+WS/JRKUVKqYlSyKAfBZqxUymg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797521298; a=rsa-sha256;
+	cv=none;
+	b=EKj9nrU6+lsxmlQUxg6sKKNhD4PnY5mwB3xtUn7FLeeM1HUSe+FLVIkeNpYh8BB2QXUSjm
+	uM15kr0HRG+LaHMC1kuIyDew4S8yGyzLOQUhFDJldTNJi++tUzxumsiNIGPHZM1rPcuMb5
+	EhnI7wr0NLa5oDjHt3Nw2eSqyItWBKN5Vg/WbKLEOcqtlaXaLQ/TDEtbiuUvznp/8Mk6VX
+	WYqdcAyhXlIcl4txWfQOf1YGvcTBcC1A0Zrks0P7Bpc42ak9bP7+MhhwFVg7qpH6hPDINK
+	elZIuGZnOFEaV4laxRqvuXz1xXNOifPrn7/AQ6Y6KNT9GNFvqa5JfQTWGQIz3A==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude03.red.stw.pengutronix.de smtp.mailfrom=uol@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797521298;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=oFplSEUhChbpOgrfhnWFGJ0bXq1AHD23FxKZQyaOAp8=;
+	b=IvgkgXHbP1YqABmmPKhynqo7RfAuDzz0GlA5BJzUqL2hgY4TGPRKaognwyoWK3JLZVs4X0
+	2MOlVnye2qmyFBsfp4u31IyYq7aqWsWJqZQu2gw4e8Cnt7BPcU1SRoOQ/UsEzrEGZ7jQRG
+	/uK7oPhLMjdJBJ9kDaa/MllrTdP6MdNaTXm7Py1uMnNASZVlrRLcR5G5MceZZfBYMm4Bde
+	3k9qQ/ZkNbAnUxZZHiCnkFzPjmxwnyaznfHMF9fAYefiX3qGFa9bjj0Za32n5K4hSR9+Xt
+	qZhIcjE1DQZ95V8uNRj0ijZZ2MX0CrrWv4OcY/xNIs2Dakeba1+hQNhwvrVW3w==
+Received: by dude03.red.stw.pengutronix.de (Postfix, from userid 1052)
+	id 7A8E62C3275; Thu, 17 Dec 2026 16:28:18 +0100 (CET)
+From: =?UTF-8?q?Ulrich=20=C3=96lmann?= <u.oelmann@pengutronix.de>
+To: OpenEmbedded Core Developers <openembedded-core@lists.openembedded.org>
+Cc: yocto@pengutronix.de,
+	=?UTF-8?q?Ulrich=20=C3=96lmann?= <u.oelmann@pengutronix.de>
+Subject: [PATCH v2] local.conf.sample: fix typo
+Date: Thu, 17 Dec 2026 16:28:15 +0100
+Message-ID: <20261217152815.4110011-1-u.oelmann@pengutronix.de>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 15:15:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253211
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 15:28:29 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253212
 
-getty is run with ttyrun, which sleeps instead of starting the program
-when the terminal device doesn't exist, so that init doesn't keep
-respawning it. This doesn't work with busybox init, because the device
-is also given in the first field of the inittab entry and busybox init
-opens it itself before running ttyrun. This means init retries forever
-and constantly reports:
-
-|can't open /dev/hvc0: No such file or directory
-
-For example, qemuriscv64 lists hvc0 in SERIAL_CONSOLES, which only
-exists when runqemu adds a virtio console, so booting with nographic
-hits this issue. Leave the field empty, so that the command runs on
-/dev/console, as sysvinit-inittab does. As with sysvinit-inittab, a
-terminal appearing after boot no longer gets a getty.
-
-AI-Generated: Uses Claude Code Opus 5.5
-Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
+Fixes: 6e572580164d ("local.conf.sample: update IMAGE_FEATURES comments t=
+o remove debug-tweaks")
+Signed-off-by: Ulrich =C3=96lmann <u.oelmann@pengutronix.de>
 ---
- meta/recipes-core/busybox/busybox-inittab_1.38.0.bb | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ meta/conf/templates/default/local.conf.sample | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta/recipes-core/busybox/busybox-inittab_1.38.0.bb b/meta/recipes-core/busybox/busybox-inittab_1.38.0.bb
-index 1b0906b36b..26c201c172 100644
---- a/meta/recipes-core/busybox/busybox-inittab_1.38.0.bb
-+++ b/meta/recipes-core/busybox/busybox-inittab_1.38.0.bb
-@@ -22,7 +22,11 @@ do_install() {
-         speed=$(echo $s | cut -d\; -f 1)
-         device=$(echo $s | cut -d\; -f 2)
- 
--        echo "$device::respawn:${sbindir}/ttyrun $device ${base_sbindir}/getty -L $speed $device" >> ${D}${sysconfdir}/inittab
-+        # Leave the terminal field empty: busybox init opens that terminal
-+        # itself before running the command, and fails without running
-+        # ttyrun if the device doesn't exist, then retries forever.
-+        # getty opens the device on its own.
-+        echo "::respawn:${sbindir}/ttyrun $device ${base_sbindir}/getty -L $speed $device" >> ${D}${sysconfdir}/inittab
-     done
- 
- 	if [ "${USE_VT}" = "1" ]; then
--- 
-2.56.1
+diff --git a/meta/conf/templates/default/local.conf.sample b/meta/conf/te=
+mplates/default/local.conf.sample
+index 0e903e42ec87..876dd88267ba 100644
+--- a/meta/conf/templates/default/local.conf.sample
++++ b/meta/conf/templates/default/local.conf.sample
+@@ -118,7 +118,7 @@ MACHINE ??=3D "qemux86-64"
+ #  "tools-testapps"       - add useful testing tools (ts_print, aplay, a=
+record etc.)
+ #  "allow-empty-password" - allow users to have an empty password
+ #  "empty-root-password"  - the root user has no password set
+-#  "allow-root-login      - the root user can login
++#  "allow-root-login"     - the root user can login
+ # There are other features that can be used here too, see
+ # meta/classes-recipe/image.bbclass and
+ # meta/classes-recipe/core-image.bbclass for more details.
+--=20
+2.47.3
 
