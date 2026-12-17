@@ -1,175 +1,195 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.11])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.16713.1797497682374891667
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.16756.1797499186298780965
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 00:54:42 -0800
+ Thu, 17 Dec 2026 01:19:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=oK4nmAyt;
- spf=pass (domain: est.tech, ip: 40.107.159.11, mailfrom: david.nystrom@est.tech)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uWG12mQFPQ0GO/jymp4EBsTFQWT7PBYPECODwOdJ7vMgQwVkR7QoQxSiS33bC4ammNUEYIriMJEWvawwzd/4a+MaCbqpL3t6uZ6ovf10logNZpdM7dc2MrwJQNDLK7pRxz5BGwVBhDuq7ZIsLMejQVe5872aKnHUVWNPR39VY03GiWU3ncYwubuz9jfXqYTcD4sz75qb3ZvIc6QHEqDkx+finjkm1oPJsj9o4qa2taYgs14iDHPJpK+xvSKQ96G9fYUPPniSy/fnKFKaYiVnihpup9hGWMbRiMo39hCGbsTN4Wn9oGXTLU7Cgandsj+6ob/STTjJ2RQgghtOQn9inw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G0k0A8YvBKINfxddvsV9KQc1KHnbAhy0WczkHRi/WYk=;
- b=luVgolZpVsQjJlPc74w9UOe8oJcBA1BzMVezeKk19kQudNY54iIA8FYlAJP2LW9tkP0EpmSfIC2PT4A8DUKX4wZsIjeIccei4tk4HAol/fxgk2ddatQ39ZDhC3gSHFgDGVLh9vVtj/i26CCV4WiC53CbTNDBuTL+2MTajLPcfU+gsjjpjr4ulqScRj0HwDwYK1Y5r+VZsCNhd6OBfreZjuUsFyK7V5AXemOkwuoc88/Kgg47VdKkKeh7bUwim6qmSdsqpgVrywXGAyK4rjnQwTgNR44Spd6brDHZGJNWuVEbMH3CGjrfsCUtymqSheTOz8QUM5fr97b+pyZO1TVl4A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
- dkim=pass header.d=est.tech; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=G0k0A8YvBKINfxddvsV9KQc1KHnbAhy0WczkHRi/WYk=;
- b=oK4nmAyt/G/Ffa54XQDOrpcEIFRNsTo2bUn1vXbuSaDnAtkKQb9Y72Fe66sY5eogRTlD8KeUPy7kHSag8yvXaQqDgIukRkT19nrntAyb3kka8tzKkd+T100A8Y7gJL69OziuA2/dhNoShsr6JjvtFLZWqy0eRC3ogTABoZMpIiirjxKJ5g0rIVbW6a7ZErPW9PEYfsIToEYOphEfMp8nOR54X3uvfjolqq1lusK06YIZUTXYnR/6ee+9+ZdKW9TycbkzcSiZLxeE9fZkHRlDHDtMqcEVE9N+KLthK58iQSN/X4RtNsbYU49MBM7RvyxKXrRtw+atWOiJTsRUQB/0Zg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=est.tech;
-Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18) by DB9P189MB2052.EURP189.PROD.OUTLOOK.COM with HTTP
- via P2P; Thu, 17 Dec 2026 08:54:37 +0000
-Received: from GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- ([fe80::7475:78c4:8cda:4c34]) by GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- ([fe80::7475:78c4:8cda:4c34%3]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 08:54:35 +0000
-From: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
-Date: Thu, 17 Dec 2026 09:52:45 +0100
-Subject: [PATCH v2 4/7] kea: run kea-dhcp-ddns unprivileged and harden the
- service
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <20261217-harden_kea-v2-4-fbce61f52134@est.tech>
-References: <20261217-harden_kea-v2-0-fbce61f52134@est.tech>
-In-Reply-To: <20261217-harden_kea-v2-0-fbce61f52134@est.tech>
-To: openembedded-core@lists.openembedded.org
-CC: =?utf-8?q?David_Nystr=C3=B6m?= <david.nystrom@est.tech>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797497604; l=2213;
- i=david.nystrom@est.tech; s=20251215; h=from:subject:message-id;
- bh=gvT/vdK9SS5ZqDJQVS2PnztGCqMapFK9+3N4uzF1miQ=;
- b=aDnFkuqQSpiUWYcULUdjMG/f5HkVkFnakyrUtV1AeXI0Iw/pIMFKetyMd8M/UnrRJpxeZWWaY
- J7OYIiEQTetBJMSaqr6dlyw2YZTrDOH1DfO8Pd/TWKXZ5IshrLu5iY+
-X-Developer-Key: i=david.nystrom@est.tech; a=ed25519;
- pk=4E3iRjA+3w+a4ykfCHDoL5z4ONs9OcY4IN3pTwIG7Bs=
-X-ClientProxiedBy: LO4P123CA0455.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:1aa::10) To GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:150:606::18)
-Return-Path: david.nystrom@est.tech
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=TheSPKkF;
+ spf=pass (domain: gmail.com, ip: 209.85.219.54, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-923d573f6cbso3144346d6.3
+        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 01:19:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797499185; cv=none;
+        d=google.com; s=arc-20260327;
+        b=U8yYE7t6I6f4Q2ruYCwhWr/bQ9AyyUDJZFTl/aPmibToefU5ljdnKlBXcfBLnE/l1V
+         I6KOj1CsTH73sNaQtiESRYNzmwb7W9for/YfYyQeiEV3WXc06rSXwIhpY26vxcxQC//7
+         Kopyz+eLx+mm86otvuorOiIQpkpFRJsS1xHHQI/ZF78Hztbr/iG5g6dHxz3GYr/UdypW
+         ByxrPfbqDnd5vrLfkxdqtKPCoT5OFQws2MBM3EgNYK8FxNSLOmcBeOdTvRpiWm8lAC+s
+         Ync6zXe0JKwdYahT51ReZ4Swg8Vv0Zz6RwR33tXbUueNWOjZZJsvq8iLqwQHTWEcz/ku
+         W7AQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=gYeKYZMbJjOBjsd1XZmDcOwA4YCW0erVek21EfvTmrg=;
+        fh=rb84+OQe10zKeC3N4sMRX7xZc1qFiP13KRIaNb1RjXU=;
+        b=Gbk55qmC4uyEXw5R1bAv5ExbhFXeoN+gOftxC5J6ZqytX+1UxmDOpmV1BD3Esda3Rq
+         r/ghPUkoXw27HNOCABYeUO+M4vASHNH/MQe90zHfxXPbAp93TaAgVm5wsO915VcMzDvS
+         +rdTbXSqRDaw3TkYIlbu6qj4QqvHZgpy9Ri1ZFQpqPgzzLY3Jb4aP6kraoyXNvu7/BSJ
+         OVAgJ+lxFyECK8wwX9mO/Cro+qWZ/CmSHCtxaj9oZhsyO3RXChqvUotgWj9TP8Af4HrS
+         pTbsB1RT4EfiU2aSsQ6OgpwL7JYRKo2w3Io30P0QchB6c2RhBAY5kpaXAZglIJoW+hvE
+         SQIg==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797499185; x=1798103985; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gYeKYZMbJjOBjsd1XZmDcOwA4YCW0erVek21EfvTmrg=;
+        b=TheSPKkF2kZ0FPnUkKv6dyjPVTYWx8NjeoVOVw2nedpH32sxoa6kVLh1G5FZ3f7b9j
+         BmQYuXY10TCMXH17fRVioB6J38upDXe7e7KBujLD6m5DCpfb104o+2dc5taxHRLcp1Va
+         K6WuhR4z40bnp+syzFKlv/IJHsLcPsnCaQCHlDJvVdxpoM72QxDKZCI9/aRn+Bc1N+gO
+         OQPVOoPoyKjY0tG4C3HZ64/zIqER8YaIduMDGambGV3gitADQcw/fHdlJTYakT8RV/qp
+         xocFbR3euu61BPy/mSsVi5PSR3oRb4h0A4pSVMQwVDh6CV5pL3be5DjpSm/GMCvxNj6l
+         UJRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797499185; x=1798103985;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gYeKYZMbJjOBjsd1XZmDcOwA4YCW0erVek21EfvTmrg=;
+        b=EXYyY3MMU3qh9CFcUO3o0O08XHVXysu/Z3OJQNnJ2ZHjqd/SwHl6XHNodwbnWv3Hbs
+         43GQk4j/mJoNJlXjnB4vIE+0osMz9oWsGcYwz5HWCu+88ffYyzePVmUlu7Jd05buytte
+         ZbI8WhSRyQzIC0Id3UxY7N554yqUgX/Cy90gn3eDx8p9uKPzYYQ6qG/ZsOe7z6ieqDtC
+         baMEfPAsf0ij+xMHoskhRFgcARzyv4ul3Zj0eQBvI+SBV4XHhHYFVD+msXd7kasErwcN
+         AyczRpr6/VU5VAaMDuEqWooV6thq5hVtJMBYwv8U3nlG8sbILHyvVeiDb3fjxoLQ1g0i
+         fyYA==
+X-Forwarded-Encrypted: i=1; AL+hErHSmCCe5BXAuHhB1Xlezx4Vb6hkdb/6E5s6nr0Egh3+5crdrpHQv+6zY5IlH478cEu+qq+NJLIwbwWQxsAlBbVmEQ==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uFQULSmCZP8gJYgj4+ROY4CDZMq8/l0PuwEeINYHeU3GIZXwzsX
+	c76LuttemC/X3sDAqr2MpEBl0gST6uw3owu8i+fYnjImq2FnQEBIbJap7fSctAc8mS47WD6u8Wq
+	8LKuEVmP2FcyjeG5jtNgXLY9pDongRIE=
+X-Gm-Gg: AZFdTZdnPsUtFiYCLNpFGG4ZBd78R121PsyQ8e/ewwLQorgCeGIBCRMYZYdHrQn13pJ
+	o45VLyNI+TsgVnOmtGCSgcauoHCfv14ZHW5EWIWgbz4ICOhJXK+ICLWt1AHQtSyurV2LPcS707E
+	VTl2FnoL1+GQsN01zGkn4KF8qEclinHJNUogouyjvCaDAHq3pRg3ME/QKMGQR78TqiG1SJBPmLI
+	AulS+ve/QtjBJMdyUvSYVjcvnMJwkWdHbsdIlGEYf1XZ8awqLJcG4q/iB69V+nNkM0wmJBdVmqy
+	snR7hJxtxkSdJkjQVEpNN1vlX3auP/nAoNuMYPdYJn4MQzTaBCbnFjOCnQpd6Tt34zFpyqhcWTy
+	25bUB3WMFtAuEANCGgIt2aT4wZkBsepLtvLYAgFckSr+/P5/3urFIVeoBeLjx/pWDBFO0T4QlQS
+	KN2xNYX642auU8/g/T
+X-Received: by 2002:a05:6214:20e3:b0:921:7b03:3fa2 with SMTP id
+ 6a1803df08f44-924534d1f99mr21701586d6.55.1797499185338; Thu, 17 Dec 2026
+ 01:19:45 -0800 (PST)
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: GV2P189MB691417:EE_|DB9P189MB2052:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7eff6ea0-8b29-46ac-b65f-a66a9378d114
-request-id: 0e474005-e031-42d7-c4fc-08df5c1b49e7
-X-MS-Office365-Filtering-Correlation-Id: 0e474005-e031-42d7-c4fc-08df5c1b49e7
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|18002099003|22082099003|261026140227099003|261021121427099003|10067099003|261026121527099003|261102123227099003|261022105027099003|261021135927099003|261022075727099003|261028144727099003|261022113327099003|261009223027099003|6133799003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: JEnJIz52khuaoVvMcqxTz8m+JueqYsBYWcwKDRSOhHxLoliD/AITdOybfcZ3vPzpURUDD+samg6w/eQjM1KIIEIA/CeInAVZS4Y0y9cbgJ1e6Bg9HOyPEuh85rYjDJmfLtb/FhOnrXucRIenoHpS16c7dOGc6NbD40oqTnU4EwM8SJ/QOuZUaXw6Sd1MKyoO+m3qtFciEfljYozb2i4nTOpxgrq+cYakB7oVHa8DWPLVcL9xa0ix4unFDQYOQpGTRy9B6dcEwcrkSPEu1H5exmv7sY8pOiVVXAdUK8n/1ts79002NcBZN4SwErHxkSm6DGiZ08kdC0BirdJFR9SAVG453H7wjxS1gPGRqOBED+BtjlcU0jdvNS4s7i5VA1/QC/snRz1qkn/dyKKtyxL00iSyEqiu1jw8dJ8Wbr2dihwDbkCBPsfQ+GtM+XV9wc6swk2TRLV/mdojHyIu1VUtO5XAW1bjPNhdJTRmOpfvS0d0VAmkHq8NyNf6FElTh9FedgoA/9Ez2CQPmPefEU8UrHjWHAUdIat5OD2b66UoyIo25VXkOesfb9HWtg0uqh5ysGaYxDkdNHHGqNvS+mZk1KP7gxdnI6lfjgwzfBEJlH+Zzxnfwk2RYEq3zeupLay8c9hdxk/m84MUKyLyunNg81Ntw7cNVstG+8DSW+vwers=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(18002099003)(22082099003)(261026140227099003)(261021121427099003)(10067099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021135927099003)(261022075727099003)(261028144727099003)(261022113327099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Hict01hDY5cBYbOcbasDQQkdXZYM56DHT2hWrGuUw+ZiYfKeP5f5DjQwC/17?=
- =?us-ascii?Q?Gf+MlMz5PCWOsIvR5iO9mrUSF7Jnne27JE+V5ei98VrZInytu54wDN/GWY6l?=
- =?us-ascii?Q?5KHlVhJDDSWDYuSPZ1ZShOeO2dPuf06IhtQNxAQoTtXgko2uXjycrBFF0QEP?=
- =?us-ascii?Q?9Ahe7cI5/t0LHKVmczNiY4NM87wbAKD6TBliC8U6eSLcu+qxe3NlnmzSC4RL?=
- =?us-ascii?Q?+axoW2jEGIlIz4OiMUBGqd5vE2aW9uGeGOxKCl9JRWkq2pxoi/Gf3S1hnxHD?=
- =?us-ascii?Q?Hl00a6I1q5I3wjTCGKLQaI/FWq1suA6r6ocWhN3tl5quekyhSFtV+NoinruT?=
- =?us-ascii?Q?1cASZHkOZOa2oGwEdR0BQhRYmmcTH1ufHQD0CuvG8eGYEXm3jdsycTN+TCRx?=
- =?us-ascii?Q?unNJH+H7zCEQ8scX7Kf0vFvyX1fSkCO9+npTZflfXdOVLzwga04yNS7i23EJ?=
- =?us-ascii?Q?rCj/jPIRb1Sas3ctcSgbaad5K0QdtC764uUoe5umBF2Fd/cu7/U2kkEYhzrJ?=
- =?us-ascii?Q?bxRnTIjukf5hMUfgeyyWtMNOKXgDlHz4BxU7M1q0MWdYcOI/wnqqlpD/I7WY?=
- =?us-ascii?Q?7VqsQAKEGUoebgcXAI8+e7wDH8Zm986XzC8wMKp37MzFCW3poDQQtOMJ3u6B?=
- =?us-ascii?Q?UkJkUNG6SbhN0IRDEk2/IfWDYeBS8V6xVJ+LT5tRz+ZnwYLDWrmW1c2d9sPn?=
- =?us-ascii?Q?aTA0SamwWy5HxtRwlVVGaNB/TM/1i6L8w1YnTz8WM20RZKYTTsG6Pkxkyh0H?=
- =?us-ascii?Q?Al8ZeoMnXeKAVeqTh70Gl52p+jaTDgAQiUqi8ETdk5kSkwFOUbDcdBwVduCo?=
- =?us-ascii?Q?073W71arZ86tnBnCHmI9UzwKnmJWXReS4+5b+kKJffuJqqRuQNt0cBbyIG9K?=
- =?us-ascii?Q?oxYXq9AhaP7mUI62DtgnqojV2OSx1pS63hsU0RRcHF3DqKJHGbKqR4hveye9?=
- =?us-ascii?Q?G7RuaOIL402mCV8Pfskv6n5jppuqXwJcK/VBg46fdHT9k92kc2nMeko6sBq3?=
- =?us-ascii?Q?5axr45aeASyb6Y5zFCX54Jr7H4pt0JqN7+iVJSitivHExOU8d7jFwiNy7Eg4?=
- =?us-ascii?Q?okQ4yc1Ss3tiIFnj7HbNxmMIcduldnYUKBsyBevU0ZQElokbbmfVvfExyKJs?=
- =?us-ascii?Q?+lZdJuXR2fR3p2so1gVCC7kxbrk8W9ldNhM6fLiQOj2FdmnD+Zyb4e2RNwgJ?=
- =?us-ascii?Q?VSx4r8CJ99o+IbmUTRo4W8CCIIGcQ2PuFVDU9qO20FHC/yMBQH+ot+QWemfh?=
- =?us-ascii?Q?VGNEyRQSpVQ7UvYv4KWwrFbqczI+/DHZoTHpqNaMT+GaBEZY9mxBfofIJXji?=
- =?us-ascii?Q?31XtHXLKDgEYv2khUVs/y3c7ca6JpEZrv2vLKyymGmMJ4Z9geWfYo+5tcLiD?=
- =?us-ascii?Q?NKZ6HNq+mgVAgi3+etzjBIKBCuWT7GldEnMwIKm8BeA2elN/iC6S85c2YwAV?=
- =?us-ascii?Q?JRkttq/DpKyea8KdnFgf6/JGT/hcooyrbZOG8/OY0E340b6zYRl2cd154zy6?=
- =?us-ascii?Q?xxSjr4v3vMZwE2z2mYnss0oSJGRiGggZAh0N20P1Dipt/ziw98WJIlJL9hns?=
- =?us-ascii?Q?NhiClPWfGw0KT9tLHqbpVsc5zwitLST4dBMLBausJMiN4NAgquowVlj9RH3e?=
- =?us-ascii?Q?Voq5H/nWEKr+z2byJWxxZpVWlTFTtrf6Jr3fRjM7c5jqDsMkz++v3wyoDi3m?=
- =?us-ascii?Q?6sK2vmjmlf6TL6td+yASPpPMRMVR1bOyff6M8OyrC+F/S9/SZpqt5Wxg6tn1?=
- =?us-ascii?Q?CgGMp0P/GQ=3D=3D?=
-X-OriginatorOrg: est.tech
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0e474005-e031-42d7-c4fc-08df5c1b49e7
-X-MS-Exchange-CrossTenant-AuthSource: GV2P189MB691417.EURP189.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:53:58.5180
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QjzjXqhBK8A6LGZuryRmsbMoRFTdyO8ZzviMVNE6y077+vmo3VLuKypJgFWmixUyaQqBDf0Q5ncTQHmKyJBmRA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9P189MB2052
+References: <l5ogadq4dfkqvvtxvz525rlnaeads4b4tt7vrzdbtaxepmlcop@yqcfrokogupm>
+ <CANNYZj_6VETBkaGVH0diMJvXDAO8oe_Bs=gbGApTUHdMUeU8Lg@mail.gmail.com>
+ <yfirk6gjymxlwvqdmpvkq6o2ihxwxrw3hthpfi7umqdprb4ywt@2p2ff43veugp>
+ <CANNYZj8qgZDqbpA6v9DETZUDX8K9ZbPboxoar-BF8NSuDkjh3w@mail.gmail.com>
+ <usvy6eeaehhimagavbpvexhuiokg4hyykmkm6yanvk2fwffhbn@zlie7tx5nanz>
+ <CANNYZj8=PBYnfKtp8a07nDsnpyzB3d8ntEnhqfZ++mGtLbNk5g@mail.gmail.com>
+ <dqw4qqiofgtorzaczgr6sftiiuzrr5tuid46rmdidna46bntac@l5eawrc3wdrl>
+ <CANNYZj_n2S5Nmv1FujpkVVA-j3K87HRBKSpFPQE8skChAEqcNQ@mail.gmail.com>
+ <mf3hwd4yin2d3272vvbyzflpc4p6j7jjvb4v5mdvyxfjb54pxb@f54hw7dadcnc>
+ <CANNYZj_w93ay8LS_P+P2mse0coMVNbXkQang6ovJ940i=Lx4aQ@mail.gmail.com> <7qcgnf344s33u7hswxfefk3bcnw7en7xx3t5cnhp6zvwcsiult@wivg5bg6ekp7>
+In-Reply-To: <7qcgnf344s33u7hswxfefk3bcnw7en7xx3t5cnhp6zvwcsiult@wivg5bg6ekp7>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Thu, 17 Dec 2026 10:19:32 +0100
+X-Gm-Features: Aa3M54o4Q59TuEYTxCWx8d3ZAxvThcQ3ywgqryuGj2bim5OnMgQ1NGGoFvdZyus
+Message-ID: <CANNYZj8Q59rxiNFH_Xk0gGS2O2P-zCWAaOKeZGW_EuG5fFUdBQ@mail.gmail.com>
+Subject: Re: [yocto] [OE-core] [PATCH v5 2/4] classes/cargo-update-recipe-crates:
+ support v1 Cargo.lock format
+To: Marco Felsch <m.felsch@pengutronix.de>
+Cc: peter.kjellerstedt@axis.com, paul@pbarker.dev, 
+	antoine.lubineau@tld-robotics.com, yocto@pengutronix.de, 
+	openembedded-core@lists.openembedded.org
+Content-Type: multipart/alternative; boundary="0000000000006d1f7e0662d0e42f"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 08:54:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253161
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 09:19:49 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253163
 
-Like Debian/Ubuntu, run the server as the kea system user with only
-CAP_NET_BIND_SERVICE as ambient capability, and use a kea owned log
-directory. On top of what Ubuntu does, the capability bounding set is
-limited and the service gets a read-only system, private /tmp and /dev,
-kernel and cgroup protections, NoNewPrivileges and seccomp restrictions.
+--0000000000006d1f7e0662d0e42f
+Content-Type: text/plain; charset="UTF-8"
 
-systemd-analyze security exposure: 9.6 -> 1.7.
+On Thu, 17 Dec 2026 at 00:55, Marco Felsch <m.felsch@pengutronix.de> wrote:
 
-AI-Generated: Uses Kiro CLI (Claude Opus 5.5)
-Signed-off-by: David Nystr=C3=B6m <david.nystrom@est.tech>
----
- .../kea/files/kea-dhcp-ddns.service                | 35 ++++++++++++++++++=
-++++
- 1 file changed, 35 insertions(+)
+> > I'd still very much like to see those optimization options and numbers.
+> Can
+> > you show them?
+>
+> Numbers are:
+>  - initramfs size and static linked rsinit (musl): ~90-100KB
+>  - initramfs size and static linked rsinit (glibc): ~450-500KB
+>  - initramfs size and dynamic linked rsinit (glibc): ~2-3MB
+>
+> Of course loading time is faster but I have no measurements on my hand
+> currently.
+>
+> Execution time is also not measured because it also depends on the
+> kernel to init the block device.
+>
 
-diff --git a/meta/recipes-connectivity/kea/files/kea-dhcp-ddns.service b/me=
-ta/recipes-connectivity/kea/files/kea-dhcp-ddns.service
-index feef7e0b6e..12764932f0 100644
---- a/meta/recipes-connectivity/kea/files/kea-dhcp-ddns.service
-+++ b/meta/recipes-connectivity/kea/files/kea-dhcp-ddns.service
-@@ -12,5 +12,40 @@ StateDirectory=3Dkea
- StateDirectoryMode=3D0750
- ExecStart=3D@SBINDIR@/kea-dhcp-ddns -c @SYSCONFDIR@/kea/kea-dhcp-ddns.conf
-=20
-+# Run unprivileged, as Debian/Ubuntu do; only the capabilities needed to
-+# bind the DHCP ports (and, for DHCPv4, open raw sockets) are kept.
-+User=3Dkea
-+Group=3Dkea
-+AmbientCapabilities=3DCAP_NET_BIND_SERVICE
-+CapabilityBoundingSet=3DCAP_NET_BIND_SERVICE
-+Environment=3D"KEA_LOCKFILE_DIR=3D/run/kea"
-+LogsDirectory=3Dkea
-+LogsDirectoryMode=3D0750
-+NoNewPrivileges=3Dyes
-+ProtectSystem=3Dstrict
-+# The config-write control command rewrites the configuration in the
-+# directory of the active config file
-+ReadWritePaths=3D@SYSCONFDIR@/kea
-+ProtectHome=3Dyes
-+PrivateTmp=3Dyes
-+PrivateDevices=3Dyes
-+ProtectKernelTunables=3Dyes
-+ProtectKernelModules=3Dyes
-+ProtectKernelLogs=3Dyes
-+ProtectControlGroups=3Dyes
-+ProtectClock=3Dyes
-+ProtectHostname=3Dyes
-+RestrictAddressFamilies=3DAF_UNIX AF_INET AF_INET6 AF_NETLINK
-+RestrictNamespaces=3Dyes
-+RestrictRealtime=3Dyes
-+RestrictSUIDSGID=3Dyes
-+LockPersonality=3Dyes
-+MemoryDenyWriteExecute=3Dyes
-+SystemCallArchitectures=3Dnative
-+SystemCallFilter=3D@system-service
-+SystemCallFilter=3D@sandbox
-+SystemCallFilter=3D~@privileged
-+SystemCallErrorNumber=3DEPERM
-+
- [Install]
- WantedBy=3Dmulti-user.target
+Thanks, please include these should you want to add the recipe or class to
+core.
 
---=20
-2.55.0
+The first response to this patch was:
 
+"Is there some archaic software you have to maintain? Is it built with some
+equally old yocto release? In other words, what prompted writing this
+patch?"
+
+The response to this (fairly broad) question was the hyper-specific "The
+cfg-if crate still uses the old syntax. (steps to see the old syntax in the
+crate).  Reason for the old syntax might be to be compatible with legacy
+Rust.".
+
+Maybe it wasn't fully clear, but yes, I wanted to know the full picture of
+what you're working on already at that point. So it is really best to start
+from the beginning, and reply with something like "I am working towards
+integrating rsinit (link to github) into yocto, I'd like to optimize its
+footprint and I ran into the following issue: ...". Don't expect reviewers
+to do their own research, or go and read anything else than the patch that
+is being responded to. Don't worry about providing too much information,
+too many links, or something that you think isn't very relevant. You want
+to make me and others your allies, not your opponents, and this is how you
+do it.
+
+Cheers,
+Alex
+
+--0000000000006d1f7e0662d0e42f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"lt=
+r" class=3D"gmail_attr">On Thu, 17 Dec 2026 at 00:55, Marco Felsch &lt;<a h=
+ref=3D"mailto:m.felsch@pengutronix.de" target=3D"_blank">m.felsch@pengutron=
+ix.de</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"ma=
+rgin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:=
+1ex">
+&gt; I&#39;d still very much like to see those optimization options and num=
+bers. Can<br>
+&gt; you show them?<br>
+<br>
+Numbers are:<br>
+=C2=A0- initramfs size and static linked rsinit (musl): ~90-100KB<br>
+=C2=A0- initramfs size and static linked rsinit (glibc): ~450-500KB<br>
+=C2=A0- initramfs size and dynamic linked rsinit (glibc): ~2-3MB<br>
+<br>
+Of course loading time is faster but I have no measurements on my hand<br>
+currently.<br>
+<br>
+Execution time is also not measured because it also depends on the<br>
+kernel to init the block device.<br></blockquote><br></div><div class=3D"gm=
+ail_quote">Thanks, please include these should you want to add the recipe o=
+r class to core.</div><div class=3D"gmail_quote"><br></div><div class=3D"gm=
+ail_quote">The first response to this patch was:</div><div class=3D"gmail_q=
+uote"><br></div><div class=3D"gmail_quote">&quot;Is there some archaic soft=
+ware you have to maintain? Is it built with some equally old yocto release?=
+ In other words, what prompted writing this patch?&quot;</div><div class=3D=
+"gmail_quote"><br></div><div class=3D"gmail_quote"><div class=3D"gmail_quot=
+e">The response to this (fairly broad) question was the hyper-specific &quo=
+t;The cfg-if crate still uses the old syntax. (steps to see the old syntax =
+in the crate).=C2=A0
+Reason for the old syntax might be to be compatible with legacy Rust.&quot;=
+.</div></div><div class=3D"gmail_quote"><br></div><div class=3D"gmail_quote=
+">Maybe it wasn&#39;t fully clear, but yes, I wanted to know the full pictu=
+re of what you&#39;re working on already at that point. So it is really bes=
+t to start from the beginning, and reply with something like &quot;I am wor=
+king towards integrating rsinit (link to github) into yocto, I&#39;d like t=
+o optimize its footprint and I ran into the following issue: ...&quot;. Don=
+&#39;t expect reviewers to do their own research, or go and read anything e=
+lse than the patch that is being responded to. Don&#39;t worry about provid=
+ing too much information, too many links, or something that you think isn&#=
+39;t very relevant. You want to make me and others your allies, not your op=
+ponents, and this is how you do it.</div><div class=3D"gmail_quote"><br></d=
+iv><div class=3D"gmail_quote">Cheers,</div><div class=3D"gmail_quote">Alex<=
+/div></div>
+</div>
+
+--0000000000006d1f7e0662d0e42f--
