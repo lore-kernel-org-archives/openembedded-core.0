@@ -1,130 +1,157 @@
-Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.765.1797536292430738496
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1509.1797538325392256889
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 11:38:13 -0800
+ Thu, 17 Dec 2026 12:12:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=jDFoUj79;
- spf=none, err=permanent DNS error (domain: ala-lpggp3.wrs.com, ip: 205.220.178.238, mailfrom: prvs=681111e7fd=sgavini@ala-lpggp3.wrs.com)
-Received: from pps.filterd (m0250812.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHJbPMc1411480
-	for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 19:38:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=gqjbpU+hu
-	vFL5mH/uUWpPwULYZUgtnouMgZjpiT2C7k=; b=jDFoUj7986QFU9R+ecvhQuQdo
-	s1NqAEIoCXMr7zRfQkMXfuAXkzc7skRwRmh3UIIpRMJHrJy+R9To6cqSS8eRIg3P
-	LPYE3Ym4AFGVwb12qaS2C3tp+OJKsakTrI1z3/P7H3E4lrg9HCa9u1FpdFfBnZ7J
-	Uz7yXvdzq9Si3yNChY3ZDGep8TWuRP1QghNOg+T0WDxHcUDLZFMTsu/flOZQGvT8
-	L6HzSJUAk8Vsg4YSYmDIoCcDYWTWZBAKrFhVpMn7Kub2nuJFdrYneAXxe9N68Vso
-	YZi76dgolRz3IlShWdlkqpKrLJ2hpuVgp4qvE2xRMH04iCxMfvmQCdB3BmXkA==
-Received: from ala-exchng02.corp.ad.wrs.com (ala-exchng02.wrs.com [128.224.246.37])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jgyat7say-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 19:38:10 +0000 (GMT)
-Received: from ala-exchng01.corp.ad.wrs.com (10.11.224.121) by
- ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.1.2507.61; Thu, 17 Dec 2026 11:38:09 -0800
-Received: from ala-lpggp3.wrs.com (10.11.232.110) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server id
- 15.1.2507.61 via Frontend Transport; Thu, 17 Dec 2026 11:38:09 -0800
-Received: by ala-lpggp3.wrs.com (Postfix, from userid 1762445539)
-	id 2F3B49000A8; Thu, 17 Dec 2026 11:38:09 -0800 (PST)
-From: Sumanth Gavini <sumanth.gavini@windriver.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: <randy.macleod@windriver.com>, <sumanth.gavini@windriver.com>
-Subject: [PATCH] shadow: upgrade 4.20.4 -> 4.20.5
-Date: Thu, 17 Dec 2026 11:38:09 -0800
-Message-ID: <20261217193809.3004638-1-sumanth.gavini@windriver.com>
-X-Mailer: git-send-email 2.49.0
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=p+SHLG7i;
+ spf=pass (domain: gmail.com, ip: 209.85.215.182, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso630892a12.2
+        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 12:12:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797538325; x=1798143125; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sPhaQOaC7RviOc1hXHtMr0pB0ywt6lKRXz3xbLG/iSc=;
+        b=p+SHLG7iwXROAWCtUqJl17zBy84HSAimeH19RHicvjXx58b970vmduTdM2Yf8sPYyb
+         wz8KEsCxSTA6NxlhXBFriCV6Gzd/yEOjE9LKS/NzxCpJ+jlADEAmtZQfaMGkmhb5uUoM
+         81jlRUN8MxXLxC+8DQrbsdZPUsg+kWTfpldQaT3LUJA98rq8FqySMtyOoJxIecz5VZtA
+         LVrwXKFaWNSXw228vfRvAqzZdd70rgQnbIWRsZ6pLTF3i8TelRlAuJi5J9BRl2BEIpvT
+         dDjgJikO+xUczq8w7kcXc62MtAG2x1yIxvgC7WlyK/5lQEWjERrAzsCkADJj46cN6mud
+         xTCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797538325; x=1798143125;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sPhaQOaC7RviOc1hXHtMr0pB0ywt6lKRXz3xbLG/iSc=;
+        b=2VJPWHakl0AZXnFaSBQ7XVQghU90XbL22MOwsrMBi+md4ddAuvK6OgC3DweJYxjRzX
+         C7h+6Xy5xN0HZbWD2FTEVaXKWx6WW/xJKzOEdQ9+wGOlKnAYAv/D2fsi44YgTMXqznr7
+         u6AiXmtMh1C0pcNcgl7oUGwlxPlDVK8I5hDm+HrHrJzJRCScDp/UIeg4Qf2Avu1fdH3d
+         6C2UgaRPJMcgF7GiZdJuxGxvcMSxf/t4atEh1ageooHryEQaH2r+BVlni+NOd3lN3RWO
+         NY00h/tSuyiI45dnTU/q0RKV00oJqBQHcqYcHlKakbmzolaeRxGjH3K4lZuZOr634yM9
+         qDhw==
+X-Gm-Message-State: AB4q+uFT4ZxyJ3pvLzgMGmB3zsOKL8N60JVgXEpTeo6akOSLM08Z2xjh
+	VlBJfOSBixD1o/ni9oYW+DqV2veujwysBQDIU8ZzONYLz8+rrR08ws/D1VJADpf7Zes=
+X-Gm-Gg: AZFdTZe2dABhcbTDi4cQOZ8aSSbV4Yu3iaQrAquhEcGztufMrY13VRvQcsg3e4g1Gy7
+	F3WGHokcCzLl+ToHW/deI2439QUcPfjbqGW1dDxoqGsc5dd2jsVHAexAHInK7Xh1hzCu0WkIaaX
+	hJK+kxUswdBMr8G0Etd1aRlv2cMzOx1EUruuGtZBBz3vkFEvnA3Pli2WS6zm1Ah43FSTVYpv1n5
+	d1z+kbAnkZa9/8G9ZTEimfQT5ubhw3JYqokxFwinPoHzMaNUGtv1JpdWr2PPDF0AAw4VQH1cvxv
+	NGC/+sk21Os+TVpjQL4yqaKfUPx6YbaqrZb1IbrYMmEGmAR2W6jbHKW0W29zEYa+Euc/m0eporn
+	uVqGZNmMFeMJtIL9BKB+XYVDyImLvvAd3prAN3j1kY4/Ma/TVa8WevHHDj48NuuXIeu2vIKJBWD
+	JELRuxOaRv1i0GmlTCw0cAx95pleSok0xp1jtGm9yeljlcZlZU1hhqBwm7XjZf7AfqZZ5uSKOE9
+	+ZIvTEnF6p2kbI3Ocx2NIM9yH3A0PzF5DRoyi5XSQ9V3OKUwjThm0KZOxfQz9HPzzILbuYg3ytp
+	kXuxPg69qcVYwDFnX/6UZlNOLK2EQj0uYIx40LWbq/2RjkQuwTHweF4zxjIjIJcMn5j8bj9/wNR
+	N9VnT
+X-Received: by 2002:a05:6a20:9c97:b0:3e1:a4ac:2d5b with SMTP id adf61e73a8af0-429ea19e7f1mr3062020637.41.1797538324617;
+        Thu, 17 Dec 2026 12:12:04 -0800 (PST)
+Return-Path: <bbnpreetsingh@gmail.com>
+Received: from localhost.localdomain ([65.7.19.138])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8fdd5sm6784332a12.26.2026.12.17.12.12.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 12:12:04 -0800 (PST)
+From: Babanpreet Singh <bbnpreetsingh@gmail.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Babanpreet Singh <bbnpreetsingh@gmail.com>
+Subject: [PATCH] lib/oe/package: allow wildcards in INHIBIT_PACKAGE_STRIP_FILES
+Date: Thu, 17 Dec 2026 20:12:03 +0000
+Message-ID: <20261217201203.7-1-bbnpreetsingh@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA3OCBTYWx0ZWRfX1hhiAwgruuGd
- OYGbKySiyIEumwmnfxY4DSXfhvQsW4q+eFuF3K4DIUqrGsughPqECXst/HXtNLRqOggkHfxAgYV
- 4ddWhObzez0WwfXGZ0FPJeFppKvUdM3RaI+xbJ7kYc/7hRzR+Qcv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA3OCBTYWx0ZWRfX9GSowFyk79d1
- K6kCH3yXDVEv/zV+tNi6McjiNEqtmQrbKFZggLqN2l3mRc7YE4OcxCHliz9beX3G/TjZwDWr+Bm
- Ryz/8WAjPOPPq79ug0BF4XyUaL/++5gnt1H1ZubB+S+VolmLFl/Gh3K77SEp9Kwh2hnT8j5Dj50
- 6VTj+gQHKPG9qJIHzPyMALWPbu/Ja9ZGc8+oV/tBT4t98l0dxp0MufTI1FKPWFVkKEK96GOijsv
- v6azlNSeovf8myFckeqcArg3krWWJ7JaflcjfAnnf9yKWMtjvQNElCm2s5VpFS/8VFDnnF/BiPm
- Z/ggFrxb4pz/LuSsBKEZHIyGsJiPccqsKD/OZa4ZWZoC9H1UknEyahakER1m1ST7n+r5hRw9pvH
- 2VldzxZHV5o/L/tbiFFS0gAqrpvtNxM05vQKzS4OedPEMaGprxmpp47F/i5RGD5uqACLYc18iv6
- Sap8MoxAEsSlKIW7kvg==
-X-Proofpoint-ORIG-GUID: CKmBZ1_xQcuzZ6sz_1WsIS2_-Q-83yqo
-X-Authority-Analysis: v=2.4 cv=MJ31C8Zl c=1 sm=1 tr=0 ts=6b243a22 cx=c_pps
- a=Lg6ja3A245NiLSnFpY5YKQ==:117 a=Lg6ja3A245NiLSnFpY5YKQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
- a=fTW__CHxibyLmBMfj2wP:22 a=jVwDQN0dAAAA:20 a=NEAV23lmAAAA:8 a=t7CeM3EgAAAA:8
- a=ag1SF4gXAAAA:8 a=EGBzTaqeR_HJUzqZ_UAA:9 a=FdTzh2GWekK77mhwV6Dw:22
- a=Yupwre4RP9_Eg_Bd0iYG:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-GUID: CKmBZ1_xQcuzZ6sz_1WsIS2_-Q-83yqo
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 adultscore=0 impostorscore=0 lowpriorityscore=0
- phishscore=0 malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170078
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 19:38:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253233
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 20:12:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253234
 Content-Type: text/plain; charset="utf-8"
 
-ChangeLog:
-https://github.com/shadow-maint/shadow/releases/tag/4.20.5
+Match entries with fnmatch against the full path or the path inside the
+package, so files can be listed with a pattern instead of one by one.
 
-Compare log: https://github.com/shadow-maint/shadow/compare/4.20.4...4.20.5
+[YOCTO #13343]
 
-Security fixes:
-* *: Fix parsing of '--prefix', '--root', and '--' options.
-  (CVE-2026-150246)
-
-Refresh notallylog.patch (patch header hash and line offset only).
-
-Signed-off-by: Sumanth Gavini <sumanth.gavini@windriver.com>
+AI-generated: Uses Claude Code
+Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
 ---
- meta/recipes-extended/shadow/files/notallylog.patch         | 6 +++---
- .../shadow/{shadow_4.20.4.bb => shadow_4.20.5.bb}           | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
- rename meta/recipes-extended/shadow/{shadow_4.20.4.bb => shadow_4.20.5.bb} (98%)
+ .../selftest-stripfiles/selftest-stripfiles.bb | 18 ++++++++++++++++++
+ .../selftest-stripfiles/hello.c                |  5 +++++
+ meta/lib/oe/package.py                         |  2 +-
+ meta/lib/oeqa/selftest/cases/package.py        | 13 +++++++++++++
+ 4 files changed, 37 insertions(+), 1 deletion(-)
+ create mode 100644 meta-selftest/recipes-test/selftest-stripfiles/selftest-stripfiles.bb
+ create mode 100644 meta-selftest/recipes-test/selftest-stripfiles/selftest-stripfiles/hello.c
 
-diff --git a/meta/recipes-extended/shadow/files/notallylog.patch b/meta/recipes-extended/shadow/files/notallylog.patch
-index 5a51d03692..5cd90db0d7 100644
---- a/meta/recipes-extended/shadow/files/notallylog.patch
-+++ b/meta/recipes-extended/shadow/files/notallylog.patch
-@@ -1,4 +1,4 @@
--From 9cb5b470b3d704dc6b987a67d08a622b79702212 Mon Sep 17 00:00:00 2001
-+From 59631c954f3bb7327a8a3245f6d9a85803717f39 Mon Sep 17 00:00:00 2001
- From: Richard Purdie <richard.purdie@linuxfoundation.org>
- Date: Tue, 21 Apr 2026 11:30:52 +0100
- Subject: [PATCH] shadow: Disable tallylog execution
-@@ -12,10 +12,10 @@ Upstream-Status: Inappropriate [OE cross configuration specific]
-  1 file changed, 3 insertions(+)
+diff --git a/meta-selftest/recipes-test/selftest-stripfiles/selftest-stripfiles.bb b/meta-selftest/recipes-test/selftest-stripfiles/selftest-stripfiles.bb
+new file mode 100644
+index 0000000000..0af0c78c45
+--- /dev/null
++++ b/meta-selftest/recipes-test/selftest-stripfiles/selftest-stripfiles.bb
+@@ -0,0 +1,18 @@
++SUMMARY = "Test recipe for INHIBIT_PACKAGE_STRIP_FILES"
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
++
++SRC_URI = "file://hello.c"
++
++S = "${UNPACKDIR}"
++
++do_compile () {
++	${CC} hello.c -o hello ${CFLAGS} ${LDFLAGS}
++}
++
++do_install () {
++	install -d ${D}${bindir} ${D}${libexecdir}/selftest
++	for f in ${bindir}/exact ${bindir}/stripped ${libexecdir}/selftest/glob1 ${libexecdir}/selftest/glob2; do
++		install -m 0755 hello ${D}$f
++	done
++}
+diff --git a/meta-selftest/recipes-test/selftest-stripfiles/selftest-stripfiles/hello.c b/meta-selftest/recipes-test/selftest-stripfiles/selftest-stripfiles/hello.c
+new file mode 100644
+index 0000000000..5c45dc60bd
+--- /dev/null
++++ b/meta-selftest/recipes-test/selftest-stripfiles/selftest-stripfiles/hello.c
+@@ -0,0 +1,5 @@
++#include <stdio.h>
++
++int main() {
++	printf("Hello World!\n");
++}
+\ No newline at end of file
+diff --git a/meta/lib/oe/package.py b/meta/lib/oe/package.py
+index b113d47ec0..cd378943fb 100644
+--- a/meta/lib/oe/package.py
++++ b/meta/lib/oe/package.py
+@@ -1131,7 +1131,7 @@ def process_split_and_strip_files(d):
+                 if dv["dir"] and dv["dir"] in os.path.dirname(file[len(dvar):]):
+                     continue
  
- diff --git a/src/useradd.c b/src/useradd.c
--index 5404b46..78bb70a 100644
-+index 5f84153..0030852 100644
- --- a/src/useradd.c
- +++ b/src/useradd.c
--@@ -2015,6 +2015,9 @@ static void tallylog_reset (const char *user_name)
-+@@ -2014,6 +2014,9 @@ static void tallylog_reset (const char *user_name)
-  	int failed;
-  	int status;
-  
-diff --git a/meta/recipes-extended/shadow/shadow_4.20.4.bb b/meta/recipes-extended/shadow/shadow_4.20.5.bb
-similarity index 98%
-rename from meta/recipes-extended/shadow/shadow_4.20.4.bb
-rename to meta/recipes-extended/shadow/shadow_4.20.5.bb
-index 6d3c8915cd..0f0ee8b941 100644
---- a/meta/recipes-extended/shadow/shadow_4.20.4.bb
-+++ b/meta/recipes-extended/shadow/shadow_4.20.5.bb
-@@ -23,7 +23,7 @@ SRC_URI:append:class-target = " \
- SRC_URI:append:class-native = " \
-            file://notallylog.patch \
-            "
--SRC_URI[sha256sum] = "041728ec7eaf1c4d45b5a861ce28f66a42d156a6a04ae725336bf4c997b74885"
-+SRC_URI[sha256sum] = "c7ce155bebc99f4dafe2bd00b169257b25ce462df6ff35f5bba9859889817278"
- UPSTREAM_CHECK_REGEX = "releases/tag/v?(?P<pver>\d+(\.\d+)+)$"
+-                if file in skipfiles:
++                if any(fnmatch.fnmatch(file, p) or fnmatch.fnmatch(file[len(dvar):], p) for p in skipfiles):
+                     continue
  
- # Additional Policy files for PAM
+                 try:
+diff --git a/meta/lib/oeqa/selftest/cases/package.py b/meta/lib/oeqa/selftest/cases/package.py
+index 11b8b66645..9222a95812 100644
+--- a/meta/lib/oeqa/selftest/cases/package.py
++++ b/meta/lib/oeqa/selftest/cases/package.py
+@@ -150,6 +150,19 @@ class PackageTests(OESelftestTestCase):
+ 
+         checkfiles()
+ 
++    def test_inhibit_strip_files(self):
++        self.write_config('INHIBIT_PACKAGE_STRIP_FILES:pn-selftest-stripfiles = "${PKGD}${bindir}/exact ${libexecdir}/selftest/*"')
++        bitbake("selftest-stripfiles -c package")
++        bb_vars = get_bb_vars(["PKGD", "bindir", "libexecdir"], "selftest-stripfiles")
++
++        def has_symtab(path):
++            return ".symtab" in runCmd("readelf -S %s" % (bb_vars["PKGD"] + path)).output
++
++        self.assertTrue(has_symtab(bb_vars["bindir"] + "/exact"))
++        self.assertTrue(has_symtab(bb_vars["libexecdir"] + "/selftest/glob1"))
++        self.assertTrue(has_symtab(bb_vars["libexecdir"] + "/selftest/glob2"))
++        self.assertFalse(has_symtab(bb_vars["bindir"] + "/stripped"))
++
+     # Verify gdb to read symbols from separated debug hardlink file correctly
+     def test_gdb_hardlink_debug(self):
+         features = 'IMAGE_INSTALL:append = " selftest-hardlink"\n'
+-- 
+2.43.0
+
