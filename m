@@ -1,136 +1,108 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17065.1797500472760887144
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17161.1797500969350109337
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 01:41:13 -0800
+ Thu, 17 Dec 2026 01:49:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=cGhFgxNI;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: joaomarcos.costa@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id BD62BC072A4;
-	Thu, 17 Dec 2026 09:41:28 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4511F604ED;
-	Thu, 17 Dec 2026 09:41:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1AAA2103C1C52;
-	Thu, 17 Dec 2026 10:41:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797500470; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=IclAKmK5LKIQ8SNDzsb5q7c3QO3/RSCXXPOaZV0ezHY=;
-	b=cGhFgxNI9Vsbebrr8yopxRK1qGGCUdkcFad2pZfnFDm0RnK7SJEMCjGEEws7zQBvlgH+nm
-	Ap4kJKpBHktVGj1a0L4qvcQ0/EMtxNs6PazQ3AQpLe4bI5njGBf0+vVriMbyDS4hSKBKz0
-	bFc94lt8leW3++NyJuz0+SjYIIrgGZvGhq2ouMEagJXqgefniA3ANwzh0pJf351gxr9JmO
-	/fwSafKuLGJbG5jPe7wIb7mDOQgzPAW0ra+akbwcspn55YcRxHBBSGVlF9jiiY71c5yiKZ
-	gHmEqOM/z3Ajk2UggUg4i+RAocKXtqfBhXF+Tv4zJ0ineB1dbRQr84yUFNvn3A==
-Message-ID: <3b688fef-e8e3-4277-b966-55fea673833a@bootlin.com>
-Date: Thu, 17 Dec 2026 10:41:09 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [OE-core] [scarthgap][PATCH 0/3] busybox: fix multiple High
- scored CVEs
-To: fabien.thomas@smile.fr, openembedded-core@lists.openembedded.org
-Cc: thomas.petazzoni@bootlin.com, yoann.congal@smile.fr
-References: <20261201155656.839273-1-joaomarcos.costa@bootlin.com>
- <DNMWF51EWOW4.1GEH6FW22YVI8@smile.fr>
-Content-Language: en-US, fr
-From: Joao Marcos Costa <joaomarcos.costa@bootlin.com>
-Organization: Bootlin
-In-Reply-To: <DNMWF51EWOW4.1GEH6FW22YVI8@smile.fr>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=afMvhqoU;
+ spf=pass (domain: smile.fr, ip: 209.85.221.42, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso336243f8f.0
+        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 01:49:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=smile.fr; s=google2; t=1797500968; x=1798105768; darn=lists.openembedded.org;
+        h=in-reply-to:references:subject:to:cc:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hyo1QpjSAT7ntuR4t4/8c0kgx79Gcpht/ZQ5+8X2z4s=;
+        b=afMvhqoUBWRq4vHylpM6yAd0bZmff8+uYCMvQ4gMKJDhuXq2sLNHEI6AZ0G22NUy7z
+         M9sppoctlqrhN9r4E1j3I4vbOMLMXUQIxzvV6wEO9ySECinbDGpZYweFw1TyF42SsxQM
+         mII1r//jpvQW908wiL74Snf4nS+zTtPr0FE1E9gnHp9S9UX8BBoPv0FgR0slzRQTW1Jq
+         g54sPLpyAP8Pacu40+XmVWiQ3JLWZMWeCkeZx/HAn/EJDL971q9MSIMl46y4tg6z4go9
+         Uu4vOpHFA3+/f03QqU86KfjV3Y8xZ4BGcFeuLZKpgwfAsyldltpCVwfKBSIiQVCSt7dv
+         +Jvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500968; x=1798105768;
+        h=in-reply-to:references:subject:to:cc:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hyo1QpjSAT7ntuR4t4/8c0kgx79Gcpht/ZQ5+8X2z4s=;
+        b=hcHMV4edx9tc+oZmnkR/BXjrWHkDXWQIcrPbZOoW3xQLEanHeC068Zp5tO3dFF4+ah
+         p4MZqr8l+cOIL6WWertXhVsWEX1aAB+nOltM5Z1hJ12lt2XfboJTxZYvBNHDvXbrflDW
+         zicEC7v/uNWxUOwgCNUfFBwGN2tDxgCrXY2BwaxRadFarVP2UH5uB7EDwWA438uFiL5r
+         UMvuwLVdLqQdRQ6LImDf5G10c2ai5xEuYwElEZE7uIgO7sO9OBq5WDLS69WHWa0J1LCM
+         v30RsDol/Wtp4zeQMLX2MPHwKGqxrjTVcTpnI4408ThfXWroZ3hHC0vmGmNj7vh4ht6Q
+         emlg==
+X-Forwarded-Encrypted: i=1; AL+hErETB/8gwl5+GWSqa1qvpJ8vnUOu9DgIFOrU2oqvnD/z1Eah81DKIfCLfmTdlTn1uhkYSo57KGrLdDualbpDZp5bhA==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uFYoN8EZC0vlBS/ugIomNt/CoQ7+PlHwp+pRb7FNouyZ5srX1y5
+	RRQ8qvFO44LKO2NDBJMCfoB9mw6Vtf3Ax+wv8Om0RbdOaHHJJ8j6jMAbkHMfLHMA4Nw=
+X-Gm-Gg: AZFdTZc6RCbHMyXiEM88t3vXoWA857Nv39Og7j73HyUZZ/6OAZ9fbxacpGs/S3/gF1/
+	CIbVZirWEarNLjIVbep1cw6dGGU4/DGwfR5w1BY8cd323kGeQpkTr5hlmlP0+gtoTRDoAO2EJn0
+	mD2Iv8KsG2OD+x7uwLp7e7Ai40RgqgUXGMg7P+zdQdgt2GAKuYf927NDm2yDmlU8isFO/9ofZl2
+	PWvXXLAZ9+Lw/CbGBUJGINUzVorM9OoY4NEgmEkdR9LM9K3tbYJMCGGENcDIIphtI8FaahhAJTy
+	yfX5/h85idSwuC7cHI3JvTuxEiavGcr1DFOIYrdbvgE+8VFCZ6JrBwd3aHljfJyHosarVXeB6Qq
+	HrNSHWRKajfkcuPIljNgcdl+d7O6lxLwmcET5kqBsn6Jno31igudBAfMLFsWDe6rsvoldt9tzod
+	ELDA4VBqZB4jKUnaCemlDx8aAY30gQf+EnJYBi/bwhtImkmqNUfIEdnLN1oufBSo3n1gFTfxlGj
+	//YSygQaa1Z2bfP3xGnX+ou9KVpP0alsg7VS+1bAehSBlSBXpu3bU9YQWapXTaPCpzBH9+oTqag
+	T2VLmnqbNrU/pco7eLhVr9a7vA3AsCDNzz+/1JX8PXFN/TtCoC+g7yEYbT60wTPT/l4MInxkgDI
+	OcO2ujqVKdaRekohheKgzBILZLzcZcilbcwFskg==
+X-Received: by 2002:adf:e014:0:10b0:4a3:d1d0:a38a with SMTP id ffacd0b85a97d-4ec1c92bd63mr1740791f8f.14.1797500967688;
+        Thu, 17 Dec 2026 01:49:27 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm12239416f8f.7.2026.12.17.01.49.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:49:27 -0800 (PST)
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 10:49:26 +0100
+Message-Id: <DNMWWWH57OUE.2KKMN5FWMO1TK@smile.fr>
+From: "Yoann Congal" <yoann.congal@smile.fr>
+Cc: <jpewhacker@gmail.com>, <peter.marko@siemens.com>,
+ <adrian.freihofer@siemens.com>, "Stefano Tondo"
+ <stefano.tondo.ext@siemens.com>
+To: <stondo@gmail.com>, <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core] [PATCH 3/3] oeqa/selftest: Add tests for source
+ download enrichment
+X-Mailer: aerc 0.20.0
+References: <20261104112257.866914-1-stondo@gmail.com>
+ <20261104112257.866914-4-stondo@gmail.com>
+In-Reply-To: <20261104112257.866914-4-stondo@gmail.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 09:41:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253169
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 09:49:39 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253170
 
-Hello, Fabien
+On Wed Nov 4, 2026 at 12:22 PM CET, Stefano Tondo via openembedded-core wro=
+te:
+> From: Stefano Tondo <stefano.tondo.ext@siemens.com>
+>
+> test_gitsm_source_version builds git-submodule-test, which uses gitsm,
+> and checks that its source download carries the SRCREV as version.
+>
+> test_git_purl_mappings_rerun_create_spdx builds fastfloat twice, first
+> with the default mapping and then with github.com mapped to another
+> PURL type, and checks that the second SPDX carries the new PURL. Before
+> the enrichment became part of the task signature, the second build
+> restored the first SPDX from sstate.
+>
+> Signed-off-by: Stefano Tondo <stefano.tondo.ext@siemens.com>
+> ---
+>  meta/lib/oeqa/selftest/cases/spdx.py | 47 ++++++++++++++++++++++++++++
+>  1 file changed, 47 insertions(+)
 
-On 12/17/26 10:26 AM, Fabien Thomas via openembedded-core wrote:
-> On Tue Dec 1, 2026 at 4:56 PM CET, Joao Marcos Costa via openembedded-c=
-ore wrote:
->> Hello,
->>
->> These patches come from fixes available in Busybox's mailing list, tha=
-t
->> are not yet merged in master branch, hence the 'Upstream-Status: Pendi=
-ng'.
->>
->> They are, however, referenced by Debian's Security tracker and NVD,
->> e.g.:
->>
->> https://security-tracker.debian.org/tracker/CVE-2026-38752 (Notes)
->> https://nvd.nist.gov/vuln/detail/cve-2026-38752 (References to Advisor=
-ies, Solutions, and Tools)
->>
->> Best regards,
->>
->> Jo=C3=A3o Marcos Costa (Schneider Electric) (3):
->>    busybox: fix CVE-2026-38752
->>    busybox: fix CVE-2026-38753
->>    busybox: fix CVE-2026-38753
->>
->>   .../busybox/busybox/CVE-2026-38752.patch      | 85 +++++++++++++++++=
-++
->>   .../busybox/busybox/CVE-2026-38753.patch      | 57 +++++++++++++
->>   .../busybox/busybox/CVE-2026-38755.patch      | 72 ++++++++++++++++
->>   meta/recipes-core/busybox/busybox_1.36.1.bb   |  3 +
->>   4 files changed, 217 insertions(+)
->>   create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38752.=
-patch
->>   create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38753.=
-patch
->>   create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38755.=
-patch
->=20
-> Hi Jo=C3=A3o,
->=20
-> Thanks for the series, and for the link to the Debian security tracker.
->=20
-> This may answers the question Paul raised when Darsh sent these fixes f=
-or
-> master [1]. Could you join that discussion by replying there, with a li=
-nk to
-> this Debian security tracker, so the master patches can move forward to=
-o?
+Hello Stefano,
 
-Done.
+This has merged for a long time now but in the future could you avoid
+having 2 patches with the exact same title?
+3ca309cbd38 - oeqa/selftest: Add tests for source download enrichment
+9a622a2062f - oeqa/selftest: Add tests for source download enrichment
+In this case, the more recent patch could have been (simply)
+"oeqa/selftest: Add more tests for source download enrichment"
 
->=20
-> Once that is settled, these fixes will need to go through the newer bra=
-nches
-> first. They have to be sent to Blacksail. They also have to be resent t=
-o
-> wrynose, because Yoann dropped them there [2].
+That's really confusing (me mostly) when backporting.
 
-I can (re)send them for scarthgap, and send a series for blacksail.=20
-Regarding master and wrynose, I presume Darsh will take care of that.
-
->=20
-> Only after that can I accept them for scarthgap. But one thing to fix t=
-hough:
-> 3/3 has the wrong subject, "busybox: fix CVE-2026-38753",
-> while it actually fixes CVE-2026-38755.
-
-Sure, yet another copy-paste error, I will fix it in v2.
-> Regards,
->=20
-> [1] https://lore.kernel.org/all/DMXEDBPVHWXK.3PLBST96AJJVE@pbarker.dev/
-> [2] https://lore.kernel.org/all/DM8WCGGVI4ZL.3I5WIFP214YLF@smile.fr/
->=20
->=20
->=20
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#253166): https://lists.openembedded.org/g/openembed=
-ded-core/message/253166
-> Mute This Topic: https://lists.openembedded.org/mt/122538151/8026893
-> Group Owner: openembedded-core+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [=
-joaomarcos.costa@bootlin.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->=20
-
+Thanks!
 --=20
-Best regards,
-Jo=C3=A3o Marcos Costa
+Yoann Congal
+Smile ECS
 
