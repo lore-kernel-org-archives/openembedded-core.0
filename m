@@ -1,175 +1,151 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.20722.1797515149655651939
+Received: from OS8PR02CU002.outbound.protection.outlook.com (OS8PR02CU002.outbound.protection.outlook.com [40.107.75.119])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.20952.1797515158330418733
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 05:45:50 -0800
+ Thu, 17 Dec 2026 05:45:58 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=MyegZW4v;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 0BFB14E41984
-	for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 13:45:48 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C1F16604ED
-	for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 13:45:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E7727103C1CA6;
-	Thu, 17 Dec 2026 14:45:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797515143; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=bnAw7Dp/j61F4WFI39Y3YomMbPjSsIics9CUaU6fhRo=;
-	b=MyegZW4vQhf/Y1ZwowY/qVEQTFCY3AZlC8Itk0sQMxkSfm++a3HiMWXlcb6fS8eRoHfntd
-	mAg5/kkwI3YDTncMoAOfQOHGtrREQLMQLIBBsjdxyciV0LZfoWZxyiL5Ti+2knmlMijenQ
-	Ppxl3wKYAYURKCjI6RtSzK+Z929iTyIWTI2ZB1TpYLRHR4myRsSf1w/8sYEzr7Tk7DIesR
-	VWVIjrgEylv5+Pv4cFLSzw/BSu1jiiU35IBkfio7qqvkjUuqtF7F7GuMnXcAsGvwCZJ05R
-	FdH9Aet/P2XhjJzBxUzgpjo9ZFPG2xVs+WgSsBNT9yCPgQAPjqRuiH/6hOBeuQ==
-From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Thu, 17 Dec 2026 14:45:03 +0100
-Subject: [PATCH] lib/bblayers: add bitbake-layers show-distros
-MIME-Version: 1.0
+ dkim=pass header.i=@processmission.com header.s=selector1 header.b=Ksv6EXD5;
+ spf=pass (domain: processmission.com, ip: 40.107.75.119, mailfrom: kai.liu@processmission.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jpVdO/E+4iYhXMDd8k6uM5FtMfYXNL+5KPAjVzSrmb95oZ+BYDK/Pu0c0bssJ1s94UuVgNyjr9iCuFTICGGLUyDOz9q0TzWBCs2IRW85Z/IWyO9IeiyZTlQzLpWLBUyTEpwMeTNBh159RKxzFKbJP3gZdNV66tbMLePzwIzXCeVPEHYrk3/0G0qlcWkuZ+Nm2Eu/tybMBD2RmE7Y2GTXV9K9B6I60tfYgK/lwHwy60MIs/zN7SwD7c8fT69OUAL53OK02g0z80fNRNlC5JiDUzR2rxp+3qOKznAyi/JR11p292B91icU1lxnP3ochfZq79fL9LLEZXTPMPiUdIwoqQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0szE+rF0Zk9IpB1dsqcmJ5VOATwgYvdS5T0lkldihk0=;
+ b=NX+xfyJ7iNnCU7HE8maK00ErwDxfXBnlPpExCGd0nJyJPVIVTuVxCOmDhygYz/jvsYTgiGi8vD6yeFLoVHDX9fFvzoTGrQlXagJ6qzeEqnn50buJD6vD6v/BR27BDTGehlhcMW4ahWYoBuYjq2QwrhsEEnHkoLogsDJ5a7SFtQ5aYa6r8Dlnw+l5m3oQ5cRpTz/sSxyIieXj5D16CnLVLw2N4L6M3fDd4UdFYqOyQQWLW53fJ5J/yl3mU1EYG/EC2rf+PbkS7UkvNOpuxpEJp96FNrKsceHmvVSFIdo4kVURS47EpG7JBE3LoX5rSVGU2pmAqW/ZcXK47/X4XRU95g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=processmission.com; dmarc=pass action=none
+ header.from=processmission.com; dkim=pass header.d=processmission.com;
+ arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=processmission.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0szE+rF0Zk9IpB1dsqcmJ5VOATwgYvdS5T0lkldihk0=;
+ b=Ksv6EXD59Xk3pS7+dscyBVlZO12GuEw1DaAQRxb4g2c2aQVMiqLFEMGmaWdnYS5Z/ZaaK2pluS9g0GAOC+ICCpxWw9aEMPPA+qfxt1jXy9J73qhzgysFOv6Gm3lQyoEhEOC/rpEKYSMjfNtWmoOh+NvbpIKKPB0spC4YE8Sp0L+/uA5sD67OLyTFW1hTWWbUzPFqP8weXqLmOCIOQ/+TmwjzFU/6x+Dq8iZXYt7LbCkeSvXnL/dhgRqObs2BEyNwcyEAtBvfvBpg5fWMROOsZHU82zQ/CS8QxPk1U7PU1G88JslmpC+ApnOVsj0hZk/PnYhqhrK28kViwLn1eqfe+Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=processmission.com;
+Received: from SE3PR02MB9514.apcprd02.prod.outlook.com (2603:1096:101:335::22)
+ by SI4PR02MB9699.apcprd02.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 13:45:52 +0000
+Received: from SE3PR02MB9514.apcprd02.prod.outlook.com
+ ([fe80::b5a5:bd7f:d274:df99]) by SE3PR02MB9514.apcprd02.prod.outlook.com
+ ([fe80::b5a5:bd7f:d274:df99%5]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
+ 13:45:52 +0000
+From: Kai Liu <kai.liu@processmission.com>
+Date: Thu, 17 Dec 2026 21:45:41 +0800
+Subject: [PATCH 2/2] qemuriscv: set default PREFERRED_PROVIDER_virtual/sbi
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-show-distros-v1-1-1bbeb5db5dc5@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBBA0V+JWSeo9IB+JVqUTjUtNJxeEP57V
- suzuPcGxkDI0GQ3BDyIybsElWdg5t5NKMgmg5a6UlrVgmd/Cku8Bc/CYF8MtRkLLUtIyRpwpOv
- btd1v3ocFzfY+IMYHu3QxIXAAAAA=
-X-Change-ID: 20261217-show-distros-cea4b7cf4205
+Message-Id: <20261217-opensbi-virtual-sbi-v1-2-f032fb6d8551@processmission.com>
+References: <20261217-opensbi-virtual-sbi-v1-0-f032fb6d8551@processmission.com>
+In-Reply-To: <20261217-opensbi-virtual-sbi-v1-0-f032fb6d8551@processmission.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Antonin Godard <antonin.godard@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4020;
- i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=ogNz0gcpI23WhsWc5VgEk0NkacHqdlmTALagtfCOaCI=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrI+eE7dWgrF4pmbaelu1e+7hmcs3pOSiDBrYQ5
- Ub9LSX+BRiJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayPnhAAKCRDRgEFAKaOo
- NuXSEACmS7mYU4i7d8td7pxjxiCI01Fu5m2bUFfFKS7wAwe0fz6zUKfpH2N398Bn5r9YaKUz16u
- AUzatYVP0Y14G0WTm6z36i7ZsxGMc6DSF3d6/9kKSmXrjanOS/nUooq9gLDuArHcwzeTs8GOZ59
- 0udyocVZaj8N+cCEl4OK+oG2jTeMrTmN8c3kRj1QrYixwBfmsKlbvDijJQRwhfr0ujvdblmwTQx
- IqJ7hA0fNduqeBpv+mtXV0quJT02WQuYteRoCMWiXBPILDLp7g8c2TOGzzRoduJypChZsBhwSL6
- XeszkGe1is2Lh82iwc38nBD2BlBfM/TqawT5dbOm4kkwEFTuVY4Jw5fYOdjkFOZm3wAXUTozNU8
- eohBDJru64WcIXMeKRUrW5d4lLGHbF7L2k6u2q9qNmBRiMpbQOQ1WdNKx3q49N84xCkXQLTMrD6
- HQdQXOPdri0FkWK0qLH4bk7PcSO+LYrHilPlOcyOxReWAlWwCCTfqkF53BaZxGD/pZBimVmF1ns
- CScvoksG3txYGEN8ecL9naEhQHtF8F/JoTIOgwVJU6Hgayu+YvaAj3Ba35a7P03XgeJcj6iWGs/
- WLmiH7TQQTJZwaI+vuTvlb+09N8YRzHHTmMS31fY4oF76A8s/JqArrDSDZT4/reqL0BM6NK8YmG
- VSYPL6KhKBERjyg==
-X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
- fpr=8648725188DD401BB9A0D3FFD180414029A3A836
-X-Last-TLS-Session-Version: TLSv1.3
+Cc: Alistair Francis <alistair.francis@wdc.com>, 
+ Thomas Perrot <thomas.perrot@bootlin.com>, Khem Raj <raj.khem@gmail.com>, 
+ Kai Liu <kai.liu@processmission.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=821;
+ i=kai.liu@processmission.com; h=from:subject:message-id;
+ bh=Z8+j8P55qET4yScqIOgrmU+8MaMwBOt6qsX+Zbo+D7c=;
+ b=owEBbQGS/pANAwAKAWBXMZtP2OAMAcsmYgBrI+eMarBLpQajJlX7Ua7HCGGVji8qb/YuthU85
+ UHR69o/gk6JATMEAAEKAB0WIQSYMi7N3rMN+edA/hVgVzGbT9jgDAUCayPnjAAKCRBgVzGbT9jg
+ DOXFB/9+93shJ3rDVIDX1eFvTpbDtm+bLAUCk6Sn9PO7P1++ZvMHrk2Yf29z7jf3lvCX6OP1E53
+ 0eIa3V7Ka8LIIfAR9VyUtHMO9F/9i57Xz0/tp0de5DfY2Uo0VMkvYbLBBLyJxMZL0ERKu4Pk5nF
+ AbEGJR99LKA8hY8b0rMwWmsHA+mhNKb9ACtZCF+ZC8o60erYYGtkeozlbSJodrthVD7OUwFACHO
+ DfvDM47z1v6aZbWl8hRW00Saj8LgVs86YC6Wh0GhjF0jN6tydL4Kj2uymIvr679t49EF40pLYGU
+ i8rGw1oZV/ADAxVRjvmpyRl41asvHxWu51bDi9x4ayIChXX/
+X-Developer-Key: i=kai.liu@processmission.com; a=openpgp;
+ fpr=98322ECDDEB30DF9E740FE156057319B4FD8E00C
+X-ClientProxiedBy: SEWP216CA0068.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2ba::7) To SE3PR02MB9514.apcprd02.prod.outlook.com
+ (2603:1096:101:335::22)
+Return-Path: kai.liu@processmission.com
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: SE3PR02MB9514:EE_|SI4PR02MB9699:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d54565d8-d7dc-4348-9a66-549efc194c62
+request-id: a43958b7-986c-4136-d4bb-08df5c4410f9
+X-MS-Office365-Filtering-Correlation-Id: a43958b7-986c-4136-d4bb-08df5c4410f9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|366016|42112799006|1800799024|56012099006|261009223027099003|22082099003|18002099003|261022105027099003|261026140227099003|261021121427099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: dZCGWkzh/YR6UieeUNastZlf753gtJ0YwzIfDM9IJ+OZTyIQhCOV6xR/kaKddrfamnzKE8Ny8bOTAvVq1M44OREXfFKfJwH4jzx9tFHgf3mfpRnZuZHpVoB+5y7eWT90fNkxokMm88WBj1GqXXMx6TCg3QdKCHwZS+0dRHx+2rLVfCCxcnBFk+3i+jjIhPmjWSb9gWm88BJnHXdvsYneMo0SBImuemKEDm8D4VsP0p1+PRGoG4kTG1DMQkusuB7A/5kGZ185s4Jk7l1Spb77q4JyYEcto3Q3UsVbGEAPrVYJQzFLLlGzX/87Zg2d9pAdX7O8xzzHVkv57a5Vb1pOz0IiZqmMFGyugllyOPZTC/qhf7gXkZTZ02STuIH6DFVIGtjqe7M+eE70SNB3OmN/c8trZWLSOYR5XZkBpO/eNia4RqTTygB4C7kfVJBWWePrZ/gRDKnxVRdbcFcwl9bmZmr0kTSVmvq75JYbAfbulNe6Q2lLqAT0EZsx33hHxVhajddC/I2MLeQvVFUvWMRCwnhLLBSoK4s9njvaReIQnYTPutNtEDBPeECtQevzepl48yVFCvt6Uts6pWBWrMRtZ7feY63ruRteb5hPXf3su/kpAQaS8fkeJnBlHa7Fjp2uwru/p/4JeAT5NxQjTpPFoBOyJgr3QRO3+tbzp2GwXs0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(42112799006)(1800799024)(56012099006)(261009223027099003)(22082099003)(18002099003)(261022105027099003)(261026140227099003)(261021121427099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bnFiSUw4UVZ0MHNaNU9ZN29qUGtVYWJkL3VLdDV4WjZIQXhka3VGRkU4ampZ?=
+ =?utf-8?B?UmxoUlBSMHl3RXRNemtFclNyUVpCWWN6MUErZmdlV1N0ZFBvN2xiNDJsVDd1?=
+ =?utf-8?B?NVlFNEt0eStCcDY1MUM4Q25OT3ZSYzJxUEZiTWErd2xvMU8wWXhGWE4yK0FJ?=
+ =?utf-8?B?L0RLRm4rdTNLM0FTcTJkcHR0K3pLeGVoTmNMT2p3WFBwSXVuVXlFcmpkUVlp?=
+ =?utf-8?B?Y1h4QXZUdy9jZ0NRT1I4MnYzeVFldmZqWHNHKzBSanU4TVUrRGw5SEVDdFpL?=
+ =?utf-8?B?UjFGRlNTMm0veFlzWlZEVjlQVU9YYUVrekZ2TmVXMW1GSDdraUlnVXVpcmp2?=
+ =?utf-8?B?NjhhUzN5cVpicW5ORjVTdzhzUDIvWUM1UWRsN0NueUsyS3NTL2VYUW9aWXB2?=
+ =?utf-8?B?anlmbmRMRDZQYjRCS2d2cmxGQmhEN2d3c3RsRzQ4R1BCcThWY1ZCdzdDTXlh?=
+ =?utf-8?B?V1dXQ0VmQm1ycHpKaEd6R0RKWmNvblErUitTRkxQN2Jna04xKzRVSDdRQnVK?=
+ =?utf-8?B?cTljblBncm9NZjJWMGliZFpFT0dXVnM0VzVFZDhHZDlXTHBsY2FBcDhjUDZ2?=
+ =?utf-8?B?M0pBam05d2FNYzdKNGI3UWl2Z09xd0dIVnY3S2JoQ3dYM21IYnRKSTNQV3By?=
+ =?utf-8?B?TTZDangvakIzSmpTN2JKV0xoYkRSbGN4VTNEZHQ2YWxrNFEzT2ZybHBPVWQw?=
+ =?utf-8?B?RUVMZkZaSzI3c3ZVa3dlTkJzVnVmeXlORXNOdEJibVpJVGk1RFhSVWNRaS9i?=
+ =?utf-8?B?MkdGS0tLZk1ObGdSNUxMU2V1Y0Jwa2x2REsrNWdnL2U4NERGcTRzTDdsbmJy?=
+ =?utf-8?B?SjlhZlJEcUltSUFEdmhXRjd6M1JvSGx2Nm53ZHF4bi9oMkhpZktjb1FISHhR?=
+ =?utf-8?B?VXlCK21PMVRld2lwaXBuSUY5bU45OXVTYUtmeTJmS3VyaHRiQ1B4U2c0UkMz?=
+ =?utf-8?B?RDRqK1ppay9FMThYZVdNWUQwV3hqUjhnZHZiUk43MkRXemxWWUx3TTRsTEhz?=
+ =?utf-8?B?Qmt3d0NlSzhJN2ZmQ1QrOFhQK2o4YkpvTGxmMUR1WDdCeVBzaDdncE1laHVq?=
+ =?utf-8?B?NjRKSmFYSGpLMHpPUEtGSlJ5R080NVFjTWYweGppNUZwa2lQZ0YrN2NkczVo?=
+ =?utf-8?B?RzlHak1yTkthWmJla1NsWXZrMjYzSGs0WmFPWkQza1JsVCtwQXhrL1lXSXE1?=
+ =?utf-8?B?aXZEdUlyTWRmakZjQ01qYVEwbGRpUllBMmlBbWc2a0tqdG5Kd1NXdGp1cXo4?=
+ =?utf-8?B?aDhyV0taNXVJazA1TlMydyt4Z0UxK1R5dmh6RjczMTVJeDJNRlNZd0VhZWh0?=
+ =?utf-8?B?Zy9mUkJwUllWUGhVaHdVcVlRd1pDcGF5SHgxWVYvRnA1NGEweGJacmtWZG02?=
+ =?utf-8?B?RnRVZThNTTdVUGJ3U2VjZHBiQVRoWFpaMmlHMTRRdTVJWVRGeDNSM05YNVJo?=
+ =?utf-8?B?eDUvRTg5WGs0ZEF4WlZ5dmphdW1PQmdwaCtNcFJ1TFlKaU1LRXpadHh1SDkx?=
+ =?utf-8?B?T01PRlhWTHhEWHRHQU1UN0NjdTFCNHJQejIrYSsyS2tUQVJ1eUtUOHNvcG9t?=
+ =?utf-8?B?Uk1PRVBLenlvOWVtNCtLYlVrR0t2Y3oxaHQ5eERsa3FtOHQxay9Jbjc1L3Bo?=
+ =?utf-8?B?cks3M3dWQVV3cTlwN1hrdkhZazExZ0hlb3MzS0F3ZEN3dW41K0hMWGpYMWVH?=
+ =?utf-8?B?aGFJemdPdHdEZDdnYjJsVlRoVmtQb0RQVWp5OGV5MGJCZE9lb0J0TGhvM3F1?=
+ =?utf-8?B?YVFkNnZFaTZCcFZNVnhvMWlDS1FRbzNzQlZGVlZSOWk4YldVaUd4RUZUSmJE?=
+ =?utf-8?B?UHo0M3JsTGxtSzZlUUFjOGlwRS9zQm5aWjRLOE9nSEpvd2pYQml2QjBmUC9a?=
+ =?utf-8?B?YVFCb09ZTXlIRTFMQXNtbDQxclVUYVdqTzJWQnBkd091bTJWL3lnYWxMbExa?=
+ =?utf-8?B?UmhyS1orSnV3aHM4ZEJZNm13TWEzMzdPRXovV2lUaldLRTJPSGNlc01MOXJj?=
+ =?utf-8?B?aW4zb0JnU3BEWXJwei9xVlIrQ3FSMUFyQnFSejdMZE1Xc09EVDZ3bDU5K2tk?=
+ =?utf-8?B?T2lyWEFHNFhlR2w0dEJoWkhjZ0tnSDBzZ2t5dFEwaEttVHVvNGdzSHJzd0hH?=
+ =?utf-8?B?SmRYWHlSVUJ1SmxySEVNNFpYQnIxRi9OYWJDWjdvRi9tM3dXZnBLTVFyby9z?=
+ =?utf-8?B?dEFMMFBhQWx4NkVVaXpXT2tGdDNydlR3R0VyejlCbFBjQzJCbk5Uakp0L1cy?=
+ =?utf-8?B?YkRSU1hDRmpibEVpdEV1Y3ZqZ3RRVmt0VDBiVXhBNGwwYW9JTnNmeEhVV1Ni?=
+ =?utf-8?B?NWovbWlBY3JBMDZESmJnRzlLdFAwVEJJd3dJRktXWFFMa2ZlN2ZUL1lMcDA5?=
+ =?utf-8?Q?wPlbbKMP4hOUjNXU=3D?=
+X-OriginatorOrg: processmission.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a43958b7-986c-4136-d4bb-08df5c4410f9
+X-MS-Exchange-CrossTenant-AuthSource: SE3PR02MB9514.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 13:45:52.2722
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e0544bf7-9765-4630-ab69-0b266dc2169c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sHJlCwYmCr1I0WODAJL2nPEBNOOJNUduWqGovGrNtZn6OvQ6Ue2MDTPYphHn/CAoxMK4OOYo8xFYGuoH04i7/W1iVq08z+2/64CgTqkefLM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI4PR02MB9699
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 13:45:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253200
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 13:46:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253203
 
-Add a show-distros subcommand to bitbake-layers. Since the behavior of
-this command is highly similar to show-machines, rename the
-ShowMachinesPlugin class to ShowConfFilesPlugin, and make it
-configurable so that it can return lists of machines or distros. The
-logic remains the same.
+Set PREFERRED_PROVIDER_virtual/sbi ?= "opensbi" in qemuriscv.inc so
+qemuriscv machines have an explicit default provider when layers with
+alternative SBI recipes (such as RustSBI) are enabled.
 
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
+Signed-off-by: Kai Liu <kai.liu@processmission.com>
 ---
-NOTE: depends on "utils: load_plugins: make it possible for plugins to
-return lists" in BitBake.
----
- meta/lib/bblayers/conffiles.py | 46 ++++++++++++++++++++++++++++++++++++++++++
- meta/lib/bblayers/machines.py  | 37 ---------------------------------
- 2 files changed, 46 insertions(+), 37 deletions(-)
+ meta/conf/machine/include/riscv/qemuriscv.inc | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/meta/lib/bblayers/conffiles.py b/meta/lib/bblayers/conffiles.py
-new file mode 100644
-index 0000000000..d13cfb0259
---- /dev/null
-+++ b/meta/lib/bblayers/conffiles.py
-@@ -0,0 +1,46 @@
-+#
-+# Copyright OpenEmbedded Contributors
-+#
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+
-+import logging
-+import pathlib
-+
-+from bblayers.common import LayerPlugin
-+
-+logger = logging.getLogger('bitbake-layers')
-+
-+def plugin_init(plugins):
-+    return [
-+        ShowConfFilesPlugin(conf_type="machine"),
-+        ShowConfFilesPlugin(conf_type="distro"),
-+    ]
-+
-+class ShowConfFilesPlugin(LayerPlugin):
-+
-+    def __init__(self, conf_type):
-+        super().__init__()
-+        self.conf_type = conf_type
-+
-+    def register_commands(self, sp):
-+
-+        def do_show_conf_files(args):
-+            for layer_dir in self.bblayers:
-+                layer_name = self.get_layer_name(layer_dir)
-+
-+                if args.layer and args.layer != layer_name:
-+                    continue
-+
-+                for p in sorted(pathlib.Path(layer_dir).glob(f"conf/{self.conf_type}/*.conf")):
-+                    if args.bare:
-+                        logger.plain("%s" % (p.stem))
-+                    else:
-+                        logger.plain("%s (%s)" % (p.stem, layer_name))
-+
-+        do_show_conf_files.__doc__ = f"List the {self.conf_type}s available in the currently configured layers."
-+
-+        parser = self.add_command(sp, f"show-{self.conf_type}s", do_show_conf_files)
-+
-+        parser.add_argument('-b', '--bare', help='output just the names, not the source layer', action='store_true')
-+        parser.add_argument('-l', '--layer', help='Limit to specified layer', default="")
-diff --git a/meta/lib/bblayers/machines.py b/meta/lib/bblayers/machines.py
-deleted file mode 100644
-index 5fd970af0e..0000000000
---- a/meta/lib/bblayers/machines.py
-+++ /dev/null
-@@ -1,37 +0,0 @@
--#
--# Copyright OpenEmbedded Contributors
--#
--# SPDX-License-Identifier: GPL-2.0-only
--#
--
--import logging
--import pathlib
--
--from bblayers.common import LayerPlugin
--
--logger = logging.getLogger('bitbake-layers')
--
--def plugin_init(plugins):
--    return ShowMachinesPlugin()
--
--class ShowMachinesPlugin(LayerPlugin):
--    def do_show_machines(self, args):
--        """List the machines available in the currently configured layers."""
--
--        for layer_dir in self.bblayers:
--            layer_name = self.get_layer_name(layer_dir)
--
--            if args.layer and args.layer != layer_name:
--                continue
--
--            for p in sorted(pathlib.Path(layer_dir).glob("conf/machine/*.conf")):
--                if args.bare:
--                    logger.plain("%s" % (p.stem))
--                else:
--                    logger.plain("%s (%s)" % (p.stem, layer_name))
--
--
--    def register_commands(self, sp):
--        parser_show_machines = self.add_command(sp, "show-machines", self.do_show_machines)
--        parser_show_machines.add_argument('-b', '--bare', help='output just the machine names, not the source layer', action='store_true')
--        parser_show_machines.add_argument('-l', '--layer', help='Limit to machines in the specified layer')
+diff --git a/meta/conf/machine/include/riscv/qemuriscv.inc b/meta/conf/machine/include/riscv/qemuriscv.inc
+index 5b9ec6b026..279cb78c42 100644
+--- a/meta/conf/machine/include/riscv/qemuriscv.inc
++++ b/meta/conf/machine/include/riscv/qemuriscv.inc
+@@ -1,4 +1,5 @@
+ PREFERRED_PROVIDER_virtual/bootloader ?= "u-boot"
++PREFERRED_PROVIDER_virtual/sbi ?= "opensbi"
+ 
+ require conf/machine/include/qemu.inc
+ require conf/machine/include/riscv/tune-riscv.inc
 
----
-base-commit: 2351ed5c6d4cfc44f3501a3613f99a195bc13ebe
-change-id: 20261217-show-distros-cea4b7cf4205
+-- 
+2.56.1
 
