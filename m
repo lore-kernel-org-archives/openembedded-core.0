@@ -1,80 +1,183 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.725.1797525803330232590
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.765.1797525805187051308
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 08:43:24 -0800
+ Thu, 17 Dec 2026 08:43:26 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=VmWQzdR0;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: joaomarcos.costa@bootlin.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=yohWWjb9;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: joaomarcos.costa@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 297454E419DA;
-	Thu, 17 Dec 2026 16:43:21 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id C1E5F1A1B03;
+	Thu, 17 Dec 2026 16:43:23 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id F2CBE60439;
-	Thu, 17 Dec 2026 16:43:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 33027103C104C;
-	Thu, 17 Dec 2026 17:43:18 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 90D1C60439;
+	Thu, 17 Dec 2026 16:43:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 73740103C1ED9;
+	Thu, 17 Dec 2026 17:43:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797525800; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=UFj6A5/awcik6UciJswMFCwIcWa0O6JfFJA1X6hum2E=;
-	b=VmWQzdR0LHlrYhLTuChYJnIT5Qdg7ymmsYrESFlRCPlZDtw1RcmYX5g2RKybjyYMTptaVl
-	YId7AYrHsqGBcXxfEapGseVw/rt8Il2GDEnHiisjp221Ezj++H2zzmdQVLFGOt/tfo9kxX
-	9vMpCegrRJLfr5zEIX3otl6ay+pKBM2AhMhwTsbDtKGfCIS8cXc1oElGVpD7qJfnDA92Rs
-	3ti7/esI9OUVRXQRGtkufv/XKRFe2NCdmmAhn2gXZyqdfRDxhQ+Au27hhmA5VbnwgJ6r2i
-	WBVAHx6y0wkGNlQB1lIl06JALV6OMK0gIA1xhQ1elsd0b6gQ32jHy/FtODWmCg==
+	t=1797525803; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=MDhy/Q1ahTlnWuU7Q7xV5Wdv2knZLCZXfM6zgkcQeBU=;
+	b=yohWWjb9Sb+AM95iJqHIroiI2mVmaqQaMWC2dxdoj38GzKcql0YUETJGTgzZeJC4mKqlXN
+	7ZihnHVdHVVZiArtuOa0KTxTYYek0RbmGlwsjo0mi0KeFOeuRW9KLcQsTq9xAU8AfClD9y
+	LXYiPMgpk89fzrkGswew+gDRQiYFPU0HN0/F4wmq+dcFYhp3Clsmjk3rc9g3R/rjvk7hdt
+	F6CPvVY/nVkYe5hrIscfJNtwH30ZMabQx7FvvaRzxy/tVY85tEMeW72XWIWZvujiWgk1Af
+	1CmEk4cOsKVTE5hwJ2jJrLPI8iycqZg4Fn9g3v3LWgDZPWIKuWQxmm0KnZK7ww==
 From: =?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
 To: openembedded-core@lists.openembedded.org
 Cc: thomas.petazzoni@bootlin.com,
 	yoann.congal@smile.fr,
 	fabien.thomas@smile.fr,
 	=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
-Subject: [PATCH 0/3] busybox: fix multiple High scored CVEs
-Date: Thu, 17 Dec 2026 17:43:10 +0100
-Message-ID: <20261217164313.2858659-1-joaomarcos.costa@bootlin.com>
+Subject: [PATCH 1/3] busybox: fix CVE-2026-38752
+Date: Thu, 17 Dec 2026 17:43:11 +0100
+Message-ID: <20261217164313.2858659-2-joaomarcos.costa@bootlin.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261217164313.2858659-1-joaomarcos.costa@bootlin.com>
+References: <20261217164313.2858659-1-joaomarcos.costa@bootlin.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 X-Last-TLS-Session-Version: TLSv1.3
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 16:43:25 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253219
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 16:43:35 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253220
 
-Hello,
+A patch [1] to fix this vulnerability, marked as High [2], was submitted =
+to
+Busybox's mailing list, but not yet merged.
 
-These patches come from fixes available in Busybox's mailing list, that
-are not yet merged in master branch, hence the 'Upstream-Status: Submitte=
-d'.
+See 'Notes' section in Debian's Security Tracker [3].
 
-They are, however, referenced by Debian's Security tracker and NVD,
-e.g.:
+Backport the fix to busybox 1.38.0, and mark it as 'Submitted'.
 
-https://security-tracker.debian.org/tracker/CVE-2026-38752 (Notes)
-https://nvd.nist.gov/vuln/detail/cve-2026-38752 (References to Advisories=
-, Solutions, and Tools)
+[1] https://lists.busybox.net/pipermail/busybox/2026-June/092351.html
+[2] https://nvd.nist.gov/vuln/detail/cve-2026-38752
+[3] https://security-tracker.debian.org/tracker/CVE-2026-38752
 
-While someone else already sent a patch series to provide the same patche=
-s, I'm hoping to provide my own, including the references to Debian's Sec=
-urity tracker, for master, wrynose, blacksail, and scarthgap.
-
-Best regards,
-
-Jo=C3=A3o Marcos Costa (Schneider Electric) (3):
-  busybox: fix CVE-2026-38752
-  busybox: fix CVE-2026-38753
-  busybox: fix CVE-2026-38755
-
+Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.co=
+sta@bootlin.com>
+---
  .../busybox/busybox/CVE-2026-38752.patch      | 85 +++++++++++++++++++
- .../busybox/busybox/CVE-2026-38753.patch      | 56 ++++++++++++
- .../busybox/busybox/CVE-2026-38755.patch      | 72 ++++++++++++++++
- meta/recipes-core/busybox/busybox_1.38.0.bb   |  3 +
- 4 files changed, 216 insertions(+)
+ meta/recipes-core/busybox/busybox_1.38.0.bb   |  1 +
+ 2 files changed, 86 insertions(+)
  create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38752.patc=
 h
- create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38753.patc=
-h
- create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38755.patc=
-h
 
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-38752.patch b/met=
+a/recipes-core/busybox/busybox/CVE-2026-38752.patch
+new file mode 100644
+index 0000000000..a1f6d457a0
+--- /dev/null
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-38752.patch
+@@ -0,0 +1,85 @@
++From e06931d982c4e681fe4dac9da94f34f09c95e137 Mon Sep 17 00:00:00 2001
++From: =3D?UTF-8?q?Jo=3DC3=3DA3o=3D20Marcos=3D20Costa?=3D <joaomarcos.cos=
+ta@bootlin.com>
++Date: Tue, 1 Dec 2026 16:00:24 +0100
++Subject: [PATCH] awk: fix stack overflow in evaluate()
++MIME-Version: 1.0
++Content-Type: text/plain; charset=3DUTF-8
++Content-Transfer-Encoding: 8bit
++
++Recursive awk functions can keep re-entering evaluate() until the
++process stack is exhausted. Track active function-call depth and report =
+a
++normal awk error once the limit is reached instead of overflowing the
++stack.
++
++Signed-off-by: Sanghyun Park <sanghyun.park.cnu@gmail.com>
++
++CVE: CVE-2026-38752
++Upstream-Status: Submitted [https://lists.busybox.net/pipermail/busybox/=
+2026-June/092351.html]
++
++Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.c=
+osta@bootlin.com>
++---
++ editors/awk.c | 9 +++++++++
++ 1 file changed, 9 insertions(+)
++
++diff --git a/editors/awk.c b/editors/awk.c
++index a53b1933f..137e9d194 100644
++--- a/editors/awk.c
+++++ b/editors/awk.c
++@@ -591,6 +591,7 @@ struct globals2 {
++ 	smalluint exitcode;
++=20
++ 	unsigned evaluate__seed;
+++	unsigned evaluate__func_depth;
++ 	var *evaluate__fnargs;
++ 	regex_t evaluate__sreg;
++=20
++@@ -661,6 +662,7 @@ static const char EMSG_UNEXP_TOKEN[] ALIGN1 =3D "Une=
+xpected token";
++ static const char EMSG_DIV_BY_ZERO[] ALIGN1 =3D "Division by zero";
++ static const char EMSG_INV_FMT[] ALIGN1 =3D "Invalid format specifier";
++ static const char EMSG_TOO_FEW_ARGS[] ALIGN1 =3D "Too few arguments";
+++static const char EMSG_RECURSION[] ALIGN1 =3D "Recursion limit exceeded=
+";
++ static const char EMSG_NOT_ARRAY[] ALIGN1 =3D "Not an array";
++ static const char EMSG_POSSIBLE_ERROR[] ALIGN1 =3D "Possible syntax err=
+or";
++ static const char EMSG_UNDEF_FUNC[] ALIGN1 =3D "Call to undefined funct=
+ion";
++@@ -2899,6 +2901,7 @@ static var *evaluate(node *op, var *res)
++ #define fnargs (G.evaluate__fnargs)
++ /* seed is initialized to 1 */
++ #define seed   (G.evaluate__seed)
+++#define func_depth (G.evaluate__func_depth)
++ #define sreg   (G.evaluate__sreg)
++=20
++ 	var *tmpvars;
++@@ -3211,13 +3214,17 @@ static var *evaluate(node *op, var *res)
++ 			var *argvars, *sv_fnargs;
++ 			const char *sv_progname;
++ 			int nargs, i;
+++			enum { MAX_AWK_FUNC_DEPTH =3D 1000 };
++=20
++ 			debug_printf_eval("FUNC\n");
++=20
++ 			if (!op->r.f->defined)
++ 				syntax_error(EMSG_UNDEF_FUNC);
+++			if (func_depth >=3D MAX_AWK_FUNC_DEPTH)
+++				syntax_error(EMSG_RECURSION);
++=20
++ 			/* The body might be empty, still has to eval the args */
+++			func_depth++;
++ 			nargs =3D op->r.f->nargs;
++ 			argvars =3D nvalloc(nargs);
++ 			i =3D 0;
++@@ -3245,6 +3252,7 @@ static var *evaluate(node *op, var *res)
++=20
++ 			g_progname =3D sv_progname;
++ 			fnargs =3D sv_fnargs;
+++			func_depth--;
++=20
++ 			break;
++ 		}
++@@ -3600,6 +3608,7 @@ static var *evaluate(node *op, var *res)
++ 	return res;
++ #undef fnargs
++ #undef seed
+++#undef func_depth
++ #undef sreg
++ }
++=20
+diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-c=
+ore/busybox/busybox_1.38.0.bb
+index a7113adeeb..a4b36170e8 100644
+--- a/meta/recipes-core/busybox/busybox_1.38.0.bb
++++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
+@@ -63,6 +63,7 @@ SRC_URI =3D "https://busybox.net/downloads/busybox-${PV=
+}.tar.bz2;name=3Dtarball \
+            file://CVE-2026-136411.patch \
+            file://0001-testsuite-provide-good-reference-.zip-file.patch =
+\
+            file://unzip_good.zip;unpack=3D0 \
++           file://CVE-2026-38752.patch \
+            "
+ SRC_URI:append:libc-musl =3D " file://musl.cfg"
+ SRC_URI:append:x86-64 =3D " file://sha_accel.cfg"
 --=20
 2.55.0
 
