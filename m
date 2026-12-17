@@ -1,134 +1,167 @@
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2942.1797531075302883846
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3191.1797531879628704531
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 10:11:16 -0800
+ Thu, 17 Dec 2026 10:24:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@baylibre.com header.s=google header.b=XZ/5i+KU;
- spf=pass (domain: baylibre.com, ip: 209.85.128.180, mailfrom: ddrake@baylibre.com)
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b502b9b702so9524007b3.3
-        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 10:11:15 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=LSopcCSZ;
+ spf=pass (domain: smile.fr, ip: 209.85.128.41, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so9368195e9.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 10:24:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797531074; x=1798135874; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z1MFxTqUFzbVfPMsfS1lt36jwkSpI5iOaU3XiiiEI/M=;
-        b=XZ/5i+KUE9wib7e2Tqj/Ogu0FiMddBIW6ITI3GUk+Ks2WVCLE2WfLmc/TPCIEuhISV
-         lUC0Vb2kSjSywx2j0dkrqc5wb8m5ba7XJ+xL8vfQQPRMdoY85EK0SSR2HURiZ88gF0vZ
-         KhAkM8zl8gH3ATltjidVMRmj/atjLaTTk8F+UtYHQk1L1AeDTHvFIm9ruefIGUrzNszK
-         K72ZPMnCqIvKaPuTLxottVw61tuPDjSKQi/Uhl+oyf8xg1WtwLzPr3bu4nhwewOpIyAi
-         Z4L6iZAYOIJlfYyXeT3RbeUmq5w68zrIKHemVOV3QaEhWRSn6FxXsltZSGEp6JwRCtaO
-         t7WQ==
+        d=smile.fr; s=google2; t=1797531878; x=1798136678; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hcPXw3lNaY6FyNLjy/kPabLkjFbwYXLB00XtQeVTX1A=;
+        b=LSopcCSZapfO2S+95+slayZuSM8UARFxGCFNPLZXbaoQqzQ3eoN51F/sFvXtVyxnvo
+         mrQcpJrPK0cik8nIChYiVqtOO+t8V1012eesA8bcX+8sB964SNkufQsd8upRCSWaJBeX
+         rVYQ8MhCtOR0wHA4mhIeffM22ibUzo2/fsMtXXc+x1Orul1gDFx/jAaMdC7+YMmm0wuA
+         JU4W9+Zyj2TKNQnyaHzPFXvx6wXmtI+iYGmGnVNKmMUaIdAQ39thHI0b/FZYmtaN7tmh
+         jopcyIdrW5qsk+O9G+0s+/j33ZBEB6XW6EgO4yGz1j6ffisgse0lYIrzK+eEVQLzis6U
+         ZiSA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531074; x=1798135874;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z1MFxTqUFzbVfPMsfS1lt36jwkSpI5iOaU3XiiiEI/M=;
-        b=1ehs0+c/onLerzvzsfMXduCvfyLWCk8Q1F2+G2b4+3utdm44JQwmwFtea76Gj2DVTf
-         nnbjcUqGWd4f3LHhZL4NsW5t7nEBNb9LWvuzOheShO9kVWGcWrf5sVp+K8zz5LGWo+xX
-         dDo3WsHeavKqilnRvt0PX0JT4i1rqX+BVXTe16UDOn9e/Nsv4rrdXPqNvhnYeL2AHg15
-         7vbtZeZoSTh5riExsz3TevoJQFhChegRImyJgsl2OrKCFItl56k1Zb/6Pq4rfYlKCln2
-         hxpTidhcBSb70PfTG9b/grWO0wHgq+m1+IQnAu/bdC+at8kX/oEKZoS4bgVbpGOCvoWU
-         WCyQ==
-X-Gm-Message-State: AB4q+uHGawDQc1HJ6yJkmo4mQY0RHgNA78zDC/xu3OwIj+7AYbdQ2ezc
-	/DtBXjpjCShMiI7CEG3CxnSd6k1BoqLuI1YAkwjI+z3Jo066KtGsjcc65vyNcQGseHokd52qYnu
-	GtBzevlM=
-X-Gm-Gg: AZFdTZdBJj0nBTQpy3x5iNTrreSzdPeRenmbZSWXpEKXiY5jzzIjDdFX05hldjD+LC/
-	3YgtlOP37c4NSLn88TJ0hfyMENeotGbxPwLgw1Yo5J4nyVPiK/pBrunGDRkvBgrZgZzVO8dwt4v
-	TgIP+f/MPmffF2/EXzszvhgIfG42OxazdU2AwKVxbHQ1yec/Mgf46E2iE4Psh7fQ1DBW5lioRYv
-	xXPvREh1Tz9szgy9G6DsIb3NUm9r9Vu3M21d+iylaEbVwgkBya7TbRKuOz5ylKo4gVQmLl834FA
-	xqBGoc3G+NY91bPVRv2nnxW/xkydpTPiSJu/7zDknma/9auJWViGiTwtX67MFHJ/7ZcB23BwdJD
-	Ne1NqyEC8zq2hFjqtGn2+oLpHy9SDIwhPQZBENK86Sd3IJIpP9u8W647k16ojDRXGgCEj8OwQbf
-	6h1IZBwRtRzj0wd2H8hN6GsbMWR3sHp8QwtVRvk9YV2SOK5MKBi/VHGdXlE2oOKDnlY9XyTrcri
-	LkwS2RLUYQypCI0X6vY10eHAwpCsfiISMgTy8r6yJ+11Ko4n6GdhhVXElrhG9N21R36g/qAWdt8
-	fJQB5VbnPNmZdH3KQbDxgC3ynRUo3Qczddjo1nUJVWJJ/g==
-X-Received: by 2002:a05:690e:1907:b0:679:ba40:efab with SMTP id 956f58d0204a3-680bd48cdbemr805884d50.29.1797531074263;
-        Thu, 17 Dec 2026 10:11:14 -0800 (PST)
-Return-Path: <ddrake@baylibre.com>
-Received: from numbers ([2001:1308:2722:d00:60dc:54f3:7967:2ee2])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680953aa515sm3570107d50.17.2026.12.17.10.11.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:11:13 -0800 (PST)
-From: Daniel Drake <ddrake@baylibre.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>,
-	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
-	Daniel Drake <ddrake@baylibre.com>
-Subject: [PATCH v2] mesa: add torx PACKAGECONFIG
-Date: Thu, 17 Dec 2026 14:10:45 -0400
-Message-ID: <20261217181045.143621-1-ddrake@baylibre.com>
-X-Mailer: git-send-email 2.56.1
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1797531878; x=1798136678;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hcPXw3lNaY6FyNLjy/kPabLkjFbwYXLB00XtQeVTX1A=;
+        b=Yh+ODu+oi+PAmK8snz3NbO+rPpc27L0YrIegUFqvvu+fy77Jj360LRGE5lw/Ic5pCU
+         V6BcsFrqn3AuqEH8iyXjFZ6ziBqRzJcW5P4gOAQLrfrAjdGfRZnKGbmyjOb55IYYG5Y8
+         aUHSKWd4iZqf/CikCDh0e6ZitdHFQN19gO0fSMiv+WL8KnbSazlh2I+rgbOIS0nn5FTc
+         qqcj00yZfwDsc8aDuDQekOEC58yVskRGUVZCsO0Euudv2HzWylnjT9W8BQcsKm/o1ZBX
+         oQdLcxYRpbJ//rPp3a3T/sMpkQGAxN3agIXtFGKEEjV9ZnTrFgI6bkgardy3jtBbsEBd
+         X9JQ==
+X-Forwarded-Encrypted: i=1; AL+hErG2WQtk965xJGOiMgEcI4oEIUWG6nFQKSwaH6M68rFqBr71DFSpPa7RdMm+wsUuHre2lr70ABzmhXr2I3WBlbZ56w==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGPNUsJ54rqFojafwK/eKTPIFAM871xyRG4zyH3DLpJroBpDEYX
+	aFeCkUn8ODRTeAWGQ7jD7gmu+Wr5ERaCTEIxgOohApO6m2naVIkOQQHqqEeWnp34VTo=
+X-Gm-Gg: AZFdTZegxuIl7IUKN1h36+uTu0piDWiP/AgPE1DAicuYiD+YRQAYrL1S0DwjIAjXmgJ
+	VteJK8H61+r5iooAY2arLBIHQyamiV8ZzHjxE/qzeJusrnLw00N8uYTUFKtWDFaUOrmVFaBS0Ee
+	WqvdzsbJj7a26tUOQAd6mblsIOEzeQClYp3DyVknXIpPqKSkEwFjwddMp6w3Q1bgCD6yxSo7MxM
+	m99vJLryhajrMea0k9QcKn43wycaGpxrQ9VJ8MY13WPZL1VUst1CSbc6oLJPMYyMihpZH6XyrLa
+	ZgLYdyXhJdPuxg1L+GLvgVl3Fs3Cx0xT/rV7ya0ab0NMAZ4NkC818nntuCer2Waztn8SSvFD/0e
+	OH3Vu9ngaM8djbinQxPqW1tciWou+nHDNyUzWYY8mcJmqtmT2/9mU8/KwLYwWxHLMRYjD+KpBk8
+	d+5wqOFJpZB0thV/k6tGjtRiUkXvpFzmDg1sR3q6tGdQkVdHP7YB7vZVVk08yOkjThLkGxP9yHp
+	QBnDRTcFhQheSTmEg6Uu6G/L7gc6SnYT7CXUyzsfeYQxeWYd98L6lNi2J62CirCzPAhjc96nXi6
+	h3pw4JAgBqats+NJAaGlkUBJym1z0jfhMdQvDQai1JULTnBPzrFS6I+k4+dhLoe9/JG/M1dY123
+	aWAyrace7vCMVD3nmkqMQBLXNKToRbkPRZ1ELUg==
+X-Received: by 2002:a05:600c:a41:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bd9e11be54mr48546105e9.13.1797531877880;
+        Thu, 17 Dec 2026 10:24:37 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2898sm224656855e9.12.2026.12.17.10.24.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 10:24:36 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 19:24:36 +0100
+Message-Id: <DNN7VC3OC5LC.1VE8PH83ZJTV8@smile.fr>
+Subject: Re: [OE-core] [scarthgap][PATCH 0/3] busybox: fix multiple High
+ scored CVEs
+From: "Yoann Congal" <yoann.congal@smile.fr>
+Cc: <thomas.petazzoni@bootlin.com>
+To: "Joao Marcos Costa" <joaomarcos.costa@bootlin.com>,
+ <fabien.thomas@smile.fr>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261201155656.839273-1-joaomarcos.costa@bootlin.com>
+ <DNMWF51EWOW4.1GEH6FW22YVI8@smile.fr>
+ <3b688fef-e8e3-4277-b966-55fea673833a@bootlin.com>
+ <DNMYNNFSCGQY.2PHZSKPYRH09H@smile.fr>
+ <3f57832e-0c78-428f-9c21-5125a9f13e5d@bootlin.com>
+In-Reply-To: <3f57832e-0c78-428f-9c21-5125a9f13e5d@bootlin.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 18:11:25 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253230
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 18:24:46 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253231
 
-Add a PACKAGECONFIG option for torx, Mesa's ExecuTorch backend that runs
-supported PyTorch ML models on NPU drivers. This requires executorch which
-is provided by meta-python-ai.
-
-Two packages are created:
-1. libtorx - this is the ExecuTorch backend used by apps to run
-   precompiled models.
-2. python3-torx - this contains the tools needed to export models for
-   Torx, usually done on a powerful host rather than on an embedded
-   device. It requires some components that are not currently packaged in
-   Yocto such as torchao.
-
-Signed-off-by: Daniel Drake <ddrake@baylibre.com>
----
-
-Notes:
-    v2:
-    - Only add the python3-torx runtime dependencies when torx is enabled.
-      mesa-tools-native also includes mesa.inc, and the unconditional
-      RDEPENDS created a dependency loop with mesa when libclc is enabled
-      (reported by Mathieu on the autobuilder).
-
- meta/recipes-graphics/mesa/mesa.inc | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/meta/recipes-graphics/mesa/mesa.inc b/meta/recipes-graphics/mesa/mesa.inc
-index ebdfd0470d..2625adddf0 100644
---- a/meta/recipes-graphics/mesa/mesa.inc
-+++ b/meta/recipes-graphics/mesa/mesa.inc
-@@ -236,6 +236,9 @@ PACKAGECONFIG[video-codecs] = "-Dvideo-codecs=${VIDEO_CODECS}, -Dvideo-codecs=''
- 
- PACKAGECONFIG[teflon] = "-Dteflon=true, -Dteflon=false"
- 
-+# ExecuTorch backend for NPU drivers, provided by meta-python-ai.
-+PACKAGECONFIG[torx] = "-Dtorx=true, -Dtorx=false, executorch"
+On Thu Dec 17, 2026 at 1:23 PM CET, Joao Marcos Costa wrote:
+> Hello,
+>
+> On 12/17/26 12:11 PM, Yoann Congal wrote:
+>> On Thu Dec 17, 2026 at 10:41 AM CET, Joao Marcos Costa wrote:
+>>> Hello, Fabien
+>>>
+>>> On 12/17/26 10:26 AM, Fabien Thomas via openembedded-core wrote:
+>>>> On Tue Dec 1, 2026 at 4:56 PM CET, Joao Marcos Costa via openembedded-=
+core wrote:
+>>>>> Hello,
+>>>>>
+>>>>> These patches come from fixes available in Busybox's mailing list, th=
+at
+>>>>> are not yet merged in master branch, hence the 'Upstream-Status: Pend=
+ing'.
+>>>>>
+>>>>> They are, however, referenced by Debian's Security tracker and NVD,
+>>>>> e.g.:
+>>>>>
+>>>>> https://security-tracker.debian.org/tracker/CVE-2026-38752 (Notes)
+>>>>> https://nvd.nist.gov/vuln/detail/cve-2026-38752 (References to Adviso=
+ries, Solutions, and Tools)
+>>>>>
+>>>>> Best regards,
+>>>>>
+>>>>> Jo=C3=A3o Marcos Costa (Schneider Electric) (3):
+>>>>>     busybox: fix CVE-2026-38752
+>>>>>     busybox: fix CVE-2026-38753
+>>>>>     busybox: fix CVE-2026-38753
+>>>>>
+>>>>>    .../busybox/busybox/CVE-2026-38752.patch      | 85 +++++++++++++++=
+++++
+>>>>>    .../busybox/busybox/CVE-2026-38753.patch      | 57 +++++++++++++
+>>>>>    .../busybox/busybox/CVE-2026-38755.patch      | 72 +++++++++++++++=
 +
- # llvmpipe is slow if compiled with -fomit-frame-pointer (e.g. -O2)
- FULL_OPTIMIZATION:append = " -fno-omit-frame-pointer"
- 
-@@ -255,6 +258,7 @@ RPROVIDES:libgles2-mesa += "libgles3-mesa"
- RPROVIDES:libgles2-mesa-dev += "libgles3-mesa-dev"
- 
- RDEPENDS:libopencl-mesa += "${@bb.utils.contains('PACKAGECONFIG', 'opencl', 'mesa-libclc', '', d)}"
-+RDEPENDS:python3-torx += "${@bb.utils.contains('PACKAGECONFIG', 'torx', 'libtorx python3-ctypes', '', d)}"
- 
- PACKAGES =+ "libegl-mesa libegl-mesa-dev \
-              libgallium \
-@@ -266,6 +270,7 @@ PACKAGES =+ "libegl-mesa libegl-mesa-dev \
-              libgles2-mesa libgles2-mesa-dev \
-              libopencl-mesa \
-              libteflon \
-+             libtorx python3-torx \
-              mesa-megadriver mesa-vulkan-drivers \
-              mesa-tools \
-             "
-@@ -359,6 +364,8 @@ FILES:libglapi-dev = "${libdir}/libglapi.*"
- FILES:libgles1-mesa-dev = "${libdir}/libGLESv1*.* ${includedir}/GLES ${libdir}/pkgconfig/glesv1*.pc"
- FILES:libgles2-mesa-dev = "${libdir}/libGLESv2.* ${includedir}/GLES2 ${includedir}/GLES3 ${libdir}/pkgconfig/glesv2.pc"
- FILES:libteflon = "${libdir}/libteflon.so"
-+FILES:libtorx = "${libdir}/libtorx.so"
-+FILES:python3-torx = "${PYTHON_SITEPACKAGES_DIR}/torx"
- # catch all to get all the tools and data
- FILES:${PN}-tools = "${bindir} ${datadir}"
- ALLOW_EMPTY:${PN}-tools = True
--- 
-2.56.1
+>>>>>    meta/recipes-core/busybox/busybox_1.36.1.bb   |  3 +
+>>>>>    4 files changed, 217 insertions(+)
+>>>>>    create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-3875=
+2.patch
+>>>>>    create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-3875=
+3.patch
+>>>>>    create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-3875=
+5.patch
+>>>>
+>>>> Hi Jo=C3=A3o,
+>>>>
+>>>> Thanks for the series, and for the link to the Debian security tracker=
+.
+>>>>
+>>>> This may answers the question Paul raised when Darsh sent these fixes =
+for
+>>>> master [1]. Could you join that discussion by replying there, with a l=
+ink to
+>>>> this Debian security tracker, so the master patches can move forward t=
+oo?
+>>>
+>>> Done.
+>>>
+>>>>>> Once that is settled, these fixes will need to go through the newer =
+branches
+>>>> first. They have to be sent to Blacksail. They also have to be resent =
+to
+>>>> wrynose, because Yoann dropped them there [2].
+>>>
+>>> I can (re)send them for scarthgap, and send a series for blacksail.
+>>> Regarding master and wrynose, I presume Darsh will take care of that.
+>>=20
+>> Hello,
+>>=20
+>> I would suggest that you follow these series closely and follow-up if
+>> you don't see activity. Given the end-of-year period, there is a
+>> non-small chance that this will be forgotten.
+>>=20
+>> Regards,
+>
+> I will do my best to send as much as I can until tomorrow, as speaking=20
+
+Thanks! Submitted (with URLs) and cross-reference from Debian Security
+Team is most likely the best we can do given the current maintenance
+state of busybox. We can work with this.
+
+> for myself I will be OOO until the end of January :)
+
+Have a great holiday :)
+
+Regards,
+--=20
+Yoann Congal
+Smile ECS
 
