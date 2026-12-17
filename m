@@ -1,107 +1,106 @@
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18988.1797508785786231694
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18991.1797508795462281815
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 03:59:46 -0800
+ Thu, 17 Dec 2026 03:59:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=BTPu/Y84;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.51, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ebf0a48c3aso362369f8f.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 03:59:45 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Tc1y5xQz;
+ spf=pass (domain: gmail.com, ip: 209.85.215.173, mailfrom: otavio.salvador@gmail.com)
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso605846a12.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 03:59:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797508795; cv=none;
+        d=google.com; s=arc-20260327;
+        b=INlypuYEBMqYtdExfc9XXjllrJxIPhhbGzgJk/QXbf8g6p+hX8wM3jzxkA61wJ6UzK
+         17rwQ1InEZixBfFMUCJARmcXlt1Wi3ZAQZElqwYAes5vVY36RGx4Hsw+HbVGIDgW3p11
+         /N8TOlERIgpqoPMeFXDW13Dwz7damMZD+fUftR+zhZaV/S7y2tbsabLSSb6NoCGO+fbM
+         mhXBxdnUeXG85HGn1KzfDD0V2ouJpYAGMqOsPVqXLXROIkc3s1kENTUgYLJQ/BOQAjzt
+         j4n1TSQPwFW8oWO5D60cX6EPub/HlZ6qX/3fhjHjMSyGrqAqXq9ewBwW1BX72mj2tdK4
+         9uIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ERzUfQSWd7YuZEKoL+fIPxAWVHrJDVP6z2SI7UMZcNc=;
+        fh=FULpOKCtHLXtAbV2pKAHNN2gb99nmelTs0AOdW8z0+0=;
+        b=q4ni52Da2F7M0bnzWGgU5VPm6GdSYTJeoNomVR8oUQOTGj86MMAILCo/UQjE206yAx
+         D0fgzlc/mm1AOV57w7zwiLbwwzyuSzoZf1JEcZ1t3gpC2Sq0yD9PR2s9SgCzNLfIa+ir
+         Rj+HyVWNXyRxmd+JpfYzc/Ks0HU5v4CzBvhXV7Y0TtJK2nv6nBl032BRo42rA861wd00
+         M+snAan+GD6LXfwOGnBkExIZHJN47jxgFxxJ6Ico0ENF1ccG7bb/bxCtYm6Po3cZ6Ul3
+         souRNXh9mzzDgTXMjNZnJC29Bl3tzp49z4RtVV4eZIlKsOiKK7gWei/ienlwq1G/QBa5
+         7Q6Q==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797508783; x=1798113583; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1qhkYsN6cQU1xEz03lmFcfY/ixc2V/s9fBCCR46GwVk=;
-        b=BTPu/Y84jIjrTcXrGLK0NcZT2aa8Uqwf0r7UC5OesEt1SndCvAZEDAkTT6U7/PVq0u
-         zTjbn9slL9vcswdOse3SbvfYzBBp2rP0b/10WEO4DjSaBzc7McHSVX/ioodNKYgnOQ1l
-         8QZ0bX5efTfJSF/F1WZjrzROLDXksj1J3vU5U=
+        d=gmail.com; s=20260707; t=1797508795; x=1798113595; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ERzUfQSWd7YuZEKoL+fIPxAWVHrJDVP6z2SI7UMZcNc=;
+        b=Tc1y5xQzRPo7qwExhtCUajNaQjqiR4xvh0cj95/zW2cpsD4FoIcipIiKXB947NZ2Z4
+         L1ab4ieCmrojHebiPHptzqMKu/3BNtl57/VZOh7B4h33L/szIW52o8q4o1nwmnkcs4Uf
+         6ed1MrdkwM/0s+jddwXn/qZM3/ZZKqTYFDw4up6+XqWe+CTHLqilJBU2pj3XiwXxXJ6o
+         dgp80F1th94KzFEI4EkV8w9JAXsojpmFW28XnkNhOWo9j26RG0+mdmYS8AcHe1/9LWnI
+         XJq9T/Xl4lMmhE2dkwa6hE/+D6Q851fsGchABMYbJxYRtTVCLQmjWmDdAZ4WaYJtQ+kG
+         PmgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508783; x=1798113583;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1qhkYsN6cQU1xEz03lmFcfY/ixc2V/s9fBCCR46GwVk=;
-        b=Y8OTg3w8I+ugHLne1HIfd4JofqLbLr2y+8Pv6ZDRXV51SqQ2GPhvdfq3Zgy3WJcKAg
-         aU6XFPZwjIol8POOzGdTO/eTt77uWGyV1zKHfY87yRF2tZaPnRv603QTDQ2xuM2eD4fK
-         zGLiCIeV8QkdT1D+3zcokd+8LsgfYSBZHz9OSumdMQ6ehOiMukj1N56g1BJbwY+SJPv+
-         70XEr1NWB2rRjOifhie6AycHRLNzs+rI3wfgf3FTY9BHAy3A5e3HjrLPS+vaLysbmNf+
-         2ZQODZTeMKwvGkOHVuoyVALK7hGR5xpXWH1QACQbTzafRVhxw5YkqhhY7dNUF2RUX0k+
-         f4pg==
-X-Gm-Message-State: AB4q+uFNnuwaKGPl2GRBMlxMCKlZH9wyXaZ9a4eKBSEvN/nPvx/ps/b6
-	F3FhWo7Sao3ziNFNF9iGdh2uVCuNccadrC2M387IXtZ7o5wT4TUfJi3P+SdqbttbCX2q+sLXb7T
-	nBi/x3B0=
-X-Gm-Gg: AZFdTZfDI/j2mTgMQn23uPDvZjXR4mSfvx0jXgvzaMKkSV118hhyDZpcTkCSJIjn+Pf
-	QSjBGNQB1Vzaif7nppVLhVsVIODJaeIWuQcMDDjDTBmydVb/dUaI/sMruoAEAwLMPDpUwjvST/e
-	0aG3ICCTwWTQ0VMJzNDiLmfLwX4iwfS9TgHp2C2a7noHaQqB400mEl+r1c9GKn4i0q9BHUfytgm
-	7WfMa10BIexeHGcESdfducsoaiPphn1863dyPbxGPvyJxzfH48o8S3yJX05BDONo5RljlZX0iEa
-	TSB85ivCgiXT/553TRfgx6kK459U5Lh/RLwWeJ3pSA+uPZm/rJdajO6pnEx1l0t3cMigID+nj79
-	1bDVYbh36607+BPn2jzJr9PcS5W4GmyXCwHdNtrZQFF9NsZ1WSpZQzaWrrPNmiUYcK8SEla+pf4
-	43IOdTaMhYHME8lPY78o4tRUUvD7gQ2NPHWByDDWjlOeBCjjy8O8x7P1ZaAK8TxAgxJ4m874jgx
-	HCP6+hDtNUTWaU9NvyA9rITnKP9MgMiWpBKWlL2RZPbfCkjLoS5HDzUG6/iAZw8ERHimFXNH2xQ
-	LVBWSwBI15WHO0MWRI4ERI0F6QqvSE21s/wiMcAWBynbnHZH49ZaUxlgeXuCp6mmZv9jJ+t5854
-	=
-X-Received: by 2002:a05:6000:2482:b0:4ec:a50f:faf6 with SMTP id ffacd0b85a97d-4eca50ffdddmr951365f8f.6.1797508782764;
-        Thu, 17 Dec 2026 03:59:42 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:b9ee:f:cd3c:50fc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm11601496f8f.43.2026.12.17.03.59.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:59:41 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: openembedded-core@lists.openembedded.org
-Cc: Bruce Ashfield <bruce.ashfield@gmail.com>
-Subject: [PATCH] kernel-devsrc: Use boolean types for KERNELDEV_VERSIONED_PACKAGE
-Date: Thu, 17 Dec 2026 11:59:40 +0000
-Message-ID: <20261217115940.1941192-1-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
+        d=1e100.net; s=20260707; t=1797508795; x=1798113595;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ERzUfQSWd7YuZEKoL+fIPxAWVHrJDVP6z2SI7UMZcNc=;
+        b=TtMvgNFd1fQz9QqQGORiuk3r2X3vE+vw6zteXtv7opu5qTVF7Bk6bE+VteAJRTDWA4
+         QGvStZ4/+t/PSe8JcBk4Ymo6Pfcxo/WjvVe4qP5A4I3LvoqXuwItQKmmz5uTYFlvAuDh
+         JYzxkwMyqU1DItX7MEhehNcALuAcFZBdeOH5uLivnbeaBk/qI9mhWWRozTd60vLfvTyS
+         DIRTsuOsRxhg+QqL+mQK5R+eQD9UHqTdhTPWTNjX3UylpjR1c6HOJj2baMAyRtwN5I4o
+         lx4rtae/gvUcXPUa39pG7fHfuM5Ci4wemhzC71xgniltsdHIqUJN6mQ3JduWm29Q1z5w
+         VlcA==
+X-Gm-Message-State: AB4q+uFsCleUKvgTZY9ZAIzYMuUHkEzbWOfqbj77qLCJYDP7XCUiaB4p
+	/VWtFasobdSaujqUThgGhFkAB2e83YYkgM67aBN6MDEOBvgQ8C4wqo20c/OpT5Lb/JxuxXd/yVl
+	KjUT8iugbhwo6b6pOB0zXTs/7nmM7IZ0=
+X-Gm-Gg: AZFdTZcCktOzToaEh2FncWK3GeO1bdaGvPkOLjTN3VrqwNLLGta8wtG/Ak9LGldi4yk
+	qGCkAlcUKvCLrcQBs6bfTnZGSbC3ufWhB5kQX2ob075U7/aMhIiGEAseW12KJy3Thf4EbgwD/G7
+	XT3TfAA14teumFjarOjc1KgVvvE4aGnwoCW1oBREk1pAXeHy0g5seBLKiE92dqBZ64/saP2xLVI
+	fSUhqycNerjNUjcAtvUGRB5z9GYM9xnNVi97byjo2zK8lapyuXUdxNiUniVHOV8vrr3bFzhMqMC
+	WeRG0es1i7k1MC1vFkNl975VWSr8+vQDe+gWzxLN0sqTg2t573ED9whwiAsS2BHoOJAonvC19j1
+	SERLj0eEYT+Oq5Ge6JQIPYq86t5bmlmoC+jxyDFEPvp9XDYgrfzLo0U2H7IZVTtCyAMdvlW3Ssk
+	K/PTsBBjNPH+7kzitPwtUp9w0WII5Irihw6hyy+Fa01qTEnUfPyaKE0wNd3ZNYwd9XzQiz5aNpw
+	0LmtN9zU/lL23agyEwgXzsnQATexlBtJUKUJP/eNxtEUchckPD38ea5+wp0lQJNgEzkAfUqFN+2
+	iK0Q1yzf
+X-Received: by 2002:a05:6a20:431b:b0:423:5c29:1aa1 with SMTP id
+ adf61e73a8af0-429e9a9d825mr1359577637.35.1797508794597; Thu, 17 Dec 2026
+ 03:59:54 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261211134502.864968-1-otavio@ossystems.tech> <D2806897-84E3-41AC-9E4B-7F37C5FF935F@arm.com>
+In-Reply-To: <D2806897-84E3-41AC-9E4B-7F37C5FF935F@arm.com>
+From: Otavio Salvador <otavio.salvador@gmail.com>
+Date: Thu, 17 Dec 2026 08:59:43 -0300
+X-Gm-Features: Aa3M54qS7tdgmNnrnk6t6iXCcEGYG0kMo01h4QpOvod22CCs1UKuUBIUtaH9AMw
+Message-ID: <CAP9ODKr=brBaJRZRf8E512+Cgmd5ZTCtuD0bfytZiK_+vmwtQg@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH] gcc: Make the arm parsecpu.awk output
+ independent of the host awk
+To: Ross Burton <Ross.Burton@arm.com>
+Cc: "openembedded-core@lists.openembedded.org" <openembedded-core@lists.openembedded.org>, Khem Raj <raj.khem@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 11:59:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253188
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 12:00:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253189
 
-Use the new boolean types for the newly added KERNELDEV_VERSIONED_PACKAGE
-variable.
+Em qui., 17 de dez. de 2026 =C3=A0s 08:57, Ross Burton
+<Ross.Burton@arm.com> escreveu:
+>
+> On 11 Dec 2026, at 13:45, Otavio Salvador via openembedded-core <otavio.s=
+alvador=3Dgmail.com@lists.openembedded.org> wrote:
+> >
+> > +Upstream-Status: Pending
+>
+> This should be submitted upstream, right?  Any reason why this hasn=E2=80=
+=99t happened?
 
-Cc: Bruce Ashfield <bruce.ashfield@gmail.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
----
- meta/recipes-kernel/linux/kernel-devsrc.bb | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Yes, it should. I have not prepared the patch for upstream because I
+wanted it to be reviewed first and to see if there are any
+improvements we could make here. If it's all good, I can then prepare
+to submit it.
 
-diff --git a/meta/recipes-kernel/linux/kernel-devsrc.bb b/meta/recipes-kernel/linux/kernel-devsrc.bb
-index f1d64924450..e87f62423f7 100644
---- a/meta/recipes-kernel/linux/kernel-devsrc.bb
-+++ b/meta/recipes-kernel/linux/kernel-devsrc.bb
-@@ -66,13 +66,13 @@ KERNELDEV_SOURCE_SPINE ?= "block certs crypto fs include init io_uring ipc kerne
- 
- KERNEL_BUILD_ROOT = "${nonarch_base_libdir}/modules/"
- 
--# Set to "1" to package the tree as kernel-devsrc-<kernel version>, so the
-+# Set to True to package the tree as kernel-devsrc-<kernel version>, so the
- # trees of two kernel versions can be installed side by side. kernel-devsrc
- # then only holds the /usr/src/kernel link and depends on the version it
- # points at, like the kernel's own kernel-image/kernel-modules packages.
- # Installing or upgrading kernel-devsrc moves the link to that version, and
- # anything that looks for kernel-devsrc by name still finds it.
--KERNELDEV_VERSIONED_PACKAGE ?= ""
-+KERNELDEV_VERSIONED_PACKAGE ?= False
- 
- # The 'build' level: what is needed to build out of tree modules against the
- # kernel ('make scripts prepare' on target), and what kernel-devsrc has
-@@ -590,12 +590,12 @@ FILES:${PN} = "${KERNEL_BUILD_ROOT} ${KERNEL_SRC_PATH} /usr/src/kernel-source-*.
- 
- # The versioned tree (KERNELDEV_VERSIONED_PACKAGE). It is ahead of ${PN} in
- # PACKAGES, so it takes everything but the /usr/src/kernel link.
--PACKAGES =+ "${@'${PN}-tree' if d.getVar('KERNELDEV_VERSIONED_PACKAGE') == '1' else ''}"
-+PACKAGES =+ "${@'${PN}-tree' if d.getBool('KERNELDEV_VERSIONED_PACKAGE') else ''}"
- PKG:${PN}-tree = "${PN}-${@legitimize_package_name(d.getVar('KERNEL_VERSION') or '')}"
- FILES:${PN}-tree = "${KERNEL_BUILD_ROOT} /usr/src/kernel-source-*.tar.bz2"
- RDEPENDS:${PN}-tree = "${@bb.utils.contains('PACKAGECONFIG', 'build', '${KERNELDEV_BUILD_RDEPENDS}', '', d)}"
- SKIP_FILEDEPS:${PN}-tree = "${SKIP_FILEDEPS:${PN}}"
--RDEPENDS:${PN} += "${@'${PN}-tree (= ${EXTENDPKGV})' if d.getVar('KERNELDEV_VERSIONED_PACKAGE') == '1' else ''}"
-+RDEPENDS:${PN} += "${@'${PN}-tree (= ${EXTENDPKGV})' if d.getBool('KERNELDEV_VERSIONED_PACKAGE') else ''}"
- 
- # Added to RDEPENDS:${PN} by the 'build' PACKAGECONFIG
- KERNELDEV_BUILD_RDEPENDS = "bc python3-core flex bison ${TCLIBC}-utils gawk"
+--=20
+Otavio Salvador
++55 53 9981-7854
