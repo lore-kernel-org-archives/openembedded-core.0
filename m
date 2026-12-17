@@ -1,100 +1,70 @@
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17021.1797500213314749516
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17283.1797500429484999580
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 01:36:54 -0800
+ Thu, 17 Dec 2026 01:40:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=p6MdqvAn;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: joaomarcos.costa@bootlin.com)
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=landU4Am;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 7E358C072A0;
-	Thu, 17 Dec 2026 09:37:07 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 4F1A1C072A3
+	for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 09:40:45 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 03A4E604ED;
-	Thu, 17 Dec 2026 09:36:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 34E55103C1C52;
-	Thu, 17 Dec 2026 10:36:46 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CAEFC604ED;
+	Thu, 17 Dec 2026 09:40:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B8CE9103C1D1F;
+	Thu, 17 Dec 2026 10:40:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797500209; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=xp7jgTGmBdeZ7EMMCUINUw0ktY1H0I6HTdnNOeAt5Os=;
-	b=p6MdqvAnQjMy510/m+yHJcXlLpdnkqL4yw/AO4/3BR8dOJWlBgUwH5vkxQPmnCn/v/S3cQ
-	gBgABzvwXz8Bgrq30HF2dns5y/QRNJZxNC+przpPyInkzFsQkg8wc59Qyq5mR9ojBqzqdD
-	WMslSMlKZiAwxrH3PJNf+mYZXqe+avfz+tOrZ3hXguvNWSTHfRNbQHnMkqYXdFgLwU749i
-	h/eFFyr3ghabvJhzYZVJ1FDZ1f1EAVQ/88TB6CtahDdGtj4fjYTdY+AgvbeObRYID/8ik/
-	/XEH+kNjrWMO+aTMeNNuU3j/o2zX+K7IRUjULKBDzkFJKBrlviwflC0GfdlVlw==
-Message-ID: <0ffc285a-d0c2-41d7-a10a-60387d8af45b@bootlin.com>
-Date: Thu, 17 Dec 2026 10:36:46 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [OE-core][master][PATCH 1/3] busybox: fix CVE-2026-38752
-To: Paul Barker <paul@pbarker.dev>,
- "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)"
- <dkelaiya@cisco.com>, openembedded-core@lists.openembedded.org
-References: <20261105073452.890881-1-dkelaiya@cisco.com>
- <DMXEDBPVHWXK.3PLBST96AJJVE@pbarker.dev>
-Content-Language: en-US, fr
-Cc: Fabien Thomas <fabien.thomas@smile.fr>
-From: Joao Marcos Costa <joaomarcos.costa@bootlin.com>
-Organization: Bootlin
-In-Reply-To: <DMXEDBPVHWXK.3PLBST96AJJVE@pbarker.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-Last-TLS-Session-Version: TLSv1.3
+	t=1797500427; h=from:subject:date:message-id:to:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=HXC8pZCImkTIDz62osaJBTIFFVM7+EFWJTrh9mly5NY=;
+	b=landU4Amx0pvCFvlaorislZa19b4EafLJZ14qLxatAbN4sfqU0Cq55pYcTZ+Q+ERAI9Da6
+	+98dnCEskzTywAhB8uDMchQBOUnzDK7sLZ9eAetsjpt7DPamC/8GB6QKA7e5ePEny8DgeN
+	ylxbJ+YBXhr1olhD/nsIjxUaFMdStRyKmgRAXJYE9T+kpoproXK+T8FDDH1tan0nUSuC27
+	B5s8umihRQTc9nQ2RbWMDn0Uw9Q/HCdio8TIGZS/xf7Gj1JQF9bD3g7eMysMyK0r5W3xpf
+	RGBQPH5tuq/2dIVpdnv35JSyOCVL24dY0oh9yesJAx63F3qZ+uxyEApt4waBbw==
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 10:40:25 +0100
+Message-Id: <DNMWPZWFNDFY.173K2C5CO3SBR@bootlin.com>
+Subject: Re: [OE-core] [PATCH] uki.bbclass: support automatic device tree
+ selection
+From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+To: <cs@sc.or.at>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261207094758.4135748-1-cs@sc.or.at>
+In-Reply-To: <20261207094758.4135748-1-cs@sc.or.at>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 09:36:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253167
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 09:40:39 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253168
 
-Hello, Paul (cc Fabien)
+On Mon Dec 7, 2026 at 10:47 AM CET, Christian Schaefer via openembedded-cor=
+e wrote:
+> Boards that share a kernel may still need different device trees.
+> Add UKI_DEVICETREE_AUTO so a single UKI can carry trees for multiple
+> boards and systemd-stub can select the matching one at boot.
+>
+> Check that ukify supports --devicetree-auto only when the new setting
+> is used. Add a qemuarm64 selftest that checks the contents and order
+> of the two .dtbauto sections and verifies that no fixed .dtb is present.
+>
+> AI-Generated: Uses GitHub Copilot
+> Signed-off-by: Christian Schaefer <cs@sc.or.at>
+> ---
 
-On 11/17/26 11:00 AM, Paul Barker wrote:
-> On Thu Nov 5, 2026 at 7:34 AM GMT, Darsh Kelaiya -X (dkelaiya - E INFOC=
-HIPS PRIVATE LIMITED at Cisco) wrote:
->> From: Darsh Kelaiya <dkelaiya@cisco.com>
->>
->> This patch applies the upstream fix shown in [1].
->> The advisory identifying the fix is referenced in [2].
->>
->> [1] https://lists.busybox.net/pipermail/busybox/2026-June/092351.html
->> [2] https://nvd.nist.gov/vuln/detail/cve-2026-38752
->>
->> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->=20
-> Hi Darsh,
->=20
-> The patches here have been submitted to busybox but have not received
-> any upstream review. Can you point to any evidence that these are good,
-> e.g. other distros taking these patches?
->=20
-> TBH I wonder how this is even a CVE issue. As busybox isn't a CNA, and
-> their patch review process is known to be slow, it's very easy for
-> someone to just file nonsense CVE reports.
->=20
->      A stack overflow in the evaluate() function (editors/awk.c) of
->      BusyBox commit 371fe9 allows attackers to cause a Denial of Servic=
-e
->      (DoS) via supplying a crafted AWK script.
->=20
-> If you can supply your own AWK script, you could just run:
->=20
->      BEGIN { while (1) print "looping..." }
->=20
-> Or some other misbehaviour. Bug, yes. Security bug? I don't see how.
->=20
-> Please step back and do some analysis, I don't think trying to play
-> whack-a-mole on every CVE report is sustainable.
->=20
-> Best regards,
-A few weeks ago, I also sent a patch series fixing the same CVEs for=20
-Scarthgap. To answer your first question, here are the references I used=20
-in my series:
+Hi Christian,
 
-https://security-tracker.debian.org/tracker/CVE-2026-38752
-https://security-tracker.debian.org/tracker/CVE-2026-38753
-https://security-tracker.debian.org/tracker/CVE-2026-38755
+Sorry, I thought I replied earlier, but forgot to do so.
 
-Hope this helps!
+This patch is conflicting with other recent changes in the uki class.
+Do you mind rebasing on master and sending a new version?
+
+Thanks,
+Mathieu
 
 --=20
-Best regards,
-Jo=C3=A3o Marcos Costa
+Mathieu Dubois-Briand, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
