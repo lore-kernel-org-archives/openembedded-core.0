@@ -1,217 +1,189 @@
-Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13840.1797481713326573458
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.14768.1797486527231031730
  for <openembedded-core@lists.openembedded.org>;
- Wed, 16 Dec 2026 20:28:34 -0800
+ Wed, 16 Dec 2026 21:48:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=KclzLtGM;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.178.238, mailfrom: prvs=68117d85bd=sunilkumar.dora@windriver.com)
-Received: from pps.filterd (m0250812.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3bcBW3921301
-	for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 04:28:32 GMT
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=hj5LG91W;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=681126fbb6=deepesh.varatharajan@windriver.com)
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3b1mM4107457
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 21:48:46 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	PPS06212021; bh=Rf5WxvvVowjEtIX4hGlqkPmDFJBsi9kpimzFUkvfQps=; b=
-	KclzLtGMa6R4dDdyfouP0fpzvMMlPXTeI5QUL0tGI0AtHhiMRNphMiOUvIACXXNz
-	YgGqpDtVAkLD2OiaHR/nYf2IcBv3O1ejU8aa3So4aQGSPZgPm7TAEI1s4B3TP7bI
-	GUwImHNMv7kPmcJBMrWk2Xfq+UYKfkXLSccwTfny4wilcV1orKiXcZNFx5iT+7u/
-	n4YHU7CR2dmZzjXrFlTIHWbKQkL6PvKQcHyJj6+1aHIlRndxE1j7qwh9cGjLLhYq
-	/wkc+tYtJ/SJA/oncQvVFCYhibKx4SoFTFwfu+udOgBuv0SMIDJ1nX7HUwc92VZ4
-	Htl0o7Z8Lnz2fQmf0dTWUg==
-Received: from bl0pr03cu003.outbound.protection.outlook.com (mail-eastusazon11022076.outbound.protection.outlook.com [52.101.53.76])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jgyat6s55-3
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 04:28:31 +0000 (GMT)
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=6E7aMo6VF
+	8pYjplL1smFMjjIVJslnY7ddnIoVFGcMic=; b=hj5LG91Wbip6/t7uCVYwgTdzP
+	s++043KO3HpujyiLmdQbs2N6ye14KCVK9Rl4FxAETTo5zmXzllMspVSUOm3+Qwyi
+	QLrH+MdJvR1385iA2ul5RyyAnNtGlcRaMVt44M1CiHF779aanIPz4D3bJsArNp80
+	97MtZjjcN4l+svtYqEBASqp9gmBrH5LTZPDfvhs9jIERCVbvUyPHgs6x0R0NyTRy
+	TOWthl8qwZLYme/BtctQ1egIOzcAdEaCj47FXJmhvQqpe97Y/hVOd+VC7qw0kvfB
+	VT5ScPa3bJ1EGVAuyi2pLGGFLStJwiWmE42uKkDoKcPvYI30i7JSiTTc6r24g==
+Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11023116.outbound.protection.outlook.com [40.93.201.116])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jh2e3xv2u-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Wed, 16 Dec 2026 21:48:46 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xgP8lZ9s6AUnn6DCo79EA3oD+lJweXbxKtoGLQ9RirBHOLUB1efJIsRBlLjXBhHt6ULnfMgzAaSTzISU3eyVR2Edh2z4NImypEqLR8v684+YEMxosE3oBRjlV58FRXED9Vbs4Y3SagXQdAYN/2wArStAr33E0aYeH6+kQ52aT0n0zVuDz+rCqQv/lIJXeGn0pfBIEWQzdldL/B4XX7J3n45nkPH/veaOQGwoTjN6k2A6JEYE9FROlO7bD5MVtdcWtk1ImAY6Plqi4UuaLLggSholt1VblIyPYfyefxkh/a1ETV/E954Z9V3NDLWcpQxURKFb0e6W5iGSuDF9YeCadQ==
+ b=XZBJFrthggQ/a1WNLQxiOuklbPS3AqXT6BNKHqGg2YFc2tcpArCnM/91APyAj+tmeHy5xbjxzmW59dozEwYP7t2azIJa8qa0tzVOpHpWWZDCE3f/hpQUc15nqDaTj1SurKBOrfecFTBGYTm63uyn0BBo54rT8Ra8y70b5uluRo9YpIzYgdnraof6FAU4DuNgEoXvzwEzoQWT3+2fpcuBdUFO1goB48H7D4dzSw2qq4PlEHbK+cQH50zZeLCEjg3esI2O995AwkrbPxUueicPbq3Xva/gI07xd/dwYQoOZRT624M6DtG2nRvUnKTlF418voa0xtP/NZXgTdqXFiqmzw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Rf5WxvvVowjEtIX4hGlqkPmDFJBsi9kpimzFUkvfQps=;
- b=tw0TDeoejJSZu9Gp+AXcZGJGLdO2z53Cs8ftWdsBq4wdK7lT4KmFcHyxWjRJ46OCG0euBanapdLQoL7JIodw3rwP9H1G9H3YbFKEIzQzqQMlv5gKLN3oelW1p3Hm01M5fcf2b+3rxqdlhGoFr/9fjneY9klbuNne09sNgcLOHfwZgVizmjr8qenIkN1INfa0cjnh2Qp7W0b3q+QmUXDUbX8qUnoOZ09dHsJrcsa6Gp44wHiGQXz1X/kXY4Y5mzFr2R/VS7851OxuklzB9eJZyoggCCzfcRyXUO7Yx4Fj0D+5N1oY6JW9ZWQhhVm1jns/NeeH6jp2rWx49EamcOnoQg==
+ bh=6E7aMo6VF8pYjplL1smFMjjIVJslnY7ddnIoVFGcMic=;
+ b=XaP2OwHuorgOVIRFFVpwki3e/j1xjAzp7MrkBix28NeySVdDH8vVG5ib9nNk38gut/f8C6bvQrbqx+RkyCJRaFpQ8L9a7SmZDuvd7QcAogmiBQneYRqsIac3VeVX6l6UyNqjxsRhymG0iJEGWkVhj6+1WLj4H55F1vJYVSTwQaITguv/EDergV0cG4HbGR4xM+2qEhInwEkHDoDu2nH/lauA/yIF2EDrgnq7ALsjM1STD2ZfeY6EX+hhpCNNFYiZn8OlEF8klojY2sXUMnddnJYcmJBiVMU2IlNvqA0nenVkYdbVDkucY4+5qbk+D0q2rPCcm5K4GxKyO/ZEgzS8Ww==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=windriver.com; dmarc=pass action=none
  header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=windriver.com;
-Received: from DS0PR11MB7901.namprd11.prod.outlook.com (2603:10b6:8:f4::20) by
- IA1PR11MB7272.namprd11.prod.outlook.com (2603:10b6:208:428::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.15; Thu, 17 Dec 2026 04:28:26 +0000
-Received: from DS0PR11MB7901.namprd11.prod.outlook.com
- ([fe80::4293:7c4b:a0b5:eb5f]) by DS0PR11MB7901.namprd11.prod.outlook.com
- ([fe80::4293:7c4b:a0b5:eb5f%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
- 04:28:26 +0000
-From: sunilkumar.dora@windriver.com
+Received: from CH3SPRMB0031.namprd11.prod.outlook.com (2603:10b6:610:14d::10)
+ by PH8PR11MB7072.namprd11.prod.outlook.com (2603:10b6:510:214::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 05:48:41 +0000
+Received: from CH3SPRMB0031.namprd11.prod.outlook.com
+ ([fe80::edd3:84b0:a509:60df]) by CH3SPRMB0031.namprd11.prod.outlook.com
+ ([fe80::edd3:84b0:a509:60df%5]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
+ 05:48:41 +0000
+From: Deepesh.Varatharajan@windriver.com
 To: openembedded-core@lists.openembedded.org
-Cc: Khem Raj <raj.khem@gmail.com>,
-        Sundeep KOKKONDA <sundeep.kokkonda@windriver.com>,
-        Randy MacLeod <Randy.MacLeod@windriver.com>,
-        Deepesh Varatharajan <Deepesh.Varatharajan@windriver.com>
-Subject: [PATCH 1/4] clang: point cmake at clang-tools-extra instead of symlinking it
-Date: Wed, 16 Dec 2026 20:28:04 -0800
-Message-ID: <20261217042807.2094352-2-sunilkumar.dora@windriver.com>
+Cc: Sundeep.Kokkonda@windriver.com, Deepesh.Varatharajan@windriver.com
+Subject: [PATCH] rust: Enable parallel-frontend-threads
+Date: Wed, 16 Dec 2026 21:48:25 -0800
+Message-ID: <20261217054825.3821299-1-Deepesh.Varatharajan@windriver.com>
 X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261217042807.2094352-1-sunilkumar.dora@windriver.com>
-References: <20261217042807.2094352-1-sunilkumar.dora@windriver.com>
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BY1P220CA0013.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:a03:59d::17) To DS0PR11MB7901.namprd11.prod.outlook.com
- (2603:10b6:8:f4::20)
+X-ClientProxiedBy: MW4PR04CA0286.namprd04.prod.outlook.com
+ (2603:10b6:303:89::21) To CH3SPRMB0031.namprd11.prod.outlook.com
+ (2603:10b6:610:14d::10)
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR11MB7901:EE_|IA1PR11MB7272:EE_
-X-MS-Office365-Filtering-Correlation-Id: b2cac5f5-7a1f-44fd-430e-08df5bf630e9
+X-MS-TrafficTypeDiagnostic: CH3SPRMB0031:EE_|PH8PR11MB7072:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4228079c-5206-4954-62f6-08df5c01673f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|52116014|23010399003|366016|1800799024|38350700014|5023799004|11063799006|261026121527099003|261021123027099003|6133799003|261009221227099003|261021121427099003|261026140227099003|261022113327099003|261009223027099003|261022105027099003|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: zSbsu93LvG5/Ems4se1/YyDOfF1OSAEK4qVjZ2FJc9D2xxIa9iR64hq74iQVze6SHXjqwuxKfy7cCkrfktP28khO01a9QbnYoGCCKz8hrGahCQRkUPTOI5TvweVNPiVxQv7jUdpSFoYthM3fyqwI5yKELBZVf8HRA/bkAkusZQPhFk5fQekpoghlCO0wnPEIpQDwA6r1xGvk2ytYmhIOcwey62MmUqzkMLtu/+W+X3e8KkKGeqFhpceFoKMQSLcadU0OxZ97zf8eHi/HK4adbLtO2a8JWMUky3ZlVlJ28I22HW+au3kpmDGPpX7nXIVmUlORcaa6qeirbi2eEDh70ZFn/QUJ43UhAXHCjoWn5aDInutJUYqxBmItT40S5tWAJ2buFkut0Fueh3SNhjgWK4mFQkVZY/QbQYX8YL8nsV04lEhLhCaWqZOkF7RYp0Z++CHGk89U2wW1TWsHhBIPE98LxDVRdnzdFROuglJcsEHM0SUjJ6SpRh8e4SAreLcTFvPTprHXfoeAnPpIUO4bBhprW3sA4m/qeLDppMWeYGxzvUVXmplmLCRiFu5ElRDsYevd7NEtnhFVfQTtp6HhhdWSjQJNOlchIhvrtx6XcxuoHMRyWR4zxIt8VOakfLRX+G/jbZeFy6iQEMPa73RQ9guwFt8xT3Km6gK1jhDlLvM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR11MB7901.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(23010399003)(366016)(1800799024)(38350700014)(5023799004)(11063799006)(261026121527099003)(261021123027099003)(6133799003)(261009221227099003)(261021121427099003)(261026140227099003)(261022113327099003)(261009223027099003)(261022105027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|52116014|1800799024|56012099006|11063799006|261009223027099003|6133799003|18002099003|261022105027099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info: IijjHWln64v5j+0IlpzPdtMkDjAhPexC/ucPBkRePraKVqGlcEXMCneSdn5IG+tiY8jf7iswqVBi9UcQWsjAsRZreTNuxKOZLq7NXrWJ4hxuzcc6h3WB9op1Q6+9hmCREdJf7IoCZw1v5KSSWlzTYInCeTsZLCUYz1LyMGzFAU4q6AsVqIVYGXtZ9S45ToSyTA6eWcPbXnWxzm4R75bFXl3eyhx+l3IVfCAI1qHOBusjA6DiI8Wqnke5WusBc1r3xiRS0gGD3RWdQS4P1hLd2kEtowEHseIVmqy9ysh5NWWcZqigmKSgvdT8iaVVvDg6ooS2WiHOhvI4WnFCzqFw8FHb3bfQh+w5dAfOJqx9CBW9nGCrrzpSxA+HE9iKylsg4UHExDxiFhD1oOD17ZUCwO5Y7ltjn/sbH/apDBFNMxbsM0rYqz9TFK0UHJWjMYga6HxS/9lK0EN+hIuFe3RextmHskodtYu0VxPpzju0nPgcFUhX1z5wxL2fjfox6zVHOuEr0JNenW/IUUy4f1BVWZKrMm4LA09OiR5yJUBZ+qk70XSY7uL9mogK8tKlu3utVnC01Tum4yPvOVDRYxcipdFmgzZ1UisvRGzxEow19FdrOqHWlKz0UB3VFSgfjBnBm3eABSSGAX2F6+m0CimJCvhRYZTzViTXrJui9S/RqrQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3SPRMB0031.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(52116014)(1800799024)(56012099006)(11063799006)(261009223027099003)(6133799003)(18002099003)(261022105027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5UhvRgdY2U2Z4iKmyDF6JPFtdbPFaDdxM7k1p5wqVlHOg2G87pXhb2/2pOmS?=
- =?us-ascii?Q?dekoZOaU5FZUiixEbBnn5B6Xm2pRBveC+tksaCo4Jm9ryfdTpzig/noIQeLP?=
- =?us-ascii?Q?bEl/yZ+Px9m+wa9OupxnkrLDWXzPcw3eKP5zuQkFU4WAGvVRIJbxM5aGm8Su?=
- =?us-ascii?Q?Yd7pwwv9bEbSboTQaYx72x/wlD4UV6gD509LPSP3Cc7Od3icccOCSn2O2sps?=
- =?us-ascii?Q?io1174/Rt6B8afyayWiokHImZPROP30FIfK/jaqy2XIm0/WsVyt/Xlxczm9L?=
- =?us-ascii?Q?h79WfKMQhnE0v2HZ5Huw/jpQrOkfwrRvPBVWiTmdkD5OLSNUzukecSmPJt/U?=
- =?us-ascii?Q?/UKqLqo0o7yhXAsrhVkyjudjKUrVsvWbc54999ApSLmEgKUdY0W9QzlCewI4?=
- =?us-ascii?Q?lEdpEsdTQ3xcU0Btunbr2MSN7GHAv9vf04+IT4DtdRLEBQHfYEOr8bRtcsn1?=
- =?us-ascii?Q?pxHqy5m2dnAAq4Yyd49W5ZOkZkWHR6u4wCOvLqPZpjJOD1R3YJERSANkn7bW?=
- =?us-ascii?Q?d1ansXzhF9CE8dxMdLDvPbUIAN6etG1CX3dtkP2HOoXQh7BJQENv4eOQZBb/?=
- =?us-ascii?Q?nQi+xLlqOwvHh5Sb6694Ou/QgrrsBr5KtLPGkIcs1cqRNR2600oTxN3f4ejg?=
- =?us-ascii?Q?cy1bPh4Dqy+bLZqsLzVc63qipiuBYNjN2JafpjWSLd5zWvH6bB/EInRzFpK6?=
- =?us-ascii?Q?qnDefgQchdmvAjzRqQdfV3YeENNBUzdI5fpCPPStZwYa8oW0jzuwPf0y2tES?=
- =?us-ascii?Q?MIQhIzIeDq9Wqx4B1+HpzTlUR3yZy1/ulDd0BUKPzPk0zWKh5n9ENaACwM3f?=
- =?us-ascii?Q?0vXZHBiL+jxWOH33dnHYX1qC1y7yGAyi5Sx30xQ81g/BKWmcX9kZ25fJeG2J?=
- =?us-ascii?Q?FWBW+sv7HSlFlRxYeF6T7teIA7UVpvrkOazOJ7NxAHWwTT44E+OOU+hCIWon?=
- =?us-ascii?Q?UFuf1eeYN2KMqFp88TAxp2d1DrZJaBFpukVjNz500nAQqHStRjltQNGwcycC?=
- =?us-ascii?Q?0gOUv35yxWYh7I4OxytsQnaLdDxdxj/CxlzuxTR3DUhGUwzgWX1voe/BlF5u?=
- =?us-ascii?Q?WH9BXmE2CX16zF1ilnR184g6Of1lCH1C81Vth4Ss73j9HtAQ7TP5VXlLy6PM?=
- =?us-ascii?Q?28tC5hzEcGdFs8Tceh2RInQ4q/G973+Rl9ww+Lj/QlGLiTfB960enTZJSper?=
- =?us-ascii?Q?8A/KPlOOprWCjXdtOyFk5bGjPWHrneIhM8O8m5+ca5OZDQzqDltaoyoiusFz?=
- =?us-ascii?Q?UvcBlRzq0g4/FBGVqzXe12dyi+PvF0+SIgyHi++b/zcehsa+UcTSar6F+vRJ?=
- =?us-ascii?Q?kfLMjDYMMEhffXrBUkv14PqSyII3++sHt69IUu4fQwVy74MEeVq98HHhUuxP?=
- =?us-ascii?Q?BlnorBJ0I95CAyV8oC4Uat1Fv9N+p/VCT0CHYYhIHoSKCnQF1hz8OkOmi46D?=
- =?us-ascii?Q?WsH3V6CfLyHESOsIvUwn0+QiLwJHrUOnFXfQAN2AELcfX2McQmQOfSmjVI/7?=
- =?us-ascii?Q?7+i0322qZ7cLnji9w/vRGUClLd6X741gzr0X/EXrRHiLE2GHV/BHDQbVN853?=
- =?us-ascii?Q?lenfku7mnj4/SER/e3GIVMuNQ4VJzQDg3Vk2EBX+7Xvko33Zb9ZfHP1+HWEJ?=
- =?us-ascii?Q?IsEmKjIzcd4hBgbipaw6QJlE/w4JfsUlYjOzdArPrKswNsq6kF6cMRtcee/O?=
- =?us-ascii?Q?61Fx+BN22nWVJFvOsmwuzlN85FGxUmGAbVLGWK771nEvgohCG4o4WKAG2rmP?=
- =?us-ascii?Q?0sjXx2Gd6eSLn94RU98ROiDtIiVMT84=3D?=
-X-Exchange-RoutingPolicyChecked: C1uswquKdbuR4nFZO0t+RNuc/uvPwSZvXNpBb2q02Qumb0EN27xitWoIf7E9z7Jg+Mlk7v1cEz2duOvfNPI7j/x4w86gBGQbVaAy8G76lpD8WWP90Xl/9lyqKT97n88uC1fspb0rsvI63qvtuQn6BbdWAo82p0OrCI7hY4yUu1dUjEiErSSRKtpKqo/53fTx8S1NSxcCO73k7wj6m7CAp9eU8zCdU8aaEDDVKHACboBuWqqDAFBd1KNOv1p3tt68qHJU+m81JtShY/+mKN2MYl18Qmg02AAGBU1FsRnHKrA7DxwCA0WHJyM9rersq1z8SyinNx1Z+rgn2GKTNFDPGQ==
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?EFiZrOMhLRsPj49kmpuHnHCn08cXUJKS87oTyRofoxuYp96c/0em8Q+0heew?=
+ =?us-ascii?Q?iPplyDj1wb+uA1nKiKT2+ACjnIowEFSemPLw85H64Gwf5Hg4enFThCoe46IG?=
+ =?us-ascii?Q?9Ufeh6QFVZKZs/0qDDAcPI3vMLTp+WZcP4OQOAYSr3HJ9nYfUpWNxQX6ljYL?=
+ =?us-ascii?Q?dszRYdRRLj8Xkw0r8OHsIsJeyqy2SF8TJYvDweZUiN5owsybL0PQjeM0dwtA?=
+ =?us-ascii?Q?XmNBnjDWBs5BCG7BHA0h5o1UWf2Po7rIFxTfH95CpgZnt78DyR/Ppt56fsWr?=
+ =?us-ascii?Q?ubRkiVZ53SIgnh6U+P8HRd8mxMvqdvwRnPRSqOTAO78oFrwc4ne4bAFevVxi?=
+ =?us-ascii?Q?0MrgXhjSgQ4dfWgWE/tPGZhlVb9ssMRbiZh3kwRIDG1yKLszB7yCWGvd1jwu?=
+ =?us-ascii?Q?Xylpl76NqpPKNHQung5hMNJ6tllLJcKzAK9AGorNEmLMZ3V5Sh/Hsa3aHcE4?=
+ =?us-ascii?Q?OGgFaOiZPS3+rpWadWrELUwvwrHkjskbTGo06hZJsET+L1fCv6LbgaZ8pM+Y?=
+ =?us-ascii?Q?0Ytgk4pLqwlNyz1ICG+z12nU3YgfPYZlFdoHckQqZQ+1tVeVwSL7MqTmdJ4G?=
+ =?us-ascii?Q?9Rzhsp0y6H9VgO8qJbR/HqsZsWTHDGp5++9fyDtlFHoQM+29zSYs6cOXN9Ud?=
+ =?us-ascii?Q?McwCF+xkhzICG1W5K7siHAgpeSfi4mKuljtGuwkVOqPdYBiaYLIV194PjmMc?=
+ =?us-ascii?Q?PPVr8zZ3NQkkFvNSv8im4nRWsqicb7mwbelRU9lyw8D84o73PSoENI//8hFq?=
+ =?us-ascii?Q?19n4aajAUbY2J5Wc3s4uW+FSw4kHb1UvnARG+9QOOqr6F1Ow8XqehwC490Ic?=
+ =?us-ascii?Q?FVxjMwlPTlp/B+Se5Uts6/s6ghsbiqrVBoGFzyOZFzjtwJqWRtzefFgM0PQK?=
+ =?us-ascii?Q?demBEUSD8Z806dGfdxRmjaUhe52NGCUhs3bAvYoeYvVeoK7syCNmS5BGmUO8?=
+ =?us-ascii?Q?tnwlYTpGy4Hdob7lEdX+jLTSCeTDaJSBukENW/lSIs9br/+xpEN/A9VihCwb?=
+ =?us-ascii?Q?89sAiKz/dd1DVZ+ev1I/KoBKNP29d1nCqfZ9dI1GXlke/LSHMupI+E4ogymF?=
+ =?us-ascii?Q?Q4zDOvMQPwtYi4wW7ukYeerXI1ptADIrdhySIg0Ig7VD46kozSCFNGebLuOx?=
+ =?us-ascii?Q?is2GePIUML0YB6tDpEH8wzlrLnzbvNieXB9hMmEO+hH5Cnbk9z8O5Zr4SA7T?=
+ =?us-ascii?Q?K7JLZI13KbSwxECBNPdUD0ZPtndjMe7LDbjBvOIsd0lSaK4py16kmPtIUyyI?=
+ =?us-ascii?Q?1x/uQpP+QVSOBM4Mx79HcZ85jCtYKSd6ok7jkhsBrG8WERdn2WrcqgTMWh0d?=
+ =?us-ascii?Q?psGWT3/anAvQiPNqZduRF9c2hwxuByOX6ho2KbDMa/3gN1tCQD4ejDuDWYIP?=
+ =?us-ascii?Q?ZbqwX8Vndmnc8GP84hHkTXuWPzgP0dyp9ZOYaHm12YmMWjjgj/csSXUHdaD6?=
+ =?us-ascii?Q?vZIP7xg0CuNxJpfxZIGiN3V7oao5cHgFiCB+niu268WN6/toNGFvKMuPmvsA?=
+ =?us-ascii?Q?AAKrKNKwWdtGWUr968pppbEOIydpOvFVPUI/wdw32+4f9Txmm2+l9msbN9IX?=
+ =?us-ascii?Q?1yiQ4YrdcRr/08dI1ifkDT0SYbhXnxCN+/Z15S13+4sYvVftCevsJJawMvJN?=
+ =?us-ascii?Q?bSLjLrmSOT7b22jIuUA9oQ3VquvOVoGwsezvUmpJCXcetmj806Rcgju8L/1h?=
+ =?us-ascii?Q?AAHqSO3P5CCbbukFfXtmUKiA5QhBVWbQuKjU7nevnHfZUl5RGcba0ytKgaVp?=
+ =?us-ascii?Q?RyUQJ8bxY862e7/1kr0EmNkS23yEWckefu++26/UlmAwB7MJ+i9o?=
+X-Exchange-RoutingPolicyChecked: D6pLhsxpW2347Kp4FjWd9ZNRyIm4C0xJL6IC5C/rhpEJ9C0+yjDxQkoqRliMqP5vYr8I67HXjOhZ9af7gihl0vlERUaGTVyryOvt8nMV4CCEe3aJAVJr383o7zY8yQ3UAToc4HR0ng1jkWTLioxzJuUg8CQV9bXr/ZBoTOvuiwRksB2ijZU0L7msJJe0XmGvB8YyW6s342bvbAJlj0j1cW0yeE0ADveELSt7Es5Mf/chFc6Syb+LfEeTkgpngkvg2wLaNtp08rLzAS5Obt75kOBjFNcZlOQTEgWUUQTwCJnpzHhHyx/w9Z7jKDdpEfjQhw9aIt6K27HgKCelfqPzSg==
 X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b2cac5f5-7a1f-44fd-430e-08df5bf630e9
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB7901.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4228079c-5206-4954-62f6-08df5c01673f
+X-MS-Exchange-CrossTenant-AuthSource: CH3SPRMB0031.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 04:28:25.1603
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 05:48:40.9350
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: t9TdlynKa+n12QAeyOoF7L7MkurO+5b7SilEUFOw76DNuNoLvbi+eLCIzoqsbwGOSehwJwAv0OTMEovT4wRPcQmdmrxSP4IJSe6X7a+mOH0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB7272
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAxNyBTYWx0ZWRfX8t38S6xpv53y
- LcsV6SncMjBXIJIjj9NJHPM9gDdVInk0cDsAy6+6Qd+rljNRB7dz8VgpI9PHZkP+xJCIoxEyu2V
- ZRE480j3HK4n77g2ODhV//GqG9R2Moz+ofgycoOc4bG0W+PWS0/+
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAxNyBTYWx0ZWRfX2KNw8R/4TKjz
- C+5q8WxbNJDhBYlxf9cGwbD52xFEpT4BsGAonalfEh4X4edwAL/tP4GVR/TDvZZfCwpeLvuArvk
- 8siHLWFVHfFDGRONlrq4QTaeSG8tm2sD/lx3Dm4m8ApzjKDcyJcmHl1Xl41mTn4is6OCedxlmSi
- XxuWD6ojOkW7Toryw1VAbqfztOg+t1ApRBO1WYtA0JSOArS5mD8eMpltM+I52vUg+lql+wZgk6B
- +7H2rQKojh1fgLwXzRN5jROdgPWJgiHUuj3jZAsmTbF7+5Vy6VihjgKhfRDGyIdnXPZgzS1MNrI
- ZnnQ2F2MjokdBwFMCuF3LZvN9QiT/LMMCJ6uNi+HiglWlAifimNYHF3gsiE4qptgik3aUiUFDx6
- nb6yOl3xa/ksw8YENvYCnA7/hkemJNg5bo0JrlcI2Xd9Q+myuTEv1E8dCh60mYAtQRKUHpnoyTa
- XmfriLXRHFFzjoW/pGQ==
-X-Proofpoint-ORIG-GUID: 5meJUrXMgp2m6Yz-_zpFlVu30CM3rRnu
-X-Authority-Analysis: v=2.4 cv=MJ31C8Zl c=1 sm=1 tr=0 ts=6b2364f0 cx=c_pps
- a=6LX95kau/ZuHJnH6QujO1g==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7CMi0rygWU9KkqxjzpfrDUY5sND1hq/ptdNkgmCdH8sqQrqxh1PcopGpr28Nor7whQ5aYslS0fRo9VAWh6dj12xeNn9MletlPcWOWXyyb2hlTUnWDDIA+v72n1fJtZoS
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB7072
+X-Authority-Analysis: v=2.4 cv=SvAFe/O0 c=1 sm=1 tr=0 ts=6b2377be cx=c_pps
+ a=0c6nIVSIW9eNWsIgvcvAAQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
  a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
  a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=bi6dqmuHe4P4UrxVR6um:22 a=fTW__CHxibyLmBMfj2wP:22 a=Q4-j1AaZAAAA:8
- a=t7CeM3EgAAAA:8 a=VT3dbnR5Gcyuy_KEeIEA:9 a=9H3Qd4_ONW2Ztcrla5EB:22
- a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-GUID: pOXZKE45mPDNn52F9awhrFGiZXGST3JY
+ a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22 a=ei4SEBeUAAAA:8
+ a=NEAV23lmAAAA:8 a=t7CeM3EgAAAA:8 a=KyjDgB2PAbsWTIKPEyoA:9
+ a=8zIOOLb7Ym0NljyPXbuS:22 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyMiBTYWx0ZWRfX1AHt2SnF3M3O
+ IIOw96b/cM0zqORkkA0jQekHjpaaIBM7gA9UMNPwXhNstv5nPVj4fk/yyqTGzoE7LXTN2uyGXom
+ vVC/jC2rO1vpiNRatwDfpYw/DqPN2CgKmPxPamcUacGDIKl1NJnouzD8DKp6fdsHfen6gJUobQn
+ SDSqzaxrzNIyIn+ntwu/fhOnl7FX7B5NfzSvwOgiJf3X2sIT8hliAftfjgQE4821uFXMr1BP9SB
+ 4PZcFUx72xooMdNrL2AwcGt/jyEboFlV+PMhJE8+Vd8aUxdV3l/pd5Q6OgTDA4os27a/ugEclCr
+ 0x4rsDvv9XPolgWWJavUC/z+/el34l8+fIdgAzumFV0Ai+PzUfqslOVt5A2xdFhwiJLcgbBFPc9
+ gW1gO4Gb6gddvoUMgh0elqpL/k50K5OKOW0T8725o6EAdBrfB9pMlX2ZLyFZZaFU9DLRP4099Ik
+ Yihy4xmhaqybiVre0fQ==
+X-Proofpoint-ORIG-GUID: MZgcEoiU0T52Gc8NiOJsQCjgGP90NqDW
+X-Proofpoint-GUID: MZgcEoiU0T52Gc8NiOJsQCjgGP90NqDW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyMiBTYWx0ZWRfXxqr4FH9IxFB3
+ +1E1BCgGgZXQBFK6Ow4vZZ4AyXFzX82MJtQmnpSsawhsj+z2ks4/ntFhS8Evgu39Nwzk+TcPdEU
+ zcTasP4XCsNXNL6JzTKp3Rh4gKbJHTDcu+OlXfbrYOe3fcBo0eTs
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 adultscore=0 impostorscore=0 lowpriorityscore=0
- phishscore=0 malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015
+ phishscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170017
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170022
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 04:28:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253139
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 05:48:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253140
 Content-Type: text/plain; charset="utf-8"
 
-From: Sunil Dora <sunilkumar.dora@windriver.com>
+From: Deepesh Varatharajan <Deepesh.Varatharajan@windriver.com>
 
-Since commit d76dc362c8 ("clang: use llvm recipe") [1], do_configure
-creates a symlink ${S}/clang/tools/extra in the shared llvm-project
-source. clang, clang-native, nativesdk-clang and multilib variants like
-lib32-clang all use the same source tree, so all of them run this ln.
+Enable parallel-frontend-threads to speed up compilation of rust code.
+The value is taken from PARALLEL_MAKE and capped at 8, since that gives
+the best results. If PARALLEL_MAKE has no -j option, fall back to 1
+thread so that do_configure does not fail.
 
-When the link already exists, ln follows it and creates
-clang-tools-extra/clang-tools-extra inside the source instead.
-If two recipes do this at the same time, one of them fails with
-"File exists". This was seen on the autobuilder when clang and lib32-clang
-ran do_configure together. It can happen only on a freshly unpacked source,
-so the failure is rare.
+An earlier attempt to enable this option was dropped because of
+reproducibility issues in rust and rust-dbg (rust-lang/rust#154259).
+The cause was nondeterministic inline asm location cookies, which are
+raw source map positions that vary between runs with the parallel
+frontend when bitcode is embedded or LTO is used. This was fixed
+upstream by rust-lang/rust#160197, which is included in Rust 1.100.x,
+so enabling the option is safe now.
 
-Fix this by passing LLVM_EXTERNAL_CLANG_TOOLS_EXTRA_SOURCE_DIR to cmake
-and dropping the symlink, so nothing is written into the shared source.
-Pass the same flag through CROSS_TOOLCHAIN_FLAGS_NATIVE as well.
-The nested native build, which makes host tools such as
-clang-tidy-confusable-chars-gen, gets only those flags.
+Test results:
+Builds of "bitbake rust" were run with and without this option.
+ - Machine: Intel(R) Xeon(R) CPU E7-8890 v4 @ 2.20GHz, 192 CPUs
+ - Avg. build time without the option: 44m 15.162s
+ - Avg. build time with the option:    39m 19.534s
+ - Difference: 4m 55.628s faster (11.13%) reduction in build time
 
-[1] https://git.openembedded.org/openembedded-core/commit/?id=d76dc362c8e18779cc4ddc6a778fb423c0e66a65
+More info:
+https://blog.rust-lang.org/2023/11/09/parallel-rustc/
+https://github.com/rust-lang/rust/issues/154259
+https://github.com/rust-lang/rust/pull/160197
 
-[YOCTO #16381]
+Fixes [YOCTO #16264]
 
-Signed-off-by: Sunil Dora <sunilkumar.dora@windriver.com>
+Signed-off-by: Deepesh Varatharajan <Deepesh.Varatharajan@windriver.com>
 ---
- meta/recipes-devtools/clang/clang_git.bb | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ meta/recipes-devtools/rust/rust_1.100.1.bb | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/meta/recipes-devtools/clang/clang_git.bb b/meta/recipes-devtools/clang/clang_git.bb
-index f394a8f409..7f7ec02d2c 100644
---- a/meta/recipes-devtools/clang/clang_git.bb
-+++ b/meta/recipes-devtools/clang/clang_git.bb
-@@ -54,6 +54,11 @@ OECMAKE_SOURCEPATH = "${S}/clang"
- # linux hosts (.so) on Windows .pyd
- SOLIBSDEV:mingw32 = ".pyd"
+diff --git a/meta/recipes-devtools/rust/rust_1.100.1.bb b/meta/recipes-devtools/rust/rust_1.100.1.bb
+index d0943b1941..66f4ea1d7f 100644
+--- a/meta/recipes-devtools/rust/rust_1.100.1.bb
++++ b/meta/recipes-devtools/rust/rust_1.100.1.bb
+@@ -153,6 +153,7 @@ python do_configure() {
+     config.set("rust", "remap-debuginfo", e(True))
+     config.set("rust", "download-rustc", e(False))
+     config.set("rust", "llvm-tools", e(False))
++    config.set("rust", "parallel-frontend-threads", min(oe.utils.parallel_make(d) or 1, 8))
+     config.set("rust", "channel", e(d.expand("${RUST_CHANNEL}")))
  
-+# Standalone clang builds look for clang-tools-extra here. The nested native
-+# build for host tools only gets CROSS_TOOLCHAIN_FLAGS_NATIVE, so it needs the
-+# location as well.
-+CLANG_TOOLS_EXTRA_FLAGS = "-DLLVM_EXTERNAL_CLANG_TOOLS_EXTRA_SOURCE_DIR=${S}/clang-tools-extra"
-+
- EXTRA_OECMAKE += "-DLLVM_ENABLE_ASSERTIONS=OFF \
-                   -DLLVM_ENABLE_PIC=ON \
-                   -DCLANG_DEFAULT_PIE_ON_LINUX=ON \
-@@ -68,7 +73,8 @@ EXTRA_OECMAKE += "-DLLVM_ENABLE_ASSERTIONS=OFF \
-                   -DCLANG_TABLEGEN_EXE=${STAGING_BINDIR_NATIVE}/clang-tblgen \
-                   -DLLVM_INCLUDE_TESTS=OFF \
-                   -DCLANG_TOOLS_EXTRA_INCLUDE_TESTS=OFF \
--                  -DCROSS_TOOLCHAIN_FLAGS_NATIVE='-DCMAKE_TOOLCHAIN_FILE=${WORKDIR}/toolchain-native.cmake' \
-+                  ${CLANG_TOOLS_EXTRA_FLAGS} \
-+                  -DCROSS_TOOLCHAIN_FLAGS_NATIVE='-DCMAKE_TOOLCHAIN_FILE=${WORKDIR}/toolchain-native.cmake;${CLANG_TOOLS_EXTRA_FLAGS}' \
-                   -DLLVM_LIBDIR_SUFFIX=${LLVM_LIBDIR_SUFFIX} \
-                   -DCMAKE_AR=${STAGING_BINDIR_NATIVE}/llvm-ar \
-                   -DCMAKE_NM=${STAGING_BINDIR_NATIVE}/llvm-nm \
-@@ -94,12 +100,6 @@ DEPENDS:append:class-target = " ${@bb.utils.contains('TC_CXX_RUNTIME', 'llvm', '
- RDEPENDS:${PN}:append:class-target = "${@bb.utils.contains('DISTRO_FEATURES', 'ld-is-lld', ' lld', '', d)}"
- RRECOMMENDS:${PN}:append:class-target = "binutils ${@bb.utils.contains('TC_CXX_RUNTIME', 'llvm', ' libcxx-dev', '', d)}"
- 
--do_configure:prepend() {
--  # Link clang-tools-extra into the clang tree as clang will look for it here
--  # if it's doing a standalone build.
--  ln -srf ${S}/clang-tools-extra ${S}/clang/tools/extra
--}
--
- # The tests run on the target, so lit must use the target python.
- clang_lit_target_python() {
-     sed -i 's|^config.python_executable = .*|config.python_executable = "${bindir}/python3"|' \
+     # Whether or not to optimize the compiler and standard library
 -- 
 2.49.0
 
