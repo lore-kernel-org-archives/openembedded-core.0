@@ -1,592 +1,539 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.14891.1797487096273512558
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.14634.1797487096362661728
  for <openembedded-core@lists.openembedded.org>;
  Wed, 16 Dec 2026 21:58:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=HYqYksC6;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Q5/qzzum;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a282946f0e-5a13f040-18de-4f6f-9805-03ba821f93ba-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=mzaHQNPs;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=jT23HN2S;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a282946ee3-caeb4ba1-8f60-4222-958f-b4d9e8456041-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1797487095;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=abjJdHFGDcctfXDrQW4U2F27cL8YL3mKlAqjUwLqYEU=;
-	b=HYqYksC6GKsS0o4xwOvuVQLYmgXeFMMR/ZCpfDwolHv9gBTOSHrXI4L0eOUlBkel
-	GdpdQI/nAqyBVhZhK7hlRshRyKLc2JS/fqPyclLcbQdMmo9f30Yq5kq4goJIki8e22W
-	zn48o4+XXuXs8pTKEhLFYcbGHFvPi9FDg3pAWvD0=
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=q3jESAe+e6x+TsbNFU2eVV5o8BUJmsxZ8od83RJ0iBs=;
+	b=mzaHQNPsMitP6z8No64SSYuyEM1vmbG7lDKQWPVMF5s1zlkMS2GuJGSQ6vaS2NCR
+	H/MCH9MNmBmcORxZ+JtDlzsGBMfIaP8m0tEgX4SUB2SDkXBO9+pL0/EvVrcItnXH6qn
+	JGbs7nL3oVFQNJ7dVcDaLFZxWIimzgvCVKr7R2sg=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797487095;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=abjJdHFGDcctfXDrQW4U2F27cL8YL3mKlAqjUwLqYEU=;
-	b=Q5/qzzumceY57Hew8Lzb4CHYcPCulX3/3SzvlfgZHRjcGkpktI0ZJBySD/OQbEjF
-	3xP/OucqGwDFE1gd28j2M7hGvhe8jQKBP8xls5W14meXv2SnbZcKnlg3/Vc43pTciow
-	y5RJFSFEVLgHAyL5i6cBcE96YJeogn1Wc+i7xGCA=
-Content-Type: multipart/mixed; boundary="===============9180648198913121844=="
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=q3jESAe+e6x+TsbNFU2eVV5o8BUJmsxZ8od83RJ0iBs=;
+	b=jT23HN2SEByLYy+VsrUX3R6XRbOlrHkxUhINBqRptuZkM+HxqIj575U/+IaBmFct
+	ogujcTbfywqwHqFGaS92IOQUvKUMJ8yk66mtp17K4+cKinGc5Pw3eeQNgAsL/NUmBQe
+	oa819Yq3Ff/8dpjuiVFppnVvtZ29UGC3dT56Bzb4=
+Content-Type: multipart/mixed; boundary="===============5901144996413752953=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] bind: upgrading to 9.20.32 SUCCEEDED
-Message-ID: <010101a282946f0e-5a13f040-18de-4f6f-9805-03ba821f93ba-000000@us-west-2.amazonses.com>
+To: =?utf-8?q?Enrico_J=C3=B6rns_=3Cyocto=40pengutronix=2Ede=3E?=@yoctoproject.org
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] barebox-tools: upgrading to 2026.12.0 SUCCEEDED
+Message-ID: <010101a282946ee3-caeb4ba1-8f60-4222-958f-b4d9e8456041-000000@us-west-2.amazonses.com>
 Date: Thu, 17 Dec 2026 05:58:15 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.17-54.240.27.23
+X-SES-Outgoing: 2026.12.17-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 05:58:27 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253144
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253145
 
---===============9180648198913121844==
-Content-Type: text/plain; charset="utf-8"
+--===============5901144996413752953==
+Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
 
-SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
-ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
-KHMpICpiaW5kKiB0byAqOS4yMC4zMiogaGFzIFN1Y2NlZWRlZC4KCk5leHQgc3RlcHM6CiAgICAt
-IGFwcGx5IHRoZSBwYXRjaDogZ2l0IGFtIDAwMDEtYmluZC11cGdyYWRlLTkuMjAuMzEtOS4yMC4z
-Mi5wYXRjaAogICAgLSBjaGVjayB0aGUgY2hhbmdlcyB0byB1cHN0cmVhbSBwYXRjaGVzIGFuZCBz
-dW1tYXJpemUgdGhlbSBpbiB0aGUgY29tbWl0IG1lc3NhZ2UsCiAgICAtIGNvbXBpbGUgYW4gaW1h
-Z2UgdGhhdCBjb250YWlucyB0aGUgcGFja2FnZQogICAgLSBwZXJmb3JtIHNvbWUgYmFzaWMgc2Fu
-aXR5IHRlc3RzCiAgICAtIGFtZW5kIHRoZSBwYXRjaCBhbmQgc2lnbiBpdCBvZmY6IGdpdCBjb21t
-aXQgLXMgLS1yZXNldC1hdXRob3IgLS1hbWVuZAogICAgLSBzZW5kIGl0IHRvIHRoZSBhcHByb3By
-aWF0ZSBtYWlsaW5nIGxpc3QKCkFsdGVybmF0aXZlbHksIGlmIHlvdSBiZWxpZXZlIHRoZSByZWNp
-cGUgc2hvdWxkIG5vdCBiZSB1cGdyYWRlZCBhdCB0aGlzIHRpbWUsCnlvdSBjYW4gZmlsbCBSRUNJ
-UEVfTk9fVVBEQVRFX1JFQVNPTiBpbiByZXNwZWN0aXZlIHJlY2lwZSBmaWxlIHNvIHRoYXQKYXV0
-b21hdGljIHVwZ3JhZGVzIHdvdWxkIG5vIGxvbmdlciBiZSBhdHRlbXB0ZWQuCgpQbGVhc2UgcmV2
-aWV3IHRoZSBhdHRhY2hlZCBmaWxlcyBmb3IgZnVydGhlciBpbmZvcm1hdGlvbiBhbmQgYnVpbGQv
-dXBkYXRlIGZhaWx1cmVzLgpBbnkgcHJvYmxlbSBwbGVhc2UgZmlsZSBhIGJ1ZyBhdCBodHRwczov
-L2J1Z3ppbGxhLnlvY3RvcHJvamVjdC5vcmcvZW50ZXJfYnVnLmNnaT9wcm9kdWN0PUF1dG9tYXRl
-ZCUyMFVwZGF0ZSUyMEhhbmRsZXIKClJlZ2FyZHMsClRoZSBVcGdyYWRlIEhlbHBlcgoKLS0gPjgg
-LS0KRnJvbSBjMGVkZTViOTdlODNhMzI1NzhjMTkzMDU0NzI1MGM0OWM5MjU0OGZmIE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5v
-cmc+CkRhdGU6IFRodSwgMTcgRGVjIDIwMjYgMDU6MTY6NDMgKzAwMDAKU3ViamVjdDogW1BBVENI
-XSBiaW5kOiB1cGdyYWRlIDkuMjAuMzEgLT4gOS4yMC4zMgpNSU1FLVZlcnNpb246IDEuMApDb250
-ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFuc2Zlci1FbmNv
-ZGluZzogOGJpdAoKQklORCA5LjIwLjMyCi0tLS0tLS0tLS0tLQoKUmVtb3ZlZCBGZWF0dXJlcwp+
-fn5+fn5+fn5+fn5+fn5+CgotIFJlbW92ZSBsZWdhY3kgc3BlY2lhbCBoYW5kbGluZyBmb3IgU0lH
-LCBOWFQsIGFuZCBLRVkgcmVjb3Jkcy4KICBgYDQ3NjZjOWZkZDJgYAoKICBCSU5EIG5vIGxvbmdl
-ciBhcHBsaWVzIGxlZ2FjeSA6cmZjOmAyNTM1YCBoYW5kbGluZyB0byB0aGUgb2Jzb2xldGUKICBg
-U0lHYCwgYE5YVGAgYW5kIGBLRVlgIHJlY29yZCB0eXBlczsgdGhleSBhcmUgbm93IHNlcnZlZCBh
-cyBwbGFpbiB6b25lCiAgZGF0YS4gWm9uZXMgd2l0aCBib3RoIGEgYENOQU1FYCBhbmQgYSBgS0VZ
-YCBhbmQgb3IgYE5YVGAgYXQgdGhlIHNhbWUKICBuYW1lIOKAlCBpbnZhbGlkIHVuZGVyIDpyZmM6
-YDIxODFgIOKAlCB3aWxsIG5vdyBmYWlsIHRvIGxvYWQgYW5kIG11c3QgYmUKICBjb3JyZWN0ZWQu
-IDpnbDpgIzYwMDdgIDpnbDpgITEzMDg4YAoKRmVhdHVyZSBDaGFuZ2VzCn5+fn5+fn5+fn5+fn5+
-fgoKLSBEbyBub3QgY2FjaGUgc3ludGgtZnJvbS1kbnNzZWMgYW5jaG9ycy4gYGA3ZTYxYTE5ZjZi
-YGAKCiAgU3ludGgtZnJvbS1kbnNzZWMgbmVlZHMgdG8gYXZvaWQgc2hhZG93aW5nIGxvY2FsIHpv
-bmVzLiBUaGlzIHdhcwogIGFjaGlldmVkIGJ5IGJ1aWxkaW5nIGEgY2FjaGVkIHRhYmxlIHdpdGgg
-bG9jYWwgem9uZXMsIGZvcndhcmQtb25seQogIHpvbmVzIGFuZCByb290IGhpbnRzLgoKICBCdWls
-ZGluZyB0aGlzIHRhYmxlIHdhcyBzdXJwcmlzaW5nbHkgZXhwZW5zaXZlIGF0IHN0YXJ0IHRpbWUg
-Zm9yIHRoZQogIDFtIHpvbmUgc3ludGhldGljIHRlc3QsIGFuZCByZW1vdmluZyBpdCBkb2Vzbid0
-IHNob3cgYW55IGltcGFjdCBpbgogIFNob3RndW4sIHNvIHdlIHNpbXBsaWZ5IHpvbmUgYW5kIHZp
-ZXcgY29uZmlndXJhdGlvbiBieSByZW1vdmluZyBpdC4KICA6Z2w6YCExMzEwNWAKCi0gRHJvcCB0
-aGUgQXNzaXN0ZWQtYnkgY29tbWl0IHRyYWlsZXIgcmVxdWlyZW1lbnQuIGBgZWNhODc2MmYyYmBg
-CgogIENvbW1pdHMgdG8gQklORCA5IG5vIGxvbmdlciBuZWVkIGFuIEFzc2lzdGVkLWJ5IHRyYWls
-ZXIsIGFuZCBuZXcKICBjb21taXRzIHNob3VsZCBub3QgY2Fycnkgb25lLiBUaGUgY29udHJpYnV0
-aW9uIGd1aWRlbGluZXMgbm93IHN0YXRlCiAgdGhhdCBMTE1zIGFyZSB0b29scyBsaWtlIGFueSBv
-dGhlciBhbmQgdGhhdCB0aGUgaHVtYW4gc3VibWl0dGVyIGlzCiAgYWx3YXlzIHJlc3BvbnNpYmxl
-IGZvciB0aGUgcmVzdWx0LiBUaGUgZGFuZ2VyIGNoZWNrcyBubyBsb25nZXIKICB2YWxpZGF0ZSB0
-aGUgdHJhaWxlcjsgQUkgdG9vbHMgbmFtZWQgaW4gQ28tQXV0aG9yZWQtQnkgb3IKICBTaWduZWQt
-b2ZmLWJ5IGFyZSBzdGlsbCByZWplY3RlZC4gOmdsOmAhMTMyMDNgCgotIFJlamVjdCBzdGFuZGFs
-b25lIFJSU0lHIHF1ZXJpZXMgd2l0aCBGT1JNRVJSLiBgYGNiYzRkMGQxODRgYAoKICBRdWVyaWVz
-IGZvciB0eXBlIFJSU0lHIGFsb25lIGFyZSBub3cgcmVqZWN0ZWQgd2l0aCBGT1JNRVJSIGJ5CiAg
-YXV0aG9yaXRhdGl2ZSBhbmQgcmVjdXJzaXZlIHNlcnZlcnM7IHNpZ25hdHVyZXMgYXJlIHJldHVy
-bmVkIHdpdGggdGhlCiAgcmVjb3JkcyB0aGV5IGNvdmVyIHdoZW4gRE5TU0VDIGlzIHJlcXVlc3Rl
-ZC4gVGhlIHJlc29sdmVyIGFuZCBkZWx2IG5vCiAgbG9uZ2VyIHNlbmQgc3VjaCBxdWVyaWVzIHVw
-c3RyZWFtLiA6Z2w6YCExMzA4N2AKCkJ1ZyBGaXhlcwp+fn5+fn5+fn4KCi0gQWxsb3cgdmFsdWVz
-ID4gMjU1IGZvciAiZGVsdiArbWF4dG90YWxxdWVyaWVzIiBgYDFjYjU4ODNjZGVgYAoKICBUaGUg
-YGRuc19jbGllbnRfc2V0bWF4cXVlcmllcygpYCBmdW5jdGlvbiB0b29rIGEgYHVpbnQ4X3RgIHBh
-cmFtZXRlciwKICBidXQgYGRlbHYgK21heHRvdGFscXVlcmllc2Agd2FzIHJhbmdlLWNoZWNrZWQg
-YXMgYW4gYHVuc2lnbmVkIGludGAuCiAgVGhpcyBoYXMgYmVlbiBjb3JyZWN0ZWQgYnkgYWxsb3dp
-bmcgYHVuc2lnbmVkIGludGAgaW4gYGRuc19jbGllbnRgLgogIDpnbDpgIzYzMTFgIDpnbDpgITEz
-MTk3YAoKLSBTdXBwcmVzcyAiZXJyb3IgcmVhZGluZyIgbG9ncyB3aGVuIHVzaW5nIE9mZmxpbmUg
-S1NLLiBgYGM5MjBmODI3NTZgYAoKICBXaGVuIGluIE9mZmxpbmUgS1NLIG1vZGUsICJlcnJvciBy
-ZWFkaW5nIiBsb2cgd2FybmluZ3Mgd2VyZSBzdGlsbAogIGJlaW5nIGVtaXR0ZWQgd2hlbiB0aGUg
-a2V5IGZpbGVzIGNvdWxkIG5vdCBiZSBmb3VuZC4gV2l0aCB0aGlzIGZlYXR1cmUKICBlbmFibGVk
-IGl0IGlzIGV4cGVjdGVkIHRoYXQgdGhlIGtleSBmaWxlcyBmb3IgdGhlIEtTSyBhcmUgbm90CiAg
-YXZhaWxhYmxlLCBhbmQgdGhlc2UgbG9nIG1lc3NhZ2VzIGFyZSBub3cgYmVpbmcgc3VwcHJlc3Nl
-ZC4KICA6Z2w6YCM2MzcwYCA6Z2w6YCExMzEwMWAKCi0gRml4IGFuIGlzc3VlIHdpdGggb3V0Z29p
-bmcgc2hhcmVkIFRDUCBjb25uZWN0aW9ucy4gYGBiYmIyYjcyNDk0YGAKCiAgSW4gY2VydGFpbiBz
-aXR1YXRpb25zLCBsaWtlIHdoZW4gdGhlIGFuc3dlciB0byBhIHF1ZXJ5IGFycml2ZWQgYWZ0ZXIK
-ICB0aGUgcmVzb2x2ZXIgaGFzIGdpdmVuIHVwIG9uIGl0LCBCSU5EIGNvdWxkIHRyZWF0IGl0IGFz
-IHVuZXhwZWN0ZWQgYW5kCiAgY2xvc2UgdGhlIHNoYXJlZCBUQ1AgY29ubmVjdGlvbiBpbnN0ZWFk
-IG9mIGlnbm9yaW5nIHRoZSBvdXRzdGFuZGluZwogIGFuc3dlci4gVGhpcyBoYXMgYmVlbiBmaXhl
-ZC4gOmdsOmAjNjQ2OWAgOmdsOmAhMTMxMDZgCgotIENvcnJlY3RseSBzaWxlbmNlICJ0eXBlIHJl
-ZGlyZWN0IiBkZXByZWNhdGlvbiB3YXJuaW5nLiBgYDkwOWI1NTc2ZjBgYAoKICBgbmFtZWQtY2hl
-Y2tjb25mIC1pYCBzaG91bGQgc2lsZW5jZSB3YXJuaW5nIG1lc3NhZ2VzIGFib3V0IGRlcHJlY2F0
-ZWQKICBvcHRpb25zLCBidXQgdGhlIG1lc3NhZ2VzIGFib3V0IGB0eXBlIHJlZGlyZWN0YCB6b25l
-cyB3ZXJlIHN0aWxsCiAgcHJpbnRlZC4gVGhpcyBoYXMgYmVlbiBmaXhlZC4gOmdsOmAjNjQ4MGAg
-OmdsOmAhMTMwNzhgCgotIEZpeCBleGNlc3NpdmUgcmV0cmllcyB3aGVuIGtleSBmaWxlcyBhcmUg
-bWlzc2luZy4gYGA5MzFmMzM3NDE4YGAKCiAgV2hlbiBrZXkgZmlsZXMgYXJlIG5vdCBhdmFpbGFi
-bGUgdG8gYG5hbWVkYCwgdGhlIHJla2V5IGNvZGUgd2FzCiAgcmV0cmllZCBleGNlc3NpdmVseS4g
-VGhpcyBoYXMgYmVlbiBmaXhlZCBhbmQgbm93IGl0IHdpbGwgcmV0cnkgaW4gMTAKICBtaW51dGVz
-LCBvciB0aGUgYGRuc3NlYy1sb2Fka2V5cy1pbnRlcnZhbGAsIHdoaWNoZXZlciBpcyBzaG9ydGVy
-LgogIDpnbDpgIzY1MjNgIDpnbDpgITEzMTI3YAoKLSBUaW1lb3V0IGVycm9yIG9uIHNlbmQgY29t
-bWFuZCBpbiBpbnRlcmFjdGl2ZSBuc3VwZGF0ZSBtb2RlLgogIGBgYzM4ZGVhZmUxMGBgCgogIFdo
-ZW4gdXNpbmcgYG5zdXBkYXRlYCBpbiBpbnRlcmFjdGl2ZSBtb2RlLCB0aGUgYHNlbmRgIGNvbW1h
-bmQgY291bGQKICBmYWlsIHdpdGggYW4gaW1tZWRpYXRlIHRpbWVvdXQgZXJyb3IuIFRoaXMgaXMg
-bm93IGZpeGVkLiA6Z2w6YCM2NTQ0YAogIDpnbDpgITEzMTg3YAoKLSBGaXggZnV6emluZy4gYGBi
-ODEwYjM1NjhlYGAKICA6Z2w6YCExMzE3NmAKLS0tCiAuLi4vYmluZC9iaW5kLzAwMDEtYXZvaWQt
-c3RhcnQtZmFpbHVyZS13aXRoLWJpbmQtdXNlci5wYXRjaCAgIHwgMiArLQogLi4uLzAwMDEtbTQt
-QmFja3BvcnQtYXhfcHJvZ19jY19mb3JfYnVpbGQubTQtbWFjcm9zLnBhdGNoICAgICB8IDIgKy0K
-IC4uLjAwMDEtbmFtZWQtbHdyZXNkLVYtYW5kLXN0YXJ0LWxvZy1oaWRlLWJ1aWxkLW9wdGlvbnMu
-cGF0Y2ggfCA0ICsrLS0KIC4uLmJpbmQtZW5zdXJlLXNlYXJjaGluZy1mb3ItanNvbi1oZWFkZXJz
-LXNlYXJjaGVzLXN5c3IucGF0Y2ggfCA0ICsrLS0KIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkv
-YmluZC9iaW5kL2NvbmYucGF0Y2ggICAgICAgICAgICAgICAgfCAyICstCiAuLi4vYmluZC9iaW5k
-L2luaXQuZC1hZGQtc3VwcG9ydC1mb3ItcmVhZC1vbmx5LXJvb3Rmcy5wYXRjaCAgIHwgMiArLQog
-Li4uL2JpbmQvYmluZC9tYWtlLWV0Yy1pbml0ZC1iaW5kLXN0b3Atd29yay5wYXRjaCAgICAgICAg
-ICAgICB8IDIgKy0KIC4uLi9iaW5kL3tiaW5kXzkuMjAuMzEuYmIgPT4gYmluZF85LjIwLjMyLmJi
-fSAgICAgICAgICAgICAgICAgfCAyICstCiA4IGZpbGVzIGNoYW5nZWQsIDEwIGluc2VydGlvbnMo
-KyksIDEwIGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmlu
-ZC97YmluZF85LjIwLjMxLmJiID0+IGJpbmRfOS4yMC4zMi5iYn0gKDk3JSkKCmRpZmYgLS1naXQg
-YS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC8wMDAxLWF2b2lkLXN0YXJ0LWZh
-aWx1cmUtd2l0aC1iaW5kLXVzZXIucGF0Y2ggYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2Jp
-bmQvYmluZC8wMDAxLWF2b2lkLXN0YXJ0LWZhaWx1cmUtd2l0aC1iaW5kLXVzZXIucGF0Y2gKaW5k
-ZXggM2EzOGNmOTNmMS4uYjA5NGNhNDg3OSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5l
-Y3Rpdml0eS9iaW5kL2JpbmQvMDAwMS1hdm9pZC1zdGFydC1mYWlsdXJlLXdpdGgtYmluZC11c2Vy
-LnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kLzAwMDEtYXZv
-aWQtc3RhcnQtZmFpbHVyZS13aXRoLWJpbmQtdXNlci5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZy
-b20gYWZlNGI1ZDlhNTQxZjVlZmViODAxMTc0MmNmM2I5M2ZiMjdkYzIxZSBNb24gU2VwIDE3IDAw
-OjAwOjAwIDIwMDEKK0Zyb20gZjM1NjdiYzBkYjRkODNlYWI5MDIwOWU2Njg2ODA4MWYxYzM5MWJj
-MyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IENoZW4gUWkgPFFpLkNoZW5Ad2luZHJp
-dmVyLmNvbT4KIERhdGU6IE1vbiwgMTUgT2N0IDIwMTggMTY6NTU6MDkgKzA4MDAKIFN1YmplY3Q6
-IFtQQVRDSF0gYXZvaWQgc3RhcnQgZmFpbHVyZSB3aXRoIGJpbmQgdXNlcgpkaWZmIC0tZ2l0IGEv
-bWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2JpbmQvMDAwMS1tNC1CYWNrcG9ydC1heF9w
-cm9nX2NjX2Zvcl9idWlsZC5tNC1tYWNyb3MucGF0Y2ggYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2
-aXR5L2JpbmQvYmluZC8wMDAxLW00LUJhY2twb3J0LWF4X3Byb2dfY2NfZm9yX2J1aWxkLm00LW1h
-Y3Jvcy5wYXRjaAppbmRleCBkOGZmZjZmZmI3Li43MjQ5YzViNDhlIDEwMDY0NAotLS0gYS9tZXRh
-L3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC8wMDAxLW00LUJhY2twb3J0LWF4X3Byb2df
-Y2NfZm9yX2J1aWxkLm00LW1hY3Jvcy5wYXRjaAorKysgYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2
-aXR5L2JpbmQvYmluZC8wMDAxLW00LUJhY2twb3J0LWF4X3Byb2dfY2NfZm9yX2J1aWxkLm00LW1h
-Y3Jvcy5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gMWU2MWIyZGU4YThiMDhkMTg5MDA4ZmNh
-OWRkYjA2YjZlODQxYmNjYSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gODIzOTA0YTY5
-YjlhNTY0YjU4ZDg2YTc0ZjgxMjI0MjIzMDQ3ZmFiZiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEK
-IEZyb206IEtoZW0gUmFqIDxraGVtLnJhakBvc3MucXVhbGNvbW0uY29tPgogRGF0ZTogRnJpLCAx
-MCBBcHIgMjAyNiAyMzozMzo0OSArMDAwMAogU3ViamVjdDogW1BBVENIXSBtNDogQmFja3BvcnQg
-YXhfcHJvZ19jY19mb3JfYnVpbGQubTQgbWFjcm9zCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMt
-Y29ubmVjdGl2aXR5L2JpbmQvYmluZC8wMDAxLW5hbWVkLWx3cmVzZC1WLWFuZC1zdGFydC1sb2ct
-aGlkZS1idWlsZC1vcHRpb25zLnBhdGNoIGIvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5k
-L2JpbmQvMDAwMS1uYW1lZC1sd3Jlc2QtVi1hbmQtc3RhcnQtbG9nLWhpZGUtYnVpbGQtb3B0aW9u
-cy5wYXRjaAppbmRleCA3MzAyYzc4NjE0Li41ZTk5Y2EyMTFkIDEwMDY0NAotLS0gYS9tZXRhL3Jl
-Y2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC8wMDAxLW5hbWVkLWx3cmVzZC1WLWFuZC1zdGFy
-dC1sb2ctaGlkZS1idWlsZC1vcHRpb25zLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0
-aXZpdHkvYmluZC9iaW5kLzAwMDEtbmFtZWQtbHdyZXNkLVYtYW5kLXN0YXJ0LWxvZy1oaWRlLWJ1
-aWxkLW9wdGlvbnMucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIGJhYWQ2NTQ1NjRjNzI3ZjEy
-NTI4NzgzZjQ5MjFmMzIzYzZjZjU3OGMgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tIGU0
-NjMzMTk2MjFlZTU1OTFmOWIwYTAyNTIxNTY5NWEyOTQ0ZTU0ZjkgTW9uIFNlcCAxNyAwMDowMDow
-MCAyMDAxCiBGcm9tOiBIb25neHUgSmlhIDxob25neHUuamlhQHdpbmRyaXZlci5jb20+CiBEYXRl
-OiBNb24sIDI3IEF1ZyAyMDE4IDIxOjI0OjIwICswODAwCiBTdWJqZWN0OiBbUEFUQ0hdIGBuYW1l
-ZC9sd3Jlc2QgLVYnIGFuZCBzdGFydCBsb2cgaGlkZSBidWlsZCBvcHRpb25zCkBAIC0yMCw3ICsy
-MCw3IEBAIFNpZ25lZC1vZmYtYnk6IEFybWluIEt1c3RlciA8YWt1c3RlckBtdmlzdGEuY29tPgog
-IDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogCiBkaWZmIC0t
-Z2l0IGEvY29uZmlndXJlLmFjIGIvY29uZmlndXJlLmFjCi1pbmRleCA4NmViZjQ0Li5iZmVmODU1
-IDEwMDY0NAoraW5kZXggMzk2OWIzYi4uZTY2YWFmNiAxMDA2NDQKIC0tLSBhL2NvbmZpZ3VyZS5h
-YwogKysrIGIvY29uZmlndXJlLmFjCiBAQCAtMzUsNyArMzUsNyBAQCBBQ19ERUZJTkUoW1BBQ0tB
-R0VfVkVSU0lPTl9FWFRSQV0sIFsiXVtiaW5kX1ZFUlNJT05fRVhUUkFdWyJdLCBbQklORCA5IEV4
-dHJhIHBhcgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2JpbmQv
-YmluZC1lbnN1cmUtc2VhcmNoaW5nLWZvci1qc29uLWhlYWRlcnMtc2VhcmNoZXMtc3lzci5wYXRj
-aCBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL2JpbmQtZW5zdXJlLXNlYXJj
-aGluZy1mb3ItanNvbi1oZWFkZXJzLXNlYXJjaGVzLXN5c3IucGF0Y2gKaW5kZXggNDc3OWNhNzU4
-OS4uODZlYmU4MGZlMCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5k
-L2JpbmQvYmluZC1lbnN1cmUtc2VhcmNoaW5nLWZvci1qc29uLWhlYWRlcnMtc2VhcmNoZXMtc3lz
-ci5wYXRjaAorKysgYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC9iaW5kLWVu
-c3VyZS1zZWFyY2hpbmctZm9yLWpzb24taGVhZGVycy1zZWFyY2hlcy1zeXNyLnBhdGNoCkBAIC0x
-LDQgKzEsNCBAQAotRnJvbSBmMjhlNTEyNGRkYzMwYTI0ZjJlZjMxZTBiYWIxZmJiZDE5YjZkYWI3
-IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSBhY2M3NTJiNjdkN2Y1YjIzZjk1NTc5YmMx
-NmFmNjc3YzkyZDYzMTMxIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogUGF1bCBHb3J0
-bWFrZXIgPHBhdWwuZ29ydG1ha2VyQHdpbmRyaXZlci5jb20+CiBEYXRlOiBUdWUsIDkgSnVuIDIw
-MTUgMTE6MjI6MDAgLTA0MDAKIFN1YmplY3Q6IFtQQVRDSF0gYmluZDogZW5zdXJlIHNlYXJjaGlu
-ZyBmb3IganNvbiBoZWFkZXJzIHNlYXJjaGVzIHN5c3Jvb3QKQEAgLTMyLDcgKzMyLDcgQEAgU2ln
-bmVkLW9mZi1ieTogUGF1bCBHb3J0bWFrZXIgPHBhdWwuZ29ydG1ha2VyQHdpbmRyaXZlci5jb20+
-CiAgMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiAKIGRpZmYg
-LS1naXQgYS9jb25maWd1cmUuYWMgYi9jb25maWd1cmUuYWMKLWluZGV4IDk5OTNiNDEuLjg2ZWJm
-NDQgMTAwNjQ0CitpbmRleCBlMDMwYjY5Li4zOTY5YjNiIDEwMDY0NAogLS0tIGEvY29uZmlndXJl
-LmFjCiArKysgYi9jb25maWd1cmUuYWMKIEBAIC04NzIsNyArODcyLDcgQEAgQVNfQ0FTRShbJHdp
-dGhfbG1kYl0sCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmlu
-ZC9jb25mLnBhdGNoIGIvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2JpbmQvY29uZi5w
-YXRjaAppbmRleCBlYzQ1YTYxMWZkLi5jZjU0YjI5NzQ2IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lw
-ZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC9jb25mLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1j
-b25uZWN0aXZpdHkvYmluZC9iaW5kL2NvbmYucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIGQy
-NjM0MjA1YjExZTQ4MzFkNjJiMjdjY2FmMzgyYzFhM2RkYjI0MzkgTW9uIFNlcCAxNyAwMDowMDow
-MCAyMDAxCitGcm9tIGVlN2ZiMjY4MDE2ODFkNzg2YWM5NGU4NGNjNGZlYzBjOTllMDgwMGEgTW9u
-IFNlcCAxNyAwMDowMDowMCAyMDAxCiBGcm9tOiBRaW5nIEhlIDxxaW5nLmhlQGludGVsLmNvbT4K
-IERhdGU6IFR1ZSwgMzAgTm92IDIwMTAgMTM6MzU6NDIgKzA4MDAKIFN1YmplY3Q6IFtQQVRDSF0g
-YmluZDogYWRkIG5ldyByZWNpcGUKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZp
-dHkvYmluZC9iaW5kL2luaXQuZC1hZGQtc3VwcG9ydC1mb3ItcmVhZC1vbmx5LXJvb3Rmcy5wYXRj
-aCBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL2luaXQuZC1hZGQtc3VwcG9y
-dC1mb3ItcmVhZC1vbmx5LXJvb3Rmcy5wYXRjaAppbmRleCA3NzE2NzMxMzk2Li4yNDExOGFkNjEy
-IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC9pbml0LmQt
-YWRkLXN1cHBvcnQtZm9yLXJlYWQtb25seS1yb290ZnMucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVz
-LWNvbm5lY3Rpdml0eS9iaW5kL2JpbmQvaW5pdC5kLWFkZC1zdXBwb3J0LWZvci1yZWFkLW9ubHkt
-cm9vdGZzLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSAwNDUwMTZjMWU3MjBjOTFjNWUwODIx
-YThkNjRlNTUwZGUxYzgyM2FmIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSBlODNlNmMz
-NmM4YTY5MDI2NDY3OWFmZjIwZTUxZTczYzliNzE3ZWUxIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAw
-MQogRnJvbTogQ2hlbiBRaSA8UWkuQ2hlbkB3aW5kcml2ZXIuY29tPgogRGF0ZTogVGh1LCAyNyBN
-YXIgMjAxNCAwMjozNDo0MSArMDAwMAogU3ViamVjdDogW1BBVENIXSBpbml0LmQ6IGFkZCBzdXBw
-b3J0IGZvciByZWFkLW9ubHkgcm9vdGZzCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29ubmVj
-dGl2aXR5L2JpbmQvYmluZC9tYWtlLWV0Yy1pbml0ZC1iaW5kLXN0b3Atd29yay5wYXRjaCBiL21l
-dGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL21ha2UtZXRjLWluaXRkLWJpbmQtc3Rv
-cC13b3JrLnBhdGNoCmluZGV4IDJkNTlhNTRiOGQuLmE3ZWJiNDVmZjQgMTAwNjQ0Ci0tLSBhL21l
-dGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL21ha2UtZXRjLWluaXRkLWJpbmQtc3Rv
-cC13b3JrLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL21h
-a2UtZXRjLWluaXRkLWJpbmQtc3RvcC13b3JrLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSAx
-OThjYWYyNTA3YTNiNTFiMTFlM2FiYzNhM2FjMjdjZDc1MTUyZGFiIE1vbiBTZXAgMTcgMDA6MDA6
-MDAgMjAwMQorRnJvbSBhYTY2ZDlkYTI5Njc1OTY4MDg5MjliODk2ZjJjYjcxNTQ4NjMxZGJjIE1v
-biBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogUm95IExpIDxyb25ncWluZy5saUB3aW5kcml2
-ZXIuY29tPgogRGF0ZTogVGh1LCAxNSBOb3YgMjAxMiAwMjoyNzo1NCArMDAwMAogU3ViamVjdDog
-W1BBVENIXSBiaW5kOiBtYWtlICIvZXRjL2luaXQuZC9iaW5kIHN0b3AiIHdvcmsKZGlmZiAtLWdp
-dCBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kXzkuMjAuMzEuYmIgYi9tZXRh
-L3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZF85LjIwLjMyLmJiCnNpbWlsYXJpdHkgaW5k
-ZXggOTclCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kXzku
-MjAuMzEuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kXzku
-MjAuMzIuYmIKaW5kZXggZjRmZTM1NTVlNy4uNTYxZjFlYzRkZSAxMDA2NDQKLS0tIGEvbWV0YS9y
-ZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2JpbmRfOS4yMC4zMS5iYgorKysgYi9tZXRhL3JlY2lw
-ZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZF85LjIwLjMyLmJiCkBAIC0yMSw3ICsyMSw3IEBAIFNS
-Q19VUkkgPSAiaHR0cHM6Ly9mdHAuaXNjLm9yZy9pc2MvYmluZDkvJHtQVn0vJHtCUE59LSR7UFZ9
-LnRhci54eiBcCiAgICAgICAgICAgIGZpbGU6Ly8wMDAxLW00LUJhY2twb3J0LWF4X3Byb2dfY2Nf
-Zm9yX2J1aWxkLm00LW1hY3Jvcy5wYXRjaCBcCiAgICAgICAgICAgICIKIAotU1JDX1VSSVtzaGEy
-NTZzdW1dID0gIjliZmVjZDUwM2VjNzkyMDlkMzIxMDUzNjg5Yzc5NGRhOWY4ZGJhOTkzYTI0ZTlj
-ZDZiZDdhYTg3Y2RmNDEyMmYiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiMzA5YjFhY2RkODJjZjdk
-YTBkNDNjMmQ0YjZkOTk1YTQxZjg3NjRkZWM5ZGY3ZjIxNGFjZGQ3NDExOTliYmYzYyIKIAogVVBT
-VFJFQU1fQ0hFQ0tfVVJJID0gImh0dHBzOi8vZnRwLmlzYy5vcmcvaXNjL2JpbmQ5LyIKICMgZm9s
-bG93IHRoZSBFU1YgdmVyc2lvbnMgZGl2aXNpYmxlIGJ5IDIKLS0gCjIuNDcuMQoK
+Hello,
 
---===============9180648198913121844==
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *barebox-tools* to *2026.12.0* has Succeeded.
+
+Next steps:
+    - apply the patch: git am 0001-barebox-tools-upgrade-2026.11.0-2026.12.0.patch
+    - check the changes to upstream patches and summarize them in the commit message,
+    - compile an image that contains the package
+    - perform some basic sanity tests
+    - amend the patch and sign it off: git commit -s --reset-author --amend
+    - send it to the appropriate mailing list
+
+Alternatively, if you believe the recipe should not be upgraded at this time,
+you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
+automatic upgrades would no longer be attempted.
+
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
+
+Regards,
+The Upgrade Helper
+
+-- >8 --
+From 04ecc13f633ec81ab75a518df913b9765c9df76b Mon Sep 17 00:00:00 2001
+From: Upgrade Helper <auh@yoctoproject.org>
+Date: Thu, 17 Dec 2026 05:11:27 +0000
+Subject: [PATCH] barebox-tools: upgrade 2026.11.0 -> 2026.12.0
+
+Release v2026.12.0
+==================
+
+Asynchronous aborts are unmasked on ARM
+---------------------------------------
+
+barebox now unmasks asynchronous aborts (SError on ARM64) as soon as its
+exception vectors are installed in the PBL and in barebox proper. They used
+to stay masked until Linux unmasked them, which then warned about a pending
+abort on ARM32 (``Hit pending asynchronous external abort``) and usually
+panicked on ARM64.
+
+An asynchronous abort caused by barebox or left pending by an earlier boot
+stage now stops barebox with an exception instead, also on boards that
+booted with that warning so far. The access that triggers it, e.g. to
+unclocked or powered down hardware, needs to be fixed.
+
+Boot related globalvars are reverted after booting
+--------------------------------------------------
+
+``global.bootm.*``, ``global.linux.*``, ``global.of.*`` and
+``global.boot.watchdog_timeout`` are now snapshotted before each boot
+entry and each bootm and restored afterwards, so changes made while
+booting no longer leak into subsequent boot attempts.
+
+Boot entries therefore no longer need to put Kernel command line options
+into ``global.linux.bootargs.dyn.*``. The boot scripts shipped with the
+default environment have dropped the ``.dyn`` infix.
+
+``global.linux.bootargs.dyn.*`` variables are no longer cleared after a
+boot entry returns, but restored to their previous values. Values set
+in this namespace before calling ``boot`` are thus kept and passed to
+all boot entries instead of only the first one. Settings meant for all
+boot entries should be put into a different variable, e.g.
+``global.linux.bootargs.base``, as ``.dyn`` no longer has a special
+meaning.
+
+Clock mux rate selection
+------------------------
+
+The default rate selection for mux clocks has been aligned with Linux.
+Previously, barebox mux clocks selected the parent whose rate was closest
+to the requested rate. Now, the default behavior is to select the highest
+parent rate that does not exceed the requested rate (round-down).
+
+Drivers that need the old closest-rate behavior should set the
+``CLK_MUX_ROUND_CLOSEST`` flag on the mux clock.
+
+Round-down can also fail where the old code could not: when every parent
+runs faster than the requested rate there is no candidate left, and
+``clk_round_rate()`` and ``clk_set_rate()`` return ``-EINVAL`` instead of
+settling on the closest parent.
+
+clk_ops::round_rate removed
+---------------------------
+
+``struct clk_ops`` no longer has a ``round_rate`` callback; clock drivers
+now implement ``determine_rate`` instead, as in Linux. A ``round_rate``
+implementation translates mechanically::
+
+  -static long foo_round_rate(struct clk_hw *hw, unsigned long rate,
+  -                           unsigned long *prate)
+  +static int foo_determine_rate(struct clk_hw *hw,
+  +                              struct clk_rate_request *req)
+   {
+  -        return compute(rate, *prate);
+  +        req->rate = compute(req->rate, req->best_parent_rate);
+  +        return 0;
+   }
+
+Where ``round_rate`` wrote back a new parent rate through ``*prate``,
+``determine_rate`` assigns ``req->best_parent_rate``; the framework
+propagates that to the parent when ``CLK_SET_RATE_PARENT`` is set. A
+``determine_rate`` can additionally pick a different parent by setting
+``req->best_parent_hw``, which ``round_rate`` had no way to express.
+
+``clk_set_rate()`` on a clock that cannot change its rate at all -- no
+``set_rate``, no ``determine_rate`` and no ``CLK_SET_RATE_PARENT`` --
+now returns 0 and leaves the rate alone, where it used to return
+``-ENOSYS``. This matches Linux' ``clk_core_set_rate_nolock()``, which
+bails out with 0 once the rounded rate equals the current one. Use
+``clk_round_rate()`` to find out which rate a clock will settle on.
+
+devboot is now an option of the boot command
+---------------------------------------------
+
+devboot is implemented in C as the ``-D`` option of the ``boot`` command,
+which needs ``CONFIG_BOOT_DEVBOOT``. The ``devboot`` command remains as a
+shorthand for ``boot -D``, so ``devboot mmc`` keeps working as before.
+
+The ``devboot`` boot target has been removed. Configurations booting with
+devboot by default through it, like::
+
+  nv boot.default=devboot@system0
+
+now fail with ``Nothing bootable found on 'devboot@system0'``. Set the
+boot target directly and enable devboot separately instead::
+
+  nv boot.default=system0
+  nv boot.devboot=1
+
+Kernel command line fragments set by the devboot script no longer need the
+``global.linux.bootargs.devboot.`` namespace: all changes the script makes
+to the boot related globalvars are reverted once the ``boot`` command
+returns.
+
+EFI applications booted via bootm no longer return to barebox
+-------------------------------------------------------------
+
+When barebox runs as EFI payload, :ref:`command_bootm` now shuts down
+barebox before starting any EFI application, not only EFI-stubbed Linux
+kernels. If the application returns, barebox exits to the firmware instead
+of returning to the shel
+
+[Changelog truncated as it exceeds 5000 characters;
+the full changelog can be found in an attachment to the AUH email]
+---
+ meta/recipes-bsp/barebox/barebox-common.inc | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/meta/recipes-bsp/barebox/barebox-common.inc b/meta/recipes-bsp/barebox/barebox-common.inc
+index f0924e3e8e..6d186c2cb7 100644
+--- a/meta/recipes-bsp/barebox/barebox-common.inc
++++ b/meta/recipes-bsp/barebox/barebox-common.inc
+@@ -3,6 +3,6 @@ SECTION = "bootloaders"
+ 
+ LIC_FILES_CHKSUM = "file://COPYING;md5=f5125d13e000b9ca1f0d3364286c4192"
+ 
+-PV = "2026.11.0"
++PV = "2026.12.0"
+ SRC_URI = "https://barebox.org/download/barebox-${PV}.tar.bz2"
+-SRC_URI[sha256sum] = "81e10862fd4178aa10d8704e98f023c47ed7d1597f15e31d04e369599e1bd160"
++SRC_URI[sha256sum] = "b8145ba9409de53ae31448d4e199aa575deb664d28f90185e7589764f90feba6"
+-- 
+2.47.1
+
+
+--===============5901144996413752953==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/bind/bind-dbg: PKGSIZE changed from 16301928 to 16328688 (+0%)
-packages/x86-64-v3-poky-linux/bind/bind-dbg: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind-dbg: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind/bind-dbg: FILELIST: removed "/usr/lib/.debug/libisccfg-9.20.31.so /usr/lib/.debug/libisccc-9.20.31.so /usr/lib/.debug/libdns-9.20.31.so /usr/lib/.debug/libisc-9.20.31.so /usr/lib/.debug/libns-9.20.31.so", added "/usr/lib/.debug/libisccc-9.20.32.so /usr/lib/.debug/libdns-9.20.32.so /usr/lib/.debug/libisc-9.20.32.so /usr/lib/.debug/libisccfg-9.20.32.so /usr/lib/.debug/libns-9.20.32.so"
-packages/x86-64-v3-poky-linux/bind/bind-dev: PKGSIZE changed from 1615449 to 1617084 (+0%)
-packages/x86-64-v3-poky-linux/bind/bind-dev: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind-dev: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind/bind-doc: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind-doc: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind/bind-libs: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind-libs: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind/bind-libs: FILES: removed "/usr/lib/*-9.20.31.so", added "/usr/lib/*-9.20.32.so"
-packages/x86-64-v3-poky-linux/bind/bind-libs: FILELIST: removed "/usr/lib/libisccc-9.20.31.so /usr/lib/libdns-9.20.31.so /usr/lib/libisc-9.20.31.so /usr/lib/libisccfg-9.20.31.so /usr/lib/libns-9.20.31.so", added "/usr/lib/libdns-9.20.32.so /usr/lib/libisc-9.20.32.so /usr/lib/libisccc-9.20.32.so /usr/lib/libns-9.20.32.so /usr/lib/libisccfg-9.20.32.so"
-packages/x86-64-v3-poky-linux/bind/bind-locale: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind-locale: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind/bind-src: PKGSIZE changed from 10205492 to 10204544 (-0%)
-packages/x86-64-v3-poky-linux/bind/bind-src: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind-src: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind/bind-src: FILELIST: directory renamed /usr/src/debug/bind/9.20.31/bin/check -> /usr/src/debug/bind/9.20.32/bin/check, directory renamed /usr/src/debug/bind/9.20.31/bin/dnssec -> /usr/src/debug/bind/9.20.32/bin/dnssec, directory renamed /usr/src/debug/bind/9.20.31/lib/isc/netmgr -> /usr/src/debug/bind/9.20.32/lib/isc/netmgr, directory renamed /usr/src/debug/bind/9.20.31/lib/dns/include/dns -> /usr/src/debug/bind/9.20.32/lib/dns/include/dns, directory renamed /usr/src/debug/bind/9.20.31/lib/isccfg/include/isccfg -> /usr/src/debug/bind/9.20.32/lib/isccfg/include/isccfg, directory renamed /usr/src/debug/bind/9.20.31/lib/isccfg -> /usr/src/debug/bind/9.20.32/lib/isccfg, directory renamed /usr/src/debug/bind/9.20.31/lib/dns/include/dst -> /usr/src/debug/bind/9.20.32/lib/dns/include/dst, directory renamed /usr/src/debug/bind/9.20.31/lib/ns/include/ns -> /usr/src/debug/bind/9.20.32/lib/ns/include/ns, directory renamed /usr/src/debug/bind/9.20.31/bin/named/i
- nclude/dlz -> /usr/src/debug/bind/9.20.32/bin/named/include/dlz, directory renamed /usr/src/debug/bind/9.20.31/lib/dns/rdata/any_255 -> /usr/src/debug/bind/9.20.32/lib/dns/rdata/any_255, directory renamed /usr/src/debug/bind/9.20.31/bin/confgen/include/confgen -> /usr/src/debug/bind/9.20.32/bin/confgen/include/confgen, directory renamed /usr/src/debug/bind/9.20.31/lib/dns -> /usr/src/debug/bind/9.20.32/lib/dns, directory renamed /usr/src/debug/bind/9.20.31/lib/dns/rdata/in_1 -> /usr/src/debug/bind/9.20.32/lib/dns/rdata/in_1, directory renamed /usr/src/debug/bind/9.20.31/bin/named -> /usr/src/debug/bind/9.20.32/bin/named, directory renamed /usr/src/debug/bind/9.20.31/bin/rndc -> /usr/src/debug/bind/9.20.32/bin/rndc, directory renamed /usr/src/debug/bind/9.20.31/bin/plugins -> /usr/src/debug/bind/9.20.32/bin/plugins, directory renamed /usr/src/debug/bind/9.20.31/lib/isc/include/isc -> /usr/src/debug/bind/9.20.32/lib/isc/include/isc, directory renamed /usr/src/debug/bind/9.20.31/lib/dn
- s/rdata/generic -> /usr/src/debug/bind/9.20.32/lib/dns/rdata/generic, directory renamed /usr/src/debug/bind/9.20.31/bin/tools -> /usr/src/debug/bind/9.20.32/bin/tools, directory renamed /usr/src/debug/bind/9.20.31/lib/isc -> /usr/src/debug/bind/9.20.32/lib/isc, directory renamed /usr/src/debug/bind/9.20.31/lib/isccc/include/isccc -> /usr/src/debug/bind/9.20.32/lib/isccc/include/isccc, directory renamed /usr/src/debug/bind/9.20.31/bin/named/include/named -> /usr/src/debug/bind/9.20.32/bin/named/include/named, directory renamed /usr/src/debug/bind/9.20.31/lib/dns/rdata/ch_3 -> /usr/src/debug/bind/9.20.32/lib/dns/rdata/ch_3, directory renamed /usr/src/debug/bind/9.20.31/bin/delv -> /usr/src/debug/bind/9.20.32/bin/delv, directory renamed /usr/src/debug/bind/9.20.31/bin/dig -> /usr/src/debug/bind/9.20.32/bin/dig, directory renamed /usr/src/debug/bind/9.20.31/bin/nsupdate -> /usr/src/debug/bind/9.20.32/bin/nsupdate, directory renamed /usr/src/debug/bind/9.20.31/lib/dns/include/irs -> /usr
- /src/debug/bind/9.20.32/lib/dns/include/irs, directory renamed /usr/src/debug/bind/9.20.31/lib/dns/rdata/hs_4 -> /usr/src/debug/bind/9.20.32/lib/dns/rdata/hs_4, directory renamed /usr/src/debug/bind/9.20.31/bin/confgen -> /usr/src/debug/bind/9.20.32/bin/confgen, directory renamed /usr/src/debug/bind/9.20.31/lib/isccc -> /usr/src/debug/bind/9.20.32/lib/isccc, directory renamed /usr/src/debug/bind/9.20.31/lib/ns -> /usr/src/debug/bind/9.20.32/lib/ns
-packages/x86-64-v3-poky-linux/bind/bind-staticdev: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind-staticdev: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind/bind-utils: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind-utils: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind/bind: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind/bind: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind: PKGV changed from 9.20.31 [default] to 9.20.32 [default]
-packages/x86-64-v3-poky-linux/bind: PV changed from "9.20.31" to "9.20.32"
-packages/x86-64-v3-poky-linux/bind: SRC_URI changed from "https://ftp.isc.org/isc/bind9/9.20.31/bind-9.20.31.tar.xz file://conf.patch file://named.service file://bind9 file://generate-rndc-key.sh file://make-etc-initd-bind-stop-work.patch file://init.d-add-support-for-read-only-rootfs.patch file://bind-ensure-searching-for-json-headers-searches-sysr.patch file://0001-named-lwresd-V-and-start-log-hide-build-options.patch file://0001-avoid-start-failure-with-bind-user.patch file://0001-m4-Backport-ax_prog_cc_for_build.m4-macros.patch" to "https://ftp.isc.org/isc/bind9/9.20.32/bind-9.20.32.tar.xz file://conf.patch file://named.service file://bind9 file://generate-rndc-key.sh file://make-etc-initd-bind-stop-work.patch file://init.d-add-support-for-read-only-rootfs.patch file://bind-ensure-searching-for-json-headers-searches-sysr.patch file://0001-named-lwresd-V-and-start-log-hide-build-options.patch file://0001-avoid-start-failure-with-bind-user.patch file://0001-m4-Backport-ax_prog_cc_f
- or_build.m4-macros.patch"
-Changes to packages/x86-64-v3-poky-linux/bind (sysroot):
-  /usr/lib/libdns.so changed symlink target from libdns-9.20.31.so to libdns-9.20.32.so
-  /usr/lib/libisccc.so changed symlink target from libisccc-9.20.31.so to libisccc-9.20.32.so
-  /usr/lib/libisccfg.so changed symlink target from libisccfg-9.20.31.so to libisccfg-9.20.32.so
-  /usr/lib/libisc.so changed symlink target from libisc-9.20.31.so to libisc-9.20.32.so
-  /usr/lib/libns.so changed symlink target from libns-9.20.31.so to libns-9.20.32.so
-  /usr/lib/libdns-9.20.31.so moved to /usr/lib/libdns-9.20.32.so
-  /usr/lib/libisc-9.20.31.so moved to /usr/lib/libisc-9.20.32.so
-  /usr/lib/libisccc-9.20.31.so moved to /usr/lib/libisccc-9.20.32.so
-  /usr/lib/libisccfg-9.20.31.so moved to /usr/lib/libisccfg-9.20.32.so
-  /usr/lib/libns-9.20.31.so moved to /usr/lib/libns-9.20.32.so
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dbg: PV changed from "2026.11.0" to "2026.12.0"
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dbg: PKGV changed from 2026.11.0 [default] to 2026.12.0 [default]
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dev: PV changed from "2026.11.0" to "2026.12.0"
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-dev: PKGV changed from 2026.11.0 [default] to 2026.12.0 [default]
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-doc: PV changed from "2026.11.0" to "2026.12.0"
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-doc: PKGV changed from 2026.11.0 [default] to 2026.12.0 [default]
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-locale: PV changed from "2026.11.0" to "2026.12.0"
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-locale: PKGV changed from 2026.11.0 [default] to 2026.12.0 [default]
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-src: PV changed from "2026.11.0" to "2026.12.0"
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-src: PKGV changed from 2026.11.0 [default] to 2026.12.0 [default]
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-staticdev: PV changed from "2026.11.0" to "2026.12.0"
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools-staticdev: PKGV changed from 2026.11.0 [default] to 2026.12.0 [default]
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools: PV changed from "2026.11.0" to "2026.12.0"
+packages/x86-64-v3-poky-linux/barebox-tools/barebox-tools: PKGV changed from 2026.11.0 [default] to 2026.12.0 [default]
+packages/x86-64-v3-poky-linux/barebox-tools: PV changed from "2026.11.0" to "2026.12.0"
+packages/x86-64-v3-poky-linux/barebox-tools: PKGV changed from 2026.11.0 [default] to 2026.12.0 [default]
+packages/x86-64-v3-poky-linux/barebox-tools: SRC_URI changed from "https://barebox.org/download/barebox-2026.11.0.tar.bz2" to "https://barebox.org/download/barebox-2026.12.0.tar.bz2"
 
---===============9180648198913121844==
+--===============5901144996413752953==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
+Content-Disposition: attachment; filename="barebox-tools-changelog.txt"
 
-packages/x86-64-v3-poky-linux/bind/bind-libs: FILELIST: removed "/usr/lib/libdns-9.20.31.so /usr/lib/libisccfg-9.20.31.so /usr/lib/libns-9.20.31.so /usr/lib/libisccc-9.20.31.so /usr/lib/libisc-9.20.31.so", added "/usr/lib/libdns-9.20.32.so /usr/lib/libns-9.20.32.so /usr/lib/libisccfg-9.20.32.so /usr/lib/libisc-9.20.32.so /usr/lib/libisccc-9.20.32.so"
-Changes to packages/x86-64-v3-poky-linux/bind (sysroot):
-  /usr/lib/libdns.so changed symlink target from libdns-9.20.31.so to libdns-9.20.32.so
-  /usr/lib/libisccc.so changed symlink target from libisccc-9.20.31.so to libisccc-9.20.32.so
-  /usr/lib/libisccfg.so changed symlink target from libisccfg-9.20.31.so to libisccfg-9.20.32.so
-  /usr/lib/libisc.so changed symlink target from libisc-9.20.31.so to libisc-9.20.32.so
-  /usr/lib/libns.so changed symlink target from libns-9.20.31.so to libns-9.20.32.so
-  /usr/lib/libdns-9.20.31.so moved to /usr/lib/libdns-9.20.32.so
-  /usr/lib/libisc-9.20.31.so moved to /usr/lib/libisc-9.20.32.so
-  /usr/lib/libisccc-9.20.31.so moved to /usr/lib/libisccc-9.20.32.so
-  /usr/lib/libisccfg-9.20.31.so moved to /usr/lib/libisccfg-9.20.32.so
-  /usr/lib/libns-9.20.31.so moved to /usr/lib/libns-9.20.32.so
+Release v2026.12.0
+==================
 
---===============9180648198913121844==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="bind-changelog.txt"
+Asynchronous aborts are unmasked on ARM
+---------------------------------------
 
-QklORCA5LjIwLjMyCi0tLS0tLS0tLS0tLQoKUmVtb3ZlZCBGZWF0dXJlcwp+fn5+fn5+fn5+fn5+
-fn5+CgotIFJlbW92ZSBsZWdhY3kgc3BlY2lhbCBoYW5kbGluZyBmb3IgU0lHLCBOWFQsIGFuZCBL
-RVkgcmVjb3Jkcy4KICBgYDQ3NjZjOWZkZDJgYAoKICBCSU5EIG5vIGxvbmdlciBhcHBsaWVzIGxl
-Z2FjeSA6cmZjOmAyNTM1YCBoYW5kbGluZyB0byB0aGUgb2Jzb2xldGUKICBgU0lHYCwgYE5YVGAg
-YW5kIGBLRVlgIHJlY29yZCB0eXBlczsgdGhleSBhcmUgbm93IHNlcnZlZCBhcyBwbGFpbiB6b25l
-CiAgZGF0YS4gWm9uZXMgd2l0aCBib3RoIGEgYENOQU1FYCBhbmQgYSBgS0VZYCBhbmQgb3IgYE5Y
-VGAgYXQgdGhlIHNhbWUKICBuYW1lIOKAlCBpbnZhbGlkIHVuZGVyIDpyZmM6YDIxODFgIOKAlCB3
-aWxsIG5vdyBmYWlsIHRvIGxvYWQgYW5kIG11c3QgYmUKICBjb3JyZWN0ZWQuIDpnbDpgIzYwMDdg
-IDpnbDpgITEzMDg4YAoKRmVhdHVyZSBDaGFuZ2VzCn5+fn5+fn5+fn5+fn5+fgoKLSBEbyBub3Qg
-Y2FjaGUgc3ludGgtZnJvbS1kbnNzZWMgYW5jaG9ycy4gYGA3ZTYxYTE5ZjZiYGAKCiAgU3ludGgt
-ZnJvbS1kbnNzZWMgbmVlZHMgdG8gYXZvaWQgc2hhZG93aW5nIGxvY2FsIHpvbmVzLiBUaGlzIHdh
-cwogIGFjaGlldmVkIGJ5IGJ1aWxkaW5nIGEgY2FjaGVkIHRhYmxlIHdpdGggbG9jYWwgem9uZXMs
-IGZvcndhcmQtb25seQogIHpvbmVzIGFuZCByb290IGhpbnRzLgoKICBCdWlsZGluZyB0aGlzIHRh
-YmxlIHdhcyBzdXJwcmlzaW5nbHkgZXhwZW5zaXZlIGF0IHN0YXJ0IHRpbWUgZm9yIHRoZQogIDFt
-IHpvbmUgc3ludGhldGljIHRlc3QsIGFuZCByZW1vdmluZyBpdCBkb2Vzbid0IHNob3cgYW55IGlt
-cGFjdCBpbgogIFNob3RndW4sIHNvIHdlIHNpbXBsaWZ5IHpvbmUgYW5kIHZpZXcgY29uZmlndXJh
-dGlvbiBieSByZW1vdmluZyBpdC4KICA6Z2w6YCExMzEwNWAKCi0gRHJvcCB0aGUgQXNzaXN0ZWQt
-YnkgY29tbWl0IHRyYWlsZXIgcmVxdWlyZW1lbnQuIGBgZWNhODc2MmYyYmBgCgogIENvbW1pdHMg
-dG8gQklORCA5IG5vIGxvbmdlciBuZWVkIGFuIEFzc2lzdGVkLWJ5IHRyYWlsZXIsIGFuZCBuZXcK
-ICBjb21taXRzIHNob3VsZCBub3QgY2Fycnkgb25lLiBUaGUgY29udHJpYnV0aW9uIGd1aWRlbGlu
-ZXMgbm93IHN0YXRlCiAgdGhhdCBMTE1zIGFyZSB0b29scyBsaWtlIGFueSBvdGhlciBhbmQgdGhh
-dCB0aGUgaHVtYW4gc3VibWl0dGVyIGlzCiAgYWx3YXlzIHJlc3BvbnNpYmxlIGZvciB0aGUgcmVz
-dWx0LiBUaGUgZGFuZ2VyIGNoZWNrcyBubyBsb25nZXIKICB2YWxpZGF0ZSB0aGUgdHJhaWxlcjsg
-QUkgdG9vbHMgbmFtZWQgaW4gQ28tQXV0aG9yZWQtQnkgb3IKICBTaWduZWQtb2ZmLWJ5IGFyZSBz
-dGlsbCByZWplY3RlZC4gOmdsOmAhMTMyMDNgCgotIFJlamVjdCBzdGFuZGFsb25lIFJSU0lHIHF1
-ZXJpZXMgd2l0aCBGT1JNRVJSLiBgYGNiYzRkMGQxODRgYAoKICBRdWVyaWVzIGZvciB0eXBlIFJS
-U0lHIGFsb25lIGFyZSBub3cgcmVqZWN0ZWQgd2l0aCBGT1JNRVJSIGJ5CiAgYXV0aG9yaXRhdGl2
-ZSBhbmQgcmVjdXJzaXZlIHNlcnZlcnM7IHNpZ25hdHVyZXMgYXJlIHJldHVybmVkIHdpdGggdGhl
-CiAgcmVjb3JkcyB0aGV5IGNvdmVyIHdoZW4gRE5TU0VDIGlzIHJlcXVlc3RlZC4gVGhlIHJlc29s
-dmVyIGFuZCBkZWx2IG5vCiAgbG9uZ2VyIHNlbmQgc3VjaCBxdWVyaWVzIHVwc3RyZWFtLiA6Z2w6
-YCExMzA4N2AKCkJ1ZyBGaXhlcwp+fn5+fn5+fn4KCi0gQWxsb3cgdmFsdWVzID4gMjU1IGZvciAi
-ZGVsdiArbWF4dG90YWxxdWVyaWVzIiBgYDFjYjU4ODNjZGVgYAoKICBUaGUgYGRuc19jbGllbnRf
-c2V0bWF4cXVlcmllcygpYCBmdW5jdGlvbiB0b29rIGEgYHVpbnQ4X3RgIHBhcmFtZXRlciwKICBi
-dXQgYGRlbHYgK21heHRvdGFscXVlcmllc2Agd2FzIHJhbmdlLWNoZWNrZWQgYXMgYW4gYHVuc2ln
-bmVkIGludGAuCiAgVGhpcyBoYXMgYmVlbiBjb3JyZWN0ZWQgYnkgYWxsb3dpbmcgYHVuc2lnbmVk
-IGludGAgaW4gYGRuc19jbGllbnRgLgogIDpnbDpgIzYzMTFgIDpnbDpgITEzMTk3YAoKLSBTdXBw
-cmVzcyAiZXJyb3IgcmVhZGluZyIgbG9ncyB3aGVuIHVzaW5nIE9mZmxpbmUgS1NLLiBgYGM5MjBm
-ODI3NTZgYAoKICBXaGVuIGluIE9mZmxpbmUgS1NLIG1vZGUsICJlcnJvciByZWFkaW5nIiBsb2cg
-d2FybmluZ3Mgd2VyZSBzdGlsbAogIGJlaW5nIGVtaXR0ZWQgd2hlbiB0aGUga2V5IGZpbGVzIGNv
-dWxkIG5vdCBiZSBmb3VuZC4gV2l0aCB0aGlzIGZlYXR1cmUKICBlbmFibGVkIGl0IGlzIGV4cGVj
-dGVkIHRoYXQgdGhlIGtleSBmaWxlcyBmb3IgdGhlIEtTSyBhcmUgbm90CiAgYXZhaWxhYmxlLCBh
-bmQgdGhlc2UgbG9nIG1lc3NhZ2VzIGFyZSBub3cgYmVpbmcgc3VwcHJlc3NlZC4KICA6Z2w6YCM2
-MzcwYCA6Z2w6YCExMzEwMWAKCi0gRml4IGFuIGlzc3VlIHdpdGggb3V0Z29pbmcgc2hhcmVkIFRD
-UCBjb25uZWN0aW9ucy4gYGBiYmIyYjcyNDk0YGAKCiAgSW4gY2VydGFpbiBzaXR1YXRpb25zLCBs
-aWtlIHdoZW4gdGhlIGFuc3dlciB0byBhIHF1ZXJ5IGFycml2ZWQgYWZ0ZXIKICB0aGUgcmVzb2x2
-ZXIgaGFzIGdpdmVuIHVwIG9uIGl0LCBCSU5EIGNvdWxkIHRyZWF0IGl0IGFzIHVuZXhwZWN0ZWQg
-YW5kCiAgY2xvc2UgdGhlIHNoYXJlZCBUQ1AgY29ubmVjdGlvbiBpbnN0ZWFkIG9mIGlnbm9yaW5n
-IHRoZSBvdXRzdGFuZGluZwogIGFuc3dlci4gVGhpcyBoYXMgYmVlbiBmaXhlZC4gOmdsOmAjNjQ2
-OWAgOmdsOmAhMTMxMDZgCgotIENvcnJlY3RseSBzaWxlbmNlICJ0eXBlIHJlZGlyZWN0IiBkZXBy
-ZWNhdGlvbiB3YXJuaW5nLiBgYDkwOWI1NTc2ZjBgYAoKICBgbmFtZWQtY2hlY2tjb25mIC1pYCBz
-aG91bGQgc2lsZW5jZSB3YXJuaW5nIG1lc3NhZ2VzIGFib3V0IGRlcHJlY2F0ZWQKICBvcHRpb25z
-LCBidXQgdGhlIG1lc3NhZ2VzIGFib3V0IGB0eXBlIHJlZGlyZWN0YCB6b25lcyB3ZXJlIHN0aWxs
-CiAgcHJpbnRlZC4gVGhpcyBoYXMgYmVlbiBmaXhlZC4gOmdsOmAjNjQ4MGAgOmdsOmAhMTMwNzhg
-CgotIEZpeCBleGNlc3NpdmUgcmV0cmllcyB3aGVuIGtleSBmaWxlcyBhcmUgbWlzc2luZy4gYGA5
-MzFmMzM3NDE4YGAKCiAgV2hlbiBrZXkgZmlsZXMgYXJlIG5vdCBhdmFpbGFibGUgdG8gYG5hbWVk
-YCwgdGhlIHJla2V5IGNvZGUgd2FzCiAgcmV0cmllZCBleGNlc3NpdmVseS4gVGhpcyBoYXMgYmVl
-biBmaXhlZCBhbmQgbm93IGl0IHdpbGwgcmV0cnkgaW4gMTAKICBtaW51dGVzLCBvciB0aGUgYGRu
-c3NlYy1sb2Fka2V5cy1pbnRlcnZhbGAsIHdoaWNoZXZlciBpcyBzaG9ydGVyLgogIDpnbDpgIzY1
-MjNgIDpnbDpgITEzMTI3YAoKLSBUaW1lb3V0IGVycm9yIG9uIHNlbmQgY29tbWFuZCBpbiBpbnRl
-cmFjdGl2ZSBuc3VwZGF0ZSBtb2RlLgogIGBgYzM4ZGVhZmUxMGBgCgogIFdoZW4gdXNpbmcgYG5z
-dXBkYXRlYCBpbiBpbnRlcmFjdGl2ZSBtb2RlLCB0aGUgYHNlbmRgIGNvbW1hbmQgY291bGQKICBm
-YWlsIHdpdGggYW4gaW1tZWRpYXRlIHRpbWVvdXQgZXJyb3IuIFRoaXMgaXMgbm93IGZpeGVkLiA6
-Z2w6YCM2NTQ0YAogIDpnbDpgITEzMTg3YAoKLSBGaXggZnV6emluZy4gYGBiODEwYjM1NjhlYGAK
-ICA6Z2w6YCExMzE3NmAK
+barebox now unmasks asynchronous aborts (SError on ARM64) as soon as its
+exception vectors are installed in the PBL and in barebox proper. They used
+to stay masked until Linux unmasked them, which then warned about a pending
+abort on ARM32 (``Hit pending asynchronous external abort``) and usually
+panicked on ARM64.
 
---===============9180648198913121844==
+An asynchronous abort caused by barebox or left pending by an earlier boot
+stage now stops barebox with an exception instead, also on boards that
+booted with that warning so far. The access that triggers it, e.g. to
+unclocked or powered down hardware, needs to be fixed.
+
+Boot related globalvars are reverted after booting
+--------------------------------------------------
+
+``global.bootm.*``, ``global.linux.*``, ``global.of.*`` and
+``global.boot.watchdog_timeout`` are now snapshotted before each boot
+entry and each bootm and restored afterwards, so changes made while
+booting no longer leak into subsequent boot attempts.
+
+Boot entries therefore no longer need to put Kernel command line options
+into ``global.linux.bootargs.dyn.*``. The boot scripts shipped with the
+default environment have dropped the ``.dyn`` infix.
+
+``global.linux.bootargs.dyn.*`` variables are no longer cleared after a
+boot entry returns, but restored to their previous values. Values set
+in this namespace before calling ``boot`` are thus kept and passed to
+all boot entries instead of only the first one. Settings meant for all
+boot entries should be put into a different variable, e.g.
+``global.linux.bootargs.base``, as ``.dyn`` no longer has a special
+meaning.
+
+Clock mux rate selection
+------------------------
+
+The default rate selection for mux clocks has been aligned with Linux.
+Previously, barebox mux clocks selected the parent whose rate was closest
+to the requested rate. Now, the default behavior is to select the highest
+parent rate that does not exceed the requested rate (round-down).
+
+Drivers that need the old closest-rate behavior should set the
+``CLK_MUX_ROUND_CLOSEST`` flag on the mux clock.
+
+Round-down can also fail where the old code could not: when every parent
+runs faster than the requested rate there is no candidate left, and
+``clk_round_rate()`` and ``clk_set_rate()`` return ``-EINVAL`` instead of
+settling on the closest parent.
+
+clk_ops::round_rate removed
+---------------------------
+
+``struct clk_ops`` no longer has a ``round_rate`` callback; clock drivers
+now implement ``determine_rate`` instead, as in Linux. A ``round_rate``
+implementation translates mechanically::
+
+  -static long foo_round_rate(struct clk_hw *hw, unsigned long rate,
+  -                           unsigned long *prate)
+  +static int foo_determine_rate(struct clk_hw *hw,
+  +                              struct clk_rate_request *req)
+   {
+  -        return compute(rate, *prate);
+  +        req->rate = compute(req->rate, req->best_parent_rate);
+  +        return 0;
+   }
+
+Where ``round_rate`` wrote back a new parent rate through ``*prate``,
+``determine_rate`` assigns ``req->best_parent_rate``; the framework
+propagates that to the parent when ``CLK_SET_RATE_PARENT`` is set. A
+``determine_rate`` can additionally pick a different parent by setting
+``req->best_parent_hw``, which ``round_rate`` had no way to express.
+
+``clk_set_rate()`` on a clock that cannot change its rate at all -- no
+``set_rate``, no ``determine_rate`` and no ``CLK_SET_RATE_PARENT`` --
+now returns 0 and leaves the rate alone, where it used to return
+``-ENOSYS``. This matches Linux' ``clk_core_set_rate_nolock()``, which
+bails out with 0 once the rounded rate equals the current one. Use
+``clk_round_rate()`` to find out which rate a clock will settle on.
+
+devboot is now an option of the boot command
+---------------------------------------------
+
+devboot is implemented in C as the ``-D`` option of the ``boot`` command,
+which needs ``CONFIG_BOOT_DEVBOOT``. The ``devboot`` command remains as a
+shorthand for ``boot -D``, so ``devboot mmc`` keeps working as before.
+
+The ``devboot`` boot target has been removed. Configurations booting with
+devboot by default through it, like::
+
+  nv boot.default=devboot@system0
+
+now fail with ``Nothing bootable found on 'devboot@system0'``. Set the
+boot target directly and enable devboot separately instead::
+
+  nv boot.default=system0
+  nv boot.devboot=1
+
+Kernel command line fragments set by the devboot script no longer need the
+``global.linux.bootargs.devboot.`` namespace: all changes the script makes
+to the boot related globalvars are reverted once the ``boot`` command
+returns.
+
+EFI applications booted via bootm no longer return to barebox
+-------------------------------------------------------------
+
+When barebox runs as EFI payload, :ref:`command_bootm` now shuts down
+barebox before starting any EFI application, not only EFI-stubbed Linux
+kernels. If the application returns, barebox exits to the firmware instead
+of returning to the shell or trying the next boot entry.
+
+EFI applications that are expected to return, like an EFI shell, should be
+executed directly from the shell instead.
+
+EFI-stubbed kernels started from the shell get no Linux bootargs
+----------------------------------------------------------------
+
+When barebox runs as EFI payload, an EFI-stubbed Linux kernel executed
+directly from the shell, e.g. ``/boot/bzImage``, used to get the
+``global.linux.bootargs.*`` variables as its load options and thus as
+kernel command line. Now it only gets the arguments following its path on
+the command line, usually none, so the kernel starts without ``console=``
+and the other options configured in barebox.
+
+Boot the kernel with :ref:`command_bootm` instead, which keeps passing the
+Linux bootargs (see :ref:`efi_load_options`).
+
+Legacy bootargs variable ignored with CONFIG_FLEXIBLE_BOOTARGS
+--------------------------------------------------------------
+
+With ``CONFIG_FLEXIBLE_BOOTARGS`` enabled, the kernel command line used to
+fall back to the legacy ``bootargs`` environment variable whenever the
+concatenation of all ``global.linux.bootargs.*`` variables came out empty.
+This fallback is gone, only the global variables are used now.
+
+The fallback was already mostly unreachable: once a boot entry had run,
+``global.linux.bootargs.dyn.ip`` and ``global.linux.bootargs.dyn.root`` were
+registered and the separator between the two empty variables made the
+concatenation non-empty.
+
+Set ``global.linux.bootargs.base`` instead of ``bootargs``, or disable
+``CONFIG_FLEXIBLE_BOOTARGS`` to keep using the legacy variable.
+
+``global.linux.mtdparts.*`` and ``global.linux.blkdevparts.*`` are now
+passed to the kernel even if no ``global.linux.bootargs.*`` variable has a
+value. Previously, they were dropped along with taking the fallback.
+
+Absolute symlinks are resolved from the root directory
+------------------------------------------------------
+
+The target of an absolute symbolic link is now looked up from barebox' root
+directory, like in Linux. It used to be looked up relative to the directory
+containing the link, so that a link ``/tmp/b`` to ``/tmp/a`` resolved to
+``/tmp/tmp/a``.
+
+Relative links are not affected. This includes the links generated by
+Debian and Ubuntu (``/vmlinuz`` and ``/initrd.img`` pointing to
+``boot/...``), by OpenEmbedded (``/boot/Image`` pointing to
+``Image-<version>``) and the merged-/usr links like ``/lib`` pointing to
+``usr/lib``.
+
+The old lookup only found the intended file for absolute links in the top
+directory of a mounted root file system. None of the generators above
+creates these, so only hand-made links are affected, e.g. ``/Image``
+pointing to ``/boot/Image-6.12`` on a root file system mounted at
+``/mnt/mmc0.1``. ``bootm /mnt/mmc0.1/Image`` now looks for
+``/boot/Image-6.12`` in barebox' root directory and fails. Make the link
+relative (``boot/Image-6.12``), or pass the path of the link target
+directly.
+
+Orion NAND flash is now called nand0
+------------------------------------
+
+The NAND controller driver of the Marvell Orion and Kirkwood SoCs now
+registers its flash as ``nand0`` like all other raw NAND drivers, so
+``/dev/orion_nand0`` and its partitions, e.g. ``/dev/orion_nand0.barebox``,
+become ``/dev/nand0`` and ``/dev/nand0.barebox``. Board code and
+environments using the old names need to be adapted.
+
+As the driver failed to probe in releases since v2024.05.0, this mainly
+concerns setups updated from older releases.
+
+--===============5901144996413752953==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-bind-upgrade-9.20.31-9.20.32.patch"
+ filename="0001-barebox-tools-upgrade-2026.11.0-2026.12.0.patch"
 
-RnJvbSBjMGVkZTViOTdlODNhMzI1NzhjMTkzMDU0NzI1MGM0OWM5MjU0OGZmIE1vbiBTZXAgMTcg
+RnJvbSAwNGVjYzEzZjYzM2VjODFhYjc1YTUxOGRmOTEzYjk3NjVjOWRmNzZiIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFRodSwgMTcgRGVjIDIwMjYgMDU6MTY6NDMgKzAwMDAKU3ViamVjdDogW1BBVENIXSBi
-aW5kOiB1cGdyYWRlIDkuMjAuMzEgLT4gOS4yMC4zMgpNSU1FLVZlcnNpb246IDEuMApDb250ZW50
-LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFuc2Zlci1FbmNvZGlu
-ZzogOGJpdAoKQklORCA5LjIwLjMyCi0tLS0tLS0tLS0tLQoKUmVtb3ZlZCBGZWF0dXJlcwp+fn5+
-fn5+fn5+fn5+fn5+CgotIFJlbW92ZSBsZWdhY3kgc3BlY2lhbCBoYW5kbGluZyBmb3IgU0lHLCBO
-WFQsIGFuZCBLRVkgcmVjb3Jkcy4KICBgYDQ3NjZjOWZkZDJgYAoKICBCSU5EIG5vIGxvbmdlciBh
-cHBsaWVzIGxlZ2FjeSA6cmZjOmAyNTM1YCBoYW5kbGluZyB0byB0aGUgb2Jzb2xldGUKICBgU0lH
-YCwgYE5YVGAgYW5kIGBLRVlgIHJlY29yZCB0eXBlczsgdGhleSBhcmUgbm93IHNlcnZlZCBhcyBw
-bGFpbiB6b25lCiAgZGF0YS4gWm9uZXMgd2l0aCBib3RoIGEgYENOQU1FYCBhbmQgYSBgS0VZYCBh
-bmQgb3IgYE5YVGAgYXQgdGhlIHNhbWUKICBuYW1lIOKAlCBpbnZhbGlkIHVuZGVyIDpyZmM6YDIx
-ODFgIOKAlCB3aWxsIG5vdyBmYWlsIHRvIGxvYWQgYW5kIG11c3QgYmUKICBjb3JyZWN0ZWQuIDpn
-bDpgIzYwMDdgIDpnbDpgITEzMDg4YAoKRmVhdHVyZSBDaGFuZ2VzCn5+fn5+fn5+fn5+fn5+fgoK
-LSBEbyBub3QgY2FjaGUgc3ludGgtZnJvbS1kbnNzZWMgYW5jaG9ycy4gYGA3ZTYxYTE5ZjZiYGAK
-CiAgU3ludGgtZnJvbS1kbnNzZWMgbmVlZHMgdG8gYXZvaWQgc2hhZG93aW5nIGxvY2FsIHpvbmVz
-LiBUaGlzIHdhcwogIGFjaGlldmVkIGJ5IGJ1aWxkaW5nIGEgY2FjaGVkIHRhYmxlIHdpdGggbG9j
-YWwgem9uZXMsIGZvcndhcmQtb25seQogIHpvbmVzIGFuZCByb290IGhpbnRzLgoKICBCdWlsZGlu
-ZyB0aGlzIHRhYmxlIHdhcyBzdXJwcmlzaW5nbHkgZXhwZW5zaXZlIGF0IHN0YXJ0IHRpbWUgZm9y
-IHRoZQogIDFtIHpvbmUgc3ludGhldGljIHRlc3QsIGFuZCByZW1vdmluZyBpdCBkb2Vzbid0IHNo
-b3cgYW55IGltcGFjdCBpbgogIFNob3RndW4sIHNvIHdlIHNpbXBsaWZ5IHpvbmUgYW5kIHZpZXcg
-Y29uZmlndXJhdGlvbiBieSByZW1vdmluZyBpdC4KICA6Z2w6YCExMzEwNWAKCi0gRHJvcCB0aGUg
-QXNzaXN0ZWQtYnkgY29tbWl0IHRyYWlsZXIgcmVxdWlyZW1lbnQuIGBgZWNhODc2MmYyYmBgCgog
-IENvbW1pdHMgdG8gQklORCA5IG5vIGxvbmdlciBuZWVkIGFuIEFzc2lzdGVkLWJ5IHRyYWlsZXIs
-IGFuZCBuZXcKICBjb21taXRzIHNob3VsZCBub3QgY2Fycnkgb25lLiBUaGUgY29udHJpYnV0aW9u
-IGd1aWRlbGluZXMgbm93IHN0YXRlCiAgdGhhdCBMTE1zIGFyZSB0b29scyBsaWtlIGFueSBvdGhl
-ciBhbmQgdGhhdCB0aGUgaHVtYW4gc3VibWl0dGVyIGlzCiAgYWx3YXlzIHJlc3BvbnNpYmxlIGZv
-ciB0aGUgcmVzdWx0LiBUaGUgZGFuZ2VyIGNoZWNrcyBubyBsb25nZXIKICB2YWxpZGF0ZSB0aGUg
-dHJhaWxlcjsgQUkgdG9vbHMgbmFtZWQgaW4gQ28tQXV0aG9yZWQtQnkgb3IKICBTaWduZWQtb2Zm
-LWJ5IGFyZSBzdGlsbCByZWplY3RlZC4gOmdsOmAhMTMyMDNgCgotIFJlamVjdCBzdGFuZGFsb25l
-IFJSU0lHIHF1ZXJpZXMgd2l0aCBGT1JNRVJSLiBgYGNiYzRkMGQxODRgYAoKICBRdWVyaWVzIGZv
-ciB0eXBlIFJSU0lHIGFsb25lIGFyZSBub3cgcmVqZWN0ZWQgd2l0aCBGT1JNRVJSIGJ5CiAgYXV0
-aG9yaXRhdGl2ZSBhbmQgcmVjdXJzaXZlIHNlcnZlcnM7IHNpZ25hdHVyZXMgYXJlIHJldHVybmVk
-IHdpdGggdGhlCiAgcmVjb3JkcyB0aGV5IGNvdmVyIHdoZW4gRE5TU0VDIGlzIHJlcXVlc3RlZC4g
-VGhlIHJlc29sdmVyIGFuZCBkZWx2IG5vCiAgbG9uZ2VyIHNlbmQgc3VjaCBxdWVyaWVzIHVwc3Ry
-ZWFtLiA6Z2w6YCExMzA4N2AKCkJ1ZyBGaXhlcwp+fn5+fn5+fn4KCi0gQWxsb3cgdmFsdWVzID4g
-MjU1IGZvciAiZGVsdiArbWF4dG90YWxxdWVyaWVzIiBgYDFjYjU4ODNjZGVgYAoKICBUaGUgYGRu
-c19jbGllbnRfc2V0bWF4cXVlcmllcygpYCBmdW5jdGlvbiB0b29rIGEgYHVpbnQ4X3RgIHBhcmFt
-ZXRlciwKICBidXQgYGRlbHYgK21heHRvdGFscXVlcmllc2Agd2FzIHJhbmdlLWNoZWNrZWQgYXMg
-YW4gYHVuc2lnbmVkIGludGAuCiAgVGhpcyBoYXMgYmVlbiBjb3JyZWN0ZWQgYnkgYWxsb3dpbmcg
-YHVuc2lnbmVkIGludGAgaW4gYGRuc19jbGllbnRgLgogIDpnbDpgIzYzMTFgIDpnbDpgITEzMTk3
-YAoKLSBTdXBwcmVzcyAiZXJyb3IgcmVhZGluZyIgbG9ncyB3aGVuIHVzaW5nIE9mZmxpbmUgS1NL
-LiBgYGM5MjBmODI3NTZgYAoKICBXaGVuIGluIE9mZmxpbmUgS1NLIG1vZGUsICJlcnJvciByZWFk
-aW5nIiBsb2cgd2FybmluZ3Mgd2VyZSBzdGlsbAogIGJlaW5nIGVtaXR0ZWQgd2hlbiB0aGUga2V5
-IGZpbGVzIGNvdWxkIG5vdCBiZSBmb3VuZC4gV2l0aCB0aGlzIGZlYXR1cmUKICBlbmFibGVkIGl0
-IGlzIGV4cGVjdGVkIHRoYXQgdGhlIGtleSBmaWxlcyBmb3IgdGhlIEtTSyBhcmUgbm90CiAgYXZh
-aWxhYmxlLCBhbmQgdGhlc2UgbG9nIG1lc3NhZ2VzIGFyZSBub3cgYmVpbmcgc3VwcHJlc3NlZC4K
-ICA6Z2w6YCM2MzcwYCA6Z2w6YCExMzEwMWAKCi0gRml4IGFuIGlzc3VlIHdpdGggb3V0Z29pbmcg
-c2hhcmVkIFRDUCBjb25uZWN0aW9ucy4gYGBiYmIyYjcyNDk0YGAKCiAgSW4gY2VydGFpbiBzaXR1
-YXRpb25zLCBsaWtlIHdoZW4gdGhlIGFuc3dlciB0byBhIHF1ZXJ5IGFycml2ZWQgYWZ0ZXIKICB0
-aGUgcmVzb2x2ZXIgaGFzIGdpdmVuIHVwIG9uIGl0LCBCSU5EIGNvdWxkIHRyZWF0IGl0IGFzIHVu
-ZXhwZWN0ZWQgYW5kCiAgY2xvc2UgdGhlIHNoYXJlZCBUQ1AgY29ubmVjdGlvbiBpbnN0ZWFkIG9m
-IGlnbm9yaW5nIHRoZSBvdXRzdGFuZGluZwogIGFuc3dlci4gVGhpcyBoYXMgYmVlbiBmaXhlZC4g
-OmdsOmAjNjQ2OWAgOmdsOmAhMTMxMDZgCgotIENvcnJlY3RseSBzaWxlbmNlICJ0eXBlIHJlZGly
-ZWN0IiBkZXByZWNhdGlvbiB3YXJuaW5nLiBgYDkwOWI1NTc2ZjBgYAoKICBgbmFtZWQtY2hlY2tj
-b25mIC1pYCBzaG91bGQgc2lsZW5jZSB3YXJuaW5nIG1lc3NhZ2VzIGFib3V0IGRlcHJlY2F0ZWQK
-ICBvcHRpb25zLCBidXQgdGhlIG1lc3NhZ2VzIGFib3V0IGB0eXBlIHJlZGlyZWN0YCB6b25lcyB3
-ZXJlIHN0aWxsCiAgcHJpbnRlZC4gVGhpcyBoYXMgYmVlbiBmaXhlZC4gOmdsOmAjNjQ4MGAgOmds
-OmAhMTMwNzhgCgotIEZpeCBleGNlc3NpdmUgcmV0cmllcyB3aGVuIGtleSBmaWxlcyBhcmUgbWlz
-c2luZy4gYGA5MzFmMzM3NDE4YGAKCiAgV2hlbiBrZXkgZmlsZXMgYXJlIG5vdCBhdmFpbGFibGUg
-dG8gYG5hbWVkYCwgdGhlIHJla2V5IGNvZGUgd2FzCiAgcmV0cmllZCBleGNlc3NpdmVseS4gVGhp
-cyBoYXMgYmVlbiBmaXhlZCBhbmQgbm93IGl0IHdpbGwgcmV0cnkgaW4gMTAKICBtaW51dGVzLCBv
-ciB0aGUgYGRuc3NlYy1sb2Fka2V5cy1pbnRlcnZhbGAsIHdoaWNoZXZlciBpcyBzaG9ydGVyLgog
-IDpnbDpgIzY1MjNgIDpnbDpgITEzMTI3YAoKLSBUaW1lb3V0IGVycm9yIG9uIHNlbmQgY29tbWFu
-ZCBpbiBpbnRlcmFjdGl2ZSBuc3VwZGF0ZSBtb2RlLgogIGBgYzM4ZGVhZmUxMGBgCgogIFdoZW4g
-dXNpbmcgYG5zdXBkYXRlYCBpbiBpbnRlcmFjdGl2ZSBtb2RlLCB0aGUgYHNlbmRgIGNvbW1hbmQg
-Y291bGQKICBmYWlsIHdpdGggYW4gaW1tZWRpYXRlIHRpbWVvdXQgZXJyb3IuIFRoaXMgaXMgbm93
-IGZpeGVkLiA6Z2w6YCM2NTQ0YAogIDpnbDpgITEzMTg3YAoKLSBGaXggZnV6emluZy4gYGBiODEw
-YjM1NjhlYGAKICA6Z2w6YCExMzE3NmAKLS0tCiAuLi4vYmluZC9iaW5kLzAwMDEtYXZvaWQtc3Rh
-cnQtZmFpbHVyZS13aXRoLWJpbmQtdXNlci5wYXRjaCAgIHwgMiArLQogLi4uLzAwMDEtbTQtQmFj
-a3BvcnQtYXhfcHJvZ19jY19mb3JfYnVpbGQubTQtbWFjcm9zLnBhdGNoICAgICB8IDIgKy0KIC4u
-LjAwMDEtbmFtZWQtbHdyZXNkLVYtYW5kLXN0YXJ0LWxvZy1oaWRlLWJ1aWxkLW9wdGlvbnMucGF0
-Y2ggfCA0ICsrLS0KIC4uLmJpbmQtZW5zdXJlLXNlYXJjaGluZy1mb3ItanNvbi1oZWFkZXJzLXNl
-YXJjaGVzLXN5c3IucGF0Y2ggfCA0ICsrLS0KIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmlu
-ZC9iaW5kL2NvbmYucGF0Y2ggICAgICAgICAgICAgICAgfCAyICstCiAuLi4vYmluZC9iaW5kL2lu
-aXQuZC1hZGQtc3VwcG9ydC1mb3ItcmVhZC1vbmx5LXJvb3Rmcy5wYXRjaCAgIHwgMiArLQogLi4u
-L2JpbmQvYmluZC9tYWtlLWV0Yy1pbml0ZC1iaW5kLXN0b3Atd29yay5wYXRjaCAgICAgICAgICAg
-ICB8IDIgKy0KIC4uLi9iaW5kL3tiaW5kXzkuMjAuMzEuYmIgPT4gYmluZF85LjIwLjMyLmJifSAg
-ICAgICAgICAgICAgICAgfCAyICstCiA4IGZpbGVzIGNoYW5nZWQsIDEwIGluc2VydGlvbnMoKyks
-IDEwIGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC97
-YmluZF85LjIwLjMxLmJiID0+IGJpbmRfOS4yMC4zMi5iYn0gKDk3JSkKCmRpZmYgLS1naXQgYS9t
-ZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC8wMDAxLWF2b2lkLXN0YXJ0LWZhaWx1
-cmUtd2l0aC1iaW5kLXVzZXIucGF0Y2ggYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQv
-YmluZC8wMDAxLWF2b2lkLXN0YXJ0LWZhaWx1cmUtd2l0aC1iaW5kLXVzZXIucGF0Y2gKaW5kZXgg
-M2EzOGNmOTNmMS4uYjA5NGNhNDg3OSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rp
-dml0eS9iaW5kL2JpbmQvMDAwMS1hdm9pZC1zdGFydC1mYWlsdXJlLXdpdGgtYmluZC11c2VyLnBh
-dGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kLzAwMDEtYXZvaWQt
-c3RhcnQtZmFpbHVyZS13aXRoLWJpbmQtdXNlci5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20g
-YWZlNGI1ZDlhNTQxZjVlZmViODAxMTc0MmNmM2I5M2ZiMjdkYzIxZSBNb24gU2VwIDE3IDAwOjAw
-OjAwIDIwMDEKK0Zyb20gZjM1NjdiYzBkYjRkODNlYWI5MDIwOWU2Njg2ODA4MWYxYzM5MWJjMyBN
-b24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IENoZW4gUWkgPFFpLkNoZW5Ad2luZHJpdmVy
-LmNvbT4KIERhdGU6IE1vbiwgMTUgT2N0IDIwMTggMTY6NTU6MDkgKzA4MDAKIFN1YmplY3Q6IFtQ
-QVRDSF0gYXZvaWQgc3RhcnQgZmFpbHVyZSB3aXRoIGJpbmQgdXNlcgpkaWZmIC0tZ2l0IGEvbWV0
-YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2JpbmQvMDAwMS1tNC1CYWNrcG9ydC1heF9wcm9n
-X2NjX2Zvcl9idWlsZC5tNC1tYWNyb3MucGF0Y2ggYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5
-L2JpbmQvYmluZC8wMDAxLW00LUJhY2twb3J0LWF4X3Byb2dfY2NfZm9yX2J1aWxkLm00LW1hY3Jv
-cy5wYXRjaAppbmRleCBkOGZmZjZmZmI3Li43MjQ5YzViNDhlIDEwMDY0NAotLS0gYS9tZXRhL3Jl
-Y2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC8wMDAxLW00LUJhY2twb3J0LWF4X3Byb2dfY2Nf
-Zm9yX2J1aWxkLm00LW1hY3Jvcy5wYXRjaAorKysgYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5
-L2JpbmQvYmluZC8wMDAxLW00LUJhY2twb3J0LWF4X3Byb2dfY2NfZm9yX2J1aWxkLm00LW1hY3Jv
-cy5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gMWU2MWIyZGU4YThiMDhkMTg5MDA4ZmNhOWRk
-YjA2YjZlODQxYmNjYSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gODIzOTA0YTY5Yjlh
-NTY0YjU4ZDg2YTc0ZjgxMjI0MjIzMDQ3ZmFiZiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZy
-b206IEtoZW0gUmFqIDxraGVtLnJhakBvc3MucXVhbGNvbW0uY29tPgogRGF0ZTogRnJpLCAxMCBB
-cHIgMjAyNiAyMzozMzo0OSArMDAwMAogU3ViamVjdDogW1BBVENIXSBtNDogQmFja3BvcnQgYXhf
-cHJvZ19jY19mb3JfYnVpbGQubTQgbWFjcm9zCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29u
-bmVjdGl2aXR5L2JpbmQvYmluZC8wMDAxLW5hbWVkLWx3cmVzZC1WLWFuZC1zdGFydC1sb2ctaGlk
-ZS1idWlsZC1vcHRpb25zLnBhdGNoIGIvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2Jp
-bmQvMDAwMS1uYW1lZC1sd3Jlc2QtVi1hbmQtc3RhcnQtbG9nLWhpZGUtYnVpbGQtb3B0aW9ucy5w
-YXRjaAppbmRleCA3MzAyYzc4NjE0Li41ZTk5Y2EyMTFkIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lw
-ZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC8wMDAxLW5hbWVkLWx3cmVzZC1WLWFuZC1zdGFydC1s
-b2ctaGlkZS1idWlsZC1vcHRpb25zLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZp
-dHkvYmluZC9iaW5kLzAwMDEtbmFtZWQtbHdyZXNkLVYtYW5kLXN0YXJ0LWxvZy1oaWRlLWJ1aWxk
-LW9wdGlvbnMucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIGJhYWQ2NTQ1NjRjNzI3ZjEyNTI4
-NzgzZjQ5MjFmMzIzYzZjZjU3OGMgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tIGU0NjMz
-MTk2MjFlZTU1OTFmOWIwYTAyNTIxNTY5NWEyOTQ0ZTU0ZjkgTW9uIFNlcCAxNyAwMDowMDowMCAy
-MDAxCiBGcm9tOiBIb25neHUgSmlhIDxob25neHUuamlhQHdpbmRyaXZlci5jb20+CiBEYXRlOiBN
-b24sIDI3IEF1ZyAyMDE4IDIxOjI0OjIwICswODAwCiBTdWJqZWN0OiBbUEFUQ0hdIGBuYW1lZC9s
-d3Jlc2QgLVYnIGFuZCBzdGFydCBsb2cgaGlkZSBidWlsZCBvcHRpb25zCkBAIC0yMCw3ICsyMCw3
-IEBAIFNpZ25lZC1vZmYtYnk6IEFybWluIEt1c3RlciA8YWt1c3RlckBtdmlzdGEuY29tPgogIDEg
-ZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogCiBkaWZmIC0tZ2l0
-IGEvY29uZmlndXJlLmFjIGIvY29uZmlndXJlLmFjCi1pbmRleCA4NmViZjQ0Li5iZmVmODU1IDEw
-MDY0NAoraW5kZXggMzk2OWIzYi4uZTY2YWFmNiAxMDA2NDQKIC0tLSBhL2NvbmZpZ3VyZS5hYwog
-KysrIGIvY29uZmlndXJlLmFjCiBAQCAtMzUsNyArMzUsNyBAQCBBQ19ERUZJTkUoW1BBQ0tBR0Vf
-VkVSU0lPTl9FWFRSQV0sIFsiXVtiaW5kX1ZFUlNJT05fRVhUUkFdWyJdLCBbQklORCA5IEV4dHJh
-IHBhcgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2JpbmQvYmlu
-ZC1lbnN1cmUtc2VhcmNoaW5nLWZvci1qc29uLWhlYWRlcnMtc2VhcmNoZXMtc3lzci5wYXRjaCBi
-L21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL2JpbmQtZW5zdXJlLXNlYXJjaGlu
-Zy1mb3ItanNvbi1oZWFkZXJzLXNlYXJjaGVzLXN5c3IucGF0Y2gKaW5kZXggNDc3OWNhNzU4OS4u
-ODZlYmU4MGZlMCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2Jp
-bmQvYmluZC1lbnN1cmUtc2VhcmNoaW5nLWZvci1qc29uLWhlYWRlcnMtc2VhcmNoZXMtc3lzci5w
-YXRjaAorKysgYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC9iaW5kLWVuc3Vy
-ZS1zZWFyY2hpbmctZm9yLWpzb24taGVhZGVycy1zZWFyY2hlcy1zeXNyLnBhdGNoCkBAIC0xLDQg
-KzEsNCBAQAotRnJvbSBmMjhlNTEyNGRkYzMwYTI0ZjJlZjMxZTBiYWIxZmJiZDE5YjZkYWI3IE1v
-biBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSBhY2M3NTJiNjdkN2Y1YjIzZjk1NTc5YmMxNmFm
-Njc3YzkyZDYzMTMxIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogUGF1bCBHb3J0bWFr
-ZXIgPHBhdWwuZ29ydG1ha2VyQHdpbmRyaXZlci5jb20+CiBEYXRlOiBUdWUsIDkgSnVuIDIwMTUg
-MTE6MjI6MDAgLTA0MDAKIFN1YmplY3Q6IFtQQVRDSF0gYmluZDogZW5zdXJlIHNlYXJjaGluZyBm
-b3IganNvbiBoZWFkZXJzIHNlYXJjaGVzIHN5c3Jvb3QKQEAgLTMyLDcgKzMyLDcgQEAgU2lnbmVk
-LW9mZi1ieTogUGF1bCBHb3J0bWFrZXIgPHBhdWwuZ29ydG1ha2VyQHdpbmRyaXZlci5jb20+CiAg
-MSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiAKIGRpZmYgLS1n
-aXQgYS9jb25maWd1cmUuYWMgYi9jb25maWd1cmUuYWMKLWluZGV4IDk5OTNiNDEuLjg2ZWJmNDQg
-MTAwNjQ0CitpbmRleCBlMDMwYjY5Li4zOTY5YjNiIDEwMDY0NAogLS0tIGEvY29uZmlndXJlLmFj
-CiArKysgYi9jb25maWd1cmUuYWMKIEBAIC04NzIsNyArODcyLDcgQEAgQVNfQ0FTRShbJHdpdGhf
-bG1kYl0sCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC9j
-b25mLnBhdGNoIGIvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9iaW5kL2JpbmQvY29uZi5wYXRj
-aAppbmRleCBlYzQ1YTYxMWZkLi5jZjU0YjI5NzQ2IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMt
-Y29ubmVjdGl2aXR5L2JpbmQvYmluZC9jb25mLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25u
-ZWN0aXZpdHkvYmluZC9iaW5kL2NvbmYucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIGQyNjM0
-MjA1YjExZTQ4MzFkNjJiMjdjY2FmMzgyYzFhM2RkYjI0MzkgTW9uIFNlcCAxNyAwMDowMDowMCAy
-MDAxCitGcm9tIGVlN2ZiMjY4MDE2ODFkNzg2YWM5NGU4NGNjNGZlYzBjOTllMDgwMGEgTW9uIFNl
-cCAxNyAwMDowMDowMCAyMDAxCiBGcm9tOiBRaW5nIEhlIDxxaW5nLmhlQGludGVsLmNvbT4KIERh
-dGU6IFR1ZSwgMzAgTm92IDIwMTAgMTM6MzU6NDIgKzA4MDAKIFN1YmplY3Q6IFtQQVRDSF0gYmlu
-ZDogYWRkIG5ldyByZWNpcGUKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkv
-YmluZC9iaW5kL2luaXQuZC1hZGQtc3VwcG9ydC1mb3ItcmVhZC1vbmx5LXJvb3Rmcy5wYXRjaCBi
-L21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL2luaXQuZC1hZGQtc3VwcG9ydC1m
-b3ItcmVhZC1vbmx5LXJvb3Rmcy5wYXRjaAppbmRleCA3NzE2NzMxMzk2Li4yNDExOGFkNjEyIDEw
-MDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZC9pbml0LmQtYWRk
-LXN1cHBvcnQtZm9yLXJlYWQtb25seS1yb290ZnMucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWNv
-bm5lY3Rpdml0eS9iaW5kL2JpbmQvaW5pdC5kLWFkZC1zdXBwb3J0LWZvci1yZWFkLW9ubHktcm9v
-dGZzLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSAwNDUwMTZjMWU3MjBjOTFjNWUwODIxYThk
-NjRlNTUwZGUxYzgyM2FmIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSBlODNlNmMzNmM4
-YTY5MDI2NDY3OWFmZjIwZTUxZTczYzliNzE3ZWUxIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQog
-RnJvbTogQ2hlbiBRaSA8UWkuQ2hlbkB3aW5kcml2ZXIuY29tPgogRGF0ZTogVGh1LCAyNyBNYXIg
-MjAxNCAwMjozNDo0MSArMDAwMAogU3ViamVjdDogW1BBVENIXSBpbml0LmQ6IGFkZCBzdXBwb3J0
-IGZvciByZWFkLW9ubHkgcm9vdGZzCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2
-aXR5L2JpbmQvYmluZC9tYWtlLWV0Yy1pbml0ZC1iaW5kLXN0b3Atd29yay5wYXRjaCBiL21ldGEv
-cmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL21ha2UtZXRjLWluaXRkLWJpbmQtc3RvcC13
-b3JrLnBhdGNoCmluZGV4IDJkNTlhNTRiOGQuLmE3ZWJiNDVmZjQgMTAwNjQ0Ci0tLSBhL21ldGEv
-cmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL21ha2UtZXRjLWluaXRkLWJpbmQtc3RvcC13
-b3JrLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kL21ha2Ut
-ZXRjLWluaXRkLWJpbmQtc3RvcC13b3JrLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSAxOThj
-YWYyNTA3YTNiNTFiMTFlM2FiYzNhM2FjMjdjZDc1MTUyZGFiIE1vbiBTZXAgMTcgMDA6MDA6MDAg
-MjAwMQorRnJvbSBhYTY2ZDlkYTI5Njc1OTY4MDg5MjliODk2ZjJjYjcxNTQ4NjMxZGJjIE1vbiBT
-ZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogUm95IExpIDxyb25ncWluZy5saUB3aW5kcml2ZXIu
-Y29tPgogRGF0ZTogVGh1LCAxNSBOb3YgMjAxMiAwMjoyNzo1NCArMDAwMAogU3ViamVjdDogW1BB
-VENIXSBiaW5kOiBtYWtlICIvZXRjL2luaXQuZC9iaW5kIHN0b3AiIHdvcmsKZGlmZiAtLWdpdCBh
-L21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kXzkuMjAuMzEuYmIgYi9tZXRhL3Jl
-Y2lwZXMtY29ubmVjdGl2aXR5L2JpbmQvYmluZF85LjIwLjMyLmJiCnNpbWlsYXJpdHkgaW5kZXgg
-OTclCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kXzkuMjAu
-MzEuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvYmluZC9iaW5kXzkuMjAu
-MzIuYmIKaW5kZXggZjRmZTM1NTVlNy4uNTYxZjFlYzRkZSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNp
-cGVzLWNvbm5lY3Rpdml0eS9iaW5kL2JpbmRfOS4yMC4zMS5iYgorKysgYi9tZXRhL3JlY2lwZXMt
-Y29ubmVjdGl2aXR5L2JpbmQvYmluZF85LjIwLjMyLmJiCkBAIC0yMSw3ICsyMSw3IEBAIFNSQ19V
-UkkgPSAiaHR0cHM6Ly9mdHAuaXNjLm9yZy9pc2MvYmluZDkvJHtQVn0vJHtCUE59LSR7UFZ9LnRh
-ci54eiBcCiAgICAgICAgICAgIGZpbGU6Ly8wMDAxLW00LUJhY2twb3J0LWF4X3Byb2dfY2NfZm9y
-X2J1aWxkLm00LW1hY3Jvcy5wYXRjaCBcCiAgICAgICAgICAgICIKIAotU1JDX1VSSVtzaGEyNTZz
-dW1dID0gIjliZmVjZDUwM2VjNzkyMDlkMzIxMDUzNjg5Yzc5NGRhOWY4ZGJhOTkzYTI0ZTljZDZi
-ZDdhYTg3Y2RmNDEyMmYiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiMzA5YjFhY2RkODJjZjdkYTBk
-NDNjMmQ0YjZkOTk1YTQxZjg3NjRkZWM5ZGY3ZjIxNGFjZGQ3NDExOTliYmYzYyIKIAogVVBTVFJF
-QU1fQ0hFQ0tfVVJJID0gImh0dHBzOi8vZnRwLmlzYy5vcmcvaXNjL2JpbmQ5LyIKICMgZm9sbG93
-IHRoZSBFU1YgdmVyc2lvbnMgZGl2aXNpYmxlIGJ5IDIKLS0gCjIuNDcuMQoK
+CkRhdGU6IFRodSwgMTcgRGVjIDIwMjYgMDU6MTE6MjcgKzAwMDAKU3ViamVjdDogW1BBVENIXSBi
+YXJlYm94LXRvb2xzOiB1cGdyYWRlIDIwMjYuMTEuMCAtPiAyMDI2LjEyLjAKClJlbGVhc2UgdjIw
+MjYuMTIuMAo9PT09PT09PT09PT09PT09PT0KCkFzeW5jaHJvbm91cyBhYm9ydHMgYXJlIHVubWFz
+a2VkIG9uIEFSTQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KCmJhcmVi
+b3ggbm93IHVubWFza3MgYXN5bmNocm9ub3VzIGFib3J0cyAoU0Vycm9yIG9uIEFSTTY0KSBhcyBz
+b29uIGFzIGl0cwpleGNlcHRpb24gdmVjdG9ycyBhcmUgaW5zdGFsbGVkIGluIHRoZSBQQkwgYW5k
+IGluIGJhcmVib3ggcHJvcGVyLiBUaGV5IHVzZWQKdG8gc3RheSBtYXNrZWQgdW50aWwgTGludXgg
+dW5tYXNrZWQgdGhlbSwgd2hpY2ggdGhlbiB3YXJuZWQgYWJvdXQgYSBwZW5kaW5nCmFib3J0IG9u
+IEFSTTMyIChgYEhpdCBwZW5kaW5nIGFzeW5jaHJvbm91cyBleHRlcm5hbCBhYm9ydGBgKSBhbmQg
+dXN1YWxseQpwYW5pY2tlZCBvbiBBUk02NC4KCkFuIGFzeW5jaHJvbm91cyBhYm9ydCBjYXVzZWQg
+YnkgYmFyZWJveCBvciBsZWZ0IHBlbmRpbmcgYnkgYW4gZWFybGllciBib290CnN0YWdlIG5vdyBz
+dG9wcyBiYXJlYm94IHdpdGggYW4gZXhjZXB0aW9uIGluc3RlYWQsIGFsc28gb24gYm9hcmRzIHRo
+YXQKYm9vdGVkIHdpdGggdGhhdCB3YXJuaW5nIHNvIGZhci4gVGhlIGFjY2VzcyB0aGF0IHRyaWdn
+ZXJzIGl0LCBlLmcuIHRvCnVuY2xvY2tlZCBvciBwb3dlcmVkIGRvd24gaGFyZHdhcmUsIG5lZWRz
+IHRvIGJlIGZpeGVkLgoKQm9vdCByZWxhdGVkIGdsb2JhbHZhcnMgYXJlIHJldmVydGVkIGFmdGVy
+IGJvb3RpbmcKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0KCmBgZ2xvYmFsLmJvb3RtLipgYCwgYGBnbG9iYWwubGludXguKmBgLCBgYGdsb2JhbC5vZi4q
+YGAgYW5kCmBgZ2xvYmFsLmJvb3Qud2F0Y2hkb2dfdGltZW91dGBgIGFyZSBub3cgc25hcHNob3R0
+ZWQgYmVmb3JlIGVhY2ggYm9vdAplbnRyeSBhbmQgZWFjaCBib290bSBhbmQgcmVzdG9yZWQgYWZ0
+ZXJ3YXJkcywgc28gY2hhbmdlcyBtYWRlIHdoaWxlCmJvb3Rpbmcgbm8gbG9uZ2VyIGxlYWsgaW50
+byBzdWJzZXF1ZW50IGJvb3QgYXR0ZW1wdHMuCgpCb290IGVudHJpZXMgdGhlcmVmb3JlIG5vIGxv
+bmdlciBuZWVkIHRvIHB1dCBLZXJuZWwgY29tbWFuZCBsaW5lIG9wdGlvbnMKaW50byBgYGdsb2Jh
+bC5saW51eC5ib290YXJncy5keW4uKmBgLiBUaGUgYm9vdCBzY3JpcHRzIHNoaXBwZWQgd2l0aCB0
+aGUKZGVmYXVsdCBlbnZpcm9ubWVudCBoYXZlIGRyb3BwZWQgdGhlIGBgLmR5bmBgIGluZml4LgoK
+YGBnbG9iYWwubGludXguYm9vdGFyZ3MuZHluLipgYCB2YXJpYWJsZXMgYXJlIG5vIGxvbmdlciBj
+bGVhcmVkIGFmdGVyIGEKYm9vdCBlbnRyeSByZXR1cm5zLCBidXQgcmVzdG9yZWQgdG8gdGhlaXIg
+cHJldmlvdXMgdmFsdWVzLiBWYWx1ZXMgc2V0CmluIHRoaXMgbmFtZXNwYWNlIGJlZm9yZSBjYWxs
+aW5nIGBgYm9vdGBgIGFyZSB0aHVzIGtlcHQgYW5kIHBhc3NlZCB0bwphbGwgYm9vdCBlbnRyaWVz
+IGluc3RlYWQgb2Ygb25seSB0aGUgZmlyc3Qgb25lLiBTZXR0aW5ncyBtZWFudCBmb3IgYWxsCmJv
+b3QgZW50cmllcyBzaG91bGQgYmUgcHV0IGludG8gYSBkaWZmZXJlbnQgdmFyaWFibGUsIGUuZy4K
+YGBnbG9iYWwubGludXguYm9vdGFyZ3MuYmFzZWBgLCBhcyBgYC5keW5gYCBubyBsb25nZXIgaGFz
+IGEgc3BlY2lhbAptZWFuaW5nLgoKQ2xvY2sgbXV4IHJhdGUgc2VsZWN0aW9uCi0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLQoKVGhlIGRlZmF1bHQgcmF0ZSBzZWxlY3Rpb24gZm9yIG11eCBjbG9ja3Mg
+aGFzIGJlZW4gYWxpZ25lZCB3aXRoIExpbnV4LgpQcmV2aW91c2x5LCBiYXJlYm94IG11eCBjbG9j
+a3Mgc2VsZWN0ZWQgdGhlIHBhcmVudCB3aG9zZSByYXRlIHdhcyBjbG9zZXN0CnRvIHRoZSByZXF1
+ZXN0ZWQgcmF0ZS4gTm93LCB0aGUgZGVmYXVsdCBiZWhhdmlvciBpcyB0byBzZWxlY3QgdGhlIGhp
+Z2hlc3QKcGFyZW50IHJhdGUgdGhhdCBkb2VzIG5vdCBleGNlZWQgdGhlIHJlcXVlc3RlZCByYXRl
+IChyb3VuZC1kb3duKS4KCkRyaXZlcnMgdGhhdCBuZWVkIHRoZSBvbGQgY2xvc2VzdC1yYXRlIGJl
+aGF2aW9yIHNob3VsZCBzZXQgdGhlCmBgQ0xLX01VWF9ST1VORF9DTE9TRVNUYGAgZmxhZyBvbiB0
+aGUgbXV4IGNsb2NrLgoKUm91bmQtZG93biBjYW4gYWxzbyBmYWlsIHdoZXJlIHRoZSBvbGQgY29k
+ZSBjb3VsZCBub3Q6IHdoZW4gZXZlcnkgcGFyZW50CnJ1bnMgZmFzdGVyIHRoYW4gdGhlIHJlcXVl
+c3RlZCByYXRlIHRoZXJlIGlzIG5vIGNhbmRpZGF0ZSBsZWZ0LCBhbmQKYGBjbGtfcm91bmRfcmF0
+ZSgpYGAgYW5kIGBgY2xrX3NldF9yYXRlKClgYCByZXR1cm4gYGAtRUlOVkFMYGAgaW5zdGVhZCBv
+ZgpzZXR0bGluZyBvbiB0aGUgY2xvc2VzdCBwYXJlbnQuCgpjbGtfb3BzOjpyb3VuZF9yYXRlIHJl
+bW92ZWQKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCgpgYHN0cnVjdCBjbGtfb3BzYGAgbm8g
+bG9uZ2VyIGhhcyBhIGBgcm91bmRfcmF0ZWBgIGNhbGxiYWNrOyBjbG9jayBkcml2ZXJzCm5vdyBp
+bXBsZW1lbnQgYGBkZXRlcm1pbmVfcmF0ZWBgIGluc3RlYWQsIGFzIGluIExpbnV4LiBBIGBgcm91
+bmRfcmF0ZWBgCmltcGxlbWVudGF0aW9uIHRyYW5zbGF0ZXMgbWVjaGFuaWNhbGx5OjoKCiAgLXN0
+YXRpYyBsb25nIGZvb19yb3VuZF9yYXRlKHN0cnVjdCBjbGtfaHcgKmh3LCB1bnNpZ25lZCBsb25n
+IHJhdGUsCiAgLSAgICAgICAgICAgICAgICAgICAgICAgICAgIHVuc2lnbmVkIGxvbmcgKnByYXRl
+KQogICtzdGF0aWMgaW50IGZvb19kZXRlcm1pbmVfcmF0ZShzdHJ1Y3QgY2xrX2h3ICpodywKICAr
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc3RydWN0IGNsa19yYXRlX3JlcXVlc3QgKnJl
+cSkKICAgewogIC0gICAgICAgIHJldHVybiBjb21wdXRlKHJhdGUsICpwcmF0ZSk7CiAgKyAgICAg
+ICAgcmVxLT5yYXRlID0gY29tcHV0ZShyZXEtPnJhdGUsIHJlcS0+YmVzdF9wYXJlbnRfcmF0ZSk7
+CiAgKyAgICAgICAgcmV0dXJuIDA7CiAgIH0KCldoZXJlIGBgcm91bmRfcmF0ZWBgIHdyb3RlIGJh
+Y2sgYSBuZXcgcGFyZW50IHJhdGUgdGhyb3VnaCBgYCpwcmF0ZWBgLApgYGRldGVybWluZV9yYXRl
+YGAgYXNzaWducyBgYHJlcS0+YmVzdF9wYXJlbnRfcmF0ZWBgOyB0aGUgZnJhbWV3b3JrCnByb3Bh
+Z2F0ZXMgdGhhdCB0byB0aGUgcGFyZW50IHdoZW4gYGBDTEtfU0VUX1JBVEVfUEFSRU5UYGAgaXMg
+c2V0LiBBCmBgZGV0ZXJtaW5lX3JhdGVgYCBjYW4gYWRkaXRpb25hbGx5IHBpY2sgYSBkaWZmZXJl
+bnQgcGFyZW50IGJ5IHNldHRpbmcKYGByZXEtPmJlc3RfcGFyZW50X2h3YGAsIHdoaWNoIGBgcm91
+bmRfcmF0ZWBgIGhhZCBubyB3YXkgdG8gZXhwcmVzcy4KCmBgY2xrX3NldF9yYXRlKClgYCBvbiBh
+IGNsb2NrIHRoYXQgY2Fubm90IGNoYW5nZSBpdHMgcmF0ZSBhdCBhbGwgLS0gbm8KYGBzZXRfcmF0
+ZWBgLCBubyBgYGRldGVybWluZV9yYXRlYGAgYW5kIG5vIGBgQ0xLX1NFVF9SQVRFX1BBUkVOVGBg
+IC0tCm5vdyByZXR1cm5zIDAgYW5kIGxlYXZlcyB0aGUgcmF0ZSBhbG9uZSwgd2hlcmUgaXQgdXNl
+ZCB0byByZXR1cm4KYGAtRU5PU1lTYGAuIFRoaXMgbWF0Y2hlcyBMaW51eCcgYGBjbGtfY29yZV9z
+ZXRfcmF0ZV9ub2xvY2soKWBgLCB3aGljaApiYWlscyBvdXQgd2l0aCAwIG9uY2UgdGhlIHJvdW5k
+ZWQgcmF0ZSBlcXVhbHMgdGhlIGN1cnJlbnQgb25lLiBVc2UKYGBjbGtfcm91bmRfcmF0ZSgpYGAg
+dG8gZmluZCBvdXQgd2hpY2ggcmF0ZSBhIGNsb2NrIHdpbGwgc2V0dGxlIG9uLgoKZGV2Ym9vdCBp
+cyBub3cgYW4gb3B0aW9uIG9mIHRoZSBib290IGNvbW1hbmQKLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCgpkZXZib290IGlzIGltcGxlbWVudGVkIGluIEMgYXMg
+dGhlIGBgLURgYCBvcHRpb24gb2YgdGhlIGBgYm9vdGBgIGNvbW1hbmQsCndoaWNoIG5lZWRzIGBg
+Q09ORklHX0JPT1RfREVWQk9PVGBgLiBUaGUgYGBkZXZib290YGAgY29tbWFuZCByZW1haW5zIGFz
+IGEKc2hvcnRoYW5kIGZvciBgYGJvb3QgLURgYCwgc28gYGBkZXZib290IG1tY2BgIGtlZXBzIHdv
+cmtpbmcgYXMgYmVmb3JlLgoKVGhlIGBgZGV2Ym9vdGBgIGJvb3QgdGFyZ2V0IGhhcyBiZWVuIHJl
+bW92ZWQuIENvbmZpZ3VyYXRpb25zIGJvb3Rpbmcgd2l0aApkZXZib290IGJ5IGRlZmF1bHQgdGhy
+b3VnaCBpdCwgbGlrZTo6CgogIG52IGJvb3QuZGVmYXVsdD1kZXZib290QHN5c3RlbTAKCm5vdyBm
+YWlsIHdpdGggYGBOb3RoaW5nIGJvb3RhYmxlIGZvdW5kIG9uICdkZXZib290QHN5c3RlbTAnYGAu
+IFNldCB0aGUKYm9vdCB0YXJnZXQgZGlyZWN0bHkgYW5kIGVuYWJsZSBkZXZib290IHNlcGFyYXRl
+bHkgaW5zdGVhZDo6CgogIG52IGJvb3QuZGVmYXVsdD1zeXN0ZW0wCiAgbnYgYm9vdC5kZXZib290
+PTEKCktlcm5lbCBjb21tYW5kIGxpbmUgZnJhZ21lbnRzIHNldCBieSB0aGUgZGV2Ym9vdCBzY3Jp
+cHQgbm8gbG9uZ2VyIG5lZWQgdGhlCmBgZ2xvYmFsLmxpbnV4LmJvb3RhcmdzLmRldmJvb3QuYGAg
+bmFtZXNwYWNlOiBhbGwgY2hhbmdlcyB0aGUgc2NyaXB0IG1ha2VzCnRvIHRoZSBib290IHJlbGF0
+ZWQgZ2xvYmFsdmFycyBhcmUgcmV2ZXJ0ZWQgb25jZSB0aGUgYGBib290YGAgY29tbWFuZApyZXR1
+cm5zLgoKRUZJIGFwcGxpY2F0aW9ucyBib290ZWQgdmlhIGJvb3RtIG5vIGxvbmdlciByZXR1cm4g
+dG8gYmFyZWJveAotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLS0tCgpXaGVuIGJhcmVib3ggcnVucyBhcyBFRkkgcGF5bG9hZCwgOnJlZjpg
+Y29tbWFuZF9ib290bWAgbm93IHNodXRzIGRvd24KYmFyZWJveCBiZWZvcmUgc3RhcnRpbmcgYW55
+IEVGSSBhcHBsaWNhdGlvbiwgbm90IG9ubHkgRUZJLXN0dWJiZWQgTGludXgKa2VybmVscy4gSWYg
+dGhlIGFwcGxpY2F0aW9uIHJldHVybnMsIGJhcmVib3ggZXhpdHMgdG8gdGhlIGZpcm13YXJlIGlu
+c3RlYWQKb2YgcmV0dXJuaW5nIHRvIHRoZSBzaGVsCgpbQ2hhbmdlbG9nIHRydW5jYXRlZCBhcyBp
+dCBleGNlZWRzIDUwMDAgY2hhcmFjdGVyczsKdGhlIGZ1bGwgY2hhbmdlbG9nIGNhbiBiZSBmb3Vu
+ZCBpbiBhbiBhdHRhY2htZW50IHRvIHRoZSBBVUggZW1haWxdCi0tLQogbWV0YS9yZWNpcGVzLWJz
+cC9iYXJlYm94L2JhcmVib3gtY29tbW9uLmluYyB8IDQgKystLQogMSBmaWxlIGNoYW5nZWQsIDIg
+aW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMt
+YnNwL2JhcmVib3gvYmFyZWJveC1jb21tb24uaW5jIGIvbWV0YS9yZWNpcGVzLWJzcC9iYXJlYm94
+L2JhcmVib3gtY29tbW9uLmluYwppbmRleCBmMDkyNGUzZThlLi42ZDE4NmMyY2I3IDEwMDY0NAot
+LS0gYS9tZXRhL3JlY2lwZXMtYnNwL2JhcmVib3gvYmFyZWJveC1jb21tb24uaW5jCisrKyBiL21l
+dGEvcmVjaXBlcy1ic3AvYmFyZWJveC9iYXJlYm94LWNvbW1vbi5pbmMKQEAgLTMsNiArMyw2IEBA
+IFNFQ1RJT04gPSAiYm9vdGxvYWRlcnMiCiAKIExJQ19GSUxFU19DSEtTVU0gPSAiZmlsZTovL0NP
+UFlJTkc7bWQ1PWY1MTI1ZDEzZTAwMGI5Y2ExZjBkMzM2NDI4NmM0MTkyIgogCi1QViA9ICIyMDI2
+LjExLjAiCitQViA9ICIyMDI2LjEyLjAiCiBTUkNfVVJJID0gImh0dHBzOi8vYmFyZWJveC5vcmcv
+ZG93bmxvYWQvYmFyZWJveC0ke1BWfS50YXIuYnoyIgotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjgx
+ZTEwODYyZmQ0MTc4YWExMGQ4NzA0ZTk4ZjAyM2M0N2VkN2QxNTk3ZjE1ZTMxZDA0ZTM2OTU5OWUx
+YmQxNjAiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiYjgxNDViYTk0MDlkZTUzYWUzMTQ0OGQ0ZTE5
+OWFhNTc1ZGViNjY0ZDI4ZjkwMTg1ZTc1ODk3NjRmOTBmZWJhNiIKLS0gCjIuNDcuMQoK
 
---===============9180648198913121844==--
+--===============5901144996413752953==--
