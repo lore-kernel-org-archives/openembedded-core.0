@@ -1,87 +1,130 @@
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.19557.1797510151153478525
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.19377.1797510232547530354
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 04:22:31 -0800
+ Thu, 17 Dec 2026 04:23:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=bPXwfo6d;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.47, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so7300325e9.1
-        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 04:22:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797510149; x=1798114949; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wRp08GZllTTvC2qVYFLYnRQXQIg3PE5G31LZGEFdUxM=;
-        b=bPXwfo6d/2fcSRzoZA6F2A7gVEoDF2bS1ZvBpMOlkrwhRt4aj7/RUV45paw92yGdrR
-         nyL88cy/2bf5lS5x+kza3If+M11Fa6BNIekbjmEtvTMAelaaWZP8h0AZu8YWk7ipKjdY
-         LuWWapf+TWcM6FmRurss2KF0opTbXw6+NCyuc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510149; x=1798114949;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wRp08GZllTTvC2qVYFLYnRQXQIg3PE5G31LZGEFdUxM=;
-        b=hKuj4UkaLzD92owAvAn9EqlpOgGn/nO1jlctBb+cgydxD6BRHWWnH8y0oA+gxJEeb6
-         pEY4JLDnUTfgVz2LrLwn7XHUqaFSavrVcRbWAkZB3sxc9hr8ULmc99Hrh+/OzwHgEeeh
-         cYU6Kig6oEx5oI/Zk4ZiI3BDL/Z79U91R6ivWhJ5yInpY1ojMxB1QWNTt2Al9zvpNJ/d
-         ak/3CqykgIPIYtUy4By/sZxPe9GDoDPjSHbON9y9XB+mhVweB2l+PvcMxB6+kEVO5tne
-         HcfO6BCqa+mMEcXMmhwg0s7+THbFKupnoIJJqGM5QRfjGXPBLbGa5+Ygd7/78ogJ6kst
-         dAPA==
-X-Gm-Message-State: AB4q+uHCqTDXU3+hxKoV6lqDP8FsF1T+irBxadIKxhgB4blij1wV3unN
-	uhueYgySkDqBsvsweoiYfgQHC6xbN8rvFF23Fa2CGVAbXD99Qex93ZcTyyiUInngSQUxbAyh7PV
-	O1tFDmr4=
-X-Gm-Gg: AZFdTZdez8N9uAx4SZGXAw8qoobfqxNIOrQy3IflBOxbsWGwkS4LbYP42fMaZBbx4RI
-	9z+hozp5RBVd11IG+GhMfKO9Gt1J91hSUyzhOg/7Pe39VPm9dTz3DftbUp0+c1cyW+K5PHI/EJe
-	S5r0oZHCFJo0bDHybIvtqLWpttS5v77E/xjCBWXK8OTjxlCw7UjCIdfAkgMTTDOtENZxSSTpn0q
-	U7mcjFFLCUsKP+kUG2bg4G/oK2uqOeBpsEWCa8Eph1eT3yk4eJps7CDfdg6efggdY0woeBQS23I
-	f0g5hxW4bv51JhRKEYM5/Q6pkRjrlXODZ2/a/1fh10b7LH65tJXNABIo/j7Gg6dIohcAgRu9yzy
-	4d9R8XchP8lJA7XAbUPhQMja5bbYLR6tIdqbQZzEsYpgJfJ9eUfQX1OB0WD5kNxVTiKQM39vQlY
-	s/08hyT9fP1ik79/P+4OtC+0M13Xy1YJbmdEP422D/ApM7uZs5X5KHT25jupR19kcxQadx31gL3
-	XqLrsLniP250Vcl5vEQn1ydsh987g+qmbEegLwCj/4BlpzfJyXkfv6zrffMXBduoQdRCHAhXYxo
-	7gDO8LBH1zMQiVbfVyf8dVJDDX9VsdyYL1s57vKohF+Gp0aJqaJ6uw/jX0KsrzaOcVctRbInQ5I
-	=
-X-Received: by 2002:a05:600c:34cb:b0:4bd:8f9e:f225 with SMTP id 5b1f17b1804b1-4bd9df4bd02mr32066815e9.2.1797510149211;
-        Thu, 17 Dec 2026 04:22:29 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:b9ee:f:cd3c:50fc])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9994fdabsm45581535e9.0.2026.12.17.04.22.26
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:22:26 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH] local.conf.sample.extended: Update for boolean value changes
-Date: Thu, 17 Dec 2026 12:22:25 +0000
-Message-ID: <20261217122225.1987211-1-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=VHztDfSn;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: joaomarcos.costa@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id AA324C072A3;
+	Thu, 17 Dec 2026 12:24:07 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 20DFF604ED;
+	Thu, 17 Dec 2026 12:23:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5D29B103C111F;
+	Thu, 17 Dec 2026 13:23:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797510229; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=dKhqIuLiysmGCdSYPrHsHhdvURT4AAk2mTSpGF5HIec=;
+	b=VHztDfSn+zP4jLEfEC/6YK8iO4TUqJwmhEcWyXzvir63jKHEBH/jyr/zDA/Zhez2Tsk0Is
+	paEno5uyGrs9ioxWA9lXNGF/gh3JWBiyBIU+wH5eO/CT/N9hwyIlzyTcZ9bf623fJwEd+d
+	W4V9qGgH3nKotuTx9g/2y9E5V9RWcuyNYmzVFOyeTrCvYTKkS8rrX9ck3aj9+cZGCMwOjh
+	UjQ/DNQBXtcARxWNLt43rsFQCHsvFQkBGLYIpytPVEDpu2VC6XVUBfM7GpKfmVrYBPkO4a
+	lM6B96v+E3KKeqn+J1EE4vlHB62wJg9XjGmQx4EGW7HDaF9CuESV1hN2pg0aaw==
+Message-ID: <3f57832e-0c78-428f-9c21-5125a9f13e5d@bootlin.com>
+Date: Thu, 17 Dec 2026 13:23:47 +0100
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [OE-core] [scarthgap][PATCH 0/3] busybox: fix multiple High
+ scored CVEs
+To: Yoann Congal <yoann.congal@smile.fr>, fabien.thomas@smile.fr,
+ openembedded-core@lists.openembedded.org
+Cc: thomas.petazzoni@bootlin.com
+References: <20261201155656.839273-1-joaomarcos.costa@bootlin.com>
+ <DNMWF51EWOW4.1GEH6FW22YVI8@smile.fr>
+ <3b688fef-e8e3-4277-b966-55fea673833a@bootlin.com>
+ <DNMYNNFSCGQY.2PHZSKPYRH09H@smile.fr>
+Content-Language: en-US, fr
+From: Joao Marcos Costa <joaomarcos.costa@bootlin.com>
+Organization: Bootlin
+In-Reply-To: <DNMYNNFSCGQY.2PHZSKPYRH09H@smile.fr>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 12:22:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253191
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 12:24:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253192
 
-These variables now use booleans, convert them.
+Hello,
 
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
----
- meta/conf/templates/default/local.conf.sample.extended | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On 12/17/26 12:11 PM, Yoann Congal wrote:
+> On Thu Dec 17, 2026 at 10:41 AM CET, Joao Marcos Costa wrote:
+>> Hello, Fabien
+>>
+>> On 12/17/26 10:26 AM, Fabien Thomas via openembedded-core wrote:
+>>> On Tue Dec 1, 2026 at 4:56 PM CET, Joao Marcos Costa via openembedded=
+-core wrote:
+>>>> Hello,
+>>>>
+>>>> These patches come from fixes available in Busybox's mailing list, t=
+hat
+>>>> are not yet merged in master branch, hence the 'Upstream-Status: Pen=
+ding'.
+>>>>
+>>>> They are, however, referenced by Debian's Security tracker and NVD,
+>>>> e.g.:
+>>>>
+>>>> https://security-tracker.debian.org/tracker/CVE-2026-38752 (Notes)
+>>>> https://nvd.nist.gov/vuln/detail/cve-2026-38752 (References to Advis=
+ories, Solutions, and Tools)
+>>>>
+>>>> Best regards,
+>>>>
+>>>> Jo=C3=A3o Marcos Costa (Schneider Electric) (3):
+>>>>     busybox: fix CVE-2026-38752
+>>>>     busybox: fix CVE-2026-38753
+>>>>     busybox: fix CVE-2026-38753
+>>>>
+>>>>    .../busybox/busybox/CVE-2026-38752.patch      | 85 ++++++++++++++=
++++++
+>>>>    .../busybox/busybox/CVE-2026-38753.patch      | 57 +++++++++++++
+>>>>    .../busybox/busybox/CVE-2026-38755.patch      | 72 ++++++++++++++=
+++
+>>>>    meta/recipes-core/busybox/busybox_1.36.1.bb   |  3 +
+>>>>    4 files changed, 217 insertions(+)
+>>>>    create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-387=
+52.patch
+>>>>    create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-387=
+53.patch
+>>>>    create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-387=
+55.patch
+>>>
+>>> Hi Jo=C3=A3o,
+>>>
+>>> Thanks for the series, and for the link to the Debian security tracke=
+r.
+>>>
+>>> This may answers the question Paul raised when Darsh sent these fixes=
+ for
+>>> master [1]. Could you join that discussion by replying there, with a =
+link to
+>>> this Debian security tracker, so the master patches can move forward =
+too?
+>>
+>> Done.
+>>
+>>>>> Once that is settled, these fixes will need to go through the newer=
+ branches
+>>> first. They have to be sent to Blacksail. They also have to be resent=
+ to
+>>> wrynose, because Yoann dropped them there [2].
+>>
+>> I can (re)send them for scarthgap, and send a series for blacksail.
+>> Regarding master and wrynose, I presume Darsh will take care of that.
+>=20
+> Hello,
+>=20
+> I would suggest that you follow these series closely and follow-up if
+> you don't see activity. Given the end-of-year period, there is a
+> non-small chance that this will be forgotten.
+>=20
+> Regards,
 
-diff --git a/meta/conf/templates/default/local.conf.sample.extended b/meta/conf/templates/default/local.conf.sample.extended
-index f3ae0096bfc..a25503be75f 100644
---- a/meta/conf/templates/default/local.conf.sample.extended
-+++ b/meta/conf/templates/default/local.conf.sample.extended
-@@ -64,10 +64,10 @@
- # DEBUG_BUILD = True
- #
- # Uncomment this to disable the stripping of the installed binaries
--# INHIBIT_PACKAGE_STRIP = "1"
-+# INHIBIT_PACKAGE_STRIP = True
- #
- # Uncomment this to disable the split of the debug information into -dbg files
--# INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-+# INHIBIT_PACKAGE_DEBUG_SPLIT = True
- #
- # When splitting debug information, the following controls the results of the
- # file splitting.
+I will do my best to send as much as I can until tomorrow, as speaking=20
+for myself I will be OOO until the end of January :)
+
+--=20
+Best regards,
+Jo=C3=A3o Marcos Costa
+
