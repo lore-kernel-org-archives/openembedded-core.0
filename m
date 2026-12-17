@@ -1,146 +1,80 @@
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.49.1797524131322801392
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.725.1797525803330232590
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 08:15:31 -0800
+ Thu, 17 Dec 2026 08:43:24 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@snap.com header.s=google header.b=JchQRRK+;
- spf=pass (domain: snapchat.com, ip: 209.85.128.46, mailfrom: ecordonnier@snapchat.com)
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso9158725e9.3
-        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 08:15:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=snap.com; s=google; t=1797524130; x=1798128930; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pmScGuYTsS38PBF/KYf7IPjLW+2V8OFAVDlUQlcH2Po=;
-        b=JchQRRK+0uUHCrdCY6uJwuq6swdMDOvB1mNWKbm7V4ODc8l7VkRih91YFivHDJuvIz
-         B0ihRpdX4Gkju0hMaWse0a042nejz5tlmgSRc0Vf2ldxCajeYfYR2Z5WDY2ZOv1+EY7k
-         zGOuMbrOFoBiQdJpdK1n/IcXzegTuEu52nYG8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524130; x=1798128930;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pmScGuYTsS38PBF/KYf7IPjLW+2V8OFAVDlUQlcH2Po=;
-        b=BAOHdsqDNbBb7IJOJLxXbE5Q0h1G/E7dRd34+4ygt4zpyrT4az74emnwfwFP+ZwH6p
-         Ha2vUtMIyrG2etCBDvVna7ZO1o8pxFgPq2HtpOiqOGCeJdRcRaDplYcN8h19TyT44jvx
-         eZYgjzhyHDvJeYY1jlZ9u6aYmcSVQRErNQXCgDIrULT/9DiD+3w3JgntmtcVS19d+XG7
-         CQhjszVetcWCPIdcRpPX8v3zORvv7JaFV4JSwA2KGn6gAA4rYvVn1YA6yuFcJl5wS1CC
-         LGl3S5Ycxez2YxpBZWHDvdwAIK82f+j5tW2A0qjN01BFejqyKPCB+9f56etoVbT75Rvg
-         NnFQ==
-X-Gm-Message-State: AB4q+uE8rYcJM8zU/SBtp9YrPdqNjOcBvwnavRgHTynA7hWOwiODQ201
-	0LRC9dM3Fu1Qv58luFj/A4J+JQ3jn2YsCG7jTSaD7BeiQlXesZZcdHkq5PoSCMhIXBOqfLlvSG0
-	jDkWsuw0=
-X-Gm-Gg: AZFdTZeJORsG2HFCc50QFlJ1X3tXUPYnTRxchDTCCztTNQqAj2qb4QB7pZavPhVJdXX
-	sayB3l+7GvSCJHPV6SLfeV5jsPcK3O7bl8Z9XArKP7jejRK5nK0wlUUw5XuWWDprLU3B5LgLiY+
-	xwR9bKeqM4hOeeM4gJyXN33manuK60bx7ShmfO1SoK1M4UYPnVlA7I99J5cP6KiK9jCxEcFhhfP
-	BOkYtI1FhtIT1r5oMZTH6sQ0fELqhIZxbIZCVx40oVOUR9AdEZnDXLM5VLroZ2GfkeU9QHgSEKt
-	5npjegMz1uCXWUq49+ROZy2UGgVYB5VBVH3RgDT1u3WSAyx/hEMRjyw+YxHaWi+eEGP6GCX85Iv
-	O68ieiXGIZLJYG+AED7vzfmNjrL05+tgzIdjnZOQUcteDd0KKBtqoB+Jw1KzthTiml4zLH6VwdI
-	Pe6QV1Sou0eefzIC9zf161PuQM+ZvcK/OgxSBsw5X/VRfUNGqMqk9Nkevjx4KnYMvsrburtgi6s
-	MHx2+UzwSkc7MyAshe8qgwT67lxgGarevKybfWntxNH1vQXAkJQjQ20czLwGK7kgdvRoacl8pcp
-	ofqyd9NnABH/ZSjS5JR1kxheYz/XoZEUf0JMb+l8AxP3kgHSThRXav6uBuWiMrivT26H/WcGz+2
-	aGZV0vMSHpV8htSS0T/8fCvpYat/LcbKf06U6a4P3910OJGR6Rb6BDrOwI+vDtbeECTJ9Xstxyl
-	fqELw=
-X-Received: by 2002:a05:600c:4e03:b0:4bd:8f32:ac1a with SMTP id 5b1f17b1804b1-4bd9e0ba925mr43443105e9.13.1797524129526;
-        Thu, 17 Dec 2026 08:15:29 -0800 (PST)
-Return-Path: <ecordonnier@snapchat.com>
-Received: from LBM9V6C4 (80-108-196-96.cable.dynamic.surfer.at. [80.108.196.96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0681b1f9sm5740774f8f.55.2026.12.17.08.15.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:15:29 -0800 (PST)
-From: ecordonnier@snap.com
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=VmWQzdR0;
+ spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: joaomarcos.costa@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 297454E419DA;
+	Thu, 17 Dec 2026 16:43:21 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id F2CBE60439;
+	Thu, 17 Dec 2026 16:43:20 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 33027103C104C;
+	Thu, 17 Dec 2026 17:43:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797525800; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=UFj6A5/awcik6UciJswMFCwIcWa0O6JfFJA1X6hum2E=;
+	b=VmWQzdR0LHlrYhLTuChYJnIT5Qdg7ymmsYrESFlRCPlZDtw1RcmYX5g2RKybjyYMTptaVl
+	YId7AYrHsqGBcXxfEapGseVw/rt8Il2GDEnHiisjp221Ezj++H2zzmdQVLFGOt/tfo9kxX
+	9vMpCegrRJLfr5zEIX3otl6ay+pKBM2AhMhwTsbDtKGfCIS8cXc1oElGVpD7qJfnDA92Rs
+	3ti7/esI9OUVRXQRGtkufv/XKRFe2NCdmmAhn2gXZyqdfRDxhQ+Au27hhmA5VbnwgJ6r2i
+	WBVAHx6y0wkGNlQB1lIl06JALV6OMK0gIA1xhQ1elsd0b6gQ32jHy/FtODWmCg==
+From: =?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Etienne Cordonnier <ecordonnier@snap.com>
-Subject: [PATCH] cmake.bbclass: do not let Debug/RelWithDebInfo override CFLAGS
-Date: Thu, 17 Dec 2026 17:15:25 +0100
-Message-ID: <20261217161525.3813266-1-ecordonnier@snap.com>
-X-Mailer: git-send-email 2.53.0
+Cc: thomas.petazzoni@bootlin.com,
+	yoann.congal@smile.fr,
+	fabien.thomas@smile.fr,
+	=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
+Subject: [PATCH 0/3] busybox: fix multiple High scored CVEs
+Date: Thu, 17 Dec 2026 17:43:10 +0100
+Message-ID: <20261217164313.2858659-1-joaomarcos.costa@bootlin.com>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 16:15:38 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253218
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 16:43:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253219
 
-From: Etienne Cordonnier <ecordonnier@snap.com>
+Hello,
 
-CMake appends CMAKE_<LANG>_FLAGS_<CONFIG> after CMAKE_<LANG>_FLAGS, so for
-recipes using CMAKE_BUILD_TYPE=RelWithDebInfo or Debug its built-in
-"-O2 -g -DNDEBUG" and "-g" override the optimization and debug levels in
-CFLAGS: DEBUG_LEVELFLAG, DEBUG_BUILD or a distro's -Os have no effect.
+These patches come from fixes available in Busybox's mailing list, that
+are not yet merged in master branch, hence the 'Upstream-Status: Submitte=
+d'.
 
-Set these flags from new OECMAKE_*_FLAGS_DEBUG and _RELWITHDEBINFO
-variables which, like the existing OECMAKE_*_FLAGS_RELEASE, only keep
--DNDEBUG. With default settings target flags are effectively unchanged as
-CFLAGS already contains "-O2 -g". Native RelWithDebInfo/Debug recipes lose
-CMake's -g, since BUILD_CFLAGS has none; they now match native recipes
-using any other build type. Target recipes keep -g from CFLAGS.
+They are, however, referenced by Debian's Security tracker and NVD,
+e.g.:
 
-Tested with a core-image-minimal build including libgit2 (RelWithDebInfo)
-on qemux86-64: compile lines keep only the -g from CFLAGS plus -DNDEBUG,
-and DEBUG_LEVELFLAG=-g1 and DEBUG_BUILD=True now take effect.
+https://security-tracker.debian.org/tracker/CVE-2026-38752 (Notes)
+https://nvd.nist.gov/vuln/detail/cve-2026-38752 (References to Advisories=
+, Solutions, and Tools)
 
-AI-Generated: Uses Claude Code with Fable 5.2
-Signed-off-by: Etienne Cordonnier <ecordonnier@snap.com>
----
- meta/classes-recipe/cmake.bbclass | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+While someone else already sent a patch series to provide the same patche=
+s, I'm hoping to provide my own, including the references to Debian's Sec=
+urity tracker, for master, wrynose, blacksail, and scarthgap.
 
-diff --git a/meta/classes-recipe/cmake.bbclass b/meta/classes-recipe/cmake.bbclass
-index a1eec6b142..12c724de08 100644
---- a/meta/classes-recipe/cmake.bbclass
-+++ b/meta/classes-recipe/cmake.bbclass
-@@ -35,6 +35,13 @@ OECMAKE_C_FLAGS ?= "${HOST_CC_ARCH} ${TOOLCHAIN_OPTIONS} ${CFLAGS}"
- OECMAKE_CXX_FLAGS ?= "${HOST_CC_ARCH} ${TOOLCHAIN_OPTIONS} ${CXXFLAGS}"
- OECMAKE_C_FLAGS_RELEASE ?= "-DNDEBUG"
- OECMAKE_CXX_FLAGS_RELEASE ?= "-DNDEBUG"
-+# CMake appends the per-config flags after OECMAKE_C_FLAGS. As for Release,
-+# leave out CMake's default -O and -g flags so that the optimization and debug
-+# levels from CFLAGS are not overridden. (AI-generated)
-+OECMAKE_C_FLAGS_DEBUG ?= ""
-+OECMAKE_CXX_FLAGS_DEBUG ?= ""
-+OECMAKE_C_FLAGS_RELWITHDEBINFO ?= "-DNDEBUG"
-+OECMAKE_CXX_FLAGS_RELWITHDEBINFO ?= "-DNDEBUG"
- OECMAKE_C_LINK_FLAGS ?= "${HOST_CC_ARCH} ${TOOLCHAIN_OPTIONS} ${CPPFLAGS} ${LDFLAGS}"
- OECMAKE_CXX_LINK_FLAGS ?= "${HOST_CC_ARCH} ${TOOLCHAIN_OPTIONS} ${CXXFLAGS} ${LDFLAGS}"
- 
-@@ -64,6 +71,10 @@ OECMAKE_NATIVE_C_FLAGS ?= "${BUILD_CC_ARCH} ${BUILD_CFLAGS}"
- OECMAKE_NATIVE_CXX_FLAGS ?= "${BUILD_CC_ARCH} ${BUILD_CXXFLAGS}"
- OECMAKE_NATIVE_C_FLAGS_RELEASE ?= "-DNDEBUG"
- OECMAKE_NATIVE_CXX_FLAGS_RELEASE ?= "-DNDEBUG"
-+OECMAKE_NATIVE_C_FLAGS_DEBUG ?= ""
-+OECMAKE_NATIVE_CXX_FLAGS_DEBUG ?= ""
-+OECMAKE_NATIVE_C_FLAGS_RELWITHDEBINFO ?= "-DNDEBUG"
-+OECMAKE_NATIVE_CXX_FLAGS_RELWITHDEBINFO ?= "-DNDEBUG"
- OECMAKE_NATIVE_C_LINK_FLAGS ?= "${BUILD_CC_ARCH} ${BUILD_CPPFLAGS} ${BUILD_LDFLAGS}"
- OECMAKE_NATIVE_CXX_LINK_FLAGS ?= "${BUILD_CC_ARCH} ${BUILD_CXXFLAGS} ${BUILD_LDFLAGS}"
- BUILD_CXXFLAGS += "${BUILD_CC_ARCH}"
-@@ -147,6 +158,12 @@ set( CMAKE_ASM_FLAGS "${OECMAKE_C_FLAGS}" CACHE STRING "ASM FLAGS" )
- set( CMAKE_C_FLAGS_RELEASE "${OECMAKE_C_FLAGS_RELEASE}" CACHE STRING "Additional CFLAGS for release" )
- set( CMAKE_CXX_FLAGS_RELEASE "${OECMAKE_CXX_FLAGS_RELEASE}" CACHE STRING "Additional CXXFLAGS for release" )
- set( CMAKE_ASM_FLAGS_RELEASE "${OECMAKE_C_FLAGS_RELEASE}" CACHE STRING "Additional ASM FLAGS for release" )
-+set( CMAKE_C_FLAGS_DEBUG "${OECMAKE_C_FLAGS_DEBUG}" CACHE STRING "Additional CFLAGS for debug" )
-+set( CMAKE_CXX_FLAGS_DEBUG "${OECMAKE_CXX_FLAGS_DEBUG}" CACHE STRING "Additional CXXFLAGS for debug" )
-+set( CMAKE_ASM_FLAGS_DEBUG "${OECMAKE_C_FLAGS_DEBUG}" CACHE STRING "Additional ASM FLAGS for debug" )
-+set( CMAKE_C_FLAGS_RELWITHDEBINFO "${OECMAKE_C_FLAGS_RELWITHDEBINFO}" CACHE STRING "Additional CFLAGS for RelWithDebInfo" )
-+set( CMAKE_CXX_FLAGS_RELWITHDEBINFO "${OECMAKE_CXX_FLAGS_RELWITHDEBINFO}" CACHE STRING "Additional CXXFLAGS for RelWithDebInfo" )
-+set( CMAKE_ASM_FLAGS_RELWITHDEBINFO "${OECMAKE_C_FLAGS_RELWITHDEBINFO}" CACHE STRING "Additional ASM FLAGS for RelWithDebInfo" )
- set( CMAKE_C_LINK_FLAGS "${OECMAKE_C_LINK_FLAGS}" CACHE STRING "LDFLAGS" )
- set( CMAKE_CXX_LINK_FLAGS "${OECMAKE_CXX_LINK_FLAGS}" CACHE STRING "LDFLAGS" )
- 
-@@ -195,6 +212,12 @@ set( CMAKE_ASM_FLAGS "${OECMAKE_NATIVE_C_FLAGS}" CACHE STRING "ASM FLAGS" )
- set( CMAKE_C_FLAGS_RELEASE "${OECMAKE_NATIVE_C_FLAGS_RELEASE}" CACHE STRING "Additional CFLAGS for release" )
- set( CMAKE_CXX_FLAGS_RELEASE "${OECMAKE_NATIVE_CXX_FLAGS_RELEASE}" CACHE STRING "Additional CXXFLAGS for release" )
- set( CMAKE_ASM_FLAGS_RELEASE "${OECMAKE_NATIVE_C_FLAGS_RELEASE}" CACHE STRING "Additional ASM FLAGS for release" )
-+set( CMAKE_C_FLAGS_DEBUG "${OECMAKE_NATIVE_C_FLAGS_DEBUG}" CACHE STRING "Additional CFLAGS for debug" )
-+set( CMAKE_CXX_FLAGS_DEBUG "${OECMAKE_NATIVE_CXX_FLAGS_DEBUG}" CACHE STRING "Additional CXXFLAGS for debug" )
-+set( CMAKE_ASM_FLAGS_DEBUG "${OECMAKE_NATIVE_C_FLAGS_DEBUG}" CACHE STRING "Additional ASM FLAGS for debug" )
-+set( CMAKE_C_FLAGS_RELWITHDEBINFO "${OECMAKE_NATIVE_C_FLAGS_RELWITHDEBINFO}" CACHE STRING "Additional CFLAGS for RelWithDebInfo" )
-+set( CMAKE_CXX_FLAGS_RELWITHDEBINFO "${OECMAKE_NATIVE_CXX_FLAGS_RELWITHDEBINFO}" CACHE STRING "Additional CXXFLAGS for RelWithDebInfo" )
-+set( CMAKE_ASM_FLAGS_RELWITHDEBINFO "${OECMAKE_NATIVE_C_FLAGS_RELWITHDEBINFO}" CACHE STRING "Additional ASM FLAGS for RelWithDebInfo" )
- set( CMAKE_C_LINK_FLAGS "${OECMAKE_NATIVE_C_LINK_FLAGS}" CACHE STRING "LDFLAGS" )
- set( CMAKE_CXX_LINK_FLAGS "${OECMAKE_NATIVE_CXX_LINK_FLAGS}" CACHE STRING "LDFLAGS" )
- 
--- 
-2.53.0
+Best regards,
+
+Jo=C3=A3o Marcos Costa (Schneider Electric) (3):
+  busybox: fix CVE-2026-38752
+  busybox: fix CVE-2026-38753
+  busybox: fix CVE-2026-38755
+
+ .../busybox/busybox/CVE-2026-38752.patch      | 85 +++++++++++++++++++
+ .../busybox/busybox/CVE-2026-38753.patch      | 56 ++++++++++++
+ .../busybox/busybox/CVE-2026-38755.patch      | 72 ++++++++++++++++
+ meta/recipes-core/busybox/busybox_1.38.0.bb   |  3 +
+ 4 files changed, 216 insertions(+)
+ create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38752.patc=
+h
+ create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38753.patc=
+h
+ create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38755.patc=
+h
+
+--=20
+2.55.0
 
