@@ -1,106 +1,94 @@
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18991.1797508795462281815
+Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.19487.1797509891421736000
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 03:59:55 -0800
+ Thu, 17 Dec 2026 04:18:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Tc1y5xQz;
- spf=pass (domain: gmail.com, ip: 209.85.215.173, mailfrom: otavio.salvador@gmail.com)
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso605846a12.1
-        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 03:59:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797508795; cv=none;
-        d=google.com; s=arc-20260327;
-        b=INlypuYEBMqYtdExfc9XXjllrJxIPhhbGzgJk/QXbf8g6p+hX8wM3jzxkA61wJ6UzK
-         17rwQ1InEZixBfFMUCJARmcXlt1Wi3ZAQZElqwYAes5vVY36RGx4Hsw+HbVGIDgW3p11
-         /N8TOlERIgpqoPMeFXDW13Dwz7damMZD+fUftR+zhZaV/S7y2tbsabLSSb6NoCGO+fbM
-         mhXBxdnUeXG85HGn1KzfDD0V2ouJpYAGMqOsPVqXLXROIkc3s1kENTUgYLJQ/BOQAjzt
-         j4n1TSQPwFW8oWO5D60cX6EPub/HlZ6qX/3fhjHjMSyGrqAqXq9ewBwW1BX72mj2tdK4
-         9uIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ERzUfQSWd7YuZEKoL+fIPxAWVHrJDVP6z2SI7UMZcNc=;
-        fh=FULpOKCtHLXtAbV2pKAHNN2gb99nmelTs0AOdW8z0+0=;
-        b=q4ni52Da2F7M0bnzWGgU5VPm6GdSYTJeoNomVR8oUQOTGj86MMAILCo/UQjE206yAx
-         D0fgzlc/mm1AOV57w7zwiLbwwzyuSzoZf1JEcZ1t3gpC2Sq0yD9PR2s9SgCzNLfIa+ir
-         Rj+HyVWNXyRxmd+JpfYzc/Ks0HU5v4CzBvhXV7Y0TtJK2nv6nBl032BRo42rA861wd00
-         M+snAan+GD6LXfwOGnBkExIZHJN47jxgFxxJ6Ico0ENF1ccG7bb/bxCtYm6Po3cZ6Ul3
-         souRNXh9mzzDgTXMjNZnJC29Bl3tzp49z4RtVV4eZIlKsOiKK7gWei/ienlwq1G/QBa5
-         7Q6Q==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@linaro.org header.s=google header.b=FfJI2/pJ;
+ spf=pass (domain: linaro.org, ip: 209.85.167.42, mailfrom: mikko.rapeli@linaro.org)
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso437895e87.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 04:18:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797508795; x=1798113595; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=linaro.org; s=google; t=1797509890; x=1798114690; darn=lists.openembedded.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ERzUfQSWd7YuZEKoL+fIPxAWVHrJDVP6z2SI7UMZcNc=;
-        b=Tc1y5xQzRPo7qwExhtCUajNaQjqiR4xvh0cj95/zW2cpsD4FoIcipIiKXB947NZ2Z4
-         L1ab4ieCmrojHebiPHptzqMKu/3BNtl57/VZOh7B4h33L/szIW52o8q4o1nwmnkcs4Uf
-         6ed1MrdkwM/0s+jddwXn/qZM3/ZZKqTYFDw4up6+XqWe+CTHLqilJBU2pj3XiwXxXJ6o
-         dgp80F1th94KzFEI4EkV8w9JAXsojpmFW28XnkNhOWo9j26RG0+mdmYS8AcHe1/9LWnI
-         XJq9T/Xl4lMmhE2dkwa6hE/+D6Q851fsGchABMYbJxYRtTVCLQmjWmDdAZ4WaYJtQ+kG
-         PmgA==
+        bh=yhheYfYyJJ3XPgiBGlqzNjO6W/SsH+1ZDBQSZ7d7t8w=;
+        b=FfJI2/pJbIoO1/8fOfAxem93j17KQiyl1Gdu4iLbgIv0GIKv1sSUOfjlDaDmf7iyrO
+         8EJvcPNB++oZZAJA/y2BRiwXwAwQSlyMiEcDNPuXabjQQgOFO58GooQUFsIVdCtsbXkH
+         blcoDWckOW9JvEaQKP03QjVqMYD8fc8/r/NiyvinL/3yJEDhQ3JnaNaVRajz0mKeL0tM
+         CV0q3gpJ6YYQAYpgIVbykwVXAF7cV4hcMvsEmV0Odjyjm86r4xG5baSLLrMpkv9TVhDr
+         deLR0IHaDDhXyYTTMyKktyGXV0MMxtNYQu+sdgZ8QRaqymdTwwmb/U1HSRCZXREeVbwO
+         SV6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797508795; x=1798113595;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797509890; x=1798114690;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ERzUfQSWd7YuZEKoL+fIPxAWVHrJDVP6z2SI7UMZcNc=;
-        b=TtMvgNFd1fQz9QqQGORiuk3r2X3vE+vw6zteXtv7opu5qTVF7Bk6bE+VteAJRTDWA4
-         QGvStZ4/+t/PSe8JcBk4Ymo6Pfcxo/WjvVe4qP5A4I3LvoqXuwItQKmmz5uTYFlvAuDh
-         JYzxkwMyqU1DItX7MEhehNcALuAcFZBdeOH5uLivnbeaBk/qI9mhWWRozTd60vLfvTyS
-         DIRTsuOsRxhg+QqL+mQK5R+eQD9UHqTdhTPWTNjX3UylpjR1c6HOJj2baMAyRtwN5I4o
-         lx4rtae/gvUcXPUa39pG7fHfuM5Ci4wemhzC71xgniltsdHIqUJN6mQ3JduWm29Q1z5w
-         VlcA==
-X-Gm-Message-State: AB4q+uFsCleUKvgTZY9ZAIzYMuUHkEzbWOfqbj77qLCJYDP7XCUiaB4p
-	/VWtFasobdSaujqUThgGhFkAB2e83YYkgM67aBN6MDEOBvgQ8C4wqo20c/OpT5Lb/JxuxXd/yVl
-	KjUT8iugbhwo6b6pOB0zXTs/7nmM7IZ0=
-X-Gm-Gg: AZFdTZcCktOzToaEh2FncWK3GeO1bdaGvPkOLjTN3VrqwNLLGta8wtG/Ak9LGldi4yk
-	qGCkAlcUKvCLrcQBs6bfTnZGSbC3ufWhB5kQX2ob075U7/aMhIiGEAseW12KJy3Thf4EbgwD/G7
-	XT3TfAA14teumFjarOjc1KgVvvE4aGnwoCW1oBREk1pAXeHy0g5seBLKiE92dqBZ64/saP2xLVI
-	fSUhqycNerjNUjcAtvUGRB5z9GYM9xnNVi97byjo2zK8lapyuXUdxNiUniVHOV8vrr3bFzhMqMC
-	WeRG0es1i7k1MC1vFkNl975VWSr8+vQDe+gWzxLN0sqTg2t573ED9whwiAsS2BHoOJAonvC19j1
-	SERLj0eEYT+Oq5Ge6JQIPYq86t5bmlmoC+jxyDFEPvp9XDYgrfzLo0U2H7IZVTtCyAMdvlW3Ssk
-	K/PTsBBjNPH+7kzitPwtUp9w0WII5Irihw6hyy+Fa01qTEnUfPyaKE0wNd3ZNYwd9XzQiz5aNpw
-	0LmtN9zU/lL23agyEwgXzsnQATexlBtJUKUJP/eNxtEUchckPD38ea5+wp0lQJNgEzkAfUqFN+2
-	iK0Q1yzf
-X-Received: by 2002:a05:6a20:431b:b0:423:5c29:1aa1 with SMTP id
- adf61e73a8af0-429e9a9d825mr1359577637.35.1797508794597; Thu, 17 Dec 2026
- 03:59:54 -0800 (PST)
+        bh=yhheYfYyJJ3XPgiBGlqzNjO6W/SsH+1ZDBQSZ7d7t8w=;
+        b=Oo8DY9gAZnE3orQJT+/79hwBdakU0j9DviW8IZeL69aqAhPPqJGYnuMzmzm1z65uW8
+         5W0u2CV8Jszy7arNkl9ZEBkPRau4HQiJPGUuOFK+Xns38fPPhUWg2GDWLsdfYRqbV8Ci
+         IDpuPAcBWfENjkzZxmuZZnZqA6cJpXX7mcmN2usyVD6XujrvMsdm2aKplMuvSiMgTmzQ
+         r/GamRpjDgxpht+QEh3s6zBKRmQ+EkdD3uocGCigiBiSAYURu/xRZJSRmQKpqyRpHQ+a
+         X6ud10ge9i0ISQEnkNrEqkmq5jKpNXWm3k6yEQs7FqXHNOKklWRAw2iTijroSg3VlJq1
+         FQEQ==
+X-Gm-Message-State: AB4q+uEsPCrRwy4gtToUSjL5admBdHUCaPSj+2naMfs6PYMJZcg7agwY
+	QJy2JdDOD2RcWfMuhu78bdxHap6ynbCQtCQKAD4rswouxh8PkbqVDacu5JpR3jH355E=
+X-Gm-Gg: AZFdTZf4iW2ZMmKRZIWAnY4ebaIcUTpunHzOITFV7XjkaArWyKxS7xTQjGTDHbBi1t7
+	YMfcq+XXMmboGdJeS+BRvwYhoYFjpGIqt4FRL4Snr9Vu/fN2QyIe3drL3k/6oXnjr4BO9s5zWPb
+	D6RYzKLWJEOFaDrfgH4Jr6604msh09q25pXCadOMTb2CtMPaFx2zyvw9Jb5PiVceNUUzM0qbWHu
+	1NZ6dNWLG/gbCi5WYrL6gX/iZJuKsLC6+is7fmSkCeKTMQn49PDca72C1guUWuwGuRw7FK6QxvE
+	cwNf32D9zqS+CfzXcADk8MXTC/wIunQoL8QGYgEtmW/GvZj9MlS8Zr7V6iQ0S60l00IuXOKdKyN
+	HZ+Zr4VCtZMKC1PoRSOd1CSP9tM+9PBHKbtpgmBWWTzkK21xvhlH9qKcb0UjqR4E1nw7WhiEiLa
+	0xQDS9usj7bNvDEDuT0aVNIXmVjafD6vrOUUSRrz7bb6iAjmpdqbY0BTNVYGwEq+KR66xiBPB+H
+	1Tvr/GfVMkKgDFUHFm9AWg6ENBmFYBPOZVL+cXg1rYtJiz7nLgY7REmETO70BsIMcMjwuRUQh94
+	x6zgU78GC7gziUWF1YVsFJRoG48VGAvm8tG2ie4CG1SkQusVl9zpSM87DJXt6ttkdS9kx+2Sj/O
+	npg==
+X-Received: by 2002:a05:6512:b9b:b0:5bf:b93d:a85b with SMTP id 2adb3069b0e04-5c55ae8dfe2mr524622e87.25.1797509889439;
+        Thu, 17 Dec 2026 04:18:09 -0800 (PST)
+Return-Path: <mikko.rapeli@linaro.org>
+Received: from nuoska (78-27-71-225.bb.dnainternet.fi. [78.27.71.225])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c56560647dsm88696e87.46.2026.12.17.04.18.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:18:09 -0800 (PST)
+Date: Thu, 17 Dec 2026 14:18:07 +0200
+From: Mikko Rapeli <mikko.rapeli@linaro.org>
+To: nylon.chen@sifive.com
+Cc: openembedded-core@lists.openembedded.org, thomas.perrot@bootlin.com,
+	ross.burton@arm.com, raj.khem@gmail.com, quaresma.jose@gmail.com,
+	meta-arm@lists.yoctoproject.org, peter.lin@sifive.com,
+	zong.li@sifive.com, greentime.hu@sifive.com,
+	michelangelo.desimone@sifive.com
+Subject: Re: [OE-core] [RFC PATCH 0/4] Move generic OP-TEE recipes from
+ meta-arm to oe-core
+Message-ID: <ayPS_8ssrqPQLAio@nuoska>
+References: <20261217095511.909837-1-nylon.chen@sifive.com>
 MIME-Version: 1.0
-References: <20261211134502.864968-1-otavio@ossystems.tech> <D2806897-84E3-41AC-9E4B-7F37C5FF935F@arm.com>
-In-Reply-To: <D2806897-84E3-41AC-9E4B-7F37C5FF935F@arm.com>
-From: Otavio Salvador <otavio.salvador@gmail.com>
-Date: Thu, 17 Dec 2026 08:59:43 -0300
-X-Gm-Features: Aa3M54qS7tdgmNnrnk6t6iXCcEGYG0kMo01h4QpOvod22CCs1UKuUBIUtaH9AMw
-Message-ID: <CAP9ODKr=brBaJRZRf8E512+Cgmd5ZTCtuD0bfytZiK_+vmwtQg@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] gcc: Make the arm parsecpu.awk output
- independent of the host awk
-To: Ross Burton <Ross.Burton@arm.com>
-Cc: "openembedded-core@lists.openembedded.org" <openembedded-core@lists.openembedded.org>, Khem Raj <raj.khem@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217095511.909837-1-nylon.chen@sifive.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 12:00:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253189
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 12:18:15 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253190
 
-Em qui., 17 de dez. de 2026 =C3=A0s 08:57, Ross Burton
-<Ross.Burton@arm.com> escreveu:
->
-> On 11 Dec 2026, at 13:45, Otavio Salvador via openembedded-core <otavio.s=
-alvador=3Dgmail.com@lists.openembedded.org> wrote:
-> >
-> > +Upstream-Status: Pending
->
-> This should be submitted upstream, right?  Any reason why this hasn=E2=80=
-=99t happened?
+Hi,
 
-Yes, it should. I have not prepared the patch for upstream because I
-wanted it to be reviewed first and to see if there are any
-improvements we could make here. If it's all good, I can then prepare
-to submit it.
+Could you also port the oeqa runtime test wrapper for running
+optee-test?
 
---=20
-Otavio Salvador
-+55 53 9981-7854
+And I would also like to see the firmware TPM trusted application
+optee-ftpm since that is maintained upstream by OP-TEE now.
+And the matching oeqa runtime test which, granted, does not do a lot.
+
+Then all of these are bundled and tests in meta-arm by
+qemuarm64-secureboot machine. It would make sense to have
+at least a selftest which builds the same config and runs
+the optee-test via oeqa runtime tests on qemuarm64. Other
+supported architectures could do the same.
+
+Maybe meta-arm maintainers could chime in if the build config
+and tests have been hard/easy/ok to maintain?
+
+Cheers,
+
+-Mikko
