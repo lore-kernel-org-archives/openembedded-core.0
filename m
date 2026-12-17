@@ -1,92 +1,96 @@
-Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18566.1797507065219186212
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.18810.1797507183709906476
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 03:31:05 -0800
+ Thu, 17 Dec 2026 03:33:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=QCAgL3tA;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=e0iWmgym;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a283c5227b-dcbb7bb9-2f88-4c7a-9c4a-f721f0150df9-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797507064; i=@automation.yoctoproject.org;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=/VfG723NhV9s7C99THEAJMsPKNtsv6Grfw8kN30krpY=;
-	b=QCAgL3tAeul8Vd32zC3eA77HfZoYmZ2YkXdc1iXeei05h8fYs1UToODMZ9T/l2ko
-	yNWTeE3Lp58Fv6VwERgdp3GwHuIVGQVb/1ZAYZ2tVx+RQWmX06sT+okWIyJ2i3L9dn/
-	NqE0dmewhOgdo87k1GQN7XWTBztetObMhDcyV6jY=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797507064;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=/VfG723NhV9s7C99THEAJMsPKNtsv6Grfw8kN30krpY=;
-	b=e0iWmgymO1nLuRWqD9TwRQ1WYWm42jczLSgJfYZwqBnTALs5LzElHxrfplkfxtnV
-	2uQs8m+h9bPD+ClRlcvi4SAhYaGbDnsY+qF8tTedZPJblwhQvJ6WyWpy0MaizQglDdr
-	mzSn/NsTJjuSWzIJVpaltrDUXqeSpbtwsDniXn+8=
-From: patchtest@automation.yoctoproject.org
-To: =?utf-8?q?Ulrich_=C3=96lmann?= <u.oelmann@pengutronix.de>
-CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [PATCH] local.conf.sample: fix typo
-In-Reply-To: <20261217112243.3886013-1-u.oelmann@pengutronix.de>
-References: <20261217112243.3886013-1-u.oelmann@pengutronix.de>
-MIME-Version: 1.0" +         "
-Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a283c5227b-dcbb7bb9-2f88-4c7a-9c4a-f721f0150df9-000000@us-west-2.amazonses.com>
-Date: Thu, 17 Dec 2026 11:31:04 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.17-54.240.27.30
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=NvAgtQUA;
+ spf=pass (domain: smile.fr, ip: 209.85.128.48, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so5625205e9.2
+        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 03:33:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=smile.fr; s=google2; t=1797507182; x=1798111982; darn=lists.openembedded.org;
+        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cdsQ/vXfhxMiykcm9s0jNtMFA7xRHiMPRs9qlWHoFb4=;
+        b=NvAgtQUAoRgTsJ0BNBWdfjgUxeHX3XRl0eD0UkMjJE+vtjzJBUOLQRNn9mXk8fpvFe
+         iqDg0/dLhQi4ryn9hFhmUIxYLhHN4ybsuwT7wb3YeETbSJ9K1M/HkerDyI2dcU3cyRbt
+         pjIYIwwfvHpQubsIskcoobsm0sW9qnJ0UUJminXVvTcxtbjaSvOe8Ycufj8L3B42UR+Z
+         jDOnFRajHEDrAuomalCo9u0QEcJ2D9c9cRBiXIvJ05hO0fHg6LcnSLIDrLPD3mxcltzM
+         u5jqtKyP+qYuFSgphEpkIrA3CBTfbcDFaVJjo9TqljDxnVL/12NJtyYQcip4d+73QR/j
+         mb1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797507182; x=1798111982;
+        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cdsQ/vXfhxMiykcm9s0jNtMFA7xRHiMPRs9qlWHoFb4=;
+        b=PCK32Tw243v8gunedzBaxZXw7dmF6WRZRHbmI+Zxz/zEECtmd3Za29DeF4rOCJocLr
+         ft5yqZIwWZnINxBHGYvZTBm/fkWS44pNg3LwUKKiiDejILALX7sV+gFv5vEK3ffRa4mT
+         UMo44LsdLjhQWtAjgmL/FA1s3W/6+BBxNsiiLCp6b7DNy/8V7cheJSTVw9Ztv4n8EXs/
+         +qL5HpHIoQY+vOZo1sUM/vKhQqrnHm7lJUGlhr7XM6tdiRbAfqur3LFd72JUHJBkfjam
+         j3Rfst4nPtcOiruF6gF0H4tLbcbckGRXUr4fOwC1Gc2E3AQ+q/40Wxdh9vx1KRVGUSpI
+         QsyA==
+X-Forwarded-Encrypted: i=1; AL+hErF7WY4txHFGbOmEcdnuNm2a/Ct38S5uNUxXxP7WYFWBthjK/lFqAk/RBxaVsGz0wS1PSkOpMDB6o1Sz8aJKZIBs8w==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uG36ojpHcsSmbNybtjWRSkMzVOCllo3VDYDrKV//d4sYNCTQyW8
+	T1aFmZDxMUXohmxqXbUp/XB609PM7wC5WskTkPDXbWU7f7ESAbJRiN4b92Q73VBg3MA=
+X-Gm-Gg: AZFdTZdGjyQRDngqgnBkrfLCClCxzhTlVQ1zhd/1FRbCfLbk9v5ly0/KogKLSjt1GMa
+	QS7zNzIOfulm2QGlFt3Km7yA11z9/bwymyoFgfnmJNk22nJgJrX7KSkvfbDKamQ/GB7j5584D6J
+	S61UO4mITfaH49xxj/8UDCDqk9C9+11cUuvSjw7MXO74n2PoNJ3dbaAuCQ4poOjWIogUrUXbkoa
+	XoCHyBg83rF1qJgbEFDZ0z+9G4rGmRlLB+tQoWouqbp8StYzvqauEiwDjrNlcf9pL/R4cmkq1UA
+	h6g6mvOkCFgAhxxEva3hiJpw4WDldkchPzjl5H2RFgG7KEjbVYllIkpzScbTfkgMLkYh3h9aEtc
+	drZQvJp7NZlzGXfYZ4xnbMNpJtJGK8MTV43t8MGZbF1/7FuUe5UEJMqREpSPHG1FXULZMhaKuWM
+	uf4Y2wvKzvUChtwFbTr8c+2qDq+EmozWU1yfCXnpSHLfE/slkHxofKUsNsw0MJ9hdV1VeWnzF0s
+	FtoVDOWpb4ZH3HjkNF7WDO1rDTbGTpAh5S1I3yT+gslsr2AivKfBA/sEy+jhHVsbCBfaV/yQ+r5
+	v5SFU3H2iCyrwLZx+4jh08XBGgcWCAK2S++lTSpr18VLc0hXtm1egOJGmpIzM7sssZozKAr1Mz/
+	sTywZDhcNTxHdQsxoSVDLbevp00CwtT8vY5AfSZBHRf9ompmGuPTx9lwpzaQ=
+X-Received: by 2002:a05:600c:630f:b0:4bd:993d:39e7 with SMTP id 5b1f17b1804b1-4bd9e0aea58mr30736765e9.9.1797507182044;
+        Thu, 17 Dec 2026 03:33:02 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm298745365e9.15.2026.12.17.03.33.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 03:33:01 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 17 Dec 2026 12:33:01 +0100
+Message-Id: <DNMZ47EDM1CK.21LFPASHP2WY2@smile.fr>
+To: <parth.kansara@einfochips.com>,
+ <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core][wrynose][PATCH v2] screen: upgrade 5.0.1 -> 5.0.2
+From: "Yoann Congal" <yoann.congal@smile.fr>
+X-Mailer: aerc 0.20.0
+References: <20261217101301.2570938-1-parth.kansara@einfochips.com>
+In-Reply-To: <20261217101301.2570938-1-parth.kansara@einfochips.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 11:31:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253183
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 11:33:14 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253184
 
---NextPart
-Content-Type: text/plain
+On Thu Dec 17, 2026 at 11:13 AM CET, Parth Kansara via openembedded-core wr=
+ote:
+> From: Siddharth Doshi <sdoshi@mvista.com>
+>
+> For detailed information, see the link below:
+> https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=3Dv.5.0.2&id=
+=3De9206eff9c9c97bdae4809c97c801e221fcf641c
+>
+> Signed-off-by: Siddharth Doshi <sdoshi@mvista.com>
+> Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+> (cherry picked from commit 698e72cfeae30950e38c023bcd5a913c1f6c1f93)
+> Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+> ---
+> changes in v2:
+> - instead of fixing the cve's upgraded version from 5.0.1 to 5.0.2
 
-Thank you for your submission. Patchtest identified one
-or more issues with the patch. Please see the log below for
-more information:
+Sadly, I can't reach the changelog URL. Could you add the summarized
+changelog to the commit message?
+Also, please list the fixed CVEs by this upgrade if this is readely
+available, this is a very useful info to have.
 
----
-Testing patch /home/patchtest/share/mboxes/local.conf.sample-fix-typo.patch
+Thanks!
+--=20
+Yoann Congal
+Smile ECS
 
-FAIL: test Signed-off-by presence: Mbox is missing Signed-off-by. Add it manually or with "git commit --amend -s" (test_mbox.TestMbox.test_signed_off_by_presence)
-
-PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
-PASS: test author valid (test_mbox.TestMbox.test_author_valid)
-PASS: test commit message presence (test_mbox.TestMbox.test_commit_message_presence)
-PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
-PASS: test max line length (test_metadata.TestMetadata.test_max_line_length)
-PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
-PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
-PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
-PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
-PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
-
-SKIP: pretest pylint: No python related patches, skipping test (test_python_pylint.PyLint.pretest_pylint)
-SKIP: pretest src uri left files: No modified recipes, skipping pretest (test_metadata.TestMetadata.pretest_src_uri_left_files)
-SKIP: test CVE check ignore: No modified recipes or older target branch, skipping test (test_metadata.TestMetadata.test_cve_check_ignore)
-SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
-SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
-SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
-SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
-SKIP: test lic files chksum modified not mentioned: No modified recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
-SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
-SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
-SKIP: test pylint: No python related patches, skipping test (test_python_pylint.PyLint.test_pylint)
-SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
-SKIP: test src uri left files: No modified recipes, skipping test (test_metadata.TestMetadata.test_src_uri_left_files)
-SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
-
----
-
-Please address the issues identified and
-submit a new revision of the patch, or alternatively, reply to this
-email with an explanation of why the patch should be accepted. If you
-believe these results are due to an error in patchtest, please submit a
-bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
-under 'Yocto Project Subprojects'). For more information on specific
-failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
-you!
-
---NextPart
-
-
---NextPart--
