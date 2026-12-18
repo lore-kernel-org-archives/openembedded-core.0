@@ -1,395 +1,215 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5191.1797574405672735596
+Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5195.1797574410828420227
  for <openembedded-core@lists.openembedded.org>;
  Thu, 17 Dec 2026 22:13:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=XPPWFgwg;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=gB9qq/Zu;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a287c8bfe9-6e001f4a-d0f2-4817-a73f-3378d780da67-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=okexkSGr;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=IZyv2exx;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a287c8bf3e-1fb85d3b-92ee-4be2-bc4e-f7e09cbb623b-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1797574410;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=GVllRpmRL7QcrvK2BtcEEWdjDd/0FtlLq/orj3OfNsk=;
-	b=XPPWFgwg1GkawvGVuJSXRUEjghSQKZvrZ4N/g43dH75DTKm7kz5JS6MbtyZM1pDj
-	goOW2W6x6IkUNdtqEbH8qngDUC4HmGDyVyl1/5CNUmln0FMUK7SYl5LeWytnXvl0WSE
-	VNUwIPB5zV2CVZ8Tfd4e+aP4OHMxy068M3T4B704=
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=Bv71/Ng9D8mRSzPWCZOzsCRGPE3Hdf14w5cKrW7BdHs=;
+	b=okexkSGrGTGxvCjt2QBUh6bnkgbyEXxr5quGnuB+KOlxrn6C2pY+oa1P9AxdWqnJ
+	guVxO/DRA71GS718ujQT/zNge2YNj4V5KhdSg9BQF/T61e7pB3Y3VLyP1Orj0o/QLKE
+	Fl/0jJEPKU4YeNZwVm9CncghHSXAE4e90RK2V4M8=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797574410;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=GVllRpmRL7QcrvK2BtcEEWdjDd/0FtlLq/orj3OfNsk=;
-	b=gB9qq/ZuNRAwSRYuHRFl9cgu8lg6jx1frmXcKkVV8PyW3IEtLw1ZT5B4HlF9hN+q
-	fogmVmCRMG+VT4DDpJdT5R579W6JpL6gAx62hC835/CcYonSyBdH8mFPcNdtJfm/zgm
-	wq6apvyyowRbxmHX960lyxsyc0I9JCazFMcgTXUs=
-Content-Type: multipart/mixed; boundary="===============7162625372696442729=="
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=Bv71/Ng9D8mRSzPWCZOzsCRGPE3Hdf14w5cKrW7BdHs=;
+	b=IZyv2exxOAbPfUiuUsCYMZsDjjhu9rTpFMRB8uOoX/j+pYPEK20aswew4fFU1ptB
+	Q7yxgQbJKoiMKP497uebDMPtb1u2p/erltrbll0s9WX0RJDM9oCtff0DPsUnZgCAKM1
+	ZgIrH28TVBnczUe5tTUJECZ2tzWzoHWm/Ccx33IQ=
+Content-Type: multipart/mixed; boundary="===============5041323609982587437=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] igt-gpu-tools: upgrading to 2.7 FAILED
-Message-ID: <010101a287c8bfe9-6e001f4a-d0f2-4817-a73f-3378d780da67-000000@us-west-2.amazonses.com>
+To: Ross Burton <ross.burton@arm.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] acpica: upgrading to 20261217 SUCCEEDED
+Message-ID: <010101a287c8bf3e-1fb85d3b-92ee-4be2-bc4e-f7e09cbb623b-000000@us-west-2.amazonses.com>
 Date: Fri, 18 Dec 2026 06:13:30 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.18-54.240.27.23
+X-SES-Outgoing: 2026.12.18-54.240.27.33
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 06:13:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253256
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253257
 
---===============7162625372696442729==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-
-SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
-ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
-KHMpICppZ3QtZ3B1LXRvb2xzKiB0byAqMi43KiBoYXMgRmFpbGVkKGRvX2NvbXBpbGUpLgoKRGV0
-YWlsZWQgZXJyb3IgaW5mb3JtYXRpb246Cgpkb19jb21waWxlIGZhaWxlZAoKCgpOZXh0IHN0ZXBz
-OgogICAgLSBhcHBseSB0aGUgcGF0Y2g6IGdpdCBhbSAwMDAxLWlndC1ncHUtdG9vbHMtdXBncmFk
-ZS0yLjYtMi43LnBhdGNoCiAgICAtIGNoZWNrIHRoZSBjaGFuZ2VzIHRvIHVwc3RyZWFtIHBhdGNo
-ZXMgYW5kIHN1bW1hcml6ZSB0aGVtIGluIHRoZSBjb21taXQgbWVzc2FnZSwKICAgIC0gY29tcGls
-ZSBhbiBpbWFnZSB0aGF0IGNvbnRhaW5zIHRoZSBwYWNrYWdlCiAgICAtIHBlcmZvcm0gc29tZSBi
-YXNpYyBzYW5pdHkgdGVzdHMKICAgIC0gYW1lbmQgdGhlIHBhdGNoIGFuZCBzaWduIGl0IG9mZjog
-Z2l0IGNvbW1pdCAtcyAtLXJlc2V0LWF1dGhvciAtLWFtZW5kCiAgICAtIHNlbmQgaXQgdG8gdGhl
-IGFwcHJvcHJpYXRlIG1haWxpbmcgbGlzdAoKQWx0ZXJuYXRpdmVseSwgaWYgeW91IGJlbGlldmUg
-dGhlIHJlY2lwZSBzaG91bGQgbm90IGJlIHVwZ3JhZGVkIGF0IHRoaXMgdGltZSwKeW91IGNhbiBm
-aWxsIFJFQ0lQRV9OT19VUERBVEVfUkVBU09OIGluIHJlc3BlY3RpdmUgcmVjaXBlIGZpbGUgc28g
-dGhhdAphdXRvbWF0aWMgdXBncmFkZXMgd291bGQgbm8gbG9uZ2VyIGJlIGF0dGVtcHRlZC4KClBs
-ZWFzZSByZXZpZXcgdGhlIGF0dGFjaGVkIGZpbGVzIGZvciBmdXJ0aGVyIGluZm9ybWF0aW9uIGFu
-ZCBidWlsZC91cGRhdGUgZmFpbHVyZXMuCkFueSBwcm9ibGVtIHBsZWFzZSBmaWxlIGEgYnVnIGF0
-IGh0dHBzOi8vYnVnemlsbGEueW9jdG9wcm9qZWN0Lm9yZy9lbnRlcl9idWcuY2dpP3Byb2R1Y3Q9
-QXV0b21hdGVkJTIwVXBkYXRlJTIwSGFuZGxlcgoKUmVnYXJkcywKVGhlIFVwZ3JhZGUgSGVscGVy
-CgotLSA+OCAtLQpGcm9tIDVjYzdjMjNlYmY2MTg1MmY2YjcyNmU0OTIwNWExNGQzZTlmZjQyNDMg
-TW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCkZyb206IFVwZ3JhZGUgSGVscGVyIDxhdWhAeW9jdG9w
-cm9qZWN0Lm9yZz4KRGF0ZTogRnJpLCAxOCBEZWMgMjAyNiAwNjoxMDo0MyArMDAwMApTdWJqZWN0
-OiBbUEFUQ0hdIGlndC1ncHUtdG9vbHM6IHVwZ3JhZGUgMi42IC0+IDIuNwpNSU1FLVZlcnNpb246
-IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFu
-c2Zlci1FbmNvZGluZzogOGJpdAoKUmVsZWFzZSAyLjcgKDIwMjYtMTItMTcpCi0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLQoKR2VuZXJhbCBjaGFuZ2VzOgotIFN3YXRpIFNoYXJtYSBpcyBhIG5ldyBt
-YWludGFpbmVyLgotIE5ldyBsaWJ6c3RkIGJ1aWxkIGRlcGVuZGVuY3kuIChKYW4gTWFzbGFrKQoK
-LSBUd28gb3B0aW9uYWwgZGVwZW5kZW5jaWVzIGxpYm5sIGFuZCBsaWJubF9nZW5sIChHZW5lcmlj
-IE5ldGxpbmspIGFyZSBuZWVkZWQKICBmb3IgYnVpbGRpbmcgeGVfZXJyX2luamVjdGlvbiB0ZXN0
-LiAoUmF2aSBLaXNob3JlIEtvcHB1cmF2dXJpKQoKUnVubmVyIGNoYW5nZXM6Ci0gRGVjb2RlIGtt
-c2cgZXNjYXBlcyBmb3IgZG1lc2cgcmVnZXggaW4gcmVzdWx0Z2VuLiAoU2h1aWNoZW5nIExpbikK
-TGlicmFyeSBjaGFuZ2VzOgoKLSBFeHRlbmRlZCBQQ0kgaWRzIGZvciBDcmVzY2VudCBJc2xhbmQg
-KENSSSksIFBhbnRoZXJMYWtlIChQVEwpLCBOb3ZhTGFrZS1QIGFuZAogIE5vdmFMYWtlLVMuIChI
-aW1hbnNodSBHaXJvdHJhKQoKLSBJbXByb3ZlZCBLTVMgcGl4ZWwgYmxlbmQgbW9kZSBwcm9wZXJ0
-eSBzZWxlY3Rpb24uIChJY2Vub3d5IFpoZW5nKQotIEFkZGVkIGdlbmVyaWMgY29tcHV0ZSBkaXNw
-YXRjaCBhbmQgY29weV9kd29yZCBmb3IgYW1kZ3B1LiAoSnVuaHVhIFNoZW4pCi0gQWRkZWQgc3Vw
-cG9ydCBvZiBnZngxMyBhbWRncHUgZmFtaWx5IElELiAoU3VuaWwgS2hhdHJpKQotIEZvciBYZTIr
-IHBsYXRmb3JtcyByZXRyaXZlIEdQVSBJUCB2ZXJzaW9uIHZpYSBHTURfSUQuIChYaW4gV2FuZykK
-VGVzdCBjaGFuZ2VzOgotIEFkZCBYZSBPQSB1bmJpbmQvcmViaW5kIHRlc3Qgd2l0aCBhbiBvcGVu
-IE9BIHN0cmVhbS4gKFVtZXNoIE5lcmxpZ2UgUmFtYXBwYSkKLSBJbXByb3ZlbWVudHMgYW5kIGZp
-eGVzIGZvciBLTVMgdGVzdHMuIChNYXJrIFlhY291YikKLSBBZGRlZCBuZXcgc3VidGVzdHMgZm9y
-IG91dC1vZi1iYW5kIGFjY2VzcyBleGNlcHRpb24uIChBbmRyemVqIEhhamRhKQotIEltcHJvdmVk
-IFhlIFBNIHJlc2lkZW5jeSBtZWFzdXJpbmcuIChab25neWFvIEJhaSkKLSBJbXByb3ZlZCBzcGlu
-bmVyIGZvciBYZTNwIHBsYXRmb3Jtcy4gKFJvZHJpZ28gVml2aSkKLSBGaXhlcyBmb3IgS01TIHRl
-c3RzLiAoTGluIFR6dSBZYW5nLCBHaWwgRGVrZWwpCgotIE5ldyB0ZXN0IGZvciBQbGF0Zm9ybSBN
-b25pdG9yaW5nIFRlY2hub2xvZ3kgKFBNVCkgd2l0aCB0aGUgdGVsZW1ldHJ5IGFuZAogIGNyYXNo
-bG9nIGZvciBDUkkgYW5kIEJNRy4gKE1pY2hhZWwgSi4gUnVobCkKCi0gTmV3IEdQVS1hZ25vc3Rp
-YyB0ZXN0IGZvciBHRU1fQ0hBTkdFX0hBTkRMRSBpb2N0bC4gKFZpdGFseSBQcm9zeWFrIGFuZAog
-IERhdmlkIEZyYW5jaXMpCgotIE5ldyBhbWRncHUgdW5pZmllZC1pbnRlcmZhY2UgaW9jdGwgZnV6
-eiBjb3ZlcmFnZS4gKFZpdGFseSBQcm9zeWFrKQotIE5ldyBhbWRncHUgc3VzcGVuZC9yZXN1bWUg
-dGVzdC4gKFZpdGFseSBQcm9zeWFrKQotIE5ldyB0ZXN0cyBmb3IgQU1EIFNQTSAoU3RyZWFtaW5n
-IFBlcmZvcm1hbmNlIE1vbml0b3IpLiAoVml0YWx5IFByb3N5YWspCi0gSW1wcm92ZWQgS01TIGNv
-bG9yb3AgdGVzdHMuIChBbGV4IEh1bmcpCi0gQWRkZWQgc2ltcGxlIGNvbXB1dGUtc2hhZGVyIHRl
-c3QgZm9yIHBhbnRob3IuIChEYW5pZWwgU3RvbmUpCgotIE5ldyB0ZXN0cyBmb3IgaW1hZ2luYXRp
-b24gUG93ZXJWUi4gKEx1aWdpIFNhbnRpdmV0dGksIEJyYWplc2ggR3VwdGEgYW5kCiAgR3lleW91
-bmcgQmFlaykKCi0gRXh0ZW5kZWQgS01TIHBsYW5lIHRlc3Qgd2l0aCBtYXggdXBzY2FsaW5nLCBt
-YXggZG93bnNjYWxpbmcgYW5kIHJvdGF0aW9uLgogIChKdWhhLVBla2thIEhlaWtraWxhKQoKLSBO
-ZXcgWGUgdGVzdCBmb3IgQ29tcHV0ZSBVbi9Db3JyZWN0YWJsZSBFcnJvciBpbmplY3Rpb24uIChS
-YXZpIEtpc2hvcmUKICBLb3BwdXJhdnVyaSkKCi0gQWRkZWQgY29yZWR1bXAgZGVjb2RlIHZhbGlk
-YXRpb24gc3VidGVzdHMgZm9yIFhlIGVycm9yIGNhcHR1cmUuIChKYW4gTWFzbGFrKQotIE5ldyBh
-bWRncHUgdGVzdCBmb3IgQU1ER1BVX0dFTV9MSVNUX0hBTkRMRVMgaW9jdGwuIChUdnJ0a28gVXJz
-dWxpbikKLSBBZGRlZCBjb2xkLXJlc2V0IHdlZGdlIHN1YnRlc3QgZm9yIFhlLiAoU2sgQW5pcmJh
-bikKCi0gTmV3IFhlIFNSLUlPViB0ZXN0IHRvIHZlcmlmeSBsaW1pdGVkIGFjY2VzcyB0byB0aGUg
-cmVnaXN0ZXJzIG9uIFZGcy4gKFBpb3RyCiAgUGnDs3Jrb3dza2kgYW5kIEx1a2FzeiBMYWd1bmEp
-CgotIEFkZGVkIGNoZWNrIGZvciBjb2xvcm9wIHByb3BlcnRpZXMgb24gYWN0aXZlIGNvbG9yIHBp
-cGVsaW5lcy4gKE1lbGlzc2EgV2VuKQotIE5ldyBNU00gYnVmZmVyIG9iamVjdHMgdGVzdHMuIChK
-aXR0YSBWaWduYW4sIFNyaSBWaWR5YSBQYXRyYXlhbmkpCgotIEltcHJvdmVkIFhlIGV4ZWMgdGhy
-ZWFkcyBoYW5kbGluZyByZXNldCByZWplY3Rpb24gaW4gbXVsdGktcXVldWUgaGFuZy4KICAoTmlz
-aGl0IFNoYXJtYSkKCi0gRXh0ZW5kIFhlIFBBVCB0ZXN0aW5nIGZvciBhIG5ldyBkZXZpY2UtY2Fj
-aGUgcG9saWN5IFhBIChXQiBUcmFuc2llbnQgQXBwKQogIGZvciBYZTNwLiAoR3VzdGF2byBTb3Vz
-YSkKCi0gQWRkZWQgS01TIGNoYW1lbGl1bSBIUEQgc3VidGVzdHMgZm9yIHJ1bnRpbWUgc3VzcGVu
-ZGVkIEQzaG90LiAoUHJhbmF5IFNhbWFsYSkKLSBJbXByb3ZlZCBwYW50aG9yIGRldl9xdWVyeSBi
-dWZmZXIgc2l6ZSB0ZXN0cy4gKERlYm9yYWggQnJvdXdlcikKLSBOZXcgYW1kZ3B1IE1FUyByZXNl
-dCB0ZXN0LiAoVml0YWx5IFByb3N5YWsgYW5kIEphdGluIEthdGFyaWEpCi0gTmV3IFhlIFJBUyB0
-ZXN0IGZvciB0aGUgSW50ZWwgR1BVIGhlYWx0aCBzdGF0ZS4gKFNvaGFtIFB1cmthaXQpCi0gTmV3
-IHNyaW92X3BjaV9jb25maWcgZm9yIFZGIGNvcmUgY29uZmlnLiAoUGlvdHIgUGnDs3Jrb3dza2kp
-Ci0gQWRkZWQgY2hlY2sgZm9yIGNydGMvb3V0cHV0IGNvbWJpbmF0aW9ucyBmb3IgYmFja2dyb3Vu
-ZC1jb2xvci4gKFN3YXRpIFNoYXJtYSkKLSBOZXcgc3VidGVzdHMgZm9yIHRidC1hbHQgYW5kIGRp
-cmVjdCBsaW5rIGZvciBUaHVuZGVyYm9sdCBkb2NrLiAoS3VuYWwgSm9zaGkpCi0gTmV3IGFtZGdw
-dSBzZG1hIGF0b21pYy1sb29wIHVzZXIgcXVldWUgcmVzZXQgc3VidGVzdC4gKEplc3NlIFpoYW5n
-KQotIE5ldyBYZSB0ZXN0IGZvciBzeW5jIGZpbGUgYWNjZXNzIHBvc3QgcXVldWUgZGVzdHJ1Y3Rp
-b24uIChUdnJ0a28gVXJzdWxpbikKVG9vbHMgY2hhbmdlczoKCi0gSW1wcm92ZWQgaW50ZWxfZ3B1
-X3RvcCB0byB3b3JrIG9uIFZpcnR1YWwgTWFjaGluZSB3aXRoIHZmaW8gYW5kIGlHUFUKICBwYXNz
-dGhyb3VnaC4gKEthbWlsIEtvbmllY3pueSkKCi0gQWRkZWQgYWNjZWxlcmF0b3IgZGV2aWNlcyB0
-byBncHV0b3AuIChHeWV5b3VuZyBCYWVrKQotIEFkZGVkIFRpbGU2NCB0byBpbnRlbF90aWxpbmdf
-ZGV0ZWN0LiAoWmJpZ25pZXcgS2VtcGN6ecWEc2tpKQotIEFkZGVkIHN1cHBvcnQgZm9yIHBhcmFs
-bGVsIG11bHRpLVZNIGJ1c3kgbWlncmF0aW9uIGluIHZtdGIuIChBZGFtIE1pc3pjemFrKQpBbmQg
-bWFueSBvdGhlciBidWcgZml4ZXMsIGltcHJvdmVtZW50cywgY2xlYW51cHMgYW5kIG5ldyB0ZXN0
-cy4KLS0tCiAuLi4ve2lndC1ncHUtdG9vbHNfMi42LmJiID0+IGlndC1ncHUtdG9vbHNfMi43LmJi
-fSAgICAgICAgICAgICAgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEg
-ZGVsZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZ3JhcGhpY3MvaWd0LWdwdS10b29scy97
-aWd0LWdwdS10b29sc18yLjYuYmIgPT4gaWd0LWdwdS10b29sc18yLjcuYmJ9ICg5NyUpCgpkaWZm
-IC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29s
-c18yLjYuYmIgYi9tZXRhL3JlY2lwZXMtZ3JhcGhpY3MvaWd0LWdwdS10b29scy9pZ3QtZ3B1LXRv
-b2xzXzIuNy5iYgpzaW1pbGFyaXR5IGluZGV4IDk3JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMt
-Z3JhcGhpY3MvaWd0LWdwdS10b29scy9pZ3QtZ3B1LXRvb2xzXzIuNi5iYgpyZW5hbWUgdG8gbWV0
-YS9yZWNpcGVzLWdyYXBoaWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjcuYmIKaW5k
-ZXggYTQ2YjAwMmI4My4uY2ZhNjA3NzdjMCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWdyYXBo
-aWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjYuYmIKKysrIGIvbWV0YS9yZWNpcGVz
-LWdyYXBoaWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjcuYmIKQEAgLTksNyArOSw3
-IEBAIExJQ0VOU0UgPSAiTUlUIgogCiBpbmhlcml0IG1lc29uIHBrZ2NvbmZpZwogCi1TUkNSRVYg
-PSAiOTE2Yzc5Y2ZiNzY3NWNhMDE2MDdkY2Q4MjFmOGM0OWQ0ZjYzM2E2ZiIKK1NSQ1JFViA9ICIw
-YzBmYzE2YzA4ZmRjMDMyYTljMzZkOWZkZDQzMGQ5YTZiYjFhMTA5IgogCiBTUkNfVVJJID0gImdp
-dDovL2dpdGxhYi5mcmVlZGVza3RvcC5vcmcvZHJtL2lndC1ncHUtdG9vbHMuZ2l0O3Byb3RvY29s
-PWh0dHBzO2JyYW5jaD1tYXN0ZXI7dGFnPXYke1BWfSBcCiAgICAgICAgICAgIGZpbGU6Ly8wMDAx
-LWxpYi1hbWRncHUtaW5zZXJ0LXBhdXNlLW1uZW1vbmljLW9ubHktb24teDg2LXg4Nl82NC0ucGF0
-Y2ggXAotLSAKMi40Ny4xCgo=
-
---===============7162625372696442729==
+--===============5041323609982587437==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
 
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
-Removing 1 recipes from the qemux86_64 sysroot...done.
-Removing 1 recipes from the x86-64-v3 sysroot...done.
-NOTE: Resolving any missing task queue dependencies
+Hello,
 
-Build Configuration:
-BB_VERSION           = "2.21.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-b88551a29bdf5920cc35f4d895373c340831a49e"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:b88551a29bdf5920cc35f4d895373c340831a49e"
-meta-yocto-bsp       
-meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
-workspace            = "<unknown>:<unknown>"
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *acpica* to *20261217* has Succeeded.
 
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 251 Local 238 Mirrors 0 Missed 13 Current 795 (94% match, 98% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Setscene tasks completed
-NOTE: Running task 2133 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_recipe_qa)
-NOTE: Running task 2295 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_write_config)
-NOTE: Running task 2446 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_create_recipe_spdx)
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_recipe_qa: Started
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_write_config: Started
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_create_recipe_spdx: Started
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_write_config: Succeeded
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 2461 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_fetch)
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_fetch: Started
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_fetch: Succeeded
-NOTE: Running task 2462 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_unpack)
-NOTE: Running task 2463 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_prepare_recipe_sysroot)
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_unpack: Started
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_unpack: Succeeded
-NOTE: Running task 2464 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_patch)
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_patch: Started
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe igt-gpu-tools-2.7-r0: task do_patch: Failed
-NOTE: Tasks Summary: Attempted 2464 tasks of which 2457 didn't need to be rerun and 1 failed.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261218061028.txt
-You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261218061028.txt [-s server]
-NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
+Next steps:
+    - apply the patch: git am 0001-acpica-upgrade-20260930-20261217.patch
+    - check the changes to upstream patches and summarize them in the commit message,
+    - compile an image that contains the package
+    - perform some basic sanity tests
+    - amend the patch and sign it off: git commit -s --reset-author --amend
+    - send it to the appropriate mailing list
 
-Summary: 1 task failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_patch
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/igt-gpu-tools/2.7/temp/log.do_patch.3764041
-Summary: There was 1 ERROR message, returning a non-zero exit code.
-ERROR: igt-gpu-tools-2.7-r0 do_patch: Applying patch '/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools/0001-lib-amdgpu-insert-pause-mnemonic-only-on-x86-x86_64-.patch' on target directory '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/igt-gpu-tools/2.7/sources/igt-gpu-tools-2.7'
-CmdError('quilt --quiltrc /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/igt-gpu-tools/2.7/recipe-sysroot-native/etc/quiltrc push', 1, 'stdout: Applying patch 0001-lib-amdgpu-insert-pause-mnemonic-only-on-x86-x86_64-.patch
-patching file tests/amdgpu/amd_basic.c
-Hunk #1 FAILED at 703.
-1 out of 1 hunk FAILED -- rejects in file tests/amdgpu/amd_basic.c
-Patch 0001-lib-amdgpu-insert-pause-mnemonic-only-on-x86-x86_64-.patch does not apply (enforce with -f)
+Alternatively, if you believe the recipe should not be upgraded at this time,
+you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
+automatic upgrades would no longer be attempted.
 
-stderr: ')
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/igt-gpu-tools/2.7/temp/log.do_patch.3764041
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_patch) failed with exit code '1'
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
---===============7162625372696442729==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="igt-gpu-tools-changelog.txt"
+Regards,
+The Upgrade Helper
 
-UmVsZWFzZSAyLjcgKDIwMjYtMTItMTcpCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoKR2VuZXJh
-bCBjaGFuZ2VzOgotIFN3YXRpIFNoYXJtYSBpcyBhIG5ldyBtYWludGFpbmVyLgotIE5ldyBsaWJ6
-c3RkIGJ1aWxkIGRlcGVuZGVuY3kuIChKYW4gTWFzbGFrKQoKLSBUd28gb3B0aW9uYWwgZGVwZW5k
-ZW5jaWVzIGxpYm5sIGFuZCBsaWJubF9nZW5sIChHZW5lcmljIE5ldGxpbmspIGFyZSBuZWVkZWQK
-ICBmb3IgYnVpbGRpbmcgeGVfZXJyX2luamVjdGlvbiB0ZXN0LiAoUmF2aSBLaXNob3JlIEtvcHB1
-cmF2dXJpKQoKUnVubmVyIGNoYW5nZXM6Ci0gRGVjb2RlIGttc2cgZXNjYXBlcyBmb3IgZG1lc2cg
-cmVnZXggaW4gcmVzdWx0Z2VuLiAoU2h1aWNoZW5nIExpbikKTGlicmFyeSBjaGFuZ2VzOgoKLSBF
-eHRlbmRlZCBQQ0kgaWRzIGZvciBDcmVzY2VudCBJc2xhbmQgKENSSSksIFBhbnRoZXJMYWtlIChQ
-VEwpLCBOb3ZhTGFrZS1QIGFuZAogIE5vdmFMYWtlLVMuIChIaW1hbnNodSBHaXJvdHJhKQoKLSBJ
-bXByb3ZlZCBLTVMgcGl4ZWwgYmxlbmQgbW9kZSBwcm9wZXJ0eSBzZWxlY3Rpb24uIChJY2Vub3d5
-IFpoZW5nKQotIEFkZGVkIGdlbmVyaWMgY29tcHV0ZSBkaXNwYXRjaCBhbmQgY29weV9kd29yZCBm
-b3IgYW1kZ3B1LiAoSnVuaHVhIFNoZW4pCi0gQWRkZWQgc3VwcG9ydCBvZiBnZngxMyBhbWRncHUg
-ZmFtaWx5IElELiAoU3VuaWwgS2hhdHJpKQotIEZvciBYZTIrIHBsYXRmb3JtcyByZXRyaXZlIEdQ
-VSBJUCB2ZXJzaW9uIHZpYSBHTURfSUQuIChYaW4gV2FuZykKVGVzdCBjaGFuZ2VzOgotIEFkZCBY
-ZSBPQSB1bmJpbmQvcmViaW5kIHRlc3Qgd2l0aCBhbiBvcGVuIE9BIHN0cmVhbS4gKFVtZXNoIE5l
-cmxpZ2UgUmFtYXBwYSkKLSBJbXByb3ZlbWVudHMgYW5kIGZpeGVzIGZvciBLTVMgdGVzdHMuIChN
-YXJrIFlhY291YikKLSBBZGRlZCBuZXcgc3VidGVzdHMgZm9yIG91dC1vZi1iYW5kIGFjY2VzcyBl
-eGNlcHRpb24uIChBbmRyemVqIEhhamRhKQotIEltcHJvdmVkIFhlIFBNIHJlc2lkZW5jeSBtZWFz
-dXJpbmcuIChab25neWFvIEJhaSkKLSBJbXByb3ZlZCBzcGlubmVyIGZvciBYZTNwIHBsYXRmb3Jt
-cy4gKFJvZHJpZ28gVml2aSkKLSBGaXhlcyBmb3IgS01TIHRlc3RzLiAoTGluIFR6dSBZYW5nLCBH
-aWwgRGVrZWwpCgotIE5ldyB0ZXN0IGZvciBQbGF0Zm9ybSBNb25pdG9yaW5nIFRlY2hub2xvZ3kg
-KFBNVCkgd2l0aCB0aGUgdGVsZW1ldHJ5IGFuZAogIGNyYXNobG9nIGZvciBDUkkgYW5kIEJNRy4g
-KE1pY2hhZWwgSi4gUnVobCkKCi0gTmV3IEdQVS1hZ25vc3RpYyB0ZXN0IGZvciBHRU1fQ0hBTkdF
-X0hBTkRMRSBpb2N0bC4gKFZpdGFseSBQcm9zeWFrIGFuZAogIERhdmlkIEZyYW5jaXMpCgotIE5l
-dyBhbWRncHUgdW5pZmllZC1pbnRlcmZhY2UgaW9jdGwgZnV6eiBjb3ZlcmFnZS4gKFZpdGFseSBQ
-cm9zeWFrKQotIE5ldyBhbWRncHUgc3VzcGVuZC9yZXN1bWUgdGVzdC4gKFZpdGFseSBQcm9zeWFr
-KQotIE5ldyB0ZXN0cyBmb3IgQU1EIFNQTSAoU3RyZWFtaW5nIFBlcmZvcm1hbmNlIE1vbml0b3Ip
-LiAoVml0YWx5IFByb3N5YWspCi0gSW1wcm92ZWQgS01TIGNvbG9yb3AgdGVzdHMuIChBbGV4IEh1
-bmcpCi0gQWRkZWQgc2ltcGxlIGNvbXB1dGUtc2hhZGVyIHRlc3QgZm9yIHBhbnRob3IuIChEYW5p
-ZWwgU3RvbmUpCgotIE5ldyB0ZXN0cyBmb3IgaW1hZ2luYXRpb24gUG93ZXJWUi4gKEx1aWdpIFNh
-bnRpdmV0dGksIEJyYWplc2ggR3VwdGEgYW5kCiAgR3lleW91bmcgQmFlaykKCi0gRXh0ZW5kZWQg
-S01TIHBsYW5lIHRlc3Qgd2l0aCBtYXggdXBzY2FsaW5nLCBtYXggZG93bnNjYWxpbmcgYW5kIHJv
-dGF0aW9uLgogIChKdWhhLVBla2thIEhlaWtraWxhKQoKLSBOZXcgWGUgdGVzdCBmb3IgQ29tcHV0
-ZSBVbi9Db3JyZWN0YWJsZSBFcnJvciBpbmplY3Rpb24uIChSYXZpIEtpc2hvcmUKICBLb3BwdXJh
-dnVyaSkKCi0gQWRkZWQgY29yZWR1bXAgZGVjb2RlIHZhbGlkYXRpb24gc3VidGVzdHMgZm9yIFhl
-IGVycm9yIGNhcHR1cmUuIChKYW4gTWFzbGFrKQotIE5ldyBhbWRncHUgdGVzdCBmb3IgQU1ER1BV
-X0dFTV9MSVNUX0hBTkRMRVMgaW9jdGwuIChUdnJ0a28gVXJzdWxpbikKLSBBZGRlZCBjb2xkLXJl
-c2V0IHdlZGdlIHN1YnRlc3QgZm9yIFhlLiAoU2sgQW5pcmJhbikKCi0gTmV3IFhlIFNSLUlPViB0
-ZXN0IHRvIHZlcmlmeSBsaW1pdGVkIGFjY2VzcyB0byB0aGUgcmVnaXN0ZXJzIG9uIFZGcy4gKFBp
-b3RyCiAgUGnDs3Jrb3dza2kgYW5kIEx1a2FzeiBMYWd1bmEpCgotIEFkZGVkIGNoZWNrIGZvciBj
-b2xvcm9wIHByb3BlcnRpZXMgb24gYWN0aXZlIGNvbG9yIHBpcGVsaW5lcy4gKE1lbGlzc2EgV2Vu
-KQotIE5ldyBNU00gYnVmZmVyIG9iamVjdHMgdGVzdHMuIChKaXR0YSBWaWduYW4sIFNyaSBWaWR5
-YSBQYXRyYXlhbmkpCgotIEltcHJvdmVkIFhlIGV4ZWMgdGhyZWFkcyBoYW5kbGluZyByZXNldCBy
-ZWplY3Rpb24gaW4gbXVsdGktcXVldWUgaGFuZy4KICAoTmlzaGl0IFNoYXJtYSkKCi0gRXh0ZW5k
-IFhlIFBBVCB0ZXN0aW5nIGZvciBhIG5ldyBkZXZpY2UtY2FjaGUgcG9saWN5IFhBIChXQiBUcmFu
-c2llbnQgQXBwKQogIGZvciBYZTNwLiAoR3VzdGF2byBTb3VzYSkKCi0gQWRkZWQgS01TIGNoYW1l
-bGl1bSBIUEQgc3VidGVzdHMgZm9yIHJ1bnRpbWUgc3VzcGVuZGVkIEQzaG90LiAoUHJhbmF5IFNh
-bWFsYSkKLSBJbXByb3ZlZCBwYW50aG9yIGRldl9xdWVyeSBidWZmZXIgc2l6ZSB0ZXN0cy4gKERl
-Ym9yYWggQnJvdXdlcikKLSBOZXcgYW1kZ3B1IE1FUyByZXNldCB0ZXN0LiAoVml0YWx5IFByb3N5
-YWsgYW5kIEphdGluIEthdGFyaWEpCi0gTmV3IFhlIFJBUyB0ZXN0IGZvciB0aGUgSW50ZWwgR1BV
-IGhlYWx0aCBzdGF0ZS4gKFNvaGFtIFB1cmthaXQpCi0gTmV3IHNyaW92X3BjaV9jb25maWcgZm9y
-IFZGIGNvcmUgY29uZmlnLiAoUGlvdHIgUGnDs3Jrb3dza2kpCi0gQWRkZWQgY2hlY2sgZm9yIGNy
-dGMvb3V0cHV0IGNvbWJpbmF0aW9ucyBmb3IgYmFja2dyb3VuZC1jb2xvci4gKFN3YXRpIFNoYXJt
-YSkKLSBOZXcgc3VidGVzdHMgZm9yIHRidC1hbHQgYW5kIGRpcmVjdCBsaW5rIGZvciBUaHVuZGVy
-Ym9sdCBkb2NrLiAoS3VuYWwgSm9zaGkpCi0gTmV3IGFtZGdwdSBzZG1hIGF0b21pYy1sb29wIHVz
-ZXIgcXVldWUgcmVzZXQgc3VidGVzdC4gKEplc3NlIFpoYW5nKQotIE5ldyBYZSB0ZXN0IGZvciBz
-eW5jIGZpbGUgYWNjZXNzIHBvc3QgcXVldWUgZGVzdHJ1Y3Rpb24uIChUdnJ0a28gVXJzdWxpbikK
-VG9vbHMgY2hhbmdlczoKCi0gSW1wcm92ZWQgaW50ZWxfZ3B1X3RvcCB0byB3b3JrIG9uIFZpcnR1
-YWwgTWFjaGluZSB3aXRoIHZmaW8gYW5kIGlHUFUKICBwYXNzdGhyb3VnaC4gKEthbWlsIEtvbmll
-Y3pueSkKCi0gQWRkZWQgYWNjZWxlcmF0b3IgZGV2aWNlcyB0byBncHV0b3AuIChHeWV5b3VuZyBC
-YWVrKQotIEFkZGVkIFRpbGU2NCB0byBpbnRlbF90aWxpbmdfZGV0ZWN0LiAoWmJpZ25pZXcgS2Vt
-cGN6ecWEc2tpKQotIEFkZGVkIHN1cHBvcnQgZm9yIHBhcmFsbGVsIG11bHRpLVZNIGJ1c3kgbWln
-cmF0aW9uIGluIHZtdGIuIChBZGFtIE1pc3pjemFrKQpBbmQgbWFueSBvdGhlciBidWcgZml4ZXMs
-IGltcHJvdmVtZW50cywgY2xlYW51cHMgYW5kIG5ldyB0ZXN0cy4K
+-- >8 --
+From d42963722483f1cdf717e8ff24c008597e8b64f7 Mon Sep 17 00:00:00 2001
+From: Upgrade Helper <auh@yoctoproject.org>
+Date: Fri, 18 Dec 2026 06:07:45 +0000
+Subject: [PATCH] acpica: upgrade 20260930 -> 20261217
 
---===============7162625372696442729==
+---
+ .../acpica/{acpica_20260930.bb => acpica_20261217.bb}           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-extended/acpica/{acpica_20260930.bb => acpica_20261217.bb} (96%)
+
+diff --git a/meta/recipes-extended/acpica/acpica_20260930.bb b/meta/recipes-extended/acpica/acpica_20261217.bb
+similarity index 96%
+rename from meta/recipes-extended/acpica/acpica_20260930.bb
+rename to meta/recipes-extended/acpica/acpica_20261217.bb
+index 374f4ce3bc..2822b69a0b 100644
+--- a/meta/recipes-extended/acpica/acpica_20260930.bb
++++ b/meta/recipes-extended/acpica/acpica_20261217.bb
+@@ -19,7 +19,7 @@ COMPATIBLE_HOST = "(i.86|x86_64|arm|aarch64).*-linux"
+ DEPENDS = "m4-native flex-native bison-native"
+ 
+ SRC_URI = "git://github.com/acpica/acpica;protocol=https;branch=master;tag=${PV}"
+-SRCREV = "e85aa3bebaae81ed1e6d163511ac7e1eafe732cf"
++SRCREV = "d7a70376ac5de36dfbc62502c65ecb0630a904b0"
+ 
+ inherit update-alternatives
+ 
+-- 
+2.47.1
+
+
+--===============5041323609982587437==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-igt-gpu-tools-upgrade-2.6-2.7.patch"
+ filename="0001-acpica-upgrade-20260930-20261217.patch"
 
-RnJvbSA1Y2M3YzIzZWJmNjE4NTJmNmI3MjZlNDkyMDVhMTRkM2U5ZmY0MjQzIE1vbiBTZXAgMTcg
+RnJvbSBkNDI5NjM3MjI0ODNmMWNkZjcxN2U4ZmYyNGMwMDg1OTdlOGI2NGY3IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMTggRGVjIDIwMjYgMDY6MTA6NDMgKzAwMDAKU3ViamVjdDogW1BBVENIXSBp
-Z3QtZ3B1LXRvb2xzOiB1cGdyYWRlIDIuNiAtPiAyLjcKTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVu
-dC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5jb2Rp
-bmc6IDhiaXQKClJlbGVhc2UgMi43ICgyMDI2LTEyLTE3KQotLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0KCkdlbmVyYWwgY2hhbmdlczoKLSBTd2F0aSBTaGFybWEgaXMgYSBuZXcgbWFpbnRhaW5lci4K
-LSBOZXcgbGlienN0ZCBidWlsZCBkZXBlbmRlbmN5LiAoSmFuIE1hc2xhaykKCi0gVHdvIG9wdGlv
-bmFsIGRlcGVuZGVuY2llcyBsaWJubCBhbmQgbGlibmxfZ2VubCAoR2VuZXJpYyBOZXRsaW5rKSBh
-cmUgbmVlZGVkCiAgZm9yIGJ1aWxkaW5nIHhlX2Vycl9pbmplY3Rpb24gdGVzdC4gKFJhdmkgS2lz
-aG9yZSBLb3BwdXJhdnVyaSkKClJ1bm5lciBjaGFuZ2VzOgotIERlY29kZSBrbXNnIGVzY2FwZXMg
-Zm9yIGRtZXNnIHJlZ2V4IGluIHJlc3VsdGdlbi4gKFNodWljaGVuZyBMaW4pCkxpYnJhcnkgY2hh
-bmdlczoKCi0gRXh0ZW5kZWQgUENJIGlkcyBmb3IgQ3Jlc2NlbnQgSXNsYW5kIChDUkkpLCBQYW50
-aGVyTGFrZSAoUFRMKSwgTm92YUxha2UtUCBhbmQKICBOb3ZhTGFrZS1TLiAoSGltYW5zaHUgR2ly
-b3RyYSkKCi0gSW1wcm92ZWQgS01TIHBpeGVsIGJsZW5kIG1vZGUgcHJvcGVydHkgc2VsZWN0aW9u
-LiAoSWNlbm93eSBaaGVuZykKLSBBZGRlZCBnZW5lcmljIGNvbXB1dGUgZGlzcGF0Y2ggYW5kIGNv
-cHlfZHdvcmQgZm9yIGFtZGdwdS4gKEp1bmh1YSBTaGVuKQotIEFkZGVkIHN1cHBvcnQgb2YgZ2Z4
-MTMgYW1kZ3B1IGZhbWlseSBJRC4gKFN1bmlsIEtoYXRyaSkKLSBGb3IgWGUyKyBwbGF0Zm9ybXMg
-cmV0cml2ZSBHUFUgSVAgdmVyc2lvbiB2aWEgR01EX0lELiAoWGluIFdhbmcpClRlc3QgY2hhbmdl
-czoKLSBBZGQgWGUgT0EgdW5iaW5kL3JlYmluZCB0ZXN0IHdpdGggYW4gb3BlbiBPQSBzdHJlYW0u
-IChVbWVzaCBOZXJsaWdlIFJhbWFwcGEpCi0gSW1wcm92ZW1lbnRzIGFuZCBmaXhlcyBmb3IgS01T
-IHRlc3RzLiAoTWFyayBZYWNvdWIpCi0gQWRkZWQgbmV3IHN1YnRlc3RzIGZvciBvdXQtb2YtYmFu
-ZCBhY2Nlc3MgZXhjZXB0aW9uLiAoQW5kcnplaiBIYWpkYSkKLSBJbXByb3ZlZCBYZSBQTSByZXNp
-ZGVuY3kgbWVhc3VyaW5nLiAoWm9uZ3lhbyBCYWkpCi0gSW1wcm92ZWQgc3Bpbm5lciBmb3IgWGUz
-cCBwbGF0Zm9ybXMuIChSb2RyaWdvIFZpdmkpCi0gRml4ZXMgZm9yIEtNUyB0ZXN0cy4gKExpbiBU
-enUgWWFuZywgR2lsIERla2VsKQoKLSBOZXcgdGVzdCBmb3IgUGxhdGZvcm0gTW9uaXRvcmluZyBU
-ZWNobm9sb2d5IChQTVQpIHdpdGggdGhlIHRlbGVtZXRyeSBhbmQKICBjcmFzaGxvZyBmb3IgQ1JJ
-IGFuZCBCTUcuIChNaWNoYWVsIEouIFJ1aGwpCgotIE5ldyBHUFUtYWdub3N0aWMgdGVzdCBmb3Ig
-R0VNX0NIQU5HRV9IQU5ETEUgaW9jdGwuIChWaXRhbHkgUHJvc3lhayBhbmQKICBEYXZpZCBGcmFu
-Y2lzKQoKLSBOZXcgYW1kZ3B1IHVuaWZpZWQtaW50ZXJmYWNlIGlvY3RsIGZ1enogY292ZXJhZ2Uu
-IChWaXRhbHkgUHJvc3lhaykKLSBOZXcgYW1kZ3B1IHN1c3BlbmQvcmVzdW1lIHRlc3QuIChWaXRh
-bHkgUHJvc3lhaykKLSBOZXcgdGVzdHMgZm9yIEFNRCBTUE0gKFN0cmVhbWluZyBQZXJmb3JtYW5j
-ZSBNb25pdG9yKS4gKFZpdGFseSBQcm9zeWFrKQotIEltcHJvdmVkIEtNUyBjb2xvcm9wIHRlc3Rz
-LiAoQWxleCBIdW5nKQotIEFkZGVkIHNpbXBsZSBjb21wdXRlLXNoYWRlciB0ZXN0IGZvciBwYW50
-aG9yLiAoRGFuaWVsIFN0b25lKQoKLSBOZXcgdGVzdHMgZm9yIGltYWdpbmF0aW9uIFBvd2VyVlIu
-IChMdWlnaSBTYW50aXZldHRpLCBCcmFqZXNoIEd1cHRhIGFuZAogIEd5ZXlvdW5nIEJhZWspCgot
-IEV4dGVuZGVkIEtNUyBwbGFuZSB0ZXN0IHdpdGggbWF4IHVwc2NhbGluZywgbWF4IGRvd25zY2Fs
-aW5nIGFuZCByb3RhdGlvbi4KICAoSnVoYS1QZWtrYSBIZWlra2lsYSkKCi0gTmV3IFhlIHRlc3Qg
-Zm9yIENvbXB1dGUgVW4vQ29ycmVjdGFibGUgRXJyb3IgaW5qZWN0aW9uLiAoUmF2aSBLaXNob3Jl
-CiAgS29wcHVyYXZ1cmkpCgotIEFkZGVkIGNvcmVkdW1wIGRlY29kZSB2YWxpZGF0aW9uIHN1YnRl
-c3RzIGZvciBYZSBlcnJvciBjYXB0dXJlLiAoSmFuIE1hc2xhaykKLSBOZXcgYW1kZ3B1IHRlc3Qg
-Zm9yIEFNREdQVV9HRU1fTElTVF9IQU5ETEVTIGlvY3RsLiAoVHZydGtvIFVyc3VsaW4pCi0gQWRk
-ZWQgY29sZC1yZXNldCB3ZWRnZSBzdWJ0ZXN0IGZvciBYZS4gKFNrIEFuaXJiYW4pCgotIE5ldyBY
-ZSBTUi1JT1YgdGVzdCB0byB2ZXJpZnkgbGltaXRlZCBhY2Nlc3MgdG8gdGhlIHJlZ2lzdGVycyBv
-biBWRnMuIChQaW90cgogIFBpw7Nya293c2tpIGFuZCBMdWthc3ogTGFndW5hKQoKLSBBZGRlZCBj
-aGVjayBmb3IgY29sb3JvcCBwcm9wZXJ0aWVzIG9uIGFjdGl2ZSBjb2xvciBwaXBlbGluZXMuIChN
-ZWxpc3NhIFdlbikKLSBOZXcgTVNNIGJ1ZmZlciBvYmplY3RzIHRlc3RzLiAoSml0dGEgVmlnbmFu
-LCBTcmkgVmlkeWEgUGF0cmF5YW5pKQoKLSBJbXByb3ZlZCBYZSBleGVjIHRocmVhZHMgaGFuZGxp
-bmcgcmVzZXQgcmVqZWN0aW9uIGluIG11bHRpLXF1ZXVlIGhhbmcuCiAgKE5pc2hpdCBTaGFybWEp
-CgotIEV4dGVuZCBYZSBQQVQgdGVzdGluZyBmb3IgYSBuZXcgZGV2aWNlLWNhY2hlIHBvbGljeSBY
-QSAoV0IgVHJhbnNpZW50IEFwcCkKICBmb3IgWGUzcC4gKEd1c3Rhdm8gU291c2EpCgotIEFkZGVk
-IEtNUyBjaGFtZWxpdW0gSFBEIHN1YnRlc3RzIGZvciBydW50aW1lIHN1c3BlbmRlZCBEM2hvdC4g
-KFByYW5heSBTYW1hbGEpCi0gSW1wcm92ZWQgcGFudGhvciBkZXZfcXVlcnkgYnVmZmVyIHNpemUg
-dGVzdHMuIChEZWJvcmFoIEJyb3V3ZXIpCi0gTmV3IGFtZGdwdSBNRVMgcmVzZXQgdGVzdC4gKFZp
-dGFseSBQcm9zeWFrIGFuZCBKYXRpbiBLYXRhcmlhKQotIE5ldyBYZSBSQVMgdGVzdCBmb3IgdGhl
-IEludGVsIEdQVSBoZWFsdGggc3RhdGUuIChTb2hhbSBQdXJrYWl0KQotIE5ldyBzcmlvdl9wY2lf
-Y29uZmlnIGZvciBWRiBjb3JlIGNvbmZpZy4gKFBpb3RyIFBpw7Nya293c2tpKQotIEFkZGVkIGNo
-ZWNrIGZvciBjcnRjL291dHB1dCBjb21iaW5hdGlvbnMgZm9yIGJhY2tncm91bmQtY29sb3IuIChT
-d2F0aSBTaGFybWEpCi0gTmV3IHN1YnRlc3RzIGZvciB0YnQtYWx0IGFuZCBkaXJlY3QgbGluayBm
-b3IgVGh1bmRlcmJvbHQgZG9jay4gKEt1bmFsIEpvc2hpKQotIE5ldyBhbWRncHUgc2RtYSBhdG9t
-aWMtbG9vcCB1c2VyIHF1ZXVlIHJlc2V0IHN1YnRlc3QuIChKZXNzZSBaaGFuZykKLSBOZXcgWGUg
-dGVzdCBmb3Igc3luYyBmaWxlIGFjY2VzcyBwb3N0IHF1ZXVlIGRlc3RydWN0aW9uLiAoVHZydGtv
-IFVyc3VsaW4pClRvb2xzIGNoYW5nZXM6CgotIEltcHJvdmVkIGludGVsX2dwdV90b3AgdG8gd29y
-ayBvbiBWaXJ0dWFsIE1hY2hpbmUgd2l0aCB2ZmlvIGFuZCBpR1BVCiAgcGFzc3Rocm91Z2guIChL
-YW1pbCBLb25pZWN6bnkpCgotIEFkZGVkIGFjY2VsZXJhdG9yIGRldmljZXMgdG8gZ3B1dG9wLiAo
-R3lleW91bmcgQmFlaykKLSBBZGRlZCBUaWxlNjQgdG8gaW50ZWxfdGlsaW5nX2RldGVjdC4gKFpi
-aWduaWV3IEtlbXBjennFhHNraSkKLSBBZGRlZCBzdXBwb3J0IGZvciBwYXJhbGxlbCBtdWx0aS1W
-TSBidXN5IG1pZ3JhdGlvbiBpbiB2bXRiLiAoQWRhbSBNaXN6Y3phaykKQW5kIG1hbnkgb3RoZXIg
-YnVnIGZpeGVzLCBpbXByb3ZlbWVudHMsIGNsZWFudXBzIGFuZCBuZXcgdGVzdHMuCi0tLQogLi4u
-L3tpZ3QtZ3B1LXRvb2xzXzIuNi5iYiA9PiBpZ3QtZ3B1LXRvb2xzXzIuNy5iYn0gICAgICAgICAg
-ICAgIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0p
-CiByZW5hbWUgbWV0YS9yZWNpcGVzLWdyYXBoaWNzL2lndC1ncHUtdG9vbHMve2lndC1ncHUtdG9v
-bHNfMi42LmJiID0+IGlndC1ncHUtdG9vbHNfMi43LmJifSAoOTclKQoKZGlmZiAtLWdpdCBhL21l
-dGEvcmVjaXBlcy1ncmFwaGljcy9pZ3QtZ3B1LXRvb2xzL2lndC1ncHUtdG9vbHNfMi42LmJiIGIv
-bWV0YS9yZWNpcGVzLWdyYXBoaWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjcuYmIK
-c2ltaWxhcml0eSBpbmRleCA5NyUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL2ln
-dC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjYuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1n
-cmFwaGljcy9pZ3QtZ3B1LXRvb2xzL2lndC1ncHUtdG9vbHNfMi43LmJiCmluZGV4IGE0NmIwMDJi
-ODMuLmNmYTYwNzc3YzAgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy9pZ3QtZ3B1
-LXRvb2xzL2lndC1ncHUtdG9vbHNfMi42LmJiCisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy9p
-Z3QtZ3B1LXRvb2xzL2lndC1ncHUtdG9vbHNfMi43LmJiCkBAIC05LDcgKzksNyBAQCBMSUNFTlNF
-ID0gIk1JVCIKIAogaW5oZXJpdCBtZXNvbiBwa2djb25maWcKIAotU1JDUkVWID0gIjkxNmM3OWNm
-Yjc2NzVjYTAxNjA3ZGNkODIxZjhjNDlkNGY2MzNhNmYiCitTUkNSRVYgPSAiMGMwZmMxNmMwOGZk
-YzAzMmE5YzM2ZDlmZGQ0MzBkOWE2YmIxYTEwOSIKIAogU1JDX1VSSSA9ICJnaXQ6Ly9naXRsYWIu
-ZnJlZWRlc2t0b3Aub3JnL2RybS9pZ3QtZ3B1LXRvb2xzLmdpdDtwcm90b2NvbD1odHRwczticmFu
-Y2g9bWFzdGVyO3RhZz12JHtQVn0gXAogICAgICAgICAgICBmaWxlOi8vMDAwMS1saWItYW1kZ3B1
-LWluc2VydC1wYXVzZS1tbmVtb25pYy1vbmx5LW9uLXg4Ni14ODZfNjQtLnBhdGNoIFwKLS0gCjIu
-NDcuMQoK
+CkRhdGU6IEZyaSwgMTggRGVjIDIwMjYgMDY6MDc6NDUgKzAwMDAKU3ViamVjdDogW1BBVENIXSBh
+Y3BpY2E6IHVwZ3JhZGUgMjAyNjA5MzAgLT4gMjAyNjEyMTcKCi0tLQogLi4uL2FjcGljYS97YWNw
+aWNhXzIwMjYwOTMwLmJiID0+IGFjcGljYV8yMDI2MTIxNy5iYn0gICAgICAgICAgIHwgMiArLQog
+MSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0
+YS9yZWNpcGVzLWV4dGVuZGVkL2FjcGljYS97YWNwaWNhXzIwMjYwOTMwLmJiID0+IGFjcGljYV8y
+MDI2MTIxNy5iYn0gKDk2JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvYWNw
+aWNhL2FjcGljYV8yMDI2MDkzMC5iYiBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9hY3BpY2EvYWNw
+aWNhXzIwMjYxMjE3LmJiCnNpbWlsYXJpdHkgaW5kZXggOTYlCnJlbmFtZSBmcm9tIG1ldGEvcmVj
+aXBlcy1leHRlbmRlZC9hY3BpY2EvYWNwaWNhXzIwMjYwOTMwLmJiCnJlbmFtZSB0byBtZXRhL3Jl
+Y2lwZXMtZXh0ZW5kZWQvYWNwaWNhL2FjcGljYV8yMDI2MTIxNy5iYgppbmRleCAzNzRmNGNlM2Jj
+Li4yODIyYjY5YTBiIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvYWNwaWNhL2Fj
+cGljYV8yMDI2MDkzMC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvYWNwaWNhL2FjcGlj
+YV8yMDI2MTIxNy5iYgpAQCAtMTksNyArMTksNyBAQCBDT01QQVRJQkxFX0hPU1QgPSAiKGkuODZ8
+eDg2XzY0fGFybXxhYXJjaDY0KS4qLWxpbnV4IgogREVQRU5EUyA9ICJtNC1uYXRpdmUgZmxleC1u
+YXRpdmUgYmlzb24tbmF0aXZlIgogCiBTUkNfVVJJID0gImdpdDovL2dpdGh1Yi5jb20vYWNwaWNh
+L2FjcGljYTtwcm90b2NvbD1odHRwczticmFuY2g9bWFzdGVyO3RhZz0ke1BWfSIKLVNSQ1JFViA9
+ICJlODVhYTNiZWJhYWU4MWVkMWU2ZDE2MzUxMWFjN2UxZWFmZTczMmNmIgorU1JDUkVWID0gImQ3
+YTcwMzc2YWM1ZGUzNmRmYmM2MjUwMmM2NWVjYjA2MzBhOTA0YjAiCiAKIGluaGVyaXQgdXBkYXRl
+LWFsdGVybmF0aXZlcwogCi0tIAoyLjQ3LjEKCg==
 
---===============7162625372696442729==--
+--===============5041323609982587437==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="acpica-changelog.txt"
+
+release: Update version to 20261217
+namespace: Make AcpiEvaluateObject() free buffer on copy failure
+parser: Keep WalkState->Op updated after subtree deletion
+dispatcher: Check the operand count before resolving operands
+dispatcher: Avoid NULL pointer dereference on empty result stack
+executer: Check function return for a NULL value
+namespace: Check for a parent NULL pointer in namespace lookup
+parser: Harden the AmlLastWhile assignment
+iASL: Add compile and disassembler support for RQSC
+actbl2: Add definitions for RQSC
+tables: Initialize the integer width before executing table AML
+parser: Reject a negative method body length
+tables: Validate the DSDT index in AcpiTbLoadNamespace
+dispatcher: Copy the integer operand before removing its reference
+executer: Zero the validation OEM char tables on declaration
+namespace: Reject non-package type objects when parsing subpackages
+utilities: Validate Aml length in AcpiUtValidateResource
+utilities: Revert useless resource descriptor check
+parser: Fix AcpiPsGetNextSimpleArg
+namespace: Revert b35adf4 since it doesn't fix anything
+events: Revert f6fc648 since local address handler type is the only one added
+parser: Add missing checks to AcpiPsGetNextField
+parser: Fix and refactor AcpiPsGetNextPackageEnd
+parser: Guard package length decoding against Aml bigger than AmlEnd
+resources: Add missing i2c LVR dump info entry
+tables: Fix FADT comment inaccuracy
+ci: add an aslts based workflow check for the testing branch
+ASLTS: Enable the bdemo 132 check for automatic dereference of ArgX
+ASLTS: bdemo 127: Stop expecting an exception that no longer occurs
+ASLTS: bdemo 76: Stop expecting an exception that no longer occurs
+ASLTS: bdemo 113: Stop expecting an exception the spec forbids
+acpica: Fix typo in the IOVT_IOMMU table definitions
+namespace: Fix memory leak around compiler alias flag
+utilities: Clear NextObject so the outer loop doesn't read it
+dispatcher: Fix zero size non-NULL PCC buffer pointer
+executer: Fix copying PCC source buffer data
+tables: Fix global table read missing mutex
+tables: Fix wrong table unload and notify call order
+tables: events: Revert 3212963b406e
+events: Handle GPEs' Notify dispatch type
+events: Fix GPE cleanup return after changing program state
+events: Fix AcpiEvClearGpeDispatchByOwner handler type processing
+events: Remove redundant code
+events: Add missing event mutex to AcpiEvClearGpeDispatchByOwner()
+IORT: Add disassembler and compiler support for Root Complex Flags
+IORT: Add Root Complex PASID Flags field
+parser: Fix parse tree memory leak on AML execution error unwind
+tables: Fix table buffer leak when Load fails verification
+Executer: Resolve package index references used as integer operands
+actbl2: MPAM: adapt to MPAM ACPI spec v3.1
+ci: add test build workflow for the pending branch
+
+--===============5041323609982587437==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/acpica/acpica-dbg: PKGV changed from 20260930 [default] to 20261217 [default]
+packages/x86-64-v3-poky-linux/acpica/acpica-dbg: PV changed from "20260930" to "20261217"
+packages/x86-64-v3-poky-linux/acpica/acpica-dbg: PKGSIZE changed from 10896424 to 10900760 (+0%)
+packages/x86-64-v3-poky-linux/acpica/acpica-dev: PKGV changed from 20260930 [default] to 20261217 [default]
+packages/x86-64-v3-poky-linux/acpica/acpica-dev: PV changed from "20260930" to "20261217"
+packages/x86-64-v3-poky-linux/acpica/acpica-doc: PKGV changed from 20260930 [default] to 20261217 [default]
+packages/x86-64-v3-poky-linux/acpica/acpica-doc: PV changed from "20260930" to "20261217"
+packages/x86-64-v3-poky-linux/acpica/acpica-locale: PKGV changed from 20260930 [default] to 20261217 [default]
+packages/x86-64-v3-poky-linux/acpica/acpica-locale: PV changed from "20260930" to "20261217"
+packages/x86-64-v3-poky-linux/acpica/acpica-src: FILELIST: directory renamed /usr/src/debug/acpica/20260930/source/tools/acpihelp -> /usr/src/debug/acpica/20261217/source/tools/acpihelp, directory renamed /usr/src/debug/acpica/20260930/source/components/tables -> /usr/src/debug/acpica/20261217/source/components/tables, directory renamed /usr/src/debug/acpica/20260930/source/components/parser -> /usr/src/debug/acpica/20261217/source/components/parser, directory renamed /usr/src/debug/acpica/20260930/source/components/events -> /usr/src/debug/acpica/20261217/source/components/events, directory renamed /usr/src/debug/acpica/20260930/source/tools/acpibin -> /usr/src/debug/acpica/20261217/source/tools/acpibin, directory renamed /usr/src/debug/acpica/20260930/source/include -> /usr/src/debug/acpica/20261217/source/include, directory renamed /usr/src/debug/acpica/20260930/source/os_specific/service_layers -> /usr/src/debug/acpica/20261217/source/os_specific/service_layers, directory renamed
+  /usr/src/debug/acpica/20260930/generate/unix/iasl/obj -> /usr/src/debug/acpica/20261217/generate/unix/iasl/obj, directory renamed /usr/src/debug/acpica/20260930/source/common -> /usr/src/debug/acpica/20261217/source/common, directory renamed /usr/src/debug/acpica/20260930/source/tools/acpiexec -> /usr/src/debug/acpica/20261217/source/tools/acpiexec, directory renamed /usr/src/debug/acpica/20260930/source/tools/examples -> /usr/src/debug/acpica/20261217/source/tools/examples, directory renamed /usr/src/debug/acpica/20260930/source/components/resources -> /usr/src/debug/acpica/20261217/source/components/resources, directory renamed /usr/src/debug/acpica/20260930/source/components/utilities -> /usr/src/debug/acpica/20261217/source/components/utilities, directory renamed /usr/src/debug/acpica/20260930/source/tools/acpidump -> /usr/src/debug/acpica/20261217/source/tools/acpidump, directory renamed /usr/src/debug/acpica/20260930/source/components/debugger -> /usr/src/debug/acpica/2026121
+ 7/source/components/debugger, directory renamed /usr/src/debug/acpica/20260930/source/components/disassembler -> /usr/src/debug/acpica/20261217/source/components/disassembler, directory renamed /usr/src/debug/acpica/20260930/source/components/executer -> /usr/src/debug/acpica/20261217/source/components/executer, directory renamed /usr/src/debug/acpica/20260930/source/components/dispatcher -> /usr/src/debug/acpica/20261217/source/components/dispatcher, directory renamed /usr/src/debug/acpica/20260930/source/tools/acpisrc -> /usr/src/debug/acpica/20261217/source/tools/acpisrc, directory renamed /usr/src/debug/acpica/20260930/source/compiler -> /usr/src/debug/acpica/20261217/source/compiler, directory renamed /usr/src/debug/acpica/20260930/source/components/namespace -> /usr/src/debug/acpica/20261217/source/components/namespace, directory renamed /usr/src/debug/acpica/20260930/source/tools/acpixtract -> /usr/src/debug/acpica/20261217/source/tools/acpixtract, directory renamed /usr/src/
+ debug/acpica/20260930/source/components/hardware -> /usr/src/debug/acpica/20261217/source/components/hardware
+packages/x86-64-v3-poky-linux/acpica/acpica-src: PKGV changed from 20260930 [default] to 20261217 [default]
+packages/x86-64-v3-poky-linux/acpica/acpica-src: PV changed from "20260930" to "20261217"
+packages/x86-64-v3-poky-linux/acpica/acpica-src: PKGSIZE changed from 9193033 to 9226921 (+0%)
+packages/x86-64-v3-poky-linux/acpica/acpica-staticdev: PKGV changed from 20260930 [default] to 20261217 [default]
+packages/x86-64-v3-poky-linux/acpica/acpica-staticdev: PV changed from "20260930" to "20261217"
+packages/x86-64-v3-poky-linux/acpica/acpica: PKGV changed from 20260930 [default] to 20261217 [default]
+packages/x86-64-v3-poky-linux/acpica/acpica: PV changed from "20260930" to "20261217"
+packages/x86-64-v3-poky-linux/acpica/acpica: PKGSIZE changed from 2782328 to 2787416 (+0%)
+packages/x86-64-v3-poky-linux/acpica: PKGV changed from 20260930 [default] to 20261217 [default]
+packages/x86-64-v3-poky-linux/acpica: SRC_URI changed from "git://github.com/acpica/acpica;protocol=https;branch=master;tag=20260930" to "git://github.com/acpica/acpica;protocol=https;branch=master;tag=20261217"
+packages/x86-64-v3-poky-linux/acpica: PV changed from "20260930" to "20261217"
+
+--===============5041323609982587437==--
