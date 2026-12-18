@@ -1,124 +1,128 @@
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6735.1797582874051385011
+Received: from MRWPR03CU001.outbound.protection.outlook.com (MRWPR03CU001.outbound.protection.outlook.com [40.107.130.33])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6625.1797583223683130485
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 00:34:34 -0800
+ Fri, 18 Dec 2026 00:40:24 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linaro.org header.s=google header.b=seGs49IS;
- spf=pass (domain: linaro.org, ip: 209.85.167.54, mailfrom: mikko.rapeli@linaro.org)
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso1083821e87.1
-        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 00:34:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797582872; x=1798187672; darn=lists.openembedded.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qiGBr8XVMKZLcvWSLBMUH0qi6yRCJgBK0hKhCgX9U7s=;
-        b=seGs49ISl2W96pPDpHCY3plBMUgi+8IkHZVZuT0fDkdLCa7iPNcVmmAYmuKpCek4H2
-         HBLgz49CTO5OEi6QEkSndnZ3fxP7OTu9766OqcNQKmD7Upkmu5SxP4y7KYHXGtGzfJYO
-         OZLU6gOfWQkpyw6niTXu7MPNA2U2B2A+/7t3A93VKjM3jA+lEBChbikc3NDgV0sChoeJ
-         bUqAw+2KDUS38Tkalqe5DnBBt6NWy7xxnm/oPVtqZCRcp2YKy/63Doly+XlEvVRtQI0z
-         cXv+fLRtygkGTWdOZFJTDmOygWR80kcAsNujvaheXc5t71xRXrzmlJ6irsBcbADa0D6/
-         X2lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582872; x=1798187672;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qiGBr8XVMKZLcvWSLBMUH0qi6yRCJgBK0hKhCgX9U7s=;
-        b=0p+4GexMU4cbk+HrcKj9yL1LuDQkqoVj6Q9zFs2tDtJBcLdAyaYvSoXxytvEDfLbiG
-         C+Y3s+gu9pddsgpE9zLT33jSsJBRh0kOSqDSecwPB+lG8Nk5JZV06yAMZuOPTwQ0bg4m
-         3SoZbG7dyMK/G1Odb37GnEqdzR1kI2ae+gctc3ZD+yeeSZnNXVLxFb1joIH2uowc0+g0
-         OPqBz6kQdFlW6Ikumx84pso3TDCTYYG9ER861REWCh8+YHIW+mdSyPSWa5OojtJCPJuF
-         PwoZUsck471xkKqqygjPovat5a4r4GOsbgTexGIIwD2CWbq09c6vtWr8lz3mSMvM9uct
-         DPfw==
-X-Forwarded-Encrypted: i=1; AL+hErHJ3N9N1GgSArKB5CaC9s78xl1CvP8sbsYXqAtV9sbrEvCd0fFd7M2CtKMt4uycbgMzeI+xIIGWMRP0rJcCewFlyA==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uGi/C5gGI3C7uRQ22L1qHC03x/Q0VqTqtCihJpvPZ9gbQaflly1
-	W05iNpuIIX6usPpGo1cY0A1E+1YHX+l9Tl2zipAdFueeHO7fkHBQgeiGUM3jHv4vBnE=
-X-Gm-Gg: AZFdTZexRM/IIUEYrLIYph/1PaIHRxUZcQ8gOz/EEIwClcA2vp1fUPaqCFwi3YI1BQP
-	qZXSwcEYQH739OpPa1a2kDOd5wPpq6IFCgs3c4Z4j1ecJro8QM5Gxppg/b2zT61hF30mV6RgRVC
-	7YXQY43kMd/gCU/F3bdOWXi6JhbHKcd9aOa3IdNh64Dxoq5VByPko/ZLwLKmDwowHjZ3TWrVfNN
-	ZsAhuHkXQFrd9pltM3I6TMHHL3pVRdS16QL4kvbyYOINO2SzEjqcb2ooAL6rJK31dV1dOu4X/tt
-	jO7Wm1Kn+9RI2FWwNAUvTxrRg4ONSuNGJdndmFWUwRTaanlk2WskGQLejnjGTQVgsgUK5mj1Txa
-	0aClJ8qkM5cFW5v3IDa6Wsc/STSBawlgc8wBWnsQLbJJHKIGHubcqC+LNGlwi6EHy8UNDG3Cz8h
-	6t4qEYDeneP/mTKzWwacPXCxawZ2MooH4zI4NNtboBaldHQMnJG36k6dQ6KPMe3EXELzQ68RtWH
-	6vRjWbm/k5GDVkpLnPe0vcNTw3i0YLNmhi0Oeh4PmjIw17A+y4dC13HP7imysCa/3sHPa6OrTms
-	CdY9pbG+X9NIivZ2lDjzK2HdeA1YeL7WZ7eA3+oN/2i8/WrJKxF2SOKnDsIpatZ9nar9wibXff5
-	fFQ==
-X-Received: by 2002:a05:6512:33d1:b0:5c3:a142:baa2 with SMTP id 2adb3069b0e04-5c55ad8b92fmr1141844e87.14.1797582871898;
-        Fri, 18 Dec 2026 00:34:31 -0800 (PST)
-Return-Path: <mikko.rapeli@linaro.org>
-Received: from nuoska (78-27-71-225.bb.dnainternet.fi. [78.27.71.225])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043d4e3sm2299572e87.75.2026.12.18.00.34.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:34:31 -0800 (PST)
-Date: Fri, 18 Dec 2026 10:34:29 +0200
-From: Mikko Rapeli <mikko.rapeli@linaro.org>
-To: Nylon Chen <nylon.chen@sifive.com>,
-	openembedded-core@lists.openembedded.org, thomas.perrot@bootlin.com,
-	ross.burton@arm.com, raj.khem@gmail.com, quaresma.jose@gmail.com,
-	meta-arm@lists.yoctoproject.org, peter.lin@sifive.com,
-	zong.li@sifive.com, greentime.hu@sifive.com,
-	michelangelo.desimone@sifive.com
-Subject: Re: [OE-core] [RFC PATCH 0/4] Move generic OP-TEE recipes from
- meta-arm to oe-core
-Message-ID: <ayTwFRw-eMmllIkv@nuoska>
-References: <20261217095511.909837-1-nylon.chen@sifive.com>
- <ayPS_8ssrqPQLAio@nuoska>
- <CAHh=Yk-WSCvbBz0eu0Oczk0ZaSSpZTGqymtjbXwdWvNXuxTEXQ@mail.gmail.com>
- <18F24B6A6F4E5ADB.1106168@lists.openembedded.org>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=jdEroAOO;
+ spf=pass (domain: est.tech, ip: 40.107.130.33, mailfrom: jaipaul.cheernam@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lXvQRcb+ggOsY2s467P8uafDN0eQTU8kxH3dkpHaM5Nabo9kmUxVkVr1cMQyY+aJxho8KqD1xXfZ/CGJ6o/cjaOGktspqAD4tnOefljSdM/BYADwryvXZ47dovuww3J04AF81OiBUsRcN61SX+MH0tVj3pL7URNSmP8EWfNW492ExbEtlhY6HQFrDpUjLYvSQ9gfRheIF4xvz+3Ve/NGuQZMh8+TUOqsptEah9NaOs2fqDrLE1s1Tfsg9s6oCODBScHYVVXWMBTvEItGhcEnewAxW0+c5mMBJCZMRYunnkTSIvMz/HF8BEDVnv6229KdVNrVDdoUyzqySBlWVsANpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+U6WZDnZyi/QS4t07T6JsrRn2wXwKrofadRBQiuqcLU=;
+ b=VuOk9ceQ6F+qe/tEDpKWykLrUrlgI/FRkDgTzzce2qz7hsfQwAEfzWtFBhbornrwCIkZjYtMJ9heVt3irHODZw6WQh0n7StgWsklgVZMvBCmgS/IRwAxFB18+eijuEQQV4jfr6ZPBXdndaP5almF4e4sDhpOKVa0eOyqBBvTKMzOI2yoz3xLmCX/fXhIO+oFXHlx4XWWbnsw6zuC18WZtWxj0fJwgsRB2JpUu1Fb+CPKNkpy/jgiVdqoEtK81e71JoY+KKDT3G7FiDxs2vXO0ldvPAZOZL87PB1rL/ZCjhKNzh7LLTg42SPhAnQnPTvYnNf8xgsxVpN3p0JAL2H79Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+U6WZDnZyi/QS4t07T6JsrRn2wXwKrofadRBQiuqcLU=;
+ b=jdEroAOOE2sks0xSurBJvlzhxtRZWdwkiLP5VOokhvRE//hj5a9MMP+xtkU8dllSgY/axkiHbl+qXdVmcMBtfQ9ThCHA+8WMwfK3JnQY2qrTfYnMP6hn77qUnxpQ1BlwV19JeFcHtEWqM6GbwWc0kVEHsh68V5Xh/Uw3PFHjnS0aWXzyKMrdKTOT010iC6E0lCfPLsfV9+27+HOrjIindQpeIbaP7mJp3qXqyMlg6hWqe0Qe06rZTfyOgZ1cKoxvCSb4OroJXSkalC0zwFP7J2XQKeoGm/t1PLfs+RoPDRQMhrl7GfmVc8jTBRwJunDxE4mRvAufE82A3iMoKgWLZw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
+ by MMZP189MB169318.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 18 Dec
+ 2026 08:40:17 +0000
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 08:40:17 +0000
+From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH] maintainers.inc: Assign libarchive
+Date: Fri, 18 Dec 2026 09:40:15 +0100
+Message-ID: <20261218084015.51136-1-jaipaul.cheernam@est.tech>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: LO4P265CA0127.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2c6::18) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:6c0::19)
+Return-Path: jaipaul.cheernam@est.tech
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <18F24B6A6F4E5ADB.1106168@lists.openembedded.org>
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|MMZP189MB169318:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 03ad36b1-7533-48a3-8113-ca921fb8069e
+request-id: ad3d5128-6490-4255-cf30-08df5ce28ae2
+X-MS-Office365-Filtering-Correlation-Id: ad3d5128-6490-4255-cf30-08df5ce28ae2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|11063799006|56012099006|261009223027099003|18002099003|261021123027099003|261022105027099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: S+AYwqtiSfyk1kmV+N6Dl5zvN8tj0PV6GCe+dY1Y7V6/zh61LIGOjtR5hdRQyHZt2r+neygLkA7IX2KmkrT4Xac6XFeV/Wkw7jowcFFSUyCvTbAmWjnTyWttSyzoKsQtFSeuHfcHMFHumb3skA9Yi88KezhK7BJP1IaIVYmXPxckapWRjmq7IO/6gCWmbH3rCAJ3QsAVmr0GuCHz+EdlGsTlojQTSabTyooi8i6qalxtsIOiHhKAx1HZwdxkgAITlPh/2+OKfBv0pyvjXpSz4wJiBK1Srh3XZ/f6hG39CX8u5vkh/WU5V696G+yLS1Jw1W8iNqiXVMm1JWzFELbtz+SdLGBBWM7T7KVwP80oGUfmWDrEIj5sZjjE85CO95XLbdQVb0uucCIVmQmdeZqP2WklHVxGeDbOrEt2J/KaVkM89mgYS1eiWCykHtyCpZdDV5uJPYxlzbq+ZlwbWgnsmmjKkru9KKmJhJVg4yvy5ySt/uME3tGtS7xn8hKYkUo4Itt+ppAkB1SK5Z8f6fssF9HBO/uRauIKETxnO8F5eUNiju96kuEuYn9fWRHzt8VbrxWaACxM/KYq7o/UEEijTK/qdR8c1X+q9eDbiCD0Q1uf3WdsgXR6KIY/5ab4U6Phy2Lpi3HzNCRpdlsPgq7FJdChmncFKiMi9ctn9qMUG4E=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(11063799006)(56012099006)(261009223027099003)(18002099003)(261021123027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?j6kAcMpuOKrqdgCfihadyR82W0Y2EjwzYoc+IDoqwlR2zZDtpeIdVSQOllWG?=
+ =?us-ascii?Q?aeNWNc7UtpyIfvvOIsge0iPNR8NCSo9h702l/74mq5HytfvX4QRAB+UJ1Zok?=
+ =?us-ascii?Q?HzVbHj66tgADDPno615Vb0plISMFtl1+ckOu+yCWpkAkX1yjS6A/DyzArXY/?=
+ =?us-ascii?Q?SneWIFbydqbq47WyW//XeTH0kUGJEIUhhgaI2ie8QdrV/3+GgC6nOhJvx51p?=
+ =?us-ascii?Q?S/lUYV/oy2NxXUu3AUw8Jj/OdnZLytUOyHooZhDYquU+oAF9Rh2uZKBMt20o?=
+ =?us-ascii?Q?LU/4YeC1N8bRU03ZNA4SiPCle3oZKwi1dej7fEGujheaP8jtXbthrSB9qMS7?=
+ =?us-ascii?Q?KoEwPrKK0PavCg2aghKfPnjpP7+HcEMleFGhCDbROHSLMlU3akO8HnKhMItF?=
+ =?us-ascii?Q?aFpJVeZhbZg/ETl8tHBSveg6vnUmkNhPJD3+e6EX0uXgelX11FBRdS1hhKPM?=
+ =?us-ascii?Q?ZZt/ggRml9ImDb7l9TIaoPsHpIXkI81JhE6epOLhRYu4vZlLgZmZTeIX1UgV?=
+ =?us-ascii?Q?rhR4orpabWbz/xd7MKrabOiEip6yArCxYGnLOn2HCPOYuBTyrznZJ/HsNu4F?=
+ =?us-ascii?Q?EaJyfEiHvyjMGdqvJjwjc0S2ZK2RfxmA1WO8l/ALTcDt7s+HIfBbQC/3uv3b?=
+ =?us-ascii?Q?SsLtYDL73b440q3IyePJ4kBjpFLL8xHm65tkGr7+k6A83/lvz2MEL20oUXVZ?=
+ =?us-ascii?Q?y5k3tZHT7QrNzGJ/INsfpUzP0IeY7o/gn5Xv/+Gpy7/bbtpOiddKFUIartQc?=
+ =?us-ascii?Q?TZ7AlvP8LAevz0go0ajSvW6eRAersswgk9i35JxQx+zH6NQP8qBJy2v+fB8o?=
+ =?us-ascii?Q?YFF04hH53O5RB6UaET/p+CsQp9ih9ZXVzi4hJ1a3UlQJ70oySBnGCkFhUdGb?=
+ =?us-ascii?Q?qSF4tvunyAujPjSrMGnYfqiKWy9wlIaw4rwoZPdwyWM3Ax/KU2JLN/Zh15lw?=
+ =?us-ascii?Q?Ee4Cowe8QFfur2bsgZb1xMNDX1vQtRyRCFUHde2L7RdnliJp80VzcqbK0nfM?=
+ =?us-ascii?Q?a21kt8cpkMv54Xau5dT+HtZJw3rQJi+VjTPfqg9yRZAzwJB5bWx//mWo3//E?=
+ =?us-ascii?Q?QRhXo8kWkMBDqstmN42AJc4v82yoAjP2pZWzeSaxB4CBO864SvXPZt5GKi1Z?=
+ =?us-ascii?Q?tjS4ygDf33093fQfmGpaNzgympygBOZOez1751Xx0JeE0GThaQKNeFMTIqME?=
+ =?us-ascii?Q?0+RXnmf++1BkrKhgJ8HeFA3GGpAYu/Q+WuHUmRtPCzkdVv/fPB+nuX6mYN6f?=
+ =?us-ascii?Q?tQtC9/81ChEUFUviSjxDtkahxw/zxU5JZZjixkwXmzdOKoKS9oOOdMgj0JkU?=
+ =?us-ascii?Q?73o+LD+naRhRdkNBwi2f5mGSn/YsAJESr4l+d+aDbaPu3x3mH4QIXVtQOrlW?=
+ =?us-ascii?Q?G8BJ/a8uibTzC/EOuSBbSGm+PFS5BYZY7q/0fb55YYg+nTKcinmxK4injKUq?=
+ =?us-ascii?Q?8T5IlsKIJecGn5RT9F6FFUAYZuYM19z0UhNSoZ4Znd+/x2+M1lZZUwDXs9Uy?=
+ =?us-ascii?Q?sl/qpbq65rrxyHubDHrZjt1489Mq4YRSBc8HSIpPaoitTmq7GpEk4ILBGIat?=
+ =?us-ascii?Q?cyeWw7YU9tXS0SvbQaQLNQ6xq4Rv0X6l2dpclg8w8QgUh6DlGplMZlp2EYiY?=
+ =?us-ascii?Q?dlcTBBdcecqx7yFgXWXeuAQEA5vtuFm7r+9V49Zk1XhgDt6Mdu4nMVNWznnS?=
+ =?us-ascii?Q?o3T+iGByrN3YSs0+ZCFjiX0teBFenYF4YyfP1grIQv+G1OKTMg4bpHYCiZ3c?=
+ =?us-ascii?Q?U/Sf/S1WCEQcv+eExbxGcPIuaWTGLgA=3D?=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: ad3d5128-6490-4255-cf30-08df5ce28ae2
+X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:40:17.4304
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TjrFcQJYRcVTsciQ5hbDSO4/AboMrQvFSE2uZ6WCzTLGpoR9rJLbulYTYZOaIffqZEC9bCMNmfAWPG8bMXFpRIinZNauLvD/D6HrAymA9Jw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZP189MB169318
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 08:34:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253267
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 08:40:32 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253268
 
-Hi,
+Volunteer to maintain libarchive
 
-On Fri, Dec 18, 2026 at 10:21:57AM +0200, Mikko Rapeli via openembedded-core wrote:
-> On Fri, Dec 18, 2026 at 10:19:47AM +0800, Nylon Chen wrote:
-> > Hi Mikko,
-> > Thanks for the detailed suggestions. I agree these are valuable, and I
-> > would like to keep them out of the current series so that v2 review
-> > can stay focused on the restructuring Jose asked for.
-> > My proposal is to handle them as follow-up series after v2 lands:
-> > 
-> > - Series A: porting the oeqa runtime wrapper for optee-test, plus a
-> > selftest that builds the same configuration as qemuarm64-secureboot
-> > and runs optee-test via oeqa on qemuarm64 (with other architectures
-> > able to follow the same pattern).
-> > 
-> > - Series B: the optee-ftpm recipe and its matching oeqa runtime test.
-> > Would this work for you? I would also appreciate the meta-arm
-> > maintainers' view on the maintenance burden of this build and test
-> > setup, as it will help shape Series A and B.
-> 
-> Sure, these are ok for me. But I have gotten the impression that
-> recipes can only be added to oe-core if they are covered by active
-> build configurations with tests. I guess Richard decides on this.
-> Maybe this could also be codified in oe-core README.md.
-> 
-> Options are to include OP-TEE in default build configs for qemu machines,
-> maybe not such a good idea, or to separate the config and tests into a selftest,
-> though usually these are for bbclasses. Maybe this is an exception since the recipe
-> and its tests span from boot firmware to kernel and userspace and all of these need
-> to work together.
+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+---
+ meta/conf/distro/include/maintainers.inc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Or another idea could be to provide qemuarm64-secureboot type machine configuration
-with OP-TEE in meta-yocto with tests to match the full stack.
-
-For genericarm64 machine in meta-yocto, we have already enabled OP-TEE and RPMB support in
-linux-yocto kernel config but the oe-core/meta-yocto builds and images are missing
-optee-client and optee-test and the oeqa runtime tests to verify the stack. And major
-limitation is that genericarm64 does not build the boot firmware. That is supposed to
-be on HW already, possibly with OP-TEE. And sadly OP-TEE tests are very specific
-the exact version version of OP-TEE in firmware so it's hard to get tests passing
-on different versions of OP-TEE in firmware of various boards.
-
-There are issues, but I have nothing against including OP-TEE in oe-core.
-
-Cheers,
-
--Mikko
+diff --git a/meta/conf/distro/include/maintainers.inc b/meta/conf/distro/in=
+clude/maintainers.inc
+index bed0b893d5..f2e60f6942 100644
+--- a/meta/conf/distro/include/maintainers.inc
++++ b/meta/conf/distro/include/maintainers.inc
+@@ -318,7 +318,7 @@ RECIPE_MAINTAINER:pn-less =3D "Sumanth Gavini <sumanth.=
+gavini@windriver.com>"
+ RECIPE_MAINTAINER:pn-libacpi =3D "Unassigned <unassigned@yoctoproject.org>=
+"
+ RECIPE_MAINTAINER:pn-libadwaita =3D "Simone Wei=C3=9F <simone.p.weiss@post=
+eo.com>"
+ RECIPE_MAINTAINER:pn-libaio =3D "Unassigned <unassigned@yoctoproject.org>"
+-RECIPE_MAINTAINER:pn-libarchive =3D "Unassigned <unassigned@yoctoproject.o=
+rg>"
++RECIPE_MAINTAINER:pn-libarchive =3D "Jaipaul Cheernam <jaipaul.cheernam@es=
+t.tech>"
+ RECIPE_MAINTAINER:pn-libassuan =3D "Unassigned <unassigned@yoctoproject.or=
+g>"
+ RECIPE_MAINTAINER:pn-libatomic-ops =3D "Unassigned <unassigned@yoctoprojec=
+t.org>"
+ RECIPE_MAINTAINER:pn-libbsd =3D "Kusuma Dirisala <kusuma.dirisala@windrive=
+r.com>"
