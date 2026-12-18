@@ -1,41 +1,41 @@
-Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5192.1797574408191710260
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5353.1797574408240328990
  for <openembedded-core@lists.openembedded.org>;
  Thu, 17 Dec 2026 22:13:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=NLL/NIgs;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=hRzaaBeh;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a287c8b509-ef2565ea-9f85-4f31-a5a4-161ba61f0431-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=bZsHQixu;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=xIN+7csg;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a287c8b4d2-f6cff4ee-fc80-486d-968e-08e1c6859547-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1797574407;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=Yojc2/oMxfH1yPXrsPV4n2Q7o0C8IpEMDxDkSjfWK58=;
-	b=NLL/NIgsFWdkdXXOz4hG1AYPWdhprxgf1nKA0YtCiR4KkBNXZavjWc3S+rIQAk9y
-	10oCxLadELJDecCFsxwy/DNcoqsWOnIX+b2a7g1xD+v4rWk9hvZ6RxyASs+0yxvBV2b
-	Hs+4p4tHuyye/o1WMMFj/cDNzBBsZG8ziBbdSSVY=
+	bh=TJGIPiiCU/96E1EAyexuw8+ch8DPnJcBh4rbzKWfoJk=;
+	b=bZsHQixufwBIpiFV8bbq91SBIcfkJlesgdY+ipuTRgWofeziQII9cSce324ORRlj
+	OtSX5vjC4YQlh72YE+mYiUySQgxnUF6a4xdTQFXm9Es6ClagRqK9fDWXR00dMDxeO59
+	nt2Eq/hl5GI2Z7Ueh0eBB8rVhvoR+OBZO3CwGMmc=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797574407;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=Yojc2/oMxfH1yPXrsPV4n2Q7o0C8IpEMDxDkSjfWK58=;
-	b=hRzaaBehlzRZHCz83cRKcYQuztMjH3BOFvGHA/TrvHc6TR5nq29vNzfW81C3Zx50
-	blRWrf4+jfR6H7AQPKURrwBvTiTclslr69+50Nor8Wg76+SonaWXiHQvlvUhuqYAp/M
-	FMeXAY7Hw3b92WAUd/ndhgvoozjm1I8Rm+6ReB8g=
-Content-Type: multipart/mixed; boundary="===============3135746274706184492=="
+	bh=TJGIPiiCU/96E1EAyexuw8+ch8DPnJcBh4rbzKWfoJk=;
+	b=xIN+7csg/o71q7WTPaTDVYIHLTlf0BLSghN/oTavUz5OXS0JGQB5fZ+c6FRhKmil
+	I/vpV5gIb2LGLuujNcXZwO++OwBTok3KZuWBJbrxKEwZ60vZIgMyZpfykwsJnhyzLqB
+	t0zHM1xvXO8VO6/3+6xEKcBEDWyiDP+hpo6n2Qs4=
+Content-Type: multipart/mixed; boundary="===============2934660197306914331=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
+To: Trevor Gamblin <tgamblin@baylibre.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] flex: upgrading to 2.7.23 SUCCEEDED
-Message-ID: <010101a287c8b509-ef2565ea-9f85-4f31-a5a4-161ba61f0431-000000@us-west-2.amazonses.com>
+Subject: [AUH] python3-docutils: upgrading to 0.23.2 SUCCEEDED
+Message-ID: <010101a287c8b4d2-f6cff4ee-fc80-486d-968e-08e1c6859547-000000@us-west-2.amazonses.com>
 Date: Fri, 18 Dec 2026 06:13:27 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.18-54.240.27.29
+X-SES-Outgoing: 2026.12.18-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 06:13:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253251
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253252
 
---===============3135746274706184492==
+--===============2934660197306914331==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *flex* to *2.7.23* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-docutils* to *0.23.2* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-flex-upgrade-2.7.18-2.7.23.patch
+    - apply the patch: git am 0001-python3-docutils-upgrade-0.23.1-0.23.2.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,413 +64,167 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 9660aaea11007149e4599a63790af113de54ef40 Mon Sep 17 00:00:00 2001
+From b466ac3b6c16da9334c0e63274d9850ead095c45 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 18 Dec 2026 05:43:00 +0000
-Subject: [PATCH] flex: upgrade 2.7.18 -> 2.7.23
+Date: Fri, 18 Dec 2026 05:51:21 +0000
+Subject: [PATCH] python3-docutils: upgrade 0.23.1 -> 0.23.2
 
-[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
-`github/codeql-action/init` from 4.39.5 to 4.39.6 - [Release
-notes](https://github.com/github/codeql-action/releases) -
+:Date: $Date: 2026-12-17 22:10:20 +0100 (Do, 17. Dez 2026) $
+:Revision: $Revision: 10425 $
+Release 0.23.2 (2026-12-17)
+===========================
 
-[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+  - The "include" directive now checks the "file_insertion_enabled"
+    setting before importing a custom parser module.
+    Fixes vulnerability reported by William Woodruf.
 
-[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
-07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)Updates
-`github/codeql-action/analyze` from 4.39.5 to 4.39.6 - [Release
-notes](https://github.com/github/codeql-action/releases) -
-
-[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
-
-[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
-07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)--- updated-
-dependencies: - dependency-name: github/codeql-action/init   dependency-version:
-4.39.6   dependency-type: direct:production   update-type: version-
-update:semver-patch   dependency-group: github-actions - dependency-name:
-github/codeql-action/analyze   dependency-version: 4.39.6   dependency-type:
-direct:production   update-type: version-update:semver-patch   dependency-group:
-github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
-
-ghcr.io/westes/flex-
-ci@sha256:b3022b4a0631c728fc76172fc92b515d831d7b53a954b6dde6217791bf272fb7.
+  - Encode fallback URI if an image is inserted as <video>.
+    Fixes vulnerability reported by Whitefield Chartier.
 ---
- ...ompat.nc-skip-the-test-when-the-C-compiler-cann.patch | 5 +----
- ...-add-a-target-for-building-tests-without-runnin.patch | 9 +++------
- .../flex/{flex_2.7.18.bb => flex_2.7.23.bb}              | 2 +-
- 3 files changed, 5 insertions(+), 11 deletions(-)
- rename meta/recipes-devtools/flex/{flex_2.7.18.bb => flex_2.7.23.bb} (97%)
+ .../0001-pyproject.toml-allow-building-with-flit_core-4.patch   | 2 +-
+ .../{python3-docutils_0.23.1.bb => python3-docutils_0.23.2.bb}  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta/recipes-devtools/python/{python3-docutils_0.23.1.bb => python3-docutils_0.23.2.bb} (86%)
 
-diff --git a/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch b/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
-index b4f0ffe213..054014ad38 100644
---- a/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
-+++ b/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
+diff --git a/meta/recipes-devtools/python/python3-docutils/0001-pyproject.toml-allow-building-with-flit_core-4.patch b/meta/recipes-devtools/python/python3-docutils/0001-pyproject.toml-allow-building-with-flit_core-4.patch
+index 8647a4e2b4..faf112e2fa 100644
+--- a/meta/recipes-devtools/python/python3-docutils/0001-pyproject.toml-allow-building-with-flit_core-4.patch
++++ b/meta/recipes-devtools/python/python3-docutils/0001-pyproject.toml-allow-building-with-flit_core-4.patch
 @@ -1,4 +1,4 @@
--From f24fd4fe4e5fd9011b1aa9d7d2e6560d39487a07 Mon Sep 17 00:00:00 2001
-+From c1fbcb06c4d0934f80192b09df319b3381abc105 Mon Sep 17 00:00:00 2001
- From: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
- Date: Mon, 30 Nov 2026 20:03:41 +0000
- Subject: [PATCH] names_compat.nc: skip the test when the C compiler cannot
-@@ -34,6 +34,3 @@ index 0693548..6bdaf0f 100644
-  cat > "$work/own_type.l" <<'EOT'
-  %top{
-  struct yyguts_t;
---- 
--2.54.0
--
-diff --git a/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch b/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
-index 56ae496c9c..4b2eb1a400 100644
---- a/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
-+++ b/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
-@@ -1,4 +1,4 @@
--From b4aa18d939fc0c8825fa584dfcee1a7da61099cf Mon Sep 17 00:00:00 2001
-+From ce2f62ac2104d90f9154d8a979a953b24d2797a3 Mon Sep 17 00:00:00 2001
- From: Alexander Kanavin <alex.kanavin@gmail.com>
- Date: Thu, 10 Dec 2015 16:09:26 +0200
- Subject: [PATCH] tests: add a target for building tests without running them
-@@ -10,12 +10,12 @@ Signed-off-by: Alexander Kanavin <alex.kanavin@gmail.com>
-  1 file changed, 3 insertions(+)
+-From 52165d4db56fb0a662ca351bd13061c9fb86dcba Mon Sep 17 00:00:00 2001
++From 0be923fd2b2521f04444240621f04db1c23a36b5 Mon Sep 17 00:00:00 2001
+ From: Tim Orling <tim.orling@konsulko.com>
+ Date: Fri, 4 Dec 2026 13:58:22 +0000
+ Subject: [PATCH] pyproject.toml: allow building with flit_core 4
+diff --git a/meta/recipes-devtools/python/python3-docutils_0.23.1.bb b/meta/recipes-devtools/python/python3-docutils_0.23.2.bb
+similarity index 86%
+rename from meta/recipes-devtools/python/python3-docutils_0.23.1.bb
+rename to meta/recipes-devtools/python/python3-docutils_0.23.2.bb
+index 0678dbf617..838f62b344 100644
+--- a/meta/recipes-devtools/python/python3-docutils_0.23.1.bb
++++ b/meta/recipes-devtools/python/python3-docutils_0.23.2.bb
+@@ -5,7 +5,7 @@ LICENSE = "BSD-2-Clause AND CC0-1.0 AND GPL-3.0-only"
+ LIC_FILES_CHKSUM = "file://COPYING.rst;md5=ce467b04b35c7ac3429b6908fc8b318e"
  
- diff --git a/tests/Makefile.am b/tests/Makefile.am
--index 84aa370..0d95090 100644
-+index 5bd0e1a..0165fa2 100644
- --- a/tests/Makefile.am
- +++ b/tests/Makefile.am
- @@ -23,6 +23,9 @@ AM_CFLAGS = $(WARNINGFLAGS)
-  
-- TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp define_option.def call_arguments.ca
-+ TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp line_filename.lf define_option.def call_arguments.ca option_value.ov yywrap_declaration.ywd
-  
- +# This allows building tests without running them
- +buildtests: $(TESTS)
-@@ -23,6 +23,3 @@ index 84aa370..0d95090 100644
-  # The script testwrapper.sh will run most tests as is. A couple tests
-  # in the suite end in .direct, .cn. and the like so that we can pass
-  # different arguments to the test runner. We list those extensions so
---- 
--2.54.0
--
-diff --git a/meta/recipes-devtools/flex/flex_2.7.18.bb b/meta/recipes-devtools/flex/flex_2.7.23.bb
-similarity index 97%
-rename from meta/recipes-devtools/flex/flex_2.7.18.bb
-rename to meta/recipes-devtools/flex/flex_2.7.23.bb
-index ce0902871c..4a5bae7bb3 100644
---- a/meta/recipes-devtools/flex/flex_2.7.18.bb
-+++ b/meta/recipes-devtools/flex/flex_2.7.23.bb
-@@ -18,7 +18,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/flex-${PV}.tar.gz \
-            file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch \
-            "
+ SRC_URI += "file://0001-pyproject.toml-allow-building-with-flit_core-4.patch"
+-SRC_URI[sha256sum] = "8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622"
++SRC_URI[sha256sum] = "fec9e0c783ddf63dd47727924e28382f5ba2ceae089eb68f150781cd8c4a8bee"
  
--SRC_URI[sha256sum] = "c4c3c44ba8b8688b5004224a4667ba86a5a896b513ed67559bc63f474e58f261"
-+SRC_URI[sha256sum] = "e1d2d21df1d25b3f4a3f3fc0e4af728b22f829161a906369c9495c5673330130"
- 
- GITHUB_BASE_URI = "https://github.com/westes/flex/releases"
+ inherit pypi python_flit_core
  
 -- 
 2.47.1
 
 
---===============3135746274706184492==
+--===============2934660197306914331==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="flex-changelog.txt"
+Content-Disposition: attachment; filename="python3-docutils-changelog.txt"
 
-[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
-`github/codeql-action/init` from 4.39.5 to 4.39.6 - [Release
-notes](https://github.com/github/codeql-action/releases) -
+:Date: $Date: 2026-12-17 22:10:20 +0100 (Do, 17. Dez 2026) $
+:Revision: $Revision: 10425 $
+Release 0.23.2 (2026-12-17)
+===========================
 
-[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+  - The "include" directive now checks the "file_insertion_enabled"
+    setting before importing a custom parser module.
+    Fixes vulnerability reported by William Woodruf.
 
-[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
-07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)Updates
-`github/codeql-action/analyze` from 4.39.5 to 4.39.6 - [Release
-notes](https://github.com/github/codeql-action/releases) -
+  - Encode fallback URI if an image is inserted as <video>.
+    Fixes vulnerability reported by Whitefield Chartier.
 
-[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
-
-[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
-07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)--- updated-
-dependencies: - dependency-name: github/codeql-action/init   dependency-version:
-4.39.6   dependency-type: direct:production   update-type: version-
-update:semver-patch   dependency-group: github-actions - dependency-name:
-github/codeql-action/analyze   dependency-version: 4.39.6   dependency-type:
-direct:production   update-type: version-update:semver-patch   dependency-group:
-github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
-
-ghcr.io/westes/flex-
-ci@sha256:b3022b4a0631c728fc76172fc92b515d831d7b53a954b6dde6217791bf272fb7.
-
---===============3135746274706184492==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-flex-upgrade-2.7.18-2.7.23.patch"
-
-RnJvbSA5NjYwYWFlYTExMDA3MTQ5ZTQ1OTlhNjM3OTBhZjExM2RlNTRlZjQwIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMTggRGVjIDIwMjYgMDU6NDM6MDAgKzAwMDAKU3ViamVjdDogW1BBVENIXSBm
-bGV4OiB1cGdyYWRlIDIuNy4xOCAtPiAyLjcuMjMKCltnaXRodWIvY29kZXFsLWFjdGlvbi9hbmFs
-eXplXShodHRwczovL2dpdGh1Yi5jb20vZ2l0aHViL2NvZGVxbC1hY3Rpb24pLlVwZGF0ZXMKYGdp
-dGh1Yi9jb2RlcWwtYWN0aW9uL2luaXRgIGZyb20gNC4zOS41IHRvIDQuMzkuNiAtIFtSZWxlYXNl
-Cm5vdGVzXShodHRwczovL2dpdGh1Yi5jb20vZ2l0aHViL2NvZGVxbC1hY3Rpb24vcmVsZWFzZXMp
-IC0KCltDaGFuZ2Vsb2ddKGh0dHBzOi8vZ2l0aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlvbi9i
-bG9iL21haW4vQ0hBTkdFTE9HLm1kKS0KCltDb21taXRzXShodHRwczovL2dpdGh1Yi5jb20vZ2l0
-aHViL2NvZGVxbC1hY3Rpb24vY29tcGFyZS85MTU0MTJmZjIzZThiNzY1OTUxN2U2CjA3NDg3ZGJl
-YWUwMThmMjkzNC4uLjgxOTU5NTg5OWQxY2ZlMWNjODY5OTYwMDczNmFiY2U3NWQ1OWVkYjMpVXBk
-YXRlcwpgZ2l0aHViL2NvZGVxbC1hY3Rpb24vYW5hbHl6ZWAgZnJvbSA0LjM5LjUgdG8gNC4zOS42
-IC0gW1JlbGVhc2UKbm90ZXNdKGh0dHBzOi8vZ2l0aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlv
-bi9yZWxlYXNlcykgLQoKW0NoYW5nZWxvZ10oaHR0cHM6Ly9naXRodWIuY29tL2dpdGh1Yi9jb2Rl
-cWwtYWN0aW9uL2Jsb2IvbWFpbi9DSEFOR0VMT0cubWQpLQoKW0NvbW1pdHNdKGh0dHBzOi8vZ2l0
-aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlvbi9jb21wYXJlLzkxNTQxMmZmMjNlOGI3NjU5NTE3
-ZTYKMDc0ODdkYmVhZTAxOGYyOTM0Li4uODE5NTk1ODk5ZDFjZmUxY2M4Njk5NjAwNzM2YWJjZTc1
-ZDU5ZWRiMyktLS0gdXBkYXRlZC0KZGVwZW5kZW5jaWVzOiAtIGRlcGVuZGVuY3ktbmFtZTogZ2l0
-aHViL2NvZGVxbC1hY3Rpb24vaW5pdCAgIGRlcGVuZGVuY3ktdmVyc2lvbjoKNC4zOS42ICAgZGVw
-ZW5kZW5jeS10eXBlOiBkaXJlY3Q6cHJvZHVjdGlvbiAgIHVwZGF0ZS10eXBlOiB2ZXJzaW9uLQp1
-cGRhdGU6c2VtdmVyLXBhdGNoICAgZGVwZW5kZW5jeS1ncm91cDogZ2l0aHViLWFjdGlvbnMgLSBk
-ZXBlbmRlbmN5LW5hbWU6CmdpdGh1Yi9jb2RlcWwtYWN0aW9uL2FuYWx5emUgICBkZXBlbmRlbmN5
-LXZlcnNpb246IDQuMzkuNiAgIGRlcGVuZGVuY3ktdHlwZToKZGlyZWN0OnByb2R1Y3Rpb24gICB1
-cGRhdGUtdHlwZTogdmVyc2lvbi11cGRhdGU6c2VtdmVyLXBhdGNoICAgZGVwZW5kZW5jeS1ncm91
-cDoKZ2l0aHViLWFjdGlvbnMgLi4uICBTaWduZWQtb2ZmLWJ5OiBkZXBlbmRhYm90W2JvdF0gPHN1
-cHBvcnRAZ2l0aHViLmNvbT4KCmdoY3IuaW8vd2VzdGVzL2ZsZXgtCmNpQHNoYTI1NjpiMzAyMmI0
-YTA2MzFjNzI4ZmM3NjE3MmZjOTJiNTE1ZDgzMWQ3YjUzYTk1NGI2ZGRlNjIxNzc5MWJmMjcyZmI3
-LgotLS0KIC4uLm9tcGF0Lm5jLXNraXAtdGhlLXRlc3Qtd2hlbi10aGUtQy1jb21waWxlci1jYW5u
-LnBhdGNoIHwgNSArLS0tLQogLi4uLWFkZC1hLXRhcmdldC1mb3ItYnVpbGRpbmctdGVzdHMtd2l0
-aG91dC1ydW5uaW4ucGF0Y2ggfCA5ICsrKy0tLS0tLQogLi4uL2ZsZXgve2ZsZXhfMi43LjE4LmJi
-ID0+IGZsZXhfMi43LjIzLmJifSAgICAgICAgICAgICAgfCAyICstCiAzIGZpbGVzIGNoYW5nZWQs
-IDUgaW5zZXJ0aW9ucygrKSwgMTEgZGVsZXRpb25zKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWRl
-dnRvb2xzL2ZsZXgve2ZsZXhfMi43LjE4LmJiID0+IGZsZXhfMi43LjIzLmJifSAoOTclKQoKZGlm
-ZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAwMS1uYW1lc19jb21w
-YXQubmMtc2tpcC10aGUtdGVzdC13aGVuLXRoZS1DLWNvbXBpbGVyLWNhbm4ucGF0Y2ggYi9tZXRh
-L3JlY2lwZXMtZGV2dG9vbHMvZmxleC9mbGV4LzAwMDEtbmFtZXNfY29tcGF0Lm5jLXNraXAtdGhl
-LXRlc3Qtd2hlbi10aGUtQy1jb21waWxlci1jYW5uLnBhdGNoCmluZGV4IGI0ZjBmZmUyMTMuLjA1
-NDAxNGFkMzggMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAw
-MS1uYW1lc19jb21wYXQubmMtc2tpcC10aGUtdGVzdC13aGVuLXRoZS1DLWNvbXBpbGVyLWNhbm4u
-cGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxleC8wMDAxLW5hbWVzX2Nv
-bXBhdC5uYy1za2lwLXRoZS10ZXN0LXdoZW4tdGhlLUMtY29tcGlsZXItY2Fubi5wYXRjaApAQCAt
-MSw0ICsxLDQgQEAKLUZyb20gZjI0ZmQ0ZmU0ZTVmZDkwMTFiMWFhOWQ3ZDJlNjU2MGQzOTQ4N2Ew
-NyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gYzFmYmNiMDZjNGQwOTM0ZjgwMTkyYjA5
-ZGYzMTliMzM4MWFiYzEwNSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IFZlbmthdGFz
-YWluYXRoIFJhdmlrYW50aSA8dmVua2F0YXNhaW5hdGgucmF2aWthbnRpQHdpbmRyaXZlci5jb20+
-CiBEYXRlOiBNb24sIDMwIE5vdiAyMDI2IDIwOjAzOjQxICswMDAwCiBTdWJqZWN0OiBbUEFUQ0hd
-IG5hbWVzX2NvbXBhdC5uYzogc2tpcCB0aGUgdGVzdCB3aGVuIHRoZSBDIGNvbXBpbGVyIGNhbm5v
-dApAQCAtMzQsNiArMzQsMyBAQCBpbmRleCAwNjkzNTQ4Li42YmRhZjBmIDEwMDY0NAogIGNhdCA+
-ICIkd29yay9vd25fdHlwZS5sIiA8PCdFT1QnCiAgJXRvcHsKICBzdHJ1Y3QgeXlndXRzX3Q7Ci0t
-LSAKLTIuNTQuMAotCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmxleC9mbGV4
-LzAwMDEtdGVzdHMtYWRkLWEtdGFyZ2V0LWZvci1idWlsZGluZy10ZXN0cy13aXRob3V0LXJ1bm5p
-bi5wYXRjaCBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAwMS10ZXN0cy1hZGQt
-YS10YXJnZXQtZm9yLWJ1aWxkaW5nLXRlc3RzLXdpdGhvdXQtcnVubmluLnBhdGNoCmluZGV4IDU2
-YWU0OTZjOWMuLjRiMmViMWE0MDAgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9m
-bGV4L2ZsZXgvMDAwMS10ZXN0cy1hZGQtYS10YXJnZXQtZm9yLWJ1aWxkaW5nLXRlc3RzLXdpdGhv
-dXQtcnVubmluLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAw
-MS10ZXN0cy1hZGQtYS10YXJnZXQtZm9yLWJ1aWxkaW5nLXRlc3RzLXdpdGhvdXQtcnVubmluLnBh
-dGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSBiNGFhMThkOTM5ZmMwYzg4MjVmYTU4NGRmY2VlMWE3
-ZGE2MTA5OWNmIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSBjZTJmNjJhYzIxMDRkOTBm
-OTE1NGQ4YTk3OWE5NTNiMjRkMjc5N2EzIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTog
-QWxleGFuZGVyIEthbmF2aW4gPGFsZXgua2FuYXZpbkBnbWFpbC5jb20+CiBEYXRlOiBUaHUsIDEw
-IERlYyAyMDE1IDE2OjA5OjI2ICswMjAwCiBTdWJqZWN0OiBbUEFUQ0hdIHRlc3RzOiBhZGQgYSB0
-YXJnZXQgZm9yIGJ1aWxkaW5nIHRlc3RzIHdpdGhvdXQgcnVubmluZyB0aGVtCkBAIC0xMCwxMiAr
-MTAsMTIgQEAgU2lnbmVkLW9mZi1ieTogQWxleGFuZGVyIEthbmF2aW4gPGFsZXgua2FuYXZpbkBn
-bWFpbC5jb20+CiAgMSBmaWxlIGNoYW5nZWQsIDMgaW5zZXJ0aW9ucygrKQogCiBkaWZmIC0tZ2l0
-IGEvdGVzdHMvTWFrZWZpbGUuYW0gYi90ZXN0cy9NYWtlZmlsZS5hbQotaW5kZXggODRhYTM3MC4u
-MGQ5NTA5MCAxMDA2NDQKK2luZGV4IDViZDBlMWEuLjAxNjVmYTIgMTAwNjQ0CiAtLS0gYS90ZXN0
-cy9NYWtlZmlsZS5hbQogKysrIGIvdGVzdHMvTWFrZWZpbGUuYW0KIEBAIC0yMyw2ICsyMyw5IEBA
-IEFNX0NGTEFHUyA9ICQoV0FSTklOR0ZMQUdTKQogIAotIFRFU1RTID0gJChjaGVja19QUk9HUkFN
-Uykgb3B0aW9ucy5jbiBza2VsX29wdGlvbi5za2VsIG00X2luamVjdGlvbi5pbmogaGVhZGVyX2Zp
-bGVfZXJyb3IuaGZlIGZhbGx0aHJvdWdoLmZ0IGJ1ZnNpei5icyBmbGV4bGV4ZXJfaGVhZGVyLmhk
-ciBwcmVmaXhfb2RyLm9kciBuYW1lc19jb21wYXQubmMgcXVvdGVkX251bC5udWwgbGluZV9wbGFj
-ZW1lbnQubHAgZGVmaW5lX29wdGlvbi5kZWYgY2FsbF9hcmd1bWVudHMuY2EKKyBURVNUUyA9ICQo
-Y2hlY2tfUFJPR1JBTVMpIG9wdGlvbnMuY24gc2tlbF9vcHRpb24uc2tlbCBtNF9pbmplY3Rpb24u
-aW5qIGhlYWRlcl9maWxlX2Vycm9yLmhmZSBmYWxsdGhyb3VnaC5mdCBidWZzaXouYnMgZmxleGxl
-eGVyX2hlYWRlci5oZHIgcHJlZml4X29kci5vZHIgbmFtZXNfY29tcGF0Lm5jIHF1b3RlZF9udWwu
-bnVsIGxpbmVfcGxhY2VtZW50LmxwIGxpbmVfZmlsZW5hbWUubGYgZGVmaW5lX29wdGlvbi5kZWYg
-Y2FsbF9hcmd1bWVudHMuY2Egb3B0aW9uX3ZhbHVlLm92IHl5d3JhcF9kZWNsYXJhdGlvbi55d2QK
-ICAKICsjIFRoaXMgYWxsb3dzIGJ1aWxkaW5nIHRlc3RzIHdpdGhvdXQgcnVubmluZyB0aGVtCiAr
-YnVpbGR0ZXN0czogJChURVNUUykKQEAgLTIzLDYgKzIzLDMgQEAgaW5kZXggODRhYTM3MC4uMGQ5
-NTA5MCAxMDA2NDQKICAjIFRoZSBzY3JpcHQgdGVzdHdyYXBwZXIuc2ggd2lsbCBydW4gbW9zdCB0
-ZXN0cyBhcyBpcy4gQSBjb3VwbGUgdGVzdHMKICAjIGluIHRoZSBzdWl0ZSBlbmQgaW4gLmRpcmVj
-dCwgLmNuLiBhbmQgdGhlIGxpa2Ugc28gdGhhdCB3ZSBjYW4gcGFzcwogICMgZGlmZmVyZW50IGFy
-Z3VtZW50cyB0byB0aGUgdGVzdCBydW5uZXIuIFdlIGxpc3QgdGhvc2UgZXh0ZW5zaW9ucyBzbwot
-LS0gCi0yLjU0LjAKLQpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxl
-eF8yLjcuMTguYmIgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmxleC9mbGV4XzIuNy4yMy5iYgpz
-aW1pbGFyaXR5IGluZGV4IDk3JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmxl
-eC9mbGV4XzIuNy4xOC5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxl
-eF8yLjcuMjMuYmIKaW5kZXggY2UwOTAyODcxYy4uNGE1YmFlN2JiMyAxMDA2NDQKLS0tIGEvbWV0
-YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxleF8yLjcuMTguYmIKKysrIGIvbWV0YS9yZWNpcGVz
-LWRldnRvb2xzL2ZsZXgvZmxleF8yLjcuMjMuYmIKQEAgLTE4LDcgKzE4LDcgQEAgU1JDX1VSSSA9
-ICIke0dJVEhVQl9CQVNFX1VSSX0vZG93bmxvYWQvdiR7UFZ9L2ZsZXgtJHtQVn0udGFyLmd6IFwK
-ICAgICAgICAgICAgZmlsZTovLzAwMDEtbmFtZXNfY29tcGF0Lm5jLXNraXAtdGhlLXRlc3Qtd2hl
-bi10aGUtQy1jb21waWxlci1jYW5uLnBhdGNoIFwKICAgICAgICAgICAgIgogCi1TUkNfVVJJW3No
-YTI1NnN1bV0gPSAiYzRjM2M0NGJhOGI4Njg4YjUwMDQyMjRhNDY2N2JhODZhNWE4OTZiNTEzZWQ2
-NzU1OWJjNjNmNDc0ZTU4ZjI2MSIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICJlMWQyZDIxZGYxZDI1
-YjNmNGEzZjNmYzBlNGFmNzI4YjIyZjgyOTE2MWE5MDYzNjljOTQ5NWM1NjczMzMwMTMwIgogCiBH
-SVRIVUJfQkFTRV9VUkkgPSAiaHR0cHM6Ly9naXRodWIuY29tL3dlc3Rlcy9mbGV4L3JlbGVhc2Vz
-IgogCi0tIAoyLjQ3LjEKCg==
-
---===============3135746274706184492==
+--===============2934660197306914331==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/flex/flex-ptest: FILELIST: added "/usr/lib/flex/ptest/cxx_yyinput_eof.cc /usr/lib/flex/ptest/restart_null /usr/lib/flex/ptest/noyypanic_reentrant.c /usr/lib/flex/ptest/bufsize_const_c99 /usr/lib/flex/ptest/noyypanic_reentrant.l /usr/lib/flex/ptest/noyypanic_reentrant.o /usr/lib/flex/ptest/line_filename.lf /usr/lib/flex/ptest/noyypanic_cxx.cc /usr/lib/flex/ptest/restart_null_r.o /usr/lib/flex/ptest/restart_null.o /usr/lib/flex/ptest/restart_null.l /usr/lib/flex/ptest/yyinput_eof_c99 /usr/lib/flex/ptest/restart_null_r.l /usr/lib/flex/ptest/restart_null_r.c /usr/lib/flex/ptest/restart_null.c /usr/lib/flex/ptest/option_value.ov /usr/lib/flex/ptest/noyypanic /usr/lib/flex/ptest/cxx_yyinput_eof /usr/lib/flex/ptest/bufsize_const_c99.c /usr/lib/flex/ptest/yywrap_declaration.ywd /usr/lib/flex/ptest/bufsize_const_c99.o /usr/lib/flex/ptest/bufsize_const_c99.l /usr/lib/flex/ptest/restart_null_c99.o /usr/lib/flex/ptest/restart_null_c99.l /usr/lib/flex/ptest/restart_n
- ull_c99.c /usr/lib/flex/ptest/yyinput_eof_r.o /usr/lib/flex/ptest/yyinput_eof_r.l /usr/lib/flex/ptest/yyinput_eof /usr/lib/flex/ptest/cxx_yyinput_eof.ll /usr/lib/flex/ptest/yyinput_eof_r.c /usr/lib/flex/ptest/noyypanic_reentrant /usr/lib/flex/ptest/noyypanic_cxx.ll /usr/lib/flex/ptest/yyinput_eof_c99.o /usr/lib/flex/ptest/yyinput_eof_c99.l /usr/lib/flex/ptest/yyinput_eof_c99.c /usr/lib/flex/ptest/restart_null_r /usr/lib/flex/ptest/cxx_yyinput_eof.o /usr/lib/flex/ptest/yyinput_eof.l /usr/lib/flex/ptest/yyinput_eof.o /usr/lib/flex/ptest/yyinput_eof.c /usr/lib/flex/ptest/noyypanic_cxx.o /usr/lib/flex/ptest/restart_null_c99 /usr/lib/flex/ptest/noyypanic_cxx /usr/lib/flex/ptest/noyypanic.o /usr/lib/flex/ptest/noyypanic.l /usr/lib/flex/ptest/yyinput_eof_r /usr/lib/flex/ptest/noyypanic.c"
-Changes to packages/x86_64-linux/elfutils-native (sysroot):
-  /usr/bin/eu-stackprof was added
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils: FILELIST: directory renamed /usr/lib/python3.15/site-packages/docutils-0.23.1.dist-info/licenses/licenses -> /usr/lib/python3.15/site-packages/docutils-0.23.2.dist-info/licenses/licenses, directory renamed /usr/lib/python3.15/site-packages/docutils-0.23.1.dist-info -> /usr/lib/python3.15/site-packages/docutils-0.23.2.dist-info, directory renamed /usr/lib/python3.15/site-packages/docutils-0.23.1.dist-info/licenses -> /usr/lib/python3.15/site-packages/docutils-0.23.2.dist-info/licenses
+Changes to packages/x86-64-v3-poky-linux/python3-docutils (sysroot):
+  /usr/lib/python3.15/site-packages/docutils-0.23.1.dist-info moved to /usr/lib/python3.15/site-packages/docutils-0.23.2.dist-info
 
---===============3135746274706184492==
+--===============2934660197306914331==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-python3-docutils-upgrade-0.23.1-0.23.2.patch"
+
+RnJvbSBiNDY2YWMzYjZjMTZkYTkzMzRjMGU2MzI3NGQ5ODUwZWFkMDk1YzQ1IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgMTggRGVjIDIwMjYgMDU6NTE6MjEgKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
+eXRob24zLWRvY3V0aWxzOiB1cGdyYWRlIDAuMjMuMSAtPiAwLjIzLjIKCjpEYXRlOiAkRGF0ZTog
+MjAyNi0xMi0xNyAyMjoxMDoyMCArMDEwMCAoRG8sIDE3LiBEZXogMjAyNikgJAo6UmV2aXNpb246
+ICRSZXZpc2lvbjogMTA0MjUgJApSZWxlYXNlIDAuMjMuMiAoMjAyNi0xMi0xNykKPT09PT09PT09
+PT09PT09PT09PT09PT09PT09CgogIC0gVGhlICJpbmNsdWRlIiBkaXJlY3RpdmUgbm93IGNoZWNr
+cyB0aGUgImZpbGVfaW5zZXJ0aW9uX2VuYWJsZWQiCiAgICBzZXR0aW5nIGJlZm9yZSBpbXBvcnRp
+bmcgYSBjdXN0b20gcGFyc2VyIG1vZHVsZS4KICAgIEZpeGVzIHZ1bG5lcmFiaWxpdHkgcmVwb3J0
+ZWQgYnkgV2lsbGlhbSBXb29kcnVmLgoKICAtIEVuY29kZSBmYWxsYmFjayBVUkkgaWYgYW4gaW1h
+Z2UgaXMgaW5zZXJ0ZWQgYXMgPHZpZGVvPi4KICAgIEZpeGVzIHZ1bG5lcmFiaWxpdHkgcmVwb3J0
+ZWQgYnkgV2hpdGVmaWVsZCBDaGFydGllci4KLS0tCiAuLi4vMDAwMS1weXByb2plY3QudG9tbC1h
+bGxvdy1idWlsZGluZy13aXRoLWZsaXRfY29yZS00LnBhdGNoICAgfCAyICstCiAuLi4ve3B5dGhv
+bjMtZG9jdXRpbHNfMC4yMy4xLmJiID0+IHB5dGhvbjMtZG9jdXRpbHNfMC4yMy4yLmJifSAgfCAy
+ICstCiAyIGZpbGVzIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkKIHJl
+bmFtZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLWRvY3V0aWxzXzAuMjMu
+MS5iYiA9PiBweXRob24zLWRvY3V0aWxzXzAuMjMuMi5iYn0gKDg2JSkKCmRpZmYgLS1naXQgYS9t
+ZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtZG9jdXRpbHMvMDAwMS1weXByb2pl
+Y3QudG9tbC1hbGxvdy1idWlsZGluZy13aXRoLWZsaXRfY29yZS00LnBhdGNoIGIvbWV0YS9yZWNp
+cGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWRvY3V0aWxzLzAwMDEtcHlwcm9qZWN0LnRvbWwt
+YWxsb3ctYnVpbGRpbmctd2l0aC1mbGl0X2NvcmUtNC5wYXRjaAppbmRleCA4NjQ3YTRlMmI0Li5m
+YWYxMTJlMmZhIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhv
+bjMtZG9jdXRpbHMvMDAwMS1weXByb2plY3QudG9tbC1hbGxvdy1idWlsZGluZy13aXRoLWZsaXRf
+Y29yZS00LnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1k
+b2N1dGlscy8wMDAxLXB5cHJvamVjdC50b21sLWFsbG93LWJ1aWxkaW5nLXdpdGgtZmxpdF9jb3Jl
+LTQucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIDUyMTY1ZDRkYjU2ZmIwYTY2MmNhMzUxYmQx
+MzA2MWM5ZmI4NmRjYmEgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tIDBiZTkyM2ZkMmIy
+NTIxZjA0NDQ0MjQwNjIxZjA0ZGIxYzIzYTM2YjUgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCiBG
+cm9tOiBUaW0gT3JsaW5nIDx0aW0ub3JsaW5nQGtvbnN1bGtvLmNvbT4KIERhdGU6IEZyaSwgNCBE
+ZWMgMjAyNiAxMzo1ODoyMiArMDAwMAogU3ViamVjdDogW1BBVENIXSBweXByb2plY3QudG9tbDog
+YWxsb3cgYnVpbGRpbmcgd2l0aCBmbGl0X2NvcmUgNApkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVz
+LWRldnRvb2xzL3B5dGhvbi9weXRob24zLWRvY3V0aWxzXzAuMjMuMS5iYiBiL21ldGEvcmVjaXBl
+cy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1kb2N1dGlsc18wLjIzLjIuYmIKc2ltaWxhcml0eSBp
+bmRleCA4NiUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24z
+LWRvY3V0aWxzXzAuMjMuMS5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhv
+bi9weXRob24zLWRvY3V0aWxzXzAuMjMuMi5iYgppbmRleCAwNjc4ZGJmNjE3Li44MzhmNjJiMzQ0
+IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtZG9jdXRp
+bHNfMC4yMy4xLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1k
+b2N1dGlsc18wLjIzLjIuYmIKQEAgLTUsNyArNSw3IEBAIExJQ0VOU0UgPSAiQlNELTItQ2xhdXNl
+IEFORCBDQzAtMS4wIEFORCBHUEwtMy4wLW9ubHkiCiBMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6
+Ly9DT1BZSU5HLnJzdDttZDU9Y2U0NjdiMDRiMzVjN2FjMzQyOWI2OTA4ZmM4YjMxOGUiCiAKIFNS
+Q19VUkkgKz0gImZpbGU6Ly8wMDAxLXB5cHJvamVjdC50b21sLWFsbG93LWJ1aWxkaW5nLXdpdGgt
+ZmxpdF9jb3JlLTQucGF0Y2giCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiOGE4M2FjODgxMGU0MTIy
+OGI2ZjIwZTk2YTE4M2FiZDI0NjBhMTc1N2Y3OGUyNjAzZTNkNGIzMWZlN2QyOTYyMiIKK1NSQ19V
+Uklbc2hhMjU2c3VtXSA9ICJmZWM5ZTBjNzgzZGRmNjNkZDQ3NzI3OTI0ZTI4MzgyZjViYTJjZWFl
+MDg5ZWI2OGYxNTA3ODFjZDhjNGE4YmVlIgogCiBpbmhlcml0IHB5cGkgcHl0aG9uX2ZsaXRfY29y
+ZQogCi0tIAoyLjQ3LjEKCg==
+
+--===============2934660197306914331==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/flex/flex-dbg: FILELIST: added "/usr/lib/flex/ptest/.debug/yyinput_eof_r /usr/lib/flex/ptest/.debug/restart_null_c99 /usr/lib/flex/ptest/.debug/cxx_yyinput_eof /usr/lib/flex/ptest/.debug/noyypanic /usr/lib/flex/ptest/.debug/yyinput_eof_c99 /usr/lib/flex/ptest/.debug/noyypanic_reentrant /usr/lib/flex/ptest/.debug/restart_null_r /usr/lib/flex/ptest/.debug/noyypanic_cxx /usr/lib/flex/ptest/.debug/restart_null /usr/lib/flex/ptest/.debug/yyinput_eof /usr/lib/flex/ptest/.debug/bufsize_const_c99"
-packages/x86-64-v3-poky-linux/flex/flex-dbg: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-dbg: PKGSIZE changed from 15337008 to 16153032 (+5%)
-packages/x86-64-v3-poky-linux/flex/flex-dbg: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-dev: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-dev: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-doc: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-doc: PKGSIZE changed from 506931 to 511756 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-doc: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-libfl: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-libfl: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-bg: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-bg: PKGSIZE changed from 27092 to 27239 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-bg: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-ca: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-ca: PKGSIZE changed from 19323 to 19431 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-ca: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-da: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-da: PKGSIZE changed from 18183 to 18287 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-da: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-de: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-de: PKGSIZE changed from 19176 to 19282 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-de: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-en+boldquot: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-en+boldquot: PKGSIZE changed from 19079 to 19257 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-en+boldquot: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-en+quot: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-en+quot: PKGSIZE changed from 18915 to 19085 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-en+quot: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-eo: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-eo: PKGSIZE changed from 18025 to 18127 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-eo: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-es: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-es: PKGSIZE changed from 19270 to 19375 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-es: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-fi: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-fi: PKGSIZE changed from 18997 to 19097 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-fi: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-fr: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-fr: PKGSIZE changed from 21339 to 21449 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-fr: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-ga: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-ga: PKGSIZE changed from 19179 to 19278 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-ga: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-hr: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-hr: PKGSIZE changed from 18516 to 18619 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-hr: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-ka: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-ka: PKGSIZE changed from 5040 to 5225 (+4%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-ka: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-ko: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-ko: PKGSIZE changed from 19484 to 19584 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-ko: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-lv: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-lv: PKGSIZE changed from 20131 to 20230 (+0%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-lv: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-nl: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-nl: PKGSIZE changed from 19979 to 20082 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-nl: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-pl: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-pl: PKGSIZE changed from 20265 to 20373 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-pl: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-pt-br: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-pt-br: PKGSIZE changed from 20368 to 20472 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-pt-br: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-pt: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-pt: PKGSIZE changed from 20068 to 20174 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-pt: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-ro: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-ro: PKGSIZE changed from 21269 to 21383 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-ro: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-ru: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-ru: PKGSIZE changed from 24488 to 24624 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-ru: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-sr: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-sr: PKGSIZE changed from 22953 to 23083 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-sr: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-sv: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-sv: PKGSIZE changed from 19766 to 19872 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-sv: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-tr: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-tr: PKGSIZE changed from 18677 to 18783 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-tr: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-uk: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-uk: PKGSIZE changed from 26195 to 26325 (+0%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-uk: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-vi: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-vi: PKGSIZE changed from 19978 to 20089 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-vi: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-zh-cn: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-zh-cn: PKGSIZE changed from 17348 to 17441 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-zh-cn: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-locale-zh-tw: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-locale-zh-tw: PKGSIZE changed from 17503 to 17596 (+1%)
-packages/x86-64-v3-poky-linux/flex/flex-locale-zh-tw: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-ptest: FILELIST: added "/usr/lib/flex/ptest/yyinput_eof.o /usr/lib/flex/ptest/yyinput_eof.l /usr/lib/flex/ptest/cxx_yyinput_eof /usr/lib/flex/ptest/option_value.ov /usr/lib/flex/ptest/noyypanic_cxx.cc /usr/lib/flex/ptest/yywrap_declaration.ywd /usr/lib/flex/ptest/yyinput_eof.c /usr/lib/flex/ptest/cxx_yyinput_eof.ll /usr/lib/flex/ptest/noyypanic_cxx /usr/lib/flex/ptest/bufsize_const_c99.c /usr/lib/flex/ptest/bufsize_const_c99.l /usr/lib/flex/ptest/bufsize_const_c99.o /usr/lib/flex/ptest/yyinput_eof_r /usr/lib/flex/ptest/restart_null_c99 /usr/lib/flex/ptest/cxx_yyinput_eof.o /usr/lib/flex/ptest/noyypanic.o /usr/lib/flex/ptest/noyypanic.l /usr/lib/flex/ptest/yyinput_eof_c99.c /usr/lib/flex/ptest/yyinput_eof_c99.l /usr/lib/flex/ptest/yyinput_eof_c99.o /usr/lib/flex/ptest/restart_null /usr/lib/flex/ptest/noyypanic.c /usr/lib/flex/ptest/noyypanic_cxx.ll /usr/lib/flex/ptest/restart_null_r.o /usr/lib/flex/ptest/restart_null_r.l /usr/lib/flex/ptest/yyin
- put_eof_c99 /usr/lib/flex/ptest/noyypanic /usr/lib/flex/ptest/noyypanic_reentrant /usr/lib/flex/ptest/restart_null_r.c /usr/lib/flex/ptest/restart_null_c99.c /usr/lib/flex/ptest/bufsize_const_c99 /usr/lib/flex/ptest/noyypanic_reentrant.l /usr/lib/flex/ptest/yyinput_eof_r.c /usr/lib/flex/ptest/noyypanic_reentrant.o /usr/lib/flex/ptest/yyinput_eof_r.l /usr/lib/flex/ptest/yyinput_eof_r.o /usr/lib/flex/ptest/noyypanic_reentrant.c /usr/lib/flex/ptest/restart_null_c99.o /usr/lib/flex/ptest/cxx_yyinput_eof.cc /usr/lib/flex/ptest/noyypanic_cxx.o /usr/lib/flex/ptest/yyinput_eof /usr/lib/flex/ptest/restart_null_c99.l /usr/lib/flex/ptest/restart_null.o /usr/lib/flex/ptest/line_filename.lf /usr/lib/flex/ptest/restart_null.l /usr/lib/flex/ptest/restart_null.c /usr/lib/flex/ptest/restart_null_r"
-packages/x86-64-v3-poky-linux/flex/flex-ptest: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-ptest: PKGSIZE changed from 47788806 to 50269737 (+5%)
-packages/x86-64-v3-poky-linux/flex/flex-ptest: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-src: FILELIST: directory renamed /usr/src/debug/flex/2.7.18/src -> /usr/src/debug/flex/2.7.23/src, removed "/usr/src/debug/flex/2.7.18/tests/top_main.c /usr/src/debug/flex/2.7.18/tests/yymorearraybol_r.c /usr/src/debug/flex/2.7.18/tests/debug_c99.c /usr/src/debug/flex/2.7.18/tests/input_yyless.c /usr/src/debug/flex/2.7.18/tests/quoteincomment_nr.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_main.c /usr/src/debug/flex/2.7.18/tests/bison_yylval_main.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_1.h /usr/src/debug/flex/2.7.18/tests/array_nr.c /usr/src/debug/flex/2.7.18/tests/yyless_r.c /usr/src/debug/flex/2.7.18/tests/yymore_r.c /usr/src/debug/flex/2.7.18/tests/fixedtrailing_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_c99.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_1.c /usr/src/debug/flex/2.7.18/tests/yymorearraybol_nr.c /usr/src/debug/flex/2.7.18/tests/yylessbol0_nr.c /usr/src/debug/flex/2.7.18/tests/user_yy_functions.c 
- /usr/src/debug/flex/2.7.18/tests/yymorearrayless_r.c /usr/src/debug/flex/2.7.18/tests/preposix_nr.c /usr/src/debug/flex/2.7.18/tests/long_call_c99.c /usr/src/debug/flex/2.7.18/tests/ccl_nr.c /usr/src/debug/flex/2.7.18/tests/tables_bad.h /usr/src/debug/flex/2.7.18/tests/yyextra_nr.c /usr/src/debug/flex/2.7.18/tests/yylessbol_c99.c /usr/src/debug/flex/2.7.18/tests/yyunput_nr.c /usr/src/debug/flex/2.7.18/tests/flexname_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Ce.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cf.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cm.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Ca.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Ce.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cf.opt.c /usr/src/debug/flex/2.7.18/tests/lexcompat_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cm.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Ca.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Ce.
- ser.c /usr/src/debug/flex/2.7.18/tests/debug_nr.c /usr/src/debug/flex/2.7.18/tests/lineno_r.c /usr/src/debug/flex/2.7.18/tests/prefix_c99.c /usr/src/debug/flex/2.7.18/tests/cxx_yydecl_yyclass.cc /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Caef.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Caem.opt.c /usr/src/debug/flex/2.7.18/tests/debug_r.c /usr/src/debug/flex/2.7.18/tests/preposix_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Caef.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Caem.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Caef.ver.c /usr/src/debug/flex/2.7.18/tests/start_stack_underflow_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Caem.ver.c /usr/src/debug/flex/2.7.18/tests/cxx_multiple_scanners_main.cc /usr/src/debug/flex/2.7.18/tests/noyyread_cxx.cc /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cf.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cm.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Ca.ver.c /us
- r/src/debug/flex/2.7.18/tests/unput_input.c /usr/src/debug/flex/2.7.18/tests/cxx_basic.cc /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_1.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_2.c /usr/src/debug/flex/2.7.18/tests/echo_override_r.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_1.h /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_2.h /usr/src/debug/flex/2.7.18/tests/yymorearray_nr.c /usr/src/debug/flex/2.7.18/tests/include_by_buffer.direct.c /usr/src/debug/flex/2.7.18/tests/tables_fload_bad.c /usr/src/debug/flex/2.7.18/tests/bol_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cam.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cem.opt.c /usr/src/debug/flex/2.7.18/tests/header_nr_main.c /usr/src/debug/flex/2.7.18/tests/header_r_main.c /usr/src/debug/flex/2.7.18/tests/bison_nr_parser.h /usr/src/debug/flex/2.7.18/tests/defaultrule_c99.c /usr/src/debug/flex/2.7.18/tests/line_directives.c /usr/src/debug/flex/2.7.18/tests/cxx_legacy_member
- s.cc /usr/src/debug/flex/2.7.18/tests/bison_nr_parser.c /usr/src/debug/flex/2.7.18/tests/bison_nr_parser.y /usr/src/debug/flex/2.7.18/tests/string_c99.c /usr/src/debug/flex/2.7.18/tests/yywrap_r.i3.c /usr/src/debug/flex/2.7.18/tests/yytext_input_c99.c /usr/src/debug/flex/2.7.18/tests/at_bol_member.c /usr/src/debug/flex/2.7.18/tests/declared_yyinput_r.c /usr/src/debug/flex/2.7.18/tests/array_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_nr.c /usr/src/debug/flex/2.7.18/tests/noyyread_r.c /usr/src/debug/flex/2.7.18/tests/yylessbol0_r.c /usr/src/debug/flex/2.7.18/tests/cxx_reject.cc /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_2.h /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_2.c /usr/src/debug/flex/2.7.18/tests/scan_length.h /usr/src/debug/flex/2.7.18/tests/vartrailing_nr.c /usr/src/debug/flex/2.7.18/tests/prefix_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Ca.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Ce.ser.c /usr/src/debug/flex/2.7.18/tests/t
- ableopts_ser_c99-Cf.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cm.ser.c /usr/src/debug/flex/2.7.18/tests/flex_debug_nr_scanner.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Ca.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Ce.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cf.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cm.ver.c /usr/src/debug/flex/2.7.18/tests/legacy_defines_nr.c /usr/src/debug/flex/2.7.18/tests/yymorearrayrefill_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-CaexF.ser.c /usr/src/debug/flex/2.7.18/tests/cxx_nodefault.cc /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Ca.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Ce.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cf.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cm.opt.c /usr/src/debug/flex/2.7.18/tests/yymorearrayrefill_r.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitchafter_c99.c /usr/src/debug/flex/2.7.18/tests/mu
- ltiple_scanners_nr_main.c /usr/src/debug/flex/2.7.18/tests/yyinput_buffer.c /usr/src/debug/flex/2.7.18/tests/yymoreunput_c99.c /usr/src/debug/flex/2.7.18/tests/quotes.c /usr/src/debug/flex/2.7.18/tests/cxx_restart.cc /usr/src/debug/flex/2.7.18/tests/basic_nr.c /usr/src/debug/flex/2.7.18/tests/reject_r.c /usr/src/debug/flex/2.7.18/tests/yyterminate_cxx.cc /usr/src/debug/flex/2.7.18/tests/yylessbol0_c99.c /usr/src/debug/flex/2.7.18/tests/fixedtrailing_r.c /usr/src/debug/flex/2.7.18/tests/extended_r.c /usr/src/debug/flex/2.7.18/tests/flex_debug_prefix_nr_scanner.c /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_flex_first.cc /usr/src/debug/flex/2.7.18/tests/yymorearraybol_c99.c /usr/src/debug/flex/2.7.18/tests/yyless_nr.c /usr/src/debug/flex/2.7.18/tests/yymore_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-CaexF.ser.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitch_c99.c /usr/src/debug/flex/2.7.18/tests/ccl_r.c /usr/src/debug/flex/2.7.18/tests/yytext_input.c /usr/src/de
- bug/flex/2.7.18/tests/flex_debug_prefix_nr_main.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cf.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cm.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Ca.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Ce.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cf.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cm.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Ca.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Ce.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cf.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Ca.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cm.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Ce.opt.c /usr/src/debug/flex/2.7.18/tests/bison_nr_scanner.h /usr/src/debug/flex/2.7.18/tests/bison_nr_scanner.c /usr/src/debug/flex/2.7.18/tests/posix_c99.c /usr/src/debug/flex/2.7.18/tests/bison_nr_main.c /usr/src/debug/flex/2.7.18/tests/tables_verify_bad.c 
- /usr/src/debug/flex/2.7.18/tests/cxx_buffer_stack.cc /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_c.cc /usr/src/debug/flex/2.7.18/tests/yyless_c99.c /usr/src/debug/flex/2.7.18/tests/yymore_c99.c /usr/src/debug/flex/2.7.18/tests/top.c /usr/src/debug/flex/2.7.18/tests/top.h /usr/src/debug/flex/2.7.18/tests/ccl_c99.c /usr/src/debug/flex/2.7.18/tests/quoteincomment_c99.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitchafter_nr.c /usr/src/debug/flex/2.7.18/tests/buffer_typedef_legacy.c /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_c.h /usr/src/debug/flex/2.7.18/tests/flexname_c99.c /usr/src/debug/flex/2.7.18/tests/reject_nr.c /usr/src/debug/flex/2.7.18/tests/at_bol_fast.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitchafter_r.c /usr/src/debug/flex/2.7.18/tests/yymorearrayless_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Caef.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Caem.ver.c /usr/src/debug/flex/2.7.18/tests/vartrailing_c99.c /usr/src/debug/fl
- ex/2.7.18/tests/no_backing_up.c /usr/src/debug/flex/2.7.18/tests/cxx_yyunput_member.cc /usr/src/debug/flex/2.7.18/tests/batch_nul.c /usr/src/debug/flex/2.7.18/tests/tableopts_r.c /usr/src/debug/flex/2.7.18/tests/yyextra_c99.c /usr/src/debug/flex/2.7.18/tests/yyunput_c99.c /usr/src/debug/flex/2.7.18/tests/flex_debug_nr_main.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-CaexF.opt.c /usr/src/debug/flex/2.7.18/tests/yymorearrayless_c99.c /usr/src/debug/flex/2.7.18/tests/lineno_generated.l /usr/src/debug/flex/2.7.18/tests/preposix_c99.c /usr/src/debug/flex/2.7.18/tests/lineno_generated.c /usr/src/debug/flex/2.7.18/tests/yymoreunput_nr.c /usr/src/debug/flex/2.7.18/tests/array_c99.c /usr/src/debug/flex/2.7.18/tests/vartrailing_r.c /usr/src/debug/flex/2.7.18/tests/rescan_r.direct.c /usr/src/debug/flex/2.7.18/tests/fatal_error_name.c /usr/src/debug/flex/2.7.18/tests/posix_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-CaexF.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-
- CaexF.ver.c /usr/src/debug/flex/2.7.18/tests/include_by_reentrant.direct.c /usr/src/debug/flex/2.7.18/tests/prefix_r.c /usr/src/debug/flex/2.7.18/tests/lineno_c99.c /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_cpp.cc /usr/src/debug/flex/2.7.18/tests/cxx_multiple_scanners_1.cc /usr/src/debug/flex/2.7.18/tests/buf_size_section1.c /usr/src/debug/flex/2.7.18/tests/cxx_multiple_scanners_2.cc /usr/src/debug/flex/2.7.18/tests/posix_r.c /usr/src/debug/flex/2.7.18/tests/pthread.c /usr/src/debug/flex/2.7.18/tests/yymoreunput_r.c /usr/src/debug/flex/2.7.18/tests/header_nr_scanner.h /usr/src/debug/flex/2.7.18/tests/header_nr_scanner.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-CxF.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cae.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cam.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cem.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-CxF.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cae
- .ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cam.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cem.ser.c /usr/src/debug/flex/2.7.18/tests/string_nr.c /usr/src/debug/flex/2.7.18/tests/cxx_yy_input.cc /usr/src/debug/flex/2.7.18/tests/batch_nul_c99.c /usr/src/debug/flex/2.7.18/tests/declared_yyinput.c /usr/src/debug/flex/2.7.18/tests/declared_yyunput.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-CxF.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cae.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cam.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cem.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-CxF.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cae.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cam.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cem.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-CxF.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cae.opt.c /usr/src/debug/flex/2.7.18/test
- s/large_tables.c /usr/src/debug/flex/2.7.18/tests/defaultrule_nr.c /usr/src/debug/flex/2.7.18/tests/scan_length_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-CaexF.opt.c /usr/src/debug/flex/2.7.18/tests/header_r_scanner.h /usr/src/debug/flex/2.7.18/tests/header_r_scanner.c /usr/src/debug/flex/2.7.18/tests/basic_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Caef.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Caem.opt.c /usr/src/debug/flex/2.7.18/tests/yymorearray_c99.c /usr/src/debug/flex/2.7.18/tests/legacy_hooks.c /usr/src/debug/flex/2.7.18/tests/no_input_unput_r.c /usr/src/debug/flex/2.7.18/tests/string_r.c /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_main.cc /usr/src/debug/flex/2.7.18/tests/extended_nr.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_parser.c /usr/src/debug/flex/2.7.18/tests/bison_yylval_parser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-CaexF.ver.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_parser.h /usr/src/debug
- /flex/2.7.18/tests/bison_yylval_parser.h /usr/src/debug/flex/2.7.18/tests/mem_c99.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_scanner.c /usr/src/debug/flex/2.7.18/tests/bison_yylval_scanner.c /usr/src/debug/flex/2.7.18/tests/scan_length.direct.c /usr/src/debug/flex/2.7.18/tests/noyyread.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_scanner.h /usr/src/debug/flex/2.7.18/tests/bison_yylval_parser.y /usr/src/debug/flex/2.7.18/tests/bison_yylval_scanner.h /usr/src/debug/flex/2.7.18/tests/bison_yylloc_parser.y /usr/src/debug/flex/2.7.18/tests/fixedtrailing_c99.c /usr/src/debug/flex/2.7.18/tests/extended_c99.c /usr/src/debug/flex/2.7.18/tests/yylessbol_nr.c /usr/src/debug/flex/2.7.18/tests/alloc_extra_r.c /usr/src/debug/flex/2.7.18/tests/lineno_nr.c /usr/src/debug/flex/2.7.18/tests/cxx_yywrap.cc /usr/src/debug/flex/2.7.18/tests/defaultrule_r.c /usr/src/debug/flex/2.7.18/tests/rescan_nr.direct.c /usr/src/debug/flex/2.7.18/tests/fast_nul_tables.c /usr/src/debug/flex/2.7.18/tests/quotei
- ncomment_r.c /usr/src/debug/flex/2.7.18/tests/state_buf_push.direct.c /usr/src/debug/flex/2.7.18/tests/mem_r.c /usr/src/debug/flex/2.7.18/tests/yyinput_buffer_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cae.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cam.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cem.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-CxF.opt.c /usr/src/debug/flex/2.7.18/tests/full_8bit.c /usr/src/debug/flex/2.7.18/tests/mem_nr.c /usr/src/debug/flex/2.7.18/tests/yymorearrayrefill_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-CaexF.opt.c /usr/src/debug/flex/2.7.18/tests/alloc_extra_c99.c /usr/src/debug/flex/2.7.18/tests/bol_r.c /usr/src/debug/flex/2.7.18/tests/yylessbol_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Caef.ser.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_main.c /usr/src/debug/flex/2.7.18/tests/posixlycorrect_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Caem.ser.c /usr/src/
- debug/flex/2.7.18/tests/tableopts_ver_nr-Caef.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Caem.ver.c /usr/src/debug/flex/2.7.18/tests/yymorearray_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-CaexF.ver.c /usr/src/debug/flex/2.7.18/tests/yyunput_r.c /usr/src/debug/flex/2.7.18/tests/reject_c99.c /usr/src/debug/flex/2.7.18/tests/user_input_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Caef.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Caem.opt.c /usr/src/debug/flex/2.7.18/tests/basic_r.c /usr/src/debug/flex/2.7.18/tests/bol_c99.c /usr/src/debug/flex/2.7.18/tests/yy_break.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cae.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cam.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cem.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-CxF.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cae.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cam.ser.c /usr/src/debug/flex/2
- .7.18/tests/tableopts_ser_nr-Cem.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-CxF.ser.c /usr/src/debug/flex/2.7.18/tests/cxx_buffer_typedef_legacy.cc /usr/src/debug/flex/2.7.18/tests/start_stack_underflow.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cae.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cam.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cem.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-CxF.opt.c /usr/src/debug/flex/2.7.18/tests/yyterminate.c /usr/src/debug/flex/2.7.18/tests/eof_continued.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Caef.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Caem.ser.c /usr/src/debug/flex/2.7.18/tests/fast_nul.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitch_r.c /usr/src/debug/flex/2.7.18/tests/flexname_nr.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitch_nr.c /usr/src/debug/flex/2.7.18/tests/input_yyless_c99.c /usr/src/debug/flex/2.7.18/tests/include_by_push.direct.c", added
-  "/usr/src/debug/flex/2.7.23/tests/posixlycorrect_nr.c /usr/src/debug/flex/2.7.23/tests/mem_nr.c /usr/src/debug/flex/2.7.23/tests/multiple_scanners_nr_2.h /usr/src/debug/flex/2.7.23/tests/multiple_scanners_nr_1.h /usr/src/debug/flex/2.7.23/tests/multiple_scanners_nr_1.c /usr/src/debug/flex/2.7.23/tests/multiple_scanners_nr_2.c /usr/src/debug/flex/2.7.23/tests/restart_null_c99.c /usr/src/debug/flex/2.7.23/tests/array_nr.c /usr/src/debug/flex/2.7.23/tests/yyless_r.c /usr/src/debug/flex/2.7.23/tests/yymore_r.c /usr/src/debug/flex/2.7.23/tests/yymorearrayswitchafter_nr.c /usr/src/debug/flex/2.7.23/tests/scan_length.h /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-Caem.opt.c /usr/src/debug/flex/2.7.23/tests/user_yy_functions.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-Caef.opt.c /usr/src/debug/flex/2.7.23/tests/yymorearrayrefill_r.c /usr/src/debug/flex/2.7.23/tests/include_by_push.direct.c /usr/src/debug/flex/2.7.23/tests/buf_size_section1.c /usr/src/debug/flex/2.7.23/tests/at
- _bol_fast.c /usr/src/debug/flex/2.7.23/tests/cxx_multiple_scanners_1.cc /usr/src/debug/flex/2.7.23/tests/cxx_multiple_scanners_2.cc /usr/src/debug/flex/2.7.23/tests/lineno_nr.c /usr/src/debug/flex/2.7.23/tests/yyless_c99.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Caef.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Caem.ser.c /usr/src/debug/flex/2.7.23/tests/rescan_nr.direct.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Caef.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Caem.ver.c /usr/src/debug/flex/2.7.23/tests/yymore_c99.c /usr/src/debug/flex/2.7.23/tests/header_r_main.c /usr/src/debug/flex/2.7.23/tests/debug_r.c /usr/src/debug/flex/2.7.23/tests/cxx_yyunput_member.cc /usr/src/debug/flex/2.7.23/tests/restart_null.c /usr/src/debug/flex/2.7.23/tests/unput_input.c /usr/src/debug/flex/2.7.23/tests/flex_debug_nr_scanner.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-CaexF.ver.c /usr/src/debug/flex/2.7.23/tests/restart_null_r.c /usr/src/debug/flex/2
- .7.23/tests/fixedtrailing_c99.c /usr/src/debug/flex/2.7.23/tests/declared_yyinput.c /usr/src/debug/flex/2.7.23/tests/declared_yyunput.c /usr/src/debug/flex/2.7.23/tests/yymorearrayswitchafter_r.c /usr/src/debug/flex/2.7.23/tests/debug_nr.c /usr/src/debug/flex/2.7.23/tests/lineno_r.c /usr/src/debug/flex/2.7.23/tests/yyterminate_cxx.cc /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Cam.ser.c /usr/src/debug/flex/2.7.23/tests/input_yyless_c99.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-Cem.ver.c /usr/src/debug/flex/2.7.23/tests/no_input_unput_r.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-CxF.ver.c /usr/src/debug/flex/2.7.23/tests/basic_c99.c /usr/src/debug/flex/2.7.23/tests/cxx_basic.cc /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-CxF.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Cae.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Cam.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Cem.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_
- nr-CxF.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Cae.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Cam.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Cem.ser.c /usr/src/debug/flex/2.7.23/tests/cxx_c_buffer_state_c.cc /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-Cae.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Ca.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Ce.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Cf.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Cm.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-Cam.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-Cem.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-CxF.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-CaexF.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-Ca.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-Ce.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-Cf.ser.c /usr/src/debug/flex/2.7.23
- /tests/tableopts_ser_c99-Cm.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Ca.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Ce.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Cf.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Cm.ver.c /usr/src/debug/flex/2.7.23/tests/yymoreunput_c99.c /usr/src/debug/flex/2.7.23/tests/fast_nul_tables.c /usr/src/debug/flex/2.7.23/tests/include_by_buffer.direct.c /usr/src/debug/flex/2.7.23/tests/buffer_typedef_legacy.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-CaexF.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-CaexF.ver.c /usr/src/debug/flex/2.7.23/tests/yylessbol_c99.c /usr/src/debug/flex/2.7.23/tests/lineno_c99.c /usr/src/debug/flex/2.7.23/tests/multiple_scanners_r_2.h /usr/src/debug/flex/2.7.23/tests/mem_c99.c /usr/src/debug/flex/2.7.23/tests/yymorearray_nr.c /usr/src/debug/flex/2.7.23/tests/multiple_scanners_r_2.c /usr/src/debug/flex/2.7.23/tests/yyunput_c99.c /usr/src/debug/flex/2.7.23/tests/
- yyextra_c99.c /usr/src/debug/flex/2.7.23/tests/ccl_nr.c /usr/src/debug/flex/2.7.23/tests/tableopts_r.c /usr/src/debug/flex/2.7.23/tests/echo_override_r.c /usr/src/debug/flex/2.7.23/tests/bison_yylloc_scanner.c /usr/src/debug/flex/2.7.23/tests/bison_yylval_scanner.c /usr/src/debug/flex/2.7.23/tests/bison_yylloc_scanner.h /usr/src/debug/flex/2.7.23/tests/bison_yylval_scanner.h /usr/src/debug/flex/2.7.23/tests/declared_yyinput_r.c /usr/src/debug/flex/2.7.23/tests/yymorearray_c99.c /usr/src/debug/flex/2.7.23/tests/fixedtrailing_r.c /usr/src/debug/flex/2.7.23/tests/cxx_yy_input.cc /usr/src/debug/flex/2.7.23/tests/yymorearrayrefill_c99.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-CaexF.ser.c /usr/src/debug/flex/2.7.23/tests/fixedtrailing_nr.c /usr/src/debug/flex/2.7.23/tests/noyyread_r.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-Ca.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-Ce.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-Cf.opt.c /usr/src/debug/flex
- /2.7.23/tests/tableopts_opt_nr-Cm.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Ca.ser.c /usr/src/debug/flex/2.7.23/tests/cxx_restart.cc /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Ce.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Cf.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-Cm.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Ca.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Cem.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-CxF.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-Cae.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-Cam.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-CxF.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Cae.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Cam.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Cem.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-CxF.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Cae.ser.c /usr/src/debug/flex/2.7.
- 23/tests/tableopts_ser_c99-Cae.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-Cam.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-Cem.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-CxF.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Cae.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Cam.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Cem.ver.c /usr/src/debug/flex/2.7.23/tests/yylessbol0_nr.c /usr/src/debug/flex/2.7.23/tests/bison_nr_main.c /usr/src/debug/flex/2.7.23/tests/cxx_yywrap.cc /usr/src/debug/flex/2.7.23/tests/noyypanic_reentrant.c /usr/src/debug/flex/2.7.23/tests/yymorearrayswitch_r.c /usr/src/debug/flex/2.7.23/tests/yyterminate.c /usr/src/debug/flex/2.7.23/tests/yywrap_r.i3.c /usr/src/debug/flex/2.7.23/tests/flex_debug_nr_main.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_nr-CaexF.ser.c /usr/src/debug/flex/2.7.23/tests/cxx_nodefault.cc /usr/src/debug/flex/2.7.23/tests/legacy_defines_nr.c /usr/src/debug/flex/2.7.23
- /tests/noyypanic.c /usr/src/debug/flex/2.7.23/tests/basic_nr.c /usr/src/debug/flex/2.7.23/tests/reject_r.c /usr/src/debug/flex/2.7.23/tests/no_backing_up.c /usr/src/debug/flex/2.7.23/tests/large_tables.c /usr/src/debug/flex/2.7.23/tests/extended_r.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-CaexF.opt.c /usr/src/debug/flex/2.7.23/tests/debug_c99.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-Ca.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-Cf.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Ca.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Ce.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Cf.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Cm.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Ca.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Ce.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Cf.ser.c /usr/src/debug/flex/2.7.23/tests/yylessbol_r.c /usr/src/debug/flex/2.7.23/tests/yyunput_nr.c /usr/src/debug/flex/2.7.
- 23/tests/yyextra_nr.c /usr/src/debug/flex/2.7.23/tests/preposix_r.c /usr/src/debug/flex/2.7.23/tests/yymorearraybol_nr.c /usr/src/debug/flex/2.7.23/tests/yymorearrayless_nr.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Caef.opt.c /usr/src/debug/flex/2.7.23/tests/reject_c99.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Caem.opt.c /usr/src/debug/flex/2.7.23/tests/noyypanic_cxx.cc /usr/src/debug/flex/2.7.23/tests/quotes.c /usr/src/debug/flex/2.7.23/tests/legacy_hooks.c /usr/src/debug/flex/2.7.23/tests/yymorearraybol_c99.c /usr/src/debug/flex/2.7.23/tests/mem_r.c /usr/src/debug/flex/2.7.23/tests/yyinput_buffer.c /usr/src/debug/flex/2.7.23/tests/user_input_r.c /usr/src/debug/flex/2.7.23/tests/at_bol_member.c /usr/src/debug/flex/2.7.23/tests/cxx_buffer_typedef_legacy.cc /usr/src/debug/flex/2.7.23/tests/start_stack_underflow_c99.c /usr/src/debug/flex/2.7.23/tests/include_by_reentrant.direct.c /usr/src/debug/flex/2.7.23/tests/yymorearrayswitch_nr.c /usr/src/debug/flex/2.7.23/t
- ests/yyinput_eof_r.c /usr/src/debug/flex/2.7.23/tests/yytext_input.c /usr/src/debug/flex/2.7.23/tests/bison_nr_parser.y /usr/src/debug/flex/2.7.23/tests/yymorearrayswitchafter_c99.c /usr/src/debug/flex/2.7.23/tests/bison_nr_parser.c /usr/src/debug/flex/2.7.23/tests/defaultrule_c99.c /usr/src/debug/flex/2.7.23/tests/line_directives.c /usr/src/debug/flex/2.7.23/tests/yymorearrayswitch_c99.c /usr/src/debug/flex/2.7.23/tests/bison_nr_parser.h /usr/src/debug/flex/2.7.23/tests/yyunput_r.c /usr/src/debug/flex/2.7.23/tests/cxx_yyinput_eof.cc /usr/src/debug/flex/2.7.23/tests/top.h /usr/src/debug/flex/2.7.23/tests/top.c /usr/src/debug/flex/2.7.23/tests/defaultrule_r.c /usr/src/debug/flex/2.7.23/tests/flexname_r.c /usr/src/debug/flex/2.7.23/tests/cxx_c_buffer_state_cpp.cc /usr/src/debug/flex/2.7.23/tests/array_c99.c /usr/src/debug/flex/2.7.23/tests/flexname_nr.c /usr/src/debug/flex/2.7.23/tests/yymoreunput_r.c /usr/src/debug/flex/2.7.23/tests/yymoreunput_nr.c /usr/src/debug/flex/2.7.23/tests/t
- ableopts_ver_r-Ce.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-Cm.ver.c /usr/src/debug/flex/2.7.23/tests/prefix_nr.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Ce.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Cf.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_nr-Cm.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Cm.ser.c /usr/src/debug/flex/2.7.23/tests/bison_yylloc_main.c /usr/src/debug/flex/2.7.23/tests/bison_yylval_main.c /usr/src/debug/flex/2.7.23/tests/noyyread_cxx.cc /usr/src/debug/flex/2.7.23/tests/fast_nul.c /usr/src/debug/flex/2.7.23/tests/state_buf_push.direct.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-CxF.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Cae.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Cam.opt.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_c99-Cem.opt.c /usr/src/debug/flex/2.7.23/tests/posix_r.c /usr/src/debug/flex/2.7.23/tests/pthread.c /usr/src/debug/flex/2.7.23/tests/lexcompat_nr.c /
- usr/src/debug/flex/2.7.23/tests/alloc_extra_c99.c /usr/src/debug/flex/2.7.23/tests/quoteincomment_nr.c /usr/src/debug/flex/2.7.23/tests/fatal_error_name.c /usr/src/debug/flex/2.7.23/tests/bison_yylloc_parser.y /usr/src/debug/flex/2.7.23/tests/bison_yylval_parser.y /usr/src/debug/flex/2.7.23/tests/preposix_nr.c /usr/src/debug/flex/2.7.23/tests/yyinput_eof.c /usr/src/debug/flex/2.7.23/tests/bison_yylloc_parser.c /usr/src/debug/flex/2.7.23/tests/bison_yylval_parser.c /usr/src/debug/flex/2.7.23/tests/bison_yylloc_parser.h /usr/src/debug/flex/2.7.23/tests/bison_yylval_parser.h /usr/src/debug/flex/2.7.23/tests/yy_break.c /usr/src/debug/flex/2.7.23/tests/vartrailing_nr.c /usr/src/debug/flex/2.7.23/tests/bison_nr_scanner.h /usr/src/debug/flex/2.7.23/tests/posix_nr.c /usr/src/debug/flex/2.7.23/tests/prefix_r.c /usr/src/debug/flex/2.7.23/tests/vartrailing_r.c /usr/src/debug/flex/2.7.23/tests/bison_nr_scanner.c /usr/src/debug/flex/2.7.23/tests/preposix_c99.c /usr/src/debug/flex/2.7.23/tests/fl
- exname_c99.c /usr/src/debug/flex/2.7.23/tests/rescan_r.direct.c /usr/src/debug/flex/2.7.23/tests/ccl_r.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-Caef.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_c99-Caem.ser.c /usr/src/debug/flex/2.7.23/tests/yylessbol_nr.c /usr/src/debug/flex/2.7.23/tests/lineno_generated.l /usr/src/debug/flex/2.7.23/tests/lineno_generated.c /usr/src/debug/flex/2.7.23/tests/tableopts_nr.c /usr/src/debug/flex/2.7.23/tests/yymorearrayrefill_nr.c /usr/src/debug/flex/2.7.23/tests/extended_c99.c /usr/src/debug/flex/2.7.23/tests/quoteincomment_c99.c /usr/src/debug/flex/2.7.23/tests/header_nr_main.c /usr/src/debug/flex/2.7.23/tests/yymore_nr.c /usr/src/debug/flex/2.7.23/tests/yyless_nr.c /usr/src/debug/flex/2.7.23/tests/multiple_scanners_r_1.h /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Caef.opt.c /usr/src/debug/flex/2.7.23/tests/multiple_scanners_r_1.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_r-Caem.opt.c /usr/src/debug/flex/2.7.23/tests/tab
- leopts_ver_c99-CaexF.ver.c /usr/src/debug/flex/2.7.23/tests/prefix_c99.c /usr/src/debug/flex/2.7.23/tests/cxx_yydecl_yyclass.cc /usr/src/debug/flex/2.7.23/tests/array_r.c /usr/src/debug/flex/2.7.23/tests/bufsize_const_c99.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-Caem.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Caef.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ser_r-Caem.ser.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_r-Caef.ver.c /usr/src/debug/flex/2.7.23/tests/cxx_c_buffer_state_c.h /usr/src/debug/flex/2.7.23/tests/yymorearray_r.c /usr/src/debug/flex/2.7.23/tests/cxx_multiple_scanners_main.cc /usr/src/debug/flex/2.7.23/tests/long_call_c99.c /usr/src/debug/flex/2.7.23/tests/flex_debug_prefix_nr_main.c /usr/src/debug/flex/2.7.23/tests/tables_verify_bad.c /usr/src/debug/flex/2.7.23/tests/yylessbol0_r.c /usr/src/debug/flex/2.7.23/tests/string_r.c /usr/src/debug/flex/2.7.23/tests/batch_nul_c99.c /usr/src/debug/flex/2.7.23/tests/tableopts_opt_nr-CaexF.opt.c
-  /usr/src/debug/flex/2.7.23/tests/yylessbol0_c99.c /usr/src/debug/flex/2.7.23/tests/yymorearrayless_c99.c /usr/src/debug/flex/2.7.23/tests/bol_r.c /usr/src/debug/flex/2.7.23/tests/quoteincomment_r.c /usr/src/debug/flex/2.7.23/tests/yytext_input_c99.c /usr/src/debug/flex/2.7.23/tests/batch_nul.c /usr/src/debug/flex/2.7.23/tests/multiple_scanners_r_main.c /usr/src/debug/flex/2.7.23/tests/scan_length.direct.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Caef.ver.c /usr/src/debug/flex/2.7.23/tests/tableopts_ver_c99-Caem.ver.c /usr/src/debug/flex/2.7.23/tests/reject_nr.c /usr/src/debug/flex/2.7.23/tests/cxx_buffer_stack.cc /usr/src/debug/flex/2.7.23/tests/header_nr_scanner.c /usr/src/debug/flex/2.7.23/tests/scan_length_c99.c /usr/src/debug/flex/2.7.23/tests/header_nr_scanner.h /usr/src/debug/flex/2.7.23/tests/tableopts_c99.c /usr/src/debug/flex/2.7.23/tests/top_main.c /usr/src/debug/flex/2.7.23/tests/string_c99.c /usr/src/debug/flex/2.7.23/tests/start_stack_underflow.c /usr/src/deb
- ug/flex/2.7.23/tests/basic_r.c /usr/src/debug/flex/2.7.23/tests/bol_c99.c /usr/src/debug/flex/2.7.23/tests/alloc_extra_r.c /usr/src/debug/flex/2.7.23/tests/bol_nr.c /usr/src/debug/flex/2.7.23/tests/cxx_c_buffer_state_main.cc /usr/src/debug/flex/2.7.23/tests/multiple_scanners_nr_main.c /usr/src/debug/flex/2.7.23/tests/input_yyless.c /usr/src/debug/flex/2.7.23/tests/header_r_scanner.h /usr/src/debug/flex/2.7.23/tests/header_r_scanner.c /usr/src/debug/flex/2.7.23/tests/yymorearraybol_r.c /usr/src/debug/flex/2.7.23/tests/cxx_legacy_members.cc /usr/src/debug/flex/2.7.23/tests/yyinput_eof_c99.c /usr/src/debug/flex/2.7.23/tests/cxx_reject.cc /usr/src/debug/flex/2.7.23/tests/cxx_c_buffer_state_flex_first.cc /usr/src/debug/flex/2.7.23/tests/extended_nr.c /usr/src/debug/flex/2.7.23/tests/yymorearrayless_r.c /usr/src/debug/flex/2.7.23/tests/eof_continued.c /usr/src/debug/flex/2.7.23/tests/noyyread.c /usr/src/debug/flex/2.7.23/tests/posix_c99.c /usr/src/debug/flex/2.7.23/tests/tables_bad.h /usr
- /src/debug/flex/2.7.23/tests/flex_debug_prefix_nr_scanner.c /usr/src/debug/flex/2.7.23/tests/string_nr.c /usr/src/debug/flex/2.7.23/tests/vartrailing_c99.c /usr/src/debug/flex/2.7.23/tests/yyinput_buffer_c99.c /usr/src/debug/flex/2.7.23/tests/full_8bit.c /usr/src/debug/flex/2.7.23/tests/tables_fload_bad.c /usr/src/debug/flex/2.7.23/tests/ccl_c99.c /usr/src/debug/flex/2.7.23/tests/defaultrule_nr.c"
-packages/x86-64-v3-poky-linux/flex/flex-src: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-src: PKGSIZE changed from 20715442 to 21691869 (+5%)
-packages/x86-64-v3-poky-linux/flex/flex-src: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex-staticdev: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex-staticdev: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex/flex: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex/flex: PKGSIZE changed from 777964 to 791340 (+2%)
-packages/x86-64-v3-poky-linux/flex/flex: PV changed from "2.7.18" to "2.7.23"
-packages/x86-64-v3-poky-linux/flex: SRC_URI changed from "https://github.com/westes/flex/releases/download/v2.7.18/flex-2.7.18.tar.gz file://run-ptest file://0001-tests-add-a-target-for-building-tests-without-runnin.patch file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch" to "https://github.com/westes/flex/releases/download/v2.7.23/flex-2.7.23.tar.gz file://run-ptest file://0001-tests-add-a-target-for-building-tests-without-runnin.patch file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch"
-packages/x86-64-v3-poky-linux/flex: PKGV changed from 2.7.18 [default] to 2.7.23 [default]
-packages/x86-64-v3-poky-linux/flex: PV changed from "2.7.18" to "2.7.23"
-Changes to packages/x86_64-linux/elfutils-native (sysroot):
-  /usr/bin/eu-stackprof was added
+packages/x86-64-v3-poky-linux/python3-docutils: PV changed from "0.23.1" to "0.23.2"
+packages/x86-64-v3-poky-linux/python3-docutils: PKGV changed from 0.23.1 [default] to 0.23.2 [default]
+packages/x86-64-v3-poky-linux/python3-docutils: SRC_URI changed from "https://files.pythonhosted.org/packages/source/d/docutils/docutils-0.23.1.tar.gz file://0001-pyproject.toml-allow-building-with-flit_core-4.patch" to "https://files.pythonhosted.org/packages/source/d/docutils/docutils-0.23.2.tar.gz file://0001-pyproject.toml-allow-building-with-flit_core-4.patch"
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-dbg: PV changed from "0.23.1" to "0.23.2"
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-dbg: PKGV changed from 0.23.1 [default] to 0.23.2 [default]
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-dev: PV changed from "0.23.1" to "0.23.2"
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-dev: PKGV changed from 0.23.1 [default] to 0.23.2 [default]
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-doc: PV changed from "0.23.1" to "0.23.2"
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-doc: PKGV changed from 0.23.1 [default] to 0.23.2 [default]
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-locale: PV changed from "0.23.1" to "0.23.2"
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-locale: PKGV changed from 0.23.1 [default] to 0.23.2 [default]
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-src: PV changed from "0.23.1" to "0.23.2"
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-src: PKGV changed from 0.23.1 [default] to 0.23.2 [default]
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-staticdev: PV changed from "0.23.1" to "0.23.2"
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils-staticdev: PKGV changed from 0.23.1 [default] to 0.23.2 [default]
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils: PV changed from "0.23.1" to "0.23.2"
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils: PKGV changed from 0.23.1 [default] to 0.23.2 [default]
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils: FILELIST: directory renamed /usr/lib/python3.15/site-packages/docutils-0.23.1.dist-info/licenses/licenses -> /usr/lib/python3.15/site-packages/docutils-0.23.2.dist-info/licenses/licenses, directory renamed /usr/lib/python3.15/site-packages/docutils-0.23.1.dist-info -> /usr/lib/python3.15/site-packages/docutils-0.23.2.dist-info, directory renamed /usr/lib/python3.15/site-packages/docutils-0.23.1.dist-info/licenses -> /usr/lib/python3.15/site-packages/docutils-0.23.2.dist-info/licenses
+packages/x86-64-v3-poky-linux/python3-docutils/python3-docutils: PKGSIZE changed from 4583291 to 4584126 (+0%)
+Changes to packages/x86-64-v3-poky-linux/python3-docutils (sysroot):
+  /usr/lib/python3.15/site-packages/docutils-0.23.1.dist-info moved to /usr/lib/python3.15/site-packages/docutils-0.23.2.dist-info
 
---===============3135746274706184492==--
+--===============2934660197306914331==--
