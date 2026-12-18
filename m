@@ -1,42 +1,42 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8042.1797589880615975305
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8127.1797590316058992201
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 02:31:20 -0800
+ Fri, 18 Dec 2026 02:38:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=z6TZMoaK;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: joaomarcos.costa@bootlin.com)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=GkQQPaOc;
+ spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: joaomarcos.costa@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D6FA4C072B8;
-	Fri, 18 Dec 2026 10:31:36 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D8EA74E41A1E;
+	Fri, 18 Dec 2026 10:38:33 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E5E916054E;
-	Fri, 18 Dec 2026 10:31:18 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D4C91103C14BA;
-	Fri, 18 Dec 2026 11:31:17 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A18596054E;
+	Fri, 18 Dec 2026 10:38:33 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 24CF7103C10BC;
+	Fri, 18 Dec 2026 11:38:31 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797589878; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=kykASN6/PKBmAHlR5yhz0OChNCEdKdafDZwL/eNMMLA=;
-	b=z6TZMoaK0dO5IffWKdL6qCjWr370HEMKI2J+huUaSJxwBdyE9kYUb8uPtm23FrrVfXBOPK
-	oaCtlAW0oPNtGfl2l/Z1fQvAsPaCB5OTSI6e/xo7w0pMOkbz5G+7aWreRjoggz4XypOAPn
-	6CkPQ3OxwUzngYkC21xf3YJZZ6H8Z67wPYJ/sdkxs0Hpmd2DwHyEHxKPEXThTswhp09UkX
-	28WXpb5QcL5K8LLJK9AJn5NR6KJRIqXq+99GviXRfmUAXO7o6eUzogE+mlbli+h8Q8vYvo
-	l7+83ajTC7JJGHLaPEBwV8hXh4Gx+BjK4p5NNywESEGWq6A0tNXFtFhZCJQUgw==
+	t=1797590313; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=9k2y9/Jj8ksZqF0zdXAtyVpZgnYEcox+eJHwvYm53gk=;
+	b=GkQQPaOczKIDxVn+QIGREX/huT4kP0c+NkzS+gOLTUVD4DsNwVgX5xm3ARJg+Nly6BadH1
+	sqkT7o5ADoENkvqYZz0CcN5xIG01fPv9LSp6f+4biRBIe6HHel6RkCzisYLFt8qlprU78m
+	gg7gJe8MTJzUIU8gtaQzpGftCg4sO85u4o/vdlAfSZPKiEbDJ5gsQ9nCyxVu/W4vnVDH2z
+	X4ni+Dyv0XBea4qdmm5UGm7g7fpZ43BOlOfcFMfPDvIiXDkaWtJNoCbfXJr6N5DUYtLRWN
+	OGpjl5YGfaNYI4lpggpgmVKVeQnVfZkrp4cXxqqYlYqwUQMF1N9LsY9/DI73DQ==
 From: =?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
 To: openembedded-core@lists.openembedded.org
 Cc: thomas.petazzoni@bootlin.com,
 	yoann.congal@smile.fr,
 	=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
-Subject: [blacksail][PATCH] sudo: fix CVE-2026-150135
-Date: Fri, 18 Dec 2026 11:30:50 +0100
-Message-ID: <20261218103050.3572193-1-joaomarcos.costa@bootlin.com>
+Subject: [scarthgap][PATCH] sudo: fix CVE-2026-150135
+Date: Fri, 18 Dec 2026 11:38:18 +0100
+Message-ID: <20261218103818.3602999-1-joaomarcos.costa@bootlin.com>
 X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 X-Last-TLS-Session-Version: TLSv1.3
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 10:31:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253279
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 10:38:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253280
 
 A patch [1] to fix this vulnerability, marked as High [2], is available i=
 n
@@ -127,13 +127,14 @@ ize_t len,
 + }
 diff --git a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb b/meta/recipes-e=
 xtended/sudo/sudo_1.9.17p2.bb
-index 489c0db09d..a0d3aea5eb 100644
+index 69bd654d08..a3724127ea 100644
 --- a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
 +++ b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
-@@ -5,6 +5,7 @@ SRC_URI =3D "https://www.sudo.ws/dist/sudo-${PV}.tar.gz \
+@@ -4,6 +4,7 @@ SRC_URI =3D "https://www.sudo.ws/dist/sudo-${PV}.tar.gz \
+            ${@bb.utils.contains('DISTRO_FEATURES', 'pam', '${PAM_SRC_URI=
+}', '', d)} \
             file://0001-sudo.conf.in-fix-conflict-with-multilib.patch \
- 		   file://0001-m4-Backport-ax_prog_cc_for_build.m4-macros.patch \
- 		   file://CVE-2026-35535.patch \
+            file://CVE-2026-35535.patch \
 +           file://CVE-2026-150135.patch \
             "
 =20
