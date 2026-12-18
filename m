@@ -1,74 +1,75 @@
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10470.1797600317442595105
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10340.1797600583634763257
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 05:25:17 -0800
+ Fri, 18 Dec 2026 05:29:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=kglWlDyx;
- spf=pass (domain: smile.fr, ip: 209.85.128.51, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso16620635e9.0
-        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 05:25:17 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=ksxHqnEp;
+ spf=pass (domain: smile.fr, ip: 209.85.221.48, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ed3146c1c5so511665f8f.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 05:29:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797600316; x=1798205116; darn=lists.openembedded.org;
-        h=in-reply-to:references:subject:to:cc:from:message-id:date
+        d=smile.fr; s=google2; t=1797600582; x=1798205382; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=7e4NY/gECfNuByAkF1uINGIMP5enFf5+A786mFDfpgo=;
-        b=kglWlDyxIEaEs3OIr/Zs3hNZTcfLVXPTJqKt+KLghYoWSFTMgBwKY99fj0W3gaufPb
-         z8yAu7PZ/0Amz8j2wxQfneQrO7ctK7dATLJLKyOiG+WP9Gyqx9BjeXEMeMAvc0RZqoZg
-         baFUXFuQNTYzSzA/gD+qJJ+5S8CY/Y+sB5kAhEc0YjpQ+valNUKKQKFb+DvQzUsX4rhc
-         geQ4Uo0jlR2Jb/jY44pOYqXuj1FgN3ozntu/4rfFC4qbhA0wivf9qRsZdr8H9jcn6Dua
-         N5DOGdC9cOn/tXDBqAYDMOCflumahREO0c+R1GjRkJaAhey47dt81k0Pf4IfiUZjrKFj
-         UgPQ==
+        bh=gjV2HaDr6LNyk1jlSB0Wh2+rKY/+9QELP5Sb6hW01NQ=;
+        b=ksxHqnEpSGUu3l0sKxe9qWnGW3hnRb2cjHl8yQctuy/BCN7iuO7qMNERNV+dU0xllw
+         8DuIAML5nLYd0cTBe0aCK+92AC99fA4SL8mkbBRN60PLraUPsoPXiuP3CL0Mdj4yWrwb
+         pFi1lNYxgrCSJ43BbGDJ9pt4wiZArFJlwgbyTmGkJiTJZ0icdUu3WCAe+miTzJfRj7Fd
+         zlGwqtUJSh2jcy4csFogLRbwsEtbWB/3HCWYV4b7NLlmPZZ/adesZJhqPW7VYFVxwpD8
+         fxYxHQRbAtAOX4syyFow1FdA729C+w5/ybWQuhWtzefdeG+YAL4bZp2+h5PEvZqJVP1e
+         AwKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600316; x=1798205116;
-        h=in-reply-to:references:subject:to:cc:from:message-id:date
+        d=1e100.net; s=20260707; t=1797600582; x=1798205382;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7e4NY/gECfNuByAkF1uINGIMP5enFf5+A786mFDfpgo=;
-        b=CaoFSAzoQlYmBdlTh4hOktVv8BDZOHCGCOkygO2+NkF8CTz9OqYnCf0bETTzfoNnHE
-         RGD/P1VKsD0+qEx9aych54GVJT128pxCnGQM3adZiA4y4miqB/ACC0IslFddQgIyrg5o
-         B3QkEfC7bRLhhuPG/CRZkr8FFlCReaVrb46b/4gKOa5VUAtcZVFOV/hvnq9GXJN9GUam
-         WqE9gUq2SubWVy2mgYmb/zrz4B18nTGYarPWrhm0YhEj7OeruSlwaJMhi6yT59aN4Wil
-         WG3mfqclHCG+lf4e/75z+oyvbm8kE+4QMM/R0bij6l5nlpm9wM6pCubbeNL9jBB0KPKM
-         lJnw==
-X-Forwarded-Encrypted: i=1; AL+hErFnQMNyoT702iYDqDaIUm8dQGZ7YW2Hy4xssiWXDbiyJuuOwLJbfB+NP+q86fAXOvLT2UlKojf7iBHPpfyl600vMQ==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uHxNzE/+KMTSEBbM/ek8T6JRs1mV8/bxTnejcqfD2Ar1coTFN06
-	QesFLE/CIgurCiJywlxtUy8yXitC4OvBsXHoIzwQSMt5ysz9jivgneAhVMK5yh81p5c=
-X-Gm-Gg: AZFdTZcB/t7z/1QmJhtUGK0eO8uDMSmJVwpGytnUKeMl05K4BtOOkgLC9gt/TXThkzc
-	8hwR8TKYnQMplIPYVyg9MyUY3dximnR6J0GZ8jIyAb5PBuhoLBwM9U4IAMtoYxUAsvdoOXJI1t8
-	5c6g+2nKcL5yBTZwEcec0cOuev7xx+1AvBzTN7mi1KNC3Usibj5iXVyTa4225mJTMz7/v8UG+z3
-	ym0npeNmczgIg5enqs/Iorz7nl1nsTIpdVEn9JyzoHEp/Wowvifx14LX7CBUUzCI9Zj9pKOglSx
-	b18HtRAFZ4Bo4p0wmT2KggeedGvHza3yseyQTtkAFGoaBqZoSxbHYzcXvfoLpOINBV8SIpyOODv
-	U9+FQX01f993GWVCIKCc5LH4dnH3rSLIeHv7IEXqDcBvMjX+yGYnhnHXy6F3acbQKDV7UlCzCng
-	lO9ut4jmaOT9nCGnhZ1pTF92Nw78ig1dXAEmvtT2Ovkn67bMjJ5fKlr0bkhGbM7f8VZMSz9nAQj
-	oONI6390UJV9cWr/D2ZQogOxo5ih5/UiCFP3AebcNkWI86cd/4WwbaYhVudN2J5MCmSD4wwjuBP
-	jP8vcADQU3WfRWIgK2jOJ33Ga+20cXXD1DGhyGu2aW3xoC5epDDzWAFQ0yEtTXOKOoNR6ICSpVa
-	6PGdCP3mtCIZ4NN++I3J/v6zJ9LYf4669OEcEtQ==
-X-Received: by 2002:a05:600c:4e90:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bd9e0b405fmr94617335e9.6.1797600315768;
-        Fri, 18 Dec 2026 05:25:15 -0800 (PST)
+        bh=gjV2HaDr6LNyk1jlSB0Wh2+rKY/+9QELP5Sb6hW01NQ=;
+        b=FmXtpRFpw/3XGwIfp410sLVVYsZSaT+7E/9X3qEiI4l7+Z38BJEHlHCXTCjTDUAThi
+         ZOJEyrkDfebIsowjyaNMrL+VdVFFfpjAWvf5Qb/iqgKJMQ9UcFzhJpaYzVy5+loAo9Mq
+         ydVk4dpc/icy/LOnK4LwMY2wbXVSxmq3OQBpyYe0O2CgQ3CGIf3mClEp/RxWEC5I1cvo
+         RV9Hq2+eZO1WsA5gv6r0Tp0GD1YnyyQJX4DsUNGku01wxeK0N36/FfAg8yBgAeqfboHf
+         exvhs6CbjRxN0XU3hdN05agp7DKIJ1cRgAaU6IrQWE/IdAqZLJ3Tmhe/Djeb0fgTx7nl
+         3yag==
+X-Forwarded-Encrypted: i=1; AL+hErGBOaI0mdePMBo1UfoaIhMZKxGQVeRgV3ZNdrKnsXrbBbv2VrYmZy/rGC+F5n0L20kF4AOKYLsGMS6fPJkuokIopg==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGCZIwpVPkEKrfoFUaNpK0/4DqywEd4JefjA89KEoovc7/hZaTR
+	vUU+GfC4qFgs+uJH12URaS0C70fsY5md84A4S+wo0RnrWerfG/WBcfeDRn11RwuO3lH+TqLmy9k
+	im0OHcRc=
+X-Gm-Gg: AZFdTZexfFVG+96va+s5m++ytFL1j89rH43852l+F5xFZOh9eQ6N86u9MeeiGEvTlQG
+	Vj5perR/TiWtlhx+d0vUBs4Vo/VqNI/0rrGf0B9ba9hj6uvJ/Ap+vDFDZwPZeNbK2HSNJAHsKnU
+	Uzg5s3uCPUsR+PJ0nrt9JWyIX+SK7S6ptrcIQ/S/bbP60JtFU/10GqghOGtorZlzUKxiMlKI7Xs
+	TSt7mh1r8NzSlqrjLOOALhLLCkl5sQkBxLD59Zg/pifpnUsrLMU71wrQ0XA8kXIJgYeiS5LCufe
+	xYySkmtXLvrFAIUFPPcifHH4BAzbXEwnAaJv12GU5jljW84vInl9z2FNgPGxxCIZlCqx9uWnoHM
+	ibnNAU3sVipLNGGRv0x3C3R1SRpvxgE50EScCZ7h2S5UXyfVfgPRSIjjsi2sFkrdLzcSDNQ1RHH
+	NeuKgGofQtKGiibtyME1rE/oYAvQTRxD5QwOBENxSNrIFuZ+WN0bJbc3iwM3V8ETzLfsRUx8YBu
+	VlfCNQxAINjQbex1bhYG93LXTzDAdUwrpPbNaFdhQKBSvwhRnNsXLD6+ly2pjLo44vMSIe4GIPP
+	G8t7d9E8UNNSaJlodUAccrGSI8aSPGogwKhtYW8yO4lE0zPVGmGU2MgPC/QGiJ5+xzC5wQd4Ihb
+	SvOGIaOc5Sthv5EGIHN8/1qiNh07d0LbgTskitw==
+X-Received: by 2002:a05:6000:4504:b0:4d3:ef3f:34b9 with SMTP id ffacd0b85a97d-4ec1d79d24cmr6560857f8f.20.1797600582042;
+        Fri, 18 Dec 2026 05:29:42 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eca70db00bsm9410979f8f.1.2026.12.18.05.25.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb6d1e21fbsm15417872f8f.47.2026.12.18.05.29.41
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:25:15 -0800 (PST)
+        Fri, 18 Dec 2026 05:29:41 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 14:25:14 +0100
-Message-Id: <DNNW4OB5MUCQ.2G5LZAX7LSHIS@smile.fr>
+Date: Fri, 18 Dec 2026 14:29:41 +0100
+Message-Id: <DNNW82L08834.1PV85VZYZNNBM@smile.fr>
+Subject: Re: [PATCH 2/3] busybox: fix CVE-2026-38753
 From: "Yoann Congal" <yoann.congal@smile.fr>
 Cc: <thomas.petazzoni@bootlin.com>, <fabien.thomas@smile.fr>
 To: =?utf-8?b?Sm/Do28gTWFyY29zIENvc3RhIChTY2huZWlkZXIgRWxlY3RyaWMp?=
  <joaomarcos.costa@bootlin.com>, <openembedded-core@lists.openembedded.org>
-Subject: Re: [PATCH 1/3] busybox: fix CVE-2026-38752
 X-Mailer: aerc 0.20.0
 References: <20261217164313.2858659-1-joaomarcos.costa@bootlin.com>
- <20261217164313.2858659-2-joaomarcos.costa@bootlin.com>
-In-Reply-To: <20261217164313.2858659-2-joaomarcos.costa@bootlin.com>
+ <20261217164313.2858659-3-joaomarcos.costa@bootlin.com>
+In-Reply-To: <20261217164313.2858659-3-joaomarcos.costa@bootlin.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 13:25:25 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253301
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 13:29:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253302
 
 On Thu Dec 17, 2026 at 5:43 PM CET, Jo=C3=A3o Marcos Costa (Schneider Elect=
 ric) wrote:
@@ -80,23 +81,23 @@ to
 >
 > Backport the fix to busybox 1.38.0, and mark it as 'Submitted'.
 >
-> [1] https://lists.busybox.net/pipermail/busybox/2026-June/092351.html
-> [2] https://nvd.nist.gov/vuln/detail/cve-2026-38752
-> [3] https://security-tracker.debian.org/tracker/CVE-2026-38752
+> [1] https://lists.busybox.net/pipermail/busybox/2026-June/092352.html
+> [2] https://nvd.nist.gov/vuln/detail/cve-2026-38753
+> [3] https://security-tracker.debian.org/tracker/CVE-2026-38753
 >
 > Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.co=
 sta@bootlin.com>
 > ---
->  .../busybox/busybox/CVE-2026-38752.patch      | 85 +++++++++++++++++++
+>  .../busybox/busybox/CVE-2026-38753.patch      | 56 +++++++++++++++++++
 >  meta/recipes-core/busybox/busybox_1.38.0.bb   |  1 +
->  2 files changed, 86 insertions(+)
->  create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38752.patc=
+>  2 files changed, 57 insertions(+)
+>  create mode 100644 meta/recipes-core/busybox/busybox/CVE-2026-38753.patc=
 h
 
-Patch does match the submitted patch referenced by Debian and looks sane.
-Also, Redhat did apply it:
+Patch does match the submitted patch referenced by Debian and look sane.
+Redhat uses it:
 https://gitlab.com/redhat/hummingbird/rpms/-/blob/main/rpms/busybox/busybox=
--1.37.0-CVE-2026-38752-awk-evaluate-recursion-limit.patch
+-1.37.0-CVE-2026-38753-awk_sub-use-after-free.patch
 
 Reviewed-by: Yoann Congal <yoann.congal@smile.fr>
 
