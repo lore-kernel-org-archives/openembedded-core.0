@@ -1,42 +1,42 @@
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.7939.1797589435284257500
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8042.1797589880615975305
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 02:23:56 -0800
+ Fri, 18 Dec 2026 02:31:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=q9auxg73;
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=z6TZMoaK;
  spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: joaomarcos.costa@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id A8907C072B8
-	for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 10:24:09 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id D6FA4C072B8;
+	Fri, 18 Dec 2026 10:31:36 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A39F76054E;
-	Fri, 18 Dec 2026 10:23:51 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6E57F103C19DD;
-	Fri, 18 Dec 2026 11:23:49 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E5E916054E;
+	Fri, 18 Dec 2026 10:31:18 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D4C91103C14BA;
+	Fri, 18 Dec 2026 11:31:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797589431; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797589878; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding; bh=kykASN6/PKBmAHlR5yhz0OChNCEdKdafDZwL/eNMMLA=;
-	b=q9auxg73ijXsYf+zEM6yVr2zrLCO0zbxUeaHPT9aMH2LXSdzM0ZCoXO6cxwUIo+112/Cb9
-	p8RTHvaYgN+tXtT/Gra5w69mClviA/oX2eOz27yaqYUMIXu3bV6IkkykaUE/0pjW9Xd96v
-	qqElxFbipxx/nikek87DokTeJmdqWfqduYB6L+/5r/EktObJMM1kMPaSMg6KzDjJtsQDGO
-	6sleAU6L+51mkEra6qjw0g+O/epTrzr90wsvu1CujXL7ipTGQZp8h+iLALFOhBssQ56ubz
-	JJ162WwfvuQt6VEH8k2/JN//ghMATPXtJk1/r+AdXwejZ0JK2nlPYA0Kmmm4Ng==
+	b=z6TZMoaK0dO5IffWKdL6qCjWr370HEMKI2J+huUaSJxwBdyE9kYUb8uPtm23FrrVfXBOPK
+	oaCtlAW0oPNtGfl2l/Z1fQvAsPaCB5OTSI6e/xo7w0pMOkbz5G+7aWreRjoggz4XypOAPn
+	6CkPQ3OxwUzngYkC21xf3YJZZ6H8Z67wPYJ/sdkxs0Hpmd2DwHyEHxKPEXThTswhp09UkX
+	28WXpb5QcL5K8LLJK9AJn5NR6KJRIqXq+99GviXRfmUAXO7o6eUzogE+mlbli+h8Q8vYvo
+	l7+83ajTC7JJGHLaPEBwV8hXh4Gx+BjK4p5NNywESEGWq6A0tNXFtFhZCJQUgw==
 From: =?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
 To: openembedded-core@lists.openembedded.org
 Cc: thomas.petazzoni@bootlin.com,
 	yoann.congal@smile.fr,
 	=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
-Subject: [wrynose][PATCH] sudo: fix CVE-2026-150135
-Date: Fri, 18 Dec 2026 11:23:43 +0100
-Message-ID: <20261218102343.3536173-1-joaomarcos.costa@bootlin.com>
+Subject: [blacksail][PATCH] sudo: fix CVE-2026-150135
+Date: Fri, 18 Dec 2026 11:30:50 +0100
+Message-ID: <20261218103050.3572193-1-joaomarcos.costa@bootlin.com>
 X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 X-Last-TLS-Session-Version: TLSv1.3
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 10:24:00 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253278
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 10:31:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253279
 
 A patch [1] to fix this vulnerability, marked as High [2], is available i=
 n
