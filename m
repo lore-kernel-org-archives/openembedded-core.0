@@ -1,1388 +1,395 @@
-Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5354.1797574409320283780
+Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5191.1797574405672735596
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 22:13:29 -0800
+ Thu, 17 Dec 2026 22:13:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=TkGpT8rj;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Syzq7y8c;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a287c8b87f-4b5c623b-6ec4-4bc3-9707-e30b9b0d23d1-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=XPPWFgwg;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=gB9qq/Zu;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a287c8bfe9-6e001f4a-d0f2-4817-a73f-3378d780da67-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797574408;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=HKW15eO/5Im02PJAMWfQek2BJ2ADQ0BOlg+z6o8NhPc=;
-	b=TkGpT8rj4UUncs+LvuFdV5nrc11zPZkJTFbUKuXUUtOotqw/JeoEk/nlsZ5lFSRn
-	9MLcGnmTCZTdxu2/+qAIujZaF+mEAoscY8G85g7MNv6c/hO2K88Pkr3Oxxm/nNwNn3x
-	9T/8vlKNN95/8oHBYnBs2+iai2esEksWKywI60F0=
+	t=1797574410;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=GVllRpmRL7QcrvK2BtcEEWdjDd/0FtlLq/orj3OfNsk=;
+	b=XPPWFgwg1GkawvGVuJSXRUEjghSQKZvrZ4N/g43dH75DTKm7kz5JS6MbtyZM1pDj
+	goOW2W6x6IkUNdtqEbH8qngDUC4HmGDyVyl1/5CNUmln0FMUK7SYl5LeWytnXvl0WSE
+	VNUwIPB5zV2CVZ8Tfd4e+aP4OHMxy068M3T4B704=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797574408;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=HKW15eO/5Im02PJAMWfQek2BJ2ADQ0BOlg+z6o8NhPc=;
-	b=Syzq7y8cAekzoUTHSHI7Z74YCAfrvm6OjKzMSrSO84Vi02jtUnHMTtVgjpzYa+38
-	6QoEQncxGIAjZPOAzGXV5gPeFGJD20I5PFwxiT+j4OMASup8frjBLbkU91nDXbQGibY
-	IgKoyB19sEO9LxFCYXCSWrydPHatEx5+4CeU5Z5c=
-Content-Type: multipart/mixed; boundary="===============1014432798818159652=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797574410;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=GVllRpmRL7QcrvK2BtcEEWdjDd/0FtlLq/orj3OfNsk=;
+	b=gB9qq/ZuNRAwSRYuHRFl9cgu8lg6jx1frmXcKkVV8PyW3IEtLw1ZT5B4HlF9hN+q
+	fogmVmCRMG+VT4DDpJdT5R579W6JpL6gAx62hC835/CcYonSyBdH8mFPcNdtJfm/zgm
+	wq6apvyyowRbxmHX960lyxsyc0I9JCazFMcgTXUs=
+Content-Type: multipart/mixed; boundary="===============7162625372696442729=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Tim Orling <tim.orling@konsulko.com>
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-sphinx-rtd-theme: upgrading to 3.1.1 SUCCEEDED
-Message-ID: <010101a287c8b87f-4b5c623b-6ec4-4bc3-9707-e30b9b0d23d1-000000@us-west-2.amazonses.com>
-Date: Fri, 18 Dec 2026 06:13:28 +0000
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] igt-gpu-tools: upgrading to 2.7 FAILED
+Message-ID: <010101a287c8bfe9-6e001f4a-d0f2-4817-a73f-3378d780da67-000000@us-west-2.amazonses.com>
+Date: Fri, 18 Dec 2026 06:13:30 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.18-54.240.27.192
+X-SES-Outgoing: 2026.12.18-54.240.27.23
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 06:13:38 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253255
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 06:13:39 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253256
 
---===============1014432798818159652==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-
-Hello,
-
-this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-sphinx-rtd-theme* to *3.1.1* has Succeeded.
-
-Next steps:
-    - apply the patch: git am 0001-python3-sphinx-rtd-theme-upgrade-3.1.0-3.1.1.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
-
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
-
-Please review the attached files for further information and build/update failures.
-Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
-
-Regards,
-The Upgrade Helper
-
--- >8 --
-From 5af3551f3dafeed72e5fcab48aafb961bf970126 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 18 Dec 2026 05:59:24 +0000
-Subject: [PATCH] python3-sphinx-rtd-theme: upgrade 3.1.0 -> 3.1.1
-
----
- ...inx-rtd-theme_3.1.0.bb => python3-sphinx-rtd-theme_3.1.1.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-sphinx-rtd-theme_3.1.0.bb => python3-sphinx-rtd-theme_3.1.1.bb} (87%)
-
-diff --git a/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.0.bb b/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb
-similarity index 87%
-rename from meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.0.bb
-rename to meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb
-index 4afe6d2dfc..7d86e592fd 100644
---- a/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.0.bb
-+++ b/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb
-@@ -12,7 +12,7 @@ RDEPENDS:${PN} += " \
-     python3-sphinxcontrib-jquery \
- "
- 
--SRC_URI[sha256sum] = "b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c"
-+SRC_URI[sha256sum] = "a075b2114163d74050edb00c8b693d8ef29090ec0c3766ae729283520c4eb777"
- 
- inherit setuptools3 pypi
- 
--- 
-2.47.1
-
-
---===============1014432798818159652==
-Content-Type: application/octet-stream
+--===============7162625372696442729==
+Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-python3-sphinx-rtd-theme-upgrade-3.1.0-3.1.1.patch"
 
-RnJvbSA1YWYzNTUxZjNkYWZlZWQ3MmU1ZmNhYjQ4YWFmYjk2MWJmOTcwMTI2IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMTggRGVjIDIwMjYgMDU6NTk6MjQgKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
-eXRob24zLXNwaGlueC1ydGQtdGhlbWU6IHVwZ3JhZGUgMy4xLjAgLT4gMy4xLjEKCi0tLQogLi4u
-aW54LXJ0ZC10aGVtZV8zLjEuMC5iYiA9PiBweXRob24zLXNwaGlueC1ydGQtdGhlbWVfMy4xLjEu
-YmJ9IHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0p
-CiByZW5hbWUgbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi97cHl0aG9uMy1zcGhpbngtcnRk
-LXRoZW1lXzMuMS4wLmJiID0+IHB5dGhvbjMtc3BoaW54LXJ0ZC10aGVtZV8zLjEuMS5iYn0gKDg3
-JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtc3Bo
-aW54LXJ0ZC10aGVtZV8zLjEuMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0
-aG9uMy1zcGhpbngtcnRkLXRoZW1lXzMuMS4xLmJiCnNpbWlsYXJpdHkgaW5kZXggODclCnJlbmFt
-ZSBmcm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1zcGhpbngtcnRkLXRo
-ZW1lXzMuMS4wLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhv
-bjMtc3BoaW54LXJ0ZC10aGVtZV8zLjEuMS5iYgppbmRleCA0YWZlNmQyZGZjLi43ZDg2ZTU5MmZk
-IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtc3BoaW54
-LXJ0ZC10aGVtZV8zLjEuMC5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5
-dGhvbjMtc3BoaW54LXJ0ZC10aGVtZV8zLjEuMS5iYgpAQCAtMTIsNyArMTIsNyBAQCBSREVQRU5E
-Uzoke1BOfSArPSAiIFwKICAgICBweXRob24zLXNwaGlueGNvbnRyaWItanF1ZXJ5IFwKICIKIAot
-U1JDX1VSSVtzaGEyNTZzdW1dID0gImI0NDI3NmYyYzI3NmU5MDkyMzlhNGY2Yzk1NWFhNjY3YWFh
-ZmViNzg1OTc5MjNiMWM2MGJhYmM3NmRiNzhlNGMiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiYTA3
-NWIyMTE0MTYzZDc0MDUwZWRiMDBjOGI2OTNkOGVmMjkwOTBlYzBjMzc2NmFlNzI5MjgzNTIwYzRl
-Yjc3NyIKIAogaW5oZXJpdCBzZXR1cHRvb2xzMyBweXBpCiAKLS0gCjIuNDcuMQoK
+SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
+ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
+KHMpICppZ3QtZ3B1LXRvb2xzKiB0byAqMi43KiBoYXMgRmFpbGVkKGRvX2NvbXBpbGUpLgoKRGV0
+YWlsZWQgZXJyb3IgaW5mb3JtYXRpb246Cgpkb19jb21waWxlIGZhaWxlZAoKCgpOZXh0IHN0ZXBz
+OgogICAgLSBhcHBseSB0aGUgcGF0Y2g6IGdpdCBhbSAwMDAxLWlndC1ncHUtdG9vbHMtdXBncmFk
+ZS0yLjYtMi43LnBhdGNoCiAgICAtIGNoZWNrIHRoZSBjaGFuZ2VzIHRvIHVwc3RyZWFtIHBhdGNo
+ZXMgYW5kIHN1bW1hcml6ZSB0aGVtIGluIHRoZSBjb21taXQgbWVzc2FnZSwKICAgIC0gY29tcGls
+ZSBhbiBpbWFnZSB0aGF0IGNvbnRhaW5zIHRoZSBwYWNrYWdlCiAgICAtIHBlcmZvcm0gc29tZSBi
+YXNpYyBzYW5pdHkgdGVzdHMKICAgIC0gYW1lbmQgdGhlIHBhdGNoIGFuZCBzaWduIGl0IG9mZjog
+Z2l0IGNvbW1pdCAtcyAtLXJlc2V0LWF1dGhvciAtLWFtZW5kCiAgICAtIHNlbmQgaXQgdG8gdGhl
+IGFwcHJvcHJpYXRlIG1haWxpbmcgbGlzdAoKQWx0ZXJuYXRpdmVseSwgaWYgeW91IGJlbGlldmUg
+dGhlIHJlY2lwZSBzaG91bGQgbm90IGJlIHVwZ3JhZGVkIGF0IHRoaXMgdGltZSwKeW91IGNhbiBm
+aWxsIFJFQ0lQRV9OT19VUERBVEVfUkVBU09OIGluIHJlc3BlY3RpdmUgcmVjaXBlIGZpbGUgc28g
+dGhhdAphdXRvbWF0aWMgdXBncmFkZXMgd291bGQgbm8gbG9uZ2VyIGJlIGF0dGVtcHRlZC4KClBs
+ZWFzZSByZXZpZXcgdGhlIGF0dGFjaGVkIGZpbGVzIGZvciBmdXJ0aGVyIGluZm9ybWF0aW9uIGFu
+ZCBidWlsZC91cGRhdGUgZmFpbHVyZXMuCkFueSBwcm9ibGVtIHBsZWFzZSBmaWxlIGEgYnVnIGF0
+IGh0dHBzOi8vYnVnemlsbGEueW9jdG9wcm9qZWN0Lm9yZy9lbnRlcl9idWcuY2dpP3Byb2R1Y3Q9
+QXV0b21hdGVkJTIwVXBkYXRlJTIwSGFuZGxlcgoKUmVnYXJkcywKVGhlIFVwZ3JhZGUgSGVscGVy
+CgotLSA+OCAtLQpGcm9tIDVjYzdjMjNlYmY2MTg1MmY2YjcyNmU0OTIwNWExNGQzZTlmZjQyNDMg
+TW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCkZyb206IFVwZ3JhZGUgSGVscGVyIDxhdWhAeW9jdG9w
+cm9qZWN0Lm9yZz4KRGF0ZTogRnJpLCAxOCBEZWMgMjAyNiAwNjoxMDo0MyArMDAwMApTdWJqZWN0
+OiBbUEFUQ0hdIGlndC1ncHUtdG9vbHM6IHVwZ3JhZGUgMi42IC0+IDIuNwpNSU1FLVZlcnNpb246
+IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFu
+c2Zlci1FbmNvZGluZzogOGJpdAoKUmVsZWFzZSAyLjcgKDIwMjYtMTItMTcpCi0tLS0tLS0tLS0t
+LS0tLS0tLS0tLS0tLQoKR2VuZXJhbCBjaGFuZ2VzOgotIFN3YXRpIFNoYXJtYSBpcyBhIG5ldyBt
+YWludGFpbmVyLgotIE5ldyBsaWJ6c3RkIGJ1aWxkIGRlcGVuZGVuY3kuIChKYW4gTWFzbGFrKQoK
+LSBUd28gb3B0aW9uYWwgZGVwZW5kZW5jaWVzIGxpYm5sIGFuZCBsaWJubF9nZW5sIChHZW5lcmlj
+IE5ldGxpbmspIGFyZSBuZWVkZWQKICBmb3IgYnVpbGRpbmcgeGVfZXJyX2luamVjdGlvbiB0ZXN0
+LiAoUmF2aSBLaXNob3JlIEtvcHB1cmF2dXJpKQoKUnVubmVyIGNoYW5nZXM6Ci0gRGVjb2RlIGtt
+c2cgZXNjYXBlcyBmb3IgZG1lc2cgcmVnZXggaW4gcmVzdWx0Z2VuLiAoU2h1aWNoZW5nIExpbikK
+TGlicmFyeSBjaGFuZ2VzOgoKLSBFeHRlbmRlZCBQQ0kgaWRzIGZvciBDcmVzY2VudCBJc2xhbmQg
+KENSSSksIFBhbnRoZXJMYWtlIChQVEwpLCBOb3ZhTGFrZS1QIGFuZAogIE5vdmFMYWtlLVMuIChI
+aW1hbnNodSBHaXJvdHJhKQoKLSBJbXByb3ZlZCBLTVMgcGl4ZWwgYmxlbmQgbW9kZSBwcm9wZXJ0
+eSBzZWxlY3Rpb24uIChJY2Vub3d5IFpoZW5nKQotIEFkZGVkIGdlbmVyaWMgY29tcHV0ZSBkaXNw
+YXRjaCBhbmQgY29weV9kd29yZCBmb3IgYW1kZ3B1LiAoSnVuaHVhIFNoZW4pCi0gQWRkZWQgc3Vw
+cG9ydCBvZiBnZngxMyBhbWRncHUgZmFtaWx5IElELiAoU3VuaWwgS2hhdHJpKQotIEZvciBYZTIr
+IHBsYXRmb3JtcyByZXRyaXZlIEdQVSBJUCB2ZXJzaW9uIHZpYSBHTURfSUQuIChYaW4gV2FuZykK
+VGVzdCBjaGFuZ2VzOgotIEFkZCBYZSBPQSB1bmJpbmQvcmViaW5kIHRlc3Qgd2l0aCBhbiBvcGVu
+IE9BIHN0cmVhbS4gKFVtZXNoIE5lcmxpZ2UgUmFtYXBwYSkKLSBJbXByb3ZlbWVudHMgYW5kIGZp
+eGVzIGZvciBLTVMgdGVzdHMuIChNYXJrIFlhY291YikKLSBBZGRlZCBuZXcgc3VidGVzdHMgZm9y
+IG91dC1vZi1iYW5kIGFjY2VzcyBleGNlcHRpb24uIChBbmRyemVqIEhhamRhKQotIEltcHJvdmVk
+IFhlIFBNIHJlc2lkZW5jeSBtZWFzdXJpbmcuIChab25neWFvIEJhaSkKLSBJbXByb3ZlZCBzcGlu
+bmVyIGZvciBYZTNwIHBsYXRmb3Jtcy4gKFJvZHJpZ28gVml2aSkKLSBGaXhlcyBmb3IgS01TIHRl
+c3RzLiAoTGluIFR6dSBZYW5nLCBHaWwgRGVrZWwpCgotIE5ldyB0ZXN0IGZvciBQbGF0Zm9ybSBN
+b25pdG9yaW5nIFRlY2hub2xvZ3kgKFBNVCkgd2l0aCB0aGUgdGVsZW1ldHJ5IGFuZAogIGNyYXNo
+bG9nIGZvciBDUkkgYW5kIEJNRy4gKE1pY2hhZWwgSi4gUnVobCkKCi0gTmV3IEdQVS1hZ25vc3Rp
+YyB0ZXN0IGZvciBHRU1fQ0hBTkdFX0hBTkRMRSBpb2N0bC4gKFZpdGFseSBQcm9zeWFrIGFuZAog
+IERhdmlkIEZyYW5jaXMpCgotIE5ldyBhbWRncHUgdW5pZmllZC1pbnRlcmZhY2UgaW9jdGwgZnV6
+eiBjb3ZlcmFnZS4gKFZpdGFseSBQcm9zeWFrKQotIE5ldyBhbWRncHUgc3VzcGVuZC9yZXN1bWUg
+dGVzdC4gKFZpdGFseSBQcm9zeWFrKQotIE5ldyB0ZXN0cyBmb3IgQU1EIFNQTSAoU3RyZWFtaW5n
+IFBlcmZvcm1hbmNlIE1vbml0b3IpLiAoVml0YWx5IFByb3N5YWspCi0gSW1wcm92ZWQgS01TIGNv
+bG9yb3AgdGVzdHMuIChBbGV4IEh1bmcpCi0gQWRkZWQgc2ltcGxlIGNvbXB1dGUtc2hhZGVyIHRl
+c3QgZm9yIHBhbnRob3IuIChEYW5pZWwgU3RvbmUpCgotIE5ldyB0ZXN0cyBmb3IgaW1hZ2luYXRp
+b24gUG93ZXJWUi4gKEx1aWdpIFNhbnRpdmV0dGksIEJyYWplc2ggR3VwdGEgYW5kCiAgR3lleW91
+bmcgQmFlaykKCi0gRXh0ZW5kZWQgS01TIHBsYW5lIHRlc3Qgd2l0aCBtYXggdXBzY2FsaW5nLCBt
+YXggZG93bnNjYWxpbmcgYW5kIHJvdGF0aW9uLgogIChKdWhhLVBla2thIEhlaWtraWxhKQoKLSBO
+ZXcgWGUgdGVzdCBmb3IgQ29tcHV0ZSBVbi9Db3JyZWN0YWJsZSBFcnJvciBpbmplY3Rpb24uIChS
+YXZpIEtpc2hvcmUKICBLb3BwdXJhdnVyaSkKCi0gQWRkZWQgY29yZWR1bXAgZGVjb2RlIHZhbGlk
+YXRpb24gc3VidGVzdHMgZm9yIFhlIGVycm9yIGNhcHR1cmUuIChKYW4gTWFzbGFrKQotIE5ldyBh
+bWRncHUgdGVzdCBmb3IgQU1ER1BVX0dFTV9MSVNUX0hBTkRMRVMgaW9jdGwuIChUdnJ0a28gVXJz
+dWxpbikKLSBBZGRlZCBjb2xkLXJlc2V0IHdlZGdlIHN1YnRlc3QgZm9yIFhlLiAoU2sgQW5pcmJh
+bikKCi0gTmV3IFhlIFNSLUlPViB0ZXN0IHRvIHZlcmlmeSBsaW1pdGVkIGFjY2VzcyB0byB0aGUg
+cmVnaXN0ZXJzIG9uIFZGcy4gKFBpb3RyCiAgUGnDs3Jrb3dza2kgYW5kIEx1a2FzeiBMYWd1bmEp
+CgotIEFkZGVkIGNoZWNrIGZvciBjb2xvcm9wIHByb3BlcnRpZXMgb24gYWN0aXZlIGNvbG9yIHBp
+cGVsaW5lcy4gKE1lbGlzc2EgV2VuKQotIE5ldyBNU00gYnVmZmVyIG9iamVjdHMgdGVzdHMuIChK
+aXR0YSBWaWduYW4sIFNyaSBWaWR5YSBQYXRyYXlhbmkpCgotIEltcHJvdmVkIFhlIGV4ZWMgdGhy
+ZWFkcyBoYW5kbGluZyByZXNldCByZWplY3Rpb24gaW4gbXVsdGktcXVldWUgaGFuZy4KICAoTmlz
+aGl0IFNoYXJtYSkKCi0gRXh0ZW5kIFhlIFBBVCB0ZXN0aW5nIGZvciBhIG5ldyBkZXZpY2UtY2Fj
+aGUgcG9saWN5IFhBIChXQiBUcmFuc2llbnQgQXBwKQogIGZvciBYZTNwLiAoR3VzdGF2byBTb3Vz
+YSkKCi0gQWRkZWQgS01TIGNoYW1lbGl1bSBIUEQgc3VidGVzdHMgZm9yIHJ1bnRpbWUgc3VzcGVu
+ZGVkIEQzaG90LiAoUHJhbmF5IFNhbWFsYSkKLSBJbXByb3ZlZCBwYW50aG9yIGRldl9xdWVyeSBi
+dWZmZXIgc2l6ZSB0ZXN0cy4gKERlYm9yYWggQnJvdXdlcikKLSBOZXcgYW1kZ3B1IE1FUyByZXNl
+dCB0ZXN0LiAoVml0YWx5IFByb3N5YWsgYW5kIEphdGluIEthdGFyaWEpCi0gTmV3IFhlIFJBUyB0
+ZXN0IGZvciB0aGUgSW50ZWwgR1BVIGhlYWx0aCBzdGF0ZS4gKFNvaGFtIFB1cmthaXQpCi0gTmV3
+IHNyaW92X3BjaV9jb25maWcgZm9yIFZGIGNvcmUgY29uZmlnLiAoUGlvdHIgUGnDs3Jrb3dza2kp
+Ci0gQWRkZWQgY2hlY2sgZm9yIGNydGMvb3V0cHV0IGNvbWJpbmF0aW9ucyBmb3IgYmFja2dyb3Vu
+ZC1jb2xvci4gKFN3YXRpIFNoYXJtYSkKLSBOZXcgc3VidGVzdHMgZm9yIHRidC1hbHQgYW5kIGRp
+cmVjdCBsaW5rIGZvciBUaHVuZGVyYm9sdCBkb2NrLiAoS3VuYWwgSm9zaGkpCi0gTmV3IGFtZGdw
+dSBzZG1hIGF0b21pYy1sb29wIHVzZXIgcXVldWUgcmVzZXQgc3VidGVzdC4gKEplc3NlIFpoYW5n
+KQotIE5ldyBYZSB0ZXN0IGZvciBzeW5jIGZpbGUgYWNjZXNzIHBvc3QgcXVldWUgZGVzdHJ1Y3Rp
+b24uIChUdnJ0a28gVXJzdWxpbikKVG9vbHMgY2hhbmdlczoKCi0gSW1wcm92ZWQgaW50ZWxfZ3B1
+X3RvcCB0byB3b3JrIG9uIFZpcnR1YWwgTWFjaGluZSB3aXRoIHZmaW8gYW5kIGlHUFUKICBwYXNz
+dGhyb3VnaC4gKEthbWlsIEtvbmllY3pueSkKCi0gQWRkZWQgYWNjZWxlcmF0b3IgZGV2aWNlcyB0
+byBncHV0b3AuIChHeWV5b3VuZyBCYWVrKQotIEFkZGVkIFRpbGU2NCB0byBpbnRlbF90aWxpbmdf
+ZGV0ZWN0LiAoWmJpZ25pZXcgS2VtcGN6ecWEc2tpKQotIEFkZGVkIHN1cHBvcnQgZm9yIHBhcmFs
+bGVsIG11bHRpLVZNIGJ1c3kgbWlncmF0aW9uIGluIHZtdGIuIChBZGFtIE1pc3pjemFrKQpBbmQg
+bWFueSBvdGhlciBidWcgZml4ZXMsIGltcHJvdmVtZW50cywgY2xlYW51cHMgYW5kIG5ldyB0ZXN0
+cy4KLS0tCiAuLi4ve2lndC1ncHUtdG9vbHNfMi42LmJiID0+IGlndC1ncHUtdG9vbHNfMi43LmJi
+fSAgICAgICAgICAgICAgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEg
+ZGVsZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZ3JhcGhpY3MvaWd0LWdwdS10b29scy97
+aWd0LWdwdS10b29sc18yLjYuYmIgPT4gaWd0LWdwdS10b29sc18yLjcuYmJ9ICg5NyUpCgpkaWZm
+IC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29s
+c18yLjYuYmIgYi9tZXRhL3JlY2lwZXMtZ3JhcGhpY3MvaWd0LWdwdS10b29scy9pZ3QtZ3B1LXRv
+b2xzXzIuNy5iYgpzaW1pbGFyaXR5IGluZGV4IDk3JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMt
+Z3JhcGhpY3MvaWd0LWdwdS10b29scy9pZ3QtZ3B1LXRvb2xzXzIuNi5iYgpyZW5hbWUgdG8gbWV0
+YS9yZWNpcGVzLWdyYXBoaWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjcuYmIKaW5k
+ZXggYTQ2YjAwMmI4My4uY2ZhNjA3NzdjMCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWdyYXBo
+aWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjYuYmIKKysrIGIvbWV0YS9yZWNpcGVz
+LWdyYXBoaWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjcuYmIKQEAgLTksNyArOSw3
+IEBAIExJQ0VOU0UgPSAiTUlUIgogCiBpbmhlcml0IG1lc29uIHBrZ2NvbmZpZwogCi1TUkNSRVYg
+PSAiOTE2Yzc5Y2ZiNzY3NWNhMDE2MDdkY2Q4MjFmOGM0OWQ0ZjYzM2E2ZiIKK1NSQ1JFViA9ICIw
+YzBmYzE2YzA4ZmRjMDMyYTljMzZkOWZkZDQzMGQ5YTZiYjFhMTA5IgogCiBTUkNfVVJJID0gImdp
+dDovL2dpdGxhYi5mcmVlZGVza3RvcC5vcmcvZHJtL2lndC1ncHUtdG9vbHMuZ2l0O3Byb3RvY29s
+PWh0dHBzO2JyYW5jaD1tYXN0ZXI7dGFnPXYke1BWfSBcCiAgICAgICAgICAgIGZpbGU6Ly8wMDAx
+LWxpYi1hbWRncHUtaW5zZXJ0LXBhdXNlLW1uZW1vbmljLW9ubHktb24teDg2LXg4Nl82NC0ucGF0
+Y2ggXAotLSAKMi40Ny4xCgo=
 
---===============1014432798818159652==
+--===============7162625372696442729==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme: FILELIST: directory renamed /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.0.dist-info -> /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.1.dist-info, directory renamed /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.1.dist-info/licenses, removed "/usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.woff2 /usr/lib/python3.15/site-packages/s
- phinx_rtd_theme/static/fonts/Lato/lato-italic.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.ttf /usr/lib/python3.15/site-packages/sphinx_
- rtd_theme/static/fonts/Lato/lato-regular.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.ttf"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme: PKGSIZE changed from 9957023 to 3609752 (-64%)
-Changes to packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme (sysroot):
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.0.dist-info moved to /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.1.dist-info
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.woff2 was removed
-
---===============1014432798818159652==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemuarm_musl.txt"
+Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
 
 NOTE: Reconnecting to bitbake server...
 Loading cache...done.
 Loaded 0 entries from dependency cache.
 Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2017 targets, 65 skipped, 0 masked, 0 errors.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the qemux86_64 sysroot...done.
+Removing 1 recipes from the x86-64-v3 sysroot...done.
 NOTE: Resolving any missing task queue dependencies
 
 Build Configuration:
 BB_VERSION           = "2.21.0"
 BUILD_SYS            = "x86_64-linux"
 NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "arm-poky-linux-musleabi"
-MACHINE              = "qemuarm"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
 SDKMACHINE           = "x86_64"
 DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-a21f328ad01d7976c211bd3995dbd2d4f30b2b94"
-TUNE_FEATURES        = "arm vfp cortexa15 neon thumb callconvention-hard"
-meta                 = "tmp-auh-upgrades:a21f328ad01d7976c211bd3995dbd2d4f30b2b94"
+DISTRO_VERSION       = "6.1.99+snapshot-b88551a29bdf5920cc35f4d895373c340831a49e"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:b88551a29bdf5920cc35f4d895373c340831a49e"
 meta-yocto-bsp       
 meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
 workspace            = "<unknown>:<unknown>"
 
 Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 522 Local 432 Mirrors 0 Missed 90 Current 299 (82% match, 89% complete)
+Sstate summary: Wanted 251 Local 238 Mirrors 0 Missed 13 Current 795 (94% match, 98% complete)
 done.
 NOTE: Executing Tasks
-NOTE: Running setscene task 300 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_package_write_deb_setscene)
-NOTE: Running setscene task 324 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_populate_lic_setscene)
-NOTE: Running setscene task 353 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_package_qa_setscene)
-NOTE: Running setscene task 402 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_package_write_ipk_setscene)
-NOTE: Running setscene task 403 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_package_write_rpm_setscene)
-NOTE: Running setscene task 416 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-packaging_26.4.bb:do_packagedata_setscene)
-NOTE: Running setscene task 427 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-pygments_2.21.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 446 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 454 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 467 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 468 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_create_spdx_setscene)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_populate_lic_setscene: Started
-NOTE: recipe python3-pygments-2.21.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-packaging-26.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_package_write_deb_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_package_qa_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_package_write_ipk_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_package_write_rpm_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_create_spdx_setscene: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_populate_lic_setscene: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe python3-3.15.3-r0: task do_package_qa_setscene: Succeeded
-NOTE: recipe python3-pygments-2.21.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-packaging-26.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-3.15.3-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 500 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 501 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 502 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 503 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.3.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 504 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 505 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 506 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 507 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.1.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 508 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 509 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.5.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 510 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 511 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 512 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_create_spdx_setscene)
-NOTE: recipe zlib-1.4-r0: task do_create_spdx_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_spdx_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe expat-2.11.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libedit-20260512-3.1-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libffi-3.8.3-r0: task do_create_spdx_setscene: Started
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe openssl-4.1.1-r0: task do_create_spdx_setscene: Started
-NOTE: recipe xz-5.8.5-r0: task do_create_spdx_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_create_spdx_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_package_write_rpm_setscene: Succeeded
-NOTE: recipe bzip2-1.0.8-r0: task do_create_spdx_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe zstd-1.6.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe expat-2.11.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libedit-20260512-3.1-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 513 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_spdx_setscene)
-NOTE: recipe libffi-3.8.3-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe xz-5.8.5-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running task 918 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_recipe_qa)
-NOTE: Running task 920 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_fetch)
-NOTE: recipe openssl-4.1.1-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe gdbm-1.26-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe bzip2-1.0.8-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running task 954 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_recipe_qa)
-NOTE: Running task 958 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_recipe_qa)
-NOTE: Running task 959 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_recipe_qa)
-NOTE: recipe python3-3.15.3-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 514 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.3.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 515 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.5.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 516 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 517 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 518 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 519 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.1.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 520 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe ncurses-6.6-r0: task do_create_spdx_setscene: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_fetch: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_recipe_qa: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_recipe_qa: Started
-NOTE: recipe libffi-3.8.3-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libedit-20260512-3.1-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_fetch: Succeeded
-NOTE: recipe xz-5.8.5-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: Running setscene task 521 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe openssl-4.1.1-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe ncurses-6.6-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 522 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe python3-3.15.3-r0: task do_package_write_deb_setscene: Succeeded
-NOTE: recipe libffi-3.8.3-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libedit-20260512-3.1-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 523 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 524 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe zstd-1.6.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 525 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 526 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_spdx_setscene)
-NOTE: recipe xz-5.8.5-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 527 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe zlib-1.4-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe openssl-4.1.1-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running task 975 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_unpack)
-NOTE: recipe gdbm-1.26-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running task 1037 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_recipe_qa)
-NOTE: Running task 1038 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_recipe_qa)
-NOTE: Running task 1039 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_recipe_qa)
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe expat-2.11.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_unpack: Started
-NOTE: Running task 1040 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_recipe_qa)
-NOTE: recipe python3-babel-2.19.0-r0: task do_recipe_qa: Succeeded
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 1041 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_fetch)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 1042 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_fetch)
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_unpack: Succeeded
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-3.15.3-r0: task do_package_write_ipk_setscene: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 1043 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_fetch)
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 528 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils_2.47.bb:do_packagedata_setscene)
-NOTE: Running setscene task 529 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/coreutils/coreutils_9.12.bb:do_packagedata_setscene)
-NOTE: Running setscene task 530 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc_16.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 531 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_packagedata_setscene)
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 532 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/ptest-runner/ptest-runner_2.5.1.bb:do_packagedata_setscene)
-NOTE: recipe expat-2.11.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 533 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/sed/sed_4.10.bb:do_packagedata_setscene)
-NOTE: recipe bzip2-1.0.8-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 534 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bash/bash_5.3.bb:do_packagedata_setscene)
-NOTE: Running setscene task 535 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl-locales_git.bb:do_packagedata_setscene)
-NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 536 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_fetch: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_fetch: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_fetch: Started
-NOTE: recipe binutils-2.47-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_fetch: Succeeded
-NOTE: recipe gcc-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe ptest-runner-2.5.1-r0: task do_packagedata_setscene: Started
-NOTE: recipe coreutils-9.12-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 537 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe sed-4.10-r0: task do_packagedata_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_packagedata_setscene: Started
-NOTE: recipe bash-5.3-r0: task do_packagedata_setscene: Started
-NOTE: recipe musl-locales-1.0+git-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_fetch: Succeeded
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: Running setscene task 538 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_spdx_setscene)
-NOTE: recipe python3-babel-2.19.0-r0: task do_fetch: Succeeded
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_recipe_qa: Succeeded
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 1044 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_unpack)
-NOTE: Running task 1045 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_patch)
-NOTE: recipe ptest-runner-2.5.1-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running task 1046 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_unpack)
-NOTE: Running setscene task 542 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.20.4.bb:do_packagedata_setscene)
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running setscene task 543 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_packagedata_setscene)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running setscene task 551 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_deploy_source_date_epoch_setscene)
-NOTE: Running task 1047 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_fetch)
-NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running task 1048 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_unpack)
-NOTE: recipe gcc-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe binutils-2.47-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 554 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmpc/libmpc_1.4.1.bb:do_packagedata_setscene)
-NOTE: Running setscene task 561 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_packagedata_setscene)
-NOTE: recipe python3-babel-2.19.0-r0: task do_unpack: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_unpack: Started
-NOTE: recipe base-files-3.0.14-r0: task do_deploy_source_date_epoch_setscene: Started
-NOTE: recipe base-passwd-3.6.8-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_patch: Started
-NOTE: recipe shadow-4.20.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_fetch: Started
-NOTE: recipe musl-locales-1.0+git-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running task 1054 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_recipe_qa)
-NOTE: recipe sed-4.10-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_fetch: Succeeded
-NOTE: recipe coreutils-9.12-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_unpack: Succeeded
-NOTE: Running task 1060 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_recipe_qa)
-NOTE: Running task 1061 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_unpack)
-NOTE: recipe bash-5.3-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 571 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.78.bb:do_packagedata_setscene)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_unpack: Started
-NOTE: Running task 1070 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_patch)
-NOTE: Running task 1073 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_recipe_qa)
-NOTE: recipe python3-3.15.3-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe base-files-3.0.14-r0: task do_deploy_source_date_epoch_setscene: Succeeded
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 578 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.3.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 579 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: Running setscene task 580 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3_3.15.3.bb:do_recipe_qa_setscene)
-NOTE: recipe libmpc-1.4.1-r0: task do_packagedata_setscene: Started
-NOTE: recipe elfutils-0.197-r0: task do_packagedata_setscene: Started
-NOTE: recipe base-passwd-3.6.8-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 581 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_populate_sysroot_setscene)
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_recipe_qa: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_unpack: Started
-NOTE: recipe libcap-2.78-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_unpack: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_patch: Started
-NOTE: recipe libffi-3.8.3-r0: task do_populate_sysroot_setscene: Started
-NOTE: Running setscene task 582 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_packagedata_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe libmpc-1.4.1-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_patch: Succeeded
-NOTE: Running setscene task 583 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.3.bb:do_packagedata_setscene)
-NOTE: Running setscene task 585 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_packagedata_setscene)
-NOTE: recipe libedit-20260512-3.1-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe shadow-4.20.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 586 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_spdx_setscene)
-NOTE: recipe libcap-2.78-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe elfutils-0.197-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 588 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_populate_sysroot_setscene)
-NOTE: recipe gdbm-1.26-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 590 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_packagedata_setscene)
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 592 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_packagedata_setscene)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_patch: Succeeded
-NOTE: recipe libffi-3.8.3-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 593 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_recipe_qa_setscene)
-NOTE: recipe libedit-20260512-3.1-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-3.15.3-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 594 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_populate_sysroot_setscene)
-NOTE: recipe libffi-3.8.3-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_unpack: Succeeded
-NOTE: Running setscene task 596 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_populate_sysroot_setscene)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_unpack: Succeeded
-NOTE: Running setscene task 600 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 603 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl-obstack.bb:do_packagedata_setscene)
-NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libedit-20260512-3.1-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_recipe_qa: Succeeded
-NOTE: Running setscene task 605 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/fts/fts_1.2.7.bb:do_packagedata_setscene)
-NOTE: Running setscene task 608 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_packagedata_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_recipe_qa: Succeeded
-NOTE: recipe expat-2.11.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe base-files-3.0.14-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running setscene task 609 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/argp-standalone/argp-standalone_1.4.1.bb:do_packagedata_setscene)
-NOTE: recipe expat-2.11.0-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 610 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_packagedata_setscene)
-NOTE: recipe libffi-3.8.3-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libedit-20260512-3.1-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe gdbm-1.26-r0: task do_populate_sysroot_setscene: Started
-NOTE: Running setscene task 614 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 617 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl-legacy-error.bb:do_packagedata_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe musl-obstack-1.2.3-r0: task do_packagedata_setscene: Started
-NOTE: recipe mpfr-4.2.2-r0: task do_packagedata_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 618 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_packagedata_setscene)
-NOTE: recipe gdbm-1.26-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe fts-1.2.7-r0: task do_packagedata_setscene: Started
-NOTE: recipe base-files-3.0.14-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 619 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/json-c/json-c_0.19.bb:do_packagedata_setscene)
-NOTE: Running setscene task 626 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/libarchive/libarchive_3.8.11.bb:do_packagedata_setscene)
-NOTE: recipe argp-standalone-1.4.1-r0: task do_packagedata_setscene: Started
-NOTE: recipe libpam-1.7.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 630 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_packagedata_setscene)
-NOTE: recipe musl-legacy-error-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe expat-2.11.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe expat-2.11.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 631 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 634 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libffi/libffi_3.8.3.bb:do_recipe_qa_setscene)
-NOTE: recipe musl-obstack-1.2.3-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libmicrohttpd-1.0.11-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 635 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_populate_sysroot_setscene)
-NOTE: recipe mpfr-4.2.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe gdbm-1.26-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 636 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 640 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 641 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libedit/libedit_20260512-3.1.bb:do_recipe_qa_setscene)
-NOTE: recipe json-c-0.19-r0: task do_packagedata_setscene: Started
-NOTE: recipe libarchive-3.8.11-r0: task do_packagedata_setscene: Started
-NOTE: recipe fts-1.2.7-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 648 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_recipe_qa_setscene)
-NOTE: recipe argp-standalone-1.4.1-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 656 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/expat/expat_2.11.0.bb:do_recipe_qa_setscene)
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe ncurses-6.6-r0: task do_packagedata_setscene: Started
-NOTE: recipe musl-legacy-error-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Started
-NOTE: recipe libffi-3.8.3-r0: task do_recipe_qa_setscene: Started
-NOTE: Running task 1119 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_patch)
-NOTE: Running task 1124 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_patch)
-NOTE: recipe ncurses-6.6-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 664 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_recipe_qa_setscene)
-NOTE: recipe libmicrohttpd-1.0.11-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 666 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/curl/curl_8.24.0.bb:do_packagedata_setscene)
-NOTE: recipe libedit-20260512-3.1-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe gdbm-1.26-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe json-c-0.19-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 669 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_packagedata_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libffi-3.8.3-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libarchive-3.8.11-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 672 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/file/file_5.48.bb:do_packagedata_setscene)
-NOTE: Running setscene task 679 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_packagedata_setscene)
-NOTE: recipe musl-1.2.6+git-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe expat-2.11.0-r0: task do_recipe_qa_setscene: Started
-NOTE: Running setscene task 680 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_spdx_setscene)
-NOTE: recipe libedit-20260512-3.1-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_patch: Started
-NOTE: recipe gdbm-1.26-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 683 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_spdx_setscene)
-NOTE: Running setscene task 684 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_spdx_setscene)
-NOTE: recipe python3-babel-2.19.0-r0: task do_patch: Started
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 685 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 686 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_spdx_setscene)
-NOTE: recipe ncurses-6.6-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe curl-8.24.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe expat-2.11.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running task 1167 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_patch)
-NOTE: Running task 1168 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_deploy_source_date_epoch)
-NOTE: recipe ncurses-6.6-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe gnutls-3.8.14-r0: task do_packagedata_setscene: Started
-NOTE: recipe file-5.48-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 689 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_recipe_qa_setscene)
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe acl-2.4.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe sqlite3-3_3.55.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Started
-NOTE: Running task 1178 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_fetch)
-NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_patch: Succeeded
-NOTE: Running task 1180 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_deploy_source_date_epoch)
-NOTE: recipe curl-8.24.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_patch: Started
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 692 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.1.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 693 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.1.bb:do_packagedata_setscene)
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe file-5.48-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Started
-NOTE: Running setscene task 696 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpsl/libpsl_0.23.3.bb:do_packagedata_setscene)
-NOTE: recipe bsd-headers-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_spdx_setscene: Succeeded
-NOTE: recipe base-files-3.0.14-r0: task do_fetch: Started
-NOTE: Running setscene task 698 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.5.bb:do_packagedata_setscene)
-NOTE: Running setscene task 699 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_populate_sysroot_setscene)
-NOTE: recipe base-files-3.0.14-r0: task do_fetch: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe acl-2.4.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 700 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_packagedata_setscene)
-NOTE: Running setscene task 701 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/lzip/lzlib_1.16.bb:do_packagedata_setscene)
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx_setscene: Succeeded
-NOTE: Running setscene task 703 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 704 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_populate_sysroot_setscene)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe libpam-1.7.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 705 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.5.bb:do_populate_sysroot_setscene)
-NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 707 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe gnutls-3.8.14-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 708 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_packagedata_setscene)
-NOTE: recipe openssl-4.1.1-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_patch: Succeeded
-NOTE: recipe openssl-4.1.1-r0: task do_packagedata_setscene: Started
-NOTE: Running setscene task 711 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_populate_sysroot_setscene)
-NOTE: recipe libpsl-0.23.3-r0: task do_packagedata_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe xz-5.8.5-r0: task do_packagedata_setscene: Started
-NOTE: recipe lzlib-1.16-r0: task do_packagedata_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_packagedata_setscene: Started
-NOTE: recipe bzip2-1.0.8-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_patch: Succeeded
-NOTE: recipe xz-5.8.5-r0: task do_populate_sysroot_setscene: Started
-NOTE: Running setscene task 712 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Started
-NOTE: recipe zlib-1.4-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libpsl-0.23.3-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 714 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe lzlib-1.16-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 716 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_create_recipe_spdx_setscene)
-NOTE: recipe openssl-4.1.1-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 721 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_packagedata_setscene)
-NOTE: recipe zstd-1.6.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe bzip2-1.0.8-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running setscene task 724 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_packagedata_setscene)
-NOTE: recipe zstd-1.6.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 728 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libseccomp/libseccomp_2.6.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 733 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/libidn/libidn2_2.3.8.bb:do_packagedata_setscene)
-NOTE: Running setscene task 738 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/nettle/nettle_4.0.bb:do_packagedata_setscene)
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_deploy_source_date_epoch unihash changed to b00df4ec36e9347bd5071873e11de4c4be0934a325480d4193443606bf8a2dd2
-NOTE: recipe bzip2-1.0.8-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 742 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 743 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/zstd/zstd_1.6.0.bb:do_recipe_qa_setscene)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe xz-5.8.5-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe xz-5.8.5-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: Running setscene task 749 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/xz/xz_5.8.5.bb:do_recipe_qa_setscene)
-NOTE: recipe openssl-4.1.1-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Started
-NOTE: Running setscene task 751 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssl/openssl_4.1.1.bb:do_recipe_qa_setscene)
-NOTE: Running task 1223 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_deploy_source_date_epoch)
-NOTE: recipe zlib-1.4-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running task 1224 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1225 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_deploy_source_date_epoch)
-NOTE: Running setscene task 753 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_recipe_qa_setscene)
-NOTE: recipe libtasn1-4.21.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: Running task 1228 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_unpack)
-NOTE: recipe attr-2.6.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe libidn2-2.3.8-r0: task do_packagedata_setscene: Started
-NOTE: recipe libseccomp-2.6.2-r0: task do_packagedata_setscene: Started
-NOTE: recipe nettle-4.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe zstd-1.6.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_create_recipe_spdx_setscene: Succeeded
-NOTE: recipe bzip2-1.0.8-r0: task do_recipe_qa_setscene: Started
-NOTE: Running task 1243 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_check_backend)
-NOTE: Running task 1255 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_recipe_qa)
-NOTE: recipe xz-5.8.5-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe openssl-4.1.1-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe zlib-1.4-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe base-files-3.0.14-r0: task do_unpack: Started
-NOTE: recipe libtasn1-4.21.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running task 1261 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_recipe_qa)
-NOTE: recipe zstd-1.6.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe bzip2-1.0.8-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libseccomp-2.6.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe nettle-4.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe base-files-3.0.14-r0: task do_unpack: Succeeded
-NOTE: Running setscene task 764 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_packagedata_setscene)
-NOTE: recipe xz-5.8.5-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe zlib-1.4-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe openssl-4.1.1-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe attr-2.6.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_check_backend: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_recipe_qa: Started
-NOTE: Running task 1297 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_patch)
-NOTE: Running setscene task 766 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_packagedata_setscene)
-NOTE: Running setscene task 767 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_populate_sysroot_setscene)
-NOTE: Running task 1305 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_recipe_qa)
-NOTE: Running task 1310 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_fetch)
-NOTE: Running task 1311 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_fetch)
-NOTE: Running task 1312 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_fetch)
-NOTE: Running task 1313 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_fetch)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_check_backend: Succeeded
-NOTE: Running task 1314 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_fetch)
-NOTE: recipe libidn2-2.3.8-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 772 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libunistring/libunistring_1.5.bb:do_packagedata_setscene)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_recipe_qa: Started
-NOTE: recipe gmp-6.3.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe base-files-3.0.14-r0: task do_patch: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_recipe_qa: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_fetch: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_fetch: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_fetch: Started
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_fetch: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_fetch: Started
-NOTE: recipe libunistring-1.5-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_fetch: Succeeded
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_fetch: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_fetch: Succeeded
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_fetch: Succeeded
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_fetch: Succeeded
-NOTE: Running task 1320 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_fetch)
-NOTE: Running task 1321 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_fetch)
-NOTE: Running task 1322 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_fetch)
-NOTE: Running task 1323 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_fetch)
-NOTE: Running task 1349 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_prepare_recipe_sysroot)
-NOTE: recipe gmp-6.3.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running task 1356 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_unpack)
-NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running task 1357 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_unpack)
-NOTE: recipe base-files-3.0.14-r0: task do_patch: Succeeded
-NOTE: Running task 1359 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_unpack)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libunistring-1.5-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 780 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_recipe_qa_setscene)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 1360 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_unpack)
-NOTE: Running setscene task 785 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 786 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_populate_sysroot_setscene)
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_fetch: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_fetch: Started
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_fetch: Started
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_fetch: Started
-NOTE: recipe base-files-3.0.14-r0: task do_prepare_recipe_sysroot: Started
-NOTE: Running task 1371 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_fetch)
-NOTE: recipe python3-requests-2.34.2-r0: task do_recipe_qa: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_fetch: Succeeded
-NOTE: recipe base-files-3.0.14-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_fetch: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_fetch: Succeeded
-NOTE: Running task 1372 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_fetch)
-NOTE: Running task 1373 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_unpack)
-NOTE: Running task 1374 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_configure)
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_recipe_qa: Succeeded
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_fetch: Succeeded
-NOTE: Running task 1375 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_fetch)
-NOTE: Running task 1376 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_unpack)
-NOTE: Running task 1377 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_unpack)
-NOTE: Running task 1378 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_unpack)
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_unpack: Started
-NOTE: Running task 1379 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_unpack)
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_unpack: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_unpack: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_unpack: Succeeded
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_unpack: Succeeded
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_unpack: Succeeded
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_unpack: Started
-NOTE: Running task 1385 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_patch)
-NOTE: Running task 1386 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_patch)
-NOTE: Running task 1387 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_patch)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_fetch: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_unpack: Succeeded
-NOTE: Running task 1388 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_patch)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_fetch: Succeeded
-NOTE: recipe python3-requests-2.34.2-r0: task do_fetch: Started
-NOTE: recipe base-files-3.0.14-r0: task do_configure: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_unpack: Started
-NOTE: Running task 1389 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_unpack)
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_fetch: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_unpack: Started
-NOTE: recipe opkg-utils-0.7.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_unpack: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_unpack: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_fetch: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_unpack: Started
-NOTE: Running task 1403 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_unpack)
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_fetch: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_unpack: Succeeded
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_unpack: Succeeded
-NOTE: Running task 1436 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_unpack)
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_unpack: Succeeded
-NOTE: Running task 1454 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_patch)
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_patch: Started
-NOTE: Running task 1455 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_patch)
-NOTE: Running task 1458 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_create_recipe_spdx)
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_unpack: Succeeded
-NOTE: Running task 1459 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_patch)
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_patch: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_patch: Started
-NOTE: Running task 1460 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_patch)
-NOTE: recipe base-files-3.0.14-r0: task do_configure: Succeeded
-NOTE: Running task 1461 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_compile)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_patch: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_unpack: Succeeded
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_unpack: Started
-NOTE: Running task 1462 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_patch)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_unpack: Succeeded
-NOTE: recipe python3-requests-2.34.2-r0: task do_unpack: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running task 1463 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_patch)
-NOTE: Running setscene task 790 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_packagedata_setscene)
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_unpack: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_patch: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_unpack: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_patch: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_create_recipe_spdx: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_unpack: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_patch: Started
-NOTE: Running task 1464 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_patch)
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_patch: Started
-NOTE: Running task 1465 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_patch)
-NOTE: recipe base-files-3.0.14-r0: task do_compile: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_patch: Succeeded
-NOTE: Running task 1466 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_deploy_source_date_epoch)
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_patch: Succeeded
-NOTE: Running task 1467 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_deploy_source_date_epoch)
-NOTE: recipe python3-docutils-0.23.1-r0: task do_patch: Started
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_patch: Succeeded
-NOTE: recipe base-files-3.0.14-r0: task do_compile: Succeeded
-NOTE: Running task 1468 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_deploy_source_date_epoch)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_patch: Started
-NOTE: Running task 1469 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_install)
-NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_patch: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_patch: Succeeded
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_patch: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_patch: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_patch: Succeeded
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_patch: Succeeded
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_patch: Succeeded
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_patch: Succeeded
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe python3-requests-2.34.2-r0: task do_patch: Succeeded
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_patch: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_patch: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: Running setscene task 791 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 792 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 795 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_packagedata_setscene)
-NOTE: Running task 1470 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1471 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1472 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1473 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1474 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1475 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1476 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1477 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1478 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1479 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_create_recipe_spdx)
-NOTE: Running task 1480 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_create_recipe_spdx)
-NOTE: recipe base-files-3.0.14-r0: task do_install: Started
-NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_create_recipe_spdx: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_create_recipe_spdx: Started
-NOTE: recipe gcc-runtime-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe musl-1.2.6+git-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 797 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_packagedata_setscene)
-NOTE: Running setscene task 798 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_packagedata_setscene)
-NOTE: Running setscene task 799 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_packagedata_setscene)
-NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 800 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_populate_sysroot_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: Running setscene task 801 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_recipe_qa_setscene)
-NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_packagedata_setscene: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_deploy_source_date_epoch unihash changed to fdb9b07c1244688f986521c21ed1405463bd180e91b823f7f39cb9a8512996e2
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe base-files-3.0.14-r0: task do_install: Succeeded
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_deploy_source_date_epoch unihash changed to 1d6be98da34df3f703563452cf8dfdb2421b6d8673996145cf72405d7d6a513c
-NOTE: recipe python3-requests-2.34.2-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: Running task 1485 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_package)
-NOTE: recipe musl-1.2.6+git-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: Running setscene task 807 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/musl_git.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 808 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 811 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 814 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_populate_sysroot_setscene)
-NOTE: recipe libgcc-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe base-files-3.0.14-r0: task do_package: Started
-NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe musl-1.2.6+git-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libssp-nonshared-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 817 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/libssp-nonshared.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 819 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/musl/bsd-headers.bb:do_recipe_qa_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 821 of 821 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_recipe_qa_setscene)
-NOTE: recipe libssp-nonshared-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe bsd-headers-1.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe linux-libc-headers-7.2-r0: task do_recipe_qa_setscene: Succeeded
 NOTE: Setscene tasks completed
-NOTE: Running task 1862 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1863 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1893 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1894 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1895 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1964 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1965 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1966 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1967 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1968 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_prepare_recipe_sysroot)
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_prepare_recipe_sysroot: Started
-NOTE: Running task 1969 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1970 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_prepare_recipe_sysroot)
-NOTE: recipe python3-babel-2.19.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_prepare_recipe_sysroot: Started
-NOTE: Running task 1971 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_prepare_recipe_sysroot)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: Running task 1972 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1973 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_prepare_recipe_sysroot)
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1974 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_configure)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1975 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_configure)
-NOTE: Running task 1976 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_configure)
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1977 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_configure)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1978 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1979 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_configure)
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1981 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_prepare_recipe_sysroot)
-NOTE: Running task 1992 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_configure)
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-requests-2.34.2-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_configure: Started
-NOTE: Running task 1993 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_configure)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1994 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_configure)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_configure: Started
-NOTE: Running task 1995 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_configure)
-NOTE: Running task 1996 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_configure)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_configure: Started
-NOTE: Running task 1997 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_configure)
-NOTE: Running task 1998 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_configure)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_configure: Started
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_prepare_recipe_sysroot: Started
-NOTE: Running task 1999 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_configure)
-NOTE: recipe python3-babel-2.19.0-r0: task do_configure: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_configure: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_configure: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_configure: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_configure: Succeeded
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_configure: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_configure: Succeeded
-NOTE: Running task 2000 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_configure_ptest_base)
-NOTE: recipe python3-docutils-0.23.1-r0: task do_configure: Started
-NOTE: Running task 2001 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_compile)
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_configure: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_configure: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_configure: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_configure: Started
-NOTE: Running task 2002 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_compile)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_configure: Succeeded
-NOTE: Running task 2003 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_compile)
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_configure: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_configure: Succeeded
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_configure: Succeeded
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_configure: Succeeded
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_configure: Succeeded
-NOTE: Running task 2004 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_configure_ptest_base)
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_configure_ptest_base: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_configure: Succeeded
-NOTE: Running task 2005 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_configure)
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_configure: Succeeded
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_compile: Started
-NOTE: Running task 2006 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_configure)
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_configure: Succeeded
-NOTE: Running task 2012 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_compile)
-NOTE: Running task 2013 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_compile)
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_configure: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_configure_ptest_base: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_compile: Started
-NOTE: Running task 2014 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_compile)
-NOTE: Running task 2015 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_compile)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_compile: Started
-NOTE: Running task 2016 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_compile)
-NOTE: Running task 2017 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_compile)
-NOTE: Running task 2018 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_compile)
-NOTE: recipe python3-babel-2.19.0-r0: task do_configure_ptest_base: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_configure: Started
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_configure: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_compile: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_compile: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_configure_ptest_base: Succeeded
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_compile: Started
-NOTE: Running task 2019 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_compile)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_compile: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_compile: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_compile: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_compile: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_configure: Succeeded
-NOTE: Running task 2020 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_compile)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_configure: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_compile: Started
-NOTE: Running task 2021 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_compile)
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_compile: Started
-NOTE: Running task 2022 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_configure)
-NOTE: Running task 2023 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_configure)
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_compile: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_configure: Started
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_configure: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_configure: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_configure: Succeeded
-NOTE: Running task 2024 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_compile)
-NOTE: Running task 2025 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_compile)
-NOTE: recipe base-files-3.0.14-r0: task do_package: Succeeded
-NOTE: recipe python3-requests-2.34.2-r0: task do_compile: Started
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_compile: Started
-NOTE: Running task 2026 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_compile)
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_compile: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_compile: Succeeded
-NOTE: Running task 2027 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_install)
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_compile: Succeeded
-NOTE: Running task 2029 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_compile)
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_compile: Succeeded
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_compile: Succeeded
-NOTE: Running task 2039 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_install)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_compile: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_compile: Succeeded
-NOTE: Running task 2041 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_install)
-NOTE: Running task 2042 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_compile_ptest_base)
-NOTE: Running task 2043 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_install)
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_compile: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_install: Started
-NOTE: Running task 2044 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_install)
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_compile: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_compile: Succeeded
-NOTE: Running task 2045 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_install)
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_install: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_compile_ptest_base: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_install: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_install: Started
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_install: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_compile_ptest_base: Succeeded
-NOTE: Running task 2046 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_install)
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_compile: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_install: Started
-NOTE: Running task 2047 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_install)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_compile: Succeeded
-NOTE: Running task 2048 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_install)
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_install: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_install: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_compile: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_install: Started
-NOTE: Running task 2049 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_install)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_install: Succeeded
-NOTE: Running task 2050 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_package)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_compile: Succeeded
-NOTE: Running task 2051 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_install)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_install: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_install: Succeeded
-NOTE: Running task 2052 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_install)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_install: Succeeded
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_install: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_install: Started
-NOTE: Running task 2056 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_packagedata)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_install: Succeeded
-NOTE: Running task 2067 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_package)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_install: Started
-NOTE: Running task 2069 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_package)
-NOTE: recipe base-files-3.0.14-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_package: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_package: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_install: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_install: Succeeded
-NOTE: Running task 2070 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_package)
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_compile: Succeeded
-NOTE: Running task 2071 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_install_ptest_base)
-NOTE: Running task 2072 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_install)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_install: Succeeded
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_package: Started
-NOTE: recipe base-files-3.0.14-r0: task do_packagedata: Succeeded
-NOTE: Running task 2073 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_package)
-NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_packagedata unihash changed to ff2f3a31469fe7e3dfb263cf1242c09603fc78e7fc47e09b8bfcc03a7455ecb7
-NOTE: Running task 2074 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_package)
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_install_ptest_base: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_compile: Succeeded
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_install: Started
-NOTE: Running task 2075 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_install)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package: Started
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_package: Started
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_install_ptest_base: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_install: Succeeded
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_install: Started
-NOTE: Running task 2076 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_package)
-NOTE: Running task 2077 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_package)
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_compile: Succeeded
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_install: Succeeded
-NOTE: Running task 2078 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_install)
-NOTE: recipe python3-requests-2.34.2-r0: task do_compile: Succeeded
-NOTE: Running task 2079 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_package)
-NOTE: Running task 2080 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_install)
-NOTE: recipe python3-docutils-0.23.1-r0: task do_install: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_package: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_package: Started
-NOTE: Running task 2081 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_package)
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_install: Started
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_package: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_install: Started
-NOTE: recipe python3-docutils-0.23.1-r0: task do_package: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_install: Succeeded
-NOTE: Running task 2082 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_package)
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_install: Succeeded
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_package: Started
-NOTE: Running task 2083 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_package)
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_package: Started
-NOTE: recipe python3-requests-2.34.2-r0: task do_install: Succeeded
-NOTE: Running task 2084 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_package)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package: Succeeded
-NOTE: Running task 2085 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_packagedata)
-NOTE: recipe python3-requests-2.34.2-r0: task do_package: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_packagedata: Started
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_install: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_compile: Succeeded
-NOTE: Running task 2086 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_package)
-NOTE: Running task 2087 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_compile_ptest_base)
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_package: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_compile_ptest_base: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_compile_ptest_base: Succeeded
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_package: Succeeded
-NOTE: Running task 2088 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_install)
-NOTE: Running task 2090 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_package)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_install: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_package: Started
-NOTE: Running task 2099 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-roman-numerals_4.1.0.bb:do_packagedata)
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_package: Succeeded
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_package: Succeeded
-NOTE: Running task 2100 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-serializinghtml_2.0.0.bb:do_packagedata)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_install: Succeeded
-NOTE: Running task 2101 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-devhelp_2.0.0.bb:do_packagedata)
-NOTE: Running task 2102 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_package)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package: Succeeded
-NOTE: Running task 2103 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_packagedata)
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_package: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_packagedata: Started
-NOTE: recipe python3-roman-numerals-4.1.0-r0: task do_packagedata: Succeeded
-NOTE: Running task 2112 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_populate_sysroot)
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_package: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_package: Succeeded
-NOTE: Running task 2113 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-imagesize_2.0.1.bb:do_packagedata)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_package: Succeeded
-NOTE: Running task 2114 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-jinja2_3.1.6.bb:do_packagedata)
-NOTE: Running task 2115 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jsmath_2.0.0.bb:do_packagedata)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_populate_sysroot: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-serializinghtml-2.0.0-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-devhelp-2.0.0-r0: task do_packagedata: Succeeded
-NOTE: Running task 2116 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_populate_sysroot)
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_packagedata: Started
-NOTE: Running task 2117 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_populate_sysroot)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_package: Succeeded
-NOTE: Running task 2118 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_package_write_ipk)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_populate_sysroot: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_package: Succeeded
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_populate_sysroot: Started
-NOTE: Running task 2119 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-applehelp_2.0.0.bb:do_packagedata)
-NOTE: Running task 2120 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-htmlhelp_2.1.0.bb:do_packagedata)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package_write_ipk: Started
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_packagedata: Started
-NOTE: recipe python3-imagesize-2.0.1-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-sphinxcontrib-jsmath-2.0.0-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-requests-2.34.2-r0: task do_package: Succeeded
-NOTE: Running task 2121 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_package_write_deb)
-NOTE: Running task 2122 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_package_write_rpm)
-NOTE: recipe python3-jinja2-3.1.6-r0: task do_packagedata: Succeeded
-NOTE: Running task 2123 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-requests_2.34.2.bb:do_packagedata)
-NOTE: Running task 2124 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_package_qa)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_populate_sysroot: Succeeded
-NOTE: Running task 2125 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_create_spdx)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package_write_deb: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package_write_rpm: Started
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_package: Succeeded
-NOTE: recipe python3-requests-2.34.2-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package_qa: Started
-NOTE: Running task 2126 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-qthelp_2.0.0.bb:do_packagedata)
-NOTE: recipe python3-sphinxcontrib-htmlhelp-2.1.0-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-sphinxcontrib-applehelp-2.0.0-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_populate_sysroot: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_create_spdx: Started
-NOTE: Running task 2131 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinxcontrib-jquery_4.1.bb:do_create_spdx)
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_package: Succeeded
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_packagedata: Started
-NOTE: Running task 2132 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-snowballstemmer_3.2.1.bb:do_packagedata)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_create_spdx: Started
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_package: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_packagedata: Started
-NOTE: Running task 2133 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-alabaster_1.0.0.bb:do_packagedata)
-NOTE: recipe python3-requests-2.34.2-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_package: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package_write_ipk: Succeeded
-NOTE: Running task 2134 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_packagedata)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_populate_sysroot: Succeeded
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-qthelp-2.0.0-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_create_spdx: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package_qa: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_create_spdx: Succeeded
-NOTE: recipe python3-snowballstemmer-3.2.1-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_install: Succeeded
-NOTE: Running task 2135 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_install_ptest_base)
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package_write_deb: Succeeded
-NOTE: recipe python3-sphinxcontrib-jquery-4.1-r0: task do_package_write_rpm: Succeeded
-NOTE: recipe python3-alabaster-1.0.0-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_install_ptest_base: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_install_ptest_base: Succeeded
-NOTE: Running task 2136 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_package)
-NOTE: recipe python3-babel-2.19.0-r0: task do_package: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_package: Succeeded
-NOTE: Running task 2137 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_packagedata)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_packagedata: Started
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_packagedata: Succeeded
-NOTE: Running task 2138 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx_9.2.0.bb:do_create_spdx)
-NOTE: Running task 2139 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_package_write_ipk)
-NOTE: Running task 2140 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_package_write_deb)
-NOTE: Running task 2141 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_package_write_rpm)
-NOTE: Running task 2142 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_package_qa)
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_create_spdx: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package_write_ipk: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package_write_deb: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package_write_rpm: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package_qa: Started
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package_qa: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package_write_ipk: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package_write_rpm: Succeeded
-NOTE: recipe python3-sphinx-9.2.0-r0: task do_create_spdx: Succeeded
-NOTE: Running task 2143 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-sphinx-rtd-theme_3.1.1.bb:do_create_package_spdx)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_create_package_spdx: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_package: Succeeded
-NOTE: Running task 2144 of 2149 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-babel_2.19.0.bb:do_packagedata)
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_package_write_deb: Succeeded
-NOTE: recipe python3-babel-2.19.0-r0: task do_packagedata: Started
-NOTE: recipe python3-babel-2.19.0-r0: task do_packagedata: Succeeded
-NOTE: recipe python3-sphinx-rtd-theme-3.1.1-r0: task do_create_package_spdx: Succeeded
-NOTE: recipe python3-docutils-0.23.1-r0: task do_packagedata: Failed
-NOTE: Tasks Summary: Attempted 2144 tasks of which 1926 didn't need to be rerun and 1 failed.
+NOTE: Running task 2133 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_recipe_qa)
+NOTE: Running task 2295 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_write_config)
+NOTE: Running task 2446 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_create_recipe_spdx)
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_recipe_qa: Started
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_write_config: Started
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_create_recipe_spdx: Started
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_write_config: Succeeded
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 2461 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_fetch)
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_fetch: Started
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_fetch: Succeeded
+NOTE: Running task 2462 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_unpack)
+NOTE: Running task 2463 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_prepare_recipe_sysroot)
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_unpack: Started
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_unpack: Succeeded
+NOTE: Running task 2464 of 2479 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_patch)
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_patch: Started
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe igt-gpu-tools-2.7-r0: task do_patch: Failed
+NOTE: Tasks Summary: Attempted 2464 tasks of which 2457 didn't need to be rerun and 1 failed.
 NOTE: Writing buildhistory
 NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261218055904.txt
+NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261218061028.txt
 You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261218055904.txt [-s server]
+  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261218061028.txt [-s server]
 NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
 
 Summary: 1 task failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_packagedata
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/cortexa15t2hf-neon-poky-linux-musleabi/python3-docutils/0.23.1/temp/log.do_packagedata.3706686
-Summary: There were 8 ERROR messages, returning a non-zero exit code.
-ERROR: python3-docutils-0.23.1-r0 do_packagedata: QA Issue: Package version for package python3-docutils-src went backwards which would break package feeds (from 0:0.23.2-r0 to 0:0.23.1-r0) [version-going-backwards]
-ERROR: python3-docutils-0.23.1-r0 do_packagedata: QA Issue: Package version for package python3-docutils-dbg went backwards which would break package feeds (from 0:0.23.2-r0 to 0:0.23.1-r0) [version-going-backwards]
-ERROR: python3-docutils-0.23.1-r0 do_packagedata: QA Issue: Package version for package python3-docutils-staticdev went backwards which would break package feeds (from 0:0.23.2-r0 to 0:0.23.1-r0) [version-going-backwards]
-ERROR: python3-docutils-0.23.1-r0 do_packagedata: QA Issue: Package version for package python3-docutils-dev went backwards which would break package feeds (from 0:0.23.2-r0 to 0:0.23.1-r0) [version-going-backwards]
-ERROR: python3-docutils-0.23.1-r0 do_packagedata: QA Issue: Package version for package python3-docutils-doc went backwards which would break package feeds (from 0:0.23.2-r0 to 0:0.23.1-r0) [version-going-backwards]
-ERROR: python3-docutils-0.23.1-r0 do_packagedata: QA Issue: Package version for package python3-docutils-locale went backwards which would break package feeds (from 0:0.23.2-r0 to 0:0.23.1-r0) [version-going-backwards]
-ERROR: python3-docutils-0.23.1-r0 do_packagedata: QA Issue: Package version for package python3-docutils went backwards which would break package feeds (from 0:0.23.2-r0 to 0:0.23.1-r0) [version-going-backwards]
-ERROR: python3-docutils-0.23.1-r0 do_packagedata: Fatal QA errors were found, failing task.
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/cortexa15t2hf-neon-poky-linux-musleabi/python3-docutils/0.23.1/temp/log.do_packagedata.3706686
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-docutils_0.23.1.bb:do_packagedata) failed with exit code '1'
+  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_patch
+    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/igt-gpu-tools/2.7/temp/log.do_patch.3764041
+Summary: There was 1 ERROR message, returning a non-zero exit code.
+ERROR: igt-gpu-tools-2.7-r0 do_patch: Applying patch '/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools/0001-lib-amdgpu-insert-pause-mnemonic-only-on-x86-x86_64-.patch' on target directory '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/igt-gpu-tools/2.7/sources/igt-gpu-tools-2.7'
+CmdError('quilt --quiltrc /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/igt-gpu-tools/2.7/recipe-sysroot-native/etc/quiltrc push', 1, 'stdout: Applying patch 0001-lib-amdgpu-insert-pause-mnemonic-only-on-x86-x86_64-.patch
+patching file tests/amdgpu/amd_basic.c
+Hunk #1 FAILED at 703.
+1 out of 1 hunk FAILED -- rejects in file tests/amdgpu/amd_basic.c
+Patch 0001-lib-amdgpu-insert-pause-mnemonic-only-on-x86-x86_64-.patch does not apply (enforce with -f)
 
---===============1014432798818159652==
-Content-Type: text/plain; charset="us-ascii"
+stderr: ')
+ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/igt-gpu-tools/2.7/temp/log.do_patch.3764041
+ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-graphics/igt-gpu-tools/igt-gpu-tools_2.7.bb:do_patch) failed with exit code '1'
+
+--===============7162625372696442729==
+Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="igt-gpu-tools-changelog.txt"
 
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme: SRC_URI changed from "https://files.pythonhosted.org/packages/source/s/sphinx_rtd_theme/sphinx_rtd_theme-3.1.0.tar.gz" to "https://files.pythonhosted.org/packages/source/s/sphinx_rtd_theme/sphinx_rtd_theme-3.1.1.tar.gz"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme: PKGV changed from 3.1.0 [default] to 3.1.1 [default]
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme: PV changed from "3.1.0" to "3.1.1"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-dbg: PKGV changed from 3.1.0 [default] to 3.1.1 [default]
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-dbg: PV changed from "3.1.0" to "3.1.1"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-dev: PKGV changed from 3.1.0 [default] to 3.1.1 [default]
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-dev: PV changed from "3.1.0" to "3.1.1"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-doc: PKGV changed from 3.1.0 [default] to 3.1.1 [default]
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-doc: PV changed from "3.1.0" to "3.1.1"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-locale: PKGV changed from 3.1.0 [default] to 3.1.1 [default]
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-locale: PV changed from "3.1.0" to "3.1.1"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-src: PKGV changed from 3.1.0 [default] to 3.1.1 [default]
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-src: PV changed from "3.1.0" to "3.1.1"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-staticdev: PKGV changed from 3.1.0 [default] to 3.1.1 [default]
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme-staticdev: PV changed from "3.1.0" to "3.1.1"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme: PKGSIZE changed from 9957023 to 3609752 (-64%)
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme: FILELIST: directory renamed /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.0.dist-info -> /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.1.dist-info, directory renamed /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.1.dist-info/licenses, removed "/usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.woff2 /us
- r/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.woff2 /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.ttf /usr/l
- ib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.woff /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.ttf /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.eot /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.eot"
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme: PKGV changed from 3.1.0 [default] to 3.1.1 [default]
-packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme/python3-sphinx-rtd-theme: PV changed from "3.1.0" to "3.1.1"
-Changes to packages/x86-64-v3-poky-linux/python3-sphinx-rtd-theme (sysroot):
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.0.dist-info moved to /usr/lib/python3.15/site-packages/sphinx_rtd_theme-3.1.1.dist-info
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bolditalic.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-bold.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-italic.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/Lato/lato-regular.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-bold.woff2 was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.eot was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.ttf was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.woff was removed
-  /usr/lib/python3.15/site-packages/sphinx_rtd_theme/static/fonts/RobotoSlab/roboto-slab-v7-regular.woff2 was removed
+UmVsZWFzZSAyLjcgKDIwMjYtMTItMTcpCi0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoKR2VuZXJh
+bCBjaGFuZ2VzOgotIFN3YXRpIFNoYXJtYSBpcyBhIG5ldyBtYWludGFpbmVyLgotIE5ldyBsaWJ6
+c3RkIGJ1aWxkIGRlcGVuZGVuY3kuIChKYW4gTWFzbGFrKQoKLSBUd28gb3B0aW9uYWwgZGVwZW5k
+ZW5jaWVzIGxpYm5sIGFuZCBsaWJubF9nZW5sIChHZW5lcmljIE5ldGxpbmspIGFyZSBuZWVkZWQK
+ICBmb3IgYnVpbGRpbmcgeGVfZXJyX2luamVjdGlvbiB0ZXN0LiAoUmF2aSBLaXNob3JlIEtvcHB1
+cmF2dXJpKQoKUnVubmVyIGNoYW5nZXM6Ci0gRGVjb2RlIGttc2cgZXNjYXBlcyBmb3IgZG1lc2cg
+cmVnZXggaW4gcmVzdWx0Z2VuLiAoU2h1aWNoZW5nIExpbikKTGlicmFyeSBjaGFuZ2VzOgoKLSBF
+eHRlbmRlZCBQQ0kgaWRzIGZvciBDcmVzY2VudCBJc2xhbmQgKENSSSksIFBhbnRoZXJMYWtlIChQ
+VEwpLCBOb3ZhTGFrZS1QIGFuZAogIE5vdmFMYWtlLVMuIChIaW1hbnNodSBHaXJvdHJhKQoKLSBJ
+bXByb3ZlZCBLTVMgcGl4ZWwgYmxlbmQgbW9kZSBwcm9wZXJ0eSBzZWxlY3Rpb24uIChJY2Vub3d5
+IFpoZW5nKQotIEFkZGVkIGdlbmVyaWMgY29tcHV0ZSBkaXNwYXRjaCBhbmQgY29weV9kd29yZCBm
+b3IgYW1kZ3B1LiAoSnVuaHVhIFNoZW4pCi0gQWRkZWQgc3VwcG9ydCBvZiBnZngxMyBhbWRncHUg
+ZmFtaWx5IElELiAoU3VuaWwgS2hhdHJpKQotIEZvciBYZTIrIHBsYXRmb3JtcyByZXRyaXZlIEdQ
+VSBJUCB2ZXJzaW9uIHZpYSBHTURfSUQuIChYaW4gV2FuZykKVGVzdCBjaGFuZ2VzOgotIEFkZCBY
+ZSBPQSB1bmJpbmQvcmViaW5kIHRlc3Qgd2l0aCBhbiBvcGVuIE9BIHN0cmVhbS4gKFVtZXNoIE5l
+cmxpZ2UgUmFtYXBwYSkKLSBJbXByb3ZlbWVudHMgYW5kIGZpeGVzIGZvciBLTVMgdGVzdHMuIChN
+YXJrIFlhY291YikKLSBBZGRlZCBuZXcgc3VidGVzdHMgZm9yIG91dC1vZi1iYW5kIGFjY2VzcyBl
+eGNlcHRpb24uIChBbmRyemVqIEhhamRhKQotIEltcHJvdmVkIFhlIFBNIHJlc2lkZW5jeSBtZWFz
+dXJpbmcuIChab25neWFvIEJhaSkKLSBJbXByb3ZlZCBzcGlubmVyIGZvciBYZTNwIHBsYXRmb3Jt
+cy4gKFJvZHJpZ28gVml2aSkKLSBGaXhlcyBmb3IgS01TIHRlc3RzLiAoTGluIFR6dSBZYW5nLCBH
+aWwgRGVrZWwpCgotIE5ldyB0ZXN0IGZvciBQbGF0Zm9ybSBNb25pdG9yaW5nIFRlY2hub2xvZ3kg
+KFBNVCkgd2l0aCB0aGUgdGVsZW1ldHJ5IGFuZAogIGNyYXNobG9nIGZvciBDUkkgYW5kIEJNRy4g
+KE1pY2hhZWwgSi4gUnVobCkKCi0gTmV3IEdQVS1hZ25vc3RpYyB0ZXN0IGZvciBHRU1fQ0hBTkdF
+X0hBTkRMRSBpb2N0bC4gKFZpdGFseSBQcm9zeWFrIGFuZAogIERhdmlkIEZyYW5jaXMpCgotIE5l
+dyBhbWRncHUgdW5pZmllZC1pbnRlcmZhY2UgaW9jdGwgZnV6eiBjb3ZlcmFnZS4gKFZpdGFseSBQ
+cm9zeWFrKQotIE5ldyBhbWRncHUgc3VzcGVuZC9yZXN1bWUgdGVzdC4gKFZpdGFseSBQcm9zeWFr
+KQotIE5ldyB0ZXN0cyBmb3IgQU1EIFNQTSAoU3RyZWFtaW5nIFBlcmZvcm1hbmNlIE1vbml0b3Ip
+LiAoVml0YWx5IFByb3N5YWspCi0gSW1wcm92ZWQgS01TIGNvbG9yb3AgdGVzdHMuIChBbGV4IEh1
+bmcpCi0gQWRkZWQgc2ltcGxlIGNvbXB1dGUtc2hhZGVyIHRlc3QgZm9yIHBhbnRob3IuIChEYW5p
+ZWwgU3RvbmUpCgotIE5ldyB0ZXN0cyBmb3IgaW1hZ2luYXRpb24gUG93ZXJWUi4gKEx1aWdpIFNh
+bnRpdmV0dGksIEJyYWplc2ggR3VwdGEgYW5kCiAgR3lleW91bmcgQmFlaykKCi0gRXh0ZW5kZWQg
+S01TIHBsYW5lIHRlc3Qgd2l0aCBtYXggdXBzY2FsaW5nLCBtYXggZG93bnNjYWxpbmcgYW5kIHJv
+dGF0aW9uLgogIChKdWhhLVBla2thIEhlaWtraWxhKQoKLSBOZXcgWGUgdGVzdCBmb3IgQ29tcHV0
+ZSBVbi9Db3JyZWN0YWJsZSBFcnJvciBpbmplY3Rpb24uIChSYXZpIEtpc2hvcmUKICBLb3BwdXJh
+dnVyaSkKCi0gQWRkZWQgY29yZWR1bXAgZGVjb2RlIHZhbGlkYXRpb24gc3VidGVzdHMgZm9yIFhl
+IGVycm9yIGNhcHR1cmUuIChKYW4gTWFzbGFrKQotIE5ldyBhbWRncHUgdGVzdCBmb3IgQU1ER1BV
+X0dFTV9MSVNUX0hBTkRMRVMgaW9jdGwuIChUdnJ0a28gVXJzdWxpbikKLSBBZGRlZCBjb2xkLXJl
+c2V0IHdlZGdlIHN1YnRlc3QgZm9yIFhlLiAoU2sgQW5pcmJhbikKCi0gTmV3IFhlIFNSLUlPViB0
+ZXN0IHRvIHZlcmlmeSBsaW1pdGVkIGFjY2VzcyB0byB0aGUgcmVnaXN0ZXJzIG9uIFZGcy4gKFBp
+b3RyCiAgUGnDs3Jrb3dza2kgYW5kIEx1a2FzeiBMYWd1bmEpCgotIEFkZGVkIGNoZWNrIGZvciBj
+b2xvcm9wIHByb3BlcnRpZXMgb24gYWN0aXZlIGNvbG9yIHBpcGVsaW5lcy4gKE1lbGlzc2EgV2Vu
+KQotIE5ldyBNU00gYnVmZmVyIG9iamVjdHMgdGVzdHMuIChKaXR0YSBWaWduYW4sIFNyaSBWaWR5
+YSBQYXRyYXlhbmkpCgotIEltcHJvdmVkIFhlIGV4ZWMgdGhyZWFkcyBoYW5kbGluZyByZXNldCBy
+ZWplY3Rpb24gaW4gbXVsdGktcXVldWUgaGFuZy4KICAoTmlzaGl0IFNoYXJtYSkKCi0gRXh0ZW5k
+IFhlIFBBVCB0ZXN0aW5nIGZvciBhIG5ldyBkZXZpY2UtY2FjaGUgcG9saWN5IFhBIChXQiBUcmFu
+c2llbnQgQXBwKQogIGZvciBYZTNwLiAoR3VzdGF2byBTb3VzYSkKCi0gQWRkZWQgS01TIGNoYW1l
+bGl1bSBIUEQgc3VidGVzdHMgZm9yIHJ1bnRpbWUgc3VzcGVuZGVkIEQzaG90LiAoUHJhbmF5IFNh
+bWFsYSkKLSBJbXByb3ZlZCBwYW50aG9yIGRldl9xdWVyeSBidWZmZXIgc2l6ZSB0ZXN0cy4gKERl
+Ym9yYWggQnJvdXdlcikKLSBOZXcgYW1kZ3B1IE1FUyByZXNldCB0ZXN0LiAoVml0YWx5IFByb3N5
+YWsgYW5kIEphdGluIEthdGFyaWEpCi0gTmV3IFhlIFJBUyB0ZXN0IGZvciB0aGUgSW50ZWwgR1BV
+IGhlYWx0aCBzdGF0ZS4gKFNvaGFtIFB1cmthaXQpCi0gTmV3IHNyaW92X3BjaV9jb25maWcgZm9y
+IFZGIGNvcmUgY29uZmlnLiAoUGlvdHIgUGnDs3Jrb3dza2kpCi0gQWRkZWQgY2hlY2sgZm9yIGNy
+dGMvb3V0cHV0IGNvbWJpbmF0aW9ucyBmb3IgYmFja2dyb3VuZC1jb2xvci4gKFN3YXRpIFNoYXJt
+YSkKLSBOZXcgc3VidGVzdHMgZm9yIHRidC1hbHQgYW5kIGRpcmVjdCBsaW5rIGZvciBUaHVuZGVy
+Ym9sdCBkb2NrLiAoS3VuYWwgSm9zaGkpCi0gTmV3IGFtZGdwdSBzZG1hIGF0b21pYy1sb29wIHVz
+ZXIgcXVldWUgcmVzZXQgc3VidGVzdC4gKEplc3NlIFpoYW5nKQotIE5ldyBYZSB0ZXN0IGZvciBz
+eW5jIGZpbGUgYWNjZXNzIHBvc3QgcXVldWUgZGVzdHJ1Y3Rpb24uIChUdnJ0a28gVXJzdWxpbikK
+VG9vbHMgY2hhbmdlczoKCi0gSW1wcm92ZWQgaW50ZWxfZ3B1X3RvcCB0byB3b3JrIG9uIFZpcnR1
+YWwgTWFjaGluZSB3aXRoIHZmaW8gYW5kIGlHUFUKICBwYXNzdGhyb3VnaC4gKEthbWlsIEtvbmll
+Y3pueSkKCi0gQWRkZWQgYWNjZWxlcmF0b3IgZGV2aWNlcyB0byBncHV0b3AuIChHeWV5b3VuZyBC
+YWVrKQotIEFkZGVkIFRpbGU2NCB0byBpbnRlbF90aWxpbmdfZGV0ZWN0LiAoWmJpZ25pZXcgS2Vt
+cGN6ecWEc2tpKQotIEFkZGVkIHN1cHBvcnQgZm9yIHBhcmFsbGVsIG11bHRpLVZNIGJ1c3kgbWln
+cmF0aW9uIGluIHZtdGIuIChBZGFtIE1pc3pjemFrKQpBbmQgbWFueSBvdGhlciBidWcgZml4ZXMs
+IGltcHJvdmVtZW50cywgY2xlYW51cHMgYW5kIG5ldyB0ZXN0cy4K
 
---===============1014432798818159652==--
+--===============7162625372696442729==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-igt-gpu-tools-upgrade-2.6-2.7.patch"
+
+RnJvbSA1Y2M3YzIzZWJmNjE4NTJmNmI3MjZlNDkyMDVhMTRkM2U5ZmY0MjQzIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgMTggRGVjIDIwMjYgMDY6MTA6NDMgKzAwMDAKU3ViamVjdDogW1BBVENIXSBp
+Z3QtZ3B1LXRvb2xzOiB1cGdyYWRlIDIuNiAtPiAyLjcKTUlNRS1WZXJzaW9uOiAxLjAKQ29udGVu
+dC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04CkNvbnRlbnQtVHJhbnNmZXItRW5jb2Rp
+bmc6IDhiaXQKClJlbGVhc2UgMi43ICgyMDI2LTEyLTE3KQotLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+LS0KCkdlbmVyYWwgY2hhbmdlczoKLSBTd2F0aSBTaGFybWEgaXMgYSBuZXcgbWFpbnRhaW5lci4K
+LSBOZXcgbGlienN0ZCBidWlsZCBkZXBlbmRlbmN5LiAoSmFuIE1hc2xhaykKCi0gVHdvIG9wdGlv
+bmFsIGRlcGVuZGVuY2llcyBsaWJubCBhbmQgbGlibmxfZ2VubCAoR2VuZXJpYyBOZXRsaW5rKSBh
+cmUgbmVlZGVkCiAgZm9yIGJ1aWxkaW5nIHhlX2Vycl9pbmplY3Rpb24gdGVzdC4gKFJhdmkgS2lz
+aG9yZSBLb3BwdXJhdnVyaSkKClJ1bm5lciBjaGFuZ2VzOgotIERlY29kZSBrbXNnIGVzY2FwZXMg
+Zm9yIGRtZXNnIHJlZ2V4IGluIHJlc3VsdGdlbi4gKFNodWljaGVuZyBMaW4pCkxpYnJhcnkgY2hh
+bmdlczoKCi0gRXh0ZW5kZWQgUENJIGlkcyBmb3IgQ3Jlc2NlbnQgSXNsYW5kIChDUkkpLCBQYW50
+aGVyTGFrZSAoUFRMKSwgTm92YUxha2UtUCBhbmQKICBOb3ZhTGFrZS1TLiAoSGltYW5zaHUgR2ly
+b3RyYSkKCi0gSW1wcm92ZWQgS01TIHBpeGVsIGJsZW5kIG1vZGUgcHJvcGVydHkgc2VsZWN0aW9u
+LiAoSWNlbm93eSBaaGVuZykKLSBBZGRlZCBnZW5lcmljIGNvbXB1dGUgZGlzcGF0Y2ggYW5kIGNv
+cHlfZHdvcmQgZm9yIGFtZGdwdS4gKEp1bmh1YSBTaGVuKQotIEFkZGVkIHN1cHBvcnQgb2YgZ2Z4
+MTMgYW1kZ3B1IGZhbWlseSBJRC4gKFN1bmlsIEtoYXRyaSkKLSBGb3IgWGUyKyBwbGF0Zm9ybXMg
+cmV0cml2ZSBHUFUgSVAgdmVyc2lvbiB2aWEgR01EX0lELiAoWGluIFdhbmcpClRlc3QgY2hhbmdl
+czoKLSBBZGQgWGUgT0EgdW5iaW5kL3JlYmluZCB0ZXN0IHdpdGggYW4gb3BlbiBPQSBzdHJlYW0u
+IChVbWVzaCBOZXJsaWdlIFJhbWFwcGEpCi0gSW1wcm92ZW1lbnRzIGFuZCBmaXhlcyBmb3IgS01T
+IHRlc3RzLiAoTWFyayBZYWNvdWIpCi0gQWRkZWQgbmV3IHN1YnRlc3RzIGZvciBvdXQtb2YtYmFu
+ZCBhY2Nlc3MgZXhjZXB0aW9uLiAoQW5kcnplaiBIYWpkYSkKLSBJbXByb3ZlZCBYZSBQTSByZXNp
+ZGVuY3kgbWVhc3VyaW5nLiAoWm9uZ3lhbyBCYWkpCi0gSW1wcm92ZWQgc3Bpbm5lciBmb3IgWGUz
+cCBwbGF0Zm9ybXMuIChSb2RyaWdvIFZpdmkpCi0gRml4ZXMgZm9yIEtNUyB0ZXN0cy4gKExpbiBU
+enUgWWFuZywgR2lsIERla2VsKQoKLSBOZXcgdGVzdCBmb3IgUGxhdGZvcm0gTW9uaXRvcmluZyBU
+ZWNobm9sb2d5IChQTVQpIHdpdGggdGhlIHRlbGVtZXRyeSBhbmQKICBjcmFzaGxvZyBmb3IgQ1JJ
+IGFuZCBCTUcuIChNaWNoYWVsIEouIFJ1aGwpCgotIE5ldyBHUFUtYWdub3N0aWMgdGVzdCBmb3Ig
+R0VNX0NIQU5HRV9IQU5ETEUgaW9jdGwuIChWaXRhbHkgUHJvc3lhayBhbmQKICBEYXZpZCBGcmFu
+Y2lzKQoKLSBOZXcgYW1kZ3B1IHVuaWZpZWQtaW50ZXJmYWNlIGlvY3RsIGZ1enogY292ZXJhZ2Uu
+IChWaXRhbHkgUHJvc3lhaykKLSBOZXcgYW1kZ3B1IHN1c3BlbmQvcmVzdW1lIHRlc3QuIChWaXRh
+bHkgUHJvc3lhaykKLSBOZXcgdGVzdHMgZm9yIEFNRCBTUE0gKFN0cmVhbWluZyBQZXJmb3JtYW5j
+ZSBNb25pdG9yKS4gKFZpdGFseSBQcm9zeWFrKQotIEltcHJvdmVkIEtNUyBjb2xvcm9wIHRlc3Rz
+LiAoQWxleCBIdW5nKQotIEFkZGVkIHNpbXBsZSBjb21wdXRlLXNoYWRlciB0ZXN0IGZvciBwYW50
+aG9yLiAoRGFuaWVsIFN0b25lKQoKLSBOZXcgdGVzdHMgZm9yIGltYWdpbmF0aW9uIFBvd2VyVlIu
+IChMdWlnaSBTYW50aXZldHRpLCBCcmFqZXNoIEd1cHRhIGFuZAogIEd5ZXlvdW5nIEJhZWspCgot
+IEV4dGVuZGVkIEtNUyBwbGFuZSB0ZXN0IHdpdGggbWF4IHVwc2NhbGluZywgbWF4IGRvd25zY2Fs
+aW5nIGFuZCByb3RhdGlvbi4KICAoSnVoYS1QZWtrYSBIZWlra2lsYSkKCi0gTmV3IFhlIHRlc3Qg
+Zm9yIENvbXB1dGUgVW4vQ29ycmVjdGFibGUgRXJyb3IgaW5qZWN0aW9uLiAoUmF2aSBLaXNob3Jl
+CiAgS29wcHVyYXZ1cmkpCgotIEFkZGVkIGNvcmVkdW1wIGRlY29kZSB2YWxpZGF0aW9uIHN1YnRl
+c3RzIGZvciBYZSBlcnJvciBjYXB0dXJlLiAoSmFuIE1hc2xhaykKLSBOZXcgYW1kZ3B1IHRlc3Qg
+Zm9yIEFNREdQVV9HRU1fTElTVF9IQU5ETEVTIGlvY3RsLiAoVHZydGtvIFVyc3VsaW4pCi0gQWRk
+ZWQgY29sZC1yZXNldCB3ZWRnZSBzdWJ0ZXN0IGZvciBYZS4gKFNrIEFuaXJiYW4pCgotIE5ldyBY
+ZSBTUi1JT1YgdGVzdCB0byB2ZXJpZnkgbGltaXRlZCBhY2Nlc3MgdG8gdGhlIHJlZ2lzdGVycyBv
+biBWRnMuIChQaW90cgogIFBpw7Nya293c2tpIGFuZCBMdWthc3ogTGFndW5hKQoKLSBBZGRlZCBj
+aGVjayBmb3IgY29sb3JvcCBwcm9wZXJ0aWVzIG9uIGFjdGl2ZSBjb2xvciBwaXBlbGluZXMuIChN
+ZWxpc3NhIFdlbikKLSBOZXcgTVNNIGJ1ZmZlciBvYmplY3RzIHRlc3RzLiAoSml0dGEgVmlnbmFu
+LCBTcmkgVmlkeWEgUGF0cmF5YW5pKQoKLSBJbXByb3ZlZCBYZSBleGVjIHRocmVhZHMgaGFuZGxp
+bmcgcmVzZXQgcmVqZWN0aW9uIGluIG11bHRpLXF1ZXVlIGhhbmcuCiAgKE5pc2hpdCBTaGFybWEp
+CgotIEV4dGVuZCBYZSBQQVQgdGVzdGluZyBmb3IgYSBuZXcgZGV2aWNlLWNhY2hlIHBvbGljeSBY
+QSAoV0IgVHJhbnNpZW50IEFwcCkKICBmb3IgWGUzcC4gKEd1c3Rhdm8gU291c2EpCgotIEFkZGVk
+IEtNUyBjaGFtZWxpdW0gSFBEIHN1YnRlc3RzIGZvciBydW50aW1lIHN1c3BlbmRlZCBEM2hvdC4g
+KFByYW5heSBTYW1hbGEpCi0gSW1wcm92ZWQgcGFudGhvciBkZXZfcXVlcnkgYnVmZmVyIHNpemUg
+dGVzdHMuIChEZWJvcmFoIEJyb3V3ZXIpCi0gTmV3IGFtZGdwdSBNRVMgcmVzZXQgdGVzdC4gKFZp
+dGFseSBQcm9zeWFrIGFuZCBKYXRpbiBLYXRhcmlhKQotIE5ldyBYZSBSQVMgdGVzdCBmb3IgdGhl
+IEludGVsIEdQVSBoZWFsdGggc3RhdGUuIChTb2hhbSBQdXJrYWl0KQotIE5ldyBzcmlvdl9wY2lf
+Y29uZmlnIGZvciBWRiBjb3JlIGNvbmZpZy4gKFBpb3RyIFBpw7Nya293c2tpKQotIEFkZGVkIGNo
+ZWNrIGZvciBjcnRjL291dHB1dCBjb21iaW5hdGlvbnMgZm9yIGJhY2tncm91bmQtY29sb3IuIChT
+d2F0aSBTaGFybWEpCi0gTmV3IHN1YnRlc3RzIGZvciB0YnQtYWx0IGFuZCBkaXJlY3QgbGluayBm
+b3IgVGh1bmRlcmJvbHQgZG9jay4gKEt1bmFsIEpvc2hpKQotIE5ldyBhbWRncHUgc2RtYSBhdG9t
+aWMtbG9vcCB1c2VyIHF1ZXVlIHJlc2V0IHN1YnRlc3QuIChKZXNzZSBaaGFuZykKLSBOZXcgWGUg
+dGVzdCBmb3Igc3luYyBmaWxlIGFjY2VzcyBwb3N0IHF1ZXVlIGRlc3RydWN0aW9uLiAoVHZydGtv
+IFVyc3VsaW4pClRvb2xzIGNoYW5nZXM6CgotIEltcHJvdmVkIGludGVsX2dwdV90b3AgdG8gd29y
+ayBvbiBWaXJ0dWFsIE1hY2hpbmUgd2l0aCB2ZmlvIGFuZCBpR1BVCiAgcGFzc3Rocm91Z2guIChL
+YW1pbCBLb25pZWN6bnkpCgotIEFkZGVkIGFjY2VsZXJhdG9yIGRldmljZXMgdG8gZ3B1dG9wLiAo
+R3lleW91bmcgQmFlaykKLSBBZGRlZCBUaWxlNjQgdG8gaW50ZWxfdGlsaW5nX2RldGVjdC4gKFpi
+aWduaWV3IEtlbXBjennFhHNraSkKLSBBZGRlZCBzdXBwb3J0IGZvciBwYXJhbGxlbCBtdWx0aS1W
+TSBidXN5IG1pZ3JhdGlvbiBpbiB2bXRiLiAoQWRhbSBNaXN6Y3phaykKQW5kIG1hbnkgb3RoZXIg
+YnVnIGZpeGVzLCBpbXByb3ZlbWVudHMsIGNsZWFudXBzIGFuZCBuZXcgdGVzdHMuCi0tLQogLi4u
+L3tpZ3QtZ3B1LXRvb2xzXzIuNi5iYiA9PiBpZ3QtZ3B1LXRvb2xzXzIuNy5iYn0gICAgICAgICAg
+ICAgIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0p
+CiByZW5hbWUgbWV0YS9yZWNpcGVzLWdyYXBoaWNzL2lndC1ncHUtdG9vbHMve2lndC1ncHUtdG9v
+bHNfMi42LmJiID0+IGlndC1ncHUtdG9vbHNfMi43LmJifSAoOTclKQoKZGlmZiAtLWdpdCBhL21l
+dGEvcmVjaXBlcy1ncmFwaGljcy9pZ3QtZ3B1LXRvb2xzL2lndC1ncHUtdG9vbHNfMi42LmJiIGIv
+bWV0YS9yZWNpcGVzLWdyYXBoaWNzL2lndC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjcuYmIK
+c2ltaWxhcml0eSBpbmRleCA5NyUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL2ln
+dC1ncHUtdG9vbHMvaWd0LWdwdS10b29sc18yLjYuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1n
+cmFwaGljcy9pZ3QtZ3B1LXRvb2xzL2lndC1ncHUtdG9vbHNfMi43LmJiCmluZGV4IGE0NmIwMDJi
+ODMuLmNmYTYwNzc3YzAgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy9pZ3QtZ3B1
+LXRvb2xzL2lndC1ncHUtdG9vbHNfMi42LmJiCisrKyBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy9p
+Z3QtZ3B1LXRvb2xzL2lndC1ncHUtdG9vbHNfMi43LmJiCkBAIC05LDcgKzksNyBAQCBMSUNFTlNF
+ID0gIk1JVCIKIAogaW5oZXJpdCBtZXNvbiBwa2djb25maWcKIAotU1JDUkVWID0gIjkxNmM3OWNm
+Yjc2NzVjYTAxNjA3ZGNkODIxZjhjNDlkNGY2MzNhNmYiCitTUkNSRVYgPSAiMGMwZmMxNmMwOGZk
+YzAzMmE5YzM2ZDlmZGQ0MzBkOWE2YmIxYTEwOSIKIAogU1JDX1VSSSA9ICJnaXQ6Ly9naXRsYWIu
+ZnJlZWRlc2t0b3Aub3JnL2RybS9pZ3QtZ3B1LXRvb2xzLmdpdDtwcm90b2NvbD1odHRwczticmFu
+Y2g9bWFzdGVyO3RhZz12JHtQVn0gXAogICAgICAgICAgICBmaWxlOi8vMDAwMS1saWItYW1kZ3B1
+LWluc2VydC1wYXVzZS1tbmVtb25pYy1vbmx5LW9uLXg4Ni14ODZfNjQtLnBhdGNoIFwKLS0gCjIu
+NDcuMQoK
+
+--===============7162625372696442729==--
