@@ -1,462 +1,310 @@
-Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2627.1797623027416476814
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4248.1797628720837354504
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 11:43:47 -0800
+ Fri, 18 Dec 2026 13:18:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=ZkjgwYKY;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.178.238, mailfrom: prvs=6812680f5c=venkata.navuduri@windriver.com)
-Received: from pps.filterd (m0250811.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJRm9H231874
-	for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 19:43:46 GMT
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=VmEfLc92;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=6812f97bd8=saisireesha.t@windriver.com)
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJQm3J4091177
+	for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 13:18:40 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
 	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=ZLreQ8/Om
-	orPt8HvitfJ5M8wfF/lCBAcdGT9k1x/e8I=; b=ZkjgwYKYFFnlvJ6TQxycZqiY5
-	TgMhGEDOg5Ai7n4ppd5XMqd0G69YhSZJqh5WcvC/gAx6mtj4Y4UrCdfqo+R5DFRr
-	Y3210g5sJ2JGnYaQZCPfKQPu3713xNGT7VVyhpeBYam5J9anIhxd85PBEkIwIa/M
-	PxZ3juVmUBK7ZCglHCl9c2zwj1BeVdyJdbIJWPSropj5wGSJeKqme7TsMv64UFDb
-	g50KCLcjJWQrZscioasA9tJE4Gw0ZL7c6Q07dbdABb48SDknRsDs+ZqNQ+8LDgke
-	k5+qY/WvLCgi83gYVQOdvlDIEOkioW2tpgg3T2mk2R4KyXYjglHf0glWnunlw==
-Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jgycg1b8r-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 19:43:46 +0000 (GMT)
-Received: from ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.1.2507.61; Fri, 18 Dec 2026 11:43:45 -0800
-Received: from oak-lpgbuild12.wrs.com (10.11.232.110) by
- ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) with Microsoft SMTP Server id
- 15.1.2507.61 via Frontend Transport; Fri, 18 Dec 2026 11:43:45 -0800
-From: Venkata Adhitya Navuduri <Venkata.Navuduri@windriver.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: <Randy.MacLeod@windriver.com>, <sumanth.gavini@windriver.com>,
-        <Rachit.Sharma@windriver.com>,
-        Venkata Adhitya Navuduri
-	<Venkata.Navuduri@windriver.com>
-Subject: [PATCH] valgrind: upgrade 3.28.0 -> 3.28.1
-Date: Fri, 18 Dec 2026 19:43:43 +0000
-Message-ID: <20261218194343.3171496-1-Venkata.Navuduri@windriver.com>
-X-Mailer: git-send-email 2.54.0
-MIME-Version: 1.0
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=MYDR1CRcw
+	fXLKDrvUNzqZZZJxvAjWy8ungG5kRBjqGs=; b=VmEfLc921vEMinekezI52tCXg
+	rmkP4io7eF8OcT5dpthViX38cpczQKHYObiPQGnNod1d2+2Ey5DOz7bH2bIiOoxY
+	qYu81au6Qew7NFzvwYVl10Eq1157gMm9hM1VwrNBE3KBmePsW7wk2RKPoID+0w5A
+	1YRilkkXrdFHastKNDwCx6yJgnDqSROrTcD6+55ZvBSisbX2JNeNNLbIBu+cxDBG
+	PFvYOfUBMPi/tYB0MyNTdEu2+pULZiMvfX3hbeX0exbhRrqlLtPzN9nI2DJl24FL
+	5EvVjqCfkSdBFFQv2y99TR5ViLOigaG8/n51Vgdnam7kCnS6+J/CMo4HVMMVA==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11021090.outbound.protection.outlook.com [40.93.194.90])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jh2e4181g-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 13:18:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=P91jUmqlZHTAcSwehSQYyHAiPZglWNgoZ3dcR/BTilbgENPbKzLX90sk6B5YnEBBWP3kcmWe1Zyw3fOSFtyfdWaolp+Nhg1/zNz1qwFlfbe8PMivTmy7ikluYFao8LJX8xpxdggQQ2g4m9BqYAA+pwYbc9TpXJwEpAJjUbqQX5RAi5To594CT5TMwJygK2GIRSHNW80jrHRHXP+msH8fgTszkdiYVmPLIJ+dCJBHcZnffGhciaG1Wlz6ssIcoAGhZAtwJDmQarOULvYBMNHxLTh61EUv8+4aL60ZFmy0v59vwphHjH9zl5rHgRn7LB+FO8AYpylegwPfitJZ3gAXkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MYDR1CRcwfXLKDrvUNzqZZZJxvAjWy8ungG5kRBjqGs=;
+ b=wL7nboee9qNONsHMcz06OZwv2XBE+5XQLCkN+nJR7veUO+PPICTr5l0vC+Ztt4IFn6BZie0ie01/rHUN2eMIbiz2hfC9aI0tZ4p/a2J9LbfCOZ+/iV97T5dhNwjwhAbDw1/imerTCq9vBhnrNNZE35sAv1A9RJzwYUreS5BOrg0j3Rn+hWOt5wFQCEXdeZegrKmFOPRicsme9T0yLLF7vSU0tasU+YValnVLfsaEYBUxikqaAOWWDFChSEwU1iDdrNGobPTIr+DjnMVeNmoO0H0PTQF3Rjp2GJu3/TodLL20um8xhT641IAR7duDIWo/6NUVenvK8D31jsI72456CQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from SA7PR11MB9594.namprd11.prod.outlook.com (2603:10b6:806:4cf::24)
+ by SN7PR11MB8065.namprd11.prod.outlook.com (2603:10b6:806:2de::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 21:18:36 +0000
+Received: from SA7PR11MB9594.namprd11.prod.outlook.com
+ ([fe80::8471:23b1:c4ab:7102]) by SA7PR11MB9594.namprd11.prod.outlook.com
+ ([fe80::8471:23b1:c4ab:7102%2]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 21:18:36 +0000
+From: Sai Sireesha T <saisireesha.t@windriver.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Randy.MacLeod@windriver.com, quic_vkraleti@quicinc.com
+Subject: [PATCH] systemd: upgrade 262.2 -> 263
+Date: Fri, 18 Dec 2026 15:18:24 -0600
+Message-ID: <20261218211825.3485636-1-saisireesha.t@windriver.com>
+X-Mailer: git-send-email 2.43.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Cc+dd7rl c=1 sm=1 tr=0 ts=6b258cf2 cx=c_pps
- a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
- a=klDOsUkWDRETUCZYPvoE:22 a=vMm7aj2tAAAA:8 a=CCpqsmhAAAAA:8 a=t7CeM3EgAAAA:8
- a=cmWlzMUdAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=6ohNodAXAAAA:8
- a=QyXUC8HyAAAA:8 a=d0DrKYrB6cmGMpM7DCcA:9 a=VY_5OJhKa67Qvev7:21
- a=r6sWxlpsa93XciTrHfvA:22 a=ul9cdbp4aOFLsgKbc677:22 a=FdTzh2GWekK77mhwV6Dw:22
- a=93ApFmx_MQ_BoSUK457J:22 a=0gLUg1G2xj6MhZ7RLP3J:22
-X-Proofpoint-GUID: KGtdwWaNWinFH_FHlnoSVjjC0-7upycp
-X-Proofpoint-ORIG-GUID: KGtdwWaNWinFH_FHlnoSVjjC0-7upycp
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA3OCBTYWx0ZWRfX7tmpwnPfBJhe
- HksaIqifecPg2JpcJFv+1ffP6rh7JM24qwXnvIYQ8CFCpstKSNOWCpy2vcCJkB7pCEdWj7jMNKK
- p+ccS3e5wN5XxKDq+XDOJgxWe1j/5yyC7zV6W6abqRXOVT70OKs5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA3OCBTYWx0ZWRfX6kYKI4stl6Hc
- df7ifeL/jvHVmiPyJAfiSqRQFxikLAg+V9YoNKyLuhOgLgjRijvQQrkKugXO+63xEtG2vAk/b8R
- FcVSyTwumc9kMG+2ZvFth2sBTFKpQwbwxrDlIErUcGDlhuXp7W/JHjpyhnMahWMJuI5zRxuh4A9
- c5CG1T9jtvuw/7jiyA7Gruc4gI+LHDJQAEKRTMCCic8fyxPVJeJ7tnyyuIvOQhvlihcwvlSWVZF
- YgpDXh01PwROHsaj3WF8mSLov4flEREEa/HmybhWzJcPusxs6J35slRa/JR8vfvAxgFbOFvGvsO
- PWZMDuuny0M9pzT1dWK1xgREzc9fA0xNp7k8C5830jFZACz2DiOp63vIPTNTQOnQB4IPJlfT1t6
- PtW9FSBn/+odDnoeIvAk6zIKSYGVCfAroJOGkuxGFYTKYKQXrNvugcTpnUJxWlx2OY7CR0knKnE
- dvBiiIfrVBV/uoXoScA==
+X-ClientProxiedBy: MN2PR07CA0030.namprd07.prod.outlook.com
+ (2603:10b6:208:1a0::40) To SA7PR11MB9594.namprd11.prod.outlook.com
+ (2603:10b6:806:4cf::24)
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA7PR11MB9594:EE_|SN7PR11MB8065:EE_
+X-MS-Office365-Filtering-Correlation-Id: 44194f94-0737-4bbb-f330-08df5d4c7a57
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|52116014|1800799024|10070799003|23010399003|366016|18002099003|261026121527099003|10067099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261022115727099003|261009223027099003|261022075727099003|6133799003|11063799006|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: 7M1DJ9l/h++sT02/4iyreggnhLT5w4L1yLwks4znlpSFcGkaRxDrjGOWyiPdl4iPNue7R4tc/+4U94Ue7X3jguSbZVLtPP1qbDUAS4P/Hq9pjLyPDkYj9ZZrkKBnWWDHh6Pi2IuEMnHy48JvNNi292jbd+H6d8Z3LCwBVRUpNdl1QcCmzm1NF3Ss0WwmkbuZ0Mq4UYdjGOoJoaVb5+b3qDmmXKWeKkpHy28AFC1c6EWYqqO/KpezvWUVvADMPWf3J1oQdz2E3B8RUSLhOJnIXk2WoKxET3SdqJz814DiH0+VyAmA05HuO9yGdo+wZyH3dH7QtoB1q2bGhIGnFKUYI77gdIuSJi+igKWi6FRcDlTj0b7zA9R/pQiYawzdEaI52lKD7JVH6qiYNtDkGbqZoYPLO3TPQ96GeUsDEBWw9nBUVZGicghIPc1vYEelUnlsJ8Ua8OK6cKpfCPAT/x8fNh/v5YQGmXJAWWxM3pW5+dgkMcv/zERimGPN8jwzlytx+kW1P4D+xgrYQaWer/CADq0A92ILSBz80QdmRv/zw5P5ujH98Bx1HZd/HfZQWJB0uNlk3csQ0EW9vV7wBOZBbu2/O7yF6+OtDYBPpBGGOBzF5WK/oq7JWz18raJZr4++QOKnAff/snmo/irgu94sn10qJI4IlNv/tRv7A8XhyfI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA7PR11MB9594.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(1800799024)(10070799003)(23010399003)(366016)(18002099003)(261026121527099003)(10067099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022115727099003)(261009223027099003)(261022075727099003)(6133799003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?naIdhqJ+Y1Fw7BmUAISVpn373xEQ3G9STc5+dBW0rU9KHaaJlq0UtyPiJhye?=
+ =?us-ascii?Q?2ApuofV5DqbPPaoUovAZ9CIvHGm4ZiOevp82NSpI7jZohzImgqtiqnIL3pFG?=
+ =?us-ascii?Q?y6IlrHuDJEqHnAukqg7u8xdLRc5/YCIwHLv+E7Ux76BWpJXJvIO2DSSrr2Pr?=
+ =?us-ascii?Q?/d/aIA6AhqCLbdWB7FcKyrPOTFmrjWjc7RG0vBg2sAL6YcjGS9xG+WtmiWjn?=
+ =?us-ascii?Q?hajJaDwkJaFEtb8YW8e8zif1pqKoIAfJTdF/k4AB1afhsQWktw/HUlMatQuO?=
+ =?us-ascii?Q?RKj3N/woDm/896fjQoxyM+fRDeWxDZY7AZ8amo2byoTpUFnHwwbrd8kA5Ies?=
+ =?us-ascii?Q?v6XldqpSiQo5bDMLtnx147Ej+Fmj//Cjvi7CLjJNRvEDvzMdT2RyBlHMk8Tq?=
+ =?us-ascii?Q?/JIvwgTsLRKGgkbUipPU4YObzfVHtHvq1cKHbtvsd1LlXIFuOyvdXQFgZHy2?=
+ =?us-ascii?Q?dZWEThEpQpyy4V2AMKn5OnqtH3IkBNao+HT2Lw7/STPvjCWI4bNJByOSiTuy?=
+ =?us-ascii?Q?1mhgS4zEXQjZCpHyvhZECZG6TvJuxvxkn2QfTXtYiN+HTEL4wL87HEJL3PvW?=
+ =?us-ascii?Q?MUl0BtXraLsJtQtbwqPIhW6hbMxeE6WX9kfSvlAhSSuvoZl4c2k8FtsGJZtu?=
+ =?us-ascii?Q?mL3WbJ8YIl40fZvixfSHZG82MACpefv2on7Q8rWy05nBE0FfFm4mAYj2k/Es?=
+ =?us-ascii?Q?0ZfsFCLQ4o8TNnJUexJaQpyF6RVTERXNhPB+bdy9WD9SsFwzOYzgoUuxHlNX?=
+ =?us-ascii?Q?/DGo+OUa/svqWuWEqDpEsdd+WZbMlF1YA1Z0jy1nsgzqeqGHqXiKOHYnvPcf?=
+ =?us-ascii?Q?nFjUY2A/HVSIcH5XoAG7hwT9SGy1P2Wi31iFMfl0rCs3IaO60hEoNzrcNXSj?=
+ =?us-ascii?Q?beCiuzzJJzdNH/qjmM0+Pf2DTq5mKJ2eeTtPg2tILadH9NJZiAHmmyjCFRKp?=
+ =?us-ascii?Q?6xsTYaGjl46nc+1xre+UZTEGSjHQpkmiIIVy6ODVo4Y/WfzAiCWuFCT/Swl9?=
+ =?us-ascii?Q?lKQaEWSQ+HRpyQ6CQEiuRQ+Hg6NhAVqqehBIM2Wc6QuihAnViUWz3uyfec6+?=
+ =?us-ascii?Q?klfhK8jtX97A0kAdyVcjJu4T3qTfqSjO9WFlIozzh8LVTeF+t8znTNQ/fN90?=
+ =?us-ascii?Q?UBX8Ka8+9Aj9asXILXQsTPIARlskW2MyymzCu1sy5RxgFTes43HWcxjCckPe?=
+ =?us-ascii?Q?AWLf+fbbOMhKucRAtLLimGaV3WdtegkLE27Yoyn2mbQGiIg7/cQOAqZeOOfA?=
+ =?us-ascii?Q?85MuDELt1Z/U+EWmzBC3GsrT2KOzwKrrk4SFAAzltm668mrPmESdSyEEiggP?=
+ =?us-ascii?Q?4D2EFfGUwvltTaD0jQ7WXzrxR/iBdpjMwyIc33UpwE7ZRhg2NYkm0UDOW/6/?=
+ =?us-ascii?Q?66mbd9a7k1DgtKqUO79NXTyMiqpnbFsEihtE2TB18n0SAOkIjzl/2SfJrXh+?=
+ =?us-ascii?Q?mthnSrXNkTcafmdARm4xsS0rNz/od+yqEH1JbXk/qJ48kNruVygPJw1snDgL?=
+ =?us-ascii?Q?OA/7r0o8Jb0jbvE/evO5/tcHYS4g0dY2UzREm7wv7nPy+CWsuoQEw7kZ3uNA?=
+ =?us-ascii?Q?u/1I9J3n1zYN5fnTAzkZ4Cp1eWwRCba+Sj2Ivb5EnqYZOAAPrwM/zB5UZjEP?=
+ =?us-ascii?Q?be0hYdIqWtM9yCwxq5/L5hMl/pYkf/2jH4ZfYRhhwSBj0srAZUPtc7oGfZuB?=
+ =?us-ascii?Q?7g7vZ9uIAlbjNmBAwiasUyP0aoAI2g0RZIIFBA+BXdnL7xL1vORmldnvGzxq?=
+ =?us-ascii?Q?67a/CZCbN6O49Srxbm1Mjz43fG2KMl3sYPYRRgnXD2QlR8uBIxkMJrpauxIR?=
+X-MS-Exchange-AntiSpam-MessageData-1: WbNteRVi4DgyTxT0guPiS5hYmetM5Em9TpM=
+X-Exchange-RoutingPolicyChecked: Egolv+oeaJ0lFOeuGFx2NTBy3aivsJ1LB4jnBSnDZFZFdk/Ujunvmo5SNag85elCdY6fF4ca/YczcrFKcAF3gRMUbzWpZUZuf4fShyadZwvHQXO5RtcYRMdf2AFezYN/a5Omk9uLXkjFEXAzSyoLmk6Jv5cLMcUTGZm1rQyTJoeM8zKT+SsIV6W4niXQxnH7sWuC/pPwgyYbmgUNKZq0+reof8A8bM0Vy2FE42VB/e4Qodai6xLXKqiFlu9jT+YjjRnyYAyhUGXIxugXW6hH6je1J9errzUcxBRyG80GV1XnZIKsyKYanI6qODFv8wYO6RYIzqiJhYtWW6qx2sQBpQ==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 44194f94-0737-4bbb-f330-08df5d4c7a57
+X-MS-Exchange-CrossTenant-AuthSource: SA7PR11MB9594.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:18:36.2128
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: S2LwDXzsX7FrGPXbuVQj6LdAfPBRKfnBR4lxgjTY4c/wSCUFYQLRLFRsAVsR6FAfQDVEC+StdPSMV75GEcCOuKQpVlZLnnCd4XGNYFDem0A=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR11MB8065
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=SvAFe/O0 c=1 sm=1 tr=0 ts=6b25a330 cx=c_pps
+ a=1SMuVRNdJx3IktO2ty4UNg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22 a=NEAV23lmAAAA:8
+ a=t7CeM3EgAAAA:8 a=0FD05c-RAAAA:8 a=bEZxtW5vny_EwoRTHLgA:9
+ a=fpRwuGM0qLoYkC5b:21 a=FdTzh2GWekK77mhwV6Dw:22 a=l1rpMCqCXRGZwUSuRcM3:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA4NCBTYWx0ZWRfX/d2wol7fjqrX
+ vv8nntkC8PdPzpFGn9b9Hp/kRZ8R+wo68dOyNAGq/7dAJYeqDeDEi37IT9OMpBqdWM+404VO7m9
+ otMbHEJo83EUz78Js+EXUovFC2XhOfqG0FSycqOqYaToPtHoD37klax7ovjyZ/q1CXmD6gXU3/X
+ 8HmVan7m/jg5RHxAdsJ5vf0hUsejcx7ACD3HaQsoHb3a/nJiCbNfjP5c08JHoPmXNSWcNexSdej
+ kgmiBlbmCNawMerIIX1w/sCeeFjh/wzdzKQKz6PBtbs054s6TbBeNg3m6Kr4Enp4977BNvqyy+t
+ PM6rCIy3lSQrbIiWRMjOPV/iuIFuiDhzGOKkZhi5Q66MlGBZiSsmcTQZXXwZkOkTkDDluwbIQZy
+ iXqq5TvwIF3dRJHS2Aopw1JaL+EZjgr39e39/3iz+e87F3gFFqDaebYB+0Qc/GUToUQp0DkEdgh
+ RVRELUcsK9Xj0f7OFRw==
+X-Proofpoint-ORIG-GUID: iFKYDv3P7KUfbZ0TXVLYxCWbpkF8CM7U
+X-Proofpoint-GUID: 8ZoqoOnF1NEAGG2kuuO-iuYb6pDVqiu3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA4NCBTYWx0ZWRfX/K96frdiQl+A
+ k1Fe32HB1ZayOBLhvN60COx6x8Dj41Jw3Ur3Xc92d715Ty9Km8uiNpRZy7ZB0euk+mtb2CrOAvE
+ uVPg7yGWYnhha/Iplcyup+/pBDWAkAZRwrcQGEBuObUUAHGwLcvl
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 priorityscore=1501 adultscore=0 suspectscore=0
- phishscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1011
+ phishscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180078
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180084
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 19:43:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253331
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 21:18:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253332
 Content-Type: text/plain; charset="utf-8"
 
-Release notes: https://valgrind.org/docs/manual/dist.news.html
+Compare: https://github.com/systemd/systemd/compare/v262.2...v263
 
-3.28.1 is a point release with bug fixes and a new "target valgrind" GDB wrapper. The package now
-also ships /usr/libexec/valgrind/valgrind-vgdb.py.
+- Refresh Handle-missing-STATX_MNT_ID patch context (chase.c gained
+  CHASE_MUST_BE_REGULAR_FS between 262.2 and 263)
+- Add FILES entries for new installed paths:
+    - ${sysconfdir}/machine-tags.d, ${nonarch_libdir}/machine-tags.d
+    - udev rules: 60-persistent-usb, 61-block-hwdb, 80-thunderbolt
 
-Refresh the patches for the new version. The changes are only in the patch headers and hunk
-offsets; no patch content changed.
-
-Tested on qemux86-64 with core-image-minimal including valgrind: valgrind --version reports
-3.28.1, and "valgrind ls /" runs with 0 errors. testimage passed.
-
-Signed-off-by: Venkata Adhitya Navuduri <Venkata.Navuduri@windriver.com>
+Signed-off-by: Sai Sireesha T <saisireesha.t@windriver.com>
 ---
- ...-configure.ac-do-not-fail-the-arm64-test-.patch |  8 ++++----
- ...figure-Drop-setting-mcpu-cortex-a8-on-arm.patch |  4 ++--
- .../0001-docs-Disable-manual-validation.patch      |  2 +-
- ...lter.c-workaround-off64_t-not-defined-in-.patch |  2 +-
- ...rop-setting-mcpu-to-cortex-a8-on-arm-arch.patch |  2 +-
- ...1-memcheck-tests-Fix-timerfd-syscall-test.patch | 10 +++++-----
- ...check-vgtests-remove-fullpath-after-flags.patch |  2 +-
- ...s-fdleak_cmsg.stderr.exp-adjust-tmp-paths.patch |  2 +-
- .../0001-tests-arm-Use-O-instead-of-O0.patch       |  2 +-
- ...grind-filter_xml_frames-do-not-filter-usr.patch |  2 +-
- ...rrect-include-directive-path-for-config.h.patch |  2 +-
- ...4-Bug-519254-arm64-decode-RETAA-and-RETAB.patch | 14 +++++++-------
- ...-Bug-519254-arm64-decode-STLUR-and-LDAPUR.patch | 14 +++++++-------
- ...upport-for-PPC-instructions-mfatbu-mfatbl.patch |  2 +-
- ...d-neon-for-targets-which-don-t-support-it.patch |  2 +-
- .../valgrind/valgrind/fixed-perl-path.patch        |  2 +-
- ...opriate-march-mcpu-mfpu-for-ARM-test-apps.patch |  2 +-
- ...-make-ld-XXX.so-strlen-intercept-optional.patch |  2 +-
- .../{valgrind_3.28.0.bb => valgrind_3.28.1.bb}     |  2 +-
- 19 files changed, 39 insertions(+), 39 deletions(-)
- rename meta/recipes-devtools/valgrind/{valgrind_3.28.0.bb => valgrind_3.28.1.bb} (98%)
+ ...ve_262.2.bb => systemd-boot-native_263.bb} |  0
+ ...temd-boot_262.2.bb => systemd-boot_263.bb} |  0
+ ...e_262.2.bb => systemd-tools-native_263.bb} |  0
+ meta/recipes-core/systemd/systemd.inc         |  4 ++--
+ ...issing-STATX_MNT_ID-on-older-kernels.patch | 24 +++++++++----------
+ .../{systemd_262.2.bb => systemd_263.bb}      |  5 ++++
+ 6 files changed, 19 insertions(+), 14 deletions(-)
+ rename meta/recipes-core/systemd/{systemd-boot-native_262.2.bb => systemd-boot-native_263.bb} (100%)
+ rename meta/recipes-core/systemd/{systemd-boot_262.2.bb => systemd-boot_263.bb} (100%)
+ rename meta/recipes-core/systemd/{systemd-tools-native_262.2.bb => systemd-tools-native_263.bb} (100%)
+ rename meta/recipes-core/systemd/{systemd_262.2.bb => systemd_263.bb} (99%)
 
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-Bug-5277723-configure.ac-do-not-fail-the-arm64-test-.patch b/meta/recipes-devtools/valgrind/valgrind/0001-Bug-5277723-configure.ac-do-not-fail-the-arm64-test-.patch
-index 01cc6eec4c..5a1ec0e7e0 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-Bug-5277723-configure.ac-do-not-fail-the-arm64-test-.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-Bug-5277723-configure.ac-do-not-fail-the-arm64-test-.patch
-@@ -1,4 +1,4 @@
--From c40ce55b02b89b31a0bed9e0d2586be80681de64 Mon Sep 17 00:00:00 2001
-+From f57ccb817f6ea36be2851a865cd6e0a0615d80c7 Mon Sep 17 00:00:00 2001
- From: Rudi Heitbaum <rudi@heitbaum.com>
- Date: Sat, 24 Oct 2026 12:00:00 +1100
- Subject: [PATCH] Bug 5277723 - configure.ac: do not fail the arm64 test probes
-@@ -24,10 +24,10 @@ Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-  1 file changed, 6 insertions(+)
+diff --git a/meta/recipes-core/systemd/systemd-boot-native_262.2.bb b/meta/recipes-core/systemd/systemd-boot-native_263.bb
+similarity index 100%
+rename from meta/recipes-core/systemd/systemd-boot-native_262.2.bb
+rename to meta/recipes-core/systemd/systemd-boot-native_263.bb
+diff --git a/meta/recipes-core/systemd/systemd-boot_262.2.bb b/meta/recipes-core/systemd/systemd-boot_263.bb
+similarity index 100%
+rename from meta/recipes-core/systemd/systemd-boot_262.2.bb
+rename to meta/recipes-core/systemd/systemd-boot_263.bb
+diff --git a/meta/recipes-core/systemd/systemd-tools-native_262.2.bb b/meta/recipes-core/systemd/systemd-tools-native_263.bb
+similarity index 100%
+rename from meta/recipes-core/systemd/systemd-tools-native_262.2.bb
+rename to meta/recipes-core/systemd/systemd-tools-native_263.bb
+diff --git a/meta/recipes-core/systemd/systemd.inc b/meta/recipes-core/systemd/systemd.inc
+index ec21358d19..fca4c345ee 100644
+--- a/meta/recipes-core/systemd/systemd.inc
++++ b/meta/recipes-core/systemd/systemd.inc
+@@ -13,8 +13,8 @@ LICENSE:libsystemd = "LGPL-2.1-or-later"
+ LIC_FILES_CHKSUM = "file://LICENSE.GPL2;md5=c09786363500a9acc29b147e6e72d2c6 \
+                     file://LICENSE.LGPL2.1;md5=be0aaf4a380f73f7e00b420a007368f2"
  
- diff --git a/configure.ac b/configure.ac
--index 60c3861da..c1dbcbab7 100644
-+index 1733a89..dd0b11e 100644
- --- a/configure.ac
- +++ b/configure.ac
--@@ -4144,6 +4144,9 @@ AC_MSG_RESULT([yes])
-+@@ -4164,6 +4164,9 @@ AC_MSG_RESULT([yes])
-  ], [
-  ac_have_armv82_dotprod_feature=no
-  AC_MSG_RESULT([no])
-@@ -37,7 +37,7 @@ index 60c3861da..c1dbcbab7 100644
-  ])
-  CFLAGS="$save_CFLAGS"
+-SRCREV = "63511d7283d7d0e2a2fc28075481afaf1a7be8f5"
+-SRCBRANCH = "v262-stable"
++SRCREV = "43cffb16c8aa4da3a4511c8636e3ec925fab15c3"
++SRCBRANCH = "v263-stable"
+ SRC_URI = "git://github.com/systemd/systemd.git;protocol=https;branch=${SRCBRANCH};tag=v${PV}"
+ 
+ CVE_PRODUCT = "systemd"
+diff --git a/meta/recipes-core/systemd/systemd/Handle-missing-STATX_MNT_ID-on-older-kernels.patch b/meta/recipes-core/systemd/systemd/Handle-missing-STATX_MNT_ID-on-older-kernels.patch
+index 10b1b258ae..83767515db 100644
+--- a/meta/recipes-core/systemd/systemd/Handle-missing-STATX_MNT_ID-on-older-kernels.patch
++++ b/meta/recipes-core/systemd/systemd/Handle-missing-STATX_MNT_ID-on-older-kernels.patch
+@@ -28,11 +28,11 @@ Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
+  3 files changed, 81 insertions(+), 4 deletions(-)
+ 
+ diff --git a/src/basic/chase.c b/src/basic/chase.c
+-index ff879aefa5..1d6199d17b 100644
++index 7535fca..964da18 100644
+ --- a/src/basic/chase.c
+ +++ b/src/basic/chase.c
+-@@ -45,7 +45,7 @@
+-         (CHASE_MUST_BE_DIRECTORY|CHASE_MUST_BE_REGULAR|CHASE_MUST_BE_SOCKET)
++@@ -50,7 +50,7 @@
++         (CHASE_MUST_BE_DIRECTORY|CHASE_MUST_BE_REGULAR|CHASE_MUST_BE_SOCKET|CHASE_MUST_BE_REGULAR_FS)
   
--@@ -4164,6 +4167,9 @@ AC_MSG_RESULT([yes])
-+@@ -4184,6 +4187,9 @@ AC_MSG_RESULT([yes])
-  ], [
-  ac_have_armv8_crypto=no
-  AC_MSG_RESULT([no])
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-configure-Drop-setting-mcpu-cortex-a8-on-arm.patch b/meta/recipes-devtools/valgrind/valgrind/0001-configure-Drop-setting-mcpu-cortex-a8-on-arm.patch
-index 105a2c3995..b373c19df8 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-configure-Drop-setting-mcpu-cortex-a8-on-arm.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-configure-Drop-setting-mcpu-cortex-a8-on-arm.patch
-@@ -1,4 +1,4 @@
--From d8ebc7316648ad5880ef91c58ff88a21bbf33a3b Mon Sep 17 00:00:00 2001
-+From 8c525f494877b453c4ae193b7c8fe062f086a6b6 Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Fri, 10 May 2024 16:27:34 -0700
- Subject: [PATCH] configure: Drop setting mcpu=cortex-a8 on arm
-@@ -16,7 +16,7 @@ Signed-off-by: Khem Raj <raj.khem@gmail.com>
-  1 file changed, 2 insertions(+), 2 deletions(-)
- 
- diff --git a/configure.ac b/configure.ac
--index 60c3861..fcfe8e2 100644
-+index 93447d6..47b471c 100644
- --- a/configure.ac
- +++ b/configure.ac
- @@ -309,13 +309,13 @@ case "${host_cpu}" in
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-docs-Disable-manual-validation.patch b/meta/recipes-devtools/valgrind/valgrind/0001-docs-Disable-manual-validation.patch
-index 0111d5708e..264a111c7e 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-docs-Disable-manual-validation.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-docs-Disable-manual-validation.patch
-@@ -1,4 +1,4 @@
--From b5f080fac99a060ff5bbd97ee6c84e8b92a57365 Mon Sep 17 00:00:00 2001
-+From 3383f68f681c975db8d3bf29308edafc5b567c16 Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Thu, 13 Jan 2022 18:26:02 -0800
- Subject: [PATCH] docs: Disable manual validation
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-getdents_filter.c-workaround-off64_t-not-defined-in-.patch b/meta/recipes-devtools/valgrind/valgrind/0001-getdents_filter.c-workaround-off64_t-not-defined-in-.patch
-index 9889a06c62..8c004bc3ca 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-getdents_filter.c-workaround-off64_t-not-defined-in-.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-getdents_filter.c-workaround-off64_t-not-defined-in-.patch
-@@ -1,4 +1,4 @@
--From 286f86a330efc0d38bb60cc47e9163cc2783f310 Mon Sep 17 00:00:00 2001
-+From a3ea22a107b1c756f2f52663824516f981053413 Mon Sep 17 00:00:00 2001
- From: Alyssa Ross <hi@alyssa.is>
- Date: Sun, 2 Nov 2025 16:43:47 +0100
- Subject: [PATCH] Avoid Glibc-specific ino64_t/off64_t
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-makefiles-Drop-setting-mcpu-to-cortex-a8-on-arm-arch.patch b/meta/recipes-devtools/valgrind/valgrind/0001-makefiles-Drop-setting-mcpu-to-cortex-a8-on-arm-arch.patch
-index 866dee3165..3423db241d 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-makefiles-Drop-setting-mcpu-to-cortex-a8-on-arm-arch.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-makefiles-Drop-setting-mcpu-to-cortex-a8-on-arm-arch.patch
-@@ -1,4 +1,4 @@
--From 95f0afde244178821847030ea3efd1996c9f9142 Mon Sep 17 00:00:00 2001
-+From 13fbad7ac3f51c0674a5cfac51e2b2c45d7f90a1 Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Thu, 20 Apr 2017 10:11:16 -0700
- Subject: [PATCH] makefiles: Drop setting -mcpu to cortex-a8 on arm
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-memcheck-tests-Fix-timerfd-syscall-test.patch b/meta/recipes-devtools/valgrind/valgrind/0001-memcheck-tests-Fix-timerfd-syscall-test.patch
-index e362ae6f88..cb3610580f 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-memcheck-tests-Fix-timerfd-syscall-test.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-memcheck-tests-Fix-timerfd-syscall-test.patch
-@@ -1,4 +1,4 @@
--From 7676a737160ddd450b2d22f7f96d7f445c65cabb Mon Sep 17 00:00:00 2001
-+From 5877377cae321416d1f1012d2d4df05805e770b5 Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Mon, 9 Mar 2020 16:30:19 -0700
- Subject: [PATCH] memcheck/tests: Fix timerfd syscall test
-@@ -16,10 +16,10 @@ Signed-off-by: Khem Raj <raj.khem@gmail.com>
-  3 files changed, 15 insertions(+), 3 deletions(-)
- 
- diff --git a/config.h.in b/config.h.in
--index 7db71e8..8800fc9 100644
-+index ce2a985..536a7a2 100644
- --- a/config.h.in
- +++ b/config.h.in
--@@ -442,6 +442,9 @@
-+@@ -445,6 +445,9 @@
-  /* Define to 1 if you have the <sys/sysnvl.h> header file. */
-  #undef HAVE_SYS_SYSNVL_H
+  static int chase_statx(int fd, ChaseFlags chase_flags, struct statx *ret) {
+ -        int statx_flags = 0;
+@@ -40,7 +40,7 @@ index ff879aefa5..1d6199d17b 100644
   
-@@ -30,10 +30,10 @@ index 7db71e8..8800fc9 100644
-  #undef HAVE_SYS_TIME_H
+          /* Querying fresh attributes of a mount point root on a network file system (e.g. NFS) makes
+           * the kernel revalidate them with the server, which blocks if the server is unreachable.
+-@@ -53,7 +53,7 @@ static int chase_statx(int fd, ChaseFlags chase_flags, struct statx *ret) {
++@@ -58,7 +58,7 @@ static int chase_statx(int fd, ChaseFlags chase_flags, struct statx *ret) {
+          if (FLAGS_SET(chase_flags, CHASE_NO_SYNC))
+                  statx_flags |= AT_STATX_DONT_SYNC;
   
- diff --git a/configure.ac b/configure.ac
--index fcfe8e2..33acca6 100644
-+index 47b471c..1733a89 100644
- --- a/configure.ac
- +++ b/configure.ac
--@@ -5334,6 +5334,7 @@ AC_CHECK_HEADERS([       \
-+@@ -5370,6 +5370,7 @@ AC_CHECK_HEADERS([       \
-          sys/syscall.h    \
-          sys/sysnvl.h     \
-          sys/time.h       \
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-memcheck-vgtests-remove-fullpath-after-flags.patch b/meta/recipes-devtools/valgrind/valgrind/0001-memcheck-vgtests-remove-fullpath-after-flags.patch
-index 3d6f80c6c2..8a8fe9c847 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-memcheck-vgtests-remove-fullpath-after-flags.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-memcheck-vgtests-remove-fullpath-after-flags.patch
-@@ -1,4 +1,4 @@
--From 2ebd36d1190bb16ff537ab2189802c025803b116 Mon Sep 17 00:00:00 2001
-+From cfbbd68d12fef8286a828039103192033a13fbd6 Mon Sep 17 00:00:00 2001
- From: Stacy Gaikovaia <Stacy.Gaikovaia@windriver.com>
- Date: Wed, 16 Sep 2020 13:45:07 -0400
- Subject: [PATCH] memcheck vgtests remove fullpath-after flags
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-none-tests-fdleak_cmsg.stderr.exp-adjust-tmp-paths.patch b/meta/recipes-devtools/valgrind/valgrind/0001-none-tests-fdleak_cmsg.stderr.exp-adjust-tmp-paths.patch
-index 9e2f179252..81dd01cf52 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-none-tests-fdleak_cmsg.stderr.exp-adjust-tmp-paths.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-none-tests-fdleak_cmsg.stderr.exp-adjust-tmp-paths.patch
-@@ -1,4 +1,4 @@
--From e0efed171478290f06a186b809b4de1d30b69035 Mon Sep 17 00:00:00 2001
-+From 807b1bf4663c70be075420e54dc9e3cdbe141795 Mon Sep 17 00:00:00 2001
- From: Alexander Kanavin <alex.kanavin@gmail.com>
- Date: Fri, 24 Jan 2020 17:55:39 +0100
- Subject: [PATCH] none/tests/fdleak_cmsg.stderr.exp: adjust /tmp paths
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-tests-arm-Use-O-instead-of-O0.patch b/meta/recipes-devtools/valgrind/valgrind/0001-tests-arm-Use-O-instead-of-O0.patch
-index b1a27dfee3..603e672c70 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-tests-arm-Use-O-instead-of-O0.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-tests-arm-Use-O-instead-of-O0.patch
-@@ -1,4 +1,4 @@
--From 12fec29880ae4b1ce8ac98f6fa54323264ecdd11 Mon Sep 17 00:00:00 2001
-+From 76401db70621f8a6fd7d33f1825f8b9cb4a9597f Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Fri, 10 May 2024 17:44:47 -0700
- Subject: [PATCH] tests/arm: Use -O instead of -O0
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0001-valgrind-filter_xml_frames-do-not-filter-usr.patch b/meta/recipes-devtools/valgrind/valgrind/0001-valgrind-filter_xml_frames-do-not-filter-usr.patch
-index 686f6b2692..078a3f29e2 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0001-valgrind-filter_xml_frames-do-not-filter-usr.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0001-valgrind-filter_xml_frames-do-not-filter-usr.patch
-@@ -1,4 +1,4 @@
--From 0965cb629d9fe745e4b903510345178c81523118 Mon Sep 17 00:00:00 2001
-+From a19314dcc95742121c79fead059d874c028412d6 Mon Sep 17 00:00:00 2001
- From: Randy MacLeod <Randy.MacLeod@windriver.com>
- Date: Mon, 13 May 2019 17:12:21 -0400
- Subject: [PATCH] valgrind: filter_xml_frames: do not filter /usr
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0003-correct-include-directive-path-for-config.h.patch b/meta/recipes-devtools/valgrind/valgrind/0003-correct-include-directive-path-for-config.h.patch
-index 71196df8a3..a5e19eebd5 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0003-correct-include-directive-path-for-config.h.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0003-correct-include-directive-path-for-config.h.patch
-@@ -1,4 +1,4 @@
--From 3dcfafff80f37b65153f100bccf09ac8092dced1 Mon Sep 17 00:00:00 2001
-+From efd98494d31eb6ff4f0b83a4476a6408c13139fe Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Sat, 10 Jun 2017 01:03:17 -0700
- Subject: [PATCH] correct include directive path for config.h
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0004-Bug-519254-arm64-decode-RETAA-and-RETAB.patch b/meta/recipes-devtools/valgrind/valgrind/0004-Bug-519254-arm64-decode-RETAA-and-RETAB.patch
-index 552eae8075..03af2ce8a3 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0004-Bug-519254-arm64-decode-RETAA-and-RETAB.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0004-Bug-519254-arm64-decode-RETAA-and-RETAB.patch
-@@ -1,7 +1,7 @@
--From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From 0b3a2d8b5ea58def6c5b91d81117b7b9c625e556 Mon Sep 17 00:00:00 2001
- From: Tyler Baker <tyler.baker@oss.qualcomm.com>
- Date: Thu, 3 Dec 2026 07:43:46 +0000
--Subject: [PATCH 1/2] Bug 519254 - arm64: decode RETAA and RETAB
-+Subject: [PATCH] Bug 519254 - arm64: decode RETAA and RETAB
- 
- With -mbranch-protection=pac-ret and Armv8.3-A or later, GCC returns
- through RETAA or RETAB instead of AUTIASP; RET. OpenEmbedded builds
-@@ -41,7 +41,7 @@ Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-  create mode 100644 none/tests/arm64/pac_ret.vgtest
- 
- diff --git a/VEX/priv/guest_arm64_toIR.c b/VEX/priv/guest_arm64_toIR.c
--index a4770b86e..048b68b6b 100644
-+index a4770b8..048b68b 100644
- --- a/VEX/priv/guest_arm64_toIR.c
- +++ b/VEX/priv/guest_arm64_toIR.c
- @@ -7476,6 +7476,20 @@ Bool dis_ARM64_branch_etc(/*MB_OUT*/DisResult* dres, UInt insn,
-@@ -66,7 +66,7 @@ index a4770b86e..048b68b6b 100644
-     /* sf 011 010 1 imm19 Rt   CBNZ Xt|Wt, (PC + sxTo64(imm19 << 2))
-        sf 011 010 0 imm19 Rt   CBZ  Xt|Wt, (PC + sxTo64(imm19 << 2))
- diff --git a/none/tests/arm64/Makefile.am b/none/tests/arm64/Makefile.am
--index 3d31aa08c..b7b48f775 100644
-+index 3d31aa0..b7b48f7 100644
- --- a/none/tests/arm64/Makefile.am
- +++ b/none/tests/arm64/Makefile.am
- @@ -25,6 +25,7 @@ EXTRA_DIST = \
-@@ -89,7 +89,7 @@ index 3d31aa08c..b7b48f775 100644
-    check_PROGRAMS += crc32
- diff --git a/none/tests/arm64/pac_ret.c b/none/tests/arm64/pac_ret.c
- new file mode 100644
--index 000000000..c489974db
-+index 0000000..c489974
- --- /dev/null
- +++ b/none/tests/arm64/pac_ret.c
- @@ -0,0 +1,36 @@
-@@ -131,7 +131,7 @@ index 000000000..c489974db
- +}
- diff --git a/none/tests/arm64/pac_ret.stdout.exp b/none/tests/arm64/pac_ret.stdout.exp
- new file mode 100644
--index 000000000..29567877e
-+index 0000000..2956787
- --- /dev/null
- +++ b/none/tests/arm64/pac_ret.stdout.exp
- @@ -0,0 +1,2 @@
-@@ -139,7 +139,7 @@ index 000000000..29567877e
- +retab 42
- diff --git a/none/tests/arm64/pac_ret.vgtest b/none/tests/arm64/pac_ret.vgtest
- new file mode 100644
--index 000000000..dbdab8e09
-+index 0000000..dbdab8e
- --- /dev/null
- +++ b/none/tests/arm64/pac_ret.vgtest
- @@ -0,0 +1,2 @@
-diff --git a/meta/recipes-devtools/valgrind/valgrind/0005-Bug-519254-arm64-decode-STLUR-and-LDAPUR.patch b/meta/recipes-devtools/valgrind/valgrind/0005-Bug-519254-arm64-decode-STLUR-and-LDAPUR.patch
-index b326871048..91135be92a 100644
---- a/meta/recipes-devtools/valgrind/valgrind/0005-Bug-519254-arm64-decode-STLUR-and-LDAPUR.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/0005-Bug-519254-arm64-decode-STLUR-and-LDAPUR.patch
-@@ -1,7 +1,7 @@
--From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From 0125320cabfb2cb6fb27099b575de36f9a1d160d Mon Sep 17 00:00:00 2001
- From: Tyler Baker <tyler.baker@oss.qualcomm.com>
- Date: Thu, 3 Dec 2026 00:23:56 +0000
--Subject: [PATCH 2/2] Bug 519254 - arm64: decode STLUR and LDAPUR
-+Subject: [PATCH] Bug 519254 - arm64: decode STLUR and LDAPUR
- 
- With RETAA and RETAB decoded, the same ld.so dies next on an FEAT_LRCPC2
- unscaled-offset store-release:
-@@ -38,7 +38,7 @@ Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-  create mode 100644 none/tests/arm64/lrcpc2.vgtest
- 
- diff --git a/VEX/priv/guest_arm64_toIR.c b/VEX/priv/guest_arm64_toIR.c
--index 048b68b6b..9d995371f 100644
-+index 048b68b..9d99537 100644
- --- a/VEX/priv/guest_arm64_toIR.c
- +++ b/VEX/priv/guest_arm64_toIR.c
- @@ -7096,6 +7096,52 @@ Bool dis_ARM64_load_store(/*MB_OUT*/DisResult* dres, UInt insn,
-@@ -95,7 +95,7 @@ index 048b68b6b..9d995371f 100644
-        prefetch operation) which are not allowed by the documentation.
-        This should be looked into. */
- diff --git a/none/tests/arm64/Makefile.am b/none/tests/arm64/Makefile.am
--index b7b48f775..1f50f9097 100644
-+index b7b48f7..1f50f90 100644
- --- a/none/tests/arm64/Makefile.am
- +++ b/none/tests/arm64/Makefile.am
- @@ -25,6 +25,7 @@ EXTRA_DIST = \
-@@ -116,7 +116,7 @@ index b7b48f775..1f50f9097 100644
-  if BUILD_ARMV8_CRC_TESTS
- diff --git a/none/tests/arm64/lrcpc2.c b/none/tests/arm64/lrcpc2.c
- new file mode 100644
--index 000000000..f753b8261
-+index 0000000..f753b82
- --- /dev/null
- +++ b/none/tests/arm64/lrcpc2.c
- @@ -0,0 +1,77 @@
-@@ -199,7 +199,7 @@ index 000000000..f753b8261
- +}
- diff --git a/none/tests/arm64/lrcpc2.stdout.exp b/none/tests/arm64/lrcpc2.stdout.exp
- new file mode 100644
--index 000000000..d7fd42388
-+index 0000000..d7fd423
- --- /dev/null
- +++ b/none/tests/arm64/lrcpc2.stdout.exp
- @@ -0,0 +1,14 @@
-@@ -219,7 +219,7 @@ index 000000000..d7fd42388
- +stlur/ldapur [sp, #8]    fedcba9876543210
- diff --git a/none/tests/arm64/lrcpc2.vgtest b/none/tests/arm64/lrcpc2.vgtest
- new file mode 100644
--index 000000000..eb6216772
-+index 0000000..eb62167
- --- /dev/null
- +++ b/none/tests/arm64/lrcpc2.vgtest
- @@ -0,0 +1,2 @@
-diff --git a/meta/recipes-devtools/valgrind/valgrind/Added-support-for-PPC-instructions-mfatbu-mfatbl.patch b/meta/recipes-devtools/valgrind/valgrind/Added-support-for-PPC-instructions-mfatbu-mfatbl.patch
-index f6589fffdb..d26549ddf4 100644
---- a/meta/recipes-devtools/valgrind/valgrind/Added-support-for-PPC-instructions-mfatbu-mfatbl.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/Added-support-for-PPC-instructions-mfatbu-mfatbl.patch
-@@ -1,4 +1,4 @@
--From 492d4c3cfcd57edd5610ab355ab9f9ba901c6edc Mon Sep 17 00:00:00 2001
-+From e72dd531e52eb24d5e5c5921e838b11fd8755695 Mon Sep 17 00:00:00 2001
- From: Aneesh Bansal <aneesh.bansal@freescale.com>
- Date: Mon, 21 Nov 2011 17:31:39 +0530
- Subject: [PATCH] Added support for PPC instructions mfatbu, mfatbl.
-diff --git a/meta/recipes-devtools/valgrind/valgrind/avoid-neon-for-targets-which-don-t-support-it.patch b/meta/recipes-devtools/valgrind/valgrind/avoid-neon-for-targets-which-don-t-support-it.patch
-index 57c242dddc..0f0a9b5580 100644
---- a/meta/recipes-devtools/valgrind/valgrind/avoid-neon-for-targets-which-don-t-support-it.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/avoid-neon-for-targets-which-don-t-support-it.patch
-@@ -1,4 +1,4 @@
--From 0bd621fdd5a211369c30136b4b1408e5ea3748d3 Mon Sep 17 00:00:00 2001
-+From 74d15b6392c2535a6ea40b23780f89828e716f6b Mon Sep 17 00:00:00 2001
- From: Andre McCurdy <armccurdy@gmail.com>
- Date: Tue, 19 Jan 2016 16:42:36 -0800
- Subject: [PATCH] avoid neon for targets which don't support it
-diff --git a/meta/recipes-devtools/valgrind/valgrind/fixed-perl-path.patch b/meta/recipes-devtools/valgrind/valgrind/fixed-perl-path.patch
-index 4f9c74efdb..2b95798c6a 100644
---- a/meta/recipes-devtools/valgrind/valgrind/fixed-perl-path.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/fixed-perl-path.patch
-@@ -1,4 +1,4 @@
--From d39ee9960e306aabe707f3a8a1416e39b983ab79 Mon Sep 17 00:00:00 2001
-+From 3a2868ee9f76da0b2366fa5797ce4744d6dd035d Mon Sep 17 00:00:00 2001
- From: Qing He <qing.he@intel.com>
- Date: Tue, 31 Aug 2010 22:51:58 +0800
- Subject: [PATCH] valgrind: fix perl scripts
-diff --git a/meta/recipes-devtools/valgrind/valgrind/use-appropriate-march-mcpu-mfpu-for-ARM-test-apps.patch b/meta/recipes-devtools/valgrind/valgrind/use-appropriate-march-mcpu-mfpu-for-ARM-test-apps.patch
-index a258eba914..5c6ed124d4 100644
---- a/meta/recipes-devtools/valgrind/valgrind/use-appropriate-march-mcpu-mfpu-for-ARM-test-apps.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/use-appropriate-march-mcpu-mfpu-for-ARM-test-apps.patch
-@@ -1,4 +1,4 @@
--From 9578dae640073ae06df6a1c2c77c9263f2d0b85b Mon Sep 17 00:00:00 2001
-+From f830283e94280def437ad419e88fadc78e2bfef5 Mon Sep 17 00:00:00 2001
- From: Andre McCurdy <armccurdy@gmail.com>
- Date: Tue, 19 Jan 2016 16:00:00 -0800
- Subject: [PATCH] use appropriate -march/-mcpu/-mfpu for ARM test apps
-diff --git a/meta/recipes-devtools/valgrind/valgrind/valgrind-make-ld-XXX.so-strlen-intercept-optional.patch b/meta/recipes-devtools/valgrind/valgrind/valgrind-make-ld-XXX.so-strlen-intercept-optional.patch
-index 73c386ce44..d7031cff75 100644
---- a/meta/recipes-devtools/valgrind/valgrind/valgrind-make-ld-XXX.so-strlen-intercept-optional.patch
-+++ b/meta/recipes-devtools/valgrind/valgrind/valgrind-make-ld-XXX.so-strlen-intercept-optional.patch
-@@ -1,4 +1,4 @@
--From 5726038404bbfd795d4878a77b07f5154bede977 Mon Sep 17 00:00:00 2001
-+From 8a17201c2e1386ce5cabb0984d0f5a015218b72b Mon Sep 17 00:00:00 2001
- From: Andre McCurdy <armccurdy@gmail.com>
- Date: Tue, 13 Dec 2016 11:29:55 +0800
- Subject: [PATCH] make ld-XXX.so strlen intercept optional
-diff --git a/meta/recipes-devtools/valgrind/valgrind_3.28.0.bb b/meta/recipes-devtools/valgrind/valgrind_3.28.1.bb
-similarity index 98%
-rename from meta/recipes-devtools/valgrind/valgrind_3.28.0.bb
-rename to meta/recipes-devtools/valgrind/valgrind_3.28.1.bb
-index 2ff6be8292..8d57f74434 100644
---- a/meta/recipes-devtools/valgrind/valgrind_3.28.0.bb
-+++ b/meta/recipes-devtools/valgrind/valgrind_3.28.1.bb
-@@ -29,7 +29,7 @@ SRC_URI = "https://sourceware.org/pub/valgrind/valgrind-${PV}.tar.bz2 \
-            file://0005-Bug-519254-arm64-decode-STLUR-and-LDAPUR.patch \
-            "
- 
--SRC_URI[sha256sum] = "9f7a18d128f05d3a80fea53e6953f34aad7200a425ceaee46099a8a798a7dd9c"
-+SRC_URI[sha256sum] = "7e3b7a78a2a98bb66152568307c6ada34fa792f5a284d4b684b8dabae508edcb"
- UPSTREAM_CHECK_REGEX = "valgrind-(?P<pver>\d+(\.\d+)+)\.tar"
- 
- COMPATIBLE_HOST = '(i.86|x86_64|arm|aarch64|mips|powerpc|powerpc64|riscv64).*-linux'
+@@ -49,7 +49,7 @@ index ff879aefa5..1d6199d17b 100644
+                          /* path= */ NULL,
+                          statx_flags,
+                          XSTATX_MNT_ID_BEST,
+-@@ -61,6 +61,23 @@ static int chase_statx(int fd, ChaseFlags chase_flags, struct statx *ret) {
++@@ -66,6 +66,23 @@ static int chase_statx(int fd, ChaseFlags chase_flags, struct statx *ret) {
+                          /* optional_mask= */ 0,
+                          /* mandatory_attributes= */ 0,
+                          ret);
+@@ -74,10 +74,10 @@ index ff879aefa5..1d6199d17b 100644
+  
+  static int chase_statx_is_root(const struct statx *stx, const struct statx *root_stx) {
+ diff --git a/src/basic/fd-util.c b/src/basic/fd-util.c
+-index 5c07983782..a4dc9f04e6 100644
++index 70b1db2..ee640d5 100644
+ --- a/src/basic/fd-util.c
+ +++ b/src/basic/fd-util.c
+-@@ -12,9 +12,11 @@
++@@ -13,9 +13,11 @@
+  #include "dirent-util.h"
+  #include "errno-util.h"
+  #include "fd-util.h"
+@@ -89,7 +89,7 @@ index 5c07983782..a4dc9f04e6 100644
+  #include "path-util.h"
+  #include "process-util.h"
+  #include "sort-util.h"
+-@@ -1107,6 +1109,38 @@ int path_is_root_at(int dir_fd, const char *path) {
++@@ -1160,6 +1162,38 @@ int path_is_root_at(int dir_fd, const char *path) {
+          return fds_inode_and_mount_same(dir_fd, XAT_FDROOT);
+  }
+  
+@@ -128,7 +128,7 @@ index 5c07983782..a4dc9f04e6 100644
+  int fds_inode_and_mount_same(int fd1, int fd2) {
+          struct statx sx1, sx2;
+          int r;
+-@@ -1117,7 +1151,20 @@ int fds_inode_and_mount_same(int fd1, int fd2) {
++@@ -1170,7 +1204,20 @@ int fds_inode_and_mount_same(int fd1, int fd2) {
+          r = xstatx(fd1, /* path = */ NULL, AT_EMPTY_PATH,
+                     STATX_TYPE|STATX_INO|STATX_MNT_ID,
+                     &sx1);
+@@ -150,7 +150,7 @@ index 5c07983782..a4dc9f04e6 100644
+                  return r;
+  
+          if (fd1 == fd2) /* Shortcut things if fds are the same (only after validating the fd) */
+-@@ -1126,7 +1173,19 @@ int fds_inode_and_mount_same(int fd1, int fd2) {
++@@ -1179,7 +1226,19 @@ int fds_inode_and_mount_same(int fd1, int fd2) {
+          r = xstatx(fd2, /* path = */ NULL, AT_EMPTY_PATH,
+                     STATX_TYPE|STATX_INO|STATX_MNT_ID,
+                     &sx2);
+@@ -172,10 +172,10 @@ index 5c07983782..a4dc9f04e6 100644
+  
+          r = statx_mount_same(&sx1, &sx2);
+ diff --git a/src/basic/fd-util.h b/src/basic/fd-util.h
+-index caf948a218..0d7b89e6c2 100644
++index 0c5fb87..4a1b88b 100644
+ --- a/src/basic/fd-util.h
+ +++ b/src/basic/fd-util.h
+-@@ -188,6 +188,7 @@ static inline int dir_fd_is_root_or_cwd(int dir_fd) {
++@@ -189,6 +189,7 @@ static inline int dir_fd_is_root_or_cwd(int dir_fd) {
+  }
+  
+  int fds_inode_and_mount_same(int fd1, int fd2);
+diff --git a/meta/recipes-core/systemd/systemd_262.2.bb b/meta/recipes-core/systemd/systemd_263.bb
+similarity index 99%
+rename from meta/recipes-core/systemd/systemd_262.2.bb
+rename to meta/recipes-core/systemd/systemd_263.bb
+index 17f493797b..84b59cf05e 100644
+--- a/meta/recipes-core/systemd/systemd_262.2.bb
++++ b/meta/recipes-core/systemd/systemd_263.bb
+@@ -706,6 +706,8 @@ FILES:${PN} = " ${base_bindir}/* \
+                 ${sysconfdir}/sysctl.d/ \
+                 ${sysconfdir}/systemd/ \
+                 ${sysconfdir}/tmpfiles.d/ \
++                ${sysconfdir}/machine-tags.d/ \
++                ${nonarch_libdir}/machine-tags.d/ \
+                 ${sysconfdir}/user-tmpfiles.d/ \
+                 ${sysconfdir}/xdg/ \
+                 ${sysconfdir}/init.d/README \
+@@ -844,6 +846,9 @@ FILES:udev += "${base_sbindir}/udevd \
+                ${nonarch_libdir}/udev/rules.d/90-image-dissect.rules \
+                ${nonarch_libdir}/udev/rules.d/90-vconsole.rules \
+                ${nonarch_libdir}/udev/rules.d/90-iocost.rules \
++               ${nonarch_libdir}/udev/rules.d/60-persistent-usb.rules \
++               ${nonarch_libdir}/udev/rules.d/61-block-hwdb.rules \
++               ${nonarch_libdir}/udev/rules.d/80-thunderbolt.rules \
+                ${nonarch_libdir}/udev/rules.d/README \
+                ${sysconfdir}/udev \
+                ${sysconfdir}/init.d/systemd-udevd \
+-- 
+2.43.0
+
