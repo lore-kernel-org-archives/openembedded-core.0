@@ -1,207 +1,122 @@
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8256.1797590835672195407
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8477.1797591910245958707
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 02:47:15 -0800
+ Fri, 18 Dec 2026 03:05:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=c0eQHGXS;
- spf=pass (domain: gmail.com, ip: 209.85.222.181, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-93f22a8515eso143535385a.2
-        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 02:47:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797590835; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AuM3ukjkDIDgZnwV3VWvWV9QvCo+2rB+1ddumAUhYxFFfGrUrvT9dbATSDSmsIuUTh
-         9D8uh5Z762zKg9trOl1XyjLvvrmjAinA0MgmgxXRLnxasXVRv8hX0zNuMjPu/7oMMZoP
-         0q3UANKJLBpl52Jl0byq2VdfO93Wxh06WCn8uUurgtp/NczaUO7xO2ucalvkYaAHHie3
-         cInKdXveGusd8zG+KNb/YzHD+bbY4zCkacRWmkKY23MYwAaZD1+31x82tvokqSrCe7Jv
-         mP5kY+AXZU6Hc2W9ZqdgK+twbCkhUWhsuGUtYjEAJHWCTPGs+pSrt0GfzGp0qCUIGGAg
-         tQ0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wbc+JFQRbn4hK3eKfRW0nyYjErl9nxzsluO2yHfEvXo=;
-        fh=9P3sJmJHP6/zZwc0InHHKfhx+t57LRk7z8tWfBPvGYI=;
-        b=Fsis9Mh42cksOkCdVre0/ip2WeX2b/IENnaYo7UDoUdL+8LfkCkOgjmCnJwfkyh3tC
-         e9zmyOd23UnN1O3elMqMehiLlsaKSwq6c/HOOCIpwwlmCsnD8SHVLjKox33NDgvJL4Ek
-         d8IJf5m2UId9hL+LYoRD9Q44bjlNCjiPpibPCEHyKCb0YpcrfArJsTgOczMLWGPHetB+
-         MbplSurevH0c7vqTjw6P/dBHf+NKButxyGkgGYPr/HW68CpyAFE7HTCngtQ4jRDbjkAl
-         quKENbhzBwIAR81LNwBVyzt3DkDkhgg9JDo9u1u2JzID4yXtCYJU2MHpWn56GzIM+ITa
-         EBag==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=PBtpqU/p;
+ spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a358881793so1165340f8f.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 03:05:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797590835; x=1798195635; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wbc+JFQRbn4hK3eKfRW0nyYjErl9nxzsluO2yHfEvXo=;
-        b=c0eQHGXSn9coWlQbqHrxRBneKe8KFgJTPWOXaZMA5QHKUOYEp6KeC+KRlRuBSnjdKj
-         nC2/IaEbpz4VLWD88rtgg18PRTcngBix+NMqUt1mRVw0sGgz3e3/VMtu8g6JdSSQssuv
-         dXaoXucKCktO2X3UFcIc4MbzPSYh1aDCDbl7M5NKb4OKd0mUpjguR7izljGzNrPveIez
-         wFihfo/X2TsYJQ4b6U/X0ZsRHX1eA5ISraHejaZcEbP/MKPrqVrZDTFbmNGzk7qM3GTK
-         h5bJTFgE9rFyjwUBhKuZMJx0iHA4Ix8SZfRUhOCzfqkksDhCNOErR8vs97JU8s9k3rIN
-         2lgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797590835; x=1798195635;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=smile.fr; s=google2; t=1797591909; x=1798196709; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=wbc+JFQRbn4hK3eKfRW0nyYjErl9nxzsluO2yHfEvXo=;
-        b=vTO9p4EmHfH5UK/IFE/i7DdlIcxHrXaZau2pa7IhzO+VuwTEedxKgJHa2lZRkl6mqt
-         qXr8nES2Xxw40tEFwr2v/dz4xW40QopJTHTHR3aukXP+ASApjAzWzx69Y1uohk19YQws
-         FpwuNGfKAgenIxYX77YLguPyfeGndhgQl9Zsh1UhJ78nt9VWJAjokBkMPvbrovBcBkFl
-         20zXp16gQuviQ+RGU1by1JF0eZv2hOJwChtEiWDdCFcL5ZaGObEyuM/ZXvlCvwctaCpN
-         hW74hinfM+3fgpuDp3IQiyYeWr//vRsvaYb12zdqPtBLRzNdqOuJeXWHvjF8o/FjjvjQ
-         j7Cg==
-X-Forwarded-Encrypted: i=1; AL+hErFVX1+u2AOiNRRVZKvSZRHMVLCmzc72EVkySqz7RARf99SczvtuUaeN5UZKsJQi362bDZTi7NWcf2ehwKC4Y9w1Ig==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uHfJuLBL8QvHMy0RAu+nuQrNcOvYXkQcXfiP33eZT4QHfJhi7VK
-	Ng7cfph2YEPQM7whp80KGESAyZdxRzUKo/LFHLtOPvnYV3Ji8z4NL7PjkzQ+4LLWoB7b8WIWL2T
-	toI+KmodJUqLn6EC2EI/pMKuL9dGl+xo=
-X-Gm-Gg: AZFdTZe9QORIxQB43k9C+qG2XxGFXO8N2u7e2ZRMcos5G4Z4bLSxWm0T8SDbUZtm2c2
-	jLjIy3m30S/oYaHDMokg4zjmHKEG/IBnwPGaM2R+LLi+z8pU54OAiOGnsK+XE8Bl44lnMHXQttT
-	Mw1DwqhwGdrFKYu9o43URFM3VVe41bM+MfmuAfrAnB0r6IJ8g/lP4bIbzXiK4Kj9aD/nfX3u+Ha
-	om7KYxLoHIWeey4ffvvpyVqQEdMprEnuDTNMFrOzBKhFYHYjP7kQd1nTESt0Hh28YQhesg5gsjG
-	CF8DWKyfCHJ0hm4QKwY0LPYI63Fu/gLvuzv1GxLCaaNNVR4sU5ihhm2CM+LpkSeDXJ5597jD7Bh
-	Ocvfm9sdqrAUpP6GsS/dwYEpvxXGrcVCLG9BcFyP56T/8j5qkRH7la0W+AmD5rOZfMecWGWZFrX
-	CY/H1SGQZrPeLF9QCS
-X-Received: by 2002:a05:620a:2a12:b0:949:7502:697 with SMTP id
- af79cd13be357-9504eb6129bmr341762085a.63.1797590834672; Fri, 18 Dec 2026
- 02:47:14 -0800 (PST)
-MIME-Version: 1.0
-References: <CAHh=Yk8cN8h6T5evkmzvPS-LB=-o18F2eK+Dr-hWuyq7_HOJKQ@mail.gmail.com>
- <0B9D9507-FEF6-41F9-BD96-6E7A44A579F3@arm.com> <CANNYZj-HfhFrHmkPCtatGqTPoXeEEYN1GEXO=d2fWX0K7vriXA@mail.gmail.com>
- <CAHh=Yk_3Abc7BvgnErBsPACc0fA0oU6LmMkRV-9VyBHTYbUk0w@mail.gmail.com>
-In-Reply-To: <CAHh=Yk_3Abc7BvgnErBsPACc0fA0oU6LmMkRV-9VyBHTYbUk0w@mail.gmail.com>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Fri, 18 Dec 2026 11:47:03 +0100
-X-Gm-Features: Aa3M54rCHqITFlIxIQC6xkOxaXBWE4K6x4BhuLTORnmHChy1IY_ZhBp4B3nNfW0
-Message-ID: <CANNYZj-_XNLNJabEcR1mFy-_Ezv+kXptX7uAqLaKUm=MDigSfw@mail.gmail.com>
-Subject: Re: [meta-arm] [RFC] edk2-firmware: generic EDK2 UEFI firmware
- support in oe-core
-To: Nylon Chen <nylon.chen@sifive.com>
-Cc: ross.burton@arm.com, 
-	"openembedded-core@lists.openembedded.org" <openembedded-core@lists.openembedded.org>, Zong Li <zong.li@sifive.com>, 
-	Greentime Hu <greentime.hu@sifive.com>, 
-	"meta-arm@lists.yoctoproject.org" <meta-arm@lists.yoctoproject.org>, 
-	Michelangelo De Simone <michelangelo.desimone@sifive.com>, Jose Quaresma <quaresma.jose@gmail.com>, 
-	Nick Hu <nick.hu@sifive.com>, Alex Lin <alex.lin@sifive.com>
-Content-Type: multipart/alternative; boundary="00000000000026f6f80662e63b17"
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 10:47:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253281
-
---00000000000026f6f80662e63b17
-Content-Type: text/plain; charset="UTF-8"
-
-On Fri, 18 Dec 2026 at 04:38, Nylon Chen <nylon.chen@sifive.com> wrote:
-
-> My current preference is to generalize and rename oe-core's existing
-> ovmf recipe into a shared EDK2 firmware recipe, with OVMF as one of
-> its firmware targets. To avoid disrupting existing users of ovmf,
-> would it make sense for v1 to include a migration path that preserves
-> existing OVMF use cases, with any compatibility mechanism clearly
-> marked for later deprecation?
->
-
-Preserving existing features, use cases and tests should absolutely be a
-goal, but adding a deprecation time window and backwards compatibility code
-paths maybe should not. I would rather have clear, sensible, helpful error
-messages, and a well written entry in the yocto migration guide.
-
-I am also considering a separate edk2-basetools-native recipe tied to
-> the same EDK2 revision. Since this is still a design choice, would you
-> recommend including it in the first series or keeping it for a
-> follow-up?
->
-
-If possible, I would prefer to have one recipe per upstream codebase to be
-honest, with a native BBCLASSEXTEND for native binaries. Splitting the same
-codebase in several recipes is adding complexity and maintenance overhead.
-We only do it when building the full set of sources is too heavy, and most
-users need only a small subset which can be compiled quickly (e.g. clang
-project is split that way, and mesa, parts of which depend on clang), or to
-break up circular build dependencies.
-
-I do not yet have a firm proposal for edk2-platforms. Our QEMU tests
-> for Arm virt and RISC-V virt used the main edk2 repository alone, so I
-> would prefer to keep the initial series limited to these targets and
-> avoid making edk2-platforms a mandatory dependency. If a concrete
-> target requires it, we can address the platform revision and layer
-> ownership in a follow-up series.
->
-> Would this overall scope work for the first patch series, or would you
-> prefer any of these split out?
->
-
-What you should also think about right now, is how all this is going to be
-tested, so it doesn't regress. Yocto has only one runtime testing
-environment: qemu virtual machine. So ideally you should be extending or
-adjusting existing tests, for existing ovmf tests you can grep (for ovmf)
-and study test cases in meta/lib/oeqa/selftest/cases/:
-
-meta/lib/oeqa/selftest/cases/efibootpartition.py
-meta/lib/oeqa/selftest/cases/uki.py
-meta/lib/oeqa/selftest/cases/wic.py
-
-Also qemu itself is a big project, and no one here knows it fully. There
-might be useful features in it that should be enabled.
-
-Alex
-
---00000000000026f6f80662e63b17
-Content-Type: text/html; charset="UTF-8"
+        bh=qjkdKO/OyIrFbtGlY9/snQC8FfNylNiD+Nz3ZnI/EkU=;
+        b=PBtpqU/pOtMUWw7CFudKG5x+fHss1puk9bbMa+r1kSnGRXvpP2wm+v+hXaddQRKlcV
+         EJ9IKuRdEm+k2pcGR2vg/s6cGba4SpAFfqhEA59XQDlkqR48fR+/YTBa9LsUP+aOu67Q
+         FSDDOZluBiwFRtcxGwhncVzDphw3Jz2WWyngurWeQuSaoE5ESSzsDTf+QIYRkJDkBoNO
+         alFRqUwN4Be06i7666wr2rh82x/mFV7olVRo5lYBhtgeSemmzOPGJfSxHLOTYjwBDo8q
+         mSgUUmyxrZ2x0iWVyA+EhAWj4YlegqttUK+NG7d6dGBdvyd8T6Wr9dFzZSz0GsMagfHn
+         ZN7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797591909; x=1798196709;
+        h=in-reply-to:references:to:cc:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qjkdKO/OyIrFbtGlY9/snQC8FfNylNiD+Nz3ZnI/EkU=;
+        b=yom7MRayJWQJaYQaob3uwGGD7KJECin/csakSki6fk/Rz7tW51/FSYgH5MTSYSCSBa
+         IMwWx1QUCLeWy09DyVpflmZpWxPROLgb1DPGG617oNR2UD9XT1zAR6pDipDPJrPgf3m8
+         98v+52vbLfPn8hkjXS+SxgvJHtb+8SRjQImuGzMmObdVZLRXt3XjpvAGTRdhijPIrTgn
+         yrJpUS6LHJGIGHD7Kklgqx5WaNMxXUD6Xm5TIFOe0vIbbLqxv9g1O+rdzARX1iZrJ2Uo
+         xCUG4BOA5j4L4EFnwS2mstL8mzyVjkFI76fcdPNEWECZu9+oCsuKzMXzeeDP/oSN1GLL
+         udFQ==
+X-Forwarded-Encrypted: i=1; AL+hErGQd8ICZnTxYIv271w0CYj/mogMYdSLmyMr4sQpxLLHEew7zURoPLENVb3l1ZRb3gtLm8lsfHhE8YGpQESxifmqaQ==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHo82IiU5sgZ5eJRNQy+Za03KPvLdRE+JojWONJdd9Pwi5crFtW
+	5ONXHUhLsHZeSU2bdAjv5sBdHzn9wqAuBp4s78PXURBb+t8OPBgxUzjY4bqH6O/IT/g=
+X-Gm-Gg: AZFdTZfRfrvxMyNsSMF0k4m5sDRcrkR8LLElFdD80tyufQAfDaOHpxgrC2Wjd5ODPYS
+	rFYCPuMIMnnOji7Ifg958WoyIwRnJ3DhAACles29df0iE6pDWerunrsxWSZ8x/GNshqynckIsap
+	bKGbaSHRZs2NcU+2Pe659F96bM/AhpD+xQH+FqemOFOGhRD/LNmvEWkOUyhkWCJ+Fu+AbR39n42
+	/9yqDL7VVKWYoFIo4134no9uEeaHNsCxmsp5x4muK0Sm5/IIEf0AuoSBx7eRXavYxcvoxkvCL5H
+	T6jwDQmlmDLM4HYkxTtKMDZRaRvvWI8xjbXBHY/f21H1Qpl5tOl/q7pOYsp5dtTK+a+iZfoidMX
+	I5CUYAheTz8q06MM/+6FwPHT1WioFvZiQoLzeurX/2SeBufHWNWqjtPLesNx2aKj5N2Bn4AE/u5
+	XKTtbI01k7I1T8QKcqOA/bNNS/CVanv7EwzedpgoFOXHSzHGkhyfIr7f6Cu78WaAFXG8ELDiaTn
+	Uz1qwd0E6ZoCRnM+XSMSOcYH1ddRzZAsOu785Vvt+KsoZO/vAT6laWUM2xV2Z/2X7jNGguzSKwl
+	FRIv5ESolzYQgXBrGNlPqKXUQiyfassdedVr0CG/dtl4EQtKUbzpzG/QDC/W5FczeuSMgCn5SfK
+	D+NdlySjAAZnuqHJ/k17rC78hdo/smmezkHT1wA==
+X-Received: by 2002:a05:6000:480f:b0:4b7:760c:70db with SMTP id ffacd0b85a97d-4ed6d4d2359mr3155452f8f.4.1797591907961;
+        Fri, 18 Dec 2026 03:05:07 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb6d1e2187sm14646422f8f.45.2026.12.18.03.05.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:05:07 -0800 (PST)
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 12:05:06 +0100
+Message-Id: <DNNT5DON8BRI.160YAT07IEZRD@smile.fr>
+Subject: Re: [OE-core][wrynose][PATCH v3] screen: upgrade 5.0.1 -> 5.0.2
+From: "Yoann Congal" <yoann.congal@smile.fr>
+Cc: <peter.marko@siemens.com>
+To: <parth.kansara@einfochips.com>,
+ <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261217131853.2700077-1-parth.kansara@einfochips.com>
+In-Reply-To: <20261217131853.2700077-1-parth.kansara@einfochips.com>
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 11:05:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253282
 
-<div dir=3D"ltr"><div dir=3D"ltr">On Fri, 18 Dec 2026 at 04:38, Nylon Chen =
-&lt;<a href=3D"mailto:nylon.chen@sifive.com">nylon.chen@sifive.com</a>&gt; =
-wrote:</div><div class=3D"gmail_quote gmail_quote_container"><blockquote cl=
-ass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid=
- rgb(204,204,204);padding-left:1ex">
-My current preference is to generalize and rename oe-core&#39;s existing<br=
+On Thu Dec 17, 2026 at 2:18 PM CET, Parth Kansara via openembedded-core wro=
+te:
+> From: Siddharth Doshi <sdoshi@mvista.com>
 >
-ovmf recipe into a shared EDK2 firmware recipe, with OVMF as one of<br>
-its firmware targets. To avoid disrupting existing users of ovmf,<br>
-would it make sense for v1 to include a migration path that preserves<br>
-existing OVMF use cases, with any compatibility mechanism clearly<br>
-marked for later deprecation?<br></blockquote><div><br></div><div>Preservin=
-g existing features, use cases and tests should absolutely be a goal, but a=
-dding a deprecation time window and backwards compatibility code paths mayb=
-e should not. I would rather have clear, sensible, helpful error messages, =
-and a well written entry in the yocto migration guide.=C2=A0</div><div><br>=
-</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;b=
-order-left:1px solid rgb(204,204,204);padding-left:1ex">
-I am also considering a separate edk2-basetools-native recipe tied to<br>
-the same EDK2 revision. Since this is still a design choice, would you<br>
-recommend including it in the first series or keeping it for a<br>
-follow-up?<br></blockquote><div><br></div><div>If possible, I would prefer =
-to have one recipe per upstream codebase to be honest, with a native BBCLAS=
-SEXTEND for native binaries. Splitting the same codebase in several recipes=
- is adding complexity and maintenance overhead. We only do it when building=
- the full set of sources is too heavy, and most users need only a small sub=
-set which can be compiled quickly (e.g. clang project is split that way, an=
-d mesa, parts of which depend on clang), or to break up circular build depe=
-ndencies.</div><div><br></div><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:=
-1ex">
-I do not yet have a firm proposal for edk2-platforms. Our QEMU tests<br>
-for Arm virt and RISC-V virt used the main edk2 repository alone, so I<br>
-would prefer to keep the initial series limited to these targets and<br>
-avoid making edk2-platforms a mandatory dependency. If a concrete<br>
-target requires it, we can address the platform revision and layer<br>
-ownership in a follow-up series.<br>
-<br>
-Would this overall scope work for the first patch series, or would you<br>
-prefer any of these split out?<br></blockquote><div><br></div>What you shou=
-ld also think about right now, is how all this is going to be tested, so it=
- doesn&#39;t regress. Yocto has only one runtime testing environment: qemu =
-virtual machine. So ideally you should be extending or adjusting existing t=
-ests, for existing ovmf tests you can grep (for ovmf) and study test cases =
-in meta/lib/oeqa/selftest/cases/:</div><div class=3D"gmail_quote gmail_quot=
-e_container"><br></div><div class=3D"gmail_quote gmail_quote_container">met=
-a/lib/oeqa/selftest/cases/efibootpartition.py<br>meta/lib/oeqa/selftest/cas=
-es/uki.py<br>meta/lib/oeqa/selftest/cases/wic.py<br><br></div><div class=3D=
-"gmail_quote gmail_quote_container">Also qemu itself is a big project, and =
-no one here knows it fully. There might be useful features in it that shoul=
-d be enabled.</div><div class=3D"gmail_quote gmail_quote_container"><br></d=
-iv><div class=3D"gmail_quote gmail_quote_container">Alex</div></div>
+> For detailed information, see the link below:
+> https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=3Dv.5.0.2&id=
+=3De9206eff9c9c97bdae4809c97c801e221fcf641c
+>
+> Change log:
+> Version 5.0.2 (12/07/26):
+>   * Add %* escape to output caret character literal ("^")
+>   * Add portable PAM conversation callback prototype (for Solaris)
+>
+>   * Fixes:
+> 	- type in screen on big-endian systems
+> 	- UTF-8 combining sequences
+> 	- typos
+> 	- buffer overflow in SendCmdMessage()
+> 	- detaching fail with empty terminfo and leave the session
+> 	  attached
+> 	- eliminates the TOCTOU race
+> 	- manpage fixes
+>
+> Signed-off-by: Siddharth Doshi <sdoshi@mvista.com>
+> Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+> (cherry picked from commit 698e72cfeae30950e38c023bcd5a913c1f6c1f93)
+> Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+> ---
+>  .../screen/{screen_5.0.1.bb =3D> screen_5.0.2.bb}                 | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>  rename meta/recipes-extended/screen/{screen_5.0.1.bb =3D> screen_5.0.2.b=
+b} (95%)
 
---00000000000026f6f80662e63b17--
+Ah, this changelog rings a bell:
+https://lore.kernel.org/all/DK17SK64QHVC.3AMHZ6WBZEDVG@smile.fr/
+It was already submitted but I had to reject it as it contains feature
+changes (at least marked as such) :(
+
+Peter (you asked about upgrading instead of backporting CVEs[0]), Parth:
+Could you check the code behind these 2 changelog? Sometimes, "feature
+changes" are really security/bug fixes... Is this the case here? If yes,
+then I think I can take the upgrade.
+
+Thanks!
+
+[0]: https://lore.kernel.org/all/AS8PR10MB50736234C49C7C3F4975CCB3FD5F2@AS8=
+PR10MB5073.EURPRD10.PROD.OUTLOOK.COM/
+--=20
+Yoann Congal
+Smile ECS
