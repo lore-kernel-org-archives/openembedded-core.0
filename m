@@ -1,151 +1,115 @@
-Received: from mail-ua1-f45.google.com (mail-ua1-f45.google.com [209.85.222.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3734.1797565127041606017
+Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.16])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6021.1797579073754042185
  for <openembedded-core@lists.openembedded.org>;
- Thu, 17 Dec 2026 19:38:47 -0800
+ Thu, 17 Dec 2026 23:31:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@sifive.com header.s=google header.b=IWM7YIE6;
- spf=pass (domain: sifive.com, ip: 209.85.222.45, mailfrom: nylon.chen@sifive.com)
-Received: by mail-ua1-f45.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso874833241.3
-        for <openembedded-core@lists.openembedded.org>; Thu, 17 Dec 2026 19:38:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797565126; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fmAuWeMUczgEGn/E6iDNACNwVWNz1Wp39r+yefWclh86midhA7dxQkE+/xZQ23FAyq
-         AaVGbIVoPDoSMe0YVoO9Z/BEXw2LFDe1Ma/UagRop0JdIcCMEhv/53+pYJJ9Lqpit0vO
-         YgP1Fu8UNq/hC2bpf2iEK8amjmDXp83n/BL4+HQUfY0Ekw2PiMtJAjn5ls6w8ebLS6DJ
-         XcEbaHSqX5hmYtsYr7TlZIOxFpVgdikV05zmy8URIdWP7UlUPJwGJINhHqDBhQcJGX+R
-         hZxzy8hOzvzK/50bnIf6z9C5HqFxijbkeKajNQh55rpUxWQzfT3fvqmHmPwuDY1O3292
-         1kvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Hhk524R84iDk4hz0JgZN9/GlHhkxLUcR2uagrkoSuhQ=;
-        fh=tPel0yl2AsdCnTcPF+YY2C2+4OyJ6RpFDtApsnSbHJk=;
-        b=gScLuj/TdVU57Awmjwhz5S3OuM9kU9Qk1W7BXL6Wi5rAw08o9oOygPJXvhTEjdhXSA
-         Kp5ntAHFxXr2p2giVM4qquQ77IqyqpKr6DUR0JrZ3sxtPTIh1BDBWaWzjborULF28Yyh
-         y3EaDPS3S9oqnx5rtNUmWltSrE2ZAYZeM/V2xGTHVdxeSf3By0drmKYfNQbyykQvdyn+
-         5WCwIGJ0MVGre4ZdfeobZ/nsVjYcweiYzkXtD9GjeU/YvRVnod445IMwUKySjOQgB6/n
-         QOORAf9Dh1uaAHKfbrdzLoS/fiL/G5sB0qtB5IKPLiVl0Bu03hPw+/lFMS3nkWQFLRmk
-         QA3w==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1797565126; x=1798169926; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Hhk524R84iDk4hz0JgZN9/GlHhkxLUcR2uagrkoSuhQ=;
-        b=IWM7YIE6XQ5X94MsCfnuV/R7KCR+mNMxbT+h1ODNOit3IALXyV57MGn9tpijf1kXbN
-         jMsMPffJ75y37d272BwkFbEk7B4/c8owEQL92Curj74RZk+FxLJLuLxcpFAtM8oL9C2d
-         Wqa7L10Te+uB2Mx2RjAzoPodcsdQLFHMPbzKR+qIJJk9JvlawuKuwy+IhQwwTeAugA5H
-         Odr9yJWS4ZYvfvU2NOLtnIy40Jv1cDUMlLJqqq8HFYXgyd1qNNz6xvPCJkObaj2g8269
-         7TuLQDOMkSjrXiX2ivPxD9dCIDuD8lHFzVbgpVvuoo1s2wINfkQ54MG1He7dQESe/rHI
-         GA1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797565126; x=1798169926;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hhk524R84iDk4hz0JgZN9/GlHhkxLUcR2uagrkoSuhQ=;
-        b=2PBy6L2KZEUsAOxVHg8rHKUAR07l2QTSe2jFvOltHGiPItOzrJl3/uzbTXkqYJeoRm
-         Gv+zMFzuagJPHVyXD40jk0/WcX3gwOprckeHhr2PRrQiJAsfp3a0Rx1uZqeus0JbYBmB
-         6Ohfovs2jQDJykZoYvpCvq6G7rnbGxCYSoamKj7b32Lglwm+ZQMN5lUche0Ag0ORsea5
-         pimaSPf5k7Iy1T+UK74+17+7x6ZMvhbuqQd0/jXKYb6ndwZ/Ob/WDwBSSQcFpJtlBNp7
-         P2DBUd67QVR4el1hAi8jZFKGbiTvjKbsd0ogPsX01ONXxjuwTo6j+5g5qWmLZwUmTPkq
-         +acw==
-X-Forwarded-Encrypted: i=1; AL+hErHGNRiohufBwCJAfs7fwfOHbq7pmwprBU4DubOoNtvrflpTxH+A6loyNRCE3c36YNyZighB50lzMOrCCjNSJJDzFg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uEJ8P7D7kwrQxgxXkOBAcNEw9sKVdEri4bwmi7FjPcU/YjWC7cp
-	8f4XmHMgVEfQ4MUM6uRIopJyfh2IRbm71sRH6iT3yoV6EqzIpH7sQUXXK0dk/PV9aJBP4FyBfvI
-	frMj/6bMUY/Oyhr5qua6dyFYNY6XfOIOV5dJKOoI0WQ==
-X-Gm-Gg: AZFdTZc5pSgZCvwXWNVH7+fQK5HhatJ/Dnj8OmJNJJJsTiEOvUEW6Z6jQim3a7d2n2p
-	sgoRx/UhwV1Bxnz5fh7170s6Mp2Z0xHYhVUrvvRxHNVgVA3WHDX8Kr7U4vqglFpCc5rQQjPIP4n
-	yBD/a4PJpuTUAstSmpI345EQPYeU+gCSSY8TibOhsDxywMI06w+VfbuhVjQZQ5XqPYl/UPl+LNZ
-	8mWvFYtLzP3cGyaV3rZo0PS2NlVFRfw6nMvfik6TDwe1DL8LNCBQM/HuuzorabhJ64nM0j7E9fq
-	wAWo2TMymXIVETBxghmRPBAv8oar7xUtOAcYgPsawleJrSiWzRdF6Ip/3ua9f02sr+7lyxavUqi
-	caK7Kv4dwFJljJSwfVRTHe76CTmtMZpTLsCNwte83ANT2zqeVo2gjUmxYxYhv
-X-Received: by 2002:a05:6102:3fa7:b0:7db:19e5:ca0c with SMTP id
- ada2fe7eead31-7dd6c328f0bmr2227753137.28.1797565126089; Thu, 17 Dec 2026
- 19:38:46 -0800 (PST)
-MIME-Version: 1.0
-References: <CAHh=Yk8cN8h6T5evkmzvPS-LB=-o18F2eK+Dr-hWuyq7_HOJKQ@mail.gmail.com>
- <0B9D9507-FEF6-41F9-BD96-6E7A44A579F3@arm.com> <CANNYZj-HfhFrHmkPCtatGqTPoXeEEYN1GEXO=d2fWX0K7vriXA@mail.gmail.com>
-In-Reply-To: <CANNYZj-HfhFrHmkPCtatGqTPoXeEEYN1GEXO=d2fWX0K7vriXA@mail.gmail.com>
-From: "Nylon Chen" <nylon.chen@sifive.com>
-Date: Fri, 18 Dec 2026 11:38:34 +0800
-X-Gm-Features: Aa3M54qZnI-02k47X4ke6a6ftULY4ro7P-COftmS8aQ7wTtvFE4DroIYBhBCgPU
-Message-ID: <CAHh=Yk_3Abc7BvgnErBsPACc0fA0oU6LmMkRV-9VyBHTYbUk0w@mail.gmail.com>
-Subject: Re: [meta-arm] [RFC] edk2-firmware: generic EDK2 UEFI firmware support in oe-core
-To: Alexander Kanavin <alex.kanavin@gmail.com>
-Cc: ross.burton@arm.com, 
-	"openembedded-core@lists.openembedded.org" <openembedded-core@lists.openembedded.org>, Zong Li <zong.li@sifive.com>, 
-	Greentime Hu <greentime.hu@sifive.com>, 
-	"meta-arm@lists.yoctoproject.org" <meta-arm@lists.yoctoproject.org>, 
-	Michelangelo De Simone <michelangelo.desimone@sifive.com>, Jose Quaresma <quaresma.jose@gmail.com>, 
-	Nick Hu <nick.hu@sifive.com>, Alex Lin <alex.lin@sifive.com>
-Content-Type: text/plain; charset="UTF-8"
+ dkim=fail reason="dkim: body hash did not verify" header.i=@est.tech header.s=selector1 header.b=q3caz6JS;
+ spf=pass (domain: est.tech, ip: 40.107.159.16, mailfrom: jaipaul.cheernam@est.tech)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NVJ/EQL62XSB1ESnvWyKg8eNlFlvbivn6w7zCfaxOGyMke2FpCB6Elb69+WvDXv/v5u7GH2SqPlH+j3yZivvHfeZG3abtT2SkavwaLpIPhm+l5olKeZ56QaUxgy4KigTLpiGs5JPE4g3LYx8AXaYFHPqZCCiiA2Cw1owUeIrnGWt6ugd31A+6W62VrViWeGq6cT6hXgn3+hS5+G6jTAqcKHobj1GbK7qWXpeYvpV+chtMkzQZm53Wsl7uKWmKdlCnVbU+fQzZFFueEh2l+S/9TH12Enl2VDoW+2aMO5qXyv4S2crAPKTRqoplifDLY4OjB1UyE4Hma5QQAIh0l5RVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2hd9xQQUWMLfpWtD2KwHFJ9XkP3y9eOcn3lDVeb5PsQ=;
+ b=I6Eus/k7/EmU5FMw/47pPAVJMFQzsqxPqGjWC2fI5razJVKjA083zZ+ewdIs3uD94SC5sjADxPH2fm0g6WeMCooA9eJgzOlJd0VtqtNNMnvJTRV/ywAncOwbIItWwnyL9nKr/d+xHrVP4PkpIU7OxtKrMbJA7UdVuDhSM5bVuaw8wRk0K116oklYHLBlZ44+UMVzmfbUsEfTL8MP+1Dim1ZaXwhNQPkJTZImW3D4MKxdUWzKt55GmijRjU46N053Q89ZlKxsxK2xNMMBAEPrQc3rKzBZAt3PRkeZH26aiKQAkdB5+D8NujY96TImSOqZNrHKJCjf+nd6P/VPRppqwQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=est.tech; dmarc=pass action=none header.from=est.tech;
+ dkim=pass header.d=est.tech; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=est.tech; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2hd9xQQUWMLfpWtD2KwHFJ9XkP3y9eOcn3lDVeb5PsQ=;
+ b=q3caz6JSIUsnYTXzyF5fITg6UelB/wVsdP+F5hF1SM5KFkwv/jE4oND22Dsril0B43ryJIILBj9wNOrLnpB+2HCLhU69eEZze64T5PNXMhMY4y1o3X8DymKBtkxYWS1JYgQjzenrpzJhA55hjIYu8R2Kuukjy3k3XIQBH38HMzmdwpy1sMWpAtg5zWDrSgo03r1UtTMA7bnmzr1XmBi6tbzi6phBlyowyPQLPIVRmfiYjbiQegMMGf3C33OHfnlp2Tu7Lja/GNAH7IESATgcOB5LEVUWwd9FGX5+PLxYJfxuwjaqpaZwRZHd8Uk/pru+sV8tPKNRrggho5LANGCBqA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=est.tech;
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:6c0::19)
+ by GV4P189MB3654.EURP189.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 18 Dec 2026
+ 07:31:07 +0000
+Received: from AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb]) by AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ ([fe80::bc97:3847:8f02:acb%6]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 07:31:07 +0000
+From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH 0/2] Cleanup patches in libgcrypt
+Date: Fri, 18 Dec 2026 08:31:03 +0100
+Message-ID: <20261218073105.50167-1-jaipaul.cheernam@est.tech>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: LO4P123CA0201.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:1a5::8) To AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+ (2603:10a6:20b:6c0::19)
+Return-Path: jaipaul.cheernam@est.tech
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM6P189MB3107:EE_|GV4P189MB3654:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 62e64cb6-848a-47d9-8e5a-7a1cd852e703
+request-id: 46768f0c-d99f-4455-91f1-08df5cd8e161
+X-MS-Office365-Filtering-Correlation-Id: 46768f0c-d99f-4455-91f1-08df5cd8e161
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|261021123027099003|261022105027099003|261021121427099003|261009223027099003|261028144727099003|56012099006|261102123227099003|18002099003|10067099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: B9uffet/MW+CqvdcE/BLcNKQJzEPXJX2Ad5nxm6xkJj3kjsux9Q3rGvbNrWIT2qkt4pfYjS0QmqBu+hJdERlIokvgxBHedFrDuW7SmPcdHiWUCWC3/8GA7PprlSOWYsDJ6pM5g+5ctfs/B19M67Cm/zp5/Wz+1pPfbmWfBLYwHKeT4uA3UGW6X5MCJMmm7wFuj4HbLDX3WRVyvqwavtBlk6yxonAiE2QI1l/peK13nKWnl+9yAS+tt+u5QBcZ+UQPx2ORYg3e04Mtt1a0WoPNDq56YMsIxwQdt5XSxngJTDa8qvS850aKbJPTDtpFPnn+gtot5fe5o95W3e53P/4jiq4Uox/ek0RQ58eGFIk7trf/I+lQmw2F/JzXlVxXKwwLmqqkQqoWGRY0zZkS7xabTw55lixGqdzJicp865YT+8CVW6OvpnCdeMSgPlPeze5Y9bXPuTx1Un2LDnyofUGOhPATb9C4Mey0hbyEEdjH5/MX8YmRdANoaUo/MLQtMI/yiTE6E22kacWT53gAl5w70oc8+Y2sEGkzRCfjjbZ/Kxk9mzS1IFhJvF2TL3c93by52SEl2WPxqfso4YTaunZDJnfv9jeHui47TWWgj/VgFoWfbDbRkeQaTC/nlM74ANC55M3N77NVtHNiBbmPoA8RfVpdQlra8yuzKX/uVMR6c0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(261021123027099003)(261022105027099003)(261021121427099003)(261009223027099003)(261028144727099003)(56012099006)(261102123227099003)(18002099003)(10067099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?q5Ddph4CMILqbR33FognTphsiOMjz0GjN27WBdeI38cek0qsCgC8/gP/x8y0?=
+ =?us-ascii?Q?VM9HRCrVkyV4v1GIClqfu+qKtT6F7Rez8satUaMG5V0FuR2Bc2iqi8CEeSI/?=
+ =?us-ascii?Q?GJPb2ayCNHvao+eTDd15PCXxa3u+YQci0WtomKk843rEpunG3Ck7N6GLicNS?=
+ =?us-ascii?Q?ttXui8ehTC14S/NvLLnhgC6ntdRCG4AQXn8UVkJY6nCEMHm+ExnKJQR5qhZ8?=
+ =?us-ascii?Q?BFBedovzoHk7A0VCFC3npRY0okH5vQVfYZOte8D577i7/E3T4HSsLIHD8BkD?=
+ =?us-ascii?Q?rDN9zOMJrt57xSzlbMUQEjfPDJD1enMi1b+NSuXfLYqR4lGEnD5dY8Wh0RqA?=
+ =?us-ascii?Q?pVtdkpemRQ/vV8c+jITFUhcqf/Bgy5Gf6fQSsjHP+sy4kGYxC7XII8+OHwRi?=
+ =?us-ascii?Q?SyE++wfsOAFXa6ZRWeBLaVQwhn2VZAvnTdW//4H4OOPmEvLoAjWX+jTjogy1?=
+ =?us-ascii?Q?g/mm0HU9d3KnXqQlfXpwFgsJIyjCDamEBvOna8VtuaXpEb1YgWoNPufBqr8N?=
+ =?us-ascii?Q?iLyplSUEH6VpOzYnbj47EoegS0ajUmsIM2JZPskxADnQrK9gRBswtTD9kHtI?=
+ =?us-ascii?Q?b71u2zehexv23sAuav1Jk3zwZBY7+4BIXAi6ESo2ZvaMyTcE1WT4P9w4naxw?=
+ =?us-ascii?Q?+DVlkb0uYzlelwp6mlhxu7qsFgMd4PzweKNy+QWSKTgsVhXAzZyk7Zdlb/AB?=
+ =?us-ascii?Q?sQzYfcus+O9/BZQYfOXOAItJdFFSrwvz1YAHVm0VMut9ZecMHOiEuMNTxt/W?=
+ =?us-ascii?Q?2wrLsw/ZGissG5UueOQKUe/EDjR12esm1LpUPvMrL6+uOrk0tNXJ69plwbYl?=
+ =?us-ascii?Q?ky0FHPNCH2ov92V9rmy3rRxz/2Gd0jbOcGPbdRprcj29DTAt4FkBLNQbm9Fq?=
+ =?us-ascii?Q?YvqL86eYDfi76JSgp/rBRLbGVWPlkGrQpfp1QHA08OUNXFIj26fmRl8PBAAG?=
+ =?us-ascii?Q?IFpc2u6KPC3FX4ECG82le7J6NEiPVGA6JqojvmBlWLCKAPr8wHyJQ8xz5DJ1?=
+ =?us-ascii?Q?04PwEwX29dPjRd7UiYfGXHmdwfgnIn3MKrry1ys3rzdPcgs+7BGxR8uTRc1j?=
+ =?us-ascii?Q?Xg0HcXW1ORqpjoGPrCmFGtFNziS0EB8qjd6fnGsLcYyvkj5Awqadv2W+e1tj?=
+ =?us-ascii?Q?MeqzNoq3NpkIRAi7VkyAfvm2ZhLwFbq/LtmdQ1E6wun45FvjPZAVzjbGR5U0?=
+ =?us-ascii?Q?U0+phknQt77j0l3TWWu8AXvPh0qfGD5ZJVSJUCfeMCT3y7n/WVF8doW2MQDO?=
+ =?us-ascii?Q?skO5d0PRRy2obfMB0f5hW7PJaFAtHxgBGAu0dpVFJ7e2kD/i3gBT48RcIJU8?=
+ =?us-ascii?Q?G9Nuzoepg0McCbl6osXAffClfW3VMaHJXyaZ/qRiuORFUCMrzUMZitBrcNlM?=
+ =?us-ascii?Q?YKCd6laqhVL6Je4XDttphWLsPIxHC7e4JoFHwC1fJSVcd8UQtHqXfrwbzBgd?=
+ =?us-ascii?Q?tnkH973woMczN8j64YA/Xlq9aJR/1XNT/9aF1kAZQi4dj+0n65M/sGlpyios?=
+ =?us-ascii?Q?jC0mjPg4WnpqNApcovPd75Vy2gwcyon8m8W0P4wt5lX8MKfz9ddr5MaHPpI5?=
+ =?us-ascii?Q?Fxmab7k6e5H65BC1Mt6K+WVPnifw4Fbc4KTrGpOM3IHAwrR4Plf2+mUVa2FG?=
+ =?us-ascii?Q?RgcR6YESYHMxa+Q5KI7moiL/+dwAbR6j9l/zuiOut6NCo65KCg5AosU+gLxN?=
+ =?us-ascii?Q?FtN9kCOjf4t2+iNbIX58Cvvj0Ea99CIyfHfwJLghWeT7N4D5v6LZuB49u0T7?=
+ =?us-ascii?Q?Jkd+65Q9HdWjpo/8AhkMkYytGd2vBNU=3D?=
+X-OriginatorOrg: est.tech
+X-MS-Exchange-CrossTenant-Network-Message-Id: 46768f0c-d99f-4455-91f1-08df5cd8e161
+X-MS-Exchange-CrossTenant-AuthSource: AM6P189MB3107.EURP189.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 07:31:07.5529
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d2585e63-66b9-44b6-a76e-4f4b217d97fd
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: srLW0/Wt/NeYKCsrNkPP6oaLt7PUK63bEeCTSiAtpmcyw+rdOKu4oILuWtsgESIo5CCrKuw8JJZV3Y9wzXOhJfGoZcJOoT7aP/co3OKHgqQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4P189MB3654
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 07:29:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253262
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 07:31:20 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253264
+Content-Type: text/plain; charset="utf-8"
 
-Hi Ross and Alex,
+Jaipaul Cheernam (2):
+  libgcrypt: use ptest-skip-executable to skip bench-slope
+  libgcrypt: drop -lpthread test patches
 
-Thanks, this is helpful. I agree that avoiding separate, overlapping
-EDK2 recipe implementations in oe-core and meta-arm is a worthwhile
-goal.
+ ...s-Fix-link-errors-for-t-thread-local.patch | 35 ------------------
+ ...m-fix-undefined-reference-to-pthread.patch | 37 -------------------
+ .../libgcrypt/files/no-bench-slope.patch      | 28 --------------
+ .../libgcrypt/libgcrypt_1.12.5.bb             |  7 ++--
+ 4 files changed, 3 insertions(+), 104 deletions(-)
+ delete mode 100644 meta/recipes-support/libgcrypt/files/0001-tests-Fix-lin=
+k-errors-for-t-thread-local.patch
+ delete mode 100644 meta/recipes-support/libgcrypt/files/0004-tests-Makefil=
+e.am-fix-undefined-reference-to-pthread.patch
+ delete mode 100644 meta/recipes-support/libgcrypt/files/no-bench-slope.pat=
+ch
 
-My current preference is to generalize and rename oe-core's existing
-ovmf recipe into a shared EDK2 firmware recipe, with OVMF as one of
-its firmware targets. To avoid disrupting existing users of ovmf,
-would it make sense for v1 to include a migration path that preserves
-existing OVMF use cases, with any compatibility mechanism clearly
-marked for later deprecation?
-
-I am also considering a separate edk2-basetools-native recipe tied to
-the same EDK2 revision. Since this is still a design choice, would you
-recommend including it in the first series or keeping it for a
-follow-up?
-
-I do not yet have a firm proposal for edk2-platforms. Our QEMU tests
-for Arm virt and RISC-V virt used the main edk2 repository alone, so I
-would prefer to keep the initial series limited to these targets and
-avoid making edk2-platforms a mandatory dependency. If a concrete
-target requires it, we can address the platform revision and layer
-ownership in a follow-up series.
-
-Would this overall scope work for the first patch series, or would you
-prefer any of these split out?
-
-Best regards,
-Nylon
-
-Alexander Kanavin <alex.kanavin@gmail.com> =E6=96=BC 2026=E5=B9=B412=E6=9C=
-=8817=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8B=E5=8D=887:51=E5=AF=AB=E9=81=93=
-=EF=BC=9A
->
-> On Thu, 17 Dec 2026 at 12:48, Ross Burton via meta-arm <ross.burton=3Darm=
-.com@lists.yoctoproject.org> wrote:
->>
->> Absolutely it should. It=E2=80=99s bothered me for a long time that oe-c=
-ore has ovmf and meta-arm has edk2-firmware.  There=E2=80=99s a lot of dupl=
-ication going on here.
->>
->> I think a new edk2 recipe that is flexible enough to be bbappended with =
-the right machine-specific configuration is the way forwards: qemux86-64 in=
- oe-core can build omvf and the shell, and meta-arm-bsp can append it to do=
- the right configuration (and probably add more patches as needed).
->>
->> edk2-platforms would probably need to be part of core also as otherwise =
-there will be lots of copies, but I can see this being more complex: it doe=
-sn=E2=80=99t make releases and different platforms may require different re=
-visions or branches.
->>
->> This is party why the meta-arm recipe is so ugly in places, and why I=E2=
-=80=99ve been holding off merging it into core=E2=80=A6
->
->
-> I was going to say something similar: the ovmf recipe in oe-core seems x8=
-6/qemu specific, and perhaps the right way forward is to generalize/rename =
-it to be shared across platforms?
->
-> Alex
