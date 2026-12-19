@@ -1,120 +1,122 @@
-Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13174.1797676348746389506
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13307.1797677252952275868
  for <openembedded-core@lists.openembedded.org>;
- Sat, 19 Dec 2026 02:32:29 -0800
+ Sat, 19 Dec 2026 02:47:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@mailbox.org header.s=mail20150812 header.b=HlRqpxjU;
- spf=pass (domain: mailbox.org, ip: 80.241.56.172, mailfrom: marek.vasut@mailbox.org)
+ dkim=fail reason="dkim: body hash did not verify" header.i=@mailbox.org header.s=mail20150812 header.b=k4w9WkaQ;
+ spf=pass (domain: mailbox.org, ip: 80.241.56.151, mailfrom: marek.vasut@mailbox.org)
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4js16x1djRzMlnb;
-	Sat, 19 Dec 2026 11:32:25 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4js1SL2mDYz8vGj;
+	Sat, 19 Dec 2026 11:47:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797676345;
+	t=1797677250;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R6OEw/kSBcc36YZtAVCtIDlR9+7ahCf3IAwc7WlDLks=;
-	b=HlRqpxjU7/cf+2UE5A0kN7RhsGiQXXKr1gyqHOr521I1o1IQmy+H+zQSRGCVE0M+QggL2T
-	S9aZfhWxVxefdSY3IhGvkzC7D2Tlkcre1ZR21AStSaCpak/LFIsQ80jFUSbJS24oiXndy7
-	VYEQ7mD1JkYOOIwuOhOPh17BYhPBq8H8dhxiUSnntK6zHLOZ8hYuLu+qOnVbqOZPtrOHsM
-	wE3XdLcFy96IdGBTXCYwLAEfwNYPqzlftNrySSAaEgPq0K1h5pCOB5XHTGgEz+1GR7xJRt
-	CfuSIb0YRvddplRbhMpcQDtotMQc6Yfx5SM97vX8owulpRrVukNpeNHvAajq0g==
-Message-ID: <02ece4dd-4dc2-4a96-b190-e87c6adec091@mailbox.org>
-Date: Sat, 19 Dec 2026 11:32:23 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] lib/oe/patch: Restore Upstream-Status regex into qa.py
-To: Richard Purdie <richard.purdie@linuxfoundation.org>,
- openembedded-core@lists.openembedded.org
-Cc: Daniel Turull <daniel.turull@ericsson.com>,
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-References: <20261218224423.554153-1-marek.vasut@mailbox.org>
- <94c50b2178643ad1fd58ffe4979f47a3afe6c668.camel@linuxfoundation.org>
-Content-Language: en-US
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=f42TTDC4S2K/VXK+5UYWIRxHybn9btXqQkOQOaZiFE4=;
+	b=k4w9WkaQYKa4OzO6vSa5OUMkCd9iVixRG4boOyBMDSo/cgsRXkmuP1h/H+sO2P+6+vk5UF
+	RFWvgcTK06YbAPgyOmGS59+zS0qP2SjDXncL/eqr9zBzotRdG44y39ViePNZldguiz+KbK
+	1adOj2T9KGVHNYgJ0I1Aa0kE8mlhzb2TXe9fvTy14auGHfiHHh5DWwhpLyWLhzrFNiBzzM
+	DZPvKS0umWY87oGqWPUF7lUmx5gYmMolJBHe4hIpE0b8YoqNPhfDpOG28YB40DLpaIWd6/
+	lPiVZ0izbM+VNOnOm9OmzEfZ7QFeLjq5yavhUG5gWwp0JZGHuDydiA9CmLDqMg==
 From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <94c50b2178643ad1fd58ffe4979f47a3afe6c668.camel@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-MBO-RS-ID: c518e555ea648b4789d
-X-MBO-RS-META: otkudk1rskkz4onzfrz4m38o9p3r9ceg
+To: openembedded-core@lists.openembedded.org
+Cc: yoann.congal@smile.fr,
+	adrian.freihofer@siemens.com,
+	Marek Vasut <marek.vasut@mailbox.org>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Rasmus Villemoes <ravi@prevas.dk>,
+	Richard Purdie <richard.purdie@linuxfoundation.org>
+Subject: [wrynose][PATCH] Revert "image-buildinfo.bbclass: add missing vardeps to buildinfo_target function"
+Date: Sat, 19 Dec 2026 11:46:31 +0100
+Message-ID: <20261219104728.7727-1-marek.vasut@mailbox.org>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+X-MBO-RS-ID: 7299165083a041f2d09
+X-MBO-RS-META: ytm515kpnpbbitknyptam4xtyxupmqnp
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 10:32:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253364
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 10:47:36 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253365
+Content-Type: text/plain; charset="utf-8"
 
-On 12/19/26 1:19 AM, Richard Purdie wrote:
-> On Fri, 2026-12-18 at 23:44 +0100, Marek Vasut wrote:
->> Since oe-core 279710f9c137 ("lib/oe/patch: add get_upstream_status()")=
-,
->> patchreview.py depends on bitbake, which for such a trivial tool is a
->> large new dependency. This dependency is unnecessary, simply do not pu=
-ll
->> in the oe.patch in qa.py. Now patchreview.py works as pure oe-core too=
-l
->> again.
->>
->> Fixes: 279710f9c137 ("lib/oe/patch: add get_upstream_status()")
->> Signed-off-by: Marek Vasut <marek.vasut@mailbox.org>
->> ---
->> Cc: Daniel Turull <daniel.turull@ericsson.com>
->> Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
->> Cc: Richard Purdie <richard.purdie@linuxfoundation.org>
->> ---
->>  =C2=A0meta/lib/oe/qa.py | 3 +--
->>  =C2=A01 file changed, 1 insertion(+), 2 deletions(-)
->>
->> diff --git a/meta/lib/oe/qa.py b/meta/lib/oe/qa.py
->> index f8760357070..cd36cb5070d 100644
->> --- a/meta/lib/oe/qa.py
->> +++ b/meta/lib/oe/qa.py
->> @@ -225,9 +225,8 @@ def exit_if_errors(d):
->>  =20
->>  =C2=A0def check_upstream_status(fullpath):
->>  =C2=A0=C2=A0=C2=A0=C2=A0 import re
->> -=C2=A0=C2=A0=C2=A0 import oe.patch
->>  =C2=A0=C2=A0=C2=A0=C2=A0 kinda_status_re =3D re.compile(r"^.*upstream=
-.*status.*$", re.IGNORECASE | re.MULTILINE)
->> -=C2=A0=C2=A0=C2=A0 strict_status_re =3D oe.patch.UPSTREAM_STATUS_RE
->> +=C2=A0=C2=A0=C2=A0 strict_status_re =3D re.compile(r"^Upstream-Status=
-: (Pending|Submitted|Denied|Inappropriate|Backport|Inactive-Upstream)( .+=
-)?$", re.MULTILINE)
->>  =C2=A0=C2=A0=C2=A0=C2=A0 guidelines =3D "https://docs.yoctoproject.or=
-g/contributor-guide/recipe-style-guide.html#patch-upstream-status"
->>  =20
->>  =C2=A0=C2=A0=C2=A0=C2=A0 with open(fullpath, encoding=3D'utf-8', erro=
-rs=3D'ignore') as f:
->=20
-> oe.patch lives in the same directory as qa.py, it doesn't involve bitba=
-ke?
-As of oe-core master commit 2351ed5c6d4c ("local.conf.sample.extended:=20
-Update for boolean value changes") checkout in /tmp/wt worktree, the=20
-failure triggers this way, with a backtrace:
+This reverts commit 9988059d601fe88b2b3c824882dc786447d7bb7a.
 
-/tmp/wt$ ./scripts/contrib/patchreview.py .
-Found layers meta meta-skeleton meta-selftest
-Traceback (most recent call last):
-   File "/tmp/wt/./scripts/contrib/patchreview.py", line 251, in <module>
-     results =3D patchreview(patches)
-   File "/tmp/wt/./scripts/contrib/patchreview.py", line 88, in patchrevi=
-ew
-     value =3D oe.qa.check_upstream_status(patch)
-   File "/tmp/wt/scripts/contrib/../../meta/lib/oe/qa.py", line 228, in=20
-check_upstream_status
-     import oe.patch
-   File "/tmp/wt/scripts/contrib/../../meta/lib/oe/patch.py", line 12,=20
-in <module>
-     import oe.path
-   File "/tmp/wt/scripts/contrib/../../meta/lib/oe/path.py", line 14, in=20
-<module>
-     import bb.parse
-ModuleNotFoundError: No module named 'bb'
+This breaks qemuarm nodistro OE wrynose build of core-image-base
+with the following addition to local.conf
+"
+INHERIT +=3D " image-buildinfo "
+IMAGE_BUILDINFO_VARS:append =3D " NATIVELSBSTRING "
+"
 
-It is patchreview.py which now pulls in patch.py (in oe-core) -> which=20
-pulls in path.py (still in oe-core) which pulls in bb.parse (not in=20
-oe-core) .
+The report is as follows:
+"
+$ bitbake core-image-base
+...
+ERROR: When reparsing /oe-core/meta/recipes-core/images/core-image-base.b=
+b:do_rootfs, the basehash value changed from d1613bc940983112b7f778e733b3=
+105b83fcfda0cc55c8df1a4f48f75e1c1ecf to d95f1ea53f68f04d710c3ec9ee9a4f320=
+e27a00b2c5bbe5da5364c8cd1cd3634. The metadata is not deterministic and th=
+is needs to be fixed.
+ERROR: The following commands may help:
+ERROR: $ bitbake core-image-base -cdo_rootfs -Snone
+ERROR: Then:
+ERROR: $ bitbake core-image-base -cdo_rootfs -Sprintdiff
+"
 
-Removing the "import oe.patch" removes this dependency and makes=20
-patchreview.py a self-standing tool which only depends on oe-core again.
+Signed-off-by: Marek Vasut <marek.vasut@mailbox.org>
+---
+Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Cc: Rasmus Villemoes <ravi@prevas.dk>
+Cc: Richard Purdie <richard.purdie@linuxfoundation.org>
+Cc: Yoann Congal <yoann.congal@smile.fr>
+---
+Full local.conf:
+MACHINE =3D "qemuarm"
+DISTRO =3D "nodistro"
+USER_CLASSES ?=3D "buildstats"
+PATCHRESOLVE =3D "noop"
+BB_DISKMON_DIRS ??=3D "\
+    STOPTASKS,${TMPDIR},1G,100K \
+    STOPTASKS,${DL_DIR},1G,100K \
+    STOPTASKS,${SSTATE_DIR},1G,100K \
+    STOPTASKS,/tmp,100M,100K \
+    HALT,${TMPDIR},100M,1K \
+    HALT,${DL_DIR},100M,1K \
+    HALT,${SSTATE_DIR},100M,1K \
+    HALT,/tmp,10M,1K"
+CONF_VERSION =3D "2"
+INHERIT +=3D " image-buildinfo "
+IMAGE_BUILDINFO_VARS:append =3D " NATIVELSBSTRING "
+
+Full bblayers.conf:
+LCONF_VERSION =3D "7"
+BBPATH =3D "${TOPDIR}"
+BBFILES ?=3D ""
+BBLAYERS ?=3D " \
+  /oe-core/meta \
+  "
+---
+ meta/classes/image-buildinfo.bbclass | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/meta/classes/image-buildinfo.bbclass b/meta/classes/image-bu=
+ildinfo.bbclass
+index eded3de7191..b83ce650ad4 100644
+--- a/meta/classes/image-buildinfo.bbclass
++++ b/meta/classes/image-buildinfo.bbclass
+@@ -41,8 +41,6 @@ def buildinfo_target(d):
+         vars =3D (d.getVar("IMAGE_BUILDINFO_VARS") or "")
+         return image_buildinfo_outputvars(vars, d)
+=20
+-buildinfo_target[vardeps] +=3D "${IMAGE_BUILDINFO_VARS}"
+-
+ python buildinfo() {
+     if not d.getVar('IMAGE_BUILDINFO_FILE'):
+         return
+--=20
+2.53.0
+
