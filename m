@@ -1,202 +1,134 @@
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.19127.1797702981808978170
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.22736.1797716779752819798
  for <openembedded-core@lists.openembedded.org>;
- Sat, 19 Dec 2026 09:56:22 -0800
+ Sat, 19 Dec 2026 13:46:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=Bg+J4Mhf;
- spf=pass (domain: smile.fr, ip: 209.85.128.49, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so25438605e9.3
-        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 09:56:21 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=NNYJ9vEF;
+ spf=pass (domain: smile.fr, ip: 209.85.221.43, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso361115f8f.1
+        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 13:46:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797702980; x=1798307780; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=aTzFZVNLYvGMN5Tk2WbQ9NgO2HnH92lfTYHG5n4Ladw=;
-        b=Bg+J4MhfxXSiBZRNqnWx3VhCbOA+j1xu/DfAklHVx/8qOh+xhhhyv82UpV9IB7m0Cl
-         DENa9mwHv3EwIM89AS2TLNBlUmKZvLHsB1UxWM8W99tcn+r66QPzpHwC50mzgk9znEbe
-         /jP69YtV5aZU77XkYjjt5/QL9bOUBy+5vDFCDWhoDbyf8SDnvbGzu52h3aXVTpTx1Llw
-         ORmSZV+ObbhJdFtoqFRtOy+3QZY4ZGOpZ4mGUK1TdeIdRttzdnKGnTCePotT4ghigpsM
-         V/2R6zHEyDm0S52J2exmfaXXyvy9fwRxLZ2Z/kLXsSbgCox0vKZRbON2+lJfBuQ3Y2oA
-         MXIQ==
+        d=smile.fr; s=google2; t=1797716778; x=1798321578; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hSaFCHgKQiIwn6i5mz1OPohgLuLgPwOIVyg32C/OgPU=;
+        b=NNYJ9vEF4MFlP7vFyIfjfW0t/WpJE4gTGp2OjqXDqUnMIXuHyot0Cbh5vMn+DhSYN/
+         FQEhJIUvo0IxWZf3MYtoCij9Tx0x7TPIUHJ3cjGsSu0R8CQyTSxSp3We6MaC4qCUQLFP
+         MfbKVHiyyVEbMe7bH3qDZsPtw5JQCeQQOsvJGq/LyxIf6He97+sG+WcRanfHq6lgaDec
+         8HZgtBIGNqbD5sMW5qdVeykVGm7HzdaFH3BrfnvdLy3rf2DydCOyDQfLq4/Jn0pN0Iyw
+         tNNf4NBEJngg93T2w+A+egaxeWfHAvGq5vBQiDk9tjFREpBnF2I4iQwPIvdWPEAFNzIo
+         Vk9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797702980; x=1798307780;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=aTzFZVNLYvGMN5Tk2WbQ9NgO2HnH92lfTYHG5n4Ladw=;
-        b=Lhss0rsr34LdalIT5wxMgL3MFDM5Stv3iDuU+ZAocRX6WiuVB2x+RF3NI9oKiV5Dzn
-         +VFIDonCKyyEhY5WJZumA1ft6FS3LEBWKWGLC33fobAgux3JLf8SsGXfbGHduZROEOL+
-         6Crtvvy3n50GEaOlX+glVwHP7l9zS+XUYjZQqXazg64kB38Sssjjy6TEDF2f3Th6UMOh
-         mEKCaAzHICqZNPcSC29CI83lf070P8a+eIoewFXNwMm+fgouxhibQAFYoyshfAnknkOs
-         PxLJduJRKxP6R6HjvFhpsmcRpE+CoVP0/OCicj0w1xbIC1WA6L1Eod39ekdks5a9UIXd
-         1wfA==
-X-Gm-Message-State: AB4q+uF0lY7INW9zA1WSpBjm2LWiEjw1JeYs04srNud7Wy1H8jVZ7u/e
-	0Oy5yjpKazE2sancTHjT2uKs10WekPMHjIUS34EIkJ0J3kvpGUXdDEATti40gI0ECiIBIst26x6
-	Zi10J+SA=
-X-Gm-Gg: AZFdTZfngr8T75zqBGwXSVnA3gvV6GrcgDq0kaJ4qjyFNcCBYKv+umuBxnybjLxd2mm
-	H+SEJ7pTvJcDct25VNIjM0CoEVRc8I29NNfZpmQCzNaxXXvztxs3E+vDJaWEpTC6+wYVownIQqs
-	gBvvn0D16/4RbW/+aMMq6tfVzdYkI0NWXOdHGulAPYut1L4vpus72igt9wCKyp8cOdoIia/+A7h
-	x5DKwTazWbCrUTPMrp4LSpaJbXm55nMTyK4mpTZnsJCdGsau7ZM9TLZyqdJ2HEavSoS4AIBDxoA
-	N66Ryu3LYc5i+WmWIpaAE2gzVmjL3ANMTUCCu5dCe074R/rOgE4GhNg7q83DWy0E5GzxtiwBwlV
-	GOKQNBKnwoKus0ZL2EQDZ0syw4Ym3z1Mvfo/8tC+sRuwp4dklVoU+F2UXsCmLMlQ9LGgIg5QMuG
-	V2b8BAV48gmNsY/oHgHe8LIK4r5hJI4ZVDg3aHkFFLrcb1C4mbAnHCMsHFe400PNcq/5GAkTdxV
-	VibJxYNQ+rkSTW5WNTZ5Wa+0BBrT2gX6fmT+sMxRY4bUHUQDetf2Flk0wVRw0A7MfZe08tAUmtq
-	annyXKHj37Lcs0a+MYLlT5id03pyd2z2lFxtBhupBQnHMvRqwvmctoXE7vYXjCFTPpFEiBhCsIE
-	dDqStnnQCd4N4x3w6gC/tRDG7ToUk+H60AF2vaKHZa0On4pi0FA==
-X-Received: by 2002:a05:600c:a47:b0:4bc:2433:5213 with SMTP id 5b1f17b1804b1-4bdb247f059mr41637825e9.0.1797702980256;
-        Sat, 19 Dec 2026 09:56:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797716778; x=1798321578;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hSaFCHgKQiIwn6i5mz1OPohgLuLgPwOIVyg32C/OgPU=;
+        b=T+yQ+4UXDxYlq38ATy/azmB+nqSetw6jDcHtPFzInu8/9Azps4iDSmIgU7mKIAVgMs
+         k4twG1cOkRJFj+FaIT1V9VD0FZnKIioZLHejmQ65tapY6Fiee6/ZOqfMJNqN/1hxjRHp
+         EshQ1SqR7kLQkfW33HkX8R5T+WTRMe9pmCyXlaqPto/DL8dJXA6oZGzUpx3WoKt2BFDw
+         VvJuqVGgxOk6VpPbQ+WZj0NUFlmvJRKEz7YUqPerWTUk8TC9wJvzJsCgcvj6HSNlTX+3
+         oZZtQim9KOt1NA2ra7KjybwFXubr+fkukAUBB85PWb5HLm2fjyKRS593LNZqHp2ugl5V
+         nUnw==
+X-Forwarded-Encrypted: i=1; AL+hErFs+ODg2nBv7NTsMSTil7uNYv9kzpku8Xb4dbp96ujaq8dZsn+jlCYDUoYa66RNdmnENSS8x/UKj9JCMjVN5StfEA==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHSSgdKPCW3M4gBDhhBFUKpinQNq4y4VlLpnmiDv+9cU/IujQRu
+	e/cStfp/EIXnOybjnez7jitp+YkBFFvO8PlrGQYVGAq1WjMxWhvcyxYjnxtoxVj30ciVMH9gHcw
+	mRPgxU4g=
+X-Gm-Gg: AZFdTZe6fSTZAevfbgFSRumXyh9exws4N95YP8ed1nU3Un/CIKWLZETfDxYmYiF5979
+	5zBv0F+2E3sImazvixT4mTu/sOoILrH1odVgImJlV0879QC06d4Bbikv+TBNlmnIINCOcATkTxV
+	msKsKVqMZu+G8a2wQp9MeiB6UG1ZZ0T2o42EODRDozv2bnF3jg24nhZREI0wCBq8Q/SXQi+GNEu
+	QJ1qNgMNyv2nWkIftewg0u/AMXjGzK84hxx0enL8q42hoeVbUODYnNHnRInRQ6Ux+C01O4qDqDG
+	RuiEpEg5kBoyM7ogk7Nu+PX/HnE3Zb0QdpaOfKIQ4bVmAifiUducRvN+K/iA8S2M+3FiUJsFkuR
+	UW9lkWGd+1Jky227d+V7ix6TbBYOZjfQcYkDm+DFFY9RAhJKofLqrukEdJy6TcIzfkzbf8Hxxi9
+	fwKcUaoDK8POe7L1jE/CzG8gQBwitauka+MDQwOdqkVrN2UKONwS5C+IiSmnFZdt9OaDY46ZGbX
+	L9UCW9Dv+k0LAZf/xNLh/SfQqtORpzeegVxkmSoCb0yXo07MyWn8fYvDX17ECIYXoLkGPWeSQVk
+	86R3IfOj56MtjjBmTjy43CNgDBioxLCCtiNCqOtW4ZVFaaCMZNlefAVYwFJpfBRGDjI+IqO/Cb2
+	z22URv0/z0Jxo9vxaVSfJ2q6TFCGcsFgeXmQZC955R7YHRrLxLzwaZHAhQ+s=
+X-Received: by 2002:a5d:5847:0:b0:4ef:9836:2790 with SMTP id ffacd0b85a97d-4ef98362b13mr697191f8f.35.1797716778059;
+        Sat, 19 Dec 2026 13:46:18 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
-Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm79451005e9.15.2026.12.19.09.56.19
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:56:19 -0800 (PST)
-From: Yoann Congal <yoann.congal@smile.fr>
-To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 25/25] expat: fix CVE-2026-118370
-Date: Sat, 19 Dec 2026 18:54:28 +0100
-Message-ID: <85c7220a16f59fa95e741509a02da084691b2e51.1797702304.git.yoann.congal@smile.fr>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1797702304.git.yoann.congal@smile.fr>
-References: <cover.1797702304.git.yoann.congal@smile.fr>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1ccee78sm6116777f8f.48.2026.12.19.13.46.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 13:46:17 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 19 Dec 2026 22:46:16 +0100
+Message-Id: <DNP1EU08KX7P.1U5TTQRAG8SG@smile.fr>
+Subject: Re: [OE-core] [blacksail][PATCH 0/8] busybox: fix 8 CVEs
+From: "Yoann Congal" <yoann.congal@smile.fr>
+To: <daniel.turull@ericsson.com>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261210-busybox-cves-v1-0-ad6613d300d8@ericsson.com>
+In-Reply-To: <20261210-busybox-cves-v1-0-ad6613d300d8@ericsson.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 17:56:22 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253407
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 21:46:23 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253408
 
-From: Darsh Kelaiya <dkelaiya@cisco.com>
+On Thu Dec 10, 2026 at 3:14 PM CET, Daniel Turull via openembedded-core wro=
+te:
+> Backport CVE fixes for busybox to blacksail:
+>
+>   busybox: fix CVE-2026-88830
+>   busybox: fix CVE-2026-88832
+>   busybox: fix CVE-2026-88839
+>   busybox: fix CVE-2026-108119
+>   busybox: fix CVE-2026-88831
+>   busybox: fix CVE-2026-88840
+>   busybox: fix CVE-2026-124742
+>   busybox: fix CVE-2026-88834
+>
+> Information on where the fix was done in comming from Blackduck
 
-Backport the upstream prefix and attribute-index fixes [1,2]
-identified by the release announcement [3]. Use size_t for storeAtts
-bookkeeping and reject values that cannot be represented by the
-existing public int attribute-count interfaces.
+Hello,
 
-[1] https://github.com/libexpat/libexpat/commit/621cb2c78b253ee023a86bc91d6ddb048481c04c
-[2] https://github.com/libexpat/libexpat/commit/1bac53c4fc460a03cd9860f39501c7979f6750ae
-[3] https://www.openwall.com/lists/oss-security/2026/11/02/6
+I think a few of these also impact master. Please send them to there so
+I can review them on stables.
 
-Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
----
- .../expat/expat/CVE-2026-118370_p1.patch      | 29 ++++++++++
- .../expat/expat/CVE-2026-118370_p2.patch      | 58 +++++++++++++++++++
- meta/recipes-core/expat/expat_2.8.3.bb        |  2 +
- 3 files changed, 89 insertions(+)
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-118370_p1.patch
- create mode 100644 meta/recipes-core/expat/expat/CVE-2026-118370_p2.patch
+Also, I kind of need to check that the submitted patch is the right one
+for the CVE and "Blackduck" is not public data. Any public & trusted
+source info for the patch<->CVE link? (You could get NVD to update their
+data with the patch link)
 
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-118370_p1.patch b/meta/recipes-core/expat/expat/CVE-2026-118370_p1.patch
-new file mode 100644
-index 00000000000..0b2e5f48d6b
---- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-118370_p1.patch
-@@ -0,0 +1,29 @@
-+From 621cb2c78b253ee023a86bc91d6ddb048481c04c Mon Sep 17 00:00:00 2001
-+From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Tue, 27 Oct 2026 17:57:19 +0100
-+Subject: [PATCH] lib: Protect `nPrefixes` in `storeAtts` from signed integer
-+ overflow
-+
-+.. by migrating to `size_t`
-+
-+CVE: CVE-2026-118370
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/621cb2c78b253ee023a86bc91d6ddb048481c04c]
-+
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
-+ lib/xmlparse.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/lib/xmlparse.c b/lib/xmlparse.c
-+index b17f5e0..6fdfbc8 100644
-+--- a/lib/xmlparse.c
-++++ b/lib/xmlparse.c
-+@@ -3871,7 +3871,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc, const char *attStr,
-+   DTD *const dtd = parser->m_dtd; /* save one level of indirection */
-+   int attIndex = 0;
-+   XML_Char *uri;
-+-  int nPrefixes = 0;
-++  size_t nPrefixes = 0;
-+   BINDING *binding;
-+   const XML_Char *localPart;
-+ 
-diff --git a/meta/recipes-core/expat/expat/CVE-2026-118370_p2.patch b/meta/recipes-core/expat/expat/CVE-2026-118370_p2.patch
-new file mode 100644
-index 00000000000..0015f4f1cde
---- /dev/null
-+++ b/meta/recipes-core/expat/expat/CVE-2026-118370_p2.patch
-@@ -0,0 +1,58 @@
-+From 1bac53c4fc460a03cd9860f39501c7979f6750ae Mon Sep 17 00:00:00 2001
-+From: Sebastian Pipping <sebastian@pipping.org>
-+Date: Tue, 27 Oct 2026 15:20:33 +0100
-+Subject: [PATCH] lib: Protect `attIndex` in `storeAtts` from signed integer
-+ overflow
-+
-+.. by migrating to `size_t`
-+
-+CVE: CVE-2026-118370
-+Upstream-Status: Backport [https://github.com/libexpat/libexpat/commit/1bac53c4fc460a03cd9860f39501c7979f6750ae]
-+
-+Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
-+---
-+ lib/xmlparse.c | 15 ++++++++++-----
-+ 1 file changed, 10 insertions(+), 5 deletions(-)
-+
-+diff --git a/lib/xmlparse.c b/lib/xmlparse.c
-+index 6fdfbc8..6c97639 100644
-+--- a/lib/xmlparse.c
-++++ b/lib/xmlparse.c
-+@@ -3869,7 +3869,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc, const char *attStr,
-+           TAG_NAME *tagNamePtr, BINDING **bindingsPtr,
-+           enum XML_Account account) {
-+   DTD *const dtd = parser->m_dtd; /* save one level of indirection */
-+-  int attIndex = 0;
-++  size_t attIndex = 0;
-+   XML_Char *uri;
-+   size_t nPrefixes = 0;
-+   BINDING *binding;
-+@@ -4048,11 +4048,16 @@ storeAtts(XML_Parser parser, const ENCODING *enc, const char *attStr,
-+   }
-+ 
-+   /* set-up for XML_GetSpecifiedAttributeCount and XML_GetIdAttributeIndex */
-+-  parser->m_nSpecifiedAtts = attIndex;
-++  // Detect and reject integer overflow
-++  if (attIndex > INT_MAX)
-++    return XML_ERROR_NO_MEMORY;
-++  parser->m_nSpecifiedAtts = (int)attIndex;
-+   if (elementType->idAtt && (elementType->idAtt->name)[-1]) {
-+-    for (int i = 0; i < attIndex; i += 2)
-++    for (size_t i = 0; i < attIndex; i += 2)
-+       if (appAtts[i] == elementType->idAtt->name) {
-+-        parser->m_idAttIndex = i;
-++        if (i > INT_MAX)
-++          return XML_ERROR_NO_MEMORY;
-++        parser->m_idAttIndex = (int)i;
-+         break;
-+       }
-+   } else
-+@@ -4085,7 +4090,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc, const char *attStr,
-+ 
-+   /* expand prefixed attribute names, check for duplicates,
-+      and clear flags that say whether attributes were specified */
-+-  int i = 0;
-++  size_t i = 0;
-+   if (nPrefixes) {
-+     unsigned int j; /* hash table index */
-+     unsigned long version = parser->m_nsAttsVersion;
-diff --git a/meta/recipes-core/expat/expat_2.8.3.bb b/meta/recipes-core/expat/expat_2.8.3.bb
-index 4f2672c9559..b9c6f81641a 100644
---- a/meta/recipes-core/expat/expat_2.8.3.bb
-+++ b/meta/recipes-core/expat/expat_2.8.3.bb
-@@ -25,6 +25,8 @@ SRC_URI = "${GITHUB_BASE_URI}/download/R_${VERSION_TAG}/expat-${PV}.tar.bz2 \
-            file://CVE-2026-113351_p3.patch \
-            file://CVE-2026-113351_p4.patch \
-            file://CVE-2026-113351_p5.patch \
-+           file://CVE-2026-118370_p1.patch \
-+           file://CVE-2026-118370_p2.patch \
-            "
- 
- GITHUB_BASE_URI = "https://github.com/libexpat/libexpat/releases/"
+Regards,
+
+>
+> ---
+> Daniel Turull (8):
+>       busybox: fix CVE-2026-88830
+>       busybox: fix CVE-2026-88832
+>       busybox: fix CVE-2026-88839
+>       busybox: fix CVE-2026-108119
+>       busybox: fix CVE-2026-88831
+>       busybox: fix CVE-2026-88840
+>       busybox: fix CVE-2026-124742
+>       busybox: fix CVE-2026-88834
+>
+>  .../busybox/busybox/CVE-2026-108119.patch          | 171 +++++++++++++++=
++++++
+>  .../busybox/busybox/CVE-2026-124742.patch          | 172 +++++++++++++++=
+++++++
+>  .../busybox/busybox/CVE-2026-88830.patch           |  59 +++++++
+>  .../busybox/busybox/CVE-2026-88831.patch           | 138 +++++++++++++++=
+++
+>  .../busybox/busybox/CVE-2026-88832.patch           |  52 +++++++
+>  .../busybox/busybox/CVE-2026-88834.patch           |  56 +++++++
+>  .../busybox/busybox/CVE-2026-88839.patch           |  34 ++++
+>  .../busybox/busybox/CVE-2026-88840.patch           |  39 +++++
+>  meta/recipes-core/busybox/busybox_1.38.0.bb        |   8 +
+>  9 files changed, 729 insertions(+)
+> ---
+> base-commit: 0233fe4d405efeef80f8559bafd0c1f2a3b77010
+> change-id: 20261209-busybox-cves-c4db988f2b2a
+>
+> Best regards,
+> -- =20
+> Daniel Turull <daniel.turull@ericsson.com>
+
+
+--=20
+Yoann Congal
+Smile ECS
+
