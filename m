@@ -1,117 +1,124 @@
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8839.1797647128659115133
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8850.1797647129279127854
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 18:25:28 -0800
+ Fri, 18 Dec 2026 18:25:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ppPVdW4x;
- spf=pass (domain: gmail.com, ip: 209.85.222.180, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94c71ef500aso189916785a.2
-        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 18:25:28 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=rXACnrZ/;
+ spf=pass (domain: gmail.com, ip: 209.85.222.177, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94c3441515fso146433485a.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 18:25:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797647128; x=1798251928; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=9RYuHezRl0iTNHBYoO3rXkzXW1ySpjvGgFkC85Yd/2k=;
-        b=ppPVdW4xxVQYhP7+y18roO/Kix/J/DJKa4TeGQydwV8L8c34WxZei1d1CKVfWBL6Xc
-         wzm6BiWOd7PSlH7lSnLdpW89p+xeRQHqIPx6BhX4JXSxV5oHyAmD2y6aWJ8SVxGBYWCj
-         4ZtOMoLoGZEPBoQwlEXh0It6DmDy96XxR5NJNzAWX4462mtYThJoN7v2VBeXbzNmWRvy
-         Vmwwom7OcmCd9HrIXs7GJ3KAJRRf8EUoaipDDm9UEstg4AObc6fH5hZM7Ak11DJwKq3y
-         T/iYlWjojzA2vo1jtqhauFWSqcJl6yzTwgBtneiGgdb3dV6b9nY4vhuIeUL8sy9QRnwF
-         TywA==
+        bh=hQOAQOU9xwmItZN0WFzDY9ftV80UmnJqE5b3/46T0YI=;
+        b=rXACnrZ/ly+vrZKbbxaYDdqarXIGkobwF+sZWyaBMsmOQScQzfB0wUJMACkzZN4TRa
+         RtfvBz23CwHw3XbNw8Bk4fHwkC9jh8l5pKPPZiYMH1rCn8P2kHXCyVEN8F9ouSRkQxQn
+         qCY3U3nwim5Z3tEGlR8JOceAdOZgYWWOfADIt49gRtJ2cMHYUmKLDCb3I4zclnHMI7EM
+         cT0eMvTpbu+SywpVUInvKb9Hf+ftywfI6hYxS87EVLqwpqFa/itg1V7+sIwNsdP6f5As
+         0NQgrWYNZb+lXeH2vKDc7TK6wbrdkE/MHpWp3tH3dT70btplFsO5s1rRIU3zQkDsAZPu
+         SiIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797647128; x=1798251928;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=9RYuHezRl0iTNHBYoO3rXkzXW1ySpjvGgFkC85Yd/2k=;
-        b=skE93zR5WtGuux9YwR7odsfrFM6R8UlyF/vUnIWOS9nkwNKkfVq1UZaDVIb++MzHGm
-         Gmtd1eXoDx/ysAW5759A9AXgVk6EMGwo5sHwvt+BpFYcnXIy47dvB5tIdowlz0IHqVyf
-         iqpwTu1teU0eEsbhP7IjZT/a8R6AZ8a5zA7phdajZKHuLa+itkIBAr0FdRNZDU3qQZRt
-         rcutTKJIcol8YnVhUa0HQQL6oJuMvNT8pp4F6nqO4az1Wnj0/nI0zadPU7sFDMd5u+C8
-         ydGAipsPaw1fDxueRLprLF9NV3yEMe2YaYiM1wcEblDLde1aO3wacGCA08mSi+/bGsPS
-         taMw==
-X-Gm-Message-State: AB4q+uEUreNwux6Zax2T9/lPgercgijmkWAkXQwG86JJMgQSHHrEYmUn
-	5U/pwl/8i5haGneQsk5abF2bwUOnh6xvpJyvqupQ+86j8EwEsHam+4hKtlvwUIfj
-X-Gm-Gg: AZFdTZdoXZHiuT5NHl6DGNBNV01DCQ8ONf6luE1zrzmDYkIHrEkUzJQlmQpunz0bTtz
-	37rpaNV+xXKziIZudiGq6uJFldukj5PUg39h8wCZv7hdGn+fQfoaAm2JGu9mFD+z8saKRXH+arp
-	E42t/Zfz686N4aRn4X55TxIYMgOmPA7CK24oCL/r2kYziMVNQT6Xexs67JCf+W4wOZKRGbaJelj
-	Yd4ai7Rrd4Wib2v8AAfTrxI7vUhu6++yYLw69kE5hWduNaiklYS2Qjtl2qiM7hevB+Lkg21hSxv
-	rYnNGH4G/DrjCiSdMQgYBv6PeQ0h/NGjg8wvvk46AFnCbvWEUxmGve8JSpn4aQNIZjd8QMEojQw
-	da1NVFqkhArsq8y5qqFKIn472+Evj6Z6VH3ONM7vZPz7PiPsfsvbPayi9TwVercOmSFKNON7Zn/
-	spbOt1AvcNGXym6uqxWD3n1mdbiyFXZSUq/XW3kIKJCP0CxG42UOkPzu2CIIOY8AkwV3h7jOcTX
-	wO/j/tMP+kJud81ZQMh9pr9zums0M5zbs9cvNN8H6TGwb5JiVqA+v9wY8gQiaWqJ0SYGU1M/Twv
-	O4/U/SRHrRI2n1wc+x620xi0lx4OPdRcl5QXynAGnmZ/u6frWGHqIyXiGQh/TVq6FOMG4cclhMw
-	nRMMhpOi2s++k44AfMbUFK55UvRDnWTxDLfn3ScmlEmE5uV6IR1bqPckp8E45TyxyXH+62/paSU
-	sDf5DQU9QdF8AJEswMTHuTBlyPnRlRFj/Zpfb0qJCRn/2Ez/6RNlGYtt+LUwnt+Kz9
-X-Received: by 2002:a05:620a:298d:b0:94b:e58b:f89a with SMTP id af79cd13be357-951d9cb416dmr93745585a.1.1797647127385;
-        Fri, 18 Dec 2026 18:25:27 -0800 (PST)
+        bh=hQOAQOU9xwmItZN0WFzDY9ftV80UmnJqE5b3/46T0YI=;
+        b=Yrwl9TaJjHPZiOH1AtojBtv+VuwMjghJj0X5wrCjv4agF1kAHmp+Oq8+9Q8B/ee+kV
+         m41RBwVAmIgYktESbWx1pgUdsUwNmdaSeqaw2Y4Ka/zerUrH4p6hKV+SBFgW+hQolf/m
+         +Flsf5lZ8FzeNQjeBOhAnP3zhhdSnwUni/5cYDLNai60b9DlHPCYq+BXX2sWmPYVjQc7
+         CGjckvZ87qIH6eiWExgzioA/9Oii4sxa2TE+b9LWvLyUvXFnOLLg643AtzmMUVBnr3Mo
+         g9hmU1m+LrlV/CSFeBQENCCfV65kw4HxhpGsoF6xZ1dY8/CHWTlrW7baXt2I0dzNaiBk
+         ZwOw==
+X-Gm-Message-State: AB4q+uE9mtQkThrvQ6tKNHIEmzNWhSFhHTjfO/pqfo39Wkj5RbnG+ZMl
+	CmKU55BmAtfyW9EMOne8BW1oF/zoxEQ2C9pyPLs8eRJiFlqSczm0GvVOG9qO17ly
+X-Gm-Gg: AZFdTZd81BcKeDSvwXkSZ+mj8Aja/Jn+S+Zb38i+F9jyoISVdlzP7X0hgGcSWsbcG8U
+	hu3PJYfmOclt0NH7z4b8iSGcjCEV8RTkY2Qmo3avzUMaopgiC23aQ3wNM3QeGRExD7Yfw+kfnRe
+	MiU/xsH9ye68mRxkEhgxVqXvZW/hnyctDnVybBmFxLTLBRJraH+TJtueAvQVUDWRCP67mvOtcn3
+	5oNaDpxzzH+YFzFXyFnhU02lN81FDhiXOaOCDQfEv74ynAB+ULgdliBDU9T3f4EgQ9XUfIpwPp2
+	gaBQ8gITaF7jN/dacrfsmtYyWS5PA93MJff30eEoXEBvlM67UkmofvZAX+Zk479bXdwKScu6P6v
+	MUJy0RFIbYtwLPC6YPFRcyvKZmGYojnTNwgrdmTMi0m0WWiHvHKzNjgGeGvmgYUppblpNxlHFpl
+	0V1XSRvWqCKaoVl1hfXHBSRJPvRN5admqx9GqKUh3z+yzXGdXjFvFKmFAH3CSVbzBy0QiYQWFZT
+	lTxoasNJMq4WLSNYTiStQ7NvcxdVT19dHkDMzQzpnaU2Fix8u2jj0ncxKEkWsfkGD1gJVUyW/Jc
+	YnCphVnCMSoX3n00u1EJC7AkWeb7rXL7CA1ooI8oZf0QeB0IUtMbcF9ZghMpn/f9MUkPuzcuPoD
+	W4uk+2i71iQFVNwoaInQ1hxkiNKuOZzet00CvPIezoDSwTG0BphGiy9Fx7W6bUXKZ/S45S1f7VC
+	vVQNciNDvVlK9RjnBb6CJ91TZs8TImLL69/aQIokws/H9D07cD3zaAWm9V4QG+ycRuMA==
+X-Received: by 2002:a05:620a:4728:b0:943:fe60:3748 with SMTP id af79cd13be357-951def4cfefmr81681885a.25.1797647128073;
+        Fri, 18 Dec 2026 18:25:28 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from bruce-XPS-8940.localdomain (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350e64sm31687285a.5.2026.12.18.18.25.26
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350e64sm31687285a.5.2026.12.18.18.25.27
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 18 Dec 2026 18:25:27 -0800 (PST)
 From: bruce.ashfield@gmail.com
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 2/3] oeqa/runtime: use modules_prepare for kernel module tests
-Date: Fri, 18 Dec 2026 21:25:23 -0500
-Message-ID: <20261219022524.3045420-3-bruce.ashfield@gmail.com>
+Subject: [PATCH 3/3] kernel-devsrc: don't package python __pycache__ directories
+Date: Fri, 18 Dec 2026 21:25:24 -0500
+Message-ID: <20261219022524.3045420-4-bruce.ashfield@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219022524.3045420-1-bruce.ashfield@gmail.com>
 References: <20261219022524.3045420-1-bruce.ashfield@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 02:25:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253345
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 02:25:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253346
 Content-Type: text/plain; charset="utf-8"
 
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
 
-The kernelmodule and stap tests prepare kernel-devsrc with 'make
-scripts prepare'. With the kbuild change queued for v7.5 (in
-linux-next as 1b9279a567d0 "kbuild: move scripts/mod target out of
-single-build"), those targets no longer build scripts/mod/modpost, and
-the tests would fail when building their module.
+Since v6.19 (778b8ebe5192 "docs: Move the python libraries to
+tools/lib/python"), scripts/jobserver-exec imports
+tools/lib/python/jobserver.py. The kernel build runs it, for example to
+gzip the x86 vmlinux.bin with pigz, so python leaves a __pycache__ in
+the shared kernel source.
 
-Use 'make modules_prepare', the target kbuild documents for external
-modules. On every supported kernel it depends on prepare, which pulls in
-scripts, so it does everything the old pair did. It also generates
-scripts/module.lds (v5.10+) and, from v7.5, modpost.
+On architectures with objtool, the build level copies all of
+tools/lib/*, so the .pyc ends up in kernel-devsrc. It embeds the TMPDIR
+path of the source and fails the buildpaths QA check:
+
+  File .../build/tools/lib/python/__pycache__/jobserver.cpython-312.pyc
+  in package kernel-devsrc contains reference to TMPDIR [buildpaths]
+
+The bytecode is a build-host cache and is regenerated on target if
+needed, so remove __pycache__ from the installed build tree, and skip it
+in the full and tarball copies of the source.
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
 ---
- meta/lib/oeqa/runtime/cases/kernelmodule.py | 2 +-
- meta/lib/oeqa/runtime/cases/stap.py         | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ meta/recipes-kernel/linux/kernel-devsrc.bb | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/meta/lib/oeqa/runtime/cases/kernelmodule.py b/meta/lib/oeqa/runtime/cases/kernelmodule.py
-index 9c42fcc586..d80d22b37b 100644
---- a/meta/lib/oeqa/runtime/cases/kernelmodule.py
-+++ b/meta/lib/oeqa/runtime/cases/kernelmodule.py
-@@ -36,7 +36,7 @@ class KernelModuleTest(OERuntimeTestCase):
-     @OEHasPackage(['gcc'])
-     def test_kernel_module(self):
-         cmds = [
--            'cd /usr/src/kernel && make scripts prepare',
-+            'cd /usr/src/kernel && make modules_prepare',
-             'cd /tmp && make',
-             'cd /tmp && insmod hellomod.ko',
-             'lsmod | grep hellomod',
-diff --git a/meta/lib/oeqa/runtime/cases/stap.py b/meta/lib/oeqa/runtime/cases/stap.py
-index d83cb0b2b8..86b242bf87 100644
---- a/meta/lib/oeqa/runtime/cases/stap.py
-+++ b/meta/lib/oeqa/runtime/cases/stap.py
-@@ -21,7 +21,7 @@ class StapTest(OERuntimeTestCase):
-         parallel_make = "-j %d" % (pmv) if pmv else ""
+diff --git a/meta/recipes-kernel/linux/kernel-devsrc.bb b/meta/recipes-kernel/linux/kernel-devsrc.bb
+index 107aceea26..b5c1e2edc2 100644
+--- a/meta/recipes-kernel/linux/kernel-devsrc.bb
++++ b/meta/recipes-kernel/linux/kernel-devsrc.bb
+@@ -481,6 +481,13 @@ kernel_devsrc_install_build() {
+         sed -i 's,/usr/bin/env python2,/usr/bin/env python3,' "$ss"
+         sed -i 's,/usr/bin/python$,/usr/bin/env python3,' "$ss"
+     done
++
++    # v6.19+ kernels can run scripts/jobserver-exec during the build (e.g.
++    # gzip via pigz, clang LTO). It imports
++    # tools/lib/python and leaves a __pycache__ in the shared source. The
++    # .pyc files embed TMPDIR paths (buildpaths QA) and are regenerated on
++    # target, so don't ship them.
++    find $kerneldir/build -type d -name __pycache__ -prune -exec rm -rf {} +
+ }
  
-         try:
--            cmd = 'make %s -C /usr/src/kernel scripts prepare' % (parallel_make)
-+            cmd = 'make %s -C /usr/src/kernel modules_prepare' % (parallel_make)
-             status, output = self.target.run(cmd, 900)
-             self.assertEqual(status, 0, msg='\n'.join([cmd, output]))
+ # The 'source' level: the curated spine plus the files the kernel build read,
+@@ -504,7 +511,8 @@ kernel_devsrc_install_source() {
+ # The files of the whole source tree, NUL separated, for 'full' and
+ # 'tarball'. Run from ${S}. The git metadata and kernel-meta are left out.
+ kernel_devsrc_tree_files() {
+-    find . -type d -name '.git*' -prune -o -type d -name '.kernel-meta' -prune -o -type f -print0
++    find . -type d -name '.git*' -prune -o -type d -name '.kernel-meta' -prune \
++        -o -type d -name __pycache__ -prune -o -type f -print0
+ }
  
+ # The 'full' level: the whole source tree, without the git metadata.
 -- 
 2.43.0
 
