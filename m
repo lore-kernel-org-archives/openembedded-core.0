@@ -1,337 +1,120 @@
-Received: from a27-191.smtp-out.us-west-2.amazonses.com (a27-191.smtp-out.us-west-2.amazonses.com [54.240.27.191])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10949.1797661075819895020
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13174.1797676348746389506
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 22:17:55 -0800
+ Sat, 19 Dec 2026 02:32:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=pj+se4oD;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=oYJ467Km;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.191, mailfrom: 010101a28cf32656-f3c06d34-0304-4f22-89f9-badfaf9d8a35-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797661075;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=2gW58ly0NbrSk6gBdtRITtsGL7PKPhuVLqJcyX31hAQ=;
-	b=pj+se4oD+LUOT7MklJPXq6qvmidxJWsRWg4wH0k8kAfA1MWuxNFmht5/daxBPN22
-	03PZsPLvd+RIESzAusw0MxYGaNTJKtxez67NYPDDHVpQfZLDoDvxN8J2PUytuZwUP9B
-	V8n84/9KHgJg8Rxg67OIOUseD60szE1bE+mCfHcA=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797661075;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=2gW58ly0NbrSk6gBdtRITtsGL7PKPhuVLqJcyX31hAQ=;
-	b=oYJ467KmJ6qmovURA+H9ohU0m3wNlHMyX3knmK3dfueZRq4waokWcIDw3g1ya/9O
-	BXSAfF9BuqaT+wvYys+TGqPCqy3tc7OBu+uurUlXE9xhgOvO1uicYxBwHlAe0qRyoWU
-	27BuIML+slgd5KGPd2WceYqlN6uhktDbw1uhlPgY=
-Content-Type: multipart/mixed; boundary="===============8043622518746094070=="
+ dkim=fail reason="dkim: body hash did not verify" header.i=@mailbox.org header.s=mail20150812 header.b=HlRqpxjU;
+ spf=pass (domain: mailbox.org, ip: 80.241.56.172, mailfrom: marek.vasut@mailbox.org)
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4js16x1djRzMlnb;
+	Sat, 19 Dec 2026 11:32:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797676345;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=R6OEw/kSBcc36YZtAVCtIDlR9+7ahCf3IAwc7WlDLks=;
+	b=HlRqpxjU7/cf+2UE5A0kN7RhsGiQXXKr1gyqHOr521I1o1IQmy+H+zQSRGCVE0M+QggL2T
+	S9aZfhWxVxefdSY3IhGvkzC7D2Tlkcre1ZR21AStSaCpak/LFIsQ80jFUSbJS24oiXndy7
+	VYEQ7mD1JkYOOIwuOhOPh17BYhPBq8H8dhxiUSnntK6zHLOZ8hYuLu+qOnVbqOZPtrOHsM
+	wE3XdLcFy96IdGBTXCYwLAEfwNYPqzlftNrySSAaEgPq0K1h5pCOB5XHTGgEz+1GR7xJRt
+	CfuSIb0YRvddplRbhMpcQDtotMQc6Yfx5SM97vX8owulpRrVukNpeNHvAajq0g==
+Message-ID: <02ece4dd-4dc2-4a96-b190-e87c6adec091@mailbox.org>
+Date: Sat, 19 Dec 2026 11:32:23 +0100
 MIME-Version: 1.0
-From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] cronie: upgrading to 1.8.0 SUCCEEDED
-Message-ID: <010101a28cf32656-f3c06d34-0304-4f22-89f9-badfaf9d8a35-000000@us-west-2.amazonses.com>
-Date: Sat, 19 Dec 2026 06:17:55 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.19-54.240.27.191
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] lib/oe/patch: Restore Upstream-Status regex into qa.py
+To: Richard Purdie <richard.purdie@linuxfoundation.org>,
+ openembedded-core@lists.openembedded.org
+Cc: Daniel Turull <daniel.turull@ericsson.com>,
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+References: <20261218224423.554153-1-marek.vasut@mailbox.org>
+ <94c50b2178643ad1fd58ffe4979f47a3afe6c668.camel@linuxfoundation.org>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <94c50b2178643ad1fd58ffe4979f47a3afe6c668.camel@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+X-MBO-RS-ID: c518e555ea648b4789d
+X-MBO-RS-META: otkudk1rskkz4onzfrz4m38o9p3r9ceg
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 06:18:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253359
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 10:32:36 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253364
 
---===============8043622518746094070==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On 12/19/26 1:19 AM, Richard Purdie wrote:
+> On Fri, 2026-12-18 at 23:44 +0100, Marek Vasut wrote:
+>> Since oe-core 279710f9c137 ("lib/oe/patch: add get_upstream_status()")=
+,
+>> patchreview.py depends on bitbake, which for such a trivial tool is a
+>> large new dependency. This dependency is unnecessary, simply do not pu=
+ll
+>> in the oe.patch in qa.py. Now patchreview.py works as pure oe-core too=
+l
+>> again.
+>>
+>> Fixes: 279710f9c137 ("lib/oe/patch: add get_upstream_status()")
+>> Signed-off-by: Marek Vasut <marek.vasut@mailbox.org>
+>> ---
+>> Cc: Daniel Turull <daniel.turull@ericsson.com>
+>> Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+>> Cc: Richard Purdie <richard.purdie@linuxfoundation.org>
+>> ---
+>>  =C2=A0meta/lib/oe/qa.py | 3 +--
+>>  =C2=A01 file changed, 1 insertion(+), 2 deletions(-)
+>>
+>> diff --git a/meta/lib/oe/qa.py b/meta/lib/oe/qa.py
+>> index f8760357070..cd36cb5070d 100644
+>> --- a/meta/lib/oe/qa.py
+>> +++ b/meta/lib/oe/qa.py
+>> @@ -225,9 +225,8 @@ def exit_if_errors(d):
+>>  =20
+>>  =C2=A0def check_upstream_status(fullpath):
+>>  =C2=A0=C2=A0=C2=A0=C2=A0 import re
+>> -=C2=A0=C2=A0=C2=A0 import oe.patch
+>>  =C2=A0=C2=A0=C2=A0=C2=A0 kinda_status_re =3D re.compile(r"^.*upstream=
+.*status.*$", re.IGNORECASE | re.MULTILINE)
+>> -=C2=A0=C2=A0=C2=A0 strict_status_re =3D oe.patch.UPSTREAM_STATUS_RE
+>> +=C2=A0=C2=A0=C2=A0 strict_status_re =3D re.compile(r"^Upstream-Status=
+: (Pending|Submitted|Denied|Inappropriate|Backport|Inactive-Upstream)( .+=
+)?$", re.MULTILINE)
+>>  =C2=A0=C2=A0=C2=A0=C2=A0 guidelines =3D "https://docs.yoctoproject.or=
+g/contributor-guide/recipe-style-guide.html#patch-upstream-status"
+>>  =20
+>>  =C2=A0=C2=A0=C2=A0=C2=A0 with open(fullpath, encoding=3D'utf-8', erro=
+rs=3D'ignore') as f:
+>=20
+> oe.patch lives in the same directory as qa.py, it doesn't involve bitba=
+ke?
+As of oe-core master commit 2351ed5c6d4c ("local.conf.sample.extended:=20
+Update for boolean value changes") checkout in /tmp/wt worktree, the=20
+failure triggers this way, with a backtrace:
 
-Hello,
+/tmp/wt$ ./scripts/contrib/patchreview.py .
+Found layers meta meta-skeleton meta-selftest
+Traceback (most recent call last):
+   File "/tmp/wt/./scripts/contrib/patchreview.py", line 251, in <module>
+     results =3D patchreview(patches)
+   File "/tmp/wt/./scripts/contrib/patchreview.py", line 88, in patchrevi=
+ew
+     value =3D oe.qa.check_upstream_status(patch)
+   File "/tmp/wt/scripts/contrib/../../meta/lib/oe/qa.py", line 228, in=20
+check_upstream_status
+     import oe.patch
+   File "/tmp/wt/scripts/contrib/../../meta/lib/oe/patch.py", line 12,=20
+in <module>
+     import oe.path
+   File "/tmp/wt/scripts/contrib/../../meta/lib/oe/path.py", line 14, in=20
+<module>
+     import bb.parse
+ModuleNotFoundError: No module named 'bb'
 
-this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *cronie* to *1.8.0* has Succeeded.
+It is patchreview.py which now pulls in patch.py (in oe-core) -> which=20
+pulls in path.py (still in oe-core) which pulls in bb.parse (not in=20
+oe-core) .
 
-Next steps:
-    - apply the patch: git am 0001-cronie-upgrade-1.7.2-1.8.0.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
-
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
-
-Please review the attached files for further information and build/update failures.
-Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
-
-Regards,
-The Upgrade Helper
-
--- >8 --
-From 0ca6a9c11ec16a0cf7ecd2d3faa44ada46ca4385 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Sat, 19 Dec 2026 06:02:27 +0000
-Subject: [PATCH] cronie: upgrade 1.7.2 -> 1.8.0
-
-$ VISUAL='echo "* * * * *" >>' crontab -e </dev/null
-    Do you want to retry the same edit? (Y/N) Do you want to ...
-
-   -P         inherit PATH from environment instead of using default value
-                  of "/usr/bin:/bin"
-
-    4294967296 * * * * cmd
-
-  was accepted by 'crontab -T' and scheduled at minute 0, and a step
-  such as */4294967297 became */1. Reject values that do not fit an int
-  so they are reported as syntax errors.
-
-  This reverts commit c640f4f39e5c20995e960e4b954cd0574a96c028.
----
- .../cronie/cronie/crond_pam_config.patch      |  3 +-
- .../make_error_func_prototype_complete.patch  | 41 -------------------
- .../{cronie_1.7.2.bb => cronie_1.8.0.bb}      |  6 +--
- 3 files changed, 4 insertions(+), 46 deletions(-)
- delete mode 100644 meta/recipes-extended/cronie/cronie/make_error_func_prototype_complete.patch
- rename meta/recipes-extended/cronie/{cronie_1.7.2.bb => cronie_1.8.0.bb} (95%)
-
-diff --git a/meta/recipes-extended/cronie/cronie/crond_pam_config.patch b/meta/recipes-extended/cronie/cronie/crond_pam_config.patch
-index 464d1470e3..4cbaa23aba 100644
---- a/meta/recipes-extended/cronie/cronie/crond_pam_config.patch
-+++ b/meta/recipes-extended/cronie/cronie/crond_pam_config.patch
-@@ -1,4 +1,4 @@
--From f5b325cba73018e5be984570fd4e680e59e7865d Mon Sep 17 00:00:00 2001
-+From 65f78a2182141571a0f297db352ef9200377165a Mon Sep 17 00:00:00 2001
- From: Wenzong Fan <wenzong.fan@windriver.com>
- Date: Wed, 20 Jul 2011 02:42:28 +0000
- Subject: [PATCH] cronie: enable PAM support for cronie
-@@ -9,7 +9,6 @@ configure files instead.
- Upstream-Status: Pending
- 
- Signed-off-by: Wenzong Fan <wenzong.fan@windriver.com>
--
- ---
-  pam/crond | 6 +++---
-  1 file changed, 3 insertions(+), 3 deletions(-)
-diff --git a/meta/recipes-extended/cronie/cronie/make_error_func_prototype_complete.patch b/meta/recipes-extended/cronie/cronie/make_error_func_prototype_complete.patch
-deleted file mode 100644
-index 71f0153ec6..0000000000
---- a/meta/recipes-extended/cronie/cronie/make_error_func_prototype_complete.patch
-+++ /dev/null
-@@ -1,41 +0,0 @@
--From 09c630c654b2aeff06a90a412cce0a60ab4955a4 Mon Sep 17 00:00:00 2001
--From: Tomas Mraz <tmraz@fedoraproject.org>
--Date: Mon, 18 Nov 2024 21:02:30 +0100
--Subject: [PATCH] load_entry(): Make error_func prototype complete
--
--Fixes #193
--
--Upstream-Status: Backport [https://github.com/cronie-crond/cronie/commit/09c630c654b2aeff06a90a412cce0a60ab4955a4]
--
--Signed-off-by: Khem Raj <raj.khem@gmail.com>
-----
-- src/entry.c | 2 +-
-- src/funcs.h | 2 +-
-- 2 files changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/src/entry.c b/src/entry.c
--index 586eb9d..a2077e8 100644
----- a/src/entry.c
--+++ b/src/entry.c
--@@ -90,7 +90,7 @@ void free_entry(entry * e) {
-- /* return NULL if eof or syntax error occurs;
--  * otherwise return a pointer to a new entry.
--  */
---entry *load_entry(FILE * file, void (*error_func) (), struct passwd *pw,
--+entry *load_entry(FILE * file, void (*error_func) (const char *), struct passwd *pw,
-- 	char **envp) {
-- 	/* this function reads one crontab entry -- the next -- from a file.
-- 	 * it skips any leading blank lines, ignores comments, and returns
--diff --git a/src/funcs.h b/src/funcs.h
--index 427e027..f28d634 100644
----- a/src/funcs.h
--+++ b/src/funcs.h
--@@ -89,7 +89,7 @@ char		*env_get(const char *, char **),
-- user		*load_user(int, struct passwd *, const char *, const char *, const char *),
-- 		*find_user(cron_db *, const char *, const char *);
-- 
---entry		*load_entry(FILE *, void (*)(), struct passwd *, char **);
--+entry		*load_entry(FILE *, void (*)(const char *), struct passwd *, char **);
-- 
-- FILE		*cron_popen(char *, const char *, struct passwd *, char **);
-- 
-diff --git a/meta/recipes-extended/cronie/cronie_1.7.2.bb b/meta/recipes-extended/cronie/cronie_1.8.0.bb
-similarity index 95%
-rename from meta/recipes-extended/cronie/cronie_1.7.2.bb
-rename to meta/recipes-extended/cronie/cronie_1.8.0.bb
-index 286e4571e6..7276b89bb3 100644
---- a/meta/recipes-extended/cronie/cronie_1.7.2.bb
-+++ b/meta/recipes-extended/cronie/cronie_1.8.0.bb
-@@ -17,16 +17,16 @@ SECTION = "utils"
- GITHUB_BASE_URI = "https://github.com/cronie-crond/${BPN}/releases/"
- 
- SRC_URI = "${GITHUB_BASE_URI}/download/cronie-${PV}/cronie-${PV}.tar.gz \
--           file://make_error_func_prototype_complete.patch \
-            file://crond.init \
-            file://crontab \
-            file://crond.service \
--           ${@bb.utils.contains('DISTRO_FEATURES', 'pam', '${PAM_SRC_URI}', '', d)}"
-+           ${@bb.utils.contains('DISTRO_FEATURES', 'pam', '${PAM_SRC_URI}', '', d)} \
-+           "
- 
- PAM_SRC_URI = "file://crond_pam_config.patch"
- PAM_DEPS = "libpam libpam-runtime pam-plugin-access pam-plugin-loginuid"
- 
--SRC_URI[sha256sum] = "f1da374a15ba7605cf378347f96bc8b678d3d7c0765269c8242cfe5b0789c571"
-+SRC_URI[sha256sum] = "5092c8604390df268965495198a809e7c76577156d747355cfe3ee2c6535d70b"
- 
- inherit autotools update-rc.d useradd systemd github-releases
- UPSTREAM_CHECK_REGEX = "releases/tag/cronie-(?P<pver>\d+(\.\d+)+)"
--- 
-2.47.1
-
-
---===============8043622518746094070==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
-
-packages/x86-64-v3-poky-linux/cronie/cronie-dbg: PV changed from "1.7.2" to "1.8.0"
-packages/x86-64-v3-poky-linux/cronie/cronie-dbg: PKGSIZE changed from 474728 to 492424 (+4%)
-packages/x86-64-v3-poky-linux/cronie/cronie-dbg: PKGV changed from 1.7.2 [default] to 1.8.0 [default]
-packages/x86-64-v3-poky-linux/cronie/cronie-dev: PV changed from "1.7.2" to "1.8.0"
-packages/x86-64-v3-poky-linux/cronie/cronie-dev: PKGV changed from 1.7.2 [default] to 1.8.0 [default]
-packages/x86-64-v3-poky-linux/cronie/cronie-doc: PV changed from "1.7.2" to "1.8.0"
-packages/x86-64-v3-poky-linux/cronie/cronie-doc: PKGSIZE changed from 32091 to 32545 (+1%)
-packages/x86-64-v3-poky-linux/cronie/cronie-doc: PKGV changed from 1.7.2 [default] to 1.8.0 [default]
-packages/x86-64-v3-poky-linux/cronie/cronie-locale: PV changed from "1.7.2" to "1.8.0"
-packages/x86-64-v3-poky-linux/cronie/cronie-locale: PKGV changed from 1.7.2 [default] to 1.8.0 [default]
-packages/x86-64-v3-poky-linux/cronie/cronie-src: FILELIST: directory renamed /usr/src/debug/cronie/1.7.2/src -> /usr/src/debug/cronie/1.8.0/src, directory renamed /usr/src/debug/cronie/1.7.2 -> /usr/src/debug/cronie/1.8.0
-packages/x86-64-v3-poky-linux/cronie/cronie-src: PV changed from "1.7.2" to "1.8.0"
-packages/x86-64-v3-poky-linux/cronie/cronie-src: PKGSIZE changed from 189072 to 195968 (+4%)
-packages/x86-64-v3-poky-linux/cronie/cronie-src: PKGV changed from 1.7.2 [default] to 1.8.0 [default]
-packages/x86-64-v3-poky-linux/cronie/cronie-staticdev: PV changed from "1.7.2" to "1.8.0"
-packages/x86-64-v3-poky-linux/cronie/cronie-staticdev: PKGV changed from 1.7.2 [default] to 1.8.0 [default]
-packages/x86-64-v3-poky-linux/cronie/cronie: PV changed from "1.7.2" to "1.8.0"
-packages/x86-64-v3-poky-linux/cronie/cronie: PKGSIZE changed from 173398 to 189782 (+9%)
-packages/x86-64-v3-poky-linux/cronie/cronie: PKGV changed from 1.7.2 [default] to 1.8.0 [default]
-packages/x86-64-v3-poky-linux/cronie: PV changed from "1.7.2" to "1.8.0"
-packages/x86-64-v3-poky-linux/cronie: PKGV changed from 1.7.2 [default] to 1.8.0 [default]
-packages/x86-64-v3-poky-linux/cronie: SRC_URI changed from "https://github.com/cronie-crond/cronie/releases//download/cronie-1.7.2/cronie-1.7.2.tar.gz file://make_error_func_prototype_complete.patch file://crond.init file://crontab file://crond.service file://crond_pam_config.patch" to "https://github.com/cronie-crond/cronie/releases//download/cronie-1.8.0/cronie-1.8.0.tar.gz file://crond.init file://crontab file://crond.service file://crond_pam_config.patch"
-
---===============8043622518746094070==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="cronie-changelog.txt"
-
-$ VISUAL='echo "* * * * *" >>' crontab -e </dev/null
-    Do you want to retry the same edit? (Y/N) Do you want to ...
-
-   -P         inherit PATH from environment instead of using default value
-                  of "/usr/bin:/bin"
-
-    4294967296 * * * * cmd
-
-  was accepted by 'crontab -T' and scheduled at minute 0, and a step
-  such as */4294967297 became */1. Reject values that do not fit an int
-  so they are reported as syntax errors.
-
-  This reverts commit c640f4f39e5c20995e960e4b954cd0574a96c028.
-
---===============8043622518746094070==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-cronie-upgrade-1.7.2-1.8.0.patch"
-
-RnJvbSAwY2E2YTljMTFlYzE2YTBjZjdlY2QyZDNmYWE0NGFkYTQ2Y2E0Mzg1IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFNhdCwgMTkgRGVjIDIwMjYgMDY6MDI6MjcgKzAwMDAKU3ViamVjdDogW1BBVENIXSBj
-cm9uaWU6IHVwZ3JhZGUgMS43LjIgLT4gMS44LjAKCiQgVklTVUFMPSdlY2hvICIqICogKiAqICoi
-ID4+JyBjcm9udGFiIC1lIDwvZGV2L251bGwKICAgIERvIHlvdSB3YW50IHRvIHJldHJ5IHRoZSBz
-YW1lIGVkaXQ/IChZL04pIERvIHlvdSB3YW50IHRvIC4uLgoKICAgLVAgICAgICAgICBpbmhlcml0
-IFBBVEggZnJvbSBlbnZpcm9ubWVudCBpbnN0ZWFkIG9mIHVzaW5nIGRlZmF1bHQgdmFsdWUKICAg
-ICAgICAgICAgICAgICAgb2YgIi91c3IvYmluOi9iaW4iCgogICAgNDI5NDk2NzI5NiAqICogKiAq
-IGNtZAoKICB3YXMgYWNjZXB0ZWQgYnkgJ2Nyb250YWIgLVQnIGFuZCBzY2hlZHVsZWQgYXQgbWlu
-dXRlIDAsIGFuZCBhIHN0ZXAKICBzdWNoIGFzICovNDI5NDk2NzI5NyBiZWNhbWUgKi8xLiBSZWpl
-Y3QgdmFsdWVzIHRoYXQgZG8gbm90IGZpdCBhbiBpbnQKICBzbyB0aGV5IGFyZSByZXBvcnRlZCBh
-cyBzeW50YXggZXJyb3JzLgoKICBUaGlzIHJldmVydHMgY29tbWl0IGM2NDBmNGYzOWU1YzIwOTk1
-ZTk2MGU0Yjk1NGNkMDU3NGE5NmMwMjguCi0tLQogLi4uL2Nyb25pZS9jcm9uaWUvY3JvbmRfcGFt
-X2NvbmZpZy5wYXRjaCAgICAgIHwgIDMgKy0KIC4uLi9tYWtlX2Vycm9yX2Z1bmNfcHJvdG90eXBl
-X2NvbXBsZXRlLnBhdGNoICB8IDQxIC0tLS0tLS0tLS0tLS0tLS0tLS0KIC4uLi97Y3JvbmllXzEu
-Ny4yLmJiID0+IGNyb25pZV8xLjguMC5iYn0gICAgICB8ICA2ICstLQogMyBmaWxlcyBjaGFuZ2Vk
-LCA0IGluc2VydGlvbnMoKyksIDQ2IGRlbGV0aW9ucygtKQogZGVsZXRlIG1vZGUgMTAwNjQ0IG1l
-dGEvcmVjaXBlcy1leHRlbmRlZC9jcm9uaWUvY3JvbmllL21ha2VfZXJyb3JfZnVuY19wcm90b3R5
-cGVfY29tcGxldGUucGF0Y2gKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZXh0ZW5kZWQvY3JvbmllL3tj
-cm9uaWVfMS43LjIuYmIgPT4gY3JvbmllXzEuOC4wLmJifSAoOTUlKQoKZGlmZiAtLWdpdCBhL21l
-dGEvcmVjaXBlcy1leHRlbmRlZC9jcm9uaWUvY3JvbmllL2Nyb25kX3BhbV9jb25maWcucGF0Y2gg
-Yi9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvY3JvbmllL2Nyb25pZS9jcm9uZF9wYW1fY29uZmlnLnBh
-dGNoCmluZGV4IDQ2NGQxNDcwZTMuLjRjYmFhMjNhYmEgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBl
-cy1leHRlbmRlZC9jcm9uaWUvY3JvbmllL2Nyb25kX3BhbV9jb25maWcucGF0Y2gKKysrIGIvbWV0
-YS9yZWNpcGVzLWV4dGVuZGVkL2Nyb25pZS9jcm9uaWUvY3JvbmRfcGFtX2NvbmZpZy5wYXRjaApA
-QCAtMSw0ICsxLDQgQEAKLUZyb20gZjViMzI1Y2JhNzMwMThlNWJlOTg0NTcwZmQ0ZTY4MGU1OWU3
-ODY1ZCBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gNjVmNzhhMjE4MjE0MTU3MWEwZjI5
-N2RiMzUyZWY5MjAwMzc3MTY1YSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IFdlbnpv
-bmcgRmFuIDx3ZW56b25nLmZhbkB3aW5kcml2ZXIuY29tPgogRGF0ZTogV2VkLCAyMCBKdWwgMjAx
-MSAwMjo0MjoyOCArMDAwMAogU3ViamVjdDogW1BBVENIXSBjcm9uaWU6IGVuYWJsZSBQQU0gc3Vw
-cG9ydCBmb3IgY3JvbmllCkBAIC05LDcgKzksNiBAQCBjb25maWd1cmUgZmlsZXMgaW5zdGVhZC4K
-IFVwc3RyZWFtLVN0YXR1czogUGVuZGluZwogCiBTaWduZWQtb2ZmLWJ5OiBXZW56b25nIEZhbiA8
-d2Vuem9uZy5mYW5Ad2luZHJpdmVyLmNvbT4KLQogLS0tCiAgcGFtL2Nyb25kIHwgNiArKystLS0K
-ICAxIGZpbGUgY2hhbmdlZCwgMyBpbnNlcnRpb25zKCspLCAzIGRlbGV0aW9ucygtKQpkaWZmIC0t
-Z2l0IGEvbWV0YS9yZWNpcGVzLWV4dGVuZGVkL2Nyb25pZS9jcm9uaWUvbWFrZV9lcnJvcl9mdW5j
-X3Byb3RvdHlwZV9jb21wbGV0ZS5wYXRjaCBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9jcm9uaWUv
-Y3JvbmllL21ha2VfZXJyb3JfZnVuY19wcm90b3R5cGVfY29tcGxldGUucGF0Y2gKZGVsZXRlZCBm
-aWxlIG1vZGUgMTAwNjQ0CmluZGV4IDcxZjAxNTNlYzYuLjAwMDAwMDAwMDAKLS0tIGEvbWV0YS9y
-ZWNpcGVzLWV4dGVuZGVkL2Nyb25pZS9jcm9uaWUvbWFrZV9lcnJvcl9mdW5jX3Byb3RvdHlwZV9j
-b21wbGV0ZS5wYXRjaAorKysgL2Rldi9udWxsCkBAIC0xLDQxICswLDAgQEAKLUZyb20gMDljNjMw
-YzY1NGIyYWVmZjA2YTkwYTQxMmNjZTBhNjBhYjQ5NTVhNCBNb24gU2VwIDE3IDAwOjAwOjAwIDIw
-MDEKLUZyb206IFRvbWFzIE1yYXogPHRtcmF6QGZlZG9yYXByb2plY3Qub3JnPgotRGF0ZTogTW9u
-LCAxOCBOb3YgMjAyNCAyMTowMjozMCArMDEwMAotU3ViamVjdDogW1BBVENIXSBsb2FkX2VudHJ5
-KCk6IE1ha2UgZXJyb3JfZnVuYyBwcm90b3R5cGUgY29tcGxldGUKLQotRml4ZXMgIzE5MwotCi1V
-cHN0cmVhbS1TdGF0dXM6IEJhY2twb3J0IFtodHRwczovL2dpdGh1Yi5jb20vY3JvbmllLWNyb25k
-L2Nyb25pZS9jb21taXQvMDljNjMwYzY1NGIyYWVmZjA2YTkwYTQxMmNjZTBhNjBhYjQ5NTVhNF0K
-LQotU2lnbmVkLW9mZi1ieTogS2hlbSBSYWogPHJhai5raGVtQGdtYWlsLmNvbT4KLS0tLQotIHNy
-Yy9lbnRyeS5jIHwgMiArLQotIHNyYy9mdW5jcy5oIHwgMiArLQotIDIgZmlsZXMgY2hhbmdlZCwg
-MiBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQotCi1kaWZmIC0tZ2l0IGEvc3JjL2VudHJ5
-LmMgYi9zcmMvZW50cnkuYwotaW5kZXggNTg2ZWI5ZC4uYTIwNzdlOCAxMDA2NDQKLS0tLSBhL3Ny
-Yy9lbnRyeS5jCi0rKysgYi9zcmMvZW50cnkuYwotQEAgLTkwLDcgKzkwLDcgQEAgdm9pZCBmcmVl
-X2VudHJ5KGVudHJ5ICogZSkgewotIC8qIHJldHVybiBOVUxMIGlmIGVvZiBvciBzeW50YXggZXJy
-b3Igb2NjdXJzOwotICAqIG90aGVyd2lzZSByZXR1cm4gYSBwb2ludGVyIHRvIGEgbmV3IGVudHJ5
-LgotICAqLwotLWVudHJ5ICpsb2FkX2VudHJ5KEZJTEUgKiBmaWxlLCB2b2lkICgqZXJyb3JfZnVu
-YykgKCksIHN0cnVjdCBwYXNzd2QgKnB3LAotK2VudHJ5ICpsb2FkX2VudHJ5KEZJTEUgKiBmaWxl
-LCB2b2lkICgqZXJyb3JfZnVuYykgKGNvbnN0IGNoYXIgKiksIHN0cnVjdCBwYXNzd2QgKnB3LAot
-IAljaGFyICoqZW52cCkgewotIAkvKiB0aGlzIGZ1bmN0aW9uIHJlYWRzIG9uZSBjcm9udGFiIGVu
-dHJ5IC0tIHRoZSBuZXh0IC0tIGZyb20gYSBmaWxlLgotIAkgKiBpdCBza2lwcyBhbnkgbGVhZGlu
-ZyBibGFuayBsaW5lcywgaWdub3JlcyBjb21tZW50cywgYW5kIHJldHVybnMKLWRpZmYgLS1naXQg
-YS9zcmMvZnVuY3MuaCBiL3NyYy9mdW5jcy5oCi1pbmRleCA0MjdlMDI3Li5mMjhkNjM0IDEwMDY0
-NAotLS0tIGEvc3JjL2Z1bmNzLmgKLSsrKyBiL3NyYy9mdW5jcy5oCi1AQCAtODksNyArODksNyBA
-QCBjaGFyCQkqZW52X2dldChjb25zdCBjaGFyICosIGNoYXIgKiopLAotIHVzZXIJCSpsb2FkX3Vz
-ZXIoaW50LCBzdHJ1Y3QgcGFzc3dkICosIGNvbnN0IGNoYXIgKiwgY29uc3QgY2hhciAqLCBjb25z
-dCBjaGFyICopLAotIAkJKmZpbmRfdXNlcihjcm9uX2RiICosIGNvbnN0IGNoYXIgKiwgY29uc3Qg
-Y2hhciAqKTsKLSAKLS1lbnRyeQkJKmxvYWRfZW50cnkoRklMRSAqLCB2b2lkICgqKSgpLCBzdHJ1
-Y3QgcGFzc3dkICosIGNoYXIgKiopOwotK2VudHJ5CQkqbG9hZF9lbnRyeShGSUxFICosIHZvaWQg
-KCopKGNvbnN0IGNoYXIgKiksIHN0cnVjdCBwYXNzd2QgKiwgY2hhciAqKik7Ci0gCi0gRklMRQkJ
-KmNyb25fcG9wZW4oY2hhciAqLCBjb25zdCBjaGFyICosIHN0cnVjdCBwYXNzd2QgKiwgY2hhciAq
-Kik7Ci0gCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvY3JvbmllL2Nyb25pZV8x
-LjcuMi5iYiBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9jcm9uaWUvY3JvbmllXzEuOC4wLmJiCnNp
-bWlsYXJpdHkgaW5kZXggOTUlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1leHRlbmRlZC9jcm9u
-aWUvY3JvbmllXzEuNy4yLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZXh0ZW5kZWQvY3Jvbmll
-L2Nyb25pZV8xLjguMC5iYgppbmRleCAyODZlNDU3MWU2Li43Mjc2Yjg5YmIzIDEwMDY0NAotLS0g
-YS9tZXRhL3JlY2lwZXMtZXh0ZW5kZWQvY3JvbmllL2Nyb25pZV8xLjcuMi5iYgorKysgYi9tZXRh
-L3JlY2lwZXMtZXh0ZW5kZWQvY3JvbmllL2Nyb25pZV8xLjguMC5iYgpAQCAtMTcsMTYgKzE3LDE2
-IEBAIFNFQ1RJT04gPSAidXRpbHMiCiBHSVRIVUJfQkFTRV9VUkkgPSAiaHR0cHM6Ly9naXRodWIu
-Y29tL2Nyb25pZS1jcm9uZC8ke0JQTn0vcmVsZWFzZXMvIgogCiBTUkNfVVJJID0gIiR7R0lUSFVC
-X0JBU0VfVVJJfS9kb3dubG9hZC9jcm9uaWUtJHtQVn0vY3JvbmllLSR7UFZ9LnRhci5neiBcCi0g
-ICAgICAgICAgIGZpbGU6Ly9tYWtlX2Vycm9yX2Z1bmNfcHJvdG90eXBlX2NvbXBsZXRlLnBhdGNo
-IFwKICAgICAgICAgICAgZmlsZTovL2Nyb25kLmluaXQgXAogICAgICAgICAgICBmaWxlOi8vY3Jv
-bnRhYiBcCiAgICAgICAgICAgIGZpbGU6Ly9jcm9uZC5zZXJ2aWNlIFwKLSAgICAgICAgICAgJHtA
-YmIudXRpbHMuY29udGFpbnMoJ0RJU1RST19GRUFUVVJFUycsICdwYW0nLCAnJHtQQU1fU1JDX1VS
-SX0nLCAnJywgZCl9IgorICAgICAgICAgICAke0BiYi51dGlscy5jb250YWlucygnRElTVFJPX0ZF
-QVRVUkVTJywgJ3BhbScsICcke1BBTV9TUkNfVVJJfScsICcnLCBkKX0gXAorICAgICAgICAgICAi
-CiAKIFBBTV9TUkNfVVJJID0gImZpbGU6Ly9jcm9uZF9wYW1fY29uZmlnLnBhdGNoIgogUEFNX0RF
-UFMgPSAibGlicGFtIGxpYnBhbS1ydW50aW1lIHBhbS1wbHVnaW4tYWNjZXNzIHBhbS1wbHVnaW4t
-bG9naW51aWQiCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJmMWRhMzc0YTE1YmE3NjA1Y2YzNzgz
-NDdmOTZiYzhiNjc4ZDNkN2MwNzY1MjY5YzgyNDJjZmU1YjA3ODljNTcxIgorU1JDX1VSSVtzaGEy
-NTZzdW1dID0gIjUwOTJjODYwNDM5MGRmMjY4OTY1NDk1MTk4YTgwOWU3Yzc2NTc3MTU2ZDc0NzM1
-NWNmZTNlZTJjNjUzNWQ3MGIiCiAKIGluaGVyaXQgYXV0b3Rvb2xzIHVwZGF0ZS1yYy5kIHVzZXJh
-ZGQgc3lzdGVtZCBnaXRodWItcmVsZWFzZXMKIFVQU1RSRUFNX0NIRUNLX1JFR0VYID0gInJlbGVh
-c2VzL3RhZy9jcm9uaWUtKD9QPHB2ZXI+XGQrKFwuXGQrKSspIgotLSAKMi40Ny4xCgo=
-
---===============8043622518746094070==--
+Removing the "import oe.patch" removes this dependency and makes=20
+patchreview.py a self-standing tool which only depends on oe-core again.
