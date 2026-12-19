@@ -1,42 +1,42 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8932.1797647687727649827
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8934.1797647688479958969
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 18:34:47 -0800
+ Fri, 18 Dec 2026 18:34:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=eJjRvmSS;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=R/b5M18h;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a28c26dcf7-0ead9829-be35-404e-b9cc-b9c0116afc0c-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=IG7TU1YB;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=qn7Wmviz;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a28c26e060-1f74c6ca-1c90-4eda-84d4-6576be38c898-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1797647687; i=@automation.yoctoproject.org;
 	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=nN4/BfabIg3H37dR5xq6S7OCSEAvQhRgYMi1gI8I6qw=;
-	b=eJjRvmSS8WHjLmdKBdEnRi0INcbUVdFEUd8OxrLDQ2VOj3+QSrIHJh5VzBarT3Vy
-	GmtVG68DhfoNdCpdVUNddSVzOMH7E4rSoD5YCVBmCqUosuf2PCwMdvUcfaitEbDKonb
-	nViDav52mqzL9E06jmE9Ke63NH8uoolwtmMDVETE=
+	bh=Cyn3Slzczh/LHBEYjELSLaeJcZjqruiMAtEgbiZVVZ4=;
+	b=IG7TU1YB9ef6gzihGJi+KDY3xv63OiuTe6C+3b53DUjnY59p9pAcAH3al16Mf+sI
+	zdH0aeYfcFFz7fsGsGxp39MBRkAgmsQWaNSkEirG5xvdokjU7IVUirD2NPN/jMj6wuw
+	ck9zD+7qpNPvvWZ7rCxVKxzwvdqj9o5u+UNULbgo=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797647687;
 	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=nN4/BfabIg3H37dR5xq6S7OCSEAvQhRgYMi1gI8I6qw=;
-	b=R/b5M18hKoAX7q+9YnLpwlOh9DovGvgOnL6yuAUJkLqi4RWog8V9YkHonVvm1xz0
-	Lq5+B9QE/BWg1LESmhPKQ1yCdyEG6iVgtvJRWvBAlmkvKGOc0EeZV7QPt/Yi29iwDWK
-	AObUkiWRfr+XqD8GqDkSdBR6+Qb6wX9eRYjVHZUU=
+	bh=Cyn3Slzczh/LHBEYjELSLaeJcZjqruiMAtEgbiZVVZ4=;
+	b=qn7Wmviz6SUHl5LXNXor7zWKsbsfeCfbqJnjhMNtI6I9EE8bLgstsIM6QrHpmPAs
+	RnIMzdAjEcCsy8c2tWKScgNnX1rIOyZ+kRWz0MuS38QwttoTpBFAYanr3ndVPaxq3TR
+	JvRlmuCnfGA2vQjrv7YPZ83bB1mNhKdOnWMGtu2c=
 From: patchtest@automation.yoctoproject.org
 To: bruce.ashfield@gmail.com
 CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [PATCH 2/4] kernel-yocto: report scc and merge_config.sh failures in
- do_kernel_configme
-In-Reply-To: <20261219022445.3045345-3-bruce.ashfield@gmail.com>
-References: <20261219022445.3045345-3-bruce.ashfield@gmail.com>
+Subject: Patchtest results for [PATCH 3/4] kernel-yocto: log kern-tools stderr when the tools
+ succeed
+In-Reply-To: <20261219022445.3045345-4-bruce.ashfield@gmail.com>
+References: <20261219022445.3045345-4-bruce.ashfield@gmail.com>
 MIME-Version: 1.0" +         "
 Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a28c26dcf7-0ead9829-be35-404e-b9cc-b9c0116afc0c-000000@us-west-2.amazonses.com>
-Date: Sat, 19 Dec 2026 02:34:46 +0000
+Message-ID: <010101a28c26e060-1f74c6ca-1c90-4eda-84d4-6576be38c898-000000@us-west-2.amazonses.com>
+Date: Sat, 19 Dec 2026 02:34:47 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.19-54.240.27.23
+X-SES-Outgoing: 2026.12.19-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 02:34:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253351
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253352
 
 --NextPart
 Content-Type: text/plain
@@ -46,9 +46,9 @@ or more issues with the patch. Please see the log below for
 more information:
 
 ---
-Testing patch /home/patchtest/share/mboxes/2-4-kernel-yocto-report-scc-and-merge_config.sh-failures-in-do_kernel_configme.patch
+Testing patch /home/patchtest/share/mboxes/3-4-kernel-yocto-log-kern-tools-stderr-when-the-tools-succeed.patch
 
-FAIL: test max line length: Patch line too long (current length 323, maximum is 200) (test_metadata.TestMetadata.test_max_line_length)
+FAIL: test max line length: Patch line too long (current length 226, maximum is 200) (test_metadata.TestMetadata.test_max_line_length)
 
 PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
 PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
