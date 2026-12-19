@@ -1,52 +1,51 @@
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8825.1797647091714839420
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8837.1797647092306272786
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 18:24:51 -0800
+ Fri, 18 Dec 2026 18:24:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=HRf4uTsK;
- spf=pass (domain: gmail.com, ip: 209.85.219.50, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-921d253bb28so23233856d6.1
-        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 18:24:51 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mvJw3JC0;
+ spf=pass (domain: gmail.com, ip: 209.85.219.53, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-91c847584b8so13221786d6.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 18:24:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797647091; x=1798251891; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=N9ExnAM9fkk8BE4AQbft/ZgNlnBIXLBtNEWVAH/kl/U=;
-        b=HRf4uTsK6Y3Zn1VBQApoJLko1PP0/nQtFwqEsi+KVWbFDTD2hvGIr/ftVYp75ur+n/
-         uGxxl7uIZAIyvCItaknH16WkoSwTVuKrBGgSwxk+UT83I1Nv4hKO7QwNR4kbCUBd7t2m
-         63yqIO5WoE5AufwMPS6WI/Kc2EHKFJwJUhsf4KPA+/SJIyKdSzkGGReBiSH0hESc6jDz
-         8FO92O1umP9vY9TUUj3b6giZCdZ5wyUTqAlutW9RCghFbvh2qz+L6fwg29Bo2RTE2Plc
-         aRWH4ZXpeWrpgZKowFYoCE6ozgC90+A6rBKxdcFy17AKccf234GKsuq9HLYJqR8r3S1m
-         hFKA==
+        bh=TObjtRFsSylOrZBTiEDynDV+Ch10KSxIeIDdExm/C3k=;
+        b=mvJw3JC0RSZ4EBoRWAoqCQiTibpWPRO/LI2lTUjFyJNA7Tx8GJW02v81vEkyhjWoOW
+         SjVSmBdz2ckt3X+uToTw2SFmoc8iqpFH5Loti3mENJMN4HbUNSVtbrVgLX5d+4PZksE6
+         kYcVa3ZYE/g8CjKhCYsQWClEg2/6KT4BJ9LQmZn2bB+ktNhh6VPaD8sTQ2nOzfZQEfzB
+         zwkGezepsloOYqS+Po2a66+KqX9guFDKD4Sm7HUz/978EGBJH1Se+kV1jtqX3ks0ikG2
+         7rTuVoqWaZZikSW2g2Dp6sgOD7XUEsAAjLuTrVnfg7pyfaGnvHcMP4BolEtAVSwSGegR
+         zvGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797647091; x=1798251891;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=N9ExnAM9fkk8BE4AQbft/ZgNlnBIXLBtNEWVAH/kl/U=;
-        b=AfKJcoso+jm7+B169lvtZhKfKtc401ggvjDN6kkgL1/GzgOycuG0ehZjBig9s7Tv6n
-         f1av1OTZ0ZiXyWd+6kx663ZSRLkX8pf1XAFM2p0wuU1rl2oG4uY5p1os1FNOO9gDkVB9
-         UUf85TS62rn6a1q1994nIHnz6S/gWovpGStkR0lfRnPxozyn3bi9ynp7OsbAV7E+VCn+
-         LANqTGr30NMV1ob4Z4eJtQupRwACkuH5fmP09NJopMpQdRkp/WJxquUcK5QoHhodZNaq
-         myluro8+3ac0gfy+CtyEBfjmLnsXeuZyOZdJuYSL0Us0hViF1ulg0DQ9MOSzOeg6C1/3
-         SQkw==
-X-Gm-Message-State: AB4q+uEmMoLykDAjolqF2b/lAFRb0T3M2V3kyAhnqKCyaRqZKU0s+shx
-	P1BZlHRU285UBU0Kn/MR3lxdDPibD5O/QozvA7FS7XfhNH3Hj+EAN5HVwc4reBel
-X-Gm-Gg: AZFdTZfkMIM/7hxvlsl3GwXo/6Qh7LfcS784+Hkg+WbvSdx2ZI9lnFzDq0bWPO340bK
-	k2G1AsFEodx6iwQSLtgllCpd3B2xUrIfWstVFkE9iYySgz48sLp7fPICaHYDU0NFWP86ZTNI6ID
-	unhxhgamdyMQ0ta4vfKqlBrj7bgtUSyYf5Y2WmbCKxEanNL3QUH62HM2W2B5TrBg/v9Lb+h/JB2
-	ZpKZmoFno3eIkipQsSOz22x6nPzKm+9FcVSuFGKhloZ8ch4ZENxnstu8uTghZuuDIiCIWboyiZE
-	LirkxoiiakJJJfLBWIzpdBMjite0G92DabLCNnPic/LtiI8w5rsR8iJrqy4ajq7zZqPmHkSldst
-	26KU/Ax+qxcu7+U0WQuXzEmiGZI1OrsW01+zJgHpNcSGYrINw2KLDzqUReLRqkcnZ9DkkKlojZT
-	qwid2CHuHtjeN3hhPX78zl08QZFZ0BH3sG42EEefPxHqDRlKQWNrhWeAVE/L4OErVzgYzsLv9CM
-	PflLHgyi8LBPCX+Pb7kHavC3NJbijbKigO+Lfg4QD8Flktk7GGz6d5g0mf/AJ/xU+JJt4ZvhWiQ
-	LZSssEJDMlz+JVgD+j3tUFhiSCoEg0ujtIO+oSZDK7bteRjHg1NBh8UdYVXz4aK4H26v1QoZbbK
-	XbG/ggAzsYIZutD99P7hW/rOV6F/nD10j7f7ome6mqo39Gv+dQxgugsnt/yjJReYt5WrXkL2Ezw
-	NW0FQh4n+hPU9Li3kQ7EZcHej64tFQSdG6t4we8+IRtNEFSLqattphr3yArSQQlL3/XNzcCLkfq
-	pn4txvcQJzHCQ==
-X-Received: by 2002:a05:6214:ccd:b0:924:23c3:1f2a with SMTP id 6a1803df08f44-9246eb8c558mr7235936d6.16.1797647090573;
-        Fri, 18 Dec 2026 18:24:50 -0800 (PST)
+        bh=TObjtRFsSylOrZBTiEDynDV+Ch10KSxIeIDdExm/C3k=;
+        b=bsS5gU5WrHGpIYTdUnrcjzDglBdcpC3ZCHkNxcBmPSQDwIrE6e1W3rMjhmGHDFKnzM
+         gG2Il7VQrZubYYhprzt4luBtwEiBslHm1YEn5KRZOb7hqY/P2df4lalsvLXv55pOcNK+
+         FrYy2nCyt3tQYGT174+eMmaRpGNdzCtjML+SsecoJha0vYxZAGOzjyQsyVg/ejgsT+Zw
+         jDuM6V2SgwyVndFnZEbOItizbAWFF+/DjKcd3WEQF3vd45GqlEJaYPnT3ohHpOE11E8w
+         1kbBpYgReLxzMm5okPdx5Rx+3R0V/EYRj8DnNBFSLm2vCAeuvMztU09QUA5OIStY7NtJ
+         BV0A==
+X-Gm-Message-State: AB4q+uGr7ALjVICyeyfuc1i3HQOodYA9iKzsO20Q5PfW88VfLCU+bVOK
+	nUd9gK8I0BauVUENILEuU7D7XBtQRQIALNR8z7NDKiCfZ/n3/JGFFAh2wPPlMovF
+X-Gm-Gg: AZFdTZdzvg/qg2asJu6g6aiiUSxE2tgYIsRiuEWf97P1kWbTp9+rftp87iIHXCpBlns
+	gm3OaECU79eY0XBuF/N1IUIG5Xf+4NSrxKcghGNnI0O55NGSteAywAv9ncOS9yUo63lJlQOndAP
+	ZT8/LUkiZ8z+667oUl+a2QZonHkIjPnd6t7D9PHNxhlpMdDyghZ+Z2ErIHJH+GcoDPtrRYMSo9q
+	iH3+uVLTGbGGohL9menoNhwA7F93njLlOJVEGibfbqjTtDZN5SBATIZCv6yxZ9SnicvEo2QGdVG
+	M+AIqykW2dWeWuzklE9mLs16rdGqLEoyRVaecs3VQQkajHRmI84OPlKzUxflm2W+EpifVqPPPeb
+	ac/Mxsa8+J+w0VTqOE89SpxeXkl+IMJWUIsQXw5881DF6EVIZxjBTUrrKSB3AhCzgrfYdiC8djf
+	WzYGek+PXTryLEYM4mT0spLDndxKGhsFXzLFjxY6hSo44eWOnPKe3FGG0gnPoDGeuhme2WSVeHB
+	P5eM5shIVjb6+vansq799CvovOTYdE8zIRxfFgGmf0ySFZRqtPYPiA+JZ6Xtm6VnBTCiSYNWCoo
+	ZNqw8/TBh9NGU5fj46j65c/5AMccJ3RJihtETpbUxzT18kwup7/dh1lutSV4TinFBtgWC/ENFLZ
+	z98Z7EOGE7r2z6MbmtMaCekiiJyDWajhuhdfWBSTYgEELK8d8SkZW+WeQtz99LUu6yDfueBIL6k
+	CK0kjLS8DDGGi+4+9rKS85UUxYfyBTV5GLcKYXOQGiTKbWXCo08ZBc3CsI4n8lLiRk
+X-Received: by 2002:a05:6214:27c6:b0:924:436b:3da1 with SMTP id 6a1803df08f44-924699fb5f4mr36205486d6.15.1797647091092;
+        Fri, 18 Dec 2026 18:24:51 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from bruce-XPS-8940.localdomain (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f56sm2752126d6.10.2026.12.18.18.24.50
@@ -55,68 +54,144 @@ Received: from bruce-XPS-8940.localdomain (pool-174-112-34-35.cpe.net.cable.roge
         Fri, 18 Dec 2026 18:24:50 -0800 (PST)
 From: bruce.ashfield@gmail.com
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 2/4] kernel-yocto: report scc and merge_config.sh failures in do_kernel_configme
-Date: Fri, 18 Dec 2026 21:24:43 -0500
-Message-ID: <20261219022445.3045345-3-bruce.ashfield@gmail.com>
+Subject: [PATCH 3/4] kernel-yocto: log kern-tools stderr when the tools succeed
+Date: Fri, 18 Dec 2026 21:24:44 -0500
+Message-ID: <20261219022445.3045345-4-bruce.ashfield@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219022445.3045345-1-bruce.ashfield@gmail.com>
 References: <20261219022445.3045345-1-bruce.ashfield@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 02:24:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253340
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 02:25:26 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253341
 Content-Type: text/plain; charset="utf-8"
 
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
 
-do_kernel_configme checks the exit status of scc --configs and
-merge_config.sh with a separate "if [ $? -ne 0 ]". It runs after
-do_kernel_metadata, which turns errexit back on before it returns
-(83a6f28d2e "kernel-yocto.bbclass: Reset to exiting on non-zero return
-code at end of task"), so a failing command ends the task right there
-and the checks after it are never reached.
+Since stderr is captured from subprocess.check_output() (600b6c7eba
+"kernel-yocto.bbclass: capture stderr from subprocess.check_output()"),
+it is only reported when a tool fails. Before that, the tools' stderr
+went to the task log. On success it is now dropped, which loses the
+run-time warnings symbol_why.py and the other kern-tools print there
+(defaults applied, missing classifiers, ...), while stdout holds the
+analysis results the class writes out.
 
-As a result, "Could not find configuration queue" and "Could not
-generate a .config" are never printed, and with KCONF_AUDIT_LEVEL > 1
-the merge_config.sh log (which holds merge_config.sh's output and
-errors) is never shown. The task just fails with bitbake's generic
-error for the command.
-
-Test the commands directly in the if conditions so the error messages
-are reached again. Drop the bberror "${configs}": configs only holds
-scc's stdout, and scc reports its errors on stderr, which is in the
-task log.
+Add kernel_tools_output(), which runs the command, is fatal with stdout
+and stderr in the message on a non-zero exit (as before), and logs any
+stderr with bb.note() on success. Use it for the seven kgit, scc and
+symbol_why.py calls, replacing the per-call try/except.
 
 Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
 ---
- meta/classes-recipe/kernel-yocto.bbclass | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ meta/classes-recipe/kernel-yocto.bbclass | 48 ++++++++++--------------
+ 1 file changed, 20 insertions(+), 28 deletions(-)
 
 diff --git a/meta/classes-recipe/kernel-yocto.bbclass b/meta/classes-recipe/kernel-yocto.bbclass
-index 86fa2a9954..31272eb625 100644
+index 31272eb625..6dc4c281ac 100644
 --- a/meta/classes-recipe/kernel-yocto.bbclass
 +++ b/meta/classes-recipe/kernel-yocto.bbclass
-@@ -491,14 +491,14 @@ do_kernel_configme() {
- 	cd ${S}
+@@ -522,6 +522,19 @@ do_config_analysis[depends] += "kern-tools-native:do_populate_sysroot"
+ CONFIG_AUDIT_FILE ?= "${WORKDIR}/config-audit.txt"
+ CONFIG_ANALYSIS_FILE ?= "${WORKDIR}/config-analysis.txt"
  
- 	meta_dir=$(kgit --meta)
--	configs="$(scc --configs -o ${meta_dir})"
--	if [ $? -ne 0 ]; then
--		bberror "${configs}"
-+	# errexit is on here (do_kernel_metadata restores it), so the
-+	# commands are tested directly: a separate $? check is never reached
-+	if ! configs="$(scc --configs -o ${meta_dir})"; then
- 		bbfatal_log "Could not find configuration queue (${meta_dir}/config.queue)"
- 	fi
++# Run a kern-tools command and return its stdout. A non-zero exit is
++# fatal, with the command's stdout and stderr in the message. On success
++# the tools can still print run-time warnings on stderr, so log them
++# rather than dropping them.
++def kernel_tools_output(cmd, errmsg, **kwargs):
++    import subprocess
++    p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, **kwargs)
++    if p.returncode != 0:
++        bb.fatal("%s when running '%s': %s\n%s" % (errmsg, " ".join(cmd), p.stdout, p.stderr))
++    if p.stderr:
++        bb.note("'%s' reported:\n%s" % (" ".join(cmd), p.stderr))
++    return p.stdout
++
+ python do_config_analysis() {
+     import re, string, sys, subprocess
  
--	CFLAGS="${CFLAGS} ${TOOLCHAIN_OPTIONS}" HOSTCC="${BUILD_CC} ${BUILD_CFLAGS} ${BUILD_LDFLAGS}" HOSTCPP="${BUILD_CPP}" CC="${KERNEL_CC}" LD="${KERNEL_LD}" OBJCOPY="${KERNEL_OBJCOPY}" STRIP="${KERNEL_STRIP}" ARCH=${ARCH} merge_config.sh -O ${B} ${config_flags} ${configs} > ${meta_dir}/cfg/merge_config_build.log 2>&1
--	if [ $? -ne 0 -o ! -f ${B}/.config ]; then
-+	if ! CFLAGS="${CFLAGS} ${TOOLCHAIN_OPTIONS}" HOSTCC="${BUILD_CC} ${BUILD_CFLAGS} ${BUILD_LDFLAGS}" HOSTCPP="${BUILD_CPP}" CC="${KERNEL_CC}" LD="${KERNEL_LD}" OBJCOPY="${KERNEL_OBJCOPY}" STRIP="${KERNEL_STRIP}" ARCH=${ARCH} merge_config.sh -O ${B} ${config_flags} ${configs} > ${meta_dir}/cfg/merge_config_build.log 2>&1 ||
-+	   [ ! -f ${B}/.config ]; then
- 		bberror "Could not generate a .config for ${KMACHINE}-${LINUX_KERNEL_TYPE}"
- 		if [ ${KCONF_AUDIT_LEVEL} -gt 1 ]; then
- 			bbfatal_log "`cat ${meta_dir}/cfg/merge_config_build.log`"
+@@ -547,18 +560,12 @@ python do_config_analysis() {
+     for c in config:
+         for action in ["analysis","audit"]:
+             if action == "analysis":
+-                try:
+-                    analysis = subprocess.check_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--blame', c], cwd=s, stderr=subprocess.PIPE, text=True, env=env)
+-                except subprocess.CalledProcessError as e:
+-                    bb.fatal( "config analysis failed when running '%s': %s\n%s" % (" ".join(e.cmd), e.output, e.stderr))
++                analysis = kernel_tools_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--blame', c], "config analysis failed", cwd=s, env=env)
+ 
+                 outfile = d.getVar( 'CONFIG_ANALYSIS_FILE' )
+ 
+             if action == "audit":
+-                try:
+-                    analysis = subprocess.check_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--summary', '--extended', '--sanity', c], cwd=s, stderr=subprocess.PIPE, text=True, env=env )
+-                except subprocess.CalledProcessError as e:
+-                    bb.fatal( "config analysis failed when running '%s': %s\n%s" % (" ".join(e.cmd), e.output, e.stderr))
++                analysis = kernel_tools_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--summary', '--extended', '--sanity', c], "config analysis failed", cwd=s, env=env)
+ 
+                 outfile = d.getVar( 'CONFIG_AUDIT_FILE' )
+ 
+@@ -593,10 +600,7 @@ python do_kernel_configcheck() {
+     # passed a valid meta-series for processing
+     kmeta = d.getVar("KMETA")
+     if not kmeta or not os.path.exists('{}/{}'.format(s,kmeta)):
+-        try:
+-            kmeta = subprocess.check_output(['kgit', '--meta'], cwd=d.getVar('S'), stderr=subprocess.PIPE, text=True).rstrip()
+-        except subprocess.CalledProcessError as e:
+-            bb.fatal( "configcheck failed: %s\n%s" % (e.output, e.stderr))
++        kmeta = kernel_tools_output(['kgit', '--meta'], "configcheck failed", cwd=d.getVar('S')).rstrip()
+ 
+     env = os.environ.copy()
+     env['PATH'] = "%s:%s%s" % (d.getVar('PATH'), s, "/scripts/util/")
+@@ -610,10 +614,7 @@ python do_kernel_configcheck() {
+     if 'clang' in toolchain:
+         env['CLANG_FLAGS'] = " -fintegrated-as"
+ 
+-    try:
+-        configs = subprocess.check_output(['scc', '--configs', '-o', s + '/.kernel-meta'], stderr=subprocess.PIPE, text=True, env=env)
+-    except subprocess.CalledProcessError as e:
+-        bb.fatal( "Cannot gather config fragments for audit: %s\n%s" % (e.output, e.stderr))
++    configs = kernel_tools_output(['scc', '--configs', '-o', s + '/.kernel-meta'], "Cannot gather config fragments for audit", env=env)
+ 
+     config_check_visibility = int(d.getVar("KCONF_AUDIT_LEVEL") or 0)
+     bsp_check_visibility = int(d.getVar("KCONF_BSP_AUDIT_LEVEL") or 0)
+@@ -629,10 +630,7 @@ python do_kernel_configcheck() {
+        extra_params = "--classify"
+ 
+     # category #1: mismatches
+-    try:
+-        analysis = subprocess.check_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--mismatches', extra_params], cwd=s, stderr=subprocess.PIPE, env=env, text=True )
+-    except subprocess.CalledProcessError as e:
+-        bb.fatal( "config analysis failed when running '%s': %s\n%s" % (" ".join(e.cmd), e.output, e.stderr))
++    analysis = kernel_tools_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--mismatches', extra_params], "config analysis failed", cwd=s, env=env)
+ 
+     if analysis:
+         outfile = "{}/{}/cfg/mismatch.txt".format( s, kmeta )
+@@ -651,10 +649,7 @@ python do_kernel_configcheck() {
+     extra_params = ""
+     if bsp_check_visibility > 1:
+         extra_params = "--strict"
+-    try:
+-        analysis = subprocess.check_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--invalid', extra_params], cwd=s, stderr=subprocess.PIPE, env=env, text=True )
+-    except subprocess.CalledProcessError as e:
+-        bb.fatal( "config analysis failed when running '%s': %s\n%s" % (" ".join(e.cmd), e.output, e.stderr))
++    analysis = kernel_tools_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--invalid', extra_params], "config analysis failed", cwd=s, env=env)
+ 
+     if analysis:
+         outfile = "{}/{}/cfg/invalid.txt".format(s,kmeta)
+@@ -670,10 +665,7 @@ python do_kernel_configcheck() {
+                 warnings_detected = True
+ 
+     # category #3: redefined options (this is pretty verbose and is debug only)
+-    try:
+-        analysis = subprocess.check_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--sanity'], cwd=s, stderr=subprocess.PIPE, env=env, text=True)
+-    except subprocess.CalledProcessError as e:
+-        bb.fatal( "config analysis failed when running '%s': %s\n%s" % (" ".join(e.cmd), e.output, e.stderr))
++    analysis = kernel_tools_output(['symbol_why.py', '--dotconfig',  '{}'.format( d.getVar('B') + '/.config' ), '--sanity'], "config analysis failed", cwd=s, env=env)
+ 
+     if analysis:
+         outfile = "{}/{}/cfg/redefinition.txt".format(s,kmeta)
 -- 
 2.43.0
 
