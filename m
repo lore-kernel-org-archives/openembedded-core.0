@@ -1,129 +1,78 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13804.1797680068426710420
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13813.1797680127283716263
  for <openembedded-core@lists.openembedded.org>;
- Sat, 19 Dec 2026 03:34:28 -0800
+ Sat, 19 Dec 2026 03:35:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Cn5eI+m2;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.48, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so21456925e9.0
-        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 03:34:28 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=bFa3Gv/m;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.42, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd999df950so20211785e9.3
+        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 03:35:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797680067; x=1798284867; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797680126; x=1798284926; darn=lists.openembedded.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=okKG6LgD8nsBBQ0QsSNC0bHexnrVMKHHkYeqq5+hHTY=;
-        b=Cn5eI+m2NWkm8MiCjflAfQ8veHehDPoRyFp0Tmkyf0m//RCqPPrqKFFZmiV+N0nLDI
-         jqsx5sIjLumASetuKUiTJJTJAWVYy1KJdOeTa7FYPu9kafKMHYk+qpZCXOCNljhzOjRY
-         MN+ayUEvtTvShmiISFQkKHTZIadf+Ggbc5Smo=
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=b/++dyxzKpMlnPJl+hiKnwCnwX6fv23BIFZcdtM65gk=;
+        b=bFa3Gv/mybUQBw0sDRoupvV8Wzgfj98xiYzEwhoQkXccvuEg3MPWjspJ8/wWWrMs5b
+         6iLDFCjCRD/Rb6c/XFRfKra048oPvA+EkkcvN6zGqiCe0Fg7YQh0PuX0VTa3HIQpH9CM
+         wY/BFkduthYA+avpoTqFY0KzyVkt1lRP1V0TQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797680067; x=1798284867;
+        d=1e100.net; s=20260707; t=1797680126; x=1798284926;
         h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=okKG6LgD8nsBBQ0QsSNC0bHexnrVMKHHkYeqq5+hHTY=;
-        b=N5ZNk0pOKh4Cik7qP49JQct3rLLkTwBgrEHdRbvjvLwTGXHmM5enuqFDPLDVY2djjF
-         26dR5v2QQ2Cgo7iyKZefz1O1sdEN55EdGx34+mfevoqIkd1irbyIF9Ps9MMIx5fPWm7v
-         08Stk0aoBd8tVP+SAAT5mfbW/IaokpbDCp03AKmfMi118ucYTU1Tz8bYbyhl4lkSOqCq
-         aw+vyT06Zea8WrDY8iMRmPleFKfYsQ/PFBwRp/KwlS+r7VjMiRynvDGAQUUnPfeGIKJD
-         MRB1rCtAwBffjaQeylYCUFS8o4V3fFxqHiOjC2oyMcBhDxn3+gjuPRy340I5daZRkJK0
-         e7gw==
-X-Forwarded-Encrypted: i=1; AL+hErHc3tYvG29zYA/yyTB7V/6mF49TwLKSOcYUniyl18UEia3GLrmY1mdfjrWVEuGG19Ibqcma465L0weTwdOPHNG4dQ==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uGh3LvTUlK3p8tzS226AzopfKATCfhU4P6vYeEb+6s66frFxGqA
-	VHqinn9t8SMJqbMAvSDDJHYVzxV7jyeGMES4CCWQq6VWS9jxz9/voyCO93aWpInADAM=
-X-Gm-Gg: AZFdTZeDJX9qYl/GSuTFpQkgpdFc1ffsBIwWehhw8jIBHTHqXD8rCOktGPlDb02qMmw
-	/LJ2PppEWFsWWopKWeNwpWkVb7H8FgkjOgV0K3RDmRp4wPENtjtKtqZb6nGnH7l0nUpxtP4ILG/
-	X6Pd7sfLORn/MyF0q0zaRST4deF+zQZ3fFTICNBbh8qM0EXFCsQHpMqP/udyT8zsOGLC1lVy0Rk
-	9aqNJUunxm8hdz+bw4Xc1HAH7EvBfsyQCiEG/NhepN5qOjdL+El1RYf4C+l3hhdC2TILTJv4n5j
-	z52HAmZZMQDudMZ7UWodlwfpPnlV/jf8qWckYSyaVQHP13C73b+SX77fLxpD7WNoRL6Tdr81hMm
-	zJZl+n/jRiCiVzVqTykCDqwerOI/n6pjWWctQf793BfU1mgCyRJiwQt7IMWy/KspsYjxeSe+roX
-	llGUzcOYNgYZ5h6YTgefGmbAoZN1Ei5rZTUOQTVINftMfn6JRxfaIV4MXKf7B6FSP9LZmkFNJ+D
-	OXjkfHj7xEsEGDd1C6okw3kj/Cl7tn1YosOrfdMwDtCP6izSrrq5dXKyAMoQYm1W5FaolstWxcd
-	UUv1IArqPX27Z6RzVi4SzrH+IpDKwkj7oagjakXUH1IUECYmkdm4nxoBp7WvbmEP84XnGChTZXn
-	/2AV0RHmDVKOzG9UbUQ2XRXmuLNNNOhJi+FxxlOI=
-X-Received: by 2002:a05:600c:800c:b0:4bd:ae52:3308 with SMTP id 5b1f17b1804b1-4bdb28c27b8mr18730695e9.20.1797680066771;
-        Sat, 19 Dec 2026 03:34:26 -0800 (PST)
+        bh=b/++dyxzKpMlnPJl+hiKnwCnwX6fv23BIFZcdtM65gk=;
+        b=VtfD5yhfk3aeirTh+S84FaiIN+e9SFhS+zhzJ8/h0mlrbLj51UjFafHBaUUmFrr6QU
+         gy2/OEvXYjAVCxmUVifVKtMIjhCRvXen5aOJvi+qjRPtVTG7Y2BWpLpqq2mw/s+aBXGD
+         mf9sizheZ4/mvOGMWc0SMOOUEWtwzKxO8nSlywV6DdrXGE9K4wgyMBxtMOcKTEkcTXPk
+         Zh0kpj6IT9wt/yv5QW/MGCU3sHTB/lxW2cl2qdClo7ik0N0pzu4P9KUJ3UptrUMurAjV
+         t8QozCn6xC24tFmUnbJ3TKngY/T02uxx/EeMCu1WOpgnigVMMZH84UcYXuDXpFzP/2sZ
+         ygJw==
+X-Gm-Message-State: AB4q+uHH6iStJG06K3Fu6T1tVQ0LX3EOkGEtFaZ20jl4WhiyQfz0+dLl
+	ojoUVy7yseFgxP+MjoPm0o0Vsq3jSIlninqV/mGRsJUoBqorjc/F8IYImjr4RnnkDVs=
+X-Gm-Gg: AZFdTZcwOmHX2/QydtqpvIhPe6MXAba/XJF6IqHlrWO5aIMCYXFqYhG2E/q5qvCG2SF
+	RH4sVLOdop5dEtq5Z0n1Thml6Qy9yiIp+iq/5sgP0k1VNT/v2JAHsV6KWu/K/0Bk9DZr2XnVxks
+	R8ibHdq/IBr8LleI84a5IZ8LYuR4B+CNEDffwVeYypftRj4iK86nATnZ6x8VIFPcRccMq/jNUsJ
+	gPUMyPDWKJbDhF1hOOdltmTD/Ix1NjOUFDf3GA3oiYhnwXAEPFKAN+vNANX5YJ1snojPmYjqDqR
+	Kz7ie9AP66TTJkA4J2Y4ZpC7umsbxS7qp8dx9E8tBZHtD7FYiiUHLuWy4DpFH7HXAA9megPtwSj
+	v1qnDwTZSZiBi3U27wknIpc23nW0lr2hn9KLx2QSGsFR4esY6XSDoopmGxEW1M3t9z1kkQeJyQG
+	U35H+4azTDIBRO/f3EJQi1FM0FbKUKi0BqwRou3+G5szfEKGq5/OOIkxOzPbT7bAGUmdJXBH/CJ
+	lV6uonXF7x+Ip2mkMja0GSY9gGsqlWb7f33wNZHiUbn/JpS1OGMrnH0N17oDe2cJyh9TkD826oI
+	m+e2nTy6kQKzbm3C8AYoxXv8gZkcPbz4b9/f35tGKyalNNdK2U7uhn252KmV1answ4oOhjccWJl
+	rrkp0IDwa1BKWuD/2Pdxi1umoqEK3+/hcmElOKqpVTHHEPy/lMIbEUJaWHYNx
+X-Received: by 2002:a05:600c:4ece:b0:4bd:813f:5585 with SMTP id 5b1f17b1804b1-4bdb25331a4mr23277605e9.6.1797680125727;
+        Sat, 19 Dec 2026 03:35:25 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from ?IPv6:2001:8b0:aba:5f3c:aa24:2824:70de:decf? ([2001:8b0:aba:5f3c:aa24:2824:70de:decf])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm3561232f8f.9.2026.12.19.03.34.25
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm33545085e9.7.2026.12.19.03.35.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 03:34:25 -0800 (PST)
-Message-ID: <dcc9b6e5d826b69e665629440be418ad241b78f9.camel@linuxfoundation.org>
-Subject: Re: [OE-core] Adding ssh and other fetcher applications to
- RECIPE_HOSTTOOLS does not work as intended
+        Sat, 19 Dec 2026 03:35:24 -0800 (PST)
+Message-ID: <d183c028377a7eeea8894a5093d5716bff16fd43.camel@linuxfoundation.org>
+Subject: Re: [OE-core] [PATCH] classes/lib: Use named fields to access
+ BB_TASKDEPDATA instead of indexes
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: peter.kjellerstedt@axis.com, "OE Core
- (openembedded-core@lists.openembedded.org)"
-	 <openembedded-core@lists.openembedded.org>
-Date: Sat, 19 Dec 2026 11:34:24 +0000
-In-Reply-To: <DB5PR02MB10213FE66B49976A4719C744EEF5C2@DB5PR02MB10213.eurprd02.prod.outlook.com>
-References: <DB5PR02MB10213FE66B49976A4719C744EEF5C2@DB5PR02MB10213.eurprd02.prod.outlook.com>
+To: martin.jansa@gmail.com
+Cc: openembedded-core@lists.openembedded.org, Your Name <you@example.com>
+Date: Sat, 19 Dec 2026 11:35:24 +0000
+In-Reply-To: <CA+chaQeaLgwQa9H20eb5m1_hEJHQd5XNEv+7SQYyroB63Ke6Ug@mail.gmail.com>
+References: <20261218161922.3168764-1-richard.purdie@linuxfoundation.org>
+	 <CA+chaQeaLgwQa9H20eb5m1_hEJHQd5XNEv+7SQYyroB63Ke6Ug@mail.gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-10build1 
 MIME-Version: 1.0
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 11:34:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253368
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 11:35:36 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253369
 
-On Fri, 2026-12-18 at 01:02 +0000, Peter Kjellerstedt via openembedded-core=
- wrote:
-> In a new build directory, I get errors like this during recipe parsing=
-=20
-> for all recipes that use ssh to fetch from Git:
->=20
-> =C2=A0 WARNING: .../recipes-devtools/hello/hello_0.3.6.bb: Exception duri=
-ng=20
-> =C2=A0=C2=A0=C2=A0 build_dependencies for fetcher_hashes_dummyfunc:=20
-> =C2=A0=C2=A0=C2=A0 ExpansionError('fetcher_hashes_dummyfunc[vardepvalue]'=
-,=20
-> =C2=A0=C2=A0=C2=A0 '${@bb.fetch.get_hashvalue(d)}', FetchError("Fetch com=
-mand ['git',=20
-> =C2=A0=C2=A0=C2=A0 '-c', 'gc.autoDetach=3Dfalse', '-c', 'core.pager=3Dcat=
-', '-c',=20
-> =C2=A0=C2=A0=C2=A0 'safe.bareRepository=3Dall', '-c', 'clone.defaultRemot=
-eName=3Dorigin',=20
-> =C2=A0=C2=A0=C2=A0 'ls-remote', 'ssh://git.example.com/apps/examples/hell=
-o.git'] failed=20
-> =C2=A0=C2=A0=C2=A0 with exit code 128, output:\nerror: cannot run ssh: No=
- such file or=20
-> =C2=A0=C2=A0=C2=A0 directory\nfatal: unable to fork\n", None))
-> =C2=A0 WARNING: .../recipes-devtools/hello/hello_0.3.6.bb: Error during=
-=20
-> =C2=A0=C2=A0=C2=A0 finalise of .../recipes-devtools/hello/hello_0.3.6.bb
-> =C2=A0 ERROR: ExpansionError during parsing=20
-> =C2=A0=C2=A0=C2=A0 .../recipes-devtools/hello/hello_0.3.6.bb
-> =C2=A0 bb.data_smart.ExpansionError: Failure expanding variable=20
-> =C2=A0=C2=A0=C2=A0 fetcher_hashes_dummyfunc[vardepvalue], expression was=
-=20
-> =C2=A0=C2=A0=C2=A0 ${@bb.fetch.get_hashvalue(d)} which triggered exceptio=
-n FetchError:=20
-> =C2=A0=C2=A0=C2=A0 Fetcher failure: Fetch command ['git', '-c', 'gc.autoD=
-etach=3Dfalse',=20
-> =C2=A0=C2=A0=C2=A0 '-c', 'core.pager=3Dcat', '-c', 'safe.bareRepository=
-=3Dall', '-c',=20
-> =C2=A0=C2=A0=C2=A0 'clone.defaultRemoteName=3Dorigin', 'ls-remote',=20
-> =C2=A0=C2=A0=C2=A0 'ssh://git.example.com/apps/examples/hello.git'] faile=
-d with exit
-> =C2=A0=C2=A0=C2=A0 code 128, output:
-> =C2=A0 error: cannot run ssh: No such file or directory
-> =C2=A0 fatal: unable to fork
->=20
-> =C2=A0 The variable dependency chain for the failure is:=20
-> =C2=A0=C2=A0=C2=A0 fetcher_hashes_dummyfunc[vardepvalue]
->=20
-> =C2=A0 ERROR: Parsing halted due to errors, see error messages above
->=20
-> The problem is that when bb.fetch.get_hashvalue() is called, the=20
-> recipe hosttools directories have not been setup yet.
+On Fri, 2026-12-18 at 17:20 +0100, Martin Jansa via openembedded-core wrote=
+:
+> Something went wrong with the authorship:
+> From: Your Name <you@example.com>
 
-I did wonder what kind of corner cases we might hit on this one.
-
-ssh might be special enough we could put it back into HOSTTOOLS_NONFATAL...
-
-When we *know* it will be needed, getting proper errors is still good
-so I'm not sure I regret taking it out and improving things though.
+Thanks, I've fixed on my branch. I did try and Ctrl+C the send but
+wasn't fast enough!
 
 Cheers,
 
