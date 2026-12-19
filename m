@@ -1,117 +1,129 @@
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13775.1797679926289779125
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13804.1797680068426710420
  for <openembedded-core@lists.openembedded.org>;
- Sat, 19 Dec 2026 03:32:06 -0800
+ Sat, 19 Dec 2026 03:34:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=LRufYe1F;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.53, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so27423635e9.1
-        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 03:32:05 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Cn5eI+m2;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.48, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so21456925e9.0
+        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 03:34:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797679925; x=1798284725; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797680067; x=1798284867; darn=lists.openembedded.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=cSlMTQgCXgklOp4qsc80KYzcStRquWZSFNTWXRS83Vg=;
-        b=LRufYe1FPyZbR/MGEY97jrzWN56VmDlG2EfCNYQDrfMeXPKQdFo++lmaKdAiKEInPu
-         W3OT92X823fOhaVusMSfOi5sehk8IMw+dSUA/sdj9bbSX5IzJzWGL5SmCsqpW6ILHLsN
-         iiqaDzyqweORRcq3E5M0xhBIKTx0sdUrifqr0=
+         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=okKG6LgD8nsBBQ0QsSNC0bHexnrVMKHHkYeqq5+hHTY=;
+        b=Cn5eI+m2NWkm8MiCjflAfQ8veHehDPoRyFp0Tmkyf0m//RCqPPrqKFFZmiV+N0nLDI
+         jqsx5sIjLumASetuKUiTJJTJAWVYy1KJdOeTa7FYPu9kafKMHYk+qpZCXOCNljhzOjRY
+         MN+ayUEvtTvShmiISFQkKHTZIadf+Ggbc5Smo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797679925; x=1798284725;
+        d=1e100.net; s=20260707; t=1797680067; x=1798284867;
         h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cSlMTQgCXgklOp4qsc80KYzcStRquWZSFNTWXRS83Vg=;
-        b=x58N3cIqk1HI3+f6Md7k6Ztqb0ROTNPA0pWt5JxuGv2N9vJ+y05Z0yYflzJvYNJUsn
-         edJmOejBg1o5DmgAcs+bpajr3oW79uyxD93cDE4hQ2dj9XCd+o28qeDVeavQew+b/W2Y
-         GG2OTVBjeP7cb5X40o4cWHSAYL8YTqT0pi6Q6bPvz6EhJzq6cvfZcZO4+xDY8eaIDerf
-         l5pPVPzee3HRRDiwMNxlfMUZCo9Fq+9Xs+cvz0HiZdGi24iSdRZy30Qs0zTA9IrEnURG
-         6IjTF0oXPAGZsnlUjYt02pkm1Cj4yt5kiaEMEfGKTmtWazgphSZ39NbtpKj7bAnpMwrO
-         6/tw==
-X-Forwarded-Encrypted: i=1; AL+hErFIXOOgymvL5kTOp/x38f4xZ/JKgibH9ZsLLFG84MVpSSucb1HJEmbwEOWUa3y9QoRJSFYwMniVOtLClct9B+F3BA==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uFh2wXk4uf6x5uaPQsCs8T3s7BIe16LEBSgd1bbsKyiCsuNapH7
-	8vuAFBhoTr/vaDXG5d6KzRwXl6v9OxWfoLbFpNKWM8FSws506A0/zMM9IPZEQ2e8za0=
-X-Gm-Gg: AZFdTZeMl/DNk3BW9U6WILH26SO8dwCyd51GHgBpuwGw1qE3sfXCT90ExHPRNNlfsZu
-	LBl7OhTdHUS+Im/Q7AsMUxOdlpRV4uHtOv4Mce01WEWpkNpQdR73YguRcZkfnATQG0noBdDkJHK
-	y8RePfcDZgUSWPFlEfVPzapklpbq9PED+7e/v3/u/qRWe4+dlwtGW/AA5B0dFDHy6mP0gL3AmCe
-	w3qzQQmmSwWgAqB1j78l6jg4Lu2nLTj0lVEIXYunFZmNzfeJvT2Lffd4HL78upnTi8LbwkGAkWb
-	W4mMoPvX5H0qJ9RuF0NysZbYRGT/7774KPR38lxUZy/NsIkG+MLUdQVoKllH+9cd84mQggwFhrZ
-	4IJCGot9KUzGUB4vtxyj2Jg7DUEfsZ0TJydGV+RR4Ck0qNFXGP/0PZ2bSmVygLA41gIJAmKp+99
-	ZeT2RsUnF3zm2vv5xNtD4WQERlVmEb8GW0LNEXm/1DozoXL+4EiR5jB5gmI88X36NcyX/pBm11o
-	J2OxtXKO/LlM7IVkNkzhoaOkXNk7JExaNJolMZACw+nhZTmPmIqrf6O4RPomZmgzvG29DjRgtCJ
-	kEoGnki1bU+ve1bQYPHOdu3hFGzFOk0M91sTtcUCPH312S4xRatgg6aja9gqyB24V0TffiToXRm
-	UBlu0w9bz+CTYS5ugeCb//hs2Cikj6rh3Ws9vBPE=
-X-Received: by 2002:a05:600c:4ec7:b0:4bc:3a74:5ccf with SMTP id 5b1f17b1804b1-4bdb28c1f52mr20894925e9.17.1797679924575;
-        Sat, 19 Dec 2026 03:32:04 -0800 (PST)
+        bh=okKG6LgD8nsBBQ0QsSNC0bHexnrVMKHHkYeqq5+hHTY=;
+        b=N5ZNk0pOKh4Cik7qP49JQct3rLLkTwBgrEHdRbvjvLwTGXHmM5enuqFDPLDVY2djjF
+         26dR5v2QQ2Cgo7iyKZefz1O1sdEN55EdGx34+mfevoqIkd1irbyIF9Ps9MMIx5fPWm7v
+         08Stk0aoBd8tVP+SAAT5mfbW/IaokpbDCp03AKmfMi118ucYTU1Tz8bYbyhl4lkSOqCq
+         aw+vyT06Zea8WrDY8iMRmPleFKfYsQ/PFBwRp/KwlS+r7VjMiRynvDGAQUUnPfeGIKJD
+         MRB1rCtAwBffjaQeylYCUFS8o4V3fFxqHiOjC2oyMcBhDxn3+gjuPRy340I5daZRkJK0
+         e7gw==
+X-Forwarded-Encrypted: i=1; AL+hErHc3tYvG29zYA/yyTB7V/6mF49TwLKSOcYUniyl18UEia3GLrmY1mdfjrWVEuGG19Ibqcma465L0weTwdOPHNG4dQ==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGh3LvTUlK3p8tzS226AzopfKATCfhU4P6vYeEb+6s66frFxGqA
+	VHqinn9t8SMJqbMAvSDDJHYVzxV7jyeGMES4CCWQq6VWS9jxz9/voyCO93aWpInADAM=
+X-Gm-Gg: AZFdTZeDJX9qYl/GSuTFpQkgpdFc1ffsBIwWehhw8jIBHTHqXD8rCOktGPlDb02qMmw
+	/LJ2PppEWFsWWopKWeNwpWkVb7H8FgkjOgV0K3RDmRp4wPENtjtKtqZb6nGnH7l0nUpxtP4ILG/
+	X6Pd7sfLORn/MyF0q0zaRST4deF+zQZ3fFTICNBbh8qM0EXFCsQHpMqP/udyT8zsOGLC1lVy0Rk
+	9aqNJUunxm8hdz+bw4Xc1HAH7EvBfsyQCiEG/NhepN5qOjdL+El1RYf4C+l3hhdC2TILTJv4n5j
+	z52HAmZZMQDudMZ7UWodlwfpPnlV/jf8qWckYSyaVQHP13C73b+SX77fLxpD7WNoRL6Tdr81hMm
+	zJZl+n/jRiCiVzVqTykCDqwerOI/n6pjWWctQf793BfU1mgCyRJiwQt7IMWy/KspsYjxeSe+roX
+	llGUzcOYNgYZ5h6YTgefGmbAoZN1Ei5rZTUOQTVINftMfn6JRxfaIV4MXKf7B6FSP9LZmkFNJ+D
+	OXjkfHj7xEsEGDd1C6okw3kj/Cl7tn1YosOrfdMwDtCP6izSrrq5dXKyAMoQYm1W5FaolstWxcd
+	UUv1IArqPX27Z6RzVi4SzrH+IpDKwkj7oagjakXUH1IUECYmkdm4nxoBp7WvbmEP84XnGChTZXn
+	/2AV0RHmDVKOzG9UbUQ2XRXmuLNNNOhJi+FxxlOI=
+X-Received: by 2002:a05:600c:800c:b0:4bd:ae52:3308 with SMTP id 5b1f17b1804b1-4bdb28c27b8mr18730695e9.20.1797680066771;
+        Sat, 19 Dec 2026 03:34:26 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from ?IPv6:2001:8b0:aba:5f3c:aa24:2824:70de:decf? ([2001:8b0:aba:5f3c:aa24:2824:70de:decf])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm3243720f8f.41.2026.12.19.03.32.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm3561232f8f.9.2026.12.19.03.34.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 03:32:03 -0800 (PST)
-Message-ID: <c5ee7838448bc1ed082c9e176a6061d6a3ec8e97.camel@linuxfoundation.org>
-Subject: Re: [OE-core] [RFC PATCH 0/3] kernel: define the kernel toolchain
- assignments once
+        Sat, 19 Dec 2026 03:34:25 -0800 (PST)
+Message-ID: <dcc9b6e5d826b69e665629440be418ad241b78f9.camel@linuxfoundation.org>
+Subject: Re: [OE-core] Adding ssh and other fetcher applications to
+ RECIPE_HOSTTOOLS does not work as intended
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: bruce.ashfield@gmail.com, openembedded-core@lists.openembedded.org
-Cc: mengcc@amazon.com, raj.khem@gmail.com
-Date: Sat, 19 Dec 2026 11:32:03 +0000
-In-Reply-To: <20261219022607.3045537-1-bruce.ashfield@gmail.com>
-References: <20261219022607.3045537-1-bruce.ashfield@gmail.com>
+To: peter.kjellerstedt@axis.com, "OE Core
+ (openembedded-core@lists.openembedded.org)"
+	 <openembedded-core@lists.openembedded.org>
+Date: Sat, 19 Dec 2026 11:34:24 +0000
+In-Reply-To: <DB5PR02MB10213FE66B49976A4719C744EEF5C2@DB5PR02MB10213.eurprd02.prod.outlook.com>
+References: <DB5PR02MB10213FE66B49976A4719C744EEF5C2@DB5PR02MB10213.eurprd02.prod.outlook.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-10build1 
 MIME-Version: 1.0
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 11:32:16 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253367
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 11:34:36 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253368
 
-On Fri, 2026-12-18 at 21:26 -0500, Bruce Ashfield via openembedded-core wro=
-te:
-> From: Bruce Ashfield <bruce.ashfield@gmail.com>
+On Fri, 2026-12-18 at 01:02 +0000, Peter Kjellerstedt via openembedded-core=
+ wrote:
+> In a new build directory, I get errors like this during recipe parsing=
+=20
+> for all recipes that use ssh to fetch from Git:
 >=20
-> This is the RFC I promised in the "[PATCH] kernel: pass the kernel's
-> AR and NM when building with clang" thread.
+> =C2=A0 WARNING: .../recipes-devtools/hello/hello_0.3.6.bb: Exception duri=
+ng=20
+> =C2=A0=C2=A0=C2=A0 build_dependencies for fetcher_hashes_dummyfunc:=20
+> =C2=A0=C2=A0=C2=A0 ExpansionError('fetcher_hashes_dummyfunc[vardepvalue]'=
+,=20
+> =C2=A0=C2=A0=C2=A0 '${@bb.fetch.get_hashvalue(d)}', FetchError("Fetch com=
+mand ['git',=20
+> =C2=A0=C2=A0=C2=A0 '-c', 'gc.autoDetach=3Dfalse', '-c', 'core.pager=3Dcat=
+', '-c',=20
+> =C2=A0=C2=A0=C2=A0 'safe.bareRepository=3Dall', '-c', 'clone.defaultRemot=
+eName=3Dorigin',=20
+> =C2=A0=C2=A0=C2=A0 'ls-remote', 'ssh://git.example.com/apps/examples/hell=
+o.git'] failed=20
+> =C2=A0=C2=A0=C2=A0 with exit code 128, output:\nerror: cannot run ssh: No=
+ such file or=20
+> =C2=A0=C2=A0=C2=A0 directory\nfatal: unable to fork\n", None))
+> =C2=A0 WARNING: .../recipes-devtools/hello/hello_0.3.6.bb: Error during=
+=20
+> =C2=A0=C2=A0=C2=A0 finalise of .../recipes-devtools/hello/hello_0.3.6.bb
+> =C2=A0 ERROR: ExpansionError during parsing=20
+> =C2=A0=C2=A0=C2=A0 .../recipes-devtools/hello/hello_0.3.6.bb
+> =C2=A0 bb.data_smart.ExpansionError: Failure expanding variable=20
+> =C2=A0=C2=A0=C2=A0 fetcher_hashes_dummyfunc[vardepvalue], expression was=
+=20
+> =C2=A0=C2=A0=C2=A0 ${@bb.fetch.get_hashvalue(d)} which triggered exceptio=
+n FetchError:=20
+> =C2=A0=C2=A0=C2=A0 Fetcher failure: Fetch command ['git', '-c', 'gc.autoD=
+etach=3Dfalse',=20
+> =C2=A0=C2=A0=C2=A0 '-c', 'core.pager=3Dcat', '-c', 'safe.bareRepository=
+=3Dall', '-c',=20
+> =C2=A0=C2=A0=C2=A0 'clone.defaultRemoteName=3Dorigin', 'ls-remote',=20
+> =C2=A0=C2=A0=C2=A0 'ssh://git.example.com/apps/examples/hello.git'] faile=
+d with exit
+> =C2=A0=C2=A0=C2=A0 code 128, output:
+> =C2=A0 error: cannot run ssh: No such file or directory
+> =C2=A0 fatal: unable to fork
 >=20
-> We pass CC/LD/AR/OBJCOPY/STRIP to kbuild by hand at every place we
-> call it: the kernel's EXTRA_OEMAKE, module.bbclass, make-mod-scripts,
-> kernel-devicetree, merge_config.sh, do_config_analysis,
-> do_kernel_configcheck and oe.kernel_module. The copies have drifted,
-> and adding NM for clang LTO meant finding all of them again.
+> =C2=A0 The variable dependency chain for the failure is:=20
+> =C2=A0=C2=A0=C2=A0 fetcher_hashes_dummyfunc[vardepvalue]
 >=20
-> Patch 2 defines KERNEL_TOOLCHAIN_ARGS once in kernel-arch.bbclass
-> (inherited by the kernel, module-base and make-mod-scripts) and uses it
-> everywhere, with a kernel_toolchain_env() helper for the python
-> callers. It includes KERNEL_NM, so a clang kernel uses llvm-ar and
-> llvm-nm throughout. Adding a tool later is a one-line change.
+> =C2=A0 ERROR: Parsing halted due to errors, see error messages above
 >=20
-> Patch 1 bumps kern-tools for merge_config.sh passing AR, NM and
-> OBJCOPY to make (Mengchi's patch, plus OBJCOPY, which X86_X32_ABI
-> checks). Without it, kbuild's own assignments win and clang LTO is
-> dropped at configme time.
->=20
-> Patch 3 normalizes the LLVM tools that kernel-devsrc records in
-> auto.conf.cmd, so on-target 'make LLVM=3D1' doesn't re-run syncconfig.
->=20
-> Passing the tools explicitly changes the signatures of every kernel
-> and module task. With gcc, the tools are the same ones kbuild picks
-> itself.
->=20
-> This applies on top of the "kernel-yocto: kern-tools error reporting"
-> series. So the kern-tools part of it can't merge before it.
->=20
-> If anyone knows of a callsite that needs these, but doesn't inherit
-> kernel-arch, let me know. Or if there's a value I've gotten
-> wrong, or a callsite doesn't need the consistent set of options
-> (I'd definitely like to discuss that further if there is one!) ..
+> The problem is that when bb.fetch.get_hashvalue() is called, the=20
+> recipe hosttools directories have not been setup yet.
 
-I'm in favour of the cleanup FWIW. I suspect we should go one step
-further and create a similar variable for the HOST* pieces too...
+I did wonder what kind of corner cases we might hit on this one.
 
-The one piece I was less keen on was the magic environment function but
-I can see why you've done it. Needing to make the extra flags addition
-to the CC command was annoying too but probably for more investigation
-to see if we can find a cleaner way.
+ssh might be special enough we could put it back into HOSTTOOLS_NONFATAL...
+
+When we *know* it will be needed, getting proper errors is still good
+so I'm not sure I regret taking it out and improving things though.
 
 Cheers,
 
