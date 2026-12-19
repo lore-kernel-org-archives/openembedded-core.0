@@ -1,40 +1,41 @@
 Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10947.1797661073258506579
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10948.1797661075660803429
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 22:17:53 -0800
+ Fri, 18 Dec 2026 22:17:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=px2ZN4re;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=FIeNqYgX;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a28cf31bfc-53844249-b835-4575-a988-d2bafa8db7a0-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=DT/f3oCz;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=tq9IU62c;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a28cf32643-bf42c013-7451-46ee-abdd-763e4976521e-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797661072;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=oeYFBcqAS/9v93zaxzkvNKFuA6xHBOpXi1ivl05DinY=;
-	b=px2ZN4reOvUxUJx3z+wOH/rdA7ARZsXEfJS5l+QV0NyEhQUy0z1RgFYoxeB8h5eh
-	llaAmKBfOexESL33Cn6kzWSLuIm+LkQW0J2DydSs4rHamBCVravTc7mL9eMuuu03a9z
-	umPB22XtaesUQYwbTR1IrMiJqxrdn9hhx00/mDlM=
+	t=1797661075;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=rkmbeaT4cvOzaZVMIBCGCWKsoYjGxIZkZFfGktjqP+w=;
+	b=DT/f3oCzf8AMMOPxqn8nmJe6oZ/VCIxz8ltUx1eoJ06oYSNnlUnwpYi5sBqstE4e
+	4SZN5Vy9d54FmaIxL+/VvnfUZl3fTy4H8QW4JXVlryepdduxCAKyi4f/s11HXfiixoW
+	QZ75vBkG5fh+IuZBa+d/cu2bXEvE0XQhSESB43GI=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797661072;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=oeYFBcqAS/9v93zaxzkvNKFuA6xHBOpXi1ivl05DinY=;
-	b=FIeNqYgXNoXyw1ueNssFcgx76kVCUPnUbd7Ln0Ajg7+LA1JTOlP1F3K3F4r9jOw9
-	D/5+t/qaXDUhhwSVQwHlm2ccGLeOXlv7nvP1NGsfDDs1VvphmUUEXe1DRkUE5bnZNl7
-	OebLU2/AVvoW/ZqXR1vfNMVfusDSt9AOMmkRu4nk=
-Content-Type: multipart/mixed; boundary="===============4898019119185648779=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797661075;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=rkmbeaT4cvOzaZVMIBCGCWKsoYjGxIZkZFfGktjqP+w=;
+	b=tq9IU62c4ULxIyZmJ6IXUUtutA2/Jr+0a5lSwQM0Kpq9vbahovd5Wkx9YehMe3o1
+	prbcn5g+8IJaveL3dbMRkizW0F+PFZaLsN3XFyREaf5/g6mdlzeZ2Geq7AnzMiPlhQg
+	yl1Kath5i50AZedTQb5oqPoSuUk59yHtZkwCFBaY=
+Content-Type: multipart/mixed; boundary="===============0641955204751182692=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] cmake,cmake-native: upgrading to 4.5.2 SUCCEEDED
-Message-ID: <010101a28cf31bfc-53844249-b835-4575-a988-d2bafa8db7a0-000000@us-west-2.amazonses.com>
-Date: Sat, 19 Dec 2026 06:17:52 +0000
+To: Thejas Raj <thejas.raj@windriver.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] tcl8: upgrading to 8.6.19 FAILED
+Message-ID: <010101a28cf32643-bf42c013-7451-46ee-abdd-763e4976521e-000000@us-west-2.amazonses.com>
+Date: Sat, 19 Dec 2026 06:17:55 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
 X-SES-Outgoing: 2026.12.19-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 06:18:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253356
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253357
 
---===============4898019119185648779==
+--===============0641955204751182692==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,810 +43,258 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *cmake,cmake-native* to *4.5.2* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *tcl8* to *8.6.19* has Failed (devtool error).
 
-Next steps:
-    - apply the patch: git am 0001-cmake-cmake-native-upgrade-4.5.1-4.5.2.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
+Detailed error information:
 
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
+Running 'devtool upgrade' for recipe tcl8 failed.
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the x86_64 sysroot...done.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-d8571fa6a4e917571a67fc6da4bdb7f9843073a8"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:d8571fa6a4e917571a67fc6da4bdb7f9843073a8"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 10 Local 10 Mirrors 0 Missed 0 Current 20 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 965 .bb files complete (0 cached, 965 parsed). 2019 targets, 42 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-d8571fa6a4e917571a67fc6da4bdb7f9843073a8"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:d8571fa6a4e917571a67fc6da4bdb7f9843073a8"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:  34% |############                        | ETA:  0:00:00
+Adding changed files:  68% |########################            | ETA:  0:00:00
+Adding changed files: 100% |####################################| Time: 0:00:00
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Fetching https://downloads.sourceforge.net/tcl/tcl-core8.6.19-src.tar.gz...
+INFO: Rebasing devtool onto dc63fb4f08e4b34c78d871fef2c53db4bf2e0ac4
+WARNING: Command 'git rebase dc63fb4f08e4b34c78d871fef2c53db4bf2e0ac4' failed:
+Auto-merging unix/Makefile.in
+CONFLICT (content): Merge conflict in unix/Makefile.in
+Auto-merging unix/tcl.m4
+
+You will need to resolve conflicts in order to complete the upgrade.
+INFO: Upgraded source extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/tcl8
+INFO: New recipe is /srv/pokybuild/yocto-worker/auh/build/build/workspace/recipes/tcl8/tcl8_8.6.19.bb
+INFO: Changelog extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/tcl8.txt
+INFO: Changelog metadata written to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/tcl8.json
+
+
 
 Please review the attached files for further information and build/update failures.
 Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
 Regards,
 The Upgrade Helper
-
--- >8 --
-From 21e2262ee1e725ba13930d8b48189f601e91204a Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Sat, 19 Dec 2026 05:35:17 +0000
-Subject: [PATCH] cmake,cmake-native: upgrade 4.5.1 -> 4.5.2
-
----
- .../cmake/{cmake-native_4.5.1.bb => cmake-native_4.5.2.bb}      | 0
- meta/recipes-devtools/cmake/cmake.inc                           | 2 +-
- meta/recipes-devtools/cmake/{cmake_4.5.1.bb => cmake_4.5.2.bb}  | 0
- 3 files changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/cmake/{cmake-native_4.5.1.bb => cmake-native_4.5.2.bb} (100%)
- rename meta/recipes-devtools/cmake/{cmake_4.5.1.bb => cmake_4.5.2.bb} (100%)
-
-diff --git a/meta/recipes-devtools/cmake/cmake-native_4.5.1.bb b/meta/recipes-devtools/cmake/cmake-native_4.5.2.bb
-similarity index 100%
-rename from meta/recipes-devtools/cmake/cmake-native_4.5.1.bb
-rename to meta/recipes-devtools/cmake/cmake-native_4.5.2.bb
-diff --git a/meta/recipes-devtools/cmake/cmake.inc b/meta/recipes-devtools/cmake/cmake.inc
-index c7e3172098..b5dae4bf97 100644
---- a/meta/recipes-devtools/cmake/cmake.inc
-+++ b/meta/recipes-devtools/cmake/cmake.inc
-@@ -19,7 +19,7 @@ CMAKE_MAJOR_VERSION = "${@'.'.join(d.getVar('PV').split('.')[0:2])}"
- SRC_URI = "https://cmake.org/files/v${CMAKE_MAJOR_VERSION}/cmake-${PV}.tar.gz \
-            "
- 
--SRC_URI[sha256sum] = "a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e"
-+SRC_URI[sha256sum] = "643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7"
- 
- UPSTREAM_CHECK_REGEX = "cmake-(?P<pver>\d+(\.\d+)+)\.tar"
- 
-diff --git a/meta/recipes-devtools/cmake/cmake_4.5.1.bb b/meta/recipes-devtools/cmake/cmake_4.5.2.bb
-similarity index 100%
-rename from meta/recipes-devtools/cmake/cmake_4.5.1.bb
-rename to meta/recipes-devtools/cmake/cmake_4.5.2.bb
--- 
-2.47.1
-
-
---===============4898019119185648779==
+--===============0641955204751182692==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
-
-packages/x86-64-v3-poky-linux/cmake/cmake-bash-completion: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake/cmake-bash-completion: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake/cmake-dbg: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake/cmake-dbg: PKGSIZE changed from 1472485808 to 1472379448 (-0%)
-packages/x86-64-v3-poky-linux/cmake/cmake-dbg: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake/cmake-dev: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake/cmake-dev: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake/cmake-doc: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake/cmake-doc: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake/cmake-locale: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake/cmake-locale: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake/cmake-src: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake/cmake-src: FILELIST: directory renamed /usr/src/debug/cmake/4.5.1/Utilities/cmrapidhash -> /usr/src/debug/cmake/4.5.2/Utilities/cmrapidhash, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/cmllpkgc -> /usr/src/debug/cmake/4.5.2/Utilities/cmllpkgc, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/std/cm -> /usr/src/debug/cmake/4.5.2/Utilities/std/cm, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/std/cm/bits -> /usr/src/debug/cmake/4.5.2/Utilities/std/cm/bits, directory renamed /usr/src/debug/cmake/4.5.1/Source/CTest -> /usr/src/debug/cmake/4.5.2/Source/CTest, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/cmlibrhash/librhash -> /usr/src/debug/cmake/4.5.2/Utilities/cmlibrhash/librhash, directory renamed /usr/src/debug/cmake/4.5.1/Source -> /usr/src/debug/cmake/4.5.2/Source, directory renamed /usr/src/debug/cmake/4.5.1/Source/cmsys -> /usr/src/debug/cmake/4.5.2/Source/cmsys, directory renamed /usr/src/debug/cmake/4.5.1/So
- urce/kwsys -> /usr/src/debug/cmake/4.5.2/Source/kwsys, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/cmelf -> /usr/src/debug/cmake/4.5.2/Utilities/cmelf, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/cmlibarchive/libarchive -> /usr/src/debug/cmake/4.5.2/Utilities/cmlibarchive/libarchive, directory renamed /usr/src/debug/cmake/4.5.1/Source/CPack/IFW -> /usr/src/debug/cmake/4.5.2/Source/CPack/IFW, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/cmjsoncpp/src/lib_json -> /usr/src/debug/cmake/4.5.2/Utilities/cmjsoncpp/src/lib_json, directory renamed /usr/src/debug/cmake/4.5.1/Source/CPack -> /usr/src/debug/cmake/4.5.2/Source/CPack, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/cmjsoncpp/include/json -> /usr/src/debug/cmake/4.5.2/Utilities/cmjsoncpp/include/json, directory renamed /usr/src/debug/cmake/4.5.1/Utilities/std/cmext -> /usr/src/debug/cmake/4.5.2/Utilities/std/cmext, directory renamed /usr/src/debug/cmake/4.5.1/Source/LexerParser -> /usr/src/de
- bug/cmake/4.5.2/Source/LexerParser
-packages/x86-64-v3-poky-linux/cmake/cmake-src: PKGSIZE changed from 11593931 to 11595101 (+0%)
-packages/x86-64-v3-poky-linux/cmake/cmake-src: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake/cmake-staticdev: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake/cmake-staticdev: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake/cmake: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake/cmake: PKGSIZE changed from 57111120 to 57110994 (-0%)
-packages/x86-64-v3-poky-linux/cmake/cmake: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake: PV changed from "4.5.1" to "4.5.2"
-packages/x86-64-v3-poky-linux/cmake: PKGV changed from 4.5.1 [default] to 4.5.2 [default]
-packages/x86-64-v3-poky-linux/cmake: SRC_URI changed from "https://cmake.org/files/v4.5/cmake-4.5.1.tar.gz" to "https://cmake.org/files/v4.5/cmake-4.5.2.tar.gz"
-Changes to packages/x86_64-linux/elfutils-native (sysroot):
-  /usr/bin/eu-stackprof was added
-Changes to packages/x86_64-linux/glib-2.0-native (sysroot):
-  /usr/lib/libgio-2.0.so.0 changed symlink target from libgio-2.0.so.0.9000.3 to libgio-2.0.so.0.9000.2
-  /usr/lib/libgirepository-2.0.so.0 changed symlink target from libgirepository-2.0.so.0.9000.3 to libgirepository-2.0.so.0.9000.2
-  /usr/lib/libglib-2.0.so.0 changed symlink target from libglib-2.0.so.0.9000.3 to libglib-2.0.so.0.9000.2
-  /usr/lib/libgmodule-2.0.so.0 changed symlink target from libgmodule-2.0.so.0.9000.3 to libgmodule-2.0.so.0.9000.2
-  /usr/lib/libgobject-2.0.so.0 changed symlink target from libgobject-2.0.so.0.9000.3 to libgobject-2.0.so.0.9000.2
-  /usr/lib/libgthread-2.0.so.0 changed symlink target from libgthread-2.0.so.0.9000.3 to libgthread-2.0.so.0.9000.2
-  /usr/lib/libgio-2.0.so.0.9000.3 moved to /usr/lib/libgio-2.0.so.0.9000.2
-  /usr/lib/libgirepository-2.0.so.0.9000.3 moved to /usr/lib/libgirepository-2.0.so.0.9000.2
-  /usr/lib/libglib-2.0.so.0.9000.3 moved to /usr/lib/libglib-2.0.so.0.9000.2
-  /usr/lib/libgmodule-2.0.so.0.9000.3 moved to /usr/lib/libgmodule-2.0.so.0.9000.2
-  /usr/lib/libgobject-2.0.so.0.9000.3 moved to /usr/lib/libgobject-2.0.so.0.9000.2
-  /usr/lib/libgthread-2.0.so.0.9000.3 moved to /usr/lib/libgthread-2.0.so.0.9000.2
-
---===============4898019119185648779==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-Changes to packages/x86_64-linux/elfutils-native (sysroot):
-  /usr/bin/eu-stackprof was added
-Changes to packages/x86_64-linux/glib-2.0-native (sysroot):
-  /usr/lib/libgio-2.0.so.0 changed symlink target from libgio-2.0.so.0.9000.3 to libgio-2.0.so.0.9000.2
-  /usr/lib/libgirepository-2.0.so.0 changed symlink target from libgirepository-2.0.so.0.9000.3 to libgirepository-2.0.so.0.9000.2
-  /usr/lib/libglib-2.0.so.0 changed symlink target from libglib-2.0.so.0.9000.3 to libglib-2.0.so.0.9000.2
-  /usr/lib/libgmodule-2.0.so.0 changed symlink target from libgmodule-2.0.so.0.9000.3 to libgmodule-2.0.so.0.9000.2
-  /usr/lib/libgobject-2.0.so.0 changed symlink target from libgobject-2.0.so.0.9000.3 to libgobject-2.0.so.0.9000.2
-  /usr/lib/libgthread-2.0.so.0 changed symlink target from libgthread-2.0.so.0.9000.3 to libgthread-2.0.so.0.9000.2
-  /usr/lib/libgio-2.0.so.0.9000.3 moved to /usr/lib/libgio-2.0.so.0.9000.2
-  /usr/lib/libgirepository-2.0.so.0.9000.3 moved to /usr/lib/libgirepository-2.0.so.0.9000.2
-  /usr/lib/libglib-2.0.so.0.9000.3 moved to /usr/lib/libglib-2.0.so.0.9000.2
-  /usr/lib/libgmodule-2.0.so.0.9000.3 moved to /usr/lib/libgmodule-2.0.so.0.9000.2
-  /usr/lib/libgobject-2.0.so.0.9000.3 moved to /usr/lib/libgobject-2.0.so.0.9000.2
-  /usr/lib/libgthread-2.0.so.0.9000.3 moved to /usr/lib/libgthread-2.0.so.0.9000.2
-
---===============4898019119185648779==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-cmake-cmake-native-upgrade-4.5.1-4.5.2.patch"
-
-RnJvbSAyMWUyMjYyZWUxZTcyNWJhMTM5MzBkOGI0ODE4OWY2MDFlOTEyMDRhIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFNhdCwgMTkgRGVjIDIwMjYgMDU6MzU6MTcgKzAwMDAKU3ViamVjdDogW1BBVENIXSBj
-bWFrZSxjbWFrZS1uYXRpdmU6IHVwZ3JhZGUgNC41LjEgLT4gNC41LjIKCi0tLQogLi4uL2NtYWtl
-L3tjbWFrZS1uYXRpdmVfNC41LjEuYmIgPT4gY21ha2UtbmF0aXZlXzQuNS4yLmJifSAgICAgIHwg
-MAogbWV0YS9yZWNpcGVzLWRldnRvb2xzL2NtYWtlL2NtYWtlLmluYyAgICAgICAgICAgICAgICAg
-ICAgICAgICAgIHwgMiArLQogbWV0YS9yZWNpcGVzLWRldnRvb2xzL2NtYWtlL3tjbWFrZV80LjUu
-MS5iYiA9PiBjbWFrZV80LjUuMi5iYn0gIHwgMAogMyBmaWxlcyBjaGFuZ2VkLCAxIGluc2VydGlv
-bigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9jbWFrZS97
-Y21ha2UtbmF0aXZlXzQuNS4xLmJiID0+IGNtYWtlLW5hdGl2ZV80LjUuMi5iYn0gKDEwMCUpCiBy
-ZW5hbWUgbWV0YS9yZWNpcGVzLWRldnRvb2xzL2NtYWtlL3tjbWFrZV80LjUuMS5iYiA9PiBjbWFr
-ZV80LjUuMi5iYn0gKDEwMCUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2Nt
-YWtlL2NtYWtlLW5hdGl2ZV80LjUuMS5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9jbWFrZS9j
-bWFrZS1uYXRpdmVfNC41LjIuYmIKc2ltaWxhcml0eSBpbmRleCAxMDAlCnJlbmFtZSBmcm9tIG1l
-dGEvcmVjaXBlcy1kZXZ0b29scy9jbWFrZS9jbWFrZS1uYXRpdmVfNC41LjEuYmIKcmVuYW1lIHRv
-IG1ldGEvcmVjaXBlcy1kZXZ0b29scy9jbWFrZS9jbWFrZS1uYXRpdmVfNC41LjIuYmIKZGlmZiAt
-LWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9jbWFrZS9jbWFrZS5pbmMgYi9tZXRhL3JlY2lw
-ZXMtZGV2dG9vbHMvY21ha2UvY21ha2UuaW5jCmluZGV4IGM3ZTMxNzIwOTguLmI1ZGFlNGJmOTcg
-MTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9jbWFrZS9jbWFrZS5pbmMKKysrIGIv
-bWV0YS9yZWNpcGVzLWRldnRvb2xzL2NtYWtlL2NtYWtlLmluYwpAQCAtMTksNyArMTksNyBAQCBD
-TUFLRV9NQUpPUl9WRVJTSU9OID0gIiR7QCcuJy5qb2luKGQuZ2V0VmFyKCdQVicpLnNwbGl0KCcu
-JylbMDoyXSl9IgogU1JDX1VSSSA9ICJodHRwczovL2NtYWtlLm9yZy9maWxlcy92JHtDTUFLRV9N
-QUpPUl9WRVJTSU9OfS9jbWFrZS0ke1BWfS50YXIuZ3ogXAogICAgICAgICAgICAiCiAKLVNSQ19V
-Uklbc2hhMjU2c3VtXSA9ICJhNzliZjMzY2JlMDU2ODZmZGY3OWMyYmJiY2ZlNWU4ZTYyYWQxNmQz
-ZDU0MGZhNzM3Y2JlZGZlZWQ0MWZiNjllIgorU1JDX1VSSVtzaGEyNTZzdW1dID0gIjY0M2QzMGQx
-ZTkzOWVhZjgyN2E5YThjNGYxZWMzZmY2N2MyZjZkZjlmOGI5MGRjNTIzZjJjMzdlYjU0NWEyYTci
-CiAKIFVQU1RSRUFNX0NIRUNLX1JFR0VYID0gImNtYWtlLSg/UDxwdmVyPlxkKyhcLlxkKykrKVwu
-dGFyIgogCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvY21ha2UvY21ha2VfNC41
-LjEuYmIgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvY21ha2UvY21ha2VfNC41LjIuYmIKc2ltaWxh
-cml0eSBpbmRleCAxMDAlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9jbWFrZS9j
-bWFrZV80LjUuMS5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL2NtYWtlL2NtYWtl
-XzQuNS4yLmJiCi0tIAoyLjQ3LjEKCg==
+Content-Disposition: attachment; filename="tcl8-changelog.txt"
 
---===============4898019119185648779==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="cmake-native-changelog.txt"
+=> tcltest 2.5.11
+2026-06-30 format honours LC_NUMERIC for %f/%g (nijtmans)
+2026-06-30 Crash in Tcl_UtfToUpper/Lower/Title (nijtmans)
 
-CMake 4.2 Release Notes
-***********************
+2026-07-13 Warning: argument 1 of 'Tcl_SetPanicProc' might be a candiate
+for a format attribute (nijtmans)
 
-.. only:: html
-  .. contents::
-Changes made since CMake 4.1 include the following.
+2026-08-28 Missing libtcl?.?.dll.a in Cygwin (nijtmans)
+2026-09-11 (new) Unicode version 18 (nijtmans)
 
-New Features
-============
+2026-09-21 platform::identify broken on Red Hat Linux (nijtmans)
+=> platform 1.1.2
 
-File-Based API
---------------
+2026-10-01 (bug) Protect mcpackagelocale against invalid locale
+(nijtmans,sebres)
+=> msgcat 1.6.2
 
-Generators
-----------
+2026-10-02 tzdata updated to Olson's tzdata2026e (nijtmans)
+2026-10-11 regexp sometimes allows an invalid backref to be matched (lane)
+2026-10-11 regexp -all did not try to match at the end of the string (storchaka)
 
-Platforms
----------
+2026-10-13 regexp/regsub -all restarted matching on the substring after the
+previous match (storchaka)
 
-Command-Line
-------------
+2026-10-13 with REG_BOSONLY only the first alternative was anchored at the
+beginning of the string (lane)
 
-Commands
---------
+2026-10-13 lsearch -regexp released the pattern when matching failed (storchaka)
 
-Variables
----------
+2026-10-13 restore the blocking mode when [socket -async] connects at once
+(storchaka)
 
-Properties
-----------
+2026-10-13 writing a file beyond the file size limit (ulimit -f) killed the
+process with SIGXFSZ (storchaka)
 
-Modules
--------
+2026-10-16 tailcall panicked in a command called directly by its objProc
+(storchaka)
 
-Generator Expressions
----------------------
+2026-10-16  on Windows a joinable thread which exits before it is joined leaked
+(storchaka)
 
-CPack
------
+2026-10-17 he locale: BCE and CE era names were swapped (storchaka)
 
-Deprecated and Removed Features
-===============================
+2026-10-17 a second yieldto after one failed with "C stack busy" panicked
+(storchaka)
 
-Other Changes
-=============
+2026-10-18 on Unix, Tcl_JoinThread() should not call pthread_join() for detached
+threads (storchaka)
 
-Updates
-=======
+2026-10-19 http.test: use a port just released by the OS (storchaka)
+2026-10-19 zlib-8.3 and zlib-9.3 connected to localhost (storchaka)
+2026-10-19 clock scan put the half-hour time zones 30 minutes off (storchaka)
 
-Changes made since CMake 4.2.0 include the following.
+2026-10-20 safe interp got the parent's -errorinfo and -errorstack through a
+failing alias (storchaka)
 
-4.2.1
------
+2026-10-20 Windows: make distclean left tcl.pc behind (storchaka)
 
-4.2.2
------
+2026-10-20 Windows: native MSYS2/Cygwin builds no longer need an installed tclsh
+(storchaka)
 
-4.2.3, 4.2.4, 4.2.5, 4.2.6, 4.2.7, 4.2.8, 4.2.9
------------------------------------------------
+2026-10-20 buildall.vc.bat: install looked for missing static dde/registry
+libraries (storchaka)
 
-CMake 4.3 Release Notes
-***********************
+2026-10-21 viewport meta tag in the generated HTML pages for mobile browsers
+(storchaka)
 
-.. only:: html
-  .. contents::
-Changes made since CMake 4.2 include the following.
+2026-10-23 Windows (msvcrt): format printed infinities as "1.#INF", or as a
+wrong number like "1" for %.0f (storchaka)
 
-New Features
-============
+2026-10-26 tcl_startOfPreviousWord ignores the last character when start is the
+string length (storchaka)
 
-Common Package Specification
-----------------------------
+2026-10-27 Don't assume that Windows has no usable zlib (storchaka)
 
-.. |CPS| replace:: Common Package Specification
+2026-10-27 Make packages work in an out-of-tree build with "configure
+--srcdir=..." (storchaka)
 
-Instrumentation
----------------
+2026-10-27 no longer replace "::" in manual page with "_" on installation
+(storchaka)
 
-Presets
--------
+2026-10-27 dlerror() is not thread safe (storchaka)
+2026-10-29 msgcat did not check the locales (storchaka)
+2026-10-29 compiler warnings in UCRT environment (nijtmans)
+2026-10-29 error deleting: file already exists on Vista (storchaka)
+2026-10-30 Unsetting env vars in slave interps (storchaka)
+2026-11-01 tzdata updated to Olson's tzdata2026f (nijtmans)
+2026-11-02 'clock -timezone' escapes safe interp (storchaka)
+2026-11-10 Update to zlib 1.4.0 (nijtmans)
+2026-11-11 Segault upon sequence of execution traces (storchaka)
+2026-11-11 file cmd fails to copy to VFAT (storchaka)
 
-File-Based API
---------------
+2026-11-14 MS-Win: fix exec+wish call of batch files with spaces in path or
+arguments (storchaka,oehlmann)
 
-Platforms
----------
+2026-11-16 infinite recursion during 'file exists' if working directory has been
+removed (storchaka)
 
-Command-Line
-------------
+2026-11-17 under Tk, runAllTests exited with status 0 before reporting errors
+(storchaka)
 
-Commands
---------
+2026-11-18 the regexp engine could overflow the C stack on deeply nested REs
+(storchaka)
 
-Variables
----------
+2026-11-18 incorrect argument handling by [regexp] when compiled (storchaka)
 
-Properties
-----------
+2026-11-18 compiled code calling an imported command kept the old compiled form
+(storchaka)
 
-Modules
--------
+2026-11-19 Possible overread in Tcl_ZlibInflate() (nijtmans)
+2026-11-21 time limit timer callback could re-run (storchaka)
+2026-11-21 writes accepted after non-blocking chan close write (storchaka)
 
-Generator Expressions
----------------------
+2026-11-21 gets with -translation auto merged lines after a "\r" at the end of a
+read (storchaka)
 
-CTest
------
+2026-11-22 Windows: "open" failed with an empty error message after dup2()
+(storchaka)
 
-CPack
------
+2026-11-23 Tcl_FSChdir crash on macos/macports after seteuid (nadkarni)
 
-Deprecated and Removed Features
-===============================
+2026-11-24 Free-form clock scan silently wraps numbers that do not fit into an
+int (storchaka)
 
-Other Changes
-=============
+2026-11-24 Crash on invalid Unicode code points (nadkarni)
+2026-11-25 Crash on use-after-free in Windows socket thread (nadkarni)
+2026-11-25 file ensemble bugs for vfs (nadkarni)
+2026-11-26 AfterDelay overflow (storchaka)
+2026-12-01 execing command that starts with 2 fails (storchaka)
+2026-12-01 arguments to TclCreatePipeline cannot start with '|' (storchaka)
 
-Updates
-=======
+2026-12-01 Call mkdir(path, 0777) and let the kernel apply the umask or ACL
+(storchaka)
 
-Changes made since CMake 4.3.0 include the following.
+2026-12-02 exec hangs, iff stdin & stdout both were previously closed
+(storchaka)
 
-4.3.1, 4.3.2
-------------
+2026-12-08 use after free in a compiled [array set] (storchaka)
+2026-12-10 unexpected 'result' in trace execution leave (storchaka)
+2026-12-10 Transchan loses input data when written to (storchaka)
+2026-12-10 Tcl_GetInterpPath() and Tcl_GetParent() used freed memory (storchaka)
+2026-12-10 delete and copy fail in linux when path contains ".." (storchaka)
 
-4.3.3
------
+2026-12-11 an error in an execution trace lost the frame of the traced command
+(storchaka)
 
-4.3.4
------
+2026-12-11 compiled [self n] should be ambiguous (storchaka)
+2026-12-15 tcltest => 2.6.2 (nijtmans)
+2026-12-15 glob matching can take exponential time (storchaka)
+2026-12-15 "string match" read past the end of a byte array pattern (storchaka)
+2026-12-15 upvar memory leak (storchaka)
 
-4.3.5, 4.3.6, 4.3.7
--------------------
+2026-12-16 after an execution trace callback deletion, commands were no longer
+compiled inline (storchaka)
 
-CMake 4.4 Release Notes
-***********************
+2026-12-18 Deadlock during fork in TclpAlloc (storchaka)
+- Released 8.6.19, Dec 18, 2026 - details at https://core.tcl-lang.org/tcl/ -
 
-.. only:: html
-  .. contents::
-Changes made since CMake 4.3 include the following.
-
-New Features
-============
-
-Diagnostics
------------
-
-Presets
--------
-
-File-Based API
---------------
-
-Instrumentation
----------------
-
-Generators
-----------
-
-Languages
----------
-
-Compilers
----------
-
-  The ``ASM_POASM`` language was added to support the Pelles Macro Assembler.
-
-Command-Line
-------------
-
-Commands
---------
-
-File Sets
----------
-
-Variables
----------
-
-Environment Variables
----------------------
-
-Properties
-----------
-
-Modules
--------
-
-Generator Expressions
----------------------
-
-Swift
------
-
-CTest
------
-
-  The :variable:`CTEST_CONFIGURE_PRESET`, :variable:`CTEST_BUILD_PRESET`,
-  :variable:`CTEST_TEST_PRESET`, :variable:`CTEST_PRESET`, and
-  :variable:`CTEST_PRESETS_FILE` variables may be used to specify preset
-  arguments to the above commands in a :ref:`Dashboard Client` script or
-  on the :program:`ctest` command line via the
-  :ctest-dashboard-option:`-D` option.
-
-CPack
------
-
-Deprecated and Removed Features
-===============================
-
-Other Changes
-=============
-
-Updates
-=======
-
-Changes made since CMake 4.4.0 include the following.
-
-4.4.1
------
-
-4.4.2
------
-
-4.4.3
------
-
-4.4.4, 4.4.5, 4.4.6
--------------------
-
-CMake 4.5 Release Notes
-***********************
-
-.. only:: html
-  .. contents::
-Changes made since CMake 4.4 include the following.
-
-New Features
-============
-
-Diagnostics
------------
-
-Presets
--------
-
-File-Based API
---------------
-
-Instrumentation
----------------
-
-Generators
-----------
-
-Languages
----------
-
-Compilers
----------
-
-Command-Line
-------------
-
-Commands
---------
-
-File Sets
----------
-
-Variables
----------
-
-Environment Variables
----------------------
-
-Properties
-----------
-
-Modules
--------
-
-Generator Expressions
----------------------
-
-Autogen
--------
-
-CTest
------
-
-CPack
------
-
-Deprecated and Removed Features
-===============================
-
-Other Changes
-=============
-
-.. |CPS| replace:: Common Package Specification
-
-Updates
-=======
-
-Changes made since CMake 4.5.0 include the following.
-
-4.5.1
------
-
-4.5.2
------
-
---===============4898019119185648779==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="cmake-changelog.txt"
-
-CMake 4.2 Release Notes
-***********************
-
-.. only:: html
-  .. contents::
-Changes made since CMake 4.1 include the following.
-
-New Features
-============
-
-File-Based API
---------------
-
-Generators
-----------
-
-Platforms
----------
-
-Command-Line
-------------
-
-Commands
---------
-
-Variables
----------
-
-Properties
-----------
-
-Modules
--------
-
-Generator Expressions
----------------------
-
-CPack
------
-
-Deprecated and Removed Features
-===============================
-
-Other Changes
-=============
-
-Updates
-=======
-
-Changes made since CMake 4.2.0 include the following.
-
-4.2.1
------
-
-4.2.2
------
-
-4.2.3, 4.2.4, 4.2.5, 4.2.6, 4.2.7, 4.2.8, 4.2.9
------------------------------------------------
-
-CMake 4.3 Release Notes
-***********************
-
-.. only:: html
-  .. contents::
-Changes made since CMake 4.2 include the following.
-
-New Features
-============
-
-Common Package Specification
-----------------------------
-
-.. |CPS| replace:: Common Package Specification
-
-Instrumentation
----------------
-
-Presets
--------
-
-File-Based API
---------------
-
-Platforms
----------
-
-Command-Line
-------------
-
-Commands
---------
-
-Variables
----------
-
-Properties
-----------
-
-Modules
--------
-
-Generator Expressions
----------------------
-
-CTest
------
-
-CPack
------
-
-Deprecated and Removed Features
-===============================
-
-Other Changes
-=============
-
-Updates
-=======
-
-Changes made since CMake 4.3.0 include the following.
-
-4.3.1, 4.3.2
-------------
-
-4.3.3
------
-
-4.3.4
------
-
-4.3.5, 4.3.6, 4.3.7
--------------------
-
-CMake 4.4 Release Notes
-***********************
-
-.. only:: html
-  .. contents::
-Changes made since CMake 4.3 include the following.
-
-New Features
-============
-
-Diagnostics
------------
-
-Presets
--------
-
-File-Based API
---------------
-
-Instrumentation
----------------
-
-Generators
-----------
-
-Languages
----------
-
-Compilers
----------
-
-  The ``ASM_POASM`` language was added to support the Pelles Macro Assembler.
-
-Command-Line
-------------
-
-Commands
---------
-
-File Sets
----------
-
-Variables
----------
-
-Environment Variables
----------------------
-
-Properties
-----------
-
-Modules
--------
-
-Generator Expressions
----------------------
-
-Swift
------
-
-CTest
------
-
-  The :variable:`CTEST_CONFIGURE_PRESET`, :variable:`CTEST_BUILD_PRESET`,
-  :variable:`CTEST_TEST_PRESET`, :variable:`CTEST_PRESET`, and
-  :variable:`CTEST_PRESETS_FILE` variables may be used to specify preset
-  arguments to the above commands in a :ref:`Dashboard Client` script or
-  on the :program:`ctest` command line via the
-  :ctest-dashboard-option:`-D` option.
-
-CPack
------
-
-Deprecated and Removed Features
-===============================
-
-Other Changes
-=============
-
-Updates
-=======
-
-Changes made since CMake 4.4.0 include the following.
-
-4.4.1
------
-
-4.4.2
------
-
-4.4.3
------
-
-4.4.4, 4.4.5, 4.4.6
--------------------
-
-CMake 4.5 Release Notes
-***********************
-
-.. only:: html
-  .. contents::
-Changes made since CMake 4.4 include the following.
-
-New Features
-============
-
-Diagnostics
------------
-
-Presets
--------
-
-File-Based API
---------------
-
-Instrumentation
----------------
-
-Generators
-----------
-
-Languages
----------
-
-Compilers
----------
-
-Command-Line
-------------
-
-Commands
---------
-
-File Sets
----------
-
-Variables
----------
-
-Environment Variables
----------------------
-
-Properties
-----------
-
-Modules
--------
-
-Generator Expressions
----------------------
-
-Autogen
--------
-
-CTest
------
-
-CPack
------
-
-Deprecated and Removed Features
-===============================
-
-Other Changes
-=============
-
-.. |CPS| replace:: Common Package Specification
-
-Updates
-=======
-
-Changes made since CMake 4.5.0 include the following.
-
-4.5.1
------
-
-4.5.2
------
-
---===============4898019119185648779==--
+--===============0641955204751182692==--
