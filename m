@@ -1,49 +1,50 @@
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8823.1797647090739747680
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8824.1797647091233180717
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 18:24:50 -0800
+ Fri, 18 Dec 2026 18:24:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=XOwVNyzM;
- spf=pass (domain: gmail.com, ip: 209.85.219.43, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92134c4592dso24973066d6.0
-        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 18:24:50 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ZhVXrygF;
+ spf=pass (domain: gmail.com, ip: 209.85.160.173, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55eb0cae896so23725251cf.3
+        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 18:24:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797647090; x=1798251890; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q0szlDaRBCl6tizJxp9oL3eTApaU1zv2LzsHiGsSQcE=;
-        b=XOwVNyzM/i6fR4ouV07IjS9IgC/Qpe69LjoEjWmdvbZzl258rLgJKdgfF41KvBoUlY
-         I2cgpHo5LE1UWKAtJvgskWhrWV3NpG8y/QbicsQikH7RQF4qxkIIUYzAVudgcYW9qifh
-         PDpy+XRQK/6dtoFj3Er61uosdGu0hen+nYuhjZMdDHxaEnrRxHWSX/L/NVtwCXABZwjq
-         BGP3GSH24o8iZ4UybipoA+Ve/lDBdejIa8J4pDkqvCE4spTW2i6ArFOVqJMa5l4bUBZb
-         sAXg7AEfCiWcMhTpeJLwZSDfYmk3mBpi7KjFbHGQI2f7dnTgz3sAybzR6Lup47Gm+wu+
-         R4yA==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gEw3AFDN00iOmf+uzKOvG5Qr/IjsUqj3pVS+FP/DwmQ=;
+        b=ZhVXrygFld83Sh9msDMDAqpoh++lC2bQoctgTQX4zhzAve1vhae3tzmqKe3EZa+TFX
+         CZI7eeL/ze20NudZfwJS56trGloedwIIIBDkA4XcS3fsoGG25UWy1Zuh+HVSpzw/0cat
+         BPDW7vz7AXcrWY82e2eDTMJc40Z+F4z2AWDVEovV0MrPZYfGSonilleFJsHSN+W6hhRm
+         +hHKFcoZXMRghqHXREiRMVLvwHL4k0cM+srBdX8mUA8OaqlNSictbCACKaMdkwcVwA0/
+         FC1RZ3oBSrlvvY0nkorz3pmvbxlouzs7EYQUYcIDaQT/m0WXFGM3Mj56tsyD7iit2rMs
+         thFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797647090; x=1798251890;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=q0szlDaRBCl6tizJxp9oL3eTApaU1zv2LzsHiGsSQcE=;
-        b=CTbPeUts8405kFgYh2Fqa/KH0WUW1lZeQb5d/NVGXDUs5bt9sXOWFignDBTmr3GNnK
-         mkcjwCtbPabqD9aCcIU8KW2vG5olA7LdJr3v6yRtCUNW4BGWxuzlqe/hvFLxBK1Cb8GV
-         mW88Ys2bpwABzvutueCi+fKeczza+dxn6/m4hUmu8d4Hdt1xeaj4eoZyAJ06/o2Bj2pB
-         2D2+kK1f3S+ebttbhKDMKxABStVhJhzUokxBCtTR7PHOBEHAWcrS5pNJ12TnsBlb/z9V
-         8s6O2iNc4oW737lmN+JpoIINrXqVc6yKPpRQlNS8KbhEnKJlrnN+/OBCCjMeYoL4d3C+
-         2Otw==
-X-Gm-Message-State: AB4q+uGWZLIpQagotZ+x3iTlZC5gSKvCBSI2gSN7/SyClndb5M+r1UcB
-	8UE6lkJ1EZ/hMynl6QzYzyBb2fphRP+U8GUbjh0t2P95Jhdbwl87hrv+8id+ijw7
-X-Gm-Gg: AZFdTZdZfrPg+G+6dVRRXsSo/9j8VACXEH2S0WpgtsweU7BkikB8hDq1SCLLulEO7xr
-	nHJWGd+7svx+sCHgvb/6W1pvS1Mx+zo084hgl4fH1Tu+umrYKSZKWv/ProkrMDeX/EaBLiqyqW0
-	oQLCF5CvRq3UGW8WaBBZ4kDkCuBvOtNIx7eHXwkO9gjModpHjHPpMmWE6k40I3GvHOnQWTa1+MY
-	nJPzfhRl3mS0wf8Xne2sfW7bqWx7GHd8UZKpH3hu3y0j3pLoYdzO4mM19coWAreJyckYO29EWir
-	0ekF/VnRxNc45XO2RxkRy6St1tE8rr6s7+7JUGmE+fxi3E1JJ7oo+KpJyU0gdWM/JuHK2ZywV0Q
-	xlEa3KoBb6V6Yy0/w1yru09hIOqPhyrdT4zok0Id3dV0BZ+ywsRPcW60G8A1WUqypooHSdVxH3A
-	J77/dQ7inBF+8VjPu84r2R/k/GDcB6BNWmpT2mQvxA1lZm7EA2QVc9QVVSR7VQuBuqN5WVkuoBa
-	HWPaqHzLzrGgiIFTrTrbCSEfCRCyUsnjV8dXs2MKA0ShbbsR6L1xPQWGerqgNzcIJUb+66GXhS3
-	mIgQe0tEMMsgiqXRa+0Olo1hOyxspzdlnK9xoGGMGH8Ei65qZhTyNZOk0Tsr8J8fXnn2EqNKtN5
-	NfGOx/czMiY6brNIxPQ9ZwM0FdYAPAdUuAVwt1xsg7YRceKWplp7Ju/DMOgIOkDGmYP9QiWV9eG
-	Tu24dEA9ZlDcKj04dYR48f5Jj1/8HuC3mpb1v0ZK/hlZYItaNAlliSVuTtO+R9UnrgTA==
-X-Received: by 2002:a05:6214:8627:b0:921:7f60:d54f with SMTP id 6a1803df08f44-9246eb9f4a6mr8297636d6.25.1797647089489;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=gEw3AFDN00iOmf+uzKOvG5Qr/IjsUqj3pVS+FP/DwmQ=;
+        b=PLbyRpENT1dMe8lRxDdAVLB1rQRlb8msFdTB0b4GHz/EwmpjFa7vOeReyRhyM6hLaB
+         JrW3KVtYImEmzGv9QvX2rEn136WNfl2c5mNWgvNYoyEwUX9YsKfIeKzI+SnnQddeB/2g
+         7HHObCUvJEcWOiAmSt/K22gVyK3zxjssXKjndxw4B6oAkCeBkvZa6O6KfQx/+BWhaVjV
+         Z/Vs+3xIymLApMk2aSH8uCy2/Mv+HPUi7C8zLiKR0w+SYHMZ2lSSgWCl6HNuCew749ei
+         nRAd9uyfGGNUZSioAPe/+3OJXJrHvamnHnzhuKdsGOL4IK8cLNSWULNOmA0D81qpDKc3
+         kzZg==
+X-Gm-Message-State: AB4q+uGGdCzlNaI0JB39eVc0UwBuU+gVCpb6h5o7aixjIahjSuh5nfx9
+	5VXacp0iSM81aN29zyrksJe3xbE+q8ju98+n0okLq3OsSjQjikAEFiGEfhjEXrGY
+X-Gm-Gg: AZFdTZcgIHsb71J7eEES/VHiofMcN+gKC49KIUO7DI9UgW076+HR9pi/wnh5YTuOuLg
+	udfBB+Oj2WVbSmZ6kzXrZCXjX2z0sYrULBuflrpknDvxwxkvL5f00ep6bKPG09yksESFC0JxmNy
+	OLznZseF0pswrz69QyQA4DA5ecx5WfXGxMQoGNnJ6G14Svbg5HdchW0E9LvEHFeULaMxYuzS9Mx
+	twLGZLPy8OU1LTfC3lMFeBkvqsNYoQwNg47aVWXWcJpeVus9bItCjHhfvZ5X2s2gBY9c9Jm255H
+	2Wl9Hx1Sq0qV7LDRtk7Jwa1+ofcKU6vJVE8zVf+OAzUae8wx1ujHC9PvEr6B0WVI2m0DouAb3zj
+	tXEiq52rX4Uzohosh37TTMyy/RklgEEJZypIMkWYah0bWdMf/NdDe5azwFwjl/OjP65R0OcFHtK
+	2DOIHjGjTLp1iwFPYBsjLxV0bS7q0DVP4uhoFH9DQWZmovlGBXDs7UwwFcORiE+hyhe4D8w4jig
+	MtyYUl38wWiHJSgeo7Z0io4kCVnFPQnlojIG+neKi1GQYi1NIMx3LQkt1QM37mOytwsyjzr4R9h
+	jlNCvaqOddr17wQjDtGj9/xcvJRJNhoATLjhmBr/Oq+OkVSUr00hD3MCFbQqEfsEsYNvOEl9Xw9
+	Vohv9R/q0daMoOBA3O+D/QDBJzg5K6wVtUPVPqF094SQQjWXD5bj5ByUPz9xHunQ/3Xd8T7GA8u
+	BKyrAB2HAK1bh4TrxNpSkGd5MpqFMpVtGCDqZFUFBF9fKXTo+DjoYD9MvCsfcWlQ5Q
+X-Received: by 2002:a05:622a:2b43:b0:535:b506:11c6 with SMTP id d75a77b69052e-5606a715583mr8578171cf.57.1797647089981;
         Fri, 18 Dec 2026 18:24:49 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from bruce-XPS-8940.localdomain (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
@@ -53,53 +54,83 @@ Received: from bruce-XPS-8940.localdomain (pool-174-112-34-35.cpe.net.cable.roge
         Fri, 18 Dec 2026 18:24:49 -0800 (PST)
 From: bruce.ashfield@gmail.com
 To: openembedded-core@lists.openembedded.org
-Subject: [PATCH 0/4] kernel-yocto: kern-tools error reporting
-Date: Fri, 18 Dec 2026 21:24:41 -0500
-Message-ID: <20261219022445.3045345-1-bruce.ashfield@gmail.com>
+Subject: [PATCH 1/4] kern-tools: bump SRCREV for error reporting and symbol_why fixes
+Date: Fri, 18 Dec 2026 21:24:42 -0500
+Message-ID: <20261219022445.3045345-2-bruce.ashfield@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219022445.3045345-1-bruce.ashfield@gmail.com>
+References: <20261219022445.3045345-1-bruce.ashfield@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 02:24:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253338
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253339
 Content-Type: text/plain; charset="utf-8"
 
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
 
-This series picks up the kern-tools error reporting rework, and
-updates kernel-yocto.bbclass to match it.
+Bumping the kern-tools SRCREV to pick up error reporting fixes across
+the tools. Errors and run-time messages now go to stderr, leaving
+stdout for the results that kernel-yocto.bbclass captures (the scc
+series and config list, the spp BSP lookup, the symbol_why.py audit
+text), and failures exit non-zero where several used to exit 0.
 
-The kern-tools bump moves the tools' errors and run-time messages to
-stderr, leaving stdout for the results the class captures, and makes
-failures exit non-zero where several used to exit 0. symbol_why.py
-now reports errors as a single [ERROR] rather than a traceback, and
-kconf_check (unused since 2020) is removed.
+symbol_why.py is reworked to report errors (a missing fragment, a
+malformed config.queue, a Kconfig parse failure) as a single [ERROR]
+rather than a traceback, and its audit output is now stable from run
+to run. kconf_check, which kernel-yocto.bbclass stopped using in 2020,
+is removed, and the self-test now covers the tools' exit codes and
+output streams.
 
-On the class side:
+The update comprises the following commits:
 
- - do_kernel_configme's scc and merge_config.sh error checks were never
-   reached, since errexit ends the task first. They are now tested
-   directly, so the real error messages (and the merge_config.sh log)
-   are shown again.
+    f014472539e4 kconf_check: remove it
+    7e988221a767 selftest: drop the kconf_check tests
+    7420904ceb0d selftest: cover symbol_why.py's error paths and output streams
+    1db4faa4807c symbol_why: raise errors and report them from one place
+    8fa91bbd2254 symbol_why: move the module-level code into main()
+    bf82e38b9b8e symbol_why: print parent dependencies in a stable order
+    d9bc8fd911bb symbol_why: send verbose diagnostics and progress to stderr
+    afee664a50fd symbol_why: replace bare and catch-all excepts with explicit checks
+    bb5ec1e0ca14 selftest: test the tools' exit codes and output streams
+    de4b1fab803f kconf_check: fail when merge_config.sh or the artifacts directory fails
+    c4c0804c46be kconf_check: send errors and verbose messages to stderr
+    0f9f0f9fef3e kgit-meta: stop when a branch can't be created, renamed or checked out
+    d7aaad2b5014 kgit-meta: send errors to stderr, exit 1 when no meta series is given
+    08a3a1c62459 kgit: fail --meta when the meta directory can't be created
+    f251811470d3 kgit: send error usage and errors to stderr
+    72ffaef7f4e4 kconf.cmd: only print debug messages with -v
+    5b7882bf0efc kconf.cmd: report a missing fragment instead of copying and scanning it
+    a9ba272d426d kconf.cmd: fix as_module fragment handling
+    e86b0869f007 kconf.cmd: drop leftover debug writes to /tmp/debug.txt
+    166440fd965d scc: parse -w and pass it to spp
+    0a60b8a27204 spp: make -w (only warn on missing files) work
+    f250cbd78c61 spp: only resolve a defconfig path once it has been found
+    b666964a1e7c spp: return, rather than exit, when an included file is not found
+    242b52f544f5 spp: send errors and verbose messages to stderr
+    4c90b44e25f6 scc: don't print usage when --configs finds no queue
+    230d5181b227 scc: restore error context when processing a file fails
+    a783f31095ba scc: send errors and run-time messages to stderr
+    0dd6a03b8e10 symbol_why: send errors and warnings to stderr, fix unknown symbol exit
 
- - Since we capture stderr from check_output(), the tools' warnings were
-   dropped when they succeeded. They are now logged with bb.note().
+Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+---
+ meta/recipes-kernel/kern-tools/kern-tools-native_git.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- - A stale comment about kconf_check is updated.
-
-Bruce
-
-Bruce Ashfield (4):
-  kern-tools: bump SRCREV for error reporting and symbol_why fixes
-  kernel-yocto: report scc and merge_config.sh failures in
-    do_kernel_configme
-  kernel-yocto: log kern-tools stderr when the tools succeed
-  kernel-yocto: drop a stale kconf_check reference
-
- meta/classes-recipe/kernel-yocto.bbclass      | 62 ++++++++-----------
- .../kern-tools/kern-tools-native_git.bb       |  2 +-
- 2 files changed, 28 insertions(+), 36 deletions(-)
-
+diff --git a/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb b/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb
+index ce4730fc78..b5a697adbe 100644
+--- a/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb
++++ b/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb
+@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "\
+ 
+ DEPENDS += "git-replacement-native"
+ 
+-SRCREV = "96a8d58bcd260f104c193a81b727818424d7b263"
++SRCREV = "f014472539e4f0499328de5143761414b80da1af"
+ PV = "0.3+git"
+ 
+ inherit native
 -- 
 2.43.0
 
