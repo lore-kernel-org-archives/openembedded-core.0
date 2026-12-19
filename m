@@ -1,62 +1,62 @@
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.19112.1797702969973046824
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.19122.1797702976883657625
  for <openembedded-core@lists.openembedded.org>;
- Sat, 19 Dec 2026 09:56:10 -0800
+ Sat, 19 Dec 2026 09:56:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=SQ5Wunuv;
- spf=pass (domain: smile.fr, ip: 209.85.128.51, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so22495125e9.0
-        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 09:56:09 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=NRNyAc34;
+ spf=pass (domain: smile.fr, ip: 209.85.128.53, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so22495435e9.0
+        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 09:56:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797702968; x=1798307768; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797702975; x=1798307775; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=wgWuvCfFnPqzuG5qIv2ypJw/Jo1Ndh4c6z+VDzPJZqc=;
-        b=SQ5WunuvDztvEsKzNyJTWO1RelmaxaOCGCuTOw0MLCunH8GFgCOivY+gnSv6PAiTxN
-         xsP0DQ4Ku5iqt2fiRQ51VHgOIjU5xiiezriOWvBXpQooe05MPRj3zsX+CvzPecI40z43
-         EiJiAKsNlLEn1Cgbvse8pl6c77rk/aDi46mQxgHapCNqXU6uASaRBorKTPGMpYbD7C3c
-         KdiZyBVn2v5YgxpP9flUtddVakHcy3TiQVZZy21xiCBfPyJ2A3/v1vijWF6QREqPyuNP
-         dwP2nz/SHuUZzWiF88lklG7SG/CM+Yn7jJbAzjEsi++YT2E1ZySfYic01FkYAI6osKHD
-         HsWw==
+        bh=ZvTqGn+7xa74jtMoa52/n1b4IHQ30XrKrHFkBVudVQU=;
+        b=NRNyAc34jk9F41QX6dfdFlL7/1+E6MwZDwmszuoth6Z+om7mf5pXqR48v6VzPbXnzh
+         CNa7ZzIKwOwfEbLRFwyngir/BXBSspbZ1IArqIgPvinu2gzKVumHa3ZCYYQupFHbwyWe
+         C2L+6JSFutaS9zukwwOE9NzlxLcZ9LgLeoSRBKdWdOOAcECjkZYwax5V1zdH7r2PnOeC
+         OeFvqbDl86yEteIWPK27S6QTR4j+zBtxqQM542/TKGy69ndT5tNQb/hqI2L+t/Pag88L
+         tF7vMtyvUaYwLDN4/MLKAlUbrWhX8KTwLHWcNaYl95zTxcyBMo05ri0+CW4KG3HRBQDa
+         4nQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797702968; x=1798307768;
+        d=1e100.net; s=20260707; t=1797702975; x=1798307775;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=wgWuvCfFnPqzuG5qIv2ypJw/Jo1Ndh4c6z+VDzPJZqc=;
-        b=AFBqPO6EZS3pGgzVMlVrw/JdTDYxJI+CtDl3G78X6p1y0sG4rX9Cgga7CKn1tukWLl
-         lFPVdWiVeyFoYFPcRJF8e6ERah/HqqIFCGxYoqh+Ysyw8wgh6TrzPpM7zwpVflRoWtwF
-         fj0nn6V3oXb+kZmLbg8nJ6RHcEK/EbsFBlCVBgUvAyMfmC53Gb0XETqdyD10Y/pTXhmZ
-         nNjLC16mGCnedW03C548LLOkTmdbncbEKQ0SNHyryE9tISyvHm30eexSCAbvz0eZvtpq
-         YLFBaAa3/lGhSsGZIKkjvE18RAZx+JwlDRhwB/8PNbAfsrzSWHgFlRARZEf/bkUAApXz
-         uQNQ==
-X-Gm-Message-State: AB4q+uFLz9b83bQN+pRobugrB3ovlx7Ok/+it0kJqXb6LLlANU2OxSC/
-	Hop7cnomRWUCJWvjrt4T7MP5bgZXDupP/sGwzR0vDXuxUwIpWfdlhdCa66JEJB6RAMyQhp8M4kW
-	S1nSHGbc=
-X-Gm-Gg: AZFdTZfspK65qdl9ZNcYypiTaKtXqxpGo+FLy8ueqtTXBg7nC+riJKiaXvDHGLpyXRj
-	SQ3BqFwdDMJV9hxXA2GzMWGj8Y3Ona/g/qNRlvhgmnWyQ2cY6Fzrqmk7CZrhSenOcBa43PBSVDl
-	nH9YVNfoW4GR4gqHRTsiu7fg4CNS60GJDD70eITWZNPMNQ/0tIXDF5RP/FSbG+n7DMcNzA708q3
-	FsraMzzbBsHnayC/w8d7rB3zhyywF55wINtJuhEAUUBuRXS9Eg89eh2VE/9HyUfgj8Ts7D7Vwmu
-	uILbpEm8/4pcBqPVbVYjRRbHVbaHW5kGXzkduOrM7UJw5JkKIEvkdj8NARCxs+uAMpE+0SYsd+y
-	useXSFEU3AYiVWop19cJ2ofXLTII8qwvPSydpHOFt5IaAc/BpjsrlB7AZUF3AInCLNGB8iSkl5f
-	Ru+CBPz3M7K3C5CELAalRQOfDjNkBi9//joAE8jFRul/T9swix28E4SRioG5AaQ4yJrFllk75cq
-	ys6iwhO2wMIdKdhvDabJhFdaPMR8AblI5ptQOleoRYxX8vfMh1Ejwb9SmWmOGV9/rmczX7LQWz+
-	+C1T51LYFJt3yNqJRSh7FbIo7FTY4TsreY/+Qo8vIpbEjP12qufe8Zj5SimVD5Qz0eC9vF1kIqz
-	0Pfg1NFqiz64JMtLnD0vqAhlmsQIZDfUiXtfuRBlYv/DDJVUm4A==
-X-Received: by 2002:a05:600c:6612:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bdb28ca2fcmr37907295e9.22.1797702968464;
-        Sat, 19 Dec 2026 09:56:08 -0800 (PST)
+        bh=ZvTqGn+7xa74jtMoa52/n1b4IHQ30XrKrHFkBVudVQU=;
+        b=HDzd1lwzagBMnbxD14bPiR3TGboDBCxmpeCkDLdb0UWG0/LdJs8wMYyD3rJfqqO5wQ
+         5T6xZecpag4lByGnaBMfwTS3uN3eCOI5UMketQi5x98wEcmAFt4URWLlilO4Fn0lxlFl
+         LjZ6vAr12HJl4loETbOW8whSbI8lHChgyRGkXMWVRlfVUj0E6VytZQaoDPiLSA8zJLmh
+         BSx3OXIyHgbUlI+F6wJw3qpWaeGu7midz0lWjv5RIatB/8A9YPfjS9Kq//m3cqfz+Utw
+         aJW/vjrtb1M3GILTKdVDAysqNx704Kk2JeWfymyPJYUruS5U4Y4GAXgEsSnlWmkyDpqn
+         Ld2g==
+X-Gm-Message-State: AB4q+uGFLldvuIOVYpdlqwyGhjNIQCGPVayEH4RnOi9mXnDD/k8hcEN5
+	2ROVDrsFqei7KwOdoTP37tp1pLQmlGd5T1CSuGB0E40W4dM1VoYiAeUbhzkPyz+FJ791BLh+8+q
+	50FOZ/aQ=
+X-Gm-Gg: AZFdTZeBCWSTZI/LJItBJifRhpO1DSzc+3yE1MYV7Gu31xZqzyu5O6HjMmwvuDn/Ret
+	NjHjg1Pdu16q05XpR8LNCfhFKDuBwgP0IGo1r8FUKBwL9wXoKY0adNK0uodSmbV/K6NC/+ZD5+g
+	wlqpj+jMLi45r7LG9pjuKSImWTRK7W3eZvRGS8vA3TfumE7jC6YD0PB/60mpJqeCPn36mN7Iyfl
+	EUknIPsMy8hGpWGQnghRWSdDDtS18VRdN+rF+pTJ1v/LKO1bfmmCmON9/QiPZqYOKrarhr9OH5A
+	5m8eFp2p219vsYX329lrmrIHTRw4ut5v2txKVfKJor0koEmgsxlen2lHbstWQfaVdbEJ73cV5+g
+	9DnB89KPUCDYIoKZF5gehVXJ8bfZyXo/6aT63rPZnvVVrqMta2EvBC3BRqLU7EQW76x3nPt3b7D
+	hNWpdxEI38nflC9s2z4llgAZOLmYeEKbv+pXpUD9yUt1W3gC+rM8XuIHDn1su9BxUvrtom8BOdY
+	ixrYtcd1Kq4vNl39KZ1RxHDo8q9UAss/8xICh+44MLBTX1zsOs/OSuhybnlkbOdWDZVzF+yEXBs
+	ClmaL2a8jb3j3zA9YSVEkI8wal7Rh0vj5TaoosywRIvqy4bjN3pKXnMiIuts+UEBnON2PcjLgc6
+	Nn0xxOq52//UKjR9ae07kqpjnvyv2pUByQoGshYp/U+LuK9iBpA==
+X-Received: by 2002:a05:600c:83c8:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdb28a92d4mr39349995e9.11.1797702975448;
+        Sat, 19 Dec 2026 09:56:15 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm79451005e9.15.2026.12.19.09.56.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm79451005e9.15.2026.12.19.09.56.15
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:56:08 -0800 (PST)
+        Sat, 19 Dec 2026 09:56:15 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose 04/25] libx11: upgrade 1.8.13 -> 1.8.14
-Date: Sat, 19 Dec 2026 18:54:07 +0100
-Message-ID: <f030587f31d58690649adb3c13c05ad07e31cb4b.1797702304.git.yoann.congal@smile.fr>
+Subject: [OE-core][wrynose 16/25] scripts/install-buildtools: Update to 6.0.5
+Date: Sat, 19 Dec 2026 18:54:19 +0100
+Message-ID: <29b2a36ef2689bdf2aff515de251baf96960b61d.1797702304.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797702304.git.yoann.congal@smile.fr>
 References: <cover.1797702304.git.yoann.congal@smile.fr>
@@ -64,67 +64,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 17:56:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253386
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253398
 Content-Type: text/plain; charset="utf-8"
 
-From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+From: Yoann Congal <yoann.congal@smile.fr>
 
-ReleaseNotes: https://gitlab.freedesktop.org/xorg/lib/libx11#release-1814
+Update to the 6.0.5 release of the 6.0 series for buildtools
 
-CVE fixed: CVE-2026-94283, CVE-2026-94284, CVE-2026-94285, CVE-2026-88806
-
-Complete Notes:
-
-ximcp: bound XIM_OPEN_REPLY attribute lengths (CVE-2026-94283) (!310 (merged))
-ximcp: bound XIM_REGISTER_TRIGGERKEYS keylist lengths (CVE-2026-94284) (!310 (merged))
-lcGenConv: bound byteM_parse_codeset() reads (CVE-2026-94285) (!310 (merged))
-xkb: Check the keysym range in _XkbReadKeyActions (CVE-2026-88806) (!309 (closed))
-OpenDisplay: avoid NULL dereference in out-of-memory error path (!307 (merged))
-XSetFontPath: zero-initialize packed font path buffer (#248 (closed), !306 (merged))
-_XSend: treat xcb_writev returning 0 as failure (!305 (merged))
-_XSend: discard the output buffer after an I/O error (!305 (merged))
-XkbSetIndicatorMap: avoid undefined behavior due to left shift (#246 (closed), !304 (merged))
-nls: Add ca_ES.UTF-8@valencia locale (#234 (closed), !303 (merged))
-Xutil.h: add include of Xresource.h (#242 (closed), !302 (merged))
-xkb: fix incorrect size check when growing doodads in a section (!300 (merged))
-XlibInt.c: use correct type for Win32 in SocketBytesReadable() (!299 (merged))
-XlibInt.h: prevent Win32 CreateWindow macro from leaking into our code (!299 (merged))
-
-Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(From OE-Core rev: d4160aec45136aba65407ce0d8f152c0f3f847db)
-Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/recipes-graphics/xorg-lib/libx11/disable_tests.patch       | 2 +-
- .../xorg-lib/{libx11_1.8.13.bb => libx11_1.8.14.bb}             | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
- rename meta/recipes-graphics/xorg-lib/{libx11_1.8.13.bb => libx11_1.8.14.bb} (92%)
+ scripts/install-buildtools | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/meta/recipes-graphics/xorg-lib/libx11/disable_tests.patch b/meta/recipes-graphics/xorg-lib/libx11/disable_tests.patch
-index d2c5f5f1422..6d358b1f434 100644
---- a/meta/recipes-graphics/xorg-lib/libx11/disable_tests.patch
-+++ b/meta/recipes-graphics/xorg-lib/libx11/disable_tests.patch
-@@ -1,4 +1,4 @@
--From 37debe301336cfb61e7f81e9e47e5e1019177d8c Mon Sep 17 00:00:00 2001
-+From 26c415e836439d2212cea437e11cfb6396436fbc Mon Sep 17 00:00:00 2001
- From: Marko Lindqvist <cazfi74@gmail.com>
- Date: Tue, 8 Jan 2013 09:16:37 +0200
- Subject: [PATCH] libx11: disable tests
-diff --git a/meta/recipes-graphics/xorg-lib/libx11_1.8.13.bb b/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb
-similarity index 92%
-rename from meta/recipes-graphics/xorg-lib/libx11_1.8.13.bb
-rename to meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb
-index f5c27e0102a..5dc74671458 100644
---- a/meta/recipes-graphics/xorg-lib/libx11_1.8.13.bb
-+++ b/meta/recipes-graphics/xorg-lib/libx11_1.8.14.bb
-@@ -23,7 +23,7 @@ XORG_PN = "libX11"
+diff --git a/scripts/install-buildtools b/scripts/install-buildtools
+index bc044f9b308..5be4411ba15 100755
+--- a/scripts/install-buildtools
++++ b/scripts/install-buildtools
+@@ -57,8 +57,8 @@ logger = scriptutils.logger_create(PROGNAME, stream=sys.stdout)
  
- SRC_URI += "file://disable_tests.patch"
+ DEFAULT_INSTALL_DIR = os.path.join(os.path.split(scripts_path)[0],'buildtools')
+ DEFAULT_BASE_URL = 'https://downloads.yoctoproject.org/releases/yocto'
+-DEFAULT_RELEASE = 'yocto-6.0.4'
+-DEFAULT_INSTALLER_VERSION = '6.0.4'
++DEFAULT_RELEASE = 'yocto-6.0.5'
++DEFAULT_INSTALLER_VERSION = '6.0.5'
+ DEFAULT_BUILDDATE = '202110XX'
  
--SRC_URI[sha256sum] = "69606f485c2c07c14ef64f75b7bb326d48587af33795d9ab3e607c0b5f94f11c"
-+SRC_URI[sha256sum] = "bbc78c46217174655c2b32b138ad119f3ac15f50808b4d0b3a2677a4b1afc950"
- 
- inherit gettext
- 
+ # Python version sanity check
