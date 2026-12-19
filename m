@@ -1,40 +1,41 @@
-Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10905.1797661072947176986
+Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10906.1797661073168179798
  for <openembedded-core@lists.openembedded.org>;
  Fri, 18 Dec 2026 22:17:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=dpVHnO9e;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=bt7vXZ0V;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a28cf31ad5-2069f499-8fd0-4893-84a0-4c04004ceb34-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=LzvJFzWD;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=os9tf5Bh;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a28cf31bf7-1a1e4580-094a-437b-b207-67313f5d7f64-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1797661072;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=zXN5xhzt8ilmIf2+ib0w+12Q2WLyeXL+p1/dPOYwWBA=;
-	b=dpVHnO9eq2utqPqqzYM7zf9RNBZLWpvVDCVtpFgtflJ3IrDfB5LXA+SiODpei95+
-	nrOtG3irBJsWdcspymcz1BUBOrhBcBlLeX/0fht9FtN0KZi7uvNCXlk8KrrD2WS9RKj
-	nkHb3gjHBnqxNFt7sQWnkOJkE5UPaMTNmpCTozJI=
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=iesRJi7f95QayeDCujS4d2ahZWTB9xlOv4trkAvFDWU=;
+	b=LzvJFzWDKTTo2stzCXEGwXpG37GYFYf33m45tw9Uh4yNHtRijogm0aczQdxwLqL2
+	HSe+iFPl9E5DW5Ukrw/0NimsbiTr1msjuysN1egGiPlykc03fz/Od1dFueYuO2PwNvZ
+	HpFCSPiahCGSW+B6pPyagIpeXPGfeOZ2vv8ffq1I=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797661072;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=zXN5xhzt8ilmIf2+ib0w+12Q2WLyeXL+p1/dPOYwWBA=;
-	b=bt7vXZ0Voy0/tWDz2V3hSAx764pzL+Dw7cWYC3mQBSPduI0RxYoam0FDctUvei/X
-	O/JCZINxuv7OPQsc8X99gcbM/tSsggpChAvUeOdMDCgk+mt+PhIRRIR2N4BPjFekHIG
-	wGNcud4mVYxrylbc+xZ4S72RIgbWrpdwNX3hruo0=
-Content-Type: multipart/mixed; boundary="===============2426227249243244361=="
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=iesRJi7f95QayeDCujS4d2ahZWTB9xlOv4trkAvFDWU=;
+	b=os9tf5BhMZxVFXBX2wC4C5jjHgGlA7dEibm2Wapv8CkQvZtHLyLipGjSdWU7Smb+
+	XXDBZ3EnHmplmFFmrVVF1ng7fZ8sA+Ipo3k39UHovnP19PiJkLMGjCc5u+EvJnmh6Uc
+	+lzViUF+AGqLB6PayJMgBo90fZ8Mzxxd/XZvF+XQ=
+Content-Type: multipart/mixed; boundary="===============4988486984794631488=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] glib-2.0-initial,glib-2.0: upgrading to 2.90.3 SUCCEEDED
-Message-ID: <010101a28cf31ad5-2069f499-8fd0-4893-84a0-4c04004ceb34-000000@us-west-2.amazonses.com>
+To: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] flex: upgrading to 2.7.24 SUCCEEDED
+Message-ID: <010101a28cf31bf7-1a1e4580-094a-437b-b207-67313f5d7f64-000000@us-west-2.amazonses.com>
 Date: Sat, 19 Dec 2026 06:17:52 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.19-54.240.27.193
+X-SES-Outgoing: 2026.12.19-54.240.27.192
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 06:17:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253354
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253355
 
---===============2426227249243244361==
+--===============4988486984794631488==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *glib-2.0-initial,glib-2.0* to *2.90.3* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *flex* to *2.7.24* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-glib-2.0-initial-glib-2.0-upgrade-2.90.2-2.90.3.patch
+    - apply the patch: git am 0001-flex-upgrade-2.7.18-2.7.24.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,898 +64,416 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 48b6b686985953adf993a6f411619113fae7eb86 Mon Sep 17 00:00:00 2001
+From acd61fda7a692a4916c0e41444f0a8c29d77b6a7 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Sat, 19 Dec 2026 05:16:09 +0000
-Subject: [PATCH] glib-2.0-initial,glib-2.0: upgrade 2.90.2 -> 2.90.3
+Date: Sat, 19 Dec 2026 05:57:47 +0000
+Subject: [PATCH] flex: upgrade 2.7.18 -> 2.7.24
 
-Overview of changes in GLib 2.90.3, 2026-12-18
-==============================================
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.5 to 4.39.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
+07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)Updates
+`github/codeql-action/analyze` from 4.39.5 to 4.39.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
+07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.6   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.6   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+ghcr.io/westes/flex-
+ci@sha256:b3022b4a0631c728fc76172fc92b515d831d7b53a954b6dde6217791bf272fb7.
 ---
- .../0001-Do-not-write-bindir-into-pkg-config-files.patch  | 2 +-
- .../files/0001-Fix-DATADIRNAME-on-uclibc-Linux.patch      | 2 +-
- ...0001-Install-gio-querymodules-as-libexec_PROGRAM.patch | 2 +-
- ...ve-the-warning-about-deprecated-paths-in-schemas.patch | 2 +-
- ...ersion-warning-on-arm64-OpenBSD-in-GString-tests.patch | 4 ++--
- ...tests-resources.c-comment-out-a-build-host-only-.patch | 2 +-
- ...ository-Only-prepend-library-path-for-g-ir-scann.patch | 2 +-
- .../0001-meson-Run-atomics-test-on-clang-as-well.patch    | 4 ++--
- ...n.build-do-not-enable-pidfd-features-on-native-g.patch | 4 ++--
- ...s-Allow-1us-rounding-difference-in-ready-time-ch.patch | 8 ++------
- ...s-gdbus-server-auth-Create-the-long-path-inside-.patch | 2 +-
- ...0-Do-not-hardcode-python-path-into-various-tools.patch | 2 +-
- meta/recipes-core/glib-2.0/files/relocate-modules.patch   | 2 +-
- .../glib-2.0/files/skip-monotonic-time-similar.patch      | 2 +-
- meta/recipes-core/glib-2.0/files/skip-timeout.patch       | 2 +-
- ...b-2.0-initial_2.90.2.bb => glib-2.0-initial_2.90.3.bb} | 0
- .../glib-2.0/{glib-2.0_2.90.2.bb => glib-2.0_2.90.3.bb}   | 0
- meta/recipes-core/glib-2.0/glib.inc                       | 2 +-
- 18 files changed, 20 insertions(+), 24 deletions(-)
- rename meta/recipes-core/glib-2.0/{glib-2.0-initial_2.90.2.bb => glib-2.0-initial_2.90.3.bb} (100%)
- rename meta/recipes-core/glib-2.0/{glib-2.0_2.90.2.bb => glib-2.0_2.90.3.bb} (100%)
+ ...ompat.nc-skip-the-test-when-the-C-compiler-cann.patch | 5 +----
+ ...-add-a-target-for-building-tests-without-runnin.patch | 9 +++------
+ .../flex/{flex_2.7.18.bb => flex_2.7.24.bb}              | 2 +-
+ 3 files changed, 5 insertions(+), 11 deletions(-)
+ rename meta/recipes-devtools/flex/{flex_2.7.18.bb => flex_2.7.24.bb} (97%)
 
-diff --git a/meta/recipes-core/glib-2.0/files/0001-Do-not-write-bindir-into-pkg-config-files.patch b/meta/recipes-core/glib-2.0/files/0001-Do-not-write-bindir-into-pkg-config-files.patch
-index a78f38abca..e7c35ed458 100644
---- a/meta/recipes-core/glib-2.0/files/0001-Do-not-write-bindir-into-pkg-config-files.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-Do-not-write-bindir-into-pkg-config-files.patch
+diff --git a/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch b/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
+index b4f0ffe213..268a3736a1 100644
+--- a/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
++++ b/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
 @@ -1,4 +1,4 @@
--From 0033fbdc95e9d60ae14b6b4e3f6d73fa8a12418b Mon Sep 17 00:00:00 2001
-+From d7c34f40f3f3d90c6e59000b57d7d0ba1d783c09 Mon Sep 17 00:00:00 2001
- From: Alexander Kanavin <alex.kanavin@gmail.com>
- Date: Fri, 15 Feb 2019 11:17:27 +0100
- Subject: [PATCH] Do not prefix executables with $bindir in pkg-config files
-diff --git a/meta/recipes-core/glib-2.0/files/0001-Fix-DATADIRNAME-on-uclibc-Linux.patch b/meta/recipes-core/glib-2.0/files/0001-Fix-DATADIRNAME-on-uclibc-Linux.patch
-index 11da164de3..e02adf2d35 100644
---- a/meta/recipes-core/glib-2.0/files/0001-Fix-DATADIRNAME-on-uclibc-Linux.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-Fix-DATADIRNAME-on-uclibc-Linux.patch
-@@ -1,4 +1,4 @@
--From f72a5af09b12f8c6174c1501ad733c7317d607c5 Mon Sep 17 00:00:00 2001
-+From 3ebb547e4c0653d5e844a1703e8c523c6f86689a Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Sat, 15 Mar 2014 22:42:29 -0700
- Subject: [PATCH] Fix DATADIRNAME on uclibc/Linux
-diff --git a/meta/recipes-core/glib-2.0/files/0001-Install-gio-querymodules-as-libexec_PROGRAM.patch b/meta/recipes-core/glib-2.0/files/0001-Install-gio-querymodules-as-libexec_PROGRAM.patch
-index 9e375f0649..22c6465206 100644
---- a/meta/recipes-core/glib-2.0/files/0001-Install-gio-querymodules-as-libexec_PROGRAM.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-Install-gio-querymodules-as-libexec_PROGRAM.patch
-@@ -1,4 +1,4 @@
--From 149fed7d30536a4e24135fba045c52319c7ea98f Mon Sep 17 00:00:00 2001
-+From 26842d549c1b80a8454442bb938168b489c4eb63 Mon Sep 17 00:00:00 2001
- From: Jussi Kukkonen <jussi.kukkonen@intel.com>
- Date: Tue, 22 Mar 2016 15:14:58 +0200
- Subject: [PATCH] Install gio-querymodules as libexec_PROGRAM
-diff --git a/meta/recipes-core/glib-2.0/files/0001-Remove-the-warning-about-deprecated-paths-in-schemas.patch b/meta/recipes-core/glib-2.0/files/0001-Remove-the-warning-about-deprecated-paths-in-schemas.patch
-index 6335d5b92d..73c5906efe 100644
---- a/meta/recipes-core/glib-2.0/files/0001-Remove-the-warning-about-deprecated-paths-in-schemas.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-Remove-the-warning-about-deprecated-paths-in-schemas.patch
-@@ -1,4 +1,4 @@
--From dead929dceca382d2b5bdb1e41fa4c3a20662995 Mon Sep 17 00:00:00 2001
-+From 86a4d19471cd551b0df13b404fa4d2a4119eb5ae Mon Sep 17 00:00:00 2001
- From: Alexander Kanavin <alex.kanavin@gmail.com>
- Date: Fri, 12 Jun 2015 17:08:46 +0300
- Subject: [PATCH] Remove the warning about deprecated paths in schemas
-diff --git a/meta/recipes-core/glib-2.0/files/0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch b/meta/recipes-core/glib-2.0/files/0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch
-index 056b22695d..acb057008c 100644
---- a/meta/recipes-core/glib-2.0/files/0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch
-@@ -1,4 +1,4 @@
--From 29fb84735c9c1ce0c3b72d3fc21bdf9744e37f64 Mon Sep 17 00:00:00 2001
-+From 8394380e144775a9b855cfe826abcf48cfc1210e Mon Sep 17 00:00:00 2001
- From: Antoine Jacoutot <ajacoutot@openbsd.org>
- Date: Sun, 25 Oct 2026 19:33:56 +0000
- Subject: [PATCH] -Wsign-conversion warning on arm64 OpenBSD in GString tests
-@@ -16,7 +16,7 @@ Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-  1 file changed, 1 insertion(+), 1 deletion(-)
- 
- diff --git a/glib/tests/string.c b/glib/tests/string.c
--index 3d922961692..73a125d4116 100644
-+index 3d92296..73a125d 100644
- --- a/glib/tests/string.c
- +++ b/glib/tests/string.c
- @@ -348,7 +348,7 @@ test_string_prepend_c (void)
-diff --git a/meta/recipes-core/glib-2.0/files/0001-gio-tests-resources.c-comment-out-a-build-host-only-.patch b/meta/recipes-core/glib-2.0/files/0001-gio-tests-resources.c-comment-out-a-build-host-only-.patch
-index 27bff8f201..4057237333 100644
---- a/meta/recipes-core/glib-2.0/files/0001-gio-tests-resources.c-comment-out-a-build-host-only-.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-gio-tests-resources.c-comment-out-a-build-host-only-.patch
-@@ -1,4 +1,4 @@
--From bb673c6765b359663b56a6a4f0fedf59e1a486cb Mon Sep 17 00:00:00 2001
-+From cf850591e8d583314d173b4840b95a3e6f7db7a1 Mon Sep 17 00:00:00 2001
- From: Alexander Kanavin <alex.kanavin@gmail.com>
- Date: Wed, 8 Jan 2020 18:22:46 +0100
- Subject: [PATCH] gio/tests/resources.c: comment out a build host-only test
-diff --git a/meta/recipes-core/glib-2.0/files/0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch b/meta/recipes-core/glib-2.0/files/0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch
-index dcdb1182eb..eac1fe0497 100644
---- a/meta/recipes-core/glib-2.0/files/0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch
-@@ -1,4 +1,4 @@
--From 4f7bb786ffe78798f280016af462f0848b7e3e47 Mon Sep 17 00:00:00 2001
-+From 1c16262c2daeb2617a5f1bd19ca3a7152fa9b229 Mon Sep 17 00:00:00 2001
- From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
- Date: Thu, 26 Nov 2026 10:06:40 +0000
- Subject: [PATCH] girepository: Only prepend library path for g-ir-scanner when
-diff --git a/meta/recipes-core/glib-2.0/files/0001-meson-Run-atomics-test-on-clang-as-well.patch b/meta/recipes-core/glib-2.0/files/0001-meson-Run-atomics-test-on-clang-as-well.patch
-index c619f851bb..3b92391573 100644
---- a/meta/recipes-core/glib-2.0/files/0001-meson-Run-atomics-test-on-clang-as-well.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-meson-Run-atomics-test-on-clang-as-well.patch
-@@ -1,4 +1,4 @@
--From 848e07eebb615172cf6313ce9ffec4d6e5860fa0 Mon Sep 17 00:00:00 2001
-+From 9f8cb395d424bdd0442e273a67a5a304c618bd28 Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Sat, 12 Oct 2019 17:46:26 -0700
- Subject: [PATCH] meson: Run atomics test on clang as well
-@@ -14,7 +14,7 @@ Signed-off-by: Khem Raj <raj.khem@gmail.com>
-  1 file changed, 1 insertion(+), 1 deletion(-)
- 
- diff --git a/meson.build b/meson.build
--index 9f07362..2f081e3 100644
-+index 84ad299..a080feb 100644
- --- a/meson.build
- +++ b/meson.build
- @@ -2101,7 +2101,7 @@ atomicdefine = '''
-diff --git a/meta/recipes-core/glib-2.0/files/0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch b/meta/recipes-core/glib-2.0/files/0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch
-index 60796371d9..f60d3b57a9 100644
---- a/meta/recipes-core/glib-2.0/files/0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch
-@@ -1,4 +1,4 @@
--From 91051ca15d974f50c627724b878718579f4d28c7 Mon Sep 17 00:00:00 2001
-+From 00890b238c9c98d2962fda1c4545a4ab9c8e22c8 Mon Sep 17 00:00:00 2001
- From: Alexander Kanavin <alex@linutronix.de>
- Date: Sat, 16 Sep 2023 22:28:27 +0200
- Subject: [PATCH] meson.build: do not enable pidfd features on native glib
-@@ -14,7 +14,7 @@ Signed-off-by: Alexander Kanavin <alex@linutronix.de>
-  1 file changed, 2 insertions(+), 1 deletion(-)
- 
- diff --git a/meson.build b/meson.build
--index 2f081e3..5a66ed5 100644
-+index a080feb..9358aa3 100644
- --- a/meson.build
- +++ b/meson.build
- @@ -1095,7 +1095,8 @@ if cc.links('''#include <sys/syscall.h>
-diff --git a/meta/recipes-core/glib-2.0/files/0001-tests-Allow-1us-rounding-difference-in-ready-time-ch.patch b/meta/recipes-core/glib-2.0/files/0001-tests-Allow-1us-rounding-difference-in-ready-time-ch.patch
-index ed7986f62b..c51b18ce57 100644
---- a/meta/recipes-core/glib-2.0/files/0001-tests-Allow-1us-rounding-difference-in-ready-time-ch.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-tests-Allow-1us-rounding-difference-in-ready-time-ch.patch
-@@ -1,8 +1,7 @@
--From 088366a3847204d9c28aa37caf9c22955ef66045 Mon Sep 17 00:00:00 2001
-+From ab64a3749c21924351a6935332981c4c4eac82fd Mon Sep 17 00:00:00 2001
- From: Dimitriy Ryazantcev <dimitriy.ryazantcev@gmail.com>
- Date: Tue, 10 Nov 2026 19:13:05 +0200
- Subject: [PATCH] tests: Allow 1us rounding difference in ready-time check
--X-ARM-No-Footer: NoDisclaimer
- 
- g_source_get_ready_time() rounds up to microseconds while
- g_source_get_time() rounds down, so with a nanosecond-resolution clock
-@@ -15,7 +14,7 @@ Signed-off-by: Ross Burton <ross.burton@arm.com>
-  1 file changed, 3 insertions(+), 1 deletion(-)
- 
- diff --git a/glib/tests/mainloop.c b/glib/tests/mainloop.c
--index 28f67d1ed..ebc02409f 100644
-+index 28f67d1..ebc0240 100644
- --- a/glib/tests/mainloop.c
- +++ b/glib/tests/mainloop.c
- @@ -1258,7 +1258,9 @@ clear_ready_time_dispatch (GSource     *source,
-@@ -29,6 +28,3 @@ index 28f67d1ed..ebc02409f 100644
-    g_assert_true (g_source_get_ready_time_ns (source, &ready_time_ns));
-    g_assert_cmpuint (ready_time_ns, <=, g_source_get_time_ns (source));
-  
+-From f24fd4fe4e5fd9011b1aa9d7d2e6560d39487a07 Mon Sep 17 00:00:00 2001
++From 21f19dc296726dd5e5d1b408855b8dd481252370 Mon Sep 17 00:00:00 2001
+ From: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
+ Date: Mon, 30 Nov 2026 20:03:41 +0000
+ Subject: [PATCH] names_compat.nc: skip the test when the C compiler cannot
+@@ -34,6 +34,3 @@ index 0693548..6bdaf0f 100644
+  cat > "$work/own_type.l" <<'EOT'
+  %top{
+  struct yyguts_t;
 --- 
--2.43.0
+-2.54.0
 -
-diff --git a/meta/recipes-core/glib-2.0/files/0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch b/meta/recipes-core/glib-2.0/files/0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch
-index 7d4918b841..99f6b6510b 100644
---- a/meta/recipes-core/glib-2.0/files/0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch
-+++ b/meta/recipes-core/glib-2.0/files/0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch
+diff --git a/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch b/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
+index 56ae496c9c..6e57e690b9 100644
+--- a/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
++++ b/meta/recipes-devtools/flex/flex/0001-tests-add-a-target-for-building-tests-without-runnin.patch
 @@ -1,4 +1,4 @@
--From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From 9f4880b2b1eae9c71b0f9c309803d1af69f4f374 Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Sat, 10 Oct 2026 10:10:22 -0700
- Subject: [PATCH] tests/gdbus-server-auth: Create the long path inside the tmp
-diff --git a/meta/recipes-core/glib-2.0/files/0010-Do-not-hardcode-python-path-into-various-tools.patch b/meta/recipes-core/glib-2.0/files/0010-Do-not-hardcode-python-path-into-various-tools.patch
-index c56e5b6d10..fbb636a2cd 100644
---- a/meta/recipes-core/glib-2.0/files/0010-Do-not-hardcode-python-path-into-various-tools.patch
-+++ b/meta/recipes-core/glib-2.0/files/0010-Do-not-hardcode-python-path-into-various-tools.patch
-@@ -1,4 +1,4 @@
--From 15a922f474cb3fb8d0af9330f4de0a678317210c Mon Sep 17 00:00:00 2001
-+From 6b68e8a8fb0f8929b02631d52fd49d9a2e0e2f89 Mon Sep 17 00:00:00 2001
+-From b4aa18d939fc0c8825fa584dfcee1a7da61099cf Mon Sep 17 00:00:00 2001
++From bccf3cdf6e181e608d81a579ec0de60bbd35d8d5 Mon Sep 17 00:00:00 2001
  From: Alexander Kanavin <alex.kanavin@gmail.com>
- Date: Tue, 3 Oct 2017 10:45:55 +0300
- Subject: [PATCH] Do not hardcode python path into various tools
-diff --git a/meta/recipes-core/glib-2.0/files/relocate-modules.patch b/meta/recipes-core/glib-2.0/files/relocate-modules.patch
-index 78e0bb8d85..5b11001e80 100644
---- a/meta/recipes-core/glib-2.0/files/relocate-modules.patch
-+++ b/meta/recipes-core/glib-2.0/files/relocate-modules.patch
-@@ -1,4 +1,4 @@
--From ee1792913173bbd7e45d51233d7524575056433f Mon Sep 17 00:00:00 2001
-+From f55ffb17e28db7665ee293dca5113406191b0f49 Mon Sep 17 00:00:00 2001
- From: Ross Burton <ross.burton@intel.com>
- Date: Fri, 11 Mar 2016 15:35:55 +0000
- Subject: [PATCH] glib-2.0: relocate the GIO module directory for native builds
-diff --git a/meta/recipes-core/glib-2.0/files/skip-monotonic-time-similar.patch b/meta/recipes-core/glib-2.0/files/skip-monotonic-time-similar.patch
-index 963a16788d..87413e2edb 100644
---- a/meta/recipes-core/glib-2.0/files/skip-monotonic-time-similar.patch
-+++ b/meta/recipes-core/glib-2.0/files/skip-monotonic-time-similar.patch
-@@ -1,4 +1,4 @@
--From 58f4c46c4c136bd332d7d22a91d0f3981675534e Mon Sep 17 00:00:00 2001
-+From 54f5ac72105d37eacedfab483bce524c637e7479 Mon Sep 17 00:00:00 2001
- From: Pratik Farkase <pratik.farkase@est.tech>
- Date: Wed, 5 Aug 2026 08:00:00 +0000
- Subject: [PATCH] Skip /monotonic-time-ns/similar test
-diff --git a/meta/recipes-core/glib-2.0/files/skip-timeout.patch b/meta/recipes-core/glib-2.0/files/skip-timeout.patch
-index 8a45a49264..f0f9028c28 100644
---- a/meta/recipes-core/glib-2.0/files/skip-timeout.patch
-+++ b/meta/recipes-core/glib-2.0/files/skip-timeout.patch
-@@ -1,4 +1,4 @@
--From b98356628b38897423eb554941445f036b466e6d Mon Sep 17 00:00:00 2001
-+From 1beb70b1e0b12b27b3017b2fac6168ed1f4d4934 Mon Sep 17 00:00:00 2001
- From: Ross Burton <ross.burton@arm.com>
- Date: Thu, 28 Mar 2024 16:27:09 +0000
- Subject: [PATCH] Skip /timeout/rounding test
-diff --git a/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb b/meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.3.bb
-similarity index 100%
-rename from meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.2.bb
-rename to meta/recipes-core/glib-2.0/glib-2.0-initial_2.90.3.bb
-diff --git a/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb b/meta/recipes-core/glib-2.0/glib-2.0_2.90.3.bb
-similarity index 100%
-rename from meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb
-rename to meta/recipes-core/glib-2.0/glib-2.0_2.90.3.bb
-diff --git a/meta/recipes-core/glib-2.0/glib.inc b/meta/recipes-core/glib-2.0/glib.inc
-index 3cdd36e52b..fea92fefe3 100644
---- a/meta/recipes-core/glib-2.0/glib.inc
-+++ b/meta/recipes-core/glib-2.0/glib.inc
-@@ -244,7 +244,7 @@ SRC_URI:append:class-native = " file://relocate-modules.patch \
-                                 file://0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch \
-                               "
+ Date: Thu, 10 Dec 2015 16:09:26 +0200
+ Subject: [PATCH] tests: add a target for building tests without running them
+@@ -10,12 +10,12 @@ Signed-off-by: Alexander Kanavin <alex.kanavin@gmail.com>
+  1 file changed, 3 insertions(+)
  
--SRC_URI[archive.sha256sum] = "edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"
-+SRC_URI[archive.sha256sum] = "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
+ diff --git a/tests/Makefile.am b/tests/Makefile.am
+-index 84aa370..0d95090 100644
++index e94f936..e2d2b02 100644
+ --- a/tests/Makefile.am
+ +++ b/tests/Makefile.am
+ @@ -23,6 +23,9 @@ AM_CFLAGS = $(WARNINGFLAGS)
+  
+- TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp define_option.def call_arguments.ca
++ TESTS = $(check_PROGRAMS) options.cn skel_option.skel m4_injection.inj header_file_error.hfe fallthrough.ft bufsiz.bs flexlexer_header.hdr prefix_odr.odr names_compat.nc quoted_nul.nul line_placement.lp line_filename.lf define_option.def call_arguments.ca option_value.ov yywrap_declaration.ywd outfile_delete.od recursive_definition.rd
+  
+ +# This allows building tests without running them
+ +buildtests: $(TESTS)
+@@ -23,6 +23,3 @@ index 84aa370..0d95090 100644
+  # The script testwrapper.sh will run most tests as is. A couple tests
+  # in the suite end in .direct, .cn. and the like so that we can pass
+  # different arguments to the test runner. We list those extensions so
+--- 
+-2.54.0
+-
+diff --git a/meta/recipes-devtools/flex/flex_2.7.18.bb b/meta/recipes-devtools/flex/flex_2.7.24.bb
+similarity index 97%
+rename from meta/recipes-devtools/flex/flex_2.7.18.bb
+rename to meta/recipes-devtools/flex/flex_2.7.24.bb
+index ce0902871c..dee3b72d74 100644
+--- a/meta/recipes-devtools/flex/flex_2.7.18.bb
++++ b/meta/recipes-devtools/flex/flex_2.7.24.bb
+@@ -18,7 +18,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/flex-${PV}.tar.gz \
+            file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch \
+            "
  
- # Find any meson cross files in FILESPATH that are relevant for the current
- # build (using siteinfo) and add them to EXTRA_OEMESON.
+-SRC_URI[sha256sum] = "c4c3c44ba8b8688b5004224a4667ba86a5a896b513ed67559bc63f474e58f261"
++SRC_URI[sha256sum] = "d680ebfea5d955693cc0a61076962cac547403d79c041208677c4a98ffee749b"
+ 
+ GITHUB_BASE_URI = "https://github.com/westes/flex/releases"
+ 
 -- 
 2.47.1
 
 
---===============2426227249243244361==
+--===============4988486984794631488==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-Changes to packages/x86-64-v3-poky-linux/glib-2.0-initial (sysroot):
-  /usr/lib/libgio-2.0.so.0 changed symlink target from libgio-2.0.so.0.9000.2 to libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0 changed symlink target from libgirepository-2.0.so.0.9000.2 to libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0 changed symlink target from libglib-2.0.so.0.9000.2 to libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0 changed symlink target from libgmodule-2.0.so.0.9000.2 to libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0 changed symlink target from libgobject-2.0.so.0.9000.2 to libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0 changed symlink target from libgthread-2.0.so.0.9000.2 to libgthread-2.0.so.0.9000.3
-  /usr/lib/libgio-2.0.so.0.9000.2 moved to /usr/lib/libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0.9000.2 moved to /usr/lib/libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0.9000.2 moved to /usr/lib/libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0.9000.2 moved to /usr/lib/libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0.9000.2 moved to /usr/lib/libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0.9000.2 moved to /usr/lib/libgthread-2.0.so.0.9000.3
-  /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.2-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.3-gdb.py
-  /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.2-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.3-gdb.py
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-bash-completion: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-bash-completion: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-codegen: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-codegen: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-dbg: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-dbg: FILELIST: removed "/usr/lib/.debug/libgthread-2.0.so.0.9000.2 /usr/lib/.debug/libgobject-2.0.so.0.9000.2 /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.2-gdb.py /usr/lib/.debug/libgirepository-2.0.so.0.9000.2 /usr/lib/.debug/libgio-2.0.so.0.9000.2 /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.2-gdb.py /usr/lib/.debug/libgmodule-2.0.so.0.9000.2 /usr/lib/.debug/libglib-2.0.so.0.9000.2", added "/usr/lib/.debug/libgthread-2.0.so.0.9000.3 /usr/lib/.debug/libgobject-2.0.so.0.9000.3 /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.3-gdb.py /usr/lib/.debug/libgirepository-2.0.so.0.9000.3 /usr/lib/.debug/libgio-2.0.so.0.9000.3 /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.3-gdb.py /usr/lib/.debug/libgmodule-2.0.so.0.9000.3 /usr/lib/.debug/libglib-2.0.so.0.9000.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-dbg: PKGSIZE changed from 40809794 to 40820450 (+0%)
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-dbg: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-dev: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-dev: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-doc: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-doc: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ab: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ab: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-af: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-af: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-am: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-am: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-an: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-an: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ar: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ar: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-as: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-as: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ast: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ast: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-az: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-az: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-be+latin: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-be+latin: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-be: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-be: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bg: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bg: PKGSIZE changed from 187640 to 187634 (-0%)
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bg: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bn-in: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bn-in: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bn: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bn: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bs: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-bs: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ca+valencia: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ca+valencia: PKGSIZE changed from 130719 to 149078 (+14%)
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ca+valencia: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ca: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ca: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-cs: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-cs: PKGSIZE changed from 143137 to 142884 (-0%)
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-cs: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-cy: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-cy: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-da: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-da: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-de: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-de: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-dz: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-dz: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-el: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-el: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-en+shaw: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-en+shaw: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-en-ca: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-en-ca: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-en-gb: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-en-gb: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-eo: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-eo: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-es: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-es: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-et: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-et: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-eu: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-eu: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-fa: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-fa: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-fi: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-fi: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-fr: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-fr: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-fur: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-fur: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ga: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ga: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-gd: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-gd: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-gl: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-gl: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-gu: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-gu: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-he: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-he: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-hi: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-hi: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-hr: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-hr: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-hu: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-hu: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-hy: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-hy: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-id: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-id: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ie: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ie: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-is: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-is: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-it: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-it: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ja: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ja: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ka: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ka: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-kab: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-kab: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-kk: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-kk: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-kn: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-kn: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ko: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ko: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ku: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ku: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-lt: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-lt: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-lv: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-lv: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mai: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mai: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mg: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mg: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mk: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mk: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ml: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ml: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mn: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mn: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mr: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-mr: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ms: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ms: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-nb: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-nb: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-nds: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-nds: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ne: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ne: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-nl: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-nl: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-nn: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-nn: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-oc: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-oc: PKGSIZE changed from 149702 to 149594 (-0%)
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-oc: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-or: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-or: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-pa: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-pa: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-pl: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-pl: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ps: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ps: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-pt-br: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-pt-br: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-pt: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-pt: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ro: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ro: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ru: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ru: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-rw: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-rw: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sat: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sat: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-si: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-si: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sk: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sk: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sl: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sl: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sq: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sq: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sr+ije: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sr+ije: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sr+latin: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sr+latin: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sr: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sr: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sv: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-sv: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ta: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ta: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-te: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-te: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-tg: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-tg: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-th: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-th: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-tl: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-tl: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-tr: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-tr: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-tt: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-tt: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ug: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ug: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-uk: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-uk: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-vi: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-vi: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-wa: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-wa: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-xh: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-xh: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-yi: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-yi: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-zh-cn: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-zh-cn: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-zh-hk: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-zh-hk: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-zh-tw: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-zh-tw: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-ptest: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-ptest: PKGSIZE changed from 14296241 to 14296729 (+0%)
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-ptest: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-src: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-src: FILELIST: directory renamed /usr/src/debug/glib-2.0/2.90.2/gio/tests/modules -> /usr/src/debug/glib-2.0/2.90.3/gio/tests/modules, directory renamed /usr/src/debug/glib-2.0/2.90.2/girepository -> /usr/src/debug/glib-2.0/2.90.3/girepository, directory renamed /usr/src/debug/glib-2.0/2.90.2/gio -> /usr/src/debug/glib-2.0/2.90.3/gio, directory renamed /usr/src/debug/glib-2.0/2.90.2/girepository/tests -> /usr/src/debug/glib-2.0/2.90.3/girepository/tests, directory renamed /usr/src/debug/glib-2.0/2.90.2/gio/xdgmime -> /usr/src/debug/glib-2.0/2.90.3/gio/xdgmime, directory renamed /usr/src/debug/glib-2.0/2.90.2/gmodule -> /usr/src/debug/glib-2.0/2.90.3/gmodule, directory renamed /usr/src/debug/glib-2.0/2.90.2/girepository/cmph -> /usr/src/debug/glib-2.0/2.90.3/girepository/cmph, directory renamed /usr/src/debug/glib-2.0/2.90.2/gmodule/tests -> /usr/src/debug/glib-2.0/2.90.3/gmodule/tests, directory renamed /usr/src/debug/glib-2.0/2.90.2/gi
- o/tests/gdbus-object-manager-example -> /usr/src/debug/glib-2.0/2.90.3/gio/tests/gdbus-object-manager-example, directory renamed /usr/src/debug/glib-2.0/2.90.2/glib/libcharset -> /usr/src/debug/glib-2.0/2.90.3/glib/libcharset, directory renamed /usr/src/debug/glib-2.0/2.90.2/girepository/compiler -> /usr/src/debug/glib-2.0/2.90.3/girepository/compiler, directory renamed /usr/src/debug/glib-2.0/2.90.2/girepository/decompiler -> /usr/src/debug/glib-2.0/2.90.3/girepository/decompiler, directory renamed /usr/src/debug/glib-2.0/2.90.2/gio/tests -> /usr/src/debug/glib-2.0/2.90.3/gio/tests, directory renamed /usr/src/debug/glib-2.0/2.90.2/glib -> /usr/src/debug/glib-2.0/2.90.3/glib, directory renamed /usr/src/debug/glib-2.0/2.90.2/subprojects/gvdb/gvdb -> /usr/src/debug/glib-2.0/2.90.3/subprojects/gvdb/gvdb, directory renamed /usr/src/debug/glib-2.0/2.90.2/gobject/tests -> /usr/src/debug/glib-2.0/2.90.3/gobject/tests, directory renamed /usr/src/debug/glib-2.0/2.90.2/gthread -> /usr/src/deb
- ug/glib-2.0/2.90.3/gthread, directory renamed /usr/src/debug/glib-2.0/2.90.2/glib/tests -> /usr/src/debug/glib-2.0/2.90.3/glib/tests, directory renamed /usr/src/debug/glib-2.0/2.90.2/gobject/tests/performance -> /usr/src/debug/glib-2.0/2.90.3/gobject/tests/performance, directory renamed /usr/src/debug/glib-2.0/2.90.2/gthread/tests -> /usr/src/debug/glib-2.0/2.90.3/gthread/tests, directory renamed /usr/src/debug/glib-2.0/2.90.2/girepository/inspector -> /usr/src/debug/glib-2.0/2.90.3/girepository/inspector, directory renamed /usr/src/debug/glib-2.0/2.90.2/glib/deprecated -> /usr/src/debug/glib-2.0/2.90.3/glib/deprecated, directory renamed /usr/src/debug/glib-2.0/2.90.2/gobject -> /usr/src/debug/glib-2.0/2.90.3/gobject, directory renamed /usr/src/debug/glib-2.0/2.90.2/glib/tests/path-test-subdir -> /usr/src/debug/glib-2.0/2.90.3/glib/tests/path-test-subdir, directory renamed /usr/src/debug/glib-2.0/2.90.2/gio/inotify -> /usr/src/debug/glib-2.0/2.90.3/gio/inotify
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-src: PKGSIZE changed from 26124103 to 26133007 (+0%)
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-src: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-staticdev: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-staticdev: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-utils: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-utils: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0: FILELIST: removed "/usr/lib/libglib-2.0.so.0.9000.2 /usr/lib/libgthread-2.0.so.0.9000.2 /usr/lib/libgobject-2.0.so.0.9000.2 /usr/lib/libgio-2.0.so.0.9000.2 /usr/lib/libgirepository-2.0.so.0.9000.2 /usr/lib/libgmodule-2.0.so.0.9000.2", added "/usr/lib/libglib-2.0.so.0.9000.3 /usr/lib/libgthread-2.0.so.0.9000.3 /usr/lib/libgobject-2.0.so.0.9000.3 /usr/lib/libgio-2.0.so.0.9000.3 /usr/lib/libgirepository-2.0.so.0.9000.3 /usr/lib/libgmodule-2.0.so.0.9000.3"
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0: PV changed from "2.90.2" to "2.90.3"
-packages/x86-64-v3-poky-linux/glib-2.0: PKGV changed from 2.90.2 [default] to 2.90.3 [default]
-packages/x86-64-v3-poky-linux/glib-2.0: SRC_URI changed from "https://download.gnome.org/sources//glib/2.90/glib-2.90.2.tar.xz;name=archive file://run-ptest file://0001-Fix-DATADIRNAME-on-uclibc-Linux.patch file://0001-Remove-the-warning-about-deprecated-paths-in-schemas.patch file://0001-Install-gio-querymodules-as-libexec_PROGRAM.patch file://0001-Do-not-write-bindir-into-pkg-config-files.patch file://0001-meson-Run-atomics-test-on-clang-as-well.patch file://0001-gio-tests-resources.c-comment-out-a-build-host-only-.patch file://0010-Do-not-hardcode-python-path-into-various-tools.patch file://skip-timeout.patch file://skip-monotonic-time-similar.patch file://0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch file://0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch file://0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch file://0001-tests-Allow-1us-rounding-difference-in-ready-time-ch.patch" to "https://download.gnome.org/sources//glib/
- 2.90/glib-2.90.3.tar.xz;name=archive file://run-ptest file://0001-Fix-DATADIRNAME-on-uclibc-Linux.patch file://0001-Remove-the-warning-about-deprecated-paths-in-schemas.patch file://0001-Install-gio-querymodules-as-libexec_PROGRAM.patch file://0001-Do-not-write-bindir-into-pkg-config-files.patch file://0001-meson-Run-atomics-test-on-clang-as-well.patch file://0001-gio-tests-resources.c-comment-out-a-build-host-only-.patch file://0010-Do-not-hardcode-python-path-into-various-tools.patch file://skip-timeout.patch file://skip-monotonic-time-similar.patch file://0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch file://0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch file://0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch file://0001-tests-Allow-1us-rounding-difference-in-ready-time-ch.patch"
-packages/x86-64-v3-poky-linux/glib-2.0: PV changed from "2.90.2" to "2.90.3"
-Changes to packages/x86-64-v3-poky-linux/glib-2.0 (sysroot):
-  /usr/lib/libgio-2.0.so.0 changed symlink target from libgio-2.0.so.0.9000.2 to libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0 changed symlink target from libgirepository-2.0.so.0.9000.2 to libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0 changed symlink target from libglib-2.0.so.0.9000.2 to libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0 changed symlink target from libgmodule-2.0.so.0.9000.2 to libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0 changed symlink target from libgobject-2.0.so.0.9000.2 to libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0 changed symlink target from libgthread-2.0.so.0.9000.2 to libgthread-2.0.so.0.9000.3
-  /usr/lib/libgio-2.0.so.0.9000.2 moved to /usr/lib/libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0.9000.2 moved to /usr/lib/libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0.9000.2 moved to /usr/lib/libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0.9000.2 moved to /usr/lib/libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0.9000.2 moved to /usr/lib/libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0.9000.2 moved to /usr/lib/libgthread-2.0.so.0.9000.3
-  /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.2-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.3-gdb.py
-  /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.2-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.3-gdb.py
-Changes to packages/x86_64-linux/glib-2.0-native (sysroot):
-  /usr/lib/libgio-2.0.so.0 changed symlink target from libgio-2.0.so.0.9000.2 to libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0 changed symlink target from libgirepository-2.0.so.0.9000.2 to libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0 changed symlink target from libglib-2.0.so.0.9000.2 to libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0 changed symlink target from libgmodule-2.0.so.0.9000.2 to libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0 changed symlink target from libgobject-2.0.so.0.9000.2 to libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0 changed symlink target from libgthread-2.0.so.0.9000.2 to libgthread-2.0.so.0.9000.3
-  /usr/lib/libgio-2.0.so.0.9000.2 moved to /usr/lib/libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0.9000.2 moved to /usr/lib/libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0.9000.2 moved to /usr/lib/libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0.9000.2 moved to /usr/lib/libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0.9000.2 moved to /usr/lib/libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0.9000.2 moved to /usr/lib/libgthread-2.0.so.0.9000.3
+packages/x86-64-v3-poky-linux/flex/flex-dbg: PKGSIZE changed from 15337008 to 16436696 (+7%)
+packages/x86-64-v3-poky-linux/flex/flex-dbg: FILELIST: added "/usr/lib/flex/ptest/.debug/yyinput_eof_r /usr/lib/flex/ptest/.debug/bufsize_const_c99 /usr/lib/flex/ptest/.debug/start_stack_top_cxx /usr/lib/flex/ptest/.debug/yyinput_eof /usr/lib/flex/ptest/.debug/noyypanic_cxx /usr/lib/flex/ptest/.debug/start_stack_top_reentrant /usr/lib/flex/ptest/.debug/restart_null_c99 /usr/lib/flex/ptest/.debug/cxx_yyinput_eof /usr/lib/flex/ptest/.debug/restart_null_r /usr/lib/flex/ptest/.debug/start_stack_top /usr/lib/flex/ptest/.debug/noyypanic_reentrant /usr/lib/flex/ptest/.debug/restart_null /usr/lib/flex/ptest/.debug/start_stack_top_c99 /usr/lib/flex/ptest/.debug/yyinput_eof_c99 /usr/lib/flex/ptest/.debug/noyypanic"
+packages/x86-64-v3-poky-linux/flex/flex-dbg: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-dbg: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-dev: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-dev: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-doc: PKGSIZE changed from 506931 to 512667 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-doc: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-doc: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-libfl: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-libfl: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-bg: PKGSIZE changed from 27092 to 27239 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-bg: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-bg: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-ca: PKGSIZE changed from 19323 to 19431 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-ca: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-ca: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-da: PKGSIZE changed from 18183 to 18287 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-da: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-da: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-de: PKGSIZE changed from 19176 to 19282 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-de: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-de: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-en+boldquot: PKGSIZE changed from 19079 to 19339 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-en+boldquot: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-en+boldquot: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-en+quot: PKGSIZE changed from 18915 to 19167 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-en+quot: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-en+quot: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-eo: PKGSIZE changed from 18025 to 18127 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-eo: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-eo: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-es: PKGSIZE changed from 19270 to 19375 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-es: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-es: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-fi: PKGSIZE changed from 18997 to 19097 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-fi: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-fi: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-fr: PKGSIZE changed from 21339 to 21449 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-fr: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-fr: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-ga: PKGSIZE changed from 19179 to 19278 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-ga: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-ga: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-hr: PKGSIZE changed from 18516 to 18619 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-hr: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-hr: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-ka: PKGSIZE changed from 5040 to 5225 (+4%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-ka: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-ka: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-ko: PKGSIZE changed from 19484 to 19584 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-ko: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-ko: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-lv: PKGSIZE changed from 20131 to 20230 (+0%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-lv: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-lv: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-nl: PKGSIZE changed from 19979 to 20082 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-nl: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-nl: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-pl: PKGSIZE changed from 20265 to 20373 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-pl: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-pl: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-pt-br: PKGSIZE changed from 20368 to 20472 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-pt-br: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-pt-br: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-pt: PKGSIZE changed from 20068 to 20174 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-pt: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-pt: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-ro: PKGSIZE changed from 21269 to 21383 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-ro: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-ro: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-ru: PKGSIZE changed from 24488 to 24624 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-ru: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-ru: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-sr: PKGSIZE changed from 22953 to 23083 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-sr: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-sr: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-sv: PKGSIZE changed from 19766 to 19872 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-sv: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-sv: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-tr: PKGSIZE changed from 18677 to 18783 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-tr: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-tr: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-uk: PKGSIZE changed from 26195 to 26325 (+0%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-uk: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-uk: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-vi: PKGSIZE changed from 19978 to 20089 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-vi: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-vi: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-zh-cn: PKGSIZE changed from 17348 to 17441 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-zh-cn: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-zh-cn: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-locale-zh-tw: PKGSIZE changed from 17503 to 17596 (+1%)
+packages/x86-64-v3-poky-linux/flex/flex-locale-zh-tw: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-locale-zh-tw: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-ptest: PKGSIZE changed from 47788806 to 50977719 (+7%)
+packages/x86-64-v3-poky-linux/flex/flex-ptest: FILELIST: added "/usr/lib/flex/ptest/start_stack_top_reentrant.o /usr/lib/flex/ptest/start_stack_top_reentrant.l /usr/lib/flex/ptest/start_stack_top_reentrant.c /usr/lib/flex/ptest/start_stack_top_c99.o /usr/lib/flex/ptest/start_stack_top_c99.l /usr/lib/flex/ptest/start_stack_top_cxx.o /usr/lib/flex/ptest/bufsize_const_c99 /usr/lib/flex/ptest/outfile_delete.od /usr/lib/flex/ptest/noyypanic_cxx.ll /usr/lib/flex/ptest/start_stack_top_c99.c /usr/lib/flex/ptest/start_stack_top_cxx.cc /usr/lib/flex/ptest/cxx_yyinput_eof.cc /usr/lib/flex/ptest/yyinput_eof.c /usr/lib/flex/ptest/restart_null_r.o /usr/lib/flex/ptest/yyinput_eof /usr/lib/flex/ptest/restart_null_c99 /usr/lib/flex/ptest/restart_null_r.l /usr/lib/flex/ptest/restart_null_r.c /usr/lib/flex/ptest/restart_null_c99.o /usr/lib/flex/ptest/cxx_yyinput_eof.o /usr/lib/flex/ptest/yyinput_eof.o /usr/lib/flex/ptest/yyinput_eof.l /usr/lib/flex/ptest/restart_null_c99.l /usr/lib/flex/ptest/yyinput_e
+ of_r /usr/lib/flex/ptest/start_stack_top_c99 /usr/lib/flex/ptest/start_stack_top.c /usr/lib/flex/ptest/noyypanic.c /usr/lib/flex/ptest/noyypanic.o /usr/lib/flex/ptest/start_stack_top_cxx.ll /usr/lib/flex/ptest/noyypanic_cxx /usr/lib/flex/ptest/line_filename.lf /usr/lib/flex/ptest/option_value.ov /usr/lib/flex/ptest/start_stack_top.l /usr/lib/flex/ptest/start_stack_top.o /usr/lib/flex/ptest/noyypanic_cxx.cc /usr/lib/flex/ptest/cxx_yyinput_eof.ll /usr/lib/flex/ptest/bufsize_const_c99.l /usr/lib/flex/ptest/bufsize_const_c99.o /usr/lib/flex/ptest/noyypanic.l /usr/lib/flex/ptest/noyypanic_reentrant.c /usr/lib/flex/ptest/restart_null_r /usr/lib/flex/ptest/cxx_yyinput_eof /usr/lib/flex/ptest/noyypanic_reentrant.l /usr/lib/flex/ptest/noyypanic_reentrant.o /usr/lib/flex/ptest/bufsize_const_c99.c /usr/lib/flex/ptest/noyypanic_cxx.o /usr/lib/flex/ptest/recursive_definition.rd /usr/lib/flex/ptest/yyinput_eof_c99.c /usr/lib/flex/ptest/start_stack_top /usr/lib/flex/ptest/restart_null.c /usr/lib/f
+ lex/ptest/yywrap_declaration.ywd /usr/lib/flex/ptest/restart_null.o /usr/lib/flex/ptest/restart_null.l /usr/lib/flex/ptest/restart_null_c99.c /usr/lib/flex/ptest/yyinput_eof_c99.l /usr/lib/flex/ptest/noyypanic /usr/lib/flex/ptest/yyinput_eof_r.c /usr/lib/flex/ptest/yyinput_eof_c99.o /usr/lib/flex/ptest/start_stack_top_cxx /usr/lib/flex/ptest/restart_null /usr/lib/flex/ptest/start_stack_top_reentrant /usr/lib/flex/ptest/yyinput_eof_r.l /usr/lib/flex/ptest/yyinput_eof_c99 /usr/lib/flex/ptest/noyypanic_reentrant /usr/lib/flex/ptest/yyinput_eof_r.o"
+packages/x86-64-v3-poky-linux/flex/flex-ptest: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-ptest: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-src: PKGSIZE changed from 20715442 to 21934131 (+6%)
+packages/x86-64-v3-poky-linux/flex/flex-src: FILELIST: directory renamed /usr/src/debug/flex/2.7.18/src -> /usr/src/debug/flex/2.7.24/src, removed "/usr/src/debug/flex/2.7.18/tests/bison_nr_scanner.h /usr/src/debug/flex/2.7.18/tests/bison_nr_scanner.c /usr/src/debug/flex/2.7.18/tests/yymoreunput_c99.c /usr/src/debug/flex/2.7.18/tests/yylessbol0_r.c /usr/src/debug/flex/2.7.18/tests/flex_debug_prefix_nr_main.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cae.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cam.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cem.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-CxF.opt.c /usr/src/debug/flex/2.7.18/tests/basic_c99.c /usr/src/debug/flex/2.7.18/tests/yyextra_c99.c /usr/src/debug/flex/2.7.18/tests/yytext_input.c /usr/src/debug/flex/2.7.18/tests/include_by_push.direct.c /usr/src/debug/flex/2.7.18/tests/quoteincomment_r.c /usr/src/debug/flex/2.7.18/tests/yyunput_c99.c /usr/src/debug/flex/2.7.18/tests/preposix_r.c
+  /usr/src/debug/flex/2.7.18/tests/yymorearrayless_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Caef.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Caem.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Caef.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Caef.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Caem.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Caem.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Caef.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Caem.ver.c /usr/src/debug/flex/2.7.18/tests/reject_r.c /usr/src/debug/flex/2.7.18/tests/basic_nr.c /usr/src/debug/flex/2.7.18/tests/reject_c99.c /usr/src/debug/flex/2.7.18/tests/fast_nul_tables.c /usr/src/debug/flex/2.7.18/tests/at_bol_member.c /usr/src/debug/flex/2.7.18/tests/yylessbol_nr.c /usr/src/debug/flex/2.7.18/tests/array_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Ca.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Ce.opt.c /usr/src/debu
+ g/flex/2.7.18/tests/tableopts_opt_c99-Cf.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-Cm.opt.c /usr/src/debug/flex/2.7.18/tests/prefix_nr.c /usr/src/debug/flex/2.7.18/tests/mem_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Ca.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Ce.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cf.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cm.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Ca.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Ce.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cf.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cm.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Ca.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Ce.ver.c /usr/src/debug/flex/2.7.18/tests/extended_r.c /usr/src/debug/flex/2.7.18/tests/yyterminate.c /usr/src/debug/flex/2.7.18/tests/alloc_extra_r.c /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_main.cc /usr/src/debug/flex/2.
+ 7.18/tests/start_stack_underflow.c /usr/src/debug/flex/2.7.18/tests/flex_debug_nr_scanner.c /usr/src/debug/flex/2.7.18/tests/scan_length_c99.c /usr/src/debug/flex/2.7.18/tests/top_main.c /usr/src/debug/flex/2.7.18/tests/yyinput_buffer.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Caef.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Caem.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_c99-CaexF.opt.c /usr/src/debug/flex/2.7.18/tests/cxx_nodefault.cc /usr/src/debug/flex/2.7.18/tests/tables_fload_bad.c /usr/src/debug/flex/2.7.18/tests/cxx_yy_input.cc /usr/src/debug/flex/2.7.18/tests/fatal_error_name.c /usr/src/debug/flex/2.7.18/tests/yyless_r.c /usr/src/debug/flex/2.7.18/tests/yymore_r.c /usr/src/debug/flex/2.7.18/tests/array_nr.c /usr/src/debug/flex/2.7.18/tests/legacy_hooks.c /usr/src/debug/flex/2.7.18/tests/yyless_c99.c /usr/src/debug/flex/2.7.18/tests/yymore_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Ca.ser.c /usr/src/debug/flex/2.7.18/tests/tableo
+ pts_ser_nr-Ce.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cf.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cm.ser.c /usr/src/debug/flex/2.7.18/tests/yyunput_nr.c /usr/src/debug/flex/2.7.18/tests/yyextra_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Ca.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Ce.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cf.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cm.ver.c /usr/src/debug/flex/2.7.18/tests/yyless_nr.c /usr/src/debug/flex/2.7.18/tests/yymore_nr.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitchafter_c99.c /usr/src/debug/flex/2.7.18/tests/yymoreunput_nr.c /usr/src/debug/flex/2.7.18/tests/yylessbol_r.c /usr/src/debug/flex/2.7.18/tests/yylessbol_c99.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_1.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_2.c /usr/src/debug/flex/2.7.18/tests/include_by_reentrant.direct.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_
+ 2.h /usr/src/debug/flex/2.7.18/tests/bol_nr.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_1.h /usr/src/debug/flex/2.7.18/tests/user_yy_functions.c /usr/src/debug/flex/2.7.18/tests/top.h /usr/src/debug/flex/2.7.18/tests/quoteincomment_nr.c /usr/src/debug/flex/2.7.18/tests/top.c /usr/src/debug/flex/2.7.18/tests/buffer_typedef_legacy.c /usr/src/debug/flex/2.7.18/tests/yyinput_buffer_c99.c /usr/src/debug/flex/2.7.18/tests/posix_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_r.c /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_c.cc /usr/src/debug/flex/2.7.18/tests/declared_yyinput_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Ca.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Ce.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cf.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cm.opt.c /usr/src/debug/flex/2.7.18/tests/fixedtrailing_c99.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_nr_main.c /usr/src/debug/flex/2.7.18/tests/yytext_input
+ _c99.c /usr/src/debug/flex/2.7.18/tests/bison_nr_main.c /usr/src/debug/flex/2.7.18/tests/at_bol_fast.c /usr/src/debug/flex/2.7.18/tests/debug_nr.c /usr/src/debug/flex/2.7.18/tests/lineno_r.c /usr/src/debug/flex/2.7.18/tests/yymoreunput_r.c /usr/src/debug/flex/2.7.18/tests/lineno_c99.c /usr/src/debug/flex/2.7.18/tests/vartrailing_c99.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitch_c99.c /usr/src/debug/flex/2.7.18/tests/yymorearray_nr.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitchafter_nr.c /usr/src/debug/flex/2.7.18/tests/cxx_yyunput_member.cc /usr/src/debug/flex/2.7.18/tests/yyterminate_cxx.cc /usr/src/debug/flex/2.7.18/tests/bison_yylloc_parser.c /usr/src/debug/flex/2.7.18/tests/bison_yylval_parser.c /usr/src/debug/flex/2.7.18/tests/header_nr_main.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_parser.h /usr/src/debug/flex/2.7.18/tests/bison_yylval_parser.h /usr/src/debug/flex/2.7.18/tests/bison_yylloc_parser.y /usr/src/debug/flex/2.7.18/tests/bison_yylval_parser.y /usr/
+ src/debug/flex/2.7.18/tests/quoteincomment_c99.c /usr/src/debug/flex/2.7.18/tests/cxx_multiple_scanners_1.cc /usr/src/debug/flex/2.7.18/tests/cxx_multiple_scanners_2.cc /usr/src/debug/flex/2.7.18/tests/extended_c99.c /usr/src/debug/flex/2.7.18/tests/quotes.c /usr/src/debug/flex/2.7.18/tests/flex_debug_nr_main.c /usr/src/debug/flex/2.7.18/tests/no_backing_up.c /usr/src/debug/flex/2.7.18/tests/rescan_nr.direct.c /usr/src/debug/flex/2.7.18/tests/array_c99.c /usr/src/debug/flex/2.7.18/tests/cxx_yydecl_yyclass.cc /usr/src/debug/flex/2.7.18/tests/cxx_buffer_stack.cc /usr/src/debug/flex/2.7.18/tests/vartrailing_nr.c /usr/src/debug/flex/2.7.18/tests/cxx_buffer_typedef_legacy.cc /usr/src/debug/flex/2.7.18/tests/start_stack_underflow_c99.c /usr/src/debug/flex/2.7.18/tests/fast_nul.c /usr/src/debug/flex/2.7.18/tests/cxx_multiple_scanners_main.cc /usr/src/debug/flex/2.7.18/tests/cxx_legacy_members.cc /usr/src/debug/flex/2.7.18/tests/string_r.c /usr/src/debug/flex/2.7.18/tests/string_c99.c /usr/
+ src/debug/flex/2.7.18/tests/cxx_basic.cc /usr/src/debug/flex/2.7.18/tests/yylessbol0_nr.c /usr/src/debug/flex/2.7.18/tests/debug_r.c /usr/src/debug/flex/2.7.18/tests/scan_length.direct.c /usr/src/debug/flex/2.7.18/tests/noyyread.c /usr/src/debug/flex/2.7.18/tests/lineno_generated.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitchafter_r.c /usr/src/debug/flex/2.7.18/tests/user_input_r.c /usr/src/debug/flex/2.7.18/tests/lineno_generated.l /usr/src/debug/flex/2.7.18/tests/noyyread_cxx.cc /usr/src/debug/flex/2.7.18/tests/cxx_restart.cc /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_1.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_1.h /usr/src/debug/flex/2.7.18/tests/yymorearrayrefill_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-CaexF.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-CaexF.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-CaexF.ser.c /usr/src/debug/flex/2.7.18/tests/legacy_defines_nr.c /usr/src/debug/flex/2.7.18/tests/header_r_main.c /
+ usr/src/debug/flex/2.7.18/tests/state_buf_push.direct.c /usr/src/debug/flex/2.7.18/tests/yymorearrayrefill_nr.c /usr/src/debug/flex/2.7.18/tests/tables_verify_bad.c /usr/src/debug/flex/2.7.18/tests/mem_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-CxF.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cae.ser.c /usr/src/debug/flex/2.7.18/tests/defaultrule_nr.c /usr/src/debug/flex/2.7.18/tests/no_input_unput_r.c /usr/src/debug/flex/2.7.18/tests/lineno_nr.c /usr/src/debug/flex/2.7.18/tests/header_nr_scanner.c /usr/src/debug/flex/2.7.18/tests/header_nr_scanner.h /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Caef.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Caem.ver.c /usr/src/debug/flex/2.7.18/tests/defaultrule_r.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_main.c /usr/src/debug/flex/2.7.18/tests/bison_yylval_main.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cae.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Cam.opt.c /usr/src/debug/flex
+ /2.7.18/tests/tableopts_opt_nr-Cem.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-CxF.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Caef.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cam.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cem.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-CxF.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-CxF.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cae.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cam.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Cem.ver.c /usr/src/debug/flex/2.7.18/tests/ccl_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-Caem.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Cae.ser.c /usr/src/debug/flex/2.7.18/tests/posixlycorrect_nr.c /usr/src/debug/flex/2.7.18/tests/yywrap_r.i3.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cf.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cm.ver.c /usr/src/debug/flex/2.7.18/tests/ccl
+ _r.c /usr/src/debug/flex/2.7.18/tests/alloc_extra_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cae.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cam.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cem.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-CxF.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cae.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cam.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cem.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-CxF.ver.c /usr/src/debug/flex/2.7.18/tests/bison_nr_parser.c /usr/src/debug/flex/2.7.18/tests/defaultrule_c99.c /usr/src/debug/flex/2.7.18/tests/line_directives.c /usr/src/debug/flex/2.7.18/tests/bison_nr_parser.h /usr/src/debug/flex/2.7.18/tests/bison_nr_parser.y /usr/src/debug/flex/2.7.18/tests/yymorearrayrefill_c99.c /usr/src/debug/flex/2.7.18/tests/basic_r.c /usr/src/debug/flex/2.7.18/tests/bol_c99.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitch_r.c 
+ /usr/src/debug/flex/2.7.18/tests/yy_break.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_scanner.h /usr/src/debug/flex/2.7.18/tests/bison_yylval_scanner.h /usr/src/debug/flex/2.7.18/tests/flexname_r.c /usr/src/debug/flex/2.7.18/tests/bison_yylloc_scanner.c /usr/src/debug/flex/2.7.18/tests/bison_yylval_scanner.c /usr/src/debug/flex/2.7.18/tests/yymorearrayswitch_nr.c /usr/src/debug/flex/2.7.18/tests/preposix_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-CaexF.ser.c /usr/src/debug/flex/2.7.18/tests/yyunput_r.c /usr/src/debug/flex/2.7.18/tests/buf_size_section1.c /usr/src/debug/flex/2.7.18/tests/yymorearrayless_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-CaexF.ver.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_main.c /usr/src/debug/flex/2.7.18/tests/header_r_scanner.h /usr/src/debug/flex/2.7.18/tests/full_8bit.c /usr/src/debug/flex/2.7.18/tests/header_r_scanner.c /usr/src/debug/flex/2.7.18/tests/yymorearraybol_r.c /usr/src/debug/flex/2.7.18/tests/fixedtrail
+ ing_r.c /usr/src/debug/flex/2.7.18/tests/echo_override_r.c /usr/src/debug/flex/2.7.18/tests/debug_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_nr-CaexF.opt.c /usr/src/debug/flex/2.7.18/tests/batch_nul_c99.c /usr/src/debug/flex/2.7.18/tests/scan_length.h /usr/src/debug/flex/2.7.18/tests/rescan_r.direct.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_2.c /usr/src/debug/flex/2.7.18/tests/yymorearray_r.c /usr/src/debug/flex/2.7.18/tests/multiple_scanners_r_2.h /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_flex_first.cc /usr/src/debug/flex/2.7.18/tests/input_yyless_c99.c /usr/src/debug/flex/2.7.18/tests/posix_nr.c /usr/src/debug/flex/2.7.18/tests/prefix_r.c /usr/src/debug/flex/2.7.18/tests/prefix_c99.c /usr/src/debug/flex/2.7.18/tests/ccl_c99.c /usr/src/debug/flex/2.7.18/tests/input_yyless.c /usr/src/debug/flex/2.7.18/tests/reject_nr.c /usr/src/debug/flex/2.7.18/tests/fixedtrailing_nr.c /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_cpp.cc /usr/src/debug/flex/2.
+ 7.18/tests/tableopts_nr.c /usr/src/debug/flex/2.7.18/tests/extended_nr.c /usr/src/debug/flex/2.7.18/tests/cxx_yywrap.cc /usr/src/debug/flex/2.7.18/tests/include_by_buffer.direct.c /usr/src/debug/flex/2.7.18/tests/mem_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-CaexF.opt.c /usr/src/debug/flex/2.7.18/tests/tables_bad.h /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Ca.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Ce.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cf.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_c99-Cm.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Ca.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Ce.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cf.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_c99-Cm.ver.c /usr/src/debug/flex/2.7.18/tests/unput_input.c /usr/src/debug/flex/2.7.18/tests/flexname_c99.c /usr/src/debug/flex/2.7.18/tests/cxx_reject.cc /usr/src/debug/flex/2.7.18/tests/large_tables.
+ c /usr/src/debug/flex/2.7.18/tests/yymorearrayless_c99.c /usr/src/debug/flex/2.7.18/tests/eof_continued.c /usr/src/debug/flex/2.7.18/tests/declared_yyinput.c /usr/src/debug/flex/2.7.18/tests/declared_yyunput.c /usr/src/debug/flex/2.7.18/tests/cxx_c_buffer_state_c.h /usr/src/debug/flex/2.7.18/tests/tableopts_c99.c /usr/src/debug/flex/2.7.18/tests/yymorearray_c99.c /usr/src/debug/flex/2.7.18/tests/yymorearraybol_nr.c /usr/src/debug/flex/2.7.18/tests/flex_debug_prefix_nr_scanner.c /usr/src/debug/flex/2.7.18/tests/yylessbol0_c99.c /usr/src/debug/flex/2.7.18/tests/pthread.c /usr/src/debug/flex/2.7.18/tests/posix_r.c /usr/src/debug/flex/2.7.18/tests/flexname_nr.c /usr/src/debug/flex/2.7.18/tests/batch_nul.c /usr/src/debug/flex/2.7.18/tests/string_nr.c /usr/src/debug/flex/2.7.18/tests/vartrailing_r.c /usr/src/debug/flex/2.7.18/tests/lexcompat_nr.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Caef.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_nr-Caem.ser.c /usr/src/debug/flex/2.
+ 7.18/tests/tableopts_ver_nr-Caef.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-Caem.ver.c /usr/src/debug/flex/2.7.18/tests/noyyread_r.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-CxF.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cae.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cam.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_opt_r-Cem.opt.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cam.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-Cem.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ser_r-CxF.ser.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cae.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cam.ver.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_r-Cem.ver.c /usr/src/debug/flex/2.7.18/tests/preposix_c99.c /usr/src/debug/flex/2.7.18/tests/tableopts_ver_nr-CaexF.ver.c /usr/src/debug/flex/2.7.18/tests/bol_r.c /usr/src/debug/flex/2.7.18/tests/yymorearraybol_c99.c /usr/src/debug/flex/2.7.18/tests/long_call_c99.c", added
+  "/usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-CaexF.ver.c /usr/src/debug/flex/2.7.24/tests/no_input_unput_r.c /usr/src/debug/flex/2.7.24/tests/yymore_c99.c /usr/src/debug/flex/2.7.24/tests/yyless_c99.c /usr/src/debug/flex/2.7.24/tests/header_r_main.c /usr/src/debug/flex/2.7.24/tests/bison_yylloc_scanner.h /usr/src/debug/flex/2.7.24/tests/bison_yylval_scanner.h /usr/src/debug/flex/2.7.24/tests/start_stack_top_reentrant.c /usr/src/debug/flex/2.7.24/tests/bison_yylloc_scanner.c /usr/src/debug/flex/2.7.24/tests/bison_yylval_scanner.c /usr/src/debug/flex/2.7.24/tests/preposix_nr.c /usr/src/debug/flex/2.7.24/tests/yymorearrayrefill_nr.c /usr/src/debug/flex/2.7.24/tests/top_main.c /usr/src/debug/flex/2.7.24/tests/fixedtrailing_c99.c /usr/src/debug/flex/2.7.24/tests/noyypanic_cxx.cc /usr/src/debug/flex/2.7.24/tests/multiple_scanners_nr_1.h /usr/src/debug/flex/2.7.24/tests/multiple_scanners_nr_2.h /usr/src/debug/flex/2.7.24/tests/quotes.c /usr/src/debug/flex/2.7.24/tests/multiple_scan
+ ners_nr_1.c /usr/src/debug/flex/2.7.24/tests/multiple_scanners_nr_2.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-CaexF.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-CaexF.ver.c /usr/src/debug/flex/2.7.24/tests/legacy_defines_nr.c /usr/src/debug/flex/2.7.24/tests/declared_yyinput_r.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Cm.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Ca.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Ce.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-Ca.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-Ce.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-Cf.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-Cm.opt.c /usr/src/debug/flex/2.7.24/tests/multiple_scanners_r_2.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Ca.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Cf.ser.c /usr/src/debug/flex/2.7.24/tests/multiple_scanners_r_2.h /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Ca.opt.c /us
+ r/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Ce.opt.c /usr/src/debug/flex/2.7.24/tests/debug_r.c /usr/src/debug/flex/2.7.24/tests/bison_yylloc_main.c /usr/src/debug/flex/2.7.24/tests/bison_yylval_main.c /usr/src/debug/flex/2.7.24/tests/lineno_nr.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Cam.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Cem.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-CxF.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Cae.opt.c /usr/src/debug/flex/2.7.24/tests/yymorearraybol_nr.c /usr/src/debug/flex/2.7.24/tests/yymorearrayrefill_c99.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-CaexF.ser.c /usr/src/debug/flex/2.7.24/tests/cxx_nodefault.cc /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-CaexF.opt.c /usr/src/debug/flex/2.7.24/tests/start_stack_underflow_c99.c /usr/src/debug/flex/2.7.24/tests/batch_nul.c /usr/src/debug/flex/2.7.24/tests/yymoreunput_c99.c /usr/src/debug/flex/2.7.24/tests/yymorearray_r.c /usr/src/debug/
+ flex/2.7.24/tests/quoteincomment_c99.c /usr/src/debug/flex/2.7.24/tests/legacy_hooks.c /usr/src/debug/flex/2.7.24/tests/vartrailing_c99.c /usr/src/debug/flex/2.7.24/tests/header_nr_scanner.c /usr/src/debug/flex/2.7.24/tests/header_nr_scanner.h /usr/src/debug/flex/2.7.24/tests/start_stack_top_c99.c /usr/src/debug/flex/2.7.24/tests/quoteincomment_nr.c /usr/src/debug/flex/2.7.24/tests/yymorearrayswitchafter_nr.c /usr/src/debug/flex/2.7.24/tests/debug_nr.c /usr/src/debug/flex/2.7.24/tests/lineno_r.c /usr/src/debug/flex/2.7.24/tests/yymorearrayswitch_c99.c /usr/src/debug/flex/2.7.24/tests/yymoreunput_r.c /usr/src/debug/flex/2.7.24/tests/full_8bit.c /usr/src/debug/flex/2.7.24/tests/ccl_c99.c /usr/src/debug/flex/2.7.24/tests/string_nr.c /usr/src/debug/flex/2.7.24/tests/ccl_r.c /usr/src/debug/flex/2.7.24/tests/cxx_basic.cc /usr/src/debug/flex/2.7.24/tests/header_r_scanner.h /usr/src/debug/flex/2.7.24/tests/header_r_scanner.c /usr/src/debug/flex/2.7.24/tests/buffer_typedef_legacy.c /usr/src/
+ debug/flex/2.7.24/tests/string_c99.c /usr/src/debug/flex/2.7.24/tests/yymorearraybol_c99.c /usr/src/debug/flex/2.7.24/tests/yyterminate_cxx.cc /usr/src/debug/flex/2.7.24/tests/bufsize_const_c99.c /usr/src/debug/flex/2.7.24/tests/fast_nul.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Ca.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Ce.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Cf.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Cm.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-Caef.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-Caem.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-CaexF.opt.c /usr/src/debug/flex/2.7.24/tests/user_input_r.c /usr/src/debug/flex/2.7.24/tests/yymorearrayswitchafter_r.c /usr/src/debug/flex/2.7.24/tests/array_nr.c /usr/src/debug/flex/2.7.24/tests/yyinput_eof_c99.c /usr/src/debug/flex/2.7.24/tests/yyless_r.c /usr/src/debug/flex/2.7.24/tests/yymore_r.c /usr/src/debug/flex/2.7.24/tests/yylessbo
+ l0_r.c /usr/src/debug/flex/2.7.24/tests/yymorearrayswitchafter_c99.c /usr/src/debug/flex/2.7.24/tests/ccl_nr.c /usr/src/debug/flex/2.7.24/tests/yytext_input_c99.c /usr/src/debug/flex/2.7.24/tests/alloc_extra_r.c /usr/src/debug/flex/2.7.24/tests/yymoreunput_nr.c /usr/src/debug/flex/2.7.24/tests/yyinput_buffer.c /usr/src/debug/flex/2.7.24/tests/preposix_r.c /usr/src/debug/flex/2.7.24/tests/yylessbol_c99.c /usr/src/debug/flex/2.7.24/tests/basic_r.c /usr/src/debug/flex/2.7.24/tests/bol_c99.c /usr/src/debug/flex/2.7.24/tests/reject_nr.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-CaexF.ver.c /usr/src/debug/flex/2.7.24/tests/extended_r.c /usr/src/debug/flex/2.7.24/tests/yylessbol0_nr.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-Cae.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-Cam.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-Cem.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-CxF.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Cae.ver
+ .c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Cam.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Cem.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-CxF.ver.c /usr/src/debug/flex/2.7.24/tests/yyinput_eof_r.c /usr/src/debug/flex/2.7.24/tests/cxx_c_buffer_state_main.cc /usr/src/debug/flex/2.7.24/tests/prefix_c99.c /usr/src/debug/flex/2.7.24/tests/echo_override_r.c /usr/src/debug/flex/2.7.24/tests/yyunput_r.c /usr/src/debug/flex/2.7.24/tests/cxx_yy_input.cc /usr/src/debug/flex/2.7.24/tests/input_yyless.c /usr/src/debug/flex/2.7.24/tests/cxx_yywrap.cc /usr/src/debug/flex/2.7.24/tests/yytext_input.c /usr/src/debug/flex/2.7.24/tests/include_by_push.direct.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Caef.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Caem.opt.c /usr/src/debug/flex/2.7.24/tests/input_yyless_c99.c /usr/src/debug/flex/2.7.24/tests/scan_length.h /usr/src/debug/flex/2.7.24/tests/cxx_multiple_scanners_main.cc /usr/src/debug/flex/2.7.24
+ /tests/noyyread.c /usr/src/debug/flex/2.7.24/tests/multiple_scanners_r_1.c /usr/src/debug/flex/2.7.24/tests/multiple_scanners_r_1.h /usr/src/debug/flex/2.7.24/tests/tableopts_r.c /usr/src/debug/flex/2.7.24/tests/debug_c99.c /usr/src/debug/flex/2.7.24/tests/array_r.c /usr/src/debug/flex/2.7.24/tests/cxx_restart.cc /usr/src/debug/flex/2.7.24/tests/large_tables.c /usr/src/debug/flex/2.7.24/tests/cxx_buffer_stack.cc /usr/src/debug/flex/2.7.24/tests/yyless_nr.c /usr/src/debug/flex/2.7.24/tests/yymore_nr.c /usr/src/debug/flex/2.7.24/tests/at_bol_member.c /usr/src/debug/flex/2.7.24/tests/cxx_c_buffer_state_cpp.cc /usr/src/debug/flex/2.7.24/tests/start_stack_underflow.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Ca.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Ce.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Cf.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Cm.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-Ca.ser.c /usr/src/debug/flex/2.7.24
+ /tests/tableopts_ser_c99-Ce.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-Cf.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_c99-Cm.ser.c /usr/src/debug/flex/2.7.24/tests/yylessbol_r.c /usr/src/debug/flex/2.7.24/tests/bison_nr_scanner.h /usr/src/debug/flex/2.7.24/tests/yy_break.c /usr/src/debug/flex/2.7.24/tests/bison_nr_scanner.c /usr/src/debug/flex/2.7.24/tests/yymorearraybol_r.c /usr/src/debug/flex/2.7.24/tests/noyypanic.c /usr/src/debug/flex/2.7.24/tests/start_stack_top_cxx.cc /usr/src/debug/flex/2.7.24/tests/yyinput_eof.c /usr/src/debug/flex/2.7.24/tests/user_yy_functions.c /usr/src/debug/flex/2.7.24/tests/lineno_generated.c /usr/src/debug/flex/2.7.24/tests/fixedtrailing_r.c /usr/src/debug/flex/2.7.24/tests/lineno_generated.l /usr/src/debug/flex/2.7.24/tests/unput_input.c /usr/src/debug/flex/2.7.24/tests/bison_yylloc_parser.h /usr/src/debug/flex/2.7.24/tests/bison_yylval_parser.h /usr/src/debug/flex/2.7.24/tests/yyinput_buffer_c99.c /usr/src/debug/flex/2.7.24/te
+ sts/bison_yylloc_parser.c /usr/src/debug/flex/2.7.24/tests/bison_yylval_parser.c /usr/src/debug/flex/2.7.24/tests/declared_yyinput.c /usr/src/debug/flex/2.7.24/tests/declared_yyunput.c /usr/src/debug/flex/2.7.24/tests/include_by_buffer.direct.c /usr/src/debug/flex/2.7.24/tests/bison_yylloc_parser.y /usr/src/debug/flex/2.7.24/tests/bison_yylval_parser.y /usr/src/debug/flex/2.7.24/tests/noyypanic_reentrant.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-CaexF.ser.c /usr/src/debug/flex/2.7.24/tests/extended_nr.c /usr/src/debug/flex/2.7.24/tests/yymorearrayrefill_r.c /usr/src/debug/flex/2.7.24/tests/bison_nr_parser.y /usr/src/debug/flex/2.7.24/tests/include_by_reentrant.direct.c /usr/src/debug/flex/2.7.24/tests/string_r.c /usr/src/debug/flex/2.7.24/tests/bison_nr_parser.c /usr/src/debug/flex/2.7.24/tests/defaultrule_c99.c /usr/src/debug/flex/2.7.24/tests/line_directives.c /usr/src/debug/flex/2.7.24/tests/yymorearray_c99.c /usr/src/debug/flex/2.7.24/tests/bison_nr_parser.h /usr/src/d
+ ebug/flex/2.7.24/tests/mem_nr.c /usr/src/debug/flex/2.7.24/tests/defaultrule_r.c /usr/src/debug/flex/2.7.24/tests/flex_debug_prefix_nr_main.c /usr/src/debug/flex/2.7.24/tests/fatal_error_name.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-Caef.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-Caem.ser.c /usr/src/debug/flex/2.7.24/tests/eof_continued.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Caef.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Caem.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Caef.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Caem.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Caef.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Caem.ver.c /usr/src/debug/flex/2.7.24/tests/posix_r.c /usr/src/debug/flex/2.7.24/tests/pthread.c /usr/src/debug/flex/2.7.24/tests/yymorearrayswitch_r.c /usr/src/debug/flex/2.7.24/tests/prefix_nr.c /usr/src/debug/flex/2.7.24/tests/quoteincomment_r.c /usr/src/debug/flex/2.7.24/tests
+ /tableopts_opt_r-Caef.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-Caem.opt.c /usr/src/debug/flex/2.7.24/tests/yywrap_r.i3.c /usr/src/debug/flex/2.7.24/tests/yylessbol0_c99.c /usr/src/debug/flex/2.7.24/tests/yyterminate.c /usr/src/debug/flex/2.7.24/tests/cxx_yyunput_member.cc /usr/src/debug/flex/2.7.24/tests/multiple_scanners_nr_main.c /usr/src/debug/flex/2.7.24/tests/reject_c99.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-CaexF.opt.c /usr/src/debug/flex/2.7.24/tests/vartrailing_nr.c /usr/src/debug/flex/2.7.24/tests/cxx_yyinput_eof.cc /usr/src/debug/flex/2.7.24/tests/top.h /usr/src/debug/flex/2.7.24/tests/top.c /usr/src/debug/flex/2.7.24/tests/cxx_multiple_scanners_1.cc /usr/src/debug/flex/2.7.24/tests/cxx_multiple_scanners_2.cc /usr/src/debug/flex/2.7.24/tests/defaultrule_nr.c /usr/src/debug/flex/2.7.24/tests/yymorearray_nr.c /usr/src/debug/flex/2.7.24/tests/cxx_reject.cc /usr/src/debug/flex/2.7.24/tests/no_backing_up.c /usr/src/debug/flex/2.7.24/tests/posix_nr.c /
+ usr/src/debug/flex/2.7.24/tests/prefix_r.c /usr/src/debug/flex/2.7.24/tests/start_stack_top.c /usr/src/debug/flex/2.7.24/tests/rescan_r.direct.c /usr/src/debug/flex/2.7.24/tests/bol_nr.c /usr/src/debug/flex/2.7.24/tests/restart_null.c /usr/src/debug/flex/2.7.24/tests/preposix_c99.c /usr/src/debug/flex/2.7.24/tests/header_nr_main.c /usr/src/debug/flex/2.7.24/tests/scan_length.direct.c /usr/src/debug/flex/2.7.24/tests/tables_bad.h /usr/src/debug/flex/2.7.24/tests/restart_null_r.c /usr/src/debug/flex/2.7.24/tests/vartrailing_r.c /usr/src/debug/flex/2.7.24/tests/batch_nul_c99.c /usr/src/debug/flex/2.7.24/tests/basic_c99.c /usr/src/debug/flex/2.7.24/tests/tableopts_c99.c /usr/src/debug/flex/2.7.24/tests/cxx_buffer_typedef_legacy.cc /usr/src/debug/flex/2.7.24/tests/extended_c99.c /usr/src/debug/flex/2.7.24/tests/cxx_c_buffer_state_c.h /usr/src/debug/flex/2.7.24/tests/state_buf_push.direct.c /usr/src/debug/flex/2.7.24/tests/bison_nr_main.c /usr/src/debug/flex/2.7.24/tests/scan_length_c99.c
+  /usr/src/debug/flex/2.7.24/tests/yylessbol_nr.c /usr/src/debug/flex/2.7.24/tests/yymorearrayless_nr.c /usr/src/debug/flex/2.7.24/tests/yyextra_c99.c /usr/src/debug/flex/2.7.24/tests/yyunput_c99.c /usr/src/debug/flex/2.7.24/tests/mem_r.c /usr/src/debug/flex/2.7.24/tests/flex_debug_nr_scanner.c /usr/src/debug/flex/2.7.24/tests/posixlycorrect_nr.c /usr/src/debug/flex/2.7.24/tests/alloc_extra_c99.c /usr/src/debug/flex/2.7.24/tests/flexname_nr.c /usr/src/debug/flex/2.7.24/tests/tables_fload_bad.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Caef.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_c99-Caem.ver.c /usr/src/debug/flex/2.7.24/tests/yyextra_nr.c /usr/src/debug/flex/2.7.24/tests/yyunput_nr.c /usr/src/debug/flex/2.7.24/tests/cxx_c_buffer_state_flex_first.cc /usr/src/debug/flex/2.7.24/tests/lexcompat_nr.c /usr/src/debug/flex/2.7.24/tests/array_c99.c /usr/src/debug/flex/2.7.24/tests/yymorearrayless_c99.c /usr/src/debug/flex/2.7.24/tests/cxx_yydecl_yyclass.cc /usr/src/debug
+ /flex/2.7.24/tests/flexname_r.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Caef.opt.c /usr/src/debug/flex/2.7.24/tests/cxx_legacy_members.cc /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Caem.opt.c /usr/src/debug/flex/2.7.24/tests/multiple_scanners_r_main.c /usr/src/debug/flex/2.7.24/tests/lineno_c99.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Cf.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_nr-Cm.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-Ca.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-Ce.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-Cf.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-Cm.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Ca.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Ce.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Cf.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Cm.ver.c /usr/src/debug/flex/2.7.24/tests/flexname_c99.c /usr/src/debug/flex/2.7.24/tests/rescan_nr
+ .direct.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Ce.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Cf.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Cm.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Cae.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Cam.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-Cem.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_c99-CxF.opt.c /usr/src/debug/flex/2.7.24/tests/tables_verify_bad.c /usr/src/debug/flex/2.7.24/tests/fast_nul_tables.c /usr/src/debug/flex/2.7.24/tests/long_call_c99.c /usr/src/debug/flex/2.7.24/tests/buf_size_section1.c /usr/src/debug/flex/2.7.24/tests/bol_r.c /usr/src/debug/flex/2.7.24/tests/cxx_c_buffer_state_c.cc /usr/src/debug/flex/2.7.24/tests/flex_debug_nr_main.c /usr/src/debug/flex/2.7.24/tests/basic_nr.c /usr/src/debug/flex/2.7.24/tests/reject_r.c /usr/src/debug/flex/2.7.24/tests/restart_null_c99.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-Cae.ser.c /usr/src/de
+ bug/flex/2.7.24/tests/tableopts_ser_nr-Cam.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-Cem.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Cae.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Cam.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-Cem.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_nr-CxF.ver.c /usr/src/debug/flex/2.7.24/tests/fixedtrailing_nr.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_nr-CxF.ser.c /usr/src/debug/flex/2.7.24/tests/yymorearrayless_r.c /usr/src/debug/flex/2.7.24/tests/flex_debug_prefix_nr_scanner.c /usr/src/debug/flex/2.7.24/tests/tableopts_nr.c /usr/src/debug/flex/2.7.24/tests/yymorearrayswitch_nr.c /usr/src/debug/flex/2.7.24/tests/noyyread_cxx.cc /usr/src/debug/flex/2.7.24/tests/posix_c99.c /usr/src/debug/flex/2.7.24/tests/mem_c99.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Cae.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Cam.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Cem.ser.c /
+ usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-Cem.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-CxF.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ver_r-CxF.ver.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-Cae.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-Cam.opt.c /usr/src/debug/flex/2.7.24/tests/noyyread_r.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-Cem.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_opt_r-CxF.opt.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Cae.ser.c /usr/src/debug/flex/2.7.24/tests/tableopts_ser_r-Cam.ser.c /usr/src/debug/flex/2.7.24/tests/at_bol_fast.c"
+packages/x86-64-v3-poky-linux/flex/flex-src: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-src: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex-staticdev: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex-staticdev: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex/flex: PKGSIZE changed from 777964 to 791340 (+2%)
+packages/x86-64-v3-poky-linux/flex/flex: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex/flex: PV changed from "2.7.18" to "2.7.24"
+packages/x86-64-v3-poky-linux/flex: SRC_URI changed from "https://github.com/westes/flex/releases/download/v2.7.18/flex-2.7.18.tar.gz file://run-ptest file://0001-tests-add-a-target-for-building-tests-without-runnin.patch file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch" to "https://github.com/westes/flex/releases/download/v2.7.24/flex-2.7.24.tar.gz file://run-ptest file://0001-tests-add-a-target-for-building-tests-without-runnin.patch file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch"
+packages/x86-64-v3-poky-linux/flex: PKGV changed from 2.7.18 [default] to 2.7.24 [default]
+packages/x86-64-v3-poky-linux/flex: PV changed from "2.7.18" to "2.7.24"
+Changes to packages/x86_64-linux/elfutils-native (sysroot):
+  /usr/bin/eu-stackprof was added
 
---===============2426227249243244361==
+--===============4988486984794631488==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-Changes to packages/x86-64-v3-poky-linux/glib-2.0-initial (sysroot):
-  /usr/lib/libgio-2.0.so.0 changed symlink target from libgio-2.0.so.0.9000.2 to libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0 changed symlink target from libgirepository-2.0.so.0.9000.2 to libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0 changed symlink target from libglib-2.0.so.0.9000.2 to libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0 changed symlink target from libgmodule-2.0.so.0.9000.2 to libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0 changed symlink target from libgobject-2.0.so.0.9000.2 to libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0 changed symlink target from libgthread-2.0.so.0.9000.2 to libgthread-2.0.so.0.9000.3
-  /usr/lib/libgio-2.0.so.0.9000.2 moved to /usr/lib/libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0.9000.2 moved to /usr/lib/libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0.9000.2 moved to /usr/lib/libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0.9000.2 moved to /usr/lib/libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0.9000.2 moved to /usr/lib/libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0.9000.2 moved to /usr/lib/libgthread-2.0.so.0.9000.3
-  /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.2-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.3-gdb.py
-  /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.2-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.3-gdb.py
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0-locale-ca+valencia: PKGSIZE changed from 130719 to 149078 (+14%)
-packages/x86-64-v3-poky-linux/glib-2.0/glib-2.0: FILELIST: removed "/usr/lib/libgio-2.0.so.0.9000.2 /usr/lib/libgmodule-2.0.so.0.9000.2 /usr/lib/libgthread-2.0.so.0.9000.2 /usr/lib/libglib-2.0.so.0.9000.2 /usr/lib/libgobject-2.0.so.0.9000.2 /usr/lib/libgirepository-2.0.so.0.9000.2", added "/usr/lib/libgio-2.0.so.0.9000.3 /usr/lib/libgmodule-2.0.so.0.9000.3 /usr/lib/libglib-2.0.so.0.9000.3 /usr/lib/libgthread-2.0.so.0.9000.3 /usr/lib/libgobject-2.0.so.0.9000.3 /usr/lib/libgirepository-2.0.so.0.9000.3"
-Changes to packages/x86-64-v3-poky-linux/glib-2.0 (sysroot):
-  /usr/lib/libgio-2.0.so.0 changed symlink target from libgio-2.0.so.0.9000.2 to libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0 changed symlink target from libgirepository-2.0.so.0.9000.2 to libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0 changed symlink target from libglib-2.0.so.0.9000.2 to libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0 changed symlink target from libgmodule-2.0.so.0.9000.2 to libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0 changed symlink target from libgobject-2.0.so.0.9000.2 to libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0 changed symlink target from libgthread-2.0.so.0.9000.2 to libgthread-2.0.so.0.9000.3
-  /usr/lib/libgio-2.0.so.0.9000.2 moved to /usr/lib/libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0.9000.2 moved to /usr/lib/libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0.9000.2 moved to /usr/lib/libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0.9000.2 moved to /usr/lib/libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0.9000.2 moved to /usr/lib/libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0.9000.2 moved to /usr/lib/libgthread-2.0.so.0.9000.3
-  /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.2-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libglib-2.0.so.0.9000.3-gdb.py
-  /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.2-gdb.py moved to /usr/share/gdb/auto-load/usr/lib/libgobject-2.0.so.0.9000.3-gdb.py
-Changes to packages/x86_64-linux/glib-2.0-native (sysroot):
-  /usr/lib/libgio-2.0.so.0 changed symlink target from libgio-2.0.so.0.9000.2 to libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0 changed symlink target from libgirepository-2.0.so.0.9000.2 to libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0 changed symlink target from libglib-2.0.so.0.9000.2 to libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0 changed symlink target from libgmodule-2.0.so.0.9000.2 to libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0 changed symlink target from libgobject-2.0.so.0.9000.2 to libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0 changed symlink target from libgthread-2.0.so.0.9000.2 to libgthread-2.0.so.0.9000.3
-  /usr/lib/libgio-2.0.so.0.9000.2 moved to /usr/lib/libgio-2.0.so.0.9000.3
-  /usr/lib/libgirepository-2.0.so.0.9000.2 moved to /usr/lib/libgirepository-2.0.so.0.9000.3
-  /usr/lib/libglib-2.0.so.0.9000.2 moved to /usr/lib/libglib-2.0.so.0.9000.3
-  /usr/lib/libgmodule-2.0.so.0.9000.2 moved to /usr/lib/libgmodule-2.0.so.0.9000.3
-  /usr/lib/libgobject-2.0.so.0.9000.2 moved to /usr/lib/libgobject-2.0.so.0.9000.3
-  /usr/lib/libgthread-2.0.so.0.9000.2 moved to /usr/lib/libgthread-2.0.so.0.9000.3
+packages/x86-64-v3-poky-linux/flex/flex-ptest: FILELIST: added "/usr/lib/flex/ptest/start_stack_top.l /usr/lib/flex/ptest/start_stack_top.o /usr/lib/flex/ptest/line_filename.lf /usr/lib/flex/ptest/yyinput_eof /usr/lib/flex/ptest/cxx_yyinput_eof.ll /usr/lib/flex/ptest/restart_null_r.l /usr/lib/flex/ptest/start_stack_top /usr/lib/flex/ptest/restart_null_r.c /usr/lib/flex/ptest/start_stack_top.c /usr/lib/flex/ptest/restart_null.o /usr/lib/flex/ptest/restart_null.l /usr/lib/flex/ptest/yyinput_eof_c99.c /usr/lib/flex/ptest/noyypanic_cxx.o /usr/lib/flex/ptest/yyinput_eof_c99.l /usr/lib/flex/ptest/yyinput_eof_c99.o /usr/lib/flex/ptest/restart_null.c /usr/lib/flex/ptest/restart_null /usr/lib/flex/ptest/noyypanic_cxx.cc /usr/lib/flex/ptest/noyypanic_reentrant /usr/lib/flex/ptest/start_stack_top_cxx.cc /usr/lib/flex/ptest/yyinput_eof_r.c /usr/lib/flex/ptest/start_stack_top_c99.o /usr/lib/flex/ptest/start_stack_top_c99.l /usr/lib/flex/ptest/start_stack_top_cxx.o /usr/lib/flex/ptest/noyypanic_re
+ entrant.l /usr/lib/flex/ptest/start_stack_top_c99.c /usr/lib/flex/ptest/noyypanic_reentrant.o /usr/lib/flex/ptest/noyypanic.o /usr/lib/flex/ptest/yyinput_eof_r.l /usr/lib/flex/ptest/noyypanic.l /usr/lib/flex/ptest/noyypanic_reentrant.c /usr/lib/flex/ptest/yyinput_eof_r.o /usr/lib/flex/ptest/start_stack_top_reentrant.c /usr/lib/flex/ptest/noyypanic.c /usr/lib/flex/ptest/bufsize_const_c99.c /usr/lib/flex/ptest/cxx_yyinput_eof.o /usr/lib/flex/ptest/bufsize_const_c99 /usr/lib/flex/ptest/start_stack_top_c99 /usr/lib/flex/ptest/start_stack_top_reentrant.o /usr/lib/flex/ptest/bufsize_const_c99.l /usr/lib/flex/ptest/bufsize_const_c99.o /usr/lib/flex/ptest/start_stack_top_reentrant.l /usr/lib/flex/ptest/start_stack_top_cxx.ll /usr/lib/flex/ptest/yyinput_eof.o /usr/lib/flex/ptest/yyinput_eof.l /usr/lib/flex/ptest/yyinput_eof.c /usr/lib/flex/ptest/recursive_definition.rd /usr/lib/flex/ptest/noyypanic_cxx /usr/lib/flex/ptest/start_stack_top_reentrant /usr/lib/flex/ptest/yyinput_eof_r /usr/lib/f
+ lex/ptest/yywrap_declaration.ywd /usr/lib/flex/ptest/outfile_delete.od /usr/lib/flex/ptest/restart_null_r /usr/lib/flex/ptest/noyypanic /usr/lib/flex/ptest/yyinput_eof_c99 /usr/lib/flex/ptest/restart_null_c99.c /usr/lib/flex/ptest/restart_null_c99.o /usr/lib/flex/ptest/cxx_yyinput_eof.cc /usr/lib/flex/ptest/restart_null_c99.l /usr/lib/flex/ptest/cxx_yyinput_eof /usr/lib/flex/ptest/restart_null_c99 /usr/lib/flex/ptest/start_stack_top_cxx /usr/lib/flex/ptest/noyypanic_cxx.ll /usr/lib/flex/ptest/restart_null_r.o /usr/lib/flex/ptest/option_value.ov"
+Changes to packages/x86_64-linux/elfutils-native (sysroot):
+  /usr/bin/eu-stackprof was added
 
---===============2426227249243244361==
+--===============4988486984794631488==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="glib-2.0-changelog.txt"
+Content-Disposition: attachment; filename="flex-changelog.txt"
 
-Overview of changes in GLib 2.90.3, 2026-12-18
-==============================================
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.5 to 4.39.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
 
---===============2426227249243244361==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="glib-2.0-initial-changelog.txt"
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
 
-Overview of changes in GLib 2.90.3, 2026-12-18
-==============================================
+[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
+07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)Updates
+`github/codeql-action/analyze` from 4.39.5 to 4.39.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
 
---===============2426227249243244361==
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
+07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.6   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.6   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+ghcr.io/westes/flex-
+ci@sha256:b3022b4a0631c728fc76172fc92b515d831d7b53a954b6dde6217791bf272fb7.
+
+--===============4988486984794631488==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-glib-2.0-initial-glib-2.0-upgrade-2.90.2-2.90.3.patch"
+ filename="0001-flex-upgrade-2.7.18-2.7.24.patch"
 
-RnJvbSA0OGI2YjY4Njk4NTk1M2FkZjk5M2E2ZjQxMTYxOTExM2ZhZTdlYjg2IE1vbiBTZXAgMTcg
+RnJvbSBhY2Q2MWZkYTdhNjkyYTQ5MTZjMGU0MTQ0NGYwYThjMjlkNzdiNmE3IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFNhdCwgMTkgRGVjIDIwMjYgMDU6MTY6MDkgKzAwMDAKU3ViamVjdDogW1BBVENIXSBn
-bGliLTIuMC1pbml0aWFsLGdsaWItMi4wOiB1cGdyYWRlIDIuOTAuMiAtPiAyLjkwLjMKCk92ZXJ2
-aWV3IG9mIGNoYW5nZXMgaW4gR0xpYiAyLjkwLjMsIDIwMjYtMTItMTgKPT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLS0KIC4uLi8wMDAxLURvLW5vdC13cml0
-ZS1iaW5kaXItaW50by1wa2ctY29uZmlnLWZpbGVzLnBhdGNoICB8IDIgKy0KIC4uLi9maWxlcy8w
-MDAxLUZpeC1EQVRBRElSTkFNRS1vbi11Y2xpYmMtTGludXgucGF0Y2ggICAgICB8IDIgKy0KIC4u
-LjAwMDEtSW5zdGFsbC1naW8tcXVlcnltb2R1bGVzLWFzLWxpYmV4ZWNfUFJPR1JBTS5wYXRjaCB8
-IDIgKy0KIC4uLnZlLXRoZS13YXJuaW5nLWFib3V0LWRlcHJlY2F0ZWQtcGF0aHMtaW4tc2NoZW1h
-cy5wYXRjaCB8IDIgKy0KIC4uLmVyc2lvbi13YXJuaW5nLW9uLWFybTY0LU9wZW5CU0QtaW4tR1N0
-cmluZy10ZXN0cy5wYXRjaCB8IDQgKystLQogLi4udGVzdHMtcmVzb3VyY2VzLmMtY29tbWVudC1v
-dXQtYS1idWlsZC1ob3N0LW9ubHktLnBhdGNoIHwgMiArLQogLi4ub3NpdG9yeS1Pbmx5LXByZXBl
-bmQtbGlicmFyeS1wYXRoLWZvci1nLWlyLXNjYW5uLnBhdGNoIHwgMiArLQogLi4uLzAwMDEtbWVz
-b24tUnVuLWF0b21pY3MtdGVzdC1vbi1jbGFuZy1hcy13ZWxsLnBhdGNoICAgIHwgNCArKy0tCiAu
-Li5uLmJ1aWxkLWRvLW5vdC1lbmFibGUtcGlkZmQtZmVhdHVyZXMtb24tbmF0aXZlLWcucGF0Y2gg
-fCA0ICsrLS0KIC4uLnMtQWxsb3ctMXVzLXJvdW5kaW5nLWRpZmZlcmVuY2UtaW4tcmVhZHktdGlt
-ZS1jaC5wYXRjaCB8IDggKystLS0tLS0KIC4uLnMtZ2RidXMtc2VydmVyLWF1dGgtQ3JlYXRlLXRo
-ZS1sb25nLXBhdGgtaW5zaWRlLS5wYXRjaCB8IDIgKy0KIC4uLjAtRG8tbm90LWhhcmRjb2RlLXB5
-dGhvbi1wYXRoLWludG8tdmFyaW91cy10b29scy5wYXRjaCB8IDIgKy0KIG1ldGEvcmVjaXBlcy1j
-b3JlL2dsaWItMi4wL2ZpbGVzL3JlbG9jYXRlLW1vZHVsZXMucGF0Y2ggICB8IDIgKy0KIC4uLi9n
-bGliLTIuMC9maWxlcy9za2lwLW1vbm90b25pYy10aW1lLXNpbWlsYXIucGF0Y2ggICAgICB8IDIg
-Ky0KIG1ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzL3NraXAtdGltZW91dC5wYXRjaCAg
-ICAgICB8IDIgKy0KIC4uLmItMi4wLWluaXRpYWxfMi45MC4yLmJiID0+IGdsaWItMi4wLWluaXRp
-YWxfMi45MC4zLmJifSB8IDAKIC4uLi9nbGliLTIuMC97Z2xpYi0yLjBfMi45MC4yLmJiID0+IGds
-aWItMi4wXzIuOTAuMy5iYn0gICB8IDAKIG1ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2dsaWIu
-aW5jICAgICAgICAgICAgICAgICAgICAgICB8IDIgKy0KIDE4IGZpbGVzIGNoYW5nZWQsIDIwIGlu
-c2VydGlvbnMoKyksIDI0IGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1jb3JlL2ds
-aWItMi4wL3tnbGliLTIuMC1pbml0aWFsXzIuOTAuMi5iYiA9PiBnbGliLTIuMC1pbml0aWFsXzIu
-OTAuMy5iYn0gKDEwMCUpCiByZW5hbWUgbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAve2dsaWIt
-Mi4wXzIuOTAuMi5iYiA9PiBnbGliLTIuMF8yLjkwLjMuYmJ9ICgxMDAlKQoKZGlmZiAtLWdpdCBh
-L21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtRG8tbm90LXdyaXRlLWJpbmRp
-ci1pbnRvLXBrZy1jb25maWctZmlsZXMucGF0Y2ggYi9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIu
-MC9maWxlcy8wMDAxLURvLW5vdC13cml0ZS1iaW5kaXItaW50by1wa2ctY29uZmlnLWZpbGVzLnBh
-dGNoCmluZGV4IGE3OGYzOGFiY2EuLmU3YzM1ZWQ0NTggMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBl
-cy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtRG8tbm90LXdyaXRlLWJpbmRpci1pbnRvLXBrZy1j
-b25maWctZmlsZXMucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMv
-MDAwMS1Eby1ub3Qtd3JpdGUtYmluZGlyLWludG8tcGtnLWNvbmZpZy1maWxlcy5wYXRjaApAQCAt
-MSw0ICsxLDQgQEAKLUZyb20gMDAzM2ZiZGM5NWU5ZDYwYWUxNGI2YjRlM2Y2ZDczZmE4YTEyNDE4
-YiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gZDdjMzRmNDBmM2YzZDkwYzZlNTkwMDBi
-NTdkN2QwYmExZDc4M2MwOSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IEFsZXhhbmRl
-ciBLYW5hdmluIDxhbGV4LmthbmF2aW5AZ21haWwuY29tPgogRGF0ZTogRnJpLCAxNSBGZWIgMjAx
-OSAxMToxNzoyNyArMDEwMAogU3ViamVjdDogW1BBVENIXSBEbyBub3QgcHJlZml4IGV4ZWN1dGFi
-bGVzIHdpdGggJGJpbmRpciBpbiBwa2ctY29uZmlnIGZpbGVzCmRpZmYgLS1naXQgYS9tZXRhL3Jl
-Y2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAxLUZpeC1EQVRBRElSTkFNRS1vbi11Y2xpYmMt
-TGludXgucGF0Y2ggYi9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAxLUZpeC1E
-QVRBRElSTkFNRS1vbi11Y2xpYmMtTGludXgucGF0Y2gKaW5kZXggMTFkYTE2NGRlMy4uZTAyYWRm
-MmQzNSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvMDAwMS1G
-aXgtREFUQURJUk5BTUUtb24tdWNsaWJjLUxpbnV4LnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1j
-b3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtRml4LURBVEFESVJOQU1FLW9uLXVjbGliYy1MaW51eC5w
-YXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gZjcyYTVhZjA5YjEyZjhjNjE3NGMxNTAxYWQ3MzNj
-NzMxN2Q2MDdjNSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gM2ViYjU0N2U0YzA2NTNk
-NWU4NDRhMTcwM2U4YzUyM2M2Zjg2Njg5YSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206
-IEtoZW0gUmFqIDxyYWoua2hlbUBnbWFpbC5jb20+CiBEYXRlOiBTYXQsIDE1IE1hciAyMDE0IDIy
-OjQyOjI5IC0wNzAwCiBTdWJqZWN0OiBbUEFUQ0hdIEZpeCBEQVRBRElSTkFNRSBvbiB1Y2xpYmMv
-TGludXgKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEt
-SW5zdGFsbC1naW8tcXVlcnltb2R1bGVzLWFzLWxpYmV4ZWNfUFJPR1JBTS5wYXRjaCBiL21ldGEv
-cmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtSW5zdGFsbC1naW8tcXVlcnltb2R1bGVz
-LWFzLWxpYmV4ZWNfUFJPR1JBTS5wYXRjaAppbmRleCA5ZTM3NWYwNjQ5Li4yMmM2NDY1MjA2IDEw
-MDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAxLUluc3RhbGwt
-Z2lvLXF1ZXJ5bW9kdWxlcy1hcy1saWJleGVjX1BST0dSQU0ucGF0Y2gKKysrIGIvbWV0YS9yZWNp
-cGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvMDAwMS1JbnN0YWxsLWdpby1xdWVyeW1vZHVsZXMtYXMt
-bGliZXhlY19QUk9HUkFNLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSAxNDlmZWQ3ZDMwNTM2
-YTRlMjQxMzVmYmEwNDVjNTIzMTljN2VhOThmIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJv
-bSAyNjg0MmQ1NDljMWI4MGE4NDU0NDQyYmI5MzgxNjhiNDg5YzRlYjYzIE1vbiBTZXAgMTcgMDA6
-MDA6MDAgMjAwMQogRnJvbTogSnVzc2kgS3Vra29uZW4gPGp1c3NpLmt1a2tvbmVuQGludGVsLmNv
-bT4KIERhdGU6IFR1ZSwgMjIgTWFyIDIwMTYgMTU6MTQ6NTggKzAyMDAKIFN1YmplY3Q6IFtQQVRD
-SF0gSW5zdGFsbCBnaW8tcXVlcnltb2R1bGVzIGFzIGxpYmV4ZWNfUFJPR1JBTQpkaWZmIC0tZ2l0
-IGEvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvMDAwMS1SZW1vdmUtdGhlLXdhcm5p
-bmctYWJvdXQtZGVwcmVjYXRlZC1wYXRocy1pbi1zY2hlbWFzLnBhdGNoIGIvbWV0YS9yZWNpcGVz
-LWNvcmUvZ2xpYi0yLjAvZmlsZXMvMDAwMS1SZW1vdmUtdGhlLXdhcm5pbmctYWJvdXQtZGVwcmVj
-YXRlZC1wYXRocy1pbi1zY2hlbWFzLnBhdGNoCmluZGV4IDYzMzVkNWI5MmQuLjczYzU5MDZlZmUg
-MTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtUmVtb3Zl
-LXRoZS13YXJuaW5nLWFib3V0LWRlcHJlY2F0ZWQtcGF0aHMtaW4tc2NoZW1hcy5wYXRjaAorKysg
-Yi9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAxLVJlbW92ZS10aGUtd2Fybmlu
-Zy1hYm91dC1kZXByZWNhdGVkLXBhdGhzLWluLXNjaGVtYXMucGF0Y2gKQEAgLTEsNCArMSw0IEBA
-Ci1Gcm9tIGRlYWQ5MjlkY2VjYTM4MmQyYjViZGIxZTQxZmE0YzNhMjA2NjI5OTUgTW9uIFNlcCAx
-NyAwMDowMDowMCAyMDAxCitGcm9tIDg2YTRkMTk0NzFjZDU1MWIwZGYxM2I0MDRmYTRkMmE0MTE5
-ZWI1YWUgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCiBGcm9tOiBBbGV4YW5kZXIgS2FuYXZpbiA8
-YWxleC5rYW5hdmluQGdtYWlsLmNvbT4KIERhdGU6IEZyaSwgMTIgSnVuIDIwMTUgMTc6MDg6NDYg
-KzAzMDAKIFN1YmplY3Q6IFtQQVRDSF0gUmVtb3ZlIHRoZSB3YXJuaW5nIGFib3V0IGRlcHJlY2F0
-ZWQgcGF0aHMgaW4gc2NoZW1hcwpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0y
-LjAvZmlsZXMvMDAwMS1Xc2lnbi1jb252ZXJzaW9uLXdhcm5pbmctb24tYXJtNjQtT3BlbkJTRC1p
-bi1HU3RyaW5nLXRlc3RzLnBhdGNoIGIvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMv
-MDAwMS1Xc2lnbi1jb252ZXJzaW9uLXdhcm5pbmctb24tYXJtNjQtT3BlbkJTRC1pbi1HU3RyaW5n
-LXRlc3RzLnBhdGNoCmluZGV4IDA1NmIyMjY5NWQuLmFjYjA1NzAwOGMgMTAwNjQ0Ci0tLSBhL21l
-dGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtV3NpZ24tY29udmVyc2lvbi13YXJu
-aW5nLW9uLWFybTY0LU9wZW5CU0QtaW4tR1N0cmluZy10ZXN0cy5wYXRjaAorKysgYi9tZXRhL3Jl
-Y2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAxLVdzaWduLWNvbnZlcnNpb24td2FybmluZy1v
-bi1hcm02NC1PcGVuQlNELWluLUdTdHJpbmctdGVzdHMucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1G
-cm9tIDI5ZmI4NDczNWM5YzFjZTBjM2I3MmQzZmMyMWJkZjk3NDRlMzdmNjQgTW9uIFNlcCAxNyAw
-MDowMDowMCAyMDAxCitGcm9tIDgzOTQzODBlMTQ0Nzc1YTliODU1Y2ZlODI2YWJjZjQ4Y2ZjMTIx
-MGUgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCiBGcm9tOiBBbnRvaW5lIEphY291dG90IDxhamFj
-b3V0b3RAb3BlbmJzZC5vcmc+CiBEYXRlOiBTdW4sIDI1IE9jdCAyMDI2IDE5OjMzOjU2ICswMDAw
-CiBTdWJqZWN0OiBbUEFUQ0hdIC1Xc2lnbi1jb252ZXJzaW9uIHdhcm5pbmcgb24gYXJtNjQgT3Bl
-bkJTRCBpbiBHU3RyaW5nIHRlc3RzCkBAIC0xNiw3ICsxNiw3IEBAIFNpZ25lZC1vZmYtYnk6IEto
-ZW0gUmFqIDxraGVtLnJhakBvc3MucXVhbGNvbW0uY29tPgogIDEgZmlsZSBjaGFuZ2VkLCAxIGlu
-c2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogCiBkaWZmIC0tZ2l0IGEvZ2xpYi90ZXN0cy9zdHJp
-bmcuYyBiL2dsaWIvdGVzdHMvc3RyaW5nLmMKLWluZGV4IDNkOTIyOTYxNjkyLi43M2ExMjVkNDEx
-NiAxMDA2NDQKK2luZGV4IDNkOTIyOTYuLjczYTEyNWQgMTAwNjQ0CiAtLS0gYS9nbGliL3Rlc3Rz
-L3N0cmluZy5jCiArKysgYi9nbGliL3Rlc3RzL3N0cmluZy5jCiBAQCAtMzQ4LDcgKzM0OCw3IEBA
-IHRlc3Rfc3RyaW5nX3ByZXBlbmRfYyAodm9pZCkKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1j
-b3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtZ2lvLXRlc3RzLXJlc291cmNlcy5jLWNvbW1lbnQtb3V0
-LWEtYnVpbGQtaG9zdC1vbmx5LS5wYXRjaCBiL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2Zp
-bGVzLzAwMDEtZ2lvLXRlc3RzLXJlc291cmNlcy5jLWNvbW1lbnQtb3V0LWEtYnVpbGQtaG9zdC1v
-bmx5LS5wYXRjaAppbmRleCAyN2JmZjhmMjAxLi40MDU3MjM3MzMzIDEwMDY0NAotLS0gYS9tZXRh
-L3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAxLWdpby10ZXN0cy1yZXNvdXJjZXMuYy1j
-b21tZW50LW91dC1hLWJ1aWxkLWhvc3Qtb25seS0ucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWNv
-cmUvZ2xpYi0yLjAvZmlsZXMvMDAwMS1naW8tdGVzdHMtcmVzb3VyY2VzLmMtY29tbWVudC1vdXQt
-YS1idWlsZC1ob3N0LW9ubHktLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSBiYjY3M2M2NzY1
-YjM1OTY2M2I1NmE2YTRmMGZlZGY1OWUxYTQ4NmNiIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQor
-RnJvbSBjZjg1MDU5MWU4ZDU4MzMxNGQxNzNiNDg0MGI5NWEzZTZmN2RiN2ExIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQogRnJvbTogQWxleGFuZGVyIEthbmF2aW4gPGFsZXgua2FuYXZpbkBnbWFp
-bC5jb20+CiBEYXRlOiBXZWQsIDggSmFuIDIwMjAgMTg6MjI6NDYgKzAxMDAKIFN1YmplY3Q6IFtQ
-QVRDSF0gZ2lvL3Rlc3RzL3Jlc291cmNlcy5jOiBjb21tZW50IG91dCBhIGJ1aWxkIGhvc3Qtb25s
-eSB0ZXN0CmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAx
-LWdpcmVwb3NpdG9yeS1Pbmx5LXByZXBlbmQtbGlicmFyeS1wYXRoLWZvci1nLWlyLXNjYW5uLnBh
-dGNoIGIvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvMDAwMS1naXJlcG9zaXRvcnkt
-T25seS1wcmVwZW5kLWxpYnJhcnktcGF0aC1mb3ItZy1pci1zY2Fubi5wYXRjaAppbmRleCBkY2Ri
-MTE4MmViLi5lYWMxZmUwNDk3IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIu
-MC9maWxlcy8wMDAxLWdpcmVwb3NpdG9yeS1Pbmx5LXByZXBlbmQtbGlicmFyeS1wYXRoLWZvci1n
-LWlyLXNjYW5uLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAw
-MDEtZ2lyZXBvc2l0b3J5LU9ubHktcHJlcGVuZC1saWJyYXJ5LXBhdGgtZm9yLWctaXItc2Nhbm4u
-cGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIDRmN2JiNzg2ZmZlNzg3OThmMjgwMDE2YWY0NjJm
-MDg0OGI3ZTNlNDcgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tIDFjMTYyNjJjMmRhZWIy
-NjE3YTVmMWJkMTljYTNhNzE1MmZhOWIyMjkgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCiBGcm9t
-OiBKYWlwYXVsIENoZWVybmFtIDxqYWlwYXVsLmNoZWVybmFtQGVzdC50ZWNoPgogRGF0ZTogVGh1
-LCAyNiBOb3YgMjAyNiAxMDowNjo0MCArMDAwMAogU3ViamVjdDogW1BBVENIXSBnaXJlcG9zaXRv
-cnk6IE9ubHkgcHJlcGVuZCBsaWJyYXJ5IHBhdGggZm9yIGctaXItc2Nhbm5lciB3aGVuCmRpZmYg
-LS1naXQgYS9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAxLW1lc29uLVJ1bi1h
-dG9taWNzLXRlc3Qtb24tY2xhbmctYXMtd2VsbC5wYXRjaCBiL21ldGEvcmVjaXBlcy1jb3JlL2ds
-aWItMi4wL2ZpbGVzLzAwMDEtbWVzb24tUnVuLWF0b21pY3MtdGVzdC1vbi1jbGFuZy1hcy13ZWxs
-LnBhdGNoCmluZGV4IGM2MTlmODUxYmIuLjNiOTIzOTE1NzMgMTAwNjQ0Ci0tLSBhL21ldGEvcmVj
-aXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtbWVzb24tUnVuLWF0b21pY3MtdGVzdC1vbi1j
-bGFuZy1hcy13ZWxsLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVz
-LzAwMDEtbWVzb24tUnVuLWF0b21pY3MtdGVzdC1vbi1jbGFuZy1hcy13ZWxsLnBhdGNoCkBAIC0x
-LDQgKzEsNCBAQAotRnJvbSA4NDhlMDdlZWJiNjE1MTcyY2Y2MzEzY2U5ZmZlYzRkNmU1ODYwZmEw
-IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSA5ZjhjYjM5NWQ0MjRiZGQwNDQyZTI3M2E2
-N2E1YTMwNGM2MThiZDI4IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTogS2hlbSBSYWog
-PHJhai5raGVtQGdtYWlsLmNvbT4KIERhdGU6IFNhdCwgMTIgT2N0IDIwMTkgMTc6NDY6MjYgLTA3
-MDAKIFN1YmplY3Q6IFtQQVRDSF0gbWVzb246IFJ1biBhdG9taWNzIHRlc3Qgb24gY2xhbmcgYXMg
-d2VsbApAQCAtMTQsNyArMTQsNyBAQCBTaWduZWQtb2ZmLWJ5OiBLaGVtIFJhaiA8cmFqLmtoZW1A
-Z21haWwuY29tPgogIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigt
-KQogCiBkaWZmIC0tZ2l0IGEvbWVzb24uYnVpbGQgYi9tZXNvbi5idWlsZAotaW5kZXggOWYwNzM2
-Mi4uMmYwODFlMyAxMDA2NDQKK2luZGV4IDg0YWQyOTkuLmEwODBmZWIgMTAwNjQ0CiAtLS0gYS9t
-ZXNvbi5idWlsZAogKysrIGIvbWVzb24uYnVpbGQKIEBAIC0yMTAxLDcgKzIxMDEsNyBAQCBhdG9t
-aWNkZWZpbmUgPSAnJycKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2Zp
-bGVzLzAwMDEtbWVzb24uYnVpbGQtZG8tbm90LWVuYWJsZS1waWRmZC1mZWF0dXJlcy1vbi1uYXRp
-dmUtZy5wYXRjaCBiL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtbWVzb24u
-YnVpbGQtZG8tbm90LWVuYWJsZS1waWRmZC1mZWF0dXJlcy1vbi1uYXRpdmUtZy5wYXRjaAppbmRl
-eCA2MDc5NjM3MWQ5Li5mNjBkM2I1N2E5IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtY29yZS9n
-bGliLTIuMC9maWxlcy8wMDAxLW1lc29uLmJ1aWxkLWRvLW5vdC1lbmFibGUtcGlkZmQtZmVhdHVy
-ZXMtb24tbmF0aXZlLWcucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmls
-ZXMvMDAwMS1tZXNvbi5idWlsZC1kby1ub3QtZW5hYmxlLXBpZGZkLWZlYXR1cmVzLW9uLW5hdGl2
-ZS1nLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSA5MTA1MWNhMTVkOTc0ZjUwYzYyNzcyNGI4
-Nzg3MTg1NzlmNGQyOGM3IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSAwMDg5MGIyMzhj
-OWM5OGQyOTYyZmRhMWM0NTQ1YTRhYjljOGUyMmM4IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQog
-RnJvbTogQWxleGFuZGVyIEthbmF2aW4gPGFsZXhAbGludXRyb25peC5kZT4KIERhdGU6IFNhdCwg
-MTYgU2VwIDIwMjMgMjI6Mjg6MjcgKzAyMDAKIFN1YmplY3Q6IFtQQVRDSF0gbWVzb24uYnVpbGQ6
-IGRvIG5vdCBlbmFibGUgcGlkZmQgZmVhdHVyZXMgb24gbmF0aXZlIGdsaWIKQEAgLTE0LDcgKzE0
-LDcgQEAgU2lnbmVkLW9mZi1ieTogQWxleGFuZGVyIEthbmF2aW4gPGFsZXhAbGludXRyb25peC5k
-ZT4KICAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCiAKIGRp
-ZmYgLS1naXQgYS9tZXNvbi5idWlsZCBiL21lc29uLmJ1aWxkCi1pbmRleCAyZjA4MWUzLi41YTY2
-ZWQ1IDEwMDY0NAoraW5kZXggYTA4MGZlYi4uOTM1OGFhMyAxMDA2NDQKIC0tLSBhL21lc29uLmJ1
-aWxkCiArKysgYi9tZXNvbi5idWlsZAogQEAgLTEwOTUsNyArMTA5NSw4IEBAIGlmIGNjLmxpbmtz
-KCcnJyNpbmNsdWRlIDxzeXMvc3lzY2FsbC5oPgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWNv
-cmUvZ2xpYi0yLjAvZmlsZXMvMDAwMS10ZXN0cy1BbGxvdy0xdXMtcm91bmRpbmctZGlmZmVyZW5j
-ZS1pbi1yZWFkeS10aW1lLWNoLnBhdGNoIGIvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmls
-ZXMvMDAwMS10ZXN0cy1BbGxvdy0xdXMtcm91bmRpbmctZGlmZmVyZW5jZS1pbi1yZWFkeS10aW1l
-LWNoLnBhdGNoCmluZGV4IGVkNzk4NmY2MmIuLmM1MWIxOGNlNTcgMTAwNjQ0Ci0tLSBhL21ldGEv
-cmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMDEtdGVzdHMtQWxsb3ctMXVzLXJvdW5kaW5n
-LWRpZmZlcmVuY2UtaW4tcmVhZHktdGltZS1jaC5wYXRjaAorKysgYi9tZXRhL3JlY2lwZXMtY29y
-ZS9nbGliLTIuMC9maWxlcy8wMDAxLXRlc3RzLUFsbG93LTF1cy1yb3VuZGluZy1kaWZmZXJlbmNl
-LWluLXJlYWR5LXRpbWUtY2gucGF0Y2gKQEAgLTEsOCArMSw3IEBACi1Gcm9tIDA4ODM2NmEzODQ3
-MjA0ZDljMjhhYTM3Y2FmOWMyMjk1NWVmNjYwNDUgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitG
-cm9tIGFiNjRhMzc0OWMyMTkyNDM1MWE2OTM1MzMyOTgxYzRjNGVhYzgyZmQgTW9uIFNlcCAxNyAw
-MDowMDowMCAyMDAxCiBGcm9tOiBEaW1pdHJpeSBSeWF6YW50Y2V2IDxkaW1pdHJpeS5yeWF6YW50
-Y2V2QGdtYWlsLmNvbT4KIERhdGU6IFR1ZSwgMTAgTm92IDIwMjYgMTk6MTM6MDUgKzAyMDAKIFN1
-YmplY3Q6IFtQQVRDSF0gdGVzdHM6IEFsbG93IDF1cyByb3VuZGluZyBkaWZmZXJlbmNlIGluIHJl
-YWR5LXRpbWUgY2hlY2sKLVgtQVJNLU5vLUZvb3RlcjogTm9EaXNjbGFpbWVyCiAKIGdfc291cmNl
-X2dldF9yZWFkeV90aW1lKCkgcm91bmRzIHVwIHRvIG1pY3Jvc2Vjb25kcyB3aGlsZQogZ19zb3Vy
-Y2VfZ2V0X3RpbWUoKSByb3VuZHMgZG93biwgc28gd2l0aCBhIG5hbm9zZWNvbmQtcmVzb2x1dGlv
-biBjbG9jawpAQCAtMTUsNyArMTQsNyBAQCBTaWduZWQtb2ZmLWJ5OiBSb3NzIEJ1cnRvbiA8cm9z
-cy5idXJ0b25AYXJtLmNvbT4KICAxIGZpbGUgY2hhbmdlZCwgMyBpbnNlcnRpb25zKCspLCAxIGRl
-bGV0aW9uKC0pCiAKIGRpZmYgLS1naXQgYS9nbGliL3Rlc3RzL21haW5sb29wLmMgYi9nbGliL3Rl
-c3RzL21haW5sb29wLmMKLWluZGV4IDI4ZjY3ZDFlZC4uZWJjMDI0MDlmIDEwMDY0NAoraW5kZXgg
-MjhmNjdkMS4uZWJjMDI0MCAxMDA2NDQKIC0tLSBhL2dsaWIvdGVzdHMvbWFpbmxvb3AuYwogKysr
-IGIvZ2xpYi90ZXN0cy9tYWlubG9vcC5jCiBAQCAtMTI1OCw3ICsxMjU4LDkgQEAgY2xlYXJfcmVh
-ZHlfdGltZV9kaXNwYXRjaCAoR1NvdXJjZSAgICAgKnNvdXJjZSwKQEAgLTI5LDYgKzI4LDMgQEAg
-aW5kZXggMjhmNjdkMWVkLi5lYmMwMjQwOWYgMTAwNjQ0CiAgICBnX2Fzc2VydF90cnVlIChnX3Nv
-dXJjZV9nZXRfcmVhZHlfdGltZV9ucyAoc291cmNlLCAmcmVhZHlfdGltZV9ucykpOwogICAgZ19h
-c3NlcnRfY21wdWludCAocmVhZHlfdGltZV9ucywgPD0sIGdfc291cmNlX2dldF90aW1lX25zIChz
-b3VyY2UpKTsKICAKLS0tIAotMi40My4wCi0KZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb3Jl
-L2dsaWItMi4wL2ZpbGVzLzAwMDEtdGVzdHMtZ2RidXMtc2VydmVyLWF1dGgtQ3JlYXRlLXRoZS1s
-b25nLXBhdGgtaW5zaWRlLS5wYXRjaCBiL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVz
-LzAwMDEtdGVzdHMtZ2RidXMtc2VydmVyLWF1dGgtQ3JlYXRlLXRoZS1sb25nLXBhdGgtaW5zaWRl
-LS5wYXRjaAppbmRleCA3ZDQ5MThiODQxLi45OWY2YjY1MTBiIDEwMDY0NAotLS0gYS9tZXRhL3Jl
-Y2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDAxLXRlc3RzLWdkYnVzLXNlcnZlci1hdXRoLUNy
-ZWF0ZS10aGUtbG9uZy1wYXRoLWluc2lkZS0ucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWNvcmUv
-Z2xpYi0yLjAvZmlsZXMvMDAwMS10ZXN0cy1nZGJ1cy1zZXJ2ZXItYXV0aC1DcmVhdGUtdGhlLWxv
-bmctcGF0aC1pbnNpZGUtLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSAwMDAwMDAwMDAwMDAw
-MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJv
-bSA5ZjQ4ODBiMmIxZWFlOWM3MWIwZjljMzA5ODAzZDFhZjY5ZjRmMzc0IE1vbiBTZXAgMTcgMDA6
-MDA6MDAgMjAwMQogRnJvbTogS2hlbSBSYWogPHJhai5raGVtQGdtYWlsLmNvbT4KIERhdGU6IFNh
-dCwgMTAgT2N0IDIwMjYgMTA6MTA6MjIgLTA3MDAKIFN1YmplY3Q6IFtQQVRDSF0gdGVzdHMvZ2Ri
-dXMtc2VydmVyLWF1dGg6IENyZWF0ZSB0aGUgbG9uZyBwYXRoIGluc2lkZSB0aGUgdG1wCmRpZmYg
-LS1naXQgYS9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy8wMDEwLURvLW5vdC1oYXJk
-Y29kZS1weXRob24tcGF0aC1pbnRvLXZhcmlvdXMtdG9vbHMucGF0Y2ggYi9tZXRhL3JlY2lwZXMt
-Y29yZS9nbGliLTIuMC9maWxlcy8wMDEwLURvLW5vdC1oYXJkY29kZS1weXRob24tcGF0aC1pbnRv
-LXZhcmlvdXMtdG9vbHMucGF0Y2gKaW5kZXggYzU2ZTViNmQxMC4uZmJiNjM2YTJjZCAxMDA2NDQK
-LS0tIGEvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvMDAxMC1Eby1ub3QtaGFyZGNv
-ZGUtcHl0aG9uLXBhdGgtaW50by12YXJpb3VzLXRvb2xzLnBhdGNoCisrKyBiL21ldGEvcmVjaXBl
-cy1jb3JlL2dsaWItMi4wL2ZpbGVzLzAwMTAtRG8tbm90LWhhcmRjb2RlLXB5dGhvbi1wYXRoLWlu
-dG8tdmFyaW91cy10b29scy5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20gMTVhOTIyZjQ3NGNi
-M2ZiOGQwYWY5MzMwZjRkZTBhNjc4MzE3MjEwYyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zy
-b20gNmI2OGU4YThmYjBmODkyOWIwMjYzMWQ1MmZkNDlkOWEyZTBlMmY4OSBNb24gU2VwIDE3IDAw
-OjAwOjAwIDIwMDEKIEZyb206IEFsZXhhbmRlciBLYW5hdmluIDxhbGV4LmthbmF2aW5AZ21haWwu
-Y29tPgogRGF0ZTogVHVlLCAzIE9jdCAyMDE3IDEwOjQ1OjU1ICswMzAwCiBTdWJqZWN0OiBbUEFU
-Q0hdIERvIG5vdCBoYXJkY29kZSBweXRob24gcGF0aCBpbnRvIHZhcmlvdXMgdG9vbHMKZGlmZiAt
-LWdpdCBhL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzL3JlbG9jYXRlLW1vZHVsZXMu
-cGF0Y2ggYi9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy9yZWxvY2F0ZS1tb2R1bGVz
-LnBhdGNoCmluZGV4IDc4ZTBiYjhkODUuLjViMTEwMDFlODAgMTAwNjQ0Ci0tLSBhL21ldGEvcmVj
-aXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzL3JlbG9jYXRlLW1vZHVsZXMucGF0Y2gKKysrIGIvbWV0
-YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvcmVsb2NhdGUtbW9kdWxlcy5wYXRjaApAQCAt
-MSw0ICsxLDQgQEAKLUZyb20gZWUxNzkyOTEzMTczYmJkN2U0NWQ1MTIzM2Q3NTI0NTc1MDU2NDMz
-ZiBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gZjU1ZmZiMTdlMjhkYjc2NjVlZTI5M2Rj
-YTUxMTM0MDYxOTFiMGY0OSBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IFJvc3MgQnVy
-dG9uIDxyb3NzLmJ1cnRvbkBpbnRlbC5jb20+CiBEYXRlOiBGcmksIDExIE1hciAyMDE2IDE1OjM1
-OjU1ICswMDAwCiBTdWJqZWN0OiBbUEFUQ0hdIGdsaWItMi4wOiByZWxvY2F0ZSB0aGUgR0lPIG1v
-ZHVsZSBkaXJlY3RvcnkgZm9yIG5hdGl2ZSBidWlsZHMKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBl
-cy1jb3JlL2dsaWItMi4wL2ZpbGVzL3NraXAtbW9ub3RvbmljLXRpbWUtc2ltaWxhci5wYXRjaCBi
-L21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ZpbGVzL3NraXAtbW9ub3RvbmljLXRpbWUtc2lt
-aWxhci5wYXRjaAppbmRleCA5NjNhMTY3ODhkLi44NzQxM2UyZWRiIDEwMDY0NAotLS0gYS9tZXRh
-L3JlY2lwZXMtY29yZS9nbGliLTIuMC9maWxlcy9za2lwLW1vbm90b25pYy10aW1lLXNpbWlsYXIu
-cGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvc2tpcC1tb25vdG9u
-aWMtdGltZS1zaW1pbGFyLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSA1OGY0YzQ2YzRjMTM2
-YmQzMzJkN2QyMmE5MWQwZjM5ODE2NzU1MzRlIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJv
-bSA1NGY1YWM3MjEwNWQzN2VhY2VkZmFiNDgzYmNlNTI0YzYzN2U3NDc5IE1vbiBTZXAgMTcgMDA6
-MDA6MDAgMjAwMQogRnJvbTogUHJhdGlrIEZhcmthc2UgPHByYXRpay5mYXJrYXNlQGVzdC50ZWNo
-PgogRGF0ZTogV2VkLCA1IEF1ZyAyMDI2IDA4OjAwOjAwICswMDAwCiBTdWJqZWN0OiBbUEFUQ0hd
-IFNraXAgL21vbm90b25pYy10aW1lLW5zL3NpbWlsYXIgdGVzdApkaWZmIC0tZ2l0IGEvbWV0YS9y
-ZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvc2tpcC10aW1lb3V0LnBhdGNoIGIvbWV0YS9yZWNp
-cGVzLWNvcmUvZ2xpYi0yLjAvZmlsZXMvc2tpcC10aW1lb3V0LnBhdGNoCmluZGV4IDhhNDVhNDky
-NjQuLmYwZjkwMjhjMjggMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2Zp
-bGVzL3NraXAtdGltZW91dC5wYXRjaAorKysgYi9tZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9m
-aWxlcy9za2lwLXRpbWVvdXQucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIGI5ODM1NjYyOGIz
-ODg5NzQyM2ViNTU0OTQxNDQ1ZjAzNmI0NjZlNmQgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitG
-cm9tIDFiZWI3MGIxZTBiMTJiMjdiMzAxN2IyZmFjNjE2OGVkMWY0ZDQ5MzQgTW9uIFNlcCAxNyAw
-MDowMDowMCAyMDAxCiBGcm9tOiBSb3NzIEJ1cnRvbiA8cm9zcy5idXJ0b25AYXJtLmNvbT4KIERh
-dGU6IFRodSwgMjggTWFyIDIwMjQgMTY6Mjc6MDkgKzAwMDAKIFN1YmplY3Q6IFtQQVRDSF0gU2tp
-cCAvdGltZW91dC9yb3VuZGluZyB0ZXN0CmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29yZS9n
-bGliLTIuMC9nbGliLTIuMC1pbml0aWFsXzIuOTAuMi5iYiBiL21ldGEvcmVjaXBlcy1jb3JlL2ds
-aWItMi4wL2dsaWItMi4wLWluaXRpYWxfMi45MC4zLmJiCnNpbWlsYXJpdHkgaW5kZXggMTAwJQpy
-ZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtY29yZS9nbGliLTIuMC9nbGliLTIuMC1pbml0aWFsXzIu
-OTAuMi5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZ2xpYi0yLjAtaW5p
-dGlhbF8yLjkwLjMuYmIKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2ds
-aWItMi4wXzIuOTAuMi5iYiBiL21ldGEvcmVjaXBlcy1jb3JlL2dsaWItMi4wL2dsaWItMi4wXzIu
-OTAuMy5iYgpzaW1pbGFyaXR5IGluZGV4IDEwMCUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWNv
-cmUvZ2xpYi0yLjAvZ2xpYi0yLjBfMi45MC4yLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtY29y
-ZS9nbGliLTIuMC9nbGliLTIuMF8yLjkwLjMuYmIKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1j
-b3JlL2dsaWItMi4wL2dsaWIuaW5jIGIvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAvZ2xpYi5p
-bmMKaW5kZXggM2NkZDM2ZTUyYi4uZmVhOTJmZWZlMyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVz
-LWNvcmUvZ2xpYi0yLjAvZ2xpYi5pbmMKKysrIGIvbWV0YS9yZWNpcGVzLWNvcmUvZ2xpYi0yLjAv
-Z2xpYi5pbmMKQEAgLTI0NCw3ICsyNDQsNyBAQCBTUkNfVVJJOmFwcGVuZDpjbGFzcy1uYXRpdmUg
-PSAiIGZpbGU6Ly9yZWxvY2F0ZS1tb2R1bGVzLnBhdGNoIFwKICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgZmlsZTovLzAwMDEtbWVzb24uYnVpbGQtZG8tbm90LWVuYWJsZS1waWRmZC1m
-ZWF0dXJlcy1vbi1uYXRpdmUtZy5wYXRjaCBcCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAiCiAKLVNSQ19VUklbYXJjaGl2ZS5zaGEyNTZzdW1dID0gImVkZjQ3M2I0ZjVlZTcwYTMxZDI0
-MTA2MjJlZTYwNWRjNGEyYzhjNDZkYmMwZWM1M2M5YWJiYWYzOTYwMjMyZmQiCitTUkNfVVJJW2Fy
-Y2hpdmUuc2hhMjU2c3VtXSA9ICIwMzIxMGMxNjliMmU1ZjEyMmZkN2UxMjA3MGM3NDIzZjRmYmY5
-MTM5Y2VjZGViOWM2YTExZWY0ZDQ2NzczNTc0IgogCiAjIEZpbmQgYW55IG1lc29uIGNyb3NzIGZp
-bGVzIGluIEZJTEVTUEFUSCB0aGF0IGFyZSByZWxldmFudCBmb3IgdGhlIGN1cnJlbnQKICMgYnVp
-bGQgKHVzaW5nIHNpdGVpbmZvKSBhbmQgYWRkIHRoZW0gdG8gRVhUUkFfT0VNRVNPTi4KLS0gCjIu
-NDcuMQoK
+CkRhdGU6IFNhdCwgMTkgRGVjIDIwMjYgMDU6NTc6NDcgKzAwMDAKU3ViamVjdDogW1BBVENIXSBm
+bGV4OiB1cGdyYWRlIDIuNy4xOCAtPiAyLjcuMjQKCltnaXRodWIvY29kZXFsLWFjdGlvbi9hbmFs
+eXplXShodHRwczovL2dpdGh1Yi5jb20vZ2l0aHViL2NvZGVxbC1hY3Rpb24pLlVwZGF0ZXMKYGdp
+dGh1Yi9jb2RlcWwtYWN0aW9uL2luaXRgIGZyb20gNC4zOS41IHRvIDQuMzkuNiAtIFtSZWxlYXNl
+Cm5vdGVzXShodHRwczovL2dpdGh1Yi5jb20vZ2l0aHViL2NvZGVxbC1hY3Rpb24vcmVsZWFzZXMp
+IC0KCltDaGFuZ2Vsb2ddKGh0dHBzOi8vZ2l0aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlvbi9i
+bG9iL21haW4vQ0hBTkdFTE9HLm1kKS0KCltDb21taXRzXShodHRwczovL2dpdGh1Yi5jb20vZ2l0
+aHViL2NvZGVxbC1hY3Rpb24vY29tcGFyZS85MTU0MTJmZjIzZThiNzY1OTUxN2U2CjA3NDg3ZGJl
+YWUwMThmMjkzNC4uLjgxOTU5NTg5OWQxY2ZlMWNjODY5OTYwMDczNmFiY2U3NWQ1OWVkYjMpVXBk
+YXRlcwpgZ2l0aHViL2NvZGVxbC1hY3Rpb24vYW5hbHl6ZWAgZnJvbSA0LjM5LjUgdG8gNC4zOS42
+IC0gW1JlbGVhc2UKbm90ZXNdKGh0dHBzOi8vZ2l0aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlv
+bi9yZWxlYXNlcykgLQoKW0NoYW5nZWxvZ10oaHR0cHM6Ly9naXRodWIuY29tL2dpdGh1Yi9jb2Rl
+cWwtYWN0aW9uL2Jsb2IvbWFpbi9DSEFOR0VMT0cubWQpLQoKW0NvbW1pdHNdKGh0dHBzOi8vZ2l0
+aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlvbi9jb21wYXJlLzkxNTQxMmZmMjNlOGI3NjU5NTE3
+ZTYKMDc0ODdkYmVhZTAxOGYyOTM0Li4uODE5NTk1ODk5ZDFjZmUxY2M4Njk5NjAwNzM2YWJjZTc1
+ZDU5ZWRiMyktLS0gdXBkYXRlZC0KZGVwZW5kZW5jaWVzOiAtIGRlcGVuZGVuY3ktbmFtZTogZ2l0
+aHViL2NvZGVxbC1hY3Rpb24vaW5pdCAgIGRlcGVuZGVuY3ktdmVyc2lvbjoKNC4zOS42ICAgZGVw
+ZW5kZW5jeS10eXBlOiBkaXJlY3Q6cHJvZHVjdGlvbiAgIHVwZGF0ZS10eXBlOiB2ZXJzaW9uLQp1
+cGRhdGU6c2VtdmVyLXBhdGNoICAgZGVwZW5kZW5jeS1ncm91cDogZ2l0aHViLWFjdGlvbnMgLSBk
+ZXBlbmRlbmN5LW5hbWU6CmdpdGh1Yi9jb2RlcWwtYWN0aW9uL2FuYWx5emUgICBkZXBlbmRlbmN5
+LXZlcnNpb246IDQuMzkuNiAgIGRlcGVuZGVuY3ktdHlwZToKZGlyZWN0OnByb2R1Y3Rpb24gICB1
+cGRhdGUtdHlwZTogdmVyc2lvbi11cGRhdGU6c2VtdmVyLXBhdGNoICAgZGVwZW5kZW5jeS1ncm91
+cDoKZ2l0aHViLWFjdGlvbnMgLi4uICBTaWduZWQtb2ZmLWJ5OiBkZXBlbmRhYm90W2JvdF0gPHN1
+cHBvcnRAZ2l0aHViLmNvbT4KCmdoY3IuaW8vd2VzdGVzL2ZsZXgtCmNpQHNoYTI1NjpiMzAyMmI0
+YTA2MzFjNzI4ZmM3NjE3MmZjOTJiNTE1ZDgzMWQ3YjUzYTk1NGI2ZGRlNjIxNzc5MWJmMjcyZmI3
+LgotLS0KIC4uLm9tcGF0Lm5jLXNraXAtdGhlLXRlc3Qtd2hlbi10aGUtQy1jb21waWxlci1jYW5u
+LnBhdGNoIHwgNSArLS0tLQogLi4uLWFkZC1hLXRhcmdldC1mb3ItYnVpbGRpbmctdGVzdHMtd2l0
+aG91dC1ydW5uaW4ucGF0Y2ggfCA5ICsrKy0tLS0tLQogLi4uL2ZsZXgve2ZsZXhfMi43LjE4LmJi
+ID0+IGZsZXhfMi43LjI0LmJifSAgICAgICAgICAgICAgfCAyICstCiAzIGZpbGVzIGNoYW5nZWQs
+IDUgaW5zZXJ0aW9ucygrKSwgMTEgZGVsZXRpb25zKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWRl
+dnRvb2xzL2ZsZXgve2ZsZXhfMi43LjE4LmJiID0+IGZsZXhfMi43LjI0LmJifSAoOTclKQoKZGlm
+ZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAwMS1uYW1lc19jb21w
+YXQubmMtc2tpcC10aGUtdGVzdC13aGVuLXRoZS1DLWNvbXBpbGVyLWNhbm4ucGF0Y2ggYi9tZXRh
+L3JlY2lwZXMtZGV2dG9vbHMvZmxleC9mbGV4LzAwMDEtbmFtZXNfY29tcGF0Lm5jLXNraXAtdGhl
+LXRlc3Qtd2hlbi10aGUtQy1jb21waWxlci1jYW5uLnBhdGNoCmluZGV4IGI0ZjBmZmUyMTMuLjI2
+OGEzNzM2YTEgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAw
+MS1uYW1lc19jb21wYXQubmMtc2tpcC10aGUtdGVzdC13aGVuLXRoZS1DLWNvbXBpbGVyLWNhbm4u
+cGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxleC8wMDAxLW5hbWVzX2Nv
+bXBhdC5uYy1za2lwLXRoZS10ZXN0LXdoZW4tdGhlLUMtY29tcGlsZXItY2Fubi5wYXRjaApAQCAt
+MSw0ICsxLDQgQEAKLUZyb20gZjI0ZmQ0ZmU0ZTVmZDkwMTFiMWFhOWQ3ZDJlNjU2MGQzOTQ4N2Ew
+NyBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKK0Zyb20gMjFmMTlkYzI5NjcyNmRkNWU1ZDFiNDA4
+ODU1YjhkZDQ4MTI1MjM3MCBNb24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IFZlbmthdGFz
+YWluYXRoIFJhdmlrYW50aSA8dmVua2F0YXNhaW5hdGgucmF2aWthbnRpQHdpbmRyaXZlci5jb20+
+CiBEYXRlOiBNb24sIDMwIE5vdiAyMDI2IDIwOjAzOjQxICswMDAwCiBTdWJqZWN0OiBbUEFUQ0hd
+IG5hbWVzX2NvbXBhdC5uYzogc2tpcCB0aGUgdGVzdCB3aGVuIHRoZSBDIGNvbXBpbGVyIGNhbm5v
+dApAQCAtMzQsNiArMzQsMyBAQCBpbmRleCAwNjkzNTQ4Li42YmRhZjBmIDEwMDY0NAogIGNhdCA+
+ICIkd29yay9vd25fdHlwZS5sIiA8PCdFT1QnCiAgJXRvcHsKICBzdHJ1Y3QgeXlndXRzX3Q7Ci0t
+LSAKLTIuNTQuMAotCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmxleC9mbGV4
+LzAwMDEtdGVzdHMtYWRkLWEtdGFyZ2V0LWZvci1idWlsZGluZy10ZXN0cy13aXRob3V0LXJ1bm5p
+bi5wYXRjaCBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAwMS10ZXN0cy1hZGQt
+YS10YXJnZXQtZm9yLWJ1aWxkaW5nLXRlc3RzLXdpdGhvdXQtcnVubmluLnBhdGNoCmluZGV4IDU2
+YWU0OTZjOWMuLjZlNTdlNjkwYjkgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9m
+bGV4L2ZsZXgvMDAwMS10ZXN0cy1hZGQtYS10YXJnZXQtZm9yLWJ1aWxkaW5nLXRlc3RzLXdpdGhv
+dXQtcnVubmluLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAw
+MS10ZXN0cy1hZGQtYS10YXJnZXQtZm9yLWJ1aWxkaW5nLXRlc3RzLXdpdGhvdXQtcnVubmluLnBh
+dGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSBiNGFhMThkOTM5ZmMwYzg4MjVmYTU4NGRmY2VlMWE3
+ZGE2MTA5OWNmIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSBiY2NmM2NkZjZlMTgxZTYw
+OGQ4MWE1NzllYzBkZTYwYmJkMzVkOGQ1IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQogRnJvbTog
+QWxleGFuZGVyIEthbmF2aW4gPGFsZXgua2FuYXZpbkBnbWFpbC5jb20+CiBEYXRlOiBUaHUsIDEw
+IERlYyAyMDE1IDE2OjA5OjI2ICswMjAwCiBTdWJqZWN0OiBbUEFUQ0hdIHRlc3RzOiBhZGQgYSB0
+YXJnZXQgZm9yIGJ1aWxkaW5nIHRlc3RzIHdpdGhvdXQgcnVubmluZyB0aGVtCkBAIC0xMCwxMiAr
+MTAsMTIgQEAgU2lnbmVkLW9mZi1ieTogQWxleGFuZGVyIEthbmF2aW4gPGFsZXgua2FuYXZpbkBn
+bWFpbC5jb20+CiAgMSBmaWxlIGNoYW5nZWQsIDMgaW5zZXJ0aW9ucygrKQogCiBkaWZmIC0tZ2l0
+IGEvdGVzdHMvTWFrZWZpbGUuYW0gYi90ZXN0cy9NYWtlZmlsZS5hbQotaW5kZXggODRhYTM3MC4u
+MGQ5NTA5MCAxMDA2NDQKK2luZGV4IGU5NGY5MzYuLmUyZDJiMDIgMTAwNjQ0CiAtLS0gYS90ZXN0
+cy9NYWtlZmlsZS5hbQogKysrIGIvdGVzdHMvTWFrZWZpbGUuYW0KIEBAIC0yMyw2ICsyMyw5IEBA
+IEFNX0NGTEFHUyA9ICQoV0FSTklOR0ZMQUdTKQogIAotIFRFU1RTID0gJChjaGVja19QUk9HUkFN
+Uykgb3B0aW9ucy5jbiBza2VsX29wdGlvbi5za2VsIG00X2luamVjdGlvbi5pbmogaGVhZGVyX2Zp
+bGVfZXJyb3IuaGZlIGZhbGx0aHJvdWdoLmZ0IGJ1ZnNpei5icyBmbGV4bGV4ZXJfaGVhZGVyLmhk
+ciBwcmVmaXhfb2RyLm9kciBuYW1lc19jb21wYXQubmMgcXVvdGVkX251bC5udWwgbGluZV9wbGFj
+ZW1lbnQubHAgZGVmaW5lX29wdGlvbi5kZWYgY2FsbF9hcmd1bWVudHMuY2EKKyBURVNUUyA9ICQo
+Y2hlY2tfUFJPR1JBTVMpIG9wdGlvbnMuY24gc2tlbF9vcHRpb24uc2tlbCBtNF9pbmplY3Rpb24u
+aW5qIGhlYWRlcl9maWxlX2Vycm9yLmhmZSBmYWxsdGhyb3VnaC5mdCBidWZzaXouYnMgZmxleGxl
+eGVyX2hlYWRlci5oZHIgcHJlZml4X29kci5vZHIgbmFtZXNfY29tcGF0Lm5jIHF1b3RlZF9udWwu
+bnVsIGxpbmVfcGxhY2VtZW50LmxwIGxpbmVfZmlsZW5hbWUubGYgZGVmaW5lX29wdGlvbi5kZWYg
+Y2FsbF9hcmd1bWVudHMuY2Egb3B0aW9uX3ZhbHVlLm92IHl5d3JhcF9kZWNsYXJhdGlvbi55d2Qg
+b3V0ZmlsZV9kZWxldGUub2QgcmVjdXJzaXZlX2RlZmluaXRpb24ucmQKICAKICsjIFRoaXMgYWxs
+b3dzIGJ1aWxkaW5nIHRlc3RzIHdpdGhvdXQgcnVubmluZyB0aGVtCiArYnVpbGR0ZXN0czogJChU
+RVNUUykKQEAgLTIzLDYgKzIzLDMgQEAgaW5kZXggODRhYTM3MC4uMGQ5NTA5MCAxMDA2NDQKICAj
+IFRoZSBzY3JpcHQgdGVzdHdyYXBwZXIuc2ggd2lsbCBydW4gbW9zdCB0ZXN0cyBhcyBpcy4gQSBj
+b3VwbGUgdGVzdHMKICAjIGluIHRoZSBzdWl0ZSBlbmQgaW4gLmRpcmVjdCwgLmNuLiBhbmQgdGhl
+IGxpa2Ugc28gdGhhdCB3ZSBjYW4gcGFzcwogICMgZGlmZmVyZW50IGFyZ3VtZW50cyB0byB0aGUg
+dGVzdCBydW5uZXIuIFdlIGxpc3QgdGhvc2UgZXh0ZW5zaW9ucyBzbwotLS0gCi0yLjU0LjAKLQpk
+aWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxleF8yLjcuMTguYmIgYi9t
+ZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmxleC9mbGV4XzIuNy4yNC5iYgpzaW1pbGFyaXR5IGluZGV4
+IDk3JQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmxleC9mbGV4XzIuNy4xOC5i
+YgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxleF8yLjcuMjQuYmIKaW5k
+ZXggY2UwOTAyODcxYy4uZGVlM2I3MmQ3NCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRv
+b2xzL2ZsZXgvZmxleF8yLjcuMTguYmIKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgv
+ZmxleF8yLjcuMjQuYmIKQEAgLTE4LDcgKzE4LDcgQEAgU1JDX1VSSSA9ICIke0dJVEhVQl9CQVNF
+X1VSSX0vZG93bmxvYWQvdiR7UFZ9L2ZsZXgtJHtQVn0udGFyLmd6IFwKICAgICAgICAgICAgZmls
+ZTovLzAwMDEtbmFtZXNfY29tcGF0Lm5jLXNraXAtdGhlLXRlc3Qtd2hlbi10aGUtQy1jb21waWxl
+ci1jYW5uLnBhdGNoIFwKICAgICAgICAgICAgIgogCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiYzRj
+M2M0NGJhOGI4Njg4YjUwMDQyMjRhNDY2N2JhODZhNWE4OTZiNTEzZWQ2NzU1OWJjNjNmNDc0ZTU4
+ZjI2MSIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICJkNjgwZWJmZWE1ZDk1NTY5M2NjMGE2MTA3Njk2
+MmNhYzU0NzQwM2Q3OWMwNDEyMDg2NzdjNGE5OGZmZWU3NDliIgogCiBHSVRIVUJfQkFTRV9VUkkg
+PSAiaHR0cHM6Ly9naXRodWIuY29tL3dlc3Rlcy9mbGV4L3JlbGVhc2VzIgogCi0tIAoyLjQ3LjEK
+Cg==
 
---===============2426227249243244361==--
+--===============4988486984794631488==--
