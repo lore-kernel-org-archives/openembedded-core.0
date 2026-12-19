@@ -1,112 +1,105 @@
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7319.1797639570599871758
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8823.1797647090739747680
  for <openembedded-core@lists.openembedded.org>;
- Fri, 18 Dec 2026 16:19:31 -0800
+ Fri, 18 Dec 2026 18:24:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Uas9f0PA;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.42, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso895297f8f.1
-        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 16:19:30 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=XOwVNyzM;
+ spf=pass (domain: gmail.com, ip: 209.85.219.43, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92134c4592dso24973066d6.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 18 Dec 2026 18:24:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797639569; x=1798244369; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=osim9y7nqPt7LBi0j9Ckvxm8aXfcsQs6ZxaHV5KBzJM=;
-        b=Uas9f0PARHmCwdctmCu6XQ8zV2VFSPTJEY1rJxsG3dUHw6J9e6BWK77qxQYobk3Trw
-         P/Czp0avQwxM7RJH0eOy0/IJyWr+yncwS8m8Lmjws46RSKgoZItCfg+q0QxveMAPnNyk
-         2k4WRYmd370JsjWE4uKBHYd+zKZJ4iwh9Hs3c=
+        d=gmail.com; s=20260707; t=1797647090; x=1798251890; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q0szlDaRBCl6tizJxp9oL3eTApaU1zv2LzsHiGsSQcE=;
+        b=XOwVNyzM/i6fR4ouV07IjS9IgC/Qpe69LjoEjWmdvbZzl258rLgJKdgfF41KvBoUlY
+         I2cgpHo5LE1UWKAtJvgskWhrWV3NpG8y/QbicsQikH7RQF4qxkIIUYzAVudgcYW9qifh
+         PDpy+XRQK/6dtoFj3Er61uosdGu0hen+nYuhjZMdDHxaEnrRxHWSX/L/NVtwCXABZwjq
+         BGP3GSH24o8iZ4UybipoA+Ve/lDBdejIa8J4pDkqvCE4spTW2i6ArFOVqJMa5l4bUBZb
+         sAXg7AEfCiWcMhTpeJLwZSDfYmk3mBpi7KjFbHGQI2f7dnTgz3sAybzR6Lup47Gm+wu+
+         R4yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797639569; x=1798244369;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=osim9y7nqPt7LBi0j9Ckvxm8aXfcsQs6ZxaHV5KBzJM=;
-        b=t+vpD3u6hwq96qJkiur9fWVCl6YEFvrZylrqj1iM7omwHIZOEZqL6XZc3xcwMNGzlH
-         gNkm4azXVVr8OyC5tPWXxucRLOaqhvZtKv7xTt/w2x9DXCWeS9YRGLEeS/6TySN3CZOU
-         SR0LECRNeXP1mul761rQIqnnag5X5ZA/VZLLCZh1QiiFX5h6PsimuaElfhSS48vJYxQq
-         WddOtcSphJghTWSNpFV5v1EXdRI2OTiOspB/xPRR4f3+sUSA69kXXzTKfk6FoxzkSNKn
-         ZS3LwfcByeWOIg/TGkMOQdE9WuIV/iGICDn+s986prPr5pdH7rPgoSjCki/TBoLW2IbQ
-         EeAg==
-X-Forwarded-Encrypted: i=1; AL+hErEMfHD5QmxZBE9cxju7eXnQNPUwkQ2ojqXXvaEc/QnvWrnJ8EjjzA0AQnq00wLA7zp+3VnOF0/DbPGGUE4FuELe+Q==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uHZ1otZuNZG9dErFmvg/AhVuS64/lj/SZVSDTliwckeMsbNcWz6
-	8hgFUXmAWQNwtp17PpcvNWIZsOOWtweQeIvZlwNfXiFPYwZ0R5myjAeKzgD289baZic=
-X-Gm-Gg: AZFdTZemrI8v0a4Nvlg5AB5sAWC/I63pGqQtKremM2DuOEQybUgKbvI3RgUuiHz3bDz
-	+hgZPLGS+MFfgeU/ScKNaj9RAeWrdhEq3s7QsE3q+gV5EYs5ZJovvq6zGL/85XxP+RbNfpkHE4L
-	GhqMNNOBZMDglIooHKTunogQB8VJY/AsRRLJFamv/Zr20Xjc3Rz0wSZbbB9ywpkuxz6Ea4VKzs4
-	1COfRaXEXTB+MWyirWSiWwmjKvoAtu3vbhq5SyK5EPWPqCaX6TC3+042bK5DjSaiMS1t//n4e+D
-	JMvnifhltgOuh13tUakYQvuT16faN5EHRPiKCli94mMJJ2nRM1MAnqZERvUNysMF1R6NhTT3xOW
-	QkY5ReP5fvypsIyzq6IyoSHKHeDr7n9d5gyzUB41vDflim8ywwZ+tLAyJi56WzRXsIRefRydycU
-	F3TCvLvX0UJD3UhSej7d0xfIGtfst2KiY6/PAgjMnshO3llVLBUxdSqs9CI7V+G1j6FdrcxiJKW
-	rHPaKuPxBK0xmA25yMFCoGTdfFqDFdSYcGE9FDBwEPeFuu+gp8nJbHFMxeXyDHevWkG7uKNQHBD
-	dGT+Mj7ywb3fG3LBrcmiGLXJrkhl5lPUtgwEFhXrzhK2VehCFSWNEL8/PDyFjrlpcfvudWNyYhs
-	PVCsEyrrHHvS7tKsNzD5i9HoLfW/P6V+h2CCW
-X-Received: by 2002:a5d:5946:0:b0:4ab:1d39:92c3 with SMTP id ffacd0b85a97d-4ee52caea82mr1939660f8f.20.1797639568855;
-        Fri, 18 Dec 2026 16:19:28 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:860a:5c40:8c36:cb4? ([2001:8b0:aba:5f3c:860a:5c40:8c36:cb4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f45f82sm107576f8f.15.2026.12.18.16.19.25
+        d=1e100.net; s=20260707; t=1797647090; x=1798251890;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=q0szlDaRBCl6tizJxp9oL3eTApaU1zv2LzsHiGsSQcE=;
+        b=CTbPeUts8405kFgYh2Fqa/KH0WUW1lZeQb5d/NVGXDUs5bt9sXOWFignDBTmr3GNnK
+         mkcjwCtbPabqD9aCcIU8KW2vG5olA7LdJr3v6yRtCUNW4BGWxuzlqe/hvFLxBK1Cb8GV
+         mW88Ys2bpwABzvutueCi+fKeczza+dxn6/m4hUmu8d4Hdt1xeaj4eoZyAJ06/o2Bj2pB
+         2D2+kK1f3S+ebttbhKDMKxABStVhJhzUokxBCtTR7PHOBEHAWcrS5pNJ12TnsBlb/z9V
+         8s6O2iNc4oW737lmN+JpoIINrXqVc6yKPpRQlNS8KbhEnKJlrnN+/OBCCjMeYoL4d3C+
+         2Otw==
+X-Gm-Message-State: AB4q+uGWZLIpQagotZ+x3iTlZC5gSKvCBSI2gSN7/SyClndb5M+r1UcB
+	8UE6lkJ1EZ/hMynl6QzYzyBb2fphRP+U8GUbjh0t2P95Jhdbwl87hrv+8id+ijw7
+X-Gm-Gg: AZFdTZdZfrPg+G+6dVRRXsSo/9j8VACXEH2S0WpgtsweU7BkikB8hDq1SCLLulEO7xr
+	nHJWGd+7svx+sCHgvb/6W1pvS1Mx+zo084hgl4fH1Tu+umrYKSZKWv/ProkrMDeX/EaBLiqyqW0
+	oQLCF5CvRq3UGW8WaBBZ4kDkCuBvOtNIx7eHXwkO9gjModpHjHPpMmWE6k40I3GvHOnQWTa1+MY
+	nJPzfhRl3mS0wf8Xne2sfW7bqWx7GHd8UZKpH3hu3y0j3pLoYdzO4mM19coWAreJyckYO29EWir
+	0ekF/VnRxNc45XO2RxkRy6St1tE8rr6s7+7JUGmE+fxi3E1JJ7oo+KpJyU0gdWM/JuHK2ZywV0Q
+	xlEa3KoBb6V6Yy0/w1yru09hIOqPhyrdT4zok0Id3dV0BZ+ywsRPcW60G8A1WUqypooHSdVxH3A
+	J77/dQ7inBF+8VjPu84r2R/k/GDcB6BNWmpT2mQvxA1lZm7EA2QVc9QVVSR7VQuBuqN5WVkuoBa
+	HWPaqHzLzrGgiIFTrTrbCSEfCRCyUsnjV8dXs2MKA0ShbbsR6L1xPQWGerqgNzcIJUb+66GXhS3
+	mIgQe0tEMMsgiqXRa+0Olo1hOyxspzdlnK9xoGGMGH8Ei65qZhTyNZOk0Tsr8J8fXnn2EqNKtN5
+	NfGOx/czMiY6brNIxPQ9ZwM0FdYAPAdUuAVwt1xsg7YRceKWplp7Ju/DMOgIOkDGmYP9QiWV9eG
+	Tu24dEA9ZlDcKj04dYR48f5Jj1/8HuC3mpb1v0ZK/hlZYItaNAlliSVuTtO+R9UnrgTA==
+X-Received: by 2002:a05:6214:8627:b0:921:7f60:d54f with SMTP id 6a1803df08f44-9246eb9f4a6mr8297636d6.25.1797647089489;
+        Fri, 18 Dec 2026 18:24:49 -0800 (PST)
+Return-Path: <bruce.ashfield@gmail.com>
+Received: from bruce-XPS-8940.localdomain (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f56sm2752126d6.10.2026.12.18.18.24.49
+        for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:19:27 -0800 (PST)
-Message-ID: <94c50b2178643ad1fd58ffe4979f47a3afe6c668.camel@linuxfoundation.org>
-Subject: Re: [PATCH] lib/oe/patch: Restore Upstream-Status regex into qa.py
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: Marek Vasut <marek.vasut@mailbox.org>, 
-	openembedded-core@lists.openembedded.org
-Cc: Daniel Turull <daniel.turull@ericsson.com>, Mathieu Dubois-Briand
-	 <mathieu.dubois-briand@bootlin.com>
-Date: Sat, 19 Dec 2026 00:19:25 +0000
-In-Reply-To: <20261218224423.554153-1-marek.vasut@mailbox.org>
-References: <20261218224423.554153-1-marek.vasut@mailbox.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+        Fri, 18 Dec 2026 18:24:49 -0800 (PST)
+From: bruce.ashfield@gmail.com
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH 0/4] kernel-yocto: kern-tools error reporting
+Date: Fri, 18 Dec 2026 21:24:41 -0500
+Message-ID: <20261219022445.3045345-1-bruce.ashfield@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 00:19:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253337
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 02:24:56 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253338
+Content-Type: text/plain; charset="utf-8"
 
-On Fri, 2026-12-18 at 23:44 +0100, Marek Vasut wrote:
-> Since oe-core 279710f9c137 ("lib/oe/patch: add get_upstream_status()"),
-> patchreview.py depends on bitbake, which for such a trivial tool is a
-> large new dependency. This dependency is unnecessary, simply do not pull
-> in the oe.patch in qa.py. Now patchreview.py works as pure oe-core tool
-> again.
->=20
-> Fixes: 279710f9c137 ("lib/oe/patch: add get_upstream_status()")
-> Signed-off-by: Marek Vasut <marek.vasut@mailbox.org>
-> ---
-> Cc: Daniel Turull <daniel.turull@ericsson.com>
-> Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-> Cc: Richard Purdie <richard.purdie@linuxfoundation.org>
-> ---
-> =C2=A0meta/lib/oe/qa.py | 3 +--
-> =C2=A01 file changed, 1 insertion(+), 2 deletions(-)
->=20
-> diff --git a/meta/lib/oe/qa.py b/meta/lib/oe/qa.py
-> index f8760357070..cd36cb5070d 100644
-> --- a/meta/lib/oe/qa.py
-> +++ b/meta/lib/oe/qa.py
-> @@ -225,9 +225,8 @@ def exit_if_errors(d):
-> =C2=A0
-> =C2=A0def check_upstream_status(fullpath):
-> =C2=A0=C2=A0=C2=A0=C2=A0 import re
-> -=C2=A0=C2=A0=C2=A0 import oe.patch
-> =C2=A0=C2=A0=C2=A0=C2=A0 kinda_status_re =3D re.compile(r"^.*upstream.*st=
-atus.*$", re.IGNORECASE | re.MULTILINE)
-> -=C2=A0=C2=A0=C2=A0 strict_status_re =3D oe.patch.UPSTREAM_STATUS_RE
-> +=C2=A0=C2=A0=C2=A0 strict_status_re =3D re.compile(r"^Upstream-Status: (=
-Pending|Submitted|Denied|Inappropriate|Backport|Inactive-Upstream)( .+)?$",=
- re.MULTILINE)
-> =C2=A0=C2=A0=C2=A0=C2=A0 guidelines =3D "https://docs.yoctoproject.org/co=
-ntributor-guide/recipe-style-guide.html#patch-upstream-status"
-> =C2=A0
-> =C2=A0=C2=A0=C2=A0=C2=A0 with open(fullpath, encoding=3D'utf-8', errors=
-=3D'ignore') as f:
+From: Bruce Ashfield <bruce.ashfield@gmail.com>
 
-oe.patch lives in the same directory as qa.py, it doesn't involve bitbake?
+This series picks up the kern-tools error reporting rework, and
+updates kernel-yocto.bbclass to match it.
 
-Cheers,
+The kern-tools bump moves the tools' errors and run-time messages to
+stderr, leaving stdout for the results the class captures, and makes
+failures exit non-zero where several used to exit 0. symbol_why.py
+now reports errors as a single [ERROR] rather than a traceback, and
+kconf_check (unused since 2020) is removed.
 
-Richard
+On the class side:
+
+ - do_kernel_configme's scc and merge_config.sh error checks were never
+   reached, since errexit ends the task first. They are now tested
+   directly, so the real error messages (and the merge_config.sh log)
+   are shown again.
+
+ - Since we capture stderr from check_output(), the tools' warnings were
+   dropped when they succeeded. They are now logged with bb.note().
+
+ - A stale comment about kconf_check is updated.
+
+Bruce
+
+Bruce Ashfield (4):
+  kern-tools: bump SRCREV for error reporting and symbol_why fixes
+  kernel-yocto: report scc and merge_config.sh failures in
+    do_kernel_configme
+  kernel-yocto: log kern-tools stderr when the tools succeed
+  kernel-yocto: drop a stale kconf_check reference
+
+ meta/classes-recipe/kernel-yocto.bbclass      | 62 ++++++++-----------
+ .../kern-tools/kern-tools-native_git.bb       |  2 +-
+ 2 files changed, 28 insertions(+), 36 deletions(-)
+
+-- 
+2.43.0
+
