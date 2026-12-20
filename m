@@ -1,643 +1,297 @@
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.24241.1797723805718987922
+Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.27339.1797743388611207062
  for <openembedded-core@lists.openembedded.org>;
- Sat, 19 Dec 2026 15:43:25 -0800
+ Sat, 19 Dec 2026 21:09:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=M0VCE+ku;
- spf=pass (domain: gmail.com, ip: 74.125.224.49, mailfrom: raj.khem@gmail.com)
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-6804a308d57so2787607d50.3
-        for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 15:43:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797723805; cv=none;
-        d=google.com; s=arc-20260327;
-        b=m/Bm372KC3pZwfOgWYYUj4UUZNWv6QCjaq+WgSCRYQvNrJsMDgKfV5PYb1MzllHDJ1
-         PwF7rlfh5sWqeYVcxuPC4nwh9LE71G/tR/EpPVI96r1S4zlLbzDwMbu5JifghLIZEO74
-         ddtqew6GA4QtizBlp2yC2NZKH60gXi/PWXwD8c4IFj439gGANCCKThpNfPDBGdpsuvBB
-         lUMu7QragnvhP3yIlh+UMi391y96vYzi5vWrELKqUz6/dPV6D1mb3Yy5JcTQ9473xLl4
-         2uJa/3MOGG371Fy0eB51w/Zc7DzzJ34Xcp29RmRU0w5WgdqN+utcv3ofq/wic6lFaFAK
-         rimw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=d58JuSWiqFdzQNQz67f8+HoaAXrzYrCuffbWL5khB94=;
-        fh=KvEaGNOR/ScN5PJFm4obguubWY4VKGXPoBrcW5DnptQ=;
-        b=GuGZGs3FRLVyuLCDg6RZE0WJTwj0wN3NBsIwkyS7q7GHPekLIY2jVa3psLGy4mnqC6
-         zBBV2ZT4bmOFRAIlC9s9IY/xmEG9llu6wbirdK6pKpSGVt0WYgLSobL6Nqmu4KcEIk/Y
-         dW8BUErFEO5KV6kiyU7W0oqgvJfzu713hAEhUeBeZpOzjau2KEjxuBVVwOFfMNm3q7nH
-         DHLc/KwzJWM0W20c5pHKGkwZ6oMtAY7n6hE1kagOK1B8LOYM3BKI5qV5P+0VV5XUWYDV
-         Q2ffRiDrkcPgseSX7kV85obFOxTLPsLoEVkAOd7JoHGP2q4i7IMqrLzDGGX2mSvl8y1n
-         Q8Ng==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797723805; x=1798328605; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d58JuSWiqFdzQNQz67f8+HoaAXrzYrCuffbWL5khB94=;
-        b=M0VCE+kuC+A6kn+82P9+9snD6xTqMYcjQYs3zfH6KjVAlrZ7GzS0DtCUXVTDvpFj8F
-         dbiiTYzIibZBEU3UBk5EvwAH2KICp3kOeomUAwHDxgMAU9dIUOLlQ5+j/mNaw6JMwDZq
-         n/gdoAv9To3l19/zZR6np12Bzg8N71VYsfFCY2BW3/H3WEoGbGEW8nTm3xh0rkzQk5Qk
-         OA1ldAZyl+55BNLLlSvvtr3rte61VWfjpGQh5RTzbwjcHDZlBcjnTu5KcFPrYTK4dUu9
-         t/cploDQBZjCiKLPkiSOUzNdIPAQBY9T16TxL1NAFa+Wzpn+NzuZVu04RW4pmaqEgqRt
-         tuoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797723805; x=1798328605;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=d58JuSWiqFdzQNQz67f8+HoaAXrzYrCuffbWL5khB94=;
-        b=eyUonZwxNiwsEx1Cp8lUu21J4WayQz/VQ1LVoZ4I46GsLwLQoowMCivBpYa09CqR/O
-         2Bge0vHAFgUWdV76SexX1gxlmuVX7yo4gkxykMQWqPuQwwfSI9NIRT/AfcN8KEbdpBuq
-         wbbfYafix/vCw11hbE0AMdJsAcqom6EPs0VjR5Dddtv8EcRYwQW9O9h1nhv6rX50OYdU
-         IJjZkHORkmXvqxzzBkuIRFB2pPhbSOK+FLM17BcMK6/sJNFYNw1I15IqY05z/ZkzZz75
-         rAGKc1Oik4PsG+6RvvEMFY3S977DTZpn95ECT9Q0KbWSGMIRyRWwKF2TdQEHE5C7tR6w
-         J4/Q==
-X-Gm-Message-State: AB4q+uEZGewFy9nrVSeDqhTh8wLOXHuLkkGL7j93ZgjGnRw3/gCBZvJ/
-	Cqtl4tqNdwn3crfzluMf/dLKsUGYXndfEjL5XxiehVurQ2t8UTrYTxlyXfPO9fTaRdn+IsLmpg9
-	ndq0ZP3vEAaHRovGJyFlaYMyvdI1RANdrA7/w18Y=
-X-Gm-Gg: AZFdTZdv+fDSJMKmwQjCFVKCdOe8RsQCm3m9TxMkV+A8BP3lXtaOD+GY/Cat3DIfbsE
-	7DprQeQPL5cA6Rw60R90GqTqyC3VY54yCnAHlH+gj3p2DzRxKX7PXSw/pr8VV/wZcYlzo09QTSJ
-	62ecast0QXkw3FDgCWLvkUJK3zQG1KIL3zUuPwZJs8i4E/a26dsHBfwnQ6u4QyREm5fYi5xBuJV
-	1/OVYHT/lG+vDuvhj7Gde/ZfFoeTGdFJ6KuApl3qCA5ldTXUD84Xs89g8P6/wbRR+IRvnEUJ+Gx
-	lxiO+CFKQPCMWo8n4yTQDsdozUszZjtBu2IQMuY5o/rd5pTE3utM4eGqBMfU10wzPBb0dHWer/c
-	vMm1i5B7OAlZuB8hImytkn0BeZuXEAaG+1SmcxKJC+vExCcYs+RqQKv+Xhhud4cI334bROKDWQi
-	PPwrjeJZc48E1fMCda4kPQhvDHcuxr/hQAlptj8jewKcRLE44wmoXIOAO6/QprsO6b3zwrNxxqA
-	PJ85QeZj5+x2M5t9xUXdWBJ1wvhK7VxJEMEHgVf9fDW0CtINY46Hp5jlWl+mAaAr4CuG+/MNtPZ
-	oLOZJf0LaHZfjA4Qjh0n3KUuBEVI5Y4EW8HIbYqT3uieMGJ8kMjcaePcS3rcaYGu1I1h4WhX/1+
-	0M1Dzzm7y9Q==
-X-Received: by 2002:a05:690e:d44:b0:67d:b155:8851 with SMTP id
- 956f58d0204a3-681d9ddbfecmr806931d50.17.1797723804672; Sat, 19 Dec 2026
- 15:43:24 -0800 (PST)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=OMQzBLmx;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=3mFbbh9n;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a291db23fe-84fdf808-ddad-4662-914a-068d1c2363dc-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1797743387;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=0TNaadj4t1fx2wLcZJojM6mwkdKVBDuUUHifbHTgGCY=;
+	b=OMQzBLmx4/3rfZ/ehxa7aMOJYN2pU7gDNzLkVq4SK5GL0WkZzfht2tHCuUmabhQD
+	1sUjuyNd/ZO/6bL6ekdIw1e4qZ+OKxP6suE+s1iFGDilrovLBPw+jyTHZjrSpLGJFzZ
+	3bKQ4LbApX+dL1kegD4l9M80zAZDqYqbaH/xTQLQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797743387;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=0TNaadj4t1fx2wLcZJojM6mwkdKVBDuUUHifbHTgGCY=;
+	b=3mFbbh9nfytzyUQcNjVozZcs+d3jo7QF0h3x668xKTIgkhqdSNywZkgfb4YM4ZyN
+	byzpcZiq3GBkrBo5GHiaHCskQH5coDM/dFr0Nxry53HAperM7KbVJkNCe26SAeJ3JoK
+	athwm9A4qyshUbOpWpPcW0/WpvYfa6RTp33LG7d0=
+Content-Type: multipart/mixed; boundary="===============5312243531940280280=="
 MIME-Version: 1.0
-References: <20261218093014.2623006-1-Deepesh.Varatharajan@windriver.com>
-In-Reply-To: <20261218093014.2623006-1-Deepesh.Varatharajan@windriver.com>
-From: Khem Raj <raj.khem@gmail.com>
-Date: Sat, 19 Dec 2026 15:43:12 -0800
-X-Gm-Features: Aa3M54pI9_OVV54QQmcgT5IK41FuOIYLzZsLPfTogVJ9LGPgrw-gSv0g0GkVRoA
-Message-ID: <CAMKF1so8qVGeyd-PnQ=roRf6x=VPR1KWZKafKUZrLp0rGpukZg@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] clang/llvm: Upgrade to 23.1.8 release
-To: Deepesh Varatharajan <deepesh.varatharajan@windriver.com>
-Cc: Patches and discussions about the oe-core layer <openembedded-core@lists.openembedded.org>, 
-	"Kokkonda, Sundeep" <Sundeep.Kokkonda@windriver.com>
-Content-Type: multipart/alternative; boundary="000000000000c826b00663053047"
+From: auh@yoctoproject.org
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] libgit2: upgrading to 2.0.0 FAILED
+Message-ID: <010101a291db23fe-84fdf808-ddad-4662-914a-068d1c2363dc-000000@us-west-2.amazonses.com>
+Date: Sun, 20 Dec 2026 05:09:47 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.12.20-54.240.27.33
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 19 Dec 2026 23:43:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253410
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 20 Dec 2026 05:09:55 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253412
 
---000000000000c826b00663053047
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+--===============5312243531940280280==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Lgtm
+Hello,
 
-On Fri, Dec 18, 2026, 1:30=E2=80=AFAM Varatharajan, Deepesh via openembedde=
-d-core
-<deepesh.varatharajan=3Dwindriver.com@lists.openembedded.org> wrote:
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *libgit2* to *2.0.0* has Failed (devtool error).
 
-> From: Chakali Aishwarya <9182aishwarya@gmail.com>
->
-> Drop local patch which got merged upstream:
-> 0035-PEI-Call-insertZeroCallUsedRegs-after-materializing-.patch
-> 50331005d049 [PEI] Call insertZeroCallUsedRegs after materializing
-> registers (#214147)
->
-> https://discourse.llvm.org/t/llvm-23-1-8-released/93199
->
-> Brings following fixes:
->
-> 8bd1f7f0e771 [libc++] Fix deployment targets that were incorrectly demote=
-d
-> (#249040)
-> f8fbc8bcde13 [llvm][release] Fix building of tarball for Win64 (#248380)
-> 131ad20fe1ed [SLP] Skip erased extractelements when merging shuffled
-> reduction groups (#243246)
-> e41b3f38743e [AArch64] Don't rename fixed implicit uses when forming
-> load/store pairs (#235446)
-> d1ebe91a3a2b [Clang] Use class availability for ObjC category members
-> b2cb921038fe [clang] Profile variable templates found through
-> using-declarations by declaration (#249391)
-> dc659ddf6845 Replace python 3.9 dict | operator to support older python
-> versions (#236599)
-> 78e64d9adb99 [libc++] Fix vector::insert_range with a sized input range
-> when not reallocating (#229763)
-> 568a51bb9fa5 [green-dragon] Run clang stage 1 jobs on macos-arm64-xcode-2=
-7
-> nodes (#248193)
-> 01821616439d [Hexagon] 3-source HVX shift packet restrictions (#244653)
-> 47309b20f0b0 [Hexagon] Use unsigned compare for unsigned hwloop distance
-> guard (#236824)
-> 50331005d049 [PEI] Call insertZeroCallUsedRegs after materializing
-> registers (#214147)
-> 41f858a22b7a [CodeGen] Avoid sinking EH pad blocks (#224812)
-> b43ef1791e1d [InstCombine] Fix 0.0 / x -> 0 folds when the divisor may be
-> zero (#202482)
-> 58e2b4a82334 [WebAssembly] Fix chunk order when reconstructing illegal
-> bitmasks (#226824)
-> 0e4e2bbfd178 [X86][FastISel] Don't look through bitcasts when forming an
-> address (#242973)
-> 2e33c6f27bbf [X86] Fix f64 mask encoding in demanded-elts VPERMV to
-> VPERMILPV narrowing (#238829)
-> 07d1eed783f3 Bump version to 23.1.8
->
-> Signed-off-by: Chakali Aishwarya <9182aishwarya@gmail.com>
-> Signed-off-by: Deepesh Varatharajan <Deepesh.Varatharajan@windriver.com>
-> ---
->  meta/conf/distro/include/maintainers.inc      |  2 +-
->  ...eroCallUsedRegs-after-materializing-.patch | 72 -------------------
->  ...rinting-policy-for-declaration-temp.patch} |  0
->  meta/recipes-devtools/clang/common-clang.inc  |  2 +-
->  meta/recipes-devtools/clang/common.inc        |  5 +-
->  5 files changed, 4 insertions(+), 77 deletions(-)
->  delete mode 100644
-> meta/recipes-devtools/clang/clang/0035-PEI-Call-insertZeroCallUsedRegs-af=
-ter-materializing-.patch
->  rename
-> meta/recipes-devtools/clang/clang/{0036-clang-Honor-the-printing-policy-f=
-or-declaration-temp.patch
-> =3D> 0035-clang-Honor-the-printing-policy-for-declaration-temp.patch} (10=
-0%)
->
-> diff --git a/meta/conf/distro/include/maintainers.inc
-> b/meta/conf/distro/include/maintainers.inc
-> index bb62a7efcc..37d41fe8f5 100644
-> --- a/meta/conf/distro/include/maintainers.inc
-> +++ b/meta/conf/distro/include/maintainers.inc
-> @@ -487,7 +487,7 @@ RECIPE_MAINTAINER:pn-linux-yocto-tiny =3D "Bruce
-> Ashfield <bruce.ashfield@gmail.co
->  RECIPE_MAINTAINER:pn-lld =3D "Khem Raj <raj.khem@gmail.com>"
->  RECIPE_MAINTAINER:pn-lldb =3D "Khem Raj <raj.khem@gmail.com>"
->  RECIPE_MAINTAINER:pn-llvm =3D "Khem Raj <raj.khem@gmail.com>"
-> -RECIPE_MAINTAINER:pn-llvm-project-source-23.1.7 =3D "Khem Raj <
-> raj.khem@gmail.com>"
-> +RECIPE_MAINTAINER:pn-llvm-project-source-23.1.8 =3D "Khem Raj <
-> raj.khem@gmail.com>"
->  RECIPE_MAINTAINER:pn-llvm-tblgen-native =3D "Khem Raj <raj.khem@gmail.co=
-m>"
->  RECIPE_MAINTAINER:pn-log4cplus =3D "Unassigned <unassigned@yoctoproject.=
-org
-> >"
->  RECIPE_MAINTAINER:pn-logrotate =3D "Venkatasainath Ravikanti <
-> venkatasainath.ravikanti@windriver.com>"
-> diff --git
-> a/meta/recipes-devtools/clang/clang/0035-PEI-Call-insertZeroCallUsedRegs-=
-after-materializing-.patch
-> b/meta/recipes-devtools/clang/clang/0035-PEI-Call-insertZeroCallUsedRegs-=
-after-materializing-.patch
-> deleted file mode 100644
-> index d2b27deb5b..0000000000
-> ---
-> a/meta/recipes-devtools/clang/clang/0035-PEI-Call-insertZeroCallUsedRegs-=
-after-materializing-.patch
-> +++ /dev/null
-> @@ -1,72 +0,0 @@
-> -From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-> -From: Lucas Chollet <lucas.chollet@free.fr>
-> -Date: Thu, 3 Sep 2026 21:31:08 +0200
-> -Subject: [PATCH] [PEI] Call insertZeroCallUsedRegs after materializing
-> registers
-> - (#214147)
-> -
-> -As insertZeroCallUsedRegs only operates on physical registers, we need
-> -to call after all registers are materialized, so after
-> -scavengeFrameVirtualRegs.
-> -
-> -This fixes a crash that occurs when virtual registers reach
-> -insertZeroCallUsedRegs. Virtual registers can be introduced during the
-> -pass by emit{Prologue,Epilogue}. For example, RISC-V uses a virtual
-> -register to hold the size of a large alloca.
-> -
-> -Upstream-Status: Backport [
-> https://github.com/llvm/llvm-project/commit/7a27b9779e73d3bcb0cf2deb1f74f=
-68ec725595b
-> ]
-> -Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-> ----
-> - llvm/lib/CodeGen/PrologEpilogInserter.cpp      |  5 ++---
-> - llvm/test/CodeGen/RISCV/zero-call-used-regs.ll | 17 +++++++++++++++++
-> - 2 files changed, 19 insertions(+), 3 deletions(-)
-> -
-> -diff --git a/llvm/lib/CodeGen/PrologEpilogInserter.cpp
-> b/llvm/lib/CodeGen/PrologEpilogInserter.cpp
-> -index 43c7e89..d3ad107 100644
-> ---- a/llvm/lib/CodeGen/PrologEpilogInserter.cpp
-> -+++ b/llvm/lib/CodeGen/PrologEpilogInserter.cpp
-> -@@ -285,6 +285,8 @@ bool PEIImpl::run(MachineFunction &MF) {
-> -   if (TRI->requiresRegisterScavenging(MF) && FrameIndexVirtualScavengin=
-g)
-> -     scavengeFrameVirtualRegs(MF, *RS);
-> -
-> -+  insertZeroCallUsedRegs(MF);
-> -+
-> -   // Warn on stack size when we exceeds the given limit.
-> -   MachineFrameInfo &MFI =3D MF.getFrameInfo();
-> -   uint64_t StackSize =3D MFI.getStackSize();
-> -@@ -1179,9 +1181,6 @@ void
-> PEIImpl::insertPrologEpilogCode(MachineFunction &MF) {
-> -   for (MachineBasicBlock *RestoreBlock : RestoreBlocks)
-> -     TFI.emitEpilogue(MF, *RestoreBlock);
-> -
-> --  // Zero call used registers before restoring callee-saved registers.
-> --  insertZeroCallUsedRegs(MF);
-> --
-> -   for (MachineBasicBlock *SaveBlock : SaveBlocks)
-> -     TFI.inlineStackProbe(MF, *SaveBlock);
-> -
-> -diff --git a/llvm/test/CodeGen/RISCV/zero-call-used-regs.ll
-> b/llvm/test/CodeGen/RISCV/zero-call-used-regs.ll
-> -index 46b0cba..78198b4 100644
-> ---- a/llvm/test/CodeGen/RISCV/zero-call-used-regs.ll
-> -+++ b/llvm/test/CodeGen/RISCV/zero-call-used-regs.ll
-> -@@ -335,5 +335,22 @@ entry:
-> -   ret double %mul2
-> - }
-> -
-> -+define void @huge_stack() #0 "zero-call-used-regs"=3D"used-gpr" {
-> -+; CHECK-LABEL: huge_stack:
-> -+; CHECK:       # %bb.0:
-> -+; CHECK-NEXT:    lui a0, 10
-> -+; CHECK-NEXT:    addi a0, a0, -944
-> -+; CHECK-NEXT:    sub sp, sp, a0
-> -+; CHECK-NEXT:    .cfi_def_cfa_offset 40016
-> -+; CHECK-NEXT:    lui a0, 10
-> -+; CHECK-NEXT:    addi a0, a0, -944
-> -+; CHECK-NEXT:    add sp, sp, a0
-> -+; CHECK-NEXT:    .cfi_def_cfa_offset 0
-> -+; CHECK-NEXT:    li a0, 0
-> -+; CHECK-NEXT:    ret
-> -+  %1 =3D alloca [10000 x i32], align 4
-> -+  ret void
-> -+}
-> -+
-> - attributes #0 =3D { "target-cpu"=3D"generic" "target-features"=3D"+m,+f=
-,+d" }
-> - attributes #1 =3D { "target-cpu"=3D"generic" "target-features"=3D"+m,+z=
-dinx" }
-> diff --git
-> a/meta/recipes-devtools/clang/clang/0036-clang-Honor-the-printing-policy-=
-for-declaration-temp.patch
-> b/meta/recipes-devtools/clang/clang/0035-clang-Honor-the-printing-policy-=
-for-declaration-temp.patch
-> similarity index 100%
-> rename from
-> meta/recipes-devtools/clang/clang/0036-clang-Honor-the-printing-policy-fo=
-r-declaration-temp.patch
-> rename to
-> meta/recipes-devtools/clang/clang/0035-clang-Honor-the-printing-policy-fo=
-r-declaration-temp.patch
-> diff --git a/meta/recipes-devtools/clang/common-clang.inc
-> b/meta/recipes-devtools/clang/common-clang.inc
-> index c530171148..bfa488e6a3 100644
-> --- a/meta/recipes-devtools/clang/common-clang.inc
-> +++ b/meta/recipes-devtools/clang/common-clang.inc
-> @@ -5,7 +5,7 @@ LLVM_HTTP ?=3D "https://github.com/llvm"
->
->  MAJOR_VER =3D "23"
->  MINOR_VER =3D "1"
-> -PATCH_VER =3D "7"
-> +PATCH_VER =3D "8"
->  # could be 'rcX' or 'git' or empty ( for release )
->  VER_SUFFIX =3D ""
->
-> diff --git a/meta/recipes-devtools/clang/common.inc
-> b/meta/recipes-devtools/clang/common.inc
-> index ed3236e170..7159542a15 100644
-> --- a/meta/recipes-devtools/clang/common.inc
-> +++ b/meta/recipes-devtools/clang/common.inc
-> @@ -17,7 +17,7 @@ BASEURI ?=3D
-> "${LLVM_HTTP}/llvm-project/releases/download/llvmorg-${PV}${VER_SUFFI
->  UPSTREAM_CHECK_URI =3D "${LLVM_HTTP}/llvm-project/releases/"
->  UPSTREAM_CHECK_REGEX =3D "releases/tag/llvmorg-?(?P<pver>\d+(\.\d+)+)"
->  SOURCEDIR ?=3D "llvm-project-${PV}${VER_SUFFIX}.src"
-> -SRC_URI[sha256sum] =3D
-> "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
-> +SRC_URI[sha256sum] =3D
-> "3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96daa1891f9722a33916433"
->
->  SRC_URI =3D "\
->      ${BASEURI} \
-> @@ -53,8 +53,7 @@ SRC_URI =3D "\
->
->  file://0032-llvm-libgcc-Fix-symlink-path-for-libcc-when-LLVM_ENA.patch \
->
->  file://0033-Consolidate-and-fix-sysroot-based-compiler-rt-search.patch \
->
->  file://0034-clang-tools-extra-Add-separate-CLANG_TOOLS_EXTRA_INC.patch \
-> -
-> file://0035-PEI-Call-insertZeroCallUsedRegs-after-materializing-.patch \
-> -
-> file://0036-clang-Honor-the-printing-policy-for-declaration-temp.patch \
-> +
-> file://0035-clang-Honor-the-printing-policy-for-declaration-temp.patch \
->  "
->  # Fallback to no-PIE if not set
->  GCCPIE ??=3D ""
-> --
-> 2.49.0
->
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#253270):
-> https://lists.openembedded.org/g/openembedded-core/message/253270
-> Mute This Topic: https://lists.openembedded.org/mt/122822023/1997914
-> Group Owner: openembedded-core+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [
-> raj.khem@gmail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
->
+Detailed error information:
 
---000000000000c826b00663053047
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Running 'devtool upgrade' for recipe libgit2 failed.
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
 
-<div dir=3D"auto">Lgtm</div><br><div class=3D"gmail_quote gmail_quote_conta=
-iner"><div dir=3D"ltr" class=3D"gmail_attr">On Fri, Dec 18, 2026, 1:30=E2=
-=80=AFAM Varatharajan, Deepesh via openembedded-core &lt;deepesh.varatharaj=
-an=3D<a href=3D"mailto:windriver.com@lists.openembedded.org">windriver.com@=
-lists.openembedded.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_q=
-uote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,2=
-04);padding-left:1ex">From: Chakali Aishwarya &lt;<a href=3D"mailto:9182ais=
-hwarya@gmail.com" target=3D"_blank" rel=3D"noreferrer">9182aishwarya@gmail.=
-com</a>&gt;<br>
-<br>
-Drop local patch which got merged upstream:<br>
-0035-PEI-Call-insertZeroCallUsedRegs-after-materializing-.patch<br>
-50331005d049 [PEI] Call insertZeroCallUsedRegs after materializing register=
-s (#214147)<br>
-<br>
-<a href=3D"https://discourse.llvm.org/t/llvm-23-1-8-released/93199" rel=3D"=
-noreferrer noreferrer" target=3D"_blank">https://discourse.llvm.org/t/llvm-=
-23-1-8-released/93199</a><br>
-<br>
-Brings following fixes:<br>
-<br>
-8bd1f7f0e771 [libc++] Fix deployment targets that were incorrectly demoted =
-(#249040)<br>
-f8fbc8bcde13 [llvm][release] Fix building of tarball for Win64 (#248380)<br=
->
-131ad20fe1ed [SLP] Skip erased extractelements when merging shuffled reduct=
-ion groups (#243246)<br>
-e41b3f38743e [AArch64] Don&#39;t rename fixed implicit uses when forming lo=
-ad/store pairs (#235446)<br>
-d1ebe91a3a2b [Clang] Use class availability for ObjC category members<br>
-b2cb921038fe [clang] Profile variable templates found through using-declara=
-tions by declaration (#249391)<br>
-dc659ddf6845 Replace python 3.9 dict | operator to support older python ver=
-sions (#236599)<br>
-78e64d9adb99 [libc++] Fix vector::insert_range with a sized input range whe=
-n not reallocating (#229763)<br>
-568a51bb9fa5 [green-dragon] Run clang stage 1 jobs on macos-arm64-xcode-27 =
-nodes (#248193)<br>
-01821616439d [Hexagon] 3-source HVX shift packet restrictions (#244653)<br>
-47309b20f0b0 [Hexagon] Use unsigned compare for unsigned hwloop distance gu=
-ard (#236824)<br>
-50331005d049 [PEI] Call insertZeroCallUsedRegs after materializing register=
-s (#214147)<br>
-41f858a22b7a [CodeGen] Avoid sinking EH pad blocks (#224812)<br>
-b43ef1791e1d [InstCombine] Fix 0.0 / x -&gt; 0 folds when the divisor may b=
-e zero (#202482)<br>
-58e2b4a82334 [WebAssembly] Fix chunk order when reconstructing illegal bitm=
-asks (#226824)<br>
-0e4e2bbfd178 [X86][FastISel] Don&#39;t look through bitcasts when forming a=
-n address (#242973)<br>
-2e33c6f27bbf [X86] Fix f64 mask encoding in demanded-elts VPERMV to VPERMIL=
-PV narrowing (#238829)<br>
-07d1eed783f3 Bump version to 23.1.8<br>
-<br>
-Signed-off-by: Chakali Aishwarya &lt;<a href=3D"mailto:9182aishwarya@gmail.=
-com" target=3D"_blank" rel=3D"noreferrer">9182aishwarya@gmail.com</a>&gt;<b=
-r>
-Signed-off-by: Deepesh Varatharajan &lt;<a href=3D"mailto:Deepesh.Varathara=
-jan@windriver.com" target=3D"_blank" rel=3D"noreferrer">Deepesh.Varatharaja=
-n@windriver.com</a>&gt;<br>
----<br>
-=C2=A0meta/conf/distro/include/maintainers.inc=C2=A0 =C2=A0 =C2=A0 |=C2=A0 =
-2 +-<br>
-=C2=A0...eroCallUsedRegs-after-materializing-.patch | 72 ------------------=
--<br>
-=C2=A0...rinting-policy-for-declaration-temp.patch} |=C2=A0 0<br>
-=C2=A0meta/recipes-devtools/clang/common-clang.inc=C2=A0 |=C2=A0 2 +-<br>
-=C2=A0meta/recipes-devtools/clang/common.inc=C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
-=C2=A0 5 +-<br>
-=C2=A05 files changed, 4 insertions(+), 77 deletions(-)<br>
-=C2=A0delete mode 100644 meta/recipes-devtools/clang/clang/0035-PEI-Call-in=
-sertZeroCallUsedRegs-after-materializing-.patch<br>
-=C2=A0rename meta/recipes-devtools/clang/clang/{0036-clang-Honor-the-printi=
-ng-policy-for-declaration-temp.patch =3D&gt; 0035-clang-Honor-the-printing-=
-policy-for-declaration-temp.patch} (100%)<br>
-<br>
-diff --git a/meta/conf/distro/include/maintainers.inc b/meta/conf/distro/in=
-clude/maintainers.inc<br>
-index bb62a7efcc..37d41fe8f5 100644<br>
---- a/meta/conf/distro/include/maintainers.inc<br>
-+++ b/meta/conf/distro/include/maintainers.inc<br>
-@@ -487,7 +487,7 @@ RECIPE_MAINTAINER:pn-linux-yocto-tiny =3D &quot;Bruce A=
-shfield &lt;<a href=3D"mailto:bruce.ashfield@gmail.co" target=3D"_blank" re=
-l=3D"noreferrer">bruce.ashfield@gmail.co</a><br>
-=C2=A0RECIPE_MAINTAINER:pn-lld =3D &quot;Khem Raj &lt;<a href=3D"mailto:raj=
-.khem@gmail.com" target=3D"_blank" rel=3D"noreferrer">raj.khem@gmail.com</a=
->&gt;&quot;<br>
-=C2=A0RECIPE_MAINTAINER:pn-lldb =3D &quot;Khem Raj &lt;<a href=3D"mailto:ra=
-j.khem@gmail.com" target=3D"_blank" rel=3D"noreferrer">raj.khem@gmail.com</=
-a>&gt;&quot;<br>
-=C2=A0RECIPE_MAINTAINER:pn-llvm =3D &quot;Khem Raj &lt;<a href=3D"mailto:ra=
-j.khem@gmail.com" target=3D"_blank" rel=3D"noreferrer">raj.khem@gmail.com</=
-a>&gt;&quot;<br>
--RECIPE_MAINTAINER:pn-llvm-project-source-23.1.7 =3D &quot;Khem Raj &lt;<a =
-href=3D"mailto:raj.khem@gmail.com" target=3D"_blank" rel=3D"noreferrer">raj=
-.khem@gmail.com</a>&gt;&quot;<br>
-+RECIPE_MAINTAINER:pn-llvm-project-source-23.1.8 =3D &quot;Khem Raj &lt;<a =
-href=3D"mailto:raj.khem@gmail.com" target=3D"_blank" rel=3D"noreferrer">raj=
-.khem@gmail.com</a>&gt;&quot;<br>
-=C2=A0RECIPE_MAINTAINER:pn-llvm-tblgen-native =3D &quot;Khem Raj &lt;<a hre=
-f=3D"mailto:raj.khem@gmail.com" target=3D"_blank" rel=3D"noreferrer">raj.kh=
-em@gmail.com</a>&gt;&quot;<br>
-=C2=A0RECIPE_MAINTAINER:pn-log4cplus =3D &quot;Unassigned &lt;<a href=3D"ma=
-ilto:unassigned@yoctoproject.org" target=3D"_blank" rel=3D"noreferrer">unas=
-signed@yoctoproject.org</a>&gt;&quot;<br>
-=C2=A0RECIPE_MAINTAINER:pn-logrotate =3D &quot;Venkatasainath Ravikanti &lt=
-;<a href=3D"mailto:venkatasainath.ravikanti@windriver.com" target=3D"_blank=
-" rel=3D"noreferrer">venkatasainath.ravikanti@windriver.com</a>&gt;&quot;<b=
-r>
-diff --git a/meta/recipes-devtools/clang/clang/0035-PEI-Call-insertZeroCall=
-UsedRegs-after-materializing-.patch b/meta/recipes-devtools/clang/clang/003=
-5-PEI-Call-insertZeroCallUsedRegs-after-materializing-.patch<br>
-deleted file mode 100644<br>
-index d2b27deb5b..0000000000<br>
---- a/meta/recipes-devtools/clang/clang/0035-PEI-Call-insertZeroCallUsedReg=
-s-after-materializing-.patch<br>
-+++ /dev/null<br>
-@@ -1,72 +0,0 @@<br>
--From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001<br>
--From: Lucas Chollet &lt;<a href=3D"mailto:lucas.chollet@free.fr" target=3D=
-"_blank" rel=3D"noreferrer">lucas.chollet@free.fr</a>&gt;<br>
--Date: Thu, 3 Sep 2026 21:31:08 +0200<br>
--Subject: [PATCH] [PEI] Call insertZeroCallUsedRegs after materializing reg=
-isters<br>
-- (#214147)<br>
--<br>
--As insertZeroCallUsedRegs only operates on physical registers, we need<br>
--to call after all registers are materialized, so after<br>
--scavengeFrameVirtualRegs.<br>
--<br>
--This fixes a crash that occurs when virtual registers reach<br>
--insertZeroCallUsedRegs. Virtual registers can be introduced during the<br>
--pass by emit{Prologue,Epilogue}. For example, RISC-V uses a virtual<br>
--register to hold the size of a large alloca.<br>
--<br>
--Upstream-Status: Backport [<a href=3D"https://github.com/llvm/llvm-project=
-/commit/7a27b9779e73d3bcb0cf2deb1f74f68ec725595b" rel=3D"noreferrer norefer=
-rer" target=3D"_blank">https://github.com/llvm/llvm-project/commit/7a27b977=
-9e73d3bcb0cf2deb1f74f68ec725595b</a>]<br>
--Signed-off-by: Khem Raj &lt;<a href=3D"mailto:khem.raj@oss.qualcomm.com" t=
-arget=3D"_blank" rel=3D"noreferrer">khem.raj@oss.qualcomm.com</a>&gt;<br>
-----<br>
-- llvm/lib/CodeGen/PrologEpilogInserter.cpp=C2=A0 =C2=A0 =C2=A0 |=C2=A0 5 +=
-+---<br>
-- llvm/test/CodeGen/RISCV/zero-call-used-regs.ll | 17 +++++++++++++++++<br>
-- 2 files changed, 19 insertions(+), 3 deletions(-)<br>
--<br>
--diff --git a/llvm/lib/CodeGen/PrologEpilogInserter.cpp b/llvm/lib/CodeGen/=
-PrologEpilogInserter.cpp<br>
--index 43c7e89..d3ad107 100644<br>
----- a/llvm/lib/CodeGen/PrologEpilogInserter.cpp<br>
--+++ b/llvm/lib/CodeGen/PrologEpilogInserter.cpp<br>
--@@ -285,6 +285,8 @@ bool PEIImpl::run(MachineFunction &amp;MF) {<br>
--=C2=A0 =C2=A0if (TRI-&gt;requiresRegisterScavenging(MF) &amp;&amp; FrameIn=
-dexVirtualScavenging)<br>
--=C2=A0 =C2=A0 =C2=A0scavengeFrameVirtualRegs(MF, *RS);<br>
-- <br>
--+=C2=A0 insertZeroCallUsedRegs(MF);<br>
--+<br>
--=C2=A0 =C2=A0// Warn on stack size when we exceeds the given limit.<br>
--=C2=A0 =C2=A0MachineFrameInfo &amp;MFI =3D MF.getFrameInfo();<br>
--=C2=A0 =C2=A0uint64_t StackSize =3D MFI.getStackSize();<br>
--@@ -1179,9 +1181,6 @@ void PEIImpl::insertPrologEpilogCode(MachineFunction=
- &amp;MF) {<br>
--=C2=A0 =C2=A0for (MachineBasicBlock *RestoreBlock : RestoreBlocks)<br>
--=C2=A0 =C2=A0 =C2=A0TFI.emitEpilogue(MF, *RestoreBlock);<br>
-- <br>
---=C2=A0 // Zero call used registers before restoring callee-saved register=
-s.<br>
---=C2=A0 insertZeroCallUsedRegs(MF);<br>
---<br>
--=C2=A0 =C2=A0for (MachineBasicBlock *SaveBlock : SaveBlocks)<br>
--=C2=A0 =C2=A0 =C2=A0TFI.inlineStackProbe(MF, *SaveBlock);<br>
-- <br>
--diff --git a/llvm/test/CodeGen/RISCV/zero-call-used-regs.ll b/llvm/test/Co=
-deGen/RISCV/zero-call-used-regs.ll<br>
--index 46b0cba..78198b4 100644<br>
----- a/llvm/test/CodeGen/RISCV/zero-call-used-regs.ll<br>
--+++ b/llvm/test/CodeGen/RISCV/zero-call-used-regs.ll<br>
--@@ -335,5 +335,22 @@ entry:<br>
--=C2=A0 =C2=A0ret double %mul2<br>
-- }<br>
-- <br>
--+define void @huge_stack() #0 &quot;zero-call-used-regs&quot;=3D&quot;used=
--gpr&quot; {<br>
--+; CHECK-LABEL: huge_stack:<br>
--+; CHECK:=C2=A0 =C2=A0 =C2=A0 =C2=A0# %bb.0:<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 lui a0, 10<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 addi a0, a0, -944<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 sub sp, sp, a0<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 .cfi_def_cfa_offset 40016<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 lui a0, 10<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 addi a0, a0, -944<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 add sp, sp, a0<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 .cfi_def_cfa_offset 0<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 li a0, 0<br>
--+; CHECK-NEXT:=C2=A0 =C2=A0 ret<br>
--+=C2=A0 %1 =3D alloca [10000 x i32], align 4<br>
--+=C2=A0 ret void<br>
--+}<br>
--+<br>
-- attributes #0 =3D { &quot;target-cpu&quot;=3D&quot;generic&quot; &quot;ta=
-rget-features&quot;=3D&quot;+m,+f,+d&quot; }<br>
-- attributes #1 =3D { &quot;target-cpu&quot;=3D&quot;generic&quot; &quot;ta=
-rget-features&quot;=3D&quot;+m,+zdinx&quot; }<br>
-diff --git a/meta/recipes-devtools/clang/clang/0036-clang-Honor-the-printin=
-g-policy-for-declaration-temp.patch b/meta/recipes-devtools/clang/clang/003=
-5-clang-Honor-the-printing-policy-for-declaration-temp.patch<br>
-similarity index 100%<br>
-rename from meta/recipes-devtools/clang/clang/0036-clang-Honor-the-printing=
--policy-for-declaration-temp.patch<br>
-rename to meta/recipes-devtools/clang/clang/0035-clang-Honor-the-printing-p=
-olicy-for-declaration-temp.patch<br>
-diff --git a/meta/recipes-devtools/clang/common-clang.inc b/meta/recipes-de=
-vtools/clang/common-clang.inc<br>
-index c530171148..bfa488e6a3 100644<br>
---- a/meta/recipes-devtools/clang/common-clang.inc<br>
-+++ b/meta/recipes-devtools/clang/common-clang.inc<br>
-@@ -5,7 +5,7 @@ LLVM_HTTP ?=3D &quot;<a href=3D"https://github.com/llvm" re=
-l=3D"noreferrer noreferrer" target=3D"_blank">https://github.com/llvm</a>&q=
-uot;<br>
-<br>
-=C2=A0MAJOR_VER =3D &quot;23&quot;<br>
-=C2=A0MINOR_VER =3D &quot;1&quot;<br>
--PATCH_VER =3D &quot;7&quot;<br>
-+PATCH_VER =3D &quot;8&quot;<br>
-=C2=A0# could be &#39;rcX&#39; or &#39;git&#39; or empty ( for release )<br=
->
-=C2=A0VER_SUFFIX =3D &quot;&quot;<br>
-<br>
-diff --git a/meta/recipes-devtools/clang/common.inc b/meta/recipes-devtools=
-/clang/common.inc<br>
-index ed3236e170..7159542a15 100644<br>
---- a/meta/recipes-devtools/clang/common.inc<br>
-+++ b/meta/recipes-devtools/clang/common.inc<br>
-@@ -17,7 +17,7 @@ BASEURI ?=3D &quot;${LLVM_HTTP}/llvm-project/releases/dow=
-nload/llvmorg-${PV}${VER_SUFFI<br>
-=C2=A0UPSTREAM_CHECK_URI =3D &quot;${LLVM_HTTP}/llvm-project/releases/&quot=
-;<br>
-=C2=A0UPSTREAM_CHECK_REGEX =3D &quot;releases/tag/llvmorg-?(?P&lt;pver&gt;\=
-d+(\.\d+)+)&quot;<br>
-=C2=A0SOURCEDIR ?=3D &quot;llvm-project-${PV}${VER_SUFFIX}.src&quot;<br>
--SRC_URI[sha256sum] =3D &quot;dad1251bcc0b96000c6dc68097b571b7de9794cb77c30=
-c0adbd35d297de6923c&quot;<br>
-+SRC_URI[sha256sum] =3D &quot;3c29e3e3f31b01df916fabbbf3590bb1901e6e88f96da=
-a1891f9722a33916433&quot;<br>
-<br>
-=C2=A0SRC_URI =3D &quot;\<br>
-=C2=A0 =C2=A0 =C2=A0${BASEURI} \<br>
-@@ -53,8 +53,7 @@ SRC_URI =3D &quot;\<br>
-=C2=A0 =C2=A0 =C2=A0file://0032-llvm-libgcc-Fix-symlink-path-for-libcc-when=
--LLVM_ENA.patch \<br>
-=C2=A0 =C2=A0 =C2=A0file://0033-Consolidate-and-fix-sysroot-based-compiler-=
-rt-search.patch \<br>
-=C2=A0 =C2=A0 =C2=A0file://0034-clang-tools-extra-Add-separate-CLANG_TOOLS_=
-EXTRA_INC.patch \<br>
--=C2=A0 =C2=A0 file://0035-PEI-Call-insertZeroCallUsedRegs-after-materializ=
-ing-.patch \<br>
--=C2=A0 =C2=A0 file://0036-clang-Honor-the-printing-policy-for-declaration-=
-temp.patch \<br>
-+=C2=A0 =C2=A0 file://0035-clang-Honor-the-printing-policy-for-declaration-=
-temp.patch \<br>
-=C2=A0&quot;<br>
-=C2=A0# Fallback to no-PIE if not set<br>
-=C2=A0GCCPIE ??=3D &quot;&quot;<br>
--- <br>
-2.49.0<br>
-<br>
-<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#253270): <a href=3D"https://lists.openembedded.org/g/op=
-enembedded-core/message/253270" rel=3D"noreferrer noreferrer" target=3D"_bl=
-ank">https://lists.openembedded.org/g/openembedded-core/message/253270</a><=
-br>
-Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122822023/199=
-7914" rel=3D"noreferrer noreferrer" target=3D"_blank">https://lists.openemb=
-edded.org/mt/122822023/1997914</a><br>
-Group Owner: <a href=3D"mailto:openembedded-core%2Bowner@lists.openembedded=
-.org" target=3D"_blank" rel=3D"noreferrer">openembedded-core+owner@lists.op=
-enembedded.org</a><br>
-Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-core/=
-unsub" rel=3D"noreferrer noreferrer" target=3D"_blank">https://lists.openem=
-bedded.org/g/openembedded-core/unsub</a> [<a href=3D"mailto:raj.khem@gmail.=
-com" target=3D"_blank" rel=3D"noreferrer">raj.khem@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-<br>
-</blockquote></div>
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-ff1e1d7af2a43844a77a9c01e0c4801c31c0fb4b"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:ff1e1d7af2a43844a77a9c01e0c4801c31c0fb4b"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
 
---000000000000c826b00663053047--
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 14 Local 14 Mirrors 0 Missed 0 Current 16 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Rebasing devtool onto b12839275d3de04acc82014fd689c507afd8d416
+WARNING: Command 'git rebase b12839275d3de04acc82014fd689c507afd8d416' failed:
+Auto-merging src/libgit2/odb.c
+Auto-merging tests/libgit2/odb/alternates.c
+CONFLICT (content): Merge conflict in tests/libgit2/odb/alternates.c
+
+You will need to resolve conflicts in order to complete the upgrade.
+INFO: Upgraded source extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/libgit2
+INFO: New recipe is /srv/pokybuild/yocto-worker/auh/build/build/workspace/recipes/libgit2/libgit2_2.0.0.bb
+INFO: Changelog extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/libgit2.txt
+INFO: Changelog metadata written to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/libgit2.json
+
+
+
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
+
+Regards,
+The Upgrade Helper
+--===============5312243531940280280==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="libgit2-changelog.txt"
+
+djIuMC4wCi0tLS0tLQoKVGhpcyBpcyByZWxlYXNlIHYyLjAuMCwgIlNjaG5hcHNpZGVlIi4gVGhp
+cyBpcyB0aGUgc2Vjb25kIG1ham9yIHJlbGVhc2UKb2YgbGliZ2l0Mi4KCiMjIE1ham9yIGNoYW5n
+ZXMKCiAgV2UgaGF2ZSB0cmllZCB0byBhZGQgbmV3IEFQSXMgd2hlbmV2ZXIgcG9zc2libGUgdG8g
+YXZvaWQKICBicmVha2luZyBBUEkgY29tcGF0aWJpbGl0eS4gVGhpcyBtZWFucyB0aGF0IHRoZSBT
+SEExLXNwZWNpZmljCiAgQVBJcyByZW1haW4gYnV0IGFyZSBkZXByZWNhdGVkLiBGb3IgZXhhbXBs
+ZSwgYGdpdF9vaWRfZnJvbXN0cmAKICBpcyBkZXByZWNhdGVkLCBhbmQgZm9yd2FyZHMgdG8gYGdp
+dF9vaWRfZnJvbV9zdHJpbmdgIHdoaWNoCiAgdGFrZXMgYSBgZ2l0X29pZF90YCB0eXBlIGFyZ3Vt
+ZW50LgoKICAqTm90ZSo6IGlmIHlvdSBjcmVhdGUgYGdpdF9vaWRgcyB5b3Vyc2VsZiwgdGhlIG9i
+amVjdCBJRCBkYXRhCiAgX211c3QgYmUgemVyby1wYWRkZWRfLiBNZWFuaW5nIHRoYXQgd2hlbiB5
+b3UgcHV0IGEgU0hBMSBPSUQgaW50bwogIGEgYGdpdF9vaWRgLCB0aGUgZmlyc3QgMjAgYnl0ZXMg
+cmVwcmVzZW50IHRoZSBvYmplY3QgSUQsIGFuZCB0aGUKICByZW1haW5pbmcgMTIgYnl0ZXMgbXVz
+dCBiZSB6ZXJvZWQuCgogIFRvIGNyZWF0ZSBhIG5ldyByZXBvc2l0b3J5IHVzaW5nIHJlZnRhYmxl
+cywgc2V0IHRoZSBuZXcKICBgcmVmZGJfdHlwZWAgZmllbGQgaW4gYGdpdF9yZXBvc2l0b3J5X2lu
+aXRfb3B0aW9uc2AgdG8KICBgR0lUX1JFRkRCX1JFRlRBQkxFYDsgdGhlIGRlZmF1bHQgcmVtYWlu
+cyBgR0lUX1JFRkRCX0ZJTEVTYC4KCiAgSW4gYWRkaXRpb24sIGBnaXRfY29tbWl0X2NyZWF0ZV9l
+eHRgIGV4aXN0cyBhcyB0aGUgZnVsbCBBUEksCiAgd2l0aCBhbiBvcHRpb25zIHN0cnVjdHVyZSB0
+aGF0IHN1cHBvcnRzIGV4cGFuZGVkIGNhcGFiaWxpdGllcy4KCiMjIEJyZWFraW5nIGNoYW5nZXMK
+IyMgV2hhdCdzIENoYW5nZWQKIyMjIE5ldyBmZWF0dXJlcwojIyMgQnVnIGZpeGVzCiMjIyBTZWN1
+cml0eSBmaXhlcwojIyMgQ29kZSBjbGVhbnVwcwojIyMgQmVuY2htYXJrcwojIyMgQnVpbGQgYW5k
+IENJIGltcHJvdmVtZW50cwojIyMgRG9jdW1lbnRhdGlvbiBpbXByb3ZlbWVudHMKIyMjIEdpdCBj
+b21wYXRpYmlsaXR5IGZpeGVzCiMjIyBEZXBlbmRlbmN5IHVwZGF0ZXMKIyMgTmV3IENvbnRyaWJ1
+dG9ycwoqKkZ1bGwgQ2hhbmdlbG9nKio6IGh0dHBzOi8vZ2l0aHViLmNvbS9saWJnaXQyL2xpYmdp
+dDIvY29tcGFyZS92MS45LjAuLi52Mi4wLjAKCnYxLjguNwotLS0tLS0KClRoaXMgaXMgYSBzZWN1
+cml0eSByZWxlYXNlIHdpdGggb25lIGNoYW5nZS4KCiAgSW4gdjEuOC41LCB3ZSBzdGFydGVkIGVz
+Y2FwaW5nIHJlcG9zaXRvcnkgcGF0aHMgaW4gdGhlIE9wZW5TU0gtYmFzZWQKICBleGVjIHNzaCB0
+cmFuc3BvcnQuIEJyaW5nIHRoZSBzYW1lIGVzY2FwaW5nIHRvIHRoZSBsaWJzc2gyIHRyYW5zcG9y
+dAogIHRvIGF2b2lkIGFueSBwb3RlbnRpYWwgY29tbWFuZCBpbmplY3Rpb24uCgpJbiBhZGRpdGlv
+biwgY2hhbmdlcyBoYXZlIGJlZW4gcG9ydGVkIGZyb20gdGhlIG1haW4gYnJhbmNoIHRvIHVwZGF0
+ZQpDSSBidWlsZHMuCgp2MS44LjYKLS0tLS0tCgpUaGlzIGlzIGEgc2VjdXJpdHkgcmVsZWFzZSB3
+aXRoIG11bHRpcGxlIGNoYW5nZXMuCgogIGBodW5rX2Zyb21fZW50cnlgIGNhbiByZXR1cm4gYE5V
+TExgIG9uIGVycm9yOyBoYW5kbGUgdGhhdCBhbmQKICByZXR1cm4gYW4gZXJyb3IuCgogIGBnaXRf
+cmV2cGFyc2Vfc2luZ2xlYCBhY2NlcHRzIHJldnNwZWNzIG9mIHRoZSBmb3JtIGA6LzxwYXR0ZXJu
+PmAKICAodGhlICJncmVwIGJ5IGNvbW1pdCBtZXNzYWdlIiBzaG9ydGhhbmQpIGFuZCBmb3J3YXJk
+cyBgPHBhdHRlcm4+YAogIGRpcmVjdGx5IHRvIGxpYmdpdDIncyByZWdleCBiYWNrZW5kLiBXaGVu
+IGxpYmdpdDIgaXMgdXNpbmcgaXRzIGJ1aWx0aW4KICByZWd1bGFyIGV4cHJlc3Npb24gZW5naW5l
+LCB0aGlzIGNhdXNlcyBhIGhlYXAgYnVmZmVyIG92ZXJmbG93LgoKICBsaWJnaXQyJ3MgYnVpbHRp
+biBIVFRQIHRyYW5zcG9ydCBmb2xsb3dzIG9mZnNpdGUgcmVkaXJlY3RzIGZvciB0aGUKICBpbml0
+aWFsIHNtYXJ0IEhUVFAgcmVxdWVzdCBieSBkZWZhdWx0LiBJZiB0aGUgcmVkaXJlY3RlZCBzZXJ2
+ZXIgdGhlbgogIHJldHVybnMgNDAxIFVuYXV0aG9yaXplZCwgbGliZ2l0MiBhc2tzIHRoZSBhcHBs
+aWNhdGlvbiBjcmVkZW50aWFsCiAgY2FsbGJhY2sgZm9yIGNyZWRlbnRpYWxzIHVzaW5nIHRoZSBv
+cmlnaW5hbCByZW1vdGUgVVJMLCBub3QgdGhlCiAgcmVkaXJlY3RlZCBVUkwuIFRoZSByZXR1cm5l
+ZCBjcmVkZW50aWFsIGlzIHRoZW4gYXR0YWNoZWQgdG8gdGhlIG5leHQKICByZXF1ZXN0IHRvIHRo
+ZSByZWRpcmVjdGVkIGhvc3QgYXMgYW4gQXV0aG9yaXphdGlvbiBoZWFkZXIuCgogIFdoZW4gZ2l2
+ZW4gY2FwYWJpbGl0aWVzLCB3ZSBjaGVjayBmb3IgdGhlIG9iamVjdC1mb3JtYXQgY2FwYWJpbGl0
+eTsgd2UKICBuZWVkIHRvIGVuc3VyZSB0aGF0IHRoZSBjdXJyZW50IHBhY2tldCBidWZmZXIgaXMg
+bGFyZ2UgZW5vdWdoIGJlZm9yZQogIGFjdHVhbGx5IGRvaW5nIHRoZSBjaGVjay4KCiAgUG90ZW50
+aWFsIGRlbmlhbCBvZiBzZXJ2aWNlIGJlY2F1c2UgYGdpdF9kZWx0YV9hcHBseWAgcmVhZHMgdGhl
+CiAgY2xhaW1lZCByZXN1bHQgc2l6ZSAoYHJlc19zemApIGZyb20gdGhlIGRlbHRhIG9iamVjdCBo
+ZWFkZXIg4oCUIGRhdGEKICBlbnRpcmVseSBjb250cm9sbGVkIGJ5IHRoZSBzZW5kZXIg4oCUIGFu
+ZCBpbW1lZGlhdGVseSBhbGxvY2F0ZXMgYQogIGJ1ZmZlciBvZiB0aGF0IHNpemUuCgogIEEgY3Jh
+ZnRlZCByZXBvc2l0b3J5IHdpdGggYSBzdWJtb2R1bGUgd2hvc2UgcGF0aCBjb250YWlucyB0cmF2
+ZXJzYWwKICBjb21wb25lbnRzIChlLmcuICIuLi8iKSBjYW4gY2F1c2UgdGhlIGxpYnJhcnkgdG8g
+Y3JlYXRlIGRpcmVjdG9yaWVzCiAgb3V0c2lkZSB0aGUgcmVwb3NpdG9yeSdzIHdvcmtpbmcgdHJl
+ZS4KCiAgQW4gaW52ZXJ0ZWQgY29tcGFyaXNvbiBpbiB0aGUgT3BlblNTTCBUTFMgYmFja2VuZCBj
+YXVzZXMgSVAKICBTdWJqZWN0QWx0TmFtZSAoU0FOKSB2ZXJpZmljYXRpb24gdG8gYWNjZXB0IGNl
+cnRpZmljYXRlcyB3aXRoCiAgbWlzbWF0Y2hlZCBJUCBhZGRyZXNzZXMgYW5kIHJlamVjdCBjZXJ0
+aWZpY2F0ZXMgd2l0aCBjb3JyZWN0IElQCiAgYWRkcmVzc2VzLiBUaGlzIGFsbG93cyBhIG5ldHdv
+cmsgYXR0YWNrZXIgd2l0aCBhIHZhbGlkIENBLXNpZ25lZAogIGNlcnRpZmljYXRlIGNvbnRhaW5p
+bmcgYW55IElQIFNBTiB0byBwZXJmb3JtIE1JVE0gYXR0YWNrcyBhZ2FpbnN0CiAgbGliZ2l0MiBj
+bGllbnRzIGNvbm5lY3RpbmcgdG8gSVAtbGl0ZXJhbCBIVFRQUyBVUkxzLgoKdjEuOC41Ci0tLS0t
+LQoKVGhpcyBpcyBhIHNlY3VyaXR5IHJlbGVhc2Ugd2l0aCBtdWx0aXBsZSBjaGFuZ2VzLgoKdjEu
+Ny4yCi0tLS0tLQoKIyMgV2hhdCdzIENoYW5nZWQKClRoaXMgcmVsZWFzZSBmaXhlcyB0aHJlZSBi
+dWdzIHRoYXQgY2FuIGNhdXNlIHVuZGVmaW5lZCBiZWhhdmlvciB3aGVuIGdpdmVuIHdlbGwtCmNy
+YWZ0ZWQgaW5wdXRzLCBlaXRoZXIgaW4gaW5wdXQgZmlsZXMgb3Igb3ZlciBuZXR3b3JrIGNvbm5l
+Y3Rpb25zLiBUaGVzZSBidWdzCm1heSBiZSBhYmxlIHRvIGJlIGxldmVyYWdlZCB0byBjYXVzZSBk
+ZW5pYWwgb2Ygc2VydmljZSBhdHRhY2tzIG9yIHVuYXV0aG9yaXplZApjb2RlIGV4ZWN1dGlvbi4K
+ClR3byBvZiB0aGVzZSBpc3N1ZXMgd2VyZSBkaXNjb3ZlcmVkIGFuZCByZXBvcnRlZCBieSBzZWN1
+cml0eSBlbmdpbmVlcnMgYXQgQW1hem9uCldlYiBTZXJ2aWNlcy4gV2UgdGhhbmsgdGhlIEFXUyBT
+ZWN1cml0eSB0ZWFtIGZvciB0aGVpciBlZmZvcnRzIHRvIGlkZW50aWZ5IHRoZXNlCmlzc3Vlcywg
+cHJvdmlkZSBoZWxwZnVsIHJlcHJvZHVjdGlvbiBjYXNlcywgYW5kIHJlc3BvbnNpYmx5IGRpc2Ns
+b3NlIHRoZWlyCmZpbmRpbmdzLgoKIyMjIFNlY3VyaXR5IGZpeGVzCioqRnVsbCBDaGFuZ2Vsb2cq
+KjogaHR0cHM6Ly9naXRodWIuY29tL2xpYmdpdDIvbGliZ2l0Mi9jb21wYXJlL3YxLjcuMS4uLnYx
+LjcuMgoKdjEuNy4xCi0tLS0tLQoKIyMgV2hhdCdzIENoYW5nZWQKIyMjIEJ1ZyBmaXhlcwojIyMg
+Q29tcGF0aWJpbGl0eSBpbXByb3ZlbWVudHMKIyMgTmV3IENvbnRyaWJ1dG9ycwoqKkZ1bGwgQ2hh
+bmdlbG9nKio6IGh0dHBzOi8vZ2l0aHViLmNvbS9saWJnaXQyL2xpYmdpdDIvY29tcGFyZS92MS43
+LjAuLi52MS43LjEKCnYxLjYuNQotLS0tLS0KCiMjIFdoYXQncyBDaGFuZ2VkCgpUaGlzIHJlbGVh
+c2UgZml4ZXMgdGhyZWUgYnVncyB0aGF0IGNhbiBjYXVzZSB1bmRlZmluZWQgYmVoYXZpb3Igd2hl
+bgpnaXZlbiB3ZWxsLWNyYWZ0ZWQgaW5wdXRzLCBlaXRoZXIgaW4gaW5wdXQgZmlsZXMgb3Igb3Zl
+ciBuZXR3b3JrCmNvbm5lY3Rpb25zLiBUaGVzZSBidWdzIG1heSBiZSBhYmxlIHRvIGJlIGxldmVy
+YWdlZCB0byBjYXVzZSBkZW5pYWwgb2YKc2VydmljZSBhdHRhY2tzIG9yIHVuYXV0aG9yaXplZCBj
+b2RlIGV4ZWN1dGlvbi4KClR3byBvZiB0aGVzZSBpc3N1ZXMgd2VyZSBkaXNjb3ZlcmVkIGFuZCBy
+ZXBvcnRlZCBieSBzZWN1cml0eSBlbmdpbmVlcnMKYXQgQW1hem9uIFdlYiBTZXJ2aWNlcy4gV2Ug
+dGhhbmsgdGhlIEFXUyBTZWN1cml0eSB0ZWFtIGZvciB0aGVpciBlZmZvcnRzCnRvIGlkZW50aWZ5
+IHRoZXNlIGlzc3VlcywgcHJvdmlkZSBoZWxwZnVsIHJlcHJvZHVjdGlvbiBjYXNlcywgYW5kCnJl
+c3BvbnNpYmx5IGRpc2Nsb3NlIHRoZWlyIGZpbmRpbmdzLgoKIyMjIFNlY3VyaXR5IGZpeGVzCioq
+RnVsbCBDaGFuZ2Vsb2cqKjogaHR0cHM6Ly9naXRodWIuY29tL2xpYmdpdDIvbGliZ2l0Mi9jb21w
+YXJlL3YxLjYuNC4uLnYxLjYuNQoKdjEuNi40Ci0tLS0tLQoKIyMgV2hhdCdzIENoYW5nZWQKIyMj
+IEJ1ZyBmaXhlcwoqKkZ1bGwgQ2hhbmdlbG9nKio6IGh0dHBzOi8vZ2l0aHViLmNvbS9saWJnaXQy
+L2xpYmdpdDIvY29tcGFyZS92MS42LjMuLi52MS42LjQKCnYxLjUuMgotLS0tLS0KClRoaXMgaXMg
+YSBidWdmaXggcmVsZWFzZSB0byBpbXByb3ZlIHRoZSBTU0gga2V5IGhhbmRsaW5nIGZ1bmN0aW9u
+YWxpdHkKdGhhdCB3YXMgaW50cm9kdWNlZCBpbiB2MS41LjEuCgpBbGwgdXNlcnMgb2YgdGhlIHYx
+LjUgcmVsZWFzZSBsaW5lIGFyZSByZWNvbW1lbmRlZCB0byB1cGdyYWRlLgoKdjEuNS4xCi0tLS0t
+LQoK8J+UkiBUaGlzIGlzIGEgc2VjdXJpdHkgcmVsZWFzZSB0byBhZGRyZXNzIENWRS0yMDIzLTIy
+NzQyOiB3aGVuIGNvbXBpbGVkIHVzaW5nIHRoZQpvcHRpb25hbCwgaW5jbHVkZWQgbGlic3NoMiBi
+YWNrZW5kLCBsaWJnaXQyIGZhaWxzIHRvIHZlcmlmeSBTU0gga2V5cyBieSBkZWZhdWx0LgoKV2hl
+biB1c2luZyBhbiBTU0ggcmVtb3RlIHdpdGggdGhlIG9wdGlvbmFsLCBpbmNsdWRlZCBsaWJzc2gy
+IGJhY2tlbmQsIGxpYmdpdDIKZG9lcyBub3QgcGVyZm9ybSBjZXJ0aWZpY2F0ZSBjaGVja2luZyBi
+eSBkZWZhdWx0LiBQcmlvciB2ZXJzaW9ucyBvZiBsaWJnaXQyCnJlcXVpcmUgdGhlIGNhbGxlciB0
+byBzZXQgdGhlIGBjZXJ0aWZpY2F0ZV9jaGVja2AgZmllbGQgb2YgbGliZ2l0MidzCmBnaXRfcmVt
+b3RlX2NhbGxiYWNrc2Agc3RydWN0dXJlIC0gaWYgYSBjZXJ0aWZpY2F0ZSBjaGVjayBjYWxsYmFj
+ayBpcyBub3Qgc2V0LApsaWJnaXQyIGRvZXMgbm90IHBlcmZvcm0gYW55IGNlcnRpZmljYXRlIGNo
+ZWNraW5nLiBUaGlzIG1lYW5zIHRoYXQgYnkgZGVmYXVsdCAtCndpdGhvdXQgY29uZmlndXJpbmcg
+YSBjZXJ0aWZpY2F0ZSBjaGVjayBjYWxsYmFjaywgY2xpZW50cyB3aWxsIG5vdCBwZXJmb3JtCnZh
+bGlkYXRpb24gb24gdGhlIHNlcnZlciBTU0gga2V5cyBhbmQgbWF5IGJlIHN1YmplY3QgdG8gYSBt
+YW4taW4tdGhlLW1pZGRsZQphdHRhY2suCgpUaGUgbGliZ2l0MiBzZWN1cml0eSB0ZWFtIHdvdWxk
+IGxpa2UgdG8gdGhhbmsgdGhlIEp1bGlhIGFuZCBSdXN0IHNlY3VyaXR5IHRlYW1zCmZvciByZXNw
+b25zaWJseSBkaXNjbG9zaW5nIHRoaXMgdnVsbmVyYWJpbGl0eSBhbmQgYXNzaXN0aW5nIHdpdGgg
+Zml4aW5nIHRoZQp2dWxuZXJhYmlsaXR5LgoKQWxsIHVzZXJzIG9mIHRoZSB2MS41IHJlbGVhc2Ug
+bGluZSBhcmUgcmVjb21tZW5kZWQgdG8gdXBncmFkZS4KCnYxLjQuNgotLS0tLS0KClRoaXMgaXMg
+YSBidWdmaXggcmVsZWFzZSB0byBpbXByb3ZlIHRoZSBTU0gga2V5IGhhbmRsaW5nIGZ1bmN0aW9u
+YWxpdHkKdGhhdCB3YXMgaW50cm9kdWNlZCBpbiB2MS40LjUuCgpBbGwgdXNlcnMgb2YgdGhlIHYx
+LjQgcmVsZWFzZSBsaW5lIGFyZSByZWNvbW1lbmRlZCB0byB1cGdyYWRlLgoKdjEuNC41Ci0tLS0t
+LQoK8J+UkiBUaGlzIGlzIGEgc2VjdXJpdHkgcmVsZWFzZSB0byBhZGRyZXNzIENWRS0yMDIzLTIy
+NzQyOiB3aGVuIGNvbXBpbGVkIHVzaW5nIHRoZQpvcHRpb25hbCwgaW5jbHVkZWQgbGlic3NoMiBi
+YWNrZW5kLCBsaWJnaXQyIGZhaWxzIHRvIHZlcmlmeSBTU0gga2V5cyBieSBkZWZhdWx0LgoKV2hl
+biB1c2luZyBhbiBTU0ggcmVtb3RlIHdpdGggdGhlIG9wdGlvbmFsLCBpbmNsdWRlZCBsaWJzc2gy
+IGJhY2tlbmQsIGxpYmdpdDIKZG9lcyBub3QgcGVyZm9ybSBjZXJ0aWZpY2F0ZSBjaGVja2luZyBi
+eSBkZWZhdWx0LiBQcmlvciB2ZXJzaW9ucyBvZiBsaWJnaXQyCnJlcXVpcmUgdGhlIGNhbGxlciB0
+byBzZXQgdGhlIGBjZXJ0aWZpY2F0ZV9jaGVja2AgZmllbGQgb2YgbGliZ2l0MidzCmBnaXRfcmVt
+b3RlX2NhbGxiYWNrc2Agc3RydWN0dXJlIC0gaWYgYSBjZXJ0aWZpY2F0ZSBjaGVjayBjYWxsYmFj
+ayBpcyBub3Qgc2V0LApsaWJnaXQyIGRvZXMgbm90IHBlcmZvcm0gYW55IGNlcnRpZmljYXRlIGNo
+ZWNraW5nLiBUaGlzIG1lYW5zIHRoYXQgYnkgZGVmYXVsdCAtCndpdGhvdXQgY29uZmlndXJpbmcg
+YSBjZXJ0aWZpY2F0ZSBjaGVjayBjYWxsYmFjaywgY2xpZW50cyB3aWxsIG5vdCBwZXJmb3JtCnZh
+bGlkYXRpb24gb24gdGhlIHNlcnZlciBTU0gga2V5cyBhbmQgbWF5IGJlIHN1YmplY3QgdG8gYSBt
+YW4taW4tdGhlLW1pZGRsZQphdHRhY2suCgpUaGUgbGliZ2l0MiBzZWN1cml0eSB0ZWFtIHdvdWxk
+IGxpa2UgdG8gdGhhbmsgdGhlIEp1bGlhIGFuZCBSdXN0IHNlY3VyaXR5IHRlYW1zCmZvciByZXNw
+b25zaWJseSBkaXNjbG9zaW5nIHRoaXMgdnVsbmVyYWJpbGl0eSBhbmQgYXNzaXN0aW5nIHdpdGgg
+Zml4aW5nIHRoZQp2dWxuZXJhYmlsaXR5LgoKQWxsIHVzZXJzIG9mIHRoZSB2MS40IHJlbGVhc2Ug
+bGluZSBhcmUgcmVjb21tZW5kZWQgdG8gdXBncmFkZS4KCnYxLjQuNAotLS0tLS0KCvCflJIgVGhp
+cyBpcyBhIHNlY3VyaXR5IHJlbGVhc2Ugd2l0aCBtdWx0aXBsZSBjaGFuZ2VzLgpBbGwgdXNlcnMg
+b2YgdGhlIHYxLjQgcmVsZWFzZSBsaW5lIGFyZSByZWNvbW1lbmRlZCB0byB1cGdyYWRlLgoKdjEu
+NC4zCi0tLS0tLQoK8J+UkiBUaGlzIGlzIGEgc2VjdXJpdHkgcmVsZWFzZSB0byBwcm92aWRlIGNv
+bXBhdGliaWxpdHkgd2l0aCBnaXQncyBjaGFuZ2VzIHRvCmFkZHJlc3MgW0NWRSAyMDIyLTI0NzY1
+XShodHRwczovL2dpdGh1Yi5ibG9nLzIwMjItMDQtMTItZ2l0LXNlY3VyaXR5LQp2dWxuZXJhYmls
+aXR5LWFubm91bmNlZC8pLgoKKipsaWJnaXQyIGlzIG5vdCBkaXJlY3RseSBhZmZlY3RlZCoqIGJ5
+IHRoaXMgdnVsbmVyYWJpbGl0eSwgYmVjYXVzZSBsaWJnaXQyIGRvZXMKbm90IGRpcmVjdGx5IGlu
+dm9rZSBhbnkgZXhlY3V0YWJsZS4gQnV0IHdlIGFyZSBwcm92aWRpbmcgdGhlc2UgY2hhbmdlcyBh
+cyBhCnNlY3VyaXR5IHJlbGVhc2UgZm9yIGFueSB1c2VycyB0aGF0IHVzZSBsaWJnaXQyIGZvciBy
+ZXBvc2l0b3J5IGRpc2NvdmVyeSBhbmQKdGhlbiBfYWxzb18gdXNlIGdpdCBvbiB0aGF0IHJlcG9z
+aXRvcnkuIEluIHRoaXMgcmVsZWFzZSwgd2Ugd2lsbCBub3cgdmFsaWRhdGUKdGhhdCB0aGUgdXNl
+ciBvcGVuaW5nIHRoZSByZXBvc2l0b3J5IGlzIHRoZSBzYW1lIHVzZXIgdGhhdCBvd25zIHRoZSBv
+bi1kaXNrCnJlcG9zaXRvcnkuIFRoaXMgaXMgdG8gbWF0Y2ggZ2l0J3MgYmVoYXZpb3IuCgpJbiBh
+ZGRpdGlvbiwgd2UgYXJlIHByb3ZpZGluZyBzZXZlcmFsIGNvcnJlY3RuZXNzIGZpeGVzIHdoZXJl
+IGludmFsaWQgaW5wdXQgY2FuCmxlYWQgdG8gYSBjcmFzaC4gVGhlc2UgbWF5IHByZXZlbnQgcG9z
+c2libGUgZGVuaWFsIG9mIHNlcnZpY2UgYXR0YWNrcy4gQXQgdGhpcwp0aW1lIHRoZXJlIGFyZSBu
+b3Qga25vd24gZXhwbG9pdHMgdG8gdGhlc2UgaXNzdWVzLgoKRnVsbCBsaXN0IG9mIGNoYW5nZXM6
+CkFsbCB1c2VycyBvZiB0aGUgdjEuNCByZWxlYXNlIGxpbmUgYXJlIHJlY29tbWVuZGVkIHRvIHVw
+Z3JhZGUuCioqRnVsbCBDaGFuZ2Vsb2cqKjogaHR0cHM6Ly9naXRodWIuY29tL2xpYmdpdDIvbGli
+Z2l0Mi9jb21wYXJlL3YxLjQuMi4uLnYxLjQuMwoKdjEuNC4yCi0tLS0tLQoKVGhpcyBpcyBhIGJ1
+Z2ZpeCByZWxlYXNlIHdpdGggdGhlIGZvbGxvd2luZyBjaGFuZ2VzOgoKdjEuNC4xCi0tLS0tLQoK
+VGhpcyBpcyBhIGJ1Z2ZpeCByZWxlYXNlIHdpdGggdGhlIGZvbGxvd2luZyBjaGFuZ2VzOgoKdjEu
+My4yCi0tLS0tLQoK8J+UkiBUaGlzIGlzIGEgc2VjdXJpdHkgcmVsZWFzZSB3aXRoIG11bHRpcGxl
+IGNoYW5nZXMuCkFsbCB1c2VycyBvZiB0aGUgdjEuMyByZWxlYXNlIGxpbmUgYXJlIHJlY29tbWVu
+ZGVkIHRvIHVwZ3JhZGUuCgp2MS4zLjEKLS0tLS0tCgrwn5SSIFRoaXMgaXMgYSBzZWN1cml0eSBy
+ZWxlYXNlIHRvIHByb3ZpZGUgY29tcGF0aWJpbGl0eSB3aXRoIGdpdCdzIGNoYW5nZXMgdG8KYWRk
+cmVzcyBbQ1ZFIDIwMjItMjQ3NjVdKGh0dHBzOi8vZ2l0aHViLmJsb2cvMjAyMi0wNC0xMi1naXQt
+c2VjdXJpdHktCnZ1bG5lcmFiaWxpdHktYW5ub3VuY2VkLykuCgoqKmxpYmdpdDIgaXMgbm90IGRp
+cmVjdGx5IGFmZmVjdGVkKiogYnkgdGhpcyB2dWxuZXJhYmlsaXR5LCBiZWNhdXNlIGxpYmdpdDIg
+ZG9lcwpub3QgZGlyZWN0bHkgaW52b2tlIGFueSBleGVjdXRhYmxlLiBCdXQgd2UgYXJlIHByb3Zp
+ZGluZyB0aGVzZSBjaGFuZ2VzIGFzIGEKc2VjdXJpdHkgcmVsZWFzZSBmb3IgYW55IHVzZXJzIHRo
+YXQgdXNlIGxpYmdpdDIgZm9yIHJlcG9zaXRvcnkgZGlzY292ZXJ5IGFuZAp0aGVuIF9hbHNvXyB1
+c2UgZ2l0IG9uIHRoYXQgcmVwb3NpdG9yeS4gSW4gdGhpcyByZWxlYXNlLCB3ZSB3aWxsIG5vdyB2
+YWxpZGF0ZQp0aGF0IHRoZSB1c2VyIG9wZW5pbmcgdGhlIHJlcG9zaXRvcnkgaXMgdGhlIHNhbWUg
+dXNlciB0aGF0IG93bnMgdGhlIG9uLWRpc2sKcmVwb3NpdG9yeS4gVGhpcyBpcyB0byBtYXRjaCBn
+aXQncyBiZWhhdmlvci4KCkluIGFkZGl0aW9uLCB3ZSBhcmUgcHJvdmlkaW5nIHNldmVyYWwgY29y
+cmVjdG5lc3MgZml4ZXMgd2hlcmUgaW52YWxpZCBpbnB1dCBjYW4KbGVhZCB0byBhIGNyYXNoLiBU
+aGVzZSBtYXkgcHJldmVudCBwb3NzaWJsZSBkZW5pYWwgb2Ygc2VydmljZSBhdHRhY2tzLiBBdCB0
+aGlzCnRpbWUgdGhlcmUgYXJlIG5vdCBrbm93biBleHBsb2l0cyB0byB0aGVzZSBpc3N1ZXMuCgpG
+dWxsIGxpc3Qgb2YgY2hhbmdlczoKQWxsIHVzZXJzIG9mIHRoZSB2MS4zIHJlbGVhc2UgbGluZSBh
+cmUgcmVjb21tZW5kZWQgdG8gdXBncmFkZS4KCnYxLjEuMQotLS0tLS0KClRoaXMgaXMgYSBidWdm
+aXggcmVsZWFzZSB3aXRoIHRoZSBmb2xsb3dpbmcgY2hhbmdlczoKCnYxLjAuMQotLS0tLS0KClRo
+aXMgaXMgYSBidWdmaXggcmVsZWFzZSB3aXRoIHRoZSBmb2xsb3dpbmcgY2hhbmdlczoKCi0gQ2Fs
+Y3VsYXRpbmcgaW5mb3JtYXRpb24gYWJvdXQgcmVuYW1lZCBmaWxlcyBkdXJpbmcgbWVyZ2VzIGlz
+IG1vcmUKICBlZmZpY2llbnQgYmVjYXVzZSBkaXNzaW1pbGFyaXR5IGFib3V0IGZpbGVzIGlzIG5v
+dyBiZWluZyBjYWNoZWQgYW5kCiAgbm8gbG9uZ2VyIG5lZWRzIHRvIGJlIHJlY29tcHV0ZWQuCgot
+IFRoZSBgZ2l0X3dvcmt0cmVlX3BydW5lX2luaXRfb3B0aW9uc2AgaGFzIGJlZW4gY29ycmVjdGx5
+IHJlc3RvcmVkIGZvcgogIGJhY2t3YXJkIGNvbXBhdGliaWxpdHkuICBJbiB2MS4wIGl0IHdhcyBp
+bmNvcnJlY3RseSBkZXByZWNhdGVkIHdpdGggYQogIHR5cG8uCgotIFRoZSBvcHRpb25hbCBudGxt
+Y2xpZW50IGRlcGVuZGVuY3kgbm93IHN1cHBvcnRzIE5ldEJTRC4KCi0gQSBidWcgd2hlcmUgYXR0
+ZW1wdGluZyB0byBzdGFzaCBvbiBhIGJhcmUgcmVwb3NpdG9yeSBtYXkgaGF2ZSBmYWlsZWQKICBo
+YXMgYmVlbiBmaXhlZC4KCi0gQ29uZmlndXJhdGlvbiBmaWxlcyB0aGF0IGFyZSB1bnJlYWRhYmxl
+IGR1ZSB0byBwZXJtaXNzaW9ucyBhcmUgbm93CiAgc2lsZW50bHkgaWdub3JlZCwgYW5kIHRyZWF0
+ZWQgYXMgaWYgdGhleSBkbyBub3QgZXhpc3QuICBUaGlzIG1hdGNoZXMKICBnaXQncyBiZWhhdmlv
+cjsgcHJldmlvdXNseSB0aGlzIGNhc2Ugd291bGQgaGF2ZSBiZWVuIGFuIGVycm9yLgoKLSB2NCBp
+bmRleCBmaWxlcyBhcmUgbm93IGNvcnJlY3RseSB3cml0dGVuOyBwcmV2aW91c2x5IHdlIHdvdWxk
+IHJlYWQKICB0aGVtIGNvcnJlY3RseSBidXQgd291bGQgbm90IHdyaXRlIHRoZSBwcmVmaXgtY29t
+cHJlc3Npb24gYWNjdXJhdGVseSwKICBjYXVzaW5nIGNvcnJ1cHRpb24uCgotIEEgYnVnIHdoZXJl
+IHRoZSBzbWFydCBIVFRQIHRyYW5zcG9ydCBjb3VsZCBub3QgcmVhZCBsYXJnZSBkYXRhIHBhY2tl
+dHMKICBoYXMgYmVlbiBmaXhlZC4gIFByZXZpb3VzbHksIGZldGNoaW5nIGZyb20gc2VydmVycyBs
+aWtlIEdlcnJpdCwgdGhhdAogIHNlbnQgbGFyZ2UgZGF0YSBwYWNrZXRzLCB3b3VsZCBlcnJvci4K
+
+--===============5312243531940280280==--
