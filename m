@@ -1,178 +1,154 @@
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.55487.1797876516579993822
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.57689.1797882481212102807
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 10:08:37 -0800
+ Mon, 21 Dec 2026 11:48:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=Wos4eofA;
- spf=pass (domain: smile.fr, ip: 209.85.221.44, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so3439434f8f.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 10:08:36 -0800 (PST)
+ dkim=pass header.i=@openavr-org.20260707.gappssmtp.com header.s=20260707 header.b=G82tWY2h;
+ spf=none, err=permanent DNS error (domain: openavr.org, ip: 74.125.224.47, mailfrom: troth@openavr.org)
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-6820cdfc8dcso95679d50.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 11:48:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797882480; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SN3Vb4MDE2fjkUSuo08LZOmqmdy0rkxloC8pE0pRKzuRuhiJ3yTqDUmpMc5oLSRirp
+         mi2n5BNo6dZ4bPgmQEqIkB71oXK9YWOeB28htv4IyIo8wZoGNhMGqP6QCpnrSh7S7OqR
+         SqKa34sAzRwyuJQXopi09akNjRR9Pbr03EtXVUaEgZ+jNzBNP+fU4shvNQKp7Pky8Kck
+         ycSkf9amVDTUYrc/KQxsb1lWydENm0EjTYcVhd28TZDnVHSwUZQYn1dEWqcCLs7EYj8U
+         Ds1ULO4ojAnc7qz42ZkXVsJNUfzq5VmOVrmRbIWjUmLTYKqD+8kd3XTLM8JF9RWn+MAc
+         /nOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gh2jg51yEzBTfAYVRA2X5vXyZQUgrcVrlBNjUrgSURI=;
+        fh=84u5twalLWHWyu4I5tlnhA21dW3Y7PjvBbxEz6bRUHA=;
+        b=k+6GUkrK1KNFwMNp0CYcrP0po4Uh8qs+44OEjXXBfyfP9fsDdW2Y0TonJnPh1bszAz
+         CUaUwGnEJ4cUXomM3WpO90vuWl0d/WywKlYOf1BSnmy9RXvwf+w0jdu0KJTq7tRa6bXN
+         1YypEEQY50fO1OVXCLkWSZl4zhKPDGLSe4E77EQETMjYX95UXVGhmvExnB7q0tPxABF1
+         iSeRu41cRDApBR8XEUMwZdg4viXleU0hSrZ6stoBAuPP8mA3z+vNhGB9ew56jooDqLwu
+         5Fc0h6GGRNP1D3s0JglGE4bRab2gysWfcAmiFxu6pBxf0lrkBjJ7XB0mQnwgZ//92dV5
+         AhKA==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797876515; x=1798481315; darn=lists.openembedded.org;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dtquXa9fN+qkB4gsj4IpqCPbx5V5riYxTvFEC2tFz74=;
-        b=Wos4eofAHg3os0wDWkqZwrAXdo8R3B9jBG6fjTs40BTfdnPHVZwdRJ99d6cXQPwXlq
-         jXs/EQtGCWYFr838ffOnMXqgrv2GyKEVysFdBA5xxM5+GIzIDxUerUgW8Q5HGPHgkCv7
-         Keln93vCquSrSP/0P3Ygo49ikMn2cT2hp2hl2aOj1uxAJVTs9/D4G++Y3Upo1UzVLmdd
-         DH6f4gXq60AXRoix3N/rGG7IRa8awc2gdQCoSewWI9pLYeFRGIsm1868e2A3rcmTrCBL
-         fm4knO91ZScmofNxf5btih0c2uRnqEZEcq/9URwwL4NASV10arzvvqovQcUg1o7uiHjL
-         mPdQ==
+        d=openavr-org.20260707.gappssmtp.com; s=20260707; t=1797882480; x=1798487280; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gh2jg51yEzBTfAYVRA2X5vXyZQUgrcVrlBNjUrgSURI=;
+        b=G82tWY2h/RZRWYTcOKGNquWWwlUkgansJdF/h92PeNRq115z5biAwM9l/2mV5zCyIO
+         twhmAJ1DKTgQRmhRil1iLvcMl0Uhm8QCKRPHeoYSKMdb/9KcUugM/bLqUyOXhyyEs38c
+         1mrXX1h8YBsVEyM3zt7yby4INDuAXPlV8RR0wESAleO+KrF+sweMwKlV+oWllB9wFq9D
+         drPuCUhjN18eZS2hC1q3yVTt2IX1ZV0bZp59NelGLFYF+F+SqEaPpwMHkTsm5wKFeqCh
+         Plj2duBjSgwnorQsLWWg/9RWKs+iZyxbyeLkD6G+DaWr827ZEWlXhXfkspLO/kKepLSk
+         Sarg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797876515; x=1798481315;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dtquXa9fN+qkB4gsj4IpqCPbx5V5riYxTvFEC2tFz74=;
-        b=UXEYWn/fNsE0nDZ8J+2aCce/LqUegYf7QLbITLXD95EQCxiXbSK4AeHlCJMOQ8Lcne
-         GWUagAwKT+32ITHqzlSfBOywxz19Q9r371N5Cp6goWn85s1LRhO/fKl6R1YR/8Y1SWnx
-         E3iNiLLhY1wSQoQK3+yymY1LGw7c3owvwTN8E1KMKvj8sxah3BuexmNowUn29Z5416Pj
-         uLY02vxtq8xg5fj6vHQSJ+yoHbikEuXMn8fsYfjyexPjM/X9SQEuR+GRpxCeDmIaoAoF
-         bVju6G6E/VNt+jaR46Kg08F8+hcYtdBdN+JACMrNzQsleyuVAUnaZtqzAIMr873HQvyH
-         +53g==
-X-Forwarded-Encrypted: i=1; AL+hErEp9qX2BHlMTY72yhAQthcIQUwiMaD8+7airSQv11l+fqYPOZi+KsF1Q+I5+e32BUjHoNhug70wnxJRG+jmU6Ie8w==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uF6/K8NNpIzGhQK3yWTQK6prdSMvxbHf60A4rN0ytq1D9N75dd1
-	ph9ZX7gbTQIkeNcfjMU4+3kzNZN7y1A83j3iGikHjfBWyRX1pFEzpBaSBcvU09uYrY4=
-X-Gm-Gg: AZFdTZdfHeQEYOCoMYY+GkJwRwt05Hv4K7Pe+wxaHJwOz2s/nyFHez9oOJRaAV+fU1Q
-	5CpGU7ZIfJey5V7U7DCbeepGWV74gsgr1LWkQB23Xh1Y1OjjkDblT0wVXOj9NFMNEw5sEBk7HZK
-	CkHqwpY5B+C2dKmuhdQYf8s2UM5ZhWO4O6Cja1wpVeQjtJiLFTq6xC/BtjBa5/tc0nNb4mMuVFc
-	PNaqihTAydxvYejc74sHpPGYm6KnjPSPQXJctKgwNMjqhIWGg2pnr2EgxVvaRZPhGBSbB0Fzyj1
-	w/eEvhFUeZr+DmUZE415zU6OPCG3cI7D2aUo1ZncTotWsT5RwdoLPJaZAyWOJaptHFTI4edtJTQ
-	b7RbXmOeGVVXg1BPM87HosebmbuoQlFhj/hh78shx829D+EHv2mWQidwsnkV3aFRpbv5GjdOSjM
-	xOc77sFuxoj1fOQ7+Nbd3dIaZJNaM+Esyj67HC8VYcP68rioV5Byup8fqjvIKpQsyJLsSnI5W5Q
-	ugqFGSBwWX+mdwBJ3lRBxBlu4LKD+T2vZ86sWLPdUcnvSWDA16aEMaf6t44Y5WGQkgriOKiHk28
-	GjqrQnp9vrucdlQpVAVGVY/1kz43Q5bKU7QxweT7jOk7k8+BYpVbKGnorwxH9eiBbbh15aOeS4I
-	GFQ0eQvt9i105D+WiNnVR/ZuITkkyvOIorslyzw==
-X-Received: by 2002:a05:6000:1883:b0:4e1:d343:2127 with SMTP id ffacd0b85a97d-4eef349d16cmr12465214f8f.4.1797876514906;
-        Mon, 21 Dec 2026 10:08:34 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f46147sm18922027f8f.11.2026.12.21.10.08.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 10:08:34 -0800 (PST)
-Mime-Version: 1.0
+        d=1e100.net; s=20260707; t=1797882480; x=1798487280;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gh2jg51yEzBTfAYVRA2X5vXyZQUgrcVrlBNjUrgSURI=;
+        b=K1IvqCXmMURSjQtHD2AV1jv2b3eP0zNt4AyxxWvMoCJ3xQk5JFQ/IeI+mFPJAs0YPN
+         syTQ4cyhGv7xul8HAUumHC0CsRV3jv4RAWKPO+Hm3uL1obJWLYU1tYoL5tqhzm4XriZr
+         ExMjnC7sCNkd3T0St2grPJCaikcHLM1D4CU+FgDsRiVYH0PPHW0tHQzdQvRoZEoJNc8z
+         C3iipceu8jWgcJh/MqFRwfuz8/rYhu42HQo/VlrSGQE6Mdd6uMW9QFgIQnKFaLMnv9Q3
+         QbX3Q0yCejFCjik761s9TX/J7AjvKHVjBNUPGEysBTcd6JKbsn0fsq7iAN2bhCW3oeFP
+         QwZA==
+X-Gm-Message-State: AB4q+uE+w1xw4RiMrGunUjxXMXuPGwJbL1B3nQyIjbtmaczLULqtMcGT
+	aqo885Hv+dEIaS2XKq04fGFDqwsoTp5NCB7APbyIAUZlv3viGs86GJcK+ouyJmkKovh7YZf6mXh
+	xCTI5I4E5ifwB+AcM12ASiKbALGIo+gO1XyBlZhkZpg==
+X-Gm-Gg: AZFdTZe4yYWmQCSWaGmeRqeMpNVNrwYc2Cq/FLoDyfJ8GyzOobBrlZ1r6kUsvhPwjs8
+	5Iz7aQNCrMGz+KcTSrDSZrS0o3tZ4c9+yqbSrgMh0JnrVOYRWs57o8fKnTcIZcKq86S7MlRuyTl
+	ZmBsMnFqKsvf1BGfN/w+YOGBDayxS2XcgIZholmvSeVShvmdG/nW9QSrj7374AHdc12Ctvkqv8f
+	l8Qaz+rsY1tSogob0glaTnoEElwzg9MU0cbZfVFQF/9sKHWLFODcwpTpi5czKFR3Q61Tb1V8HKc
+	ltqdFrsPuo9BRTXHIDFjNK//3DCWOlKP6hGNa866q0El9Z1QO5HlTWezKM7GHlWTlj2bj6THKQT
+	DpvLE7Gx8mIYpI1p7kRpsgOt8LY7LMsLDcx8mt+QuqQegmSA+VEJxhCwMn+PHRrNpsg+OVt5f8/
+	ZuLyCvOsSstf/8m6Tn
+X-Received: by 2002:a05:690e:4384:b0:67d:a7fe:a90a with SMTP id
+ 956f58d0204a3-681d9f50e60mr1882950d50.79.1797882480209; Mon, 21 Dec 2026
+ 11:48:00 -0800 (PST)
+MIME-Version: 1.0
+References: <18F356FFDC81514F.1166444@lists.openembedded.org>
+In-Reply-To: <18F356FFDC81514F.1166444@lists.openembedded.org>
+From: "Theodore A. Roth" <troth@openavr.org>
+Date: Mon, 21 Dec 2026 12:47:48 -0700
+X-Gm-Features: Aa3M54pXVK_IjmGYoqqWQMtrPi7ZVXaWw-TVENHkaJ0CcAv-tmfABNW4NA_EPjI
+Message-ID: <CAFMvBt1ZmTT8e3gUSptrWk_47H95fbyRNxjGE5e6LY5P+VCZTQ@mail.gmail.com>
+Subject: Re: [OE-CORE][PATCH] image_types_wic.bbclass: Handle booleans in WICVARS
+To: troth@openavr.org
+Cc: openembedded-core@lists.openembedded.org, 
+	"Theodore A. Roth" <theodore_roth@trimble.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 21 Dec 2026 19:08:34 +0100
-Message-Id: <DNQM18GIU73P.1LLM48ZG2QB45@smile.fr>
-To: <dkelaiya@cisco.com>, <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core][blacksail][PATCH v2 1/2] perl: fix CVE-2026-15534
-From: "Yoann Congal" <yoann.congal@smile.fr>
-X-Mailer: aerc 0.20.0
-References: <20261210100102.2269820-1-dkelaiya@cisco.com>
-In-Reply-To: <20261210100102.2269820-1-dkelaiya@cisco.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 18:08:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253495
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 19:48:08 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253496
 
-On Thu Dec 10, 2026 at 11:01 AM CET, Darsh Kelaiya -X (dkelaiya - E INFOCHI=
-PS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
-> From: Darsh Kelaiya <dkelaiya@cisco.com>
+Looks like Ross already fixed this on master and I missed that.
+
+Please ignore this submission.
+
+Ted Roth
+
+On Mon, Dec 21, 2026 at 11:05=E2=80=AFAM Theodore A. Roth via
+openembedded-core <troth=3Dopenavr.org@lists.openembedded.org> wrote:
 >
-> Backport the two upstream regex cache changes [1,2] identified in the
-> CVE announcement [3]. The first adjusts the countdown states so the
-> second can use STRLEN counters and guard cache allocation arithmetic.
-> The follow-up discussion clarifies the affected version range [4].
+> From: "Theodore A. Roth" <troth@openavr.org>
 >
-> The same source changes are merged on OE-Core master [5].
+> When generating a wic image, the do_rootfs_wicenv() function generates
+> the following exception when processing a boolean value:
 >
-> [1] https://github.com/Perl/perl5/commit/568e6fd238867bb9e99fa3f47cba3169=
-009239e0
-> [2] https://github.com/Perl/perl5/commit/54cf3d44cbbedd17d774e9a37921963e=
-8fd5d0cb
-> [3] https://www.openwall.com/lists/oss-security/2026/08/09/12
-> [4] https://www.openwall.com/lists/oss-security/2026/08/09/13
-> [5] https://git.openembedded.org/openembedded-core/commit/?id=3D490e4b309=
-d15a5653d61371608972ac2000ecfc9
+>   The stack trace of python calls that resulted in this exception/failure=
+ was:
+>   File: 'exec_func_python() autogenerated', lineno: 2, function: <module>
+>        0001:
+>    *** 0002:do_rootfs_wicenv(d)
+>        0003:
+>   File: '.../oe-core/meta/classes-recipe/image_types_wic.bbclass', \
+>   lineno: 225, function: do_rootfs_wicenv
+>        0221:    with open(os.path.join(outdir, basename) + '.env', 'w') a=
+s envf:
+>        0222:        for var in wicvars.split():
+>        0223:            value =3D d.getVar(var)
+>        0224:            if value:
+>    *** 0225:                envf.write('%s=3D"%s"\n' % (var, value.strip(=
+)))
+>        0226:    envf.close()
+>        0227:}
+>        0228:addtask do_flush_pseudodb after do_rootfs before do_image do_=
+image_qa
+>        0229:addtask do_rootfs_wicenv after do_image before do_image_wic d=
+o_image_wicenv
+>   Exception: AttributeError: 'bool' object has no attribute 'strip'
 >
-> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
+> Signed-off-by: Theodore A. Roth <troth@openavr.org>
+> Signed-off-by: Theodore A. Roth <theodore_roth@trimble.com>
 > ---
-> Changes in v2:
-> - Justify the local changes in p2's Backport Changes section.
-> - Keep the source hunks unchanged and cite the OE-Core master fix.
-> ---
->  .../perl/files/CVE-2026-15534_p1.patch        |  79 ++++++++++
->  .../perl/files/CVE-2026-15534_p2.patch        | 136 ++++++++++++++++++
->  meta/recipes-devtools/perl/perl_5.44.0.bb     |   2 +
->  3 files changed, 217 insertions(+)
->  create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-15534_p1.pa=
-tch
->  create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-15534_p2.pa=
-tch
+>  meta/classes-recipe/image_types_wic.bbclass | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >
-> diff --git a/meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch b/m=
-eta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch
-> new file mode 100644
-> index 00000000000..5ef6a80804e
-> --- /dev/null
-> +++ b/meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch
-> @@ -0,0 +1,136 @@
-> +From 54cf3d44cbbedd17d774e9a37921963e8fd5d0cb Mon Sep 17 00:00:00 2001
-> +From: David Mitchell <davem@iabyn.com>
-> +Date: Tue, 30 Jun 2026 12:14:52 +0100
-> +Subject: [PATCH] regex: make superlinear cache 64-bit clean
-> +
-> +(See the previous commit for an explanation of what the SLC is).
-> +
-> +The iter and maxiter variables associated with the SLC are currently
-> +declared as I32. This causes various possible issues, including
-> +potential out of bounds reads and writes of the cache in the presence of
-> +very large strings and many WHILEM nodes: for example when the string is
-> +over 128Mb and there are 16 nodes (the max).
-> +
-> +Following on from the previous commit which made iter never be negative,
-> +this commit changes the variables' type to STRLEN (typically equal to
-> +U64 on 64-bit systems) and does calculations in a way to avoid potential
-> +overflows. If an overflow *could* occur, the cache isn't enabled.
-> +
-> +Previously, a -ve overflow was "fixed" by setting maxiter to I32_MAX, an=
-d
-> ++ve overflows weren't detected.
-> +
-> +No tests are added, since this code only affects very large strings
-> +using lots of memory and iterations, and such tests would crash on small
-> +memory machines.
-> +
-> +CVE: CVE-2026-15534
-> +Upstream-Status: Backport [https://github.com/Perl/perl5/commit/54cf3d44=
-cbbedd17d774e9a37921963e8fd5d0cb]
-> +
-> +Backport Changes:
-> +- Use STRLEN for computed and saved cache offsets, and cast the
-> +  pointer difference before multiplication. The cache bit count is
-> +  bounded as STRLEN, but a signed computed offset can overflow on
-> +  32-bit systems and an I32 saved offset can truncate a valid index.
-> +  The cast keeps multiplication in the guard's unsigned width.
-
-Hello,
-
-> +- Skip cache processing when the allocation guard rejects the size.
-> +  Otherwise a zero countdown can be treated as an active cache and
-> +  access storage not allocated for this match. Ordinary WHILEM
-> +  matching continues without the cache.
-
-Sorry, I still(see v1[0]) don't understand why we would need to carry
-this change that is not upstream.
-If the change is needed upstream, then you need to submit it then add it
-in OE-Core as a Backport.
-If it's not needed upstream but here, it should be explained.
-
-You need to understand that the bar for code that is not upstream is
-really high and this explanation is not enough.
-
-Finally, a clearer way to get this merged would be to backport
-54cf3d4 as close to upstream as possible, and after this one add another
-patch for "goto whilem_no_cache" with its proper 'Upstream-Status: '.
-Here, it looks like you are trying to smuggle new code inside a Backport
-and I don't like it.
-Since we accepted this on master, you might also need to send a
-commit to split the patches.
-
-[0]: https://lore.kernel.org/all/DNFH350L5KC3.2UM5688XDIGKK@smile.fr/
-
-Regards,
---=20
-Yoann Congal
-Smile ECS
-
+> diff --git a/meta/classes-recipe/image_types_wic.bbclass b/meta/classes-r=
+ecipe/image_types_wic.bbclass
+> index bc460fb10d..58852e0d28 100644
+> --- a/meta/classes-recipe/image_types_wic.bbclass
+> +++ b/meta/classes-recipe/image_types_wic.bbclass
+> @@ -222,7 +222,7 @@ python do_rootfs_wicenv () {
+>          for var in wicvars.split():
+>              value =3D d.getVar(var)
+>              if value:
+> -                envf.write('%s=3D"%s"\n' % (var, value.strip()))
+> +                envf.write('%s=3D"%s"\n' % (var, value.strip() if hasatt=
+r(value, 'strip') else value))
+>      envf.close()
+>  }
+>  addtask do_flush_pseudodb after do_rootfs before do_image do_image_qa
+>
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#253494): https://lists.openembedded.org/g/openembedde=
+d-core/message/253494
+> Mute This Topic: https://lists.openembedded.org/mt/122885491/3617677
+> Group Owner: openembedded-core+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [tr=
+oth@openavr.org]
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>
