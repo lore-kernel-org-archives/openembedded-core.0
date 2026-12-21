@@ -1,143 +1,108 @@
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.61644.1797893666122378403
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.61645.1797893666945256465
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 14:54:26 -0800
+ Mon, 21 Dec 2026 14:54:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=QTEcMcq2;
- spf=pass (domain: gmail.com, ip: 209.85.219.43, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9243e459b1aso7786566d6.1
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 14:54:25 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=I4tz8osp;
+ spf=pass (domain: gmail.com, ip: 209.85.219.51, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-9249ee83464so1011546d6.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 14:54:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797893665; x=1798498465; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3NeTC7GYA0s/k2V2fdzErWdk23hlaxSa+/3h5+3ERU0=;
-        b=QTEcMcq2egW2VZymhUuuDfvuPgD1LOJCcuU6ZF/EQrKHKXmoNGCRyAwfFrI8I6OQnE
-         Wqv1qdkYY25m5A775aN532l2ldHJfwP4rSE3xkvz9cMgLUrWolKeltLC5ocDF8+3tYya
-         L89uT4jGNT4UuXRQwrX6XMJsQESljMD8e8fYakzm76pj2B5TkZXFcC1HTXSmzAk6swNs
-         OeckhnAzdeuWaHtjKW4S5iRSVluS99mTJyfL9Jzajjq8ONDkuxJgcV3LFCEs8vrNNCLN
-         /xQ5TpearLDpVxV+4CaM7GZH2VnYj5QHANzel2VAPJlnVAeun0KNcoKpvM1WvxMBb0oG
-         u3fw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797893665; x=1798498465;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797893666; x=1798498466; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3NeTC7GYA0s/k2V2fdzErWdk23hlaxSa+/3h5+3ERU0=;
-        b=feYATOi3+wBF3zDjTlemoO9Pw7lCP8c//t5WFIjvlFl5llc5l50Qk9/MUT9r5zZlQf
-         m0wzK840wschwilbsXTdiYoKwt24cDfj3RkSgd7OwFzsteBvyhcUXoNA+qiqe2RCbCjX
-         ZjLs5fTK4ATmHVk98mmOrb4UQpoRPn/zmKBEkAt58IzegwJmU4t0tuDSzcNTL4sTe1Bj
-         oma329f8G0ZXEaA973jN6m+YCMk6vh27DQzdvVdhybowSVYu0j6zUmkTz2Lej8I3W/4b
-         GFaohvQRNg3W/L2m5XkQqpBr3OyrsvvKseQOhBA5yFEzx3xJuTWWx2UbkTAYGlghyEfX
-         0+Rg==
-X-Gm-Message-State: AB4q+uHVgq45pfZXDuE9I6olvqGMFOTAjdQ+8/elrTU44LFQ93ZJdO53
-	34THXYUraWbTrlt+8Whe8J+m6ARR0eapxXWEhCy+QDlulOJhH22kGt5i3c4xk2pN
-X-Gm-Gg: AZFdTZenzPHt5P9HlWALUaVgWCotxIhzA9qqYqWrRldLIE6vkje9cEh/H3+fclxmzG8
-	yzxPxyQxiFBdNCV8oTQux8ePwGMZAeDxnRTNuqBZpLLr00jmiS0rETjYqVxwxkvqk+C9DrJPiBM
-	EVQCSXVy45IXPcZAomccBoZu43g0vI4TVxfZM5QmpJQUOPVq0xeXrp43W8gQsr5kxn3lYJNkHfd
-	lCX7SvoKwWpbnyPz4KpQuUB0qJoUSmFStUoUg8ON62mijs4mfZELebQvSXJBpzGHnTISar9qZon
-	baQVEZ5dD1z5HyZkSNsSQ45Oim4oAQJxz5UyGJ/Hu8sHdpT4xzJ3h1UUrzZyToJK7LA/7Z2voBz
-	N7sCgJShSc+kXcQTkgo0mWgPv86rzdHQCMcAkMVRndwzD8HJXtwUZ0ezwMHZcm2kCjBcFZcTd5z
-	x2d08iQuxsTMAnZOUTDm3eFv1hKTm/h6qg9QP/1NQvoZ1po3zwuzrIftr3E4GW0twPU5AyP5afm
-	T5m9KC7DWDse44Galu0Yq0gIjmZ8rLSDJ5S8ugbgzI633u3iWut0zrMq060/kfG08c1oEH8FsVM
-	o5BKktT0xSCxpOgM2CqUtUb8XV46OyRVbCOA8ML/M/YBlWtetyJ7UI3Dj9m3cjR1l65qFpvvZVJ
-	Fukg7W3zTltr+WVGO8HOrsn6ewbxsXue9SpH020ENSdtx1wyS6tF3+nQf4yUSgFn/JBhXsTD2XN
-	ryVqtA0tv7wtNEQo5a/qhvDuHlYhwuNnjz27wmRMs+mp1NAiU1arNDXws/BCO/VzUb
-X-Received: by 2002:a05:622a:34a:b0:54f:50e7:6d69 with SMTP id d75a77b69052e-5608c7bbf16mr21501801cf.1.1797893664992;
-        Mon, 21 Dec 2026 14:54:24 -0800 (PST)
+        bh=/BdIATtp6JhGhICwAAIL0nQQOXJsGOrO8Lqz59Vc8XE=;
+        b=I4tz8ospgIXrl8pItYCpyJMRwRh6IeBy/I4QxHFYdlTrEg63RVuKvmvjiAMElGLPPv
+         gVPQg9tA691nOomNRF+rSIguPi1YNwvS/MQUsnBwZ0mKTXKjsNl2Jk2eJynNHmEbjRZX
+         UvDtL0OzbQgcvV3oTbA3Q/oAJPDlzPLPsD7NCjyRAytZV1/A0j5S0y/jxQmqbrzvlmyA
+         d03cbFJxtNfb0EAFkYCjgR3WdCs5iMN4I3dM4ZW2KGCv8pP3LS4bTJ5sdj13jkMUmBfx
+         c0JJhzPxGO8LVCUl8VnxIewn/ic/EKo/Wfab+vw9ve9lZCki5HemX43X6BqmyNb9gEGt
+         BILw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797893666; x=1798498466;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/BdIATtp6JhGhICwAAIL0nQQOXJsGOrO8Lqz59Vc8XE=;
+        b=Nk5LL0ZlqKm3BPVinahWI3G/W/hRKYnK5HtBTe+K6MU0eAHM6DtBOP7/oV+ot3DOB+
+         dJim8LHHh+ZX+lWszuREircbuHpb5BL65vGTw6U311+45nRgZrjpWSGGohkrhNf6JpLO
+         W6KOO80k65dw5/1P9QRxi3ShLRtgKg+XgP6Z05LRXNBBD6onUh3PDAVs/rcbTpCfo5iw
+         15RPiJsXHQSS1f23jnwC6hxglhrcSZ6COY2AXjopLYX+VLShGmmOYwQ6Uta7nc1xQpds
+         du/WKP1+muMy+C5Q86liMZP3JmvKirmZD9dshmruzugi7ABhZMgoSLqFJZbidTVNho3f
+         RTyQ==
+X-Gm-Message-State: AB4q+uEThhzNFoDT5g3oEVMqD6wTfumbSuq19UCG1i2ZZwNyFQkHvBq+
+	sLcDpo2d5DXjUh3OJLBckaACkhvwj3kqcbMI/d6huaOW9wrKjxJZZIx5pM4Ixlg2
+X-Gm-Gg: AZFdTZfETxikk3ljvhUVaVGbXaCr60J31kM6H0snbqnnSVQ0BTGvQdMg21okv7CE++G
+	GPVvIK2LLjAY3mcYbxnoGCsDM0ef+FdSnhhD8uGa0AnQfANm/NnD8Ok96l5KRwDYsB0JkgqbEYp
+	1N+hd3H3QI5SAJasKUQ4Dzf8z2tl+qFKQKyfsj3EX7VAHY5pegbzeyMRzt3iYqDqRC6uzib3sHI
+	sLj/IsbUayNW07lPzK/bV6GZusgFVq34i97d2xR8mBhM5QDj0oQeRErXnXzGANuKTjfS3EehxC5
+	+cCn8RAf0kC+GBpUhyrzIrNzwzO5JC9zgEBmgaT28ArDXGsNLmIu8Utso+w0WA1Ekrs6Us/VWIV
+	8DXXd7x74Kc+jlwLdst6wM6T7Dv2uKRpNMirZPbcSAPtz1UUXuA84EGYokppBRcQDYO0uE4igK3
+	uNTdh30w8eij3bjT5tKQd6laZUy0VHItaI1whPXpA8KQGYRX4d3TkJfrRuLTojViPWD5c+n76Sm
+	eJ0j8MTSY2JeTVXOccMS84FeYocXw6B1UKrwV4wu5I85B6zV4Yl7caliS/0yG4RtrFZrxfxZbBp
+	XyQTk9coZxu9TGCHuiYlbxI76O5Gv4vNU9+btyvR1eK8Pg6AO3bYI7z+Jpc4DO7eqUJzj2Z07Yc
+	w42nTgaDQmyMRIJqI+8Epqcw8Gytx+kHMagAkGxyen67ZR52dnd/OS1n0f8UlFJ9aFVhQKPg3hd
+	jxCJr+tYZGgIn87SpF93dQCnnPZ/A3qDMkFBnrfkBLSAhpCv+Xn+En1CFFeES6trfX
+X-Received: by 2002:ad4:4ea3:0:b0:924:92a8:f75e with SMTP id 6a1803df08f44-9249fd055bdmr7298916d6.49.1797893665793;
+        Mon, 21 Dec 2026 14:54:25 -0800 (PST)
 Return-Path: <bruce.ashfield@gmail.com>
 Received: from bruce-XPS-8940.localdomain (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247e60325dsm53632896d6.28.2026.12.21.14.54.24
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247e60325dsm53632896d6.28.2026.12.21.14.54.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 14:54:24 -0800 (PST)
+        Mon, 21 Dec 2026 14:54:25 -0800 (PST)
 From: bruce.ashfield@gmail.com
 To: openembedded-core@lists.openembedded.org
 Cc: mengcc@amazon.com,
 	raj.khem@gmail.com,
 	richard.purdie@linuxfoundation.org
-Subject: [RFC PATCH v2 0/2] kernel: define the kernel toolchain assignments once
-Date: Mon, 21 Dec 2026 17:54:21 -0500
-Message-ID: <20261221225423.3863921-1-bruce.ashfield@gmail.com>
+Subject: [RFC PATCH v2 1/2] kern-tools: bump SRCREV for merge_config.sh AR, NM and OBJCOPY
+Date: Mon, 21 Dec 2026 17:54:22 -0500
+Message-ID: <20261221225423.3863921-2-bruce.ashfield@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221225423.3863921-1-bruce.ashfield@gmail.com>
+References: <20261221225423.3863921-1-bruce.ashfield@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 22:54:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253499
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253500
 Content-Type: text/plain; charset="utf-8"
 
 From: Bruce Ashfield <bruce.ashfield@gmail.com>
 
-v2 of the RFC from the "[PATCH] kernel: pass the kernel's AR and NM
-when building with clang" thread.
+The kernel's top level Makefile assigns AR, NM and OBJCOPY itself and
+ignores them from the environment, so merge_config.sh must pass them to
+make, as it already does for CC and LD. Kconfig tests all three:
+HAS_LTO_CLANG needs the LLVM ar and nm, and X86_X32_ABI needs a
+non-LLVM objcopy. Without them, a clang kernel's do_kernel_configme
+drops CONFIG_LTO_CLANG_* from the fragments.
 
-We pass CC/LD/AR/OBJCOPY/STRIP to kbuild by hand at every place we
-call it: the kernel's EXTRA_OEMAKE, module.bbclass, make-mod-scripts,
-kernel-devicetree, merge_config.sh, do_config_analysis,
-do_kernel_configcheck and oe.kernel_module. The copies have drifted,
-and adding NM for clang LTO meant finding all of them again.
+The tools are only passed when set, so other merge_config.sh callers
+keep the kernel defaults.
 
-Patch 2 defines KERNEL_TOOLCHAIN_ARGS once in kernel-arch.bbclass
-(inherited by the kernel, module-base and make-mod-scripts) and uses it
-everywhere, with a kernel_toolchain_env() helper for the python
-callers. It includes KERNEL_NM, so a clang kernel uses llvm-ar and
-llvm-nm throughout. Adding a tool later is a one-line change.
+The update comprises the following commit:
 
-Patch 1 bumps kern-tools for merge_config.sh passing AR, NM and
-OBJCOPY to make (Mengchi's patch, plus OBJCOPY, which X86_X32_ABI
-checks). Without it, kbuild's own assignments win and clang LTO is
-dropped at configme time.
+    5acdef9a76ac merge_config.sh: pass AR and NM to make when they are set
 
-The rest of the "kernel-yocto: kern-tools error reporting" series has
-merged. This applies on top of the one patch from it that didn't,
-"[PATCH RESEND] kernel-yocto: report scc and merge_config.sh failures
-in do_kernel_configme", since both change the merge_config.sh line.
+Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+---
+ meta/recipes-kernel/kern-tools/kern-tools-native_git.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v2:
-
- - Pass --synthetic in KERNEL_NM for gcc on powerpc, which
-   arch/powerpc/Makefile adds and a command line NM overrides (Khem).
-
- - Drop the vardeps on do_config_analysis and do_kernel_configcheck.
-   oe.kernel_module is in BBIMPORTS, so bitbake already sees it (Khem).
-
- - Drop kernel-devicetree's leftover CC="${KERNEL_CC} $cc_extra "
-   override. Nothing has set $cc_extra since get_cc_option() was
-   removed, so the DTB make now just uses the list (Richard).
-
- - Drop the kernel-devsrc LLVM normalization patch. Making devsrc
-   match an on-target LLVM=1 build needs more than that (HOSTCC,
-   HOSTCXX, ld.bfd vs ld.lld), and I'll leave it for someone who
-   builds with clang.
-
-The do_kernel_configme merge_config.sh line is still long. It has
-been over 300 characters for years, this series doesn't make it
-longer (it ends up 55 shorter), and I don't want to reformat it in
-the same patch that changes it, since that hides the change. It can
-be split in a separate cleanup, which I can do after this merges.
-I'd like to stay completely focused on technical issues.
-
-kernel_toolchain_env() is still there: the python callers need the
-tools as a dict, and deriving it from KERNEL_TOOLCHAIN_ARGS keeps one
-list. A similar variable for the HOST* tools makes sense as a
-follow-up.
-
-Bruce
-
-Bruce Ashfield (2):
-  kern-tools: bump SRCREV for merge_config.sh AR, NM and OBJCOPY
-  kernel-arch: define the kernel tool assignments once
-
- meta/classes-recipe/kernel-arch.bbclass              | 11 +++++++++++
- meta/classes-recipe/kernel-devicetree.bbclass        |  2 +-
- meta/classes-recipe/kernel-yocto.bbclass             | 12 +++---------
- meta/classes-recipe/kernel.bbclass                   |  2 +-
- meta/classes-recipe/module.bbclass                   |  7 ++-----
- meta/lib/oe/kernel_module.py                         | 11 ++++++-----
- .../kern-tools/kern-tools-native_git.bb              |  2 +-
- .../make-mod-scripts/make-mod-scripts_1.0.bb         |  4 +---
- 8 files changed, 26 insertions(+), 25 deletions(-)
-
+diff --git a/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb b/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb
+index b5a697adbe..ce70825771 100644
+--- a/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb
++++ b/meta/recipes-kernel/kern-tools/kern-tools-native_git.bb
+@@ -11,7 +11,7 @@ LIC_FILES_CHKSUM = "\
+ 
+ DEPENDS += "git-replacement-native"
+ 
+-SRCREV = "f014472539e4f0499328de5143761414b80da1af"
++SRCREV = "5acdef9a76ac1a9502d59c8f0d0e06d5c5e1cb4e"
+ PV = "0.3+git"
+ 
+ inherit native
 -- 
 2.43.0
 
