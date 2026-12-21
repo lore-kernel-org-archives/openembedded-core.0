@@ -1,93 +1,115 @@
-Received: from a27-33.smtp-out.us-west-2.amazonses.com (a27-33.smtp-out.us-west-2.amazonses.com [54.240.27.33])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.61778.1797894139494328853
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.62141.1797897354146641127
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 15:02:19 -0800
+ Mon, 21 Dec 2026 15:55:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=Ds+IeO5B;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Al5+C94f;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.33, mailfrom: 010101a29ad76b3d-44989ba0-5cd1-4e4a-9c52-4bfe5cca7549-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797894138; i=@automation.yoctoproject.org;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=uGLyTENg84h3c7sDZVV3vTe548kM326nhZl/Q2z4ey8=;
-	b=Ds+IeO5Btu7YuZ6BWJgNQbszC8fvbkNBkOkrH3dhpGubuaOjl6jZK8MCyRlcOI7G
-	u9JpWM2CBKS6IUojTRBDYEHN9Shlnr41MUrcx428PwDla49R+GHABsrK+uFyayAGmkG
-	s+UXCCir93lEFL2Lu6/xMiIUDtoc3QKXWoXQwQyQ=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797894138;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=uGLyTENg84h3c7sDZVV3vTe548kM326nhZl/Q2z4ey8=;
-	b=Al5+C94fAR59r6JCs/i1eJ+wQ98LNjxqvYw05uzO5gsingVpoBxPkPvyC5CuqDGB
-	tMWhqCedV9cwswM1635riYacBQgXoQzvc/QWjR8EGfmiPyQS/uaa6sIF0NLuWLKSAQT
-	t0edu6E8mt90awuSnxSuyHLJ92skD/r4HE9mrtTU=
-From: patchtest@automation.yoctoproject.org
-To: bruce.ashfield@gmail.com
-CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [RFC PATCH v2 2/2] kernel-arch: define the kernel tool assignments
- once
-In-Reply-To: <20261221225423.3863921-3-bruce.ashfield@gmail.com>
-References: <20261221225423.3863921-3-bruce.ashfield@gmail.com>
-MIME-Version: 1.0" +         "
-Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a29ad76b3d-44989ba0-5cd1-4e4a-9c52-4bfe5cca7549-000000@us-west-2.amazonses.com>
-Date: Mon, 21 Dec 2026 23:02:18 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.21-54.240.27.33
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Z2aGvfaw;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.53, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so95661f8f.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 15:55:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1797897352; x=1798502152; darn=lists.openembedded.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RQ2W5C6lcX0zKs2Ypo3znUcumLqs4DhL5dYl6j6mYdk=;
+        b=Z2aGvfawK2YuRwCXOrRJf6eLxum16PLoLw7Tz0D0DCD/kqRsUI81DdNr/VQmuYIakl
+         NK9D+XkHEEAmaQWI2VRhJ3h+N+iRKErQBofWGUmmIz9yXv4Up7bmCt1LOyo0FV4VUH8T
+         2K79wV5A9n3Rg6RDgLIBbQxQsghukdnIiR+PI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797897352; x=1798502152;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RQ2W5C6lcX0zKs2Ypo3znUcumLqs4DhL5dYl6j6mYdk=;
+        b=Oz+KQSspOOGmjuUHOaQnCILr8z7wItPmAGzUyPouI6PWYZwRncQGnJapPU7O1yMHo3
+         TPezRcClhC/CoD2KEMVYEc7ppiku/B4zi9eVWN1RZMVCQcu4y5Xek0c4Yt8mHyTI8xnl
+         96A7SXsYJWz+7WFZzME3ghTbOJL3BzyCZv2P3DcT4TUiJ39aXFRaquIn8qIk+7tlkt5e
+         tsN+3Irw34fNZ6BRXwuyoEol7DkuuJL5A0RoJQL6LODGILK7TO6YtVfRZsgy6YwcL3Ub
+         LNoEPgTVvlgbwITa908pNJAMNNs1SAIQD44bJi17dAfn+KNnu2AUVlIhj2jFOybZgep7
+         5d8g==
+X-Forwarded-Encrypted: i=1; AL+hErH82VfiOmx3ENqfkMAH4bpNyewk46tj16sG2Cu8F5FkvPC53+yvkOZIkOr1dI4zjNc2ZAxHfii5zOUwyrLvmakwGA==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uFp5KqP/ONPcQnmhZNGUJ5su6CHfT13oMU67RhZOJoORVTA0xox
+	7zLHsZ2Ihxquz9uDMMpKjzUxUHpMdgMgw4MLoZGSX9CGqtbkKfWnFsVszE37DEnSrZA=
+X-Gm-Gg: AZFdTZdAu6P8Xsd4I5ZKkeh3SORVlKgqrd7B9TL1kJPmcGefX4EA3UAdy/rWYkkVkws
+	L+barMthUmkmb8m3yixQy4fCAooo7OzU5V9i1M28sZ5TunI8l0l2v9BcL/UeRjJ8dZ2C56fH/a0
+	mDumrlzi5kcyaGIETT4Lf8WyONfe6hrkDX+z5z662iL40kwjGFLItnschMOHs1TnhtSvaP6GQ4U
+	jGBxU6LIJp6ph5Zmuos+tftyiGtkClGg3VV7tK6AP2Z8wVzW2UMxIA9sgE8C9+94xyNtwgqnB17
+	A22bN9W5X4aJFMRKbFYyRSn820fY1nFJHzhX0KW6r7nNsG+5Ln8Ksg4EenvOQ/lu/+eSlr28zo1
+	IlcMamdGrIyzCpIl7+ITdkVkVzhfGMpv8QbcYfiF/p/IlqXi/BpKmKTTaxwVJ1fNxWUYmehLFsj
+	xCs9wLlune9SD5H36ZPXC1Vd76WWPMqTl8V1uddPcgwNgrjbnjaZ6XMm0fkTODYpWEHaoaodNoK
+	V7Wn1qK/RnYyHCN7h0G8drzOXDFje8pmUO703IYpk3CDFhx/sXMPJASWl4yDL3s7WDM1f7FTWMD
+	xu0F+KUpA9nBDwFOEcU4Lc66Dx8x2hfXkWgyaP+OqxfbSRdUK2HCNAmlIaZfAX6ks5Ea3gzVjhm
+	kXbqhVNY1a2MDqsf85bxvXWMgUoYIACvNVe3y
+X-Received: by 2002:a05:600c:468f:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bdcf8af11dmr6465435e9.19.1797897352383;
+        Mon, 21 Dec 2026 15:55:52 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from ?IPv6:2001:8b0:aba:5f3c:e998:9cbc:2ae:3948? ([2001:8b0:aba:5f3c:e998:9cbc:2ae:3948])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm4025167f8f.34.2026.12.21.15.55.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:55:50 -0800 (PST)
+Message-ID: <50da60b1804b0e35817dcbdf962b13b3520806f9.camel@linuxfoundation.org>
+Subject: Re: [OE-core] [PATCH RESEND] kernel-yocto: report scc and
+ merge_config.sh failures in do_kernel_configme
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
+To: bruce.ashfield@gmail.com, openembedded-core@lists.openembedded.org
+Date: Mon, 21 Dec 2026 23:55:48 +0000
+In-Reply-To: <20261221225259.3863573-1-bruce.ashfield@gmail.com>
+References: <20261221225259.3863573-1-bruce.ashfield@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-10build1 
+MIME-Version: 1.0
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 23:02:22 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253503
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 23:56:02 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253504
 
---NextPart
-Content-Type: text/plain
+On Mon, 2026-12-21 at 17:52 -0500, Bruce Ashfield via openembedded-core wro=
+te:
+> From: Bruce Ashfield <bruce.ashfield@gmail.com>
+>=20
+> do_kernel_configme checks the exit status of scc --configs and
+> merge_config.sh with a separate "if [ $? -ne 0 ]". It runs after
+> do_kernel_metadata, which turns errexit back on before it returns
+> (83a6f28d2e "kernel-yocto.bbclass: Reset to exiting on non-zero return
+> code at end of task"), so a failing command ends the task right there
+> and the checks after it are never reached.
+>=20
+> As a result, "Could not find configuration queue" and "Could not
+> generate a .config" are never printed, and with KCONF_AUDIT_LEVEL > 1
+> the merge_config.sh log (which holds merge_config.sh's output and
+> errors) is never shown. The task just fails with bitbake's generic
+> error for the command.
+>=20
+> Test the commands directly in the if conditions so the error messages
+> are reached again. Drop the bberror "${configs}": configs only holds
+> scc's stdout, and scc reports its errors on stderr, which is in the
+> task log.
+>=20
+> Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+> ---
+>=20
+> Resending this one on its own: the rest of the "kernel-yocto: kern-tools
+> error reporting" series has merged, but this patch didn't, and its only
+> feedback was patchtest's line length warning.
+>=20
+> The merge_config.sh line in do_kernel_configme has been over 300
+> characters for years (315 on master today). This patch makes it 8
+> characters longer, for the "if !" and "||", and I don't want to
+> reformat it in the same patch that changes it, since that hides the
+> actual change. It can be split in a separate cleanup if people want.
+>=20
+> The "[RFC PATCH v2] kernel: define the kernel toolchain assignments
+> once" series applies on top of this, and ends up making the line 55
+> characters shorter than it is today.
+>=20
+> So I'd prefer to do any reformatting of that line AFTER both
+> this and the RFC series are in.
 
-Thank you for your submission. Patchtest identified one
-or more issues with the patch. Please see the log below for
-more information:
+Line length definitely wasn't the reason, I'm not sure what when wrong.
+I'll queue it.
 
----
-Testing patch /home/patchtest/share/mboxes/RFC-v2-2-2-kernel-arch-define-the-kernel-tool-assignments-once.patch
+Cheers,
 
-FAIL: test max line length: Patch line too long (current length 260, maximum is 200) (test_metadata.TestMetadata.test_max_line_length)
-
-PASS: pretest pylint (test_python_pylint.PyLint.pretest_pylint)
-PASS: test CVE check ignore (test_metadata.TestMetadata.test_cve_check_ignore)
-PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
-PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
-PASS: test author valid (test_mbox.TestMbox.test_author_valid)
-PASS: test commit message presence (test_mbox.TestMbox.test_commit_message_presence)
-PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
-PASS: test lic files chksum modified not mentioned (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
-PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
-PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
-PASS: test pylint (test_python_pylint.PyLint.test_pylint)
-PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
-PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
-PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
-
-SKIP: pretest src uri left files: Patch cannot be merged (test_metadata.TestMetadata.pretest_src_uri_left_files)
-SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
-SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
-SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
-SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
-SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
-SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
-SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
-SKIP: test src uri left files: Patch cannot be merged (test_metadata.TestMetadata.test_src_uri_left_files)
-SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
-
----
-
-Please address the issues identified and
-submit a new revision of the patch, or alternatively, reply to this
-email with an explanation of why the patch should be accepted. If you
-believe these results are due to an error in patchtest, please submit a
-bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
-under 'Yocto Project Subprojects'). For more information on specific
-failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
-you!
-
---NextPart
-
-
---NextPart--
+Richard
