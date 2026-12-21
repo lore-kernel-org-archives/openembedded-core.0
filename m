@@ -1,179 +1,108 @@
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.49588.1797858607823698519
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.50107.1797860553140222113
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 05:10:08 -0800
+ Mon, 21 Dec 2026 05:42:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=gMvoEqdf;
- spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BBE6861294;
-	Mon, 21 Dec 2026 13:10:06 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797858606;
-	b=eW5SNT7YJHjaoKI71eYl9PpqHUXr7ShNJXppCn2nv+CGiDCSyxL2KT8JG+tPz+dflEuB
-	 StnnT+cRdO5SRzRiRSFRaQyDFmkCl8rppV9MCzMgyO/qxSJUtCHIhrUHvGBxRZdRVw330
-	 xVgwdzcIjK87s65Tp6rMYWzqQH4J0yGclx+qfXt4JMmnFBiTzOcAnByvsAlTMdialjpR0
-	 XY1pjpeSppry90uJrFHyXQYsPZq7dX5m9GZbEf49rlnLWcw+ymZZVcihTYbXC3OaiDlxU
-	 WaEx9WIvD69T3o/vGNZlM7JjiuD/6WTVlUJV1Y/M9hyf5A4Wbj+6eNJCCJCQW+hZ4Ng==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797858606;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8s8GpFvUW7P8XDfcmqLmiUVmb0hUuSWsF6JymzmMi1A=;
-	b=HvfwU0aPQtLf6Wc+Eq9TKX383khf3JWrL09pVs+JTHwxAWr8/K6Duw+sAvTxySItailA
-	 7IahKBO0xNEw6UpgHbpZSHeuP92WizIIyf2yO2PvPhZhvkyWFPYCVTr5xAKydGTTwfI/4
-	 Vm1yXhRI4L8OOzwx8jRyIwU8hkGAxy4icUVhPmvOI8wXJgUJsGxspi785nsSEL/7kjKYU
-	 9ukOZfLyPKKtsQOxpnM8FTSb+pCTYebgJgON4RmIIvKPuCnB2GCScjyF4JSCr87wXucFL
-	 q+gte7tpFfnZupvWFgH0NGbfe+31PSHMSRRfZGhKHQGUGtqfjHiEIq7BT03WOmntkNQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 87FB21F000DB;
-	Mon, 21 Dec 2026 13:10:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858606;
-	bh=8s8GpFvUW7P8XDfcmqLmiUVmb0hUuSWsF6JymzmMi1A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gMvoEqdfx+FbKowCIhB2BBH6yvIopzQbO/VpX8JU32uw0XKE7TQEtBpz9aPK82xCU
-	 0KXYQH20fhwZPdhubZY4O8WiwqiUGn1HD6XtEqJJKrnu4GTI3jUeTgogXRNCBqo32D
-	 VuxNfWLkFEPvUQanWQFnmVUMaC0bfct5oG2fLxKF+3eO2CvoaR83ek6/9UoAceQH48
-	 zcuv+AGcRqAYbIpkyW2SHQU2bVNbFQWb10BeYgXUHQVrRcllwP9IXsp03cREQkPc3Y
-	 LddeNRa7K5/6+ZnNUA4C6qgrNXc4XWz+uA42oRbXCCuMyIFLMOMUdF/fyQu9RhpmYk
-	 p81DpfO1Pl54w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 15B2F56251;
-	Mon, 21 Dec 2026 13:10:05 +0000 (UTC)
-From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Mon, 21 Dec 2026 13:09:56 +0000
-Subject: [PATCH 2/8] busybox: fix CVE-2026-88832
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-busybox-cves-v1-2-a81b58ff5f41@ericsson.com>
-References: <20261221-busybox-cves-v1-0-a81b58ff5f41@ericsson.com>
-In-Reply-To: <20261221-busybox-cves-v1-0-a81b58ff5f41@ericsson.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Yoann Congal <yoann.congal@smile.fr>, 
- Daniel Turull <daniel.turull@ericsson.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797858603; l=4247;
- i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=GSE4kr4MOv71Rmq6V5j317JMo/zcaQzKOv+/fcmxQHI=;
- b=1iSALhOFGm50FSozr9rFnmqDq+mOLRe4h9OntDbi3CmhMwmWfBeD2OrEwOQ3Xm7TJIuZpxrhu
- /u854WJ8fuOB0rmyE1dIi6RShkgKI9I6FJK1PnpwVIGyKLUpQ6rVVfr
-X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
- pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
-X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
- with auth_id=1240
-X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
-Reply-To: daniel.turull@ericsson.com
-Content-Transfer-Encoding: 7bit
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=cr1EcrvP;
+ spf=pass (domain: smile.fr, ip: 209.85.128.48, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd999df950so30205115e9.3
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 05:42:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=smile.fr; s=google2; t=1797860552; x=1798465352; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BoZpOigyCKsojc8esbE7YMEAVlcRZ0pr6wNQpkIn+DY=;
+        b=cr1EcrvPXUdSPZsiNB3MsQPsXA3bOGYE8+J9CdICmb4EsXYXrJJ2Bs+vcUsYJPomj8
+         zzQPUKZtGrwEtAw+j+7PK1GBGoMqAAF7kgtO9ShIPQkE8om3kbbL1BJrY1xsSH9IQXbB
+         fEZidu/G0fxEk+pxLnEsO7/ek3JqSZEgDMUEYDaVIpMXMIO7GupxQ0lH/rAzJDtotfKx
+         blto1zsS0fi6BrZJnQ2iqctCdW2hc2u/W7lwMImbODfGqrqE+LuFbmF8BPIujurN7Scd
+         YKUkhL2CrQqy51sWg3wY9O1kZDyeS4OIazQ1288sDB3QJAp2i2XnAuWvWZp9KV/BXPJs
+         /RZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797860552; x=1798465352;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BoZpOigyCKsojc8esbE7YMEAVlcRZ0pr6wNQpkIn+DY=;
+        b=vBb1G+iB001Qr60Dc1XGb+oItAJvoX2C4AVb0Pk94cGTRJaqDSN25+JcFjwVgr4K5C
+         9cu1kW0lvz/US7+yOa1I8e3Tj+auPOl6y32G70btu4AQAtWC0y1dVQ8A09vDJQXVYDeY
+         FsP2SEcs9dd+ewsNm2BFjedLjcBn68OD15eiyo7x1z/GMYmHGuALjpmegwRg+S9XEGOD
+         3H7qPc0ByuVceW8uMI5mFzW+p/wh8zJx2nv3sjIgTKwWp0PdNxtNYy+3V/t42fzGOIIc
+         0EhrA//fMWW456Do/tYsypZLVexg2zkpYTvoGl+AJLzVdaHWiLen5uN9WqP4w2AB0ylc
+         3/LA==
+X-Forwarded-Encrypted: i=1; AL+hErGy2AUT4yfDLAuQgLO+5z4WIzO0BgwU/ehKKsv7eE8LBhQAcLz7RBTyU48B7GnVGJJfIQJL+O1unNJ9re4KZXlKag==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHHttuvVclYpBOqOdO9+KAXdXymivBcoZ3fBVMQ8l/l0VEf8ba9
+	Xb3BI54sMCPc6eNbGwxBp6iLfGbLlZEc3c9Lrh18qVh5YHChnyjeDiyZlLQQD5Yq2h8=
+X-Gm-Gg: AZFdTZdeK9TMZXDT6jrShfuls4+EwVdZjhAxWTflRTCLQgsQnDSz5ZvHdOx1gjBzXxa
+	Wp1LPRT48b1j5JyskSKJGpEesWB5q/4YORo+H3DgQPa++9NlEgCNFcpv+a87O8ehQ01iJgU3HhY
+	1rcC4f5wWsUzY6fbjQBzzJAL6VdGd/eeJ796nX7o5IaMkym0ic18m4yFd7s2VhgJ5Q2I8VaDlsq
+	qGn/w7brVyog/uuEkzYO6w6ZkpoC6c8Sh+LdS+dWynP5e9tOCzdh6wKAYsyaTHHhBJ+kF/p5G9s
+	ctcu59AKxQN+SQ8+Rfl4v8lIos0V/TQZoHzBGWm7Gob1xLCgh1X7je2pBz28fz3/3ahLajBhMo7
+	0RoU1V65x58bXNAiiheQwITxaxCyOfcrHDe8uxIjSYvchCBCYy29dpt26gnRPL1YYAntHxRqfoT
+	n681u0e9gigUg7Ht7IA/+324GuuTqJK7NEGMqwyrmtwoubl5ZGvt0LJIaDnU1nO8WTMyE5iAJEd
+	/PRdH2s5HDh1yIhJi4I32C+SxqIfsYT8heLJlisTSI9g6kAPn1Nwc5kz9z8wDTu/wa2Xq2Ry2Wx
+	tyDds9g3an2fDW1zZ7UeSMneb5RlpvWGRMxdTgXicxHruq05km6TOoeAUhbVu2JUovhM6iQ+seM
+	XFsGouxHmn9uiX77BMpZmIcWpY2me669NO2kYD4ByP4JSyDDmuafHuLyWn/o=
+X-Received: by 2002:a05:600c:4f8c:b0:4bd:a3fe:3ee with SMTP id 5b1f17b1804b1-4bdb2533705mr122606315e9.5.1797860551344;
+        Mon, 21 Dec 2026 05:42:31 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1ccef4asm18510513f8f.47.2026.12.21.05.42.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:42:30 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 14:42:30 +0100
+Message-Id: <DNQGDIX9BUOD.2R90BDON8WX04@smile.fr>
+Subject: Re: [OE-core] [blacksail][PATCH v2] rsync: fix CVE-2026-119741
+From: "Yoann Congal" <yoann.congal@smile.fr>
+To: <dkelaiya@cisco.com>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261210112510.3810716-1-dkelaiya@cisco.com>
+ <DNH68TH2E6BE.1AU91U328AQ9V@smile.fr>
+ <258170.1796978918582648504@lists.openembedded.org>
+In-Reply-To: <258170.1796978918582648504@lists.openembedded.org>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 13:10:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253464
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 13:42:35 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253469
 
-From: Daniel Turull <daniel.turull@ericsson.com>
+On Fri Dec 11, 2026 at 9:48 AM CET, Darsh Kelaiya -X (dkelaiya - E INFOCHIP=
+S PRIVATE LIMITED at Cisco) via openembedded-core wrote:
+> Hi Yoann,
+>
+> The v2 instructions used a standalone host configuration. I have now
+> run the two tests against the patched Blacksail rsync-native build.
+>
+> From an initialized build, the steps are:
+>
+> bitbake -c compile rsync-native
+> bitbake -c devshell rsync-native
+>
+> The devshell opens in ${S} , which is also the build directory for this r=
+ecipe. Inside it, run:
+>
+> make -j4 check-progs
+> python3.11 runtests.py hashsearch-dup-chain hashsearch-collision-skip
+>
+> The recipe=E2=80=99s configure log uses recipe-sysroot-native, and both C=
+VE
+> patches were applied. The two tests passed (2/2, exit status 0).
+> Python runs the test harness, the executable under test is the
+> recipe-built rsync-native.
 
-Backport the upstream fix [1] for CVE-2026-88832 [2], a heap overflow
-in romfs volume_id: the on-disk volume name length comes from an
-unbounded strlen() and is memcpy()'d into the fixed-size label. The
-Red Hat report [3] describes this path; [1] switches to strnlen()
-bounded by VOLUME_ID_LABEL_SIZE and clamps volume_id_set_label_string().
-The CVE-to-commit mapping is also recorded in Debian bug #1151050 [4]
-and the NixOS tracker [5].
+Hello,
 
-Tested with busybox ptest: no regressions.
+Please send a v3 with those instructions.
 
-[1] https://github.com/vda-linux/busybox_mirror/commit/9073c1d15c9953c6f1e39145815fc5dccfa6081c
-[2] https://nvd.nist.gov/vuln/detail/CVE-2026-88832
-[3] https://bugzilla.redhat.com/show_bug.cgi?id=2531345
-[4] https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1151050#12
-[5] https://github.com/NixOS/nixpkgs/issues/566430
+Also, p2 looks more like a regression fix than the second needed part of
+the fix. If that the case, can you name patch _regression? (I know we
+don't have a strong policy on patch naming but since you wil have to
+send a v3, you might as well do this at the same time)
 
-AI-Generated: Uses Kiro (commit message only)
-Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
----
- .../busybox/busybox/CVE-2026-88832.patch           | 52 ++++++++++++++++++++++
- meta/recipes-core/busybox/busybox_1.38.0.bb        |  1 +
- 2 files changed, 53 insertions(+)
-
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88832.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88832.patch
-new file mode 100644
-index 0000000000..4b0dc41ce0
---- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/CVE-2026-88832.patch
-@@ -0,0 +1,52 @@
-+From db6ba3ffc70806adb635c47457699749fab3926d Mon Sep 17 00:00:00 2001
-+From: Denys Vlasenko <vda.linux@googlemail.com>
-+Date: Mon, 21 Sep 2026 05:34:19 +0200
-+Subject: [PATCH] volume_id/romfs: limit the maximum size of label to
-+ VOLUME_ID_LABEL_SIZE
-+
-+function                                             old     new   delta
-+volume_id_set_label_string                            71      81     +10
-+volume_id_probe_romfs                                 94      97      +3
-+------------------------------------------------------------------------------
-+(add/remove: 0/0 grow/shrink: 2/0 up/down: 13/0)               Total: 13 bytes
-+
-+Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
-+
-+CVE: CVE-2026-88832
-+Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/9073c1d15c9953c6f1e39145815fc5dccfa6081c]
-+Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
-+---
-+ util-linux/volume_id/romfs.c | 4 ++--
-+ util-linux/volume_id/util.c  | 4 ++++
-+ 2 files changed, 6 insertions(+), 2 deletions(-)
-+
-+diff --git a/util-linux/volume_id/romfs.c b/util-linux/volume_id/romfs.c
-+index bd74fda8d..475144c43 100644
-+--- a/util-linux/volume_id/romfs.c
-++++ b/util-linux/volume_id/romfs.c
-+@@ -44,8 +44,8 @@ int FAST_FUNC volume_id_probe_romfs(struct volume_id *id /*,uint64_t off*/)
-+ 	if (rfs == NULL)
-+ 		return -1;
-+ 
-+-	if (memcmp(rfs->magic, "-rom1fs-", 4) == 0) {
-+-		size_t len = strlen((char *)rfs->name);
-++	if (memcmp(rfs->magic, "-rom1fs-", 8) == 0) {
-++		size_t len = strnlen((char *)rfs->name, VOLUME_ID_LABEL_SIZE);
-+ 
-+ 		if (len) {
-+ //			volume_id_set_label_raw(id, rfs->name, len);
-+diff --git a/util-linux/volume_id/util.c b/util-linux/volume_id/util.c
-+index b59aa99b2..a2bee28ab 100644
-+--- a/util-linux/volume_id/util.c
-++++ b/util-linux/volume_id/util.c
-+@@ -116,6 +116,10 @@ void volume_id_set_label_string(struct volume_id *id, const uint8_t *buf, size_t
-+ {
-+ 	unsigned i;
-+ 
-++	/* Do not overflow label[VOLUME_ID_LABEL_SIZE+1] */
-++	if (count > VOLUME_ID_LABEL_SIZE)
-++		count = VOLUME_ID_LABEL_SIZE;
-++
-+ 	memcpy(id->label, buf, count);
-+ 
-+ 	/* remove trailing whitespace */
-diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-core/busybox/busybox_1.38.0.bb
-index 50ed9da4b6..2a1df0ed3f 100644
---- a/meta/recipes-core/busybox/busybox_1.38.0.bb
-+++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
-@@ -64,6 +64,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://0001-testsuite-provide-good-reference-.zip-file.patch \
-            file://unzip_good.zip;unpack=0 \
-            file://CVE-2026-88830.patch \
-+           file://CVE-2026-88832.patch \
-            "
- SRC_URI:append:libc-musl = " file://musl.cfg"
- SRC_URI:append:x86-64 = " file://sha_accel.cfg"
-
--- 
-2.43.0
-
+Thanks!
+--=20
+Yoann Congal
+Smile ECS
 
