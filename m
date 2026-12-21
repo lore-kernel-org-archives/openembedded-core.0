@@ -1,304 +1,455 @@
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.46612.1797843454704470454
+Received: from naesa05.arrow.com (naesa05.arrow.com [216.150.161.26])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.46599.1797844320318413179
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 00:57:35 -0800
+ Mon, 21 Dec 2026 01:12:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=n6Y3Hjrd;
- spf=pass (domain: smile.fr, ip: 209.85.128.45, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so7249645e9.1
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 00:57:34 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@einfochips.com header.s=NAESA-Selector1 header.b=BAfJ7c3W;
+ spf=pass (domain: einfochips.com, ip: 216.150.161.26, mailfrom: parth.kansara@einfochips.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797843453; x=1798448253; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V/JNT1q3PnB52YfYTMzm/7daeiFPBTk2Z8o/KjZMH+c=;
-        b=n6Y3Hjrd0BWvkl544GURyk1TZxAupRyT+j+RsTLqoZI1XtuebN9H3Qzm9vQQEhSKJi
-         KA3w2Td/CW5gZTr5XtVpxy8lCG+oRay5xmAdXaHKvMJdLp6blF3VleQ9uneMb7Rdm2PR
-         vgN9hjuDXg8DpglCsMxTFzUigOD9zYgLfhJAc+te+L2u7+fzGDfvHCP8u5lQvULF4wL5
-         cQ9M7d0+2DooDUhF5762Jl+7VwA7mw4bgMz/rOaG8PeWfb+iucg7Jy4CayMDhnV2oQ3d
-         umgwNpH8RYofXAGuKtf4/LgAm8pefXC83V/HVAPnBWY6YRnMQ6tFQZMx/gqhpSuXG5bd
-         JGHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797843453; x=1798448253;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=V/JNT1q3PnB52YfYTMzm/7daeiFPBTk2Z8o/KjZMH+c=;
-        b=wXxi1CfVH7VTy5iUPXuBgJtE6tEH2Fjc6MmAcuOlx8IbUufzi4bN1WX6DofTK9xe4y
-         j02meqGmTwNOMdmr4Egn/oZFaRrT/tWFUaEY7EKytqThvz9MRHEovg0T/rHvFpg1VglF
-         NbYhQ/vEs0pWlAbY+wGLAMpyD096kcX2HqURs7JuY3c/CjxvOeuC27mpdULLDPbOuYmc
-         4t9p6HihATQse+gzJDFfQPUsIZDo1Uy/9BjnuIAO5dqd8FNF8xxZSXyuo1haDdBNPprZ
-         Y0FmUM2/PNhfU+suoiPAJL4MA6qCYyaFLOpGYoisrDsbrqPiu0TKMKqkuE8bH0eyhVPu
-         MP0A==
-X-Gm-Message-State: AB4q+uFArdDGaq60zcY1B1huYyBdBjwBEUjUFr3lV7QL7roez2MBPo/Y
-	KAO4OW2lhPC8KjNiiRzOJM4Q4i0y3oPstNzvd33E2KKdiLPktOXGFXjyHaia7evMg3UjjbG9lz3
-	kPKbDkEs=
-X-Gm-Gg: AZFdTZfUgQBK5xapiB+N7J4xZ9aPsexV/sUdFDQ+wX4lXecP7w5ST5JlicEcL6OIgLU
-	cmZ7v1PwQmyV6wXIOMUGQsvr2Eb6jkucg8LDkxjOGZCNavOS3F7hS4eVINHrCeHz+Ji0nkB4WPi
-	5owbs0xtxak1Zt2B4Kt8MMGugl7mRJ7a4QLZJWDSucE4yrMd2lhCnLj4xGIwwB3zmJaQ1f/TKeA
-	nRnLeZKmyHWQjcLb8Hvg2OZbcu9Vy2aRo4X6DBMEaypF52riB1Aa4T0mcGa4nribSFaqfjh+Xto
-	pTTOSjMdN+rzO3EeXnUp5/nMspul56jrfvonzG07+K1PqmvWgdiWNRcb0wGkom5iDGBA7oedXmJ
-	tr9wrAAs2BGOaICr8uMnWZHZeAr3N+BqR/NADGp0s5zjZlb2uN41YomkW/yHXoobActTjWN53dB
-	MzMz3fk9xNLf4NYwciv59YrFmHfXS33UHwbkResdmogvjsxo3bciF3UO2i7zR+YMbW8/AH/SvSv
-	nFmGumEWANRwXE/xOc8A+7oNZF8ggU3PgdUjR6qeZleQfc22D28+Tl1rxIpsjm7tV/n71elBrz4
-	0nN5egWDC1YTO/Cc1QOG8pv8VZeWXH/5QKGjhJaRZXPw+m7F3Tbdth4yzdO3gNlyFGDcRJLPcku
-	3BpSqjEcw75DRzfQHSZefKd0QzEShG/NS5mzf7ArTXqBLjJBQZw==
-X-Received: by 2002:a05:600c:4e15:b0:4bc:1a45:73ed with SMTP id 5b1f17b1804b1-4bdb257c95dmr107724865e9.35.1797843453015;
-        Mon, 21 Dec 2026 00:57:33 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm235273665e9.2.2026.12.21.00.57.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:57:32 -0800 (PST)
-From: Yoann Congal <yoann.congal@smile.fr>
+  d=einfochips.com; i=@einfochips.com; l=17444;
+  q=dns/txt; s=NAESA-Selector1; t=1797844320;
+  x=1829380320;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=vcgPjNNFZGfMksUpH0LmfeMhW+n86Lbe1kezjJEsbQE=;
+  b=BAfJ7c3WY/G1UHOLnCkAw4rxeigpoW2jtxFqM2XRy9tRZIX82EXZtmpj
+   MmZ+HvX8+KGhF9XcwUcYZAccE+dieVy14u4DXPR3hi7nx9bTzVGi5PM7E
+   VGv7dKFLn9fNdIWE1/gr0kY65Vl95qndFCL289xRB+ADn7TsvW8H9Dwri
+   rWC9blpdo7zSedx649cNXFtXrHHQWW+HwnS2JOuQFNy42D2wIxLdLumgT
+   8hnxCF5ZnjVbqN/GOQGHi5qgb20oypF+R58+MFWGZU44uiDgyZwI5yLGt
+   xfBxkqiK/yJELzzQC1y4QAxFFqzOdonuEu2K4TCaP1cL6ynQPo9+CoFUE
+   w==;
+X-CSE-ConnectionGUID: JUW1t/ZdRZWlDxQvJjakwA==
+X-CSE-MsgGUID: Ukp4yjjCSk++hOBUTJVtAA==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794898800"; 
+   d="scan'208";a="71620780"
+Received: from unknown (HELO AHMCPU2478.ap.corp.arrow.com) ([10.126.18.101])
+  by naesa05out.arrow.com with ESMTP; 21 Dec 2026 02:11:58 -0700
+From: Parth Kansara <parth.kansara@einfochips.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Yoann Congal <yoann.congal@smile.fr>
-Subject: [blacksail][PATCH] dropbear: fix CVE-2026-146431
-Date: Mon, 21 Dec 2026 09:56:40 +0100
-Message-ID: <20261221085643.357152-2-yoann.congal@smile.fr>
-X-Mailer: git-send-email 2.55.0
+Subject: [PATCH 1/4] epiphany: Fix for CVE-2026-18487
+Date: Mon, 21 Dec 2026 14:41:57 +0530
+Message-ID: <20261221091157.1275294-1-parth.kansara@einfochips.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 08:57:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253448
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 09:12:02 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253449
 Content-Type: text/plain; charset="utf-8"
 
-From: Yoann Congal <yoann.congal@smile.fr>
+Pick the patch from [1], also referenced in the NVD report [2].
 
-Backport the two upstream commits referenced by NVD[0] and Debian[1]
-to fix CVE-2026-146431 in dropbear:
-- libtomcrypt: Avoid timing leakage in ltc_ecc_mulmod_timing
-  (libtomcrypt is vendored in dropbear sources)
-- ecdsa: Apply randomisation to ecdsa signing
+[1] https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/2245
+[2] https://nvd.nist.gov/vuln/detail/CVE-2026-18487
 
-Note: the "system-libtom" PACKAGECONFIG uses a system libtomcrypt from
-meta-oe (instead of the vendored one), but that has yet to be fixed for
-CVE-2026-146431.
-
-[0]: https://nvd.nist.gov/vuln/detail/CVE-2026-146431
-[1]: https://security-tracker.debian.org/tracker/CVE-2026-146431
-
-Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
+Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
 ---
- .../dropbear/dropbear/CVE-2026-146431-1.patch |  66 ++++++++++
- .../dropbear/dropbear/CVE-2026-146431-2.patch | 122 ++++++++++++++++++
- .../recipes-core/dropbear/dropbear_2026.94.bb |   2 +
- 3 files changed, 190 insertions(+)
- create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch
- create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch
+ meta/recipes-gnome/epiphany/epiphany_50.6.bb  |   2 +
+ .../epiphany/files/CVE-2026-18487_p1.patch    | 260 ++++++++++++++++++
+ .../epiphany/files/CVE-2026-18487_p2.patch    | 113 ++++++++
+ 3 files changed, 375 insertions(+)
+ create mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-18487_p1.patch
+ create mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-18487_p2.patch
 
-diff --git a/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch b/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch
-new file mode 100644
-index 00000000000..a038c452766
---- /dev/null
-+++ b/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch
-@@ -0,0 +1,66 @@
-+From 851c0bd19f2bf57c9983c1a0b2a7da9939cbdb87 Mon Sep 17 00:00:00 2001
-+From: Matt Johnston <matt@ucc.asn.au>
-+Date: Sun, 6 Dec 2026 22:04:06 +0800
-+Subject: [PATCH] libtomcrypt: Avoid timing leakage in ltc_ecc_mulmod_timing
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+When upper digits in the scalar are all zero, the digit was skipped.
-+That leads to a significant timing difference.
-+
-+Instead use the modulus size, which will apply fake operations for
-+those upper bits.
-+
-+Reported by Lukas Gerlach
-+
-+Dropbear's exposure:
-+Tracked as CVE-2026-146431
-+
-+The ecc generation function ecc_make_key_ex() is not constant time. The
-+difference is around 200us on a modern desktop CPU, enough to be
-+observable over the internet. This exposes some bits of the
-+per-signature ephemeral key. With repeated signatures this difference
-+can expose the long term ECDSA key [1].
-+
-+ecc_make_key_ex calling ltc_ecc_mulmod_timing.c ltc_ecc_mulmod() skips
-+calculation for upper limbs that are all zero. That results in the
-+timing difference. For different curves, the rough number of signatures
-+expected to extract the private key under ideal timing measurement:
-+
-+  Curve   Arch    Top bits (b)  Min (B/b)  Practical   Expected handshakes
-+  P-256   64-bit  16            16         ~20-30      ~1.3M-2.0M
-+  P-256   32-bit   4            64         ~80-100     ~1300-2000
-+  P-384   64-bit  24            16         ~20-25      ~335M-420M
-+  P-384   32-bit  20            20         ~25-30      ~26M-31M
-+  P-521   64-bit  41            13         ~15-20      ~3e13
-+  P-521   32-bit  17            31         ~38-45      ~5M-6M
-+(values thanks to Lukas)
-+
-+Calculating those values:
-+- On 64-bit systems (60-bit limbs), a P-256 nonce uses 5 limbs. When the
-+  top 16 (=256-60*4) bits are zero a limb is skipped. That happens in 1
-+  out of 65,536 signatures. A lattice attack needs roughly 20–30 short nonces.
-+
-+[1] https://www.nccgroup.com/media/ggzhaovd/_rohnp-return-of-the-hidden-number-problem.pdf
-+
-+Upstream-Status: Backport [https://github.com/mkj/dropbear/commit/851c0bd19f2bf57c9983c1a0b2a7da9939cbdb87]
-+CVE: CVE-2026-146431
-+Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
-+---
-+ libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c b/libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c
-+index ab26ede2..5399a1dc 100644
-+--- a/libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c
-++++ b/libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c
-+@@ -95,7 +95,7 @@ int ltc_ecc_mulmod(void *k, ecc_point *G, ecc_point *R, void *modulus, int map)
-+    mode   = 0;
-+    bitcnt = 1;
-+    buf    = 0;
-+-   digidx = mp_get_digit_count(k) - 1;
-++   digidx = mp_get_digit_count(modulus) - 1;
-+ 
-+    /* perform ops */
-+    for (;;) {
-diff --git a/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch b/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch
-new file mode 100644
-index 00000000000..c8c257b67fe
---- /dev/null
-+++ b/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch
-@@ -0,0 +1,122 @@
-+From 0a33465c653e7829c390c3d650925649b500b45b Mon Sep 17 00:00:00 2001
-+From: Matt Johnston <matt@ucc.asn.au>
-+Date: Sun, 6 Dec 2026 21:04:02 +0800
-+Subject: [PATCH] ecdsa: Apply randomisation to ecdsa signing
-+
-+Operations in buf_put_ecdsa_sign() are not constant time. Applying
-+randomisation when computing the signature avoids leaking information
-+that could expose the long term private key.
-+
-+Note that the previous commit's fix to ecc_make_key_ex() is much more
-+significant in terms of timing variation. Users of system libtomcrypt
-+must update their system library separately.
-+
-+Reported by Lukas Gerlach
-+
-+Upstream-Status: Backport [https://github.com/mkj/dropbear/commit/0a33465c653e7829c390c3d650925649b500b45b]
-+CVE: CVE-2026-146431
-+Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
-+---
-+ src/ecdsa.c | 43 +++++++++++++++++++++++++++++++------------
-+ 1 file changed, 31 insertions(+), 12 deletions(-)
-+
-+diff --git a/src/ecdsa.c b/src/ecdsa.c
-+index 8e27ae9b..11c90fec 100644
-+--- a/src/ecdsa.c
-++++ b/src/ecdsa.c
-+@@ -4,6 +4,8 @@
-+ #include "ecc.h"
-+ #include "ecdsa.h"
-+ #include "signkey.h"
-++#include "dbrandom.h"
-++#include "bignum.h"
-+ 
-+ #if DROPBEAR_ECDSA
-+ 
-+@@ -166,14 +168,14 @@ void buf_put_ecdsa_sign(buffer *buf, const ecc_key *key, const buffer *data_buf)
-+ 	struct dropbear_ecc_curve *curve = NULL;
-+ 	hash_state hs;
-+ 	unsigned char hash[64];
-+-	void *e = NULL, *p = NULL, *s = NULL, *r;
-++	void *e = NULL, *p = NULL, *s = NULL, *r = NULL, *b = NULL, *d = NULL;
-+ 	char key_ident[30];
-+ 	buffer *sigbuf = NULL;
-+ 
-+ 	TRACE(("buf_put_ecdsa_sign"))
-+ 	curve = curve_for_dp(key->dp);
-+ 
-+-	if (ltc_init_multi(&r, &s, &p, &e, NULL) != CRYPT_OK) { 
-++	if (ltc_init_multi(&r, &s, &p, &e, &b, &d, NULL) != CRYPT_OK) {
-+ 		goto out;
-+ 	}
-+ 
-+@@ -191,9 +193,12 @@ void buf_put_ecdsa_sign(buffer *buf, const ecc_key *key, const buffer *data_buf)
-+ 
-+ 	for (;;) {
-+ 		ecc_key R_key; /* ephemeral key */
-++		/* Beware that at present ecc_make_key_ex() can have significant timing leakage
-++		 * with zeroed top bits. An extra random factor is applied to mitigate this. */
-+ 		if (ecc_make_key_ex(NULL, dropbear_ltc_prng, &R_key, key->dp) != CRYPT_OK) {
-+ 			goto out;
-+ 		}
-++		/* r = x mod p */
-+ 		if (ltc_mp.mpdiv(R_key.pubkey.x, p, NULL, r) != CRYPT_OK) {
-+ 			goto out;
-+ 		}
-+@@ -202,23 +207,35 @@ void buf_put_ecdsa_sign(buffer *buf, const ecc_key *key, const buffer *data_buf)
-+ 			ecc_free(&R_key);
-+ 			continue;
-+ 		}
-+-		/* k = 1/k */
-++		/* Random factor b to apply to R_key.k */
-++		gen_random_mpint(p, b);
-++		/* k*b */
-++		if (ltc_mp.mulmod(R_key.k, b, p, R_key.k) != CRYPT_OK) {
-++			goto out;
-++		}
-++		/* kinv = 1/kb */
-+ 		if (ltc_mp.invmod(R_key.k, p, R_key.k) != CRYPT_OK) {
-+ 			goto out;
-+ 		}
-+-		/* s = xr */
-+-		if (ltc_mp.mulmod(key->k, r, p, s) != CRYPT_OK) {
-++		/* d long term private key */
-++		/* d = d / kb */
-++		if (ltc_mp.mulmod(key->k, R_key.k, p, d) != CRYPT_OK) {
-+ 			goto out;
-+ 		}
-+-		/* s = e +  xr */
-+-		if (ltc_mp.add(e, s, s) != CRYPT_OK) {
-++		/* s = d*r/kb */
-++		if (ltc_mp.mulmod(d, r, p, s) != CRYPT_OK) {
-+ 			goto out;
-+ 		}
-+-		if (ltc_mp.mpdiv(s, p, NULL, s) != CRYPT_OK) {
-++		/* e/kb */
-++		if (ltc_mp.mulmod(e, R_key.k, p, e) != CRYPT_OK) {
-++			goto out;
-++		}
-++		/* s = e/kb + d*r/kb */
-++		if (ltc_mp.add(e, s, s) != CRYPT_OK) {
-+ 			goto out;
-+ 		}
-+-		/* s = (e + xr)/k */
-+-		if (ltc_mp.mulmod(s, R_key.k, p, s) != CRYPT_OK) {
-++		/* s' = s * b = (e + dr)/k for unblinding */
-++		if (ltc_mp.mulmod(s, b, p, s) != CRYPT_OK) {
-+ 			goto out;
-+ 		}
-+ 		ecc_free(&R_key);
-+@@ -239,8 +256,10 @@ void buf_put_ecdsa_sign(buffer *buf, const ecc_key *key, const buffer *data_buf)
-+ 	err = DROPBEAR_SUCCESS;
-+ 
-+ out:
-+-	if (r && s && p && e) {
-+-		ltc_deinit_multi(r, s, p, e, NULL);
-++	if (r && s && p && e && b && d) {
-++		m_mp_burn(d);
-++		m_mp_burn(b);
-++		ltc_deinit_multi(r, s, p, e, b, d, NULL);
-+ 	}
-+ 
-+ 	if (sigbuf) {
-diff --git a/meta/recipes-core/dropbear/dropbear_2026.94.bb b/meta/recipes-core/dropbear/dropbear_2026.94.bb
-index dd9863d96d1..67bc3ae9d60 100644
---- a/meta/recipes-core/dropbear/dropbear_2026.94.bb
-+++ b/meta/recipes-core/dropbear/dropbear_2026.94.bb
-@@ -19,6 +19,8 @@ RCONFLICTS:${PN} = "openssh-sshd openssh"
+diff --git a/meta/recipes-gnome/epiphany/epiphany_50.6.bb b/meta/recipes-gnome/epiphany/epiphany_50.6.bb
+index ad0fad1a65..b392f0070a 100644
+--- a/meta/recipes-gnome/epiphany/epiphany_50.6.bb
++++ b/meta/recipes-gnome/epiphany/epiphany_50.6.bb
+@@ -30,6 +30,8 @@ SRC_URI += "\
+            file://0002-help-meson.build-disable-the-use-of-yelp.patch \
+            file://migrator.patch \
+            file://distributor.patch \
++           file://CVE-2026-18487_p1.patch \
++           file://CVE-2026-18487_p2.patch \
+            "
+ SRC_URI[archive.sha256sum] = "458222a8694cfc914e7a2d6de9879067001a8d65e00a907d96112059c67ad446"
  
- SRC_URI = "http://matt.ucc.asn.au/dropbear/releases/dropbear-${PV}.tar.bz2 \
-            file://0001-urandom-xauth-changes-to-options.h.patch \
-+           file://CVE-2026-146431-1.patch \
-+           file://CVE-2026-146431-2.patch \
-            file://init \
-            file://dropbearkey.service \
-            file://dropbear@.service \
+diff --git a/meta/recipes-gnome/epiphany/files/CVE-2026-18487_p1.patch b/meta/recipes-gnome/epiphany/files/CVE-2026-18487_p1.patch
+new file mode 100644
+index 0000000000..45da355044
+--- /dev/null
++++ b/meta/recipes-gnome/epiphany/files/CVE-2026-18487_p1.patch
+@@ -0,0 +1,260 @@
++From 0818a34578964163902a406c0de648894bb4fb53 Mon Sep 17 00:00:00 2001
++From: Michael Catanzaro <mcatanzaro@gnome.org>
++Date: Wed, 21 Oct 2026 18:20:41 -0500
++Subject: [PATCH 1/2] web-view: register main world message handlers when
++ LOAD_COMMITTED
++
++When registering the message handler immediately before the next page
++load, we allow a tiny race window where untrusted web content is able to
++access it for a few milliseconds. Oops. Instead, let's wait until the
++next load has been committed.
++
++Fixes #2978
++
++CVE: CVE-2026-18487
++Upstream-Status: Backport [https://github.com/GNOME/epiphany/commit/0b9a28d4f27893bf820562d4fc669d203c204077]
++
++Part-of: <https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/2245>
++(cherry picked from commit 0b9a28d4f27893bf820562d4fc669d203c204077)
++Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
++---
++ embed/ephy-about-handler.c |  6 +--
++ embed/ephy-web-view.c      | 92 ++++++++++++++++++++++++++------------
++ embed/ephy-web-view.h      | 10 +----
++ 3 files changed, 68 insertions(+), 40 deletions(-)
++
++diff --git a/embed/ephy-about-handler.c b/embed/ephy-about-handler.c
++index a51550685..be249c2c3 100644
++--- a/embed/ephy-about-handler.c
+++++ b/embed/ephy-about-handler.c
++@@ -246,13 +246,13 @@ handle_applications_finished_cb (EphyAboutHandler       *handler,
++                                  GAsyncResult           *result,
++                                  WebKitURISchemeRequest *request)
++ {
++-  WebKitWebView *view;
+++  WebKitWebView *view = webkit_uri_scheme_request_get_web_view (request);
++   GString *data_str;
++   gsize data_length;
++   GList *applications, *p;
++ 
++-  view = webkit_uri_scheme_request_get_web_view (request);
++-  ephy_web_view_register_message_handler (EPHY_WEB_VIEW (view), EPHY_WEB_VIEW_ABOUT_APPS_MESSAGE_HANDLER, EPHY_WEB_VIEW_REGISTER_MESSAGE_HANDLER_FOR_CURRENT_PAGE);
+++  /* The load has started, but has not been committed yet, so it's not too late to register. */
+++  ephy_web_view_register_message_handler_for_next_load (EPHY_WEB_VIEW (view), EPHY_WEB_VIEW_ABOUT_APPS_MESSAGE_HANDLER);
++ 
++   data_str = g_string_new (NULL);
++   applications = g_task_propagate_pointer (G_TASK (result), NULL);
++diff --git a/embed/ephy-web-view.c b/embed/ephy-web-view.c
++index 70c4bbc74..2d35f8f70 100644
++--- a/embed/ephy-web-view.c
+++++ b/embed/ephy-web-view.c
++@@ -127,8 +127,8 @@ struct _EphyWebView {
++ 
++   EphyWebViewErrorPage error_page;
++ 
++-  EphyWebViewMessageHandler message_handlers_to_unregister;
++-  gboolean just_registered_message_handlers;
+++  EphyWebViewMessageHandler message_handlers_to_register;
+++  EphyWebViewMessageHandler registered_message_handlers;
++ 
++   guint unresponsive_process_timeout_id;
++ 
++@@ -1343,12 +1343,9 @@ about_apps_message_received_cb (WebKitUserContentManager *ucm,
++ }
++ 
++ void
++-ephy_web_view_register_message_handler (EphyWebView                    *view,
++-                                        EphyWebViewMessageHandler       handler,
++-                                        EphyWebViewMessageHandlerScope  scope)
+++ephy_web_view_register_message_handler_for_next_load (EphyWebView               *view,
+++                                                      EphyWebViewMessageHandler  handler)
++ {
++-  WebKitUserContentManager *ucm = webkit_web_view_get_user_content_manager (WEBKIT_WEB_VIEW (view));
++-
++   /* Use this function to temporarily register message handlers in the main
++    * script world so they are accessible to Epiphany's internal web content. Use
++    * main world message handlers only for internal Epiphany pages. They should
++@@ -1360,20 +1357,27 @@ ephy_web_view_register_message_handler (EphyWebView                    *view,
++    * WebKitUserContentManager is shared between many WebKitWebViews and the
++    * callback will execute for every view.
++    *
+++   * We always delay registration until the next load is committed, to avoid
+++   * opening a race window where web content can access the message handler.
+++   *
++    * Message handlers registered here will be unregistered when starting a new
++-   * load unless ephy_web_view_register_message_handler() has been called again.
++-   * That is, it's possible for them to "stack" by loading different pages
++-   * in succession without loading any pages that do not use message handlers.
++-   * This should be fine, although there is theoretical abuse potential in
++-   * unrealistic scenarios if there are XSS vulnerabilities in internal pages.
+++   * load.
++    */
++ 
++-  if (scope == EPHY_WEB_VIEW_REGISTER_MESSAGE_HANDLER_FOR_NEXT_LOAD)
++-    view->just_registered_message_handlers = TRUE;
+++  view->message_handlers_to_register |= handler;
+++}
+++
+++static void
+++register_message_handler (EphyWebView               *view,
+++                          EphyWebViewMessageHandler  handler)
+++{
+++  WebKitUserContentManager *ucm = webkit_web_view_get_user_content_manager (WEBKIT_WEB_VIEW (view));
++ 
++-  if (view->message_handlers_to_unregister & handler)
+++  if (view->registered_message_handlers & handler)
++     return;
++ 
+++  view->registered_message_handlers |= handler;
+++
++   switch (handler) {
++     case EPHY_WEB_VIEW_TLS_ERROR_PAGE_MESSAGE_HANDLER:
++       webkit_user_content_manager_register_script_message_handler (ucm, "tlsErrorPage", NULL);
++@@ -1394,8 +1398,27 @@ ephy_web_view_register_message_handler (EphyWebView                    *view,
++                                view, 0);
++       break;
++   }
+++}
+++
+++static void
+++register_pending_message_handlers (EphyWebView *view)
+++{
+++  if (view->message_handlers_to_register & EPHY_WEB_VIEW_TLS_ERROR_PAGE_MESSAGE_HANDLER)
+++    register_message_handler (view, EPHY_WEB_VIEW_TLS_ERROR_PAGE_MESSAGE_HANDLER);
+++
+++  if (view->message_handlers_to_register & EPHY_WEB_VIEW_RELOAD_PAGE_MESSAGE_HANDLER)
+++    register_message_handler (view, EPHY_WEB_VIEW_RELOAD_PAGE_MESSAGE_HANDLER);
+++
+++  if (view->message_handlers_to_register & EPHY_WEB_VIEW_ABOUT_APPS_MESSAGE_HANDLER)
+++    register_message_handler (view, EPHY_WEB_VIEW_ABOUT_APPS_MESSAGE_HANDLER);
++ 
++-  view->message_handlers_to_unregister |= handler;
+++  view->message_handlers_to_register = 0;
+++}
+++
+++static void
+++unregister_pending_message_handlers (EphyWebView *view)
+++{
+++  view->message_handlers_to_register = 0;
++ }
++ 
++ static void
++@@ -1403,22 +1426,22 @@ unregister_message_handlers (EphyWebView *view)
++ {
++   WebKitUserContentManager *ucm = webkit_web_view_get_user_content_manager (WEBKIT_WEB_VIEW (view));
++ 
++-  if (view->message_handlers_to_unregister & EPHY_WEB_VIEW_TLS_ERROR_PAGE_MESSAGE_HANDLER) {
+++  if (view->registered_message_handlers & EPHY_WEB_VIEW_TLS_ERROR_PAGE_MESSAGE_HANDLER) {
++     webkit_user_content_manager_unregister_script_message_handler (ucm, "tlsErrorPage", NULL);
++     g_signal_handlers_disconnect_by_func (ucm, tls_error_page_message_received_cb, view);
++   }
++ 
++-  if (view->message_handlers_to_unregister & EPHY_WEB_VIEW_RELOAD_PAGE_MESSAGE_HANDLER) {
+++  if (view->registered_message_handlers & EPHY_WEB_VIEW_RELOAD_PAGE_MESSAGE_HANDLER) {
++     webkit_user_content_manager_unregister_script_message_handler (ucm, "reloadPage", NULL);
++     g_signal_handlers_disconnect_by_func (ucm, reload_page_message_received_cb, view);
++   }
++ 
++-  if (view->message_handlers_to_unregister & EPHY_WEB_VIEW_ABOUT_APPS_MESSAGE_HANDLER) {
+++  if (view->registered_message_handlers & EPHY_WEB_VIEW_ABOUT_APPS_MESSAGE_HANDLER) {
++     webkit_user_content_manager_unregister_script_message_handler (ucm, "aboutApps", NULL);
++     g_signal_handlers_disconnect_by_func (ucm, about_apps_message_received_cb, view);
++   }
++ 
++-  view->message_handlers_to_unregister = 0;
+++  view->registered_message_handlers = 0;
++ }
++ 
++ static int
++@@ -1592,11 +1615,6 @@ load_changed_cb (WebKitWebView   *web_view,
++       }
++ 
++       ephy_web_view_set_loading_message (view, NULL);
++-
++-      if (view->just_registered_message_handlers)
++-        view->just_registered_message_handlers = FALSE;
++-      else if (view->message_handlers_to_unregister)
++-        unregister_message_handlers (view);
++       break;
++     }
++     case WEBKIT_LOAD_REDIRECTED:
++@@ -1638,11 +1656,27 @@ load_changed_cb (WebKitWebView   *web_view,
++       else
++         view->error_page = EPHY_WEB_VIEW_ERROR_PAGE_NONE;
++ 
++-      /* Zoom level. */
+++      unregister_message_handlers (view);
+++      register_pending_message_handlers (view);
+++
++       restore_zoom_level (view, uri);
++       break;
++     }
++     case WEBKIT_LOAD_FINISHED:
+++      /* If the load was canceled before WEBKIT_LOAD_COMMITTED, we must avoid
+++       * improper message handler registration on next WEBKIT_LOAD_COMMITTED, so
+++       * we need to unregister here.
+++       *
+++       * But if the load has just failed, we may be about to start a subsequent
+++       * load to display an error page, in which case we must not unregister.
+++       *
+++       * Confusing: although view->loading_error_page is set to FALSE on
+++       * WEBKIT_LOAD_COMMITTED, above, it will get set to TRUE later on. Error
+++       * pages are loaded in load_failed_cb().
+++       */
+++      if (!view->loading_error_page)
+++        unregister_pending_message_handlers (view);
+++
++       ephy_web_view_unset_loading_message (view);
++ 
++       /* Ensure we load the icon for this web view, if available. */
++@@ -2277,7 +2311,9 @@ ephy_web_view_load_error_page (EphyWebView          *view,
++                    button_accesskey, button_label);
++ #pragma GCC diagnostic pop
++ 
++-  ephy_web_view_register_message_handler (view, EPHY_WEB_VIEW_RELOAD_PAGE_MESSAGE_HANDLER, EPHY_WEB_VIEW_REGISTER_MESSAGE_HANDLER_FOR_NEXT_LOAD);
+++  ephy_web_view_register_message_handler_for_next_load (view, EPHY_WEB_VIEW_RELOAD_PAGE_MESSAGE_HANDLER);
+++  if (page == EPHY_WEB_VIEW_ERROR_INVALID_TLS_CERTIFICATE)
+++    ephy_web_view_register_message_handler_for_next_load (view, EPHY_WEB_VIEW_TLS_ERROR_PAGE_MESSAGE_HANDLER);
++ 
++   /* Make our history backend ignore the next page load, since it will be an error page. */
++   ephy_web_view_freeze_history (view);
++@@ -2353,8 +2389,6 @@ load_failed_with_tls_error_cb (WebKitWebView        *web_view,
++   g_clear_object (&view->certificate);
++   g_clear_pointer (&view->tls_error_failing_uri, g_free);
++ 
++-  ephy_web_view_register_message_handler (view, EPHY_WEB_VIEW_TLS_ERROR_PAGE_MESSAGE_HANDLER, EPHY_WEB_VIEW_REGISTER_MESSAGE_HANDLER_FOR_NEXT_LOAD);
++-
++   view->certificate = g_object_ref (certificate);
++   view->tls_errors = errors;
++   view->tls_error_failing_uri = g_strdup (uri);
++diff --git a/embed/ephy-web-view.h b/embed/ephy-web-view.h
++index b718832ff..ef98b63fa 100644
++--- a/embed/ephy-web-view.h
+++++ b/embed/ephy-web-view.h
++@@ -83,11 +83,6 @@ typedef enum {
++   EPHY_WEB_VIEW_ABOUT_APPS_MESSAGE_HANDLER = 1 << 2,
++ } EphyWebViewMessageHandler;
++ 
++-typedef enum {
++-  EPHY_WEB_VIEW_REGISTER_MESSAGE_HANDLER_FOR_CURRENT_PAGE,
++-  EPHY_WEB_VIEW_REGISTER_MESSAGE_HANDLER_FOR_NEXT_LOAD
++-} EphyWebViewMessageHandlerScope;
++-
++ GtkWidget *                ephy_web_view_new                      (void);
++ GtkWidget                 *ephy_web_view_new_with_related_view    (WebKitWebView             *related_view);
++ void                       ephy_web_view_load_request             (EphyWebView               *view,
++@@ -187,9 +182,8 @@ char                      *ephy_web_view_get_web_app_manifest_url_finish (EphyWe
++                                                                           GAsyncResult  *result,
++                                                                           GError       **error);
++ 
++-void                       ephy_web_view_register_message_handler (EphyWebView                    *view,
++-                                                                   EphyWebViewMessageHandler       handler,
++-                                                                   EphyWebViewMessageHandlerScope  scope);
+++void                       ephy_web_view_register_message_handler_for_next_load (EphyWebView               *view,
+++                                                                                 EphyWebViewMessageHandler  handler);
++ 
++ void ephy_web_view_autofill                                       (EphyWebView               *view,
++                                                                    const char                *selector,
++-- 
++2.43.0
++
+diff --git a/meta/recipes-gnome/epiphany/files/CVE-2026-18487_p2.patch b/meta/recipes-gnome/epiphany/files/CVE-2026-18487_p2.patch
+new file mode 100644
+index 0000000000..1d05e989e1
+--- /dev/null
++++ b/meta/recipes-gnome/epiphany/files/CVE-2026-18487_p2.patch
+@@ -0,0 +1,113 @@
++From cebe3390a919081ba886c7ba67774d377c725578 Mon Sep 17 00:00:00 2001
++From: Parth Kansara <parth.kansara@einfochips.com>
++Date: Fri, 18 Dec 2026 11:34:11 +0530
++Subject: [PATCH 2/2] web-view: remove unnecessary user_data parameter
++
++ephy_web_view_load_error_page() is not an async function. It does
++nothing with its user data parameter. There is nothing *to* be done with
++it. Accordingly, none of the callers pass anything. It's just a
++completely unused NULL pointer parameter, for no reason.
++
++CVE: CVE-2026-18487
++Upstream-Status: Backport [https://github.com/GNOME/epiphany/commit/3a6b9216b75d913c496f5a81809382744cf46633]
++
++Part-of: <https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/2245>
++(cherry picked from commit 3a6b9216b75d913c496f5a81809382744cf46633)
++Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
++---
++ embed/ephy-web-view.c | 14 ++++++--------
++ embed/ephy-web-view.h |  3 +--
++ src/ephy-session.c    |  2 +-
++ 3 files changed, 8 insertions(+), 11 deletions(-)
++
++diff --git a/embed/ephy-web-view.c b/embed/ephy-web-view.c
++index 2d35f8f70..c910a6ee0 100644
++--- a/embed/ephy-web-view.c
+++++ b/embed/ephy-web-view.c
++@@ -793,7 +793,7 @@ process_terminated_cb (EphyWebView                       *web_view,
++ 
++   if (widget && !ephy_embed_has_load_pending (EPHY_EMBED (widget))) {
++     ephy_web_view_load_error_page (web_view, ephy_web_view_get_address (web_view),
++-                                   error_page, NULL, NULL);
+++                                   error_page, NULL);
++   }
++ }
++ 
++@@ -2149,7 +2149,6 @@ format_no_such_file_error_page (EphyWebView  *view,
++  * @uri: uri that caused the failure
++  * @page: one of #EphyWebViewErrorPage
++  * @error: a GError to inspect, or %NULL
++- * @user_data: a pointer to additional data
++  *
++  * Loads an error page appropriate for @page in @view.
++  *
++@@ -2158,8 +2157,7 @@ void
++ ephy_web_view_load_error_page (EphyWebView          *view,
++                                const char           *uri,
++                                EphyWebViewErrorPage  page,
++-                               GError               *error,
++-                               gpointer              user_data)
+++                               GError               *error)
++ {
++   g_autoptr (GBytes) html_file = NULL;
++   g_autoptr (GString) html = g_string_new (NULL);
++@@ -2336,9 +2334,9 @@ load_failed_cb (WebKitWebView   *web_view,
++       error->domain != WEBKIT_NETWORK_ERROR &&
++       error->domain != WEBKIT_POLICY_ERROR) {
++     if (view->address && g_str_has_prefix (view->address, "file:"))
++-      ephy_web_view_load_error_page (view, uri, EPHY_WEB_VIEW_ERROR_NO_SUCH_FILE, error, NULL);
+++      ephy_web_view_load_error_page (view, uri, EPHY_WEB_VIEW_ERROR_NO_SUCH_FILE, error);
++     else
++-      ephy_web_view_load_error_page (view, uri, EPHY_WEB_VIEW_ERROR_PAGE_NETWORK_ERROR, error, NULL);
+++      ephy_web_view_load_error_page (view, uri, EPHY_WEB_VIEW_ERROR_PAGE_NETWORK_ERROR, error);
++     return TRUE;
++   }
++ 
++@@ -2351,7 +2349,7 @@ load_failed_cb (WebKitWebView   *web_view,
++     case WEBKIT_POLICY_ERROR_CANNOT_SHOW_MIME_TYPE:
++     case WEBKIT_POLICY_ERROR_CANNOT_SHOW_URI:
++     case WEBKIT_POLICY_ERROR_CANNOT_USE_RESTRICTED_PORT:
++-      ephy_web_view_load_error_page (view, uri, EPHY_WEB_VIEW_ERROR_PAGE_NETWORK_ERROR, error, NULL);
+++      ephy_web_view_load_error_page (view, uri, EPHY_WEB_VIEW_ERROR_PAGE_NETWORK_ERROR, error);
++       return TRUE;
++     case WEBKIT_NETWORK_ERROR_CANCELLED: {
++       if (!view->typed_address) {
++@@ -2393,7 +2391,7 @@ load_failed_with_tls_error_cb (WebKitWebView        *web_view,
++   view->tls_errors = errors;
++   view->tls_error_failing_uri = g_strdup (uri);
++   ephy_web_view_load_error_page (EPHY_WEB_VIEW (web_view), uri,
++-                                 EPHY_WEB_VIEW_ERROR_INVALID_TLS_CERTIFICATE, NULL, NULL);
+++                                 EPHY_WEB_VIEW_ERROR_INVALID_TLS_CERTIFICATE, NULL);
++ 
++   return TRUE;
++ }
++diff --git a/embed/ephy-web-view.h b/embed/ephy-web-view.h
++index ef98b63fa..7f364f0b0 100644
++--- a/embed/ephy-web-view.h
+++++ b/embed/ephy-web-view.h
++@@ -128,8 +128,7 @@ EphyWebViewErrorPage       ephy_web_view_get_error_page           (EphyWebView
++ void                       ephy_web_view_load_error_page          (EphyWebView               *view,
++                                                                    const char                *uri,
++                                                                    EphyWebViewErrorPage       page,
++-                                                                   GError                    *error,
++-                                                                   gpointer                   user_data);
+++                                                                   GError                    *error);
++ void                       ephy_web_view_get_best_web_app_icon    (EphyWebView               *view,
++                                                                    GCancellable              *cancellable,
++                                                                    GAsyncReadyCallback        callback,
++diff --git a/src/ephy-session.c b/src/ephy-session.c
++index 84763d722..de9110c2e 100644
++--- a/src/ephy-session.c
+++++ b/src/ephy-session.c
++@@ -1034,7 +1034,7 @@ confirm_before_recover (EphyWindow *window,
++                                    EPHY_NEW_TAB_APPEND_LAST);
++ 
++   ephy_web_view_load_error_page (ephy_embed_get_web_view (embed), url,
++-                                 EPHY_WEB_VIEW_ERROR_PAGE_CRASH, NULL, NULL);
+++                                 EPHY_WEB_VIEW_ERROR_PAGE_CRASH, NULL);
++ }
++ 
++ typedef struct {
++-- 
++2.43.0
++
+-- 
+2.43.0
+
