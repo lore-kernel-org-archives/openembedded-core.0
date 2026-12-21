@@ -1,997 +1,232 @@
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.44991.1797833850781517263
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.45422.1797836689243402969
  for <openembedded-core@lists.openembedded.org>;
- Sun, 20 Dec 2026 22:17:30 -0800
+ Sun, 20 Dec 2026 23:04:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@qualcomm.com header.s=qcppdkim1 header.b=WPIfrtOG;
- dkim=fail reason="dkim: body hash did not verify" header.i=@oss.qualcomm.com header.s=google header.b=JoWzFu2j;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: zijun.hu@oss.qualcomm.com)
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aeaJ350975
-	for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 05:18:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=2HtG/0Q4I4FFjDam0EKkRV
-	UuC8MM72b3qyQRdfP23OQ=; b=WPIfrtOGN5BYx65uH5N+NHTuCASb93pYq1igMl
-	gp+1/EMwv/lhqoykZMvXoYghL0b/jwnzG3wz/ntwH8eXIueOpxCoCwItP5e8YjEg
-	OCWBW9k/4Ruo7BLBIZfLyAqCkrr25bIt13ZPcMAk53bmETVVKjlnHPQSfQk3EKMO
-	e5TGS83rMR/j4yQbrKck21YC69iMLSm/gzMUyKknGKmV+POEVdOSombPW6nUyq/8
-	4sHh9dQ/P2fvSB1Dj9fwIIr68E5t19tHNJED22pr3VLqPLUO+DqWXoOjc4lDkYlk
-	US7aH4vM3eQDgg5iIdI3yoR6U93TQ6YPxONVx6bwvIYStKQg==
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk79vj8b-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 05:18:44 +0000 (GMT)
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71ac8a00173so221473eaf.2
-        for <openembedded-core@lists.openembedded.org>; Sun, 20 Dec 2026 21:18:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797830323; x=1798435123; darn=lists.openembedded.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2HtG/0Q4I4FFjDam0EKkRVUuC8MM72b3qyQRdfP23OQ=;
-        b=JoWzFu2j3Ish2HR7qWdbAMi3d3XmFc6OnvhmYkmSzZhLUIotrwELo4hv/ynPTj0891
-         zLBaif+6JpVjuMcCGOYqxVRFPyT09jjerzK7YQ+LS+gBTrYt2YK/5m/KSZBMwK7vZ2sO
-         2uQin7R52W/pG26tpEXwPUoEyCasWHKnqPuPBntTol0nR9iZfHztBR0V2HNHnh2ohqig
-         /deP9+F/dxAzaxor6VJkqieFNpZQzZQ7HPXTG3k+pGugJSP2igTjGR5LJLy1Weo1NZr4
-         Jld7rF5iBqCa+78LPtw1K29mn5Z8nyVVCp215zkrXuVXj+lTpIdDmSWHnK8IE49dNXDu
-         JCeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797830323; x=1798435123;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=2HtG/0Q4I4FFjDam0EKkRVUuC8MM72b3qyQRdfP23OQ=;
-        b=IjsY4mSopRH4jDk2uYKXs9P7g/FEaWWCyVZavRWL/tJwDMX//QheexCHxluO4hJ3Ns
-         E7AnqLJcumXkDHPFVcnBZ5gkUE2GXJxmzlwIeais6KxlD058fvNx8ZONVRpTd+pqe8QS
-         rc2Q9sMPoPMDVhKS/0j/VOZx/XL8dXd8VYTJsHPoc0WFsWc3d2YwBWWLj5y76aXJ0NID
-         dvlkX2KeeZhPB0F+SWebTZOJVAEbmkuZHMdskahEmAr303mgu4v8cTlJogKzW2g5c0C/
-         gqkUdN9EnCesSeepywp66+MKFBzOP1LzO0GZgNtU4P1pwcp1spsuSdNZ/Wr5lF7MfvH1
-         yzUQ==
-X-Gm-Message-State: AB4q+uFjjU5qcfbltRoSYSWkcWEAztt8i1pYIGHDHXjLv2JSV/VOmrRk
-	LbjS8L2Io41OuGPPcmr8yyn2P4ujdj9bHSGm9P2Jf4drdxfNXltxxFeVrWedf++fwzAy3+W+Y4S
-	3vkDs0wL6MN/uNXMnk2jh5KaKr+Jbs6XrZz6fR14S9aU4xM+obRksHnJxclxVglyGcMN2XOCjnH
-	Rz8qsZYyA=
-X-Gm-Gg: AZFdTZd8nhr0UDJZvcydIOBjABgyYs7VaZrrbo2BoQN2mtI035u/vOB29NAbTOeXYZH
-	oDgyXchZzh+YCeyyFhBHR01lPN4CGYI3Ftd5tmNqV3RaoqLmBhjKZ9TGKKU6k63IPpPpgfGdVRE
-	/sMrU6Ftn1c356YTorlKV7l55K3W7sy2ckiVdWlxYEAzmi8E+zxoMMCyFeRmMrSRLmMWkx0hswe
-	EMNy2Ar4OlogFhWY27c1iA+JU+esJ2Ld8gdA2tjaLgcXPw8FLFRwggJcKD6L7PQi9gs5kuAx30X
-	ccMNJ/DbWJ7o/xcJzplZQBRjli3I5yPC34XziDp56Degl3p8NlWNWFBzMt1i6AMDMISQCBYQAYk
-	ZUME+50mlwFHtIz9OUFO4vBXo1hnbl37jYDLhhE0BeLNAiW2GBSy38fx4l5jww6rgmXkJO2bwPq
-	uFadY+imdOAobLYvjLDk8g6Hhe58eV0g==
-X-Received: by 2002:a05:6830:a144:20b0:866:66dc:5dfb with SMTP id 46e09a7af769-86666dc658cmr2355030a34.1.1797830322984;
-        Sun, 20 Dec 2026 21:18:42 -0800 (PST)
-X-Received: by 2002:a05:6830:a144:20b0:866:66dc:5dfb with SMTP id 46e09a7af769-86666dc658cmr2354988a34.1.1797830322185;
-        Sun, 20 Dec 2026 21:18:42 -0800 (PST)
-Received: from hu-zijuhu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8666655dc92sm2795914a34.18.2026.12.20.21.18.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:18:41 -0800 (PST)
-From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Date: Sun, 20 Dec 2026 21:18:30 -0800
-Subject: [PATCH] bluez5: backport test-runner support for testing BT in KVM
- on arm64 host
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-bluez5-test-runner-v1-1-6549a5785c0c@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAKW2KGsC/yXMQQrCMBBG4auUWTuQhBrQq4iLNv3VEYkykxSx9
- O6NuvwW7y1kUIHRsVtIMYvJMzf4XUfpNuQrWKZmCi5EH4Lj8VHx2XOBFdaaM5Sn3rnofYqHNFA
- LX4qLvH/T0/lvq+MdqXxPtK4beZev6nYAAAA=
-X-Change-ID: 20261220-bluez5-test-runner-d400611c69ca
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=GI+LG9tm;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=6815b9f39f=hemanth.kumarmd@windriver.com)
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4vkP21631439
+	for <openembedded-core@lists.openembedded.org>; Sun, 20 Dec 2026 23:04:48 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=PPS06212021; bh=nDr4C0oZUyk3Bc/1F3iR
+	Xx+TofoZpBV4VE2LxRecVvA=; b=GI+LG9tmgemDlPfPnbR+HiSrJSylaR59Uw35
+	a6VzjUzbQmxoxuv+0PJft/y2PN6hryKGqhmSa8iG9T2BgwmzRMAk+3ZPocB3zAE4
+	IAUUXfhjTtpmOSbWO/E/DP2lv0ZRWMSIXyboeoi6KFdlEP+IYSM3XbSbpAFpgndZ
+	FAwq+BtMhIKPTfN8pfMkZd+i9nLbd72SCg5WfcNYU1Hg6trWUIpIQrkqtk46GZs6
+	UI55j1awUcPtGjRGDj+6KBkiABNp8sd+CLMHVR7dwDEqAZbMFTsLfk1EGHwu2Ht6
+	gh5o2nmMiq70FZ7B33liVvOytWk+sB9EevsZHAmCkysKNaMklQ==
+Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11023091.outbound.protection.outlook.com [40.107.201.91])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jnp359e75-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Sun, 20 Dec 2026 23:04:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=A4Wh6laIQr+A1mrAqr0O6Y2MIjzYzhs7NApfQA5o9aXXvTNMoLD7YPaMGi6m2y3U6uLXEoOdekzFXLHhgERkDGcx0wyg8++1bfdBwGg18cVOx4wClJ1TbL7/PyKiAyGzJqD7mmELfoDrB9WuD83kVMGDs1DqjqpuznWC28VcQ5gjvzSkJPmjukn492RdIJji635pkbHKF1oQ8BZjN299KiWdqZYP7Sh03XkGwj8LMEaGZvegoZjxhdoPzJvrjz67ROTJHBjUeR+YlZbQFuEwK/fLTJ2yJ0lJ73ynVZuJ80UcR0kVhaWnZMtAjkutz/OoDhCAWBhTR1ckIXvpeFgCVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=nDr4C0oZUyk3Bc/1F3iRXx+TofoZpBV4VE2LxRecVvA=;
+ b=sP7Fl/VUhGZ0pdabSfO5Sg/bBE81nxDGlTICIh9uWaQD4dXk2esto8IgdFepLdnjA/Wu5m6pHqSYSIx93WgvLeKcO65k4NjMZAQiPGiBnO6LZSqutlcyp2tGYWnz4K66SKIM/2z8uCRYjUvAmVaLkTozBtafALynu2yGbUHchRMnPlz5BEKZXthg6XsvCcqRYhDlzHJU5+9Fwag4fq6cek0zmpu5ZyATNYrBLZs7AAczNPUt3VIVjAAu5cU5JVOtEJmmvNFN8LvntuwvYqbNrDpH7JAdWOElXSPeUoTTE2mkAKDJFgwNDQS7kcfBMKpcCajfcCMLca+bkzVIFk1Tzg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from DM6PR11MB4564.namprd11.prod.outlook.com (2603:10b6:5:2a0::7) by
+ DS0PPF28CD1E1EE.namprd11.prod.outlook.com (2603:10b6:f:fc02::506) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
+ 2026 07:04:44 +0000
+Received: from DM6PR11MB4564.namprd11.prod.outlook.com
+ ([fe80::21dd:5cab:fc47:1dfe]) by DM6PR11MB4564.namprd11.prod.outlook.com
+ ([fe80::21dd:5cab:fc47:1dfe%5]) with mapi id 15.21.0709.014; Mon, 21 Dec 2026
+ 07:04:44 +0000
+From: Hemanth.KumarMD@windriver.com
 To: openembedded-core@lists.openembedded.org
-Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNCBTYWx0ZWRfX8X+bFdndo7RM
- uMqGfRk68+AAC0JCIeCIi6QJ+obiZwFBpGeqZ+US0xn7PFEei9tsmydGFw5gYIgzaPZzCTdQIdo
- Js1ozBJ+4aLTMxIZnAc2ACD7rq0B16w=
-X-Proofpoint-GUID: vERfki5UEvLMXFNdjomshtn_3LZslpGb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNCBTYWx0ZWRfX2BnUHctwwLue
- 9TFnletG6A4RqsXe5fxWr/yiQOALu2ls+CkOgosdWYAPiZWvhr2F6/FGpNdVDdn4AXrcw7jF+JD
- fNnxT0VO6kU9zRFZGhYP8gV9SIaKsGTG7udJPcmQtNEKsaYfsVBI0VeTikU/5OrRX9WhPSNaYG1
- KX2300retRy1fGghwKIMq3JlTkPEhn1rqLkc4+HfDmCC69Djjb6TpLF/2gSGn62Rk1q+v4NYALi
- qQtPEdrG3ja5H5O3RaWbmaaA5y3J+MjwGFHsE1HaRc/wxTQ/AQGxsKJsLwBmv/IsE2YtkgOD9y0
- zvi4hleJpfdWSnBOVgA/cy0er0WYR8bste/TuQLLN/BCvUtb5mZQLkRVYetf9Xhs8GpY1Cb1cRE
- PXp2iRsP386LiAn9H/+inrJCqc5XWlP3bgBvGjCsEeLjl0vSR5Ba3J/HeK1MG8tmweIpJDyYFXY
- b5DPflVvac/Gyq+Ep/g==
-X-Authority-Analysis: v=2.4 cv=ULJIjyfy c=1 sm=1 tr=0 ts=6b28b6b4 cx=c_pps
- a=V4L7fE8DliODT/OoDI2WOg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=9vOCcN6cuBZZ316KTKkA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=WZGXeFmKUf7gPmL3hEjn:22
-X-Proofpoint-ORIG-GUID: vERfki5UEvLMXFNdjomshtn_3LZslpGb
+Subject: [PATCH] glibc: Drop tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch
+Date: Sun, 20 Dec 2026 23:04:30 -0800
+Message-ID: <20261221070430.803687-1-Hemanth.KumarMD@windriver.com>
+X-Mailer: git-send-email 2.49.0
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BYAPR01CA0042.prod.exchangelabs.com (2603:10b6:a03:94::16)
+ To DM6PR11MB4564.namprd11.prod.outlook.com (2603:10b6:5:2a0::7)
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM6PR11MB4564:EE_|DS0PPF28CD1E1EE:EE_
+X-MS-Office365-Filtering-Correlation-Id: a9073c78-6990-4780-338a-08df5f30b0f7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|52116014|23010399003|1800799024|366016|11063799006|56012099006|38350700014|260925021911599003|18002099003|260925022911599003|260925021311599003|10067099003|261021123027099003|261022075727099003|261022113327099003|261022105027099003|261021121427099003|261009223027099003|261028144727099003|261026140227099003|261026121527099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: 6HoI7V61cXga7Cw4YSeL63jICB70r568ZslSVL8g0bNuXAKwy16thDuOZdHH4wu6BZ/i2mWhJnIN652FEPHubMiWOanFApNCFThJvkscGx0NtOkCYNSWSZ3ao/xAZexYLtYBDP2p1vPeUWYRMZwkKiUGsWP1BS1u5fM5O35JMZGSACVDf86ghr8IpdLT19DdDQdUxtfhafO2A9hZ6yMpj85NGAgcGU8L7L+812SgAfuFdW706691BSZjfFopFV8qxlR04z9KXbI04KowPO3aFc7OJFQrCkwzR/k1JZPAnFrTIkqHyWX8gPo90L5tfreLo6DRHnhU7OhYMJAnoPm3X+ZTaPWgo5uurtSKio75Z76VLmyRFGsar1QhQTZdI3I2WKLUB7B44I4txLQjC7ZfYiRuo47Mm3VAsFJHpCFQ9lj886hmweOS1sZMF4TkX32uGfkYHlzjYjQ64SpW8wiHG+CHgfFcR3vn7YAG/bmucHczGgp3EVeKTQUCBJIaIiPgA6C8ogO/42JxWJRRy28vaoHsiOqVXbvRQqa0w43NGT1vyABZKGqk6iD0kOFDCpjRZNj/QbAK8M1rPf/D/eGhBQizJjxWA12LddJuMU3WLYLaJIj3XZwUN4SpuhaU3dGnkADKithBvIrhHToZRI1by6u7xUrF2LIPg/VilvSH2Ro=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR11MB4564.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(23010399003)(1800799024)(366016)(11063799006)(56012099006)(38350700014)(260925021911599003)(18002099003)(260925022911599003)(260925021311599003)(10067099003)(261021123027099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261009223027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?u/0Hrq0b5Nflc4Pzmecj/LEqVEu2OU8ANYf7RVx30Y7Lqccf0FDyQjJvZAvm?=
+ =?us-ascii?Q?8UA9zYABTSxbpHFGGzSuJfDKgGj2sFtgdAOP+jMLRL0Pk1WMnIy4qn/eDz5N?=
+ =?us-ascii?Q?MQy6oVrH7V2kXjOkWyLIqJtH1ot3xYxXLb2rQ3GzTkkXoqR8hHS2L/MANeDF?=
+ =?us-ascii?Q?zE9Py8hG1P4yfn4GLnxNJwqq+Jd9hlNaFOt1tdHju8/EEDz52GJp9fgES1p/?=
+ =?us-ascii?Q?3q2V5m+vEYXiJ/OBXIB7Y1nup8I1wlQXRXWHyWk+rmtOouhnDuikZ5O9WiD1?=
+ =?us-ascii?Q?FB37yH97OP2G0L4KM3TYiwA4SEXwMm6tZxEHnaiL7Xs5hGRueRapG1cfG2dR?=
+ =?us-ascii?Q?UP+2+1LtOOG4tQ341jt9dsl2XeCQNKbBZBODUUT9SgVp4Fv4gvtYng2Brgm1?=
+ =?us-ascii?Q?WfjZkU0aG6nttsaFtrXID6vg3OEpeyHQREnRZKlXHGnSL9dwrpy0BqhIYEm9?=
+ =?us-ascii?Q?QXVaHic0ZmX4C3YdfZTktCTV/xZkmvb3YypG6GkCTXfTIAAmfD066E+5tyRg?=
+ =?us-ascii?Q?vcWMh9V5yZmf4rLKpo0D54hTqjCR/5LUO8D4kAdcBOSyUdxEyhaRn/ThJYH5?=
+ =?us-ascii?Q?wabBocI0e/WaRM5FxIEMQi1aM/9pJgoPTrwkHO2w8LbIOdyrNrm26+TOwj7l?=
+ =?us-ascii?Q?SwVKOt3sNWW3vlR5uBcgON3UBjMEaZgfccLBBaLk+t31FEbB/UCXjiJipQWx?=
+ =?us-ascii?Q?aP+yYEWIehobDl5NcBkvPd0YgVpd0ckJKxiMatWSOlu8Z3Ch9oZokwMk09zp?=
+ =?us-ascii?Q?oTSm+lrbv0ok5cJxS2xiAu9vb3tgvkSClEhD3Ss3PiGvNU0VzC7iWmSBzyIz?=
+ =?us-ascii?Q?F3RJnu2srKxHv0MU+1XA/QXifu01OtSKXvCmOu2Lgxc5q4JmDTMjY2WvDRgA?=
+ =?us-ascii?Q?2clWi0TInzSuxy73UbT0dWL2uUglk/EqCRHWATMGNERNtiJBVi4/ui/t7OLm?=
+ =?us-ascii?Q?34SGPuCdB2VNf94Pttfi7edzxngiVUZOnQbL1NNpNBtQ5ed4Qi7irWIkwPKk?=
+ =?us-ascii?Q?sjLX2C5tfmLfZWWch2HKxmUAEclgBn4qG68Jb5zlrovcichuxGbGYcLg1FdX?=
+ =?us-ascii?Q?Nn27FOa9q+52P6BW9mH/nVKtUFltEPmSwpj4Bzr5zeOR7GNN90h+FWeHEnss?=
+ =?us-ascii?Q?ZRPNEJG3UqUU5tjZ9TEibbrAZGmK4Sks947mSLDATrfcxRQr1V/Oc78tfBKO?=
+ =?us-ascii?Q?PiZKT6lPt6h7tPB4eTVfNs3g9D0d1jZWdlqwNaC+MhjiuuTs9g3m2jIkMaPg?=
+ =?us-ascii?Q?G2W6m9totAVgMTV7hb0pT+T4Pz8oxCDNKORwZ/h8Ex8eyXkueQZ1XTD0cdwC?=
+ =?us-ascii?Q?5k4ajdNWrA9jhrPYJQPiojJ2J+2pjM2l1+hJVYDQYkIDKlef+OTE8ZLWQG9N?=
+ =?us-ascii?Q?VYPPn21Z64on5yxTM4bMKGp6vyHyjom6c2d03UE8TSJjYMO1JatabDEC7XsH?=
+ =?us-ascii?Q?qGMvHfmm1Xn4aF4uowfMykOXSBGwvoiN2dl7MD8OhLlN9puPQ1k02Ad7jZT1?=
+ =?us-ascii?Q?RjmA/pWlgCZdwHrHPxoj/b9ZM8/jntH7khmUbLwxwBPnPD8zczQHg1xVIkDE?=
+ =?us-ascii?Q?bs5gpnBtY1DENvXAKWSR/d5Cc8I1Kd8RSfHdl2/h2BVHzM46RnkEd5HXdSHI?=
+ =?us-ascii?Q?QICEtxve2s4xQjRGtJkVroDrkbnjRsZi0fQnTcXjCqfgJT2PYR3o18opNgGC?=
+ =?us-ascii?Q?kTb395+ALlE6jjogh3WZLQNcbuXm272t554rHAGUZ/7Vj8gjK3/keLJChc2M?=
+ =?us-ascii?Q?G0Pzim/g9okKR6NFcrq/8pcttI5Fkgw=3D?=
+X-Exchange-RoutingPolicyChecked: bGKggtFrZOQwXL2KzdNIGTXCjmheZ8F3ERKwhWQ3v8pS/XBrlzlW90LMDah5DJISgtYsOrsPobgdVOD6ED6stthulg+ygUVOYwpaJWwv5pU9fKRVmkTzRWUIWnY+/LW6QT1uT2/bqnDJyxLpQL6KtEjvZhSOnKy7jh8eOMYtOUDkzdsLxV0G21KnN9Mtl0rtdionZNP+42L3CWItcXV8jCmbwUF495kuF+L+496HE8h8xcLnJawqiO2QXGDlED8hUgDgycZy91NCv6DzDL2XkVr3iVETNIFqo0goZz83T/Q8O+zvZy1K0+kE0aRo2mzSc61O9bH6rdQKKWwKeLYDuw==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a9073c78-6990-4780-338a-08df5f30b0f7
+X-MS-Exchange-CrossTenant-AuthSource: DM6PR11MB4564.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 07:04:44.3143
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PeVa8NZBMJ63EdU3xxbt7UHIwVWTE0JSDlR3HNu8btD8V538zPtiJuE0S+orHnwpmsNJOJBBQLdCoZWektRnonGi+1xln4bo3LLD6I+hePo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PPF28CD1E1EE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXzzeQIEb4wc7a
+ KvXDmJMI63d1EeFKg0JmlEIw6wPoubNQGxXXsgbW4q076pr6Ez7hjffgZ/Ci9YCbxc+CCZsEekM
+ O2+3lyMKajdarzvtwIXj37AASacLj4M//svsUYTKTxAJHCfMA+NHMoNeDyCBFTePCDZAGJULWb4
+ oe4P+vkSD6ripgj5vtght0Sr27kPA0W83QmpLPXt5fKGpYR9l3CCYgZ+ZWvdkImFumxSomday5p
+ qhxrMBIvQCB3F0wse4vX5+EQO9CETs1E0S9ovXb0QShW4JQgmmCR2JA3io681nXRqwAfWvk0GGj
+ N2FVfZeKfK4aUekcaHfmsqwP6aTSg2hsaTCQbpmsONChPRle+cxXNvdGuVHwv/xqmkZ2tpMUHwn
+ ykUDB0KXlBw+Vj/532xjap08Gr8vpZpfxbc9e0le0Z4QjvHlx6OSN/M2mHKMDZRdS36GMe8g8ks
+ y/EJZMR13QkREF7NOfw==
+X-Proofpoint-GUID: PbkwUozoKNzWfJGfkTZcOvtCq6-o0-g2
+X-Authority-Analysis: v=2.4 cv=QO/91QLL c=1 sm=1 tr=0 ts=6b28cf90 cx=c_pps
+ a=yYYKAKAKl8D9GxIYT1WzoA==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22 a=iGHA9ds3AAAA:8
+ a=t7CeM3EgAAAA:8 a=pGLkceISAAAA:8 a=OnZJN1PyYm_BsUr4vDcA:9
+ a=nM-MV4yxpKKO9kiQg6Ot:22 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-ORIG-GUID: PbkwUozoKNzWfJGfkTZcOvtCq6-o0-g2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX9EXtcjQjTJIA
+ 5FckGutNPx/iGDECHo3zQ2Ajhbky1g6Qc6O0t8GFCZ4B+Ykw/fAJtRbLRIQ1GMmRM+wcmVbSwpA
+ VVdoN1HEdqst+2hKF/cTQ2KbL7zK6cx5q+TF++xItLUAJ91IarVo
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 suspectscore=0
- malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 clxscore=1011
+ clxscore=1015 suspectscore=0 lowpriorityscore=0 spamscore=0 adultscore=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 phishscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210014
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by mx0a-0031df01.pphosted.com id 6BL4aeaJ350975
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 06:17:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253444
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 07:04:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253445
+Content-Type: text/plain; charset="utf-8"
 
-To test BT in KVM on arm64 host with a clearer console:
+From: Hemanth Kumar M D <Hemanth.KumarMD@windriver.com>
 
-  btproxy -u
-  test-runner -u -d/dev/null -k /path/to/Image -- /usr/bin/bluetoothctl
+This patch skipped tst-scm_rights and tst-scm_rights-time64, which left
+stale qemu processes behind after glibc oe-selftest on some 32-bit
+architectures on older AB workers.
 
-backport the following changes from the BlueZ repository:
+Drop it to re-enable the tests. Local glibc oe-selftest runs with limited
+threads and CPU load to mimic a stressed AB worker left no stale qemu
+processes. AB test runs also showed no stale qemu processes.
 
-commit 8615375f6eed ("tools/test-runner: Add arm64 support with QEMU")
-commit 6cb0ee8817aa ("tools/test-runner: Add optional log path to -d for =
-QEMU")
+[YOCTO #15423]
 
-Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+Signed-off-by: Hemanth Kumar M D <Hemanth.KumarMD@windriver.com>
 ---
- meta/recipes-connectivity/bluez5/bluez5.inc        |   2 +
- ...s-test-runner-Add-arm64-support-with-QEMU.patch | 293 +++++++++++++
- ...unner-Add-optional-log-path-to-d-for-QEMU.patch | 465 +++++++++++++++=
-++++++
- 3 files changed, 760 insertions(+)
+ ...u-tests-that-can-hang-in-oe-selftest.patch | 54 -------------------
+ meta/recipes-core/glibc/glibc_2.44.bb         |  1 -
+ 2 files changed, 55 deletions(-)
+ delete mode 100644 meta/recipes-core/glibc/glibc/0021-tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch
 
-diff --git a/meta/recipes-connectivity/bluez5/bluez5.inc b/meta/recipes-c=
-onnectivity/bluez5/bluez5.inc
-index e5c4bb12537d..627a5408187d 100644
---- a/meta/recipes-connectivity/bluez5/bluez5.inc
-+++ b/meta/recipes-connectivity/bluez5/bluez5.inc
-@@ -59,16 +59,18 @@ PACKAGECONFIG[mesh] =3D "--enable-mesh --enable-exter=
-nal-ell,--disable-mesh, json-
- PACKAGECONFIG[btpclient] =3D "--enable-btpclient --enable-external-ell,-=
--disable-btpclient, ell"
- PACKAGECONFIG[udev] =3D "--enable-udev,--disable-udev,udev"
- PACKAGECONFIG[manpages] =3D "--enable-manpages,--disable-manpages,python=
-3-docutils-native"
-=20
- SRC_URI =3D "${KERNELORG_MIRROR}/linux/bluetooth/bluez-${PV}.tar.xz \
-            file://init \
-            file://run-ptest \
-            file://0001-avdtp-Fix-use-after-free-in-connection_lost.patch=
- \
-+           file://0001-tools-test-runner-Add-arm64-support-with-QEMU.pat=
-ch \
-+           file://0002-tools-test-runner-Add-optional-log-path-to-d-for-=
-QEMU.patch \
-            "
- S =3D "${UNPACKDIR}/bluez-${PV}"
-=20
- CVE_PRODUCT =3D "bluez"
-=20
- inherit autotools pkgconfig systemd update-rc.d ptest gobject-introspect=
-ion-data
-=20
- EXTRA_OECONF =3D "\
-diff --git a/meta/recipes-connectivity/bluez5/bluez5/0001-tools-test-runn=
-er-Add-arm64-support-with-QEMU.patch b/meta/recipes-connectivity/bluez5/b=
-luez5/0001-tools-test-runner-Add-arm64-support-with-QEMU.patch
-new file mode 100644
-index 000000000000..883be67e4791
---- /dev/null
-+++ b/meta/recipes-connectivity/bluez5/bluez5/0001-tools-test-runner-Add-=
-arm64-support-with-QEMU.patch
-@@ -0,0 +1,293 @@
-+From 8615375f6eede93db308bd530dcae3ca1093d693 Mon Sep 17 00:00:00 2001
-+From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-+Date: Thu, 3 Dec 2026 04:09:43 -0800
-+Subject: [PATCH] tools/test-runner: Add arm64 support with QEMU
-+
-+Add arm64 support by:
-+- Using qemu-system-aarch64 with the virt machine to boot an arm64
-+  guest kernel
-+- Passing -cpu max or host, as the default virt CPU is 32-bit
-+- Using earlycon and leaving out the x86-only options
-+- Warning when /dev/kvm is not accessible, as QEMU then falls back
-+  to TCG
-+- Documenting that test-runner must be built for an architecture
-+  compatible with both the host and the guest kernel
-+
-+Assisted-by: Claude:claude-opus-5-5
-+
-+Upstream-Status: Backport [https://git.kernel.org/pub/scm/bluetooth/blue=
-z.git/commit/?id=3D8615375f6eede93db308bd530dcae3ca1093d693]
-+Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-+---
-+ doc/test-runner.rst | 18 ++++++++++-------
-+ tools/test-runner.c | 49 ++++++++++++++++++++++++++++++++++++++-------
-+ 2 files changed, 53 insertions(+), 14 deletions(-)
-+
-+diff --git a/doc/test-runner.rst b/doc/test-runner.rst
-+index b5876e4f5108..35dee021d8a0 100644
-+--- a/doc/test-runner.rst
-++++ b/doc/test-runner.rst
-+@@ -21,34 +21,38 @@ OPTIONS
-+ :-m/--monitor: Start btmon
-+ :-l/--emulator[=3Dnum]: Start btvirt
-+ :-A/-audio[=3Dpath]: Start audio server
-+ :-u/--unix[=3Dpath]: Provide serial device
-+ :-U/--usb=3D<qemu_args>: Provide USB device
-+ :-P/--pcie=3D<qemu_args>: Provide PCIe device
-+ :-q/--qemu=3D<path>: QEMU binary
-+ :-H/--qemu-host-cpu: Use host CPU (requires KVM support)
-+-:-k/--kernel=3D<image>: Kernel image (bzImage) or User Mode Linux binar=
-y
-++:-k/--kernel=3D<image>: Kernel image or source tree path:
-++
-++    | x86: bzImage or User Mode Linux binary
-++    | arm64: Image, Image.gz, vmlinuz.efi, uImage
-+ :-F/--virtiofs[=3D<path>]: Path to virtiofsd, or no to disable virtio-f=
-s
-+ :-T/--time-travel: Run a User Mode Linux kernel on simulated time, with
-+     btvirt as time travel calendar (default if the kernel supports it)
-+ :-R/--real-time: Run a User Mode Linux kernel on real time
-+ :-o/--option=3D<opt>: Additional argument passed to QEMU, or kernel
-+     parameter with User Mode Linux
-+ :-h/--help: Show help options
-+=20
-+ ARCHITECTURE
-+ =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-+=20
-+-**test-runner(1)** is both the launcher and the guest ``init``.  When r=
-un
-+-normally it builds a QEMU command line and starts QEMU, replacing itsel=
-f
-+-with it unless it has to stay around to clean up after a ``virtiofsd`` =
-or
-+-a passed-through PCIe device.  The same binary is re-executed inside th=
-e
-+-guest as PID 1, where it sets up the sandbox and runs the requested
-+-command::
-++**test-runner(1)** is both the launcher and the guest ``init``, so it m=
-ust
-++be built for an architecture compatible with both the host and the gues=
-t
-++kernel, and fails otherwise.  When run normally it builds a QEMU comman=
-d
-++line and starts QEMU, replacing itself with it unless it has to stay
-++around to clean up after a ``virtiofsd`` or a passed-through PCIe devic=
-e.
-++The same binary is re-executed inside the guest as PID 1, where it sets
-++up the sandbox and runs the requested command::
-+=20
-+     =E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=90
-+     =E2=94=82 test-runner (launcher)                                 =E2=
-=94=82
-+     =E2=94=82   =E2=94=9C virtiofsd (optional)  =E2=86=90=E2=94=80=E2=94=
-=80=E2=94=80 vhost-user =E2=94=80=E2=94=80=E2=94=80=E2=94=90         =E2=94=
-=82
-+     =E2=94=82   =E2=94=94 qemu                                     =E2=94=
-=82         =E2=94=82
-+     =E2=94=82      =E2=94=8C=E2=94=80=E2=94=80=E2=94=80=E2=94=80 guest =
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=
-=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=80=
-=E2=94=80=E2=94=80=E2=94=80=E2=94=80=E2=94=B4=E2=94=80=E2=94=80=E2=94=80=E2=
-=94=80=E2=94=80=E2=94=90  =E2=94=82
-+     =E2=94=82      =E2=94=82 kernel (bzImage), init=3Dtest-runner      =
-     =E2=94=82  =E2=94=82
-+     =E2=94=82      =E2=94=82   =E2=94=9C prepare_sandbox()             =
-           =E2=94=82  =E2=94=82
-+diff --git a/tools/test-runner.c b/tools/test-runner.c
-+index fcf9621c3505..3c3c21269984 100644
-+--- a/tools/test-runner.c
-++++ b/tools/test-runner.c
-+@@ -128,20 +128,25 @@ static void strv_cleanup(struct strv *s)
-+=20
-+ 	for (i =3D 0; i < s->i; ++i)
-+ 		free(s->strv[i]);
-+=20
-+ 	memset(s, 0, sizeof(*s));
-+ }
-+=20
-+ static const char *qemu_table[] =3D {
-++#if defined(__aarch64__)
-++	"qemu-system-aarch64",
-++	"/usr/bin/qemu-system-aarch64",
-++#else
-+ 	"qemu-system-x86_64",
-+ 	"qemu-system-i386",
-+ 	"/usr/bin/qemu-system-x86_64",
-+ 	"/usr/bin/qemu-system-i386",
-++#endif
-+ 	NULL
-+ };
-+=20
-+ static const char *find_qemu(void)
-+ {
-+ 	int i;
-+=20
-+ 	for (i =3D 0; qemu_table[i]; i++) {
-+@@ -150,21 +155,26 @@ static const char *find_qemu(void)
-+ 		if (!stat(qemu_table[i], &st))
-+ 			return qemu_table[i];
-+ 	}
-+=20
-+ 	return NULL;
-+ }
-+=20
-+ static const char *kernel_table[] =3D {
-++#if defined(__aarch64__)
-++	"Image",
-++	"arch/arm64/boot/Image",
-++#else
-+ 	"bzImage",
-+ 	"arch/x86/boot/bzImage",
-+ 	"vmlinux",
-+ 	"arch/x86/boot/vmlinux",
-+ 	"linux",
-++#endif
-+ 	NULL
-+ };
-+=20
-+ /* A User Mode Linux kernel is an executable with the .uml.setup.init
-+  * section, through which it registers its command line options.
-+  */
-+ static bool is_uml_kernel(const char *path)
-+ {
-+@@ -420,16 +430,19 @@ static char *const qemu_envp[] =3D {
-+=20
-+ static void check_virtualization(void)
-+ {
-+ #ifdef HAVE_GET_CPUID
-+ 	unsigned int eax, ebx, ecx, edx;
-+=20
-+ 	if (__get_cpuid(1, &eax, &ebx, &ecx, &edx) && (ecx & (1 << 5)))
-+ 		printf("Found support for Virtual Machine eXtensions\n");
-++#elif defined(__aarch64__)
-++	if (access("/dev/kvm", R_OK | W_OK) < 0)
-++		fprintf(stderr, "No access to /dev/kvm, falling back to TCG\n");
-+ #endif
-+ }
-+=20
-+ #define PCI_DEVICES_PATH "/sys/bus/pci/devices"
-+=20
-+ static char pcie_bdf[16];
-+ static char pcie_driver[64];
-+=20
-+@@ -894,16 +907,18 @@ static void qemu_signal(int sig)
-+ 	if (qemu_pid > 0)
-+ 		kill(qemu_pid, sig);
-+ }
-+=20
-+ static int start_qemu(void)
-+ {
-+ 	char cwd[PATH_MAX/2], initcmd[PATH_MAX], testargs[PATH_MAX];
-+ 	const char *fscmdline;
-++	const char *earlycon;
-++	const char *noacpi;
-+ 	char cmdline[CMDLINE_MAX];
-+ 	char *argv_strv[EXTRA_OPT_MAX + 64];
-+ 	struct strv _cleanup_(strv_cleanup) argv =3D { argv_strv,
-+ 							ARRAY_SIZE(argv_strv) };
-+ 	struct rootfs _cleanup_(rootfs_cleanup) rootfs =3D {{0}};
-+ 	int i, pos, status =3D 0;
-+ 	pid_t pid;
-+=20
-+@@ -933,54 +948,71 @@ static int start_qemu(void)
-+ 	}
-+=20
-+ 	if (!virtiofsd)
-+ 		fscmdline =3D "rootfstype=3D9p "
-+ 				"rootflags=3Dtrans=3Dvirtio,version=3D9p2000.u";
-+ 	else
-+ 		fscmdline =3D "rootfstype=3Dvirtiofs root=3D/dev/root";
-+=20
-++#if defined(__aarch64__)
-++	earlycon =3D "earlycon";
-++	noacpi =3D "";
-++#else
-++	earlycon =3D "earlyprintk=3Dserial";
-++	/* PCIe passthrough requires ACPI and APIC for device enumeration
-++	 * and MSI interrupts.
-++	 */
-++	noacpi =3D pcie_dev ? "" : "acpi=3Doff pci=3Dnoacpi noapic";
-++#endif
-++
-+ 	snprintf(cmdline, sizeof(cmdline),
-+-				"console=3Dhvc0 earlyprintk=3Dserial "
-++				"console=3Dhvc0 %s "
-+ 				"no_hash_pointers=3D1 %s %s quiet ro init=3D%s "
-+ 				"TESTHOME=3D%s TESTDBUS=3D%u TESTDAEMON=3D%u "
-+ 				"TESTDBUSSESSION=3D%u XDG_RUNTIME_DIR=3D/run/user/0 "
-+ 				"TESTMONITOR=3D%u TESTEMULATOR=3D%u TESTDEVS=3D%d "
-+ 				"TESTAUTO=3D%u TESTAUDIO=3D'%s' TESTARGS=3D\'%s\'",
-++				earlycon,
-+ 				fscmdline,
-+-				/* PCIe passthrough requires ACPI and APIC for
-+-				 * device enumeration and MSI interrupts.
-+-				 */
-+-				pcie_dev ? "" : "acpi=3Doff pci=3Dnoacpi noapic",
-++				noacpi,
-+ 				initcmd, cwd, start_dbus, start_daemon,
-+ 				start_dbus_session,
-+ 				start_monitor, num_emulator, num_devs,
-+ 				run_auto, audio_server ? audio_server : "",
-+ 				testargs);
-+=20
-+ 	/* Make sure qemu_binary is not null */
-+ 	if (!qemu_binary) {
-+ 		fprintf(stderr, "No QEMU binary is set\n");
-+ 		return EXIT_FAILURE;
-+ 	}
-+=20
-+ 	strv_append(&argv, "%s", qemu_binary);
-+ 	strv_concat(&argv, qemu_argv);
-+=20
-++#if defined(__aarch64__)
-++	strv_append(&argv, "-machine");
-++	strv_append(&argv, "virt,gic-version=3Dmax,accel=3Dkvm:tcg");
-++
-++	strv_append(&argv, "-cpu");
-++	strv_append(&argv, qemu_host_cpu ? "host" : "max");
-++#else
-+ 	/* Interrupt remapping is required to pass through a device using
-+ 	 * MSI-X, which in turn needs the split irqchip.
-+ 	 */
-+ 	strv_append(&argv, "-machine");
-+ 	strv_append(&argv, "type=3Dq35,accel=3Dkvm:tcg%s",
-+ 			pcie_dev ? ",kernel-irqchip=3Dsplit" : "");
-+=20
-+ 	if (qemu_host_cpu) {
-+ 		strv_append(&argv, "-cpu");
-+ 		strv_append(&argv, "host");
-+ 	}
-++#endif
-+=20
-+ 	strv_append(&argv, "-kernel");
-+ 	strv_append(&argv, "%s", kernel_image);
-+ 	strv_append(&argv, "-append");
-+ 	strv_append(&argv, "%s", cmdline);
-+=20
-+ 	coverage_setup(&argv, cwd);
-+=20
-+@@ -994,18 +1026,20 @@ static int start_qemu(void)
-+ 	if (usb_dev) {
-+ 		strv_append(&argv, "-device");
-+ 		strv_append(&argv, "qemu-xhci");
-+ 		strv_append(&argv, "-device");
-+ 		strv_append(&argv, "%s", usb_dev);
-+ 	}
-+=20
-+ 	if (pcie_dev) {
-++#if !defined(__aarch64__)
-+ 		strv_append(&argv, "-device");
-+ 		strv_append(&argv, "intel-iommu,intremap=3Don");
-++#endif
-+ 		strv_append(&argv, "-device");
-+ 		strv_append(&argv, "%s", pcie_dev);
-+ 	}
-+=20
-+ 	if (!rootfs_setup(&rootfs, &argv))
-+ 		return EXIT_FAILURE;
-+=20
-+ 	for (i =3D 0; i < num_extra_opts; ++i)
-+@@ -2195,18 +2229,19 @@ static void usage(void)
-+ 		"\t-m, --monitor          Start btmon\n"
-+ 		"\t-l, --emulator[=3Dnum]   Start btvirt\n"
-+ 		"\t-A, --audio[=3Dpath]     Start audio server\n"
-+ 		"\t-u, --unix[=3Dpath]      Provide serial device\n"
-+ 		"\t-U, --usb <qemu_args>  Provide USB device\n"
-+ 		"\t-P, --pcie <qemu_args> Provide PCIe device\n"
-+ 		"\t-q, --qemu <path>      QEMU binary\n"
-+ 		"\t-H, --qemu-host-cpu    Use host CPU (requires KVM support)\n"
-+-		"\t-k, --kernel <image>   Kernel bzImage, User Mode Linux\n"
-+-		"\t                       binary or source tree path\n"
-++		"\t-k, --kernel <image>   Kernel image or source tree path,\n"
-++		"\t                       x86: bzImage or User Mode Linux\n"
-++		"\t                       arm64: Image, Image.gz, vmlinuz.efi, uImage=
-\n"
-+ 		"\t-F, --virtiofs[=3D<path>]  Virtiofsd path or 'no'\n"
-+ 		"\t-T, --time-travel      Run User Mode Linux on simulated\n"
-+ 		"\t                       time, with btvirt as calendar\n"
-+ 		"\t                       (default if supported)\n"
-+ 		"\t-R, --real-time        Run User Mode Linux on real time\n"
-+ 		"\t-o, --option <opt>     Additional argument passed to QEMU,\n"
-+ 		"\t                       or kernel parameter with User\n"
-+ 		"\t                       Mode Linux\n"
-+--=20
-+2.34.1
-+
-diff --git a/meta/recipes-connectivity/bluez5/bluez5/0002-tools-test-runn=
-er-Add-optional-log-path-to-d-for-QEMU.patch b/meta/recipes-connectivity/=
-bluez5/bluez5/0002-tools-test-runner-Add-optional-log-path-to-d-for-QEMU.=
-patch
-new file mode 100644
-index 000000000000..14b627fa677e
---- /dev/null
-+++ b/meta/recipes-connectivity/bluez5/bluez5/0002-tools-test-runner-Add-=
-optional-log-path-to-d-for-QEMU.patch
-@@ -0,0 +1,465 @@
-+From 6cb0ee8817aa643c4d8b3798f4e72b45286c5b4d Mon Sep 17 00:00:00 2001
-+From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-+Date: Thu, 17 Dec 2026 18:43:17 -0800
-+Subject: [PATCH] tools/test-runner: Add optional log path to -d for QEMU
-+
-+Issue:
-+When running:
-+
-+  tools/test-runner -u -d -k /path/to/bzImage -- client/bluetoothctl
-+
-+bluetoothd debug level logs flood the console and bury the
-+bluetoothctl output the user is interested in. For example, this
-+causes difficulty finding a specific device in the scan results.
-+
-+Why:
-+test-runner always starts bluetoothd with "--nodetach -d": -d
-+enables bluetoothd's debug level logs, and --nodetach sends them to
-+stderr on the console, where they mix with the bluetoothctl output.
-+
-+Fix by:
-+Make test-runner's -d take an optional log path, -d[log_path]. If
-+given, redirect bluetoothd's stdout and stderr to the host file
-+through a virtio-serial port.
-+
-+Plain -d keeps the current behavior. With QEMU, use -d<log_path> to
-+redirect the logs to a host file or -d/dev/null to discard them:
-+
-+  tools/test-runner -u -d/tmp/vm_btd.log -k /path/to/bzImage \
-+      -- client/bluetoothctl
-+
-+Advantages:
-+- Keeps the full bluetoothd logs for later analysis
-+
-+Assisted-by: Codex:gpt-5
-+
-+Upstream-Status: Backport [https://git.kernel.org/pub/scm/bluetooth/blue=
-z.git/commit/?id=3D6cb0ee8817aa643c4d8b3798f4e72b45286c5b4d]
-+Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-+---
-+ doc/test-runner.rst |  17 ++++++-
-+ tools/test-runner.c | 116 +++++++++++++++++++++++++++++++++++++++++---
-+ 2 files changed, 125 insertions(+), 8 deletions(-)
-+
-+diff --git a/doc/test-runner.rst b/doc/test-runner.rst
-+index 7ffcff72a2a5..4a6782dd5964 100644
-+--- a/doc/test-runner.rst
-++++ b/doc/test-runner.rst
-+@@ -12,17 +12,18 @@ it launches a virtual machine using qemu(1) with the=
- host filesystem mounted
-+ read-only inside the guest.
-+=20
-+ OPTIONS
-+ =3D=3D=3D=3D=3D=3D=3D
-+=20
-+ :-a:--auto: Find tests and run them
-+ :-b/--dbus: Start D-Bus system daemon
-+ :-s/--dbus-session: Start D-Bus session daemon
-+-:-d/--daemon: Start bluetoothd
-++:-d/--daemon[=3Dlog_path]: Start bluetoothd, optionally save its logs
-++    to a host file with QEMU
-+ :-m/--monitor: Start btmon
-+ :-l/--emulator[=3Dnum]: Start btvirt
-+ :-A/-audio[=3Dpath]: Start audio server
-+ :-u/--unix[=3Dpath]: Provide serial device
-+ :-U/--usb=3D<qemu_args>: Provide USB device
-+ :-P/--pcie=3D<qemu_args>: Provide PCIe device
-+ :-q/--qemu=3D<path>: QEMU binary
-+ :-H/--qemu-host-cpu: Use host CPU (requires KVM support)
-+@@ -150,17 +151,17 @@ When ``-k`` is a User Mode Linux (UML) binary, rec=
-ognized by its
-+ with the host filesystem mounted as root through hostfs, and powers it =
-off
-+ at the end since rebooting UML starts it again. The kernel needs
-+ ``CONFIG_HOSTFS``, and ``CONFIG_VIRTIO_UML`` for virtio devices.
-+=20
-+ ``-o`` then adds kernel parameters, which is how UML attaches devices s=
-erved
-+ from the host, e.g. ``virtio_uml.device=3D<socket>:40`` for a virtio
-+ Bluetooth controller, or joins an external simulated clock with
-+ ``time-travel=3Dext:<socket>``. See `virtio.rst <virtio.rst>`_. ``-u``,
-+-``-U``, ``-P``, ``-q`` and ``-H`` need QEMU.
-++``-U``, ``-P``, ``-q``, ``-H`` and ``-d<log_path>`` need QEMU.
-+=20
-+ If the kernel has ``CONFIG_UML_TIME_TRAVEL_SUPPORT``, test-runner start=
-s
-+ **btvirt(1)** ``--time`` as time travel calendar and runs the guest on =
-its
-+ simulated clock: time only advances when the guest waits, so it skips i=
-dle
-+ time and timeouts take no real time, while the guest sees the same timi=
-ngs
-+ on every run. ``-R`` runs the guest on real time instead, and ``-T`` fa=
-ils if
-+ the kernel has no time travel support. A ``time-travel`` kernel paramet=
-er
-+ given with ``-o``, e.g. to join the calendar of other guests, replaces =
-the
-+@@ -360,16 +361,28 @@ Running bluetoothctl with emulated controller and =
-audio support
-+ Running shell with host controller using btproxy
-+ ------------------------------------------------
-+=20
-+ .. code-block::
-+=20
-+ 	$ tools/btproxy -u [1]
-+ 	$ tools/test-runner -u -d -k /pathto/bzImage -- /bin/bash [2]
-+=20
-++Running bluetoothctl with a clearer console
-++--------------------------------------------
-++
-++To get a clearer bluetoothctl console, use ``-d<log_path>`` to redirect
-++bluetoothd logs to a host file, or ``-d/dev/null`` to discard them:
-++
-++.. code-block::
-++
-++	$ tools/btproxy -u [1]
-++	$ tools/test-runner -u -d/tmp/vm_btd.log -k /path/to/bzImage \
-++		-- client/bluetoothctl [2]
-++
-+ Running shell with host controller USB-passthrough
-+ --------------------------------------------------
-+=20
-+ In addition the above kernel config option the following is required:
-+=20
-+ .. code-block::
-+=20
-+ 	CONFIG_USB=3Dy
-+diff --git a/tools/test-runner.c b/tools/test-runner.c
-+index 1af9fa700d81..0fe5828cd461 100644
-+--- a/tools/test-runner.c
-++++ b/tools/test-runner.c
-+@@ -50,16 +50,20 @@
-+ #endif
-+=20
-+ #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]))
-+=20
-+ #define _cleanup_(f) __attribute__((cleanup(f)))
-+=20
-+ #define CMDLINE_MAX (2048 * 10)
-+ #define EXTRA_OPT_MAX 64
-++#define DAEMON_LOG_VPORT_NAME "bluetoothd.log"
-++
-++static bool daemon_log;
-++static const char *daemon_log_path;
-+=20
-+ static const char *own_binary;
-+ static char **test_argv;
-+ static int test_argc;
-+=20
-+ static bool run_auto =3D false;
-+ static bool start_dbus =3D false;
-+ static bool start_dbus_session;
-+@@ -963,23 +967,25 @@ static int start_qemu(void)
-+ 	 */
-+ 	noacpi =3D pcie_dev ? "" : "acpi=3Doff pci=3Dnoacpi noapic";
-+ #endif
-+=20
-+ 	snprintf(cmdline, sizeof(cmdline),
-+ 				"console=3Dhvc0 %s "
-+ 				"no_hash_pointers=3D1 %s %s quiet ro init=3D%s "
-+ 				"TESTHOME=3D%s TESTDBUS=3D%u TESTDAEMON=3D%u "
-++				"DAEMONLOG=3D%u "
-+ 				"TESTDBUSSESSION=3D%u XDG_RUNTIME_DIR=3D/run/user/0 "
-+ 				"TESTMONITOR=3D%u TESTEMULATOR=3D%u TESTDEVS=3D%d "
-+ 				"TESTAUTO=3D%u TESTAUDIO=3D'%s' TESTARGS=3D\'%s\'",
-+ 				earlycon,
-+ 				fscmdline,
-+ 				noacpi,
-+ 				initcmd, cwd, start_dbus, start_daemon,
-++				daemon_log,
-+ 				start_dbus_session,
-+ 				start_monitor, num_emulator, num_devs,
-+ 				run_auto, audio_server ? audio_server : "",
-+ 				testargs);
-+=20
-+ 	/* Make sure qemu_binary is not null */
-+ 	if (!qemu_binary) {
-+ 		fprintf(stderr, "No QEMU binary is set\n");
-+@@ -1018,16 +1024,25 @@ static int start_qemu(void)
-+=20
-+ 	for (i =3D 0; i < num_devs; i++) {
-+ 		strv_append(&argv, "-chardev");
-+ 		strv_append(&argv, "socket,path=3D%s,id=3Dbt%d", device_path, i);
-+ 		strv_append(&argv, "-device");
-+ 		strv_append(&argv, "virtconsole,chardev=3Dbt%d,name=3Dbt.%d", i, i);
-+ 	}
-+=20
-++	if (daemon_log) {
-++		strv_append(&argv, "-chardev");
-++		strv_append(&argv, "file,id=3Dbluetoothd-log,path=3D%s",
-++			    daemon_log_path);
-++		strv_append(&argv, "-device");
-++		strv_append(&argv, "virtserialport,chardev=3Dbluetoothd-log,"
-++						"name=3D" DAEMON_LOG_VPORT_NAME);
-++	}
-++
-+ 	if (usb_dev) {
-+ 		strv_append(&argv, "-device");
-+ 		strv_append(&argv, "qemu-xhci");
-+ 		strv_append(&argv, "-device");
-+ 		strv_append(&argv, "%s", usb_dev);
-+ 	}
-+=20
-+ 	if (pcie_dev) {
-+@@ -1575,16 +1590,65 @@ static pid_t start_dbus_daemon(bool session)
-+ static const char *daemon_table[] =3D {
-+ 	"bluetoothd",
-+ 	"src/bluetoothd",
-+ 	"/usr/sbin/bluetoothd",
-+ 	"/usr/libexec/bluetooth/bluetoothd",
-+ 	NULL
-+ };
-+=20
-++/* Find the virtio port by name */
-++static int open_vport_by_name(const char *port_name)
-++{
-++	/* Allow 32 bytes for the path and 256 for d_name. */
-++	char name_path[32 + 256];
-++	ssize_t name_len, len;
-++	struct dirent *entry;
-++	int name_fd;
-++	DIR *dir;
-++
-++	dir =3D opendir("/sys/class/virtio-ports");
-++	if (!dir)
-++		return -1;
-++
-++	name_len =3D strlen(port_name);
-++
-++	while ((entry =3D readdir(dir))) {
-++		if (strncmp(entry->d_name, "vport", 5))
-++			continue;
-++
-++		snprintf(name_path, sizeof(name_path),
-++			 "/sys/class/virtio-ports/%s/name", entry->d_name);
-++
-++		name_fd =3D open(name_path, O_RDONLY);
-++		if (name_fd < 0)
-++			continue;
-++
-++		len =3D read(name_fd, name_path, sizeof(name_path));
-++		close(name_fd);
-++
-++		if (len < name_len)
-++			continue;
-++
-++		if (strncmp(name_path, port_name, name_len))
-++			continue;
-++
-++		snprintf(name_path, sizeof(name_path), "/dev/%s",
-++			 entry->d_name);
-++
-++		closedir(dir);
-++		return open(name_path, O_WRONLY);
-++	}
-++
-++	closedir(dir);
-++	errno =3D ENOENT;
-++
-++	return -1;
-++}
-++
-+ static pid_t start_bluetooth_daemon(const char *home)
-+ {
-+ 	const char *daemon =3D NULL;
-+ 	char *argv[6], *envp[2];
-+ 	pid_t pid;
-+ 	struct stat st;
-+ 	int i;
-+=20
-+@@ -1626,16 +1690,36 @@ static pid_t start_bluetooth_daemon(const char *=
-home)
-+=20
-+ 	pid =3D fork();
-+ 	if (pid < 0) {
-+ 		perror("Failed to fork new process");
-+ 		return -1;
-+ 	}
-+=20
-+ 	if (pid =3D=3D 0) {
-++		if (daemon_log) {
-++			int log_fd;
-++
-++			log_fd =3D open_vport_by_name(DAEMON_LOG_VPORT_NAME);
-++			if (log_fd < 0) {
-++				perror("Failed to open daemon log vport");
-++				_exit(EXIT_FAILURE);
-++			}
-++
-++			if (dup2(log_fd, STDOUT_FILENO) < 0 ||
-++			    dup2(log_fd, STDERR_FILENO) < 0) {
-++				perror("Failed to redirect daemon log");
-++				_exit(EXIT_FAILURE);
-++			}
-++
-++			if (log_fd !=3D STDOUT_FILENO &&
-++			    log_fd !=3D STDERR_FILENO)
-++				close(log_fd);
-++		}
-++
-+ 		execve(argv[0], argv, envp);
-+ 		exit(EXIT_SUCCESS);
-+ 	}
-+=20
-+ 	printf("Bluetooth daemon process %d created\n", pid);
-+=20
-+ 	return pid;
-+ }
-+@@ -2112,16 +2196,17 @@ start_next:
-+=20
-+ 	if (serial_fd >=3D 0)
-+ 		close(serial_fd);
-+ }
-+=20
-+ static void run_tests(void)
-+ {
-+ 	char cmdline[CMDLINE_MAX], *ptr, *cmds, *home =3D NULL;
-++	char *testargs_key;
-+ 	FILE *fp;
-+=20
-+ 	fp =3D fopen("/proc/cmdline", "re");
-+ 	if (!fp) {
-+ 		fprintf(stderr, "Failed to open kernel command line\n");
-+ 		return;
-+ 	}
-+=20
-+@@ -2134,16 +2219,17 @@ static void run_tests(void)
-+ 	}
-+=20
-+ 	ptr =3D strstr(cmdline, "TESTARGS=3D");
-+ 	if (!ptr) {
-+ 		fprintf(stderr, "No test command section found\n");
-+ 		return;
-+ 	}
-+=20
-++	testargs_key =3D ptr;
-+ 	cmds =3D ptr + 10;
-+ 	ptr =3D strchr(cmds, '\'');
-+ 	if (!ptr) {
-+ 		fprintf(stderr, "Malformed test command section\n");
-+ 		return;
-+ 	}
-+=20
-+ 	*ptr =3D '\0';
-+@@ -2173,16 +2259,21 @@ static void run_tests(void)
-+ 	}
-+=20
-+ 	ptr =3D strstr(cmdline, "TESTDAEMON=3D1");
-+ 	if (ptr) {
-+ 		printf("bluetoothd requested\n");
-+ 		start_daemon =3D true;
-+ 	}
-+=20
-++	/* Ignore potential DAEMONLOG=3D1 in the test command */
-++	ptr =3D strstr(cmdline, "DAEMONLOG=3D1");
-++	if (ptr && ptr < testargs_key)
-++		daemon_log =3D true;
-++
-+ 	ptr =3D strstr(cmdline, "TESTMONITOR=3D1");
-+ 	if (ptr) {
-+ 		printf("Monitor requested\n");
-+ 		start_monitor =3D true;
-+ 	}
-+=20
-+ 	ptr =3D strstr(cmdline, "TESTEMULATOR=3D");
-+ 	if (ptr) {
-+@@ -2220,17 +2311,17 @@ static void usage(void)
-+ {
-+ 	printf("test-runner - Automated test execution utility\n"
-+ 		"Usage:\n");
-+ 	printf("\ttest-runner [options] [--] <command> [args]\n");
-+ 	printf("Options:\n"
-+ 		"\t-a, --all,--auto       Find tests and run them\n"
-+ 		"\t-b, --dbus             Start D-Bus system daemon\n"
-+ 		"\t-s, --dbus-session     Start D-Bus session daemon\n"
-+-		"\t-d, --daemon           Start bluetoothd\n"
-++		"\t-d, --daemon[=3Dlog_path] Start bluetoothd and log to a host file\=
-n"
-+ 		"\t-m, --monitor          Start btmon\n"
-+ 		"\t-l, --emulator[=3Dnum]   Start btvirt\n"
-+ 		"\t-A, --audio[=3Dpath]     Start audio server\n"
-+ 		"\t-u, --unix[=3Dpath]      Provide serial device\n"
-+ 		"\t-U, --usb <qemu_args>  Provide USB device\n"
-+ 		"\t-P, --pcie <qemu_args> Provide PCIe device\n"
-+ 		"\t-q, --qemu <path>      QEMU binary\n"
-+ 		"\t-H, --qemu-host-cpu    Use host CPU (requires KVM support)\n"
-+@@ -2249,17 +2340,17 @@ static void usage(void)
-+ }
-+=20
-+ static const struct option main_options[] =3D {
-+ 	{ "all",     no_argument,       NULL, 'a' },
-+ 	{ "auto",    no_argument,       NULL, 'a' },
-+ 	{ "dbus",    no_argument,       NULL, 'b' },
-+ 	{ "dbus-session", no_argument,  NULL, 's' },
-+ 	{ "unix",    optional_argument, NULL, 'u' },
-+-	{ "daemon",  no_argument,       NULL, 'd' },
-++	{ "daemon",  optional_argument, NULL, 'd' },
-+ 	{ "emulator", no_argument,      NULL, 'l' },
-+ 	{ "monitor", no_argument,       NULL, 'm' },
-+ 	{ "qemu",    required_argument, NULL, 'q' },
-+ 	{ "qemu-host-cpu", no_argument, NULL, 'H' },
-+ 	{ "kernel",  required_argument, NULL, 'k' },
-+ 	{ "audio",   optional_argument, NULL, 'A' },
-+ 	{ "usb",     required_argument, NULL, 'U' },
-+ 	{ "pcie",    required_argument, NULL, 'P' },
-+@@ -2290,17 +2381,17 @@ int main(int argc, char *argv[])
-+ 			reboot(RB_AUTOBOOT);
-+ 		return EXIT_SUCCESS;
-+ 	}
-+=20
-+ 	for (;;) {
-+ 		int opt;
-+=20
-+ 		opt =3D getopt_long(argc, argv,
-+-				"au::bdsl::mq:Hk:A::U:P:o:F::TRvh",
-++				"au::bd::sl::mq:Hk:A::U:P:o:F::TRvh",
-+ 				main_options, NULL);
-+ 		if (opt < 0)
-+ 			break;
-+=20
-+ 		switch (opt) {
-+ 		case 'a':
-+ 			run_auto =3D true;
-+ 			break;
-+@@ -2313,16 +2404,29 @@ int main(int argc, char *argv[])
-+ 			start_dbus =3D true;
-+ 			break;
-+ 		case 's':
-+ 			start_dbus_session =3D true;
-+ 			break;
-+ 		case 'd':
-+ 			start_dbus =3D true;
-+ 			start_daemon =3D true;
-++			if (optarg) {
-++				/* Commas separate QEMU chardev options. */
-++				if (strchr(optarg, ',')) {
-++					fprintf(stderr, "Unexpected ',' in "
-++							"daemon log path "
-++							"'%s'\n", optarg);
-++					return EXIT_FAILURE;
-++				}
-++
-++				daemon_log_path =3D optarg;
-++				daemon_log =3D true;
-++			}
-++
-+ 			break;
-+ 		case 'l':
-+ 			num_emulator =3D optarg ? atoi(optarg) : 1;
-+ 			break;
-+ 		case 'm':
-+ 			start_monitor =3D true;
-+ 			break;
-+ 		case 'q':
-+@@ -2399,19 +2503,19 @@ int main(int argc, char *argv[])
-+ 		fprintf(stderr, "No kernel image found\n");
-+ 		return EXIT_FAILURE;
-+ 	}
-+=20
-+ 	kernel_image =3D kernel_path;
-+=20
-+ 	if (is_uml_kernel(kernel_image)) {
-+ 		if (num_devs || usb_dev || pcie_dev || qemu_binary ||
-+-							qemu_host_cpu) {
-+-			fprintf(stderr, "-u, -U, -P, -q and -H need QEMU, not "
-+-						"User Mode Linux\n");
-++		    qemu_host_cpu || daemon_log) {
-++			fprintf(stderr, "-u, -U, -P, -q, -H and -d<log_path> "
-++					"need QEMU, not User Mode Linux\n");
-+ 			return EXIT_FAILURE;
-+ 		}
-+=20
-+ 		if (time_travel && !uml_has_time_travel()) {
-+ 			if (time_travel > 0) {
-+ 				fprintf(stderr, "%s has no time travel support "
-+ 					"(CONFIG_UML_TIME_TRAVEL_SUPPORT)\n",
-+ 					kernel_image);
-+--=20
-+2.34.1
-+
-
----
-base-commit: 2351ed5c6d4cfc44f3501a3613f99a195bc13ebe
-change-id: 20261220-bluez5-test-runner-d400611c69ca
-
-Best regards,
--- =20
-Zijun Hu <zijun.hu@oss.qualcomm.com>
+diff --git a/meta/recipes-core/glibc/glibc/0021-tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch b/meta/recipes-core/glibc/glibc/0021-tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch
+deleted file mode 100644
+index 07ebfdb3f5..0000000000
+--- a/meta/recipes-core/glibc/glibc/0021-tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch
++++ /dev/null
+@@ -1,54 +0,0 @@
+-From 193c11764fb6e3a1fd9f5bf33a25d0e0139ac6d1 Mon Sep 17 00:00:00 2001
+-From: Yash Shinde <Yash.Shinde@windriver.com>
+-Date: Fri, 5 Apr 2024 08:24:36 -0700
+-Subject: [PATCH] tests: Skip 2 qemu tests that can hang in oe-selftest
+-
+-qemumips and qemuppc were leaving stale processes behind after
+-running glibc oe-selftest. During analysis, it was found that
+-it was due to "tst-scm_rights" and "tst-scm_rights-time64" tests.
+-Disable them so that there are no stale processes left behind.
+-
+-[YOCTO #15423]
+-https://bugzilla.yoctoproject.org/show_bug.cgi?id=15423
+-
+-Upstream-Status: Inappropriate [oe-core specific]
+-
+-Signed-off-by: Yash Shinde <Yash.Shinde@windriver.com>
+-Signed-off-by: Khem Raj <raj.khem@gmail.com>
+----
+- sysdeps/unix/sysv/linux/Makefile | 6 ++++--
+- 1 file changed, 4 insertions(+), 2 deletions(-)
+-
+-diff --git a/sysdeps/unix/sysv/linux/Makefile b/sysdeps/unix/sysv/linux/Makefile
+-index 14a56d5cc3..5b31dc0ef7 100644
+---- a/sysdeps/unix/sysv/linux/Makefile
+-+++ b/sysdeps/unix/sysv/linux/Makefile
+-@@ -226,7 +226,6 @@ tests += \
+-   tst-sched-affinity-inheritance \
+-   tst-sched_setattr \
+-   tst-sched_setattr-thread \
+--  tst-scm_rights \
+-   tst-sigtimedwait \
+-   tst-sync_file_range \
+-   tst-syscall-restart \
+-@@ -238,6 +237,8 @@ tests += \
+-   tst-timerfd \
+-   tst-ttyname-direct \
+-   tst-ttyname-namespace \
+-+  # Skip this test to avoid stale qemu process
+-+  # tst-scm_rights \
+-   # tests
+- 
+- # process_madvise requires CAP_SYS_ADMIN.
+-@@ -280,9 +281,10 @@ tests-time64 += \
+-   tst-ntp_gettimex-time64 \
+-   tst-ppoll-time64 \
+-   tst-prctl-time64 \
+--  tst-scm_rights-time64 \
+-   tst-sigtimedwait-time64 \
+-   tst-timerfd-time64 \
+-+  # Skip this test to avoid stale qemu process
+-+  # tst-scm_rights-time64 \
+-   # tests-time64
+- 
+- tests-clone-internal = \
+diff --git a/meta/recipes-core/glibc/glibc_2.44.bb b/meta/recipes-core/glibc/glibc_2.44.bb
+index 6b2494a944..23cbb7a2a9 100644
+--- a/meta/recipes-core/glibc/glibc_2.44.bb
++++ b/meta/recipes-core/glibc/glibc_2.44.bb
+@@ -58,7 +58,6 @@ SRC_URI =  "${GLIBC_GIT_URI};branch=${SRCBRANCH};name=glibc \
+            file://0017-sysdeps-gnu-configure.ac-Set-libc_cv_rootsbindir-onl.patch \
+            file://0019-tzselect.ksh-Use-bin-sh-default-shell-interpreter.patch \
+            file://0020-fix-create-thread-failed-in-unprivileged-process-BZ-.patch \
+-           file://0021-tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch \
+            file://0022-Propagate-ffile-prefix-map-from-CFLAGS-to-ASFLAGS.patch \
+            file://0023-malloc-Add-disable-malloc-default-thp-configure-opti.patch \
+ "
+-- 
+2.49.0
 
