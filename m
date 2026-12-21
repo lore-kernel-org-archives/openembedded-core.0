@@ -1,154 +1,186 @@
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.57689.1797882481212102807
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.61511.1797893219699799657
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 11:48:01 -0800
+ Mon, 21 Dec 2026 14:46:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@openavr-org.20260707.gappssmtp.com header.s=20260707 header.b=G82tWY2h;
- spf=none, err=permanent DNS error (domain: openavr.org, ip: 74.125.224.47, mailfrom: troth@openavr.org)
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-6820cdfc8dcso95679d50.1
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 11:48:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797882480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SN3Vb4MDE2fjkUSuo08LZOmqmdy0rkxloC8pE0pRKzuRuhiJ3yTqDUmpMc5oLSRirp
-         mi2n5BNo6dZ4bPgmQEqIkB71oXK9YWOeB28htv4IyIo8wZoGNhMGqP6QCpnrSh7S7OqR
-         SqKa34sAzRwyuJQXopi09akNjRR9Pbr03EtXVUaEgZ+jNzBNP+fU4shvNQKp7Pky8Kck
-         ycSkf9amVDTUYrc/KQxsb1lWydENm0EjTYcVhd28TZDnVHSwUZQYn1dEWqcCLs7EYj8U
-         Ds1ULO4ojAnc7qz42ZkXVsJNUfzq5VmOVrmRbIWjUmLTYKqD+8kd3XTLM8JF9RWn+MAc
-         /nOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gh2jg51yEzBTfAYVRA2X5vXyZQUgrcVrlBNjUrgSURI=;
-        fh=84u5twalLWHWyu4I5tlnhA21dW3Y7PjvBbxEz6bRUHA=;
-        b=k+6GUkrK1KNFwMNp0CYcrP0po4Uh8qs+44OEjXXBfyfP9fsDdW2Y0TonJnPh1bszAz
-         CUaUwGnEJ4cUXomM3WpO90vuWl0d/WywKlYOf1BSnmy9RXvwf+w0jdu0KJTq7tRa6bXN
-         1YypEEQY50fO1OVXCLkWSZl4zhKPDGLSe4E77EQETMjYX95UXVGhmvExnB7q0tPxABF1
-         iSeRu41cRDApBR8XEUMwZdg4viXleU0hSrZ6stoBAuPP8mA3z+vNhGB9ew56jooDqLwu
-         5Fc0h6GGRNP1D3s0JglGE4bRab2gysWfcAmiFxu6pBxf0lrkBjJ7XB0mQnwgZ//92dV5
-         AhKA==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=eUp213Lk;
+ spf=pass (domain: gmail.com, ip: 209.85.219.49, mailfrom: bruce.ashfield@gmail.com)
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921d2f3d65dso1324736d6.2
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 14:46:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openavr-org.20260707.gappssmtp.com; s=20260707; t=1797882480; x=1798487280; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Gh2jg51yEzBTfAYVRA2X5vXyZQUgrcVrlBNjUrgSURI=;
-        b=G82tWY2h/RZRWYTcOKGNquWWwlUkgansJdF/h92PeNRq115z5biAwM9l/2mV5zCyIO
-         twhmAJ1DKTgQRmhRil1iLvcMl0Uhm8QCKRPHeoYSKMdb/9KcUugM/bLqUyOXhyyEs38c
-         1mrXX1h8YBsVEyM3zt7yby4INDuAXPlV8RR0wESAleO+KrF+sweMwKlV+oWllB9wFq9D
-         drPuCUhjN18eZS2hC1q3yVTt2IX1ZV0bZp59NelGLFYF+F+SqEaPpwMHkTsm5wKFeqCh
-         Plj2duBjSgwnorQsLWWg/9RWKs+iZyxbyeLkD6G+DaWr827ZEWlXhXfkspLO/kKepLSk
-         Sarg==
+        d=gmail.com; s=20260707; t=1797893219; x=1798498019; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=htALL0x2xtDzHwSIV4eDNqy/YAfHLbcf94lubYhyQB8=;
+        b=eUp213Lkz26bwwXIiZbvcjauntV+ZdhQxBK/GhxU1nUftfsDPCz1XAaEqYrc2pYa8X
+         6fdpDPyHDGFDmDbc9CvHcG1uej1kjC1PHp6NEBMD/IqdBDx9Wu4FmwHr/fZ1s7W5xsVR
+         uEY81hqIVVVAZbZFTytNUOy7btQ6eM52joj5Ymbp1k2MYp2027fkfyj0OziYZbaMS0pk
+         DnKhcZSYtfbr5kNPBSsRBex20Rd+NTgXoTEiGWU2+Dv0QldqUk8qPKKNMrrlPag3jEDl
+         P+D+X0IBcRHegyFad6n+t14v+kMRMJrBZquX/jz47g1SSz6WvD1YjEiWM0kT5K2v3y9z
+         qtaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797882480; x=1798487280;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gh2jg51yEzBTfAYVRA2X5vXyZQUgrcVrlBNjUrgSURI=;
-        b=K1IvqCXmMURSjQtHD2AV1jv2b3eP0zNt4AyxxWvMoCJ3xQk5JFQ/IeI+mFPJAs0YPN
-         syTQ4cyhGv7xul8HAUumHC0CsRV3jv4RAWKPO+Hm3uL1obJWLYU1tYoL5tqhzm4XriZr
-         ExMjnC7sCNkd3T0St2grPJCaikcHLM1D4CU+FgDsRiVYH0PPHW0tHQzdQvRoZEoJNc8z
-         C3iipceu8jWgcJh/MqFRwfuz8/rYhu42HQo/VlrSGQE6Mdd6uMW9QFgIQnKFaLMnv9Q3
-         QbX3Q0yCejFCjik761s9TX/J7AjvKHVjBNUPGEysBTcd6JKbsn0fsq7iAN2bhCW3oeFP
-         QwZA==
-X-Gm-Message-State: AB4q+uE+w1xw4RiMrGunUjxXMXuPGwJbL1B3nQyIjbtmaczLULqtMcGT
-	aqo885Hv+dEIaS2XKq04fGFDqwsoTp5NCB7APbyIAUZlv3viGs86GJcK+ouyJmkKovh7YZf6mXh
-	xCTI5I4E5ifwB+AcM12ASiKbALGIo+gO1XyBlZhkZpg==
-X-Gm-Gg: AZFdTZe4yYWmQCSWaGmeRqeMpNVNrwYc2Cq/FLoDyfJ8GyzOobBrlZ1r6kUsvhPwjs8
-	5Iz7aQNCrMGz+KcTSrDSZrS0o3tZ4c9+yqbSrgMh0JnrVOYRWs57o8fKnTcIZcKq86S7MlRuyTl
-	ZmBsMnFqKsvf1BGfN/w+YOGBDayxS2XcgIZholmvSeVShvmdG/nW9QSrj7374AHdc12Ctvkqv8f
-	l8Qaz+rsY1tSogob0glaTnoEElwzg9MU0cbZfVFQF/9sKHWLFODcwpTpi5czKFR3Q61Tb1V8HKc
-	ltqdFrsPuo9BRTXHIDFjNK//3DCWOlKP6hGNa866q0El9Z1QO5HlTWezKM7GHlWTlj2bj6THKQT
-	DpvLE7Gx8mIYpI1p7kRpsgOt8LY7LMsLDcx8mt+QuqQegmSA+VEJxhCwMn+PHRrNpsg+OVt5f8/
-	ZuLyCvOsSstf/8m6Tn
-X-Received: by 2002:a05:690e:4384:b0:67d:a7fe:a90a with SMTP id
- 956f58d0204a3-681d9f50e60mr1882950d50.79.1797882480209; Mon, 21 Dec 2026
- 11:48:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797893219; x=1798498019;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=htALL0x2xtDzHwSIV4eDNqy/YAfHLbcf94lubYhyQB8=;
+        b=DHb2rdvNRft0/aTePp3OD/0uNsSzGXT8dqn3wqLBgtwLish5GEnz6PGzlbglSTkB8w
+         qK/4dAcnsxEdisy4zVk+2o4Y5pSkG7fwvvRXhbgpCEVhroWfNPmxteWljPinIWf2srYR
+         Gs2yQtZ349enOU1O3vKHfBBevk8PLeOBqjrYuiJhCKhCdeioLL5ZlBlEg7Mnc3RIeRPX
+         APghAgqzWBazDPr9MJVdFOtyJnjc7UMpFc9nEksemk7QhbDS6LR1dJIIZGjNU7zKTYxQ
+         Gtf9JrcSnBDJgtSm3XanWDfuaPT9u/BoCg08q8X1wkb1L8p0oRFxb9O0GRvu8gS7A9lZ
+         zXqA==
+X-Gm-Message-State: AB4q+uEIITN+P7jtqlQ+5wm9Bddb22m0AFHwHR5fc9wyZyn25UzUJ6gV
+	W9XPY5BGBBlyWeG4gIQdKTY9pNXvTgu7JckH53EvS/xGu/H/FpycSv3VWHtFmu6G
+X-Gm-Gg: AZFdTZcipTdwBADXEya8Hk1+IkjTgWEbVoK8L2vWCdvMkIznxe1s0s1AgWkksTNS7bs
+	gsmDlYlW3oQmZ2c2UV3s6tZDC5SX6Wnxcw2tSS3j+N6sF8itQQz0DoqzrUVNsRn9WKFa9k+j5ir
+	uk4i1LgzsUXVGvSa04TemBBELE14RfiDBns1b2HFLyoMHVoWpqqX90X4KDUbKkTRs9e/BiLqqoJ
+	Z5pPbrC6R3aHE7GqoG90Lqn/+6Eydzs+EtRjOfR2BK1UQATfxL6wWia6Evb59dxqQyOWrzeA1g5
+	4jlHXDHYzbcK9qd9nQMD9OTR+53K+JUgFbP/L/pbXknnc3ObdNQL6TJYqFWBPhrztVcIjwnM5eN
+	usPSj43jgHTag2KGPGnpaA2ZuL4MpNblYnHTIxr0Bu4T4eqCuVI0oVX1BkV8FWb+IF5Ke+iDpH8
+	pfHUge+sqCnnK1QLY5WIqb31Q/RULIBMjic2AV5XDMszevIaPAgF7VrYqFPpS/wxBckBj90m5Gk
+	EqyUIJGgdAQu2h2xIMLAObyvbeK3eE48DGF7rdtYglwGR+6h0dTSy7+DQ0C9xomU6xNQ1Rfj2CE
+	nlkGanGhDNYbD6njuUlQRK0yejCT0e9+rCfuH/BAKYejyOPcKk0w3p7oYFKDkRHldwcgEAaoPpo
+	/Q52WoVe7NL7lHV9WqWd5KmVUXIzqAX/KqRfN0Wsgf5CGe7lOjhTvLD6VFB5pfY5MWYg0ytXsLF
+	vKMkiZvbepXjkCsEztRrXbi7LOOT2BrZV/zIcImkTV3S02A604QQv5/g==
+X-Received: by 2002:a05:6214:19cb:b0:921:33fd:c96c with SMTP id 6a1803df08f44-9249fc72118mr6941556d6.9.1797893218638;
+        Mon, 21 Dec 2026 14:46:58 -0800 (PST)
+Return-Path: <bruce.ashfield@gmail.com>
+Received: from build4.localdomain (pool-174-112-34-35.cpe.net.cable.rogers.com. [174.112.34.35])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9248204e122sm49362536d6.20.2026.12.21.14.46.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 14:46:58 -0800 (PST)
+From: bruce.ashfield@gmail.com
+To: openembedded-core@lists.openembedded.org
+Cc: Richard Purdie <richard.purdie@linuxfoundation.org>
+Subject: [PATCH] oe/buildcfg: get each layer's revision from one git command
+Date: Mon, 21 Dec 2026 22:46:57 +0000
+Message-ID: <20261221224657.544401-1-bruce.ashfield@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-References: <18F356FFDC81514F.1166444@lists.openembedded.org>
-In-Reply-To: <18F356FFDC81514F.1166444@lists.openembedded.org>
-From: "Theodore A. Roth" <troth@openavr.org>
-Date: Mon, 21 Dec 2026 12:47:48 -0700
-X-Gm-Features: Aa3M54pXVK_IjmGYoqqWQMtrPi7ZVXaWw-TVENHkaJ0CcAv-tmfABNW4NA_EPjI
-Message-ID: <CAFMvBt1ZmTT8e3gUSptrWk_47H95fbyRNxjGE5e6LY5P+VCZTQ@mail.gmail.com>
-Subject: Re: [OE-CORE][PATCH] image_types_wic.bbclass: Handle booleans in WICVARS
-To: troth@openavr.org
-Cc: openembedded-core@lists.openembedded.org, 
-	"Theodore A. Roth" <theodore_roth@trimble.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 19:48:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253496
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 22:47:01 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253497
+Content-Type: text/plain; charset="utf-8"
 
-Looks like Ross already fixed this on master and I missed that.
+From: Bruce Ashfield <bruce.ashfield@gmail.com>
 
-Please ignore this submission.
+The build configuration banner is printed once for each multiconfig,
+and get_layer_revisions() runs four git commands per layer to fill it
+in. At about 40 ms each, with 7 multiconfigs and 12 layers, that is
+about 14 seconds before any task runs.
 
-Ted Roth
+"git status --porcelain=v2 --branch" gives the branch, the revision and
+whether tracked files are modified in one command. Add
+get_layer_git_status() to run it, and make get_metadata_git_branch(),
+get_metadata_git_revision() and is_layer_modified() wrappers around it.
 
-On Mon, Dec 21, 2026 at 11:05=E2=80=AFAM Theodore A. Roth via
-openembedded-core <troth=3Dopenavr.org@lists.openembedded.org> wrote:
->
-> From: "Theodore A. Roth" <troth@openavr.org>
->
-> When generating a wic image, the do_rootfs_wicenv() function generates
-> the following exception when processing a boolean value:
->
->   The stack trace of python calls that resulted in this exception/failure=
- was:
->   File: 'exec_func_python() autogenerated', lineno: 2, function: <module>
->        0001:
->    *** 0002:do_rootfs_wicenv(d)
->        0003:
->   File: '.../oe-core/meta/classes-recipe/image_types_wic.bbclass', \
->   lineno: 225, function: do_rootfs_wicenv
->        0221:    with open(os.path.join(outdir, basename) + '.env', 'w') a=
-s envf:
->        0222:        for var in wicvars.split():
->        0223:            value =3D d.getVar(var)
->        0224:            if value:
->    *** 0225:                envf.write('%s=3D"%s"\n' % (var, value.strip(=
-)))
->        0226:    envf.close()
->        0227:}
->        0228:addtask do_flush_pseudodb after do_rootfs before do_image do_=
-image_qa
->        0229:addtask do_rootfs_wicenv after do_image before do_image_wic d=
-o_image_wicenv
->   Exception: AttributeError: 'bool' object has no attribute 'strip'
->
-> Signed-off-by: Theodore A. Roth <troth@openavr.org>
-> Signed-off-by: Theodore A. Roth <theodore_roth@trimble.com>
-> ---
->  meta/classes-recipe/image_types_wic.bbclass | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/meta/classes-recipe/image_types_wic.bbclass b/meta/classes-r=
-ecipe/image_types_wic.bbclass
-> index bc460fb10d..58852e0d28 100644
-> --- a/meta/classes-recipe/image_types_wic.bbclass
-> +++ b/meta/classes-recipe/image_types_wic.bbclass
-> @@ -222,7 +222,7 @@ python do_rootfs_wicenv () {
->          for var in wicvars.split():
->              value =3D d.getVar(var)
->              if value:
-> -                envf.write('%s=3D"%s"\n' % (var, value.strip()))
-> +                envf.write('%s=3D"%s"\n' % (var, value.strip() if hasatt=
-r(value, 'strip') else value))
->      envf.close()
->  }
->  addtask do_flush_pseudodb after do_rootfs before do_image do_image_qa
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#253494): https://lists.openembedded.org/g/openembedde=
-d-core/message/253494
-> Mute This Topic: https://lists.openembedded.org/mt/122885491/3617677
-> Group Owner: openembedded-core+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [tr=
-oth@openavr.org]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
+The results are unchanged, except for a path which doesn't exist:
+is_layer_modified() raised FileNotFoundError there, and now returns
+" -- modified" as it does for a directory which isn't a repository.
+
+Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
+---
+
+I've been sending this to Richard as we work through multiconfig
+performance issues. It's standalone, so I'm sending it here while that
+work continues.
+
+ meta/lib/oe/buildcfg.py | 59 +++++++++++++++++++++++++++--------------
+ 1 file changed, 39 insertions(+), 20 deletions(-)
+
+diff --git a/meta/lib/oe/buildcfg.py b/meta/lib/oe/buildcfg.py
+index bb7eed14f3..5706191a27 100644
+--- a/meta/lib/oe/buildcfg.py
++++ b/meta/lib/oe/buildcfg.py
+@@ -1,6 +1,5 @@
+ 
+ import os
+-import subprocess
+ import bb.process
+ 
+ def detect_revision(d):
+@@ -15,18 +14,10 @@ def get_scmbasepath(d):
+     return os.path.join(d.getVar('COREBASE'), 'meta')
+ 
+ def get_metadata_git_branch(path):
+-    try:
+-        rev, _ = bb.process.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=path)
+-    except (bb.process.ExecutionError, bb.process.NotFoundError):
+-        rev = '<unknown>'
+-    return rev.strip()
++    return get_layer_git_status(path)[0]
+ 
+ def get_metadata_git_revision(path):
+-    try:
+-        rev, _ = bb.process.run(['git', 'rev-parse', 'HEAD'], cwd=path)
+-    except (bb.process.ExecutionError, bb.process.NotFoundError):
+-        rev = '<unknown>'
+-    return rev.strip()
++    return get_layer_git_status(path)[1]
+ 
+ def get_metadata_git_toplevel(path):
+     try:
+@@ -58,21 +49,49 @@ def get_metadata_git_describe(path):
+     return describe.strip()
+ 
+ def is_layer_modified(path):
++    return get_layer_git_status(path)[2]
++
++def get_layer_git_status(path):
++    """
++    Return (branch, revision, modified) for the git repository containing
++    path, from a single git command.
++
++    branch is "HEAD" for a detached HEAD. branch and revision are
++    "<unknown>" when path isn't in a git repository or the repository has
++    no commits. modified is " -- modified" when tracked files have staged
++    or unstaged changes, and also when path isn't in a git repository,
++    otherwise "".
++    """
+     env = os.environ.copy()
+     env['PSEUDO_UNLOAD'] = '1'
+     try:
+-        subprocess.check_output(['git', 'diff', '--quiet', '--no-ext-diff'], stderr=subprocess.STDOUT, cwd=path, env=env)
+-        subprocess.check_output(['git', 'diff', '--quiet', '--no-ext-diff', '--cached'], stderr=subprocess.STDOUT, cwd=path, env=env)
+-        return ""
+-    except subprocess.CalledProcessError as ex:
+-        # Silently treat errors as "modified", without checking for the
+-        # (expected) return code 1 in a modified git repo. For example, we get
+-        # output and a 129 return code when a layer isn't a git repo at all.
+-        return " -- modified"
++        status, _ = bb.process.run(['git', '--no-optional-locks', 'status', '--porcelain=v2', '--branch',
++                                    '--untracked-files=no'], cwd=path, env=env)
++    except (bb.process.ExecutionError, bb.process.NotFoundError):
++        return '<unknown>', '<unknown>', " -- modified"
++
++    branch = revision = '<unknown>'
++    modified = ""
++    for line in status.splitlines():
++        # "# branch.oid 12d5bd23b1..." or "# branch.oid (initial)"
++        if line.startswith('# branch.oid '):
++            revision = line.split(' ', 2)[2]
++        # "# branch.head master" or "# branch.head (detached)"
++        elif line.startswith('# branch.head '):
++            branch = line.split(' ', 2)[2]
++            if branch == '(detached)':
++                branch = 'HEAD'
++        # Any entry line ("1 .M N... ...") is a staged or unstaged change
++        elif not line.startswith('#'):
++            modified = " -- modified"
++    if revision == '(initial)':
++        branch = revision = '<unknown>'
++    return branch, revision, modified
+ 
+ def get_layer_revisions(d):
+     layers = (d.getVar("BBLAYERS") or "").split()
+     revisions = []
+     for i in layers:
+-        revisions.append((i, os.path.basename(i), get_metadata_git_branch(i).strip(), get_metadata_git_revision(i), is_layer_modified(i)))
++        branch, revision, modified = get_layer_git_status(i)
++        revisions.append((i, os.path.basename(i), branch, revision, modified))
+     return revisions
+-- 
+2.43.0
+
