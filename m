@@ -1,71 +1,71 @@
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.49586.1797858607747152662
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.49585.1797858607453025347
  for <openembedded-core@lists.openembedded.org>;
  Mon, 21 Dec 2026 05:10:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=Mepd0kzz;
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=QXc6XLfs;
  spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 80797443C2;
+	by sea.source.kernel.org (Postfix) with ESMTP id 36C46413AD;
 	Mon, 21 Dec 2026 13:10:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797858607;
-	b=sx6BzIlV5+WJv96I7h1NE5IJ/6ycnJq+THkSWckIe4WDt3FEkQ/fiWiZIcjFOpEuQeea
-	 UFzeFmJwhaYR4OZo3+nr/p1T2C9CyTYmn05DnHJsZNNEbDeYGlLh4AnADATzyeYRH6tIY
-	 xBvcJ2HmQSzHsLiAyDGhjeM617uiz6FYmHX0QTwWUJ/VDzo1fLVx3QWkmyk95gRzzaK/o
-	 3MgN4AEzskNWM08TWJ8Hhe/nOiRxK9OC42Wo3yeaZ8hTtRo9eDbER65PMNKjXg5oQ5a1C
-	 LiGUtG3jtwXb7m8z7cfN+L+33mYQqo8jqqVDG5NlxCGKmKqArjZpL6zkWSI+m88arfg==
+	b=UowNg80OkdW7oM9GXr4ePHebysqzSP0eON6YG7XbH6Mcp2n8xZNksbg11PBs9SBurpbW
+	 pRrO0U+svpl1m+p8DnG3De71Dv8Xd6EVA/DodgdVloPFWGDzOSlmvpam11MszWnZ32Hq8
+	 tIYUqUSjGsnARdDyMwpijCpYqSMe2m7/6BIg/NM5L8eQyZ1ZmJkGdImo5K6vVPG4y2f2j
+	 ZXjvVhR+NO5TFyb/pMotNxjOHdJBFVxvjbY67KhUQ7TU1R1jAzeEiOvXif168/OSmrWK1
+	 gkh6EksvNhhu5A0OmLwUGAc9ANuudFhAnFNKU5zfb917CcPYfIn/XaYg/vK9kLaR/4w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797858607;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tSInlWvUn8A4Dh/zNWNP4XQrULAHRpb8GOV37tDciSI=;
-	b=GBM3UOOcemVJExaSPcKQZ64mfocBIy7jvF+U2bS6oDJMztgcdb9GF5g6mkE8Ngm2XJRD
-	 7jhl29RqQ76zHBAiHfPr5F+hRJNQHaN1KJOflaqCbVfJ8FC9R+9FP1sMTiLSOFr9mp6na
-	 nnuGzjt4wpEAiewwER/lG6xr9V+JekySA+10hBoHH4mxbFlXXw8QrDXyq1C6nFBVW6I/Q
-	 Az1SnU6GcTc4ZCnFUg35+4xtBS2gID8eDammd5FZ80ERNsPmrHHTJq2Y56FdHO+1zpqkW
-	 AJT9Z35NfkWYxT+0FP3/r2JsI7/8f8mr5a+rvjLl0OMfzq5eKpVzf/GiIkDHC73mtjQ==
+	bh=Sv1CnSfmNwh2dQXPGiZqjYtm0MkMiwGPlDz4dGrCO/E=;
+	b=2x65w4dXZJyC+YEiPSx8rqed//CgCTd1XtP3uXUZZ7bHkdixuy1gENHhHp02pYWDkMZZ
+	 jpuucbQr2fZa0tvz4t3MHmj1w99VwBasU9GN2eTudh/G2UBCj1hT13jKvx0ZzeT2HgkLa
+	 7JUeo76YeJwQN3HwvTmpgYFxzgEriEhvF5/p/siH/gV+7BOuqo2HH32iNkPk1V/mLESVj
+	 SBLALQyITbSPA23sEH1qyTScrD2CjeR5KzJHH/PDbNocMJDL9EgyUgsrRdiRKoMn5p9hH
+	 5yPh9iVuCcV6naDvVLBXzVHB5HohHursq+J8bbDg5oq8nQCGvV6n/FjBXg36eEaMWJg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7A68E1F000DE;
+	by smtp.kernel.org (Postfix) with ESMTPS id 030551F000D9;
 	Mon, 21 Dec 2026 13:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797858607;
-	bh=tSInlWvUn8A4Dh/zNWNP4XQrULAHRpb8GOV37tDciSI=;
+	bh=Sv1CnSfmNwh2dQXPGiZqjYtm0MkMiwGPlDz4dGrCO/E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Mepd0kzzndCCWQ84aZoRg4iSjeTP5tn375RCfuDfzWNvmJ4cWDmx9lQKOmZOaOala
-	 MIO96X+nKR0oWfIxS7Cgn6DSEv29MthCz9/anR97ITw9iBCfqEftrDUpbayI0bn85M
-	 P+Iapmayu7sJL3D61mwthQP7fedaKap5Ms74bifmVZb/5VKX8ioaFQCOlOsroPqZPu
-	 AjVj/ExiqSemzoeFWNFZSZGRS1yf8xAiTZsxP8dk73OoFSc0/dJ6flpg5X04iLBd0k
-	 9aWPCnKTNbmB0dEAhPDQianXjrwTirhJotlcqTt3DzloTiSkwtBx2BYzQoBYdSHr0h
-	 +2vWjK5HopQLA==
+	b=QXc6XLfsK3xDeSf1qj0DStp7gI0E6dTDN+PDDL12/DWrx08y3VqLGWlNzY7IzZK2U
+	 eyBI3ddum5hod5v8XJqoBAimfnOCpM/6yCNaJhkIERqXDpRRgphrsdt4tpDNMZKm09
+	 SPx4P6m37e9fXc9viV8IIMCH1vHWkjzi2zGZwjO8b0Ysr7FQKaA7Vjv8UTQDf8N7Lb
+	 97w/m7pdMCVlHjxTZz3AShJ4bPsG24uDXRDO7UrqlbtHnuj0+jiUz0yh46u5bmUr1x
+	 gyiG2J02d0eSSWu1luw0T0Zm+3lWKEEeA5Rpsy9eZtLKpvrvse6Q65oh+aKMru1tiB
+	 J+ngV1sk2jHFw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 04D6B56261;
-	Mon, 21 Dec 2026 13:10:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 843A056259;
+	Mon, 21 Dec 2026 13:10:05 +0000 (UTC)
 From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Mon, 21 Dec 2026 13:10:00 +0000
-Subject: [PATCH 6/8] busybox: fix CVE-2026-88840
+Date: Mon, 21 Dec 2026 13:09:58 +0000
+Subject: [PATCH 4/8] busybox: fix CVE-2026-108119
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-busybox-cves-v1-6-a81b58ff5f41@ericsson.com>
+Message-Id: <20261221-busybox-cves-v1-4-a81b58ff5f41@ericsson.com>
 References: <20261221-busybox-cves-v1-0-a81b58ff5f41@ericsson.com>
 In-Reply-To: <20261221-busybox-cves-v1-0-a81b58ff5f41@ericsson.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Yoann Congal <yoann.congal@smile.fr>, 
  Daniel Turull <daniel.turull@ericsson.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797858603; l=3456;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797858603; l=9702;
  i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=7dLZFSUZHuRbuQeZpbVPvBvdL9onjavKj5eBohq6DvE=;
- b=Pi22UyI55rMbbF7sQBya2MNZBnPxaOsakUEvuo5gA49FJVVaOlUF1afBe5AhgiWejNZaIR+Lk
- 7DH7hAPAKEvC+mw6zHWW1mZpy8YLxZNxouMkrok5QGeESWjc0OsFhYH
+ bh=menDtjFXxbpVTbQsjPRfcejEXVkg8YWfcXyWdde2Zlo=;
+ b=fNvRZTZ3kckzztJHQPhHy/GN5w5yc5T5cTl9v8xIgt8eARz13O0BJt2s8BBRmfMFeVdOzZmrh
+ AcvYhZ9pANSCTBRSRG3c4CXvJXmauwIM/ba5io98qNRSelwrhwQ46SC
 X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
  pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
 X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
@@ -75,87 +75,262 @@ Reply-To: daniel.turull@ericsson.com
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 13:10:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253463
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253462
 
 From: Daniel Turull <daniel.turull@ericsson.com>
 
-Backport the upstream fix [1] for CVE-2026-88840 [2], a pre-auth 1-byte
-heap over-read in the TLS server: get_client_hello() reads the
-compression-methods length byte without checking that any data is
-left after the cipher list. The Red Hat report [3] identifies this
-read; [1] makes the length check require that byte. The server code
-was added in 1.38.0 [4], so this version is affected. The
-CVE-to-commit mapping is also recorded in the NixOS tracker [5].
+Backport the two upstream fixes [1][2] for CVE-2026-108119 [3], a tar
+extraction-root escape: deferred symlinks/hardlinks are created
+without checking that their parent path is still inside the
+extraction directory, and a name of exactly ".." is not caught by
+the member-name sanitizer, so a chained symlink ending in ".." lets a
+hardlink land outside it (Red Hat report [4]). [1] treats ".." as
+unsafe; [2] refuses to create a deferred link unless every parent
+component is a real directory, and adds a tar.tests case for this
+attack. The CVE-to-commit mapping is also recorded in Debian bug
+#1150771 [5].
 
-Tested with busybox ptest: no regressions.
+Tested with busybox ptest: no regressions, the new tar test passes.
 
-[1] https://github.com/vda-linux/busybox_mirror/commit/e97224f8fbad11a4d00feaec3391c27ed773f147
-[2] https://nvd.nist.gov/vuln/detail/CVE-2026-88840
-[3] https://bugzilla.redhat.com/show_bug.cgi?id=2531354
-[4] https://security-tracker.debian.org/tracker/CVE-2026-88840
-[5] https://github.com/NixOS/nixpkgs/issues/566430
+[1] https://github.com/vda-linux/busybox_mirror/commit/5da20102b5db249c76edddd2cf608394a1ad34dc
+[2] https://github.com/vda-linux/busybox_mirror/commit/382008b3f07d78e3abbc50d00bb857622dbbfac6
+[3] https://nvd.nist.gov/vuln/detail/CVE-2026-108119
+[4] https://bugzilla.redhat.com/show_bug.cgi?id=2548611
+[5] https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1150771#12
 
 AI-Generated: Uses Kiro (commit message only)
 Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
- .../busybox/busybox/CVE-2026-88840.patch           | 39 ++++++++++++++++++++++
- meta/recipes-core/busybox/busybox_1.38.0.bb        |  1 +
- 2 files changed, 40 insertions(+)
+ .../busybox/busybox/CVE-2026-108119-01.patch       |  32 ++++
+ .../busybox/busybox/CVE-2026-108119-02.patch       | 171 +++++++++++++++++++++
+ meta/recipes-core/busybox/busybox_1.38.0.bb        |   2 +
+ 3 files changed, 205 insertions(+)
 
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88840.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88840.patch
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-108119-01.patch b/meta/recipes-core/busybox/busybox/CVE-2026-108119-01.patch
 new file mode 100644
-index 0000000000..a90204dcc7
+index 0000000000..9191395ccd
 --- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/CVE-2026-88840.patch
-@@ -0,0 +1,39 @@
-+From 351e247b0d87ff804aacda2293a59590f051292c Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-108119-01.patch
+@@ -0,0 +1,32 @@
++From 5da20102b5db249c76edddd2cf608394a1ad34dc Mon Sep 17 00:00:00 2001
 +From: Denys Vlasenko <vda.linux@googlemail.com>
-+Date: Tue, 22 Sep 2026 02:38:38 +0200
-+Subject: [PATCH] tls: fix off-by-one access past the end of the received
-+ packet.
++Date: Fri, 9 Oct 2026 15:09:26 +0200
++Subject: [PATCH] tar: ".." is also an unsafe filename, treat as such
 +
 +Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
 +
-+CVE: CVE-2026-88840
-+Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/e97224f8fbad11a4d00feaec3391c27ed773f147]
++CVE: CVE-2026-108119
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/5da20102b5db249c76edddd2cf608394a1ad34dc]
++Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
++
++---
++ archival/libarchive/unsafe_prefix.c | 6 ++++++
++ 1 file changed, 6 insertions(+)
++
++diff --git a/archival/libarchive/unsafe_prefix.c b/archival/libarchive/unsafe_prefix.c
++index 89a371a7f..ab70ff816 100644
++--- a/archival/libarchive/unsafe_prefix.c
+++++ b/archival/libarchive/unsafe_prefix.c
++@@ -8,6 +8,12 @@
++ const char* FAST_FUNC skip_unsafe_prefix(const char *str)
++ {
++ 	const char *cp = str;
+++
+++	/* if "..": malicious, return "" */
+++	/* (causes harmless errors trying to create or hardlink a file named "") */
+++	if (cp[0] == '.' && cp[1] == '.' && cp[2] == '\0')
+++		return cp + 2;
+++
++ 	while (1) {
++ 		const char *cp2;
++ 		if (*cp == '/') {
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-108119-02.patch b/meta/recipes-core/busybox/busybox/CVE-2026-108119-02.patch
+new file mode 100644
+index 0000000000..074a79b614
+--- /dev/null
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-108119-02.patch
+@@ -0,0 +1,171 @@
++From 996a13581cb8ca27b746b6b0143836e6b1c48b6b Mon Sep 17 00:00:00 2001
++From: Denys Vlasenko <vda.linux@googlemail.com>
++Date: Fri, 9 Oct 2026 16:37:30 +0200
++Subject: [PATCH] tar: protect against Symlink+Hardlink attack
++
++function                                             old     new   delta
++create_links_from_list                                93     190     +97
++
++Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
++
++CVE: CVE-2026-108119
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/382008b3f07d78e3abbc50d00bb857622dbbfac6]
 +Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 +---
-+ networking/tls.c | 6 ++++--
-+ 1 file changed, 4 insertions(+), 2 deletions(-)
++ archival/libarchive/unsafe_symlink_target.c | 54 ++++++++++++++++++---
++ testsuite/tar.tests                         | 39 +++++++++++++--
++ 2 files changed, 81 insertions(+), 12 deletions(-)
 +
-+diff --git a/networking/tls.c b/networking/tls.c
-+index a75642045..6ae51244d 100644
-+--- a/networking/tls.c
-++++ b/networking/tls.c
-+@@ -2467,7 +2467,9 @@ static void get_client_hello(tls_state_t *tls)
-+ 	p += 2;
-+ 	len -= 2;
-+ 
-+-	if (len < cipher_list_len) {
-++	if (len <= cipher_list_len) {
-++		/* The "<=" is subtle: it aborts even if we do have cipher list,
-++		 * but have no compression size byte after it */
-+ 		bb_simple_error_msg_and_die("malformed ClientHello");
++diff --git a/archival/libarchive/unsafe_symlink_target.c b/archival/libarchive/unsafe_symlink_target.c
++index d764c89ab..65c782bdd 100644
++--- a/archival/libarchive/unsafe_symlink_target.c
+++++ b/archival/libarchive/unsafe_symlink_target.c
++@@ -17,26 +17,64 @@ void FAST_FUNC create_or_remember_link(llist_t **link_placeholders,
++ 		return;
 + 	}
++ 	if (symlink(target, linkname) != 0) {
++-		/* shared message */
+++		// shared message
++ 		bb_perror_msg_and_die("can't create %slink '%s' to '%s'",
++ 			"sym", linkname, target
++ 		);
++ 	}
++ }
 + 
-+@@ -2522,7 +2524,7 @@ static void get_client_hello(tls_state_t *tls)
-+ 	len -= cipher_list_len;
+++static int all_dir_components_are_dirs(char *path)
+++{
+++	struct stat sb;
+++	char *slash;
+++
+++	slash = path;
+++	while ((slash = strchr(slash, '/')) != NULL) {
+++		int ok;
+++		*slash = '\0';
+++		ok = (lstat(path, &sb) == 0 && S_ISDIR(sb.st_mode));
+++		*slash++ = '/';
+++		if (!ok)
+++			return 0;
+++	}
+++	return 1;
+++}
+++
++ void FAST_FUNC create_links_from_list(llist_t *list)
++ {
+++	// This idea sounds better (fewer file ops):
+++        //  Create hardlinks first, then symlinks.
+++	// ^^^ but it breaks the "hardlink to symlink" case:
+++	//  mkdir dir
+++	//  >dir/a
+++	//  ln -s ../dir/a dir/b
+++	//  ln dir/b dir/c
+++	//  mkdir new; tar cf - dir/a dir/b dir/c | tar -C new -xvf -
+++	// On extract, 'c' will have no 'b' to be a hardlink to.
+++
++ 	while (list) {
++ 		char *target;
+++		char *linkname = list->data + 1;
 + 
-+ 	/* Skip compression methods */
-+-	len -= 1 + p[0];
-++	len -= 1 + p[0]; /* touching p[0] is allowed: len was > cipher_list_len */
-+ 	p += 1 + p[0];
++-		target = list->data + 1 + strlen(list->data + 1) + 1;
++-		if ((*list->data ? link : symlink) (target, list->data + 1)) {
++-			/* shared message */
++-			bb_error_msg_and_die("can't create %slink '%s' to '%s'",
++-				*list->data ? "hard" : "sym",
++-				list->data + 1, target
+++		target = linkname + strlen(linkname) + 1;
+++
+++		// Check whether the linkname has suspicious components:
+++		// SYMLINK_OUTSIDE_EXTRACT_DIR/etc/passwd sort of thing.
+++		// (Our delayed creation of symlinks is not defending against it,
+++		// we could create SYMLINK_OUTSIDE_EXTRACT_DIR ourself!)
+++		if (!all_dir_components_are_dirs(linkname)) {
+++			errno = ENOTDIR;
+++			goto err;
+++		}
+++		if ((list->data[0] ? link : symlink) (target, linkname)) {
+++			// shared message
+++ err:
+++			bb_perror_msg_and_die("can't create %slink '%s' to '%s'",
+++				list->data[0] ? "hard" : "sym",
+++				linkname, target
++ 			);
++-			/* Note: GNU tar 1.34 errors out only _after_ all links are (attempted to be) created */
+++			// Note: GNU tar 1.34 errors out only _after_ all links are (attempted to be) created
++ 		}
++ 		list = list->link;
++ 	}
++diff --git a/testsuite/tar.tests b/testsuite/tar.tests
++index 83fa58eac..bbccb1958 100755
++--- a/testsuite/tar.tests
+++++ b/testsuite/tar.tests
++@@ -280,7 +280,7 @@ optional UUDECODE FEATURE_TAR_AUTODETECT FEATURE_SEAMLESS_BZ2
++ testing "tar does not extract into symlinks" "\
++ >>/tmp/passwd && uudecode -o input && tar xf input 2>&1 && rm passwd; cat /tmp/passwd; echo \$?
++ " "\
++-tar: can't create symlink 'passwd' to '/tmp/passwd'
+++tar: can't create symlink 'passwd' to '/tmp/passwd': File exists
++ 0
++ " \
++ "" "\
++@@ -300,7 +300,7 @@ optional UUDECODE FEATURE_TAR_AUTODETECT FEATURE_SEAMLESS_BZ2
++ testing "tar -k does not extract into symlinks" "\
++ >>/tmp/passwd && uudecode -o input && tar xf input -k 2>&1 && rm passwd; cat /tmp/passwd; echo \$?
++ " "\
++-tar: can't create symlink 'passwd' to '/tmp/passwd'
+++tar: can't create symlink 'passwd' to '/tmp/passwd': File exists
++ 0
++ " \
++ "" "\
++@@ -350,7 +350,7 @@ ls symlink/bb_test_evilfile
++ anything.txt
++ symlink
++ symlink/bb_test_evilfile
++-tar: can't create symlink 'symlink' to '/tmp'
+++tar: can't create symlink 'symlink' to '/tmp': File exists
++ 1
++ ls: /tmp/bb_test_evilfile: No such file or directory
++ ls: bb_test_evilfile: No such file or directory
++@@ -376,7 +376,7 @@ mkdir dir
++ ln -s ../dir/a dir/b
++ ln dir/b dir/c
++ mkdir new
++-tar cf - dir/* | tar -C new -xvf - 2>&1
+++tar cf - dir/a dir/b dir/c | tar -C new -xvf - 2>&1
++ ' "\
++ dir/a
++ dir/b
++@@ -386,4 +386,35 @@ dir/c
++ SKIP=
++ cd .. || exit 1; rm -rf tar.tempdir 2>/dev/null
 + 
-+ 	/* Parse extensions if present */
+++mkdir tar.tempdir && cd tar.tempdir || exit 1
+++testing "tar Symlink+Hardlink attack: create symlink-to-outside and then create a hardlink in it" '\
+++exec 2>&1
+++mkdir 2tar || exit 1
+++(
+++cd 2tar || exit 1
+++ln -s ..    gate
+++ln -s gate  alias
+++ln -s alias portal
+++          > seed
+++ln     seed portal/ESCAPED
+++#^^^ the ESCAPED file is actually in ..!
+++tar cf 2tar.tar \
+++        alias \
+++        gate \
+++        portal \
+++        seed \
+++        portal/ESCAPED
+++rm portal/ESCAPED alias gate portal seed
+++tar xf 2tar.tar
+++echo $?
+++)
+++test -e ESCAPED && echo "ESCAPED!"
+++' "\
+++tar: can't create directory 'portal': No such file or directory
+++tar: can't create hardlink 'portal/ESCAPED' to 'seed': Not a directory
+++1
+++" \
+++"" ""
+++cd .. || exit 1; rm -rf tar.tempdir 2>/dev/null
+++
++ exit $FAILCOUNT
 diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-core/busybox/busybox_1.38.0.bb
-index f24c741af2..178194846a 100644
+index e775aae3a0..b49a13e48e 100644
 --- a/meta/recipes-core/busybox/busybox_1.38.0.bb
 +++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
-@@ -69,6 +69,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://CVE-2026-108119-01.patch \
-            file://CVE-2026-108119-02.patch \
-            file://CVE-2026-88831.patch \
-+           file://CVE-2026-88840.patch \
+@@ -66,6 +66,8 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
+            file://CVE-2026-88830.patch \
+            file://CVE-2026-88832.patch \
+            file://CVE-2026-88839.patch \
++           file://CVE-2026-108119-01.patch \
++           file://CVE-2026-108119-02.patch \
             "
  SRC_URI:append:libc-musl = " file://musl.cfg"
  SRC_URI:append:x86-64 = " file://sha_accel.cfg"
