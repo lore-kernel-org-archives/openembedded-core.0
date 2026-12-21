@@ -1,81 +1,371 @@
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.44592.1797831594204118821
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.44414.1797831593345492831
  for <openembedded-core@lists.openembedded.org>;
- Sun, 20 Dec 2026 21:39:55 -0800
+ Sun, 20 Dec 2026 21:39:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=e8mVw98c;
- spf=pass (domain: smile.fr, ip: 209.85.221.54, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efce145bdbso399739f8f.0
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=gljUeP3a;
+ spf=pass (domain: smile.fr, ip: 209.85.221.46, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efce28383aso405284f8f.1
         for <openembedded-core@lists.openembedded.org>; Sun, 20 Dec 2026 21:39:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797831593; x=1798436393; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Fj1idLlieC37saU7/la7NQF4BQrosgIGv9grCUz8rKs=;
-        b=e8mVw98cPZR2yhm5wJWTZgp7liahl+cjLw96gSCUkwO15BYFk18EzxxuvhHQISA5+M
-         j8lfbdeOKU25VQowapuMlY2LznirDAwma5TZdgeuZkTYF+Di/DLQ0rZ8/UNaAHVXpB+Z
-         Eq38iI9/iMfJfn4YxK3CTFPNUH+7BOQdnRgIQfMMuk/t2jKcu/pE/ShTBwSC4BkLzzWi
-         lsoPP5gRst9uzGohPTiOajTXJ3M+Qcvit4yUf5oGBcm9R5SfmYgRRSQAD66Vele1yubH
-         hQLjZMqsE8uN+JEVM3zRX4gQqfM0o5qgA8jtoOlkbnGQ04ZU7F+ENqiVYV3PPc4Lgwp5
-         lH1w==
+        d=smile.fr; s=google2; t=1797831592; x=1798436392; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hAribtlN9DyUKy9FyWwm+XASiCjtPbpxkbpPD8k/+nY=;
+        b=gljUeP3akxRfDQIwSG3mNmoHFHjr2UVVqHJZacwQqkSQIylq7mqjyfyPagYzhKcfP7
+         OHuqiI6pnLqu91jrQuuEOM5ctsosn7SCDWfxhqJVZBW9lsflG8JGxdPyMmujyiSLY8XJ
+         V/6UMO8sxfw+7+P3MYffNPevUNN4Vm9TEff7LYdd9tS8PkhwMUxEPclRj1YVgJSbVbbb
+         EO93UzAjlfctnKMtQPzSVPDoBhgBBJykL0uiLOFvZHDavMxRep2Z9WRN51Qgk1921Z1d
+         nLr/YxhgxWlvkw4JUtzA3Jaw+kb1Zy7MhAivCxINRABm9UiQBTz9ufW8eZ/u56zhP+Ho
+         OKEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797831593; x=1798436393;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Fj1idLlieC37saU7/la7NQF4BQrosgIGv9grCUz8rKs=;
-        b=JFAntZqMdxS9/IJ2Ji+T0BOx7ynx24MaKkTIJE9CbFQLHTjLUxUXbAuX+XjaIouTYs
-         PNZjfmWXZBdGp5VkFT5hzN/u6xql3GzNPwnbM1WSNs1bEVQCW9mzAfd8PMIhA2sboJ1m
-         ybOYTVYuXI8iiEWsY5KM3W+GU8uoStL0ksfayHKv5THRH8eC/GnQ/FBrjWZcgOkj8uBE
-         OLUA/DhMSjzchWCn4dbYiR4QvEHqPGKW+A9NVoHlfHFdBdafyhkfrJaBom5NqfnxY6kw
-         qevrf/ZQgNoOMKALNuj3kWm39VvNQ0o9cUd1q+8EkMryNdwxga7W+sgxaS3Hor10coXR
-         Jzjg==
-X-Gm-Message-State: AB4q+uHTm+vT6hldzxg/Ha33dCKj+PQOYT4mdQMyxHMOyAWF13wxdDkj
-	9dG6L3H/rPsk3T4+vTao86/oJ652TQ+3H5oJxCM/mUFrcIi0Ve9EQCs/CX+56D2SUqjPgDxnJVl
-	2URkLTpw=
-X-Gm-Gg: AZFdTZfqQeeD+0MV4APXQBOniB4NNlP5MDIKKPzbTYg8Cq57FiHvq5THL7IF40KKeGg
-	laIkGx/5VsqUxwGy3ail0LPDMFLW6rtuv/XVjEThZ7aKXSZy0IzX/wO3R+oNI4nX/Om4y+Xvcaa
-	u17mt0jmaC7o4I5XBxTpuAQFvqDMsxWcDASmcZnE43/Oq//C8UT4HuH7QZUTQxL1HX3KFXnAFXs
-	rw6lswWSF11E0/t9pZSczgTpbSV7Qzd8AjYwJqy08soVXIYvzo4XX9t92+Jg6Jpo7ABx4o6NFD9
-	sb4xY0vTobH7AxJBFXI36IbFOuMbsNBK6yfiJNlkcEfyZSjMBS4BcQ8Q9CoF19Oz3pHFJtpeuFj
-	eykiiwazyp96pT2yjW1E1dVPiCt1roWSzuyLEAW0ROL4mXA7H/boSCUrgS0BoF8ALlNp9rpABS7
-	buZCtnyDoL8f+FeXIuO9LUT5uhK5KjPs+zKvIRYF1xMwdlEJ17jqtUcUBjrXWwzxEXlCZSjPFjr
-	EAlmhWdt4PqNdum0+YNxiN/xG7jnCBrAJjqV1zKNVv04J2DudKcWbIJU4+iePmK7tUrK/S6jX9O
-	kk0vgVuZzV9rWMqkS+FC/8VGRkXPQgc18J27AImB3Lzs8BkZ24N+ivfAwmkWq/CCJzoNWeFOnoE
-	UhNJ7kbhCXBn1FD+teKk4stxN3W3LstQBqLwB9ykjMSo4zuP7nHdJDLg547PBB+jWNRGhGWhZLj
-	c+sMKtHwQhTOmTtSaBool7CMawZLJFLzqvTBnaaJk79w==
-X-Received: by 2002:a05:6000:25c6:b0:4ef:a434:83e2 with SMTP id ffacd0b85a97d-4efa4348543mr4928271f8f.40.1797831591377;
-        Sun, 20 Dec 2026 21:39:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797831592; x=1798436392;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hAribtlN9DyUKy9FyWwm+XASiCjtPbpxkbpPD8k/+nY=;
+        b=QhvoCe5LagOHS9MSrRNXB/6VZZRHeqmeuIOw1BMyve1KlVBxosQVWtLl15sHnOfij4
+         V1sFBA5+7UkIB0hfRxAZdnHq6iq/dZQhpPCSanino16NpJbaDs4anx4Jzc8LZptVkJJa
+         v0VLeWdqcV1VVr3JRJybkj4NaZJfEFcj/EFDgInrj0cDicNYNXElW2DSFSuY5GptYaDM
+         kuUmaDyAye7OESRZgIadpB59JZgEVvS4d0A9AaIWButx5AqRuLfLuTW0OtmO6SgVd7gb
+         AOoSVY8M2dJuV8rH0DDjZLxEhjNKezuGub6aar6XgjNyHNHopVDh38Xx9u1vYo0UNYdm
+         xceg==
+X-Gm-Message-State: AB4q+uEEN3F8DkFClToCmprgGL+N1m+CLxTUSoAmLO2Ix4grSc8o1ycN
+	E2pxOBRN7CTXd6/RZM6lzqVip+XnfxzudJZ6Pqjq0a+QqA9jElYiXscuqKXfq7//ESVrjk/R6VP
+	7nh5gk14=
+X-Gm-Gg: AZFdTZffbquuOS1MiNTmxDwaebuEeXlz4rZt0jqUPDEn3enM8buCuYHlYotCeNSvMym
+	dKji0i4XyIWDSD3I1fEe7XLN6karildS1AsJer8c3ElDUNtS63uW8tiH/MBDkVTdGaIgNIIlSoJ
+	kA4IucSp9Y+D223by5kFCAmQ2z3jJ6u8wucgePN5iRpaAQQ1OV1++SOP43Kp9n+npvkYR2foTGv
+	iKp3gOTSy378YPV9W16wrXem/7WPOR4yxykpIo1AtNJBFPrSl35hexzgREaRW8GoYHbtvrvDHbs
+	yb7cL7xOlWnvP9cqW5vRFNhB9W3OXlqViIrXVXjEl/1P8TChPHfQI7NJPOYHxk3zT9Q4DHMg+Xi
+	1B3hgW8xNHuybqrhHEFzZeXASdWiYr2yk8uLVQJ7pyeh3d2k+bYiAp2J6xlz14Mc+V5pAZ6QCKJ
+	e74AICrjMsm/Sfq6soln5QubND55F0kLDgVUtZiHQuQXE6Moo/BeczhMaK0FiLxO9MPKWC3Mtj8
+	EwxxE1Xb+DIkqSYrP4wMkRKaYXBvAGJ3SXN5ZP/RbuJwKPKIPncNtzbYe45XY7EL+IOOqCaivWO
+	rQN7bbqEfib2+sdVitbou0wcJbTxZRlb2heJtNt58Q96mNB8SHetc9W+EI/P4lDNJuM+pAdLNSS
+	RS7D7CmEVRzPQ2ohCPBo7IgPIifZPcaAWgoC83Gy9gG6a2a3tXUclPZ8s7CcpzH2N+GhZ/Dh13C
+	EWIaSUZQAkM0WIpnfU5IPWgg==
+X-Received: by 2002:a5d:59c2:0:b0:4ef:b90d:7c7c with SMTP id ffacd0b85a97d-4efb90d88d8mr4027010f8f.26.1797831590461;
+        Sun, 20 Dec 2026 21:39:50 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from runner-ekioero5r-project-19509-concurrent-0.idf.intranet (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm13317324f8f.44.2026.12.20.21.39.50
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm13317324f8f.44.2026.12.20.21.39.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:39:50 -0800 (PST)
+        Sun, 20 Dec 2026 21:39:49 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: OE-Core ML <openembedded-core@lists.openembedded.org>,
 	Yocto Security ML <yocto-security@lists.yoctoproject.org>
-Subject: OE-core CVE metrics for master on Mon Dec 21 04:03:49 2026
-Date: Mon, 21 Dec 2026 05:39:47 +0000
-Message-ID: <20261221053949.22-2-yoann.congal@smile.fr>
+Subject: OE-core CVE metrics for blacksail on Mon Dec 21 04:30:51 2026
+Date: Mon, 21 Dec 2026 05:39:46 +0000
+Message-ID: <20261221053949.22-1-yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221053949.22-1-yoann.congal@smile.fr>
-References: <20261221053949.22-1-yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 05:39:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253432
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253430
 Content-Type: text/plain; charset="utf-8"
 
-Branch: master
+Branch: blacksail
 
-New this week: 356 CVEs
+New this week: 667 CVEs
+CVE-2021-47645 (CVSSv3: 5.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2021-47645 *
+CVE-2025-59529 (CVSSv3: 5.5): avahi https://nvd.nist.gov/vuln/detail/CVE-2025-59529 *
+CVE-2026-99283 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99283 *
+CVE-2026-99309 (CVSSv3: 8.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99309 *
+CVE-2026-99311 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99311 *
+CVE-2026-99312 (CVSSv3: 8.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99312 *
+CVE-2026-99332 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99332 *
+CVE-2026-99336 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99336 *
+CVE-2026-99350 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99350 *
+CVE-2026-99355 (CVSSv3: 8.1): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99355 *
+CVE-2026-99356 (CVSSv3: 9.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99356 *
+CVE-2026-99386 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99386 *
+CVE-2026-99388 (CVSSv3: 8.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99388 *
+CVE-2026-99417 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99417 *
+CVE-2026-99418 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99418 *
+CVE-2026-99431 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99431 *
+CVE-2026-99442 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99442 *
+CVE-2026-99480 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99480 *
+CVE-2026-99481 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99481 *
+CVE-2026-99491 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99491 *
+CVE-2026-99493 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99493 *
+CVE-2026-99503 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99503 *
+CVE-2026-99507 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99507 *
+CVE-2026-99534 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99534 *
+CVE-2026-99535 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99535 *
+CVE-2026-99536 (CVSSv3: 7.1): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99536 *
+CVE-2026-99539 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99539 *
+CVE-2026-99555 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99555 *
+CVE-2026-99558 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99558 *
+CVE-2026-99570 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99570 *
+CVE-2026-99571 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99571 *
+CVE-2026-99582 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99582 *
+CVE-2026-99594 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99594 *
+CVE-2026-99600 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99600 *
+CVE-2026-99604 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99604 *
+CVE-2026-99631 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99631 *
+CVE-2026-99636 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99636 *
+CVE-2026-99654 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99654 *
+CVE-2026-99673 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99673 *
+CVE-2026-99676 (CVSSv3: 9.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99676 *
+CVE-2026-99681 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99681 *
+CVE-2026-99682 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99682 *
+CVE-2026-99687 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99687 *
+CVE-2026-99690 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99690 *
+CVE-2026-99709 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99709 *
+CVE-2026-99711 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99711 *
+CVE-2026-99722 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99722 *
+CVE-2026-99723 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99723 *
+CVE-2026-99726 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99726 *
+CVE-2026-99731 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99731 *
+CVE-2026-99765 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99765 *
+CVE-2026-99768 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99768 *
+CVE-2026-99784 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99784 *
+CVE-2026-99823 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99823 *
+CVE-2026-99827 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99827 *
+CVE-2026-99834 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99834 *
+CVE-2026-99836 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99836 *
+CVE-2026-99840 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99840 *
+CVE-2026-99841 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99841 *
+CVE-2026-99847 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99847 *
+CVE-2026-99853 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99853 *
+CVE-2026-99854 (CVSSv3: 8.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99854 *
+CVE-2026-99870 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99870 *
+CVE-2026-99873 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99873 *
+CVE-2026-99909 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99909 *
+CVE-2026-99911 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99911 *
+CVE-2026-99927 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99927 *
+CVE-2026-99928 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99928 *
+CVE-2026-99934 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99934 *
+CVE-2026-99950 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99950 *
+CVE-2026-99951 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99951 *
+CVE-2026-99952 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99952 *
+CVE-2026-99954 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99954 *
+CVE-2026-100011 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100011 *
+CVE-2026-100028 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100028 *
+CVE-2026-100047 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100047 *
+CVE-2026-100053 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100053 *
+CVE-2026-100056 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100056 *
+CVE-2026-100092 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100092 *
+CVE-2026-100093 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100093 *
+CVE-2026-111480 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111480 *
+CVE-2026-111481 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111481 *
+CVE-2026-111482 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111482 *
+CVE-2026-111484 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111484 *
+CVE-2026-111878 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111878 *
+CVE-2026-111950 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111950 *
+CVE-2026-111951 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111951 *
+CVE-2026-111952 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111952 *
+CVE-2026-111953 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111953 *
+CVE-2026-111954 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111954 *
+CVE-2026-115528 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-115528 *
+CVE-2026-124332 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-124332 *
+CVE-2026-124334 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-124334 *
+CVE-2026-124335 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-124335 *
+CVE-2026-125700 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-125700 *
+CVE-2026-125701 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-125701 *
+CVE-2026-138825 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138825 *
+CVE-2026-138840 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138840 *
+CVE-2026-138851 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138851 *
+CVE-2026-138859 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138859 *
+CVE-2026-138865 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138865 *
+CVE-2026-138867 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138867 *
+CVE-2026-138872 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138872 *
+CVE-2026-138884 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138884 *
+CVE-2026-138890 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138890 *
+CVE-2026-138891 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138891 *
+CVE-2026-138902 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138902 *
+CVE-2026-138916 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138916 *
+CVE-2026-138925 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138925 *
+CVE-2026-138933 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138933 *
+CVE-2026-138976 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138976 *
+CVE-2026-138983 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138983 *
+CVE-2026-138996 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138996 *
+CVE-2026-139005 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139005 *
+CVE-2026-139008 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139008 *
+CVE-2026-139018 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139018 *
+CVE-2026-139019 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139019 *
+CVE-2026-139020 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139020 *
+CVE-2026-139065 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139065 *
+CVE-2026-139071 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139071 *
+CVE-2026-139075 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139075 *
+CVE-2026-139078 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139078 *
+CVE-2026-139082 (CVSSv3: 8.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139082 *
+CVE-2026-139085 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139085 *
+CVE-2026-139089 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139089 *
+CVE-2026-139092 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139092 *
+CVE-2026-139098 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139098 *
+CVE-2026-139121 (CVSSv3: 9.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139121 *
+CVE-2026-139127 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139127 *
+CVE-2026-139138 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139138 *
+CVE-2026-139144 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139144 *
+CVE-2026-139188 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139188 *
+CVE-2026-139194 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139194 *
+CVE-2026-139218 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139218 *
+CVE-2026-139223 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139223 *
+CVE-2026-139224 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139224 *
+CVE-2026-139243 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139243 *
+CVE-2026-139251 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139251 *
+CVE-2026-139275 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139275 *
+CVE-2026-139277 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139277 *
+CVE-2026-139280 (CVSSv3: 7.1): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139280 *
+CVE-2026-139294 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139294 *
+CVE-2026-139296 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139296 *
+CVE-2026-139299 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139299 *
+CVE-2026-139326 (CVSSv3: 8.1): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139326 *
+CVE-2026-139332 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139332 *
+CVE-2026-139349 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139349 *
+CVE-2026-139361 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139361 *
+CVE-2026-139369 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139369 *
+CVE-2026-139381 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139381 *
+CVE-2026-139391 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139391 *
+CVE-2026-139420 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139420 *
+CVE-2026-139421 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139421 *
+CVE-2026-139434 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139434 *
+CVE-2026-139457 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139457 *
+CVE-2026-139466 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139466 *
+CVE-2026-139470 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139470 *
+CVE-2026-139476 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139476 *
+CVE-2026-139477 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139477 *
+CVE-2026-139483 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139483 *
+CVE-2026-139497 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139497 *
+CVE-2026-139503 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139503 *
+CVE-2026-139516 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139516 *
+CVE-2026-139538 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139538 *
+CVE-2026-139564 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139564 *
+CVE-2026-139590 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139590 *
+CVE-2026-139606 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139606 *
+CVE-2026-139618 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139618 *
+CVE-2026-139620 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139620 *
+CVE-2026-139625 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139625 *
+CVE-2026-139636 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139636 *
+CVE-2026-139643 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139643 *
+CVE-2026-139644 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139644 *
+CVE-2026-139645 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139645 *
+CVE-2026-139668 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139668 *
+CVE-2026-139671 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139671 *
+CVE-2026-139691 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139691 *
+CVE-2026-139694 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139694 *
+CVE-2026-139697 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139697 *
+CVE-2026-139705 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139705 *
+CVE-2026-139714 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139714 *
+CVE-2026-139723 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139723 *
+CVE-2026-139738 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139738 *
+CVE-2026-139745 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139745 *
+CVE-2026-139753 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139753 *
+CVE-2026-139755 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139755 *
+CVE-2026-139774 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139774 *
+CVE-2026-139793 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139793 *
+CVE-2026-139800 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-139800 *
 CVE-2026-139841 (CVSSv3: 5.5): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-139841 *
 CVE-2026-139842 (CVSSv3: 6.2): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-139842 *
 CVE-2026-139843 (CVSSv3: 5.5): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-139843 *
 CVE-2026-139845 (CVSSv3: 5.5): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-139845 *
 CVE-2026-141533 (CVSSv4: 5.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-141533 *
+CVE-2026-142806 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142806 *
+CVE-2026-142841 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142841 *
+CVE-2026-142857 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142857 *
+CVE-2026-142872 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142872 *
+CVE-2026-142878 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142878 *
+CVE-2026-142881 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142881 *
+CVE-2026-142901 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142901 *
+CVE-2026-142907 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142907 *
+CVE-2026-142909 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142909 *
+CVE-2026-142914 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142914 *
+CVE-2026-142921 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142921 *
+CVE-2026-142930 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142930 *
+CVE-2026-142936 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142936 *
+CVE-2026-142939 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142939 *
+CVE-2026-142940 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142940 *
+CVE-2026-142954 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142954 *
+CVE-2026-142956 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142956 *
+CVE-2026-142980 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142980 *
+CVE-2026-142989 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142989 *
+CVE-2026-143013 (CVSSv3: 7.1): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143013 *
+CVE-2026-143016 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143016 *
+CVE-2026-143032 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143032 *
+CVE-2026-143035 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143035 *
+CVE-2026-143037 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143037 *
+CVE-2026-143041 (CVSSv3: 8.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143041 *
+CVE-2026-143042 (CVSSv3: 8.1): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143042 *
+CVE-2026-143044 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143044 *
+CVE-2026-143067 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143067 *
+CVE-2026-143070 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143070 *
+CVE-2026-143071 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143071 *
+CVE-2026-143086 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143086 *
+CVE-2026-143092 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143092 *
+CVE-2026-143093 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143093 *
+CVE-2026-143115 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143115 *
+CVE-2026-143116 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143116 *
+CVE-2026-143133 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143133 *
+CVE-2026-143134 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143134 *
+CVE-2026-143138 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143138 *
+CVE-2026-143155 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143155 *
+CVE-2026-143173 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143173 *
+CVE-2026-143181 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143181 *
+CVE-2026-143213 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143213 *
+CVE-2026-143220 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143220 *
+CVE-2026-143221 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143221 *
+CVE-2026-143222 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143222 *
+CVE-2026-143223 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143223 *
+CVE-2026-143238 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143238 *
+CVE-2026-143241 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143241 *
+CVE-2026-143242 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143242 *
+CVE-2026-143257 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143257 *
+CVE-2026-143261 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143261 *
+CVE-2026-143268 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143268 *
+CVE-2026-143271 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143271 *
+CVE-2026-143277 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143277 *
+CVE-2026-143307 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143307 *
+CVE-2026-143330 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143330 *
+CVE-2026-143332 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143332 *
+CVE-2026-143334 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143334 *
+CVE-2026-143364 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143364 *
+CVE-2026-143365 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143365 *
+CVE-2026-143375 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143375 *
+CVE-2026-143378 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143378 *
+CVE-2026-143407 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143407 *
+CVE-2026-143408 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143408 *
+CVE-2026-143432 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143432 *
+CVE-2026-143439 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143439 *
+CVE-2026-143444 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143444 *
+CVE-2026-143480 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143480 *
+CVE-2026-143502 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143502 *
+CVE-2026-143503 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143503 *
+CVE-2026-143505 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143505 *
+CVE-2026-143525 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143525 *
+CVE-2026-143530 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143530 *
+CVE-2026-143534 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143534 *
+CVE-2026-143546 (CVSSv3: 7.3): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143546 *
+CVE-2026-143547 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143547 *
+CVE-2026-143580 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143580 *
+CVE-2026-143600 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143600 *
+CVE-2026-143604 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143604 *
+CVE-2026-143616 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143616 *
+CVE-2026-143629 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143629 *
+CVE-2026-143638 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143638 *
+CVE-2026-143665 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143665 *
+CVE-2026-143673 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143673 *
+CVE-2026-143676 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143676 *
+CVE-2026-143678 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143678 *
+CVE-2026-143699 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143699 *
+CVE-2026-143702 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143702 *
+CVE-2026-143722 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143722 *
+CVE-2026-143731 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143731 *
+CVE-2026-143746 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143746 *
+CVE-2026-143752 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143752 *
+CVE-2026-143763 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143763 *
+CVE-2026-143768 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143768 *
+CVE-2026-143778 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143778 *
+CVE-2026-143779 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143779 *
+CVE-2026-143783 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143783 *
+CVE-2026-143784 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143784 *
+CVE-2026-143788 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143788 *
+CVE-2026-145353 (CVSSv3: 5.3, CVSSv4: 5.8): avahi https://nvd.nist.gov/vuln/detail/CVE-2026-145353 *
+CVE-2026-145354 (CVSSv3: 5.5, CVSSv4: 6.8): avahi https://nvd.nist.gov/vuln/detail/CVE-2026-145354 *
+CVE-2026-145899 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-145899 *
+CVE-2026-145909 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-145909 *
+CVE-2026-145914 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-145914 *
 CVE-2026-145930 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-145930 *
 CVE-2026-145932 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-145932 *
 CVE-2026-145933 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-145933 *
@@ -383,6 +673,7 @@ CVE-2026-152646 (CVSSv3: 3.7, CVSSv4: 6.3): avahi https://nvd.nist.gov/vuln/deta
 CVE-2026-152877 (CVSSv3: 7.5, CVSSv4: 8.7): lighttpd https://nvd.nist.gov/vuln/detail/CVE-2026-152877 *
 CVE-2026-152923 (CVSSv3: 4.4, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-152923 *
 CVE-2026-154165 (CVSSv3: 8.2, CVSSv4: 8.8): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-154165 *
+CVE-2026-154236 (CVSSv3: 6.5): webkitgtk https://nvd.nist.gov/vuln/detail/CVE-2026-154236 *
 CVE-2026-154428 (CVSSv3: 6.5, CVSSv4: 7.1): libgit2:libgit2-native https://nvd.nist.gov/vuln/detail/CVE-2026-154428 *
 CVE-2026-154429 (CVSSv3: 4.3, CVSSv4: 5.3): libgit2:libgit2-native https://nvd.nist.gov/vuln/detail/CVE-2026-154429 *
 CVE-2026-154462 (CVSSv3: 6.8, CVSSv4: 7.0): libgit2:libgit2-native https://nvd.nist.gov/vuln/detail/CVE-2026-154462 *
@@ -391,6 +682,15 @@ CVE-2026-154739 (CVSSv3: 7.8, CVSSv4: 8.5): sqlite3:sqlite3-native https://nvd.n
 CVE-2026-154740 (CVSSv3: 7.8, CVSSv4: 8.5): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-154740 *
 CVE-2026-154741 (CVSSv3: 4.4, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-154741 *
 CVE-2026-154742 (CVSSv3: 4.4, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-154742 *
+CVE-2026-154752 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154752 *
+CVE-2026-154757 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154757 *
+CVE-2026-154762 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154762 *
+CVE-2026-154763 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154763 *
+CVE-2026-154764 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154764 *
+CVE-2026-154766 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154766 *
+CVE-2026-154767 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154767 *
+CVE-2026-154768 (CVSSv3: 5.8, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154768 *
+CVE-2026-154770 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154770 *
 CVE-2026-155025 (CVSSv3: 7.0, CVSSv4: 7.3): sudo https://nvd.nist.gov/vuln/detail/CVE-2026-155025 *
 CVE-2026-155333 (CVSSv4: 5.7): vim:vim-tiny https://nvd.nist.gov/vuln/detail/CVE-2026-155333 *
 CVE-2026-155334 (CVSSv4: 6.8): vim:vim-tiny https://nvd.nist.gov/vuln/detail/CVE-2026-155334 *
@@ -400,6 +700,14 @@ CVE-2026-155337 (CVSSv4: 5.7): vim:vim-tiny https://nvd.nist.gov/vuln/detail/CVE
 CVE-2026-155675 (CVSSv3: 3.6, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-155675 *
 CVE-2026-155918 (CVSSv3: 7.0, CVSSv4: 7.3): sudo https://nvd.nist.gov/vuln/detail/CVE-2026-155918 *
 CVE-2026-156182 (CVSSv3: 5.5, CVSSv4: 6.8): libxml2:libxml2-native https://nvd.nist.gov/vuln/detail/CVE-2026-156182 *
+CVE-2026-156327 (CVSSv3: 5.5, CVSSv4: 6.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156327 *
+CVE-2026-156328 (CVSSv3: 5.5, CVSSv4: 6.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156328 *
+CVE-2026-156329 (CVSSv3: 5.5, CVSSv4: 6.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156329 *
+CVE-2026-156330 (CVSSv3: 3.3, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156330 *
+CVE-2026-156332 (CVSSv3: 6.1, CVSSv4: 6.9): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156332 *
+CVE-2026-156333 (CVSSv3: 3.3, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156333 *
+CVE-2026-156334 (CVSSv3: 5.5, CVSSv4: 6.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156334 *
+CVE-2026-156335 (CVSSv3: 6.1, CVSSv4: 6.9): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156335 *
 CVE-2026-156392 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156392 *
 CVE-2026-156393 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156393 *
 CVE-2026-156394 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156394 *
@@ -428,19 +736,123 @@ CVE-2026-156416 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/det
 CVE-2026-156417 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156417 *
 CVE-2026-156418 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156418 *
 
-Removed this week: 8 CVEs
-CVE-2026-2574 (CVSSv3: 5.4): glib-networking https://nvd.nist.gov/vuln/detail/CVE-2026-2574 *
-CVE-2026-103945 (CVSSv3: 5.9): grub:grub-efi:grub-native https://nvd.nist.gov/vuln/detail/CVE-2026-103945 *
+Removed this week: 111 CVEs
+CVE-2026-17025 (CVSSv3: 6.4): graphene https://nvd.nist.gov/vuln/detail/CVE-2026-17025 *
+CVE-2026-19672 (CVSSv4: 6.3): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-19672 *
+CVE-2026-35190 (CVSSv3: 5.3): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-35190 *
+CVE-2026-82560 (CVSSv3: 7.5): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-82560 *
+CVE-2026-84785 (CVSSv3: 6.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-84785 *
+CVE-2026-84786 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-84786 *
+CVE-2026-85091 (CVSSv3: 7.4, CVSSv4: 8.3): zlib:zlib-native https://nvd.nist.gov/vuln/detail/CVE-2026-85091 *
+CVE-2026-88806 (CVSSv3: 7.5): libx11:libx11-native https://nvd.nist.gov/vuln/detail/CVE-2026-88806 *
+CVE-2026-88807 (CVSSv4: 8.9): libxrender:libxrender-native https://nvd.nist.gov/vuln/detail/CVE-2026-88807 *
+CVE-2026-88812 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-88812 *
+CVE-2026-88822 (CVSSv3: 6.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-88822 *
+CVE-2026-88823 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-88823 *
+CVE-2026-90828 (CVSSv2: 4.3, CVSSv3: 6.6, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-90828 *
+CVE-2026-91781 (CVSSv2: 1.7, CVSSv3: 3.3, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-91781 *
+CVE-2026-91782 (CVSSv2: 1.7, CVSSv3: 3.3, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-91782 *
+CVE-2026-92386 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-92386 *
+CVE-2026-92391 (CVSSv3: 7.5): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-92391 *
+CVE-2026-93515 (CVSSv4: 6.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93515 *
+CVE-2026-93516 (CVSSv3: 5.5): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93516 *
+CVE-2026-93517 (CVSSv4: 8.5): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93517 *
+CVE-2026-93518 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93518 *
+CVE-2026-93519 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93519 *
+CVE-2026-93520 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93520 *
+CVE-2026-93521 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93521 *
+CVE-2026-93522 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93522 *
+CVE-2026-93523 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93523 *
+CVE-2026-93524 (CVSSv4: 6.9): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93524 *
+CVE-2026-93536 (CVSSv3: 5.3): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-93536 *
+CVE-2026-93541 (CVSSv3: 6.5): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-93541 *
+CVE-2026-93542 (CVSSv3: 6.5): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-93542 *
+CVE-2026-93543 (CVSSv3: 7.4): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-93543 *
+CVE-2026-93544 (CVSSv3: 6.5): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-93544 *
+CVE-2026-93545 (CVSSv3: 6.5): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-93545 *
+CVE-2026-94266 (CVSSv3: 7.5): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-94266 *
+CVE-2026-94281 (CVSSv3: 6.5): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-94281 *
+CVE-2026-94282 (CVSSv3: 5.6): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-94282 *
+CVE-2026-94283 (CVSSv3: 6.5): libx11:libx11-native https://nvd.nist.gov/vuln/detail/CVE-2026-94283 *
+CVE-2026-94284 (CVSSv3: 5.5): libx11:libx11-native https://nvd.nist.gov/vuln/detail/CVE-2026-94284 *
+CVE-2026-94285 (CVSSv3: 5.1): libx11:libx11-native https://nvd.nist.gov/vuln/detail/CVE-2026-94285 *
+CVE-2026-94286 (CVSSv3: 7.1): libxtst:libxtst-native https://nvd.nist.gov/vuln/detail/CVE-2026-94286 *
+CVE-2026-95690 (CVSSv3: 5.3): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-95690 *
+CVE-2026-95691 (CVSSv3: 8.1): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-95691 *
+CVE-2026-95692 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-95692 *
+CVE-2026-96674 (CVSSv3: 4.4, CVSSv4: 4.8): alsa-lib:alsa-lib-native https://nvd.nist.gov/vuln/detail/CVE-2026-96674 *
+CVE-2026-96675 (CVSSv3: 3.3, CVSSv4: 4.8): alsa-lib:alsa-lib-native https://nvd.nist.gov/vuln/detail/CVE-2026-96675 *
+CVE-2026-97033 (CVSSv3: 8.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97033 *
+CVE-2026-97034 (CVSSv3: 8.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97034 *
+CVE-2026-97035 (CVSSv3: 8.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97035 *
+CVE-2026-97036 (CVSSv3: 8.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97036 *
+CVE-2026-97037 (CVSSv3: 8.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97037 *
+CVE-2026-97038 (CVSSv3: 8.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97038 *
+CVE-2026-97039 (CVSSv3: 8.3): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97039 *
+CVE-2026-97040 (CVSSv3: 9.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97040 *
+CVE-2026-97042 (CVSSv3: 8.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97042 *
+CVE-2026-97043 (CVSSv3: 8.8): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97043 *
+CVE-2026-97054 (CVSSv3: 5.9): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97054 *
+CVE-2026-97229 (CVSSv3: 10.0): ruby:ruby-native https://nvd.nist.gov/vuln/detail/CVE-2026-97229 *
+CVE-2026-97876 (CVSSv3: 6.4): grub:grub-efi:grub-native https://nvd.nist.gov/vuln/detail/CVE-2026-97876 *
+CVE-2026-105840 (CVSSv3: 7.5, CVSSv4: 7.7): lrzsz https://nvd.nist.gov/vuln/detail/CVE-2026-105840 *
+CVE-2026-105841 (CVSSv3: 7.5, CVSSv4: 7.7): lrzsz https://nvd.nist.gov/vuln/detail/CVE-2026-105841 *
+CVE-2026-105842 (CVSSv3: 6.4, CVSSv4: 6.1): lrzsz https://nvd.nist.gov/vuln/detail/CVE-2026-105842 *
+CVE-2026-107189 (CVSSv4: 4.6): m4:m4-native https://nvd.nist.gov/vuln/detail/CVE-2026-107189 *
+CVE-2026-107493 (CVSSv3: 7.7): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-107493 *
+CVE-2026-107494 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-107494 *
+CVE-2026-107496 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-107496 *
+CVE-2026-109088 (CVSSv3: 6.5): libxtst:libxtst-native https://nvd.nist.gov/vuln/detail/CVE-2026-109088 *
+CVE-2026-109089 (CVSSv3: 7.5): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-109089 *
+CVE-2026-109090 (CVSSv3: 7.5): libxi:libxi-native https://nvd.nist.gov/vuln/detail/CVE-2026-109090 *
+CVE-2026-109091 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-109091 *
+CVE-2026-109092 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-109092 *
+CVE-2026-109093 (CVSSv4: 8.5): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-109093 *
+CVE-2026-109094 (CVSSv4: 8.5): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-109094 *
+CVE-2026-109095 (CVSSv4: 6.9): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-109095 *
+CVE-2026-109096 (CVSSv3: 5.5): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-109096 *
+CVE-2026-109518 (CVSSv4: 7.7): apt https://nvd.nist.gov/vuln/detail/CVE-2026-109518 *
+CVE-2026-109903 (CVSSv3: 7.8): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-109903 *
+CVE-2026-109904 (CVSSv4: 6.9): xwayland https://nvd.nist.gov/vuln/detail/CVE-2026-109904 *
+CVE-2026-111183 (CVSSv3: 9.8): gstreamer1.0 https://nvd.nist.gov/vuln/detail/CVE-2026-111183 *
+CVE-2026-111497 (CVSSv3: 9.8, CVSSv4: 9.2): ovmf:ovmf-native https://nvd.nist.gov/vuln/detail/CVE-2026-111497 *
+CVE-2026-113351 (CVSSv3: 7.5, CVSSv4: 8.2): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-113351 *
+CVE-2026-115506 (CVSSv3: 7.5, CVSSv4: 8.7): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-115506 *
+CVE-2026-117610 (CVSSv3: 7.5, CVSSv4: 8.2): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-117610 *
+CVE-2026-118370 (CVSSv3: 8.2, CVSSv4: 8.2): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-118370 *
+CVE-2026-119170 (CVSSv4: 8.2): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-119170 *
+CVE-2026-119194 (CVSSv3: 7.5): python3-pyasn1 https://nvd.nist.gov/vuln/detail/CVE-2026-119194 *
+CVE-2026-119195 (CVSSv3: 7.5): python3-pyasn1 https://nvd.nist.gov/vuln/detail/CVE-2026-119195 *
+CVE-2026-119196 (CVSSv3: 7.5): python3-pyasn1 https://nvd.nist.gov/vuln/detail/CVE-2026-119196 *
+CVE-2026-119197 (CVSSv3: 7.5): python3-pyasn1 https://nvd.nist.gov/vuln/detail/CVE-2026-119197 *
+CVE-2026-120665 (CVSSv3: 9.8): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-120665 *
+CVE-2026-120666 (CVSSv3: 6.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-120666 *
+CVE-2026-120667 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-120667 *
+CVE-2026-121481 (CVSSv3: 5.9): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-121481 *
+CVE-2026-121482 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-121482 *
+CVE-2026-121757 (CVSSv3: 5.9): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-121757 *
+CVE-2026-121758 (CVSSv3: 5.9): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-121758 *
+CVE-2026-123780 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-123780 *
+CVE-2026-124024 (CVSSv3: 5.9): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-124024 *
 CVE-2026-124249 (CVSSv4: 6.3): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-124249 *
+CVE-2026-124317 (CVSSv3: 4.8, CVSSv4: 6.3): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-124317 *
+CVE-2026-124709 (CVSSv3: 7.5): openssl:openssl-native https://nvd.nist.gov/vuln/detail/CVE-2026-124709 *
+CVE-2026-124851 (CVSSv3: 3.7): zstd:zstd-native https://nvd.nist.gov/vuln/detail/CVE-2026-124851 *
+CVE-2026-126765 (CVSSv3: 3.7): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-126765 *
+CVE-2026-127039 (CVSSv3: 5.9): gnutls:gnutls-native https://nvd.nist.gov/vuln/detail/CVE-2026-127039 *
+CVE-2026-127040 (CVSSv3: 5.9): gnutls:gnutls-native https://nvd.nist.gov/vuln/detail/CVE-2026-127040 *
+CVE-2026-127231 (CVSSv3: 5.9): gnutls:gnutls-native https://nvd.nist.gov/vuln/detail/CVE-2026-127231 *
+CVE-2026-130335 (CVSSv3: 2.9): zip:zip-native https://nvd.nist.gov/vuln/detail/CVE-2026-130335 *
+CVE-2026-135736 (CVSSv3: 9.8, CVSSv4: 9.2): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135736 *
+CVE-2026-135743 (CVSSv3: 8.1, CVSSv4: 9.2): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135743 *
+CVE-2026-136411 (CVSSv3: 9.8, CVSSv4: 9.3): busybox https://nvd.nist.gov/vuln/detail/CVE-2026-136411 *
+CVE-2026-137307 (CVSSv3: 5.0, CVSSv4: 2.3): wpa-supplicant https://nvd.nist.gov/vuln/detail/CVE-2026-137307 *
 CVE-2026-143467 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143467 *
-CVE-2026-146431 (CVSSv3: 8.7): dropbear https://nvd.nist.gov/vuln/detail/CVE-2026-146431 *
-CVE-2026-147322 (CVSSv3: 6.4, CVSSv4: 6.1): pango https://nvd.nist.gov/vuln/detail/CVE-2026-147322 *
-CVE-2026-147323 (CVSSv3: 6.4, CVSSv4: 6.1): pango https://nvd.nist.gov/vuln/detail/CVE-2026-147323 *
-CVE-2026-148636 (CVSSv3: 7.5): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-148636 *
 
-Full list: Found 3265 unpatched CVEs
+Full list: Found 3602 unpatched CVEs
 CVE-2019-14899 (CVSSv2: 4.9, CVSSv3: 7.4): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2019-14899 *
 CVE-2020-10774 (CVSSv2: 2.1, CVSSv3: 5.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2020-10774 *
+CVE-2020-27748 (CVSSv2: 4.3, CVSSv3: 6.5): xdg-utils https://nvd.nist.gov/vuln/detail/CVE-2020-27748 *
 CVE-2021-3714 (CVSSv3: 5.9): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2021-3714 *
 CVE-2021-3864 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2021-3864 *
 CVE-2021-47645 (CVSSv3: 5.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2021-47645 *
@@ -451,32 +863,57 @@ CVE-2023-6238 (CVSSv3: 6.7): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-20
 CVE-2023-6240 (CVSSv3: 6.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2023-6240 *
 CVE-2024-2236 (CVSSv3: 5.9): libgcrypt:libgcrypt-native https://nvd.nist.gov/vuln/detail/CVE-2024-2236 *
 CVE-2024-47850 (CVSSv3: 7.5): cups https://nvd.nist.gov/vuln/detail/CVE-2024-47850 *
+CVE-2025-15367 (CVSSv4: 5.9): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2025-15367 *
 CVE-2025-59529 (CVSSv3: 5.5): avahi https://nvd.nist.gov/vuln/detail/CVE-2025-59529 *
+CVE-2026-3099 (CVSSv3: 7.3): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-3099 *
+CVE-2026-3632 (CVSSv3: 5.5): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-3632 *
+CVE-2026-3633 (CVSSv3: 6.5): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-3633 *
+CVE-2026-3634 (CVSSv3: 6.5): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-3634 *
 CVE-2026-5673 (CVSSv3: 7.1): libtheora https://nvd.nist.gov/vuln/detail/CVE-2026-5673 *
 CVE-2026-6844 (CVSSv3: 5.5): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-6844 *
 CVE-2026-6845 (CVSSv3: 5.0): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-6845 *
 CVE-2026-12548 (CVSSv3: 4.2): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-12548 *
 CVE-2026-12549 (CVSSv3: 4.8): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-12549 *
 CVE-2026-14968 (CVSSv4: 7.0): ovmf:ovmf-native https://nvd.nist.gov/vuln/detail/CVE-2026-14968 *
+CVE-2026-15534 (CVSSv3: 5.7): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-15534 *
 CVE-2026-16052 (CVSSv4: 2.3): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-16052 *
 CVE-2026-18448 (CVSSv4: 5.6): ovmf:ovmf-native https://nvd.nist.gov/vuln/detail/CVE-2026-18448 *
 CVE-2026-18477 (CVSSv3: 4.4): tar https://nvd.nist.gov/vuln/detail/CVE-2026-18477 *
 CVE-2026-18487 (CVSSv3: 5.4): epiphany https://nvd.nist.gov/vuln/detail/CVE-2026-18487 *
 CVE-2026-18508 (CVSSv3: 4.4): tar https://nvd.nist.gov/vuln/detail/CVE-2026-18508 *
+CVE-2026-19547 (CVSSv4: 7.0): ghostscript https://nvd.nist.gov/vuln/detail/CVE-2026-19547 *
 CVE-2026-19552 (CVSS: N/A): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-19552 *
 CVE-2026-28529 (CVSSv3: 7.8, CVSSv4: 8.5): cryptodev-linux https://nvd.nist.gov/vuln/detail/CVE-2026-28529 *
 CVE-2026-38752 (CVSSv3: 7.5): busybox https://nvd.nist.gov/vuln/detail/CVE-2026-38752 *
 CVE-2026-38753 (CVSSv3: 7.5): busybox https://nvd.nist.gov/vuln/detail/CVE-2026-38753 *
 CVE-2026-38755 (CVSSv3: 7.5): busybox https://nvd.nist.gov/vuln/detail/CVE-2026-38755 *
+CVE-2026-39919 (CVSSv3: 9.8, CVSSv4: 9.3): ghostscript https://nvd.nist.gov/vuln/detail/CVE-2026-39919 *
 CVE-2026-40558 (CVSSv3: 5.3): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-40558 *
 CVE-2026-53613 (CVSSv3: 7.0): util-linux:util-linux-libuuid:util-linux-libuuid-native:util-linux-native https://nvd.nist.gov/vuln/detail/CVE-2026-53613 *
 CVE-2026-66337 (CVSSv3: 6.5): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-66337 *
 CVE-2026-66338 (CVSSv3: 7.2): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-66338 *
 CVE-2026-66339 (CVSSv3: 6.5): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-66339 *
 CVE-2026-68086 (CVSSv3: 5.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-68086 *
+CVE-2026-71971 (CVSSv3: 8.2, CVSSv4: 8.8): u-boot-tools https://nvd.nist.gov/vuln/detail/CVE-2026-71971 *
 CVE-2026-71972 (CVSSv3: 5.9, CVSSv4: 6.0): u-boot-tools https://nvd.nist.gov/vuln/detail/CVE-2026-71972 *
+CVE-2026-71973 (CVSSv3: 5.2, CVSSv4: 5.2): u-boot-tools https://nvd.nist.gov/vuln/detail/CVE-2026-71973 *
+CVE-2026-71974 (CVSSv3: 4.8, CVSSv4: 4.3): u-boot-tools https://nvd.nist.gov/vuln/detail/CVE-2026-71974 *
+CVE-2026-74220 (CVSSv3: 8.2, CVSSv4: 8.8): u-boot-tools https://nvd.nist.gov/vuln/detail/CVE-2026-74220 *
+CVE-2026-74221 (CVSSv3: 8.2, CVSSv4: 8.8): u-boot-tools https://nvd.nist.gov/vuln/detail/CVE-2026-74221 *
+CVE-2026-74222 (CVSSv3: 8.2, CVSSv4: 8.8): u-boot-tools https://nvd.nist.gov/vuln/detail/CVE-2026-74222 *
+CVE-2026-74225 (CVSSv3: 7.1, CVSSv4: 7.1): u-boot-tools https://nvd.nist.gov/vuln/detail/CVE-2026-74225 *
 CVE-2026-78376 (CVSSv3: 8.8): webkitgtk https://nvd.nist.gov/vuln/detail/CVE-2026-78376 *
+CVE-2026-82474 (CVSSv3: 7.8, CVSSv4: 8.5): sudo https://nvd.nist.gov/vuln/detail/CVE-2026-82474 *
 CVE-2026-83596 (CVSSv3: 8.8): webkitgtk https://nvd.nist.gov/vuln/detail/CVE-2026-83596 *
+CVE-2026-86410 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-86410 *
+CVE-2026-86412 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-86412 *
+CVE-2026-86413 (CVSSv3: 9.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-86413 *
+CVE-2026-86414 (CVSSv3: 9.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-86414 *
+CVE-2026-86415 (CVSSv3: 7.5): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-86415 *
+CVE-2026-87861 (CVSSv3: 9.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-87861 *
+CVE-2026-87862 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-87862 *
+CVE-2026-87863 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-87863 *
+CVE-2026-87866 (CVSSv3: 9.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-87866 *
 CVE-2026-90801 (CVSSv2: 4.3, CVSSv3: 6.6, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-90801 *
 CVE-2026-90802 (CVSSv2: 3.2, CVSSv3: 4.4, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-90802 *
 CVE-2026-90803 (CVSSv2: 4.3, CVSSv3: 6.8, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-90803 *
@@ -486,8 +923,48 @@ CVE-2026-90830 (CVSSv2: 4.3, CVSSv3: 5.3, CVSSv4: 4.8): binutils:binutils-cross-
 CVE-2026-90831 (CVSSv2: 4.3, CVSSv3: 5.3, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-90831 *
 CVE-2026-91779 (CVSSv2: 1.7, CVSSv3: 3.3, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-91779 *
 CVE-2026-91780 (CVSSv2: 1.7, CVSSv3: 3.3, CVSSv4: 4.8): binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite https://nvd.nist.gov/vuln/detail/CVE-2026-91780 *
+CVE-2026-92387 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-92387 *
+CVE-2026-92390 (CVSSv3: 7.5): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-92390 *
+CVE-2026-92392 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-92392 *
+CVE-2026-94265 (CVSSv3: 9.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-94265 *
+CVE-2026-97044 (CVSSv3: 7.5): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97044 *
+CVE-2026-97047 (CVSSv3: 7.5): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97047 *
+CVE-2026-97048 (CVSSv3: 7.5): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97048 *
+CVE-2026-97049 (CVSSv3: 5.9): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97049 *
+CVE-2026-97053 (CVSSv3: 3.7): go:go-binary-native:go-cross-x86-64-v3:go-runtime https://nvd.nist.gov/vuln/detail/CVE-2026-97053 *
 CVE-2026-97631 (CVSSv4: 9.5): ovmf:ovmf-native https://nvd.nist.gov/vuln/detail/CVE-2026-97631 *
 CVE-2026-98869 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-98869 *
+CVE-2026-99218 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99218 *
+CVE-2026-99219 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99219 *
+CVE-2026-99220 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99220 *
+CVE-2026-99221 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99221 *
+CVE-2026-99222 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99222 *
+CVE-2026-99223 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99223 *
+CVE-2026-99224 (CVSSv3: 7.0): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99224 *
+CVE-2026-99225 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99225 *
+CVE-2026-99226 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99226 *
+CVE-2026-99227 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99227 *
+CVE-2026-99228 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99228 *
+CVE-2026-99229 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99229 *
+CVE-2026-99230 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99230 *
+CVE-2026-99231 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99231 *
+CVE-2026-99232 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99232 *
+CVE-2026-99233 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99233 *
+CVE-2026-99234 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99234 *
+CVE-2026-99235 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99235 *
+CVE-2026-99236 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99236 *
+CVE-2026-99237 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99237 *
+CVE-2026-99238 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99238 *
+CVE-2026-99239 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99239 *
+CVE-2026-99240 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99240 *
+CVE-2026-99241 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99241 *
+CVE-2026-99242 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99242 *
+CVE-2026-99244 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99244 *
+CVE-2026-99245 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99245 *
+CVE-2026-99253 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99253 *
+CVE-2026-99254 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99254 *
+CVE-2026-99255 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99255 *
+CVE-2026-99269 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99269 *
 CVE-2026-99271 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99271 *
 CVE-2026-99272 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99272 *
 CVE-2026-99273 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99273 *
@@ -501,6 +978,7 @@ CVE-2026-99280 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-202
 CVE-2026-99281 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99281 *
 CVE-2026-99282 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99282 *
 CVE-2026-99283 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99283 *
+CVE-2026-99284 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99284 *
 CVE-2026-99287 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99287 *
 CVE-2026-99288 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99288 *
 CVE-2026-99289 (CVSSv3: 8.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99289 *
@@ -770,6 +1248,10 @@ CVE-2026-99556 (CVSSv3: 8.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2
 CVE-2026-99557 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99557 *
 CVE-2026-99558 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99558 *
 CVE-2026-99559 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99559 *
+CVE-2026-99561 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99561 *
+CVE-2026-99563 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99563 *
+CVE-2026-99564 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99564 *
+CVE-2026-99565 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99565 *
 CVE-2026-99566 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99566 *
 CVE-2026-99567 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99567 *
 CVE-2026-99568 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-99568 *
@@ -1286,17 +1768,251 @@ CVE-2026-100097 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-20
 CVE-2026-100098 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100098 *
 CVE-2026-100099 (CVSSv3: 8.6): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100099 *
 CVE-2026-100100 (CVSSv3: 9.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-100100 *
+CVE-2026-102555 (CVSSv3: 8.2): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-102555 *
+CVE-2026-102556 (CVSSv3: 8.6): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-102556 *
+CVE-2026-102557 (CVSSv3: 8.6): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-102557 *
+CVE-2026-102558 (CVSSv3: 8.6): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-102558 *
+CVE-2026-102559 (CVSSv3: 8.6): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-102559 *
+CVE-2026-102560 (CVSSv3: 9.8): libsoup https://nvd.nist.gov/vuln/detail/CVE-2026-102560 *
+CVE-2026-103945 (CVSSv3: 5.9): grub:grub-efi:grub-native https://nvd.nist.gov/vuln/detail/CVE-2026-103945 *
 CVE-2026-103995 (CVSSv4: 2.0): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-103995 *
+CVE-2026-105437 (CVSSv3: 7.5): git:git-native https://nvd.nist.gov/vuln/detail/CVE-2026-105437 *
+CVE-2026-106552 (CVSSv3: 6.5): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106552 *
+CVE-2026-106553 (CVSSv3: 7.5): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106553 *
+CVE-2026-106555 (CVSSv3: 7.5): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106555 *
+CVE-2026-106582 (CVSSv3: 3.7): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106582 *
+CVE-2026-106583 (CVSSv3: 7.8): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106583 *
+CVE-2026-106584 (CVSSv3: 3.3): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106584 *
+CVE-2026-106585 (CVSSv3: 6.5): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106585 *
+CVE-2026-106586 (CVSSv3: 4.3): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106586 *
+CVE-2026-106587 (CVSSv3: 3.6): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106587 *
+CVE-2026-106588 (CVSSv3: 3.1): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106588 *
+CVE-2026-106589 (CVSSv3: 2.9): openssh https://nvd.nist.gov/vuln/detail/CVE-2026-106589 *
+CVE-2026-107675 (CVSSv3: 5.9, CVSSv4: 6.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-107675 *
+CVE-2026-107676 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-107676 *
+CVE-2026-107677 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-107677 *
+CVE-2026-107678 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-107678 *
+CVE-2026-107696 (CVSSv3: 6.5, CVSSv4: 7.1): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-107696 *
 CVE-2026-107784 (CVSSv4: 6.3): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-107784 *
 CVE-2026-107885 (CVSSv3: 5.5): cups https://nvd.nist.gov/vuln/detail/CVE-2026-107885 *
+CVE-2026-107928 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-107928 *
+CVE-2026-107929 (CVSSv3: 8.1): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-107929 *
+CVE-2026-109908 (CVSSv3: 7.8): libfontenc:libfontenc-native https://nvd.nist.gov/vuln/detail/CVE-2026-109908 *
+CVE-2026-109909 (CVSSv3: 6.1): libxfont2 https://nvd.nist.gov/vuln/detail/CVE-2026-109909 *
+CVE-2026-109920 (CVSSv3: 5.5): libxfont2 https://nvd.nist.gov/vuln/detail/CVE-2026-109920 *
+CVE-2026-110855 (CVSSv3: 6.5, CVSSv4: 7.1): python3-git https://nvd.nist.gov/vuln/detail/CVE-2026-110855 *
+CVE-2026-110856 (CVSSv3: 7.5, CVSSv4: 8.7): python3-git https://nvd.nist.gov/vuln/detail/CVE-2026-110856 *
+CVE-2026-110857 (CVSSv3: 7.5, CVSSv4: 7.7): python3-git https://nvd.nist.gov/vuln/detail/CVE-2026-110857 *
+CVE-2026-110858 (CVSSv3: 8.1, CVSSv4: 9.2): python3-git https://nvd.nist.gov/vuln/detail/CVE-2026-110858 *
+CVE-2026-110859 (CVSSv3: 7.5, CVSSv4: 8.7): python3-git https://nvd.nist.gov/vuln/detail/CVE-2026-110859 *
+CVE-2026-110860 (CVSSv3: 6.1, CVSSv4: 6.9): python3-git https://nvd.nist.gov/vuln/detail/CVE-2026-110860 *
+CVE-2026-111480 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111480 *
+CVE-2026-111481 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111481 *
+CVE-2026-111482 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111482 *
+CVE-2026-111484 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111484 *
+CVE-2026-111760 (CVSSv3: 8.0): git:git-native https://nvd.nist.gov/vuln/detail/CVE-2026-111760 *
+CVE-2026-111878 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111878 *
+CVE-2026-111950 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111950 *
+CVE-2026-111951 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111951 *
+CVE-2026-111952 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111952 *
+CVE-2026-111953 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111953 *
+CVE-2026-111954 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-111954 *
 CVE-2026-112271 (CVSSv3: 5.5, CVSSv4: 6.8): libdisplay-info https://nvd.nist.gov/vuln/detail/CVE-2026-112271 *
 CVE-2026-112272 (CVSSv3: 5.5, CVSSv4: 6.8): libdisplay-info https://nvd.nist.gov/vuln/detail/CVE-2026-112272 *
+CVE-2026-113408 (CVSSv3: 3.3): git:git-native https://nvd.nist.gov/vuln/detail/CVE-2026-113408 *
+CVE-2026-113679 (CVSSv3: 7.0, CVSSv4: 7.3): harfbuzz:harfbuzz-native https://nvd.nist.gov/vuln/detail/CVE-2026-113679 *
+CVE-2026-113680 (CVSSv3: 5.5, CVSSv4: 6.8): harfbuzz:harfbuzz-native https://nvd.nist.gov/vuln/detail/CVE-2026-113680 *
+CVE-2026-114466 (CVSSv3: 4.4): git:git-native https://nvd.nist.gov/vuln/detail/CVE-2026-114466 *
+CVE-2026-114467 (CVSSv3: 3.3): git:git-native https://nvd.nist.gov/vuln/detail/CVE-2026-114467 *
+CVE-2026-114469 (CVSSv3: 4.4): git:git-native https://nvd.nist.gov/vuln/detail/CVE-2026-114469 *
+CVE-2026-115528 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-115528 *
 CVE-2026-115559 (CVSSv4: 6.3): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-115559 *
+CVE-2026-115683 (CVSSv3: 6.8): epiphany https://nvd.nist.gov/vuln/detail/CVE-2026-115683 *
 CVE-2026-115791 (CVSSv4: 5.3): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-115791 *
 CVE-2026-115863 (CVSSv3: 7.6): connman https://nvd.nist.gov/vuln/detail/CVE-2026-115863 *
 CVE-2026-116566 (CVSSv4: 5.3): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-116566 *
+CVE-2026-118384 (CVSSv3: 6.1): mtools https://nvd.nist.gov/vuln/detail/CVE-2026-118384 *
+CVE-2026-118598 (CVSSv3: 6.5): epiphany https://nvd.nist.gov/vuln/detail/CVE-2026-118598 *
+CVE-2026-118599 (CVSSv3: 5.5): epiphany https://nvd.nist.gov/vuln/detail/CVE-2026-118599 *
+CVE-2026-119586 (CVSSv3: 7.8, CVSSv4: 8.5): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-119586 *
+CVE-2026-119741 (CVSSv3: 7.5, CVSSv4: 8.7): rsync:rsync-native https://nvd.nist.gov/vuln/detail/CVE-2026-119741 *
+CVE-2026-120210 (CVSSv3: 4.3, CVSSv4: 5.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-120210 *
+CVE-2026-120243 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-120243 *
+CVE-2026-120244 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-120244 *
+CVE-2026-120245 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-120245 *
+CVE-2026-120246 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-120246 *
+CVE-2026-120247 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-120247 *
+CVE-2026-124332 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-124332 *
+CVE-2026-124334 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-124334 *
+CVE-2026-124335 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-124335 *
+CVE-2026-125064 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125064 *
+CVE-2026-125065 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125065 *
+CVE-2026-125066 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125066 *
+CVE-2026-125067 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125067 *
+CVE-2026-125068 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125068 *
+CVE-2026-125069 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125069 *
+CVE-2026-125070 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125070 *
+CVE-2026-125071 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125071 *
+CVE-2026-125072 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125072 *
+CVE-2026-125073 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125073 *
+CVE-2026-125095 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125095 *
+CVE-2026-125096 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125096 *
+CVE-2026-125097 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125097 *
+CVE-2026-125098 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125098 *
+CVE-2026-125099 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125099 *
+CVE-2026-125100 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125100 *
+CVE-2026-125101 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125101 *
+CVE-2026-125102 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125102 *
+CVE-2026-125103 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125103 *
+CVE-2026-125104 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125104 *
+CVE-2026-125170 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125170 *
+CVE-2026-125171 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125171 *
+CVE-2026-125172 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125172 *
+CVE-2026-125173 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125173 *
+CVE-2026-125175 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125175 *
+CVE-2026-125176 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125176 *
+CVE-2026-125177 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125177 *
+CVE-2026-125178 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125178 *
+CVE-2026-125179 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125179 *
+CVE-2026-125180 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125180 *
+CVE-2026-125181 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125181 *
+CVE-2026-125182 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125182 *
+CVE-2026-125183 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125183 *
+CVE-2026-125184 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125184 *
+CVE-2026-125185 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125185 *
+CVE-2026-125186 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125186 *
+CVE-2026-125187 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125187 *
+CVE-2026-125188 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125188 *
+CVE-2026-125189 (CVSSv3: 5.5, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125189 *
+CVE-2026-125190 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125190 *
+CVE-2026-125191 (CVSSv3: 5.5, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125191 *
+CVE-2026-125192 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125192 *
+CVE-2026-125193 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125193 *
+CVE-2026-125194 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125194 *
+CVE-2026-125195 (CVSSv3: 3.3, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125195 *
+CVE-2026-125196 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125196 *
+CVE-2026-125197 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125197 *
+CVE-2026-125198 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125198 *
+CVE-2026-125199 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125199 *
+CVE-2026-125200 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125200 *
+CVE-2026-125201 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125201 *
+CVE-2026-125202 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125202 *
+CVE-2026-125203 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125203 *
+CVE-2026-125204 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125204 *
+CVE-2026-125205 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125205 *
+CVE-2026-125206 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125206 *
+CVE-2026-125207 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125207 *
+CVE-2026-125208 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125208 *
+CVE-2026-125210 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125210 *
+CVE-2026-125211 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125211 *
+CVE-2026-125212 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125212 *
+CVE-2026-125213 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125213 *
+CVE-2026-125214 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125214 *
+CVE-2026-125215 (CVSSv3: 5.5, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125215 *
+CVE-2026-125216 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125216 *
+CVE-2026-125217 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125217 *
+CVE-2026-125218 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125218 *
+CVE-2026-125219 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125219 *
+CVE-2026-125220 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125220 *
+CVE-2026-125221 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125221 *
+CVE-2026-125222 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125222 *
+CVE-2026-125223 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125223 *
+CVE-2026-125224 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125224 *
+CVE-2026-125225 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125225 *
+CVE-2026-125226 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125226 *
+CVE-2026-125227 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125227 *
+CVE-2026-125229 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125229 *
+CVE-2026-125230 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125230 *
+CVE-2026-125231 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125231 *
+CVE-2026-125232 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125232 *
+CVE-2026-125233 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125233 *
+CVE-2026-125234 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125234 *
+CVE-2026-125235 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125235 *
+CVE-2026-125236 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125236 *
+CVE-2026-125237 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125237 *
+CVE-2026-125238 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125238 *
+CVE-2026-125239 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125239 *
+CVE-2026-125240 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125240 *
+CVE-2026-125241 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125241 *
+CVE-2026-125242 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125242 *
+CVE-2026-125243 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125243 *
+CVE-2026-125245 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125245 *
+CVE-2026-125246 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125246 *
+CVE-2026-125247 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125247 *
+CVE-2026-125248 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125248 *
+CVE-2026-125249 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125249 *
+CVE-2026-125250 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125250 *
+CVE-2026-125251 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125251 *
+CVE-2026-125252 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125252 *
+CVE-2026-125253 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125253 *
+CVE-2026-125254 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125254 *
+CVE-2026-125255 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125255 *
+CVE-2026-125256 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125256 *
+CVE-2026-125257 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125257 *
+CVE-2026-125258 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125258 *
+CVE-2026-125259 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125259 *
+CVE-2026-125260 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125260 *
+CVE-2026-125261 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125261 *
+CVE-2026-125262 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125262 *
+CVE-2026-125263 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125263 *
+CVE-2026-125264 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125264 *
+CVE-2026-125265 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125265 *
+CVE-2026-125266 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125266 *
+CVE-2026-125268 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125268 *
+CVE-2026-125269 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125269 *
+CVE-2026-125270 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-125270 *
+CVE-2026-125396 (CVSSv3: 7.8, CVSSv4: 8.5): ghostscript https://nvd.nist.gov/vuln/detail/CVE-2026-125396 *
+CVE-2026-125700 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-125700 *
+CVE-2026-125701 (CVSS: N/A): curl:curl-native https://nvd.nist.gov/vuln/detail/CVE-2026-125701 *
+CVE-2026-128241 (CVSSv3: 4.4, CVSSv4: 4.1): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-128241 *
+CVE-2026-132825 (CVSSv3: 7.4): ruby:ruby-native https://nvd.nist.gov/vuln/detail/CVE-2026-132825 *
+CVE-2026-133519 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-133519 *
+CVE-2026-134703 (CVSSv3: 3.7, CVSSv4: 6.3): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-134703 *
+CVE-2026-134832 (CVSSv3: 3.3, CVSSv4: 4.8): vim:vim-tiny https://nvd.nist.gov/vuln/detail/CVE-2026-134832 *
+CVE-2026-135703 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135703 *
+CVE-2026-135704 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135704 *
+CVE-2026-135705 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135705 *
+CVE-2026-135706 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135706 *
+CVE-2026-135707 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135707 *
+CVE-2026-135708 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135708 *
+CVE-2026-135709 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135709 *
+CVE-2026-135710 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135710 *
+CVE-2026-135711 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135711 *
+CVE-2026-135712 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135712 *
+CVE-2026-135713 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135713 *
+CVE-2026-135714 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135714 *
+CVE-2026-135715 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135715 *
+CVE-2026-135716 (CVSSv3: 6.6, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135716 *
+CVE-2026-135717 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135717 *
+CVE-2026-135718 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135718 *
+CVE-2026-135719 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135719 *
+CVE-2026-135720 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135720 *
+CVE-2026-135721 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135721 *
+CVE-2026-135722 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135722 *
+CVE-2026-135723 (CVSSv3: 7.8, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135723 *
+CVE-2026-135724 (CVSSv3: 5.5, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135724 *
+CVE-2026-135725 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135725 *
+CVE-2026-135726 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135726 *
+CVE-2026-135727 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135727 *
+CVE-2026-135728 (CVSSv3: 5.5, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135728 *
+CVE-2026-135729 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135729 *
+CVE-2026-135730 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135730 *
+CVE-2026-135731 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135731 *
+CVE-2026-135732 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135732 *
 CVE-2026-135733 (CVSSv3: 6.5, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135733 *
+CVE-2026-135734 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135734 *
+CVE-2026-135735 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135735 *
+CVE-2026-135737 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135737 *
+CVE-2026-135738 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135738 *
+CVE-2026-135739 (CVSSv3: 8.2, CVSSv4: 8.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135739 *
+CVE-2026-135740 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135740 *
+CVE-2026-135741 (CVSSv3: 6.1, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135741 *
+CVE-2026-135742 (CVSSv3: 7.5, CVSSv4: 8.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135742 *
+CVE-2026-135744 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135744 *
+CVE-2026-135745 (CVSSv3: 6.1, CVSSv4: 6.9): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-135745 *
 CVE-2026-136270 (CVSSv3: 7.8): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-136270 *
+CVE-2026-136413 (CVSSv3: 5.5, CVSSv4: 6.8): appstream:appstream-native https://nvd.nist.gov/vuln/detail/CVE-2026-136413 *
+CVE-2026-136414 (CVSSv3: 5.5, CVSSv4: 6.8): appstream:appstream-native https://nvd.nist.gov/vuln/detail/CVE-2026-136414 *
 CVE-2026-136613 (CVSSv3: 7.5): inetutils https://nvd.nist.gov/vuln/detail/CVE-2026-136613 *
 CVE-2026-136614 (CVSSv3: 5.9): inetutils https://nvd.nist.gov/vuln/detail/CVE-2026-136614 *
 CVE-2026-137067 (CVSSv3: 5.3, CVSSv4: 5.8): libxml2:libxml2-native https://nvd.nist.gov/vuln/detail/CVE-2026-137067 *
@@ -1312,6 +2028,10 @@ CVE-2026-137079 (CVSSv3: 6.1, CVSSv4: 6.9): libvorbis https://nvd.nist.gov/vuln/
 CVE-2026-137081 (CVSSv3: 3.3, CVSSv4: 4.8): flac https://nvd.nist.gov/vuln/detail/CVE-2026-137081 *
 CVE-2026-137082 (CVSSv3: 4.7, CVSSv4: 5.7): libxml2:libxml2-native https://nvd.nist.gov/vuln/detail/CVE-2026-137082 *
 CVE-2026-137327 (CVSSv3: 3.3, CVSSv4: 4.8): mtools https://nvd.nist.gov/vuln/detail/CVE-2026-137327 *
+CVE-2026-137908 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-137908 *
+CVE-2026-137909 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-137909 *
+CVE-2026-137910 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-137910 *
+CVE-2026-137911 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-137911 *
 CVE-2026-137951 (CVSSv3: 4.8, CVSSv4: 6.3): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-137951 *
 CVE-2026-137992 (CVSSv3: 7.5, CVSSv4: 8.7): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-137992 *
 CVE-2026-138813 (CVSSv3: 7.5): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-138813 *
@@ -2322,6 +3042,7 @@ CVE-2026-142813 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-20
 CVE-2026-142814 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142814 *
 CVE-2026-142815 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142815 *
 CVE-2026-142816 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142816 *
+CVE-2026-142817 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142817 *
 CVE-2026-142818 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142818 *
 CVE-2026-142819 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142819 *
 CVE-2026-142820 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-142820 *
@@ -3279,8 +4000,10 @@ CVE-2026-143786 (CVSSv3: 8.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-
 CVE-2026-143787 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143787 *
 CVE-2026-143788 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-143788 *
 CVE-2026-145112 (CVSSv3: 3.7): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-145112 *
+CVE-2026-145314 (CVSSv4: 7.2): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-145314 *
 CVE-2026-145353 (CVSSv3: 5.3, CVSSv4: 5.8): avahi https://nvd.nist.gov/vuln/detail/CVE-2026-145353 *
 CVE-2026-145354 (CVSSv3: 5.5, CVSSv4: 6.8): avahi https://nvd.nist.gov/vuln/detail/CVE-2026-145354 *
+CVE-2026-145577 (CVSSv3: 2.5, CVSSv4: 2.0): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-145577 *
 CVE-2026-145754 (CVSSv3: 5.3): less https://nvd.nist.gov/vuln/detail/CVE-2026-145754 *
 CVE-2026-145817 (CVSSv3: 4.7, CVSSv4: 5.7): python3-setuptools:python3-setuptools-native https://nvd.nist.gov/vuln/detail/CVE-2026-145817 *
 CVE-2026-145896 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-145896 *
@@ -3617,11 +4340,17 @@ CVE-2026-146237 (CVSSv3: 7.1): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-
 CVE-2026-146238 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-146238 *
 CVE-2026-146239 (CVSS: N/A): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-146239 *
 CVE-2026-146240 (CVSSv3: 7.8): linux-yocto https://nvd.nist.gov/vuln/detail/CVE-2026-146240 *
+CVE-2026-146431 (CVSSv3: 8.7): dropbear https://nvd.nist.gov/vuln/detail/CVE-2026-146431 *
+CVE-2026-146739 (CVSSv3: 6.1): webkitgtk https://nvd.nist.gov/vuln/detail/CVE-2026-146739 *
 CVE-2026-146837 (CVSSv3: 7.0): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-146837 *
 CVE-2026-146838 (CVSSv3: 7.4): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-146838 *
+CVE-2026-147322 (CVSSv3: 6.4, CVSSv4: 6.1): pango:pango-native https://nvd.nist.gov/vuln/detail/CVE-2026-147322 *
+CVE-2026-147323 (CVSSv3: 6.4, CVSSv4: 6.1): pango:pango-native https://nvd.nist.gov/vuln/detail/CVE-2026-147323 *
 CVE-2026-147483 (CVSSv4: 6.9): python3:python3-native https://nvd.nist.gov/vuln/detail/CVE-2026-147483 *
+CVE-2026-148636 (CVSSv3: 7.5): perl:perl-native https://nvd.nist.gov/vuln/detail/CVE-2026-148636 *
 CVE-2026-148716 (CVSSv3: 3.1): glibc https://nvd.nist.gov/vuln/detail/CVE-2026-148716 *
 CVE-2026-149763 (CVSSv3: 7.5, CVSSv4: 8.7): sudo https://nvd.nist.gov/vuln/detail/CVE-2026-149763 *
+CVE-2026-149800 (CVSSv3: 6.5, CVSSv4: 7.1): wpa-supplicant https://nvd.nist.gov/vuln/detail/CVE-2026-149800 *
 CVE-2026-150003 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-150003 *
 CVE-2026-150135 (CVSSv3: 7.5, CVSSv4: 8.7): sudo https://nvd.nist.gov/vuln/detail/CVE-2026-150135 *
 CVE-2026-150646 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-150646 *
@@ -3655,11 +4384,13 @@ CVE-2026-151042 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/det
 CVE-2026-151043 (CVSSv3: 3.3, CVSSv4: 4.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-151043 *
 CVE-2026-151044 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-151044 *
 CVE-2026-151045 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-151045 *
+CVE-2026-151185 (CVSSv3: 7.8, CVSSv4: 8.4): vim:vim-tiny https://nvd.nist.gov/vuln/detail/CVE-2026-151185 *
 CVE-2026-152363 (CVSSv3: 7.1): graphene https://nvd.nist.gov/vuln/detail/CVE-2026-152363 *
 CVE-2026-152646 (CVSSv3: 3.7, CVSSv4: 6.3): avahi https://nvd.nist.gov/vuln/detail/CVE-2026-152646 *
 CVE-2026-152877 (CVSSv3: 7.5, CVSSv4: 8.7): lighttpd https://nvd.nist.gov/vuln/detail/CVE-2026-152877 *
 CVE-2026-152923 (CVSSv3: 4.4, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-152923 *
 CVE-2026-154165 (CVSSv3: 8.2, CVSSv4: 8.8): expat:expat-native https://nvd.nist.gov/vuln/detail/CVE-2026-154165 *
+CVE-2026-154236 (CVSSv3: 6.5): webkitgtk https://nvd.nist.gov/vuln/detail/CVE-2026-154236 *
 CVE-2026-154428 (CVSSv3: 6.5, CVSSv4: 7.1): libgit2:libgit2-native https://nvd.nist.gov/vuln/detail/CVE-2026-154428 *
 CVE-2026-154429 (CVSSv3: 4.3, CVSSv4: 5.3): libgit2:libgit2-native https://nvd.nist.gov/vuln/detail/CVE-2026-154429 *
 CVE-2026-154462 (CVSSv3: 6.8, CVSSv4: 7.0): libgit2:libgit2-native https://nvd.nist.gov/vuln/detail/CVE-2026-154462 *
@@ -3668,6 +4399,15 @@ CVE-2026-154739 (CVSSv3: 7.8, CVSSv4: 8.5): sqlite3:sqlite3-native https://nvd.n
 CVE-2026-154740 (CVSSv3: 7.8, CVSSv4: 8.5): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-154740 *
 CVE-2026-154741 (CVSSv3: 4.4, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-154741 *
 CVE-2026-154742 (CVSSv3: 4.4, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-154742 *
+CVE-2026-154752 (CVSSv3: 7.8, CVSSv4: 8.5): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154752 *
+CVE-2026-154757 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154757 *
+CVE-2026-154762 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154762 *
+CVE-2026-154763 (CVSSv3: 5.5, CVSSv4: 6.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154763 *
+CVE-2026-154764 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154764 *
+CVE-2026-154766 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154766 *
+CVE-2026-154767 (CVSSv3: 5.3, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154767 *
+CVE-2026-154768 (CVSSv3: 5.8, CVSSv4: 5.8): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154768 *
+CVE-2026-154770 (CVSSv3: 4.7, CVSSv4: 5.7): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-154770 *
 CVE-2026-155025 (CVSSv3: 7.0, CVSSv4: 7.3): sudo https://nvd.nist.gov/vuln/detail/CVE-2026-155025 *
 CVE-2026-155333 (CVSSv4: 5.7): vim:vim-tiny https://nvd.nist.gov/vuln/detail/CVE-2026-155333 *
 CVE-2026-155334 (CVSSv4: 6.8): vim:vim-tiny https://nvd.nist.gov/vuln/detail/CVE-2026-155334 *
@@ -3677,6 +4417,14 @@ CVE-2026-155337 (CVSSv4: 5.7): vim:vim-tiny https://nvd.nist.gov/vuln/detail/CVE
 CVE-2026-155675 (CVSSv3: 3.6, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-155675 *
 CVE-2026-155918 (CVSSv3: 7.0, CVSSv4: 7.3): sudo https://nvd.nist.gov/vuln/detail/CVE-2026-155918 *
 CVE-2026-156182 (CVSSv3: 5.5, CVSSv4: 6.8): libxml2:libxml2-native https://nvd.nist.gov/vuln/detail/CVE-2026-156182 *
+CVE-2026-156327 (CVSSv3: 5.5, CVSSv4: 6.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156327 *
+CVE-2026-156328 (CVSSv3: 5.5, CVSSv4: 6.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156328 *
+CVE-2026-156329 (CVSSv3: 5.5, CVSSv4: 6.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156329 *
+CVE-2026-156330 (CVSSv3: 3.3, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156330 *
+CVE-2026-156332 (CVSSv3: 6.1, CVSSv4: 6.9): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156332 *
+CVE-2026-156333 (CVSSv3: 3.3, CVSSv4: 4.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156333 *
+CVE-2026-156334 (CVSSv3: 5.5, CVSSv4: 6.8): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156334 *
+CVE-2026-156335 (CVSSv3: 6.1, CVSSv4: 6.9): sqlite3:sqlite3-native https://nvd.nist.gov/vuln/detail/CVE-2026-156335 *
 CVE-2026-156392 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156392 *
 CVE-2026-156393 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156393 *
 CVE-2026-156394 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156394 *
@@ -3706,40 +4454,57 @@ CVE-2026-156417 (CVSSv3: 7.0, CVSSv4: 7.3): ffmpeg https://nvd.nist.gov/vuln/det
 CVE-2026-156418 (CVSSv3: 2.5, CVSSv4: 2.0): ffmpeg https://nvd.nist.gov/vuln/detail/CVE-2026-156418 *
 
 Summary of CVE counts by recipe:
-  linux-yocto: 3099
-  ffmpeg: 61
+  linux-yocto: 3136
+  ffmpeg: 243
+  curl:curl-native: 31
+  libsoup: 15
+  sqlite3:sqlite3-native: 15
   binutils:binutils-cross-x86_64:binutils-native:binutils-testsuite: 11
+  openssh: 11
+  python3:python3-native: 9
   libxml2:libxml2-native: 9
-  python3:python3-native: 8
-  expat:expat-native: 6
-  vim:vim-tiny: 6
-  libsoup: 5
-  perl:perl-native: 5
+  u-boot-tools: 8
+  expat:expat-native: 8
+  vim:vim-tiny: 8
+  perl:perl-native: 7
+  git:git-native: 6
+  python3-git: 6
+  sudo: 5
+  go:go-binary-native:go-cross-x86-64-v3:go-runtime: 5
   glibc: 5
-  sqlite3:sqlite3-native: 5
   avahi: 4
-  sudo: 4
+  epiphany: 4
+  webkitgtk: 4
   ovmf:ovmf-native: 3
+  ghostscript: 3
   busybox: 3
   libgit2:libgit2-native: 3
   cups: 2
   tar: 2
-  webkitgtk: 2
+  libxfont2: 2
   libdisplay-info: 2
+  harfbuzz:harfbuzz-native: 2
+  mtools: 2
+  appstream:appstream-native: 2
   inetutils: 2
   libvorbis: 2
+  pango:pango-native: 2
+  xdg-utils: 1
   libgcrypt:libgcrypt-native: 1
   libtheora: 1
-  epiphany: 1
   cryptodev-linux: 1
   util-linux:util-linux-libuuid:util-linux-libuuid-native:util-linux-native: 1
-  u-boot-tools: 1
+  grub:grub-efi:grub-native: 1
+  libfontenc:libfontenc-native: 1
   connman: 1
+  rsync:rsync-native: 1
+  ruby:ruby-native: 1
   flac: 1
-  mtools: 1
   python3-pyyaml:python3-pyyaml-native: 1
   less: 1
   python3-setuptools:python3-setuptools-native: 1
+  dropbear: 1
+  wpa-supplicant: 1
   squashfs-tools: 1
   speexdsp: 1
   graphene: 1
