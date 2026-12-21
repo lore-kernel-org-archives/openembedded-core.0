@@ -1,71 +1,71 @@
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.49351.1797858606754272694
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.49591.1797858608984377946
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 05:10:06 -0800
+ Mon, 21 Dec 2026 05:10:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=opqpBPDw;
- spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=SX/7Rb3Y;
+ spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1ED6640284;
-	Mon, 21 Dec 2026 13:10:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5771361EDA;
+	Mon, 21 Dec 2026 13:10:08 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797858606;
-	b=3twGS8UxYoVTqYiYQ1CRl/SPq4r+k76FkMbCu/pZmvqT4zQluDtt4LwL5dvx3nL+662B
-	 RFAPMnKWlvENzRzK7fzm5mAV2OQJ2nI391882mQC2GvVmgeMPuN/fJs5lIQf0Ad/g9/v9
-	 wwZ5Q5Hzby2paMgYmlYxvSxFViTqyXXmvv7lXee/ysS/QEZMB+SVnwoUQkJ9F9Xizgxmd
-	 Vyt/orWR+szgCcY3rkVmvVc7hHqMtTOTke2c4UWpUze076OI92anLslfhznkEJkE4sTgn
-	 gtFN3uKmoC+HL4zKnklzIJnNKp9z1cgAGuMdXwyz4o1htWgeMnXFkVcIekAhyvcu7rQ==
+	t=1797858608;
+	b=gURrTkXJPGl7Y1P3FOEvDWON1Onz73P7J40kIIqgAsuSfvIIeWeBjy5oobUQrWzi2K3g
+	 L4SksNhDywEZpI78S9ozAIbCo8Fp1z6PipbxmU8pAKV2/dl98bSLJtqHf4Dqipp321DeZ
+	 LJ+K8R60MfglMO+U9ir9g7J1eygPa8WY+SLUhxgbGTG5kkN95/rxFyqQhD2BVoT6nCqZw
+	 tz1VriJyb7TvVp5ZnYR+fu9b8zIYj0Nv/YQobXPX9nCRAFf7G+PMZXKan2cbIzWGFk4L+
+	 qdcw7IfXcGjhPElJ+EIf/rNAO0RKxg8VlzgsCbEOjR9vL+cNunNXJ4ZniJhU6xZLR6g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797858606;
+	c=relaxed/relaxed; t=1797858608;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=R5eTy3cSorHrb2C/p3DHht/4w0xz/muRRJewBAhvHjU=;
-	b=AUhJFWsOXLiFsPDY3q+xdTmScMcrb31kCJNm0Fym8dIUQGgN1JYf3fFB31WQtFP1lt5n
-	 OklBWR3hJIYhBasnwaKTYOcw16z83ZhPqkmOgKGW5TrL4ZsYUE0yAdxt+J2kDtRgZ5kWM
-	 KabQxccJ0KaGzOeOJcklKHAcxHuPR3v3ExMRelquttkLFMUHhwe4AnfOgYb005VGzb/fv
-	 kriCd/sNz2pIy8txbmxYY8Y+AQPPCWCw0pYdlTIr0pM2DCtFe7QYtla95/48JniCplmq9
-	 Bv118xT8pfP65gN6RLMA8GGxkUPF388DxmnOpcBdAEbZycU4rXxtjYnXkzWefJimkDQ==
+	bh=JcsXscASeUw9pfgyyprhO6EqSY+h0e8HwE0jdb+edtY=;
+	b=kSZDuGTqWrtAjXX/0BlxqOoA4yYp4vazl60Gx6O76BF32hVr/o6+tkFYrplYNzG6dA16
+	 JsB4VprtQPEdFYhLTwtlkGN7iCwsqgY2R9kgVRH6AgnGr/dc/nlLg2kDHlCnoSOEA9HJt
+	 9ZF8/DgAcByOK8mRZ1IDgU7SjHOTQ9yBy8EHSvRBdv7WYD5O/ohDjFk619trhAXtm8BHN
+	 GphAGFNrpZ7TPLr+/myGKhRSJyGMwFzeWD1eUQOAL7Ul7BJEjERN/QYLegktsdAHeXDD+
+	 LVDpzO28ZnNR8Is7NKUoMdEbA0JQTasdbyBVXV6cM2h15wzFBqa8TZlxmz9qLaN/0cw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 46CFE1F000DA;
-	Mon, 21 Dec 2026 13:10:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E9BA21F000DB;
+	Mon, 21 Dec 2026 13:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858606;
-	bh=R5eTy3cSorHrb2C/p3DHht/4w0xz/muRRJewBAhvHjU=;
+	s=k20260515; t=1797858608;
+	bh=JcsXscASeUw9pfgyyprhO6EqSY+h0e8HwE0jdb+edtY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=opqpBPDwkBHTSwZ/0ZU4kwBj0JEPCuE6cwpqi7J7jY3l+QH2MT+9yAMogYtpzdguh
-	 cW4Rqmxv+826DjQNjHr6Ph9cRj4JVzbL9cdzvSzcvCY7B7dNu6obxOHUB+BDCASiru
-	 rtrYnRdiaOiExGMm427Wioz6YHcbhfEhNT4pg3upTcjdK8EdSzh4gVqKB0joClw3zI
-	 is/JvNpzyVL23geSCUas0tl5IzvULPY7uRgrROVSOpWxQyvsNXzeax2LbiF26Ir1Uh
-	 4f3OCxiZCF+d7sZWA3enezu69edj+89NljIgCkJmsAI6QhB/3ohVq/qVO5U2AvRThV
-	 s+hTGUzim1L6g==
+	b=SX/7Rb3Y+m8y7BiIxK3p4cmLB8rURxojo3Mz37bZolVK1Me6aQIbIjyFBl83uCfxn
+	 qZ0n3Pjx0UZsXXgETEvbvKHqxfhHqje4+VDIyIQdQQHRPr6siVj7DjhRMMMxwLUI3l
+	 8SnehcOWfRlfAmlSPzHo9ynYd31E8Sr3Q9VTzQNqNUp1ghLn2kaye7At/7Mw1f6K90
+	 S2H1TvHI1CnPhPUMwjNoaeSW/a7AfIOsDpRNJCTVGH7ObwaG8s46bCdFHS4WRqD0j9
+	 9Fy74HeL8nLyGmRRIz/oOh3gFeiGn9bVOszCgEU7F/OdOZWMsHgU4bdn7HgEfzSqRn
+	 U2GbVgHvhtQ+w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C851656241;
-	Mon, 21 Dec 2026 13:10:04 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7712556267;
+	Mon, 21 Dec 2026 13:10:06 +0000 (UTC)
 From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Mon, 21 Dec 2026 13:09:55 +0000
-Subject: [PATCH 1/8] busybox: fix CVE-2026-88830
+Date: Mon, 21 Dec 2026 13:10:02 +0000
+Subject: [PATCH 8/8] busybox: fix CVE-2026-88834
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-busybox-cves-v1-1-a81b58ff5f41@ericsson.com>
+Message-Id: <20261221-busybox-cves-v1-8-a81b58ff5f41@ericsson.com>
 References: <20261221-busybox-cves-v1-0-a81b58ff5f41@ericsson.com>
 In-Reply-To: <20261221-busybox-cves-v1-0-a81b58ff5f41@ericsson.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Yoann Congal <yoann.congal@smile.fr>, 
  Daniel Turull <daniel.turull@ericsson.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797858603; l=4338;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797858603; l=4466;
  i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=RIAZN5nM90INV3FaMi3vmgWRXDGBZU1HQqdJvowPcpA=;
- b=DvLysr06QMljXPkD/u/7ttbF75PfcJxiDow+8CKXMfL5h4vTRuJK6eO8ctQUt2tLksq8O1gyL
- uWBVsy3kWaRAlWiSNo1DlJkJE6hIRRVGbOKdjoKusnVlgqPNVcIohSW
+ bh=ym7CNHec2ha4fzea3/OSeQ3Lq6LHhe3iADTPPFew/jU=;
+ b=H6tvTrj6gMLnOccwNOhEX/50pCNAyyfdOAUI9jEbEhoJJ8SWUax1ekr2aZ/FsrIziUR2jjk5k
+ hFJ3EV5MnVnBx5qUt5NK2J9IKUs372pME1Efh6ujwBDI3Al6CfIUVla
 X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
  pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
 X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
@@ -75,108 +75,107 @@ Reply-To: daniel.turull@ericsson.com
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 13:10:13 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253460
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253467
 
 From: Daniel Turull <daniel.turull@ericsson.com>
 
-Backport the upstream fix [1] for CVE-2026-88830 [2]: in TLS
-Montgomery reduction, xzalloc(2*pa+1) counts bytes where pstm_digit
-units are needed. The Red Hat report [3] describes this allocation as
-a pre-auth heap overflow, but upstream notes that all callers
-(pstm_exptmod()) pass a preallocated buffer, so the faulty allocation
-is currently unreachable and [1] only hardens dead code. The
-CVE-to-commit mapping is also recorded in Debian bug #1151048 [4] and
-the NixOS tracker [5].
+Backport the upstream fix [1] for CVE-2026-88834 [2], a user-existence
+oracle in httpd basic auth against system passwords: when
+getspnam_r() fails, the "x"/"*" passwd placeholder is still checked,
+so existing and non-existing users fail differently. The Red Hat
+report [3] attributes it to the missing else after the failed
+getspnam_r(); [1] skips such entries. The CVE-to-commit mapping is
+also recorded in Debian bug #1150941 [4].
+
+The patch context is adjusted for 1.38.0, which lacks the yescrypt
+($y$) check present around the hunk upstream; the change itself is
+unchanged.
 
 Tested with busybox ptest: no regressions.
 
-[1] https://github.com/vda-linux/busybox_mirror/commit/89ac82774f90e270d04ed5299e5cf05dfbc314c1
-[2] https://nvd.nist.gov/vuln/detail/CVE-2026-88830
-[3] https://bugzilla.redhat.com/show_bug.cgi?id=2531344
-[4] https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1151048#12
-[5] https://github.com/NixOS/nixpkgs/issues/566430
+[1] https://github.com/vda-linux/busybox_mirror/commit/b829bba95095b87834628adb38ea14b5885c0fbc
+[2] https://nvd.nist.gov/vuln/detail/CVE-2026-88834
+[3] https://bugzilla.redhat.com/show_bug.cgi?id=2531348
+[4] https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1150941#12
 
 AI-Generated: Uses Kiro (commit message only)
 Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
- .../busybox/busybox/CVE-2026-88830.patch           | 59 ++++++++++++++++++++++
+ .../busybox/busybox/CVE-2026-88834.patch           | 56 ++++++++++++++++++++++
  meta/recipes-core/busybox/busybox_1.38.0.bb        |  1 +
- 2 files changed, 60 insertions(+)
+ 2 files changed, 57 insertions(+)
 
-diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88830.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88830.patch
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2026-88834.patch b/meta/recipes-core/busybox/busybox/CVE-2026-88834.patch
 new file mode 100644
-index 0000000000..44aea24dbc
+index 0000000000..cb0ea3e695
 --- /dev/null
-+++ b/meta/recipes-core/busybox/busybox/CVE-2026-88830.patch
-@@ -0,0 +1,59 @@
-+From da821482beb28531c91e7728e2b06395eb99c9aa Mon Sep 17 00:00:00 2001
++++ b/meta/recipes-core/busybox/busybox/CVE-2026-88834.patch
+@@ -0,0 +1,56 @@
++From 8be385fb3a1fc742cc496256be395a555dfb50db Mon Sep 17 00:00:00 2001
 +From: Denys Vlasenko <vda.linux@googlemail.com>
-+Date: Mon, 21 Sep 2026 03:19:28 +0200
-+Subject: [PATCH] tls: fix undersized buffer calculation
++Date: Mon, 5 Oct 2026 22:59:11 +0200
++Subject: [PATCH] httpd: do not try to use obviously bogus password from
++ /etc/passwd
 +
-+All callers of pstm_montgomery_reduce() are currently in pstm_exptmod()
-+and they all pass a preallocated temporary buffer, so the incorrect code
-+is unreachable. But fix it anyway.
++If password is 'x' or '*' and yet, /etc/shadow has no entry,
++do not run the crypt machinery - go to the next entry.
 +
 +function                                             old     new   delta
-+pstm_montgomery_reduce                               431     430      -1
++check_user_passwd                                    444     462     +18
 +
 +Signed-off-by: Denys Vlasenko <vda.linux@googlemail.com>
 +
-+CVE: CVE-2026-88830
-+Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/89ac82774f90e270d04ed5299e5cf05dfbc314c1]
++CVE: CVE-2026-88834
++Upstream-Status: Backport [https://github.com/vda-linux/busybox_mirror/commit/b829bba95095b87834628adb38ea14b5885c0fbc / context adjusted: 1.38.0 lacks the yescrypt check]
 +Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 +---
-+ networking/tls_pstm_montgomery_reduce.c | 10 +++++++---
-+ 1 file changed, 7 insertions(+), 3 deletions(-)
++ networking/httpd.c | 10 ++++------
++ 1 file changed, 4 insertions(+), 6 deletions(-)
 +
-+diff --git a/networking/tls_pstm_montgomery_reduce.c b/networking/tls_pstm_montgomery_reduce.c
-+index e63e590db..36882425a 100644
-+--- a/networking/tls_pstm_montgomery_reduce.c
-++++ b/networking/tls_pstm_montgomery_reduce.c
-+@@ -370,6 +370,7 @@ int32 FAST_FUNC pstm_montgomery_reduce(psPool_t *pool, pstm_int *a, pstm_int *m,
-+ 	pstm_digit	*c, *_c, *tmpm, mu;
-+ 	int32		oldused, x, y;
-+ 	int		pa; //bbox: was int16
-++	uint32          cSize;
++diff --git a/networking/httpd.c b/networking/httpd.c
++index ad59493d7..76594b013 100644
++--- a/networking/httpd.c
+++++ b/networking/httpd.c
++@@ -2173,7 +2173,6 @@ static int check_user_passwd(const char *path, char *user_and_passwd)
++ # if ENABLE_FEATURE_SHADOWPASSWDS && !ENABLE_PAM
++ 			char sp_buf[256];
++ # endif
++-
++ 			colon_after_user = strchr(user_and_passwd, ':');
++ 			if (!colon_after_user)
++ 				goto bad_input;
++@@ -2228,8 +2227,9 @@ static int check_user_passwd(const char *path, char *user_and_passwd)
++ 					 * At least glibc 2.4 does this. Be extra paranoid here. */
++ 					struct spwd *result = NULL;
++ 					r = getspnam_r(pw->pw_name, &spw, sp_buf, sizeof(sp_buf), &result);
++-					if (r == 0 && result)
++-						passwd = result->sp_pwdp;
+++					if (r != 0 || !result)
+++						continue; /* no shadow, and passwd entry is bogus one-char string */
+++					passwd = result->sp_pwdp;
++ 				}
++ #  endif
++ 				/* In this case, passwd is ALWAYS encrypted:
++@@ -2242,9 +2242,7 @@ static int check_user_passwd(const char *path, char *user_and_passwd)
 + 
-+ 	pa = m->used;
-+ 	if (pa > a->alloc) {
-+@@ -377,11 +378,13 @@ int32 FAST_FUNC pstm_montgomery_reduce(psPool_t *pool, pstm_int *a, pstm_int *m,
-+ 		return PS_LIMIT_FAIL;
-+ 	}
-+ 
-+-	if (paD && paDlen >= (uint32)2*pa+1) {
-++	cSize = (2 * pa + 1) * sizeof(pstm_digit);
-++	if (paD && paDlen >= cSize) {
-+ 		c = paD;
-+ 		memset(c, 0x0, paDlen);
-+ 	} else {
-+-		c = xzalloc(2*pa+1);//bbox
-++		//bbox: dead code, all callers always pass paD:
-++		c = xzalloc(cSize); //bbox
-+ 	}
-+ 	/* copy the input */
-+ 	oldused = a->used;
-+@@ -441,7 +444,8 @@ int32 FAST_FUNC pstm_montgomery_reduce(psPool_t *pool, pstm_int *a, pstm_int *m,
-+ 			x = PS_MEM_FAIL;
-+ 		}
-+ 	}
-+-	if (paDlen < (uint32)2*pa+1) {
-++	//bbox: dead code, all callers always pass paD:
-++	if (c != paD) {
-+ 		psFree(c, pool);
-+ 	}
-+ 	return x;
++ 			if (passwd[0] == '$' && isdigit(passwd[1])) {
++ 				char *encrypted;
++-# if !ENABLE_PAM
++- check_encrypted:
++-# endif
+++ IF_NOT_PAM(check_encrypted:)
++ 				/* encrypt pwd from peer and check match with local one */
++ 				encrypted = pw_encrypt(
++ 					/* pwd (from peer): */  colon_after_user + 1,
 diff --git a/meta/recipes-core/busybox/busybox_1.38.0.bb b/meta/recipes-core/busybox/busybox_1.38.0.bb
-index a7113adeeb..50ed9da4b6 100644
+index 55f2477c72..2ebc81b553 100644
 --- a/meta/recipes-core/busybox/busybox_1.38.0.bb
 +++ b/meta/recipes-core/busybox/busybox_1.38.0.bb
-@@ -63,6 +63,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
-            file://CVE-2026-136411.patch \
-            file://0001-testsuite-provide-good-reference-.zip-file.patch \
-            file://unzip_good.zip;unpack=0 \
-+           file://CVE-2026-88830.patch \
+@@ -71,6 +71,7 @@ SRC_URI = "https://busybox.net/downloads/busybox-${PV}.tar.bz2;name=tarball \
+            file://CVE-2026-88831.patch \
+            file://CVE-2026-88840.patch \
+            file://CVE-2026-124742.patch \
++           file://CVE-2026-88834.patch \
             "
  SRC_URI:append:libc-musl = " file://musl.cfg"
  SRC_URI:append:x86-64 = " file://sha_accel.cfg"
