@@ -1,131 +1,105 @@
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.51628.1797866052320573488
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.51979.1797866182885326973
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 07:14:12 -0800
+ Mon, 21 Dec 2026 07:16:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pbarker.dev header.s=fm3 header.b=V3t1O5se;
- dkim=pass header.i=@messagingengine.com header.s=fm1 header.b=mNQCiFNd;
- spf=pass (domain: pbarker.dev, ip: 103.168.172.154, mailfrom: paul@pbarker.dev)
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 6D75314001E6
-	for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 10:14:11 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Mon, 21 Dec 2026 10:14:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pbarker.dev; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797866051;
-	 x=1797952451; bh=H3+wYenHt3GJ8+vUOcxFBAygHVrVRlYng7U/Y55owb4=; b=
-	V3t1O5seoIdM+Q/FAZF3+djfx36Crw+/enJMyZDQonEmZLaY3h7oEQ9cYo1tCpWR
-	naETUJIu6cRl7Gbn0i87pnQDKoymmon60eLqYp/3jnw8QZokocMe9SbrQzxy6hr+
-	fd7onya17/zPtajMwLu/8M9kr/M8SgovjLXt9VI8HJlD4SQK+VWXKNiXDmEjV3uH
-	dpucP0Wmm3JDauZzdxUX0pz0WIJMHdna/8FHinEQJIJJTqzs5UJJjSnfGJbzKZ+t
-	1m2FXBVakaRvo8eHOLVVl4E6a8zWlsM3uAcdS7SrwhzreeOIFtTwz/3VxQU+hzFO
-	H7kHZn5FmujjyvUIvpUe9A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797866051; x=
-	1797952451; bh=H3+wYenHt3GJ8+vUOcxFBAygHVrVRlYng7U/Y55owb4=; b=m
-	NQCiFNdmfD6IaQ2ZvVwzuLzzgpQQt73VjoJXRiytWDv0geWXeOfIB/Toyswkw74N
-	6JDT2nvSm+N9ySgrPyLm7hz4l0S5fbb9nr2XC+cIKpnNUuhssZ8bWjRNFTmPyOHE
-	FZ+8WGPakrOLLzydTao/qpPPh0f1qk/A9xwpTMuaAi/6BJGlaFOc/BfvV4fVEvo5
-	Pv7GlTqREKEAQeSxhMRWzzbK5CIxr8WUkChnn2UhU2xZ3HOC6UptQ1joKAfnyZYV
-	5iWvdGYAu+clSdH4S4qyYhM6k7kaNZY7ipMo/6bKIfjkfovpVr/mSfIKF6cvpQoT
-	7FfK4byXVe+GyrFtCJCGw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pbarker.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797866051; d=pbarker.dev;
-	mf=PHBhdWxAcGJhcmtlci5kZXY+;
-	rt=PG9wZW5lbWJlZGRlZC1jb3JlQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+;
-	s=fm3:rsa-sha256:eWY229kwui23ykmOti7qIjyt0bSWxFyOMNjfY3I9RTKLBAz
-	I1FLPGQbpx8YxgHcNCu7xTJcQLgLKppcCu8zKpkTBIvzfzkVOmapQaSRKCtPIDPg
-	8cADUSJANQFbtTNGhvzRTo5xnn+zqQOHXJftbxngXKMPxHEeB2nRA9sCIy95erim
-	8KtSRDKBoyiLfOUpdS3vv6WJtnvS9r5ogWczE6EIC1zeSNnVGgVDXUUwANZK6qA8
-	UotFSHPmOdjWv42F4zIdKpTBkg1H2hGW93p29pw30fRgAw71Ysg5zmmsi4JLhlgB
-	llXq0lIl8Pd6a5gBi14qiphsfB5+4d7jNnZzP/g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to,
-	user-agent;
-Message-Instance: m=1; h=sha256:NHx3xWw13bRxkUV51B9D43yc5r9KMCPRhgQ5JwvB34o=:H3+wYenHt3GJ8+vUOcxFBAygHVrVRlYng7U/Y55owb4=;
-X-ME-Sender: <xms:Q0Ipa3Un0DF_nUyeiYQ0EbLl_AniwYY4WWuw82NvDpHvoVpfS9GG1g>
-    <xme:Q0Ipa2fRHCqCNiqWdb8sjrbyx6k4f3VV21MQ_tH_kjoin6pMVV4dGO_64NQvDxRNl
-    cFtjTnukERmDE7dMLR34YuCer_iN7AbmTe0GGIXSopMGx3WYqUhkZU0>
-X-ME-Received: <xmr:Q0Ipa7tFbtKWPp04lDzKCGQcglTk8IW-rTIl910WcOvvtKwMfSX8Q6TCoCi42KvQL3awKDpaSUDixRmFAwiNBQXxBQ>
-X-ME-Proxy-Cause: dmFkZTGV/aDBOML4Wy7pfiOsFtUy3PS278E3VPfXNFVUydkmRr5MnP66CZtoeiKHSPbw9q
-    IjEssRZExUBiNY4Gtb4+eYtAD91g/BiHJoDj8MIVJn8k+t3eoNERtJhqZDN9JzvnQhteSE
-    kvQOIKOl8kdTVaFutou1iNHILvcildbWZN50i4XeV/TJo8SDXB9Wo+6f59JXmd27aO7Etn
-    tN9TWaE4Y+E2+hotU6XI5rL6MMK51apT1BMHI8C4BasBfU961O0jlGvYZiyM7tarC57TW0
-    wGIwUmjlJG7S5jxDxdu3UZ6Xa86h5yJC0zTYlgdJ7xUIwFeLWiH2QU87EvgzU6figtkmj3
-    1t+0zya967qBGkDa7YdhZHqy6dV0fPf4XtFk+zXVpDS5OXQBxnOIQyXeLJKoyY8ty49Klu
-    4Hguuc4TeglG4n2ktes8lrau10GErUpOyxiBumiznIdpkumsq+wFPKzJxvj0UzT8VC0pOt
-    eACYcuaYIvkUKgy0BgpykpWGSCDcUANkrU7WageiPGBDLwtp1b4wjo0Iq+uUV+ghHk4IOK
-    XOBKeCGCsJ+sWlRWhwlZZqZtSGiSiGvp/cptWtlmqYKqQl80dsVNTsShEKAcEmjScgMGtL
-    uVlO9czW1U4fWUreIFwqFNqhUVU5n7iJNGaQjr1gTovJGtht5JHSHuX9W+iA
-X-ME-Proxy: <xmx:Q0Ipa9_cnqOXf2HDOLlT0Ioq7zTZOQo_jlv3SzjLm9gsOKk0XDaiDw>
-    <xmx:Q0Ipa-0hvplzTW9zp7dboze1Pod4x5Xd6M6wnnDB6hMD9sVDmkfmVA>
-    <xmx:Q0Ipa6C55xgG7LqeZgQXDD51hGtYQs5NMxRFihH7DGnKVdbLLxkPcg>
-    <xmx:Q0IpaycRKQGJQvjzzQHsNZneCy0SDNexQTD_JlBYKTlWdj21J33NaA>
-    <xmx:Q0IpawajEmgDeGylgcKwuVdnQ_mthsHw34Z-C6XwwmcItGXN4aEqtX0v>
-Feedback-ID: i51494658:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 21 Dec 2026 10:14:10 -0500 (EST)
-Message-ID: <86ed6547f01acffd0a83f0cc44d780c47b272df1.camel@pbarker.dev>
-Subject: Re: [PATCH 2/3] busybox: fix CVE-2026-38753
-From: Paul Barker <paul@pbarker.dev>
-To: =?ISO-8859-1?Q?Jo=E3o?= "Marcos Costa (Schneider Electric)"
-	 <joaomarcos.costa@bootlin.com>, openembedded-core@lists.openembedded.org
-Cc: thomas.petazzoni@bootlin.com, yoann.congal@smile.fr,
- fabien.thomas@smile.fr
-Date: Mon, 21 Dec 2026 15:14:08 +0000
-In-Reply-To: <20261217164313.2858659-3-joaomarcos.costa@bootlin.com>
-References: <20261217164313.2858659-1-joaomarcos.costa@bootlin.com>
-	 <20261217164313.2858659-3-joaomarcos.costa@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=CweSaJAn;
+ spf=pass (domain: smile.fr, ip: 209.85.128.44, mailfrom: fabien.thomas@smile.fr)
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so41003915e9.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 07:16:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=smile.fr; s=google2; t=1797866181; x=1798470981; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=94x4wyVerm/kpPLpY4H4lp+bgltZCmGv1IVUGEMASwo=;
+        b=CweSaJAnSceH8Yd93e8rHLkbD+MVIKNBXfstwNr/p7dNGkcDyeTxNpHVnVN5kpUQh+
+         sbDj7acyPjz1/Kc/x34qkmNB3xF0qaBHsoRjjgkd6kIa6m6RMHW7acHB8bywoObRYn4A
+         aK5laVVyx6cz5BOWEyQER41tcPfxHpoQrbMHZJIc/3WNqqD2qfoCBL9Bj+NI1eAgvWDX
+         VQpI/m3N8h+pbCVWAyEsYGeeHUcBZSNafojeOFjDgdL1KlI2GMPqtgTHEpiOfhFnYZxJ
+         mFDoMseHcFBCob4o4taJcGJ2VvPDV11A8oOSdUgJlnRGEdT+eHWDoWpmq8F0CQqdPwOG
+         Qb/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797866181; x=1798470981;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=94x4wyVerm/kpPLpY4H4lp+bgltZCmGv1IVUGEMASwo=;
+        b=qygM77V0YRH/n5ERP7qZyyLz9s7+brJudvSg9t+TIY++Zw3skAfrRmT/lAsKnWAOA3
+         BiOk55WJvJPwtSCKsnnahD9Ybf+nXKLAv8ikEEo5ZH0gf6m3dGdrU30Fv//wWtzB0i60
+         mUW9Zn31KI+TH2ygjbw2wvGtVXBxPl+lX1VG4BkCwp1p+YbqdMjdA2R6mfdYHIFDR9VN
+         cUIGq2u8q7OUaXE/qkvcKpMw8zw57EoVRDEqrxhQ4LBW1cF0ST/kDSUd7rk/ZRjlmEXH
+         mVmXpjFPZaFPn67UIWwA7d4WA96+VEYrwpMUOndKzCdocFf9WUc6gNIqUImglgaG52g+
+         UjdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEv7Pm9sWzxFjAg2ZIkp503EsFvSy0tiDzx8LfMBmUlzHL0rvMUo9WFjImyancdLgAUhetmY9rm2HsGjY6bXCB9PA==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uFwPaxq48ZgCz6lIKAbXJDS7OeJUmXE/qdxIIoaaM8dkPF8e7b+
+	H2k+5Owji5sRYTalK65QYS2R16ev/gLunck41lbqKw9e92/6g0Ahm2ulCE+MCBjdVEY6qmveljP
+	LbRepbF4=
+X-Gm-Gg: AZFdTZdButHpTzYqywMXgN55CJu9WRiUUSMyt8zKWUb+wQObkSbgzbKmfb8P9o+acKP
+	uvUuRC/WckUF5yNms6pBOzRkKnBdXOPb+9gEVd+pvm1d34iLadbmjoeKBs1upTFTe6fLl66AHdb
+	0SnR6n4e7nGlFWQ47P2hx5WFnfe5t+B/RlBgF54s5SjGU/O2r02C2ACjEixIE6XesZkxP4F8ArO
+	tqt24/EiLO5Eu6TcFWXJ1SsRMTdFGeNr1Yu1oK6SHzWUW3SUGhdLXMrnK7dGbvtjUO2sIA3fses
+	C8/hL1IQk2Bus80PnX7zt25ROlXkANOhOfmsEff+3ndE36SItOiT04jiw2odLCEUgBCh2gfxUH2
+	3pxKPGVKkO8xe9agqhC0wnNiSF8Vc8oqbWtr+b/8+6rHS/zHA9ok4lVocEQtaG8LH1cMW80lULI
+	+Qukq3RRcam2oGtvOVw5eQBwtvXVAS/kagj2ERPEVBJhfZXRPoAwy3kup7/3qFKdi9idmHoqk3J
+	mRXQ8GIIIWTREBD9u+0scqxLIRtqFbvXCjip+U4Uj0HMkgXOHyH5ibYid5gksZimTKApxNBbWD3
+	BlkB1E+uZ0SnX7zX3e6e/nSmPy6G+4bk1uTBH4UTHOPwv/fCuGc1txqi6df5n3LrvWa42OMonO/
+	FpNPFjq7SEAZ71LNa1tdPV19gvie19rbtLO2gtaR+AAzuDY2z2cyAQtKYLNfKzKl9CX6x0g==
+X-Received: by 2002:a05:600c:a085:b0:4bd:8751:8a59 with SMTP id 5b1f17b1804b1-4bdb2557a8dmr125282185e9.18.1797866181328;
+        Mon, 21 Dec 2026 07:16:21 -0800 (PST)
+Return-Path: <fabien.thomas@smile.fr>
+Received: from localhost ([2a01:e0a:8cc:5b00:2270:efa7:7aaf:bcdc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef902c4529sm14877217f8f.28.2026.12.21.07.16.20
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 07:16:20 -0800 (PST)
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
-MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 16:16:20 +0100
+Message-Id: <DNQIDDA0YCB2.139JSR4X6B0CB@smile.fr>
+Subject: Re: [OE-core][scarthgap][PATCH] sudo: Security fix for
+ CVE-2026-96512
+From: "Fabien Thomas" <fabien.thomas@smile.fr>
+To: <rsangam@mvista.com>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.22.1
+References: <20261130044832.224300-1-rsangam@mvista.com>
+In-Reply-To: <20261130044832.224300-1-rsangam@mvista.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 15:14:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253480
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 15:16:29 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253481
 
-On Thu, 2026-12-17 at 17:43 +0100, Jo=C3=A3o Marcos Costa (Schneider
-Electric) wrote:
-> A patch [1] to fix this vulnerability, marked as High [2], was submitted =
-to
-> Busybox's mailing list, but not yet merged.
->=20
-> See 'Notes' section in Debian's Security Tracker [3].
->=20
-> Backport the fix to busybox 1.38.0, and mark it as 'Submitted'.
->=20
-> [1] https://lists.busybox.net/pipermail/busybox/2026-June/092352.html
-> [2] https://nvd.nist.gov/vuln/detail/cve-2026-38753
-> [3] https://security-tracker.debian.org/tracker/CVE-2026-38753
->=20
-> Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.co=
-sta@bootlin.com>
+On Mon Nov 30, 2026 at 5:48 AM CET, Rohini Sangam via openembedded-core wro=
+te:
+> Pick patch from [1] and [2] also mentioned at Debian tracker in [3]
+>
+> [1] https://github.com/sudo-project/sudo/commit/db669167ca599f2a94cd8a4c5=
+fae9e473c81a2fd
+> [2] https://github.com/sudo-project/sudo/commit/1820a349687522f51023d1ae5=
+925125f59679a8c
+> [3] https://security-tracker.debian.org/tracker/CVE-2026-96512
+>
+> Signed-off-by: Rohini Sangam <rsangam@mvista.com>
+> ---
+>  .../sudo/files/CVE-2026-96512-pre1.patch      | 73 ++++++++++++++++
+>  .../sudo/files/CVE-2026-96512.patch           | 83 +++++++++++++++++++
+>  meta/recipes-extended/sudo/sudo_1.9.17p2.bb   |  2 +
+>  3 files changed, 158 insertions(+)
+>  create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.=
+patch
+>  create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-96512.patch
 
-Hi Jo=C3=A3o,
+Hello Rohini,
 
-The upstream discussion concluded that this was not a complete fix [1],
-though Sanghyun never sent a v2.
+Thanks for the patch. sudo is at the same version, 1.9.17p2, on all
+branches (master, blacksail, wrynose and scarthgap), so they all need this
+fix.=20
 
-There is a new patch submitted upstream on the 16th Dec which looks like
-a better fix [2] - could you take a look at that and see if we should
-take that one instead?
+Could you please send it to master first, then to blacksail and wrynose.=20
+So we can take it in scarthgap once the newer branches have it.
 
-[1]: https://lists.busybox.net/pipermail/busybox/2026-July/092395.html
-[2]: https://lists.busybox.net/pipermail/busybox/2026-December/092703.html
-
-Best regards,
+Regards,
 
 --=20
-Paul Barker
+Fabien Thomas
+Smile ECS
 
