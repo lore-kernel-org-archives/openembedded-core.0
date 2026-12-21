@@ -1,489 +1,271 @@
-Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.40437.1797810770168971361
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.41805.1797815695904111049
  for <openembedded-core@lists.openembedded.org>;
- Sun, 20 Dec 2026 15:52:50 -0800
+ Sun, 20 Dec 2026 17:14:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=VJLM1Rvw;
- spf=pass (domain: gmail.com, ip: 209.85.221.177, mailfrom: bruce.ashfield@gmail.com)
-Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5f1c65634c3so1372821e0c.1
-        for <openembedded-core@lists.openembedded.org>; Sun, 20 Dec 2026 15:52:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797810769; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FfAJq5DhsfPje6YIPOKmzyFvXQ6DoiozPx/vU8MxUw11gjYdGaJlaeKy8AB/WTUv6I
-         b7hkQu0uKc7zuLr8rSdlizH/+NsNip0G1VPtV2Uthut51zDP3fZmH3RW98hz22RE0hpK
-         nrWGmwfzwm65FHdZOTMUDa3VDDDk5yVPUBj8u8nOlUOBaaLncW0Ni0/JroAYAroetxhm
-         YRTLcHuWaYOV6eVPpIxS7kRRbRzB2A0bc321qju0Apam6nXhjsJITpf7dj+Sou0z0HvP
-         7wlKjBPfsQap/1oEKFirJuTEG4xDs99VfnUJlPuhAe6NTqLzDlTjfjQ3xUlDuTUcGSp+
-         hJbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=cuwGtYGNWUwEJoEzrVD35KQ0VO85zg8b0WzyfiC9lws=;
-        fh=xrJnfoO3xgzlG/ft7hT4U90SUG/lRkUthYF05+08NHE=;
-        b=bId5c2n3dIoyInI4Mv33JpaKZm/TDuairh4mQXkGdMOZHIyhcXfDW3bNMhICjK12a/
-         htzL/7VECsXRnlbkmhk8YS7da6U4S/CIIofz/I0gWPrLqDNYU7D5G+Ur+Imv3vBwph6g
-         b0Xu/varsHTC/OZxkbno6EJuQcUm4EkQXOT8dhdCQc6G3bwQBg5g18lGl4rUOx/j7VHw
-         a0LC2DWeWkTKbCS0olyfLTAqvP9g0cemBcxqbeDr2u/87+tiLCcCMdDS5+sYUH5tE3Bw
-         gI8vBjQThsLnJ0iFS42YC8AlSy4IRTwy3dG5oQmOgd39lsilNE2fTU35YPQHz9Oaa1pX
-         H4zw==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=e91fKLDp;
+ spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: otavio.salvador@gmail.com)
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38abd922fc3so638309eec.0
+        for <openembedded-core@lists.openembedded.org>; Sun, 20 Dec 2026 17:14:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797810769; x=1798415569; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797815695; x=1798420495; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cuwGtYGNWUwEJoEzrVD35KQ0VO85zg8b0WzyfiC9lws=;
-        b=VJLM1RvwSsu2dH2dbqewDYos7pGcnQeBQZRp+CR61l6YqgHic1AUOlTcK58Vv2kEdE
-         K8vjmoSJFRA5QL3JRNo1iXSPpJq65rrjuKQfSVsgm/UCLo2ZoERC8NMH4Tmxtd5YazQ1
-         zXBzq0I6k+2cB6SVLtmcHsevOg3Tg0RxqzJBN3QeM+KuqYWgrXLaxb0/HNw4LOy8W/6S
-         z6rJN5FZmeWxJ5eOEaMiqQDWQEKGaycZ+7pQJqocWo+moWCRWNixNAfeFoyLUDvo4ian
-         sCIg0DxAVTeTrDoNBulcSU2oJ3xOZYg18/UYW2wo8MThjIs8ehx/LsMQuF8gChGMk6uO
-         Fteg==
+        bh=RkTKTzw443P3rKAieQZzRgQJzwccqMd5i2gk/drtuOg=;
+        b=e91fKLDp+9EIHnZAsOsrtiAVdr7soOjqvyf/JCaYfdlhfvKU97HDZdopw9zBf8mt+a
+         h6LI/sclly4MVMHBwLlqhBkwZCZ//3i1dJIzK9S7QJdiMtkGmslDjBH+CEF6V1+A209P
+         9JHHZoIqlgfUSLu5rFgRyd6qEx1RryOjymPILNrwTiqXrg+hX1HSRY/QAULzszsddXiY
+         Sdk8irHtQX+QgN1lSq8QLfpnmPBw5sGY9hBww2/gVEV+gU2zDE7QBSbTO2hJWF2dA/Dm
+         ofqYTmCUPTw9h9p/YtkxQtrDwAE9kkvOXNbHqGIgXWwGzXfaR1+vcTjyqR/cJfVS3Ht/
+         1miw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797810769; x=1798415569;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cuwGtYGNWUwEJoEzrVD35KQ0VO85zg8b0WzyfiC9lws=;
-        b=xLp6hAB5pO773qKsuCRJy1lMikGeSglHFog7Qyw2eTtYMsRvyOpmpCKoAHOvGABRVX
-         JGbur95U8LKBJxaqVgk326gmYv6ryy5Cu4TeM6Vu448vzBz9ybyRSIwdBPkIa6RU5oU7
-         LSIyr8PlzmQcDDvmg+yvOqNuCrx5hkXDfxV1bGKvdEGW4fY7S4SZzJjeFWqRgVejIgHK
-         VoXCihLc5PfZTIW55vH5vsyl9CNjAmldi4YJ6SSjfoj1NDSp/M1BHyfLBAIypkKbdAMJ
-         h3jv5SPZM9cnlxwx+HUrzjZIK+RjXzu7Yr/hm86yHZkb9tGxRmuhJpi7ztJgbEvkHKkT
-         cGJw==
-X-Forwarded-Encrypted: i=1; AL+hErFEL/1rSZw0WkZwAU4V8TSKMb/PY3LvdRaQkR3o6ur0MFumuZdbmgco2yvzZKEFJRjaFNhpqf4ZkFnmKEpyIBTBhg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uE9osHz7JgQCoyvl+/rZZ5inH4uVgLlYEYaV7TAGuEUxzHGlKe4
-	FgOgW4cTDfHWDb9+d/Fh2hdsGkvh1vTpcqaol30sdnhKWlpklpEqIpqqj76MDVrTShorSICbhom
-	sUJpxFtTB8GY8fOxxOeg3KI6ozZXtM60=
-X-Gm-Gg: AZFdTZfZxfryekbIolw+tYgmXFLH417EsIVG+lki3RACzqgD1OPDn7uZhHmeRLbZ+63
-	vmEqfeNC+xRHdGIJR6qStjQ7QB50aufRiuEny+0B5zfRz9FOS5+AajTxYkvYkbD98LJ197UACig
-	xvxpuBJyssw/c7SIGE99SO7VrrzBmKQTOezdvBbg1oSaBZ1SaXFQrWkXdRmBa17TGrcGcGkaLtu
-	TlJqpZGsOkLbnewgtwzFnPSCwwQHa3lKAcG0+ObVfDuYtzPZbmOoKbZ48J/o2UlSL2RBgedFtk9
-	7E2HqGmflkKbL1CW0kZAZwsuUGNP6M77WDIIx//OZC6DLkQR/ALYkPW9TiSMTGwGZKe2q+uHwS1
-	BdES/J8dtFmscMF1xEPlVeD8ix24x7GVy9NjMwQP4QdWp3ht8K7ODyGoWF9ZeKjszD6VnzJ5qXK
-	Ea/9vOUaoocsXMczlImhrLDPX+KpvDhT/Pp00BPsumRBzGFzBgI4ukodYEhW0X8R9p14FWZdL5w
-	4M=
-X-Received: by 2002:a05:6122:6e04:b0:5f1:ce99:51a8 with SMTP id
- 71dfb90a1353d-5f1d9ccb916mr1365123e0c.14.1797810768946; Sun, 20 Dec 2026
- 15:52:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797815695; x=1798420495;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RkTKTzw443P3rKAieQZzRgQJzwccqMd5i2gk/drtuOg=;
+        b=zP8JjBKGDcYHehqfiOE+FNdOj3VP7NOiEcwlczn9xXtkkfxC2Z01G0/1+mxobAwENL
+         SfGHu3Y+SyFTsTx8PPcSxwD/78+D9eNJIlUEyoM71QN1gBwVyNCcM0/AYpe53idhS6Sr
+         cdNc0ziKjhayV8aag+oufY0jzLOEU6gCwsUf6Xki7xWH4FAU2KjQ7+0usn/CjXprjcGU
+         xsyLyHGo7drC446UBAbmPp5i5tLOhPgZBK6ohgbfJbmqngxD7mWXmimFw+RPRC2sIxVI
+         JlDKx4XbzBpdd1ViJAO4S366GGV5aEZhVc8MRniaNAW3xl34aUy+MPU1SHtcoXkeJzbH
+         JPnA==
+X-Gm-Message-State: AB4q+uF7upT9ZFY+SVcdi+ZV1QBbevHn57F5FOMvN8lAir8+EDrTAKb3
+	uRH+0lPu53MchWe1TLwG5hiv50+v118RREi/Wr4Ns2XvfB4ZFE0jHsMCHXFsnQ==
+X-Gm-Gg: AZFdTZeVWIMEe+M09zadyKqqARVeaL0FDxebfLHBuIXxECp9rZ+zeQq4dTfogc+oQt7
+	2nFwNKAtJA/aj0IatjKiu0BDk6YOqj5awVPL7VdKBxwWEEIjNLJ5lM/LbpmHTahDd3nxrH9wWb5
+	+wquaJBfu/Ha4bUbT/SFosRhsYV25bg9h8GzYxeLNUrdtlp9KUfWv01xuMoMa7p2RbXF97uBVqZ
+	sJHcFiumW+UW60rkYAke6n9d+bo1J9AuS/LKETl7hMyZcU2VIJwaMDwKkLpDsOyQAft9s05DX6n
+	YhfTCJTsQttbv3++NvxKM51XxfroC6m7KzZBvVpHnA7b0F3s73ZidjpMimliQLQI8Z9yIw26v7Q
+	CvdOVcmSIXb0Ar8PfX6kfl+LTFlvie639rqaMV1+rjhFjOlhfYsHdu3hxYrFPSG4TBD8CJ1UjxU
+	WrbK8CN0t8hykoYnagTtWrADYfsC9l86/9k9e3Mfi8FCCKnCUIYH+Oo8qUkHden2GXoMhXkf6ed
+	KOOsAy/RZ2jy6Y2dTVx4lyXuCANczaarIGAhiOCWYoBQNt0uUSVOBG6zNIo/2cipbzcqPWckhTF
+	J/vt+/phXXInmb12tn/FAQw2UQrUjh7K8oc+S/8/ZWfizdTe1iP31fnEtztl7Xe1AFmLVjzHl2z
+	7IstLrynbEhmgGrg7dRIz6awVrEgobuY97no2ZDKMTBQThRma2bLFVsLG/fQgs/P/0JMix8ZvbO
+	IB4027Z/WJOATN3bqeYeJ6ftRv2LzceomRJt3QRbWqg+6oPbf5+BinzA==
+X-Received: by 2002:a05:7301:2f8a:b0:383:f646:9feb with SMTP id 5a478bee46e88-38a99f970bamr7858082eec.2.1797815694983;
+        Sun, 20 Dec 2026 17:14:54 -0800 (PST)
+Return-Path: <otavio.salvador@gmail.com>
+Received: from localhost ([200.163.147.15])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm19442687eec.20.2026.12.20.17.14.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 17:14:54 -0800 (PST)
+Sender: Otavio Salvador <otavio.salvador@gmail.com>
+From: Otavio Salvador <otavio.salvador@ossystems.tech>
+X-Google-Original-From: Otavio Salvador <otavio@ossystems.tech>
+To: openembedded-core@lists.openembedded.org
+Cc: Khem Raj <raj.khem@gmail.com>
+Subject: [PATCH v2] gcc: Make the arm parsecpu.awk output independent of the host awk
+Date: Sun, 20 Dec 2026 22:14:52 -0300
+Message-ID: <20261221011452.2091893-1-otavio@ossystems.tech>
+X-Mailer: git-send-email 2.54.0
 MIME-Version: 1.0
-References: <20261106173235.4155305-1-bruce.ashfield@gmail.com>
- <20261106173235.4155305-3-bruce.ashfield@gmail.com> <DB5PR02MB10213E71C3431FFC2C134399DEF5A2@DB5PR02MB10213.eurprd02.prod.outlook.com>
-In-Reply-To: <DB5PR02MB10213E71C3431FFC2C134399DEF5A2@DB5PR02MB10213.eurprd02.prod.outlook.com>
-From: Bruce Ashfield <bruce.ashfield@gmail.com>
-Date: Sun, 20 Dec 2026 18:52:37 -0500
-X-Gm-Features: Aa3M54oLxwrdlmaHQZk4zYskTnB7H9STIqdlwVo9ItWBF8IDpv9Fmq0Jr-kxiPo
-Message-ID: <CADkTA4P_zrYMCFa+Ph+7KHvpeZx5xbR1jJy6vpmAnhFcUudzEw@mail.gmail.com>
-Subject: Re: [OE-core][RFC PATCH 02/08] kernel.bbclass: stage a manifest of
- the source files the build read
-To: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
-Cc: Richard Purdie <richard.purdie@linuxfoundation.org>, 
-	Adrian Freihofer <adrian.freihofer@siemens.com>, 
-	"openembedded-core@lists.openembedded.org" <openembedded-core@lists.openembedded.org>
-Content-Type: multipart/alternative; boundary="00000000000041a9cf0663197081"
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 20 Dec 2026 23:52:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253422
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 01:15:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253423
+Content-Type: text/plain; charset="utf-8"
 
---00000000000041a9cf0663197081
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+gcc/config/arm/parsecpu.awk prints the isa_feature enum, the ISA_*
+feature groups, the all_implied_fbits table and the vendor tables in
+the order of "for (key in array)" loops. Awk does not define this
+order, and it changes between awk implementations and versions. The
+generated arm-isa.h goes into the libgcc startup files, so crtbegin.o
+and crtend.o, and every ARM binary linked with them, depend on the awk
+of the host that built the compiler.
 
-On Sun, Dec 20, 2026 at 4:44=E2=80=AFPM Peter Kjellerstedt <
-peter.kjellerstedt@axis.com> wrote:
+A static binary built on a host with gawk 5.1.1 to 5.3.1 and the same
+binary built on a host with gawk 5.3.2 or later differ in the
+all_implied_fbits table, with identical code. mawk and busybox awk give
+other results again.
 
-> > -----Original Message-----
-> > From: Bruce Ashfield via openembedded-core <bruce.ashfield=3D
-> gmail.com@lists.openembedded.org>
-> > Sent: den 6 november 2026 18:32
-> > To: Richard Purdie <richard.purdie@linuxfoundation.org>; Adrian
-> Freihofer <adrian.freihofer@siemens.com>
-> > Cc: openembedded-core@lists.openembedded.org
-> > Subject: [OE-core][RFC PATCH 02/08] kernel.bbclass: stage a manifest of
-> the source files the build read
-> >
-> > From: Bruce Ashfield <bruce.ashfield@gmail.com>
-> >
-> > kernel-devsrc packages from the shared work directories and can't see t=
-he
-> > kernel's ${B}, so it has no way to know which parts of the tree the
-> > kernel for a given MACHINE was built from. kbuild already records that:
-> > every .cmd file lists the source and headers the compiler read for its
-> > object.
-> >
-> > Collect those paths (relative to ${S}) in do_shared_workdir, after the
-> > build, into kernel-source-files in STAGING_KERNEL_BUILDDIR. kernel-devs=
-rc
-> > can then package the source needed to debug a kernel built for a specif=
-ic
-> > MACHINE, without copying the whole tree.
-> >
-> > The new kernel_source_manifest function does it in three steps, and
-> leaves
-> > each intermediate list in the recipe's temporary directory, so a wrong
-> > manifest can be traced back:
-> >
-> >   - the .cmd files whose savedcmd starts with ${HOST_PREFIX} (the targe=
-t
-> >     compiler, optionally through ccache). Host programs (scripts/mod,
-> >     scripts/kconfig, objtool) are built with the host compiler, and are
-> >     not part of the kernel.
-> >   - every path under ${S} those files name.
-> >   - the paths normalized with realpath, since some sources are included
-> >     with ../ (kernel/bpf includes tools/lib/bpf), and kept only if they
-> >     are regular files in ${S}.
-> >
-> > Signed-off-by: Bruce Ashfield <bruce.ashfield@gmail.com>
-> > ---
-> >  meta/classes-recipe/kernel.bbclass | 41 ++++++++++++++++++++++++++++++
-> >  1 file changed, 41 insertions(+)
-> >
-> > diff --git a/meta/classes-recipe/kernel.bbclass
-> b/meta/classes-recipe/kernel.bbclass
-> > index ab064bb085..f7910fbdee 100644
-> > --- a/meta/classes-recipe/kernel.bbclass
-> > +++ b/meta/classes-recipe/kernel.bbclass
-> > @@ -538,6 +538,44 @@ emit_depmod_pkgdata() {
-> >
-> >  PACKAGEFUNCS +=3D "emit_depmod_pkgdata"
-> >
-> > +# Print, relative to ${S}, the source files the target compiler read,
-> from
-> > +# kbuild's .cmd files. The intermediate lists are left in ${T}.
-> > +kernel_source_manifest() {
-> > +     (
-> > +             cd ${B}
-> > +             # The .cmd files hold millions of lines: a UTF-8 locale i=
-s
-> ~40x slower
-> > +             export LC_ALL=3DC
-> > +
-> > +             cmds=3D${T}/kernel-source-cmds
-> > +             paths=3D${T}/kernel-source-paths
-> > +
-> > +             # The .cmd files of objects built with the target
-> compiler, matching:
-> > +             #   savedcmd_kernel/fork.o :=3D x86_64-poky-linux-gcc
-> -fuse-ld=3Dbfd ...
-> > +             #   savedcmd_kernel/fork.o :=3D ccache x86_64-poky-linux-=
-gcc
-> ...
-> > +             target_cc=3D"^savedcmd_[^ ]+ :=3D ([^ ]*ccache)?${HOST_PR=
-EFIX}"
->
-> This does not work with kernels older than 6.3, since that is when
-> cmd was renamed to savedcmd. We still use 5.15 and 6.1 for some of our
-> machines, and then this fails with:
->
->   + cd .../build
->   + export LC_ALL=3DC
->   + cmds=3D.../temp/kernel-source-cmds
->   + paths=3D.../temp/kernel-source-paths
->   + target_cc=3D^savedcmd_[^ ]+ :=3D ([^ ]*ccache )?aarch64-poky-linux-
->   + find . -name .*.cmd -exec grep -l -E ^savedcmd_[^ ]+ :=3D ([^ ]*ccach=
-e
-> )?aarch64-poky-linux- {} +
->   + bb_sh_exit_handler
->   + ret=3D1
->   + [ 1 !=3D 0 ]
->   + echo WARNING: exit code 1 from a shell command.
->   + WARNING: exit code 1 from a shell command.
->   exit 1
->
-> I tried replacing the regexp in target_cc with:
->
->                 target_cc=3D"^(saved)?cmd_[^ ]+ :=3D ([^ ]*ccache
-> )?${HOST_PREFIX}"
->
-> and that avoided the error. However, I have no idea if it is still doing
-> what it is supposed to do.
->
-> Bruce, do you want me to send a patch with the above change, or do you
-> want
-> to look into this yourself?
->
+Add a patch that prints the keys in sorted order, with an insertion
+sort that works in any POSIX awk. With the patch, all seven parsecpu.awk
+commands give the same output with gawk 5.1.1, 5.3.1 and 5.4.1, mawk
+and busybox awk on the GCC 16.2.0 sources. Only the order of the
+entries changes.
 
-I'll have a look at it and send an updated patch once confirmed.
+Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
+---
+Changes in v2:
+- Mark the patch as Upstream-Status: Submitted, with the link to the
+  gcc-patches post.
+- Update the patch description to the version sent to GCC (gawk 5.3.2
+  added to the list of tested awks).
 
-Bruce
+Tested on a wrynose build with GCC 15.3.0 for an ARM machine. The
+script is the same in 15.3.0 and 16.2.0 except for the copyright years.
+Without the patch, building gcc-cross with gawk 5.1.1 and with gawk 5.4.1
+gives different crtbeginT.o and crtend.o, and so different static
+binaries. With the patch, both give byte-identical crtbeginT.o, crtend.o
+and binaries.
 
+ meta/recipes-devtools/gcc/gcc-16.2.inc        |   1 +
+ ...u.awk-output-independent-of-the-awk-.patch | 142 ++++++++++++++++++
+ 2 files changed, 143 insertions(+)
+ create mode 100644 meta/recipes-devtools/gcc/gcc/0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch
 
+diff --git a/meta/recipes-devtools/gcc/gcc-16.2.inc b/meta/recipes-devtools/gcc/gcc-16.2.inc
+index f6ad0b3ea2..7835df77c7 100644
+--- a/meta/recipes-devtools/gcc/gcc-16.2.inc
++++ b/meta/recipes-devtools/gcc/gcc-16.2.inc
+@@ -80,6 +80,7 @@ SRC_URI = "${BASEURI} \
+ 	   file://0029-CVE-2026-114691.patch \
+ 	   file://0030-CVE-2026-115455.patch \
+ 	   file://0031-arm-Limit-NEON-vector-misalignment-handling-to-vecto.patch \
++	   file://0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch \
+ "
+ 
+ UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+diff --git a/meta/recipes-devtools/gcc/gcc/0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch b/meta/recipes-devtools/gcc/gcc/0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch
+new file mode 100644
+index 0000000000..fdfe657a70
+--- /dev/null
++++ b/meta/recipes-devtools/gcc/gcc/0032-arm-Make-parsecpu.awk-output-independent-of-the-awk-.patch
+@@ -0,0 +1,142 @@
++From 2b19be2a60e1b8a0514bffb812f6548756bb023e Mon Sep 17 00:00:00 2001
++From: Otavio Salvador <otavio@ossystems.tech>
++Date: Fri, 11 Dec 2026 10:03:45 -0300
++Subject: [PATCH] arm: Make parsecpu.awk output independent of the awk
++ implementation
++
++parsecpu.awk prints several tables in the order of "for (key in array)"
++loops.  POSIX does not define this order, and it changes between awk
++implementations and versions.  The generated arm-isa.h therefore depends
++on the awk of the build host.  For example, gawk 5.1.1 to 5.3.1 and
++gawk 5.3.2 and later number the isa_feature bits differently and order
++all_implied_fbits differently, and mawk and busybox awk give two more
++results.  arm-isa.h is included in the libgcc startup files, so
++crtbegin.o and crtend.o, and with them every program built with the
++compiler, are not the same when the compiler is built on different
++hosts.
++
++Print the keys in sorted order.  The new sort_keys function collects
++the keys of an array and sorts them with an insertion sort, which works
++in any POSIX awk.  All the generated files now have the same content
++with gawk 5.1.1, 5.3.1, 5.3.2 and 5.4.1, gawk --posix, mawk and busybox
++awk.  Only the order of the entries changes; the sets of entries are
++the same.
++
++gcc/ChangeLog:
++
++	* config/arm/parsecpu.awk (sort_keys): New function.
++	(print_isa_bits_for): Print the bits in sorted order.
++	(gen_isa): Print the features, the feature groups, the bits of
++	each group and the implied bits in sorted order.
++	(gen_native): Print the vendors in sorted order.
++
++Upstream-Status: Submitted [https://inbox.sourceware.org/gcc-patches/20261221011336.2081825-1-otavio@ossystems.tech/]
++
++Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
++---
++ gcc/config/arm/parsecpu.awk | 46 ++++++++++++++++++++++++++++---------
++ 1 file changed, 35 insertions(+), 11 deletions(-)
++
++diff --git a/gcc/config/arm/parsecpu.awk b/gcc/config/arm/parsecpu.awk
++index bb67ff1..e3e72bb 100644
++--- a/gcc/config/arm/parsecpu.awk
+++++ b/gcc/config/arm/parsecpu.awk
++@@ -86,6 +86,20 @@ function tune_flag_pfx (f) {
++     return "TF_" f
++ }
++ 
+++# Store the indices of ARR in KEYS[1..N], sorted, and return N.  The
+++# order of "for (i in arr)" is not defined, and depends on the awk
+++# implementation and version, so use this for any output.
+++function sort_keys (arr, keys,    k, n, i, j, t) {
+++    n = 0
+++    for (k in arr) keys[++n] = k
+++    for (i = 2; i <= n; i++) {
+++	t = keys[i]
+++	for (j = i - 1; j > 0 && keys[j] > t; j--) keys[j + 1] = keys[j]
+++	keys[j + 1] = t
+++    }
+++    return n
+++}
+++
++ # Print out the bits for the features in FLIST, which may be a
++ # mixture of fgroup and individual bits.  Print each feature needed
++ # exactly once.  Terminate the list with isa_nobit.  Prefix each line by
++@@ -110,8 +124,9 @@ function print_isa_bits_for (flist, indent) {
++     print indent "{\n" indent "  "
++     ORS = ", "
++     count = 0
++-    for (bname in pbit) {
++-	print "isa_bit_" bname
+++    npbit = sort_keys(pbit, pbit_keys)
+++    for (k = 1; k <= npbit; k++) {
+++	print "isa_bit_" pbit_keys[k]
++ 	count++
++ 	if (count == 4) {
++ 	    count = 0
++@@ -167,19 +182,23 @@ function gen_isa () {
++     boilerplate("C")
++     print "enum isa_feature {"
++     print "  isa_nobit = 0,"
++-    for (fbit in features) {
++-	print "  isa_bit_" fbit ","
+++    nfbit = sort_keys(features, fbit_keys)
+++    for (k = 1; k <= nfbit; k++) {
+++	print "  isa_bit_" fbit_keys[k] ","
++     }
++     print "  isa_num_bits"
++     print "};\n"
++ 
++-    for (fgrp in fgroup) {
+++    nfgrp = sort_keys(fgroup, fgrp_keys)
+++    for (g = 1; g <= nfgrp; g++) {
+++	fgrp = fgrp_keys[g]
++ 	print "#define ISA_"fgrp " \\"
++ 	z = ORS
++ 	ORS = ""
++ 	first = 1
++-	for (bitcomb in fgrp_bits) {
++-	    split (bitcomb, bitsep, SUBSEP)
+++	nbitcomb = sort_keys(fgrp_bits, bitcomb_keys)
+++	for (k = 1; k <= nbitcomb; k++) {
+++	    split (bitcomb_keys[k], bitsep, SUBSEP)
++ 	    if (bitsep[1] == fgrp) {
++ 		if (first) {
++ 		    first = 0
++@@ -201,8 +220,9 @@ function gen_isa () {
++     print "};\n"
++     print "static const struct fbit_implication all_implied_fbits[] ="
++     print "{"
++-    for (impl in implied_bits) {
++-      split (impl, impl_parts, SUBSEP)
+++    nimpl = sort_keys(implied_bits, impl_keys)
+++    for (k = 1; k <= nimpl; k++) {
+++      split (impl_keys[k], impl_parts, SUBSEP)
++       print "  { isa_bit_" impl_parts[2] ", isa_bit_" impl_parts[1] " },"
++     }
++     print "  { isa_nobit, isa_nobit }"
++@@ -428,7 +448,9 @@ function gen_comm_data () {
++ function gen_native () {
++     boilerplate("C")
++ 
++-    for (vendor in vendor_ids) {
+++    nvendor = sort_keys(vendor_ids, vendor_keys)
+++    for (v = 1; v <= nvendor; v++) {
+++	vendor = vendor_keys[v]
++ 	print "static struct vendor_cpu vendor"vendor"_cpu_table[] = {"
++ 	ncpus = split (cpu_list, cpus)
++ 
++@@ -443,7 +465,9 @@ function gen_native () {
++     }
++ 
++     print "\nstatic struct vendor vendors_table[] = {"
++-    for (vendor in vendor_ids) {
+++    nvendor = sort_keys(vendor_ids, vendor_keys)
+++    for (v = 1; v <= nvendor; v++) {
+++	vendor = vendor_keys[v]
++ 	print "  {\"0x"vendor"\", vendor"vendor"_cpu_table},"
++     }
++     print "  {NULL, NULL}"
++-- 
++2.54.0
++
+-- 
+2.54.0
 
-
->
-> > +             find . -name '.*.cmd' -exec grep -l -E "$target_cc" {} + =
->
-> $cmds
-> > +
-> > +             # Every path under ${S} they name, matching (dedup before
-> the regex):
-> > +             #   source_kernel/fork.o :=3D ${S}/kernel/fork.c
-> > +             #     ${S}/include/linux/types.h
-> > +             #   ... -I${S}/include -include
-> ${S}/include/linux/kconfig.h ...
-> > +             # Directories and other non-files are dropped below.
-> > +             xargs -r grep -hF "${S}/" < $cmds | sort -u | \
-> > +                     grep -o "${S}/[^ ]*" | sort -u > $paths
-> > +
-> > +             # Normalized relative to ${S}, for example:
-> > +             # ${S}/arch/x86/boot/compressed/../../../../lib/ctype.c -=
->
-> lib/ctype.c
-> > +             # and kept only if they are regular files inside ${S}.
-> > +             xargs -r realpath -m --relative-to=3D${S} < $paths | \
-> > +                     grep -v '^\.\./' | sort -u | \
-> > +                     while read f; do
-> > +                             if [ -f "${S}/$f" ]; then
-> > +                                     echo "$f"
-> > +                             fi
-> > +                     done
-> > +     )
-> > +}
-> > +
-> >  do_shared_workdir[cleandirs] +=3D " ${STAGING_KERNEL_BUILDDIR}"
-> >  do_shared_workdir () {
-> >       cd ${B}
-> > @@ -605,6 +643,9 @@ do_shared_workdir () {
-> >               fi
-> >       fi
-> >
-> > +     # The source files this kernel was built from, for kernel-devsrc
-> > +     kernel_source_manifest > $kerneldir/kernel-source-files
-> > +
-> >       # When building with CONFIG_MODVERSIONS=3Dy and CONFIG_RANDSTRUCT=
-=3Dy
-> we need
-> >       # to copy the build assets generated for the randstruct seed to
-> >       # STAGING_KERNEL_BUILDDIR, otherwise the out-of-tree modules buil=
-d
-> will
-> > --
-> > 2.43.0
->
-> //Peter
->
->
-
---=20
-- Thou shalt not follow the NULL pointer, for chaos and madness await thee
-at its end
-- "Use the force Harry" - Gandalf, Star Trek II
-
---00000000000041a9cf0663197081
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_default" style=3D"fon=
-t-size:small"><br></div></div><br><div class=3D"gmail_quote gmail_quote_con=
-tainer"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Dec 20, 2026 at 4:44=
-=E2=80=AFPM Peter Kjellerstedt &lt;<a href=3D"mailto:peter.kjellerstedt@axi=
-s.com">peter.kjellerstedt@axis.com</a>&gt; wrote:<br></div><blockquote clas=
-s=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid r=
-gb(204,204,204);padding-left:1ex">&gt; -----Original Message-----<br>
-&gt; From: Bruce Ashfield via openembedded-core &lt;bruce.ashfield=3D<a hre=
-f=3D"mailto:gmail.com@lists.openembedded.org" target=3D"_blank">gmail.com@l=
-ists.openembedded.org</a>&gt;<br>
-&gt; Sent: den 6 november 2026 18:32<br>
-&gt; To: Richard Purdie &lt;<a href=3D"mailto:richard.purdie@linuxfoundatio=
-n.org" target=3D"_blank">richard.purdie@linuxfoundation.org</a>&gt;; Adrian=
- Freihofer &lt;<a href=3D"mailto:adrian.freihofer@siemens.com" target=3D"_b=
-lank">adrian.freihofer@siemens.com</a>&gt;<br>
-&gt; Cc: <a href=3D"mailto:openembedded-core@lists.openembedded.org" target=
-=3D"_blank">openembedded-core@lists.openembedded.org</a><br>
-&gt; Subject: [OE-core][RFC PATCH 02/08] kernel.bbclass: stage a manifest o=
-f the source files the build read<br>
-&gt; <br>
-&gt; From: Bruce Ashfield &lt;<a href=3D"mailto:bruce.ashfield@gmail.com" t=
-arget=3D"_blank">bruce.ashfield@gmail.com</a>&gt;<br>
-&gt; <br>
-&gt; kernel-devsrc packages from the shared work directories and can&#39;t =
-see the<br>
-&gt; kernel&#39;s ${B}, so it has no way to know which parts of the tree th=
-e<br>
-&gt; kernel for a given MACHINE was built from. kbuild already records that=
-:<br>
-&gt; every .cmd file lists the source and headers the compiler read for its=
-<br>
-&gt; object.<br>
-&gt; <br>
-&gt; Collect those paths (relative to ${S}) in do_shared_workdir, after the=
-<br>
-&gt; build, into kernel-source-files in STAGING_KERNEL_BUILDDIR. kernel-dev=
-src<br>
-&gt; can then package the source needed to debug a kernel built for a speci=
-fic<br>
-&gt; MACHINE, without copying the whole tree.<br>
-&gt; <br>
-&gt; The new kernel_source_manifest function does it in three steps, and le=
-aves<br>
-&gt; each intermediate list in the recipe&#39;s temporary directory, so a w=
-rong<br>
-&gt; manifest can be traced back:<br>
-&gt; <br>
-&gt;=C2=A0 =C2=A0- the .cmd files whose savedcmd starts with ${HOST_PREFIX}=
- (the target<br>
-&gt;=C2=A0 =C2=A0 =C2=A0compiler, optionally through ccache). Host programs=
- (scripts/mod,<br>
-&gt;=C2=A0 =C2=A0 =C2=A0scripts/kconfig, objtool) are built with the host c=
-ompiler, and are<br>
-&gt;=C2=A0 =C2=A0 =C2=A0not part of the kernel.<br>
-&gt;=C2=A0 =C2=A0- every path under ${S} those files name.<br>
-&gt;=C2=A0 =C2=A0- the paths normalized with realpath, since some sources a=
-re included<br>
-&gt;=C2=A0 =C2=A0 =C2=A0with ../ (kernel/bpf includes tools/lib/bpf), and k=
-ept only if they<br>
-&gt;=C2=A0 =C2=A0 =C2=A0are regular files in ${S}.<br>
-&gt; <br>
-&gt; Signed-off-by: Bruce Ashfield &lt;<a href=3D"mailto:bruce.ashfield@gma=
-il.com" target=3D"_blank">bruce.ashfield@gmail.com</a>&gt;<br>
-&gt; ---<br>
-&gt;=C2=A0 meta/classes-recipe/kernel.bbclass | 41 ++++++++++++++++++++++++=
-++++++<br>
-&gt;=C2=A0 1 file changed, 41 insertions(+)<br>
-&gt; <br>
-&gt; diff --git a/meta/classes-recipe/kernel.bbclass b/meta/classes-recipe/=
-kernel.bbclass<br>
-&gt; index ab064bb085..f7910fbdee 100644<br>
-&gt; --- a/meta/classes-recipe/kernel.bbclass<br>
-&gt; +++ b/meta/classes-recipe/kernel.bbclass<br>
-&gt; @@ -538,6 +538,44 @@ emit_depmod_pkgdata() {<br>
-&gt; <br>
-&gt;=C2=A0 PACKAGEFUNCS +=3D &quot;emit_depmod_pkgdata&quot;<br>
-&gt; <br>
-&gt; +# Print, relative to ${S}, the source files the target compiler read,=
- from<br>
-&gt; +# kbuild&#39;s .cmd files. The intermediate lists are left in ${T}.<b=
-r>
-&gt; +kernel_source_manifest() {<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0(<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0cd ${B}<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# The .cmd files hold=
- millions of lines: a UTF-8 locale is ~40x slower<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0export LC_ALL=3DC<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0cmds=3D${T}/kernel-so=
-urce-cmds<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0paths=3D${T}/kernel-s=
-ource-paths<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# The .cmd files of o=
-bjects built with the target compiler, matching:<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0#=C2=A0 =C2=A0savedcm=
-d_kernel/fork.o :=3D x86_64-poky-linux-gcc -fuse-ld=3Dbfd ...<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0#=C2=A0 =C2=A0savedcm=
-d_kernel/fork.o :=3D ccache x86_64-poky-linux-gcc ...<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0target_cc=3D&quot;^sa=
-vedcmd_[^ ]+ :=3D ([^ ]*ccache)?${HOST_PREFIX}&quot;<br>
-<br>
-This does not work with kernels older than 6.3, since that is when <br>
-cmd was renamed to savedcmd. We still use 5.15 and 6.1 for some of our <br>
-machines, and then this fails with:<br>
-<br>
-=C2=A0 + cd .../build<br>
-=C2=A0 + export LC_ALL=3DC<br>
-=C2=A0 + cmds=3D.../temp/kernel-source-cmds<br>
-=C2=A0 + paths=3D.../temp/kernel-source-paths<br>
-=C2=A0 + target_cc=3D^savedcmd_[^ ]+ :=3D ([^ ]*ccache )?aarch64-poky-linux=
--<br>
-=C2=A0 + find . -name .*.cmd -exec grep -l -E ^savedcmd_[^ ]+ :=3D ([^ ]*cc=
-ache )?aarch64-poky-linux- {} +<br>
-=C2=A0 + bb_sh_exit_handler<br>
-=C2=A0 + ret=3D1<br>
-=C2=A0 + [ 1 !=3D 0 ]<br>
-=C2=A0 + echo WARNING: exit code 1 from a shell command.<br>
-=C2=A0 + WARNING: exit code 1 from a shell command.<br>
-=C2=A0 exit 1<br>
-<br>
-I tried replacing the regexp in target_cc with:<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 target_cc=3D&quot;^=
-(saved)?cmd_[^ ]+ :=3D ([^ ]*ccache )?${HOST_PREFIX}&quot;<br>
-<br>
-and that avoided the error. However, I have no idea if it is still doing <b=
-r>
-what it is supposed to do.<br>
-<br>
-Bruce, do you want me to send a patch with the above change, or do you want=
- <br>
-to look into this yourself?<br></blockquote><div><br></div><div><div class=
-=3D"gmail_default" style=3D"font-size:small">I&#39;ll have a look at it and=
- send an updated patch once confirmed.</div><div class=3D"gmail_default" st=
-yle=3D"font-size:small"><br></div><div class=3D"gmail_default" style=3D"fon=
-t-size:small">Bruce</div><br></div><div><br></div><div>=C2=A0</div><blockqu=
-ote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px=
- solid rgb(204,204,204);padding-left:1ex">
-<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0find . -name &#39;.*.=
-cmd&#39; -exec grep -l -E &quot;$target_cc&quot; {} + &gt; $cmds<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# Every path under ${=
-S} they name, matching (dedup before the regex):<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0#=C2=A0 =C2=A0source_=
-kernel/fork.o :=3D ${S}/kernel/fork.c<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0#=C2=A0 =C2=A0 =C2=A0=
-${S}/include/linux/types.h<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0#=C2=A0 =C2=A0... -I$=
-{S}/include -include ${S}/include/linux/kconfig.h ...<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# Directories and oth=
-er non-files are dropped below.<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0xargs -r grep -hF &qu=
-ot;${S}/&quot; &lt; $cmds | sort -u | \<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0grep -o &quot;${S}/[^ ]*&quot; | sort -u &gt; $paths<br>
-&gt; +<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# Normalized relative=
- to ${S}, for example:<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# ${S}/arch/x86/boot/=
-compressed/../../../../lib/ctype.c -&gt; lib/ctype.c<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# and kept only if th=
-ey are regular files inside ${S}.<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0xargs -r realpath -m =
---relative-to=3D${S} &lt; $paths | \<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0grep -v &#39;^\.\./&#39; | sort -u | \<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0while read f; do<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if [ -f &quot;${S}/$f&quot; ]; then<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0echo &quot;$=
-f&quot;<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0fi<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0done<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0)<br>
-&gt; +}<br>
-&gt; +<br>
-&gt;=C2=A0 do_shared_workdir[cleandirs] +=3D &quot; ${STAGING_KERNEL_BUILDD=
-IR}&quot;<br>
-&gt;=C2=A0 do_shared_workdir () {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0cd ${B}<br>
-&gt; @@ -605,6 +643,9 @@ do_shared_workdir () {<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0fi<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0fi<br>
-&gt; <br>
-&gt; +=C2=A0 =C2=A0 =C2=A0# The source files this kernel was built from, fo=
-r kernel-devsrc<br>
-&gt; +=C2=A0 =C2=A0 =C2=A0kernel_source_manifest &gt; $kerneldir/kernel-sou=
-rce-files<br>
-&gt; +<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0# When building with CONFIG_MODVERSIONS=3Dy =
-and CONFIG_RANDSTRUCT=3Dy we need<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0# to copy the build assets generated for the=
- randstruct seed to<br>
-&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0# STAGING_KERNEL_BUILDDIR, otherwise the out=
--of-tree modules build will<br>
-&gt; --<br>
-&gt; 2.43.0<br>
-<br>
-//Peter<br>
-<br>
-</blockquote></div><div><br clear=3D"all"></div><div><br></div><span class=
-=3D"gmail_signature_prefix">-- </span><br><div dir=3D"ltr" class=3D"gmail_s=
-ignature">- Thou shalt not follow the NULL pointer, for chaos and madness a=
-wait thee at its end<br>- &quot;Use the force Harry&quot; - Gandalf, Star T=
-rek II<br><br></div></div>
-
---00000000000041a9cf0663197081--
