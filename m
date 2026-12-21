@@ -1,117 +1,83 @@
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.53609.1797871534558370014
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.54042.1797871675738229453
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 08:45:34 -0800
+ Mon, 21 Dec 2026 08:47:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=Gv1aG2yU;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.42, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4eff4679153so390177f8f.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 08:45:34 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=SbuEBi/J;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.41, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso928058f8f.3
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 08:47:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797871533; x=1798476333; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=khj9u339TiSgICNh2JoOA7+R5pn3J+X4dhz+ufxV6ok=;
-        b=Gv1aG2yUJPXxBqLdGB9oxjgk2I7FgmdLSS+hvx1j7aWEdJyOI8Kka1636SMSLJda6w
-         cHKkba9QWrAuSH8+EG13Rs00u1HVaCbC0ggnt8E/tbcbwBZuLXaVVhkxCPCWwmBgnuEf
-         Qd9yu40OcgkrWJsgoIhQcMdhLBBpgl8Tj/XTc=
+        d=linuxfoundation.org; s=google; t=1797871674; x=1798476474; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9xtl6w35Gw5HznTjRG8I42u+HS8qYdIjXlyVCMVrqK8=;
+        b=SbuEBi/J4YUuubILXGVxYwQNHpxc+vPWaYEtVWV68rB5mlY5g9TwnO3hI20BDIpV3h
+         xgVSf2K2ztfuuzzl50VCeDFIyh695R212iEygbfn31goDz0iDMehj/zAAZ66+NR66h4c
+         RhVfha4RprGoyUbRnuBCrPAfCPbY5881w8gns=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871533; x=1798476333;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=khj9u339TiSgICNh2JoOA7+R5pn3J+X4dhz+ufxV6ok=;
-        b=XCyx88yD5Iv1Kse5zcdowzezra/MzgssnpXQ5oedjar36ygv4Sg+qnjHC9OvSdX74M
-         bzjqNmMwZlroogFBk4xpmFfObQbNJ6fYMVqaI6BWciWjdPjaskHZsJ2e46q+PGODms7e
-         /U0OLe9Rt5l32RWU5oJiyXI6tFrLnQq3cBG0XZTMV2GD/8PZ+3YYclelTaXFcqHvp3fc
-         kc5YWEWS8VbumeDGIZsmh/KA3Hfc1yPac0Eicvw1/swpfLRsvy6HXawad8paUHKqYTxl
-         YZJM5iS28B+ywYbPpzIel8HXJndxWDYAihehOxPa722BCpYjfbRCP1OgGcVMjrhTPoU0
-         3chw==
-X-Gm-Message-State: AB4q+uFn0WNkQgRpBtArwxi72n0+0bxfxgU5gkGlU4Bv7DoawaQUnPx8
-	iZJDGSOgsq/GCTClbuGFJq3iEwI+TzyLyBlR3nxN8Ncu3C6ukF3Y2Vg6VotkKQ863hJO3TH61ws
-	YSpIy7AA=
-X-Gm-Gg: AZFdTZeET7AhgEpdtbNJi7qFQUxasowFh937DXzwgca7EnnqH+hBDvgr6WjB0FgHo3T
-	NjSEYdmnYPLHhdZxKIdOH0bOzUi/4jAB1293zmRg2PJP/lFVpkFTdzVJ7tYbI8xVw0VADpRJbMS
-	rVLnN2ZETD8VdfrgcA/Apfz4FbdLnG+eDRYJ5XkHFhweqr+OU51801n8xZeaRKa55f/1dLcTmvg
-	7l4yH6J4vXJHPmiDe8/LXm5OMQD6JK+NUjE0qyf4Xc6FOP7SeWh01ua7zP1OfZ4l4ye1XGR6jlT
-	zAUoc8S7jjcn9ABNUBhiy4g7NO9A1bv+eF04V3I52vMJ51WSK4U0X21Cdsi3AxnsJcQrxdd6xzZ
-	kPoAqVwRpwrY6VwxAz+SejogUiMpuFALYTrqbxhpmxSmeSuDyaqBEp/0LTlS7WlTZ4kx1NpMxIy
-	HPshyRxL4aI3w9z0odxJ3cfooShfZa/KdWfmtsilhH1CuFD+qdcqjOAJ10//BMoNGWv8I+fUxSW
-	tmhW65T4+128l1hSToIKZh4SHBuh8aGq0O+zYNoqLsQE/sYkpsBYkS9NjWfrR7v/7Ozzq+bc+ae
-	+mT5J2/QH0bELLgUp6M6BKvkJkyMg/s6ydJonHdNwrk5s6hxPsersUwHYf7V7sZQ8n1xm5Ex3F7
-	FiQ==
-X-Received: by 2002:a5d:4f07:0:b0:492:9630:6a7f with SMTP id ffacd0b85a97d-4eee4ceabeamr11541955f8f.55.1797871533087;
-        Mon, 21 Dec 2026 08:45:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797871674; x=1798476474;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9xtl6w35Gw5HznTjRG8I42u+HS8qYdIjXlyVCMVrqK8=;
+        b=BqenWtULmaj3wZqqW1mcc9/icQwzTmXsw2O2KS0iPdvabENtsDYmCA3fYvgArJaC3p
+         hk2QcqKBv2r4XRLlkafJC3qbSneM4zMzXm0stUn3neqGLpbXeskV9vcbZ8NgULbfZMha
+         BS+n9dVLmeQKCJg5XClRqtd+Pda+6kodWamTSwnDX1L/RWnZ7vFlqAP/Ak9EEMoszuZA
+         RMBMC8DqN921YBExjUvqy2nkaMhuxAYfDhkWeSKKgBkFYHPw9N4rAHzhOEvfEYXB0Xaj
+         6gMUHzuMRi1CyoFYAbtx5FrdQFHsA4CRU8QQCngKhYGcJNzdFBnQRgAoxoY8x+mcKIRG
+         CHZw==
+X-Gm-Message-State: AB4q+uGtdRSAMiS1ROhZf1WMEKQvvcIMtQdFKYQ7i46Ub3w/9eAd9FTm
+	UwyI+/gAQONIWdbuZkCUlsxtSzxZ8FHqGSRVXrIMOIYR2Hxf3FtgneQE2GqR2ginqWKSwb2aQ5P
+	CDKcAvMA=
+X-Gm-Gg: AZFdTZePJrERPF/95tJDXi6HLeiw1R4/v0XCSE3IndaYswsT2X47hfqQx8U/kxN81by
+	I01trdZvpkHaVAYfYjViQviVFXYgVpebMhv0uYhqeoS2ECDUbEn12g3DA5TI89KotFqRJM7ezzH
+	YKRmieJ98t0CpXg3FpaWNN50FdxY+H5KyAIcWOswWS/8T4HE6iZSpU++XV55Z3WpZBOG370JLwN
+	Kdpvryz3TVi7/BFsXEeAQIX0zd0dLuEKgursZi9RaJN4/r6zpFSeMu5rcJdz+zFIpxIQ5qMeE9J
+	KAkr/LKa0JQJa3YEC3T+4OUJ3FPKf1UZ9T3TKc1NhpkPOvNn8a9gKbEJb+ScFj3jAyu7MLgRCMu
+	l9vxiGIh0vHozwXJjjbeLhreeYQnz9zu38QDc9k6cvCeEXNMHfB+17SmlcIE1imQXbfkvDEJHM/
+	pLDKZzHIQpynD1SGkaQsSAtY+bWIeA54HmAbs03nPgO1e/SvGUVS2RcEMP20hl5JsbpxFMLQdgd
+	O1RadRObJk/tJ6zaxLmmyc6KP5pUCPI24EckHi6B6vm6gWk+Qq05bGL/TlxfIkM3KHCj7mITK1S
+	ignc+i1OAxyUIuFZ/nDWJ8Ub1r6/WjiAOXnpNRDGiLLiFd1M0cwMmI/Z6bo2D42r3FsDQ+G+v3T
+	Tzg==
+X-Received: by 2002:a05:6000:144e:b0:4e5:1d33:66b7 with SMTP id ffacd0b85a97d-4eef7575f73mr12145720f8f.34.1797871674108;
+        Mon, 21 Dec 2026 08:47:54 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:5f8e:b058:c86:3e2f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cceeb6sm17470712f8f.49.2026.12.21.08.45.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd15306sm14675349f8f.3.2026.12.21.08.47.53
+        for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:45:32 -0800 (PST)
+        Mon, 21 Dec 2026 08:47:53 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-core@lists.openembedded.org
-Cc: Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH 2/2] scripts/contrib/convert-boolean-variables: Tewak to match overrides and empty values
-Date: Mon, 21 Dec 2026 16:45:30 +0000
-Message-ID: <20261221164530.1260325-2-richard.purdie@linuxfoundation.org>
+Subject: [PATCH] oeqa/selftest/distrodata: Convert PARSE_ALL_RECIPES to a boolean
+Date: Mon, 21 Dec 2026 16:47:52 +0000
+Message-ID: <20261221164752.1260891-1-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261221164530.1260325-1-richard.purdie@linuxfoundation.org>
-References: <20261221164530.1260325-1-richard.purdie@linuxfoundation.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:45:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253490
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:48:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253491
 Content-Type: text/plain; charset="utf-8"
 
-The script was not highlighting some common occurances. Match variables
-with overrides (e.g. ALLOW_EMPTY:${PN} = "1"), assignments without spaces
-around the operator, single quoted values and empty values.
+Convert to a real boolean value.
 
-AI-Generated: Uses Claude Opus 5.5
-CC: Antonin Godard <antonin.godard@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- scripts/contrib/convert-boolean-variables | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ meta/lib/oeqa/selftest/cases/distrodata.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/scripts/contrib/convert-boolean-variables b/scripts/contrib/convert-boolean-variables
-index 3f98946d757..3f79313e4af 100755
---- a/scripts/contrib/convert-boolean-variables
-+++ b/scripts/contrib/convert-boolean-variables
-@@ -146,17 +146,20 @@ FLAGS_GENERIC = (
-     "[unexport]",
- )
+diff --git a/meta/lib/oeqa/selftest/cases/distrodata.py b/meta/lib/oeqa/selftest/cases/distrodata.py
+index 4e65d5a207c..343b75eb5a1 100644
+--- a/meta/lib/oeqa/selftest/cases/distrodata.py
++++ b/meta/lib/oeqa/selftest/cases/distrodata.py
+@@ -62,7 +62,7 @@ but their recipes claim otherwise by setting UPSTREAM_VERSION_UNKNOWN. Please re
+                      return True
+             return False
  
--_COMMON_RE = (r"\s+"
--              r"(?P<op>[^\s]*=)"
--              r"\s+"
--              r"(\"|')(?P<val>[^\"]+)\"")
-+_COMMON_RE = (r"\s*"
-+              r"(?P<op>(?:\?\?|\?|:|\+|\.)?=)"
-+              r"\s*"
-+              r"(?P<quote>[\"'])(?P<val>[^\"']*)(?P=quote)")
+-        feature = 'require conf/distro/include/maintainers.inc\nLICENSE_FLAGS_ACCEPTED += " commercial"\nPARSE_ALL_RECIPES = "1"\nPACKAGE_CLASSES = "package_ipk package_deb package_rpm"\n'
++        feature = 'require conf/distro/include/maintainers.inc\nLICENSE_FLAGS_ACCEPTED += " commercial"\nPARSE_ALL_RECIPES = True\nPACKAGE_CLASSES = "package_ipk package_deb package_rpm"\n'
+         self.write_config(feature)
  
-+# Variables may have overrides, e.g. ALLOW_EMPTY:${PN} = "1"
- OLD_SYNTAX_EXACT_RE = re.compile(
--    rf"(?P<expr>{'|'.join([re.escape(expr) for expr in VARIABLES + FLAGS_SPECIFIC])})" + _COMMON_RE
-+    r"\s*(?:export\s+)?"
-+    rf"(?P<expr>(?:{'|'.join([re.escape(expr) for expr in VARIABLES])})(?::[^\s\[=?:+.]+)*"
-+    rf"|{'|'.join([re.escape(expr) for expr in FLAGS_SPECIFIC])})" + _COMMON_RE
- )
- 
- OLD_SYNTAX_FLAGS_RE = re.compile(
--    rf"(?P<expr>{'|'.join([r'[^\s]+' + re.escape(expr) for expr in FLAGS_GENERIC])})" + _COMMON_RE
-+    rf"\s*(?P<expr>{'|'.join([r'[^\s]+' + re.escape(expr) for expr in FLAGS_GENERIC])})" + _COMMON_RE
- )
- 
- 
-@@ -199,7 +202,7 @@ def old_syntax(line: str):
- def try_guess_newval(val: str):
-     if val in ("y", "yes", "1", "true"):
-         return "True"
--    elif val in ("n", "no", "0", "false"):
-+    elif val in ("", "n", "no", "0", "false"):
-         return "False"
- 
-     return None
+         with bb.tinfoil.Tinfoil() as tinfoil:
