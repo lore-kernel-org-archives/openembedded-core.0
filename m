@@ -1,83 +1,139 @@
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.54042.1797871675738229453
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.54453.1797872740331046764
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 08:47:56 -0800
+ Mon, 21 Dec 2026 09:05:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=SbuEBi/J;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.41, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso928058f8f.3
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 08:47:55 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=a+A+zTyO;
+ spf=pass (domain: smile.fr, ip: 209.85.128.43, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so11486005e9.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 09:05:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797871674; x=1798476474; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9xtl6w35Gw5HznTjRG8I42u+HS8qYdIjXlyVCMVrqK8=;
-        b=SbuEBi/J4YUuubILXGVxYwQNHpxc+vPWaYEtVWV68rB5mlY5g9TwnO3hI20BDIpV3h
-         xgVSf2K2ztfuuzzl50VCeDFIyh695R212iEygbfn31goDz0iDMehj/zAAZ66+NR66h4c
-         RhVfha4RprGoyUbRnuBCrPAfCPbY5881w8gns=
+        d=smile.fr; s=google2; t=1797872739; x=1798477539; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GPNZ5mz58GZBF5ntD5zgL6i/OuekBY1sIHGMmWB/cRs=;
+        b=a+A+zTyOAaBWHfl8Us8Cog2O/v1yDxbbYazbullCtqcXiS3qzMGiUmEF9rVeVna6QL
+         MSFUpL61HTipxu7lLHIL4sWX+VU8nR7eZ0Q4sYVFTyqYD0F2Rx3p/nT+5N2Jx7T8H+oV
+         VXOvs0uXXleERFNmvJRBoFfAb9sDBz0tU0RixnHOt8u0u5xU9dyDZ0hhv/VjBqntMFbi
+         xCbe0dFXaMNpucgPceCGRTHIg9oZOan5XbvuPLDbz2Hzadx52GkZNYyl6XOG19ilweEg
+         XGYX4samN2Hc/ctH6J6klORGFrqfAzyic4tVe4sQQjsBygqCgY4Bbfg+MRQ1dVyV2X4f
+         Oj5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871674; x=1798476474;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9xtl6w35Gw5HznTjRG8I42u+HS8qYdIjXlyVCMVrqK8=;
-        b=BqenWtULmaj3wZqqW1mcc9/icQwzTmXsw2O2KS0iPdvabENtsDYmCA3fYvgArJaC3p
-         hk2QcqKBv2r4XRLlkafJC3qbSneM4zMzXm0stUn3neqGLpbXeskV9vcbZ8NgULbfZMha
-         BS+n9dVLmeQKCJg5XClRqtd+Pda+6kodWamTSwnDX1L/RWnZ7vFlqAP/Ak9EEMoszuZA
-         RMBMC8DqN921YBExjUvqy2nkaMhuxAYfDhkWeSKKgBkFYHPw9N4rAHzhOEvfEYXB0Xaj
-         6gMUHzuMRi1CyoFYAbtx5FrdQFHsA4CRU8QQCngKhYGcJNzdFBnQRgAoxoY8x+mcKIRG
-         CHZw==
-X-Gm-Message-State: AB4q+uGtdRSAMiS1ROhZf1WMEKQvvcIMtQdFKYQ7i46Ub3w/9eAd9FTm
-	UwyI+/gAQONIWdbuZkCUlsxtSzxZ8FHqGSRVXrIMOIYR2Hxf3FtgneQE2GqR2ginqWKSwb2aQ5P
-	CDKcAvMA=
-X-Gm-Gg: AZFdTZePJrERPF/95tJDXi6HLeiw1R4/v0XCSE3IndaYswsT2X47hfqQx8U/kxN81by
-	I01trdZvpkHaVAYfYjViQviVFXYgVpebMhv0uYhqeoS2ECDUbEn12g3DA5TI89KotFqRJM7ezzH
-	YKRmieJ98t0CpXg3FpaWNN50FdxY+H5KyAIcWOswWS/8T4HE6iZSpU++XV55Z3WpZBOG370JLwN
-	Kdpvryz3TVi7/BFsXEeAQIX0zd0dLuEKgursZi9RaJN4/r6zpFSeMu5rcJdz+zFIpxIQ5qMeE9J
-	KAkr/LKa0JQJa3YEC3T+4OUJ3FPKf1UZ9T3TKc1NhpkPOvNn8a9gKbEJb+ScFj3jAyu7MLgRCMu
-	l9vxiGIh0vHozwXJjjbeLhreeYQnz9zu38QDc9k6cvCeEXNMHfB+17SmlcIE1imQXbfkvDEJHM/
-	pLDKZzHIQpynD1SGkaQsSAtY+bWIeA54HmAbs03nPgO1e/SvGUVS2RcEMP20hl5JsbpxFMLQdgd
-	O1RadRObJk/tJ6zaxLmmyc6KP5pUCPI24EckHi6B6vm6gWk+Qq05bGL/TlxfIkM3KHCj7mITK1S
-	ignc+i1OAxyUIuFZ/nDWJ8Ub1r6/WjiAOXnpNRDGiLLiFd1M0cwMmI/Z6bo2D42r3FsDQ+G+v3T
-	Tzg==
-X-Received: by 2002:a05:6000:144e:b0:4e5:1d33:66b7 with SMTP id ffacd0b85a97d-4eef7575f73mr12145720f8f.34.1797871674108;
-        Mon, 21 Dec 2026 08:47:54 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:5f8e:b058:c86:3e2f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd15306sm14675349f8f.3.2026.12.21.08.47.53
-        for <openembedded-core@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:47:53 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: openembedded-core@lists.openembedded.org
-Subject: [PATCH] oeqa/selftest/distrodata: Convert PARSE_ALL_RECIPES to a boolean
-Date: Mon, 21 Dec 2026 16:47:52 +0000
-Message-ID: <20261221164752.1260891-1-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1797872739; x=1798477539;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GPNZ5mz58GZBF5ntD5zgL6i/OuekBY1sIHGMmWB/cRs=;
+        b=vIkEVd1qV/oeZBGBPb7bVqW4QTwt0hGI1/m5W0C/yJ2HDl/HtCZaMziEstdCNy4h6a
+         PKjO+f0+JQaJydzGgNO6HXdbhLyKPhFGCuc88bGCgaSOoIXjDlecinDlV0bqVs9mPioO
+         04hGdnws6X+E7zyw2e4KQBQ9V+hlHiqea5jMeHF7mkhTXqpKcVgPlzCgoZWz/vnqf4p2
+         u0AktzaBoFW/oCKWth5EHAZPh/EUbo4Ca1WZgiN54cgPfzvKb7NgTllJnJ3K9eSbXbUz
+         Kx1NE/qPOpwSQvES7PQOMH3HvLiWCbNKtFsIyvaCh/q/1579KmZfBL0pWlaDkYLz82wp
+         fn6g==
+X-Forwarded-Encrypted: i=1; AL+hErG6/HRJqEZGLsRpe3ioYbtHOgGI+Q8zGs1MCtLwUXh7Z0jlwjQbXLhHmZaIy0YofbMf4rAG4nY6Cn/ccHrQoOfHsg==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uH2GVHryxxpZ1d1zSxug4EbcUh2+NWgk3DyFt+dIux+06zZuPWq
+	i9wxQ0lK48ycEPtHYrxGh57fYcyxoijzhNIr3IpMfawpreCQ2dDDsDT/jOGe/8OZA0g=
+X-Gm-Gg: AZFdTZcRXoeXCC5jgoHiMvlLi5idyC84BZ351p08R195GHQEPNsC4t/OsYQD7Ct0qBF
+	tVpQVvH4uyC9BLpokIIFzuEOIo4nz1LZQk7wqqUcR31ibfjojlwU0lf+lCpZwvk2t+VaueJEtoc
+	WJ0ZwaT8m4RAaAKM8FrcymOrWBCcFeRPLjMqaiYr82yYHT84k5pLMYvmL4pfgdTPp2vr+DEHoPA
+	59V05QkQ5X1R6ZSckoBXEGcAaVxfBwpHNtyT3nYmUI1FqXaDc7fyAoMtfQYjIcyAEweChy2NMos
+	ysc7fm+5vDUrbHbwsyGLLfX/aBoMu7ZsJpoQwK+njmxyXMn71yNeBh1hDmejEhtIr3rmjl/Y6i5
+	ywmxayhIBUs1BRc6wOax1xUYb69k1zcQnMmnBNlOUt4pMF78McFzfAeSC86vGbt55U1Fl3X7aQ5
+	2DPGse9ChkvVngZhEiUxC62ZMIKuzBv0AEeggXFjx68akj+u51i8XvmWnGA46zxTskuXmscsmKR
+	owKu6XqnsU6cdCVxkcOep3VE17uaV8HHUABNL6qlnhvN9urMevWCduVt8ulv5Wh0+3Ssx7NhJ5g
+	vKN2E9T6ep4MazTF/1I9qSilv9W5OOZ13vv2rUh/n507Epru/dR1q8BFrMpdDRsTMG7Vsj8dHjF
+	pLziTZRjU26l3NrtZVVVp1LsPanbFqT2yj0XQzw==
+X-Received: by 2002:a05:600c:524c:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bdb255606amr135431045e9.18.1797872738609;
+        Mon, 21 Dec 2026 09:05:38 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm228154775e9.3.2026.12.21.09.05.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 09:05:38 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 18:05:37 +0100
+Message-Id: <DNQKP1BWOJKG.3LNXVHPRR50MJ@smile.fr>
+Subject: Re: [OE-core][blacksail][PATCH] epiphany: Fix for CVE-2026-115683
+From: "Yoann Congal" <yoann.congal@smile.fr>
+To: <parth.kansara@einfochips.com>,
+ <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261221104002.1353905-1-parth.kansara@einfochips.com>
+In-Reply-To: <20261221104002.1353905-1-parth.kansara@einfochips.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:48:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253491
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 17:05:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253492
 
-Convert to a real boolean value.
+On Mon Dec 21, 2026 at 11:40 AM CET, Parth Kansara via openembedded-core wr=
+ote:
+> Pick the patch from [1], also referenced in the NVD report [2].
+>
+> [1] https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/2245
+> [2] https://nvd.nist.gov/vuln/detail/CVE-2026-115683
+>
+> Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+> ---
+>  meta/recipes-gnome/epiphany/epiphany_50.6.bb  |   2 +
+>  .../epiphany/files/CVE-2026-115683_p1.patch   | 260 ++++++++++++++++++
+>  .../epiphany/files/CVE-2026-115683_p2.patch   | 113 ++++++++
+>  3 files changed, 375 insertions(+)
+>  create mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-115683_p1.=
+patch
+>  create mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-115683_p2.=
+patch
+>
+>  SRC_URI[archive.sha256sum] =3D "458222a8694cfc914e7a2d6de9879067001a8d65=
+e00a907d96112059c67ad446"
+> diff --git a/meta/recipes-gnome/epiphany/files/CVE-2026-115683_p2.patch b=
+/meta/recipes-gnome/epiphany/files/CVE-2026-115683_p2.patch
+> new file mode 100644
+> index 0000000000..7945fb60d0
+> --- /dev/null
+> +++ b/meta/recipes-gnome/epiphany/files/CVE-2026-115683_p2.patch
+> @@ -0,0 +1,113 @@
+> +From c10edb63c124e242798751fc8f15555ab34b0797 Mon Sep 17 00:00:00 2001
+> +From: Michael Catanzaro <mcatanzaro@gnome.org>
+> +Date: Thu, 22 Oct 2026 15:07:35 -0500
+> +Subject: [PATCH 2/2] web-view: remove unnecessary user_data parameter
+> +
+> +ephy_web_view_load_error_page() is not an async function. It does
+> +nothing with its user data parameter. There is nothing *to* be done with
+> +it. Accordingly, none of the callers pass anything. It's just a
+> +completely unused NULL pointer parameter, for no reason.
+> +
+> +CVE: CVE-2026-115683
+> +Upstream-Status: Backport [https://github.com/GNOME/epiphany/commit/3a6b=
+9216b75d913c496f5a81809382744cf46633]
+> +
+> +Part-of: <https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/2245>
+> +(cherry picked from commit 3a6b9216b75d913c496f5a81809382744cf46633)
+> +Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+> +---
+> + embed/ephy-web-view.c | 14 ++++++--------
+> + embed/ephy-web-view.h |  3 +--
+> + src/ephy-session.c    |  2 +-
+> + 3 files changed, 8 insertions(+), 11 deletions(-)
 
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
----
- meta/lib/oeqa/selftest/cases/distrodata.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hello,
 
-diff --git a/meta/lib/oeqa/selftest/cases/distrodata.py b/meta/lib/oeqa/selftest/cases/distrodata.py
-index 4e65d5a207c..343b75eb5a1 100644
---- a/meta/lib/oeqa/selftest/cases/distrodata.py
-+++ b/meta/lib/oeqa/selftest/cases/distrodata.py
-@@ -62,7 +62,7 @@ but their recipes claim otherwise by setting UPSTREAM_VERSION_UNKNOWN. Please re
-                      return True
-             return False
- 
--        feature = 'require conf/distro/include/maintainers.inc\nLICENSE_FLAGS_ACCEPTED += " commercial"\nPARSE_ALL_RECIPES = "1"\nPACKAGE_CLASSES = "package_ipk package_deb package_rpm"\n'
-+        feature = 'require conf/distro/include/maintainers.inc\nLICENSE_FLAGS_ACCEPTED += " commercial"\nPARSE_ALL_RECIPES = True\nPACKAGE_CLASSES = "package_ipk package_deb package_rpm"\n'
-         self.write_config(feature)
- 
-         with bb.tinfoil.Tinfoil() as tinfoil:
+_p2 is a cleanup, are you sure we need it to fix the CVE?
+FYI, as a rule, we don't do cleanups on stable.
+
+If we don't need _p2, can you send a v2 with this removed?
+
+Also, you sent multiple patches for epiphany in a row. Next time, please
+send these as a series (1/4, 2/4, ...) instead of individual patches,
+this is easier to manage.
+
+I'll hold this one for now and review the others.
+
+Thanks!
+
+
+--=20
+Yoann Congal
+Smile ECS
+
