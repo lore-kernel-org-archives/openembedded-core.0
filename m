@@ -1,132 +1,209 @@
-Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.9])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.70074.1797922742265703458
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.69798.1797921205756975056
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 22:59:02 -0800
+ Mon, 21 Dec 2026 22:33:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@leica-geosystems.com header.s=selector1 header.b=a5LxkJab;
- spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: leica-geosystems.com, ip: 52.101.72.9, mailfrom: johannes.schneider@leica-geosystems.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z8dcHesmwTOduOhV/3BuKn37ke62/jXGCr0bBFtTzsVJ+3fGEyGOdcs2hZvEUs1ZNTfy6m8H4eK/7Eu41drHQ6t6HYZ+PS6qqBDHaBX1aaaonxwYfahMYzU/jKTXbq+68u28R+Z90tuW0sko6wbCF5N+aDGhySvYZ04chgsHuKr+FE1r8nfnKj1F9bVvzbqVFIuXnQlj7gMiKF1WdszN/DXVUdgd2c/o+fs1raz81Q7pAgcrF0l4DDy5QzgPXsyWRkr7LJIsCaQSDyOB1SnFUEvtAgIh09LXyz+KW4dikbao7rTeqJkJzPcVtosLfDir6Fbfd+Tt9STCvlRE/KIV2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NJcxm9bBhN7X9RYBjpVM0b+LPGFr17AS5j6awZD0L94=;
- b=Zx1CP+862q/zNTCpY5ppTDzLsgWTRZ1hzqQdjH0Pd5W8ApvK8e37jmYbNTOBG3W+JXXkskwrRlfyC7VqPWDhzvcaoVDKadYGhH63WbUhgKxysLTD96F21sI8Hi+nRBm6z0f/xAb7ahGuDtWTs7LCkOHajV+7FEdgliLgee1eRGRhJFXJmExzMX0yLX+MgJaAKIJWv7DIHeDRFz0N1sEUphwMlMlhZVHvuOraSGeRa4U/+wR55uVjQ0mUvIFmM3ZKhkGItoTUc3EiKePKIjhN2Vryn6MXwoQLlqhoEK834VlxmRU1tsOXKdV4T6jdBogLlBZOnEL4zcf2dgGyE4NHUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 193.8.40.99) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
- action=none header.from=leica-geosystems.com; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NJcxm9bBhN7X9RYBjpVM0b+LPGFr17AS5j6awZD0L94=;
- b=a5LxkJab4CB97r1Vcko8SV8NJqA1A0X6yOqSMSNEfnZlbwjf/JjO+JSbCxxlqFc6eDybY081LLBTUT2y6SQO/Qpc5Z7fMXpOVk5gAB5B1t8ZENM7YEldiZPMDpamOr/FmNnSgW+eRlkdalX5fv824vyDcebfv3p36ddBv0opNvU=
-Received: from PR1P264CA0186.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:344::15)
- by VI0PR06MB9675.eurprd06.prod.outlook.com (2603:10a6:800:217::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 06:58:58 +0000
-Received: from ZR1PEPF0000E6AD.eurprd05.prod.outlook.com
- (2603:10a6:102:344:cafe::87) by PR1P264CA0186.outlook.office365.com
- (2603:10a6:102:344::15) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
- 22 Dec 2026 06:58:57 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
- signed) header.d=none;dmarc=pass action=none
- header.from=leica-geosystems.com;
-Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
- designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
- client-ip=193.8.40.99; helo=hexagon.com; pr=C
-Received: from hexagon.com (193.8.40.99) by
- ZR1PEPF0000E6AD.mail.protection.outlook.com (10.167.241.84) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 06:58:56 +0000
-Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
-	 Tue, 22 Dec 2026 07:58:56 +0100
-From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=GIKJHzwL;
+ spf=pass (domain: gmail.com, ip: 209.85.222.179, mailfrom: karanmenaria819@gmail.com)
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94caa6bc4d1so45114985a.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 22:33:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797921205; x=1798526005; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yNScknmHBNVbUTbKUiKRbSd14n97kAkddc+blSXKnQI=;
+        b=GIKJHzwLjQAob02MFO3luBQDKNKz7I9Q9CSGlQ6WHuwi00IS7MKqCJZQ270hJb6tnQ
+         EN/+Wv0PgP9Lt/uXD8D7Q68nyaQSyTasg6f8Fb3fv5O8sxfUIkSrkUF9PJtbae69zJk8
+         aOFqi41S6g1rcKFLdCsQg4huBIlPYTvwYtN+lFxjxGGu7jWlWmM3298Qvz7rsI1ba7FQ
+         OxXR7aVaLbmHqnPkM+DwxE6h0LSftaKWz9CrgxBZWDTR4gLvd1CjTNtXJjn0kbX9mdX6
+         EghG+OKmklvjVxeMQ23oJB9V+evnoASTdtkXnBewtHOJhKa6rK8ki/orl8fXXlwG3lp0
+         U0sA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797921205; x=1798526005;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yNScknmHBNVbUTbKUiKRbSd14n97kAkddc+blSXKnQI=;
+        b=xCbIaUUnxDtLcrOqacEve43rZL6X4IBZvibml1+EHkF8UJxYrMetTv04pTfXvfOHn2
+         AsUrJA+wLpY6evZ5PR7gdYesIGeI9FqdivLrZgTOoBPXxmdzg9xM3hQxzLZbyqKgenWf
+         GO0n9HsSy04RH0bP4bOdA7nECJZDAq4+UpJAEdI5cvIUwGgUg8dbwR4aKYuGGFeiyfu4
+         CAL+boTqqDt33w4APB+ADnKYT+OPEyso5QWBu3Pj+SCVSoQ4uorQjZ52b7sJyVjlOanG
+         6Kop20I8kB5CwFiymiPCqhHQLSKbiNfaDB11QccBAGfeuZZd/HbKBU7PAoFMqQ4/q0/d
+         43cg==
+X-Gm-Message-State: AB4q+uGffKJ1tmL3jSng+7hU0t6hNFQVjTliiHliXjbTQvHpZEMpvpMW
+	g/Tc43fggWTLzxzQmS8/MZHxMeE00+z/PJOLiYscg438csWuYEABoz0NJOB0ZTqL
+X-Gm-Gg: AZFdTZdyBFJkJa1MiyoAq6yhiHBFxXMXyrew+GRNS1iNEnVuYWgCus0VTdalcTtnV0m
+	amtN/JuztSyF3tkvn0h8hc0JtOETYro3fRj5coPUgpg/OkY32yykUAjT2xqJ+sib2DxExCV/AVq
+	hO8lvqphYCcDP9CuMD8izFc4PEZDv9YfXJoQN+suFdadUOZw1XOfKo3+YSjbiMS97oJhM+TE7qL
+	nCwUPsg6QZyEosO1Kca3TBwFFC12MyJkga0YCVDkEAkT/QZ4Srwv+gGX08YjDjlZZ+9sjELdU/+
+	mdX88VSvxWawxy3vtaWHknENfJM5lb6EmD//zyAMEQX8FQ+sUOq4TRsIGd/HptePnrrtxIlueUj
+	1pdgAsuCbFBVTQQNOwj+QItB1o3XsWw8zSe7iHup0+jEzkgwiNbsYSEAF5/Cga/ZqbOTx4R46Cs
+	A2hH3t7gM4WYp7ka85aKnPG1GewXT41byw5WP1oHrC+Q2N6c/SveXdxE/rOoGk7n0OCiZhTMkov
+	jkvVoR6M7Mn3xrCO8h0RJrJi84ReiNqsc7nGLGEU0Qln20x+tJBXs88HgJ4iB/TfbVfw3GAV8dN
+	ZTGdZHLXlA2YugmAgTU2TONL0YIioapKDhQ1Yn3qKTkUVlqi86YLQ3u6mG7WdMTH8iLP+ecDXQ0
+	XFBuGskYyG/c=
+X-Received: by 2002:a17:90b:5286:b0:3bb:7487:6387 with SMTP id 98e67ed59e1d1-3bbbaebb5cfmr1023465a91.4.1797920706293;
+        Mon, 21 Dec 2026 22:25:06 -0800 (PST)
+Return-Path: <karanmenaria819@gmail.com>
+Received: from secure-Virtual-Machine.mshome.net ([117.219.27.107])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm10864612a91.5.2026.12.21.22.25.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 22:25:05 -0800 (PST)
+From: Karan Menaria <karanmenaria819@gmail.com>
 To: openembedded-core@lists.openembedded.org
-CC: Andrej Valek <andrej.v@skyrain.eu>,
-	Johannes Schneider <johannes.schneider@leica-geosystems.com>
-Subject: [PATCH] busybox: restore the sh link before the package manager removes it
-Date: Tue, 22 Dec 2026 06:58:55 +0000
-Message-ID: <20261222065856.381779-1-johannes.schneider@leica-geosystems.com>
+Cc: alex.stewart@ni.com,
+	Karan Menaria <karanmenaria819@gmail.com>
+Subject: [PATCH] opkg: backport fixes for a crash and a leak in the file owner update
+Date: Tue, 22 Dec 2026 11:54:51 +0530
+Message-ID: <20261222062451.114598-1-karanmenaria819@gmail.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Return-Path: johannes.schneider@leica-geosystems.com
-X-OriginalArrivalTime: 22 Dec 2026 06:58:56.0107 (UTC) FILETIME=[E96FCBB0:01DD91E1]
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E6AD:EE_|VI0PR06MB9675:EE_
-X-MS-Office365-Filtering-Correlation-Id: 797eb2c5-820f-41ee-531f-08df5ff90bfa
-X-SET-LOWER-SCL-SCANNER: YES
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|56012099006|11063799006|18002099003|261021121427099003|261028144727099003|261009223027099003|261102123227099003|261021123027099003|261022105027099003|261022075727099003|261022115727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: /qOGta4ict1oTr9e9OeYJhKqoWjMq+FEQG9ZuUbaV9kwobGh7mrvYxJ8dovOpdx9+x6c1darb6e0VJSNXtxeREMN5bToKVPKPSWKjJd/mDX2+Si43IA1af4TSWZGsbtzoWUAFMTQv8wAC83CVNRgyUpN0i4S2k3hEkTCxb6BkUSqz9b/0SMbTR9dBoMnbmAlS/nYA2t/k4/eatDuyqMImASJz/GCNUPW3h9agSGqQWf7pe5jT5p9c+6ELQDkBGw+hPHlhiUO/E+hx7dI94ZudMcvJ7W2uA8KHZx+sEti6rXINhuXrC0jdxAP2ltxhYJtJV+iwmEriVHO4pGJAYtM1/Bck6v7dUGiUPjqS6Q6MgKpvuvXBvWV1WHlAME0he2YqFy36voiTrGA8iAAyeKawwFw5IJs4T1C0OqV8ob6EyVGwuvaXCbKTSczFJOP/7eAcmEjHeNKlSGM6BOHPzReVYsy4lWM0RXFyacfs0gQZnfMrRrQPF+1HWUoY817VeH1twRf+6VcWKtKyjuhBurcp0vH0ZT9Sf+m9rXWcayXWb3RMTmsPIIHnUhggQWHetwtIArPInqF9cvIhoEchFwSQlxH5JVh5W3xsvc3dp05ZTGuG3So+YZ8AVXM7DfJBtDMq2jCvP9L+4pp5td1+Vo7wzr3PMq/TrU5R5UfoSW3arnfBkQER/LKUq2bcnz+z0bP5kQqGcJiY5gMGsezztvu1w==
-X-Forefront-Antispam-Report: CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(18002099003)(261021121427099003)(261028144727099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261022115727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Fb2uMIWfzINpd1jGuhjEXEXHOMbA4Pqj9hr/QYRPHH/5aOd+7P3FjzK5BbtV87+jgwv0RgPtbzdPVEk3A7bQlkxhtHgOSpVCUHLR4J97gDUXspMj+lqEeP2rl7mHM2AoKXZhrq/xRvnWMAuX8cQdOiR2eKtqCGUeJ1J8R6I23kRtQ20bkoMTmWdfIg95uyMmT8VCDzUMQpZ6WuO+WHI7Kprv/UW9A0QNiO7RpGQH/RNZvqdYJBS6Tstws0hQuujgeSKKNpaHv7YF30kdMvHyJRr99fpMzdYM/5DZdadU7pWaLyGH1dZi+yErmbO9Z75+Cnlw8eA8lEa1hB6j7GXa0sZNxFTEkMK6gVzuoNkc2bWsj8PG8VnoYYln5JUmCr6Ajmqb6PZkS9tak2pfno8E2DocqtZONugQJCHIDWBeW1pvEzIQOf/LZ4RS3iCJ6j27
-X-OriginatorOrg: leica-geosystems.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 06:58:56.2236
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 797eb2c5-820f-41ee-531f-08df5ff90bfa
-X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
-X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E6AD.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR06MB9675
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 06:59:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253547
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 07:19:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253548
 Content-Type: text/plain; charset="utf-8"
 
-busybox ships ${base_bindir}/sh and also registers it with
-update-alternatives. When busybox is the last sh provider, the
-"update-alternatives --remove sh" in its prerm deletes that link, and the
-package manager then removes a file that is already gone. opkg and dpkg
-skip it silently; rpm warns, and log_check reports it for any image that
-removes busybox, e.g. through ROOTFS_RO_UNNEEDED with FORCE_RO_REMOVE:
+opkg 0.10.0 has two bugs that are fixed on opkg master but not yet in a
+release:
 
-  warning: file /usr/bin/sh: remove failed: No such file or directory
+- "opkg list-upgradable" can crash with a segmentation fault in
+  configurations that use the internal solver. The cause is a
+  use-after-free in file_hash_set_file_owner(), reported as
+  https://bugzilla.yoctoproject.org/show_bug.cgi?id=15200 since 2023.
+- file_list_remove_elt() leaks the path and link_target strings of every
+  removed file record.
 
-Put the link back at the end of the prerm when it is missing, so the
-package manager removes the file it owns.
+Add the libopkg source hunks of the two upstream commits as patches:
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+  71349b7a46f0 libopkg: fix use-after-free in file owner update
+  fbb0223169c6 libopkg: fix leak in file_list_remove_elt
+
+The upstream commits also add regression tests. They are not carried
+here, because the recipe only needs the source change.
+
+The patches can be dropped when the recipe is upgraded to a release
+that contains them.
+
+Fixes [YOCTO #15200]
+
+Signed-off-by: Karan Menaria <karanmenaria819@gmail.com>
 ---
- meta/recipes-core/busybox/busybox.inc | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ ...-use-after-free-in-file-owner-update.patch | 42 +++++++++++++++++++
+ ...pkg-fix-leak-in-file_list_remove_elt.patch | 41 ++++++++++++++++++
+ meta/recipes-devtools/opkg/opkg_0.10.0.bb     |  2 +
+ 3 files changed, 85 insertions(+)
+ create mode 100644 meta/recipes-devtools/opkg/opkg/0004-libopkg-fix-use-after-free-in-file-owner-update.patch
+ create mode 100644 meta/recipes-devtools/opkg/opkg/0005-libopkg-fix-leak-in-file_list_remove_elt.patch
 
-diff --git a/meta/recipes-core/busybox/busybox.inc b/meta/recipes-core/busy=
-box/busybox.inc
-index 2ded1af74f..9da49cfa6b 100644
---- a/meta/recipes-core/busybox/busybox.inc
-+++ b/meta/recipes-core/busybox/busybox.inc
-@@ -453,6 +453,16 @@ fi
-=20
- """
-     d.prependVar('pkg_postinst:%s' % pkg, postinst)
+diff --git a/meta/recipes-devtools/opkg/opkg/0004-libopkg-fix-use-after-free-in-file-owner-update.patch b/meta/recipes-devtools/opkg/opkg/0004-libopkg-fix-use-after-free-in-file-owner-update.patch
+new file mode 100644
+index 0000000000..a0f10294b7
+--- /dev/null
++++ b/meta/recipes-devtools/opkg/opkg/0004-libopkg-fix-use-after-free-in-file-owner-update.patch
+@@ -0,0 +1,42 @@
++From: Karan Menaria <karanmenaria819@gmail.com>
++Subject: [PATCH] libopkg: fix use-after-free in file owner update
 +
-+    # update-alternatives --remove deletes the packaged sh link; restore i=
-t for the package manager
-+    sh =3D d.expand('${PKGD}${base_bindir}/sh')
-+    if os.path.islink(sh):
-+        prerm =3D """
-+if test ! -e $D${base_bindir}/sh -a ! -h $D${base_bindir}/sh; then
-+    ln -s %s $D${base_bindir}/sh
-+fi
-+""" % os.readlink(sh)
-+        d.appendVar('pkg_prerm:%s' % d.getVar('PN'), prerm)
- }
-=20
- pkg_postinst:${PN}:prepend () {
-
-base-commit: def7a72e6c33688619f567049194f6808b5849c8
---=20
++pkg_info_preinstall_check() runs twice in one "opkg list-upgradable":
++once from opkg_list_upgradable_cmd() and again from
++prepare_upgrade_list(). On the second run every file is already owned
++by the package being processed, so old_owning_pkg equals owning_pkg in
++file_hash_set_file_owner().
++
++The condition guarding the removal did not test for this, so
++file_list_remove_elt() freed an entry of the list that
++pkg_info_preinstall_check() was iterating over. The caller then read
++installed_file->path from freed memory and crashed intermittently, with
++internal solver configurations.
++
++Only transfer file ownership when the previous owner is a different
++package.
++
++Fixes bug 15200: https://bugzilla.yoctoproject.org/show_bug.cgi?id=15200
++
++Only the libopkg source hunk of the upstream commit is carried here.
++The upstream commit also changes CHANGELOG.md and adds a regression
++test, which are not needed to build the recipe.
++
++Upstream-Status: Backport [https://git.yoctoproject.org/opkg/commit/?id=71349b7a46f0ee591446d466367a1d6726f99b28]
++Signed-off-by: Karan Menaria <karanmenaria819@gmail.com>
++---
++diff --git a/libopkg/pkg_hash.c b/libopkg/pkg_hash.c
++index e9d33d5..7ca82a7 100644
++--- a/libopkg/pkg_hash.c
+++++ b/libopkg/pkg_hash.c
++@@ -978,7 +978,9 @@ void file_hash_set_file_owner(const char *file_name, pkg_t * owning_pkg)
++      * symlink to a directory. Therefore, do not remove the file_name
++      * from old_owning_pkg's list file in such cases.
++      */
++-    if (old_owning_pkg && !file_is_dir(long_file_name) && !file_is_symlink_to_dir(long_file_name)) {
+++    if (old_owning_pkg && old_owning_pkg != owning_pkg
+++            && !file_is_dir(long_file_name)
+++            && !file_is_symlink_to_dir(long_file_name)) {
++         if (!old_owning_pkg->installed_files)
++             pkg_get_installed_files(old_owning_pkg);
++         file_list_remove_elt(old_owning_pkg->installed_files, file_name);
+diff --git a/meta/recipes-devtools/opkg/opkg/0005-libopkg-fix-leak-in-file_list_remove_elt.patch b/meta/recipes-devtools/opkg/opkg/0005-libopkg-fix-leak-in-file_list_remove_elt.patch
+new file mode 100644
+index 0000000000..9b8159513f
+--- /dev/null
++++ b/meta/recipes-devtools/opkg/opkg/0005-libopkg-fix-leak-in-file_list_remove_elt.patch
+@@ -0,0 +1,41 @@
++From: Karan Menaria <karanmenaria819@gmail.com>
++Subject: [PATCH] libopkg: fix leak in file_list_remove_elt
++
++file_list_remove_elt() freed the element returned by
++void_list_remove_elt() as if it were a plain string. The element is a
++file_info_t, so the structure was freed but its path and link_target
++strings were leaked.
++
++Release the strings with file_info_deinit() before freeing the
++structure.
++
++Only the libopkg source hunk of the upstream commit is carried here.
++The upstream commit also changes CHANGELOG.md and adds a regression
++test, which are not needed to build the recipe.
++
++Upstream-Status: Backport [https://git.yoctoproject.org/opkg/commit/?id=fbb0223169c6614544730ebc7ed63937e67d26e6]
++Signed-off-by: Karan Menaria <karanmenaria819@gmail.com>
++---
++diff --git a/libopkg/file_list.c b/libopkg/file_list.c
++index 03c3c12..b3ebc05 100644
++--- a/libopkg/file_list.c
+++++ b/libopkg/file_list.c
++@@ -90,11 +90,13 @@ static int file_list_cmp(const void *left, const void *right)
++ 
++ void file_list_remove_elt(file_list_t *list, const char *path)
++ {
++-    char *str = void_list_remove_elt((void_list_t *)list,
++-                                     (void *)path,
++-                                     file_list_cmp);
++-    if (str)
++-        free(str);
+++    file_info_t *info = void_list_remove_elt((void_list_t *)list,
+++                                             (void *)path,
+++                                             file_list_cmp);
+++    if (info) {
+++        file_info_deinit(info);
+++        free(info);
+++    }
++ }
++ 
++ file_list_elt_t *file_list_first(file_list_t *list)
+diff --git a/meta/recipes-devtools/opkg/opkg_0.10.0.bb b/meta/recipes-devtools/opkg/opkg_0.10.0.bb
+index de6c1dfad6..79a326ff53 100644
+--- a/meta/recipes-devtools/opkg/opkg_0.10.0.bb
++++ b/meta/recipes-devtools/opkg/opkg_0.10.0.bb
+@@ -17,6 +17,8 @@ SRC_URI = "https://downloads.yoctoproject.org/releases/${BPN}/${BPN}-${PV}.tar.g
+            file://0001-opkg_conf-create-opkg.lock-in-run-instead-of-var-run.patch \
+            file://0002-config.h.in-add-missing-WITH_SHA256-define.patch \
+            file://0003-CMakeLists-take-the-default-architecture-from-the-ta.patch \
++           file://0004-libopkg-fix-use-after-free-in-file-owner-update.patch \
++           file://0005-libopkg-fix-leak-in-file_list_remove_elt.patch \
+            file://run-ptest \
+            "
+ 
+-- 
 2.43.0
 
