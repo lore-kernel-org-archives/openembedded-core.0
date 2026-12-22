@@ -1,171 +1,91 @@
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.77220.1797953289496616791
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.77122.1797954558220400369
  for <openembedded-core@lists.openembedded.org>;
- Tue, 22 Dec 2026 07:28:10 -0800
+ Tue, 22 Dec 2026 07:49:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@baylibre.com header.s=google header.b=PbbE1W3m;
- spf=pass (domain: baylibre.com, ip: 209.85.128.45, mailfrom: jstephan@baylibre.com)
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so4907485e9.2
-        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 07:28:09 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=lTu00O9d;
+ spf=pass (domain: smile.fr, ip: 209.85.128.42, mailfrom: fabien.thomas@smile.fr)
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so5426125e9.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 07:49:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797953288; x=1798558088; darn=lists.openembedded.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=n3ZRiiReWFyMI0lDi6Bdh1JFy+0DgtKuktLyQ9Ccbkw=;
-        b=PbbE1W3mLRA4eL1cwncFSdKafzmfUE+96UzYAHRw/Cxux9FVHGKsRmd2VXhOjCBMXz
-         qikL97H8by040gMTi5v91zSdl8RbcXVrzWfSSVBHbcH4OjtHZiaQSzHIw0SNzR8KIkkr
-         ZUSJupjjvxa+3EUlWkD4YseepfMXG9tsg2fA4hvBG7uT3sRB8dYJtM6HVJ7EMdERwr7R
-         zvzlq7pOG/c0xbNog8zKToLdKC0YU//wMQbxNcLOkwwU0Aqjvwfif69faerR86nCjFce
-         Yf32MwvI06mhq3DYybqwW9tTOEPwV/e7fKIdv52ps0I+Tr8zEQfZPiRwcqYR5E7a8MWE
-         y6nA==
+        d=smile.fr; s=google2; t=1797954556; x=1798559356; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X5lT7XoexdywxMZ1dxcDwzQEi2/Ih9OfvLrM1VLxamY=;
+        b=lTu00O9dDsNfWsLddRLqqgmlvNPbBTKRpEV5N10wtrpE/+ZJaKcL4/0LQQindp87zn
+         l455PXMwBS501sAWM95ZgMjvzL524azAZiqFpa3Pf2pF7hJYU6Gcj6vGPHcHpEUZ55ew
+         osxwFkL/b+/GGc7cM8tkMC1ZcNyvw4xNzzoXUjKTJG6gmBq5EhzxksYFW1TlNmDVMPtf
+         smqVsc/+V2fulzJjVhqqVVhVTHzwZpWbhcW1jvuYXk3e5iA9uUz6/fusmdul0h5r3/Ix
+         uxIGKUtkSS8EOXJL5NT1BxCEZQhEuUA2VyWVfabSQKNhEfMDI8kSu/QOoYncZXZtYqRR
+         Iiyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953288; x=1798558088;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=n3ZRiiReWFyMI0lDi6Bdh1JFy+0DgtKuktLyQ9Ccbkw=;
-        b=lei3ym6gSLaH8iAsl/yObBfmcM7FPqbRZnds5fFIqpHeTkyAxHWFCf+das7tJ+7RKA
-         FB9c2CcOot6Sx1kEChmw6HfrQbdAppq8NNMD4j5Or1BiaZwzv4p71GfNwqtE7aBZOTS0
-         81hg4pSlEGkFy2t3H0la/s9xTUxUh+1K7d8GBYhAJuVSysQs5I48hzKEe2pkKgOWBykX
-         RA0hhpaiAWNQgu1E+KsWYszAu8UZXyYsLATClYMsq0798JNJ1Ze5kqKoX1kE2Z6MlGTc
-         tgER7dNx/u/9p0oBTkDBFs822SBkymW9ICJz8AhRpGcWx0gwtcqb73Kb/sqGmjby/orW
-         uxVA==
-X-Gm-Message-State: AB4q+uFea9j6lnKnygyRXCZlWWI20+1+xtoA88Wr7KXpgM4rggP53RHZ
-	okNQP3kqhWTPmirvCfk4bxDTiDJOHLXATrWo+LLPQpryijD5oGOnaLZ19I3i48OBryo64LlX2uN
-	JPT4C0Uc=
-X-Gm-Gg: AZFdTZf/+OtNeAvhMWA9WCjcsbAAYcwGSW1Z/Rn8kKHvLwGQX0XUURaIUhw5CEwzJKL
-	8wJSUaAKmah5y8ZkyfAB28FzmpBQ8TsGENHpSfFyUJgwAq83Uq9KlMwkCgXXupn2c9rwLuzZWEr
-	aXPaHXKD6ROIjERVzSDNDHIjUx/HAVVdBzKOXEgwjS/BGK5eJVUO9SE52mcgybXcWLeLGUJxodQ
-	BLo1aFivTgqon7F4S2fk0DUJbrDUiOlM7fmz+It4jMQq5HfCY1g/0ENk/75c7TFYcbYAQXO5hTU
-	PDDHJ+0bly+IdzoItVfy7F1L0nNrpLZON0jzqTVfea3GuGCzoDvNdAbPMa07l1EQqb7hfB895vu
-	kQlWA74j02cARUgoxjcxA8MFJ/kHF4Yp6+msmk1AF595BZqv9vbIf9wCtBR6lN5OIrv0Jij7H8k
-	eVIe0XmGOqyPXcK5YhZamT/jhXjXykD6lIWHcfw9Axrw7z2RKtPWxVLjMveRnKyK8sLbSqxYj9p
-	IbRt/PSg3suweyrhXsjRX/oRnOf83sIiqkRu4OnVRgoDCxCnhL9yGAB0FYzj3rrP6EjSCVQ4iww
-	aV/AWsyCii/5ohvyHAsrFd6y0ndq7gyi7zCNfU9E9dBY/dKceLOhm5vnvhznijraMWKl1lMOLNO
-	XQ0U36yUPfNO+aJWF13XmaBjJxL70HuJzbaPs3dQgbBIq0zSCZb91kGH6f09nW8RoTPPJetgnVR
-	dDSr8fpAiAY4qvE+urh4g/92hnVaCyH4c=
-X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id 5b1f17b1804b1-4bdcf8d6febmr48808695e9.24.1797953288023;
-        Tue, 22 Dec 2026 07:28:08 -0800 (PST)
-Return-Path: <jstephan@baylibre.com>
-Received: from [192.168.1.100] (2a02-8434-7c41-c701-f269-609e-a542-3b36.rev.sfr.net. [2a02:8434:7c41:c701:f269:609e:a542:3b36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm52709235e9.10.2026.12.22.07.28.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:28:07 -0800 (PST)
-From: Julien Stephan <jstephan@baylibre.com>
-Date: Tue, 22 Dec 2026 16:27:34 +0100
-Subject: [PATCH] image.bbclass: keep XZ_THREADS/ZSTD_THREADS out of
- do_image_* signatures
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-keep-xz_thread-and-zstd_thread-out-of-do_image-signatures-v1-1-a98b4da094c0@baylibre.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zXNQQrCMBCF4auUWTvQRrDFq4iUsZm0o5iUTCKlp
- Xc3Ki6/xXv/BspRWOFcbRD5JSrBFzSHCoaJ/MgothhMbU6NMQYfzDMua5+myGSRvMVVk/075IT
- BoQ29PKmsVUZPKUdWZGNdN7Tdkdoayv8c2cnybV+uP2u+3XlInyDs+xuqKf9GnQAAAA==
-X-Change-ID: 20261222-keep-xz_thread-and-zstd_thread-out-of-do_image-signatures-e2df8c783a70
-To: openembedded-core@lists.openembedded.org
-Cc: Julien Stephan <jstephan@baylibre.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797953323; l=4454;
- i=jstephan@baylibre.com; h=from:subject:message-id;
- bh=mJGUMHFXwZeVFOIHp32G5xrXQ0sy6Eb7yG+TGA/1fOs=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgphAWFBQbyQxHwqbCvwEwIl9NQxnNa
- Ewt+3w/AUXP10QAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QMRg1H//4V1QglZSTTBRstlKye/i43oJWaK1Jk9pIokSs9MZ7QM9ZcsovPMOpmM27oPLDaLaxNy
- PGO/C8vyPnA4=
-X-Developer-Key: i=jstephan@baylibre.com; a=openssh;
- fpr=SHA256:PPc8djUi3lnQXuiRHH4CZ/icbEYOsksrEsOV7pDEmZg
+        d=1e100.net; s=20260707; t=1797954556; x=1798559356;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X5lT7XoexdywxMZ1dxcDwzQEi2/Ih9OfvLrM1VLxamY=;
+        b=Okp4xMlrNT3tAIUCcq7XukU55vbgMZa3lDq0gD2206MkRR6gx6CD8S8/XD7Ao72VWA
+         Vlfxt8i8AFboKLalsEODHdoYek9VuH0TkfQmfP3soP4y3cLdLFDrdEANr96IN6RpO8qG
+         +A4MaDov0u1Em9yWQsgR14ofo+r+T1eKkfvXvX79APywKRZ5qEcVKjfv1Nbw/gjWNE+u
+         URCfAyyzOkxqqqgvH9QcnVNaWlA1mRKe8Ncmqk59XYMrWB40xP5fxxbukgBZd5TYXW90
+         soU7WAWn2c8gbNgfqT65WzWCvyBX/Feaj+64n4q8nsl3PXxFn5EFakbym4itI3zwP2RQ
+         hDnw==
+X-Forwarded-Encrypted: i=1; AL+hErFFoZmhcApc+TepHHDf4rzT3I0X5Dbd3NQgvZyXosMJcl1/0Bixf8bk62SyvbGgourZDwuIo+he6bP4lVAHdYt0Sg==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uH9HedMi69koC82wGNCSFw022iik/z6jKVx/2/SURSMwns8bRyS
+	5h2V8NFyGq3QVEthT3IGnCZaG9izpufl3rC71UBSYRWabZrq1iVzjie+j5W563pFDaU=
+X-Gm-Gg: AZFdTZfNPJZB8Ls4EgIKzdRon1Dtb5UOtMgdVU3Q0HwOTlCdlcNiRAqu703Qf8H1V1j
+	UgZssSSyPIVMrZbi/5KL0BOdUQ0sMtrsD3+nPPBuG+FaWFjvSdKokQ/u0NsOi2Lg0pvWYSBd+/T
+	GOV1vYin2ao3IkVvJVcU52FJt4QqFHqaOLVJ8IrochCBVpvimD1/blD+t5k4fqD10NFMtw1dY9E
+	2VyaybiJMO3LRPJ/GqzOUi/xWPyTVUDmqcWDIvGIo0EGWurFp+NhP17PpNKViM9HqE4OWLWHBzV
+	FBfH1uUvxAGA9UBloR5ztJOQqTfLls7DxEb/kS/1rsZoDnzDlOLYkQeVbod98ohN66pfLJX9IRo
+	0fX8cGq0EFnh+jvWzgn4E6iVFwetofQ/pMEvK5171cc0xHPOXNvHxVLxwZfpiaasaawOL5Mh0Ki
+	zCJc9SLDCLKrdrrHeV9iYA4hv0sxtWEVlDb82KVjppDeW+KdY02jTQxA1XFAThxAA98/iUaXV+n
+	RiRtYRx4ASXMgGUeFglNrmZVqJpavDNvk5utBvlVcqoK4rBfYkzI9sqwl3w6PTIHf1Hr5sg8zOp
+	804n2W7GWzUZIG1i9oPvJ+AhshxknQykNWufhYEgcda5C3jdxLc1KKuX1rdYpdV+BZ4hIaUUbVO
+	/QTXwCtz7Q9YNdF2upKrUtD57dtaOQ8xjGT18qoh9IUTfv5452zM9YB2mRfS4af6SMj8K2k/1Xf
+	KPddyAQZ0uHHUil9F6jX1yjppVfWmQao8J7AcECPyvQCHvGQ+4EqdCs77Phrhg7RE65OWC+Uk9Q
+	24=
+X-Received: by 2002:a05:600c:474c:b0:4bd:9564:39cc with SMTP id 5b1f17b1804b1-4bdcf8b197emr44159355e9.20.1797954556548;
+        Tue, 22 Dec 2026 07:49:16 -0800 (PST)
+Return-Path: <fabien.thomas@smile.fr>
+Received: from localhost (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm229170655e9.7.2026.12.22.07.49.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 07:49:16 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:49:15 +0100
+Message-Id: <DNRDP4AZE4KJ.1NYSJVU74WYE4@smile.fr>
+Subject: Re: [OE-core] [scarthgap][PATCH] systemd: add detailed debug
+ logging to fdset_new_fill()
+From: "Fabien Thomas" <fabien.thomas@smile.fr>
+To: <ashishkumar.mishra@bmwtechworks.in>,
+ <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.22.1
+References: <20261209080240.3024368-1-UpStream_IP-AM@bmwtechworks.in>
+ <258170.1797308679187021602@lists.openembedded.org>
+In-Reply-To: <258170.1797308679187021602@lists.openembedded.org>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 15:28:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253567
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 15:49:22 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253568
 
-do_image_<type> inlines CONVERSION_CMD:<ctype> after expanding it, so the
-host CPU count from XZ_THREADS/ZSTD_THREADS is written into the task body
-and their [vardepvalue] is bypassed. An image built on a host with N CPUs
-is then rebuilt on a host with M CPUs, even with a shared sstate cache.
+On Tue Dec 15, 2026 at 5:24 AM CET, AshishKumar Mishra via openembedded-cor=
+e wrote:
+> Hi Team ,
+> Can team please merge this fix for scarthgap
+>
+> Thanks ,
+> Ashish
 
-The thread count does not change the compressed output (zstd and xz in
-multi-threaded mode, which at_least=2 guarantees, see
-XZ_THREADS/ZSTD_THREADS in conf/bitbake.conf), unlike the compression
-level, so it is safe to remove it from the signature:
+Hello Ashish,
 
-  $ cd build/tmp/deploy/images/${MACHINE}
-  $ zstd -d -c ${IMAGE}-${MACHINE}-rootfs.ext4.zst >  rootfs.ext4
-  $ zstd -c --threads=2 -3 rootfs.ext4 | sha256sum
-  e2359338ac8527cced0738bd4684e14951bcf681fea4a47f746e9d7e1c04795a  -
-  $ zstd -c --threads=4 -3 rootfs.ext4 | sha256sum
-  e2359338ac8527cced0738bd4684e14951bcf681fea4a47f746e9d7e1c04795a  -
-  $ zstd -c --threads=8 -3 rootfs.ext4 | sha256sum
-  e2359338ac8527cced0738bd4684e14951bcf681fea4a47f746e9d7e1c04795a  -
-  $ zstd -c --threads=2 -9 rootfs.ext4 | sha256sum
-  689930bcc519b285da4594a978194007bcc1bab364d4e9032a4b691556bcf606  -
+Unfortunately, I can=E2=80=99t accept this backport in scarthgap. It adds
+debug logging and doesn=E2=80=99t fix a bug. Stable branches only take bug
+and security fixes.
 
-The same applies to xz.
-
-The patch then remove XZ_THREADS and ZSTD_THREADS only and not
-ZSTD_DEFAULTS/XZ_DEFAULTS, to keep the compression level in the
-signature. Same mechanism is already used for DATETIME and
-IMAGE_VERSION_SUFFIX.
-
-Reproduced with:
-bitbake -S none core-image-minimal under "taskset -c 0-1", then under
-"taskset -c 0-3", then
-
-$ bitbake-diffsigs -t core-image-minimal do_image_ext4
-  basehash changed from 90fa6ab9... to de337494...
-  Variable do_image_ext4 value changed:
-  -     zstd -f -k -c --threads=2 -3 ...ext4 > ...ext4.zst
-  +     zstd -f -k -c --threads=4 -3 ...ext4 > ...ext4.zst
-
-Tested with the following:
-Before the patch:
-$ bitbake-getvar -q -r core-image-minimal --value -u do_image_ext4
-        oe_mkext234fs ext4 -i 4096
-        cd ${TMPDIR}/work/qemuriscv64-poky-linux/core-image-minimal/1.0/deploy-core-image-minimal-image-complete
-        zstd -f -k -c --threads=8 -3 core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4 > core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4.zst
-        rm core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4
-
-With the patch:
-$ bitbake-getvar -q -r core-image-minimal --value -u do_image_ext4
-        oe_mkext234fs ext4 -i 4096
-        cd ${TMPDIR}/work/qemuriscv64-poky-linux/core-image-minimal/1.0/deploy-core-image-minimal-image-complete
-        zstd -f -k -c --threads=${ZSTD_THREADS} -3 core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4 > core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4.zst
-        rm core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4
-
-Signed-off-by: Julien Stephan <jstephan@baylibre.com>
----
- meta/classes-recipe/image.bbclass | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/meta/classes-recipe/image.bbclass b/meta/classes-recipe/image.bbclass
-index 36706ab5b2..4ce852ced3 100644
---- a/meta/classes-recipe/image.bbclass
-+++ b/meta/classes-recipe/image.bbclass
-@@ -459,12 +459,17 @@ python () {
-         # This means the task's hash can be stable rather than having hardcoded
-         # date/time values. It will get expanded at execution time.
-         # Similarly TMPDIR since otherwise we see QA stamp comparision problems
-+        # Similarly XZ_THREADS and ZSTD_THREADS: they depend on the number of CPUs
-+        # of the build host but do not change the compressed output, so keep them
-+        # out of the task hash (see their [vardepvalue] in bitbake.conf)
-         # Expand PV else it can trigger get_srcrev which can fail due to these variables being unset
-         localdata.setVar('PV', d.getVar('PV'))
-         localdata.delVar('DATETIME')
-         localdata.delVar('DATE')
-         localdata.delVar('TMPDIR')
-         localdata.delVar('IMAGE_VERSION_SUFFIX')
-+        localdata.delVar('XZ_THREADS')
-+        localdata.delVar('ZSTD_THREADS')
-         vardepsexclude = (d.getVarFlag('IMAGE_CMD:' + realt, 'vardepsexclude') or '').split()
-         for dep in vardepsexclude:
-             localdata.delVar(dep)
-
----
-base-commit: def7a72e6c33688619f567049194f6808b5849c8
-change-id: 20261222-keep-xz_thread-and-zstd_thread-out-of-do_image-signatures-e2df8c783a70
-
-Best regards,
---  
-Julien Stephan <jstephan@baylibre.com>
-
+Regards,
+--=20
+Fabien Thomas
+Smile
