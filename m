@@ -1,129 +1,147 @@
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.78531.1797957104047825806
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.78660.1797957572026741139
  for <openembedded-core@lists.openembedded.org>;
- Tue, 22 Dec 2026 08:31:44 -0800
+ Tue, 22 Dec 2026 08:39:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=Mfu5sN5p;
- spf=pass (domain: smile.fr, ip: 209.85.221.44, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so756360f8f.3
-        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 08:31:43 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=jN23ZvKr;
+ spf=pass (domain: smile.fr, ip: 209.85.221.51, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso918545f8f.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 08:39:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797957102; x=1798561902; darn=lists.openembedded.org;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+        d=smile.fr; s=google2; t=1797957570; x=1798562370; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
          :content-transfer-encoding:mime-version:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RVug9YRTT/a7TrEFO77PWwLNjkQHJRJGDlmd8J/a4G4=;
-        b=Mfu5sN5poXUiC3N6TC1jlkleSlB+pkoHBZ5zcxT5Fhvyyx8CS06jfjhV5a0iKGAMzi
-         tGCwiOA7buSXZI3NwpFspFhQ9Q7Ecx6EhRdHV+oF6ZOE2DzxeTXJmDLkGGC5TJcfGR3S
-         0+CIcBWIT8iumRteBYcmcKbe3Y4j6M3Yg9pNtAdadoICXT0s/8HMWhqebaPfNEqCfntp
-         5kpHKdSphd2AC17bnF1bY9RJGLCw70aG83lsTOhuMH0cvqyGtxPwxogncz/i7YtgvKm/
-         edpIuucJb9RDpT32urIVt1u96l43D03oSJh4cFwhpWw1ZqvvNMpC0PftuwfZsEJdOzTx
-         qCTg==
+        bh=eVEHfNPD9FDrsE1stiYC1isHu6bCJ838kP9O3ruGFS8=;
+        b=jN23ZvKrg2RVlwzf/UTfAklltbl9qcNCCO+Q5nd10ovr92g7PW3BIKwJInq1p0jX2Y
+         P8zq5R8v6l38ndjgbEKv6yzbKTmza8YLX6MMXUYOgxYCPH4GUj+txG/9cbmEoGlsZpZ8
+         WynQ9bPEkaOAl4FNg2T18GhX1kGejGMoemBJY5LFC5ZslJJO+3NYl6Ur1ZNa7GpRdcjh
+         al8FXxLlQT8GtepKK8OdjHQ9vTyipkFE7MGGfqo0kkGRRA/RY05tldM+S9BHZap/G5X/
+         XGFQHvnPHelbE4YBAkzL9np6WayaYTmFXpi1HyM6aiKV5G6wQV6JqidL1D/o+jLpbrBq
+         Pu8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797957102; x=1798561902;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
+        d=1e100.net; s=20260707; t=1797957570; x=1798562370;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
          :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RVug9YRTT/a7TrEFO77PWwLNjkQHJRJGDlmd8J/a4G4=;
-        b=gVbuT1hLB6j6dYK5+w5ridLhwtv0GEvykrYDv4ZPjQi3nxkOJJyxVUAVO+PN8dcLtF
-         fVPAhPaiXwQOsE7oLqc3iy2ppqAzwSCbqJK7Yiq0Br8ftNbZbDmLJO/UXUW3ZpnYwuSo
-         ThB9DY5efK9jF4RmZmiGG1WiAXYq6cybJiY1VrQP0G7pP6qC6g1pxsq1DZJ2OnX92EG4
-         DrQJaWeIfRB5jgyq5hMyEFL0b/PFD7wch+RBAZWOoAorDd0FaUoGQdyZdJZEJm6Qm+UQ
-         Vnr5uH8ol9fu+ji0o1TC6gWETaLfJrvaTdNBxJS3kmAGNJNpe/L4myRJhqLY//wx/Ewo
-         6wXg==
-X-Forwarded-Encrypted: i=1; AL+hErE0572grWO6kuNAORRn5+xak6pzr4nyJD+DgyNS9wsz7+u8nKxtdsFuX83ZgFvCJ8tx3VYL4Ty3GaW5UP31mEKeCw==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uF+DpwxrE9MxVRji4ewFfxdf1DDsLhasRrihlH7GCbXcMAzJCbo
-	XPm/uaw9eyOh6MpCR8oTglkwsjYLpujWB/vaK9t+Zj+dQz6TmAbXbDWMz9oWFw1Dzes=
-X-Gm-Gg: AZFdTZeaboZ9S65FJhGoBVu1ikeB3eDcHIbJ5YdzdddZwba1p6jRH2nt9c1dqBNeQpn
-	S7iRRcqb5USA8NiLu1jBw2X03wyuTxfy7FOgszRNDwm6v2EWIInDxR96PDcwrNce+dDruVLJQ1t
-	diXU7nkzAujTJyqX+Bkxez/7TVH0e/rAoVre9AuLpHMZImN0vUHk+0CQBxYnywWCULJPvVmvaTw
-	htw0toxT/f9OgTLTUbH5VORB0HpdMt1f2bVh7DNxUenq8d1oh/rMjWLRVQbtIxlsGQJ3EnA/NBq
-	KlLA6c7EVrMMBBSINz+1YlXSfrkO/mH4dwVCi6HnbBbH4Jdkgdm/4Z7l7fRHSJOk2fhlxNinPNe
-	6oUI1Mx+2/KSOKl+OpFfFAoAIz4CjAWDiLWVQcgDNCpRJSUbZC0Jkt3cGBELm3UR4I3vZxw5BGp
-	tZbziOPBnTHOnMfQST1dwgjUMq36nEKw09Nh6f6rjBjDsRJz0VNshna007RT+OhGEtHsr8i1cf+
-	DSSW6V6xA03IWzO9zvOFXA4h4+lBazhHykMzTjK4aRAigEdAd2tv90w0SfeX+tfiBK7SFdaWPVK
-	zKdN6xDcQEHZOvpMOwLw21L4eCZK3r8EBdZFNb6W22Nhr7/iJtgrFz6Vh+EMU2CT6ImjSZ1Fx5H
-	5azcVnSwtzms8z13jPFJ2TxCueQZdM/ejjQA=
-X-Received: by 2002:a05:6000:3109:b0:4f0:42fa:8b59 with SMTP id ffacd0b85a97d-4f042fa8dd8mr4523123f8f.4.1797957101634;
-        Tue, 22 Dec 2026 08:31:41 -0800 (PST)
+        bh=eVEHfNPD9FDrsE1stiYC1isHu6bCJ838kP9O3ruGFS8=;
+        b=LXpaKUs9cSxqxONDegSJhsFfsxXNJfpkeu7l7YD1+Cna8NlPuoFcMzO5a0SJGEUMRE
+         oxtDOsOzsTjUIHKRtOSKdBlxL35p0OXgm8cI9wRn1lEVX0aFOaz0Pva3iIkclg/dz5mg
+         UuMCJ3DQur0PAA+KHvUKvzdVynwzibqAsfZJnwJZ2sRN/A13inixMvWH/Ng114boClB3
+         iEn+mrUN0QmJpc5xGMzWkgoyzFEhaE5UMlC7o7cPK5pUFMR+6jRCRwHAopVfScMkwc+K
+         09A0UX4f3dkSVUEbfJwWGkhrqKiWT9+1Wy4hX653tlCQLMR87JjDgVXnLa91YxBuMa6J
+         Oo3w==
+X-Forwarded-Encrypted: i=1; AL+hErHpLRonMgdYzAZsqngsWZAzcdyhiYyxFGR1ykh0EerWTp0A2f5ue05wNh+4BZxvEV6sU1eDIEhHDseOzamdJG4qqA==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHq1Axy77N4nNMXVd5fNILsDWqyGmRH6vhAfILCYmLOGTM8Hlex
+	myhE1wzuR4AqOVgyo/UN5ZbuG4Z4v1VnPoJM2ycJQepislsOF3a5U8GycgT/Jovfqx82NGIbPNH
+	xpQDv+Hc=
+X-Gm-Gg: AZFdTZfzlqw5Os2EQnB7Wpps9WB+FqoPNaS8LNRlT01dShkkda/OFksDMyorxejQTSp
+	lbOKZIfMWsq+ysa1b9SF/wCPzk+znI6rCVMEIu6N9sZ+RRCihVqDLfz1H4EdUpw+qN5o3BTqmc0
+	SG489egPxKPAkFBkpHbBhLzxCinVXcjk0lNGNn+HKuRpLERZLRXMZGw+1V4FexLc0CTRqnJqH0U
+	PmXk4UsdwxYYWoTaSBYBkd4vudK/0q3EHAxG8M0vN8FWwYVltkU6Bj3MxrUiGx1xHg3U5LJ3GdT
+	aLbbxeu9cvfTshCZGSAGtoEuWEwEWOIXz0HDLV7r8GN1jrzsupaBZxa5i4T/7u3NQ3hb0qoL3bM
+	SlJikt1mjNm82wmR/CmmKw46EL682qtf2uSiXZh0xpsN4FrvIu87jbiaTEfKkNp6IR0R4A6lymu
+	RQPpv1ytfjMXF/3C4+G57f2SQPlg1BvgiH+cMRPy8Fjp9ll6TTBcoCL6Ydyv5iCFLRQKm0tycah
+	fMGhZkI12/gsmjlkNHmjBAg8/jA4kqarYtjpqChOX6QTvAup7IruGrThwXnEzTJubgK1ZFiIhZl
+	ry1HUq9lWi00kLMT2HfnJKi8FCrteE2efxOx0sPeRZ8HB91uYmy1BTDgr5q3Pf4pnwiecOV6wXP
+	OLdDoP+jXEcYE8Jve+PKXWUllWNo57PadXkg=
+X-Received: by 2002:adf:e002:0:10b0:4ef:fa6f:8ae7 with SMTP id ffacd0b85a97d-4effb7a758cmr3812007f8f.5.1797957570375;
+        Tue, 22 Dec 2026 08:39:30 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from localhost (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9af26cfsm6989298f8f.14.2026.12.22.08.31.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm24707f8f.39.2026.12.22.08.39.29
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 08:31:41 -0800 (PST)
+        Tue, 22 Dec 2026 08:39:29 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 17:31:40 +0100
-Message-Id: <DNRELLGYRR2U.3F2W8W4DB0AAS@smile.fr>
-To: <parth.kansara@einfochips.com>,
- <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core] [blacksail][PATCH] epiphany: Fix for CVE-2026-18487
+Date: Tue, 22 Dec 2026 17:39:29 +0100
+Message-Id: <DNRERKUPHUJU.14469P9F2J7BD@smile.fr>
+Subject: Re: [OE-core] [PATCH] screen: Fix for CVE-2026-71409 CVE-2026-71410
+ CVE-2026-71411
 From: "Yoann Congal" <yoann.congal@smile.fr>
+To: <peter.marko@siemens.com>, "parth.kansara@einfochips.com"
+ <parth.kansara@einfochips.com>, "openembedded-core@lists.openembedded.org"
+ <openembedded-core@lists.openembedded.org>
 X-Mailer: aerc 0.20.0
-References: <20261221104357.1356881-1-parth.kansara@einfochips.com>
- <DNQLEPZJV9XA.3TUHEW6LDC5ZG@smile.fr>
- <627753.1797946912724607881@lists.openembedded.org>
-In-Reply-To: <627753.1797946912724607881@lists.openembedded.org>
+References: <20261215122731.3016487-1-parth.kansara@einfochips.com>
+ <18F16D2FAF6092E1.537320@lists.openembedded.org>
+ <AS8PR10MB50736234C49C7C3F4975CCB3FD5F2@AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM>
+In-Reply-To: <AS8PR10MB50736234C49C7C3F4975CCB3FD5F2@AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 16:31:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253570
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 16:39:32 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253571
 
-On Tue Dec 22, 2026 at 2:41 PM CET, Parth Kansara via openembedded-core wro=
-te:
-> On Mon, Dec 21, 2026 at 11:09 PM, Yoann Congal wrote:
+Hello,
+
+On Tue Dec 15, 2026 at 1:30 PM CET, Peter Marko via openembedded-core wrote=
+:
+> Additionally, why patch these CVEs instead of backporting upgrade commit?
+> Are there some API changes in 5.0.2?
+
+(Just to follow up in this thread)
+Upgrades look incompatible with our policy:
+https://lore.kernel.org/openembedded-core/DNNT5DON8BRI.160YAT07IEZRD@smile.=
+fr/
+
+
+> Peter
 >
+>> -----Original Message-----
+>> From: Peter Marko via openembedded-core
+>> <peter.marko=3Dsiemens.com@lists.openembedded.org>
+>> Sent: Tuesday, December 15, 2026 1:30 PM
+>> To: parth.kansara@einfochips.com; openembedded-
+>> core@lists.openembedded.org
+>> Subject: Re: [OE-core] [PATCH] screen: Fix for CVE-2026-71409 CVE-2026-
+>> 71410 CVE-2026-71411
 >>=20
->> On Mon Dec 21, 2026 at 11:43 AM CET, Parth Kansara via openembedded-core
->> wrote:
->>=20
->>> Pick the patch from [1], also referenced in the NVD report [2].
->>>=20
->>> [1] https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2897
->>> [2] https://nvd.nist.gov/vuln/detail/CVE-2026-18487
->>>=20
->>> Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
->>> ---
->>> meta/recipes-gnome/epiphany/epiphany_50.6.bb | 1 +
->>> .../epiphany/files/CVE-2026-18487.patch | 88 +++++++++++++++++++
->>> 2 files changed, 89 insertions(+)
->>> create mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-18487.pat=
-ch
->>=20
->> Hello,
->>=20
->> I think this CVE also apply to master, can you send it there do I can
->> review this here?
->>=20
->> Regards,
->> --
->> Yoann Congal
->> Smile ECS
->
-> Hi Yoann,
->
-> OE-Core master picked up the fix for CVE-2026-18487 with the Epiphany
-> 51.0 upgrade ( c3390cf400 ) and now ships 51.3. The master CVE report
-> still flags it, and the affected range published in NVD has no upper
-> bound. OE-Core upgrade (
-> https://git.openembedded.org/openembedded-core/commit/?id=3Dc3390cf4009b8=
-d202184de68f0b2f25728ae16a8
-> ) =C2=B7 GNOME 51.0 release notes. (
-> https://download.gnome.org/sources/epiphany/51/epiphany-51.0.news ) i
-> have already sent a NVD and CNA version range update request.
+>> I think you wanted to add [wrynose] tag to this patch.
+>> Peter
 
-Right, that looks correct, thanks for following up with NVD!
+Parth, can you resend this with the [wrynose] tag so I don't loose track
+of this patch?
 
-> Blacksail still ships Epiphany 50.6 and needs the backport.=20
-> Yoann, could you review this patch for Blacksail based on the fix
-> already present in master ?
-
-I'd like to see this CVE marked as fixed on master first.
-Either you wait for NVD to update (prefered) and ping me when it
-happens, or, send a CVE_STATUS fix for master (but we'll have to wait
-for it merge first).
-On my side, I plan to reevaluate this patch in a few weeks on my next
-blacksail series (NVD might have updated by then).
+>> > -----Original Message-----
+>> > From: Parth Kansara via openembedded-core
+>> > <parth.kansara=3Deinfochips.com@lists.openembedded.org>
+>> > Sent: Tuesday, December 15, 2026 1:27 PM
+>> > To: openembedded-core@lists.openembedded.org
+>> > Subject: [OE-core] [PATCH] screen: Fix for CVE-2026-71409 CVE-2026-714=
+10
+>> > CVE-2026-71411
+>> >
+>> > Pick the patch from [1], [2], and [3] , also referenced in the NVD rep=
+ort [4], [5] and
+>> > [6].
+>> >
+>> > [1] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=3Dscre=
+en-
+>> > v5&id=3D15a1481ad85309835c466a49f99a55537a78d596
+>> > [2] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=3Dscre=
+en-
+>> > v5&id=3D21aef43ea720b5c810b913830e3add075e517dbb
+>> > [3] https://cgit.git.savannah.gnu.org/cgit/screen.git/commit/?h=3Dscre=
+en-
+>> > v5&id=3D3dea5ff20c58ad497062d094b6a9b80a7535a7db
+>> > [4] https://nvd.nist.gov/vuln/detail/cve-2026-71409
+>> > [5] https://nvd.nist.gov/vuln/detail/cve-2026-71410
+>> > [6] https://nvd.nist.gov/vuln/detail/cve-2026-71411
+>> >
+>> > Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+>> > ---
+>> >  .../screen/screen/CVE-2026-71409.patch        | 44 +++++++++++++
+>> >  ...-71409_CVE-2026-71410_CVE-2026-71411.patch | 65
+>> > +++++++++++++++++++
+>> >  .../CVE-2026-71410_CVE-2026-71411.patch       | 51 +++++++++++++++
+>> >  meta/recipes-extended/screen/screen_5.0.1.bb  |  3 +
+>> >  4 files changed, 163 insertions(+)
+>> >  create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-
+>> > 71409.patch
+>> >  create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-
+>> > 71409_CVE-2026-71410_CVE-2026-71411.patch
+>> >  create mode 100644 meta/recipes-extended/screen/screen/CVE-2026-
+>> > 71410_CVE-2026-71411.patch
 
 Regards,
 --=20
