@@ -1,186 +1,257 @@
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.62565.1797898951025291069
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.62566.1797898952244868994
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 16:22:31 -0800
+ Mon, 21 Dec 2026 16:22:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=MjDQjx/E;
- spf=pass (domain: smile.fr, ip: 209.85.128.45, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so2362315e9.1
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:30 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=KD4UgQub;
+ spf=pass (domain: smile.fr, ip: 209.85.128.48, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso2442805e9.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797898949; x=1798503749; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797898951; x=1798503751; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=cwLFKj898k6Kjg+GnPW5X7L9mxM5QCJN7Ii+0Y1Z2kA=;
-        b=MjDQjx/EIKQMZSrdl2TliTw1JTcVEeH/eLJdmgw29gf1zY1lYy38os9hAcrqyiuilv
-         H1V+y/X83K2LTpS9NUUoN+K5Rtb15S7oZ6ALM9YswEto7ZtZnGIrhVdvPO5NE4VSsOQB
-         dFXUXmN0UPKKiFTlgyIo9CUw6KlWU+eqfy+9j+XXdwvTI7m/ndrI8iiijXJMJuQ4KJMR
-         i1n3/0NPIK3JQq2H0cwcxIlvF4KR24oWkEPCgnJ7LTTvAMAudfP0GGbHJxgr0RG/S5YJ
-         wg7FkM7nmh4P9L1eFZi/RH5pDPr/qJFnX0oUEQpNVZnlPyzXHboTtPnmqvORxfAgplfI
-         TdVg==
+        bh=r60AX71s2wxW5aK2mNkLNrqMDP+yf3eD/NL0pHhIQFo=;
+        b=KD4UgQubf97HllZDsm6I4ct78hkSAOL5KV/l4QneogElfWybzBbraYKqFGfrQbQQfM
+         i+wVVQM2W+m/66gYvt4W0HCqacXLAtOjS813wdE9PWk7vbgeUtzVsLK/3X3W3uIOkeFc
+         uCZqTnToS/5vJBI1MuP2X59sExE/bVeXAqC72/jZS1SvukwMdX9eAoDh26OZFS0bKNv6
+         DH7iwwkWTszQlVUkKD2hFdKVPi+E4HDI0Ex1WFUTGp9N0+PHDqbhwCrvwDllKt95aNA2
+         CADTVOOcFEyg3ivpojBMXDIpdK09ovrLiVQox4RQiwQn1hjMZM+9io7Su2zl4Xgmmzzx
+         zLXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797898949; x=1798503749;
+        d=1e100.net; s=20260707; t=1797898951; x=1798503751;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=cwLFKj898k6Kjg+GnPW5X7L9mxM5QCJN7Ii+0Y1Z2kA=;
-        b=wZWPsi6F3hcJLN9URdQZY4B+L6PNotbhdSlXyZxDexRdRlqF4rYI/dtj2A7dSAD95z
-         hTSpb4mNRFN/gltXcvHQ1slTlz//nRekOoCnoB9BycG00eWwfOxJn3vKLkuDFwXn1RoW
-         QeWdRIs51mnrduAlEcQi/d0HNSDp428fidJNszIjuXKlWN2Q1L1OYLAvwAuJHSMYiWxv
-         rRAgMvIb9Tqd8WfDKYwTL/QXH0o6A7EcV00/hgViUf49SydzTETvg70DK1dOoNGCBV/L
-         pgoTuSfNIPyacyXvP/oeukF1smAjL/dkw6z1FZ6edvp+zzqFuuhsarHO0PbpqDnE98HJ
-         /ruw==
-X-Gm-Message-State: AB4q+uGURZHE8rcoBB1IuuAv4+MlRFdMswoUpy1C+61VtsVAJybRp9lG
-	rMBqsYwJZtyfLnK/UNLw3dZdOmHdPPTtjw20Y0IaeDnTPPzZyMofw21NpFBbK0bBpdMGYhHOMAC
-	jKfZSx64=
-X-Gm-Gg: AZFdTZemMyirD+N4rBRFBwML++VGUJR3tjrwM7PsWM4QKrK+W1DcF/h6OzcZFLsPb/7
-	x2JDuq89P8SHx6mV18WlFcOAZJaZcgkAfDaLf77RcJkmGhhTUVgIFhSHhYg6oCVyqngA5lOfNC/
-	7HZEPfyEWVBtao7RGQRqj5ZKV9E/iUWE9FcwsmM7NMZ/7PyNNS8j3MnVGxttb3BGbJENCPUqWR0
-	QGw8e8TCBbx5uhOuCQqulpQcYB2FaR4MtdLg+uFszowAUzQ42Yhk0V6R7Bh4ghts1RA2w5K2nuD
-	hbKi2/QcbRYUjYgwZiaaJMajEjNDUneur53LErtv2TsfV7+z3nitLWuzVkhLdPMpJiAlVt4LRZv
-	Uvtg0wznfgm0bd1Pa8G2O9cGqRq1tVaYnCb46FCAaE4jPM3secT8CrnIsMYLvGPYkKXXXRt9TMD
-	6LLpuIz8bmraSFPk8Rtnjo4ciJyxfPKgvs71otxHx8B/x/wXLfH9UJndCkDFuE99modYmH8IZ+L
-	iJEx2hUfQ3hrqQIS4hjfiIE1uH6SjKCepJV0sC/fAYn+q3vZfY+psBMa8PyBq4BdHeBJQNZAc3+
-	5bysY30xbyfqERIJ6/W2PUSx9jShWuR729qy6xNoywAuadht1WzFJ6vbN4d/VUSqbUjPg5FmblB
-	4GQ+Db92ux21X4YpAl+fsx4ihtgG4dm81Udj/VRFqQ349pT6uXg==
-X-Received: by 2002:a05:600c:e546:b0:4bd:ad09:abff with SMTP id 5b1f17b1804b1-4bdcf8b0943mr4310245e9.19.1797898949511;
-        Mon, 21 Dec 2026 16:22:29 -0800 (PST)
+        bh=r60AX71s2wxW5aK2mNkLNrqMDP+yf3eD/NL0pHhIQFo=;
+        b=aOCALSvbaQiJm6kr1/dh7YJXGicJEfV+WcW3OFWwHmwART3cYraWQfSP6fgWo9IUJz
+         U3jFuNVdLiOrOTizTEJE9Hu9x9ggYAyj7HX3eRuMDRYoDH2lXOgowPlVWN3SwnTzRmUO
+         p48jlnwZdm775fvRwObZ4cuvYtJfZ1WYwgXr3oJmP4JiCk5IWvMrLgo/xiL6gpmNQJik
+         sCAH3C7bdJ9INiCwLVO7DXRLgCgVfxideHYdqqW6Lsxgecded/Ax3ZT2gmsgvS0ZJLRi
+         8LoLUUDRwfuGkxFW/BO2haND/Aze5WXZA3vchiOndzwHS8nkzZt2S8qL/HIHB6vHmUUE
+         e+NQ==
+X-Gm-Message-State: AB4q+uFvg1kHbs1MWtNmI6G/LZzFnbAFdgeqR+/hgi2S99l14CcJh4q/
+	Eo84SuywwrdloLbM5wzh4ZhUEX0vr8UmpwNAANwvB2/4aBAG0dUejcGV9EcP4FjefQo0l3duugd
+	rnQaMlYA=
+X-Gm-Gg: AZFdTZc1sR5GQvUOKl6RthiJOQt/rOj/73lg4TcC87v6S9S0XiWvwAhxZi5+y0gsrrL
+	kc83nk6BlTO75yY9jb3mzC9QZ57kTUloda5QsLwWS1PMMnKPYeXc2FIdEe/lJTReO7lhHmsQfUu
+	KZn1KTw1CTaz5oTtkIUN2wHeDAFOIjIFxg3I49AiQ9BOIaHhuO34MXlWoN5usG0x/iAj9JqIPjq
+	J9GfOyyZDwG2VB9qQG3tqoUKQgkqXclflm2YLAqGnTi8S87mmVbsqD8CsF6zBxTIDOlF0Uo/E3o
+	I8YP9cGgd+OToDsD9u8nSHCu36A79h4LGblQFh1tQzY5bqlBV2htlZcAhFfNTtT/amWXfDGCL1L
+	E1mRQeqvx30ADY8kDcl8eTLD1631z2QtRaB43w6/yvPWW851O2Uvt4l2uShac8NQqDOrIvR5UT0
+	54qu6kcwT4IBV/RJzUtO6RzQZAxalAPmub5zPAyhlXyYYoalsvVCmMsovz/HmXIGAuQGK6AGwt3
+	DyHMPo2wEV2thDEMBj7n3uj6HuHEFQlwgL6z9Ok5XysxIPbdcRG4sQmfLXHVXy57a5pIIpmqI/b
+	eP7O44iNCd9O8pCUDrIzhjxY3u/pua5oU9lMmlWkTP7ky1IVf7uLZ0Xzv7CCbUSe8UeWq8J4KLZ
+	eE/EcbV+FcTxwpdi/y0xhWOmhH6KKf7ruHZYViKK2qQbCyIflkg==
+X-Received: by 2002:a05:600c:8286:b0:4bc:290e:3f46 with SMTP id 5b1f17b1804b1-4bdcf8e6505mr5483065e9.33.1797898950742;
+        Mon, 21 Dec 2026 16:22:30 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.28
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.29
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:22:28 -0800 (PST)
+        Mon, 21 Dec 2026 16:22:29 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 08/34] go: upgrade 1.27.4 -> 1.27.5
-Date: Tue, 22 Dec 2026 01:21:40 +0100
-Message-ID: <e1e0b224f8056af59e77deb64a80058fe2886eec.1797898656.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 09/34] grub: patch CVE-2026-103945
+Date: Tue, 22 Dec 2026 01:21:41 +0100
+Message-ID: <4e2e9da7ec5c3ef658f156778cc46aaeaa0f878f.1797898656.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797898656.git.yoann.congal@smile.fr>
 References: <cover.1797898656.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:22:33 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253513
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:22:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253514
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Marko <peter.marko@siemens.com>
 
-Upgrade to latest 1.27.x release [1]:
-
-$ git --no-pager log --oneline go1.27.4..go1.27.5
-f5502b774a (tag: go1.27.5) [release-branch.go1.27] go1.27.5
-5c615f1922 [release-branch.go1.27] encoding/json: avoid repeated error allocation with legacy error semantics
-745455bd57 [release-branch.go1.27] mime/multipart: don't pin a large content-disposition header
-8a8c5db08a [release-branch.go1.27] all: avoid excessive allocations in MIME media type decoding
-43b35d771f [release-branch.go1.27] crypto/tls: add tlskex and tlsauth GODEBUG settings
-6990a1564e [release-branch.go1.27] cmd/go: require ML-DSA signature alongside Ed25519 for sum.golang.org
-7ca1705cc7 [release-branch.go1.27] all: update to x/mod@32bf2f0c693c
-4effeb71df [release-branch.go1.27] crypto/tls: send P-384 as the 2nd default key share
-bab3014a73 [release-branch.go1.27] cmd/compile: mark the x86 SBB carry-mask ops as clobbering flags
-70aa2e61ab [release-branch.go1.27] net/http/internal/http2: avoid O(N^2) in trailer deduplication
-024d24088d [release-branch.go1.27] all: update x/net
-bd387375b4 [release-branch.go1.27] cmd/compile: don't lift unsafe.Pointer arithmetic out of loops
-5338398826 [release-branch.go1.27] cmd/compile: preserve loop-carried booleans in phiopt
-7d1fe13ff3 [release-branch.go1.27] cmd/go/internal/work: allow embedded LLVM bitcode sections and honor CGO_LDFLAGS_ALLOW
-d1ec018352 [release-branch.go1.27] cmd/compile: don't mark type:.* helper symbols as used in interfaces
-aa590a2a20 [release-branch.go1.27] net/http: avoid using HTTP/2 for proxy connections
-7c2c79927e [release-branch.go1.27] lib/fips140: re-seal v1.26.0
-e6b4b0d25d [release-branch.go1.27] time: use the real year length when extending past the last transition
-349bfcba78 [release-branch.go1.27] internal/poll: fix synchronous WSASendMsg byte counts on Windows
-5ba25b2833 [release-branch.go1.27] runtime: crash if a Windows exception is dispatched below the goroutine stack
-d7bf4a44ab [release-branch.go1.27] runtime: fix g0 check in racecallbackthunk on amd64
-ca44beb398 [release-branch.go1.27] net: preserve IPv6 zone in Resolver.LookupNetIP
-43abad21ac [release-branch.go1.27] encoding/json: fix UnsupportedValueError.Value for cycles
-92cafb7c53 [release-branch.go1.27] encoding/json: fix Indent with a non-space prefix or indent
-78eb63f21c [release-branch.go1.27] encoding/json: document `embed` tag option
-1239208fcd [release-branch.go1.27] html/template: document safe uses of JS interpolation
-a2b694624a [release-branch.go1.27] cmd/internal/fuzztest: limit GOMAXPROCS for 386 subtests
-
-Fixes CVE-2026-97053, CVE-2026-97044, CVE-2026-97050, CVE-2026-97049,
-      CVE-2026-97048 and CVE-2026-97047.
-
-Release information: [2]
-
-[1] https://github.com/golang/go/compare/go1.27.4..go1.27.5
-[2] https://groups.google.com/g/golang-announce/c/m-SiZ8ZdQyI
+Pick patch mentioned in CVE reposrt and referecnsing the CVE ID.
 
 Signed-off-by: Peter Marko <peter.marko@siemens.com>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 7ba3c937d2bec3b7be20f6aaa1775fa2909e471f)
+(cherry picked from commit dbfb62f998b672dad368fc67343298e7dc53695e)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
-[YC: fixed typos in git tags/URL]
 ---
- meta/recipes-devtools/go/{go-1.27.4.inc => go-1.27.5.inc}   | 2 +-
- ...o-binary-native_1.27.4.bb => go-binary-native_1.27.5.bb} | 6 +++---
- ...cross-canadian_1.27.4.bb => go-cross-canadian_1.27.5.bb} | 0
- .../go/{go-cross_1.27.4.bb => go-cross_1.27.5.bb}           | 0
- .../go/{go-crosssdk_1.27.4.bb => go-crosssdk_1.27.5.bb}     | 0
- .../go/{go-runtime_1.27.4.bb => go-runtime_1.27.5.bb}       | 0
- meta/recipes-devtools/go/{go_1.27.4.bb => go_1.27.5.bb}     | 0
- 7 files changed, 4 insertions(+), 4 deletions(-)
- rename meta/recipes-devtools/go/{go-1.27.4.inc => go-1.27.5.inc} (91%)
- rename meta/recipes-devtools/go/{go-binary-native_1.27.4.bb => go-binary-native_1.27.5.bb} (80%)
- rename meta/recipes-devtools/go/{go-cross-canadian_1.27.4.bb => go-cross-canadian_1.27.5.bb} (100%)
- rename meta/recipes-devtools/go/{go-cross_1.27.4.bb => go-cross_1.27.5.bb} (100%)
- rename meta/recipes-devtools/go/{go-crosssdk_1.27.4.bb => go-crosssdk_1.27.5.bb} (100%)
- rename meta/recipes-devtools/go/{go-runtime_1.27.4.bb => go-runtime_1.27.5.bb} (100%)
- rename meta/recipes-devtools/go/{go_1.27.4.bb => go_1.27.5.bb} (100%)
+ .../grub/files/CVE-2026-103945.patch          | 155 ++++++++++++++++++
+ meta/recipes-bsp/grub/grub2.inc               |   1 +
+ 2 files changed, 156 insertions(+)
+ create mode 100644 meta/recipes-bsp/grub/files/CVE-2026-103945.patch
 
-diff --git a/meta/recipes-devtools/go/go-1.27.4.inc b/meta/recipes-devtools/go/go-1.27.5.inc
-similarity index 91%
-rename from meta/recipes-devtools/go/go-1.27.4.inc
-rename to meta/recipes-devtools/go/go-1.27.5.inc
-index 3e987ea0b75..e5cd3e930a3 100644
---- a/meta/recipes-devtools/go/go-1.27.4.inc
-+++ b/meta/recipes-devtools/go/go-1.27.5.inc
-@@ -17,4 +17,4 @@ SRC_URI += "\
-     file://0010-cmd-go-clear-GOROOT-for-func-ldShared-when-trimpath-.patch \
-     file://0011-internal-cgrouptest-skip-when-cpu.max-is-not-availab.patch \
+diff --git a/meta/recipes-bsp/grub/files/CVE-2026-103945.patch b/meta/recipes-bsp/grub/files/CVE-2026-103945.patch
+new file mode 100644
+index 00000000000..ec1d166f129
+--- /dev/null
++++ b/meta/recipes-bsp/grub/files/CVE-2026-103945.patch
+@@ -0,0 +1,155 @@
++From bb490645a1cca7f8512dc9c5f82e91ea609e8b4b Mon Sep 17 00:00:00 2001
++From: Rui Marques <rui.marques@canonical.com>
++Date: Fri, 25 Sep 2026 15:19:00 +0100
++Subject: [PATCH] net/tcp: bound out-of-order segment retention and make
++ sequence comparisons wrap-aware
++
++Three changes to grub-core/net/tcp.c:
++
++1. Wrap-aware sequence comparisons: add GRUB_TCP_SEQ_LT/GRUB_TCP_SEQ_GEQ
++   (RFC 1982 style) and use them in the priority queue cmp() (removing
++   the 'FIXME: overflow') and in the old-segment test in
++   grub_net_recv_tcp_packet, so sequence arithmetic is correct across
++   the 2^32 wrap boundary.
++
++2. Window check: drop segments at or beyond their_cur_seq + my_window
++   before queueing, instead of retaining them unboundedly.  Such
++   segments can never be delivered, so ack and free them immediately.
++
++3. Retention bound: track pq_bytes/pq_count per socket and refuse to
++   queue out-of-order segments once the queued payload exceeds
++   my_window or GRUB_TCP_MAX_QUEUED_SEGMENTS (256) segments are held.
++   In-order segments (seqnr == their_cur_seq) are always admitted so
++   the queue can drain.  Accounting is decremented at both
++   grub_priority_queue_pop sites in the drain path.
++
++This fixes unbounded heap growth when a peer floods out-of-window or
++duplicate/out-of-order segments during a TCP (e.g. HTTP) transfer,
++which previously exhausted the pre-OS heap ('out of memory').
++
++Fixes: CVE-2026-103945
++
++Co-authored-by: aniziki <ani@aniziki.com>
++Co-authored-by: Artie Poole <stuart.poole@canonical.com>
++Signed-off-by: Rui Marques <rui.marques@canonical.com>
++Reviewed-by: Andrew Hamilton <adhamilt@gmail.com>
++Reviewed-by: Leo Sandoval <lsandova@redhat.com>
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++
++CVE: CVE-2026-103945
++Upstream-Status: Backport [https://gitlab.freedesktop.org/gnu-grub/grub/-/commit/bb490645a1cca7f8512dc9c5f82e91ea609e8b4b]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++---
++ grub-core/net/tcp.c | 42 +++++++++++++++++++++++++++++++++++++-----
++ 1 file changed, 37 insertions(+), 5 deletions(-)
++
++diff --git a/grub-core/net/tcp.c b/grub-core/net/tcp.c
++index 064c0ff08..746827c74 100644
++--- a/grub-core/net/tcp.c
+++++ b/grub-core/net/tcp.c
++@@ -29,6 +29,12 @@
++ #define TCP_RETRANSMISSION_TIMEOUT GRUB_NET_INTERVAL
++ #define TCP_RETRANSMISSION_COUNT GRUB_NET_TRIES
++ 
+++/* Wrap-aware TCP sequence number comparisons (RFC 1982).  */
+++#define GRUB_TCP_SEQ_LT(a,b) ((grub_int32_t)((grub_uint32_t)(a) - (grub_uint32_t)(b)) < 0)
+++#define GRUB_TCP_SEQ_GEQ(a,b) ((grub_int32_t)((grub_uint32_t)(a) - (grub_uint32_t)(b)) >= 0)
+++/* Bound on out-of-order segments retained per socket.  */
+++#define GRUB_TCP_MAX_QUEUED_SEGMENTS 256
+++
++ struct unacked
++ {
++   struct unacked *next;
++@@ -79,6 +85,8 @@ struct grub_net_tcp_socket
++   struct grub_net_network_level_interface *inf;
++   grub_net_packets_t packs;
++   grub_priority_queue_t pq;
+++  grub_uint32_t pq_bytes;
+++  grub_uint32_t pq_count;
++ };
++ 
++ struct grub_net_tcp_listen
++@@ -461,7 +469,6 @@ grub_net_ip_transport_checksum (struct grub_net_buff *nb,
++   return grub_cpu_to_be16 (~c);
++ }
++ 
++-/* FIXME: overflow. */
++ static int
++ cmp (const void *a__, const void *b__)
++ {
++@@ -470,9 +477,9 @@ cmp (const void *a__, const void *b__)
++   struct tcphdr *a = (struct tcphdr *) a_->data;
++   struct tcphdr *b = (struct tcphdr *) b_->data;
++   /* We want the first elements to be on top.  */
++-  if (grub_be_to_cpu32 (a->seqnr) < grub_be_to_cpu32 (b->seqnr))
+++  if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (a->seqnr), grub_be_to_cpu32 (b->seqnr)))
++     return +1;
++-  if (grub_be_to_cpu32 (a->seqnr) > grub_be_to_cpu32 (b->seqnr))
+++  if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (b->seqnr), grub_be_to_cpu32 (a->seqnr)))
++     return -1;
++   return 0;
++ }
++@@ -905,7 +912,7 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++ 	  sock->unack_last = NULL;
++       }
++ 
++-    if (grub_be_to_cpu32 (tcph->seqnr) < sock->their_cur_seq)
+++    if (GRUB_TCP_SEQ_LT (grub_be_to_cpu32 (tcph->seqnr), sock->their_cur_seq))
++       {
++ 	ack (sock);
++ 	grub_netbuff_free (nb);
++@@ -918,12 +925,33 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++ 	reset (sock);
++       }
++ 
+++    /* Drop segments entirely beyond the receive window (wrap-aware).  */
+++    if (GRUB_TCP_SEQ_GEQ (grub_be_to_cpu32 (tcph->seqnr),
+++			  sock->their_cur_seq + sock->my_window))
+++      {
+++	ack (sock);
+++	grub_netbuff_free (nb);
+++	return GRUB_ERR_NONE;
+++      }
+++    /* Bound retention of out-of-order segments; always admit the
+++       in-order segment so the queue can drain.  */
+++    if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq
+++	&& (sock->pq_bytes + (grub_uint32_t)(nb->tail - nb->data) > sock->my_window
+++	    || sock->pq_count >= GRUB_TCP_MAX_QUEUED_SEGMENTS))
+++      {
+++	ack (sock);
+++	grub_netbuff_free (nb);
+++	return GRUB_ERR_NONE;
+++      }
+++
++     err = grub_priority_queue_push (sock->pq, &nb);
++     if (err)
++       {
++ 	grub_netbuff_free (nb);
++ 	return err;
++       }
+++    sock->pq_bytes += nb->tail - nb->data;
+++    sock->pq_count++;
++ 
++     {
++       struct grub_net_buff **nb_top_p, *nb_top;
++@@ -936,8 +964,10 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++ 	    return GRUB_ERR_NONE;
++ 	  nb_top = *nb_top_p;
++ 	  tcph = (struct tcphdr *) nb_top->data;
++-	  if (grub_be_to_cpu32 (tcph->seqnr) >= sock->their_cur_seq)
+++	  if (GRUB_TCP_SEQ_GEQ (grub_be_to_cpu32 (tcph->seqnr), sock->their_cur_seq))
++ 	    break;
+++	  sock->pq_bytes -= nb_top->tail - nb_top->data;
+++	  sock->pq_count--;
++ 	  grub_netbuff_free (nb_top);
++ 	  grub_priority_queue_pop (sock->pq);
++ 	}
++@@ -956,6 +986,8 @@ grub_net_recv_tcp_packet (struct grub_net_buff *nb,
++ 
++ 	  if (grub_be_to_cpu32 (tcph->seqnr) != sock->their_cur_seq)
++ 	    break;
+++	  sock->pq_bytes -= nb_top->tail - nb_top->data;
+++	  sock->pq_count--;
++ 	  grub_priority_queue_pop (sock->pq);
++ 
++ 	  err = grub_netbuff_pull (nb_top, (grub_be_to_cpu16 (tcph->flags)
+diff --git a/meta/recipes-bsp/grub/grub2.inc b/meta/recipes-bsp/grub/grub2.inc
+index 3297f4ab66f..2a190354742 100644
+--- a/meta/recipes-bsp/grub/grub2.inc
++++ b/meta/recipes-bsp/grub/grub2.inc
+@@ -20,6 +20,7 @@ SRC_URI = "${GNU_MIRROR}/grub/grub-${PV}.tar.gz \
+            file://0001-Revert-configure-Check-linker-for-image-base-support.patch \
+            file://0002-Revert-configure-Print-a-more-helpful-error-if-autoc.patch \
+            file://CVE-2026-97876.patch \
++           file://CVE-2026-103945.patch \
  "
--SRC_URI[main.sha256sum] = "73cfb8571aec0c01177687db87163d46aa20e9779672772891aa17654d9a6099"
-+SRC_URI[main.sha256sum] = "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779"
-diff --git a/meta/recipes-devtools/go/go-binary-native_1.27.4.bb b/meta/recipes-devtools/go/go-binary-native_1.27.5.bb
-similarity index 80%
-rename from meta/recipes-devtools/go/go-binary-native_1.27.4.bb
-rename to meta/recipes-devtools/go/go-binary-native_1.27.5.bb
-index 699f984b918..2f86e3da5b4 100644
---- a/meta/recipes-devtools/go/go-binary-native_1.27.4.bb
-+++ b/meta/recipes-devtools/go/go-binary-native_1.27.5.bb
-@@ -9,9 +9,9 @@ PROVIDES = "go-native"
  
- # Checksums available at https://go.dev/dl/
- SRC_URI = "https://dl.google.com/go/go${PV}.${BUILD_GOOS}-${BUILD_GOARCH}.tar.gz;name=go_${BUILD_GOTUPLE}"
--SRC_URI[go_linux_amd64.sha256sum] = "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
--SRC_URI[go_linux_arm64.sha256sum] = "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92"
--SRC_URI[go_linux_ppc64le.sha256sum] = "f508314644fa6f466d1935f8a34f01e7980092a4730bfb9d7fa3ffde81910d20"
-+SRC_URI[go_linux_amd64.sha256sum] = "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
-+SRC_URI[go_linux_arm64.sha256sum] = "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb"
-+SRC_URI[go_linux_ppc64le.sha256sum] = "2583e61e6f328806a95eada232b016ef845e8ee0623c71d796873a6da2fe4085"
- 
- UPSTREAM_CHECK_URI = "https://golang.org/dl/"
- UPSTREAM_CHECK_REGEX = "go(?P<pver>\d+(\.\d+)+)\.linux"
-diff --git a/meta/recipes-devtools/go/go-cross-canadian_1.27.4.bb b/meta/recipes-devtools/go/go-cross-canadian_1.27.5.bb
-similarity index 100%
-rename from meta/recipes-devtools/go/go-cross-canadian_1.27.4.bb
-rename to meta/recipes-devtools/go/go-cross-canadian_1.27.5.bb
-diff --git a/meta/recipes-devtools/go/go-cross_1.27.4.bb b/meta/recipes-devtools/go/go-cross_1.27.5.bb
-similarity index 100%
-rename from meta/recipes-devtools/go/go-cross_1.27.4.bb
-rename to meta/recipes-devtools/go/go-cross_1.27.5.bb
-diff --git a/meta/recipes-devtools/go/go-crosssdk_1.27.4.bb b/meta/recipes-devtools/go/go-crosssdk_1.27.5.bb
-similarity index 100%
-rename from meta/recipes-devtools/go/go-crosssdk_1.27.4.bb
-rename to meta/recipes-devtools/go/go-crosssdk_1.27.5.bb
-diff --git a/meta/recipes-devtools/go/go-runtime_1.27.4.bb b/meta/recipes-devtools/go/go-runtime_1.27.5.bb
-similarity index 100%
-rename from meta/recipes-devtools/go/go-runtime_1.27.4.bb
-rename to meta/recipes-devtools/go/go-runtime_1.27.5.bb
-diff --git a/meta/recipes-devtools/go/go_1.27.4.bb b/meta/recipes-devtools/go/go_1.27.5.bb
-similarity index 100%
-rename from meta/recipes-devtools/go/go_1.27.4.bb
-rename to meta/recipes-devtools/go/go_1.27.5.bb
+ SRC_URI[sha256sum] = "d0415fbb3e739237064e173743a6e5f60c33a81ec02a069cc9152d80efff4967"
