@@ -1,115 +1,118 @@
-Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3916.1797969335955887054
+Received: from mta-65-228.siemens.flowmailer.net (mta-65-228.siemens.flowmailer.net [185.136.65.228])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7269.1797979100652770923
  for <openembedded-core@lists.openembedded.org>;
- Tue, 22 Dec 2026 11:55:36 -0800
+ Tue, 22 Dec 2026 14:38:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=ilkNqWxW;
- spf=none, err=permanent DNS error (domain: ala-lpggp3.wrs.com, ip: 205.220.166.238, mailfrom: prvs=681654c308=sgavini@ala-lpggp3.wrs.com)
-Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMIO3QM1832367
-	for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 11:55:35 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=PG1IRoPwM
-	8eozu11phVRM+R5NtNsuA1Z1qgvH1Mkkvo=; b=ilkNqWxWgj3eUG/zuRC2OqA0p
-	9Xnc0i+OuW5DYhWI7C8GZmxrhT1rH3CY4JD98Xdd8qLFCyBdktksB9soJCu3gu2b
-	bsdm6SfogAWe9AN0ZvaXo8jZ7nkni8EIdrohCqLqeBya3OBnM2J2nd4sVEXWI1Qa
-	pSczdnFta9h2r+0drCe7iS5kG7fQAPpLFVxn17H14HwyMFeN1mx/NxjOHWtLHYQb
-	rK4ncDpXx6fMj09pyplHv04hcpn7iQc+tiF9uTrO9jdtBghgz8iKdwmtrSBGN0UZ
-	YFLUSQ244Ex0MEIJKQdZjrS/bmkKrCmSQsJqgz0QjYQqCA/kgTH/iN/AefQng==
-Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jntajkggn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 11:55:35 -0800 (PST)
-Received: from ala-exchng01.corp.ad.wrs.com (10.11.224.121) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.1.2507.61; Tue, 22 Dec 2026 11:55:34 -0800
-Received: from ala-lpggp3.wrs.com (10.11.232.110) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server id
- 15.1.2507.61 via Frontend Transport; Tue, 22 Dec 2026 11:55:34 -0800
-Received: by ala-lpggp3.wrs.com (Postfix, from userid 1762445539)
-	id 90CF59000D7; Tue, 22 Dec 2026 11:55:34 -0800 (PST)
-From: Sumanth Gavini <sumanth.gavini@windriver.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: <sumanth.gavini@windriver.com>, <randy.macleod@windriver.com>
-Subject: [PATCH] man-pages: upgrade 6.20 -> 6.21
-Date: Tue, 22 Dec 2026 11:55:34 -0800
-Message-ID: <20261222195534.3398468-1-sumanth.gavini@windriver.com>
-X-Mailer: git-send-email 2.49.0
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm2 header.b=PTWPLG+j;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.228, mailfrom: fm-256628-202612222238170d585ce15e00020795-7_lemi@rts-flowmailer.siemens.com)
+Received: by mta-65-228.siemens.flowmailer.net with ESMTPSA id 202612222238170d585ce15e00020795
+        for <openembedded-core@lists.openembedded.org>;
+        Tue, 22 Dec 2026 23:38:17 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=At1H/rUnIRF/cNVqXATTpQZC1Mvk7F4g1wNPl1oHvio=;
+ b=PTWPLG+jDM56kv/ZghrGJUZzZEG6Rj72vNN5ADstJJBBKFyL9J1D/F+FkoWKC+hhMcvMjf
+ U02/Vwdgj1pbJo2Pi7MjzVOG5K22kmp3RunPdz5aVfiCBzHtWliCpN9wRSg7dnY0/CHEjhF/
+ +nOjFRCUKhqU7poIL2gSzNVBaO1kGMjDqGa+SwyNDaZ8y8zOBj5SQ5p1mzQruC+IwHB7Jc0K
+ T/uhfCL0BZl328JnL2TZDxGQZ8f/pKPR5KuTQoUuHgR3XyoFjFa+ecS5ler3pIEPTb8zkbjK
+ 5wYbA2uhG8QvQl8KYGs50fPwhlnJ1Pq0UzsGHazCHbe1W+I+dCsNE4YQ==;
+From: Peter Marko <peter.marko@siemens.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [blacksail][PATCH] glibc: stable 2.44 branch updates to 21db70be62
+Date: Tue, 22 Dec 2026 23:37:36 +0100
+Message-ID: <20261222223736.6280-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: K0yjFZR3wRVfoWWGrvFq-QtVMWhbvId4
-X-Proofpoint-ORIG-GUID: K0yjFZR3wRVfoWWGrvFq-QtVMWhbvId4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA2MyBTYWx0ZWRfX/Fen2irxN3pP
- WMgspyqL+OQkARybNnxse0ZcxzmJmlq2CGUxWWVI0y7Tj+VTUyxRBml/ggYyhNB6AerzRrFFnH7
- tFbMju1cOVhCDdXChr/Mv3qzDgcqx1kS2C47H/SsM+7de4SLVzwMbkaq1F6DXNZjWPxJ9wtPWpm
- TbFPh9JlOc7S38XirtcNUowup6/V1GKAdcg2mhPqA+gaTC6hddt/AGV9xsBVlxsHipYHVAarGpD
- v7f3Q33WDOxEfanZSVLhUVuzXb2KDvYvLcPEHQGp6gAq6KXmDIbld2xHVzjvwR3FsMRC1NY7w8D
- Zclb50n69oKTCr3Ztnt4f7s32vA5LDwBIzUsC8kkOtFy3iFutMQYakIqqFiQyd7xW8LTUTYu/xR
- j8kHFad0laP8m5wkK7b2uUIVCoghnTF0PAVLNbAR4jd3MdN1jEXuM7pT+gTYNE5BvqbUXpxqH+N
- QQPn9WS6sjeN6qijKnQ==
-X-Authority-Analysis: v=2.4 cv=e9aT2qp/ c=1 sm=1 tr=0 ts=6b2ad5b7 cx=c_pps
- a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
- a=iKiJcTA2PjBS6x5JeXcw:22 a=t7CeM3EgAAAA:8 a=4z6OAqKvQRRSfaB4vKMA:9
- a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA2MyBTYWx0ZWRfX9A3Op9IatQiM
- WQll1BZk8tCWQMyUiZyeS66ThBDNoLivPT/A1WmzHZLjytrxouIO+8KKECwYbdt9Eawx1/S5GFf
- eDeASMx38SN4rfgooRMDbPpDrMMO3QyJoNpNQbDOyOlAFTIkRvU4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_06,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 suspectscore=0 bulkscore=0 spamscore=0
- malwarescore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220063
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 19:55:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253574
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 22:38:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253576
 Content-Type: text/plain; charset="utf-8"
 
-==================== Changes in man-pages-6.21 ====================
-Released: 2026-12-20, Aldaya
-lman.1
-man2/
-file_getattr.2
-file_setattr.2
-man2const/
-F_CREATED_QUERY.2const
-F_DUPFD_QUERY.2const
-git-bisect-rebase.1
---onto=
-   -  Swap effects of the 'build' and 'build-all' targets.
-   -  Add target 'dist-sign' (part of 'dist').
-   -  Add target 'dist-push'.
--  man/
-   -  Address copyright issues reported by Fedora.
-   -  Prepare for migration to MR macro.
--  scripts/
-   -  Add colorful_papers.
+From: Peter Marko <peter.marko@siemens.com>
 
-Signed-off-by: Sumanth Gavini <sumanth.gavini@windriver.com>
+Update SRCREV to pull the latest fixes from the upstream
+release/2.44/master branch, including fixes for the following CVEs:
+* CVE-2026-136270, CVE-2026-145112, CVE-2026-146837, CVE-2026-146838, CVE-2026-148716
+These are described in
+https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=4fb68e19c173d077ae34f07886b2db40787d9836
+while CVE-2026-146837 is indicated in commit message below.
+
+Commits between the old SRCREV (a19add984c) and the new SRCREV (21db70be62):
+21db70be62 (origin/release/2.44/master) io: Read the whole directory in fts_children without a comparison function
+3767f13e41 io: Stat the fts_children entries without a comparison function (BZ 35172)
+94204e513b io: Do not alias fts to fts64 on mips64 n64
+12a27e3e50 io: Do not alias fts and fts64 when inode types differ
+ee48e27846 (kraj/release/2.44/master) stdlib: Restore FAIL_UNSUPPORTED in test-bz22786 when allocation fails
+cea36da5af CVE-2026-146837: catgets: Restrict path traversal in catopen (bug 35137)
+130a7a71ac CVE-2026-148716: resolv: Handle overlong server responses with RES_NOAAAA (bug 35140)
+7635c22155 resolv: Context leak and assert after res_nsend with RES_NOAAAA (bug 35149)
+833a517996 posix: Fix check_matching return value on allocation failure (bug 34949)
+b29d2e0bb8 AArch64: Fix inconsistent tie rounding in AdvSIMD pow(r) [BZ #35142]
+31160cc7f1 AArch64: Fix inconsistent tie rounding in AdvSIMD pow(r)f [BZ #35141]
+7a7432bf06 posix: Fix double free in re_copy_regs (BZ 35136, CVE-2026-145112)
+30ff431b19 nscd: Run tst-nscd-basic in a network namespace
+9bbe41b6a0 support: Link links-dso-program with -Wl,--no-as-needed
+d873791af3 intl: Add test for OUTPUT_CHARSET in AT_SECURE programs (CVE-2026-136270)
+dbfe61f146 intl: Ignore OUTPUT_CHARSET in AT_SECURE programs (CVE-2026-136270)
+72f64a83d5 Fix MB_CUR_MAX in locales with stateful converters. [BZ #35092]
+437d009e01 nptl: Restore the caller's cancellation state in sem_open (BZ 35054)
+
+Testing Results (flaky tests excluded by 2 runs):
++--------------+--------+--------+------+
+| Result       | Before |  After | Diff |
++--------------+--------+--------+------+
+| FAIL         |     72 |     72 |    0 |
+| PASS         |   6043 |   6050 |   +7 |
+| XFAIL        |     16 |     16 |    0 |
+| XPASS        |      0 |      0 |    0 |
+| UNSUPPORTED  |    590 |    590 |    0 |
++--------------+--------+--------+------+
+
+Changes in testcases:
++-------------------------------------+--------+-------+
+| Testcase                            | Before | After |
++-------------------------------------+--------+-------+
+| catgets/tst-catopen-path-traversal  | ---    | PASS  |
+| io/tst-fts-bz35172                  | ---    | PASS  |
+| io/tst-fts-children-large           | ---    | PASS  |
+| nptl/tst-sem20                      | ---    | PASS  |
+| posix/bug-regex40                   | ---    | PASS  |
+| posix/tst-regexec-regs-free         | ---    | PASS  |
+| resolv/tst-resolv-noaaaa-truncated  | ---    | PASS  |
++-------------------------------------+--------+-------+
+
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
- .../man-pages/{man-pages_6.20.bb => man-pages_6.21.bb}          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-extended/man-pages/{man-pages_6.20.bb => man-pages_6.21.bb} (96%)
+ meta/recipes-core/glibc/glibc-version.inc | 2 +-
+ meta/recipes-core/glibc/glibc_2.44.bb     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/meta/recipes-extended/man-pages/man-pages_6.20.bb b/meta/recipes-extended/man-pages/man-pages_6.21.bb
-similarity index 96%
-rename from meta/recipes-extended/man-pages/man-pages_6.20.bb
-rename to meta/recipes-extended/man-pages/man-pages_6.21.bb
-index c506a650a3..7c5d58939c 100644
---- a/meta/recipes-extended/man-pages/man-pages_6.20.bb
-+++ b/meta/recipes-extended/man-pages/man-pages_6.21.bb
-@@ -20,7 +20,7 @@ LIC_FILES_CHKSUM = "file://README;md5=494f3aa5d486baf2068b41eb1eec4570 \
- SRC_URI = "${KERNELORG_MIRROR}/linux/docs/${BPN}/${BP}.tar.gz \
-            "
+diff --git a/meta/recipes-core/glibc/glibc-version.inc b/meta/recipes-core/glibc/glibc-version.inc
+index 4741316ce61..ff587d09d96 100644
+--- a/meta/recipes-core/glibc/glibc-version.inc
++++ b/meta/recipes-core/glibc/glibc-version.inc
+@@ -1,6 +1,6 @@
+ SRCBRANCH ?= "release/2.44/master"
+ PV = "2.44+git"
+-SRCREV_glibc ?= "a19add984c222ca8da3a788990126a05e358b97f"
++SRCREV_glibc ?= "21db70be62061aceded28ef1aa62606fde934463"
+ SRCREV_localedef ?= "cba02c503d7c853a38ccfb83c57e343ca5ecd7e5"
  
--SRC_URI[sha256sum] = "46f325713f2fd75c8d1f4fa42748153526a44846806d37028fab85cd0143de46"
-+SRC_URI[sha256sum] = "3f6861ca2474b8e06264f3c9474a6bf06f6a8e55e3d95ac1227ce7d00cf3aa82"
- 
- inherit manpages lib_package
+ GLIBC_GIT_URI ?= "git://sourceware.org/git/glibc.git;protocol=https"
+diff --git a/meta/recipes-core/glibc/glibc_2.44.bb b/meta/recipes-core/glibc/glibc_2.44.bb
+index 5c23f1cda55..ecc69886533 100644
+--- a/meta/recipes-core/glibc/glibc_2.44.bb
++++ b/meta/recipes-core/glibc/glibc_2.44.bb
+@@ -25,7 +25,7 @@ CVE_STATUS_STABLE_BACKPORTS = "\
+     CVE-2026-5435 CVE-2026-19542 CVE-2026-18374 CVE-2026-19499 CVE-2026-77117 CVE-2026-80489 \
+     CVE-2026-8674 CVE-2026-86805 CVE-2026-89092 CVE-2026-95818 CVE-2026-97399 \
+     CVE-2026-84243 CVE-2026-100290 CVE-2026-115819 CVE-2026-121757 CVE-2026-121758 CVE-2026-124024 \
+-    CVE-2026-126765 \
++    CVE-2026-126765 CVE-2026-136270 CVE-2026-145112 CVE-2026-146837 CVE-2026-146838 CVE-2026-148716 \
+ "
+ CVE_STATUS_STABLE_BACKPORTS[status] = "cpe-stable-backport: fix available in used git hash"
  
