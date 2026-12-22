@@ -1,62 +1,62 @@
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.62574.1797898956144520043
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.62590.1797898963558730198
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 16:22:36 -0800
+ Mon, 21 Dec 2026 16:22:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=pO2SYs3v;
- spf=pass (domain: smile.fr, ip: 209.85.128.43, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so1754895e9.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:35 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=XISpqv6w;
+ spf=pass (domain: smile.fr, ip: 209.85.128.45, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so2252325e9.2
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797898955; x=1798503755; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797898962; x=1798503762; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=10rsmWbGlANnCymMQG5ucSVPrO3A+aGTmT24x0grVIc=;
-        b=pO2SYs3vEsrkKl8I25RM6Y2krKi5EnzZ6P/m4C6uTzuF10/qGdHCoMQjRAILwifDlA
-         m9dOAXiqK+zOHhiqRP+G7mBLODqujDXdo+ttJViKdfliwcDHnea1smz+fwMyLFrDsmCQ
-         t68I1RPmzxMakHZQN6YxgP3hfazb+VY+2dEh7ggQWH2ZMkRfUwyLi37FDVpf0yr/DCAH
-         PgYZbm22E0zwpzVQpI79mjNxNNHqXrfA4p1sowEosj6uSrIe7s1k7Jej5idByi6cn3Wz
-         1pwLiO3U02ZHQO9AvkScZzH0aIwDM1LmKv+YfIw3Fal8wvoj4wiKSu5hbckpEHvfhEpn
-         0c/w==
+        bh=h45k551MsneJXO/NBlVM2u1Xp3rZKJTe826nUAAZ7zM=;
+        b=XISpqv6wFLmHg+MvijdV/AHsExBBrDY4QZv7zqZgHK+BsXESog+TkEDSDnxfqR7BzJ
+         aI/gzgQwGsh9htssTLDQsX3ae7fqbzFe6l62WAz4aAPR9YnZhOiP2RQsaVWj8CWUY+ic
+         wBMDve9oV358gIzv3EK2Fmppnwontxi01JqDZLfMvpjPg63yPP3aaDAp6KzL/qdyeVmj
+         iN7rZ9DG2nGRe1v8NjJjC5ovMpskCGzbOZnB+2yavcY4spzXGyXv767wcKN9jmD3D/8m
+         ZmmPYBubbbPCIgyFi+t3uiTh+Cfm/kFKzPNTiYTs43tR/C9yw9TMqYtIbJDAkLakzfor
+         FfAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797898955; x=1798503755;
+        d=1e100.net; s=20260707; t=1797898962; x=1798503762;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=10rsmWbGlANnCymMQG5ucSVPrO3A+aGTmT24x0grVIc=;
-        b=XNT8cWdjMx18TES2yK6PH+EBm/LQVAvaxUcV2LK8+Wrro+GRjIML1DIqBd/KJd3sOB
-         EI3cEMeavCGPu3f0kAlXuxMKACt8Qoq/olJlv42tLMHJvKyFsG5D3/VGqcu/G2kpHC0u
-         kQc9mtfdQYu0bNeV3FXrDj9qEaBWkods0A/JJ05bqgPbBU6G+tB3nTuk+vi7e3PIhNfL
-         /Th24WOT6RyUJLdddgMu8PbSQjkgQR4mps3bvi+ATdSuTh6d6+zyoKvQhPQ/aPbRUELz
-         muiSjcHtZX6ZYu+bvv9Q1BpZSM7Yak0aA/eRakqt9XL+UcLHu9D7k4qAQ/OICwvn4wV6
-         7iHQ==
-X-Gm-Message-State: AB4q+uFsPiG2WwSf3PN2VQCL82Dg+UscET8cWKRI2clUppr4fHr4sIEW
-	NMxg4BYf5j5l/mfoQrChoKBVAJGUKxvNzjUpR9IEey9s28RDtZkqubQB6G04PXUSetFx6ktCmiD
-	5hXe4d0U=
-X-Gm-Gg: AZFdTZf3MOgaKOSbmRDzLeITV7AbcG5Khm+KngjGe4EHG41u6n4QWIRGYV5Dl1DsOfT
-	YuPDrQ5+AT9JAW5GGWFjEXOHF/Y5AV+AvW3Vxu2vkUndNOFBdexqx9dqBROE4S5Htvw7mZvCFxE
-	M+xwu2epd7oAJBblCIONcZdz+ec0VdEzheS8pVN/5OUSXUhMpkGf8dWvzrqUwQDnWmuzh2Y09KY
-	dOF00+qI/Zij7nJ/3Gc8/b8eMitzZGJzmBWYfhicKYaG0X7FL6ugYH/+QMgAvJ4auBQATdZUiBX
-	jbwLyz9MST5BNCyK5GTFD59Vas0m8V7FFgt0A27PeKEEvmXnCWck3eFqQqUyWUp3CUZObNVi4gy
-	/gClB2UJCQGvKub8ehRXexie6OwdNH7aCyp/Ks7gUsQabsISS+T5DQlxzCPIzZ9aNVxZkhUhBZt
-	7YTepSS46/ecsZMvmUdKYQUt6K3XcXG/gbX5D5G3TEJtAD1YBzUMB/3ET7pB9DViuYKEGUoCVal
-	Ke1DVTir8fB2R16qYPrIyRw7fsY/hwbbttm03wrRAY3oBiJiUy6paGoRb3apQ/sgZOmXIWvp4Kr
-	yjZmhilXaAGA+M7/qwWpRtN8dd60hSnM3nOLiYY1oKW4VOIc0sBGSC6s0Dc7mNbaKa90Qw+QSBw
-	Az0kZnfdlqIwcXsMPDdkEXShc1xQJ6eMEKYzUjXVyv1lJNXa2Vg==
-X-Received: by 2002:a05:600c:4e91:b0:4bd:a2ff:c0c6 with SMTP id 5b1f17b1804b1-4bdcf8bfc73mr5414245e9.32.1797898954640;
-        Mon, 21 Dec 2026 16:22:34 -0800 (PST)
+        bh=h45k551MsneJXO/NBlVM2u1Xp3rZKJTe826nUAAZ7zM=;
+        b=vy4oSOcmiKWPrHgB6kkWJSBHhafsi0dZkS3yLgxxajI4UAU6P0udKFK6eB2AIJJ5nd
+         l5hI5J0t/PazzG5gO42hXJ4KKsdiM6+ie2yphnrqy/XbJnnrU+nXtWMTw4nQHiTqBEMU
+         LOlc16oEqZr+EmJN6S7PrCi688Zys2lpS/vw5EB6czPuFd2rJUsFmbQnT296CmwddEZD
+         Sv6A6hWrniOt5FDIN7oFqlKrDy+pD9dXLIY4M4X8uRtpsywKJ+h6P0A4a53lfH5ovEZj
+         wZSaopVswL+X3hAjXYrTgi3QbLk6047+HJh1mD0wC776qyIptXtzRyQWPIUT1RAmBUq8
+         foJQ==
+X-Gm-Message-State: AB4q+uHym6iBD0/2DlgmgXi+OpJq+Er9TfNLHPfppXF1cxLU8gDKgqHI
+	ZgWN0iYF82S16mLMZD+qjHdyfOpOuycUF9tZ2e6RWu+3viPOZxOJ/6qME2G5DqP21rjZhsF9Vu1
+	ad3qsyYI=
+X-Gm-Gg: AZFdTZfnM4aGfd5Vfhm013c6mUJ2/PwEa9qVCa2Gky/+nwXOYGvYd7bH+4MSyZql6p/
+	FILFpXZUyRk6JU3PCXjBH6ay8ihbWH+8pU6MqnnBvSmg1OOIZYPnwnT4RH2EHc5fEUQqg+12NrW
+	YLhkWIh2YfWrjVyBN3hRNkfdZxqKCUV0cvgBB9TBWTOVCVRwfbRE2lL9J1pQvIO7ShoBSFD7m8C
+	aJaz0hYLRiREAPQecRdoAIkIfXOGmabT+djlQdfJkfGuE4+xHbDD7YxPVM1b/mAib807kv34cHd
+	6Dh/wLaCLmQxG5TXwKeXtcEPkicwd1nAyfx7ZNFhJ6W+TRXBN1eYXN+HCMF4eh3s+YGvobrVwFf
+	DO1oqxTnTjA5bgIjG86ffzG5bbLSSCtr2Uj3yUlo1zwZreVj2pNBFcIYW627iWpPJ+bUftkqn56
+	Ki8kM8GBFH2ZnEd2DAB5q5No0iEfi/dAb7uJsul3vRY5ajdHg731aumkC3cyVog4RjfV8JsB1zc
+	7LcQ1vRH14IqLeLOq55/SFELiyKfW9lZ/dsHyTpsx7D4WmdToIzTaZAEobHN6nYMhks9qFSZrt4
+	kiJhSeuEH7CbuLQ/OV+CQJ0qPjKIPID5MO9tcYKItV/oY2vg9jcePcnZ5Ry9iYfNHqNqjHuuKEH
+	8RO4uJ2Tulq4UYau6zLZJj1CVeYer1VSVHkJJo8+CQe4peruhGpBY5eO4NJ769KR16rWgnSA=
+X-Received: by 2002:a05:600c:4e54:b0:4bc:319b:358 with SMTP id 5b1f17b1804b1-4bdcf8b9323mr6809565e9.6.1797898962121;
+        Mon, 21 Dec 2026 16:22:42 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.33
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.41
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:22:33 -0800 (PST)
+        Mon, 21 Dec 2026 16:22:41 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 16/34] sqlite3: fix CVE-2026-50813
-Date: Tue, 22 Dec 2026 01:21:48 +0100
-Message-ID: <e5062f7dc33a46ae3d3183506b590111ce86f665.1797898656.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 30/34] busybox: fix Upstream-Status in CVE-2024-58251.patch
+Date: Tue, 22 Dec 2026 01:22:02 +0100
+Message-ID: <494fd3eb6bc1217f3953d5b27ca129f3b5e4dc03.1797898656.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797898656.git.yoann.congal@smile.fr>
 References: <cover.1797898656.git.yoann.congal@smile.fr>
@@ -64,90 +64,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:22:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253521
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253535
 Content-Type: text/plain; charset="utf-8"
 
-From: Jakub Szczudlo (Nokia) <jakub.szczudlo@nokia.com>
+From: Paul Barker <paul@pbarker.dev>
 
-Backport patch to fix CVE-2026-50813.
+The patch was posted to the busybox mailing list by its author as part
+1/2 of a reply to the CVE-2024-58251 thread. The posted attachment
+matches this patch's code exactly.
 
-References:
-  https://nvd.nist.gov/vuln/detail/CVE-2026-50813
-
-Upstream fix:
-  https://github.com/sqlite/sqlite/commit/c597ed79d1bd03f57198d10d1f431adda293cf2e
-
-Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
+AI-Generated: Claude Code (Claude Opus 5.5)
+Signed-off-by: Paul Barker <paul@pbarker.dev>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit 36fbfc98d289dfed7c6abe89037f3d3519d3f584)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../sqlite/sqlite3/CVE-2026-50813.patch       | 48 +++++++++++++++++++
- meta/recipes-support/sqlite/sqlite3_3.53.4.bb |  1 +
- 2 files changed, 49 insertions(+)
- create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch
+ meta/recipes-core/busybox/busybox/CVE-2024-58251.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch
-new file mode 100644
-index 00000000000..ec99bc7dd69
---- /dev/null
-+++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch
-@@ -0,0 +1,48 @@
-+From c597ed79d1bd03f57198d10d1f431adda293cf2e Mon Sep 17 00:00:00 2001
-+From: dan <Dan Kennedy>
-+Date: Thu, 21 May 2026 14:58:36 +0000
-+Subject: [PATCH] Fix a buffer overread in the session module that could occur when
-+ processing a corrupt changeset.
-+
-+FossilOrigin-Name: 869a51ae84dfaaf824c872e4b3024f35eea7fa67bb584759a2d42ebf8404ef6e
-+
-+CVE: CVE-2026-50813
-+Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/c597ed79d1bd03f57198d10d1f431adda293cf2e]
-+
-+Backport Changes:
-+- Regenerated the hunks against the sqlite3.c of the 3.53.4 autoconf
-+  tarball; unlike 3.45.3/3.51.3, 3.53.4 already contains
-+  sessionVarintGetSafe() (added in 3.52.0), so both hunks of the
-+  upstream commit apply.
-+- Omitted ext/session/sessionC.test, manifest and manifest.uuid because
-+  the autoconf tarball does not carry them
-+
-+Signed-off-by: Jakub Szczudlo <jakub.szczudlo@nokia.com>
-+---
-+ sqlite3.c | 6 ++++--
-+ 1 file changed, 4 insertions(+), 2 deletions(-)
-+
-+diff --git a/sqlite3.c b/sqlite3.c
-+index 0644a39..79b517e 100644
-+--- a/sqlite3.c
-++++ b/sqlite3.c
-+@@ -234100,7 +234100,9 @@ static int sessionVarintLen(int iVal){
-+ ** bytes read.
-+ */
-+ static int sessionVarintGet(const u8 *aBuf, int *piVal){
-+-  return getVarint32(aBuf, *piVal);
-++  int ret = getVarint32(aBuf, *piVal);
-++  *piVal = (*piVal & 0x7FFFFFFF);
-++  return ret;
-+ }
-+ 
-+ /*
-+@@ -234115,7 +234117,7 @@ static int sessionVarintGetSafe(const u8 *aBuf, int nBuf, int *piVal){
-+     memcpy(aCopy, aBuf, nBuf);
-+     aRead = aCopy;
-+   }
-+-  return getVarint32(aRead, *piVal);
-++  return sessionVarintGet(aRead, piVal);
-+ }
-+ 
-+ /* Load an unaligned and unsigned 32-bit integer */
-diff --git a/meta/recipes-support/sqlite/sqlite3_3.53.4.bb b/meta/recipes-support/sqlite/sqlite3_3.53.4.bb
-index ea5d690c74b..5df951aaaf4 100644
---- a/meta/recipes-support/sqlite/sqlite3_3.53.4.bb
-+++ b/meta/recipes-support/sqlite/sqlite3_3.53.4.bb
-@@ -34,6 +34,7 @@ SRC_URI += "file://0001-Add-option-to-disable-zlib.patch \
- 	file://CVE-2026-119376.patch \
- 	file://CVE-2026-119371.patch \
- 	file://CVE-2026-119591.patch \
-+	file://CVE-2026-50813.patch \
- "
- SRC_URI[sha256sum] = "0e9483900e92cd5de8fd48d16bf9200145a61f7fd5be542a5ac81d8a9516eb9c"
+diff --git a/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch b/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch
+index 713d345ca83..5d26ef4866d 100644
+--- a/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch
++++ b/meta/recipes-core/busybox/busybox/CVE-2024-58251.patch
+@@ -6,7 +6,7 @@ Bug-Debian: https://bugs.debian.org/1104009
+ Signed-off-by: Valery Ushakov <valery.ushakov@bell-sw.com>
  
+ CVE: CVE-2024-58251
+-Upstream-Status: Pending
++Upstream-Status: Submitted [https://lists.busybox.net/pipermail/busybox/2025-August/091703.html]
+ Signed-off-by: Peter Marko <peter.marko@siemens.com>
+ ---
+  networking/netstat.c | 7 ++++++-
