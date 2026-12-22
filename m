@@ -1,107 +1,126 @@
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.70428.1797926956051470335
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.70479.1797927302557571608
  for <openembedded-core@lists.openembedded.org>;
- Tue, 22 Dec 2026 00:09:16 -0800
+ Tue, 22 Dec 2026 00:15:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=CP2CP06F;
- spf=pass (domain: smile.fr, ip: 209.85.128.41, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so3323785e9.3
-        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:09:15 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=BkYEgndR;
+ spf=pass (domain: smile.fr, ip: 209.85.221.41, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ed488691d9so278883f8f.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:15:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797926954; x=1798531754; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:cc:from:subject:message-id:date
+        d=smile.fr; s=google2; t=1797927301; x=1798532101; darn=lists.openembedded.org;
+        h=in-reply-to:references:cc:from:subject:to:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=sGYwCq2ZjUdF1nYQTE1lp4imw+jhyBZSZbzP+TKfNmE=;
-        b=CP2CP06FLjGrboZqfJfjhro54c1RRfbueijH3tsumNNJViAwnDLs8kpbiCmIaoUlPR
-         2JIYUkzZlsmgmPrbQ/wc5xFZjD0jDID9A9vpxkJrIP6OmzquFb30JLAQOKZ6V86GW6n+
-         ToCwV8d0shrKGR+ZT+ofdrjyzpYEyAgrvwMaPx//JmlzEozTw0batopw5pTPNVij0Xq1
-         k88Kdh6KylzboHyUgAE1pyqLmlmgfQ5x0lW+7CpYl4SRRanRSw0D3nVyccZKc6D54A2q
-         fDsdHHCKfHjpCKSD+mJm/2vmEhTEIi+t13gEE8t8O2vqsz2JXBgw0tr16QXVkftlT6vk
-         FCmA==
+        bh=HnYfJS57cYAii3ujP9A6x1hz6hPlxWBuQ5EYhuB7A5g=;
+        b=BkYEgndR8wjotK/TUYmBOYriJQzcfywhEvdwvxWewJ27IiT1JbKoRlZmqU0oAADxon
+         LwMga3xPheUdDGw8v9eXnCN6DyAfKh9BKCujbmpDMjl3EV+xbKuP6Ot4t0J50GLfeaQZ
+         idj3mDgMR4Hc1DsfHm91KBjRQwOxYvABShmObDAMaA2soQAC/c+zxFCra1MRug2JyVIu
+         ngEC0L9F2CyOQSGvR2ML09tZ8J+2UYxDS5FPJuMJn5aX0F0iSM3jP7RR2RK2SS32SJs3
+         NxKWhhkgaQb2mLf6o9aK8V885G+xc7R4XoXFbckKL2qDpghUZXKGFYbue9iwPOMGfi1z
+         KrNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797926954; x=1798531754;
-        h=in-reply-to:references:to:cc:from:subject:message-id:date
+        d=1e100.net; s=20260707; t=1797927301; x=1798532101;
+        h=in-reply-to:references:cc:from:subject:to:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sGYwCq2ZjUdF1nYQTE1lp4imw+jhyBZSZbzP+TKfNmE=;
-        b=bhurRZYUdct0X7i2I6rWD2cHogk+wJxW/NOqy5+twEJCM7BOvTaGiuMoWJ/f1YEJI1
-         hjalgG1LGBuekdnqWpehNkEL+2tBov3JGtW3fj9YKfU9qDWOTLTCbYFpa7cBVvwWLyFK
-         AH/5Biu04URZ5NeDj7lNu+S0+oc+9+0rhswmniUSd7phRQSSVifZ7M9cDmGSiwx4qECb
-         9kZXP++Yva+GRFP12Wq55gi9VnSINpslPRSZKnJxrO2c8GowEr9CbsBY68Z5wbLqEckW
-         OGmbk9LLrz3ompV+YZLBzhUotCjfvi7sicSN0KwQka6ioWq2OscjSeFX5dTuOYUtW4rf
-         hGNw==
-X-Forwarded-Encrypted: i=1; AL+hErHVXgv5VVilRrKwKaymqWKJSN8kgrxl61Aqu+SJ0OnPyZbGbEVKvBn2FdqB0ZWPyf/WKOFTKui3mtIvYof9blE5hw==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uFuWQG+9Sr4nMYrCfh37sDildw2m94XDthI8CWAK4qfCFrTuUcP
-	UwGsr/XyEQrl3NxcdNq9MUXwTW/oGskKB/CdqyigXsCVZgAMgC9r1inqK2jMQLk9P2Q=
-X-Gm-Gg: AZFdTZcjZXvjkHTjYlol/02bACqzl4nUNZUXPO9XI4Hbxb6GfTcN1mPDXjKzynUp/Q+
-	/d7xC/H+YWEHDMwDRMNybprq596Qq8s1N4npG4cUtmYjny6XugIHAXcXA32tw2xD7Puqpdj3Wz5
-	WNFEZ3L7vmXtojz5v+jnX9wKp2ivaxLA1ejx7QjJgXyx8niJnS0aw1kmAd2j6oia1Rj5EJ69Y1e
-	U25zYqIkNta/S6VOgoXjh3Pr+eYys3gqZoDu6yL1UHGucBvYB4xLRmiRszHqAMrrQGWtBdEXUGF
-	N7zpjblz6/tF5G6mjp4sZoQQVta2AJ3gQXVXwZS9E088fxUld92Moly0gHCC9D8J0ao0QLfKvxs
-	kF44a9l9CFFPbC64apofhGhopG9H/LVqC4fWUzeyp3cWYjYhSQi6a/IP6flX4KtSqGMp0uJrqW6
-	PcE63iVlgHmILFItfDSOGJ8FOsRP1YOhmbLXb4cYlD/5XGi2IFUWK3+vnhaohfK/gv8eFpU5adO
-	ghZEENIfQoy1AkfO8ZvJU7cpgMnXke4/Pv6lfx5M1mEMiwAUZ0Sn7aE8ldSAWVRuQ15RqjA0RY2
-	RgzYJq6y3EhlDn1lKtQhhEQFzKFq+bKyA5dNmPf9zH3+dYwPqebHUo6UkfyyyFw+ru6jiFn+2Xp
-	Boz2qQ2pAK8+xgPLtsEOlzFTVRhnyzSrEFiX66K7hhDHTPYm403C3ual1gaE=
-X-Received: by 2002:a05:600c:474c:b0:4bd:9564:39cc with SMTP id 5b1f17b1804b1-4bdcf8b197emr19767525e9.20.1797926953960;
-        Tue, 22 Dec 2026 00:09:13 -0800 (PST)
+        bh=HnYfJS57cYAii3ujP9A6x1hz6hPlxWBuQ5EYhuB7A5g=;
+        b=S/oZAX0YEHNXjtpkkO7ngW7SSjw2EEdeTb1675zzZs6+eTD3Dw41ANyuapyN8U1j+h
+         a7mhihgrL9tFQVhkd53J8/9H+WbPE8yJSIUHdfVhFyYHl6zqnfHVJXnkYhz7fNDSKbAM
+         1xgfBw4vRMKye/SBU8AOcNkGy/RidbTRIc4XNtl58ruik+umfs3M5rHuQ0lizglK/s5Y
+         TNSi9b139m19QaWoxjrDs/28ByQhxF/rCPpnUygCiffBVxKU0mON29Zt2RiBmmth5rrX
+         HszG+sW/PAU6VDor8ED+qI/371lxJdaVwbYv3nXlemGJkoVwQvj6jGReEhprshqkH0gW
+         jOQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEfr2Frt5fiRxq4AO+Y0g+JtCY96tjWUg26MvIqOnkzRav46qdVKHZebrUMeDKqEFyJ96aa0SimahtobJ+S5TD7wg==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGozd/AcVTA0ylVRFEBdooKaeWBnbzfQdJQE+Knua9c1xDufZcq
+	iGf7nqoWqi8dovXy6T1JrbkXoj2TMM31ylCGXqxDQXWci3jH7qGRm7RxVVxWvPpW0sw=
+X-Gm-Gg: AZFdTZfnWOA1Yk9j13YS9nIz8MpTjFRXlgDe6T+BVnOZBjKExNMbimAbrQzAkRl54RX
+	oiW7yG9cftDnT1GoZeCPmlTdbieBG4uiWEiqLo0MPTbRBtrkDY69H/QP6Ysden4swBkCfA/XJ0G
+	raTRwdMweiOWBiCLj4imcWvRF0o/ouWT5dWt995i7/NbYLW9oqX9zRIZ26A+jLIl8E/trP/fCj0
+	M7fVsZrHeTpe67A3UE1Y7BbEVSK59JI1l+bDtctn1e1eC03Cj6XmG34CtUrIE7ye9XmcKYWOqXT
+	Ba46rlmoI0MLEb2BbAiM6aG9lwzOrOjgjsOkGMIGmEoxo21cvm9aI7IVKrKdq7pzVbrN1wwIkGe
+	/3M68Y6t6nHD8Cwhby+gTcvHHRE+y1FmrkBmhtfv+vhMtickROkECbtDxt7k9hI0bsYSGQ41yCo
+	Xt+Ci/oL/EAhlw500+D9rS6M3jePo+TGSzKZEmU5GO1Zp3Sw0GJ9pyl4OHi8cqjiiaOiG89p3Kv
+	qhYAsdWJ5gnYnsnMgXzVa2URS7/mJhcFNGBOjU0H/NUot797QnMy+3E7g9mOYllJOXqZDN7VCyO
+	FFtIzQTExwc3OeGMog1Ys36RHUsUev9eFktFzzzt/qSacwg5bs3DLBVOuQ5SiyBMqycqtDG2jOh
+	IacWfQ9Lw94X46NbvRfOIXyL6sulqnyCzkM9prg==
+X-Received: by 2002:a05:6000:40de:b0:4ef:c287:d032 with SMTP id ffacd0b85a97d-4effe7bd73cmr2030628f8f.28.1797927300952;
+        Tue, 22 Dec 2026 00:15:00 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm56527065e9.0.2026.12.22.00.09.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm21582273f8f.44.2026.12.22.00.15.00
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 00:09:13 -0800 (PST)
+        Tue, 22 Dec 2026 00:15:00 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 09:09:13 +0100
-Message-Id: <DNR3WVSP31RD.WMR565L9FRHE@smile.fr>
-Subject: Re: [OE-core][wrynose][PATCH v2] bluez5: Fix use-after-free in
- connection_lost
+Date: Tue, 22 Dec 2026 09:15:00 +0100
+Message-Id: <DNR41B7YJDVM.UI0EIOZLCSMD@smile.fr>
+To: "Jinwang Li" <jinwang.li@oss.qualcomm.com>,
+ <openembedded-core@lists.openembedded.org>, <bastien.jauny@smile.fr>
+Subject: Re: [OE-core][blacksail][PATCH] bluez5: backport obexd
+ phonebook-dummy and NewMissedCalls fixes
 From: "Yoann Congal" <yoann.congal@smile.fr>
 Cc: <cheng.jiang@oss.qualcomm.com>, <wei.deng@oss.qualcomm.com>,
  <shuai.zhang@oss.qualcomm.com>, <xiuzhuo.shang@oss.qualcomm.com>
-To: "Jinwang Li" <jinwang.li@oss.qualcomm.com>,
- <openembedded-core@lists.openembedded.org>, <bastien.jauny@smile.fr>
 X-Mailer: aerc 0.20.0
-References: <20261215022823.3537859-1-jinwang.li@oss.qualcomm.com>
- <db460b53-a8dd-49ac-b9e6-f7f640d6aaf4@oss.qualcomm.com>
-In-Reply-To: <db460b53-a8dd-49ac-b9e6-f7f640d6aaf4@oss.qualcomm.com>
+References: <20261215025744.3578898-1-jinwang.li@oss.qualcomm.com>
+ <b2c1a5c3-5c8c-4623-a922-1b49172c78e2@oss.qualcomm.com>
+In-Reply-To: <b2c1a5c3-5c8c-4623-a922-1b49172c78e2@oss.qualcomm.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 08:09:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253552
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 08:15:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253553
 
-On Tue Dec 22, 2026 at 3:24 AM CET, Jinwang Li wrote:
+On Tue Dec 22, 2026 at 3:23 AM CET, Jinwang Li wrote:
 > Hi maintainer,
 >
-> On 12/15/2026 10:28 AM, Jinwang Li wrote:
->> Backport a bug fix for a bluetoothd crash that occurs if the devices
->> disconnect before the discovery response is received.
+> On 12/15/2026 10:57 AM, Jinwang Li wrote:
+>> obexd sends the wrong size for the NewMissedCalls field of the
+>> Bluetooth phone book (PBAP) protocol, and always reports 0 for it in
+>> the dummy backend. This fails the Bluetooth qualification test (PTS)
+>> PBAP/PSE/PBD/BV-05-C. The dummy backend also leaks memory on every
+>> contact it reads.
+>>
+>> Backport the fixes:
+>>
+>> - obexd/pbap: Fix NewMissedCalls parameter size
+>> - obexd/pbap: Report NewMissedCalls for mch
+>> - obexd: Fix FILE* leak in phonebook-dummy
 >>
 >> Signed-off-by: Jinwang Li <jinwang.li@oss.qualcomm.com>
 >
 >
 > just following up to see if there are any updates on this.
 
-Hello,
+It was part of my review series sent 2 hours earlier. I expect it to
+merge tomorrow.
 
-I just sent it for review on blacksail, so this wrynose one should be
-part of the next wrynose review series (planned first week of 2027)
+As a rule of thumb, please wait 2 weeks before pinging a patch. Before
+that, the most likely is that I've not reached it yet during my review
+cycles.
+Also, you can follow patch state on patchwork:
+e.g. https://patchwork.yoctoproject.org/project/oe-core/patch/2026121502574=
+4.3578898-1-jinwang.li@oss.qualcomm.com/
 
 Regards,
 
->
 > thanks,
 >
 > Jinwang
 >
 >> ---
->>   meta/recipes-connectivity/bluez5/bluez5.inc   |  1 +
->>   ...ix-use-after-free-in-connection_lost.patch | 43 +++++++++++++++++++
->>   2 files changed, 44 insertions(+)
->>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-avdtp-=
-Fix-use-after-free-in-connection_lost.patch
+>>   meta/recipes-connectivity/bluez5/bluez5.inc   |   3 +
+>>   ...exd-Fix-FILE-leak-in-phonebook-dummy.patch |  47 ++++++++
+>>   ...ap-Fix-NewMissedCalls-parameter-size.patch | 110 ++++++++++++++++++
+>>   ...d-pbap-Report-NewMissedCalls-for-mch.patch |  74 ++++++++++++
+>>   4 files changed, 234 insertions(+)
+>>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-=
+Fix-FILE-leak-in-phonebook-dummy.patch
+>>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-=
+pbap-Fix-NewMissedCalls-parameter-size.patch
+>>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-=
+pbap-Report-NewMissedCalls-for-mch.patch
 --=20
 Yoann Congal
 Smile ECS
