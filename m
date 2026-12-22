@@ -1,67 +1,67 @@
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.69798.1797921205756975056
+Received: from mail-vk1-f177.google.com (mail-vk1-f177.google.com [209.85.221.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.69814.1797921282158067615
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 22:33:25 -0800
+ Mon, 21 Dec 2026 22:34:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=GIKJHzwL;
- spf=pass (domain: gmail.com, ip: 209.85.222.179, mailfrom: karanmenaria819@gmail.com)
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-94caa6bc4d1so45114985a.1
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 22:33:25 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=IaLh+k37;
+ spf=pass (domain: gmail.com, ip: 209.85.221.177, mailfrom: karanmenaria819@gmail.com)
+Received: by mail-vk1-f177.google.com with SMTP id 71dfb90a1353d-5f1d056da43so264132e0c.2
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 22:34:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797921205; x=1798526005; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797921281; x=1798526081; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
         bh=yNScknmHBNVbUTbKUiKRbSd14n97kAkddc+blSXKnQI=;
-        b=GIKJHzwLjQAob02MFO3luBQDKNKz7I9Q9CSGlQ6WHuwi00IS7MKqCJZQ270hJb6tnQ
-         EN/+Wv0PgP9Lt/uXD8D7Q68nyaQSyTasg6f8Fb3fv5O8sxfUIkSrkUF9PJtbae69zJk8
-         aOFqi41S6g1rcKFLdCsQg4huBIlPYTvwYtN+lFxjxGGu7jWlWmM3298Qvz7rsI1ba7FQ
-         OxXR7aVaLbmHqnPkM+DwxE6h0LSftaKWz9CrgxBZWDTR4gLvd1CjTNtXJjn0kbX9mdX6
-         EghG+OKmklvjVxeMQ23oJB9V+evnoASTdtkXnBewtHOJhKa6rK8ki/orl8fXXlwG3lp0
-         U0sA==
+        b=IaLh+k3782VbnnCgjvypxZjiqfx/3tyNx1hIkXz7VOGNzsep5rvSU9p5u5jqsTu8O5
+         piXOQrgvoANCRbkMzT6G74n5hbT6h2kK4csqHwwY8iu+oE3yYqkXwtpv+mNQK3cR30yx
+         yYhWPxkWvGYbPp4jbRrtqZbV0WmwHAo/Mi5fpEovcDQ4Z0xFzTt36FhJI4e/UXouKDEN
+         m5BNr4spLFVpSQebAd+5UKJv4p5ItNtjkTICCrS9YRQynRPXc6weGsIWJ9W6Gi3oZ/F0
+         KrDrQamkaNQzxRxqk8PTsvmm8D5FdjQdQKDLFeShZWtOkRDG2/oqbh4lVUnH8vO6kKj4
+         EA2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797921205; x=1798526005;
+        d=1e100.net; s=20260707; t=1797921281; x=1798526081;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
         bh=yNScknmHBNVbUTbKUiKRbSd14n97kAkddc+blSXKnQI=;
-        b=xCbIaUUnxDtLcrOqacEve43rZL6X4IBZvibml1+EHkF8UJxYrMetTv04pTfXvfOHn2
-         AsUrJA+wLpY6evZ5PR7gdYesIGeI9FqdivLrZgTOoBPXxmdzg9xM3hQxzLZbyqKgenWf
-         GO0n9HsSy04RH0bP4bOdA7nECJZDAq4+UpJAEdI5cvIUwGgUg8dbwR4aKYuGGFeiyfu4
-         CAL+boTqqDt33w4APB+ADnKYT+OPEyso5QWBu3Pj+SCVSoQ4uorQjZ52b7sJyVjlOanG
-         6Kop20I8kB5CwFiymiPCqhHQLSKbiNfaDB11QccBAGfeuZZd/HbKBU7PAoFMqQ4/q0/d
-         43cg==
-X-Gm-Message-State: AB4q+uGffKJ1tmL3jSng+7hU0t6hNFQVjTliiHliXjbTQvHpZEMpvpMW
-	g/Tc43fggWTLzxzQmS8/MZHxMeE00+z/PJOLiYscg438csWuYEABoz0NJOB0ZTqL
-X-Gm-Gg: AZFdTZdyBFJkJa1MiyoAq6yhiHBFxXMXyrew+GRNS1iNEnVuYWgCus0VTdalcTtnV0m
-	amtN/JuztSyF3tkvn0h8hc0JtOETYro3fRj5coPUgpg/OkY32yykUAjT2xqJ+sib2DxExCV/AVq
-	hO8lvqphYCcDP9CuMD8izFc4PEZDv9YfXJoQN+suFdadUOZw1XOfKo3+YSjbiMS97oJhM+TE7qL
-	nCwUPsg6QZyEosO1Kca3TBwFFC12MyJkga0YCVDkEAkT/QZ4Srwv+gGX08YjDjlZZ+9sjELdU/+
-	mdX88VSvxWawxy3vtaWHknENfJM5lb6EmD//zyAMEQX8FQ+sUOq4TRsIGd/HptePnrrtxIlueUj
-	1pdgAsuCbFBVTQQNOwj+QItB1o3XsWw8zSe7iHup0+jEzkgwiNbsYSEAF5/Cga/ZqbOTx4R46Cs
-	A2hH3t7gM4WYp7ka85aKnPG1GewXT41byw5WP1oHrC+Q2N6c/SveXdxE/rOoGk7n0OCiZhTMkov
-	jkvVoR6M7Mn3xrCO8h0RJrJi84ReiNqsc7nGLGEU0Qln20x+tJBXs88HgJ4iB/TfbVfw3GAV8dN
-	ZTGdZHLXlA2YugmAgTU2TONL0YIioapKDhQ1Yn3qKTkUVlqi86YLQ3u6mG7WdMTH8iLP+ecDXQ0
-	XFBuGskYyG/c=
-X-Received: by 2002:a17:90b:5286:b0:3bb:7487:6387 with SMTP id 98e67ed59e1d1-3bbbaebb5cfmr1023465a91.4.1797920706293;
-        Mon, 21 Dec 2026 22:25:06 -0800 (PST)
+        b=a6KccyX9+aRri0ujAbtNNnVkC+CAg0TPqI9Rf/WV6Sx3uMHAtZnjBX95NrA/uk2bc0
+         Q9lRbCy56k1/ihMk3K9EkimZJAcHECp59yW0LeAsuP4CaQEuI9FAJ8PzOQM6t2mUhvUh
+         fabK7Vw4hxc7Iijx1TwPPz4QHiI31/Z+GEpDFHVcWCcf/dbf9t4iU8Gugcf64Exr4fRa
+         zkrk3W4jKMLl/IINtyq608yOX2A2TQjio0Ocw8ARk/SyvyZTs8UPDkI5jp4oP+WUjkjt
+         DSYoDIR9PRNsu/nGCBHXIGy7Znp8ExlAbjk9Dnqsxv+JQADraUdndrHRmifXznBxppZv
+         1T5Q==
+X-Gm-Message-State: AB4q+uHlkidgFy9NzApsGrq+x5Ugr3AqIiONy4GNTFV9kWmJglT7omPi
+	5TSmTWvqL2B5d29Uy54dPlc5p7ca5QVMH43zfM91SLstuTtLWku86NOXbMvvsTa+
+X-Gm-Gg: AZFdTZfpoZQiv9GAn9cFqLKBzRCNHJx+6nnpMtKIqhv1OgT5/sLEqRhWDn5QkWd9Lz5
+	vidZx5w4pa/L4B0HpTZvm5TeQ36wZJvAOIc8ucWneJtfncW9L4PFaEo1WDqAInA1wYmvjQZ5X2k
+	dOW5vMuN9KAe/nddcjmYrBGyUl2XfJ4EDI0R7caOXgrvAdWVwZPvhavHq4kROO4bKNAUVm+ik9D
+	uu4H/9J/TIETrG4wLSgDaLU1MIAQOTCAhPjFVWpdfc4w8AviK1JP76ykbID/kWgc/w2RAlzs+v6
+	7xwPu/8CpUUUQm0jNJ7OvbGWheqb640JeVrhha/IEl7VrVXt8aMNdoHgdw5IFrgZ8pJnvJ1HZlO
+	mZgQ2kEpQsrwfO8GIR/2ThrGpUY6DQNgJjjInedSXew2xlUqyQ/mdZzbny7+ahYRN0YBkK/cNVy
+	Dp83stS5bOT9Cq8Dwa2exf20SOaVhjdkxCDy6bjTLzZSJ93cO4HS42BbA9a7aZ+gQ/4dv7guV3F
+	2dEp/qeeiIxxSvbRxio8CQuU3C33xzldgFRWneUIUYb7OeQ208J0wAgEGTKpDsmOddxH9CqfFtq
+	ECM16U8W++g80eMRKZ4oXiXoef3f2OKjfXtm++iUY24PB7SqoO0YkhV6BA2kWkAdOL2/4sk7fXL
+	Z+3aXJ3NXdlo=
+X-Received: by 2002:a17:903:41c3:b0:2f7:6f9b:752b with SMTP id d9443c01a7336-2f77239e32bmr9589935ad.61.1797920780856;
+        Mon, 21 Dec 2026 22:26:20 -0800 (PST)
 Return-Path: <karanmenaria819@gmail.com>
 Received: from secure-Virtual-Machine.mshome.net ([117.219.27.107])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm10864612a91.5.2026.12.21.22.25.04
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0115sm61082155ad.9.2026.12.21.22.26.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 22:25:05 -0800 (PST)
+        Mon, 21 Dec 2026 22:26:20 -0800 (PST)
 From: Karan Menaria <karanmenaria819@gmail.com>
 To: openembedded-core@lists.openembedded.org
 Cc: alex.stewart@ni.com,
 	Karan Menaria <karanmenaria819@gmail.com>
 Subject: [PATCH] opkg: backport fixes for a crash and a leak in the file owner update
-Date: Tue, 22 Dec 2026 11:54:51 +0530
-Message-ID: <20261222062451.114598-1-karanmenaria819@gmail.com>
+Date: Tue, 22 Dec 2026 11:56:13 +0530
+Message-ID: <20261222062613.114667-1-karanmenaria819@gmail.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 07:19:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253548
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 07:19:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253549
 Content-Type: text/plain; charset="utf-8"
 
 opkg 0.10.0 has two bugs that are fixed on opkg master but not yet in a
