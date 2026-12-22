@@ -1,95 +1,96 @@
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.62592.1797898964434619807
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.62575.1797898957070779582
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 16:22:44 -0800
+ Mon, 21 Dec 2026 16:22:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=ZOUlcVqt;
- spf=pass (domain: smile.fr, ip: 209.85.128.49, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd81927addso1771065e9.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:44 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=j16k0vn3;
+ spf=pass (domain: smile.fr, ip: 209.85.128.42, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso2530345e9.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797898963; x=1798503763; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797898956; x=1798503756; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=FevC47D5yMT1GCLEhAcNgjDbhiJo/jTLjCc4YexLYP8=;
-        b=ZOUlcVqtUT5ZvPpOXKMgDKruqu4IxR6SiFSXD6DHjbZFlySwxBLF7NMqlziW6qzMWY
-         0p2hsV9U3t0/vLF9WCY7molyTn1liYLE17GkHWGgE6r+S90cdn++fNH2xKkKydjvXiQq
-         JDha44YP1+vfxvVHbbIno+7NSdkbxKIDsRaoSzDE3T257mb6owflVLanW/eBoRpo046U
-         tGZ72zywMXdEighJwNZTVP56g0xZCi3vs79pPsaa7Vox0mc3q/7tqQAD5wlX7pXT/F03
-         Ynv+xb9EOPTE9ncLwqYFd+/6ufTQAKphIT/0W8BX91yUJtL+Sc1ihCz0329JKtowCeC2
-         eV1A==
+        bh=859QDQj1/JPCzSKwB5h+JgBxzDy0kv6BK3PIwW+VP9g=;
+        b=j16k0vn3c/xbyLavEDfVOhLnBC3v16SSSV6rAy50Kdjd4gXP2D6tSPxZYoDA8kILH1
+         /0lAnIHNtoCffDioMxQOncUo5AdQkdn6FXVyxtipMNmvaHRn4vOA8rdnEBwNgh5GfJXF
+         67hdLdXJGWEZWqbVvQbaPhn1mJ/DlS6m9fdTDNg2xGv1iUkNlluHGv2Vs2XU9dcPxwDz
+         730Boepp2lxr2SwUhm5cmKhNeBp7SOb0yfmeVut3NlOVaC3HSL+W2mgGamUmgpNUPNqq
+         vH7jqnDYUkmcNTW1o6OCTJcCQW7VTXH/gPh1Njce1qX1zaM/3qF6R4ydUR/OIpWwMxgi
+         eJBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797898963; x=1798503763;
+        d=1e100.net; s=20260707; t=1797898956; x=1798503756;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=FevC47D5yMT1GCLEhAcNgjDbhiJo/jTLjCc4YexLYP8=;
-        b=hXkyEPPdhI4TmLhhtdzFy1wAZTbKdtkHHnPTA6Tm5+U60LHWlJo5Gfjk4Kixx36x6h
-         bi4D5keVyNbOI8sAsRSArqeRUWUfpmDtwYDmupQK1oqrb36A/KoHcGCzvlukLHQcGDHb
-         qPshEOZQN4QOCvE6k3S7Zv9TUVurZgiYVzCV5O/yObErCROtAKX56AY/2fNjYoz9BuCE
-         iwFouMI4eDAzuwwjnxNNse+CiRwNMOKytkwxz0F4C1XJkPXG6iuW2vikaurBRzurySF0
-         i2nrVivuTDvtwT48NnXOwrbICC7cRNBaT1IoZxMaezHPTKbRXgno9UEv4vEhg6AUK7Xi
-         AJEw==
-X-Gm-Message-State: AB4q+uEEBZ9IwWNdhPBfMywPPN5yvzAOZeDYHCUKnaMsPplwhnmLw3kU
-	X+6mAq6+oQf/XF2F/956LJJU9dnBZ7VpEOiSaq01u9tgD1FIMETZixFPpsXer5l68GHcR3K5nj/
-	U9f2HqjQ=
-X-Gm-Gg: AZFdTZdNhJktHDPpqZsDeIPY8SpGqmIRnXfl9Op/brQjNh1whGAOI4bnAhrhybWvTqJ
-	kVuqR+qA2myrt/brsyPLM06VyTpbbmosyP7/mvAX7x4qBolQkNs8hAxBecVIa/FWBu+e2c5drKC
-	S3fTwDETQAsuKfHQAtLkSBK3V4+9jE3JeR2+tUOglgzJ6wE+g/kAS0bMPOeJFfnPOc2I7STuzRV
-	NTWa00sRwiKpTrHr7ODd+0FUJnGHeirQnw/EAEZLlPxfK5Jftf+3tPRnTQo8GokzFhs8lPWIju7
-	4geGwtj46fjQe5S4TV/w/IhMyExmygKAIABYhuppedmW/2c1oepFpIYdUharHh5WuiX2tzzTW+t
-	we4ZsPCCTujVlB1JJq3YRLqc+1zLegVeHX+Cc/f64/7w5NEL8BUi//PPPwr+YFv+s83qGGEIVmN
-	25TB0kzjEv+PDhoxsyFDJbMkCbWLHT5RxzgRSFb6HbwE+l5nufuWhUFuy33f0FVNX0JBSsEiqDw
-	R3izgloc70doIbFjlog1bInH2y7+1VGJr3eXPNG8F76FR4pRuoMrKUmNsWXx9DQBBjR61xyjKhI
-	yYsRTMPk7TcewvICJDIOAqpjbcz5HdWGfFeV8Pa6H9AbyjHZZcLj3PmbYia6qjeGTpC6qVgvpVt
-	Om6eU8poqmS/8P22+NC0MYnZAVtlfRXwHD6+mlETrEwPgRUzskw==
-X-Received: by 2002:a05:600c:3b8a:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bdcf8e4b06mr5674735e9.32.1797898962990;
-        Mon, 21 Dec 2026 16:22:42 -0800 (PST)
+        bh=859QDQj1/JPCzSKwB5h+JgBxzDy0kv6BK3PIwW+VP9g=;
+        b=H1wwMVsAEd31C/vmy+vF4d6iaMg+QbgwajIcY71Uzcl5T/ChLPQcBDLFh+A1Ft20GP
+         g6CBvMNReAUXUrs36y1+w6jpZBHEO6aDiKxoY//pbd+4u3oWAocO6v/mGLCXch89luwo
+         DAJkfpxQ2q55HMyqKuE4AgQkdkKQsIz6l8NosR3eVFBUGSCwzVCKGaa8Pr4r3tCPBdx0
+         oOrhbrsbsAUqcomvVQSQ4/8nl/pQ0zRzjDkm03vWKpt24+eL7E+mN1o0OvOsF97fxf9z
+         hwuKTBtmq5faJqxOP72x7zx3qbNjxoYHiRkCBKhnW0goIZoLGbw6Ia/+9v5A7X0i9F2h
+         C9sg==
+X-Gm-Message-State: AB4q+uEZHx8KNh+deAVr5Efh87vAzy0cyNd/jQ4VaqdI9HmL4JbqHo1K
+	4xkdAupVrYJN8Qc6yyQC1ikQbc9SlKboeMK0guwwj1nbGaoSjx78YVPeoKJQUx3uqfeEqwOCkK/
+	EOfVzkoo=
+X-Gm-Gg: AZFdTZcmedUj5kDiPa13C2PDsOvIvLJExrf3x80AA6zyq+c2Ed1qQCpk90BmXZmYaVO
+	mkZcxqvGfjV2bQ9EDMLWYe3xI5E9VYS7NFEJgMUw5Ciy7352ud2iZjjw6CPnfqDE0zzTJWBEaYU
+	Wrilx/y6unu+ZvKghm2HidZsiZa/It6Ya7yV9Ry2htkKyMAiOijT5I4iZNUw+25jRuSF/MO7Tk1
+	1LKMW9JOXdb7DwLNGsDti+kie6ahCzGFPTq3WL1MreLsmSom7m4kwJo9/1wLlZpVRFcIKiVgC9U
+	CEs3J/rh+HCMqeM3ZFGTwyT9NdQW2H6T270jFsX9I8YYaT59w6T4noN3jY0aUw+t9I9lKoOb/PU
+	c4l/bIkFZ2rvwI6Z94s+Rzw0tbUDnQTkCbTF5nl0Xg/rk+dNHaid8P7NCRC3GcL3fASQQe5JiJw
+	+SuUAjqQci1bq67K0JFoE9cyQlCI39/9XTdH8800/oLF6UYku2dmeYNwiczdtmoK6yX5dq3Z1jm
+	aF4AcdsmjnOJhmIKgO9qIKVGz2BVXlruulOmqqU5dGsZqUBr1IMBvJ6XVs4fWfYBBZaFGYCJ9Td
+	O3/ghSpVXUWMIbcaSzn+pFDwSxNOR7GpERW8X0uF55fmwU7vUISUq9c21F86rr7DgsAqgymyzIc
+	q8e7EdSSHNkpW7nsitELBAlVM8XtTPs3QR2NELsJ0dkXjsPpmRA==
+X-Received: by 2002:a05:600c:840f:b0:4bd:ca48:ad9c with SMTP id 5b1f17b1804b1-4bdcf85bademr7384955e9.1.1797898955650;
+        Mon, 21 Dec 2026 16:22:35 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.42
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.35
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:22:42 -0800 (PST)
+        Mon, 21 Dec 2026 16:22:35 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 31/34] libssh2: fix commit hash in CVE-2026-66034.patch Upstream-Status
-Date: Tue, 22 Dec 2026 01:22:03 +0100
-Message-ID: <dfaea495a0854cd796c27ab65469f22bf8ba9668.1797898656.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 18/34] cpio: fix CVE tag in CVE-2026-66486.patch
+Date: Tue, 22 Dec 2026 01:21:50 +0100
+Message-ID: <8ff8b48ecfb6b9f377b85d8b557bc2ddeffd935e.1797898656.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797898656.git.yoann.congal@smile.fr>
 References: <cover.1797898656.git.yoann.congal@smile.fr>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:22:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253536
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:22:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253523
 Content-Type: text/plain; charset="utf-8"
 
-From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+From: Paul Barker <paul@pbarker.dev>
 
-Fix typo in commit sha
+Match the CVE tag with the patch filename.
 
-Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+AI-Generated: Claude Code (Claude Opus 5.5)
+Signed-off-by: Paul Barker <paul@pbarker.dev>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 6e1475cdd1c358a820b8f1d61f29df5bda76814f)
+(cherry picked from commit 8f8038be708d92cc51ebd8650139d5f8088a4774)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch | 2 +-
+ meta/recipes-extended/cpio/files/CVE-2026-66486.patch | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch b/meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch
-index 906356baf28..fc218e9296a 100644
---- a/meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch
-+++ b/meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch
-@@ -14,7 +14,7 @@ Backport adaptations:
-   1.11.1. Replace with the equivalent _libssh2_error() call.
+diff --git a/meta/recipes-extended/cpio/files/CVE-2026-66486.patch b/meta/recipes-extended/cpio/files/CVE-2026-66486.patch
+index 93199a337ef..52da9f1a24a 100644
+--- a/meta/recipes-extended/cpio/files/CVE-2026-66486.patch
++++ b/meta/recipes-extended/cpio/files/CVE-2026-66486.patch
+@@ -12,7 +12,7 @@ Subject: [PATCH] Quote file names in error messages and in listings.
+ (process_args): Set default quoting style.
+ * tests/CVE-2019-14866.at: Fix expected output.
  
- CVE: CVE-2026-66034
--Upstream-Status: Backport [https://github.com/libssh2/libssh2/commit/a13bb6c773f0d55ad1628cede57e99804cd898d9]
-+Upstream-Status: Backport [https://github.com/libssh2/libssh2/commit/a13bb6c773f0d55ad1628cede57e99803cd898d9]
- Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+-CVE: CVE-2026-66485
++CVE: CVE-2026-66486
+ Upstream-Status: Backport [https://git.savannah.gnu.org/cgit/cpio.git/commit/?id=2ff9600c9ef32e88759843cdbde74c8db5ae9b30]
+ Signed-off-by: Peter Marko <peter.marko@siemens.com>
  ---
-  src/publickey.c | 7 +++++++
