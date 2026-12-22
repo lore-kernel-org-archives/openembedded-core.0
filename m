@@ -1,62 +1,62 @@
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.63125.1797898956575027796
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.62592.1797898964434619807
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 16:22:36 -0800
+ Mon, 21 Dec 2026 16:22:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=YQJUUPCg;
- spf=pass (domain: smile.fr, ip: 209.85.128.54, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so2110635e9.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:36 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=ZOUlcVqt;
+ spf=pass (domain: smile.fr, ip: 209.85.128.49, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd81927addso1771065e9.2
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797898955; x=1798503755; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1797898963; x=1798503763; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=yRUd54ejB89MTfyQcrzZNI+Dm8ofUYysFwCpoy20J0U=;
-        b=YQJUUPCgYg6AXynPYB32fLhItGn8BrBMntNMtVrfqcCZOWVHbH2XFa0+o4QaeaG6fO
-         4YbTq3ZdxAdILbIuD75vfoztOh9yB5dDUvZI1HAZMSefSI6wQ5pVrKj1c4NmVxH2umDW
-         amYPz6io50Zxn2Z6F52LuCRwDll7zG1SAUB7rhBNXuUzCxHHEVVNpYUpyvdwouV+gvOr
-         uOZl2pklYBzJ21ZFLgq6rl8o3G2tMIS+wua2xWIXm7HSwfOUvB3FMb6T5chi4v0LT4Os
-         zEraf4rSbYpyAksm3iEQXRMq6cuVfrS1Jt5Yl8jBPLJHqE9hyAcNUu3N7OvkH7wbm6oD
-         QVIA==
+        bh=FevC47D5yMT1GCLEhAcNgjDbhiJo/jTLjCc4YexLYP8=;
+        b=ZOUlcVqtUT5ZvPpOXKMgDKruqu4IxR6SiFSXD6DHjbZFlySwxBLF7NMqlziW6qzMWY
+         0p2hsV9U3t0/vLF9WCY7molyTn1liYLE17GkHWGgE6r+S90cdn++fNH2xKkKydjvXiQq
+         JDha44YP1+vfxvVHbbIno+7NSdkbxKIDsRaoSzDE3T257mb6owflVLanW/eBoRpo046U
+         tGZ72zywMXdEighJwNZTVP56g0xZCi3vs79pPsaa7Vox0mc3q/7tqQAD5wlX7pXT/F03
+         Ynv+xb9EOPTE9ncLwqYFd+/6ufTQAKphIT/0W8BX91yUJtL+Sc1ihCz0329JKtowCeC2
+         eV1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797898955; x=1798503755;
+        d=1e100.net; s=20260707; t=1797898963; x=1798503763;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=yRUd54ejB89MTfyQcrzZNI+Dm8ofUYysFwCpoy20J0U=;
-        b=bpZGTaJUPUqzQkzzRsqBGgQEfLlhsgOQQ1HJRPlyNIphQ80q1UmqS+2oPQ0Hk9ospL
-         7P1YtkiHWwuElrNHVQEf6FngHFYYYQvmP5VDhqBa/VBKGfFI1kkaf+eIvCutf5A3CaQw
-         Rp7Tg18RqQdXho9LZD1u0OGV9fypa++guBII3qCj26rheW49wgv2/fwjO4JnyUMC4qdw
-         RUlR5Kj8d64AQm3atBUSKJaoJZiSCsHBSQzjf4cHtf1XcbXoGuH6ynFXQviB8qgvuxOs
-         4sCI56KJVxP7NoiDJsBlROZ4g24u8AImPMfrPgiQhGAcpMhHrkuHcCWAU54NJYIyKHQ7
-         aYTQ==
-X-Gm-Message-State: AB4q+uH0D/U5pM5fgAqkkHtDZP1D5jSax76BFMsEwDtWNmTSsIeLrgdU
-	fo6W8/x8Dceafi10jD640QmyapgPo+tAlZ9JSVdqMobWujbv4cR0HHY5ifqIU/gnvd3GTMAuCaT
-	I3RXhpkQ=
-X-Gm-Gg: AZFdTZfOO7yk+yiI5+KtUuSpwdKlT/iqMOIeHwYH08WpdIiLuBpYyZXASPEYgb4ZC9+
-	PPnmtOn+XBHH/8AWzDAiAK8enX5Hv3EMh6oicsv8bPToS1r1z9gL7hizUNQnqBnZbqN5Y1B/f3E
-	BGCX43MawzvvJrRvNVU2e4UKwWNZblPcIR7ZM2zkg4tUXRpW6BQLDTIDelVApv34aDDznuCBx38
-	gdv7GrP629T+lco7TVqSRwjDfkQWd5b+mOwSBXsLsk//lb5P+lyufT6XM7uzSEsll3rSNbU9QcS
-	J8oXj8v/nBbjhdQv3qVfxYlGqe/AsVloAPUVc6H8w5/6CxHIKVrBfbBZ2kxnFa2g3Qxw9CQhsIu
-	tu1Spt0BJXrRLH6xGXqS5MvyvhlVR83OkrW6UO/HUylgWSWwNnXZ0hMxTu8c09NPAs2TmFwj5cA
-	NIr7jHuO68D69Tz84zcM0t512uiU4pq2YxN7Iq/WGrPwqpzctMMyWVZIJYYAGPuE8Q642x0hhjN
-	/nfOU/FhGQnwQstmFfhwx3gj1mI77vRZ9cW6UGosy4u1FFsEnZD7n+4ZPWj2jSB1opVwI3OHa1q
-	ljhVYTgKAbFQXrn18H8VJQq1XdovXc2nQUaWkD8zWM+qmtyNbjg+w394dJaUgT0wtr1KOMQuwOV
-	+t9OFHHh0uigEFk5spinw/Cy32haGKpQH6Y9DKTYM2trS2Rs+7A==
-X-Received: by 2002:a05:600d:82d1:b0:4bd:bcf1:8f7f with SMTP id 5b1f17b1804b1-4bdcf8d60cbmr6234955e9.19.1797898955209;
-        Mon, 21 Dec 2026 16:22:35 -0800 (PST)
+        bh=FevC47D5yMT1GCLEhAcNgjDbhiJo/jTLjCc4YexLYP8=;
+        b=hXkyEPPdhI4TmLhhtdzFy1wAZTbKdtkHHnPTA6Tm5+U60LHWlJo5Gfjk4Kixx36x6h
+         bi4D5keVyNbOI8sAsRSArqeRUWUfpmDtwYDmupQK1oqrb36A/KoHcGCzvlukLHQcGDHb
+         qPshEOZQN4QOCvE6k3S7Zv9TUVurZgiYVzCV5O/yObErCROtAKX56AY/2fNjYoz9BuCE
+         iwFouMI4eDAzuwwjnxNNse+CiRwNMOKytkwxz0F4C1XJkPXG6iuW2vikaurBRzurySF0
+         i2nrVivuTDvtwT48NnXOwrbICC7cRNBaT1IoZxMaezHPTKbRXgno9UEv4vEhg6AUK7Xi
+         AJEw==
+X-Gm-Message-State: AB4q+uEEBZ9IwWNdhPBfMywPPN5yvzAOZeDYHCUKnaMsPplwhnmLw3kU
+	X+6mAq6+oQf/XF2F/956LJJU9dnBZ7VpEOiSaq01u9tgD1FIMETZixFPpsXer5l68GHcR3K5nj/
+	U9f2HqjQ=
+X-Gm-Gg: AZFdTZdNhJktHDPpqZsDeIPY8SpGqmIRnXfl9Op/brQjNh1whGAOI4bnAhrhybWvTqJ
+	kVuqR+qA2myrt/brsyPLM06VyTpbbmosyP7/mvAX7x4qBolQkNs8hAxBecVIa/FWBu+e2c5drKC
+	S3fTwDETQAsuKfHQAtLkSBK3V4+9jE3JeR2+tUOglgzJ6wE+g/kAS0bMPOeJFfnPOc2I7STuzRV
+	NTWa00sRwiKpTrHr7ODd+0FUJnGHeirQnw/EAEZLlPxfK5Jftf+3tPRnTQo8GokzFhs8lPWIju7
+	4geGwtj46fjQe5S4TV/w/IhMyExmygKAIABYhuppedmW/2c1oepFpIYdUharHh5WuiX2tzzTW+t
+	we4ZsPCCTujVlB1JJq3YRLqc+1zLegVeHX+Cc/f64/7w5NEL8BUi//PPPwr+YFv+s83qGGEIVmN
+	25TB0kzjEv+PDhoxsyFDJbMkCbWLHT5RxzgRSFb6HbwE+l5nufuWhUFuy33f0FVNX0JBSsEiqDw
+	R3izgloc70doIbFjlog1bInH2y7+1VGJr3eXPNG8F76FR4pRuoMrKUmNsWXx9DQBBjR61xyjKhI
+	yYsRTMPk7TcewvICJDIOAqpjbcz5HdWGfFeV8Pa6H9AbyjHZZcLj3PmbYia6qjeGTpC6qVgvpVt
+	Om6eU8poqmS/8P22+NC0MYnZAVtlfRXwHD6+mlETrEwPgRUzskw==
+X-Received: by 2002:a05:600c:3b8a:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bdcf8e4b06mr5674735e9.32.1797898962990;
+        Mon, 21 Dec 2026 16:22:42 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.34
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.42
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:22:34 -0800 (PST)
+        Mon, 21 Dec 2026 16:22:42 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 17/34] binutils: fix fall-through in poison system directories patch
-Date: Tue, 22 Dec 2026 01:21:49 +0100
-Message-ID: <861df829a6f2c5ea739bee20727ea719176d579e.1797898656.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 31/34] libssh2: fix commit hash in CVE-2026-66034.patch Upstream-Status
+Date: Tue, 22 Dec 2026 01:22:03 +0100
+Message-ID: <dfaea495a0854cd796c27ab65469f22bf8ba9668.1797898656.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797898656.git.yoann.congal@smile.fr>
 References: <cover.1797898656.git.yoann.congal@smile.fr>
@@ -64,52 +64,32 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:22:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253522
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253536
 Content-Type: text/plain; charset="utf-8"
 
-From: Paul Barker <paul@pbarker.dev>
+From: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 
-When the patch was refreshed in commit c19fd803220f ("binutils: Upgrade
-to 2.41 release"), the new option cases were inserted before a break
-statement instead of after it, causing the OPTION_PRINT_MAP_LOCALS case
-to fallthrough to the OPTION_NO_POISON_SYSTEM_DIRECTORIES case.
+Fix typo in commit sha
 
-AI-Generated: Claude Code (Claude Opus 5.5)
-Fixes: c19fd803220f ("binutils: Upgrade to 2.41 release")
-Signed-off-by: Paul Barker <paul@pbarker.dev>
+Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit a4de99c910baf0103b508a10ec86c3892e497194)
+(cherry picked from commit 6e1475cdd1c358a820b8f1d61f29df5bda76814f)
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- ...n-for-uses-of-system-directories-when-cross-linki.patch | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta/recipes-devtools/binutils/binutils/0006-warn-for-uses-of-system-directories-when-cross-linki.patch b/meta/recipes-devtools/binutils/binutils/0006-warn-for-uses-of-system-directories-when-cross-linki.patch
-index 356d153eb52..35bbbe2e28f 100644
---- a/meta/recipes-devtools/binutils/binutils/0006-warn-for-uses-of-system-directories-when-cross-linki.patch
-+++ b/meta/recipes-devtools/binutils/binutils/0006-warn-for-uses-of-system-directories-when-cross-linki.patch
-@@ -271,10 +271,10 @@ index 158abb6dd8f..7ac3c0d9340 100644
-  };
-  
-  #define OPTION_COUNT ARRAY_SIZE (ld_options)
--@@ -1838,6 +1846,13 @@ parse_args (unsigned argc, char **argv)
-- 
-+@@ -1839,6 +1847,14 @@ parse_args (unsigned argc, char **argv)
-  	case OPTION_PRINT_MAP_LOCALS:
-  	  config.print_map_locals = true;
-+ 	  break;
- +
- +	case OPTION_NO_POISON_SYSTEM_DIRECTORIES:
- +	  command_line.poison_system_directories = false;
-@@ -282,8 +282,9 @@ index 158abb6dd8f..7ac3c0d9340 100644
- +
- +	case OPTION_ERROR_POISON_SYSTEM_DIRECTORIES:
- +	  command_line.error_poison_system_directories = true;
-- 	  break;
-++	  break;
-  
-  	case OPTION_DEPENDENCY_FILE:
-+ 	  config.dependency_file = optarg;
- --
- 2.49.0
+diff --git a/meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch b/meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch
+index 906356baf28..fc218e9296a 100644
+--- a/meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch
++++ b/meta/recipes-support/libssh2/libssh2/CVE-2026-66034.patch
+@@ -14,7 +14,7 @@ Backport adaptations:
+   1.11.1. Replace with the equivalent _libssh2_error() call.
+ 
+ CVE: CVE-2026-66034
+-Upstream-Status: Backport [https://github.com/libssh2/libssh2/commit/a13bb6c773f0d55ad1628cede57e99804cd898d9]
++Upstream-Status: Backport [https://github.com/libssh2/libssh2/commit/a13bb6c773f0d55ad1628cede57e99803cd898d9]
+ Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+ ---
+  src/publickey.c | 7 +++++++
