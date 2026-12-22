@@ -1,117 +1,171 @@
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.76544.1797953022803176783
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.77220.1797953289496616791
  for <openembedded-core@lists.openembedded.org>;
- Tue, 22 Dec 2026 07:23:43 -0800
+ Tue, 22 Dec 2026 07:28:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=faZ4XDPE;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.44, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so7867795e9.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 07:23:42 -0800 (PST)
+ dkim=pass header.i=@baylibre.com header.s=google header.b=PbbE1W3m;
+ spf=pass (domain: baylibre.com, ip: 209.85.128.45, mailfrom: jstephan@baylibre.com)
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so4907485e9.2
+        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 07:28:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797953021; x=1798557821; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+qZURYM5aXrgaAaC0UT2FaHDk5TwNzYFBo5fnKNSsr8=;
-        b=faZ4XDPEa1JNjvnjslWdpE4DT6v8Re303cDIuJA9zzpjsx8fBGNcAV8+Co0xqsGRJM
-         PKU6ntx0ynyE+Jxw3TfzL7LuYr5G8nMy3AlbNrgQtHXc/kbpKsLNk5MQ4NKocBCalKOp
-         ZO4MV96SHUMcmju6YhgrlwF5U3uQ3iN/vJQAQ=
+        d=baylibre.com; s=google; t=1797953288; x=1798558088; darn=lists.openembedded.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n3ZRiiReWFyMI0lDi6Bdh1JFy+0DgtKuktLyQ9Ccbkw=;
+        b=PbbE1W3mLRA4eL1cwncFSdKafzmfUE+96UzYAHRw/Cxux9FVHGKsRmd2VXhOjCBMXz
+         qikL97H8by040gMTi5v91zSdl8RbcXVrzWfSSVBHbcH4OjtHZiaQSzHIw0SNzR8KIkkr
+         ZUSJupjjvxa+3EUlWkD4YseepfMXG9tsg2fA4hvBG7uT3sRB8dYJtM6HVJ7EMdERwr7R
+         zvzlq7pOG/c0xbNog8zKToLdKC0YU//wMQbxNcLOkwwU0Aqjvwfif69faerR86nCjFce
+         Yf32MwvI06mhq3DYybqwW9tTOEPwV/e7fKIdv52ps0I+Tr8zEQfZPiRwcqYR5E7a8MWE
+         y6nA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953021; x=1798557821;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+qZURYM5aXrgaAaC0UT2FaHDk5TwNzYFBo5fnKNSsr8=;
-        b=XJnVK/DnJBm7XgAHUG9fNpi4cTcDnKrd+47+WnLDZbrGIL8riZhX7CHKeG24Q+hA4h
-         SulqIkvrGgQCqxONygHynwDyUj9twXi9NpaFSyeTAmW1FqkkuYRBj1K/HyxWQSEg29ZK
-         cGDlYULEB34oID4eHvGdREYdXX25uGNeKQDVKGhWbZfn8MgzkRENmzR1B0qTnm0/uBe8
-         Hi4HQCOODC1tggaCE6lLtE5q3b4GG6jwp1n9oMVCTl5reIyrwDL3inbFRp3pa7T4nx3J
-         iaXmBfQU5VabvERxeZF3pZ0LLXpfHyFPN3e/ET36Agms8VD0IqRf03c8IK/62ioZyidQ
-         +TkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTq5mtL4KFt+9x7H1VDd5ZbmZg/DBVBtt0P7bVikKh9JT07HoAIfmIbNL7DE6DsBjSLpaLUmvfuvn2XwxM76dkYA==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uFSbVnCIm6Iu5AABhg5i8k+U/VET6+BouZ3d9JltVCeMem0zroc
-	O6KW5WXZQvBfVBZtCGqY7PsTWUjIz3ppS93HrNzY8P5Kh7xzyowUE4l5+pmQ0AUCHOk=
-X-Gm-Gg: AZFdTZdMqXvWejmVrtEqCdJgesqudEmM4IgU9ceoPjfDJPiVopfw8tWYg1DbRygg9ie
-	87JucPhMDStsk0kBQ7gVsdVXmbMqO+6+wW1OzHJNgNprJgVqmENZ5E7XF63mL3jkO5fIfvbfSM0
-	7cdiID+LepCB7K3UEpRxA78hN8vA6fO1dDk16a9nEidz+EN+4bp01e7uNVRuY2PbRnAQEsJL5+U
-	1ncwmK4vkwy9WhHYqzHGKL6HefDfMl56E6kd1AHk2tJM7Lrn2hAU6ehQ7+DXmk8ZdM9IUzbj3BF
-	NNUrFwvkMeue8lVmGgqRMrgCd6qxPDXsJpUisCnTVibOR6vAlmClNw8aP87AedbqzNdVs9DOFj9
-	8y8jLPEIEE8Mgp/mrGQVabiQuKANqMkki4LhrYKqjGUVu5MCOo1ezlHezqpjwiwoblf+PG1xcOw
-	OLDAsjkaj6u8fsl+NLw4y+Nt/6svRx2KJ77jyIvtObhAxyERh5xYHZoyef3h7NRlhNYsjMsj6U2
-	Kzm4RPqoa7c6pcBHUAeqe8mA+fLiU7FuWKZqqReupSZr9aNvVHNktkaYGtazthTFtpIWxDK0Dgg
-	79WmDdx3TGiFENqzPLIUXu/c4B1dp3GsT3x/s3a0kjndDLDqd9MFvUUdNvzBoQQmU4J+N/tlUuc
-	LsU0EuAONzf0EgmyaMsqXhVPGoOIxZHGQdZ+ijho=
-X-Received: by 2002:a05:600c:c107:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdcf85bd45mr40423785e9.1.1797953021060;
-        Tue, 22 Dec 2026 07:23:41 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:5cab:2b3d:778d:ce18? ([2001:8b0:aba:5f3c:5cab:2b3d:778d:ce18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm102300315e9.1.2026.12.22.07.23.40
+        d=1e100.net; s=20260707; t=1797953288; x=1798558088;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=n3ZRiiReWFyMI0lDi6Bdh1JFy+0DgtKuktLyQ9Ccbkw=;
+        b=lei3ym6gSLaH8iAsl/yObBfmcM7FPqbRZnds5fFIqpHeTkyAxHWFCf+das7tJ+7RKA
+         FB9c2CcOot6Sx1kEChmw6HfrQbdAppq8NNMD4j5Or1BiaZwzv4p71GfNwqtE7aBZOTS0
+         81hg4pSlEGkFy2t3H0la/s9xTUxUh+1K7d8GBYhAJuVSysQs5I48hzKEe2pkKgOWBykX
+         RA0hhpaiAWNQgu1E+KsWYszAu8UZXyYsLATClYMsq0798JNJ1Ze5kqKoX1kE2Z6MlGTc
+         tgER7dNx/u/9p0oBTkDBFs822SBkymW9ICJz8AhRpGcWx0gwtcqb73Kb/sqGmjby/orW
+         uxVA==
+X-Gm-Message-State: AB4q+uFea9j6lnKnygyRXCZlWWI20+1+xtoA88Wr7KXpgM4rggP53RHZ
+	okNQP3kqhWTPmirvCfk4bxDTiDJOHLXATrWo+LLPQpryijD5oGOnaLZ19I3i48OBryo64LlX2uN
+	JPT4C0Uc=
+X-Gm-Gg: AZFdTZf/+OtNeAvhMWA9WCjcsbAAYcwGSW1Z/Rn8kKHvLwGQX0XUURaIUhw5CEwzJKL
+	8wJSUaAKmah5y8ZkyfAB28FzmpBQ8TsGENHpSfFyUJgwAq83Uq9KlMwkCgXXupn2c9rwLuzZWEr
+	aXPaHXKD6ROIjERVzSDNDHIjUx/HAVVdBzKOXEgwjS/BGK5eJVUO9SE52mcgybXcWLeLGUJxodQ
+	BLo1aFivTgqon7F4S2fk0DUJbrDUiOlM7fmz+It4jMQq5HfCY1g/0ENk/75c7TFYcbYAQXO5hTU
+	PDDHJ+0bly+IdzoItVfy7F1L0nNrpLZON0jzqTVfea3GuGCzoDvNdAbPMa07l1EQqb7hfB895vu
+	kQlWA74j02cARUgoxjcxA8MFJ/kHF4Yp6+msmk1AF595BZqv9vbIf9wCtBR6lN5OIrv0Jij7H8k
+	eVIe0XmGOqyPXcK5YhZamT/jhXjXykD6lIWHcfw9Axrw7z2RKtPWxVLjMveRnKyK8sLbSqxYj9p
+	IbRt/PSg3suweyrhXsjRX/oRnOf83sIiqkRu4OnVRgoDCxCnhL9yGAB0FYzj3rrP6EjSCVQ4iww
+	aV/AWsyCii/5ohvyHAsrFd6y0ndq7gyi7zCNfU9E9dBY/dKceLOhm5vnvhznijraMWKl1lMOLNO
+	XQ0U36yUPfNO+aJWF13XmaBjJxL70HuJzbaPs3dQgbBIq0zSCZb91kGH6f09nW8RoTPPJetgnVR
+	dDSr8fpAiAY4qvE+urh4g/92hnVaCyH4c=
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id 5b1f17b1804b1-4bdcf8d6febmr48808695e9.24.1797953288023;
+        Tue, 22 Dec 2026 07:28:08 -0800 (PST)
+Return-Path: <jstephan@baylibre.com>
+Received: from [192.168.1.100] (2a02-8434-7c41-c701-f269-609e-a542-3b36.rev.sfr.net. [2a02:8434:7c41:c701:f269:609e:a542:3b36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm52709235e9.10.2026.12.22.07.28.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:23:40 -0800 (PST)
-Message-ID: <b92668fa46bb5f7d4b39857972904a58c381ba14.camel@linuxfoundation.org>
-Subject: Re: [OE-core] [PATCH v2 3/3] llvm-project-source.inc: Record
- ORIG_TARGET_VENDOR
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: michalwsieron@gmail.com, openembedded-core@lists.openembedded.org
-Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Date: Tue, 22 Dec 2026 15:23:39 +0000
-In-Reply-To: <20261216-allarch-case-v2-3-3f66fbbf79d9@nokia.com>
-References: <20261216-allarch-case-v2-0-3f66fbbf79d9@nokia.com>
-	 <20261216-allarch-case-v2-3-3f66fbbf79d9@nokia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
+        Tue, 22 Dec 2026 07:28:07 -0800 (PST)
+From: Julien Stephan <jstephan@baylibre.com>
+Date: Tue, 22 Dec 2026 16:27:34 +0100
+Subject: [PATCH] image.bbclass: keep XZ_THREADS/ZSTD_THREADS out of
+ do_image_* signatures
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-keep-xz_thread-and-zstd_thread-out-of-do_image-signatures-v1-1-a98b4da094c0@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zXNQQrCMBCF4auUWTvQRrDFq4iUsZm0o5iUTCKlp
+ Xc3Ki6/xXv/BspRWOFcbRD5JSrBFzSHCoaJ/MgothhMbU6NMQYfzDMua5+myGSRvMVVk/075IT
+ BoQ29PKmsVUZPKUdWZGNdN7Tdkdoayv8c2cnybV+uP2u+3XlInyDs+xuqKf9GnQAAAA==
+X-Change-ID: 20261222-keep-xz_thread-and-zstd_thread-out-of-do_image-signatures-e2df8c783a70
+To: openembedded-core@lists.openembedded.org
+Cc: Julien Stephan <jstephan@baylibre.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797953323; l=4454;
+ i=jstephan@baylibre.com; h=from:subject:message-id;
+ bh=mJGUMHFXwZeVFOIHp32G5xrXQ0sy6Eb7yG+TGA/1fOs=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgphAWFBQbyQxHwqbCvwEwIl9NQxnNa
+ Ewt+3w/AUXP10QAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QMRg1H//4V1QglZSTTBRstlKye/i43oJWaK1Jk9pIokSs9MZ7QM9ZcsovPMOpmM27oPLDaLaxNy
+ PGO/C8vyPnA4=
+X-Developer-Key: i=jstephan@baylibre.com; a=openssh;
+ fpr=SHA256:PPc8djUi3lnQXuiRHH4CZ/icbEYOsksrEsOV7pDEmZg
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 15:23:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253566
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 15:28:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253567
 
-On Wed, 2026-12-16 at 09:42 +0100, Michal Sieron via openembedded-core wrot=
-e:
-> After clearing TARGET_VENDOR in oe.utils.make_arch_independent,
-> multiconfig libcxx build started failing.
->=20
-> Turns out llvm-project-source (an allarch recipe) wasn't generating
-> enough vendor/triple cases in do_preconfigure, because of the cleared
-> TARGET_VENDOR.
->=20
-> Recording ORIG_TARGET_VENDOR, preserves CLANG_EXTRA_OE_VENDORS content,
-> which fixes the build.
-> ---
-> =C2=A0meta/recipes-devtools/clang/llvm-project-source.inc | 4 +++-
-> =C2=A01 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/meta/recipes-devtools/clang/llvm-project-source.inc b/meta/r=
-ecipes-devtools/clang/llvm-project-source.inc
-> index 370fbc493d..a922956478 100644
-> --- a/meta/recipes-devtools/clang/llvm-project-source.inc
-> +++ b/meta/recipes-devtools/clang/llvm-project-source.inc
-> @@ -21,9 +21,11 @@ PACKAGE_ARCH =3D "all"
-> =C2=A0
-> =C2=A0B =3D "${WORKDIR}/build"
-> =C2=A0
-> +# record original vendor before it gets cleared by oe.utils.make_arch_in=
-dependent()
-> +ORIG_TARGET_VENDOR :=3D "${TARGET_VENDOR}"
-> =C2=A0# space separated list of additional distro vendor values we want t=
-o support e.g.
-> =C2=A0# "yoe webos" or "-yoe -webos" '-' is optional
-> -CLANG_EXTRA_OE_VENDORS ?=3D "${TARGET_VENDOR} ${SDK_VENDOR}"
-> +CLANG_EXTRA_OE_VENDORS ?=3D "${ORIG_TARGET_VENDOR} ${SDK_VENDOR}"
-> =C2=A0# Extra OE DISTRO that want to support as build host. space separat=
-ed list of additional distro.
-> =C2=A0# ":" separated the ID in "/etc/os-release" and the triple for find=
-ing gcc on this OE DISTRO.
-> =C2=A0# eg: "poky:poky wrlinux:wrs"
+do_image_<type> inlines CONVERSION_CMD:<ctype> after expanding it, so the
+host CPU count from XZ_THREADS/ZSTD_THREADS is written into the task body
+and their [vardepvalue] is bypassed. An image built on a host with N CPUs
+is then rebuilt on a host with M CPUs, even with a shared sstate cache.
 
-The trouble is you can't zero it as in the previous patch *and* use the
-value in an allarch recipe like here. We can do one, or the other but
-not both :/
+The thread count does not change the compressed output (zstd and xz in
+multi-threaded mode, which at_least=2 guarantees, see
+XZ_THREADS/ZSTD_THREADS in conf/bitbake.conf), unlike the compression
+level, so it is safe to remove it from the signature:
 
-I don't doubt the issue and having a test case helps a lot, we need to
-work out a different solution though...
+  $ cd build/tmp/deploy/images/${MACHINE}
+  $ zstd -d -c ${IMAGE}-${MACHINE}-rootfs.ext4.zst >  rootfs.ext4
+  $ zstd -c --threads=2 -3 rootfs.ext4 | sha256sum
+  e2359338ac8527cced0738bd4684e14951bcf681fea4a47f746e9d7e1c04795a  -
+  $ zstd -c --threads=4 -3 rootfs.ext4 | sha256sum
+  e2359338ac8527cced0738bd4684e14951bcf681fea4a47f746e9d7e1c04795a  -
+  $ zstd -c --threads=8 -3 rootfs.ext4 | sha256sum
+  e2359338ac8527cced0738bd4684e14951bcf681fea4a47f746e9d7e1c04795a  -
+  $ zstd -c --threads=2 -9 rootfs.ext4 | sha256sum
+  689930bcc519b285da4594a978194007bcc1bab364d4e9032a4b691556bcf606  -
 
-Cheers,
+The same applies to xz.
 
-Richard
+The patch then remove XZ_THREADS and ZSTD_THREADS only and not
+ZSTD_DEFAULTS/XZ_DEFAULTS, to keep the compression level in the
+signature. Same mechanism is already used for DATETIME and
+IMAGE_VERSION_SUFFIX.
+
+Reproduced with:
+bitbake -S none core-image-minimal under "taskset -c 0-1", then under
+"taskset -c 0-3", then
+
+$ bitbake-diffsigs -t core-image-minimal do_image_ext4
+  basehash changed from 90fa6ab9... to de337494...
+  Variable do_image_ext4 value changed:
+  -     zstd -f -k -c --threads=2 -3 ...ext4 > ...ext4.zst
+  +     zstd -f -k -c --threads=4 -3 ...ext4 > ...ext4.zst
+
+Tested with the following:
+Before the patch:
+$ bitbake-getvar -q -r core-image-minimal --value -u do_image_ext4
+        oe_mkext234fs ext4 -i 4096
+        cd ${TMPDIR}/work/qemuriscv64-poky-linux/core-image-minimal/1.0/deploy-core-image-minimal-image-complete
+        zstd -f -k -c --threads=8 -3 core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4 > core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4.zst
+        rm core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4
+
+With the patch:
+$ bitbake-getvar -q -r core-image-minimal --value -u do_image_ext4
+        oe_mkext234fs ext4 -i 4096
+        cd ${TMPDIR}/work/qemuriscv64-poky-linux/core-image-minimal/1.0/deploy-core-image-minimal-image-complete
+        zstd -f -k -c --threads=${ZSTD_THREADS} -3 core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4 > core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4.zst
+        rm core-image-minimal-qemuriscv64.rootfs${IMAGE_VERSION_SUFFIX}.ext4
+
+Signed-off-by: Julien Stephan <jstephan@baylibre.com>
+---
+ meta/classes-recipe/image.bbclass | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/meta/classes-recipe/image.bbclass b/meta/classes-recipe/image.bbclass
+index 36706ab5b2..4ce852ced3 100644
+--- a/meta/classes-recipe/image.bbclass
++++ b/meta/classes-recipe/image.bbclass
+@@ -459,12 +459,17 @@ python () {
+         # This means the task's hash can be stable rather than having hardcoded
+         # date/time values. It will get expanded at execution time.
+         # Similarly TMPDIR since otherwise we see QA stamp comparision problems
++        # Similarly XZ_THREADS and ZSTD_THREADS: they depend on the number of CPUs
++        # of the build host but do not change the compressed output, so keep them
++        # out of the task hash (see their [vardepvalue] in bitbake.conf)
+         # Expand PV else it can trigger get_srcrev which can fail due to these variables being unset
+         localdata.setVar('PV', d.getVar('PV'))
+         localdata.delVar('DATETIME')
+         localdata.delVar('DATE')
+         localdata.delVar('TMPDIR')
+         localdata.delVar('IMAGE_VERSION_SUFFIX')
++        localdata.delVar('XZ_THREADS')
++        localdata.delVar('ZSTD_THREADS')
+         vardepsexclude = (d.getVarFlag('IMAGE_CMD:' + realt, 'vardepsexclude') or '').split()
+         for dep in vardepsexclude:
+             localdata.delVar(dep)
+
+---
+base-commit: def7a72e6c33688619f567049194f6808b5849c8
+change-id: 20261222-keep-xz_thread-and-zstd_thread-out-of-do_image-signatures-e2df8c783a70
+
+Best regards,
+--  
+Julien Stephan <jstephan@baylibre.com>
+
