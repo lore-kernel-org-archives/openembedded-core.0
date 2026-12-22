@@ -1,62 +1,63 @@
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.62579.1797898960322116159
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.62593.1797898964972287327
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 16:22:40 -0800
+ Mon, 21 Dec 2026 16:22:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=mr1JUJRy;
- spf=pass (domain: smile.fr, ip: 209.85.128.47, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so1643965e9.3
-        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:40 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=bo+gVFQe;
+ spf=pass (domain: smile.fr, ip: 209.85.221.42, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efa36da9ccso113375f8f.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 21 Dec 2026 16:22:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797898959; x=1798503759; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DFoBPHE/lyNZIJ5+7wjTtpLibIKwqEOYGFFh7xsY+KQ=;
-        b=mr1JUJRygPmC71zimzAIeysNZii8eFSlyElkpnSwHQnQfgJeCEqY31Mv58fC7IBTsL
-         Hr736WE4oPx6R/72ArAqa3qQ/RRydxHdrbi1+wkz6HBrKInF0L2TZprJb0mmzNG+HPdM
-         UDWPVxaGn5Y2DGVPJrxCjA8am6nF+cXzBdNyn4ighIW0j0Cm3esgz65djcjQS0cNlzYd
-         rFhmA9C0WTknZOdI9X8Wi5aJbs98CuksMv3iTBNbs/y4+3q/g3OvXooCevF/BDTS3xFg
-         jF/dOx8k2e7+eZCZzEO1kpwFsl5XRZGWDTR+GhjBgQImtjp1WZ1BKPyVXlei01alTRIy
-         SU5w==
+        d=smile.fr; s=google2; t=1797898963; x=1798503763; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V/JNT1q3PnB52YfYTMzm/7daeiFPBTk2Z8o/KjZMH+c=;
+        b=bo+gVFQeu8h1kyNbZ1URGLlZOicuZvYEQ1nDQvMnrZvCcm+194C+3Yvou6nQXe7gf3
+         fMLWzQWwO1pcDVlC58yeLmMgUazVPXV7exDRs/OuUsA5rb1OqWyZrpQhSNrtCsnPq7b6
+         GkXfH81cXjSsL4KCdDU4ZlbWYXuLJ3ZJFqQRLCydpVwWkJU3EEBMMOAPjlsdXLrIFcK3
+         mepsZa5y5XZTq9QB+Q3S5NnQ2D0WdLAs5B+uwEYcThF5WkHAVixdHoX9FqUNByRIgvw2
+         48G1e36OxXsLBrFxZjClxLLnaBqEW0fgmoQXWRH8Pe5etemPCiYG/AqRGzsLITT3AWrz
+         9UYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797898959; x=1798503759;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=DFoBPHE/lyNZIJ5+7wjTtpLibIKwqEOYGFFh7xsY+KQ=;
-        b=zQCLH6561IK8ku2tSUz/SoLARAaSWJ9N/XVilTsLoyu3BkPV6SDtOOvd0ozgbXbwk7
-         wkIRhBUP7I1cfUpUP0mICbkUVgEBmvc/4IwzCICjiTCzDCzLu1hqco4cGuPWNd2kPyoF
-         FSrtOXAvMruBvaSfMATjltYE2yutYADQlL2LX5/JFEl7WTv1tM392YotaPQjZYO7vLXM
-         0CdpFdGL+IOrDb0OZaxLtLuoWzJRwZi5aHmldfZ8zhY1dRVjxsYCdR9wViaeGkHBRmEe
-         Wa5YonUm4ZNfQk8wGuiwkkbqbZ5POiNTZiBtweNpaW8Wa0E56U/NSQD8LcPAtwasLAoK
-         aBYQ==
-X-Gm-Message-State: AB4q+uE0YoC3FwVkHJK6vsUzDTnAj1TRC59JspeiEKj/f3nDNdn6IEB2
-	EO4Aom0TurDuyhn69JJttAPGpJwQz1xmNckDzBKYvuQ2zZ5ENZpzAIsV9ahOPJ7jFY5aEqnfkYa
-	Y+S82ND0=
-X-Gm-Gg: AZFdTZczgQsNhCP/pfNxvHquSLg+SuyuQ2F8Gs4XLBK+fDXWrj6eUDjRi8c0GQmZiTJ
-	H3ywFE/Ep58A/YyBRNGJAw66LJdiMaoq+Bi9nWMfYnJV05/8RWrB8AO87ByRqaOmtqC4W+sq4/G
-	jhMMG44mUg/mfL0DHoQ3+UJnoUZf2Jh2s3/poH8n16MXJv2/8wrbXM8FrCckEIgEAYj56H1mMtJ
-	XbK2WF6EPhy3VhVEYRKdk2hNC5t6kIwmy9COkNh4jCCcmPpu/VYW0lW6A58v+pnMu5aWigUYHVE
-	5Ue57AhkE6fdHsXcQpSafZ0Hjx21sDSKFXhtyPGN92wY27bha0IFpsaqbAZ3mVf8wvju+GaqU60
-	ohIRBezGEjwGSTEv3rmhRWxpc0j6vwXjgi2z1smwv80vfNJmmziR2TWEP95EoTeeHpZVZttC5JL
-	NIIi3BC2QrsXigUCRJMgL2pzTSco5nTt7ChngevPHalJijCo5BjFwjBfVhP4XPafqkUA2Vs3+xU
-	qWuqcA15n79HKPjOmKgqiDMWoR2rxj2mo0P5AkAQoWtdkx2GHwDMQN9FkDo2qfO4WUsR1ShlYDy
-	wpNIZR06BHx/e4wG+qwRwnZY8MaMw8XjpgJOOYIVQ53HFZjESQqwTCsWLl/MSD6lz/VBLpbKvZG
-	frTIj644ErSwLJ5Mwa+rkh8P9ODaOamDjbsoECXGfOVZOJQvUdaKUaJGelcmN5O51OlzsGpA=
-X-Received: by 2002:a05:600d:8492:b0:4bd:cccd:44f with SMTP id 5b1f17b1804b1-4bdcf8b8a7amr4180595e9.28.1797898958140;
-        Mon, 21 Dec 2026 16:22:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797898963; x=1798503763;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V/JNT1q3PnB52YfYTMzm/7daeiFPBTk2Z8o/KjZMH+c=;
+        b=xbTcc5Ne9+SiBQyLJiRYps1bVeHlxTvp8DWT0/slkeLmGeklCqAuvQEhHNOGs5zgsz
+         W7ojoIrynkG/BMqxdmaibu9iedKflFPFqnWjW/QzPPRroDIRRwS1ZbB+a5kNlWz/1Esb
+         vHf8+iuMU4Hhb4uahLlQQZA3n9gMQ1+ifdTlanh7KMLPxq3Xpn71/51lJL3GPIXWaIba
+         Qx8ajB1kPBA9b3FmOht0LPZcyS1bliCiqpTjF2mgJbggcAhU76Bcmi4fXq1sjRG/U4u2
+         B7edC3cdjBQBtaKIzOZi0ErmFR/h56g1mmBt/aBxkJNKbp85qkKi7zPGd8l5C5qnTP3d
+         d4Rw==
+X-Gm-Message-State: AB4q+uGAeMCqKHXfgCljXd3I4jAHiB6ozuL91q94SIusIt24y2W9A/Rh
+	QbVY4FWTg1tD0iKW843/MssZznD6HltGiyani7zqoahQq1tCyYq5LX438h59A5uFM5YSkxpuVKA
+	PsbJ3VNE=
+X-Gm-Gg: AZFdTZfxfQOHM9bhboeNGauY6Q3sdkCqJi3u0Bam8lEB3zWYVaElcjLtpuJYnYOol83
+	G9VZVoG0fcqn8EEUs7qUYz6qvqY9t06rLT/wqDFu67OwdPeopD69kQcMOLw71XemBy4iFVAgdAK
+	XGJNVT28DLEaJzvw5CLPO0+CNLCG3Bp7+WXudwzHJjHlOD3y1jXyieS4plccNj1vz4wXZ3oqi3r
+	n5fYwXsbhYyXaT4STeLfMpIAX+kqsEbQ/9wToKy0pNjCgMBL1sseCWI/CdvHX1zXsFj+LqfBfvx
+	2GVR66FICF5M8/LhEnoPkOi4m8A9qVArvQBAyQv8xnY789AU4Nccoi1AAUKuadyiiO4KaBm0i4I
+	IMs//NgG6j3nzbhPX9ltZQ+YhngzN9Vlkk7t5j2TWFaDWfXQj5P9cz0DJ8oWkNq6sKcrIjU4joH
+	c40fbeY4QPG/OjCHDBxTQX04/bW2dD6h9S5KBHwZkcE4THRc9PSJHDJrqab5JmVnqEnPI5XZHcZ
+	on8bL2txbJQFEQDez8k6+MVJp05/sOkUJf9uQEGD9kgBuEgi4Clb0SXq8PvCAwz9zD1c5dO7i0i
+	dymPwpVxULBuSj59t03sHrbc4XB47xA18v0u7tBYEsoWOEX7PR7ura2Hu4qOKVu8nHOFzuFR+QI
+	RKB9PWTdwc6yqQeKp2h8N2uVEEMv77/tfM3gBj8buvYMePHQ5iw==
+X-Received: by 2002:a05:600c:6016:b0:4bc:39a6:e418 with SMTP id 5b1f17b1804b1-4bdcf8b9317mr4508205e9.28.1797898963521;
+        Mon, 21 Dec 2026 16:22:43 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm196721285e9.3.2026.12.21.16.22.43
         for <openembedded-core@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 16:22:37 -0800 (PST)
+        Mon, 21 Dec 2026 16:22:43 -0800 (PST)
 From: Yoann Congal <yoann.congal@smile.fr>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][blacksail 23/34] libsndfile1: split cve-2022-33065.patch into one patch per commit
-Date: Tue, 22 Dec 2026 01:21:55 +0100
-Message-ID: <239e8c47cbeb72078893a196e35f3d0b7aa4d523.1797898656.git.yoann.congal@smile.fr>
+Subject: [OE-core][blacksail 32/34] dropbear: fix CVE-2026-146431
+Date: Tue, 22 Dec 2026 01:22:04 +0100
+Message-ID: <0fd94b20f981def9b6b5515795a2d13abcc4e03a.1797898656.git.yoann.congal@smile.fr>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <cover.1797898656.git.yoann.congal@smile.fr>
 References: <cover.1797898656.git.yoann.congal@smile.fr>
@@ -64,1620 +65,243 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:22:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253528
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253537
 Content-Type: text/plain; charset="utf-8"
 
-From: Paul Barker <paul@pbarker.dev>
+From: Yoann Congal <yoann.congal@smile.fr>
 
-The cve-2022-33065.patch file combined nine upstream commits and had a
-single incorrect Upstream-Status tag. Split it into one file per commit,
-numbered in series order, each with a proper Upstream-Status tag.
+Backport the two upstream commits referenced by NVD[0] and Debian[1]
+to fix CVE-2026-146431 in dropbear:
+- libtomcrypt: Avoid timing leakage in ltc_ecc_mulmod_timing
+  (libtomcrypt is vendored in dropbear sources)
+- ecdsa: Apply randomisation to ecdsa signing
 
-No code change; concatenating the new patch files gives the same content
-as the old patch file, apart from the Upstream-Status lines.
+Note: the "system-libtom" PACKAGECONFIG uses a system libtomcrypt from
+meta-oe (instead of the vendored one), but that has yet to be fixed for
+CVE-2026-146431.
 
-AI-Generated: Claude Code (Claude Opus 5.5)
-Signed-off-by: Paul Barker <paul@pbarker.dev>
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 8751d65f365007ea2edad5227c446083613b8d67)
+[0]: https://nvd.nist.gov/vuln/detail/CVE-2026-146431
+[1]: https://security-tracker.debian.org/tracker/CVE-2026-146431
+
 Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 ---
- .../libsndfile1/CVE-2022-33065-01.patch       |  42 +
- .../libsndfile1/CVE-2022-33065-02.patch       |  55 ++
- .../libsndfile1/CVE-2022-33065-03.patch       |  31 +
- .../libsndfile1/CVE-2022-33065-04.patch       |  57 ++
- .../libsndfile1/CVE-2022-33065-05.patch       |  36 +
- .../libsndfile1/CVE-2022-33065-06.patch       |  79 ++
- .../libsndfile1/CVE-2022-33065-07.patch       |  45 ++
- .../libsndfile1/CVE-2022-33065-08.patch       | 178 +++++
- .../libsndfile1/CVE-2022-33065-09.patch       | 232 ++++++
- .../libsndfile1/cve-2022-33065.patch          | 739 ------------------
- .../libsndfile/libsndfile1_1.2.2.bb           |  10 +-
- 11 files changed, 764 insertions(+), 740 deletions(-)
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-01.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-02.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-03.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-04.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-05.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-06.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-07.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-08.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-09.patch
- delete mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/cve-2022-33065.patch
+ .../dropbear/dropbear/CVE-2026-146431-1.patch |  66 ++++++++++
+ .../dropbear/dropbear/CVE-2026-146431-2.patch | 122 ++++++++++++++++++
+ .../recipes-core/dropbear/dropbear_2026.94.bb |   2 +
+ 3 files changed, 190 insertions(+)
+ create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch
+ create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch
 
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-01.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-01.patch
+diff --git a/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch b/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch
 new file mode 100644
-index 00000000000..0273caf5a8f
+index 00000000000..a038c452766
 --- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-01.patch
-@@ -0,0 +1,42 @@
-+From c7ce5b0ebeeb58934825077d1324960aa0747718 Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Tue, 10 Oct 2023 16:10:34 -0400
-+Subject: [PATCH] mat4/mat5: fix int overflow in dataend calculation
++++ b/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch
+@@ -0,0 +1,66 @@
++From 851c0bd19f2bf57c9983c1a0b2a7da9939cbdb87 Mon Sep 17 00:00:00 2001
++From: Matt Johnston <matt@ucc.asn.au>
++Date: Sun, 6 Dec 2026 22:04:06 +0800
++Subject: [PATCH] libtomcrypt: Avoid timing leakage in ltc_ecc_mulmod_timing
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
 +
-+The clang sanitizer warns of a possible signed integer overflow when
-+calculating the `dataend` value in `mat4_read_header()`.
++When upper digits in the scalar are all zero, the digit was skipped.
++That leads to a significant timing difference.
 +
-+```
-+src/mat4.c:323:41: runtime error: signed integer overflow: 205 * -100663296 cannot be represented in type 'int'
-+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:41 in
-+src/mat4.c:323:48: runtime error: signed integer overflow: 838860800 * 4 cannot be represented in type 'int'
-+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:48 in
-+```
++Instead use the modulus size, which will apply fake operations for
++those upper bits.
 +
-+Cast the offending `rows` and `cols` ints to `sf_count_t` (the type of
-+`dataend` before performing the calculation, to avoid the issue.
++Reported by Lukas Gerlach
 +
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/789
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
++Dropbear's exposure:
++Tracked as CVE-2026-146431
 +
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/0754562e13d2e63a248a1c82f90b30bc0ffe307c]
++The ecc generation function ecc_make_key_ex() is not constant time. The
++difference is around 200us on a modern desktop CPU, enough to be
++observable over the internet. This exposes some bits of the
++per-signature ephemeral key. With repeated signatures this difference
++can expose the long term ECDSA key [1].
 +
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
++ecc_make_key_ex calling ltc_ecc_mulmod_timing.c ltc_ecc_mulmod() skips
++calculation for upper limbs that are all zero. That results in the
++timing difference. For different curves, the rough number of signatures
++expected to extract the private key under ideal timing measurement:
++
++  Curve   Arch    Top bits (b)  Min (B/b)  Practical   Expected handshakes
++  P-256   64-bit  16            16         ~20-30      ~1.3M-2.0M
++  P-256   32-bit   4            64         ~80-100     ~1300-2000
++  P-384   64-bit  24            16         ~20-25      ~335M-420M
++  P-384   32-bit  20            20         ~25-30      ~26M-31M
++  P-521   64-bit  41            13         ~15-20      ~3e13
++  P-521   32-bit  17            31         ~38-45      ~5M-6M
++(values thanks to Lukas)
++
++Calculating those values:
++- On 64-bit systems (60-bit limbs), a P-256 nonce uses 5 limbs. When the
++  top 16 (=256-60*4) bits are zero a limb is skipped. That happens in 1
++  out of 65,536 signatures. A lattice attack needs roughly 20–30 short nonces.
++
++[1] https://www.nccgroup.com/media/ggzhaovd/_rohnp-return-of-the-hidden-number-problem.pdf
++
++Upstream-Status: Backport [https://github.com/mkj/dropbear/commit/851c0bd19f2bf57c9983c1a0b2a7da9939cbdb87]
++CVE: CVE-2026-146431
++Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
 +---
-+ src/mat4.c | 2 +-
++ libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c | 2 +-
 + 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/src/mat4.c b/src/mat4.c
-+index 0b1b414b..575683ba 100644
-+--- a/src/mat4.c
-++++ b/src/mat4.c
-+@@ -320,7 +320,7 @@ mat4_read_header (SF_PRIVATE *psf)
-+ 				psf->filelength - psf->dataoffset, psf->sf.channels * psf->sf.frames * psf->bytewidth) ;
++diff --git a/libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c b/libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c
++index ab26ede2..5399a1dc 100644
++--- a/libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c
+++++ b/libtomcrypt/src/pk/ecc/ltc_ecc_mulmod_timing.c
++@@ -95,7 +95,7 @@ int ltc_ecc_mulmod(void *k, ecc_point *G, ecc_point *R, void *modulus, int map)
++    mode   = 0;
++    bitcnt = 1;
++    buf    = 0;
++-   digidx = mp_get_digit_count(k) - 1;
+++   digidx = mp_get_digit_count(modulus) - 1;
++ 
++    /* perform ops */
++    for (;;) {
+diff --git a/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch b/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch
+new file mode 100644
+index 00000000000..c8c257b67fe
+--- /dev/null
++++ b/meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch
+@@ -0,0 +1,122 @@
++From 0a33465c653e7829c390c3d650925649b500b45b Mon Sep 17 00:00:00 2001
++From: Matt Johnston <matt@ucc.asn.au>
++Date: Sun, 6 Dec 2026 21:04:02 +0800
++Subject: [PATCH] ecdsa: Apply randomisation to ecdsa signing
++
++Operations in buf_put_ecdsa_sign() are not constant time. Applying
++randomisation when computing the signature avoids leaking information
++that could expose the long term private key.
++
++Note that the previous commit's fix to ecc_make_key_ex() is much more
++significant in terms of timing variation. Users of system libtomcrypt
++must update their system library separately.
++
++Reported by Lukas Gerlach
++
++Upstream-Status: Backport [https://github.com/mkj/dropbear/commit/0a33465c653e7829c390c3d650925649b500b45b]
++CVE: CVE-2026-146431
++Signed-off-by: Yoann Congal <yoann.congal@smile.fr>
++---
++ src/ecdsa.c | 43 +++++++++++++++++++++++++++++++------------
++ 1 file changed, 31 insertions(+), 12 deletions(-)
++
++diff --git a/src/ecdsa.c b/src/ecdsa.c
++index 8e27ae9b..11c90fec 100644
++--- a/src/ecdsa.c
+++++ b/src/ecdsa.c
++@@ -4,6 +4,8 @@
++ #include "ecc.h"
++ #include "ecdsa.h"
++ #include "signkey.h"
+++#include "dbrandom.h"
+++#include "bignum.h"
++ 
++ #if DROPBEAR_ECDSA
++ 
++@@ -166,14 +168,14 @@ void buf_put_ecdsa_sign(buffer *buf, const ecc_key *key, const buffer *data_buf)
++ 	struct dropbear_ecc_curve *curve = NULL;
++ 	hash_state hs;
++ 	unsigned char hash[64];
++-	void *e = NULL, *p = NULL, *s = NULL, *r;
+++	void *e = NULL, *p = NULL, *s = NULL, *r = NULL, *b = NULL, *d = NULL;
++ 	char key_ident[30];
++ 	buffer *sigbuf = NULL;
++ 
++ 	TRACE(("buf_put_ecdsa_sign"))
++ 	curve = curve_for_dp(key->dp);
++ 
++-	if (ltc_init_multi(&r, &s, &p, &e, NULL) != CRYPT_OK) { 
+++	if (ltc_init_multi(&r, &s, &p, &e, &b, &d, NULL) != CRYPT_OK) {
++ 		goto out;
++ 	}
++ 
++@@ -191,9 +193,12 @@ void buf_put_ecdsa_sign(buffer *buf, const ecc_key *key, const buffer *data_buf)
++ 
++ 	for (;;) {
++ 		ecc_key R_key; /* ephemeral key */
+++		/* Beware that at present ecc_make_key_ex() can have significant timing leakage
+++		 * with zeroed top bits. An extra random factor is applied to mitigate this. */
++ 		if (ecc_make_key_ex(NULL, dropbear_ltc_prng, &R_key, key->dp) != CRYPT_OK) {
++ 			goto out;
 + 		}
-+ 	else if ((psf->filelength - psf->dataoffset) > psf->sf.channels * psf->sf.frames * psf->bytewidth)
-+-		psf->dataend = psf->dataoffset + rows * cols * psf->bytewidth ;
-++		psf->dataend = psf->dataoffset + (sf_count_t) rows * (sf_count_t) cols * psf->bytewidth ;
-+ 
-+ 	psf->datalength = psf->filelength - psf->dataoffset - psf->dataend ;
-+ 
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-02.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-02.patch
-new file mode 100644
-index 00000000000..5785103624c
---- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-02.patch
-@@ -0,0 +1,55 @@
-+From 842303f984b2081481e74cb84a9a24ecbe3dec1a Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Wed, 11 Oct 2023 16:36:02 -0400
-+Subject: [PATCH] au: avoid int overflow while calculating data_end
-+
-+At several points in au_read_header(), we calculate the functional end
-+of the data segment by adding the (int)au_fmt.dataoffset and the
-+(int)au_fmt.datasize. This can overflow the implicit int_32 return value
-+and cause undefined behavior.
-+
-+Instead, precalculate the value and assign it to a 64-bit
-+(sf_count_t)data_end variable.
-+
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
-+
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/a5afea2e24080ddf5c7b8e26c29cdbd94ae8226b]
-+
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-+---
-+ src/au.c | 10 ++++++----
-+ 1 file changed, 6 insertions(+), 4 deletions(-)
-+
-+diff --git a/src/au.c b/src/au.c
-+index 62bd691d..f68f2587 100644
-+--- a/src/au.c
-++++ b/src/au.c
-+@@ -291,6 +291,7 @@ static int
-+ au_read_header (SF_PRIVATE *psf)
-+ {	AU_FMT	au_fmt ;
-+ 	int		marker, dword ;
-++	sf_count_t data_end ;
-+ 
-+ 	memset (&au_fmt, 0, sizeof (au_fmt)) ;
-+ 	psf_binheader_readf (psf, "pm", 0, &marker) ;
-+@@ -317,14 +318,15 @@ au_read_header (SF_PRIVATE *psf)
-+ 		return SFE_AU_EMBED_BAD_LEN ;
-+ 		} ;
-+ 
-++	data_end = (sf_count_t) au_fmt.dataoffset + (sf_count_t) au_fmt.datasize ;
-+ 	if (psf->fileoffset > 0)
-+-	{	psf->filelength = au_fmt.dataoffset + au_fmt.datasize ;
-++	{	psf->filelength = data_end ;
-+ 		psf_log_printf (psf, "  Data Size   : %d\n", au_fmt.datasize) ;
+++		/* r = x mod p */
++ 		if (ltc_mp.mpdiv(R_key.pubkey.x, p, NULL, r) != CRYPT_OK) {
++ 			goto out;
 + 		}
-+-	else if (au_fmt.datasize == -1 || au_fmt.dataoffset + au_fmt.datasize == psf->filelength)
-++	else if (au_fmt.datasize == -1 || data_end == psf->filelength)
-+ 		psf_log_printf (psf, "  Data Size   : %d\n", au_fmt.datasize) ;
-+-	else if (au_fmt.dataoffset + au_fmt.datasize < psf->filelength)
-+-	{	psf->filelength = au_fmt.dataoffset + au_fmt.datasize ;
-++	else if (data_end < psf->filelength)
-++	{	psf->filelength = data_end ;
-+ 		psf_log_printf (psf, "  Data Size   : %d\n", au_fmt.datasize) ;
++@@ -202,23 +207,35 @@ void buf_put_ecdsa_sign(buffer *buf, const ecc_key *key, const buffer *data_buf)
++ 			ecc_free(&R_key);
++ 			continue;
 + 		}
-+ 	else
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-03.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-03.patch
-new file mode 100644
-index 00000000000..671fc7f3aca
---- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-03.patch
-@@ -0,0 +1,31 @@
-+From 0754d3380a54e3fbdde0f684b88955c80c79f58f Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Wed, 11 Oct 2023 16:46:29 -0400
-+Subject: [PATCH] avr: fix int overflow in avr_read_header()
-+
-+Pre-cast hdr.frames to sf_count_t, to provide the calculation with
-+enough numeric space to avoid an int-overflow.
-+
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
-+
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/2f8eece78cc8b4dce6c95b3045867f0936714db8]
-+
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-+---
-+ src/avr.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/avr.c b/src/avr.c
-+index 6c78ff69..1bc1ffc9 100644
-+--- a/src/avr.c
-++++ b/src/avr.c
-+@@ -162,7 +162,7 @@ avr_read_header (SF_PRIVATE *psf)
-+ 	psf->endian = SF_ENDIAN_BIG ;
-+ 
-+  	psf->dataoffset = AVR_HDR_SIZE ;
-+-	psf->datalength = hdr.frames * (hdr.rez / 8) ;
-++	psf->datalength = (sf_count_t) hdr.frames * (hdr.rez / 8) ;
-+ 
-+ 	if (psf->fileoffset > 0)
-+ 		psf->filelength = AVR_HDR_SIZE + psf->datalength ;
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-04.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-04.patch
-new file mode 100644
-index 00000000000..7fe0232d60e
---- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-04.patch
-@@ -0,0 +1,57 @@
-+From 6ac31a68a614e2bba4a05b54e5558d6270c98376 Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Wed, 11 Oct 2023 16:54:21 -0400
-+Subject: [PATCH] sds: fix int overflow warning in sample calculations
-+
-+The sds_*byte_read() functions compose their uint_32 sample buffers by
-+shifting 7bit samples into a 32bit wide buffer, and adding them
-+together. Because the 7bit samples are stored in 32bit ints, code
-+fuzzers become concerned that the addition operation can overflow and
-+cause undefined behavior.
-+
-+Instead, bitwise-OR the bytes together - which should accomplish the
-+same arithmetic operation, without risking an int-overflow.
-+
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
-+
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/2e9f71dd5d5c85b5bd4a0573d1fa05b5b89b33a7]
-+
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-+
-+Do the same for the 3byte and 4byte read functions.
-+---
-+ src/sds.c | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
-+
-+diff --git a/src/sds.c b/src/sds.c
-+index 6bc76171..2a0f164c 100644
-+--- a/src/sds.c
-++++ b/src/sds.c
-+@@ -454,7 +454,7 @@ sds_2byte_read (SF_PRIVATE *psf, SDS_PRIVATE *psds)
-+ 
-+ 	ucptr = psds->read_data + 5 ;
-+ 	for (k = 0 ; k < 120 ; k += 2)
-+-	{	sample = arith_shift_left (ucptr [k], 25) + arith_shift_left (ucptr [k + 1], 18) ;
-++	{	sample = arith_shift_left (ucptr [k], 25) | arith_shift_left (ucptr [k + 1], 18) ;
-+ 		psds->read_samples [k / 2] = (int) (sample - 0x80000000) ;
-+ 		} ;
-+ 
-+@@ -498,7 +498,7 @@ sds_3byte_read (SF_PRIVATE *psf, SDS_PRIVATE *psds)
-+ 
-+ 	ucptr = psds->read_data + 5 ;
-+ 	for (k = 0 ; k < 120 ; k += 3)
-+-	{	sample = (((uint32_t) ucptr [k]) << 25) + (ucptr [k + 1] << 18) + (ucptr [k + 2] << 11) ;
-++	{	sample = (((uint32_t) ucptr [k]) << 25) | (ucptr [k + 1] << 18) | (ucptr [k + 2] << 11) ;
-+ 		psds->read_samples [k / 3] = (int) (sample - 0x80000000) ;
-+ 		} ;
-+ 
-+@@ -542,7 +542,7 @@ sds_4byte_read (SF_PRIVATE *psf, SDS_PRIVATE *psds)
-+ 
-+ 	ucptr = psds->read_data + 5 ;
-+ 	for (k = 0 ; k < 120 ; k += 4)
-+-	{	sample = (((uint32_t) ucptr [k]) << 25) + (ucptr [k + 1] << 18) + (ucptr [k + 2] << 11) + (ucptr [k + 3] << 4) ;
-++	{	sample = (((uint32_t) ucptr [k]) << 25) | (ucptr [k + 1] << 18) | (ucptr [k + 2] << 11) | (ucptr [k + 3] << 4) ;
-+ 		psds->read_samples [k / 4] = (int) (sample - 0x80000000) ;
-+ 		} ;
-+ 
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-05.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-05.patch
-new file mode 100644
-index 00000000000..f275f50b953
---- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-05.patch
-@@ -0,0 +1,36 @@
-+From 96428e1dd4998f1cd47df24f8fe9b0da35d7b947 Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Wed, 11 Oct 2023 17:26:51 -0400
-+Subject: [PATCH] aiff: fix int overflow when counting header elements
-+
-+aiff_read_basc_chunk() tries to count the AIFF header size by keeping
-+track of the bytes returned by psf_binheader_readf(). Though improbable,
-+it is technically possible for these added bytes to exceed the int-sized
-+`count` accumulator.
-+
-+Use a 64-bit sf_count_t type for `count`, to ensure that it always has
-+enough numeric space.
-+
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
-+
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/187451dbd3c044f9a76b6c1d950d458de0103180]
-+
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-+---
-+ src/aiff.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/aiff.c b/src/aiff.c
-+index a2bda8f4..6b244302 100644
-+--- a/src/aiff.c
-++++ b/src/aiff.c
-+@@ -1702,7 +1702,7 @@ static int
-+ aiff_read_basc_chunk (SF_PRIVATE * psf, int datasize)
-+ {	const char * type_str ;
-+ 	basc_CHUNK bc ;
-+-	int count ;
-++	sf_count_t count ;
-+ 
-+ 	count = psf_binheader_readf (psf, "E442", &bc.version, &bc.numBeats, &bc.rootNote) ;
-+ 	count += psf_binheader_readf (psf, "E222", &bc.scaleType, &bc.sigNumerator, &bc.sigDenominator) ;
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-06.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-06.patch
-new file mode 100644
-index 00000000000..bc3d0987400
---- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-06.patch
-@@ -0,0 +1,79 @@
-+From b352c350d35bf978e4d3a32e5d9df1f2284445f4 Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Wed, 11 Oct 2023 17:43:02 -0400
-+Subject: [PATCH] ircam: fix int overflow in ircam_read_header()
-+
-+When reading the IRCAM header, it is possible for the calculated
-+blockwidth to exceed the bounds of a signed int32.
-+
-+Use a 64bit sf_count_t to store the blockwidth.
-+
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
-+
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/5d5319300587e3d4a146332a2f48674ceb8a0257]
-+
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-+---
-+ src/common.h |  2 +-
-+ src/ircam.c  | 10 +++++-----
-+ 2 files changed, 6 insertions(+), 6 deletions(-)
-+
-+diff --git a/src/common.h b/src/common.h
-+index d92eabde..5369cb67 100644
-+--- a/src/common.h
-++++ b/src/common.h
-+@@ -439,7 +439,7 @@ typedef struct sf_private_tag
-+ 	sf_count_t		datalength ;	/* Length in bytes of the audio data. */
-+ 	sf_count_t		dataend ;		/* Offset to file tailer. */
-+ 
-+-	int				blockwidth ;	/* Size in bytes of one set of interleaved samples. */
-++	sf_count_t		blockwidth ;	/* Size in bytes of one set of interleaved samples. */
-+ 	int				bytewidth ;		/* Size in bytes of one sample (one channel). */
-+ 
-+ 	void			*dither ;
-+diff --git a/src/ircam.c b/src/ircam.c
-+index 8e7cdba8..3d73ba44 100644
-+--- a/src/ircam.c
-++++ b/src/ircam.c
-+@@ -171,35 +171,35 @@ ircam_read_header	(SF_PRIVATE *psf)
-+ 	switch (encoding)
-+ 	{	case IRCAM_PCM_16 :
-+ 				psf->bytewidth = 2 ;
-+-				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
-++				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-+ 
-+ 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_PCM_16 ;
-+ 				break ;
-+ 
-+ 		case IRCAM_PCM_32 :
-+ 				psf->bytewidth = 4 ;
-+-				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
-++				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-+ 
-+ 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_PCM_32 ;
-+ 				break ;
-+ 
-+ 		case IRCAM_FLOAT :
-+ 				psf->bytewidth = 4 ;
-+-				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
-++				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-+ 
-+ 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_FLOAT ;
-+ 				break ;
-+ 
-+ 		case IRCAM_ALAW :
-+ 				psf->bytewidth = 1 ;
-+-				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
-++				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-+ 
-+ 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_ALAW ;
-+ 				break ;
-+ 
-+ 		case IRCAM_ULAW :
-+ 				psf->bytewidth = 1 ;
-+-				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
-++				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-+ 
-+ 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_ULAW ;
-+ 				break ;
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-07.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-07.patch
-new file mode 100644
-index 00000000000..4f9c53bc5ff
---- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-07.patch
-@@ -0,0 +1,45 @@
-+From 3bcd291e57867f88f558fa6f80990e84311df78c Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Wed, 11 Oct 2023 16:12:22 -0400
-+Subject: [PATCH] mat4/mat5: fix int overflow when calculating blockwidth
-+
-+Pre-cast the components of the blockwidth calculation to sf_count_t to
-+avoid overflowing integers during calculation.
-+
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
-+
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/39f2a4ffe5ab77d1cadc2057c2db046a9a3d5d65]
-+
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-+---
-+ src/mat4.c | 2 +-
-+ src/mat5.c | 2 +-
-+ 2 files changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/src/mat4.c b/src/mat4.c
-+index 575683ba..9f046f0c 100644
-+--- a/src/mat4.c
-++++ b/src/mat4.c
-+@@ -104,7 +104,7 @@ mat4_open	(SF_PRIVATE *psf)
-+ 
-+ 	psf->container_close = mat4_close ;
-+ 
-+-	psf->blockwidth = psf->bytewidth * psf->sf.channels ;
-++	psf->blockwidth = (sf_count_t) psf->bytewidth * psf->sf.channels ;
-+ 
-+ 	switch (subformat)
-+ 	{	case SF_FORMAT_PCM_16 :
-+diff --git a/src/mat5.c b/src/mat5.c
-+index da5a6eca..20f0ea64 100644
-+--- a/src/mat5.c
-++++ b/src/mat5.c
-+@@ -114,7 +114,7 @@ mat5_open	(SF_PRIVATE *psf)
-+ 
-+ 	psf->container_close = mat5_close ;
-+ 
-+-	psf->blockwidth = psf->bytewidth * psf->sf.channels ;
-++	psf->blockwidth = (sf_count_t) psf->bytewidth * psf->sf.channels ;
-+ 
-+ 	switch (subformat)
-+ 	{	case SF_FORMAT_PCM_U8 :
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-08.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-08.patch
-new file mode 100644
-index 00000000000..428c347691a
---- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-08.patch
-@@ -0,0 +1,178 @@
-+From c177e292d47ef73b1d3c1bb391320299a0ed2ff9 Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Mon, 16 Oct 2023 12:37:47 -0400
-+Subject: [PATCH] common: fix int overflow in psf_binheader_readf()
-+
-+The psf_binheader_readf() function attempts to count and return the
-+number of bytes traversed in the header. During this accumulation, it is
-+possible to overflow the int-sized byte_count variable.
-+
-+Avoid this overflow by checking that the accumulated bytes do not exceed
-+INT_MAX and throwing an error if they do. This implies that files with
-+multi-gigabyte headers threaten to produce this error, but I imagine
-+those files don't really exist - and this error is better than the
-+undefined behavior which would have resulted previously.
-+
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
-+
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/6be8906740cdca067f12920bb4a63f728485aff0]
-+
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-+---
-+ src/common.c | 36 ++++++++++++++++++++++++------------
-+ 1 file changed, 24 insertions(+), 12 deletions(-)
-+
-+diff --git a/src/common.c b/src/common.c
-+index 1c3d951d..7f6cceca 100644
-+--- a/src/common.c
-++++ b/src/common.c
-+@@ -18,6 +18,7 @@
-+ 
-+ #include <config.h>
-+ 
-++#include <limits.h>
-+ #include <stdarg.h>
-+ #include <string.h>
-+ #if HAVE_UNISTD_H
-+@@ -990,6 +991,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 	double			*doubleptr ;
-+ 	char			c ;
-+ 	int				byte_count = 0, count = 0 ;
-++	int				read_bytes = 0 ;
-+ 
-+ 	if (! format)
-+ 		return psf_ftell (psf) ;
-+@@ -998,6 +1000,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 
-+ 	while ((c = *format++))
-+ 	{
-++		read_bytes = 0 ;
-+ 		if (psf->header.indx + 16 >= psf->header.len && psf_bump_header_allocation (psf, 16))
-+ 			break ;
-+ 
-+@@ -1014,7 +1017,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 					intptr = va_arg (argptr, unsigned int*) ;
-+ 					*intptr = 0 ;
-+ 					ucptr = (unsigned char*) intptr ;
-+-					byte_count += header_read (psf, ucptr, sizeof (int)) ;
-++					read_bytes = header_read (psf, ucptr, sizeof (int)) ;
-+ 					*intptr = GET_MARKER (ucptr) ;
-+ 					break ;
-+ 
-+@@ -1022,7 +1025,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 					intptr = va_arg (argptr, unsigned int*) ;
-+ 					*intptr = 0 ;
-+ 					ucptr = (unsigned char*) intptr ;
-+-					byte_count += header_read (psf, sixteen_bytes, sizeof (sixteen_bytes)) ;
-++					read_bytes = header_read (psf, sixteen_bytes, sizeof (sixteen_bytes)) ;
-+ 					{	int k ;
-+ 						intdata = 0 ;
-+ 						for (k = 0 ; k < 16 ; k++)
-+@@ -1034,14 +1037,14 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 			case '1' :
-+ 					charptr = va_arg (argptr, char*) ;
-+ 					*charptr = 0 ;
-+-					byte_count += header_read (psf, charptr, sizeof (char)) ;
-++					read_bytes = header_read (psf, charptr, sizeof (char)) ;
-+ 					break ;
-+ 
-+ 			case '2' : /* 2 byte value with the current endian-ness */
-+ 					shortptr = va_arg (argptr, unsigned short*) ;
-+ 					*shortptr = 0 ;
-+ 					ucptr = (unsigned char*) shortptr ;
-+-					byte_count += header_read (psf, ucptr, sizeof (short)) ;
-++					read_bytes = header_read (psf, ucptr, sizeof (short)) ;
-+ 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-+ 						*shortptr = GET_BE_SHORT (ucptr) ;
-+ 					else
-+@@ -1051,7 +1054,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 			case '3' : /* 3 byte value with the current endian-ness */
-+ 					intptr = va_arg (argptr, unsigned int*) ;
-+ 					*intptr = 0 ;
-+-					byte_count += header_read (psf, sixteen_bytes, 3) ;
-++					read_bytes = header_read (psf, sixteen_bytes, 3) ;
-+ 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-+ 						*intptr = GET_BE_3BYTE (sixteen_bytes) ;
-+ 					else
-+@@ -1062,7 +1065,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 					intptr = va_arg (argptr, unsigned int*) ;
-+ 					*intptr = 0 ;
-+ 					ucptr = (unsigned char*) intptr ;
-+-					byte_count += header_read (psf, ucptr, sizeof (int)) ;
-++					read_bytes = header_read (psf, ucptr, sizeof (int)) ;
-+ 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-+ 						*intptr = psf_get_be32 (ucptr, 0) ;
-+ 					else
-+@@ -1072,7 +1075,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 			case '8' : /* 8 byte value with the current endian-ness */
-+ 					countptr = va_arg (argptr, sf_count_t *) ;
-+ 					*countptr = 0 ;
-+-					byte_count += header_read (psf, sixteen_bytes, 8) ;
-++					read_bytes = header_read (psf, sixteen_bytes, 8) ;
-+ 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-+ 						countdata = psf_get_be64 (sixteen_bytes, 0) ;
-+ 					else
-+@@ -1083,7 +1086,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 			case 'f' : /* Float conversion */
-+ 					floatptr = va_arg (argptr, float *) ;
-+ 					*floatptr = 0.0 ;
-+-					byte_count += header_read (psf, floatptr, sizeof (float)) ;
-++					read_bytes = header_read (psf, floatptr, sizeof (float)) ;
-+ 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-+ 						*floatptr = float32_be_read ((unsigned char*) floatptr) ;
-+ 					else
-+@@ -1093,7 +1096,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 			case 'd' : /* double conversion */
-+ 					doubleptr = va_arg (argptr, double *) ;
-+ 					*doubleptr = 0.0 ;
-+-					byte_count += header_read (psf, doubleptr, sizeof (double)) ;
-++					read_bytes = header_read (psf, doubleptr, sizeof (double)) ;
-+ 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-+ 						*doubleptr = double64_be_read ((unsigned char*) doubleptr) ;
-+ 					else
-+@@ -1117,7 +1120,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 					charptr = va_arg (argptr, char*) ;
-+ 					count = va_arg (argptr, size_t) ;
-+ 					memset (charptr, 0, count) ;
-+-					byte_count += header_read (psf, charptr, count) ;
-++					read_bytes = header_read (psf, charptr, count) ;
-+ 					break ;
-+ 
-+ 			case 'G' :
-+@@ -1128,7 +1131,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 					if (psf->header.indx + count >= psf->header.len && psf_bump_header_allocation (psf, count))
-+ 						break ;
-+ 
-+-					byte_count += header_gets (psf, charptr, count) ;
-++					read_bytes = header_gets (psf, charptr, count) ;
-+ 					break ;
-+ 
-+ 			case 'z' :
-+@@ -1152,7 +1155,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 			case 'j' :	/* Seek to position from current position. */
-+ 					count = va_arg (argptr, size_t) ;
-+ 					header_seek (psf, count, SEEK_CUR) ;
-+-					byte_count += count ;
-++					read_bytes = count ;
-+ 					break ;
-+ 
-+ 			case '!' : /* Clear buffer, forcing re-read. */
-+@@ -1164,8 +1167,17 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-+ 				psf->error = SFE_INTERNAL ;
-+ 				break ;
-+ 			} ;
-++
-++		if (read_bytes > 0 && byte_count > (INT_MAX - read_bytes))
-++		{	psf_log_printf (psf, "Header size exceeds INT_MAX. Aborting.", c) ;
-++			psf->error = SFE_INTERNAL ;
-++			break ;
-++		} else
-++		{	byte_count += read_bytes ;
-+ 		} ;
-+ 
-++		} ;	/*end while*/
-++
-+ 	va_end (argptr) ;
-+ 
-+ 	return byte_count ;
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-09.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-09.patch
-new file mode 100644
-index 00000000000..1088e091e9c
---- /dev/null
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-09.patch
-@@ -0,0 +1,232 @@
-+From a23d563386e7c8d93dcdbe7d5b1d63cad6009116 Mon Sep 17 00:00:00 2001
-+From: Alex Stewart <alex.stewart@ni.com>
-+Date: Thu, 19 Oct 2023 14:07:19 -0400
-+Subject: [PATCH] nms_adpcm: fix int overflow in signal estimate
-+
-+It is possible (though functionally incorrect) for the signal estimate
-+calculation in nms_adpcm_update() to overflow the int value of s_e,
-+resulting in undefined behavior.
-+
-+Since adpcm state signal values are never practically larger than
-+16 bits, use smaller numeric sizes throughout the file to avoid the
-+overflow.
-+
-+CVE: CVE-2022-33065
-+Fixes: https://github.com/libsndfile/libsndfile/issues/833
-+
-+Upstream-Status: Backport [https://github.com/libsndfile/libsndfile/commit/71565532463b22c24824101845a533a67bff4c9c]
-+
-+Authored-by: Arthur Taylor <art@ified.ca>
-+Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-+Rebased-by: Alex Stewart <alex.stewart@ni.com>
-+---
-+ src/nms_adpcm.c | 85 ++++++++++++++++++++++++-------------------------
-+ 1 file changed, 42 insertions(+), 43 deletions(-)
-+
-+diff --git a/src/nms_adpcm.c b/src/nms_adpcm.c
-+index 96d6ad26..460ea077 100644
-+--- a/src/nms_adpcm.c
-++++ b/src/nms_adpcm.c
-+@@ -48,36 +48,36 @@
-+ /* Variable names from ITU G.726 spec */
-+ struct nms_adpcm_state
-+ {	/* Log of the step size multiplier. Operated on by codewords. */
-+-	int yl ;
-++	short yl ;
-+ 
-+ 	/* Quantizer step size multiplier. Generated from yl. */
-+-	int y ;
-++	short y ;
-+ 
-+-	/* Coefficents of the pole predictor */
-+-	int a [2] ;
-++	/* Coefficients of the pole predictor */
-++	short a [2] ;
-+ 
-+-	/* Coefficents of the zero predictor  */
-+-	int b [6] ;
-++	/* Coefficients of the zero predictor  */
-++	short b [6] ;
-+ 
-+ 	/* Previous quantized deltas (multiplied by 2^14) */
-+-	int d_q [7] ;
-++	short d_q [7] ;
-+ 
-+ 	/* d_q [x] + s_ez [x], used by the pole-predictor for signs only. */
-+-	int p [3] ;
-++	short p [3] ;
-+ 
-+ 	/* Previous reconstructed signal values. */
-+-	int s_r [2] ;
-++	short s_r [2] ;
-+ 
-+ 	/* Zero predictor components of the signal estimate. */
-+-	int s_ez ;
-++	short s_ez ;
-+ 
-+ 	/* Signal estimate, (including s_ez). */
-+-	int s_e ;
-++	short s_e ;
-+ 
-+ 	/* The most recent codeword (enc:generated, dec:inputted) */
-+-	int Ik ;
-++	char Ik ;
-+ 
-+-	int parity ;
-++	char parity ;
-+ 
-+ 	/*
-+ 	** Offset into code tables for the bitrate.
-+@@ -109,7 +109,7 @@ typedef struct
-+ } NMS_ADPCM_PRIVATE ;
-+ 
-+ /* Pre-computed exponential interval used in the antilog approximation. */
-+-static unsigned int table_expn [] =
-++static unsigned short table_expn [] =
-+ {	0x4000, 0x4167, 0x42d5, 0x444c,	0x45cb, 0x4752, 0x48e2, 0x4a7a,
-+ 	0x4c1b, 0x4dc7, 0x4f7a, 0x5138,	0x52ff, 0x54d1, 0x56ac, 0x5892,
-+ 	0x5a82, 0x5c7e, 0x5e84, 0x6096,	0x62b4, 0x64dd, 0x6712, 0x6954,
-+@@ -117,21 +117,21 @@ static unsigned int table_expn [] =
-+ } ;
-+ 
-+ /* Table mapping codewords to scale factor deltas. */
-+-static int table_scale_factor_step [] =
-++static short table_scale_factor_step [] =
-+ {	0x0,	0x0,	0x0,	0x0,	0x4b0,	0x0,	0x0,	0x0,	/* 2-bit */
-+ 	-0x3c,	0x0,	0x90,	0x0,	0x2ee,	0x0,	0x898,	0x0,	/* 3-bit */
-+ 	-0x30,	0x12,	0x6b,	0xc8,	0x188,	0x2e0,	0x551,	0x1150,	/* 4-bit */
-+ } ;
-+ 
-+ /* Table mapping codewords to quantized delta interval steps. */
-+-static unsigned int table_step [] =
-++static unsigned short table_step [] =
-+ {	0x73F,	0,		0,		0,		0x1829,	0,		0,		0,		/* 2-bit */
-+ 	0x3EB,	0,		0xC18,	0,		0x1581,	0,		0x226E,	0,		/* 3-bit */
-+ 	0x20C,	0x635,	0xA83,	0xF12,	0x1418,	0x19E3,	0x211A,	0x2BBA,	/* 4-bit */
-+ } ;
-+ 
-+ /* Binary search lookup table for quantizing using table_step. */
-+-static int table_step_search [] =
-++static short table_step_search [] =
-+ {	0,		0x1F6D,	0,		-0x1F6D,	0,		0,			0,			0, /* 2-bit */
-+ 	0x1008,	0x1192,	0,		-0x219A,	0x1656,	-0x1656,	0,			0, /* 3-bit */
-+ 	0x872,	0x1277,	-0x8E6,	-0x232B,	0xD06,	-0x17D7,	-0x11D3,	0, /* 4-bit */
-+@@ -179,23 +179,23 @@ static sf_count_t nms_adpcm_seek (SF_PRIVATE *psf, int mode, sf_count_t offset)
-+ ** Maps [1,20480] to [1,1024] in an exponential relationship. This is
-+ ** approximately ret = b^exp where b = e^(ln(1024)/ln(20480)) ~= 1.0003385
-+ */
-+-static inline int
-+-nms_adpcm_antilog (int exp)
-+-{	int ret ;
-++static inline short
-++nms_adpcm_antilog (short exp)
-++{	int_fast32_t r ;
-+ 
-+-	ret = 0x1000 ;
-+-	ret += (((exp & 0x3f) * 0x166b) >> 12) ;
-+-	ret *= table_expn [(exp & 0x7c0) >> 6] ;
-+-	ret >>= (26 - (exp >> 11)) ;
-++	r = 0x1000 ;
-++	r += (((int_fast32_t) (exp & 0x3f) * 0x166b) >> 12) ;
-++	r *= table_expn [(exp & 0x7c0) >> 6] ;
-++	r >>= (26 - (exp >> 11)) ;
-+ 
-+-	return ret ;
-++	return (short) r ;
-+ } /* nms_adpcm_antilog */
-+ 
-+ static void
-+ nms_adpcm_update (struct nms_adpcm_state *s)
-+ {	/* Variable names from ITU G.726 spec */
-+-	int a1ul ;
-+-	int fa1 ;
-++	short a1ul, fa1 ;
-++	int_fast32_t se ;
-+ 	int i ;
-+ 
-+ 	/* Decay and Modify the scale factor in the log domain based on the codeword. */
-+@@ -222,7 +222,7 @@ nms_adpcm_update (struct nms_adpcm_state *s)
-+ 	else if (fa1 > 256)
-+ 		fa1 = 256 ;
-+ 
-+-	s->a [0] = (0xff * s->a [0]) >> 8 ;
-++	s->a [0] = (s->a [0] * 0xff) >> 8 ;
-+ 	if (s->p [0] != 0 && s->p [1] != 0 && ((s->p [0] ^ s->p [1]) < 0))
-+ 		s->a [0] -= 192 ;
-+ 	else
-+@@ -230,7 +230,7 @@ nms_adpcm_update (struct nms_adpcm_state *s)
-+ 		fa1 = -fa1 ;
++-		/* k = 1/k */
+++		/* Random factor b to apply to R_key.k */
+++		gen_random_mpint(p, b);
+++		/* k*b */
+++		if (ltc_mp.mulmod(R_key.k, b, p, R_key.k) != CRYPT_OK) {
+++			goto out;
+++		}
+++		/* kinv = 1/kb */
++ 		if (ltc_mp.invmod(R_key.k, p, R_key.k) != CRYPT_OK) {
++ 			goto out;
 + 		}
++-		/* s = xr */
++-		if (ltc_mp.mulmod(key->k, r, p, s) != CRYPT_OK) {
+++		/* d long term private key */
+++		/* d = d / kb */
+++		if (ltc_mp.mulmod(key->k, R_key.k, p, d) != CRYPT_OK) {
++ 			goto out;
++ 		}
++-		/* s = e +  xr */
++-		if (ltc_mp.add(e, s, s) != CRYPT_OK) {
+++		/* s = d*r/kb */
+++		if (ltc_mp.mulmod(d, r, p, s) != CRYPT_OK) {
++ 			goto out;
++ 		}
++-		if (ltc_mp.mpdiv(s, p, NULL, s) != CRYPT_OK) {
+++		/* e/kb */
+++		if (ltc_mp.mulmod(e, R_key.k, p, e) != CRYPT_OK) {
+++			goto out;
+++		}
+++		/* s = e/kb + d*r/kb */
+++		if (ltc_mp.add(e, s, s) != CRYPT_OK) {
++ 			goto out;
++ 		}
++-		/* s = (e + xr)/k */
++-		if (ltc_mp.mulmod(s, R_key.k, p, s) != CRYPT_OK) {
+++		/* s' = s * b = (e + dr)/k for unblinding */
+++		if (ltc_mp.mulmod(s, b, p, s) != CRYPT_OK) {
++ 			goto out;
++ 		}
++ 		ecc_free(&R_key);
++@@ -239,8 +256,10 @@ void buf_put_ecdsa_sign(buffer *buf, const ecc_key *key, const buffer *data_buf)
++ 	err = DROPBEAR_SUCCESS;
 + 
-+-	s->a [1] = fa1 + ((0xfe * s->a [1]) >> 8) ;
-++	s->a [1] = fa1 + ((s->a [1] * 0xfe) >> 8) ;
-+ 	if (s->p [0] != 0 && s->p [2] != 0 && ((s->p [0] ^ s->p [2]) < 0))
-+ 		s->a [1] -= 128 ;
-+ 	else
-+@@ -250,19 +250,18 @@ nms_adpcm_update (struct nms_adpcm_state *s)
-+ 			s->a [0] = a1ul ;
-+ 		} ;
++ out:
++-	if (r && s && p && e) {
++-		ltc_deinit_multi(r, s, p, e, NULL);
+++	if (r && s && p && e && b && d) {
+++		m_mp_burn(d);
+++		m_mp_burn(b);
+++		ltc_deinit_multi(r, s, p, e, b, d, NULL);
++ 	}
 + 
-+-	/* Compute the zero predictor estimate. Rotate past deltas too. */
-+-	s->s_ez = 0 ;
-++	/* Compute the zero predictor estimate and rotate past deltas. */
-++	se = 0 ;
-+ 	for (i = 5 ; i >= 0 ; i--)
-+-	{	s->s_ez += s->d_q [i] * s->b [i] ;
-++	{	se += (int_fast32_t) s->d_q [i] * s->b [i] ;
-+ 		s->d_q [i + 1] = s->d_q [i] ;
-+ 		} ;
-++	s->s_ez = se >> 14 ;
-+ 
-+-	/* Compute the signal estimate. */
-+-	s->s_e = s->a [0] * s->s_r [0] + s->a [1] * s->s_r [1] + s->s_ez ;
-+-
-+-	/* Return to scale */
-+-	s->s_ez >>= 14 ;
-+-	s->s_e >>= 14 ;
-++	/* Complete the signal estimate. */
-++	se += (int_fast32_t) s->a [0] * s->s_r [0] ;
-++	se += (int_fast32_t) s->a [1] * s->s_r [1] ;
-++	s->s_e = se >> 14 ;
-+ 
-+ 	/* Rotate members to prepare for next iteration. */
-+ 	s->s_r [1] = s->s_r [0] ;
-+@@ -274,7 +273,7 @@ nms_adpcm_update (struct nms_adpcm_state *s)
-+ static int16_t
-+ nms_adpcm_reconstruct_sample (struct nms_adpcm_state *s, uint8_t I)
-+ {	/* Variable names from ITU G.726 spec */
-+-	int dqx ;
-++	int_fast32_t dqx ;
-+ 
-+ 	/*
-+ 	** The ordering of the 12-bit right-shift is a precision loss. It agrees
-+@@ -308,17 +307,17 @@ nms_adpcm_codec_init (struct nms_adpcm_state *s, enum nms_enc_type type)
-+ /*
-+ ** nms_adpcm_encode_sample()
-+ **
-+-** Encode a linear 16-bit pcm sample into a 2,3, or 4 bit NMS-ADPCM codeword
-++** Encode a linear 16-bit pcm sample into a 2, 3, or 4 bit NMS-ADPCM codeword
-+ ** using and updating the predictor state.
-+ */
-+ static uint8_t
-+ nms_adpcm_encode_sample (struct nms_adpcm_state *s, int16_t sl)
-+ {	/* Variable names from ITU G.726 spec */
-+-	int d ;
-++	int_fast32_t d ;
-+ 	uint8_t I ;
-+ 
-+ 	/* Down scale the sample from 16 => ~14 bits. */
-+-	sl = (sl * 0x1fdf) / 0x7fff ;
-++	sl = ((int_fast32_t) sl * 0x1fdf) / 0x7fff ;
-+ 
-+ 	/* Compute estimate, and delta from actual value */
-+ 	nms_adpcm_update (s) ;
-+@@ -407,7 +406,7 @@ nms_adpcm_encode_sample (struct nms_adpcm_state *s, int16_t sl)
-+ */
-+ static int16_t
-+ nms_adpcm_decode_sample (struct nms_adpcm_state *s, uint8_t I)
-+-{	int sl ;
-++{	int_fast32_t sl ;
-+ 
-+ 	nms_adpcm_update (s) ;
-+ 	sl = nms_adpcm_reconstruct_sample (s, I) ;
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1/cve-2022-33065.patch b/meta/recipes-multimedia/libsndfile/libsndfile1/cve-2022-33065.patch
-deleted file mode 100644
-index fa4b2fc08b8..00000000000
---- a/meta/recipes-multimedia/libsndfile/libsndfile1/cve-2022-33065.patch
-+++ /dev/null
-@@ -1,739 +0,0 @@
--From c7ce5b0ebeeb58934825077d1324960aa0747718 Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Tue, 10 Oct 2023 16:10:34 -0400
--Subject: [PATCH] mat4/mat5: fix int overflow in dataend calculation
--
--The clang sanitizer warns of a possible signed integer overflow when
--calculating the `dataend` value in `mat4_read_header()`.
--
--```
--src/mat4.c:323:41: runtime error: signed integer overflow: 205 * -100663296 cannot be represented in type 'int'
--SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:41 in
--src/mat4.c:323:48: runtime error: signed integer overflow: 838860800 * 4 cannot be represented in type 'int'
--SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/mat4.c:323:48 in
--```
--
--Cast the offending `rows` and `cols` ints to `sf_count_t` (the type of
--`dataend` before performing the calculation, to avoid the issue.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/789
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Upstream-Status: Backport [9a829113c88a51e57c1e46473e90609e4b7df151]
--
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-----
-- src/mat4.c | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/mat4.c b/src/mat4.c
--index 0b1b414b..575683ba 100644
----- a/src/mat4.c
--+++ b/src/mat4.c
--@@ -320,7 +320,7 @@ mat4_read_header (SF_PRIVATE *psf)
-- 				psf->filelength - psf->dataoffset, psf->sf.channels * psf->sf.frames * psf->bytewidth) ;
-- 		}
-- 	else if ((psf->filelength - psf->dataoffset) > psf->sf.channels * psf->sf.frames * psf->bytewidth)
---		psf->dataend = psf->dataoffset + rows * cols * psf->bytewidth ;
--+		psf->dataend = psf->dataoffset + (sf_count_t) rows * (sf_count_t) cols * psf->bytewidth ;
-- 
-- 	psf->datalength = psf->filelength - psf->dataoffset - psf->dataend ;
-- 
--From 842303f984b2081481e74cb84a9a24ecbe3dec1a Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Wed, 11 Oct 2023 16:36:02 -0400
--Subject: [PATCH] au: avoid int overflow while calculating data_end
--
--At several points in au_read_header(), we calculate the functional end
--of the data segment by adding the (int)au_fmt.dataoffset and the
--(int)au_fmt.datasize. This can overflow the implicit int_32 return value
--and cause undefined behavior.
--
--Instead, precalculate the value and assign it to a 64-bit
--(sf_count_t)data_end variable.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-----
-- src/au.c | 10 ++++++----
-- 1 file changed, 6 insertions(+), 4 deletions(-)
--
--diff --git a/src/au.c b/src/au.c
--index 62bd691d..f68f2587 100644
----- a/src/au.c
--+++ b/src/au.c
--@@ -291,6 +291,7 @@ static int
-- au_read_header (SF_PRIVATE *psf)
-- {	AU_FMT	au_fmt ;
-- 	int		marker, dword ;
--+	sf_count_t data_end ;
-- 
-- 	memset (&au_fmt, 0, sizeof (au_fmt)) ;
-- 	psf_binheader_readf (psf, "pm", 0, &marker) ;
--@@ -317,14 +318,15 @@ au_read_header (SF_PRIVATE *psf)
-- 		return SFE_AU_EMBED_BAD_LEN ;
-- 		} ;
-- 
--+	data_end = (sf_count_t) au_fmt.dataoffset + (sf_count_t) au_fmt.datasize ;
-- 	if (psf->fileoffset > 0)
---	{	psf->filelength = au_fmt.dataoffset + au_fmt.datasize ;
--+	{	psf->filelength = data_end ;
-- 		psf_log_printf (psf, "  Data Size   : %d\n", au_fmt.datasize) ;
-- 		}
---	else if (au_fmt.datasize == -1 || au_fmt.dataoffset + au_fmt.datasize == psf->filelength)
--+	else if (au_fmt.datasize == -1 || data_end == psf->filelength)
-- 		psf_log_printf (psf, "  Data Size   : %d\n", au_fmt.datasize) ;
---	else if (au_fmt.dataoffset + au_fmt.datasize < psf->filelength)
---	{	psf->filelength = au_fmt.dataoffset + au_fmt.datasize ;
--+	else if (data_end < psf->filelength)
--+	{	psf->filelength = data_end ;
-- 		psf_log_printf (psf, "  Data Size   : %d\n", au_fmt.datasize) ;
-- 		}
-- 	else
--From 0754d3380a54e3fbdde0f684b88955c80c79f58f Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Wed, 11 Oct 2023 16:46:29 -0400
--Subject: [PATCH] avr: fix int overflow in avr_read_header()
--
--Pre-cast hdr.frames to sf_count_t, to provide the calculation with
--enough numeric space to avoid an int-overflow.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-----
-- src/avr.c | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/avr.c b/src/avr.c
--index 6c78ff69..1bc1ffc9 100644
----- a/src/avr.c
--+++ b/src/avr.c
--@@ -162,7 +162,7 @@ avr_read_header (SF_PRIVATE *psf)
-- 	psf->endian = SF_ENDIAN_BIG ;
-- 
--  	psf->dataoffset = AVR_HDR_SIZE ;
---	psf->datalength = hdr.frames * (hdr.rez / 8) ;
--+	psf->datalength = (sf_count_t) hdr.frames * (hdr.rez / 8) ;
-- 
-- 	if (psf->fileoffset > 0)
-- 		psf->filelength = AVR_HDR_SIZE + psf->datalength ;
--From 6ac31a68a614e2bba4a05b54e5558d6270c98376 Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Wed, 11 Oct 2023 16:54:21 -0400
--Subject: [PATCH] sds: fix int overflow warning in sample calculations
--
--The sds_*byte_read() functions compose their uint_32 sample buffers by
--shifting 7bit samples into a 32bit wide buffer, and adding them
--together. Because the 7bit samples are stored in 32bit ints, code
--fuzzers become concerned that the addition operation can overflow and
--cause undefined behavior.
--
--Instead, bitwise-OR the bytes together - which should accomplish the
--same arithmetic operation, without risking an int-overflow.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
--
--Do the same for the 3byte and 4byte read functions.
-----
-- src/sds.c | 6 +++---
-- 1 file changed, 3 insertions(+), 3 deletions(-)
--
--diff --git a/src/sds.c b/src/sds.c
--index 6bc76171..2a0f164c 100644
----- a/src/sds.c
--+++ b/src/sds.c
--@@ -454,7 +454,7 @@ sds_2byte_read (SF_PRIVATE *psf, SDS_PRIVATE *psds)
-- 
-- 	ucptr = psds->read_data + 5 ;
-- 	for (k = 0 ; k < 120 ; k += 2)
---	{	sample = arith_shift_left (ucptr [k], 25) + arith_shift_left (ucptr [k + 1], 18) ;
--+	{	sample = arith_shift_left (ucptr [k], 25) | arith_shift_left (ucptr [k + 1], 18) ;
-- 		psds->read_samples [k / 2] = (int) (sample - 0x80000000) ;
-- 		} ;
-- 
--@@ -498,7 +498,7 @@ sds_3byte_read (SF_PRIVATE *psf, SDS_PRIVATE *psds)
-- 
-- 	ucptr = psds->read_data + 5 ;
-- 	for (k = 0 ; k < 120 ; k += 3)
---	{	sample = (((uint32_t) ucptr [k]) << 25) + (ucptr [k + 1] << 18) + (ucptr [k + 2] << 11) ;
--+	{	sample = (((uint32_t) ucptr [k]) << 25) | (ucptr [k + 1] << 18) | (ucptr [k + 2] << 11) ;
-- 		psds->read_samples [k / 3] = (int) (sample - 0x80000000) ;
-- 		} ;
-- 
--@@ -542,7 +542,7 @@ sds_4byte_read (SF_PRIVATE *psf, SDS_PRIVATE *psds)
-- 
-- 	ucptr = psds->read_data + 5 ;
-- 	for (k = 0 ; k < 120 ; k += 4)
---	{	sample = (((uint32_t) ucptr [k]) << 25) + (ucptr [k + 1] << 18) + (ucptr [k + 2] << 11) + (ucptr [k + 3] << 4) ;
--+	{	sample = (((uint32_t) ucptr [k]) << 25) | (ucptr [k + 1] << 18) | (ucptr [k + 2] << 11) | (ucptr [k + 3] << 4) ;
-- 		psds->read_samples [k / 4] = (int) (sample - 0x80000000) ;
-- 		} ;
-- 
--From 96428e1dd4998f1cd47df24f8fe9b0da35d7b947 Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Wed, 11 Oct 2023 17:26:51 -0400
--Subject: [PATCH] aiff: fix int overflow when counting header elements
--
--aiff_read_basc_chunk() tries to count the AIFF header size by keeping
--track of the bytes returned by psf_binheader_readf(). Though improbable,
--it is technically possible for these added bytes to exceed the int-sized
--`count` accumulator.
--
--Use a 64-bit sf_count_t type for `count`, to ensure that it always has
--enough numeric space.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-----
-- src/aiff.c | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/src/aiff.c b/src/aiff.c
--index a2bda8f4..6b244302 100644
----- a/src/aiff.c
--+++ b/src/aiff.c
--@@ -1702,7 +1702,7 @@ static int
-- aiff_read_basc_chunk (SF_PRIVATE * psf, int datasize)
-- {	const char * type_str ;
-- 	basc_CHUNK bc ;
---	int count ;
--+	sf_count_t count ;
-- 
-- 	count = psf_binheader_readf (psf, "E442", &bc.version, &bc.numBeats, &bc.rootNote) ;
-- 	count += psf_binheader_readf (psf, "E222", &bc.scaleType, &bc.sigNumerator, &bc.sigDenominator) ;
--From b352c350d35bf978e4d3a32e5d9df1f2284445f4 Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Wed, 11 Oct 2023 17:43:02 -0400
--Subject: [PATCH] ircam: fix int overflow in ircam_read_header()
--
--When reading the IRCAM header, it is possible for the calculated
--blockwidth to exceed the bounds of a signed int32.
--
--Use a 64bit sf_count_t to store the blockwidth.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-----
-- src/common.h |  2 +-
-- src/ircam.c  | 10 +++++-----
-- 2 files changed, 6 insertions(+), 6 deletions(-)
--
--diff --git a/src/common.h b/src/common.h
--index d92eabde..5369cb67 100644
----- a/src/common.h
--+++ b/src/common.h
--@@ -439,7 +439,7 @@ typedef struct sf_private_tag
-- 	sf_count_t		datalength ;	/* Length in bytes of the audio data. */
-- 	sf_count_t		dataend ;		/* Offset to file tailer. */
-- 
---	int				blockwidth ;	/* Size in bytes of one set of interleaved samples. */
--+	sf_count_t		blockwidth ;	/* Size in bytes of one set of interleaved samples. */
-- 	int				bytewidth ;		/* Size in bytes of one sample (one channel). */
-- 
-- 	void			*dither ;
--diff --git a/src/ircam.c b/src/ircam.c
--index 8e7cdba8..3d73ba44 100644
----- a/src/ircam.c
--+++ b/src/ircam.c
--@@ -171,35 +171,35 @@ ircam_read_header	(SF_PRIVATE *psf)
-- 	switch (encoding)
-- 	{	case IRCAM_PCM_16 :
-- 				psf->bytewidth = 2 ;
---				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
--+				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-- 
-- 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_PCM_16 ;
-- 				break ;
-- 
-- 		case IRCAM_PCM_32 :
-- 				psf->bytewidth = 4 ;
---				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
--+				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-- 
-- 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_PCM_32 ;
-- 				break ;
-- 
-- 		case IRCAM_FLOAT :
-- 				psf->bytewidth = 4 ;
---				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
--+				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-- 
-- 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_FLOAT ;
-- 				break ;
-- 
-- 		case IRCAM_ALAW :
-- 				psf->bytewidth = 1 ;
---				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
--+				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-- 
-- 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_ALAW ;
-- 				break ;
-- 
-- 		case IRCAM_ULAW :
-- 				psf->bytewidth = 1 ;
---				psf->blockwidth = psf->sf.channels * psf->bytewidth ;
--+				psf->blockwidth = (sf_count_t) psf->sf.channels * psf->bytewidth ;
-- 
-- 				psf->sf.format = SF_FORMAT_IRCAM | SF_FORMAT_ULAW ;
-- 				break ;
--From 3bcd291e57867f88f558fa6f80990e84311df78c Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Wed, 11 Oct 2023 16:12:22 -0400
--Subject: [PATCH] mat4/mat5: fix int overflow when calculating blockwidth
--
--Pre-cast the components of the blockwidth calculation to sf_count_t to
--avoid overflowing integers during calculation.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-----
-- src/mat4.c | 2 +-
-- src/mat5.c | 2 +-
-- 2 files changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/src/mat4.c b/src/mat4.c
--index 575683ba..9f046f0c 100644
----- a/src/mat4.c
--+++ b/src/mat4.c
--@@ -104,7 +104,7 @@ mat4_open	(SF_PRIVATE *psf)
-- 
-- 	psf->container_close = mat4_close ;
-- 
---	psf->blockwidth = psf->bytewidth * psf->sf.channels ;
--+	psf->blockwidth = (sf_count_t) psf->bytewidth * psf->sf.channels ;
-- 
-- 	switch (subformat)
-- 	{	case SF_FORMAT_PCM_16 :
--diff --git a/src/mat5.c b/src/mat5.c
--index da5a6eca..20f0ea64 100644
----- a/src/mat5.c
--+++ b/src/mat5.c
--@@ -114,7 +114,7 @@ mat5_open	(SF_PRIVATE *psf)
-- 
-- 	psf->container_close = mat5_close ;
-- 
---	psf->blockwidth = psf->bytewidth * psf->sf.channels ;
--+	psf->blockwidth = (sf_count_t) psf->bytewidth * psf->sf.channels ;
-- 
-- 	switch (subformat)
-- 	{	case SF_FORMAT_PCM_U8 :
--From c177e292d47ef73b1d3c1bb391320299a0ed2ff9 Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Mon, 16 Oct 2023 12:37:47 -0400
--Subject: [PATCH] common: fix int overflow in psf_binheader_readf()
--
--The psf_binheader_readf() function attempts to count and return the
--number of bytes traversed in the header. During this accumulation, it is
--possible to overflow the int-sized byte_count variable.
--
--Avoid this overflow by checking that the accumulated bytes do not exceed
--INT_MAX and throwing an error if they do. This implies that files with
--multi-gigabyte headers threaten to produce this error, but I imagine
--those files don't really exist - and this error is better than the
--undefined behavior which would have resulted previously.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
-----
-- src/common.c | 36 ++++++++++++++++++++++++------------
-- 1 file changed, 24 insertions(+), 12 deletions(-)
--
--diff --git a/src/common.c b/src/common.c
--index 1c3d951d..7f6cceca 100644
----- a/src/common.c
--+++ b/src/common.c
--@@ -18,6 +18,7 @@
-- 
-- #include <config.h>
-- 
--+#include <limits.h>
-- #include <stdarg.h>
-- #include <string.h>
-- #if HAVE_UNISTD_H
--@@ -990,6 +991,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 	double			*doubleptr ;
-- 	char			c ;
-- 	int				byte_count = 0, count = 0 ;
--+	int				read_bytes = 0 ;
-- 
-- 	if (! format)
-- 		return psf_ftell (psf) ;
--@@ -998,6 +1000,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 
-- 	while ((c = *format++))
-- 	{
--+		read_bytes = 0 ;
-- 		if (psf->header.indx + 16 >= psf->header.len && psf_bump_header_allocation (psf, 16))
-- 			break ;
-- 
--@@ -1014,7 +1017,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 					intptr = va_arg (argptr, unsigned int*) ;
-- 					*intptr = 0 ;
-- 					ucptr = (unsigned char*) intptr ;
---					byte_count += header_read (psf, ucptr, sizeof (int)) ;
--+					read_bytes = header_read (psf, ucptr, sizeof (int)) ;
-- 					*intptr = GET_MARKER (ucptr) ;
-- 					break ;
-- 
--@@ -1022,7 +1025,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 					intptr = va_arg (argptr, unsigned int*) ;
-- 					*intptr = 0 ;
-- 					ucptr = (unsigned char*) intptr ;
---					byte_count += header_read (psf, sixteen_bytes, sizeof (sixteen_bytes)) ;
--+					read_bytes = header_read (psf, sixteen_bytes, sizeof (sixteen_bytes)) ;
-- 					{	int k ;
-- 						intdata = 0 ;
-- 						for (k = 0 ; k < 16 ; k++)
--@@ -1034,14 +1037,14 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 			case '1' :
-- 					charptr = va_arg (argptr, char*) ;
-- 					*charptr = 0 ;
---					byte_count += header_read (psf, charptr, sizeof (char)) ;
--+					read_bytes = header_read (psf, charptr, sizeof (char)) ;
-- 					break ;
-- 
-- 			case '2' : /* 2 byte value with the current endian-ness */
-- 					shortptr = va_arg (argptr, unsigned short*) ;
-- 					*shortptr = 0 ;
-- 					ucptr = (unsigned char*) shortptr ;
---					byte_count += header_read (psf, ucptr, sizeof (short)) ;
--+					read_bytes = header_read (psf, ucptr, sizeof (short)) ;
-- 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-- 						*shortptr = GET_BE_SHORT (ucptr) ;
-- 					else
--@@ -1051,7 +1054,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 			case '3' : /* 3 byte value with the current endian-ness */
-- 					intptr = va_arg (argptr, unsigned int*) ;
-- 					*intptr = 0 ;
---					byte_count += header_read (psf, sixteen_bytes, 3) ;
--+					read_bytes = header_read (psf, sixteen_bytes, 3) ;
-- 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-- 						*intptr = GET_BE_3BYTE (sixteen_bytes) ;
-- 					else
--@@ -1062,7 +1065,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 					intptr = va_arg (argptr, unsigned int*) ;
-- 					*intptr = 0 ;
-- 					ucptr = (unsigned char*) intptr ;
---					byte_count += header_read (psf, ucptr, sizeof (int)) ;
--+					read_bytes = header_read (psf, ucptr, sizeof (int)) ;
-- 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-- 						*intptr = psf_get_be32 (ucptr, 0) ;
-- 					else
--@@ -1072,7 +1075,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 			case '8' : /* 8 byte value with the current endian-ness */
-- 					countptr = va_arg (argptr, sf_count_t *) ;
-- 					*countptr = 0 ;
---					byte_count += header_read (psf, sixteen_bytes, 8) ;
--+					read_bytes = header_read (psf, sixteen_bytes, 8) ;
-- 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-- 						countdata = psf_get_be64 (sixteen_bytes, 0) ;
-- 					else
--@@ -1083,7 +1086,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 			case 'f' : /* Float conversion */
-- 					floatptr = va_arg (argptr, float *) ;
-- 					*floatptr = 0.0 ;
---					byte_count += header_read (psf, floatptr, sizeof (float)) ;
--+					read_bytes = header_read (psf, floatptr, sizeof (float)) ;
-- 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-- 						*floatptr = float32_be_read ((unsigned char*) floatptr) ;
-- 					else
--@@ -1093,7 +1096,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 			case 'd' : /* double conversion */
-- 					doubleptr = va_arg (argptr, double *) ;
-- 					*doubleptr = 0.0 ;
---					byte_count += header_read (psf, doubleptr, sizeof (double)) ;
--+					read_bytes = header_read (psf, doubleptr, sizeof (double)) ;
-- 					if (psf->rwf_endian == SF_ENDIAN_BIG)
-- 						*doubleptr = double64_be_read ((unsigned char*) doubleptr) ;
-- 					else
--@@ -1117,7 +1120,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 					charptr = va_arg (argptr, char*) ;
-- 					count = va_arg (argptr, size_t) ;
-- 					memset (charptr, 0, count) ;
---					byte_count += header_read (psf, charptr, count) ;
--+					read_bytes = header_read (psf, charptr, count) ;
-- 					break ;
-- 
-- 			case 'G' :
--@@ -1128,7 +1131,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 					if (psf->header.indx + count >= psf->header.len && psf_bump_header_allocation (psf, count))
-- 						break ;
-- 
---					byte_count += header_gets (psf, charptr, count) ;
--+					read_bytes = header_gets (psf, charptr, count) ;
-- 					break ;
-- 
-- 			case 'z' :
--@@ -1152,7 +1155,7 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 			case 'j' :	/* Seek to position from current position. */
-- 					count = va_arg (argptr, size_t) ;
-- 					header_seek (psf, count, SEEK_CUR) ;
---					byte_count += count ;
--+					read_bytes = count ;
-- 					break ;
-- 
-- 			case '!' : /* Clear buffer, forcing re-read. */
--@@ -1164,8 +1167,17 @@ psf_binheader_readf (SF_PRIVATE *psf, char const *format, ...)
-- 				psf->error = SFE_INTERNAL ;
-- 				break ;
-- 			} ;
--+
--+		if (read_bytes > 0 && byte_count > (INT_MAX - read_bytes))
--+		{	psf_log_printf (psf, "Header size exceeds INT_MAX. Aborting.", c) ;
--+			psf->error = SFE_INTERNAL ;
--+			break ;
--+		} else
--+		{	byte_count += read_bytes ;
-- 		} ;
-- 
--+		} ;	/*end while*/
--+
-- 	va_end (argptr) ;
-- 
-- 	return byte_count ;
--From a23d563386e7c8d93dcdbe7d5b1d63cad6009116 Mon Sep 17 00:00:00 2001
--From: Alex Stewart <alex.stewart@ni.com>
--Date: Thu, 19 Oct 2023 14:07:19 -0400
--Subject: [PATCH] nms_adpcm: fix int overflow in signal estimate
--
--It is possible (though functionally incorrect) for the signal estimate
--calculation in nms_adpcm_update() to overflow the int value of s_e,
--resulting in undefined behavior.
--
--Since adpcm state signal values are never practically larger than
--16 bits, use smaller numeric sizes throughout the file to avoid the
--overflow.
--
--CVE: CVE-2022-33065
--Fixes: https://github.com/libsndfile/libsndfile/issues/833
--
--Authored-by: Arthur Taylor <art@ified.ca>
--Signed-off-by: Alex Stewart <alex.stewart@ni.com>
--Rebased-by: Alex Stewart <alex.stewart@ni.com>
-----
-- src/nms_adpcm.c | 85 ++++++++++++++++++++++++-------------------------
-- 1 file changed, 42 insertions(+), 43 deletions(-)
--
--diff --git a/src/nms_adpcm.c b/src/nms_adpcm.c
--index 96d6ad26..460ea077 100644
----- a/src/nms_adpcm.c
--+++ b/src/nms_adpcm.c
--@@ -48,36 +48,36 @@
-- /* Variable names from ITU G.726 spec */
-- struct nms_adpcm_state
-- {	/* Log of the step size multiplier. Operated on by codewords. */
---	int yl ;
--+	short yl ;
-- 
-- 	/* Quantizer step size multiplier. Generated from yl. */
---	int y ;
--+	short y ;
-- 
---	/* Coefficents of the pole predictor */
---	int a [2] ;
--+	/* Coefficients of the pole predictor */
--+	short a [2] ;
-- 
---	/* Coefficents of the zero predictor  */
---	int b [6] ;
--+	/* Coefficients of the zero predictor  */
--+	short b [6] ;
-- 
-- 	/* Previous quantized deltas (multiplied by 2^14) */
---	int d_q [7] ;
--+	short d_q [7] ;
-- 
-- 	/* d_q [x] + s_ez [x], used by the pole-predictor for signs only. */
---	int p [3] ;
--+	short p [3] ;
-- 
-- 	/* Previous reconstructed signal values. */
---	int s_r [2] ;
--+	short s_r [2] ;
-- 
-- 	/* Zero predictor components of the signal estimate. */
---	int s_ez ;
--+	short s_ez ;
-- 
-- 	/* Signal estimate, (including s_ez). */
---	int s_e ;
--+	short s_e ;
-- 
-- 	/* The most recent codeword (enc:generated, dec:inputted) */
---	int Ik ;
--+	char Ik ;
-- 
---	int parity ;
--+	char parity ;
-- 
-- 	/*
-- 	** Offset into code tables for the bitrate.
--@@ -109,7 +109,7 @@ typedef struct
-- } NMS_ADPCM_PRIVATE ;
-- 
-- /* Pre-computed exponential interval used in the antilog approximation. */
---static unsigned int table_expn [] =
--+static unsigned short table_expn [] =
-- {	0x4000, 0x4167, 0x42d5, 0x444c,	0x45cb, 0x4752, 0x48e2, 0x4a7a,
-- 	0x4c1b, 0x4dc7, 0x4f7a, 0x5138,	0x52ff, 0x54d1, 0x56ac, 0x5892,
-- 	0x5a82, 0x5c7e, 0x5e84, 0x6096,	0x62b4, 0x64dd, 0x6712, 0x6954,
--@@ -117,21 +117,21 @@ static unsigned int table_expn [] =
-- } ;
-- 
-- /* Table mapping codewords to scale factor deltas. */
---static int table_scale_factor_step [] =
--+static short table_scale_factor_step [] =
-- {	0x0,	0x0,	0x0,	0x0,	0x4b0,	0x0,	0x0,	0x0,	/* 2-bit */
-- 	-0x3c,	0x0,	0x90,	0x0,	0x2ee,	0x0,	0x898,	0x0,	/* 3-bit */
-- 	-0x30,	0x12,	0x6b,	0xc8,	0x188,	0x2e0,	0x551,	0x1150,	/* 4-bit */
-- } ;
-- 
-- /* Table mapping codewords to quantized delta interval steps. */
---static unsigned int table_step [] =
--+static unsigned short table_step [] =
-- {	0x73F,	0,		0,		0,		0x1829,	0,		0,		0,		/* 2-bit */
-- 	0x3EB,	0,		0xC18,	0,		0x1581,	0,		0x226E,	0,		/* 3-bit */
-- 	0x20C,	0x635,	0xA83,	0xF12,	0x1418,	0x19E3,	0x211A,	0x2BBA,	/* 4-bit */
-- } ;
-- 
-- /* Binary search lookup table for quantizing using table_step. */
---static int table_step_search [] =
--+static short table_step_search [] =
-- {	0,		0x1F6D,	0,		-0x1F6D,	0,		0,			0,			0, /* 2-bit */
-- 	0x1008,	0x1192,	0,		-0x219A,	0x1656,	-0x1656,	0,			0, /* 3-bit */
-- 	0x872,	0x1277,	-0x8E6,	-0x232B,	0xD06,	-0x17D7,	-0x11D3,	0, /* 4-bit */
--@@ -179,23 +179,23 @@ static sf_count_t nms_adpcm_seek (SF_PRIVATE *psf, int mode, sf_count_t offset)
-- ** Maps [1,20480] to [1,1024] in an exponential relationship. This is
-- ** approximately ret = b^exp where b = e^(ln(1024)/ln(20480)) ~= 1.0003385
-- */
---static inline int
---nms_adpcm_antilog (int exp)
---{	int ret ;
--+static inline short
--+nms_adpcm_antilog (short exp)
--+{	int_fast32_t r ;
-- 
---	ret = 0x1000 ;
---	ret += (((exp & 0x3f) * 0x166b) >> 12) ;
---	ret *= table_expn [(exp & 0x7c0) >> 6] ;
---	ret >>= (26 - (exp >> 11)) ;
--+	r = 0x1000 ;
--+	r += (((int_fast32_t) (exp & 0x3f) * 0x166b) >> 12) ;
--+	r *= table_expn [(exp & 0x7c0) >> 6] ;
--+	r >>= (26 - (exp >> 11)) ;
-- 
---	return ret ;
--+	return (short) r ;
-- } /* nms_adpcm_antilog */
-- 
-- static void
-- nms_adpcm_update (struct nms_adpcm_state *s)
-- {	/* Variable names from ITU G.726 spec */
---	int a1ul ;
---	int fa1 ;
--+	short a1ul, fa1 ;
--+	int_fast32_t se ;
-- 	int i ;
-- 
-- 	/* Decay and Modify the scale factor in the log domain based on the codeword. */
--@@ -222,7 +222,7 @@ nms_adpcm_update (struct nms_adpcm_state *s)
-- 	else if (fa1 > 256)
-- 		fa1 = 256 ;
-- 
---	s->a [0] = (0xff * s->a [0]) >> 8 ;
--+	s->a [0] = (s->a [0] * 0xff) >> 8 ;
-- 	if (s->p [0] != 0 && s->p [1] != 0 && ((s->p [0] ^ s->p [1]) < 0))
-- 		s->a [0] -= 192 ;
-- 	else
--@@ -230,7 +230,7 @@ nms_adpcm_update (struct nms_adpcm_state *s)
-- 		fa1 = -fa1 ;
-- 		}
-- 
---	s->a [1] = fa1 + ((0xfe * s->a [1]) >> 8) ;
--+	s->a [1] = fa1 + ((s->a [1] * 0xfe) >> 8) ;
-- 	if (s->p [0] != 0 && s->p [2] != 0 && ((s->p [0] ^ s->p [2]) < 0))
-- 		s->a [1] -= 128 ;
-- 	else
--@@ -250,19 +250,18 @@ nms_adpcm_update (struct nms_adpcm_state *s)
-- 			s->a [0] = a1ul ;
-- 		} ;
-- 
---	/* Compute the zero predictor estimate. Rotate past deltas too. */
---	s->s_ez = 0 ;
--+	/* Compute the zero predictor estimate and rotate past deltas. */
--+	se = 0 ;
-- 	for (i = 5 ; i >= 0 ; i--)
---	{	s->s_ez += s->d_q [i] * s->b [i] ;
--+	{	se += (int_fast32_t) s->d_q [i] * s->b [i] ;
-- 		s->d_q [i + 1] = s->d_q [i] ;
-- 		} ;
--+	s->s_ez = se >> 14 ;
-- 
---	/* Compute the signal estimate. */
---	s->s_e = s->a [0] * s->s_r [0] + s->a [1] * s->s_r [1] + s->s_ez ;
---
---	/* Return to scale */
---	s->s_ez >>= 14 ;
---	s->s_e >>= 14 ;
--+	/* Complete the signal estimate. */
--+	se += (int_fast32_t) s->a [0] * s->s_r [0] ;
--+	se += (int_fast32_t) s->a [1] * s->s_r [1] ;
--+	s->s_e = se >> 14 ;
-- 
-- 	/* Rotate members to prepare for next iteration. */
-- 	s->s_r [1] = s->s_r [0] ;
--@@ -274,7 +273,7 @@ nms_adpcm_update (struct nms_adpcm_state *s)
-- static int16_t
-- nms_adpcm_reconstruct_sample (struct nms_adpcm_state *s, uint8_t I)
-- {	/* Variable names from ITU G.726 spec */
---	int dqx ;
--+	int_fast32_t dqx ;
-- 
-- 	/*
-- 	** The ordering of the 12-bit right-shift is a precision loss. It agrees
--@@ -308,17 +307,17 @@ nms_adpcm_codec_init (struct nms_adpcm_state *s, enum nms_enc_type type)
-- /*
-- ** nms_adpcm_encode_sample()
-- **
---** Encode a linear 16-bit pcm sample into a 2,3, or 4 bit NMS-ADPCM codeword
--+** Encode a linear 16-bit pcm sample into a 2, 3, or 4 bit NMS-ADPCM codeword
-- ** using and updating the predictor state.
-- */
-- static uint8_t
-- nms_adpcm_encode_sample (struct nms_adpcm_state *s, int16_t sl)
-- {	/* Variable names from ITU G.726 spec */
---	int d ;
--+	int_fast32_t d ;
-- 	uint8_t I ;
-- 
-- 	/* Down scale the sample from 16 => ~14 bits. */
---	sl = (sl * 0x1fdf) / 0x7fff ;
--+	sl = ((int_fast32_t) sl * 0x1fdf) / 0x7fff ;
-- 
-- 	/* Compute estimate, and delta from actual value */
-- 	nms_adpcm_update (s) ;
--@@ -407,7 +406,7 @@ nms_adpcm_encode_sample (struct nms_adpcm_state *s, int16_t sl)
-- */
-- static int16_t
-- nms_adpcm_decode_sample (struct nms_adpcm_state *s, uint8_t I)
---{	int sl ;
--+{	int_fast32_t sl ;
-- 
-- 	nms_adpcm_update (s) ;
-- 	sl = nms_adpcm_reconstruct_sample (s, I) ;
-diff --git a/meta/recipes-multimedia/libsndfile/libsndfile1_1.2.2.bb b/meta/recipes-multimedia/libsndfile/libsndfile1_1.2.2.bb
-index 75242c34050..3a0e1cc6a46 100644
---- a/meta/recipes-multimedia/libsndfile/libsndfile1_1.2.2.bb
-+++ b/meta/recipes-multimedia/libsndfile/libsndfile1_1.2.2.bb
-@@ -9,7 +9,15 @@ LICENSE = "LGPL-2.1-only"
++ 	if (sigbuf) {
+diff --git a/meta/recipes-core/dropbear/dropbear_2026.94.bb b/meta/recipes-core/dropbear/dropbear_2026.94.bb
+index dd9863d96d1..67bc3ae9d60 100644
+--- a/meta/recipes-core/dropbear/dropbear_2026.94.bb
++++ b/meta/recipes-core/dropbear/dropbear_2026.94.bb
+@@ -19,6 +19,8 @@ RCONFLICTS:${PN} = "openssh-sshd openssh"
  
- SRC_URI = "${GITHUB_BASE_URI}/download/${PV}/libsndfile-${PV}.tar.xz \
-            file://noopus.patch \
--           file://cve-2022-33065.patch \
-+           file://CVE-2022-33065-01.patch \
-+           file://CVE-2022-33065-02.patch \
-+           file://CVE-2022-33065-03.patch \
-+           file://CVE-2022-33065-04.patch \
-+           file://CVE-2022-33065-05.patch \
-+           file://CVE-2022-33065-06.patch \
-+           file://CVE-2022-33065-07.patch \
-+           file://CVE-2022-33065-08.patch \
-+           file://CVE-2022-33065-09.patch \
-            file://CVE-2024-50612.patch \
-            file://0001-Include-stdbool.h-instead-of-redefining-bool-true-an.patch \
-            file://CVE-2025-56226-01.patch \
+ SRC_URI = "http://matt.ucc.asn.au/dropbear/releases/dropbear-${PV}.tar.bz2 \
+            file://0001-urandom-xauth-changes-to-options.h.patch \
++           file://CVE-2026-146431-1.patch \
++           file://CVE-2026-146431-2.patch \
+            file://init \
+            file://dropbearkey.service \
+            file://dropbear@.service \
