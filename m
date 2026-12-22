@@ -1,42 +1,42 @@
-Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.62973.1797900301154892020
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.62974.1797900302197907972
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 16:45:01 -0800
+ Mon, 21 Dec 2026 16:45:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=nU2so8g+;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=A7V+VUzr;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a29b35703b-1f08abfc-5fc4-4240-9bce-f583b4280846-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=pMo8numw;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=irl/XB8I;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a29b357422-5d69b517-1c76-4163-915c-da61a6a825fd-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1797900300; i=@automation.yoctoproject.org;
+	t=1797900301; i=@automation.yoctoproject.org;
 	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=32Z2ZEK5QAHmo2qyt4xmpNFR6KoEt+E1Op3w2piO010=;
-	b=nU2so8g+DEJfNwTE6AbafaRi8+zFQHJxw6l3VnQ+Z0PwSvGyurE+rMZWsz6TOs2/
-	zjOFAEnqTGhyVF4lp+0L9CcdUgxnsB91/iYQaV4o8gMwJaO5vikRryFmx1rrHl3Knv8
-	NccesAJ0LavHde5nsW4kXFdZSHdwXv3Vyx1D0s4Q=
+	bh=2f3adpYSL3m9FKzRAhcpltUxmMEJw0YkAz4bAJ1X5Cw=;
+	b=pMo8numwBS+QhtbQ8MmUL6df7RAIp8pVYDbD5mDBwZWoM+MieIX2/lfu5X+GJYec
+	20NdYaOBk2KhkdDoHCHp8vfYoXMbQiyUU4rZeIVdYFIqdylDUVKCpPWtUWBoMWkmH3k
+	ZwuHryPUKTv65qll7LrpOoqatQH0OPcONE38ofKQ=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797900300;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797900301;
 	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=32Z2ZEK5QAHmo2qyt4xmpNFR6KoEt+E1Op3w2piO010=;
-	b=A7V+VUzrZnzF4/LxP8EE97Y7Nv8Xw+3iTxJxqkA1z8nszEy1R5uU87Q+FHLVp7Yf
-	DsoEu26wyYUL+8eulQR1+hyhvaI/aPZ/mXJXcTEGirQOWFKrTQP/nS94xq3OPbtdPQa
-	lwA+yupL6+aDo4odDldfghY9Bc4UYca3IuuEWzDo=
+	bh=2f3adpYSL3m9FKzRAhcpltUxmMEJw0YkAz4bAJ1X5Cw=;
+	b=irl/XB8ILgZmRSc5gt5Oo4RK96+cdRvHFzUCVnxOAUr7XUAmR1sROSEr32EAbVIi
+	grn2KUlmY+fsZeSYRdKXC48oFs46dn5NLHAjYnGkkxEn1ovfeNbx7p8NHSYmvlRjB9b
+	hzc9+PCIaf2DgPbiUMVeD26TW5VetQTd0GLX6qZs=
 From: patchtest@automation.yoctoproject.org
 To: Yoann Congal <yoann.congal@smile.fr>
 CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [OE-core][blacksail 19/34] cpio: fix symlink regression from
- CVE-2026-66484 fix
-In-Reply-To: <021bb234dc31ec603e50c5c63355b695a7198bea.1797898656.git.yoann.congal@smile.fr>
-References: <021bb234dc31ec603e50c5c63355b695a7198bea.1797898656.git.yoann.congal@smile.fr>
+Subject: Patchtest results for [OE-core][blacksail 21/34] tar: fix archive compatibility regressions
+ from CVE-2026-5704 fix
+In-Reply-To: <28ed55453389fc20e44861dd5797802385bf83e3.1797898656.git.yoann.congal@smile.fr>
+References: <28ed55453389fc20e44861dd5797802385bf83e3.1797898656.git.yoann.congal@smile.fr>
 MIME-Version: 1.0" +         "
 Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a29b35703b-1f08abfc-5fc4-4240-9bce-f583b4280846-000000@us-west-2.amazonses.com>
-Date: Tue, 22 Dec 2026 00:45:00 +0000
+Message-ID: <010101a29b357422-5d69b517-1c76-4163-915c-da61a6a825fd-000000@us-west-2.amazonses.com>
+Date: Tue, 22 Dec 2026 00:45:01 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.22-54.240.27.30
+X-SES-Outgoing: 2026.12.22-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:45:09 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253541
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:45:10 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253542
 
 --NextPart
 Content-Type: text/plain
@@ -46,9 +46,9 @@ or more issues with the patch. Please see the log below for
 more information:
 
 ---
-Testing patch /home/patchtest/share/mboxes/blacksail-19-34-cpio-fix-symlink-regression-from-CVE-2026-66484-fix.patch
+Testing patch /home/patchtest/share/mboxes/blacksail-21-34-tar-fix-archive-compatibility-regressions-from-CVE-2026-5704-fix.patch
 
-FAIL: test Signed-off-by presence: A patch file has been added without a Signed-off-by tag: 'CVE-2026-66484-regression.patch' (test_patch.TestPatch.test_signed_off_by_presence)
+FAIL: test Signed-off-by presence: A patch file has been added without a Signed-off-by tag: 'CVE-2026-5704-regression_p2.patch' (test_patch.TestPatch.test_signed_off_by_presence)
 
 PASS: test CVE check ignore (test_metadata.TestMetadata.test_cve_check_ignore)
 PASS: test CVE tag format (test_patch.TestPatch.test_cve_tag_format)
