@@ -1,268 +1,122 @@
-Subject: Re: [wrynose][PATCH 1/1] rsync: upgrade 3.4.1 -> 3.5.1
+Subject: Re: [blacksail][PATCH] epiphany: Fix for CVE-2026-18487
 To: openembedded-core@lists.openembedded.org
-From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
-X-Originating-Location: Mumbai, Maharashtra, IN (151.186.177.21)
-X-Originating-Platform: Windows Edge 159
+From: "Parth Kansara" <parth.kansara@einfochips.com>
+X-Originating-Location: Ghaziabad, Uttar Pradesh, IN (182.76.141.106)
+X-Originating-Platform: Linux Firefox 161
 User-Agent: GROUPS.IO Web Poster
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 04:02:30 -0800
-References: <20261030042054.1345082-1-dkelaiya@cisco.com> <20261030042054.1345082-2-dkelaiya@cisco.com> <DMUHJWSRQ76T.6J7L5GYY9LLU@smile.fr> <193387.1796806022831584703@lists.openembedded.org> <DNG3M8WT66TM.3TDDILNYY00S4@smile.fr> <193387.1796819625386960827@lists.openembedded.org>
-In-Reply-To: <193387.1796819625386960827@lists.openembedded.org>
-Message-ID: <627753.1797940950669285245@lists.openembedded.org>
-Content-Type: multipart/alternative; boundary="cEodfStVdeoa1NiMpG7e"
+Date: Tue, 22 Dec 2026 05:41:52 -0800
+References: <20261221104357.1356881-1-parth.kansara@einfochips.com> <DNQLEPZJV9XA.3TUHEW6LDC5ZG@smile.fr>
+In-Reply-To: <DNQLEPZJV9XA.3TUHEW6LDC5ZG@smile.fr>
+Message-ID: <627753.1797946912724607881@lists.openembedded.org>
+Content-Type: multipart/alternative; boundary="0YPVF4VLHYQWAuolPLdn"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 12:02:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253562
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 13:41:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253563
 
---cEodfStVdeoa1NiMpG7e
+--0YPVF4VLHYQWAuolPLdn
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 21, 2026 at 11:09 PM, Yoann Congal wrote:
+
+>=20
+> On Mon Dec 21, 2026 at 11:43 AM CET, Parth Kansara via openembedded-core
+> wrote:
+>=20
+>> Pick the patch from [1], also referenced in the NVD report [2].
+>>=20
+>> [1] https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2897
+>> [2] https://nvd.nist.gov/vuln/detail/CVE-2026-18487
+>>=20
+>> Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+>> ---
+>> meta/recipes-gnome/epiphany/epiphany_50.6.bb | 1 +
+>> .../epiphany/files/CVE-2026-18487.patch | 88 +++++++++++++++++++
+>> 2 files changed, 89 insertions(+)
+>> create mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-18487.patc=
+h
+>=20
+> Hello,
+>=20
+> I think this CVE also apply to master, can you send it there do I can
+> review this here?
+>=20
+> Regards,
+> --
+> Yoann Congal
+> Smile ECS
+
 Hi Yoann,
 
-Please find the scarthgap series for rsync:
-https://lists.openembedded.org/g/openembedded-core/message/253434
+OE-Core master picked up the fix for CVE-2026-18487 with the Epiphany 51.0 =
+upgrade ( c3390cf400 ) and now ships 51.3. The master CVE report still flag=
+s it, and the affected range published in NVD has no upper bound. OE-Core u=
+pgrade ( https://git.openembedded.org/openembedded-core/commit/?id=3Dc3390c=
+f4009b8d202184de68f0b2f25728ae16a8 ) =C2=B7 GNOME 51.0 release notes. ( htt=
+ps://download.gnome.org/sources/epiphany/51/epiphany-51.0.news ) i have alr=
+eady sent a NVD and CNA version range update request.
 
-Thanks,
-Darsh
+Blacksail still ships Epiphany 50.6 and needs the backport. Yoann, could yo=
+u review this patch for Blacksail based on the fix already present in maste=
+r ?
 
-On Wed, Dec 9, 2026 at 06:03 PM, Devansh Patel wrote:
+Regards,
 
->=20
-> On Wed, Dec 9, 2026 at 03:06 PM, Yoann Congal wrote:
->=20
->> On Wed Dec 9, 2026 at 9:47 AM CET, Devansh Patel via openembedded-core
->> wrote:
->>=20
->>> On Sat, Nov 14, 2026 at 05:22 AM, Yoann Congal wrote:
->>>=20
->>>=20
->>>>=20
->>>> On Fri Oct 30, 2026 at 5:20 AM CET, Darsh Kelaiya -X (dkelaiya - E
->>>> INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wrote:
->>>>=20
->>>>=20
->>>>> From: Darsh Kelaiya <dkelaiya@cisco.com>
->>>>>=20
->>>>> Consolidate four OE-Core master upgrades into one Wrynose backport
->>>>> using the published rsync 3.5.1 release tarball.
->>>>>=20
->>>>> The TSC approved this exception to the stable branch policy for rsync
->>>>> on Scarthgap and Wrynose [1]. The upgrade avoids carrying the large
->>>>> security backport series and includes the regression fixes following
->>>>> 3.5.0. It also aligns the version with master and Blacksail.
->>>>>=20
->>>>> The release includes the earlier security fixes from 3.4.x and the
->>>>> 33 security fixes in 3.5.0. The affected version ranges differ betwee=
-n
->>>>> those CVEs. Version 3.5.1 fixes path handling, standard-stream access
->>>>> and other regressions introduced in 3.5.0 [2].
->>>>>=20
->>>>> Backport Changes:
->>>>> - Upgrade directly from Wrynose's 3.4.1 recipe to 3.5.1, folding the
->>>>> intermediate version updates and source patch refreshes together.
->>>>> - Remove CVE-2025-10158.patch because its fix is included in the
->>>>> release sources.
->>>>> - Refresh the three retained source patches and add the optional idn
->>>>> PACKAGECONFIG from master, disabled by default.
->>>>>=20
->>>>> Upstream 3.5.0 security fixes:
->>>>> CVE-2026-53802 CVE-2026-53803 CVE-2026-53785 CVE-2026-53784
->>>>> CVE-2026-53793 CVE-2026-53795 CVE-2026-53796 CVE-2026-53797
->>>>> CVE-2026-53799 CVE-2026-53800 CVE-2026-53801 CVE-2026-53783
->>>>> CVE-2026-53786 CVE-2026-53798 CVE-2026-53788 CVE-2026-53789
->>>>> CVE-2026-53791 CVE-2026-53790 CVE-2026-53792 CVE-2026-53794
->>>>> CVE-2026-70461 CVE-2026-70458 CVE-2026-70456 CVE-2026-70457
->>>>> CVE-2026-70459 CVE-2026-70464 CVE-2026-70455 CVE-2026-70453
->>>>> CVE-2026-70452 CVE-2026-70463 CVE-2026-70460 CVE-2026-70462
->>>>> CVE-2026-70454
->>>>>=20
->>>>> The original upgrade authors are credited as follows:
->>>>> - Richard Purdie: 3.4.1 -> 3.4.2 and 3.4.2 -> 3.4.4.
->>>>> - Jaipaul Cheernam: 3.4.4 -> 3.5.0 and 3.5.0 -> 3.5.1.
->>>>>=20
->>>>> [1] https://lists.openembedded.org/g/openembedded-core/message/248203
->>>>> [2] https://download.samba.org/pub/rsync/NEWS
->>>>>=20
->>>>> Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
->>>>> Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
->>>>> (cherry picked from commit 7ae818a6c3635bff7701c339174b6d281a507462)
->>>>> (cherry picked from commit 3f583855eece3b022dec3703e6622eedac0159e9)
->>>>> (cherry picked from commit 5a5de1c212718d3918dfbe9b6ab770dd76316d6f)
->>>>> (cherry picked from commit 6367a867b6a6079bf83eeffcc8bca5f5ec22b7ab)
->>>>> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
->>>>> ---
->>>>> ...-prototypes-to-function-declarations.patch | 78 ++++--------------=
--
->>>>> .../rsync/files/CVE-2025-10158.patch | 36 ---------
->>>>> .../rsync/files/determism.patch | 6 +-
->>>>> .../rsync/files/makefile-no-rebuild.patch | 6 +-
->>>>> .../rsync/{rsync_3.4.1.bb =3D> rsync_3.5.1.bb} | 4 +-
->>>>> 5 files changed, 23 insertions(+), 107 deletions(-)
->>>>> delete mode 100644 meta/recipes-devtools/rsync/files/CVE-2025-10158.p=
-atch
->>>>> rename meta/recipes-devtools/rsync/{rsync_3.4.1.bb =3D> rsync_3.5.1.b=
-b}
->>>>> (95%)
->>>>=20
->>>> Hello,
->>>>=20
->>>> I prefer we do not squash commits when cherry-picking from master:
->>>> * It is easier to compare with master and,
->>>> * if a bug triggers in a user system with the update (which might be t=
-he
->>>> case here), bisecting through intermediate versions might help.
->>>>=20
->>>> Given the near upcoming 6.0.5, I'll cherry-pick from master myself.
->>>>=20
->>>> Thanks! (and sorry that did not worked out)
->>>> --
->>>> Yoann Congal
->>>> Smile ECS
->>>=20
->>> Hi Yoann,
->>>=20
->>> Thanks for the update. Could you share the status of the rsync upgrade
->>> for Scarthgap? Were you planning to take it up in the next review
->>> cycle post yocto-v5.0.22 tag?
->>>=20
->>> I understood previously that you had planned to include the rsync
->>> upgrades for both Wrynose and Scarthgap in the upcoming release i.e
->>> v6.0.5 and 5.0.22. Please let me know what is the status.
->>=20
->> Hello,
->>=20
->> I rejected the sent upgrade for wrynose and by extension the same
->> upgrade for scarthgap. For wrynose, I did the cherry-pick myself but not
->> for scarthgap (I kind of expected someone would send a revised scarthgap
->> series and then forgot about it).
->>=20
->> The current status is that I'm now waiting for a scarthgap series that
->> looks like the wrynose series (not-squashed cherry-picks from master if
->> possible).
->>=20
->> If you want to see what patches are on my radar, you can look at
->> unarchived patches on patchwork: For example, scarthgap:
->> https://patchwork.yoctoproject.org/project/oe-core/list/?series=3D&submi=
-tter=3D&state=3D*&q=3Dscarthgap&archive=3D&delegate=3D
->>=20
->> Archived patches mean that I don't plan to take any actions with those.
->>=20
->> Regards,
->> --
->> Yoann Congal
->> Smile ECS
->=20
->=20
-> Hi Yoann,
->=20
-> Thanks for the clarification. We=E2=80=99re working on the rsync upgrade =
-for
-> Scarthgap and will send the patch series by tomorrow.
->=20
-> Thanks,
-> Devansh
->
+Parth Kansara
 
---cEodfStVdeoa1NiMpG7e
+--0YPVF4VLHYQWAuolPLdn
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div>Hi Yoann,<br /><br />Please find the scarthgap series for rsync:<br />=
-<a href=3D"https://lists.openembedded.org/g/openembedded-core/message/25343=
-4" target=3D"_blank" rel=3D"noopener">https://lists.openembedded.org/g/open=
-embedded-core/message/253434</a>&nbsp;<br /><br />Thanks,<br />Darsh</div>
-<div>&nbsp;</div>
-<div>On Wed, Dec 9, 2026 at 06:03 PM, Devansh Patel wrote:</div>
+<div>On Mon, Dec 21, 2026 at 11:09 PM, Yoann Congal wrote:</div>
 <div>
-<blockquote>
-<div>On Wed, Dec 9, 2026 at 03:06 PM, Yoann Congal wrote:</div>
-<div>
-<blockquote>On Wed Dec 9, 2026 at 9:47 AM CET, Devansh Patel via openembedd=
-ed-core wrote:<br />
-<blockquote>On Sat, Nov 14, 2026 at 05:22 AM, Yoann Congal wrote:<br /><br =
-/>
-<blockquote><br />On Fri Oct 30, 2026 at 5:20 AM CET, Darsh Kelaiya -X (dke=
-laiya - E<br />INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-core wr=
-ote:<br /><br />
-<blockquote>From: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br /><br />Conso=
-lidate four OE-Core master upgrades into one Wrynose backport<br />using th=
-e published rsync 3.5.1 release tarball.<br /><br />The TSC approved this e=
-xception to the stable branch policy for rsync<br />on Scarthgap and Wrynos=
-e [1]. The upgrade avoids carrying the large<br />security backport series =
-and includes the regression fixes following<br />3.5.0. It also aligns the =
-version with master and Blacksail.<br /><br />The release includes the earl=
-ier security fixes from 3.4.x and the<br />33 security fixes in 3.5.0. The =
-affected version ranges differ between<br />those CVEs. Version 3.5.1 fixes=
- path handling, standard-stream access<br />and other regressions introduce=
-d in 3.5.0 [2].<br /><br />Backport Changes:<br />- Upgrade directly from W=
-rynose's 3.4.1 recipe to 3.5.1, folding the<br />intermediate version updat=
-es and source patch refreshes together.<br />- Remove CVE-2025-10158.patch =
-because its fix is included in the<br />release sources.<br />- Refresh the=
- three retained source patches and add the optional idn<br />PACKAGECONFIG =
-from master, disabled by default.<br /><br />Upstream 3.5.0 security fixes:=
-<br />CVE-2026-53802 CVE-2026-53803 CVE-2026-53785 CVE-2026-53784<br />CVE-=
-2026-53793 CVE-2026-53795 CVE-2026-53796 CVE-2026-53797<br />CVE-2026-53799=
- CVE-2026-53800 CVE-2026-53801 CVE-2026-53783<br />CVE-2026-53786 CVE-2026-=
-53798 CVE-2026-53788 CVE-2026-53789<br />CVE-2026-53791 CVE-2026-53790 CVE-=
-2026-53792 CVE-2026-53794<br />CVE-2026-70461 CVE-2026-70458 CVE-2026-70456=
- CVE-2026-70457<br />CVE-2026-70459 CVE-2026-70464 CVE-2026-70455 CVE-2026-=
-70453<br />CVE-2026-70452 CVE-2026-70463 CVE-2026-70460 CVE-2026-70462<br /=
->CVE-2026-70454<br /><br />The original upgrade authors are credited as fol=
-lows:<br />- Richard Purdie: 3.4.1 -&gt; 3.4.2 and 3.4.2 -&gt; 3.4.4.<br />=
-- Jaipaul Cheernam: 3.4.4 -&gt; 3.5.0 and 3.5.0 -&gt; 3.5.1.<br /><br />[1]=
- <a href=3D"https://lists.openembedded.org/g/openembedded-core/message/2482=
-03" target=3D"_blank" rel=3D"noopener">https://lists.openembedded.org/g/ope=
-nembedded-core/message/248203</a><br />[2] <a href=3D"https://download.samb=
-a.org/pub/rsync/NEWS" target=3D"_blank" rel=3D"noopener">https://download.s=
-amba.org/pub/rsync/NEWS</a><br /><br />Signed-off-by: Richard Purdie &lt;ri=
-chard.purdie@linuxfoundation.org&gt;<br />Signed-off-by: Jaipaul Cheernam &=
-lt;jaipaul.cheernam@est.tech&gt;<br />(cherry picked from commit 7ae818a6c3=
-635bff7701c339174b6d281a507462)<br />(cherry picked from commit 3f583855eec=
-e3b022dec3703e6622eedac0159e9)<br />(cherry picked from commit 5a5de1c21271=
-8d3918dfbe9b6ab770dd76316d6f)<br />(cherry picked from commit 6367a867b6a60=
-79bf83eeffcc8bca5f5ec22b7ab)<br />Signed-off-by: Darsh Kelaiya &lt;dkelaiya=
-@cisco.com&gt;<br />---<br />...-prototypes-to-function-declarations.patch =
-| 78 ++++---------------<br />.../rsync/files/CVE-2025-10158.patch | 36 ---=
-------<br />.../rsync/files/determism.patch | 6 +-<br />.../rsync/files/mak=
-efile-no-rebuild.patch | 6 +-<br />.../rsync/{rsync_3.4.1.bb =3D&gt; rsync_=
-3.5.1.bb} | 4 +-<br />5 files changed, 23 insertions(+), 107 deletions(-)<b=
-r />delete mode 100644 meta/recipes-devtools/rsync/files/CVE-2025-10158.pat=
-ch<br />rename meta/recipes-devtools/rsync/{rsync_3.4.1.bb =3D&gt; rsync_3.=
-5.1.bb}<br />(95%)</blockquote>
-Hello,<br /><br />I prefer we do not squash commits when cherry-picking fro=
-m master:<br />* It is easier to compare with master and,<br />* if a bug t=
-riggers in a user system with the update (which might be the<br />case here=
-), bisecting through intermediate versions might help.<br /><br />Given the=
- near upcoming 6.0.5, I'll cherry-pick from master myself.<br /><br />Thank=
-s! (and sorry that did not worked out)<br />--<br />Yoann Congal<br />Smile=
- ECS</blockquote>
-Hi Yoann,<br /><br />Thanks for the update. Could you share the status of t=
-he rsync upgrade<br />for Scarthgap? Were you planning to take it up in the=
- next review<br />cycle post yocto-v5.0.22 tag?<br /><br />I understood pre=
-viously that you had planned to include the rsync<br />upgrades for both Wr=
-ynose and Scarthgap in the upcoming release i.e<br />v6.0.5 and 5.0.22. Ple=
-ase let me know what is the status.</blockquote>
-Hello,<br /><br />I rejected the sent upgrade for wrynose and by extension =
-the same<br />upgrade for scarthgap. For wrynose, I did the cherry-pick mys=
-elf but not<br />for scarthgap (I kind of expected someone would send a rev=
-ised scarthgap<br />series and then forgot about it).<br /><br />The curren=
-t status is that I'm now waiting for a scarthgap series that<br />looks lik=
-e the wrynose series (not-squashed cherry-picks from master if<br />possibl=
-e).<br /><br />If you want to see what patches are on my radar, you can loo=
-k at<br />unarchived patches on patchwork: For example, scarthgap:<br /><a =
-href=3D"https://patchwork.yoctoproject.org/project/oe-core/list/?series=3D&=
-amp;submitter=3D&amp;state=3D*&amp;q=3Dscarthgap&amp;archive=3D&amp;delegat=
-e=3D" target=3D"_blank" rel=3D"noopener">https://patchwork.yoctoproject.org=
-/project/oe-core/list/?series=3D&amp;submitter=3D&amp;state=3D*&amp;q=3Dsca=
-rthgap&amp;archive=3D&amp;delegate=3D</a><br />Archived patches mean that I=
- don't plan to take any actions with those.<br /><br />Regards,<br />-- <br=
- />Yoann Congal<br />Smile ECS</blockquote>
+<blockquote>On Mon Dec 21, 2026 at 11:43 AM CET, Parth Kansara via openembe=
+dded-core wrote:<br />
+<blockquote>Pick the patch from [1], also referenced in the NVD report [2].=
+<br /><br />[1] <a href=3D"https://gitlab.gnome.org/GNOME/epiphany/-/work_i=
+tems/2897" target=3D"_blank" rel=3D"noopener">https://gitlab.gnome.org/GNOM=
+E/epiphany/-/work_items/2897</a><br />[2] <a href=3D"https://nvd.nist.gov/v=
+uln/detail/CVE-2026-18487" target=3D"_blank" rel=3D"noopener">https://nvd.n=
+ist.gov/vuln/detail/CVE-2026-18487</a><br /><br />Signed-off-by: Parth Kans=
+ara &lt;parth.kansara@einfochips.com&gt;<br />---<br />meta/recipes-gnome/e=
+piphany/epiphany_50.6.bb | 1 +<br />.../epiphany/files/CVE-2026-18487.patch=
+ | 88 +++++++++++++++++++<br />2 files changed, 89 insertions(+)<br />creat=
+e mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-18487.patch</block=
+quote>
+Hello,<br /><br />I think this CVE also apply to master, can you send it th=
+ere do I can<br />review this here?<br /><br />Regards,<br />-- <br />Yoann=
+ Congal<br />Smile ECS</blockquote>
 </div>
-<div>Hi Yoann,<br /><br />Thanks for the clarification. We&rsquo;re working=
- on the rsync upgrade for Scarthgap and will send the patch series by tomor=
-row.<br /><br />Thanks,<br />Devansh</div>
-</blockquote>
+<div>
+<p>Hi Yoann,</p>
+<p>OE-Core <code>master</code> picked up the fix for CVE-2026-18487 with th=
+e Epiphany 51.0 upgrade (<code>c3390cf400</code>) and now ships 51.3. The m=
+aster CVE report still flags it, and the affected range published in NVD ha=
+s no upper bound. <a id=3D"menurdu" class=3D"fui-Link ___1q1shib f2hkw1w f3=
+rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fjoy568 figsok6 f1s184ao f=
+1mk8lai fnbmjn9 f1o700av f13mvf36 f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo8=
+6v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a f1h8hb77 f1lqvz6u f=
+10aw75t fsle3fq f17ae5zn" title=3D"https://git.openembedded.org/openembedde=
+d-core/commit/?id=3Dc3390cf4009b8d202184de68f0b2f25728ae16a8" href=3D"https=
+://git.openembedded.org/openembedded-core/commit/?id=3Dc3390cf4009b8d202184=
+de68f0b2f25728ae16a8" target=3D"_blank" rel=3D"noreferrer noopener" aria-la=
+bel=3D"Link OE-Core upgrade">OE-Core upgrade</a> &middot; <a id=3D"menure1"=
+ class=3D"fui-Link ___1q1shib f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w=
+7gpdv fk6fouc fjoy568 figsok6 f1s184ao f1mk8lai fnbmjn9 f1o700av f13mvf36 f=
+1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyr=
+je f1p93eir f1nev41a f1h8hb77 f1lqvz6u f10aw75t fsle3fq f17ae5zn" title=3D"=
+https://download.gnome.org/sources/epiphany/51/epiphany-51.0.news" href=3D"=
+https://download.gnome.org/sources/epiphany/51/epiphany-51.0.news" target=
+=3D"_blank" rel=3D"noreferrer noopener" aria-label=3D"Link GNOME 51.0 relea=
+se notes">GNOME 51.0 release notes. </a>i have already sent a NVD and CNA v=
+ersion range update request.</p>
+<p>Blacksail still ships Epiphany 50.6 and needs the backport. Yoann, could=
+ you review this patch for Blacksail based on the fix already present in <c=
+ode>master</code>?</p>
+<p>&nbsp;</p>
+<p>Regards,</p>
+<p>Parth Kansara</p>
 </div>
 
---cEodfStVdeoa1NiMpG7e--
+--0YPVF4VLHYQWAuolPLdn--
