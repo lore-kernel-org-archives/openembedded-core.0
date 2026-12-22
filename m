@@ -1,361 +1,156 @@
-Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.70335.1797924195363876925
+Received: from AM0PR02CU008.outbound.protection.outlook.com (AM0PR02CU008.outbound.protection.outlook.com [52.101.72.30])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.70755.1797926515380030055
  for <openembedded-core@lists.openembedded.org>;
- Mon, 21 Dec 2026 23:23:15 -0800
+ Tue, 22 Dec 2026 00:01:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=Hd9OKSMk;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.178.238, mailfrom: prvs=6816964c95=himaniramesh.barde@windriver.com)
-Received: from pps.filterd (m0250812.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5UBpW4025378;
-	Tue, 22 Dec 2026 07:00:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=jpnCQRlzp
-	2guVLlj2aosto4L40HqGwQbdcltKgr7Giw=; b=Hd9OKSMk/A1a64yxueXNYpXB2
-	AC1if+4QFgPzVuARBI+kFPg28s6HZUbzsyBDF5Im5lmFTolJFTgqGmW6QtNuYhp5
-	ZQp4OyS8rsxbxyB0Dg3BAloHyNavgkV8boDDJ115vTIZ8VhF+CDzSi3lZ/mKv30l
-	1hn9agYDmoJQDJRRYNxJsfxaYXEA4FvzzvZtxyadJsjXM7reGmaS0a7fMbOYZ0KI
-	aQQmhVmbMm9usbilIv4jNMQmrYVjoSD9m7sXCHFvo+gl33yWrNBXD4xT98GRwUgI
-	5SC3L3ojlj0iMf/KB4+UXpx+B8HHSkXAv2Ao1Nzeiq24vaxAgfPhyqZ0ZQsLQ==
-Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jngw7jyju-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 22 Dec 2026 07:00:16 +0000 (GMT)
-Received: from ala-p2exch01.corp.ad.wrs.com (10.11.226.101) by
- ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.1.2507.61; Mon, 21 Dec 2026 23:00:15 -0800
-Received: from ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) by
- ala-p2exch01.corp.ad.wrs.com (10.11.226.101) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.46; Mon, 21 Dec 2026 23:00:15 -0800
-Received: from oak-lpgbuild10.wrs.com (10.11.232.110) by
- ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) with Microsoft SMTP Server id
- 15.1.2507.61 via Frontend Transport; Mon, 21 Dec 2026 23:00:15 -0800
-From: Himani Ramesh Barde <HimaniRamesh.Barde@windriver.com>
-To: <openembedded-core@lists.openembedded.org>
-CC: <paul@pbarker.dev>, <richard.purdie@linuxfoundation.org>,
-        <Randy.MacLeod@windriver.com>, <Shiva.Komati@windriver.com>,
-        "Himani Ramesh
- Barde" <HimaniRamesh.Barde@windriver.com>
-Subject: [PATCH] oeqa/core/utils/concurrencytest: Send test output over a separate pipe
-Date: Tue, 22 Dec 2026 07:00:13 +0000
-Message-ID: <20261222070013.2538246-1-HimaniRamesh.Barde@windriver.com>
-X-Mailer: git-send-email 2.54.0
-MIME-Version: 1.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX8HfICAZ41pm8
- mzVHrpE6XvCPbH0vl1LXC/YO6xwNZeE4d3NEZyXc90tmKHWDvUe6reI6+ThOPfdYWZlqugBgqpI
- OEGZFlqLspMQ1MAajigmI1O90GQ2nH6jup/KyT9qk6B6OhsWJsVQT13ShCJ/nAAJiJleA2xNk6p
- zWKRY94/YGLP7RMlYURIAw2enmdrAmoG1syWOPnrC96BjORtn4nLfi/p+6HEkNzmQV0pgCdzGSI
- mBRIS4+kuiEYzcMbng69fK1dD7ASOtjqEdPaybZ2DLI8OE5lX/xiYYTScfNq5ISfaaQ/opwmuR7
- TlhQnv03pp9Wpy5aPW1aahMF3UDU3SX/lmD/CXbM/4tNTgsBsrRpB3Nu7hdNpSDT4qAYGEyv83x
- HYNepEcne5dH6rg9rwcEsWvvOdvunnbPZtW1IgSE5uWXQwgoPFJLt7QaQOXSIA9Rq67WE4eFGDe
- ZgY8JrwfyWQLMJQl+lw==
-X-Proofpoint-GUID: a7GoHsjm-r-kPpgcRUkAPp_WkKx4PzJh
-X-Authority-Analysis: v=2.4 cv=BugIUoX5 c=1 sm=1 tr=0 ts=6b2a2001 cx=c_pps
- a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
- a=fTW__CHxibyLmBMfj2wP:22 a=t7CeM3EgAAAA:8 a=R32nXD7QSl9lHRlza_YA:9
- a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-ORIG-GUID: a7GoHsjm-r-kPpgcRUkAPp_WkKx4PzJh
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX0a+8wxVRLfyd
- DG7WfQITUecBQUMjivEmr0zXh1xQo414mloyH3RlFbfZGn3lQFfPn25NZ7VnX33z6IsSxhT4gd8
- 7uGb+BKJqQw9cYGQuBmJdHScpPq8JBZsQrSEhk8J+WSBKAts0Xfi
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1011 bulkscore=0 impostorscore=0 malwarescore=0
- lowpriorityscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220017
-Content-Transfer-Encoding: 8bit
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 07:37:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253550
+ dkim=pass header.i=@ericsson.com header.s=selector2 header.b=eYoqvDmq;
+ spf=pass (domain: ericsson.com, ip: 52.101.72.30, mailfrom: daniel.turull@ericsson.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b2DQbr3xVElhGtXBV4V52u+ZUeb0lEVWI6LBC4GJMKKjKenU3B/E/r9NrTu4CJUdYZar8si6egZJYiBqfXk+lQ5L18wtJ3u5RE6FPozpQ2uPQfkY8eSMLrmtsP4EIhQ1KgXQ2NMtuDIY9FJ2DOrjlO/Q703OfjH1UJAlfOzMs7o29/gsihIlvI4qkz2QViUglgxd5N5FR4JCdCaE6F9a1lV7ypY4VHcRg3MY9Xov9xMfsWmU6/BEY0u//2SjZGj3kbOITk4aKU5PPFo1WvBZzt+GZBWlV0h14Uuc1ugqtcwIfkNOzsOFLOxA+pIdouZR8cCIVDFYsUCBFrZS6h7iQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FUmb7jnwSgC7W9Cbtpy+9tMadQnr/kGV02iG3ciuumM=;
+ b=cC7ihIMEkS33tuufaeH6u0PzwitwO2n8lXKnsEHrHxdkxNmmsc2jesB0a2CV4TKZk8iBc/mr9SAr5we2TY7Xw1F6zSqZRPuh7ZloqNlH+8HRZYhqYkx3N3R9YMspjWD/Cx5aiZwwC4mZEw0fyrRVoYMpaGrEihMV0Ketw2IyJXPfPdgNbXm/Vjl5hPdJMKIK9v2pQSJ073CFESQiEI55/H3k2HkJLGFw3kwJhj0n8Jti0fUAY+MLFzKC20YnvEaYuBrvoD25+Z3kS0JQT+VVobWTMlBBw596G/2ZKXyNyywtfIaspDnXl+YHaozQBoymsfn7is7kM/YUALJ0intF+w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=ericsson.com; dmarc=pass action=none header.from=ericsson.com;
+ dkim=pass header.d=ericsson.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ericsson.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FUmb7jnwSgC7W9Cbtpy+9tMadQnr/kGV02iG3ciuumM=;
+ b=eYoqvDmqUrtz+Hn4kvgOTzbA1JlkxQHwDar506a5DAldJfGfD3KeKkbTPRPkW9jegovQ8qXObEI+oyTW+X1LRXcWHbSodjzbsi+bBvxAXkm8YS9baEBTvLlzio/GE0itShIAzG0MgBB02O4WiP1XOEFdmK8ndeAESkiO0JpCDew+HOkXRSHCAE9F7eLm5omAWD2osvVFbu8TzJG8bCb93zkV+AhCA/rUzDuNr78cg3YhIwZkb0OF+WA7WCiNVGwyebX059WPwv7gdVaz1WjWN2THbhpnbu+hbovnD68JJkLH6Y1flykYxY9485/+nwzayiYzbYyKvQvnSXIrtqmbTA==
+Received: from AM7PR07MB6437.eurprd07.prod.outlook.com (2603:10a6:20b:140::11)
+ by GVXPR07MB11421.eurprd07.prod.outlook.com with HTTP via P2P; Tue, 22 Dec
+ 2026 08:01:51 +0000
+Received: from AM7PR07MB6437.eurprd07.prod.outlook.com
+ ([fe80::fb9c:237c:ec12:2db0]) by AM7PR07MB6437.eurprd07.prod.outlook.com
+ ([fe80::fb9c:237c:ec12:2db0%5]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 08:01:51 +0000
+From: Daniel Turull <daniel.turull@ericsson.com>
+To: "marek.vasut@mailbox.org" <marek.vasut@mailbox.org>,
+	"alex.kanavin@gmail.com" <alex.kanavin@gmail.com>
+CC: "openembedded-core@lists.openembedded.org"
+	<openembedded-core@lists.openembedded.org>,
+	"richard.purdie@linuxfoundation.org" <richard.purdie@linuxfoundation.org>,
+	"mathieu.dubois-briand@bootlin.com" <mathieu.dubois-briand@bootlin.com>
+Subject: Re: [OE-core] [PATCH] lib/oe/patch: Restore Upstream-Status regex
+ into qa.py
+Thread-Topic: [OE-core] [PATCH] lib/oe/patch: Restore Upstream-Status regex
+ into qa.py
+Thread-Index: AQHdj0FceGvxO0rtKEaeIqGkaKIFxrdkPqwAgAARlQCABGahAA==
+Date: Tue, 22 Dec 2026 08:01:51 +0000
+Message-ID: <b9e8bf2072ea60c89bfb29e25a80abbba4b7f28c.camel@ericsson.com>
+References: <20261218224423.554153-1-marek.vasut@mailbox.org>
+	 <CANNYZj-=tEvdafzOZFm7HnEvNco5Sp-3EzXruXX=EB3YtOdknQ@mail.gmail.com>
+	 <463ba487-9060-4040-9706-798d05d26fe8@mailbox.org>
+In-Reply-To: <463ba487-9060-4040-9706-798d05d26fe8@mailbox.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+user-agent: Evolution 3.52.3-0ubuntu1.1 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=ericsson.com;
+x-ms-traffictypediagnostic: AM7PR07MB6437:EE_|GVXPR07MB11421:EE_
+x-ms-publictraffictype: Email
+client-request-id: 072ea8d6-391e-4413-8974-a1fc7fea6d59
+request-id: 3d30c077-d465-48f1-445d-08df6001d60b
+x-ms-office365-filtering-correlation-id: 3d30c077-d465-48f1-445d-08df6001d60b
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|10070799003|38070700021|22082099003|18002099003|10067099003|261009223027099003|261022113327099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003|4143699003|56012099006|11063799006;
+x-microsoft-antispam-message-info: d/Wk1zBuLKYY3ZiDS1/PuzxlXKdkMYUEfScf1p/PRZ1DshuBW2arhmZcbneaoB+Rh+x4ey8yFE9fQP7UVV/JIVJB85s7Pa+33TiYZq1GmmH1TZjL3kt4AA3WX7zfnaioDZ2ca2dGewvCe1W4Z6+jMuhBwK6k3gqDdEI4v5jr4sfE0w950RwydUz8sREMHIh+d+ggL9sso3UoxgOfZdQIsGHQqevUgLMOXoXx4na4XJmF4sizeseRx14/N6j5RfDdL3zDwJe/OPdBlC1kq8Pc2ONv9k7J70ASYz4Yt871Axk/c35VlYoMaNfFOMZGbw84X8cw78JdZ+UmEl/HkHFp5EK2s2FnyFls1WlE9sCbrW/QCS3RbgIiIzPgIYnot2+R75OgwXin4tPuOWYZLO8z7oFtn9zJRNgTTiE9GRVfDaduQ5s7pZ6lz1lhXDwS/yUlLh9QuglrqDM1FqbGxRpgoqu1lTLIlpu8XNQCsrR70GK/9akB6WAblw022PmM99J3mhxJ9O8dUBYBFxwqTb7+fSV0fPM0QzNv0KTBTgajpfHMADk09mSTr5esQhqW7v3oghBIot3A/rzm/MPHwOCOoep/pGyKZNV5uX6IbGmP1FQHMPP02b2MIr521oWh+hvSO0AinQua/yWih9p/uXNxyXll2q2knUsHrMWllsBEP0f5VjBP2ARJmf6bn4oEUtjEGreOLSuMRxVUl8dSrR8OgZeVN1yYMpc0Sn4oDDe8/Xo=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(10070799003)(38070700021)(22082099003)(18002099003)(10067099003)(261009223027099003)(261022113327099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?Ti9RM2xzd09PdGpyVFZNZTdmam80eE05RFVoK1J4ck5CODhtUHZBTVpzL21X?=
+ =?utf-8?B?VGdjcUEwN0YrZmVoV0x1M2U3SlJsYloza2lRR2Q1UFk1bW04cC8rdzJtNVlP?=
+ =?utf-8?B?cHF3dFNDOXlVVGVWYmNSOWRmNnRvK1hmdlEyK1VVWGcyUDhNVFFpY3FQUDRD?=
+ =?utf-8?B?S3N0M1Q3ckhYcXc1b2hIcEVTS0NzenFDZTRUYVVvYzlaS204Nnd6ZFhiRnZM?=
+ =?utf-8?B?WlJXTHdxbVFLMVRDNXBhN3dlM3RPdk56c3Q0eDdTM1MzMEpNS0NyL2hnRkZm?=
+ =?utf-8?B?c1JxRzdGdWNwc1RlcjcySmRYRzRmQVZQSk5XUVFhZUZZUDJXbWM0Qm5Yc3ow?=
+ =?utf-8?B?aWRCeVIrSExia29zaFNTR1lhYVNLYXpOc3BmSW0xODN3bXI4SFNCa2EraXBy?=
+ =?utf-8?B?UU9vWVdOQy9CNjkxdHYzdUV4TVh2M1BndUtGQUhjb2txOXpWWldJZkV6WklX?=
+ =?utf-8?B?ZmFYSFVSQ0VWUFRVb3FNcEJvdnJmYlZXMU9FOGYyVjFHK0NjcmhraUxURE5n?=
+ =?utf-8?B?S3hWWGFtcXp5R2ZlWjV2ZVM0ZklmWitQR3Y1MzVsWTBEQUd4dEo1YUg3dFZa?=
+ =?utf-8?B?NDR5U05WZVc1ZEx5NThGcS9zUW9IdVpMWnd5TXl4SE5iMFNjU2RIRGZxUDNJ?=
+ =?utf-8?B?cHpTMzRtdnF1dmFLQWZ0em1TSzFjZ0FRUGpBeC92T1ZRRUhXanByOXhJR0Zo?=
+ =?utf-8?B?T1FaUG43NlQyWGxqQm5CRVFBZ1RNYkFaUC9iUmRKc1hjUjlZUTFZazZHVDBo?=
+ =?utf-8?B?RmtvekNmOTFCaVZBekYxcW5DTktwMWhXM2V0Z3c5dEpybXF1VkZwWTZ1WFNi?=
+ =?utf-8?B?eXdubG9nTVlMQzJnekE4a0xrQzNzNklxeDU2dS9aSjFsQ2dscngzcFdTcC9j?=
+ =?utf-8?B?VUErZGUvMjd2YVJxWGJ1dFlzRmZsd1Rnc2hlL3k4MUcwc2htL1NUR280LytM?=
+ =?utf-8?B?Wkw1K2t4Vkl3YTNab2xyOG0wRngzdEtlWTFKekVvSFFrcHFUa0dMWHdXbnpC?=
+ =?utf-8?B?dlhGeTE0cVBzakhmeHZoYzJnVWpQbTZrUDV1L1REQTJPVEVDNllMdUk1Y1Jp?=
+ =?utf-8?B?dkxxSGZSUk11NUh3bVd1U2NJbllzdmlGeUtHZU9yaExjR3B2RlJDcHVjSVUw?=
+ =?utf-8?B?WExGVDFYVE5XaXpHbUJhdm94Z3lkRVlWajVTWUZHUXhvU1p6L0x4Qlc5Vi91?=
+ =?utf-8?B?TW9TTFIrQ0VWSXIzZFNUcFZGcDFxeHdBNk9TNTc2aXM1bU5uTmR1NnNXVEdh?=
+ =?utf-8?B?cjFtK3l1eEZ1TXk2SlBUR1ovMU5Gam1raXFPYUxWbUlzR0NNV0xNVGhUQkZz?=
+ =?utf-8?B?YU9pUXB0dVpYVVFCNU84SXhCN0ZMTzBoOC9lWjhKYzNnR1VSdUFtRjErMVhC?=
+ =?utf-8?B?aTFJZnpSNVZpM2d3MDZBZEZTdTd4cmRlZFJpLzd6eG1sMUNpei82RVNkbG53?=
+ =?utf-8?B?SGNVUVFRMjU5bnFJWmNVSWpqZm90NzhKMEVNeUhsN3JSbTI1Y053eG92ZWRH?=
+ =?utf-8?B?RzlNTTBHSW44NmlyZUQwdWZDc0VzZkFvei9XL25iTGx6Tkd6L0pQa0lOa2di?=
+ =?utf-8?B?bSs4OGVjVmZlcDBCVUtSdlVIeU9UL1pya2tPRGVSTW5YSUVXMXJTNUordVNE?=
+ =?utf-8?B?eFJGaTZhMGJDZGxhamp5MERaeGxVQ1lzak5jSDg3QWtiM0YxWmkvZ3o1NzlP?=
+ =?utf-8?B?Q3VWVzhXMHdHaVRyNjR0V2U3eHJuN2JmblkxMjJLQm1xbHlHa1M4YlBLMzQ2?=
+ =?utf-8?B?WThDV3VxWXZVNUtFblFScVpCdXFCR3VVK2JKQVJSN01SdFFicVdScmI0MkNR?=
+ =?utf-8?B?MlpueHN3TWZPVkhaeWhzSG5LVlM1Uzg2WVlDY2haeWZwelRQUVdtbWYweHJm?=
+ =?utf-8?B?bkk3dnN5QTVRYUh5MGdTTVFBbVNoOTNvUEVhUGZzbFRFYm4wS1lyVnc2TjRs?=
+ =?utf-8?B?UXQyWXhMKzhsNFhRMlZiOFFQR3d3MCtUbW44N25zUDJMbHZNdVNXbEl6RDFX?=
+ =?utf-8?B?d1pnOGtjc0NIa3EwSGc3c2F3WGkvaXkrQnRBcGJ3TTJleitlTjJXL1plQTdZ?=
+ =?utf-8?B?RitDQlk1ZUc1SU5yZXY0MmRvYyt4U1V1VUpxT0tKNnlXSkx0TDlneDFkSlVk?=
+ =?utf-8?B?SjV6bXZjYXR2S0RLdWh2K3ozNFVvYXdKSnJFSjlKeUJjTmlqT09SbW1EWXVj?=
+ =?utf-8?B?dXY5RmtYQUFNL2ZXeURSKzdlbEFlMGU1dDdLdEw4K2x3UG8wa1V3ZEcyRDc5?=
+ =?utf-8?B?QTVKZjljcUhWLy9TZ21rWXNsSk5HTlpBQnpSck45V0dBR29rampUald2UjR6?=
+ =?utf-8?B?MWhaTVZ4K2IyV3g5Q1NFT056SlJrZnF6eVdCTG5FcDBSYTFDb0xqdTRVMEY4?=
+ =?utf-8?Q?wBIWpFXQYXDCjEwQnjvU8R+82nXb/iizsyAX3mywA4dAG?=
+x-ms-exchange-antispam-messagedata-1: tQFhFonWIBT2ES9kXaZgskoO+Ekr+e3VNN0=
 Content-Type: text/plain; charset="utf-8"
+Content-ID: <11E540C0D8E40648920E08F85E022B8E@eurprd07.prod.outlook.com>
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-OriginatorOrg: ericsson.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AM7PR07MB6437.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3d30c077-d465-48f1-445d-08df6001d60b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 08:01:51.1641
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 92e84ceb-fbfd-47ab-be52-080c6b87953f
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: dBifa2Vp/7LQlODBLU8KSahTYtVgTyd1Fyu+w6X6YJqZAM5mQs0A+PaBVT3ELXtSmPQiRXPWtZrTQ01+ck4ct4Gn//6LTBm1GwX5lvbs08o=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR07MB11421
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 08:02:03 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253551
 
-The test processes sent the subunit results and the tests' stdout/stderr
-down the same pipe. Output written while a result was being sent, e.g. by
-a command a test ran, could land in the chunked details and break the
-parser with "chunk header invalid", losing the rest of the results.
-
-Send stdout/stderr over their own pipe, kept drained by a thread in the
-parent. Before each result the process writes a marker to that pipe so
-each result is still given only that test's output. Add a test which
-sends extraresults while a process writes to stdout.
-
-[YOCTO #16242]
-
-Signed-off-by: Himani Ramesh Barde <HimaniRamesh.Barde@windriver.com>
----
- meta/lib/oeqa/core/tests/cases/noise.py      |  31 +++++
- meta/lib/oeqa/core/tests/test_concurrency.py |   6 +
- meta/lib/oeqa/core/utils/concurrencytest.py  | 128 ++++++++++++++++---
- 3 files changed, 148 insertions(+), 17 deletions(-)
- create mode 100644 meta/lib/oeqa/core/tests/cases/noise.py
-
-diff --git a/meta/lib/oeqa/core/tests/cases/noise.py b/meta/lib/oeqa/core/tests/cases/noise.py
-new file mode 100644
-index 0000000000..3589fc47ca
---- /dev/null
-+++ b/meta/lib/oeqa/core/tests/cases/noise.py
-@@ -0,0 +1,31 @@
-+#
-+# Copyright OpenEmbedded Contributors
-+#
-+# SPDX-License-Identifier: MIT
-+#
-+
-+import subprocess
-+import time
-+
-+from oeqa.core.case import OETestCase
-+
-+class NoiseTest(OETestCase):
-+
-+    @classmethod
-+    def setUpClass(cls):
-+        # A process which inherited stdout keeps writing newlines while the
-+        # results are sent, like output from commands run by tests
-+        cls.noise = subprocess.Popen(["sh", "-c", "while :; do echo; done"])
-+
-+    @classmethod
-+    def tearDownClass(cls):
-+        cls.noise.kill()
-+        cls.noise.wait()
-+
-+    def _extraresults(self):
-+        # extraresults are sent as chunked details, which noise can break
-+        time.sleep(0.02)
-+        self.extraresults = {self.id(): {"data": "x" * 10000}}
-+
-+for _i in range(30):
-+    setattr(NoiseTest, "testNoise%02d" % _i, NoiseTest._extraresults)
-diff --git a/meta/lib/oeqa/core/tests/test_concurrency.py b/meta/lib/oeqa/core/tests/test_concurrency.py
-index 0f382308b2..91c5cfdb4e 100644
---- a/meta/lib/oeqa/core/tests/test_concurrency.py
-+++ b/meta/lib/oeqa/core/tests/test_concurrency.py
-@@ -80,5 +80,11 @@ class TestConcurrency(TestBase):
-             self.assertEqual(count, len(seen), msg=progress)
-         self.assertEqual(seen, failed)
- 
-+    def test_concurrent_noise(self):
-+        # Output from the tests must not break the results being sent
-+        statuses = self._statuses(['noise'], processes=1)
-+        self.assertEqual(len(statuses), 30)
-+        self.assertNotIn('UNKNOWN', statuses.values())
-+
- if __name__ == '__main__':
-     unittest.main()
-diff --git a/meta/lib/oeqa/core/utils/concurrencytest.py b/meta/lib/oeqa/core/utils/concurrencytest.py
-index d495665e02..b53f375908 100644
---- a/meta/lib/oeqa/core/utils/concurrencytest.py
-+++ b/meta/lib/oeqa/core/utils/concurrencytest.py
-@@ -23,6 +23,7 @@ import threading
- import time
- import io
- import json
-+import select
- import subunit
- 
- from queue import Queue
-@@ -43,6 +44,80 @@ _all__ = [
-     'partition_tests',
- ]
- 
-+#
-+# The stdout/stderr of a test process, read from a pipe separate to the one
-+# the subunit results are sent on. Output written while a result is being
-+# sent could otherwise land in the middle of it and break the parser.
-+#
-+# Before sending each result the process writes a marker to this pipe, so
-+# the output up to the marker is that test's even if the process has gone
-+# on to the next test by the time the parent handles the result. The marker
-+# has a random part so output from the tests can't be mistaken for it.
-+#
-+class TestOutput:
-+
-+    def __init__(self, fd, marker):
-+        self.fd = fd
-+        self.marker = marker
-+        self.buf = bytearray()
-+        self.lock = threading.Lock()
-+        self.eof = False
-+        self.stopping = False
-+        self.thread = threading.Thread(target=self._drain, daemon=True)
-+        self.thread.start()
-+
-+    def _read(self, maxreads):
-+        # Read what is in the pipe without blocking, at most maxreads times
-+        # so a process writing continuously can't keep us here. Returns
-+        # whether anything was read. Called with self.lock held.
-+        read = False
-+        for _ in range(maxreads):
-+            if self.eof or not select.select([self.fd], [], [], 0)[0]:
-+                break
-+            data = os.read(self.fd, 65536)
-+            if not data:
-+                self.eof = True
-+            self.buf += data
-+            read = True
-+        return read
-+
-+    def _drain(self):
-+        # Keep the pipe drained so the process can't block writing to it
-+        while not self.eof and not self.stopping:
-+            if select.select([self.fd], [], [], 0.5)[0]:
-+                with self.lock:
-+                    self._read(16)
-+
-+    def write(self, data):
-+        # Anything on the results pipe which isn't subunit, e.g. a traceback
-+        # written by the process before it exits
-+        with self.lock:
-+            self.buf += data
-+
-+    def next_output(self):
-+        # The output of the test whose result is being handled. The marker
-+        # was written before the result was sent so it is in the pipe now.
-+        with self.lock:
-+            while True:
-+                pos = self.buf.find(self.marker)
-+                if pos != -1:
-+                    output = bytes(self.buf[:pos])
-+                    del self.buf[:pos + len(self.marker)]
-+                    return output
-+                if not self._read(16):
-+                    break
-+            # No marker, e.g. a result the process sent without one
-+            output = bytes(self.buf)
-+            self.buf.clear()
-+            return output
-+
-+    def close(self):
-+        # Processes which inherited the pipe, e.g. left behind by a test, may
-+        # keep it open so don't wait for EOF
-+        self.stopping = True
-+        self.thread.join()
-+        os.close(self.fd)
-+
- #
- # Patch the version from testtools to allow access to _test_start and allow
- # computation of timing information and threading progress
-@@ -58,9 +133,6 @@ class BBThreadsafeForwardingResult(ThreadsafeForwardingResult):
-         # here would swap sys.stdout/stderr in each reader thread, unlocked,
-         # and could leave them replaced after the tests have run.
-         self.outputbuf = output
--        # The process' output accumulates in outputbuf; this is how much of
--        # it was given to earlier results
--        self.outputoffset = 0
-         self.finalresult = finalresult
-         self.finalresult.buffer = True
-         self.target = target
-@@ -88,13 +160,11 @@ class BBThreadsafeForwardingResult(ThreadsafeForwardingResult):
-                     test.id())
-         finally:
-             self.semaphore.release()
--        # The process runs its tests one at a time, so the output since the
--        # previous result is this test's. stdout and stderr share one pipe so
--        # it is all given as stderr.
--        output = self.outputbuf.getvalue()
--        self.finalresult._stderr_buffer = io.StringIO(initial_value=output[self.outputoffset:].decode("utf-8"))
-+        # Only give this test's output. stdout and stderr share one pipe,
-+        # separate to the results, so it is all given as stderr.
-+        output = self.outputbuf.next_output()
-+        self.finalresult._stderr_buffer = io.StringIO(initial_value=output.decode("utf-8", errors="replace"))
-         self.finalresult._stdout_buffer = io.StringIO()
--        self.outputoffset = len(output)
-         super()._add_result_with_semaphore(method, test, *args, **kwargs)
- 
- class ProxyTestResult:
-@@ -144,7 +214,24 @@ class ExtraResultsDecoderTestResult(ProxyTestResult):
-         return method(test, *args, **kwargs)
- 
- class ExtraResultsEncoderTestResult(ProxyTestResult):
-+    def __init__(self, target, outputmarker=None):
-+        super().__init__(target)
-+        self.outputmarker = outputmarker
-+
-+    def _endOutput(self):
-+        # The test's output goes on a separate pipe to the results. Write it
-+        # out and mark its end before sending the result, see TestOutput.
-+        sys.stdout.flush()
-+        sys.stderr.flush()
-+        if self.outputmarker:
-+            os.write(sys.stdout.fileno(), self.outputmarker)
-+
-+    def addSkip(self, test, reason = None, **kwargs):
-+        self._endOutput()
-+        return self.result.addSkip(test, reason, **kwargs)
-+
-     def _addResult(self, method, test, *args, exception = False, **kwargs):
-+        self._endOutput()
-         if hasattr(test, "extraresults"):
-             extras = lambda : [json.dumps(test.extraresults).encode()]
-             kwargs = kwargs.copy()
-@@ -235,8 +322,9 @@ class ConcurrentTestSuite(unittest.TestSuite):
-                 process_result.stop()
-             raise
-         finally:
--            for testserver in testservers:
--                testserver[0]._stream.close()
-+            for testserver, _, output in testservers:
-+                testserver._stream.close()
-+                output.close()
- 
-     def _run_test(self, testserver, process_result, queue):
-         try:
-@@ -266,6 +354,9 @@ def fork_for_tests(concurrency_num, suite):
-         # Also clear each split list so new suite has only reference
-         process_tests[:] = []
-         c2pread, c2pwrite = os.pipe()
-+        # The tests' stdout/stderr go on a separate pipe to the results
-+        outread, outwrite = os.pipe()
-+        outputmarker = b"\0oeqa-end-of-test-output-" + os.urandom(16).hex().encode() + b"\0"
-         # Clear buffers before fork to avoid duplicate output
-         sys.stdout.flush()
-         sys.stderr.flush()
-@@ -276,6 +367,7 @@ def fork_for_tests(concurrency_num, suite):
-                 newbuilddir = None
-                 stream = os.fdopen(c2pwrite, 'wb')
-                 os.close(c2pread)
-+                os.close(outread)
- 
-                 (builddir, newbuilddir) = suite.setupfunc("-st-" + str(ourpid), selftestdir, process_suite)
- 
-@@ -286,13 +378,14 @@ def fork_for_tests(concurrency_num, suite):
-                 newsi = os.open(os.devnull, os.O_RDWR)
-                 os.dup2(newsi, sys.stdin.fileno())
- 
--                # Send stdout/stderr over the stream
--                os.dup2(c2pwrite, sys.stdout.fileno())
--                os.dup2(c2pwrite, sys.stderr.fileno())
-+                # Send stdout/stderr over their own pipe, not the results stream
-+                os.dup2(outwrite, sys.stdout.fileno())
-+                os.dup2(outwrite, sys.stderr.fileno())
-+                os.close(outwrite)
- 
-                 subunit_client = TestProtocolClient(stream)
-                 subunit_result = AutoTimingTestResultDecorator(subunit_client)
--                unittest_result = process_suite.run(ExtraResultsEncoderTestResult(subunit_result))
-+                unittest_result = process_suite.run(ExtraResultsEncoderTestResult(subunit_result, outputmarker))
-                 if ourpid != os.getpid():
-                     os._exit(0)
-                 if newbuilddir and unittest_result.wasSuccessful():
-@@ -319,9 +412,10 @@ def fork_for_tests(concurrency_num, suite):
-             os._exit(0)
-         else:
-             os.close(c2pwrite)
-+            os.close(outwrite)
-             stream = os.fdopen(c2pread, 'rb')
--            # Collect stdout/stderr into an io buffer
--            output = io.BytesIO()
-+            # Collect stdout/stderr from their pipe
-+            output = TestOutput(outread, outputmarker)
-             testserver = ProtocolTestCase(stream, passthrough=output)
-             testservers.append((testserver, numtests, output))
-     return testservers, totaltests
--- 
-2.54.0
-
+T24gU2F0LCAyMDI2LTEyLTE5IGF0IDEzOjQ5ICswMTAwLCBNYXJlayBWYXN1dCB3cm90ZToNCj4g
+W1lvdSBkb24ndCBvZnRlbiBnZXQgZW1haWwgZnJvbSBtYXJlay52YXN1dEBtYWlsYm94Lm9yZy4g
+TGVhcm4gd2h5IHRoaXMgaXMgaW1wb3J0YW50IGF0IGh0dHBzOi8vYWthLm1zL0xlYXJuQWJvdXRT
+ZW5kZXJJZGVudGlmaWNhdGlvbiBdDQo+IA0KPiBPbiAxMi8xOS8yNiAxMjo0NiBQTSwgQWxleGFu
+ZGVyIEthbmF2aW4gd3JvdGU6DQo+ID4gT24gRnJpLCAxOCBEZWMgMjAyNiBhdCAyMzo0NCwgTWFy
+ZWsgVmFzdXQgdmlhIG9wZW5lbWJlZGRlZC1jb3JlDQo+ID4gPG1hcmVrLnZhc3V0PW1haWxib3gu
+b3JnQGxpc3RzLm9wZW5lbWJlZGRlZC5vcmc+IHdyb3RlOg0KPiA+IA0KPiA+ID4gICBkZWYgY2hl
+Y2tfdXBzdHJlYW1fc3RhdHVzKGZ1bGxwYXRoKToNCj4gPiA+ICAgICAgIGltcG9ydCByZQ0KPiA+
+ID4gLSAgICBpbXBvcnQgb2UucGF0Y2gNCj4gPiA+ICAgICAgIGtpbmRhX3N0YXR1c19yZSA9IHJl
+LmNvbXBpbGUociJeLip1cHN0cmVhbS4qc3RhdHVzLiokIiwgcmUuSUdOT1JFQ0FTRQ0KPiA+ID4g
+PiByZS5NVUxUSUxJTkUpDQo+ID4gPiAtICAgIHN0cmljdF9zdGF0dXNfcmUgPSBvZS5wYXRjaC5V
+UFNUUkVBTV9TVEFUVVNfUkUNCj4gPiA+ICsgICAgc3RyaWN0X3N0YXR1c19yZSA9IHJlLmNvbXBp
+bGUociJeVXBzdHJlYW0tU3RhdHVzOg0KPiA+ID4gKFBlbmRpbmd8U3VibWl0dGVkfERlbmllZHxJ
+bmFwcHJvcHJpYXRlfEJhY2twb3J0fEluYWN0aXZlLVVwc3RyZWFtKSgNCj4gPiA+IC4rKT8kIiwg
+cmUuTVVMVElMSU5FKQ0KPiA+ID4gDQo+ID4gDQo+ID4gVGhpcyBkdXBsaWNhdGVzIHRoZSByZWdl
+eCBleHByZXNzaW9uIGluIHR3byBkaWZmZXJlbnQgcGxhY2VzLiBDYW4gaXQgYmUNCj4gPiByYXRo
+ZXIgbW92ZWQgc29tZXdoZXJlIHNvIGl0IHJlbWFpbnMgYXMgYSBzaW5nbGUsIGNvbW1vbiBkZWZp
+bml0aW9uPw0KPiBJIGNhbiBpbnRyb2R1Y2UgYSBzZXBhcmF0ZSBzb21ldGhpbmcucHkgLCBvciBo
+YXZlIHBhdGNoLnB5IGltcG9ydCBxYS5weQ0KPiAoaXMgdGhhdCBhbiBvcHRpb24/KSA/DQoNCkhp
+IE1hcmVrLA0KICANClRoYW5rcyBmb3IgdGhlIGZpeC4gVGhlIGJyZWFrYWdlIGlzIGZyb20gbXkg
+Y29tbWl0LCBhbmQgSQ0Kb25seSB0ZXN0ZWQgaXQgaW5zaWRlIGJpdGJha2UsIG5vdCBwYXRjaHJl
+dmlldy5weSBzdGFuZGFsb25lLg0KICANCkJvdGggb2YgeW91ciBvcHRpb25zIHdvcmsgYW5kIG5l
+aXRoZXIgY3JlYXRlcyBhIGNpcmN1bGFyIGltcG9ydDoNCiAgDQogIDEuIERlZmluZSBVUFNUUkVB
+TV9TVEFUVVNfUkUgaW4gcWEucHkgYW5kIGhhdmUgcGF0Y2gucHkgdXNlDQogICAgIG9lLnFhLlVQ
+U1RSRUFNX1NUQVRVU19SRS4gSXQncyB0aGUgc21hbGxlciBjaGFuZ2UsIGJ1dCBxYS5weSBpcyBh
+DQogICAgIHNsaWdodGx5IG9kZCBob21lIGZvciBhIHBhdGNoLXJlbGF0ZWQgcmVnZXguDQogIDIu
+IFB1dCBpdCBpbiBhIHNtYWxsIG5ldyBtb2R1bGUgdGhhdCBib3RoIHFhLnB5IGFuZCBwYXRjaC5w
+eSBpbXBvcnQuDQogICAgIENsZWFuZXIgcGxhY2VtZW50LCBhdCB0aGUgY29zdCBvZiBhbiBleHRy
+YSBmaWxlLg0KICANCkkgZG9uJ3QgaGF2ZSBhIHN0cm9uZyBwcmVmZXJlbmNlLiBSaWNoYXJkLCBB
+bGV4YW5kZXIsIHdoaWNoIG9uZSB3b3VsZCB5b3UgcmF0aGVyDQpoYXZlPyBNYXJlaywgY291bGQg
+eW91IHNlbmQgYSB2MiB3aXRoIHRoYXQgb25lPw0KICANClRoYW5rcywNCkRhbmllbA0K
