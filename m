@@ -1,111 +1,134 @@
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.144.1797958623722908993
+Received: from PA4PR04CU001.outbound.protection.outlook.com (PA4PR04CU001.outbound.protection.outlook.com [40.107.162.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3107.1797967192076742131
  for <openembedded-core@lists.openembedded.org>;
- Tue, 22 Dec 2026 08:57:04 -0800
+ Tue, 22 Dec 2026 11:19:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=IGrn6EHP;
- spf=pass (domain: smile.fr, ip: 209.85.221.54, mailfrom: fabien.thomas@smile.fr)
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so583252f8f.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 08:57:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797958622; x=1798563422; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0ByqrQKe+Q/DZlsKLtM6pEV6pEH1PQ3DxjEv6nOq/8M=;
-        b=IGrn6EHPoqENyA50L82BnPMp2mlr17gFBdj+XiTiP4NmUG/Q65QOEnkFMX58I7buMZ
-         eST6rXDuq+pK9rG0coaRvbneFhR5//eAaiEjKfXobBBhIjKyZPT99fnh1efSN/pfvHZH
-         fejbo67S1QOcbRHVai9ZkSh7Wzgl16peQO0dEwWVdOcYLevOBJO5Mu9EQFeXjl7BgRmq
-         HLKpBp0AYHSgD4WElo3jtq+ydQPi6Kfbh6P8hmzwtphO86FNmdPkKhk/eXLneqQWuM65
-         ky7OO5GnEpuat60MAZpEGm7j+2rzJMTKnuDl+Ze4tdcnImlrb48kxMMhjiX5o4uR/YAo
-         an9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797958622; x=1798563422;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0ByqrQKe+Q/DZlsKLtM6pEV6pEH1PQ3DxjEv6nOq/8M=;
-        b=FSAGtQ5e5nmk1hSBiDiXrXET6bQjzrzlUxRVWXqdYZb87l0SeMYMNs+efqbr8UbyyR
-         QdeVQwrQnxBtZzgNwv7dxJEAAYrA3VBM0DJCq/hWNYfb3xSMS/bN+e93ThjsZvfwY0di
-         j+7xc4iV+xZcsywG4yn05yxazo21meBx3dBy61/6gXM8A2IqWOT5dhpuw/t4oM3aohtT
-         zQ4DZNXSz1Hl3V1PeeuMTU0k0UhO11kiDQpJsDOXa/B3yg32G8ETJi3W28TplaN7fHM0
-         lIgawqTQ3nw2Iwc6z3Q9fbwVL4iMrxRWEiQav7/c+ksEfgJO6WaeALsXPnebWUDDykul
-         tQug==
-X-Forwarded-Encrypted: i=1; AL+hErGIEdJG05F8BUB7Lsm2igz2G3LBzz+CD6I/KFz/4Je7OJrn6iUTV/QF8NpNzFokvqOuTrSEHj8cHVnEDtbsOX2WzA==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uFKY4s53NAWX2SLMzr3KQc4UcPPlsrtKV8muaQ74Bu7fX41uUnE
-	6SLNjX36nHJDBqoLHdXOxQj5jkJUXM1Hx5qobXTB9iQBnYfyXYrG793XvbbM0MHZ7Ck=
-X-Gm-Gg: AZFdTZe1rDIDPaDRPAxKxXkrZd5zIz2IvjExCx3BzwjmnoG5QJE8CsFnrn2v5K4FjK6
-	Cqaa4jfbpHLoi4VeKBQCCAu6WgWSxCRvwMyJ6Aatnd5S837PVzaKKW6fxRYkfOdzoOZmBwcYjsp
-	7txLUqBDe/YI3z/bGtkMrn5t+tMGQZ8avxDaoMMuXdUOrYxpEjSejGmTLGlnvBKPjnJFrZkuJoM
-	UXNjGC2tmKFuUHTw/hwH/3ehTfcoceNvuiC6U3FY1+MMkp+IP/MRHrO+hPUt/ibjmDCWumRIaYe
-	n3bvh2Ch2QIAevTYBn6cRtn0Lbln39XGFsCjDIrFJfUUzLZc0282KplYP6cMhQwA7oqlcjT60QW
-	x1sQo+J5z2WK6OabPrVIdv/jTAgtpsPRH8H32YAKIqUdsJOrxgk+2sEmXm3002KQZy8iHibyCCq
-	x5LYJ5mbWAyVkQBXScVRPC+2xqWyTncxDIu3YuKJqAtsTiT26K8iUytR5QCEEDoDS2HI8u9mWWq
-	WnuxN0bauc/FeKTu1+8bZOIeLaAfAbR0l5Sq2jXYWtUH4s604TexDTfrwExNBm+xswpXsdBks/6
-	ndcaBUN6TlH5l5AQb2x2/SCnuI24DsBi/vk/DrL0lMPRi7bh/FxWpPbeGII9UTkO7qHGxWSg5Qk
-	d3detDdDX0zhmOxKQMPxKdy7I3JIJYvIbJXVFM3i58wHYVpuUGNdOTPg645uQdLscx+eg9YySH3
-	C/KhRE4LT3E5yhopVPgFG0fhSwo1V75XYbx9kMSkv9ZZN74B5SqXK6I+MV4I1uYOiHsuWiWUUdI
-	X4=
-X-Received: by 2002:a05:6000:40dd:b0:4e5:11ba:915e with SMTP id ffacd0b85a97d-4effe7bd462mr6114613f8f.43.1797958622112;
-        Tue, 22 Dec 2026 08:57:02 -0800 (PST)
-Return-Path: <fabien.thomas@smile.fr>
-Received: from localhost (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efb1526b15sm20687855f8f.0.2026.12.22.08.57.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 08:57:01 -0800 (PST)
-Mime-Version: 1.0
+ dkim=fail reason="dkim: body hash did not verify" header.i=@axis.com header.s=selector1 header.b=C8Y/U6gJ;
+ spf=pass (domain: axis.com, ip: 40.107.162.43, mailfrom: peter.kjellerstedt@axis.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aGt5fWXR/SZA2KI/ADMCx9Pqfsa8PpbVkYrvBd9h518VZ1HS4Y47ML9g6UDGrAt8gs7puzv4H8/KN2twtdfaHEP8WyF85NdWbuIxGvO8M6sI6MvMRfgmdrB5ojWlFQHH45nwGF1tnBgzubrZLWkxTyd8ns9uHtai4rk16p/+l4F/syB0ITFJE8nEuPXMpCzNEhEfRDmNb25NQ0H/WlSoeUSgpzc7f7fNq/BmF354umOzaUmWmKvMotCPaFK0tEilTaayl9MQAyIfRT5enHWY5qx+NZgN7V9f/AHaQcAKmoMLlxUtqUGYzZNSrKLyDhXBTcbZ9+U8BPvxLqxknJ/f0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yK7B/utMkZLbnkFNQZsOxp8BoA+87ipTPBT4HQJC2tU=;
+ b=rW/h94k65PsYAF6YJ18oDepppYg1KA/EmcYb+QsONCUbAOUhMcePhgjOi5fBOTFDmZXFrLlkbDHUwpAEovaYE61Ez69JBy1olAHJQqf2tPXHLlTJ/qL3AhsbORuJm1q8JAz9tu2jNBwHjHuGHYborYVBNYHSE36UZ1AmDn+c6D6zYAG6Pb2RZqKJIlPIDCPJ7M7utXSjnd45HxXUDISwP0qQPooqjhjmFCVxA6U7YU4wN1gF7yxyEfEUMjfJwW8/9mDlfGkyMrx1W/vfSyV+6fuaWVxNZzxLhjHHjL2nu9DMkNMuNVQaSiNbXOTfaRHVUE8rD5EsUlMIJmIOwIFINA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
+ smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
+ header.from=axis.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yK7B/utMkZLbnkFNQZsOxp8BoA+87ipTPBT4HQJC2tU=;
+ b=C8Y/U6gJcSJNE+fI9pr8so3fPrTAck5V9QvGZas8wI8PZSf1Oxt4b/WsOhY4z7H7uhYWdxZnVx2Wscsjkiwh0VmcqBB7nV4Jdz2Jhje/VxaE2pKDzDPFDmClUrlFmAavhhPRrPrvCxp7W/iORjjvTyCeMniSfK/WYFRRtI6jrfA=
+Received: from DU2PR04CA0348.eurprd04.prod.outlook.com (2603:10a6:10:2b4::9)
+ by PA3PPF4843D8DFE.eurprd02.prod.outlook.com (2603:10a6:108:1::6c) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 19:19:47 +0000
+Received: from DU2PEPF00028D10.eurprd03.prod.outlook.com
+ (2603:10a6:10:2b4:cafe::27) by DU2PR04CA0348.outlook.office365.com
+ (2603:10a6:10:2b4::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Tue,
+ 22 Dec 2026 19:19:47 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ DU2PEPF00028D10.mail.protection.outlook.com (10.167.242.24) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.13 via Frontend Transport; Tue, 22 Dec 2026 19:19:46 +0000
+Received: from se-mail10w.axis.com (10.20.40.10) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Tue, 22 Dec
+ 2026 20:19:46 +0100
+Received: from se-intmail02x.se.axis.com (10.4.0.28) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Tue, 22 Dec 2026 20:19:46 +0100
+Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
+	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 860822AC3
+	for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 20:19:46 +0100 (CET)
+Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
+	id 7E75312AFE1; Tue, 22 Dec 2026 20:19:46 +0100 (CET)
+From: Peter Kjellerstedt <pkj@axis.com>
+To: <openembedded-core@lists.openembedded.org>
+Subject: [PATCH] configfragments.py: Add an --enabled parameter for list-fragments
+Date: Tue, 22 Dec 2026 20:19:42 +0100
+Message-ID: <20261222191942.1296824-1-pkj@axis.com>
+X-Mailer: git-send-email 2.43.0
+MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 17:57:01 +0100
-Message-Id: <DNRF4ZZC6UEU.3VDNA07NJBL06@smile.fr>
-Subject: Re: [OE-core] [scarthgap][PATCH 3/8] liburcu: upgrade 0.14.2 ->
- 0.14.3
-From: "Fabien Thomas" <fabien.thomas@smile.fr>
-To: <jaipaul.cheernam@est.tech>, <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.22.1
-References: <20261218124518.54785-1-jaipaul.cheernam@est.tech>
- <20261218124518.54785-4-jaipaul.cheernam@est.tech>
-In-Reply-To: <20261218124518.54785-4-jaipaul.cheernam@est.tech>
+Return-Path: peter.kjellerstedt@axis.com
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028D10:EE_|PA3PPF4843D8DFE:EE_
+X-MS-Office365-Filtering-Correlation-Id: f6a3624a-023e-49e3-7363-08df60608ab8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|82310400026|11063799006|56012099006|6133799003|3023799007|18002099003|261028144727099003|261009223027099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: /eOeNSnAEB8dUMDMj7LuTo0NmcJVz7vlb/VrLU+oL0ZphCkgJV1LuJ01dy5olEr6jhXvqxQMXDnUlFLJuqhsyx61G6nRZeVZhJZVflHvFvQS/mDx0Wgy4rq8OzV2yuugxSOeO961PehJBd06P/7kJZThBywctuKZkNUsP1vkgBvP3v7Iup/ELeo+ThV5gktmbEqy89b2/vnwnTtkMb8vYfg25fpjUjCWITo08vB2aAnV8m8Kjh/v2UjI5H7ts1xrYdipRpUq3jNTARY0IEJVwUir/qqgW6Q793uGIk7Cc5ctST1cFkFxFhh0Bdw9ugDl20gvD1qkwEQECRoTFVJ1cWifgM2w1c+PcFuB3w7Zuhzi1excaBcYF0YQpX4T/NIdx5k7LLUWBtjd4mig9H7JiBwlJ9DxJy84FmVwLpyyRRVZ7ljZmILCy6vJ8du4zBZPv0b7wKrVuvc0Rhu2Jaro0RGPCpXtQlkKx51uLwn1481vBMUgnWgWAiZHyI3i06KFv5T0qzID94jou1fUXrEc+qQKgX6PXeLuU+X4VBuJX91eMlD6xp0TXcDHHYbcyhM1ustOANO4LNdFsB3bs3vWMHJf9Y1HJZwxzYkMSTr+clTYyHQTsptP7lpnl+FmMsvWKTut1kJheEgz2kZ+4IESd3BLYhgdfwAdt6z0VzsXWm/bmRGDxsOpJ4m4Ta81c/NhQAB0mKnXMH8J8z29kwsRHA==
+X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(82310400026)(11063799006)(56012099006)(6133799003)(3023799007)(18002099003)(261028144727099003)(261009223027099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: AZP5lsbQmW09o9/47+3fWMxzEilYrdcLLQTJiJquLFJQybjD7eAITdqM0Kt6EqyxBHatHxAd4SvhnrDHlN6HllcNkJI0OjJuY8p5o6mAThKrM5vIIb9Up7M9c7ZsVTgS+Zj/ZACEGe66QJ+vKGezvwnbH6PuxOdvLi/nTwbhgDH0iIMQqvkFnxne8Lgg6P+XkPLj4ybhohWpXfhDmUI3RZv5VGoKzvobun/0zmUXg3xfzaL8anHDLT8UyTkzOiu4HBcqkEutESKj+8oyy74oqvQwyImY02ML1IzC+pR2VvVgu/MhD9+ZmzpR+1bUfl4cEU1dtCqHQfZ2FD1KmlQbUEgDspvbxJtSDuTOlgQEjfsF3usHaSXhhxWAEue/CN2AgVXmFFNO0eBg0vXTwQrWbuByxSe09zh9OchYsIagk+NJik2kzZUl0nZytZMhKhDV
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 19:19:46.9855
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f6a3624a-023e-49e3-7363-08df60608ab8
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028D10.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA3PPF4843D8DFE
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 16:57:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253572
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 19:19:53 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253573
+Content-Type: text/plain; charset="utf-8"
 
-On Fri Dec 18, 2026 at 1:45 PM CET, Jaipaul Cheernam via openembedded-core =
-wrote:
-> Release information: [1]
->
-> 2026-09-11 Userspace RCU 0.14.3
-> 	* call-rcu worker: set CPU affinity on first non-empty dequeue
-> 	* Fix: leaky wfcq tests
-> 	* Fix: test_build.c: Test output mismatch
-> 	* Fix: workqueue leaks mutexes on FreeBSD
-> 	* Fix: call-rcu leaks mutexes on FreeBSD
-> 	* call_rcu: pin per-CPU worker at thread startup
-> 	* urcu-pointer: Add rcu_dereference_sym2() taking the pointer address
-> 	* urcu-pointer: Fix missing memory ordering in rcu_dereference_sym()
->
-> [1] https://github.com/urcu/userspace-rcu/blob/v0.14.3/ChangeLog
->
-> Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
-> ---
->  .../liburcu/{liburcu_0.14.2.bb =3D> liburcu_0.14.3.bb}            | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->  rename meta/recipes-support/liburcu/{liburcu_0.14.2.bb =3D> liburcu_0.14=
-.3.bb} (91%)
+With `bitbake-config-build --quiet list-fragments --enabled`, only the
+names of the enabled fragments are listed. This allows for getting the
+active fragments without having to write a parser for the otherwise very
+wordy output.
 
-Hi Jaipaul,
+Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
+---
+ meta/lib/bbconfigbuild/configfragments.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-I can=E2=80=99t merge this upgrade yet: 0.14.3 and 0.15.7 are linked releas=
-es=20
-that fix the same bugs[1], and wrynose is still at 0.15.6.
-
-Could you upgrade wrynose to 0.15.7 first?=20
-Then this one can go into scarthgap.
-
-[1] https://lore.kernel.org/all/2e21853b-8c0b-4a70-8591-bd778b210d6f@effici=
-os.com/=20
-
-Regards,
---=20
-Fabien Thomas
-Smile
+diff --git a/meta/lib/bbconfigbuild/configfragments.py b/meta/lib/bbconfigb=
+uild/configfragments.py
+index 46fe3588d6..f70aea9fad 100644
+--- a/meta/lib/bbconfigbuild/configfragments.py
++++ b/meta/lib/bbconfigbuild/configfragments.py
+@@ -79,6 +79,12 @@ class ConfigFragmentsPlugin(LayerPlugin):
+         allfragments =3D self.discover_fragments()
+=20
+         all_enabled_fragments =3D (self.tinfoil.config_data.getVar('OE_FRA=
+GMENTS') or "").split()
++
++        if args.enabled:
++            for fragment in sorted(all_enabled_fragments):
++                print(fragment)
++            return
++
+         all_builtin_fragments =3D (self.tinfoil.config_data.getVar('OE_FRA=
+GMENTS_BUILTIN') or "").split()
+         print_builtin_fragments(all_builtin_fragments, all_enabled_fragmen=
+ts)
+=20
+@@ -200,6 +206,7 @@ class ConfigFragmentsPlugin(LayerPlugin):
+=20
+         parser_list_fragments =3D self.add_command(sp, 'list-fragments', s=
+elf.do_list_fragments, parserecipes=3DFalse)
+         parser_list_fragments.add_argument("--confpath", default=3Ddefault=
+_confpath, help=3D'Configuration file which contains a list of enabled frag=
+ments (default is {}).'.format(default_confpath))
++        parser_list_fragments.add_argument('--enabled', action=3D'store_tr=
+ue', help=3D'Only print the names of the enabled fragments')
+         parser_list_fragments.add_argument('--verbose', '-v', action=3D'st=
+ore_true', help=3D'Print extended descriptions of the fragments')
+=20
+         parser_enable_fragment =3D self.add_command(sp, 'enable-fragment',=
+ self.do_enable_fragment, parserecipes=3DFalse)
