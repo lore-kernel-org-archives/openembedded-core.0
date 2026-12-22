@@ -1,127 +1,259 @@
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.70479.1797927302557571608
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.71172.1797927652434536465
  for <openembedded-core@lists.openembedded.org>;
- Tue, 22 Dec 2026 00:15:02 -0800
+ Tue, 22 Dec 2026 00:20:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=BkYEgndR;
- spf=pass (domain: smile.fr, ip: 209.85.221.41, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ed488691d9so278883f8f.1
-        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:15:02 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=UkcTM/C7;
+ spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: ragaprasanth@gmail.com)
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38acbc73b74so967009eec.0
+        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 00:20:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797927652; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hgKRwGYAqcACevFuhLPb1ITx++RtHDV1u4TZFahbgc306QoxdXoTIgue+aBbXQGqWC
+         c5p50Rxj/CWzrpWd82ansqcYFuS6/ZrYrjkMocZ8DfigqQc75HxnaJkqTdkiQBKxSclN
+         pItVSVSzUhL7XuqyL1tj5kujkFANFqVBSXXBYPzorcsY5PmBNRzUnKDr6JpSQ7/IElli
+         XLom7Zcn/m0LbhCsxDf5lnlYy31mHnLOn9192x0GN+CdP3njyCph1annpOJU/+H5eYIF
+         OVKxPukc3ikW+s9/9yg4KLG7QPZWNAVc50wFt/YymEjljmEnKln3dJTInbfALvGEjcM/
+         /p6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=O4CKJZxMgtzc7ej59fooEDTia+4aUXWQDf+5whiDzm8=;
+        fh=o+/xkHdvcZat8bTNo9F5aQfR2JTnLRY8oRYr4FmVHSI=;
+        b=MhUrt5Wm9zf0U0s85iqrTHhA5NS0PO3i2q5wqXGg2TGi1vvIntUCzzdwsBJzlhy6My
+         B9+/8ucnfSTERC6s1/bo0t2gu/X+xvPfAnRRQggb+Z5d99ZJ47tP0mWnD6GkQ5AeJSU0
+         53NLKM1J0F1PbdyV7UXDQFeuFlGkKJ81gYvQDQxFpaGEpqsONmD6yeupKFIzoKF0pRmD
+         iDLP80jf9vWJKXP6gBiwhF7UOQ2fv82HL63j2xui59cFWJFXD52TJntJBEceSNVr5GRq
+         DllDwPT71bscZJGsgAtv+hANcXnvaltobEhW/EGW5urf/5nZ8nh1OWLeLOLbSqcE0MR4
+         vy8Q==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1797927301; x=1798532101; darn=lists.openembedded.org;
-        h=in-reply-to:references:cc:from:subject:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HnYfJS57cYAii3ujP9A6x1hz6hPlxWBuQ5EYhuB7A5g=;
-        b=BkYEgndR8wjotK/TUYmBOYriJQzcfywhEvdwvxWewJ27IiT1JbKoRlZmqU0oAADxon
-         LwMga3xPheUdDGw8v9eXnCN6DyAfKh9BKCujbmpDMjl3EV+xbKuP6Ot4t0J50GLfeaQZ
-         idj3mDgMR4Hc1DsfHm91KBjRQwOxYvABShmObDAMaA2soQAC/c+zxFCra1MRug2JyVIu
-         ngEC0L9F2CyOQSGvR2ML09tZ8J+2UYxDS5FPJuMJn5aX0F0iSM3jP7RR2RK2SS32SJs3
-         NxKWhhkgaQb2mLf6o9aK8V885G+xc7R4XoXFbckKL2qDpghUZXKGFYbue9iwPOMGfi1z
-         KrNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797927301; x=1798532101;
-        h=in-reply-to:references:cc:from:subject:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797927652; x=1798532452; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HnYfJS57cYAii3ujP9A6x1hz6hPlxWBuQ5EYhuB7A5g=;
-        b=S/oZAX0YEHNXjtpkkO7ngW7SSjw2EEdeTb1675zzZs6+eTD3Dw41ANyuapyN8U1j+h
-         a7mhihgrL9tFQVhkd53J8/9H+WbPE8yJSIUHdfVhFyYHl6zqnfHVJXnkYhz7fNDSKbAM
-         1xgfBw4vRMKye/SBU8AOcNkGy/RidbTRIc4XNtl58ruik+umfs3M5rHuQ0lizglK/s5Y
-         TNSi9b139m19QaWoxjrDs/28ByQhxF/rCPpnUygCiffBVxKU0mON29Zt2RiBmmth5rrX
-         HszG+sW/PAU6VDor8ED+qI/371lxJdaVwbYv3nXlemGJkoVwQvj6jGReEhprshqkH0gW
-         jOQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfr2Frt5fiRxq4AO+Y0g+JtCY96tjWUg26MvIqOnkzRav46qdVKHZebrUMeDKqEFyJ96aa0SimahtobJ+S5TD7wg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uGozd/AcVTA0ylVRFEBdooKaeWBnbzfQdJQE+Knua9c1xDufZcq
-	iGf7nqoWqi8dovXy6T1JrbkXoj2TMM31ylCGXqxDQXWci3jH7qGRm7RxVVxWvPpW0sw=
-X-Gm-Gg: AZFdTZfnWOA1Yk9j13YS9nIz8MpTjFRXlgDe6T+BVnOZBjKExNMbimAbrQzAkRl54RX
-	oiW7yG9cftDnT1GoZeCPmlTdbieBG4uiWEiqLo0MPTbRBtrkDY69H/QP6Ysden4swBkCfA/XJ0G
-	raTRwdMweiOWBiCLj4imcWvRF0o/ouWT5dWt995i7/NbYLW9oqX9zRIZ26A+jLIl8E/trP/fCj0
-	M7fVsZrHeTpe67A3UE1Y7BbEVSK59JI1l+bDtctn1e1eC03Cj6XmG34CtUrIE7ye9XmcKYWOqXT
-	Ba46rlmoI0MLEb2BbAiM6aG9lwzOrOjgjsOkGMIGmEoxo21cvm9aI7IVKrKdq7pzVbrN1wwIkGe
-	/3M68Y6t6nHD8Cwhby+gTcvHHRE+y1FmrkBmhtfv+vhMtickROkECbtDxt7k9hI0bsYSGQ41yCo
-	Xt+Ci/oL/EAhlw500+D9rS6M3jePo+TGSzKZEmU5GO1Zp3Sw0GJ9pyl4OHi8cqjiiaOiG89p3Kv
-	qhYAsdWJ5gnYnsnMgXzVa2URS7/mJhcFNGBOjU0H/NUot797QnMy+3E7g9mOYllJOXqZDN7VCyO
-	FFtIzQTExwc3OeGMog1Ys36RHUsUev9eFktFzzzt/qSacwg5bs3DLBVOuQ5SiyBMqycqtDG2jOh
-	IacWfQ9Lw94X46NbvRfOIXyL6sulqnyCzkM9prg==
-X-Received: by 2002:a05:6000:40de:b0:4ef:c287:d032 with SMTP id ffacd0b85a97d-4effe7bd73cmr2030628f8f.28.1797927300952;
-        Tue, 22 Dec 2026 00:15:00 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm21582273f8f.44.2026.12.22.00.15.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 00:15:00 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 09:15:00 +0100
-Message-Id: <DNR41B7YJDVM.UI0EIOZLCSMD@smile.fr>
-To: "Jinwang Li" <jinwang.li@oss.qualcomm.com>,
- <openembedded-core@lists.openembedded.org>, <bastien.jauny@smile.fr>
-Subject: Re: [OE-core][blacksail][PATCH] bluez5: backport obexd
- phonebook-dummy and NewMissedCalls fixes
-From: "Yoann Congal" <yoann.congal@smile.fr>
-Cc: <cheng.jiang@oss.qualcomm.com>, <wei.deng@oss.qualcomm.com>,
- <shuai.zhang@oss.qualcomm.com>, <xiuzhuo.shang@oss.qualcomm.com>
-X-Mailer: aerc 0.20.0
-References: <20261215025744.3578898-1-jinwang.li@oss.qualcomm.com>
- <b2c1a5c3-5c8c-4623-a922-1b49172c78e2@oss.qualcomm.com>
-In-Reply-To: <b2c1a5c3-5c8c-4623-a922-1b49172c78e2@oss.qualcomm.com>
+        bh=O4CKJZxMgtzc7ej59fooEDTia+4aUXWQDf+5whiDzm8=;
+        b=UkcTM/C7pFIxDjZrxg2CmjewfvI66jOL3GIUTnbnFV3lQ2WJON/ljYjD1snLFawCAU
+         AkUuLqL0Qc51QHP4MaBGaO+050i6EoXy7nEPAuVj5vr4OszG9pnJpYF4ug1uT4Z85QYf
+         X16aylqPie9NbpzJBgqvTmmA4HVS231rOtf4RAjUGHjAh8V+07Ut9FYXU3MtRlm4mEWH
+         71SFkU1Z2yb7924DbxBXhMl1Qn3pmDKZxjBVS0gsVJUz4VxE5FlvHCbuV3Wd2G1XieKq
+         2+bpm5QUoiy4gPtK/37U1grNJvJCIZMcI96ss6eKebg+fdN+s6KPAzOGlTKMEZy4RVIV
+         4t4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797927652; x=1798532452;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=O4CKJZxMgtzc7ej59fooEDTia+4aUXWQDf+5whiDzm8=;
+        b=L2WFNHOcSMQLqqyRpRIh8ABBWhk6WMagllRYce2DLzYJLt8A8nd+DwMcYveH3T8pka
+         sN1bObxBUnihBGnlxdilSdxBkgGWFK4nP6E6J87UgD7adqlYk0ncrNW+NNCjRWSB8FxH
+         dUEJHyON7Ryqm5uYUxWjE6vgFGzNwrO7cxcv7mUj5LydkLwyFafzNSceogvUunzWNYv6
+         /z217ju2mIp6zyul3qO+ly/DDQ/kuYXXMisW410xzRofkoPGsABs2AGpMCIbznQ7S5WW
+         jfzs2rCllVWDYHiav6OMn0IWkD5LL5E8eItSeoA6VCrO5tPRNkIg7d6OtWDi+pLNcwG5
+         IBtg==
+X-Forwarded-Encrypted: i=1; AL+hErGzZwOesBw7C13LU7h0U48Ybt7PCmsxBz6+DjsjbAHdl8H6QxVQduwFnNZoLIHMbUlWxB0HUdLvbvVRwi8G1DHmjA==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHhYSkwvJsEO687qZmuiJCi13VKk5+/coybjS5FEDzl6Udc1M7b
+	ifvuEICe/OLUb8/stA712Kep9eg/evAvBmtG0pPIcR1ggi5nd3Vd851kaLN2PNT/Nn0qAvw7sxI
+	zYBfsgc+7SPidTpqqg33nYxOyjtuzE34=
+X-Gm-Gg: AZFdTZcGmIf8lwdzx9GonERUD3wvo5xcNXsihwAcMh9uUP5Cb65mcgoyS+70Lr6vRP9
+	dNMndpEYFFA6YUWEnBAgt/+REnFrNwhR6KB5rLEiawhGplVR8R2POX41lisK/LWdeGKNM88R+10
+	Phwhx57Tg44eY+UfcBH8b/cEBrdUqtfCiGg04GkJ9UpezAhpzsC/yu/feYNapxQmkaaWR5JdQcH
+	ONWri674tvw9s1Ij+6Bg0wYOz3zOfk112WXQQcxcsXzn5xYrKXfQaVvy2tUqvfimOObAEpdyi/A
+	sb1kJBOSD/oGmJ/NVQ1ezQethY4wLp5PqkH8z5s6Q2cMcyyxGlrfP6lMsFIPiPxYw51GsNeN2NQ
+	IGTG4fXFMseUKVRqTPX8TyhiI7UVBSu6DdoX2ZH4WeXFUWekAw5iYH6Q0D+6Ie4RH8QKOeh1kEY
+	QPo9IiWw==
+X-Received: by 2002:a05:7300:7b8a:b0:386:9e9c:867 with SMTP id
+ 5a478bee46e88-38b2795e64dmr2059472eec.10.1797927651246; Tue, 22 Dec 2026
+ 00:20:51 -0800 (PST)
+MIME-Version: 1.0
+References: <20261214101510.2897156-1-c137.marques@gmail.com> <DNQGUS8EUHJI.2MTFB5MP8O1H6@smile.fr>
+In-Reply-To: <DNQGUS8EUHJI.2MTFB5MP8O1H6@smile.fr>
+From: Prasanth R <ragaprasanth@gmail.com>
+Date: Tue, 22 Dec 2026 17:20:14 +0900
+X-Gm-Features: Aa3M54o12ARnT1VFZ8yjb74F4i8GfkRQp4sngZVoiGAGZyntoLaunmla-eOaRao
+Message-ID: <CAG7eodG+mjv9N9+sizH53c+e9dzgs-X7pjmDYewxH2O5eF9OHA@mail.gmail.com>
+Subject: Re: [blacksail][PATCH] spdx30_tasks: include the SDK target packages
+ in the SDK SBOM
+To: Yoann Congal <yoann.congal@smile.fr>
+Cc: Alexandre Marques <c137.marques@gmail.com>, openembedded-core@lists.openembedded.org, 
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+	Richard Purdie <richard.purdie@linuxfoundation.org>
+Content-Type: multipart/alternative; boundary="000000000000fc0534066334a6ca"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 08:15:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253553
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 08:20:53 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253554
 
-On Tue Dec 22, 2026 at 3:23 AM CET, Jinwang Li wrote:
-> Hi maintainer,
+--000000000000fc0534066334a6ca
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Yoann,
+
+Agreed, that keeps existing tools working.
+
+@Alexandre, will you send v2, or shall I?
+
+Thanks,
+Prasanth R
+
+On Mon, Dec 21, 2026 at 11:05=E2=80=AFPM Yoann Congal <yoann.congal@smile.f=
+r> wrote:
+
+> On Mon Dec 14, 2026 at 11:15 AM CET, Alexandre Marques wrote:
+> > From: Prasanth R <ragaprasanth@gmail.com>
+> >
+> > The SDK target and host parts both write sdk-rootfs.spdx.json. The host
+> > part runs last and overwrites the target one, so the SDK SBOM lists the
+> > nativesdk packages but none of the target sysroot packages.
+> >
+> > Write separate target and host documents, with their own build IDs, and
+> > include both in the SDK SBOM.
+> >
+> > SPDX 2.2 wrote separate host and target SBOMs, so this was lost when
+> > the SDK SBOM moved to SPDX 3.0.
+> >
+> > AI-Generated: Uses Claude
+> > Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+> > Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com=
 >
-> On 12/15/2026 10:57 AM, Jinwang Li wrote:
->> obexd sends the wrong size for the NewMissedCalls field of the
->> Bluetooth phone book (PBAP) protocol, and always reports 0 for it in
->> the dummy backend. This fails the Bluetooth qualification test (PTS)
->> PBAP/PSE/PBD/BV-05-C. The dummy backend also leaks memory on every
->> contact it reads.
->>
->> Backport the fixes:
->>
->> - obexd/pbap: Fix NewMissedCalls parameter size
->> - obexd/pbap: Report NewMissedCalls for mch
->> - obexd: Fix FILE* leak in phonebook-dummy
->>
->> Signed-off-by: Jinwang Li <jinwang.li@oss.qualcomm.com>
+> > Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+> > (cherry picked from commit 06452702d0694c13534555e7097a772641c39f19)
+> > Signed-off-by: Alexandre Marques <c137.marques@gmail.com>
+> > ---
+> > As requested in the review of the wrynose series [1], this backports
+> > patch 1/2 to blacksail. Patch 2/2 (a67f44021f, "spdx30_tasks: fix
+> > missing SPDX runtime dependencies") is already in blacksail, so only
+> > this one is needed.
+> >
+> > The cherry-pick applies cleanly. Tested on top of blacksail
+> > (28fa337f90) by building the core-image-minimal SDK for qemux86-64
+> > with and without the patch and comparing the SBOMs: 458 packages,
+> > 20971 files and 51 vulnerabilities added, the nativesdk packages
+> > unchanged, and the sdk-rootfs build split into sdk-rootfs-host and
+> > sdk-rootfs-target.
+> >
+> > oe-selftest -r spdx passes.
+> >
+> > [1] https://patchwork.yoctoproject.org/comment/44183/
+> >
+> >  meta/lib/oe/spdx30_tasks.py | 34 ++++++++++++++++++++++------------
+> >  1 file changed, 22 insertions(+), 12 deletions(-)
+>
+> Hello,
+>
+> I have a small doubt about the stability with this patch: The missing
+> SBOM target components is a problem worth fixing IMHO but this patch does
+> change the build-id: it changes from "sdk-rootfs" to "sdk-rootfs-target"
+> and "sdk-rootfs-host". Tooling expecting "sdk-rootfs" would break.
+>
+> Can we adapt the fix a little to put "sdk-rootfs-host" in "sdk-rootfs"
+> and add "sdk-rootfs-target". This way tooling expecting "sdk-rootfs"
+> wouldn't even notice the difference but "sdk-rootfs-target" would be
+> available if needed. If you want to go this way, this trick should be
+> explained in both the commit message and the code.
+>
+> Thanks,
+> --
+> Yoann Congal
+> Smile ECS
 >
 >
-> just following up to see if there are any updates on this.
 
-It was part of my review series sent 2 hours earlier. I expect it to
-merge tomorrow.
+--000000000000fc0534066334a6ca
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-As a rule of thumb, please wait 2 weeks before pinging a patch. Before
-that, the most likely is that I've not reached it yet during my review
-cycles.
-Also, you can follow patch state on patchwork:
-e.g. https://patchwork.yoctoproject.org/project/oe-core/patch/2026121502574=
-4.3578898-1-jinwang.li@oss.qualcomm.com/
+<div dir=3D"ltr"><p dir=3D"ltr">Hi Yoann,</p>
+<p dir=3D"ltr">Agreed, that keeps existing tools working.=C2=A0</p><p dir=
+=3D"ltr">@Alexandre, will you send v2, or shall I?=C2=A0</p>
+<p dir=3D"ltr">Thanks,<br>Prasanth R</p></div><br><div class=3D"gmail_quote=
+ gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Dec 2=
+1, 2026 at 11:05=E2=80=AFPM Yoann Congal &lt;<a href=3D"mailto:yoann.congal=
+@smile.fr">yoann.congal@smile.fr</a>&gt; wrote:<br></div><blockquote class=
+=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rg=
+b(204,204,204);padding-left:1ex">On Mon Dec 14, 2026 at 11:15 AM CET, Alexa=
+ndre Marques wrote:<br>
+&gt; From: Prasanth R &lt;<a href=3D"mailto:ragaprasanth@gmail.com" target=
+=3D"_blank">ragaprasanth@gmail.com</a>&gt;<br>
+&gt;<br>
+&gt; The SDK target and host parts both write sdk-rootfs.spdx.json. The hos=
+t<br>
+&gt; part runs last and overwrites the target one, so the SDK SBOM lists th=
+e<br>
+&gt; nativesdk packages but none of the target sysroot packages.<br>
+&gt;<br>
+&gt; Write separate target and host documents, with their own build IDs, an=
+d<br>
+&gt; include both in the SDK SBOM.<br>
+&gt;<br>
+&gt; SPDX 2.2 wrote separate host and target SBOMs, so this was lost when<b=
+r>
+&gt; the SDK SBOM moved to SPDX 3.0.<br>
+&gt;<br>
+&gt; AI-Generated: Uses Claude<br>
+&gt; Signed-off-by: Prasanth R &lt;<a href=3D"mailto:prasanth.r@lineo.co.jp=
+" target=3D"_blank">prasanth.r@lineo.co.jp</a>&gt;<br>
+&gt; Signed-off-by: Mathieu Dubois-Briand &lt;<a href=3D"mailto:mathieu.dub=
+ois-briand@bootlin.com" target=3D"_blank">mathieu.dubois-briand@bootlin.com=
+</a>&gt;<br>
+&gt; Signed-off-by: Richard Purdie &lt;<a href=3D"mailto:richard.purdie@lin=
+uxfoundation.org" target=3D"_blank">richard.purdie@linuxfoundation.org</a>&=
+gt;<br>
+&gt; (cherry picked from commit 06452702d0694c13534555e7097a772641c39f19)<b=
+r>
+&gt; Signed-off-by: Alexandre Marques &lt;<a href=3D"mailto:c137.marques@gm=
+ail.com" target=3D"_blank">c137.marques@gmail.com</a>&gt;<br>
+&gt; ---<br>
+&gt; As requested in the review of the wrynose series [1], this backports<b=
+r>
+&gt; patch 1/2 to blacksail. Patch 2/2 (a67f44021f, &quot;spdx30_tasks: fix=
+<br>
+&gt; missing SPDX runtime dependencies&quot;) is already in blacksail, so o=
+nly<br>
+&gt; this one is needed.<br>
+&gt;<br>
+&gt; The cherry-pick applies cleanly. Tested on top of blacksail<br>
+&gt; (28fa337f90) by building the core-image-minimal SDK for qemux86-64<br>
+&gt; with and without the patch and comparing the SBOMs: 458 packages,<br>
+&gt; 20971 files and 51 vulnerabilities added, the nativesdk packages<br>
+&gt; unchanged, and the sdk-rootfs build split into sdk-rootfs-host and<br>
+&gt; sdk-rootfs-target.<br>
+&gt;<br>
+&gt; oe-selftest -r spdx passes.<br>
+&gt;<br>
+&gt; [1] <a href=3D"https://patchwork.yoctoproject.org/comment/44183/" rel=
+=3D"noreferrer" target=3D"_blank">https://patchwork.yoctoproject.org/commen=
+t/44183/</a><br>
+&gt;<br>
+&gt;=C2=A0 meta/lib/oe/spdx30_tasks.py | 34 ++++++++++++++++++++++---------=
+---<br>
+&gt;=C2=A0 1 file changed, 22 insertions(+), 12 deletions(-)<br>
+<br>
+Hello,<br>
+<br>
+I have a small doubt about the stability with this patch: The missing<br>
+SBOM target components is a problem worth fixing IMHO but this patch does<b=
+r>
+change the build-id: it changes from &quot;sdk-rootfs&quot; to &quot;sdk-ro=
+otfs-target&quot;<br>
+and &quot;sdk-rootfs-host&quot;. Tooling expecting &quot;sdk-rootfs&quot; w=
+ould break.<br>
+<br>
+Can we adapt the fix a little to put &quot;sdk-rootfs-host&quot; in &quot;s=
+dk-rootfs&quot;<br>
+and add &quot;sdk-rootfs-target&quot;. This way tooling expecting &quot;sdk=
+-rootfs&quot;<br>
+wouldn&#39;t even notice the difference but &quot;sdk-rootfs-target&quot; w=
+ould be<br>
+available if needed. If you want to go this way, this trick should be<br>
+explained in both the commit message and the code.<br>
+<br>
+Thanks,<br>
+-- <br>
+Yoann Congal<br>
+Smile ECS<br>
+<br>
+</blockquote></div>
 
-Regards,
-
-> thanks,
->
-> Jinwang
->
->> ---
->>   meta/recipes-connectivity/bluez5/bluez5.inc   |   3 +
->>   ...exd-Fix-FILE-leak-in-phonebook-dummy.patch |  47 ++++++++
->>   ...ap-Fix-NewMissedCalls-parameter-size.patch | 110 ++++++++++++++++++
->>   ...d-pbap-Report-NewMissedCalls-for-mch.patch |  74 ++++++++++++
->>   4 files changed, 234 insertions(+)
->>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-=
-Fix-FILE-leak-in-phonebook-dummy.patch
->>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-=
-pbap-Fix-NewMissedCalls-parameter-size.patch
->>   create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-=
-pbap-Report-NewMissedCalls-for-mch.patch
---=20
-Yoann Congal
-Smile ECS
-
+--000000000000fc0534066334a6ca--
