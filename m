@@ -1,151 +1,179 @@
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12363.1798038996615703890
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.14236.1798044375068858066
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 07:16:37 -0800
+ Wed, 23 Dec 2026 08:46:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=m1zdlG6p;
- spf=pass (domain: smile.fr, ip: 209.85.221.44, mailfrom: fabien.thomas@smile.fr)
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efce145bdbso1125498f8f.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 07:16:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1798038995; x=1798643795; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fHXRKKa1q1nG6jLEsUd0xuXK189qLofN4+l0SxebLFE=;
-        b=m1zdlG6pxPA5JAlGQtmhub200Z08NlbDzKnvl4ol7mXvyO9pJIstYqg2RyacPosj0k
-         D0rcsfvYleEiKJ2+9ydg5FmdpXt5p1Z99Y8STHGpi7En4+LXXl74CtGXqR4zmHjTm3If
-         WUxs2LYtgLPzCVLw6HnDuuVnBcjjd+2xr98cSd9z+gE20Rh+3Cixk0nS2YkoOV5FSPs+
-         iRDaBKsJEiZr3butyMxrzcs+k1TrStXALxFgYKqTyZdLg0nZiSHx9w8iDDsKxKdtdGMo
-         fZioYutLQIcdWy8oxtqzT67W7XuZwfi2Jvnlv7DsySIRHXRUXWrkLLq9o3giLTohMku3
-         enGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798038995; x=1798643795;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fHXRKKa1q1nG6jLEsUd0xuXK189qLofN4+l0SxebLFE=;
-        b=2Yj2n33TCpaesjtF6XdgJxuUsEJ1NOTkkhRrf563RD+2HaD5ufcWseE+b47XriuO+6
-         FgrpDinzc8M4n4j1G+OMsdtO7KCU6spVHWWvQ8z8t4YJTdXKQGQ75Awp+01YZj69bGY2
-         jedenCzJVII8WTuMTN8teyklXp640s0MIYcOYEu3NcB1BdabFmli61v1vADR7y2mlHNY
-         ABWKaSoXzZlgRTClcV8BjwIlPoz5NCOaYGOTCf6siegGkfivkf2COcJvwjL6JqEAgq0n
-         9ZO/HgqY44T5j3+UiEiUDiqtQ0uU1suoYIAJ9342hlPSmxCxTdeHtNNF1WZNP6WesJI1
-         eJCQ==
-X-Forwarded-Encrypted: i=1; AL+hErHG+4OXlRJSFwYWij5wXVkM6Tz6OJL6gUZgS1m0DoG7dGjandR85DG3LQAly9I+0ZTICJaoDo37RIIKIV7CtCX9Kw==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uG5F8iu8eLSdq+nHXcSRbj07/SUPW7VIT73q+udXBlclbryrwD5
-	v+NW5bD2X9czR4Ax2PHMe3rD9eiukX9jWTjfvmaAbf9CYtljsJ/CW9vB/LpxLv+HYRw=
-X-Gm-Gg: AZFdTZc1kcuUh6PB6WJWDtWF6aoJn9so6nVSYm56U3fSlpKjZX4qrSei7IdlNmlhnps
-	vPeTFPJg2xXhAFDtjG0oHYWZE5R6bqE8JsAnYXlTHcfmSTunMR1EyMTgRG0aJbtxif/TfERAo0P
-	wfrUXPhBeiEnzsL3WfM9mCurFTLY0fFvDiAzWSFr0RMlr1j3MUlsG/RPbmUURPtcYh/+1RwFLoT
-	YAui3Q3jFlDmDc2CG02ybvFZxmK0yD4zLJ/GXbJVEZATS0mCHZrI7tHAD2jw9FHqxTzheAe0qpp
-	codnmTVca9oCGCEbNHF9ASc0rZ/JwIzzxGqOeaeEUv2Awf1k+erGTQ3zvFNCDDV70QlIrkmFr1h
-	WIxixoRg6JSYX5YMGvIo2M+t5ERtygb/wyhsHGwZzSNt20IlAzLCmmYWCerujdCRBIaLx2fCbX0
-	m4lKJ10XFSw9c+P8GyJmlWd+M24d7QJ/o/eyAIu09s8Yu0P0M5GNER+L+D/gRj4wCp/R/U3MkjF
-	NQc5SsZQKdWmeYbAgdAY+royu9/6m9SeExaxr0DphHLeI2ZfBpCTxQ/+kc44Q3WCufcmCYGbtqv
-	+0Ey4Rqs+ft29zsASs9dbE7YQGzWRYaLNVuvejr5oWNZ7kplFdgonK/belG1iCL4T7Ii8NjnTQE
-	VOTFzfgmsdI0FYNYSaLfo26CC/ARS84AyArDlEuGtXS35DcGMHWJX6Crvl9UAkN+9ttRIxXx/Jg
-	RTTMc2XkEuDJntR/hZSPi7HV4dg+2MuNNYre6WptFKT1LG4XWft3X4Dg==
-X-Received: by 2002:a05:6000:40e0:b0:4ef:f30f:28dc with SMTP id ffacd0b85a97d-4f005ffb7c2mr10898971f8f.26.1798038995062;
-        Wed, 23 Dec 2026 07:16:35 -0800 (PST)
-Return-Path: <fabien.thomas@smile.fr>
-Received: from localhost (static-css-ccs-204145.business.bouyguestelecom.com. [176.157.204.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm22355423f8f.6.2026.12.23.07.16.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 07:16:34 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 23 Dec 2026 16:16:34 +0100
-Message-Id: <DNS7MMT5EL3S.2AXJYTMLAJW61@smile.fr>
-Subject: Re: [OE-core][scarthgap][PATCH] bind: upgrade 9.18.49 ->
- 9.18.50+git
-From: "Fabien Thomas" <fabien.thomas@smile.fr>
-To: <sdoshi@mvista.com>, <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.22.1
-References: <20261218170047.1049054-1-sdoshi@mvista.com>
-In-Reply-To: <20261218170047.1049054-1-sdoshi@mvista.com>
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=fz6cd2Ux;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=MfK50qyD;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a2a3cbd5c4-9251b390-285a-494f-b3e4-129f1f1c5acf-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1798044374;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=L1TDpozywNoS/UeqiixtL2iWZNKQg2albzs1XwCKTR0=;
+	b=fz6cd2Ux4CQLa1oFADTSaIudI8PfOnLaEKXjqbjrSKvvuZcn3VIKYnRTiyQeGubd
+	HytVl90BVfkzu7hdewTJaPpMzv4DfusASiQVeIu2fIvbGYoxN1ZISadetSBzRq4ISfK
+	szrTPVUYrYg0wZaBqd5HsucolnhCaYk9SH8c3DsM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798044374;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=L1TDpozywNoS/UeqiixtL2iWZNKQg2albzs1XwCKTR0=;
+	b=MfK50qyDERFcQ5Dv/jaiDTqcRAVBXPYiFjjKbrOzqr/V8FnlPB5Mt/pH5J8pqEoa
+	RX1dGQSl+sWpXCK9ISFo9IhI0y8lTJzCcmUj1LHIwRSFBHlMhEhc475BDTASrx6AG5W
+	KvPA4GhGLVblPGFD8+4LQ8mRtN0dh8tTppFmRoxA=
+Content-Type: multipart/mixed; boundary="===============5833118546355733730=="
+MIME-Version: 1.0
+From: auh@yoctoproject.org
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] screen: upgrading to 5.0.4 SUCCEEDED
+Message-ID: <010101a2a3cbd5c4-9251b390-285a-494f-b3e4-129f1f1c5acf-000000@us-west-2.amazonses.com>
+Date: Wed, 23 Dec 2026 16:46:14 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.12.23-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 15:16:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253613
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 16:46:15 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253624
 
-On Fri Dec 18, 2026 at 6:00 PM CET, Siddharth Doshi via openembedded-core w=
-rote:
-> From: Siddharth Doshi <sdoshi@mvista.com>
->
-> Bump bind9 to 9.18.50+git, latest commit as on Dec-18-26 to include all
-> CVE-fixes.
->
-> CVE's fixed:
-> CVE-2026-10723
-> CVE-2026-10822
-> CVE-2026-11331
-> CVE-2026-11622
-> CVE-2026-11721
-> CVE-2026-12617
-> CVE-2026-13204
-> CVE-2026-13321
-> CVE-2026-19033
-> CVE-2026-19630
-> CVE-2026-19662
-> CVE-2026-19666
-> CVE-2026-19667
-> CVE-2026-19941
-> CVE-2026-75029
-> CVE-2026-78301
-> CVE-2026-80274
-> CVE-2026-81563
-> CVE-2026-81736
-> CVE-2026-94300
-> CVE-2026-96888
-> CVE-2026-97313
->
-> Other Changes between 9.18.49 -> 9.18.50+
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> https://github.com/isc-projects/bind9/compare/v9.18.49...bind-9.18
->
-> Signed-off-by: Siddharth Doshi <sdoshi@mvista.com>
-> ---
->  .../bind/{bind_9.18.49.bb =3D> bind_9.18.bb}    | 26 +++++++++++++------
->  1 file changed, 18 insertions(+), 8 deletions(-)
->  rename meta/recipes-connectivity/bind/{bind_9.18.49.bb =3D> bind_9.18.bb=
-} (88%)
->
+--===============5833118546355733730==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Hi Siddharth,
+Hello,
 
-Moving to a git snapshot of bind-9.18 is the right approach: 9.18.50 is the
-last 9.18 release, but the branch is still active (about 480 commits in the
-last 6 months). This was already discussed with Yoann [1].=20
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *screen* to *5.0.4* has Succeeded.
 
-However, I can=E2=80=99t take this patch as is. The commit message lists 22=
- CVEs as
-fixed, but there is no CVE_STATUS in the recipe saying so, so cve-check
-will still report all of them.
+Next steps:
+    - apply the patch: git am 0001-screen-upgrade-5.0.3-5.0.4.patch
+    - check the changes to upstream patches and summarize them in the commit message,
+    - compile an image that contains the package
+    - perform some basic sanity tests
+    - amend the patch and sign it off: git commit -s --reset-author --amend
+    - send it to the appropriate mailing list
 
-I also can=E2=80=99t find the fixes themselves. NVD lists 9.18.50 as vulner=
-able to all
-22 CVEs, and the bind-9.18 commits after v9.18.50 don't mention any CVE fix=
-.
+Alternatively, if you believe the recipe should not be upgraded at this time,
+you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
+automatic upgrades would no longer be attempted.
 
-Please add a CVE_STATUS entry for each fixed CVE, pointing to the upstream
-commit that fixes it, in that way:
-
-CVE_STATUS[CVE-2026-19666] =3D "cpe-stable-backport: fixed by 78175f9749f o=
-n bind-9.18"
-
-In the commit message, please give for each CVE a link to a reference
-(NVD, Debian security tracker, ...) that explicitly says this commit fixes =
-it,
-so that each fix can be checked.
-
-Finally, the CVE-2026-19667 patches were dropped from SRC_URI but the patch
-files were not removed.
-
-[1] https://lore.kernel.org/all/DN19BWWOCZOA.13CEH4B1VTDU0@smile.fr/
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
 Regards,
+The Upgrade Helper
 
---=20
-Fabien Thomas
-Smile
+-- >8 --
+From 3764c5d1862519ff466b69f7c4f10b80f9395316 Mon Sep 17 00:00:00 2001
+From: Upgrade Helper <auh@yoctoproject.org>
+Date: Wed, 23 Dec 2026 16:37:59 +0000
+Subject: [PATCH] screen: upgrade 5.0.3 -> 5.0.4
+
+Version 5.0.4 (22/12/26):
+---
+ .../screen/{screen_5.0.3.bb => screen_5.0.4.bb}                 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-extended/screen/{screen_5.0.3.bb => screen_5.0.4.bb} (95%)
+
+diff --git a/meta/recipes-extended/screen/screen_5.0.3.bb b/meta/recipes-extended/screen/screen_5.0.4.bb
+similarity index 95%
+rename from meta/recipes-extended/screen/screen_5.0.3.bb
+rename to meta/recipes-extended/screen/screen_5.0.4.bb
+index b9831cafae..4278ff50d0 100644
+--- a/meta/recipes-extended/screen/screen_5.0.3.bb
++++ b/meta/recipes-extended/screen/screen_5.0.4.bb
+@@ -20,7 +20,7 @@ SRC_URI = "${GNU_MIRROR}/screen/screen-${PV}.tar.gz \
+            ${@bb.utils.contains('DISTRO_FEATURES', 'pam', 'file://screen.pam', '', d)} \
+            "
+ 
+-SRC_URI[sha256sum] = "941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2"
++SRC_URI[sha256sum] = "8abd465f20e7f5e0eb506557bfdb8f9dea411667a34403aad20b6391c718aa21"
+ 
+ inherit autotools-brokensep texinfo
+ 
+-- 
+2.47.1
+
+
+--===============5833118546355733730==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-screen-upgrade-5.0.3-5.0.4.patch"
+
+RnJvbSAzNzY0YzVkMTg2MjUxOWZmNDY2YjY5ZjdjNGYxMGI4MGY5Mzk1MzE2IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IFdlZCwgMjMgRGVjIDIwMjYgMTY6Mzc6NTkgKzAwMDAKU3ViamVjdDogW1BBVENIXSBz
+Y3JlZW46IHVwZ3JhZGUgNS4wLjMgLT4gNS4wLjQKClZlcnNpb24gNS4wLjQgKDIyLzEyLzI2KToK
+LS0tCiAuLi4vc2NyZWVuL3tzY3JlZW5fNS4wLjMuYmIgPT4gc2NyZWVuXzUuMC40LmJifSAgICAg
+ICAgICAgICAgICAgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVs
+ZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZXh0ZW5kZWQvc2NyZWVuL3tzY3JlZW5fNS4w
+LjMuYmIgPT4gc2NyZWVuXzUuMC40LmJifSAoOTUlKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBl
+cy1leHRlbmRlZC9zY3JlZW4vc2NyZWVuXzUuMC4zLmJiIGIvbWV0YS9yZWNpcGVzLWV4dGVuZGVk
+L3NjcmVlbi9zY3JlZW5fNS4wLjQuYmIKc2ltaWxhcml0eSBpbmRleCA5NSUKcmVuYW1lIGZyb20g
+bWV0YS9yZWNpcGVzLWV4dGVuZGVkL3NjcmVlbi9zY3JlZW5fNS4wLjMuYmIKcmVuYW1lIHRvIG1l
+dGEvcmVjaXBlcy1leHRlbmRlZC9zY3JlZW4vc2NyZWVuXzUuMC40LmJiCmluZGV4IGI5ODMxY2Fm
+YWUuLjQyNzhmZjUwZDAgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1leHRlbmRlZC9zY3JlZW4v
+c2NyZWVuXzUuMC4zLmJiCisrKyBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9zY3JlZW4vc2NyZWVu
+XzUuMC40LmJiCkBAIC0yMCw3ICsyMCw3IEBAIFNSQ19VUkkgPSAiJHtHTlVfTUlSUk9SfS9zY3Jl
+ZW4vc2NyZWVuLSR7UFZ9LnRhci5neiBcCiAgICAgICAgICAgICR7QGJiLnV0aWxzLmNvbnRhaW5z
+KCdESVNUUk9fRkVBVFVSRVMnLCAncGFtJywgJ2ZpbGU6Ly9zY3JlZW4ucGFtJywgJycsIGQpfSBc
+CiAgICAgICAgICAgICIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjk0MWM5OGZmZWNkY2E0YmZm
+NGJiZDFjZDZmMDhmYmQxODk2NzM1M2FmZmM0NjUyMTA0MGE5OTlkYWZiZDM5YTIiCitTUkNfVVJJ
+W3NoYTI1NnN1bV0gPSAiOGFiZDQ2NWYyMGU3ZjVlMGViNTA2NTU3YmZkYjhmOWRlYTQxMTY2N2Ez
+NDQwM2FhZDIwYjYzOTFjNzE4YWEyMSIKIAogaW5oZXJpdCBhdXRvdG9vbHMtYnJva2Vuc2VwIHRl
+eGluZm8KIAotLSAKMi40Ny4xCgo=
+
+--===============5833118546355733730==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/screen/screen: FILELIST: removed "/usr/bin/screen-5.0.3", added "/usr/bin/screen-5.0.4"
+
+--===============5833118546355733730==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="screen-changelog.txt"
+
+Version 5.0.4 (22/12/26):
+
+--===============5833118546355733730==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+
+packages/x86-64-v3-poky-linux/screen: PV changed from "5.0.3" to "5.0.4"
+packages/x86-64-v3-poky-linux/screen: SRC_URI changed from "https://ftpmirror.gnu.org//screen/screen-5.0.3.tar.gz file://screen.pam" to "https://ftpmirror.gnu.org//screen/screen-5.0.4.tar.gz file://screen.pam"
+packages/x86-64-v3-poky-linux/screen: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
+packages/x86-64-v3-poky-linux/screen/screen-dbg: PV changed from "5.0.3" to "5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen-dbg: FILELIST: removed "/usr/bin/.debug/screen-5.0.3", added "/usr/bin/.debug/screen-5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen-dbg: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
+packages/x86-64-v3-poky-linux/screen/screen-dbg: PKGSIZE changed from 1375192 to 1385640 (+1%)
+packages/x86-64-v3-poky-linux/screen/screen-dev: PV changed from "5.0.3" to "5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen-dev: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
+packages/x86-64-v3-poky-linux/screen/screen-doc: PV changed from "5.0.3" to "5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen-doc: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
+packages/x86-64-v3-poky-linux/screen/screen-doc: PKGSIZE changed from 166062 to 166836 (+0%)
+packages/x86-64-v3-poky-linux/screen/screen-locale: PV changed from "5.0.3" to "5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen-locale: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
+packages/x86-64-v3-poky-linux/screen/screen-src: PV changed from "5.0.3" to "5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen-src: FILELIST: removed "/usr/src/debug/screen/5.0.3/encoding.h /usr/src/debug/screen/5.0.3/winmsg.c /usr/src/debug/screen/5.0.3/viewport.c /usr/src/debug/screen/5.0.3/attacher.c /usr/src/debug/screen/5.0.3/viewport.h /usr/src/debug/screen/5.0.3/winmsg.h /usr/src/debug/screen/5.0.3/encoding.c /usr/src/debug/screen/5.0.3/attacher.h /usr/src/debug/screen/5.0.3/dumptermcap.h /usr/src/debug/screen/5.0.3/winmsgbuf.h /usr/src/debug/screen/5.0.3/list_generic.h /usr/src/debug/screen/5.0.3/canvas.c /usr/src/debug/screen/5.0.3/logfile.c /usr/src/debug/screen/5.0.3/list_display.c /usr/src/debug/screen/5.0.3/list_generic.c /usr/src/debug/screen/5.0.3/list_license.c /usr/src/debug/screen/5.0.3/winmsgbuf.c /usr/src/debug/screen/5.0.3/logfile.h /usr/src/debug/screen/5.0.3/canvas.h /usr/src/debug/screen/5.0.3/screen.h /usr/src/debug/screen/5.0.3/layout.c /usr/src/debug/screen/5.0.3/search.h /usr/src/debug/screen/5.0.3/layout.h /usr/src/debug/screen/5.0.3/sc
+ reen.c /usr/src/debug/screen/5.0.3/search.c /usr/src/debug/screen/5.0.3/ansi.h /usr/src/debug/screen/5.0.3/pty.h /usr/src/debug/screen/5.0.3/tty.h /usr/src/debug/screen/5.0.3/winmsgcond.h /usr/src/debug/screen/5.0.3/winmsgcond.c /usr/src/debug/screen/5.0.3/pty.c /usr/src/debug/screen/5.0.3/tty.c /usr/src/debug/screen/5.0.3/term.c /usr/src/debug/screen/5.0.3/list_window.c /usr/src/debug/screen/5.0.3/utmp.c /usr/src/debug/screen/5.0.3/display.h /usr/src/debug/screen/5.0.3/image.h /usr/src/debug/screen/5.0.3/fileio.h /usr/src/debug/screen/5.0.3/sched.h /usr/src/debug/screen/5.0.3/window.h /usr/src/debug/screen/5.0.3/termcap.h /usr/src/debug/screen/5.0.3/kmapdef.h /usr/src/debug/screen/5.0.3/fileio.c /usr/src/debug/screen/5.0.3/display.c /usr/src/debug/screen/5.0.3/termcap.c /usr/src/debug/screen/5.0.3/window.c /usr/src/debug/screen/5.0.3/sched.c /usr/src/debug/screen/5.0.3/layer.c /usr/src/debug/screen/5.0.3/resize.c /usr/src/debug/screen/5.0.3/input.h /usr/src/debug/screen/5.0.3/backt
+ ick.c /usr/src/debug/screen/5.0.3/kmapdef.c /usr/src/debug/screen/5.0.3/process.h /usr/src/debug/screen/5.0.3/resize.h /usr/src/debug/screen/5.0.3/socket.c /usr/src/debug/screen/5.0.3/layer.h /usr/src/debug/screen/5.0.3/socket.h /usr/src/debug/screen/5.0.3/telnet.c /usr/src/debug/screen/5.0.3/misc.h /usr/src/debug/screen/5.0.3/process.c /usr/src/debug/screen/5.0.3/term.h /usr/src/debug/screen/5.0.3/comm.h /usr/src/debug/screen/5.0.3/backtick.h /usr/src/debug/screen/5.0.3/acls.h /usr/src/debug/screen/5.0.3/help.h /usr/src/debug/screen/5.0.3/input.c /usr/src/debug/screen/5.0.3/acls.c /usr/src/debug/screen/5.0.3/ansi.c /usr/src/debug/screen/5.0.3/comm.c /usr/src/debug/screen/5.0.3/help.c /usr/src/debug/screen/5.0.3/mark.h /usr/src/debug/screen/5.0.3/mark.c /usr/src/debug/screen/5.0.3/misc.c", added "/usr/src/debug/screen/5.0.4/encoding.h /usr/src/debug/screen/5.0.4/winmsg.c /usr/src/debug/screen/5.0.4/viewport.c /usr/src/debug/screen/5.0.4/attacher.c /usr/src/debug/screen/5.0.4/viewpor
+ t.h /usr/src/debug/screen/5.0.4/winmsg.h /usr/src/debug/screen/5.0.4/encoding.c /usr/src/debug/screen/5.0.4/attacher.h /usr/src/debug/screen/5.0.4/dumptermcap.h /usr/src/debug/screen/5.0.4/winmsgbuf.h /usr/src/debug/screen/5.0.4/list_generic.h /usr/src/debug/screen/5.0.4/nethack.c /usr/src/debug/screen/5.0.4/canvas.c /usr/src/debug/screen/5.0.4/logfile.c /usr/src/debug/screen/5.0.4/list_display.c /usr/src/debug/screen/5.0.4/list_generic.c /usr/src/debug/screen/5.0.4/list_license.c /usr/src/debug/screen/5.0.4/winmsgbuf.c /usr/src/debug/screen/5.0.4/logfile.h /usr/src/debug/screen/5.0.4/canvas.h /usr/src/debug/screen/5.0.4/screen.h /usr/src/debug/screen/5.0.4/layout.c /usr/src/debug/screen/5.0.4/search.h /usr/src/debug/screen/5.0.4/layout.h /usr/src/debug/screen/5.0.4/screen.c /usr/src/debug/screen/5.0.4/search.c /usr/src/debug/screen/5.0.4/pty.h /usr/src/debug/screen/5.0.4/tty.h /usr/src/debug/screen/5.0.4/winmsgcond.h /usr/src/debug/screen/5.0.4/winmsgcond.c /usr/src/debug/screen/5.
+ 0.4/pty.c /usr/src/debug/screen/5.0.4/tty.c /usr/src/debug/screen/5.0.4/misc.c /usr/src/debug/screen/5.0.4/list_window.c /usr/src/debug/screen/5.0.4/term.c /usr/src/debug/screen/5.0.4/display.h /usr/src/debug/screen/5.0.4/image.h /usr/src/debug/screen/5.0.4/fileio.h /usr/src/debug/screen/5.0.4/sched.h /usr/src/debug/screen/5.0.4/window.h /usr/src/debug/screen/5.0.4/termcap.h /usr/src/debug/screen/5.0.4/kmapdef.h /usr/src/debug/screen/5.0.4/fileio.c /usr/src/debug/screen/5.0.4/mark.h /usr/src/debug/screen/5.0.4/display.c /usr/src/debug/screen/5.0.4/termcap.c /usr/src/debug/screen/5.0.4/window.c /usr/src/debug/screen/5.0.4/sched.c /usr/src/debug/screen/5.0.4/layer.c /usr/src/debug/screen/5.0.4/resize.c /usr/src/debug/screen/5.0.4/input.h /usr/src/debug/screen/5.0.4/backtick.c /usr/src/debug/screen/5.0.4/kmapdef.c /usr/src/debug/screen/5.0.4/process.h /usr/src/debug/screen/5.0.4/resize.h /usr/src/debug/screen/5.0.4/socket.c /usr/src/debug/screen/5.0.4/layer.h /usr/src/debug/screen/5.0.
+ 4/socket.h /usr/src/debug/screen/5.0.4/telnet.c /usr/src/debug/screen/5.0.4/misc.h /usr/src/debug/screen/5.0.4/process.c /usr/src/debug/screen/5.0.4/term.h /usr/src/debug/screen/5.0.4/comm.h /usr/src/debug/screen/5.0.4/backtick.h /usr/src/debug/screen/5.0.4/utmp.c /usr/src/debug/screen/5.0.4/acls.h /usr/src/debug/screen/5.0.4/help.h /usr/src/debug/screen/5.0.4/input.c /usr/src/debug/screen/5.0.4/acls.c /usr/src/debug/screen/5.0.4/ansi.c /usr/src/debug/screen/5.0.4/comm.c /usr/src/debug/screen/5.0.4/nethack.h /usr/src/debug/screen/5.0.4/help.c /usr/src/debug/screen/5.0.4/mark.c /usr/src/debug/screen/5.0.4/ansi.h"
+packages/x86-64-v3-poky-linux/screen/screen-src: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
+packages/x86-64-v3-poky-linux/screen/screen-src: PKGSIZE changed from 959727 to 974036 (+1%)
+packages/x86-64-v3-poky-linux/screen/screen-staticdev: PV changed from "5.0.3" to "5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen-staticdev: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
+packages/x86-64-v3-poky-linux/screen/screen: PV changed from "5.0.3" to "5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen: FILELIST: removed "/usr/bin/screen-5.0.3", added "/usr/bin/screen-5.0.4"
+packages/x86-64-v3-poky-linux/screen/screen: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
+packages/x86-64-v3-poky-linux/screen/screen: PKGSIZE changed from 761189 to 777637 (+2%)
+
+--===============5833118546355733730==--
