@@ -1,41 +1,41 @@
-Received: from a27-191.smtp-out.us-west-2.amazonses.com (a27-191.smtp-out.us-west-2.amazonses.com [54.240.27.191])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14235.1798044375036827426
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.14230.1798044374729426156
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 08:46:15 -0800
+ Wed, 23 Dec 2026 08:46:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=EAitPteI;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=qc+YDRTX;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.191, mailfrom: 010101a2a3cbd4de-8dae76cc-6904-422b-89e0-0ef57007739a-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=tU/MTSxY;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=dYTfE7Zm;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a2a3cbd448-ce8f231b-f66b-4319-99e6-9df6f8939112-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1798044374;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=CQpRkUxHIg1tBElzlDcYHONbglTq4fHgGqikRC2sDDk=;
-	b=EAitPteIITQowq5ZtRFLy4pm9AjHO1qPV0Dl06HiJX/YLSkn1QVb7OksOaXjR2R4
-	+bKdG/y6kr40FjyvOFTX6D/CypVUXtnd6rxDgFSbzfYEU0yp5i4BKXuA3hGAIKPTdoz
-	XpGzsPHcC/e3AodDatr65qIAE80mCGVsTCSduK6U=
+	bh=TCJ3XYNsmhzqaJ24h5Em3VpbYr1Bl2zVJ3oTS3rmjDU=;
+	b=tU/MTSxYvHEPGbq3BDIepEad4POaOz6h+w2hQBeLSh850PaUsxtc67LrPQFVg4R0
+	rZnG5+wdQQ0L6FNjYKC03H75MvnBRFrVYa1VRJyOwaWV24LEiAHSprwKbicTipFrHXt
+	82RRpNFYfB3sqT5CXm8ZJ3nzipkgcfZ6/PjTRwC8=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798044374;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=CQpRkUxHIg1tBElzlDcYHONbglTq4fHgGqikRC2sDDk=;
-	b=qc+YDRTX/ktl2LrRpKI51BnIm9jg0Oe0aI8T73PHABu5bsBkzrxFfF7Wk8nWr9FT
-	EZ9JyVKh8oDvJ8HYonMWh1pWZCnGBBVMWMaH/FZigfuGLFbx4JNGgfCZsTdYFPSDBsw
-	7DtxSryxTFkc676YNTqsac068bRJRiTmt+soIzmA=
-Content-Type: multipart/mixed; boundary="===============3467015058140280305=="
+	bh=TCJ3XYNsmhzqaJ24h5Em3VpbYr1Bl2zVJ3oTS3rmjDU=;
+	b=dYTfE7Zm67wn13EJKIchBxXXR4wc7Y8BUzRgL4GAgXwDxyQllK8iq7O1P8SmsSQC
+	Ee2lmhXNSy2L6rqToWxRoUZwh4IcFgFcwd8Kj/RB3CFkhvNV82xycrwbNQdcNXxdwh6
+	HasW02J0xDAVK1ZZ5FbPpa0z/zwTcLO+TCuALZto=
+Content-Type: multipart/mixed; boundary="===============3718431389155468372=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Khem Raj <raj.khem@gmail.com>
+To: Bruce Ashfield <bruce.ashfield@gmail.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-pdm: upgrading to 2.30.0 SUCCEEDED
-Message-ID: <010101a2a3cbd4de-8dae76cc-6904-422b-89e0-0ef57007739a-000000@us-west-2.amazonses.com>
+Subject: [AUH] python3-jsonpointer: upgrading to 3.13 SUCCEEDED
+Message-ID: <010101a2a3cbd448-ce8f231b-f66b-4319-99e6-9df6f8939112-000000@us-west-2.amazonses.com>
 Date: Wed, 23 Dec 2026 16:46:14 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.23-54.240.27.191
+X-SES-Outgoing: 2026.12.23-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 16:46:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253623
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253622
 
---===============3467015058140280305==
+--===============3718431389155468372==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-pdm* to *2.30.0* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-jsonpointer* to *3.13* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-python3-pdm-upgrade-2.29.8-2.30.0.patch
+    - apply the patch: git am 0001-python3-jsonpointer-upgrade-3.12-3.13.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,406 +64,106 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 8e427169751b20db9dc2ff26647032cd89bf336d Mon Sep 17 00:00:00 2001
+From 35610ced9351b8ad30cef64e3b67347edf891108 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 23 Dec 2026 16:21:55 +0000
-Subject: [PATCH] python3-pdm: upgrade 2.29.8 -> 2.30.0
+Date: Wed, 23 Dec 2026 15:50:05 +0000
+Subject: [PATCH] python3-jsonpointer: upgrade 3.12 -> 3.13
 
-## Release v2.30.0 (2026-12-22)
-### Features & Improvements
-
-- Skip the update check when PDM is running via `uvx`, and suggest `uv tool
-  upgrade pdm` when PDM is installed with `uv tool install`. ([#4020]( ))
-- Add `pdm lock --check --strict`, which also fails when the lock file was
-  generated by a different version of PDM instead of only warning about it.
-  ([#4077]( ))
-
-### Bug Fixes
-
-- Show only the error message of each failed package operation instead of the
-  full traceback at the default verbosity; the traceback is still written to the
-  debug log and shown with `-v`. ([#1639]( ))
-- Suppress noisy "Failed to collect links" warnings when a package is not found
-  on a secondary index. ([#3226]( ))
-- Rebuild or re-download wheels when a cached wheel file referenced by PDM is
-  missing from the local cache. ([#3345]( ))
-- Restore writing TOML files modified without calling `open_for_write()` first,
-  as older plugins do, and show a deprecation warning instead of raising
-  `RuntimeError`. ([#4012]( ))
-- `pdm self update` now reports a concise error instead of an internal exception
-  when the configured index has no compatible PDM release. ([#4057]( ))
-- Fix an unhandled `TypeError` when a requirement has an unsatisfiable
-  environment marker (an empty marker such as `sys_platform == 'win32' and
-  sys_platform == 'linux'`). `split_pyspec()` now returns an empty Python
-  specifier for an empty marker, so the unreachable dependency is skipped during
-  resolution instead of crashing `pdm lock`. ([#4060]( ))
-- Require a lockfile for pylock export and reject the unsupported `--pyproject`
-  option for this format. ([#4067]( ))
-- Preserve compound PEP 751 `pylock.toml` markers combining
-  `dependency_groups`/`extras` with environment markers across candidate
-  evaluation, `pdm export`, `pdm lock --append`, and `uv.lock` generation.
-  ([#4070]( ))
-- Accept dependency group names in `pdm list --include` and `--exclude` that are
-  not normalized, such as `Dev_Tools`, like `-G` does.
-- Accept only a single numeric Python version in `.python-version` so a project
-  cannot select an executable by path or name through that file.
-- Build an `ssl.SSLContext` for custom CA bundles and client certificates so
-  they can be combined without error or mutating the shared truststore context.
-- Check locked source archive hashes before reusing cached wheels, including
-  after metadata preparation.
-- Fix `pdm remove` skipping lockfile updates and environment sync for dependency
-  groups whose names are not normalized, such as `My_Group`.
-- Fix `pdm run --json` failing with a `TypeError` when the shared `_` script
-  options contain a `help`, `name` or `kind` key.
-- Fix `pdm update` with package arguments failing for dependency groups whose
-  names are not normalized, such as `My_Group`.
-- Ignore interpreter paths in `.pdm-python` unless they are absolute.
-- Ignore project-defined index certificate paths and restrict environment
-  credentials to the index selected by PDM_PYPI_URL or global configuration.
-- Refuse to create a virtual environment at a symlink unless `--force` is given.
-  With `--force`, replace the link and leave its target untouched.
-- Reject environment variables in project-defined package source URLs. Move URL
-  templates to the global PDM configuration and reference the index by name.
-  Local `file:///${PROJECT_ROOT}` URLs remain supported.
-- Remove incomplete package cache entries when opening or extracting a wheel
-  fails, releasing the cache lock before cleanup on Windows.
-- Report a clear error instead of crashing with `AttributeError` when
-  `tool.pdm.lock.targets` is not an array of tables.
-- Require matching URLs before sharing global credentials or name-based keyring
-  entries with project indexes and upload repositories. Apply the same check to
-  upload credentials from environment variables.
-- Restrict PyPI JSON API metadata lookups to the candidate's matching index
-  source and skip find_links sources.
-- Restrict `[tool.pdm.options]` to project commands so a project cannot supply
-  arguments to commands that manage PDM, global configuration, interpreters, or
-  caches.
-- Sort the dependency groups shown by `pdm list`, which were joined in a
-  different order from one run to the next.
-
-### Documentation
-
-- Fix the signal handler example in the `pdm.signals` API reference to accept
-  the keyword arguments that PDM sends.
-- Replace the removed `--reuse-env` option with `--recreate` in the docs for
-  running self-contained scripts.
-
-### Removals and Deprecations
-
-- Remove the `project-config`, `package-type` and `deprecated-cross-platform`
-  fixers. Run `pdm fix` with PDM 2.29.x before upgrading older projects. PDM no
-  longer reads `.pdm.toml` or `tool.pdm.package-type`. Move `python.path` to
-  `.pdm-python` and other project settings to `pdm.toml`. Set
-  `tool.pdm.distribution` to `false` for applications and `true` for libraries.
-  ([#4072]( ))
-- Remove deprecated plugin APIs. Use `env_spec` instead of
-
-[Changelog truncated as it exceeds 5000 characters;
-the full changelog can be found in an attachment to the AUH email]
 ---
- .../python/{python3-pdm_2.29.8.bb => python3-pdm_2.30.0.bb}     | 2 +-
+ ...{python3-jsonpointer_3.12.bb => python3-jsonpointer_3.13.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-pdm_2.29.8.bb => python3-pdm_2.30.0.bb} (80%)
+ rename meta/recipes-devtools/python/{python3-jsonpointer_3.12.bb => python3-jsonpointer_3.13.bb} (89%)
 
-diff --git a/meta/recipes-devtools/python/python3-pdm_2.29.8.bb b/meta/recipes-devtools/python/python3-pdm_2.30.0.bb
-similarity index 80%
-rename from meta/recipes-devtools/python/python3-pdm_2.29.8.bb
-rename to meta/recipes-devtools/python/python3-pdm_2.30.0.bb
-index 4e31dc2040..09f9203da4 100644
---- a/meta/recipes-devtools/python/python3-pdm_2.29.8.bb
-+++ b/meta/recipes-devtools/python/python3-pdm_2.30.0.bb
-@@ -4,7 +4,7 @@ LICENSE = "MIT"
- SECTION = "devel/python"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=2eb31a2cc1a758c34b499f287dd04ef2"
+diff --git a/meta/recipes-devtools/python/python3-jsonpointer_3.12.bb b/meta/recipes-devtools/python/python3-jsonpointer_3.13.bb
+similarity index 89%
+rename from meta/recipes-devtools/python/python3-jsonpointer_3.12.bb
+rename to meta/recipes-devtools/python/python3-jsonpointer_3.13.bb
+index 9731ddb557..1147b412c9 100644
+--- a/meta/recipes-devtools/python/python3-jsonpointer_3.12.bb
++++ b/meta/recipes-devtools/python/python3-jsonpointer_3.13.bb
+@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=32b15c843b7a329130f4e266a281ebb3"
  
--SRC_URI[sha256sum] = "be2299898a4e3eeca88fcc7eb5dfa6e6bc882e619936cad8205710c23ac45305"
-+SRC_URI[sha256sum] = "e3639ffb7c3ea60fffc165fa942efecfdc9ff190e50b1d33d2435c9e9cdcbe85"
+ inherit pypi ptest python_setuptools_build_meta
  
- inherit pypi python_pdm
+-SRC_URI[sha256sum] = "7a3dcc11b64053eaa9c549e85e413f8d40a075215f793a331bed9182a14251ae"
++SRC_URI[sha256sum] = "55582f38c602adab3fb6866643d5aa60c5744c716f1aec98f943f3d5bccebf20"
  
+ SRC_URI += " \
+ 	file://run-ptest \
 -- 
 2.47.1
 
 
---===============3467015058140280305==
+--===============3718431389155468372==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-python3-pdm-upgrade-2.29.8-2.30.0.patch"
+ filename="0001-python3-jsonpointer-upgrade-3.12-3.13.patch"
 
-RnJvbSA4ZTQyNzE2OTc1MWIyMGRiOWRjMmZmMjY2NDcwMzJjZDg5YmYzMzZkIE1vbiBTZXAgMTcg
+RnJvbSAzNTYxMGNlZDkzNTFiOGFkMzBjZWY2NGUzYjY3MzQ3ZWRmODkxMTA4IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgMjMgRGVjIDIwMjYgMTY6MjE6NTUgKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
-eXRob24zLXBkbTogdXBncmFkZSAyLjI5LjggLT4gMi4zMC4wCgojIyBSZWxlYXNlIHYyLjMwLjAg
-KDIwMjYtMTItMjIpCiMjIyBGZWF0dXJlcyAmIEltcHJvdmVtZW50cwoKLSBTa2lwIHRoZSB1cGRh
-dGUgY2hlY2sgd2hlbiBQRE0gaXMgcnVubmluZyB2aWEgYHV2eGAsIGFuZCBzdWdnZXN0IGB1diB0
-b29sCiAgdXBncmFkZSBwZG1gIHdoZW4gUERNIGlzIGluc3RhbGxlZCB3aXRoIGB1diB0b29sIGlu
-c3RhbGxgLiAoWyM0MDIwXSggKSkKLSBBZGQgYHBkbSBsb2NrIC0tY2hlY2sgLS1zdHJpY3RgLCB3
-aGljaCBhbHNvIGZhaWxzIHdoZW4gdGhlIGxvY2sgZmlsZSB3YXMKICBnZW5lcmF0ZWQgYnkgYSBk
-aWZmZXJlbnQgdmVyc2lvbiBvZiBQRE0gaW5zdGVhZCBvZiBvbmx5IHdhcm5pbmcgYWJvdXQgaXQu
-CiAgKFsjNDA3N10oICkpCgojIyMgQnVnIEZpeGVzCgotIFNob3cgb25seSB0aGUgZXJyb3IgbWVz
-c2FnZSBvZiBlYWNoIGZhaWxlZCBwYWNrYWdlIG9wZXJhdGlvbiBpbnN0ZWFkIG9mIHRoZQogIGZ1
-bGwgdHJhY2ViYWNrIGF0IHRoZSBkZWZhdWx0IHZlcmJvc2l0eTsgdGhlIHRyYWNlYmFjayBpcyBz
-dGlsbCB3cml0dGVuIHRvIHRoZQogIGRlYnVnIGxvZyBhbmQgc2hvd24gd2l0aCBgLXZgLiAoWyMx
-NjM5XSggKSkKLSBTdXBwcmVzcyBub2lzeSAiRmFpbGVkIHRvIGNvbGxlY3QgbGlua3MiIHdhcm5p
-bmdzIHdoZW4gYSBwYWNrYWdlIGlzIG5vdCBmb3VuZAogIG9uIGEgc2Vjb25kYXJ5IGluZGV4LiAo
-WyMzMjI2XSggKSkKLSBSZWJ1aWxkIG9yIHJlLWRvd25sb2FkIHdoZWVscyB3aGVuIGEgY2FjaGVk
-IHdoZWVsIGZpbGUgcmVmZXJlbmNlZCBieSBQRE0gaXMKICBtaXNzaW5nIGZyb20gdGhlIGxvY2Fs
-IGNhY2hlLiAoWyMzMzQ1XSggKSkKLSBSZXN0b3JlIHdyaXRpbmcgVE9NTCBmaWxlcyBtb2RpZmll
-ZCB3aXRob3V0IGNhbGxpbmcgYG9wZW5fZm9yX3dyaXRlKClgIGZpcnN0LAogIGFzIG9sZGVyIHBs
-dWdpbnMgZG8sIGFuZCBzaG93IGEgZGVwcmVjYXRpb24gd2FybmluZyBpbnN0ZWFkIG9mIHJhaXNp
-bmcKICBgUnVudGltZUVycm9yYC4gKFsjNDAxMl0oICkpCi0gYHBkbSBzZWxmIHVwZGF0ZWAgbm93
-IHJlcG9ydHMgYSBjb25jaXNlIGVycm9yIGluc3RlYWQgb2YgYW4gaW50ZXJuYWwgZXhjZXB0aW9u
-CiAgd2hlbiB0aGUgY29uZmlndXJlZCBpbmRleCBoYXMgbm8gY29tcGF0aWJsZSBQRE0gcmVsZWFz
-ZS4gKFsjNDA1N10oICkpCi0gRml4IGFuIHVuaGFuZGxlZCBgVHlwZUVycm9yYCB3aGVuIGEgcmVx
-dWlyZW1lbnQgaGFzIGFuIHVuc2F0aXNmaWFibGUKICBlbnZpcm9ubWVudCBtYXJrZXIgKGFuIGVt
-cHR5IG1hcmtlciBzdWNoIGFzIGBzeXNfcGxhdGZvcm0gPT0gJ3dpbjMyJyBhbmQKICBzeXNfcGxh
-dGZvcm0gPT0gJ2xpbnV4J2ApLiBgc3BsaXRfcHlzcGVjKClgIG5vdyByZXR1cm5zIGFuIGVtcHR5
-IFB5dGhvbgogIHNwZWNpZmllciBmb3IgYW4gZW1wdHkgbWFya2VyLCBzbyB0aGUgdW5yZWFjaGFi
-bGUgZGVwZW5kZW5jeSBpcyBza2lwcGVkIGR1cmluZwogIHJlc29sdXRpb24gaW5zdGVhZCBvZiBj
-cmFzaGluZyBgcGRtIGxvY2tgLiAoWyM0MDYwXSggKSkKLSBSZXF1aXJlIGEgbG9ja2ZpbGUgZm9y
-IHB5bG9jayBleHBvcnQgYW5kIHJlamVjdCB0aGUgdW5zdXBwb3J0ZWQgYC0tcHlwcm9qZWN0YAog
-IG9wdGlvbiBmb3IgdGhpcyBmb3JtYXQuIChbIzQwNjddKCApKQotIFByZXNlcnZlIGNvbXBvdW5k
-IFBFUCA3NTEgYHB5bG9jay50b21sYCBtYXJrZXJzIGNvbWJpbmluZwogIGBkZXBlbmRlbmN5X2dy
-b3Vwc2AvYGV4dHJhc2Agd2l0aCBlbnZpcm9ubWVudCBtYXJrZXJzIGFjcm9zcyBjYW5kaWRhdGUK
-ICBldmFsdWF0aW9uLCBgcGRtIGV4cG9ydGAsIGBwZG0gbG9jayAtLWFwcGVuZGAsIGFuZCBgdXYu
-bG9ja2AgZ2VuZXJhdGlvbi4KICAoWyM0MDcwXSggKSkKLSBBY2NlcHQgZGVwZW5kZW5jeSBncm91
-cCBuYW1lcyBpbiBgcGRtIGxpc3QgLS1pbmNsdWRlYCBhbmQgYC0tZXhjbHVkZWAgdGhhdCBhcmUK
-ICBub3Qgbm9ybWFsaXplZCwgc3VjaCBhcyBgRGV2X1Rvb2xzYCwgbGlrZSBgLUdgIGRvZXMuCi0g
-QWNjZXB0IG9ubHkgYSBzaW5nbGUgbnVtZXJpYyBQeXRob24gdmVyc2lvbiBpbiBgLnB5dGhvbi12
-ZXJzaW9uYCBzbyBhIHByb2plY3QKICBjYW5ub3Qgc2VsZWN0IGFuIGV4ZWN1dGFibGUgYnkgcGF0
-aCBvciBuYW1lIHRocm91Z2ggdGhhdCBmaWxlLgotIEJ1aWxkIGFuIGBzc2wuU1NMQ29udGV4dGAg
-Zm9yIGN1c3RvbSBDQSBidW5kbGVzIGFuZCBjbGllbnQgY2VydGlmaWNhdGVzIHNvCiAgdGhleSBj
-YW4gYmUgY29tYmluZWQgd2l0aG91dCBlcnJvciBvciBtdXRhdGluZyB0aGUgc2hhcmVkIHRydXN0
-c3RvcmUgY29udGV4dC4KLSBDaGVjayBsb2NrZWQgc291cmNlIGFyY2hpdmUgaGFzaGVzIGJlZm9y
-ZSByZXVzaW5nIGNhY2hlZCB3aGVlbHMsIGluY2x1ZGluZwogIGFmdGVyIG1ldGFkYXRhIHByZXBh
-cmF0aW9uLgotIEZpeCBgcGRtIHJlbW92ZWAgc2tpcHBpbmcgbG9ja2ZpbGUgdXBkYXRlcyBhbmQg
-ZW52aXJvbm1lbnQgc3luYyBmb3IgZGVwZW5kZW5jeQogIGdyb3VwcyB3aG9zZSBuYW1lcyBhcmUg
-bm90IG5vcm1hbGl6ZWQsIHN1Y2ggYXMgYE15X0dyb3VwYC4KLSBGaXggYHBkbSBydW4gLS1qc29u
-YCBmYWlsaW5nIHdpdGggYSBgVHlwZUVycm9yYCB3aGVuIHRoZSBzaGFyZWQgYF9gIHNjcmlwdAog
-IG9wdGlvbnMgY29udGFpbiBhIGBoZWxwYCwgYG5hbWVgIG9yIGBraW5kYCBrZXkuCi0gRml4IGBw
-ZG0gdXBkYXRlYCB3aXRoIHBhY2thZ2UgYXJndW1lbnRzIGZhaWxpbmcgZm9yIGRlcGVuZGVuY3kg
-Z3JvdXBzIHdob3NlCiAgbmFtZXMgYXJlIG5vdCBub3JtYWxpemVkLCBzdWNoIGFzIGBNeV9Hcm91
-cGAuCi0gSWdub3JlIGludGVycHJldGVyIHBhdGhzIGluIGAucGRtLXB5dGhvbmAgdW5sZXNzIHRo
-ZXkgYXJlIGFic29sdXRlLgotIElnbm9yZSBwcm9qZWN0LWRlZmluZWQgaW5kZXggY2VydGlmaWNh
-dGUgcGF0aHMgYW5kIHJlc3RyaWN0IGVudmlyb25tZW50CiAgY3JlZGVudGlhbHMgdG8gdGhlIGlu
-ZGV4IHNlbGVjdGVkIGJ5IFBETV9QWVBJX1VSTCBvciBnbG9iYWwgY29uZmlndXJhdGlvbi4KLSBS
-ZWZ1c2UgdG8gY3JlYXRlIGEgdmlydHVhbCBlbnZpcm9ubWVudCBhdCBhIHN5bWxpbmsgdW5sZXNz
-IGAtLWZvcmNlYCBpcyBnaXZlbi4KICBXaXRoIGAtLWZvcmNlYCwgcmVwbGFjZSB0aGUgbGluayBh
-bmQgbGVhdmUgaXRzIHRhcmdldCB1bnRvdWNoZWQuCi0gUmVqZWN0IGVudmlyb25tZW50IHZhcmlh
-YmxlcyBpbiBwcm9qZWN0LWRlZmluZWQgcGFja2FnZSBzb3VyY2UgVVJMcy4gTW92ZSBVUkwKICB0
-ZW1wbGF0ZXMgdG8gdGhlIGdsb2JhbCBQRE0gY29uZmlndXJhdGlvbiBhbmQgcmVmZXJlbmNlIHRo
-ZSBpbmRleCBieSBuYW1lLgogIExvY2FsIGBmaWxlOi8vLyR7UFJPSkVDVF9ST09UfWAgVVJMcyBy
-ZW1haW4gc3VwcG9ydGVkLgotIFJlbW92ZSBpbmNvbXBsZXRlIHBhY2thZ2UgY2FjaGUgZW50cmll
-cyB3aGVuIG9wZW5pbmcgb3IgZXh0cmFjdGluZyBhIHdoZWVsCiAgZmFpbHMsIHJlbGVhc2luZyB0
-aGUgY2FjaGUgbG9jayBiZWZvcmUgY2xlYW51cCBvbiBXaW5kb3dzLgotIFJlcG9ydCBhIGNsZWFy
-IGVycm9yIGluc3RlYWQgb2YgY3Jhc2hpbmcgd2l0aCBgQXR0cmlidXRlRXJyb3JgIHdoZW4KICBg
-dG9vbC5wZG0ubG9jay50YXJnZXRzYCBpcyBub3QgYW4gYXJyYXkgb2YgdGFibGVzLgotIFJlcXVp
-cmUgbWF0Y2hpbmcgVVJMcyBiZWZvcmUgc2hhcmluZyBnbG9iYWwgY3JlZGVudGlhbHMgb3IgbmFt
-ZS1iYXNlZCBrZXlyaW5nCiAgZW50cmllcyB3aXRoIHByb2plY3QgaW5kZXhlcyBhbmQgdXBsb2Fk
-IHJlcG9zaXRvcmllcy4gQXBwbHkgdGhlIHNhbWUgY2hlY2sgdG8KICB1cGxvYWQgY3JlZGVudGlh
-bHMgZnJvbSBlbnZpcm9ubWVudCB2YXJpYWJsZXMuCi0gUmVzdHJpY3QgUHlQSSBKU09OIEFQSSBt
-ZXRhZGF0YSBsb29rdXBzIHRvIHRoZSBjYW5kaWRhdGUncyBtYXRjaGluZyBpbmRleAogIHNvdXJj
-ZSBhbmQgc2tpcCBmaW5kX2xpbmtzIHNvdXJjZXMuCi0gUmVzdHJpY3QgYFt0b29sLnBkbS5vcHRp
-b25zXWAgdG8gcHJvamVjdCBjb21tYW5kcyBzbyBhIHByb2plY3QgY2Fubm90IHN1cHBseQogIGFy
-Z3VtZW50cyB0byBjb21tYW5kcyB0aGF0IG1hbmFnZSBQRE0sIGdsb2JhbCBjb25maWd1cmF0aW9u
-LCBpbnRlcnByZXRlcnMsIG9yCiAgY2FjaGVzLgotIFNvcnQgdGhlIGRlcGVuZGVuY3kgZ3JvdXBz
-IHNob3duIGJ5IGBwZG0gbGlzdGAsIHdoaWNoIHdlcmUgam9pbmVkIGluIGEKICBkaWZmZXJlbnQg
-b3JkZXIgZnJvbSBvbmUgcnVuIHRvIHRoZSBuZXh0LgoKIyMjIERvY3VtZW50YXRpb24KCi0gRml4
-IHRoZSBzaWduYWwgaGFuZGxlciBleGFtcGxlIGluIHRoZSBgcGRtLnNpZ25hbHNgIEFQSSByZWZl
-cmVuY2UgdG8gYWNjZXB0CiAgdGhlIGtleXdvcmQgYXJndW1lbnRzIHRoYXQgUERNIHNlbmRzLgot
-IFJlcGxhY2UgdGhlIHJlbW92ZWQgYC0tcmV1c2UtZW52YCBvcHRpb24gd2l0aCBgLS1yZWNyZWF0
-ZWAgaW4gdGhlIGRvY3MgZm9yCiAgcnVubmluZyBzZWxmLWNvbnRhaW5lZCBzY3JpcHRzLgoKIyMj
-IFJlbW92YWxzIGFuZCBEZXByZWNhdGlvbnMKCi0gUmVtb3ZlIHRoZSBgcHJvamVjdC1jb25maWdg
-LCBgcGFja2FnZS10eXBlYCBhbmQgYGRlcHJlY2F0ZWQtY3Jvc3MtcGxhdGZvcm1gCiAgZml4ZXJz
-LiBSdW4gYHBkbSBmaXhgIHdpdGggUERNIDIuMjkueCBiZWZvcmUgdXBncmFkaW5nIG9sZGVyIHBy
-b2plY3RzLiBQRE0gbm8KICBsb25nZXIgcmVhZHMgYC5wZG0udG9tbGAgb3IgYHRvb2wucGRtLnBh
-Y2thZ2UtdHlwZWAuIE1vdmUgYHB5dGhvbi5wYXRoYCB0bwogIGAucGRtLXB5dGhvbmAgYW5kIG90
-aGVyIHByb2plY3Qgc2V0dGluZ3MgdG8gYHBkbS50b21sYC4gU2V0CiAgYHRvb2wucGRtLmRpc3Ry
-aWJ1dGlvbmAgdG8gYGZhbHNlYCBmb3IgYXBwbGljYXRpb25zIGFuZCBgdHJ1ZWAgZm9yIGxpYnJh
-cmllcy4KICAoWyM0MDcyXSggKSkKLSBSZW1vdmUgZGVwcmVjYXRlZCBwbHVnaW4gQVBJcy4gVXNl
-IGBlbnZfc3BlY2AgaW5zdGVhZCBvZgoKW0NoYW5nZWxvZyB0cnVuY2F0ZWQgYXMgaXQgZXhjZWVk
-cyA1MDAwIGNoYXJhY3RlcnM7CnRoZSBmdWxsIGNoYW5nZWxvZyBjYW4gYmUgZm91bmQgaW4gYW4g
-YXR0YWNobWVudCB0byB0aGUgQVVIIGVtYWlsXQotLS0KIC4uLi9weXRob24ve3B5dGhvbjMtcGRt
-XzIuMjkuOC5iYiA9PiBweXRob24zLXBkbV8yLjMwLjAuYmJ9ICAgICB8IDIgKy0KIDEgZmlsZSBj
-aGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1ldGEvcmVjaXBl
-cy1kZXZ0b29scy9weXRob24ve3B5dGhvbjMtcGRtXzIuMjkuOC5iYiA9PiBweXRob24zLXBkbV8y
-LjMwLjAuYmJ9ICg4MCUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhv
-bi9weXRob24zLXBkbV8yLjI5LjguYmIgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5
-dGhvbjMtcGRtXzIuMzAuMC5iYgpzaW1pbGFyaXR5IGluZGV4IDgwJQpyZW5hbWUgZnJvbSBtZXRh
-L3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtcGRtXzIuMjkuOC5iYgpyZW5hbWUgdG8g
-bWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXBkbV8yLjMwLjAuYmIKaW5kZXgg
-NGUzMWRjMjA0MC4uMDlmOTIwM2RhNCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xz
-L3B5dGhvbi9weXRob24zLXBkbV8yLjI5LjguYmIKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xz
-L3B5dGhvbi9weXRob24zLXBkbV8yLjMwLjAuYmIKQEAgLTQsNyArNCw3IEBAIExJQ0VOU0UgPSAi
-TUlUIgogU0VDVElPTiA9ICJkZXZlbC9weXRob24iCiBMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6
-Ly9MSUNFTlNFO21kNT0yZWIzMWEyY2MxYTc1OGMzNGI0OTlmMjg3ZGQwNGVmMiIKIAotU1JDX1VS
-SVtzaGEyNTZzdW1dID0gImJlMjI5OTg5OGE0ZTNlZWNhODhmY2M3ZWI1ZGZhNmU2YmM4ODJlNjE5
-OTM2Y2FkODIwNTcxMGMyM2FjNDUzMDUiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiZTM2MzlmZmI3
-YzNlYTYwZmZmYzE2NWZhOTQyZWZlY2ZkYzlmZjE5MGU1MGIxZDMzZDI0MzVjOWU5Y2RjYmU4NSIK
-IAogaW5oZXJpdCBweXBpIHB5dGhvbl9wZG0KIAotLSAKMi40Ny4xCgo=
+CkRhdGU6IFdlZCwgMjMgRGVjIDIwMjYgMTU6NTA6MDUgKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
+eXRob24zLWpzb25wb2ludGVyOiB1cGdyYWRlIDMuMTIgLT4gMy4xMwoKLS0tCiAuLi57cHl0aG9u
+My1qc29ucG9pbnRlcl8zLjEyLmJiID0+IHB5dGhvbjMtanNvbnBvaW50ZXJfMy4xMy5iYn0gfCAy
+ICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFt
+ZSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLWpzb25wb2ludGVyXzMuMTIu
+YmIgPT4gcHl0aG9uMy1qc29ucG9pbnRlcl8zLjEzLmJifSAoODklKQoKZGlmZiAtLWdpdCBhL21l
+dGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1qc29ucG9pbnRlcl8zLjEyLmJiIGIv
+bWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWpzb25wb2ludGVyXzMuMTMuYmIK
+c2ltaWxhcml0eSBpbmRleCA4OSUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5
+dGhvbi9weXRob24zLWpzb25wb2ludGVyXzMuMTIuYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1k
+ZXZ0b29scy9weXRob24vcHl0aG9uMy1qc29ucG9pbnRlcl8zLjEzLmJiCmluZGV4IDk3MzFkZGI1
+NTcuLjExNDdiNDEyYzkgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24v
+cHl0aG9uMy1qc29ucG9pbnRlcl8zLjEyLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9w
+eXRob24vcHl0aG9uMy1qc29ucG9pbnRlcl8zLjEzLmJiCkBAIC01LDcgKzUsNyBAQCBMSUNfRklM
+RVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFLnR4dDttZDU9MzJiMTVjODQzYjdhMzI5MTMwZjRl
+MjY2YTI4MWViYjMiCiAKIGluaGVyaXQgcHlwaSBwdGVzdCBweXRob25fc2V0dXB0b29sc19idWls
+ZF9tZXRhCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICI3YTNkY2MxMWI2NDA1M2VhYTljNTQ5ZTg1
+ZTQxM2Y4ZDQwYTA3NTIxNWY3OTNhMzMxYmVkOTE4MmExNDI1MWFlIgorU1JDX1VSSVtzaGEyNTZz
+dW1dID0gIjU1NTgyZjM4YzYwMmFkYWIzZmI2ODY2NjQzZDVhYTYwYzU3NDRjNzE2ZjFhZWM5OGY5
+NDNmM2Q1YmNjZWJmMjAiCiAKIFNSQ19VUkkgKz0gIiBcCiAJZmlsZTovL3J1bi1wdGVzdCBcCi0t
+IAoyLjQ3LjEKCg==
 
---===============3467015058140280305==
+--===============3718431389155468372==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info -> /usr/lib/python3.15/site-packages/pdm-2.30.0.dist-info, directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info/licenses -> /usr/lib/python3.15/site-packages/pdm-2.30.0.dist-info/licenses
-Changes to packages/x86-64-v3-poky-linux/python3-pdm (sysroot):
-  /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info moved to /usr/lib/python3.15/site-packages/pdm-2.30.0.dist-info
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer: FILELIST: directory renamed /usr/lib/python3.15/site-packages/jsonpointer-3.12.dist-info -> /usr/lib/python3.15/site-packages/jsonpointer-3.13.dist-info, directory renamed /usr/lib/python3.15/site-packages/jsonpointer-3.12.dist-info/licenses -> /usr/lib/python3.15/site-packages/jsonpointer-3.13.dist-info/licenses
+Changes to packages/x86-64-v3-poky-linux/python3-jsonpointer (sysroot):
+  /usr/lib/python3.15/site-packages/jsonpointer-3.12.dist-info moved to /usr/lib/python3.15/site-packages/jsonpointer-3.13.dist-info
 
---===============3467015058140280305==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="python3-pdm-changelog.txt"
-
-## Release v2.30.0 (2026-12-22)
-### Features & Improvements
-
-- Skip the update check when PDM is running via `uvx`, and suggest `uv tool
-  upgrade pdm` when PDM is installed with `uv tool install`. ([#4020]( ))
-- Add `pdm lock --check --strict`, which also fails when the lock file was
-  generated by a different version of PDM instead of only warning about it.
-  ([#4077]( ))
-
-### Bug Fixes
-
-- Show only the error message of each failed package operation instead of the
-  full traceback at the default verbosity; the traceback is still written to the
-  debug log and shown with `-v`. ([#1639]( ))
-- Suppress noisy "Failed to collect links" warnings when a package is not found
-  on a secondary index. ([#3226]( ))
-- Rebuild or re-download wheels when a cached wheel file referenced by PDM is
-  missing from the local cache. ([#3345]( ))
-- Restore writing TOML files modified without calling `open_for_write()` first,
-  as older plugins do, and show a deprecation warning instead of raising
-  `RuntimeError`. ([#4012]( ))
-- `pdm self update` now reports a concise error instead of an internal exception
-  when the configured index has no compatible PDM release. ([#4057]( ))
-- Fix an unhandled `TypeError` when a requirement has an unsatisfiable
-  environment marker (an empty marker such as `sys_platform == 'win32' and
-  sys_platform == 'linux'`). `split_pyspec()` now returns an empty Python
-  specifier for an empty marker, so the unreachable dependency is skipped during
-  resolution instead of crashing `pdm lock`. ([#4060]( ))
-- Require a lockfile for pylock export and reject the unsupported `--pyproject`
-  option for this format. ([#4067]( ))
-- Preserve compound PEP 751 `pylock.toml` markers combining
-  `dependency_groups`/`extras` with environment markers across candidate
-  evaluation, `pdm export`, `pdm lock --append`, and `uv.lock` generation.
-  ([#4070]( ))
-- Accept dependency group names in `pdm list --include` and `--exclude` that are
-  not normalized, such as `Dev_Tools`, like `-G` does.
-- Accept only a single numeric Python version in `.python-version` so a project
-  cannot select an executable by path or name through that file.
-- Build an `ssl.SSLContext` for custom CA bundles and client certificates so
-  they can be combined without error or mutating the shared truststore context.
-- Check locked source archive hashes before reusing cached wheels, including
-  after metadata preparation.
-- Fix `pdm remove` skipping lockfile updates and environment sync for dependency
-  groups whose names are not normalized, such as `My_Group`.
-- Fix `pdm run --json` failing with a `TypeError` when the shared `_` script
-  options contain a `help`, `name` or `kind` key.
-- Fix `pdm update` with package arguments failing for dependency groups whose
-  names are not normalized, such as `My_Group`.
-- Ignore interpreter paths in `.pdm-python` unless they are absolute.
-- Ignore project-defined index certificate paths and restrict environment
-  credentials to the index selected by PDM_PYPI_URL or global configuration.
-- Refuse to create a virtual environment at a symlink unless `--force` is given.
-  With `--force`, replace the link and leave its target untouched.
-- Reject environment variables in project-defined package source URLs. Move URL
-  templates to the global PDM configuration and reference the index by name.
-  Local `file:///${PROJECT_ROOT}` URLs remain supported.
-- Remove incomplete package cache entries when opening or extracting a wheel
-  fails, releasing the cache lock before cleanup on Windows.
-- Report a clear error instead of crashing with `AttributeError` when
-  `tool.pdm.lock.targets` is not an array of tables.
-- Require matching URLs before sharing global credentials or name-based keyring
-  entries with project indexes and upload repositories. Apply the same check to
-  upload credentials from environment variables.
-- Restrict PyPI JSON API metadata lookups to the candidate's matching index
-  source and skip find_links sources.
-- Restrict `[tool.pdm.options]` to project commands so a project cannot supply
-  arguments to commands that manage PDM, global configuration, interpreters, or
-  caches.
-- Sort the dependency groups shown by `pdm list`, which were joined in a
-  different order from one run to the next.
-
-### Documentation
-
-- Fix the signal handler example in the `pdm.signals` API reference to accept
-  the keyword arguments that PDM sends.
-- Replace the removed `--reuse-env` option with `--recreate` in the docs for
-  running self-contained scripts.
-
-### Removals and Deprecations
-
-- Remove the `project-config`, `package-type` and `deprecated-cross-platform`
-  fixers. Run `pdm fix` with PDM 2.29.x before upgrading older projects. PDM no
-  longer reads `.pdm.toml` or `tool.pdm.package-type`. Move `python.path` to
-  `.pdm-python` and other project settings to `pdm.toml`. Set
-  `tool.pdm.distribution` to `false` for applications and `true` for libraries.
-  ([#4072]( ))
-- Remove deprecated plugin APIs. Use `env_spec` instead of
-  `ignore_compatibility` for providers, repositories and finders, and instead of
-  `cross_platform` in `resolve_candidates_from_lockfile()`. Pass options
-  following the removed arguments by keyword. Configure overrides and
-  prereleases in `tool.pdm.resolution` instead of passing them to provider
-  constructors.
-
-  Use `Project.get_locked_repository()` instead of `Project.locked_repository`,
-  iterate dependency sequences instead of using mapping methods or string keys,
-  and pass formatting options to `lockfile.format_lockfile()` instead of
-  `Project.write_lockfile()`. Replace `get_reuse_candidate()` with
-  `iter_reuse_candidates()`. Override `Command.get_runner()`,
-  `Project.get_synchronizer()` and `Project.get_resolver()` instead of setting
-  `runner_cls`, `Core.synchronizer_class` and `Core.resolver_class`. ([#4072](
-  ))
-- Remove the deprecated `--no-lock` option. Use `--frozen-lockfile` instead. The
-  `PDM_NO_LOCK` environment variable still works but now warns when used. Switch
-  to `PDM_FROZEN_LOCKFILE`.
-
-  For `pdm lock`, replace `--static-urls` and `--no-static-urls` with `-S
-  static_urls` and `-S no_static_urls`. Use lock targets instead of `--no-cross-
-  platform` or the `cross_platform` and `no_cross_platform` strategies. PDM
-  still reads older lock files.
-
-  Remove `pdm export --no-markers`. Requirements exports now retain environment
-  markers. Installers evaluate them in the destination environment. Scripts that
-  relied on filtering for the exporting machine and stripping markers will need
-  to change. ([#4072]( ))
-- Removed the `project-plugins` fixer. `pdm fix` leaves local `.pdm-plugins`
-  directories and cached plugins untouched. To migrate, review
-  `[tool.pdm].plugins` in `pyproject.toml`, then run `pdm install --plugins` to
-  reinstall trusted plugins.
-
---===============3467015058140280305==
+--===============3718431389155468372==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/python3-pdm: PKGV changed from 2.29.8 [default] to 2.30.0 [default]
-packages/x86-64-v3-poky-linux/python3-pdm: SRC_URI changed from "https://files.pythonhosted.org/packages/source/p/pdm/pdm-2.29.8.tar.gz" to "https://files.pythonhosted.org/packages/source/p/pdm/pdm-2.30.0.tar.gz"
-packages/x86-64-v3-poky-linux/python3-pdm: PV changed from "2.29.8" to "2.30.0"
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dbg: PKGV changed from 2.29.8 [default] to 2.30.0 [default]
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dbg: PV changed from "2.29.8" to "2.30.0"
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dev: PKGV changed from 2.29.8 [default] to 2.30.0 [default]
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dev: PV changed from "2.29.8" to "2.30.0"
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-doc: PKGV changed from 2.29.8 [default] to 2.30.0 [default]
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-doc: PV changed from "2.29.8" to "2.30.0"
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-locale: PKGV changed from 2.29.8 [default] to 2.30.0 [default]
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-locale: PV changed from "2.29.8" to "2.30.0"
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-src: PKGV changed from 2.29.8 [default] to 2.30.0 [default]
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-src: PV changed from "2.29.8" to "2.30.0"
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-staticdev: PKGV changed from 2.29.8 [default] to 2.30.0 [default]
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-staticdev: PV changed from "2.29.8" to "2.30.0"
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info -> /usr/lib/python3.15/site-packages/pdm-2.30.0.dist-info, directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info/licenses -> /usr/lib/python3.15/site-packages/pdm-2.30.0.dist-info/licenses
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PKGV changed from 2.29.8 [default] to 2.30.0 [default]
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PV changed from "2.29.8" to "2.30.0"
-packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PKGSIZE changed from 2667435 to 2681980 (+1%)
-Changes to packages/x86-64-v3-poky-linux/python3-pdm (sysroot):
-  /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info moved to /usr/lib/python3.15/site-packages/pdm-2.30.0.dist-info
+packages/x86-64-v3-poky-linux/python3-jsonpointer: SRC_URI changed from "https://files.pythonhosted.org/packages/source/j/jsonpointer/jsonpointer-3.12.tar.gz file://run-ptest" to "https://files.pythonhosted.org/packages/source/j/jsonpointer/jsonpointer-3.13.tar.gz file://run-ptest"
+packages/x86-64-v3-poky-linux/python3-jsonpointer: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-dbg: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-dbg: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-dev: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-dev: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-doc: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-doc: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-locale: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-locale: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-ptest: PKGSIZE changed from 54827 to 58745 (+7%)
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-ptest: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-ptest: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-src: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-src: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-staticdev: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer-staticdev: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer: PKGSIZE changed from 43013 to 43336 (+1%)
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer: FILELIST: directory renamed /usr/lib/python3.15/site-packages/jsonpointer-3.12.dist-info -> /usr/lib/python3.15/site-packages/jsonpointer-3.13.dist-info, directory renamed /usr/lib/python3.15/site-packages/jsonpointer-3.12.dist-info/licenses -> /usr/lib/python3.15/site-packages/jsonpointer-3.13.dist-info/licenses
+packages/x86-64-v3-poky-linux/python3-jsonpointer/python3-jsonpointer: PV changed from "3.12" to "3.13"
+Changes to packages/x86-64-v3-poky-linux/python3-jsonpointer (sysroot):
+  /usr/lib/python3.15/site-packages/jsonpointer-3.12.dist-info moved to /usr/lib/python3.15/site-packages/jsonpointer-3.13.dist-info
 
---===============3467015058140280305==--
+--===============3718431389155468372==--
