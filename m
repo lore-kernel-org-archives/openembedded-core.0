@@ -1,190 +1,149 @@
-Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6831.1798016450540388565
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7628.1798020651412566100
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 01:00:51 -0800
+ Wed, 23 Dec 2026 02:10:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=S3u1O5ay;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.178.238, mailfrom: prvs=6817f37681=vishalkumarbalvantsinh.parmar@windriver.com)
-Received: from pps.filterd (m0250811.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pqcD3107295
-	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 09:00:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:message-id:mime-version:subject:to; s=PPS06212021; bh=Oo42RRQ6m
-	5qHBTTCdcixxAM5juY4x53u8NAYfIg0Ctw=; b=S3u1O5ayFNcNLn04DN0GWb+jp
-	oBk1SyjYZAAAX3NaWzOwqZFWSF5Ib2z8UL2uN98BXWlL82BQdK90istMPWiKvkXp
-	BpqXDEq0PX4Bnriqs+/DeOEwcDlWC91G6zN4IWxiNn5WeZjEyPGrPU6wcjkoEMl3
-	e67owMqLC1WnFkuoToXY20tGmtGKsGBRPzqEVfCHJkYCeAN/VxN9Efph43vqFx/H
-	7ynOpHnLpqjwbnSb/OKRpGeSDa6tdzExDJ+PRCqw3v+XtYXBliRW5EQoaS5ETCY+
-	wbyJgmyo5K3AEDt+oChg+PSIF5w6At1OMlqSm+hVZG3lkHsLB/PJNXqiBizWA==
-Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11020081.outbound.protection.outlook.com [52.101.201.81])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jnf4ymj7r-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 23 Dec 2026 09:00:48 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rAEG1KgOc9m0LsL5Ykmi3JCc8qAYeW6YQEVN3pi/zpsCTGiNWpKN+yOm3/ty4DeH+vLnK5nuZxFWJvFth5OnOaDJDucMIS1Pkas6dQL1vZ0Zop7OlJa3lAE00pv3jHw6zU2yOw06QCbm0RBSlD1YKqSpbFY9OJFp/WLEjJSnqhbvzuu3bkuVQX2QH6u2fAwIrupFi7NAezO6YYLYyIIVZ8Ef1Sb5wWAWCM3YBWh55nfp5gMlpchBz6A42oiwX3LzTP26pNJfsRWmt5l1FsjGwvoHq9XkmgyweJSUsJ7DniNJ7NEUnIdc7ic2FZ1XQEFSpf/EdYHpRRGx8CNqP+vYOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Oo42RRQ6m5qHBTTCdcixxAM5juY4x53u8NAYfIg0Ctw=;
- b=LfXWI8amp1kU36Kc8+vHeKAHuLuFPKjkZHlkUunCa6Uu/UZXI0gJLLnp3s21VuMnRn4KMl8nmc8ynwhX7ArlxTj7x+XQNZ4G7oOPGHgfAPoFx+A6PhICqsSPo1FDNjloDUUTRMbErAvth2kB3RN+6MBgbMnOUqw1xhC5OBT4GEtIPtzwj3ykyKE7q2ZXGaOvTsiOBrkSmIlakua1wshO8phV8npE410FHeXHNokGwHnMdvtMOnOw3wGrdmcLhYPppprtipvnJN5oe3l6oD0AKnpqFGUPaQHaxGsrsXdAdqLXCYluw/DjJ0jjGy3U9YEqMcMCPzZUMpGoB7b+AcbFJw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=windriver.com; dmarc=pass action=none
- header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=windriver.com;
-Received: from SJ2PR11MB8586.namprd11.prod.outlook.com (2603:10b6:a03:56e::12)
- by PH7PR11MB7430.namprd11.prod.outlook.com (2603:10b6:510:274::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Wed, 23 Dec
- 2026 09:00:44 +0000
-Received: from SJ2PR11MB8586.namprd11.prod.outlook.com
- ([fe80::6065:f663:3df5:a9d6]) by SJ2PR11MB8586.namprd11.prod.outlook.com
- ([fe80::6065:f663:3df5:a9d6%3]) with mapi id 15.21.0688.018; Wed, 23 Dec 2026
- 09:00:44 +0000
-From: Vishalkumar Balvantsinh Parmar <VishalkumarBalvantsinh.Parmar@windriver.com>
-To: openembedded-core@lists.openembedded.org
-Cc: richard.purdie@linuxfoundation.org,
-        Vishalkumar Parmar <VishalkumarBalvantsinh.Parmar@windriver.com>
-Subject: [PATCH] sato-icon-theme: fix dangling symlinks in the scalable directory
-Date: Wed, 23 Dec 2026 09:00:27 +0000
-Message-Id: <20261223090027.3444435-1-VishalkumarBalvantsinh.Parmar@windriver.com>
-X-Mailer: git-send-email 2.39.4
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SJ0PR03CA0147.namprd03.prod.outlook.com
- (2603:10b6:a03:33c::32) To SJ2PR11MB8586.namprd11.prod.outlook.com
- (2603:10b6:a03:56e::12)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=l8RY4lYe;
+ spf=pass (domain: gmail.com, ip: 209.85.219.50, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-924912b2c25so15786566d6.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 02:10:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798020650; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bhfzFS7XRokmTcJ6tTXFCgFwAZHRXMH70MlnJ2sKbP79x6irMu8HAoBBorZu7cq3bD
+         7w3doAt8byTyc85QZAshtwMO1v90TJCs3R6SHnDU4ZffAxG/7V/wIwCFM7hXfsRReJ1u
+         w1B8NJSTcyjsDPz5YLyDKpHjHbSwvd5LI5m2nqyQccQcsYbW70ochla/R1OD7tPns2xY
+         /qVQ3UEyZk61GLVG3qvGvcbxT8Fqufq8piSnT2SJgC83rL8KeHlB2/w5QzBiNnGQel0X
+         zX2c0f/AP9+TLTSzy5Ancs8AsCuqMF0PL/ymlsSZ3vdo4YLu5RR9pfFzH6jtKnYPD6pD
+         OufA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=QKzER1Zeg70HVyYuZ6QoD84EakX4ci+12hOYiBzg6A0=;
+        fh=Oa4ZAkk8YKZ7OhnBVeD5yvr7ImCg9R226J3nWqbgGKE=;
+        b=a4w7X/x7tmM04q9A19pWbT6fyuKwr5nklZnMHCtVudbGmS7r3QvEjKpGDmritRpHPp
+         Xtu3oU8Cds9eIQSEnlgQ6GbIgxb8wl5SoFT7C0Mnmmdz/fdjGFrIKb3z8nZNMh/KRtDD
+         rsRLj/4xrQW+NyO4yLjT6CDVnIRectPUW2tmIu/FWXZIGrWr1goEYrut4hJeKvZh8bYk
+         EINjtaR4KDa7xmOk8JOZhkN3w9SzP/cDb6fss8DY399XWzXdsdDGwpCxKqFJTZrAGHdT
+         fbiDMntMqAa93TZu1XUDH6R1hKPbXSzg/PJUlFuIFk/JpE+/ddtNYz76uMQaqyAurtcR
+         R5PA==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798020650; x=1798625450; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QKzER1Zeg70HVyYuZ6QoD84EakX4ci+12hOYiBzg6A0=;
+        b=l8RY4lYelHdwGRRsuLvd/iKhXc3DJfyn8oV1Y6w6I/rYzSZPNtcC7nCaxZ0ptmT91H
+         b9iYI7HHoTWGrngVCGqJGVxG0TGY26dAcNFwIlkADyvyTnrqJjv9c5eWYyZd7QEiiaZD
+         yfk1xuZUL8uB0tJbstPdSMviQv7MGOnBDAOqzXtOSNQGztj/Zc8yWso1087mAY8JoM5b
+         e+vJ0Q8VAvyWzpq9/IEkKq0Re9qOucIlaPpUGKSNDz8gwrYmTrfedd/LdtUWPKBAQs/K
+         FFr60plxaJAHxjSAX/hSRmWHXzwcpaHTVE88645+UqdahJ7audQ3lW3NjftYQjzCcADm
+         4E4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798020650; x=1798625450;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QKzER1Zeg70HVyYuZ6QoD84EakX4ci+12hOYiBzg6A0=;
+        b=OxlCpQ7gnZseBwjosEaxCM0CtzDbaEMSyZDqGB1jqbxkCLgowvyR5e9lGaT5qXMY4i
+         1P4+eOEZFfXm2bzXCRd7py9copTv/HcwrU1XgP4+fsDjzg7JPXO4mNpGpIoFKvtwnqCJ
+         LDuhNCmdXM2nb9IVA04PxFfDut+xU85e+kAye6NaVlHk+KzdjQMeAuW7mJ8tbKXV2MXY
+         tOCnKgKs33Y3yLB3dyW1tHPRT0n/fNm7ahyB/SRkYR+AfBtTATVtaZg+G4djuSZubhwR
+         +bhhloKFR10esgDat+PQMCieGMAGq9DEe4/SazLFDNKaMm1/QTZ8C6NxUHOgVydKGiT7
+         JtHQ==
+X-Gm-Message-State: AB4q+uH5/gtI4l7vRHiPa0eC0aQkBsEHovdNGzVhp/I/xFuaVT0xvyXH
+	PKysgLU/mDlD2hM3FP2BDowA2sg8+uNO7BdZWKmGwsmVlX1NokkMGKtYDZCfkF7LBXd+RxCV160
+	valHxc+rh2nwskiEqoke3F+tSM+CrsSt7wAX9
+X-Gm-Gg: AZFdTZdTD/DX/Tq9pZ6qlELuIVJ04FHICl7aI2MqKQiHTH77z+aiM3OTpxPEkceB8Ue
+	UdEA1u/bFjy2B3lB21rxurPt/l09TBs1512nkRkfambbGEUW36JQxS16q5WMbajufa6JycLI44X
+	hvZ8dmDpXwzw27DSFu5kcxJQ+1Z84d05HTYEaLtdVNtUTCDOhdkYuflCctuphtcp/vGJmlpx2Y5
+	wYIP6l+zLQrSv7nFDuXVS4CQ7KsC0Cj26pihq1BgJj9DAlutesqnboSqZEv065ohow6gmysS0Pv
+	TqE22C9VEa8/MoCQwyIouQ58g3qjli2FaT0JzoMkDoJPj6skYrQ7AKmXTgSI5vnk8LdrDPvlEZt
+	oRDDp6eqhamGAjZ44KF2ZtNuX3xdFxnx8rr9UxyFMMEDHp336dPvYbxluddK3sOFyPGlk5RQelx
+	xVmdnl5d4ipbm1LcM=
+X-Received: by 2002:ad4:5d6a:0:b0:926:4f0f:c38 with SMTP id
+ 6a1803df08f44-9264f0f0e1emr47540136d6.20.1798020650391; Wed, 23 Dec 2026
+ 02:10:50 -0800 (PST)
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8586:EE_|PH7PR11MB7430:EE_
-X-MS-Office365-Filtering-Correlation-Id: d0fdda76-2c9e-4009-b2c7-08df60d33a04
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|52116014|38350700014|18002099003|261009223027099003|10067099003|261022075727099003|261026140227099003|261021123027099003|261022115727099003|261102130727099003|261028144727099003|261021121427099003|261026121527099003|261022105027099003|261102123227099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: n86Q7NEBge+EhexcRYZZX9Vv1mf+bSgoaCzM2tlUtDWLE2GM4ZONy9n8eTGTjOzRyypLJA9bXNomCPQCdOyOgGw8ZYYtz/v1A6Qg5SBjD8chnpyBzjARoI5WKlBqcpQYX+H4cl24DcSFT4waTQwhH8tz1DtvoK1gVR1bP060VezX3YyJExjlY/6OHBEzJNdn/CkUTtorvDNbQQgoJxynpMp6wOMUBtXmj0vC1a3ZO2fufb1TCusBnomzN8EE4eLWS+ElHC50QDpwirvA9u25clJJ+DOyX7ucAX7HrhG6PfVvOxTro1E0Ahzb/PvAbw8IGTl5PoTPBNtyi0nNlUOjqpxQD5FvQDV3vxHkoHBO1+uz/3Zvd4x7U7AJx7GDP9k5azQMiexpQS0Ctcs4kiU+1h6/rGZay8MB+ptfDWiVEaVyJjNkjynhEjm6g+rtfFYp2Jnvzsyqo7baQXqxISzwK4e0lPd8sRIzlW2+PeB3hgTT7np9MTq7r1yeN6XzckO4EzmCpobbi5yXTTuidoMImIQSTTFsZA2sMnWYO1Jf+Gtd78xTP6oEl8imXGvOgTzXDwOM6jZjzym8S10zKUFJtFa0eESJ4/nJFb/Scihx2rMto9UczG6yniqml7lRLtnD4CeLQgCwHZncGB0vKQ1KdlMy6d/tu9zIcPjRqdeSGTcVqDTQcbBZDybw2l2QPk2sNUGLAZD6vRfzl+gZK5bHitKpmP1l95sM9VNojht0X4c=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8586.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(52116014)(38350700014)(18002099003)(261009223027099003)(10067099003)(261022075727099003)(261026140227099003)(261021123027099003)(261022115727099003)(261102130727099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261102123227099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?dm1DDQ6VJuE0Wst8ctsOJr+gbjsylQuHOR2VTsq6+JRQoj1Pj5f/WXZ1s0nO?=
- =?us-ascii?Q?PDG76wpMOKZikQddfRDrGQ//glVsXvqa8DNalURic8LJWHKSJqrLKR9GBkTa?=
- =?us-ascii?Q?fttjf4Gct6fl7bgK7lFcYsWG+OiW9vHHSKkq3UfidOWCtbHBoPuL9nP0YjR7?=
- =?us-ascii?Q?HDVy/CPvojOSQQkPj3Z1/J4tXnGF8WUdQoJPU/9PusDCj7L2M+K3OeWaeCV4?=
- =?us-ascii?Q?6GvlUiWBQ1E3KNzpJzSFqwGg7+b2ctQJAUosP3RQtmmWEg3c3XMa+ZekmVV7?=
- =?us-ascii?Q?NSRsOYjWcaxWusmIBINfhbqFrn5tGM62w4IU8fYJL6m4HJrT4JIAs6HTQ/wn?=
- =?us-ascii?Q?Op3HDRaj5esFoOd3Orn5AI0inojRsvJT/3OGmSIOyY1BOJBE5oYcQfkjQj+5?=
- =?us-ascii?Q?W03j0ExhjXt1m7f5ERmvUbDiDxGDU4e7mWiaZDXEJLEEQ+lt8zqE3PVNPsvA?=
- =?us-ascii?Q?j6Q/h2WpMHA/Oejg682G22hydg6gqlPPCacdFu+g6NtXmW/tvvnOf2qIK4W0?=
- =?us-ascii?Q?V07HceG7P0c3ukfyLu9b1WbFMu5+I4E8nvWAFih6fZ7RWColGZBK54XIAT8Y?=
- =?us-ascii?Q?Mgs2o0AdJlRz+RyAJfg3AOeW9mzB8SrTxNqw+N2U6+HfvH5EuCBAQG1jIOgl?=
- =?us-ascii?Q?l4gimMfD1M/1UqcNjK5aho4TAC/WTLynWCtAhUIQvuFeKHNONEOOQwguk3aP?=
- =?us-ascii?Q?m3i2w1j5Wv7UhoRlnkT0SRz9IQPCV6crngVuolRDwWxLOrrOrsJ0kG8ko58i?=
- =?us-ascii?Q?a4aGuksQhZZzo8z9YRX0lmahWoBvWMzG9YazBy4U54c9e4hYPpH3At2q+Sdm?=
- =?us-ascii?Q?sqYX7io6c3FHrpROn8BjK38cyk+MYehOtxxTJ2OMjQXb6PEoyluz4+UKNmL1?=
- =?us-ascii?Q?qq6J57HQ+6U17EZXBfaVSBoMAgM/mSsm/W9Zy4Tlqbgf5ETIlgRlhtIGMKmU?=
- =?us-ascii?Q?fxIfdFdujS0PZ+I830wRAcFy2SShdvs9ndxtF3Kb6ralOuEE419GlXy5Y3NC?=
- =?us-ascii?Q?QP1RfWYnBBiLxcDaVIvmFvNVWRH5QxOrQpb4c5jbYdeBm5r8MItE+v2Xg5Do?=
- =?us-ascii?Q?AGW4/k5xnNAQkn3rEBXyUCTMTgGpEnoSLmprKr5KYLvPNu+1ghlMLHNL6UQH?=
- =?us-ascii?Q?qyFqJU3JitF+5nvq04xBxl38X5vwB9Cnd0+6VhYpg7kKD2ikKJTN6URmGD3y?=
- =?us-ascii?Q?yKQPnFQa2Fh6OdL3USXqCWC1EVulDzkxxOB9u9bY/g8lSFi/U2Bo2/cRDYC0?=
- =?us-ascii?Q?BsVbZq8XYp0VNc1jhp6vPKbwaFD3ZnnwHssSR+qyCyk0dAMy73a6i0+fk8QP?=
- =?us-ascii?Q?+qOPyWFBnB2DrlXNr6R+Zs35y9inAQ7DeiF0m+Adr7NDfrXjlPNIJxEiV2Cd?=
- =?us-ascii?Q?wtb7RTwwaySYsEwSK9wUZK0X1re5wAGmNiURMKsHTqjHMDzNwmMAqNuSf5er?=
- =?us-ascii?Q?52uFFP8zvyPdsaQKQwA4pTQQsdMK7LA1oqmFz88LgrFptUzdxzJ4sJvca+zU?=
- =?us-ascii?Q?wlNG+XOCM0DDlKmnyFKtFg2Zsy11qaLoji62AX6qgDwCIkpABraO0ah89stp?=
- =?us-ascii?Q?EvmmZ2MhprC5HsiQamHNcMFTLfYA4wGiIgrgG0Xi9zZEK3PtGbKLLqBIBB3S?=
- =?us-ascii?Q?7JBn4eN87xMyxKl5xngpvjgGxcz/TYz0mwA0C8LVR+OKdw5OpWPXmOSonZS8?=
- =?us-ascii?Q?JgIYws7mFN5C81JmY+Da3NVhq0ZriaEB+IoJVlnBy7sD9qKKa/xbFTYWBrCl?=
- =?us-ascii?Q?+FMKKwjPJ/WfGNY+PtR94Hi7k3VsXM7keFFRM+FaWAXGk5BNCxWmo9nXMoe7?=
-X-MS-Exchange-AntiSpam-MessageData-1: 2aCMnexRgjRWOA==
-X-Exchange-RoutingPolicyChecked: WZXlvVXPwg0D+U6lmP2IoblNupoLpeYLaOehyO1J6QVUeEkGx14lbEjEbyDGdR7tRIf7Sj28NpwEiqkK2Vf1pPX0em8y7+4F4NBaqAusuVNBBSDgYVsZvPHmy/08VWkfwx+CQQy55DBxM3JIgALAtd44H++OJln0x+HsMo0peIXGpPIfpi8S40NG7EJ8cwR83l9bndFe4OjoPbwAMmV5FshcB6KLbDz2E+qWBQ/m6bTk8d1d4E3p5kb67q1Dd7GDyl0LkvSI0gnsKldGLSFC1oH2bLdTy7gnAAONbLbNs7YPBK3ymrQ+7wJrz0VSGek+Zl22iN2encKj7gCt+RoS2A==
-X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d0fdda76-2c9e-4009-b2c7-08df60d33a04
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8586.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 09:00:43.8976
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: AneX74CT/Jm57vFhoaUxxfBJHPtCezzQhQhKQmzUgrwQobchQteJOalcFhQoDA6Pb3h9Sak4XKtotkYaSwSC2y2seFJK1Azo9CzhxCx7JGr0hi4EGj00vxGzzH1WpkKBvEZm1lyAijjJDLmKm1jEyg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB7430
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: ggSXf8JsDk2Dqp88vY9ibvtJ31PfsEQM
-X-Authority-Analysis: v=2.4 cv=a8KlZkSF c=1 sm=1 tr=0 ts=6b2b8dc1 cx=c_pps
- a=L67c5INE8ymjFE86/o9Zpw==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=bi6dqmuHe4P4UrxVR6um:22 a=klDOsUkWDRETUCZYPvoE:22 a=t7CeM3EgAAAA:8
- a=gOgSodxhnNXWWymexQkA:9 a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-GUID: Fs79IPhGNBYb8sJLBmasiXvq_5x9u0OR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfX0QCcS8HrCuT5
- MZV3jJ2/PiGuBMFnRgkyZaXkyFZGnFYgJ79L3G+riLGN2LuOtL1rSXtRBaGLeRAs8S0eZynELvz
- dt/Ec6oTjNYMIqxrq5vcq8QMjcf4+5pF32oFqCU6fW6T9NE/y3/vdy4dSVZoWQ5QLWqPQTC2CjI
- 2rgmXKdNCyrZva/cp1Z7pEHtenkrbOpliQIPugK/TCpYo6Be4uaTDYlLTmPFUeNE2mJoDCFKQnS
- hWcOuhfd+QLeFnR8GFGiszNkG1oV3pK7S347yuJ3pwBJhUiZBrPk5qoTz6yFGOtEIVF9/KM7irg
- VJMF0ThftnJnDGChbFDhXW5YRl4ZDg8CgrvPTOkgxkfaOm0zVGFRMfj6bZVpbJ08gxKrMQeja5o
- 5ALK6jCJHPTCorY+VwJqIaMrlnqvWHkrEReUxkGwtXghSO8Gb8yzPy6fauhw1YEi/ECfOeMhIPb
- 0tdH492qvc5QstSqaAQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMyBTYWx0ZWRfX1Kz1cPh1deIN
- FSVcUcYigJaqUvjKNE9E2hEPgLlglpOGUz8dpotjpQqPL9ykz+bdus5g+mx5Z1xlwZaTwZAEI1J
- u1n+rrKDhApArXk9xaGRnSpOW7QBoECyssBWy1pjan94x/uSncEL
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 malwarescore=0 clxscore=1011 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230033
+References: <20261221152005.1011666-1-guilherme.gs.santos@ctw.bmwgroup.com> <20261221152005.1011666-2-guilherme.gs.santos@ctw.bmwgroup.com>
+In-Reply-To: <20261221152005.1011666-2-guilherme.gs.santos@ctw.bmwgroup.com>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Wed, 23 Dec 2026 11:10:38 +0100
+X-Gm-Features: Aa3M54psRz6AlUrRxUozMSQdrP6KO3oQ0ZyAQV3yUlP4iOKTr8t33V4BcQeuWuk
+Message-ID: <CANNYZj9jvyf2-gt3q4VZzGkDk2_bZYNKQE985=_s48LfWOkeeg@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH 1/2] insane: report crates listed more than once
+ in SRC_URI
+To: guifecha@gmail.com
+Cc: openembedded-core@lists.openembedded.org, 
+	Alexandre Marques <alexandre.marques@ctw.bmwgroup.com>, 
+	guilhermegssantos <guilherme.gs.santos@ctw.bmwgroup.com>, 
+	Richard Purdie <richard.purdie@linuxfoundation.org>
+Content-Type: multipart/alternative; boundary="0000000000002a5cf806634a4e97"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 09:00:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253586
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 10:10:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253587
 
-From: Vishalkumar Parmar <VishalkumarBalvantsinh.Parmar@windriver.com>
+--0000000000002a5cf806634a4e97
+Content-Type: text/plain; charset="UTF-8"
 
-do_install:append creates the preferences-desktop, system-file-manager
-and computer symlinks in every icon directory using a .png extension.
-The scalable directory only contains SVG files, so these three links
-point to files that do not exist:
+On Mon, 21 Dec 2026 at 16:20, guilhermegssantos via openembedded-core
+<guifecha=gmail.com@lists.openembedded.org> wrote:
 
-  /usr/share/icons/Sato/scalable/places/computer.png
-  /usr/share/icons/Sato/scalable/apps/preferences-desktop.png
-  /usr/share/icons/Sato/scalable/apps/system-file-manager.png
+> The crate fetcher stores each crate as <name>-<version>.crate in DL_DIR,
+> whatever the registry. If SRC_URI lists one crate version from two
+> registries, only the first entry is fetched and the other is skipped. A
+> wrong registry can then go unnoticed while DL_DIR or a mirror holds the
+> file, and the fetch fails only on a clean host.
+>
+> Extend the src-uri-bad check in do_recipe_qa to report any (name,
+> version) listed more than once in crate:// SRC_URI entries. It runs
+> before do_fetch, so the download cache cannot hide the problem.
+>
 
-Use the .svg extension for the scalable directory and .png for the
-others. "find /usr/share/icons/Sato -xtype l" now reports no broken
-links on a core-image-sato image.
+I'm afraid I do not understand what the actual issue is here. If a crate is
+listed twice, but fetched once (and the second entry is skipped), why is
+that a problem? How does the fetch fail 'on a clean host'? Why prohibiting
+duplicates and fetching from only one of several registries is the correct
+solution? If 'wrong registry' is unnoticed, then shouldn't we rather
+support multiple registries in DL_DIR artefact names, and crate unpacking,
+rather than prohibiting duplicates?
 
-Fixes: 6b515037ab71 ("sato-icon-theme: Add back with support for scalable icons")
+Neither the commit text, nor the patch content explains this.
 
-Signed-off-by: Vishalkumar Parmar <VishalkumarBalvantsinh.Parmar@windriver.com>
----
- .../sato-icon-theme/sato-icon-theme_git.bb          | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Alex
 
-diff --git a/meta/recipes-sato/sato-icon-theme/sato-icon-theme_git.bb b/meta/recipes-sato/sato-icon-theme/sato-icon-theme_git.bb
-index 5c4d742f48..a3392e0e61 100644
---- a/meta/recipes-sato/sato-icon-theme/sato-icon-theme_git.bb
-+++ b/meta/recipes-sato/sato-icon-theme/sato-icon-theme_git.bb
-@@ -21,7 +21,14 @@ export PKG_CONFIG = "pkg-config-native"
- FILES:${PN} += "${datadir}/icons/Sato"
- 
- do_install:append() {
--	find ${D}${datadir}/icons/Sato/ -maxdepth 1 -type d -exec ln -s preferences-system.png {}/apps/preferences-desktop.png \;
--	find ${D}${datadir}/icons/Sato/ -maxdepth 1 -type d -exec ln -s file-manager.png {}/apps/system-file-manager.png \;
--	find ${D}${datadir}/icons/Sato/ -maxdepth 1 -type d -exec ln -s ../apps/terminal.png {}/places/computer.png \;
-+	# The scalable directory only contains SVG files, all other sizes are PNG
-+	for icondir in ${D}${datadir}/icons/Sato/*/; do
-+		case $icondir in
-+		*/scalable/) ext=svg ;;
-+		*) ext=png ;;
-+		esac
-+		ln -s preferences-system.$ext ${icondir}apps/preferences-desktop.$ext
-+		ln -s file-manager.$ext ${icondir}apps/system-file-manager.$ext
-+		ln -s ../apps/terminal.$ext ${icondir}places/computer.$ext
-+	done
- }
--- 
-2.43.0
+--0000000000002a5cf806634a4e97
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+<div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr"><div dir=3D"ltr"><div di=
+r=3D"ltr">On Mon, 21 Dec 2026 at 16:20, guilhermegssantos via openembedded-=
+core &lt;guifecha=3D<a href=3D"mailto:gmail.com@lists.openembedded.org" tar=
+get=3D"_blank">gmail.com@lists.openembedded.org</a>&gt; wrote:</div><div cl=
+ass=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0px 0=
+px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">
+The crate fetcher stores each crate as &lt;name&gt;-&lt;version&gt;.crate i=
+n DL_DIR,<br>
+whatever the registry. If SRC_URI lists one crate version from two<br>
+registries, only the first entry is fetched and the other is skipped. A<br>
+wrong registry can then go unnoticed while DL_DIR or a mirror holds the<br>
+file, and the fetch fails only on a clean host.<br>
+<br>
+Extend the src-uri-bad check in do_recipe_qa to report any (name,<br>
+version) listed more than once in crate:// SRC_URI entries. It runs<br>
+before do_fetch, so the download cache cannot hide the problem.<br></blockq=
+uote><div>=C2=A0</div><div>I&#39;m afraid I do not understand what the actu=
+al issue is here. If a crate is listed twice, but fetched once (and the sec=
+ond entry is skipped), why is that a problem? How does the fetch fail &#39;=
+on a clean host&#39;? Why prohibiting duplicates and fetching from only one=
+ of several registries is the correct solution? If &#39;wrong registry&#39;=
+ is unnoticed, then shouldn&#39;t we rather support multiple registries in =
+DL_DIR artefact names, and crate unpacking, rather than prohibiting duplica=
+tes?</div><div><br></div><div>Neither the commit text, nor the patch conten=
+t explains this.=C2=A0</div><div><br></div><div>Alex</div></div></div>
+</div>
+</div>
+</div>
+
+--0000000000002a5cf806634a4e97--
