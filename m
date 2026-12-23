@@ -1,264 +1,138 @@
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5794.1798010200323553080
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5909.1798010985691971282
  for <openembedded-core@lists.openembedded.org>;
- Tue, 22 Dec 2026 23:16:40 -0800
+ Tue, 22 Dec 2026 23:29:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=edFPSzbo;
- spf=pass (domain: smile.fr, ip: 209.85.128.52, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so14266445e9.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 23:16:40 -0800 (PST)
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=iAxI/rYT;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=MgLXt9j9;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: zijun.hu@oss.qualcomm.com)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41KWY3597359
+	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 07:29:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Ip/vrZ61t5XMrDhBjEpeWEs6cHQNnDTGDG8Rrp+aEoc=; b=iAxI/rYTYSNJwtfu
+	ljZw7STUXJQNEP3S0hReVlxivd7FWqaG6bOPax/VfF0c0g8rG72T1zyEVNvvXpUf
+	TE3C7hHdkYcOQ+g0/6T66OcVWcRwg/8Rg+SYA9R2bpGXY/l1aEwzQOlVQ0R9VNWS
+	rfEVDm5aBHYHE/qJdcQeXi9YWbVVgGGZ7tkwLzYZYald1S2FyJZ4ou/OtmDT8fE7
+	nsIWmiwEmBZmGa3J0r2jvo31udiKcNxldBsVK3aKOLy0hwTUfh8/MXcF7oznsXI2
+	7L8YLwIdTBHpFYwYQZWyHmYu4OVGxvyzuQWavsItuH8uIM4VseZvznhIN+FhKhai
+	3q6IIg==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqtmqu92r-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 07:29:44 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f7178418f2so4690715ad.2
+        for <openembedded-core@lists.openembedded.org>; Tue, 22 Dec 2026 23:29:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1798010199; x=1798614999; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SX/vdpLp5sHA+e5XSEU0HKyKh6f0S2aTcs7iFHctL7g=;
-        b=edFPSzbo863pYU70tqmHOHvfut9cITwA5yVrfutKaBaTLh7eyHKSgst1vdQnlUnmP2
-         jVsIrqnopAKOb1XoXcj0bMYFBAxrX7pre9ort1GhgK4ryVbXqlH07I2ES77uxIchNnXr
-         RGCCO/v5pq1HYVlcaM8avAHhLLTHgDTws32271ln4TOpzU5NcCRo5IzmUPB5qxRf3P6/
-         /6VVEZkrlY07G8OJdtupW90h0sT4m2/zLlLOLfFr+7R2sce3e+nFmxOtKyf94my5YknQ
-         FoapBpH9c8eGyFFdS28tDD5gTXXm9I+PEDOe/wAVFLQTWxTWs1YDmkuCruIrkKvWlhBM
-         83mg==
+        d=oss.qualcomm.com; s=google; t=1798010984; x=1798615784; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ip/vrZ61t5XMrDhBjEpeWEs6cHQNnDTGDG8Rrp+aEoc=;
+        b=MgLXt9j9Ew9uiksXFdBjNYekxpgwk56N3JZtO3faMCv2reazSAdkCJ0EsbiKKjt9pZ
+         lN7vS2mykL5D80awC/ORrb67oNU0tpskaPR44d5BEMEZgrkNeUyJte3tpS+6XmtYajrB
+         zfoO79tkiKik2XMOnBkUIl3/I6zkS8zJWfgcnroCa7+kKkcnEQ6pwg0LeFhNZYyRoUvR
+         Sdo3FFrhLvcE2F/k4qtmXOtTcgUCr5d+OaJQJ+qfoeVoimakDkoGdJB6iRTIAdFi2kUJ
+         K98hLDIpy8GyLxySItDOYOzuJCaHcw5kiLh59BxaSQwfjRCzvoL8Y2BjEVJIiYt9+Pup
+         LCLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798010199; x=1798614999;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798010984; x=1798615784;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SX/vdpLp5sHA+e5XSEU0HKyKh6f0S2aTcs7iFHctL7g=;
-        b=S0jDoU23zX28swHKZl2Ijb7yFJoe4H88F1aGHzGoCx6jrZPKEep1McWriprQ/O38UC
-         aFYlew0Imv8krnkOOygnk/E06VbLmIRfn9PYpCXOMbI0ksjZytoeuLerfuLqkTgoHi05
-         cM63Q3ew+8jww7jElnMQiY/ot5UImrLfZrJzF6W0wWM/BToZ30FWJZ48NAPPl65W4Ubb
-         LaLyCBWsH7elLOs5EOC1zs/zDph2fY3Lwn06pQzThE4wjAg1O1z0A4WZl0QYv2eQV6lK
-         e/lhl3ZsqqyqAkeF3TI86gecDpIprqj6ExOF/AloWhEafw64+W91JDnlnsmsinH//25p
-         F+Rw==
-X-Gm-Message-State: AB4q+uESriimkU+IiETplwO8pVGtYySP9a2dfxG8/WDGrNLjm7tfvsiw
-	Gpe3uMFzt7V1WBf2S229Ev3luiVGPA6egbVNEDWRpzFEmQW0POCc7LBQIEPW8sWQZKpmkKyy0/u
-	0Vev0CUs=
-X-Gm-Gg: AZFdTZfeZkuEy9504OYxdjRW6CagoFu46AAnjUTrXQUY7tyFcdUyVo3pKmpYjmR/a5r
-	zcupOh3kyxtNNImdKIRSZoJS+U0u6+tq42U4eB3cFPgE0Z06+l7lJNbNfNi0ktGBHZQLN84dWHS
-	Q9l7Yg+ON9b0BUHECIXcY47iwR24BOYkj29M94MeLZYECDqhz8+uZaQOv+dnXyrtBIKCN9Tjn2C
-	Tr/Z5q0TYFC8p6E0+tbP38X8eIb0dv084U9EK8RfqDJkOOER596VqPnPPF7WE63mgYz9SoU9ljH
-	hTsBmjxkD24lo1zeIc7vNFYcTo1tq2qcj65vyHg17pARWHyGdbgW0zGJKyGWCpThtclYW9dmXDM
-	SMMlsNTntcSQpSw4DBmglKs3bjW+0CRcCB/8aMbwNzTww/7XY+5VCbWfD3g3/Ln6e2rPr4+i8Eq
-	odWyBBY+qiu/vtR4Y8ZJDPA5aJnCeKPqVf3SRIjMnZA/mT1YpuOLeYsii0jJd5bb7EGjPN7x44j
-	S9atsOJ3NVdMKRfcf5iDYhhMCDzBS9yi2zZtBZopxr9Ob53F4F/n9zD87lP+KZiNTC+csNul1ie
-	lWH5p3H/r8fZu9qAaCFUZAQr0fCmNXB3NmrR/Y6Jp5Nshc0LFQcJ+7hs0EdQ3b+Nx/7JA5cpJjE
-	YEeKH/J8z0MNsSx7MW/O6sDxOJrND2Tw8pjLHOAL/xNKgqmFYkA64ZDOsKfljH8q0fRMcnWo=
-X-Received: by 2002:a05:600c:638f:b0:4bd:cbc9:5205 with SMTP id 5b1f17b1804b1-4bdcf8bea62mr76668095e9.32.1798010197289;
-        Tue, 22 Dec 2026 23:16:37 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from FRSMI25-LASER.home (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm342982425e9.11.2026.12.22.23.16.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:16:36 -0800 (PST)
-From: Yoann Congal <yoann.congal@smile.fr>
-To: openembedded-core@lists.openembedded.org
-Cc: Paul Barker <paul@pbarker.dev>
-Subject: [OE-core][blacksail 00/34] Pull request (cover letter only)
-Date: Wed, 23 Dec 2026 08:16:33 +0100
-Message-ID: <cover.1798009824.git.yoann.congal@smile.fr>
-X-Mailer: git-send-email 2.55.0
+        bh=Ip/vrZ61t5XMrDhBjEpeWEs6cHQNnDTGDG8Rrp+aEoc=;
+        b=T1saPRqwZUh41ZDasjydZqSwVsUOV2rGNwU2lRj7YJx28VZGgjKYapZzoAlBwoT9z3
+         rXv/JabJu0kpYF+JvUpB3UVzQ1PvguU4i9NNx+QaMIVjI9djvZ1xp/tN2sSjtwGmowy6
+         HeJBKDVp9+AutT0h5x/FLNe692jVnihl+70hpmzUhcaJaQJ8+dqysgT/Sk8Gea2PM+cC
+         hwLNHTU7XOzVo7WIl56/xJCrdK+V66xSxQWLYyFBKRROB7vwqQYwzCWWG7yYsRjeFtCb
+         xSHagSA7tKeI2elM9J6BEJtW2tiDKVdSgC0EjVuhMd91OoJjLBmkIdUbg9WJO9sOII1P
+         olNw==
+X-Gm-Message-State: AB4q+uGWE5y/iPg9tKu1fjcKiBXvyAwvfCyIToBWrWnkT9b/kcxuj+3z
+	6ITpBlGw0cTW0g4UYu0H1PHYgEkgyXYMoeGleZymi3W6xXdwRbSOmzUSoBZBzElmt2+3igg2t5f
+	wI2V0twFzC9xtqH2nGuOKph5Zdey5Jn+KS2taeK6kfDRLTO/Ukgm98iMYG4IkABe9YgaeNwMXjI
+	jP+51p/y9JnHG7fGw=
+X-Gm-Gg: AZFdTZfWFRsdIlnMXVOJIurp1mGPanBI026hVqSg94x088seiM+ahGahDIf+ColF0bN
+	1fBRSHmwZul/xo6UdeGGKWmOgtzzSBPibXl3JIQMGx3m5nXA0MkpHDhXnUCOHW8M9M1lZOMh5Q4
+	H0NlvecD+zcZ0pBv0YxHUdjQyluGIuyjCFg9/QB9nWlDOoqlSEpQphIMd9RAIK9f+fiGZRvHvgh
+	y73oz15Plc7WW8wd0DIfYMi5jn7p2C8DrZSitp57W13+KDiH659Y/+Bhk58uKmbBIMhUSN4cQox
+	Up7C/3oJ4jJpuAtzy45tgvLDeCgPfqzpNnw9k+NJKJZqaS8ySf4dR3ee/5b22WbqbhkaWd6JamX
+	D/RnCwuM6nJZfWDjKAAd11ulZXTY7muSFjwXSMB0M/ZIdTcNM20GrMyuYa7jLLinUu1GPOm086f
+	Gg8Uc3kqB/MvS9pFpk/GlxI2jHuPwDaMCh2BdIXdey98aGljdl
+X-Received: by 2002:a17:90b:2787:b0:3b9:5ceb:28e0 with SMTP id 98e67ed59e1d1-3bbbaf8e423mr6440000a91.1.1798010983932;
+        Tue, 22 Dec 2026 23:29:43 -0800 (PST)
+X-Received: by 2002:a17:90b:2787:b0:3b9:5ceb:28e0 with SMTP id 98e67ed59e1d1-3bbbaf8e423mr6439973a91.1.1798010983476;
+        Tue, 22 Dec 2026 23:29:43 -0800 (PST)
+Received: from [10.249.21.28] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm19584615a91.12.2026.12.22.23.29.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 23:29:43 -0800 (PST)
+Message-ID: <363b6901-ec6d-46d2-af66-c9eb83aad168@oss.qualcomm.com>
+Date: Wed, 23 Dec 2026 15:29:40 +0800
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [OE-core] [PATCH] bluez5: backport test-runner arm64 support
+To: openembedded-core@lists.openembedded.org, yoann.congal@smile.fr
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Zijun Hu <zijun_hu@icloud.com>
+References: <18F37000756CF29B.1170286@lists.openembedded.org>
+Content-Language: en-US
+From: Zijun Hu <zijun.hu@oss.qualcomm.com>
+In-Reply-To: <18F37000756CF29B.1170286@lists.openembedded.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: YnQwr7iJgmzPHU1hLNAfucqVw9YdIDwD
+X-Authority-Analysis: v=2.4 cv=S+NMU4sP c=1 sm=1 tr=0 ts=6b2b7868 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=BmJZE3hPewhYdbPBh4AA:9 a=QEXdDO2ut3YA:10 a=GvdueXVYPmCkWapjIL-Q:22
+ a=zY0JdQc1-4EAyPf5TuXT:22
+X-Proofpoint-ORIG-GUID: YnQwr7iJgmzPHU1hLNAfucqVw9YdIDwD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyNyBTYWx0ZWRfX4XfBfMYDz0O2
+ eFNev61bikfVi99M4kvQW6Vzhu7UwP00FaWhAgT6j1mLEHCGD5YlgI4dHB/krqdSSRD0DD7L7hz
+ sFgJmM0GkzdNKGbWKCPoER94cwkSdXc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyNyBTYWx0ZWRfX78As34wZTcUM
+ 4b6M7zzvRRkcOyOUnxdOHsXLz+buUJqxCnLlZIZAods/TS1J7f2IVQnX04nQosRFEOfnYPGOxIk
+ BiO8tL7TZXRuKnyWYvUv6yMAnGSUPIwvWqb49naGD8fBYA/4iAK1O6KVsUfmw8etDnZG8ZGS7tB
+ 66f3tsz3MAbKGwc7mXH/oIxQPLkkC/2LFJISPhxu4Tys6eshFZ7qECNfLKN1IicwuXDwPybajG5
+ r7Qn0ykzATKI+fAunvUycoFwFBlt+Qxcgk6HvqHJ/ybvQ+h/OaadzCDey5m/ijzjm/ANzC6Q14P
+ U+HgpDntiZAF0GE8Fz9W678qkwlYXWxciKFbb8wnzgi2yMbcZaZPrl8CiGCHZIJoJtE7QoLmQ63
+ qGXyAeuOjUo5PQ6AwaX0ExXt1163u+4RjYy7xOP6kIfgOYGBDo17wOcYbdKXO5ji4McrbotTCoO
+ zYy0/qRFFZ6zWoUKUQg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230027
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 07:16:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253581
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 07:29:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253582
 
-Those are the patches from the last patch review:
-https://lore.kernel.org/all/cover.1797898656.git.yoann.congal@smile.fr/
-There was some patchtest issues but those were not critical:
-* @github_user mention in commits from the kernel logs (known/accepted issue)
-* False positive "CVE: missing tag"
-* Missing SoB in patch on cherrypicked commit from master: those will to
-  be fixed on master first, then, the fix backported later.
-=> I think this series can be merge.
+On 12/22/2026 9:43 AM, Zijun Hu via openembedded-core wrote:
+> To test BT in KVM on arm64 host with a clearer console, for example:
+> 
+>   btproxy -u
+>   test-runner -u -d/dev/null -k /path/to/Image -- /usr/bin/bluetoothctl
+> 
+> backport the following changes from the BlueZ repository:
+> 
+> commit 8615375f6eed ("tools/test-runner: Add arm64 support with QEMU")
+> commit 6cb0ee8817aa ("tools/test-runner: Add optional log path to -d for QEMU")
 
-Passed a-full on autobuilder:
-https://autobuilder.yoctoproject.org/valkyrie/?#/builders/29/builds/5365
+Hi,
 
-The following changes since commit 0233fe4d405efeef80f8559bafd0c1f2a3b77010:
+I noticed that Patchwork shows this patch as "Superseded", although I
+haven't sent a newer version.
 
-  oeqa/sdk/cases/rust.py: Expand test to verify cargo build builds for target (2026-12-09 16:45:21 +0100)
+May I ask why it was marked that way, and whether there is anything I
+should change or resend?
 
-are available in the Git repository at:
-
-  https://git.openembedded.org/openembedded-core-contrib stable/blacksail-next
-  https://git.openembedded.org/openembedded-core-contrib/log/?h=stable/blacksail-next
-
-for you to fetch changes up to ae6c8c73d14b1a18e22e4ee595e4e0974bda82b6:
-
-  epiphany: Fix for CVE-2026-118599 (2026-12-21 18:05:59 +0100)
-
-----------------------------------------------------------------
-
-Bruce Ashfield (6):
-  linux-yocto/6.18: update to v6.18.63
-  linux-yocto/6.18: update to v6.18.65
-  linux-yocto/6.18: update to v6.18.67
-  linux-yocto/6.18: riscv: add zawrs, zicboz fragments
-  linux-yocto/7.2: update to v7.2.15
-  linux-yocto/7.2: riscv: add zawrs, zicboz fragments
-
-Darsh Kelaiya (1):
-  sudo: fix CVE-2026-82474
-
-Jaipaul Cheernam (2):
-  apr-util: upgrade 1.6.5 -> 1.6.6
-  libssh2: fix commit hash in CVE-2026-66034.patch Upstream-Status
-
-Jakub Szczudlo (Nokia) (2):
-  sqlite3: set status for CVE-2026-50812
-  sqlite3: fix CVE-2026-50813
-
-Jinwang Li (2):
-  bluez5: Fix use-after-free in connection_lost
-  bluez5: backport obexd phonebook-dummy and NewMissedCalls fixes
-
-Parth Kansara (2):
-  epiphany: Fix for CVE-2026-118598
-  epiphany: Fix for CVE-2026-118599
-
-Paul Barker (14):
-  binutils: fix fall-through in poison system directories patch
-  cpio: fix CVE tag in CVE-2026-66486.patch
-  cpio: fix symlink regression from CVE-2026-66484 fix
-  cpio: add file to ptest RDEPENDS
-  tar: fix archive compatibility regressions from CVE-2026-5704 fix
-  tar: add coreutils and xz to ptest RDEPENDS
-  libsndfile1: split cve-2022-33065.patch into one patch per commit
-  libsndfile1: backport remaining fixes for CVE-2022-33065
-  libsndfile1: backport the real fix for CVE-2026-37555
-  libsndfile1: mark CVE-2022-33064 as disputed
-  libsndfile1: add upstream URL to CVE-2024-50612.patch
-  libssh2: add CVE tag to CVE-2025-15661-1.patch
-  xdg-utils: mark CVE-2020-27748 as fixed by CVE-2022-4055.patch
-  busybox: fix Upstream-Status in CVE-2024-58251.patch
-
-Peter Marko (3):
-  go: upgrade 1.27.4 -> 1.27.5
-  grub: patch CVE-2026-103945
-  perl: patch CVE-2026-148636
-
-Venkata Gariganti (1):
-  libfontenc: patch CVE-2026-109908
-
-Yoann Congal (1):
-  dropbear: fix CVE-2026-146431
-
- .../grub/files/CVE-2026-103945.patch          | 155 ++++
- meta/recipes-bsp/grub/grub2.inc               |   1 +
- meta/recipes-connectivity/bluez5/bluez5.inc   |   4 +
- ...ix-use-after-free-in-connection_lost.patch |  43 +
- ...exd-Fix-FILE-leak-in-phonebook-dummy.patch |  47 ++
- ...ap-Fix-NewMissedCalls-parameter-size.patch | 110 +++
- ...d-pbap-Report-NewMissedCalls-for-mch.patch |  74 ++
- .../busybox/busybox/CVE-2024-58251.patch      |   2 +-
- .../dropbear/dropbear/CVE-2026-146431-1.patch |  66 ++
- .../dropbear/dropbear/CVE-2026-146431-2.patch | 122 +++
- .../recipes-core/dropbear/dropbear_2026.94.bb |   2 +
- ...-system-directories-when-cross-linki.patch |   7 +-
- .../go/{go-1.27.4.inc => go-1.27.5.inc}       |   2 +-
- ...e_1.27.4.bb => go-binary-native_1.27.5.bb} |   6 +-
- ..._1.27.4.bb => go-cross-canadian_1.27.5.bb} |   0
- ...{go-cross_1.27.4.bb => go-cross_1.27.5.bb} |   0
- ...osssdk_1.27.4.bb => go-crosssdk_1.27.5.bb} |   0
- ...runtime_1.27.4.bb => go-runtime_1.27.5.bb} |   0
- .../go/{go_1.27.4.bb => go_1.27.5.bb}         |   0
- .../perl/files/CVE-2026-148636.patch          |  34 +
- meta/recipes-devtools/perl/perl_5.44.0.bb     |   1 +
- meta/recipes-extended/cpio/cpio_2.15.bb       |   3 +-
- .../files/CVE-2026-66484-regression.patch     | 183 +++++
- .../cpio/files/CVE-2026-66486.patch           |   2 +-
- .../files/CVE-2026-82474-dependent_p1.patch   |  93 +++
- .../files/CVE-2026-82474-dependent_p2.patch   |  33 +
- .../files/CVE-2026-82474-regression_p1.patch  |  38 +
- .../files/CVE-2026-82474-regression_p2.patch  |  32 +
- .../files/CVE-2026-82474-regression_p3.patch  |  72 ++
- .../files/CVE-2026-82474-regression_p4.patch  |  34 +
- .../sudo/files/CVE-2026-82474.patch           | 616 +++++++++++++++
- meta/recipes-extended/sudo/sudo_1.9.17p2.bb   |   7 +
- .../tar/tar/CVE-2026-5704-regression_p2.patch | 165 ++++
- .../tar/tar/CVE-2026-5704-regression_p3.patch |  89 +++
- meta/recipes-extended/tar/tar_1.35.bb         |   4 +-
- .../xdg-utils/xdg-utils/CVE-2022-4055.patch   |   5 +-
- meta/recipes-gnome/epiphany/epiphany_50.6.bb  |   2 +
- .../epiphany/files/CVE-2026-118598.patch      |  39 +
- .../epiphany/files/CVE-2026-118599.patch      |  39 +
- .../xorg-lib/libfontenc/CVE-2026-109908.patch |  62 ++
- .../xorg-lib/libfontenc_1.1.9.bb              |   2 +
- .../linux/linux-yocto-rt_6.18.bb              |   6 +-
- .../linux/linux-yocto-rt_7.2.bb               |   6 +-
- .../linux/linux-yocto-tiny_6.18.bb            |   6 +-
- .../linux/linux-yocto-tiny_7.2.bb             |   6 +-
- meta/recipes-kernel/linux/linux-yocto_6.18.bb |  24 +-
- meta/recipes-kernel/linux/linux-yocto_7.2.bb  |  24 +-
- ...-by-zero-in-sds_byterate-for-zero-fr.patch |  43 +
- .../libsndfile1/CVE-2022-33065-01.patch       |  42 +
- .../libsndfile1/CVE-2022-33065-02.patch       |  55 ++
- .../libsndfile1/CVE-2022-33065-03.patch       |  31 +
- .../libsndfile1/CVE-2022-33065-04.patch       |  57 ++
- .../libsndfile1/CVE-2022-33065-05.patch       |  36 +
- .../libsndfile1/CVE-2022-33065-06.patch       |  79 ++
- .../libsndfile1/CVE-2022-33065-07.patch       |  45 ++
- .../libsndfile1/CVE-2022-33065-08.patch       | 178 +++++
- .../libsndfile1/CVE-2022-33065-09.patch       | 232 ++++++
- .../libsndfile1/CVE-2022-33065-10.patch       |  36 +
- .../libsndfile1/CVE-2022-33065-11.patch       |  32 +
- .../libsndfile1/CVE-2022-33065-12.patch       |  37 +
- .../libsndfile1/CVE-2022-33065-13.patch       |  52 ++
- .../libsndfile1/CVE-2024-50612.patch          |   2 +-
- .../libsndfile1/CVE-2026-37555.patch          |  78 +-
- .../libsndfile1/cve-2022-33065.patch          | 739 ------------------
- .../libsndfile/libsndfile1_1.2.2.bb           |  16 +-
- .../{apr-util_1.6.5.bb => apr-util_1.6.6.bb}  |   2 +-
- .../libssh2/libssh2/CVE-2025-15661-1.patch    |   1 +
- .../libssh2/libssh2/CVE-2026-66034.patch      |   2 +-
- .../sqlite/sqlite3/CVE-2026-50813.patch       |  48 ++
- meta/recipes-support/sqlite/sqlite3_3.53.4.bb |   3 +
- 70 files changed, 3289 insertions(+), 825 deletions(-)
- create mode 100644 meta/recipes-bsp/grub/files/CVE-2026-103945.patch
- create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-avdtp-Fix-use-after-free-in-connection_lost.patch
- create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-Fix-FILE-leak-in-phonebook-dummy.patch
- create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-pbap-Fix-NewMissedCalls-parameter-size.patch
- create mode 100644 meta/recipes-connectivity/bluez5/bluez5/0001-obexd-pbap-Report-NewMissedCalls-for-mch.patch
- create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2026-146431-1.patch
- create mode 100644 meta/recipes-core/dropbear/dropbear/CVE-2026-146431-2.patch
- rename meta/recipes-devtools/go/{go-1.27.4.inc => go-1.27.5.inc} (91%)
- rename meta/recipes-devtools/go/{go-binary-native_1.27.4.bb => go-binary-native_1.27.5.bb} (80%)
- rename meta/recipes-devtools/go/{go-cross-canadian_1.27.4.bb => go-cross-canadian_1.27.5.bb} (100%)
- rename meta/recipes-devtools/go/{go-cross_1.27.4.bb => go-cross_1.27.5.bb} (100%)
- rename meta/recipes-devtools/go/{go-crosssdk_1.27.4.bb => go-crosssdk_1.27.5.bb} (100%)
- rename meta/recipes-devtools/go/{go-runtime_1.27.4.bb => go-runtime_1.27.5.bb} (100%)
- rename meta/recipes-devtools/go/{go_1.27.4.bb => go_1.27.5.bb} (100%)
- create mode 100644 meta/recipes-devtools/perl/files/CVE-2026-148636.patch
- create mode 100644 meta/recipes-extended/cpio/files/CVE-2026-66484-regression.patch
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-82474-dependent_p1.patch
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-82474-dependent_p2.patch
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-82474-regression_p1.patch
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-82474-regression_p2.patch
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-82474-regression_p3.patch
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-82474-regression_p4.patch
- create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-82474.patch
- create mode 100644 meta/recipes-extended/tar/tar/CVE-2026-5704-regression_p2.patch
- create mode 100644 meta/recipes-extended/tar/tar/CVE-2026-5704-regression_p3.patch
- create mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-118598.patch
- create mode 100644 meta/recipes-gnome/epiphany/files/CVE-2026-118599.patch
- create mode 100644 meta/recipes-graphics/xorg-lib/libfontenc/CVE-2026-109908.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/0001-sds-avoid-divide-by-zero-in-sds_byterate-for-zero-fr.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-01.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-02.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-03.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-04.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-05.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-06.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-07.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-08.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-09.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-10.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-11.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-12.patch
- create mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/CVE-2022-33065-13.patch
- delete mode 100644 meta/recipes-multimedia/libsndfile/libsndfile1/cve-2022-33065.patch
- rename meta/recipes-support/apr/{apr-util_1.6.5.bb => apr-util_1.6.6.bb} (97%)
- create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-50813.patch
+Thank you for your time and guidance.
 
