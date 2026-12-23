@@ -1,254 +1,89 @@
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8220.1798023354180513029
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9101.1798027337030690085
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 02:55:54 -0800
+ Wed, 23 Dec 2026 04:02:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=aTZvJe3x;
- spf=pass (domain: gmail.com, ip: 209.85.219.41, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9264e81898bso11067876d6.3
-        for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 02:55:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798023353; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e0JBHg6MQ58s98Jkde79APUdTkc/rpICQzejXR8iV3+QwJGSXpdznvyZtnUFW1buoy
-         RI59hd/0T7UZ2KilWobvBhNgwHGXtW/qVIfN89l18iY5vke9dV76EDeKtODUaIwP3vIZ
-         eZUNt+j6WVIjpNdO1LU537Fcl/0/8wwkJhqAgmtic7KekoGCKiMKTuou4bpLVFOqdTCQ
-         MRfBL+6O1+naI3cAICrk/ZIqVwKPi80YT9IPDxTVE+SXHa5tJ4m3PU+E5tPCfYpUn0Z9
-         75TKHm/Tv0dze0sdBpa/xUWJ+bZiS2MwaRNPPSr9zMk5z3TONBtoZ+CB8yARfJA4hStM
-         2CFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=3QN4n8Kod8V7Z0RkzpCUN7BmJ6Px8ETMnuH4L28Vv94=;
-        fh=T/fsg7iS0SwrrocXY4dGrG2IAHBdryhxU+jO0W/OZc4=;
-        b=bPUtqxnpcGSFWqqh3mEmzorBRS9LPE9RXUhzLiXFNm6COVrzL+29cwmjUYpF8ew3os
-         z07blTdfmwPMnuAAVztiTw4AVfWj6tp6yliFIZPtPKt6W343hMiBml5F8MYm1VfRg7xK
-         uuvEkgIRlHH0qQdOhpZPPzMF2eKrWLGz5vw/MZoBKHXOmpdyZ2vFbIKQkhJPMpK6lMaC
-         DOpvVhDdc1leHwlHXnJYfMKHp2gd/aVW9bFFYBhJsECsob3mxT1H2j0Jsp8+It31hI+M
-         6aqEkFLR9UIyYj59+6Vu+uPiRGy5jejLr6VOIlJrUiz5a50wIEJfs4Q3Ei1Un2f/m+O1
-         XW1w==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=do6Jcq2T;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.45, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso13394675e9.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 04:02:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798023353; x=1798628153; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3QN4n8Kod8V7Z0RkzpCUN7BmJ6Px8ETMnuH4L28Vv94=;
-        b=aTZvJe3xJFSjTy3Hctcry5qeS27NiaF7v+6qxHfO+bTQ7SwjX8WRzkKCAEUtHgoZX8
-         7YboGRBbjimuTNwUnzUgFhfh2rG1ictDyg75EAF4n6cF07oAbs0TbQ34aMX41Q81LArh
-         HyIYUvFUFAJ9h5l17vyP8WAd2iYRt+qLsJAczKhvQmf1WW2wNyVJstGuPGRXAHeDhrKs
-         Jy4YgJk42dKSymH7fSmArKyi9dd6NcDaXFqWqH2CE7IHnHp0/WNg5AdSzlM3H5mDtgGs
-         e6EyFaDg5cvw7mTRZwdJnQsAzd16qBQ76x0kuoyjmiPIMDMmau0yEoL+3d5dSwMHCRzi
-         8Pvg==
+        d=linuxfoundation.org; s=google; t=1798027335; x=1798632135; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YWK3zz7OZ2ZeMgPOEdk7mMP8BRhLCWJv2iL0E31JV3w=;
+        b=do6Jcq2T7hW4OQ9Tt4QMlBzUNMehV4x1rDtBegJcrxfmUz3RlevvZbcF/9dWFzzaXa
+         aRW+uoQwl3iiVKiuKWa5mxeYnMFzhFa0kt4HvwGoIMVJ4eVd83jtfm1MlwZR00nAF1Vf
+         5qMeIXz8kDTTT3tLAvf+mtEOskG2xpn4ArhUQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798023353; x=1798628153;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3QN4n8Kod8V7Z0RkzpCUN7BmJ6Px8ETMnuH4L28Vv94=;
-        b=2h9Jcr2ttRrpIxuLEk6/ZReAUXk6OikR8RF7BRw6i96tYOQCG5ah8hxxcZM74OJmva
-         QacyXoaALMn910KYpd7rDbZW+so5RM3Q3QQZfFH64+OVU/MUwt7g06zyxy7nY6X6YPNu
-         760AaX4mQ1cEju44Chd/1k0ZuoR1U9sboSCC1ZiY4KbGT7sRYgq/PzhquAJ9wiZbXFX7
-         ILks0v/CKTYAqeXr+W+Qg8Z0U7AJ4TJHv4OOCFmE2s/7MLnQckpt9/EEHdopUafOaEkn
-         V6yGUZmDxtWYdyKTPGu1bLNb+lMlECr+L42m/tZ8ELuxrL7wrMwTvVq+4NPRoUwsQrGz
-         qfzw==
-X-Gm-Message-State: AB4q+uFIjaQ7W5UACmTH8Vb6VrMqqdNr/Yjmddiwzx0yQK7LcKqSmo1l
-	uAY75Evw2prfVH/EBbRygbmYyCR1mmLaMo/VznmNyXw/AGqDLb3eITgTZNtpx3cD0Z+6EAC6jGm
-	EFxnPLM0PMBAJB+xDzv7O6ikWpCN/USE=
-X-Gm-Gg: AZFdTZfiBR7LHZd8NIqe1eoyG0yeE3z4eZwFKU8y+k+Gx+rdkfkiVdNaBL2yQWMOTEU
-	2DT7OGObBG0cFuqfU6e0NFby/dmpBp2nIRTe93NAMcmlKT14g05ib2l+E4mH6Jt4/RUgeuOp1Le
-	WGTQ2jWz2Hq53OLlHZMGR4eRG6YfQvQ0OUJN16Qsu1ouT2IZPirjL333E4GXJzjmsSfd/jvXLBF
-	TE3dex9riJ5S70chnDCZAatKCG0ABC+ytKOSYHQLD+d/BSzdx3rHSV6PNd8MY5Cj/BouayNivK2
-	Oo3ddeNzbdipXXAcBOXqPHViaDhDXgGE3slV8pq6jTxSO+73G26kjdaPpq8mPF8gACIHJbj1ocT
-	K1O154IBhJcTIJIzyLB/S1Z9TMouesaIlnNwgRGVKX88yRQ/DsIrYwZb1Pc/HqwvunzxZ4S7vhw
-	K5Ec8pq9QGxz+wow8=
-X-Received: by 2002:a05:6214:ccd:b0:920:ee20:af2f with SMTP id
- 6a1803df08f44-9249fba1b30mr103417526d6.6.1798023353200; Wed, 23 Dec 2026
- 02:55:53 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798027335; x=1798632135;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YWK3zz7OZ2ZeMgPOEdk7mMP8BRhLCWJv2iL0E31JV3w=;
+        b=bSfyD/nGQLyWVCxxo8kYpmh4+Kax3hiCMvh2/st8wfnVdzUxPZkoDf2UAgVBgdHHdB
+         BBz/04FFhGhW8lfvfz6ekYIFrKNMzBYhNO8l0iou3tEAJLTrOo6lQ0P160Wov+4h8D72
+         vO/7sU+aAcDkLxy+ZOQT8mAzIQK+2nJVBGo55B2nWyLBiijpYVZIgNOfSv7BBcYFgicl
+         d4RrCkygGIAcwqWcbI+q9VE/GOdRN59F8gAAkCfDF8BN+wEXKDU52E2I4erNUWp1hmVx
+         AYywQI+ExTouF2y2qt+lYKO4HLncUi1vkytE6aFnt4NXVEowdEiS1stonZaCDAQ+zOvA
+         1EuA==
+X-Gm-Message-State: AB4q+uFmcPFOvBTKc7LrpUt//eig3KBEo8Yfgc9nI1n3Hw4aqrgSiB5u
+	6Ifyoz1MdNxZSXf6I6HsQ/roMOc7vw4esPQWMYk2gZdFkiUVOVL5gkD6ZvhbDH8q4XAi4NWssKu
+	gO54x4mM=
+X-Gm-Gg: AZFdTZfEXEffZJcrIR0ETRdF1FLwLByQO1RVJg00sQNqf70sN7A1EstrIuCTAZknaZ/
+	yoa9M4k6nlKSA6SPdYXBxxFc9HM+J+dgFTnO+TyT8ckSbDhVGQQTZvmYyoy9FrSzHuV6EKCPLk7
+	ElHI1SnN6FvGaOHvLgICH4q6ayWdCW0ir7nsH6TkRRC7toCFfk6MIexTSO/zwTxU8Z5JJ1wzrrH
+	EqUlZRP5YYWRl1Rr+GmCbO35j3Gj06G70OItPkbfd1zBT0Luf9PGkRcI3kjc1y0uH5DFNDXgui0
+	fu+XzVXSeM8KzM7EFvuBw5SNFd3ygSkT3ViSyT+t7loo64iqLRFXoDCX//0HYTD0Ffxj32pAqJF
+	BpXSVx47ww1/8Ac1/AgWU5ox2LYOLdjd47017GhqmBVcf97TQ2k6cXUxvH1rVIGmUBrFsT25jS8
+	OpKiBtybNmQSbWre9BdeEhHOOt/sX7rJ7wKuNs9BFbUqy/bw5bbDzkwDO/fzEuqEVzolXsOuxSa
+	svtZwmJQY0kWiTkPG3CkPAs3tk3haLraHDAYM6Hecyn5e+uLuTE8KW4anRNuEQitpaJOT1pgHxC
+	gWe18XOtUhaOC8LZ6Hd27fHJoyeCMyqiK4D1Wt7yOw0yIC/QueHwUS06I1QRMVnmnsEkvvBqtZ2
+	26AI=
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id 5b1f17b1804b1-4bdcf8d6febmr102908635e9.24.1798027335260;
+        Wed, 23 Dec 2026 04:02:15 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:73a1:885c:d4f0:8166])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm463999285e9.8.2026.12.23.04.02.14
+        for <openembedded-core@lists.openembedded.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:02:14 -0800 (PST)
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
+To: openembedded-core@lists.openembedded.org
+Subject: [PATCH] bitbake.conf: Add ssh to HOSTTOOLS_NONFATAL
+Date: Wed, 23 Dec 2026 12:02:13 +0000
+Message-ID: <20261223120213.2389350-1-richard.purdie@linuxfoundation.org>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
-References: <20261222191942.1296824-1-pkj@axis.com>
-In-Reply-To: <20261222191942.1296824-1-pkj@axis.com>
-From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Wed, 23 Dec 2026 11:55:42 +0100
-X-Gm-Features: Aa3M54q4U7QML89fEsWsfYwzLv927sJLFVsXtlZVB8aKuyNSb_vftXJvXEq7dd0
-Message-ID: <CANNYZj8Ur8RWriyWDQHYRUnVoJv8owX7J7Pt1B0Co1WpVyENRw@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] configfragments.py: Add an --enabled parameter
- for list-fragments
-To: peter.kjellerstedt@axis.com
-Cc: openembedded-core@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="00000000000043f56c06634aef66"
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 10:55:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253591
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 12:02:20 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253592
+Content-Type: text/plain; charset="utf-8"
 
---00000000000043f56c06634aef66
-Content-Type: text/plain; charset="UTF-8"
+ssh can be used for mirror configurations, or for AUTOREV, which means
+having it available early can be helpful.
 
-On Tue, 22 Dec 2026 at 20:19, Peter Kjellerstedt via openembedded-core
-<peter.kjellerstedt=axis.com@lists.openembedded.org> wrote:
+Adding it to NONFATAL assists those use cases whilst cases where we know
+it is needed and not present can still hit the required tool errors
+later in parsing so this seems like a good compromise given how commonly
+used and present it is.
 
-> With `bitbake-config-build --quiet list-fragments --enabled`, only the
-> names of the enabled fragments are listed. This allows for getting the
-> active fragments without having to write a parser for the otherwise very
-> wordy output.
->
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+---
+ meta/conf/bitbake.conf | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I would rather generalize it, and write out a json which lists all the
-information that is in the regular output (which is intended only for
-humans), so it can be reliably machine-processed.
-
-If you're just after the plain list of enabled fragments, that can be done
-with bitbake-getvar instead?
-
-Alex
-
-
-
->
-> Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
-> ---
->  meta/lib/bbconfigbuild/configfragments.py | 7 +++++++
->  1 file changed, 7 insertions(+)
->
-> diff --git a/meta/lib/bbconfigbuild/configfragments.py
-> b/meta/lib/bbconfigbuild/configfragments.py
-> index 46fe3588d6..f70aea9fad 100644
-> --- a/meta/lib/bbconfigbuild/configfragments.py
-> +++ b/meta/lib/bbconfigbuild/configfragments.py
-> @@ -79,6 +79,12 @@ class ConfigFragmentsPlugin(LayerPlugin):
->          allfragments = self.discover_fragments()
->
->          all_enabled_fragments =
-> (self.tinfoil.config_data.getVar('OE_FRAGMENTS') or "").split()
-> +
-> +        if args.enabled:
-> +            for fragment in sorted(all_enabled_fragments):
-> +                print(fragment)
-> +            return
-> +
->          all_builtin_fragments =
-> (self.tinfoil.config_data.getVar('OE_FRAGMENTS_BUILTIN') or "").split()
->          print_builtin_fragments(all_builtin_fragments,
-> all_enabled_fragments)
->
-> @@ -200,6 +206,7 @@ class ConfigFragmentsPlugin(LayerPlugin):
->
->          parser_list_fragments = self.add_command(sp, 'list-fragments',
-> self.do_list_fragments, parserecipes=False)
->          parser_list_fragments.add_argument("--confpath",
-> default=default_confpath, help='Configuration file which contains a list of
-> enabled fragments (default is {}).'.format(default_confpath))
-> +        parser_list_fragments.add_argument('--enabled',
-> action='store_true', help='Only print the names of the enabled fragments')
->          parser_list_fragments.add_argument('--verbose', '-v',
-> action='store_true', help='Print extended descriptions of the fragments')
->
->          parser_enable_fragment = self.add_command(sp, 'enable-fragment',
-> self.do_enable_fragment, parserecipes=False)
->
-> -=-=-=-=-=-=-=-=-=-=-=-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#253573):
-> https://lists.openembedded.org/g/openembedded-core/message/253573
-> Mute This Topic: https://lists.openembedded.org/mt/122901512/1686489
-> Group Owner: openembedded-core+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-core/unsub [
-> alex.kanavin@gmail.com]
-> -=-=-=-=-=-=-=-=-=-=-=-
->
->
-
---00000000000043f56c06634aef66
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr">On Tue, 22 Dec 2026 at 20:19, Peter Kjell=
-erstedt via openembedded-core &lt;peter.kjellerstedt=3D<a href=3D"mailto:ax=
-is.com@lists.openembedded.org">axis.com@lists.openembedded.org</a>&gt; wrot=
-e:</div><div class=3D"gmail_quote gmail_quote_container"><blockquote class=
-=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rg=
-b(204,204,204);padding-left:1ex">With `bitbake-config-build --quiet list-fr=
-agments --enabled`, only the<br>
-names of the enabled fragments are listed. This allows for getting the<br>
-active fragments without having to write a parser for the otherwise very<br=
->
-wordy output.<br></blockquote><div><br></div><div>I would rather generalize=
- it, and write out a json which lists all the information that is in the re=
-gular output (which is intended only for humans), so it can be reliably mac=
-hine-processed.</div><div><br></div><div>If you&#39;re just after the plain=
- list of enabled fragments, that can be done with bitbake-getvar instead?</=
-div><div><br></div><div>Alex</div><div><br></div><div>=C2=A0</div><blockquo=
-te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px =
-solid rgb(204,204,204);padding-left:1ex">
-<br>
-Signed-off-by: Peter Kjellerstedt &lt;<a href=3D"mailto:peter.kjellerstedt@=
-axis.com" target=3D"_blank">peter.kjellerstedt@axis.com</a>&gt;<br>
----<br>
-=C2=A0meta/lib/bbconfigbuild/configfragments.py | 7 +++++++<br>
-=C2=A01 file changed, 7 insertions(+)<br>
-<br>
-diff --git a/meta/lib/bbconfigbuild/configfragments.py b/meta/lib/bbconfigb=
-uild/configfragments.py<br>
-index 46fe3588d6..f70aea9fad 100644<br>
---- a/meta/lib/bbconfigbuild/configfragments.py<br>
-+++ b/meta/lib/bbconfigbuild/configfragments.py<br>
-@@ -79,6 +79,12 @@ class ConfigFragmentsPlugin(LayerPlugin):<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0allfragments =3D self.discover_fragments(=
-)<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0all_enabled_fragments =3D (self.tinfoil.c=
-onfig_data.getVar(&#39;OE_FRAGMENTS&#39;) or &quot;&quot;).split()<br>
-+<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 if args.enabled:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 for fragment in sorted(all_enabl=
-ed_fragments):<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 print(fragment)<br=
->
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return<br>
-+<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0all_builtin_fragments =3D (self.tinfoil.c=
-onfig_data.getVar(&#39;OE_FRAGMENTS_BUILTIN&#39;) or &quot;&quot;).split()<=
-br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0print_builtin_fragments(all_builtin_fragm=
-ents, all_enabled_fragments)<br>
-<br>
-@@ -200,6 +206,7 @@ class ConfigFragmentsPlugin(LayerPlugin):<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0parser_list_fragments =3D self.add_comman=
-d(sp, &#39;list-fragments&#39;, self.do_list_fragments, parserecipes=3DFals=
-e)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0parser_list_fragments.add_argument(&quot;=
---confpath&quot;, default=3Ddefault_confpath, help=3D&#39;Configuration fil=
-e which contains a list of enabled fragments (default is {}).&#39;.format(d=
-efault_confpath))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 parser_list_fragments.add_argument(&#39;--enab=
-led&#39;, action=3D&#39;store_true&#39;, help=3D&#39;Only print the names o=
-f the enabled fragments&#39;)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0parser_list_fragments.add_argument(&#39;-=
--verbose&#39;, &#39;-v&#39;, action=3D&#39;store_true&#39;, help=3D&#39;Pri=
-nt extended descriptions of the fragments&#39;)<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0parser_enable_fragment =3D self.add_comma=
-nd(sp, &#39;enable-fragment&#39;, self.do_enable_fragment, parserecipes=3DF=
-alse)<br>
-<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#253573): <a href=3D"https://lists.openembedded.org/g/op=
-enembedded-core/message/253573" rel=3D"noreferrer" target=3D"_blank">https:=
-//lists.openembedded.org/g/openembedded-core/message/253573</a><br>
-Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122901512/168=
-6489" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/m=
-t/122901512/1686489</a><br>
-Group Owner: <a href=3D"mailto:openembedded-core%2Bowner@lists.openembedded=
-.org" target=3D"_blank">openembedded-core+owner@lists.openembedded.org</a><=
-br>
-Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-core/=
-unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/=
-g/openembedded-core/unsub</a> [<a href=3D"mailto:alex.kanavin@gmail.com" ta=
-rget=3D"_blank">alex.kanavin@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-<br>
-</blockquote></div></div>
-
---00000000000043f56c06634aef66--
+diff --git a/meta/conf/bitbake.conf b/meta/conf/bitbake.conf
+index c46e97247c4..7b999755240 100644
+--- a/meta/conf/bitbake.conf
++++ b/meta/conf/bitbake.conf
+@@ -541,7 +541,7 @@ HOSTTOOLS += " \
+ "
+ 
+ # Link to these if present
+-HOSTTOOLS_NONFATAL += "gcc-ar git-lfs gpg gpg-agent ld.bfd nc pigz socat sudo"
++HOSTTOOLS_NONFATAL += "gcc-ar git-lfs gpg gpg-agent ld.bfd nc pigz socat ssh sudo"
+ 
+ CCACHE ??= ""
+ 
