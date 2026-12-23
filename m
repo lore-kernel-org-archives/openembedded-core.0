@@ -1,93 +1,92 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11244.1798035586901667255
+Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11464.1798036289482138239
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 06:19:47 -0800
+ Wed, 23 Dec 2026 06:31:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=QSvhyDe0;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2BFDAC0D608
-	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 14:19:43 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DC5DD6088F
-	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 14:19:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5CFD4103C1A9F;
-	Wed, 23 Dec 2026 15:19:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798035583; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=UE0qDLzrdvBJIvRuVlnkna84Ur5oSbFNtgNRTA+dh1w=;
-	b=QSvhyDe06WBUVWEPaSNXR0s5vFOHgDKpHLuYrGlFQhAE6XNrzP3jnPHOGptp0eDVA48Lob
-	8IJIgdSP3gFJxXkIMNS+Tcjgf8IJf45twg+opbKtIfl0f85Lkq0CKi4t2L+OiL63WJWyTw
-	g1l6hUS1RFpf6jZmE+ABnnvMEj0eOZbqi1snSAYOKYLeQS5B5M8BQbsYd9lfwBm4NKgzUJ
-	pYVe1pHXQi43Tr3Gh03dUDQXCO8+PIJS6JfN65Y7rtTuK0ZghXpmJwsSdk3ODA0R3+yiIA
-	RGf2JqvOUIGi2fXEjTpyABsfEinA264w8Ot/C/ONsTqf6URlCsmi2D8Ttc/aYw==
-From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Wed, 23 Dec 2026 15:19:35 +0100
-Subject: [PATCH] python3-pygments: update 2.21.0 -> 2.21.1
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-update-pygments-v1-1-9acf9ca05eca@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWRtoRiitVxEXSfPbTsEYMmlRS
- u9u1OW3eG8nRRYoXZqdMjZRecYKe2ponF2cYCRUE7fcWeazWVNwBSa9pwdiUePtgC44+J4HqlX
- KuMvrd7ze/tbVLxjLd0PH8QEWYQYfcwAAAA==
-X-Change-ID: 20261223-update-pygments-b19e6daeb829
-To: openembedded-core@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Antonin Godard <antonin.godard@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1423;
- i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=DjCKjaP1YibASAl0m09MpvwUXC6OAXBzJ1XM5b8rOFQ=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrK9h4fJxqtRKgHnryhUeHdhqlSM5PH+MYUv5y1
- YuTbaT6+HWJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayvYeAAKCRDRgEFAKaOo
- Nnd1D/4ojELwBTPj1awOOmj7Jrfy4KlxU1mPED+durAc7hu9+4kD8NO7Kbj1MFkFBRkqVh9JXBQ
- 1frlBCpKA8FBr+SDPk5bJKdHtttkAj3z19rJUyWffnX10aJuZfozvWbp/gC855+1zM+zfGd5z2x
- KlAgoNTIVcEvPTmaFc/DXyBf0XR0EZ01oeARzOobMZl14un0aS6nR5vY06v97Outt2TnSzImcX5
- bZ47crMykLgKCTwaaDqWlGGv7US7TXa0xdtMuZA3yZfUtdn2FCSvvWLGbUhHxbRQKRp530fWJLR
- zigX2U7dErlRKrSvbhlYTG/sOJSc9IPoHcw33oJfAejSy1IMCyFXuUhhgkj1v1iqp1+UnCAie9T
- h+Iw0gowYKxoKBwNUIbihoBREKkbJEdaESJdhpkS5xX4yFhIp8KUevt3j8xhFJh42Em3QzTZxTt
- czWV0OYHJ/PKdC9H+3B081MHao9xz9PWPeaGm25gPjW2NbLlx7tneQ1NOCyTcHN3u3JSvSDxLVp
- ImP002XfzTjftrtVlPwnKM342tY/3AdKrJeNK5nhYpzVcYecZORmtHccuPxOnMppsgqYdejNqvG
- qiAYoFFINI+x9Na8uoeBsXG02J5N4wcCgAjga8laWhc/RMVgt+3c1ieARqBPwzQmOX5nqhNV51k
- 7fSrWiKTQ3opgkw==
-X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
- fpr=8648725188DD401BB9A0D3FFD180414029A3A836
-X-Last-TLS-Session-Version: TLSv1.3
+ dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=mJ/CSKIK;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=mfPiRXy2;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a2a350741b-cf27c40a-a217-40b4-99f2-fb1e849d5ae6-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1798036288; i=@automation.yoctoproject.org;
+	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
+	bh=fLzGe24knl6D3gBECzOk+WBDzw8ahrTsY47zY6pevlw=;
+	b=mJ/CSKIKF/h7rB5kOKbYDiAhTaTiEtkSfZrv6FJMcaS5paeA7nLLQkId76SQNIIC
+	Md8kcP6UlHjZKMQNqaQMzqQAFI1U3vAMcQYR4WJP6k7NuQjgZPRqchdnIrlUdpd8eoi
+	BR3LM8sj0Gecfnmh8G6DrJ0VJLlo53WZ6Z9k1G3k=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798036288;
+	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
+	bh=fLzGe24knl6D3gBECzOk+WBDzw8ahrTsY47zY6pevlw=;
+	b=mfPiRXy2gkU0K/t73JoJKbaJpEjsMVYJ6+suXwhO7b4oDtWvxGAGuRIBIUuOh6Ky
+	IPa8zmBFHRrsqM+VqY0Cm2W1ojT0AcuYVrF/IVIRI0qQOVp0EFLEfPewwjW/ZMbUzsP
+	Lx2G9Y+CYhxOa3rhDSb5MFMwdGdwAb/N6eSBzmw0=
+From: patchtest@automation.yoctoproject.org
+To: Leon Anavi <leon.anavi@konsulko.com>
+CC: openembedded-core@lists.openembedded.org
+Subject: Patchtest results for [PATCH] devtool: check-upgrade-status: add --layer option
+In-Reply-To: <20261223141610.1490562-1-leon.anavi@konsulko.com>
+References: <20261223141610.1490562-1-leon.anavi@konsulko.com>
+MIME-Version: 1.0" +         "
+Content-type: Multipart/Mixed;boundary="NextPart"
+Message-ID: <010101a2a350741b-cf27c40a-a217-40b4-99f2-fb1e849d5ae6-000000@us-west-2.amazonses.com>
+Date: Wed, 23 Dec 2026 14:31:28 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.12.23-54.240.27.192
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 14:19:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253610
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 14:31:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253611
 
-This release fixes "superlinear regex blowup bugs and infinite loops" as
-well as other various bugs. The full changelog is available at:
-https://github.com/pygments/pygments/releases/tag/2.21.1
+--NextPart
+Content-Type: text/plain
 
-Tested a buildtools-docs-tarball build and built the YP documentation
-with it, with no issues.
-
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
----
- .../python/{python3-pygments_2.21.0.bb => python3-pygments_2.21.1.bb}   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/meta/recipes-devtools/python/python3-pygments_2.21.0.bb b/meta/recipes-devtools/python/python3-pygments_2.21.1.bb
-similarity index 81%
-rename from meta/recipes-devtools/python/python3-pygments_2.21.0.bb
-rename to meta/recipes-devtools/python/python3-pygments_2.21.1.bb
-index b58e58a745..7a1ac33ffd 100644
---- a/meta/recipes-devtools/python/python3-pygments_2.21.0.bb
-+++ b/meta/recipes-devtools/python/python3-pygments_2.21.1.bb
-@@ -5,7 +5,7 @@ LICENSE = "BSD-2-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=36a13c90514e2899f1eba7f41c3ee592"
- 
- inherit python_hatchling
--SRC_URI[sha256sum] = "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"
-+SRC_URI[sha256sum] = "53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"
- 
- RDEPENDS:${PN} += "python3-html"
- 
+Thank you for your submission. Patchtest identified one
+or more issues with the patch. Please see the log below for
+more information:
 
 ---
-base-commit: 176ee54aaf44248135a8e87238b8553f54318f36
-change-id: 20261223-update-pygments-b19e6daeb829
+Testing patch /home/patchtest/share/mboxes/devtool-check-upgrade-status-add---layer-option.patch
 
+FAIL: test max line length: Patch line too long (current length 268, maximum is 200) (test_metadata.TestMetadata.test_max_line_length)
+
+PASS: pretest pylint (test_python_pylint.PyLint.pretest_pylint)
+PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
+PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
+PASS: test author valid (test_mbox.TestMbox.test_author_valid)
+PASS: test commit message presence (test_mbox.TestMbox.test_commit_message_presence)
+PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
+PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
+PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
+PASS: test pylint (test_python_pylint.PyLint.test_pylint)
+PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
+PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
+PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
+
+SKIP: pretest src uri left files: No modified recipes, skipping pretest (test_metadata.TestMetadata.pretest_src_uri_left_files)
+SKIP: test CVE check ignore: No modified recipes or older target branch, skipping test (test_metadata.TestMetadata.test_cve_check_ignore)
+SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
+SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
+SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
+SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
+SKIP: test lic files chksum modified not mentioned: No modified recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
+SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
+SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
+SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
+SKIP: test src uri left files: No modified recipes, skipping test (test_metadata.TestMetadata.test_src_uri_left_files)
+SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
+
+---
+
+Please address the issues identified and
+submit a new revision of the patch, or alternatively, reply to this
+email with an explanation of why the patch should be accepted. If you
+believe these results are due to an error in patchtest, please submit a
+bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
+under 'Yocto Project Subprojects'). For more information on specific
+failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
+you!
+
+--NextPart
+
+
+--NextPart--
