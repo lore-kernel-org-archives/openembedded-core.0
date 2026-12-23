@@ -1,110 +1,85 @@
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9126.1798027428001293126
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9147.1798027524801386915
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 04:03:48 -0800
+ Wed, 23 Dec 2026 04:05:26 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=ARjx2bax;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.44, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef23c94113so1436343f8f.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 04:03:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1798027426; x=1798632226; darn=lists.openembedded.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IeEy3rRIwpWaC1cYSACI2D4d1evc+Q8gcuMGQud/6Mo=;
-        b=ARjx2baxMNLu9XI6SwLcQ78VWKshQlhmPU+z1MaFXM5W5Pbcws57hBGJOBGg04Dbbh
-         FTKlq1/LSkb0VZ9voNaz8Ck7AokIp/CAtquyv5isqOyIOujeVz4TmgNUGgrkupCF+RA/
-         3oNbY67Ue7Mvn/u5MzPwX3vgMf1A3rAtgZ8Jo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798027426; x=1798632226;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IeEy3rRIwpWaC1cYSACI2D4d1evc+Q8gcuMGQud/6Mo=;
-        b=fUdcxhw5pts2sdjBraCDxKvtYW2VJ/zvx3CRgEHR9oVsTRmpPFNhstW0Vpb3i3vnVf
-         C+dpZ2ZjG/osHVVk9YuPLEF4F3OQfHN2JcMuYbZ4k+fCK7rEob5vWdkNkN49uvLAcSZN
-         GfKsad5BkVGCeIfwmlU3FoLTT1bB/hTtFQWvq71iQGegzsBhd5WB2YCQ8oXVILf/rbpx
-         5SCg7+VOfzvRXeWYE0aOk23wDsoGHvm0+FsL96Nj4XquezilUEAE1Yw+AAE88VWzv6wr
-         h+X3x0Ug9n2WSDmQm4wDfzVRDIj3beMLLXlVala87Ca7UVhrzmIC4pualy+B3sIo/aeG
-         Qv7g==
-X-Forwarded-Encrypted: i=1; AL+hErH2Xt04FgC5/ajhmJee7Z6IRCCTvpOuiOXUZjz19wGCbTVnJH4IvPhKjIOqDQCwKJqzoOfNTBtnRrchoCdSrugp2w==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uF8Y9UwRtIcO+Y0gINYYB+sBfdiS6BtFtS+/N16MBFXp5i7rAF7
-	8+qbHqXHymMgwQoi0w9+jvROabB1iBWgrKnLVO7Zhzi2AzSYGxlG4YQGABNaSMac6J4=
-X-Gm-Gg: AZFdTZcSPBu2/vv9/RIOsZMJMLal89iYOXfW7LjIzqqYyIsG3eWW9V+KLPwXkzcNcx2
-	lzf/XBgN7X3QiBqm0eAAyh8XbcGE+sq04rffeP1uhiIDW47pkCS2Y1eFPkeb/5dnhopwXWQX0cW
-	lFEDguwa4mSjr4Yh1YbR96kqJzWUyhfV+SCBv2ZuqlNLbbOlolGc3eh9r8qM1UtQozQbozQ9HUL
-	xlfhrL7WjtMexBBMy3eoxof6YaTKgnZEuSmWvnEaD+BGVyADYjPjJjVg/4n4dtHSO6FM2YDZvgf
-	yDBKMjHRJvSCFkkBqIST9yUpAWJASwdXKNVStSBaEUvTyZMwd03tVoP4LrlXJdCXP/m1cOTDy/k
-	aV6ZIdOv2TscJ47t/XEY3KnveBx5NeSMNgpe8DoYBHaTH0d7UpTDsbv5HllFsIPo4P5RDyZpAJp
-	mraJUAHIBry6s0cEtkCNHZgT6X815lGlBG5iXIAiRi/6JWT7FM+rLyMUG5BxQWoAKzEs5tNkZjx
-	jNPye5RsEK1dWiz2dR2N5TrQbBJLKHsN4fgFyKM+ZT/VBikvw70096yBM0QAk0CNtzOa3r1pW3n
-	MH+8IHGXXJC87ihjy7yyfCbw/cc6jcj/xLaanA1tCu76cu6SNzFQIhta9bwEF32JOErJYqNn1zN
-	R275Ey7pjazJHylNqIJCFG9RPQLnAK5+fj4YhBYCqo3zHa8px4FgwnL12hpZX
-X-Received: by 2002:a05:6000:18a7:b0:4e3:212b:2031 with SMTP id ffacd0b85a97d-4eff7a226demr14254945f8f.10.1798027426112;
-        Wed, 23 Dec 2026 04:03:46 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from ?IPv6:2001:8b0:aba:5f3c:73a1:885c:d4f0:8166? ([2001:8b0:aba:5f3c:73a1:885c:d4f0:8166])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm23153720f8f.27.2026.12.23.04.03.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:03:45 -0800 (PST)
-Message-ID: <68eea216b4b79336f0e7ebce646dba5a6951f076.camel@linuxfoundation.org>
-Subject: Re: [OE-core] Adding ssh and other fetcher applications to
- RECIPE_HOSTTOOLS does not work as intended
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: "Marko, Peter" <Peter.Marko@siemens.com>, "peter.kjellerstedt@axis.com"
-	 <peter.kjellerstedt@axis.com>, "OE Core
- (openembedded-core@lists.openembedded.org)"
-	 <openembedded-core@lists.openembedded.org>
-Date: Wed, 23 Dec 2026 12:03:44 +0000
-In-Reply-To: <AS8PR10MB50733B673035A8FBEF42A3DCFD58A@AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM>
-References: <DB5PR02MB10213FE66B49976A4719C744EEF5C2@DB5PR02MB10213.eurprd02.prod.outlook.com>
-	 <dcc9b6e5d826b69e665629440be418ad241b78f9.camel@linuxfoundation.org>
-	 <AS8PR10MB50733B673035A8FBEF42A3DCFD58A@AS8PR10MB5073.EURPRD10.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset="UTF-8"
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=wc029HSS;
+ spf=pass (domain: bootlin.com, ip: 185.246.84.56, mailfrom: mathieu.dubois-briand@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A6E601A1BC2;
+	Wed, 23 Dec 2026 12:05:22 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 690116088F;
+	Wed, 23 Dec 2026 12:05:22 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C7E79103C1270;
+	Wed, 23 Dec 2026 13:05:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798027521; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=TTO/C8VMBNqS+ALjtSVTB5rvw9pN0Cxv8L9sxQ5CIj8=;
+	b=wc029HSSgRbmb8mvN2MTQQTYJDw3R8yD+C9zlR/uuvbCsn4ohDbx2IMVtP2El3zx+P21T0
+	exWqtqoF/E4iX80fP6W1GYfrbfHbfZBXAZtyoB9T1eZkgEHm0ZNDdkpyUGL8nSZd9ChGRP
+	1MAVJU7hFiANN2nMIbBVZmdu6Ablj/VITFHMrECGaHsvkAo70LqqVeV9wfrKiNZKOXIE96
+	Zi/K9wdAxiZYcCRpqRa/R+0kBtKa/+kPq5FWSS5bPCpokhQqLuF7YflJBTwp8MYoH0AhI/
+	PbfD6TrwP1k1QgEY/uALoJysrRL6Qc+EkhPqH3D0+IaMxkRm9D45aP0LPKYGxQ==
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-10build1 
-MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 23 Dec 2026 13:05:17 +0100
+Message-Id: <DNS3K6DC3UH8.100CFG0AMN1U1@bootlin.com>
+Subject: Re: [OE-core] [PATCH] bluez5: backport test-runner arm64 support
+Cc: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Zijun Hu"
+ <zijun_hu@icloud.com>
+From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+To: <zijun.hu@oss.qualcomm.com>, <openembedded-core@lists.openembedded.org>,
+ <yoann.congal@smile.fr>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <18F37000756CF29B.1170286@lists.openembedded.org>
+ <363b6901-ec6d-46d2-af66-c9eb83aad168@oss.qualcomm.com>
+In-Reply-To: <363b6901-ec6d-46d2-af66-c9eb83aad168@oss.qualcomm.com>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 12:03:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253594
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 12:05:40 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253595
 
-On Tue, 2026-12-22 at 09:34 +0000, Marko, Peter wrote:
-> > >=20
-> > > The problem is that when bb.fetch.get_hashvalue() is called, the
-> > > recipe hosttools directories have not been setup yet.
-> >=20
-> > I did wonder what kind of corner cases we might hit on this one.
-> >=20
-> > ssh might be special enough we could put it back into
-> > HOSTTOOLS_NONFATAL...
-> >=20
-> > When we *know* it will be needed, getting proper errors is still
-> > good
-> > so I'm not sure I regret taking it out and improving things though.
-> >=20
-> > Cheers,
-> >=20
-> > Richard
->=20
-> I just hit additional problem related to this.
->=20
-> We use global "git insteadOf" to convert https to ssh for git access.
-> We have 2 good reasons for it - avoiding github/gitlab
-> unauthenticated public repo rate limits and handling differences
-> between developer and CI git auth for private repos.
->=20
-> Since the recipe does not declare ssh protocol, ssh is not added to
-> hosttools and do_fetch (or already parsing in case of AUTOREV) fails.
-> Adding ssh to HOSTTOOLS works but is sub-optimal because it modifies
-> sstate hashes and thus prevents using CDN sstate build acceleration.
+On Wed Dec 23, 2026 at 8:29 AM CET, Zijun Hu via openembedded-core wrote:
+> On 12/22/2026 9:43 AM, Zijun Hu via openembedded-core wrote:
+>> To test BT in KVM on arm64 host with a clearer console, for example:
+>>=20
+>>   btproxy -u
+>>   test-runner -u -d/dev/null -k /path/to/Image -- /usr/bin/bluetoothctl
+>>=20
+>> backport the following changes from the BlueZ repository:
+>>=20
+>> commit 8615375f6eed ("tools/test-runner: Add arm64 support with QEMU")
+>> commit 6cb0ee8817aa ("tools/test-runner: Add optional log path to -d for=
+ QEMU")
+>
+> Hi,
+>
+> I noticed that Patchwork shows this patch as "Superseded", although I
+> haven't sent a newer version.
+>
+> May I ask why it was marked that way, and whether there is anything I
+> should change or resend?
+>
+> Thank you for your time and guidance.
 
-I've sent a patch adding it to HOSTTOOLS_NONFATAL. We've documented why
-we need it in some corner cases and most people will have it on their
-systems anyway. It isn't a significant cause of build determinism
-issues.
+Sorry, there was probably a bit of confusion, because we have several
+patches on the list, without much details about the differences.
 
-Cheers,
+https://patchwork.yoctoproject.org/project/oe-core/list/?series=3D&submitte=
+r=3D&state=3D*&q=3Dbluez5%3A+backport+test-runner&archive=3Dboth&delegate=
+=3D
 
-Richard
+But I confirm your patch is still in my branch, pending for an in depth
+review.
+
+Thanks,
+Mathieu
+
+--=20
+Mathieu Dubois-Briand, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
