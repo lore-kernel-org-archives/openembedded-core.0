@@ -1,89 +1,172 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.15321.1798047591807029265
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1307.1798063903923385783
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 09:39:53 -0800
+ Wed, 23 Dec 2026 14:11:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=guZTDE8x;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: mathieu.dubois-briand@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id A20904E41A38
-	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 17:39:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 77ABE6088F
-	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 17:39:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2BA26103C1210;
-	Wed, 23 Dec 2026 18:39:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798047585; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=HkJymLTN45dRd/LQ4Y8fGCu7QreKZlGuK8iT3jPEAdI=;
-	b=guZTDE8xOhueFqexzkwN2smECzx5Bb7mx79zx8BEueY9/YrlbKdzVL8ViOg3Bj8E3JB0KG
-	Gx6mgGY8O5J8SOgBTAHN8P6++LED9Ygw1M1aNfj9NDR8NeQ995Dn5EdDOg/B2ClSXTq8AJ
-	mjE5wGRw+z5mf6ZP5zyAsYPuYLouIoGr0Vbyl2L+0vkKUMT63cvb66WMzQytJExl9W8ofX
-	0HFA5Un/4bhJmwBUuG7pCnHbgjEVJaKAuwXxVvIQMZILjdo7ie5DqcbPIRgHF7ZiXuyd4h
-	Tc4ntlrO1CPpHGY41lP2Igt5UPqpy3mebqxpR/5vl1J/WfMc6qPOUy7+J/K94Q==
-From: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-Date: Wed, 23 Dec 2026 18:39:33 +0100
-Subject: [PATCH] oeqa: gitarchive: Limit the number of tags printed by
- ls-remote
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-mathieu-b16567-v1-1-8f5cad265137@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAFQHLGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyNj3dzEkozM1FLdJEMzUzNz3ZQkEzMTAwtLS3MLcyWgpoKi1LTMCrC
- B0bG1tQDBR1R0YAAAAA==
-X-Change-ID: 20261223-mathieu-b16567-db4640899787
+ dkim=fail reason="dkim: body hash did not verify" header.i=@mailbox.org header.s=mail20150812 header.b=c3O5Yncc;
+ spf=pass (domain: mailbox.org, ip: 80.241.56.171, mailfrom: marek.vasut@mailbox.org)
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jvmRw1wnkzMly7;
+	Wed, 23 Dec 2026 23:11:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1798063900;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=cUqOynbqPSPec/Uy/veHsQ63q5IGuaFt0wMjOAR9A6o=;
+	b=c3O5Yncc3G/L8CNiIVHeqUCXxn8ByXKj4aQoVgzTqc7pfkCBZCRSYIFeIPj/piucUB4YsD
+	e40g97SVH+QALU2RrqKvZSaa9ZMrkzhOVuaSGSH2xgEFHDAI8W2Dsz4yRlDf1s/9OdqjKI
+	2E/rwgQHEGwvNjPFrTvrKcFm9WJuJaCwA+Ooh+6pNUlnqom9n71aItRqgiJsR2Fb38UWuK
+	7qxiXMfljZkSY/oOqqlFXKinX6gV1CuJ0u8fIncdk/sNViBlgeMGMf8byQwxR90rv6Olc8
+	7iiBGBmOxvmqRrwSv52r2cplYAup4nBEqb9ZsUsIJ8Xjj+fiFvk4yFV5KwL8mg==
+From: Marek Vasut <marek.vasut@mailbox.org>
 To: openembedded-core@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798047581; l=1455;
- i=mathieu.dubois-briand@bootlin.com; s=20241219; h=from:subject:message-id;
- bh=F2v0GlZqQu0jNI46QdD2xsDJZ26BWUy5bGq2m9gZEOs=;
- b=A728dYmqzO9/TdbhXHFuF8UEdgQGPz6DXMEPU/daM0oqjhITr/mni3E5uHpwry2qGEqLdoqTk
- VHKNVq49s1cBex/PVKysqtJAKxJNiIi76MCXzIpBaQzW16FmIRkvH84
-X-Developer-Key: i=mathieu.dubois-briand@bootlin.com; a=ed25519;
- pk=1PVTmzPXfKvDwcPUzG0aqdGoKZJA3b9s+3DqRlm0Lww=
-X-Last-TLS-Session-Version: TLSv1.3
+Cc: Marek Vasut <marek.vasut@mailbox.org>,
+	Alexander Kanavin <alex@linutronix.de>,
+	Daniel Turull <daniel.turull@ericsson.com>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Richard Purdie <richard.purdie@linuxfoundation.org>
+Subject: [PATCH v2] lib/oe/patch: Restore Upstream-Status regex into qa.py
+Date: Wed, 23 Dec 2026 23:11:30 +0100
+Message-ID: <20261223221138.350880-1-marek.vasut@mailbox.org>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+X-MBO-RS-ID: 3e8802fb5bc95a4ec34
+X-MBO-RS-META: y39bdg5dubqd1tn7b18ua86gxx3aphp9
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 17:40:02 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253634
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 22:11:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253635
+Content-Type: text/plain; charset="utf-8"
 
-Part of the ls-remote output is sometimes dropped, particularly when its
-output is really big. Add a tag filter to reduce the output size.
+Since oe-core 279710f9c137 ("lib/oe/patch: add get_upstream_status()"),
+patchreview.py depends on bitbake, which for such a trivial tool is a
+large new dependency. This dependency is unnecessary, instead move
+get_upstream_status() into qa.py alongside check_upstream_status(),
+and update patch selftest to invoke the function from qa namespace.
+Now patchreview.py works as pure oe-core tool again.
 
-[YOCTO #16567]
-
-Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Fixes: 279710f9c137 ("lib/oe/patch: add get_upstream_status()")
+Signed-off-by: Marek Vasut <marek.vasut@mailbox.org>
 ---
- meta/lib/oeqa/utils/gitarchive.py | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/meta/lib/oeqa/utils/gitarchive.py b/meta/lib/oeqa/utils/gitarchive.py
-index 1200261104a9..7ba289881e57 100644
---- a/meta/lib/oeqa/utils/gitarchive.py
-+++ b/meta/lib/oeqa/utils/gitarchive.py
-@@ -160,7 +160,13 @@ def expand_tag_strings(repo, name_pattern, msg_subj_pattern, msg_body_pattern,
-         tag_re = tag_re.format(tag_number='(?P<tag_number>[0-9]{1,5})')
- 
-         keyws['tag_number'] = 0
--        for existing_tag in get_tags(repo, log, url=url):
-+
-+        # Only ask the remote for tags matching the fixed part of the template
-+        keyws_glob = keyws.copy()
-+        keyws_glob['tag_number'] = '*'
-+        tag_pattern = format_str(name_pattern, keyws_glob)
-+
-+        for existing_tag in get_tags(repo, log, pattern=tag_pattern, url=url):
-             match = re.match(tag_re, existing_tag)
- 
-             if match and int(match.group('tag_number')) >= keyws['tag_number']:
-
+Cc: Alexander Kanavin <alex@linutronix.de>
+Cc: Daniel Turull <daniel.turull@ericsson.com>
+Cc: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Cc: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
-base-commit: 176ee54aaf44248135a8e87238b8553f54318f36
-change-id: 20261223-mathieu-b16567-db4640899787
+V2: Move get_upstream_status() into qa.py , update selftest accordingly
+---
+ meta/lib/oe/patch.py                        | 11 -----------
+ meta/lib/oe/qa.py                           | 16 +++++++++++++---
+ meta/lib/oeqa/selftest/cases/oelib/patch.py |  8 ++++----
+ 3 files changed, 17 insertions(+), 18 deletions(-)
 
-Best regards,
--- 
-Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+diff --git a/meta/lib/oe/patch.py b/meta/lib/oe/patch.py
+index 23912f510ac..b41d5c340d2 100644
+--- a/meta/lib/oe/patch.py
++++ b/meta/lib/oe/patch.py
+@@ -927,17 +927,6 @@ def patch_path(url, fetch, unpackdir, expand=3DTrue)=
+:
+=20
+     return local
+=20
+-UPSTREAM_STATUS_RE =3D re.compile(r"^Upstream-Status: (Pending|Submitted=
+|Denied|Inappropriate|Backport|Inactive-Upstream)( .+)?$", re.MULTILINE)
+-
+-def get_upstream_status(patch_file):
+-    """Return (status, detail) from the Upstream-Status of a patch, or N=
+one"""
+-
+-    with open(patch_file, encoding=3D'utf-8', errors=3D'ignore') as f:
+-        for line in f:
+-            match =3D UPSTREAM_STATUS_RE.match(line)
+-            if match:
+-                return match.group(1), (match.group(2) or "").strip()
+-
+ def src_patches(d, all=3DFalse, expand=3DTrue):
+     unpackdir =3D d.getVar('UNPACKDIR')
+     fetch =3D bb.fetch.Fetch([], d)
+diff --git a/meta/lib/oe/qa.py b/meta/lib/oe/qa.py
+index f8760357070..477782a3c8d 100644
+--- a/meta/lib/oe/qa.py
++++ b/meta/lib/oe/qa.py
+@@ -6,6 +6,7 @@
+=20
+ import ast
+ import os, struct, mmap
++import re
+=20
+ class NotELFFileError(Exception):
+     pass
+@@ -223,11 +224,20 @@ def exit_with_message_if_errors(message, d):
+ def exit_if_errors(d):
+     exit_with_message_if_errors("Fatal QA errors were found, failing tas=
+k.", d)
+=20
++UPSTREAM_STATUS_RE =3D re.compile(r"^Upstream-Status: (Pending|Submitted=
+|Denied|Inappropriate|Backport|Inactive-Upstream)( .+)?$", re.MULTILINE)
++
++def get_upstream_status(fullpath):
++    """Return (status, detail) from the Upstream-Status of a patch, or N=
+one"""
++
++    with open(fullpath, encoding=3D'utf-8', errors=3D'ignore') as f:
++        for line in f:
++            match =3D UPSTREAM_STATUS_RE.match(line)
++            if match:
++                return match.group(1), (match.group(2) or "").strip()
++
+ def check_upstream_status(fullpath):
+-    import re
+-    import oe.patch
+     kinda_status_re =3D re.compile(r"^.*upstream.*status.*$", re.IGNOREC=
+ASE | re.MULTILINE)
+-    strict_status_re =3D oe.patch.UPSTREAM_STATUS_RE
++    strict_status_re =3D UPSTREAM_STATUS_RE
+     guidelines =3D "https://docs.yoctoproject.org/contributor-guide/reci=
+pe-style-guide.html#patch-upstream-status"
+=20
+     with open(fullpath, encoding=3D'utf-8', errors=3D'ignore') as f:
+diff --git a/meta/lib/oeqa/selftest/cases/oelib/patch.py b/meta/lib/oeqa/=
+selftest/cases/oelib/patch.py
+index ffeb3e342e0..ac0a0a3f7ab 100644
+--- a/meta/lib/oeqa/selftest/cases/oelib/patch.py
++++ b/meta/lib/oeqa/selftest/cases/oelib/patch.py
+@@ -13,7 +13,7 @@ from unittest.case import TestCase
+ from unittest.mock import patch
+=20
+ import oe.patch
+-
++import oe.qa
+=20
+ class PatchTestDataStore:
+     def __init__(self, workdir):
+@@ -76,13 +76,13 @@ class TestUpstreamStatus(TestCase):
+=20
+     def test_get_upstream_status(self):
+         self.assertEqual(
+-            oe.patch.get_upstream_status(self.write("Upstream-Status: Ba=
+ckport [https://example.com/c/1]")),
++            oe.qa.get_upstream_status(self.write("Upstream-Status: Backp=
+ort [https://example.com/c/1]")),
+             ("Backport", "[https://example.com/c/1]"))
+         self.assertEqual(
+-            oe.patch.get_upstream_status(self.write("Upstream-Status: Ba=
+ckport")),
++            oe.qa.get_upstream_status(self.write("Upstream-Status: Backp=
+ort")),
+             ("Backport", ""))
+         self.assertIsNone(
+-            oe.patch.get_upstream_status(self.write("Signed-off-by: OE T=
+est <oe-test@example.com>")))
++            oe.qa.get_upstream_status(self.write("Signed-off-by: OE Test=
+ <oe-test@example.com>")))
+=20
+=20
+ class TestPatchTree(TestCase):
+--=20
+2.53.0
 
