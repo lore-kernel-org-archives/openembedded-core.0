@@ -1,186 +1,194 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10359.1798032880694826529
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10476.1798033192099893077
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 05:34:41 -0800
+ Wed, 23 Dec 2026 05:39:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=qXpSvwUa;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: antonin.godard@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 9046F4E41A87
-	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 13:34:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5D7806088F
-	for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 13:34:38 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 04A4D103C1278;
-	Wed, 23 Dec 2026 14:34:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798032877; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=bizi+L7edCiP2a9agsY/6lKWK9dm9UjTovjdzdwZpVs=;
-	b=qXpSvwUa2KCRqW8UWW9wzlSrSpFV4D7U2Q/O12lNxrWA7IBnAprb6XqHFqnwQfAESXL0y2
-	WvTvi8jf28TW0UL9EOQ3H55Fr+kIu1/+vB3ldrUvR3T4nt2ZWFREUKbftxbaK5TAzXjWjP
-	PRmgPmQDUSsEQzaEQi7VZEL8UK67OftKdZJd35nWRC3L45mkK6Rz9PLEtWYOMXkbFtCtzE
-	pKcc8uK+Mv17EQVWBupNLascsZyLwu/0JXwtDfeO/oxvqndeaRAW+Bz39Jw8vjh/8mjWYM
-	AF2IsnYK1T0ms2YhrAcX/hZOPyfs5OfXtmqIXfqyLkv6oUP16ZAcn9+/FHBCFg==
-From: Antonin Godard <antonin.godard@bootlin.com>
-Date: Wed, 23 Dec 2026 14:34:09 +0100
-Subject: [PATCH] bitbake-config-build: improve list-fragments output
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=xiLXB7bV;
+ spf=pass (domain: gmail.com, ip: 209.85.219.48, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-9243be03094so15090976d6.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 05:39:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798033191; cv=none;
+        d=google.com; s=arc-20260327;
+        b=s4iyOCrxQ8PXCarQnjy6Mvir40myRemHeT9mF1oiQ5fhlgDYm2TvoIBPGXNdb4ASqw
+         X2RCDOaMtAflvgPGMd7oGcKNsKJwicZQqvLpXIpWcNwpHq2SaKtYZUdFOzXOUynqnXGN
+         GToFgZ44zXAxG0ASIvA9VPICLD6sa/iYtpv3OhrNnPnpeT3QyBS15/NK2WOv+bteO0Su
+         OqjbipX/GTn7lG3Dmop4YhjTervUte8oHx/8mhc2OrFPVcTFZoP/kQM1dO+ooJ2oNoqj
+         WuggwKyAPX1fdgJyUeQrtBTRXw1R7pC8EEa6SE+/Bo9TPi0YNEEFg4BI4DcTic466BsZ
+         +mBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Z6FA/Y6KgKFM6stUkgHLDazwq/k6sXC+jWwNBtirupo=;
+        fh=2W2NoJVnzTxYC3TD3oGrfc/YfDBizprbwLXTn/8VcDU=;
+        b=X1pp/YAuFiWWf/QwrOXpLt/O79nDuoseh2MW4vr2gN4IjJiBY9AyPb3i20pR966hgn
+         1IKcAW35mxYxnKRpILZRhwvIeLrGjVm3LmDGgY07SEXvDq+grH0uigWinSCk4Wqbt49V
+         ODPNxGCkuVp+xTfyLP4cXprUhxxao15GXVR7RSQoW3yJVkQGmbLm5vkq0i7MPql5tg3E
+         qi9Gs5MxCmxMjuo4yYZBKnPFT7RQYGClFsPCXSVy1ta71qIFhAWHfRFk+AymZtqEXY/H
+         fj1ayvHm28K6dFX5VjJBcqs7IfmCXsnQnqho1N7FpQp3a3Qf77xUCMoDPsGLbAqaSctx
+         okVQ==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798033191; x=1798637991; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z6FA/Y6KgKFM6stUkgHLDazwq/k6sXC+jWwNBtirupo=;
+        b=xiLXB7bVPokDba0xcjlvyJygtGkbbSKIsxoj480wCPiUgSdkrbqORaQD+qi4Gq8iJ7
+         pcORet4g5NswUaQsAzgUAO9JC8NU83RgOB6OJHpcha8goK7vlUkvhnrXgTPAhcR/Lyww
+         uYFRtimes8+posl0bC7bjVk46PwCoTZYucrw1eBvrGrp5xJmcSoKtQcwdRFIu6TiLS7O
+         GHehonGcCBe5RsuRdALRUSlb/gzCHsSXPKzgeWns7PpUD1YGjLrj/urErkp8ogX0h96z
+         gg3KTyz5faXVTMU7v6XGfpFo2l8aNRywFwL10P69yXwgOtlaiofJNtw2Ih+s2xhUGfaa
+         smgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798033191; x=1798637991;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z6FA/Y6KgKFM6stUkgHLDazwq/k6sXC+jWwNBtirupo=;
+        b=T4a9KXthPUY/jXcJ20TE6GHEvg733+JRMa7rfykl+S5UCBtdnyu1FgEaz59tbbsWAE
+         dXEnzR1Wa2ns4k7ecq2ILIuV/xxNSGqtXbioDOEfgATQ26iuuIvVIvFAEF1yUADMagUG
+         cedMRfv3mQ97c1r5Eqx8GdLU8Lk/oImOp2B9smuik+xW2THTe5WDzQSPU8D3fCMESbgJ
+         xkLxS1Yf2s3frNsmSNFusggapxP6NwlFgqOpSww+u/BeZ2A/ddOrrSh1KvVQJyWKhqU2
+         YOeD/N6I+TR1YaUyrf+/kuZd33Eh+6Gm7947NzmfHGbUSZlil4MJQbjcaz/2P6+NC9kp
+         JGvA==
+X-Gm-Message-State: AB4q+uEBtkmZHDY9rWnQm1iPbk86dA98f/h6qNNAu0BtltcRnKLVsjey
+	syEr/SZQo0s6qU6ZFOWCRhuszCXqQKawqKi+4VzVed4bCyCfTxxNSOmhoMyqPPsU7KKwWOgjJ19
+	qgy54PwLKOVDjSy/mO6S8Ht70YHYDcxs=
+X-Gm-Gg: AZFdTZdx74I2xqmxey6p7H8Jb+yqdz5BO1FZKhpU6pAlxfeIn1XK4vo8KbBnY2BPLkK
+	1W/gc/OUK2d7xUCGLND/ptTn/X6RCid2nCxhTibsmmTVk2rLPdq8Pf5PBQmRFAyZxS3gf4xTlTE
+	444pOekwOB/cC3B6j2bwHUqdkqEQ0avCTyl0TE7AVn6PolEBHgIRk6T7kVcUQz2jDchApBz0xOx
+	nw0QHwk7znW33WupmHO5jw/MERJ8R69j0ukSQ9HTL+M+xlfoBCjSO6huychCIMnPoyNODf8XpHz
+	YWDr8ecOwMQinhuZww02mVquCB/6X87XkyluwLYi5ZIRI54Yd6KJ7xXfhFwvXIgqF1G+RROTVv7
+	F2+waqAHGMacE6DnmHJVwHh4jsBuTD09XF3eqE62bfFviF/5OAAVI9Pa07TKOS00YIVqRLVYlYc
+	2tJAkNRK1ORxE6FZQ=
+X-Received: by 2002:a05:6214:20e4:b0:926:4e82:36a with SMTP id
+ 6a1803df08f44-9264e820557mr60496186d6.21.1798033191108; Wed, 23 Dec 2026
+ 05:39:51 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-list-fragments-output-improvements-v1-1-ae2377520062@bootlin.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ6CMBCF4auQWTsJHRIVr2Jc0DLgGGmbTktMC
- He3yvJ7i/9toJyEFW7NBolXUQm+wpwacM/Bz4wyVgO1dDZEHb5FM05pmBf2WTGUHEtGWWIKKx+
- bNddL147U99ZBDcXEk3z+J/fHYS32xS7/yrDvX+ZTXP6GAAAA
-X-Change-ID: 20261223-list-fragments-output-improvements-b18730d299bc
-To: openembedded-core@lists.openembedded.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Antonin Godard <antonin.godard@bootlin.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5959;
- i=antonin.godard@bootlin.com; h=from:subject:message-id;
- bh=LWhCo896/yWvSis+FuDAj96+rLHzwjg2DdklcRzBS+Y=;
- b=owEBbQKS/ZANAwAKAdGAQUApo6g2AcsmYgBrK83aa2wkRtPDB3S7jjBMHYIODiXao4bSUmPcW
- 7n1ZspNrgSJAjMEAAEKAB0WIQSGSHJRiN1AG7mg0//RgEFAKaOoNgUCayvN2gAKCRDRgEFAKaOo
- NqpnD/454MLcZMfLSRYAIvl5GWNiENUPFydEGFOmXLHt/70h7h/4AQ4znb89Wa+1OaAlWb8+aCU
- Du0Mo+Zn+SjSBufgYc31dK6tEWSzDaXZT4/aPd50OGuYIXBI36Tn0rEqks12Fu4tQtMDsX2+ye+
- lFdi6AJU6KyYYi0zNUEzPSFBAjBxzUYhwwHPnCft6qRcBGTU71n7CxWOi11QNwEhRThW1ZPZDG9
- NAlREnANIXsn5cQiiH98s2nLFye1mLIiNbYday0qOybBGaOs5TCZIYRzfPtjhvgoHTvR8OOr7zw
- m1hw0Wc3RzPQCcY4gQjRw8KCVB73A8ne2eK7LgEtCRkmPu/bpid+V/Qh4GJcFwekU41HzJWsMzf
- sPtHK7+2q3D03BLQCq/dMDngqZzxNBYTTLJXmM+3HW4yWVrhy19mCDDfkzAQ6Qjec4YHbDKJ9wo
- SmKVAYts9l2cfXKkpIMVm4zXGtp3vpg225w6fZDXJ/GaioS9s+JWtXh864qKhNGXcsDQhdZZ0sm
- 3s7bGu5fAbpKbZmNhJwmBa9bYUdspo5dLvc28ymbqGyg1MadfrRbZgJ8GVEzSJPkIXDstHCVgI9
- bkmRv8K6N20t0vau5NAd/HUxGrNWEn2ofvUQVzEkPPU4BAniTxngRpMSyTTdjAMxKb23fJPSUcb
- Hb5FBV5WI0aGoiQ==
-X-Developer-Key: i=antonin.godard@bootlin.com; a=openpgp;
- fpr=8648725188DD401BB9A0D3FFD180414029A3A836
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261223132946.1179778-1-stondo@gmail.com>
+In-Reply-To: <20261223132946.1179778-1-stondo@gmail.com>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Wed, 23 Dec 2026 14:39:39 +0100
+X-Gm-Features: Aa3M54qgxPS7nDvBlJDv3yVlDVcaTocKADnoNEOLXXzoTXPlpq7CULFEFG7MlJc
+Message-ID: <CANNYZj_bsA=saoPevwm6yCvqtPOxzDbc00eWF64zHpzcDETRzg@mail.gmail.com>
+Subject: Re: [PATCH 0/2] base.bbclass: drop nodejs-native from npm:// do_fetch
+To: Stefano Tondo <stondo@gmail.com>
+Cc: openembedded-core@lists.openembedded.org, 
+	Richard Purdie <richard.purdie@linuxfoundation.org>, 
+	Thomas Perrot <thomas.perrot@bootlin.com>, 
+	Stefan Herbrechtsmeier <stefan.herbrechtsmeier@weidmueller.com>, 
+	Peter Marko <peter.marko@siemens.com>, stefano.tondo.ext@siemens.com
+Content-Type: multipart/alternative; boundary="000000000000a6860b06634d3987"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 13:34:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253602
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 13:40:00 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253603
 
-Improve the output of `bitbake-config-build list-fragments` by:
+--000000000000a6860b06634d3987
+Content-Type: text/plain; charset="UTF-8"
 
-- Improving indentation.
-- Having Enabled/Available sections for both built-in and standard fragments.
-- Wrapping text when terminal width is too small to print the fragment
-  summaries.
+Thanks, the patchset lgtm.
 
-Signed-off-by: Antonin Godard <antonin.godard@bootlin.com>
----
-Example output for 'bitbake-config-build list-fragments':
-https://paste.ack.tf/142901
+Alex
 
-Example output for 'bitbake-config-build list-fragments --verbose':
-https://paste.ack.tf/405a69
----
- meta/lib/bbconfigbuild/configfragments.py | 71 +++++++++++++++++++++----------
- 1 file changed, 49 insertions(+), 22 deletions(-)
+On Wed, 23 Dec 2026 at 14:29, Stefano Tondo <stondo@gmail.com> wrote:
 
-diff --git a/meta/lib/bbconfigbuild/configfragments.py b/meta/lib/bbconfigbuild/configfragments.py
-index 46fe3588d6..022468d81a 100644
---- a/meta/lib/bbconfigbuild/configfragments.py
-+++ b/meta/lib/bbconfigbuild/configfragments.py
-@@ -6,8 +6,9 @@
- 
- import logging
- import os
-+import shutil
- import sys
--import os.path
-+import textwrap
- 
- import bb.utils
- 
-@@ -57,23 +58,50 @@ class ConfigFragmentsPlugin(LayerPlugin):
- 
-     def do_list_fragments(self, args):
-         """ List available configuration fragments """
--        def print_fragment(f, verbose, is_enabled):
--            if not verbose:
--                print('{}\t{}'.format(f['name'], f['summary']))
--            else:
--                print('Name: {}\nPath: {}\nEnabled: {}\nSummary: {}\nDescription:\n{}\n'.format(f['name'], f['path'], 'yes' if is_enabled else 'no', f['summary'],''.join(f['description'])))
-+
-+        def print_fragments(fragments, verbose, padding, is_enabled):
-+            for f in fragments:
-+                name = f['name']
-+                summary = f['summary']
-+                if not verbose:
-+                    msg = f'    {name:<{padding}}'
-+                    remaining_width = shutil.get_terminal_size()[0] - (padding + 6)
-+                    if len(summary) > remaining_width:
-+                        summary = textwrap.wrap(summary, width=remaining_width)
-+                        msg += f"  {summary[0]}\n"
-+                        msg += textwrap.indent(" ".join(summary[1:]), prefix=" " * (padding + 6))
-+                    else:
-+                        msg += f'  {summary}'
-+                else:
-+                    msg = ('    Name: {}\n'
-+                           '    Path: {}\n'
-+                           '    Enabled: {}\n'
-+                           '    Summary: {}\n'
-+                           '    Description: {}\n'.format(
-+                               name,
-+                               f['path'],
-+                               'yes' if is_enabled else 'no',
-+                               summary,
-+                               textwrap.fill(''.join(f['description']),
-+                                             width=shutil.get_terminal_size()[0] - 4,
-+                                             subsequent_indent=' ' * 4)
-+                           ))
-+                print(msg)
- 
-         def print_builtin_fragments(builtin, enabled):
--            print('Available built-in fragments:')
--            builtin_dict = {i[0]:i[1] for i in [f.split(':') for f in builtin]}
--            for prefix,var in builtin_dict.items():
--                print('{}/...\tSets {} = "..."'.format(prefix, var))
--            print('')
-+            print('Built-in fragments:')
-+            builtin_dict = {i[0]: i[1] for i in [f.split(':') for f in builtin]}
-             enabled_builtin_fragments = [f for f in enabled if self.builtin_fragment_exists(f)]
--            print('Enabled built-in fragments:')
--            for f in enabled_builtin_fragments:
--                 prefix, value = f.split('/', 1)
--                 print('{}\tSets {} = "{}"'.format(f, builtin_dict[prefix], value))
-+            padding_frg = max([max([len(f) for f in enabled_builtin_fragments]),
-+                               max([len(p) for p in builtin_dict]) + len("/<name>")])
-+            print('  Enabled:')
-+            for fragment in enabled_builtin_fragments:
-+                prefix, value = fragment.split('/')
-+                print(f'    {fragment:<{padding_frg}}  (sets {builtin_dict[prefix]} = "{value}")')
-+
-+            print('  Available:')
-+            for prefix, var in builtin_dict.items():
-+                print(f'    {prefix + "/<name>":<{padding_frg}}  (sets {var} = "<name>")')
-             print('')
- 
-         allfragments = self.discover_fragments()
-@@ -88,16 +116,15 @@ class ConfigFragmentsPlugin(LayerPlugin):
-             enabled_fragments = [f for f in fragments if f['name'] in all_enabled_fragments]
-             disabled_fragments = [f for f in fragments if f['name'] not in all_enabled_fragments]
- 
--            print('Available fragments in {} layer located in {}:\n'.format(layername, layerdir))
-+            print('{} fragments ({}):'.format(layername, layerdir))
-+            padding = max([len(f['name']) for f in enabled_fragments + disabled_fragments])
-             if enabled_fragments:
--                print('Enabled fragments:')
--                for f in enabled_fragments:
--                    print_fragment(f, args.verbose, is_enabled=True)
-+                print('  Enabled:')
-+                print_fragments(enabled_fragments, args.verbose, padding, is_enabled=True)
-                 print('')
-             if disabled_fragments:
--                print('Unused fragments:')
--                for f in disabled_fragments:
--                    print_fragment(f, args.verbose, is_enabled=False)
-+                print('  Available:')
-+                print_fragments(disabled_fragments, args.verbose, padding, is_enabled=False)
-             print('')
- 
-     def get_fragment(self, fragmentname, fragments):
+> From: Stefano Tondo <stefano.tondo.ext@siemens.com>
+>
+> Companion OE-Core series for BitBake [PATCH v2] "fetch/npm: Build the
+> tarball URL without the npm executable" [1].
+>
+> Once BitBake builds npm tarball URLs directly from SRC_URI parameters,
+> do_fetch for npm:// URLs no longer needs nodejs-native:
+>
+> 1. Drop nodejs-native:do_populate_sysroot from do_fetch[depends] in
+>    meta/classes-global/base.bbclass.
+> 2. Add plain-OE-Core selftests in meta/lib/oeqa/selftest/cases/fetch.py
+>    verifying both do_fetch[depends] and a real do_fetch/do_unpack of an
+>    npm:// recipe without meta-oe.
+>
+> test_recipetool_create_npm and test_devtool_add_npm keep their meta-oe
+> guard because scripts/lib/recipetool/create_npm.py still calls
+> _ensure_npm() to run "npm install" and "npm shrinkwrap".
+>
+> Verified with:
+>   oe-selftest -j 1 -r fetch.Dependencies.test_dependencies
+> fetch.Fetch.test_npm_fetch
+> (2/2 passed in plain OE-Core without meta-oe, using BitBake [1]).
+>
+> [1] https://patchwork.yoctoproject.org/project/bitbake/list/?series=55230
+>
+> Stefano Tondo (2):
+>   base.bbclass: drop nodejs-native from do_fetch depends for npm://
+>   oeqa/selftest: fetch: test npm:// fetch without nodejs-native
+>
+>  .../npm-fetch-test/npm-fetch-test_1.0.0.bb    |  8 ++++++
+>  meta/classes-global/base.bbclass              |  3 --
+>  meta/lib/oeqa/selftest/cases/fetch.py         | 28 ++++++++++++++++++-
+>  3 files changed, 35 insertions(+), 4 deletions(-)
+>  create mode 100644 meta-selftest/recipes-test/npm-fetch-test/
+> npm-fetch-test_1.0.0.bb
+>
+>
 
----
-base-commit: f7efa524a612f37f63693c9c06767621438768e3
-change-id: 20261223-list-fragments-output-improvements-b18730d299bc
+--000000000000a6860b06634d3987
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+<div dir=3D"ltr"><div>Thanks, the patchset lgtm.</div><div><br></div><div>A=
+lex</div></div><br><div class=3D"gmail_quote gmail_quote_container"><div di=
+r=3D"ltr" class=3D"gmail_attr">On Wed, 23 Dec 2026 at 14:29, Stefano Tondo =
+&lt;<a href=3D"mailto:stondo@gmail.com">stondo@gmail.com</a>&gt; wrote:<br>=
+</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;b=
+order-left:1px solid rgb(204,204,204);padding-left:1ex">From: Stefano Tondo=
+ &lt;<a href=3D"mailto:stefano.tondo.ext@siemens.com" target=3D"_blank">ste=
+fano.tondo.ext@siemens.com</a>&gt;<br>
+<br>
+Companion OE-Core series for BitBake [PATCH v2] &quot;fetch/npm: Build the<=
+br>
+tarball URL without the npm executable&quot; [1].<br>
+<br>
+Once BitBake builds npm tarball URLs directly from SRC_URI parameters,<br>
+do_fetch for npm:// URLs no longer needs nodejs-native:<br>
+<br>
+1. Drop nodejs-native:do_populate_sysroot from do_fetch[depends] in<br>
+=C2=A0 =C2=A0meta/classes-global/base.bbclass.<br>
+2. Add plain-OE-Core selftests in meta/lib/oeqa/selftest/cases/fetch.py<br>
+=C2=A0 =C2=A0verifying both do_fetch[depends] and a real do_fetch/do_unpack=
+ of an<br>
+=C2=A0 =C2=A0npm:// recipe without meta-oe.<br>
+<br>
+test_recipetool_create_npm and test_devtool_add_npm keep their meta-oe<br>
+guard because scripts/lib/recipetool/create_npm.py still calls<br>
+_ensure_npm() to run &quot;npm install&quot; and &quot;npm shrinkwrap&quot;=
+.<br>
+<br>
+Verified with:<br>
+=C2=A0 oe-selftest -j 1 -r fetch.Dependencies.test_dependencies fetch.Fetch=
+.test_npm_fetch<br>
+(2/2 passed in plain OE-Core without meta-oe, using BitBake [1]).<br>
+<br>
+[1] <a href=3D"https://patchwork.yoctoproject.org/project/bitbake/list/?ser=
+ies=3D55230" rel=3D"noreferrer" target=3D"_blank">https://patchwork.yoctopr=
+oject.org/project/bitbake/list/?series=3D55230</a><br>
+<br>
+Stefano Tondo (2):<br>
+=C2=A0 base.bbclass: drop nodejs-native from do_fetch depends for npm://<br=
+>
+=C2=A0 oeqa/selftest: fetch: test npm:// fetch without nodejs-native<br>
+<br>
+=C2=A0.../npm-fetch-test/<a href=3D"http://npm-fetch-test_1.0.0.bb" rel=3D"=
+noreferrer" target=3D"_blank">npm-fetch-test_1.0.0.bb</a>=C2=A0 =C2=A0 |=C2=
+=A0 8 ++++++<br>
+=C2=A0meta/classes-global/base.bbclass=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 |=C2=A0 3 --<br>
+=C2=A0meta/lib/oeqa/selftest/cases/fetch.py=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0| 28 ++++++++++++++++++-<br>
+=C2=A03 files changed, 35 insertions(+), 4 deletions(-)<br>
+=C2=A0create mode 100644 meta-selftest/recipes-test/npm-fetch-test/<a href=
+=3D"http://npm-fetch-test_1.0.0.bb" rel=3D"noreferrer" target=3D"_blank">np=
+m-fetch-test_1.0.0.bb</a><br>
+<br>
+</blockquote></div>
+
+--000000000000a6860b06634d3987--
