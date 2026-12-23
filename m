@@ -1,40 +1,40 @@
 Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14236.1798044375068858066
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.14230.1798044369091973555
  for <openembedded-core@lists.openembedded.org>;
- Wed, 23 Dec 2026 08:46:15 -0800
+ Wed, 23 Dec 2026 08:46:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=fz6cd2Ux;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=MfK50qyD;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a2a3cbd5c4-9251b390-285a-494f-b3e4-129f1f1c5acf-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=B4c6Qxwk;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=4PmAXkG4;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a2a3cbbd11-12dbb744-5081-4eef-ba47-1b0d8be693b0-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798044374;
+	t=1798044368;
 	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=L1TDpozywNoS/UeqiixtL2iWZNKQg2albzs1XwCKTR0=;
-	b=fz6cd2Ux4CQLa1oFADTSaIudI8PfOnLaEKXjqbjrSKvvuZcn3VIKYnRTiyQeGubd
-	HytVl90BVfkzu7hdewTJaPpMzv4DfusASiQVeIu2fIvbGYoxN1ZISadetSBzRq4ISfK
-	szrTPVUYrYg0wZaBqd5HsucolnhCaYk9SH8c3DsM=
+	bh=i0lL98gtWnY8EiOVnIL8QBQa8bpCJSqINPD6zHOZu2Q=;
+	b=B4c6Qxwk4MArvqIpy46UghEQudpc3e2mvG6xRIrAO4taUb+/lEAbsz2bAsjHSCoF
+	7zL6N95zgI9Ic50CokaocwuCO9l58iaWCZlhkdKumvulE8QjX9cQ7vrKtcIyJ7GlIjJ
+	PWIqaXkedUFZvwClZtrMQa+nGZq2OMStZFJQbi/4=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798044374;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798044368;
 	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=L1TDpozywNoS/UeqiixtL2iWZNKQg2albzs1XwCKTR0=;
-	b=MfK50qyDERFcQ5Dv/jaiDTqcRAVBXPYiFjjKbrOzqr/V8FnlPB5Mt/pH5J8pqEoa
-	RX1dGQSl+sWpXCK9ISFo9IhI0y8lTJzCcmUj1LHIwRSFBHlMhEhc475BDTASrx6AG5W
-	KvPA4GhGLVblPGFD8+4LQ8mRtN0dh8tTppFmRoxA=
-Content-Type: multipart/mixed; boundary="===============5833118546355733730=="
+	bh=i0lL98gtWnY8EiOVnIL8QBQa8bpCJSqINPD6zHOZu2Q=;
+	b=4PmAXkG43eoS0lzsbybHXHjr1pLvYyzhsuK+NjUCSNcvyQhx3XE+ehj5SysSG3Q1
+	ZuXsfn8QKkYJpchSvcRrVPjj3cf2uwUyJyctBJptqHFZL7NxjdimvY+ZkwAw4RTJ77Y
+	NQeHi4qOxCmLKmoeCcovVbpdFnmZpO6SdLJqgx+w=
+Content-Type: multipart/mixed; boundary="===============0915181716311194745=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
 To: openembedded-core@lists.openembedded.org
-Subject: [AUH] screen: upgrading to 5.0.4 SUCCEEDED
-Message-ID: <010101a2a3cbd5c4-9251b390-285a-494f-b3e4-129f1f1c5acf-000000@us-west-2.amazonses.com>
-Date: Wed, 23 Dec 2026 16:46:14 +0000
+Subject: [AUH] iproute2: upgrading to 7.4.0 SUCCEEDED
+Message-ID: <010101a2a3cbbd11-12dbb744-5081-4eef-ba47-1b0d8be693b0-000000@us-west-2.amazonses.com>
+Date: Wed, 23 Dec 2026 16:46:08 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
 X-SES-Outgoing: 2026.12.23-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 23 Dec 2026 16:46:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253624
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253615
 
---===============5833118546355733730==
+--===============0915181716311194745==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +42,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *screen* to *5.0.4* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *iproute2* to *7.4.0* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-screen-upgrade-5.0.3-5.0.4.patch
+    - apply the patch: git am 0001-iproute2-upgrade-7.3.0-7.4.0.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,117 +63,136 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 3764c5d1862519ff466b69f7c4f10b80f9395316 Mon Sep 17 00:00:00 2001
+From 183b829a6b061a24d7eb00f076047313295d08e2 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 23 Dec 2026 16:37:59 +0000
-Subject: [PATCH] screen: upgrade 5.0.3 -> 5.0.4
+Date: Wed, 23 Dec 2026 14:47:33 +0000
+Subject: [PATCH] iproute2: upgrade 7.3.0 -> 7.4.0
 
-Version 5.0.4 (22/12/26):
 ---
- .../screen/{screen_5.0.3.bb => screen_5.0.4.bb}                 | 2 +-
+ .../iproute2/{iproute2_7.3.0.bb => iproute2_7.4.0.bb}           | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-extended/screen/{screen_5.0.3.bb => screen_5.0.4.bb} (95%)
+ rename meta/recipes-connectivity/iproute2/{iproute2_7.3.0.bb => iproute2_7.4.0.bb} (97%)
 
-diff --git a/meta/recipes-extended/screen/screen_5.0.3.bb b/meta/recipes-extended/screen/screen_5.0.4.bb
-similarity index 95%
-rename from meta/recipes-extended/screen/screen_5.0.3.bb
-rename to meta/recipes-extended/screen/screen_5.0.4.bb
-index b9831cafae..4278ff50d0 100644
---- a/meta/recipes-extended/screen/screen_5.0.3.bb
-+++ b/meta/recipes-extended/screen/screen_5.0.4.bb
-@@ -20,7 +20,7 @@ SRC_URI = "${GNU_MIRROR}/screen/screen-${PV}.tar.gz \
-            ${@bb.utils.contains('DISTRO_FEATURES', 'pam', 'file://screen.pam', '', d)} \
+diff --git a/meta/recipes-connectivity/iproute2/iproute2_7.3.0.bb b/meta/recipes-connectivity/iproute2/iproute2_7.4.0.bb
+similarity index 97%
+rename from meta/recipes-connectivity/iproute2/iproute2_7.3.0.bb
+rename to meta/recipes-connectivity/iproute2/iproute2_7.4.0.bb
+index fb11b5dd04..e79cb9be3d 100644
+--- a/meta/recipes-connectivity/iproute2/iproute2_7.3.0.bb
++++ b/meta/recipes-connectivity/iproute2/iproute2_7.4.0.bb
+@@ -14,7 +14,7 @@ DEPENDS = "flex-native bison-native libcap"
+ SRC_URI = "${KERNELORG_MIRROR}/linux/utils/net/${BPN}/${BP}.tar.xz \
             "
  
--SRC_URI[sha256sum] = "941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2"
-+SRC_URI[sha256sum] = "8abd465f20e7f5e0eb506557bfdb8f9dea411667a34403aad20b6391c718aa21"
+-SRC_URI[sha256sum] = "5c1789d290bba048a6135ed1ab81b0402dd0fb528d1f1421765c42b1fc3d6289"
++SRC_URI[sha256sum] = "4aeec92e1997e8a01ed67dd3677f243dd8c4342f972e82e7cd57dfdad92ec250"
  
- inherit autotools-brokensep texinfo
+ inherit update-alternatives bash-completion pkgconfig
  
 -- 
 2.47.1
 
 
---===============5833118546355733730==
+--===============0915181716311194745==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-screen-upgrade-5.0.3-5.0.4.patch"
+ filename="0001-iproute2-upgrade-7.3.0-7.4.0.patch"
 
-RnJvbSAzNzY0YzVkMTg2MjUxOWZmNDY2YjY5ZjdjNGYxMGI4MGY5Mzk1MzE2IE1vbiBTZXAgMTcg
+RnJvbSAxODNiODI5YTZiMDYxYTI0ZDdlYjAwZjA3NjA0NzMxMzI5NWQwOGUyIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgMjMgRGVjIDIwMjYgMTY6Mzc6NTkgKzAwMDAKU3ViamVjdDogW1BBVENIXSBz
-Y3JlZW46IHVwZ3JhZGUgNS4wLjMgLT4gNS4wLjQKClZlcnNpb24gNS4wLjQgKDIyLzEyLzI2KToK
-LS0tCiAuLi4vc2NyZWVuL3tzY3JlZW5fNS4wLjMuYmIgPT4gc2NyZWVuXzUuMC40LmJifSAgICAg
-ICAgICAgICAgICAgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVs
-ZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZXh0ZW5kZWQvc2NyZWVuL3tzY3JlZW5fNS4w
-LjMuYmIgPT4gc2NyZWVuXzUuMC40LmJifSAoOTUlKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBl
-cy1leHRlbmRlZC9zY3JlZW4vc2NyZWVuXzUuMC4zLmJiIGIvbWV0YS9yZWNpcGVzLWV4dGVuZGVk
-L3NjcmVlbi9zY3JlZW5fNS4wLjQuYmIKc2ltaWxhcml0eSBpbmRleCA5NSUKcmVuYW1lIGZyb20g
-bWV0YS9yZWNpcGVzLWV4dGVuZGVkL3NjcmVlbi9zY3JlZW5fNS4wLjMuYmIKcmVuYW1lIHRvIG1l
-dGEvcmVjaXBlcy1leHRlbmRlZC9zY3JlZW4vc2NyZWVuXzUuMC40LmJiCmluZGV4IGI5ODMxY2Fm
-YWUuLjQyNzhmZjUwZDAgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1leHRlbmRlZC9zY3JlZW4v
-c2NyZWVuXzUuMC4zLmJiCisrKyBiL21ldGEvcmVjaXBlcy1leHRlbmRlZC9zY3JlZW4vc2NyZWVu
-XzUuMC40LmJiCkBAIC0yMCw3ICsyMCw3IEBAIFNSQ19VUkkgPSAiJHtHTlVfTUlSUk9SfS9zY3Jl
-ZW4vc2NyZWVuLSR7UFZ9LnRhci5neiBcCiAgICAgICAgICAgICR7QGJiLnV0aWxzLmNvbnRhaW5z
-KCdESVNUUk9fRkVBVFVSRVMnLCAncGFtJywgJ2ZpbGU6Ly9zY3JlZW4ucGFtJywgJycsIGQpfSBc
-CiAgICAgICAgICAgICIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjk0MWM5OGZmZWNkY2E0YmZm
-NGJiZDFjZDZmMDhmYmQxODk2NzM1M2FmZmM0NjUyMTA0MGE5OTlkYWZiZDM5YTIiCitTUkNfVVJJ
-W3NoYTI1NnN1bV0gPSAiOGFiZDQ2NWYyMGU3ZjVlMGViNTA2NTU3YmZkYjhmOWRlYTQxMTY2N2Ez
-NDQwM2FhZDIwYjYzOTFjNzE4YWEyMSIKIAogaW5oZXJpdCBhdXRvdG9vbHMtYnJva2Vuc2VwIHRl
-eGluZm8KIAotLSAKMi40Ny4xCgo=
+CkRhdGU6IFdlZCwgMjMgRGVjIDIwMjYgMTQ6NDc6MzMgKzAwMDAKU3ViamVjdDogW1BBVENIXSBp
+cHJvdXRlMjogdXBncmFkZSA3LjMuMCAtPiA3LjQuMAoKLS0tCiAuLi4vaXByb3V0ZTIve2lwcm91
+dGUyXzcuMy4wLmJiID0+IGlwcm91dGUyXzcuNC4wLmJifSAgICAgICAgICAgfCAyICstCiAxIGZp
+bGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFtZSBtZXRhL3Jl
+Y2lwZXMtY29ubmVjdGl2aXR5L2lwcm91dGUyL3tpcHJvdXRlMl83LjMuMC5iYiA9PiBpcHJvdXRl
+Ml83LjQuMC5iYn0gKDk3JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5
+L2lwcm91dGUyL2lwcm91dGUyXzcuMy4wLmJiIGIvbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9p
+cHJvdXRlMi9pcHJvdXRlMl83LjQuMC5iYgpzaW1pbGFyaXR5IGluZGV4IDk3JQpyZW5hbWUgZnJv
+bSBtZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2lwcm91dGUyL2lwcm91dGUyXzcuMy4wLmJiCnJl
+bmFtZSB0byBtZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L2lwcm91dGUyL2lwcm91dGUyXzcuNC4w
+LmJiCmluZGV4IGZiMTFiNWRkMDQuLmU3OWNiOWJlM2QgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBl
+cy1jb25uZWN0aXZpdHkvaXByb3V0ZTIvaXByb3V0ZTJfNy4zLjAuYmIKKysrIGIvbWV0YS9yZWNp
+cGVzLWNvbm5lY3Rpdml0eS9pcHJvdXRlMi9pcHJvdXRlMl83LjQuMC5iYgpAQCAtMTQsNyArMTQs
+NyBAQCBERVBFTkRTID0gImZsZXgtbmF0aXZlIGJpc29uLW5hdGl2ZSBsaWJjYXAiCiBTUkNfVVJJ
+ID0gIiR7S0VSTkVMT1JHX01JUlJPUn0vbGludXgvdXRpbHMvbmV0LyR7QlBOfS8ke0JQfS50YXIu
+eHogXAogICAgICAgICAgICAiCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICI1YzE3ODlkMjkwYmJh
+MDQ4YTYxMzVlZDFhYjgxYjA0MDJkZDBmYjUyOGQxZjE0MjE3NjVjNDJiMWZjM2Q2Mjg5IgorU1JD
+X1VSSVtzaGEyNTZzdW1dID0gIjRhZWVjOTJlMTk5N2U4YTAxZWQ2N2RkMzY3N2YyNDNkZDhjNDM0
+MmY5NzJlODJlN2NkNTdkZmRhZDkyZWMyNTAiCiAKIGluaGVyaXQgdXBkYXRlLWFsdGVybmF0aXZl
+cyBiYXNoLWNvbXBsZXRpb24gcGtnY29uZmlnCiAKLS0gCjIuNDcuMQoK
 
---===============5833118546355733730==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/screen/screen: FILELIST: removed "/usr/bin/screen-5.0.3", added "/usr/bin/screen-5.0.4"
-
---===============5833118546355733730==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="screen-changelog.txt"
-
-Version 5.0.4 (22/12/26):
-
---===============5833118546355733730==
+--===============0915181716311194745==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/screen: PV changed from "5.0.3" to "5.0.4"
-packages/x86-64-v3-poky-linux/screen: SRC_URI changed from "https://ftpmirror.gnu.org//screen/screen-5.0.3.tar.gz file://screen.pam" to "https://ftpmirror.gnu.org//screen/screen-5.0.4.tar.gz file://screen.pam"
-packages/x86-64-v3-poky-linux/screen: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
-packages/x86-64-v3-poky-linux/screen/screen-dbg: PV changed from "5.0.3" to "5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen-dbg: FILELIST: removed "/usr/bin/.debug/screen-5.0.3", added "/usr/bin/.debug/screen-5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen-dbg: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
-packages/x86-64-v3-poky-linux/screen/screen-dbg: PKGSIZE changed from 1375192 to 1385640 (+1%)
-packages/x86-64-v3-poky-linux/screen/screen-dev: PV changed from "5.0.3" to "5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen-dev: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
-packages/x86-64-v3-poky-linux/screen/screen-doc: PV changed from "5.0.3" to "5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen-doc: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
-packages/x86-64-v3-poky-linux/screen/screen-doc: PKGSIZE changed from 166062 to 166836 (+0%)
-packages/x86-64-v3-poky-linux/screen/screen-locale: PV changed from "5.0.3" to "5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen-locale: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
-packages/x86-64-v3-poky-linux/screen/screen-src: PV changed from "5.0.3" to "5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen-src: FILELIST: removed "/usr/src/debug/screen/5.0.3/encoding.h /usr/src/debug/screen/5.0.3/winmsg.c /usr/src/debug/screen/5.0.3/viewport.c /usr/src/debug/screen/5.0.3/attacher.c /usr/src/debug/screen/5.0.3/viewport.h /usr/src/debug/screen/5.0.3/winmsg.h /usr/src/debug/screen/5.0.3/encoding.c /usr/src/debug/screen/5.0.3/attacher.h /usr/src/debug/screen/5.0.3/dumptermcap.h /usr/src/debug/screen/5.0.3/winmsgbuf.h /usr/src/debug/screen/5.0.3/list_generic.h /usr/src/debug/screen/5.0.3/canvas.c /usr/src/debug/screen/5.0.3/logfile.c /usr/src/debug/screen/5.0.3/list_display.c /usr/src/debug/screen/5.0.3/list_generic.c /usr/src/debug/screen/5.0.3/list_license.c /usr/src/debug/screen/5.0.3/winmsgbuf.c /usr/src/debug/screen/5.0.3/logfile.h /usr/src/debug/screen/5.0.3/canvas.h /usr/src/debug/screen/5.0.3/screen.h /usr/src/debug/screen/5.0.3/layout.c /usr/src/debug/screen/5.0.3/search.h /usr/src/debug/screen/5.0.3/layout.h /usr/src/debug/screen/5.0.3/sc
- reen.c /usr/src/debug/screen/5.0.3/search.c /usr/src/debug/screen/5.0.3/ansi.h /usr/src/debug/screen/5.0.3/pty.h /usr/src/debug/screen/5.0.3/tty.h /usr/src/debug/screen/5.0.3/winmsgcond.h /usr/src/debug/screen/5.0.3/winmsgcond.c /usr/src/debug/screen/5.0.3/pty.c /usr/src/debug/screen/5.0.3/tty.c /usr/src/debug/screen/5.0.3/term.c /usr/src/debug/screen/5.0.3/list_window.c /usr/src/debug/screen/5.0.3/utmp.c /usr/src/debug/screen/5.0.3/display.h /usr/src/debug/screen/5.0.3/image.h /usr/src/debug/screen/5.0.3/fileio.h /usr/src/debug/screen/5.0.3/sched.h /usr/src/debug/screen/5.0.3/window.h /usr/src/debug/screen/5.0.3/termcap.h /usr/src/debug/screen/5.0.3/kmapdef.h /usr/src/debug/screen/5.0.3/fileio.c /usr/src/debug/screen/5.0.3/display.c /usr/src/debug/screen/5.0.3/termcap.c /usr/src/debug/screen/5.0.3/window.c /usr/src/debug/screen/5.0.3/sched.c /usr/src/debug/screen/5.0.3/layer.c /usr/src/debug/screen/5.0.3/resize.c /usr/src/debug/screen/5.0.3/input.h /usr/src/debug/screen/5.0.3/backt
- ick.c /usr/src/debug/screen/5.0.3/kmapdef.c /usr/src/debug/screen/5.0.3/process.h /usr/src/debug/screen/5.0.3/resize.h /usr/src/debug/screen/5.0.3/socket.c /usr/src/debug/screen/5.0.3/layer.h /usr/src/debug/screen/5.0.3/socket.h /usr/src/debug/screen/5.0.3/telnet.c /usr/src/debug/screen/5.0.3/misc.h /usr/src/debug/screen/5.0.3/process.c /usr/src/debug/screen/5.0.3/term.h /usr/src/debug/screen/5.0.3/comm.h /usr/src/debug/screen/5.0.3/backtick.h /usr/src/debug/screen/5.0.3/acls.h /usr/src/debug/screen/5.0.3/help.h /usr/src/debug/screen/5.0.3/input.c /usr/src/debug/screen/5.0.3/acls.c /usr/src/debug/screen/5.0.3/ansi.c /usr/src/debug/screen/5.0.3/comm.c /usr/src/debug/screen/5.0.3/help.c /usr/src/debug/screen/5.0.3/mark.h /usr/src/debug/screen/5.0.3/mark.c /usr/src/debug/screen/5.0.3/misc.c", added "/usr/src/debug/screen/5.0.4/encoding.h /usr/src/debug/screen/5.0.4/winmsg.c /usr/src/debug/screen/5.0.4/viewport.c /usr/src/debug/screen/5.0.4/attacher.c /usr/src/debug/screen/5.0.4/viewpor
- t.h /usr/src/debug/screen/5.0.4/winmsg.h /usr/src/debug/screen/5.0.4/encoding.c /usr/src/debug/screen/5.0.4/attacher.h /usr/src/debug/screen/5.0.4/dumptermcap.h /usr/src/debug/screen/5.0.4/winmsgbuf.h /usr/src/debug/screen/5.0.4/list_generic.h /usr/src/debug/screen/5.0.4/nethack.c /usr/src/debug/screen/5.0.4/canvas.c /usr/src/debug/screen/5.0.4/logfile.c /usr/src/debug/screen/5.0.4/list_display.c /usr/src/debug/screen/5.0.4/list_generic.c /usr/src/debug/screen/5.0.4/list_license.c /usr/src/debug/screen/5.0.4/winmsgbuf.c /usr/src/debug/screen/5.0.4/logfile.h /usr/src/debug/screen/5.0.4/canvas.h /usr/src/debug/screen/5.0.4/screen.h /usr/src/debug/screen/5.0.4/layout.c /usr/src/debug/screen/5.0.4/search.h /usr/src/debug/screen/5.0.4/layout.h /usr/src/debug/screen/5.0.4/screen.c /usr/src/debug/screen/5.0.4/search.c /usr/src/debug/screen/5.0.4/pty.h /usr/src/debug/screen/5.0.4/tty.h /usr/src/debug/screen/5.0.4/winmsgcond.h /usr/src/debug/screen/5.0.4/winmsgcond.c /usr/src/debug/screen/5.
- 0.4/pty.c /usr/src/debug/screen/5.0.4/tty.c /usr/src/debug/screen/5.0.4/misc.c /usr/src/debug/screen/5.0.4/list_window.c /usr/src/debug/screen/5.0.4/term.c /usr/src/debug/screen/5.0.4/display.h /usr/src/debug/screen/5.0.4/image.h /usr/src/debug/screen/5.0.4/fileio.h /usr/src/debug/screen/5.0.4/sched.h /usr/src/debug/screen/5.0.4/window.h /usr/src/debug/screen/5.0.4/termcap.h /usr/src/debug/screen/5.0.4/kmapdef.h /usr/src/debug/screen/5.0.4/fileio.c /usr/src/debug/screen/5.0.4/mark.h /usr/src/debug/screen/5.0.4/display.c /usr/src/debug/screen/5.0.4/termcap.c /usr/src/debug/screen/5.0.4/window.c /usr/src/debug/screen/5.0.4/sched.c /usr/src/debug/screen/5.0.4/layer.c /usr/src/debug/screen/5.0.4/resize.c /usr/src/debug/screen/5.0.4/input.h /usr/src/debug/screen/5.0.4/backtick.c /usr/src/debug/screen/5.0.4/kmapdef.c /usr/src/debug/screen/5.0.4/process.h /usr/src/debug/screen/5.0.4/resize.h /usr/src/debug/screen/5.0.4/socket.c /usr/src/debug/screen/5.0.4/layer.h /usr/src/debug/screen/5.0.
- 4/socket.h /usr/src/debug/screen/5.0.4/telnet.c /usr/src/debug/screen/5.0.4/misc.h /usr/src/debug/screen/5.0.4/process.c /usr/src/debug/screen/5.0.4/term.h /usr/src/debug/screen/5.0.4/comm.h /usr/src/debug/screen/5.0.4/backtick.h /usr/src/debug/screen/5.0.4/utmp.c /usr/src/debug/screen/5.0.4/acls.h /usr/src/debug/screen/5.0.4/help.h /usr/src/debug/screen/5.0.4/input.c /usr/src/debug/screen/5.0.4/acls.c /usr/src/debug/screen/5.0.4/ansi.c /usr/src/debug/screen/5.0.4/comm.c /usr/src/debug/screen/5.0.4/nethack.h /usr/src/debug/screen/5.0.4/help.c /usr/src/debug/screen/5.0.4/mark.c /usr/src/debug/screen/5.0.4/ansi.h"
-packages/x86-64-v3-poky-linux/screen/screen-src: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
-packages/x86-64-v3-poky-linux/screen/screen-src: PKGSIZE changed from 959727 to 974036 (+1%)
-packages/x86-64-v3-poky-linux/screen/screen-staticdev: PV changed from "5.0.3" to "5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen-staticdev: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
-packages/x86-64-v3-poky-linux/screen/screen: PV changed from "5.0.3" to "5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen: FILELIST: removed "/usr/bin/screen-5.0.3", added "/usr/bin/screen-5.0.4"
-packages/x86-64-v3-poky-linux/screen/screen: PKGV changed from 5.0.3 [default] to 5.0.4 [default]
-packages/x86-64-v3-poky-linux/screen/screen: PKGSIZE changed from 761189 to 777637 (+2%)
+packages/x86-64-v3-poky-linux/iproute2/iproute2-bash-completion: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-bash-completion: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-bridge: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-bridge: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dbg: PKGSIZE changed from 9733744 to 9776000 (+0%)
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dbg: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dbg: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dcb: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dcb: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dev: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dev: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-devlink: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-devlink: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-doc: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-doc: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dpll: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-dpll: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-genl: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-genl: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-ifstat: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-ifstat: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-ip: PKGSIZE changed from 776355 to 780451 (+1%)
+packages/x86-64-v3-poky-linux/iproute2/iproute2-ip: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-ip: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-lnstat: PKGSIZE changed from 113300 to 117396 (+4%)
+packages/x86-64-v3-poky-linux/iproute2/iproute2-lnstat: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-lnstat: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-locale: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-locale: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-nstat: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-nstat: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-rdma: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-rdma: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-routel: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-routel: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-rtacct: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-rtacct: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-src: PKGSIZE changed from 3828353 to 3836588 (+0%)
+packages/x86-64-v3-poky-linux/iproute2/iproute2-src: FILELIST: directory renamed /usr/src/debug/iproute2/7.3.0/ip -> /usr/src/debug/iproute2/7.4.0/ip, directory renamed /usr/src/debug/iproute2/7.3.0/genl -> /usr/src/debug/iproute2/7.4.0/genl, directory renamed /usr/src/debug/iproute2/7.3.0/include/uapi/linux/netfilter -> /usr/src/debug/iproute2/7.4.0/include/uapi/linux/netfilter, directory renamed /usr/src/debug/iproute2/7.3.0/include/uapi/linux/hdlc -> /usr/src/debug/iproute2/7.4.0/include/uapi/linux/hdlc, directory renamed /usr/src/debug/iproute2/7.3.0/include -> /usr/src/debug/iproute2/7.4.0/include, directory renamed /usr/src/debug/iproute2/7.3.0/include/uapi/linux/can -> /usr/src/debug/iproute2/7.4.0/include/uapi/linux/can, directory renamed /usr/src/debug/iproute2/7.3.0/tc -> /usr/src/debug/iproute2/7.4.0/tc, directory renamed /usr/src/debug/iproute2/7.3.0/misc -> /usr/src/debug/iproute2/7.4.0/misc, directory renamed /usr/src/debug/iproute2/7.3.0/include/uapi/asm-generic -> /us
+ r/src/debug/iproute2/7.4.0/include/uapi/asm-generic, directory renamed /usr/src/debug/iproute2/7.3.0/include/uapi/linux/netfilter/ipset -> /usr/src/debug/iproute2/7.4.0/include/uapi/linux/netfilter/ipset, directory renamed /usr/src/debug/iproute2/7.3.0/devlink -> /usr/src/debug/iproute2/7.4.0/devlink, directory renamed /usr/src/debug/iproute2/7.3.0/include/uapi/linux/tc_act -> /usr/src/debug/iproute2/7.4.0/include/uapi/linux/tc_act, directory renamed /usr/src/debug/iproute2/7.3.0/bridge -> /usr/src/debug/iproute2/7.4.0/bridge, directory renamed /usr/src/debug/iproute2/7.3.0/include/uapi/linux/tc_ematch -> /usr/src/debug/iproute2/7.4.0/include/uapi/linux/tc_ematch, directory renamed /usr/src/debug/iproute2/7.3.0/lib -> /usr/src/debug/iproute2/7.4.0/lib, directory renamed /usr/src/debug/iproute2/7.3.0/tipc -> /usr/src/debug/iproute2/7.4.0/tipc, removed "/usr/src/debug/iproute2/7.3.0/include/uapi/linux/xdp_diag.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/mpls_iptunnel.h /usr/src
+ /debug/iproute2/7.3.0/include/uapi/linux/fou.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/ioam6.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/rtnetlink.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/genetlink.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/mpls.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/veth.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/if_addrlabel.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/netconf.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/netlink.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/if_addr.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/if_link.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/if_vlan.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/devlink.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/if_tunnel.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/if_macsec.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/ife.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/dpll.h /usr/src
+ /debug/iproute2/7.3.0/include/uapi/linux/inet_diag.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/ioam6_genl.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/ip6_tunnel.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/seg6_local.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/snmp.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/sock_diag.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/tcp_metrics.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/unix_diag.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/tipc.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/vm_sockets_diag.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/packet_diag.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/btf.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/rpl.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/mptcp.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/pkt_sched.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/ila.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux
+ /types.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/ip.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/netlink_diag.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/ioam6_iptunnel.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/neighbour.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/tcp.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/tipc_sockets_diag.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/can.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/nexthop.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/if.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/seg6.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/sysinfo.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/tipc_netlink.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/fib_rules.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/wwan.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/netfilter.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/xfrm.h /usr/src/debug/iproute2/7.3.0/include/
+ uapi/linux/if_bonding.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/batman_adv.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/if_bridge.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/filter.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/socket.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/amt.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/bpf.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/seg6_hmac.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/tls.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/mptcp_pm.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/net_namespace.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/gen_stats.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/l2tp.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/lwtunnel.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/sctp.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/seg6_genl.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/pkt_cls.h /usr/src/debug/iproute2/7.3.0/
+ include/uapi/linux/seg6_iptunnel.h /usr/src/debug/iproute2/7.3.0/include/uapi/linux/rpl_iptunnel.h", added "/usr/src/debug/iproute2/7.4.0/include/uapi/linux/xdp_diag.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/mpls_iptunnel.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/fou.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/ioam6.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/rtnetlink.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/genetlink.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/mpls.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/veth.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if_addrlabel.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/netconf.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/netlink.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if_addr.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if_link.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if_vlan.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/devlink.h 
+ /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if_tunnel.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if_macsec.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/ife.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/dpll.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/inet_diag.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/ioam6_genl.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/ip6_tunnel.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/seg6_local.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/snmp.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/sock_diag.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/tcp_metrics.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/unix_diag.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/tipc.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/vm_sockets_diag.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/packet_diag.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/btf.h /usr/src/debug/iproute2/7.4.0/inclu
+ de/uapi/linux/rpl.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/mptcp.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/pkt_sched.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/ila.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/types.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/ip.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/netlink_diag.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/ioam6_iptunnel.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/neighbour.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/tcp.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/tipc_sockets_diag.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/can.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/nexthop.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/seg6.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/tipc_netlink.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/fib_rules.h /usr/src/debug/iproute2/7.4.0
+ /include/uapi/linux/wwan.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/netfilter.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/xfrm.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if_bonding.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/batman_adv.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/if_bridge.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/filter.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/socket.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/amt.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/bpf.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/seg6_hmac.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/tls.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/mptcp_pm.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/net_namespace.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/gen_stats.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/l2tp.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/lwtunnel.h /usr/src/debug/iproute2/
+ 7.4.0/include/uapi/linux/sctp.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/seg6_genl.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/pkt_cls.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/seg6_iptunnel.h /usr/src/debug/iproute2/7.4.0/include/uapi/linux/rpl_iptunnel.h"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-src: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-src: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-ss: PKGSIZE changed from 211696 to 207600 (-2%)
+packages/x86-64-v3-poky-linux/iproute2/iproute2-ss: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-ss: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-staticdev: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-staticdev: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-tc: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-tc: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2-tipc: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2-tipc: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2/iproute2: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2/iproute2: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
+packages/x86-64-v3-poky-linux/iproute2: SRC_URI changed from "https://cdn.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.3.0.tar.xz" to "https://cdn.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.4.0.tar.xz"
+packages/x86-64-v3-poky-linux/iproute2: PV changed from "7.3.0" to "7.4.0"
+packages/x86-64-v3-poky-linux/iproute2: PKGV changed from 7.3.0 [default] to 7.4.0 [default]
 
---===============5833118546355733730==--
+--===============0915181716311194745==--
