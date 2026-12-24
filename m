@@ -1,104 +1,88 @@
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.16830.1798147832912079024
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17660.1798151213681703754
  for <openembedded-core@lists.openembedded.org>;
- Thu, 24 Dec 2026 13:30:33 -0800
+ Thu, 24 Dec 2026 14:26:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=none (message not signed); spf=pass (domain: gmail.com, ip: 209.85.128.50, mailfrom: thomas.roos.1983@gmail.com)
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso20530805e9.2
-        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 13:30:32 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=oi6Fniqo;
+ spf=pass (domain: gmail.com, ip: 209.85.208.46, mailfrom: t.f.g.geelen@gmail.com)
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so4087683a12.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 14:26:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798151212; x=1798756012; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TDA2HaqN11whbaEpWosicB71AHWyDyT6UhTCJqk1/PQ=;
+        b=oi6FniqosK8xAvJcGpt0y6w5DB6/uRcDw1gLLzIcBzHBRL+gm1rzTeuwTq+i+3vyP0
+         lTUtuH8QWE+w4ydL3IuUYuMeuRbGXL3Cvl0qA6QtB2CCg7EuH+l0J8cmYcnIevr+iHUb
+         RoWekCEO5n9RuS4T71PpgiLo7iBR4+MWFzt9R794jBDnUmiW/5N+PQELGlzJLIySonoi
+         WuHJI2/1cvGJo4vByAec4+iNdNAQ5fKx7adqNrzRy8rBTmEbj4hgT43w4ro9tcJTQDQS
+         UqtxdLoowz7NIZddmDc2S2VRVYadZxbwiIw+rVz75J7aYM8A50RMycW/3JSg89oLHo43
+         ZJIQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798147831; x=1798752631;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JpjghtRyq0+OF84T3Oc0erVdSkWjsiPuo1wGz6etJH4=;
-        b=oIOy0hjgeLrABJY3ANiNhctPt17LKkAQz9hsvUf36CR2LsbkNm3M4ii0O02N1QcyEo
-         29l3xmRdIYjdeFmCE1wwYH4kd36bcYqzht8xhMfsEf1KeXl0AvUp7dIaEMH/R0hBbcJ6
-         2IkYcGAC28R6QX9Gwt6upZye8q8X2ZzgGWtoDVJhNHZpFudnJ1YRnB9y+XsD1JE/yzXV
-         Oezlt2xc6ykqwVvBwpwIiQvIOOeqFDVrIoZnK3kkKDptaPyI0P9k7DSSgoI1fDITOWr4
-         rUpFVsmyfV28XBurl1ePlU0TGlkJpAAZNVmV0XQaq58PVpUse6C6GkwEq6RF3kCFJvQo
-         t/DA==
-X-Gm-Message-State: AB4q+uEjB6aA/+ElXEKpe0kIwfB/e7OF3iFvuPJpiG2I6HGL3mnhStU/
-	prM+FDvP6ekdv9DlKLUOIgb9SZoWud9s7h7pRZOVEJxLCl7ytPBqpW6T
-X-Gm-Gg: AZFdTZc1bMX3X09fqOSI5ju6+zQYRk06zZewlSh+kF9Mm6ugy1GN7vdeoMah/dEJeaf
-	YZeli63OabM4giUVQ+3W9PwONS9ttZFe7W4fcd2k8C+8cQjJPPS2YX2JkzF+jzy8NhVFNwwLUUZ
-	BOOIjZAJ8MRGmTyTIz1/6lSLBLPWUF5Zr71l7iVLvRRaPlh+u1KYGzRzRQdjWdQxkf7ynxkNqnS
-	tf2LbvqoOwyw5/qlpeLKsHWhrENX1WXTD0pmYAd+n538cnVFB1XGHZXl4vUbRw9toD1SRm4nMsV
-	dr7dMTmYw4e+VRGEDAJDGr/trlurDdeV6XOHSW1NFpeWES9zxSDEnxfpeOrmGhe4yANJXUzWItP
-	5RGB3mY6g1r9/ifXY/JslGxN2MlqnCmRoXFSoi1iX805cgmgDYWgw+tcVbj9w0tp5OL+AYh6pwZ
-	1Acmik2tNEwc5zQlN30MQ23KAFZg90UXpeuunQy/RpcF9BuLrQNGK7x0DTSpPjxF0A+UMPQpPoV
-	2+ewLqg13+0fhCHD3r8eBjkHNJSa3P/kT9pTGwRedwM+ys28UT4/X3a0fVC0KuJJzTVyne8Qqcy
-	rFGQUwWYuy0V1yl+MpT1kn1qYtskhRgsgSshP7ru1wg0IDGroh6tlqxMoi9DjcVvWr3TgamiatJ
-	SV9IOeSvl3kt2TygxkSefwgNPr9RsiJbfeABiI1jdzGaxYlm/idMCc02YjN3xfbAOLRVapDXtwI
-	GZKO75BYP1cLa6NkXeNul8BjPs809JyXGEJw==
-X-Received: by 2002:a05:600c:4e45:b0:4bd:c9a2:a608 with SMTP id 5b1f17b1804b1-4bdcf8e4b2dmr173039795e9.32.1798147831370;
-        Thu, 24 Dec 2026 13:30:31 -0800 (PST)
-Return-Path: <thomas.roos.1983@gmail.com>
-Received: from [192.168.0.22] ([2a02:810d:ae08:d00:49ed:8b87:61b7:5501])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm399904655e9.15.2026.12.24.13.30.30
+        d=1e100.net; s=20260707; t=1798151212; x=1798756012;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TDA2HaqN11whbaEpWosicB71AHWyDyT6UhTCJqk1/PQ=;
+        b=v/tMXqlyOHR+eBJC1mHSaeTkjfKKbtSORfvMBuWOF4hIaUUgeAZ1+0NksUsw/KeTlQ
+         ckN71v5HtpKEvOz9Wvf7LTkO8AbD87WBWSHDDtnp6lM9PqJBB92l6PYueU9V7+uerdcu
+         nBpcQM8qSKmpC/OmpCjhEr3JvEW4YUpapuxcKkeYPXFJDcr4OMIifNF3vQp0aqSVtCQN
+         wWtA5QGGhuZVfyomIL4vf4Nk4/fnxtHH4VjAnCjmeAC9ry3poE88kmI7jYWiqhaiOyGm
+         sPve5qgDYbeGkdwLi9QZi1Mmfd+yl6fsrlBXr5C4U6GwjD5GcqsdfTSv0vLRb9/FVTsc
+         rVcw==
+X-Gm-Message-State: AB4q+uEiOvX8RuzXDqeoTiriTsx6QSgrIsaWYghziup3jBvxRG8+Wygy
+	zwTv9cE+ty01qBzGK8+iQ8gOjCr7Swv6e3S17JUJSA8n7wiMX7QsGJDkLNCdqw==
+X-Gm-Gg: AZFdTZcn4na4Kwx7Uy2yL9BuBsVEj4Vae/JL9qY9q6b5ndg70uldLOZ+sVOMgXYeYrN
+	U3zh5M2X/fGL/mjGcaxadp5lQYrby7H5IHlL7Cv/twImIQCiV3BSs5V7yp7AtDsBzsN/mbptvjI
+	JRVyf9fWkhg00h5au+JR/BHE1BuMMWnwEfvKZtzPNA/B10Wk/GRLsqPDHfh59kFh5vZIFt7fY7J
+	08RRNRyPtztuwzLGeJvPKWorqQbu1I8HhfGGlzGRk9MbnwYxnjBDlIhMNXZWRJT7eT76WjNsTqA
+	L40opTQ8mIlIfup2VA7MbZGPoF7wFOQpfzMmTgnWacmNMVMqOpspj5DSAific30XwuBAyjdxJLp
+	jPS6MiE7TklExOxpxrp3M/eGTeWWCAZjwiAfK6z030HyJDOd8g7Jv1VuNzEciCh8Z6OglM+54tq
+	F0YGFbTfr/4eQ+PTGG3cklqm6sD6TK6TozItvrNxauPvI3oTeO8BHY3wF36q9Pbab3Gc4nm4fTe
+	azonpCJb0esHYIslSEo3g0DLXXHsdy8pRB+49s65+gdANty2p/TwJ6hX9cBpYDPtydBTqd1ozZL
+	wx7Uu86VhqbRkTBmKyueDxSTzXKrmvM7uvCiNz9DNNEKbcS0A3bOUy2xM+yWCyve1EuAEcMBuxl
+	XlAFiF+YWLug7zMS36rmuVJ1sZCc5KPfHQvtxv09ADtniwgmz
+X-Received: by 2002:a05:6402:46c9:b0:6c3:614c:fa8e with SMTP id 4fb4d7f45d1cf-6d26460f688mr5569932a12.7.1798151211910;
+        Thu, 24 Dec 2026 14:26:51 -0800 (PST)
+Return-Path: <t.f.g.geelen@gmail.com>
+Received: from control-center (21-174-98-95.ftth.glasoperator.nl. [95.98.174.21])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm3908860a12.16.2026.12.24.14.26.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 13:30:31 -0800 (PST)
-From: Thomas Roos <thomas@roosesweb.de>
-Date: Thu, 24 Dec 2026 22:30:30 +0100
-Subject: [PATCH 2/2] volatile-binds: order systemd-tpm2-setup after
- /var/lib
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-volatile-binds-order-v1-2-51e63c4a97c0@roosesweb.de>
-References: <20261224-volatile-binds-order-v1-0-51e63c4a97c0@roosesweb.de>
-In-Reply-To: <20261224-volatile-binds-order-v1-0-51e63c4a97c0@roosesweb.de>
+        Thu, 24 Dec 2026 14:26:51 -0800 (PST)
+From: Tom Geelen <t.f.g.geelen@gmail.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Thomas Roos <thomas@roosesweb.de>, 
- "Claude Opus 5.6" <noreply@anthropic.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798147829; l=1837;
- i=thomas@roosesweb.de; s=20261222; h=from:subject:message-id;
- bh=E5GMU4lSjM7TW3gZ4EX+HSdZnvFDsbhz5ru32cCCcy4=;
- b=6/Mh6zuCTgWd1xEd8hqXluNCbFCQjx+99dkW0AFy2Ckzm0P0lL7KPYPPwUk2nv2KkRivLtwUu
- C9pK9WBlWQ1BsHrlkIqshNA59ywRbdPJY44+cg+ciEVvxvQF/KYhI/b
-X-Developer-Key: i=thomas@roosesweb.de; a=ed25519;
- pk=GZwKL/Qvq2KBmk/P/CZ47Z5bSM9Exb7p633PoRhVb8E=
+Cc: Tom Geelen <t.f.g.geelen@gmail.com>
+Subject: [PATCH V2] recipetool: add python3-hatchling-native to known packages
+Date: Thu, 24 Dec 2026 23:26:04 +0100
+Message-ID: <20261224222603.3010812-2-t.f.g.geelen@gmail.com>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 21:30:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253660
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 22:26:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253661
+Content-Type: text/plain; charset="utf-8"
 
-systemd-tpm2-setup.service writes the public key of the storage root key
-to /var/lib/systemd. With a read-only rootfs it starts before the
-volatile /var/lib is mounted and fails, as it cannot write there.
+python3-hatchling-native is already included via the python_hatchling.bbclass so it is not necessary to add it to every individual recipe as well created via devtool.
 
-It is installed if systemd is built with the PACKAGECONFIG tpm2, and
-runs if the system was started from a measured unified kernel image. In
-other images the additional entry has no effect.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Signed-off-by: Thomas Roos <thomas@roosesweb.de>
+Signed-off-by: Tom Geelen <t.f.g.geelen@gmail.com>
 ---
- meta/recipes-core/volatile-binds/volatile-binds.bb | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ scripts/lib/recipetool/create_buildsys_python.py | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/meta/recipes-core/volatile-binds/volatile-binds.bb b/meta/recipes-core/volatile-binds/volatile-binds.bb
-index 212496e014..cb70db4f17 100644
---- a/meta/recipes-core/volatile-binds/volatile-binds.bb
-+++ b/meta/recipes-core/volatile-binds/volatile-binds.bb
-@@ -57,11 +57,11 @@ ${@d.getVar('VOLATILE_BINDS').replace("\\n", "\n")}
- END
+diff --git a/scripts/lib/recipetool/create_buildsys_python.py b/scripts/lib/recipetool/create_buildsys_python.py
+index 0fc9b2b58c..54f5ecbe6d 100644
+--- a/scripts/lib/recipetool/create_buildsys_python.py
++++ b/scripts/lib/recipetool/create_buildsys_python.py
+@@ -829,6 +829,8 @@ class PythonPyprojectTomlRecipeHandler(PythonRecipeHandler):
+         "python3-flit-core-native",
+         # already provided by python_mesonpy
+         "python3-meson-python-native",
++        # already provided by python_hatchling
++        "python3-hatchling-native"
+     ]
  
-     if [ -e "$var_lib_servicefile" ]; then
--        # The random seed, the timesyncd clock file and the state of networkd
--        # are stored under /var/lib, so ensure that those services run after
--        # the volatile /var/lib is mounted.
-+        # The random seed, the timesyncd clock file, the state of networkd and
-+        # the public key of the TPM are stored under /var/lib, so ensure that
-+        # those services run after the volatile /var/lib is mounted.
-         for service in systemd-networkd-persistent-storage systemd-random-seed \
--                systemd-timesyncd; do
-+                systemd-timesyncd systemd-tpm2-setup; do
-             sed -i -e "/^Before=/s/\$/ $service.service/" \
-                    -e "/^WantedBy=/s/\$/ $service.service/" \
-                    "$var_lib_servicefile"
-
+     # add here a list of known and often used packages and the corresponding bitbake package
 -- 
-2.56.1
+2.53.0
 
