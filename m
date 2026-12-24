@@ -1,121 +1,143 @@
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5317.1798100793928273288
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6081.1798104776154039166
  for <openembedded-core@lists.openembedded.org>;
- Thu, 24 Dec 2026 00:26:34 -0800
+ Thu, 24 Dec 2026 01:32:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=oNAJ59ky;
- spf=pass (domain: gmail.com, ip: 209.85.208.175, mailfrom: oo.hehir@gmail.com)
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c4c09c0cf6so5223141fa.3
-        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 00:26:33 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=k++TqBqk;
+ spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efb90d8790so1725928f8f.0
+        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 01:32:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798100792; x=1798705592; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uCJqauR2xmMpyhfVlNJW++5hXc/QaQnblIAe/PRhq3o=;
-        b=oNAJ59kyw3itUZQIYvAmANFRSkfZJM8CVdIAY6+rHRrUsPcPY1OxL4jKhu8rx/StLy
-         pGKJPmZsruuyFt7G/wvTQDg++DucMle9Ttth2MF8JomCO/k+tA50vrF1sAQabRuBiy/V
-         7I/AC+LrqGDlbHWjZMcPCKvVNl/JBalFdkrr53gqmxWGlLgtRHgg55goXuXMfeww5Npa
-         AbCy/oOvhYWdswp4deRvPO7qpzForQ1mqPnQPfV8cwWqxTk+tUTQ6ki9l2NK6Q52LBiL
-         0IBnirN1WtPAM2AFZzteyImLn3hXPLCXQs60BELj+SRTQZ7f6ijerMQKBBxED802velc
-         JTRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798100792; x=1798705592;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=smile.fr; s=google2; t=1798104774; x=1798709574; darn=lists.openembedded.org;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uCJqauR2xmMpyhfVlNJW++5hXc/QaQnblIAe/PRhq3o=;
-        b=Qq03KaAsx2J3yD8EdkIQ4IZ79nhNHkKthEPrcemB8wPbrYMnJcdjOnJJ9ZNMefCXpQ
-         u7/D1o5t+eToOi7CbsRsmLkR9gH7FmjnVdw6z06BF7FeWz8WsKt37SaYg+Xmub8Pj5Zo
-         WgQe8E1ZJTOlUMJyv5akDmJPcrCgAtlQZZY1wh+Nyd4Ykxxff4qB5ufBoj3fIrGVuTz/
-         OD9MbSYZB3nd5BgGpaV4lXiM50MVRFc8qFEPP+dr3QI467kRc5MklKQuJGR+WwF9Y8Ul
-         bL70uuXOZO7gWkmvl1/Ig6tQa8DVZUMwZZ+4JQ+AauiMrYYQrP4HlVSKggZbliKaQGsj
-         YGag==
-X-Gm-Message-State: AB4q+uH9Jq2gck6+jAip7YBSkaGwOyRrns5uoQYndBn40prbVeyN7PPK
-	tO7I96rqem+gTp9LpPd6qwE58d3hmc7rr1r4NPQEnEyA+XnQbKpRv+Qv7zz/hw==
-X-Gm-Gg: AZFdTZcdihgXBM2d/DlJoqJGTNe8zxuQPsKyBeR/uByEgA2qZKQzMzrm0ErGBPOfrHC
-	+F2ihAl6MIRazmvNXayLmWJmh3Jo4vhM2gC9n7IzIA5/Jk1ygpqG8xAAeGw0sQOCTgSwwhbyuVt
-	tjM1b43Y06Jpbcza238zH4DD5aKj0qrI2ISOuh9cJVCWEs+6UurvcemJgttZ37L90JnO99pLwr1
-	hx+a+4NvcleHkpcw/8GqA/X0QUb047m9EpNkJc62t3h3n/3K865J7/O3ewJxlabtmlOp5rXhT2s
-	Qc4+YdMCuTaXQmgVdGL1756aOzbFWdZpMp+GwmFiRnXLlJe9VT2/dJCQ03pfoQ/d7AZuRiS84wr
-	cyy1L7bapz4yrOajmf6vKDhUrpaRcwiub/ZUwdXnhbbXKBJJSfaOi3jjxoTOyMOP/gf00iD7mfb
-	nWrw80O0/xkKjibV2yfuDm5d3pizHS9vkRIPP0i2ZD8zMrfr7s6EIjzQmUV6aHzyw6XoQPUnlCZ
-	J74PxLmAGK7nMAXnBVOpVIrn+pjgaT9GS6YNBWd2hj1ouAfhPNI8mvuyAgLBRzHWLrEchAdK/AL
-	YYEgydqd3NMJPO01aRRgX/zZhI7aXb+2PjtgRyHlz+OBl/tRM3tVCZw=
-X-Received: by 2002:a05:6000:4387:b0:4ef:f1e5:f376 with SMTP id ffacd0b85a97d-4f00dc0457fmr13074757f8f.39.1798100474163;
-        Thu, 24 Dec 2026 00:21:14 -0800 (PST)
-Return-Path: <oo.hehir@gmail.com>
-Received: from hp-z640.fritz.box ([109.76.28.166])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm38473309f8f.53.2026.12.24.00.21.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:21:13 -0800 (PST)
-From: Owen O'Hehir <oo.hehir@gmail.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Owen O'Hehir <oo.hehir@gmail.com>
-Subject: [OE-core][PATCH] vulkan-wsi-layer: upgrade to latest revision
-Date: Thu, 24 Dec 2026 08:21:12 +0000
-Message-ID: <20261224082112.3002744-1-oo.hehir@gmail.com>
-X-Mailer: git-send-email 2.43.0
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+        bh=NEEISXDdKMCOR3nNxRLUyYTvYFIJrUrIIiFEUhWirsQ=;
+        b=k++TqBqk7kXRKuV1Vu+pFBk8+Uac/3u8d0d7tswBDvqHVUuO9jIKBoFqIsChC66iP4
+         eZQbGipnWMFayWBuuJOW0jji5e0ga3pnLGQhme9XuqD0yiTfYfdv9W1Th81ndBc0iMRD
+         XJj5yVnqHV6/322C+UUiZIyCnElRTlqZ2g9bxQ3nhu6ikdlWr7fRGJaNozZ/PnNQ6Mug
+         tESpAOJkWXGlCf16PjfFgHBxFJzm37axwj/alDL+aoFKpRIyQSU8NmJkcX+bNFl1iMST
+         xlviM7JoUGixm9yqRRT3ech1gr/t4gh2e4o6azHcQ8GLzGg6ZMLY+m2GgGjFDLFHabma
+         uPxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798104774; x=1798709574;
+        h=in-reply-to:references:to:from:subject:message-id:date:content-type
+         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NEEISXDdKMCOR3nNxRLUyYTvYFIJrUrIIiFEUhWirsQ=;
+        b=zzalah9SJXdWKxerDo8abbQ+a0xIbRtUMwx8UnTCTF9LyCbRtbZHpCHVQQL2sHtOZz
+         vdtm+m2pkE3t624kG/ZHJ7mREW/JNQ9NEyqjH4+lnWVBi+78O5MTLOfL3dPgIe+39KBD
+         GN+PCPAQtqSj5Dl++l4ka5tyeiJFW8P3SuBgy6wFdLXFue1bY07Xc8Z5oT/5jIb0ko7F
+         i5HFX8WIo9CLHcpG0E2WebU6S/aRE1BSDCkfNsDXt6uFi1CmVVKk5FLvy+b5XbVzYIHd
+         kU6j1RcfwPb/l2AYLreH3y3i6E8UAxXzvLILcmojSqhd6XB4U6Y8wK5CwRQ9RG99OGhE
+         TNdw==
+X-Forwarded-Encrypted: i=1; AL+hErFTAgk7945RdQyi57AM5kPBVIg9gVHrp0AGlboRFcOl+SOUd287PosTkpP8R3/GU+YZVSlGPcz5wdT6QQ4TH+2UGg==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uFjV/yjaRBPUPJtAu9UywEr4KJAGPgVNsLerFMnEo6gJB25HvlB
+	X7+lDIKteCfQU2qoppW5A9+PPcWgZDkShfU5HUigDr9yBPnpAsxAeRPc5+FCXZVieHg=
+X-Gm-Gg: AZFdTZc4FowhX0z/GCllDEJmQ7SxC0PEYG3gP51HUJAsJDncCm0/cnKtm0Oh4HmbVaX
+	TFvNQEWY3A6TTaTwYr5misSmb6p1EzHhKZWn45MLFnjz33eCag3nbC7UMQEwQcmCjXpYQAfkXYa
+	n2I9sBntoAoxXqiT05h5uFsTJMUqb3kXKrtBX9R3WQRnB4o65J9BJ3DZkRPonOPU+iozimvUV8R
+	eFslIGkKakmoVyQLeceR/LWOJhWWLgmWAkkMRthSVJIeka3rCBzugsxZgIENBDP05y0NH7yN/qb
+	NGh5bhzL7kV/Uf+lK1Prl66gm/LJlB8h2jmQi6hipHusTODO3UT9zaX9LWdUf97argvUK1/zHRS
+	hCoiNKNZ9QKrPwv3d2R8kqC2ajIJF4ZeCACh5CYpSy/4+cfPk35bnCDYXcFcy31XeYaK7qOWr+R
+	qQxQh+QDM2nx55siVo5XvHanA6QKXPCqNc3R2NnOGDJuKotCdR5fQLVEoC5twQzVG5gJpauaYoU
+	Wi/7y3icYYZaPMZCPxyvktk+NDnOotz2Nu0RHGNNil0u3+3JZFSv4tkcxeeJlPG2W9PF/zsFSmt
+	SjR5imdqpf9rmKMax++FaSwiaCNg4uMYoXHtP4soYO4EsvG77duNUE0AyDtgLmW3Ix5WOm9Vj/W
+	INhoKqsX+Q+hvMoyhAqBD4z+2UdUkZ1A1+Rl3PA==
+X-Received: by 2002:a5d:5d09:0:b0:4f1:4e7d:410f with SMTP id ffacd0b85a97d-4f14e7d424dmr4283937f8f.46.1798104774617;
+        Thu, 24 Dec 2026 01:32:54 -0800 (PST)
+Return-Path: <yoann.congal@smile.fr>
+Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm20375929f8f.26.2026.12.24.01.32.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 01:32:54 -0800 (PST)
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 24 Dec 2026 10:32:53 +0100
+Message-Id: <DNSUY1K38PXN.1OA16PSID2706@smile.fr>
+Subject: Re: [OE-core] [PATCH] sbom-cve-check: adding a _MIRROR variable
+From: "Yoann Congal" <yoann.congal@smile.fr>
+To: <jan.vermaete@gmail.com>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.20.0
+References: <20261224074842.5374-1-jan.vermaete@gmail.com>
+In-Reply-To: <20261224074842.5374-1-jan.vermaete@gmail.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 08:34:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253643
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 09:32:56 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253644
 
-The only source change initializes local_strides in wsialloc, which
-silences a -Wmaybe-uninitialized warning. The other upstream change is to
-its CI image.
+On Thu Dec 24, 2026 at 8:48 AM CET, Jan Vermaete via openembedded-core wrot=
+e:
+> Introduce CVEPROJECT_MIRROR and FKIECAD_MIRROR variables to allow fetchin=
+g
+> from alternative sources, sush as company-maintained forks.
+>
+> Signed-off-by: Jan Vermaete <jan.vermaete@gmail.com>
+> ---
+>  meta/conf/bitbake.conf                                          | 2 ++
+>  .../sbom-cve-check-update-cvelist-native_2026-12-04.bb          | 2 +-
+>  .../sbom-cve-check-update-nvd-native_2026.12.04-010015.bb       | 2 +-
+>  3 files changed, 4 insertions(+), 2 deletions(-)
+>
+> diff --git a/meta/conf/bitbake.conf b/meta/conf/bitbake.conf
+> index c46e97247c..76f0925afb 100644
+> --- a/meta/conf/bitbake.conf
+> +++ b/meta/conf/bitbake.conf
+> @@ -686,7 +686,9 @@ BBLAYERS_FETCH_DIR ??=3D "${COREBASE}"
+> =20
+>  APACHE_MIRROR =3D "https://archive.apache.org/dist"
+>  CPAN_MIRROR =3D "https://cpan.metacpan.org"
+> +CVEPROJECT_MIRROR =3D "git://github.com/CVEProject"
+>  DEBIAN_MIRROR =3D "http://deb.debian.org/debian/pool"
+> +FKIECAD_MIRROR =3D "git://github.com/fkie-cad"
+>  GENTOO_MIRROR =3D "http://distfiles.gentoo.org/distfiles"
+>  GNOME_GIT =3D "git://gitlab.gnome.org/GNOME"
+>  GNOME_MIRROR =3D "https://download.gnome.org/sources/"
+> diff --git a/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-c=
+velist-native_2026-12-04.bb b/meta/recipes-devtools/sbom-cve-check/sbom-cve=
+-check-update-cvelist-native_2026-12-04.bb
+> index bd779f2c11..0f67a4a0fa 100644
+> --- a/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-cvelist-=
+native_2026-12-04.bb
+> +++ b/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-cvelist-=
+native_2026-12-04.bb
+> @@ -3,7 +3,7 @@ LICENSE =3D "MIT"
+>  LIC_FILES_CHKSUM =3D "file://${COMMON_LICENSE_DIR}/MIT;md5=3D0835ade698e=
+0bcf8506ecda2f7b4f302"
+> =20
+>  HOMEPAGE =3D "https://github.com/CVEProject/cvelistV5"
 
-Refresh 0001-Do-not-build-with-Werror.patch, with no change to the code it
-patches.
+Hello,
+> -SRC_URI =3D "git://github.com/CVEProject/cvelistV5.git;branch=3Dmain;pro=
+tocol=3Dhttps;destsuffix=3D;tag=3D${PV}_baseline"
+> +SRC_URI =3D "${CVEPROJCT_MIRROR}/cvelistV5.git;branch=3Dmain;protocol=3D=
+https;destsuffix=3D;tag=3D${PV}_baseline"
+                      ^ Typo here
 
-Signed-off-by: Owen O'Hehir <oo.hehir@gmail.com>
----
-Tested: built for qemuriscv64, qemux86-64, qemuarm & qemux86 (glibc),
-qemux86-64 (musl), & lib32 multilib on qemux86-64. Run on qemux86-64
-with Mesa's lavapipe driver: headless presentation works & the validation
-layer reports no errors.
-
-vulkaninfo fails on lavapipe with the layer installed, as the layer's
-Wayland backend requires VK_KHR_calibrated_timestamps. The current SRCREV
-has the same requirement. I have submitted a fix upstream [1].
-
-[1] https://gitlab.freedesktop.org/mesa/vulkan-wsi-layer/-/merge_requests/269
-
- .../vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch     | 5 +----
- meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb         | 2 +-
- 2 files changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/meta/recipes-graphics/vulkan/vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch b/meta/recipes-graphics/vulkan/vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch
-index 2b567c3602..b370e1e1f5 100644
---- a/meta/recipes-graphics/vulkan/vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch
-+++ b/meta/recipes-graphics/vulkan/vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch
-@@ -1,4 +1,4 @@
--From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From c2e121ac84b74e872ab9beda0219df35e0e7ebbe Mon Sep 17 00:00:00 2001
- From: Owen O'Hehir <oo.hehir@gmail.com>
- Date: Wed, 9 Dec 2026 16:08:43 +0000
- Subject: [PATCH] Do not build with -Werror
-@@ -39,6 +39,3 @@ index b43b1ad..f332b98 100644
-      " -Wshadow -Wconversion"
-      " -Wstrict-prototypes"
-      " -fPIC"
---- 
--2.43.0
--
-diff --git a/meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb b/meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb
-index d064d66db6..49c7583d01 100644
---- a/meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb
-+++ b/meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb
-@@ -15,7 +15,7 @@ PV = "0+git"
- SRC_URI = "git://gitlab.freedesktop.org/mesa/vulkan-wsi-layer.git;protocol=https;branch=main \
-            file://0001-Do-not-build-with-Werror.patch \
-            "
--SRCREV = "56e7a91f04f4e922a7869119b256770a07524518"
-+SRCREV = "789c78b986180a79a291ac310353e5f62ba85cf5"
- 
- UPSTREAM_CHECK_COMMITS = True
- 
--- 
-2.43.0
+>  SBOM_CVE_CHECK_DB_NAME =3D "cvelist"
+> =20
+>  SRCREV =3D "732d1c71ae1b41606f9c258ccd3c4360c2a01bec"
+> diff --git a/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-n=
+vd-native_2026.12.04-010015.bb b/meta/recipes-devtools/sbom-cve-check/sbom-=
+cve-check-update-nvd-native_2026.12.04-010015.bb
+> index 6241102b1a..f65772a67a 100644
+> --- a/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-nvd-nati=
+ve_2026.12.04-010015.bb
+> +++ b/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-nvd-nati=
+ve_2026.12.04-010015.bb
+> @@ -3,7 +3,7 @@ LICENSE =3D "cve-tou"
+>  LIC_FILES_CHKSUM =3D "file://LICENSES/cve-tou.md;md5=3Dbc5bbf146f01e20ec=
+e63d83c8916d8fb"
+> =20
+>  HOMEPAGE =3D "https://github.com/fkie-cad/nvd-json-data-feeds"
+> -SRC_URI =3D "git://github.com/fkie-cad/nvd-json-data-feeds.git;branch=3D=
+main;protocol=3Dhttps;destsuffix=3D;tag=3Dv${PV}"
+> +SRC_URI =3D "${FKIECAD_MIRROR}/nvd-json-data-feeds.git;branch=3Dmain;pro=
+tocol=3Dhttps;destsuffix=3D;tag=3Dv${PV}"
+>  SBOM_CVE_CHECK_DB_NAME =3D "nvd-fkie"
+> =20
+>  SRCREV =3D "60fd80de4e442c92c036e80da80f1ff22d2ee8fb"
+--=20
+Yoann Congal
+Smile ECS
 
