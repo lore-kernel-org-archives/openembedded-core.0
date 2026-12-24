@@ -1,142 +1,109 @@
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6081.1798104776154039166
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6589.1798108216713464409
  for <openembedded-core@lists.openembedded.org>;
- Thu, 24 Dec 2026 01:32:56 -0800
+ Thu, 24 Dec 2026 02:30:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=k++TqBqk;
- spf=pass (domain: smile.fr, ip: 209.85.221.52, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efb90d8790so1725928f8f.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 01:32:55 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=JtnMnA20;
+ spf=pass (domain: smile.fr, ip: 209.85.128.44, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso22409555e9.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 02:30:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1798104774; x=1798709574; darn=lists.openembedded.org;
+        d=smile.fr; s=google2; t=1798108215; x=1798713015; darn=lists.openembedded.org;
         h=in-reply-to:references:to:from:subject:message-id:date:content-type
          :content-transfer-encoding:mime-version:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NEEISXDdKMCOR3nNxRLUyYTvYFIJrUrIIiFEUhWirsQ=;
-        b=k++TqBqk7kXRKuV1Vu+pFBk8+Uac/3u8d0d7tswBDvqHVUuO9jIKBoFqIsChC66iP4
-         eZQbGipnWMFayWBuuJOW0jji5e0ga3pnLGQhme9XuqD0yiTfYfdv9W1Th81ndBc0iMRD
-         XJj5yVnqHV6/322C+UUiZIyCnElRTlqZ2g9bxQ3nhu6ikdlWr7fRGJaNozZ/PnNQ6Mug
-         tESpAOJkWXGlCf16PjfFgHBxFJzm37axwj/alDL+aoFKpRIyQSU8NmJkcX+bNFl1iMST
-         xlviM7JoUGixm9yqRRT3ech1gr/t4gh2e4o6azHcQ8GLzGg6ZMLY+m2GgGjFDLFHabma
-         uPxg==
+        bh=TylT1uGwZSfanI6bkWyocDmonEbG+v05cgWvcaT7ZRs=;
+        b=JtnMnA20FYmyvh6xKi+RzCgLHKZSnG302KHbeKl7EKdrBdjN/SsJiapgTFHdmYbLRX
+         a+kAHtQcBFv34g2vurz5rRi7DNjhslc1ysyEoue53wNPXcZYf4GAkvtHX94P6w9tdmsT
+         mdXR/N5POn5h10pkpCTX9V2A+MYpy9HuWaEwjGTL8uM8GbTEdw9mkf79Vefl2ZlDNt4i
+         8pOfj0A3Kzi2xjJGJXVT8u6eVuMkNU2iECH8tQSW21s7nkG6sMHthM/1TKgP30R2D647
+         ZrW2qCAoD79LF41C2nLQq/LixFxvRfIEtVMSSzpkOxKolJBjE5KOwWlX+G0IGNKXIspQ
+         CKSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798104774; x=1798709574;
+        d=1e100.net; s=20260707; t=1798108215; x=1798713015;
         h=in-reply-to:references:to:from:subject:message-id:date:content-type
          :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NEEISXDdKMCOR3nNxRLUyYTvYFIJrUrIIiFEUhWirsQ=;
-        b=zzalah9SJXdWKxerDo8abbQ+a0xIbRtUMwx8UnTCTF9LyCbRtbZHpCHVQQL2sHtOZz
-         vdtm+m2pkE3t624kG/ZHJ7mREW/JNQ9NEyqjH4+lnWVBi+78O5MTLOfL3dPgIe+39KBD
-         GN+PCPAQtqSj5Dl++l4ka5tyeiJFW8P3SuBgy6wFdLXFue1bY07Xc8Z5oT/5jIb0ko7F
-         i5HFX8WIo9CLHcpG0E2WebU6S/aRE1BSDCkfNsDXt6uFi1CmVVKk5FLvy+b5XbVzYIHd
-         kU6j1RcfwPb/l2AYLreH3y3i6E8UAxXzvLILcmojSqhd6XB4U6Y8wK5CwRQ9RG99OGhE
-         TNdw==
-X-Forwarded-Encrypted: i=1; AL+hErFTAgk7945RdQyi57AM5kPBVIg9gVHrp0AGlboRFcOl+SOUd287PosTkpP8R3/GU+YZVSlGPcz5wdT6QQ4TH+2UGg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uFjV/yjaRBPUPJtAu9UywEr4KJAGPgVNsLerFMnEo6gJB25HvlB
-	X7+lDIKteCfQU2qoppW5A9+PPcWgZDkShfU5HUigDr9yBPnpAsxAeRPc5+FCXZVieHg=
-X-Gm-Gg: AZFdTZc4FowhX0z/GCllDEJmQ7SxC0PEYG3gP51HUJAsJDncCm0/cnKtm0Oh4HmbVaX
-	TFvNQEWY3A6TTaTwYr5misSmb6p1EzHhKZWn45MLFnjz33eCag3nbC7UMQEwQcmCjXpYQAfkXYa
-	n2I9sBntoAoxXqiT05h5uFsTJMUqb3kXKrtBX9R3WQRnB4o65J9BJ3DZkRPonOPU+iozimvUV8R
-	eFslIGkKakmoVyQLeceR/LWOJhWWLgmWAkkMRthSVJIeka3rCBzugsxZgIENBDP05y0NH7yN/qb
-	NGh5bhzL7kV/Uf+lK1Prl66gm/LJlB8h2jmQi6hipHusTODO3UT9zaX9LWdUf97argvUK1/zHRS
-	hCoiNKNZ9QKrPwv3d2R8kqC2ajIJF4ZeCACh5CYpSy/4+cfPk35bnCDYXcFcy31XeYaK7qOWr+R
-	qQxQh+QDM2nx55siVo5XvHanA6QKXPCqNc3R2NnOGDJuKotCdR5fQLVEoC5twQzVG5gJpauaYoU
-	Wi/7y3icYYZaPMZCPxyvktk+NDnOotz2Nu0RHGNNil0u3+3JZFSv4tkcxeeJlPG2W9PF/zsFSmt
-	SjR5imdqpf9rmKMax++FaSwiaCNg4uMYoXHtP4soYO4EsvG77duNUE0AyDtgLmW3Ix5WOm9Vj/W
-	INhoKqsX+Q+hvMoyhAqBD4z+2UdUkZ1A1+Rl3PA==
-X-Received: by 2002:a5d:5d09:0:b0:4f1:4e7d:410f with SMTP id ffacd0b85a97d-4f14e7d424dmr4283937f8f.46.1798104774617;
-        Thu, 24 Dec 2026 01:32:54 -0800 (PST)
+        bh=TylT1uGwZSfanI6bkWyocDmonEbG+v05cgWvcaT7ZRs=;
+        b=VoT86F+dVYeotLwP+++uiIX8Fm/I5ZJPfo4U0bJrdJbREYh0LXOIacPmdi2JGXuYEp
+         wuICLrQXaDKkJEwcttSPPNXH3mSFhrb8UZKd5iVjDVw7PyKSn2lNPZlQTvvkiS+WDHpw
+         UoV1digZK7z0Q7DjduM4JoBP/RzaE1FsZ4Xqt8X836B7hvHTLdLZbjZBAoG3kKCakxR2
+         tRdAVDkZHVzd96gVy62zxjwLvFQLxlPrKvgdRpf/8XLi9yV+2uaNNOE9FZ9LDOFTQ82q
+         AW9SNcQA7TB5XctDSgY6fRFX+jtndeamw80Ctop2UQ9SqQqiQw3JAXoL7/cl3ZJyi/ld
+         6mhQ==
+X-Forwarded-Encrypted: i=1; AL+hErH46+7/qqLZ8BAS2+WKxOrdwJh54LrXldP4pe9+8AUccgZIPqOix4vB+7WVsh3AZlLh0pHjkHvjc4sLgB6fM7Wr3Q==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uG/MsVb20PMcB7TEcBtA0qgEhqTWl3y69CLlNP54peOKMgZ48fp
+	vDIwnpjWnNQpwMobVlVnR7s0m4anEjx5jahPLOXDeZbesVRomjhuK4gnwJi1hingKQo=
+X-Gm-Gg: AZFdTZfR6m4S3tKvH8s8xvv5P+qfVrNKG1saHA2ev12gyUPOqTJt5YEVZkAHo6BgBuj
+	zw6iG1oj/aG8OOHT97/Godqi6X0vT+kFrJHkGX3nTzFD7dvmsPXyUnxvfQUWPm5SRfZ6UBjk/aw
+	aqov3GX7rO6oOdxY0bLC78rr8CsCTG39iEEroMJfXn1a/buIkAq3OOWN7LqETTy0a9CO296Xvy6
+	mSHrn7DLl7fHy0UQGZ76bZSyLGJSwZe7fcsXPevKwwjGMIT+RxjUcrzkmjyFxLjEZtT7srZ3JUp
+	Z2WNUwkAa0YE0XHwSOuwTSayMTyPUXwNrHd1AVBCFENruMOrbGjuifsFiBXp5mFtcGPM/DfZiFO
+	QY6VZ4m/fnKrWDYi5idGgycUR27YWMkZPEzKbhcw1rgWnT4ZIhzWcNOBT4G/vJTNK9llFpkhQIU
+	EOuoYixM3Dy1DDy1FETulMYl2Kkqj8KrsFSIu9ovvt8xeKVoSPvRgcaIGCz3gaC1pk6Qy6G7oSC
+	aPljUZwP814dlGh/08djDOkRztxkOMzyOmSYcBBujPWdMe7/m+43gTLpxK/vMAMBD5PGPx6aQ3S
+	twpSsyfTHGGQzXoCs4Gp9k8zpZtmZBl9ZREiy/2sx66pcwFAqr7WBk2fDyCbkbQWuuXfVFZBJfb
+	P8Ca1SLiIYUeSwMvT3W2FddGl67eMuuPOHi2C/NE=
+X-Received: by 2002:a05:600c:4f12:b0:4bd:ce3f:c53 with SMTP id 5b1f17b1804b1-4bdcf8ebae5mr132922365e9.30.1798108215164;
+        Thu, 24 Dec 2026 02:30:15 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm20375929f8f.26.2026.12.24.01.32.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm320121725e9.1.2026.12.24.02.30.14
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 01:32:54 -0800 (PST)
+        Thu, 24 Dec 2026 02:30:14 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Thu, 24 Dec 2026 10:32:53 +0100
-Message-Id: <DNSUY1K38PXN.1OA16PSID2706@smile.fr>
-Subject: Re: [OE-core] [PATCH] sbom-cve-check: adding a _MIRROR variable
+Date: Thu, 24 Dec 2026 11:30:14 +0100
+Message-Id: <DNSW5Y3CKDSA.12XW844NE4W5T@smile.fr>
+Subject: Re: [OE-core][wrynose][PATCH 2/2] expat: fix CVE-2026-124317
 From: "Yoann Congal" <yoann.congal@smile.fr>
-To: <jan.vermaete@gmail.com>, <openembedded-core@lists.openembedded.org>
+To: <dkelaiya@cisco.com>, <openembedded-core@lists.openembedded.org>
 X-Mailer: aerc 0.20.0
-References: <20261224074842.5374-1-jan.vermaete@gmail.com>
-In-Reply-To: <20261224074842.5374-1-jan.vermaete@gmail.com>
+References: <20261125063309.3652971-1-dkelaiya@cisco.com>
+ <20261125063309.3652971-3-dkelaiya@cisco.com>
+In-Reply-To: <20261125063309.3652971-3-dkelaiya@cisco.com>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 09:32:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253644
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 10:30:23 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253645
 
-On Thu Dec 24, 2026 at 8:48 AM CET, Jan Vermaete via openembedded-core wrot=
-e:
-> Introduce CVEPROJECT_MIRROR and FKIECAD_MIRROR variables to allow fetchin=
-g
-> from alternative sources, sush as company-maintained forks.
+On Wed Nov 25, 2026 at 7:33 AM CET, Darsh Kelaiya -X (dkelaiya - E INFOCHIP=
+S PRIVATE LIMITED at Cisco) via openembedded-core wrote:
+> From: Darsh Kelaiya <dkelaiya@cisco.com>
 >
-> Signed-off-by: Jan Vermaete <jan.vermaete@gmail.com>
+> Backport the unknown-encoding decoder fix [1] identified by [2] to
+> Expat 2.8.3. Applications registering multibyte unknown encodings can
+> pass truncated input to the conversion callback, causing an
+> out-of-bounds read.
+>
+> Include the upstream regression test [3]. Its custom encoding handler
+> asserts that conversion callbacks receive a complete sequence. The
+> test reuses the XML_Char helpers from the preceding CVE-2026-115506
+> backport.
+>
+> [1] https://github.com/libexpat/libexpat/commit/3d77567612994172f9d09b46f=
+31bb604e16fb08d
+> [2] https://nvd.nist.gov/vuln/detail/CVE-2026-124317
+> [3] https://github.com/libexpat/libexpat/commit/05075975dc246f5f6c0757d53=
+2f22f518850e7af
+>
+> Signed-off-by: Darsh Kelaiya <dkelaiya@cisco.com>
 > ---
->  meta/conf/bitbake.conf                                          | 2 ++
->  .../sbom-cve-check-update-cvelist-native_2026-12-04.bb          | 2 +-
->  .../sbom-cve-check-update-nvd-native_2026.12.04-010015.bb       | 2 +-
->  3 files changed, 4 insertions(+), 2 deletions(-)
->
-> diff --git a/meta/conf/bitbake.conf b/meta/conf/bitbake.conf
-> index c46e97247c..76f0925afb 100644
-> --- a/meta/conf/bitbake.conf
-> +++ b/meta/conf/bitbake.conf
-> @@ -686,7 +686,9 @@ BBLAYERS_FETCH_DIR ??=3D "${COREBASE}"
-> =20
->  APACHE_MIRROR =3D "https://archive.apache.org/dist"
->  CPAN_MIRROR =3D "https://cpan.metacpan.org"
-> +CVEPROJECT_MIRROR =3D "git://github.com/CVEProject"
->  DEBIAN_MIRROR =3D "http://deb.debian.org/debian/pool"
-> +FKIECAD_MIRROR =3D "git://github.com/fkie-cad"
->  GENTOO_MIRROR =3D "http://distfiles.gentoo.org/distfiles"
->  GNOME_GIT =3D "git://gitlab.gnome.org/GNOME"
->  GNOME_MIRROR =3D "https://download.gnome.org/sources/"
-> diff --git a/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-c=
-velist-native_2026-12-04.bb b/meta/recipes-devtools/sbom-cve-check/sbom-cve=
--check-update-cvelist-native_2026-12-04.bb
-> index bd779f2c11..0f67a4a0fa 100644
-> --- a/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-cvelist-=
-native_2026-12-04.bb
-> +++ b/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-cvelist-=
-native_2026-12-04.bb
-> @@ -3,7 +3,7 @@ LICENSE =3D "MIT"
->  LIC_FILES_CHKSUM =3D "file://${COMMON_LICENSE_DIR}/MIT;md5=3D0835ade698e=
-0bcf8506ecda2f7b4f302"
-> =20
->  HOMEPAGE =3D "https://github.com/CVEProject/cvelistV5"
+>  .../expat/expat/CVE-2026-124317_p1.patch      |  54 +++++++++
+>  .../expat/expat/CVE-2026-124317_p2.patch      | 106 ++++++++++++++++++
+>  meta/recipes-core/expat/expat_2.8.3.bb        |   2 +
+>  3 files changed, 162 insertions(+)
+>  create mode 100644 meta/recipes-core/expat/expat/CVE-2026-124317_p1.patc=
+h
+>  create mode 100644 meta/recipes-core/expat/expat/CVE-2026-124317_p2.patc=
+h
 
 Hello,
-> -SRC_URI =3D "git://github.com/CVEProject/cvelistV5.git;branch=3Dmain;pro=
-tocol=3Dhttps;destsuffix=3D;tag=3D${PV}_baseline"
-> +SRC_URI =3D "${CVEPROJCT_MIRROR}/cvelistV5.git;branch=3Dmain;protocol=3D=
-https;destsuffix=3D;tag=3D${PV}_baseline"
-                      ^ Typo here
 
->  SBOM_CVE_CHECK_DB_NAME =3D "cvelist"
-> =20
->  SRCREV =3D "732d1c71ae1b41606f9c258ccd3c4360c2a01bec"
-> diff --git a/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-n=
-vd-native_2026.12.04-010015.bb b/meta/recipes-devtools/sbom-cve-check/sbom-=
-cve-check-update-nvd-native_2026.12.04-010015.bb
-> index 6241102b1a..f65772a67a 100644
-> --- a/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-nvd-nati=
-ve_2026.12.04-010015.bb
-> +++ b/meta/recipes-devtools/sbom-cve-check/sbom-cve-check-update-nvd-nati=
-ve_2026.12.04-010015.bb
-> @@ -3,7 +3,7 @@ LICENSE =3D "cve-tou"
->  LIC_FILES_CHKSUM =3D "file://LICENSES/cve-tou.md;md5=3Dbc5bbf146f01e20ec=
-e63d83c8916d8fb"
-> =20
->  HOMEPAGE =3D "https://github.com/fkie-cad/nvd-json-data-feeds"
-> -SRC_URI =3D "git://github.com/fkie-cad/nvd-json-data-feeds.git;branch=3D=
-main;protocol=3Dhttps;destsuffix=3D;tag=3Dv${PV}"
-> +SRC_URI =3D "${FKIECAD_MIRROR}/nvd-json-data-feeds.git;branch=3Dmain;pro=
-tocol=3Dhttps;destsuffix=3D;tag=3Dv${PV}"
->  SBOM_CVE_CHECK_DB_NAME =3D "nvd-fkie"
-> =20
->  SRCREV =3D "60fd80de4e442c92c036e80da80f1ff22d2ee8fb"
+This patch does not apply on wrynose anymore and will need a
+refresh/rebase.
+
+Regards,
 --=20
 Yoann Congal
 Smile ECS
