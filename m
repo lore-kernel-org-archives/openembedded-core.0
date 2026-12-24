@@ -1,173 +1,217 @@
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10481.1798125228362528094
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10537.1798125230473879211
  for <openembedded-core@lists.openembedded.org>;
- Thu, 24 Dec 2026 07:13:48 -0800
+ Thu, 24 Dec 2026 07:13:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=EVs6m3pd;
- spf=pass (domain: gmail.com, ip: 209.85.210.176, mailfrom: yamane07ynct@gmail.com)
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8f242854902so1923284b3a.1
-        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 07:13:48 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=oJQ9m2bp;
+ spf=pass (domain: gmail.com, ip: 209.85.210.177, mailfrom: yamane07ynct@gmail.com)
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f24950ad78so1330346b3a.0
+        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 07:13:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798125228; x=1798730028; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798125230; x=1798730030; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=460G9wsOQXCr7w9VfC5HY/y/GVH+qnVmVA6K32A6i/Q=;
-        b=EVs6m3pd8aSbqumMmUIhb/8AEQCK/FOgGXrzvnJWf4thCeixzOvNlm9X68Sb34k45P
-         9IT9/A/MCzZenxZYV7WDwjJuKoiRZ8QfiaVlF2YxvvatwJs02WIs/zOaawjWM9OW0EZ+
-         z9dYd0RpmVQZTg7KOCS9eurDGfCZZI534stxNRTr/Ewxy0LdfniJzaGN6Nqusz6HgzaE
-         RPZl6aX7evtuDZNRq0apsol8Nlb9jutDjBJKj1IBOr0jDP9dRVmV83XlqTZG8b0MbOWw
-         X7zOgwA6oS0LwLVetHnXCclQN3wtL8KZb2uiVQqe010tFNuQ3WyZOq3V4xRuvdTeR2s7
-         t16A==
+        bh=rUJn5WWnKr0W1s7QVbKQ0jMY5ZV0vaoPOeJ6BSqCzZo=;
+        b=oJQ9m2bpABHvARmItGUPPzbt3RgYvDbcnMCifMjRz5iQr1+0BYZUsGaiv4KWlMvLoj
+         E/ZgV/bOeH6z1UEGJGtAkkZLq5u0TBZLwoEIuCzZ40hgHik91cmLLNJzWtuTD5W/UsFx
+         DnzxgumCvSjiVvzL+JteCStLbXov1WrcTqrraFF6E+9ah42zkaSmnG9gEOFtkSZdfEvX
+         3jrSINdfzlN1/LdoLl86YRTdTgJJXEIGE26NtqDlDDk4holSFMLS3oFkWfXk6KBmFEqh
+         GJuWCNCM0FrwxiBhNX19slriOb5k/cU/Xoomeo6md/rTP7nGLMCR0VE7P+oyty0cNxKn
+         ehYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798125228; x=1798730028;
+        d=1e100.net; s=20260707; t=1798125230; x=1798730030;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=460G9wsOQXCr7w9VfC5HY/y/GVH+qnVmVA6K32A6i/Q=;
-        b=eRO/gZzpFBFIyORVlhuX3MQnTFBkvpWxKYuXnx7pWx2aSg7sxGxZZsu/kK25sfA/vn
-         1ZX3wm5QYBNNGGaoiCxFxmFmeONtZbrAjURmKpZKoIU3SS1Dazs/ysBk3itICJSax75o
-         IbF1NP0JWgUXnn9Z46hezPh5Un2oD+bsEeThoZmuCHq2MSvyHb8cRtsyyioujv/yWNvw
-         YCNIFLXfh39oketL5NSsZG4ftkFl9NSNuJWUAfMkB2DM2r9R6Bg4BddfSQ9FnOj6sxLk
-         sgkJIqre8F+bFCE4s61KUjE94TQPDiLkzBKCML9Im+p5E4Jstth/42k/8bTRWYSnNWPl
-         Puqw==
-X-Gm-Message-State: AB4q+uF/RkzcLN+UG/VLpOtwHTVzM2ffXIh1rSXZXfzexLIWShszDh4X
-	7dKNB6JxMpYLUeKmHPgp/DeL13rMmQBt/+ipQFM0RopnhHooABu+CcLVovGVEzMp
-X-Gm-Gg: AZFdTZfygMxI/LA+qhXM7yemGsNolQ614sxC0i2gxquOKegMyFnf5CC6F8uMYWe2K5c
-	yOfqpD3/fMCk3g2m+uEcPgAloe/mcFSyAvSNfVBmrIgvWrNL1+hen+eebX31PjJDeh+WBnP0cG+
-	SUwazcdfUi7+tngOGc9EfFIKLH7GWD6lXJiRjcXFGo9QIjZ35TeuwrzDY3MwjalE3cdjPPf4ZO+
-	ItAVDJnZRzZ4PGyrBOK4q46hkznc1RDJ+K7BVCyvhAKz1ewZidBObM0ajiFdgPBFnpu1rtTCXo6
-	8jBy68WnPo365FMyMhonmbWHPDIjrSjDBBscvdCqEIiAweMZiraT0ZBHNr99LujyY+oZqUROwyF
-	HjdN1NciCEI7GKp4FHm+jqsoZU/8If1csTQZFg2fJTDGtN7/AOsdVF3spGhWWvzeu7t/5PPH5OZ
-	3G0MYtWyFnPRfCYDc2wlx7cUe/ibF7uK3iwNfrqpnCbjOcptcB2+5I19gTJ9SjU5GCMLjhnlWBw
-	2w6WrQnP83NjehBjMeJQI82YOdGZMnbeL7YaEZyEtTNschQ0S6gptQr2cLHGjLtXBByCY4ntk2L
-	vqFAmEqM+qGaObG5zLGXEsYhN4vJhZrjoPq2+YdTxqNemR83Vv0HGTddqDhGaMToETibKUBdeA=
-	=
-X-Received: by 2002:a05:6a00:21ca:b0:8e2:941a:7cbf with SMTP id d2e1a72fcca58-8f274dbcf87mr7960379b3a.47.1798125227665;
-        Thu, 24 Dec 2026 07:13:47 -0800 (PST)
+        bh=rUJn5WWnKr0W1s7QVbKQ0jMY5ZV0vaoPOeJ6BSqCzZo=;
+        b=Pt8D5xLZciQNNWlj3lnuzIuzHYfNBw+wyFPOo3Vn7IjicZdU3qNet9QuFLhg+HKe0s
+         FhmBywEqhdm359OZ+QhUjCOv0GkEL4iPXn16f9mv13n7n1nnucMc2mEZKQE9I/ujXEMi
+         CycwSjh00Vbs02vLbNFs7rDeV3EdjABol9uE5Jp1lA0B3v6JUWGgx7IZOaVAtZy0Iuok
+         tTU3NAKVPs0AoyyEniFAeCdW0VLtpU/wxtcBL+BgbT32QGi3n112KoXpUEGVNzne83Mc
+         C+TaCB3BBLggnPlwInwXlmPOwA6h3vxYDbgoNnddiUSUzhcQYNkwBBL6BKoEuym+Bs61
+         ++mw==
+X-Gm-Message-State: AB4q+uGbAoE4iQ9ZHCyrsjIVNOugLDA/GHgyJUcctM0mnFH1HH+3yIa3
+	Bflt4YODu1lUgJ8SU0gPCP4aLxp3gKcbqGRRCFlT9HKu7X+/LGHV8M1w4b/rVKPY
+X-Gm-Gg: AZFdTZdPLpUQUaZSLFgbrYjD1nGt1uUTP9aAAuavsjimvrblxC6EJzd31rORg2xc5He
+	GlN3GvtJqPt3WYFGahUUQeevk5rkn14X/JJm11Pg907rdwz7d+jxU41PPeuJ4wtvtxAnqE5nSS/
+	otHIW+Q0LiXVuSLyChmwbf1+XZauPB0aHXT/0Ik3ytq5hYB8pZgf3GbqfQjEB1/zklKWccyU3jN
+	8/x9s0OH7fREoHL7DTq4zOg/z4NLGF3S9yFLwqJaSAV6GsIRQvCGFWrODGhQuHdp972ebrs1s/N
+	Ac3jvkocISK+FQsYH24pMhdVd88X7hycoSSIlkbfNdSB7b7rPX/+Yg5tqePq1Inv1Zmk9EmR8Bg
+	OyYJkgK/ivm2vCa41vQZXBF5a62xl/6ABFQV7J90yLsGSYhH7F6SxD9f+45wwUKMsWzGwz9hiHK
+	tip53GQJSOTFwHDmVeKXwxnfITcMkAVOw8HMNEiB1I3KN9qfMsQC50LLe7mEtIuyGQLC525OD3y
+	4w0KKrXEGzQruQtSoLxo6tTUNlOiDrQjBNdAU8NsN2TJKKSQEr+MfZaPtds27on0aOesvZz7EYI
+	EtxYdEfAvAWMDclhn9u4Gf0+IVI3ezucwV08/GiN38eoyL4RgAoDjS7WCdij9ew3dLVgAkhM
+X-Received: by 2002:a05:6a00:9514:b0:8e3:c5fc:8ddf with SMTP id d2e1a72fcca58-8f274bc843bmr7514393b3a.6.1798125229672;
+        Thu, 24 Dec 2026 07:13:49 -0800 (PST)
 Return-Path: <yamane07ynct@gmail.com>
 Received: from ico (softbank060117076056.bbtec.net. [60.117.76.56])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b0e0sm13279819b3a.17.2026.12.24.07.13.46
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b0e0sm13279819b3a.17.2026.12.24.07.13.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 07:13:47 -0800 (PST)
+        Thu, 24 Dec 2026 07:13:49 -0800 (PST)
 From: Daisuke Yamane <yamane07ynct@gmail.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Daisuke Yamane <yamane07ynct@gmail.com>
-Subject: [PATCH 1/2] patchtest: test_python_pylint: report the errors pylint finds
-Date: Fri, 25 Dec 2026 00:13:15 +0900
-Message-ID: <20261224151313.99862-5-yamane07ynct@gmail.com>
+Subject: [PATCH 2/2] patchtest: selftest: add cases for test_pylint
+Date: Fri, 25 Dec 2026 00:13:16 +0900
+Message-ID: <20261224151313.99862-6-yamane07ynct@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261224151313.99862-4-yamane07ynct@gmail.com>
 References: <20261224151313.99862-4-yamane07ynct@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 15:13:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253653
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 15:13:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253654
 Content-Type: text/plain; charset="utf-8"
 
-The test passes for any patch since it was ported to the pylint 3 API:
-it reads the output buffer without rewinding it, and passes the options
-as one string, which pylint takes for a module name.
-
-Fixing only that exposes more problems, so fix them as well:
-
-- errors added to existing files are missed, as pylint reuses what it
-  parsed before the patch was applied
-- files are not found when running outside the top of the repo
-- with --directory, errors are also reported for the patches that follow
-
-Restore the check for patches that do not apply, dropped in dc089073eb12
-("patchtest: test regardless of mergeability"), as pylint needs the
-patched files.
-
-Fixes: 72be3d6a116f ("patchtest: make pylint tests compatible with 3.x")
+There were none, so it went unnoticed that the test passed for every
+patch. Cover a new and a modified file, as the test compares the
+messages for modified files with those from before the patch.
 
 [YOCTO #16566]
 
 AI-Generated: Uses Claude Code (Claude Opus 5.6)
 Signed-off-by: Daisuke Yamane <yamane07ynct@gmail.com>
 ---
- .../lib/patchtest/tests/test_python_pylint.py | 49 ++++++++-----------
- 1 file changed, 21 insertions(+), 28 deletions(-)
+ .../selftest/files/PyLint.test_pylint.1.fail  | 26 ++++++++++++++++++
+ .../selftest/files/PyLint.test_pylint.1.pass  | 25 +++++++++++++++++
+ .../selftest/files/PyLint.test_pylint.2.fail  | 27 +++++++++++++++++++
+ .../selftest/files/PyLint.test_pylint.2.pass  | 26 ++++++++++++++++++
+ 4 files changed, 104 insertions(+)
+ create mode 100644 meta/lib/patchtest/selftest/files/PyLint.test_pylint.1.fail
+ create mode 100644 meta/lib/patchtest/selftest/files/PyLint.test_pylint.1.pass
+ create mode 100644 meta/lib/patchtest/selftest/files/PyLint.test_pylint.2.fail
+ create mode 100644 meta/lib/patchtest/selftest/files/PyLint.test_pylint.2.pass
 
-diff --git a/meta/lib/patchtest/tests/test_python_pylint.py b/meta/lib/patchtest/tests/test_python_pylint.py
-index 37d1de9436..212e2644b7 100644
---- a/meta/lib/patchtest/tests/test_python_pylint.py
-+++ b/meta/lib/patchtest/tests/test_python_pylint.py
-@@ -5,6 +5,7 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
- import base
-+import os
- from io import StringIO
- from patchtest_parser import PatchtestParser
- from pylint.reporters.text import TextReporter
-@@ -13,9 +14,11 @@ import pylint.lint as lint
- 
- class PyLint(base.Base):
-     pythonpatches  = []
--    pylint_pretest = {}
--    pylint_test    = {}
--    pylint_options = " -E --disable='E0611, E1101, F0401, E0602' --msg-template='L:{line} F:{module} I:{msg}'"
-+    pylint_pretest = []
-+    pylint_options = ['-E', '--disable=E0611,E1101,F0401,E0602',
-+                      '--msg-template=L:{line} F:{module} I:{msg}',
-+                      # do not reuse what was parsed before the patch was applied
-+                      '--clear-cache-post-run=y']
- 
-     @classmethod
-     def setUpClassLocal(cls):
-@@ -32,34 +35,24 @@ class PyLint(base.Base):
-         if not PyLint.pythonpatches:
-             self.skip('No python related patches, skipping test')
- 
-+    def run_pylint(self, path):
-+        path = os.path.join(PatchtestParser.repodir, path)
-+        pylint_output = StringIO()
-+        lint.Run(self.pylint_options + [path], reporter=TextReporter(pylint_output), exit=False)
-+        return [line.split(' ', 1) for line in pylint_output.getvalue().splitlines() if line.startswith('L:')]
+diff --git a/meta/lib/patchtest/selftest/files/PyLint.test_pylint.1.fail b/meta/lib/patchtest/selftest/files/PyLint.test_pylint.1.fail
+new file mode 100644
+index 0000000000..15870701cb
+--- /dev/null
++++ b/meta/lib/patchtest/selftest/files/PyLint.test_pylint.1.fail
+@@ -0,0 +1,26 @@
++From 367ff4a7ea4f06c310a9226c423de09447ccb776 Mon Sep 17 00:00:00 2001
++From: Patchtest Selftest <selftest@example.org>
++Date: Thu, 24 Dec 2026 12:00:00 +0000
++Subject: [PATCH] meta-selftest: add pylint_test
 +
-     def pretest_pylint(self):
-+        PyLint.pylint_pretest = []
-         for pythonpatch in self.pythonpatches:
-             if pythonpatch.is_modified_file:
--                pylint_output = StringIO()
--                reporter = TextReporter(pylint_output)
--                lint.Run([self.pylint_options, pythonpatch.path], reporter=reporter, exit=False)
--                for line in pylint_output.readlines():
--                    if not '*' in line:
--                        if line.strip():
--                            self.pylint_pretest[line.strip().split(' ',1)[0]] = line.strip().split(' ',1)[1]
-+                PyLint.pylint_pretest += [message for _, message in self.run_pylint(pythonpatch.path)]
- 
-     def test_pylint(self):
--        for pythonpatch in self.pythonpatches:
--            # a condition checking whether a file is renamed or not
--            # unidiff doesn't support this yet
--            if pythonpatch.target_file != pythonpatch.path:
--                path = pythonpatch.target_file[2:]
--            else:
--                path = pythonpatch.path
--            pylint_output = StringIO()
--            reporter = TextReporter(pylint_output)
--            lint.Run([self.pylint_options, pythonpatch.path], reporter=reporter, exit=False)
--            for line in pylint_output.readlines():
--                if not '*' in line:
--                    if line.strip():
--                        self.pylint_test[line.strip().split(' ',1)[0]] = line.strip().split(' ',1)[1]
-+        if not PatchtestParser.repo.canbemerged():
-+            self.skip('Patch cannot be merged')
- 
--        for issue in self.pylint_test:
--             if self.pylint_test[issue] not in self.pylint_pretest.values():
--                 self.fail('Errors in your Python code were encountered. Please check your code with a linter and resubmit',
--                           data=[('Output', 'Please, fix the listed issues:'), ('', issue + ' ' + self.pylint_test[issue])])
-+        for pythonpatch in self.pythonpatches:
-+            for line, message in self.run_pylint(pythonpatch.path):
-+                if message not in self.pylint_pretest:
-+                    self.fail('Errors in your Python code were encountered. Please check your code with a linter and resubmit',
-+                              data=[('Output', 'Please, fix the listed issues:'), ('', line + ' ' + message)])
++This should fail the test_pylint test for a new file: twice() calls
++add() with an argument missing.
++
++Signed-off-by: Patchtest Selftest <selftest@example.org>
++---
++ meta-selftest/lib/pylint_test.py | 6 ++++++
++ 1 file changed, 6 insertions(+)
++ create mode 100644 meta-selftest/lib/pylint_test.py
++
++diff --git a/meta-selftest/lib/pylint_test.py b/meta-selftest/lib/pylint_test.py
++new file mode 100644
++index 0000000000..d463ddd368
++--- /dev/null
+++++ b/meta-selftest/lib/pylint_test.py
++@@ -0,0 +1,6 @@
+++def add(a, b):
+++    return a + b
+++
+++
+++def twice(a):
+++    return add(a)
+diff --git a/meta/lib/patchtest/selftest/files/PyLint.test_pylint.1.pass b/meta/lib/patchtest/selftest/files/PyLint.test_pylint.1.pass
+new file mode 100644
+index 0000000000..6594d44767
+--- /dev/null
++++ b/meta/lib/patchtest/selftest/files/PyLint.test_pylint.1.pass
+@@ -0,0 +1,25 @@
++From c714c05cf3a204ad701233d1fff4269b80d8f67f Mon Sep 17 00:00:00 2001
++From: Patchtest Selftest <selftest@example.org>
++Date: Thu, 24 Dec 2026 12:00:00 +0000
++Subject: [PATCH] meta-selftest: add pylint_test
++
++This should pass the test_pylint test for a new file.
++
++Signed-off-by: Patchtest Selftest <selftest@example.org>
++---
++ meta-selftest/lib/pylint_test.py | 6 ++++++
++ 1 file changed, 6 insertions(+)
++ create mode 100644 meta-selftest/lib/pylint_test.py
++
++diff --git a/meta-selftest/lib/pylint_test.py b/meta-selftest/lib/pylint_test.py
++new file mode 100644
++index 0000000000..5a953a4da8
++--- /dev/null
+++++ b/meta-selftest/lib/pylint_test.py
++@@ -0,0 +1,6 @@
+++def add(a, b):
+++    return a + b
+++
+++
+++def twice(a):
+++    return add(a, a)
+diff --git a/meta/lib/patchtest/selftest/files/PyLint.test_pylint.2.fail b/meta/lib/patchtest/selftest/files/PyLint.test_pylint.2.fail
+new file mode 100644
+index 0000000000..128f6cb57e
+--- /dev/null
++++ b/meta/lib/patchtest/selftest/files/PyLint.test_pylint.2.fail
+@@ -0,0 +1,27 @@
++From 93c26948a895061c9bf30bf99ed26e21fcf2f42f Mon Sep 17 00:00:00 2001
++From: Patchtest Selftest <selftest@example.org>
++Date: Thu, 24 Dec 2026 12:00:00 +0000
++Subject: [PATCH] pseudo_pyc_test1: add twice()
++
++This should fail the test_pylint test for a modified file: twice()
++calls add() with an argument missing.
++
++Signed-off-by: Patchtest Selftest <selftest@example.org>
++---
++ meta-selftest/lib/pseudo_pyc_test1.py | 8 ++++++++
++ 1 file changed, 8 insertions(+)
++
++diff --git a/meta-selftest/lib/pseudo_pyc_test1.py b/meta-selftest/lib/pseudo_pyc_test1.py
++index b59abdd536..c1f59f107f 100644
++--- a/meta-selftest/lib/pseudo_pyc_test1.py
+++++ b/meta-selftest/lib/pseudo_pyc_test1.py
++@@ -1 +1,9 @@
++ STRING = "pseudo_pyc_test1"
+++
+++
+++def add(a, b):
+++    return a + b
+++
+++
+++def twice(a):
+++    return add(a)
+diff --git a/meta/lib/patchtest/selftest/files/PyLint.test_pylint.2.pass b/meta/lib/patchtest/selftest/files/PyLint.test_pylint.2.pass
+new file mode 100644
+index 0000000000..5968c5dc46
+--- /dev/null
++++ b/meta/lib/patchtest/selftest/files/PyLint.test_pylint.2.pass
+@@ -0,0 +1,26 @@
++From f8eda905474f487d58f56ddddbf74cb38460ffda Mon Sep 17 00:00:00 2001
++From: Patchtest Selftest <selftest@example.org>
++Date: Thu, 24 Dec 2026 12:00:00 +0000
++Subject: [PATCH] pseudo_pyc_test1: add twice()
++
++This should pass the test_pylint test for a modified file.
++
++Signed-off-by: Patchtest Selftest <selftest@example.org>
++---
++ meta-selftest/lib/pseudo_pyc_test1.py | 8 ++++++++
++ 1 file changed, 8 insertions(+)
++
++diff --git a/meta-selftest/lib/pseudo_pyc_test1.py b/meta-selftest/lib/pseudo_pyc_test1.py
++index b59abdd536..509f86af63 100644
++--- a/meta-selftest/lib/pseudo_pyc_test1.py
+++++ b/meta-selftest/lib/pseudo_pyc_test1.py
++@@ -1 +1,9 @@
++ STRING = "pseudo_pyc_test1"
+++
+++
+++def add(a, b):
+++    return a + b
+++
+++
+++def twice(a):
+++    return add(a, a)
 -- 
 2.53.0
 
