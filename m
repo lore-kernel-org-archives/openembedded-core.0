@@ -1,168 +1,121 @@
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5217.1798099896705593206
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5317.1798100793928273288
  for <openembedded-core@lists.openembedded.org>;
- Thu, 24 Dec 2026 00:11:36 -0800
+ Thu, 24 Dec 2026 00:26:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@mvista.com header.s=google header.b=ZMoq+4tS;
- spf=pass (domain: mvista.com, ip: 209.85.214.182, mailfrom: tkitano@mvista.com)
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f45de3b78eso4780735ad.2
-        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 00:11:36 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=oNAJ59ky;
+ spf=pass (domain: gmail.com, ip: 209.85.208.175, mailfrom: oo.hehir@gmail.com)
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3c4c09c0cf6so5223141fa.3
+        for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 00:26:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mvista.com; s=google; t=1798099896; x=1798704696; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798100792; x=1798705592; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xJo+5A6uP6CKyUSqWeZBDGAP9s8SLS1czk48cyvPqSI=;
-        b=ZMoq+4tSPnnxn08NKghWDtx+4mlzdbe8x7sTSVgCYi5IuL91WjKFUHOT8d0wc75WTo
-         AhwiF6VssNY1hk9MpAMEGhfCSApKtlNnuUnZ+KY8XCOd0WEm9p3XEeP8VC1pd/ymZp6q
-         VJTi4FzLHepsUueJLBlk5M8PGPOSnbwtLqO0w=
+        bh=uCJqauR2xmMpyhfVlNJW++5hXc/QaQnblIAe/PRhq3o=;
+        b=oNAJ59kyw3itUZQIYvAmANFRSkfZJM8CVdIAY6+rHRrUsPcPY1OxL4jKhu8rx/StLy
+         pGKJPmZsruuyFt7G/wvTQDg++DucMle9Ttth2MF8JomCO/k+tA50vrF1sAQabRuBiy/V
+         7I/AC+LrqGDlbHWjZMcPCKvVNl/JBalFdkrr53gqmxWGlLgtRHgg55goXuXMfeww5Npa
+         AbCy/oOvhYWdswp4deRvPO7qpzForQ1mqPnQPfV8cwWqxTk+tUTQ6ki9l2NK6Q52LBiL
+         0IBnirN1WtPAM2AFZzteyImLn3hXPLCXQs60BELj+SRTQZ7f6ijerMQKBBxED802velc
+         JTRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798099896; x=1798704696;
+        d=1e100.net; s=20260707; t=1798100792; x=1798705592;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xJo+5A6uP6CKyUSqWeZBDGAP9s8SLS1czk48cyvPqSI=;
-        b=Ou8f4Jp2LnFoqTEL5hpHrdd8JGhvcmXGoqvGzYU+59+ZaEHF2lbokeqXvb2YnIBBw+
-         /UQdrHmtF4GjnF9jg/UcLM+x5plnhM78IPprIkXcP/5yjq8oeI14U+RaULouBvpHIKB0
-         TPQ3CUe9Vul0vB3yFwKh8yuw5i1YLmtZCuG6mNuvQkpwP88bQXR7jAPA/m0JSAvyceSj
-         mOh+CU0328O/bCjjSrEjzKTyv3zLWngYoo7QB5qzffKMPxNGOCT+y/bMz/I5xzGK4/ma
-         vkXnbQVfUypcwKmeW6c8KQoPSYmdJO4CHeo4V2bI0UkpKJnnQMg5UVXKnr8heDUNfQ3g
-         mt8g==
-X-Gm-Message-State: AB4q+uFxqZYpN7m2zeYKjIusONJoLjdPM+cKDEqNebMeYacTWHul6+0U
-	eZkneFwPWPlbpcCj1FqTGe7qBpbDp9XComTwYWAKUlGTSTekKa5qsMZof5hqFJITKT/1VQ/Nae2
-	wHLy5lcg=
-X-Gm-Gg: AZFdTZdD19mtEdZNJTviPfGbf+x4LYRfvAOZ5CVDPUkYq/5ZIRQXeUthX66q65YEruF
-	jxe4QEymCDoEwF+sZ1nLDbhAcVhmBaRgHpArE0bt8EYnqFuymtJ3g1V0gNDSZ0R+jhodkjCOb8U
-	AhnE++ENArlhXSr66AtYIYVLxmFp0PQ3vBF+eKs5KQVouohGA577md0RV5zgMJ9TGFXEOMjjLLZ
-	6jQ6elvn0eUo4vxWHqcpkSjvFswfBgkuCIgaeDWsFrnSruT+2lTViJT6an3/1G4T7tpAIbNJHdO
-	fSrK3KhC7VGXpQnTHnzWDO1Nn2hCOkloqI1iBR7o80KjgJ64y5G+zoGNTb51nhiTNqZ/R61m4mE
-	BFqN9s403zBaZDz8jimhBJjDMQOEiODbGewmAFk4pU/FKJ2XW5JVW6YVN2L84M2i89BxrTywQts
-	0k50YN8qhJdRX8v0txLDi05diLOH+5xD3TWhnwvhoV6XVEWwXigUTYZsV27cuDqAiHX64Y4G8+P
-	jqk2ZEfoAVOJ5JmPrqA16dDt7455+42e/jD+zu8T++BFPtIY53x/Rk+B9L40R88ddCk6/N1JPzC
-	wJVN8Y7mBWdf4oGngJhIteUuKtLVDlnanOrBAKe56YahcL5zmIKPW1IRnis=
-X-Received: by 2002:a05:7301:6492:b0:389:9ecb:135c with SMTP id 5a478bee46e88-38b145aaecemr9172087eec.0.1798099457249;
-        Thu, 24 Dec 2026 00:04:17 -0800 (PST)
-Return-Path: <tkitano@mvista.com>
-Received: from localhost.localdomain ([219.101.195.210])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm14096686eec.23.2026.12.24.00.04.16
+        bh=uCJqauR2xmMpyhfVlNJW++5hXc/QaQnblIAe/PRhq3o=;
+        b=Qq03KaAsx2J3yD8EdkIQ4IZ79nhNHkKthEPrcemB8wPbrYMnJcdjOnJJ9ZNMefCXpQ
+         u7/D1o5t+eToOi7CbsRsmLkR9gH7FmjnVdw6z06BF7FeWz8WsKt37SaYg+Xmub8Pj5Zo
+         WgQe8E1ZJTOlUMJyv5akDmJPcrCgAtlQZZY1wh+Nyd4Ykxxff4qB5ufBoj3fIrGVuTz/
+         OD9MbSYZB3nd5BgGpaV4lXiM50MVRFc8qFEPP+dr3QI467kRc5MklKQuJGR+WwF9Y8Ul
+         bL70uuXOZO7gWkmvl1/Ig6tQa8DVZUMwZZ+4JQ+AauiMrYYQrP4HlVSKggZbliKaQGsj
+         YGag==
+X-Gm-Message-State: AB4q+uH9Jq2gck6+jAip7YBSkaGwOyRrns5uoQYndBn40prbVeyN7PPK
+	tO7I96rqem+gTp9LpPd6qwE58d3hmc7rr1r4NPQEnEyA+XnQbKpRv+Qv7zz/hw==
+X-Gm-Gg: AZFdTZcdihgXBM2d/DlJoqJGTNe8zxuQPsKyBeR/uByEgA2qZKQzMzrm0ErGBPOfrHC
+	+F2ihAl6MIRazmvNXayLmWJmh3Jo4vhM2gC9n7IzIA5/Jk1ygpqG8xAAeGw0sQOCTgSwwhbyuVt
+	tjM1b43Y06Jpbcza238zH4DD5aKj0qrI2ISOuh9cJVCWEs+6UurvcemJgttZ37L90JnO99pLwr1
+	hx+a+4NvcleHkpcw/8GqA/X0QUb047m9EpNkJc62t3h3n/3K865J7/O3ewJxlabtmlOp5rXhT2s
+	Qc4+YdMCuTaXQmgVdGL1756aOzbFWdZpMp+GwmFiRnXLlJe9VT2/dJCQ03pfoQ/d7AZuRiS84wr
+	cyy1L7bapz4yrOajmf6vKDhUrpaRcwiub/ZUwdXnhbbXKBJJSfaOi3jjxoTOyMOP/gf00iD7mfb
+	nWrw80O0/xkKjibV2yfuDm5d3pizHS9vkRIPP0i2ZD8zMrfr7s6EIjzQmUV6aHzyw6XoQPUnlCZ
+	J74PxLmAGK7nMAXnBVOpVIrn+pjgaT9GS6YNBWd2hj1ouAfhPNI8mvuyAgLBRzHWLrEchAdK/AL
+	YYEgydqd3NMJPO01aRRgX/zZhI7aXb+2PjtgRyHlz+OBl/tRM3tVCZw=
+X-Received: by 2002:a05:6000:4387:b0:4ef:f1e5:f376 with SMTP id ffacd0b85a97d-4f00dc0457fmr13074757f8f.39.1798100474163;
+        Thu, 24 Dec 2026 00:21:14 -0800 (PST)
+Return-Path: <oo.hehir@gmail.com>
+Received: from hp-z640.fritz.box ([109.76.28.166])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm38473309f8f.53.2026.12.24.00.21.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 00:04:16 -0800 (PST)
-From: tkitano@mvista.com
+        Thu, 24 Dec 2026 00:21:13 -0800 (PST)
+From: Owen O'Hehir <oo.hehir@gmail.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Takayuki Kitano <tkitano@mvista.com>
-Subject: [scarthgap][PATCH] e2fsprogs: fix inode checksum error when creating orphan file
-Date: Thu, 24 Dec 2026 17:03:59 +0900
-Message-ID: <20261224080359.3387447-1-tkitano@mvista.com>
-X-Mailer: git-send-email 2.44.4
+Cc: Owen O'Hehir <oo.hehir@gmail.com>
+Subject: [OE-core][PATCH] vulkan-wsi-layer: upgrade to latest revision
+Date: Thu, 24 Dec 2026 08:21:12 +0000
+Message-ID: <20261224082112.3002744-1-oo.hehir@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 08:33:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253642
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 24 Dec 2026 08:34:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253643
 Content-Type: text/plain; charset="utf-8"
 
-From: Takayuki Kitano <tkitano@mvista.com>
+The only source change initializes local_strides in wsialloc, which
+silences a -Wmaybe-uninitialized warning. The other upstream change is to
+its CI image.
 
-Fixes [YOCTO #16488]
+Refresh 0001-Do-not-build-with-Werror.patch, with no change to the code it
+patches.
 
-Backport upstream commit 6e776e87051268b7356ad6a244db0a5ac1c10dd5.
-
-e2fsprogs 1.47.0 can fail when creating an ext4 filesystem
-with the following error:
-
-mkfs.ext4: Inode checksum does not match inode while creating orphan file
-
-The issue has been fixed upstream in e2fsprogs 1.47.1 and later.
-Backport the upstream fix to scarthgap.
-
-Bugzilla: https://bugzilla.yoctoproject.org/show_bug.cgi?id=16488
-
-Tested with:
-bitbake e2fsprogs
-Formatting an eMMC partition with mkfs.ext4
-
-Signed-off-by: Takayuki Kitano <tkitano@mvista.com>
+Signed-off-by: Owen O'Hehir <oo.hehir@gmail.com>
 ---
- ...truncate-the-orphan-file-inode-if-it.patch | 58 +++++++++++++++++++
- .../e2fsprogs/e2fsprogs_1.47.0.bb             |  1 +
- 2 files changed, 59 insertions(+)
- create mode 100644 meta/recipes-devtools/e2fsprogs/e2fsprogs/0001-libext2fs-don-t-truncate-the-orphan-file-inode-if-it.patch
+Tested: built for qemuriscv64, qemux86-64, qemuarm & qemux86 (glibc),
+qemux86-64 (musl), & lib32 multilib on qemux86-64. Run on qemux86-64
+with Mesa's lavapipe driver: headless presentation works & the validation
+layer reports no errors.
 
-diff --git a/meta/recipes-devtools/e2fsprogs/e2fsprogs/0001-libext2fs-don-t-truncate-the-orphan-file-inode-if-it.patch b/meta/recipes-devtools/e2fsprogs/e2fsprogs/0001-libext2fs-don-t-truncate-the-orphan-file-inode-if-it.patch
-new file mode 100644
-index 0000000000..0f94988325
---- /dev/null
-+++ b/meta/recipes-devtools/e2fsprogs/e2fsprogs/0001-libext2fs-don-t-truncate-the-orphan-file-inode-if-it.patch
-@@ -0,0 +1,58 @@
-+From 6e776e87051268b7356ad6a244db0a5ac1c10dd5 Mon Sep 17 00:00:00 2001
-+From: Theodore Ts'o <tytso@mit.edu>
-+Date: Fri, 25 Aug 2023 17:28:01 -0400
-+Subject: [PATCH] libext2fs: don't truncate the orphan file inode if it is
-+ newly allocated
-+
-+In ext2fs_create_orphan_file(), don't try truncating inode for the
-+orphan file if ext2fs_create_orphan_file() allocated the inode.  This
-+avoids problems where the newly allocated inode in the inode table
-+might contain garbage; if the metadata checksum feature is enabled,
-+this will generally result in the function failing with a checksum
-+invalid error, but this can cause mke2fs (which calls
-+ext2fs_create_orphan_file) to fail.
-+
-+Upstream-Status: Backport [https://github.com/tytso/e2fsprogs/commit/6e776e87051268b7356ad6a244db0a5ac1c10dd5]
-+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-+---
-+ lib/ext2fs/orphan.c | 21 ++++++++++-----------
-+ 1 file changed, 10 insertions(+), 11 deletions(-)
-+
-+diff --git a/lib/ext2fs/orphan.c b/lib/ext2fs/orphan.c
-+index e25f20ca..c2f83567 100644
-+--- a/lib/ext2fs/orphan.c
-++++ b/lib/ext2fs/orphan.c
-+@@ -127,22 +127,21 @@ errcode_t ext2fs_create_orphan_file(ext2_filsys fs, blk_t num_blocks)
-+ 	struct mkorphan_info oi;
-+ 	struct ext4_orphan_block_tail *ob_tail;
-+ 
-+-	if (!ino) {
-++	if (ino) {
-++		err = ext2fs_read_inode(fs, ino, &inode);
-++		if (err)
-++			return err;
-++		if (EXT2_I_SIZE(&inode)) {
-++			err = ext2fs_truncate_orphan_file(fs);
-++			if (err)
-++				return err;
-++		}
-++	} else {
-+ 		err = ext2fs_new_inode(fs, EXT2_ROOT_INO, LINUX_S_IFREG | 0600,
-+ 				       0, &ino);
-+ 		if (err)
-+ 			return err;
-+ 		ext2fs_inode_alloc_stats2(fs, ino, +1, 0);
-+-		ext2fs_mark_ib_dirty(fs);
-+-	}
-+-
-+-	err = ext2fs_read_inode(fs, ino, &inode);
-+-	if (err)
-+-		return err;
-+-	if (EXT2_I_SIZE(&inode)) {
-+-		err = ext2fs_truncate_orphan_file(fs);
-+-		if (err)
-+-			return err;
-+ 	}
-+ 
-+ 	memset(&inode, 0, sizeof(struct ext2_inode));
-+
-diff --git a/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.0.bb b/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.0.bb
-index 0288854527..234074d774 100644
---- a/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.0.bb
-+++ b/meta/recipes-devtools/e2fsprogs/e2fsprogs_1.47.0.bb
-@@ -5,6 +5,7 @@ SRC_URI += "file://remove.ldconfig.call.patch \
-            file://ptest.patch \
-            file://mkdir_p.patch \
-            file://0001-libext2fs-fix-std-c23-build-failure.patch \
-+           file://0001-libext2fs-don-t-truncate-the-orphan-file-inode-if-it.patch \
+vulkaninfo fails on lavapipe with the layer installed, as the layer's
+Wayland backend requires VK_KHR_calibrated_timestamps. The current SRCREV
+has the same requirement. I have submitted a fix upstream [1].
+
+[1] https://gitlab.freedesktop.org/mesa/vulkan-wsi-layer/-/merge_requests/269
+
+ .../vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch     | 5 +----
+ meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb         | 2 +-
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/meta/recipes-graphics/vulkan/vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch b/meta/recipes-graphics/vulkan/vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch
+index 2b567c3602..b370e1e1f5 100644
+--- a/meta/recipes-graphics/vulkan/vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch
++++ b/meta/recipes-graphics/vulkan/vulkan-wsi-layer/0001-Do-not-build-with-Werror.patch
+@@ -1,4 +1,4 @@
+-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From c2e121ac84b74e872ab9beda0219df35e0e7ebbe Mon Sep 17 00:00:00 2001
+ From: Owen O'Hehir <oo.hehir@gmail.com>
+ Date: Wed, 9 Dec 2026 16:08:43 +0000
+ Subject: [PATCH] Do not build with -Werror
+@@ -39,6 +39,3 @@ index b43b1ad..f332b98 100644
+      " -Wshadow -Wconversion"
+      " -Wstrict-prototypes"
+      " -fPIC"
+--- 
+-2.43.0
+-
+diff --git a/meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb b/meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb
+index d064d66db6..49c7583d01 100644
+--- a/meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb
++++ b/meta/recipes-graphics/vulkan/vulkan-wsi-layer_git.bb
+@@ -15,7 +15,7 @@ PV = "0+git"
+ SRC_URI = "git://gitlab.freedesktop.org/mesa/vulkan-wsi-layer.git;protocol=https;branch=main \
+            file://0001-Do-not-build-with-Werror.patch \
             "
- SRC_URI:append:class-native = " \
-            file://e2fsprogs-fix-missing-check-for-permission-denied.patch \
+-SRCREV = "56e7a91f04f4e922a7869119b256770a07524518"
++SRCREV = "789c78b986180a79a291ac310353e5f62ba85cf5"
+ 
+ UPSTREAM_CHECK_COMMITS = True
+ 
 -- 
-2.44.4
+2.43.0
 
