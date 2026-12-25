@@ -1,177 +1,154 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.22413.1798176964889248496
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28136.1798210180614263039
  for <openembedded-core@lists.openembedded.org>;
- Thu, 24 Dec 2026 21:36:04 -0800
+ Fri, 25 Dec 2026 06:49:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=E9MlkRDX;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=wU603bGa;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a2abb2fd84-958f1db1-ed40-4ed9-80db-98e14bfe9eb8-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798176964;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=JD3SIooT+FkwNawhrm+o8CFuv7bDshgtbxKje9UZGnc=;
-	b=E9MlkRDXvMlSxlemkV3ZxqX1tF0tWjS+zKVTZkp9Z1XWRrBByIEaiKVVuHs3Pcet
-	CuJKSBKbzQrufamYNcKc1WFgDT/Y+83V9Q1n6WH8slirW2DVStXCea2JKCWyT79UuQW
-	O5LVfDWEgPOv1oo/jjuvHbezj8AB2A8hu+d8Yapo=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798176964;
-	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=JD3SIooT+FkwNawhrm+o8CFuv7bDshgtbxKje9UZGnc=;
-	b=wU603bGaeRRiqMHRDcKnD2b891F/KlUcHcjINXk7CI8KqJLxzj+OT5pPS8B2H4se
-	25kp2zKr7Mvsuwq3XnMH4LcbNK8QTvgXCPijQq0oARMWJXimpGQAQMK51TDGNsYJw7H
-	Up9QJRr6H4dS3rKQQbsgouCn4jP+kqxTZGkyhNbg=
-Content-Type: multipart/mixed; boundary="===============1580377169900968798=="
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=W8kH4uP3;
+ spf=pass (domain: gmail.com, ip: 209.85.221.51, mailfrom: 0x6395978@gmail.com)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f1579078b9so471454f8f.1
+        for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 06:49:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798210179; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z5vk3iuXXOn3BbzyId/Awt7I9cSGxIkCW74uM0FT0EN9ox0rmSgEq1JdXv6s2lC/kC
+         x+WETHHjGo/BYxFgrxq87evCYJIh+IODW0SPjP8tuoT0XB7f/mf8SEAc7/XC9hzxNxEl
+         pVrQ88USzR2wl7584AjmGKVRef8cKCPw46/FpfEN5iZGtd3amiL6Zh2eSmasqNF5qcpU
+         yOAF/WnEge8Q8M86xcBQxy+oJWCv4Iyo9Pzoicxi19D+Bo6+V3khWRPiHdJ6yxA7UgOH
+         UxmDNxaLEp5WKwRorbOMJVqnVVINbupK7PfM6b4sS3gkfKSiyCqj55uvEwiqI6kPSnSW
+         VghQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=wrSVMfbc0q4agit136p3RIE9e4mhfTpkhc3j88GFtug=;
+        fh=od6/D616eaz+VzUMWMW0xCD0EvH25A6jK7FNoRkPQX8=;
+        b=Ri5irz6hF+g/zoolRF+qX/f1Omru8uCAHcKAvEiP00es1FzdtO06PaAb3Y2bOugtJE
+         tjDIH/cw92rQB7smjmwzP1tJjlA9AHma7INdLMGvK6v8qNfIRj7p4Dt1H+2oeubC9h/b
+         ZXpdIcTAKFFWb9FLWVEcXZzT87etxRBccql045KNM0ZFH7QJ4qdhW8AgfHbUX+i1yUDu
+         gOJaqInuUKqpCmSJrJibxQcizFya6b7D+V3bSJlarR1RZy04ln8Avg6vv4tNEZGxfj2M
+         rba/sMR8yhLGo7rikIv9NubMGyOVr6e3cWXTFYqgyW2zdk7qVV8G8oHKaHoHfRK4vKyu
+         KnCw==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798210179; x=1798814979; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wrSVMfbc0q4agit136p3RIE9e4mhfTpkhc3j88GFtug=;
+        b=W8kH4uP3BY9LCzS2S1Y8mAYb5tzr49VgGtKO9PlbvEWVqITyPTyiQ0w7EK5yNDCfvz
+         SCDxsOGJHk8NTPt+9mbKL6d1ojrE2THJDNdJlz6w/Q4stfO5KGiUN475CK7I1LjeJyy6
+         SO7csgBd5dwb8MO/87GfDasUhc8fDYSSQhAyG0kLmvB4072WdmUkOKIqVQdWMC+WZVtx
+         iIdpT38hqe8fAAcE/ldboS6ooMnmTM0IFeRXLAut4B2kaB/qFsy8filJNQwAV9Hvjxcq
+         oGAm6j8+lOH4D4BFDoeKu9n75SXLv1dnA2yKCtGATfQJR6TqfSmUdYxgGtc1Pvg9ZHT+
+         tDgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798210179; x=1798814979;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wrSVMfbc0q4agit136p3RIE9e4mhfTpkhc3j88GFtug=;
+        b=q8qSIi9VYoEQb5vi6gB4+ZkZlTol6QYfu+/EUKd2tgELFkepAhBQhY6e/z4jutd+y7
+         UtKwaDytvbWnmqSKJ4+fbUUh7gaPzQhsbHY37cHVyfe7P1Ho4pkFhNPcFAhU7H3qR1md
+         BE7f3QZvAEasHhQh8R7VOs7S2AbTsMI9FI2WaVNPZFXvI1mNq9PWHWE8QSkXykIlysqS
+         ML+jaBPZyrCMSX6YRU9+m+30BNQAfKf/zIJByLZnjh0f6tQvhI8RtmiaWcEx+SbI6jLL
+         ylk0+brudG2jYRCo7XQhRm/45IHyeyfBF8DQ+FF4QWIxztgBfmW0N7tR0inmOGAkGTuK
+         Dthw==
+X-Gm-Message-State: AB4q+uGLd5NsRX18UWquctDxXoO7bxy8bjtZjviKSbqPQYVzqUuqp9fd
+	x3I4rCfYiwWsJnqQExRYGbeWjIqnmBKQqdfgaFYMZjuWwCuh9yUIfFGTHfsMT6PCgMuca0+30D+
+	l5zJ43khTd3NyX6TPz/oTEFzPQP0qZpZAlPvOM2E=
+X-Gm-Gg: AZFdTZegBECCoDTL+fPwbLX/hio5jCEgPimeA2xw4HgJxoBwBh13ni2jqPgy3GqZaah
+	AznA/xsRgkO0SoruQgjS5ja5M1CAys+jiMTluRn3tbhMKNNjnwokzgNtaYPj4xxZjpYHHw8XAuC
+	W60Exuu7ZJfA3ECaDplCEOLdsUJ48pAkA2ycgE9UT+jba4kgthM241dJFu5mibVp4YR8MIAorAr
+	JlAbQmFDWislF67eCpKFZVwEJf5CShIMrQxCIJRth45ivPRjTXeXWhxQrw1RhyhZ/h6PrbJQxIu
+	gUYaROARf72aZJPC0b7nvJ4HYFL8GAdiHXafGO0p2orp43tQHGIUSE9YjFufxkjQxCEXg4RWnBF
+	AUHQ2VnPjLjbO53VLEHq58xqitI8Bb8f4StpGLa8tSnnusL/19eGr+//oEHs8CfL+q7gduQcm50
+	ngCQ==
+X-Received: by 2002:a2e:a812:0:b0:3b3:b231:b05f with SMTP id
+ 38308e7fff4ca-3c2518f7002mr32615651fa.1.1798209702712; Fri, 25 Dec 2026
+ 06:41:42 -0800 (PST)
 MIME-Version: 1.0
-From: auh@yoctoproject.org
-To: Trevor Gamblin <tgamblin@baylibre.com>
-Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-markdown: upgrading to 3.11.5 SUCCEEDED
-Message-ID: <010101a2abb2fd84-958f1db1-ed40-4ed9-80db-98e14bfe9eb8-000000@us-west-2.amazonses.com>
-Date: Fri, 25 Dec 2026 05:36:03 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.25-54.240.27.23
+From: Alex T <0x6395978@gmail.com>
+Date: Fri, 25 Dec 2026 17:41:31 +0300
+X-Gm-Features: Aa3M54q-SG4U_sNd8BvCwkJ5Ba5pkUhUfdaUDYGlx4oYPiFDwQET9CZ-pkiRW18
+Message-ID: <CAHZUZdyTgS6Bi-S7r98MOCNPrtAcW2_DQsr3sQQ=a6hBCgVqBw@mail.gmail.com>
+Subject: [PATCH] python3-pip: add missing newline after forced shebang
+To: openembedded-core@lists.openembedded.org
+Cc: "tgamblin@baylibre.com" <tgamblin@baylibre.com>
+Content-Type: multipart/alternative; boundary="0000000000008fdb650663765273"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 05:36:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253667
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 18:08:12 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253672
 
---===============1580377169900968798==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+--0000000000008fdb650663765273
+Content-Type: text/plain; charset="UTF-8"
 
 Hello,
 
-this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *python3-markdown* to *3.11.5* has Succeeded.
+no_shebang_mangling.patch forces the shebang to '#!/usr/bin/env python3'
+but omits the trailing newline in the returned bytes.
+With pip 26.0.1 this concatenates with the generated script body and
+produces invalid launchers
+such as '#!/usr/bin/env python3import sys', which fail with 'env:
+python3import sys: No such file or directory'.
 
-Next steps:
-    - apply the patch: git am 0001-python3-markdown-upgrade-3.11.4-3.11.5.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
-
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
-
-Please review the attached files for further information and build/update failures.
-Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
+Add the missing newline to the returned shebang bytes.
 
 Regards,
-The Upgrade Helper
+AT
 
--- >8 --
-From cac3e194f75e0bf01562e07f66c0fffda14720d4 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 25 Dec 2026 05:20:52 +0000
-Subject: [PATCH] python3-markdown: upgrade 3.11.4 -> 3.11.5
-
-## [3.11.5] - 2026-12-24
-### Fixed
+AI-Generated: OpenCode, DeepSeek V4.1 Flash 1214
+Signed-off-by: Alex Titov <0x6395978@gmail.com>
 ---
- .../{python3-markdown_3.11.4.bb => python3-markdown_3.11.5.bb}  | 2 +-
+ .../python/python3-pip/no_shebang_mangling.patch                | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-markdown_3.11.4.bb => python3-markdown_3.11.5.bb} (79%)
 
-diff --git a/meta/recipes-devtools/python/python3-markdown_3.11.4.bb b/meta/recipes-devtools/python/python3-markdown_3.11.5.bb
-similarity index 79%
-rename from meta/recipes-devtools/python/python3-markdown_3.11.4.bb
-rename to meta/recipes-devtools/python/python3-markdown_3.11.5.bb
-index 6ff6e79cbe..69870581f7 100644
---- a/meta/recipes-devtools/python/python3-markdown_3.11.4.bb
-+++ b/meta/recipes-devtools/python/python3-markdown_3.11.5.bb
-@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.md;md5=ec58cdf7cfed06a21f7a9362627a5480"
- 
- inherit pypi python_setuptools_build_meta
- 
--SRC_URI[sha256sum] = "c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"
-+SRC_URI[sha256sum] = "83f67474e06186dd2e60ff10c324dcdb90342479a83d9d16413b39ab3e4899d8"
- 
- BBCLASSEXTEND = "native nativesdk"
- 
+diff --git
+a/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch
+b/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch
+index 998d8a7..7b8e3f2 100644
+--- a/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch
++++ b/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch
+@@ -21,7 +21,7 @@ index 0338012..64b00a2 100644
+                    https://hg.mozilla.org/mozilla-central/file/tip/mach
+          """
+ +        if '_PYTHON_SYSCONFIGDATA_NAME' in os.environ:
+-+            return b'#!/usr/bin/env python3'
+++            return b'#!/usr/bin/env python3\n'
+          if os.name != 'posix':
+              simple_shebang = True
+          elif getattr(sys, "cross_compiling", False):
 -- 
-2.47.1
+2.43.0
 
+--0000000000008fdb650663765273
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
---===============1580377169900968798==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+<div dir=3D"ltr"><div>Hello,</div><div><br></div><div>no_shebang_mangling.p=
+atch forces the shebang to &#39;#!/usr/bin/env python3&#39; but omits the t=
+railing newline in the returned bytes.</div><div>With pip 26.0.1 this conca=
+tenates with the generated script body and produces invalid launchers</div>=
+<div>such as &#39;#!/usr/bin/env python3import sys&#39;, which fail with &#=
+39;env: python3import sys: No such file or directory&#39;.</div><br><div>Ad=
+d the missing newline to the returned shebang bytes.</div><div><br></div><d=
+iv>Regards,</div><div>AT</div><br>AI-Generated: OpenCode, DeepSeek V4.1 Fla=
+sh 1214<br>Signed-off-by: Alex Titov &lt;<a href=3D"mailto:0x6395978@gmail.=
+com">0x6395978@gmail.com</a>&gt;<br>---<br>=C2=A0.../python/python3-pip/no_=
+shebang_mangling.patch =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0| 2 +-<br>=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br><br>dif=
+f --git a/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patc=
+h b/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch<br>i=
+ndex 998d8a7..7b8e3f2 100644<br>--- a/meta/recipes-devtools/python/python3-=
+pip/no_shebang_mangling.patch<br>+++ b/meta/recipes-devtools/python/python3=
+-pip/no_shebang_mangling.patch<br>@@ -21,7 +21,7 @@ index 0338012..64b00a2 =
+100644<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 <a href=3D"https://hg.mozilla.org/mozilla-central/file/tip/mach">htt=
+ps://hg.mozilla.org/mozilla-central/file/tip/mach</a><br>=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>=C2=A0+ =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+if &#39;_PYTHON_SYSCONFIGDATA_NAME&#39; in os.environ:<br>-+ =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0return b&#39;#!/usr/bin/env python3&#39;<br>++ =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return b&#39;#!/usr/bin/env python=
+3\n&#39;<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if <a href=3D"http://os.name=
+">os.name</a> !=3D &#39;posix&#39;:<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 simple_shebang =3D True<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ elif getattr(sys, &quot;cross_compiling&quot;, False):<br>-- <br>2.43.0</d=
+iv>
 
-packages/x86-64-v3-poky-linux/python3-markdown: SRC_URI changed from "https://files.pythonhosted.org/packages/source/m/markdown/markdown-3.11.4.tar.gz" to "https://files.pythonhosted.org/packages/source/m/markdown/markdown-3.11.5.tar.gz"
-packages/x86-64-v3-poky-linux/python3-markdown: PKGV changed from 3.11.4 [default] to 3.11.5 [default]
-packages/x86-64-v3-poky-linux/python3-markdown: PV changed from "3.11.4" to "3.11.5"
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-dbg: PKGV changed from 3.11.4 [default] to 3.11.5 [default]
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-dbg: PV changed from "3.11.4" to "3.11.5"
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-dev: PKGV changed from 3.11.4 [default] to 3.11.5 [default]
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-dev: PV changed from "3.11.4" to "3.11.5"
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-doc: PKGV changed from 3.11.4 [default] to 3.11.5 [default]
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-doc: PV changed from "3.11.4" to "3.11.5"
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-locale: PKGV changed from 3.11.4 [default] to 3.11.5 [default]
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-locale: PV changed from "3.11.4" to "3.11.5"
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-src: PKGV changed from 3.11.4 [default] to 3.11.5 [default]
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-src: PV changed from "3.11.4" to "3.11.5"
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-staticdev: PKGV changed from 3.11.4 [default] to 3.11.5 [default]
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown-staticdev: PV changed from "3.11.4" to "3.11.5"
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown: PKGV changed from 3.11.4 [default] to 3.11.5 [default]
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown: FILELIST: directory renamed /usr/lib/python3.15/site-packages/markdown-3.11.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/markdown-3.11.5.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/markdown-3.11.4.dist-info -> /usr/lib/python3.15/site-packages/markdown-3.11.5.dist-info
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown: PKGSIZE changed from 847884 to 878396 (+4%)
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown: PV changed from "3.11.4" to "3.11.5"
-Changes to packages/x86-64-v3-poky-linux/python3-markdown (sysroot):
-  /usr/lib/python3.15/site-packages/markdown-3.11.4.dist-info moved to /usr/lib/python3.15/site-packages/markdown-3.11.5.dist-info
-
---===============1580377169900968798==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="python3-markdown-changelog.txt"
-
-## [3.11.5] - 2026-12-24
-### Fixed
-
---===============1580377169900968798==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-python3-markdown-upgrade-3.11.4-3.11.5.patch"
-
-RnJvbSBjYWMzZTE5NGY3NWUwYmYwMTU2MmUwN2Y2NmMwZmZmZGExNDcyMGQ0IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMjUgRGVjIDIwMjYgMDU6MjA6NTIgKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
-eXRob24zLW1hcmtkb3duOiB1cGdyYWRlIDMuMTEuNCAtPiAzLjExLjUKCiMjIFszLjExLjVdIC0g
-MjAyNi0xMi0yNAojIyMgRml4ZWQKLS0tCiAuLi4ve3B5dGhvbjMtbWFya2Rvd25fMy4xMS40LmJi
-ID0+IHB5dGhvbjMtbWFya2Rvd25fMy4xMS41LmJifSAgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwg
-MSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZGV2dG9v
-bHMvcHl0aG9uL3tweXRob24zLW1hcmtkb3duXzMuMTEuNC5iYiA9PiBweXRob24zLW1hcmtkb3du
-XzMuMTEuNS5iYn0gKDc5JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0
-aG9uL3B5dGhvbjMtbWFya2Rvd25fMy4xMS40LmJiIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5
-dGhvbi9weXRob24zLW1hcmtkb3duXzMuMTEuNS5iYgpzaW1pbGFyaXR5IGluZGV4IDc5JQpyZW5h
-bWUgZnJvbSBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtbWFya2Rvd25fMy4x
-MS40LmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtbWFy
-a2Rvd25fMy4xMS41LmJiCmluZGV4IDZmZjZlNzljYmUuLjY5ODcwNTgxZjcgMTAwNjQ0Ci0tLSBh
-L21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1tYXJrZG93bl8zLjExLjQuYmIK
-KysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLW1hcmtkb3duXzMuMTEu
-NS5iYgpAQCAtNSw3ICs1LDcgQEAgTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRS5t
-ZDttZDU9ZWM1OGNkZjdjZmVkMDZhMjFmN2E5MzYyNjI3YTU0ODAiCiAKIGluaGVyaXQgcHlwaSBw
-eXRob25fc2V0dXB0b29sc19idWlsZF9tZXRhCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJjOTEx
-YTc1N2YzM2Q2NGEyNTc4YmVkMmQyMGM1N2UwMDdiMmFlZGQ4YTY3YmNlYWJkNTkzYjMxMTQzZDU0
-ZWFkIgorU1JDX1VSSVtzaGEyNTZzdW1dID0gIjgzZjY3NDc0ZTA2MTg2ZGQyZTYwZmYxMGMzMjRk
-Y2RiOTAzNDI0NzlhODNkOWQxNjQxM2IzOWFiM2U0ODk5ZDgiCiAKIEJCQ0xBU1NFWFRFTkQgPSAi
-bmF0aXZlIG5hdGl2ZXNkayIKIAotLSAKMi40Ny4xCgo=
-
---===============1580377169900968798==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/python3-markdown/python3-markdown: FILELIST: directory renamed /usr/lib/python3.15/site-packages/markdown-3.11.4.dist-info -> /usr/lib/python3.15/site-packages/markdown-3.11.5.dist-info, directory renamed /usr/lib/python3.15/site-packages/markdown-3.11.4.dist-info/licenses -> /usr/lib/python3.15/site-packages/markdown-3.11.5.dist-info/licenses
-Changes to packages/x86-64-v3-poky-linux/python3-markdown (sysroot):
-  /usr/lib/python3.15/site-packages/markdown-3.11.4.dist-info moved to /usr/lib/python3.15/site-packages/markdown-3.11.5.dist-info
-
---===============1580377169900968798==--
+--0000000000008fdb650663765273--
