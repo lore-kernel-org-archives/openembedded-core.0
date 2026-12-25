@@ -1,154 +1,135 @@
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.28136.1798210180614263039
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.31323.1798224763546436283
  for <openembedded-core@lists.openembedded.org>;
- Fri, 25 Dec 2026 06:49:40 -0800
+ Fri, 25 Dec 2026 10:52:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=W8kH4uP3;
- spf=pass (domain: gmail.com, ip: 209.85.221.51, mailfrom: 0x6395978@gmail.com)
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f1579078b9so471454f8f.1
-        for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 06:49:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798210179; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=kHdibddl;
+ spf=pass (domain: gmail.com, ip: 209.85.219.47, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9248f394562so38361296d6.1
+        for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 10:52:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798224763; cv=none;
         d=google.com; s=arc-20260327;
-        b=Z5vk3iuXXOn3BbzyId/Awt7I9cSGxIkCW74uM0FT0EN9ox0rmSgEq1JdXv6s2lC/kC
-         x+WETHHjGo/BYxFgrxq87evCYJIh+IODW0SPjP8tuoT0XB7f/mf8SEAc7/XC9hzxNxEl
-         pVrQ88USzR2wl7584AjmGKVRef8cKCPw46/FpfEN5iZGtd3amiL6Zh2eSmasqNF5qcpU
-         yOAF/WnEge8Q8M86xcBQxy+oJWCv4Iyo9Pzoicxi19D+Bo6+V3khWRPiHdJ6yxA7UgOH
-         UxmDNxaLEp5WKwRorbOMJVqnVVINbupK7PfM6b4sS3gkfKSiyCqj55uvEwiqI6kPSnSW
-         VghQ==
+        b=tAZkA/Tyaa6a3Ll8tPxgIjfQJcEYmtZ7OCWDsQzXPEtvwlrrdcGqGt9gcUQbq6D+b1
+         mm5zDPMEoesOagwGF4bWe11ZckZhX/nizhsMoVJHP5/eDtpCvDyKOS4uNg6Xp++drt5j
+         O2D3tp99K1FqMxQSvnXpFFfUkG3sBDeDadT6j4QCBRs4/HOE8pEl/4jRgYELeM0pjmYZ
+         i3j42igwbHp/kyuZOUKF7yukjXG/uCoz9nqDvP6f4vZg6WcQVqVBIohd/rJorzjYSOCd
+         nRv1LI6dC3YdMoPkXWDmaqi8ZqHYHRFWheE9ZTb77m9fcBB2bBqKABXbf3oEBKPGmYXz
+         6dYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=wrSVMfbc0q4agit136p3RIE9e4mhfTpkhc3j88GFtug=;
-        fh=od6/D616eaz+VzUMWMW0xCD0EvH25A6jK7FNoRkPQX8=;
-        b=Ri5irz6hF+g/zoolRF+qX/f1Omru8uCAHcKAvEiP00es1FzdtO06PaAb3Y2bOugtJE
-         tjDIH/cw92rQB7smjmwzP1tJjlA9AHma7INdLMGvK6v8qNfIRj7p4Dt1H+2oeubC9h/b
-         ZXpdIcTAKFFWb9FLWVEcXZzT87etxRBccql045KNM0ZFH7QJ4qdhW8AgfHbUX+i1yUDu
-         gOJaqInuUKqpCmSJrJibxQcizFya6b7D+V3bSJlarR1RZy04ln8Avg6vv4tNEZGxfj2M
-         rba/sMR8yhLGo7rikIv9NubMGyOVr6e3cWXTFYqgyW2zdk7qVV8G8oHKaHoHfRK4vKyu
-         KnCw==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=4U6+i+2N/VK6zuS82BsPmxWLNGsno/tvFnpLYv8VwjU=;
+        fh=wHnuG2awKsFF4esEFzQyV/dDpFGNffanUPimeYQxw80=;
+        b=a5MPFSat6FRZdw/BSfdppWeIfzhJbsMSPjkmjROc2kEah70l2qeMdB4QVxX7PBHNPD
+         XGkg7uvS8XFMvxTp8XwhOHBr8s8oi/Fz9dnGKXarsQyHKrHYMekptaA+BPqwFit/enA5
+         Cjk5Px/nxO3aezt7Rexu8wGoj8tWm6i1OL1Wi73RFny9KZ+rFEpopJtjdbBLPl3oK1MU
+         wNNQitdn1YzwRpTegibeEbCCb1j0f+1CvlvtP668pq39DnKf8oy91Qt3YwWvMFp4lx4q
+         kWWa5PYkEZB6eQXjbPLIccN5F0RJGEZdibWL/eYCXxYRFcAndQ0P6cHs6EZqVbio3U+f
+         8BPw==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798210179; x=1798814979; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wrSVMfbc0q4agit136p3RIE9e4mhfTpkhc3j88GFtug=;
-        b=W8kH4uP3BY9LCzS2S1Y8mAYb5tzr49VgGtKO9PlbvEWVqITyPTyiQ0w7EK5yNDCfvz
-         SCDxsOGJHk8NTPt+9mbKL6d1ojrE2THJDNdJlz6w/Q4stfO5KGiUN475CK7I1LjeJyy6
-         SO7csgBd5dwb8MO/87GfDasUhc8fDYSSQhAyG0kLmvB4072WdmUkOKIqVQdWMC+WZVtx
-         iIdpT38hqe8fAAcE/ldboS6ooMnmTM0IFeRXLAut4B2kaB/qFsy8filJNQwAV9Hvjxcq
-         oGAm6j8+lOH4D4BFDoeKu9n75SXLv1dnA2yKCtGATfQJR6TqfSmUdYxgGtc1Pvg9ZHT+
-         tDgA==
+        d=gmail.com; s=20260707; t=1798224763; x=1798829563; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4U6+i+2N/VK6zuS82BsPmxWLNGsno/tvFnpLYv8VwjU=;
+        b=kHdibddlKUHBgp5+Gk+OXi06viqTzhrqUbrTn96YiwVJXUDU9Ql7qQd78gm5+wfoMu
+         qIvEs89zr2KTYumBTzIVlWpA5NCKVzKflKzAoidX13DlZLM5IK1PTpKwFPiWXwo3+RxZ
+         Rm1qXjKoeCGDIlgcKvn06sRDJTNfcWVVEOMJU4OyON37QiZxVQwCxAQd6leVD50DVr4O
+         UP5HBiy8nUAQeKy+sd30M0z6lbOE6UXRShWPXXumKRO6UVixkWg1gPElA2akfBo13+ik
+         WgFeMewx971Coggpi+F8X3KmNjcKp/6bYjtAZQ2CsCyYtW5nk5RtIoBNtRnIZsC7yFMO
+         EtuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798210179; x=1798814979;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wrSVMfbc0q4agit136p3RIE9e4mhfTpkhc3j88GFtug=;
-        b=q8qSIi9VYoEQb5vi6gB4+ZkZlTol6QYfu+/EUKd2tgELFkepAhBQhY6e/z4jutd+y7
-         UtKwaDytvbWnmqSKJ4+fbUUh7gaPzQhsbHY37cHVyfe7P1Ho4pkFhNPcFAhU7H3qR1md
-         BE7f3QZvAEasHhQh8R7VOs7S2AbTsMI9FI2WaVNPZFXvI1mNq9PWHWE8QSkXykIlysqS
-         ML+jaBPZyrCMSX6YRU9+m+30BNQAfKf/zIJByLZnjh0f6tQvhI8RtmiaWcEx+SbI6jLL
-         ylk0+brudG2jYRCo7XQhRm/45IHyeyfBF8DQ+FF4QWIxztgBfmW0N7tR0inmOGAkGTuK
-         Dthw==
-X-Gm-Message-State: AB4q+uGLd5NsRX18UWquctDxXoO7bxy8bjtZjviKSbqPQYVzqUuqp9fd
-	x3I4rCfYiwWsJnqQExRYGbeWjIqnmBKQqdfgaFYMZjuWwCuh9yUIfFGTHfsMT6PCgMuca0+30D+
-	l5zJ43khTd3NyX6TPz/oTEFzPQP0qZpZAlPvOM2E=
-X-Gm-Gg: AZFdTZegBECCoDTL+fPwbLX/hio5jCEgPimeA2xw4HgJxoBwBh13ni2jqPgy3GqZaah
-	AznA/xsRgkO0SoruQgjS5ja5M1CAys+jiMTluRn3tbhMKNNjnwokzgNtaYPj4xxZjpYHHw8XAuC
-	W60Exuu7ZJfA3ECaDplCEOLdsUJ48pAkA2ycgE9UT+jba4kgthM241dJFu5mibVp4YR8MIAorAr
-	JlAbQmFDWislF67eCpKFZVwEJf5CShIMrQxCIJRth45ivPRjTXeXWhxQrw1RhyhZ/h6PrbJQxIu
-	gUYaROARf72aZJPC0b7nvJ4HYFL8GAdiHXafGO0p2orp43tQHGIUSE9YjFufxkjQxCEXg4RWnBF
-	AUHQ2VnPjLjbO53VLEHq58xqitI8Bb8f4StpGLa8tSnnusL/19eGr+//oEHs8CfL+q7gduQcm50
-	ngCQ==
-X-Received: by 2002:a2e:a812:0:b0:3b3:b231:b05f with SMTP id
- 38308e7fff4ca-3c2518f7002mr32615651fa.1.1798209702712; Fri, 25 Dec 2026
- 06:41:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798224763; x=1798829563;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=4U6+i+2N/VK6zuS82BsPmxWLNGsno/tvFnpLYv8VwjU=;
+        b=y8Eg8bSMAajUkKQ/Rz/myNtIOZIq/9O2nnKzSmqpni3MAgqoYA8kVtpvOKW5PphWJZ
+         EgsQFKWjff+XQpqcPUA21g4Phq/7+VBWw03sLSABd9u1iHKumrhbow77bG5dZBjOMeQD
+         p1qCO/XsoPyf7u2VqtQ9hWB40764PzQgsRczfhsWe9yAG/KxRYEYCPrzzuuZgyyrp9FF
+         /05pbd7sbaQuSONL4Mj2HfEC/wP8O5KD23RdPJgdm44Fg6E9XrzYyBA4VsjA8oXP0Hn4
+         ei5367KDqSuUlRjXbAcwqGyjxYMiHJfTFX3HTe+LGbSegO8x/CplXlGbEcTp2nLn9cAl
+         vJeQ==
+X-Gm-Message-State: AB4q+uHmp+poUcfWYEWEBgY4H7I+YMVvFYvw4TS5rJrqZaibWKC7qMng
+	tp4b9I7ubpirClyavERCLD4HGzU00bJFYOi07CqQC7sDWww2R+acBtHZK5J8Rn/zRx22dYXVfqH
+	AZou4ynkJxr3w34QbIWbYdc+N706CdFY=
+X-Gm-Gg: AZFdTZexJBSzsr15jxco51ezlwoKDvYkere/z7VHjs68ojQxw+kfN0ajqU18r9d41I1
+	K1umYlYw7Lm7sa1bnMux1i9IR/j2rhw6hgCTAxjm5WkkfRq+Wvt+wG26V4ORefw9vBLOHL/8BLQ
+	UiSfR2e955boBAVeSvq/OT6Xuk4YfAoikqxrufUpCG8y9u+GlmdTa6+ZnRz85dFgRWAbXacJzfb
+	e0D50tRpe0tVgRJhKz1X1yQVEpffw8hqE5Rjfdu4wcn1d3Tfug3r7sM5ZkuW77uXJdyUBNlSciK
+	AU7EwlUBTgPo8P9wizP8KysUy9qD288f/lw5T4ZrZeVB7Jr5HWDHL7kZ0qZtTckpPtJpywR9LSk
+	OTaDfcB5k4Q8kydYH8oix/BGqOfnyhVhh8oqKjmletN4wZxX4m3ANedmKk6xVZkNhTrfOg4Drlv
+	w0XPhsmTx7vr4JFtAa/ZIjTdJwkOg4j2qXn+rLpCCKOTbfPvqUZOQ=
+X-Received: by 2002:a05:6214:20a6:b0:924:758a:c50e with SMTP id
+ 6a1803df08f44-9249fd53a90mr241362286d6.32.1798224762504; Fri, 25 Dec 2026
+ 10:52:42 -0800 (PST)
 MIME-Version: 1.0
-From: Alex T <0x6395978@gmail.com>
-Date: Fri, 25 Dec 2026 17:41:31 +0300
-X-Gm-Features: Aa3M54q-SG4U_sNd8BvCwkJ5Ba5pkUhUfdaUDYGlx4oYPiFDwQET9CZ-pkiRW18
-Message-ID: <CAHZUZdyTgS6Bi-S7r98MOCNPrtAcW2_DQsr3sQQ=a6hBCgVqBw@mail.gmail.com>
-Subject: [PATCH] python3-pip: add missing newline after forced shebang
-To: openembedded-core@lists.openembedded.org
-Cc: "tgamblin@baylibre.com" <tgamblin@baylibre.com>
-Content-Type: multipart/alternative; boundary="0000000000008fdb650663765273"
+References: <20261221152005.1011666-1-guilherme.gs.santos@ctw.bmwgroup.com>
+ <20261221152005.1011666-2-guilherme.gs.santos@ctw.bmwgroup.com>
+ <CANNYZj9jvyf2-gt3q4VZzGkDk2_bZYNKQE985=_s48LfWOkeeg@mail.gmail.com> <CALikb_xkb89Jx-Y6BsuES0tVrVxaXhqu=y1gd-57aC_+F4dO_w@mail.gmail.com>
+In-Reply-To: <CALikb_xkb89Jx-Y6BsuES0tVrVxaXhqu=y1gd-57aC_+F4dO_w@mail.gmail.com>
+From: Alexander Kanavin <alex.kanavin@gmail.com>
+Date: Fri, 25 Dec 2026 19:52:31 +0100
+X-Gm-Features: Aa3M54oJlgGnZZNC9FPydN0-Ghft8_fokBekm802poAp30SW7O-Bp8S3sdXoXqU
+Message-ID: <CANNYZj-J4RpHAPzHyfSYW4693hdyp9LHzzMvQGcr_7O9WgM6iw@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH 1/2] insane: report crates listed more than once
+ in SRC_URI
+To: Guilherme Santos <guifecha@gmail.com>
+Cc: openembedded-core@lists.openembedded.org, 
+	Alexandre Marques <alexandre.marques@ctw.bmwgroup.com>, 
+	guilhermegssantos <guilherme.gs.santos@ctw.bmwgroup.com>, 
+	Richard Purdie <richard.purdie@linuxfoundation.org>
+Content-Type: multipart/alternative; boundary="0000000000003209a0066379d486"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 18:08:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253672
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 18:52:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253673
 
---0000000000008fdb650663765273
+--0000000000003209a0066379d486
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+On Thu, 24 Dec 2026 at 14:25, Guilherme Santos <guifecha@gmail.com> wrote:
 
-no_shebang_mangling.patch forces the shebang to '#!/usr/bin/env python3'
-but omits the trailing newline in the returned bytes.
-With pip 26.0.1 this concatenates with the generated script body and
-produces invalid launchers
-such as '#!/usr/bin/env python3import sys', which fail with 'env:
-python3import sys: No such file or directory'.
+>
+> Do you have a different approach in mind? I am open to flagging only
+> the case where the same crate and version comes from different
+> registries (the check currently also flags exact duplicate URLs), or
+> to handling it in the fetcher, if you think that is better.
+>
 
-Add the missing newline to the returned shebang bytes.
+Thanks! Before we settle on how to handle the situation, can you
+investigate what cargo does in this situation? Is there a policy about
+mixing two registries with overlapping sets of crates? Are they treated as
+mirrors of each other, or namespaced to avoid clashes? What happens if one
+registry does not have a crate, but the other one does, in that order, and
+then in the opposite order? I'd like to understand what the 'correct'
+behavior is, and that is de facto set by cargo.
 
-Regards,
-AT
+Alex
 
-AI-Generated: OpenCode, DeepSeek V4.1 Flash 1214
-Signed-off-by: Alex Titov <0x6395978@gmail.com>
----
- .../python/python3-pip/no_shebang_mangling.patch                | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git
-a/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch
-b/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch
-index 998d8a7..7b8e3f2 100644
---- a/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch
-+++ b/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch
-@@ -21,7 +21,7 @@ index 0338012..64b00a2 100644
-                    https://hg.mozilla.org/mozilla-central/file/tip/mach
-          """
- +        if '_PYTHON_SYSCONFIGDATA_NAME' in os.environ:
--+            return b'#!/usr/bin/env python3'
-++            return b'#!/usr/bin/env python3\n'
-          if os.name != 'posix':
-              simple_shebang = True
-          elif getattr(sys, "cross_compiling", False):
--- 
-2.43.0
-
---0000000000008fdb650663765273
+--0000000000003209a0066379d486
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div>Hello,</div><div><br></div><div>no_shebang_mangling.p=
-atch forces the shebang to &#39;#!/usr/bin/env python3&#39; but omits the t=
-railing newline in the returned bytes.</div><div>With pip 26.0.1 this conca=
-tenates with the generated script body and produces invalid launchers</div>=
-<div>such as &#39;#!/usr/bin/env python3import sys&#39;, which fail with &#=
-39;env: python3import sys: No such file or directory&#39;.</div><br><div>Ad=
-d the missing newline to the returned shebang bytes.</div><div><br></div><d=
-iv>Regards,</div><div>AT</div><br>AI-Generated: OpenCode, DeepSeek V4.1 Fla=
-sh 1214<br>Signed-off-by: Alex Titov &lt;<a href=3D"mailto:0x6395978@gmail.=
-com">0x6395978@gmail.com</a>&gt;<br>---<br>=C2=A0.../python/python3-pip/no_=
-shebang_mangling.patch =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0| 2 +-<br>=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br><br>dif=
-f --git a/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patc=
-h b/meta/recipes-devtools/python/python3-pip/no_shebang_mangling.patch<br>i=
-ndex 998d8a7..7b8e3f2 100644<br>--- a/meta/recipes-devtools/python/python3-=
-pip/no_shebang_mangling.patch<br>+++ b/meta/recipes-devtools/python/python3=
--pip/no_shebang_mangling.patch<br>@@ -21,7 +21,7 @@ index 0338012..64b00a2 =
-100644<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 <a href=3D"https://hg.mozilla.org/mozilla-central/file/tip/mach">htt=
-ps://hg.mozilla.org/mozilla-central/file/tip/mach</a><br>=C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>=C2=A0+ =C2=A0 =C2=A0 =C2=A0 =C2=A0=
-if &#39;_PYTHON_SYSCONFIGDATA_NAME&#39; in os.environ:<br>-+ =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0return b&#39;#!/usr/bin/env python3&#39;<br>++ =
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return b&#39;#!/usr/bin/env python=
-3\n&#39;<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if <a href=3D"http://os.name=
-">os.name</a> !=3D &#39;posix&#39;:<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 simple_shebang =3D True<br>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
- elif getattr(sys, &quot;cross_compiling&quot;, False):<br>-- <br>2.43.0</d=
-iv>
+<div dir=3D"ltr"><div dir=3D"ltr">On Thu, 24 Dec 2026 at 14:25, Guilherme S=
+antos &lt;<a href=3D"mailto:guifecha@gmail.com">guifecha@gmail.com</a>&gt; =
+wrote:</div><div class=3D"gmail_quote gmail_quote_container"><blockquote cl=
+ass=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid=
+ rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr"><br>D=
+o you have a different approach in mind? I am open to flagging only<br>the =
+case where the same crate and version comes from different<br>registries (t=
+he check currently also flags exact duplicate URLs), or<br>to handling it i=
+n the fetcher, if you think that is better.<br></div></div></blockquote><br=
+></div><div class=3D"gmail_quote gmail_quote_container">Thanks! Before we s=
+ettle on how to handle the situation, can you investigate what cargo does i=
+n this situation? Is there a policy about mixing two registries with overla=
+pping sets of crates? Are they treated as mirrors of each other, or namespa=
+ced to avoid clashes? What happens if one registry does not have a crate, b=
+ut the other one does, in that order, and then in the opposite order? I&#39=
+;d like to understand what the &#39;correct&#39; behavior is, and that is d=
+e facto set by cargo.</div><div class=3D"gmail_quote gmail_quote_container"=
+><br></div><div class=3D"gmail_quote gmail_quote_container">Alex</div></div=
+>
 
---0000000000008fdb650663765273--
+--0000000000003209a0066379d486--
