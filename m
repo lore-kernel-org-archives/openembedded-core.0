@@ -1,161 +1,128 @@
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.32459.1798229810357888181
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.37577.1798260128544167228
  for <openembedded-core@lists.openembedded.org>;
- Fri, 25 Dec 2026 12:16:50 -0800
+ Fri, 25 Dec 2026 20:42:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=VqfGlYST;
- spf=pass (domain: konsulko.com, ip: 209.85.221.41, mailfrom: filipe.pires@konsulko.com)
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f1540b4945so510430f8f.1
-        for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 12:16:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798229809; x=1798834609; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=se+xl8hYrRcBZvBzY0waR52otHghyaK0inI2kUOhp8Q=;
-        b=VqfGlYSTVgE2Drh4AgvAS5NCzifXwUo0lMEfH+iL+z8R5p4C+ZOpqb9qEegx/Gwrgt
-         ITlx3nTzNxTVy+YllDX3hlZC1SMclmRs8deXv/MPv61tQuNCA6Nkyn7ScjDtIy90pZtw
-         +DDrPOVXzzle5Fj8sINUUpTDdndOXfYVRtXAo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798229809; x=1798834609;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=se+xl8hYrRcBZvBzY0waR52otHghyaK0inI2kUOhp8Q=;
-        b=dG6JIcVP82Y51XB/XMNtlZsNlX1QCIFUVQKXbqWgadsb47OfG3l0C7d1r1ShEdIWAr
-         ffhQ6lSGnxpS5ikJhAhIzOrDXYLmwGRYeaAiwRni8cOjxP6DChGGv2QJG5CjvDQ0bX0L
-         EhsWFTBMcOWKZh75x4fGx0MB2KX66rw+tDkYIniK4lptO7gbyYEg/0vf6KPJqsaYlxi+
-         uI2vvlY/kmer0Dd7GGMRqc0Rp1Tlv8WPqw1uqun8bRFhUXfW8fz7rvYp9oCN4ctQlrsm
-         DIR7bSV4dBSINZQf4QeIG7Gv/WMca/jXSGlVFoVwfJodEmtNUM/NT5FqjGuW5RPa1sPS
-         /MeQ==
-X-Gm-Message-State: AB4q+uEmdAyVhD6Mpf9o5D4x9QR6UhSJGRA0dq2ZY0p5WdswVKqVjGfR
-	KBMba0IwfUNi5Oh8T63hCkiGjVhwRGzmQdkExNQ4IJcX5/jy+3jV1AqXJxCuY02fihuTwfZi95m
-	rXAQ/Wek=
-X-Gm-Gg: AZFdTZfVhcNa6WiFJDgdHy1majNwZtK1v1dWXD1j1CgsDL41C2TrGdwQPeBBxV8f0Mo
-	/UP89gcZpt9AKn8z7IKac6ch4r0hYGnNpjI9NopMxcan4QXPdyrq5PCjDiVBUh1bAdM6Eu1uH1j
-	HEKeGiflEGUdma9sT8xCaHLeYRSIKay2hSPEr0jXTS8njmQl1EnB3ZjDxKAGc2N03itV6pDmTOE
-	V4zCjCDFrEDAQXLg3cPrkhvOL7ryjBi5NHbsRaRvd46D5XQT01vn3v6zN0WMmRW4tliDI8mp7kP
-	/qkFjaC04xKeuxO+xGcnjGQWdjemw2ANetOrNCRnujDHtKrgT7jERtZlESVhX3pcDPIsL4E4pRB
-	/tIVgCnAXzWu1t7mlttc8sOsS/wvMCWsmsiqwh6shADVPXk9fNiKg4ibwC1xPPw3M1//om2YSgf
-	q8ksIBG3JemCTxBdNOWPRP0+hkPiOSAXorL5aE6o4HI3ZSAX2Eqb1l6ceNZDfIuHTW14wDTyfTd
-	+gzvBxHuQU9p3vajvMorEsIysd4DBkusWgH+yiN6ptlbB1uPUgXzjZAfClpu7oSnJ709ajzg1n2
-	NFD9PLSWlz8ayhBIw8cC2KfNJ+s2ZLi5dN8zoNfC1MBzpPCzGVYleXeN/GaseEantFGxjEB866/
-	/P/mH3kVSka86cwTha4lECA==
-X-Received: by 2002:a05:6000:18a3:b0:4f1:5b80:8264 with SMTP id ffacd0b85a97d-4f15b808429mr3113451f8f.27.1798229808579;
-        Fri, 25 Dec 2026 12:16:48 -0800 (PST)
-Return-Path: <filipe.pires@konsulko.com>
-Received: from thinkpad.lan ([2001:818:c3da:6c00:a4e3:eb54:80ab:d9ad])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm23706628f8f.7.2026.12.25.12.16.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 12:16:48 -0800 (PST)
-From: Filipe Pires <filipe.pires@konsulko.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Filipe Pires <filipe.pires@konsulko.com>
-Subject: [PATCH] oe-pkgdata-util: prefer a real package over packages that RPROVIDE it
-Date: Fri, 25 Dec 2026 20:16:47 +0000
-Message-ID: <20261225201647.1499311-1-filipe.pires@konsulko.com>
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=Bl2tVixe;
+ spf=none, err=permanent DNS error (domain: ala-lpggp3.wrs.com, ip: 205.220.166.238, mailfrom: prvs=68201bc62e=sgavini@ala-lpggp3.wrs.com)
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQ4Uk021475799
+	for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 20:42:08 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=hEtjrs1Sl
+	GnNcbUjBfseCAVzK7KRh8fhd5kvi+Vcqxc=; b=Bl2tVixeOx/7h8No79eIaUiUG
+	XueqGHDxW3nzhYyV3ocPB9LHtSYxluusU1MBn7KxrTj+XZbuu1qg8eriHF+Ckg4l
+	Uz7Vyx5dLdHZjwqrG7jGZAwdAixr2RmpVZU99jUl+aGv40K62qI+aqmBxNiM2Z07
+	zh5fOXYZI3mbCH1UdSs8nup8xcjonZc+D66SZzSmRvUdUrtwxUwQDG31Rh2mH4BY
+	7x6CkMccuygifdJ5IyRz3I8hZc3UanDlxWzl9zPkh6NVpzvPquN3Ker8zU7zFBo9
+	ZGyNnAfPfibeQDqksvgnHhL85mSsy6uL3waAVLspl56jD1vU/0a2xJ2awDoEg==
+Received: from ala-exchng01.corp.ad.wrs.com (ala-exchng01.wrs.com [128.224.246.36])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4js2a81gaq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 20:42:07 -0800 (PST)
+Received: from ala-p2exch02.corp.ad.wrs.com (10.11.226.102) by
+ ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.1.2507.61; Fri, 25 Dec 2026 20:42:07 -0800
+Received: from ala-exchng01.corp.ad.wrs.com (10.11.224.121) by
+ ala-p2exch02.corp.ad.wrs.com (10.11.226.102) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Fri, 25 Dec 2026 20:42:07 -0800
+Received: from ala-lpggp3.wrs.com (10.11.232.110) by
+ ala-exchng01.corp.ad.wrs.com (10.11.224.121) with Microsoft SMTP Server id
+ 15.1.2507.61 via Frontend Transport; Fri, 25 Dec 2026 20:42:06 -0800
+Received: by ala-lpggp3.wrs.com (Postfix, from userid 1762445539)
+	id EFFD59000D7; Fri, 25 Dec 2026 20:42:06 -0800 (PST)
+From: Sumanth Gavini <sumanth.gavini@windriver.com>
+To: <openembedded-core@lists.openembedded.org>
+CC: <sumanth.gavini@windriver.com>
+Subject: [PATCH] git: upgrade 2.56.1 -> 2.98.0
+Date: Fri, 25 Dec 2026 20:42:06 -0800
+Message-ID: <20261226044206.203551-1-sumanth.gavini@windriver.com>
 X-Mailer: git-send-email 2.49.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDAxOCBTYWx0ZWRfXzSmACuEMeGPp
+ 1Itom4GLY2u3bzeHtcqLftz7WK8PZrUNTHWTxe1actBeSXzMyGCspidR+tri8JX+oObGiTRNfC+
+ civ9cV5pNpng9PfotAQjITcocBPFXPjWjeW7egmy6nrvPWMKbFcT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDAxOCBTYWx0ZWRfX3cew9gKqcFMk
+ G6fRMyTOAArLbU4GsUEC1hCD3hqK62g9VSMT3OZLNuUrVqX4hNfn5niibR7A7P5AlrTs5d/jucM
+ RRmSyONoA6ZE8TGX76dx8rE7oyJjZzDTJyZXCikjHei42Mow1CT8GY/uIDjQTWzZPAbC5YKS/Yv
+ NTDnnrTsCYP9kPfAub4drfEfGNg6wIncHfcUrYdpQGOIAkIzix7gDftln0M8b2suwq7TbkGbOWh
+ 0AvRxu8/q/S6FJciVKipB8japPD835qUf+3X2OedakNE0cbUDAUvOo4IR/ASydSpA6ko2t9k0I+
+ kGsbjBY8hEVwTya9BpjHVrBBAOIUtZvguAFm4GzFA7U0Pbyf+5MTs6WH1/16in5f3te5LuyJG0+
+ MW+IJEkSTdm03LOTHiYTUsHQOLyFEtd3K7cenQZtcRXXnFDaGP8k0ep+oWxScDshcQsef51lohN
+ KqDMZIgzKj6UMpJ/pIA==
+X-Proofpoint-ORIG-GUID: sCfcXDyyOXdEutwoJaMk6Mch_FdCgZXx
+X-Authority-Analysis: v=2.4 cv=ULFIjyfy c=1 sm=1 tr=0 ts=6b2f459f cx=c_pps
+ a=AbJuCvi4Y3V6hpbCNWx0WA==:117 a=AbJuCvi4Y3V6hpbCNWx0WA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
+ a=HK-ge7EqtdluswH-FwHe:22 a=p0WdMEafAAAA:8 a=t7CeM3EgAAAA:8 a=ag1SF4gXAAAA:8
+ a=nORHaUNTceFoBLtvKdQA:9 a=FdTzh2GWekK77mhwV6Dw:22 a=Yupwre4RP9_Eg_Bd0iYG:22
+X-Proofpoint-GUID: sCfcXDyyOXdEutwoJaMk6Mch_FdCgZXx
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-26_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 priorityscore=1501 malwarescore=0 phishscore=0 clxscore=1015
+ bulkscore=0 impostorscore=0 adultscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260018
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 25 Dec 2026 20:16:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253675
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 04:42:15 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253676
 Content-Type: text/plain; charset="utf-8"
 
-list-pkg-files, lookup-recipe and package-info check runtime-rprovides
-before the package itself, so once any package RPROVIDES a name, the
-real package of that name is hidden. Building an SDK is enough, as
-target-sdk-provides-dummy RPROVIDES bash, busybox, perl and others:
+Git v2.98 is the antepenultimate release before Git 3.0.
 
-  $ oe-pkgdata-util lookup-recipe bash
-  bash is in the RPROVIDES of target-sdk-provides-dummy:
-  target-sdk-provides-dummy
+Release notes:
+https://gitlab.com/git-scm/git/-/blob/v2.98.0/Documentation/RelNotes/2.98.0.adoc
 
-Only fall back to the RPROVIDES lookup when no package of that name
-exists.
+Highlights:
+* git history (experimental): new 'squash' subcommand.
+* New 'report' hook for git receive-pack.
+* USE_NSEC build knob replaced by runtime config core.useNanosec.
+* 'ref storage format' terminology unified; --ref-storage-format now
+  accepts <format>://<payload>.
+* git var can print identity components and takes multiple keys.
+* git blame/annotate use .git-blame-ignore-revs by default if present.
 
-The pkgdata selftest cleaned target-sdk-provides-dummy to work around
-this. Build it instead, and check list-pkg-files and package-info for
-busybox as well.
+The release notes list no CVE fixes.
 
-[YOCTO #14523]
+Refresh fixsort.patch (patch header hash only).
+No license change: COPYING and all LIC_FILES_CHKSUM entries are unchanged.
 
-Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+Signed-off-by: Sumanth Gavini <sumanth.gavini@windriver.com>
 ---
- meta/lib/oeqa/selftest/cases/pkgdata.py | 13 +++++++++++--
- scripts/oe-pkgdata-util                 |  8 +++++---
- 2 files changed, 16 insertions(+), 5 deletions(-)
+ meta/recipes-devtools/git/git/fixsort.patch                | 2 +-
+ meta/recipes-devtools/git/{git_2.56.1.bb => git_2.98.0.bb} | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta/recipes-devtools/git/{git_2.56.1.bb => git_2.98.0.bb} (98%)
 
-diff --git a/meta/lib/oeqa/selftest/cases/pkgdata.py b/meta/lib/oeqa/selftest/cases/pkgdata.py
-index 082c69f8..252c3154 100644
---- a/meta/lib/oeqa/selftest/cases/pkgdata.py
-+++ b/meta/lib/oeqa/selftest/cases/pkgdata.py
-@@ -18,8 +18,9 @@ class OePkgdataUtilTests(OESelftestTestCase):
-         super().setUpClass()
-         # Ensure we have the right data in pkgdata
-         cls.logger.info('Running bitbake to generate pkgdata')
--        bitbake('target-sdk-provides-dummy -c clean')
--        bitbake('busybox zlib m4')
-+        # target-sdk-provides-dummy RPROVIDES busybox, which must not hide
-+        # the real busybox package
-+        bitbake('busybox zlib m4 target-sdk-provides-dummy')
+diff --git a/meta/recipes-devtools/git/git/fixsort.patch b/meta/recipes-devtools/git/git/fixsort.patch
+index c68f7be5d3..0ced6b511e 100644
+--- a/meta/recipes-devtools/git/git/fixsort.patch
++++ b/meta/recipes-devtools/git/git/fixsort.patch
+@@ -1,4 +1,4 @@
+-From d6a4fa6fa4529f37856913b598d4b3760d64e7a3 Mon Sep 17 00:00:00 2001
++From 9b2b71bd4e69d5d37b231c59aec201ecbc522722 Mon Sep 17 00:00:00 2001
+ From: Richard Purdie <richard.purdie@linuxfoundation.org>
+ Date: Wed, 17 Feb 2021 17:57:13 +0000
+ Subject: [PATCH] generate-configlist.sh: Fix determinism issue
+diff --git a/meta/recipes-devtools/git/git_2.56.1.bb b/meta/recipes-devtools/git/git_2.98.0.bb
+similarity index 98%
+rename from meta/recipes-devtools/git/git_2.56.1.bb
+rename to meta/recipes-devtools/git/git_2.98.0.bb
+index 48a92673cf..1bffed234d 100644
+--- a/meta/recipes-devtools/git/git_2.56.1.bb
++++ b/meta/recipes-devtools/git/git_2.98.0.bb
+@@ -175,7 +175,7 @@ EXTRA_OECONF += "ac_cv_snprintf_returns_bogus=no \
+                  "
+ EXTRA_OEMAKE += "NO_GETTEXT=1"
  
-     def test_lookup_pkg(self):
-         # Forward tests
-@@ -66,6 +67,10 @@ class OePkgdataUtilTests(OESelftestTestCase):
-         self.assertEqual(result.status, 1, "Status different than 1. output: %s" % result.output)
-         self.assertEqual(result.output, 'ERROR: The following packages could not be found: nonexistentpkg')
+-SRC_URI[tarball.sha256sum] = "fd0c0495427dc9ac445fdced8e36bb5eb6f233a14da5db3c6dfd8dcfa7f85761"
++SRC_URI[tarball.sha256sum] = "c11dc31fe699c007d646d1d109be63afceb6da1e0c33b71b6e0e7bab4b95bca7"
  
-+    def test_package_info(self):
-+        result = runCmd('oe-pkgdata-util package-info busybox')
-+        self.assertEqual(result.output.split()[2], 'busybox', "package-info output: %s" % result.output)
-+
-     def test_list_pkgs(self):
-         # No arguments
-         result = runCmd('oe-pkgdata-util list-pkgs')
-@@ -133,6 +138,10 @@ class OePkgdataUtilTests(OESelftestTestCase):
-         self.assertIn('zlib-doc', files, "listed pkgs. files: %s" %result.output)
-         self.assertIn(os.path.join(includedir, 'zlib.h'), files['zlib-dev'])
-         self.assertIn(os.path.join(mandir, 'man3/zlib.3'), files['zlib-doc'])
-+        # Test a package that is also in the RPROVIDES of another package
-+        result = runCmd('oe-pkgdata-util list-pkg-files busybox')
-+        files = splitoutput(result.output)
-+        self.assertTrue(files.get('busybox'), "listed pkgs. files: %s" % result.output)
-         # Test runtime package name
-         result = runCmd('oe-pkgdata-util list-pkg-files -r libz1 libz-dev')
-         files = splitoutput(result.output)
-diff --git a/scripts/oe-pkgdata-util b/scripts/oe-pkgdata-util
-index acefae24..06c7abe4 100755
---- a/scripts/oe-pkgdata-util
-+++ b/scripts/oe-pkgdata-util
-@@ -290,7 +290,8 @@ def lookup_recipe(args):
-     for pkg in pkgs:
-         providepkgpath = os.path.join(args.pkgdata_dir, "runtime-rprovides", pkg)
-         rprovides = os.listdir(providepkgpath) if os.path.isdir(providepkgpath) else []
--        if rprovides:
-+        # A real package of that name wins over packages that RPROVIDE it
-+        if rprovides and not os.path.exists(os.path.join(args.pkgdata_dir, "runtime-reverse", pkg)):
-             for f in rprovides:
-                 if f != pkg:
-                     print("%s is in the RPROVIDES of %s:" % (pkg, f))
-@@ -357,7 +358,8 @@ def package_info(args):
-     for pkg in packages:
-         providepkgpath = os.path.join(args.pkgdata_dir, "runtime-rprovides", pkg)
-         rprovides = os.listdir(providepkgpath) if os.path.isdir(providepkgpath) else []
--        if rprovides:
-+        # A real package of that name wins over packages that RPROVIDE it
-+        if rprovides and not os.path.exists(os.path.join(args.pkgdata_dir, "runtime-reverse", pkg)):
-             for f in rprovides:
-                 if f != pkg:
-                     print("%s is in the RPROVIDES of %s:" % (pkg, f))
-@@ -510,7 +512,7 @@ def list_pkg_files(args):
-         else:
-             providepkgpath = os.path.join(args.pkgdata_dir, "runtime-rprovides", pkg)
-             rprovides = os.listdir(providepkgpath) if os.path.isdir(providepkgpath) else []
--            if rprovides:
-+            if rprovides and not os.path.exists(os.path.join(args.pkgdata_dir, "runtime", pkg)):
-                 for f in rprovides:
-                     if f != pkg:
-                         print("%s is in the RPROVIDES of %s:" % (pkg, f))
--- 
-2.49.0
-
+ CVE_STATUS[CVE-2024-32002] = "fixed-version: fixed since v2.46.0"
+ CVE_STATUS[CVE-2024-50349] = "fixed-version: fixed since v2.49.0"
