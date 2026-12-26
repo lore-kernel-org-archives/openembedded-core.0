@@ -1,123 +1,125 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.43807.1798300293848735970
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.44243.1798301826459315418
  for <openembedded-core@lists.openembedded.org>;
- Sat, 26 Dec 2026 07:51:33 -0800
+ Sat, 26 Dec 2026 08:17:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Jim7U8Nr;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d03109f4cso3024488eec.0
-        for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 07:51:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798300293; x=1798905093; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5nYvhqJndmWVecmIcU1dzFea5z03WGgZRzwulADYTjo=;
-        b=Jim7U8NrV69DTla9nwfXyRTcnr5utAD6Kgc0g3tzD3fYkbh1FLQCzJO/7koAD2091F
-         fcbbw/Kzbe2Vo/xWg+5NIoO8h1frDT31tyoT7vID+1NxNTVidS2Jno3/GGTbFO94IEGg
-         kusTsU/emuuFoM5tYADxZnxkp871h9w7rcoNAkjaufaig+AeRChjrxrtGkDwqls5HGAU
-         OkwSJSVj+toMS6zd5VIHOKyqsnYFggmeNSbtTxXU5GdaNtinGTLeOESlx3s2S8go9cij
-         s1LK4RIvKIybRR101kgWScm6BAw6oCqI+IKGSYM92o79b+4gMRhCkPjCKai96Ll/BNL4
-         wDzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798300293; x=1798905093;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5nYvhqJndmWVecmIcU1dzFea5z03WGgZRzwulADYTjo=;
-        b=jf3gNO6VbBoMkIc1ps/kftGhMFUDVFDLW3grTkcdiYtBDDMAWb/MnGRdjh+2gZGyH+
-         r2m0cQyD9oeUCOak7HFnNo6QpdedT+p8GLVO4tZ7M1yWtWUIDQW1ydcWFkXaXihrpYai
-         XcqqaxDFhkND5XoBQYReff20gw5ZBmtyIXpUW5NhtnWxZxNyJqywyXUir8BWJpQMD50j
-         Qe+0mImPyxz2Ih+3CzBQVmf0M0DM12CjAXTL8oAMCh9lFN7oJ9VxsoNRDbAhlIhV4s3e
-         gvasWC3ONLGKklr6GAW06PMdGErDoUbxzteFAsa3qXrz9aXgHeTp8gZvLMKrlOiam+Ff
-         01cw==
-X-Gm-Message-State: AB4q+uE/WNVNDJWuHzViYZ5wCHj6maBqMTD0hUT5YmLLPw7T1/8q2IBW
-	+3BWgcyZPwFQ3IEGz51q2uqvNJSpr2SonextyOehYU9+qRMyLzBbC1MSNyQsaOrBpTI=
-X-Gm-Gg: AZFdTZf3UwVTubySyVf/HTdn/vnQEn/LFxxJv9IeaxDMDN0UkfpNuvU+gJPa6D9yc6z
-	ustPsJGQmp1EvhwF52k7SyqNYGWyzAJ4PvAfEJ4oMbY5181nbMWGs00yQ/MVEykdPjB/vnJ5cmB
-	iCaeGP0GnkNceckcxFEgR0gDCR2hfOocqKlWTR/LG3bNahA/BFsKwkNzAfPQSdp9DxBmxSakHXv
-	v9QWHMgo28kQ37HevfFfXlZs+vLV6gSrm6xXFfLZtg3F2ZGurneeo29blAuhSb+1hzSoy/dl8Qf
-	miuFqMsTBUiaAz+hpcXmVNU+ctPOVbqVmgCQWgdR3AbUxDlVZISWam874Ir236DWjApFUNmmmL8
-	D8qm82qyIlGK9NOXObpy1SJnQ8OeUyJjtRdKGdJJ2LR04/QoEXaDQ0kkO+k2LVxb9Nnrtx9Np+m
-	TR4F2Bi9nYhU+8tUF0CxCXnNDD9+4HzU8IKeH2Otb2muCoaIdckc1HD0KBJHEQg+lm3gAV84+mc
-	GK4dt67zN4JNyvYpLvxBhmHiNk1CvDThJNDlpXTI/iB2ARa4508BZI0lHcWQTWmIFeMolhtVseq
-	I+K30uTnsd4uQYzLHg1beT77BpB4S/xXBO4iBo9DjqsXnwA735196K6VDjuMAOdaSM9Mo1BvnmG
-	zQg7ZoUMlWuyuQX79H+msaTVwm/gLYWVIJBkv1aE2ufsr69h+6HhRyLCVPCMZZpof1UV1ywVD2d
-	h+yl+iBLGrI03WmS9QY5Ju7s2OtBUVhJg/PXQWw1TEpppeeb09/qxsIwk87sAY5EmFP1msvc6a9
-	6er8Ivslfa0ROeKpB0xipwsPTbxaDrKwffOUDxK4cHjMjxkZZkRAPLfQIMezxxlgi08vqAUHTOu
-	A9w+qOmpUKsgZiPKKZKNhy1Cpg==
-X-Received: by 2002:a05:7300:dc05:b0:38a:37a4:c403 with SMTP id 5a478bee46e88-38b18206227mr21973361eec.8.1798300293056;
-        Sat, 26 Dec 2026 07:51:33 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm69377028eec.4.2026.12.26.07.51.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 07:51:32 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [PATCH] sstate-cache-management: keep glibc and musl objects apart
-Date: Sat, 26 Dec 2026 07:51:22 -0800
-Message-ID: <20261226155122.2254697-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.98.0
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=lb6ybV26;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=68209aac76=venkata.navuduri@windriver.com)
+Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQGFLV43206914
+	for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 08:17:06 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=PPS06212021; bh=HotHy+f+Z
+	7ifOVV6G1Es1jBGDJmedB4+Wi58XXDVj1k=; b=lb6ybV26clDSh/I2pVPp20QKG
+	NaZEuzbNILWkZReAI2glSwviGfbGH4J5CEow6f6CP2Yt8lpdDWUc2SnElyR6JZlS
+	qsM2QQdqLoLF82H6pXuUP2xwBxvzk6rWzv7TiFzLbkXMSAtW/PxeZh6Gt1lVMvgT
+	Zc1YkxW9jxtxMTyB8wrjnaUfra/KtUI/0ejny3w1g3k8oCGuRE/jdAxxmw3hRWPl
+	xnbHPXJylf75CR+ByU9MUksEXtyyyEjWLqT5cJF/GBfu9bnjT+XlfuEUS9Pjac1U
+	vU7yhJ9u8pJDkti/5uoeTW7mtUtt3nfWnrabqh0SUMfeWrXTJnz9i/DbL4PXw==
+Received: from ala-exchng02.corp.ad.wrs.com (ala-exchng02.wrs.com [128.224.246.37])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jtdyj0353-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 08:17:05 -0800 (PST)
+Received: from ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) by
+ ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.1.2507.61; Sat, 26 Dec 2026 08:17:04 -0800
+Received: from oak-lpgbuild12.wrs.com (10.11.232.110) by
+ ALA-EXCHNG02.corp.ad.wrs.com (10.11.224.122) with Microsoft SMTP Server id
+ 15.1.2507.61 via Frontend Transport; Sat, 26 Dec 2026 08:17:04 -0800
+From: Venkata Adhitya Navuduri <Venkata.Navuduri@windriver.com>
+To: <openembedded-core@lists.openembedded.org>
+CC: <Randy.MacLeod@windriver.com>, <Ahmed.Merdan@windriver.com>,
+        "Venkata
+ Adhitya Navuduri" <Venkata.Navuduri@windriver.com>
+Subject: [PATCH] debianutils: upgrade 5.24 -> 5.25
+Date: Sat, 26 Dec 2026 16:17:02 +0000
+Message-ID: <20261226161702.3978834-1-Venkata.Navuduri@windriver.com>
+X-Mailer: git-send-email 2.49.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: b4IecBI58FzblM4pbUkQtFJ1SU8gFT2H
+X-Authority-Analysis: v=2.4 cv=Cbidd7rl c=1 sm=1 tr=0 ts=6b2fe881 cx=c_pps
+ a=Lg6ja3A245NiLSnFpY5YKQ==:117 a=Lg6ja3A245NiLSnFpY5YKQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22
+ a=iKiJcTA2PjBS6x5JeXcw:22 a=xNf9USuDAAAA:8 a=t7CeM3EgAAAA:8
+ a=AaUxI1j0dFjDR8SmoukA:9 a=3w6iy9BqfFbDrj__1GvT:22 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA2NCBTYWx0ZWRfXz0uvephktI/1
+ 7hbZtm0R7JVsvpMu3sXZP3by6vjmGbc6J8QjlZFPrSwaGA0utHqbmAd9I9arqcgOzmOKo6p+HTr
+ R+krTnA/6t6qvXEr+gu4zcE8L7Q85C6td4mS7zKLzIjWoHvLXbEHmm01VQGf8KYtnTZFS7tmSF4
+ t1kTBfIDo3dn33DfxtnQ8eEBqfchiMrzxhDRgdR/ZU6B8+VJtruoeXBpOd2pmHLahNrdi/0BnYd
+ eZtgVhL/YKEflxOmYWK7hdrrHI/1n3WLcQLXJ/aVkzZnJBYncdGdivvOZNbeLohngzgoBIxPGiZ
+ 6VuzZgUMo8K6bx4ML7yIYmO2W/q/fvxXjaMXcEqEbJ1QMKXyvljBs8x4XpyJysMRdVDklh3Rcsd
+ nVLd7ul/JykGAkqo3fmwaR1oEkde6tjUznx/FzSSOwXQxri/8GOecwq7/NJmKgf7s/px3GMaEFm
+ GLpQBaYBamrbWKJxBJQ==
+X-Proofpoint-ORIG-GUID: b4IecBI58FzblM4pbUkQtFJ1SU8gFT2H
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA2NCBTYWx0ZWRfX5FovvqaNgT81
+ 96wZoUes9ZEcJ1/dfaBG9+d28UmuRQhDlIFrbwosnzkDTYiE56yJm/L/L7hE8Vz4dhK0rdUy37c
+ VYjXMVHEz1ke6HhVH5aULTqrRZqlmjWxt+kdRW/wTTmSHCfEqJ93
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-26_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 adultscore=0 bulkscore=0 phishscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 lowpriorityscore=0 spamscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612260064
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 15:51:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253683
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 16:17:14 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253684
 Content-Type: text/plain; charset="utf-8"
 
---remove-duplicated keeps the newest object per recipe, package
-architecture and task. The target OS is not part of that key, so in a
-cache used by a glibc and a musl build the objects of one count as
-duplicates of the other and are removed. On a shared CI cache one run
-removed 605568 of 689782 files, and the glibc build had to start over.
+Release notes:
+https://salsa.debian.org/debian/debianutils/-/blob/debian/5.25/debian/changelog
 
-Add the package_target field of the file name to the key. It holds the
-package architecture, vendor and target OS. Objects of distros with a
-different TARGET_VENDOR are now kept as well.
+Changes in 5.25:
+- savelog: fix the gzip error message for "savelog -C -d".
+- ischroot: return a non-zero value unless the process is actually
+  inside a chroot (it returned 0 in unshare mode).
+- Man page fixes for add-shell, remove-shell, update-shells, run-parts
+  and which.
+- debian/copyright: remove the old FSF postal addresses.
 
-Add a selftest which builds m4 with both C libraries.
+The recipe has no local patches, so only LIC_FILES_CHKSUM and SRCREV
+change.
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+License-Update: the old FSF postal addresses were removed from
+debian/copyright. The license terms are unchanged.
+
+Tested on qemux86-64 with core-image-minimal including debianutils:
+the image has debianutils and debianutils-run-parts 5.25, and
+which, run-parts and savelog run. debianutils-native also builds.
+
+Note that run-parts --version still prints 5.24, because the upstream
+5.25 tag did not update DEBIANUTILS_VERSION in acinclude.m4.
+
+Signed-off-by: Venkata Adhitya Navuduri <Venkata.Navuduri@windriver.com>
 ---
- meta/lib/oeqa/selftest/cases/sstatetests.py | 9 +++++++++
- scripts/sstate-cache-management.py          | 4 +++-
- 2 files changed, 12 insertions(+), 1 deletion(-)
+ .../debianutils/{debianutils_5.24.bb => debianutils_5.25.bb}  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+ rename meta/recipes-support/debianutils/{debianutils_5.24.bb => debianutils_5.25.bb} (93%)
 
-diff --git a/meta/lib/oeqa/selftest/cases/sstatetests.py b/meta/lib/oeqa/selftest/cases/sstatetests.py
-index f6082887d0..e84d00885c 100644
---- a/meta/lib/oeqa/selftest/cases/sstatetests.py
-+++ b/meta/lib/oeqa/selftest/cases/sstatetests.py
-@@ -354,6 +354,15 @@ class SStateCacheManagement(SStateBase):
-         target_config.append('')
-         self.run_test_sstate_cache_management_script('m4', global_config,  target_config, ignore_patterns=['populate_lic'])
+diff --git a/meta/recipes-support/debianutils/debianutils_5.24.bb b/meta/recipes-support/debianutils/debianutils_5.25.bb
+similarity index 93%
+rename from meta/recipes-support/debianutils/debianutils_5.24.bb
+rename to meta/recipes-support/debianutils/debianutils_5.25.bb
+index 89522eb82d..cf5093e521 100644
+--- a/meta/recipes-support/debianutils/debianutils_5.24.bb
++++ b/meta/recipes-support/debianutils/debianutils_5.25.bb
+@@ -6,12 +6,12 @@ HOMEPAGE = "https://packages.debian.org/sid/debianutils"
+ BUGTRACKER = "https://bugs.debian.org/cgi-bin/pkgreport.cgi?pkg=debianutils;dist=unstable"
+ SECTION = "base"
+ LICENSE = "GPL-2.0-only AND SMAIL-GPL"
+-LIC_FILES_CHKSUM = "file://debian/copyright;md5=4b667f30411d21bc8fd7db85d502a8e9"
++LIC_FILES_CHKSUM = "file://debian/copyright;md5=68a71d0343c320440de349506f6d815f"
  
-+    def test_sstate_cache_management_script_using_tclibc(self):
-+        global_config = []
-+        target_config = []
-+        global_config.append('TCLIBC = "glibc"')
-+        target_config.append('')
-+        global_config.append('TCLIBC = "musl"')
-+        target_config.append('')
-+        self.run_test_sstate_cache_management_script('m4', global_config,  target_config, ignore_patterns=['populate_lic'])
-+
- class SStateHashSameSigs(SStateBase):
-     @skipIfNotFeature('wayland', 'Test requires wayland to be in DISTRO_FEATURES')
-     def sstate_hashtest(self, sdkmachine):
-diff --git a/scripts/sstate-cache-management.py b/scripts/sstate-cache-management.py
-index e77f0b0efb..927a8a4d9c 100755
---- a/scripts/sstate-cache-management.py
-+++ b/scripts/sstate-cache-management.py
-@@ -143,7 +143,9 @@ def remove_duplicated(args, paths):
-     keep = dict()
-     remove = list()
-     for p in valid_paths:
--        sstate_sig = ":".join([p.pn, p.sstate_pkgarch, p.bb_task, p.ext])
-+        # package_target has the target OS, e.g. linux or linux-musl. Without it
-+        # the objects of a glibc and a musl build count as duplicates.
-+        sstate_sig = ":".join([p.pn, p.package_target, p.sstate_pkgarch, p.bb_task, p.ext])
-         if sstate_sig not in keep:
-             keep[sstate_sig] = p
-         elif p.stat_result.st_mtime > keep[sstate_sig].stat_result.st_mtime:
+ SRC_URI = "git://salsa.debian.org/debian/debianutils.git;protocol=https;branch=master;tag=debian/${PV} \
+            "
+ 
+-SRCREV = "015efec85971f1ce0fcfe6e26180f574846036ca"
++SRCREV = "a592bf6b39b5aedae6b9212dce4b4df36b49e18f"
+ 
+ inherit autotools update-alternatives
+ 
