@@ -1,125 +1,97 @@
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.44917.1798303241952327086
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.270.1798307896762956189
  for <openembedded-core@lists.openembedded.org>;
- Sat, 26 Dec 2026 08:40:42 -0800
+ Sat, 26 Dec 2026 09:58:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=jeXzC8lt;
- spf=pass (domain: konsulko.com, ip: 209.85.221.47, mailfrom: filipe.pires@konsulko.com)
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so3278034f8f.3
-        for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 08:40:41 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=TCfvQJ8k;
+ spf=pass (domain: konsulko.com, ip: 209.85.216.48, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b9b4c43f12so1793104a91.1
+        for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 09:58:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798303240; x=1798908040; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1798307896; x=1798912696; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DsJPHegUTagGsQ2229Sy11YF/GpXVTvMZzrovvjS5Ac=;
-        b=jeXzC8ltg6qvVltvO0EGif0NnHLIfTMZjgahR7uJ6h9ukoHD+LbupG6le5QhhClW6U
-         Ny7Yf1YaJiPDebHgdHaNthy0xD4bS5s3QtWFMLb4vK4fqUNuSh+zspd+TuN51DrgRs4X
-         9PI7HQavMW7ltNtN9myR5SS6OJbjrUvLwypBE=
+        bh=eV84wbzbtLBgRknxND50NIoRgcjkyXYsWD3EN8IHgHY=;
+        b=TCfvQJ8kr494xuI8nll8vE760VbhUfNSIozGUvHRBUWYRJT3LAu0Qa13VV03VlmTtS
+         HWpjIOJrIpjf6iPNsYDveuOIqOB1tDfriAxlAm3BcoYc5o3xQmMaRN2K9R55B0lOyMQY
+         F7yX/3ChJYpRmRn3Fw5giBoHd/BL8xs555VAQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798303240; x=1798908040;
+        d=1e100.net; s=20260707; t=1798307896; x=1798912696;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DsJPHegUTagGsQ2229Sy11YF/GpXVTvMZzrovvjS5Ac=;
-        b=z9pHGFlROUb4IqaGbUnK6n0BGCG6+TL6OHz0vHLC+2+AO9qIw1eQ2Eo0AjWjmP8gFr
-         iJLX/ER7f9SzRpNgBICvE/xe6SVc5sklzypdIvrH4kpQVBBiByThpHeh5p4fNnCoAGm+
-         m2M1EO4xdoxincK8dCmEYa83CLkp+fyPLJwtSLYVWmu/v9YQ+wcO8WPUlCEuKW+YcVkM
-         2I1QI/tRCC0YqMvOloJwFDX5CBBujjyjdTV2gXNG7d9780gupZAJQ5nXpZEhevY89OOw
-         QlvVJmpTsmDzOawW1dZT3iYGzHok/FnhCeYgDiV32JscRbJtHlCxUCz3mGpr1Fpv+NIP
-         PkyQ==
-X-Gm-Message-State: AB4q+uH1/dFaA1t02dW9YwF5tBw6vVe/sl41zacnPYn/Sfi6jhJraPTm
-	TvLMQBponmDa5fQROtgV0zKmQ8uKgBbx8M7UgKrW8RV7p0UINbO8PFeZiJ+oy+5cX+Yeu4xEqMH
-	JiR2o5Aw=
-X-Gm-Gg: AZFdTZfFc5juxYFkOQJEtxavFvX1EWezJ5i1AO3H9Mr2zJ6bekxadJ9mZe5Gun1AqLN
-	6067GRqd+RoVUck2iGvDVx3K1TpM9aWMPmCEFhHeKj3UmmRTGh+7XFLxqQ7wEbvJ8XfU4WcDvjh
-	Q0M1zoLgCYp0O/LRDVjFn2Uzg0EPW9Ukp8uz7vcIVbM9orqu5HvdOsugUEQateUSJFaaxx1lvn2
-	IeZ4CoaZpbALJnJVmjANj14+vT6NzIbLQ+vw1vyDYm1wNL5AIOy04dub4q5xCCdHNAEBb1qPLaF
-	9tCiHWXkshmQ4D8hGdKG3kd2aOe9e6/hFOh/1+6GdQeBY5XJvOYXNLX/B31p+tirDx2IM4pItK+
-	m+rxsk7e1mqc8dWuMG7F40DNwwFsdfJUCfzB4FJQ2tTA+FickBdvYt/JAFJyFhkvvYclWARofor
-	MGakbkaZqqvYTieZsnWiybajfIPBxI46a+Wo5GjEd79ElfqehGLFre6d6zkDGt6ioY7d2g3hcZG
-	yuI9rRCKC5oZ+sRl8EFVoUzu72nX0NjjWJ7xGcn+iROK61dLo/ETEYsJHogM3ttrnjlpmIVm/Fs
-	flhVi3Rp1ZhSVvjZW5KBOJnNTUJmzStrFQGPrU3JjVxi20KYCxQSyLjR/j1zsfJ65EygC6hD1t+
-	+TPEy64IRURvIEKWfFjC6MA==
-X-Received: by 2002:a05:6000:2dc7:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4f00dc04f6fmr25470079f8f.43.1798303240083;
-        Sat, 26 Dec 2026 08:40:40 -0800 (PST)
-Return-Path: <filipe.pires@konsulko.com>
-Received: from thinkpad.lan ([2001:818:c3da:6c00:a4e3:eb54:80ab:d9ad])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635dbsm24174069f8f.22.2026.12.26.08.40.39
+        bh=eV84wbzbtLBgRknxND50NIoRgcjkyXYsWD3EN8IHgHY=;
+        b=jQZ7LaRA9KcC5Fij+w/zdHyEGE2HzI3kLvWImMh2odJjveXZil+TZP+FHB3NKCJ/xJ
+         jeS9HqB2Giy68fUF1Yxu4OiqUlVQulqGyTav7BpzMrUTKh7UmwEFT0PSg25e2qJBLWfA
+         bedvSgDSq0M0Eoi+MEHBamLPFhXjEVYeHXi/MoUHrCtBbHLliNrS5ojFV0bnTB48CpZf
+         /X+W1CtBDxANEwFxeb1NoXFQdR6GdeOV5XcwS0YWppK3s/2VsttsEApD5wALyAr/Q3jL
+         bXgds3ZKJOdd8e36L6YU91OnNBQr+HpTedcuNpnVBPYFW9bIOQybwv1IQitZqpavQpqE
+         chEw==
+X-Gm-Message-State: AB4q+uHi/Xbe9/b/27QAfP2dDb+ohjJx+I8JCBeaUnALql+D+c5ORvSH
+	3gkJ/i5k98aDTI5SwO6jTRe25lvhqoprlFraTLP1FGghzQh8s8nhIoUmAJrr3gwaj7QtSpC9rhS
+	8M/DO
+X-Gm-Gg: AZFdTZcHecMCZ6DfH1X6emTVKkKmns5OmQV8AWDClJoaPKKPHvjz1u+UWkpHmZ5ugvc
+	QOLXpzxL4c6P3q8zYbtubyIMcNaMXOPSreVyWEhV2iwhJ+HrLWd/19anMXUisljfw19UydGX1V1
+	kt12VYphoctlJnY5q2o3j6Kzww5xnbupgxRmkCC+E6RqD8U8W4z899x7rAct5yYetEKl5UCuaaB
+	Zv3TfI5DgMkQvk3QOI6a75xrt0QW5yOzOB3y7946Bd23fotsgMVVVT+L1UWDPAFJ9HFrnZ3alhl
+	L+XXzKmr8IoFGXJtfFhIrp2RUrqZGpQmvF0w0CToTBjCWQnOQieQ55GXJ4T5uMPaEy6okk8yhLK
+	BjxMkBnVuqCZ+ODB6uMHvr/OH4qAwoChXbKny6muJYUw80f/azEPd1DyOGHjBBrlMkFciH1ml8H
+	DhhTVbxGLCCQrhOCUWJ6iVW/SBoZrefKCAPg5EWYQGCSs42J31vVDwtm8qcScugzZYHbGDM8Kco
+	WIPzkD6NkZbUqXKPgRHPkLQABJECcNvMRlhvwBpgFhrIVfrHooJ9Ymj+JBHScSCMzXqWdjUt2JO
+	g37m+Y+LdgrJwRrIcC8g0Fr7mtuxfoLX0QSpSZaOV1IL/nrplm+eb6+fofYci2i7rxErErBAsjh
+	MASa0pjQ22/9iTV7KFNxPLKmf6caJN/XnPFf+y6X/cXWii/OI8TiCCB/GeIM=
+X-Received: by 2002:a17:90b:1f8f:b0:3b9:ba89:f94b with SMTP id 98e67ed59e1d1-3bbbaed360bmr12147580a91.2.1798307896084;
+        Sat, 26 Dec 2026 09:58:16 -0800 (PST)
+Return-Path: <tim.orling@konsulko.com>
+Received: from localhost ([2606:c800:6024:2000:112d:7d8c:64e5:758d])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm14058324a91.1.2026.12.26.09.58.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 08:40:39 -0800 (PST)
-From: Filipe Pires <filipe.pires@konsulko.com>
+        Sat, 26 Dec 2026 09:58:15 -0800 (PST)
+From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Richard Purdie <richard.purdie@linuxfoundation.org>,
-	Filipe Pires <filipe.pires@konsulko.com>
-Subject: [wrynose][PATCH] kernel-devicetree: Add missing function prefixes
-Date: Sat, 26 Dec 2026 16:40:38 +0000
-Message-ID: <20261226164038.1637479-1-filipe.pires@konsulko.com>
-X-Mailer: git-send-email 2.49.0
+Cc: Tim Orling <tim.orling@konsulko.com>
+Subject: [PATCH] python3-pyyaml: upgrade 6.0.4 -> 6.0.5
+Date: Sat, 26 Dec 2026 09:57:50 -0800
+Message-ID: <20261226175756.1203363-1-tim.orling@konsulko.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 16:40:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253685
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 17:58:20 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253686
 Content-Type: text/plain; charset="utf-8"
 
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
+Fixes merge key regressions and limits where base60 integers are
+constructed.
 
-There is an implicit ordering problem with this class and kernel.bbclass,
-since kernel.bbclass uses EXPORT_FUNCTIONS on these function and if the
-inherit ordering is wrong, the functions get broken.
+Changelog:
+https://github.com/yaml/pyyaml/blob/6.0.5/CHANGES
 
-The class is always included and always wants to append them. Therefore
-target the real functions we want to change.
+Tested with the python3-pyyaml ptest on qemux86-64.
 
-This makes the inherit order less fragile.
-
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit 350281188267d0ad7c7e44a6ae3990edcfbe0300)
-Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- meta/classes-recipe/kernel-devicetree.bbclass | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python/{python3-pyyaml_6.0.4.bb => python3-pyyaml_6.0.5.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-devtools/python/{python3-pyyaml_6.0.4.bb => python3-pyyaml_6.0.5.bb} (88%)
 
-diff --git a/meta/classes-recipe/kernel-devicetree.bbclass b/meta/classes-recipe/kernel-devicetree.bbclass
-index eff052b402..49c39e27ec 100644
---- a/meta/classes-recipe/kernel-devicetree.bbclass
-+++ b/meta/classes-recipe/kernel-devicetree.bbclass
-@@ -44,7 +44,7 @@ get_real_dtb_path_in_kernel () {
- 	echo "$dtb_path"
- }
+diff --git a/meta/recipes-devtools/python/python3-pyyaml_6.0.4.bb b/meta/recipes-devtools/python/python3-pyyaml_6.0.5.bb
+similarity index 88%
+rename from meta/recipes-devtools/python/python3-pyyaml_6.0.4.bb
+rename to meta/recipes-devtools/python/python3-pyyaml_6.0.5.bb
+index a61f8e2279..19b7b09535 100644
+--- a/meta/recipes-devtools/python/python3-pyyaml_6.0.4.bb
++++ b/meta/recipes-devtools/python/python3-pyyaml_6.0.5.bb
+@@ -4,7 +4,7 @@ HOMEPAGE = "https://pyyaml.org/"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=6d8242660a8371add5fe547adf083079"
  
--do_configure:append() {
-+kernel_do_configure:append() {
- 	if [ "${KERNEL_DEVICETREE_BUNDLE}" = "1" ]; then
- 		if echo ${KERNEL_IMAGETYPE_FOR_MAKE} | grep -q 'zImage'; then
- 			case "${ARCH}" in
-@@ -66,7 +66,7 @@ do_configure:append() {
- 	fi
- }
+-SRC_URI[sha256sum] = "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
++SRC_URI[sha256sum] = "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
  
--do_compile:append() {
-+kernel_do_compile:append() {
- 	if [ -n "${KERNEL_DTC_FLAGS}" ]; then
- 		export DTC_FLAGS="${KERNEL_DTC_FLAGS}"
- 	fi
-@@ -77,7 +77,7 @@ do_compile:append() {
- 	done
- }
- 
--do_install:append() {
-+kernel_do_install:append() {
- 	install -d ${D}/${KERNEL_DTBDEST}
- 	for dtbf in ${KERNEL_DEVICETREE}; do
- 		dtb=`normalize_dtb "$dtbf"`
-@@ -91,7 +91,7 @@ do_install:append() {
- 	done
- }
- 
--do_deploy:append() {
-+kernel_do_deploy:append() {
- 	for dtbf in ${KERNEL_DEVICETREE}; do
- 		dtb=`normalize_dtb "$dtbf"`
- 		dtb_ext=${dtb##*.}
+ SRC_URI += "\
+     https://raw.githubusercontent.com/yaml/pyyaml/a98fd6088e81d7aca571220c966bbfe2ac43c335/tests/test_dump_load.py;name=test \
 -- 
-2.49.0
+2.47.3
 
