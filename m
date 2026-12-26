@@ -1,41 +1,41 @@
-Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.37531.1798262028260992810
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.37530.1798262025348070339
  for <openembedded-core@lists.openembedded.org>;
- Fri, 25 Dec 2026 21:13:48 -0800
+ Fri, 25 Dec 2026 21:13:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=CVE9gUJ5;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=WO4m0kf8;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a2b0c4f4d5-2cc789f1-c175-426f-bbcf-c8f583e19660-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=cM/f0wB4;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=YX5O2ww4;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a2b0c4e959-db1d0c09-87d7-4101-a23b-a9787df11167-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798262027;
+	t=1798262024;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=nU7rEUtplmwtbj0ux/2lgF1c7cTN1UhIEgKUhLU1NC4=;
-	b=CVE9gUJ5IZaaAhyO38quQxQEYYpuJTRmyEaStcQ3XxNVpAZYnA/ZVsKhS9I9FO0N
-	6PQoLsl3/mYV23vB4YlVDEDSYJbNYjgW5Pw/yYXmuZkG2qztkxXEqdjTlStN9tF1mPg
-	Fk3KwjvcM49hxFW2cjohb6HVZ3WUbC5IuKDc8H1Q=
+	bh=XovvhkMdPcbFuofxVaFf7zj2rTMXDu/p65wFy+6eNuM=;
+	b=cM/f0wB4GYmJowJrVAgob/9Ic2epHte2SOXohHq6uJNuklGVMpJHOE0GlYvJlfLj
+	cjGRddJpBxiigflS/kVIu+ZupdMAikZGSrqoUFMzHpxhk0EaBJ0dDO49X/bthA3RdTz
+	TN4kJEXt44O2hEhNxyeLpqeMrD+8iYIUqAgA46WM=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798262027;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798262024;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=nU7rEUtplmwtbj0ux/2lgF1c7cTN1UhIEgKUhLU1NC4=;
-	b=WO4m0kf8oIRqwa1ry/YjeUWVcSjQclNypCe0SBr7AYswCddxnXLKl10+DVjtf3q8
-	mDPMu9OCyH3hSKJziZfnKhufQNlufgXHis01Zx8cIqY7F8igL2K1Jj+3wnsHjg771Pk
-	VSZU+jQmARcJP1cpvwqBqP9816yZShccmmSpiiB8=
-Content-Type: multipart/mixed; boundary="===============0864532823415641015=="
+	bh=XovvhkMdPcbFuofxVaFf7zj2rTMXDu/p65wFy+6eNuM=;
+	b=YX5O2ww4BH1IHQsa/Jouqx/LRU8MqmRAUky1KgRk3zLz/HDs9KwKm6T+w3bH43OX
+	H27qvLh3r7oMAaz8EJpjaVccK8DqxNojIGczQWHKq6qXkrf23vvhfrNtjjqK5o+8YzJ
+	paNilWVRf7cVYIX26r1c94YPAQmnUpHvm2kxbeik=
+Content-Type: multipart/mixed; boundary="===============7464431682509525426=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Vivek Puar <vpuar@qti.qualcomm.com>
+To: Ross Burton <ross.burton@arm.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] linux-firmware: upgrading to 20261224 FAILED
-Message-ID: <010101a2b0c4f4d5-2cc789f1-c175-426f-bbcf-c8f583e19660-000000@us-west-2.amazonses.com>
-Date: Sat, 26 Dec 2026 05:13:47 +0000
+Subject: [AUH] ruby: upgrading to 4.1.0 FAILED
+Message-ID: <010101a2b0c4e959-db1d0c09-87d7-4101-a23b-a9787df11167-000000@us-west-2.amazonses.com>
+Date: Sat, 26 Dec 2026 05:13:44 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.26-54.240.27.192
+X-SES-Outgoing: 2026.12.26-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 26 Dec 2026 05:13:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253680
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253678
 
---===============0864532823415641015==
+--===============7464431682509525426==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,14 +43,17 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *linux-firmware* to *20261224* has Failed (devtool error).
+that the automatic attempt to upgrade the recipe(s) *ruby* to *4.1.0* has Failed (devtool error).
 
 Detailed error information:
 
-The following devtool command failed:  upgrade linux-firmware -V 20261224
+The following devtool command failed:  upgrade ruby -V 4.1.0
 NOTE: Reconnecting to bitbake server...
 Loading cache...done.
-Loaded 2018 entries from dependency cache.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the x86_64 sysroot...done.
 NOTE: Resolving any missing task queue dependencies
 
 Build Configuration:
@@ -105,28 +108,122 @@ NOTE: Writing buildhistory
 NOTE: Writing buildhistory took: 0 seconds
 Adding changed files:   0% |                                   | ETA:  --:--:--
 Adding changed files:   0% |                                   | ETA:  --:--:--
-Adding changed files:  19% |#######                             | ETA:  0:00:03
-Adding changed files:  39% |##############                      | ETA:  0:00:02
-Adding changed files:  59% |#####################               | ETA:  0:00:01
-Adding changed files:  79% |############################        | ETA:  0:00:00
+Adding changed files:   0% |                                    | ETA:  0:00:12
+Adding changed files:   1% |                                    | ETA:  0:00:09
+Adding changed files:   2% |#                                   | ETA:  0:00:08
+Adding changed files:   3% |#                                   | ETA:  0:00:07
+Adding changed files:   4% |#                                   | ETA:  0:00:07
+Adding changed files:   5% |##                                  | ETA:  0:00:07
+Adding changed files:   6% |##                                  | ETA:  0:00:07
+Adding changed files:   7% |##                                  | ETA:  0:00:07
+Adding changed files:   8% |###                                 | ETA:  0:00:07
+Adding changed files:   9% |###                                 | ETA:  0:00:06
+Adding changed files:  10% |###                                 | ETA:  0:00:06
+Adding changed files:  11% |####                                | ETA:  0:00:06
+Adding changed files:  12% |####                                | ETA:  0:00:06
+Adding changed files:  13% |####                                | ETA:  0:00:06
+Adding changed files:  14% |#####                               | ETA:  0:00:06
+Adding changed files:  15% |#####                               | ETA:  0:00:06
+Adding changed files:  16% |#####                               | ETA:  0:00:05
+Adding changed files:  17% |######                              | ETA:  0:00:05
+Adding changed files:  18% |######                              | ETA:  0:00:05
+Adding changed files:  19% |######                              | ETA:  0:00:06
+Adding changed files:  20% |#######                             | ETA:  0:00:06
+Adding changed files:  21% |#######                             | ETA:  0:00:05
+Adding changed files:  22% |########                            | ETA:  0:00:05
+Adding changed files:  23% |########                            | ETA:  0:00:05
+Adding changed files:  24% |########                            | ETA:  0:00:05
+Adding changed files:  25% |#########                           | ETA:  0:00:05
+Adding changed files:  26% |#########                           | ETA:  0:00:05
+Adding changed files:  27% |#########                           | ETA:  0:00:05
+Adding changed files:  28% |##########                          | ETA:  0:00:05
+Adding changed files:  29% |##########                          | ETA:  0:00:05
+Adding changed files:  30% |##########                          | ETA:  0:00:05
+Adding changed files:  31% |###########                         | ETA:  0:00:04
+Adding changed files:  32% |###########                         | ETA:  0:00:04
+Adding changed files:  32% |###########                         | ETA:  0:00:04
+Adding changed files:  33% |############                        | ETA:  0:00:04
+Adding changed files:  34% |############                        | ETA:  0:00:04
+Adding changed files:  35% |############                        | ETA:  0:00:04
+Adding changed files:  36% |#############                       | ETA:  0:00:04
+Adding changed files:  37% |#############                       | ETA:  0:00:04
+Adding changed files:  38% |#############                       | ETA:  0:00:04
+Adding changed files:  39% |##############                      | ETA:  0:00:04
+Adding changed files:  40% |##############                      | ETA:  0:00:03
+Adding changed files:  41% |###############                     | ETA:  0:00:03
+Adding changed files:  42% |###############                     | ETA:  0:00:03
+Adding changed files:  43% |###############                     | ETA:  0:00:03
+Adding changed files:  44% |################                    | ETA:  0:00:03
+Adding changed files:  45% |################                    | ETA:  0:00:03
+Adding changed files:  46% |################                    | ETA:  0:00:03
+Adding changed files:  47% |#################                   | ETA:  0:00:03
+Adding changed files:  48% |#################                   | ETA:  0:00:03
+Adding changed files:  49% |#################                   | ETA:  0:00:03
+Adding changed files:  50% |##################                  | ETA:  0:00:03
+Adding changed files:  51% |##################                  | ETA:  0:00:03
+Adding changed files:  52% |##################                  | ETA:  0:00:03
+Adding changed files:  53% |###################                 | ETA:  0:00:03
+Adding changed files:  54% |###################                 | ETA:  0:00:03
+Adding changed files:  55% |###################                 | ETA:  0:00:02
+Adding changed files:  56% |####################                | ETA:  0:00:02
+Adding changed files:  57% |####################                | ETA:  0:00:02
+Adding changed files:  58% |####################                | ETA:  0:00:02
+Adding changed files:  59% |#####################               | ETA:  0:00:02
+Adding changed files:  60% |#####################               | ETA:  0:00:02
+Adding changed files:  61% |#####################               | ETA:  0:00:02
+Adding changed files:  62% |######################              | ETA:  0:00:02
+Adding changed files:  63% |######################              | ETA:  0:00:02
+Adding changed files:  64% |#######################             | ETA:  0:00:02
+Adding changed files:  64% |#######################             | ETA:  0:00:02
+Adding changed files:  65% |#######################             | ETA:  0:00:02
+Adding changed files:  66% |########################            | ETA:  0:00:02
+Adding changed files:  67% |########################            | ETA:  0:00:02
+Adding changed files:  68% |########################            | ETA:  0:00:02
+Adding changed files:  69% |#########################           | ETA:  0:00:02
+Adding changed files:  70% |#########################           | ETA:  0:00:01
+Adding changed files:  71% |#########################           | ETA:  0:00:01
+Adding changed files:  72% |##########################          | ETA:  0:00:01
+Adding changed files:  73% |##########################          | ETA:  0:00:01
+Adding changed files:  74% |##########################          | ETA:  0:00:01
+Adding changed files:  75% |###########################         | ETA:  0:00:01
+Adding changed files:  76% |###########################         | ETA:  0:00:01
+Adding changed files:  77% |###########################         | ETA:  0:00:01
+Adding changed files:  78% |############################        | ETA:  0:00:01
+Adding changed files:  79% |############################        | ETA:  0:00:01
+Adding changed files:  80% |############################        | ETA:  0:00:01
+Adding changed files:  81% |#############################       | ETA:  0:00:01
+Adding changed files:  82% |#############################       | ETA:  0:00:01
+Adding changed files:  83% |##############################      | ETA:  0:00:01
+Adding changed files:  84% |##############################      | ETA:  0:00:01
+Adding changed files:  85% |##############################      | ETA:  0:00:00
+Adding changed files:  86% |###############################     | ETA:  0:00:00
+Adding changed files:  87% |###############################     | ETA:  0:00:00
+Adding changed files:  88% |###############################     | ETA:  0:00:00
+Adding changed files:  89% |################################    | ETA:  0:00:00
+Adding changed files:  90% |################################    | ETA:  0:00:00
+Adding changed files:  91% |################################    | ETA:  0:00:00
+Adding changed files:  92% |#################################   | ETA:  0:00:00
+Adding changed files:  93% |#################################   | ETA:  0:00:00
+Adding changed files:  94% |#################################   | ETA:  0:00:00
+Adding changed files:  95% |##################################  | ETA:  0:00:00
+Adding changed files:  96% |##################################  | ETA:  0:00:00
+Adding changed files:  96% |##################################  | ETA:  0:00:00
+Adding changed files:  97% |################################### | ETA:  0:00:00
+Adding changed files:  98% |################################### | ETA:  0:00:00
 Adding changed files:  99% |################################### | ETA:  0:00:00
-Adding changed files: 100% |####################################| Time: 0:00:03
+Adding changed files: 100% |####################################| Time: 0:00:06
 
 INFO: Extracting current version source...
 INFO: Extracting upgraded version source...
-INFO: Fetching https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-20261224.tar.xz...
-INFO: Rebasing devtool onto 34dc8ea8f1963d36eabfa5536df120b91d2363b6
-Traceback (most recent call last):
-  File "/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/scripts/devtool", line 359, in <module>
-    ret = main()
-  File "/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/scripts/devtool", line 345, in main
-    ret = args.func(args, config, basepath, workspace)
-  File "/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/scripts/lib/devtool/upgrade.py", line 881, in upgrade
-    new_licenses = _extract_licenses(srctree_s, (rd.getVar('LIC_FILES_CHKSUM') or ""))
-  File "/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/scripts/lib/devtool/upgrade.py", line 539, in _extract_licenses
-    with open(os.path.join(srcpath, path), 'rb') as f:
-         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/linux-firmware/LICENSES/LICENCE.adsp_sst'
+INFO: Fetching https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz...
+INFO: Rebasing devtool onto fb0258f776a46d05d7a67efc714f373c3c9bb9ea
+WARNING: Command 'git rebase fb0258f776a46d05d7a67efc714f373c3c9bb9ea' failed:
+CONFLICT (modify/delete): .bundle/gems/rdoc-7.0.4/lib/rdoc/generator/json_index.rb deleted in HEAD and modified in 33d4e438 (rdoc: build reproducible documentation).  Version 33d4e438 (rdoc: build reproducible documentation) of .bundle/gems/rdoc-7.0.4/lib/rdoc/generator/json_index.rb left in tree.
+
+ERROR: Execution of 'git checkout devtool' failed with exit code 1:
+error: you need to resolve your current index first
+.bundle/gems/rdoc-7.0.4/lib/rdoc/generator/json_index.rb: needs merge
+
 
 
 Please review the attached files for further information and build/update failures.
@@ -134,4 +231,4 @@ Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi
 
 Regards,
 The Upgrade Helper
---===============0864532823415641015==--
+--===============7464431682509525426==--
