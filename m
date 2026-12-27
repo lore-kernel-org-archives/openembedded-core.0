@@ -1,41 +1,41 @@
-Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9452.1798355962593020296
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9451.1798355961637017160
  for <openembedded-core@lists.openembedded.org>;
- Sat, 26 Dec 2026 23:19:22 -0800
+ Sat, 26 Dec 2026 23:19:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=tGmKvDFx;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=BVTWHm/q;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a2b65e4770-eaba389b-e145-4afa-8677-b422c3ca10ce-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=l0XOhuMY;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=S8D/i8a0;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a2b65e440e-83c460e4-cd09-4a94-b886-f142bda0e56d-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798355961; i=@automation.yoctoproject.org;
+	t=1798355960; i=@automation.yoctoproject.org;
 	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=3fVxhpVF3HK/Lh8WyCsGtpnIWmnBtu0WRk9cRliKUFk=;
-	b=tGmKvDFxbAnwd95YV4Qe2ZKBSXjf3/pEL/oXLqaZ2IE7wBbckDsG7hcz2cCVf4l3
-	0zB2qbrjQRUUpNE3y/HtROvPb61XvhEcKbjr94SVDC5Wx/zGjW/gbfTxIZeo8bBYPil
-	uyTdi3u31qO7qaXLyAlZVVgvJ6rtdVcPlPJnkoPk=
+	bh=ZRnKczeZN6BeLR+bArFw6q34exeyLw2OOR20mmPhegc=;
+	b=l0XOhuMYcDZn8RbsfzkXwY5/nJ4PKOBR2JOWi8xYtZLhlJtF39YxwpwnTd+xMwCz
+	maKujnxyxEe2AZLyDaWpl+uNz5H62dkvtwbpQKhTGynbyJCb3KGeAFLFKEZ5aZS5OT9
+	W9pP31Ssf+Mxc+2s/4Xqf6dxM/l1xMrdMwh9MCfk=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798355961;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798355960;
 	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=3fVxhpVF3HK/Lh8WyCsGtpnIWmnBtu0WRk9cRliKUFk=;
-	b=BVTWHm/qtpf2fjp3jJxRWydU8RLgvCaSDWqideRVnRpwxTUeFbYgfxBtewbn++TS
-	ddBvr/WnGniqP5cpkFe98o6PwwchsSaCMNZoLdeee/DpZOflCil9vyNcDd5Wl7TCn9H
-	d9ASSDEBtuTT0o9if6tFMRe9YoDJBD/LO4mj2L68=
+	bh=ZRnKczeZN6BeLR+bArFw6q34exeyLw2OOR20mmPhegc=;
+	b=S8D/i8a0RcpGsKwfyFIfM7Pcua3SDbqhlggqo2xSE/LtClbkpF0MtKXaxw67YlLR
+	MnEKF46aqUsDRlXID5yKxn1atlzZcm0hcHMdHrnHQZkl9wrFELueZi66DvJGygZe7vz
+	tfS6Pwqhl4/g8BsOgL6J8Zxl3T1NbyMA6CME7pA8=
 From: patchtest@automation.yoctoproject.org
 To: Naveen Saini <saini.naveen@zohomail.in>
 CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [PATCH 3/9] vulkan-volk: upgrade 1.4.363.0 -> 1.4.370.0
-In-Reply-To: <20261227070349.17895-3-saini.naveen@zohomail.in>
-References: <20261227070349.17895-3-saini.naveen@zohomail.in>
+Subject: Patchtest results for [PATCH 2/9] vulkan-loader: upgrade 1.4.363.0 -> 1.4.370.0
+In-Reply-To: <20261227070349.17895-2-saini.naveen@zohomail.in>
+References: <20261227070349.17895-2-saini.naveen@zohomail.in>
 MIME-Version: 1.0" +         "
 Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a2b65e4770-eaba389b-e145-4afa-8677-b422c3ca10ce-000000@us-west-2.amazonses.com>
-Date: Sun, 27 Dec 2026 07:19:21 +0000
+Message-ID: <010101a2b65e440e-83c460e4-cd09-4a94-b886-f142bda0e56d-000000@us-west-2.amazonses.com>
+Date: Sun, 27 Dec 2026 07:19:20 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.27-54.240.27.31
+X-SES-Outgoing: 2026.12.27-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 07:19:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253709
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253708
 
 --NextPart
 Content-Type: text/plain
@@ -45,7 +45,7 @@ or more issues with the patch. Please see the log below for
 more information:
 
 ---
-Testing patch /home/patchtest/share/mboxes/3-9-vulkan-volk-upgrade-1.4.363.0---1.4.370.0.patch
+Testing patch /home/patchtest/share/mboxes/2-9-vulkan-loader-upgrade-1.4.363.0---1.4.370.0.patch
 
 FAIL: test commit message presence: Please include a commit message on your patch explaining the change (test_mbox.TestMbox.test_commit_message_presence)
 
