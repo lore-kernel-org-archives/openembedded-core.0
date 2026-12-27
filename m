@@ -1,63 +1,92 @@
-Received: from sender-pp-o92.zoho.in (sender-pp-o92.zoho.in [103.117.158.92])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.9390.1798355046278546626
+Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9454.1798355965145676278
  for <openembedded-core@lists.openembedded.org>;
- Sat, 26 Dec 2026 23:04:06 -0800
+ Sat, 26 Dec 2026 23:19:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: signature did not verify: crypto/rsa: verification error" header.i=@zohomail.in header.s=zoho header.b=Fq/+oOvY;
- spf=pass (domain: zohomail.in, ip: 103.117.158.92, mailfrom: saini.naveen@zohomail.in)
-ARC-Seal: i=1; a=rsa-sha256; t=1798355041; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=TDq8CcSI2H9vIX8CTEgcfNy5eqzc4CyuSSwlJiT3wmVkF8Zj3M8a2fAs2YR0U/C1L4qs7gwtDMhXx/1FWeen4qgdwMGRP1/IZlHhIMfYVYagnaqfvvObP7fqUJr4yGS/kgVySTayETzOhIUwc+AbkMZW8zmL2eEukm6ATKvRHCM=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1798355041; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=uaCIVHXtz3UG5SwmsNpBKrq8X8FVS9hjiLWVSdLQCms=; 
-	b=IVn26+oTNwjp90ax3fFBApSKASi7Lb0qm2AgnoYVJsYs++pkX25x0iqCoGOq8RN9UpIlmu8qcel6HPh8ylsQ8VYx5qV3gXs4oCvhEZP7/HY1YeZXi/RW6YWxxOFA0SSMNoBd29NmLBDqdAmVuwhhdiLqNSFUMq3foXESHC2aW1U=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=zohomail.in;
-	spf=pass  smtp.mailfrom=saini.naveen@zohomail.in;
-	dmarc=pass header.from=<saini.naveen@zohomail.in>
-DKIM-Signature: a=rsa-sha256; b=Fq/+oOvYne0D6yhaVyT86sXvI7U+NBw56lh7MBOEypvqEw5DYqbn5FRyg2R+VJ9NFOkS+Md5SL9H2ZeZHKc142Vb2dO+pWOylVKVmYaNJFi5tjLDLdDEm6nnHoFioy/qgxpbHgLRO3OFAdMQWGDLUKWC+/mrG7SFiPbSn3hQqq0=; c=relaxed/relaxed; s=zoho; d=zohomail.in; v=1; bh=uaCIVHXtz3UG5SwmsNpBKrq8X8FVS9hjiLWVSdLQCms=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1798355039654713.7958571648799;
-	Sun, 27 Dec 2026 12:33:59 +0530 (IST)
-From: Naveen Saini <saini.naveen@zohomail.in>
-To: openembedded-core@lists.openembedded.org
-Cc: Naveen Saini <saini.naveen@zohomail.in>
-Subject: [PATCH 3/9] vulkan-volk: upgrade 1.4.363.0 -> 1.4.370.0
-Date: Sun, 27 Dec 2026 12:33:43 +0530
-Message-ID: <20261227070349.17895-3-saini.naveen@zohomail.in>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227070349.17895-1-saini.naveen@zohomail.in>
-References: <20261227070349.17895-1-saini.naveen@zohomail.in>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+ dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=Bj1/Pp4Q;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Dn1P8GC0;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a2b65e523b-4b588cb8-02c9-4437-8750-60c4023e5dff-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1798355964; i=@automation.yoctoproject.org;
+	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
+	bh=D4UzSXNu/O7igK2s9OtSN4nwcx469MLtHlTXAwII4PE=;
+	b=Bj1/Pp4QHOZqmZ5uPLtOGt1GlzD2mkznS775cj6TwzaSmsc9g9nvK3iwAyWHH6lx
+	8suZNlX1PwQ/bgyzjo/2ScykhNYpmibU8oImwNc71hBEyI3zH7kqeCaeqhXuKogkbbA
+	bcVqjO2FMLPvYJTbYfpeUZYx6lluUFO1wMnHmqE8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798355964;
+	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
+	bh=D4UzSXNu/O7igK2s9OtSN4nwcx469MLtHlTXAwII4PE=;
+	b=Dn1P8GC0FMEVnh6LPjBW3tXrtsOco+XwIelsB5aFADvtxb6v7hWccsG2hsm2iGEg
+	cxsMJjOw7pQDOybg1WsSLXuJu9c27HxTfeIq3kEwp24Mp5anmStfAVhmx8TQnp9wTPX
+	Qory4Zud0fED63O6J2blnkFPFwZELDUQwh6Cv9HE=
+From: patchtest@automation.yoctoproject.org
+To: Naveen Saini <saini.naveen@zohomail.in>
+CC: openembedded-core@lists.openembedded.org
+Subject: Patchtest results for [PATCH 9/9] glslang: upgrade 1.4.363.0 -> 1.4.370.0
+In-Reply-To: <20261227070349.17895-9-saini.naveen@zohomail.in>
+References: <20261227070349.17895-9-saini.naveen@zohomail.in>
+MIME-Version: 1.0" +         "
+Content-type: Multipart/Mixed;boundary="NextPart"
+Message-ID: <010101a2b65e523b-4b588cb8-02c9-4437-8750-60c4023e5dff-000000@us-west-2.amazonses.com>
+Date: Sun, 27 Dec 2026 07:19:24 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.12.27-54.240.27.193
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 07:04:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253699
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 07:19:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253712
 
-Signed-off-by: Naveen Saini <saini.naveen@zohomail.in>
+--NextPart
+Content-Type: text/plain
+
+Thank you for your submission. Patchtest identified one
+or more issues with the patch. Please see the log below for
+more information:
+
 ---
- .../{vulkan-volk_1.4.363.0.bb => vulkan-volk_1.4.370.0.bb}      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/vulkan/{vulkan-volk_1.4.363.0.bb => vulkan-volk_1.4.370.0.bb} (95%)
+Testing patch /home/patchtest/share/mboxes/9-9-glslang-upgrade-1.4.363.0---1.4.370.0.patch
 
-diff --git a/meta/recipes-graphics/vulkan/vulkan-volk_1.4.363.0.bb b/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb
-similarity index 95%
-rename from meta/recipes-graphics/vulkan/vulkan-volk_1.4.363.0.bb
-rename to meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb
-index b336428595..78339d5cba 100644
---- a/meta/recipes-graphics/vulkan/vulkan-volk_1.4.363.0.bb
-+++ b/meta/recipes-graphics/vulkan/vulkan-volk_1.4.370.0.bb
-@@ -10,7 +10,7 @@ LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE.md;md5=cfcbdd69e15396e371f639c69acf40bf"
- 
- SRC_URI = "git://github.com/zeux/volk.git;branch=master;protocol=https;tag=vulkan-sdk-${PV}"
--SRCREV = "54fc0d7a72887cbfc5b030d26897b2b40ac53fb8"
-+SRCREV = "14a0f437cd0991f7615044b0664d2fc297e95363"
- 
- REQUIRED_DISTRO_FEATURES = "vulkan"
- 
--- 
-2.43.0
+FAIL: test commit message presence: Please include a commit message on your patch explaining the change (test_mbox.TestMbox.test_commit_message_presence)
 
+PASS: pretest src uri left files (test_metadata.TestMetadata.pretest_src_uri_left_files)
+PASS: test CVE check ignore (test_metadata.TestMetadata.test_cve_check_ignore)
+PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
+PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
+PASS: test author valid (test_mbox.TestMbox.test_author_valid)
+PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
+PASS: test lic files chksum modified not mentioned (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
+PASS: test max line length (test_metadata.TestMetadata.test_max_line_length)
+PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
+PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
+PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
+PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
+PASS: test src uri left files (test_metadata.TestMetadata.test_src_uri_left_files)
+PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
+
+SKIP: pretest pylint: No python related patches, skipping test (test_python_pylint.PyLint.pretest_pylint)
+SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
+SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
+SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
+SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
+SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
+SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
+SKIP: test pylint: No python related patches, skipping test (test_python_pylint.PyLint.test_pylint)
+SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
+SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
+
+---
+
+Please address the issues identified and
+submit a new revision of the patch, or alternatively, reply to this
+email with an explanation of why the patch should be accepted. If you
+believe these results are due to an error in patchtest, please submit a
+bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
+under 'Yocto Project Subprojects'). For more information on specific
+failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
+you!
+
+--NextPart
+
+
+--NextPart--
