@@ -1,93 +1,106 @@
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12055.1798372420327447655
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12143.1798372515873288886
  for <openembedded-core@lists.openembedded.org>;
- Sun, 27 Dec 2026 03:53:40 -0800
+ Sun, 27 Dec 2026 03:55:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=U5lDBosA;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.52, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so32688085e9.2
-        for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 03:53:40 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=D/avEa6U;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.46, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so31390955e9.0
+        for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 03:55:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1798372419; x=1798977219; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1798372514; x=1798977314; darn=lists.openembedded.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=/48JHpQJdADGbd9Cdwhq9Pn56unbm2+YUrBjGY8XKro=;
-        b=U5lDBosA/m3PRjXl3CdkVZlIAlRYvgT66YSPu6CRmrVJf7FWgrBg6ZCw1MhuZa5+RL
-         nssYBsdHaBloxEwbmQYsH/nasm3UcoVA8e3gw3ldyLTI2aao4XQETYQTBGBPWjSaOHgN
-         yCZr/Jw1NDI7xD0gKoeyzEVO97iYfmTyHgJOQ=
+         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6G+iNbnLJOj6kCuyV4sUSFb56oOkrPg1UWdJ+Bdyl3M=;
+        b=D/avEa6UztR2qxGUxebpZm7ayHOf/yCFc4Kj8liDxSCN5NhXlV3IJnTeb7UQckmmJd
+         68hNeh7SCzsRm/iKrxtwXXlmEFTxT7ChadUj47QuDRRZLfPcSSgBFEehMbFjmwMfY3pH
+         y/aPWqzdvD8Bs9hU6i1jjUmA44jwLXpXPZRKY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798372419; x=1798977219;
+        d=1e100.net; s=20260707; t=1798372514; x=1798977314;
         h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/48JHpQJdADGbd9Cdwhq9Pn56unbm2+YUrBjGY8XKro=;
-        b=hOYhtAjIW5UvLgDQBi/wehqJtjDYHWXYG5urnAPSwm2kiiA396xj1f0DxsCoADUBzg
-         MFPOZ5jvpHeMXef5TrMSRc+vm3N7T6MKBSGQjM2edptjTMDv6EM2j4MT/QbojAFkd5jh
-         qrMLSkyDnwPxipPcpmcbZeOoyrgkgjI6xw4DwAHuNhjfX7wy03EVkbSUbiX6UWfcoEan
-         WORSma6aBOAw+1Mwkozjc7M5c9eSSFlGZesS4WIDY5MHTSC192kYDq89Hn0PfSlJ8Re6
-         ChGPh2GBzzs15yR8X48vVl5ozMcKuZkNLLTpWL5eLm2htSbMGT29S99AuqHImMnNK+XA
-         nitw==
-X-Forwarded-Encrypted: i=1; AL+hErFpPzc+wrSbuH6AsMdTpHl5Y+jRa9G6zwyqJEMn/cySbb9tUUeq01CmYNr+9Ye1cICpVHuuXTK43CxA9Bqbf239ZA==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uGIljkALJwER7K9Z+UVuceYKapYm4l3/gOrvA7QRFQeliYBrPpg
-	vQ3bJF6AH7wKPs/lXASDSwC8OCS+p9Uj38WOeUmXuoDaGdXJMjMRxa0tda6pzerJC2Y=
-X-Gm-Gg: AZFdTZdS58LsG1GIPJC2BsNfLDH6oU3GtX3xU8sCg3zKqDQfvxTMK+b67Ko6HwaXGUa
-	BOPJ7eSf9Em8CoO4Iu7rSCnqCe+x7b/whO2Miqp+c6i258t5uqh5XgTW328ZKaRVSGsrkwCPYwv
-	Y6w3Sz4tHAC2wgvA9lcUZdMuMfGA75leQF9h/jsxWYNj5JCO9bJXjJbSxUQfPxtiT/5+bjkX/h+
-	VgEKMFSWE9lm3YGt3ztQN4cPV5b+2Uxwxkfc8fXqAIu1dqb3ow4bmGIvA0N1YVbWfWxjynCRC9L
-	skzfRLpVfC8YzqZcuj3SBqNtclgdify2FQnCVYbbQEWn5VaICks2xAR59ou9+jzHuygDGRzEYbK
-	9JICEL5oW1Ne9dgEY+L7hsJ+zdWb5uwmeWRmzZHOVUuneB72ETe+OmkU/HEetZwFjYfjBjqjEg4
-	l4/nZ8NoxkjB7zHznyEdNd2Mi2T9mYohB0InGiy/lDSNhf8vVYgAI+a/bHoQcJe+8cQ6SYNSMhP
-	Q9X6AgSQBTPZWVj5KVxmLa9sgotjdToVHWtJwbG/qe/wlQwD4/bjoDnmjNTrAcilCq+z/Kn2KUV
-	Ql/79tFRquZfHFQO1QR07izopdKTF8SK4D1OFw/AQTzgA3diVe1m5EFjoy89AEVFX1/HbSyRYzU
-	JOXvBNMG7cjlHYw2aFkr4JJSGpHJ2Dt6npupETpc=
-X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id 5b1f17b1804b1-4bdcf85bb9bmr216364735e9.4.1798372418562;
-        Sun, 27 Dec 2026 03:53:38 -0800 (PST)
+        bh=6G+iNbnLJOj6kCuyV4sUSFb56oOkrPg1UWdJ+Bdyl3M=;
+        b=1OVEK9WcWnqJNZs0cI/V0oV5BmMDv9amxXhs/J0rmMe/siNSyA6ymTIsC4DD0Lncwj
+         tPTiVSoLBT5joKY26q9mjRoFJ4jslcXE48YnJOxjiDMymYYIaRDVl0XzYF46yf6qB+Cq
+         +vt4/W1wy+pNF8dzLd5ifPY0Xu4MWgk56COLDLQfji6YSkO/9trHBaanZfdSzCngNO6q
+         L2ZZibFr+5xt3cubPn2gDyqd5ubs+/qgilpCVyXt6X3XMqMIIX9ERPbcrzww2JHuy8Co
+         Ml02/nTZkCBax9Sk28Ndt2l4SoJSgGuv0relfyOduyFaBzez+uUF0Q5zGQFxRamP5PHj
+         /ORA==
+X-Forwarded-Encrypted: i=1; AL+hErEoFUXd6w+ZZyF4su4hubmjVJb90QCuw7kPCgtR7ejNh6QH6kkoyGLlwNuwqWcdYox3hNKwJuD/drPgPIVAaIdZTg==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHrE1SquL6JTe7kFg+6v9xYuKKb7e+0c/b0IcgWLJIlT8AwSZx6
+	O9NMaacqjZbO8cHBMfyUdnUjjTM2vtuE2SMJYbKbTyKFaodjxsCeyAqWcSY3UPu8UpraCMktOB4
+	cHsccrR8=
+X-Gm-Gg: AZFdTZeqQjmbMib8cKFDZyCt9wmYZAFWSK6ekV7VehryvNs3iPTYBLs99uRaP9Ccnpa
+	ClY0d4u9wttRpSCNYqGUdUyk/i108heYn14rkymjYvTwJLITrPb6U8lhzwpmo6Nq4FcjrQbxFbG
+	C7q3yDfKpiP48+CIU4yAgXsNN3lc8aScIhJYLyYsMp6iaoKoLTYwxLxE87a1vBKyfafscNb4eeR
+	cQbIAkxK8Adwn4uhIh2f4MbFyF/Q/RTrjbwqM3z0cNL43mqjLoXEgSKtCwTZErHY4reVd5qslqF
+	rMr3lskVDDUC71DM1w6u2PYy1c4rd1Aipy9NJAUnFrcQBz56X3N9NOQFc+kcAmGnH8Uqdsh29Ru
+	Y1inBl8VN5mA0MUdvcD624stdEcgG5WoysP/6TgECsF/4WIjL2k+CxIhq38j1DOnZiUQbW7ydgG
+	mtgF1jG9FM35w/HqpDjIfDajuNli690To/drOLi6lsdIIzk439q31Ri+mzkbW23opWyeEELW9FG
+	t/7NOXDk98QII+YY4O9CKktViuQPxSrOXlM15HiwlXtikcmJM9raTCliNMSmQKbspWaTEgJiBZx
+	2GudnpgbWaaG6l1Usgptlt6VlHSP80PmBVu7vbHOOZV5Hkqf5/SmjI7E1Pv3C4CKvL4r2eJxxl7
+	Cic5IsfgWNeaULTf8Xa+xgk9g4EZ5b4afDQYAntCE
+X-Received: by 2002:a05:600c:e551:b0:4bc:450:d973 with SMTP id 5b1f17b1804b1-4bdcf8c0f65mr206836245e9.13.1798372514286;
+        Sun, 27 Dec 2026 03:55:14 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from ?IPv6:2001:8b0:aba:5f3c:8970:f499:f6aa:6c68? ([2001:8b0:aba:5f3c:8970:f499:f6aa:6c68])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm27792276f8f.11.2026.12.27.03.53.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm213395635e9.9.2026.12.27.03.55.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 03:53:37 -0800 (PST)
-Message-ID: <f97d6dec7d2e000af3847e477d9113bbc67ae6e3.camel@linuxfoundation.org>
-Subject: Re: [OE-core] [PATCH] debianutils: upgrade 5.24 -> 5.25
+        Sun, 27 Dec 2026 03:55:13 -0800 (PST)
+Message-ID: <f8720d3cca316f650798721be5f590ad7a74d5a9.camel@linuxfoundation.org>
+Subject: Re: [OE-core] [PATCH] shadow: upgrade 4.20.5 -> 4.21.1
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
-To: Venkata.Navuduri@windriver.com, openembedded-core@lists.openembedded.org
-Cc: Randy.MacLeod@windriver.com, Ahmed.Merdan@windriver.com
-Date: Sun, 27 Dec 2026 11:53:35 +0000
-In-Reply-To: <20261226161702.3978834-1-Venkata.Navuduri@windriver.com>
-References: <20261226161702.3978834-1-Venkata.Navuduri@windriver.com>
+To: sumanth.gavini@windriver.com, openembedded-core@lists.openembedded.org
+Date: Sun, 27 Dec 2026 11:55:13 +0000
+In-Reply-To: <20261226050609.317582-1-sumanth.gavini@windriver.com>
+References: <20261226050609.317582-1-sumanth.gavini@windriver.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-10build1 
 MIME-Version: 1.0
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 11:53:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253723
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 11:55:26 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253724
 
-On Sat, 2026-12-26 at 16:17 +0000, Navuduri, Venkata Adhitya via openembedd=
-ed-core wrote:
-> Release notes:
-> https://salsa.debian.org/debian/debianutils/-/blob/debian/5.25/debian/cha=
-ngelog
+On Fri, 2026-12-25 at 21:06 -0800, Sumanth Gavini via openembedded-core wro=
+te:
+> ChangeLog:
+> https://github.com/shadow-maint/shadow/releases/tag/4.21.1
+> https://github.com/shadow-maint/shadow/releases/tag/4.21.0
 >=20
-> Changes in 5.25:
-> - savelog: fix the gzip error message for "savelog -C -d".
-> - ischroot: return a non-zero value unless the process is actually
-> =C2=A0 inside a chroot (it returned 0 in unshare mode).
-> - Man page fixes for add-shell, remove-shell, update-shells, run-parts
-> =C2=A0 and which.
-> - debian/copyright: remove the old FSF postal addresses.
+> Compare log: https://github.com/shadow-maint/shadow/compare/4.20.5...4.21=
+.1
 >=20
-> The recipe has no local patches, so only LIC_FILES_CHKSUM and SRCREV
-> change.
+> 4.21.0 was withdrawn upstream ("DO NOT USE. Use 4.21.1 instead"), so this
+> upgrades straight to 4.21.1.
+>=20
+> Security fixes (4.21.1):
+> * *: "08" was accepted as a valid user name.
+> * newuidmap(1), newgidmap(1): Usernames composed of digits were
+> =C2=A0 interpreted as UID/GID, and allowed to modify files owned by that
+> =C2=A0 UID/GID.
+>=20
+> Changes from 4.21.0:
+> * Defaults: /etc/porttime is now disabled by default (deprecated; it
+> =C2=A0 affects su(1) and login(1)). OE does not ship /etc/porttime and th=
+e
+> =C2=A0 recipe already comments out PORTTIME_CHECKS_ENAB, so no recipe cha=
+nge
+> =C2=A0 is needed.
+> * passwd -k/--keep-tokens and shadow(5) .sp_lstchg are un-deprecated.
+>=20
+> Refresh notallylog.patch (patch header hash and line offset only).
+> No license change: COPYING and the LIC_FILES_CHKSUM entries are unchanged=
+.
 
-Thanks for the patch. I will merge this but in future please watch out
-for making the commit messages a bit too verbose. The line above
-doesn't really add anything useful to the change.
+I'll take this but please keep in mind this is probably a bit too
+verbose in the commit message, we don't need to know there was no
+license change and that the files were unchanged. The refresh line
+could be simplifed a lot too.
 
 Cheers,
 
 Richard
-
-
