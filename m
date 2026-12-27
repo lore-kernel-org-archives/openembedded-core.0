@@ -1,82 +1,93 @@
-Received: from sender-pp-o92.zoho.in (sender-pp-o92.zoho.in [103.117.158.92])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10759.1798366207933543858
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12055.1798372420327447655
  for <openembedded-core@lists.openembedded.org>;
- Sun, 27 Dec 2026 02:10:08 -0800
+ Sun, 27 Dec 2026 03:53:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: signature did not verify: crypto/rsa: verification error" header.i=@zohomail.in header.s=zoho header.b=iNmz1cj2;
- spf=pass (domain: zohomail.in, ip: 103.117.158.92, mailfrom: saini.naveen@zohomail.in)
-ARC-Seal: i=1; a=rsa-sha256; t=1798366204; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=aquJACxttCs1Udk+GQCWtg6l7mrLpYB2pHSv3hKmFqddYbo9pOjEdU1/YcKdk/xK64IV3wdHpe5j6KDaLV17brrNVeoPDpaIcm91RrJcFGIjP8pmRPBzPhjnlo967qs4cQV06huSLQGicMOum6U7uFtpYVP1dakNSOtuKb+V5UY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1798366204; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=exUGWOPZwPnPyULhMV7e+W19/SUurNOJkxi7vJPiBFU=; 
-	b=Z/V5WfGioxo7Opl1hn56ZQeVjvHr+dkySFHzgxrIQ1/n3ecCd+Nmh8YNzIdQv351QDlxh2MxJnMRGF8CsgvWKqZrYOWBfuouHCj9XcWBR9l6RbCPYTVnH1ryFMiyOP8KLzZk0l9cGrs2i+0SX+tGc46Fhz4I7TQukJmxIWq6IdM=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=zohomail.in;
-	spf=pass  smtp.mailfrom=saini.naveen@zohomail.in;
-	dmarc=pass header.from=<saini.naveen@zohomail.in>
-DKIM-Signature: a=rsa-sha256; b=iNmz1cj2xjPGIlv5i/c7JjdYfIsAovVHB441AA/x7DUanE3R7gK+uXngCR0+k/LWISSxqrpKTjzpQnZOJr+rqOdB3PnHk2RVP3Yqzns0FvfwyY2xKsElj54tq5yq5TxygNaR3gK6hP9AXxj4WOYtZRMVjTS79qJXVS4MpbxVW5Q=; c=relaxed/relaxed; s=zoho; d=zohomail.in; v=1; bh=exUGWOPZwPnPyULhMV7e+W19/SUurNOJkxi7vJPiBFU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1798366203690646.7962693136492;
-	Sun, 27 Dec 2026 15:40:03 +0530 (IST)
-From: Naveen Saini <saini.naveen@zohomail.in>
-To: openembedded-core@lists.openembedded.org
-Cc: Naveen Saini <saini.naveen@zohomail.in>
-Subject: [PATCH v2 6/9] spirv-headers: upgrade 1.4.363.0 -> 1.4.370.0
-Date: Sun, 27 Dec 2026 15:39:44 +0530
-Message-ID: <20261227100954.22351-7-saini.naveen@zohomail.in>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227100954.22351-1-saini.naveen@zohomail.in>
-References: <20261227100954.22351-1-saini.naveen@zohomail.in>
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=U5lDBosA;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.52, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so32688085e9.2
+        for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 03:53:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1798372419; x=1798977219; darn=lists.openembedded.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/48JHpQJdADGbd9Cdwhq9Pn56unbm2+YUrBjGY8XKro=;
+        b=U5lDBosA/m3PRjXl3CdkVZlIAlRYvgT66YSPu6CRmrVJf7FWgrBg6ZCw1MhuZa5+RL
+         nssYBsdHaBloxEwbmQYsH/nasm3UcoVA8e3gw3ldyLTI2aao4XQETYQTBGBPWjSaOHgN
+         yCZr/Jw1NDI7xD0gKoeyzEVO97iYfmTyHgJOQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798372419; x=1798977219;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/48JHpQJdADGbd9Cdwhq9Pn56unbm2+YUrBjGY8XKro=;
+        b=hOYhtAjIW5UvLgDQBi/wehqJtjDYHWXYG5urnAPSwm2kiiA396xj1f0DxsCoADUBzg
+         MFPOZ5jvpHeMXef5TrMSRc+vm3N7T6MKBSGQjM2edptjTMDv6EM2j4MT/QbojAFkd5jh
+         qrMLSkyDnwPxipPcpmcbZeOoyrgkgjI6xw4DwAHuNhjfX7wy03EVkbSUbiX6UWfcoEan
+         WORSma6aBOAw+1Mwkozjc7M5c9eSSFlGZesS4WIDY5MHTSC192kYDq89Hn0PfSlJ8Re6
+         ChGPh2GBzzs15yR8X48vVl5ozMcKuZkNLLTpWL5eLm2htSbMGT29S99AuqHImMnNK+XA
+         nitw==
+X-Forwarded-Encrypted: i=1; AL+hErFpPzc+wrSbuH6AsMdTpHl5Y+jRa9G6zwyqJEMn/cySbb9tUUeq01CmYNr+9Ye1cICpVHuuXTK43CxA9Bqbf239ZA==@lists.openembedded.org
+X-Gm-Message-State: AB4q+uGIljkALJwER7K9Z+UVuceYKapYm4l3/gOrvA7QRFQeliYBrPpg
+	vQ3bJF6AH7wKPs/lXASDSwC8OCS+p9Uj38WOeUmXuoDaGdXJMjMRxa0tda6pzerJC2Y=
+X-Gm-Gg: AZFdTZdS58LsG1GIPJC2BsNfLDH6oU3GtX3xU8sCg3zKqDQfvxTMK+b67Ko6HwaXGUa
+	BOPJ7eSf9Em8CoO4Iu7rSCnqCe+x7b/whO2Miqp+c6i258t5uqh5XgTW328ZKaRVSGsrkwCPYwv
+	Y6w3Sz4tHAC2wgvA9lcUZdMuMfGA75leQF9h/jsxWYNj5JCO9bJXjJbSxUQfPxtiT/5+bjkX/h+
+	VgEKMFSWE9lm3YGt3ztQN4cPV5b+2Uxwxkfc8fXqAIu1dqb3ow4bmGIvA0N1YVbWfWxjynCRC9L
+	skzfRLpVfC8YzqZcuj3SBqNtclgdify2FQnCVYbbQEWn5VaICks2xAR59ou9+jzHuygDGRzEYbK
+	9JICEL5oW1Ne9dgEY+L7hsJ+zdWb5uwmeWRmzZHOVUuneB72ETe+OmkU/HEetZwFjYfjBjqjEg4
+	l4/nZ8NoxkjB7zHznyEdNd2Mi2T9mYohB0InGiy/lDSNhf8vVYgAI+a/bHoQcJe+8cQ6SYNSMhP
+	Q9X6AgSQBTPZWVj5KVxmLa9sgotjdToVHWtJwbG/qe/wlQwD4/bjoDnmjNTrAcilCq+z/Kn2KUV
+	Ql/79tFRquZfHFQO1QR07izopdKTF8SK4D1OFw/AQTzgA3diVe1m5EFjoy89AEVFX1/HbSyRYzU
+	JOXvBNMG7cjlHYw2aFkr4JJSGpHJ2Dt6npupETpc=
+X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id 5b1f17b1804b1-4bdcf85bb9bmr216364735e9.4.1798372418562;
+        Sun, 27 Dec 2026 03:53:38 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from ?IPv6:2001:8b0:aba:5f3c:8970:f499:f6aa:6c68? ([2001:8b0:aba:5f3c:8970:f499:f6aa:6c68])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm27792276f8f.11.2026.12.27.03.53.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 03:53:37 -0800 (PST)
+Message-ID: <f97d6dec7d2e000af3847e477d9113bbc67ae6e3.camel@linuxfoundation.org>
+Subject: Re: [OE-core] [PATCH] debianutils: upgrade 5.24 -> 5.25
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
+To: Venkata.Navuduri@windriver.com, openembedded-core@lists.openembedded.org
+Cc: Randy.MacLeod@windriver.com, Ahmed.Merdan@windriver.com
+Date: Sun, 27 Dec 2026 11:53:35 +0000
+In-Reply-To: <20261226161702.3978834-1-Venkata.Navuduri@windriver.com>
+References: <20261226161702.3978834-1-Venkata.Navuduri@windriver.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-10build1 
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 10:10:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253713
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sun, 27 Dec 2026 11:53:46 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253723
 
-Changelog:
-fb13794 Add SPV_AMDX_multi_level_acceleration_structure (#650)
-5018410 header updates for SPV_INTEL_fp_conversions (#646)
-c5f3f33 Rename DeviceBarrierValidINTEL to DeviceBarrierExecutionValidINTEL (#649)
-5c6004e Add headers for SPV_EXT_bfloat16_arithmetic extension (#604)
-6d2fa15 Add headers for SPV_INTEL_16bit_atomics extension (#603)
-6efe5ae Remove alternative enabling capability from SER motion and current time instructions (#643)
-71747dd Add NSDI 102 new operand (#644)
-fef168c Use alias names for HPP11 string helpers (#640)
-3daed83 Support SPV_INTEL_pause extension (#639)
-ae682d7 Reserve 3 image operand bits for an upcoming Khronos extension (#638)
-fbf8683 Start 1.202610.0 development (#630)
-86f980c clean up SPV_INTEL_memory_access_aliasing (#637)
-cb42dec support for SPV_INTEL_subgroup_bitcast_shuffle (#634)
-f1fa517 fix TaskPayloadWorkgroupEXT storage class version (#636)
-2b7475f update headers for SPV_INTEL_device_barrier (#628)
-2f88364 fix enabling capability for generic pointer instructions (#633)
-04fd3ca (tag: v1.202609.0) Tags use a combined SemVer CalVer scheme (#629)
+On Sat, 2026-12-26 at 16:17 +0000, Navuduri, Venkata Adhitya via openembedd=
+ed-core wrote:
+> Release notes:
+> https://salsa.debian.org/debian/debianutils/-/blob/debian/5.25/debian/cha=
+ngelog
+>=20
+> Changes in 5.25:
+> - savelog: fix the gzip error message for "savelog -C -d".
+> - ischroot: return a non-zero value unless the process is actually
+> =C2=A0 inside a chroot (it returned 0 in unshare mode).
+> - Man page fixes for add-shell, remove-shell, update-shells, run-parts
+> =C2=A0 and which.
+> - debian/copyright: remove the old FSF postal addresses.
+>=20
+> The recipe has no local patches, so only LIC_FILES_CHKSUM and SRCREV
+> change.
 
-Signed-off-by: Naveen Saini <saini.naveen@zohomail.in>
----
- .../{spirv-headers_1.4.363.0.bb => spirv-headers_1.4.370.0.bb}  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/spir/{spirv-headers_1.4.363.0.bb => spirv-headers_1.4.370.0.bb} (93%)
+Thanks for the patch. I will merge this but in future please watch out
+for making the commit messages a bit too verbose. The line above
+doesn't really add anything useful to the change.
 
-diff --git a/meta/recipes-graphics/spir/spirv-headers_1.4.363.0.bb b/meta/recipes-graphics/spir/spirv-headers_1.4.370.0.bb
-similarity index 93%
-rename from meta/recipes-graphics/spir/spirv-headers_1.4.363.0.bb
-rename to meta/recipes-graphics/spir/spirv-headers_1.4.370.0.bb
-index 4ad077c688..18fb59b848 100644
---- a/meta/recipes-graphics/spir/spirv-headers_1.4.363.0.bb
-+++ b/meta/recipes-graphics/spir/spirv-headers_1.4.370.0.bb
-@@ -4,7 +4,7 @@ HOMEPAGE = "https://www.khronos.org/registry/spir-v"
- LICENSE = "CC-BY-4.0 AND MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=a0dcaa512cc2dee95fe0fd791ee83a18"
- 
--SRCREV = "496543121ce6419f23d6fa5d7194ba66c36212d2"
-+SRCREV = "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
- SRC_URI = "git://github.com/KhronosGroup/SPIRV-Headers;protocol=https;branch=main;tag=vulkan-sdk-${PV}"
- PE = "1"
- # These recipes need to be updated in lockstep with each other:
--- 
-2.43.0
+Cheers,
+
+Richard
+
 
