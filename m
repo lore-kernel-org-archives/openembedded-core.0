@@ -1,326 +1,359 @@
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.29621.1798461030419721871
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.31006.1798467391476731773
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 04:30:30 -0800
+ Mon, 28 Dec 2026 06:16:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=puhmbU0t;
- spf=pass (domain: smile.fr, ip: 209.85.221.54, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so2248848f8f.3
-        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 04:30:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1798461029; x=1799065829; darn=lists.openembedded.org;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=u7MKPzHWA6r/mdtpxMWboWyq4oResZvnpjBypJbUz2o=;
-        b=puhmbU0tsJVJjzBEcMqlO819VX2/zgVRI5CV44mIu3G6vjNy/sYR4Eeh1OZ1ZtHxjo
-         tAsXyWx5iXa8jdztf8y/LckbTHCJeKtOFhyXoL6Ra9iVPGduxFkI9dAQi+IRki91g92K
-         KePiR21DBKD/6pifu8gLlB5QeKuL6dLWKnVjgmNlE9Qn+vNV8dW7Z0Z13oBNimebjeME
-         V51XcwqeJ6+J1gHooq7p5rOvduMFVxE11hMdPXLuruVnMt92Ku6WulyOqYoOu0CWxizg
-         FTzCUwkfEGlvG8uqPU3Xy87IvGiyPAVhqhvGy/qhzWymroMx3tN1LtE9qAi0zlnnbg2M
-         b4GQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798461029; x=1799065829;
-        h=in-reply-to:references:to:from:subject:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=u7MKPzHWA6r/mdtpxMWboWyq4oResZvnpjBypJbUz2o=;
-        b=wDsm595hfBnFbDJQTJy6vnhLNADJ0ZyoQre3M/PM/jZRwFjB1v0ky0fTro0+yNwnM9
-         J/7UdM0d1IzZ43QVUXpU9C59atorpy9R+5GCIkwlmiYURMBO2lLr2MY1PDotyoY6LiFY
-         ocGEfAJUwp2nMYO7R8WZBgpPMC3q0t/cuZRQD5Znr7C/8lyX8HZcyFAmTY6sl/CRvu/H
-         HnRhodX8AI5GbtB/Rc6AMPpDkLvlhxfZTxwq6hg9sm7JPz3RPs2ok87w0ofOia1GXxZQ
-         zCdt2Jn8orAtIfZvjmpObojK2JIHuv6j7u4OH0PhrkK37kuu+WMP9zzjpzioLr/P9i+5
-         7T/A==
-X-Forwarded-Encrypted: i=1; AL+hErF0gsOJmGzZV27gYQeiOBLVvp5FWv5/v/AY1M6cDX1beiVy2LjKl2XYP4TqBHvNYo5zwiChsAwbVwSmXvmJBHlgcQ==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uHwhbNQ45RtS2pMNqfxUOpZV8vPcCG8/vFG4cSTL6LDgZdQ/Wq9
-	dFNS7Cyr5bSPQALzMfH1XtzRVTenVaIfGgfljPQoQgcsm0pobHFGr6/cTiI/9hxxgz4=
-X-Gm-Gg: AZFdTZeBN9BjBNyPzQt1q2mUngwT4yDZS82veDml2eJIRvOKvhRn4d+GYiv3ElDCKFo
-	3NoeazMgK/z7mNc/EXXBwASD0cgeSy3H4UXGYxJ4emmoWdj6zn6aIZCL99ph7BermYvs6x59Zem
-	/SghBF7T35C1+m5Atbtdi4OWuJe7u8L5k9Oz2pBD7owZ/lOcfgzOn/voVKXsJJgcRhlryQpbWtT
-	e1g84bjHCagob/EqFzQnBCD3YXkgmrQ6QcLwsRd3b3PRQ20wtsqdX45HMHYWXfP+NVFrMu5JwVf
-	20NNBFdtjhn3z+CrEfWcfqCPoSTqnPpZPJB8MEd06XqDEJ/I+fzaYB+GJWnsnyPdaS9AEfFcztu
-	MPi9hlil/uk5C/1qsrrH1hIvpYjq6IaeyL7Pq0i/V15JX9bgqmHI0HKT0YYaWnwAtWDdfCRjxQw
-	Rejq1Du1w5nLHMi3nxn4PLDQGa669daIN5mLkhZWvh20n5HqLPwxiSvQohN8d6vXFDuuCyOLKUr
-	ZIzFjCVlwY/LPplqJR3atsrTgDjTXX5Wg38KMVGyT9hZjOzVV6F/G1kqO9jP58GVJ7SomfW6mbN
-	0824OfAWVKM0YbGR8sGm320gH4uzY7n+Fhme3V1tCajl7TIFBUJf5bVUUQ11ZYJT/gAPaw8x+iQ
-	HZwVE4v+XBBRVAufAxTU66Rp8oHqBvRYRNgd0hw==
-X-Received: by 2002:a5d:6f04:0:b0:4ef:e29:395e with SMTP id ffacd0b85a97d-4effb7520a2mr29456679f8f.0.1798461028707;
-        Mon, 28 Dec 2026 04:30:28 -0800 (PST)
-Return-Path: <yoann.congal@smile.fr>
-Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm60547950f8f.17.2026.12.28.04.30.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 04:30:28 -0800 (PST)
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 28 Dec 2026 13:30:28 +0100
-Message-Id: <DNWD86F91VXG.ZSE8Y9ZO8532@smile.fr>
-Subject: Re: [OE-core] [scarthgap][PATCH] glibc: stable 2.39 branch updates
- to 8bc4b51ff7
-From: "Yoann Congal" <yoann.congal@smile.fr>
-To: <peter.marko@siemens.com>, <openembedded-core@lists.openembedded.org>
-X-Mailer: aerc 0.20.0
-References: <20261222223800.6336-1-peter.marko@siemens.com>
-In-Reply-To: <20261222223800.6336-1-peter.marko@siemens.com>
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=jDUUS2YN;
+ spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 405BD612EF;
+	Mon, 28 Dec 2026 14:16:30 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798467390;
+	b=KoNbKoTNsVm3WZ57ygdmpQ5Y39syhUCkMhOQQaWCpy8SQz5citLt76Rvzz3aZNlKGXFY
+	 NnYt5jYiQGvS92yNidUmUPaaPKz+CqsCU0RYqdfBnu05nxyeNKr3pCxu7Hk5ztzZuzANx
+	 kghfNavD2iq0pzYX/4oru73tnoRMbjC8UU6mNoq+mrTYtXld82t+ABDcFRm+bULPGxyi6
+	 Te/VL/pX8jcvijm2rTzuAmCdprcvEcVI1Gy+m4ILAS0MTqqao6ptse7nGxsYpZ6Nwb6f4
+	 2b8f820QOQZwMyXH6ufAyzNNCM8H4O4owq6gR9cAaR1ON8fox0ei6x2BPDf5dmZyuZw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798467390;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=pzjT+5gdP+7DMdJJ5ssytLAv+OrkhaiOsxfA6wp5wPs=;
+	b=NHzO5gISXn1UuCK4eSM8TgM19B0tU9/cXj933ANDehMoMyxku/EEfIX/sx/6Y+5pS2gO
+	 02SvpHQzwule/Pc1dT6XqtqBgzgJQ922DAfO7huyUqicpJXiOBN2pxOG1m3x7CN6IilXM
+	 NQswerSnZubE+29t9OiDkIP6nfFHVa8WhVJuwLg4teDm6pm4RGsr6McUSmCevTX8sju4Y
+	 mPYQsWs0J1Jv9tGty55kpHQNf5OuURMGbXhoPAdUrt8VAO9gYTb40iKRGrcrrCa7YY0QT
+	 CwgL03PjHQSY2gThgA96wIaaoGxEZvPExABI4tYllYrb314MvVMLxRf+EGZSlSx28yg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2D9791F000D9;
+	Mon, 28 Dec 2026 14:16:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798467389;
+	bh=pzjT+5gdP+7DMdJJ5ssytLAv+OrkhaiOsxfA6wp5wPs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=jDUUS2YNyZd5aOK7p0cEFhfQg6JoPlRBKHFJk2dgYn7OSCRGgo3CJufnkjsuMUKpd
+	 Rv8GhTmxvYIxB00uXHMk43O83ugFie4fMksaVpPswPrN09EXNXbHaFiA4xM34wEVBx
+	 DYnBN+dm6kvF5JtQwf6JySUHo8qC5ohAeDLM3t/s3z2q77uqiaI4JFobPrlEX3wD4Z
+	 0dN0XKHj84xTz/KMx7iT66+e7XgBMGaUoPp3Br/pa9BVlYvngzxX8B+fsZIn3njkXE
+	 0p5IBtsSdEH9NO5OTdH6U32Rw5KX/d7WpAM2lLSeO6E0m9P5estwZrStzQz3eaFRy9
+	 ckfxym9uqeTdg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9CD735837C;
+	Mon, 28 Dec 2026 14:16:28 +0000 (UTC)
+From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
+Date: Mon, 28 Dec 2026 14:16:20 +0000
+Subject: [PATCH v2] spdx30: add upstream backport refs to patch files
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-spdx-upstream-v2-1-c12488114895@ericsson.com>
+X-B4-Tracking: v=1; b=H4sIADRvMmsC/3WOwQqDMBBEf0X23BR3RVN78j+KB43bmoImZFUs4
+ r832nOPD2bezAbCwbLAPdkg8GLFujECXRIwfTO+WNkuMlBKBRKiEt+tavYyBW4GhdwUVOqbTjV
+ B7PjAT7uevkf9Y5nbN5vpkByJ3srkwuccXPDI/XMvqFKls7akPG8zwqyKV42IG6/GDVDv+/4FU
+ t/uV78AAAA=
+X-Change-ID: 20261211-spdx-upstream-1ea629787072
+To: JPEWhacker@gmail.com, openembedded-core@lists.openembedded.org
+Cc: Daniel Turull <daniel.turull@ericsson.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798467388; l=11459;
+ i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
+ bh=b4/MdoYXeiCv06r8MXLzWa/ooave/V6nEuZ11Wi9Nk0=;
+ b=fjS5/NmoGEgk/gNTxLQH6LrYErY0s+tuVXUd/KN67RsNDYyt2M5oUBvtxWMz9mz9u/yW7goNG
+ fSe3qZ1kC1jArcpT+kUcnEx4an+KIi4my6hglzdgXo7Pk2Xjjd1Db8g
+X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
+ pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
+X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
+ with auth_id=1240
+X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
+Reply-To: daniel.turull@ericsson.com
+Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 12:30:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253762
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 14:16:36 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253763
 
-On Tue Dec 22, 2026 at 11:37 PM CET, Peter Marko via openembedded-core wrot=
-e:
-> From: Peter Marko <peter.marko@siemens.com>
->
-> Update SRCREV to pull the latest fixes from the upstream
-> release/2.39/master branch, including fixes for the following CVEs not ye=
-t patched:
-> * CVE-2026-121757, CVE-2026-136270, CVE-2026-145112, CVE-2026-146837, CVE=
--2026-146838, CVE-2026-148716
-> These are described in
-> https://sourceware.org/git/?p=3Dglibc.git;a=3Dcommitdiff;h=3D4fb68e19c173=
-d077ae34f07886b2db40787d9836
-> while CVE-2026-146837 is indicated in commit message below.
->
-> On 2026-12-15 and 2026-12-16 there was some security initiative
-> backporting CVEs up to 2.34, so including 2.39.
-> Therefore we can remove all our backported CVE patches.
->
-> Commits between the old SRCREV (34688bd97e) and the new SRCREV (8bc4b51ff=
-7):
-> 8bc4b51ff7 intl: Add test for OUTPUT_CHARSET in AT_SECURE programs (CVE-2=
-026-136270)
-> 33f8312522 intl: Ignore OUTPUT_CHARSET in AT_SECURE programs (CVE-2026-13=
-6270)
-> 26951ab77e Fix MB_CUR_MAX in locales with stateful converters. [BZ #35092=
-]
-> 291aa680d8 CVE-2026-121757: Avoid advancing read pointer twice on UHC/CP9=
-49 decode error (bug 35016)
-> a44e104fe6 iconvdata: IBM1390/IBM1399 encoders read past input bounds (bu=
-g 34914)
-> 80e1623933 intl: Restrict path traversal when using LANGUAGE env var [BZ =
-#17142, CVE-2026-84243]
-> d7d9cd623e powerpc: Fix one byte overread in strncasecmp (bug 34683, CVE-=
-2026-97399)
-> 9a2d68ffcd CVE-2026-89092: nscd: replace alloca with malloc in aicache, h=
-stcache
-> c975328e4f elf: Open the normalized $ORIGIN rpath in AT_SECURE programs (=
-BZ 34360)
-> 5c1bb7a027 support: Add support_next_to_fault_before support function
-> 442ac058e9 resolv: Fix assertion failure on search list truncation [BZ 31=
-026, CVE-2026-8674]
-> 12cee4cbb6 libio: Add test for fopen with an empty ", ccs=3D" value [BZ #=
-34574]
-> 5475e4147c libio: Fix CVE-2026-18374 heap buffer overflow in ccs=3D handl=
-ing
-> 6636fe96e0 iconvdata: Test case for bug 34556, bug 34568
-> 5e854717be iconvdata: EUC_JISX0213 decoding lacks pending character reset=
- (CVE-2026-80489)
-> 2e188387ee iconvdata: SHIFT_JISX0213 decoding lacks pending character res=
-et (CVE-2026-77117)
-> 28c79025c2 stdlib: Fix right-justification in strfmon (bug 34510, CVE-202=
-6-19499)
-> 82ef31ef72 misc: Fix out-of-bounds array write in tdelete (bug 34506)
-> 0a1bc9d022 posix: Remove unnecessary overflow check in wordexp (BZ 34090)
-> 0c4e430c8c posix: Fix wordexp WRDE_APPEND to preserve state on non-NOSPAC=
-E errors (BZ 34090, CVE-2026-6368)
-> 4477fa001c posix: Fix stack overflow in wordexp tilde expansion (BZ 34091=
-, CVE-2026-6791)
-> 303d3f78ae resolv: Add test case tst-ns_sprintrr (bug 34033, bug 34069)
-> 7f02afe224 resolv: Fix buffer overreads in ns_sprintrrf (CVE-2026-6238)
-> 612e5632b3 resolv: More types as unknown in ns_sprintrrf (CVE-2026-5435)
-> b764afa7c9 resolv: Check for inet_ntop failure in ns_sprintrrf
-> 73f96c7125 resolv: Improve formatting of unknown records in ns_sprintrrf
-> 71879a5169 resolv: Fix ns_sprintrrf formatting of class, type values (bug=
- 34289)
-> ae7cc56199 resolv: Declare __p_class_syms, __p_type_syms for internal use
-> 2a8f077b1e stdio-common: Fix buffer overflow in scanf %mc [BZ #34008]
-> 6506ea0cb1 libio: Fix ungetwc operating on byte stream [BZ #33998]
-> 361681d783 CVE-2026-148716: resolv: Handle overlong server responses with=
- RES_NOAAAA (bug 35140)
-> 8844dd6d3a resolv: Context leak and assert after res_nsend with RES_NOAAA=
-A (bug 35149)
-> 5839f3827b posix: Fix check_matching return value on allocation failure (=
-bug 34949)
-> b8a1c7f44c posix: Fix double free after allocation failure in regcomp and=
- regexec (BZ 34991, CVE-2026-100290)
-> 99bab4aa75 posix: Fix double free in re_copy_regs (BZ 35136, CVE-2026-145=
-112)
->
-> Testing Results (flaky tests excluded by 3 runs):
-> +--------------+--------+--------+------+
-> | Result       | Before |  After | Diff |
-> +--------------+--------+--------+------+
-> | FAIL         |    221 |    221 |    0 |
-> | PASS         |   4942 |   4948 |   +6 |
-> | XFAIL        |     16 |     16 |    0 |
-> | XPASS        |      4 |      4 |    0 |
-> | UNSUPPORTED  |    227 |    227 |    0 |
-> +--------------+--------+--------+------+
->
-> Changes in testcases:
-> +------------------------------------+--------+-------+
-> | Testcase                           | Before | After |
-> +------------------------------------+--------+-------+
-> | elf/tst-dl-path-normalize          | ---    | PASS  |
-> | iconvdata/tst-bug35016             | ---    | PASS  |
-> | iconvdata/tst-iconv-ibm1390        | ---    | PASS  |
-> | posix/bug-regex40                  | ---    | PASS  |
-> | posix/tst-regexec-regs-free        | ---    | PASS  |
-> | resolv/tst-resolv-noaaaa-truncated | ---    | PASS  |
-> +------------------------------------+--------+-------+
->
-> Signed-off-by: Peter Marko <peter.marko@siemens.com>
-> ---
->  meta/recipes-core/glibc/glibc-version.inc     |   2 +-
->  .../glibc/glibc/0024-CVE-2026-5435.patch      | 137 -----
->  .../glibc/glibc/0025-CVE-2026-6238-0001.patch |  59 --
->  .../glibc/glibc/0026-CVE-2026-6238-0002.patch |  81 ---
->  .../glibc/glibc/0027-CVE-2026-6238-0003.patch |  58 --
->  .../glibc/glibc/0028-CVE-2026-6238-0004.patch |  73 ---
->  .../glibc/glibc/0029-CVE-2026-6238-0005.patch |  69 ---
->  .../glibc/glibc/0030-CVE-2026-6238-0006.patch | 382 ------------
->  .../glibc/glibc/0031-CVE-2026-5928.patch      | 112 ----
->  .../glibc/glibc/0032-CVE-2026-5450.patch      | 133 ----
->  .../glibc/glibc/0033-CVE-2026-6791.patch      | 364 -----------
->  .../glibc/glibc/0034-CVE-2026-6368.patch      | 577 ------------------
->  .../glibc/glibc/0035-CVE-2026-19542.patch     |  99 ---
->  .../glibc/glibc/0036-CVE-2026-19499.patch     | 100 ---
->  .../glibc/glibc/0037-CVE-2026-77117.patch     |  32 -
->  .../glibc/glibc/0038-CVE-2026-80489.patch     |  32 -
->  .../0039-CVE-2026-77117-CVE-2026-80489.patch  | 172 ------
->  .../glibc/glibc/0040-CVE-2026-18374-01.patch  |  53 --
->  .../glibc/glibc/0041-CVE-2026-18374-02.patch  | 103 ----
->  .../glibc/glibc/0042-CVE-2026-8674.patch      | 118 ----
->  .../glibc/glibc/0047-CVE-2026-89092.patch     | 245 --------
->  .../glibc/glibc/0048-CVE-2026-97399.patch     | 128 ----
->  .../0049-CVE-2026-86805-CVE-2026-95818.patch  | 267 --------
->  .../glibc/glibc/0051-CVE-2026-100290.patch    | 472 --------------
->  .../glibc/glibc/CVE-2026-84243.patch          | 193 ------
->  meta/recipes-core/glibc/glibc_2.39.bb         |  31 +-
->  26 files changed, 7 insertions(+), 4085 deletions(-)
->  delete mode 100644 meta/recipes-core/glibc/glibc/0024-CVE-2026-5435.patc=
-h
->  delete mode 100644 meta/recipes-core/glibc/glibc/0025-CVE-2026-6238-0001=
-.patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0026-CVE-2026-6238-0002=
-.patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0027-CVE-2026-6238-0003=
-.patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0028-CVE-2026-6238-0004=
-.patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0029-CVE-2026-6238-0005=
-.patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0030-CVE-2026-6238-0006=
-.patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0031-CVE-2026-5928.patc=
-h
->  delete mode 100644 meta/recipes-core/glibc/glibc/0032-CVE-2026-5450.patc=
-h
->  delete mode 100644 meta/recipes-core/glibc/glibc/0033-CVE-2026-6791.patc=
-h
->  delete mode 100644 meta/recipes-core/glibc/glibc/0034-CVE-2026-6368.patc=
-h
->  delete mode 100644 meta/recipes-core/glibc/glibc/0035-CVE-2026-19542.pat=
-ch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0036-CVE-2026-19499.pat=
-ch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0037-CVE-2026-77117.pat=
-ch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0038-CVE-2026-80489.pat=
-ch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0039-CVE-2026-77117-CVE=
--2026-80489.patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0040-CVE-2026-18374-01.=
-patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0041-CVE-2026-18374-02.=
-patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0042-CVE-2026-8674.patc=
-h
->  delete mode 100644 meta/recipes-core/glibc/glibc/0047-CVE-2026-89092.pat=
-ch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0048-CVE-2026-97399.pat=
-ch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0049-CVE-2026-86805-CVE=
--2026-95818.patch
->  delete mode 100644 meta/recipes-core/glibc/glibc/0051-CVE-2026-100290.pa=
-tch
->  delete mode 100644 meta/recipes-core/glibc/glibc/CVE-2026-84243.patch
+From: Daniel Turull <daniel.turull@ericsson.com>
 
-> diff --git a/meta/recipes-core/glibc/glibc_2.39.bb b/meta/recipes-core/gl=
-ibc/glibc_2.39.bb
-> index 28c517c0763..edcc8b4e57e 100644
-> --- a/meta/recipes-core/glibc/glibc_2.39.bb
-> +++ b/meta/recipes-core/glibc/glibc_2.39.bb
-> @@ -19,7 +19,12 @@ easier access for another. 'ASLR bypass itself is not =
-a vulnerability.'"
->  CVE_STATUS_GROUPS +=3D "CVE_STATUS_STABLE_BACKPORTS"
->  CVE_STATUS_STABLE_BACKPORTS =3D "CVE-2024-2961 CVE-2024-33599 CVE-2024-3=
-3600 CVE-2024-33601 CVE-2024-33602 CVE-2025-0395 \
->      CVE-2025-4802 CVE-2025-5702 CVE-2025-8058 CVE-2025-15281 CVE-2026-08=
-61 CVE-2026-0915 \
-> -    CVE-2026-4046 CVE-2026-4437 CVE-2026-4438 CVE-2026-115819 CVE-2026-1=
-21758 CVE-2026-124024 CVE-2026-126765"
-> +    CVE-2026-4046 CVE-2026-4437 CVE-2026-4438 CVE-2026-115819 CVE-2026-1=
-21758 CVE-2026-124024 CVE-2026-126765 \
-> +    CVE-2026-5435 CVE-2026-6238 CVE-2026-5928 CVE-2026-5450 CVE-2026-679=
-1 CVE-2026-6368 CVE-2026-19542 \
-> +    CVE-2026-19499 CVE-2026-77117 CVE-2026-80489 CVE-2026-18374 CVE-2026=
--8674 CVE-2026-89092 2026-97399 \
+Patches with "Upstream-Status: Backport [...]" get a vcs ExternalRef per
+upstream URL on their software_File, so that SBOM consumers can trace
+patches back to upstream. As with the vcs reference of git downloads,
+the locator is only the repository or commit URL. A commit that follows
+a URL is added to the comment. It is done in the build document and in the
+static one, where the VEX data links the CVEs to the patch files.
 
-Hello,
+Headers that spread the URLs over several lines are not handled.
 
-'s/ 2026-97399/ CVE-2026-97399/' typo?
+No recipe in meta-selftest has a backported patch, so add the
+spdx-backport-test recipe with patches for the different header forms.
 
-Could you fix that in the same fixed version as:
-https://lore.kernel.org/openembedded-core/DNWCMH0N8NCI.2JVO54M0HIEW2@smile.=
-fr/T/#u
+Tested with oe-selftest -r spdx.SPDX30Check.test_patch_upstream_backport_refs.
 
-Thanks!
+AI-Generated: Uses Kiro (claude-sonnet-5.5)
+Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
+---
+Changes in v2:
+- Adapt to new bitbake boolean expressions.
+- Use new location for get_upstream_status from qa instead of patch
+- Tested again with selftest -r spdx
+- Rebased on top of master-next
+- Link to v1: https://patch.msgid.link/20261211-spdx-upstream-v1-0-73b9255b3213@ericsson.com
+---
+ .../spdx/files/0001-backport-cve.patch             |  9 +++++
+ .../spdx/files/0002-backport-two-urls.patch        |  8 ++++
+ .../spdx/files/0003-backport-bare.patch            |  8 ++++
+ .../spdx/files/0004-backport-git.patch             |  8 ++++
+ .../spdx/files/0005-backport-punctuation.patch     |  8 ++++
+ .../spdx/files/0006-backport-gitweb.patch          |  8 ++++
+ .../recipes-test/spdx/spdx-backport-test_1.0.bb    | 19 +++++++++
+ meta/lib/oe/spdx30_tasks.py                        | 45 +++++++++++++++++-----
+ meta/lib/oeqa/selftest/cases/spdx.py               | 39 +++++++++++++++++++
+ 9 files changed, 142 insertions(+), 10 deletions(-)
 
+diff --git a/meta-selftest/recipes-test/spdx/files/0001-backport-cve.patch b/meta-selftest/recipes-test/spdx/files/0001-backport-cve.patch
+new file mode 100644
+index 0000000000..d07a3d56da
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0001-backport-cve.patch
+@@ -0,0 +1,9 @@
++Fix something
++
++CVE: CVE-2099-0001
++Upstream-Status: Backport [https://git.example.com/proj/commit/?id=1111]
++
++--- /dev/null
+++++ b/file1
++@@ -0,0 +1 @@
+++file1
+diff --git a/meta-selftest/recipes-test/spdx/files/0002-backport-two-urls.patch b/meta-selftest/recipes-test/spdx/files/0002-backport-two-urls.patch
+new file mode 100644
+index 0000000000..32952954c2
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0002-backport-two-urls.patch
+@@ -0,0 +1,8 @@
++Fix something else
++
++Upstream-Status: Backport [https://example.com/c/aaaa, https://example.com/c/bbbb]
++
++--- /dev/null
+++++ b/file2
++@@ -0,0 +1 @@
+++file2
+diff --git a/meta-selftest/recipes-test/spdx/files/0003-backport-bare.patch b/meta-selftest/recipes-test/spdx/files/0003-backport-bare.patch
+new file mode 100644
+index 0000000000..6f75478588
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0003-backport-bare.patch
+@@ -0,0 +1,8 @@
++Fix something without a reference
++
++Upstream-Status: Backport
++
++--- /dev/null
+++++ b/file3
++@@ -0,0 +1 @@
+++file3
+diff --git a/meta-selftest/recipes-test/spdx/files/0004-backport-git.patch b/meta-selftest/recipes-test/spdx/files/0004-backport-git.patch
+new file mode 100644
+index 0000000000..b510352e76
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0004-backport-git.patch
+@@ -0,0 +1,8 @@
++Fix something from a git repository
++
++Upstream-Status: Backport [git://git.example.com/proj.git 0123456789abcdef0123456789abcdef01234567]
++
++--- /dev/null
+++++ b/file4
++@@ -0,0 +1 @@
+++file4
+diff --git a/meta-selftest/recipes-test/spdx/files/0005-backport-punctuation.patch b/meta-selftest/recipes-test/spdx/files/0005-backport-punctuation.patch
+new file mode 100644
+index 0000000000..be2ffd16c5
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0005-backport-punctuation.patch
+@@ -0,0 +1,8 @@
++Fix something with a noisy header
++
++Upstream-Status: Backport [https://example.com/c/cccc 20230101, https://example.com/c/dddd deadbeef, https://example.com/c/eeee 0123456789abcdef0123456789abcdef0123456, https://example.com/c/ffff 0123456789abcdef0123456789abcdef012345678), see https://example.com/c/cccc.]
++
++--- /dev/null
+++++ b/file5
++@@ -0,0 +1 @@
+++file5
+diff --git a/meta-selftest/recipes-test/spdx/files/0006-backport-gitweb.patch b/meta-selftest/recipes-test/spdx/files/0006-backport-gitweb.patch
+new file mode 100644
+index 0000000000..ed65818bf7
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/files/0006-backport-gitweb.patch
+@@ -0,0 +1,8 @@
++Fix something from a gitweb URL
++
++Upstream-Status: Backport [https://git.example.com/?p=proj.git;a=commit;h=0123abcd]
++
++--- /dev/null
+++++ b/file6
++@@ -0,0 +1 @@
+++file6
+diff --git a/meta-selftest/recipes-test/spdx/spdx-backport-test_1.0.bb b/meta-selftest/recipes-test/spdx/spdx-backport-test_1.0.bb
+new file mode 100644
+index 0000000000..d976f45cf5
+--- /dev/null
++++ b/meta-selftest/recipes-test/spdx/spdx-backport-test_1.0.bb
+@@ -0,0 +1,19 @@
++SUMMARY = "Test recipe for the upstream references of backported patches in SPDX"
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
++
++INHIBIT_DEFAULT_DEPS = True
++
++SRC_URI = "file://0001-backport-cve.patch \
++           file://0002-backport-two-urls.patch \
++           file://0003-backport-bare.patch \
++           file://0004-backport-git.patch \
++           file://0005-backport-punctuation.patch \
++           file://0006-backport-gitweb.patch \
++           "
++
++S = "${UNPACKDIR}"
++
++inherit nopackages
++
++EXCLUDE_FROM_WORLD = True
+diff --git a/meta/lib/oe/spdx30_tasks.py b/meta/lib/oe/spdx30_tasks.py
+index a8ae117e23..9fcbf0dc64 100644
+--- a/meta/lib/oe/spdx30_tasks.py
++++ b/meta/lib/oe/spdx30_tasks.py
+@@ -463,6 +463,28 @@ def enrich_source_package(d, dl, fd, file_name, primary_purpose):
+             )
+ 
+ 
++def add_patch_upstream_refs(spdx_file, patch_file):
++    """Add the upstream URLs of a backported patch as external references."""
++    status = oe.qa.get_upstream_status(patch_file)
++    if not status or status[0] != "Backport":
++        return
++
++    seen = {url for r in spdx_file.externalRef for url in r.locator}
++    # A URL, which does not end in punctuation, and the full commit hash that may follow it
++    for url, rev in re.findall(r"((?:https?|git)://[^\s\]<>)]*[^\s\]<>).,;:'\"])(?:\s+([0-9a-f]{40})\b)?", status[1]):
++        if url in seen:
++            continue
++
++        seen.add(url)
++        spdx_file.externalRef.append(
++            oe.spdx30.ExternalRef(
++                externalRefType=oe.spdx30.ExternalRefType.vcs,
++                locator=[url],
++                comment="Upstream-Status: Backport" + (", commit " + rev if rev else ""),
++            )
++        )
++
++
+ def set_package_identity(d, dl, fd):
+     """Set name, version and PURL of a download that names a package.
+ 
+@@ -525,6 +547,8 @@ def add_download_files(d, objset):
+                     fd.localpath,
+                     purposes=[primary_purpose],
+                 )
++                if primary_purpose == oe.spdx30.software_SoftwarePurpose.patch:
++                    add_patch_upstream_refs(file, fd.localpath)
+                 inputs.add(file)
+ 
+         else:
+@@ -872,17 +896,18 @@ def create_recipe_spdx(d):
+                 )
+                 patches = []
+                 for idx, filepath in enumerate(resources):
+-                    patches.append(
+-                        recipe_objset.new_file(
+-                            recipe_objset.new_spdxid(
+-                                "patch", str(idx), os.path.basename(filepath)
+-                            ),
+-                            os.path.basename(filepath),
+-                            filepath,
+-                            purposes=[oe.spdx30.software_SoftwarePurpose.patch],
+-                            hashfile=os.path.isfile(filepath),
+-                        )
++                    patch = recipe_objset.new_file(
++                        recipe_objset.new_spdxid(
++                            "patch", str(idx), os.path.basename(filepath)
++                        ),
++                        os.path.basename(filepath),
++                        filepath,
++                        purposes=[oe.spdx30.software_SoftwarePurpose.patch],
++                        hashfile=os.path.isfile(filepath),
+                     )
++                    if os.path.isfile(filepath):
++                        add_patch_upstream_refs(patch, filepath)
++                    patches.append(patch)
+ 
+                 if patches:
+                     recipe_objset.new_scoped_relationship(
+diff --git a/meta/lib/oeqa/selftest/cases/spdx.py b/meta/lib/oeqa/selftest/cases/spdx.py
+index 3cb2ad74d3..2cb58120a1 100644
+--- a/meta/lib/oeqa/selftest/cases/spdx.py
++++ b/meta/lib/oeqa/selftest/cases/spdx.py
+@@ -397,6 +397,45 @@ class SPDX30Check(SPDX3CheckBase, OESelftestTestCase):
+             f"in SPDX output (defensive handling verified)"
+         )
+ 
++    def test_patch_upstream_backport_refs(self):
++        """Test that the upstream URLs of backported patches are external references."""
++        vcs = oe.spdx30.ExternalRefType.vcs
++        comment = "Upstream-Status: Backport"
++        url = "https://git.example.com/proj/commit/?id=1111"
++
++        def patch_refs(objset):
++            return {
++                f.name: [(r.externalRefType, r.locator[0], r.comment) for r in f.externalRef]
++                for f in objset.foreach_type(oe.spdx30.software_File)
++            }
++
++        refs = patch_refs(self.check_recipe_spdx(
++            "spdx-backport-test",
++            "{DEPLOY_DIR_SPDX}/{SSTATE_PKGARCH}/builds/build-spdx-backport-test.spdx.json",
++        ))
++        self.assertEqual(refs["0001-backport-cve.patch"], [(vcs, url, comment)])
++        self.assertCountEqual(refs["0002-backport-two-urls.patch"], [
++            (vcs, "https://example.com/c/aaaa", comment),
++            (vcs, "https://example.com/c/bbbb", comment),
++        ])
++        self.assertEqual(refs["0003-backport-bare.patch"], [])
++        self.assertEqual(refs["0004-backport-git.patch"], [
++            (vcs, "git://git.example.com/proj.git", f"{comment}, commit 0123456789abcdef0123456789abcdef01234567"),
++        ])
++        self.assertEqual(refs["0005-backport-punctuation.patch"], [
++            (vcs, f"https://example.com/c/{c}", comment) for c in ("cccc", "dddd", "eeee", "ffff")
++        ])
++        self.assertEqual(refs["0006-backport-gitweb.patch"], [
++            (vcs, "https://git.example.com/?p=proj.git;a=commit;h=0123abcd", comment),
++        ])
++
++        refs = patch_refs(self.check_recipe_spdx(
++            "spdx-backport-test",
++            "{DEPLOY_DIR_SPDX}/{SSTATE_PKGARCH}/static/static-spdx-backport-test.spdx.json",
++            task="create_recipe_spdx",
++        ))
++        self.assertEqual(refs["0001-backport-cve.patch"], [(vcs, url, comment)])
++
+     def test_version_extraction_patterns(self):
+         """Test that version extraction works for various package formats.
+ 
 
-> +    CVE-2026-86805 CVE-2026-95818 CVE-2026-84243 CVE-2026-100290 CVE-202=
-6-121757 CVE-2026-136270 CVE-2026-145112 \
-> +    CVE-2026-146837 CVE-2026-146838 CVE-2026-148716 \
-> +"
->  CVE_STATUS_STABLE_BACKPORTS[status] =3D "cpe-stable-backport: fix availa=
-ble in used git hash"
-> =20
->  DEPENDS +=3D "gperf-native bison-native"
-> @@ -56,30 +61,6 @@ SRC_URI =3D  "${GLIBC_GIT_URI};branch=3D${SRCBRANCH};n=
-ame=3Dglibc \
->             file://0022-Avoid-hardcoded-build-time-paths-in-the-output-bi=
-nar.patch \
->             file://0023-qemu-stale-process.patch \
->             file://0001-stdlib-Add-single-threaded-fast-path-to-rand.patc=
-h \
-> -           file://0024-CVE-2026-5435.patch \
-> -           file://0025-CVE-2026-6238-0001.patch \
-> -           file://0026-CVE-2026-6238-0002.patch \
-> -           file://0027-CVE-2026-6238-0003.patch \
-> -           file://0028-CVE-2026-6238-0004.patch \
-> -           file://0029-CVE-2026-6238-0005.patch \
-> -           file://0030-CVE-2026-6238-0006.patch \
-> -           file://0031-CVE-2026-5928.patch \
-> -           file://0032-CVE-2026-5450.patch \
-> -           file://0033-CVE-2026-6791.patch \
-> -           file://0034-CVE-2026-6368.patch \
-> -           file://0035-CVE-2026-19542.patch \
-> -           file://0036-CVE-2026-19499.patch \
-> -           file://0037-CVE-2026-77117.patch \
-> -           file://0038-CVE-2026-80489.patch \
-> -           file://0039-CVE-2026-77117-CVE-2026-80489.patch \
-> -           file://0040-CVE-2026-18374-01.patch \
-> -           file://0041-CVE-2026-18374-02.patch \
-> -           file://0042-CVE-2026-8674.patch \
-> -           file://0047-CVE-2026-89092.patch \
-> -           file://0048-CVE-2026-97399.patch \
-> -           file://0049-CVE-2026-86805-CVE-2026-95818.patch \
-> -           file://CVE-2026-84243.patch \
-> -           file://0051-CVE-2026-100290.patch \
->  "
->  S =3D "${WORKDIR}/git"
->  B =3D "${WORKDIR}/build-${TARGET_SYS}"
---=20
-Yoann Congal
-Smile ECS
+---
+base-commit: ba883d316dbb6c31fdf9781b786b06aa959373eb
+change-id: 20261211-spdx-upstream-1ea629787072
+
+Best regards,
+--  
+Daniel Turull <daniel.turull@ericsson.com>
+
 
