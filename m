@@ -1,60 +1,60 @@
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.28005.1798453638020107491
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28004.1798453636857378426
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 02:27:18 -0800
+ Mon, 28 Dec 2026 02:27:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=xOWPNnYa;
- spf=pass (domain: gmail.com, ip: 74.125.82.169, mailfrom: yamane07ynct@gmail.com)
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3282db206d3so8136029eec.0
-        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 02:27:17 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=E/Ssekg6;
+ spf=pass (domain: gmail.com, ip: 74.125.82.179, mailfrom: yamane07ynct@gmail.com)
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38d1f92f073so2372315eec.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 02:27:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798453637; x=1799058437; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798453636; x=1799058436; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8wFs4Sa+CIqPkrck0MdoTCFYnU+8U8rJ4WooBPADJWQ=;
-        b=xOWPNnYarydh5bOE0h8wGUZjcQZQgjkqYp8jIoWkyrZUef0Q5UMtAzyjal52bBm206
-         xocyNzxD3NpDl4KI9ZeWNtPqLjn4jjJJ2K4bdkC3/78G+OUcMZLtwpVOTYxEQTFncKAk
-         CabS/s3Gsp6W+6YkP05de3W3dn6DNQkFI76XdaSZNkGI9chSKskya+Ru9J0qGeTkblw8
-         RzJAE5KMf9ya/2uF7tlyRTW8WdH8g7LNhZC7Pvs68Gvaf24nWmHHK34FmitwaOmGnH/R
-         4iYzrQfudrbypwxj42SQ9bA/YfdMqIpb+ztq0LtzuDIfd2JakDqusYtN+3F1K8NSqzlD
-         mvYg==
+        bh=nKQ/L4wtJhovm/J9LVQ62vIY4tu4mBSj4SZurUgST+k=;
+        b=E/Ssekg6MIsGwvpdap4YvYlQBwGWk2fzrRpzw6AXQ6WvZYHlj9eMQlnWewuC5Oe7l2
+         189IT7+SzmjdS0NqBr8CS6qTffUoSaRUswaI5t9ktqpw3d7Cprc9b7A/kA0vnhp+Rmni
+         4g6Ch9pRZX3hi7gfZ0nGb1/BMFUxcnygws6aqx686huZiDEk2ZBmQ0XEBjSqBauufOdj
+         mBj+VsImQeYVIFiYjz3vbNU7A1VUd9wsz1GxoGpxBSDq3UndEbFkbGmRoMPkkbGPLrjL
+         a6OOhNL/8MA5k4PPFHRq909H0qA/YM8gVVwstm0okPaQXiCjxnL+D+Ekv57lLFm0VnXx
+         hOig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798453637; x=1799058437;
+        d=1e100.net; s=20260707; t=1798453636; x=1799058436;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8wFs4Sa+CIqPkrck0MdoTCFYnU+8U8rJ4WooBPADJWQ=;
-        b=x4VIDpDZ6L7g0ULIWF1JNf9sSXaT2QNzWVNpnIusWh6EadqBTxAbN0+fuvW7WeZubs
-         PEADB+1eGOnDP+YruDWnWTbT4nX2nhqFZ80Ha3PSQsPz0KAiW3PsUPz8QpGQZ/Up+sPu
-         EmjXI0INQ/h54ZfLESvSwOb8BygvjjeXrH/OqfdCnhsSxZyT87akMyUjRRNcysk6LpGz
-         FGgH0ZGhq7GWh67gxAlvrA0M0yNrn8m9hylQN+ePOIjs5JIiIm+T5prC9zBWyMgD+Stt
-         +gXfkbavAx92qf2q1bzEXJvY3LNY/zBte1JYn3f0R9Ramd+cwOqqaQO4vooegkgYJb0z
-         Dq7A==
-X-Gm-Message-State: AB4q+uGghxHGGM+EzbTvyq3oiH9ZPyL8Doc6Laz7gfXAA9kTiNWqc5G0
-	aVg8SrNrT/46ZvzQSdNRBcmCZSC6aOtwsR/2bcUWOorJQavHQQZ5BZiy8JbWrlfw
-X-Gm-Gg: AZFdTZdMqLEgeFelkjKF/VtrW0XT2fojvE2JdFOFSNNoalULhM12R0k7EoUz56Q2t1n
-	O0tABXfX06ubXXk53tY+EFlJQpF58jc6iDHbinWSjHDTrWPSQ3oSTwS5JenOD6W367m+V5IZplu
-	9EKjOQnjMS/m37J+k0YdVKB4hyy8QgxaGH02hBG3Fo7F1qivcv5S4PcDCu/0ewmtic7M4bAZ4NJ
-	J3z/cTiF+2dre25ypeyAS6xsfJTG/dAtCqr0+QdrtA7khLYn8hPjewY8zBWhL6XV1R0HfESN574
-	gl+9NToQvvv1n5DAugSdmKkx7i+/Aybk3nKvhz1FTlP4WrW9KtCk3NhwzTmJpBJG3qbkqbJupfV
-	dJlJHFWZ4DVPMMQQlvUeKZZ5EDb19EzBugkcAx/6PGbfLnDBz9M9mke1O4k2JgcAhPuqLr9V9k8
-	KZrAUu9qEVU8tOZ+gbkZKlDarjidjjpKBLR0MPIZoXFxF8a/wjkzV0Dj/Msd8C5gDyRBgj/nVIW
-	jK8xPxFILeDw5C7TgDD8vVxaW6EyE5zvjYwO70gRN9TTe8mGSvRRbb8Ub3PCDLKgKb/SY30I+Ui
-	BSS1DrRZoySDg5rv0qe41zmOXDqMoVh0vR/8bqvlYXYSQWPq/ljxkHbEXHGhGfjPMIlkfepM
-X-Received: by 2002:a05:693c:2281:b0:376:5b99:a816 with SMTP id 5a478bee46e88-38b181ec751mr30127723eec.3.1798453637421;
-        Mon, 28 Dec 2026 02:27:17 -0800 (PST)
+        bh=nKQ/L4wtJhovm/J9LVQ62vIY4tu4mBSj4SZurUgST+k=;
+        b=NEGrkjdzvbtJkzU3QI5c8tTbs7BOdxv/vOsuw1nbPxlqP+e1c0w3fS4RxbPpkrxdkO
+         CLtXxPA1/lhvsXmEZRH6wPadXIAjb54lMKmJWEyI3dZUY3fdmw6rMdBApNCFb1b8HZk9
+         DR0rU6DxuRL0j4/ISz/MaFJI6oOe9AvaLH4RPR+Y0WQjpOHw9wtCLOkIT7hSdjVFbhwH
+         RUXwSJ98jpLGiGJQ/+RtKxly47w6lp3KgqqloXreSyp7AqhUuBu0SRDKL/FAml/U+yik
+         tOf6tF7zlbSU6UwyYYpl6DiFaTRHuvKC6N3jO9cLNBc5GWFtEsmGsd4YCpaocazDXhIF
+         nXzg==
+X-Gm-Message-State: AB4q+uGBXpwcVGcxA82EHqwOk4El/xakACkMgDbQ0VekUcevd4y/d1Le
+	0kq2FLt+3SP8kbnwSsBxDHJJrvapuNsL1NhEIeN/HmgjvuLcQz5mvXO5wZu2BSUs
+X-Gm-Gg: AZFdTZf4Gu1ahLmxfKAqRqzyYHZ1J58BM66lJNLNNDVFG31NacH5Rlxjez8vyLq0v0b
+	LWhCQ0MMTNU90p7CUjsTuQNRrGDG/3EcidNx0Cy8VV+b9XAWN/dgyau4apo0rj6DhsGffrFEdMY
+	Ae5zGIkTlljrZ8tvRgBj1UGkSxCVvcEJ8FpOcbInDon0NDSFMKd0eP6ki5iisMBW4dTg/cpXa22
+	/DP4afpAM5d3PhTE90V/i7erSCMNgLw6rLDirmagOiVePcXLRv+5Rb6/HMevIJ1EbkAU7mbkmk/
+	mpytV++qSXTXex97FULpSBx0yGmHsVRGf8IQNR6dF/L75FMB4X0YMWLDBlhPVOVOmaJ5WnDoGAA
+	jiunB/RZYN9SFIoSwepoaE1YlO3bPWfhejKzwK9cBxqQMSdkNkPXAHNfBPG5ZS+K0DWIaebPKoQ
+	BuWeWeCDs6S2jn+LuhE1TeMvKhJeBZBwolH+cMexsYNtAPvvVgJXgc9dnTmmfkzdF54kYtpV951
+	LUO0/pNdKnEM6n6yZ7W0/uDuj46MPx3zVd1mzG96NhSfKMEAfw7GxkXT43zC584Dkjv0d+OO7JP
+	n2INnlmEUDQH98MKEHBaWY8BF6o183om0Sipqw4fLDhWfTNoUCQc0EPhnoYPldgVCj6gmELc
+X-Received: by 2002:a05:7301:4206:b0:386:a75c:4a78 with SMTP id 5a478bee46e88-38ad4b287d2mr23266138eec.15.1798453636192;
+        Mon, 28 Dec 2026 02:27:16 -0800 (PST)
 Return-Path: <yamane07ynct@gmail.com>
 Received: from ico (softbank060117076056.bbtec.net. [60.117.76.56])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm25811306eec.10.2026.12.28.02.27.16
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm25811306eec.10.2026.12.28.02.27.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:27:17 -0800 (PST)
+        Mon, 28 Dec 2026 02:27:15 -0800 (PST)
 From: Daisuke Yamane <yamane07ynct@gmail.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Daisuke Yamane <yamane07ynct@gmail.com>
-Subject: [PATCH 6/8] elfutils: disable stackprof for native
-Date: Mon, 28 Dec 2026 19:26:58 +0900
-Message-ID: <20261228102700.758394-7-yamane07ynct@gmail.com>
+Subject: [PATCH 5/8] libarchive: add a PACKAGECONFIG for libmd
+Date: Mon, 28 Dec 2026 19:26:57 +0900
+Message-ID: <20261228102700.758394-6-yamane07ynct@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261228102700.758394-1-yamane07ynct@gmail.com>
 References: <20261228102700.758394-1-yamane07ynct@gmail.com>
@@ -62,38 +62,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 10:27:22 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253754
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253753
 Content-Type: text/plain; charset="utf-8"
 
-elfutils-native linked eu-stackprof, a profiler, with libpfm of the build
-host when that was installed there.
-
-Even without libpfm the result depended on the host: configure only builds
-eu-stackprof when the compiler has the C++20 <format> header. GCC has it
-since version 13, but supported hosts such as Debian 12 have an older one.
-
-Nothing uses the native eu-stackprof, so do not build it.
+libarchive-native was linked with libmd of the build host when its headers
+were installed there.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.6)
 Signed-off-by: Daisuke Yamane <yamane07ynct@gmail.com>
 ---
- meta/recipes-devtools/elfutils/elfutils_0.197.bb | 3 +++
- 1 file changed, 3 insertions(+)
+ meta/recipes-extended/libarchive/libarchive_3.8.11.bb | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/meta/recipes-devtools/elfutils/elfutils_0.197.bb b/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-index 7514eb387e..f4a0b13f44 100644
---- a/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-+++ b/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-@@ -27,6 +27,9 @@ SRC_URI[sha256sum] = "1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b
- inherit autotools gettext ptest ptest-skip-executable pkgconfig
+diff --git a/meta/recipes-extended/libarchive/libarchive_3.8.11.bb b/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
+index 93b26a4eae..860de5df57 100644
+--- a/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
++++ b/meta/recipes-extended/libarchive/libarchive_3.8.11.bb
+@@ -23,6 +23,7 @@ PACKAGECONFIG[nettle] = "--with-nettle,--without-nettle,nettle,"
+ PACKAGECONFIG[lz4] = "--with-lz4,--without-lz4,lz4,"
+ PACKAGECONFIG[mbedtls] = "--with-mbedtls,--without-mbedtls,mbedtls,"
+ PACKAGECONFIG[zstd] = "--with-zstd,--without-zstd,zstd,"
++PACKAGECONFIG[libmd] = "--with-md,--without-md,libmd,"
  
- EXTRA_OECONF = "--program-prefix=eu-"
-+# Nothing uses the native eu-stackprof. The build host would decide whether it is built
-+# and whether it is linked with libpfm.
-+EXTRA_OECONF:append:class-native = " --disable-stackprof"
+ EXTRA_OECONF += "--enable-largefile --without-iconv"
  
- # Only used at runtime for make check but we want deterministic makefiles for ptest so hardcode
- CACHED_CONFIGUREVARS += "ac_cv_prog_HAVE_BUNZIP2=yes"
 -- 
 2.43.0
 
