@@ -1,364 +1,147 @@
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.27775.1798451753764306854
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28000.1798453630868243724
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 01:55:55 -0800
+ Mon, 28 Dec 2026 02:27:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm2 header.b=ONrv6lDH;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.227, mailfrom: fm-1329275-20261228095550c7c05c6d7400020754-elb4qd@rts-flowmailer.siemens.com)
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 20261228095550c7c05c6d7400020754
-        for <openembedded-core@lists.openembedded.org>;
-        Mon, 28 Dec 2026 10:55:51 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=adrian.freihofer@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=Y/0zN6KLRzjC4sMJ+Y6fh2yVxV2AhJhtp/ePsRv+Vrg=;
- b=ONrv6lDHycjAWiAmul9IEJv8bpoWn5+WMUdV5u+s4xQW9ntLxyX3M+rUVbstcenOfGBGby
- OeWrlK4CdZS8uGit/cHRIcXyDPQw0VkZwksv+mV+jIa9stvb+H/c7p7iNR7IXtfbE1dFkE7U
- PC/dzptTr7RLoig2r2wRQwP94v+yN+qBr+DVduTN/9alyK8dxG4RWiXarpHO4+DUBdohd+dh
- iY1utZHkwQ6+NkqLXDKXP3X+AmcFobDdLKWZQlJv2GU88Ftr12ObJicTAA/MucZmyCmjFqyI
- zMA3jhZLNNSZPsOiu1ghvaJv9qWfsZJQkFVxoGmqm4Q8EpsLwFiB2RCg==;
-From: Adrian Freihofer <adrian.freihofer@siemens.com>
-Date: Mon, 28 Dec 2026 10:55:21 +0100
-Subject: [PATCH 1/6] qemu: upgrade 11.1.4 -> 11.2.0
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-adrianf-qemu-11-2-0-v1-1-8f61aaa44165@siemens.com>
-References: <20261228-adrianf-qemu-11-2-0-v1-0-8f61aaa44165@siemens.com>
-In-Reply-To: <20261228-adrianf-qemu-11-2-0-v1-0-8f61aaa44165@siemens.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=t43imdhY;
+ spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: yamane07ynct@gmail.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38aa699ce1cso8653097eec.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 02:27:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798453630; x=1799058430; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=n2bHahCVitbD0wAYS1GGQU2fGIpJekIQFUEN9hAvX44=;
+        b=t43imdhYgq1hc/cuHYBCZokJ2XQwGFmmJpSc1OkK0tiP1kFcL7iVE7yCBrqA0pAZOp
+         Almqq3KqyU4P3+Y3zuVMCtWNqpqBz+/ZTX49NH5/rYCAmwQaJcoKMyylLeA2kP7aypKR
+         bNXcZvs8AFxQEuQQZHpM1vAAK9+aQiJnbnGVrr0iovyGShdSu09DVL6cKQC+eNS1Yo0a
+         Mc5pkkiKNbhlGgVwoEGUxHeWF/euc8C+RiCrM0f4t90g0sqtC3T0oHXWzquxQ9bhiMbf
+         Sn/6oSgyoTyDjPo2DW2jpSxDvgRC2WjLGDhl8JV6ZX+U2zsVOpSKH1xL/QBerhCH8Obj
+         /SvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798453630; x=1799058430;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=n2bHahCVitbD0wAYS1GGQU2fGIpJekIQFUEN9hAvX44=;
+        b=Pm5X/8wYfjZkPxEgM6LDMfTKW3lm/0479SA+LCoTpOGQjF1nW6115/6ixy6bPHXv+Q
+         boou3aIoXRFRbCh1/+ysEqge3R/C7LZvvK1+Ih/F30h6dhIMFTccMQMDiz5LXFU41/0Z
+         9UGjh9aFJO5M5tk7zsVx6Gfs4Vx9oNeUnAnxLp1aHHSvdXCI9Jd+CztdtUustsTk55UI
+         drkb4FSJZyyyV2cdb98+CtUsJu/vExPBHJ7bua/Rs9PCnSkqczal7nnq0cYXOI64xu4u
+         cmkeaj5A1mMtGG7Ywv6OeByF42/ei0XcHcIYL9xUJ7j6MGssK9RvugfyHuDyE9vS0uEJ
+         veWA==
+X-Gm-Message-State: AB4q+uEPjCzopG3rWtKFCZY+Aqc+fD+ZxHYKI/BjW/nR5ruqVieGjNZH
+	FvLZDWj40q9kKtcXorunMT78u07AAFKl3EzJUic/EkOPl2MW8erL1BwZZRV+ldq8
+X-Gm-Gg: AZFdTZc4IBcNlhu8+q5zHORKAMNvAwDA+Bmz5M3hCGjgZIhoSaGcfQMk1nckIaUA1nV
+	Ki5buSClA9/cCL5uBHkZREO3j7WosBrPCrNxoXSOE8Yo7ZS1EIsZeCXlw7d73v3WtZ03coCGoz9
+	VQoCBQrk5rxRgQDQVWW6NxY/b+e9QMXR0VfQ1JeIlhvUJLyK8s1ADLxtNXK7IS0Au/vhIjkO1f6
+	k06BzpDhQgoYnEU9RuOyNZ5hjxVZwto3H3kjgwc6SGbxnBpJd6IwqRYytdoRbW/+12m+Q6MR9xE
+	Z2PRKlqrT2UTL/tWsqvGuZygHemRg397FanimhQf2xXwNRoLePEz3zaVkkvUk5M4scyHx/1hrHb
+	s9KpdxWzZfA3Xt/3UJWuEfYbJiOIqeLT+6yltquTd4/7aY78kQRcDkEnp/RdYGm8vG+C5J9T8P8
+	itJB6J+/Bh2xM4tuNA22ZDSLsGUHR82Vcc6sO5C32qAjRbF+hKUy6y1KYD35of5yOGraBbeNLQ8
+	9hbjNUD1jBVkOXtgMd7tC03uiNhCjkl/9AYrLe0HcW7Npjsv5Po4hVb1cbMvX5lIYKkifviH6FX
+	8N9v/vPfwOJFAPe5BtfRsOeCv1u6ZoAta0dtxW813GtUPG+jKRV9aAYSfYPkKfkTKrOoLi0L
+X-Received: by 2002:a05:693c:228a:b0:386:a728:6c11 with SMTP id 5a478bee46e88-38b27887b1amr28445914eec.17.1798453630048;
+        Mon, 28 Dec 2026 02:27:10 -0800 (PST)
+Return-Path: <yamane07ynct@gmail.com>
+Received: from ico (softbank060117076056.bbtec.net. [60.117.76.56])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm25811306eec.10.2026.12.28.02.27.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 02:27:09 -0800 (PST)
+From: Daisuke Yamane <yamane07ynct@gmail.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Adrian Freihofer <adrian.freihofer@siemens.com>, 
- Changqing Li <changqing.li@windriver.com>, Khem Raj <raj.khem@gmail.com>
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1329275:519-21489:flowmailer
+Cc: Daisuke Yamane <yamane07ynct@gmail.com>
+Subject: [PATCH 0/8] Check native and cross recipes for libraries of the build host
+Date: Mon, 28 Dec 2026 19:26:52 +0900
+Message-ID: <20261228102700.758394-1-yamane07ynct@gmail.com>
+X-Mailer: git-send-email 2.53.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 09:56:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253743
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 10:27:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253748
+Content-Type: text/plain; charset="utf-8"
 
-Release highlights (https://wiki.qemu.org/ChangeLog/11.2):
-- Arm: 'max' is now an alias for the new 'max-v9' CPU on AArch64 TCG
-- RISC-V: new extensions (Zicclsm, Zvabd, initial sdext) and many fixes
-- x86: TCG emulation of APX instructions
-- linux-user: mlock2() and mount_setattr() syscalls, many fixes
-- The check-tcg tests are now integrated into meson
-- The AF_ALG cipher backend is deprecated
-- Security fixes: CVE-2026-93834 (9pfs), CVE-2026-101291 (websockets),
-  CVE-2026-132127 (ppc)
+Native and cross recipes have no do_package_qa, so nothing notices when
+configure picks up a library from the build host. The binaries then fail
+on another host which reuses the sstate, as reported in [YOCTO #14986].
 
-Refresh patches:
-- 0001/0002/0003-target-riscv-*: helpers are now defined with HELPER()
-- 0007-tests-meson.build-use-relative-path-to-refer-to-file: also
-  convert the new test-cpr and test-ram-discard-manager sources
+Patch 2 adds a QA check (a warning) for this; patch 1 prepares
+cross.bbclass for it. Patch 3 allows the one intended use it found,
+libgomp in rpm-native. Patches 4-8 fix the recipes it found on an Ubuntu
+24.04 host with about 100 -dev packages installed:
 
-Re-send patches to qemu-devel and update their Upstream-Status:
-- 0007-tests-meson.build-use-relative-path-to-refer-to-file: the
-  previous status did not reference a submission.
-  https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg05745.html
-- 0008-Define-MAP_SYNC-and-MAP_SHARED_VALIDATE-on-needed-li: v2 of the
-  2022 submission. The commit message is reworded following review
-  (only MAP_SYNC is missing, and only on mips) and carries Richard
-  Henderson's Reviewed-by. The code is unchanged.
-  https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg05743.html
+  qemu-system-native   libpam
+  libarchive-native    libmd
+  elfutils-native      libpfm
+  gettext-native       libattr, json-c, libcurl
+  gdb-cross            xxhash, libipt
 
-The TCG tests are now built with meson and configure no longer
-generates the .mak files, so drop the sed calls adjusting them from
-do_install_ptest.
+Patches 4-8 do not depend on the check and can be taken on their own.
 
-AI-Generated: Uses GitHub Copilot (Claude Opus 5.5)
-Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
----
- ...qemu-native_11.1.4.bb => qemu-native_11.2.0.bb} |  0
- ...tive_11.1.4.bb => qemu-system-native_11.2.0.bb} |  0
- meta/recipes-devtools/qemu/qemu.inc                | 14 +---------
- ...v-extract-sfence_vma_allowed-from-helper_.patch | 13 +++++----
- ...02-target-riscv-add-helper_tlb_flush_page.patch | 15 ++++++-----
- ...v-use-a-targeted-TLB-page-flush-for-sfenc.patch |  9 ++++---
- ....build-use-relative-path-to-refer-to-file.patch | 31 ++++++++++++++--------
- ...SYNC-and-MAP_SHARED_VALIDATE-on-needed-li.patch | 31 +++++++++++++++-------
- .../qemu/{qemu_11.1.4.bb => qemu_11.2.0.bb}        |  0
- 9 files changed, 66 insertions(+), 47 deletions(-)
+The check does not report the C library, libxcrypt, libgcc_s and
+libstdc++, as uninative provides them. A recipe which uses another library
+of the host on purpose can add it to QA_HOST_LIBS_ALLOWED, as patch 3
+does.
 
-diff --git a/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb b/meta/recipes-devtools/qemu/qemu-native_11.2.0.bb
-similarity index 100%
-rename from meta/recipes-devtools/qemu/qemu-native_11.1.4.bb
-rename to meta/recipes-devtools/qemu/qemu-native_11.2.0.bb
-diff --git a/meta/recipes-devtools/qemu/qemu-system-native_11.1.4.bb b/meta/recipes-devtools/qemu/qemu-system-native_11.2.0.bb
-similarity index 100%
-rename from meta/recipes-devtools/qemu/qemu-system-native_11.1.4.bb
-rename to meta/recipes-devtools/qemu/qemu-system-native_11.2.0.bb
-diff --git a/meta/recipes-devtools/qemu/qemu.inc b/meta/recipes-devtools/qemu/qemu.inc
-index 552b0d2d01..020d427b37 100644
---- a/meta/recipes-devtools/qemu/qemu.inc
-+++ b/meta/recipes-devtools/qemu/qemu.inc
-@@ -43,7 +43,7 @@ SRC_URI = "https://download.qemu.org/${BPN}-${PV}.tar.xz \
- UPSTREAM_CHECK_URI = "https://www.qemu.org"
- UPSTREAM_CHECK_REGEX = "qemu-(?P<pver>\d+(\.\d+)+)\.tar"
- 
--SRC_URI[sha256sum] = "2ec793f6eb71425797906837e05f7539df2ba580810d5bcfcbb06f2dc9b07458"
-+SRC_URI[sha256sum] = "baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5"
- 
- CVE_STATUS[CVE-2007-0998] = "not-applicable-config: The VNC server can expose host files uder some circumstances. We don't enable it by default."
- 
-@@ -84,18 +84,6 @@ do_install_ptest() {
- 	# Don't check the file genreated by configure
- 	sed -i -e "1s,#!/usr/bin/bash,#!${base_bindir}/bash," ${D}${PTEST_PATH}/tests/data/acpi/disassemble-aml.sh
- 
--	# Strip the paths from the QEMU variable, we can use PATH
--	makfiles=$(find ${D}${PTEST_PATH} -name "*.mak")
--	sed -i -e "s#^QEMU=.*/qemu-#QEMU=qemu-#g" $makfiles
--
--	# Strip compiler flags as they break reproducibility
--	sed -i -e "s,^CC=.*,CC=gcc," \
--	       -e "s,^CCAS=.*,CCAS=gcc," \
--	       -e "s,^LD=.*,LD=ld," $makfiles
--
--	# Update SRC_PATH variable to the right place on target
--	sed -i -e "s#^SRC_PATH=.*#SRC_PATH=${PTEST_PATH}#g" $makfiles
--
- 	# https://gitlab.com/qemu-project/qemu/-/issues/1403
- 	rm ${D}${PTEST_PATH}/tests/unit/test-io-channel-command
- }
-diff --git a/meta/recipes-devtools/qemu/qemu/0001-target-riscv-extract-sfence_vma_allowed-from-helper_.patch b/meta/recipes-devtools/qemu/qemu/0001-target-riscv-extract-sfence_vma_allowed-from-helper_.patch
-index 83abf1c193..88c10fcc03 100644
---- a/meta/recipes-devtools/qemu/qemu/0001-target-riscv-extract-sfence_vma_allowed-from-helper_.patch
-+++ b/meta/recipes-devtools/qemu/qemu/0001-target-riscv-extract-sfence_vma_allowed-from-helper_.patch
-@@ -1,4 +1,4 @@
--From 526adac7781d1a11e38ea2e9b9945a4119ada073 Mon Sep 17 00:00:00 2001
-+From b9539360221cd863e87b11ddfbd1742467875af3 Mon Sep 17 00:00:00 2001
- From: Trevor Gamblin <tgamblin@baylibre.com>
- Date: Mon, 24 Aug 2026 17:54:21 +0000
- Subject: [PATCH] target/riscv: extract sfence_vma_allowed() from
-@@ -16,14 +16,14 @@ Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
-  1 file changed, 13 insertions(+), 6 deletions(-)
- 
- diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
--index 3e94005d2..8039df2b4 100644
-+index f9c79fe6b..de7efc54a 100644
- --- a/target/riscv/tcg/op_helper.c
- +++ b/target/riscv/tcg/op_helper.c
--@@ -588,18 +588,25 @@ void helper_wrs_nto(CPURISCVState *env)
-+@@ -660,18 +660,25 @@ void HELPER(wrs_nto)(CPURISCVState *env)
-      }
-  }
-  
---void helper_tlb_flush(CPURISCVState *env)
-+-void HELPER(tlb_flush)(CPURISCVState *env)
- +static bool sfence_vma_allowed(CPURISCVState *env, uintptr_t ra)
-  {
- -    CPUState *cs = env_cpu(env);
-@@ -44,10 +44,13 @@ index 3e94005d2..8039df2b4 100644
- +    return true;
- +}
- +
--+void helper_tlb_flush(CPURISCVState *env)
-++void HELPER(tlb_flush)(CPURISCVState *env)
- +{
- +    if (sfence_vma_allowed(env, GETPC())) {
- +        tlb_flush(env_cpu(env));
-      }
-  }
-  
-+-- 
-+2.56.1
-+
-diff --git a/meta/recipes-devtools/qemu/qemu/0002-target-riscv-add-helper_tlb_flush_page.patch b/meta/recipes-devtools/qemu/qemu/0002-target-riscv-add-helper_tlb_flush_page.patch
-index ba21a36873..8e7f711211 100644
---- a/meta/recipes-devtools/qemu/qemu/0002-target-riscv-add-helper_tlb_flush_page.patch
-+++ b/meta/recipes-devtools/qemu/qemu/0002-target-riscv-add-helper_tlb_flush_page.patch
-@@ -1,4 +1,4 @@
--From d43f3aa4c537e2bbb649cec6ed9fda9f21d0bf9c Mon Sep 17 00:00:00 2001
-+From 115a80623fa23cc2296c602fcca303fb36890d90 Mon Sep 17 00:00:00 2001
- From: Trevor Gamblin <tgamblin@baylibre.com>
- Date: Mon, 24 Aug 2026 17:54:45 +0000
- Subject: [PATCH] target/riscv: add helper_tlb_flush_page()
-@@ -16,7 +16,7 @@ Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
-  2 files changed, 8 insertions(+)
- 
- diff --git a/target/riscv/helper.h b/target/riscv/helper.h
--index 542b7c264..2b88888f8 100644
-+index 1cffcad58..0fb082dfe 100644
- --- a/target/riscv/helper.h
- +++ b/target/riscv/helper.h
- @@ -138,6 +138,7 @@ DEF_HELPER_1(ctr_clear, void, env)
-@@ -28,20 +28,23 @@ index 542b7c264..2b88888f8 100644
-  DEF_HELPER_4(ctr_add_entry, void, env, tl, tl, tl)
-  /* Native Debug */
- diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
--index 8039df2b4..723a45d18 100644
-+index de7efc54a..ae5b5ab6c 100644
- --- a/target/riscv/tcg/op_helper.c
- +++ b/target/riscv/tcg/op_helper.c
--@@ -610,6 +610,13 @@ void helper_tlb_flush(CPURISCVState *env)
-+@@ -682,6 +682,13 @@ void HELPER(tlb_flush)(CPURISCVState *env)
-      }
-  }
-  
--+void helper_tlb_flush_page(CPURISCVState *env, target_ulong addr)
-++void HELPER(tlb_flush_page)(CPURISCVState *env, target_ulong addr)
- +{
- +    if (sfence_vma_allowed(env, GETPC())) {
- +        tlb_flush_page(env_cpu(env), addr);
- +    }
- +}
- +
-- void helper_tlb_flush_all(CPURISCVState *env)
-+ void HELPER(tlb_flush_all)(CPURISCVState *env)
-  {
-      CPUState *cs = env_cpu(env);
-+-- 
-+2.56.1
-+
-diff --git a/meta/recipes-devtools/qemu/qemu/0003-target-riscv-use-a-targeted-TLB-page-flush-for-sfenc.patch b/meta/recipes-devtools/qemu/qemu/0003-target-riscv-use-a-targeted-TLB-page-flush-for-sfenc.patch
-index c5cd9f901d..2d12c25ae5 100644
---- a/meta/recipes-devtools/qemu/qemu/0003-target-riscv-use-a-targeted-TLB-page-flush-for-sfenc.patch
-+++ b/meta/recipes-devtools/qemu/qemu/0003-target-riscv-use-a-targeted-TLB-page-flush-for-sfenc.patch
-@@ -1,4 +1,4 @@
--From cc236b32a32c4ad7374c665329ae84381f4ea793 Mon Sep 17 00:00:00 2001
-+From 3b0a144b07911532aa9253d9fb92df54f6ff2ddf Mon Sep 17 00:00:00 2001
- From: Trevor Gamblin <tgamblin@baylibre.com>
- Date: Mon, 24 Aug 2026 17:55:00 +0000
- Subject: [PATCH] target/riscv: use a targeted TLB page flush for sfence.vma
-@@ -26,10 +26,10 @@ Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
-  1 file changed, 5 insertions(+), 1 deletion(-)
- 
- diff --git a/target/riscv/tcg/insn_trans/trans_privileged.c.inc b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
--index ebbbb0117..2b1bb83bf 100644
-+index e22df6fbe..4d883f3cc 100644
- --- a/target/riscv/tcg/insn_trans/trans_privileged.c.inc
- +++ b/target/riscv/tcg/insn_trans/trans_privileged.c.inc
--@@ -156,7 +156,11 @@ static bool trans_sfence_vma(DisasContext *ctx, arg_sfence_vma *a)
-+@@ -180,7 +180,11 @@ static bool trans_sfence_vma(DisasContext *ctx, arg_sfence_vma *a)
-  {
-  #ifndef CONFIG_USER_ONLY
-      decode_save_opc(ctx, 0);
-@@ -42,3 +42,6 @@ index ebbbb0117..2b1bb83bf 100644
-      return true;
-  #endif
-      return false;
-+-- 
-+2.56.1
-+
-diff --git a/meta/recipes-devtools/qemu/qemu/0007-tests-meson.build-use-relative-path-to-refer-to-file.patch b/meta/recipes-devtools/qemu/qemu/0007-tests-meson.build-use-relative-path-to-refer-to-file.patch
-index c27f1cd709..4714889528 100644
---- a/meta/recipes-devtools/qemu/qemu/0007-tests-meson.build-use-relative-path-to-refer-to-file.patch
-+++ b/meta/recipes-devtools/qemu/qemu/0007-tests-meson.build-use-relative-path-to-refer-to-file.patch
-@@ -1,7 +1,7 @@
--From 6df80e04b667999912aeb0e29710f9d9213f84a3 Mon Sep 17 00:00:00 2001
-+From 37ff6bbe72536459f160a19cca000d15a5debf3c Mon Sep 17 00:00:00 2001
- From: Changqing Li <changqing.li@windriver.com>
- Date: Thu, 14 Jan 2021 06:33:04 +0000
--Subject: [PATCH] tests/meson.build: use relative path to refer to files
-+Subject: [PATCH] tests/units/meson.build: use relative path to refer to files
- 
- Fix error like:
- Fatal error: can't create tests/ptimer-test.p/..._qemu-5.2.0_hw_core_ptimer.c.o: File name too long
-@@ -9,22 +9,19 @@ Fatal error: can't create tests/ptimer-test.p/..._qemu-5.2.0_hw_core_ptimer.c.o:
- when build path is too long, use meson.source_root() will make this
- filename too long. Fixed by using relative path to refer to files
- 
--Upstream-Status: Submitted [send to qemu-devel]
-+Upstream-Status: Submitted [https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg05745.html]
- 
- Signed-off-by: Changqing Li <changqing.li@windriver.com>
--
--Refresh to apply on v11.1.0.
--
--Signed-off-by: Trevor Gamblin <tgamblin@baylibre.com>
-+Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
- ---
-- tests/unit/meson.build | 6 +++---
-- 1 file changed, 3 insertions(+), 3 deletions(-)
-+ tests/unit/meson.build | 10 +++++-----
-+ 1 file changed, 5 insertions(+), 5 deletions(-)
- 
- diff --git a/tests/unit/meson.build b/tests/unit/meson.build
--index 885df4c0d..588098093 100644
-+index 37b561d..ddf470b 100644
- --- a/tests/unit/meson.build
- +++ b/tests/unit/meson.build
--@@ -128,17 +128,17 @@ endif
-+@@ -128,24 +128,24 @@ endif
-  
-  if have_system
-    tests += {
-@@ -43,5 +40,17 @@ index 885df4c0d..588098093 100644
- -    'test-smp-parse': [qom, meson.project_source_root() / 'hw/core/machine-smp.c'],
- +    'test-smp-parse': [qom, '../../hw/core/machine-smp.c'],
-      'test-vmstate': [migration, io],
-+-    'test-cpr': [migration, io, meson.project_source_root() / 'migration/cpr.c'],
-++    'test-cpr': [migration, io, '../../migration/cpr.c'],
-      'test-yank': ['socket-helpers.c', qom, io, chardev],
-      'test-ram-discard-manager': [
-+       'test-ram-discard-manager.c',
-+       'test-ram-discard-manager-stubs.c',
-+-      meson.project_source_root() / 'system/ram-discard-manager.c',
-++      '../../system/ram-discard-manager.c',
-+       genh, qemuutil, qom
-+     ],
-+   }
-+-- 
-+2.98.0
-+
-diff --git a/meta/recipes-devtools/qemu/qemu/0008-Define-MAP_SYNC-and-MAP_SHARED_VALIDATE-on-needed-li.patch b/meta/recipes-devtools/qemu/qemu/0008-Define-MAP_SYNC-and-MAP_SHARED_VALIDATE-on-needed-li.patch
-index a3db5585b1..6a4a970b8d 100644
---- a/meta/recipes-devtools/qemu/qemu/0008-Define-MAP_SYNC-and-MAP_SHARED_VALIDATE-on-needed-li.patch
-+++ b/meta/recipes-devtools/qemu/qemu/0008-Define-MAP_SYNC-and-MAP_SHARED_VALIDATE-on-needed-li.patch
-@@ -1,24 +1,34 @@
--From 25726c315b87e400b32dcadf4f8627fc53dc9290 Mon Sep 17 00:00:00 2001
-+From 68f34d134404f3586f99cb06cda841baf0cc4234 Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Mon, 21 Mar 2022 10:09:38 -0700
- Subject: [PATCH] Define MAP_SYNC and MAP_SHARED_VALIDATE on needed linux
-  systems
- 
--linux only wires MAP_SYNC and MAP_SHARED_VALIDATE for architectures
--which include asm-generic/mman.h and mips/powerpc are not including this
--file in linux/mman.h, therefore these should be defined for such
--architectures on Linux as well. This fixes build on mips/musl/linux
-+The fallback definitions of MAP_SYNC and MAP_SHARED_VALIDATE are only
-+provided for non-Linux hosts, on the assumption that <linux/mman.h>
-+always provides both.
- 
--Upstream-Status: Submitted [https://lists.nongnu.org/archive/html/qemu-devel/2022-03/msg05298.html]
-+That holds for MAP_SHARED_VALIDATE, which <linux/mman.h> defines for
-+all architectures. MAP_SYNC however lives in
-+<asm-generic/mman-common.h>, which mips does not include from its
-+<asm/mman.h>. As a result the build fails on Linux/mips (e.g. with
-+musl).
-+
-+Include <linux/mman.h> on Linux and then provide the 0x0 fallbacks
-+for whichever flag is still undefined, regardless of host OS. Move
-+the "qemu/osdep.h" include first, as required by QEMU coding style.
-+
-+Upstream-Status: Submitted [https://lists.nongnu.org/archive/html/qemu-devel/2026-12/msg05743.html]
-+
-+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
- Signed-off-by: Khem Raj <raj.khem@gmail.com>
--Cc: Zhang Yi <yi.z.zhang@linux.intel.com>
--Cc: Michael S. Tsirkin <mst@redhat.com>
-+Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
- ---
-  util/mmap-alloc.c | 10 +++++++---
-  1 file changed, 7 insertions(+), 3 deletions(-)
- 
- diff --git a/util/mmap-alloc.c b/util/mmap-alloc.c
--index ed14f9c64..038f5b4b5 100644
-+index ed14f9c64d..038f5b4b55 100644
- --- a/util/mmap-alloc.c
- +++ b/util/mmap-alloc.c
- @@ -10,14 +10,18 @@
-@@ -43,3 +53,6 @@ index ed14f9c64..038f5b4b5 100644
-  #include "qemu/mmap-alloc.h"
-  #include "qemu/host-utils.h"
-  #include "qemu/cutils.h"
-+-- 
-+2.98.0
-+
-diff --git a/meta/recipes-devtools/qemu/qemu_11.1.4.bb b/meta/recipes-devtools/qemu/qemu_11.2.0.bb
-similarity index 100%
-rename from meta/recipes-devtools/qemu/qemu_11.1.4.bb
-rename to meta/recipes-devtools/qemu/qemu_11.2.0.bb
+To try it, install libpam0g-dev on the host and build qemu-system-native
+with patches 1-2 only. It must be built, not taken from sstate:
+
+  WARNING: qemu-system-native-... do_populate_sysroot: QA Issue: libraries
+  from the build host are used, they are neither in the recipe nor in its
+  native sysroot:
+    libpam.so.0: needed by /usr/bin/qemu-img ... [host-libs]
+
+Limits of the check:
+- It only finds what the host has: on a minimal host it reports nothing.
+- It only notices a library once a binary is linked with it, so it cannot
+  show that a recipe is safe in every configuration. For example, patch 4
+  also covers lzfse and mpath, which were found by reading meson.build.
+- It compares names, so a library of the host is missed when one with the
+  same name is in the sysroot. dlopen() is not covered.
+
+Tested on x86-64 with:
+- oe-selftest -r insane
+- builds of 181 native recipes and of the cross and crosssdk recipes
+  for x86-64, with no warning left
+- target builds of the recipes of patches 4-8 for qemux86-64: buildhistory
+  shows the same packages before and after
+
+Not tested: aarch64 hosts, musl and the other native recipes of OE-Core.
+
+Daisuke Yamane (8):
+  classes/cross: use the objdump of the build host
+  classes/insane: add host-libs QA check for native and cross
+  rpm: allow rpm-native to use libgomp of the build host
+  qemu: add PACKAGECONFIGs for auth-pam, lzfse and mpath
+  libarchive: add a PACKAGECONFIG for libmd
+  elfutils: disable stackprof for native
+  gettext: do not detect libacl, libattr, json-c and libcurl
+  gdb: add PACKAGECONFIGs for xxhash and intel-pt
+
+ .../host-libs/host-libs-exe-cross.bb          |  8 ++
+ .../host-libs/host-libs-exe-native.bb         |  8 ++
+ .../host-libs/host-libs-lib-native.bb         |  8 ++
+ .../recipes-test/host-libs/host-libs.inc      | 16 ++++
+ meta/classes-global/insane.bbclass            | 86 ++++++++++++++++++-
+ meta/classes-recipe/cross.bbclass             |  1 +
+ meta/conf/documentation.conf                  |  1 +
+ meta/lib/oeqa/selftest/cases/insane.py        | 52 +++++++++++
+ ...-gettext-tools-add-disable-spit-in-c.patch | 34 ++++++++
+ meta/recipes-core/gettext/gettext_1.0.bb      |  5 +-
+ .../elfutils/elfutils_0.197.bb                |  3 +
+ meta/recipes-devtools/gdb/gdb-common.inc      |  2 +
+ meta/recipes-devtools/qemu/qemu.inc           |  3 +
+ meta/recipes-devtools/rpm/rpm_6.1.1.bb        |  4 +
+ .../libarchive/libarchive_3.8.11.bb           |  1 +
+ 15 files changed, 230 insertions(+), 2 deletions(-)
+ create mode 100644 meta-selftest/recipes-test/host-libs/host-libs-exe-cross.bb
+ create mode 100644 meta-selftest/recipes-test/host-libs/host-libs-exe-native.bb
+ create mode 100644 meta-selftest/recipes-test/host-libs/host-libs-lib-native.bb
+ create mode 100644 meta-selftest/recipes-test/host-libs/host-libs.inc
+ create mode 100644 meta/lib/oeqa/selftest/cases/insane.py
+ create mode 100644 meta/recipes-core/gettext/gettext/0001-gettext-tools-add-disable-spit-in-c.patch
 
 -- 
-2.98.0
+2.43.0
 
