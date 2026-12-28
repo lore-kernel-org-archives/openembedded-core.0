@@ -1,29 +1,29 @@
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.27666.1798451753765717153
+Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.27776.1798451753764609722
  for <openembedded-core@lists.openembedded.org>;
  Mon, 28 Dec 2026 01:55:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm2 header.b=XaQl28nC;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.225, mailfrom: fm-1329275-20261228095551c534eecd9000020728-8nc1jp@rts-flowmailer.siemens.com)
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 20261228095551c534eecd9000020728
+ dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm2 header.b=agDAkqx9;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.228, mailfrom: fm-1329275-20261228095551c143acc1a300020727-gnqpqw@rts-flowmailer.siemens.com)
+Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 20261228095551c143acc1a300020727
         for <openembedded-core@lists.openembedded.org>;
         Mon, 28 Dec 2026 10:55:51 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=adrian.freihofer@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=QwcsJLwQNKLTk2HhSaDlXP7LUgP1ud6GMARTNDb36pY=;
- b=XaQl28nCULzeXiBK3ymG0NFhq/93xsni9cbKIqhQvFn0KZqxr/0U5JJRtLeAKM664FqNjq
- bQw9m0z4iNWCvpm1x+6Nx+mEy9075rff6mC04gnCFSImiK0LnINEx+9V3nRI1oIHRRssU4D1
- 8vZY9qnlqiaC8IwKHdlqxOSoPAkQxHag9dN54UgtNgfalo+w5bO26dyeLZVg20tdMKh6TGq4
- PkxRRpNDgVYYfWDVwP9QlrBDauA9NGbYk+eJIrR02vwLwfgAViw0tW1NaxnnPS/6TbPbvUPX
- 9CZNewow9bF7j3itA0BEZFEVvK/LeN+trUhOsOR8nLchkTvq8i3z2ARw==;
+ bh=cfpVe/anwHmCpCzAkMRywN0d8HkSMbD3L0vDIkQc+9A=;
+ b=agDAkqx9wqSB6g3mNfnYv5Z7E+mhjfrSVQcSZBfAA8A3eoN0dyDNHRnGOkQzBNWIgvrS0A
+ qP7Oq/nOzFzOaQhWpb2yTrQSbxZBgwhmWtfuHRwaItJeEhiqDVcIqnE1E27a1RbsQLWtd+5J
+ FYPmD/r5H5n0vGguyMM8D5el+Tolo4lU8XP4mI7U/jL+SM+Kdb50ljFvYIdz9vvf9vVn1krY
+ ZDReH8bz/PaWbxsRoIfBx+p+6D9KIIa1Ah2qS1uWeaqA75FFDWNGZqTTxz1RIywoDkVjSPWG
+ tpt/ILW6nGWKUW/ealRf1AssXpNnsWMaLiLnZNOCRFyNmZv5/cbuzcVQ==;
 From: Adrian Freihofer <adrian.freihofer@siemens.com>
-Date: Mon, 28 Dec 2026 10:55:24 +0100
-Subject: [PATCH 4/6] qemu: drop the musl mremap EFAULT patch
+Date: Mon, 28 Dec 2026 10:55:23 +0100
+Subject: [PATCH 3/6] qemu: drop the SDL_HINT_VIDEO_X11_FORCE_EGL workaround
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-adrianf-qemu-11-2-0-v1-4-8f61aaa44165@siemens.com>
+Message-Id: <20261228-adrianf-qemu-11-2-0-v1-3-8f61aaa44165@siemens.com>
 References: <20261228-adrianf-qemu-11-2-0-v1-0-8f61aaa44165@siemens.com>
 In-Reply-To: <20261228-adrianf-qemu-11-2-0-v1-0-8f61aaa44165@siemens.com>
 To: openembedded-core@lists.openembedded.org
@@ -31,94 +31,69 @@ Cc: Adrian Freihofer <adrian.freihofer@siemens.com>
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1329275:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 09:55:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253741
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 09:56:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253747
 
-The patch makes target_mremap() return EFAULT for an invalid old range,
-which musl's realloc() needs to stop looping under qemu-i386. Upstream
-now covers this, and since 11.0.0 the patch's early check is wrong:
+The -display sdl,gl=on crash this patch worked around is in SDL2's X11
+EGL setup and is fixed by the libsdl2 backport, so QEMU can use EGL with
+SDL on X11 again as upstream intends.
 
-- ccc5ccc17f (6.0.0, also from the original 2021 report) fixed the
-  related assert; the EFAULT part was never merged.
-- 2422884ec5 (11.0.0) returns EFAULT for an invalid old range and
-  EINVAL for an invalid new range, checked in that order as Linux does.
-- 5e5b278d2b (11.0.0) handles old_size == 0 on shared mappings before
-  the old-range check (QEMU #3105). guest_range_valid_untagged() is
-  always false for a length of 0, so the patch's check rejects every
-  such call with EFAULT and reverts this fix.
-
-Comparing an i386 mremap() probe run natively and under qemu-i386: with
-the patch, mremap(shared, 0, len, MREMAP_MAYMOVE) fails with EFAULT
-instead of succeeding, and invalid old and new ranges with MREMAP_FIXED
-give EFAULT instead of EINVAL. Without it, qemu-i386 matches the kernel
-for these and for musl's realloc() pattern. gobject-introspection,
-gdk-pixbuf and pango build for musl qemux86, running g-ir-scanner under
-qemu-i386.
+Tested with qemu-system-native -display sdl,gl=on and EGL_PLATFORM
+unset, x11 and wayland, with and without WAYLAND_DISPLAY.
 
 AI-Generated: Uses GitHub Copilot (Claude Opus 5.5)
 Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
 ---
  meta/recipes-devtools/qemu/qemu.inc                |  1 -
- ...me-user-space-mmap-tweaks-to-address-musl.patch | 39 ----------------------
- 2 files changed, 40 deletions(-)
+ ...orce-disable-SDL_HINT_VIDEO_X11_FORCE_EGL.patch | 28 ----------------------
+ 2 files changed, 29 deletions(-)
 
 diff --git a/meta/recipes-devtools/qemu/qemu.inc b/meta/recipes-devtools/qemu/qemu.inc
-index c950ec01b2..5ace460d7c 100644
+index 020d427b37..c950ec01b2 100644
 --- a/meta/recipes-devtools/qemu/qemu.inc
 +++ b/meta/recipes-devtools/qemu/qemu.inc
-@@ -26,7 +26,6 @@ SRC_URI = "https://download.qemu.org/${BPN}-${PV}.tar.xz \
-            file://0001-qemu-Add-addition-environment-space-to-boot-loader-q.patch \
-            file://0002-apic-fixup-fallthrough-to-PIC.patch \
-            file://0004-qemu-Do-not-include-file-if-not-exists.patch \
--           file://0005-qemu-Add-some-user-space-mmap-tweaks-to-address-musl.patch \
-            file://0006-qemu-Determinism-fixes.patch \
-            file://0007-tests-meson.build-use-relative-path-to-refer-to-file.patch \
-            file://0008-Define-MAP_SYNC-and-MAP_SHARED_VALIDATE-on-needed-li.patch \
-diff --git a/meta/recipes-devtools/qemu/qemu/0005-qemu-Add-some-user-space-mmap-tweaks-to-address-musl.patch b/meta/recipes-devtools/qemu/qemu/0005-qemu-Add-some-user-space-mmap-tweaks-to-address-musl.patch
+@@ -34,7 +34,6 @@ SRC_URI = "https://download.qemu.org/${BPN}-${PV}.tar.xz \
+            file://0011-qemu-Ensure-pip-and-the-python-venv-aren-t-used-for-.patch \
+            file://qemu-guest-agent.init \
+            file://qemu-guest-agent.udev \
+-           file://0001-ui-sdl2.c-force-disable-SDL_HINT_VIDEO_X11_FORCE_EGL.patch \
+            file://0001-target-riscv-extract-sfence_vma_allowed-from-helper_.patch \
+            file://0002-target-riscv-add-helper_tlb_flush_page.patch \
+            file://0003-target-riscv-use-a-targeted-TLB-page-flush-for-sfenc.patch \
+diff --git a/meta/recipes-devtools/qemu/qemu/0001-ui-sdl2.c-force-disable-SDL_HINT_VIDEO_X11_FORCE_EGL.patch b/meta/recipes-devtools/qemu/qemu/0001-ui-sdl2.c-force-disable-SDL_HINT_VIDEO_X11_FORCE_EGL.patch
 deleted file mode 100644
-index 71e28e53ae..0000000000
---- a/meta/recipes-devtools/qemu/qemu/0005-qemu-Add-some-user-space-mmap-tweaks-to-address-musl.patch
+index 0f22b92578..0000000000
+--- a/meta/recipes-devtools/qemu/qemu/0001-ui-sdl2.c-force-disable-SDL_HINT_VIDEO_X11_FORCE_EGL.patch
 +++ /dev/null
-@@ -1,39 +0,0 @@
--From 7dd7689842760563a496fd2143dffc0c50e849e9 Mon Sep 17 00:00:00 2001
--From: Richard Purdie <richard.purdie@linuxfoundation.org>
--Date: Fri, 8 Jan 2021 17:27:06 +0000
--Subject: [PATCH] qemu: Add some user space mmap tweaks to address musl 32 bit
+@@ -1,28 +0,0 @@
+-From 628ed6e4a2ae9121171ff3fef90a4507b10b43a9 Mon Sep 17 00:00:00 2001
+-From: Alexander Kanavin <alex@linutronix.de>
+-Date: Wed, 10 Jun 2026 15:00:26 +0200
+-Subject: [PATCH] ui/sdl2.c: force-disable SDL_HINT_VIDEO_X11_FORCE_EGL,
 -
--When using qemu-i386 to build qemux86 webkitgtk on musl, it sits in an
--infinite loop of mremap calls of ever decreasing/increasing addresses.
+-This is problematic in X11-only environments, as it sets
+-SDL on a code path that ends in a crash:
+-https://gitlab.com/qemu-project/qemu/-/work_items/3540
 -
--I suspect something in the musl memory allocation code loops indefinitely
--if it only sees ENOMEM and only exits when it hits EFAULT.
--
--According to the docs, trying to mremap outside the address space
--can/should return EFAULT and changing this allows the build to succeed.
--
--A better return value for the other cases of invalid addresses is EINVAL
--rather than ENOMEM so adjust the other part of the test to this.
--
--Upstream-Status: Submitted [https://lists.gnu.org/archive/html/qemu-devel/2021-01/msg01355.html]
--Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+-Upstream-Status: Inappropriate [yocto-specific workaround]
+-Signed-off-by: Alexander Kanavin <alex@linutronix.de>
 ----
-- linux-user/mmap.c | 5 +++++
-- 1 file changed, 5 insertions(+)
+- ui/sdl2.c | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
 -
--diff --git a/linux-user/mmap.c b/linux-user/mmap.c
--index cc0c2ee6c..5afd41319 100644
----- a/linux-user/mmap.c
--+++ b/linux-user/mmap.c
--@@ -1114,6 +1114,11 @@ abi_long target_mremap(abi_ulong old_addr, abi_ulong old_size,
--     int prot;
--     void *host_addr;
+-diff --git a/ui/sdl2.c b/ui/sdl2.c
+-index 1c97d23a4..abb19e37f 100644
+---- a/ui/sdl2.c
+-+++ b/ui/sdl2.c
+-@@ -890,7 +890,7 @@ static void sdl2_set_hint_x11_force_egl(void)
+-          * It's always safe to set the hint even if X11 is not used by SDL.
+-          * SDL will work regardless of the hint.
+-          */
+--        SDL_SetHint(SDL_HINT_VIDEO_X11_FORCE_EGL, "1");
+-+        //SDL_SetHint(SDL_HINT_VIDEO_X11_FORCE_EGL, "1");
+-         eglTerminate(egl_display);
+-     }
 - 
--+    if (!guest_range_valid_untagged(old_addr, old_size)) {
--+        errno = EFAULT;
--+        return -1;
--+    }
--+
--     if (((flags & MREMAP_FIXED) &&
--          !guest_range_valid_untagged(new_addr, new_size)) ||
--         ((flags & MREMAP_MAYMOVE) == 0 &&
 
 -- 
 2.98.0
