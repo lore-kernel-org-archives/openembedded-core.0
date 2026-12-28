@@ -1,144 +1,118 @@
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.29153.1798459329592810076
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.29307.1798460238978235131
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 04:02:09 -0800
+ Mon, 28 Dec 2026 04:17:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@smile.fr header.s=google2 header.b=bowZAGX9;
- spf=pass (domain: smile.fr, ip: 209.85.221.54, mailfrom: yoann.congal@smile.fr)
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4eff4679153so4445671f8f.2
-        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 04:02:09 -0800 (PST)
+ dkim=pass header.i=@smile.fr header.s=google2 header.b=j9xYOKsg;
+ spf=pass (domain: smile.fr, ip: 209.85.128.50, mailfrom: yoann.congal@smile.fr)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so44994115e9.2
+        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 04:17:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=smile.fr; s=google2; t=1798459328; x=1799064128; darn=lists.openembedded.org;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U8642HsDBXEOnbQhJ4paMJcgsJ6leXtbKMkXlz06niA=;
-        b=bowZAGX94WxuoDOu0mP3dzSE6rCwFwE2DCkIOcb9I16PJmZ9QtUuD71hXlA2K1rMe1
-         oYuuN6Oi+tnmszej2RsC1ibBesi0nsTi7D/r6DeY9Mu18TUzqK9vknHiLeyaEyBQATg1
-         Ng150H7Wc9tAMRMxO+3PG+SHoNyQRrLCuR6BSLWgFIGUlz57/T14+ptEx7akAWGbB2L9
-         KpoT+t4Q+lf6m+TBlzj4OA1MgXcN9e/prWveJhcFbkBB1i3WclwvitLvj3AXJy+iHA/B
-         RADQEAO6ilVQLtRt1y5OS4Y9Xh1yVOMsJyJXOt5nxo4lOOoz/L6aYyBmruja+Ju+7wLz
-         CI8g==
+        d=smile.fr; s=google2; t=1798460237; x=1799065037; darn=lists.openembedded.org;
+        h=references:in-reply-to:cc:from:subject:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z5EE4FW6lC1uZvvwFATt0GjSsxOoZpqaOzLbxX2x0MU=;
+        b=j9xYOKsgk4W0yfJQvmIZI5GbTXx5v7vQ8YRPAyA92Wr/JavgiuYICCslzxEo+yhqvZ
+         zfby4YqhOIK/yqpwAsK6B3GMW6hJ2asSmifOPkE5dmALD5HKAvd18o7wDwwOw8Q7y3Cf
+         0gb4ruSBqFxpuwqXj0ZrksQLhq2PuPcBiGRB0Ik4SsISS+8lEx72vlnpapHCKs/AT0Kq
+         yQGB/EXLH1PUa9/g1nCB9VTagFo8c7VHht0BSEEfQCdWQwbeXEHNLw9w+fBAZaiRTBIp
+         x8z4ComLg6WuIf1kXdKqFxzqsScQA/T7gGTu3gMcldynH7o++CTTO5r7j/NEvj0ReKjA
+         w1+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798459328; x=1799064128;
-        h=in-reply-to:references:from:subject:to:message-id:date:content-type
-         :content-transfer-encoding:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U8642HsDBXEOnbQhJ4paMJcgsJ6leXtbKMkXlz06niA=;
-        b=Vk+NiYZkrFYZ1ECvaGRVL38FUzwr9uk+MKT7xbOSNb7RtPZYIAMS0jv129sZ62Wman
-         GOqmTIOlbEqOWbWDL+VoBnshnxO/yn9R5luHF4Fg/cb1ycUCi2IwpxCOcW2lGUjMvkLl
-         vYudHf811mSLyBmPIBYtzocHhaFlEsvak5vSA/4pcNN+VmQm+ho8O6g2Vgg564u6dCk5
-         mZAcTp3Z16S7aUi2/4hfmEQ8iWw5QNQxWSC3/Y3PYSKYVODD4UTwK6Oa8MsHwtg0aiS5
-         jrS8vfpI4K7Y/hRwz+z+VcVRVGVDAa2IkCDwPMOVJDhBVjX7pMpnrBV6TPoGupPzRQzK
-         t5dg==
-X-Forwarded-Encrypted: i=1; AL+hErHTv/j/ucSaZYmRoE8uH17zXvmvv8JJLzW/XbKKdldrHSKFEsqCYnU3kpsMtpzwwyjdNOxCAMjj3OaBtcE0mDZXkg==@lists.openembedded.org
-X-Gm-Message-State: AB4q+uE5bBiL8dJzE1Q3vYxDMq98NAKF6g7TwtVsH7ahuCT+xRz9Zw/y
-	Zch097K2UivYe71QAI7Hzhabb7Pbs213JySwtxpHXCBUZB9cCXFmWh3kBAsXPOIaVxA=
-X-Gm-Gg: AZFdTZeCy1JG2Zhmocvdd0Gq7TysRKamVF5NM3PiEq8aBEhzByc4u9zInDrzH9oGI9V
-	V1N29Tr8MjDn8OyzYjpF/H2neZ4WfJeMyDsclSgwigZmcS94Sy7oqrwvkeIYz/mjP2YPORsPuQ0
-	wMfaQ24pYwvR9zfYrSiQyAkW/so5HPRgTwDnB2nUdmuzVKriJqczm34hx+QhY1bD1akQAA8cEtW
-	hNZWWwc64WUapU4Q+vlgnsInYCMsOsT3fkBGwc4uh2IeO9jkrxtJ1cAcAk2lnokJ8i6fVNMcr2G
-	0CWxn36WrLWzYsW1+tFcSAMrFaSQzGjUaaMIb8vFCQ16QhCFdCCMWaWcJ7cp2/wSCmisb8S5KPG
-	fSd4WVuZDr/UeeC+S9NuQfgyMKSCCOivhpORVg2hcF2ZMrx5N0NqNRco17oFMHnLZ/rI8TB5vFG
-	WWwGiG1RrHbh4yFuAXncibO0thxUimK4O2TYhzErUYqpi5QxTMr3ivi9HAJ1PkEQ7fuvK6U+QBJ
-	5Skv1Qa602XoASUrAPnhWsGybk43l/ZS+Aiao4BmAVTFkp/nL9bi10cYT2kGjvawZLzFok8z3Vz
-	BjVJLkiRazQQjwXE/AFY9QHBLfz299zHIWiVK4T5sNDpj/UZ+HHXG5hKLuc8Ck9NkO8yOyrzphD
-	LGHcwpogG9CV5UlFCdsJUWxyJgTvrCLH4BWwAmw==
-X-Received: by 2002:a05:6000:18a5:b0:4f1:5df5:4fa2 with SMTP id ffacd0b85a97d-4f15df55228mr13309573f8f.5.1798459327904;
-        Mon, 28 Dec 2026 04:02:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798460237; x=1799065037;
+        h=references:in-reply-to:cc:from:subject:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z5EE4FW6lC1uZvvwFATt0GjSsxOoZpqaOzLbxX2x0MU=;
+        b=i+5QZzk5vMSDDVy4piTfx0IO9FuckLpjFKK37R1ffermrctyaZh37xv3uz6XKHbzpK
+         DSAblJK8RjrCPQgk/fBjscNqCTDnzFoq7gn5Gc1jrR9N1kZ1fRGCJA7JRirQ6gPzew73
+         nEpn+vbKv7C7OjEjZzl66atVbkzxozmcIfpMlZKoBrQEfnmTMrw4Gq99Wh3CkDgNWaiB
+         sCaXjE850HFAw7X07/Wfy1f2uQvjNIAlewNurjgZUqb2sm1Q3R6jVAApF+T8fG+193R9
+         ZFfm8yXJzmAH1u1Km77z61NAs+DWUCLWW14oxjrrJ79bG+HGB745P9kxTyAuL7nycDzG
+         IMwg==
+X-Gm-Message-State: AB4q+uGEj7JObSzB1qDP/jfLdBi1T3nBkBHaY4tASrqy2YRVeHG4exOb
+	t+GARtWrmw2TLnhS9tR6IBC2bylZv1vhL7xj1URt4a4IIdHOt6DewLhT8/Nq/mGH6gA=
+X-Gm-Gg: AZFdTZe/ct3aCcEunGSHakW8ey9VvJcfC25CtCDFZFcJfoko1E/SCy8GWo0dTGQPpnN
+	i1jfNaBgFK9RVEEQpM87gxykCx7PM3C0UGg5T0thc/7VGw/QCRpIYvWAQ5zRrHwRs3MtHJ1/Hvm
+	/Ggws+Pwny0UCK4jjT64M3+DQkjzAEzG0nId2Q6SVk7JR6Lyioyr+p6UtE9zCxfn2jbFJFnGzTB
+	Ij5fNqffY/2yTUlCI/PxhYzosgvLo2RFbs2nfyGUnGdGoRbjPOi7+B3PBa/WkaEhXbYQiz9fLhV
+	RkF2FqrDkVFT+xT7JiT0e0dtRD5QSnTsDnty4QKnZPsX7O0mTSM9CPEVlaPFTuIp/A+6DbtDa3u
+	WJsjpSNTKp9lXibTfB5XXPjEMHpJxU5GGXfGkNr9IwceRRG4E91rqidQ+YMlC64JA5b3V2pkQ3/
+	KeYGo3OEvAi1TsYk+EEJ1rC50gmuEHLKg3wbseq3ZSwZjcxWAJrNK3P+3uj9lu5ovAh5vZT9Sd0
+	KLIhnVdzV3VPCAdODwS5KUxSfk3jx7sSIbNgZYGwdaeo0GALZIa4siCyVMIoJ+OgaDfE1yZl13+
+	KJ4WjxkWqo/92+94sP8keGdv/fpUk/x8QGokFKOQXRFvC/CN2DgJDrNk53MIKFe4JCUA8G9sAG0
+	TS/97IEieotoM1K6WOsnxPZRFDkj3RGg/2DEEhijcM2U+MHvqqvNLZt/vUUIk
+X-Received: by 2002:a05:600c:46c9:b0:4bd:d23e:5ad9 with SMTP id 5b1f17b1804b1-4bdd23e5f27mr316618715e9.29.1798460237220;
+        Mon, 28 Dec 2026 04:17:17 -0800 (PST)
 Return-Path: <yoann.congal@smile.fr>
 Received: from localhost (2a01cb001331aa00a2e4fb7b0d887544.ipv6.abo.wanadoo.fr. [2a01:cb00:1331:aa00:a2e4:fb7b:d88:7544])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm41056066f8f.13.2026.12.28.04.02.07
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm52446134f8f.37.2026.12.28.04.17.16
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 04:02:07 -0800 (PST)
+        Mon, 28 Dec 2026 04:17:16 -0800 (PST)
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Mon, 28 Dec 2026 13:02:07 +0100
-Message-Id: <DNWCMH0N8NCI.2JVO54M0HIEW2@smile.fr>
-To: <peter.marko@siemens.com>, <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core] [scarthgap][PATCH v2 2/2] glibc: stable 2.39 branch
- updates to 34688bd97e
+Date: Mon, 28 Dec 2026 13:17:16 +0100
+Message-Id: <DNWCY2VXG7XJ.32QBKFX9Z97NU@smile.fr>
+To: "Jaipaul Cheernam" <jaipaul.cheernam@est.tech>
+Subject: Re: [scarthgap][PATCH 2/8] libsoup: upgrade 3.4.4 -> 3.4.5
 From: "Yoann Congal" <yoann.congal@smile.fr>
-X-Mailer: aerc 0.20.0
-References: <20261205222105.1894548-1-peter.marko@siemens.com>
- <20261205222105.1894548-2-peter.marko@siemens.com>
-In-Reply-To: <20261205222105.1894548-2-peter.marko@siemens.com>
+Cc: <openembedded-core@lists.openembedded.org>
+In-Reply-To: <20261218124518.54785-3-jaipaul.cheernam@est.tech>
+References: <20261218124518.54785-1-jaipaul.cheernam@est.tech>
+ <20261218124518.54785-3-jaipaul.cheernam@est.tech>
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 12:02:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253759
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 12:17:24 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253760
 
-On Sat Dec 5, 2026 at 11:21 PM CET, Peter Marko via openembedded-core wrote=
-:
-> From: Peter Marko <peter.marko@siemens.com>
+Hi Jaipaul,
+
+On Fri Dec 18, 2026 at 1:45 PM CET, Jaipaul Cheernam wrote:
+> Drop patches included in the release:
+>   - CVE-2024-52531-3.patch
+>   - CVE-2024-52532-0001.patch
+>   - CVE-2024-52532-0002.patch
+
+Dropping these two makes cve-check report CVE-2024-52532 as Unpatched again=
+: the
+fix is in 3.4.5, but NVD lists every libsoup before 3.6.1 as
+affected[0].
+
+>   - CVE-2025-32050.patch
+>   - CVE-2025-32051-1.patch
+>   - CVE-2025-32051-2.patch
+>   - CVE-2025-32052.patch
+>   - CVE-2025-32053.patch
 >
-> Update SRCREV to pull the latest fixes from the upstream
-> release/2.39/master branch, including fixes for the following CVEs:
-> * CVE-2026-115819 CVE marked in commit message in commit list below
-> * CVE-2026-121758 (https://sourceware.org/bugzilla/show_bug.cgi?id=3D3477=
-4)
-> * CVE-2026-124024 (https://sourceware.org/bugzilla/show_bug.cgi?id=3D3491=
-4)
-
-Hello,
-
-Are you sure CVE-2026-124024 is fixed by this upgrade?
-Looks like it's fixed by the next bump "glibc: stable 2.39 branch updates t=
-o 8bc4b51ff7"
-
-If that's the case, could you send a v2 squashed bump to 8bc4b51ff7 so
-we have the correct info in commits?
-
-Thanks!
-
-
-> * CVE-2026-126765 (https://sourceware.org/bugzilla/show_bug.cgi?id=3D3499=
-3)
->   per https://sourceware.org/git/?p=3Dglibc.git;a=3Dcommitdiff;h=3Db42be3=
-d484e0593a96215dd315b2c8a4eff1a356
+> Release information: [1]
 >
-> Refresh patch with a minor conflict in test makefile.
+> Changes in libsoup from 3.4.4 to 3.4.5:
 >
-> Commits between the old SRCREV (b7a0de2c8f) and the new SRCREV (34688bd97=
-e):
+> * Fix possible NULL deref in `soup_uri_decode_data_uri()`
+> * Fix possible overflow in `SoupContentSniffer`
+> * Fix assertion in `soup_uri_decode_data_uri()` on URLs with a path
+>   starting with `//`
+> * websocket: Fix possibility of being stuck in a read loop
 >
-> 34688bd97e posix: Fix double free after allocation failure in glob (BZ 34=
-993)
-> 386a4a93af powerpc: Fix stack buffer overflow in loader error messages (b=
-ug 34541)
-> 1614eaca96 elf: Consume hex arguments in _dl_exception_create_format leng=
-th pass
-> d542541863 iconv: ISO-2022-CN-EXT: fix SO handling without a designation =
-(bug 34774)
-> c0ebe959a3 stdio-common: Fix double null terminator in wide scanf %s and =
-%[ (BZ 34989, CVE-2026-115819)
-> 462704f624 aarch64: Fix SVE tanf mixed-lane results [BZ #34922]
-> 2351f67353 linux: Add C++ and multiple inclusion guards to sys/pidfd.h (B=
-Z 34752)
-  ^ Note: no CVE-2026-124024 or bug "34914" reference in the above log.
+> [1] https://gitlab.gnome.org/GNOME/libsoup/-/blob/3.4.5/NEWS
+>
+> Signed-off-by: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
 
-> Testing Results:
-> +--------------+--------+--------+------+
-> | Result       | Before | After  | Diff |
-> +--------------+--------+--------+------+
-> | FAIL         | 222    | 222    |  0   |
-> | PASS         | 4939   | 4941   | +2   |
-> | XFAIL        | 16     | 16     |  0   |
-> | XPASS        | 4      | 4      |  0   |
-> | UNSUPPORTED  |        | 227    |  0   |
-> +--------------+--------+--------+------+
->
-> Changes in testcases:                Before  After
-> posix/tst-glob-nospace                  ---  PASS
-> stdio-common/tst-wscanf-nul             ---  PASS
->
-> Signed-off-by: Peter Marko <peter.marko@siemens.com>
-> ---
->  meta/recipes-core/glibc/glibc-version.inc              | 2 +-
->  meta/recipes-core/glibc/glibc/0032-CVE-2026-5450.patch | 4 ++--
->  meta/recipes-core/glibc/glibc_2.39.bb                  | 2 +-
->  3 files changed, 4 insertions(+), 4 deletions(-)
+Can you send a v2 which adds this to libsoup_3.4.5.bb?
+
+  CVE_STATUS[CVE-2024-52532] =3D "cpe-stable-backport: Fixed in v3.4.5"
+
+I checked with cve-check on scarthgap: CVE-2024-52532 is Unpatched with
+this patch, and Patched once that line is added.
+
+A v2 of this patch alone is enough, no need to resend the whole series.
+
+You can also ping CVE databases (NVD, CISA-ADP both still list "< 3.6.1")
+to make them update the data.
+
+Regards,
 --=20
 Yoann Congal
 Smile ECS
-
