@@ -1,41 +1,41 @@
-Received: from a27-23.smtp-out.us-west-2.amazonses.com (a27-23.smtp-out.us-west-2.amazonses.com [54.240.27.23])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4137.1798540829226489565
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4172.1798540832333890196
  for <openembedded-core@lists.openembedded.org>;
- Tue, 29 Dec 2026 02:40:29 -0800
+ Tue, 29 Dec 2026 02:40:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=hnIFneyy;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=ULz5vPFU;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.23, mailfrom: 010101a2c1631e89-7b15c026-ef1e-4582-9d7b-573e8e5706b2-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=B2fBN+aa;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=Pgq+9JVs;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a2c1632acc-9ce884e1-4b03-468f-bef0-862512199338-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798540828;
+	t=1798540831;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=7xsdvBPe8rReZaDpVd1u8xr0Z+C5ssML24mu1MIzmng=;
-	b=hnIFneyyi2Nmm7MveAeBfEl9M1uVOrmKKmldZP3kNsK76UTE0KZxJUGFn+qv2WXj
-	a8R45WbMcRXeCIFZEiUglg9DwPRKvaJ5L+fk5R1nfJQmmFqbcEpAhf2mj0vt14w9jib
-	KLnOOR15Ly6LN/YnqWKCuihJJUhZGbrsLIJLgbVs=
+	bh=nnik8Q6nsmKW7oPx3Vbr2cZ5D7K5/0x87UXhZdFMhuY=;
+	b=B2fBN+aaL52GLGDIMZlzzkweQ6cY5GSHy/BO1hw3w9BeDAwN7uclI7SHX/AGXYwi
+	5+hq7nD7e8fqIs8qK+1TT+DcEzxLWrHwAojxgDfbovce/B/diTylV8m5Q3HLkiRTVYB
+	FVeKJo2k/h3liDGGn6L0VTbSH+M5l7i+KPICQWnE=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798540828;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798540831;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=7xsdvBPe8rReZaDpVd1u8xr0Z+C5ssML24mu1MIzmng=;
-	b=ULz5vPFUqSy8TJiUpLYVWD95UypAgMLAm4zIV89J+upvyVoGoCn0pMg+JLFb8Wu2
-	yZlF0i4ephwJNGfOoC4ehZCyK1dQyJ4ypGFSVbiVbQWHbSEECdeQSfFyRNLBt3YFJF+
-	1kyj1TtQGdPEF2T+1bIjcrTirOWoT0mA5BsqD3g0=
-Content-Type: multipart/mixed; boundary="===============7812859733073517734=="
+	bh=nnik8Q6nsmKW7oPx3Vbr2cZ5D7K5/0x87UXhZdFMhuY=;
+	b=Pgq+9JVsddKqArz1xK8trZrgrF0HNISTVrzXkOTwIQO0NUZA2CUCRG/08H6GQX0N
+	4PZvuCz3GTeVxjCX1kcAR6+Lf67nCnLZFGj1G4HCaFKoHUV37n0WeXbz9Ucr1m1A9d4
+	pYXWIYSdt4HtsOZ/P0eAmNoM/pLs6pZ/txgCM7u8=
+Content-Type: multipart/mixed; boundary="===============2795602389387481508=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Jaipaul Cheernam <jaipaul.cheernam@est.tech>
+To: Khem Raj <raj.khem@gmail.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] openssh: upgrading to 10.7p2 FAILED
-Message-ID: <010101a2c1631e89-7b15c026-ef1e-4582-9d7b-573e8e5706b2-000000@us-west-2.amazonses.com>
-Date: Tue, 29 Dec 2026 10:40:28 +0000
+Subject: [AUH] python3-pdm: upgrading to 2.30.1 SUCCEEDED
+Message-ID: <010101a2c1632acc-9ce884e1-4b03-468f-bef0-862512199338-000000@us-west-2.amazonses.com>
+Date: Tue, 29 Dec 2026 10:40:31 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.29-54.240.27.23
+X-SES-Outgoing: 2026.12.29-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 10:40:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253789
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253794
 
---===============7812859733073517734==
+--===============2795602389387481508==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,16 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *openssh* to *10.7p2* has Failed(do_compile).
-
-Detailed error information:
-
-do_compile failed
-
-
+that the automatic attempt to upgrade the recipe(s) *python3-pdm* to *2.30.1* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-openssh-upgrade-10.6p2-10.7p2.patch
+    - apply the patch: git am 0001-python3-pdm-upgrade-2.29.8-2.30.1.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -70,862 +64,483 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 82735f14b129e2bb4d9b5df61ccb82711ba0791a Mon Sep 17 00:00:00 2001
+From b9d903d543decb1e6872b4e4bde35c7f391ab8d2 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Tue, 29 Dec 2026 09:28:58 +0000
-Subject: [PATCH] openssh: upgrade 10.6p2 -> 10.7p2
+Date: Tue, 29 Dec 2026 10:28:23 +0000
+Subject: [PATCH] python3-pdm: upgrade 2.29.8 -> 2.30.1
 
+## Release v2.30.1 (2026-12-29)
+### Bug Fixes
+
+- Propagate configured `pypi.ca_certs` to build backend subprocesses via
+  `SSL_CERT_FILE` (or `SSL_CERT_DIR` for a directory) when not already set in
+  the environment. ([#3317]( ))
+- Look up each package on the index only once per resolution, which makes `pdm
+  lock` faster when the resolver has to backtrack. ([#3667]( ))
+- When running commands in a virtual environment, do not pass through a host
+  PYTHONPATH that can expose packages outside the project environment. ([#3742](
+  ))
+- Allow importing a Poetry project that has no `[tool.poetry.dependencies]`
+  table instead of failing with a missing `dependencies` key error.
+- Compare incomplete Python versions such as `3.9` as equal to their zero-padded
+  form `3.9.0` instead of sorting them after it.
+- Consider every Python version a package is needed for when the package is
+  required more than once with different `python_version` markers. Previously
+  the lock file could miss dependencies, or pin a version that doesn't support
+  some of the Python versions.
+- Deduplicate and sort the dependency groups shown by `pdm outdated` (in both
+  table and `--json` output).
+- Fix `Requirement.matches()` so unnamed URL, VCS, and file requirements do not
+  match unrelated entries when both keys are `None` or differ by subdirectory,
+  preventing `pdm add` from overwriting and `pdm remove` from deleting other
+  unnamed dependencies.
+- Fix `pdm import` dropping a requirement that follows a line continuation ended
+  by a blank line or a comment, and keep every `--extra-index-url`, `--find-
+  links` and `--trusted-host` given on one line of a requirements file.
+- Fix `pdm list --tree <pattern>` never finishing when packages depend on each
+  other and none of them matches the pattern.
+- Fix `pdm lock` hanging forever when a dependency marker excludes a range of
+  Python versions up to the next major version, such as `python_version < "3.9"
+  or python_version >= "4.0"`. Also fix a crash on patch wildcards like
+  `!=3.9.7.*` in `requires-python`.
+- Fix `pdm outdated` showing an empty table when the package index cannot be
+  reached. It now fails with the error.
+- Fix `pdm update --unconstrained` and `pdm add` failing with "Group ... already
+  exists in another non-normalized form" when a dependency group is named
+  differently in `pyproject.toml`, such as `Dev_Tools` for `dev-tools`.
+- Fix a `RecursionError` when a package that depends on circular dependencies is
+  resolved more than once.
+- Fix environment variable expansion in source URL credentials when the username
+  contains `@` (e.g. an email address), so a `${VAR}` password placeholder is
+  expanded instead of being sent literally.
+- Fix the markers and groups of packages with circular dependencies in the lock
+  file. Some of these packages were not installed when they were needed, or were
+  installed when they were not.
+- Honor `PDM_SKIP_HOOKS` on commands without a `--skip` option and let explicit
+  `--skip` arguments override it.
+- Isolate cached dependency metadata by package source and distribution file so
+  that resolving a package from one index cannot change the dependencies
+  selected from another.
+- Keep a dependency group as an empty list when `pdm remove` removes its last
+  package or `pdm add -e` replaces it with an editable, instead of removing the
+  group from `pyproject.toml`.
+- Look for the candidates of a requirement only once per resolution, which makes
+  `pdm lock` faster when many versions of a package conflict with it.
+- Prefer the wheel with the highest build number when several wheels of the same
+  version fit the environment equally well.
+- Preserve long SPDX license expressions in `pdm list --fields licenses` instead
+  of treating them as full license text.
+- Prevent `pdm publish` from requesting an OIDC token for an upload URL set only
+  in the project's `pdm.toml`.
+- Prevent project inspection commands and `--dry-run` from creating a virtual
+  environment or changing `.pdm-python`.
+- Prevent third-party dependency metadata and lock files from expanding
+  environment variables in URLs that the project has not declared.
+- Support `||` and `|` in the version constraints of dependencies when importing
+  a Poetry project, and `|` in its `python` constraint. Versions that cannot be
+  written as one specifier are reported with a clear message.
+
+### Removals and Deprecations
+
+- Deprecate the `pre_invoke` plugin signal and stop automatically running
+  project scripts named `pre_invoke`.
+
+## Release v2.30.0 (2026-12-22)
+### Features & Improvements
+
+- Skip the update check when PDM is running via `uvx`, and suggest `uv tool
+  upgrade pdm` when PDM is installed with `uv tool install`. ([#4020]( ))
+- Add `pdm lock --check --strict`, which also fails when the lock file was
+  generated by a different version of PDM instead of only warning about it.
+  ([#4077]( ))
+
+### Bug Fixes
+
+- Show only the error message of each failed package operation instead of the
+
+[Changelog truncated as it exceeds 5000 characters;
+the full changelog can be found in an attachment to the AUH email]
 ---
- .../openssh/{openssh_10.6p2.bb => openssh_10.7p2.bb}            | 2 +-
+ .../python/{python3-pdm_2.29.8.bb => python3-pdm_2.30.1.bb}     | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-connectivity/openssh/{openssh_10.6p2.bb => openssh_10.7p2.bb} (99%)
+ rename meta/recipes-devtools/python/{python3-pdm_2.29.8.bb => python3-pdm_2.30.1.bb} (80%)
 
-diff --git a/meta/recipes-connectivity/openssh/openssh_10.6p2.bb b/meta/recipes-connectivity/openssh/openssh_10.7p2.bb
-similarity index 99%
-rename from meta/recipes-connectivity/openssh/openssh_10.6p2.bb
-rename to meta/recipes-connectivity/openssh/openssh_10.7p2.bb
-index 5cfd788a46..1c4a59ae13 100644
---- a/meta/recipes-connectivity/openssh/openssh_10.6p2.bb
-+++ b/meta/recipes-connectivity/openssh/openssh_10.7p2.bb
-@@ -24,7 +24,7 @@ SRC_URI = "https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-${PV}.ta
-            file://run-ptest \
-            file://sshd_check_keys \
-            "
--SRC_URI[sha256sum] = "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b"
-+SRC_URI[sha256sum] = "16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460"
+diff --git a/meta/recipes-devtools/python/python3-pdm_2.29.8.bb b/meta/recipes-devtools/python/python3-pdm_2.30.1.bb
+similarity index 80%
+rename from meta/recipes-devtools/python/python3-pdm_2.29.8.bb
+rename to meta/recipes-devtools/python/python3-pdm_2.30.1.bb
+index 4e31dc2040..efb2487e2a 100644
+--- a/meta/recipes-devtools/python/python3-pdm_2.29.8.bb
++++ b/meta/recipes-devtools/python/python3-pdm_2.30.1.bb
+@@ -4,7 +4,7 @@ LICENSE = "MIT"
+ SECTION = "devel/python"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=2eb31a2cc1a758c34b499f287dd04ef2"
  
- CVE_STATUS[CVE-2007-2768] = "not-applicable-config: This CVE is specific to OpenSSH with the pam opie which we don't build/use here."
+-SRC_URI[sha256sum] = "be2299898a4e3eeca88fcc7eb5dfa6e6bc882e619936cad8205710c23ac45305"
++SRC_URI[sha256sum] = "4dde46ea7d011fc038497e3cdec1d7d0b52aafd150107621a7bd886f782ffb99"
+ 
+ inherit pypi python_pdm
  
 -- 
 2.47.1
 
 
---===============7812859733073517734==
+--===============2795602389387481508==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
-Removing 1 recipes from the qemux86_64 sysroot...done.
-Removing 1 recipes from the x86-64-v3 sysroot...done.
-NOTE: Resolving any missing task queue dependencies
+packages/x86-64-v3-poky-linux/python3-pdm: SRC_URI changed from "https://files.pythonhosted.org/packages/source/p/pdm/pdm-2.29.8.tar.gz" to "https://files.pythonhosted.org/packages/source/p/pdm/pdm-2.30.1.tar.gz"
+packages/x86-64-v3-poky-linux/python3-pdm: PV changed from "2.29.8" to "2.30.1"
+packages/x86-64-v3-poky-linux/python3-pdm: PKGV changed from 2.29.8 [default] to 2.30.1 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dbg: PV changed from "2.29.8" to "2.30.1"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dbg: PKGV changed from 2.29.8 [default] to 2.30.1 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dev: PV changed from "2.29.8" to "2.30.1"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-dev: PKGV changed from 2.29.8 [default] to 2.30.1 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-doc: PV changed from "2.29.8" to "2.30.1"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-doc: PKGV changed from 2.29.8 [default] to 2.30.1 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-locale: PV changed from "2.29.8" to "2.30.1"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-locale: PKGV changed from 2.29.8 [default] to 2.30.1 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-src: PV changed from "2.29.8" to "2.30.1"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-src: PKGV changed from 2.29.8 [default] to 2.30.1 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-staticdev: PV changed from "2.29.8" to "2.30.1"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm-staticdev: PKGV changed from 2.29.8 [default] to 2.30.1 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PV changed from "2.29.8" to "2.30.1"
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info -> /usr/lib/python3.15/site-packages/pdm-2.30.1.dist-info, directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info/licenses -> /usr/lib/python3.15/site-packages/pdm-2.30.1.dist-info/licenses
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PKGV changed from 2.29.8 [default] to 2.30.1 [default]
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: PKGSIZE changed from 2667435 to 2739294 (+3%)
+Changes to packages/x86-64-v3-poky-linux/python3-pdm (sysroot):
+  /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info moved to /usr/lib/python3.15/site-packages/pdm-2.30.1.dist-info
 
-Build Configuration:
-BB_VERSION           = "2.21.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-d84f700f340b10da635f06bc29265bccdbb0dec0"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:d84f700f340b10da635f06bc29265bccdbb0dec0"
-meta-yocto-bsp       
-meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 306 Local 293 Mirrors 0 Missed 13 Current 352 (95% match, 98% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Running setscene task 577 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 581 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_populate_sysroot_setscene)
-NOTE: Running task 346 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_recipe_qa)
-NOTE: Running task 431 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_create_recipe_spdx)
-NOTE: recipe perl-generators-native-1.16-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe libtool-cross-2.6.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe openssh-10.7p2-r0: task do_recipe_qa: Started
-NOTE: recipe openssh-10.7p2-r0: task do_create_recipe_spdx: Started
-NOTE: recipe perl-generators-native-1.16-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 618 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:do_recipe_qa_setscene)
-NOTE: recipe libtool-cross-2.6.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 620 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 621 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_recipe_qa_setscene)
-NOTE: recipe perl-generators-native-1.16-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libtool-cross-2.6.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe perl-generators-native-1.16-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libtool-cross-2.6.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe openssh-10.7p2-r0: task do_recipe_qa: Succeeded
-NOTE: Running task 443 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_fetch)
-NOTE: recipe openssh-10.7p2-r0: task do_create_recipe_spdx: Succeeded
-NOTE: recipe openssh-10.7p2-r0: task do_fetch: Started
-NOTE: recipe openssh-10.7p2-r0: task do_fetch: Succeeded
-NOTE: Running task 444 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_unpack)
-NOTE: recipe openssh-10.7p2-r0: task do_unpack: Started
-WARNING: openssh-10.7p2-r0 do_unpack: openssh: the directory ${UNPACKDIR}/${BP} (/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/sources/openssh-10.7p2) pointed to by the S variable doesn't exist - please set S within the recipe to point to where the source has been unpacked to
-NOTE: recipe openssh-10.7p2-r0: task do_unpack: Succeeded
-NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 623 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 624 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmpc/libmpc_1.4.1.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 625 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_recipe_qa_setscene)
-NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe libmpc-native-1.4.1-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe libmpc-native-1.4.1-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 629 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 630 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmpc/libmpc_1.4.1.bb:do_recipe_qa_setscene)
-NOTE: recipe libmpc-native-1.4.1-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe mpfr-native-4.2.2-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 632 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/pkgconf/pkgconf_3.0.11.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 634 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 636 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.18.bb:do_populate_sysroot_setscene)
-NOTE: recipe libmpc-native-1.4.1-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe mpfr-native-4.2.2-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 639 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_recipe_qa_setscene)
-NOTE: recipe pkgconf-native-3.0.11-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe flex-native-2.7.18-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe mpfr-native-4.2.2-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe flex-native-2.7.18-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 641 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.18.bb:do_recipe_qa_setscene)
-NOTE: recipe pkgconf-native-3.0.11-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: recipe mpfr-native-4.2.2-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Running setscene task 642 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/automake/automake_1.20.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 644 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/pkgconf/pkgconf_3.0.11.bb:do_recipe_qa_setscene)
-NOTE: recipe flex-native-2.7.18-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe automake-native-1.20-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe pkgconf-native-3.0.11-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe flex-native-2.7.18-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe pkgconf-native-3.0.11-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe automake-native-1.20-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 646 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/autoconf/autoconf_2.73.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 647 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/automake/automake_1.20.bb:do_recipe_qa_setscene)
-NOTE: recipe autoconf-native-2.73-r1: task do_populate_sysroot_setscene: Started
-NOTE: recipe automake-native-1.20-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe automake-native-1.20-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe autoconf-native-2.73-r1: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 649 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4-native_1.4.21.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 650 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/autoconf/autoconf_2.73.bb:do_recipe_qa_setscene)
-NOTE: recipe m4-native-1.4.21-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe autoconf-native-2.73-r1: task do_recipe_qa_setscene: Started
-NOTE: recipe autoconf-native-2.73-r1: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe m4-native-1.4.21-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 651 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gnu-config/gnu-config_git.bb:do_populate_sysroot_setscene)
-NOTE: Running setscene task 653 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4-native_1.4.21.bb:do_recipe_qa_setscene)
-NOTE: recipe m4-native-1.4.21-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gnu-config-native-20260629+git-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe m4-native-1.4.21-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe gnu-config-native-20260629+git-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 655 of 658 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gnu-config/gnu-config_git.bb:do_recipe_qa_setscene)
-NOTE: Running setscene task 656 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/quilt/quilt-native_0.69.bb:do_populate_sysroot_setscene)
-NOTE: recipe quilt-native-0.69-r0: task do_populate_sysroot_setscene: Started
-NOTE: recipe gnu-config-native-20260629+git-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe gnu-config-native-20260629+git-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: recipe quilt-native-0.69-r0: task do_populate_sysroot_setscene: Succeeded
-NOTE: Running setscene task 658 of 658 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/quilt/quilt-native_0.69.bb:do_recipe_qa_setscene)
-NOTE: recipe quilt-native-0.69-r0: task do_recipe_qa_setscene: Started
-NOTE: recipe quilt-native-0.69-r0: task do_recipe_qa_setscene: Succeeded
-NOTE: Setscene tasks completed
-NOTE: Running task 1297 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_patch)
-NOTE: Running task 1356 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_prepare_recipe_sysroot)
-NOTE: recipe openssh-10.7p2-r0: task do_patch: Started
-NOTE: recipe openssh-10.7p2-r0: task do_prepare_recipe_sysroot: Started
-NOTE: recipe openssh-10.7p2-r0: task do_patch: Succeeded
-NOTE: Running task 1637 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_deploy_source_date_epoch)
-NOTE: Running task 1638 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_populate_lic)
-NOTE: recipe openssh-10.7p2-r0: task do_deploy_source_date_epoch: Started
-NOTE: recipe openssh-10.7p2-r0: task do_populate_lic: Started
-WARNING: openssh-10.7p2-r0 do_populate_lic: Could not copy license file /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/sources/openssh-10.7p2/LICENCE to /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/license-destdir/openssh/LICENCE: [Errno 2] No such file or directory: '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/sources/openssh-10.7p2/LICENCE'
-NOTE: recipe openssh-10.7p2-r0: task do_deploy_source_date_epoch: Succeeded
-NOTE: recipe openssh-10.7p2-r0: task do_prepare_recipe_sysroot: Succeeded
-NOTE: Running task 1639 of 1654 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_configure)
-NOTE: recipe openssh-10.7p2-r0: task do_configure: Started
-NOTE: recipe openssh-10.7p2-r0: task do_populate_lic: Failed
-NOTE: recipe openssh-10.7p2-r0: task do_configure: Failed
-NOTE: Tasks Summary: Attempted 1639 tasks of which 1630 didn't need to be rerun and 2 failed.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 1 seconds
-NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261229092845.txt
-You can send the errors to a reports server by running:
-  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261229092845.txt [-s server]
-NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
-
-Summary: 2 tasks failed:
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_populate_lic
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/temp/log.do_populate_lic.40233
-  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_configure
-    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/temp/log.do_configure.40365
-Summary: There were 2 WARNING messages.
-Summary: There were 4 ERROR messages, returning a non-zero exit code.
-ERROR: openssh-10.7p2-r0 do_populate_lic: QA Issue: openssh: LIC_FILES_CHKSUM points to an invalid file: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/sources/openssh-10.7p2/LICENCE [license-checksum]
-ERROR: openssh-10.7p2-r0 do_populate_lic: Fatal QA errors were found, failing task.
-ERROR: openssh-10.7p2-r0 do_configure: no configure script found at ./configure
-ERROR: openssh-10.7p2-r0 do_configure: Execution of '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/temp/run.do_configure.40365' failed with exit code 1
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/temp/log.do_populate_lic.40233
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_populate_lic) failed with exit code '1'
-ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/openssh/10.7p2/temp/log.do_configure.40365
-ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-connectivity/openssh/openssh_10.7p2.bb:do_configure) failed with exit code '1'
-
---===============7812859733073517734==
+--===============2795602389387481508==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="openssh-changelog.txt"
+Content-Disposition: attachment; filename="python3-pdm-changelog.txt"
 
-upstream: openssh-10.7
-depend
-update RPM spec versions
-upstream: regress test for mux proxy channels closing while output it
-upstream: channel_free() detached proxy channels and remote
-Skip scp test on old AIX, its cp doesn't have -L.
-whitespace at eol
-upstream: update fingerprint in test (rsa_openssh has been regenerated)
-upstream: hybrid PQ SSHFP support here too; from markus@
-upstream: With RSA keys getting embiggened, some of the fuzz tests
-upstream: regenerate the static sshkey unit test RSA and ECDSA
-upstream: regenerate the static RSA test key. It was previously
-upstream: We haven't tarred up test logs for a while, so this message
-upstream: missing include for !openssl case; from Ievgen Bondarenko via
-upstream: when diffing trees, use a copy; some diff implementations
-upstream: regress test for rawsign/rawverify
-upstream: expand a comment to redirect the hungry robots
-upstream: SSHFP RR types for ssh-mldsa44-ed25519 and
-upstream: Sync identity files preference with what the code does
-upstream: Add mldsa keys
-upstream: ssh-keygen: add raw signing and verification options
-upstream: ssh-keyscan: add -O json output
-unbreak sshkey unit test for !openssh builds
-upstream: replace the vwrite macro with a wrapper function
-upstream: explicitly clear some PINs/passphrases
-seccomp sandbox: deny prctl(2) non-fatally
-misc: Avoid const qualifier warning in lib_contains_symbol()
-add script to simplify updating libasr and run it
-Test bundled libasr on ubuntu-latest in CI.
-Add optional built-in libasr
-portable specific part of previous
-downgrade the LDNS support to experimental
-upstream: retire the SSH_BUG_DYNAMIC_RPORT compat flag, used only for
-upstream: add -U (use agent) flag to "-Y sign" synopsis
-upstream: ssh: only close own proxy channels in mux proxy mode
-upstream: regress tests for authorized_principals parsing strictness
-upstream: parse AuthorizedPrincipals and AuthorizedPrinipalsCommand
-upstream: regress test for PermitListen matching tricksy DNS names
-upstream: regress test for another UpdateHostkeys rsa certificate
-upstream: more rigorous regress tests for cancelling mux fwds
-upstream: regress test for shell characters in multi-component
-upstream: regress for Anthropic ANT-2026-XT0PVDH8
-upstream: Ensure PermitListen doesn't match address wildcards
-upstream: fix a couple more corner cases relating to certificates
-upstream: fix cancelling active forwarding via the mux socket (ssh
-don't leak truncated tunnel forwarding packet.
-upstream glob.c fix from OpenBSD libc
-upstream: when writing a KRL from a spec, don't accept an empty
-upstream: memleak on failure path; Anthropic ANT-2026-H1FGWKW3
-upstream: ssh-agent: don't bother generating key fingerprints for
-upstream: monitor: fatal() if the client attempts too many pubkey
-upstream: disallow shell characters in ProxyJump specifications
-upstream: fix monitor MaxAuthTries accounting to match sshd-auth.
-upstream: when changing key passphrases, don't treat a
-upstream: when downloading resident keys from a FIDO token,
-upstream: use smprintf for constructing PKCS#11 PIN prompt
-upstream: prevent cleared forwardings - (e.g ssh -O cancel) from
-Retire openwrt mips and mipsel targets.
-Import oss-scanner config files from their repo.
-upstream: check signature alg for P-256 webauthn certs; ok djm@
-upstream: Don't fatal() in PKCS#11 code if the token holds a RSA
-upstream: when signing UpdateHostkey proofs, ensure that the
-upstream: monitor hardening: disallow host key signing with
-upstream: stop enumerating the types of keys in the synopsis
-upstream: stop enumerating the types of keys in the text
-upstream: set signature alg for P-256 webauthn certs (matches
-upstream: ssh: free an existing pubkey on deserialize; ok djm@
-upstream: clear the correct amount of data on sshbuf_read() error,
-upstream: ssh: check the control message length in mm_receive_fd();
-upstream: ssh: in mldsa44-ed25519 use the pubkey size for the
-upstream: ssh: check for new keys before discarding the old ones;
-upstream: ssh: check preconditions for key derivation; ok djm@
-upstream: ssh: do not leak extension name/value on EXT_INFO parse
-upstream: unit test for utf8 bidi character escaping
-upstream: escape UTF-8 bidi control characters in string sanitiser
-upstream: verify krb5 account against name returned from KDC
-upstream: Don't try to forward an empty agent socket
-upstream: process logged information with strnvis() VIS_NL to
-upstream: allow at most MaxAuthTries*2 successful PK_OK attempts to
-upstream: similar logspam reduction for sftp-server
-upstream: add packet- and channel- specific ratelimited log helpers for
-upstream: regress for scp/rcp * permitting .*
-upstream: regress test for old protocol scp error message splitting
-upstream: disallow scp in -O (old protocol) mode from downloading
-upstream: don't allow olde scp error messages for files whose names
-upstream: avoid more paths in the PKCS#11 code where a C_SignInit
-upstream: tighten modes of created directories when copying between
-upstream: regress for negative KRL serials
-upstream: Regression test for sftp commands longer than 2048
-upstream: report SIGPIPE properly in ssh-add rather than silently
-upstream: reject RevokedKeys, RevokedHostKeys files with embedded
-upstream: erialise_server_options() allocates it own buffer, so
-upstream: avoid stderr from subprocesses from leaking to parent
-upstream: slightly more conservative stale agent socket
-upstream: don't even allow banner file reading when no Banner has
-upstream: don't try to open() a NULL banner file.
-upstream: a little more paranoia from signature lengths returned
-upstream: disallow signed KRL serial numbers, these could
-upstream: introduce a maximum directory depth (same as sftp) for
-upstream: give process_get() the filename, not the constructed
-upstream: when modifying known_hosts using ssh-keygen -R or -H,
-upstream: switch sftp's command processing loop to use getline()
-add a note about trusting LDNS
-handle large UIDs on 32-bit systems in lastlog
-upstream: regress test for imposting the heaviest penalty at
-upstream: regress test for stricter match_host_and_ip()
-upstream: check legacy alternate hostfiles for @revoked keys in
-upstream: When LoginGraceTime expires, ensure that if any events
-upstream: More mention of mldsa87_p384 files
-upstream: put a limit on the amount of memory that sftp_glob() can
-upstream: In sshd "Match address", when UseDNS is enabled, don't
-upstream: document that ObscureKeystrokeTiming is intended to
-upstream: don't allow adding a FIDO key to the agent with an empty
-upstream: improve backpressue against clients that send a lot of
-upstream: cleanup krb5/gssapi droppings via monitor, if the user
-upstream: regress tests for a number of unlikely scenarios
-upstream: unit test for sshbuf_putb(v,v); ok djm@
-upstream: adding a second PKCS#11 provider that holds an identical
-upstream: simplify tracking of PKCS#11 keys and their mapping to
-upstream: sshbuf: refuse to append a buffer to itself; ok djm@
-upstream: more syncing with myproposal.h
-upstream: don't log (only at loglevel=debug3) the bsdauth kbdint
-upstream: disallow stdio (-W) forwarding via a multiplexing client
-cygwin: ban backslash in SCP protocol filenames
-upstream: Check rsa exponent and modulus size earlier and more
-upstream: If ssh-pkcs11-helper returns a malformed reply, don't
-upstream: slap an upper bound on the total size of SFTP_DIRENT that
-upstream: set a limit on the maximum size of PKCS#11 keyid attributes
-upstream: ensure that PKCS#11 C_SignInit operations are always
-upstream: make auth_failure_delay() consistent on GSSAPI error
-upstream: construct the GSSAPI MIC (mutual integrity check) in the
-upstream: consistently clean up GSSAPI dispatch handlers
-default deny procfs access by sftp-server on Linux
-upstream: typos
-upstream: Sync with myproposal.h
-verify krb5 account against name returned from KDC
-upstream: Regress test for junk in MaxStartups and
-upstream: Document mldsa87_p384 files
-upstream: satisfy weak warning checks in older compilers; ok djm
-upstream: Pref reordering with '^' should still allow algorithm
-upstream: same deal; sscanf() isn't great so use a manual parser +
-upstream: don't rely on sscanf(3) to parse colon-separated lists of
-upstream: regress test for long LocalForward
-upstream: regress test for "name,name key" known_hosts lines vs
-upstream: regress test for GatewayPorts vs PermitListen
-upstream: don't silently truncate overly long LocalForward and
-avoid overflow in getline() replacement
-upstream: reject overly long usernames and certificate principal names
-upstream: be more strict in cipher_init(), require that the key length
-handle being started with argv[0]="" and empty env
-avoid some out of bounds reads on NaN/Inf
-upstream: rename variable because of -Wshadow
-upstream: don't try to update known_hosts lines via UpdateHostkeys
-upstream: in a battle of GatewayPorts=yes vs PermitListen, make
-fix sshsig ECDSA384-SK inside ENABLE_SK too
-move ECDSA384-SK tests to inside ENABLE_SK block
-upstream: sshsig.c r1.46 added support for checking FIDO user presence,
-upstream: regress test for legacy scp protocol filtering
-upstream: sshsig verify-require regress test
-upstream: regress test for no-touch-required in sshsig
-upstream: limit the length of authorized_keys/authorized_principals
-upstream: require user-specific agent socket paths that fall
-upstream: tighten the filter used for matching paths supplied from
-upstream: limit length of signal name in logging
-upstream: while we're here, add support for "verify-required" for
-upstream: add support for no-touch-required in sshsig
-upstream: waitpid() on PKCS#11 helper processes
-upstream: tighten permissions on existing directories during
-upstream: Make -b easier to maintain
-upstream: ECDSA is now the default
-upstream: sshd: verify the exchange hash in the monitor before
-upstream: regress test for dynamically-allocated forwarding
-upstream: regress tests for kex_names_valid()
-upstream: regress test for kex_names_cat()
-upstream: Avoid bug where a failed remote forward with a
-upstream: reject empty tokens (e.g. ',,') in kex_names_valid()
-upstream: fix memleak of pubkeys not selected by IdentitiesOnly
-upstream: fix a bug in kex_names_cat() that could truncate a
-upstream: Handle failure in gss_indicate_mechs(), avoiding possible
-upstream: fix fd leak on ssh-keygen fork error() bz4075 from Liheng
-upstream: fix memory leak of challenge prompts in
-upstream: make LogFacility first-match-wins
-upstream: don't return success to the dispatch loop if a
-upstream: don't use .Sx to refer to sections that only exist in other
-upstream: make sure there is enough data sent through the connection
-upstream: take a pwcopy() of a non-NULL getpwnam() result at the start
-depend
-upstream: off-by-one in check caused extra newline to be always
-upstream: ssh-pkcs11: bound ECDSA C_Sign result length by the
-upstream: ssh-agent: properly skip path in agent_cleanup_stale when
-upstream: g/c unused variable after strtonum() conversion
-upstream: Fix max_pk_ok default not being set when
-same for ssh_host_mldsa87_p384_key
-Respect sysconfdir for ssh_host_mldsa44_ed25519_key path
-port-net: return failure after TUNSIFHEAD ioctl error
-upstream: Use strtonum to set copy_buffer_len, and add appropriate
-upstream: use strtonum() to parse num_requests and institute some
-upstream: fix possible heap over-read on X11 cookie, potentially
-upstream: Fix ename leak in ssh_gssapi_getclient
-seccomp sandbox: allow MAP_NORESERVE in mmap(2)
-coalesce some PAM call sites in the monitor
-monitor: start PAM for invalid users too
-upstream: regression test for previous; ok markus
-upstream: fix some cases where the function argument type (int)
-upstream: Refactor verify_host_key() and check_host_key() in
-upstream: add barrier to avoid data-dependent timing side-channel.
-upstream: add detection for another kind of timeout that can occur
-upstream: regress test for ProxyJump loop detection
-upstream: regress test for UpdateHostKeys vs symlinks
-upstream: regress test for not expanding braces in remote files
-upstream: regression test for @revoked keys vs destination
-upstream: test that "scp -r foo:.* ./" doesn't match ".."
-upstream: test for certificate principals with bad characters
-upstream: mixed case hashed known_hosts test
-upstream: better environment variable name from markus@
-upstream: Add a $SSH_SCP_DISABLE environment variable that disables
-upstream: manpage fixes from Colin Watson via bz4084
-upstream: move an string construction to earlier in a loop, makes
-upstream: transport packets can have type 0xff; previously we would
-upstream: memleaks; from bz4045
-Don't include an unused EVP_CIPHER_CTX_get_iv() stub
-Properly remove krb5 ccache
-Revert forcing pam_acct_mgmt() to use store_conv
-build 3p crypto code without -ftrapv
-upstream: fix possible buffer overflop in tab-completion when paths
-upstream: don't let ProxyJump become a fork-bomb under
-upstream: monitor hardening: repeat GSSAPI mech OID supported check
-upstream: don't fall back to opening a fresh mux connection of a -O
-upstream: monitor hardening: don't allow a compromised sshd-auth to
-upstream: avoid a silly, mild DoS where an attacker sends only \r
-upstream: when doing UpdateHostKeys, don't behave badly if
-upstream: disable GSSAPI credential delegation if the remote
-upstream: in sftp, don't glob(3) expand braces that have been
-g/c auth_sock reference
-upstream: when running sshd with hostkeys hosted ssh-agent, only
-upstream: some extra strictness for the (off-by-default) UseDNS
-upstream: Disregard @revoked hostkeys when loading destination
-similar check for PAM
-upstream: monitor hardening: check that authentication methods
-upstream: poison destination constraints when a session bind
-upstream: when sftp ls lists user/group names, look up the names
-upstream: when copying dotfiles using scp, e.g. "scp -r foo:.*
-upstream: ensure hashed hostnames (boy do I regret adding
-upstream: when writing KRLs using ssh-keygen, atomically replace
-upstream: don't flush kbd-int responses; let the caller do it
-upstream: use debug_f() to simplify, fix some bad wrapping.
-upstream: be stricted with sshsig certificate principals:
-upstream: use an intermediate buffer of appropriate size when
-upstream: stray character in debug message
-upstream: mention that "Match canonical" blocks are also
-upstream: Don't send authopt details to peer after authentication
-upstream: retire the SSH_OLD_FORWARD_ADDR compat bit. It isn't
-upstream: don't select PKCS#11 keys for authentication that were
-upstream: recommend that the client's hostname(s) are configured
-upstream: run ssh-keysign with an empty environment to avoid
-upstream: new libcrux does weird stuff and some compilers need
-upstream: r1.474 (ANT-2026-KM8MV6JI) added better window
-upstream: pass correct sequence number of cipher_crypt() on
-upstream: comment for process_lock_agent() too
-upstream: add a comment to remove_all_identities() to hopefully
-lock account is /etc/passwd contains lock prefix
-drop tunnel fwd packets that can't be forwarded
-Define dummy values for ecdsa NIDs w/out OpenSSL.
-Fix fuzzing build
-upstream: Update to libcrux-v0.0.8, which includes some barrier
-upstream: reshuffle #ifdef to put WITH_OPENSSL in the right place
-upstream: add ssh-mldsa87-p384 to allowed CA signature algorithms,
-upstream: ssh-agent: advance pollfd index, ok djm@
-upstream: Ensure clients automatically learn new Hostkeys in more
-upstream: Fix debugging log message on hostkeyupdate accounting
-upstream: When multiple keys are available, prefer modern
-upstream: Enable ssh-mldsa87-p384 in default proposal, preferenced
-upstream: When doing UpdateHostKeys, move the "found XX key under
-upstream: rename KEY_ECDSA_SK => KEY_ECDSA_P256_SK and same for
-upstream: disable p384 webauthn test until I can manually assemble
-upstream: rename KEY_ECDSA_SK => KEY_ECDSA_P256_SK and same for _CERT
-upstream: quality of life improvements:
-upstream: regress for ES384 webauthn
-upstream: webauthn bits for ES384 keys
-upstream: once again I forget to cvs add stuff
-upstream: remove ENABLE_SK preprocessor
-upstream: Fix rfc4716 import of large keys (e.g. ML-DSA 87/p384)
-depend
-upstream: regress for ES384 FIDO keys
-upstream: Support for ES384 FIDO keys. Tested against Yubikey and
-upstream: move OPENSSL guard to Makefile
-upstream: Update man pages with a few missing An macros
-upstream: Fix mandoc -Tlint warnings
-upstream: regress and unit tests for mldsa87-p384
-upstream: check for glob characters in filename; Antrhopic
-upstream: test missing KnownHostsCommand
-upstream: regress test for checking multiple files are copied to a
-upstream: unit test for addr_match_list() doing IPv6 wildcard
-upstream: regress test for ssh-keygen -Y find principals with
-upstream: regress test for accepting certificates in place of CA
-upstream: unit test for addr_match_cidr_list()
-upstream: regress test for ChannelTimeout applying to mux proxy
-upstream: missing comma
-upstream: missing file for ML-DSA 87 / ECDSA p384; spotted by
-upstream: more missing mldsa87_p384 bits
-upstream: Raise log level to 'verbose' for partially completed
-upstream: mention mldsa87-p384 as keytype
-upstream: Add support for composite ML-DSA 87 / ECDSA p384
-upstream: actually change the default signature algorithm
-upstream: add some omitted details and tweak markup
-upstream: Sync man page, default key type was changed from
-upstream: change the default signature algorithm preference order
-upstream: switch default key type generated to ECDSA NISTP384; ok
-upstream: don't bail out on checking SSHFP records if an key type
-upstream: disallow FIDO host keys for ssh-keysign, as otherwise
-upstream: reserve a few fds so a client that opens lots of
-upstream: disallow FIDO application strings that contain control
-upstream: don't leave a downloaded file world-readable if the
-upstream: recommend wildcard hostnames for revocations
-upstream: reuse existing sshkey_match_keyname_to_sigalgs()
-upstream: when copying files specified by ssh:// URIs, don't
-upstream: clear GSSAPI state from process memory once it is no
-upstream: check SSH_MSG_USERAUTH_REQUEST service name in monitor,
-upstream: disallow glob(3) characters in hostnames specified on
-upstream: no need to leave stderr attached to unpriv sshd-auth
-upstream: Explicitly check for whitespace-separated "hostname namelist"
-upstream: propagate fclose() errors when adding hosts to
-upstream: make failure to execute a configured KnownHostsCommand
-upstream: PerSourcePenalties=no wasn't being treated as
-upstream: when listing contents of a directory via SFTP, pull
-upstream: when performing a remote-to-remote copy, if multiple
-upstream: make IPv6 wildcards in Match Address block correctly
-upstream: make ssh-keygen -Y find-principals handle CA principal
-upstream: avoid hung X11 channel when the client EOFs before
-upstream: make monitor check PermitTTY before granting the unpriv
-upstream: Don't run "Match Exec" in included files that
-upstream: correct channel type name for -D forwardings, makes
-upstream: propagate errors from scp -p / sftp -p chmod/utimes
-upstream: If a channel in state OPENING has been open longer than
-upstream: don't load unusable ECDSA keys (e.g. brainpool) from
-upstream: sftp copy-data extension could incorrectly report
-upstream: log client user and client hostname for hostbased auth
-upstream: clamp maximum length of user/group names in "ls -l"
-upstream: let sshd only log the first unsupported certificate
-upstream: reject a nonsensical option combination
-upstream: fix case where ssh-agent could incorrectly poll fd0
-upstream: get the user to confirm clobber of a pubkey when
-upstream: close a unlikely race where if a connection finishes
-upstream: make the multiplexing control process handle unknown
-upstream: tohex() was somehow quadratic, which is pretty
-upstream: fatal when the user attempts to create a KRL CA section
-clean up after failed btmp write
-upstream: fix off-by-one stack overread
-upstream: When uploading, open files in non-blocking mode so we
-upstream: ignore keys loaded from a PKCS#11 provider that don't
-upstream: Make IPQoS work in sshd_config(5) match blocks
-upstream: break when we encounter bad characters in a CIDR pattern;
-upstream: revert change to try to keep reading public keys after a
-upstream: Add an explicit minimum packet length check. Prevents
-upstream: in ssh(1), activate ChannelTimeout correctly for mux
-upstream: propagate fsync(2) and close(2) errors when downloading
-upstream: when hashing known_hosts entries, don't let whitespace
-upstream: use qsort(3) to avoid quadratic behaviour when building
-upstream: when completing a resumed partial upload, propagate error
-upstream: Fix memleak on error path
-upstream: regress test for keyscan hashing address list white space
-upstream: regress test for previous
-avoid logspam on closed tty with buffered data
-upstream: when dropping a datagram on the write path, we still need
-upstream: correctly account for datagram string encoding overhead
-configure: test for HEADER.ac fails spuriously
-upstream: in parse_absolute_time() reject any time with a year
-upstream: datagram channels were not updating their alive time
-upstream: Refuse multiplex proxy when hostkey is untrusted
-upstream: slightly more paranoia in monitor child reaping
-upstream: m_child_reaped should be sig_atomic_t
-upstream: better language for allow-remote-pkcs11 and
-upstream: handle pubkey lines appearing in the middle of what is
-upstream: the fix for ANT-2026-KVP4Z2O3 added some paranoia for
-upstream: the fix for ANT-2026-P86OLVI7 reserved 32 fds that
-upstream: fix another tab-completion corner-case, relating to
-upstream: when poisoning the packet context because of a protocol
-upstream: there are some cases where we can't track the lifecycle
-upstream: Fix incorrect logic that could make ssh incorrectly
-upstream: fix a bug where if an exit-status message arrives and then
-upstream: cleanup streamlocal listeners at close; ok millert
-upstream: set a maximum size for the sftp-server input and output
-upstream: check POLLERR on output fd to avoid possible spin on exit
-upstream: Some performance improvements for sshbuf
-depend
-upstream: add async DNS resolution for dynamic (SOCKS 4a/5)
-upstream: Tidy up after Anthropic ANT-2026-I34Q5SJK broke the
-upstream: typos
-upstream: cap the number of keys that can be loaded into an agent
-upstream: don't let the monitor kill a stale unpriv child PID
-upstream: When ForwardX11Timeout=0, explicitly ask for a xauth
-upstream: better handle key lines with embedded \r in ssh-keygen -l
-upstream: disallow users of forwarded agents from adding FIDO keys
-upstream: regression test for krl control file comment parsing
-upstream: check ForwardAgent first-match-winsicity
-upstream: check parse_absolute_time() with times before epoch
-upstream: when building a KRL from a control file, do not treat a
-upstream: Make StreamLocalBindUnlink check that the thing that
-upstream: Don't let a cert mask lookup of a plain key recorded as
-upstream: run mux channels during KEX so closures are promptly
-upstream: Make ForwardAgent=yes properly first-match-wins when a
-upstream: make parse_absolute_time() reject times before epoch
-upstream: Don't let AddKeysToAgent clobber keys already in the
-upstream: escape some more less-trusted strings before printing
-upstream: check for expired/signal-deleted keys before processing
-upstream: increase maximum message length for PKCS#11 helper to
-enable KDC authenticate against host keytab
-upstream: better check for mux becoming ready. Would have
-upstream: regress test for sftp lls vs shell metacharacters
-upstream: Let's try this again:
-upstream: revert:
-upstream: fix -Wuninitialized from previous
-upstream: run local sftp "lls" command using
-upstream: limit the number and total size of packets that we will
-upstream: reserve 32 fds that forwardings are not allowed to use
-upstream: in olde-RCP protocol mode, don't allow embedded
-upstream: clamp amount of auth_debug data that we'll buffer for
-upstream: ratelimit logs arising from authorized_keys, etc
-upstream: use the remote address returned from accept(2) for
-upstream: have sshbuf_read_fd() pre-allocate its sshbuf using the
-upstream: when doing a `sftp -r host:`, verify the host returns a
-upstream: Record authentication attempts earlier in server
-upstream: destroy the kerberos ticket cache with user rather than
-upstream: when performing a remote-to-local recursive copy from a
-upstream: use fmprintf() to escape banner printed as comment in
-don't kill already-reaped kbdint PAM subprocess
-sync glob.c with OpenBSD
-upstream: regression test for sshsig signatured with certificate
-upstream: check valid before merging
-upstream: check certificate critical options when verifying
-upstream: don't run ~/.ssh/rc and co for forced command and
-upstream: when choosing a channel for the server to sent
-upstream: Schedule client/server alive checked based on the time
-upstream: close a path where a client that triggered
-upstream: clear state if do_exec fails on a subsystem request, as
-upstream: fix leak of authentication socket to intermediate
-upstream: if starting a mux client with -N (a moderately
-upstream: fix LoginGraceTime bypass if sshd is started in inetd
-upstream: avoid weird tab-completion spoofing by a hostile server
-upstream: avoid possible hang at exit if the client sends a bunch
-upstream: set a hard maximum (32) on the number of unuspported
-upstream: avoid racy chmod() on temporary file when hashing
-upstream: allow ssh-keyscan to make progress when confronted with
-upstream: Tweak text of PerSourceMaxStartups to hopefully
-upstream: correctly handle zero values when merging valid before
-revise how PAM is invoked in the monitor process
-support shadow(5) sp_inact on Linux
-Include stdlib.h before defining the mkstemp() macro.
-Remove 10.1 branch from CI display.
-Add _permit_setugid for OpenBSD.
-Don't run unit tests on aix.
-Build aws-lc on ubuntu-24.04 for cmake 3.5 compat
-Pin clang version tests to specific ubuntu version.
-Clear libcrypto build dir before unpacking.
-upstream: Query addressfamily for inet6 before running IPv6 tests.
-Try shells in order of featurefulness: bash ksh sh.
-Factor out sudo installation and use for dragonfly.
-upstream: limit the number of keyboard-interactive devices accepted
-upstream: reorder comparison functions to be simpler and faster,
-upstream: fix interactive_loop() indentation; ok deraadt@
-openssh: Update configure for DISABLE_LASTLOG
-harden password checking
-Improve DragonFly BSD support
-include stdlib.h for free/freezero
-version
-RPM specs
-depend
-avoid password authn bypass
-Save generated Makefile in logs on failure.
-Update LibreSSL/OpenSSL versions tested against.
-upstream: Use ssh -Q addressfamily to determine if IPv6 is supported.
-Add hostkey_untrusted to fix build error.
-Omit "inet6" from ssh -Qaddressfamily when unsupported
-upstream: Add ssh -Q addressfamily. ok djm@
-upstream: Move state sanity check to before potential use. CID
-Disable IPv6 on aix51 test target.
-Add hostkey_trusted to fix build error.
-Remove macos-14 as the runners are being retired.
-Supply RSA limit params for BoringSSL/AWS-LC.
-upstream: regress test for AuthorizedPrincipalsCommand with no
-upstream: regress test for properly-delimited %C token
-upstream: regress test for "PubkeyAcceptedAlgorithms -*" and
-upstream: unit test for accepting @revoked with tab separation
-upstream: regress test for ForkAfterAuthentication implying
-upstream: regess test for link-local address without scope acting
-upstream: test for %C containing ProxyJump user/port/extra
-upstream: regression test for sshkey_check_rsa_length() checking CA
-upstream: make a AuthorizedPrincipalsCommand with no specified
-upstream: check RSA keys decoded from PEM against our hard size
-upstream: when updating known_hosts files for UpdateHostKeys,
-upstream: when uploading/crossloading, prefer to use LSETSTAT as
-upstream: nul-delemit the concatenation of user/hosts/port/etc
-upstream: when StrictHostkeyChecking=no and an changed/revoked
-upstream: more completely close mux fds when the owning process
-upstream: check for errors when writing known_hosts files and
-upstream: @revoked markers in known_hosts should apply to
-upstream: `ssh -Z` is intended to be a purely local operation and
-upstream: be more careful when killing a ProxyCommand (including
-upstream: Correctly error on a algorithm allowlist that removes
-upstream: set a glob(3) error callback when globbing Include
-upstream: be more liberal in accepting tab-separated @revoked
-upstream: make `ssh-keygen -H` (hash a known_hosts file) also
-upstream: fix `CheckHostIP yes` bypass in cases where a server
-upstream: fix a case where a mux proxy supporting a local (-D or
-upstream: sanitise some peer-provided strings that get written in
-upstream: disallow remote removal of PKCS#11 providers from
-upstream: when CheckHostIP=yes, ensure a known_hosts @revoked
-upstream: %C token documentation had local host/port and remote
-upstream: force hostnames modified by CanonicalizePermittedCNAMEs
-upstream: make ForkAfterAuthentication=yes imply StdinNull=yes.
-upstream: fix inconsistency between unpriv hostbased code and
-upstream: Make @revoked keys in known_hosts apply to the host
-upstream: treat unscoped IPv6 link-local addresses as having
-upstream: add warning not to use `Match exec` in
-upstream: ssh-keysign identifies the name that it will sign a
-upstream: used cached hostname for `Match host` when UseDNS=yes;
-upstream: Add RBTREE index over keyblob for KRL CA sections
-upstream: don't let SSH_MSG_PONG replies pile up if the peer
-upstream: ratelimit refused forwarding logs to avoid endless
-upstream: check return value of sftp_glob() to avoid potential
-upstream: make StrictModes apply to ~/.k5login and the home
-upstream: avoid fatal() if a PKCS#11 key was added multiple times
-upstream: terminate monitor when auth options merge fails; avoids
-upstream: only replace prior auth_opts if merging later ones
-upstream: make strict KEX errors return an error rather than
-upstream: fix ChannelTimeout for PermitTunnel forwardings. These
-upstream: apply the existing limit for destination constraint
-upstream: include the entire ProxyJump specification in the %j
-upstream: enforce a global limit on the number of keys ssh-agent
-upstream: make `ssh-keygen -Q` check all pubkeys in a file,
-upstream: harden privsep monitor: enforce CASignatureAlgorithms
-upstream: grow destination buffer more aggressively to avoid bad
-upstream: make `RevokedKeys none` inside a `Match` block do what
-upstream: don't try to print private key in `ssh-keygen -e -m
-upstream: harden private key serialisation API to avoid NULL
-upstream: make ConnectTimeout apply to the initial KEX as ssh.1
-upstream: don't count time spent in getaddrinfo() or obtaining
-upstream: better accounting when the peer exceeds it channel
-upstream: clean up Kerberos ccache if KerberosAuthentication
-upstream: missing header
-upstream: don't print stack garbage as a file's size in sftp `ls
-upstream: disallow use of certificates signed with RSA/SHA1 in
-upstream: avoid debug message printing past the end of an
-upstream: avoid pty fd leak if a session is opened, a pty is
-upstream: have unpriv process reject oversize DH-GEX groups
-upstream: avoid fatal() exit of ssh-pkcs11-helper if asked to
-upstream: make UnusedConnectionTimeout and FingerprintHash
-upstream: enforce some basic size and consistency checks on RSA
-upstream: don't leave ssh-agent is a useless state if `ssh-add
-upstream: make RequiredRSASize apply to CA keys too
-upstream: make gssapi-with-mic with malformed OIDs count against
-upstream: clean up properly when stopping the progress meter,
-upstream: set an upper limit on the size of env names/values that
-upstream: correct timeout accounting for ConnectTimeout and
-upstream: avoid spurious disconnect if connecting as root with
-upstream: make `ssh-keygen -lf /key` more strict on detecting the
-upstream: error on overlong paths rather than truncating.
-upstream: avoid input overrun when quoted argument ends in a
-fix arguable off-by-one in password expiry check
-check IP options from IPv4-mapped IPv6 addrs too
-fix BROKEN_SNPRINTF replacement for max-width ints
-fix fake password salt generation for bcrypt hashes
-harden seccomp sandbox wrt clock syscalls
-disallow non-MAP_ANON mmap(2) in seccomp sandbox
-don't allow the mmap(2) syscall on Linux/i386
-upstream: clear PIN when deallocating; from Tess Gauthier via bz4047
-upstream: avoid possible over-read when a SFTP READPATH operations
-upstream: test malformed SOCKS5 messages; patch from Karl Mehltretter
-upstream: do not fatal() on certain malformed SOCKS5 requests
-update glob.c from upstream OpemBSD libc
-allow restart_syscall(2) in seccomp sandbox
-Download OpenSSH from the CDN not the main site.
-Change x11-ssh-askpass upstream to Github.
-Explicitly set workflow permissions to read-only.
-upstream: fix warnings in (compile-time disabled) debug code
-upstream: avoid creating unreadable KRLs with invalid bitmap
-Add a dependency on regress-prep for sk-dummy.
-another readpassphrase() fix from OpenBSD libc
-FreeBSD 13 packages are gone, build sudo locally.
-Fix fix to !HAVE_OPENAT fallback path.
-typo
-readpassphrase.c fix from OpenBSD
-upstream: fix channels code spinning on fds for a fraction of a second
-upstream: undisable import script cleanup() function; debugging
-fix bad test in !HAVE_OPENAT fallback path
-fix incorrect string comparison length
-fix incorrect warning message under SKIP_PRIVDROP
-upstream: Use the public key in the example of determining a server's
-downgrade pointer-qualifier error
-unbreak SKIP_PRIVDROP case
-upstream: Check for unsigned integer overflow when calculating how
-upstream: Remove the SSH_OLD_SESSIONID bug compatibility bit. It
-Remove %w from snprintf compat code.
-upstream: Correct language. From viktorashi via github PR#713.
-upstream: Add missing sentinel to multistate_keepalives. bz#4028
-Put log.h before readconf.h and add ssh.h for defs.
-Include misc.h for struct ForwardOptions.
-Add extra arg to read_config_file().
-Add stub for server_process_channel_timeouts().
-Update client_channel_request_agent_forwarding to new name.
-Rerun OSSFuzz on Makefile changes.
-Fuzzers are .cc files so also watch them.
-oss-fuzz: Add new fuzzer for krl operation
-fuzz: always free key in privkey_fuzz to prevent resource leak
-fuzz: add sshconfig_fuzz harness for SSH client config parser
-OSS-Fuzz: Add fuzzer for mux processing
-OSS-Fuzz: Add fuzzer targets hostfile handling
-OSS-Fuzz: Fix kex_fuzz to include rotation and new protocol
-OSS-Fuzz: Create fuzzer for sshd auth session
-OSS-Fuzz: Add fuzzer for channel request handling
-OSS-Fuzz: Add fuzzer for ssh channels handling
-OSS-Fuzz: Add fuzzer for parsing
-OSS-Fuzz: Add fuzzer for sftp client
-OSS-Fuzz: Add fuzzer targets authfd reply message handling
-OSS-Fuzz: Add new fuzzer for sftp server message handling
-OSS-Fuzz: Add fuzzer targets client session
-upstream: Missing comma. bz#4015, from calestyo@scientia.org.
-upstream: Fix typo in ssh-mldsa44-ed25519. bz#4027, from
-Add 10.6 branch to status page.
-Move Debian ARM32 test to a VM.
-upstream: enable ssh-mldsa44-ed25519 as an allowed CA signature
-upstream: ssh_gssapi_cleanup_global_client() needs a prototype
-avoid ksh-ism in regress test
+## Release v2.30.1 (2026-12-29)
+### Bug Fixes
 
---===============7812859733073517734==
+- Propagate configured `pypi.ca_certs` to build backend subprocesses via
+  `SSL_CERT_FILE` (or `SSL_CERT_DIR` for a directory) when not already set in
+  the environment. ([#3317]( ))
+- Look up each package on the index only once per resolution, which makes `pdm
+  lock` faster when the resolver has to backtrack. ([#3667]( ))
+- When running commands in a virtual environment, do not pass through a host
+  PYTHONPATH that can expose packages outside the project environment. ([#3742](
+  ))
+- Allow importing a Poetry project that has no `[tool.poetry.dependencies]`
+  table instead of failing with a missing `dependencies` key error.
+- Compare incomplete Python versions such as `3.9` as equal to their zero-padded
+  form `3.9.0` instead of sorting them after it.
+- Consider every Python version a package is needed for when the package is
+  required more than once with different `python_version` markers. Previously
+  the lock file could miss dependencies, or pin a version that doesn't support
+  some of the Python versions.
+- Deduplicate and sort the dependency groups shown by `pdm outdated` (in both
+  table and `--json` output).
+- Fix `Requirement.matches()` so unnamed URL, VCS, and file requirements do not
+  match unrelated entries when both keys are `None` or differ by subdirectory,
+  preventing `pdm add` from overwriting and `pdm remove` from deleting other
+  unnamed dependencies.
+- Fix `pdm import` dropping a requirement that follows a line continuation ended
+  by a blank line or a comment, and keep every `--extra-index-url`, `--find-
+  links` and `--trusted-host` given on one line of a requirements file.
+- Fix `pdm list --tree <pattern>` never finishing when packages depend on each
+  other and none of them matches the pattern.
+- Fix `pdm lock` hanging forever when a dependency marker excludes a range of
+  Python versions up to the next major version, such as `python_version < "3.9"
+  or python_version >= "4.0"`. Also fix a crash on patch wildcards like
+  `!=3.9.7.*` in `requires-python`.
+- Fix `pdm outdated` showing an empty table when the package index cannot be
+  reached. It now fails with the error.
+- Fix `pdm update --unconstrained` and `pdm add` failing with "Group ... already
+  exists in another non-normalized form" when a dependency group is named
+  differently in `pyproject.toml`, such as `Dev_Tools` for `dev-tools`.
+- Fix a `RecursionError` when a package that depends on circular dependencies is
+  resolved more than once.
+- Fix environment variable expansion in source URL credentials when the username
+  contains `@` (e.g. an email address), so a `${VAR}` password placeholder is
+  expanded instead of being sent literally.
+- Fix the markers and groups of packages with circular dependencies in the lock
+  file. Some of these packages were not installed when they were needed, or were
+  installed when they were not.
+- Honor `PDM_SKIP_HOOKS` on commands without a `--skip` option and let explicit
+  `--skip` arguments override it.
+- Isolate cached dependency metadata by package source and distribution file so
+  that resolving a package from one index cannot change the dependencies
+  selected from another.
+- Keep a dependency group as an empty list when `pdm remove` removes its last
+  package or `pdm add -e` replaces it with an editable, instead of removing the
+  group from `pyproject.toml`.
+- Look for the candidates of a requirement only once per resolution, which makes
+  `pdm lock` faster when many versions of a package conflict with it.
+- Prefer the wheel with the highest build number when several wheels of the same
+  version fit the environment equally well.
+- Preserve long SPDX license expressions in `pdm list --fields licenses` instead
+  of treating them as full license text.
+- Prevent `pdm publish` from requesting an OIDC token for an upload URL set only
+  in the project's `pdm.toml`.
+- Prevent project inspection commands and `--dry-run` from creating a virtual
+  environment or changing `.pdm-python`.
+- Prevent third-party dependency metadata and lock files from expanding
+  environment variables in URLs that the project has not declared.
+- Support `||` and `|` in the version constraints of dependencies when importing
+  a Poetry project, and `|` in its `python` constraint. Versions that cannot be
+  written as one specifier are reported with a clear message.
+
+### Removals and Deprecations
+
+- Deprecate the `pre_invoke` plugin signal and stop automatically running
+  project scripts named `pre_invoke`.
+
+## Release v2.30.0 (2026-12-22)
+### Features & Improvements
+
+- Skip the update check when PDM is running via `uvx`, and suggest `uv tool
+  upgrade pdm` when PDM is installed with `uv tool install`. ([#4020]( ))
+- Add `pdm lock --check --strict`, which also fails when the lock file was
+  generated by a different version of PDM instead of only warning about it.
+  ([#4077]( ))
+
+### Bug Fixes
+
+- Show only the error message of each failed package operation instead of the
+  full traceback at the default verbosity; the traceback is still written to the
+  debug log and shown with `-v`. ([#1639]( ))
+- Suppress noisy "Failed to collect links" warnings when a package is not found
+  on a secondary index. ([#3226]( ))
+- Rebuild or re-download wheels when a cached wheel file referenced by PDM is
+  missing from the local cache. ([#3345]( ))
+- Restore writing TOML files modified without calling `open_for_write()` first,
+  as older plugins do, and show a deprecation warning instead of raising
+  `RuntimeError`. ([#4012]( ))
+- `pdm self update` now reports a concise error instead of an internal exception
+  when the configured index has no compatible PDM release. ([#4057]( ))
+- Fix an unhandled `TypeError` when a requirement has an unsatisfiable
+  environment marker (an empty marker such as `sys_platform == 'win32' and
+  sys_platform == 'linux'`). `split_pyspec()` now returns an empty Python
+  specifier for an empty marker, so the unreachable dependency is skipped during
+  resolution instead of crashing `pdm lock`. ([#4060]( ))
+- Require a lockfile for pylock export and reject the unsupported `--pyproject`
+  option for this format. ([#4067]( ))
+- Preserve compound PEP 751 `pylock.toml` markers combining
+  `dependency_groups`/`extras` with environment markers across candidate
+  evaluation, `pdm export`, `pdm lock --append`, and `uv.lock` generation.
+  ([#4070]( ))
+- Accept dependency group names in `pdm list --include` and `--exclude` that are
+  not normalized, such as `Dev_Tools`, like `-G` does.
+- Accept only a single numeric Python version in `.python-version` so a project
+  cannot select an executable by path or name through that file.
+- Build an `ssl.SSLContext` for custom CA bundles and client certificates so
+  they can be combined without error or mutating the shared truststore context.
+- Check locked source archive hashes before reusing cached wheels, including
+  after metadata preparation.
+- Fix `pdm remove` skipping lockfile updates and environment sync for dependency
+  groups whose names are not normalized, such as `My_Group`.
+- Fix `pdm run --json` failing with a `TypeError` when the shared `_` script
+  options contain a `help`, `name` or `kind` key.
+- Fix `pdm update` with package arguments failing for dependency groups whose
+  names are not normalized, such as `My_Group`.
+- Ignore interpreter paths in `.pdm-python` unless they are absolute.
+- Ignore project-defined index certificate paths and restrict environment
+  credentials to the index selected by PDM_PYPI_URL or global configuration.
+- Refuse to create a virtual environment at a symlink unless `--force` is given.
+  With `--force`, replace the link and leave its target untouched.
+- Reject environment variables in project-defined package source URLs. Move URL
+  templates to the global PDM configuration and reference the index by name.
+  Local `file:///${PROJECT_ROOT}` URLs remain supported.
+- Remove incomplete package cache entries when opening or extracting a wheel
+  fails, releasing the cache lock before cleanup on Windows.
+- Report a clear error instead of crashing with `AttributeError` when
+  `tool.pdm.lock.targets` is not an array of tables.
+- Require matching URLs before sharing global credentials or name-based keyring
+  entries with project indexes and upload repositories. Apply the same check to
+  upload credentials from environment variables.
+- Restrict PyPI JSON API metadata lookups to the candidate's matching index
+  source and skip find_links sources.
+- Restrict `[tool.pdm.options]` to project commands so a project cannot supply
+  arguments to commands that manage PDM, global configuration, interpreters, or
+  caches.
+- Sort the dependency groups shown by `pdm list`, which were joined in a
+  different order from one run to the next.
+
+### Documentation
+
+- Fix the signal handler example in the `pdm.signals` API reference to accept
+  the keyword arguments that PDM sends.
+- Replace the removed `--reuse-env` option with `--recreate` in the docs for
+  running self-contained scripts.
+
+### Removals and Deprecations
+
+- Remove the `project-config`, `package-type` and `deprecated-cross-platform`
+  fixers. Run `pdm fix` with PDM 2.29.x before upgrading older projects. PDM no
+  longer reads `.pdm.toml` or `tool.pdm.package-type`. Move `python.path` to
+  `.pdm-python` and other project settings to `pdm.toml`. Set
+  `tool.pdm.distribution` to `false` for applications and `true` for libraries.
+  ([#4072]( ))
+- Remove deprecated plugin APIs. Use `env_spec` instead of
+  `ignore_compatibility` for providers, repositories and finders, and instead of
+  `cross_platform` in `resolve_candidates_from_lockfile()`. Pass options
+  following the removed arguments by keyword. Configure overrides and
+  prereleases in `tool.pdm.resolution` instead of passing them to provider
+  constructors.
+
+  Use `Project.get_locked_repository()` instead of `Project.locked_repository`,
+  iterate dependency sequences instead of using mapping methods or string keys,
+  and pass formatting options to `lockfile.format_lockfile()` instead of
+  `Project.write_lockfile()`. Replace `get_reuse_candidate()` with
+  `iter_reuse_candidates()`. Override `Command.get_runner()`,
+  `Project.get_synchronizer()` and `Project.get_resolver()` instead of setting
+  `runner_cls`, `Core.synchronizer_class` and `Core.resolver_class`. ([#4072](
+  ))
+- Remove the deprecated `--no-lock` option. Use `--frozen-lockfile` instead. The
+  `PDM_NO_LOCK` environment variable still works but now warns when used. Switch
+  to `PDM_FROZEN_LOCKFILE`.
+
+  For `pdm lock`, replace `--static-urls` and `--no-static-urls` with `-S
+  static_urls` and `-S no_static_urls`. Use lock targets instead of `--no-cross-
+  platform` or the `cross_platform` and `no_cross_platform` strategies. PDM
+  still reads older lock files.
+
+  Remove `pdm export --no-markers`. Requirements exports now retain environment
+  markers. Installers evaluate them in the destination environment. Scripts that
+  relied on filtering for the exporting machine and stripping markers will need
+  to change. ([#4072]( ))
+- Removed the `project-plugins` fixer. `pdm fix` leaves local `.pdm-plugins`
+  directories and cached plugins untouched. To migrate, review
+  `[tool.pdm].plugins` in `pyproject.toml`, then run `pdm install --plugins` to
+  reinstall trusted plugins.
+
+--===============2795602389387481508==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-openssh-upgrade-10.6p2-10.7p2.patch"
+ filename="0001-python3-pdm-upgrade-2.29.8-2.30.1.patch"
 
-RnJvbSA4MjczNWYxNGIxMjllMmJiNGQ5YjVkZjYxY2NiODI3MTFiYTA3OTFhIE1vbiBTZXAgMTcg
+RnJvbSBiOWQ5MDNkNTQzZGVjYjFlNjg3MmI0ZTRiZGUzNWM3ZjM5MWFiOGQyIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFR1ZSwgMjkgRGVjIDIwMjYgMDk6Mjg6NTggKzAwMDAKU3ViamVjdDogW1BBVENIXSBv
-cGVuc3NoOiB1cGdyYWRlIDEwLjZwMiAtPiAxMC43cDIKCi0tLQogLi4uL29wZW5zc2gve29wZW5z
-c2hfMTAuNnAyLmJiID0+IG9wZW5zc2hfMTAuN3AyLmJifSAgICAgICAgICAgIHwgMiArLQogMSBm
-aWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9y
-ZWNpcGVzLWNvbm5lY3Rpdml0eS9vcGVuc3NoL3tvcGVuc3NoXzEwLjZwMi5iYiA9PiBvcGVuc3No
-XzEwLjdwMi5iYn0gKDk5JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5
-L29wZW5zc2gvb3BlbnNzaF8xMC42cDIuYmIgYi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L29w
-ZW5zc2gvb3BlbnNzaF8xMC43cDIuYmIKc2ltaWxhcml0eSBpbmRleCA5OSUKcmVuYW1lIGZyb20g
-bWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9vcGVuc3NoL29wZW5zc2hfMTAuNnAyLmJiCnJlbmFt
-ZSB0byBtZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L29wZW5zc2gvb3BlbnNzaF8xMC43cDIuYmIK
-aW5kZXggNWNmZDc4OGE0Ni4uMWM0YTU5YWUxMyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWNv
-bm5lY3Rpdml0eS9vcGVuc3NoL29wZW5zc2hfMTAuNnAyLmJiCisrKyBiL21ldGEvcmVjaXBlcy1j
-b25uZWN0aXZpdHkvb3BlbnNzaC9vcGVuc3NoXzEwLjdwMi5iYgpAQCAtMjQsNyArMjQsNyBAQCBT
-UkNfVVJJID0gImh0dHBzOi8vZnRwLm9wZW5ic2Qub3JnL3B1Yi9PcGVuQlNEL09wZW5TU0gvcG9y
-dGFibGUvb3BlbnNzaC0ke1BWfS50YQogICAgICAgICAgICBmaWxlOi8vcnVuLXB0ZXN0IFwKICAg
-ICAgICAgICAgZmlsZTovL3NzaGRfY2hlY2tfa2V5cyBcCiAgICAgICAgICAgICIKLVNSQ19VUklb
-c2hhMjU2c3VtXSA9ICI5YWU0NDg3MjA5MGNmMmYwNmIzY2Y5ZmYxNDdlN2YxNmYzMDk2NzEzNDA3
-NjNlZDJmOTkyNDgzOThhZTI5ZDViIgorU1JDX1VSSVtzaGEyNTZzdW1dID0gIjE2ZjkxMDA3YWUw
-Yjk3MzBiYWZhYTJkNWYyZWNmMDg1ZTAzZTgxNWQyYzQyODNjMzI1YjRiZmJiMjBkMTI0NjAiCiAK
-IENWRV9TVEFUVVNbQ1ZFLTIwMDctMjc2OF0gPSAibm90LWFwcGxpY2FibGUtY29uZmlnOiBUaGlz
-IENWRSBpcyBzcGVjaWZpYyB0byBPcGVuU1NIIHdpdGggdGhlIHBhbSBvcGllIHdoaWNoIHdlIGRv
-bid0IGJ1aWxkL3VzZSBoZXJlLiIKIAotLSAKMi40Ny4xCgo=
+CkRhdGU6IFR1ZSwgMjkgRGVjIDIwMjYgMTA6Mjg6MjMgKzAwMDAKU3ViamVjdDogW1BBVENIXSBw
+eXRob24zLXBkbTogdXBncmFkZSAyLjI5LjggLT4gMi4zMC4xCgojIyBSZWxlYXNlIHYyLjMwLjEg
+KDIwMjYtMTItMjkpCiMjIyBCdWcgRml4ZXMKCi0gUHJvcGFnYXRlIGNvbmZpZ3VyZWQgYHB5cGku
+Y2FfY2VydHNgIHRvIGJ1aWxkIGJhY2tlbmQgc3VicHJvY2Vzc2VzIHZpYQogIGBTU0xfQ0VSVF9G
+SUxFYCAob3IgYFNTTF9DRVJUX0RJUmAgZm9yIGEgZGlyZWN0b3J5KSB3aGVuIG5vdCBhbHJlYWR5
+IHNldCBpbgogIHRoZSBlbnZpcm9ubWVudC4gKFsjMzMxN10oICkpCi0gTG9vayB1cCBlYWNoIHBh
+Y2thZ2Ugb24gdGhlIGluZGV4IG9ubHkgb25jZSBwZXIgcmVzb2x1dGlvbiwgd2hpY2ggbWFrZXMg
+YHBkbQogIGxvY2tgIGZhc3RlciB3aGVuIHRoZSByZXNvbHZlciBoYXMgdG8gYmFja3RyYWNrLiAo
+WyMzNjY3XSggKSkKLSBXaGVuIHJ1bm5pbmcgY29tbWFuZHMgaW4gYSB2aXJ0dWFsIGVudmlyb25t
+ZW50LCBkbyBub3QgcGFzcyB0aHJvdWdoIGEgaG9zdAogIFBZVEhPTlBBVEggdGhhdCBjYW4gZXhw
+b3NlIHBhY2thZ2VzIG91dHNpZGUgdGhlIHByb2plY3QgZW52aXJvbm1lbnQuIChbIzM3NDJdKAog
+ICkpCi0gQWxsb3cgaW1wb3J0aW5nIGEgUG9ldHJ5IHByb2plY3QgdGhhdCBoYXMgbm8gYFt0b29s
+LnBvZXRyeS5kZXBlbmRlbmNpZXNdYAogIHRhYmxlIGluc3RlYWQgb2YgZmFpbGluZyB3aXRoIGEg
+bWlzc2luZyBgZGVwZW5kZW5jaWVzYCBrZXkgZXJyb3IuCi0gQ29tcGFyZSBpbmNvbXBsZXRlIFB5
+dGhvbiB2ZXJzaW9ucyBzdWNoIGFzIGAzLjlgIGFzIGVxdWFsIHRvIHRoZWlyIHplcm8tcGFkZGVk
+CiAgZm9ybSBgMy45LjBgIGluc3RlYWQgb2Ygc29ydGluZyB0aGVtIGFmdGVyIGl0LgotIENvbnNp
+ZGVyIGV2ZXJ5IFB5dGhvbiB2ZXJzaW9uIGEgcGFja2FnZSBpcyBuZWVkZWQgZm9yIHdoZW4gdGhl
+IHBhY2thZ2UgaXMKICByZXF1aXJlZCBtb3JlIHRoYW4gb25jZSB3aXRoIGRpZmZlcmVudCBgcHl0
+aG9uX3ZlcnNpb25gIG1hcmtlcnMuIFByZXZpb3VzbHkKICB0aGUgbG9jayBmaWxlIGNvdWxkIG1p
+c3MgZGVwZW5kZW5jaWVzLCBvciBwaW4gYSB2ZXJzaW9uIHRoYXQgZG9lc24ndCBzdXBwb3J0CiAg
+c29tZSBvZiB0aGUgUHl0aG9uIHZlcnNpb25zLgotIERlZHVwbGljYXRlIGFuZCBzb3J0IHRoZSBk
+ZXBlbmRlbmN5IGdyb3VwcyBzaG93biBieSBgcGRtIG91dGRhdGVkYCAoaW4gYm90aAogIHRhYmxl
+IGFuZCBgLS1qc29uYCBvdXRwdXQpLgotIEZpeCBgUmVxdWlyZW1lbnQubWF0Y2hlcygpYCBzbyB1
+bm5hbWVkIFVSTCwgVkNTLCBhbmQgZmlsZSByZXF1aXJlbWVudHMgZG8gbm90CiAgbWF0Y2ggdW5y
+ZWxhdGVkIGVudHJpZXMgd2hlbiBib3RoIGtleXMgYXJlIGBOb25lYCBvciBkaWZmZXIgYnkgc3Vi
+ZGlyZWN0b3J5LAogIHByZXZlbnRpbmcgYHBkbSBhZGRgIGZyb20gb3ZlcndyaXRpbmcgYW5kIGBw
+ZG0gcmVtb3ZlYCBmcm9tIGRlbGV0aW5nIG90aGVyCiAgdW5uYW1lZCBkZXBlbmRlbmNpZXMuCi0g
+Rml4IGBwZG0gaW1wb3J0YCBkcm9wcGluZyBhIHJlcXVpcmVtZW50IHRoYXQgZm9sbG93cyBhIGxp
+bmUgY29udGludWF0aW9uIGVuZGVkCiAgYnkgYSBibGFuayBsaW5lIG9yIGEgY29tbWVudCwgYW5k
+IGtlZXAgZXZlcnkgYC0tZXh0cmEtaW5kZXgtdXJsYCwgYC0tZmluZC0KICBsaW5rc2AgYW5kIGAt
+LXRydXN0ZWQtaG9zdGAgZ2l2ZW4gb24gb25lIGxpbmUgb2YgYSByZXF1aXJlbWVudHMgZmlsZS4K
+LSBGaXggYHBkbSBsaXN0IC0tdHJlZSA8cGF0dGVybj5gIG5ldmVyIGZpbmlzaGluZyB3aGVuIHBh
+Y2thZ2VzIGRlcGVuZCBvbiBlYWNoCiAgb3RoZXIgYW5kIG5vbmUgb2YgdGhlbSBtYXRjaGVzIHRo
+ZSBwYXR0ZXJuLgotIEZpeCBgcGRtIGxvY2tgIGhhbmdpbmcgZm9yZXZlciB3aGVuIGEgZGVwZW5k
+ZW5jeSBtYXJrZXIgZXhjbHVkZXMgYSByYW5nZSBvZgogIFB5dGhvbiB2ZXJzaW9ucyB1cCB0byB0
+aGUgbmV4dCBtYWpvciB2ZXJzaW9uLCBzdWNoIGFzIGBweXRob25fdmVyc2lvbiA8ICIzLjkiCiAg
+b3IgcHl0aG9uX3ZlcnNpb24gPj0gIjQuMCJgLiBBbHNvIGZpeCBhIGNyYXNoIG9uIHBhdGNoIHdp
+bGRjYXJkcyBsaWtlCiAgYCE9My45LjcuKmAgaW4gYHJlcXVpcmVzLXB5dGhvbmAuCi0gRml4IGBw
+ZG0gb3V0ZGF0ZWRgIHNob3dpbmcgYW4gZW1wdHkgdGFibGUgd2hlbiB0aGUgcGFja2FnZSBpbmRl
+eCBjYW5ub3QgYmUKICByZWFjaGVkLiBJdCBub3cgZmFpbHMgd2l0aCB0aGUgZXJyb3IuCi0gRml4
+IGBwZG0gdXBkYXRlIC0tdW5jb25zdHJhaW5lZGAgYW5kIGBwZG0gYWRkYCBmYWlsaW5nIHdpdGgg
+Ikdyb3VwIC4uLiBhbHJlYWR5CiAgZXhpc3RzIGluIGFub3RoZXIgbm9uLW5vcm1hbGl6ZWQgZm9y
+bSIgd2hlbiBhIGRlcGVuZGVuY3kgZ3JvdXAgaXMgbmFtZWQKICBkaWZmZXJlbnRseSBpbiBgcHlw
+cm9qZWN0LnRvbWxgLCBzdWNoIGFzIGBEZXZfVG9vbHNgIGZvciBgZGV2LXRvb2xzYC4KLSBGaXgg
+YSBgUmVjdXJzaW9uRXJyb3JgIHdoZW4gYSBwYWNrYWdlIHRoYXQgZGVwZW5kcyBvbiBjaXJjdWxh
+ciBkZXBlbmRlbmNpZXMgaXMKICByZXNvbHZlZCBtb3JlIHRoYW4gb25jZS4KLSBGaXggZW52aXJv
+bm1lbnQgdmFyaWFibGUgZXhwYW5zaW9uIGluIHNvdXJjZSBVUkwgY3JlZGVudGlhbHMgd2hlbiB0
+aGUgdXNlcm5hbWUKICBjb250YWlucyBgQGAgKGUuZy4gYW4gZW1haWwgYWRkcmVzcyksIHNvIGEg
+YCR7VkFSfWAgcGFzc3dvcmQgcGxhY2Vob2xkZXIgaXMKICBleHBhbmRlZCBpbnN0ZWFkIG9mIGJl
+aW5nIHNlbnQgbGl0ZXJhbGx5LgotIEZpeCB0aGUgbWFya2VycyBhbmQgZ3JvdXBzIG9mIHBhY2th
+Z2VzIHdpdGggY2lyY3VsYXIgZGVwZW5kZW5jaWVzIGluIHRoZSBsb2NrCiAgZmlsZS4gU29tZSBv
+ZiB0aGVzZSBwYWNrYWdlcyB3ZXJlIG5vdCBpbnN0YWxsZWQgd2hlbiB0aGV5IHdlcmUgbmVlZGVk
+LCBvciB3ZXJlCiAgaW5zdGFsbGVkIHdoZW4gdGhleSB3ZXJlIG5vdC4KLSBIb25vciBgUERNX1NL
+SVBfSE9PS1NgIG9uIGNvbW1hbmRzIHdpdGhvdXQgYSBgLS1za2lwYCBvcHRpb24gYW5kIGxldCBl
+eHBsaWNpdAogIGAtLXNraXBgIGFyZ3VtZW50cyBvdmVycmlkZSBpdC4KLSBJc29sYXRlIGNhY2hl
+ZCBkZXBlbmRlbmN5IG1ldGFkYXRhIGJ5IHBhY2thZ2Ugc291cmNlIGFuZCBkaXN0cmlidXRpb24g
+ZmlsZSBzbwogIHRoYXQgcmVzb2x2aW5nIGEgcGFja2FnZSBmcm9tIG9uZSBpbmRleCBjYW5ub3Qg
+Y2hhbmdlIHRoZSBkZXBlbmRlbmNpZXMKICBzZWxlY3RlZCBmcm9tIGFub3RoZXIuCi0gS2VlcCBh
+IGRlcGVuZGVuY3kgZ3JvdXAgYXMgYW4gZW1wdHkgbGlzdCB3aGVuIGBwZG0gcmVtb3ZlYCByZW1v
+dmVzIGl0cyBsYXN0CiAgcGFja2FnZSBvciBgcGRtIGFkZCAtZWAgcmVwbGFjZXMgaXQgd2l0aCBh
+biBlZGl0YWJsZSwgaW5zdGVhZCBvZiByZW1vdmluZyB0aGUKICBncm91cCBmcm9tIGBweXByb2pl
+Y3QudG9tbGAuCi0gTG9vayBmb3IgdGhlIGNhbmRpZGF0ZXMgb2YgYSByZXF1aXJlbWVudCBvbmx5
+IG9uY2UgcGVyIHJlc29sdXRpb24sIHdoaWNoIG1ha2VzCiAgYHBkbSBsb2NrYCBmYXN0ZXIgd2hl
+biBtYW55IHZlcnNpb25zIG9mIGEgcGFja2FnZSBjb25mbGljdCB3aXRoIGl0LgotIFByZWZlciB0
+aGUgd2hlZWwgd2l0aCB0aGUgaGlnaGVzdCBidWlsZCBudW1iZXIgd2hlbiBzZXZlcmFsIHdoZWVs
+cyBvZiB0aGUgc2FtZQogIHZlcnNpb24gZml0IHRoZSBlbnZpcm9ubWVudCBlcXVhbGx5IHdlbGwu
+Ci0gUHJlc2VydmUgbG9uZyBTUERYIGxpY2Vuc2UgZXhwcmVzc2lvbnMgaW4gYHBkbSBsaXN0IC0t
+ZmllbGRzIGxpY2Vuc2VzYCBpbnN0ZWFkCiAgb2YgdHJlYXRpbmcgdGhlbSBhcyBmdWxsIGxpY2Vu
+c2UgdGV4dC4KLSBQcmV2ZW50IGBwZG0gcHVibGlzaGAgZnJvbSByZXF1ZXN0aW5nIGFuIE9JREMg
+dG9rZW4gZm9yIGFuIHVwbG9hZCBVUkwgc2V0IG9ubHkKICBpbiB0aGUgcHJvamVjdCdzIGBwZG0u
+dG9tbGAuCi0gUHJldmVudCBwcm9qZWN0IGluc3BlY3Rpb24gY29tbWFuZHMgYW5kIGAtLWRyeS1y
+dW5gIGZyb20gY3JlYXRpbmcgYSB2aXJ0dWFsCiAgZW52aXJvbm1lbnQgb3IgY2hhbmdpbmcgYC5w
+ZG0tcHl0aG9uYC4KLSBQcmV2ZW50IHRoaXJkLXBhcnR5IGRlcGVuZGVuY3kgbWV0YWRhdGEgYW5k
+IGxvY2sgZmlsZXMgZnJvbSBleHBhbmRpbmcKICBlbnZpcm9ubWVudCB2YXJpYWJsZXMgaW4gVVJM
+cyB0aGF0IHRoZSBwcm9qZWN0IGhhcyBub3QgZGVjbGFyZWQuCi0gU3VwcG9ydCBgfHxgIGFuZCBg
+fGAgaW4gdGhlIHZlcnNpb24gY29uc3RyYWludHMgb2YgZGVwZW5kZW5jaWVzIHdoZW4gaW1wb3J0
+aW5nCiAgYSBQb2V0cnkgcHJvamVjdCwgYW5kIGB8YCBpbiBpdHMgYHB5dGhvbmAgY29uc3RyYWlu
+dC4gVmVyc2lvbnMgdGhhdCBjYW5ub3QgYmUKICB3cml0dGVuIGFzIG9uZSBzcGVjaWZpZXIgYXJl
+IHJlcG9ydGVkIHdpdGggYSBjbGVhciBtZXNzYWdlLgoKIyMjIFJlbW92YWxzIGFuZCBEZXByZWNh
+dGlvbnMKCi0gRGVwcmVjYXRlIHRoZSBgcHJlX2ludm9rZWAgcGx1Z2luIHNpZ25hbCBhbmQgc3Rv
+cCBhdXRvbWF0aWNhbGx5IHJ1bm5pbmcKICBwcm9qZWN0IHNjcmlwdHMgbmFtZWQgYHByZV9pbnZv
+a2VgLgoKIyMgUmVsZWFzZSB2Mi4zMC4wICgyMDI2LTEyLTIyKQojIyMgRmVhdHVyZXMgJiBJbXBy
+b3ZlbWVudHMKCi0gU2tpcCB0aGUgdXBkYXRlIGNoZWNrIHdoZW4gUERNIGlzIHJ1bm5pbmcgdmlh
+IGB1dnhgLCBhbmQgc3VnZ2VzdCBgdXYgdG9vbAogIHVwZ3JhZGUgcGRtYCB3aGVuIFBETSBpcyBp
+bnN0YWxsZWQgd2l0aCBgdXYgdG9vbCBpbnN0YWxsYC4gKFsjNDAyMF0oICkpCi0gQWRkIGBwZG0g
+bG9jayAtLWNoZWNrIC0tc3RyaWN0YCwgd2hpY2ggYWxzbyBmYWlscyB3aGVuIHRoZSBsb2NrIGZp
+bGUgd2FzCiAgZ2VuZXJhdGVkIGJ5IGEgZGlmZmVyZW50IHZlcnNpb24gb2YgUERNIGluc3RlYWQg
+b2Ygb25seSB3YXJuaW5nIGFib3V0IGl0LgogIChbIzQwNzddKCApKQoKIyMjIEJ1ZyBGaXhlcwoK
+LSBTaG93IG9ubHkgdGhlIGVycm9yIG1lc3NhZ2Ugb2YgZWFjaCBmYWlsZWQgcGFja2FnZSBvcGVy
+YXRpb24gaW5zdGVhZCBvZiB0aGUKCltDaGFuZ2Vsb2cgdHJ1bmNhdGVkIGFzIGl0IGV4Y2VlZHMg
+NTAwMCBjaGFyYWN0ZXJzOwp0aGUgZnVsbCBjaGFuZ2Vsb2cgY2FuIGJlIGZvdW5kIGluIGFuIGF0
+dGFjaG1lbnQgdG8gdGhlIEFVSCBlbWFpbF0KLS0tCiAuLi4vcHl0aG9uL3tweXRob24zLXBkbV8y
+LjI5LjguYmIgPT4gcHl0aG9uMy1wZG1fMi4zMC4xLmJifSAgICAgfCAyICstCiAxIGZpbGUgY2hh
+bmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMt
+ZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLXBkbV8yLjI5LjguYmIgPT4gcHl0aG9uMy1wZG1fMi4z
+MC4xLmJifSAoODAlKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24v
+cHl0aG9uMy1wZG1fMi4yOS44LmJiIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRo
+b24zLXBkbV8yLjMwLjEuYmIKc2ltaWxhcml0eSBpbmRleCA4MCUKcmVuYW1lIGZyb20gbWV0YS9y
+ZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXBkbV8yLjI5LjguYmIKcmVuYW1lIHRvIG1l
+dGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1wZG1fMi4zMC4xLmJiCmluZGV4IDRl
+MzFkYzIwNDAuLmVmYjI0ODdlMmEgMTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9w
+eXRob24vcHl0aG9uMy1wZG1fMi4yOS44LmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9w
+eXRob24vcHl0aG9uMy1wZG1fMi4zMC4xLmJiCkBAIC00LDcgKzQsNyBAQCBMSUNFTlNFID0gIk1J
+VCIKIFNFQ1RJT04gPSAiZGV2ZWwvcHl0aG9uIgogTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8v
+TElDRU5TRTttZDU9MmViMzFhMmNjMWE3NThjMzRiNDk5ZjI4N2RkMDRlZjIiCiAKLVNSQ19VUklb
+c2hhMjU2c3VtXSA9ICJiZTIyOTk4OThhNGUzZWVjYTg4ZmNjN2ViNWRmYTZlNmJjODgyZTYxOTkz
+NmNhZDgyMDU3MTBjMjNhYzQ1MzA1IgorU1JDX1VSSVtzaGEyNTZzdW1dID0gIjRkZGU0NmVhN2Qw
+MTFmYzAzODQ5N2UzY2RlYzFkN2QwYjUyYWFmZDE1MDEwNzYyMWE3YmQ4ODZmNzgyZmZiOTkiCiAK
+IGluaGVyaXQgcHlwaSBweXRob25fcGRtCiAKLS0gCjIuNDcuMQoK
 
---===============7812859733073517734==--
+--===============2795602389387481508==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/python3-pdm/python3-pdm: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info -> /usr/lib/python3.15/site-packages/pdm-2.30.1.dist-info, directory renamed /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info/licenses -> /usr/lib/python3.15/site-packages/pdm-2.30.1.dist-info/licenses
+Changes to packages/x86-64-v3-poky-linux/python3-pdm (sysroot):
+  /usr/lib/python3.15/site-packages/pdm-2.29.8.dist-info moved to /usr/lib/python3.15/site-packages/pdm-2.30.1.dist-info
+
+--===============2795602389387481508==--
