@@ -1,181 +1,112 @@
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8945.1798559616459303515
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8887.1798559924113913101
  for <openembedded-core@lists.openembedded.org>;
- Tue, 29 Dec 2026 07:53:36 -0800
+ Tue, 29 Dec 2026 07:58:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=DckHnJY/;
- spf=pass (domain: gmail.com, ip: 209.85.222.170, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94b0803169eso646887285a.3
-        for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 07:53:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798559615; cv=none;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=a2zd3qm7;
+ spf=pass (domain: gmail.com, ip: 209.85.219.47, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-92679414c12so23921196d6.1
+        for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 07:58:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798559923; cv=none;
         d=google.com; s=arc-20260327;
-        b=QQLUOY3f/feXlHHjEMts+qrZJpNk1+vBVAji/gLJP8g0D7NaFa5rYlbmdcX4cOKOtP
-         r4s0jl9Q5kGg4sWEZz+PkZ42kuaYCERN5rmID9TGvPpk0dyrOV9/sOZL66Gyr2Xjs0PP
-         5eshBkwvHG7G/I9n5ubVJYArhKuya3uEtDdQ1E3cNsXlakkk0FbmQIFZ/4GI2NApOBma
-         1WzlYYrrfQlrKPORZMN5qY11iszjnQxxYbkJZl5uhSFXeIiT5CuNSroA/E87LDcA1BSo
-         izjM4KSDqZcuPUYzOY/UFvkeZNei3FomLKKh44yUxK1m0u+l1YyqvwvoPudokrVQbmgx
-         Fzag==
+        b=amM649+Zf2sxdgZlGycj2VN7xSNoVvnwoYlZiRYjSIIhuSyqBlmYXzPmWtUUkUnAvz
+         8e0TlqbTQgGowPtNCHmfpgcDBUWwzD/mFwxef/5cfxKtnd5s5oybGvMPWDHfPGF+/uST
+         KD5wFYnhmZCb0YEwhaW1YAwUJMrbZ/hoZTsM6qrc1Fbc5bgbPLULfMtWwB2N7sVb4BAZ
+         ZZLTIb+45g25FVykXOIBam+sJWYavuJxE25V5LPZ3mocWYL2IQVemnJ1E2J193MQ66N5
+         ZL/saobNnQDqwBiVcf6kX4hjWID4uXNSZiOMjrl+bCGl//jNKLIEv+uY+6KkuTBbCXqJ
+         b0XQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=8JMSaeAKdotm9yIgNYSt8VufbGvHIhmUSLwFM2EKw0E=;
-        fh=hyIDElT2qIkMbfAvfNt8SpexhWXoBfQ5TThEme1mcf0=;
-        b=PCU14MERu/u5sXbgJ6i3gTQh7X97qEqEVQjsuLN6nUvV6kUkQyJDXrZgc1yRbAMaR2
-         qzeYOtH41I4AWRBhy1RpPujW5relOCW/6Mhns4IpFSrNFV7vzR2RCMblWugCLYOrXbw0
-         M/vgDoH2cNIjN3gmegwB8bmYCWCfwfYG5nsapQOGcRiBIO1g+nfrNqoYaVLdd6jD5J+L
-         b9bDH35vm3OTBVjdhslLOVj9vKkN16/Egx1F/Fv8jEEAPXrGmltuwJszw7Wm0+QSXKI7
-         GlypU+2629jW4qzy8N7V+VRNcE0yx7jk9+Z8vyx5keIqQc4YsTAXtVYm/W3afE2oYfl9
-         m9ww==;
+        bh=2j5g2PTJgN379bj2tt3nOpOfXLFy5z6atR9UsQMZFR0=;
+        fh=XeXj5+/v3m4UkpeupGQ/I42px88bMg1n2vDFjI1PYlg=;
+        b=LQUkm3AoN7+/CE/C+3vII07SPZ86zI2g7x11Jie9hvm1r/Ey3m1BuZT9nrZdY08rzG
+         vsCsblesms4LNBR+K9wJYZE0LuTASyJ1fwAEKpNm5b9L8A3MHsW8iknt5ma2Og8OYeGY
+         wThXX/tPpQz9tNc9d68o/SuaW7iQ+GOCni9O1EBL9Eju2gJmJpe6klyR4QAZ4Dy/zqAG
+         UkTDNWI4YTUrR3LJSOagIoyIt86HlEb14j5Zyh3abN+bMI3PsHcUWvkgO21/c7K/IxC4
+         nuwLA3VF3ZcOu6lkK4XHVbcCpVAdveDE3OtDbgzk59RTxZuI6ok9uqs5XZdIitSV1lni
+         2JDg==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798559615; x=1799164415; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798559923; x=1799164723; darn=lists.openembedded.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8JMSaeAKdotm9yIgNYSt8VufbGvHIhmUSLwFM2EKw0E=;
-        b=DckHnJY/gbta+zTq1/cZssM/naky2k6Vyz+/84qM/02HWHia03WO4jQqd8GI4MIQE8
-         1GEP773nKIdXrUWIZQ+eHnanxCWwychhISikdUXgz+a6/Au8IZ4c8zkugzAD1r2bUthH
-         uXet8qVGfDasv2x8WzgmBlp2QTbOVl/ou47XCGOpaRW4EItBptCHKtQjuDmWxtyTYaR9
-         8zqF6gr6S53zVBEl229r5BUZx5pYHY7nqQm7y7SHme4iz+d4C4JdKSEH6xq2D2b0EGMe
-         KyfYUwIBsN7syVXsFCtfR3MBZa25rWiRBRDOyWZ2lbUT0ATNWrJaTouidmNmsf7pwR1U
-         uQdA==
+        bh=2j5g2PTJgN379bj2tt3nOpOfXLFy5z6atR9UsQMZFR0=;
+        b=a2zd3qm7zHm8bG0hUgwj7AoGx8H95pEvC8i8a2cfI99WSGzy/e24KCS/UFPXu558gH
+         NqxoxQp0W1Vv0dBS2Y+PxxQ4+0kDey/qlHmGFDxxj/r5i0Jxg2ek+7wL/oPcTrRYXq0v
+         oOUfqVrZVoLYk72ykGR/8nIlMr3jIS2rPnTowCm5Wwsrgm4g9hGJ3R5e2ZbNkBb+62MV
+         q4gkqBxf9eCcVYvCilaceZCxb52661bZqd9tZ1wT9lPkzPkzEQC3TcbtN0Xyqt20dp+D
+         yiwT6Dd9FJ0YcQEBfofF6NC0HFK+j6kMlyOjVA93Tm/7FtBBTHYxwrATvVWmlm+iHsgI
+         JCBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559615; x=1799164415;
+        d=1e100.net; s=20260707; t=1798559923; x=1799164723;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=8JMSaeAKdotm9yIgNYSt8VufbGvHIhmUSLwFM2EKw0E=;
-        b=IguexxNHZ4bEigfrXwJEW7SmtXH1VO6wziODV0cqknuLYRBLjzAs894TdCqb1w4Gc9
-         BcEOfGvpaJTI/VumnQMfqut8IpQUhQ4YUqbBEGMrhXT1cg1PTC6xKRHQHqptb2dTYnw3
-         IXuuGJMsnNe0JyT8eNyRifoQryC+PaJEH6+ua90+B47Fcp17APf3Vus0WgicY+TAZnsG
-         13COXAPvwxfRkiHZAPwhNBzcd3ZD2pV/AfIRaFWW7dkqIEseaASIJW/HJFvDxjYwb1L0
-         C2XP7CWdEaUAdZjyvNyEktjJbdmE380Naw3C8zCROcCuJobiNc+XrXgI3xxIXglQr5Sk
-         ThBg==
-X-Gm-Message-State: AB4q+uEqKs2YtUwKtxZybVTUAiMWokrJNzKOniwLz5n4g9oM4t5LiHQZ
-	2lJOjqoBQGx0iLzq+XVNHKlTT+RVI1SW/QHNkoZRD5sRCyfHKfvCkvJjPN7WJi7Z3BBgVO5aijC
-	dFmt2uv7J1qopgj6rAm1yxEej2OdhvXU=
-X-Gm-Gg: AZFdTZef8jN50s3yAopDZPoFkNf4m2TTkCR26ju4FTCfhAyFPmgJiTZ7u4A3S4ThnNz
-	yECTTj1thjSUoO1Q913BfR91Zl6/+KVbIaI6dbnB8Q3Y3+i8i8JqbfyC6VH07glF3y9JP/J0p6H
-	c9miAbyx/Em8DKGDT/Sh7UofYePsaVPvjmQsp8KTPgXXQJn/CAqM7Amn6Q62VYYfQZKjHryZWQR
-	XIbaU9Gasbp5JzIjs+Sb8Kq3JZBOxYlmh3tpOLKwQ6Q8CmzFJlX9jjYMCseczSVEGDki6qKHjZ7
-	q1GFgbThePJ70ArUeVYcy8W72nocSSQFENNx/Bx0ZITXr5q04hAq5pgeWTuPFo6f8DhxYeEt3JC
-	Qab+33kfP3bQWJxN+BC71xU5jlcDfQ95FMHL5Z1W9tZVfmEV7cgkxmsBVrnQcaDIFeU6pP5lgmL
-	r1Bc8a13wYlN1G87JqSSTqjW3hHyI5Qv+ZABsCKXXulKlB0fUq6sDm
-X-Received: by 2002:a05:6214:2502:b0:926:606a:7e1b with SMTP id
- 6a1803df08f44-926606a7f9cmr266769036d6.19.1798559615140; Tue, 29 Dec 2026
- 07:53:35 -0800 (PST)
+        bh=2j5g2PTJgN379bj2tt3nOpOfXLFy5z6atR9UsQMZFR0=;
+        b=LEXheFTw00CLr4K42oN4K9eYWtpBgJG2Hd8sDyf+vqI/dJ/dKsSoLfOVE4Fe7WOhGA
+         vUmnoFScIG6Y96hazhMHPdQB/NkUPlODMneg4fJ/MyoIf1FeSXMf1SFQYtXKpkiGP9Og
+         PGVbMedkZJAKlGnojn6hWxGR2YPykdjewAHwO10Qjingb4q1il8UU6n8X/JpbXIv05NI
+         sDk33DEU13L7JG/1Yy9psGN0Z8XQpRarPAFvvVaOofTLS2kXPNSHcTziOoZdP+I1byv9
+         bXvlQaTyhlY2ZkkIYK28+08YwtNDVu/2gfuxY+QVkLVyOvhxvc64Y/3yo9C8+cbhQEPf
+         7fTQ==
+X-Gm-Message-State: AB4q+uELipr8wn97o9oZjc+SYXGxcRLtHWHlPqLb1sJbsu8PZ4xcCoI5
+	I1emxtXEtnv4nhjDgsTJ0nmFDg1abqDj5X3pMHQXaM1WpHzphsuxz2FlVrUA/yXKM3ir6HIOgOH
+	C07pvhrpIGW0S2BolxVqJiRRvQhC/Fos=
+X-Gm-Gg: AZFdTZe2AMs3S+8KhJEjHfCI9k8LnfrDc9xs1Gs21W4ZaLd4MBYow9z4HQc8y2fkJs/
+	ul0eZZ0PZLFWyJlk2ArPHECKup7loPfH4IeO4a16xj590mav+TSa3eA6O0CVPEkyXDQRgydgKDH
+	An/i78H3GfCII8dvS3wPBDl1vY08Pz79ZKQwMFWkqlVWSZVilxmkd8djQlZEyULUbWM8EDRZhxz
+	NRfKTqDBwsNwGiS9h6ZsPGYWTbEcyxjMRsj1WdzMNOkIRY+boTnwHZOOAfAAe8mbTzcO1a20aOi
+	26AAr/b2RtzebXcipvQ+g5A++zz0bqF9aw6kWsVvQLo/5s+AkII2byDGVPgnoZjKOZvrWau035q
+	P0I72YgHFG5K8KN0opqkuamGvlpiff+s7L38fD1Ck+Czmlz4zCEJc/MD1ljoTxWaVH8PbMIZgh4
+	hKghkQf5uLyaLaL5Pz1jaAEmmDb3vzv75kjvMeapwTK2zHU5GzgAna
+X-Received: by 2002:a05:6214:43c2:b0:924:8ff4:9218 with SMTP id
+ 6a1803df08f44-9249fcbfbebmr425844336d6.35.1798559923149; Tue, 29 Dec 2026
+ 07:58:43 -0800 (PST)
 MIME-Version: 1.0
-References: <20261228102700.758394-1-yamane07ynct@gmail.com> <20261228102700.758394-8-yamane07ynct@gmail.com>
-In-Reply-To: <20261228102700.758394-8-yamane07ynct@gmail.com>
+References: <20261217201203.7-1-bbnpreetsingh@gmail.com> <20261229014057.7-1-bbnpreetsingh@gmail.com>
+In-Reply-To: <20261229014057.7-1-bbnpreetsingh@gmail.com>
 From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Tue, 29 Dec 2026 16:53:23 +0100
-X-Gm-Features: Aa3M54o_vY5fQbau-5jdrh0H6wJ0z2sJY1cccoxNb7o4gfPKZH-Z0zEoWr7IHHM
-Message-ID: <CANNYZj9yLjw1U7QCJ9mo5U9KtCdHGC5B7o8snRG2jqKNeXn8Vw@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH 7/8] gettext: do not detect libacl, libattr,
- json-c and libcurl
-To: yamane07ynct@gmail.com
+Date: Tue, 29 Dec 2026 16:58:30 +0100
+X-Gm-Features: Aa3M54rZvrV2wOwVY_2BdlLJ7fQ8aG95Em0Gw2K1wLju0ajkts_OeJCqUh7rU-E
+Message-ID: <CANNYZj-BcncPCP90Nr2JFGR0WwPqscakKoKgw_030AUmm1pTSA@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH] lib/oe/package: allow wildcards in INHIBIT_PACKAGE_STRIP_FILES
+To: bbnpreetsingh@gmail.com
 Cc: openembedded-core@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="000000000000f7c6a60663c7ca39"
+Content-Type: multipart/alternative; boundary="00000000000053a03e0663c7dd10"
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 15:53:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253799
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 15:58:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253800
 
---000000000000f7c6a60663c7ca39
+--00000000000053a03e0663c7dd10
 Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 28 Dec 2026 at 11:27, Daisuke Yamane via openembedded-core
-<yamane07ynct=gmail.com@lists.openembedded.org> wrote:
-
-> +Subject: [PATCH] gettext-tools: add --disable-spit-in-c
-> +
-> +libjson-c and libcurl are used whenever they are found, with no option to
-> +turn them off. Add one, so that the build does not depend on the host.
-> +
-> +Upstream-Status: Inappropriate [oe specific]
-> +
-> +AI-Generated: Uses Claude Code (Claude Opus 5.6)
-> +Signed-off-by: Daisuke Yamane <yamane07ynct@gmail.com>
-> +---
-> + gettext-tools/configure.ac | 7 ++++++-
-> + 1 file changed, 6 insertions(+), 1 deletion(-)
-> +
-> +diff --git a/gettext-tools/configure.ac b/gettext-tools/configure.ac
-> +index f30f3a6..125fe78 100644
-> +--- a/gettext-tools/configure.ac
-> ++++ b/gettext-tools/configure.ac
-> +@@ -563,7 +563,12 @@ fi
-> + AC_MSG_RESULT([$gt_libcurl_found])
-> +
-> + dnl Check in which form to install the 'spit' program.
-> +-AM_CONDITIONAL([BUILD_SPIT_IN_C], [test -n "$LIBJSON_C" && test -n
-> "$LIBCURL"])
-> ++AC_ARG_ENABLE([spit-in-c],
-> ++  [  --disable-spit-in-c     do not build the C version of 'spit', which
-> needs
-> ++                          libjson-c and libcurl],
-> ++  [], [enable_spit_in_c=yes])
-> ++AM_CONDITIONAL([BUILD_SPIT_IN_C],
-> ++  [test "$enable_spit_in_c" != no && test -n "$LIBJSON_C" && test -n
-> "$LIBCURL"])
-
-
-This change to gettext is not oe-specific, and can be submitted upstream.
-Can you do it please?
+Please be mindful of the European holiday season, everyone is mostly away
+from the keyboard for a couple weeks. Things will get moving again next
+week.
 
 Alex
+On Tue, 29 Dec 2026 at 02:41, Baban via openembedded-core <bbnpreetsingh=
+gmail.com@lists.openembedded.org> wrote:
 
---000000000000f7c6a60663c7ca39
+> Gentle ping on this patch. It still applies cleanly to current master.
+
+--00000000000053a03e0663c7dd10
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
-=3D"ltr" class=3D"gmail_attr">On Mon, 28 Dec 2026 at 11:27, Daisuke Yamane =
-via openembedded-core &lt;yamane07ynct=3D<a href=3D"mailto:gmail.com@lists.=
-openembedded.org">gmail.com@lists.openembedded.org</a>&gt; wrote:<br></div>=
-<blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-=
-left:1px solid rgb(204,204,204);padding-left:1ex">+Subject: [PATCH] gettext=
--tools: add --disable-spit-in-c<br>
-+<br>
-+libjson-c and libcurl are used whenever they are found, with no option to<=
-br>
-+turn them off. Add one, so that the build does not depend on the host.<br>
-+<br>
-+Upstream-Status: Inappropriate [oe specific]<br>
-+<br>
-+AI-Generated: Uses Claude Code (Claude Opus 5.6)<br>
-+Signed-off-by: Daisuke Yamane &lt;<a href=3D"mailto:yamane07ynct@gmail.com=
-" target=3D"_blank">yamane07ynct@gmail.com</a>&gt;<br>
-+---<br>
-+ gettext-tools/<a href=3D"http://configure.ac" rel=3D"noreferrer" target=
-=3D"_blank">configure.ac</a> | 7 ++++++-<br>
-+ 1 file changed, 6 insertions(+), 1 deletion(-)<br>
-+<br>
-+diff --git a/gettext-tools/<a href=3D"http://configure.ac" rel=3D"noreferr=
-er" target=3D"_blank">configure.ac</a> b/gettext-tools/<a href=3D"http://co=
-nfigure.ac" rel=3D"noreferrer" target=3D"_blank">configure.ac</a><br>
-+index f30f3a6..125fe78 100644<br>
-+--- a/gettext-tools/<a href=3D"http://configure.ac" rel=3D"noreferrer" tar=
-get=3D"_blank">configure.ac</a><br>
-++++ b/gettext-tools/<a href=3D"http://configure.ac" rel=3D"noreferrer" tar=
-get=3D"_blank">configure.ac</a><br>
-+@@ -563,7 +563,12 @@ fi<br>
-+ AC_MSG_RESULT([$gt_libcurl_found])<br>
-+ <br>
-+ dnl Check in which form to install the &#39;spit&#39; program.<br>
-+-AM_CONDITIONAL([BUILD_SPIT_IN_C], [test -n &quot;$LIBJSON_C&quot; &amp;&a=
-mp; test -n &quot;$LIBCURL&quot;])<br>
-++AC_ARG_ENABLE([spit-in-c],<br>
-++=C2=A0 [=C2=A0 --disable-spit-in-c=C2=A0 =C2=A0 =C2=A0do not build the C =
-version of &#39;spit&#39;, which needs<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 libjson-c and libcurl],<br>
-++=C2=A0 [], [enable_spit_in_c=3Dyes])<br>
-++AM_CONDITIONAL([BUILD_SPIT_IN_C],<br>
-++=C2=A0 [test &quot;$enable_spit_in_c&quot; !=3D no &amp;&amp; test -n &qu=
-ot;$LIBJSON_C&quot; &amp;&amp; test -n &quot;$LIBCURL&quot;])</blockquote><=
-div><br></div><div>This change to gettext is not oe-specific, and can be su=
-bmitted upstream. Can you do it please?</div><div><br></div><div>Alex=C2=A0=
-</div></div></div>
+<div dir=3D"ltr"><div>Please be mindful of the European holiday season, eve=
+ryone is mostly away from the keyboard for a couple weeks. Things will get =
+moving again next week.</div><div><br></div><div>Alex</div></div><div dir=
+=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">O=
+n Tue, 29 Dec 2026 at 02:41, Baban via openembedded-core &lt;bbnpreetsingh=
+=3D<a href=3D"mailto:gmail.com@lists.openembedded.org" target=3D"_blank">gm=
+ail.com@lists.openembedded.org</a>&gt; wrote:<br></div><blockquote class=3D=
+"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(2=
+04,204,204);padding-left:1ex">
+Gentle ping on this patch. It still applies cleanly to current master.</blo=
+ckquote><div><br></div><div>=C2=A0</div></div></div>
 
---000000000000f7c6a60663c7ca39--
+--00000000000053a03e0663c7dd10--
