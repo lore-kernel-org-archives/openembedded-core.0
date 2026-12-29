@@ -1,93 +1,103 @@
-Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2103.1798527710898511405
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2150.1798528091442495338
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 23:01:51 -0800
+ Mon, 28 Dec 2026 23:08:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=r8bbECsm;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=fP8+HCHn;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a2c09af3e1-16fb3b7f-e52a-43ad-bbe6-0900508c4b54-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798527710; i=@automation.yoctoproject.org;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=vl5ix2iEaLyC5NMt6lczWKkA/042cXbtt3sSTZDI9mY=;
-	b=r8bbECsm9qDIi0y86WBbjo1wcIHcqnMbowvFr3XA/372yvrINRroVFt/XCP6gVrC
-	TNKuJm0IKfgTN9g40sMNYTZnYgGsDnupt0mR62D5Wq9q5xDVnObWZyKMwvySNacvmSj
-	B0EfDH+ZBv4hlhbTJFW5R5qb2wcuDfcX7sKOMsBo=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798527710;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=vl5ix2iEaLyC5NMt6lczWKkA/042cXbtt3sSTZDI9mY=;
-	b=fP8+HCHn1sRRcENXZLWZsnQU+sGpVK9iCozYEe1w1zmUHsfqzCo/y9n2r+5c5LU8
-	Uq6Vj9tRr4dTiwKyQPqku6DTyWHds7hNyHOYW0QkxpIScuUqEEAHi7JUnnwHr5NO4Rq
-	S0hmmPgdG/dDaXkQSOuHsOJf5sZ4b6k0fEIMpLoI=
-From: patchtest@automation.yoctoproject.org
-To: Bala Sai Kosuri <bkosuri@qti.qualcomm.com>
-CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [PATCH v2 2/3] packagegroups: add gobject-introspection to the
- standard SDK
-In-Reply-To: <20261229061744.2507846-3-bkosuri@qti.qualcomm.com>
-References: <20261229061744.2507846-3-bkosuri@qti.qualcomm.com>
-MIME-Version: 1.0" +         "
-Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a2c09af3e1-16fb3b7f-e52a-43ad-bbe6-0900508c4b54-000000@us-west-2.amazonses.com>
-Date: Tue, 29 Dec 2026 07:01:50 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.29-54.240.27.31
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=Fwbw9d8q;
+ spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: mathieu.dubois-briand@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 422FD4E41ADC;
+	Tue, 29 Dec 2026 07:08:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 01B2C60772;
+	Tue, 29 Dec 2026 07:08:09 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 08E8C1155006C;
+	Tue, 29 Dec 2026 08:08:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798528088; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=a4cPj8RDS5xzqqgekOC7ise67FYTh6PcU4f59f3kzEE=;
+	b=Fwbw9d8q9fjNFAdyuhi85NUWevLuaEAtOmvagfcvezbqfyXG38H2ZUsy93CxxrILSKE6rS
+	a2700zj+w4oyO4GOFt5ffJh9ALdMH+5ykK+KEKGtKYUG3c64kjfpp4JkBMHUfioPZrUxeR
+	UDM+Q8QxmR74jSGCP2JEnvic6LDXWeqZwj4ST97YxhtxnS6eqQ3foIB65mn59dcTsZbjwM
+	9DWCQYUhfhL2TRvwzQVWGG8f5LUGYCD+u25LFqHSvn2tf6Yop7ujQG+BJNXWY6YfrE/D3c
+	dmGV9oSJvu6/9KFGx6ps0GIcdA8OLiZoWn4Efj8L0l1ehGdV5oDCgs2XUUsnOA==
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 08:08:04 +0100
+Message-Id: <DNX0ZVVVBPA6.3FJVO7O2M2CZ3@bootlin.com>
+Subject: Re: [OE-core] [PATCH v2 2/2] oeqa/selftest: fetch: test npm://
+ fetch without nodejs-native
+Cc: "Alexander Kanavin" <alex.kanavin@gmail.com>, "Richard Purdie"
+ <richard.purdie@linuxfoundation.org>, "Thomas Perrot"
+ <thomas.perrot@bootlin.com>, "Stefan Herbrechtsmeier"
+ <stefan.herbrechtsmeier@weidmueller.com>, "Peter Marko"
+ <peter.marko@siemens.com>, <stefano.tondo.ext@siemens.com>
+From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+To: <stondo@gmail.com>, <openembedded-core@lists.openembedded.org>
+X-Mailer: aerc 0.21.0-0-g5549850facc2
+References: <20261223132946.1179778-1-stondo@gmail.com>
+ <20261223135701.1282937-1-stondo@gmail.com>
+ <20261223135701.1282937-3-stondo@gmail.com>
+In-Reply-To: <20261223135701.1282937-3-stondo@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 07:02:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253783
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 07:08:13 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253784
 
---NextPart
-Content-Type: text/plain
+On Wed Dec 23, 2026 at 2:57 PM CET, Stefano Tondo via openembedded-core wro=
+te:
+> From: Stefano Tondo <stefano.tondo.ext@siemens.com>
+>
+> Verify that npm:// SRC_URI entries do not add nodejs-native to
+> do_fetch[depends] and that fetching and unpacking an npm:// recipe works
+> in plain OE-Core without meta-oe.
+>
+> test_recipetool_create_npm and test_devtool_add_npm keep their meta-oe
+> guard because scripts/lib/recipetool/create_npm.py still calls
+> _ensure_npm() to run 'npm install' and 'npm shrinkwrap'.
+>
+> Signed-off-by: Stefano Tondo <stefano.tondo.ext@siemens.com>
+> ---
 
-Thank you for your submission. Patchtest identified one
-or more issues with the patch. Please see the log below for
-more information:
+Hi Stefano,
 
----
-Testing patch /home/patchtest/share/mboxes/v2-2-3-packagegroups-add-gobject-introspection-to-the-standard-SDK.patch
+Thanks for your patch.
 
-FAIL: test max line length: Patch line too long (current length 255, maximum is 200) (test_metadata.TestMetadata.test_max_line_length)
+It looks like some selftest is failing on the autobuilder:
 
-PASS: pretest src uri left files (test_metadata.TestMetadata.pretest_src_uri_left_files)
-PASS: test CVE check ignore (test_metadata.TestMetadata.test_cve_check_ignore)
-PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
-PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
-PASS: test author valid (test_mbox.TestMbox.test_author_valid)
-PASS: test commit message presence (test_mbox.TestMbox.test_commit_message_presence)
-PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
-PASS: test lic files chksum modified not mentioned (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
-PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
-PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
-PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
-PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
-PASS: test src uri left files (test_metadata.TestMetadata.test_src_uri_left_files)
-PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
+2026-12-27 20:54:20,335 - oe-selftest - INFO - buildoptions.SourceMirroring=
+.test_yocto_source_mirror (subunit.RemotedTestCase)
+2026-12-27 20:54:20,338 - oe-selftest - INFO -  ... FAIL
+...
+WARNING: npm-fetch-test-1.0.0-r0 do_fetch: Failed to fetch URL npm://regist=
+ry.npmjs.org;package=3D@savoirfairelinux/node-server-example;version=3D1.0.=
+0;sha512sum=3Df2dd7d88cb9a129fbb97eb87a8b5103bab24f783420fd7587f8000a355a12=
+bf783f1263230afc588123958b73e36bb241f63eaf08119aac5aa2a870bc4de9223, attemp=
+ting MIRRORS if available
+ERROR: npm-fetch-test-1.0.0-r0 do_fetch: The URL: 'npm://registry.npmjs.org=
+;package=3D@savoirfairelinux/node-server-example;version=3D1.0.0;sha512sum=
+=3Df2dd7d88cb9a129fbb97eb87a8b5103bab24f783420fd7587f8000a355a12bf783f12632=
+30afc588123958b73e36bb241f63eaf08119aac5aa2a870bc4de9223' is not trusted an=
+d cannot be used
+ERROR: npm-fetch-test-1.0.0-r0 do_fetch: Bitbake Fetcher Error: FetchError(=
+'Unable to fetch URL from any source.', 'npm://registry.npmjs.org;package=
+=3D@savoirfairelinux/node-server-example;version=3D1.0.0;sha512sum=3Df2dd7d=
+88cb9a129fbb97eb87a8b5103bab24f783420fd7587f8000a355a12bf783f1263230afc5881=
+23958b73e36bb241f63eaf08119aac5aa2a870bc4de9223')
 
-SKIP: pretest pylint: No python related patches, skipping test (test_python_pylint.PyLint.pretest_pylint)
-SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
-SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
-SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
-SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
-SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
-SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
-SKIP: test pylint: No python related patches, skipping test (test_python_pylint.PyLint.test_pylint)
-SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
-SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/29/builds/5382/ste=
+ps/34/logs/stdio
 
----
+I'm not sure if this is because of changes on the remote or issues
+introduced by this patch. Can you have a look at this?
 
-Please address the issues identified and
-submit a new revision of the patch, or alternatively, reply to this
-email with an explanation of why the patch should be accepted. If you
-believe these results are due to an error in patchtest, please submit a
-bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
-under 'Yocto Project Subprojects'). For more information on specific
-failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
-you!
+Thanks,
+Mathieu
 
---NextPart
+--=20
+Mathieu Dubois-Briand, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-
---NextPart--
