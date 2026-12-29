@@ -1,97 +1,68 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2150.1798528091442495338
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2322.1798529185799725370
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 23:08:12 -0800
+ Mon, 28 Dec 2026 23:26:26 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=Fwbw9d8q;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: mathieu.dubois-briand@bootlin.com)
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=sL9fAhrL;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 422FD4E41ADC;
-	Tue, 29 Dec 2026 07:08:09 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E844EC12D56;
+	Tue, 29 Dec 2026 07:26:21 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 01B2C60772;
-	Tue, 29 Dec 2026 07:08:09 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 08E8C1155006C;
-	Tue, 29 Dec 2026 08:08:05 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 874B760772;
+	Tue, 29 Dec 2026 07:26:22 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C599011550051;
+	Tue, 29 Dec 2026 08:26:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798528088; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1798529181; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=a4cPj8RDS5xzqqgekOC7ise67FYTh6PcU4f59f3kzEE=;
-	b=Fwbw9d8q9fjNFAdyuhi85NUWevLuaEAtOmvagfcvezbqfyXG38H2ZUsy93CxxrILSKE6rS
-	a2700zj+w4oyO4GOFt5ffJh9ALdMH+5ykK+KEKGtKYUG3c64kjfpp4JkBMHUfioPZrUxeR
-	UDM+Q8QxmR74jSGCP2JEnvic6LDXWeqZwj4ST97YxhtxnS6eqQ3foIB65mn59dcTsZbjwM
-	9DWCQYUhfhL2TRvwzQVWGG8f5LUGYCD+u25LFqHSvn2tf6Yop7ujQG+BJNXWY6YfrE/D3c
-	dmGV9oSJvu6/9KFGx6ps0GIcdA8OLiZoWn4Efj8L0l1ehGdV5oDCgs2XUUsnOA==
+	bh=vKQskP+NS0f57XZTEPL5j/uva3G9UFzf6ZfKvegOPZI=;
+	b=sL9fAhrLMhGZ3sEIPfy/zJliRcXZ5NpbF/HkwMWLudklIio+ujBL7rPy/yr4245KTy+Wa2
+	5P67L6/2MLn8l2LDgFVeRvbBcANYnuPc/91oViCdIcpgzYdsh5vvArxOEZRVAfHe+UFSZW
+	3DyQWkRJa2AwuncXckq0qJMKq5Kvk4XFLs6IEEh6KFnfbGZ1RqNIpHvHJxLX9i2Jy7r7Kz
+	oJJmfj1Bil0qaRWcFP/qmILTcbx3myg4aIi9yfZ4U7wfcE0ypxSls46vASxCqoSmOctWXb
+	dCQAna+b/i69N4Z7EtRbP8w5S9Z54cl1z0A41mKZBQOcRWkissd9rF5ZewGqcg==
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 29 Dec 2026 08:08:04 +0100
-Message-Id: <DNX0ZVVVBPA6.3FJVO7O2M2CZ3@bootlin.com>
-Subject: Re: [OE-core] [PATCH v2 2/2] oeqa/selftest: fetch: test npm://
- fetch without nodejs-native
-Cc: "Alexander Kanavin" <alex.kanavin@gmail.com>, "Richard Purdie"
- <richard.purdie@linuxfoundation.org>, "Thomas Perrot"
- <thomas.perrot@bootlin.com>, "Stefan Herbrechtsmeier"
- <stefan.herbrechtsmeier@weidmueller.com>, "Peter Marko"
- <peter.marko@siemens.com>, <stefano.tondo.ext@siemens.com>
+Date: Tue, 29 Dec 2026 08:26:18 +0100
+Message-Id: <DNX1DUGGTOPW.3JJR67J437186@bootlin.com>
 From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
-To: <stondo@gmail.com>, <openembedded-core@lists.openembedded.org>
+To: "Babanpreet Singh" <bbnpreetsingh@gmail.com>
+Subject: Re: [PATCH] kernel.bbclass: keep the sources when
+ do_symlink_kernsrc reruns
+Cc: "Etienne Cordonnier" <ecordonnier@snap.com>,
+ <openembedded-core@lists.openembedded.org>, "Bruce Ashfield"
+ <bruce.ashfield@gmail.com>, "Richard Purdie"
+ <richard.purdie@linuxfoundation.org>, "Julien Stephan"
+ <jstephan@baylibre.com>
 X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261223132946.1179778-1-stondo@gmail.com>
- <20261223135701.1282937-1-stondo@gmail.com>
- <20261223135701.1282937-3-stondo@gmail.com>
-In-Reply-To: <20261223135701.1282937-3-stondo@gmail.com>
+References: <20261114185527.6-1-bbnpreetsingh@gmail.com>
+ <20261229013703.7-1-bbnpreetsingh@gmail.com>
+In-Reply-To: <20261229013703.7-1-bbnpreetsingh@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 07:08:13 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253784
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 07:26:33 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253785
 
-On Wed Dec 23, 2026 at 2:57 PM CET, Stefano Tondo via openembedded-core wro=
-te:
-> From: Stefano Tondo <stefano.tondo.ext@siemens.com>
+On Tue Dec 29, 2026 at 2:37 AM CET, Babanpreet Singh wrote:
+> Hi Mathieu,
 >
-> Verify that npm:// SRC_URI entries do not add nodejs-native to
-> do_fetch[depends] and that fetching and unpacking an npm:// recipe works
-> in plain OE-Core without meta-oe.
+> This was in master-next at the start of December, but it has since
+> dropped out and isn't in master either. Did it break something? It
+> still applies cleanly to master.
 >
-> test_recipetool_create_npm and test_devtool_add_npm keep their meta-oe
-> guard because scripts/lib/recipetool/create_npm.py still calls
-> _ensure_npm() to run 'npm install' and 'npm shrinkwrap'.
->
-> Signed-off-by: Stefano Tondo <stefano.tondo.ext@siemens.com>
-> ---
+> Thanks,
+> Baban
 
-Hi Stefano,
+Hi Baban,
 
-Thanks for your patch.
+This patch is still in my branch. I do not remember the whole context,
+but the review team had some doubts and will need to have a closer look
+at this patch. The issue is we lack a bit of time to do that right now.
 
-It looks like some selftest is failing on the autobuilder:
-
-2026-12-27 20:54:20,335 - oe-selftest - INFO - buildoptions.SourceMirroring=
-.test_yocto_source_mirror (subunit.RemotedTestCase)
-2026-12-27 20:54:20,338 - oe-selftest - INFO -  ... FAIL
-...
-WARNING: npm-fetch-test-1.0.0-r0 do_fetch: Failed to fetch URL npm://regist=
-ry.npmjs.org;package=3D@savoirfairelinux/node-server-example;version=3D1.0.=
-0;sha512sum=3Df2dd7d88cb9a129fbb97eb87a8b5103bab24f783420fd7587f8000a355a12=
-bf783f1263230afc588123958b73e36bb241f63eaf08119aac5aa2a870bc4de9223, attemp=
-ting MIRRORS if available
-ERROR: npm-fetch-test-1.0.0-r0 do_fetch: The URL: 'npm://registry.npmjs.org=
-;package=3D@savoirfairelinux/node-server-example;version=3D1.0.0;sha512sum=
-=3Df2dd7d88cb9a129fbb97eb87a8b5103bab24f783420fd7587f8000a355a12bf783f12632=
-30afc588123958b73e36bb241f63eaf08119aac5aa2a870bc4de9223' is not trusted an=
-d cannot be used
-ERROR: npm-fetch-test-1.0.0-r0 do_fetch: Bitbake Fetcher Error: FetchError(=
-'Unable to fetch URL from any source.', 'npm://registry.npmjs.org;package=
-=3D@savoirfairelinux/node-server-example;version=3D1.0.0;sha512sum=3Df2dd7d=
-88cb9a129fbb97eb87a8b5103bab24f783420fd7587f8000a355a12bf783f1263230afc5881=
-23958b73e36bb241f63eaf08119aac5aa2a870bc4de9223')
-
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/29/builds/5382/ste=
-ps/34/logs/stdio
-
-I'm not sure if this is because of changes on the remote or issues
-introduced by this patch. Can you have a look at this?
+https://git.openembedded.org/openembedded-core-contrib/log/?h=3Dmathieu/mas=
+ter-next&ofs=3D50
 
 Thanks,
 Mathieu
