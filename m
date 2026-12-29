@@ -1,59 +1,59 @@
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.859.1798506528554927626
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.858.1798506523420572949
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 17:08:48 -0800
+ Mon, 28 Dec 2026 17:08:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=PwaK/K54;
- spf=pass (domain: konsulko.com, ip: 209.85.215.169, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cc751eddf25so4133898a12.3
-        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 17:08:48 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=C5+axMRv;
+ spf=pass (domain: konsulko.com, ip: 209.85.215.170, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so3160086a12.1
+        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 17:08:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798506528; x=1799111328; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1798506523; x=1799111323; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=03sq9dN3R25agQFNNsQOMPYBbZfvBikG6tj6JVCnDX4=;
-        b=PwaK/K54J0j4ewEEP6vLHt+3Hqv/iMivFl46vrW3mvHnNuVMo5fJxmbLVgh67UIlsv
-         By6hWqTIh4PLT5o5Prwmp74fyu77Z06FZNgIUHTSwNIOf4i1SgYzaa1P79QqVCJ3KLLe
-         QWn3RLw2JOf3E0gBWZHE5uaPLMMvLY5rKO6SQ=
+        bh=k/qBWOkYGfK7OfKUbiZOBJYz0ojV763CTOFsv49jGgc=;
+        b=C5+axMRvSqFEpLQWIbtyqVESbmGP9iDdC3pbbyhURqpLstvEBgni3SaAwEoK2zetaR
+         ScQnN6gVY0+vjcH9aaroTrly4MgWXWfhjvxKX9svdha7E5as5egxJyTS7RxOSPC8wKzJ
+         K/+IbYKaVMRc29kWXHyYXGXQc7/9LmT8nqMhE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506528; x=1799111328;
+        d=1e100.net; s=20260707; t=1798506523; x=1799111323;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=03sq9dN3R25agQFNNsQOMPYBbZfvBikG6tj6JVCnDX4=;
-        b=zG/yt2DACnnVUaWz4e9Yo+6Qyt4l73ALSLOjs+TMRjrvcODF31bmFYLcNIvMNCCQNl
-         brnxH3u2/bfshez6WNvuCZFZQWnED0Nr7irDbRhAPKdD48kNjsTyR7OsZg6GSmajUwX1
-         fDHeFqTQSDhUqdIT0KTYjyPzo/JRM9LaBvjE3MdISCPffwpv/3MgTYY5bpm7Eu3h84XW
-         y8DvlTyL8iQLC4yiNRGJmBZ/h1hteIP9fNas5HdZWxEo6j/o10vAzGsHGtKHqO+CBemt
-         Jdmnv8m47faQLjPIYNblJ1G1aD0Zukj9jwesAHS506wawXmZDu+ZddGzV5uFqJWg/znA
-         RAvw==
-X-Gm-Message-State: AB4q+uF1pn0Mml2DQ9etWmT0dPxkRjNrQnHKwbkm0fm8Q0VI2vcWDmcj
-	Re9JbpghYMHuXGXO6N9WccRMEiB9ba66NrAA6iCUBLXHbG1w3F+Tk7vO7FI/0NGrQVQFOxOuXZ6
-	Ngof+
-X-Gm-Gg: AZFdTZe9NcCdTvhveb7M6mltCJYK0PvqMuj6NTDyZpyAayde9P68npKuNYHRAq6v2d+
-	1erUB6HLBd11hhPRG3Yn5zxKXuLGNgbxJvghP8xj4OXJft9nDXQnBxf7ApvKL8wETzqFVGrP9/D
-	SAcB6eUyUlY4HnumravcOcKwZ6A0dTETKZrd/4M8xFP3T7YAvtFv51x2+gk2QDb1pRX3t1OO+fH
-	jy4pdNV07wXr6MxnX5b9+ogATbEBZWIdCZWeNEgrFJcoOQflySx7qDvW3nvdIuzGwDWZwU7+Ta0
-	eWMSv/mt3TMhmjN6wOXtpay6XwcCR5UQUDo1jbZGCPaId55Ud5wZw/taXDawSrOWiprRKai08bW
-	4LgRdEDhSMW3/0yoQJAhxpThDAj+n5cgTAhOsGLt/HgWix8993jHWMrFNoNzbFgR6ujpuPvtd0O
-	MEi8h/Y/1r4nXkoiswbeaZ8oG4bGpw1paKsMDgCiAJrD4t1Fo7Xz8kTJE9uFy5y9fJnN6d8N6Ao
-	FG69OlJiG7Ua+R9gWiyG3qMeDbaP7gEstezxVNtytNwEeJaFbNTMEtRSfMym3Z9YAJMtTQjsnDD
-	9gOF/KyaT562BpSne2tx4JfAyD8rTACZ5pFzh5dVUs79bNEGCIgcudeP9A4xeBYdnxeG7n9MieO
-	i2W5nmy9aFz6BHxr9esfz88ZPx+wJqJPzKlrO
-X-Received: by 2002:a17:90b:56cc:b0:3bc:1b14:2abc with SMTP id 98e67ed59e1d1-3bc1b142d0bmr11264351a91.25.1798506527873;
-        Mon, 28 Dec 2026 17:08:47 -0800 (PST)
+        bh=k/qBWOkYGfK7OfKUbiZOBJYz0ojV763CTOFsv49jGgc=;
+        b=lymqjy6TrVW7PYLzoVTIkkdVMjbxA/t5iswzPMArUy1GMfwBuhOqClxaJdUj8lc4wl
+         AMM78IyjWYDfL19F/7fh5w4KMhlIOxIxGPtd+wkTTi5q/Hixb67m4b85oDbLtYr1xGaH
+         ixNMW/dYu9bNezITo6zuq3BaEdcOx91Rlxf5ISI6hQHJ/Z8y4zDckgfEz28oNh8DZtJj
+         8kn9sn+3d+gVaU6XBskcidQ2/kpDf9k+/ML8gMmWVElTEY5XngMa/1toNTdrkqFjvEzX
+         zOuMujbNnN6262XnwVQhhyd4yvYXtdLG4j2pdAHUCD/8PAkeiAoZI2kIESAZ+0lBHRC+
+         RWAg==
+X-Gm-Message-State: AB4q+uFnJbx83D5yXmbfrDzL9z9cx9N41fhocfRJ4PV+Hg7lH1JP2v4O
+	9OsgsAmAAV+fG2xcceSn31coeYFXnfHFLQLozlHBUP+lKjf9zdinV2FBtRqGDquburfSeKslGAG
+	YgjeW
+X-Gm-Gg: AZFdTZcEUtAqeE/3qopj33SlgcRrDvax96G1JtoBjSLuLTXtFqcbVIxlS8wzMsTuuFx
+	4/Wc8pH1cdC/QzGlOpscyeEoe/V+tSUhcVRP61PDF81jnFSMfyHJx+TxdLFrwUzXVqU8s7TTZTP
+	qdVAzKTdYwTb7fhn+Cr/bjkfOOoJRjUPX+1p9u6BqGDUPZnv/51dWsYEDcs8ETDdRUj+9CVl6y9
+	Eqp75npiSW/MXUbV8e29cC4b4tgqAEg0t2250JK/zC/K2I1EhOqqk8Rws8nTKgrOFUzaZGQZ0j9
+	HcNANUdeiQn6WBupjYl7XGubIdS6rH/we6sSg1J37/2sriC0sY7VLIDnP2kHxpqBb587YFqVZqs
+	zD5R3FZ0I39uDnw59dSLXYEjGj6dL4/igUV5k0qnAzJXyDUl3dEwjf7qFGP2yiwF5EQYoPqtpVM
+	IVt7B6/bsbgKYJj36SB+3nSuLBE3ioEiWZ3daHZTPpsW3gB7TuwhcY44rhgOy5Epb/oQ8pJuFD7
+	a/As51IkIxivm9uv/qBJSLZpF2SXg52oJA2s8a57PbMdP26Q0nKvUBK3pTJkJdJaRzLOvQsMdn2
+	dP+hYYCS00KJBOwn1tOMNzEZPvNL0FOadKmx+RS/ZM71X83tkZ7u2itMm7s3UB+LT2H0bZSMbW6
+	nf4dEbvtLyx1z8ecUFnF1B5rN5XZDUMLmOtanCk2J52ew0iUgKvcIbEhW
+X-Received: by 2002:a05:6a20:958f:b0:3fb:1640:c501 with SMTP id adf61e73a8af0-430dd41b5ffmr19827868637.42.1798506522555;
+        Mon, 28 Dec 2026 17:08:42 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from localhost ([2606:c800:6024:2000:8aa:ec1c:f08:6f97])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm25224408a91.0.2026.12.28.17.08.47
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0993963sm806644a12.3.2026.12.28.17.08.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:08:47 -0800 (PST)
+        Mon, 28 Dec 2026 17:08:42 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH 7/7] python3: fix CVE-2026-19552
-Date: Mon, 28 Dec 2026 17:08:15 -0800
-Message-ID: <20261229010820.1002351-7-tim.orling@konsulko.com>
+Subject: [PATCH 5/7] sqlite3: fix five FTS5 CVEs
+Date: Mon, 28 Dec 2026 17:08:13 -0800
+Message-ID: <20261229010820.1002351-5-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229010820.1002351-1-tim.orling@konsulko.com>
 References: <20261229010820.1002351-1-tim.orling@konsulko.com>
@@ -61,151 +61,319 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 01:08:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253773
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253771
 Content-Type: text/plain; charset="utf-8"
 
-ssl.get_server_certificate() did not check the certificate hostname when
-ca_certs was given. Backport the fix from the 3.15 branch, it will be in
-3.15.4.
+Backport the upstream fixes for CVE-2026-152923, CVE-2026-154739,
+CVE-2026-154740, CVE-2026-154741 and CVE-2026-154742, as 3.55.0 is still
+the latest release. FTS5 is enabled in the default PACKAGECONFIG.
 
-Tested on qemuarm64 with the get_server_certificate tests in test_ssl,
-including the new hostname test. Build tested on qemux86-64.
+The upstream commits change ext/fts5, so the patches apply the same
+changes to the sqlite3.c amalgamation. One commit fixes both
+CVE-2026-154740 and CVE-2026-154742.
+
+Tested on qemuarm64 with tests based on the upstream ones for all five
+CVEs, which fail without the patches. Build tested on qemux86-64.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.6)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- .../python/python3/CVE-2026-19552.patch       | 109 ++++++++++++++++++
- .../recipes-devtools/python/python3_3.15.3.bb |   1 +
- 2 files changed, 110 insertions(+)
- create mode 100644 meta/recipes-devtools/python/python3/CVE-2026-19552.patch
+ .../sqlite/sqlite3/CVE-2026-152923.patch      | 30 +++++++
+ .../sqlite/sqlite3/CVE-2026-154739.patch      | 88 +++++++++++++++++++
+ .../CVE-2026-154740_CVE-2026-154742.patch     | 55 ++++++++++++
+ .../sqlite/sqlite3/CVE-2026-154741.patch      | 73 +++++++++++++++
+ meta/recipes-support/sqlite/sqlite3_3.55.0.bb |  4 +
+ 5 files changed, 250 insertions(+)
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-152923.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-154739.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-154740_CVE-2026-154742.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-154741.patch
 
-diff --git a/meta/recipes-devtools/python/python3/CVE-2026-19552.patch b/meta/recipes-devtools/python/python3/CVE-2026-19552.patch
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-152923.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-152923.patch
 new file mode 100644
-index 0000000000..a1925495f9
+index 0000000000..e14933f568
 --- /dev/null
-+++ b/meta/recipes-devtools/python/python3/CVE-2026-19552.patch
-@@ -0,0 +1,109 @@
-+From 5ae6ca4a8d4e44c6b82c95d559e80c3b52f939b6 Mon Sep 17 00:00:00 2001
-+From: "Miss Islington (bot)"
-+ <31488909+miss-islington@users.noreply.github.com>
-+Date: Thu, 17 Dec 2026 02:19:20 -0800
-+Subject: [PATCH] [3.15] gh-161503: Check hostname in
-+ `ssl.get_server_certificate` with custom `ca_certs` (GH-161507) (#161574)
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-152923.patch
+@@ -0,0 +1,30 @@
++From 3504ed01978e059f6cdc1610d91e6ce77b59cd2b Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Tue, 15 Dec 2026 16:02:52 +0000
++Subject: [PATCH] Prevent an fts5 cursor that is already at EOF from being
++ passed to an auxiliary function. Report [bugs:/info/2026-12-15T01:45:17Z |
++ 2026-12-15T01:45:17Z].
 +
-+gh-161503: Check hostname in `ssl.get_server_certificate` with custom `ca_certs` (GH-161507)
-+(cherry picked from commit 8dde46eaa6baf5f027a7234845b20d50b509624e)
++FossilOrigin-Name: c4b3ee0d699a02c2e4018d2880bb57eafb68418aa2ca33a1873bebc2e02bc7f5
 +
-+Co-authored-by: Brett Smith <brett.smith@python.org>
-+
-+CVE: CVE-2026-19552
-+Upstream-Status: Backport [https://github.com/python/cpython/commit/5ae6ca4a8d4e44c6b82c95d559e80c3b52f939b6]
++CVE: CVE-2026-152923
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/3504ed01978e059f6cdc1610d91e6ce77b59cd2b]
 +Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+---
-+ Doc/library/ssl.rst                                       | 8 +++++++-
-+ Lib/ssl.py                                                | 4 +++-
-+ Lib/test/test_ssl.py                                      | 8 ++++++--
-+ .../2026-11-06-16-22-47.gh-issue-161503.FkIl87.rst        | 4 ++++
-+ 4 files changed, 20 insertions(+), 4 deletions(-)
-+ create mode 100644 Misc/NEWS.d/next/Security/2026-11-06-16-22-47.gh-issue-161503.FkIl87.rst
 +
-+diff --git a/Doc/library/ssl.rst b/Doc/library/ssl.rst
-+index c4197a85baf8ab2..91f8240401349ea 100644
-+--- a/Doc/library/ssl.rst
-++++ b/Doc/library/ssl.rst
-+@@ -411,7 +411,8 @@ Certificate handling
-+    same format as used for the *cafile* parameter in
-+    :meth:`SSLContext.load_verify_locations`.  The call will attempt to validate the
-+    server certificate against that set of root certificates, and will fail
-+-   if the validation attempt fails.  A timeout can be specified with the
-++   if the validation attempt fails or the certificate hostname does not match
-++   the server hostname.  A timeout can be specified with the
-+    ``timeout`` parameter.
++Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
++---
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -270187,7 +270187,11 @@
++   iCsrId = sqlite3_value_int64(argv[0]);
 + 
-+    .. versionchanged:: 3.3
-+@@ -424,6 +425,11 @@ Certificate handling
-+    .. versionchanged:: 3.10
-+       The *timeout* parameter was added.
++   pCsr = fts5CursorFromCsrid(pAux->pGlobal, iCsrId);
++-  if( pCsr==0 || (pCsr->ePlan==0 || pCsr->ePlan==FTS5_PLAN_SPECIAL) ){
+++  if( pCsr==0 
+++   || pCsr->ePlan==0 
+++   || pCsr->ePlan==FTS5_PLAN_SPECIAL 
+++   || CsrFlagTest(pCsr, FTS5CSR_EOF)
+++  ){
++     fts5ResultError(context, "no such cursor: %lld", iCsrId);
++   }else{
++     sqlite3_vtab *pTab = pCsr->base.pVtab;
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-154739.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154739.patch
+new file mode 100644
+index 0000000000..a98431c06f
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154739.patch
+@@ -0,0 +1,88 @@
++From 2f98790dd224128726c92a5771334d50fbab5f3a Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Wed, 16 Dec 2026 18:52:40 +0000
++Subject: [PATCH] Address another heap buffer overflow in fts5. Report
++ [bugs:/info/2026-12-16T02:05:18Z | 2026-12-16T02:05:18Z].
++
++FossilOrigin-Name: bbbd431a20ffcc90d52cffd1e35eff7eeaef507b686aba88b1374b610bfd6377
++
++CVE: CVE-2026-154739
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/2f98790dd224128726c92a5771334d50fbab5f3a]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
++---
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -248565,6 +248565,14 @@
++ #define FTS5_MAX_TOKEN_SIZE 32768
 + 
-++   .. versionchanged:: next
-++      The function now raises :exc:`SSLCertVerificationError` if *ca_certs* is
-++      specified but the certificate hostname does not match the server
-++      hostname.
++ /*
+++** Each time a blob is read from the %_data table, it is padded with this
+++** many zero bytes. This makes it easier to decode the various record formats
+++** without overreading if the records are corrupt.
+++*/
+++#define FTS5_DATA_ZERO_PADDING 8
+++#define FTS5_DATA_PADDING 20
 ++
-+ .. function:: DER_cert_to_PEM_cert(der_cert_bytes)
+++/*
++ ** Maximum number of prefix indexes on single FTS5 table. This must be
++ ** less than 32. If it is set to anything large than that, an #error
++ ** directive in fts5_index.c will cause the build to fail.
++@@ -253171,7 +253179,14 @@
++     if( pgsz<32 || pgsz>FTS5_MAX_PAGE_SIZE ){
++       bBadkey = 1;
++     }else{
++-      pConfig->pgsz = pgsz;
+++      /* In practice, a leaf page may be larger than the configured maximum
+++      ** size by up to 14 bytes - a rowid varint (9 bytes) followed by a
+++      ** position-list size varint (5 bytes). Because the size of the leaf is
+++      ** stored in an unsigned 16-bit field, the configured size must be
+++      ** small enough that this cannot overflow. FTS5_DATA_PADDING is the
+++      ** number of bytes by which leaf buffers are over-allocated to allow
+++      ** for the same thing.  */
+++      pConfig->pgsz = MIN(pgsz, (0xFFFF - FTS5_DATA_PADDING));
++     }
++   }
 + 
-+    Given a certificate as a DER-encoded blob of bytes, returns a PEM-encoded
-+diff --git a/Lib/ssl.py b/Lib/ssl.py
-+index b07281f97582147..9869163e209537f 100644
-+--- a/Lib/ssl.py
-++++ b/Lib/ssl.py
-+@@ -1566,7 +1566,8 @@ def get_server_certificate(addr, ssl_version=PROTOCOL_TLS_CLIENT,
-+                            ca_certs=None, timeout=_GLOBAL_DEFAULT_TIMEOUT):
-+     """Retrieve the certificate from the server at the specified address,
-+     and return it as a PEM-encoded string.
-+-    If 'ca_certs' is specified, validate the server cert against it.
-++    If 'ca_certs' is specified, validate the server cert against it and
-++    check that it matches the hostname.
-+     If 'ssl_version' is specified, use it in the connection attempt.
-+     If 'timeout' is specified, use it in the connection attempt.
-+     """
-+@@ -1578,6 +1579,7 @@ def get_server_certificate(addr, ssl_version=PROTOCOL_TLS_CLIENT,
-+         cert_reqs = CERT_NONE
-+     context = _create_stdlib_context(ssl_version,
-+                                      cert_reqs=cert_reqs,
-++                                     check_hostname=ca_certs is not None,
-+                                      cafile=ca_certs)
-+     with create_connection(addr, timeout=timeout) as sock:
-+         with context.wrap_socket(sock, server_hostname=host) as sslsock:
-+diff --git a/Lib/test/test_ssl.py b/Lib/test/test_ssl.py
-+index 6bfc678576f1340..24e968447faae0b 100644
-+--- a/Lib/test/test_ssl.py
-++++ b/Lib/test/test_ssl.py
-+@@ -2617,6 +2617,10 @@ def test_get_server_certificate_fail(self):
-+         # independent test method
-+         _test_get_server_certificate_fail(self, *self.server_addr)
-+ 
-++    def test_get_server_certificate_fail_by_hostname(self):
-++        _, port = self.server_addr
-++        _test_get_server_certificate_fail(self, socket_helper.HOSTv4, port, SIGNING_CA)
++@@ -254312,7 +254327,16 @@
++         if( bMatch==0 ) break;
++       }else{
++         Fts5IndexIter *pIter = pPhrase->aTerm[0].pIter;
++-        fts5BufferSet(&rc, &pPhrase->poslist, pIter->nData, pIter->pData);
+++        Fts5Buffer *pBuf = &pPhrase->poslist;
 ++
-+     def test_get_server_certificate_timeout(self):
-+         def servername_cb(ssl_sock, server_name, initial_context):
-+             time.sleep(0.2)
-+@@ -2869,10 +2873,10 @@ def _test_get_server_certificate(test, host, port, cert=None):
-+     if support.verbose:
-+         sys.stdout.write("\nVerified certificate for %s:%s is\n%s\n" % (host, port ,pem))
+++        /* Add zero padding following the position list, so that decoding a
+++        ** corrupt list that ends with a truncated varint does not read past
+++        ** the end of the buffer.  */
+++        pBuf->n = 0;
+++        if( 0==fts5BufferGrow(&rc, pBuf, pIter->nData+FTS5_DATA_ZERO_PADDING) ){
+++          fts5BufferSet(&rc, pBuf, pIter->nData, pIter->pData);
+++          memset(&pBuf->p[pBuf->n], 0, FTS5_DATA_ZERO_PADDING);
+++        }
++       }
++     }
 + 
-+-def _test_get_server_certificate_fail(test, host, port):
-++def _test_get_server_certificate_fail(test, host, port, ca_certs=CERTFILE):
-+     with warnings_helper.check_no_resource_warning(test):
-+         try:
-+-            pem = ssl.get_server_certificate((host, port), ca_certs=CERTFILE)
-++            pem = ssl.get_server_certificate((host, port), ca_certs=ca_certs)
-+         except ssl.SSLError as x:
-+             #should fail
-+             if support.verbose:
-+diff --git a/Misc/NEWS.d/next/Security/2026-11-06-16-22-47.gh-issue-161503.FkIl87.rst b/Misc/NEWS.d/next/Security/2026-11-06-16-22-47.gh-issue-161503.FkIl87.rst
-+new file mode 100644
-+index 000000000000000..308ba0c83f3efe4
-+--- /dev/null
-++++ b/Misc/NEWS.d/next/Security/2026-11-06-16-22-47.gh-issue-161503.FkIl87.rst
-+@@ -0,0 +1,4 @@
-++.. cve: CVE-2026-19552
++@@ -257597,14 +257621,6 @@
++ #endif
++ 
++ 
++-/*
++-** Each time a blob is read from the %_data table, it is padded with this
++-** many zero bytes. This makes it easier to decode the various record formats
++-** without overreading if the records are corrupt.
++-*/
++-#define FTS5_DATA_ZERO_PADDING 8
++-#define FTS5_DATA_PADDING 20
++-
++ typedef struct Fts5Data Fts5Data;
++ typedef struct Fts5DlidxIter Fts5DlidxIter;
++ typedef struct Fts5DlidxLvl Fts5DlidxLvl;
++@@ -261818,6 +261834,7 @@
++ 
++   /* Set the szLeaf header field. */
++   assert( 0==fts5GetU16(&pPage->buf.p[2]) );
+++  assert_nc( pPage->buf.n<=0xFFFF );
++   fts5PutU16(&pPage->buf.p[2], (u16)pPage->buf.n);
++ 
++   if( pWriter->bFirstTermInPage ){
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-154740_CVE-2026-154742.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154740_CVE-2026-154742.patch
+new file mode 100644
+index 0000000000..73dda3fadd
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154740_CVE-2026-154742.patch
+@@ -0,0 +1,55 @@
++From 2e21a28e8d6f579abceae3e995797a866e83356e Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Wed, 16 Dec 2026 18:09:43 +0000
++Subject: [PATCH] Fix a buffer overflow in fts5 when merging prefix indexes.
++ Report [bugs:/info/2026-12-16T02:03:22Z | 2026-12-16T02:03:22Z].
++
++FossilOrigin-Name: 89c3edfb3a112e136e1d5e1fc5f15d2e46bd59b6ec8d066af217734ab075bc02
++
++CVE: CVE-2026-154740
++CVE: CVE-2026-154742
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/2e21a28e8d6f579abceae3e995797a866e83356e]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
++---
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -252006,8 +252006,13 @@
++       iOff = ((i64)iVal) << 32;
++       assert( iOff>=0 );
++       fts5FastGetVarint32(a, i, iVal);
++-      if( iVal<2 ){
++-        /* This is a corrupt record. So stop parsing it here. */
+++      if( iVal<2 || i>n ){
+++        /* This is a corrupt record. The "iVal<2" case is a malformed
+++        ** position. The "i>n" case is a column marker that is the last
+++        ** thing in the position list, so that the two varints above were
+++        ** read from the bytes that follow it (the next entry's rowid delta
+++        ** and size, or buffer padding) instead of from this position list.
+++        ** Either way, stop parsing the record here. */
++         *piOff = -1;
++         return 1;
++       }
++@@ -259583,6 +259588,12 @@
++       int nTerm = 0;
++       int nList;
++       sqlite3Fts5HashScanNext(p->pHash);
+++      /* Advancing the scan finalizes the size field of the position list
+++      ** just stepped over (see sqlite3Fts5HashScanEntry()), so it can no
+++      ** longer be appended to. Clear the bDelete flag here for the same
+++      ** reason it is cleared in fts5SegIterHashInit(): to prevent a
+++      ** subsequent write from appending to a finalized posting. */
+++      p->bDelete = 0;
++       sqlite3Fts5HashScanEntry(p->pHash, &zTerm, &nTerm, &pList, &nList);
++       if( pList==0 ) goto next_none_eof;
++       pIter->pLeaf->p = (u8*)pList;
++@@ -259660,6 +259671,8 @@
++     assert( (pIter->flags & FTS5_SEGITER_ONETERM) || pbNewTerm );
++     if( 0==(pIter->flags & FTS5_SEGITER_ONETERM) ){
++       sqlite3Fts5HashScanNext(p->pHash);
+++      /* See the comment on the same assignment in fts5SegIterNext_None(). */
+++      p->bDelete = 0;
++       sqlite3Fts5HashScanEntry(p->pHash, &zTerm, &nTerm, &pList, &nList);
++     }
++     if( pList==0 ){
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-154741.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154741.patch
+new file mode 100644
+index 0000000000..1060d90295
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154741.patch
+@@ -0,0 +1,73 @@
++From 028c36f0c9d947aae67fe00aa37b7464c6596d7a Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Wed, 16 Dec 2026 16:27:46 +0000
++Subject: [PATCH] Use sqlite3_result_pointer() and sqlite3_value_pointer() to
++ pass cursor pointers to fts5 auxiliary functions. Fix for report
++ [bugs:/info/2026-12-16T02:07:49Z | 2026-12-16T02:07:49Z].
++
++FossilOrigin-Name: e9fd3210bcce206cb2f60f8f1a454517b86555f2127874c35eeb4559a37f66f5
++
++CVE: CVE-2026-154741
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/028c36f0c9d947aae67fe00aa37b7464c6596d7a]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
++---
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -267375,6 +267375,12 @@
++ #define SZ_FTS5SORTER(N) (offsetof(Fts5Sorter,nIdx)+((N+2)/2)*sizeof(i64))
++ 
++ /*
+++** Pointer type used with sqlite3_result_pointer() and sqlite3_value_pointer()
+++** to pass FTS5 cursors to auxiliary functions.
+++*/
+++#define FTS5_CURSOR_PTR "fts5cursor"
 ++
-++:func:`ssl.get_server_certificate` now verifies that the server hostname matches
-++its certificate when the caller specifies *ca_certs*.
-diff --git a/meta/recipes-devtools/python/python3_3.15.3.bb b/meta/recipes-devtools/python/python3_3.15.3.bb
-index e1bd8ea30c..b6499867c0 100644
---- a/meta/recipes-devtools/python/python3_3.15.3.bb
-+++ b/meta/recipes-devtools/python/python3_3.15.3.bb
-@@ -21,6 +21,7 @@ SRC_URI = "https://www.python.org/ftp/python/${PV}/Python-${PV}.tar.xz \
-            file://0001-Update-test_sysconfig-for-posix_user-purelib.patch \
-            file://0001-prefer-valid-entrypoints.patch \
-            file://no-compile-pyc.patch \
-+           file://CVE-2026-19552.patch \
-            "
- SRC_URI:append:class-native = " \
-            file://0001-Lib-sysconfig.py-use-prefix-value-from-build-configu.patch \
+++/*
++ ** Virtual-table cursor object.
++ **
++ ** iSpecial:
++@@ -270180,21 +270186,16 @@
++ 
++   Fts5Auxiliary *pAux;
++   Fts5Cursor *pCsr;
++-  i64 iCsrId;
++ 
++   assert( argc>=1 );
++   pAux = (Fts5Auxiliary*)sqlite3_user_data(context);
++-  iCsrId = sqlite3_value_int64(argv[0]);
++ 
++-  pCsr = fts5CursorFromCsrid(pAux->pGlobal, iCsrId);
++-  if( pCsr==0 
++-   || pCsr->ePlan==0 
++-   || pCsr->ePlan==FTS5_PLAN_SPECIAL 
++-   || CsrFlagTest(pCsr, FTS5CSR_EOF)
++-  ){
++-    fts5ResultError(context, "no such cursor: %lld", iCsrId);
+++  pCsr = (Fts5Cursor*)sqlite3_value_pointer(argv[0], FTS5_CURSOR_PTR);
+++  if( pCsr==0 || pCsr->ePlan==0 || pCsr->ePlan==FTS5_PLAN_SPECIAL ){
+++    fts5ResultError(context, "no such cursor");
++   }else{
++     sqlite3_vtab *pTab = pCsr->base.pVtab;
+++    assert( CsrFlagTest(pCsr, FTS5CSR_EOF)==0 );
++     fts5ApiInvoke(pAux, pCsr, context, argc-1, &argv[1]);
++     sqlite3_free(pTab->zErrMsg);
++     pTab->zErrMsg = 0;
++@@ -270315,10 +270316,12 @@
++ 
++   if( iCol==pConfig->nCol ){
++     /* User is requesting the value of the special column with the same name
++-    ** as the table. Return the cursor integer id number. This value is only
++-    ** useful in that it may be passed as the first argument to an FTS5
++-    ** auxiliary function.  */
++-    sqlite3_result_int64(pCtx, pCsr->iCsrId);
+++    ** as the table. Return a pointer to the cursor, using the pointer-passing
+++    ** interface. SQL sees this value as NULL. It is only useful in that it 
+++    ** may be passed as the first argument to an FTS5 auxiliary function. A
+++    ** pointer is used instead of an integer id so that SQL code cannot forge
+++    ** a reference to some other cursor.  */
+++    sqlite3_result_pointer(pCtx, (void*)pCsr, FTS5_CURSOR_PTR, 0);
++   }else if( iCol==pConfig->nCol+1 ){
++     /* The value of the "rank" column. */
++ 
+diff --git a/meta/recipes-support/sqlite/sqlite3_3.55.0.bb b/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
+index 134d876e4d..1a15f90c78 100644
+--- a/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
++++ b/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
+@@ -21,6 +21,10 @@ B = "${WORKDIR}/build"
+ 
+ SRC_URI = "https://www.sqlite.org/2026/sqlite-autoconf-${SQLITE_PV}.tar.gz"
+ SRC_URI += "file://0001-Add-option-to-disable-zlib.patch"
++SRC_URI += "file://CVE-2026-152923.patch"
++SRC_URI += "file://CVE-2026-154741.patch"
++SRC_URI += "file://CVE-2026-154740_CVE-2026-154742.patch"
++SRC_URI += "file://CVE-2026-154739.patch"
+ 
+ SRC_URI[sha256sum] = "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
+ 
 -- 
 2.47.3
 
