@@ -1,41 +1,41 @@
-Received: from a27-193.smtp-out.us-west-2.amazonses.com (a27-193.smtp-out.us-west-2.amazonses.com [54.240.27.193])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4173.1798540832776315887
+Received: from a27-191.smtp-out.us-west-2.amazonses.com (a27-191.smtp-out.us-west-2.amazonses.com [54.240.27.191])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4138.1798540829450414312
  for <openembedded-core@lists.openembedded.org>;
- Tue, 29 Dec 2026 02:40:32 -0800
+ Tue, 29 Dec 2026 02:40:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=thGKVcLk;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=1HuQ/TZy;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.193, mailfrom: 010101a2c1632cc9-3ca67617-5937-4af7-826c-9ed0a8b2257d-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=ULlG1l0R;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=rxSjGC3X;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.191, mailfrom: 010101a2c1631efa-3eb52902-c01a-4c21-8ba7-accba3a989b9-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798540832;
+	t=1798540828;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=AQmZiKnpRst+/D+Oy1mIutceXfU0/iPTJX+xrk7xhy8=;
-	b=thGKVcLkCqN2MBcpv7aWjzM1aqnS1QNAUcMG+oS9a25S6Y+RWe+DfOJSHHFd4/t3
-	TH6kE0eveXnX/sd5Soj32Oa2hclFyYYD87AmEuw1BfYn5P3VHlPHXhWZZ1bi5ogmZQg
-	/c03BvK3LMVMrofAcX+d2V9sEE7q6sxkgFRhp/W8=
+	bh=sLxUZNiR2r2jVOWJ5PxKhA8uTlL5RLuGrgUBR5E9yh8=;
+	b=ULlG1l0RqsXPXY4PsIjjEBVny5Wyl6JctlncdJ69qUaX1JZuLjjdXbFmRGku0K2q
+	dlq3hoaNTlF5gz+vNZktmWj1EgHzAd6quEOPZf/vfzfK4o2b5LFy83ULsEGdwJsteb9
+	dMpAa/lixrKKpIKHwrlpuIi9EcCCs+qhU+8hlxy8=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798540832;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798540828;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=AQmZiKnpRst+/D+Oy1mIutceXfU0/iPTJX+xrk7xhy8=;
-	b=1HuQ/TZyKB5RY/xobm018+E5LigZDxfh8ivTirQlO9xOXK5Nxb6t3lEzGTKjxazP
-	G6x+4w5Fl9w1k2j7iBLz39iNsvXz1WIaFFEQl2fDKkwjQjlimPPvxLEfFLU7cGsBq7z
-	NntVKlV86TSOwAtInszIl/Ps18QuPhOjQk/TylJk=
-Content-Type: multipart/mixed; boundary="===============2773776515142454566=="
+	bh=sLxUZNiR2r2jVOWJ5PxKhA8uTlL5RLuGrgUBR5E9yh8=;
+	b=rxSjGC3XVAiHvjtgyHiJeEmkj8Pt/yIs130jMoXu0WB8Gf8uZietfkhxEJqY3Plx
+	ZO6ZqaRr7NfYhSr9ArAG2JM+OEyZsX7ah0R9+PC4O1zTvw30zSxrBPytdRCrBWoHcx8
+	o0gUzMNZZXgamRlqlURHabFfxzkWG6q6kMcuYRvU=
+Content-Type: multipart/mixed; boundary="===============2911916966802157520=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Sumanth Gavini <sumanth.gavini@windriver.com>
+To: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] rsync: upgrading to 3.5.3 SUCCEEDED
-Message-ID: <010101a2c1632cc9-3ca67617-5937-4af7-826c-9ed0a8b2257d-000000@us-west-2.amazonses.com>
-Date: Tue, 29 Dec 2026 10:40:31 +0000
+Subject: [AUH] flex: upgrading to 2.7.27 FAILED
+Message-ID: <010101a2c1631efa-3eb52902-c01a-4c21-8ba7-accba3a989b9-000000@us-west-2.amazonses.com>
+Date: Tue, 29 Dec 2026 10:40:28 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.29-54.240.27.193
+X-SES-Outgoing: 2026.12.29-54.240.27.191
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 10:40:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253795
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253790
 
---===============2773776515142454566==
+--===============2911916966802157520==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -43,10 +43,16 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *rsync* to *3.5.3* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *flex* to *2.7.27* has Failed(do_compile).
+
+Detailed error information:
+
+do_compile failed
+
+
 
 Next steps:
-    - apply the patch: git am 0001-rsync-upgrade-3.5.2-3.5.3.patch
+    - apply the patch: git am 0001-flex-upgrade-2.7.18-2.7.27.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -64,677 +70,2203 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 86f4481919194b4b9be42aa40798304a13705297 Mon Sep 17 00:00:00 2001
+From e7c850a209d1eaefe715454702b612db728b51cf Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Tue, 29 Dec 2026 10:40:24 +0000
-Subject: [PATCH] rsync: upgrade 3.5.2 -> 3.5.3
+Date: Tue, 29 Dec 2026 09:45:16 +0000
+Subject: [PATCH] flex: upgrade 2.7.18 -> 2.7.27
 
-# NEWS for rsync 3.5.3 (29 Dec 2026)
-## Changes in this version:
+ghcr.io/westes/flex-
+ci@sha256:e2d30a57e33df2da43239e492861a4b18d4ca9650a2358d89d122829e98f986f.Built
+on 2026-12-28 by the Build CI image workflow, from commit
+6d167a56cd93a9573205cc3e4bd83d708040d7b0.  Run:
+https://github.com/westes/flex/actions/runs/52265405473 Base:
+ubuntu:22.04, pinned at
 
-### SECURITY FIXES:
-- CVE-2026-155834 (MEDIUM): A daemon user could skip their own `deny` or `ro`
-  rule in `auth users` by changing the case of their username. Rsync matches
-  usernames exactly but the system's account lookup may ignore case. With
-  `alice:deny, @staff`, logging in as `ALICE` with the password for `@staff`
-  was accepted. A username which differs from the account's own spelling is now
-  refused when an `@group` rule is reached. Reported by Christopher Meng
-  (cicku).
-- CVE-2026-155835 (MEDIUM): Daemon `@group` rules could check the groups of the
-  wrong account when accounts share a UID. A user could gain access given to
-  the other account or skip a `deny` or `ro` rule for their own group. Groups
-  are now looked up by the username which logged in. Reported by Zinan Wei
-  (weizn11).
-- Refused a daemon login when the group lookup for a real account fails instead
-  of skipping the `@group` rule and continuing to a later one.
+sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.Added to
+it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5, which a
+git checkout needs to build its scanner.  The Ubuntu packages are
+the latest ones on the build date.
 
-### BUG FIXES:
-- Treated unsupported no-follow symlink chmod operations as skipped rather than
-  transfer failures. This restores symlink copies from systems which preserve
-  non-default symlink modes to receivers which cannot set them.
-- Preserved fake-super access and default ACL records during the xattr deletion
-  pass. ACL records remain owned by `--acls` rather than being removed by
-  `--xattrs`.
-- Fixed `--copy-as` with a numeric user ID so supplementary groups are
-  initialised for the resolved account name.
-- Preserved known-name operations beneath searchable but unreadable directories
-  on macOS. Native configuration now proves lookup, creation,
-  permission-revocation and no-follow behaviour before selecting a traversal
-  descriptor. Unverified targets fail closed instead of using raceable paths.
-- Rejected config and filter files after read or stream setup errors instead
-  of accepting partial contents. MOTD and `--early-input` reads now stop on
-  I/O errors instead of looping; interrupted reads retain their data.
-- Fixed an out-of-bounds read while reporting an incomplete daemon config
-  section header.
-- Preserved sender file-open errors when closing a held directory descriptor
-  during `--copy-links` transfers.
-- Changed to `/` immediately after a module chroot, before selecting an inner
-  module directory. A failed working-directory reset aborts the connection.
-- Preserved existing destination data when `--append` or `--append-verify` is
-  combined with `--sparse`. A resumed transfer could replace the existing
-  prefix with a hole.
-- Refused an `--inplace` update when its `--backup` copy cannot be completely
-  written, given its xattrs or closed. The only copy of the old data could
-  previously be overwritten after the backup had failed.
-- Returned exit code 23 when an update is discarded because its backup or its
-  `--delay-updates` staging directory could not be created. The old file was
-  kept but the run could report success.
-- Reported `--delete-delay` failures which leave queued deletions undone.
-  Without incremental recursion a failed queue falls back to
-  `--delete-after`.
-- Reported read errors on `--files-from` input instead of treating the names
-  read so far as the complete list.
-- Returned exit code 23 rather than 24 when a transfer error and a vanished
-  source file occur in the same run.
-- Returned exit code 23 from `--read-batch` when a file fails verification and
-  the batch has no resend for it. The run could hang or, without incremental
-  recursion, report success (#1248).
-- Kept unwritten data in order after a failed buffered write so a later flush
-  cannot repeat or skip part of a file.
-- Fixed hangs with `--hard-links` after a source file cannot be opened, a
-  transfer fails or an `--inplace` backup fails.
-- Finished hard-linked files which are still being sent before ending a transfer
-  without incremental recursion. A file which could not be opened or had to be
-  sent again could end the run with a protocol error.
-- Sent a hard-linked file again when its data failed verification and other
-  members of the group were waiting for it. Previously it kept the wrong data
-  and the other members were missing while the run reported success or hung.
-- Continued with later sources after a source directory disappears during a
-  transfer. Everything after it was skipped before.
-- Preserved directories and their requested attributes in `--backup-dir` when
-  removing them during a deletion pass. The original directory is left in place
-  if its backup fails.
-- Tolerated a refused permission change when neither `--perms` nor
-  `--executability` was requested. This restores copies to filesystems which
-  reject chmod.
-- Skipped Solaris doors and event ports and BSD whiteouts instead of aborting
-  the transfer with an invalid file mode error (#1143).
-- Restored transfers to Android shared storage, where a parent directory can
-  be opened but not inspected. These have failed since 3.5
+[github/codeql-action/init](https://github.com/github/codeql-action),
+[github/codeql-action/analyze](https://github.com/github/codeql-action) and
+[actions/upload-pages-artifact](https://github.com/actions/upload-pages-
+artifact).Updates `github/codeql-action/init` from 4.39.6 to 4.39.7 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc86996
+00736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)Updates
+`github/codeql-action/analyze` from 4.39.6 to 4.39.7 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc86996
+00736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)Updates
+`actions/upload-pages-artifact` from 5.0.0 to 5.0.1 - [Release
+notes](https://github.com/actions/upload-pages-artifact/releases) -
+
+[Commits](https://github.com/actions/upload-pages-artifact/compare/fc324d3547104
+276b827a68afc52ff2a11cc49c9...184611a949513b20f61dfa428290541c8711cfdf)---
+updated-dependencies: - dependency-name: github/codeql-action/init   dependency-
+version: 4.39.7   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.7   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: actions/upload-pages-artifact   dependency-
+version: 5.0.1   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+ghcr.io/westes/flex-
+ci@sha256:053403987681b7ed996ffd670481753d05a0407d8f29e60c9b0ea0c9ecb7b604.Built
+on 2026-12-21 by the Build CI image workflow, from commit
+dff82724c44a51c4ea8f274124eadb0f5da2b24e.  Run:
+https://github.com/westes/flex/actions/runs/50827641978 Base:
+ubuntu:22.04, pinned at
+
+sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.Added to
+it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5, which a
+git checkout needs to build its scanner.  The Ubuntu packages are
+the latest ones on the build date.
+
+ghcr.io/westes/flex-
+ci@sha256:0e9e00f6a43ab9c2d079341f657d3386c088e90d3ab0446ebb3aaa60fbef9c34.Built
+on 2026-12-21 by the Build CI image workflow, from commit
+acc82319f4df3ddea53e7356ff913a13fd80ad97.  Run:
+https://github.com/westes/flex/actions/runs/50814520869 Base:
+ubuntu:22.04, pinned at
+
+sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.Added to
+it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5, which a
+git checkout needs to build its scanner.  The Ubuntu packages are
+the latest ones on the build date.
+
+ghcr.io/westes/flex-
+ci@sha256:3cf1467aa3680633c29119a5727cdd42d9f232d7a84c37d10cbcb0df90fa6924.Built
+on 2026-12-21 by the Build CI image workflow, from commit
+d8d7b0e3d93c50b07820d47c9191089b296d2edf.  Run:
+https://github.com/westes/flex/actions/runs/50789536341 Base:
+ubuntu:22.04, pinned at
+
+sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.Added to
+it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5, which a
+git checkout needs to build its scanner.  The Ubuntu packages are
+the latest ones on the build date.
+
+ghcr.io/westes/flex-
+ci@sha256:e7d136e2de403d6967537c97d2bd456c890f830d7f9500439d130aa2d4eec038.
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.5 to 4.39.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
+07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)Updates
+`github/codeql-action/analyze` from 4.39.5 to 4.39.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
+07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-versi
 
 [Changelog truncated as it exceeds 5000 characters;
 the full changelog can be found in an attachment to the AUH email]
 ---
- ...-prototypes-to-function-declarations.patch | 20 +++++++++----------
- .../rsync/files/determism.patch               |  4 ++--
- .../rsync/files/makefile-no-rebuild.patch     |  6 +++---
- .../rsync/{rsync_3.5.2.bb => rsync_3.5.3.bb}  |  2 +-
- 4 files changed, 16 insertions(+), 16 deletions(-)
- rename meta/recipes-devtools/rsync/{rsync_3.5.2.bb => rsync_3.5.3.bb} (97%)
+ ..._compat.nc-skip-the-test-when-the-C-compiler-cann.patch | 7 ++-----
+ .../flex/{flex_2.7.18.bb => flex_2.7.27.bb}                | 2 +-
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+ rename meta/recipes-devtools/flex/{flex_2.7.18.bb => flex_2.7.27.bb} (97%)
 
-diff --git a/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-function-declarations.patch b/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-function-declarations.patch
-index 9f271fa6e2..c4dfd5a032 100644
---- a/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-function-declarations.patch
-+++ b/meta/recipes-devtools/rsync/files/0001-Add-missing-prototypes-to-function-declarations.patch
+diff --git a/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch b/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
+index b4f0ffe213..abe110dbf8 100644
+--- a/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
++++ b/meta/recipes-devtools/flex/flex/0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch
 @@ -1,4 +1,4 @@
--From 5db6185e95929b7edc665b5f029ffd6a6f900eb3 Mon Sep 17 00:00:00 2001
-+From 403f3608b0b41c920bf574064330e7b3757c5c61 Mon Sep 17 00:00:00 2001
- From: Khem Raj <raj.khem@gmail.com>
- Date: Mon, 29 Aug 2022 19:53:28 -0700
- Subject: [PATCH] Add missing prototypes to function declarations
-@@ -24,10 +24,10 @@ Signed-off-by: Archana Polampalli <archana.polampalli@windriver.com>
-  4 files changed, 4 insertions(+), 4 deletions(-)
+-From f24fd4fe4e5fd9011b1aa9d7d2e6560d39487a07 Mon Sep 17 00:00:00 2001
++From 25a716f2778de42a87ed2d3e6d95b43c37527ab4 Mon Sep 17 00:00:00 2001
+ From: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
+ Date: Mon, 30 Nov 2026 20:03:41 +0000
+ Subject: [PATCH] names_compat.nc: skip the test when the C compiler cannot
+@@ -18,7 +18,7 @@ Signed-off-by: Venkatasainath Ravikanti <venkatasainath.ravikanti@windriver.com>
+  1 file changed, 6 insertions(+)
  
- diff --git a/checksum.c b/checksum.c
--index 4c91c2b..b3635a0 100644
-+index 4db09a0..424871c 100644
- --- a/checksum.c
- +++ b/checksum.c
--@@ -796,7 +796,7 @@ static void verify_digest(struct name_num_item *nni, BOOL check_auth_list)
-+@@ -884,7 +884,7 @@ static void verify_digest(struct name_num_item *nni, BOOL check_auth_list)
-  }
-  #endif
-  
-@@ -37,7 +37,7 @@ index 4c91c2b..b3635a0 100644
-  #if defined SUPPORT_XXH3 || defined USE_OPENSSL
-  	struct name_num_item *nni;
- diff --git a/exclude.c b/exclude.c
--index 7476f6a..b939a0c 100644
-+index a7d027d..e0d00de 100644
- --- a/exclude.c
- +++ b/exclude.c
- @@ -460,7 +460,7 @@ void implied_include_partial_string(const char *s_start, const char *s_end)
-@@ -50,11 +50,11 @@ index 7476f6a..b939a0c 100644
-  	if (partial_string_buf) {
-  		if (partial_string_len)
- diff --git a/log.c b/log.c
--index bf30df9..7da831b 100644
-+index a875353..f6f963b 100644
- --- a/log.c
- +++ b/log.c
--@@ -147,7 +147,7 @@ static void logit(int priority, const char *buf)
-- 	}
-+@@ -203,7 +203,7 @@ static void logit(int priority, const char *buf, size_t len)
-+ 	flush_log_stream(logfile_fp);
-  }
-  
- -static void syslog_init()
-@@ -63,10 +63,10 @@ index bf30df9..7da831b 100644
-  	int options = LOG_PID;
-  
- diff --git a/main.c b/main.c
--index 63c35a1..2d0c165 100644
-+index 4c697bb..4822c13 100644
- --- a/main.c
- +++ b/main.c
--@@ -250,7 +250,7 @@ void read_del_stats(int f)
-+@@ -272,7 +272,7 @@ void read_del_stats(int f)
-  	stats.deleted_files += stats.deleted_specials = read_varint_bounded(f, 0, MAX_WIRE_DEL_STAT, "deleted_specials");
-  }
-  
-@@ -74,4 +74,4 @@ index 63c35a1..2d0c165 100644
- +static void become_copy_as_user(void)
-  {
-  	char *gname;
-- 	uid_t uid;
-+ 	const struct passwd *pw = NULL;
-diff --git a/meta/recipes-devtools/rsync/files/determism.patch b/meta/recipes-devtools/rsync/files/determism.patch
-index 8883f9ffab..e76dce02cd 100644
---- a/meta/recipes-devtools/rsync/files/determism.patch
-+++ b/meta/recipes-devtools/rsync/files/determism.patch
-@@ -1,4 +1,4 @@
--From 637d3e6dd6414c89b3a0e96eccbb8b37d179acec Mon Sep 17 00:00:00 2001
-+From 59192fd374bfe0739a6354aaa3cfa985c56e63dd Mon Sep 17 00:00:00 2001
- From: Richard Purdie <richard.purdie@linuxfoundation.org>
- Date: Sun, 21 Feb 2021 09:45:48 +0000
- Subject: [PATCH] rsync: Fix a file sorting determinism issue
-@@ -25,7 +25,7 @@ https://github.com/WayneD/rsync/commit/d3085f7add38a5cf833a0b31cb0637ff46c80f8d
-  1 file changed, 5 insertions(+)
- 
- diff --git a/Makefile.in b/Makefile.in
--index 9de687e..44a8ee6 100644
-+index 3f90b2b..9de0656 100644
- --- a/Makefile.in
- +++ b/Makefile.in
- @@ -28,6 +28,11 @@ MKDIR_P=@MKDIR_P@
-diff --git a/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch b/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
-index 4734f2c7c4..d6447ea3c7 100644
---- a/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
-+++ b/meta/recipes-devtools/rsync/files/makefile-no-rebuild.patch
-@@ -1,4 +1,4 @@
--From 79b3194efff7e55ae9d0fadc40d45bec4bd37ea7 Mon Sep 17 00:00:00 2001
-+From 5c06371c5d7013bcc6e8bbd68ba7111cd9d3f517 Mon Sep 17 00:00:00 2001
- From: Ross Burton <ross.burton@intel.com>
- Date: Tue, 12 Apr 2016 15:51:54 +0100
- Subject: [PATCH] rsync: remove upstream's rebuild logic
-@@ -13,10 +13,10 @@ Signed-off-by: Ross Burton <ross.burton@intel.com>
-  1 file changed, 54 deletions(-)
- 
- diff --git a/Makefile.in b/Makefile.in
--index 3a5d509..9de687e 100644
-+index 3d48614..3f90b2b 100644
- --- a/Makefile.in
- +++ b/Makefile.in
--@@ -306,60 +306,6 @@ conf: configure.sh config.h.in
-+@@ -345,60 +345,6 @@ conf: configure.sh config.h.in
-  .PHONY: gen
-  gen: conf proto.h man git-version.h
-  
-diff --git a/meta/recipes-devtools/rsync/rsync_3.5.2.bb b/meta/recipes-devtools/rsync/rsync_3.5.3.bb
+ diff --git a/tests/names_compat.nc b/tests/names_compat.nc
+-index 0693548..6bdaf0f 100644
++index b4b2f67..28314f9 100644
+ --- a/tests/names_compat.nc
+ +++ b/tests/names_compat.nc
+ @@ -27,6 +27,12 @@ esac
+@@ -34,6 +34,3 @@ index 0693548..6bdaf0f 100644
+  cat > "$work/own_type.l" <<'EOT'
+  %top{
+  struct yyguts_t;
+--- 
+-2.54.0
+-
+diff --git a/meta/recipes-devtools/flex/flex_2.7.18.bb b/meta/recipes-devtools/flex/flex_2.7.27.bb
 similarity index 97%
-rename from meta/recipes-devtools/rsync/rsync_3.5.2.bb
-rename to meta/recipes-devtools/rsync/rsync_3.5.3.bb
-index 299b444898..2b7c584b8b 100644
---- a/meta/recipes-devtools/rsync/rsync_3.5.2.bb
-+++ b/meta/recipes-devtools/rsync/rsync_3.5.3.bb
-@@ -16,7 +16,7 @@ SRC_URI = "https://download.samba.org/pub/${BPN}/src/${BP}.tar.gz \
-            file://determism.patch \
-            file://0001-Add-missing-prototypes-to-function-declarations.patch \
+rename from meta/recipes-devtools/flex/flex_2.7.18.bb
+rename to meta/recipes-devtools/flex/flex_2.7.27.bb
+index f863fe9ef2..960812212d 100644
+--- a/meta/recipes-devtools/flex/flex_2.7.18.bb
++++ b/meta/recipes-devtools/flex/flex_2.7.27.bb
+@@ -17,7 +17,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/flex-${PV}.tar.gz \
+            file://0001-names_compat.nc-skip-the-test-when-the-C-compiler-cann.patch \
             "
--SRC_URI[sha256sum] = "a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8"
-+SRC_URI[sha256sum] = "5e7bf581746e89bceb8f07ee0737e8e507ce8502a939354a24da1411c4dc8446"
  
- # Out-of-tree builds don't install the documentation currently
- # https://github.com/RsyncProject/rsync/issues/846
+-SRC_URI[sha256sum] = "c4c3c44ba8b8688b5004224a4667ba86a5a896b513ed67559bc63f474e58f261"
++SRC_URI[sha256sum] = "f879034ee6878327c88efd6f61a715437113d5a6e072644a652f5461e13a97b3"
+ 
+ GITHUB_BASE_URI = "https://github.com/westes/flex/releases"
+ 
 -- 
 2.47.1
 
 
---===============2773776515142454566==
+--===============2911916966802157520==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
+Content-Disposition: attachment; filename="flex-changelog.txt"
 
-packages/x86-64-v3-poky-linux/rsync: PKGV changed from 3.5.2 [default] to 3.5.3 [default]
-packages/x86-64-v3-poky-linux/rsync: SRC_URI changed from "https://download.samba.org/pub/rsync/src/rsync-3.5.2.tar.gz file://rsyncd.conf file://makefile-no-rebuild.patch file://determism.patch file://0001-Add-missing-prototypes-to-function-declarations.patch" to "https://download.samba.org/pub/rsync/src/rsync-3.5.3.tar.gz file://rsyncd.conf file://makefile-no-rebuild.patch file://determism.patch file://0001-Add-missing-prototypes-to-function-declarations.patch"
-packages/x86-64-v3-poky-linux/rsync: PV changed from "3.5.2" to "3.5.3"
-packages/x86-64-v3-poky-linux/rsync/rsync-dbg: PKGV changed from 3.5.2 [default] to 3.5.3 [default]
-packages/x86-64-v3-poky-linux/rsync/rsync-dbg: PV changed from "3.5.2" to "3.5.3"
-packages/x86-64-v3-poky-linux/rsync/rsync-dbg: PKGSIZE changed from 1697792 to 1909568 (+12%)
-packages/x86-64-v3-poky-linux/rsync/rsync-dev: PKGV changed from 3.5.2 [default] to 3.5.3 [default]
-packages/x86-64-v3-poky-linux/rsync/rsync-dev: PV changed from "3.5.2" to "3.5.3"
-packages/x86-64-v3-poky-linux/rsync/rsync-doc: PKGV changed from 3.5.2 [default] to 3.5.3 [default]
-packages/x86-64-v3-poky-linux/rsync/rsync-doc: PV changed from "3.5.2" to "3.5.3"
-packages/x86-64-v3-poky-linux/rsync/rsync-doc: PKGSIZE changed from 332684 to 360818 (+8%)
-packages/x86-64-v3-poky-linux/rsync/rsync-locale: PKGV changed from 3.5.2 [default] to 3.5.3 [default]
-packages/x86-64-v3-poky-linux/rsync/rsync-locale: PV changed from "3.5.2" to "3.5.3"
-packages/x86-64-v3-poky-linux/rsync/rsync-src: PKGV changed from 3.5.2 [default] to 3.5.3 [default]
-packages/x86-64-v3-poky-linux/rsync/rsync-src: FILELIST: directory renamed /usr/src/debug/rsync/3.5.2 -> /usr/src/debug/rsync/3.5.3, removed "/usr/src/debug/rsync/3.5.2/lib/pool_alloc.h /usr/src/debug/rsync/3.5.2/lib/compat.c /usr/src/debug/rsync/3.5.2/lib/md5.c /usr/src/debug/rsync/3.5.2/lib/sysacls.h /usr/src/debug/rsync/3.5.2/lib/mdfour.c /usr/src/debug/rsync/3.5.2/lib/pool_alloc.c /usr/src/debug/rsync/3.5.2/lib/wildmatch.c /usr/src/debug/rsync/3.5.2/lib/wildmatch.h /usr/src/debug/rsync/3.5.2/lib/sysacls.c /usr/src/debug/rsync/3.5.2/lib/acl.c /usr/src/debug/rsync/3.5.2/lib/permstring.c /usr/src/debug/rsync/3.5.2/lib/sysxattrs.h /usr/src/debug/rsync/3.5.2/lib/mdigest.h /usr/src/debug/rsync/3.5.2/lib/sysxattrs.c /usr/src/debug/rsync/3.5.2/lib/permstring.h /usr/src/debug/rsync/3.5.2/lib/acl.h /usr/src/debug/rsync/3.5.2/lib/snprintf.c", added "/usr/src/debug/rsync/3.5.3/lib/permstring.c /usr/src/debug/rsync/3.5.3/lib/permstring.h /usr/src/debug/rsync/3.5.3/lib/snprintf.c /usr/src/debu
- g/rsync/3.5.3/lib/wildmatch.h /usr/src/debug/rsync/3.5.3/lib/md5.c /usr/src/debug/rsync/3.5.3/lib/wildmatch.c /usr/src/debug/rsync/3.5.3/lib/mdigest.h /usr/src/debug/rsync/3.5.3/lib/compat.c /usr/src/debug/rsync/3.5.3/lib/mdfour.c /usr/src/debug/rsync/3.5.3/lib/sysxattrs.h /usr/src/debug/rsync/3.5.3/lib/sysxattrs.c /usr/src/debug/rsync/3.5.3/lib/pool_alloc.h /usr/src/debug/rsync/3.5.3/lib/sysacls.h /usr/src/debug/rsync/3.5.3/lib/pool_alloc.c /usr/src/debug/rsync/3.5.3/lib/sysacls.c /usr/src/debug/rsync/3.5.3/lib/basis-ticket.c /usr/src/debug/rsync/3.5.3/lib/acl.c /usr/src/debug/rsync/3.5.3/lib/fuzzy-tree.c /usr/src/debug/rsync/3.5.3/lib/acl.h"
-packages/x86-64-v3-poky-linux/rsync/rsync-src: PV changed from "3.5.2" to "3.5.3"
-packages/x86-64-v3-poky-linux/rsync/rsync-src: PKGSIZE changed from 1619571 to 1787208 (+10%)
-packages/x86-64-v3-poky-linux/rsync/rsync-staticdev: PKGV changed from 3.5.2 [default] to 3.5.3 [default]
-packages/x86-64-v3-poky-linux/rsync/rsync-staticdev: PV changed from "3.5.2" to "3.5.3"
-packages/x86-64-v3-poky-linux/rsync/rsync: PKGV changed from 3.5.2 [default] to 3.5.3 [default]
-packages/x86-64-v3-poky-linux/rsync/rsync: PV changed from "3.5.2" to "3.5.3"
-packages/x86-64-v3-poky-linux/rsync/rsync: PKGSIZE changed from 631205 to 715407 (+13%)
+ghcr.io/westes/flex-
+ci@sha256:e2d30a57e33df2da43239e492861a4b18d4ca9650a2358d89d122829e98f986f.Built
+on 2026-12-28 by the Build CI image workflow, from commit
+6d167a56cd93a9573205cc3e4bd83d708040d7b0.  Run:
+https://github.com/westes/flex/actions/runs/52265405473 Base:
+ubuntu:22.04, pinned at
 
---===============2773776515142454566==
+sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.Added to
+it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5, which a
+git checkout needs to build its scanner.  The Ubuntu packages are
+the latest ones on the build date.
+
+[github/codeql-action/init](https://github.com/github/codeql-action),
+[github/codeql-action/analyze](https://github.com/github/codeql-action) and
+[actions/upload-pages-artifact](https://github.com/actions/upload-pages-
+artifact).Updates `github/codeql-action/init` from 4.39.6 to 4.39.7 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc86996
+00736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)Updates
+`github/codeql-action/analyze` from 4.39.6 to 4.39.7 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/819595899d1cfe1cc86996
+00736abce75d59edb3...536ab0cf61cdc964bbc218ac93b5274e7c297b2c)Updates
+`actions/upload-pages-artifact` from 5.0.0 to 5.0.1 - [Release
+notes](https://github.com/actions/upload-pages-artifact/releases) -
+
+[Commits](https://github.com/actions/upload-pages-artifact/compare/fc324d3547104
+276b827a68afc52ff2a11cc49c9...184611a949513b20f61dfa428290541c8711cfdf)---
+updated-dependencies: - dependency-name: github/codeql-action/init   dependency-
+version: 4.39.7   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.7   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions - dependency-name: actions/upload-pages-artifact   dependency-
+version: 5.0.1   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions ...  Signed-off-by:
+dependabot[bot] <support@github.com>
+
+ghcr.io/westes/flex-
+ci@sha256:053403987681b7ed996ffd670481753d05a0407d8f29e60c9b0ea0c9ecb7b604.Built
+on 2026-12-21 by the Build CI image workflow, from commit
+dff82724c44a51c4ea8f274124eadb0f5da2b24e.  Run:
+https://github.com/westes/flex/actions/runs/50827641978 Base:
+ubuntu:22.04, pinned at
+
+sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.Added to
+it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5, which a
+git checkout needs to build its scanner.  The Ubuntu packages are
+the latest ones on the build date.
+
+ghcr.io/westes/flex-
+ci@sha256:0e9e00f6a43ab9c2d079341f657d3386c088e90d3ab0446ebb3aaa60fbef9c34.Built
+on 2026-12-21 by the Build CI image workflow, from commit
+acc82319f4df3ddea53e7356ff913a13fd80ad97.  Run:
+https://github.com/westes/flex/actions/runs/50814520869 Base:
+ubuntu:22.04, pinned at
+
+sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.Added to
+it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5, which a
+git checkout needs to build its scanner.  The Ubuntu packages are
+the latest ones on the build date.
+
+ghcr.io/westes/flex-
+ci@sha256:3cf1467aa3680633c29119a5727cdd42d9f232d7a84c37d10cbcb0df90fa6924.Built
+on 2026-12-21 by the Build CI image workflow, from commit
+d8d7b0e3d93c50b07820d47c9191089b296d2edf.  Run:
+https://github.com/westes/flex/actions/runs/50789536341 Base:
+ubuntu:22.04, pinned at
+
+sha256:e0f80c829509ef4df9e76bd8944eb7b8ec25cbb379b112a7f9448b2c77a77c9b.Added to
+it: GNU gettext 1.0, libtool 2.6.2, and flex 2.6.5, which a
+git checkout needs to build its scanner.  The Ubuntu packages are
+the latest ones on the build date.
+
+ghcr.io/westes/flex-
+ci@sha256:e7d136e2de403d6967537c97d2bd456c890f830d7f9500439d130aa2d4eec038.
+
+[github/codeql-action/analyze](https://github.com/github/codeql-action).Updates
+`github/codeql-action/init` from 4.39.5 to 4.39.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
+07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)Updates
+`github/codeql-action/analyze` from 4.39.5 to 4.39.6 - [Release
+notes](https://github.com/github/codeql-action/releases) -
+
+[Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)-
+
+[Commits](https://github.com/github/codeql-action/compare/915412ff23e8b7659517e6
+07487dbeae018f2934...819595899d1cfe1cc8699600736abce75d59edb3)--- updated-
+dependencies: - dependency-name: github/codeql-action/init   dependency-version:
+4.39.6   dependency-type: direct:production   update-type: version-
+update:semver-patch   dependency-group: github-actions - dependency-name:
+github/codeql-action/analyze   dependency-version: 4.39.6   dependency-type:
+direct:production   update-type: version-update:semver-patch   dependency-group:
+github-actions ...  Signed-off-by: dependabot[bot] <support@github.com>
+
+ghcr.io/westes/flex-
+ci@sha256:b3022b4a0631c728fc76172fc92b515d831d7b53a954b6dde6217791bf272fb7.
+
+--===============2911916966802157520==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-rsync-upgrade-3.5.2-3.5.3.patch"
+ filename="0001-flex-upgrade-2.7.18-2.7.27.patch"
 
-RnJvbSA4NmY0NDgxOTE5MTk0YjRiOWJlNDJhYTQwNzk4MzA0YTEzNzA1Mjk3IE1vbiBTZXAgMTcg
+RnJvbSBlN2M4NTBhMjA5ZDFlYWVmZTcxNTQ1NDcwMmI2MTJkYjcyOGI1MWNmIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFR1ZSwgMjkgRGVjIDIwMjYgMTA6NDA6MjQgKzAwMDAKU3ViamVjdDogW1BBVENIXSBy
-c3luYzogdXBncmFkZSAzLjUuMiAtPiAzLjUuMwoKIyBORVdTIGZvciByc3luYyAzLjUuMyAoMjkg
-RGVjIDIwMjYpCiMjIENoYW5nZXMgaW4gdGhpcyB2ZXJzaW9uOgoKIyMjIFNFQ1VSSVRZIEZJWEVT
-OgotIENWRS0yMDI2LTE1NTgzNCAoTUVESVVNKTogQSBkYWVtb24gdXNlciBjb3VsZCBza2lwIHRo
-ZWlyIG93biBgZGVueWAgb3IgYHJvYAogIHJ1bGUgaW4gYGF1dGggdXNlcnNgIGJ5IGNoYW5naW5n
-IHRoZSBjYXNlIG9mIHRoZWlyIHVzZXJuYW1lLiBSc3luYyBtYXRjaGVzCiAgdXNlcm5hbWVzIGV4
-YWN0bHkgYnV0IHRoZSBzeXN0ZW0ncyBhY2NvdW50IGxvb2t1cCBtYXkgaWdub3JlIGNhc2UuIFdp
-dGgKICBgYWxpY2U6ZGVueSwgQHN0YWZmYCwgbG9nZ2luZyBpbiBhcyBgQUxJQ0VgIHdpdGggdGhl
-IHBhc3N3b3JkIGZvciBgQHN0YWZmYAogIHdhcyBhY2NlcHRlZC4gQSB1c2VybmFtZSB3aGljaCBk
-aWZmZXJzIGZyb20gdGhlIGFjY291bnQncyBvd24gc3BlbGxpbmcgaXMgbm93CiAgcmVmdXNlZCB3
-aGVuIGFuIGBAZ3JvdXBgIHJ1bGUgaXMgcmVhY2hlZC4gUmVwb3J0ZWQgYnkgQ2hyaXN0b3BoZXIg
-TWVuZwogIChjaWNrdSkuCi0gQ1ZFLTIwMjYtMTU1ODM1IChNRURJVU0pOiBEYWVtb24gYEBncm91
-cGAgcnVsZXMgY291bGQgY2hlY2sgdGhlIGdyb3VwcyBvZiB0aGUKICB3cm9uZyBhY2NvdW50IHdo
-ZW4gYWNjb3VudHMgc2hhcmUgYSBVSUQuIEEgdXNlciBjb3VsZCBnYWluIGFjY2VzcyBnaXZlbiB0
-bwogIHRoZSBvdGhlciBhY2NvdW50IG9yIHNraXAgYSBgZGVueWAgb3IgYHJvYCBydWxlIGZvciB0
-aGVpciBvd24gZ3JvdXAuIEdyb3VwcwogIGFyZSBub3cgbG9va2VkIHVwIGJ5IHRoZSB1c2VybmFt
-ZSB3aGljaCBsb2dnZWQgaW4uIFJlcG9ydGVkIGJ5IFppbmFuIFdlaQogICh3ZWl6bjExKS4KLSBS
-ZWZ1c2VkIGEgZGFlbW9uIGxvZ2luIHdoZW4gdGhlIGdyb3VwIGxvb2t1cCBmb3IgYSByZWFsIGFj
-Y291bnQgZmFpbHMgaW5zdGVhZAogIG9mIHNraXBwaW5nIHRoZSBgQGdyb3VwYCBydWxlIGFuZCBj
-b250aW51aW5nIHRvIGEgbGF0ZXIgb25lLgoKIyMjIEJVRyBGSVhFUzoKLSBUcmVhdGVkIHVuc3Vw
-cG9ydGVkIG5vLWZvbGxvdyBzeW1saW5rIGNobW9kIG9wZXJhdGlvbnMgYXMgc2tpcHBlZCByYXRo
-ZXIgdGhhbgogIHRyYW5zZmVyIGZhaWx1cmVzLiBUaGlzIHJlc3RvcmVzIHN5bWxpbmsgY29waWVz
-IGZyb20gc3lzdGVtcyB3aGljaCBwcmVzZXJ2ZQogIG5vbi1kZWZhdWx0IHN5bWxpbmsgbW9kZXMg
-dG8gcmVjZWl2ZXJzIHdoaWNoIGNhbm5vdCBzZXQgdGhlbS4KLSBQcmVzZXJ2ZWQgZmFrZS1zdXBl
-ciBhY2Nlc3MgYW5kIGRlZmF1bHQgQUNMIHJlY29yZHMgZHVyaW5nIHRoZSB4YXR0ciBkZWxldGlv
-bgogIHBhc3MuIEFDTCByZWNvcmRzIHJlbWFpbiBvd25lZCBieSBgLS1hY2xzYCByYXRoZXIgdGhh
-biBiZWluZyByZW1vdmVkIGJ5CiAgYC0teGF0dHJzYC4KLSBGaXhlZCBgLS1jb3B5LWFzYCB3aXRo
-IGEgbnVtZXJpYyB1c2VyIElEIHNvIHN1cHBsZW1lbnRhcnkgZ3JvdXBzIGFyZQogIGluaXRpYWxp
-c2VkIGZvciB0aGUgcmVzb2x2ZWQgYWNjb3VudCBuYW1lLgotIFByZXNlcnZlZCBrbm93bi1uYW1l
-IG9wZXJhdGlvbnMgYmVuZWF0aCBzZWFyY2hhYmxlIGJ1dCB1bnJlYWRhYmxlIGRpcmVjdG9yaWVz
-CiAgb24gbWFjT1MuIE5hdGl2ZSBjb25maWd1cmF0aW9uIG5vdyBwcm92ZXMgbG9va3VwLCBjcmVh
-dGlvbiwKICBwZXJtaXNzaW9uLXJldm9jYXRpb24gYW5kIG5vLWZvbGxvdyBiZWhhdmlvdXIgYmVm
-b3JlIHNlbGVjdGluZyBhIHRyYXZlcnNhbAogIGRlc2NyaXB0b3IuIFVudmVyaWZpZWQgdGFyZ2V0
-cyBmYWlsIGNsb3NlZCBpbnN0ZWFkIG9mIHVzaW5nIHJhY2VhYmxlIHBhdGhzLgotIFJlamVjdGVk
-IGNvbmZpZyBhbmQgZmlsdGVyIGZpbGVzIGFmdGVyIHJlYWQgb3Igc3RyZWFtIHNldHVwIGVycm9y
-cyBpbnN0ZWFkCiAgb2YgYWNjZXB0aW5nIHBhcnRpYWwgY29udGVudHMuIE1PVEQgYW5kIGAtLWVh
-cmx5LWlucHV0YCByZWFkcyBub3cgc3RvcCBvbgogIEkvTyBlcnJvcnMgaW5zdGVhZCBvZiBsb29w
-aW5nOyBpbnRlcnJ1cHRlZCByZWFkcyByZXRhaW4gdGhlaXIgZGF0YS4KLSBGaXhlZCBhbiBvdXQt
-b2YtYm91bmRzIHJlYWQgd2hpbGUgcmVwb3J0aW5nIGFuIGluY29tcGxldGUgZGFlbW9uIGNvbmZp
-ZwogIHNlY3Rpb24gaGVhZGVyLgotIFByZXNlcnZlZCBzZW5kZXIgZmlsZS1vcGVuIGVycm9ycyB3
-aGVuIGNsb3NpbmcgYSBoZWxkIGRpcmVjdG9yeSBkZXNjcmlwdG9yCiAgZHVyaW5nIGAtLWNvcHkt
-bGlua3NgIHRyYW5zZmVycy4KLSBDaGFuZ2VkIHRvIGAvYCBpbW1lZGlhdGVseSBhZnRlciBhIG1v
-ZHVsZSBjaHJvb3QsIGJlZm9yZSBzZWxlY3RpbmcgYW4gaW5uZXIKICBtb2R1bGUgZGlyZWN0b3J5
-LiBBIGZhaWxlZCB3b3JraW5nLWRpcmVjdG9yeSByZXNldCBhYm9ydHMgdGhlIGNvbm5lY3Rpb24u
-Ci0gUHJlc2VydmVkIGV4aXN0aW5nIGRlc3RpbmF0aW9uIGRhdGEgd2hlbiBgLS1hcHBlbmRgIG9y
-IGAtLWFwcGVuZC12ZXJpZnlgIGlzCiAgY29tYmluZWQgd2l0aCBgLS1zcGFyc2VgLiBBIHJlc3Vt
-ZWQgdHJhbnNmZXIgY291bGQgcmVwbGFjZSB0aGUgZXhpc3RpbmcKICBwcmVmaXggd2l0aCBhIGhv
-bGUuCi0gUmVmdXNlZCBhbiBgLS1pbnBsYWNlYCB1cGRhdGUgd2hlbiBpdHMgYC0tYmFja3VwYCBj
-b3B5IGNhbm5vdCBiZSBjb21wbGV0ZWx5CiAgd3JpdHRlbiwgZ2l2ZW4gaXRzIHhhdHRycyBvciBj
-bG9zZWQuIFRoZSBvbmx5IGNvcHkgb2YgdGhlIG9sZCBkYXRhIGNvdWxkCiAgcHJldmlvdXNseSBi
-ZSBvdmVyd3JpdHRlbiBhZnRlciB0aGUgYmFja3VwIGhhZCBmYWlsZWQuCi0gUmV0dXJuZWQgZXhp
-dCBjb2RlIDIzIHdoZW4gYW4gdXBkYXRlIGlzIGRpc2NhcmRlZCBiZWNhdXNlIGl0cyBiYWNrdXAg
-b3IgaXRzCiAgYC0tZGVsYXktdXBkYXRlc2Agc3RhZ2luZyBkaXJlY3RvcnkgY291bGQgbm90IGJl
-IGNyZWF0ZWQuIFRoZSBvbGQgZmlsZSB3YXMKICBrZXB0IGJ1dCB0aGUgcnVuIGNvdWxkIHJlcG9y
-dCBzdWNjZXNzLgotIFJlcG9ydGVkIGAtLWRlbGV0ZS1kZWxheWAgZmFpbHVyZXMgd2hpY2ggbGVh
-dmUgcXVldWVkIGRlbGV0aW9ucyB1bmRvbmUuCiAgV2l0aG91dCBpbmNyZW1lbnRhbCByZWN1cnNp
-b24gYSBmYWlsZWQgcXVldWUgZmFsbHMgYmFjayB0bwogIGAtLWRlbGV0ZS1hZnRlcmAuCi0gUmVw
-b3J0ZWQgcmVhZCBlcnJvcnMgb24gYC0tZmlsZXMtZnJvbWAgaW5wdXQgaW5zdGVhZCBvZiB0cmVh
-dGluZyB0aGUgbmFtZXMKICByZWFkIHNvIGZhciBhcyB0aGUgY29tcGxldGUgbGlzdC4KLSBSZXR1
-cm5lZCBleGl0IGNvZGUgMjMgcmF0aGVyIHRoYW4gMjQgd2hlbiBhIHRyYW5zZmVyIGVycm9yIGFu
-ZCBhIHZhbmlzaGVkCiAgc291cmNlIGZpbGUgb2NjdXIgaW4gdGhlIHNhbWUgcnVuLgotIFJldHVy
-bmVkIGV4aXQgY29kZSAyMyBmcm9tIGAtLXJlYWQtYmF0Y2hgIHdoZW4gYSBmaWxlIGZhaWxzIHZl
-cmlmaWNhdGlvbiBhbmQKICB0aGUgYmF0Y2ggaGFzIG5vIHJlc2VuZCBmb3IgaXQuIFRoZSBydW4g
-Y291bGQgaGFuZyBvciwgd2l0aG91dCBpbmNyZW1lbnRhbAogIHJlY3Vyc2lvbiwgcmVwb3J0IHN1
-Y2Nlc3MgKCMxMjQ4KS4KLSBLZXB0IHVud3JpdHRlbiBkYXRhIGluIG9yZGVyIGFmdGVyIGEgZmFp
-bGVkIGJ1ZmZlcmVkIHdyaXRlIHNvIGEgbGF0ZXIgZmx1c2gKICBjYW5ub3QgcmVwZWF0IG9yIHNr
-aXAgcGFydCBvZiBhIGZpbGUuCi0gRml4ZWQgaGFuZ3Mgd2l0aCBgLS1oYXJkLWxpbmtzYCBhZnRl
-ciBhIHNvdXJjZSBmaWxlIGNhbm5vdCBiZSBvcGVuZWQsIGEKICB0cmFuc2ZlciBmYWlscyBvciBh
-biBgLS1pbnBsYWNlYCBiYWNrdXAgZmFpbHMuCi0gRmluaXNoZWQgaGFyZC1saW5rZWQgZmlsZXMg
-d2hpY2ggYXJlIHN0aWxsIGJlaW5nIHNlbnQgYmVmb3JlIGVuZGluZyBhIHRyYW5zZmVyCiAgd2l0
-aG91dCBpbmNyZW1lbnRhbCByZWN1cnNpb24uIEEgZmlsZSB3aGljaCBjb3VsZCBub3QgYmUgb3Bl
-bmVkIG9yIGhhZCB0byBiZQogIHNlbnQgYWdhaW4gY291bGQgZW5kIHRoZSBydW4gd2l0aCBhIHBy
-b3RvY29sIGVycm9yLgotIFNlbnQgYSBoYXJkLWxpbmtlZCBmaWxlIGFnYWluIHdoZW4gaXRzIGRh
-dGEgZmFpbGVkIHZlcmlmaWNhdGlvbiBhbmQgb3RoZXIKICBtZW1iZXJzIG9mIHRoZSBncm91cCB3
-ZXJlIHdhaXRpbmcgZm9yIGl0LiBQcmV2aW91c2x5IGl0IGtlcHQgdGhlIHdyb25nIGRhdGEKICBh
-bmQgdGhlIG90aGVyIG1lbWJlcnMgd2VyZSBtaXNzaW5nIHdoaWxlIHRoZSBydW4gcmVwb3J0ZWQg
-c3VjY2VzcyBvciBodW5nLgotIENvbnRpbnVlZCB3aXRoIGxhdGVyIHNvdXJjZXMgYWZ0ZXIgYSBz
-b3VyY2UgZGlyZWN0b3J5IGRpc2FwcGVhcnMgZHVyaW5nIGEKICB0cmFuc2Zlci4gRXZlcnl0aGlu
-ZyBhZnRlciBpdCB3YXMgc2tpcHBlZCBiZWZvcmUuCi0gUHJlc2VydmVkIGRpcmVjdG9yaWVzIGFu
-ZCB0aGVpciByZXF1ZXN0ZWQgYXR0cmlidXRlcyBpbiBgLS1iYWNrdXAtZGlyYCB3aGVuCiAgcmVt
-b3ZpbmcgdGhlbSBkdXJpbmcgYSBkZWxldGlvbiBwYXNzLiBUaGUgb3JpZ2luYWwgZGlyZWN0b3J5
-IGlzIGxlZnQgaW4gcGxhY2UKICBpZiBpdHMgYmFja3VwIGZhaWxzLgotIFRvbGVyYXRlZCBhIHJl
-ZnVzZWQgcGVybWlzc2lvbiBjaGFuZ2Ugd2hlbiBuZWl0aGVyIGAtLXBlcm1zYCBub3IKICBgLS1l
-eGVjdXRhYmlsaXR5YCB3YXMgcmVxdWVzdGVkLiBUaGlzIHJlc3RvcmVzIGNvcGllcyB0byBmaWxl
-c3lzdGVtcyB3aGljaAogIHJlamVjdCBjaG1vZC4KLSBTa2lwcGVkIFNvbGFyaXMgZG9vcnMgYW5k
-IGV2ZW50IHBvcnRzIGFuZCBCU0Qgd2hpdGVvdXRzIGluc3RlYWQgb2YgYWJvcnRpbmcKICB0aGUg
-dHJhbnNmZXIgd2l0aCBhbiBpbnZhbGlkIGZpbGUgbW9kZSBlcnJvciAoIzExNDMpLgotIFJlc3Rv
-cmVkIHRyYW5zZmVycyB0byBBbmRyb2lkIHNoYXJlZCBzdG9yYWdlLCB3aGVyZSBhIHBhcmVudCBk
-aXJlY3RvcnkgY2FuCiAgYmUgb3BlbmVkIGJ1dCBub3QgaW5zcGVjdGVkLiBUaGVzZSBoYXZlIGZh
-aWxlZCBzaW5jZSAzLjUKCltDaGFuZ2Vsb2cgdHJ1bmNhdGVkIGFzIGl0IGV4Y2VlZHMgNTAwMCBj
-aGFyYWN0ZXJzOwp0aGUgZnVsbCBjaGFuZ2Vsb2cgY2FuIGJlIGZvdW5kIGluIGFuIGF0dGFjaG1l
-bnQgdG8gdGhlIEFVSCBlbWFpbF0KLS0tCiAuLi4tcHJvdG90eXBlcy10by1mdW5jdGlvbi1kZWNs
-YXJhdGlvbnMucGF0Y2ggfCAyMCArKysrKysrKystLS0tLS0tLS0tCiAuLi4vcnN5bmMvZmlsZXMv
-ZGV0ZXJtaXNtLnBhdGNoICAgICAgICAgICAgICAgfCAgNCArKy0tCiAuLi4vcnN5bmMvZmlsZXMv
-bWFrZWZpbGUtbm8tcmVidWlsZC5wYXRjaCAgICAgfCAgNiArKystLS0KIC4uLi9yc3luYy97cnN5
-bmNfMy41LjIuYmIgPT4gcnN5bmNfMy41LjMuYmJ9ICB8ICAyICstCiA0IGZpbGVzIGNoYW5nZWQs
-IDE2IGluc2VydGlvbnMoKyksIDE2IGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1k
-ZXZ0b29scy9yc3luYy97cnN5bmNfMy41LjIuYmIgPT4gcnN5bmNfMy41LjMuYmJ9ICg5NyUpCgpk
-aWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3JzeW5jL2ZpbGVzLzAwMDEtQWRkLW1p
-c3NpbmctcHJvdG90eXBlcy10by1mdW5jdGlvbi1kZWNsYXJhdGlvbnMucGF0Y2ggYi9tZXRhL3Jl
-Y2lwZXMtZGV2dG9vbHMvcnN5bmMvZmlsZXMvMDAwMS1BZGQtbWlzc2luZy1wcm90b3R5cGVzLXRv
-LWZ1bmN0aW9uLWRlY2xhcmF0aW9ucy5wYXRjaAppbmRleCA5ZjI3MWZhNmUyLi5jNGRmZDVhMDMy
-IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcnN5bmMvZmlsZXMvMDAwMS1BZGQt
-bWlzc2luZy1wcm90b3R5cGVzLXRvLWZ1bmN0aW9uLWRlY2xhcmF0aW9ucy5wYXRjaAorKysgYi9t
-ZXRhL3JlY2lwZXMtZGV2dG9vbHMvcnN5bmMvZmlsZXMvMDAwMS1BZGQtbWlzc2luZy1wcm90b3R5
-cGVzLXRvLWZ1bmN0aW9uLWRlY2xhcmF0aW9ucy5wYXRjaApAQCAtMSw0ICsxLDQgQEAKLUZyb20g
-NWRiNjE4NWU5NTkyOWI3ZWRjNjY1YjVmMDI5ZmZkNmE2ZjkwMGViMyBNb24gU2VwIDE3IDAwOjAw
-OjAwIDIwMDEKK0Zyb20gNDAzZjM2MDhiMGI0MWM5MjBiZjU3NDA2NDMzMGU3YjM3NTdjNWM2MSBN
-b24gU2VwIDE3IDAwOjAwOjAwIDIwMDEKIEZyb206IEtoZW0gUmFqIDxyYWoua2hlbUBnbWFpbC5j
-b20+CiBEYXRlOiBNb24sIDI5IEF1ZyAyMDIyIDE5OjUzOjI4IC0wNzAwCiBTdWJqZWN0OiBbUEFU
-Q0hdIEFkZCBtaXNzaW5nIHByb3RvdHlwZXMgdG8gZnVuY3Rpb24gZGVjbGFyYXRpb25zCkBAIC0y
-NCwxMCArMjQsMTAgQEAgU2lnbmVkLW9mZi1ieTogQXJjaGFuYSBQb2xhbXBhbGxpIDxhcmNoYW5h
-LnBvbGFtcGFsbGlAd2luZHJpdmVyLmNvbT4KICA0IGZpbGVzIGNoYW5nZWQsIDQgaW5zZXJ0aW9u
-cygrKSwgNCBkZWxldGlvbnMoLSkKIAogZGlmZiAtLWdpdCBhL2NoZWNrc3VtLmMgYi9jaGVja3N1
-bS5jCi1pbmRleCA0YzkxYzJiLi5iMzYzNWEwIDEwMDY0NAoraW5kZXggNGRiMDlhMC4uNDI0ODcx
-YyAxMDA2NDQKIC0tLSBhL2NoZWNrc3VtLmMKICsrKyBiL2NoZWNrc3VtLmMKLUBAIC03OTYsNyAr
-Nzk2LDcgQEAgc3RhdGljIHZvaWQgdmVyaWZ5X2RpZ2VzdChzdHJ1Y3QgbmFtZV9udW1faXRlbSAq
-bm5pLCBCT09MIGNoZWNrX2F1dGhfbGlzdCkKK0BAIC04ODQsNyArODg0LDcgQEAgc3RhdGljIHZv
-aWQgdmVyaWZ5X2RpZ2VzdChzdHJ1Y3QgbmFtZV9udW1faXRlbSAqbm5pLCBCT09MIGNoZWNrX2F1
-dGhfbGlzdCkKICB9CiAgI2VuZGlmCiAgCkBAIC0zNyw3ICszNyw3IEBAIGluZGV4IDRjOTFjMmIu
-LmIzNjM1YTAgMTAwNjQ0CiAgI2lmIGRlZmluZWQgU1VQUE9SVF9YWEgzIHx8IGRlZmluZWQgVVNF
-X09QRU5TU0wKICAJc3RydWN0IG5hbWVfbnVtX2l0ZW0gKm5uaTsKIGRpZmYgLS1naXQgYS9leGNs
-dWRlLmMgYi9leGNsdWRlLmMKLWluZGV4IDc0NzZmNmEuLmI5MzlhMGMgMTAwNjQ0CitpbmRleCBh
-N2QwMjdkLi5lMGQwMGRlIDEwMDY0NAogLS0tIGEvZXhjbHVkZS5jCiArKysgYi9leGNsdWRlLmMK
-IEBAIC00NjAsNyArNDYwLDcgQEAgdm9pZCBpbXBsaWVkX2luY2x1ZGVfcGFydGlhbF9zdHJpbmco
-Y29uc3QgY2hhciAqc19zdGFydCwgY29uc3QgY2hhciAqc19lbmQpCkBAIC01MCwxMSArNTAsMTEg
-QEAgaW5kZXggNzQ3NmY2YS4uYjkzOWEwYyAxMDA2NDQKICAJaWYgKHBhcnRpYWxfc3RyaW5nX2J1
-ZikgewogIAkJaWYgKHBhcnRpYWxfc3RyaW5nX2xlbikKIGRpZmYgLS1naXQgYS9sb2cuYyBiL2xv
-Zy5jCi1pbmRleCBiZjMwZGY5Li43ZGE4MzFiIDEwMDY0NAoraW5kZXggYTg3NTM1My4uZjZmOTYz
-YiAxMDA2NDQKIC0tLSBhL2xvZy5jCiArKysgYi9sb2cuYwotQEAgLTE0Nyw3ICsxNDcsNyBAQCBz
-dGF0aWMgdm9pZCBsb2dpdChpbnQgcHJpb3JpdHksIGNvbnN0IGNoYXIgKmJ1ZikKLSAJfQorQEAg
-LTIwMyw3ICsyMDMsNyBAQCBzdGF0aWMgdm9pZCBsb2dpdChpbnQgcHJpb3JpdHksIGNvbnN0IGNo
-YXIgKmJ1Ziwgc2l6ZV90IGxlbikKKyAJZmx1c2hfbG9nX3N0cmVhbShsb2dmaWxlX2ZwKTsKICB9
-CiAgCiAtc3RhdGljIHZvaWQgc3lzbG9nX2luaXQoKQpAQCAtNjMsMTAgKzYzLDEwIEBAIGluZGV4
-IGJmMzBkZjkuLjdkYTgzMWIgMTAwNjQ0CiAgCWludCBvcHRpb25zID0gTE9HX1BJRDsKICAKIGRp
-ZmYgLS1naXQgYS9tYWluLmMgYi9tYWluLmMKLWluZGV4IDYzYzM1YTEuLjJkMGMxNjUgMTAwNjQ0
-CitpbmRleCA0YzY5N2JiLi40ODIyYzEzIDEwMDY0NAogLS0tIGEvbWFpbi5jCiArKysgYi9tYWlu
-LmMKLUBAIC0yNTAsNyArMjUwLDcgQEAgdm9pZCByZWFkX2RlbF9zdGF0cyhpbnQgZikKK0BAIC0y
-NzIsNyArMjcyLDcgQEAgdm9pZCByZWFkX2RlbF9zdGF0cyhpbnQgZikKICAJc3RhdHMuZGVsZXRl
-ZF9maWxlcyArPSBzdGF0cy5kZWxldGVkX3NwZWNpYWxzID0gcmVhZF92YXJpbnRfYm91bmRlZChm
-LCAwLCBNQVhfV0lSRV9ERUxfU1RBVCwgImRlbGV0ZWRfc3BlY2lhbHMiKTsKICB9CiAgCkBAIC03
-NCw0ICs3NCw0IEBAIGluZGV4IDYzYzM1YTEuLjJkMGMxNjUgMTAwNjQ0CiArc3RhdGljIHZvaWQg
-YmVjb21lX2NvcHlfYXNfdXNlcih2b2lkKQogIHsKICAJY2hhciAqZ25hbWU7Ci0gCXVpZF90IHVp
-ZDsKKyAJY29uc3Qgc3RydWN0IHBhc3N3ZCAqcHcgPSBOVUxMOwpkaWZmIC0tZ2l0IGEvbWV0YS9y
-ZWNpcGVzLWRldnRvb2xzL3JzeW5jL2ZpbGVzL2RldGVybWlzbS5wYXRjaCBiL21ldGEvcmVjaXBl
-cy1kZXZ0b29scy9yc3luYy9maWxlcy9kZXRlcm1pc20ucGF0Y2gKaW5kZXggODg4M2Y5ZmZhYi4u
-ZTc2ZGNlMDJjZCAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3JzeW5jL2ZpbGVz
-L2RldGVybWlzbS5wYXRjaAorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcnN5bmMvZmlsZXMv
-ZGV0ZXJtaXNtLnBhdGNoCkBAIC0xLDQgKzEsNCBAQAotRnJvbSA2MzdkM2U2ZGQ2NDE0Yzg5YjNh
-MGU5NmVjY2JiOGIzN2QxNzlhY2VjIE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQorRnJvbSA1OTE5
-MmZkMzc0YmZlMDczOWE2MzU0YWFhM2NmYTk4NWM1NmU2M2RkIE1vbiBTZXAgMTcgMDA6MDA6MDAg
-MjAwMQogRnJvbTogUmljaGFyZCBQdXJkaWUgPHJpY2hhcmQucHVyZGllQGxpbnV4Zm91bmRhdGlv
-bi5vcmc+CiBEYXRlOiBTdW4sIDIxIEZlYiAyMDIxIDA5OjQ1OjQ4ICswMDAwCiBTdWJqZWN0OiBb
-UEFUQ0hdIHJzeW5jOiBGaXggYSBmaWxlIHNvcnRpbmcgZGV0ZXJtaW5pc20gaXNzdWUKQEAgLTI1
-LDcgKzI1LDcgQEAgaHR0cHM6Ly9naXRodWIuY29tL1dheW5lRC9yc3luYy9jb21taXQvZDMwODVm
-N2FkZDM4YTVjZjgzM2EwYjMxY2IwNjM3ZmY0NmM4MGY4ZAogIDEgZmlsZSBjaGFuZ2VkLCA1IGlu
-c2VydGlvbnMoKykKIAogZGlmZiAtLWdpdCBhL01ha2VmaWxlLmluIGIvTWFrZWZpbGUuaW4KLWlu
-ZGV4IDlkZTY4N2UuLjQ0YThlZTYgMTAwNjQ0CitpbmRleCAzZjkwYjJiLi45ZGUwNjU2IDEwMDY0
-NAogLS0tIGEvTWFrZWZpbGUuaW4KICsrKyBiL01ha2VmaWxlLmluCiBAQCAtMjgsNiArMjgsMTEg
-QEAgTUtESVJfUD1ATUtESVJfUEAKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9y
-c3luYy9maWxlcy9tYWtlZmlsZS1uby1yZWJ1aWxkLnBhdGNoIGIvbWV0YS9yZWNpcGVzLWRldnRv
-b2xzL3JzeW5jL2ZpbGVzL21ha2VmaWxlLW5vLXJlYnVpbGQucGF0Y2gKaW5kZXggNDczNGYyYzdj
-NC4uZDY0NDdlYTNjNyAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3JzeW5jL2Zp
-bGVzL21ha2VmaWxlLW5vLXJlYnVpbGQucGF0Y2gKKysrIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xz
-L3JzeW5jL2ZpbGVzL21ha2VmaWxlLW5vLXJlYnVpbGQucGF0Y2gKQEAgLTEsNCArMSw0IEBACi1G
-cm9tIDc5YjMxOTRlZmZmN2U1NWFlOWQwZmFkYzQwZDQ1YmVjNGJkMzdlYTcgTW9uIFNlcCAxNyAw
-MDowMDowMCAyMDAxCitGcm9tIDVjMDYzNzFjNWQ3MDEzYmNjNmU4YmJkNjhiYTcxMTFjZDlkM2Y1
-MTcgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCiBGcm9tOiBSb3NzIEJ1cnRvbiA8cm9zcy5idXJ0
-b25AaW50ZWwuY29tPgogRGF0ZTogVHVlLCAxMiBBcHIgMjAxNiAxNTo1MTo1NCArMDEwMAogU3Vi
-amVjdDogW1BBVENIXSByc3luYzogcmVtb3ZlIHVwc3RyZWFtJ3MgcmVidWlsZCBsb2dpYwpAQCAt
-MTMsMTAgKzEzLDEwIEBAIFNpZ25lZC1vZmYtYnk6IFJvc3MgQnVydG9uIDxyb3NzLmJ1cnRvbkBp
-bnRlbC5jb20+CiAgMSBmaWxlIGNoYW5nZWQsIDU0IGRlbGV0aW9ucygtKQogCiBkaWZmIC0tZ2l0
-IGEvTWFrZWZpbGUuaW4gYi9NYWtlZmlsZS5pbgotaW5kZXggM2E1ZDUwOS4uOWRlNjg3ZSAxMDA2
-NDQKK2luZGV4IDNkNDg2MTQuLjNmOTBiMmIgMTAwNjQ0CiAtLS0gYS9NYWtlZmlsZS5pbgogKysr
-IGIvTWFrZWZpbGUuaW4KLUBAIC0zMDYsNjAgKzMwNiw2IEBAIGNvbmY6IGNvbmZpZ3VyZS5zaCBj
-b25maWcuaC5pbgorQEAgLTM0NSw2MCArMzQ1LDYgQEAgY29uZjogY29uZmlndXJlLnNoIGNvbmZp
-Zy5oLmluCiAgLlBIT05ZOiBnZW4KICBnZW46IGNvbmYgcHJvdG8uaCBtYW4gZ2l0LXZlcnNpb24u
-aAogIApkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3JzeW5jL3JzeW5jXzMuNS4y
-LmJiIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3JzeW5jL3JzeW5jXzMuNS4zLmJiCnNpbWlsYXJp
-dHkgaW5kZXggOTclCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9yc3luYy9yc3lu
-Y18zLjUuMi5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3JzeW5jL3JzeW5jXzMu
-NS4zLmJiCmluZGV4IDI5OWI0NDQ4OTguLjJiN2M1ODRiOGIgMTAwNjQ0Ci0tLSBhL21ldGEvcmVj
-aXBlcy1kZXZ0b29scy9yc3luYy9yc3luY18zLjUuMi5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2
-dG9vbHMvcnN5bmMvcnN5bmNfMy41LjMuYmIKQEAgLTE2LDcgKzE2LDcgQEAgU1JDX1VSSSA9ICJo
-dHRwczovL2Rvd25sb2FkLnNhbWJhLm9yZy9wdWIvJHtCUE59L3NyYy8ke0JQfS50YXIuZ3ogXAog
-ICAgICAgICAgICBmaWxlOi8vZGV0ZXJtaXNtLnBhdGNoIFwKICAgICAgICAgICAgZmlsZTovLzAw
-MDEtQWRkLW1pc3NpbmctcHJvdG90eXBlcy10by1mdW5jdGlvbi1kZWNsYXJhdGlvbnMucGF0Y2gg
-XAogICAgICAgICAgICAiCi1TUkNfVVJJW3NoYTI1NnN1bV0gPSAiYTEwZDU5MTgyNTI1MWUwNzBm
-NzRjOThkZjNkYWFkMTk1ZGVmNGVkODFiNGEyZGUxNjE2OTAyNmFlYTMzZjZjOCIKK1NSQ19VUklb
-c2hhMjU2c3VtXSA9ICI1ZTdiZjU4MTc0NmU4OWJjZWI4ZjA3ZWUwNzM3ZThlNTA3Y2U4NTAyYTkz
-OTM1NGEyNGRhMTQxMWM0ZGM4NDQ2IgogCiAjIE91dC1vZi10cmVlIGJ1aWxkcyBkb24ndCBpbnN0
-YWxsIHRoZSBkb2N1bWVudGF0aW9uIGN1cnJlbnRseQogIyBodHRwczovL2dpdGh1Yi5jb20vUnN5
-bmNQcm9qZWN0L3JzeW5jL2lzc3Vlcy84NDYKLS0gCjIuNDcuMQoK
+CkRhdGU6IFR1ZSwgMjkgRGVjIDIwMjYgMDk6NDU6MTYgKzAwMDAKU3ViamVjdDogW1BBVENIXSBm
+bGV4OiB1cGdyYWRlIDIuNy4xOCAtPiAyLjcuMjcKCmdoY3IuaW8vd2VzdGVzL2ZsZXgtCmNpQHNo
+YTI1NjplMmQzMGE1N2UzM2RmMmRhNDMyMzllNDkyODYxYTRiMThkNGNhOTY1MGEyMzU4ZDg5ZDEy
+MjgyOWU5OGY5ODZmLkJ1aWx0Cm9uIDIwMjYtMTItMjggYnkgdGhlIEJ1aWxkIENJIGltYWdlIHdv
+cmtmbG93LCBmcm9tIGNvbW1pdAo2ZDE2N2E1NmNkOTNhOTU3MzIwNWNjM2U0YmQ4M2Q3MDgwNDBk
+N2IwLiAgUnVuOgpodHRwczovL2dpdGh1Yi5jb20vd2VzdGVzL2ZsZXgvYWN0aW9ucy9ydW5zLzUy
+MjY1NDA1NDczIEJhc2U6CnVidW50dToyMi4wNCwgcGlubmVkIGF0CgpzaGEyNTY6ZTBmODBjODI5
+NTA5ZWY0ZGY5ZTc2YmQ4OTQ0ZWI3YjhlYzI1Y2JiMzc5YjExMmE3Zjk0NDhiMmM3N2E3N2M5Yi5B
+ZGRlZCB0bwppdDogR05VIGdldHRleHQgMS4wLCBsaWJ0b29sIDIuNi4yLCBhbmQgZmxleCAyLjYu
+NSwgd2hpY2ggYQpnaXQgY2hlY2tvdXQgbmVlZHMgdG8gYnVpbGQgaXRzIHNjYW5uZXIuICBUaGUg
+VWJ1bnR1IHBhY2thZ2VzIGFyZQp0aGUgbGF0ZXN0IG9uZXMgb24gdGhlIGJ1aWxkIGRhdGUuCgpb
+Z2l0aHViL2NvZGVxbC1hY3Rpb24vaW5pdF0oaHR0cHM6Ly9naXRodWIuY29tL2dpdGh1Yi9jb2Rl
+cWwtYWN0aW9uKSwKW2dpdGh1Yi9jb2RlcWwtYWN0aW9uL2FuYWx5emVdKGh0dHBzOi8vZ2l0aHVi
+LmNvbS9naXRodWIvY29kZXFsLWFjdGlvbikgYW5kClthY3Rpb25zL3VwbG9hZC1wYWdlcy1hcnRp
+ZmFjdF0oaHR0cHM6Ly9naXRodWIuY29tL2FjdGlvbnMvdXBsb2FkLXBhZ2VzLQphcnRpZmFjdCku
+VXBkYXRlcyBgZ2l0aHViL2NvZGVxbC1hY3Rpb24vaW5pdGAgZnJvbSA0LjM5LjYgdG8gNC4zOS43
+IC0gW1JlbGVhc2UKbm90ZXNdKGh0dHBzOi8vZ2l0aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlv
+bi9yZWxlYXNlcykgLQoKW0NoYW5nZWxvZ10oaHR0cHM6Ly9naXRodWIuY29tL2dpdGh1Yi9jb2Rl
+cWwtYWN0aW9uL2Jsb2IvbWFpbi9DSEFOR0VMT0cubWQpLQoKW0NvbW1pdHNdKGh0dHBzOi8vZ2l0
+aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlvbi9jb21wYXJlLzgxOTU5NTg5OWQxY2ZlMWNjODY5
+OTYKMDA3MzZhYmNlNzVkNTllZGIzLi4uNTM2YWIwY2Y2MWNkYzk2NGJiYzIxOGFjOTNiNTI3NGU3
+YzI5N2IyYylVcGRhdGVzCmBnaXRodWIvY29kZXFsLWFjdGlvbi9hbmFseXplYCBmcm9tIDQuMzku
+NiB0byA0LjM5LjcgLSBbUmVsZWFzZQpub3Rlc10oaHR0cHM6Ly9naXRodWIuY29tL2dpdGh1Yi9j
+b2RlcWwtYWN0aW9uL3JlbGVhc2VzKSAtCgpbQ2hhbmdlbG9nXShodHRwczovL2dpdGh1Yi5jb20v
+Z2l0aHViL2NvZGVxbC1hY3Rpb24vYmxvYi9tYWluL0NIQU5HRUxPRy5tZCktCgpbQ29tbWl0c10o
+aHR0cHM6Ly9naXRodWIuY29tL2dpdGh1Yi9jb2RlcWwtYWN0aW9uL2NvbXBhcmUvODE5NTk1ODk5
+ZDFjZmUxY2M4Njk5NgowMDczNmFiY2U3NWQ1OWVkYjMuLi41MzZhYjBjZjYxY2RjOTY0YmJjMjE4
+YWM5M2I1Mjc0ZTdjMjk3YjJjKVVwZGF0ZXMKYGFjdGlvbnMvdXBsb2FkLXBhZ2VzLWFydGlmYWN0
+YCBmcm9tIDUuMC4wIHRvIDUuMC4xIC0gW1JlbGVhc2UKbm90ZXNdKGh0dHBzOi8vZ2l0aHViLmNv
+bS9hY3Rpb25zL3VwbG9hZC1wYWdlcy1hcnRpZmFjdC9yZWxlYXNlcykgLQoKW0NvbW1pdHNdKGh0
+dHBzOi8vZ2l0aHViLmNvbS9hY3Rpb25zL3VwbG9hZC1wYWdlcy1hcnRpZmFjdC9jb21wYXJlL2Zj
+MzI0ZDM1NDcxMDQKMjc2YjgyN2E2OGFmYzUyZmYyYTExY2M0OWM5Li4uMTg0NjExYTk0OTUxM2Iy
+MGY2MWRmYTQyODI5MDU0MWM4NzExY2ZkZiktLS0KdXBkYXRlZC1kZXBlbmRlbmNpZXM6IC0gZGVw
+ZW5kZW5jeS1uYW1lOiBnaXRodWIvY29kZXFsLWFjdGlvbi9pbml0ICAgZGVwZW5kZW5jeS0KdmVy
+c2lvbjogNC4zOS43ICAgZGVwZW5kZW5jeS10eXBlOiBkaXJlY3Q6cHJvZHVjdGlvbiAgIHVwZGF0
+ZS10eXBlOiB2ZXJzaW9uLQp1cGRhdGU6c2VtdmVyLXBhdGNoICAgZGVwZW5kZW5jeS1ncm91cDog
+Z2l0aHViLWFjdGlvbnMgLSBkZXBlbmRlbmN5LW5hbWU6CmdpdGh1Yi9jb2RlcWwtYWN0aW9uL2Fu
+YWx5emUgICBkZXBlbmRlbmN5LXZlcnNpb246IDQuMzkuNyAgIGRlcGVuZGVuY3ktdHlwZToKZGly
+ZWN0OnByb2R1Y3Rpb24gICB1cGRhdGUtdHlwZTogdmVyc2lvbi11cGRhdGU6c2VtdmVyLXBhdGNo
+ICAgZGVwZW5kZW5jeS1ncm91cDoKZ2l0aHViLWFjdGlvbnMgLSBkZXBlbmRlbmN5LW5hbWU6IGFj
+dGlvbnMvdXBsb2FkLXBhZ2VzLWFydGlmYWN0ICAgZGVwZW5kZW5jeS0KdmVyc2lvbjogNS4wLjEg
+ICBkZXBlbmRlbmN5LXR5cGU6IGRpcmVjdDpwcm9kdWN0aW9uICAgdXBkYXRlLXR5cGU6IHZlcnNp
+b24tCnVwZGF0ZTpzZW12ZXItcGF0Y2ggICBkZXBlbmRlbmN5LWdyb3VwOiBnaXRodWItYWN0aW9u
+cyAuLi4gIFNpZ25lZC1vZmYtYnk6CmRlcGVuZGFib3RbYm90XSA8c3VwcG9ydEBnaXRodWIuY29t
+PgoKZ2hjci5pby93ZXN0ZXMvZmxleC0KY2lAc2hhMjU2OjA1MzQwMzk4NzY4MWI3ZWQ5OTZmZmQ2
+NzA0ODE3NTNkMDVhMDQwN2Q4ZjI5ZTYwYzliMGVhMGM5ZWNiN2I2MDQuQnVpbHQKb24gMjAyNi0x
+Mi0yMSBieSB0aGUgQnVpbGQgQ0kgaW1hZ2Ugd29ya2Zsb3csIGZyb20gY29tbWl0CmRmZjgyNzI0
+YzQ0YTUxYzRlYThmMjc0MTI0ZWFkYjBmNWRhMmIyNGUuICBSdW46Cmh0dHBzOi8vZ2l0aHViLmNv
+bS93ZXN0ZXMvZmxleC9hY3Rpb25zL3J1bnMvNTA4Mjc2NDE5NzggQmFzZToKdWJ1bnR1OjIyLjA0
+LCBwaW5uZWQgYXQKCnNoYTI1NjplMGY4MGM4Mjk1MDllZjRkZjllNzZiZDg5NDRlYjdiOGVjMjVj
+YmIzNzliMTEyYTdmOTQ0OGIyYzc3YTc3YzliLkFkZGVkIHRvCml0OiBHTlUgZ2V0dGV4dCAxLjAs
+IGxpYnRvb2wgMi42LjIsIGFuZCBmbGV4IDIuNi41LCB3aGljaCBhCmdpdCBjaGVja291dCBuZWVk
+cyB0byBidWlsZCBpdHMgc2Nhbm5lci4gIFRoZSBVYnVudHUgcGFja2FnZXMgYXJlCnRoZSBsYXRl
+c3Qgb25lcyBvbiB0aGUgYnVpbGQgZGF0ZS4KCmdoY3IuaW8vd2VzdGVzL2ZsZXgtCmNpQHNoYTI1
+NjowZTllMDBmNmE0M2FiOWMyZDA3OTM0MWY2NTdkMzM4NmMwODhlOTBkM2FiMDQ0NmViYjNhYWE2
+MGZiZWY5YzM0LkJ1aWx0Cm9uIDIwMjYtMTItMjEgYnkgdGhlIEJ1aWxkIENJIGltYWdlIHdvcmtm
+bG93LCBmcm9tIGNvbW1pdAphY2M4MjMxOWY0ZGYzZGRlYTUzZTczNTZmZjkxM2ExM2ZkODBhZDk3
+LiAgUnVuOgpodHRwczovL2dpdGh1Yi5jb20vd2VzdGVzL2ZsZXgvYWN0aW9ucy9ydW5zLzUwODE0
+NTIwODY5IEJhc2U6CnVidW50dToyMi4wNCwgcGlubmVkIGF0CgpzaGEyNTY6ZTBmODBjODI5NTA5
+ZWY0ZGY5ZTc2YmQ4OTQ0ZWI3YjhlYzI1Y2JiMzc5YjExMmE3Zjk0NDhiMmM3N2E3N2M5Yi5BZGRl
+ZCB0bwppdDogR05VIGdldHRleHQgMS4wLCBsaWJ0b29sIDIuNi4yLCBhbmQgZmxleCAyLjYuNSwg
+d2hpY2ggYQpnaXQgY2hlY2tvdXQgbmVlZHMgdG8gYnVpbGQgaXRzIHNjYW5uZXIuICBUaGUgVWJ1
+bnR1IHBhY2thZ2VzIGFyZQp0aGUgbGF0ZXN0IG9uZXMgb24gdGhlIGJ1aWxkIGRhdGUuCgpnaGNy
+LmlvL3dlc3Rlcy9mbGV4LQpjaUBzaGEyNTY6M2NmMTQ2N2FhMzY4MDYzM2MyOTExOWE1NzI3Y2Rk
+NDJkOWYyMzJkN2E4NGMzN2QxMGNiY2IwZGY5MGZhNjkyNC5CdWlsdApvbiAyMDI2LTEyLTIxIGJ5
+IHRoZSBCdWlsZCBDSSBpbWFnZSB3b3JrZmxvdywgZnJvbSBjb21taXQKZDhkN2IwZTNkOTNjNTBi
+MDc4MjBkNDdjOTE5MTA4OWIyOTZkMmVkZi4gIFJ1bjoKaHR0cHM6Ly9naXRodWIuY29tL3dlc3Rl
+cy9mbGV4L2FjdGlvbnMvcnVucy81MDc4OTUzNjM0MSBCYXNlOgp1YnVudHU6MjIuMDQsIHBpbm5l
+ZCBhdAoKc2hhMjU2OmUwZjgwYzgyOTUwOWVmNGRmOWU3NmJkODk0NGViN2I4ZWMyNWNiYjM3OWIx
+MTJhN2Y5NDQ4YjJjNzdhNzdjOWIuQWRkZWQgdG8KaXQ6IEdOVSBnZXR0ZXh0IDEuMCwgbGlidG9v
+bCAyLjYuMiwgYW5kIGZsZXggMi42LjUsIHdoaWNoIGEKZ2l0IGNoZWNrb3V0IG5lZWRzIHRvIGJ1
+aWxkIGl0cyBzY2FubmVyLiAgVGhlIFVidW50dSBwYWNrYWdlcyBhcmUKdGhlIGxhdGVzdCBvbmVz
+IG9uIHRoZSBidWlsZCBkYXRlLgoKZ2hjci5pby93ZXN0ZXMvZmxleC0KY2lAc2hhMjU2OmU3ZDEz
+NmUyZGU0MDNkNjk2NzUzN2M5N2QyYmQ0NTZjODkwZjgzMGQ3Zjk1MDA0MzlkMTMwYWEyZDRlZWMw
+MzguCgpbZ2l0aHViL2NvZGVxbC1hY3Rpb24vYW5hbHl6ZV0oaHR0cHM6Ly9naXRodWIuY29tL2dp
+dGh1Yi9jb2RlcWwtYWN0aW9uKS5VcGRhdGVzCmBnaXRodWIvY29kZXFsLWFjdGlvbi9pbml0YCBm
+cm9tIDQuMzkuNSB0byA0LjM5LjYgLSBbUmVsZWFzZQpub3Rlc10oaHR0cHM6Ly9naXRodWIuY29t
+L2dpdGh1Yi9jb2RlcWwtYWN0aW9uL3JlbGVhc2VzKSAtCgpbQ2hhbmdlbG9nXShodHRwczovL2dp
+dGh1Yi5jb20vZ2l0aHViL2NvZGVxbC1hY3Rpb24vYmxvYi9tYWluL0NIQU5HRUxPRy5tZCktCgpb
+Q29tbWl0c10oaHR0cHM6Ly9naXRodWIuY29tL2dpdGh1Yi9jb2RlcWwtYWN0aW9uL2NvbXBhcmUv
+OTE1NDEyZmYyM2U4Yjc2NTk1MTdlNgowNzQ4N2RiZWFlMDE4ZjI5MzQuLi44MTk1OTU4OTlkMWNm
+ZTFjYzg2OTk2MDA3MzZhYmNlNzVkNTllZGIzKVVwZGF0ZXMKYGdpdGh1Yi9jb2RlcWwtYWN0aW9u
+L2FuYWx5emVgIGZyb20gNC4zOS41IHRvIDQuMzkuNiAtIFtSZWxlYXNlCm5vdGVzXShodHRwczov
+L2dpdGh1Yi5jb20vZ2l0aHViL2NvZGVxbC1hY3Rpb24vcmVsZWFzZXMpIC0KCltDaGFuZ2Vsb2dd
+KGh0dHBzOi8vZ2l0aHViLmNvbS9naXRodWIvY29kZXFsLWFjdGlvbi9ibG9iL21haW4vQ0hBTkdF
+TE9HLm1kKS0KCltDb21taXRzXShodHRwczovL2dpdGh1Yi5jb20vZ2l0aHViL2NvZGVxbC1hY3Rp
+b24vY29tcGFyZS85MTU0MTJmZjIzZThiNzY1OTUxN2U2CjA3NDg3ZGJlYWUwMThmMjkzNC4uLjgx
+OTU5NTg5OWQxY2ZlMWNjODY5OTYwMDczNmFiY2U3NWQ1OWVkYjMpLS0tIHVwZGF0ZWQtCmRlcGVu
+ZGVuY2llczogLSBkZXBlbmRlbmN5LW5hbWU6IGdpdGh1Yi9jb2RlcWwtYWN0aW9uL2luaXQgICBk
+ZXBlbmRlbmN5LXZlcnNpCgpbQ2hhbmdlbG9nIHRydW5jYXRlZCBhcyBpdCBleGNlZWRzIDUwMDAg
+Y2hhcmFjdGVyczsKdGhlIGZ1bGwgY2hhbmdlbG9nIGNhbiBiZSBmb3VuZCBpbiBhbiBhdHRhY2ht
+ZW50IHRvIHRoZSBBVUggZW1haWxdCi0tLQogLi4uX2NvbXBhdC5uYy1za2lwLXRoZS10ZXN0LXdo
+ZW4tdGhlLUMtY29tcGlsZXItY2Fubi5wYXRjaCB8IDcgKystLS0tLQogLi4uL2ZsZXgve2ZsZXhf
+Mi43LjE4LmJiID0+IGZsZXhfMi43LjI3LmJifSAgICAgICAgICAgICAgICB8IDIgKy0KIDIgZmls
+ZXMgY2hhbmdlZCwgMyBpbnNlcnRpb25zKCspLCA2IGRlbGV0aW9ucygtKQogcmVuYW1lIG1ldGEv
+cmVjaXBlcy1kZXZ0b29scy9mbGV4L3tmbGV4XzIuNy4xOC5iYiA9PiBmbGV4XzIuNy4yNy5iYn0g
+KDk3JSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmxleC9mbGV4LzAwMDEt
+bmFtZXNfY29tcGF0Lm5jLXNraXAtdGhlLXRlc3Qtd2hlbi10aGUtQy1jb21waWxlci1jYW5uLnBh
+dGNoIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxleC8wMDAxLW5hbWVzX2NvbXBhdC5u
+Yy1za2lwLXRoZS10ZXN0LXdoZW4tdGhlLUMtY29tcGlsZXItY2Fubi5wYXRjaAppbmRleCBiNGYw
+ZmZlMjEzLi5hYmUxMTBkYmY4IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvZmxl
+eC9mbGV4LzAwMDEtbmFtZXNfY29tcGF0Lm5jLXNraXAtdGhlLXRlc3Qtd2hlbi10aGUtQy1jb21w
+aWxlci1jYW5uLnBhdGNoCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXgvMDAw
+MS1uYW1lc19jb21wYXQubmMtc2tpcC10aGUtdGVzdC13aGVuLXRoZS1DLWNvbXBpbGVyLWNhbm4u
+cGF0Y2gKQEAgLTEsNCArMSw0IEBACi1Gcm9tIGYyNGZkNGZlNGU1ZmQ5MDExYjFhYTlkN2QyZTY1
+NjBkMzk0ODdhMDcgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCitGcm9tIDI1YTcxNmYyNzc4ZGU0
+MmE4N2VkMmQzZTZkOTViNDNjMzc1MjdhYjQgTW9uIFNlcCAxNyAwMDowMDowMCAyMDAxCiBGcm9t
+OiBWZW5rYXRhc2FpbmF0aCBSYXZpa2FudGkgPHZlbmthdGFzYWluYXRoLnJhdmlrYW50aUB3aW5k
+cml2ZXIuY29tPgogRGF0ZTogTW9uLCAzMCBOb3YgMjAyNiAyMDowMzo0MSArMDAwMAogU3ViamVj
+dDogW1BBVENIXSBuYW1lc19jb21wYXQubmM6IHNraXAgdGhlIHRlc3Qgd2hlbiB0aGUgQyBjb21w
+aWxlciBjYW5ub3QKQEAgLTE4LDcgKzE4LDcgQEAgU2lnbmVkLW9mZi1ieTogVmVua2F0YXNhaW5h
+dGggUmF2aWthbnRpIDx2ZW5rYXRhc2FpbmF0aC5yYXZpa2FudGlAd2luZHJpdmVyLmNvbT4KICAx
+IGZpbGUgY2hhbmdlZCwgNiBpbnNlcnRpb25zKCspCiAKIGRpZmYgLS1naXQgYS90ZXN0cy9uYW1l
+c19jb21wYXQubmMgYi90ZXN0cy9uYW1lc19jb21wYXQubmMKLWluZGV4IDA2OTM1NDguLjZiZGFm
+MGYgMTAwNjQ0CitpbmRleCBiNGIyZjY3Li4yODMxNGY5IDEwMDY0NAogLS0tIGEvdGVzdHMvbmFt
+ZXNfY29tcGF0Lm5jCiArKysgYi90ZXN0cy9uYW1lc19jb21wYXQubmMKIEBAIC0yNyw2ICsyNywx
+MiBAQCBlc2FjCkBAIC0zNCw2ICszNCwzIEBAIGluZGV4IDA2OTM1NDguLjZiZGFmMGYgMTAwNjQ0
+CiAgY2F0ID4gIiR3b3JrL293bl90eXBlLmwiIDw8J0VPVCcKICAldG9wewogIHN0cnVjdCB5eWd1
+dHNfdDsKLS0tIAotMi41NC4wCi0KZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9m
+bGV4L2ZsZXhfMi43LjE4LmJiIGIvbWV0YS9yZWNpcGVzLWRldnRvb2xzL2ZsZXgvZmxleF8yLjcu
+MjcuYmIKc2ltaWxhcml0eSBpbmRleCA5NyUKcmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWRldnRv
+b2xzL2ZsZXgvZmxleF8yLjcuMTguYmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9m
+bGV4L2ZsZXhfMi43LjI3LmJiCmluZGV4IGY4NjNmZTllZjIuLjk2MDgxMjIxMmQgMTAwNjQ0Ci0t
+LSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXhfMi43LjE4LmJiCisrKyBiL21ldGEv
+cmVjaXBlcy1kZXZ0b29scy9mbGV4L2ZsZXhfMi43LjI3LmJiCkBAIC0xNyw3ICsxNyw3IEBAIFNS
+Q19VUkkgPSAiJHtHSVRIVUJfQkFTRV9VUkl9L2Rvd25sb2FkL3Yke1BWfS9mbGV4LSR7UFZ9LnRh
+ci5neiBcCiAgICAgICAgICAgIGZpbGU6Ly8wMDAxLW5hbWVzX2NvbXBhdC5uYy1za2lwLXRoZS10
+ZXN0LXdoZW4tdGhlLUMtY29tcGlsZXItY2Fubi5wYXRjaCBcCiAgICAgICAgICAgICIKIAotU1JD
+X1VSSVtzaGEyNTZzdW1dID0gImM0YzNjNDRiYThiODY4OGI1MDA0MjI0YTQ2NjdiYTg2YTVhODk2
+YjUxM2VkNjc1NTliYzYzZjQ3NGU1OGYyNjEiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiZjg3OTAz
+NGVlNjg3ODMyN2M4OGVmZDZmNjFhNzE1NDM3MTEzZDVhNmUwNzI2NDRhNjUyZjU0NjFlMTNhOTdi
+MyIKIAogR0lUSFVCX0JBU0VfVVJJID0gImh0dHBzOi8vZ2l0aHViLmNvbS93ZXN0ZXMvZmxleC9y
+ZWxlYXNlcyIKIAotLSAKMi40Ny4xCgo=
 
---===============2773776515142454566==
+--===============2911916966802157520==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="rsync-changelog.txt"
+Content-Disposition: attachment; filename="bitbake-output-qemux86-64.txt"
 
-# NEWS for rsync 3.5.3 (29 Dec 2026)
-## Changes in this version:
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the qemux86_64 sysroot...done.
+Removing 1 recipes from the x86-64-v3 sysroot...done.
+NOTE: Resolving any missing task queue dependencies
 
-### SECURITY FIXES:
-- CVE-2026-155834 (MEDIUM): A daemon user could skip their own `deny` or `ro`
-  rule in `auth users` by changing the case of their username. Rsync matches
-  usernames exactly but the system's account lookup may ignore case. With
-  `alice:deny, @staff`, logging in as `ALICE` with the password for `@staff`
-  was accepted. A username which differs from the account's own spelling is now
-  refused when an `@group` rule is reached. Reported by Christopher Meng
-  (cicku).
-- CVE-2026-155835 (MEDIUM): Daemon `@group` rules could check the groups of the
-  wrong account when accounts share a UID. A user could gain access given to
-  the other account or skip a `deny` or `ro` rule for their own group. Groups
-  are now looked up by the username which logged in. Reported by Zinan Wei
-  (weizn11).
-- Refused a daemon login when the group lookup for a real account fails instead
-  of skipping the `@group` rule and continuing to a later one.
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-ade7f5a5f342c3969b6c89883d8851eb44f30993"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:ade7f5a5f342c3969b6c89883d8851eb44f30993"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
 
-### BUG FIXES:
-- Treated unsupported no-follow symlink chmod operations as skipped rather than
-  transfer failures. This restores symlink copies from systems which preserve
-  non-default symlink modes to receivers which cannot set them.
-- Preserved fake-super access and default ACL records during the xattr deletion
-  pass. ACL records remain owned by `--acls` rather than being removed by
-  `--xattrs`.
-- Fixed `--copy-as` with a numeric user ID so supplementary groups are
-  initialised for the resolved account name.
-- Preserved known-name operations beneath searchable but unreadable directories
-  on macOS. Native configuration now proves lookup, creation,
-  permission-revocation and no-follow behaviour before selecting a traversal
-  descriptor. Unverified targets fail closed instead of using raceable paths.
-- Rejected config and filter files after read or stream setup errors instead
-  of accepting partial contents. MOTD and `--early-input` reads now stop on
-  I/O errors instead of looping; interrupted reads retain their data.
-- Fixed an out-of-bounds read while reporting an incomplete daemon config
-  section header.
-- Preserved sender file-open errors when closing a held directory descriptor
-  during `--copy-links` transfers.
-- Changed to `/` immediately after a module chroot, before selecting an inner
-  module directory. A failed working-directory reset aborts the connection.
-- Preserved existing destination data when `--append` or `--append-verify` is
-  combined with `--sparse`. A resumed transfer could replace the existing
-  prefix with a hole.
-- Refused an `--inplace` update when its `--backup` copy cannot be completely
-  written, given its xattrs or closed. The only copy of the old data could
-  previously be overwritten after the backup had failed.
-- Returned exit code 23 when an update is discarded because its backup or its
-  `--delay-updates` staging directory could not be created. The old file was
-  kept but the run could report success.
-- Reported `--delete-delay` failures which leave queued deletions undone.
-  Without incremental recursion a failed queue falls back to
-  `--delete-after`.
-- Reported read errors on `--files-from` input instead of treating the names
-  read so far as the complete list.
-- Returned exit code 23 rather than 24 when a transfer error and a vanished
-  source file occur in the same run.
-- Returned exit code 23 from `--read-batch` when a file fails verification and
-  the batch has no resend for it. The run could hang or, without incremental
-  recursion, report success (#1248).
-- Kept unwritten data in order after a failed buffered write so a later flush
-  cannot repeat or skip part of a file.
-- Fixed hangs with `--hard-links` after a source file cannot be opened, a
-  transfer fails or an `--inplace` backup fails.
-- Finished hard-linked files which are still being sent before ending a transfer
-  without incremental recursion. A file which could not be opened or had to be
-  sent again could end the run with a protocol error.
-- Sent a hard-linked file again when its data failed verification and other
-  members of the group were waiting for it. Previously it kept the wrong data
-  and the other members were missing while the run reported success or hung.
-- Continued with later sources after a source directory disappears during a
-  transfer. Everything after it was skipped before.
-- Preserved directories and their requested attributes in `--backup-dir` when
-  removing them during a deletion pass. The original directory is left in place
-  if its backup fails.
-- Tolerated a refused permission change when neither `--perms` nor
-  `--executability` was requested. This restores copies to filesystems which
-  reject chmod.
-- Skipped Solaris doors and event ports and BSD whiteouts instead of aborting
-  the transfer with an invalid file mode error (#1143).
-- Restored transfers to Android shared storage, where a parent directory can
-  be opened but not inspected. These have failed since 3.5.0 (#1170).
-- Kept human-readable numbers at three significant digits when rounding
-  carries. 9,999 bytes is now `10.0K` rather than `10.00K` and 999,999 bytes
-  is `1.00M` rather than `1000K` (#1249).
-- Restored the speed of non-daemon `--link-dest` transfers, which had been
-  much slower since 3.5.0 because each lookup walked the whole basis path
-  again (#1180).
-- Restored nested Unix sockets under `--specials` on platforms such as FreeBSD
-  where rsync can bind through a checked destination directory (#1209).
-- Copied every child directory when a source directory is read-only and
-  modification times are not preserved (#609).
-- Added the `munge symlinks` prefix when a daemon backup has to recreate a
-  symlink instead of renaming it.
-- Rejected user and group IDs which are too large instead of using a truncated
-  value in `--chown`, `--usermap` and `--groupmap` (#1237).
-- Rejected units, decimals and overflow in `--stop-after` and overflow in
-  `--stop-at` instead of stopping at the wrong time (#1206, #1223).
-- Sent keepalives while hashing files for `--checksum` so large files no longer
-  reach the peer's `--timeout`. Client uploads using protocols below 30 cannot
-  send them (#839).
-- Preserved complete logfile records and escaped undecodable bytes (#1162).
-- Reported buffered diagnostic and logfile write failures instead of returning
-  success after dropping output.
-- Fixed locale-dependent option and daemon keyword matching and parsed
-  fractional sizes exactly.
-- Fixed user xattr transfers on NetBSD and a silent loss of xattrs on Cygwin
-  when the name list did not fit the initial buffer. Growing an existing xattr
-  is refused on NetBSD because FFS can corrupt other attributes.
-- Resumed writes interrupted by a child process exiting, retried when another
-  process creates the same logfile and accepted filesystems which do not
-  support default ACLs.
-- Exited successfully from a daemon connection which only lists modules (#639).
-- Avoided a division by zero in `--progress` when an empty file grows during a
-  transfer.
-- Kept the `--info=progress2` time field as an estimate until the transfer ends
-  and showed `??:??:??` when data remains but nothing is moving. Without
-  incremental recursion the estimate leaves out files which needed no transfer.
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 398 Local 189 Mirrors 0 Missed 209 Current 240 (47% match, 67% complete)
+done.
+Removing 17 stale sstate objects for arch x86_64...done.
+Removing 80 stale sstate objects for arch x86-64-v3...done.
+Removing 39 stale sstate objects for arch qemux86_64...done.
+NOTE: Executing Tasks
+NOTE: Running setscene task 327 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/diffutils/diffutils_3.12.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 362 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.78.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 366 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 386 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/coreutils/coreutils_9.12.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 389 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 405 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/cross-localedef-native_2.44.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 407 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bash/bash_5.3.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 410 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 412 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/ptest-runner/ptest-runner_2.5.1.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 421 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4_1.4.21.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 426 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.44.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 428 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc-locale_2.44.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 429 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/sed/sed_4.10.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 432 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl-cross/perlcross_1.6.5.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 433 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 448 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gawk/gawk_5.4.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe cross-localedef-native-2.44+git-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libcap-2.78-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe diffutils-3.12-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe ptest-runner-2.5.1-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe glibc-locale-2.44+git-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe coreutils-9.12-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe m4-1.4.21-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe bash-5.3-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe make-4.4.1-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe perl-5.44.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe sed-4.10-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe gawk-5.4.2-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe util-linux-2.42.4-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: Running setscene task 450 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.21.1.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe perlcross-native-1.6.5-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libcap-2.78-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe base-passwd-3.6.8-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 452 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe diffutils-3.12-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe ptest-runner-2.5.1-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 461 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.78.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 462 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe glibc-locale-2.44+git-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 463 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 465 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/psmisc/psmisc_23.7.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe coreutils-9.12-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe bash-5.3-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe m4-1.4.21-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe make-4.4.1-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe perl-5.44.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 473 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/diffutils/diffutils_3.12.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 474 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 475 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe sed-4.10-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 477 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 479 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 485 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe gawk-5.4.2-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe util-linux-2.42.4-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 489 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 490 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe cross-localedef-native-2.44+git-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 494 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.44.0.bb:do_recipe_qa_setscene)
+NOTE: recipe shadow-4.21.1-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe libcap-2.78-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe readline-8.3-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe psmisc-23.7-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe libcap-ng-1.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe zlib-1.4-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe diffutils-3.12-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe mpfr-4.2.2-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe shadow-4.21.1-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe libpam-1.7.4-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: Running setscene task 498 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe ncurses-6.6-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe gdbm-1.26-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe perl-5.44.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libcap-2.78-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 500 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 501 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe readline-8.3-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 505 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 506 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_recipe_qa_setscene)
+NOTE: recipe perlcross-native-1.6.5-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe diffutils-3.12-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 508 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe libcap-ng-1.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe psmisc-23.7-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe zlib-1.4-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 509 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 510 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 511 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_recipe_qa_setscene)
+NOTE: recipe bzip2-1.0.8-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe mpfr-4.2.2-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 513 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe libpam-1.7.4-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 516 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 517 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/cross-localedef-native_2.44.bb:do_recipe_qa_setscene)
+NOTE: recipe ncurses-6.6-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 519 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_recipe_qa_setscene)
+NOTE: recipe gdbm-1.26-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 520 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_recipe_qa_setscene)
+NOTE: recipe perl-5.44.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 521 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 522 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe bash-completion-2.19.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe acl-2.4.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe readline-8.3-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe gmp-6.3.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe cross-localedef-native-2.44+git-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe libtool-cross-2.6.2-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe libcap-ng-1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: Running setscene task 523 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe attr-2.6.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe util-linux-2.42.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe mpfr-4.2.2-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe glib-2.0-native-1_2.90.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 524 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_recipe_qa_setscene)
+NOTE: recipe readline-8.3-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe qemu-native-11.1.4-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe acl-2.4.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 527 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 529 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl-cross/perlcross_1.6.5.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 530 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/psmisc/psmisc_23.7.bb:do_recipe_qa_setscene)
+NOTE: recipe gmp-6.3.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe cross-localedef-native-2.44+git-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 533 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 537 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 538 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_recipe_qa_setscene)
+NOTE: recipe libcap-ng-1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libtool-cross-2.6.2-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 540 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 546 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 560 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe bzip2-1.0.8-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe mpfr-4.2.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe util-linux-2.42.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 564 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gperf/gperf_3.3.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 566 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 567 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 568 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gawk/gawk_5.4.2.bb:do_populate_sysroot_setscene)
+NOTE: recipe bash-completion-2.19.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe gdbm-1.26-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe psmisc-23.7-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe gmp-6.3.0-r0: task do_recipe_qa_setscene: Started
+NOTE: Running setscene task 570 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe perlcross-native-1.6.5-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: Running setscene task 571 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe glibc-2.44+git-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe gperf-native-3.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe ncurses-6.6-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 572 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe qemu-native-11.1.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe psmisc-23.7-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gdbm-1.26-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe perlcross-native-1.6.5-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gmp-6.3.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 573 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 576 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_deploy_source_date_epoch_setscene)
+NOTE: Running setscene task 580 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rsync/rsync_3.5.2.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 581 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 582 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe gawk-native-5.4.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 583 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/unifdef/unifdef_2.12.bb:do_populate_sysroot_setscene)
+NOTE: recipe libgcc-16.2.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 584 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk-doc/gtk-doc_1.37.1.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 585 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe glib-2.0-native-1_2.90.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 587 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_populate_sysroot_setscene)
+NOTE: recipe glibc-2.44+git-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 589 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/gettext/gettext_1.0.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 590 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe elfutils-native-0.197-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe gperf-native-3.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 593 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_deploy_source_date_epoch_setscene)
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe rsync-native-3.5.2-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe unifdef-native-2.12-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe gnutls-native-3.8.14-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: Running setscene task 594 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glib-2.0/glib-2.0_2.90.2.bb:do_recipe_qa_setscene)
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe gtk-doc-native-1.37.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gawk-native-5.4.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running setscene task 596 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gperf/gperf_3.3.bb:do_recipe_qa_setscene)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe libpcre2-native-10.49-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running setscene task 601 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gawk/gawk_5.4.2.bb:do_recipe_qa_setscene)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe gettext-native-1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe gnutls-native-3.8.14-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: Running task 89 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_recipe_qa)
+NOTE: Running task 130 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_fetch)
+NOTE: recipe bison-native-3.8.2-r0: task do_deploy_source_date_epoch_setscene: Started
+NOTE: recipe unifdef-native-2.12-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: recipe rsync-native-3.5.2-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 184 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_fetch)
+NOTE: Running setscene task 604 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rsync/rsync_3.5.2.bb:do_recipe_qa_setscene)
+NOTE: Running setscene task 605 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/unifdef/unifdef_2.12.bb:do_recipe_qa_setscene)
+NOTE: Running task 206 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-source_16.2.bb:do_fetch)
+NOTE: recipe gperf-native-3.3-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe gtk-doc-native-1.37.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 606 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libxslt/libxslt_1.1.45.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 608 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/meson/meson_1.12.1.bb:do_populate_sysroot_setscene)
+NOTE: Running setscene task 609 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-gnome/gtk-doc/gtk-doc_1.37.1.bb:do_recipe_qa_setscene)
+NOTE: recipe glib-2.0-native-1_2.90.2-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_deploy_source_date_epoch_setscene: Succeeded
+NOTE: recipe gawk-native-5.4.2-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libpcre2-native-10.49-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 285 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_fetch)
+NOTE: Running setscene task 611 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libpcre/libpcre2_10.49.bb:do_recipe_qa_setscene)
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_fetch: Started
+NOTE: Running noexec task 299 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_fetch)
+NOTE: recipe gcc-source-16.2.0-16.2.0-r0: task do_fetch: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_fetch: Started
+NOTE: recipe gperf-native-3.3-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_recipe_qa: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_fetch: Succeeded
+NOTE: recipe glib-2.0-native-1_2.90.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gawk-native-5.4.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 382 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_unpack)
+NOTE: Running noexec task 387 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_fetch)
+NOTE: recipe unifdef-native-2.12-r0: task do_recipe_qa_setscene: Started
+NOTE: Running task 391 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_fetch)
+NOTE: recipe rsync-native-3.5.2-r0: task do_recipe_qa_setscene: Started
+NOTE: Running noexec task 414 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_fetch)
+NOTE: Running task 417 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_fetch)
+NOTE: Running noexec task 419 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_fetch)
+NOTE: Running task 421 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_fetch)
+NOTE: Running task 428 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_fetch)
+NOTE: recipe meson-native-1.12.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libxslt-native-1.1.45-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gtk-doc-native-1.37.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_fetch: Started
+NOTE: recipe unifdef-native-2.12-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe rsync-native-3.5.2-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libpcre2-native-10.49-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_unpack: Started
+NOTE: Running task 481 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_fetch)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_fetch: Started
+NOTE: Running task 484 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_fetch)
+NOTE: recipe gettext-native-1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 613 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/gettext/gettext_1.0.bb:do_recipe_qa_setscene)
+NOTE: recipe glibc-2.44+git-r0: task do_fetch: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_fetch: Started
+NOTE: recipe gtk-doc-native-1.37.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 491 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_fetch)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_fetch: Succeeded
+NOTE: recipe libpcre2-native-10.49-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 492 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_unpack)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_fetch: Started
+NOTE: recipe glibc-2.44+git-r0: task do_fetch: Succeeded
+NOTE: recipe bison-native-3.8.2-r0: task do_fetch: Succeeded
+NOTE: Running task 500 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_fetch)
+NOTE: Running task 501 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_unpack)
+NOTE: Running task 502 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_unpack)
+NOTE: recipe libxslt-native-1.1.45-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 615 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxml/libxml2_2.15.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe flex-native-2.7.27-r0: task do_recipe_qa: Succeeded
+NOTE: recipe libtool-cross-2.6.2-r0: task do_unpack: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_fetch: Succeeded
+NOTE: Running setscene task 616 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libxslt/libxslt_1.1.45.bb:do_recipe_qa_setscene)
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_fetch: Started
+NOTE: recipe gettext-native-1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: Running task 503 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_fetch)
+NOTE: recipe gnutls-native-3.8.14-r0: task do_fetch: Started
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_fetch: Started
+NOTE: recipe meson-native-1.12.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 618 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools_84.2.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe glibc-2.44+git-r0: task do_unpack: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_unpack: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_fetch: Started
+NOTE: recipe gettext-native-1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running setscene task 619 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/meson/meson_1.12.1.bb:do_recipe_qa_setscene)
+NOTE: recipe libxml2-native-2.15.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_unpack: Succeeded
+NOTE: recipe libxslt-native-1.1.45-r0: task do_recipe_qa_setscene: Started
+NOTE: Running task 504 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_patch)
+NOTE: recipe flex-native-2.7.27-r0: task do_fetch: Started
+NOTE: recipe python3-setuptools-native-84.2.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe flex-native-2.7.27-r0: task do_fetch: Succeeded
+NOTE: Running task 505 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_unpack)
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_fetch: Succeeded
+NOTE: recipe libxslt-native-1.1.45-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe meson-native-1.12.1-r0: task do_recipe_qa_setscene: Started
+NOTE: Running task 506 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_patch: Started
+NOTE: Running task 514 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_unpack)
+NOTE: recipe libxml2-native-2.15.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 621 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxml/libxml2_2.15.4.bb:do_recipe_qa_setscene)
+NOTE: recipe meson-native-1.12.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gnutls-native-3.8.14-r0: task do_fetch: Succeeded
+NOTE: Running task 525 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_fetch)
+NOTE: Running task 529 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_fetch)
+NOTE: recipe flex-native-2.7.27-r0: task do_unpack: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_fetch: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe python3-setuptools-native-84.2.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running task 540 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_unpack)
+NOTE: Running setscene task 623 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-build_1.6.1.bb:do_populate_sysroot_setscene)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_unpack: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_fetch: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_unpack: Succeeded
+NOTE: Running setscene task 624 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-setuptools_84.2.1.bb:do_recipe_qa_setscene)
+NOTE: recipe libxml2-native-2.15.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe flex-native-2.7.27-r0: task do_unpack: Succeeded
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_fetch: Started
+NOTE: Running task 541 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_patch)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_unpack: Succeeded
+NOTE: recipe libxml2-native-2.15.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 542 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_patch)
+NOTE: Running task 558 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_patch)
+NOTE: recipe python3-build-native-1.6.1-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe gnutls-native-3.8.14-r0: task do_unpack: Started
+NOTE: recipe python3-setuptools-native-84.2.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe flex-native-2.7.27-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_patch: Started
+NOTE: Running task 559 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_unpack)
+NOTE: recipe python3-setuptools-native-84.2.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe bison-native-3.8.2-r0: task do_patch: Started
+NOTE: Running task 571 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_unpack)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_patch: Started
+NOTE: recipe python3-build-native-1.6.1-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 626 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-packaging_26.4.bb:do_populate_sysroot_setscene)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_patch: Succeeded
+NOTE: Running setscene task 627 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-pyproject-hooks_1.3.3.bb:do_populate_sysroot_setscene)
+NOTE: recipe flex-native-2.7.27-r0: task do_patch: Succeeded
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_unpack: Started
+NOTE: Running setscene task 628 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-build_1.6.1.bb:do_recipe_qa_setscene)
+NOTE: recipe elfutils-native-0.197-r0: task do_unpack: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_fetch: Succeeded
+NOTE: Running task 572 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_deploy_source_date_epoch)
+NOTE: recipe python3-packaging-native-26.4-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-pyproject-hooks-native-1.3.3-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe python3-build-native-1.6.1-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_patch: Succeeded
+NOTE: Running task 576 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_fetch)
+NOTE: recipe python3-build-native-1.6.1-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe python3-packaging-native-26.4-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 630 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-packaging_26.4.bb:do_recipe_qa_setscene)
+NOTE: Running task 619 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_unpack)
+NOTE: recipe python3-pyproject-hooks-native-1.3.3-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 632 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-installer_1.1.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe bison-native-3.8.2-r0: task do_patch: Succeeded
+NOTE: Running setscene task 633 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-pyproject-hooks_1.3.3.bb:do_recipe_qa_setscene)
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_unpack: Succeeded
+NOTE: Running task 621 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_patch)
+NOTE: recipe attr-2.6.0-r0: task do_fetch: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_unpack: Started
+NOTE: recipe attr-2.6.0-r0: task do_fetch: Succeeded
+NOTE: Running task 623 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_unpack)
+NOTE: recipe python3-packaging-native-26.4-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe gcc-source-16.2.0-16.2.0-r0: task do_fetch: Succeeded
+NOTE: recipe python3-installer-native-1.1.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: Running task 624 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-source_16.2.bb:do_unpack)
+NOTE: recipe python3-pyproject-hooks-native-1.3.3-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_patch: Started
+NOTE: recipe python3-packaging-native-26.4-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: Running task 633 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_fetch)
+NOTE: recipe python3-pyproject-hooks-native-1.3.3-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe gcc-source-16.2.0-16.2.0-r0: task do_unpack: Started
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_patch: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_unpack: Started
+NOTE: Running task 640 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_fetch)
+NOTE: Running task 663 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_write_config)
+NOTE: recipe attr-2.6.0-r0: task do_unpack: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: Running task 664 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_patch)
+NOTE: Running task 665 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_configure)
+NOTE: recipe python3-installer-native-1.1.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 634 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-flit-core_4.2.0.bb:do_populate_sysroot_setscene)
+NOTE: recipe qemu-native-11.1.4-r0: task do_fetch: Started
+NOTE: recipe libpam-1.7.4-r0: task do_fetch: Started
+NOTE: recipe attr-2.6.0-r0: task do_patch: Started
+NOTE: recipe libpam-1.7.4-r0: task do_fetch: Succeeded
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_write_config: Started
+NOTE: Running setscene task 636 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-installer_1.1.0.bb:do_recipe_qa_setscene)
+NOTE: recipe python3-flit-core-native-4.2.0-r0: task do_populate_sysroot_setscene: Started
+NOTE: recipe flex-native-2.7.27-r0: task do_configure: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_write_config: Succeeded
+NOTE: recipe libxcrypt-4.5.2-r0: task do_fetch: Succeeded
+NOTE: recipe gnutls-native-3.8.14-r0: task do_unpack: Succeeded
+NOTE: Running task 677 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_unpack)
+NOTE: Running task 682 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_create_recipe_spdx)
+NOTE: Running task 683 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_patch)
+NOTE: recipe attr-2.6.0-r0: task do_patch: Succeeded
+NOTE: Running task 688 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_unpack)
+NOTE: recipe python3-installer-native-1.1.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_fetch: Succeeded
+NOTE: recipe python3-flit-core-native-4.2.0-r0: task do_populate_sysroot_setscene: Succeeded
+NOTE: Running setscene task 638 of 638 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/python/python3-flit-core_4.2.0.bb:do_recipe_qa_setscene)
+NOTE: Running task 689 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_unpack)
+NOTE: recipe libxcrypt-4.5.2-r0: task do_unpack: Started
+NOTE: recipe python3-installer-native-1.1.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_create_recipe_spdx: Started
+NOTE: recipe gnutls-native-3.8.14-r0: task do_patch: Started
+NOTE: Running task 749 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_write_config)
+NOTE: recipe libpam-1.7.4-r0: task do_unpack: Started
+NOTE: recipe python3-flit-core-native-4.2.0-r0: task do_recipe_qa_setscene: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_unpack: Started
+NOTE: recipe libpam-1.7.4-r0: task do_write_config: Started
+NOTE: recipe python3-flit-core-native-4.2.0-r0: task do_recipe_qa_setscene: Succeeded
+NOTE: recipe libpam-1.7.4-r0: task do_unpack: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 815 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_patch)
+NOTE: Running task 826 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_fetch)
+NOTE: recipe libpam-1.7.4-r0: task do_write_config: Succeeded
+NOTE: recipe gnutls-native-3.8.14-r0: task do_patch: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_unpack: Succeeded
+NOTE: Running task 831 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_fetch)
+NOTE: Running task 833 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_patch)
+NOTE: Running task 835 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_fetch)
+NOTE: recipe flex-native-2.7.27-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe acl-2.4.0-r0: task do_fetch: Started
+NOTE: Running task 836 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_create_recipe_spdx)
+NOTE: recipe libpam-1.7.4-r0: task do_patch: Started
+NOTE: recipe gmp-6.3.0-r0: task do_fetch: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_patch: Started
+NOTE: recipe acl-2.4.0-r0: task do_fetch: Succeeded
+NOTE: Running task 837 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_unpack)
+NOTE: recipe mpfr-4.2.2-r0: task do_fetch: Started
+NOTE: recipe gmp-6.3.0-r0: task do_fetch: Succeeded
+NOTE: Running task 842 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.78.bb:do_fetch)
+NOTE: recipe mpfr-4.2.2-r0: task do_fetch: Succeeded
+NOTE: Running task 843 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_unpack)
+NOTE: recipe bison-native-3.8.2-r0: task do_create_recipe_spdx: Started
+NOTE: recipe acl-2.4.0-r0: task do_unpack: Started
+NOTE: recipe libpam-1.7.4-r0: task do_patch: Succeeded
+NOTE: Running task 847 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_unpack)
+NOTE: recipe libcap-2.78-r0: task do_fetch: Started
+NOTE: recipe acl-2.4.0-r0: task do_unpack: Succeeded
+NOTE: Running task 848 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_patch)
+NOTE: recipe libcap-2.78-r0: task do_fetch: Succeeded
+NOTE: recipe gmp-6.3.0-r0: task do_unpack: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_fetch: Succeeded
+NOTE: Running task 856 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_fetch)
+NOTE: Running task 857 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_unpack)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_patch: Succeeded
+NOTE: Running task 859 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.78.bb:do_unpack)
+NOTE: recipe mpfr-4.2.2-r0: task do_unpack: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_unpack: Succeeded
+NOTE: Running task 860 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_patch)
+NOTE: recipe acl-2.4.0-r0: task do_patch: Started
+NOTE: recipe zlib-1.4-r0: task do_fetch: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_unpack: Started
+NOTE: recipe libcap-2.78-r0: task do_unpack: Started
+NOTE: recipe zlib-1.4-r0: task do_fetch: Succeeded
+NOTE: Running task 863 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_fetch)
+NOTE: recipe bison-native-3.8.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 864 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_recipe_spdx)
+NOTE: recipe libcap-2.78-r0: task do_unpack: Succeeded
+NOTE: Running task 865 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_create_recipe_spdx)
+NOTE: recipe mpfr-4.2.2-r0: task do_unpack: Succeeded
+NOTE: recipe libxcrypt-4.5.2-r0: task do_unpack: Succeeded
+NOTE: recipe elfutils-native-0.197-r0: task do_patch: Started
+NOTE: Running task 866 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_patch)
+NOTE: Running task 867 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_patch)
+NOTE: recipe acl-2.4.0-r0: task do_patch: Succeeded
+NOTE: Running task 868 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap/libcap_2.78.bb:do_patch)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx: Started
+NOTE: recipe ncurses-6.6-r0: task do_fetch: Started
+NOTE: recipe gmp-6.3.0-r0: task do_unpack: Succeeded
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_create_recipe_spdx: Started
+NOTE: Running task 869 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_patch)
+NOTE: recipe mpfr-4.2.2-r0: task do_patch: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_patch: Started
+NOTE: recipe libcap-2.78-r0: task do_patch: Started
+NOTE: recipe gmp-6.3.0-r0: task do_patch: Started
+NOTE: recipe mpfr-4.2.2-r0: task do_patch: Succeeded
+NOTE: Running task 871 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_unpack)
+NOTE: recipe libcap-2.78-r0: task do_patch: Succeeded
+NOTE: Running task 881 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_fetch)
+NOTE: recipe libxcrypt-4.5.2-r0: task do_patch: Succeeded
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 883 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_fetch)
+NOTE: recipe zlib-1.4-r0: task do_unpack: Started
+NOTE: Running task 899 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bash/bash_5.3.bb:do_fetch)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe bzip2-1.0.8-r0: task do_fetch: Started
+NOTE: Running task 900 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_create_recipe_spdx)
+NOTE: recipe zlib-1.4-r0: task do_unpack: Succeeded
+NOTE: Running task 901 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_patch)
+NOTE: recipe gdbm-1.26-r0: task do_fetch: Started
+NOTE: recipe bash-5.3-r0: task do_fetch: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe gdbm-1.26-r0: task do_fetch: Succeeded
+NOTE: recipe elfutils-native-0.197-r0: task do_patch: Succeeded
+NOTE: recipe zlib-1.4-r0: task do_patch: Started
+NOTE: Running task 902 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_unpack)
+NOTE: Running task 905 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_fetch)
+NOTE: recipe gmp-6.3.0-r0: task do_patch: Succeeded
+NOTE: recipe readline-8.3-r0: task do_fetch: Started
+NOTE: recipe gdbm-1.26-r0: task do_unpack: Started
+NOTE: Running task 908 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_recipe_qa)
+NOTE: recipe bash-5.3-r0: task do_fetch: Succeeded
+NOTE: Running task 910 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_fetch)
+NOTE: recipe zlib-1.4-r0: task do_patch: Succeeded
+NOTE: Running task 914 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4_1.4.21.bb:do_fetch)
+NOTE: recipe gdbm-1.26-r0: task do_unpack: Succeeded
+NOTE: Running task 915 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_patch)
+NOTE: recipe readline-8.3-r0: task do_fetch: Succeeded
+NOTE: recipe qemu-native-11.1.4-r0: task do_fetch: Succeeded
+NOTE: Running task 916 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gawk/gawk_5.4.2.bb:do_fetch)
+NOTE: Running task 917 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_unpack)
+NOTE: recipe flex-2.7.27-r0: task do_recipe_qa: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_fetch: Started
+NOTE: recipe m4-1.4.21-r0: task do_fetch: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_fetch: Succeeded
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 919 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bash/bash_5.3.bb:do_unpack)
+NOTE: Running task 920 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_recipe_spdx)
+NOTE: recipe gdbm-1.26-r0: task do_patch: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_unpack: Started
+NOTE: recipe gawk-5.4.2-r0: task do_fetch: Started
+NOTE: recipe m4-1.4.21-r0: task do_fetch: Succeeded
+NOTE: Running task 923 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_unpack)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe gawk-5.4.2-r0: task do_fetch: Succeeded
+NOTE: recipe bash-5.3-r0: task do_unpack: Started
+NOTE: Running task 925 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/coreutils/coreutils_9.12.bb:do_fetch)
+NOTE: recipe gdbm-1.26-r0: task do_patch: Succeeded
+NOTE: Running task 927 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_unpack)
+NOTE: recipe readline-8.3-r0: task do_unpack: Started
+NOTE: recipe coreutils-9.12-r0: task do_fetch: Started
+NOTE: recipe flex-2.7.27-r0: task do_recipe_qa: Succeeded
+NOTE: Running task 928 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_fetch)
+NOTE: recipe base-passwd-3.6.8-r0: task do_unpack: Started
+NOTE: recipe readline-8.3-r0: task do_unpack: Succeeded
+NOTE: Running task 929 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_patch)
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_unpack: Succeeded
+NOTE: Running task 930 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_patch)
+NOTE: recipe base-passwd-3.6.8-r0: task do_unpack: Succeeded
+NOTE: Running task 931 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_patch)
+NOTE: recipe coreutils-9.12-r0: task do_fetch: Succeeded
+NOTE: Running task 932 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4_1.4.21.bb:do_unpack)
+NOTE: recipe flex-2.7.27-r0: task do_fetch: Started
+NOTE: recipe readline-8.3-r0: task do_patch: Started
+NOTE: recipe flex-2.7.27-r0: task do_fetch: Succeeded
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 933 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_unpack)
+NOTE: Running task 934 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_create_recipe_spdx)
+NOTE: recipe base-passwd-3.6.8-r0: task do_patch: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_patch: Started
+NOTE: recipe m4-1.4.21-r0: task do_unpack: Started
+NOTE: recipe bash-5.3-r0: task do_unpack: Succeeded
+NOTE: recipe flex-2.7.27-r0: task do_unpack: Started
+NOTE: Running task 935 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bash/bash_5.3.bb:do_patch)
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_patch: Succeeded
+NOTE: recipe glibc-2.44+git-r0: task do_create_recipe_spdx: Started
+NOTE: Running task 937 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gawk/gawk_5.4.2.bb:do_unpack)
+NOTE: recipe bzip2-1.0.8-r0: task do_fetch: Succeeded
+NOTE: Running task 938 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_unpack)
+NOTE: recipe flex-2.7.27-r0: task do_unpack: Succeeded
+NOTE: Running task 939 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_patch)
+NOTE: recipe bash-5.3-r0: task do_patch: Started
+NOTE: recipe gawk-5.4.2-r0: task do_unpack: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_unpack: Started
+NOTE: recipe m4-1.4.21-r0: task do_unpack: Succeeded
+NOTE: Running task 940 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4_1.4.21.bb:do_patch)
+NOTE: recipe flex-2.7.27-r0: task do_patch: Started
+NOTE: recipe readline-8.3-r0: task do_patch: Succeeded
+NOTE: Running task 942 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_fetch)
+NOTE: recipe m4-1.4.21-r0: task do_patch: Started
+NOTE: recipe glibc-2.44+git-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 943 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_recipe_spdx)
+NOTE: recipe bash-completion-2.19.0-r0: task do_fetch: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_fetch: Succeeded
+NOTE: Running task 950 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.21.1.bb:do_fetch)
+NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe flex-2.7.27-r0: task do_patch: Succeeded
+NOTE: Running task 951 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/coreutils/coreutils_9.12.bb:do_unpack)
+NOTE: recipe shadow-4.21.1-r0: task do_fetch: Started
+NOTE: recipe gawk-5.4.2-r0: task do_unpack: Succeeded
+NOTE: Running task 952 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gawk/gawk_5.4.2.bb:do_patch)
+NOTE: recipe bash-5.3-r0: task do_patch: Succeeded
+NOTE: recipe coreutils-9.12-r0: task do_unpack: Started
+NOTE: Running task 958 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_unpack)
+NOTE: recipe bash-completion-2.19.0-r0: task do_unpack: Started
+NOTE: recipe gawk-5.4.2-r0: task do_patch: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 959 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_recipe_spdx)
+NOTE: recipe base-passwd-3.6.8-r0: task do_patch: Succeeded
+NOTE: recipe m4-1.4.21-r0: task do_patch: Succeeded
+NOTE: Running task 962 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_deploy_source_date_epoch)
+NOTE: Running task 970 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_fetch)
+NOTE: recipe bzip2-1.0.8-r0: task do_unpack: Succeeded
+NOTE: Running task 971 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_patch)
+NOTE: recipe bash-completion-2.19.0-r0: task do_unpack: Succeeded
+NOTE: Running task 972 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_patch)
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_fetch: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe flex-2.7.27-r0: task do_deploy_source_date_epoch: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_patch: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_patch: Started
+NOTE: recipe shadow-4.21.1-r0: task do_fetch: Succeeded
+NOTE: recipe gawk-5.4.2-r0: task do_patch: Succeeded
+NOTE: Running task 973 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.21.1.bb:do_unpack)
+NOTE: Running task 975 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_fetch)
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_fetch: Succeeded
+NOTE: Running task 976 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb:do_fetch)
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_fetch: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_patch: Succeeded
+NOTE: recipe shadow-4.21.1-r0: task do_unpack: Started
+NOTE: Running task 982 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/psmisc/psmisc_23.7.bb:do_fetch)
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_fetch: Succeeded
+NOTE: Running task 983 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_fetch)
+NOTE: recipe libcap-ng-1.0-r0: task do_fetch: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_patch: Succeeded
+NOTE: recipe flex-2.7.27-r0: task do_deploy_source_date_epoch: Succeeded
+NOTE: recipe psmisc-23.7-r0: task do_fetch: Started
+NOTE: Running task 985 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/sed/sed_4.10.bb:do_fetch)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 986 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.44.0.bb:do_fetch)
+NOTE: Running task 987 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/diffutils/diffutils_3.12.bb:do_fetch)
+NOTE: recipe util-linux-2.42.4-r0: task do_fetch: Started
+NOTE: recipe coreutils-9.12-r0: task do_unpack: Succeeded
+NOTE: recipe util-linux-2.42.4-r0: task do_fetch: Succeeded
+NOTE: Running task 988 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/coreutils/coreutils_9.12.bb:do_patch)
+NOTE: recipe sed-4.10-r0: task do_fetch: Started
+NOTE: recipe perl-5.44.0-r0: task do_fetch: Started
+NOTE: Running task 1002 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_fetch)
+NOTE: recipe diffutils-3.12-r0: task do_fetch: Started
+NOTE: recipe sed-4.10-r0: task do_fetch: Succeeded
+NOTE: Running task 1005 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_fetch)
+NOTE: recipe diffutils-3.12-r0: task do_fetch: Succeeded
+NOTE: recipe shadow-sysroot-4.6-r0: task do_fetch: Started
+NOTE: Running task 1006 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/ptest-runner/ptest-runner_2.5.1.bb:do_fetch)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_fetch: Succeeded
+NOTE: Running task 1008 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_unpack)
+NOTE: recipe coreutils-9.12-r0: task do_patch: Started
+NOTE: recipe make-4.4.1-r0: task do_fetch: Started
+NOTE: recipe ptest-runner-2.5.1-r0: task do_fetch: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_unpack: Started
+NOTE: recipe make-4.4.1-r0: task do_fetch: Succeeded
+NOTE: Running task 1009 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_unpack)
+NOTE: recipe libcap-ng-1.0-r0: task do_fetch: Succeeded
+NOTE: Running task 1010 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb:do_unpack)
+NOTE: recipe perl-5.44.0-r0: task do_fetch: Succeeded
+NOTE: Running task 1011 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_recipe_spdx)
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_unpack: Started
+NOTE: recipe libcap-ng-1.0-r0: task do_unpack: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx: Started
+NOTE: recipe coreutils-9.12-r0: task do_patch: Succeeded
+NOTE: Running task 1013 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_unpack)
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_unpack: Succeeded
+NOTE: Running task 1014 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_patch)
+NOTE: recipe util-linux-2.42.4-r0: task do_unpack: Started
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_patch: Started
+NOTE: recipe ptest-runner-2.5.1-r0: task do_fetch: Succeeded
+NOTE: Running task 1015 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/sed/sed_4.10.bb:do_unpack)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe sed-4.10-r0: task do_unpack: Started
+NOTE: Running task 1016 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.44.0.bb:do_unpack)
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_patch: Succeeded
+NOTE: Running task 1017 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/diffutils/diffutils_3.12.bb:do_unpack)
+NOTE: recipe perl-5.44.0-r0: task do_unpack: Started
+NOTE: recipe shadow-4.21.1-r0: task do_unpack: Succeeded
+NOTE: Running task 1018 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.21.1.bb:do_patch)
+NOTE: recipe sed-4.10-r0: task do_unpack: Succeeded
+NOTE: recipe diffutils-3.12-r0: task do_unpack: Started
+NOTE: Running task 1019 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/sed/sed_4.10.bb:do_patch)
+NOTE: recipe psmisc-23.7-r0: task do_fetch: Succeeded
+NOTE: Running task 1020 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/psmisc/psmisc_23.7.bb:do_unpack)
+NOTE: recipe glibc-2.44+git-r0: task do_unpack: Succeeded
+NOTE: Running task 1021 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_patch)
+NOTE: recipe shadow-4.21.1-r0: task do_patch: Started
+NOTE: recipe sed-4.10-r0: task do_patch: Started
+NOTE: recipe psmisc-23.7-r0: task do_unpack: Started
+NOTE: recipe glibc-2.44+git-r0: task do_patch: Started
+NOTE: recipe libcap-ng-1.0-r0: task do_unpack: Succeeded
+NOTE: recipe diffutils-3.12-r0: task do_unpack: Succeeded
+NOTE: Running task 1022 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb:do_patch)
+NOTE: Running task 1023 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/diffutils/diffutils_3.12.bb:do_patch)
+NOTE: recipe shadow-4.21.1-r0: task do_patch: Succeeded
+NOTE: Running task 1032 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_unpack)
+NOTE: recipe sed-4.10-r0: task do_patch: Succeeded
+NOTE: Running task 1033 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_unpack)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_unpack: Started
+NOTE: recipe libcap-ng-1.0-r0: task do_patch: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_unpack: Succeeded
+NOTE: Running task 1034 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/ptest-runner/ptest-runner_2.5.1.bb:do_unpack)
+NOTE: recipe diffutils-3.12-r0: task do_patch: Started
+NOTE: recipe make-4.4.1-r0: task do_unpack: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_unpack: Succeeded
+NOTE: Running task 1035 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_patch)
+NOTE: recipe ptest-runner-2.5.1-r0: task do_unpack: Started
+NOTE: recipe make-4.4.1-r0: task do_unpack: Succeeded
+NOTE: Running task 1037 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_patch)
+NOTE: recipe libcap-ng-1.0-r0: task do_patch: Succeeded
+NOTE: Running task 1038 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_patch)
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_patch: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_patch: Started
+NOTE: recipe make-4.4.1-r0: task do_patch: Started
+NOTE: recipe diffutils-3.12-r0: task do_patch: Succeeded
+NOTE: Running task 1058 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_recipe_spdx)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_patch: Succeeded
+NOTE: Running task 1087 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_create_recipe_spdx)
+NOTE: recipe util-linux-2.42.4-r0: task do_unpack: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx: Started
+NOTE: Running task 1088 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux_2.42.4.bb:do_patch)
+NOTE: recipe make-4.4.1-r0: task do_patch: Succeeded
+NOTE: recipe libxcrypt-4.5.2-r0: task do_create_recipe_spdx: Started
+NOTE: Running task 1105 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_create_recipe_spdx)
+NOTE: recipe util-linux-2.42.4-r0: task do_patch: Started
+NOTE: recipe psmisc-23.7-r0: task do_unpack: Succeeded
+NOTE: Running task 1106 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/psmisc/psmisc_23.7.bb:do_patch)
+NOTE: recipe base-passwd-3.6.8-r0: task do_create_recipe_spdx: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_patch: Succeeded
+NOTE: recipe perl-5.44.0-r0: task do_unpack: Succeeded
+NOTE: Running task 1110 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_create_recipe_spdx)
+NOTE: Running task 1111 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.44.0.bb:do_patch)
+NOTE: recipe psmisc-23.7-r0: task do_patch: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe qemu-native-11.1.4-r0: task do_create_recipe_spdx: Started
+NOTE: Running task 1112 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_create_recipe_spdx)
+NOTE: recipe perl-5.44.0-r0: task do_patch: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1113 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_create_recipe_spdx)
+NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx: Started
+NOTE: recipe psmisc-23.7-r0: task do_patch: Succeeded
+NOTE: Running task 1117 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_create_recipe_spdx)
+NOTE: recipe ptest-runner-2.5.1-r0: task do_unpack: Succeeded
+NOTE: Running task 1118 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/ptest-runner/ptest-runner_2.5.1.bb:do_patch)
+NOTE: recipe base-passwd-3.6.8-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe glibc-2.44+git-r0: task do_patch: Succeeded
+NOTE: Running task 1120 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_create_recipe_spdx)
+NOTE: Running task 1123 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_create_recipe_spdx)
+NOTE: recipe attr-2.6.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe gmp-6.3.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_create_recipe_spdx: Started
+NOTE: recipe ptest-runner-2.5.1-r0: task do_patch: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe flex-2.7.27-r0: task do_create_recipe_spdx: Started
+NOTE: Running task 1124 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_create_recipe_spdx)
+NOTE: recipe util-linux-2.42.4-r0: task do_patch: Succeeded
+NOTE: Running task 1130 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_create_recipe_spdx)
+NOTE: recipe ptest-runner-2.5.1-r0: task do_patch: Succeeded
+NOTE: Running task 1132 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4_1.4.21.bb:do_create_recipe_spdx)
+NOTE: recipe make-4.4.1-r0: task do_create_recipe_spdx: Started
+NOTE: recipe libpam-1.7.4-r0: task do_create_recipe_spdx: Started
+NOTE: recipe attr-2.6.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1133 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_create_recipe_spdx)
+NOTE: recipe m4-1.4.21-r0: task do_create_recipe_spdx: Started
+NOTE: recipe ncurses-6.6-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe gmp-6.3.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1134 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/readline/readline_8.3.bb:do_create_recipe_spdx)
+NOTE: Running task 1135 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/mpfr/mpfr_4.2.2.bb:do_create_recipe_spdx)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe flex-2.7.27-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1136 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bash/bash_5.3.bb:do_create_recipe_spdx)
+NOTE: Running task 1137 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_populate_lic)
+NOTE: recipe acl-2.4.0-r0: task do_create_recipe_spdx: Started
+NOTE: recipe readline-8.3-r0: task do_create_recipe_spdx: Started
+NOTE: recipe mpfr-4.2.2-r0: task do_create_recipe_spdx: Started
+NOTE: recipe bash-5.3-r0: task do_create_recipe_spdx: Started
+NOTE: recipe flex-2.7.27-r0: task do_populate_lic: Started
+NOTE: recipe make-4.4.1-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe libpam-1.7.4-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe m4-1.4.21-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe acl-2.4.0-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1138 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow_4.21.1.bb:do_create_recipe_spdx)
+NOTE: recipe readline-8.3-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe bash-5.3-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe mpfr-4.2.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe flex-2.7.27-r0: task do_populate_lic: Succeeded
+NOTE: Running task 1139 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/gawk/gawk_5.4.2.bb:do_create_recipe_spdx)
+NOTE: recipe shadow-4.21.1-r0: task do_create_recipe_spdx: Started
+NOTE: recipe perl-5.44.0-r0: task do_patch: Succeeded
+NOTE: recipe gawk-5.4.2-r0: task do_create_recipe_spdx: Started
+NOTE: recipe shadow-4.21.1-r0: task do_create_recipe_spdx: Succeeded
+NOTE: Running task 1141 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/ptest-runner/ptest-runner_2.5.1.bb:do_create_recipe_spdx)
+NOTE: recipe ptest-runner-2.5.1-r0: task do_create_recipe_spdx: Started
+NOTE: recipe gawk-5.4.2-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe ptest-runner-2.5.1-r0: task do_create_recipe_spdx: Succeeded
+NOTE: recipe ncurses-6.6-r0: task do_fetch: Succeeded
+NOTE: Running task 1142 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_unpack)
+NOTE: recipe ncurses-6.6-r0: task do_unpack: Started
+NOTE: recipe ncurses-6.6-r0: task do_unpack: Succeeded
+NOTE: Running task 1143 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_patch)
+NOTE: recipe ncurses-6.6-r0: task do_patch: Started
+NOTE: recipe ncurses-6.6-r0: task do_patch: Succeeded
+NOTE: recipe qemu-native-11.1.4-r0: task do_unpack: Succeeded
+NOTE: Running task 1145 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_patch)
+NOTE: recipe qemu-native-11.1.4-r0: task do_patch: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_fetch: Succeeded
+NOTE: Running task 1146 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_unpack)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_unpack: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_patch: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_configure: Succeeded
+NOTE: Running task 1148 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_compile)
+NOTE: recipe flex-native-2.7.27-r0: task do_compile: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_unpack: Succeeded
+NOTE: Running task 1149 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_patch)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_patch: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_unpack: Succeeded
+NOTE: Running task 1150 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_patch)
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_patch: Started
+NOTE: recipe gcc-source-16.2.0-16.2.0-r0: task do_unpack: Succeeded
+NOTE: Running task 1151 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-source_16.2.bb:do_patch)
+NOTE: recipe gcc-source-16.2.0-16.2.0-r0: task do_patch: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_patch: Succeeded
+NOTE: Running task 1152 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_generate_toolchain_file)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_generate_toolchain_file: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_generate_toolchain_file: Succeeded
+NOTE: recipe linux-libc-headers-7.2-r0: task do_unpack: Succeeded
+NOTE: Running task 1154 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_patch)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_patch: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_patch: Succeeded
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_patch: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_compile: Succeeded
+NOTE: Running task 1157 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_install)
+NOTE: recipe flex-native-2.7.27-r0: task do_install: Started
+NOTE: recipe gcc-source-16.2.0-16.2.0-r0: task do_patch: Succeeded
+NOTE: Running task 1159 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-source_16.2.bb:do_preconfigure)
+NOTE: recipe gcc-source-16.2.0-16.2.0-r0: task do_preconfigure: Started
+NOTE: recipe flex-native-2.7.27-r0: task do_install: Succeeded
+NOTE: Running task 1164 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_populate_sysroot)
+NOTE: recipe flex-native-2.7.27-r0: task do_populate_sysroot: Started
+NOTE: recipe gcc-source-16.2.0-16.2.0-r0: task do_preconfigure: Succeeded
+NOTE: recipe flex-native-2.7.27-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1165 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1166 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_create_spdx)
+NOTE: recipe bison-native-3.8.2-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe flex-native-2.7.27-r0: task do_create_spdx: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1167 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_configure)
+NOTE: recipe flex-native-2.7.27-r0: task do_create_spdx: Succeeded
+NOTE: recipe bison-native-3.8.2-r0: task do_configure: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_configure: Succeeded
+NOTE: Running task 1168 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_compile)
+NOTE: recipe bison-native-3.8.2-r0: task do_compile: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_compile: Succeeded
+NOTE: Running task 1169 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_install)
+NOTE: recipe bison-native-3.8.2-r0: task do_install: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_install: Succeeded
+NOTE: Running task 1170 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_populate_sysroot)
+NOTE: recipe bison-native-3.8.2-r0: task do_populate_sysroot: Started
+NOTE: recipe bison-native-3.8.2-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1171 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1172 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1173 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1174 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1175 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/bison/bison_3.8.2.bb:do_create_spdx)
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe bison-native-3.8.2-r0: task do_create_spdx: Started
+NOTE: Running noexec task 1176 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_configure)
+NOTE: Running noexec task 1177 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_compile)
+NOTE: Running task 1178 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_install)
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe bison-native-3.8.2-r0: task do_create_spdx: Succeeded
+NOTE: recipe qemu-native-11.1.4-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1179 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_configure)
+NOTE: Running task 1180 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_configure)
+NOTE: Running task 1181 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_configure)
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_configure: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_configure: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_install: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_configure: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_configure: Succeeded
+NOTE: Running task 1182 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_compile)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_install: Succeeded
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_compile: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_configure: Succeeded
+NOTE: Running task 1183 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_compile)
+NOTE: recipe qemu-native-11.1.4-r0: task do_compile: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_configure: Succeeded
+NOTE: Running task 1184 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_compile)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_compile: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_compile: Succeeded
+NOTE: Running task 1185 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_install)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_install: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_install: Succeeded
+NOTE: Running task 1186 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/libtasn1_4.21.0.bb:do_populate_sysroot)
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_populate_sysroot: Started
+NOTE: recipe libtasn1-native-4.21.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1187 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_prepare_recipe_sysroot)
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1188 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_configure)
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_configure: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_configure: Succeeded
+NOTE: Running task 1189 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_compile)
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_compile: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_compile: Succeeded
+NOTE: Running task 1190 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_install)
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_install: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_install: Succeeded
+NOTE: Running task 1191 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_populate_sysroot)
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_populate_sysroot: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1192 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_populate_sysroot)
+NOTE: Running task 1193 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/binutils/binutils-cross_2.47.bb:do_create_spdx)
+NOTE: Running task 1194 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_populate_sysroot)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_create_spdx: Started
+NOTE: recipe base-files-3.0.14-r0: task do_populate_sysroot: Started
+NOTE: recipe binutils-cross-x86_64-2.47-r0: task do_create_spdx: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_populate_sysroot unihash changed to 00cb1f3960eb40e5f04bb1ec60b8321694eb4010a1ea8949360ee6865920ae4a
+NOTE: recipe linux-libc-headers-7.2-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_populate_sysroot unihash changed to cc4cc33ce213f9799074e307f5b04f0a897ba03885c66b055f623e621511f001
+NOTE: Setscene tasks completed
+NOTE: Running task 1195 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_prepare_recipe_sysroot)
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1196 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_configure)
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_configure: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_compile: Succeeded
+NOTE: Running task 1197 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_install)
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_install: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_install: Succeeded
+NOTE: Running task 1198 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/p11-kit/p11-kit_0.26.6.bb:do_populate_sysroot)
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_populate_sysroot: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_configure: Succeeded
+NOTE: Running task 1199 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_compile)
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_compile: Started
+NOTE: recipe p11-kit-native-0.26.6-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1200 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_prepare_recipe_sysroot)
+NOTE: recipe gnutls-native-3.8.14-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe gnutls-native-3.8.14-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1201 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_configure)
+NOTE: recipe gnutls-native-3.8.14-r0: task do_configure: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_compile: Succeeded
+NOTE: Running task 1202 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_install)
+NOTE: recipe qemu-native-11.1.4-r0: task do_install: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_install: Succeeded
+NOTE: Running task 1203 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_populate_sysroot)
+NOTE: recipe qemu-native-11.1.4-r0: task do_populate_sysroot: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1204 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/qemu/qemu-native_11.1.4.bb:do_create_spdx)
+NOTE: recipe qemu-native-11.1.4-r0: task do_create_spdx: Started
+NOTE: recipe qemu-native-11.1.4-r0: task do_create_spdx: Succeeded
+NOTE: recipe gnutls-native-3.8.14-r0: task do_configure: Succeeded
+NOTE: Running task 1205 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_compile)
+NOTE: recipe gnutls-native-3.8.14-r0: task do_compile: Started
+NOTE: recipe gnutls-native-3.8.14-r0: task do_compile: Succeeded
+NOTE: Running task 1206 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_install)
+NOTE: recipe gnutls-native-3.8.14-r0: task do_install: Started
+NOTE: recipe gnutls-native-3.8.14-r0: task do_install: Succeeded
+NOTE: Running task 1207 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gnutls/gnutls_3.8.14.bb:do_populate_sysroot)
+NOTE: recipe gnutls-native-3.8.14-r0: task do_populate_sysroot: Started
+NOTE: recipe gnutls-native-3.8.14-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1208 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1209 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_configure)
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_configure: Started
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_configure: Succeeded
+NOTE: Running task 1210 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_compile)
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_compile: Started
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_compile: Succeeded
+NOTE: Running task 1211 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_install)
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_install: Started
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_install: Succeeded
+NOTE: Running task 1212 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libmicrohttpd/libmicrohttpd_1.0.11.bb:do_populate_sysroot)
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_populate_sysroot: Started
+NOTE: recipe libmicrohttpd-native-1.0.11-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1213 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_prepare_recipe_sysroot)
+NOTE: recipe elfutils-native-0.197-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1214 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_configure)
+NOTE: recipe elfutils-native-0.197-r0: task do_configure: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_configure: Succeeded
+NOTE: Running task 1215 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_compile)
+NOTE: recipe elfutils-native-0.197-r0: task do_compile: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_compile: Succeeded
+NOTE: Running task 1216 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_gcc_stash_builddir)
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_gcc_stash_builddir: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_compile: Succeeded
+NOTE: Running task 1217 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_install)
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_gcc_stash_builddir: Succeeded
+NOTE: Running task 1218 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_install)
+NOTE: recipe elfutils-native-0.197-r0: task do_install: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_install: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_install: Succeeded
+NOTE: Running task 1219 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/elfutils/elfutils_0.197.bb:do_populate_sysroot)
+NOTE: recipe elfutils-native-0.197-r0: task do_populate_sysroot: Started
+NOTE: recipe elfutils-native-0.197-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1220 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_prepare_recipe_sysroot)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1221 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_configure)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_configure: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_install: Succeeded
+NOTE: Running task 1222 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_populate_sysroot)
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_populate_sysroot: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_configure: Succeeded
+NOTE: Running task 1223 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_compile)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_compile: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1224 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1225 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_configure)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_configure: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_configure: Succeeded
+NOTE: Running task 1226 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_compile)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_compile: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_compile: Succeeded
+NOTE: Running task 1227 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_install)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_install: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_install: Succeeded
+NOTE: Running task 1228 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_multilib_install)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_multilib_install: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_multilib_install: Succeeded
+NOTE: Running task 1229 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_extra_symlinks)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_extra_symlinks: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_extra_symlinks: Succeeded
+NOTE: Running task 1230 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_populate_sysroot)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_populate_sysroot: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_populate_sysroot unihash changed to ded9fdecf11083014b0cfcd96f802a739ae6ba0be0db507940535a52679ea193
+NOTE: Setscene tasks completed
+NOTE: Running task 1231 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_prepare_recipe_sysroot)
+NOTE: recipe glibc-2.44+git-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe glibc-2.44+git-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1232 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_configure)
+NOTE: recipe glibc-2.44+git-r0: task do_configure: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_compile: Succeeded
+NOTE: Running task 1233 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_install)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_install: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_install: Succeeded
+NOTE: Running task 1234 of 1596 (virtual:native:/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/rpm/rpm_6.1.1.bb:do_populate_sysroot)
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_populate_sysroot: Started
+NOTE: recipe rpm-native-1_6.1.1-r0: task do_populate_sysroot: Succeeded
+NOTE: Running task 1235 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_package)
+NOTE: Running task 1236 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_package)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_package: Started
+NOTE: recipe base-files-3.0.14-r0: task do_package: Started
+NOTE: recipe base-files-3.0.14-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_package unihash changed to c0e0652dfdbd88e6c2331766b020762065c495600e982e373788ccdfdedccb89
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_packagedata became valid
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_create_spdx became valid
+NOTE: Running setscene task 637 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_create_spdx_setscene)
+NOTE: recipe base-files-3.0.14-r0: task do_create_spdx_setscene: Started
+NOTE: recipe base-files-3.0.14-r0: task do_create_spdx_setscene: Succeeded
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-files/base-files_3.0.14.bb:do_packagedata_setscene)
+NOTE: recipe glibc-2.44+git-r0: task do_configure: Succeeded
+NOTE: recipe base-files-3.0.14-r0: task do_packagedata_setscene: Started
+NOTE: Running task 1237 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_compile)
+NOTE: recipe base-files-3.0.14-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: recipe glibc-2.44+git-r0: task do_compile: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_package unihash changed to 339a4ce9b061ef752a214ff6296cfa92293c4b28f9000c5b40203a36346be04e
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_packagedata_setscene)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1241 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-kernel/linux-libc-headers/linux-libc-headers_7.2.bb:do_create_spdx)
+NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx: Started
+NOTE: recipe linux-libc-headers-7.2-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1242 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-cross_16.2.bb:do_create_spdx)
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_create_spdx: Started
+NOTE: recipe gcc-cross-x86_64-16.2.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1243 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc-initial_16.2.bb:do_create_spdx)
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx: Started
+NOTE: recipe libgcc-initial-16.2.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe glibc-2.44+git-r0: task do_compile: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1244 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_install)
+NOTE: recipe glibc-2.44+git-r0: task do_install: Started
+NOTE: recipe glibc-2.44+git-r0: task do_install: Succeeded
+NOTE: Running task 1245 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_stash_locale)
+NOTE: recipe glibc-2.44+git-r0: task do_stash_locale: Started
+NOTE: recipe glibc-2.44+git-r0: task do_stash_locale: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_stash_locale unihash changed to 1e04d5179f0e5915e9582d026b55e3eab570039df03e5b1bba74b2d708239296
+NOTE: Setscene tasks completed
+NOTE: Running task 1246 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_populate_sysroot)
+NOTE: Running task 1247 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_package)
+NOTE: recipe glibc-2.44+git-r0: task do_populate_sysroot: Started
+NOTE: recipe glibc-2.44+git-r0: task do_package: Started
+NOTE: recipe glibc-2.44+git-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_populate_sysroot unihash changed to a63beb96a5faa01406f626fea3184c814cc8353089e16407ccafe1c6192a6357
+NOTE: Setscene tasks completed
+NOTE: Running task 1248 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libgcc-16.2.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1249 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_configure)
+NOTE: recipe libgcc-16.2.0-r0: task do_configure: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_configure: Succeeded
+NOTE: Running task 1250 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_compile)
+NOTE: recipe libgcc-16.2.0-r0: task do_compile: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_compile: Succeeded
+NOTE: Running task 1251 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_install)
+NOTE: recipe libgcc-16.2.0-r0: task do_install: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_install: Succeeded
+NOTE: Running task 1252 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_multilib_install)
+NOTE: recipe libgcc-16.2.0-r0: task do_multilib_install: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_multilib_install: Succeeded
+NOTE: Running task 1253 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_extra_symlinks)
+NOTE: recipe libgcc-16.2.0-r0: task do_extra_symlinks: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_extra_symlinks: Succeeded
+NOTE: Running task 1254 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_populate_sysroot)
+NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_populate_sysroot unihash changed to 687f9099ad34d28342f1736a63b1604373daf05f16a91ec3b7709a7325a18698
+NOTE: Setscene tasks completed
+NOTE: Running task 1255 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_prepare_recipe_sysroot)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1256 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_configure)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_configure: Started
+NOTE: recipe glibc-2.44+git-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_package unihash changed to feed004dd94504c49c12d3c3d4766946738f971366ed7f14d24cf3169477600a
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_packagedata_setscene)
+NOTE: recipe glibc-2.44+git-r0: task do_packagedata_setscene: Started
+NOTE: recipe glibc-2.44+git-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1258 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_package)
+NOTE: Running task 1259 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc_2.44.bb:do_create_spdx)
+NOTE: recipe libgcc-16.2.0-r0: task do_package: Started
+NOTE: recipe glibc-2.44+git-r0: task do_create_spdx: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_package unihash changed to 48cfde3fa3cd13cec5fbb1d3a73f64e4e883f933d2d4ad663b75cbd16ac87f63
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_packagedata_setscene)
+NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: recipe glibc-2.44+git-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1261 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/libgcc_16.2.bb:do_create_spdx)
+NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx: Started
+NOTE: recipe libgcc-16.2.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_configure: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1262 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_compile)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_compile: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_compile: Succeeded
+NOTE: Running task 1263 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_install)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_install: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_install: Succeeded
+NOTE: Running task 1264 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_populate_sysroot)
+NOTE: Running task 1265 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_package)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_package: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_populate_sysroot unihash changed to af7ee334ad81eca13ab4947ae061fe1cd45e7bbf2b0433978b77d54cc1ecabb4
+NOTE: Setscene tasks completed
+NOTE: Running task 1266 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1267 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1268 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1269 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1270 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc-locale_2.44.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe zlib-1.4-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe glibc-locale-2.44+git-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe zlib-1.4-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1271 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_configure)
+NOTE: Running task 1272 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_configure)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1273 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_configure)
+NOTE: recipe glibc-locale-2.44+git-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe zlib-1.4-r0: task do_configure: Started
+NOTE: Running noexec task 1274 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc-locale_2.44.bb:do_configure)
+NOTE: Running noexec task 1275 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc-locale_2.44.bb:do_compile)
+NOTE: Running task 1276 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc-locale_2.44.bb:do_install)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_configure: Started
+NOTE: Running task 1277 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_configure)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_configure: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_configure: Started
+NOTE: recipe glibc-locale-2.44+git-r0: task do_install: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_configure: Succeeded
+NOTE: Running task 1278 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_compile)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_compile: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_compile: Succeeded
+NOTE: Running task 1279 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_install)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_install: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_install: Succeeded
+NOTE: recipe zlib-1.4-r0: task do_configure: Succeeded
+NOTE: Running task 1280 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_populate_sysroot)
+NOTE: Running task 1281 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_configure_ptest_base)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot: Started
+NOTE: recipe zlib-1.4-r0: task do_configure_ptest_base: Started
+NOTE: recipe zlib-1.4-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1282 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_compile)
+NOTE: recipe zlib-1.4-r0: task do_compile: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_populate_sysroot unihash changed to a41aae6b9564a9ee8c953939b8d3a457af829f765d665a4e55894fa3847136bf
+NOTE: Setscene tasks completed
+NOTE: recipe zlib-1.4-r0: task do_compile: Succeeded
+NOTE: Running task 1283 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_compile_ptest_base)
+NOTE: recipe zlib-1.4-r0: task do_compile_ptest_base: Started
+NOTE: recipe zlib-1.4-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1284 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_install)
+NOTE: recipe zlib-1.4-r0: task do_install: Started
+NOTE: recipe zlib-1.4-r0: task do_install: Succeeded
+NOTE: Running task 1285 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_install_ptest_base)
+NOTE: recipe zlib-1.4-r0: task do_install_ptest_base: Started
+NOTE: recipe zlib-1.4-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1286 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_populate_sysroot)
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_configure: Succeeded
+NOTE: recipe zlib-1.4-r0: task do_populate_sysroot: Started
+NOTE: Running task 1287 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/sqlite/sqlite3_3.55.0.bb:do_compile)
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_compile: Started
+NOTE: recipe zlib-1.4-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_populate_sysroot unihash changed to de6ee3f0a09320cb2994b2aee8e470fc7b7e125606226fe3fb4608f0f4f31968
+NOTE: Setscene tasks completed
+NOTE: recipe glibc-locale-2.44+git-r0: task do_install: Succeeded
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_package unihash changed to eb90a418aa46d5015937dfb8d8151937d24ea02c2d3cdc12ed115545db0694ef
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_packagedata_setscene)
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1289 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_package)
+NOTE: Running task 1290 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/gcc/gcc-runtime_16.2.bb:do_create_spdx)
+NOTE: Running task 1291 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/glibc/glibc-locale_2.44.bb:do_package)
+NOTE: Running task 1292 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_package)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_package: Started
+NOTE: recipe glibc-locale-2.44+git-r0: task do_package: Started
+NOTE: recipe zlib-1.4-r0: task do_package: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx: Started
+NOTE: recipe gcc-runtime-16.2.0-r0: task do_create_spdx: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_package unihash changed to be5f4ce98610f7393becad07ff9f1e5e846e6d3572319b200bbcd3196e742f70
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_packagedata_setscene)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe opkg-utils-0.7.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1294 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/opkg-utils/opkg-utils_0.7.0.bb:do_create_spdx)
+NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx: Started
+NOTE: recipe zlib-1.4-r0: task do_package: Succeeded
+NOTE: recipe opkg-utils-0.7.0-r0: task do_create_spdx: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_package unihash changed to fd795fca60da3f465a3ac11cad1b130094786a1bb24c5748648e40c8e019817e
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/zlib/zlib_1.4.bb:do_packagedata_setscene)
+NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Started
+NOTE: recipe zlib-1.4-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: recipe libtool-cross-2.6.2-r0: task do_configure: Succeeded
+NOTE: Running task 1296 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_compile)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_compile: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_compile: Succeeded
+NOTE: Running task 1297 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_install)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_install: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_install: Succeeded
+NOTE: Running task 1298 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_populate_sysroot)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_populate_sysroot: Started
+NOTE: recipe libtool-cross-2.6.2-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_populate_sysroot unihash changed to 1809d084c76485b01ae59eddb78082d255dd93a0bf9fd7c3806bc3d715b05177
+NOTE: Setscene tasks completed
+NOTE: Running task 1299 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1300 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1301 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1302 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1303 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1304 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1305 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1306 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1307 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4_1.4.21.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1308 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1309 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1310 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/sed/sed_4.10.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1311 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/diffutils/diffutils_3.12.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1312 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libxcrypt-4.5.2-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe gmp-6.3.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe attr-2.6.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe ncurses-6.6-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe gdbm-1.26-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe flex-2.7.27-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe m4-1.4.21-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe sed-4.10-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe make-4.4.1-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe diffutils-3.12-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe gmp-6.3.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1313 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_configure)
+NOTE: recipe bzip2-1.0.8-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe bash-completion-2.19.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe ncurses-6.6-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe base-passwd-3.6.8-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1314 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gmp/gmp_6.3.0.bb:do_configure)
+NOTE: recipe flex-2.7.27-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe m4-1.4.21-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: recipe gdbm-1.26-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1315 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/ncurses/ncurses_6.6.bb:do_configure)
+NOTE: Running task 1316 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_configure)
+NOTE: Running task 1317 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_configure)
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1318 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_configure)
+NOTE: Running task 1319 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_configure)
+NOTE: recipe make-4.4.1-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1320 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_configure)
+NOTE: recipe diffutils-3.12-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1321 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/m4/m4_1.4.21.bb:do_configure)
+NOTE: recipe sed-4.10-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1322 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_configure)
+NOTE: Running task 1323 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/util-linux/util-linux-libuuid_2.42.4.bb:do_configure)
+NOTE: Running task 1324 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/sed/sed_4.10.bb:do_configure)
+NOTE: Running task 1325 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/diffutils/diffutils_3.12.bb:do_configure)
+NOTE: recipe libxcrypt-4.5.2-r0: task do_configure: Started
+NOTE: Running task 1326 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_configure)
+NOTE: recipe gmp-6.3.0-r0: task do_configure: Started
+NOTE: recipe ncurses-6.6-r0: task do_configure: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_configure: Started
+NOTE: recipe attr-2.6.0-r0: task do_configure: Started
+NOTE: recipe gdbm-1.26-r0: task do_configure: Started
+NOTE: recipe flex-2.7.27-r0: task do_configure: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_configure: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_configure: Started
+NOTE: recipe m4-1.4.21-r0: task do_configure: Started
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_configure: Started
+NOTE: recipe sed-4.10-r0: task do_configure: Started
+NOTE: recipe make-4.4.1-r0: task do_configure: Started
+NOTE: recipe diffutils-3.12-r0: task do_configure: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_configure: Succeeded
+NOTE: Running task 1327 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_compile)
+NOTE: recipe bash-completion-2.19.0-r0: task do_compile: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_configure: Succeeded
+NOTE: Running task 1328 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_compile)
+NOTE: recipe base-passwd-3.6.8-r0: task do_compile: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_compile: Succeeded
+NOTE: Running task 1329 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_install)
+NOTE: recipe base-passwd-3.6.8-r0: task do_install: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_install: Succeeded
+NOTE: Running task 1330 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_populate_sysroot)
+NOTE: recipe base-passwd-3.6.8-r0: task do_populate_sysroot: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_compile: Succeeded
+NOTE: Running task 1331 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_install)
+NOTE: recipe base-passwd-3.6.8-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_populate_sysroot unihash changed to b33789525c756c61898f454570d20bc578f3a272ea68cc4f20588597e02fb21c
+NOTE: Setscene tasks completed
+NOTE: Running task 1332 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_package)
+NOTE: recipe bash-completion-2.19.0-r0: task do_install: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_package: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_configure: Succeeded
+NOTE: Running task 1333 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_configure_ptest_base)
+NOTE: recipe bzip2-1.0.8-r0: task do_configure_ptest_base: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1334 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_compile)
+NOTE: recipe bzip2-1.0.8-r0: task do_compile: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_package unihash changed to 446970c6ff171205e0611c8cc3c38640b648016690ae8498803672b0767c7dfd
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_packagedata_setscene)
+NOTE: recipe base-passwd-3.6.8-r0: task do_packagedata_setscene: Started
+NOTE: recipe base-passwd-3.6.8-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe bzip2-1.0.8-r0: task do_compile: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1336 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1337 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_compile_ptest_base)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_compile_ptest_base: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1338 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_install)
+NOTE: recipe bzip2-1.0.8-r0: task do_install: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1339 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_configure)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_configure: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_configure: Succeeded
+NOTE: Running task 1340 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_compile)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_compile: Started
+NOTE: recipe attr-2.6.0-r0: task do_configure: Succeeded
+NOTE: recipe shadow-sysroot-4.6-r0: task do_compile: Succeeded
+NOTE: recipe bzip2-1.0.8-r0: task do_install: Succeeded
+NOTE: Running task 1341 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_install)
+NOTE: Running task 1342 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_configure_ptest_base)
+NOTE: Running task 1343 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_install_ptest_base)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_install: Started
+NOTE: recipe attr-2.6.0-r0: task do_configure_ptest_base: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_install_ptest_base: Started
+NOTE: recipe attr-2.6.0-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1344 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_compile)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_install: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_compile: Started
+NOTE: Running task 1345 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_populate_sysroot)
+NOTE: recipe shadow-sysroot-4.6-r0: task do_populate_sysroot: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1346 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_populate_sysroot)
+NOTE: recipe bzip2-1.0.8-r0: task do_populate_sysroot: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_populate_sysroot unihash changed to 921ec93471338b61929455e17feae83dd5e5c9204fe68aec5860b28e7379eccf
+NOTE: Setscene tasks completed
+NOTE: Running task 1347 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/libtool/libtool-cross_2.6.2.bb:do_create_spdx)
+NOTE: recipe bzip2-1.0.8-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx: Started
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_populate_sysroot unihash changed to 1e6cd9584c4ebf21d7ce8417fa6be8a32e72e64d4afc8b0dc0e11e1f170c88bf
+NOTE: Setscene tasks completed
+NOTE: Running task 1348 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_package)
+NOTE: recipe bzip2-1.0.8-r0: task do_package: Started
+NOTE: recipe attr-2.6.0-r0: task do_compile: Succeeded
+NOTE: Running task 1349 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_compile_ptest_base)
+NOTE: recipe libtool-cross-2.6.2-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1350 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/base-passwd/base-passwd_3.6.8.bb:do_create_spdx)
+NOTE: recipe attr-2.6.0-r0: task do_compile_ptest_base: Started
+NOTE: recipe attr-2.6.0-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1351 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_install)
+NOTE: recipe base-passwd-3.6.8-r0: task do_create_spdx: Started
+NOTE: recipe attr-2.6.0-r0: task do_install: Started
+NOTE: recipe gdbm-1.26-r0: task do_configure: Succeeded
+NOTE: Running task 1352 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_configure_ptest_base)
+NOTE: recipe base-passwd-3.6.8-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1353 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/shadow/shadow-sysroot_4.6.bb:do_create_spdx)
+NOTE: recipe gdbm-1.26-r0: task do_configure_ptest_base: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_create_spdx: Started
+NOTE: recipe gdbm-1.26-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1354 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_compile)
+NOTE: recipe gdbm-1.26-r0: task do_compile: Started
+NOTE: recipe shadow-sysroot-4.6-r0: task do_create_spdx: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_install: Succeeded
+NOTE: Running task 1355 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_install_ptest_base)
+NOTE: recipe attr-2.6.0-r0: task do_install_ptest_base: Started
+NOTE: recipe attr-2.6.0-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1356 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_populate_sysroot)
+NOTE: Running task 1357 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_package)
+NOTE: recipe attr-2.6.0-r0: task do_populate_sysroot: Started
+NOTE: recipe attr-2.6.0-r0: task do_package: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_configure: Succeeded
+NOTE: Running task 1358 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_configure_ptest_base)
+NOTE: recipe libxcrypt-4.5.2-r0: task do_configure_ptest_base: Started
+NOTE: recipe attr-2.6.0-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe libxcrypt-4.5.2-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1359 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_compile)
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_populate_sysroot unihash changed to fa7ec740ae74ca4919bc92437b9220562d6b5a2e3c97530e1f1dcb3e30e9f493
+NOTE: recipe libxcrypt-4.5.2-r0: task do_compile: Started
+NOTE: Setscene tasks completed
+NOTE: Running task 1360 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe acl-2.4.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe acl-2.4.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1361 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_configure)
+NOTE: recipe acl-2.4.0-r0: task do_configure: Started
+NOTE: recipe make-4.4.1-r0: task do_configure: Succeeded
+NOTE: Running task 1362 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_compile)
+NOTE: recipe make-4.4.1-r0: task do_compile: Started
+NOTE: recipe gdbm-1.26-r0: task do_compile: Succeeded
+NOTE: Running task 1363 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_compile_ptest_base)
+NOTE: recipe gdbm-1.26-r0: task do_compile_ptest_base: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_package unihash changed to 1ed2790904e11cab2223189c05f1633c2fbd066f1f4e70f4f52e06f7fb36033d
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_packagedata became valid
+NOTE: recipe libxcrypt-4.5.2-r0: task do_compile: Succeeded
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/bzip2/bzip2_1.0.8.bb:do_packagedata_setscene)
+NOTE: Running task 1364 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_compile_ptest_base)
+NOTE: recipe bzip2-1.0.8-r0: task do_packagedata_setscene: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_compile_ptest_base: Started
+NOTE: recipe bzip2-1.0.8-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: recipe flex-2.7.27-r0: task do_configure: Succeeded
+NOTE: Running task 1366 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_configure_ptest_base)
+NOTE: recipe flex-2.7.27-r0: task do_configure_ptest_base: Started
+NOTE: recipe gdbm-1.26-r0: task do_compile_ptest_base: Succeeded
+NOTE: recipe flex-2.7.27-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1367 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_install)
+NOTE: Running task 1368 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_compile)
+NOTE: recipe bash-completion-2.19.0-r0: task do_install: Succeeded
+NOTE: Running task 1369 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_populate_sysroot)
+NOTE: Running task 1370 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_package)
+NOTE: recipe flex-2.7.27-r0: task do_compile: Started
+NOTE: recipe gdbm-1.26-r0: task do_install: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_populate_sysroot: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_package: Started
+NOTE: recipe make-4.4.1-r0: task do_compile: Succeeded
+NOTE: Running task 1371 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_install)
+NOTE: recipe make-4.4.1-r0: task do_install: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_populate_sysroot unihash changed to 11b64fb4db7cece6aab7c29e6e0b49155c6e1c2c7066a5d3d5a243f49e6ff67a
+NOTE: Running task 1372 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe libcap-ng-1.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe attr-2.6.0-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_package unihash changed to 3c34653e0f97ffa33538a28ef39bdd972a4aa204346d1fea6639b159e21938dd
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_packagedata_setscene)
+NOTE: recipe libcap-ng-1.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1373 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/libcap-ng/libcap-ng_1.0.bb:do_configure)
+NOTE: recipe attr-2.6.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe libcap-ng-1.0-r0: task do_configure: Started
+NOTE: recipe attr-2.6.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1375 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/attr_2.6.0.bb:do_create_spdx)
+NOTE: recipe libxcrypt-4.5.2-r0: task do_compile_ptest_base: Succeeded
+NOTE: Running task 1376 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_install)
+NOTE: recipe attr-2.6.0-r0: task do_create_spdx: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_install: Started
+NOTE: recipe gdbm-1.26-r0: task do_install: Succeeded
+NOTE: Running task 1377 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_install_ptest_base)
+NOTE: recipe make-4.4.1-r0: task do_install: Succeeded
+NOTE: Running task 1378 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package)
+NOTE: recipe gdbm-1.26-r0: task do_install_ptest_base: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_install: Succeeded
+NOTE: recipe attr-2.6.0-r0: task do_create_spdx: Succeeded
+NOTE: Running task 1379 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_install_ptest_base)
+NOTE: Running task 1380 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_populate_sysroot)
+NOTE: recipe make-4.4.1-r0: task do_package: Started
+NOTE: recipe make-4.4.1-r0: task do_populate_sysroot: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_install_ptest_base: Started
+NOTE: recipe make-4.4.1-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_populate_sysroot unihash changed to c5ad4b8a87504022e4c134f5b828f497c7d12c258e46665c52be241739417153
+NOTE: Setscene tasks completed
+NOTE: recipe gdbm-1.26-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1381 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_populate_sysroot)
+NOTE: Running task 1382 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_package)
+NOTE: recipe gdbm-1.26-r0: task do_populate_sysroot: Started
+NOTE: recipe gdbm-1.26-r0: task do_package: Started
+NOTE: recipe gdbm-1.26-r0: task do_populate_sysroot: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_populate_sysroot unihash changed to 33fd7bb11f541d7bf02e17802dc9df69130c3095a21d83f70c276389b7f1a182
+NOTE: Setscene tasks completed
+NOTE: recipe bash-completion-2.19.0-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_package unihash changed to fe7a0c941f3496bb148e1890e02f367608bbcf75bc7e8fb8aa52b5de3118c27d
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_packagedata became valid
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/bash-completion/bash-completion_2.19.0.bb:do_packagedata_setscene)
+NOTE: recipe bash-completion-2.19.0-r0: task do_packagedata_setscene: Started
+NOTE: recipe bash-completion-2.19.0-r0: task do_packagedata_setscene: Succeeded
+NOTE: recipe make-4.4.1-r0: task do_package: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package unihash changed to 05beca63652660d7d433ff9fafee0f3b4b055f56cacd662bc870f42d0804c145
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_packagedata became valid
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package_write_deb became valid
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package_write_ipk became valid
+NOTE: Running setscene task 618 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package_write_deb_setscene)
+NOTE: Running setscene task 627 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package_write_ipk_setscene)
+NOTE: recipe make-4.4.1-r0: task do_package_write_deb_setscene: Started
+NOTE: recipe make-4.4.1-r0: task do_package_write_ipk_setscene: Started
+NOTE: recipe make-4.4.1-r0: task do_package_write_deb_setscene: Succeeded
+NOTE: recipe make-4.4.1-r0: task do_package_write_ipk_setscene: Succeeded
+NOTE: Running setscene task 638 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_packagedata_setscene)
+NOTE: recipe make-4.4.1-r0: task do_packagedata_setscene: Started
+NOTE: recipe make-4.4.1-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Running task 1385 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_create_spdx)
+NOTE: Running task 1388 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package_write_rpm)
+NOTE: Running task 1389 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package_qa)
+NOTE: recipe libxcrypt-4.5.2-r0: task do_install_ptest_base: Succeeded
+NOTE: Running task 1390 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_populate_sysroot)
+NOTE: recipe make-4.4.1-r0: task do_create_spdx: Started
+NOTE: recipe make-4.4.1-r0: task do_package_write_rpm: Started
+NOTE: recipe make-4.4.1-r0: task do_package_qa: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_populate_sysroot: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_populate_sysroot: Succeeded
+NOTE: recipe make-4.4.1-r0: task do_create_spdx: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_populate_sysroot unihash changed to 7df042f2ac5a00ce9da34344faf3eef61d058361e3554af81ed2acff10f93a87
+NOTE: recipe make-4.4.1-r0: task do_package_qa: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package_qa unihash changed to d2a01855f1ec7d73cca5338e870707d330ec4d8570d25a5e39162abc09225dea
+NOTE: Setscene tasks completed
+NOTE: Running task 1391 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_prepare_recipe_sysroot)
+NOTE: Running task 1392 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-core/libxcrypt/libxcrypt_4.5.2.bb:do_package)
+NOTE: Running task 1393 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.44.0.bb:do_prepare_recipe_sysroot)
+NOTE: recipe perl-5.44.0-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe libxcrypt-4.5.2-r0: task do_package: Started
+NOTE: recipe libpam-1.7.4-r0: task do_prepare_recipe_sysroot: Started
+NOTE: recipe make-4.4.1-r0: task do_package_write_rpm: Succeeded
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/make/make_4.4.1.bb:do_package_write_rpm unihash changed to a6287ffaf7663230c068b9150fe249d715b60fc14a11951872f261ee6f774c44
+NOTE: recipe perl-5.44.0-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1394 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/perl/perl_5.44.0.bb:do_configure)
+NOTE: recipe perl-5.44.0-r0: task do_configure: Started
+NOTE: recipe libpam-1.7.4-r0: task do_prepare_recipe_sysroot: Succeeded
+NOTE: Running task 1395 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-extended/pam/libpam_1.7.4.bb:do_configure)
+NOTE: recipe gdbm-1.26-r0: task do_package: Succeeded
+NOTE: recipe libpam-1.7.4-r0: task do_configure: Started
+NOTE: Task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_package unihash changed to fdbcf9369ab32b0d536fa502b8006a7bfffa9e6a2365973bb8e7f9b8fa6a9df5
+NOTE: Setscene task /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_packagedata became valid
+NOTE: Running setscene task 637 of 638 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/gdbm/gdbm_1.26.bb:do_packagedata_setscene)
+NOTE: recipe gdbm-1.26-r0: task do_packagedata_setscene: Started
+NOTE: recipe acl-2.4.0-r0: task do_configure: Succeeded
+NOTE: recipe gdbm-1.26-r0: task do_packagedata_setscene: Succeeded
+NOTE: Setscene tasks completed
+NOTE: Setscene tasks completed
+NOTE: Running task 1397 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_configure_ptest_base)
+NOTE: recipe acl-2.4.0-r0: task do_configure_ptest_base: Started
+NOTE: recipe acl-2.4.0-r0: task do_configure_ptest_base: Succeeded
+NOTE: Running task 1398 of 1596 (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-support/attr/acl_2.4.0.bb:do_compile)
+NOTE: recipe acl-2.4.0-r0: task do_compile: Started
+Log data follows:
+| DEBUG: Executing shell function do_compile
+| NOTE: make -j 16 -l 75 m4=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/bin/m4 M4=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/bin/m4 FLEX=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/bin/flex
+| Making all in src
+| make[1]: Entering directory '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build/src'
+| make  all-am
+| make[2]: Entering directory '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build/src'
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o buf.o ../../sources/flex-2.7.27/src/buf.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o ccl.o ../../sources/flex-2.7.27/src/ccl.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o dfa.o ../../sources/flex-2.7.27/src/dfa.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o ecs.o ../../sources/flex-2.7.27/src/ecs.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o filter.o ../../sources/flex-2.7.27/src/filter.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o gen.o ../../sources/flex-2.7.27/src/gen.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o main.o ../../sources/flex-2.7.27/src/main.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o misc.o ../../sources/flex-2.7.27/src/misc.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o nfa.o ../../sources/flex-2.7.27/src/nfa.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o options.o ../../sources/flex-2.7.27/src/options.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o parse.o ../../sources/flex-2.7.27/src/parse.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o regex.o ../../sources/flex-2.7.27/src/regex.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o scanflags.o ../../sources/flex-2.7.27/src/scanflags.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o scanopt.o ../../sources/flex-2.7.27/src/scanopt.c
+| /bin/bash ../../sources/flex-2.7.27/src/mkskel.sh cpp ../../sources/flex-2.7.27/src /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/bin/m4 2.7.27 > cpp-flex.h.tmp
+| /bin/bash ../../sources/flex-2.7.27/src/mkskel.sh c99 ../../sources/flex-2.7.27/src /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/bin/m4 2.7.27 > c99-flex.h.tmp
+| /bin/bash ../../sources/flex-2.7.27/src/chkskel.sh c99-flex.h.tmp
+| mv -f c99-flex.h.tmp c99-flex.h
+| /bin/bash ../../sources/flex-2.7.27/src/chkskel.sh cpp-flex.h.tmp
+| /bin/bash ../../sources/flex-2.7.27/src/mkskel.sh go ../../sources/flex-2.7.27/src /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/bin/m4 2.7.27 > go-flex.h.tmp
+| mv -f cpp-flex.h.tmp cpp-flex.h
+| sed -e 's/[\\"]/\\&/g' -e 's/.*/  "&",/' FlexLexer.h > flexlexer-flex.h.tmp
+| mv -f flexlexer-flex.h.tmp flexlexer-flex.h
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o sym.o ../../sources/flex-2.7.27/src/sym.c
+| /bin/bash ../../sources/flex-2.7.27/src/chkskel.sh go-flex.h.tmp
+| mv -f go-flex.h.tmp go-flex.h
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o tables.o ../../sources/flex-2.7.27/src/tables.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o tables_shared.o ../../sources/flex-2.7.27/src/tables_shared.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o tblcmp.o ../../sources/flex-2.7.27/src/tblcmp.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o yylex.o ../../sources/flex-2.7.27/src/yylex.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-scan.o `test -f 'scan.c' || echo '../../sources/flex-2.7.27/src/'`scan.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-buf.o `test -f 'buf.c' || echo '../../sources/flex-2.7.27/src/'`buf.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-ccl.o `test -f 'ccl.c' || echo '../../sources/flex-2.7.27/src/'`ccl.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-dfa.o `test -f 'dfa.c' || echo '../../sources/flex-2.7.27/src/'`dfa.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-ecs.o `test -f 'ecs.c' || echo '../../sources/flex-2.7.27/src/'`ecs.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-filter.o `test -f 'filter.c' || echo '../../sources/flex-2.7.27/src/'`filter.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-gen.o `test -f 'gen.c' || echo '../../sources/flex-2.7.27/src/'`gen.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-main.o `test -f 'main.c' || echo '../../sources/flex-2.7.27/src/'`main.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-misc.o `test -f 'misc.c' || echo '../../sources/flex-2.7.27/src/'`misc.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-nfa.o `test -f 'nfa.c' || echo '../../sources/flex-2.7.27/src/'`nfa.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-options.o `test -f 'options.c' || echo '../../sources/flex-2.7.27/src/'`options.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-parse.o `test -f 'parse.c' || echo '../../sources/flex-2.7.27/src/'`parse.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-regex.o `test -f 'regex.c' || echo '../../sources/flex-2.7.27/src/'`regex.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-scanflags.o `test -f 'scanflags.c' || echo '../../sources/flex-2.7.27/src/'`scanflags.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-scanopt.o `test -f 'scanopt.c' || echo '../../sources/flex-2.7.27/src/'`scanopt.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-skeletons.o `test -f 'skeletons.c' || echo '../../sources/flex-2.7.27/src/'`skeletons.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-sym.o `test -f 'sym.c' || echo '../../sources/flex-2.7.27/src/'`sym.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-tables.o `test -f 'tables.c' || echo '../../sources/flex-2.7.27/src/'`tables.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-tables_shared.o `test -f 'tables_shared.c' || echo '../../sources/flex-2.7.27/src/'`tables_shared.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-tblcmp.o `test -f 'tblcmp.c' || echo '../../sources/flex-2.7.27/src/'`tblcmp.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o stage1flex-yylex.o `test -f 'yylex.c' || echo '../../sources/flex-2.7.27/src/'`yylex.c
+| /bin/bash ../libtool  --tag=CC   --mode=compile x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o libmain.lo ../../sources
+ /flex-2.7.27/src/libmain.c
+| /bin/bash ../libtool  --tag=CC   --mode=compile x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o libyywrap.lo ../../sourc
+ es/flex-2.7.27/src/libyywrap.c
+| x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\"   -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -c -o skeletons.o ../../sources/flex-2.7.27/src/skeletons.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o ../lib/stage1flex-malloc.o `test -f '../lib/malloc.c' || echo '../../sources/flex-2.7.27/src/'`../lib/malloc.c
+| gcc  -std=gnu23 -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src  -DLOCALEDIR=\"/usr/share/locale\" -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include  -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -DUSE_CONFIG_FOR_BUILD -c -o ../lib/stage1flex-realloc.o `test -f '../lib/realloc.c' || echo '../../sources/flex-2.7.27/src/'`../lib/realloc.c
+| libtool: compile:  x86_64-poky-linux-gcc -m64 -march=x86-64-v3 -fstack-protector-strong -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src -DLOCALEDIR=\"/usr/share/locale\" -O2 -g -fcanon-prefix-map -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27 -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27 -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot= -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native= -pipe -c ../../sources/flex-2.7.27/src/libmain.c  -fPIC -DPIC -o .libs/libm
+ ain.o
+| libtool: compile:  x86_64-poky-linux-gcc -m64 -march=x86-64-v3 -fstack-protector-strong -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -DHAVE_CONFIG_H -I. -I../../sources/flex-2.7.27/src -DLOCALEDIR=\"/usr/share/locale\" -O2 -g -fcanon-prefix-map -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27 -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27 -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot= -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native= -pipe -c ../../sources/flex-2.7.27/src/libyywrap.c  -fPIC -DPIC -o .libs/li
+ byywrap.o
+| /bin/bash ../libtool  --tag=CC   --mode=link x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot  -O2 -g -fcanon-prefix-map  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot=  -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native=  -pipe -version-info 2:0:0 -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed -Wl,-z,relro,-z,now -o libfl.la -rpath /usr/lib libmain.
+ lo libyywrap.lo  -lm
+| libtool: link: x86_64-poky-linux-gcc  -m64 -march=x86-64-v3 -fstack-protector-strong  -O2 -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -shared  -fPIC -DPIC  .libs/libmain.o .libs/libyywrap.o   -Wl,--as-needed -lm  -m64 -march=x86-64-v3 -fstack-protector-strong -O2 -Wformat -Wformat-security -Werror=format-security --sysroot=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot -O2 -g -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/sources/flex-2.7.27=/usr/src/debug/flex/2.7.27 -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build=/usr/src/debug/flex/2.7.27 -ffile-prefix-map=/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot= -ffile-prefix-map
+ =/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native= -Wl,-O1 -Wl,--hash-style=gnu -Wl,-z -Wl,relro -Wl,-z -Wl,now   -Wl,-soname -Wl,libfl.so.2 -o .libs/libfl.so.2.0.0
+| libtool: link: (cd ".libs" && rm -f "libfl.so.2" && ln -s "libfl.so.2.0.0" "libfl.so.2")
+| libtool: link: (cd ".libs" && rm -f "libfl.so" && ln -s "libfl.so.2.0.0" "libfl.so")
+| libtool: link: ( cd ".libs" && rm -f "libfl.la" && ln -s "../libfl.la" "libfl.la" )
+| /bin/bash ../libtool --tag=CC --mode=link gcc  -std=gnu23 -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -L/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/lib                         -L/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/lib                         -Wl,--enable-new-dtags                         -Wl,-rpath-link,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/lib                         -Wl,-rpath-link,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/lib                         -Wl,-rpath,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/lib                         -Wl,-rpath,/sr
+ v/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/lib                         -Wl,-O1 -Wl,--allow-shlib-undefined -Wl,--dynamic-linker=/srv/pokybuild/yocto-worker/auh/build/build/tmp/sysroots-uninative/x86_64-linux/lib/ld-linux-x86-64.so.2 -pthread -o stage1flex stage1flex-scan.o stage1flex-buf.o stage1flex-ccl.o stage1flex-dfa.o stage1flex-ecs.o stage1flex-filter.o stage1flex-gen.o stage1flex-main.o stage1flex-misc.o stage1flex-nfa.o stage1flex-options.o stage1flex-parse.o stage1flex-regex.o stage1flex-scanflags.o stage1flex-scanopt.o stage1flex-skeletons.o stage1flex-sym.o stage1flex-tables.o stage1flex-tables_shared.o stage1flex-tblcmp.o stage1flex-yylex.o ../lib/stage1flex-malloc.o ../lib/stage1flex-realloc.o   -lm
+| libtool: link: gcc -std=gnu23 -isystem/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/include -O2 -pipe -Wl,--enable-new-dtags -Wl,-rpath-link -Wl,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/lib -Wl,-rpath-link -Wl,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/lib -Wl,-rpath -Wl,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/lib -Wl,-rpath -Wl,/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/lib -Wl,-O1 -Wl,--allow-shlib-undefined -Wl,--dynamic-linker=/srv/pokybuild/yocto-worker/auh/build/build/tmp/sysroots-uninative/x86_64-linux/lib/ld-linux-x86-64.so.2 -o stage1flex stage1flex-scan.o stage1flex-buf.o stage1flex-ccl.o stage1flex-dfa.o stage1flex-ecs.o stage1flex-filter
+ .o stage1flex-gen.o stage1flex-main.o stage1flex-misc.o stage1flex-nfa.o stage1flex-options.o stage1flex-parse.o stage1flex-regex.o stage1flex-scanflags.o stage1flex-scanopt.o stage1flex-skeletons.o stage1flex-sym.o stage1flex-tables.o stage1flex-tables_shared.o stage1flex-tblcmp.o stage1flex-yylex.o ../lib/stage1flex-malloc.o ../lib/stage1flex-realloc.o  -L/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/usr/lib -L/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/recipe-sysroot-native/lib -lm -pthread
+| ( cd ../../sources/flex-2.7.27/src && /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build/src/stage1flex \
+|     -o scan.c -t scan.l ) >stage1scan.c || \
+| { s=$?; rm -f stage1scan.c; exit $s; }
+| scan.l:742: the repeat count 1 is too large
+| make[2]: *** [Makefile:1694: stage1scan.c] Error 1
+| make[2]: Leaving directory '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build/src'
+| make[1]: *** [Makefile:619: all] Error 2
+| make[1]: Leaving directory '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/build/src'
+| make: *** [Makefile:576: all-recursive] Error 1
+| ERROR: oe_runmake failed
+| WARNING: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/run.do_compile.461693:175 exit 1 from 'exit 1'
+| WARNING: Backtrace (BB generated script):
+| 	#1: bbfatal_log, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/run.do_compile.461693, line 175
+| 	#2: die, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/run.do_compile.461693, line 159
+| 	#3: oe_runmake, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/run.do_compile.461693, line 154
+| 	#4: autotools_do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/run.do_compile.461693, line 149
+| 	#5: do_compile, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/run.do_compile.461693, line 144
+| 	#6: main, /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/run.do_compile.461693, line 188
+NOTE: recipe flex-2.7.27-r0: task do_compile: Failed
+NOTE: recipe acl-2.4.0-r0: task do_compile: Succeeded
+NOTE: recipe libxcrypt-4.5.2-r0: task do_package: Succeeded
+NOTE: recipe gmp-6.3.0-r0: task do_configure: Succeeded
+NOTE: recipe libcap-ng-1.0-r0: task do_configure: Succeeded
+NOTE: recipe libpam-1.7.4-r0: task do_configure: Succeeded
+NOTE: recipe util-linux-libuuid-2.42.4-r0: task do_configure: Succeeded
+NOTE: recipe sed-4.10-r0: task do_configure: Succeeded
+NOTE: recipe diffutils-3.12-r0: task do_configure: Succeeded
+NOTE: recipe ncurses-6.6-r0: task do_configure: Succeeded
+NOTE: recipe m4-1.4.21-r0: task do_configure: Succeeded
+NOTE: recipe sqlite3-3_3.55.0-r0: task do_compile: Succeeded
+NOTE: recipe perl-5.44.0-r0: task do_configure: Succeeded
+NOTE: recipe glibc-locale-2.44+git-r0: task do_package: Succeeded
+NOTE: Tasks Summary: Attempted 1398 tasks of which 995 didn't need to be rerun and 1 failed.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+NOTE: The errors for this build are stored in /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261229093629.txt
+You can send the errors to a reports server by running:
+  send-error-report /srv/pokybuild/yocto-worker/auh/build/build/tmp/log/error-report/error_report_20261229093629.txt [-s server]
+NOTE: The contents of these logs will be posted in public if you use the above command with the default server. Please ensure you remove any identifying or proprietary information when prompted before sending.
 
-### ENHANCEMENTS:
-- Added `--fuzzy-tree` to find a read-only delta basis elsewhere in the
-  destination for a missing or renamed file. File placement and deletion timing
-  are unchanged.
-- Added `--ignore-non-existing-directory` to skip source directories which do
-  not exist at the destination while still adding files to those which do
-  (#595).
-- Added `--skip-dir-with` to omit source directories marked by a regular file in
-  recursive local copies without deletion.
-- Added `--update-links` to skip newer destination symlinks independently of
-  `--update`.
-- Added `--compare-dest-per-dir` and `--copy-dest-per-dir` to reuse missing
-  regular files' bases within an existing local destination tree.
-- Added `--file-transfer-budget` to bound the logical size of regular files
-  admitted for transfer in a local copy.
-- Added `--placement-log` for local receivers to record verified regular files
-  that reached their final names.
-- Added `--chmod-dest` for fake-super backups. Physical file and directory
-  permissions can be set independently of those stored for restoration.
-- Added `--stream-source` for local FIFO transfers on supported Linux builds. An
-  exact byte count and EOF are required before a regular destination is
-  replaced.
-- Added `--preserve-nodump` to preserve the native `nodump` flag on regular
-  files and directories in local FreeBSD transfers.
-- Accepted `--files-from` with one source and no destination to list the
-  selected entries (#473).
-- Added SHA-3 (`sha3-256`, `sha3-384` and `sha3-512`) and SHA-256 (`sha256`)
-  transfer checksums for builds with OpenSSL support. Default negotiation is
-  unchanged.
-- Accepted `TCP_CONGESTION=NAME` in socket options on supported Linux builds and
-  distinguished unknown names, unavailable options and malformed values.
-- Allowed daemon modules to apply PAM account policy after rsync authentication.
-  Both build-time support and the module setting are disabled by default.
-- Accepted `unix:` in module host rules for named Unix domain sockets and PROXY
-  protocol headers on those sockets when `unix:` or `*` is listed as a trusted
-  proxy (#1164, #1205).
-- Added `--with-rsyncd-distconf` to build a daemon which reads a vendor
-  configuration when `/etc/rsyncd.conf` is absent (#551).
-- Provided an optional systemd drop-in which restricts the daemon's process
-  execution (#800).
-- Let rrsync administrators require a server-side transfer log outside the
-  restricted directory with `-log FILE`. Transfers are refused when the log
-  cannot be opened and later write failures are reported.
-- Used NEON for rolling checksums on AArch64 and SVE on AArch64 Linux where the
-  CPU supports it (#1233, #1242).
-- Reused checked directories for ordinary scans and file reads beneath a
-  verified sender root and avoided redundant stats in fresh receiver
-  directories.
-- Added socat as an `rsync-ssl` TLS transport with certificate and hostname
-  verification plus client-certificate support.
-- Verified IP address certificates in `rsync-ssl` with OpenSSL and accepted
-  IPv6 addresses (#1036).
-- Added receiver-side `--time-only` for archives that preserve a source file's
-  modification time while storing its data in another form (#719).
-- Let rrsync senders skip missing operands with `--ignore-missing-args`.
-  The transfer is refused if every operand is missing (#1174).
-- Reduced the sender's memory use on large files by storing block checksums at
-  their transmitted width (#1232).
-- Used `getentropy()` for temporary file names where available instead of
-  opening `/dev/urandom` for each file (#1163).
-- Aligned names in daemon module listings where the padding fits the line
-  limit.
+Summary: 1 task failed:
+  /srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_compile
+    log: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/log.do_compile.461693
+Summary: There were 2 ERROR messages, returning a non-zero exit code.
+ERROR: flex-2.7.27-r0 do_compile: oe_runmake failed
+ERROR: flex-2.7.27-r0 do_compile: Execution of '/srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/run.do_compile.461693' failed with exit code 1
+ERROR: Logfile of failure stored in: /srv/pokybuild/yocto-worker/auh/build/build/tmp/work/x86-64-v3-poky-linux/flex/2.7.27/temp/log.do_compile.461693
+ERROR: Task (/srv/pokybuild/yocto-worker/auh/build/layers/openembedded-core/meta/recipes-devtools/flex/flex_2.7.27.bb:do_compile) failed with exit code '1'
 
-### BUILD AND TESTS:
-- Resolved the extra libraries needed to link a static OpenSSL and allowed
-  builds from source trees without the bundled popt and zlib (#426, #608).
-- Fixed AVX2 detection for the assembly checksum benchmark (#501).
-- Reworked test discovery, platform profiles and JSON test results. The runner
-  now lives under `testsuite/` and uses Python 3.7 or later with no third-party
-  Python packages.
-- Expanded native platform tests and historical-peer checks in both executable
-  roles. Added Android Bionic and Termux application tests and cross-platform
-  transfers over SSH and daemon connections.
-- Added installed-binary TLS checks, release-archive qualification and Linux
-  storage tests for encrypted volumes, mount boundaries, space exhaustion,
-  device transfers and `--copy-as`.
-
-| 29 Dec 2026  | 3.5.3  |                  | 33          |
-
---===============2773776515142454566==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/rsync/rsync-dbg: PKGSIZE changed from 1697792 to 1909568 (+12%)
-packages/x86-64-v3-poky-linux/rsync/rsync-src: PKGSIZE changed from 1619571 to 1787208 (+10%)
-packages/x86-64-v3-poky-linux/rsync/rsync: PKGSIZE changed from 631205 to 715407 (+13%)
-
---===============2773776515142454566==--
+--===============2911916966802157520==--
