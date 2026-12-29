@@ -1,59 +1,59 @@
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.858.1798506523420572949
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.873.1798506526369103632
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 17:08:43 -0800
+ Mon, 28 Dec 2026 17:08:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=C5+axMRv;
- spf=pass (domain: konsulko.com, ip: 209.85.215.170, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so3160086a12.1
-        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 17:08:43 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=mYHs6dZb;
+ spf=pass (domain: konsulko.com, ip: 209.85.214.179, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f738ca2c22so34333615ad.2
+        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 17:08:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798506523; x=1799111323; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1798506526; x=1799111326; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k/qBWOkYGfK7OfKUbiZOBJYz0ojV763CTOFsv49jGgc=;
-        b=C5+axMRvSqFEpLQWIbtyqVESbmGP9iDdC3pbbyhURqpLstvEBgni3SaAwEoK2zetaR
-         ScQnN6gVY0+vjcH9aaroTrly4MgWXWfhjvxKX9svdha7E5as5egxJyTS7RxOSPC8wKzJ
-         K/+IbYKaVMRc29kWXHyYXGXQc7/9LmT8nqMhE=
+        bh=2ejxS5Mzm+PB3IrtmX0sPI+CC3ocTFmOwd98NbId+Vg=;
+        b=mYHs6dZbbx+W7eXs3Uu1toUuk3J9/PBgBy5rMkdVwYHHcSUjRocuveAb/LfJuHpdgY
+         TuzHBwfvP7ny7pazaVlpL8nwgJIcNgymk4/zCM9CHhltKHjsCy6w0xdqojDFwKC4AXNS
+         gnTQA+fM9uggzf9+Krm7dly9bQ1tXOfdre5yw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506523; x=1799111323;
+        d=1e100.net; s=20260707; t=1798506526; x=1799111326;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k/qBWOkYGfK7OfKUbiZOBJYz0ojV763CTOFsv49jGgc=;
-        b=lymqjy6TrVW7PYLzoVTIkkdVMjbxA/t5iswzPMArUy1GMfwBuhOqClxaJdUj8lc4wl
-         AMM78IyjWYDfL19F/7fh5w4KMhlIOxIxGPtd+wkTTi5q/Hixb67m4b85oDbLtYr1xGaH
-         ixNMW/dYu9bNezITo6zuq3BaEdcOx91Rlxf5ISI6hQHJ/Z8y4zDckgfEz28oNh8DZtJj
-         8kn9sn+3d+gVaU6XBskcidQ2/kpDf9k+/ML8gMmWVElTEY5XngMa/1toNTdrkqFjvEzX
-         zOuMujbNnN6262XnwVQhhyd4yvYXtdLG4j2pdAHUCD/8PAkeiAoZI2kIESAZ+0lBHRC+
-         RWAg==
-X-Gm-Message-State: AB4q+uFnJbx83D5yXmbfrDzL9z9cx9N41fhocfRJ4PV+Hg7lH1JP2v4O
-	9OsgsAmAAV+fG2xcceSn31coeYFXnfHFLQLozlHBUP+lKjf9zdinV2FBtRqGDquburfSeKslGAG
-	YgjeW
-X-Gm-Gg: AZFdTZcEUtAqeE/3qopj33SlgcRrDvax96G1JtoBjSLuLTXtFqcbVIxlS8wzMsTuuFx
-	4/Wc8pH1cdC/QzGlOpscyeEoe/V+tSUhcVRP61PDF81jnFSMfyHJx+TxdLFrwUzXVqU8s7TTZTP
-	qdVAzKTdYwTb7fhn+Cr/bjkfOOoJRjUPX+1p9u6BqGDUPZnv/51dWsYEDcs8ETDdRUj+9CVl6y9
-	Eqp75npiSW/MXUbV8e29cC4b4tgqAEg0t2250JK/zC/K2I1EhOqqk8Rws8nTKgrOFUzaZGQZ0j9
-	HcNANUdeiQn6WBupjYl7XGubIdS6rH/we6sSg1J37/2sriC0sY7VLIDnP2kHxpqBb587YFqVZqs
-	zD5R3FZ0I39uDnw59dSLXYEjGj6dL4/igUV5k0qnAzJXyDUl3dEwjf7qFGP2yiwF5EQYoPqtpVM
-	IVt7B6/bsbgKYJj36SB+3nSuLBE3ioEiWZ3daHZTPpsW3gB7TuwhcY44rhgOy5Epb/oQ8pJuFD7
-	a/As51IkIxivm9uv/qBJSLZpF2SXg52oJA2s8a57PbMdP26Q0nKvUBK3pTJkJdJaRzLOvQsMdn2
-	dP+hYYCS00KJBOwn1tOMNzEZPvNL0FOadKmx+RS/ZM71X83tkZ7u2itMm7s3UB+LT2H0bZSMbW6
-	nf4dEbvtLyx1z8ecUFnF1B5rN5XZDUMLmOtanCk2J52ew0iUgKvcIbEhW
-X-Received: by 2002:a05:6a20:958f:b0:3fb:1640:c501 with SMTP id adf61e73a8af0-430dd41b5ffmr19827868637.42.1798506522555;
-        Mon, 28 Dec 2026 17:08:42 -0800 (PST)
+        bh=2ejxS5Mzm+PB3IrtmX0sPI+CC3ocTFmOwd98NbId+Vg=;
+        b=ArCW2TPYUnQn2PIJ7r+0Zuz7h7dbpig444r1hWn7w0riDF9mFLLmD3+AAksOue7OOp
+         MSmeFBmNVh3jRu1l57uKWN8AVS5ke1xXPKHeNNEDJkmsxrHXR9qOJ61lQq1Q1aQvqfQz
+         k/VUDkxoNLKHGG1Yr+NGVt8wNfRxrBYCtifRjx0nlHBEcTH7pcvBmLvpg1COoO8bncaU
+         boXN+S+avGvVFfm9fcJTfv/KNc3w8Q9vg6xb9LU/4dkB0Ss2RmEwlyiO1W+o1l83IljR
+         HPGbLPOrfHfsTQL5v1tjVf3LYLRvjgQxrLYqmIrVXC3e1LirigrV2YTaYBlS5/Fs0JBo
+         iGSQ==
+X-Gm-Message-State: AB4q+uG2gTeH1/O2ps2I847+Nm6H/tG6zgbClqAnSeoOM+WVtaq1k9hj
+	msQEnk+e/w0N2xpoLl7VWMsQhn+PfWza4RbJNwF7DS6zfFLfcdZ7XrTpSx89HBU5XufLJ9lqr8c
+	pUd07
+X-Gm-Gg: AZFdTZdROaXFkWWoXVSM5wk5lfeDPaw0ClPJvKhiGk4kOobVr/YtB+hiQNrIdZ46Juk
+	KQ9Uwk4ARU8OEbe/d8TpWTIKcIbQitCGBp71+eZsz7MdlCheeJI+Lexlz8EjLPHTUMfp1EzT2LV
+	epUQ8uFnfHoICST7/Nuq6chbtuLVOrdefWKUiSV3pf/9VKm4QKmO8btfAI6l0DAUommofBT4jrJ
+	owCxwC40UyyeeEvzni1+Ts78max7L7reZCa6e2LYhK+D7gD8VUEDgg6lUew/f6NSxgzO6umx7sN
+	v1l+56hyEJ9k5qW+N29lpEjtl5YihvuFiSfE2fVOQEpFkg7F1+2VrbMjYjaBFIkCiaOj+Y8Un3X
+	q0KXWAa4oAvsCC/rE5S+rrwopx4tH6jz7okQFedC4ISq0JttMhn5QC2evTqm533bDvzWom52hj8
+	MspjhkKlZongYntvADIjeaS/BNM2xW3JJO1/DNfFJiU3sqxCIsJhZK5AciaDQigCCb9T1olSzBk
+	JQ8mmYDL8RfF38NOFU/IoriTHJHIa2B9lginl/F1SDV4xogkdIQJgO7ayGInafgw8FXYQE383Gc
+	g+a1bFiFrEwTEk1csBy/ReBxcFIv5/kX6U4nKTP8Xmra+TjW3FOWuxjbB1C4kAJ96yvXYImCQGZ
+	bAksylUv0NzaOAluLYY0kNzTK5Lf+giJyj3s=
+X-Received: by 2002:a17:902:cf12:b0:2f7:5d21:28e4 with SMTP id d9443c01a7336-2f7722fcef1mr161992115ad.32.1798506525477;
+        Mon, 28 Dec 2026 17:08:45 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from localhost ([2606:c800:6024:2000:8aa:ec1c:f08:6f97])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0993963sm806644a12.3.2026.12.28.17.08.42
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51c09dsm192885615ad.59.2026.12.28.17.08.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:08:42 -0800 (PST)
+        Mon, 28 Dec 2026 17:08:45 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH 5/7] sqlite3: fix five FTS5 CVEs
-Date: Mon, 28 Dec 2026 17:08:13 -0800
-Message-ID: <20261229010820.1002351-5-tim.orling@konsulko.com>
+Subject: [PATCH 6/7] sudo: fix CVE-2026-149763, CVE-2026-155025 and CVE-2026-155918
+Date: Mon, 28 Dec 2026 17:08:14 -0800
+Message-ID: <20261229010820.1002351-6-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261229010820.1002351-1-tim.orling@konsulko.com>
 References: <20261229010820.1002351-1-tim.orling@konsulko.com>
@@ -61,319 +61,406 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 01:08:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253771
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253772
 Content-Type: text/plain; charset="utf-8"
 
-Backport the upstream fixes for CVE-2026-152923, CVE-2026-154739,
-CVE-2026-154740, CVE-2026-154741 and CVE-2026-154742, as 3.55.0 is still
-the latest release. FTS5 is enabled in the default PACKAGECONFIG.
+Backport the upstream fixes, as 1.9.17p2 is still the latest release.
 
-The upstream commits change ext/fts5, so the patches apply the same
-changes to the sqlite3.c amalgamation. One commit fixes both
-CVE-2026-154740 and CVE-2026-154742.
+The first CVE-2026-149763 patch is adapted: 1.9.17p2 uses the log_id from
+the RestartMessage directly as the path and has no decode_log_id().
 
-Tested on qemuarm64 with tests based on the upstream ones for all five
-CVEs, which fail without the patches. Build tested on qemux86-64.
+Tested on qemuarm64 by restarting an I/O log with log_exit enabled, which
+crashes sudo_logsrvd without the CVE-2026-149763 patches. The fixes for
+CVE-2026-155025 (non-Linux only) and CVE-2026-155918 (needs SSSD or LDAP)
+are only build tested, on qemuarm64 and qemux86-64.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.6)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- .../sqlite/sqlite3/CVE-2026-152923.patch      | 30 +++++++
- .../sqlite/sqlite3/CVE-2026-154739.patch      | 88 +++++++++++++++++++
- .../CVE-2026-154740_CVE-2026-154742.patch     | 55 ++++++++++++
- .../sqlite/sqlite3/CVE-2026-154741.patch      | 73 +++++++++++++++
- meta/recipes-support/sqlite/sqlite3_3.55.0.bb |  4 +
- 5 files changed, 250 insertions(+)
- create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-152923.patch
- create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-154739.patch
- create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-154740_CVE-2026-154742.patch
- create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-154741.patch
+ .../sudo/files/CVE-2026-149763-01.patch       | 98 +++++++++++++++++++
+ .../sudo/files/CVE-2026-149763-02.patch       | 28 ++++++
+ .../sudo/files/CVE-2026-155025.patch          | 63 ++++++++++++
+ .../sudo/files/CVE-2026-155918-01.patch       | 59 +++++++++++
+ .../sudo/files/CVE-2026-155918-02.patch       | 77 +++++++++++++++
+ meta/recipes-extended/sudo/sudo_1.9.17p2.bb   |  5 +
+ 6 files changed, 330 insertions(+)
+ create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-149763-01.patch
+ create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-149763-02.patch
+ create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-155025.patch
+ create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-155918-01.patch
+ create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-155918-02.patch
 
-diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-152923.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-152923.patch
+diff --git a/meta/recipes-extended/sudo/files/CVE-2026-149763-01.patch b/meta/recipes-extended/sudo/files/CVE-2026-149763-01.patch
 new file mode 100644
-index 0000000000..e14933f568
+index 0000000000..cea304c222
 --- /dev/null
-+++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-152923.patch
-@@ -0,0 +1,30 @@
-+From 3504ed01978e059f6cdc1610d91e6ce77b59cd2b Mon Sep 17 00:00:00 2001
-+From: dan <Dan Kennedy>
-+Date: Tue, 15 Dec 2026 16:02:52 +0000
-+Subject: [PATCH] Prevent an fts5 cursor that is already at EOF from being
-+ passed to an auxiliary function. Report [bugs:/info/2026-12-15T01:45:17Z |
-+ 2026-12-15T01:45:17Z].
++++ b/meta/recipes-extended/sudo/files/CVE-2026-149763-01.patch
+@@ -0,0 +1,98 @@
++From 63745aa5fbdaf808525c088ec314e5075508c1f3 Mon Sep 17 00:00:00 2001
++From: "Todd C. Miller" <Todd.Miller@sudo.ws>
++Date: Wed, 9 Dec 2026 19:34:46 -0700
++Subject: [PATCH] sudo_logsrvd: fix NULL dereference on restart when log_exit
++ enabled
 +
-+FossilOrigin-Name: c4b3ee0d699a02c2e4018d2880bb57eafb68418aa2ca33a1873bebc2e02bc7f5
++Fill in the event log struct based on the saved log info file (either
++JSON or traditional).  Otherwise, if log_exit is enabled, eventlog_exit()
++will lead to a NULL dereference when logging sudo-style via syslog
++since the event log struct is not filled in.
 +
-+CVE: CVE-2026-152923
-+Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/3504ed01978e059f6cdc1610d91e6ce77b59cd2b]
++Reported by: 0xbbuddha
++
++CVE: CVE-2026-149763
++Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/63745aa5fbdaf808525c088ec314e5075508c1f3]
 +Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 +
-+Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
++Backport changes: 1.9.17p2 uses msg->log_id as the path, it has no decode_log_id() or uuid check.
 +---
-+--- a/sqlite3.c
-++++ b/sqlite3.c
-+@@ -270187,7 +270187,11 @@
-+   iCsrId = sqlite3_value_int64(argv[0]);
-+ 
-+   pCsr = fts5CursorFromCsrid(pAux->pGlobal, iCsrId);
-+-  if( pCsr==0 || (pCsr->ePlan==0 || pCsr->ePlan==FTS5_PLAN_SPECIAL) ){
-++  if( pCsr==0 
-++   || pCsr->ePlan==0 
-++   || pCsr->ePlan==FTS5_PLAN_SPECIAL 
-++   || CsrFlagTest(pCsr, FTS5CSR_EOF)
-++  ){
-+     fts5ResultError(context, "no such cursor: %lld", iCsrId);
-+   }else{
-+     sqlite3_vtab *pTab = pCsr->base.pVtab;
-diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-154739.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154739.patch
-new file mode 100644
-index 0000000000..a98431c06f
---- /dev/null
-+++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154739.patch
-@@ -0,0 +1,88 @@
-+From 2f98790dd224128726c92a5771334d50fbab5f3a Mon Sep 17 00:00:00 2001
-+From: dan <Dan Kennedy>
-+Date: Wed, 16 Dec 2026 18:52:40 +0000
-+Subject: [PATCH] Address another heap buffer overflow in fts5. Report
-+ [bugs:/info/2026-12-16T02:05:18Z | 2026-12-16T02:05:18Z].
++ logsrvd/logsrvd_local.c | 30 +++++++++++++++++-------------
++ 1 file changed, 17 insertions(+), 13 deletions(-)
 +
-+FossilOrigin-Name: bbbd431a20ffcc90d52cffd1e35eff7eeaef507b686aba88b1374b610bfd6377
-+
-+CVE: CVE-2026-154739
-+Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/2f98790dd224128726c92a5771334d50fbab5f3a]
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+
-+Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
-+---
-+--- a/sqlite3.c
-++++ b/sqlite3.c
-+@@ -248565,6 +248565,14 @@
-+ #define FTS5_MAX_TOKEN_SIZE 32768
++diff --git a/logsrvd/logsrvd_local.c b/logsrvd/logsrvd_local.c
++index f50115e..068bd86 100644
++--- a/logsrvd/logsrvd_local.c
+++++ b/logsrvd/logsrvd_local.c
++@@ -457,6 +457,7 @@ bool
++ store_restart_local(RestartMessage *msg, uint8_t *buf, size_t len,
++     struct connection_closure *closure)
++ {
+++    char *iolog_dir;
++     struct timespec target;
++     struct stat sb;
++     int iofd;
++@@ -465,15 +466,8 @@ store_restart_local(RestartMessage *msg, uint8_t *buf, size_t len,
++     target.tv_sec = (time_t)msg->resume_point->tv_sec;
++     target.tv_nsec = (long)msg->resume_point->tv_nsec;
 + 
-+ /*
-++** Each time a blob is read from the %_data table, it is padded with this
-++** many zero bytes. This makes it easier to decode the various record formats
-++** without overreading if the records are corrupt.
-++*/
-++#define FTS5_DATA_ZERO_PADDING 8
-++#define FTS5_DATA_PADDING 20
-++
-++/*
-+ ** Maximum number of prefix indexes on single FTS5 table. This must be
-+ ** less than 32. If it is set to anything large than that, an #error
-+ ** directive in fts5_index.c will cause the build to fail.
-+@@ -253171,7 +253179,14 @@
-+     if( pgsz<32 || pgsz>FTS5_MAX_PAGE_SIZE ){
-+       bBadkey = 1;
-+     }else{
-+-      pConfig->pgsz = pgsz;
-++      /* In practice, a leaf page may be larger than the configured maximum
-++      ** size by up to 14 bytes - a rowid varint (9 bytes) followed by a
-++      ** position-list size varint (5 bytes). Because the size of the leaf is
-++      ** stored in an unsigned 16-bit field, the configured size must be
-++      ** small enough that this cannot overflow. FTS5_DATA_PADDING is the
-++      ** number of bytes by which leaf buffers are over-allocated to allow
-++      ** for the same thing.  */
-++      pConfig->pgsz = MIN(pgsz, (0xFFFF - FTS5_DATA_PADDING));
-+     }
-+   }
++-    /* We must allocate closure->evlog for iolog_path. */
++-    closure->evlog = calloc(1, sizeof(*closure->evlog));
++-    if (closure->evlog == NULL) {
++-	sudo_warnx(U_("%s: %s"), __func__, U_("unable to allocate memory"));
++-	closure->errstr = _("unable to allocate memory");
++-        goto bad;
++-    }
++-    closure->evlog->iolog_path = strdup(msg->log_id);
++-    if (closure->evlog->iolog_path == NULL) {
+++    iolog_dir = strdup(msg->log_id);
+++    if (iolog_dir == NULL) {
++ 	sudo_warnx(U_("%s: %s"), __func__, U_("unable to allocate memory"));
++ 	closure->errstr = _("unable to allocate memory");
++ 	goto bad;
++@@ -481,24 +475,33 @@ store_restart_local(RestartMessage *msg, uint8_t *buf, size_t len,
 + 
-+@@ -254312,7 +254327,16 @@
-+         if( bMatch==0 ) break;
-+       }else{
-+         Fts5IndexIter *pIter = pPhrase->aTerm[0].pIter;
-+-        fts5BufferSet(&rc, &pPhrase->poslist, pIter->nData, pIter->pData);
-++        Fts5Buffer *pBuf = &pPhrase->poslist;
-++
-++        /* Add zero padding following the position list, so that decoding a
-++        ** corrupt list that ends with a truncated varint does not read past
-++        ** the end of the buffer.  */
-++        pBuf->n = 0;
-++        if( 0==fts5BufferGrow(&rc, pBuf, pIter->nData+FTS5_DATA_ZERO_PADDING) ){
-++          fts5BufferSet(&rc, pBuf, pIter->nData, pIter->pData);
-++          memset(&pBuf->p[pBuf->n], 0, FTS5_DATA_ZERO_PADDING);
-++        }
-+       }
++     /* We use iolog_dir_fd in calls to openat(2) */
++     closure->iolog_dir_fd =
++-	iolog_openat(AT_FDCWD, closure->evlog->iolog_path, O_RDONLY);
+++	iolog_openat(AT_FDCWD, iolog_dir, O_RDONLY);
++     if (closure->iolog_dir_fd == -1) {
++-	sudo_warn("%s", closure->evlog->iolog_path);
+++	sudo_warn("%s", iolog_dir);
++ 	goto bad;
 +     }
 + 
-+@@ -257597,14 +257621,6 @@
-+ #endif
-+ 
-+ 
-+-/*
-+-** Each time a blob is read from the %_data table, it is padded with this
-+-** many zero bytes. This makes it easier to decode the various record formats
-+-** without overreading if the records are corrupt.
-+-*/
-+-#define FTS5_DATA_ZERO_PADDING 8
-+-#define FTS5_DATA_PADDING 20
-+-
-+ typedef struct Fts5Data Fts5Data;
-+ typedef struct Fts5DlidxIter Fts5DlidxIter;
-+ typedef struct Fts5DlidxLvl Fts5DlidxLvl;
-+@@ -261818,6 +261834,7 @@
-+ 
-+   /* Set the szLeaf header field. */
-+   assert( 0==fts5GetU16(&pPage->buf.p[2]) );
-++  assert_nc( pPage->buf.n<=0xFFFF );
-+   fts5PutU16(&pPage->buf.p[2], (u16)pPage->buf.n);
-+ 
-+   if( pWriter->bFirstTermInPage ){
-diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-154740_CVE-2026-154742.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154740_CVE-2026-154742.patch
-new file mode 100644
-index 0000000000..73dda3fadd
---- /dev/null
-+++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154740_CVE-2026-154742.patch
-@@ -0,0 +1,55 @@
-+From 2e21a28e8d6f579abceae3e995797a866e83356e Mon Sep 17 00:00:00 2001
-+From: dan <Dan Kennedy>
-+Date: Wed, 16 Dec 2026 18:09:43 +0000
-+Subject: [PATCH] Fix a buffer overflow in fts5 when merging prefix indexes.
-+ Report [bugs:/info/2026-12-16T02:03:22Z | 2026-12-16T02:03:22Z].
-+
-+FossilOrigin-Name: 89c3edfb3a112e136e1d5e1fc5f15d2e46bd59b6ec8d066af217734ab075bc02
-+
-+CVE: CVE-2026-154740
-+CVE: CVE-2026-154742
-+Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/2e21a28e8d6f579abceae3e995797a866e83356e]
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+
-+Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
-+---
-+--- a/sqlite3.c
-++++ b/sqlite3.c
-+@@ -252006,8 +252006,13 @@
-+       iOff = ((i64)iVal) << 32;
-+       assert( iOff>=0 );
-+       fts5FastGetVarint32(a, i, iVal);
-+-      if( iVal<2 ){
-+-        /* This is a corrupt record. So stop parsing it here. */
-++      if( iVal<2 || i>n ){
-++        /* This is a corrupt record. The "iVal<2" case is a malformed
-++        ** position. The "i>n" case is a column marker that is the last
-++        ** thing in the position list, so that the two varints above were
-++        ** read from the bytes that follow it (the next entry's rowid delta
-++        ** and size, or buffer padding) instead of from this position list.
-++        ** Either way, stop parsing the record here. */
-+         *piOff = -1;
-+         return 1;
-+       }
-+@@ -259583,6 +259588,12 @@
-+       int nTerm = 0;
-+       int nList;
-+       sqlite3Fts5HashScanNext(p->pHash);
-++      /* Advancing the scan finalizes the size field of the position list
-++      ** just stepped over (see sqlite3Fts5HashScanEntry()), so it can no
-++      ** longer be appended to. Clear the bDelete flag here for the same
-++      ** reason it is cleared in fts5SegIterHashInit(): to prevent a
-++      ** subsequent write from appending to a finalized posting. */
-++      p->bDelete = 0;
-+       sqlite3Fts5HashScanEntry(p->pHash, &zTerm, &nTerm, &pList, &nList);
-+       if( pList==0 ) goto next_none_eof;
-+       pIter->pLeaf->p = (u8*)pList;
-+@@ -259660,6 +259671,8 @@
-+     assert( (pIter->flags & FTS5_SEGITER_ONETERM) || pbNewTerm );
-+     if( 0==(pIter->flags & FTS5_SEGITER_ONETERM) ){
-+       sqlite3Fts5HashScanNext(p->pHash);
-++      /* See the comment on the same assignment in fts5SegIterNext_None(). */
-++      p->bDelete = 0;
-+       sqlite3Fts5HashScanEntry(p->pHash, &zTerm, &nTerm, &pList, &nList);
++     /* If the timing file write bit is clear, log is already complete. */
++     if (fstatat(closure->iolog_dir_fd, "timing", &sb, 0) == -1) {
++-	sudo_warn("%s/timing", closure->evlog->iolog_path);
+++	sudo_warn("%s/timing", iolog_dir);
++ 	goto bad;
 +     }
-+     if( pList==0 ){
-diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-154741.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154741.patch
-new file mode 100644
-index 0000000000..1060d90295
---- /dev/null
-+++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-154741.patch
-@@ -0,0 +1,73 @@
-+From 028c36f0c9d947aae67fe00aa37b7464c6596d7a Mon Sep 17 00:00:00 2001
-+From: dan <Dan Kennedy>
-+Date: Wed, 16 Dec 2026 16:27:46 +0000
-+Subject: [PATCH] Use sqlite3_result_pointer() and sqlite3_value_pointer() to
-+ pass cursor pointers to fts5 auxiliary functions. Fix for report
-+ [bugs:/info/2026-12-16T02:07:49Z | 2026-12-16T02:07:49Z].
-+
-+FossilOrigin-Name: e9fd3210bcce206cb2f60f8f1a454517b86555f2127874c35eeb4559a37f66f5
-+
-+CVE: CVE-2026-154741
-+Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/028c36f0c9d947aae67fe00aa37b7464c6596d7a]
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+
-+Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
-+---
-+--- a/sqlite3.c
-++++ b/sqlite3.c
-+@@ -267375,6 +267375,12 @@
-+ #define SZ_FTS5SORTER(N) (offsetof(Fts5Sorter,nIdx)+((N+2)/2)*sizeof(i64))
++     if (!ISSET(sb.st_mode, S_IWUSR)) {
++-	sudo_warn(U_("%s: %s"), closure->evlog->iolog_path,
+++	sudo_warn(U_("%s: %s"), iolog_dir,
++ 	    U_("log is already complete, cannot be restarted"));
++ 	closure->errstr = _("log is already complete, cannot be restarted");
++ 	goto bad;
++     }
 + 
-+ /*
-++** Pointer type used with sqlite3_result_pointer() and sqlite3_value_pointer()
-++** to pass FTS5 cursors to auxiliary functions.
-++*/
-++#define FTS5_CURSOR_PTR "fts5cursor"
+++    /* Build evlog from info log file. */
+++    closure->evlog = iolog_parse_loginfo(closure->iolog_dir_fd, iolog_dir);
+++    if (closure->evlog == NULL) {
+++	/* warning already logged by iolog_parse_loginfo() */
+++	goto bad;
+++    }
+++    closure->evlog->iolog_path = iolog_dir;
+++    iolog_dir = NULL;
 ++
-++/*
-+ ** Virtual-table cursor object.
-+ **
-+ ** iSpecial:
-+@@ -270180,21 +270186,16 @@
++     /* Open existing I/O log files. */
++     if (!iolog_open_all(closure->iolog_dir_fd, closure->evlog->iolog_path,
++ 	    closure->iolog_files, "r+"))
++@@ -524,6 +527,7 @@ store_restart_local(RestartMessage *msg, uint8_t *buf, size_t len,
++     /* Ready to log I/O buffers. */
++     debug_return_bool(true);
++ bad:
+++    free(iolog_dir);
++     if (closure->errstr == NULL)
++ 	closure->errstr = _("unable to restart log");
++     debug_return_bool(false);
+diff --git a/meta/recipes-extended/sudo/files/CVE-2026-149763-02.patch b/meta/recipes-extended/sudo/files/CVE-2026-149763-02.patch
+new file mode 100644
+index 0000000000..f7b03292b7
+--- /dev/null
++++ b/meta/recipes-extended/sudo/files/CVE-2026-149763-02.patch
+@@ -0,0 +1,28 @@
++From 8ca2fba5d7a6db539987452c6c8a0bca13b182db Mon Sep 17 00:00:00 2001
++From: "Todd C. Miller" <Todd.Miller@sudo.ws>
++Date: Wed, 9 Dec 2026 19:48:28 -0700
++Subject: [PATCH] new_logline: return false if nothing was actually written to
++ lbuf
++
++Reported-by: 0xbbuddha
++
++CVE: CVE-2026-149763
++Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/8ca2fba5d7a6db539987452c6c8a0bca13b182db]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++---
++ lib/eventlog/eventlog.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/lib/eventlog/eventlog.c b/lib/eventlog/eventlog.c
++index d56c4e4..f44bfeb 100644
++--- a/lib/eventlog/eventlog.c
+++++ b/lib/eventlog/eventlog.c
++@@ -231,7 +231,7 @@ new_logline(int event_type, int flags, struct eventlog_args *args,
++     }
 + 
-+   Fts5Auxiliary *pAux;
-+   Fts5Cursor *pCsr;
-+-  i64 iCsrId;
++     if (!sudo_lbuf_error(lbuf))
++-	debug_return_bool(true);
+++	debug_return_bool(lbuf->buf ? true : false);
++ oom:
++     sudo_warnx(U_("%s: %s"), __func__, U_("unable to allocate memory"));
++     debug_return_bool(false);
+diff --git a/meta/recipes-extended/sudo/files/CVE-2026-155025.patch b/meta/recipes-extended/sudo/files/CVE-2026-155025.patch
+new file mode 100644
+index 0000000000..67eb1d4d19
+--- /dev/null
++++ b/meta/recipes-extended/sudo/files/CVE-2026-155025.patch
+@@ -0,0 +1,63 @@
++From 508b5673d73d3caece10ccc3ab46297e34337763 Mon Sep 17 00:00:00 2001
++From: "Todd C. Miller" <Todd.Miller@sudo.ws>
++Date: Tue, 15 Dec 2026 20:27:37 -0700
++Subject: [PATCH] Prevent potential double free in DSO-based intercept in an
++ error path.
++
++On non-Linux systems, a DSO is used to implement intercept mode.
++If a command does not complete the InterceptHello exchange on the
++intercept fd, the intercept closure is freed twice when
++intercept_connection_close() follows the ptrace-based cleanup path
++instead of the DSO-based one.
++
++Reported-by: Ronny "rnocx" Nordstrand, 0xbbuddha
++
++CVE: CVE-2026-155025
++Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/508b5673d73d3caece10ccc3ab46297e34337763]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++---
++ src/exec_intercept.c | 22 ++++++++++++++--------
++ 1 file changed, 14 insertions(+), 8 deletions(-)
++
++diff --git a/src/exec_intercept.c b/src/exec_intercept.c
++index 005b7ed..6797f7d 100644
++--- a/src/exec_intercept.c
+++++ b/src/exec_intercept.c
++@@ -194,6 +194,8 @@ intercept_connection_close(struct intercept_closure *closure)
++     sudo_ev_del(NULL, &closure->ev);
++     close(fd);
++     intercept_closure_reset(closure);
+++    if (closure == accept_closure)
+++	accept_closure = NULL;
++     free(closure);
 + 
-+   assert( argc>=1 );
-+   pAux = (Fts5Auxiliary*)sqlite3_user_data(context);
-+-  iCsrId = sqlite3_value_int64(argv[0]);
++     debug_return;
++@@ -204,16 +206,20 @@ intercept_cleanup(struct exec_closure *ec)
++ {
++     debug_decl(intercept_cleanup, SUDO_DEBUG_EXEC);
 + 
-+-  pCsr = fts5CursorFromCsrid(pAux->pGlobal, iCsrId);
-+-  if( pCsr==0 
-+-   || pCsr->ePlan==0 
-+-   || pCsr->ePlan==FTS5_PLAN_SPECIAL 
-+-   || CsrFlagTest(pCsr, FTS5CSR_EOF)
-+-  ){
-+-    fts5ResultError(context, "no such cursor: %lld", iCsrId);
-++  pCsr = (Fts5Cursor*)sqlite3_value_pointer(argv[0], FTS5_CURSOR_PTR);
-++  if( pCsr==0 || pCsr->ePlan==0 || pCsr->ePlan==FTS5_PLAN_SPECIAL ){
-++    fts5ResultError(context, "no such cursor");
-+   }else{
-+     sqlite3_vtab *pTab = pCsr->base.pVtab;
-++    assert( CsrFlagTest(pCsr, FTS5CSR_EOF)==0 );
-+     fts5ApiInvoke(pAux, pCsr, context, argc-1, &argv[1]);
-+     sqlite3_free(pTab->zErrMsg);
-+     pTab->zErrMsg = 0;
-+@@ -270315,10 +270316,12 @@
++-    if (accept_closure != NULL) {
++-	/* DSO-based intercept. */
++-	intercept_connection_close(accept_closure);
++-	accept_closure = NULL;
++-    } else if (ec->intercept != NULL) {
+++    if (ISSET(ec->details->flags, CD_USE_PTRACE)) {
++ 	/* ptrace-based intercept. */
++-	intercept_closure_reset(ec->intercept);
++-	free(ec->intercept);
++-	ec->intercept = NULL;
+++	if (ec->intercept != NULL) {
+++	    intercept_closure_reset(ec->intercept);
+++	    free(ec->intercept);
+++	}
+++    } else {
+++	/* DSO-based intercept. */
+++	if (accept_closure != NULL) {
+++	    intercept_connection_close(accept_closure);
+++	    accept_closure = NULL;
+++	}
++     }
+++    ec->intercept = NULL;
 + 
-+   if( iCol==pConfig->nCol ){
-+     /* User is requesting the value of the special column with the same name
-+-    ** as the table. Return the cursor integer id number. This value is only
-+-    ** useful in that it may be passed as the first argument to an FTS5
-+-    ** auxiliary function.  */
-+-    sqlite3_result_int64(pCtx, pCsr->iCsrId);
-++    ** as the table. Return a pointer to the cursor, using the pointer-passing
-++    ** interface. SQL sees this value as NULL. It is only useful in that it 
-++    ** may be passed as the first argument to an FTS5 auxiliary function. A
-++    ** pointer is used instead of an integer id so that SQL code cannot forge
-++    ** a reference to some other cursor.  */
-++    sqlite3_result_pointer(pCtx, (void*)pCsr, FTS5_CURSOR_PTR, 0);
-+   }else if( iCol==pConfig->nCol+1 ){
-+     /* The value of the "rank" column. */
++     debug_return;
++ }
+diff --git a/meta/recipes-extended/sudo/files/CVE-2026-155918-01.patch b/meta/recipes-extended/sudo/files/CVE-2026-155918-01.patch
+new file mode 100644
+index 0000000000..27b1a59ece
+--- /dev/null
++++ b/meta/recipes-extended/sudo/files/CVE-2026-155918-01.patch
+@@ -0,0 +1,59 @@
++From 202323bcec3d0b150a24e0f50873ffc98e55ee74 Mon Sep 17 00:00:00 2001
++From: "Todd C. Miller" <Todd.Miller@sudo.ws>
++Date: Thu, 17 Dec 2026 18:59:54 -0700
++Subject: [PATCH] sudo_sss_getdefs: Only treat ENOENT and ECONNREFUSED as
++ non-fatal
++
++Other errors indicate a problem with the connection that should be
++treated as fatal.  It is possible for a global defaults query to
++fail while it is in progress and we do not want to skip applying
++the global defaults in that case.
++
++Reported-by: 0xbbuddha
++
++CVE: CVE-2026-155918
++Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/202323bcec3d0b150a24e0f50873ffc98e55ee74]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++---
++ plugins/sudoers/sssd.c | 18 +++++++++++-------
++ 1 file changed, 11 insertions(+), 7 deletions(-)
++
++diff --git a/plugins/sudoers/sssd.c b/plugins/sudoers/sssd.c
++index d9733d0..435ce2e 100644
++--- a/plugins/sudoers/sssd.c
+++++ b/plugins/sudoers/sssd.c
++@@ -507,7 +507,8 @@ sudo_sss_result_get(const struct sudo_nss *nss, struct passwd *pw)
++ 	sudo_warnx(U_("%s: %s"), __func__, U_("unable to allocate memory"));
++ 	FALLTHROUGH;
++     default:
++-	sudo_debug_printf(SUDO_DEBUG_ERROR, "handle->fn_send_recv: rc=%d", rc);
+++	sudo_debug_printf(SUDO_DEBUG_ERROR,
+++	    "handle->fn_send_recv: rc=%d, sss_error=%u", rc, sss_error);
++ 	debug_return_ptr(NULL);
++     }
 + 
-diff --git a/meta/recipes-support/sqlite/sqlite3_3.55.0.bb b/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
-index 134d876e4d..1a15f90c78 100644
---- a/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
-+++ b/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
-@@ -21,6 +21,10 @@ B = "${WORKDIR}/build"
++@@ -763,15 +764,18 @@ sudo_sss_getdefs(struct sudoers_context *ctx, const struct sudo_nss *nss)
++ 	break;
++     case ENOMEM:
++ 	sudo_warnx(U_("%s: %s"), __func__, U_("unable to allocate memory"));
++-	debug_return_int(-1);
+++	FALLTHROUGH;
++     default:
++-	/*
++-	 * Unable to connect to the sudo SSSD connector.
++-	 * SSSD may not be configured for sudo, treat as non-fatal.
++-	 */
++ 	sudo_debug_printf(SUDO_DEBUG_ERROR,
++ 	    "handle->fn_send_recv_defaults: rc=%d, sss_error=%u", rc, sss_error);
++-	debug_return_int(0);
+++	if (rc == ENOENT || rc == ECONNREFUSED) {
+++	    /*
+++	     * Unable to connect to the sudo SSSD connector.
+++	     * SSSD may not be configured for sudo, treat as non-fatal.
+++	     */
+++	    debug_return_int(0);
+++	}
+++	debug_return_int(-1);
++     }
++ 
++     switch (sss_error) {
+diff --git a/meta/recipes-extended/sudo/files/CVE-2026-155918-02.patch b/meta/recipes-extended/sudo/files/CVE-2026-155918-02.patch
+new file mode 100644
+index 0000000000..6c4daef659
+--- /dev/null
++++ b/meta/recipes-extended/sudo/files/CVE-2026-155918-02.patch
+@@ -0,0 +1,77 @@
++From f18a2a7479d03cb101b9850ac7cec35c42ac3a3b Mon Sep 17 00:00:00 2001
++From: "Todd C. Miller" <Todd.Miller@sudo.ws>
++Date: Fri, 18 Dec 2026 10:40:56 -0700
++Subject: [PATCH] An error from a sudoers backend's getdefs() function is now
++ fatal.
++
++A parse error when applying the defaults is still non-fatal.
++This only affects the LDAP and SSSD sudoers backends and will
++catch a communication error when connecting to the server.
++
++Reported-by: 0xbbuddha
++
++CVE: CVE-2026-155918
++Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/f18a2a7479d03cb101b9850ac7cec35c42ac3a3b]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++---
++ plugins/sudoers/sudoers.c | 22 +++++++++++-----------
++ 1 file changed, 11 insertions(+), 11 deletions(-)
++
++diff --git a/plugins/sudoers/sudoers.c b/plugins/sudoers/sudoers.c
++index 1a80317..ed8c706 100644
++--- a/plugins/sudoers/sudoers.c
+++++ b/plugins/sudoers/sudoers.c
++@@ -161,11 +161,11 @@ sudoers_reinit_defaults(struct sudoers_context *ctx)
++     sudoers_error_hook = NULL;
++ 
++     TAILQ_FOREACH_SAFE(nss, snl, entries, nss_next) {
++-	/* Missing/invalid defaults is not a fatal error. */
++-	if (nss->getdefs(ctx, nss) != -1) {
++-	    (void)update_defaults(ctx, nss->parse_tree, NULL,
++-		SETDEF_GENERIC|SETDEF_HOST|SETDEF_USER|SETDEF_RUNAS, true);
++-	}
+++	if (nss->getdefs(ctx, nss) == -1)
+++	    debug_return_bool(false);
+++	/* Invalid defaults entries is not a fatal error. */
+++	(void)update_defaults(ctx, nss->parse_tree, NULL,
+++	    SETDEF_GENERIC|SETDEF_HOST|SETDEF_USER|SETDEF_RUNAS, true);
++     }
++ 
++     /* Restore error logging. */
++@@ -230,7 +230,7 @@ sudoers_init(void *info, sudoers_logger_t logger, char * const envp[])
++     sudoers_setlocale(SUDOERS_LOCALE_SUDOERS, &oldlocale);
++     sudo_warn_set_locale_func(sudoers_warn_setlocale);
++ 
++-    /* Update defaults set by front-end. */
+++    /* It should not be possible for the initial defaults to fail to apply. */
++     if (!update_defaults(&sudoers_ctx, NULL, &initial_defaults,
++ 	    SETDEF_GENERIC|SETDEF_HOST|SETDEF_USER|SETDEF_RUNAS, false)) {
++ 	goto cleanup;
++@@ -244,14 +244,14 @@ sudoers_init(void *info, sudoers_logger_t logger, char * const envp[])
++ 	}
++ 	sources++;
++ 
++-	/* Missing/invalid defaults is not a fatal error. */
++ 	if (nss->getdefs(&sudoers_ctx, nss) == -1) {
++ 	    log_warningx(&sudoers_ctx, SLOG_PARSE_ERROR|SLOG_NO_STDERR,
++ 		N_("unable to get defaults from %s"), nss->source);
++-	} else {
++-	    (void)update_defaults(&sudoers_ctx, nss->parse_tree, NULL,
++-		SETDEF_GENERIC|SETDEF_HOST|SETDEF_USER|SETDEF_RUNAS, false);
+++	    goto cleanup;
++ 	}
+++	/* Invalid defaults entries is not a fatal error. */
+++	(void)update_defaults(&sudoers_ctx, nss->parse_tree, NULL,
+++	    SETDEF_GENERIC|SETDEF_HOST|SETDEF_USER|SETDEF_RUNAS, false);
++     }
++     if (sources == 0) {
++ 	/* Display an extra warning if there are multiple sudoers sources. */
++@@ -1235,7 +1235,7 @@ set_cmnd(struct sudoers_context *ctx)
++     }
++ 
++     TAILQ_FOREACH(nss, snl, entries) {
++-	/* Missing/invalid defaults is not a fatal error. */
+++	/* Invalid defaults is not a fatal error. */
++ 	(void)update_defaults(ctx, nss->parse_tree, NULL, SETDEF_CMND, false);
++     }
++ 
+diff --git a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
+index e43a67a6ea..939fce7323 100644
+--- a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
++++ b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
+@@ -14,6 +14,11 @@ SRC_URI = "https://www.sudo.ws/dist/sudo-${PV}.tar.gz \
+            file://CVE-2026-82474-regression_p3.patch \
+            file://CVE-2026-82474-regression_p4.patch \
+            file://CVE-2026-150135.patch \
++           file://CVE-2026-149763-01.patch \
++           file://CVE-2026-149763-02.patch \
++           file://CVE-2026-155025.patch \
++           file://CVE-2026-155918-01.patch \
++           file://CVE-2026-155918-02.patch \
+            "
  
- SRC_URI = "https://www.sqlite.org/2026/sqlite-autoconf-${SQLITE_PV}.tar.gz"
- SRC_URI += "file://0001-Add-option-to-disable-zlib.patch"
-+SRC_URI += "file://CVE-2026-152923.patch"
-+SRC_URI += "file://CVE-2026-154741.patch"
-+SRC_URI += "file://CVE-2026-154740_CVE-2026-154742.patch"
-+SRC_URI += "file://CVE-2026-154739.patch"
- 
- SRC_URI[sha256sum] = "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
- 
+ PAM_SRC_URI = "file://sudo.pam"
 -- 
 2.47.3
 
