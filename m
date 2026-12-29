@@ -1,179 +1,146 @@
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.870.1798506514926883638
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.867.1798506508014236870
  for <openembedded-core@lists.openembedded.org>;
- Mon, 28 Dec 2026 17:08:34 -0800
+ Mon, 28 Dec 2026 17:08:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=QG0/G34U;
- spf=pass (domain: konsulko.com, ip: 209.85.210.169, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f242854902so4003127b3a.1
-        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 17:08:34 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=oKv7ZnnU;
+ spf=pass (domain: konsulko.com, ip: 209.85.210.174, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so6059931b3a.0
+        for <openembedded-core@lists.openembedded.org>; Mon, 28 Dec 2026 17:08:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798506514; x=1799111314; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gh5qWGLdC4y9v6al/STSnFPkQM4qedokTMzuuf+Divg=;
-        b=QG0/G34UsoOPf1THY0JRp3JP88QCbFBJOdYki91NwfNpriMkM1V8NwG2SQpxo1m2su
-         5y2TkWqj2GYQWcqgivDh6MEim8VgNOsMKaYF+YD6cr3zV+iGgLof6quLHeVtN6TeEWN+
-         liQJRtFbDIaqQ30UH/Vvn7yw1PWkF6VbwkfJo=
+        d=konsulko.com; s=google; t=1798506507; x=1799111307; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AEG3p7sX5FYJsOa1Tm1t+JChsbjqmWHHe1Cyep1cWi0=;
+        b=oKv7ZnnUG/2AG5Jw1AYFoQTRTMq2Io+GBuD6V3F0nGmKr7YtFx8DQxDsNOd1znMXTU
+         /XuvNNPoHkEsPKJPzejDWJlENFTpjEtOz+bChLfSPfvDty5lXo95f5xj+49nVT+ka9eP
+         RqK+91Yv9sZBEz1U80SuUZW3EWNdvxco2ChuQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506514; x=1799111314;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gh5qWGLdC4y9v6al/STSnFPkQM4qedokTMzuuf+Divg=;
-        b=qHweCX9WuT5FpglFRKZ+onyFdXws8m8x985aleI7tpl8oW2SfvDBH3AtfuLUEsJYbg
-         1q7uRdckJmOIaox0N7+McusdPS+3R7HNWVxq6BUSSeGZfWkRruLL2uumOQxtPLAHzyDa
-         cBG2fpRFWL7+HPa/cBlbVphS9SU/b6PMfVFPFhcAi8UH1CXApe0mLXzn/6c+EZxI1hAQ
-         AQDmA5FFVvE+dRX+aebr1oId2tNzhEdwdzdsfBzB8lOeoR+HcitEeyO1JHBC4Lm8UF/L
-         EjCDVpZY3Q6+wawiEFx0dxUz5GhTtcwC1qVTE6Tgg76bkHJh+IauGjepnA6JyQQFPN7n
-         fSLA==
-X-Gm-Message-State: AB4q+uHCMPYXVBLcnMIfplOWpmg00qvDdOD2aed5+wcXita1xANHbmON
-	XDLC0jsaoCHWDviW+F0NJNZeznqBE3Ls20NWJG+UMbYXZWpdjMkSpFiF7Iz4dlQdEEjBbYaLH4j
-	dO2bF
-X-Gm-Gg: AZFdTZdDwvauIlPxMfOfImZWjNJ1bj9KQ9/+GqTF4cL8MvUGUh+uQjyJsfily/Q7bFy
-	XYo/g3Tj/RtsfsWyDB3qh9IDcgtEH791Mi7Q1yAMkn6HRyx3aSrVYiBlLRwawFv1oLN2rPOrc1j
-	oUyDXbUoVLpf4wvAQgZXkjF1ipS6vPihp9d5tmt94Nesbw7myTWcLvap17RkWfxxizknpDzRNAj
-	3r6QNJSfOBSPEJ5R3vlk6fc82OW4BoFGvT2fo8SQSmskI83c5iECcxVYpmHj+m79z+XVUv3Ilb3
-	JI4S8w9j5oSn4jol4Ri++G9zBFWW8Lgg1Q4zZOakE8KB0CH/PM5827H3lPtywuBbyFYlQyKXnnJ
-	1FJItrmalKkEHI/UUxN/EJaEfgom9PNYdSBQ3fhPYPRTWfvQvW/+e+hKxnbWfHJ/Ynipjh4MRRp
-	lKdrOk93nIfcC964x8dgebfZzQZz9vxVveLpIcCbkNh8suNciKLHW3NkCdlvA99qApgutQKoqTU
-	XW0jn/AYTH6zbenj02uCNMfT8trAOPX2O07gFZmkuHfIDRLYLFGnSIDDOmquXxggyo1XjQdUnxA
-	vsRmAKtzBNC8TW12ZJpZwL4OqzvsIzUuDgpknBPG05mjrIzS+Gvqazl54uP7lgD08MD+9YU0qLM
-	hoa1YrAIB0Vnr5s3T+TS162YekRXAVNE+DQE=
-X-Received: by 2002:a05:6a00:2c89:b0:8f2:331a:b228 with SMTP id d2e1a72fcca58-8f274ba6f4amr16771185b3a.4.1798506514244;
-        Mon, 28 Dec 2026 17:08:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798506507; x=1799111307;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AEG3p7sX5FYJsOa1Tm1t+JChsbjqmWHHe1Cyep1cWi0=;
+        b=0mTOD89uAKwopA6Y3f0StcccbNBCsUHaJTChXtOpEvr7LhWx8aRzrl9KPmJ7SUAYyy
+         AJuJ544nq6PCD/kFXk8UokinUOdac4pKpjxW7DBXjUp3RIyiCtz0iiIfGhtzG/YDzFV3
+         Qwv2lAWHH8TJ/L9xWQWJl28Q+8mT58qlg2DmC6VU5rPiDVYGqOFtjeqsP3MjPyG+yY6B
+         PynLOEFVJmoZxvKGnLAeLAwx+FaYM08UZQi2C4u59JHIc3HQa8KksmGE7wf2+0EkO9fe
+         kCOf3VN3LrGKVjRjwJgEUQ7de47NnE7KBHFrL3gV7tsvIGKDLbVPFKriz1QoCB53OEVR
+         48DA==
+X-Gm-Message-State: AB4q+uFkEdnejOajqE6KP653wKs84saGiB+GsmDFbj5tiWzqtKEyvv9T
+	IYGz0/XrQ5HNRjiIUI+nneo+9zFxfHEPlcE2AAWWoBrdk8E5ifUgl+xYYJu/8sB0hjXj4z1VGw2
+	QLF7/
+X-Gm-Gg: AZFdTZdAMH2LymTZjpYreMwDFRtlf6QWf7IojOX2n+qdSiHNs0zDmKFeggpKkelEHRW
+	3C7cqrwTRqGmiQrIuOOBBUEhiZP0CdCnmRivxsuVmX1mPP7toKIOZbVEvzfcn0hW8Da7btxPcmo
+	6pSD8ZmfEN0CDMcB3tDLePEg1vG78GIa7a+StJ0IG/PJxmST99MlU2xEETi+KXY/CZT652XKX1m
+	V1KM5onIx5zQ8H8Ff8af//Ep72+spH7VdyEF3a86c4zxq8nUuT4FxWENYunQeDpZuNnjP7LLR7d
+	lqhqkt65E02T+SE2SVPZ7NdOZ03TEVH+UfVAbP4REvXJvNiebx0bZvcH9n7UHyLBDFs8o5zPpiy
+	XDefxq4eFEYzq5uPjHuzxM9yvmeZp3bDcztt64rz4lpETdoceQbx4eCIZXRYw29f3RCvnaR4MD2
+	nIgVKXGjYHaj00DYgetg5Pqfneb/ruo31P/1ZSPb8tj+vtL1YBcKTwukWFCh1Gu+4oSnvSbO3Lg
+	IlwFKia8SOzXSWCCpNwKVOPNpjgCHdQa4hY15dZ6KFSck7ZH/475tahFQHi6bPRvpYacw3Cp7Bo
+	WA5FSlXy5VGybFJdkeiYnp0uWDircfCimrTc9wqhD6J2LGHqQUap+BpLdHvTU1qS2Ue1FR9mbiY
+	3MY3TgLOkPiuIcrNousBWV9Vtq9zZ4crLors=
+X-Received: by 2002:a17:90b:17d0:b0:3b3:b61f:52a0 with SMTP id 98e67ed59e1d1-3bbbb45135bmr17374696a91.22.1798506507169;
+        Mon, 28 Dec 2026 17:08:27 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from localhost ([2606:c800:6024:2000:8aa:ec1c:f08:6f97])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm21022277b3a.10.2026.12.28.17.08.33
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm45231300a91.14.2026.12.28.17.08.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:08:33 -0800 (PST)
+        Mon, 28 Dec 2026 17:08:26 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH 4/7] less: fix CVE-2026-145754 and CVE-2026-158802
-Date: Mon, 28 Dec 2026 17:08:12 -0800
-Message-ID: <20261229010820.1002351-4-tim.orling@konsulko.com>
+Subject: [PATCH 1/7] openssh: upgrade 10.6p2 -> 10.7p1
+Date: Mon, 28 Dec 2026 17:08:09 -0800
+Message-ID: <20261229010820.1002351-1-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261229010820.1002351-1-tim.orling@konsulko.com>
-References: <20261229010820.1002351-1-tim.orling@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 01:08:38 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253770
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253767
 Content-Type: text/plain; charset="utf-8"
 
-Both let unsafe escape sequences bypass the "less -R" filter. The fixes
-are in versions 713 and 715, but 710 is still the version upstream
-recommends, so backport them.
+Security release. Upstream downgraded the LDNS integration to
+experimental and --with-ldns no longer enables it, so switch the ldns
+PACKAGECONFIG to --with-experimental-ldns.
 
-Tested with the less ptests on qemux86-64 and qemuarm64.
+The release has other potentially incompatible changes, see
+https://www.openssh.org/releasenotes.html#10.7
+
+CVEs fixed:
+  CVE-2026-161179
+  CVE-2026-161184
+  CVE-2026-161186
+  CVE-2026-161191
+  CVE-2026-161192
+  CVE-2026-161193
+  CVE-2026-161195
+  CVE-2026-161197
+  CVE-2026-161199
+  CVE-2026-161200
+  CVE-2026-161202
+  CVE-2026-161204
+  CVE-2026-161206
+  CVE-2026-161208
+  CVE-2026-161209
+  CVE-2026-161210
+  CVE-2026-161212
+  CVE-2026-161213
+  CVE-2026-161217
+  CVE-2026-161218
+  CVE-2026-161229
+  CVE-2026-161230
+  CVE-2026-161231
+  CVE-2026-161234
+  CVE-2026-161235
+  CVE-2026-161236
+  CVE-2026-161238
+  CVE-2026-161239
+  CVE-2026-161240
+  CVE-2026-161241
+  CVE-2026-161242
+  CVE-2026-161243
+  CVE-2026-161244
+  CVE-2026-161246
+  CVE-2026-161247
+  CVE-2026-161248
+
+Tested with the openssh ptests on qemux86-64 and qemuarm64. The ldns
+PACKAGECONFIG was not built.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.6)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- .../less/files/CVE-2026-145754.patch          | 32 ++++++++++++++++
- .../less/files/CVE-2026-158802.patch          | 37 +++++++++++++++++++
- meta/recipes-extended/less/less_710.bb        |  2 +
- 3 files changed, 71 insertions(+)
- create mode 100644 meta/recipes-extended/less/files/CVE-2026-145754.patch
- create mode 100644 meta/recipes-extended/less/files/CVE-2026-158802.patch
+ .../openssh/{openssh_10.6p2.bb => openssh_10.7p1.bb}          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+ rename meta/recipes-connectivity/openssh/{openssh_10.6p2.bb => openssh_10.7p1.bb} (98%)
 
-diff --git a/meta/recipes-extended/less/files/CVE-2026-145754.patch b/meta/recipes-extended/less/files/CVE-2026-145754.patch
-new file mode 100644
-index 0000000000..1ce69dffc7
---- /dev/null
-+++ b/meta/recipes-extended/less/files/CVE-2026-145754.patch
-@@ -0,0 +1,32 @@
-+From 7590475ba0e060f6812dec1cef00233dcc9a5713 Mon Sep 17 00:00:00 2001
-+From: Mark Nudelman <markn@greenwoodsoftware.com>
-+Date: Wed, 18 Nov 2026 16:15:02 -0800
-+Subject: [PATCH] Fix handling of malformed UTF-8 sequence.
-+
-+If a UTF-8 sequence contains a nested escape sequence in the URI field,
-+and the -R flag is set, the nested sequence would be sent to the terminal
-+as raw text. This bypasses the checking normally done to prevent unsafe
-+escape sequences from being sent to the terminal.
-+Instead, treat any escape sequence nested in an OSC 8 sequence as
-+an error (except for the ST sequence "ESC \" which terminates the URI).
-+
-+CVE: CVE-2026-145754
-+Upstream-Status: Backport [https://github.com/gwsw/less/commit/7590475ba0e060f6812dec1cef00233dcc9a5713]
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+---
-+ line.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/line.c b/line.c
-+index 82026d8a..b14642cd 100644
-+--- a/line.c
-++++ b/line.c
-+@@ -795,7 +795,7 @@ static ansi_state ansi_step2(struct ansi_state *pansi, LWCHAR ch, lbool content)
-+ 		if (ch == '\\')
-+ 			return osc_return(pansi, OSC_END, valid_osc_type(pansi->otype, content) ? ANSI_END : ANSI_ERR);
-+ 		/* ESC not followed by backslash. */
-+-		return osc_return(pansi, pansi->ostate == OSC8_URI_CSI ? OSC8_URI : OSC_STRING, ANSI_MID);
-++		return osc_return(pansi, OSC_END, ANSI_ERR);
-+ 	case OSC_END:
-+ 		return ANSI_END;
-+ 	case OSC8_NOT:
-diff --git a/meta/recipes-extended/less/files/CVE-2026-158802.patch b/meta/recipes-extended/less/files/CVE-2026-158802.patch
-new file mode 100644
-index 0000000000..a86faad540
---- /dev/null
-+++ b/meta/recipes-extended/less/files/CVE-2026-158802.patch
-@@ -0,0 +1,37 @@
-+From 84ffeea7805a6f9babeef2dc1cbe93d094adbef4 Mon Sep 17 00:00:00 2001
-+From: Mark Nudelman <markn@greenwoodsoftware.com>
-+Date: Thu, 17 Dec 2026 12:37:39 -0800
-+Subject: [PATCH] Fix sending OSC sequences to terminal if the OSC type number
-+ is very large.
-+
-+If an OSC sequence contains a large type number that overflows an
-+integer and the overflowed value is listed in LESSANSIOSCALLOW, the
-+sequence will be sent to the terminal. Detect the overflow and
-+treat the overflowed value as INT_MAX, which is normally disallowed.
-+
-+Related to #920.
-+
-+CVE: CVE-2026-158802
-+Upstream-Status: Backport [https://github.com/gwsw/less/commit/84ffeea7805a6f9babeef2dc1cbe93d094adbef4]
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+
-+Backport changes: drop the NEWS and version.c hunks.
-+---
-+ line.c | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/line.c b/line.c
-+index e4cee17c..ca73f8cc 100644
-+--- a/line.c
-++++ b/line.c
-+@@ -839,7 +839,10 @@ static ansi_state ansi_step2(struct ansi_state *pansi, LWCHAR ch, lbool content)
-+ 		{
-+ 			if (ckd_mul(&pansi->otype, pansi->otype, 10) ||
-+ 			    ckd_add(&pansi->otype, pansi->otype, ch - '0'))
-++			{
-++				pansi->otype = UINT_MAX;
-+ 				return osc_return(pansi, OSC_STRING, ANSI_MID);
-++			}
-+ 			return osc_return(pansi, OSC_TYPENUM, ANSI_MID);
-+ 		}
-+ 		if (ch == ';')
-diff --git a/meta/recipes-extended/less/less_710.bb b/meta/recipes-extended/less/less_710.bb
-index 24c52f8fff..f6f680e2cf 100644
---- a/meta/recipes-extended/less/less_710.bb
-+++ b/meta/recipes-extended/less/less_710.bb
-@@ -27,6 +27,8 @@ DEPENDS = "ncurses"
- 
- SRC_URI = "https://www.greenwoodsoftware.com/${BPN}/${BPN}-${PV}.tar.gz \
+diff --git a/meta/recipes-connectivity/openssh/openssh_10.6p2.bb b/meta/recipes-connectivity/openssh/openssh_10.7p1.bb
+similarity index 98%
+rename from meta/recipes-connectivity/openssh/openssh_10.6p2.bb
+rename to meta/recipes-connectivity/openssh/openssh_10.7p1.bb
+index 5cfd788a46..130d6b91c5 100644
+--- a/meta/recipes-connectivity/openssh/openssh_10.6p2.bb
++++ b/meta/recipes-connectivity/openssh/openssh_10.7p1.bb
+@@ -24,7 +24,7 @@ SRC_URI = "https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-${PV}.ta
             file://run-ptest \
-+           file://CVE-2026-145754.patch \
-+           file://CVE-2026-158802.patch \
+            file://sshd_check_keys \
             "
+-SRC_URI[sha256sum] = "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b"
++SRC_URI[sha256sum] = "16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460"
  
- SRC_URI[sha256sum] = "d1008fb78dcae1323ddab664bcb352a61f022b1b131bd8018548e021d975ec7a"
+ CVE_STATUS[CVE-2007-2768] = "not-applicable-config: This CVE is specific to OpenSSH with the pam opie which we don't build/use here."
+ 
+@@ -60,7 +60,7 @@ inherit autotools-brokensep ptest pkgconfig
+ PACKAGECONFIG ??= "systemd-sshd-socket-mode hostkey-ecdsa hostkey-mldsa44-ed25519"
+ PACKAGECONFIG[fido2] = "--with-security-key-builtin,--disable-security-key,libfido2"
+ PACKAGECONFIG[kerberos] = "--with-kerberos5,--without-kerberos5,krb5"
+-PACKAGECONFIG[ldns] = "--with-ldns,--without-ldns,ldns"
++PACKAGECONFIG[ldns] = "--with-experimental-ldns,--without-experimental-ldns,ldns"
+ PACKAGECONFIG[libedit] = "--with-libedit,--without-libedit,libedit"
+ PACKAGECONFIG[manpages] = "--with-mantype=man,--with-mantype=cat"
+ PACKAGECONFIG[systemd-sshd-socket-mode] = ""
 -- 
 2.47.3
 
