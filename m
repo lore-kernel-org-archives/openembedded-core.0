@@ -1,116 +1,128 @@
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13690.1798630621981267829
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13713.1798630621190296229
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 03:37:02 -0800
+ Wed, 30 Dec 2026 03:37:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=It+0mRR9;
- spf=pass (domain: gmail.com, ip: 209.85.128.43, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so46704125e9.3
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 03:37:01 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=DZAnbUVQ;
+ spf=pass (domain: gmail.com, ip: 209.85.128.54, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so65730355e9.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 03:37:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798630620; x=1799235420; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aK1ltHgebGrws4Rq/a8e8kgfaJ051PFGRtBY5Q40hCc=;
-        b=It+0mRR9PRDyFAD/qU1Hf5mBCRQrmFvl3AtWvcxXwG5h9rcSwilT2zfTyCbt2b5iz9
-         fMfwnFJBlb5IR5dqLscPhNCMHq5KLGhipBQkJ5LZlVTN3c2pZIEfcEngjyMRlQYA9Cs7
-         do436rasklS1YpSAQqIDT7hwm1XlYyzAy9yWX4M+qZVyUv6kkIALILwjqL065iBO7Jzv
-         NeBtJrIOEUGWpCRBXI34hpPi5xA6cM6ZnK8BsAs3YoZZHXsIJ75+NyZTRKMNj+cB9qxY
-         BTWlgPnBxBWsG5mVNcKdm+H1fnuSYz8p+7pFmr/V7m1Iyab7XCSEkZQFqlkw+B+jm0tc
-         bzbA==
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5eIw9OydfuKiAbvUPCV70W5+aRjx9DwyHEfJmPxvGqI=;
+        b=DZAnbUVQCeKEkm0Yy1xPU7PJq8RmusccTkqOkCRmmuhplZYfJyIZlwALw05hGEi2bC
+         b8zUvRIHuRotcb3ZXnfORvr1hEds9/7R1CV4LluLHPBBDcJjOLTlRHecS3ir5Wk+Cv5I
+         yAmzeUOeFcVGd3aRIegNl9PvAs91fNeD64PDmmhAXR9evC4Gtno4x76N9AtpRhbIgHlw
+         I62y+OUyw9nZXRJxxEjWpSy8M006/8ENhpJyZsKn1yzEtfC7b9g++SGIKzWRR5VDOKLb
+         jgEhrzR2bPHbqehZIuvqQtc/VzJIjAOQqbydVijW+TmDTrn+TGd+5CmeOFo1aNM558TT
+         A+4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798630620; x=1799235420;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aK1ltHgebGrws4Rq/a8e8kgfaJ051PFGRtBY5Q40hCc=;
-        b=CvT+PQzFh/EyOdlzmW6/eymeLS0EFqr1sVMWU/xUNPTWrc49CKAEWixnvikJgLPdyP
-         CnMHXqmF+rpFA8ZBA5GbVfdNwAdf8Yi+ZSu/vJyVp9B2m7IW2x5gimcfzjymlFpRSLKv
-         FDVHVVFSD3ceHjkK93Psbnp3L6VeVRnCUNausWnyZSnGhcbiOIBmTxTSSbVCyCKkn0UA
-         R+4B8EaALVT3YhfQgL6Txc1jdi1jlIR1m52npbYikiU+VAr9gZ5BaRVPKqMTZZ2OYDf9
-         Yqjz+R74d1Vwo+WFGBuId1MPvPssA0e/tV1SIIFFok6qWHq91fuXYag+u0qCYE45FS40
-         NHrg==
-X-Gm-Message-State: AB4q+uGnHuZ1knb0yDQgMFJD5W1hpZaXDF7i1Cae9tc1le9MPfXyhj5g
-	2rR+GeWDWsjun8oXXgFeIrhz+52gsQkR8x77DVRkro20F3pCSEyJhZ0gMeZhTQ==
-X-Gm-Gg: AZFdTZc9mj4djXrCCBUwnu9iCvJWJw/zI5D1a80j75g6w9E4Dn3X3w9WL3LlXm5hInE
-	4NuIeX63rpFfU6AnvahKw6JRWfbxYRcPiVP7lXJR0rt+VD+Mg1cyT5o0ZLCivlP+uaKytrNPMBZ
-	lNkaLJHXzYe6B/8qak4DqV8UM+1kG8CrzYWil2Q4ARiDdn27J4iXhwkiyTqFHtIRNecTED7TOkK
-	dHZRvMzARjoPZKjCraspCuR2q5O1UVkNLS/b3Mj/o/Y1FHzAHjwROHrwZx64QUNfILohUC7vzjQ
-	ZBBxM9dBLxMPOvD7i8WEYQbB4Ed3L1vW4Lz4QPFdEzCvemqYkvJsxUzZ007ndmqaubMAz1FqOo+
-	ZfB64VVQ9UmjnwCXN6rK2QZtXzDXHH9gpiwEUMi0MmowfEaicxI6+TxjRdHTgEkykbU1aPx1SW+
-	R1nnWqJUHMiEVJ7Z9pVaja509vEB1jTYqGpcXcsBl3s9nRccX+lz/Jidb+KkhFY7LzWBVwC86OM
-	YrORFEA3+w+6UTkcx33yudonILnxsCY6j2f6UGkb6tW1zNEikcuxPLbbdyf1YfwySJ/rjDZ9g+D
-	WhzI+96bG74364h9mbJKwdqWtf2mXBSvHWtT4QpaqahzXr42vpSWJ3dIIspjHV126t3QJWwhy8f
-	nYIRnjewz1kyiV3iEWNMviMx+3fvFms2rVzFQQJwsy5pMm2Q=
-X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr413713765e9.12.1798630620320;
-        Wed, 30 Dec 2026 03:37:00 -0800 (PST)
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5eIw9OydfuKiAbvUPCV70W5+aRjx9DwyHEfJmPxvGqI=;
+        b=vf15fxq8QBumkPuSfpqgRSbQ7o0fBjG9UHsSjfNFuQbxAhcYjnoFKiACZ1PRmSUNbZ
+         Lh1TFkNTaAooGAlf66XpsMm29uYOcaPIhg1kW1i4036i+M+ja0pw3Q3cycgvgZk17iOk
+         jjyGxGGrT7g9/c56iT1CHmKZyHI8MK0e9FNPa9Mmiv4Zj47QVSKOScEocJfsvE5ST87X
+         f9JyMYGmftTrRHwMvlsJTtIdULfDpQTAhV40pMCzMDSdv23ljJF5lyK/0RdOH286Up76
+         QxvI3fbBM16s/kqfyvaCA05v1Hprk9+dcNS8VwJ3ZEXx5rutk62jyEpNZHrbfWrEk3AF
+         4ejQ==
+X-Gm-Message-State: AB4q+uFYmnnA6B0hvyNN+uVg77tv3fq4gBsw2VD/zbSzA/KFhWVB3d0G
+	9Z8qxOAb9ReofxzQrFsmMqVDd6dl+flh+fGt5FvIgs+YZwOw3hk7nT4JXQsJiA==
+X-Gm-Gg: AZFdTZe2bmkGzhKsBmCgMozlKgYl2k6iSoVVXenzb213h5A1JxAS9TAohwnFvRwQCRO
+	nctqUgY39UEy/njQEdrafk/QFYuQc35g1WsNymqNAoeOI3jiPNHpW6DvZdkljcRuJqI8vBKduyW
+	wkeQ7liBl44SlMOfqQ+whHss+Ai1Hts6I0134vkxv+fE5tq5fsaxCqwi6n3F98CwbR+/c2LXleL
+	ZKNH9qejdOKT5MiD3H68lCvS9p4avc8/KBOyPqYR2MiuzM5TIpigMA1b/7rhsLbOQ1r+UH7Xuc2
+	kg9hwwjLPsqIW1MUmLhbrooHrDImCOvvXaBGR0SLDWyrvVDH2t/XAVIz6kZNUuD1fU5k/l7kEpH
+	RR9HPszBjgsYssTiuRDNKYmh8VZ9LkPGK0CY6xllFgLa4WuJFqEuY+FsSvUOfgCmo7RsiZw5m7U
+	YmtqBFldWTOje7CnIGSqCAyuYYHtzi1edjzsjRWI90R8mHRlSwvP4ASLBE+8UVq01eYyYAgmIf+
+	VwLzm6imA3xYzCb9Pq0rkviNZ1ZG8fpBFExPdGa0IWeZu80OETzIOvYN+Hdaj3FqlBcof8Be0br
+	wPTodEsBLkF4i+/0xQPIpHAfJLLyi9OPkOJbrOVLgRe88mlNKxW8jh3Sr9vlWuDkyq5wBYJ2jaH
+	ZIU4Q9sUylSmi90tkBAp4kmUzdaTZj2XjHM1cTkSAdsuGHc0=
+X-Received: by 2002:a05:600c:e546:b0:4bd:8494:a60a with SMTP id 5b1f17b1804b1-4bdcf8b1a80mr293684185e9.23.1798630619558;
+        Wed, 30 Dec 2026 03:36:59 -0800 (PST)
 Return-Path: <alex.kanavin@gmail.com>
 Received: from Zen2.lab.linutronix.de. (drugstore.linutronix.de. [80.153.143.164])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm50183215f8f.15.2026.12.30.03.36.59
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm50183215f8f.15.2026.12.30.03.36.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:37:00 -0800 (PST)
+        Wed, 30 Dec 2026 03:36:59 -0800 (PST)
 From: Alexander Kanavin <alex.kanavin@gmail.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Alexander Kanavin <alex@linutronix.de>
-Subject: [PATCH 2/4] devtool/upgrade: show commits in check-upgrade-status for commit-tracking recipes
-Date: Wed, 30 Dec 2026 12:36:53 +0100
-Message-ID: <20261230113655.729625-2-alex.kanavin@gmail.com>
+Subject: [PATCH 1/4] oe/recipeutils: report the current revision of commit-tracking recipes
+Date: Wed, 30 Dec 2026 12:36:52 +0100
+Message-ID: <20261230113655.729625-1-alex.kanavin@gmail.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261230113655.729625-1-alex.kanavin@gmail.com>
-References: <20261230113655.729625-1-alex.kanavin@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 11:37:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253847
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 11:37:16 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253846
 Content-Type: text/plain; charset="utf-8"
 
 From: Alexander Kanavin <alex@linutronix.de>
 
-Recipes with UPSTREAM_CHECK_COMMITS stay at the same version whatever
-commit they are at, so the current and new version columns told nothing
-useful ("git" and "new commits"). Show abbreviated commit ids there
-instead, using the new 'cur_revision' status field. This makes the
-trailing column with the full latest revision redundant, so drop it.
-
-The output is meant to be read by humans and can change as needed.
-Programs should use oe.recipeutils.get_recipe_upgrade_status(), or
-devtool can gain a switch to write the status out as json.
+For recipes with UPSTREAM_CHECK_COMMITS the version never changes, so the
+upgrade version checks cannot tell whether the recipe was moved to a newer commit
+since it was last looked at. Expose the revision the recipe is currently
+at as 'cur_revision' ("N/A" for recipes that do not track commits), next
+to the existing 'revision' (the latest upstream one). Auto Upgrade Helper
+needs this to track how long a recipe has been behind upstream.
 
 AI-Generated: Claude Sonnet 5.5
 Signed-off-by: Alexander Kanavin <alex@linutronix.de>
 ---
- scripts/lib/devtool/upgrade.py | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ meta/lib/oe/recipeutils.py | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/scripts/lib/devtool/upgrade.py b/scripts/lib/devtool/upgrade.py
-index 73c55e3dfff..d387f3071b5 100644
---- a/scripts/lib/devtool/upgrade.py
-+++ b/scripts/lib/devtool/upgrade.py
-@@ -943,11 +943,18 @@ def latest_version(args, config, basepath, workspace):
+diff --git a/meta/lib/oe/recipeutils.py b/meta/lib/oe/recipeutils.py
+index d5a2c204c2a..358fb6e736e 100644
+--- a/meta/lib/oe/recipeutils.py
++++ b/meta/lib/oe/recipeutils.py
+@@ -997,7 +997,10 @@ def get_recipe_upstream_version(rd, stable_upgrade=False):
+             FetchError when don't have network access or upstream site don't response.
+             NoMethodError when uri latest_versionstring method isn't implemented.
  
- def check_upgrade_status(args, config, basepath, workspace):
-     def _print_status(recipe):
--        print("{:25} {:15} {:15} {} {} {}".format(   recipe['pn'],
--                                                               recipe['cur_ver'],
--                                                               recipe['status'] if recipe['status'] != 'UPDATE' else (recipe['next_ver'] if not recipe['next_ver'].endswith("new-commits-available") else "new commits"),
-+        cur_ver = recipe['cur_ver']
-+        next_ver = recipe['status'] if recipe['status'] != 'UPDATE' else (recipe['next_ver'] if not recipe['next_ver'].endswith("new-commits-available") else "new commits")
-+        # Recipes that track commits stay at the same version whatever commit
-+        # they are at, so show the commits instead (cur_revision is only set for them).
-+        if recipe['cur_revision'] != 'N/A':
-+            cur_ver = "commit: " + recipe['cur_revision'][:10]
-+            if next_ver == "new commits" and recipe['revision'] != 'N/A':
-+                next_ver = "commit: " + recipe['revision'][:10]
-+        print("{:25} {:18} {:18} {} {}".format(   recipe['pn'],
-+                                                               cur_ver,
-+                                                               next_ver,
-                                                                recipe['maintainer'],
--                                                               recipe['revision'] if recipe['revision'] != 'N/A' else "",
-                                                                "cannot be updated due to: %s" %(recipe['no_upgrade_reason']) if recipe['no_upgrade_reason'] else ""))
-     if not args.recipe:
-         logger.info("Checking the upstream status for all recipes may take a few minutes")
+-        Returns a dictonary with version, repository revision, current_version, type and datetime.
++        Returns a dictonary with version, repository revision, current_version,
++        current_revision, type and datetime. current_revision is only set for
++        recipes with UPSTREAM_CHECK_COMMITS, where the version alone does not
++        identify what the recipe is currently at.
+         Type can be A for Automatic, M for Manual and U for Unknown.
+     """
+     from bb.fetch import decodeurl
+@@ -1009,6 +1012,7 @@ def get_recipe_upstream_version(rd, stable_upgrade=False):
+     ru['type'] = 'U'
+     ru['datetime'] = ''
+     ru['revision'] = ''
++    ru['current_revision'] = ''
+ 
+     # XXX: If don't have SRC_URI means that don't have upstream sources so
+     # returns the current recipe version, so that upstream version check
+@@ -1056,6 +1060,7 @@ def get_recipe_upstream_version(rd, stable_upgrade=False):
+                 revision = None
+             else:
+                 bb.fetch.get_srcrev(rd)
++                ru['current_revision'] = ud.revision
+                 upversion = None
+                 revision = None
+                 try:
+@@ -1108,10 +1113,11 @@ def _get_recipe_upgrade_status(data, stable_upgrade):
+ 
+     next_ver = uv['version'] if uv['version'] else "N/A"
+     revision = uv['revision'] if uv['revision'] else "N/A"
++    cur_revision = uv['current_revision'] if uv['current_revision'] else "N/A"
+     maintainer = data.getVar('RECIPE_MAINTAINER')
+     no_upgrade_reason = data.getVar('RECIPE_NO_UPDATE_REASON')
+ 
+-    return {'pn':pn, 'status':status, 'cur_ver':cur_ver, 'next_ver':next_ver, 'maintainer':maintainer, 'revision':revision, 'no_upgrade_reason':no_upgrade_reason}
++    return {'pn':pn, 'status':status, 'cur_ver':cur_ver, 'next_ver':next_ver, 'maintainer':maintainer, 'revision':revision, 'cur_revision':cur_revision, 'no_upgrade_reason':no_upgrade_reason}
+ 
+ def get_recipe_upgrade_status(recipes=None, stable_upgrade=False):
+     pkgs_list = []
 -- 
 2.47.3
 
