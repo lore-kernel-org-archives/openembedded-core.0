@@ -1,110 +1,127 @@
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.994.1798571023069136981
+Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10143.1798607927802877886
  for <openembedded-core@lists.openembedded.org>;
- Tue, 29 Dec 2026 11:03:43 -0800
+ Tue, 29 Dec 2026 21:18:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=Nymd0ymK;
- spf=pass (domain: konsulko.com, ip: 209.85.210.181, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-89d6bd67045so3502507b3a.0
-        for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 11:03:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798571022; x=1799175822; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W+kjsnk9iHwPwjbigxHasG/cfoxjo0anVuPA4zYciC0=;
-        b=Nymd0ymK2g+hgaxclx4YYOjgfG434h94AI4WYelz5aNIbRPkFiw4g2zXwIwDwE1diu
-         Gvxq/W4mXafOT/R6GG+se5dJwZlB/gspydAuu2TXheEyCH2IgsjzchluFLSpkByfCv3Y
-         QaaAUc91gJAVbJzPAcS6B4aGJxOf95+IgYPJg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571022; x=1799175822;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=W+kjsnk9iHwPwjbigxHasG/cfoxjo0anVuPA4zYciC0=;
-        b=vVFi+T5ANqpXhRAGLaHhFpeVRJLqUdmG+4FmSqvaEbw0V3yrqSl3BoiT9CHCMrhwzR
-         JDzJJapaW4S5xJIvkW9SLADnPKGDCC7f1JdJ5Z5jTaXwa0sU1/I7tM9xLUlDykyQZQhc
-         tYIlQZJs2vtJfFc69mjdw/G2qDtHO9YhRq2BOBvohUE9IBUH80/ENnEaeSIxKtj35Bh/
-         A82nhtQDU/JA5E0DT7i9KHYGO/yJkxRrzeIFUkLlXM+6sH5uc0rIloV3HcRe3qZ6higJ
-         O4chZzbjFfS/A70pUbfdHCcMk3ok8Ns8SAZgFd2aqLaWO+Ga9N2HYc2SJYeVzRS/GPNF
-         fCAg==
-X-Gm-Message-State: AB4q+uGl8n06G7R+mjzcYNoKIzqDi+2MpfLpws41QjYNyBkIN3Oijc5w
-	5S0B2oSTJdCZI9Ui3cdQ43psvvyV558642KQCA0VNvFsOW0FA5OtyqIqcSovK/jokNjIZrLInVQ
-	z+tCL
-X-Gm-Gg: AZFdTZfsl3q4qFzaS+bXp8AE4KcJFojX9ncJTwqXZnHuxFNXgibsBGNm0E0MXwArOSH
-	YILVe0kfHyV5Du2o5lLYRGWnQwKZChOA5fkeWDIIAQi7dzXDb3Xnh4Jl/6CovKv3muXGt4rUBhX
-	qBh9G/hf4XIZOZ4gj9+ud8+xEHgKNO61hRalGGAmberKAWO6SHpaqKC0vOmCe/5+bofBwLFwViv
-	4ez8kYkbpffBlwEm76HmhKqOjZl1KmSX1hqIXQGXh+0BQvmUD2zPsEejmfV5LdOSHXavA+I51YW
-	tbE4OBOacF3vpXAW8BttgcS3pDgd0Njt0KZtiKeVI/GaIZ9gEdVxXSBi/6E8Ooxc1sY6NGXFsIK
-	/43/NuDdzBMA1U4ruLNaZLKAknKjkbl38Ii0/VELxxn9NoDw9879DZe97JElY9MQYf4qi+G7RXQ
-	8/2o6WDFb4BJ6ULX+gvp6FEZrB3foFQBaLs/MJN4BcuHcw/ECxus+/tH02eRS6cfNlEs0QmVl3x
-	qD3QVyWLFmaAVMR8SYNKRQ+Hn3nqH08t+Igs0OrwYav8FfUXUZdSRn7DyNsiodRh9fyEGUT8vJ0
-	S9S9V108Ha1fmD/gED2Fs9tl+6/bMrCN5PFLqikv7f9QHoSt1qteGYu48SlXggQCFWI2D1PcNEZ
-	z/lXEJGFkFy/pAQJtryClyPGEF0GaRW6Yg0J0eA==
-X-Received: by 2002:a05:6a00:aa8d:b0:8e1:29fe:15f5 with SMTP id d2e1a72fcca58-8f26fc01da5mr14895711b3a.13.1798571022319;
-        Tue, 29 Dec 2026 11:03:42 -0800 (PST)
-Return-Path: <tim.orling@konsulko.com>
-Received: from localhost ([2606:c800:6024:2000:48d0:fe14:ce8d:b53c])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f245d9c3a2sm22976310b3a.0.2026.12.29.11.03.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:03:41 -0800 (PST)
-From: Tim Orling <tim.orling@konsulko.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH] python3-maturin: upgrade 1.17.1 -> 1.17.3
-Date: Tue, 29 Dec 2026 11:03:34 -0800
-Message-ID: <20261229190334.3855816-1-tim.orling@konsulko.com>
-X-Mailer: git-send-email 2.47.3
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=cr+4Dvaa;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=p98uO3Jd;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a2c562f6c6-81cc2101-d095-4022-96f9-7599b37baf19-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1798607927;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=omRjZhXouqhPcuSV8T2E8hrOZE0YtFxeJEciClZf8RQ=;
+	b=cr+4DvaaNuzjS1qCVDH9I/UEk8rVDbPMsE7S+kNNjo7T/niCBJ29csuuHgMBg9kK
+	yhRJdkPK5PpL6qOuluLcxkJaKfqeRFY/8lMHwIuPMf6xNhipv2K4xTWKKA5WZ9wdhxG
+	oEZ58GqBZBFLg0xWNOg0t4INcW8x6t3MTbJZXaT4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798607927;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=omRjZhXouqhPcuSV8T2E8hrOZE0YtFxeJEciClZf8RQ=;
+	b=p98uO3JdJvYVeMCZqvIHhwidaPnlBArCfdpkyog5tQ3BJ37s7KsUwg6NBdqj+3nv
+	I+uYOdOuGVdZkfYRxcWmnHgkp3dM3mNmzLmayoc67s4YgRzQKKMA9WwJg6IaSknQA+N
+	ssaUmajVBol5j+r/NR3JoERGPL104VAnKlXHvRgM=
+Content-Type: multipart/mixed; boundary="===============8568954426476379600=="
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: auh@yoctoproject.org
+To: Ross Burton <ross.burton@arm.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] pkgconf: upgrading to 3.0.12 FAILED
+Message-ID: <010101a2c562f6c6-81cc2101-d095-4022-96f9-7599b37baf19-000000@us-west-2.amazonses.com>
+Date: Wed, 30 Dec 2026 05:18:46 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2026.12.30-54.240.27.31
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Tue, 29 Dec 2026 19:03:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253804
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 05:18:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253805
 
-1.17.3
-* Fix cross builds with PYO3_CROSS_LIB_DIR
+--===============8568954426476379600==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-1.17.2
-* Stop recommending orjson
-* Suggest migrating to uv publish
-* Fix manylinux default for PPC64LE with Zig
-* Fix Python initializer exports for dotted module names with Zig on
-  Windows GNU
-* Scope the Windows GNU Zig .def linker argument to the extension
+Hello,
 
-Cargo.lock only changes the maturin version, so crates.inc is unchanged.
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *pkgconf* to *3.0.12* has Failed (devtool error).
 
-Changelog:
-https://github.com/PyO3/maturin/blob/v1.17.3/Changelog.md
+Detailed error information:
 
-Tested with core-image-ptest-python3-cryptography, -hypothesis, -rpds-py
-and oe-selftest:
-recipetool.RecipetoolCreateTests.test_recipetool_create_python3_pep517_maturin
-and devtool.DevtoolUpgradeTests.test_devtool_upgrade_recipe_upgrade_extra_tasks.
+The following devtool command failed:  upgrade pkgconf -V 3.0.12
+NOTE: Reconnecting to bitbake server...
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the x86_64 sysroot...done.
+NOTE: Resolving any missing task queue dependencies
 
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Tim Orling <tim.orling@konsulko.com>
----
- .../{python3-maturin_1.17.1.bb => python3-maturin_1.17.3.bb}    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/python/{python3-maturin_1.17.1.bb => python3-maturin_1.17.3.bb} (91%)
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-d84f700f340b10da635f06bc29265bccdbb0dec0"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:d84f700f340b10da635f06bc29265bccdbb0dec0"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
 
-diff --git a/meta/recipes-devtools/python/python3-maturin_1.17.1.bb b/meta/recipes-devtools/python/python3-maturin_1.17.3.bb
-similarity index 91%
-rename from meta/recipes-devtools/python/python3-maturin_1.17.1.bb
-rename to meta/recipes-devtools/python/python3-maturin_1.17.3.bb
-index a950f5bee4..4a4a19d690 100644
---- a/meta/recipes-devtools/python/python3-maturin_1.17.1.bb
-+++ b/meta/recipes-devtools/python/python3-maturin_1.17.3.bb
-@@ -4,7 +4,7 @@ LICENSE = "Apache-2.0 OR MIT"
- LIC_FILES_CHKSUM = "file://license-apache;md5=1836efb2eb779966696f473ee8540542 \
-                     file://license-mit;md5=85fd3b67069cff784d98ebfc7d5c0797"
- 
--SRC_URI[sha256sum] = "329324a2607b5d17a45c10642e8df224e0ba1821f55d3aa4f5cc4cd596a64c51"
-+SRC_URI[sha256sum] = "0c3eb43b2bdabbb9b2038730b7c0a6ceb1f476c396a9321aa96efa5e41067669"
- 
- CFLAGS += "-ffile-prefix-map=${CARGO_HOME}=${TARGET_DBGSRC_DIR}/cargo_home"
- 
--- 
-2.47.3
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 22 Local 22 Mirrors 0 Missed 0 Current 8 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 0 seconds
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 965 .bb files complete (0 cached, 965 parsed). 2019 targets, 42 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
 
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-d84f700f340b10da635f06bc29265bccdbb0dec0"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:d84f700f340b10da635f06bc29265bccdbb0dec0"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 0 seconds
+Adding changed files:   0% |                                   | ETA:  --:--:--
+INFO: Creating workspace layer in /srv/pokybuild/yocto-worker/auh/build/build/workspace
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Fetching https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.12.tar.xz...
+ERROR: Execution of 'git add -f -A "t/basic/utf8-pkg-config-path.test" "t/lexer/argv-adjacent-quotes.test" "t/lexer/argv-continuation.test" "t/lexer/argv-empty-quotes.test" "t/lexer/argv-escaped-space.test" "t/lexer/argv-many-empty-arguments.test" "t/lexer/argv-quoted-continuation.test" "t/lexer/argv-quoted-glob.test" "t/lexer/argv-single-quoted-space.test" "t/lexer/argv-trailing-backslash.test" "t/lexer/argv-unterminated-double-quote.test" "t/lexer/argv-whitespace.test" "t/lexer/define-prefix-spaces.test" "t/lexer/fragment-adjacent-expansions.test" "t/lexer/fragment-doubled-dollars.test" "t/lexer/fragment-escaped-dollars.test" "t/lexer/fragment-escaped-spaces.test" "t/lexer/fragment-greedy-and-list.test" "t/lexer/fragment-long-single-quoted-dollars.test" "t/lexer/fragment-nested-path.test" "t/lexer/fragment-nested-quotes.test" "t/lexer/fragment-quoted-expansion.test" "t/lexer/fragment-single-quotes.test" "t/lexer/fragment-trailing-backslash.test" "t/lexer/fragment-unterminated-doubl
+ e-quote.test" "t/lexer/fragment-unterminated-single-quote.test" "t/lexer/pcfiledir-flags.test" "t/parser/fragment-linker-options.test" "t/parser/fragment-rpath.test" "t/parser/quoted-pcfiledir.test" "tests/api/test-getopt.c" "tests/api/test-iter.c" "tests/lexer/argv-continuation.pc" "tests/lexer/argv.pc" "tests/lexer/fragment-adjacent-expansions.pc" "tests/lexer/fragment-doubled-dollars.pc" "tests/lexer/fragment-escaped-dollars.pc" "tests/lexer/fragment-escaped-spaces.pc" "tests/lexer/fragment-greedy-and-list.pc" "tests/lexer/fragment-long-single-quoted-dollars.pc" "tests/lexer/fragment-nested-path.pc" "tests/lexer/fragment-nested-quotes.pc" "tests/lexer/fragment-quoted-expansion.pc" "tests/lexer/fragment-trailing-backslash.pc" "tests/lexer/fragment-unterminated-double-quote.pc" "tests/lexer/fragment-unterminated-single-quote.pc" "tests/lib1/fragment-linker-options.pc" "tests/lib1/fragment-rpath.pc" "tests/lib1/fragment-single-quotes.pc" "tests/lib1/pcfiledir-flags.pc" "tests/lib1/q
+ uoted-pcfiledir.pc" ""tests/lib1/t\303\253\360\237\230\213st/lib/pkgconfig/utf8.pc"" "Makefile.am" "Makefile.in" "NEWS" "cli/spdxtool/core.c" "cli/spdxtool/serialize.c" "cli/spdxtool/serialize.h" "cli/spdxtool/software.c" "configure" "configure.ac" "libpkgconf/argvsplit.c" "libpkgconf/fragment.c" "libpkgconf/libpkgconf.h" "libpkgconf/tuple.c" "ltmain.sh" "m4/libtool.m4" "m4/ltoptions.m4" "m4/ltsugar.m4" "m4/ltversion.m4" "m4/lt~obsolete.m4" "man/pc.5" "meson.build" "pkg.m4" "pkgconf.manifest.in" "tests/api/test-util.c" "tests/lib1/fragment-quoting-5.pc" "tests/lib1/fragment-quoting.pc" "tests/test-runner.c"' failed with exit code 128:
+fatal: pathspec 'tests/lib1/t303253360237230213st/lib/pkgconfig/utf8.pc' did not match any files
+
+
+
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
+
+Regards,
+The Upgrade Helper
+--===============8568954426476379600==--
