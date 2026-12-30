@@ -1,122 +1,208 @@
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.24873.1798670676567769310
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.25668.1798673927271670004
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 14:44:36 -0800
+ Wed, 30 Dec 2026 15:38:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=av7zRLiF;
- spf=pass (domain: gmail.com, ip: 209.85.214.175, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f7a4fad4a4so42388305ad.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 14:44:36 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=ku3zIpbb;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.43, mailfrom: filipe.pires@konsulko.com)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f16819c856so2612039f8f.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 15:38:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798670676; x=1799275476; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1798673926; x=1799278726; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wPgHQ0U+M/9qRKSKmXYk0VcVTRyPOrkIci2J9NVdD3o=;
-        b=av7zRLiFwYuWocrZOaDPHglDurMJ5mNA9T1Djx0ItH5KZoPhcHw4+pDF5S6iP5JqC1
-         AXpPOPdhqbnzRp9gFf2yWUKyZJ3DqNaI7R/sZ4OKch4yvpF+SR0xDRoJXiDYZIugWk8Y
-         e9YAqOtPA1cMd+zAeRyeu0g2LN5Q2TbYOKHOf1O7xWrFJfpZ3w/tksXDxVHrq9Yli1RI
-         SFc9nWJ4WnECNxooqQX1nr7JwdUEnljrYlCL1uC0KBswECBMZ77PWgV7wMoQVhdNsQrG
-         mCB/9oAzjWMXCLJSMqEGxJdsgiWt+xXhd6YvU9o37+LfOvpBFHFZbmgDtxmyVOHjxeYN
-         3VyQ==
+        bh=oJxjcyoJH1y2AzSuvQeNBCWskOPSPsrr5/UR53hCpoo=;
+        b=ku3zIpbb1h1x5/MH/i6vu3lts6ovP1QKzlAV9636lo6U0m7VcBoMPe3b+HIZwg3xAf
+         pPMKYkfuGJqLqDcCpjysK0xNhCMffdZtuKIgyGg2shkbkq2SJOeduiudysdIVSbT+hOX
+         4tO9sJ6Mf3QoPO7EkrPd2mLuIx63FVR2fYQuE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798670676; x=1799275476;
+        d=1e100.net; s=20260707; t=1798673926; x=1799278726;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wPgHQ0U+M/9qRKSKmXYk0VcVTRyPOrkIci2J9NVdD3o=;
-        b=hDJ5zXhIKj21o2F0RZnDNw//N96HrIgS/i5tzIgE25+sPvNMno95Hr+R/RmUlHcUZq
-         DGAw/N4kDbYNQDf+uV3LrhCfZJH4onY//+jHcugkd2D9CWxrcKHEmj404N6aoegoA97d
-         /m0hgFChL4mW3TzUaWscA+7grFBdhvG3+wPXFXAxYjDC2QoA/s+jbQn2iTjDTxIhDQfh
-         2Fvuj849sKDF53ONy4pIF2oKE4ARduFKBV+yr/agpF1EKtvr+6sc3A59JrDfCXXir7do
-         xz2itgdxdvG7zvmzUBY4DQO7wwSU2OS0d74/uK96MGaTPKCKiR7NG+JcWQj6LRRkdxp8
-         VXtw==
-X-Gm-Message-State: AB4q+uGcwsi+GKWwRK2S5eBXiks8JsWUYgZTu0b8QkuynRFspGMh96Jz
-	83NfHjauhd6xnMKlg8v7dc/VOBrTTZetz9OmJucK4ULlrwbxHbFYU5npr1KHbsCo
-X-Gm-Gg: AZFdTZefG6wexWLzgFCFm/cdU3DyMGRKsWounL8gF8aDiKkO+LakRQy+S+MKnuMcu7l
-	Lw9JgMGfjefKQh+bnFHDE91VPlQwGDbRqATu6jcp02QfIxYlX+bCatMHXiFT4+f0wTpikuaBDGr
-	pB1jpT+YvStGSSPWVARjEcchLJRlTdmqxqEFlbpQzOHmNwRN3W2F+FPvElli0yXUZ3hemKgo/yb
-	F9jfUL19umbmKs+WCQqKt1xoYzMm/SYEXwzUROCEao1EFe3TA0CKR9zdZ585jrEXaCs1E5XG18Y
-	Jh2JifPZK1VcgoucozLnCAo2jHvMLuHe1oRcqYmEZFSocnp1W7iGn1qw0ZF6q9gr+1yySxlxDa6
-	eAiYzFuVf1Hag9pLE6XEB3HLq5QTBN+L/GuFC1xFv58YukzOnKyFiiruJvGSV7q8zIiXofAPnNH
-	uEJ4wSusZZNmoV+0q8l/Mj6p59k+3zAPn+tf6Xuxu4Vjh8SkwjgJFxXSPxm9q/7bhJcqqAsEP4E
-	veFCm+drWYkVsgRi/nXOez4SXWrQoBKOaFoN5gqSIXxih/s/M7lfRheJI2GiZ3eLOOr++QZzJ6v
-	MAJ4E8V726WDg0yXHMb53nWQO3b6k6hUbBJI3JqctSPoSYa9xCnIX/AnPAvydESyB+bluqrrW/i
-	ExSt1k5iC1i5mfvXOqhVhW0RoUnJh14Vsrlmj3UIzHfA+
-X-Received: by 2002:a17:903:41c1:b0:2e6:f3ed:a551 with SMTP id d9443c01a7336-2f77213cc78mr149984585ad.8.1798670675896;
-        Wed, 30 Dec 2026 14:44:35 -0800 (PST)
-Return-Path: <ankur.tyagi85@gmail.com>
-Received: from NVAPF55DW0D-IPD.. ([147.161.217.9])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f720de1eb5sm226906735ad.40.2026.12.30.14.44.32
+        bh=oJxjcyoJH1y2AzSuvQeNBCWskOPSPsrr5/UR53hCpoo=;
+        b=PX83sxVqkdkD2Gq9+TUojCIX3mZKZh4VL7AK9cBQ79re65QO+MZpvR2GvTx+UZy/ta
+         WMmP6MGHyA4ivnNZx6z/t+HX9GqltbuEuNQxI9UxdnBvQgbEOOPRd4CUMSrP9FmNf2ZP
+         piu9JJHzXNeVZA/uuwclMLc+kc9/paAc2XDKuEMvT1aBvntgvApvq1++hlNozNmqAHyh
+         Obj6FMPjBb+oVo61IHSvZJtSjkSgl28AqhhR5tEfxP/dwFOVCfwYpsU2EisHiRwME/aC
+         KBpMFQyh9eM/WlmGUcQXAI/PbYrIjEITbsJpbEMAgMdtw+FHMODAnvSVy7VS/UzUMPA9
+         cWhw==
+X-Gm-Message-State: AB4q+uE10M3N/6lUH1G0SIbzMhet9KS4qWkWQMRoGSONb8AB2/GIDJL4
+	4jxW3htDPMI9jXqDAZFCH+G4dK+CbwMWLAFMkl37L/VAewwkn6pT1O6cCu6IPwMq3t2HbKc3cxz
+	9+AXdnV0=
+X-Gm-Gg: AZFdTZd6ZqfFLypuekatAbEK7xJnkJDOW2GPL5Ug24WQUuFJQn+k9V11zpgk1O1kyTN
+	a9Wg5Q9UGoJrm/7sgmjtM+s0UBU7OyR8WlDsjo9vr5jrWiFc+cBsghxj4KwTDb2JKzD4ukl1nPL
+	M0SUu2EVBmtse6Mym8yI8N1ttKC53D9uihh1xAnitFD8FrLIahHG+W/qQihEcuolB8MTNBNDrLv
+	b5v7jqALAPIxhYSDAsW+95IeTsRx2NPIeG5TPSsn6xDHO8tOTEA64p/MU6tTKPqkM5WAC+Tq56b
+	sFn6JiUqSX2eO9x3zioJRs1o5x7xHAAvUaokr4qUTR95oH5e03V7UCJouHEZ2A2rkGYKPZxV5j1
+	ysNTJED4B3wuvADfMMpTc/ek5Vt4tg6NogvDKcz2yTBRV8mOH9jP3hJJ4cdnTiP1Mvuz39uiuag
+	lomnD9yqYyPICJIKs7Rt1CRKwqWUmpTp2/YIvgoBTQIdrxAbVRA624HplOKIpRM8JZuQetoDuMn
+	GcncK4jEnIQRiF8Q6F8PzP9Y0HI7Ng/2w4LNF8fXRAZW5Ts239wlswosPPu8MhNflDBwkDuTSVx
+	KvORAxtdvH/pWJJ0gjHYG9VWYGNYWTit26zRNk7gVfL+IlzXo5/j2pFMZaz8kR0CwHywg4vhdGH
+	hTymT2SG73E+NbEsBHYz9qA==
+X-Received: by 2002:a5d:64c8:0:b0:4f1:6d65:c39d with SMTP id ffacd0b85a97d-4f16d65c53cmr16358072f8f.15.1798673925590;
+        Wed, 30 Dec 2026 15:38:45 -0800 (PST)
+Return-Path: <filipe.pires@konsulko.com>
+Received: from thinkpad.lan ([2001:818:c3da:6c00:a4e3:eb54:80ab:d9ad])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1718a4862sm12801911f8f.46.2026.12.30.15.38.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:44:35 -0800 (PST)
-From: ankur.tyagi85@gmail.com
+        Wed, 30 Dec 2026 15:38:45 -0800 (PST)
+From: Filipe Pires <filipe.pires@konsulko.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [OE-core][PATCH v3] mtools: upgrade 4.0.50 -> 4.0.51
-Date: Thu, 31 Dec 2026 11:44:15 +1300
-Message-ID: <20261230224415.1557914-1-ankur.tyagi85@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Filipe Pires <filipe.pires@konsulko.com>
+Subject: [PATCH] cmake.bbclass: also search the native sysroot for CMake modules
+Date: Wed, 30 Dec 2026 23:38:43 +0000
+Message-ID: <20261230233843.2861273-1-filipe.pires@konsulko.com>
+X-Mailer: git-send-email 2.49.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 22:44:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253867
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 23:38:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253868
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+The generated toolchain file only adds ${STAGING_DATADIR}/cmake/Modules
+to CMAKE_MODULE_PATH, which for a target recipe is the target sysroot.
+CMake modules are build time helpers run by cmake-native, so a recipe
+that installs them is usually a -native one, and a target recipe that
+depends on it cannot include() them. Users have to add
+-DCMAKE_MODULE_PATH=${STAGING_DATADIR_NATIVE}/cmake/Modules to every
+recipe as a workaround.
 
-Refresh disable-hardcoded-configs.patch for v4.0.51
+Append the native sysroot path after the target one, so modules from
+the target sysroot still take precedence. For native recipes both paths
+are the same.
 
-Improvements since the 4.0.50 release are:
-- Minor manpage fixes (contributed by manpage-l10n project)
-- Fixes for dealing with edge cases and bad input
+The native path added by commit 79dc6a23 only goes to
+toolchain-native.cmake, which is used just by the clang and llvm host
+tool builds, so it does not cover this.
 
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Add a native recipe installing a module and a target recipe including
+it, and an oe-selftest that configures the latter.
+
+[YOCTO #12760]
+
+Signed-off-by: Filipe Pires <filipe.pires@konsulko.com>
 ---
- .../mtools/mtools/disable-hardcoded-configs.patch          | 7 ++++++-
- .../mtools/{mtools_4.0.50.bb => mtools_4.0.51.bb}          | 2 +-
- 2 files changed, 7 insertions(+), 2 deletions(-)
- rename meta/recipes-devtools/mtools/{mtools_4.0.50.bb => mtools_4.0.51.bb} (93%)
+ .../cmake-module/cmake-module-test-native.bb  | 19 +++++++++++++++++++
+ .../cmake-module/cmake-module-test.bb         | 19 +++++++++++++++++++
+ .../cmake-module/files/CMakeLists.txt         | 10 ++++++++++
+ .../files/OETestNativeModule.cmake            |  1 +
+ meta/classes-recipe/cmake.bbclass             |  3 ++-
+ meta/lib/oeqa/selftest/cases/c_cpp.py         |  8 ++++++++
+ 6 files changed, 59 insertions(+), 1 deletion(-)
+ create mode 100644 meta-selftest/recipes-test/cmake-module/cmake-module-test-native.bb
+ create mode 100644 meta-selftest/recipes-test/cmake-module/cmake-module-test.bb
+ create mode 100644 meta-selftest/recipes-test/cmake-module/files/CMakeLists.txt
+ create mode 100644 meta-selftest/recipes-test/cmake-module/files/OETestNativeModule.cmake
 
-diff --git a/meta/recipes-devtools/mtools/mtools/disable-hardcoded-configs.patch b/meta/recipes-devtools/mtools/mtools/disable-hardcoded-configs.patch
-index 2220295f84..a0b117b8c8 100644
---- a/meta/recipes-devtools/mtools/mtools/disable-hardcoded-configs.patch
-+++ b/meta/recipes-devtools/mtools/mtools/disable-hardcoded-configs.patch
-@@ -5,7 +5,12 @@ Subject: [PATCH] Disabled reading host configs.
- 
- Upstream-Status: Inappropriate [native]
- 
-+Refreshed for 4.0.51.
+diff --git a/meta-selftest/recipes-test/cmake-module/cmake-module-test-native.bb b/meta-selftest/recipes-test/cmake-module/cmake-module-test-native.bb
+new file mode 100644
+index 0000000000..4cd79e2c51
+--- /dev/null
++++ b/meta-selftest/recipes-test/cmake-module/cmake-module-test-native.bb
+@@ -0,0 +1,19 @@
++#
++# Copyright OpenEmbedded Contributors
++#
++# SPDX-License-Identifier: MIT
++#
 +
-+AI-Generated: Uses GitHub Copilot
++SUMMARY = "Native recipe providing a CMake module for cmake-module-test"
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 +
- Signed-off-by: Ed Bartosh <ed.bartosh@linux.intel.com>
-+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
- ---
-  config.c | 8 --------
-  1 file changed, 8 deletions(-)
-@@ -18,7 +23,7 @@ index 2433457..3972150 100644
-  	memcpy(devices, const_devices,
-  	       nr_const_devices*sizeof(struct device));
-  
---    (void) ((parse(CONF_FILE,1) |
-+-    (void) (((strcmp(CONF_FILE, SYS_CONF_FILE) && parse(CONF_FILE,1)) |
- -	     parse(LOCAL_CONF_FILE,1) |
- -	     parse(SYS_CONF_FILE,1)) ||
- -	    (parse(OLD_CONF_FILE,1) |
-diff --git a/meta/recipes-devtools/mtools/mtools_4.0.50.bb b/meta/recipes-devtools/mtools/mtools_4.0.51.bb
-similarity index 93%
-rename from meta/recipes-devtools/mtools/mtools_4.0.50.bb
-rename to meta/recipes-devtools/mtools/mtools_4.0.51.bb
-index 8e322a0608..f6b009c4d1 100644
---- a/meta/recipes-devtools/mtools/mtools_4.0.50.bb
-+++ b/meta/recipes-devtools/mtools/mtools_4.0.51.bb
-@@ -24,7 +24,7 @@ RRECOMMENDS:${PN}:libc-glibc = "\
- 	glibc-gconv-ibm866 \
- 	glibc-gconv-ibm869 \
- 	"
--SRC_URI[sha256sum] = "f3a58e6cfc2634b03c240442548e3b00103692357afc28e1e7104744dd6478b5"
-+SRC_URI[sha256sum] = "5771e1d400ff754fccb6db31d2c69e6c246ef48c427f1338844747ec85eaa5b0"
++SRC_URI = "file://OETestNativeModule.cmake"
++
++S = "${UNPACKDIR}"
++
++inherit native
++
++do_install() {
++    install -Dm 0644 ${UNPACKDIR}/OETestNativeModule.cmake ${D}${datadir}/cmake/Modules/OETestNativeModule.cmake
++}
+diff --git a/meta-selftest/recipes-test/cmake-module/cmake-module-test.bb b/meta-selftest/recipes-test/cmake-module/cmake-module-test.bb
+new file mode 100644
+index 0000000000..671c02559f
+--- /dev/null
++++ b/meta-selftest/recipes-test/cmake-module/cmake-module-test.bb
+@@ -0,0 +1,19 @@
++#
++# Copyright OpenEmbedded Contributors
++#
++# SPDX-License-Identifier: MIT
++#
++
++SUMMARY = "Target cmake recipe using a CMake module from a native recipe"
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
++
++SRC_URI = "file://CMakeLists.txt"
++
++S = "${UNPACKDIR}"
++
++DEPENDS = "cmake-module-test-native"
++
++inherit cmake
++
++ALLOW_EMPTY:${PN} = True
+diff --git a/meta-selftest/recipes-test/cmake-module/files/CMakeLists.txt b/meta-selftest/recipes-test/cmake-module/files/CMakeLists.txt
+new file mode 100644
+index 0000000000..19238bcf94
+--- /dev/null
++++ b/meta-selftest/recipes-test/cmake-module/files/CMakeLists.txt
+@@ -0,0 +1,10 @@
++cmake_minimum_required(VERSION 3.22)
++
++project(cmake-module-test LANGUAGES NONE)
++
++# Provided by cmake-module-test-native in the native sysroot
++include(OETestNativeModule)
++
++if(NOT OE_TEST_NATIVE_MODULE_FOUND)
++  message(FATAL_ERROR "OETestNativeModule was not loaded")
++endif()
+diff --git a/meta-selftest/recipes-test/cmake-module/files/OETestNativeModule.cmake b/meta-selftest/recipes-test/cmake-module/files/OETestNativeModule.cmake
+new file mode 100644
+index 0000000000..52247a2f55
+--- /dev/null
++++ b/meta-selftest/recipes-test/cmake-module/files/OETestNativeModule.cmake
+@@ -0,0 +1 @@
++set(OE_TEST_NATIVE_MODULE_FOUND TRUE)
+diff --git a/meta/classes-recipe/cmake.bbclass b/meta/classes-recipe/cmake.bbclass
+index a1eec6b142..ea8b406f3e 100644
+--- a/meta/classes-recipe/cmake.bbclass
++++ b/meta/classes-recipe/cmake.bbclass
+@@ -171,8 +171,9 @@ set( CMAKE_INSTALL_RPATH ${OECMAKE_RPATH} )
+ # Use RPATHs relative to build directory for reproducibility
+ set( CMAKE_BUILD_RPATH_USE_ORIGIN ON )
  
- SRC_URI = "${GNU_MIRROR}/mtools/mtools-${PV}.tar.bz2 \
-            file://mtools-makeinfo.patch \
+-# Use our cmake modules
++# Use our cmake modules, then those installed by native dependencies
+ list(APPEND CMAKE_MODULE_PATH "${STAGING_DATADIR}/cmake/Modules/")
++list(APPEND CMAKE_MODULE_PATH "${STAGING_DATADIR_NATIVE}/cmake/Modules/")
+ 
+ # add for non /usr/lib libdir, e.g. /usr/lib64
+ set( CMAKE_LIBRARY_PATH ${libdir} ${base_libdir})
+diff --git a/meta/lib/oeqa/selftest/cases/c_cpp.py b/meta/lib/oeqa/selftest/cases/c_cpp.py
+index 9a70ce29f5..1a8f308fec 100644
+--- a/meta/lib/oeqa/selftest/cases/c_cpp.py
++++ b/meta/lib/oeqa/selftest/cases/c_cpp.py
+@@ -42,6 +42,14 @@ class CMakeTests(CCppTests):
+         """
+         self._qemu_usermode_failing("cmake-example")
+ 
++    def test_cmake_native_module(self):
++        """Test that a target recipe finds CMake modules from native dependencies
++
++        cmake-module-test includes a module installed by cmake-module-test-native.
++        """
++        self.add_command_to_tearDown("bitbake -c clean cmake-module-test cmake-module-test-native")
++        bitbake("cmake-module-test -c configure")
++
+ 
+ class MesonTests(CCppTests):
+     def test_meson_qemu(self):
+-- 
+2.49.0
+
