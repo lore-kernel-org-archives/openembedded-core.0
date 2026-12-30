@@ -1,61 +1,61 @@
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12297.1798621853979643676
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12296.1798621851690889862
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 01:10:54 -0800
+ Wed, 30 Dec 2026 01:10:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=zffwLGrp;
- spf=pass (domain: gmail.com, ip: 209.85.216.54, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so4578523a91.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 01:10:53 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=hZ9f60Zv;
+ spf=pass (domain: gmail.com, ip: 209.85.210.175, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b271e573adso3222542b3a.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 01:10:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798621853; x=1799226653; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798621851; x=1799226651; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lHGpqZiOleHvow71V6UxsBntIm08t6TW01wl4mJEmKQ=;
-        b=zffwLGrpizd+obJyYWK9762djOqJfn/FuHZu0ckAe6PCoMpGSr8QTeltaKAeiK+RVc
-         QlQ0Mn/FHI4i6/sZDUB1BoXvZXceRHlqZ84PRYjq/1bXxZAaAWKwV540Y8hXYin5twvI
-         0QyCuoMWVhi0uQMynGVpMaVsm1su/JTkd33SFvAY+i/pV7/lo4899nWm3ZjQYH3/vVig
-         g1lFCgO+N94bAjRAGZ8r/XgzmI6Su/m4lbfjGwWyBW9fgRawdmyn1my1T/77ibg4YLW8
-         pbuioH+dEvxOiaH5VZRL/Edu2kwBNcl7MP5f9HdPJ7nKOr2rQnHDX6vAFVezMRSB5Tw7
-         tXFA==
+        bh=SyIWgo/6Wisg0WCCnLBJVs4UY0bRZ+EQfD/6Rjk/2tg=;
+        b=hZ9f60Zv0GcCNlnqIo9WPn8J1c+r4rHEAh4A7vGknqdNVfVMgWuMoLBzb+0h0y1sdQ
+         ZDNkO334tZXm4yLHYzCGNtR99LvdzFcyzp3fZDYgsYSH55hZ77J7GwYhSDmitfjiEBw2
+         LOloWIykX2ifC/OcXrqaEynNRZ8FhmxfBUfHnXs69s/gqOvnXfev46LzECtRfbe/pyPu
+         AWo9fLGDORAF+Ob/SOIpaG0LmuX69r0CHSWyTq6lTBKdkIoLW2pGIfGowP4V2OXLxuyu
+         rJArTkMEKlgTeHLfFqjn+Ky4JWl9IyG7Q1PaVBO9gPF1GtDaJIV84AqInQFBUQgyLR2Q
+         3APA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798621853; x=1799226653;
+        d=1e100.net; s=20260707; t=1798621851; x=1799226651;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lHGpqZiOleHvow71V6UxsBntIm08t6TW01wl4mJEmKQ=;
-        b=MIyfBwuYrizHRqYPbZJUrbGM2B2aiQsJehnzskFMJ9IDykqkTzGi31Xzm9miT4BeJ1
-         XjK7pFBJDggM+iwbs+sQcxmpEOCJJvG9ZX1YXJxXwsZrQZpmZfbb5CquE738zTV1kllC
-         riBLwQZTfK9pqyaXt3JS+B/LyIKDLRq+l7FKENOO5XaVYqal/00D20Ri5sOK0zTF2CCF
-         Qa68sBBwkaK0yU/XYJDlRf8i55CTxoBMdOLd0ujimtnjCvGcpkGkn6mc8BGGzSm9D059
-         N2gv+RKMQntmE+lQ7RgGioophGYJqOGgKgpgn+YEHI2VUaKyg714Ts16mGmkmFRySm/J
-         2NOA==
-X-Gm-Message-State: AB4q+uFM9hBjkey2Sjyqt+CWoUdo50pdw3SgAIiqoKXI8v+Lm2mxwKbe
-	ZUltMdQNHet0xfjMQ5j3vZw4oh+lisID0OD0AbiEJlGn7mK8xOznZdpB0Xtlkw==
-X-Gm-Gg: AZFdTZczM9JhNUfRyUlVfbQlavlOaITXB5r25k8XPUdKxBteWysqhWnOJ0B0Gquuggc
-	cRgLJjWtlJKmqTUpcw0/+CpYE+GtAbf8qvoxYjFnFJV5RrI2+6JGNF52q86w3YF00YI51DbQEff
-	hQxgPyUJ16sg4N+ITlitEB4iiHy9PsMOA2d6RSSEqEeGZqsCTPGnDq3HsFGAJKF1WkAQ4hJy01q
-	VYTY/fB8qUsrQyKkApCLjYH5tdwxRgAoPLrX+eAMWMzIRq8lCTIyjik/d+0JRyl9uUhVB6XaGW4
-	yGyyGrzUyrioZOr3pbqwReFoswG9zaU6bE+InIc6Yu+Xj8j/6JkJxEwgPnGxR9d2s9+E2kk41wc
-	W2CWShvE+mXnpk2Jmtj/9SFqsURzEmRYK6qo5L5/VdpOjvnh/JovZiIC3ZqsBDuAGggIYm4ioZ2
-	crZckXj4K2JhVfNs7BqIf9/b+sxBgOAKoffSLpky1TTMqBIjPXRlaN1Zd1kXwXfu+4uJSsvRnir
-	ZFJgiShRyicG9eeDV9yL170e6jRMQaVmQurUQQ8xrQOZO72+WNgQ84X+3FhFcwEUr+hKrTjJ+ag
-	m3SQrlVgll8EXkGXj6zn5JGZVL42tcVToVdXe6aHBfG8PYgVbqfb76F/jEE1lhI1HK2RX/qPUNs
-	B6sS4UEGUpHPB+CVheDgl0zB4qmyT9FQiT7zHBTZ5s748
-X-Received: by 2002:a17:90b:3c49:b0:3bb:f5c6:24e1 with SMTP id 98e67ed59e1d1-3bbf5c6251fmr16959116a91.8.1798621853366;
-        Wed, 30 Dec 2026 01:10:53 -0800 (PST)
+        bh=SyIWgo/6Wisg0WCCnLBJVs4UY0bRZ+EQfD/6Rjk/2tg=;
+        b=2e84zxWUtVhOR0PthhLkLc0POHbB7akUoSoJ1wKIzvNlXm53yygN2TL7Eo3q6kxZru
+         q8o+akfro84yEMbJTrbzcAZqPHENdd3ekgFApL5hs1rrxAZ99UKuabui4MO6O/mhMB7Z
+         XTu1T0hR2fTUae03jZtQ4+vOrNYu+sYwcwhEaEywq0Hiejyw1FsoPmsPatomU1Wgx/id
+         bNYeo5POTBJcqoJxLDczI3MhxfSSedF68h4pht4STwy21hzdkkOoFEqNYIEzEQPbmk9Y
+         g/77sYMvZljxoHCTAbggEnWzhQRWLPyJYKIbCQoluAX9drxvT3CEcqEnojnc3kr+pfKj
+         xJhg==
+X-Gm-Message-State: AB4q+uG2xFHq0P5AC6AM2cpMA9wgw76upagx7kefBC2dW2rDBX2IIRYu
+	SMshFdTkzzhzhNYN3RGS0RYYeZnyqC9rwBYmtRsKDpvS38/JWkp5qcpZWuherty1
+X-Gm-Gg: AZFdTZe1KUTpAoKkq5vEetquGm4jpYEtuD3+7c8e2c8HFEAM2+T/HnssMsVb/8q2/Jz
+	tBQIye8Pl4veNGutEqvJezRvKjcxzbYimxNx/3nEOixjk90HcRFo4gFqtF6ZfHilZln66zUQldx
+	KaF55ZRE3X8P6fHnpHLE8RZlA8THEAmPQntP4snC2Iq36S9mLAlr3qMpEUkDGwaFduZf+fMmKn8
+	6mCgrTbr0kyGmU8KZStnekwAnoIx603WU/Tn0gZUrsMkJ3iF7KafOcuc1r53vul+nlcq9VI3zGO
+	9Ia5rihfju97oBwgt7fLOtHbNishZP+o9SxR873BxHX17c/gpc/2OEy28iLQ9kJv0+ss8LtsQUo
+	7iSzazeGe46INafEv8rFcHbmZFZUurS2+Ws8fjcaaiFoliflcFs5TYejWK6+dyxazVgug7oR0c1
+	uAUH+vvJDbt5U4ZcA2gSOKql8bt35v5l+V/Oq9WBt2yH3wN+shr4HHZCDc/sm/v7qr+QTxCiJ8l
+	EpN0CIQNgwG4+XjMXlC0ogBYkdBsEit5Ul/nbGPYr9A8dxv098c9Bu0nLKW6f+3qK9orAUzzUG+
+	YyW70JxEYYXjBpEO9nXppFf/+CuoaGKLk9W28wsQLewMfVWbS3O52ayHDwPb32wY4vPegixucU1
+	s3SMPoT+/9bIHnI7E/SsBYS6Qq46W9rnPeJBvVbjCLWiZ
+X-Received: by 2002:a17:90b:3c41:b0:3bb:7a8b:5374 with SMTP id 98e67ed59e1d1-3bbbb8dd673mr20106266a91.54.1798621850987;
+        Wed, 30 Dec 2026 01:10:50 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm29914113a91.4.2026.12.30.01.10.51
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm29914113a91.4.2026.12.30.01.10.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:10:53 -0800 (PST)
+        Wed, 30 Dec 2026 01:10:50 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-core@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [OE-core][PATCH 09/14] libjpeg-turbo: upgrade 3.2.1 -> 3.2.2
-Date: Wed, 30 Dec 2026 22:10:08 +1300
-Message-ID: <20261230091013.1040055-9-ankur.tyagi85@gmail.com>
+Subject: [OE-core][PATCH 08/14] enchant2: upgrade 2.8.21 -> 2.8.23
+Date: Wed, 30 Dec 2026 22:10:07 +1300
+Message-ID: <20261230091013.1040055-8-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230091013.1040055-1-ankur.tyagi85@gmail.com>
 References: <20261230091013.1040055-1-ankur.tyagi85@gmail.com>
@@ -63,33 +63,37 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 09:10:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253839
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253838
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-Changelog:
-https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.2.2
+v2.8.22
+This release fixes some memory leaks.
+
+v2.8.23
+This release improves tag normalization, so that only subtags that looks
+like a region are normalized.
 
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../jpeg/{libjpeg-turbo_3.2.1.bb => libjpeg-turbo_3.2.2.bb}     | 2 +-
+ .../enchant/{enchant2_2.8.21.bb => enchant2_2.8.23.bb}          | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/jpeg/{libjpeg-turbo_3.2.1.bb => libjpeg-turbo_3.2.2.bb} (97%)
+ rename meta/recipes-support/enchant/{enchant2_2.8.21.bb => enchant2_2.8.23.bb} (91%)
 
-diff --git a/meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.1.bb b/meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.2.bb
-similarity index 97%
-rename from meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.1.bb
-rename to meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.2.bb
-index f8ba836569c..08e7527cb43 100644
---- a/meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.1.bb
-+++ b/meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.2.bb
-@@ -10,7 +10,7 @@ DEPENDS:append:x86-64:class-target = " nasm-native"
- DEPENDS:append:x86:class-target = " nasm-native"
+diff --git a/meta/recipes-support/enchant/enchant2_2.8.21.bb b/meta/recipes-support/enchant/enchant2_2.8.23.bb
+similarity index 91%
+rename from meta/recipes-support/enchant/enchant2_2.8.21.bb
+rename to meta/recipes-support/enchant/enchant2_2.8.23.bb
+index 49d953a6c87..110eb010a16 100644
+--- a/meta/recipes-support/enchant/enchant2_2.8.21.bb
++++ b/meta/recipes-support/enchant/enchant2_2.8.23.bb
+@@ -12,7 +12,7 @@ DEPENDS = "glib-2.0 groff-native"
+ inherit autotools pkgconfig github-releases
  
- SRC_URI = "${GITHUB_BASE_URI}/download/${PV}/${BP}.tar.gz"
--SRC_URI[sha256sum] = "c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f"
-+SRC_URI[sha256sum] = "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a"
- UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+\.\d+\.(?!9\d+)\d+(\.\d+)*)"
+ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/enchant-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "dd2a762697c463148a8f59867089a5ebf2dd1449d869f93764b76c12bcf8acc0"
++SRC_URI[sha256sum] = "aa9a4947d0eba335424ac8ea8710c233dd72de0c4c8bceaec59de2a12389e7fc"
  
- PE = "1"
+ GITHUB_BASE_URI = "https://github.com/rrthomas/enchant/releases"
+ 
