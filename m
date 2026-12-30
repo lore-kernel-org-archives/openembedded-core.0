@@ -1,61 +1,61 @@
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12272.1798621849388120356
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12297.1798621853979643676
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 01:10:49 -0800
+ Wed, 30 Dec 2026 01:10:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=pPzY7pwW;
- spf=pass (domain: gmail.com, ip: 209.85.210.180, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so3203634b3a.2
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 01:10:49 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=zffwLGrp;
+ spf=pass (domain: gmail.com, ip: 209.85.216.54, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so4578523a91.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 01:10:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798621849; x=1799226649; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798621853; x=1799226653; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UEVKKMrqoBqO5UGaKdz+hsP9tCfLxjO86otCP228bgQ=;
-        b=pPzY7pwWRGFYmCFLWlWnxiWiM3ga4Tp+AeaaOagF68d+BWFWu3HVKKxE1vd3yXAO+M
-         SifMSLbYrIEjMfVx18J3C7jLPD84s5AoIXaXAGZwtdAh02F/fadRSK4DF0oBHX/Cwt75
-         7CzWzG5imapHh+1mN6YfP2wND4EvlcvT82bnD+Ty5s2LEHC8Ih3RZ1SxLbFCoouX6aZM
-         VNFtaa4ggMao4u9LhnynluqRCMBgWZjYoIDB34IFADStorj+WOSGMBa2A3IMaz5LhlIg
-         k8+3jQSuJvG++pxCvFpOwT8J/f8B6KUntOwLeCn9ncpcLHPLkE3UJkrxXG7I3H05cXLl
-         BKzw==
+        bh=lHGpqZiOleHvow71V6UxsBntIm08t6TW01wl4mJEmKQ=;
+        b=zffwLGrpizd+obJyYWK9762djOqJfn/FuHZu0ckAe6PCoMpGSr8QTeltaKAeiK+RVc
+         QlQ0Mn/FHI4i6/sZDUB1BoXvZXceRHlqZ84PRYjq/1bXxZAaAWKwV540Y8hXYin5twvI
+         0QyCuoMWVhi0uQMynGVpMaVsm1su/JTkd33SFvAY+i/pV7/lo4899nWm3ZjQYH3/vVig
+         g1lFCgO+N94bAjRAGZ8r/XgzmI6Su/m4lbfjGwWyBW9fgRawdmyn1my1T/77ibg4YLW8
+         pbuioH+dEvxOiaH5VZRL/Edu2kwBNcl7MP5f9HdPJ7nKOr2rQnHDX6vAFVezMRSB5Tw7
+         tXFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798621849; x=1799226649;
+        d=1e100.net; s=20260707; t=1798621853; x=1799226653;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UEVKKMrqoBqO5UGaKdz+hsP9tCfLxjO86otCP228bgQ=;
-        b=ObzDV+A9DKip+M9bzLF2GbwURSNWnnmbs7To2NKBkK2f6JtYPLk10G0mO0P9Ax0+ue
-         2r3VSZFPOc7y863V3mrhcBXtzRzJGMzH2GvKT/8dnov4qd+UtGDvD4kZdGvZsSJz32xh
-         CI4UtjP2DVKX+LNeh5HOddDGVLjhmErwW1jty/AiLeB0YbWs00BSC6SoGFVM01m4LffN
-         AuKvWhESLVu6MsS1EIh7km6LQBFmRyMGv8M2aUFeGEEV4acW8BwdkR07XNZXJhil6dcO
-         aAotlseFd/4LamYpVxXriB1arC+LwCsHS1vLwR1CDR9ZRNfOnDlUEM2KKGq+CByp8yiR
-         GPBA==
-X-Gm-Message-State: AB4q+uEc4QsL6gh9YgxsdyQeknCFdE65md4vZwf3/ziflgxA3x972JNP
-	sinSrcdTUw6KHoTD4oVCQ8zYg4DN/5/w2R1m+nH8QqQKVBpnSrHCBhMqw/u+TgDz
-X-Gm-Gg: AZFdTZfWwiXQAOoSutgWtGvrOdmwKGxath39RLkHedATboatgVF0wErf2ywKM7TJhxl
-	n5RnRZo+ZOeWUi7SmBJSrlA+agd79ZsCw7xafLu5uBOft9/eU2r52lNzFv857WQm3UFX1ZaAUUy
-	raV4ewKNZ5Y8GkYHvjwFzyNAXnsB5KZygnWFhH+y1TZ932x0Ixs5kRzARzXnwAyUHeYZkCtYpA0
-	/+y2oBpc+gtCe46eNFUbVe9J3F5vzXm0AykwfirmkhGVZKr/gLOpPqp3vV/qONoVgRAY10BAIvg
-	fzTfvf4MyilSDh2JVW4vuxJTSpBXeQl3Sd/mN71pdU9hoApcbci8ef9ZSfZQovATz3qUuuEOPBW
-	6HNNuOnueNW7mihQ+Ubdl+aNP6dlqUwSil3dYl79dYfbo82Wd9+7tq/RqN6fzA/6OQeN2FZaa8B
-	+MYt3IobVG/4wue375uaTcM1RskvTfHfyxizk4WnGDQ6t2nJ5eYTciG88yCqsjY4mpfGI6VI8Cn
-	AaYYnHSP0PiknDIfaAsGHYWfDhstKWMOm03gzymHPwVXN7u1+AGCKfljUZHQWjA6ZrAs2iPa9+W
-	tYixuFnUkSVT7Qwaip64s/O9aPok78J5suCNwCVevwE/+qiiyIMJt2DX1cIefIuqa/H1YXT1XkE
-	QLRDbQeHS1HFSOFzCarAHcbFR1ya80k7Q3iNzbct+K0SV
-X-Received: by 2002:a17:90b:4a45:b0:3bb:ac88:1af with SMTP id 98e67ed59e1d1-3bbbb48a76bmr20538720a91.21.1798621848761;
-        Wed, 30 Dec 2026 01:10:48 -0800 (PST)
+        bh=lHGpqZiOleHvow71V6UxsBntIm08t6TW01wl4mJEmKQ=;
+        b=MIyfBwuYrizHRqYPbZJUrbGM2B2aiQsJehnzskFMJ9IDykqkTzGi31Xzm9miT4BeJ1
+         XjK7pFBJDggM+iwbs+sQcxmpEOCJJvG9ZX1YXJxXwsZrQZpmZfbb5CquE738zTV1kllC
+         riBLwQZTfK9pqyaXt3JS+B/LyIKDLRq+l7FKENOO5XaVYqal/00D20Ri5sOK0zTF2CCF
+         Qa68sBBwkaK0yU/XYJDlRf8i55CTxoBMdOLd0ujimtnjCvGcpkGkn6mc8BGGzSm9D059
+         N2gv+RKMQntmE+lQ7RgGioophGYJqOGgKgpgn+YEHI2VUaKyg714Ts16mGmkmFRySm/J
+         2NOA==
+X-Gm-Message-State: AB4q+uFM9hBjkey2Sjyqt+CWoUdo50pdw3SgAIiqoKXI8v+Lm2mxwKbe
+	ZUltMdQNHet0xfjMQ5j3vZw4oh+lisID0OD0AbiEJlGn7mK8xOznZdpB0Xtlkw==
+X-Gm-Gg: AZFdTZczM9JhNUfRyUlVfbQlavlOaITXB5r25k8XPUdKxBteWysqhWnOJ0B0Gquuggc
+	cRgLJjWtlJKmqTUpcw0/+CpYE+GtAbf8qvoxYjFnFJV5RrI2+6JGNF52q86w3YF00YI51DbQEff
+	hQxgPyUJ16sg4N+ITlitEB4iiHy9PsMOA2d6RSSEqEeGZqsCTPGnDq3HsFGAJKF1WkAQ4hJy01q
+	VYTY/fB8qUsrQyKkApCLjYH5tdwxRgAoPLrX+eAMWMzIRq8lCTIyjik/d+0JRyl9uUhVB6XaGW4
+	yGyyGrzUyrioZOr3pbqwReFoswG9zaU6bE+InIc6Yu+Xj8j/6JkJxEwgPnGxR9d2s9+E2kk41wc
+	W2CWShvE+mXnpk2Jmtj/9SFqsURzEmRYK6qo5L5/VdpOjvnh/JovZiIC3ZqsBDuAGggIYm4ioZ2
+	crZckXj4K2JhVfNs7BqIf9/b+sxBgOAKoffSLpky1TTMqBIjPXRlaN1Zd1kXwXfu+4uJSsvRnir
+	ZFJgiShRyicG9eeDV9yL170e6jRMQaVmQurUQQ8xrQOZO72+WNgQ84X+3FhFcwEUr+hKrTjJ+ag
+	m3SQrlVgll8EXkGXj6zn5JGZVL42tcVToVdXe6aHBfG8PYgVbqfb76F/jEE1lhI1HK2RX/qPUNs
+	B6sS4UEGUpHPB+CVheDgl0zB4qmyT9FQiT7zHBTZ5s748
+X-Received: by 2002:a17:90b:3c49:b0:3bb:f5c6:24e1 with SMTP id 98e67ed59e1d1-3bbf5c6251fmr16959116a91.8.1798621853366;
+        Wed, 30 Dec 2026 01:10:53 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm29914113a91.4.2026.12.30.01.10.46
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bae938e379sm29914113a91.4.2026.12.30.01.10.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:10:48 -0800 (PST)
+        Wed, 30 Dec 2026 01:10:53 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-core@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [OE-core][PATCH 07/14] libatomic_ops: upgrade 7.10.0 -> 7.10.2
-Date: Wed, 30 Dec 2026 22:10:06 +1300
-Message-ID: <20261230091013.1040055-7-ankur.tyagi85@gmail.com>
+Subject: [OE-core][PATCH 09/14] libjpeg-turbo: upgrade 3.2.1 -> 3.2.2
+Date: Wed, 30 Dec 2026 22:10:08 +1300
+Message-ID: <20261230091013.1040055-9-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230091013.1040055-1-ankur.tyagi85@gmail.com>
 References: <20261230091013.1040055-1-ankur.tyagi85@gmail.com>
@@ -63,39 +63,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 09:10:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253837
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253839
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
 Changelog:
-https://github.com/bdwgc/libatomic_ops/releases/tag/v7.10.2
-
-PTEST PASS:
-END: /usr/lib/libatomic-ops/ptest
-2026-12-30T08:19
-STOP: ptest-runner
-TOTAL: 1 FAIL: 0
+https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.2.2
 
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../{libatomic-ops_7.10.0.bb => libatomic-ops_7.10.2.bb}        | 2 +-
+ .../jpeg/{libjpeg-turbo_3.2.1.bb => libjpeg-turbo_3.2.2.bb}     | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-support/libatomic-ops/{libatomic-ops_7.10.0.bb => libatomic-ops_7.10.2.bb} (92%)
+ rename meta/recipes-graphics/jpeg/{libjpeg-turbo_3.2.1.bb => libjpeg-turbo_3.2.2.bb} (97%)
 
-diff --git a/meta/recipes-support/libatomic-ops/libatomic-ops_7.10.0.bb b/meta/recipes-support/libatomic-ops/libatomic-ops_7.10.2.bb
-similarity index 92%
-rename from meta/recipes-support/libatomic-ops/libatomic-ops_7.10.0.bb
-rename to meta/recipes-support/libatomic-ops/libatomic-ops_7.10.2.bb
-index 48523da248a..dd5c8fdf6a0 100644
---- a/meta/recipes-support/libatomic-ops/libatomic-ops_7.10.0.bb
-+++ b/meta/recipes-support/libatomic-ops/libatomic-ops_7.10.2.bb
-@@ -13,7 +13,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/libatomic_ops-${PV}.tar.gz \
-            "
- GITHUB_BASE_URI = "https://github.com/bdwgc/libatomic_ops/releases"
+diff --git a/meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.1.bb b/meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.2.bb
+similarity index 97%
+rename from meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.1.bb
+rename to meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.2.bb
+index f8ba836569c..08e7527cb43 100644
+--- a/meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.1.bb
++++ b/meta/recipes-graphics/jpeg/libjpeg-turbo_3.2.2.bb
+@@ -10,7 +10,7 @@ DEPENDS:append:x86-64:class-target = " nasm-native"
+ DEPENDS:append:x86:class-target = " nasm-native"
  
--SRC_URI[sha256sum] = "0db3ebff755db170f65e74a64ec4511812e9ee3185c232eeffeacd274190dfb0"
-+SRC_URI[sha256sum] = "f42f07e6ebe9ae10d36ba234bfa233c9f8d46f54b0298956ee373b42baaac6e8"
+ SRC_URI = "${GITHUB_BASE_URI}/download/${PV}/${BP}.tar.gz"
+-SRC_URI[sha256sum] = "c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f"
++SRC_URI[sha256sum] = "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a"
+ UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+\.\d+\.(?!9\d+)\d+(\.\d+)*)"
  
- CVE_PRODUCT = "libatomic_ops"
- 
+ PE = "1"
