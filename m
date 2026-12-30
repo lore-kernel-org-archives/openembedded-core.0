@@ -1,150 +1,262 @@
-Received: from rcdn-iport-8.cisco.com (rcdn-iport-8.cisco.com [173.37.86.79])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10560.1798610274979364610
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12259.1798621797491691674
  for <openembedded-core@lists.openembedded.org>;
- Tue, 29 Dec 2026 21:57:55 -0800
+ Wed, 30 Dec 2026 01:09:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=P+f25PGh;
- spf=pass (domain: cisco.com, ip: 173.37.86.79, mailfrom: hthakar@cisco.com)
+ dkim=pass header.i=@mvista.com header.s=google header.b=b9IRcgf2;
+ spf=pass (domain: mvista.com, ip: 74.125.82.169, mailfrom: rsangam@mvista.com)
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so8320129eec.1
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 01:09:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=2647; q=dns/txt;
-  s=iport01; t=1798610275; x=1799819875;
-  h=from:to:subject:date:message-id:in-reply-to:references:
-   mime-version:content-transfer-encoding;
-  bh=iOV2ZSrL3yOyen9yALntKUN6eu3kikeQFN+tkInJY4g=;
-  b=P+f25PGhPADjysT2r7XKrSt066TwKm+Tnc5X4tylJFccHc+DFzZc4mGi
-   nTucq/jT0wHjKnshx7b2HSc5F2lAi+BKXyq+eBjbgxzaBOVrVtjOgM2rF
-   SZPK/uDRIHgrjhERty5FnHxN6yRa5JDmsAEyoMo2T6rmFlY7NGhNTnxPn
-   K9ecD0QzFobYclLtwKWflL488j9/AjRfv4oDlbPz1gDfWndJ58WA5itnB
-   dUdKE4Zg3c7nQvmPbcCgvGckEAHcj9ceOCmFEMcTM7Bjz0SpAQ/RGyGdc
-   TO8kqYsokmT6fmH3lgyIUWeY7BPAmi8xTT/fz4IHowJQi6vcanTjAEeOc
-   w==;
-X-CSE-ConnectionGUID: FpJuA4rwRTWYbNEbNxfAPA==
-X-CSE-MsgGUID: yXao46RqQUWL8g0gX0oZ+w==
-X-IPAS-Result: =?us-ascii?q?A0BDAgCvnDRr/4//Ja1aglmCV3VgQ0kDlCmCJJ4pgX4LA?=
- =?us-ascii?q?QEBDzcNBAEBhD9GAo4qAiY0CQ4BAgYFAQEBAQEKAQEFAQEBAgEHBYEOE4ZPD?=
- =?us-ascii?q?ZASAQIBAzIBGAE9HAMBAi8rIwgZgwIBgnQDEbkfgiyBAYMpAT8CQ1DbNAELF?=
- =?us-ascii?q?AGBOIVCiCpdGAGFACcbG4FyhH+BBYFcAgOCKoV5BIIiehKBVB6MbAKBRYpCS?=
- =?us-ascii?q?IEeA1ksAVUTDQoLBwWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESgQNbgSsmX?=
- =?us-ascii?q?iGBBoF1AoJQggACAUZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJj8VDGcLG?=
- =?us-ascii?q?gVgCAINDHE5EDAcJC8FFyY8GweBDCccGhYOAiUGEx8LgQAYBQdmBxUnKEcNS?=
- =?us-ascii?q?BEsNxUZBD5uB5VteIIvgQ4BK4IspXWhEQoog3uMJpU8GjOEBKZvC5h9glmLM?=
- =?us-ascii?q?pZVhGuBaDyBWXAVgyIJShkPjjmDa4UTvhQnMgsDLwEBBwIHDgMLgWiSAAEB?=
-IronPort-Data: A9a23:tTKMqKsYkPOEMLbXnI9Wqv7vGOfnVABfMUV32f8akzHdYApBsoF/q
- tZmKWvVPPnZamr2KYhxbIjio0pUvpfRztRjSlBor3w9FSMbgMeUXt7xwmUckM+xwmwvaGo9s
- q3yv/GZdJhcokf0/0nrb/656ykmiMlkf5KkYMbcICd9WAR4fykojBNnioYRj5Vh6TSDK1vlV
- eja/YuFaTdJ5xYuajhKsvjZ+Us01BjPkGpwUmIWNKgjUGD2zxH5PLpHTYmtIn3xRJVjH+LSb
- 47r0LGj82rFyAwmA9Wjn6yTWhVirmn6ZFXmZtJ+AsBOszAazsAA+v9T2Mk0NS+7vw60c+VZk
- 72hg3AfpTABZcUgkMxFO/VR/roX0aduoNcrKlDn2SCfItGvn3bEm51T4E8K0YIw1P5VHEgS7
- +MiFA88ZDaujcSmzpuDY7w57igjBJGD0II3oHpsy3TdSP0hW52GG/uM7t5D1zB2jcdLdRrcT
- 5NGMnw0M1KaPkAJYwtMYH49tL/Aan3XcyFYoVGcv4I84nPYy0p6172F3N/9J4HQFZ4ExRrFz
- o7A13XJCxZGauaG8Ae61iKj3uD/xSTJG51HQdVU8dYv2jV/3Fc7DwUbU1a+q/S1hkOyHtlYM
- UE8/is1sbN081SmSNT4VRC0rHOI+BkGVLJt//YS8gqBzO/Qpg2eHGVBFmAHY909v8hwTjsvv
- rOUo+7U6fVUmOX9YRqgGn289Fte5QB9wbc+WBI5
-IronPort-HdrOrdr: A9a23:sXzp0aPYsPXsNsBcTu2jsMiBIKoaSvp037BN7TEUdfU7SKKlfq
- yV8cjzkCWE6wr5O0tQ/OxoRpPgfZq0z/cciuMs1PWZLWvbUQCTQ72Kg7GP/9SZIU3D398Y87
- t8eK5jD9C1J117gcHmpDScKb8bsb66GGTCv5am85+rJjsaDZ1d0w==
-X-Talos-CUID: 9a23:bf2fcWwbQSSv3yxWdKV9BgU6AuI4WyHH003sHH6yL0tjbq2bYGe5rfY=
-X-Talos-MUID: 9a23:zbIHaglw76NDpWEgWivMdnpzBM5vv/qUEXkwrrFWtJGLBXR3CXSC2WE=
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.29,135,1794873600"; 
-   d="scan'208";a="552839345"
-Received: from rcdn-l-core-06.cisco.com ([173.37.255.143])
-  by rcdn-iport-8.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 30 Dec 2026 05:57:52 +0000
-Received: from sjc-ads-5245.cisco.com (sjc-ads-5245.cisco.com [10.28.23.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by rcdn-l-core-06.cisco.com (Postfix) with ESMTPS id 30BC11800025B
-	for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 05:57:52 +0000 (GMT)
-Received: by sjc-ads-5245.cisco.com (Postfix, from userid 1887505)
-	id CDDD5CBF201; Tue, 29 Dec 2026 21:57:51 -0800 (PST)
-From: "Hetvi Thakar -X (hthakar - E INFOCHIPS PRIVATE LIMITED at Cisco)" <hthakar@cisco.com>
+        d=mvista.com; s=google; t=1798621797; x=1799226597; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TzxUdLo0vtVXQuHk8BxYObv3GQ6H3mq2VxQxb7MDaKI=;
+        b=b9IRcgf2H4A33QXi9m52fXj3w3VXKeZDDkPa0ib2urvPYdmVHVcCxmqwoKNJhWbVZM
+         E4jIwdUd/zPlGM4FwAdQEGMVRfOGeBjob53YelW5ThdjQIJsHb6y4O4W/stnEzkjeEzu
+         ujj3lq5s3iGHrNTsDqQ02S20alA8tVJ6I3VJU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798621797; x=1799226597;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TzxUdLo0vtVXQuHk8BxYObv3GQ6H3mq2VxQxb7MDaKI=;
+        b=OGcwSRoyvBakAsF1trC2AJzgwRVq/x2/2EyRB9mPzNXi8eTkCUoawSQPx6OSrOIl9c
+         eKI4YMbIdPzfgOhbS9K1IPv4b0O1OrcUM41H7QKehC65b+Nlob0CJXndqbXVvFMCcB0u
+         SOyZp3d9a4OGxLOU2GI+YLnB6TfyYRoBpycjiE9WQKfia9N019APv9TrkpYuEJulrwru
+         /z4AXfIKiSflkWJPSXfbhdx9LncuGtxPmAR77RnsS+riEN440qGtKQwu2AgsFzj4Y5R9
+         0QZbX8PZwTlIan7IQoJZs7CXc2f+dDYBTzD4F9+Z2JmsG8M5d4d6gJUhbHJhnlPd0tCz
+         HtBg==
+X-Gm-Message-State: AB4q+uGFozlI5wAI7x+D/s+AwbunIqCzjLRoHKbYiG1nv6/CE4CfyzO1
+	KGLUw08f4bb3XGdGQDi4B0YE9RBk+6B+cHuwFOKRgQvuwHXQpJ3GRFFQVO79LPCQZvf1shlhk7b
+	FqzdN
+X-Gm-Gg: AZFdTZeftOFM6PrXuC89bP4dXSy8iUD8IEpGSuMlz1ZIteg3I9B5Sk28aefDAF0LQsf
+	oh8M07LQrW6ljwabAbZwZ9pYT3LQpkAXCjD3PN/t81PlgKYbDsDGCzqDSgOZ4IzgTJ7xy/l5a64
+	8EuKdfZq6kJSYFAMBn1KN1bTii0fMjxvjZ3GcPN+3b0gx21x+a1ImyckvW9hz81eIkR/5PfTRn+
+	zGvznQRX0nqxfJZO53l+OKQjf1sjxXPRHdqdvvzPCsHx0n8AWvhfGfVf/GP0KWsBT9zZfOHpQ3b
+	iNJ6SgbDeX/RPRF7wvAbfacdkbJ954VYvSI+DJVSb41SF4DpgRY4ZvQ38gqOWW/dbwRXw7Ggnft
+	x3ingoEGqeYXGmPGsaN/vxL6ASbGKNprVwBX0PDE1r2HgoO0r7tkX+XvEBsePoyIJu0HdFcQ7AF
+	DGxOMVXpk7Oyzph6xsZ6Fnu9KzJE9DO1Fj7/ijDLpmdao+1HmY4XSTIUmnx7Icad9XnVmL0R1My
+	R4ulTzQWsa2CFR/h6HO65cXv8q/rxJRvWeWG5xj0QaJ1B2jJ780d6oYYvvAqxFhSLPEhalH+tSH
+	iwDGWh6alJ8CFOzqL1pb/N8RWNBz6i9vYSzK4ZZ5PqAag2P4AAWVfVpTHMS97xdxNB50ZKtChyv
+	EnXre
+X-Received: by 2002:a05:7301:3e1b:b0:38d:36bc:73a3 with SMTP id 5a478bee46e88-38d36bc7b19mr21578223eec.23.1798621796580;
+        Wed, 30 Dec 2026 01:09:56 -0800 (PST)
+Return-Path: <rsangam@mvista.com>
+Received: from MVIN00040.mvista.com ([49.207.198.232])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm81397144eec.0.2026.12.30.01.09.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 01:09:56 -0800 (PST)
+From: Rohini Sangam <rsangam@mvista.com>
 To: openembedded-core@lists.openembedded.org
-Subject: [OE-core][wrynose][PATCH v2 1/9] openssh: fix CVE-2026-106584
-Date: Tue, 29 Dec 2026 21:57:43 -0800
-Message-Id: <20261230055751.3584905-2-hthakar@cisco.com>
-X-Mailer: git-send-email 2.35.6
-In-Reply-To: <20261230055751.3584905-1-hthakar@cisco.com>
-References: <20261230055751.3584905-1-hthakar@cisco.com>
+Cc: Rohini Sangam <rsangam@mvista.com>
+Subject: [OE-core][master][PATCH] sudo: Security fix for CVE-2026-96512
+Date: Wed, 30 Dec 2026 14:39:47 +0530
+Message-Id: <20261230090947.160190-1-rsangam@mvista.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-5245.cisco.com [10.28.23.9];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 10.28.23.9, sjc-ads-5245.cisco.com
-X-Outbound-Node: rcdn-l-core-06.cisco.com
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 05:58:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253826
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 09:10:07 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253830
 Content-Type: text/plain; charset="utf-8"
 
-From: Hetvi Thakar <hthakar@cisco.com>
+Pick patch from [1] and [2] also mentioned at Debian tracker in [3]
 
-This patch applies the upstream fix as referenced in [2], using the
-commit shown in [1].
+[1] https://github.com/sudo-project/sudo/commit/db669167ca599f2a94cd8a4c5fae9e473c81a2fd
+[2] https://github.com/sudo-project/sudo/commit/1820a349687522f51023d1ae5925125f59679a8c
+[3] https://security-tracker.debian.org/tracker/CVE-2026-96512
 
-[1] https://github.com/openssh/openssh-portable/commit/aef20dfe30e68a469911a229b9117e7134766311
-[2] https://ubuntu.com/security/CVE-2026-106584
-
-Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
+Signed-off-by: Rohini Sangam <rsangam@mvista.com>
 ---
- .../openssh/openssh/CVE-2026-106584.patch     | 36 +++++++++++++++++++
- .../openssh/openssh_10.3p1.bb                 |  1 +
- 2 files changed, 37 insertions(+)
- create mode 100644 meta/recipes-connectivity/openssh/openssh/CVE-2026-106584.patch
+ .../sudo/files/CVE-2026-96512-pre1.patch      | 73 ++++++++++++++++
+ .../sudo/files/CVE-2026-96512.patch           | 83 +++++++++++++++++++
+ meta/recipes-extended/sudo/sudo_1.9.17p2.bb   |  2 +
+ 3 files changed, 158 insertions(+)
+ create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch
+ create mode 100644 meta/recipes-extended/sudo/files/CVE-2026-96512.patch
 
-diff --git a/meta/recipes-connectivity/openssh/openssh/CVE-2026-106584.patch b/meta/recipes-connectivity/openssh/openssh/CVE-2026-106584.patch
+diff --git a/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch b/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch
 new file mode 100644
-index 0000000000..86556042e5
+index 0000000000..5759f1e448
 --- /dev/null
-+++ b/meta/recipes-connectivity/openssh/openssh/CVE-2026-106584.patch
-@@ -0,0 +1,36 @@
-+From aef20dfe30e68a469911a229b9117e7134766311 Mon Sep 17 00:00:00 2001
-+From: "djm@openbsd.org" <djm@openbsd.org>
-+Date: Tue, 15 Sep 2026 08:31:46 +0000
-+Subject: [PATCH] upstream: Correct handling of DST when converting dates
++++ b/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch
+@@ -0,0 +1,73 @@
++From db669167ca599f2a94cd8a4c5fae9e473c81a2fd Mon Sep 17 00:00:00 2001
++From: "Todd C. Miller" <Todd.Miller@sudo.ws>
++Date: Sat, 14 Mar 2026 13:13:17 -0600
++Subject: [PATCH] sudo: ignore user-specified TZ environment variable
 +
-+Timestamps conversion was ignoring Daylight Savings Time (DST) causing
-+date conversions to be +/-1 hour under some circumstances.
++This avoids potential issues caused by a user-specified timezone
++when running sudo, such as the parsing of NOTBEFORE/NOTAFTER values
++in sudoers.  The TZ variable is still passed to the command being
++run unless blocked by sudoers rules.
 +
-+bz4004; from Khush Patel, ok deraadt
++Credit:
++- XlabAI Team of Tencent Xuanwu Lab (xlabai@tencent.com)
++- Atuin Automated Vulnerability Discovery Engine
++- Guannan Wang, Zhanpeng Liu, Guancheng Li
 +
-+OpenBSD-Commit-ID: bd5eb2603c04d4b5072b0e593b137a98ef75b731
++CVE: CVE-2026-96512
++Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/db669167ca599f2a94cd8a4c5fae9e473c81a2fd]
 +
-+CVE: CVE-2026-106584
-+Upstream-Status: Backport [https://github.com/openssh/openssh-portable/commit/aef20dfe30e68a469911a229b9117e7134766311]
-+
-+Backport Changes:
-+- Omit the upstream $OpenBSD revision-header update in misc.c.
-+
-+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
++Signed-off-by: Rohini Sangam <rsangam@mvista.com>
 +---
-+ misc.c | 1 +
-+ 1 file changed, 1 insertion(+)
++ src/sudo.c | 22 +++++++++++++++++++++-
++ 1 file changed, 21 insertions(+), 1 deletion(-)
 +
-+diff --git a/misc.c b/misc.c
-+--- a/misc.c
-++++ b/misc.c
-+@@ -2591,6 +2591,7 @@ parse_absolute_time(const char *s, uint64_t *tp)
-+ 		if ((tt = timegm(&tm)) < 0)
-+ 			return SSH_ERR_INVALID_FORMAT;
-+ 	} else {
-++		tm.tm_isdst = -1;	/* mktime decides DST */
-+ 		if ((tt = mktime(&tm)) < 0)
-+ 			return SSH_ERR_INVALID_FORMAT;
-+ 	}
++diff --git a/src/sudo.c b/src/sudo.c
++index 0ed0538..e5ff072 100644
++--- a/src/sudo.c
+++++ b/src/sudo.c
++@@ -99,6 +99,7 @@ static void sudo_check_suid(const char *path);
++ static char **get_user_info(struct user_details *);
++ static void command_info_to_details(char * const info[],
++     struct command_details *details);
+++static void set_time_zone(void);
++ static void gc_init(void);
++ 
++ /* Policy plugin convenience functions. */
++@@ -163,7 +164,8 @@ main(int argc, char *argv[], char *envp[])
++     bindtextdomain(PACKAGE_NAME, LOCALEDIR);
++     textdomain(PACKAGE_NAME);
++ 
++-    (void) tzset();
+++    /* Use system time zone, not user-specified. */
+++    set_time_zone();
++ 
++     /* Must be done before we do any password lookups */
++ #if defined(HAVE_GETPRPWNAM) && defined(HAVE_SET_AUTH_PARAMETERS)
++@@ -341,6 +343,24 @@ access_denied:
++     return EXIT_FAILURE;
++ }
++ 
+++/*
+++ * Set the time zone using tzset(3), ignoring the user's TZ
+++ * environment variable.  The original value of TZ may still
+++ * be present in the command's environment, depending on sudoers.
+++ */
+++static void
+++set_time_zone(void)
+++{
+++    extern char **environ;
+++    char **real_environ = environ;
+++    char *empty[] = { NULL };
+++
+++    /* Use system time zone, not user-specified. */
+++    environ = empty;
+++    (void) tzset();
+++    environ = real_environ;
+++}
+++
++ int
++ os_init_common(int argc, char *argv[], char *envp[])
++ {
 +-- 
-+2.43.0
-diff --git a/meta/recipes-connectivity/openssh/openssh_10.3p1.bb b/meta/recipes-connectivity/openssh/openssh_10.3p1.bb
-index dfcb77f215..8bdbdcd6bd 100644
---- a/meta/recipes-connectivity/openssh/openssh_10.3p1.bb
-+++ b/meta/recipes-connectivity/openssh/openssh_10.3p1.bb
-@@ -35,6 +35,7 @@ SRC_URI = "https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-${PV}.ta
-            file://CVE-2026-73282.patch \
-            file://CVE-2026-73281.patch \
-            file://CVE-2026-123158.patch \
-+           file://CVE-2026-106584.patch \
++2.34.1
++
+diff --git a/meta/recipes-extended/sudo/files/CVE-2026-96512.patch b/meta/recipes-extended/sudo/files/CVE-2026-96512.patch
+new file mode 100644
+index 0000000000..be02aa0b33
+--- /dev/null
++++ b/meta/recipes-extended/sudo/files/CVE-2026-96512.patch
+@@ -0,0 +1,83 @@
++From 1820a349687522f51023d1ae5925125f59679a8c Mon Sep 17 00:00:00 2001
++From: "Todd C. Miller" <Todd.Miller@sudo.ws>
++Date: Fri, 28 Aug 2026 16:13:52 -0600
++Subject: [PATCH] Remove TZ from sudo's working environment without modifying
++ envp.
++
++The earlier change to prevent NOTBEFORE/NOTAFTER in sudoers from
++being affected by a user-specified timezone was not effective since
++the mktime() function re-reads the TZ environment variable each
++time it is called.
++
++Reported by Ermenson Junior
++
++CVE: CVE-2026-96512
++Upstream-Status: Backport [https://github.com/sudo-project/sudo/commit/1820a349687522f51023d1ae5925125f59679a8c]
++
++Signed-off-by: Rohini Sangam <rsangam@mvista.com>
++---
++ src/sudo.c                     | 31 +++++++++++----
++ 1 file changed, 24 insertions(+), 7 deletions(-)
++
++diff --git a/src/sudo.c b/src/sudo.c
++index e5ff072..e099c9b 100644
++--- a/src/sudo.c
+++++ b/src/sudo.c
++@@ -344,30 +344,47 @@ access_denied:
++ }
++ 
++ /*
++- * Set the time zone using tzset(3), ignoring the user's TZ
+++ * Set the time zone using tzset(3), removing the user's TZ
++  * environment variable.  The original value of TZ may still
++  * be present in the command's environment, depending on sudoers.
++  */
++ static void
++ set_time_zone(void)
++ {
++-    extern char **environ;
++-    char **real_environ = environ;
++-    char *empty[] = { NULL };
++-
++     /* Use system time zone, not user-specified. */
++-    environ = empty;
+++    unsetenv("TZ");
++     (void) tzset();
++-    environ = real_environ;
++ }
++ 
++ int
++ os_init_common(int argc, char *argv[], char *envp[])
++ {
+++    extern char **environ;
+++    int envc;
++ #ifdef STATIC_SUDOERS_PLUGIN
++     preload_static_symbols();
++ #endif
++     gc_init();
+++
+++    /*
+++     * Make a copy of environ[] that is distinct from envp[].
+++     * This allows us to remove variables from sudo's environment
+++     * while still providing the original envp to the plugins.
+++     */
+++    for (envc = 0; envp[envc] != NULL; envc++)
+++	continue;
+++    if (envc != 0) {
+++	char **new_env = reallocarray(NULL, sizeof(char *), envc + 1);
+++	if (new_env == NULL || !gc_add(GC_PTR, new_env)) {
+++	    sudo_fatalx_nodebug(U_("%s: %s"), __func__,
+++		U_("unable to allocate memory"));
+++	}
+++	for (envc = 0; envp[envc] != NULL; envc++)
+++	    new_env[envc] = envp[envc];
+++	new_env[envc] = NULL;
+++	environ = new_env;
+++    }
+++
++     return 0;
++ }
++ 
++-- 
++2.34.1
++
+diff --git a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
+index e43a67a6ea..b4db16971a 100644
+--- a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
++++ b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
+@@ -14,6 +14,8 @@ SRC_URI = "https://www.sudo.ws/dist/sudo-${PV}.tar.gz \
+            file://CVE-2026-82474-regression_p3.patch \
+            file://CVE-2026-82474-regression_p4.patch \
+            file://CVE-2026-150135.patch \
++           file://CVE-2026-96512-pre1.patch \
++           file://CVE-2026-96512.patch \
             "
- SRC_URI[sha256sum] = "56682a36bb92dcf4b4f016fd8ec8e74059b79a8de25c15d670d731e7d18e45f4"
  
+ PAM_SRC_URI = "file://sudo.pam"
 -- 
-2.35.6
+2.34.1
 
