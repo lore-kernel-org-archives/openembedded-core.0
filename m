@@ -1,60 +1,61 @@
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.16769.1798643740358415899
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.16770.1798643741571063394
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 07:15:40 -0800
+ Wed, 30 Dec 2026 07:15:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=idpO2nL6;
- spf=pass (domain: gmail.com, ip: 74.125.82.44, mailfrom: yamane07ynct@gmail.com)
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so4481217c88.0
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 07:15:40 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=RxYy2vfq;
+ spf=pass (domain: gmail.com, ip: 74.125.82.49, mailfrom: yamane07ynct@gmail.com)
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-15ea896ddc8so8658410c88.0
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 07:15:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798643740; x=1799248540; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798643741; x=1799248541; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8wFs4Sa+CIqPkrck0MdoTCFYnU+8U8rJ4WooBPADJWQ=;
-        b=idpO2nL6FQEiEPRgUYxog8dqv3erk+ZXoWgC38dvpH30afLNfhb/Bv1EU6GghxnPXd
-         5cV0ZabYTz+SgUErH1b8v5/sgCi/o0hwERtqqOAEY2vUDKWXJ5meKk7CxiFNKQuG5X/3
-         iIpc6x0hU+ckjjep4xWkz7rONlWHk3LNsxpKe1s/M9S2XLocHF8eYfR1f/Sj/bw3uv+8
-         OMJ8yzwEBGdvNqwsT5ljwkdI4czfdJ1yH30NaxIBdSJ3QrCrYD7QH2iHVFGplYJ6v2yJ
-         zKMXMCUqFRXzcZAaMlOylYoAV5U8k9Dx110KGe0R/JkkwSFzeEW4CCPNJntkZKXpJQKa
-         7LxQ==
+        bh=Y9Jg6LTfz0v41TiqP1vpPWgbzzJh0nX4hAK6gLM0tts=;
+        b=RxYy2vfqUKtxBx9GvfpxfokTAvGkqgmJuETJ1SU9176WhRlUNbUMPNfrLxceuL4fSG
+         zl3Q/RYnsvw6z57ZlrXE8bn4Xxq2yeTYalhPOFMl5DIvqG2rozSG9Ax3lxu3qr5gjJFv
+         6dI50b2Jrh3jjnvwgL1ORw/1VYfgA2iqk7uFXmYDVcRP8QQNyaK02ohegMxTrQOXNK8m
+         Sz0TfvBM/rpcrbNJUzqPYXzvMs6dv7jN8G64Sumdjgs3lNeEM1JmbvP8fZ158DCD++q6
+         zVOEu7hF5YW/7gga0/KDderFi8tjUfKVt3oP7bp4C3ne9o5+sUfP0vufKEUzsieWexu6
+         uFsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798643740; x=1799248540;
+        d=1e100.net; s=20260707; t=1798643741; x=1799248541;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8wFs4Sa+CIqPkrck0MdoTCFYnU+8U8rJ4WooBPADJWQ=;
-        b=RusRKJDD2x5CVcQAPws+eJNuK6NdyjCEYlWT+GxfAmL1lxzG2ThQZyqapTQSyj3vkE
-         qF6Hi3cGTZr/fOwgWc2pNvK/NY+WTJedrGQLxW8dAq/y3wdzZgGSwHC3Dt3YIDPMH/NB
-         OUWVzq6NuQOQ1KlrJGdh6lLYDYIntdkhN0kFeacrxckxh7ORWaQOABmsAkPczKXMHy9v
-         k58N2L8YNlpmprFVbJRDLgbSZZCxP4ACobbZ13865pIlIntRZoLAhX6BceMNXcy3tUG4
-         gC00AQ2zrBS0Jcm+z/nJ+kKKmF74DL11rzuQyulHjQfgOnTLVRerIC4m9NzxIaMpllrM
-         Pb3g==
-X-Gm-Message-State: AB4q+uGVZKESWUkp4Zy8XUKX4usAZMgGT7nXC3SFzZ/9kwSjdKICl54v
-	sDvVhrJZ9OfDB9Cbf7D6E3akAVyij9RZdj7xVtvPM53ZWJw+PRU9ld7jCZS/4uKG
-X-Gm-Gg: AZFdTZeLEisb6wdVXl2rXK1SU5kOsLi8QpGvschivy5M2i6oauIVZI/u8Hs984FSfIT
-	ISfWvv+Q1gs60wBfUb84m1hG4FaL+AVVWn4cjmUYvconp9nMrWJB0TLORwANujwyzJ1TP+lBZvS
-	Mn179nMuDB5WExpq8u7GKAVRzB01sP75QbvZQ0CJCKEND1pZltRJyRo6j4+Bz1Lb6rnYXmst9Zo
-	awLk3HRO5sWMbPHf5sAvHfnKHLqjuntcCom2uN4v/VGdSKIZ0vjm/+2t/ENMXZpjGu0JGzw4HeI
-	kJ8gCiVbOMpILdqZ3xSIx7nc2HhCxcze3XaMJ3QyXQrqtD2HGAe22eTqJdp8XQ4kmEWe658oGuG
-	ZPBD4H5hhXSenL365XEfqo/16DerEeByJSiP03QIZUgN1YD8vLCcmdWYzUgp+fxKgurLDEKDs/h
-	AJxMTlMtjOLo48qXGY18s1/qJC5C4wgR2/pRvQO04t8YElmwh3ARYFTTgLFuGehnDg+OW/4UNSx
-	BGsfeD89Q/8ueiqwuQsuocWAEdQDGdsXgo/xgdEUtC2eaSgMZLV0OGQ79rZTFfF733Deb2EhJFR
-	dKAC42N36J/Fh2boOdlbsxTbu7mHXw/E1PGUW99++WoBCkHmR27e5OWAn+2oBbY+oknzY7c3
-X-Received: by 2002:a05:7300:2302:b0:38a:9ce4:6aa with SMTP id 5a478bee46e88-38b278af0c0mr36797064eec.32.1798643739469;
-        Wed, 30 Dec 2026 07:15:39 -0800 (PST)
+        bh=Y9Jg6LTfz0v41TiqP1vpPWgbzzJh0nX4hAK6gLM0tts=;
+        b=hB47dHD32Ytcb3evdi3JrlYrYXAOwf2CzIDrkA8aXZR3DnqdcrXJqoU7CyUwcBPY0d
+         OqL82YJtC+WCq3TlalKqzxHBi79KIRriDZuHT/WfL3yz73ocMOcqOmWNSKENZRzWRlK3
+         ywba1jLBB5zt4upejbSC3fjq/d1mXmbuTqjg6Li+JRoXQxgXja4fGFyHnFgxqC9L2ST6
+         HSEagZYGbaoB+DFv644vEVIRywR/YZv875QvxKWrIGOU+uKkTghNTJ+xMA5o7fCjZniz
+         ehPkQN9btT6Nh0+CVZaYl9Zmj7N9e5hwDLpEQyFatfmSGx249WSt8ILrddGwKYc5H9Uf
+         kf9g==
+X-Gm-Message-State: AB4q+uFXZ5ELN20uV8FXnIABrLF462IR8Cn/q7q51XduDmxoCdDNq6C3
+	pnFiXv0ohyfufRvBEY+LZ2eNYEWlWTVSQ80RbWlrYpd7+/+K1JGM1LGISQsAviKI
+X-Gm-Gg: AZFdTZddoF0PlEfCoqwyiZDi6+1AZdXRdr3K4oRCvdw/JkWQ0OxSX85tP6mrFmdZjJE
+	Be+/uouB3xe9aGPjl3j/d7jg6JAGrfsoBSezPEH4J1D7oQ6CH+DIsi0XtkXa5G69mBxDMKMLp9n
+	PyBm9Gy7u7SY+pfuxUgBv62t2UIF24IgnjeRDSCGvXHRnD5T5u2f5CrRTTzoquyNRm/4ZM94fQC
+	xLvRiRvTQ511CpXACO5K754g/3U7Y+Ky8+EV/48CuEbzjTEk6AqKRDZBpy2SKnMzvlc9M9OPeBh
+	GW9utQiQ9P7PnKR3B4dGRuDBOA6TAwfZJJzVT0NYph5VRkTlgVhz31dxO61EN7tkqQmXi8i7PBS
+	mhQIODyBc1tKS0NvxyOaJ45CccREsOVbGPw9P4AzKWoATw32qPLclGKOnlsyhFlz1CNigp8mTPa
+	F8juBq34r0J/39HuxK6JZ0fQSmWnTqOVHJnSB/P8ee41thtiyDWEXYO5h40hsZqhgSmICeF6omS
+	j/Q7/slal1Y6o06YtngE6mgSEfOm2BBigV1XU/bfl7C638cYQzc7CXBSeMogV1+ENUSP3+binhY
+	o9I8YTIuxlqZ7jwghqR5eiysPKz0r9c7+VIyL8chzHDnidz+hCAUzQi1fRQWQo7lX3bhVK1zvQW
+	3ruZGMzO0slJ2Ok0fRA==
+X-Received: by 2002:a05:693c:2d8a:b0:389:cc57:b225 with SMTP id 5a478bee46e88-38d7240d5fbmr5932431eec.10.1798643740744;
+        Wed, 30 Dec 2026 07:15:40 -0800 (PST)
 Return-Path: <yamane07ynct@gmail.com>
 Received: from ico (softbank060117076056.bbtec.net. [60.117.76.56])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm48484177eec.6.2026.12.30.07.15.38
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm48484177eec.6.2026.12.30.07.15.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:15:39 -0800 (PST)
+        Wed, 30 Dec 2026 07:15:40 -0800 (PST)
 From: Daisuke Yamane <yamane07ynct@gmail.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Daisuke Yamane <yamane07ynct@gmail.com>
-Subject: [PATCH v2 6/8] elfutils: disable stackprof for native
-Date: Thu, 31 Dec 2026 00:15:25 +0900
-Message-ID: <20261230151527.1135568-7-yamane07ynct@gmail.com>
+Subject: [PATCH v2 7/8] gettext: do not detect libacl, libattr, json-c and libcurl
+Date: Thu, 31 Dec 2026 00:15:26 +0900
+Message-ID: <20261230151527.1135568-8-yamane07ynct@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261230151527.1135568-1-yamane07ynct@gmail.com>
 References: <20261230151527.1135568-1-yamane07ynct@gmail.com>
@@ -62,38 +63,104 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 15:15:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253860
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253861
 Content-Type: text/plain; charset="utf-8"
 
-elfutils-native linked eu-stackprof, a profiler, with libpfm of the build
-host when that was installed there.
+gettext-native was linked with libattr, json-c and libcurl of the build
+host when their headers were installed there:
 
-Even without libpfm the result depended on the host: configure only builds
-eu-stackprof when the compiler has the C++20 <format> header. GCC has it
-since version 13, but supported hosts such as Debian 12 have an older one.
+- libattr: disable xattr support unless the selinux PACKAGECONFIG, which
+  depends on attr, is enabled.
+- json-c and libcurl: they are only used by the C version of the spit
+  program, which has no option to disable it, so add one with a patch. The
+  Python version is installed instead, as before on hosts without them.
 
-Nothing uses the native eu-stackprof, so do not build it.
+gettext-native was not linked with libacl by default, but libacl was
+detected when selinux was enabled. Give libacl a PACKAGECONFIG of its own.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.6)
 Signed-off-by: Daisuke Yamane <yamane07ynct@gmail.com>
 ---
- meta/recipes-devtools/elfutils/elfutils_0.197.bb | 3 +++
- 1 file changed, 3 insertions(+)
+ ...-gettext-tools-add-disable-spit-in-c.patch | 39 +++++++++++++++++++
+ meta/recipes-core/gettext/gettext_1.0.bb      |  5 ++-
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 meta/recipes-core/gettext/gettext/0001-gettext-tools-add-disable-spit-in-c.patch
 
-diff --git a/meta/recipes-devtools/elfutils/elfutils_0.197.bb b/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-index 7514eb387e..f4a0b13f44 100644
---- a/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-+++ b/meta/recipes-devtools/elfutils/elfutils_0.197.bb
-@@ -27,6 +27,9 @@ SRC_URI[sha256sum] = "1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b
- inherit autotools gettext ptest ptest-skip-executable pkgconfig
+diff --git a/meta/recipes-core/gettext/gettext/0001-gettext-tools-add-disable-spit-in-c.patch b/meta/recipes-core/gettext/gettext/0001-gettext-tools-add-disable-spit-in-c.patch
+new file mode 100644
+index 0000000000..be86852cb6
+--- /dev/null
++++ b/meta/recipes-core/gettext/gettext/0001-gettext-tools-add-disable-spit-in-c.patch
+@@ -0,0 +1,39 @@
++From 861925fcc086756dac3bea167dd2e0072111dffa Mon Sep 17 00:00:00 2001
++From: Daisuke Yamane <yamane07ynct@gmail.com>
++Date: Wed, 30 Dec 2026 13:26:13 +0900
++Subject: [PATCH] gettext-tools: Add configure option --disable-spit-in-c.
++
++'configure' uses libjson-c and libcurl whenever it finds them, and there
++is no option to prevent it. In the Yocto Project, which cross-builds Linux
++distributions, 'spit' was linked with the libraries installed on the build
++machine, although they were not in the sysroot, and did not run on
++machines without them.
++
++* gettext-tools/configure.ac: Add option --disable-spit-in-c.
++(BUILD_SPIT_IN_C): Set to false if the option is given.
++
++Upstream-Status: Submitted [https://lists.nongnu.org/archive/html/bug-gettext/2026-12/msg00009.html]
++
++AI-Generated: Uses Claude Code (Claude Opus 5.6)
++Signed-off-by: Daisuke Yamane <yamane07ynct@gmail.com>
++---
++ gettext-tools/configure.ac | 6 +++++-
++ 1 file changed, 5 insertions(+), 1 deletion(-)
++
++diff --git a/gettext-tools/configure.ac b/gettext-tools/configure.ac
++index f30f3a6..76fd668 100644
++--- a/gettext-tools/configure.ac
+++++ b/gettext-tools/configure.ac
++@@ -563,7 +563,11 @@ fi
++ AC_MSG_RESULT([$gt_libcurl_found])
++ 
++ dnl Check in which form to install the 'spit' program.
++-AM_CONDITIONAL([BUILD_SPIT_IN_C], [test -n "$LIBJSON_C" && test -n "$LIBCURL"])
+++AC_ARG_ENABLE([spit-in-c],
+++  [  --disable-spit-in-c     do not build the C version of 'spit'],
+++  [], [enable_spit_in_c=yes])
+++AM_CONDITIONAL([BUILD_SPIT_IN_C],
+++  [test "$enable_spit_in_c" != no && test -n "$LIBJSON_C" && test -n "$LIBCURL"])
++ 
++ dnl Check for Emacs and where to install .elc files.
++ dnl Sometimes Emacs is badly installed. Allow the user to work around it.
+diff --git a/meta/recipes-core/gettext/gettext_1.0.bb b/meta/recipes-core/gettext/gettext_1.0.bb
+index 4bfcee20ee..7613365738 100644
+--- a/meta/recipes-core/gettext/gettext_1.0.bb
++++ b/meta/recipes-core/gettext/gettext_1.0.bb
+@@ -21,6 +21,7 @@ RCONFLICTS:${PN} = "proxy-libintl"
  
- EXTRA_OECONF = "--program-prefix=eu-"
-+# Nothing uses the native eu-stackprof. The build host would decide whether it is built
-+# and whether it is linked with libpfm.
-+EXTRA_OECONF:append:class-native = " --disable-stackprof"
+ require gettext-sources.inc
+ SRC_URI += " \
++           file://0001-gettext-tools-add-disable-spit-in-c.patch \
+            file://use-pkgconfig.patch \
+            file://run-ptest \
+            file://serial-tests-config.patch \
+@@ -38,6 +39,7 @@ export OBJC = "${CC}"
  
- # Only used at runtime for make check but we want deterministic makefiles for ptest so hardcode
- CACHED_CONFIGUREVARS += "ac_cv_prog_HAVE_BUNZIP2=yes"
+ EXTRA_OECONF += "--without-lispdir \
+                  --disable-csharp \
++                 --disable-spit-in-c \
+                  --disable-libasprintf \
+                  --disable-java \
+                  --disable-native-java \
+@@ -70,7 +72,8 @@ PACKAGECONFIG[libxml] = "--without-included-libxml,--with-included-libxml,libxml
+ # or problems if $libdir isn't $prefix/lib.
+ PACKAGECONFIG[libunistring] = "--with-libunistring-prefix=${STAGING_DIR_HOST},--with-included-libunistring,libunistring"
+ PACKAGECONFIG[msgcat-curses] = "--with-libncurses-prefix=${STAGING_DIR_HOST},--disable-curses,ncurses,"
+-PACKAGECONFIG[selinux] = "--with-selinux,--without-selinux --disable-acl,attr libselinux"
++PACKAGECONFIG[selinux] = "--with-selinux,--without-selinux --disable-xattr,attr libselinux"
++PACKAGECONFIG[acl] = "--enable-acl,--disable-acl,acl"
+ 
+ do_install:append:libc-musl () {
+ 	rm -f ${D}${libdir}/charset.alias
 -- 
 2.43.0
 
