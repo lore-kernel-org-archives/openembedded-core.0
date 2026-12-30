@@ -1,89 +1,153 @@
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.16084.1798641402276891825
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.16763.1798643732316060719
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 06:36:42 -0800
+ Wed, 30 Dec 2026 07:15:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=SuMO7pd/;
- spf=pass (domain: gmail.com, ip: 209.85.218.42, mailfrom: t.f.g.geelen@gmail.com)
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5235be7be9so829114166b.2
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 06:36:42 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=XaFspTCW;
+ spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: yamane07ynct@gmail.com)
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38d03109f4cso3370256eec.0
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 07:15:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798641401; x=1799246201; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798643732; x=1799248532; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ybz4LmGag9Gmli/FhYny5w+0QV2lfC0f0lRkPUXyn0s=;
-        b=SuMO7pd//BXP1oLmbVs5AmyV3PTSHqjpxGjAR6CpVMpjvYvmTnEUxpOwKUE8n4DzBn
-         zPVncSodP3SzkDtCTaZh4TC/taVltgu4h2vQD4I0oIS2axY+cr1mK8Ds+2GotMrfNnyT
-         2ALRAIYgPthaJ4aEWJGE/0hLmWolpe1vrDzJYa2KPsBJsrInImE/50l1YDUode1hI46d
-         q1hwMgI5r7AUnCLcktz0YGuu+LvlLIfEz25GdrUYC9awoVkwkqHG5dbVaYcmwgXrywfZ
-         vYpIBLIR0IUURAWPf4ODimP72sxgEkCf2nmoQd8m9JK34KEVYorHsaNVSZcslWRDUksW
-         p0Dg==
+        bh=9WAh7lchyX4vm+LoSS6wBPQs3z4LSmCPve8gtTUDIXE=;
+        b=XaFspTCWZR6QJfwCRx7QCN/qhwZCS0sNvD6+BFPkPsjm8kKMc0CQBhZtNmarIQAyYc
+         4AbegVd9KHbCVI+yPf59OyNLauOT+w6YYwVmDnVhqSQkTxpoYilfyupGNUSpfGEHmng7
+         +TSPbtJ8HyvsUwigD96lpCyFiMuP9giAmqo2fzdplWCMK5WQWhL7WOmA2396j1FtltwU
+         GB23CRRrFQIiwX56mSCuI2sHLAvbSyn7oB44879w/lJaGjWAYsTo7RNi9EUi6WniPAS0
+         tnTee7zCCJ9DLnn3J/j8pkXsnNRqyL8GN1GmseCg6xkbxKT5JybcPbNUG7yUatQpibgc
+         tPRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798641401; x=1799246201;
+        d=1e100.net; s=20260707; t=1798643732; x=1799248532;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ybz4LmGag9Gmli/FhYny5w+0QV2lfC0f0lRkPUXyn0s=;
-        b=IMr4a++wg3OPvRNd4PDIWaj2rNbtvK02USYHi0itCgw2vhFgj4FwxcaA5HYmoINUF7
-         VyYGHPwfqdwL46vNqHi0anBMLyv3MkF2NzWQnYk/Sz7CBedHJrQLzrpCrI3GEd28Pq4t
-         jWVvNgbga8Dtn/BhMQ0VXGqSs1VdHquKuNNiKohSKz+1t9f1uJiLk6iVfrkHDA++37Xk
-         cvHt5IBOCrt61uLs/1q6TJ/QoHP7+AC2eMkUDVFZK9LSh1wgTBEKPQ6RAJ6g8x9oqa9M
-         aFd44Spo0T7K4m6y46wnkob71oPWgAbiZpCdRNFW+QSh2/XXHCfeux2ian1xhXEMp1Jg
-         C5vg==
-X-Gm-Message-State: AB4q+uGemrIdMR0jWDrVExgzS0vHPilxYI0fyxfDYqumqmE09eJgNVS7
-	P+UNDztVl/Rs1+royjcxjGm+l08DcFkxK5h0E6upfWnXnfcjauX8Z23I5P922g==
-X-Gm-Gg: AZFdTZdhWsbZGr+K+DZXrn3NjJ2cAfMK71iNE2Ij8C/zsuzIYpx0Hw5K0bRXKthrbI8
-	TEhDYAcdld6esSfHcORzWhcKmo3OiHnhCuQpt9GeT3ka2qmvKhL53iE7Fms/bidkOimH0mxRJsJ
-	f8suHvb0vQTfzL5uwVlwwiyLF6zpMijjub4gSTPzoCgy4scDW0Io0Nu47gsZdihpNLK80xdRq3T
-	95ON1DMebTvto1FPifVzgmqhp01s7RKFEpxrLqlc5qpcS3mVV0toTOjEj6oQtF9NDBxi6pHdyu0
-	cdcPiSGbVFhWxiQ3BfoSu7iTykCng2LMWnbTW588rf6LiAXa3CBn9ndeuL2RK35cYeJn/cMMuau
-	52PHDJVMIDSQTq9WxYimeeS7ObJG9xshd8ImY1/+SGuvtRguFs8GVMESq8bZuYPhS6Zs0Sp6ini
-	swzEb8hsNIs83GWJA13mxFUUIK2GwgkHPq1o95fW7IgSWXd6IVVm30jRcprLBRqB1WbH6m/eG1M
-	aB6WrMW3bg2ILPRqUGr9+1I+TXuayC4XbNHKJsFLK+9I9L6ktlwOkw0ZBcVzfYri5in0JCat7PY
-	BcSJCPKfB6qPM7sUo8SqUz72nMvGj5FA+NqR6lW077pKhkTrueuDysSX33NL26AQbVeLZmv80Pc
-	Lc3ycgGqfYUZ3mj//ak59l+O68iCHiJVhj/eWcCrKMdOcXL0=
-X-Received: by 2002:a17:907:3f8d:b0:c55:f01a:d12 with SMTP id a640c23a62f3a-c59ea829f2bmr1728462766b.30.1798641400551;
-        Wed, 30 Dec 2026 06:36:40 -0800 (PST)
-Return-Path: <t.f.g.geelen@gmail.com>
-Received: from control-center (21-174-98-95.ftth.glasoperator.nl. [95.98.174.21])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a637574sm956892066b.60.2026.12.30.06.36.39
+        bh=9WAh7lchyX4vm+LoSS6wBPQs3z4LSmCPve8gtTUDIXE=;
+        b=NptAPWHUbr12Dak4Mfop1g0+YUD3neO/1weWZcZ9DXjTLxXfLDlX9OqWkhafGab359
+         zHpBXBT6Yj7N/gpS8gyPKZg1Jgq+CicaO/y+J7EGzYxLoNbo3nHGzAr7z6bOM8MMNqbK
+         9ybBM3gzf1ukBE4U4dM4PGoJYWHNifp02vSOGI/ppCHD/VwV4es5eh6pRqdKmp/CNf2x
+         EzDlz7M3tMFzYBorg/ZUFQEEy5tIk3PQ15ypsxfvdxkh1y2ua3hiwjJQNAGqa3YAuYOz
+         d/NPUu2LKOSzzD8m0w/lXaEo4ccacxcm9rTfyegMhMT88hqpph8m/KpHsDfj2Sg7+MLI
+         FJkw==
+X-Gm-Message-State: AB4q+uEhgZ7SbPfhGKmWk535mGp3eVTZkj7R+Y/oTTZEYXM/wqfiTKGi
+	2pEqnPHqFN+jfkDWv3fp3Xfa4O8GOIT3TA8zzXQifEOnaum2Ad3ypiuOe/Bv+kr2
+X-Gm-Gg: AZFdTZcN2ab4qQ6EfUZZkZ7TVzdGvRUUCm/EEZAQWQT8SyzW0BgDDzIdZWK+z+P4Zo+
+	b8l2ATz496cYCM79xRvA2PAro7EVwyFptICX6ImRxYW7NqaHVlarbGzJgw/cXdxtmBZF5WXxb+f
+	34ygxJ+5sucRdlfoOiEKQGooJKBgIVnqHpoMbchfIel+MJemDVHHldhWWyukGvT1jAlI0HND3hs
+	RanCBbyCt3HIAk13zKKpi+rrSWU9HRoCha8ZD2TrRfT9fL1EbiW2wsjmtoynFync4nUfopORkM3
+	jhDo+BNjByjSDRqVlfTDUUtEJfvi2XMZtkW+u6Pe//koH7ip2+/onLWKK03EC17PvnGd/sLwSqw
+	5kd1nkqIa/mmFcXXgTNjvsHnVw5IW03iku2ENB0mSMYsfN0N/qhYR9vWk+nuCabtdJhHDmB3k5L
+	gztNt7SGyBKu40c0eS4mFeQ+l0Kp5IlLvI62qCbEIB9lcZIbmd980RLkPUp++1AWR099dNUebb+
+	/T/Tl/mBkm+XvRfrkr3V5Q5tg27c6X3M3qkuQ7xuw+x4hlhsYQttN8zlGbjvELKGxN/4oAuR2QW
+	CTQC3xTGbgkStPstrH24K5mOn897W5KwLnzDMs2gkXcA3gl0iPzZC1h710UCF/63v5nnQNTBSvZ
+	U5xj4G0MFc/pDhqdWBQ==
+X-Received: by 2002:a05:7300:d505:b0:38a:9316:a3c7 with SMTP id 5a478bee46e88-38b18309a11mr38433344eec.21.1798643731429;
+        Wed, 30 Dec 2026 07:15:31 -0800 (PST)
+Return-Path: <yamane07ynct@gmail.com>
+Received: from ico (softbank060117076056.bbtec.net. [60.117.76.56])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm48484177eec.6.2026.12.30.07.15.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 06:36:40 -0800 (PST)
-From: Tom Geelen <t.f.g.geelen@gmail.com>
+        Wed, 30 Dec 2026 07:15:31 -0800 (PST)
+From: Daisuke Yamane <yamane07ynct@gmail.com>
 To: openembedded-core@lists.openembedded.org
-Cc: Tom Geelen <t.f.g.geelen@gmail.com>
-Subject: [PATCH] cargo-update-recipe-crates: remove unnecessary space
-Date: Wed, 30 Dec 2026 15:36:12 +0100
-Message-ID: <20261230143611.3456785-2-t.f.g.geelen@gmail.com>
+Cc: Daisuke Yamane <yamane07ynct@gmail.com>
+Subject: [PATCH v2 0/8] Check native and cross recipes for libraries of the build host
+Date: Thu, 31 Dec 2026 00:15:19 +0900
+Message-ID: <20261230151527.1135568-1-yamane07ynct@gmail.com>
 X-Mailer: git-send-email 2.53.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 14:36:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253853
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 15:15:39 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253854
 Content-Type: text/plain; charset="utf-8"
 
-This space triggers linters like oelint-adv as generally after a += assignment you don't add the space.
-Remove it from the bbclass.
+Native and cross recipes have no do_package_qa, so nothing notices when
+configure picks up a library from the build host. The binaries then fail
+on another host which reuses the sstate, as reported in [YOCTO #14986].
 
-Signed-off-by: Tom Geelen <t.f.g.geelen@gmail.com>
----
- meta/classes-recipe/cargo-update-recipe-crates.bbclass | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Patch 2 adds a QA check (a warning) for this; patch 1 prepares
+cross.bbclass for it. Patch 3 allows the one intended use it found,
+libgomp in rpm-native. Patches 4-8 fix the recipes it found on an Ubuntu
+24.04 host with about 100 -dev packages installed:
 
-diff --git a/meta/classes-recipe/cargo-update-recipe-crates.bbclass b/meta/classes-recipe/cargo-update-recipe-crates.bbclass
-index 7a3b02b311..9d5fc021f4 100644
---- a/meta/classes-recipe/cargo-update-recipe-crates.bbclass
-+++ b/meta/classes-recipe/cargo-update-recipe-crates.bbclass
-@@ -32,7 +32,7 @@ python do_update_crates() {
-             import bb._vendor.tomli as tomllib
- 
-         c_list = '# from %s' % os.path.relpath(filename, cargo_lock_src_dir)
--        c_list += '\nSRC_URI += " \\'
-+        c_list += '\nSRC_URI += "\\'
-         with open(filename, 'rb') as fp:
-             crates = tomllib.load(fp)
- 
+  qemu-system-native   libpam
+  libarchive-native    libmd
+  elfutils-native      libpfm
+  gettext-native       libattr, json-c, libcurl
+  gdb-cross            xxhash, libipt
+
+Patches 4-8 do not depend on the check and can be taken on their own.
+
+The check does not report the C library, libxcrypt, libgcc_s and
+libstdc++, as uninative provides them. A recipe which uses another library
+of the host on purpose can add it to QA_HOST_LIBS_ALLOWED, as patch 3
+does.
+
+To try it, install libpam0g-dev on the host and build qemu-system-native
+with patches 1-2 only. It must be built, not taken from sstate:
+
+  WARNING: qemu-system-native-... do_populate_sysroot: QA Issue: libraries
+  from the build host are used, they are neither in the recipe nor in its
+  native sysroot:
+    libpam.so.0: needed by /usr/bin/qemu-img ... [host-libs]
+
+Limits of the check:
+- It only finds what the host has: on a minimal host it reports nothing.
+- It only notices a library once a binary is linked with it, so it cannot
+  show that a recipe is safe in every configuration. For example, patch 4
+  also covers lzfse and mpath, which were found by reading meson.build.
+- It compares names, so a library of the host is missed when one with the
+  same name is in the sysroot. dlopen() is not covered.
+
+Tested on x86-64 with:
+- oe-selftest -r insane
+- builds of 181 native recipes and of the cross and crosssdk recipes
+  for x86-64, with no warning left
+- target builds of the recipes of patches 4-8 for qemux86-64: buildhistory
+  shows the same packages before and after
+
+Not tested: aarch64 hosts, musl and the other native recipes of OE-Core.
+
+Changes since v1:
+- Patch 3: use a plain += for QA_HOST_LIBS_ALLOWED instead of
+  :append:class-native.
+- Patch 7: the gettext patch was sent upstream, use the version sent there
+
+Daisuke Yamane (8):
+  classes/cross: use the objdump of the build host
+  classes/insane: add host-libs QA check for native and cross
+  rpm: allow rpm-native to use libgomp of the build host
+  qemu: add PACKAGECONFIGs for auth-pam, lzfse and mpath
+  libarchive: add a PACKAGECONFIG for libmd
+  elfutils: disable stackprof for native
+  gettext: do not detect libacl, libattr, json-c and libcurl
+  gdb: add PACKAGECONFIGs for xxhash and intel-pt
+
+ .../host-libs/host-libs-exe-cross.bb          |  8 ++
+ .../host-libs/host-libs-exe-native.bb         |  8 ++
+ .../host-libs/host-libs-lib-native.bb         |  8 ++
+ .../recipes-test/host-libs/host-libs.inc      | 16 ++++
+ meta/classes-global/insane.bbclass            | 86 ++++++++++++++++++-
+ meta/classes-recipe/cross.bbclass             |  1 +
+ meta/conf/documentation.conf                  |  1 +
+ meta/lib/oeqa/selftest/cases/insane.py        | 52 +++++++++++
+ ...-gettext-tools-add-disable-spit-in-c.patch | 39 +++++++++
+ meta/recipes-core/gettext/gettext_1.0.bb      |  5 +-
+ .../elfutils/elfutils_0.197.bb                |  3 +
+ meta/recipes-devtools/gdb/gdb-common.inc      |  2 +
+ meta/recipes-devtools/qemu/qemu.inc           |  3 +
+ meta/recipes-devtools/rpm/rpm_6.1.1.bb        |  4 +
+ .../libarchive/libarchive_3.8.11.bb           |  1 +
+ 15 files changed, 235 insertions(+), 2 deletions(-)
+ create mode 100644 meta-selftest/recipes-test/host-libs/host-libs-exe-cross.bb
+ create mode 100644 meta-selftest/recipes-test/host-libs/host-libs-exe-native.bb
+ create mode 100644 meta-selftest/recipes-test/host-libs/host-libs-lib-native.bb
+ create mode 100644 meta-selftest/recipes-test/host-libs/host-libs.inc
+ create mode 100644 meta/lib/oeqa/selftest/cases/insane.py
+ create mode 100644 meta/recipes-core/gettext/gettext/0001-gettext-tools-add-disable-spit-in-c.patch
+
 -- 
-2.53.0
+2.43.0
 
