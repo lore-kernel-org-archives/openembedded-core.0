@@ -1,95 +1,137 @@
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.24838.1798670522302244914
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.24855.1798670584747059283
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 14:42:02 -0800
+ Wed, 30 Dec 2026 14:43:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=sx+bs7yQ;
- spf=pass (domain: gmail.com, ip: 209.85.215.180, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce4b60621f4so595525a12.2
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 14:42:02 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FqFYtZCn;
+ spf=pass (domain: gmail.com, ip: 209.85.161.54, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71e0105c82aso3818325eaf.0
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 14:43:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798670584; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PN384LR72Vwb0kKFzfdYHwMX7/aN0OqElIQ8nqytPAYYNim3tTZ5XFl7UPUi7MM51D
+         pu1CTihmngJhvicpqnIfG+OFE5nbhDdbHGpq/JDotWUmjG+4IGbxFpn5cHBVqrfUE0I0
+         KPaQ0/8y6wW1EdqvBmHHWecj+xPdv70TSD/xw8RKx9/zonqvjnmcfoe2k4fRs5Gv/5Zm
+         zIMXqmAI3cdQVJytTaD4QPw4Bqaea+8p2vo8Hsjt/sQaP9XqzJtGYRuYK1zLdjC9uG6l
+         3WuRpEsoEO8ZQZxF0cxRhxqsKlCbsM/6P/9so98zA7hiWedgWt3ztXwXJaoQcG0kxyi5
+         QF0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4c/wN4r0+oTEsHr1V3Hg5A+y2/N6HyxYhf7j5Jo20xs=;
+        fh=TGF7TVa5Eshw5M6K2XLmjdIMKFhrsPaliuC+tv7wzuY=;
+        b=Tng0FuYzisg2g1Xzuvq5EoRvzN7UoEzjqDgNPitNfhxzITBY1wbmaUMiIraoNOLnCM
+         ICIqsjECj993jzm8id+JhWrOY+XGgx5fPjxqckR3md0gfZ6DTw38yCaXEN+dnSzJ6JC1
+         2kvS8CRqc8IGfADH+vhF3/52mzmEIAZsml7dr5ltaW/YsDzUvPTE0AKaucKTJdRDpif1
+         iHvAcHW/7yeXKfkO409eBRRRsV4OirCPhxOaEUGK3fpAI43xAW+WSI95gtwcU4t/CIk9
+         citKqLMOEl/JTXbN1HGnF+IqLLniSWF8UMFLEMVzVJ4K5g+aNJRYSxn+N0LxYELIfYOE
+         DrEQ==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798670522; x=1799275322; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UrU1/Yt5hpivADCFEuiMt6QTWHsELH6o6+wluTO9hSI=;
-        b=sx+bs7yQZWqOZImLUEM0oFWd0/2sko5l2CUDt2T1P/6z2TflsPuua8mYHuIUVKyGVR
-         Yx3EzIUByGZCmQrAX1/iudO35yhPRTdxeklPbkuL2fP0UvXmf23fWCUe0DFph0ZphJi5
-         9qopLmPNnbBW547my8FPOOttbe3SMJKMx5EgTo5rOFoHgIRp+/0RQAwjN1ZkZk/58rGP
-         +4QAq8Rugpsd3SLpeEFET28yaWKXdpRSCE5uhsy5KoIv7v64df5/Zhm+f5vcKWt7YSXa
-         eS36mpXAiP6Fem0iZQoDjWNo/dyQuKLuuh/Jqzg48U0bVGD+KSypkgl+k7esHhXC3lne
-         9t+g==
+        d=gmail.com; s=20260707; t=1798670584; x=1799275384; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4c/wN4r0+oTEsHr1V3Hg5A+y2/N6HyxYhf7j5Jo20xs=;
+        b=FqFYtZCnzcs7nGTEHeKETf9qZ+bYxZ2T3WsrXobQTajScdDpa3SLcW6VU/6x9/VuMi
+         eWwr2NTUYXMPVoctxE6FBoUU70EtnFBxG90Jz9+tL+X6BBIytlKnqCrUxubqlXaObge3
+         x8FvQddqZq4LMqWvcMp3eVbSqSRVhhDK6w104RJKmoqDkrxmoo/tPkLFoAn+sn3AhdkR
+         mYVTHVcFbD3aE6+ak8gxyJtPCCUlEwwTCsDAkJnlH7JquaMblbfwHQFTCeCKGxwRmJOo
+         82DsiBpWUzSZM8IneZnv4jslKZmD/bchSSaqKh6yZHDOukmQLGjObH90oHoh8+bzJk0d
+         C3Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798670522; x=1799275322;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UrU1/Yt5hpivADCFEuiMt6QTWHsELH6o6+wluTO9hSI=;
-        b=KlXZYX3HZr9VV497t8ezE+5XRuFaTy6ayJzaQGl1DQyjkO/9q3HeahPIAm+5JW1euP
-         Mw9ql27OBkH8PNjFmed9K4hsL8mEKkQbEaUQ05UXIrny6g0pj9cCPTr8wuoCFjz6fWFs
-         b4xvDMjTtuLMW8tCzvwQ4MvDiWTwBlmHAYbs84Q2fcKrNlZIOxYDAwK+vZ4KpHpcp4sJ
-         Nx41l8QdgBqlxCCKcaZGqT4/869vCAMJd5/yVyyI72WU0unvai6umLPSvEFZ65aRR40Z
-         39c7EWzu8iP2I5+xT/beq8JKk/bA6T5mmg3DeUq+aYc1wEU5Dvg50cHJ+WkVjDl1l769
-         sE4A==
-X-Gm-Message-State: AB4q+uEDVFYpCzk9Eto2jseuIsCkp8geLCd0kHxCHYTAoKZ53Zh4Kaou
-	uPJVt9xUu0Wii8j+BUcIdHU720tj+3/ydAQem39JBrrb4FFo6eK5ZLGKzpwuVUE9
-X-Gm-Gg: AZFdTZdl9Qs+olM1wyT3X9qis/PnF0+CZF2o5d2+EaR9ySVyvYG+UbXq8mk66h7VRfV
-	ppGkf3PUuKLrWAjmU1K1u9PYlHeGui6oRo0SYbcpUpL0RXIns5MzhyOHkZs8FmsIdoU48H/bAeI
-	+/C8pKJpesTPwpWmub9Wnjivb8OCyxRpN1snzySp7ZPZZi64PvrjloMhW0w7b5dJ0M6osESn+Bt
-	XC4NaDCzvjenBE5MzWjT7EqY9VUmmyml3ckPSkweFqApWtiXxu4++bVEAFO3xYf4vvuB11Ogmts
-	vFLJHc/R0bCwMNmT6NGhP4odZo8dqTa/YGNoCXOufNgYj+qGR4fvG2mMHF5TmdPretp44/GEYoK
-	UKt54eAPJsxnAqulG6Qepqhw8IXdhrVOVH6GOgpKN0TNjiza8urWdmJKcgPxdF03gYcoTxhHK2+
-	bnL7eJazzqGSEUlmI/2ulPTDPdl974rlzwK0PfZBVdaSsxkU2fZ2BH65Cb3+hsURHMhOwnQupAT
-	771G63KiCXrnk56A6pUM+ZDrdNwt//X2OON6JqULxXsW4c2toTqA4lNqbvV4eiB7KKbESN1iWWY
-	DEk9SgqLGCy0UX+OfIPPoyVM7kqDA6shWYig4EQYgv5lu1IPkF53hae1VxdtqE3oCDGa9BfiKNm
-	iu8MJnlOrD270nQ1rdObgeXZHqP66H9tn4yjkNejJLEY=
-X-Received: by 2002:a05:6a21:c47:10b0:425:4627:4d94 with SMTP id adf61e73a8af0-430e03d10ccmr15705233637.85.1798670521584;
-        Wed, 30 Dec 2026 14:42:01 -0800 (PST)
-Return-Path: <ankur.tyagi85@gmail.com>
-Received: from NVAPF55DW0D-IPD.. ([147.161.217.9])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0a102a8sm4522323a12.9.2026.12.30.14.41.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:42:01 -0800 (PST)
-From: ankur.tyagi85@gmail.com
-To: openembedded-core@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [OE-core][PATCH v2] mtools: upgrade 4.0.50 -> 4.0.51
-Date: Thu, 31 Dec 2026 11:41:45 +1300
-Message-ID: <20261230224145.1554981-1-ankur.tyagi85@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1798670584; x=1799275384;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4c/wN4r0+oTEsHr1V3Hg5A+y2/N6HyxYhf7j5Jo20xs=;
+        b=uJy2MrroX+fI4Vau/lVxE5q3yIDwx/l7A48YY7b97kMYYtwD64cMfV5fxlNB32KF4v
+         LjD1ZLd9G3J+7EjKHz1UxarbiMmUy451cI3w77iAUmkXgGhoBt4hlTyttwLOY+gGshjY
+         miVeYyFlYeyt/vU8jsaMzcsIWgy/TPlqmGvlFJHtb4IoeQ4dnmmBLry3ieYxERvOSsVw
+         P3OSbYd52UWZjGxlpQRa0Nq9k62qs+X6Ks20kPnmGLa9BQ9niOtonSPCo1ybpgOh722Z
+         B+/042Bur5lE+MgvWD99+LbQcO9LxvavZflmIOW8b4zBMdisG+uuiv4H2A9+1ck5+IWV
+         7CBg==
+X-Gm-Message-State: AB4q+uEkqGLRXCQu8vKuZwnczXzx5Zh5p7wCHN3aHyjMlU5/Q4tIbifQ
+	spjN2MhEWso17N0cTUZn/sEkxJ4wv54PKHFp+PapTFVzEL5CCxqPnLEo2bwN9igsc2aZMZIN8m7
+	VbIOSko/aIkc5A14G8dio+27sU2VNkbBzS1pp
+X-Gm-Gg: AZFdTZeDxRej0UEFjxxyy5SrwUnGPe3Y9qbU3ZxbRYzcrr3vFNHz5AP2eaplpJ6NTS2
+	mURXMhY2zzxcz6caaEo9GaJ6pTqmoEoM8f95p7SoN+KKR1Xgh/c6GmDDoxj7hjm1lBzuE/ksumf
+	ffEnG4GlZWRe2aiI1cOdqRbH+hWZal62MHXZt58AV8DJMaAqGAvYhh9I78ygbmdlaJSRpMu2j+l
+	7sXGJx9tkDzdkbk7bt7/I/rLHXrRniVPnSwpYZyiHFJQ+aMVQcOXLQiYq+oskPjV3RJg/y7donB
+	5d4aWG348i5CEbbmFHHXNifQHKzHwfzWmzUBwuD2olWPHdW4iE/XVSTI1T+cmhc6QCERkc8KyIp
+	mtR9nyY7tmaKzUf4FUfBMA4++xxwmUwuOjIMqFEGeFnDMiDHKPfsnW4XZQ7aVlBG+AZmya/nrxs
+	JOFr0woCA3/HUOfl+92cR3UkD7FMGO+Q8Zaq/Tobmk3+M=
+X-Received: by 2002:a05:6820:3385:20b0:71c:2198:c597 with SMTP id
+ 006d021491bc7-73abd9df875mr16298641eaf.8.1798670583977; Wed, 30 Dec 2026
+ 14:43:03 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 22:42:11 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253865
-Content-Type: text/plain; charset="utf-8"
-
+References: <20261230091013.1040055-1-ankur.tyagi85@gmail.com>
+ <20261230091013.1040055-11-ankur.tyagi85@gmail.com> <DNY6HHQKMQGV.20KK7PH9FAYB@bootlin.com>
+In-Reply-To: <DNY6HHQKMQGV.20KK7PH9FAYB@bootlin.com>
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Date: Thu, 31 Dec 2026 11:42:52 +1300
+X-Gm-Features: Aa3M54qYUKP5IVvRRc1ni3LSnuht2azO78zSmMlKjHHSbPKTibDbL_v7TMH8pJY
+Message-ID: <CADySD0HwtjnUP4gNAZS0QX+HANziX2S6RpZef1hiOaRKwwLYCw@mail.gmail.com>
+Subject: Re: [OE-core][PATCH 11/14] mtools: upgrade 4.0.50 -> 4.0.51
+To: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Cc: openembedded-core@lists.openembedded.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+List-Id: <openembedded-core.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 22:43:10 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253866
 
-Refresh disable-hardcoded-configs.patch for v4.0.51
+On Thu, Dec 31, 2026 at 4:38=E2=80=AFAM Mathieu Dubois-Briand
+<mathieu.dubois-briand@bootlin.com> wrote:
+>
+> On Wed Dec 30, 2026 at 10:10 AM CET, Ankur Tyagi via openembedded-core wr=
+ote:
+> > From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+> >
+> > Improvements since the 4.0.50 release are:
+> > - Minor manpage fixes (contributed by manpage-l10n project)
+> > - Fixes for dealing with edge cases and bad input
+> >
+> > Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
+> > ---
+>
+> Hi Ankur,
+>
+> Thanks for the upgrade.
+>
+> It looks like some patch is not applying correctly after the upgrade:
+>
+> ERROR: mtools-native-4.0.51-r0 do_patch: Applying patch '/srv/pokybuild/y=
+octo-worker/genericx86-64/build/layers/openembedded-core/meta/recipes-devto=
+ols/mtools/mtools/disable-hardcoded-configs.patch' on target directory '/sr=
+v/pokybuild/yocto-worker/genericx86-64/build/build/tmp/work/x86_64-linux/mt=
+ools-native/4.0.51/sources/mtools-4.0.51'
+> CmdError('quilt --quiltrc /srv/pokybuild/yocto-worker/genericx86-64/build=
+/build/tmp/work/x86_64-linux/mtools-native/4.0.51/recipe-sysroot-native/etc=
+/quiltrc push', 1, 'stdout: Applying patch disable-hardcoded-configs.patch
+> patching file config.c
+> Hunk #1 FAILED at 849.
+> 1 out of 1 hunk FAILED -- rejects in file config.c
+>
+> https://autobuilder.yoctoproject.org/valkyrie/#/builders/4/builds/5297
+>
+> Can you have a look at the issue?
 
-Improvements since the 4.0.50 release are:
-- Minor manpage fixes (contributed by manpage-l10n project)
-- Fixes for dealing with edge cases and bad input
+Hi Mathieu,
 
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
----
- .../mtools/{mtools_4.0.50.bb => mtools_4.0.51.bb}               | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-devtools/mtools/{mtools_4.0.50.bb => mtools_4.0.51.bb} (93%)
+I have sent v2 with the fix.
 
-diff --git a/meta/recipes-devtools/mtools/mtools_4.0.50.bb b/meta/recipes-devtools/mtools/mtools_4.0.51.bb
-similarity index 93%
-rename from meta/recipes-devtools/mtools/mtools_4.0.50.bb
-rename to meta/recipes-devtools/mtools/mtools_4.0.51.bb
-index 8e322a0608..f6b009c4d1 100644
---- a/meta/recipes-devtools/mtools/mtools_4.0.50.bb
-+++ b/meta/recipes-devtools/mtools/mtools_4.0.51.bb
-@@ -24,7 +24,7 @@ RRECOMMENDS:${PN}:libc-glibc = "\
- 	glibc-gconv-ibm866 \
- 	glibc-gconv-ibm869 \
- 	"
--SRC_URI[sha256sum] = "f3a58e6cfc2634b03c240442548e3b00103692357afc28e1e7104744dd6478b5"
-+SRC_URI[sha256sum] = "5771e1d400ff754fccb6db31d2c69e6c246ef48c427f1338844747ec85eaa5b0"
- 
- SRC_URI = "${GNU_MIRROR}/mtools/mtools-${PV}.tar.bz2 \
-            file://mtools-makeinfo.patch \
+cheers
+Ankur
+
+>
+> Thanks,
+> Mathieu
+>
+> --
+> Mathieu Dubois-Briand, Bootlin
+> Embedded Linux and Kernel engineering
+> https://bootlin.com
+>
