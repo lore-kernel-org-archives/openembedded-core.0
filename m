@@ -1,40 +1,40 @@
-Received: from a27-30.smtp-out.us-west-2.amazonses.com (a27-30.smtp-out.us-west-2.amazonses.com [54.240.27.30])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10153.1798607927805067172
+Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10144.1798607928081046603
  for <openembedded-core@lists.openembedded.org>;
- Tue, 29 Dec 2026 21:18:47 -0800
+ Tue, 29 Dec 2026 21:18:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=EdR+Zno+;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=gXrRFR6a;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.30, mailfrom: 010101a2c562f68c-fc581159-8dd5-4663-a8ad-03acecb5efa7-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=RWh61tYd;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=ssSgQCRz;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a2c562f784-0d43a93b-5a08-46ff-8980-f2a17e368734-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1798607927;
 	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=/sgs9azHkbrcxIQOUohHZZSre0m2Ryf9q5/rMlT+JpM=;
-	b=EdR+Zno+pK6iigCd4tokfBTqKJReynrzEbSkoFa8TbVQx+0+MEFFBz2xwZ+gJI5s
-	LXIUqCaUrKWQKUUvy6MVu5AcVXzcbhI1Iq9vFkWqDVpmvNOKqXaU/LJOuLUPetM5UH0
-	AfokYdgEiqZrq1MI9G0pPwT/f+A7FaSSWEUv62lc=
+	bh=aFn5phO+ow0VFIKA09Xu/rvvARyMd8YSg+Q0EJVSRZQ=;
+	b=RWh61tYdaSx0Xp9s2M6sMXFQ6aY0Wuhr9zJ7RDSfHZPD6amVR7QHIgcW37R0qrAg
+	EKc91D0575LEqNTUi0W8auhRWaqAr+KkqSdbM+HgySYLuQeKSdoLXh5dJm0ofQr74lE
+	UJoeV7r7UJp4b84meMCMnqypL3efDPyHY6zSe2F4=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798607927;
 	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=/sgs9azHkbrcxIQOUohHZZSre0m2Ryf9q5/rMlT+JpM=;
-	b=gXrRFR6a4O//Ynil/Bht46YQlS53FF2z9l5n33BoUaWDJ+cplD1cqe5YvKvdosqC
-	HNB/Wqq4RrXQeBJR8okInbDBdwPNeUuTlE65M/fhwnGHRtxDIrLzCai4BUn7L9sNNAT
-	1fjENh2rN6SVEj/kuAMzQGsGNBZ3AgKMyX9kjsQc=
-Content-Type: multipart/mixed; boundary="===============6099336691978772199=="
+	bh=aFn5phO+ow0VFIKA09Xu/rvvARyMd8YSg+Q0EJVSRZQ=;
+	b=ssSgQCRzVGwyEjmu/qHycJiBusy2F6wnEGQ2Rba2a4s9ZiZmVDiCvB+yUDsDDzEB
+	ZmtewDNmcdp9+y1Oj64MTmpJ7Z+qkgxsA2InRd5ntMJkuHllQ84P0MV45lr5O9HPR1K
+	C5lgUIsSmUNwt83fuNHsubIVPmWeWTmMsV+8sZLU=
+Content-Type: multipart/mixed; boundary="===============8657866151123133559=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
 To: openembedded-core@lists.openembedded.org
-Subject: [AUH] enchant2: upgrading to 2.8.23 SUCCEEDED
-Message-ID: <010101a2c562f68c-fc581159-8dd5-4663-a8ad-03acecb5efa7-000000@us-west-2.amazonses.com>
-Date: Wed, 30 Dec 2026 05:18:46 +0000
+Subject: [AUH] libatomic-ops: upgrading to 7.10.2 SUCCEEDED
+Message-ID: <010101a2c562f784-0d43a93b-5a08-46ff-8980-f2a17e368734-000000@us-west-2.amazonses.com>
+Date: Wed, 30 Dec 2026 05:18:47 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.30-54.240.27.30
+X-SES-Outgoing: 2026.12.30-54.240.27.29
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 05:18:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253806
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253807
 
---===============6099336691978772199==
+--===============8657866151123133559==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +42,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *enchant2* to *2.8.23* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *libatomic-ops* to *7.10.2* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-enchant2-upgrade-2.8.21-2.8.23.patch
+    - apply the patch: git am 0001-libatomic-ops-upgrade-7.10.0-7.10.2.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,158 +63,117 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From fde5a80c6703ca17082cfe6a2de75d2802cd62cf Mon Sep 17 00:00:00 2001
+From 02e1d7000995a487c4167481ad4c387d91f48dba Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Wed, 30 Dec 2026 05:14:18 +0000
-Subject: [PATCH] enchant2: upgrade 2.8.21 -> 2.8.23
+Date: Wed, 30 Dec 2026 05:17:10 +0000
+Subject: [PATCH] libatomic-ops: upgrade 7.10.0 -> 7.10.2
 
-2.8.23 (December 14, 2026)
---------------------------
-
-This release improves tag normalization, by making it less eager. This means
-that only tags where the part after the language looks like a region (either
-two letters or three digits) is normalized; but e.g. `ca-valencia` is not
-converted to `ca_VALENCIA`, and `en-my-novel` is not converted to
-`en_MY-novel`. Many thanks to Stefan Zipproth for the analysis and suggested
-fix, plus new tests.
-
-2.8.22 (December 12, 2026)
---------------------------
-
-This release fixes some memory leaks. Thanks to Christian Hergert and
-Claudio Saavedra for the reports and fixes.
+== [7.10.2] 2026-12-29 ==
+== [7.8.6] 2026-12-29 ==
+== [7.6.18] 2026-12-29 ==
+== [7.4.22] 2026-12-28 ==
+== [7.2m] 2026-12-28 ==
 ---
- .../enchant/{enchant2_2.8.21.bb => enchant2_2.8.23.bb}          | 2 +-
+ .../{libatomic-ops_7.10.0.bb => libatomic-ops_7.10.2.bb}        | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-support/enchant/{enchant2_2.8.21.bb => enchant2_2.8.23.bb} (91%)
+ rename meta/recipes-support/libatomic-ops/{libatomic-ops_7.10.0.bb => libatomic-ops_7.10.2.bb} (92%)
 
-diff --git a/meta/recipes-support/enchant/enchant2_2.8.21.bb b/meta/recipes-support/enchant/enchant2_2.8.23.bb
-similarity index 91%
-rename from meta/recipes-support/enchant/enchant2_2.8.21.bb
-rename to meta/recipes-support/enchant/enchant2_2.8.23.bb
-index 49d953a6c8..110eb010a1 100644
---- a/meta/recipes-support/enchant/enchant2_2.8.21.bb
-+++ b/meta/recipes-support/enchant/enchant2_2.8.23.bb
-@@ -12,7 +12,7 @@ DEPENDS = "glib-2.0 groff-native"
- inherit autotools pkgconfig github-releases
+diff --git a/meta/recipes-support/libatomic-ops/libatomic-ops_7.10.0.bb b/meta/recipes-support/libatomic-ops/libatomic-ops_7.10.2.bb
+similarity index 92%
+rename from meta/recipes-support/libatomic-ops/libatomic-ops_7.10.0.bb
+rename to meta/recipes-support/libatomic-ops/libatomic-ops_7.10.2.bb
+index 48523da248..dd5c8fdf6a 100644
+--- a/meta/recipes-support/libatomic-ops/libatomic-ops_7.10.0.bb
++++ b/meta/recipes-support/libatomic-ops/libatomic-ops_7.10.2.bb
+@@ -13,7 +13,7 @@ SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/libatomic_ops-${PV}.tar.gz \
+            "
+ GITHUB_BASE_URI = "https://github.com/bdwgc/libatomic_ops/releases"
  
- SRC_URI = "${GITHUB_BASE_URI}/download/v${PV}/enchant-${PV}.tar.gz"
--SRC_URI[sha256sum] = "dd2a762697c463148a8f59867089a5ebf2dd1449d869f93764b76c12bcf8acc0"
-+SRC_URI[sha256sum] = "aa9a4947d0eba335424ac8ea8710c233dd72de0c4c8bceaec59de2a12389e7fc"
+-SRC_URI[sha256sum] = "0db3ebff755db170f65e74a64ec4511812e9ee3185c232eeffeacd274190dfb0"
++SRC_URI[sha256sum] = "f42f07e6ebe9ae10d36ba234bfa233c9f8d46f54b0298956ee373b42baaac6e8"
  
- GITHUB_BASE_URI = "https://github.com/rrthomas/enchant/releases"
+ CVE_PRODUCT = "libatomic_ops"
  
 -- 
 2.47.1
 
 
---===============6099336691978772199==
+--===============8657866151123133559==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/enchant2/enchant2-dbg: PKGSIZE changed from 532896 to 537288 (+1%)
-packages/x86-64-v3-poky-linux/enchant2/enchant2-dbg: PV changed from "2.8.21" to "2.8.23"
-packages/x86-64-v3-poky-linux/enchant2/enchant2-dbg: PKGV changed from 2.8.21 [default] to 2.8.23 [default]
-packages/x86-64-v3-poky-linux/enchant2/enchant2-dbg: FILELIST: removed "/usr/lib/.debug/libenchant-2.so.2.8.21", added "/usr/lib/.debug/libenchant-2.so.2.8.23"
-packages/x86-64-v3-poky-linux/enchant2/enchant2-dev: PV changed from "2.8.21" to "2.8.23"
-packages/x86-64-v3-poky-linux/enchant2/enchant2-dev: PKGV changed from 2.8.21 [default] to 2.8.23 [default]
-packages/x86-64-v3-poky-linux/enchant2/enchant2-doc: PV changed from "2.8.21" to "2.8.23"
-packages/x86-64-v3-poky-linux/enchant2/enchant2-doc: PKGV changed from 2.8.21 [default] to 2.8.23 [default]
-packages/x86-64-v3-poky-linux/enchant2/enchant2-locale: PV changed from "2.8.21" to "2.8.23"
-packages/x86-64-v3-poky-linux/enchant2/enchant2-locale: PKGV changed from 2.8.21 [default] to 2.8.23 [default]
-packages/x86-64-v3-poky-linux/enchant2/enchant2-src: PKGSIZE changed from 626998 to 629866 (+0%)
-packages/x86-64-v3-poky-linux/enchant2/enchant2-src: PV changed from "2.8.21" to "2.8.23"
-packages/x86-64-v3-poky-linux/enchant2/enchant2-src: PKGV changed from 2.8.21 [default] to 2.8.23 [default]
-packages/x86-64-v3-poky-linux/enchant2/enchant2-src: FILELIST: directory renamed /usr/src/debug/enchant2/2.8.21/src -> /usr/src/debug/enchant2/2.8.23/src, directory renamed /usr/src/debug/enchant2/2.8.21/libgnu -> /usr/src/debug/enchant2/2.8.23/libgnu, directory renamed /usr/src/debug/enchant2/2.8.21/providers -> /usr/src/debug/enchant2/2.8.23/providers, directory renamed /usr/src/debug/enchant2/2.8.21/lib -> /usr/src/debug/enchant2/2.8.23/lib
-packages/x86-64-v3-poky-linux/enchant2/enchant2-staticdev: PV changed from "2.8.21" to "2.8.23"
-packages/x86-64-v3-poky-linux/enchant2/enchant2-staticdev: PKGV changed from 2.8.21 [default] to 2.8.23 [default]
-packages/x86-64-v3-poky-linux/enchant2/enchant2: PKGSIZE changed from 152003 to 156099 (+3%)
-packages/x86-64-v3-poky-linux/enchant2/enchant2: PV changed from "2.8.21" to "2.8.23"
-packages/x86-64-v3-poky-linux/enchant2/enchant2: PKGV changed from 2.8.21 [default] to 2.8.23 [default]
-packages/x86-64-v3-poky-linux/enchant2/enchant2: FILELIST: removed "/usr/lib/libenchant-2.so.2.8.21", added "/usr/lib/libenchant-2.so.2.8.23"
-packages/x86-64-v3-poky-linux/enchant2: SRC_URI changed from "https://github.com/rrthomas/enchant/releases/download/v2.8.21/enchant-2.8.21.tar.gz" to "https://github.com/rrthomas/enchant/releases/download/v2.8.23/enchant-2.8.23.tar.gz"
-packages/x86-64-v3-poky-linux/enchant2: PKGV changed from 2.8.21 [default] to 2.8.23 [default]
-packages/x86-64-v3-poky-linux/enchant2: PV changed from "2.8.21" to "2.8.23"
-Changes to packages/x86-64-v3-poky-linux/enchant2 (sysroot):
-  /usr/lib/libenchant-2.so.2 changed symlink target from libenchant-2.so.2.8.21 to libenchant-2.so.2.8.23
-  /usr/lib/libenchant-2.so changed symlink target from libenchant-2.so.2.8.21 to libenchant-2.so.2.8.23
-  /usr/lib/libenchant-2.so.2.8.21 moved to /usr/lib/libenchant-2.so.2.8.23
+packages/x86-64-v3-poky-linux/libatomic-ops: SRC_URI changed from "https://github.com/bdwgc/libatomic_ops/releases/download/v7.10.0/libatomic_ops-7.10.0.tar.gz file://run-ptest" to "https://github.com/bdwgc/libatomic_ops/releases/download/v7.10.2/libatomic_ops-7.10.2.tar.gz file://run-ptest"
+packages/x86-64-v3-poky-linux/libatomic-ops: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-dbg: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-dbg: PKGSIZE changed from 1188008 to 1189640 (+0%)
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-dbg: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-dev: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-dev: PKGSIZE changed from 687878 to 688828 (+0%)
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-dev: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-doc: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-doc: PKGSIZE changed from 91121 to 93129 (+2%)
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-doc: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-locale: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-locale: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-ptest: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-ptest: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-src: FILELIST: directory renamed /usr/src/debug/libatomic-ops/7.10.0/src/atomic_ops/sysdeps -> /usr/src/debug/libatomic-ops/7.10.2/src/atomic_ops/sysdeps, directory renamed /usr/src/debug/libatomic-ops/7.10.0/src -> /usr/src/debug/libatomic-ops/7.10.2/src, directory renamed /usr/src/debug/libatomic-ops/7.10.0/src/atomic_ops/sysdeps/gcc -> /usr/src/debug/libatomic-ops/7.10.2/src/atomic_ops/sysdeps/gcc, directory renamed /usr/src/debug/libatomic-ops/7.10.0/tests -> /usr/src/debug/libatomic-ops/7.10.2/tests, directory renamed /usr/src/debug/libatomic-ops/7.10.0/src/atomic_ops -> /usr/src/debug/libatomic-ops/7.10.2/src/atomic_ops
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-src: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-src: PKGSIZE changed from 654765 to 657393 (+0%)
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-src: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-staticdev: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-staticdev: PKGSIZE changed from 42082 to 42074 (-0%)
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops-staticdev: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops: PV changed from "7.10.0" to "7.10.2"
+packages/x86-64-v3-poky-linux/libatomic-ops/libatomic-ops: PKGV changed from 7.10.0 [default] to 7.10.2 [default]
 
---===============6099336691978772199==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/enchant2/enchant2: FILELIST: removed "/usr/lib/libenchant-2.so.2.8.21", added "/usr/lib/libenchant-2.so.2.8.23"
-Changes to packages/x86-64-v3-poky-linux/enchant2 (sysroot):
-  /usr/lib/libenchant-2.so.2 changed symlink target from libenchant-2.so.2.8.21 to libenchant-2.so.2.8.23
-  /usr/lib/libenchant-2.so changed symlink target from libenchant-2.so.2.8.21 to libenchant-2.so.2.8.23
-  /usr/lib/libenchant-2.so.2.8.21 moved to /usr/lib/libenchant-2.so.2.8.23
-
---===============6099336691978772199==
+--===============8657866151123133559==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-enchant2-upgrade-2.8.21-2.8.23.patch"
+ filename="0001-libatomic-ops-upgrade-7.10.0-7.10.2.patch"
 
-RnJvbSBmZGU1YTgwYzY3MDNjYTE3MDgyY2ZlNmEyZGU3NWQyODAyY2Q2MmNmIE1vbiBTZXAgMTcg
+RnJvbSAwMmUxZDcwMDA5OTVhNDg3YzQxNjc0ODFhZDRjMzg3ZDkxZjQ4ZGJhIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFdlZCwgMzAgRGVjIDIwMjYgMDU6MTQ6MTggKzAwMDAKU3ViamVjdDogW1BBVENIXSBl
-bmNoYW50MjogdXBncmFkZSAyLjguMjEgLT4gMi44LjIzCgoyLjguMjMgKERlY2VtYmVyIDE0LCAy
-MDI2KQotLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoKVGhpcyByZWxlYXNlIGltcHJvdmVzIHRh
-ZyBub3JtYWxpemF0aW9uLCBieSBtYWtpbmcgaXQgbGVzcyBlYWdlci4gVGhpcyBtZWFucwp0aGF0
-IG9ubHkgdGFncyB3aGVyZSB0aGUgcGFydCBhZnRlciB0aGUgbGFuZ3VhZ2UgbG9va3MgbGlrZSBh
-IHJlZ2lvbiAoZWl0aGVyCnR3byBsZXR0ZXJzIG9yIHRocmVlIGRpZ2l0cykgaXMgbm9ybWFsaXpl
-ZDsgYnV0IGUuZy4gYGNhLXZhbGVuY2lhYCBpcyBub3QKY29udmVydGVkIHRvIGBjYV9WQUxFTkNJ
-QWAsIGFuZCBgZW4tbXktbm92ZWxgIGlzIG5vdCBjb252ZXJ0ZWQgdG8KYGVuX01ZLW5vdmVsYC4g
-TWFueSB0aGFua3MgdG8gU3RlZmFuIFppcHByb3RoIGZvciB0aGUgYW5hbHlzaXMgYW5kIHN1Z2dl
-c3RlZApmaXgsIHBsdXMgbmV3IHRlc3RzLgoKMi44LjIyIChEZWNlbWJlciAxMiwgMjAyNikKLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KClRoaXMgcmVsZWFzZSBmaXhlcyBzb21lIG1lbW9yeSBs
-ZWFrcy4gVGhhbmtzIHRvIENocmlzdGlhbiBIZXJnZXJ0IGFuZApDbGF1ZGlvIFNhYXZlZHJhIGZv
-ciB0aGUgcmVwb3J0cyBhbmQgZml4ZXMuCi0tLQogLi4uL2VuY2hhbnQve2VuY2hhbnQyXzIuOC4y
-MS5iYiA9PiBlbmNoYW50Ml8yLjguMjMuYmJ9ICAgICAgICAgIHwgMiArLQogMSBmaWxlIGNoYW5n
-ZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLXN1
-cHBvcnQvZW5jaGFudC97ZW5jaGFudDJfMi44LjIxLmJiID0+IGVuY2hhbnQyXzIuOC4yMy5iYn0g
-KDkxJSkKCmRpZmYgLS1naXQgYS9tZXRhL3JlY2lwZXMtc3VwcG9ydC9lbmNoYW50L2VuY2hhbnQy
-XzIuOC4yMS5iYiBiL21ldGEvcmVjaXBlcy1zdXBwb3J0L2VuY2hhbnQvZW5jaGFudDJfMi44LjIz
-LmJiCnNpbWlsYXJpdHkgaW5kZXggOTElCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1zdXBwb3J0
-L2VuY2hhbnQvZW5jaGFudDJfMi44LjIxLmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtc3VwcG9y
-dC9lbmNoYW50L2VuY2hhbnQyXzIuOC4yMy5iYgppbmRleCA0OWQ5NTNhNmM4Li4xMTBlYjAxMGEx
-IDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtc3VwcG9ydC9lbmNoYW50L2VuY2hhbnQyXzIuOC4y
-MS5iYgorKysgYi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9lbmNoYW50L2VuY2hhbnQyXzIuOC4yMy5i
-YgpAQCAtMTIsNyArMTIsNyBAQCBERVBFTkRTID0gImdsaWItMi4wIGdyb2ZmLW5hdGl2ZSIKIGlu
-aGVyaXQgYXV0b3Rvb2xzIHBrZ2NvbmZpZyBnaXRodWItcmVsZWFzZXMKIAogU1JDX1VSSSA9ICIk
-e0dJVEhVQl9CQVNFX1VSSX0vZG93bmxvYWQvdiR7UFZ9L2VuY2hhbnQtJHtQVn0udGFyLmd6Igot
-U1JDX1VSSVtzaGEyNTZzdW1dID0gImRkMmE3NjI2OTdjNDYzMTQ4YThmNTk4NjcwODlhNWViZjJk
-ZDE0NDlkODY5ZjkzNzY0Yjc2YzEyYmNmOGFjYzAiCitTUkNfVVJJW3NoYTI1NnN1bV0gPSAiYWE5
-YTQ5NDdkMGViYTMzNTQyNGFjOGVhODcxMGMyMzNkZDcyZGUwYzRjOGJjZWFlYzU5ZGUyYTEyMzg5
-ZTdmYyIKIAogR0lUSFVCX0JBU0VfVVJJID0gImh0dHBzOi8vZ2l0aHViLmNvbS9ycnRob21hcy9l
-bmNoYW50L3JlbGVhc2VzIgogCi0tIAoyLjQ3LjEKCg==
+CkRhdGU6IFdlZCwgMzAgRGVjIDIwMjYgMDU6MTc6MTAgKzAwMDAKU3ViamVjdDogW1BBVENIXSBs
+aWJhdG9taWMtb3BzOiB1cGdyYWRlIDcuMTAuMCAtPiA3LjEwLjIKCj09IFs3LjEwLjJdIDIwMjYt
+MTItMjkgPT0KPT0gWzcuOC42XSAyMDI2LTEyLTI5ID09Cj09IFs3LjYuMThdIDIwMjYtMTItMjkg
+PT0KPT0gWzcuNC4yMl0gMjAyNi0xMi0yOCA9PQo9PSBbNy4ybV0gMjAyNi0xMi0yOCA9PQotLS0K
+IC4uLi97bGliYXRvbWljLW9wc183LjEwLjAuYmIgPT4gbGliYXRvbWljLW9wc183LjEwLjIuYmJ9
+ICAgICAgICB8IDIgKy0KIDEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlv
+bigtKQogcmVuYW1lIG1ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmF0b21pYy1vcHMve2xpYmF0b21p
+Yy1vcHNfNy4xMC4wLmJiID0+IGxpYmF0b21pYy1vcHNfNy4xMC4yLmJifSAoOTIlKQoKZGlmZiAt
+LWdpdCBhL21ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmF0b21pYy1vcHMvbGliYXRvbWljLW9wc183
+LjEwLjAuYmIgYi9tZXRhL3JlY2lwZXMtc3VwcG9ydC9saWJhdG9taWMtb3BzL2xpYmF0b21pYy1v
+cHNfNy4xMC4yLmJiCnNpbWlsYXJpdHkgaW5kZXggOTIlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBl
+cy1zdXBwb3J0L2xpYmF0b21pYy1vcHMvbGliYXRvbWljLW9wc183LjEwLjAuYmIKcmVuYW1lIHRv
+IG1ldGEvcmVjaXBlcy1zdXBwb3J0L2xpYmF0b21pYy1vcHMvbGliYXRvbWljLW9wc183LjEwLjIu
+YmIKaW5kZXggNDg1MjNkYTI0OC4uZGQ1YzhmZGY2YSAxMDA2NDQKLS0tIGEvbWV0YS9yZWNpcGVz
+LXN1cHBvcnQvbGliYXRvbWljLW9wcy9saWJhdG9taWMtb3BzXzcuMTAuMC5iYgorKysgYi9tZXRh
+L3JlY2lwZXMtc3VwcG9ydC9saWJhdG9taWMtb3BzL2xpYmF0b21pYy1vcHNfNy4xMC4yLmJiCkBA
+IC0xMyw3ICsxMyw3IEBAIFNSQ19VUkkgPSAiJHtHSVRIVUJfQkFTRV9VUkl9L2Rvd25sb2FkL3Yk
+e1BWfS9saWJhdG9taWNfb3BzLSR7UFZ9LnRhci5neiBcCiAgICAgICAgICAgICIKIEdJVEhVQl9C
+QVNFX1VSSSA9ICJodHRwczovL2dpdGh1Yi5jb20vYmR3Z2MvbGliYXRvbWljX29wcy9yZWxlYXNl
+cyIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gIjBkYjNlYmZmNzU1ZGIxNzBmNjVlNzRhNjRlYzQ1
+MTE4MTJlOWVlMzE4NWMyMzJlZWZmZWFjZDI3NDE5MGRmYjAiCitTUkNfVVJJW3NoYTI1NnN1bV0g
+PSAiZjQyZjA3ZTZlYmU5YWUxMGQzNmJhMjM0YmZhMjMzYzlmOGQ0NmY1NGIwMjk4OTU2ZWUzNzNi
+NDJiYWFhYzZlOCIKIAogQ1ZFX1BST0RVQ1QgPSAibGliYXRvbWljX29wcyIKIAotLSAKMi40Ny4x
+Cgo=
 
---===============6099336691978772199==
+--===============8657866151123133559==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="enchant2-changelog.txt"
+Content-Disposition: attachment; filename="libatomic-ops-changelog.txt"
 
-2.8.23 (December 14, 2026)
---------------------------
+== [7.10.2] 2026-12-29 ==
+== [7.8.6] 2026-12-29 ==
+== [7.6.18] 2026-12-29 ==
+== [7.4.22] 2026-12-28 ==
+== [7.2m] 2026-12-28 ==
 
-This release improves tag normalization, by making it less eager. This means
-that only tags where the part after the language looks like a region (either
-two letters or three digits) is normalized; but e.g. `ca-valencia` is not
-converted to `ca_VALENCIA`, and `en-my-novel` is not converted to
-`en_MY-novel`. Many thanks to Stefan Zipproth for the analysis and suggested
-fix, plus new tests.
-
-2.8.22 (December 12, 2026)
---------------------------
-
-This release fixes some memory leaks. Thanks to Christian Hergert and
-Claudio Saavedra for the reports and fixes.
-
---===============6099336691978772199==--
+--===============8657866151123133559==--
