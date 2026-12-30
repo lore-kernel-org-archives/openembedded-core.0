@@ -1,120 +1,95 @@
-Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.22413.1798662090869172348
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.24838.1798670522302244914
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 12:21:33 -0800
+ Wed, 30 Dec 2026 14:42:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=adrian.freihofer@siemens.com header.s=fm2 header.b=Gb/m7jXP;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.227, mailfrom: fm-1329275-202612302021279e6611e7110002072a-zvaqsd@rts-flowmailer.siemens.com)
-Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612302021279e6611e7110002072a
-        for <openembedded-core@lists.openembedded.org>;
-        Wed, 30 Dec 2026 21:21:27 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=adrian.freihofer@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=fanXFrfS/N4Ng4RJjGBsdf+LEbAsTptLeht5RgEoOYE=;
- b=Gb/m7jXPARMc1MqkWwQKBdmmEt2IR0q7UaaOFSXbH5gN6kk3ya8FMz2jJr4I5ocV4kJpmw
- 3BY4ZAHlSxeb1cyA2KrGE6PhV5SBuJMGGkWh1qvX0e+YWMeZKJxKes/DaNIieVUTKyBUViEN
- Rs5DhsL4a19uJQbS7RZZigcYGhKuWamQtma+x6Kzu7i40bYc0VkfJvHRso/TPsn7Qd4y9tUz
- QfJDAYSE2XFIP5o6Rkcndue9S8im7ehSu0NIaUdWmrq/w5AAfayVccpAqIDjEri8G4okvmpU
- JI8du4Z0oAV42HGRO3mxb1RLYrQGkwTHIeMwLvHh/NvqancL7bbJaOtQ==;
-From: Adrian Freihofer <adrian.freihofer@siemens.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=sx+bs7yQ;
+ spf=pass (domain: gmail.com, ip: 209.85.215.180, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce4b60621f4so595525a12.2
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 14:42:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798670522; x=1799275322; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UrU1/Yt5hpivADCFEuiMt6QTWHsELH6o6+wluTO9hSI=;
+        b=sx+bs7yQZWqOZImLUEM0oFWd0/2sko5l2CUDt2T1P/6z2TflsPuua8mYHuIUVKyGVR
+         Yx3EzIUByGZCmQrAX1/iudO35yhPRTdxeklPbkuL2fP0UvXmf23fWCUe0DFph0ZphJi5
+         9qopLmPNnbBW547my8FPOOttbe3SMJKMx5EgTo5rOFoHgIRp+/0RQAwjN1ZkZk/58rGP
+         +4QAq8Rugpsd3SLpeEFET28yaWKXdpRSCE5uhsy5KoIv7v64df5/Zhm+f5vcKWt7YSXa
+         eS36mpXAiP6Fem0iZQoDjWNo/dyQuKLuuh/Jqzg48U0bVGD+KSypkgl+k7esHhXC3lne
+         9t+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798670522; x=1799275322;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UrU1/Yt5hpivADCFEuiMt6QTWHsELH6o6+wluTO9hSI=;
+        b=KlXZYX3HZr9VV497t8ezE+5XRuFaTy6ayJzaQGl1DQyjkO/9q3HeahPIAm+5JW1euP
+         Mw9ql27OBkH8PNjFmed9K4hsL8mEKkQbEaUQ05UXIrny6g0pj9cCPTr8wuoCFjz6fWFs
+         b4xvDMjTtuLMW8tCzvwQ4MvDiWTwBlmHAYbs84Q2fcKrNlZIOxYDAwK+vZ4KpHpcp4sJ
+         Nx41l8QdgBqlxCCKcaZGqT4/869vCAMJd5/yVyyI72WU0unvai6umLPSvEFZ65aRR40Z
+         39c7EWzu8iP2I5+xT/beq8JKk/bA6T5mmg3DeUq+aYc1wEU5Dvg50cHJ+WkVjDl1l769
+         sE4A==
+X-Gm-Message-State: AB4q+uEDVFYpCzk9Eto2jseuIsCkp8geLCd0kHxCHYTAoKZ53Zh4Kaou
+	uPJVt9xUu0Wii8j+BUcIdHU720tj+3/ydAQem39JBrrb4FFo6eK5ZLGKzpwuVUE9
+X-Gm-Gg: AZFdTZdl9Qs+olM1wyT3X9qis/PnF0+CZF2o5d2+EaR9ySVyvYG+UbXq8mk66h7VRfV
+	ppGkf3PUuKLrWAjmU1K1u9PYlHeGui6oRo0SYbcpUpL0RXIns5MzhyOHkZs8FmsIdoU48H/bAeI
+	+/C8pKJpesTPwpWmub9Wnjivb8OCyxRpN1snzySp7ZPZZi64PvrjloMhW0w7b5dJ0M6osESn+Bt
+	XC4NaDCzvjenBE5MzWjT7EqY9VUmmyml3ckPSkweFqApWtiXxu4++bVEAFO3xYf4vvuB11Ogmts
+	vFLJHc/R0bCwMNmT6NGhP4odZo8dqTa/YGNoCXOufNgYj+qGR4fvG2mMHF5TmdPretp44/GEYoK
+	UKt54eAPJsxnAqulG6Qepqhw8IXdhrVOVH6GOgpKN0TNjiza8urWdmJKcgPxdF03gYcoTxhHK2+
+	bnL7eJazzqGSEUlmI/2ulPTDPdl974rlzwK0PfZBVdaSsxkU2fZ2BH65Cb3+hsURHMhOwnQupAT
+	771G63KiCXrnk56A6pUM+ZDrdNwt//X2OON6JqULxXsW4c2toTqA4lNqbvV4eiB7KKbESN1iWWY
+	DEk9SgqLGCy0UX+OfIPPoyVM7kqDA6shWYig4EQYgv5lu1IPkF53hae1VxdtqE3oCDGa9BfiKNm
+	iu8MJnlOrD270nQ1rdObgeXZHqP66H9tn4yjkNejJLEY=
+X-Received: by 2002:a05:6a21:c47:10b0:425:4627:4d94 with SMTP id adf61e73a8af0-430e03d10ccmr15705233637.85.1798670521584;
+        Wed, 30 Dec 2026 14:42:01 -0800 (PST)
+Return-Path: <ankur.tyagi85@gmail.com>
+Received: from NVAPF55DW0D-IPD.. ([147.161.217.9])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0a102a8sm4522323a12.9.2026.12.30.14.41.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 14:42:01 -0800 (PST)
+From: ankur.tyagi85@gmail.com
 To: openembedded-core@lists.openembedded.org
-Cc: Adrian Freihofer <adrian.freihofer@siemens.com>
-Subject: [PATCH] devtool: ide-sdk: wait for resetCooker before reparsing
-Date: Wed, 30 Dec 2026 21:21:05 +0100
-Message-ID: <20261230202105.1739518-1-adrian.freihofer@siemens.com>
+Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [OE-core][PATCH v2] mtools: upgrade 4.0.50 -> 4.0.51
+Date: Thu, 31 Dec 2026 11:41:45 +1300
+Message-ID: <20261230224145.1554981-1-ankur.tyagi85@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1329275:519-21489:flowmailer
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 20:21:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253864
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 22:42:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253865
 Content-Type: text/plain; charset="utf-8"
 
-resetCooker is an asynchronous bitbake command. The server replies
-immediately and runs the reset later from its idle loop. ide-sdk called
-parse_recipes() right after it, so the updateConfig command of the
-reparse ran while the reset was still in progress. Among other things,
-the reset removes the modules imported by the metadata from sys.modules,
-which randomly broke the configuration parsing with errors such as:
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-  KeyError: 'oe.utils'
-  ParseError at .../base.bbclass:457: unparsed line
-  Failure expanding variable BASEDEPENDS:class-target ...
-    TypeError: 'str' object is not callable
+Refresh disable-hardcoded-configs.patch for v4.0.51
 
-Use bb.tinfoil.wait_for to wait for resetCooker to complete before
-reparsing. Both places which reset the cooker now use a common helper.
+Improvements since the 4.0.50 release are:
+- Minor manpage fixes (contributed by manpage-l10n project)
+- Fixes for dealing with edge cases and bad input
 
-Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- scripts/lib/devtool/ide_sdk.py | 31 +++++++++++++++++++------------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ .../mtools/{mtools_4.0.50.bb => mtools_4.0.51.bb}               | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-devtools/mtools/{mtools_4.0.50.bb => mtools_4.0.51.bb} (93%)
 
-diff --git a/scripts/lib/devtool/ide_sdk.py b/scripts/lib/devtool/ide_sdk.py
-index ba498a2f1a..6ee32e9123 100644
---- a/scripts/lib/devtool/ide_sdk.py
-+++ b/scripts/lib/devtool/ide_sdk.py
-@@ -22,6 +22,7 @@ from pathlib import Path
+diff --git a/meta/recipes-devtools/mtools/mtools_4.0.50.bb b/meta/recipes-devtools/mtools/mtools_4.0.51.bb
+similarity index 93%
+rename from meta/recipes-devtools/mtools/mtools_4.0.50.bb
+rename to meta/recipes-devtools/mtools/mtools_4.0.51.bb
+index 8e322a0608..f6b009c4d1 100644
+--- a/meta/recipes-devtools/mtools/mtools_4.0.50.bb
++++ b/meta/recipes-devtools/mtools/mtools_4.0.51.bb
+@@ -24,7 +24,7 @@ RRECOMMENDS:${PN}:libc-glibc = "\
+ 	glibc-gconv-ibm866 \
+ 	glibc-gconv-ibm869 \
+ 	"
+-SRC_URI[sha256sum] = "f3a58e6cfc2634b03c240442548e3b00103692357afc28e1e7104744dd6478b5"
++SRC_URI[sha256sum] = "5771e1d400ff754fccb6db31d2c69e6c246ef48c427f1338844747ec85eaa5b0"
  
- import scriptutils
- import bb
-+import bb.tinfoil
- from devtool import exec_build_env_command, setup_tinfoil, check_workspace_recipe, DevtoolError, parse_recipe, get_workspace_appends_dir
- from devtool.standard import get_real_srctree
- from devtool.deploy import parse_packages_arg
-@@ -1729,6 +1730,22 @@ class RecipeModified:
-         return self.__oe_init_dir
- 
- 
-+@bb.tinfoil.wait_for
-+def _reset_cooker(tinfoil):
-+    return tinfoil.run_command('resetCooker', handle_events=False)
-+
-+
-+def reset_cooker_and_reparse(basepath):
-+    """Reset the bitbake cooker, wait for the async reset to finish, then reparse"""
-+    tinfoil = setup_tinfoil(config_only=True, basepath=basepath)
-+    try:
-+        if not _reset_cooker(tinfoil):
-+            raise DevtoolError('Failed to reset the bitbake cooker')
-+        tinfoil.parse_recipes()
-+    finally:
-+        tinfoil.shutdown()
-+
-+
- def ide_setup(args, config, basepath, workspace):
-     """Generate the IDE configuration for the workspace"""
- 
-@@ -1933,12 +1950,7 @@ def ide_setup(args, config, basepath, workspace):
-             # The bbappend content just written differs from the one bitbake
-             # parsed during the tinfoil session above. See update_image_bbappend()'s
-             # matching reset for phase 2 for why this is needed.
--            reparse_tinfoil = setup_tinfoil(config_only=True, basepath=basepath)
--            try:
--                reparse_tinfoil.run_command('resetCooker')
--                reparse_tinfoil.parse_recipes()
--            finally:
--                reparse_tinfoil.shutdown()
-+            reset_cooker_and_reparse(basepath)
- 
-         # Phase 1: build modified recipes and debug tools so that
-         # installed_binaries is populated and port numbers can be assigned.
-@@ -1999,12 +2011,7 @@ def ide_setup(args, config, basepath, workspace):
-                     # changed ... not deterministic" for every task. Tell
-                     # bitbake the recipe intentionally changed by resetting the
-                     # cooker: this clears its basehash history.
--                    reparse_tinfoil = setup_tinfoil(config_only=True, basepath=basepath)
--                    try:
--                        reparse_tinfoil.run_command('resetCooker')
--                        reparse_tinfoil.parse_recipes()
--                    finally:
--                        reparse_tinfoil.shutdown()
-+                    reset_cooker_and_reparse(basepath)
- 
-                 # Phase 2: build the image. do_image -> do_write_qemuboot_conf
-                 # picks up QB_SLIRP_OPT from the bbappend written above, so no
--- 
-2.98.0
-
+ SRC_URI = "${GNU_MIRROR}/mtools/mtools-${PV}.tar.bz2 \
+            file://mtools-makeinfo.patch \
