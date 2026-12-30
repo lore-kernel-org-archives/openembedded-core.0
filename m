@@ -1,92 +1,136 @@
-Received: from a27-29.smtp-out.us-west-2.amazonses.com (a27-29.smtp-out.us-west-2.amazonses.com [54.240.27.29])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13826.1798631237121035966
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13971.1798632173314015201
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 03:47:17 -0800
+ Wed, 30 Dec 2026 04:02:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@automation.yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=p38iN1zc;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=0vOcE/cs;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.29, mailfrom: 010101a2c6c6a2c9-4c55ad26-433f-44e7-8d3c-c2d12a12d969-000000@us-west-2.amazonses.com)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798631236; i=@automation.yoctoproject.org;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date;
-	bh=LW+HPmYy+Wn3WhptuiEETtmiyRAn2n/Tb8JdNAaHoIg=;
-	b=p38iN1zcCs0ZMP0rDPdd4w9W29mH0ALGZMJY1+JPsnvPOnp1mfmSpytVOi55AleV
-	1AL+vE1Wvk7f/NpKu2bMLut00zcP1PhYyePuPjRarS8uEm/m9cgvxMbAUXAWsuKMKxd
-	ELZ0iCZ+vPq+NRlHqTy4rSsutCL2zu6ZOCsRbumE=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798631236;
-	h=From:To:CC:Subject:In-Reply-To:References:MIME-Version:Content-type:Message-ID:Date:Feedback-ID;
-	bh=LW+HPmYy+Wn3WhptuiEETtmiyRAn2n/Tb8JdNAaHoIg=;
-	b=0vOcE/csfH1JQ1WVZ2QwmXfggjRK3I6ZPlLLo/BpVu/dNKcirhpuTcG1sJJCPBRo
-	ykCd+YkRHFLRmdSFyB2YzKU0pjnxcOQ+GM1iPTPRkZEnEGSMJq3H+/E27X2VFOwlUMD
-	h8RYiFwCjp/jHnY7+6Vsv7VWG/kFF9fCXLBh/WwM=
-From: patchtest@automation.yoctoproject.org
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=HNyU85Ty;
+ spf=pass (domain: gmail.com, ip: 209.85.218.49, mailfrom: yamane07ynct@gmail.com)
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5552e47aa3so947975366b.3
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 04:02:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798632172; cv=none;
+        d=google.com; s=arc-20260327;
+        b=md5Ub7Q4KYJWx0RAKj4TEUycT3PwnoRqGFaCfxOwZrXeQyyf+JNiEPUwHeVJbbpUf6
+         rOEPExlcjB8vKtyepbOalhQsI7ddALHsRD5b06Jp1uURaFfcenMa57nES/CqbURR6Rx+
+         l1lvBPvIWMmK6XM6ylYAtfKvh9Wb92sCb+4DgaNcalb3OveR97fRO81G95chQ8zfYHtu
+         Uf6rOJNqeVRW3nU9Q+hiOxM9CDUuf0o3KN1euB/xRzHK3W/0tQj9syX5+OHqEvd9pO+q
+         OnWMXe+zyzumZUou+iU0YkOMGwUOLX13wXwzdc87kXMuZlAZ3Ek/3s3VR98kO+FWgU7C
+         E95A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jx8ivpYYnBG9HPcjEnQAJ5GxNqQmCPw8lF9dVdR07Pw=;
+        fh=toEqJZwqRVBtWFdjvbnHcK/jgjDz0NeahqiJS/bEzeo=;
+        b=I4zciGzKR1TG4aMm0yMThimLbNI8sceJ8tBHNak0VaYZYpeGh1IdVcrPwHMhW5THL8
+         Yv+JncKRf2civ5/iJyjrgF6qu0m0ADzmFqF5zLawATqRVbCiNDy1rWCznORZuUWNX5PD
+         J75rfiw65JkGU4L9qRrNy103FUyP49jcqXTghYiOpzoxmcHZ4ttwKiWNp60fmp/85vN8
+         eC81nfMfIZ0ghRuvH+1bASUbP/CP23pIyCixkQeFAg3LoHf34QSoMlny31gTniJ0zepF
+         7PidpNYcMfaellb5fjXbAM2wd2aX38pQ/IHlaZNN+yfTa1RilCbZTbllB1p7dmk0dKok
+         gOUQ==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798632172; x=1799236972; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jx8ivpYYnBG9HPcjEnQAJ5GxNqQmCPw8lF9dVdR07Pw=;
+        b=HNyU85Ty9OZm7Lxg26pvpUTlN4XoBzWsNRnAU8KVcp7f9t6JTw14UK5eMNqMuMRMzJ
+         /zBASMC9nWRAx8uGmRoBg7N2UQcCCMUbTkrIMRk2I/yu3PoZiREqs2HRenCurTIQgOo7
+         9XoeftG2YDIU0KIPsrTeWgqSbe6QFvdUP53tjLkT1WNNnWWxhddfiBAh07UBDBxT8uyY
+         l+br6NIagaksDbTobsOBXY++LK4Ae45doM1yFUkXv1mcaHpSmREfYTL0k5l+KOcw6KsI
+         kvNyoWTWaEIMip37YKnCfCGvWBbJoArA2PIjcwsYh+EJbWt5BcUz3U96MYA6tuUK90nA
+         lguQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798632172; x=1799236972;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jx8ivpYYnBG9HPcjEnQAJ5GxNqQmCPw8lF9dVdR07Pw=;
+        b=RXCEQTblgnV928E1ltkwm3JkJXJ5ssBHqbakXkkXoDqnKfA/KSR2vEsTY9rv8o3Ilb
+         C/PrJZNMtQo85I4YRBW3TuEfK8Yn8NfG2ZHJRh62BX0R3lMFb8vlJc57DRdjDgHSSuBd
+         qgjBOGHnq4/k/hgKP1MJORa8h1J35KfyPSAvCtnk9dVlNvHcHx43tBRIYR22I66CgaPm
+         Uriof2tX9mQ6tvAZ6Vv+hyeC7HvW8MG1AA7gU5nM659KxGUsHEScvxDFfzMqTsjgAunL
+         lyBz73jofZNM1MbVqdjucFv5XYmb/rfaF21KQN5V2zsNDgWo3aDwJEdycGCO4Junh3EK
+         PaGQ==
+X-Gm-Message-State: AB4q+uFus/Ph7wHBUOfYOiuaH94eSWjX/+jO7hYAFc5KyHwtAtQCebIR
+	HXvGy5xRmH61uYqT1ptEWGe+1Gq1ze9LHenJV9rjIrLw18nMI3DpQh1lpH/gdCyVJGwP7pi2HC4
+	3b7hvEM6HKXnJgdpB1uSoHuYSh8qw99M=
+X-Gm-Gg: AZFdTZd4+6I/dO+AGh5ALqj3GlqehrC9lpR/kK2dDHxl9gQM88RecFpD/NuPXjPffSF
+	8XkBIO7XV/QS+fPm6vbzQkNPOvvnT8Uta0Q7NPZN+1rMjyicje2bEKTEtaxjdCLKfyqQIclOf4C
+	RMeCDW5tY2XN/MehN4HUR05pVdFqMfQPNuRlcJsjpqw4Tc+ApSE+30NJcUxWkDIt7K+w5uqcVKv
+	itlTgkmNsO9w4UVFriW0khxkWAtLF/RT6hvocqspT8DVmtvIcgU9IcOVM3rAy0rm28m7aIJR4cI
+	pmj+gemfbG80OKdQ4EkacIFeGS2ERy9CU/A7O+g6KHuYOQiIckqU2TghNcmrWHAPtAY9/DYHdoR
+	CR41VwQSxJ9g3Mj3dB3TqoF0ihkIp7Px/oYamDb062B8tAzs7dHo36hUo4qarcNJy9jcBMgVdYW
+	UjZg==
+X-Received: by 2002:a17:907:b40c:b0:c50:4a70:b7f5 with SMTP id
+ a640c23a62f3a-c59ea801c67mr1704345766b.17.1798632171563; Wed, 30 Dec 2026
+ 04:02:51 -0800 (PST)
+MIME-Version: 1.0
+References: <20261228102700.758394-1-yamane07ynct@gmail.com>
+ <20261228102700.758394-8-yamane07ynct@gmail.com> <CANNYZj9yLjw1U7QCJ9mo5U9KtCdHGC5B7o8snRG2jqKNeXn8Vw@mail.gmail.com>
+In-Reply-To: <CANNYZj9yLjw1U7QCJ9mo5U9KtCdHGC5B7o8snRG2jqKNeXn8Vw@mail.gmail.com>
+From: Daisuke Yamane <yamane07ynct@gmail.com>
+Date: Wed, 30 Dec 2026 21:02:15 +0900
+X-Gm-Features: Aa3M54p_qUHi5nFxjGwfJ2bEzWcjPmFTc2Ry4UKXfq2izmcrgGinLwGHrRp-Spc
+Message-ID: <CAHZ3=ro6Ot+c1cEu-QENmVf=-_9dtvijbmzvrkjoG1nAHmBK4w@mail.gmail.com>
+Subject: Re: [OE-core] [PATCH 7/8] gettext: do not detect libacl, libattr,
+ json-c and libcurl
 To: Alexander Kanavin <alex.kanavin@gmail.com>
-CC: openembedded-core@lists.openembedded.org
-Subject: Patchtest results for [PATCH 3/4] oe/recipeutils: report whether a recipe tracks commits
-In-Reply-To: <20261230113655.729625-3-alex.kanavin@gmail.com>
-References: <20261230113655.729625-3-alex.kanavin@gmail.com>
-MIME-Version: 1.0" +         "
-Content-type: Multipart/Mixed;boundary="NextPart"
-Message-ID: <010101a2c6c6a2c9-4c55ad26-433f-44e7-8d3c-c2d12a12d969-000000@us-west-2.amazonses.com>
-Date: Wed, 30 Dec 2026 11:47:16 +0000
-Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2026.12.30-54.240.27.29
+Cc: openembedded-core@lists.openembedded.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 11:47:27 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253850
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 12:02:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253851
 
---NextPart
-Content-Type: text/plain
+2026=E5=B9=B412=E6=9C=8830=E6=97=A5(=E6=B0=B4) 0:53 Alexander Kanavin <alex=
+.kanavin@gmail.com>:
+>
+> On Mon, 28 Dec 2026 at 11:27, Daisuke Yamane via openembedded-core <yaman=
+e07ynct=3Dgmail.com@lists.openembedded.org> wrote:
+>>
+>> +Subject: [PATCH] gettext-tools: add --disable-spit-in-c
+>> +
+>> +libjson-c and libcurl are used whenever they are found, with no option =
+to
+>> +turn them off. Add one, so that the build does not depend on the host.
+>> +
+>> +Upstream-Status: Inappropriate [oe specific]
+>> +
+>> +AI-Generated: Uses Claude Code (Claude Opus 5.6)
+>> +Signed-off-by: Daisuke Yamane <yamane07ynct@gmail.com>
+>> +---
+>> + gettext-tools/configure.ac | 7 ++++++-
+>> + 1 file changed, 6 insertions(+), 1 deletion(-)
+>> +
+>> +diff --git a/gettext-tools/configure.ac b/gettext-tools/configure.ac
+>> +index f30f3a6..125fe78 100644
+>> +--- a/gettext-tools/configure.ac
+>> ++++ b/gettext-tools/configure.ac
+>> +@@ -563,7 +563,12 @@ fi
+>> + AC_MSG_RESULT([$gt_libcurl_found])
+>> +
+>> + dnl Check in which form to install the 'spit' program.
+>> +-AM_CONDITIONAL([BUILD_SPIT_IN_C], [test -n "$LIBJSON_C" && test -n "$L=
+IBCURL"])
+>> ++AC_ARG_ENABLE([spit-in-c],
+>> ++  [  --disable-spit-in-c     do not build the C version of 'spit', whi=
+ch needs
+>> ++                          libjson-c and libcurl],
+>> ++  [], [enable_spit_in_c=3Dyes])
+>> ++AM_CONDITIONAL([BUILD_SPIT_IN_C],
+>> ++  [test "$enable_spit_in_c" !=3D no && test -n "$LIBJSON_C" && test -n=
+ "$LIBCURL"])
+>
+>
+> This change to gettext is not oe-specific, and can be submitted upstream.=
+ Can you do it please?
+>
 
-Thank you for your submission. Patchtest identified one
-or more issues with the patch. Please see the log below for
-more information:
+Sure, I have sent it to upstream(bug-gettext). I'll update the
+Upstream-Status in v2.
 
----
-Testing patch /home/patchtest/share/mboxes/3-4-oe-recipeutils-report-whether-a-recipe-tracks-commits.patch
+Thanks for the review!
 
-FAIL: test max line length: Patch line too long (current length 230, maximum is 200) (test_metadata.TestMetadata.test_max_line_length)
-
-PASS: pretest pylint (test_python_pylint.PyLint.pretest_pylint)
-PASS: test Signed-off-by presence (test_mbox.TestMbox.test_signed_off_by_presence)
-PASS: test auh changelog truncation notice (test_mbox.TestMbox.test_auh_changelog_truncation_notice)
-PASS: test author valid (test_mbox.TestMbox.test_author_valid)
-PASS: test commit message presence (test_mbox.TestMbox.test_commit_message_presence)
-PASS: test commit message user tags (test_mbox.TestMbox.test_commit_message_user_tags)
-PASS: test mbox format (test_mbox.TestMbox.test_mbox_format)
-PASS: test non-AUH upgrade (test_mbox.TestMbox.test_non_auh_upgrade)
-PASS: test pylint (test_python_pylint.PyLint.test_pylint)
-PASS: test shortlog format (test_mbox.TestMbox.test_shortlog_format)
-PASS: test shortlog length (test_mbox.TestMbox.test_shortlog_length)
-PASS: test target mailing list (test_mbox.TestMbox.test_target_mailing_list)
-
-SKIP: pretest src uri left files: Patch cannot be merged (test_metadata.TestMetadata.pretest_src_uri_left_files)
-SKIP: test CVE check ignore: No modified recipes or older target branch, skipping test (test_metadata.TestMetadata.test_cve_check_ignore)
-SKIP: test CVE tag format: No new source patches introduced (test_patch.TestPatch.test_cve_tag_format)
-SKIP: test Signed-off-by presence: No new source patches introduced (test_patch.TestPatch.test_signed_off_by_presence)
-SKIP: test Upstream-Status presence: No new source patches introduced (test_patch.TestPatch.test_upstream_status_presence_format)
-SKIP: test bugzilla entry format: No bug ID found (test_mbox.TestMbox.test_bugzilla_entry_format)
-SKIP: test lic files chksum modified not mentioned: No modified recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_modified_not_mentioned)
-SKIP: test lic files chksum presence: No added recipes, skipping test (test_metadata.TestMetadata.test_lic_files_chksum_presence)
-SKIP: test license presence: No added recipes, skipping test (test_metadata.TestMetadata.test_license_presence)
-SKIP: test series merge on head: Merge test is disabled for now (test_mbox.TestMbox.test_series_merge_on_head)
-SKIP: test src uri left files: Patch cannot be merged (test_metadata.TestMetadata.test_src_uri_left_files)
-SKIP: test summary presence: No added recipes, skipping test (test_metadata.TestMetadata.test_summary_presence)
-
----
-
-Please address the issues identified and
-submit a new revision of the patch, or alternatively, reply to this
-email with an explanation of why the patch should be accepted. If you
-believe these results are due to an error in patchtest, please submit a
-bug at https://bugzilla.yoctoproject.org/ (use the 'Patchtest' category
-under 'Yocto Project Subprojects'). For more information on specific
-failures, see: https://wiki.yoctoproject.org/wiki/Patchtest. Thank
-you!
-
---NextPart
-
-
---NextPart--
+> Alex
