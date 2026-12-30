@@ -1,165 +1,116 @@
-Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com [209.85.222.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13345.1798628522618006632
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13690.1798630621981267829
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 03:02:02 -0800
+ Wed, 30 Dec 2026 03:37:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=d4zubAoJ;
- spf=pass (domain: gmail.com, ip: 209.85.222.54, mailfrom: alex.kanavin@gmail.com)
-Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-9a37c38413fso3786887241.2
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 03:02:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798628521; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AOQAj2xsZKwOQUmBL3SJ5e4PzLP6sj2PV6ncI01RudinIBx5NDH89yIu5dYw+JafS6
-         eqvvxxyXBX/2y0XL/0eKMWHEeFDRw1ThHo8//4d/q4DFCV3hKFM6UHyeLOQxButoHByc
-         +6kTy7tIoBxCVYCaQjH6YD3AL0rfxiMUWvSQyopTHTYs3WdaniTNjE/L5k9Xf/CuAJHm
-         pw6nk4PSs0zQfA0NGOFzTxyVfUNvh9CNJCIAPfdzHeTN306bf9kkqV4IVlqULIY15zed
-         4EtGsHHX/azlAM6Cyn5IMsS63MPqvNReU5CppTjn6XAQ0fYsji5qkA7bX8zvKyhHGy7U
-         6gnA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=FOW/mrS1ftYvoQQOaBC7s6WJcJNXeuf5xW4rXfABFLo=;
-        fh=MFyIurrzlcAAjTXrxrj8op00LrRcB6+3Sbq7pNBk6+4=;
-        b=N2sn3VO6YrXrgAq7LupgoGnnBgOBkTgebmuwbbV9xIX0+n042MxELYP96mAe0Abq6X
-         a7ygfZdKWrJctPxfcoeFPvGu2tlE6LiA7CK8ZGpEVEM2lIjKbOwAjO2NoHuvlK44NpJG
-         3YA5049VHMmj0xigMGx2O0tGrEROmh5tk/RGP3fl2P4UHlbMI9YKh5J8SVzuiU/u7klC
-         1xxEDmFuppLGFHBS0iFxG2+yJBW8gegFAL7I2tEirpnxEonkOkpfYkm+UVAlA0LKfs+M
-         pDqNTIetvX/vL82pOaxoFx4c1VMce5gYQHNskFNkklzOOYPb+kRS6EgXUmbZEqna14pa
-         J7oQ==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=It+0mRR9;
+ spf=pass (domain: gmail.com, ip: 209.85.128.43, mailfrom: alex.kanavin@gmail.com)
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so46704125e9.3
+        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 03:37:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798628521; x=1799233321; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FOW/mrS1ftYvoQQOaBC7s6WJcJNXeuf5xW4rXfABFLo=;
-        b=d4zubAoJhmU1et3tXSM9xvBReEity3upIgQCpI663aJo6zzFhuqXdaPQErxYG/umHj
-         cie1YmNEkg636l73qrSFdhVg8odotOKTHKgRWQD0GP+Z08SsXgcuL2GoCCQ5zL+mYEGH
-         +emLTGBRysCbcyurrgvSYCjVMN/3QCwGkYnXKCK9dH7QdOqzxr29gJo5U0BgNBLejWpl
-         UjVGJya7vznNMQRTqU3atNCB0D6/I4OTcH4KNSs5f4W8WdDCEskL25P+mxB25kSXARRJ
-         IVhS4hLNkmMPUDi4UWE4UgW9y9AuDDwp6Htt4mf1fZJkTEbbVml9+xc2/1F6CDldPVcV
-         mzMg==
+        d=gmail.com; s=20260707; t=1798630620; x=1799235420; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aK1ltHgebGrws4Rq/a8e8kgfaJ051PFGRtBY5Q40hCc=;
+        b=It+0mRR9PRDyFAD/qU1Hf5mBCRQrmFvl3AtWvcxXwG5h9rcSwilT2zfTyCbt2b5iz9
+         fMfwnFJBlb5IR5dqLscPhNCMHq5KLGhipBQkJ5LZlVTN3c2pZIEfcEngjyMRlQYA9Cs7
+         do436rasklS1YpSAQqIDT7hwm1XlYyzAy9yWX4M+qZVyUv6kkIALILwjqL065iBO7Jzv
+         NeBtJrIOEUGWpCRBXI34hpPi5xA6cM6ZnK8BsAs3YoZZHXsIJ75+NyZTRKMNj+cB9qxY
+         BTWlgPnBxBWsG5mVNcKdm+H1fnuSYz8p+7pFmr/V7m1Iyab7XCSEkZQFqlkw+B+jm0tc
+         bzbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798628521; x=1799233321;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=FOW/mrS1ftYvoQQOaBC7s6WJcJNXeuf5xW4rXfABFLo=;
-        b=ih/csJ4SbYd7zJ/zJ9e5llwL5uHptPX8PintDxzorh1kNhMZn0qCWhwLZmBGOeBk30
-         WRkpwnB6lIsdmZVmrnBFwXsxe2Tkpq/XlkS59MiHhXSAVy/fMXHQec8NHQqRzBMLQPsK
-         GXOsRObMwBawMoJsH0uxI7NvGlik511rBFr7xhgeg3XwHdW5yYckeh+gwsBk/Uj0S1RJ
-         E5TvIwJOelxY7DYeg2jxHpaOWK1u92x4l5XkOxDyJ9ZX/oSN9MLTl0i0ImiwHKvCYggx
-         nEGblv5I7wZh/APFuVmrM8WUtoCMueMQg0R4+Wj866ythYepr/aRssfVO8Yesriy7mrb
-         m34w==
-X-Gm-Message-State: AB4q+uHcl5l7EOnDW9o4yYMHSp28awyAAvSu6IizeN9jfCko9hmIyQ0O
-	fHy3oNc3I9r2Xq4HytFs0tryv/v6niRrdQp+HEGJeh7zP1P0WXDE0udER4F1djJBgPu8aQCFaTz
-	0IEkqT/v5neC73hPa5s9mWJNzp1bsLuQTXw==
-X-Gm-Gg: AZFdTZfEy+lSpD4Q0+kCDxKZ1vH8/iOoX4tAmVzKb5tm9+IAdhGHcXKgchTP9qAgvQ0
-	etgXHlb8AMVwG4V4OO+Sfv2aM5gp4bM34t6XYWHSOiyHPRYkPi9wBuqy57SrPofkna+AubtZbNF
-	HFwIHNDR5yC4pa3iPcfiq6tZ9keT3MbynM09UwtqDEKbrVb/ygCsz1A9CvcZWhsTD+FdRKchu6Q
-	Af+I8Ye9yghsPVSKcCOoE6bC/1bNadHf0ixklq+Ph5nwqc+eOmuJ8eh9cckZ5VY0JM2S28IB2jk
-	qQh9Bb2Y/jwXno1MVSughvbJLehZyuKRA80sjFKUvaxZMTQRrwpcxU2dzWtE32fD4ToThfU9Uoj
-	jJViNPCimVQn4WmTrBLiSft5IoHOwMcgYecnkoW9RMf6oSEG+g80OktzT6YhIfrpJsMq1G56Hfz
-	UQkrYLBlX08FtGJZsJulS5Q4y9q4VVlMv1PVQqfAJmEQfAXadksmxD
-X-Received: by 2002:a05:6102:e0c:b0:7dd:8c6a:5613 with SMTP id
- ada2fe7eead31-7ddc00a4dcfmr8186900137.23.1798628521569; Wed, 30 Dec 2026
- 03:02:01 -0800 (PST)
-MIME-Version: 1.0
-References: <20261222065856.381779-1-johannes.schneider@leica-geosystems.com>
- <CANNYZj8GO-aR0mCZjO8dX6_dSobXdbatR1wgJ5sf1Dr5-=BTvQ@mail.gmail.com> <20261228061113.2264256-1-johannes.schneider@leica-geosystems.com>
-In-Reply-To: <20261228061113.2264256-1-johannes.schneider@leica-geosystems.com>
+        d=1e100.net; s=20260707; t=1798630620; x=1799235420;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aK1ltHgebGrws4Rq/a8e8kgfaJ051PFGRtBY5Q40hCc=;
+        b=CvT+PQzFh/EyOdlzmW6/eymeLS0EFqr1sVMWU/xUNPTWrc49CKAEWixnvikJgLPdyP
+         CnMHXqmF+rpFA8ZBA5GbVfdNwAdf8Yi+ZSu/vJyVp9B2m7IW2x5gimcfzjymlFpRSLKv
+         FDVHVVFSD3ceHjkK93Psbnp3L6VeVRnCUNausWnyZSnGhcbiOIBmTxTSSbVCyCKkn0UA
+         R+4B8EaALVT3YhfQgL6Txc1jdi1jlIR1m52npbYikiU+VAr9gZ5BaRVPKqMTZZ2OYDf9
+         Yqjz+R74d1Vwo+WFGBuId1MPvPssA0e/tV1SIIFFok6qWHq91fuXYag+u0qCYE45FS40
+         NHrg==
+X-Gm-Message-State: AB4q+uGnHuZ1knb0yDQgMFJD5W1hpZaXDF7i1Cae9tc1le9MPfXyhj5g
+	2rR+GeWDWsjun8oXXgFeIrhz+52gsQkR8x77DVRkro20F3pCSEyJhZ0gMeZhTQ==
+X-Gm-Gg: AZFdTZc9mj4djXrCCBUwnu9iCvJWJw/zI5D1a80j75g6w9E4Dn3X3w9WL3LlXm5hInE
+	4NuIeX63rpFfU6AnvahKw6JRWfbxYRcPiVP7lXJR0rt+VD+Mg1cyT5o0ZLCivlP+uaKytrNPMBZ
+	lNkaLJHXzYe6B/8qak4DqV8UM+1kG8CrzYWil2Q4ARiDdn27J4iXhwkiyTqFHtIRNecTED7TOkK
+	dHZRvMzARjoPZKjCraspCuR2q5O1UVkNLS/b3Mj/o/Y1FHzAHjwROHrwZx64QUNfILohUC7vzjQ
+	ZBBxM9dBLxMPOvD7i8WEYQbB4Ed3L1vW4Lz4QPFdEzCvemqYkvJsxUzZ007ndmqaubMAz1FqOo+
+	ZfB64VVQ9UmjnwCXN6rK2QZtXzDXHH9gpiwEUMi0MmowfEaicxI6+TxjRdHTgEkykbU1aPx1SW+
+	R1nnWqJUHMiEVJ7Z9pVaja509vEB1jTYqGpcXcsBl3s9nRccX+lz/Jidb+KkhFY7LzWBVwC86OM
+	YrORFEA3+w+6UTkcx33yudonILnxsCY6j2f6UGkb6tW1zNEikcuxPLbbdyf1YfwySJ/rjDZ9g+D
+	WhzI+96bG74364h9mbJKwdqWtf2mXBSvHWtT4QpaqahzXr42vpSWJ3dIIspjHV126t3QJWwhy8f
+	nYIRnjewz1kyiV3iEWNMviMx+3fvFms2rVzFQQJwsy5pMm2Q=
+X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr413713765e9.12.1798630620320;
+        Wed, 30 Dec 2026 03:37:00 -0800 (PST)
+Return-Path: <alex.kanavin@gmail.com>
+Received: from Zen2.lab.linutronix.de. (drugstore.linutronix.de. [80.153.143.164])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm50183215f8f.15.2026.12.30.03.36.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 03:37:00 -0800 (PST)
 From: Alexander Kanavin <alex.kanavin@gmail.com>
-Date: Wed, 30 Dec 2026 12:01:50 +0100
-X-Gm-Features: Aa3M54qOoVSBx4k6FhDMWvHfWOVAWcN7ha0G6GLtWc_2PmDm-aQ9NPnHW4USZ9k
-Message-ID: <CANNYZj9XAfusvYd=HKSnBtCCBCmSY-bPBZNcvhRVMtQ-Ap_nSw@mail.gmail.com>
-Subject: Re: [OE-core] [PATCH] busybox: restore the sh link before the package
- manager removes it
-To: johannes.schneider@leica-geosystems.com
-Cc: openembedded-core@lists.openembedded.org, 
-	Andrej Valek <andrej.v@skyrain.eu>
-Content-Type: multipart/alternative; boundary="0000000000001c6fe20663d7d6e5"
+To: openembedded-core@lists.openembedded.org
+Cc: Alexander Kanavin <alex@linutronix.de>
+Subject: [PATCH 2/4] devtool/upgrade: show commits in check-upgrade-status for commit-tracking recipes
+Date: Wed, 30 Dec 2026 12:36:53 +0100
+Message-ID: <20261230113655.729625-2-alex.kanavin@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261230113655.729625-1-alex.kanavin@gmail.com>
+References: <20261230113655.729625-1-alex.kanavin@gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 11:02:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253845
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 11:37:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253847
+Content-Type: text/plain; charset="utf-8"
 
---0000000000001c6fe20663d7d6e5
-Content-Type: text/plain; charset="UTF-8"
+From: Alexander Kanavin <alex@linutronix.de>
 
-On Mon, 28 Dec 2026 at 07:11, Johannes Schneider via openembedded-core
-<johannes.schneider=leica-geosystems.com@lists.openembedded.org> wrote:
+Recipes with UPSTREAM_CHECK_COMMITS stay at the same version whatever
+commit they are at, so the current and new version columns told nothing
+useful ("git" and "new commits"). Show abbreviated commit ids there
+instead, using the new 'cur_revision' status field. This makes the
+trailing column with the full latest revision redundant, so drop it.
 
-> So a v2 could move the fix into the class, with one rule: the package
-> manager owns a link its package ships, update-alternatives only
-> retargets it. For such links the generated prerm restores the link after
-> update-alternatives --remove if it is gone, so only the package manager
-> removes it.
->
-> Tested with ipk, rpm and deb: the delta image builds without the
-> warning, and upgrading busybox on target keeps /bin/sh.
->
-> One case stays as it is today: if bash provides /bin/sh and busybox is
-> removed, rpm and dpkg still delete /bin/sh, as busybox still owns that
-> file. Only a busybox-sh package as above would fix that.
->
-> 1. Is the rule in update-alternatives.bbclass acceptable for v2, instead
->    of the busybox-only prerm?
-> 2. Should the class also warn when a package ships its own alternative
->    link?
->
+The output is meant to be read by humans and can change as needed.
+Programs should use oe.recipeutils.get_recipe_upgrade_status(), or
+devtool can gain a switch to write the status out as json.
 
-I'm still not entirely sure what happens here, but removing something, then
-restoring it, then removing it again just looks wrong, especially because
-it can race with other processes that need that something.
+AI-Generated: Claude Sonnet 5.5
+Signed-off-by: Alexander Kanavin <alex@linutronix.de>
+---
+ scripts/lib/devtool/upgrade.py | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Shouldn't update-alternatives avoid removing the only remaining
-alternative? It cannot possibly know if something else needs it, so either
-it should atomically substitute another available alternative, or do
-nothing.
+diff --git a/scripts/lib/devtool/upgrade.py b/scripts/lib/devtool/upgrade.py
+index 73c55e3dfff..d387f3071b5 100644
+--- a/scripts/lib/devtool/upgrade.py
++++ b/scripts/lib/devtool/upgrade.py
+@@ -943,11 +943,18 @@ def latest_version(args, config, basepath, workspace):
+ 
+ def check_upgrade_status(args, config, basepath, workspace):
+     def _print_status(recipe):
+-        print("{:25} {:15} {:15} {} {} {}".format(   recipe['pn'],
+-                                                               recipe['cur_ver'],
+-                                                               recipe['status'] if recipe['status'] != 'UPDATE' else (recipe['next_ver'] if not recipe['next_ver'].endswith("new-commits-available") else "new commits"),
++        cur_ver = recipe['cur_ver']
++        next_ver = recipe['status'] if recipe['status'] != 'UPDATE' else (recipe['next_ver'] if not recipe['next_ver'].endswith("new-commits-available") else "new commits")
++        # Recipes that track commits stay at the same version whatever commit
++        # they are at, so show the commits instead (cur_revision is only set for them).
++        if recipe['cur_revision'] != 'N/A':
++            cur_ver = "commit: " + recipe['cur_revision'][:10]
++            if next_ver == "new commits" and recipe['revision'] != 'N/A':
++                next_ver = "commit: " + recipe['revision'][:10]
++        print("{:25} {:18} {:18} {} {}".format(   recipe['pn'],
++                                                               cur_ver,
++                                                               next_ver,
+                                                                recipe['maintainer'],
+-                                                               recipe['revision'] if recipe['revision'] != 'N/A' else "",
+                                                                "cannot be updated due to: %s" %(recipe['no_upgrade_reason']) if recipe['no_upgrade_reason'] else ""))
+     if not args.recipe:
+         logger.info("Checking the upstream status for all recipes may take a few minutes")
+-- 
+2.47.3
 
- It would help if you lay out the exact sequence of who does what and why,
-or a way for me to observe it.
-
-Alex
-
---0000000000001c6fe20663d7d6e5
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div class=3D"gmail_quote gmail_quote_container"><div dir=
-=3D"ltr" class=3D"gmail_attr">On Mon, 28 Dec 2026 at 07:11, Johannes Schnei=
-der via openembedded-core &lt;johannes.schneider=3D<a href=3D"mailto:leica-=
-geosystems.com@lists.openembedded.org">leica-geosystems.com@lists.openembed=
-ded.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"=
-margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-lef=
-t:1ex">So a v2 could move the fix into the class, with one rule: the packag=
-e<br>
-manager owns a link its package ships, update-alternatives only<br>
-retargets it. For such links the generated prerm restores the link after<br=
->
-update-alternatives --remove if it is gone, so only the package manager<br>
-removes it.<br>
-<br>
-Tested with ipk, rpm and deb: the delta image builds without the<br>
-warning, and upgrading busybox on target keeps /bin/sh.<br>
-<br>
-One case stays as it is today: if bash provides /bin/sh and busybox is<br>
-removed, rpm and dpkg still delete /bin/sh, as busybox still owns that<br>
-file. Only a busybox-sh package as above would fix that.<br>
-<br>
-1. Is the rule in update-alternatives.bbclass acceptable for v2, instead<br=
->
-=C2=A0 =C2=A0of the busybox-only prerm?<br>
-2. Should the class also warn when a package ships its own alternative<br>
-=C2=A0 =C2=A0link?<br></blockquote><div><br></div><div>I&#39;m still not en=
-tirely sure what happens here, but removing something, then restoring it, t=
-hen removing it again just looks wrong, especially because it can race with=
- other processes that need that something.</div><div><br></div><div>Shouldn=
-&#39;t update-alternatives avoid removing the only remaining alternative? I=
-t cannot possibly know if something else needs it, so either it should atom=
-ically substitute another available alternative, or do nothing.</div><div><=
-br></div><div>=C2=A0It would help if you lay out the exact sequence of who =
-does what and why, or a way for me to observe it.</div><div><br></div><div>=
-</div><div>Alex</div></div></div>
-
---0000000000001c6fe20663d7d6e5--
