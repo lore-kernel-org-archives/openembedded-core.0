@@ -1,111 +1,117 @@
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2521.1798747725602944119
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2482.1798747728649788884
  for <openembedded-core@lists.openembedded.org>;
- Thu, 31 Dec 2026 12:08:45 -0800
+ Thu, 31 Dec 2026 12:08:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=sTOlBhPh;
- spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: otavio.salvador@gmail.com)
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab8092b33so12561745eec.1
-        for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 12:08:45 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=xIUY1WQa;
+ spf=pass (domain: gmail.com, ip: 74.125.82.169, mailfrom: otavio.salvador@gmail.com)
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38adbe81e8dso9903670eec.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 12:08:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798747725; x=1799352525; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7p+MbxYGModXB8FeHQgwuo3V13EUCHL0jitBjGBxIBk=;
-        b=sTOlBhPh+bGJnSmOGX/j9XBB3JxaYcsX/r6FZwB6nV29wUEBkm9bXVVS2aQvb1oNiB
-         FdXoMC/prVNl8GR91+MDRNQZKhpsCzEVA4j09VnM4JrCaJ31ihCvtGnXMnoJEDLYb5Fx
-         COgIE9umQWSDom4B0fC4JFql3QRP/cyMTST6+pu9JvrvI9gqdPmOZ92f1aW5JHd0b/x0
-         E15X+iJcVaWIDUsm2rKHL6TAnQipg+3WH6GM1nAnmME1s+z4Z76sS0FysW1W+jnN624/
-         HKVQtqTCcJ1++IjQQ6YunlnNQDUfP02iRdYhff+xadxQateEvIC1AJR+cbtMoNiWdkQN
-         NpJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798747725; x=1799352525;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798747728; x=1799352528; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7p+MbxYGModXB8FeHQgwuo3V13EUCHL0jitBjGBxIBk=;
-        b=Quj5Pgh25Ti8jb4IpdZ4GG00N47TIJZQD5QvivYgV4aZ/mZBd9SHCyW1B3TaaLX1LO
-         ok2JtjjCGHVJOeNPrUBgov9OXC59DMDDvEVt24HaiEICIC4BqeozFYp1dKN17u2C7tsV
-         IqovpPg7i28DI5wvksduZBMw6Rw5/ShXIuLLhXYceleJRUQAmi9PZ3UfH01SF8PNPDmK
-         8RpoGOZDJ7ksdY8auoSdlGaE8JRRceZdQZXVQ0oYps5Im6JecV+9kJ9Du79K/VNJPHOW
-         eWppOmc+E+9kmeEQqZzpkxk3JeYNf+z+llCaPIAFoWBJRX+p1l7cAowXwYkZYkEBq8G1
-         77zA==
-X-Gm-Message-State: AB4q+uEWKYOIRSQhkIHtkafyvBvvHWJ/vtLDLSxwzu2Si681aor1u+Xr
-	YKb67rWGa5n867j3XPEKdBEPquaJhM6oj8fblQJ9Bfk+haPba7OxnrMOXO6fBCd7
-X-Gm-Gg: AZFdTZcp7O3cdGHPg7ehFMSYvdmIACgWW1gnogY9PrXCuybk9mz2HNBzWr0Ifgo3fsv
-	14dG5uv9IdHW+sDwixVrp3fOWF6JaHx65ZpNTCVW5VhkT+MYqChawvMH5n1I4ggaHEjTN32On3A
-	bNcxjxZ1Ju1eGABXkYVA5rjjdKrZlN2y2PjPaGmuf4Mksx5Ngj30ZoJNJ+SA73m+u/aEigNGSSr
-	H69eYRFAb0/SR+ADm1UOT+uTzlMid8aie67hs4OrnOnzWTKVaX3RgP0nTScxt3TVd9v1Pqk5Bz7
-	gxzSl/1EpqL8BxWCr5YJDZn7ZqyqweYi4COivFQZGU/GEx6A1aBHLrwdGY77Yoya+YCz59R6Gz5
-	K80KcGfhRml+K+UF9xaNMovdGI8oZ30GPKQ63Pk2LHq/XNr5Y3GYh1NWZzSJKz4JObXihXiQWA/
-	NTOLx2yfAeBnY8ceREAQPxg9jRS6JHX66HlLMOsVrY6tnUYza0ahADlarG19Dniz67J9/i33GjK
-	3ol++N/GAhN0s20KO5gQ0petqrLhXI0ZuVCXXtTBjBeqnJZ5oIIdmlBQGU2sPcN6eodaxUvO9Nf
-	LfHpSsFfp51qIVmxoHU4uzlAltJG8RRd7Ce7osfDQfsB+1UX0TkBj7H22nYGoNOlobRCQE+tGHv
-	xZUC8F+94y5YJixusl7tSDpXVB4RYlGNwxE2ayZ//ARZr+qOj6HkqsbmrToHa7IlmtnM0qr7eKQ
-	NovWPVf1Aym+Scvvq0NG2KZBmw7VyUROwzlMfHpclB/3Rder3rVSW0miha9x6NZrVYN17Y0kKV2
-	dQH0O8TqKb/QgKjHN8=
-X-Received: by 2002:a05:7300:7313:b0:38d:19f9:e110 with SMTP id 5a478bee46e88-38d19f9e322mr33268411eec.23.1798747724743;
-        Thu, 31 Dec 2026 12:08:44 -0800 (PST)
+        bh=g7Zx2cei/G1XNUT2NXDmt4vmzu9TGfkeIf5PVZAfrJQ=;
+        b=xIUY1WQa+q/jUlLNAn3OGR+z6bsERhp4eHaaDrcI6WhgbW1tabZi2YhiKIFTnu8uFw
+         zKxzaUaOAZEkSRs1lqq/R+jTDdNB48NBoOLLc+zmF6eJWMkfLIgXoO+5Qbp1SvfCLViP
+         LSqgQ9v/4cG5ZaFopySMKRSYuoNsm8giHWBZwqbj3yaMpDIop+g4yIK9sFDQFXr3N1hN
+         7eglnAlQVjsziOioLO77eFDg1SktHDh1hf/tueIoyAPT3YuCSIy62mYZygN7QoOxgtN8
+         Vnuh9sLRv1BQmLHkhWAwtHPqQgfh6jrLoxmrgdshPKaAiGfleSIZrcKVuCqfDI/n1yhI
+         kBEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798747728; x=1799352528;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g7Zx2cei/G1XNUT2NXDmt4vmzu9TGfkeIf5PVZAfrJQ=;
+        b=f2OaZicsyevlIoGc9EA0pHrWILdVNM1sb8ohfVXyyf/IIy0hltPwUZn7O/m+uA7E1C
+         IlxiCA39t92ke8Mg9qRnU5lZ+46L9k0g0KPNWxObNoSVHAS1N0tZiKGxKu5WqhJe25MN
+         6ys1Tz4P3A8WviT+5yLbXgZIeXMiq4930ryyqVfO69jnGMgIdMlfAU92iJLRukl0bBdC
+         xWPtC+dGbdfGTeTCBsqYyimvAR/NnV4Wb6hT8SCeZmBPo0y26MWloWkZsOkDMCJqYj/7
+         IgUgJVPD6AC0KOGeMglQbkTjKXO7/v8TjscGy9tuMX8+vPU3M4DHn56vCv2wt8OsZT4j
+         Uu/w==
+X-Gm-Message-State: AB4q+uEFQQUK4dmzLVUkLLsUbhzjglRlkvDVZVX3oJO3ETekhODv3vJ2
+	qwawL8BYunnUD1m9ng59j5j7rjaB0jotetrbNUm0n42/QaIACak8WDLJIXmeTC/b
+X-Gm-Gg: AZFdTZcH+Dto2SCCiK15ul6og237/nNPzV3QZDFtq1itomDc/BMuAem0Ap5TfEI+shz
+	YxOIH/RQzEuAlvEyyxjJnlh6kguwA/RG7juxzdmZHjhmXJjZfnWptPI5xONFuYBdmIUTXT5lZiL
+	MlAMqAYfumRaIZvJ5OTrrCUOGNl0bDpzlVCxfaUsRHvieaNT/P7/gHinuNLpVcLmfov/ML/b4tY
+	1UdqhfcTyEto9T0YGKNFuVZDIqzGS59gjTg/OmdcDi4ThFXHlhuxEG/4eLwVDonwR9qx/fFRFiW
+	GzQiy2K3kpXxUIcPKGP78gG+80dO99i44aSadMP9bCHN/b30X7UrKE8++0SXMvKW0RmSbEqjBVX
+	pNUDsihyieHeSMMBlpJ6m28XBjNDP5XDfNXHhK0RCMUM9SRvWxeKT0QY69/f6sXWJJ1V/arKgQW
+	uZB2X/DHmqEB4ST2u2TqZxmzkcYQSQmOvDwWSJze8+p3Z6sYW8Hk5sf3f5d/8hkN+ZtA9RSn1Rf
+	71yc9chs0xeNeqMbanDCFJpk8DFg3GMvukRQhgcBgLpVJKCo2v8f7WtRveic50gfw1ZeWEHkF5h
+	Dl9ommG2uKJfgkH3679odLoiCMU3D9K6kfQKjZrC2p91KVJVCS6uJhuh1Fi71rBLtEXB0mv6WKG
+	qwSSYXjhJ09H4gLcZ2XIOYp4eOtbQj85PAD3Lh3dQ4IRZjuJpb0FS/Fcagapc/zZFMdH5b/Btaq
+	BFFyg4TqnSWFnmSLUkR6Y/pviGQCj2N2lrnVdpvsH0fB4EufygcCembZ7trAU0OvCHPWuWrsZTS
+	jBKskLRqVGpumb6or8=
+X-Received: by 2002:a05:7300:504:b0:38a:b962:e61a with SMTP id 5a478bee46e88-38b180cde8fmr44766830eec.4.1798747727841;
+        Thu, 31 Dec 2026 12:08:47 -0800 (PST)
 Return-Path: <otavio.salvador@gmail.com>
 Received: from localhost (200-163-147-15.user3p.v-tal.net.br. [200.163.147.15])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm91884263eec.1.2026.12.31.12.08.43
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm94674092eec.16.2026.12.31.12.08.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:08:43 -0800 (PST)
+        Thu, 31 Dec 2026 12:08:47 -0800 (PST)
 Sender: Otavio Salvador <otavio.salvador@gmail.com>
 From: Otavio Salvador <otavio.salvador@ossystems.tech>
 X-Google-Original-From: Otavio Salvador <otavio@ossystems.tech>
 To: openembedded-core@lists.openembedded.org
-Cc: Otavio Salvador <otavio@ossystems.tech>
-Subject: [wrynose][PATCH 0/4] Fix world builds without GI data and on powerpc64
-Date: Thu, 31 Dec 2026 17:08:37 -0300
-Message-ID: <20261231200841.2851840-1-otavio@ossystems.tech>
+Cc: Luciano Dittgen <luciano.dittgen@ossystems.com.br>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
+	Richard Purdie <richard.purdie@linuxfoundation.org>,
+	Otavio Salvador <otavio@ossystems.tech>
+Subject: [wrynose][PATCH 1/4] gstreamer1.0-python: Skip when GI data is not available
+Date: Thu, 31 Dec 2026 17:08:38 -0300
+Message-ID: <20261231200841.2851840-2-otavio@ossystems.tech>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261231200841.2851840-1-otavio@ossystems.tech>
+References: <20261231200841.2851840-1-otavio@ossystems.tech>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 20:08:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253884
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253885
 Content-Type: text/plain; charset="utf-8"
 
-Please consider these four commits from master for wrynose.
+From: Luciano Dittgen <luciano.dittgen@ossystems.com.br>
 
-On wrynose, "bitbake world" fails for machines that do not have GI data,
-for example the NXP e5500 and e6500 machines in meta-freescale, where
-qemu-usermode is not available. python3-pygobject is skipped there
-("GI not available"), but gstreamer1.0-python, blueprint-compiler and
-python3-dbusmock still depend on it:
+python3-pygobject skips itself unless GI_DATA_ENABLED, which also needs
+qemu-usermode in MACHINE_FEATURES, so on e5500/e6500 machines world has
+no provider for this recipe's DEPENDS. Skip on the same condition.
+Checked with bitbake -k -S none world for an e5500 machine; task
+signatures are unchanged where GI data is available.
 
-  ERROR: Nothing PROVIDES 'python3-pygobject' (but .../gstreamer1.0-python_1.28.9.bb DEPENDS on or otherwise requires it)
-  ERROR: Nothing RPROVIDES 'python3-pygobject' (but .../python3-dbusmock_0.38.1.bb, ... RDEPENDS on or otherwise requires it)
-  ERROR: Nothing RPROVIDES 'blueprint-compiler' (but .../blueprint-compiler_0.20.4.bb RDEPENDS on or otherwise requires it)
-
-On powerpc64, packagegroup-core-tools-testapps also fails, because Go does
-not support that host:
-
-  ERROR: Nothing RPROVIDES 'go-helloworld' (but .../packagegroup-core-tools-testapps.bb RDEPENDS on or otherwise requires it)
-
-These commits are in master since October 2026. The yocto-check-layer
-test_machine_world test of meta-freescale fails on wrynose because of this.
-With the four commits, "bitbake -S none world" for p5040ds and p5040ds-64b
-gives no errors.
-
-On wrynose, "blueprint-compiler: Skip on target when GI data is not
-available" did not apply as is, because the inherit line is different. I
-resolved it by hand; the change is the same as on master.
-
-Luciano Dittgen (4):
-  gstreamer1.0-python: Skip when GI data is not available
-  python3-dbusmock: Recommend python3-pygobject only with GI data
-  packagegroup-core-tools-testapps: Drop Go tools on powerpc64
-  blueprint-compiler: Skip on target when GI data is not available
-
- .../packagegroups/packagegroup-core-tools-testapps.bb    | 3 ++-
- meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb  | 4 ++--
- .../blueprint-compiler/blueprint-compiler_0.20.4.bb      | 9 ++++++++-
+Signed-off-by: Luciano Dittgen <luciano.dittgen@ossystems.com.br>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+(cherry picked from commit adc56614a23e211e5a08124d2096359bd39e6a6c)
+Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
+---
  .../gstreamer/gstreamer1.0-python_1.28.9.bb              | 9 ++++++++-
- 4 files changed, 20 insertions(+), 5 deletions(-)
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
+diff --git a/meta/recipes-multimedia/gstreamer/gstreamer1.0-python_1.28.9.bb b/meta/recipes-multimedia/gstreamer/gstreamer1.0-python_1.28.9.bb
+index 62b0c58b83..08ba2e30b5 100644
+--- a/meta/recipes-multimedia/gstreamer/gstreamer1.0-python_1.28.9.bb
++++ b/meta/recipes-multimedia/gstreamer/gstreamer1.0-python_1.28.9.bb
+@@ -23,8 +23,15 @@ EXTRA_OEMESON += "\
+     -Dlibpython-dir=${libdir} \
+ "
+ 
+-inherit meson pkgconfig setuptools3-base upstream-version-is-even features_check
++inherit meson pkgconfig setuptools3-base upstream-version-is-even features_check gobject-introspection-data
+ 
+ FILES:${PN} += "${libdir}/gstreamer-1.0"
+ 
+ REQUIRED_DISTRO_FEATURES = "gobject-introspection-data"
++
++# python3-pygobject is skipped without GI data, which also depends on
++# qemu-usermode in MACHINE_FEATURES, so skip along with it.
++python() {
++    if not bb.utils.to_boolean(d.getVar("GI_DATA_ENABLED")):
++        raise bb.parse.SkipRecipe("GI not available")
++}
 -- 
 2.54.0
 
