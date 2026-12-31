@@ -1,63 +1,63 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.30394.1798696540354932095
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.32086.1798708589295963580
  for <openembedded-core@lists.openembedded.org>;
- Wed, 30 Dec 2026 21:55:40 -0800
+ Thu, 31 Dec 2026 01:16:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@mvista.com header.s=google header.b=jjVSIWtk;
- spf=pass (domain: mvista.com, ip: 74.125.82.172, mailfrom: rsangam@mvista.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab8092b33so11820610eec.1
-        for <openembedded-core@lists.openembedded.org>; Wed, 30 Dec 2026 21:55:40 -0800 (PST)
+ dkim=pass header.i=@mvista.com header.s=google header.b=LvyaK7vt;
+ spf=pass (domain: mvista.com, ip: 74.125.82.177, mailfrom: rsangam@mvista.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a456f1491so37395eec.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 01:16:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mvista.com; s=google; t=1798696540; x=1799301340; darn=lists.openembedded.org;
+        d=mvista.com; s=google; t=1798708589; x=1799313389; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5smUzJMWTHuChK259Aqm6x03jk6ItpvLj59CQwRaG8Q=;
-        b=jjVSIWtkm38ok0p1SYPPIsyUHNzq2NK0lvJz6cg1Q2jopxrQ0lNgo2KlZnYjpt6v4w
-         rkq6bRV30vHM8QXdg6wsnU75ILw1DEgdwOw8Kw/lqvB/9T/bRp7kuvykfq0tT/Qe238i
-         s7fZWT2dCLrMeQPkg5ZkvLewQtfBl1yGEwZts=
+        bh=P+emhkbw5KAkJmLaUhN+A/AmeolqnTJpvZ4bBz3rmWA=;
+        b=LvyaK7vtmRSAZuuvkxcjH9KdtFKrPu/6w4ExMpHQLmREvB2uQ8lVOJ36cfxhkYvjJx
+         3cEHGfiJi/cIs6SQc8y+b1UG5ZBoN+iuf3oGJqwXkMhX5QAGcoBSL7NXtVpqr4DQkdst
+         CRrldPMGR6kDEZldp3ScFAtU9BmYsGjC7z6bk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696540; x=1799301340;
+        d=1e100.net; s=20260707; t=1798708589; x=1799313389;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5smUzJMWTHuChK259Aqm6x03jk6ItpvLj59CQwRaG8Q=;
-        b=qlnTQPnYgq/UfPkwVgubQtzYjrnyYHznzzkKmFh2pQrAkO9tawQWmbBxv4uUUgYoZJ
-         k9ULO+zA+r7azVsJS7giffSrmeheTvhggZJK8sYBZOaKDhqrr+FxK91iBNv4tW/4yHA9
-         yUfU0wI2Sxgpdxk3hqtYOCYFS+85XgSK0SVH1uUfBaL0sb0hyuhASz8e0dNStDELPulR
-         buG/1Yktogv3ZvuRktwW2rL4LtfGlDvIEMeGKTDiqsv1qX+4MUgRU2lpkBLiXGgwQOlA
-         70ddCBuJNaXbed0Uq5hj/CIDQZzfrJZJj5b3ixGB5VtHPdBv2I+FylmTepr+XZcqOKQi
-         keag==
-X-Gm-Message-State: AB4q+uFuNhE99DuobVoQdQguNX+B2bBKtvCgdYBEuDiiEdtaBoZyKDxm
-	/mbqS5rcWWAOtu0bk3ZSSxTaN+YZjQgqdQyg7pMg9FhydNAR3UfPYSdeC2Cc9B5VieyfURLDFBl
-	LoWO+
-X-Gm-Gg: AZFdTZfR3xSxSNJNIdn6+87/uY7jA3YmsZS6QcSx72OE6xhbjsFvP25PIPkhfjmAAnZ
-	WCq+mSFsF5hjBaZxkUpX+1ci+f8YkKrZDZ6q/50/5ptNYSQHTLDSjdSH8KPvjPa3widHGb01Dsi
-	eY7SYZz/lSTvoDVcuvRpBVbY4IuHTXTuZ//Vb82h+dIN2X1tPzhVP6dyAzWkantTBDdAud9uRyP
-	VxAycT32AOc6CyHyzYial8FFPRpuBLFE5bbtrCxBv+nhDXtqtiBAf8WCNAiZdnphL6wzR6qq7xE
-	Ox8RhzdURILEJSSa/pEAuYykrpA3RtHuYkDLF1nRIYLJwfSClZl3zx0AIfMza6GxnVrS0WJktjO
-	2180EWn6GD8Z4RYEQYK2PN2Rdf+FWw3vatIzOzf0VH0EnP89W1P3KaWGqUqD1+R4yJEzsQa6WTz
-	ZBJSOrGtMtAEATdvoZZSoCfHLXTOhMBa+7ds4UCDYqNfwyWpLHb5Siti++9n+a+KCNZ5aPbRMla
-	MX7FCzZHuFIh31RmnyQ77nLe+GwVI2pZdHid/MsOGbq/7LNJKClrm7vm2hi4rVnFvkqFfgNqxgV
-	2ShcEMC5OgkCWFceHQe4gG1a5q/CaQ+D7cvWO2B/18mKE4yxV9MnI+5Abfc=
-X-Received: by 2002:a05:7300:6ca8:b0:38a:5954:46c0 with SMTP id 5a478bee46e88-38b2787c109mr40758736eec.8.1798696539328;
-        Wed, 30 Dec 2026 21:55:39 -0800 (PST)
+        bh=P+emhkbw5KAkJmLaUhN+A/AmeolqnTJpvZ4bBz3rmWA=;
+        b=IgVWfSkwxZS0Ro/dpxKX0XMQWFRFZpRHLFkJqOeLlFKonK2+9floGThe3oqmqDP0lT
+         o+Ek7/Xp1erv1exe+91X7SIxdh4klTxM4HKZ43ThGoqD8E7ijouH0cyTng6NjX16RLB5
+         YX6f9TM2o1/feJm6h/G1tosRBIFoDnvJiuW1r5fk7jn9IVUkGZ6gjn6SW94hUOVAzLDt
+         ycm82txLt4FUJjpNYlTQFb4uD7+/9lwL9K8D00iYiMuYzbs8lFnal7rUspBoCELDm2jr
+         TXT5M3iNr9KdRVHHR3KrVf3pRe1CjhXVtr91OuD4P1ZI8VrpACoojEE26G/b0RiptUNV
+         3xjA==
+X-Gm-Message-State: AB4q+uFr03UBoix3+lbMhfs1qoIncDoiFclSdRRGME1h4ZpfwApfGCtA
+	6RvnwUmlsCH9VmfOZ+B+u/3hB1wUaSActWAGX+HP8n4LtCCw0sur7INHiNxh8DKpiZTWtfB99EJ
+	edrzK
+X-Gm-Gg: AZFdTZfPGorPzD/kQP4zy2tz+KjToOPpw8L7ivmQ6McHrVA07meSObKzRaVUwHi5ADh
+	jPUmc4VY89DTa8JoZGoqrHa5ZXbp9A4dPBWC84M9Pw4aI1xaA9D4X/63E0s+4EL0yy76Fqubl6H
+	E2PQOOVm+jfX2Hy9bBVGiYp9U+mxQX80QFQidVCj4CAbyC1W8kFAsfF9KD+NBoRR9MzVsrBUjvb
+	qVmE3c7bIg/9WaYOx5c+tAC8ROKARlqmnuqIWJeJp6eMnDENwk7Z49Wd21BD21NlUQsmQ1D2fOL
+	YYv+/j4mHLx/NRpZJcXbGe6DFGox3jeU/RSjLmio8+bCnW08f5BlV7/ilOQvHECDDNUPZujzawW
+	C5k0UU4pWxgnFRsWZQvY5WbC8KVNEUvSihZsOhO0WipxJnIMPLK6lVA2etzcDDuCuUeWPldEJef
+	Po+WucFGVEN9gBuNTUlY+PuNlUKIL1aUOTFQ0IFIJ+ytkUwfeWpFC7lzCFLK2tnx18VPv0nhOV7
+	s8NS2n7wRSttchIGdY9cwI3Avfv+LBBfJEDs6ZHuv9h9NS647udqoxtS64O52NQaEZuRkJ+pyxt
+	ylJjwXVEc4BhKrd6nZkBC86dh6RQsGXoEVz2zwMROI8VMtPnn/pEoH84ErZ7
+X-Received: by 2002:a05:7301:1293:b0:38a:cc6b:bb94 with SMTP id 5a478bee46e88-38d472d5fe9mr21067649eec.6.1798708588462;
+        Thu, 31 Dec 2026 01:16:28 -0800 (PST)
 Return-Path: <rsangam@mvista.com>
 Received: from MVIN00040.mvista.com ([49.207.198.232])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm81263787eec.12.2026.12.30.21.55.37
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm95370128eec.15.2026.12.31.01.16.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:55:38 -0800 (PST)
+        Thu, 31 Dec 2026 01:16:27 -0800 (PST)
 From: Rohini Sangam <rsangam@mvista.com>
 To: openembedded-core@lists.openembedded.org
 Cc: Rohini Sangam <rsangam@mvista.com>
-Subject: [OE-core][blacksail][PATCH] sudo: Security fix for CVE-2026-96512
-Date: Thu, 31 Dec 2026 11:25:31 +0530
-Message-Id: <20261231055531.176687-1-rsangam@mvista.com>
+Subject: [OE-core][wrynose][PATCH] sudo: Security fix for CVE-2026-96512
+Date: Thu, 31 Dec 2026 14:46:19 +0530
+Message-Id: <20261231091619.182650-1-rsangam@mvista.com>
 X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 05:55:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253875
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 09:16:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253876
 Content-Type: text/plain; charset="utf-8"
 
 Pick patch from [1] and [2] also mentioned at Debian tracker in [3]
@@ -77,7 +77,7 @@ Signed-off-by: Rohini Sangam <rsangam@mvista.com>
 
 diff --git a/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch b/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch
 new file mode 100644
-index 0000000000..5759f1e448
+index 0000000000..99d382ab04
 --- /dev/null
 +++ b/meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch
 @@ -0,0 +1,73 @@
@@ -152,11 +152,11 @@ index 0000000000..5759f1e448
 + os_init_common(int argc, char *argv[], char *envp[])
 + {
 +-- 
-+2.34.1
++2.44.4
 +
 diff --git a/meta/recipes-extended/sudo/files/CVE-2026-96512.patch b/meta/recipes-extended/sudo/files/CVE-2026-96512.patch
 new file mode 100644
-index 0000000000..be02aa0b33
+index 0000000000..c3d219b5a2
 --- /dev/null
 +++ b/meta/recipes-extended/sudo/files/CVE-2026-96512.patch
 @@ -0,0 +1,83 @@
@@ -178,7 +178,7 @@ index 0000000000..be02aa0b33
 +
 +Signed-off-by: Rohini Sangam <rsangam@mvista.com>
 +---
-+ src/sudo.c                     | 31 +++++++++++----
++ src/sudo.c | 31 ++++++++++++++++++++++++-------
 + 1 file changed, 24 insertions(+), 7 deletions(-)
 +
 +diff --git a/src/sudo.c b/src/sudo.c
@@ -241,18 +241,18 @@ index 0000000000..be02aa0b33
 + }
 + 
 +-- 
-+2.34.1
++2.44.4
 +
 diff --git a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
-index e2843b24e1..e3a71f61b9 100644
+index 489c0db09d..1f37d09803 100644
 --- a/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
 +++ b/meta/recipes-extended/sudo/sudo_1.9.17p2.bb
-@@ -12,6 +12,8 @@ SRC_URI = "https://www.sudo.ws/dist/sudo-${PV}.tar.gz \
-            file://CVE-2026-82474-regression_p2.patch \
-            file://CVE-2026-82474-regression_p3.patch \
-            file://CVE-2026-82474-regression_p4.patch \
-+           file://CVE-2026-96512-pre1.patch \
-+           file://CVE-2026-96512.patch \
+@@ -5,6 +5,8 @@ SRC_URI = "https://www.sudo.ws/dist/sudo-${PV}.tar.gz \
+            file://0001-sudo.conf.in-fix-conflict-with-multilib.patch \
+ 		   file://0001-m4-Backport-ax_prog_cc_for_build.m4-macros.patch \
+ 		   file://CVE-2026-35535.patch \
++		   file://CVE-2026-96512-pre1.patch \
++		   file://CVE-2026-96512.patch \
             "
  
  PAM_SRC_URI = "file://sudo.pam"
