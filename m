@@ -1,52 +1,53 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.36814.1798730561328743479
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.36998.1798730562118568440
  for <openembedded-core@lists.openembedded.org>;
- Thu, 31 Dec 2026 07:22:41 -0800
+ Thu, 31 Dec 2026 07:22:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=pgHHwB9o;
- spf=pass (domain: gmail.com, ip: 209.85.128.48, mailfrom: toertel@gmail.com)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so53011475e9.3
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=xmaoarEN;
+ spf=pass (domain: gmail.com, ip: 209.85.128.43, mailfrom: toertel@gmail.com)
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so73013085e9.3
         for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 07:22:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798730560; x=1799335360; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=34eqpH26oO6Ml4BFfs8Jj3PwnVN9g510e+kCLrIp2zM=;
-        b=pgHHwB9of0z+tpRnLJiuKtOTp7iRx6+No5g/tdgQIr4AR5EPQ0nvy5wo4uUDsyxLB5
-         t1ftTmMOmBPTC6iVptPFWEVFJ3IQKlDrDhCJ/rrS7eNhD4xrIzmoTxjRCc3t6bOirq5w
-         h/MrwlK27WBScwWf9dr4R3vA8W1T5hdlP+37XNLBtaphJ7idM/yIP220FO2n1tkX0eTP
-         QP3cpE9LSw5Mwq+P+5Ayy6dwb6lErYlfznDk955oX8TtcYkj0g7MMsx31bpgR3WjbdU+
-         KjQy6O5hPKIB0HxDrKOW3uNNUvIlPwg/t40s1M4wucZtKyQAHvYm7wZqQJp/gvrHo83G
-         ABqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798730560; x=1799335360;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798730561; x=1799335361; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=34eqpH26oO6Ml4BFfs8Jj3PwnVN9g510e+kCLrIp2zM=;
-        b=gdH2ECMcyqF7EiKOXwQ+RT/wl7dB5Km65/4n7RIXMql/bl7/fM8iMQd5RIb4Oio4nh
-         zNi23/QNpIRsxyQm0NytcRiFsTK6SAVO2UoU/oT5yNCSR18lTH1tY/00ilhyHTLKOgWS
-         7dK8xwyCF8pTu0vMRjtEDvmSD7h/iZElQqdWVIBC2QkBtS48rgDsLgv+vNr3mmBAmQUZ
-         QFWqw7SG78igTHXx4QbH23k1Fkt11QFV65e5E6Jl0fKnFGqC7sFrzWabuLhjCLlUS+9d
-         WD7cY4k/b8lqozI4qtX10Y/hjvRA0kyxeSunAWm2ER9jNQZ43vP9GPvSTWK/PaoV2gQ8
-         JY7g==
-X-Gm-Message-State: AB4q+uHEvG0SBpBBPxpeTWCZw2F02iwPqYtsPhZ64EYB3A93MvObFItC
-	wipmnfJh1WJIgh0mrywfbjfbXqN2/nm3wSTYHX915SPa1J/bGhQjbKj3B6OOagA+74U=
-X-Gm-Gg: AZFdTZeAR0dPymH3Zm/OO0fwYzgnWxzp0ykdwBxOfqjhiybBO6Vju6TYfLpiQtSnBvD
-	3zkJWVX5xqdSXEnXewEIcFKJmxXitObAr3NjEVBeXn1xFIKO33+2SZU5RWWNqnOTKYd81qbat8d
-	DUiXOAc6Cnh4fJu8lql7mfeaBZ4DF9LhRwEdiER0IFj1rcUfCziCK90gw8Lq/kwf7ZwpJltPtv9
-	Rqo+0jpYC8HZQG6TkhR5l4kGebuVIRNbxa/dHL6BQFjHj9jXj5JDvh9I7iym99azyGqn2aYc8em
-	k/HhGApUEBzGhmIoD3pEoGVADa+JKMijvOtZ0mcVieoQ+S8kCGAkePWdPb+L1/dG4pm3sAREGkL
-	ZKBxQsNLKdXPIRIvnJ1TM2I6ku0pF1MpooFQdMJGXaiHbZ5nf1L6W/+Etdin3LvNNAndHZSWaKf
-	vCfLURX7eMfc88m1NCa9iqcKfSKHOotj6qBbwTbj3gfabgB3efKL5Dn0mOgsgF0A9NpItq52c3s
-	56Z3oo3IY05B4TUbAmLTz8j2aspEE+tMw7D6Fju0gN4d2AZWziU41wNioynVKeuVP5itAfEn0Qd
-	byYj9fKIqsMTbH5rAtgqwguCRW+7w9+fgQsR+RBYAFpqZ2j7visSnwm+61RbNg6E6Yk5BncdFPT
-	x6anHMYgHoT1+7BsQJv91gk8FDvyAw/Qo0QvRnrYMvNu08aMK
-X-Received: by 2002:a05:600c:4747:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bdcf8c089emr477965135e9.34.1798730559515;
-        Thu, 31 Dec 2026 07:22:39 -0800 (PST)
+        bh=b4pfvyfL0/AnqDCZYyvRWXSXhAk9ro//LxaWAP9jIqw=;
+        b=xmaoarEN3ot0mSEXC4jH64clLycV98DmdJIIyKYXjB5876i4Dg6mgaQPgYpmfmwEBa
+         Ou9i/+XOwSfAt4GImKVmM1Vq0VUvROAQ2w+wukd+ou6L0ElBiA9LlaNMSzM4ngoacDd7
+         AJ2gCHiLBhBkhiFJwM2gjCoo4Nq7M3ex6SBMwbRwHW6y4tldiYKuOeGgXvOPRWZUiRtv
+         drWZRwNYz9NJg6wEVraN7rQaHtUDOUzkP4914erecliTt7VB1d6ROH7YksDvOUGhdgvg
+         8yNRieMCjG/0TPuI7hzdqEG6/3vCG9W8W0KzVbgP1Vq7h7PpCJvQT6v/qfP2RZ4fTVpL
+         bNcg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798730561; x=1799335361;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b4pfvyfL0/AnqDCZYyvRWXSXhAk9ro//LxaWAP9jIqw=;
+        b=bRSW3D0ZTZKIn9MhqnBTsyqfIZ9LT5l83NgKyBY1tfUeHGI3uGM1cCzaP3eLzaiAY9
+         p6RQlNvuQbgrLwhCW8o81Fjw2SAMJL2ExF7rigJhgbyD/knpP9AOWaS5S6AE++ZOTtaH
+         rGjhX3xuovJf2OqLzIphrCAYbCRL6nZM9wOdUQ6cfGCxQ/XR4aheBjFt7ZqXrmqNaNd0
+         9k2tV2nkPhyXKLDTVybGda0ONB6RdAv/0xkk9tWQRzz/grJNKwWaRiiqk5Ag5wbRDy5g
+         XrwxdRVYzMyp0RK/uf85IkugLG7IiwPqeHw41EASAR9Fjx3z2Pq4arVh+tyNwoYVpIRo
+         VBCA==
+X-Gm-Message-State: AB4q+uEt31J+jickzL24I/6F+OT0R49Uog2+82cyHr4G/bsW2j45/4m7
+	nIrzMwlK0bKv7H7UtUOc1DXoxTDG8JzvV7xRa9g9igHOa+fYO9SBdHmWjbvIFiA4iAc=
+X-Gm-Gg: AZFdTZeP4YxR4ATRBJV7mGEbrMCZeTsb17Jd7SqV02wMjv/rdJCRuZ+wJKMyxGUeLKg
+	l8TFXVVvmojA8C0hZ0RfZhemr1tQ+o12vON/OiVTBpslIErT6KOm96yrXUiedj29GHkuY+SSzIC
+	MYAEkvO9v4R7xTWSbc0iRWt6sOLj7Dq8tRIK0JWtOmphO86OtGs1Et3mrSxbe38Tk8C2UuyN1do
+	PhgrpcyWj+WJfmcSl+FvMqFwpbImGt9f5JbP6Q8MX8r3DumVJAObKYK1znKLPip5WBsjL8Rej3V
+	5XgsyUuxC2G96WyeGVkIoJGAIIzkV2s2o/4phrkjfJha3kcXWVTsV/D/IS4HTz2Y3ezXhQuk5tO
+	c4ed7Wd7P+MEfA9KX4zOpvjLnLUTLJfiyBUzKbBzLFwzHSngh/mM9IMPaihCprI5hjHOy/SgyYT
+	a92/2fVwm/9NUAdugxaR8rE5QfXrg3vchWWxsUKQlLPIlfk2mwbi7aA+Dlgh0HkvEVanVFTSorY
+	Q2eAqtDe3mZ1EZA9vX8gyKpMsCWb6ORXwYdo3kih/1jHzm30ACpb10gE8snC8d/9dpF3Jg+45MT
+	rtE7nsntQ68xYBFr91fY0YWOOQIKaSLb28gJXfr6sYuHSK6lpEcTpYFAXn0Wgay6v7PgL8c0TCO
+	9i/XcDAIug0s+08Zj0rVzXuMe6o+m8lAE3aIwo3TMun4kP4OZ
+X-Received: by 2002:a05:600c:c096:b0:4bd:a39f:2316 with SMTP id 5b1f17b1804b1-4bdcf8c0371mr388480855e9.12.1798730560604;
+        Thu, 31 Dec 2026 07:22:40 -0800 (PST)
 Return-Path: <toertel@gmail.com>
 Received: from ThinkCentre.fritz.box (p200300cfaf2d1c0033e0c3691bc9bde0.dip0.t-ipconnect.de. [2003:cf:af2d:1c00:33e0:c369:1bc9:bde0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm949020295e9.12.2026.12.31.07.22.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm949020295e9.12.2026.12.31.07.22.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Thu, 31 Dec 2026 07:22:39 -0800 (PST)
 From: toertel@gmail.com
@@ -55,101 +56,91 @@ Cc: Bruce Ashfield <bruce.ashfield@gmail.com>,
 	Richard Purdie <richard.purdie@linuxfoundation.org>,
 	Ricardo Ungerer <ungerer.ricardo@gmail.com>,
 	Mark Jonas <toertel@gmail.com>
-Subject: [PATCH 0/5] qemux86: make audio work with runqemu
-Date: Thu, 31 Dec 2026 16:20:52 +0100
-Message-ID: <20261231152220.1603608-1-toertel@gmail.com>
+Subject: [PATCH 1/5] oeqa: allow skipIf*Machine decorators to match multiple machines
+Date: Thu, 31 Dec 2026 16:20:53 +0100
+Message-ID: <20261231152220.1603608-2-toertel@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261231152220.1603608-1-toertel@gmail.com>
+References: <20261231152220.1603608-1-toertel@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 15:22:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253878
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 15:22:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253879
 Content-Type: text/plain; charset="utf-8"
 
 From: Mark Jonas <toertel@gmail.com>
 
-"runqemu ... audio" currently gives no sound on qemux86 and
-qemux86-64, for three reasons:
+Allow skipIfMachine and skipIfNotMachine to accept a sequence while
+preserving existing single-machine usage.
 
- - runqemu selects the backend with QEMU_AUDIO_DRV, which QEMU no
-   longer supports.
- - The machines emulate an AC97 card but recommend the ES1370 driver.
- - The native ALSA library in QEMU does not find the host's ALSA
-   configuration and plugins, so it cannot reach e.g. PipeWire.
+AI-Generated: Uses GitHub Copilot
+Signed-off-by: Mark Jonas <toertel@gmail.com>
+---
+ meta/lib/oeqa/core/decorator/data.py | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-The series uses -audiodev, recommends snd-intel8x0 when "alsa" is in
-DISTRO_FEATURES, adds selftests, and points QEMU at the host's ALSA
-setup. A prerequisite change lets the OEQA machine decorators accept
-multiple machine names, so the audio selftests can cover both qemux86
-and qemux86-64.
+diff --git a/meta/lib/oeqa/core/decorator/data.py b/meta/lib/oeqa/core/decorator/data.py
+index fddedfdb4b..3810273e1b 100644
+--- a/meta/lib/oeqa/core/decorator/data.py
++++ b/meta/lib/oeqa/core/decorator/data.py
+@@ -18,14 +18,14 @@ def has_feature(td, feature):
+         return True
+     return False
 
-Follow-up on the 2023 series
-----------------------------
+-def has_machine(td, machine):
++def has_machine(td, machines):
+     """
+-        Checks for MACHINE.
++        Checks if MACHINE matches one of the specified machines.
+     """
 
-https://patchwork.yoctoproject.org/project/oe-core/patch/20230104121808.1065203-2-toertel@gmail.com/
-https://patchwork.yoctoproject.org/project/oe-core/patch/20230104121808.1065203-3-toertel@gmail.com/
+-    if (machine == td.get('MACHINE', '')):
+-        return True
+-    return False
++    if isinstance(machines, str):
++        machines = (machines,)
++    return td.get('MACHINE', '') in machines
 
- - KERNEL_MODULE_AUTOLOAD is dropped. udev loads the driver on its own,
-   as checked on both machines with sysvinit.
- - The driver recommendation now depends on a distro feature, but is
-   still not tied to the kernel configuration.
- - Bruce suggested moving the QEMU sound options out of cfg/sound.scc
-   into a small fragment enabled through KERNEL_FEATURES. This series
-   does not do that. It changes no kernel configuration and relies on
-   the existing cfg/sound.scc to build the driver.
+ @registerDecorator
+ class skipIfDataVar(OETestDecorator):
+@@ -144,14 +144,14 @@ class skipIfNotMachine(OETestDecorator):
+     """
+         Skip test based on MACHINE.
 
-I suggest first restoring QEMU x86 audio with this series, then
-considering the kernel configuration refactoring separately. This
-keeps the functional fix and the broader refactoring in separate
-patch sets.
+-        value must be match MACHINE or it will skip the test
+-        with msg as the reason.
++        value must match MACHINE, or be a sequence containing MACHINE,
++        or the test will be skipped with msg as the reason.
+     """
 
-Compatibility
--------------
+     attrs = ('value', 'msg')
 
- - runqemu now creates an audiodev with the id "audio0". Layers which
-   set their own QB_AUDIO_OPT should add "audiodev=audio0" to it.
- - Distros with "pulseaudio" or "pipewire" but without "alsa" in
-   DISTRO_FEATURES do not get the driver recommended.
+     def setUpDecorator(self):
+-        msg = ('Checking if %s is not this MACHINE' % self.value)
++        msg = ('Checking if %r is not this MACHINE' % (self.value,))
+         self.logger.debug(msg)
+         if not has_machine(self.case.td, self.value):
+             self.case.skipTest(self.msg)
+@@ -159,16 +159,15 @@ class skipIfNotMachine(OETestDecorator):
+ @registerDecorator
+ class skipIfMachine(OETestDecorator):
+     """
+-        Skip test based on Machine.
++        Skip test based on MACHINE.
 
-Testing
--------
+-        value must not be this machine or it will skip the test
+-        with msg as the reason.
++        Skip if MACHINE matches value or one of the values in the sequence.
+     """
 
-The guest images were tested with Poky and sysvinit.
+     attrs = ('value', 'msg')
 
-The test image starts the tone with:
-   speaker-test -D default -t sine -f 440 -c 2 -l 0
-
- - "oe-selftest -r qemuaudio
-   runqemu.RunqemuTests.test_boot_machine_audio" passes on qemux86 and
-   qemux86-64.
- - A test tone was audible on both machines without explicit guest mixer
-   settings. On an Ubuntu 26.04 host with PipeWire, both initialized
-   Master and PCM unmuted, and a 440 Hz signal was captured from QEMU's
-   host playback stream. Other hosts have not been tried. The selftests
-   do not cover audible output.
-
-   The test image starts the tone with:
-
-     speaker-test -D default -t sine -f 440 -c 2 -l 0
-
-
-Mark Jonas (5):
-  oeqa: allow skipIf*Machine decorators to match multiple machines
-  runqemu: configure audio with -audiodev
-  qemux86: recommend AC97 driver when ALSA is enabled
-  oeqa/selftest/qemuaudio: test QEMU x86 guest audio support
-  runqemu: use host ALSA configuration for audio
-
- meta/classes-recipe/qemuboot.bbclass          |  7 +--
- .../conf/machine/include/x86/qemuboot-x86.inc |  2 +-
- meta/conf/machine/qemux86-64.conf             |  3 +-
- meta/conf/machine/qemux86.conf                |  3 +-
- meta/lib/oeqa/core/decorator/data.py          | 23 ++++-----
- meta/lib/oeqa/selftest/cases/qemuaudio.py     | 51 +++++++++++++++++++
- meta/lib/oeqa/selftest/cases/runqemu.py       | 11 ++++
- scripts/runqemu                               | 39 ++++++++++++--
- 8 files changed, 118 insertions(+), 21 deletions(-)
- create mode 100644 meta/lib/oeqa/selftest/cases/qemuaudio.py
-
+     def setUpDecorator(self):
+-        msg = ('Checking if %s is this MACHINE' % self.value)
++        msg = ('Checking if %r is this MACHINE' % (self.value,))
+         self.logger.debug(msg)
+         if has_machine(self.case.td, self.value):
+             self.case.skipTest(self.msg)
 --
 2.53.0
