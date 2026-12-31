@@ -1,144 +1,111 @@
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.36818.1798730565766884687
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2521.1798747725602944119
  for <openembedded-core@lists.openembedded.org>;
- Thu, 31 Dec 2026 07:22:46 -0800
+ Thu, 31 Dec 2026 12:08:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=hc/bY32p;
- spf=pass (domain: gmail.com, ip: 209.85.221.52, mailfrom: toertel@gmail.com)
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f16f23042fso2069150f8f.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 07:22:45 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=sTOlBhPh;
+ spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: otavio.salvador@gmail.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab8092b33so12561745eec.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 12:08:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798730564; x=1799335364; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+8O8P5noWB+jdD0uMPFGY1wpommhs+SatZEEkE8fUBE=;
-        b=hc/bY32pAc+BplTOFHRbyyw/8EQSHQnezRQuMt+f4YnTvGjoRBu7xO7HTq13OJmVtW
-         w2UlAdcRroxanZJNSZU200LMMYFlGrN/m0wGHJlJKHwSZlEYGOW4EFRGG9AWlauoOhM1
-         ulHcyHYwu3aG+oeHSWbfahky3ztmNSP9DUL6E5eMiUWNROtZfAtlM95jyoL4mx6IP+az
-         wDhkmlaFF00I3N+Sg+UYWZP2Aa+5E7SC/ZwCuEZlptSDgSkh9UtVcwRQYK1SKeXjBT7S
-         BtAvHt2vtf57184cL1LF8fa8//Ke+Xu38CqsdMdE1xJHMi6NNo9E0gPnxOf0jVj3QZ5/
-         Tqxw==
+        d=gmail.com; s=20260707; t=1798747725; x=1799352525; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7p+MbxYGModXB8FeHQgwuo3V13EUCHL0jitBjGBxIBk=;
+        b=sTOlBhPh+bGJnSmOGX/j9XBB3JxaYcsX/r6FZwB6nV29wUEBkm9bXVVS2aQvb1oNiB
+         FdXoMC/prVNl8GR91+MDRNQZKhpsCzEVA4j09VnM4JrCaJ31ihCvtGnXMnoJEDLYb5Fx
+         COgIE9umQWSDom4B0fC4JFql3QRP/cyMTST6+pu9JvrvI9gqdPmOZ92f1aW5JHd0b/x0
+         E15X+iJcVaWIDUsm2rKHL6TAnQipg+3WH6GM1nAnmME1s+z4Z76sS0FysW1W+jnN624/
+         HKVQtqTCcJ1++IjQQ6YunlnNQDUfP02iRdYhff+xadxQateEvIC1AJR+cbtMoNiWdkQN
+         NpJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798730564; x=1799335364;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+8O8P5noWB+jdD0uMPFGY1wpommhs+SatZEEkE8fUBE=;
-        b=DEa+r7BHSVPbKTyfskI0WKqqZg3HEiEsu5wWTfX3+A+aol/riZ7HmVSFKzhtOdP48S
-         EHNrJAO19C8kzIl7Wxh4CZKUaOkXmz6RZJvqpmpcCPOGDz6/FC1cvpj9b1wI1YHap9la
-         +H1pOdaRQxnCD7wUE2GdhxFAwg/i7h5CWgNiA6YhXF/rDSP/l83XojT/eYWwTPHyd9EF
-         WhaBZ/skfIkC0cJgxK6Po+PhaibnyZgZm0LmyWVIhNZghwU6VquYZCOz6qGVuIAoUcWJ
-         oP3TglSF1E2091eLALliX1xC4rwzFRkTZTau1l5B78it1fCqNeMpDrsjzMtTMCGckOVP
-         B0nQ==
-X-Gm-Message-State: AB4q+uFEUVXQOcm86TyR6FW8rnVkJ3dlPnlkW3aofeHHZy4Tf5HFOva5
-	FOfIUlEaPUGdpf0XuJsIxr1yfVJ/tbz4MPVBUa7/9u/qGQOGBQrHt7y9my0P+y5xyYQ=
-X-Gm-Gg: AZFdTZeOwO5LFueGmarFV6ww7pjwpwOM1rLlXYgsK+t+/zcIEQyG8ZHmTfClEtCeIQk
-	aZKzAH+hZdJZQu3qvx+lQZJZUl5eoVVD4aFlhO4lbPPRFqAWyCDHTJ/ScR8GrBn5z5PlcAhM9MQ
-	Vf9+cW+5vTrjsWIZD08O2o1MIEQ+HwDUtU4uZmIoFa0rqLW9xdjXI2T9t/fzjHcmG4p14GoAPbA
-	DOpKnEvQv0l5T19GbyieTrWABm3kwq2zUJvoskAx3wl+s1xD9X4c6pFXgpm2dvoxuKtNr6AKsUK
-	3M+Fzo9VhHioYpoxZuy4bTY3MG46EMK1jlhOSeRT/mgVGozx0JzhvZN5/Koh7fYLKVf12wfyn+5
-	5qevFmyNLa5dYDA3PqI7KgHPY6CMLaaPf3U+7WEv9R0BRnmM61qY9/AK4gnXeeRjF74o/pv8bPP
-	y57JfUaOwlN5ObIGNnNw5Jd//iEOpPS3xY+/p23kRExjZ1YE6+9VJLjJ0P8DcYS0FYK3eoP0h2a
-	sg4FeZZRXx7e0dy42m0QhnJjtypeTnnQOxyVoTfYE+vEgCogyWfC/jD431k4X6+dif6gUkmF5AB
-	rk8j9rJMTKuE+XoYqqjMjczKU2YPImBn+SDQajgxrw9uL66qSm3uC9J4n2fT5UCvTBAbsKlLxy9
-	3LxilXp/5iM5ned0dklgbp4rY2mtoH2BUzlUnUx08xeHgyWM5
-X-Received: by 2002:a05:600c:a0b:b0:4bd:cdfe:375f with SMTP id 5b1f17b1804b1-4bdcf8b1b59mr461138485e9.21.1798730564069;
-        Thu, 31 Dec 2026 07:22:44 -0800 (PST)
-Return-Path: <toertel@gmail.com>
-Received: from ThinkCentre.fritz.box (p200300cfaf2d1c0033e0c3691bc9bde0.dip0.t-ipconnect.de. [2003:cf:af2d:1c00:33e0:c369:1bc9:bde0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm949020295e9.12.2026.12.31.07.22.42
+        d=1e100.net; s=20260707; t=1798747725; x=1799352525;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7p+MbxYGModXB8FeHQgwuo3V13EUCHL0jitBjGBxIBk=;
+        b=Quj5Pgh25Ti8jb4IpdZ4GG00N47TIJZQD5QvivYgV4aZ/mZBd9SHCyW1B3TaaLX1LO
+         ok2JtjjCGHVJOeNPrUBgov9OXC59DMDDvEVt24HaiEICIC4BqeozFYp1dKN17u2C7tsV
+         IqovpPg7i28DI5wvksduZBMw6Rw5/ShXIuLLhXYceleJRUQAmi9PZ3UfH01SF8PNPDmK
+         8RpoGOZDJ7ksdY8auoSdlGaE8JRRceZdQZXVQ0oYps5Im6JecV+9kJ9Du79K/VNJPHOW
+         eWppOmc+E+9kmeEQqZzpkxk3JeYNf+z+llCaPIAFoWBJRX+p1l7cAowXwYkZYkEBq8G1
+         77zA==
+X-Gm-Message-State: AB4q+uEWKYOIRSQhkIHtkafyvBvvHWJ/vtLDLSxwzu2Si681aor1u+Xr
+	YKb67rWGa5n867j3XPEKdBEPquaJhM6oj8fblQJ9Bfk+haPba7OxnrMOXO6fBCd7
+X-Gm-Gg: AZFdTZcp7O3cdGHPg7ehFMSYvdmIACgWW1gnogY9PrXCuybk9mz2HNBzWr0Ifgo3fsv
+	14dG5uv9IdHW+sDwixVrp3fOWF6JaHx65ZpNTCVW5VhkT+MYqChawvMH5n1I4ggaHEjTN32On3A
+	bNcxjxZ1Ju1eGABXkYVA5rjjdKrZlN2y2PjPaGmuf4Mksx5Ngj30ZoJNJ+SA73m+u/aEigNGSSr
+	H69eYRFAb0/SR+ADm1UOT+uTzlMid8aie67hs4OrnOnzWTKVaX3RgP0nTScxt3TVd9v1Pqk5Bz7
+	gxzSl/1EpqL8BxWCr5YJDZn7ZqyqweYi4COivFQZGU/GEx6A1aBHLrwdGY77Yoya+YCz59R6Gz5
+	K80KcGfhRml+K+UF9xaNMovdGI8oZ30GPKQ63Pk2LHq/XNr5Y3GYh1NWZzSJKz4JObXihXiQWA/
+	NTOLx2yfAeBnY8ceREAQPxg9jRS6JHX66HlLMOsVrY6tnUYza0ahADlarG19Dniz67J9/i33GjK
+	3ol++N/GAhN0s20KO5gQ0petqrLhXI0ZuVCXXtTBjBeqnJZ5oIIdmlBQGU2sPcN6eodaxUvO9Nf
+	LfHpSsFfp51qIVmxoHU4uzlAltJG8RRd7Ce7osfDQfsB+1UX0TkBj7H22nYGoNOlobRCQE+tGHv
+	xZUC8F+94y5YJixusl7tSDpXVB4RYlGNwxE2ayZ//ARZr+qOj6HkqsbmrToHa7IlmtnM0qr7eKQ
+	NovWPVf1Aym+Scvvq0NG2KZBmw7VyUROwzlMfHpclB/3Rder3rVSW0miha9x6NZrVYN17Y0kKV2
+	dQH0O8TqKb/QgKjHN8=
+X-Received: by 2002:a05:7300:7313:b0:38d:19f9:e110 with SMTP id 5a478bee46e88-38d19f9e322mr33268411eec.23.1798747724743;
+        Thu, 31 Dec 2026 12:08:44 -0800 (PST)
+Return-Path: <otavio.salvador@gmail.com>
+Received: from localhost (200-163-147-15.user3p.v-tal.net.br. [200.163.147.15])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm91884263eec.1.2026.12.31.12.08.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 07:22:42 -0800 (PST)
-From: toertel@gmail.com
+        Thu, 31 Dec 2026 12:08:43 -0800 (PST)
+Sender: Otavio Salvador <otavio.salvador@gmail.com>
+From: Otavio Salvador <otavio.salvador@ossystems.tech>
+X-Google-Original-From: Otavio Salvador <otavio@ossystems.tech>
 To: openembedded-core@lists.openembedded.org
-Cc: Bruce Ashfield <bruce.ashfield@gmail.com>,
-	Richard Purdie <richard.purdie@linuxfoundation.org>,
-	Ricardo Ungerer <ungerer.ricardo@gmail.com>,
-	Mark Jonas <toertel@gmail.com>
-Subject: [PATCH 4/5] oeqa/selftest/qemuaudio: test QEMU x86 guest audio support
-Date: Thu, 31 Dec 2026 16:20:56 +0100
-Message-ID: <20261231152220.1603608-5-toertel@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261231152220.1603608-1-toertel@gmail.com>
-References: <20261231152220.1603608-1-toertel@gmail.com>
+Cc: Otavio Salvador <otavio@ossystems.tech>
+Subject: [wrynose][PATCH 0/4] Fix world builds without GI data and on powerpc64
+Date: Thu, 31 Dec 2026 17:08:37 -0300
+Message-ID: <20261231200841.2851840-1-otavio@ossystems.tech>
+X-Mailer: git-send-email 2.54.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 15:22:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253882
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 20:08:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253884
 Content-Type: text/plain; charset="utf-8"
 
-From: Mark Jonas <toertel@gmail.com>
+Please consider these four commits from master for wrynose.
 
-Check that qemux86 and qemux86-64 recommend the AC97 driver only when
-ALSA is enabled, and that a booted core-image-base loads it and offers a
-playback device. Audible output on the host is not covered.
+On wrynose, "bitbake world" fails for machines that do not have GI data,
+for example the NXP e5500 and e6500 machines in meta-freescale, where
+qemu-usermode is not available. python3-pygobject is skipped there
+("GI not available"), but gstreamer1.0-python, blueprint-compiler and
+python3-dbusmock still depend on it:
 
-AI-Generated: Uses GitHub Copilot
-Signed-off-by: Mark Jonas <toertel@gmail.com>
-Reviewed-by: Ricardo Ungerer <ungerer.ricardo@gmail.com>
----
- meta/lib/oeqa/selftest/cases/qemuaudio.py | 51 +++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 meta/lib/oeqa/selftest/cases/qemuaudio.py
+  ERROR: Nothing PROVIDES 'python3-pygobject' (but .../gstreamer1.0-python_1.28.9.bb DEPENDS on or otherwise requires it)
+  ERROR: Nothing RPROVIDES 'python3-pygobject' (but .../python3-dbusmock_0.38.1.bb, ... RDEPENDS on or otherwise requires it)
+  ERROR: Nothing RPROVIDES 'blueprint-compiler' (but .../blueprint-compiler_0.20.4.bb RDEPENDS on or otherwise requires it)
 
-diff --git a/meta/lib/oeqa/selftest/cases/qemuaudio.py b/meta/lib/oeqa/selftest/cases/qemuaudio.py
-new file mode 100644
-index 0000000000..c9c24b030c
---- /dev/null
-+++ b/meta/lib/oeqa/selftest/cases/qemuaudio.py
-@@ -0,0 +1,51 @@
-+# SPDX-FileCopyrightText: OpenEmbedded Contributors
-+#
-+# SPDX-License-Identifier: MIT
-+
-+import oe.qemu
-+from oeqa.core.decorator import OETestTag
-+from oeqa.selftest.case import OESelftestTestCase
-+from oeqa.utils.commands import bitbake, runqemu, get_bb_var, get_bb_vars
-+
-+
-+@OETestTag("runqemu")
-+class QemuAudioTests(OESelftestTestCase):
-+    """Guest audio support of the QEMU x86 machines"""
-+
-+    machines = ("qemux86", "qemux86-64")
-+    package = "kernel-module-snd-intel8x0"
-+
-+    def test_qemu_audio_recommendation(self):
-+        for machine in self.machines:
-+            for alsa in (True, False):
-+                with self.subTest(machine=machine, alsa=alsa):
-+                    self.write_config('MACHINE = "%s"\nDISTRO_FEATURES:%s = " alsa"\n'
-+                                      % (machine, "append" if alsa else "remove"))
-+                    bb_vars = get_bb_vars(["MACHINE", "MACHINE_EXTRA_RRECOMMENDS"])
-+                    self.assertEqual(bb_vars["MACHINE"], machine)
-+                    recommends = (bb_vars["MACHINE_EXTRA_RRECOMMENDS"] or "").split()
-+                    self.assertEqual(self.package in recommends, alsa)
-+
-+    def test_qemu_audio_device(self):
-+        if self.td["MACHINE"] not in self.machines:
-+            self.skipTest("Requires a QEMU x86 machine")
-+
-+        # core-image-base installs the machine recommendations
-+        image = "core-image-base"
-+        self.write_config('DISTRO_FEATURES:append = " alsa"\n'
-+                          'EXTRA_IMAGE_FEATURES += "allow-empty-password empty-root-password allow-root-login"\n')
-+        bitbake(image)
-+
-+        cmd = "runqemu nographic snapshot nonetwork audio %s" % image
-+        if oe.qemu.qemu_use_kvm(get_bb_var("QEMU_USE_KVM"), self.td["TARGET_ARCH"]):
-+            cmd += " kvm"
-+
-+        with runqemu(image, ssh=False, launch_cmd=cmd) as qemu:
-+            for command in (
-+                "udevadm settle",
-+                "grep -w ^snd_intel8x0 /proc/modules",
-+                "grep 82801AA-ICH /proc/asound/cards",
-+                "grep 'playback [1-9]' /proc/asound/pcm",
-+            ):
-+                status, output = qemu.run_serial(command)
-+                self.assertEqual(status, 1, "%s failed: %s" % (command, output))
---
-2.53.0
+On powerpc64, packagegroup-core-tools-testapps also fails, because Go does
+not support that host:
+
+  ERROR: Nothing RPROVIDES 'go-helloworld' (but .../packagegroup-core-tools-testapps.bb RDEPENDS on or otherwise requires it)
+
+These commits are in master since October 2026. The yocto-check-layer
+test_machine_world test of meta-freescale fails on wrynose because of this.
+With the four commits, "bitbake -S none world" for p5040ds and p5040ds-64b
+gives no errors.
+
+On wrynose, "blueprint-compiler: Skip on target when GI data is not
+available" did not apply as is, because the inherit line is different. I
+resolved it by hand; the change is the same as on master.
+
+Luciano Dittgen (4):
+  gstreamer1.0-python: Skip when GI data is not available
+  python3-dbusmock: Recommend python3-pygobject only with GI data
+  packagegroup-core-tools-testapps: Drop Go tools on powerpc64
+  blueprint-compiler: Skip on target when GI data is not available
+
+ .../packagegroups/packagegroup-core-tools-testapps.bb    | 3 ++-
+ meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb  | 4 ++--
+ .../blueprint-compiler/blueprint-compiler_0.20.4.bb      | 9 ++++++++-
+ .../gstreamer/gstreamer1.0-python_1.28.9.bb              | 9 ++++++++-
+ 4 files changed, 20 insertions(+), 5 deletions(-)
+
+-- 
+2.54.0
+
