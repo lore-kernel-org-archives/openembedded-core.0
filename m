@@ -1,68 +1,69 @@
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2532.1798747755042187150
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2492.1798747751278715915
  for <openembedded-core@lists.openembedded.org>;
- Thu, 31 Dec 2026 12:09:15 -0800
+ Thu, 31 Dec 2026 12:09:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=uSbMl5DK;
- spf=pass (domain: gmail.com, ip: 74.125.82.53, mailfrom: otavio.salvador@gmail.com)
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso13234411c88.0
-        for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 12:09:15 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=C9TbLyu0;
+ spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: otavio.salvador@gmail.com)
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a2a394335so11116575eec.1
+        for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 12:09:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798747754; x=1799352554; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798747751; x=1799352551; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:sender:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kJqQO4r0dtR/zkCHoVoxxig8kqXhb/34Ofm+rJ7dXiA=;
-        b=uSbMl5DK91fmdaEkKZLnHpDa4XMHk7FGrk2QGg1sfPnxmlk4l8555TQl8xgDpsxEG9
-         zn8leflImC3Nh+LLKJbT5NhOFMk/WPp3u/zUG0xjXTlR2sgFdUEdiG9X9PAHGG8+Rz34
-         tJ1xZkoIu1vMIoeAmEn64qOEtWsjkdwNB+0bcEp51W9x6+J1FVHORlKnQ6TLcNDr9HsW
-         shjBALJB2G3srNGNFLgSx+K8kPZaByWfQRxeQXgKxIuV8YbD5y7FvuVc4oiwvEKJ8jKQ
-         9+XSZN+8ySVsGuDvSkEI21PuvZGqvKSqeqJPUbYFMF302AJCV36y8c36/khCwNdOGqV3
-         RTEA==
+        bh=UUAY4NXeg89hm6louCfR/Ic57adl5hOb52n6cT9SPJs=;
+        b=C9TbLyu0CkWbYYaIGe7WntwsUfdDgQLlRKmTW+/rax8KIdyu2jCBSOAUiyGr9vWN0R
+         x/X09czSzGKNA7YjIFYKvcDkM9lCOM7N0dE6hrg1Ah1uABG67kuZi7FKJylq38sT2Rsj
+         AIjgsfK6AJY62s7t1QA4jqPm6XU34O8BuJRURBkkdCldXwAyOdAzZopXDP4QAKYC5srD
+         X3CJBESL2t2ijHpcImETpdLms4k7LfB7tI771/Y/aI/9nNhSb2btSAGP0BMfqjYI7Gxb
+         p9vfEaYrYzA8l1upv5xgVy5ptLKRofRsADhSprRWO2oXvWTzTQY1GLqVXe8nf/pzo0DC
+         39Sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798747754; x=1799352554;
+        d=1e100.net; s=20260707; t=1798747751; x=1799352551;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kJqQO4r0dtR/zkCHoVoxxig8kqXhb/34Ofm+rJ7dXiA=;
-        b=Fb89XF8fqag07El0Y92chpSYotWRXLWmdqlxR+LXSXUMpEof/0PcwjaOzYvdl/d1MV
-         /m2zSak/eFdnPcRin+PKtBdQVcwp78iJT6OgLNtMzpfVv1oVbob4J5ZhVDEvmjEllTuW
-         6Ga1G9N4upzXMNYi1HOtbKYWiMY27TI0CTMBheSiZISf+gWat10osrCZbyZagtwQgB3j
-         QMbP5ErkOveLVB+hEQNtAuIHsUG5YBO7uLKmYMsGEXx1De19Ro87P/YDbX95P2kbZ/6H
-         vM9YDEWamWWcz7Af9FOE3VwlCJI9CZYvOGiNR+js8klXlxlG7gJTiigeAEOUgfiYsUbp
-         l9yw==
-X-Gm-Message-State: AB4q+uGQlz9waWQxBMD+PSQpPc1waX8CRcHQDnma7owzckA+6F0+7p0h
-	+ePRm2QSJrFD1Vdqlsx5Kyh0AVNtWbxZER91yslUfRI2RKX+bhet2H+OvsY+69H/
-X-Gm-Gg: AZFdTZd5v3a7LFcFTNoxs8i5f0ZJHrw4Sn3J6C+8KUzjaAvV1j8+Ju0kB431afJKzQK
-	cayG2a8kwSqbYg/1Jtikz+iI+f9QUXv805BXIBR9WJmr9BMR2qfW+sxIArMvy8tPmsnX8GCFhF4
-	asy+BEkV24dZdZgPMiaNVSRH7yT5F6hvF0POjToHc+xsQeTV/gFo52FJr+O00HLV/KqC/GZc6HR
-	BW/NpQJMOFifkJTFdQCddohrUDOhqBJdul8cEVEI8ntoy+KoZIe4lmUYERmkDTGolRNRoJQDQsy
-	7tK9mVvgevSDhF5H5Wlhhfdr5oSGh6TETMySDJwpubmSLL0mZ33i+KEEYs5aCNcvIqxyVRda630
-	8LC4cMBWdnAqTFbWGl7wVGRCLacTcd1vCMo55I1/Vm9tCau8Y+y9rNTiqV7MmpWzU0TJw1cz5j0
-	7zudaWkXp07edF4cHzFQUf9eEli+zOyp6rlmfy9EFRXCGMms+VGeZpSle4DXZxr2RgqlucxFEyu
-	2V42kSKD4M4rJTTC8jMVHIRXUeOQdE5cAOUGXHBbIpD4mWks5EKSd9CyoSTNPXuEDaw6mYC2U/2
-	qA65rPLiIJt+praZXn5VLRz1LcXy86fMTV4L4Ku1FMqrBJcZ23WITwvJyK04vYsLjtknvX+YQHW
-	3vjZF9eN1YPlesMkrWPYqo+xfKchsICtw5F7wKiBDuE+HRZTj0M9NkhwcqpWmFc4IbuS5v+nBuV
-	lcUTNqW0Xi4Wt0jKAx4/aXH1QpXA97x7aWZt1L/QJwHhVTOlypWYJSEX9dlEttdX/kI/dt8O7vL
-	0Tp4mTiWVMIHwXUqHw=
-X-Received: by 2002:a05:701a:cc83:20b0:1bb:cd1b:cee with SMTP id a92af1059eb24-1c9b81887edmr28352934c88.16.1798747754500;
-        Thu, 31 Dec 2026 12:09:14 -0800 (PST)
+        bh=UUAY4NXeg89hm6louCfR/Ic57adl5hOb52n6cT9SPJs=;
+        b=rEiqX3ZZhmPBv0Jm8nr7+5+S7PLYIjUVVziF8ZTA/PIsOi0k8lS04VUks2C9sSDPdg
+         9zCqDw50hnMilZ3s8rKFxb/EQKb2bj3lN3z1a8Rn9Pt9Ij/RSyfr8SOq51uA9hLv1UXF
+         TPujwFSoblBMCIHxPA3d2ZU/w69nnztdcnpE+duWtI6EpmsnDufvoyo8X+E5qELaSSqW
+         rcF1gKztBnNrYRYaQAuqku1hM6uoAiUJkZNDi2HLwWDJ/RRGCIdTPE6kt0AAT+UlQnGs
+         D64kFObO+1ad56bJb/1ogsXV5IhSGKc3pkIe5/HxyCymcg0alkHVLL6wIiZUB193eep4
+         gQ8g==
+X-Gm-Message-State: AB4q+uFmX9oZV9DRzRcWbPdc2xDEpR0eYl5Pi0I0nb458nDijVSkDpsX
+	58cqptWdfT2quDzqHVj4dR0ALBDtv1hb7qsN7YrscMH/4uolfGryiefDE0SbplRT
+X-Gm-Gg: AZFdTZf3NPreu/DsNDk812RljInelrgYSPLl0SgVCKlQf3zGRC67GI5A0L3E+vi+SYb
+	90qOKBvkwqOc9YlM00Ti/jY8ly0zrVuIZqJsejYGzz/U9k+y8vkEjcNX351FOZAD4WOH7HNWFrg
+	o4rhk+6CyL8gifDKpSLGlw7pAQoCMZ08D/WhjWzB5PcuzZ4fT9uxBOC50hw9SAxuMgoPb/XVe7i
+	EsD4/J7Wa4UhHPige/CjYrqW8kLrCQYe5ayqaW5d8b5mOIvg3xPM9nOI8sPAlKTwyg6g/XJ8sYG
+	gp4dljQURAzxLzTclvGFvjGVvFGFj3jnL+mUegV/qls2bES2M2y17zRnkYzvmOgRQxBxN0AnAow
+	jV5mEmyNswfiDVEJ7q+kzhCsJPiJqmwiXTGY2yAWGm3jPp9KR6lqqjzjE3PlgGpRVK1EzWV8AOU
+	PM8kpE/DCktrD/X+FfGGlIVA2LLP4IzOGWrYv01D3vHZ/BnWdk/wq949cW/mniDJKmi/lUJEpc0
+	OxkxTHHgVu/T5CcMdirIrnUS6xCwMOUAxZrYrqZ218qYaViFRTUyenNNlCTbXnZn6poKrpYvwxL
+	CD4c8SuxYzbuJet/SCfQPFOoLEWS+EPjMdhl/xGY1A/8Y0X9+nE9BEau773p9Z7jAMY9eEFfOnL
+	SMEB2Q2kT3e51sdjOKnzXV1DleVGbGkisZZTv/P6sAsObuRp1vKLt8wWpYJoSZkjJems2C1AdUC
+	fROijB1bHyd3HST87jw6C6jJVf80aCWbU4/8dfkVa/PvTi8HOMQcBbE2bPwFas3s7I+eRsFmrr1
+	UmMR3B/izbuJAV9SRVK689Z4kXUk2OvCgxnUvxj
+X-Received: by 2002:a05:7300:238f:b0:38a:5ce0:3919 with SMTP id 5a478bee46e88-38b1822abadmr45566053eec.7.1798747750531;
+        Thu, 31 Dec 2026 12:09:10 -0800 (PST)
 Return-Path: <otavio.salvador@gmail.com>
 Received: from localhost (200-163-147-15.user3p.v-tal.net.br. [200.163.147.15])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm115181820c88.0.2026.12.31.12.09.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm95587704eec.0.2026.12.31.12.09.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:09:12 -0800 (PST)
+        Thu, 31 Dec 2026 12:09:10 -0800 (PST)
 Sender: Otavio Salvador <otavio.salvador@gmail.com>
 From: Otavio Salvador <otavio.salvador@ossystems.tech>
 X-Google-Original-From: Otavio Salvador <otavio@ossystems.tech>
 To: openembedded-core@lists.openembedded.org
 Cc: Luciano Dittgen <luciano.dittgen@ossystems.com.br>,
+	Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>,
 	Richard Purdie <richard.purdie@linuxfoundation.org>,
 	Otavio Salvador <otavio@ossystems.tech>
-Subject: [blacksail][PATCH 4/4] packagegroup-core-tools-testapps: Drop Go tools on powerpc64
-Date: Thu, 31 Dec 2026 17:08:58 -0300
-Message-ID: <20261231200858.2854040-5-otavio@ossystems.tech>
+Subject: [blacksail][PATCH 3/4] python3-dbusmock: Recommend python3-pygobject only with GI data
+Date: Thu, 31 Dec 2026 17:08:57 -0300
+Message-ID: <20261231200858.2854040-4-otavio@ossystems.tech>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261231200858.2854040-1-otavio@ossystems.tech>
 References: <20261231200858.2854040-1-otavio@ossystems.tech>
@@ -70,46 +71,47 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 20:09:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253893
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253892
 Content-Type: text/plain; charset="utf-8"
 
 From: Luciano Dittgen <luciano.dittgen@ossystems.com.br>
 
-goarch.bbclass sets COMPATIBLE_HOST:powerpc64 = "null", so go-helloworld
-and cgo-helloworld are skipped on big-endian ppc64 and world has no
-provider for them there (e.g. e6500 machines and their lib64 multilib).
-Empty GOTOOLS as for powerpc. Checked with bitbake -S none world for
-t4240rdb, t2080rdb-64b and p5040ds.
+python3-pygobject is skipped on target unless GI_DATA_ENABLED, which also
+needs qemu-usermode in MACHINE_FEATURES, so the DISTRO_FEATURES check left
+world without a provider on e5500/e6500 machines. Use GI_DATA_ENABLED, as
+glib's ptest does. Checked with bitbake -S none world for p5040ds,
+t4240rdb and t2080rdb-64b.
 
 Signed-off-by: Luciano Dittgen <luciano.dittgen@ossystems.com.br>
+Signed-off-by: Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
-(cherry picked from commit aa56d5fb055f3ad82b0dd3c9b40c41744802b480)
+(cherry picked from commit 618051fcc3b6a384bc76ce7c647fc3813d0ceb3d)
 Signed-off-by: Otavio Salvador <otavio@ossystems.tech>
 ---
- .../packagegroups/packagegroup-core-tools-testapps.bb          | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/meta/recipes-core/packagegroups/packagegroup-core-tools-testapps.bb b/meta/recipes-core/packagegroups/packagegroup-core-tools-testapps.bb
-index b8a6b3f01d..a572d78acf 100644
---- a/meta/recipes-core/packagegroups/packagegroup-core-tools-testapps.bb
-+++ b/meta/recipes-core/packagegroups/packagegroup-core-tools-testapps.bb
-@@ -18,7 +18,7 @@ KEXECTOOLS:riscv64 ?= ""
- KEXECTOOLS:riscv32 ?= ""
- KEXECTOOLS:loongarch64 ?= ""
+diff --git a/meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb b/meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb
+index ecec075f6f..85936a20eb 100644
+--- a/meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb
++++ b/meta/recipes-devtools/python/python3-dbusmock_0.38.1.bb
+@@ -8,7 +8,7 @@ SRC_URI[sha256sum] = "221b65e1c2e48de9fd11bf7e8c165adaf91648f49a11f390d086a49838
  
--# go does not support ppc32, only ppc64
-+# go does not support ppc32 and, in goarch.bbclass, only little-endian ppc64
- # https://github.com/golang/go/issues/22885
- # gccgo may do better
- GOTOOLS ?= "\
-@@ -26,6 +26,7 @@ GOTOOLS ?= "\
-     cgo-helloworld \
+ PYPI_PACKAGE = "python_dbusmock"
+ 
+-inherit pypi python_setuptools_build_meta
++inherit pypi python_setuptools_build_meta gobject-introspection-data
+ DEPENDS += "python3-setuptools-scm-native"
+ 
+ CVE_PRODUCT = "python-dbusmock_project:python-dbusmock"
+@@ -19,6 +19,6 @@ RDEPENDS:${PN} += "\
+     python3-xml \
      "
- GOTOOLS:powerpc ?= ""
-+GOTOOLS:powerpc64 ?= ""
- GOTOOLS:riscv32 ?= ""
  
- GSTEXAMPLES ?= "gst-examples"
+-RRECOMMENDS:${PN} = "${@bb.utils.contains('DISTRO_FEATURES', 'gobject-introspection-data', '${MLPREFIX}python3-pygobject', '', d)}"
++RRECOMMENDS:${PN} = "${@bb.utils.contains('GI_DATA_ENABLED', 'True', '${MLPREFIX}python3-pygobject', '', d)}"
+ 
+ BBCLASSEXTEND = "native"
 -- 
 2.54.0
 
