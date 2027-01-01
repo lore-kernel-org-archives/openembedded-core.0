@@ -1,153 +1,730 @@
-Received: from DU2PR03CU002.outbound.protection.outlook.com (DU2PR03CU002.outbound.protection.outlook.com [52.101.65.69])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2291.1798801566591375447
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2697.1798827029550422249
  for <openembedded-core@lists.openembedded.org>;
- Fri, 01 Jan 2027 03:06:07 -0800
+ Fri, 01 Jan 2027 10:10:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@leica-geosystems.com header.s=selector1 header.b=F/DjFMh6;
- spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: leica-geosystems.com, ip: 52.101.65.69, mailfrom: johannes.schneider@leica-geosystems.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=k+LX0vBoqkqQ2LPsxq5tSZKR3NJGX+78jG/NPQwgC1V3iloqAGIXA1fWoVbHWsuTzFmsBOTNCjcPvFdkHpGV7uHToJCm8yfRW6AVQm1FbxOymEEw2H2oO8q2GhN0bXVfleTKdV3YZYgj3uxJIn+zcNQPYWr280bZAdIoEATsiGhrI2P1UXyF3lWhx0k+pwZ9RES2MNG8FwNPSvmCrDNlCwNtzg7Cgtqg/9C1W2B7VZrGOSX9ImC8yDFq/YVDQRR2joSII2bYrJ4w0fMK15FNyiElHkOV+as5QifM1BDIrc5ezmgdVd5dXyl0e8Df/ieho00Yw1pwEiZ87VzNtH9shA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Il2lZaMAlu8ZS/ZgMn3vaGQC+XAez1DfcGY9DSQYiCQ=;
- b=d+A+wI5vpeR+4EfqzLyRAc9303Oc/+PgoxIZkYtj7fOdd2r70xJxunDbfsh+Lv8A7oN785w9uNUonOOizmT2E75g+gJ8VdmROH2r1Ds08Ep1GWLxXmiPa4HcQAvUPtH0IOFEU6LxOQ4lMiMxQsGObJVeKP5nrkSxMr5zUop+fPYKk97bqsYw4qhsh7HRn/gpnmfuPQV6ONUJL7r1/20GVfUPhTOEfUbCz7uzf4JrY8/Xb66EpOtvitYKQFgcU897f0Ts64jRTPTYL9J5mw8GABrXh23ShHew+DutjqUYSRucH6Jn3UHrPVguTYloBnoxBqDagO8mMvSsfdhCqTBXfA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 193.8.40.99) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
- action=none header.from=leica-geosystems.com; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Il2lZaMAlu8ZS/ZgMn3vaGQC+XAez1DfcGY9DSQYiCQ=;
- b=F/DjFMh6qqSnovC+xUtrKTOouzy7MMdiwaWnNeaw0RAcxUEXY8SbIciB8khH8TElIDjK5IdAN/DbetBxCKKP6WC96nC5KLpKla7qUBYzNKSuwep/IFpWf3C2u+2WKU7eUUVGM4x0VLoaDo0cLjwDATzKJ6qx+03qIdZvfacQzhs=
-Received: from PR3P193CA0059.EURP193.PROD.OUTLOOK.COM (2603:10a6:102:51::34)
- by VI2PR06MB10657.eurprd06.prod.outlook.com (2603:10a6:800:32b::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Fri, 1 Jan 2027
- 11:05:59 +0000
-Received: from ZR1PEPF0000E6AE.eurprd05.prod.outlook.com
- (2603:10a6:102:51:cafe::3) by PR3P193CA0059.outlook.office365.com
- (2603:10a6:102:51::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.10 via Frontend Transport; Fri, 1
- Jan 2027 11:05:59 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
- signed) header.d=none;dmarc=pass action=none
- header.from=leica-geosystems.com;
-Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
- designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
- client-ip=193.8.40.99; helo=hexagon.com; pr=C
-Received: from hexagon.com (193.8.40.99) by
- ZR1PEPF0000E6AE.mail.protection.outlook.com (10.167.241.85) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.2 via Frontend Transport; Fri, 1 Jan 2027 11:05:57 +0000
-Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
-	 Fri, 1 Jan 2027 12:05:57 +0100
-From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
-To: Alexander Kanavin <alex.kanavin@gmail.com>
-Cc: openembedded-core@lists.openembedded.org,
-	Andrej Valek <andrej.v@skyrain.eu>
-Subject: Re: [PATCH] busybox: restore the sh link before the package manager removes it
-Date: Fri,  1 Jan 2027 11:05:57 +0000
-Message-ID: <20270101110557.938504-1-johannes.schneider@leica-geosystems.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CANNYZj9XAfusvYd=HKSnBtCCBCmSY-bPBZNcvhRVMtQ-Ap_nSw@mail.gmail.com>
-References: <20261222065856.381779-1-johannes.schneider@leica-geosystems.com> <CANNYZj8GO-aR0mCZjO8dX6_dSobXdbatR1wgJ5sf1Dr5-=BTvQ@mail.gmail.com> <20261228061113.2264256-1-johannes.schneider@leica-geosystems.com> <CANNYZj9XAfusvYd=HKSnBtCCBCmSY-bPBZNcvhRVMtQ-Ap_nSw@mail.gmail.com>
+ dkim=pass header.i=@konsulko.com header.s=google header.b=FkDauiPk;
+ spf=pass (domain: konsulko.com, ip: 209.85.214.169, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f715e64388so51729305ad.0
+        for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 10:10:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=konsulko.com; s=google; t=1798827029; x=1799431829; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nmJ5fkHIb6QQWqn3pLcW8v+4AjzCF+l1IAjcRiYwC48=;
+        b=FkDauiPkORToyywMvI4g7Z7GABXk7XOxvxpDm9b9cpW49vRig+0jEFZq86aafaMTce
+         45fJjrei0d2pbCiwjmkazfuoWl8svUBvpdutTDAvqYGqiiV3CDRzB9kiH4nktOuLo9pk
+         AjZYUayPoV2vvtsYFvtO0s/dyDsjqORZp68LA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798827029; x=1799431829;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nmJ5fkHIb6QQWqn3pLcW8v+4AjzCF+l1IAjcRiYwC48=;
+        b=iulASB7MIE6xuvAQ15ldYJVt+fvUveB6CtcgdTcfeD7bgQdwT36VZzDgEn5Ebu8yX0
+         GAXr2a2csLCTE2OhZkGTxCwh/IUQtrC9qDckoYlIdBNJw8veze/ecKcWPBgdULt2SfL4
+         60pCEt4k02PJwvyanGGFu0KyFshA4TUiXed40EYC7YOLa4rzbmJofypnVdUHNBtexaxD
+         xkgBHbBhdysyyOTDMZlfIG7cFvZhb1xUgqQIL4PNKg8KkaIi+1V3H4HhVXp3Z1CK6l8c
+         EnhSrjGWptyfyFLVUYDIpYmDxkrWk1fZXiSjdFr8XzX54SIbClYd8y/rdTu7rqouCDkQ
+         YXzg==
+X-Gm-Message-State: AB4q+uE3bwBWIDHX5r2y0FP3ad8xs77m+3mjkzHRWsDyUzuGAhxj4AOZ
+	kZQDmFb6VmYBJ2eNahzyBYDJHI9jaKwLkdrFFXGFvDKF5QxnVdki3Xm/KVB4r21yzn2e+fZ77r5
+	uDTqG
+X-Gm-Gg: AZFdTZepZlczHFL/dz2GnEN0uGgkKBTDCVaJPREOm/8LlC9iXQk826FCcou9dtMNy3l
+	VLwHI3XLuqDbzvZJ9rMF1bEJEFK/hGtetRPbjw86DdYtIZ+BTN0RNI0FuGot8jh19OUoyW5qcHf
+	d6BbsUS2PeAhYBqyNQnounX5/A3B1NAepZLNSkQnvlctNe8/Wecxy379WuPf6xBsoN7cOiCqIwu
+	pssHY3E2cBKAEJGNqyH9FdHX4ejoT8etvmcXP2IQqpIP+Ke2pG5AskQSkcBs8+MT50HEn34xUnE
+	/BuzHl0Nrky8eImpgSGPSoHwa9aHMA4opOqmfbiXzEozzr8FazQrH4/S4LnPzvFune4kQUVkWQb
+	rlNbD6oIzywmU5VrD09qh2qUarhWF52n62nJFN/m3gnSN24L7enBjqwBtj7RvRm7YotJdBmumsI
+	jm+x8Fpjg2j+1eGTCegYHIFTSrFN52SowYb65Zp9ysnITyQEtR4j3bGXTCd6QIgoXmxjVX1/cdA
+	v3wFOTedNP6y2+EofR0PxR6BYzUMgBJwRoRGWKLWd2VIFuyNBii2w6d7nSxtB2ai5HWnVhET73y
+	WfgwBSYmlr0L/HAiip0DM3JhQynXmqWLLCUe0/XwOAXEt/7FOdFxcW6cjKFZNV3UAL59DwCrteD
+	FtQaV7MAyYABwp+3jcVRXlrx2utQ2GBHmQgtAXg==
+X-Received: by 2002:a17:903:948:b0:2f7:6f9b:7522 with SMTP id d9443c01a7336-2f772300486mr255706225ad.52.1798827028489;
+        Fri, 01 Jan 2027 10:10:28 -0800 (PST)
+Return-Path: <tim.orling@konsulko.com>
+Received: from localhost ([2606:c800:6024:2000:4193:9b40:b64c:2612])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f8c8f6c6f9sm15227665ad.18.2027.01.01.10.10.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 10:10:27 -0800 (PST)
+From: Tim Orling <tim.orling@konsulko.com>
+To: openembedded-core@lists.openembedded.org
+Cc: Tim Orling <tim.orling@konsulko.com>
+Subject: [PATCH] sqlite3: fix eight CVEs
+Date: Fri,  1 Jan 2027 10:10:20 -0800
+Message-ID: <20270101181020.1268911-1-tim.orling@konsulko.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Return-Path: johannes.schneider@leica-geosystems.com
-X-OriginalArrivalTime: 01 Jan 2027 11:05:57.0800 (UTC) FILETIME=[13FC2A80:01DD99E0]
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E6AE:EE_|VI2PR06MB10657:EE_
-X-MS-Office365-Filtering-Correlation-Id: ee3c98d3-27d5-4edd-1bab-08df67f73680
-X-SET-LOWER-SCL-SCANNER: YES
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|261223233116899003|82310400026|1800799024|23010399003|36860700016|56012099006|11063799006|5023799004|4143699003|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022075727099003|261022115727099003|261022105027099003|261021121427099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: mZV+nQQcFNzBWEKbQvG2MfK4Sya/V9+ELj5YuTrKSDInQzMyVur93kd0DCe8rGJTSQGQlEb5raGYWhHLElDWsJqgfBtd27JxvTrB4hBD2yKtW35rkWnOkqzCOZdBV5E+MNzEkRNuydSDA/ftgUfRU2dmvZHKDmrhnhCnUXM5m13Zw+UMKO+ZMM0c2L+I8btZNHCfiNJnj/sR256Kj7v5I8iJOn/ruMAmECTmth8vJ8TvgB5v8PtDYZAmrRxBMAhO3wFc3uQ6gwtHtGf3FI/z9k45/MUxP+RO3oRJ4J2lMxXmsd7wE7Aie75QpYeuTTso8y80Vw6mrXNgVmmKJsnKrZ8Odu+XEF/qY64Ki6KosOYGIQOH8f9L2FlAT0zRtNiBJBx8vqvetPu1Dq9CTd+vzJevxUFLhY97khFTHtbBakOpkXExAtKnaI9ZuD+0uXekgWF4KV6VhzgzkbqwELwajP0QTRpADTuyPbQ4Nn20CE688pqf1VKeVtETHneyNs6JXiiQ8mV+AysimMp0Bi3/UUWVRbSCZETzM+EA4Dy5LSCb1NnHPcJVHUIZLNhuUuDEO9hp1cRi3HP+mGtD1eELUX3sigxndF9+x8vc5lzP8SNIy56ZyIieL9S868gIum3uw+k5EcY7O5/QTUk2KHCgxbB6lCDLRnzGDyMETOGYmMbEmvcOz6e994z66nzd4ToMXaI75WXeHO/rCADDvkJZHg==
-X-Forefront-Antispam-Report: CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(82310400026)(1800799024)(23010399003)(36860700016)(56012099006)(11063799006)(5023799004)(4143699003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022075727099003)(261022115727099003)(261022105027099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: o5uy1AH4wuQxKo6XNQ2jVrAdJwSQq56tZ4TGecJNpbo4bzhOXvVzRWTXYGd7tGb8FkQUDHM6Do7oogXdEvzITruocKx2yiwXea/LZELlqE7RczunOjqZdG3CLlD5N5Fjwbp4Pi9fvkSFAvjwSRf1vN6V/sOF2Wh24WS6opp3WFXs4JnK2A/92YSnBxmtUw4qfFAdn6eRlbKWpkwNX8rInaM6IIdUX3ISMuyB/WLcyyk0SQ2Hp/ve18utrShEVQfns9X659kjImwI/RqqYkxUINaGk0C+//wmiHfI1srV+0y2LEhcyz045QSkNn056oO8TZZBZ9CSD3mzfGZx2PQx8Y6GGFpn/XEY3DhoiqLbgVbAsl3YHzn/DxHgwXbVmrfIxwHBBRp0p9I4Aw5Od6OtWg3pXcCdhlFL3ZDR89ZXhBzh2dzjvSJwP6ML6F+7cZYk
-X-OriginatorOrg: leica-geosystems.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Jan 2027 11:05:57.8735
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ee3c98d3-27d5-4edd-1bab-08df67f73680
-X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
-X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E6AE.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR06MB10657
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 11:06:11 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253909
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 18:10:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253910
 Content-Type: text/plain; charset="utf-8"
 
-On Wed, 30 Dec 2026 at 12:01, Alexander Kanavin wrote:
-> I'm still not entirely sure what happens here, but removing something,
-> then restoring it, then removing it again just looks wrong, especially
-> because it can race with other processes that need that something.
+Backport the upstream fixes for CVE-2026-161338, CVE-2026-161339,
+CVE-2026-162305, CVE-2026-162306, CVE-2026-162307, CVE-2026-162312,
+CVE-2026-162442 and CVE-2026-162672, as 3.55.0 is still the latest
+release. They fix FTS3, FTS5, R-Tree and JSON issues, the expression
+depth limit for generated columns, and defensive mode on shadow tables.
+FTS4, FTS5 and R-Tree are enabled in the default PACKAGECONFIG.
 
-Agreed, I dropped the restore.
+The patches apply the upstream ext/ and src/ changes to the sqlite3.c
+amalgamation. Two needed small adaptations to 3.55.0, which are noted in
+the patches.
 
-> Shouldn't update-alternatives avoid removing the only remaining
-> alternative? It cannot possibly know if something else needs it, so
-> either it should atomically substitute another available alternative, or
-> do nothing.
+Tested with the upstream tests for each CVE, run as SQL in the shell
+against an ASAN build of the patched amalgamation. Without the patches
+seven of them crash or give the wrong result. CVE-2026-162312 needs
+OOM fault injection, so only its normal path was tested.
 
-For a link the package ships: yes, see below. Most links are not
-packaged though, e.g. /usr/bin/readlink from busybox. Only
-update-alternatives removes those, so doing nothing would leave them
-dangling.
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+---
+ .../sqlite/sqlite3/CVE-2026-161338.patch      | 100 ++++++++++
+ .../sqlite/sqlite3/CVE-2026-161339.patch      |  36 ++++
+ .../sqlite/sqlite3/CVE-2026-162305.patch      |  34 ++++
+ .../sqlite/sqlite3/CVE-2026-162306.patch      | 177 ++++++++++++++++++
+ .../sqlite/sqlite3/CVE-2026-162307.patch      |  68 +++++++
+ .../sqlite/sqlite3/CVE-2026-162312.patch      |  35 ++++
+ .../sqlite/sqlite3/CVE-2026-162442.patch      |  66 +++++++
+ .../sqlite/sqlite3/CVE-2026-162672.patch      |  43 +++++
+ meta/recipes-support/sqlite/sqlite3_3.55.0.bb |   8 +
+ 9 files changed, 567 insertions(+)
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-161338.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-161339.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-162305.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-162306.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-162307.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-162312.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-162442.patch
+ create mode 100644 meta/recipes-support/sqlite/sqlite3/CVE-2026-162672.patch
 
-> It would help if you lay out the exact sequence of who does what and why,
-> or a way for me to observe it.
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-161338.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-161338.patch
+new file mode 100644
+index 0000000000..acd12ef714
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-161338.patch
+@@ -0,0 +1,100 @@
++From 775866a8b0cc2640e487c8cea2eefb084a642273 Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Mon, 28 Dec 2026 17:42:19 +0000
++Subject: [PATCH] Take further steps to prevent fts5 from attempting re-entrant
++ flushes of its internal tables to disk. Report
++ [bugs:/info/2026-12-28T06:46:45Z | 2026-12-28T06:46:45Z].
++
++FossilOrigin-Name: fbc3da7601d1c34aa4ebb4f0f1e41c20a1f0976c75cedbe03075a189b8c7c1db
++
++CVE: CVE-2026-161338
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/775866a8b0cc2640e487c8cea2eefb084a642273]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
++---
++diff --git sqlite3.c sqlite3.c
++index 9211cfb..909af08 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -248727,6 +248727,8 @@ struct Fts5Config {
++   int bLock;                      /* True when table is preparing statement */
++   int bInsttokenQuery;            /* Current query uses fts5_insttoken() */
++ 
+++  int bInFlush;                   /* True while writing pending data to disk */
+++
++   /* Values loaded from the %_config table */
++   int iVersion;                   /* fts5 file format 'version' */
++   int iCookie;                    /* Incremented when %_config is modified */
++@@ -257671,7 +257673,6 @@ struct Fts5Index {
++   /* Error state. */
++   int rc;                         /* Current error code */
++   int flushRc;
++-  int bInSync;                    /* True while inside sqlite3Fts5IndexSync() */
++ 
++   /* State used by the fts5DataXXX() functions. */
++   sqlite3_blob *pReader;          /* RO incr-blob open on %_data table */
++@@ -263411,6 +263412,8 @@ static void fts5FlushOneHash(Fts5Index *p){
++ ** Flush any data stored in the in-memory hash tables to the database.
++ */
++ static void fts5IndexFlush(Fts5Index *p){
+++  if( p->pConfig->bInFlush ) return;
+++
++   /* Unless it is empty, flush the hash table to disk */
++   if( p->flushRc ){
++     p->rc = p->flushRc;
++@@ -263418,7 +263421,9 @@ static void fts5IndexFlush(Fts5Index *p){
++   }
++   if( p->nPendingData || p->nContentlessDelete ){
++     assert( p->pHash );
+++    p->pConfig->bInFlush = 1;
++     fts5FlushOneHash(p);
+++    p->pConfig->bInFlush = 0;
++     if( p->rc==SQLITE_OK ){
++       sqlite3Fts5HashClear(p->pHash);
++       p->nPendingData = 0;
++@@ -264415,17 +264420,9 @@ static int sqlite3Fts5IndexBeginWrite(Fts5Index *p, int bDelete, i64 iRowid){
++ */
++ static int sqlite3Fts5IndexSync(Fts5Index *p){
++   assert( p->rc==SQLITE_OK );
++-  /* Flushing may run internal SQL statements (e.g. secure-delete updates of
++-  ** the %_idx table). If such a statement opens a statement journal it
++-  ** invokes the xSavepoint() method of this same table, which lands back
++-  ** here before the outer flush has cleared the hash table. Without this
++-  ** guard that recurses until the stack overflows. The outer flush is still
++-  ** running and will write everything out, so the nested call is a no-op. */
++-  if( p->bInSync ) return SQLITE_OK;
++-  p->bInSync = 1;
+++  assert( p->pConfig->bInFlush==0 );
++   fts5IndexFlush(p);
++   fts5IndexCloseReader(p);
++-  p->bInSync = 0;
++   return fts5IndexReturn(p);
++ }
++ 
++@@ -272753,10 +272750,15 @@ static int sqlite3Fts5StorageRowCount(Fts5Storage *p, i64 *pnRow){
++ ** Flush any data currently held in-memory to disk.
++ */
++ static int sqlite3Fts5StorageSync(Fts5Storage *p){
+++  Fts5Config *pConfig = p->pConfig;
++   int rc = SQLITE_OK;
++-  i64 iLastRowid = sqlite3_last_insert_rowid(p->pConfig->db);
+++  i64 iLastRowid = sqlite3_last_insert_rowid(pConfig->db);
+++
+++  if( pConfig->bInFlush ) return SQLITE_OK;
++   if( p->bTotalsValid ){
+++    pConfig->bInFlush = 1;
++     rc = fts5StorageSaveTotals(p);
+++    pConfig->bInFlush = 0;
++     if( rc==SQLITE_OK ){
++       p->bTotalsValid = 0;
++     }
++@@ -272764,7 +272766,7 @@ static int sqlite3Fts5StorageSync(Fts5Storage *p){
++   if( rc==SQLITE_OK ){
++     rc = sqlite3Fts5IndexSync(p->pIndex);
++   }
++-  sqlite3_set_last_insert_rowid(p->pConfig->db, iLastRowid);
+++  sqlite3_set_last_insert_rowid(pConfig->db, iLastRowid);
++   return rc;
++ }
++ 
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-161339.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-161339.patch
+new file mode 100644
+index 0000000000..357429814e
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-161339.patch
+@@ -0,0 +1,36 @@
++From 106755d1166e88aeb9bb2e97647514871af46204 Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Mon, 28 Dec 2026 18:37:23 +0000
++Subject: [PATCH] Ensure that FTS5 "ORDER BY rank" queries correctly handle the
++ FTS5 table being flushed to disk while they are running. Report
++ [bugs:/info/2026-12-28T06:50:58Z | 2026-12-28T06:50:58Z].
++
++FossilOrigin-Name: a8ebd42853d66e972984ac47bc65ddcf3a70210a867234be2ae11374cdab8d6b
++
++CVE: CVE-2026-161339
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/106755d1166e88aeb9bb2e97647514871af46204]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the ext/fts5 change to the sqlite3.c amalgamation, drop the tests.
++---
++diff --git sqlite3.c sqlite3.c
++index 909af08..686b6ae 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -268160,13 +268160,13 @@ static int fts5SorterNext(Fts5Cursor *pCsr){
++ 
++ 
++ /*
++-** Set the FTS5CSR_REQUIRE_RESEEK flag on all FTS5_PLAN_MATCH cursors
++-** open on table pTab.
+++** Set the FTS5CSR_REQUIRE_RESEEK flag on all FTS5_PLAN_MATCH and
+++** FTS5_PLAN_SOURCE cursors open on table pTab.
++ */
++ static void fts5TripCursors(Fts5FullTable *pTab){
++   Fts5Cursor *pCsr;
++   for(pCsr=pTab->pGlobal->pCsr; pCsr; pCsr=pCsr->pNext){
++-    if( pCsr->ePlan==FTS5_PLAN_MATCH
+++    if( (pCsr->ePlan==FTS5_PLAN_MATCH || pCsr->ePlan==FTS5_PLAN_SOURCE)
++      && pCsr->base.pVtab==(sqlite3_vtab*)pTab
++     ){
++       CsrFlagSet(pCsr, FTS5CSR_REQUIRE_RESEEK);
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-162305.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162305.patch
+new file mode 100644
+index 0000000000..9bfa7730e1
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162305.patch
+@@ -0,0 +1,34 @@
++From ed87e3c0f2c4b880f4fdfdcef80a1e073b90d051 Mon Sep 17 00:00:00 2001
++From: stephan <stephan@noemail.net>
++Date: Mon, 28 Dec 2026 21:27:27 +0000
++Subject: [PATCH] rtree extension: do not read past the end of the xUpdate args
++ array if a comment in the CREATE VIRTUAL TABLE hides some of the auxiliary
++ columns. [bugs:cb9ffe6b73|Bug report 2026-12-28T20:33:44Z].
++
++FossilOrigin-Name: d85cc64f4e5de60cb8d4dda1d01dc24d89eeb32af6dd285a91f3a7bf68782e29
++
++CVE: CVE-2026-162305
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/ed87e3c0f2c4b880f4fdfdcef80a1e073b90d051]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the ext/rtree change to the sqlite3.c amalgamation, drop the test.
++---
++diff --git sqlite3.c sqlite3.c
++index 686b6ae..fcff2d7 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -227686,8 +227686,13 @@ static int rtreeUpdate(
++     if( rc==SQLITE_OK && pRtree->nAux ){
++       sqlite3_stmt *pUp = pRtree->pWriteAux;
++       int jj;
+++      int nn = nData - (pRtree->nDim2+3);
+++      /* As with the coordinates above, there can be fewer values than
+++      ** expected if the rtree is mis-declared.  Any missing auxiliary
+++      ** columns are left as NULL. */
+++      if( nn>pRtree->nAux ) nn = pRtree->nAux;
++       sqlite3_bind_int64(pUp, 1, *pRowid);
++-      for(jj=0; jj<pRtree->nAux; jj++){
+++      for(jj=0; jj<nn; jj++){
++         sqlite3_bind_value(pUp, jj+2, aData[pRtree->nDim2+3+jj]);
++       }
++       sqlite3_step(pUp);
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-162306.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162306.patch
+new file mode 100644
+index 0000000000..e386a01044
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162306.patch
+@@ -0,0 +1,177 @@
++From 932afe8238c0ff7c665c6ec16d75119a6b361a18 Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Mon, 28 Dec 2026 21:17:03 +0000
++Subject: [PATCH] Use sqlite3_result_pointer()/value_pointer() to pass the fts5
++ table pointer to the fts5vocab module. Report
++ [bugs:/info/2026-12-28T19:17:12Z | 2026-12-28T19:17:12Z].
++
++FossilOrigin-Name: 3a2b8b0a09d0b44f17e5a62210d94cf1ef2f88eb1903193c98ade8cc84f1386e
++
++CVE: CVE-2026-162306
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/932afe8238c0ff7c665c6ec16d75119a6b361a18]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the ext/fts5 changes to the sqlite3.c amalgamation, drop the tests.
++---
++diff --git sqlite3.c sqlite3.c
++index fcff2d7..27c28e9 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -249141,7 +249141,11 @@ struct Fts5Table {
++ 
++ static int sqlite3Fts5LoadTokenizer(Fts5Config *pConfig);
++ 
++-static Fts5Table *sqlite3Fts5TableFromCsrid(Fts5Global*, i64);
+++/*
+++** Pointer type used with sqlite3_result_pointer() and sqlite3_value_pointer()
+++** to pass an (Fts5Table*) to the fts5vocab module.
+++*/
+++#define FTS5_TABLE_PTR "fts5table"
++ 
++ static int sqlite3Fts5FlushToDisk(Fts5Table*);
++ 
++@@ -267302,7 +267306,6 @@ struct Fts5TransactionState {
++ struct Fts5Global {
++   fts5_api api;                   /* User visible part of object (see fts5.h) */
++   sqlite3 *db;                    /* Associated database connection */
++-  i64 iNextId;                    /* Used to allocate unique cursor ids */
++   Fts5Auxiliary *pAux;            /* First in list of all aux. functions */
++   Fts5TokenizerModule *pTok;      /* First in list of all tokenizer modules */
++   Fts5TokenizerModule *pDfltTok;  /* Default tokenizer module */
++@@ -267417,7 +267420,9 @@ struct Fts5Sorter {
++ **
++ ** iSpecial:
++ **   If this is a 'special' query (refer to function fts5SpecialMatch()),
++-**   then this variable contains the result of the query.
+++**   then this variable contains the result of the query. Except, if the
+++**   query is '*id', then this is set to -1 and the result is a pointer to 
+++**   the Fts5Table object, passed using sqlite3_result_pointer().
++ **
++ ** iFirstRowid, iLastRowid:
++ **   These variables are only used for FTS5_PLAN_MATCH cursors. Assuming the
++@@ -267435,7 +267440,6 @@ struct Fts5Cursor {
++   sqlite3_vtab_cursor base;       /* Base class used by SQLite core */
++   Fts5Cursor *pNext;              /* Next cursor in Fts5Cursor.pCsr list */
++   int *aColumnSize;               /* Values for xColumnSize() */
++-  i64 iCsrId;                     /* Cursor id */
++ 
++   /* Zero from this point onwards on cursor reset */
++   int ePlan;                      /* FTS5_PLAN_XXX value */
++@@ -268035,7 +268039,6 @@ static int fts5OpenMethod(sqlite3_vtab *pVTab, sqlite3_vtab_cursor **ppCsr){
++       pCsr->aColumnSize = (int*)&pCsr[1];
++       pCsr->pNext = pGlobal->pCsr;
++       pGlobal->pCsr = pCsr;
++-      pCsr->iCsrId = ++pGlobal->iNextId;
++     }else{
++       rc = SQLITE_NOMEM;
++     }
++@@ -268408,7 +268411,7 @@ static int fts5SpecialMatch(
++     pCsr->iSpecial = sqlite3Fts5IndexReads(pTab->p.pIndex);
++   }
++   else if( n==2 && 0==sqlite3_strnicmp("id", z, n) ){
++-    pCsr->iSpecial = pCsr->iCsrId;
+++    pCsr->iSpecial = -1;
++   }
++   else{
++     /* An unrecognized directive. Return an error message. */
++@@ -270187,14 +270190,6 @@ static void fts5ApiInvoke(
++   pCsr->pAux = 0;
++ }
++ 
++-static Fts5Cursor *fts5CursorFromCsrid(Fts5Global *pGlobal, i64 iCsrId){
++-  Fts5Cursor *pCsr;
++-  for(pCsr=pGlobal->pCsr; pCsr; pCsr=pCsr->pNext){
++-    if( pCsr->iCsrId==iCsrId ) break;
++-  }
++-  return pCsr;
++-}
++-
++ /*
++ ** Parameter zFmt is a printf() style formatting string. This function
++ ** formats it using the trailing arguments and returns the result as
++@@ -270252,22 +270247,6 @@ static void fts5ApiCallback(
++ }
++ 
++ 
++-/*
++-** Given cursor id iId, return a pointer to the corresponding Fts5Table
++-** object. Or NULL If the cursor id does not exist.
++-*/
++-static Fts5Table *sqlite3Fts5TableFromCsrid(
++-  Fts5Global *pGlobal,            /* FTS5 global context for db handle */
++-  i64 iCsrId                      /* Id of cursor to find */
++-){
++-  Fts5Cursor *pCsr;
++-  pCsr = fts5CursorFromCsrid(pGlobal, iCsrId);
++-  if( pCsr ){
++-    return (Fts5Table*)pCsr->base.pVtab;
++-  }
++-  return 0;
++-}
++-
++ /*
++ ** Return a "position-list blob" corresponding to the current position of
++ ** cursor pCsr via sqlite3_result_blob(). A position-list blob contains
++@@ -270359,7 +270338,13 @@ static int fts5ColumnMethod(
++ 
++   if( pCsr->ePlan==FTS5_PLAN_SPECIAL ){
++     if( iCol==pConfig->nCol ){
++-      sqlite3_result_int64(pCtx, pCsr->iSpecial);
+++      if( pCsr->iSpecial==-1 ){
+++        /* Used by fts5vocab to find the Fts5Table object. A pointer is used
+++        ** so that the value cannot be forged by some other type of table.  */
+++        sqlite3_result_pointer(pCtx, (void*)&pTab->p, FTS5_TABLE_PTR, 0);
+++      }else{
+++        sqlite3_result_int64(pCtx, pCsr->iSpecial);
+++      }
++     }
++   }else
++ 
++@@ -275477,7 +275462,6 @@ struct Fts5VocabTable {
++   char *zFts5Tbl;                 /* Name of fts5 table */
++   char *zFts5Db;                  /* Db containing fts5 table */
++   sqlite3 *db;                    /* Database handle */
++-  Fts5Global *pGlobal;            /* FTS5 global object for this database */
++   int eType;                      /* FTS5_VOCAB_COL, ROW or INSTANCE */
++   unsigned bBusy;                 /* True if busy */
++   int bUtf8;                      /* True if the database encoding is UTF-8 */
++@@ -275623,7 +275607,7 @@ static int fts5VocabDestroyMethod(sqlite3_vtab *pVtab){
++ */
++ static int fts5VocabInitVtab(
++   sqlite3 *db,                    /* The SQLite database connection */
++-  void *pAux,                     /* Pointer to Fts5Global object */
+++  void *pAux,                     /* Pointer to Fts5Global object (unused) */
++   int argc,                       /* Number of elements in argv array */
++   const char * const *argv,       /* xCreate/xConnect argument array */
++   sqlite3_vtab **ppVTab,          /* Write the resulting vtab structure here */
++@@ -275639,6 +275623,7 @@ static int fts5VocabInitVtab(
++   int rc = SQLITE_OK;             /* Return code */
++   int bDb;
++ 
+++  UNUSED_PARAM(pAux);
++   bDb = (argc==6 && strlen(argv[1])==4 && memcmp("temp", argv[1], 4)==0);
++ 
++   if( argc!=5 && bDb==0 ){
++@@ -275662,7 +275647,6 @@ static int fts5VocabInitVtab(
++     nByte = sizeof(Fts5VocabTable) + nDb + nTab;
++     pRet = sqlite3Fts5MallocZero(&rc, nByte);
++     if( pRet ){
++-      pRet->pGlobal = (Fts5Global*)pAux;
++       pRet->eType = eType;
++       pRet->db = db;
++       pRet->bUtf8 = fts5VocabIsUtf8(db);
++@@ -275823,8 +275807,12 @@ static int fts5VocabOpenMethod(
++ 
++   pTab->bBusy = 1;
++   if( pStmt && sqlite3_step(pStmt)==SQLITE_ROW ){
++-    i64 iId = sqlite3_column_int64(pStmt, 0);
++-    pFts5 = sqlite3Fts5TableFromCsrid(pTab->pGlobal, iId);
+++    /* If zFts5Tbl is not really an fts5 table, then the value returned by the
+++    ** query is not an FTS5_TABLE_PTR pointer and pFts5 is set to NULL. If it 
+++    ** is, then pStmt holds a reference to the fts5 table.  */
+++    pFts5 = (Fts5Table*)sqlite3_value_pointer(
+++        sqlite3_column_value(pStmt, 0), FTS5_TABLE_PTR
+++    );
++   }
++   pTab->bBusy = 0;
++ 
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-162307.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162307.patch
+new file mode 100644
+index 0000000000..d7ab4254eb
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162307.patch
+@@ -0,0 +1,68 @@
++From 2845f9e77b8bbea9927bc3aca028824df69145ac Mon Sep 17 00:00:00 2001
++From: dan <Dan Kennedy>
++Date: Tue, 29 Dec 2026 20:29:07 +0000
++Subject: [PATCH] Fix a minor OOB write in fts3 when processing corrupt
++ records. Report [bugs:/info/2026-12-28T20:35:59Z | 2026-12-28T20:35:59Z].
++
++FossilOrigin-Name: 36e9fb5730320a5d14cd2a6d14f39e97c9bae2408414d3429494ecd3f51d297f
++
++CVE: CVE-2026-162307
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/2845f9e77b8bbea9927bc3aca028824df69145ac]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the ext/fts3 change to the sqlite3.c amalgamation, drop the test.
++3.55.0 does not read the tree height from the root node in fts3TruncateSegment(),
++so only the fts3TruncateNode() call is changed to use the padded copy.
++---
++diff --git sqlite3.c sqlite3.c
++index 5270258..f8367c6 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -213717,6 +213717,10 @@ static void nodeReaderRelease(NodeReader *p){
++ ** If successful, SQLITE_OK is returned and the NodeReader object set to
++ ** point to the first entry on the node (if any). Otherwise, an SQLite
++ ** error code is returned.
+++**
+++** Buffer aNode[] must be followed by at least FTS3_NODE_PADDING bytes of
+++** zeroed padding, so that a varint that is truncated by the end of a corrupt
+++** node may be safely decoded.
++ */
++ static int nodeReaderInit(NodeReader *p, const char *aNode, int nNode){
++   memset(p, 0, sizeof(NodeReader));
++@@ -213727,6 +213731,7 @@ static int nodeReaderInit(NodeReader *p, const char *aNode, int nNode){
++   if( aNode && aNode[0] ){
++     /* An internal node. */
++     p->iOff = 1 + sqlite3Fts3GetVarint(&p->aNode[1], &p->iChild);
+++    if( p->iOff>nNode ) return FTS_CORRUPT_VTAB;
++   }else{
++     p->iOff = 1;
++   }
++@@ -214518,7 +214523,7 @@ static void fts3StartNode(Blob *pNode, int iHeight, sqlite3_int64 iChild){
++ ** or greater than zTerm/nTerm (for internal nodes) from aNode/nNode.
++ */
++ static int fts3TruncateNode(
++-  const char *aNode,              /* Current node image */
+++  const char *aNode,              /* Current node image (with padding) */
++   int nNode,                      /* Size of aNode in bytes */
++   Blob *pNew,                     /* OUT: Write new node image here */
++   const char *zTerm,              /* Omit all terms smaller than this */
++@@ -214598,8 +214603,18 @@ static int fts3TruncateSegment(
++     if( SQLITE_ROW==sqlite3_step(pFetch) ){
++       const char *aRoot = sqlite3_column_blob(pFetch, 4);
++       int nRoot = sqlite3_column_bytes(pFetch, 4);
+++      char *aCopy;                /* Copy of aRoot[] with padding added */
+++
++       iOldStart = sqlite3_column_int64(pFetch, 1);
++-      rc = fts3TruncateNode(aRoot, nRoot, &root, zTerm, nTerm, &iBlock);
+++      aCopy = (char*)sqlite3_malloc64((i64)nRoot + FTS3_NODE_PADDING);
+++      if( aCopy==0 ){
+++        rc = SQLITE_NOMEM;
+++      }else{
+++        if( nRoot>0 ) memcpy(aCopy, aRoot, nRoot);
+++        memset(&aCopy[nRoot], 0, FTS3_NODE_PADDING);
+++        rc = fts3TruncateNode(aCopy, nRoot, &root, zTerm, nTerm, &iBlock);
+++        sqlite3_free(aCopy);
+++      }
++     }
++     rc2 = sqlite3_reset(pFetch);
++     if( rc==SQLITE_OK ) rc = rc2;
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-162312.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162312.patch
+new file mode 100644
+index 0000000000..20d1311a00
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162312.patch
+@@ -0,0 +1,35 @@
++From 7d7f091ddeed8278646a999fd3c3e97cd189031a Mon Sep 17 00:00:00 2001
++From: drh <>
++Date: Tue, 29 Dec 2026 23:09:31 +0000
++Subject: [PATCH] Early detection of OOM in jsonEach()/jsonTree() with larger
++ root path values that need to be copied.
++ [bugs:/forumpost/2026-12-28T20:32:50Z|Bug 2026-12-28T20:32:50Z].
++
++FossilOrigin-Name: 338ac7843fa075d3d2dfe21ce9ad5954213cf1259da99fa9340371caa8fc9b21
++
++CVE: CVE-2026-162312
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/7d7f091ddeed8278646a999fd3c3e97cd189031a]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the src/json.c change to the sqlite3.c amalgamation, drop the test.
++---
++diff --git sqlite3.c sqlite3.c
++index 27c28e9..ae2eee4 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -223789,6 +223789,7 @@ static int jsonEachOpen(sqlite3_vtab *p, sqlite3_vtab_cursor **ppCursor){
++ static void jsonEachCursorReset(JsonEachCursor *p){
++   jsonParseReset(&p->sParse);
++   jsonStringReset(&p->path);
+++  p->path.eErr = 0;
++   sqlite3DbFree(p->db, p->aParent);
++   p->iRowid = 0;
++   p->i = 0;
++@@ -224225,6 +224226,7 @@ static int jsonEachFilter(
++     p->nRoot = 1;
++     jsonAppendRaw(&p->path, "$", 1);
++   }
+++  if( p->path.eErr ) return SQLITE_NOMEM;
++   p->nParent = 0;
++   n = jsonbPayloadSize(&p->sParse, i, &sz);
++   p->iEnd = i+n+sz;
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-162442.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162442.patch
+new file mode 100644
+index 0000000000..a57d1c8d5d
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162442.patch
+@@ -0,0 +1,66 @@
++From 318e80e8f8a1c16476597e17ad268405f91e638c Mon Sep 17 00:00:00 2001
++From: drh <>
++Date: Tue, 29 Dec 2026 20:37:45 +0000
++Subject: [PATCH] When coding a generated column, count the height of its
++ expression, not just one level, against SQLITE_LIMIT_EXPR_DEPTH. A short
++ chain of generated columns, each with a deeply nested expression, could
++ otherwise recurse deep enough to overflow the stack.
++ [bugs:/forumpost/2026-12-29T19:00:38Z|Bug 2026-12-29T19:00:38Z].
++
++FossilOrigin-Name: a920708e936e798ad453e5a09bffd3c5e9d83ac013d9b32b4fe911fee4a25879
++
++CVE: CVE-2026-162442
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/318e80e8f8a1c16476597e17ad268405f91e638c]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the src/expr.c change to the sqlite3.c amalgamation, drop the test.
++3.55.0 does not save and restore pParse->bClrSubtype in
++sqlite3ExprCodeGeneratedColumn(), so that context differs.
++---
++diff --git sqlite3.c sqlite3.c
++index f8367c6..63cbebb 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -119718,24 +119718,29 @@ SQLITE_PRIVATE void sqlite3ExprCodeGeneratedColumn(
++   int iAddr;
++   Vdbe *v = pParse->pVdbe;
++   int nErr = pParse->nErr;
+++  Expr *pExpr = sqlite3ColumnExpr(pTab,pCol);
+++#if SQLITE_MAX_EXPR_DEPTH>0
+++  int nDepth = 1 + (ALWAYS(pExpr!=0) ? pExpr->nHeight : 0);
+++#endif
++   assert( v!=0 );
++   assert( pParse->iSelfTab!=0 );
++ #if SQLITE_MAX_EXPR_DEPTH>0
++   /* Limit the depth of generated columns that depend on other generated
++-  ** columns, to avoid a stack overflow. */
++-  if( pParse->nNestSel >= pParse->db->aLimit[SQLITE_LIMIT_EXPR_DEPTH] ){
+++  ** columns, to avoid a stack overflow.  Each column counts for the
+++  ** height of its expression, since coding it recurses that deep. */
+++  if( pParse->nNestSel+nDepth > pParse->db->aLimit[SQLITE_LIMIT_EXPR_DEPTH] ){
++     sqlite3ErrorMsg(pParse, "generated columns nested too deep");
++     pParse->db->errByteOffset = -1;
++     return;
++   }
++-  pParse->nNestSel++;
+++  pParse->nNestSel += nDepth;
++ #endif
++   if( pParse->iSelfTab>0 ){
++     iAddr = sqlite3VdbeAddOp3(v, OP_IfNullRow, pParse->iSelfTab-1, 0, regOut);
++   }else{
++     iAddr = 0;
++   }
++-  sqlite3ExprCodeCopy(pParse, sqlite3ColumnExpr(pTab,pCol), regOut);
+++  sqlite3ExprCodeCopy(pParse, pExpr, regOut);
++   if( (pCol->colFlags & COLFLAG_VIRTUAL)!=0
++    && (pTab->tabFlags & TF_Strict)!=0
++   ){
++@@ -119748,7 +119753,7 @@ SQLITE_PRIVATE void sqlite3ExprCodeGeneratedColumn(
++   if( iAddr ) sqlite3VdbeJumpHere(v, iAddr);
++   if( pParse->nErr>nErr ) pParse->db->errByteOffset = -1;
++ #if SQLITE_MAX_EXPR_DEPTH>0
++-  pParse->nNestSel--;
+++  pParse->nNestSel -= nDepth;
++   assert( pParse->nNestSel>=0 );
++ #endif
++ }
+diff --git a/meta/recipes-support/sqlite/sqlite3/CVE-2026-162672.patch b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162672.patch
+new file mode 100644
+index 0000000000..7eca8a68bd
+--- /dev/null
++++ b/meta/recipes-support/sqlite/sqlite3/CVE-2026-162672.patch
+@@ -0,0 +1,43 @@
++From d2708a67f8a10270ad563b2f21933a4caf580bcb Mon Sep 17 00:00:00 2001
++From: drh <>
++Date: Wed, 30 Dec 2026 16:35:40 +0000
++Subject: [PATCH] In defensive mode, do not let a trigger write to a shadow
++ table, even when the trigger fires from within SQL run by the virtual table
++ itself, for example through a foreign key cascade.
++ [bugs:/forumpost/2026-12-28T20:35:11Z|Bug 2026-12-28T20:35:11Z].
++
++FossilOrigin-Name: 072c06af7c7b17bb53e378781f2576f7622a0086e1748ea374ce5c32254d9088
++
++CVE: CVE-2026-162672
++Upstream-Status: Backport [https://github.com/sqlite/sqlite/commit/d2708a67f8a10270ad563b2f21933a4caf580bcb]
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++
++Backport changes: apply the src/delete.c change to the sqlite3.c amalgamation, drop the test.
++---
++diff --git sqlite3.c sqlite3.c
++index ae2eee4..5270258 100644
++--- a/sqlite3.c
+++++ b/sqlite3.c
++@@ -136051,8 +136051,8 @@ SQLITE_PRIVATE void sqlite3CodeChangeCount(Vdbe *v, int regCounter, const char *
++ **      been specified
++ **
++ **   4) The table is a shadow table, the database connection is in
++-**      defensive mode, and the current sqlite3_prepare()
++-**      is for a top-level SQL statement.
+++**      defensive mode, and either a trigger is being coded or the
+++**      current sqlite3_prepare() is for a top-level SQL statement.
++ */
++ static int vtabIsReadOnly(Parse *pParse, Table *pTab){
++   assert( IsVirtual(pTab) );
++@@ -136086,6 +136086,11 @@ static int tabIsReadOnly(Parse *pParse, Table *pTab){
++     return sqlite3WritableSchema(db)==0 && pParse->nested==0;
++   }
++   assert( pTab->tabFlags & TF_Shadow );
+++  if( pParse->pToplevel!=0 && (db->flags & SQLITE_Defensive)!=0 ){
+++    /* A trigger may not write to a shadow table in defensive mode, even
+++    ** when it fires from within SQL run by the virtual table itself. */
+++    return 1;
+++  }
++   return sqlite3ReadOnlyShadowTables(db);
++ }
++ 
+diff --git a/meta/recipes-support/sqlite/sqlite3_3.55.0.bb b/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
+index 64586bdcbb..e4023f5edb 100644
+--- a/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
++++ b/meta/recipes-support/sqlite/sqlite3_3.55.0.bb
+@@ -27,6 +27,14 @@ SRC_URI = "\
+     file://CVE-2026-154740_CVE-2026-154742.patch \
+     file://CVE-2026-154739.patch \
+     file://0002-fts5-fix-buffer-overread-with-overloaded-infix-operator.patch \
++    file://CVE-2026-161338.patch \
++    file://CVE-2026-161339.patch \
++    file://CVE-2026-162305.patch \
++    file://CVE-2026-162306.patch \
++    file://CVE-2026-162307.patch \
++    file://CVE-2026-162312.patch \
++    file://CVE-2026-162442.patch \
++    file://CVE-2026-162672.patch \
+ "
+ 
+ SRC_URI[sha256sum] = "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
+-- 
+2.47.3
 
-To observe it, in local.conf:
-
-  PACKAGE_CLASSES = "package_rpm"
-  FORCE_RO_REMOVE = "1"
-  ROOTFS_RO_UNNEEDED:append = " busybox"
-
-then "bitbake core-image-minimal -c rootfs" and look at log.do_rootfs:
-
-1. rpm runs the busybox %preun
-2. pkg_prerm from busybox.inc: "readlink -f /bin/sh", to register a copy
-   of busybox in /tmp as fallback for sh. In do_rootfs this looks at the
-   shell of the build host, so there is no fallback
-3. generated by update-alternatives.bbclass: "update-alternatives
-   --remove sh /usr/bin/busybox.nosuid". No alternative is left, so it
-   deletes the link
-4. rpm removes the files of the package, which include the link:
-   "warning: file /usr/bin/sh: remove failed: No such file or directory"
-
-On target step 2 finds busybox, so step 3 points sh to the copy in /tmp
-and the link never goes away.
-
-Proposal for v2, two patches:
-- opkg-utils: "update-alternatives --remove <name> <path> --keep-link"
-  still switches to another alternative, but leaves the link alone if
-  there is none
-- update-alternatives.bbclass: pass --keep-link if the link is packaged.
-  In my build that is sh from busybox, and halt, poweroff, reboot and
-  shutdown from systemd
-
-An update-alternatives without the patch ignores the extra argument, so
-new packages still work on an older target.
-
-Tested with ipk, rpm and deb: no warning in do_rootfs, /bin/sh stays
-across on-target upgrades of busybox, and the package manager removes it
-together with busybox.
-
-1. Is this split between opkg-utils and the class ok for you?
-2. The switch to another alternative is "ln -snf", which is not atomic
-   with the ln from busybox. Should I change that too, as a separate
-   patch?
-
-Andrej: thanks for the review. With this, busybox.inc needs no change,
-so there is no link to read and put back anymore.
-
-Johannes
