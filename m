@@ -1,108 +1,294 @@
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.164.1798751579637488841
+Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5355.1798782560864852872
  for <openembedded-core@lists.openembedded.org>;
- Thu, 31 Dec 2026 13:12:59 -0800
+ Thu, 31 Dec 2026 21:49:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=lXbBeK7T;
- spf=pass (domain: konsulko.com, ip: 209.85.215.173, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce48a9322f6so2501941a12.1
-        for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 13:12:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1798751579; x=1799356379; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Z8el15pJBvAB3n8F3Aee5x26VD6z696tjBZl3VdMY8=;
-        b=lXbBeK7TU8mr7jNGiHtPuJwq9xIMgv4ydF/81ZxvzvBv79NeDQBoH28VuYyp2obVGk
-         OBFFUh5FdmmJyDid9i+o+2WVa81oVogYUcf8L7PWY3EE9mJDvFdwrZpqLsLY4j8yyzFL
-         acz0JveKwMr22PjLGV5x2Ptv7VlGz6dTMt5NM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798751579; x=1799356379;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0Z8el15pJBvAB3n8F3Aee5x26VD6z696tjBZl3VdMY8=;
-        b=2XtQvt+J+Y4NxpLOimpiBwGklidayZJNmPEWZpDN/4PDSRCRc/0lY+cUTEY5QT+saO
-         zdtCS+W814TrcvO0cVcVKRX+8X5KH4VODU6q1A+K/vv4PvnEOvTCw7CB5TUeupO4921b
-         phmkFRIuCJvFzJWyvbKBkH9bCg1s5cqR78NtfjlVQjTP+VCHnACIcYLMQkAh165oEatm
-         QCZcFiLo8zoSf2WDmoCcxsZHaJ9YcOie7+fbNWfkRvZc+5w3GrMLQ9FA/5f4JwE1N66W
-         ZpaEmDiXGn72Ry/HwEjB/x8TbqnoViw9FvXAx4frrVMv/kI7QyJ0+gTWHEWf0mNpCScF
-         ewoA==
-X-Gm-Message-State: AB4q+uGNJiNIuX3BXkoaipPm7j7bYPtIHIbelxT4GBgS/TfwFpasZ+8I
-	+tb3SM6Hf3UkqGt3Ui3j5ORIgkDoH1hf12nCM66lK8Vw6iJo/U2tr32zqfTWJPLmEERNOF+Ir+G
-	8I/vq
-X-Gm-Gg: AZFdTZcxiETzzNQjNe1aY8RuyhdVXpq2LCInVNnWlro0r16T6fXxENX0Am+6BpII4R2
-	i49O3TvbytzdHY46Y41QRsVKCZpk+HapZFLDJKEsBE5a8uMH+vHZtynzYJIiA75UQvt5hUfnMST
-	xPszmWkpF2NEZf+FkSSGrl4IxcnwJoMx3d85hYEPJxTJV4viZRqxdZbpmCk4Eu6YBU5Zmk7J45s
-	gTwddN9NK5HkDz7tx8TQBHEe+DZwjX/hQCZi788qzV8NmHscC6spZ63m/jweXTGb+NoP0ZH1cjM
-	xBDe7HiV3awwSTyDBvkhVzr3crbDTQmpGZ+uO/fRShTso+ARFbVjtQOIemo/kY+NKGRpQ8Vmabh
-	67LBecRwTNniTGO0sDiSiuym+DeJKgS5gcyuc+w2c3J8c8ytect/Z2pv++mjR72TrlcOk3fZ5jL
-	YyDOEy+383UNHYgPIqDAMerbsrlbQvBI71bPS3ulZeo8SzrCvbR8IYKj/OIzu/vKS6zQUDsJZ7s
-	NDwHjetIJRNP/ustw68wSugzLrv8EHJWWFOtRKLXpGaWyHjrpyczwxNerzsySOKXmBUh9MMccw1
-	8/yLPoStgQgUfmZ5u0+uE4nUnpnT6BXqdhhmuszXcNJegi/GaY9oDT7GR3fisJmq79QuHO8WH7l
-	KsclrHChsPCBv4srIBcOTFYX458ILfYIhlhWAFA==
-X-Received: by 2002:a05:6a20:7f9e:b0:42f:43fe:5c8 with SMTP id adf61e73a8af0-430ddb16940mr26752132637.50.1798751579033;
-        Thu, 31 Dec 2026 13:12:59 -0800 (PST)
-Return-Path: <tim.orling@konsulko.com>
-Received: from localhost ([2606:c800:6024:2000:9003:d2ff:c175:bbb2])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4bff4bc34sm2934228a12.3.2026.12.31.13.12.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 13:12:58 -0800 (PST)
-From: Tim Orling <tim.orling@konsulko.com>
-To: openembedded-core@lists.openembedded.org
-Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [PATCH] python3-wcwidth: upgrade 0.9.6 -> 0.9.7
-Date: Thu, 31 Dec 2026 13:12:40 -0800
-Message-ID: <20261231211239.3928794-2-tim.orling@konsulko.com>
-X-Mailer: git-send-email 2.47.3
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=XUOk2A0Z;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=lrssjerv;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a2cfcba846-4e439bfd-9f11-480b-a42a-5b8c0ad92597-000000@us-west-2.amazonses.com)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
+	t=1798782560;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
+	bh=KkpyeVOrP5T2R06S8vMhUWgvQqssO0+dXwcGCleeFXE=;
+	b=XUOk2A0ZMLexYW/QTmrs9Qo0CQx+mnmTHctLhNmQI7wVT/sTdaZZCTS8289Xo/uH
+	nwpGreukWUAGTGUBNXIVDf6dkhj2Ns1JyBXTOyHPvUgMU8gpZuep6cUHb0ZWqDo01a0
+	jRnWP5tkXCQiLCuCGDZhQm7Q2aHqgNHmCoNhC3gs=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798782560;
+	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
+	bh=KkpyeVOrP5T2R06S8vMhUWgvQqssO0+dXwcGCleeFXE=;
+	b=lrssjervPvDUTM7ioTHE3O2xFhtCYt93dpTiSx6PH74DYnDkJydywAS+9eoHVeOp
+	XNmJo9lE6cvVq9N0Bdfoiw0fESTJIy1LK40DyoL7NNsgrfcK94Xf1IbxERVEtlVH+Sl
+	a60z/RtEVVUj+ZYAazYhwNRLpUhsBU9xMgbdNUFY=
+Content-Type: multipart/mixed; boundary="===============8347337976231635292=="
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: auh@yoctoproject.org
+To: openembedded-core@lists.openembedded.org
+Subject: [AUH] libgit2: upgrading to 2.0.0 FAILED
+Message-ID: <010101a2cfcba846-4e439bfd-9f11-480b-a42a-5b8c0ad92597-000000@us-west-2.amazonses.com>
+Date: Fri, 1 Jan 2027 05:49:20 +0000
+Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
+X-SES-Outgoing: 2027.01.01-54.240.27.192
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Thu, 31 Dec 2026 21:13:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253896
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 05:49:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253903
+
+--===============8347337976231635292==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *libgit2* to *2.0.0* has Failed (devtool error).
+
+Detailed error information:
+
+Running 'devtool upgrade' for recipe libgit2 failed.
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
+Removing 1 recipes from the x86_64 sysroot...done.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-c778477e35781d0597861190660dc316ed8d7bf2"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:c778477e35781d0597861190660dc316ed8d7bf2"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 10 Local 10 Mirrors 0 Missed 0 Current 20 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 1 seconds
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Rebasing devtool onto b12839275d3de04acc82014fd689c507afd8d416
+WARNING: Command 'git rebase b12839275d3de04acc82014fd689c507afd8d416' failed:
+Auto-merging src/libgit2/odb.c
+Auto-merging tests/libgit2/odb/alternates.c
+CONFLICT (content): Merge conflict in tests/libgit2/odb/alternates.c
+
+You will need to resolve conflicts in order to complete the upgrade.
+INFO: Upgraded source extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/sources/libgit2
+INFO: New recipe is /srv/pokybuild/yocto-worker/auh/build/build/workspace/recipes/libgit2/libgit2_2.0.0.bb
+INFO: Changelog extracted to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/libgit2.txt
+INFO: Changelog metadata written to /srv/pokybuild/yocto-worker/auh/build/build/workspace/changelogs/libgit2.json
+
+
+
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
+
+Regards,
+The Upgrade Helper
+--===============8347337976231635292==
 Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="libgit2-changelog.txt"
 
-Bug fixes for wrap() and clip() with terminal escape sequences, and
-about 10% faster grapheme segmentation using generated DFA tables.
+djIuMC4wClRoaXMgaXMgcmVsZWFzZSB2Mi4wLjAsICJTY2huYXBzaWRlZSIuIFRoaXMgaXMgdGhl
+IHNlY29uZCBtYWpvciByZWxlYXNlCm9mIGxpYmdpdDIuCiMjIE1ham9yIGNoYW5nZXMKCiAgV2Ug
+aGF2ZSB0cmllZCB0byBhZGQgbmV3IEFQSXMgd2hlbmV2ZXIgcG9zc2libGUgdG8gYXZvaWQKICBi
+cmVha2luZyBBUEkgY29tcGF0aWJpbGl0eS4gVGhpcyBtZWFucyB0aGF0IHRoZSBTSEExLXNwZWNp
+ZmljCiAgQVBJcyByZW1haW4gYnV0IGFyZSBkZXByZWNhdGVkLiBGb3IgZXhhbXBsZSwgYGdpdF9v
+aWRfZnJvbXN0cmAKICBpcyBkZXByZWNhdGVkLCBhbmQgZm9yd2FyZHMgdG8gYGdpdF9vaWRfZnJv
+bV9zdHJpbmdgIHdoaWNoCiAgdGFrZXMgYSBgZ2l0X29pZF90YCB0eXBlIGFyZ3VtZW50LgoKICAq
+Tm90ZSo6IGlmIHlvdSBjcmVhdGUgYGdpdF9vaWRgcyB5b3Vyc2VsZiwgdGhlIG9iamVjdCBJRCBk
+YXRhCiAgX211c3QgYmUgemVyby1wYWRkZWRfLiBNZWFuaW5nIHRoYXQgd2hlbiB5b3UgcHV0IGEg
+U0hBMSBPSUQgaW50bwogIGEgYGdpdF9vaWRgLCB0aGUgZmlyc3QgMjAgYnl0ZXMgcmVwcmVzZW50
+IHRoZSBvYmplY3QgSUQsIGFuZCB0aGUKICByZW1haW5pbmcgMTIgYnl0ZXMgbXVzdCBiZSB6ZXJv
+ZWQuCgogIFRvIGNyZWF0ZSBhIG5ldyByZXBvc2l0b3J5IHVzaW5nIHJlZnRhYmxlcywgc2V0IHRo
+ZSBuZXcKICBgcmVmZGJfdHlwZWAgZmllbGQgaW4gYGdpdF9yZXBvc2l0b3J5X2luaXRfb3B0aW9u
+c2AgdG8KICBgR0lUX1JFRkRCX1JFRlRBQkxFYDsgdGhlIGRlZmF1bHQgcmVtYWlucyBgR0lUX1JF
+RkRCX0ZJTEVTYC4KCiAgSW4gYWRkaXRpb24sIGBnaXRfY29tbWl0X2NyZWF0ZV9leHRgIGV4aXN0
+cyBhcyB0aGUgZnVsbCBBUEksCiAgd2l0aCBhbiBvcHRpb25zIHN0cnVjdHVyZSB0aGF0IHN1cHBv
+cnRzIGV4cGFuZGVkIGNhcGFiaWxpdGllcy4KIyMgQnJlYWtpbmcgY2hhbmdlcwoKKipGdWxsIENo
+YW5nZWxvZyoqOiBodHRwczovL2dpdGh1Yi5jb20vbGliZ2l0Mi9saWJnaXQyL2NvbXBhcmUvdjEu
+OS4wLi4udjIuMC4wCnYxLjguNwotLS0tLS0KClRoaXMgaXMgYSBzZWN1cml0eSByZWxlYXNlIHdp
+dGggb25lIGNoYW5nZS4KCiAgSW4gdjEuOC41LCB3ZSBzdGFydGVkIGVzY2FwaW5nIHJlcG9zaXRv
+cnkgcGF0aHMgaW4gdGhlIE9wZW5TU0gtYmFzZWQKICBleGVjIHNzaCB0cmFuc3BvcnQuIEJyaW5n
+IHRoZSBzYW1lIGVzY2FwaW5nIHRvIHRoZSBsaWJzc2gyIHRyYW5zcG9ydAogIHRvIGF2b2lkIGFu
+eSBwb3RlbnRpYWwgY29tbWFuZCBpbmplY3Rpb24uCgpJbiBhZGRpdGlvbiwgY2hhbmdlcyBoYXZl
+IGJlZW4gcG9ydGVkIGZyb20gdGhlIG1haW4gYnJhbmNoIHRvIHVwZGF0ZQpDSSBidWlsZHMuCgp2
+MS44LjYKLS0tLS0tCgpUaGlzIGlzIGEgc2VjdXJpdHkgcmVsZWFzZSB3aXRoIG11bHRpcGxlIGNo
+YW5nZXMuCgogIGBodW5rX2Zyb21fZW50cnlgIGNhbiByZXR1cm4gYE5VTExgIG9uIGVycm9yOyBo
+YW5kbGUgdGhhdCBhbmQKICByZXR1cm4gYW4gZXJyb3IuCgogIGBnaXRfcmV2cGFyc2Vfc2luZ2xl
+YCBhY2NlcHRzIHJldnNwZWNzIG9mIHRoZSBmb3JtIGA6LzxwYXR0ZXJuPmAKICAodGhlICJncmVw
+IGJ5IGNvbW1pdCBtZXNzYWdlIiBzaG9ydGhhbmQpIGFuZCBmb3J3YXJkcyBgPHBhdHRlcm4+YAog
+IGRpcmVjdGx5IHRvIGxpYmdpdDIncyByZWdleCBiYWNrZW5kLiBXaGVuIGxpYmdpdDIgaXMgdXNp
+bmcgaXRzIGJ1aWx0aW4KICByZWd1bGFyIGV4cHJlc3Npb24gZW5naW5lLCB0aGlzIGNhdXNlcyBh
+IGhlYXAgYnVmZmVyIG92ZXJmbG93LgoKICBsaWJnaXQyJ3MgYnVpbHRpbiBIVFRQIHRyYW5zcG9y
+dCBmb2xsb3dzIG9mZnNpdGUgcmVkaXJlY3RzIGZvciB0aGUKICBpbml0aWFsIHNtYXJ0IEhUVFAg
+cmVxdWVzdCBieSBkZWZhdWx0LiBJZiB0aGUgcmVkaXJlY3RlZCBzZXJ2ZXIgdGhlbgogIHJldHVy
+bnMgNDAxIFVuYXV0aG9yaXplZCwgbGliZ2l0MiBhc2tzIHRoZSBhcHBsaWNhdGlvbiBjcmVkZW50
+aWFsCiAgY2FsbGJhY2sgZm9yIGNyZWRlbnRpYWxzIHVzaW5nIHRoZSBvcmlnaW5hbCByZW1vdGUg
+VVJMLCBub3QgdGhlCiAgcmVkaXJlY3RlZCBVUkwuIFRoZSByZXR1cm5lZCBjcmVkZW50aWFsIGlz
+IHRoZW4gYXR0YWNoZWQgdG8gdGhlIG5leHQKICByZXF1ZXN0IHRvIHRoZSByZWRpcmVjdGVkIGhv
+c3QgYXMgYW4gQXV0aG9yaXphdGlvbiBoZWFkZXIuCgogIFdoZW4gZ2l2ZW4gY2FwYWJpbGl0aWVz
+LCB3ZSBjaGVjayBmb3IgdGhlIG9iamVjdC1mb3JtYXQgY2FwYWJpbGl0eTsgd2UKICBuZWVkIHRv
+IGVuc3VyZSB0aGF0IHRoZSBjdXJyZW50IHBhY2tldCBidWZmZXIgaXMgbGFyZ2UgZW5vdWdoIGJl
+Zm9yZQogIGFjdHVhbGx5IGRvaW5nIHRoZSBjaGVjay4KCiAgUG90ZW50aWFsIGRlbmlhbCBvZiBz
+ZXJ2aWNlIGJlY2F1c2UgYGdpdF9kZWx0YV9hcHBseWAgcmVhZHMgdGhlCiAgY2xhaW1lZCByZXN1
+bHQgc2l6ZSAoYHJlc19zemApIGZyb20gdGhlIGRlbHRhIG9iamVjdCBoZWFkZXIg4oCUIGRhdGEK
+ICBlbnRpcmVseSBjb250cm9sbGVkIGJ5IHRoZSBzZW5kZXIg4oCUIGFuZCBpbW1lZGlhdGVseSBh
+bGxvY2F0ZXMgYQogIGJ1ZmZlciBvZiB0aGF0IHNpemUuCgogIEEgY3JhZnRlZCByZXBvc2l0b3J5
+IHdpdGggYSBzdWJtb2R1bGUgd2hvc2UgcGF0aCBjb250YWlucyB0cmF2ZXJzYWwKICBjb21wb25l
+bnRzIChlLmcuICIuLi8iKSBjYW4gY2F1c2UgdGhlIGxpYnJhcnkgdG8gY3JlYXRlIGRpcmVjdG9y
+aWVzCiAgb3V0c2lkZSB0aGUgcmVwb3NpdG9yeSdzIHdvcmtpbmcgdHJlZS4KCiAgQW4gaW52ZXJ0
+ZWQgY29tcGFyaXNvbiBpbiB0aGUgT3BlblNTTCBUTFMgYmFja2VuZCBjYXVzZXMgSVAKICBTdWJq
+ZWN0QWx0TmFtZSAoU0FOKSB2ZXJpZmljYXRpb24gdG8gYWNjZXB0IGNlcnRpZmljYXRlcyB3aXRo
+CiAgbWlzbWF0Y2hlZCBJUCBhZGRyZXNzZXMgYW5kIHJlamVjdCBjZXJ0aWZpY2F0ZXMgd2l0aCBj
+b3JyZWN0IElQCiAgYWRkcmVzc2VzLiBUaGlzIGFsbG93cyBhIG5ldHdvcmsgYXR0YWNrZXIgd2l0
+aCBhIHZhbGlkIENBLXNpZ25lZAogIGNlcnRpZmljYXRlIGNvbnRhaW5pbmcgYW55IElQIFNBTiB0
+byBwZXJmb3JtIE1JVE0gYXR0YWNrcyBhZ2FpbnN0CiAgbGliZ2l0MiBjbGllbnRzIGNvbm5lY3Rp
+bmcgdG8gSVAtbGl0ZXJhbCBIVFRQUyBVUkxzLgoKdjEuOC41Ci0tLS0tLQoKVGhpcyBpcyBhIHNl
+Y3VyaXR5IHJlbGVhc2Ugd2l0aCBtdWx0aXBsZSBjaGFuZ2VzLgoKdjEuNy4yCi0tLS0tLQoKIyMg
+V2hhdCdzIENoYW5nZWQKClRoaXMgcmVsZWFzZSBmaXhlcyB0aHJlZSBidWdzIHRoYXQgY2FuIGNh
+dXNlIHVuZGVmaW5lZCBiZWhhdmlvciB3aGVuIGdpdmVuIHdlbGwtCmNyYWZ0ZWQgaW5wdXRzLCBl
+aXRoZXIgaW4gaW5wdXQgZmlsZXMgb3Igb3ZlciBuZXR3b3JrIGNvbm5lY3Rpb25zLiBUaGVzZSBi
+dWdzCm1heSBiZSBhYmxlIHRvIGJlIGxldmVyYWdlZCB0byBjYXVzZSBkZW5pYWwgb2Ygc2Vydmlj
+ZSBhdHRhY2tzIG9yIHVuYXV0aG9yaXplZApjb2RlIGV4ZWN1dGlvbi4KClR3byBvZiB0aGVzZSBp
+c3N1ZXMgd2VyZSBkaXNjb3ZlcmVkIGFuZCByZXBvcnRlZCBieSBzZWN1cml0eSBlbmdpbmVlcnMg
+YXQgQW1hem9uCldlYiBTZXJ2aWNlcy4gV2UgdGhhbmsgdGhlIEFXUyBTZWN1cml0eSB0ZWFtIGZv
+ciB0aGVpciBlZmZvcnRzIHRvIGlkZW50aWZ5IHRoZXNlCmlzc3VlcywgcHJvdmlkZSBoZWxwZnVs
+IHJlcHJvZHVjdGlvbiBjYXNlcywgYW5kIHJlc3BvbnNpYmx5IGRpc2Nsb3NlIHRoZWlyCmZpbmRp
+bmdzLgoKIyMjIFNlY3VyaXR5IGZpeGVzCioqRnVsbCBDaGFuZ2Vsb2cqKjogaHR0cHM6Ly9naXRo
+dWIuY29tL2xpYmdpdDIvbGliZ2l0Mi9jb21wYXJlL3YxLjcuMS4uLnYxLjcuMgoKdjEuNy4xCi0t
+LS0tLQoKIyMgV2hhdCdzIENoYW5nZWQKIyMjIEJ1ZyBmaXhlcwojIyMgQ29tcGF0aWJpbGl0eSBp
+bXByb3ZlbWVudHMKIyMgTmV3IENvbnRyaWJ1dG9ycwoqKkZ1bGwgQ2hhbmdlbG9nKio6IGh0dHBz
+Oi8vZ2l0aHViLmNvbS9saWJnaXQyL2xpYmdpdDIvY29tcGFyZS92MS43LjAuLi52MS43LjEKCnYx
+LjYuNQotLS0tLS0KCiMjIFdoYXQncyBDaGFuZ2VkCgpUaGlzIHJlbGVhc2UgZml4ZXMgdGhyZWUg
+YnVncyB0aGF0IGNhbiBjYXVzZSB1bmRlZmluZWQgYmVoYXZpb3Igd2hlbgpnaXZlbiB3ZWxsLWNy
+YWZ0ZWQgaW5wdXRzLCBlaXRoZXIgaW4gaW5wdXQgZmlsZXMgb3Igb3ZlciBuZXR3b3JrCmNvbm5l
+Y3Rpb25zLiBUaGVzZSBidWdzIG1heSBiZSBhYmxlIHRvIGJlIGxldmVyYWdlZCB0byBjYXVzZSBk
+ZW5pYWwgb2YKc2VydmljZSBhdHRhY2tzIG9yIHVuYXV0aG9yaXplZCBjb2RlIGV4ZWN1dGlvbi4K
+ClR3byBvZiB0aGVzZSBpc3N1ZXMgd2VyZSBkaXNjb3ZlcmVkIGFuZCByZXBvcnRlZCBieSBzZWN1
+cml0eSBlbmdpbmVlcnMKYXQgQW1hem9uIFdlYiBTZXJ2aWNlcy4gV2UgdGhhbmsgdGhlIEFXUyBT
+ZWN1cml0eSB0ZWFtIGZvciB0aGVpciBlZmZvcnRzCnRvIGlkZW50aWZ5IHRoZXNlIGlzc3Vlcywg
+cHJvdmlkZSBoZWxwZnVsIHJlcHJvZHVjdGlvbiBjYXNlcywgYW5kCnJlc3BvbnNpYmx5IGRpc2Ns
+b3NlIHRoZWlyIGZpbmRpbmdzLgoKIyMjIFNlY3VyaXR5IGZpeGVzCioqRnVsbCBDaGFuZ2Vsb2cq
+KjogaHR0cHM6Ly9naXRodWIuY29tL2xpYmdpdDIvbGliZ2l0Mi9jb21wYXJlL3YxLjYuNC4uLnYx
+LjYuNQoKdjEuNi40Ci0tLS0tLQoKIyMgV2hhdCdzIENoYW5nZWQKIyMjIEJ1ZyBmaXhlcwoqKkZ1
+bGwgQ2hhbmdlbG9nKio6IGh0dHBzOi8vZ2l0aHViLmNvbS9saWJnaXQyL2xpYmdpdDIvY29tcGFy
+ZS92MS42LjMuLi52MS42LjQKCnYxLjUuMgotLS0tLS0KClRoaXMgaXMgYSBidWdmaXggcmVsZWFz
+ZSB0byBpbXByb3ZlIHRoZSBTU0gga2V5IGhhbmRsaW5nIGZ1bmN0aW9uYWxpdHkKdGhhdCB3YXMg
+aW50cm9kdWNlZCBpbiB2MS41LjEuCgpBbGwgdXNlcnMgb2YgdGhlIHYxLjUgcmVsZWFzZSBsaW5l
+IGFyZSByZWNvbW1lbmRlZCB0byB1cGdyYWRlLgoKdjEuNS4xCi0tLS0tLQoK8J+UkiBUaGlzIGlz
+IGEgc2VjdXJpdHkgcmVsZWFzZSB0byBhZGRyZXNzIENWRS0yMDIzLTIyNzQyOiB3aGVuIGNvbXBp
+bGVkIHVzaW5nIHRoZQpvcHRpb25hbCwgaW5jbHVkZWQgbGlic3NoMiBiYWNrZW5kLCBsaWJnaXQy
+IGZhaWxzIHRvIHZlcmlmeSBTU0gga2V5cyBieSBkZWZhdWx0LgoKV2hlbiB1c2luZyBhbiBTU0gg
+cmVtb3RlIHdpdGggdGhlIG9wdGlvbmFsLCBpbmNsdWRlZCBsaWJzc2gyIGJhY2tlbmQsIGxpYmdp
+dDIKZG9lcyBub3QgcGVyZm9ybSBjZXJ0aWZpY2F0ZSBjaGVja2luZyBieSBkZWZhdWx0LiBQcmlv
+ciB2ZXJzaW9ucyBvZiBsaWJnaXQyCnJlcXVpcmUgdGhlIGNhbGxlciB0byBzZXQgdGhlIGBjZXJ0
+aWZpY2F0ZV9jaGVja2AgZmllbGQgb2YgbGliZ2l0MidzCmBnaXRfcmVtb3RlX2NhbGxiYWNrc2Ag
+c3RydWN0dXJlIC0gaWYgYSBjZXJ0aWZpY2F0ZSBjaGVjayBjYWxsYmFjayBpcyBub3Qgc2V0LAps
+aWJnaXQyIGRvZXMgbm90IHBlcmZvcm0gYW55IGNlcnRpZmljYXRlIGNoZWNraW5nLiBUaGlzIG1l
+YW5zIHRoYXQgYnkgZGVmYXVsdCAtCndpdGhvdXQgY29uZmlndXJpbmcgYSBjZXJ0aWZpY2F0ZSBj
+aGVjayBjYWxsYmFjaywgY2xpZW50cyB3aWxsIG5vdCBwZXJmb3JtCnZhbGlkYXRpb24gb24gdGhl
+IHNlcnZlciBTU0gga2V5cyBhbmQgbWF5IGJlIHN1YmplY3QgdG8gYSBtYW4taW4tdGhlLW1pZGRs
+ZQphdHRhY2suCgpUaGUgbGliZ2l0MiBzZWN1cml0eSB0ZWFtIHdvdWxkIGxpa2UgdG8gdGhhbmsg
+dGhlIEp1bGlhIGFuZCBSdXN0IHNlY3VyaXR5IHRlYW1zCmZvciByZXNwb25zaWJseSBkaXNjbG9z
+aW5nIHRoaXMgdnVsbmVyYWJpbGl0eSBhbmQgYXNzaXN0aW5nIHdpdGggZml4aW5nIHRoZQp2dWxu
+ZXJhYmlsaXR5LgoKQWxsIHVzZXJzIG9mIHRoZSB2MS41IHJlbGVhc2UgbGluZSBhcmUgcmVjb21t
+ZW5kZWQgdG8gdXBncmFkZS4KCnYxLjQuNgotLS0tLS0KClRoaXMgaXMgYSBidWdmaXggcmVsZWFz
+ZSB0byBpbXByb3ZlIHRoZSBTU0gga2V5IGhhbmRsaW5nIGZ1bmN0aW9uYWxpdHkKdGhhdCB3YXMg
+aW50cm9kdWNlZCBpbiB2MS40LjUuCgpBbGwgdXNlcnMgb2YgdGhlIHYxLjQgcmVsZWFzZSBsaW5l
+IGFyZSByZWNvbW1lbmRlZCB0byB1cGdyYWRlLgoKdjEuNC41Ci0tLS0tLQoK8J+UkiBUaGlzIGlz
+IGEgc2VjdXJpdHkgcmVsZWFzZSB0byBhZGRyZXNzIENWRS0yMDIzLTIyNzQyOiB3aGVuIGNvbXBp
+bGVkIHVzaW5nIHRoZQpvcHRpb25hbCwgaW5jbHVkZWQgbGlic3NoMiBiYWNrZW5kLCBsaWJnaXQy
+IGZhaWxzIHRvIHZlcmlmeSBTU0gga2V5cyBieSBkZWZhdWx0LgoKV2hlbiB1c2luZyBhbiBTU0gg
+cmVtb3RlIHdpdGggdGhlIG9wdGlvbmFsLCBpbmNsdWRlZCBsaWJzc2gyIGJhY2tlbmQsIGxpYmdp
+dDIKZG9lcyBub3QgcGVyZm9ybSBjZXJ0aWZpY2F0ZSBjaGVja2luZyBieSBkZWZhdWx0LiBQcmlv
+ciB2ZXJzaW9ucyBvZiBsaWJnaXQyCnJlcXVpcmUgdGhlIGNhbGxlciB0byBzZXQgdGhlIGBjZXJ0
+aWZpY2F0ZV9jaGVja2AgZmllbGQgb2YgbGliZ2l0MidzCmBnaXRfcmVtb3RlX2NhbGxiYWNrc2Ag
+c3RydWN0dXJlIC0gaWYgYSBjZXJ0aWZpY2F0ZSBjaGVjayBjYWxsYmFjayBpcyBub3Qgc2V0LAps
+aWJnaXQyIGRvZXMgbm90IHBlcmZvcm0gYW55IGNlcnRpZmljYXRlIGNoZWNraW5nLiBUaGlzIG1l
+YW5zIHRoYXQgYnkgZGVmYXVsdCAtCndpdGhvdXQgY29uZmlndXJpbmcgYSBjZXJ0aWZpY2F0ZSBj
+aGVjayBjYWxsYmFjaywgY2xpZW50cyB3aWxsIG5vdCBwZXJmb3JtCnZhbGlkYXRpb24gb24gdGhl
+IHNlcnZlciBTU0gga2V5cyBhbmQgbWF5IGJlIHN1YmplY3QgdG8gYSBtYW4taW4tdGhlLW1pZGRs
+ZQphdHRhY2suCgpUaGUgbGliZ2l0MiBzZWN1cml0eSB0ZWFtIHdvdWxkIGxpa2UgdG8gdGhhbmsg
+dGhlIEp1bGlhIGFuZCBSdXN0IHNlY3VyaXR5IHRlYW1zCmZvciByZXNwb25zaWJseSBkaXNjbG9z
+aW5nIHRoaXMgdnVsbmVyYWJpbGl0eSBhbmQgYXNzaXN0aW5nIHdpdGggZml4aW5nIHRoZQp2dWxu
+ZXJhYmlsaXR5LgoKQWxsIHVzZXJzIG9mIHRoZSB2MS40IHJlbGVhc2UgbGluZSBhcmUgcmVjb21t
+ZW5kZWQgdG8gdXBncmFkZS4KCnYxLjQuNAotLS0tLS0KCvCflJIgVGhpcyBpcyBhIHNlY3VyaXR5
+IHJlbGVhc2Ugd2l0aCBtdWx0aXBsZSBjaGFuZ2VzLgpBbGwgdXNlcnMgb2YgdGhlIHYxLjQgcmVs
+ZWFzZSBsaW5lIGFyZSByZWNvbW1lbmRlZCB0byB1cGdyYWRlLgoKdjEuNC4zCi0tLS0tLQoK8J+U
+kiBUaGlzIGlzIGEgc2VjdXJpdHkgcmVsZWFzZSB0byBwcm92aWRlIGNvbXBhdGliaWxpdHkgd2l0
+aCBnaXQncyBjaGFuZ2VzIHRvCmFkZHJlc3MgW0NWRSAyMDIyLTI0NzY1XShodHRwczovL2dpdGh1
+Yi5ibG9nLzIwMjItMDQtMTItZ2l0LXNlY3VyaXR5LQp2dWxuZXJhYmlsaXR5LWFubm91bmNlZC8p
+LgoKKipsaWJnaXQyIGlzIG5vdCBkaXJlY3RseSBhZmZlY3RlZCoqIGJ5IHRoaXMgdnVsbmVyYWJp
+bGl0eSwgYmVjYXVzZSBsaWJnaXQyIGRvZXMKbm90IGRpcmVjdGx5IGludm9rZSBhbnkgZXhlY3V0
+YWJsZS4gQnV0IHdlIGFyZSBwcm92aWRpbmcgdGhlc2UgY2hhbmdlcyBhcyBhCnNlY3VyaXR5IHJl
+bGVhc2UgZm9yIGFueSB1c2VycyB0aGF0IHVzZSBsaWJnaXQyIGZvciByZXBvc2l0b3J5IGRpc2Nv
+dmVyeSBhbmQKdGhlbiBfYWxzb18gdXNlIGdpdCBvbiB0aGF0IHJlcG9zaXRvcnkuIEluIHRoaXMg
+cmVsZWFzZSwgd2Ugd2lsbCBub3cgdmFsaWRhdGUKdGhhdCB0aGUgdXNlciBvcGVuaW5nIHRoZSBy
+ZXBvc2l0b3J5IGlzIHRoZSBzYW1lIHVzZXIgdGhhdCBvd25zIHRoZSBvbi1kaXNrCnJlcG9zaXRv
+cnkuIFRoaXMgaXMgdG8gbWF0Y2ggZ2l0J3MgYmVoYXZpb3IuCgpJbiBhZGRpdGlvbiwgd2UgYXJl
+IHByb3ZpZGluZyBzZXZlcmFsIGNvcnJlY3RuZXNzIGZpeGVzIHdoZXJlIGludmFsaWQgaW5wdXQg
+Y2FuCmxlYWQgdG8gYSBjcmFzaC4gVGhlc2UgbWF5IHByZXZlbnQgcG9zc2libGUgZGVuaWFsIG9m
+IHNlcnZpY2UgYXR0YWNrcy4gQXQgdGhpcwp0aW1lIHRoZXJlIGFyZSBub3Qga25vd24gZXhwbG9p
+dHMgdG8gdGhlc2UgaXNzdWVzLgoKRnVsbCBsaXN0IG9mIGNoYW5nZXM6CkFsbCB1c2VycyBvZiB0
+aGUgdjEuNCByZWxlYXNlIGxpbmUgYXJlIHJlY29tbWVuZGVkIHRvIHVwZ3JhZGUuCioqRnVsbCBD
+aGFuZ2Vsb2cqKjogaHR0cHM6Ly9naXRodWIuY29tL2xpYmdpdDIvbGliZ2l0Mi9jb21wYXJlL3Yx
+LjQuMi4uLnYxLjQuMwoKdjEuNC4yCi0tLS0tLQoKVGhpcyBpcyBhIGJ1Z2ZpeCByZWxlYXNlIHdp
+dGggdGhlIGZvbGxvd2luZyBjaGFuZ2VzOgoKdjEuNC4xCi0tLS0tLQoKVGhpcyBpcyBhIGJ1Z2Zp
+eCByZWxlYXNlIHdpdGggdGhlIGZvbGxvd2luZyBjaGFuZ2VzOgoKdjEuMy4yCi0tLS0tLQoK8J+U
+kiBUaGlzIGlzIGEgc2VjdXJpdHkgcmVsZWFzZSB3aXRoIG11bHRpcGxlIGNoYW5nZXMuCkFsbCB1
+c2VycyBvZiB0aGUgdjEuMyByZWxlYXNlIGxpbmUgYXJlIHJlY29tbWVuZGVkIHRvIHVwZ3JhZGUu
+Cgp2MS4zLjEKLS0tLS0tCgrwn5SSIFRoaXMgaXMgYSBzZWN1cml0eSByZWxlYXNlIHRvIHByb3Zp
+ZGUgY29tcGF0aWJpbGl0eSB3aXRoIGdpdCdzIGNoYW5nZXMgdG8KYWRkcmVzcyBbQ1ZFIDIwMjIt
+MjQ3NjVdKGh0dHBzOi8vZ2l0aHViLmJsb2cvMjAyMi0wNC0xMi1naXQtc2VjdXJpdHktCnZ1bG5l
+cmFiaWxpdHktYW5ub3VuY2VkLykuCgoqKmxpYmdpdDIgaXMgbm90IGRpcmVjdGx5IGFmZmVjdGVk
+KiogYnkgdGhpcyB2dWxuZXJhYmlsaXR5LCBiZWNhdXNlIGxpYmdpdDIgZG9lcwpub3QgZGlyZWN0
+bHkgaW52b2tlIGFueSBleGVjdXRhYmxlLiBCdXQgd2UgYXJlIHByb3ZpZGluZyB0aGVzZSBjaGFu
+Z2VzIGFzIGEKc2VjdXJpdHkgcmVsZWFzZSBmb3IgYW55IHVzZXJzIHRoYXQgdXNlIGxpYmdpdDIg
+Zm9yIHJlcG9zaXRvcnkgZGlzY292ZXJ5IGFuZAp0aGVuIF9hbHNvXyB1c2UgZ2l0IG9uIHRoYXQg
+cmVwb3NpdG9yeS4gSW4gdGhpcyByZWxlYXNlLCB3ZSB3aWxsIG5vdyB2YWxpZGF0ZQp0aGF0IHRo
+ZSB1c2VyIG9wZW5pbmcgdGhlIHJlcG9zaXRvcnkgaXMgdGhlIHNhbWUgdXNlciB0aGF0IG93bnMg
+dGhlIG9uLWRpc2sKcmVwb3NpdG9yeS4gVGhpcyBpcyB0byBtYXRjaCBnaXQncyBiZWhhdmlvci4K
+CkluIGFkZGl0aW9uLCB3ZSBhcmUgcHJvdmlkaW5nIHNldmVyYWwgY29ycmVjdG5lc3MgZml4ZXMg
+d2hlcmUgaW52YWxpZCBpbnB1dCBjYW4KbGVhZCB0byBhIGNyYXNoLiBUaGVzZSBtYXkgcHJldmVu
+dCBwb3NzaWJsZSBkZW5pYWwgb2Ygc2VydmljZSBhdHRhY2tzLiBBdCB0aGlzCnRpbWUgdGhlcmUg
+YXJlIG5vdCBrbm93biBleHBsb2l0cyB0byB0aGVzZSBpc3N1ZXMuCgpGdWxsIGxpc3Qgb2YgY2hh
+bmdlczoKQWxsIHVzZXJzIG9mIHRoZSB2MS4zIHJlbGVhc2UgbGluZSBhcmUgcmVjb21tZW5kZWQg
+dG8gdXBncmFkZS4KCnYxLjEuMQotLS0tLS0KClRoaXMgaXMgYSBidWdmaXggcmVsZWFzZSB3aXRo
+IHRoZSBmb2xsb3dpbmcgY2hhbmdlczoKCnYxLjAuMQotLS0tLS0KClRoaXMgaXMgYSBidWdmaXgg
+cmVsZWFzZSB3aXRoIHRoZSBmb2xsb3dpbmcgY2hhbmdlczoKCi0gQ2FsY3VsYXRpbmcgaW5mb3Jt
+YXRpb24gYWJvdXQgcmVuYW1lZCBmaWxlcyBkdXJpbmcgbWVyZ2VzIGlzIG1vcmUKICBlZmZpY2ll
+bnQgYmVjYXVzZSBkaXNzaW1pbGFyaXR5IGFib3V0IGZpbGVzIGlzIG5vdyBiZWluZyBjYWNoZWQg
+YW5kCiAgbm8gbG9uZ2VyIG5lZWRzIHRvIGJlIHJlY29tcHV0ZWQuCgotIFRoZSBgZ2l0X3dvcmt0
+cmVlX3BydW5lX2luaXRfb3B0aW9uc2AgaGFzIGJlZW4gY29ycmVjdGx5IHJlc3RvcmVkIGZvcgog
+IGJhY2t3YXJkIGNvbXBhdGliaWxpdHkuICBJbiB2MS4wIGl0IHdhcyBpbmNvcnJlY3RseSBkZXBy
+ZWNhdGVkIHdpdGggYQogIHR5cG8uCgotIFRoZSBvcHRpb25hbCBudGxtY2xpZW50IGRlcGVuZGVu
+Y3kgbm93IHN1cHBvcnRzIE5ldEJTRC4KCi0gQSBidWcgd2hlcmUgYXR0ZW1wdGluZyB0byBzdGFz
+aCBvbiBhIGJhcmUgcmVwb3NpdG9yeSBtYXkgaGF2ZSBmYWlsZWQKICBoYXMgYmVlbiBmaXhlZC4K
+Ci0gQ29uZmlndXJhdGlvbiBmaWxlcyB0aGF0IGFyZSB1bnJlYWRhYmxlIGR1ZSB0byBwZXJtaXNz
+aW9ucyBhcmUgbm93CiAgc2lsZW50bHkgaWdub3JlZCwgYW5kIHRyZWF0ZWQgYXMgaWYgdGhleSBk
+byBub3QgZXhpc3QuICBUaGlzIG1hdGNoZXMKICBnaXQncyBiZWhhdmlvcjsgcHJldmlvdXNseSB0
+aGlzIGNhc2Ugd291bGQgaGF2ZSBiZWVuIGFuIGVycm9yLgoKLSB2NCBpbmRleCBmaWxlcyBhcmUg
+bm93IGNvcnJlY3RseSB3cml0dGVuOyBwcmV2aW91c2x5IHdlIHdvdWxkIHJlYWQKICB0aGVtIGNv
+cnJlY3RseSBidXQgd291bGQgbm90IHdyaXRlIHRoZSBwcmVmaXgtY29tcHJlc3Npb24gYWNjdXJh
+dGVseSwKICBjYXVzaW5nIGNvcnJ1cHRpb24uCgotIEEgYnVnIHdoZXJlIHRoZSBzbWFydCBIVFRQ
+IHRyYW5zcG9ydCBjb3VsZCBub3QgcmVhZCBsYXJnZSBkYXRhIHBhY2tldHMKICBoYXMgYmVlbiBm
+aXhlZC4gIFByZXZpb3VzbHksIGZldGNoaW5nIGZyb20gc2VydmVycyBsaWtlIEdlcnJpdCwgdGhh
+dAogIHNlbnQgbGFyZ2UgZGF0YSBwYWNrZXRzLCB3b3VsZCBlcnJvci4K
 
-Upstream removed tests/test_check_release.py, so drop its removal from
-do_install_ptest.
-
-Changelog: https://github.com/jquast/wcwidth/blob/0.9.7/docs/history.rst
-
-Tested with core-image-ptest-python3-wcwidth on qemux86-64.
-
-AI-Generated: Uses Claude Code (Claude Opus 5.5)
-Signed-off-by: Tim Orling <tim.orling@konsulko.com>
----
- .../{python3-wcwidth_0.9.6.bb => python3-wcwidth_0.9.7.bb}   | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
- rename meta/recipes-devtools/python/{python3-wcwidth_0.9.6.bb => python3-wcwidth_0.9.7.bb} (71%)
-
-diff --git a/meta/recipes-devtools/python/python3-wcwidth_0.9.6.bb b/meta/recipes-devtools/python/python3-wcwidth_0.9.7.bb
-similarity index 71%
-rename from meta/recipes-devtools/python/python3-wcwidth_0.9.6.bb
-rename to meta/recipes-devtools/python/python3-wcwidth_0.9.7.bb
-index a489b5923c..736331afe7 100644
---- a/meta/recipes-devtools/python/python3-wcwidth_0.9.6.bb
-+++ b/meta/recipes-devtools/python/python3-wcwidth_0.9.7.bb
-@@ -4,16 +4,13 @@ HOMEPAGE = "https://github.com/jquast/wcwidth"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=b15979c39a2543892fca8cd86b4b52cb"
- 
--SRC_URI[sha256sum] = "17ed780897b9dcc95eb71324425b2bc0500a6f4d4f2461db6ac4fd212daa3f3c"
-+SRC_URI[sha256sum] = "162be8bf3bde0e5400e0bac6de3ae27a2b817d9fe6c64f31586b1c6a3cf7d17a"
- 
- inherit pypi python_setuptools_build_meta ptest-python-pytest
- 
- do_install_ptest:append() {
-       cp ${S}/pyproject.toml ${S}/setup.py ${D}${PTEST_PATH}/
-       cp -r ${S}/libwcwidth ${D}${PTEST_PATH}/libwcwidth
--
--      # Remove pre-release tests, require authentication with github
--      rm ${D}${PTEST_PATH}/tests/test_check_release.py
- }
- 
- BBCLASSEXTEND = "native nativesdk"
--- 
-2.47.3
-
+--===============8347337976231635292==--
