@@ -1,40 +1,41 @@
-Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5350.1798782557870866448
+Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5351.1798782557874277438
  for <openembedded-core@lists.openembedded.org>;
- Thu, 31 Dec 2026 21:49:20 -0800
+ Thu, 31 Dec 2026 21:49:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=PkoLgZgY;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=WJkdAjTe;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a2cfcba796-c937f604-994a-4113-891e-6a8a3a5df933-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=E1ZoqBj1;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=eQGWlsRQ;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a2cfcb9aad-0b7973cd-5915-4567-8766-ac20f38d9690-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798782560;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=fdC9pbBktyu/VHAu69PhUcquAlS7PRJsq+EhP6Wryms=;
-	b=PkoLgZgY4DRauYuHm9HYoFZy0nTIZ6Xqth5DFEwh6TJ39UwrwtZAm0aw4xxm1keo
-	TgigF7Jhq68AM22SoNgYyz9Yg7BDsHZCLKPRQCJZUmWbKcnrS1QZF2guLMoVVsLYChp
-	yd9vNA9WC+qRakaeHkWl8YiAO0GyDbBoFKGlHGLY=
+	t=1798782557;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=PfdyxhMRi5bl6ARb3I/IdrzU1hWA4YAT4sYSLgWd4Kg=;
+	b=E1ZoqBj1uaJco/5S2FLbjr/k+aPzW0BeKO42dermXu6IZeVqNGY9Zusg3IoMO2oq
+	wYe2VvQF4aL1lkQ6xFVFKSU25tjFOtEgQuHlItbAYrjRwAlsfYqLLfNeHKGAEs3RVfl
+	SN/uuxbJc7u0XhQNPionL/JEjqFSetMUIg5r2QG0=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798782560;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=fdC9pbBktyu/VHAu69PhUcquAlS7PRJsq+EhP6Wryms=;
-	b=WJkdAjTeienKAlyINAql3EXeGGYa4dBC6MSYCXtaPi1opUC4/qAa2tQXNkd/B7kS
-	z4iAn2al1DRW/tVx4GnMDM3+LzTRBnFiSh6zQvg6civUTTn1ks5o2HmZhGCSLGPpPaf
-	O9Xf/iatg/A5FKVLSc2/kRKhXQfy31mf5XnlDCSE=
-Content-Type: multipart/mixed; boundary="===============5490587624658737188=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798782557;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=PfdyxhMRi5bl6ARb3I/IdrzU1hWA4YAT4sYSLgWd4Kg=;
+	b=eQGWlsRQv5EDIo/Vmq1fSh+OTmPnjflidBkHHzWhlZpQLJF1LddCbbzEJyZjFJWO
+	33Ua7GNZMukAgMB7oqPqjDWQbmVuVP5ZcbNoVoWeJZ0PxlaH8YgklCA/slu0+khrC1I
+	Fz7zupigetd0voxfLg/ka9Pf2plyQOWWSFWOI/Gw=
+Content-Type: multipart/mixed; boundary="===============9039053874680473874=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] xorgproto: upgrading to 2026.2 SUCCEEDED
-Message-ID: <010101a2cfcba796-c937f604-994a-4113-891e-6a8a3a5df933-000000@us-west-2.amazonses.com>
-Date: Fri, 1 Jan 2027 05:49:20 +0000
+To: Deepesh Varatharajan <Deepesh.Varatharajan@windriver.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] cargo-c: upgrading to 0.10.29+cargo-0.102.0 FAILED
+Message-ID: <010101a2cfcb9aad-0b7973cd-5915-4567-8766-ac20f38d9690-000000@us-west-2.amazonses.com>
+Date: Fri, 1 Jan 2027 05:49:16 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2027.01.01-54.240.27.192
+X-SES-Outgoing: 2027.01.01-54.240.27.31
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 05:49:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253899
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253897
 
---===============5490587624658737188==
+--===============9039053874680473874==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,110 +43,324 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *xorgproto* to *2026.2* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *cargo-c* to *0.10.29+cargo-0.102.0* has Failed (devtool error).
 
-Next steps:
-    - apply the patch: git am 0001-xorgproto-upgrade-2026.1-2026.2.patch
-    - check the changes to upstream patches and summarize them in the commit message,
-    - compile an image that contains the package
-    - perform some basic sanity tests
-    - amend the patch and sign it off: git commit -s --reset-author --amend
-    - send it to the appropriate mailing list
+Detailed error information:
 
-Alternatively, if you believe the recipe should not be upgraded at this time,
-you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
-automatic upgrades would no longer be attempted.
+The following devtool command failed:  upgrade cargo-c -V 0.10.29+cargo-0.102.0
+NOTE: Reconnecting to bitbake server...
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-ad9f61515e64f95cf80501ec9dd8105fa22271e1"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:ad9f61515e64f95cf80501ec9dd8105fa22271e1"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 10 Local 10 Mirrors 0 Missed 0 Current 20 (100% match, 100% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 0 seconds
+Loading cache...done.
+Loaded 0 entries from dependency cache.
+Parsing recipes...done.
+Parsing of 965 .bb files complete (0 cached, 965 parsed). 2019 targets, 42 skipped, 0 masked, 0 errors.
+NOTE: Resolving any missing task queue dependencies
+
+Build Configuration:
+BB_VERSION           = "2.21.0"
+BUILD_SYS            = "x86_64-linux"
+NATIVELSBSTRING      = "universal"
+TARGET_SYS           = "x86_64-poky-linux"
+MACHINE              = "qemux86-64"
+SDKMACHINE           = "x86_64"
+DISTRO               = "poky"
+DISTRO_VERSION       = "6.1.99+snapshot-ad9f61515e64f95cf80501ec9dd8105fa22271e1"
+TUNE_FEATURES        = "m64 x86-64-v3"
+meta                 = "tmp-auh-upgrades:ad9f61515e64f95cf80501ec9dd8105fa22271e1"
+meta-yocto-bsp       
+meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
+workspace            = "<unknown>:<unknown>"
+
+Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
+Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
+done.
+NOTE: Executing Tasks
+NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
+NOTE: Writing buildhistory
+NOTE: Writing buildhistory took: 0 seconds
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:   0% |                                   | ETA:  --:--:--
+Adding changed files:   0% |                                    | ETA:  0:00:28
+Adding changed files:   0% |                                    | ETA:  0:00:20
+Adding changed files:   1% |                                    | ETA:  0:00:17
+Adding changed files:   1% |                                    | ETA:  0:00:16
+Adding changed files:   2% |                                    | ETA:  0:00:15
+Adding changed files:   2% |                                    | ETA:  0:00:15
+Adding changed files:   2% |#                                   | ETA:  0:00:14
+Adding changed files:   3% |#                                   | ETA:  0:00:14
+Adding changed files:   3% |#                                   | ETA:  0:00:14
+Adding changed files:   4% |#                                   | ETA:  0:00:13
+Adding changed files:   4% |#                                   | ETA:  0:00:13
+Adding changed files:   5% |#                                   | ETA:  0:00:13
+Adding changed files:   5% |#                                   | ETA:  0:00:13
+Adding changed files:   5% |##                                  | ETA:  0:00:13
+Adding changed files:   6% |##                                  | ETA:  0:00:12
+Adding changed files:   6% |##                                  | ETA:  0:00:12
+Adding changed files:   7% |##                                  | ETA:  0:00:12
+Adding changed files:   7% |##                                  | ETA:  0:00:12
+Adding changed files:   8% |##                                  | ETA:  0:00:12
+Adding changed files:   8% |###                                 | ETA:  0:00:12
+Adding changed files:   8% |###                                 | ETA:  0:00:12
+Adding changed files:   9% |###                                 | ETA:  0:00:12
+Adding changed files:   9% |###                                 | ETA:  0:00:12
+Adding changed files:  10% |###                                 | ETA:  0:00:12
+Adding changed files:  10% |###                                 | ETA:  0:00:11
+Adding changed files:  11% |###                                 | ETA:  0:00:11
+Adding changed files:  11% |####                                | ETA:  0:00:11
+Adding changed files:  11% |####                                | ETA:  0:00:11
+Adding changed files:  12% |####                                | ETA:  0:00:11
+Adding changed files:  12% |####                                | ETA:  0:00:11
+Adding changed files:  13% |####                                | ETA:  0:00:11
+Adding changed files:  13% |####                                | ETA:  0:00:11
+Adding changed files:  13% |#####                               | ETA:  0:00:11
+Adding changed files:  14% |#####                               | ETA:  0:00:11
+Adding changed files:  14% |#####                               | ETA:  0:00:11
+Adding changed files:  15% |#####                               | ETA:  0:00:11
+Adding changed files:  15% |#####                               | ETA:  0:00:11
+Adding changed files:  16% |#####                               | ETA:  0:00:10
+Adding changed files:  16% |#####                               | ETA:  0:00:10
+Adding changed files:  16% |######                              | ETA:  0:00:10
+Adding changed files:  17% |######                              | ETA:  0:00:10
+Adding changed files:  17% |######                              | ETA:  0:00:10
+Adding changed files:  18% |######                              | ETA:  0:00:10
+Adding changed files:  18% |######                              | ETA:  0:00:10
+Adding changed files:  19% |######                              | ETA:  0:00:10
+Adding changed files:  19% |#######                             | ETA:  0:00:10
+Adding changed files:  19% |#######                             | ETA:  0:00:10
+Adding changed files:  20% |#######                             | ETA:  0:00:10
+Adding changed files:  20% |#######                             | ETA:  0:00:10
+Adding changed files:  21% |#######                             | ETA:  0:00:10
+Adding changed files:  21% |#######                             | ETA:  0:00:10
+Adding changed files:  22% |#######                             | ETA:  0:00:09
+Adding changed files:  22% |########                            | ETA:  0:00:09
+Adding changed files:  22% |########                            | ETA:  0:00:09
+Adding changed files:  23% |########                            | ETA:  0:00:09
+Adding changed files:  23% |########                            | ETA:  0:00:09
+Adding changed files:  24% |########                            | ETA:  0:00:09
+Adding changed files:  24% |########                            | ETA:  0:00:09
+Adding changed files:  24% |########                            | ETA:  0:00:09
+Adding changed files:  25% |#########                           | ETA:  0:00:09
+Adding changed files:  25% |#########                           | ETA:  0:00:09
+Adding changed files:  26% |#########                           | ETA:  0:00:09
+Adding changed files:  26% |#########                           | ETA:  0:00:09
+Adding changed files:  27% |#########                           | ETA:  0:00:09
+Adding changed files:  27% |#########                           | ETA:  0:00:09
+Adding changed files:  27% |##########                          | ETA:  0:00:09
+Adding changed files:  28% |##########                          | ETA:  0:00:09
+Adding changed files:  28% |##########                          | ETA:  0:00:08
+Adding changed files:  29% |##########                          | ETA:  0:00:08
+Adding changed files:  29% |##########                          | ETA:  0:00:08
+Adding changed files:  30% |##########                          | ETA:  0:00:08
+Adding changed files:  30% |##########                          | ETA:  0:00:08
+Adding changed files:  30% |###########                         | ETA:  0:00:08
+Adding changed files:  31% |###########                         | ETA:  0:00:08
+Adding changed files:  31% |###########                         | ETA:  0:00:08
+Adding changed files:  32% |###########                         | ETA:  0:00:08
+Adding changed files:  32% |###########                         | ETA:  0:00:08
+Adding changed files:  33% |###########                         | ETA:  0:00:08
+Adding changed files:  33% |############                        | ETA:  0:00:08
+Adding changed files:  33% |############                        | ETA:  0:00:08
+Adding changed files:  34% |############                        | ETA:  0:00:08
+Adding changed files:  34% |############                        | ETA:  0:00:08
+Adding changed files:  35% |############                        | ETA:  0:00:08
+Adding changed files:  35% |############                        | ETA:  0:00:07
+Adding changed files:  35% |############                        | ETA:  0:00:07
+Adding changed files:  36% |#############                       | ETA:  0:00:07
+Adding changed files:  36% |#############                       | ETA:  0:00:07
+Adding changed files:  37% |#############                       | ETA:  0:00:07
+Adding changed files:  37% |#############                       | ETA:  0:00:07
+Adding changed files:  38% |#############                       | ETA:  0:00:07
+Adding changed files:  38% |#############                       | ETA:  0:00:07
+Adding changed files:  38% |##############                      | ETA:  0:00:07
+Adding changed files:  39% |##############                      | ETA:  0:00:07
+Adding changed files:  39% |##############                      | ETA:  0:00:07
+Adding changed files:  40% |##############                      | ETA:  0:00:07
+Adding changed files:  40% |##############                      | ETA:  0:00:07
+Adding changed files:  41% |##############                      | ETA:  0:00:07
+Adding changed files:  41% |##############                      | ETA:  0:00:07
+Adding changed files:  41% |###############                     | ETA:  0:00:07
+Adding changed files:  42% |###############                     | ETA:  0:00:07
+Adding changed files:  42% |###############                     | ETA:  0:00:06
+Adding changed files:  43% |###############                     | ETA:  0:00:06
+Adding changed files:  43% |###############                     | ETA:  0:00:06
+Adding changed files:  44% |###############                     | ETA:  0:00:06
+Adding changed files:  44% |################                    | ETA:  0:00:06
+Adding changed files:  44% |################                    | ETA:  0:00:06
+Adding changed files:  45% |################                    | ETA:  0:00:06
+Adding changed files:  45% |################                    | ETA:  0:00:06
+Adding changed files:  46% |################                    | ETA:  0:00:06
+Adding changed files:  46% |################                    | ETA:  0:00:06
+Adding changed files:  47% |################                    | ETA:  0:00:06
+Adding changed files:  47% |#################                   | ETA:  0:00:06
+Adding changed files:  47% |#################                   | ETA:  0:00:06
+Adding changed files:  48% |#################                   | ETA:  0:00:06
+Adding changed files:  48% |#################                   | ETA:  0:00:06
+Adding changed files:  49% |#################                   | ETA:  0:00:06
+Adding changed files:  49% |#################                   | ETA:  0:00:06
+Adding changed files:  49% |#################                   | ETA:  0:00:05
+Adding changed files:  50% |##################                  | ETA:  0:00:05
+Adding changed files:  50% |##################                  | ETA:  0:00:05
+Adding changed files:  51% |##################                  | ETA:  0:00:05
+Adding changed files:  51% |##################                  | ETA:  0:00:05
+Adding changed files:  52% |##################                  | ETA:  0:00:05
+Adding changed files:  52% |##################                  | ETA:  0:00:05
+Adding changed files:  52% |###################                 | ETA:  0:00:05
+Adding changed files:  53% |###################                 | ETA:  0:00:05
+Adding changed files:  53% |###################                 | ETA:  0:00:05
+Adding changed files:  54% |###################                 | ETA:  0:00:05
+Adding changed files:  54% |###################                 | ETA:  0:00:05
+Adding changed files:  55% |###################                 | ETA:  0:00:05
+Adding changed files:  55% |###################                 | ETA:  0:00:05
+Adding changed files:  55% |####################                | ETA:  0:00:05
+Adding changed files:  56% |####################                | ETA:  0:00:05
+Adding changed files:  56% |####################                | ETA:  0:00:05
+Adding changed files:  57% |####################                | ETA:  0:00:05
+Adding changed files:  57% |####################                | ETA:  0:00:05
+Adding changed files:  58% |####################                | ETA:  0:00:04
+Adding changed files:  58% |#####################               | ETA:  0:00:04
+Adding changed files:  58% |#####################               | ETA:  0:00:04
+Adding changed files:  59% |#####################               | ETA:  0:00:04
+Adding changed files:  59% |#####################               | ETA:  0:00:04
+Adding changed files:  60% |#####################               | ETA:  0:00:04
+Adding changed files:  60% |#####################               | ETA:  0:00:04
+Adding changed files:  60% |#####################               | ETA:  0:00:04
+Adding changed files:  61% |######################              | ETA:  0:00:04
+Adding changed files:  61% |######################              | ETA:  0:00:04
+Adding changed files:  62% |######################              | ETA:  0:00:04
+Adding changed files:  62% |######################              | ETA:  0:00:04
+Adding changed files:  63% |######################              | ETA:  0:00:04
+Adding changed files:  63% |######################              | ETA:  0:00:04
+Adding changed files:  63% |#######################             | ETA:  0:00:04
+Adding changed files:  64% |#######################             | ETA:  0:00:04
+Adding changed files:  64% |#######################             | ETA:  0:00:04
+Adding changed files:  65% |#######################             | ETA:  0:00:04
+Adding changed files:  65% |#######################             | ETA:  0:00:03
+Adding changed files:  66% |#######################             | ETA:  0:00:03
+Adding changed files:  66% |#######################             | ETA:  0:00:03
+Adding changed files:  66% |########################            | ETA:  0:00:03
+Adding changed files:  67% |########################            | ETA:  0:00:03
+Adding changed files:  67% |########################            | ETA:  0:00:03
+Adding changed files:  68% |########################            | ETA:  0:00:03
+Adding changed files:  68% |########################            | ETA:  0:00:03
+Adding changed files:  69% |########################            | ETA:  0:00:03
+Adding changed files:  69% |#########################           | ETA:  0:00:03
+Adding changed files:  69% |#########################           | ETA:  0:00:03
+Adding changed files:  70% |#########################           | ETA:  0:00:03
+Adding changed files:  70% |#########################           | ETA:  0:00:03
+Adding changed files:  71% |#########################           | ETA:  0:00:03
+Adding changed files:  71% |#########################           | ETA:  0:00:03
+Adding changed files:  71% |#########################           | ETA:  0:00:03
+Adding changed files:  72% |##########################          | ETA:  0:00:03
+Adding changed files:  72% |##########################          | ETA:  0:00:03
+Adding changed files:  73% |##########################          | ETA:  0:00:03
+Adding changed files:  73% |##########################          | ETA:  0:00:02
+Adding changed files:  74% |##########################          | ETA:  0:00:02
+Adding changed files:  74% |##########################          | ETA:  0:00:02
+Adding changed files:  74% |##########################          | ETA:  0:00:02
+Adding changed files:  75% |###########################         | ETA:  0:00:02
+Adding changed files:  75% |###########################         | ETA:  0:00:02
+Adding changed files:  76% |###########################         | ETA:  0:00:02
+Adding changed files:  76% |###########################         | ETA:  0:00:02
+Adding changed files:  77% |###########################         | ETA:  0:00:02
+Adding changed files:  77% |###########################         | ETA:  0:00:02
+Adding changed files:  77% |############################        | ETA:  0:00:02
+Adding changed files:  78% |############################        | ETA:  0:00:02
+Adding changed files:  78% |############################        | ETA:  0:00:02
+Adding changed files:  79% |############################        | ETA:  0:00:02
+Adding changed files:  79% |############################        | ETA:  0:00:02
+Adding changed files:  80% |############################        | ETA:  0:00:02
+Adding changed files:  80% |############################        | ETA:  0:00:02
+Adding changed files:  80% |#############################       | ETA:  0:00:02
+Adding changed files:  81% |#############################       | ETA:  0:00:02
+Adding changed files:  81% |#############################       | ETA:  0:00:02
+Adding changed files:  82% |#############################       | ETA:  0:00:01
+Adding changed files:  82% |#############################       | ETA:  0:00:01
+Adding changed files:  83% |#############################       | ETA:  0:00:01
+Adding changed files:  83% |##############################      | ETA:  0:00:01
+Adding changed files:  83% |##############################      | ETA:  0:00:01
+Adding changed files:  84% |##############################      | ETA:  0:00:01
+Adding changed files:  84% |##############################      | ETA:  0:00:01
+Adding changed files:  85% |##############################      | ETA:  0:00:01
+Adding changed files:  85% |##############################      | ETA:  0:00:01
+Adding changed files:  85% |##############################      | ETA:  0:00:01
+Adding changed files:  86% |###############################     | ETA:  0:00:01
+Adding changed files:  86% |###############################     | ETA:  0:00:01
+Adding changed files:  87% |###############################     | ETA:  0:00:01
+Adding changed files:  87% |###############################     | ETA:  0:00:01
+Adding changed files:  88% |###############################     | ETA:  0:00:01
+Adding changed files:  88% |###############################     | ETA:  0:00:01
+Adding changed files:  88% |################################    | ETA:  0:00:01
+Adding changed files:  89% |################################    | ETA:  0:00:01
+Adding changed files:  89% |################################    | ETA:  0:00:01
+Adding changed files:  90% |################################    | ETA:  0:00:01
+Adding changed files:  90% |################################    | ETA:  0:00:01
+Adding changed files:  91% |################################    | ETA:  0:00:00
+Adding changed files:  91% |################################    | ETA:  0:00:00
+Adding changed files:  91% |#################################   | ETA:  0:00:00
+Adding changed files:  92% |#################################   | ETA:  0:00:00
+Adding changed files:  92% |#################################   | ETA:  0:00:00
+Adding changed files:  93% |#################################   | ETA:  0:00:00
+Adding changed files:  93% |#################################   | ETA:  0:00:00
+Adding changed files:  94% |#################################   | ETA:  0:00:00
+Adding changed files:  94% |#################################   | ETA:  0:00:00
+Adding changed files:  94% |##################################  | ETA:  0:00:00
+Adding changed files:  95% |##################################  | ETA:  0:00:00
+Adding changed files:  95% |##################################  | ETA:  0:00:00
+Adding changed files:  96% |##################################  | ETA:  0:00:00
+Adding changed files:  96% |##################################  | ETA:  0:00:00
+Adding changed files:  96% |##################################  | ETA:  0:00:00
+Adding changed files:  97% |################################### | ETA:  0:00:00
+Adding changed files:  97% |################################### | ETA:  0:00:00
+Adding changed files:  98% |################################### | ETA:  0:00:00
+Adding changed files:  98% |################################### | ETA:  0:00:00
+Adding changed files:  99% |################################### | ETA:  0:00:00
+Adding changed files:  99% |################################### | ETA:  0:00:00
+Adding changed files:  99% |################################### | ETA:  0:00:00
+Adding changed files: 100% |####################################| Time: 0:00:10
+
+INFO: Extracting current version source...
+INFO: Extracting upgraded version source...
+INFO: Fetching crate://crates.io/cargo-c/0.10.29+cargo-0.102.0;name=cargo-c...
+INFO: Rebasing devtool onto 10710ec157944cae0deeba09ff1256bbf3189e66
+WARNING: Command 'git rebase 10710ec157944cae0deeba09ff1256bbf3189e66' failed:
+CONFLICT (modify/delete): bitbake/parking_lot_core-0.9.12/src/thread_parker/linux.rs deleted in HEAD and modified in e745aca3 (Use libc::SYS_futex_time64 on riscv32/musl).  Version e745aca3 (Use libc::SYS_futex_time64 on riscv32/musl) of bitbake/parking_lot_core-0.9.12/src/thread_parker/linux.rs left in tree.
+
+ERROR: Execution of 'git checkout devtool' failed with exit code 1:
+error: you need to resolve your current index first
+bitbake/parking_lot_core-0.9.12/src/thread_parker/linux.rs: needs merge
+
+
 
 Please review the attached files for further information and build/update failures.
 Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
 
 Regards,
 The Upgrade Helper
-
--- >8 --
-From 987b3d2dacc96344bf797cf7f5b4407852262498 Mon Sep 17 00:00:00 2001
-From: Upgrade Helper <auh@yoctoproject.org>
-Date: Fri, 1 Jan 2027 05:45:22 +0000
-Subject: [PATCH] xorgproto: upgrade 2026.1 -> 2026.2
-
----
- .../xorg-proto/{xorgproto_2026.1.bb => xorgproto_2026.2.bb}     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-graphics/xorg-proto/{xorgproto_2026.1.bb => xorgproto_2026.2.bb} (90%)
-
-diff --git a/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb b/meta/recipes-graphics/xorg-proto/xorgproto_2026.2.bb
-similarity index 90%
-rename from meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb
-rename to meta/recipes-graphics/xorg-proto/xorgproto_2026.2.bb
-index 37327b2d06..6ea2ad9360 100644
---- a/meta/recipes-graphics/xorg-proto/xorgproto_2026.1.bb
-+++ b/meta/recipes-graphics/xorg-proto/xorgproto_2026.2.bb
-@@ -9,7 +9,7 @@ LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://COPYING-x11proto;md5=0b9fe3db4015bcbe920e7c67a39ee3f1"
- 
- SRC_URI = "${XORG_MIRROR}/individual/proto/${BP}.tar.xz"
--SRC_URI[sha256sum] = "f9bfe4a9ed8c8ab9d2a3b0d49797f046052dadd06b7a8b45dbffaffb137e8290"
-+SRC_URI[sha256sum] = "3cb81ae5d703fd34089bc08f4999aae34c14822239552e2b97576e58ea0dad46"
- 
- inherit meson
- 
--- 
-2.47.1
-
-
---===============5490587624658737188==
-Content-Type: application/octet-stream
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="0001-xorgproto-upgrade-2026.1-2026.2.patch"
-
-RnJvbSA5ODdiM2QyZGFjYzk2MzQ0YmY3OTdjZjdmNWI0NDA3ODUyMjYyNDk4IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMSBKYW4gMjAyNyAwNTo0NToyMiArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHhv
-cmdwcm90bzogdXBncmFkZSAyMDI2LjEgLT4gMjAyNi4yCgotLS0KIC4uLi94b3JnLXByb3RvL3t4
-b3JncHJvdG9fMjAyNi4xLmJiID0+IHhvcmdwcm90b18yMDI2LjIuYmJ9ICAgICB8IDIgKy0KIDEg
-ZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKSwgMSBkZWxldGlvbigtKQogcmVuYW1lIG1ldGEv
-cmVjaXBlcy1ncmFwaGljcy94b3JnLXByb3RvL3t4b3JncHJvdG9fMjAyNi4xLmJiID0+IHhvcmdw
-cm90b18yMDI2LjIuYmJ9ICg5MCUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWdyYXBoaWNz
-L3hvcmctcHJvdG8veG9yZ3Byb3RvXzIwMjYuMS5iYiBiL21ldGEvcmVjaXBlcy1ncmFwaGljcy94
-b3JnLXByb3RvL3hvcmdwcm90b18yMDI2LjIuYmIKc2ltaWxhcml0eSBpbmRleCA5MCUKcmVuYW1l
-IGZyb20gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3hvcmctcHJvdG8veG9yZ3Byb3RvXzIwMjYuMS5i
-YgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWdyYXBoaWNzL3hvcmctcHJvdG8veG9yZ3Byb3RvXzIw
-MjYuMi5iYgppbmRleCAzNzMyN2IyZDA2Li42ZWEyYWQ5MzYwIDEwMDY0NAotLS0gYS9tZXRhL3Jl
-Y2lwZXMtZ3JhcGhpY3MveG9yZy1wcm90by94b3JncHJvdG9fMjAyNi4xLmJiCisrKyBiL21ldGEv
-cmVjaXBlcy1ncmFwaGljcy94b3JnLXByb3RvL3hvcmdwcm90b18yMDI2LjIuYmIKQEAgLTksNyAr
-OSw3IEBAIExJQ0VOU0UgPSAiTUlUIgogTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vQ09QWUlO
-Ry14MTFwcm90bzttZDU9MGI5ZmUzZGI0MDE1YmNiZTkyMGU3YzY3YTM5ZWUzZjEiCiAKIFNSQ19V
-UkkgPSAiJHtYT1JHX01JUlJPUn0vaW5kaXZpZHVhbC9wcm90by8ke0JQfS50YXIueHoiCi1TUkNf
-VVJJW3NoYTI1NnN1bV0gPSAiZjliZmU0YTllZDhjOGFiOWQyYTNiMGQ0OTc5N2YwNDYwNTJkYWRk
-MDZiN2E4YjQ1ZGJmZmFmZmIxMzdlODI5MCIKK1NSQ19VUklbc2hhMjU2c3VtXSA9ICIzY2I4MWFl
-NWQ3MDNmZDM0MDg5YmMwOGY0OTk5YWFlMzRjMTQ4MjIyMzk1NTJlMmI5NzU3NmU1OGVhMGRhZDQ2
-IgogCiBpbmhlcml0IG1lc29uCiAKLS0gCjIuNDcuMQoK
-
---===============5490587624658737188==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
-
-packages/x86-64-v3-poky-linux/xorgproto: PV changed from "2026.1" to "2026.2"
-packages/x86-64-v3-poky-linux/xorgproto: PKGV changed from 2026.1 [default] to 2026.2 [default]
-packages/x86-64-v3-poky-linux/xorgproto: SRC_URI changed from "https://www.x.org/releases//individual/proto/xorgproto-2026.1.tar.xz" to "https://www.x.org/releases//individual/proto/xorgproto-2026.2.tar.xz"
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-dbg: PV changed from "2026.1" to "2026.2"
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-dbg: PKGV changed from 2026.1 [default] to 2026.2 [default]
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-dev: PV changed from "2026.1" to "2026.2"
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-dev: PKGV changed from 2026.1 [default] to 2026.2 [default]
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-dev: PKGSIZE changed from 1184601 to 1194269 (+1%)
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-doc: PV changed from "2026.1" to "2026.2"
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-doc: PKGV changed from 2026.1 [default] to 2026.2 [default]
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-locale: PV changed from "2026.1" to "2026.2"
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-locale: PKGV changed from 2026.1 [default] to 2026.2 [default]
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-src: PV changed from "2026.1" to "2026.2"
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-src: PKGV changed from 2026.1 [default] to 2026.2 [default]
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-staticdev: PV changed from "2026.1" to "2026.2"
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto-staticdev: PKGV changed from 2026.1 [default] to 2026.2 [default]
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto: PV changed from "2026.1" to "2026.2"
-packages/x86-64-v3-poky-linux/xorgproto/xorgproto: PKGV changed from 2026.1 [default] to 2026.2 [default]
-
---===============5490587624658737188==--
+--===============9039053874680473874==--
