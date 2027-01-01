@@ -1,366 +1,334 @@
-Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5351.1798782557874277438
+Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5352.1798782560750138573
  for <openembedded-core@lists.openembedded.org>;
- Thu, 31 Dec 2026 21:49:18 -0800
+ Thu, 31 Dec 2026 21:49:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=E1ZoqBj1;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=eQGWlsRQ;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a2cfcb9aad-0b7973cd-5915-4567-8766-ac20f38d9690-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=MPA0cmuW;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=x9KP/uCy;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a2cfcba6ba-861f6448-ad16-4b91-aaeb-4f2a3a1a7ae3-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798782557;
+	t=1798782560;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=PfdyxhMRi5bl6ARb3I/IdrzU1hWA4YAT4sYSLgWd4Kg=;
-	b=E1ZoqBj1uaJco/5S2FLbjr/k+aPzW0BeKO42dermXu6IZeVqNGY9Zusg3IoMO2oq
-	wYe2VvQF4aL1lkQ6xFVFKSU25tjFOtEgQuHlItbAYrjRwAlsfYqLLfNeHKGAEs3RVfl
-	SN/uuxbJc7u0XhQNPionL/JEjqFSetMUIg5r2QG0=
+	bh=BKezUw2mEpjkQ8qv1AuPOdq+gIyDDPC/rQnbvO8TpHE=;
+	b=MPA0cmuWfHwzvJ/U9PjYTMC5guKNJVl7ZqEVQGZRO/jlSx7LCUwrSZzKa3zCdj6U
+	6w4Ar7IV/oOKkVvAjLaTXi6/cqhxs6UADUKSowqm4KP+zigpUunGXUsa6F7oByYK76v
+	MnuqYdgqdEd9BsWpFwQYNcuou0QZ4DoogLDxQS6c=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798782557;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798782560;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=PfdyxhMRi5bl6ARb3I/IdrzU1hWA4YAT4sYSLgWd4Kg=;
-	b=eQGWlsRQv5EDIo/Vmq1fSh+OTmPnjflidBkHHzWhlZpQLJF1LddCbbzEJyZjFJWO
-	33Ua7GNZMukAgMB7oqPqjDWQbmVuVP5ZcbNoVoWeJZ0PxlaH8YgklCA/slu0+khrC1I
-	Fz7zupigetd0voxfLg/ka9Pf2plyQOWWSFWOI/Gw=
-Content-Type: multipart/mixed; boundary="===============9039053874680473874=="
+	bh=BKezUw2mEpjkQ8qv1AuPOdq+gIyDDPC/rQnbvO8TpHE=;
+	b=x9KP/uCyKsPGr6M8tpleFKigIhgEnpljYmvIpq31QBjvVza/1mL2XHDkwgBRzrII
+	7waavIFh1oIAa3gRKQ8Ai+4MSDPKgWZNeZcjMnXpqi2otXbX+ZlatXTTJ/gSc6+0HZg
+	9/EK6oieTioFsrjFu5/LYYW12kUhwZdbiZryz93o=
+Content-Type: multipart/mixed; boundary="===============8354420291577272640=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Deepesh Varatharajan <Deepesh.Varatharajan@windriver.com>
+To: Tim Orling <tim.orling@konsulko.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] cargo-c: upgrading to 0.10.29+cargo-0.102.0 FAILED
-Message-ID: <010101a2cfcb9aad-0b7973cd-5915-4567-8766-ac20f38d9690-000000@us-west-2.amazonses.com>
-Date: Fri, 1 Jan 2027 05:49:16 +0000
+Subject: [AUH] python3-attrs: upgrading to 26.2.0 SUCCEEDED
+Message-ID: <010101a2cfcba6ba-861f6448-ad16-4b91-aaeb-4f2a3a1a7ae3-000000@us-west-2.amazonses.com>
+Date: Fri, 1 Jan 2027 05:49:19 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2027.01.01-54.240.27.31
+X-SES-Outgoing: 2027.01.01-54.240.27.45
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 05:49:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253897
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253900
 
---===============9039053874680473874==
+--===============8354420291577272640==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
+ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
+KHMpICpweXRob24zLWF0dHJzKiB0byAqMjYuMi4wKiBoYXMgU3VjY2VlZGVkLgoKTmV4dCBzdGVw
+czoKICAgIC0gYXBwbHkgdGhlIHBhdGNoOiBnaXQgYW0gMDAwMS1weXRob24zLWF0dHJzLXVwZ3Jh
+ZGUtMjYuMS4wLTI2LjIuMC5wYXRjaAogICAgLSBjaGVjayB0aGUgY2hhbmdlcyB0byB1cHN0cmVh
+bSBwYXRjaGVzIGFuZCBzdW1tYXJpemUgdGhlbSBpbiB0aGUgY29tbWl0IG1lc3NhZ2UsCiAgICAt
+IGNvbXBpbGUgYW4gaW1hZ2UgdGhhdCBjb250YWlucyB0aGUgcGFja2FnZQogICAgLSBwZXJmb3Jt
+IHNvbWUgYmFzaWMgc2FuaXR5IHRlc3RzCiAgICAtIGFtZW5kIHRoZSBwYXRjaCBhbmQgc2lnbiBp
+dCBvZmY6IGdpdCBjb21taXQgLXMgLS1yZXNldC1hdXRob3IgLS1hbWVuZAogICAgLSBzZW5kIGl0
+IHRvIHRoZSBhcHByb3ByaWF0ZSBtYWlsaW5nIGxpc3QKCkFsdGVybmF0aXZlbHksIGlmIHlvdSBi
+ZWxpZXZlIHRoZSByZWNpcGUgc2hvdWxkIG5vdCBiZSB1cGdyYWRlZCBhdCB0aGlzIHRpbWUsCnlv
+dSBjYW4gZmlsbCBSRUNJUEVfTk9fVVBEQVRFX1JFQVNPTiBpbiByZXNwZWN0aXZlIHJlY2lwZSBm
+aWxlIHNvIHRoYXQKYXV0b21hdGljIHVwZ3JhZGVzIHdvdWxkIG5vIGxvbmdlciBiZSBhdHRlbXB0
+ZWQuCgpQbGVhc2UgcmV2aWV3IHRoZSBhdHRhY2hlZCBmaWxlcyBmb3IgZnVydGhlciBpbmZvcm1h
+dGlvbiBhbmQgYnVpbGQvdXBkYXRlIGZhaWx1cmVzLgpBbnkgcHJvYmxlbSBwbGVhc2UgZmlsZSBh
+IGJ1ZyBhdCBodHRwczovL2J1Z3ppbGxhLnlvY3RvcHJvamVjdC5vcmcvZW50ZXJfYnVnLmNnaT9w
+cm9kdWN0PUF1dG9tYXRlZCUyMFVwZGF0ZSUyMEhhbmRsZXIKClJlZ2FyZHMsClRoZSBVcGdyYWRl
+IEhlbHBlcgoKLS0gPjggLS0KRnJvbSA5NDFkNTMxYzEzNzk5ZjljODA4ODU2ODM4ZDY2NDBiODlj
+MmI1Y2Y2IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVo
+QHlvY3RvcHJvamVjdC5vcmc+CkRhdGU6IEZyaSwgMSBKYW4gMjAyNyAwNToyODo0MCArMDAwMApT
+dWJqZWN0OiBbUEFUQ0hdIHB5dGhvbjMtYXR0cnM6IHVwZ3JhZGUgMjYuMS4wIC0+IDI2LjIuMApN
+SU1FLVZlcnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgK
+Q29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdAoKPCEtLQpEbyAqTk9UKiBhZGQgY2hhbmdl
+bG9nIGVudHJpZXMgaGVyZSEKClRoaXMgY2hhbmdlbG9nIGlzIG1hbmFnZWQgYnkgdG93bmNyaWVy
+IGFuZCBpcyBjb21waWxlZCBhdCByZWxlYXNlIHRpbWUuCgpTZWUgaHR0cHM6Ly9naXRodWIuY29t
+L3B5dGhvbi0KYXR0cnMvYXR0cnMvYmxvYi9tYWluLy5naXRodWIvQ09OVFJJQlVUSU5HLm1kI2No
+YW5nZWxvZyBmb3IgZGV0YWlscy4KLS0+CgojIyBbMjYuMi4wXShodHRwczovL2dpdGh1Yi5jb20v
+cHl0aG9uLWF0dHJzL2F0dHJzL3RyZWUvMjYuMi4wKSAtIDIwMjYtMTItMzEKIyMjIENoYW5nZXMK
+Ci0gQ29udmVydGVycyBjYW4gbm93IGJlIHByb3ZpZGVkIGFzIGEgZGVjb3JhdG9yIHRvIHRoZSBm
+aWVsZC4KICBbIzE1NDFdKCApCi0gVGhlIGltcG9ydCB0aW1lIGZvciBgaW1wb3J0IGF0dHJgIGFu
+ZCBgaW1wb3J0IGF0dHJzYCBoYXMgYmVlbiBfc2lnbmlmaWNhbnRseV8KICBpbXByb3ZlZCBieSBt
+YWtpbmcgZXhwZW5zaXZlIGltcG9ydHMgbGF6eS4KICBbIzE1NDddKCApCi0gQWRkZWQgc3VwcG9y
+dCBmb3IgUHl0aG9uIDMuMTUuCiAgWyMxNTY0XSggKQotIEFkZGVkIG5ldyB2YWxpZGF0b3IgYGF0
+dHJzLnZhbGlkYXRvcnMubmUoKWAgKG5vdCBlcXVhbCkuCiAgWyMxNTcxXSggKQotIGBhdHRycy5m
+aWVsZChvbl9zZXRhdHRyPeKApilgIGhvb2tzIGNhbiBub3cgYmUgZ2VuZXJhdG9yIGZ1bmN0aW9u
+cyB0byBydW4gY29kZQogIGJlZm9yZSBhbmQgYWZ0ZXIgYW4gYXR0cmlidXRlIGlzIHNldCBhbmQg
+d2hvc2UgeWllbGQgdmFsdWUgaXMgdXNlZCBhcyB0aGUKICB2YWx1ZSB0byBzZXQgdGhlIGF0dHJp
+YnV0ZSB0by4KICBbIzE1OTJdKCApCi0gVW5pbXBvcnRlZCBgdHlwaW5nLkNsYXNzVmFyYCBhbm5v
+dGF0aW9ucyBjcmVhdGVkIGFzIGZvcndhcmQgcmVmZXJlbmNlcyBhcmUgbm93CiAgZGV0ZWN0ZWQg
+YXMgY2xhc3MgdmFyaWFibGVzLgogIFsjMTU5M10oICkKLSBSZW1vdmVkIHN1cHBvcnQgZm9yIFB5
+dGhvbiAzLjkuCiAgWyMxNjAzXSggKQotIFRoZSBkdW5kZXIgbWV0aG9kcyBvZiBgYXR0cnMuZXZv
+bHZlKClgIGFyZW4ndCBtYW5nbGVkIGFueW1vcmUuCiAgWyMxNjA2XSggKQotIEltcHJvdmVkIGBh
+dHRycy5hc3R1cGxlKClgIHBlcmZvcm1hbmNlIGZvciBhdG9taWMgdmFsdWVzIG5lc3RlZCBpbiBz
+ZXF1ZW5jZXMKICBieSBhdm9pZGluZyB1bm5lY2Vzc2FyeSBhdHRycy1jbGFzcyBkZXRlY3Rpb24u
+CiAgWyMxNjM2XSggKQotIEltcHJvdmUgYGF0dHJzLmFzdHVwbGUoKWAgcGVyZm9ybWFuY2UgZm9y
+IGRpY3Rpb25hcnkga2V5cyBhbmQgdmFsdWVzIG9mIGV4YWN0CiAgYXRvbWljIHR5cGVzIGJ5IGF2
+b2lkaW5nIHJlZHVuZGFudCBfYXR0cnNfLWNsYXNzIGRldGVjdGlvbi4KICBbIzE2NDZdKCApCi0g
+V2hpbGUgc3Ryb25nbHkgaW5hZHZpc2FibGUsIGBmcm9tIGF0dHIocykgaW1wb3J0ICpgIGRvZXMg
+bm90IGNyYXNoIGFueW1vcmUuCiAgWyMxNjcxXSggKQotIFR5cGUtY2hlY2tlcnMgY2FuIG5vdyBy
+ZWNvZ25pemUgYGF0dHJzLkNvbnZlcnRlcmAgaW5zdGFuY2VzIGFzIGJlaW5nIGNhbGxhYmxlLgog
+IFsjMTY3NV0oICkKLSBgYXR0cnMuYXNkaWN0KClgIG5vdyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVm
+LnByb3h5KClgIG9iamVjdHMgKGxpa2UgYGFzdHVwbGUoKWAKICBkb2VzKS4KICBbIzE2NzhdKCAp
+Ci0gSW52YWxpZCBmaWVsZCBuYW1lcyBhbmQgaW5pdGlhbGl6ZXIgcGFyYW1ldGVyIG5hbWVzIG5v
+dyByYWlzZQogIGBhdHRycy5leGNlcHRpb25zLklsbGVnYWxGaWVsZE5hbWVFcnJvcmAgaW5zdGVh
+ZCBvZiBhIGBTeW50YXhFcnJvcmAgd2hlbiB5b3UKICBkZWZpbmUgdGhlIGNsYXNzLgogIFsjMTY3
+OV0oICkKLSBgYXR0cnMuc2V0dGVycy5OT19PUGAgbm93IGhhcyBhIHJlYWRhYmxlIHJlcHIgYW5k
+IGtlZXBzIGl0cyBpZGVudGl0eSB3aGVuIGl0CiAgaXMgY29waWVkIG9yIHBpY2tsZWQuCiAgUHJl
+dmlvdXNseSwgc2V0dGluZyBhIGZpZWxkIHdpdGggYG9uX3NldGF0dHI9YXR0cnMuc2V0dGVycy5O
+T19PUGAgcmFpc2VkIGEKICBgVHlwZUVycm9yYCBpZiBhICpmaWVsZF90cmFuc2Zvcm1lciogaGFk
+IGRlZXAtY29waWVkIGl0cyBgYXR0cnMuQXR0cmlidXRlYC4KICBbIzE2ODFdKCApCi0gQWRkZWQg
+YGF0dHJzLktXX09OTFlgIHRvIG1ha2Ugc3Vic2VxdWVudCBmaWVsZHMgaW4gdGhlIHNhbWUgY2xh
+c3Mga2V5d29yZC1vbmx5CiAgYnkgZGVmYXVsdC4KICBbIzE2ODJdKCApCi0gVGhlIGdlbmVyYXRl
+ZCBgX19yZXByX18oKWAgbm93IHNob3dzIGAuLi5gIGZvciB0b28tZGVlcGx5IG5lc3RlZCBpbnN0
+YW5jZXMKICBpbnN0ZWFkIG9mIHJhaXNpbmcgYFJlY3Vyc2lvbkVycm9yYC4KCiAgVGhlIG5lY2Vz
+c2FyeSByZWZhY3RvcmluZ3MgYWxzbyBpbXByb3ZlZCBjbGFzcy1nZW5lcmF0aW9uIHBlcmZvcm1h
+bmNlIGJ5CiAgMjDigJMzMCUuCiAgWyMxNjg1XSggKQotIGBhdHRycy5hc3R1cGxlKClgIG5vdyBh
+bHNvIGFwcGxpZXMgKmZpbHRlciogdG8gX2F0dHJzXyBpbnN0YW5jZXMgdGhhdCBhcmUKICBkaWN0
+aW9uYXJ5IGtleXMgb3IgdmFsdWVzLgogIFsjMTY4OF0oICkKLSBgYXR0cnMuYXN0dXBsZSgpYCBu
+b3cgYWxzbyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVmLnByb3h5KClgIG9iamVjdHMgdGhhdCBhcmUK
+ICBkaXJlY3QgZmllbGQgdmFsdWVzLCBub3Qgb25seSBpbnRvIHRob3NlIGluIGNvbGxlY3Rpb25z
+LgogIFsjMTY5MF0oICkKLSBgYXR0cnMuYXNkaWN0KClgIGFuZCBgYXR0cnMuYXN0dXBsZSgpYCBh
+cmUgbm93IGZhc3RlciBmb3IgY29tbW9uIHVzZSBjYXNlcy4KICBbIzE2OTFdKCApCi0gYGF0dHJz
+LmNvbnZlcnRlcnMucGlwZSgpYCBub3cga2VlcHMgdGhlIHJldHVybiB0eXBlIGFubm90YXRpb24g
+aWYgdGhlIGxhc3QKICBjb252ZXJ0ZXIgaXMgYW4gYGF0dHJzLkNvbnZlcnRlcmAgb24gYWxsIFB5
+dGhvbiB2ZXJzaW9ucyAzLjExIGFuZCBsYXRlci4KICBbIzE2OTNdKCApCi0gRmllbGRzIGNhbiBu
+b3cgYmUgY2FsbGVkIG9yIGFsaWFzZWQgdG8gYGF0dHJfZGljdGAgd2l0aG91dCBicmVha2luZyB0
+aGUKICBnZW5lcmF0ZWQgYF9faW5pdF9fYC4KICBbIzE2OTRdKCApCi0gVGhlIHR5cGUgaGludCBm
+b3IgYGF0dHJzLkF0dHJpYnV0ZS5vbl9zZXRhdHRyYCBub3cgaW5jbHVkZXMgYE5vbmVgIGFuZAog
+IGBhdHRycy5zZXR0ZXJzLk5PX09QYC4KICBbIzE2OTVdKCApCi0tLQogLi4uL3B5dGhvbi97cHl0
+aG9uMy1hdHRyc18yNi4xLjAuYmIgPT4gcHl0aG9uMy1hdHRyc18yNi4yLjAuYmJ9IHwgMiArLQog
+MSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0
+YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi97cHl0aG9uMy1hdHRyc18yNi4xLjAuYmIgPT4gcHl0
+aG9uMy1hdHRyc18yNi4yLjAuYmJ9ICg4NSUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRl
+dnRvb2xzL3B5dGhvbi9weXRob24zLWF0dHJzXzI2LjEuMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0
+b29scy9weXRob24vcHl0aG9uMy1hdHRyc18yNi4yLjAuYmIKc2ltaWxhcml0eSBpbmRleCA4NSUK
+cmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWF0dHJzXzI2
+LjEuMC5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWF0
+dHJzXzI2LjIuMC5iYgppbmRleCAxYzI4ODA5NzI4Li5lMDg0NGZlMWMwIDEwMDY0NAotLS0gYS9t
+ZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtYXR0cnNfMjYuMS4wLmJiCisrKyBi
+L21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1hdHRyc18yNi4yLjAuYmIKQEAg
+LTMsNyArMyw3IEBAIEhPTUVQQUdFID0gImh0dHA6Ly93d3cuYXR0cnMub3JnLyIKIExJQ0VOU0Ug
+PSAiTUlUIgogTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRTttZDU9NWU1NTczMTgy
+NGNmOTIwNWNmYWJlYWI5YTA2MDA4ODciCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJkMDNjZWI4
+OWNiMzIyYThmZDcwNmQ0ZmI5MTk0MDczN2I2NjQyYWEzNjk5OGZlMTMwYTliYzk2Yzk4NWVmZjMy
+IgorU1JDX1VSSVtzaGEyNTZzdW1dID0gIjZlMTk4NzZlY2UxZDhiZDUwMjBkMGI2NjQ3OGI0MTQy
+ZTFlMjRiYTMzYTk4ZTU2MTI0ZjNmZWMxMDRiNWZjYjIiCiAKIGluaGVyaXQgcHlwaSBwdGVzdC1w
+eXRob24tcHl0ZXN0IHB5dGhvbl9oYXRjaGxpbmcKIAotLSAKMi40Ny4xCgo=
+
+--===============8354420291577272640==
+Content-Type: application/octet-stream
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="0001-python3-attrs-upgrade-26.1.0-26.2.0.patch"
+
+RnJvbSA5NDFkNTMxYzEzNzk5ZjljODA4ODU2ODM4ZDY2NDBiODljMmI1Y2Y2IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
+CkRhdGU6IEZyaSwgMSBKYW4gMjAyNyAwNToyODo0MCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMtYXR0cnM6IHVwZ3JhZGUgMjYuMS4wIC0+IDI2LjIuMApNSU1FLVZlcnNpb246IDEuMApD
+b250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFuc2Zlci1F
+bmNvZGluZzogOGJpdAoKPCEtLQpEbyAqTk9UKiBhZGQgY2hhbmdlbG9nIGVudHJpZXMgaGVyZSEK
+ClRoaXMgY2hhbmdlbG9nIGlzIG1hbmFnZWQgYnkgdG93bmNyaWVyIGFuZCBpcyBjb21waWxlZCBh
+dCByZWxlYXNlIHRpbWUuCgpTZWUgaHR0cHM6Ly9naXRodWIuY29tL3B5dGhvbi0KYXR0cnMvYXR0
+cnMvYmxvYi9tYWluLy5naXRodWIvQ09OVFJJQlVUSU5HLm1kI2NoYW5nZWxvZyBmb3IgZGV0YWls
+cy4KLS0+CgojIyBbMjYuMi4wXShodHRwczovL2dpdGh1Yi5jb20vcHl0aG9uLWF0dHJzL2F0dHJz
+L3RyZWUvMjYuMi4wKSAtIDIwMjYtMTItMzEKIyMjIENoYW5nZXMKCi0gQ29udmVydGVycyBjYW4g
+bm93IGJlIHByb3ZpZGVkIGFzIGEgZGVjb3JhdG9yIHRvIHRoZSBmaWVsZC4KICBbIzE1NDFdKCAp
+Ci0gVGhlIGltcG9ydCB0aW1lIGZvciBgaW1wb3J0IGF0dHJgIGFuZCBgaW1wb3J0IGF0dHJzYCBo
+YXMgYmVlbiBfc2lnbmlmaWNhbnRseV8KICBpbXByb3ZlZCBieSBtYWtpbmcgZXhwZW5zaXZlIGlt
+cG9ydHMgbGF6eS4KICBbIzE1NDddKCApCi0gQWRkZWQgc3VwcG9ydCBmb3IgUHl0aG9uIDMuMTUu
+CiAgWyMxNTY0XSggKQotIEFkZGVkIG5ldyB2YWxpZGF0b3IgYGF0dHJzLnZhbGlkYXRvcnMubmUo
+KWAgKG5vdCBlcXVhbCkuCiAgWyMxNTcxXSggKQotIGBhdHRycy5maWVsZChvbl9zZXRhdHRyPeKA
+pilgIGhvb2tzIGNhbiBub3cgYmUgZ2VuZXJhdG9yIGZ1bmN0aW9ucyB0byBydW4gY29kZQogIGJl
+Zm9yZSBhbmQgYWZ0ZXIgYW4gYXR0cmlidXRlIGlzIHNldCBhbmQgd2hvc2UgeWllbGQgdmFsdWUg
+aXMgdXNlZCBhcyB0aGUKICB2YWx1ZSB0byBzZXQgdGhlIGF0dHJpYnV0ZSB0by4KICBbIzE1OTJd
+KCApCi0gVW5pbXBvcnRlZCBgdHlwaW5nLkNsYXNzVmFyYCBhbm5vdGF0aW9ucyBjcmVhdGVkIGFz
+IGZvcndhcmQgcmVmZXJlbmNlcyBhcmUgbm93CiAgZGV0ZWN0ZWQgYXMgY2xhc3MgdmFyaWFibGVz
+LgogIFsjMTU5M10oICkKLSBSZW1vdmVkIHN1cHBvcnQgZm9yIFB5dGhvbiAzLjkuCiAgWyMxNjAz
+XSggKQotIFRoZSBkdW5kZXIgbWV0aG9kcyBvZiBgYXR0cnMuZXZvbHZlKClgIGFyZW4ndCBtYW5n
+bGVkIGFueW1vcmUuCiAgWyMxNjA2XSggKQotIEltcHJvdmVkIGBhdHRycy5hc3R1cGxlKClgIHBl
+cmZvcm1hbmNlIGZvciBhdG9taWMgdmFsdWVzIG5lc3RlZCBpbiBzZXF1ZW5jZXMKICBieSBhdm9p
+ZGluZyB1bm5lY2Vzc2FyeSBhdHRycy1jbGFzcyBkZXRlY3Rpb24uCiAgWyMxNjM2XSggKQotIElt
+cHJvdmUgYGF0dHJzLmFzdHVwbGUoKWAgcGVyZm9ybWFuY2UgZm9yIGRpY3Rpb25hcnkga2V5cyBh
+bmQgdmFsdWVzIG9mIGV4YWN0CiAgYXRvbWljIHR5cGVzIGJ5IGF2b2lkaW5nIHJlZHVuZGFudCBf
+YXR0cnNfLWNsYXNzIGRldGVjdGlvbi4KICBbIzE2NDZdKCApCi0gV2hpbGUgc3Ryb25nbHkgaW5h
+ZHZpc2FibGUsIGBmcm9tIGF0dHIocykgaW1wb3J0ICpgIGRvZXMgbm90IGNyYXNoIGFueW1vcmUu
+CiAgWyMxNjcxXSggKQotIFR5cGUtY2hlY2tlcnMgY2FuIG5vdyByZWNvZ25pemUgYGF0dHJzLkNv
+bnZlcnRlcmAgaW5zdGFuY2VzIGFzIGJlaW5nIGNhbGxhYmxlLgogIFsjMTY3NV0oICkKLSBgYXR0
+cnMuYXNkaWN0KClgIG5vdyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVmLnByb3h5KClgIG9iamVjdHMg
+KGxpa2UgYGFzdHVwbGUoKWAKICBkb2VzKS4KICBbIzE2NzhdKCApCi0gSW52YWxpZCBmaWVsZCBu
+YW1lcyBhbmQgaW5pdGlhbGl6ZXIgcGFyYW1ldGVyIG5hbWVzIG5vdyByYWlzZQogIGBhdHRycy5l
+eGNlcHRpb25zLklsbGVnYWxGaWVsZE5hbWVFcnJvcmAgaW5zdGVhZCBvZiBhIGBTeW50YXhFcnJv
+cmAgd2hlbiB5b3UKICBkZWZpbmUgdGhlIGNsYXNzLgogIFsjMTY3OV0oICkKLSBgYXR0cnMuc2V0
+dGVycy5OT19PUGAgbm93IGhhcyBhIHJlYWRhYmxlIHJlcHIgYW5kIGtlZXBzIGl0cyBpZGVudGl0
+eSB3aGVuIGl0CiAgaXMgY29waWVkIG9yIHBpY2tsZWQuCiAgUHJldmlvdXNseSwgc2V0dGluZyBh
+IGZpZWxkIHdpdGggYG9uX3NldGF0dHI9YXR0cnMuc2V0dGVycy5OT19PUGAgcmFpc2VkIGEKICBg
+VHlwZUVycm9yYCBpZiBhICpmaWVsZF90cmFuc2Zvcm1lciogaGFkIGRlZXAtY29waWVkIGl0cyBg
+YXR0cnMuQXR0cmlidXRlYC4KICBbIzE2ODFdKCApCi0gQWRkZWQgYGF0dHJzLktXX09OTFlgIHRv
+IG1ha2Ugc3Vic2VxdWVudCBmaWVsZHMgaW4gdGhlIHNhbWUgY2xhc3Mga2V5d29yZC1vbmx5CiAg
+YnkgZGVmYXVsdC4KICBbIzE2ODJdKCApCi0gVGhlIGdlbmVyYXRlZCBgX19yZXByX18oKWAgbm93
+IHNob3dzIGAuLi5gIGZvciB0b28tZGVlcGx5IG5lc3RlZCBpbnN0YW5jZXMKICBpbnN0ZWFkIG9m
+IHJhaXNpbmcgYFJlY3Vyc2lvbkVycm9yYC4KCiAgVGhlIG5lY2Vzc2FyeSByZWZhY3RvcmluZ3Mg
+YWxzbyBpbXByb3ZlZCBjbGFzcy1nZW5lcmF0aW9uIHBlcmZvcm1hbmNlIGJ5CiAgMjDigJMzMCUu
+CiAgWyMxNjg1XSggKQotIGBhdHRycy5hc3R1cGxlKClgIG5vdyBhbHNvIGFwcGxpZXMgKmZpbHRl
+ciogdG8gX2F0dHJzXyBpbnN0YW5jZXMgdGhhdCBhcmUKICBkaWN0aW9uYXJ5IGtleXMgb3IgdmFs
+dWVzLgogIFsjMTY4OF0oICkKLSBgYXR0cnMuYXN0dXBsZSgpYCBub3cgYWxzbyBkZXNjZW5kcyBp
+bnRvIGB3ZWFrcmVmLnByb3h5KClgIG9iamVjdHMgdGhhdCBhcmUKICBkaXJlY3QgZmllbGQgdmFs
+dWVzLCBub3Qgb25seSBpbnRvIHRob3NlIGluIGNvbGxlY3Rpb25zLgogIFsjMTY5MF0oICkKLSBg
+YXR0cnMuYXNkaWN0KClgIGFuZCBgYXR0cnMuYXN0dXBsZSgpYCBhcmUgbm93IGZhc3RlciBmb3Ig
+Y29tbW9uIHVzZSBjYXNlcy4KICBbIzE2OTFdKCApCi0gYGF0dHJzLmNvbnZlcnRlcnMucGlwZSgp
+YCBub3cga2VlcHMgdGhlIHJldHVybiB0eXBlIGFubm90YXRpb24gaWYgdGhlIGxhc3QKICBjb252
+ZXJ0ZXIgaXMgYW4gYGF0dHJzLkNvbnZlcnRlcmAgb24gYWxsIFB5dGhvbiB2ZXJzaW9ucyAzLjEx
+IGFuZCBsYXRlci4KICBbIzE2OTNdKCApCi0gRmllbGRzIGNhbiBub3cgYmUgY2FsbGVkIG9yIGFs
+aWFzZWQgdG8gYGF0dHJfZGljdGAgd2l0aG91dCBicmVha2luZyB0aGUKICBnZW5lcmF0ZWQgYF9f
+aW5pdF9fYC4KICBbIzE2OTRdKCApCi0gVGhlIHR5cGUgaGludCBmb3IgYGF0dHJzLkF0dHJpYnV0
+ZS5vbl9zZXRhdHRyYCBub3cgaW5jbHVkZXMgYE5vbmVgIGFuZAogIGBhdHRycy5zZXR0ZXJzLk5P
+X09QYC4KICBbIzE2OTVdKCApCi0tLQogLi4uL3B5dGhvbi97cHl0aG9uMy1hdHRyc18yNi4xLjAu
+YmIgPT4gcHl0aG9uMy1hdHRyc18yNi4yLjAuYmJ9IHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEg
+aW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWRldnRvb2xz
+L3B5dGhvbi97cHl0aG9uMy1hdHRyc18yNi4xLjAuYmIgPT4gcHl0aG9uMy1hdHRyc18yNi4yLjAu
+YmJ9ICg4NSUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRo
+b24zLWF0dHJzXzI2LjEuMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9u
+My1hdHRyc18yNi4yLjAuYmIKc2ltaWxhcml0eSBpbmRleCA4NSUKcmVuYW1lIGZyb20gbWV0YS9y
+ZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWF0dHJzXzI2LjEuMC5iYgpyZW5hbWUgdG8g
+bWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWF0dHJzXzI2LjIuMC5iYgppbmRl
+eCAxYzI4ODA5NzI4Li5lMDg0NGZlMWMwIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9v
+bHMvcHl0aG9uL3B5dGhvbjMtYXR0cnNfMjYuMS4wLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0
+b29scy9weXRob24vcHl0aG9uMy1hdHRyc18yNi4yLjAuYmIKQEAgLTMsNyArMyw3IEBAIEhPTUVQ
+QUdFID0gImh0dHA6Ly93d3cuYXR0cnMub3JnLyIKIExJQ0VOU0UgPSAiTUlUIgogTElDX0ZJTEVT
+X0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRTttZDU9NWU1NTczMTgyNGNmOTIwNWNmYWJlYWI5YTA2
+MDA4ODciCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJkMDNjZWI4OWNiMzIyYThmZDcwNmQ0ZmI5
+MTk0MDczN2I2NjQyYWEzNjk5OGZlMTMwYTliYzk2Yzk4NWVmZjMyIgorU1JDX1VSSVtzaGEyNTZz
+dW1dID0gIjZlMTk4NzZlY2UxZDhiZDUwMjBkMGI2NjQ3OGI0MTQyZTFlMjRiYTMzYTk4ZTU2MTI0
+ZjNmZWMxMDRiNWZjYjIiCiAKIGluaGVyaXQgcHlwaSBwdGVzdC1weXRob24tcHl0ZXN0IHB5dGhv
+bl9oYXRjaGxpbmcKIAotLSAKMi40Ny4xCgo=
+
+--===============8354420291577272640==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
 
-Hello,
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: FILELIST: directory renamed /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info -> /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info, directory renamed /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info/licenses
+Changes to packages/x86-64-v3-poky-linux/python3-attrs (sysroot):
+  /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info moved to /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info
 
-this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *cargo-c* to *0.10.29+cargo-0.102.0* has Failed (devtool error).
+--===============8354420291577272640==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="python3-attrs-changelog.txt"
 
-Detailed error information:
+PCEtLQpEbyAqTk9UKiBhZGQgY2hhbmdlbG9nIGVudHJpZXMgaGVyZSEKClRoaXMgY2hhbmdlbG9n
+IGlzIG1hbmFnZWQgYnkgdG93bmNyaWVyIGFuZCBpcyBjb21waWxlZCBhdCByZWxlYXNlIHRpbWUu
+CgpTZWUgaHR0cHM6Ly9naXRodWIuY29tL3B5dGhvbi0KYXR0cnMvYXR0cnMvYmxvYi9tYWluLy5n
+aXRodWIvQ09OVFJJQlVUSU5HLm1kI2NoYW5nZWxvZyBmb3IgZGV0YWlscy4KLS0+CgojIyBbMjYu
+Mi4wXShodHRwczovL2dpdGh1Yi5jb20vcHl0aG9uLWF0dHJzL2F0dHJzL3RyZWUvMjYuMi4wKSAt
+IDIwMjYtMTItMzEKIyMjIENoYW5nZXMKCi0gQ29udmVydGVycyBjYW4gbm93IGJlIHByb3ZpZGVk
+IGFzIGEgZGVjb3JhdG9yIHRvIHRoZSBmaWVsZC4KICBbIzE1NDFdKCApCi0gVGhlIGltcG9ydCB0
+aW1lIGZvciBgaW1wb3J0IGF0dHJgIGFuZCBgaW1wb3J0IGF0dHJzYCBoYXMgYmVlbiBfc2lnbmlm
+aWNhbnRseV8KICBpbXByb3ZlZCBieSBtYWtpbmcgZXhwZW5zaXZlIGltcG9ydHMgbGF6eS4KICBb
+IzE1NDddKCApCi0gQWRkZWQgc3VwcG9ydCBmb3IgUHl0aG9uIDMuMTUuCiAgWyMxNTY0XSggKQot
+IEFkZGVkIG5ldyB2YWxpZGF0b3IgYGF0dHJzLnZhbGlkYXRvcnMubmUoKWAgKG5vdCBlcXVhbCku
+CiAgWyMxNTcxXSggKQotIGBhdHRycy5maWVsZChvbl9zZXRhdHRyPeKApilgIGhvb2tzIGNhbiBu
+b3cgYmUgZ2VuZXJhdG9yIGZ1bmN0aW9ucyB0byBydW4gY29kZQogIGJlZm9yZSBhbmQgYWZ0ZXIg
+YW4gYXR0cmlidXRlIGlzIHNldCBhbmQgd2hvc2UgeWllbGQgdmFsdWUgaXMgdXNlZCBhcyB0aGUK
+ICB2YWx1ZSB0byBzZXQgdGhlIGF0dHJpYnV0ZSB0by4KICBbIzE1OTJdKCApCi0gVW5pbXBvcnRl
+ZCBgdHlwaW5nLkNsYXNzVmFyYCBhbm5vdGF0aW9ucyBjcmVhdGVkIGFzIGZvcndhcmQgcmVmZXJl
+bmNlcyBhcmUgbm93CiAgZGV0ZWN0ZWQgYXMgY2xhc3MgdmFyaWFibGVzLgogIFsjMTU5M10oICkK
+LSBSZW1vdmVkIHN1cHBvcnQgZm9yIFB5dGhvbiAzLjkuCiAgWyMxNjAzXSggKQotIFRoZSBkdW5k
+ZXIgbWV0aG9kcyBvZiBgYXR0cnMuZXZvbHZlKClgIGFyZW4ndCBtYW5nbGVkIGFueW1vcmUuCiAg
+WyMxNjA2XSggKQotIEltcHJvdmVkIGBhdHRycy5hc3R1cGxlKClgIHBlcmZvcm1hbmNlIGZvciBh
+dG9taWMgdmFsdWVzIG5lc3RlZCBpbiBzZXF1ZW5jZXMKICBieSBhdm9pZGluZyB1bm5lY2Vzc2Fy
+eSBhdHRycy1jbGFzcyBkZXRlY3Rpb24uCiAgWyMxNjM2XSggKQotIEltcHJvdmUgYGF0dHJzLmFz
+dHVwbGUoKWAgcGVyZm9ybWFuY2UgZm9yIGRpY3Rpb25hcnkga2V5cyBhbmQgdmFsdWVzIG9mIGV4
+YWN0CiAgYXRvbWljIHR5cGVzIGJ5IGF2b2lkaW5nIHJlZHVuZGFudCBfYXR0cnNfLWNsYXNzIGRl
+dGVjdGlvbi4KICBbIzE2NDZdKCApCi0gV2hpbGUgc3Ryb25nbHkgaW5hZHZpc2FibGUsIGBmcm9t
+IGF0dHIocykgaW1wb3J0ICpgIGRvZXMgbm90IGNyYXNoIGFueW1vcmUuCiAgWyMxNjcxXSggKQot
+IFR5cGUtY2hlY2tlcnMgY2FuIG5vdyByZWNvZ25pemUgYGF0dHJzLkNvbnZlcnRlcmAgaW5zdGFu
+Y2VzIGFzIGJlaW5nIGNhbGxhYmxlLgogIFsjMTY3NV0oICkKLSBgYXR0cnMuYXNkaWN0KClgIG5v
+dyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVmLnByb3h5KClgIG9iamVjdHMgKGxpa2UgYGFzdHVwbGUo
+KWAKICBkb2VzKS4KICBbIzE2NzhdKCApCi0gSW52YWxpZCBmaWVsZCBuYW1lcyBhbmQgaW5pdGlh
+bGl6ZXIgcGFyYW1ldGVyIG5hbWVzIG5vdyByYWlzZQogIGBhdHRycy5leGNlcHRpb25zLklsbGVn
+YWxGaWVsZE5hbWVFcnJvcmAgaW5zdGVhZCBvZiBhIGBTeW50YXhFcnJvcmAgd2hlbiB5b3UKICBk
+ZWZpbmUgdGhlIGNsYXNzLgogIFsjMTY3OV0oICkKLSBgYXR0cnMuc2V0dGVycy5OT19PUGAgbm93
+IGhhcyBhIHJlYWRhYmxlIHJlcHIgYW5kIGtlZXBzIGl0cyBpZGVudGl0eSB3aGVuIGl0CiAgaXMg
+Y29waWVkIG9yIHBpY2tsZWQuCiAgUHJldmlvdXNseSwgc2V0dGluZyBhIGZpZWxkIHdpdGggYG9u
+X3NldGF0dHI9YXR0cnMuc2V0dGVycy5OT19PUGAgcmFpc2VkIGEKICBgVHlwZUVycm9yYCBpZiBh
+ICpmaWVsZF90cmFuc2Zvcm1lciogaGFkIGRlZXAtY29waWVkIGl0cyBgYXR0cnMuQXR0cmlidXRl
+YC4KICBbIzE2ODFdKCApCi0gQWRkZWQgYGF0dHJzLktXX09OTFlgIHRvIG1ha2Ugc3Vic2VxdWVu
+dCBmaWVsZHMgaW4gdGhlIHNhbWUgY2xhc3Mga2V5d29yZC1vbmx5CiAgYnkgZGVmYXVsdC4KICBb
+IzE2ODJdKCApCi0gVGhlIGdlbmVyYXRlZCBgX19yZXByX18oKWAgbm93IHNob3dzIGAuLi5gIGZv
+ciB0b28tZGVlcGx5IG5lc3RlZCBpbnN0YW5jZXMKICBpbnN0ZWFkIG9mIHJhaXNpbmcgYFJlY3Vy
+c2lvbkVycm9yYC4KCiAgVGhlIG5lY2Vzc2FyeSByZWZhY3RvcmluZ3MgYWxzbyBpbXByb3ZlZCBj
+bGFzcy1nZW5lcmF0aW9uIHBlcmZvcm1hbmNlIGJ5CiAgMjDigJMzMCUuCiAgWyMxNjg1XSggKQot
+IGBhdHRycy5hc3R1cGxlKClgIG5vdyBhbHNvIGFwcGxpZXMgKmZpbHRlciogdG8gX2F0dHJzXyBp
+bnN0YW5jZXMgdGhhdCBhcmUKICBkaWN0aW9uYXJ5IGtleXMgb3IgdmFsdWVzLgogIFsjMTY4OF0o
+ICkKLSBgYXR0cnMuYXN0dXBsZSgpYCBub3cgYWxzbyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVmLnBy
+b3h5KClgIG9iamVjdHMgdGhhdCBhcmUKICBkaXJlY3QgZmllbGQgdmFsdWVzLCBub3Qgb25seSBp
+bnRvIHRob3NlIGluIGNvbGxlY3Rpb25zLgogIFsjMTY5MF0oICkKLSBgYXR0cnMuYXNkaWN0KClg
+IGFuZCBgYXR0cnMuYXN0dXBsZSgpYCBhcmUgbm93IGZhc3RlciBmb3IgY29tbW9uIHVzZSBjYXNl
+cy4KICBbIzE2OTFdKCApCi0gYGF0dHJzLmNvbnZlcnRlcnMucGlwZSgpYCBub3cga2VlcHMgdGhl
+IHJldHVybiB0eXBlIGFubm90YXRpb24gaWYgdGhlIGxhc3QKICBjb252ZXJ0ZXIgaXMgYW4gYGF0
+dHJzLkNvbnZlcnRlcmAgb24gYWxsIFB5dGhvbiB2ZXJzaW9ucyAzLjExIGFuZCBsYXRlci4KICBb
+IzE2OTNdKCApCi0gRmllbGRzIGNhbiBub3cgYmUgY2FsbGVkIG9yIGFsaWFzZWQgdG8gYGF0dHJf
+ZGljdGAgd2l0aG91dCBicmVha2luZyB0aGUKICBnZW5lcmF0ZWQgYF9faW5pdF9fYC4KICBbIzE2
+OTRdKCApCi0gVGhlIHR5cGUgaGludCBmb3IgYGF0dHJzLkF0dHJpYnV0ZS5vbl9zZXRhdHRyYCBu
+b3cgaW5jbHVkZXMgYE5vbmVgIGFuZAogIGBhdHRycy5zZXR0ZXJzLk5PX09QYC4KICBbIzE2OTVd
+KCApCg==
 
-The following devtool command failed:  upgrade cargo-c -V 0.10.29+cargo-0.102.0
-NOTE: Reconnecting to bitbake server...
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 964 .bb files complete (0 cached, 964 parsed). 2018 targets, 42 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
+--===============8354420291577272640==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-Build Configuration:
-BB_VERSION           = "2.21.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-ad9f61515e64f95cf80501ec9dd8105fa22271e1"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:ad9f61515e64f95cf80501ec9dd8105fa22271e1"
-meta-yocto-bsp       
-meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
-workspace            = "<unknown>:<unknown>"
+packages/x86-64-v3-poky-linux/python3-attrs: SRC_URI changed from "https://files.pythonhosted.org/packages/source/a/attrs/attrs-26.1.0.tar.gz" to "https://files.pythonhosted.org/packages/source/a/attrs/attrs-26.2.0.tar.gz"
+packages/x86-64-v3-poky-linux/python3-attrs: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs: PV changed from "26.1.0" to "26.2.0"
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-dbg: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-dbg: PV changed from "26.1.0" to "26.2.0"
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-dev: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-dev: PV changed from "26.1.0" to "26.2.0"
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-doc: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-doc: PV changed from "26.1.0" to "26.2.0"
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-locale: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-locale: PV changed from "26.1.0" to "26.2.0"
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-ptest: PKGSIZE changed from 380764 to 412707 (+8%)
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-ptest: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-ptest: PV changed from "26.1.0" to "26.2.0"
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-src: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-src: PV changed from "26.1.0" to "26.2.0"
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-staticdev: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-staticdev: PV changed from "26.1.0" to "26.2.0"
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: PKGSIZE changed from 446728 to 470547 (+5%)
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: FILELIST: directory renamed /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info -> /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info
+packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: PV changed from "26.1.0" to "26.2.0"
+Changes to packages/x86-64-v3-poky-linux/python3-attrs (sysroot):
+  /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info moved to /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info
 
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 10 Local 10 Mirrors 0 Missed 0 Current 20 (100% match, 100% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Tasks Summary: Attempted 103 tasks of which 100 didn't need to be rerun and all succeeded.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 0 seconds
-Loading cache...done.
-Loaded 0 entries from dependency cache.
-Parsing recipes...done.
-Parsing of 965 .bb files complete (0 cached, 965 parsed). 2019 targets, 42 skipped, 0 masked, 0 errors.
-NOTE: Resolving any missing task queue dependencies
-
-Build Configuration:
-BB_VERSION           = "2.21.0"
-BUILD_SYS            = "x86_64-linux"
-NATIVELSBSTRING      = "universal"
-TARGET_SYS           = "x86_64-poky-linux"
-MACHINE              = "qemux86-64"
-SDKMACHINE           = "x86_64"
-DISTRO               = "poky"
-DISTRO_VERSION       = "6.1.99+snapshot-ad9f61515e64f95cf80501ec9dd8105fa22271e1"
-TUNE_FEATURES        = "m64 x86-64-v3"
-meta                 = "tmp-auh-upgrades:ad9f61515e64f95cf80501ec9dd8105fa22271e1"
-meta-yocto-bsp       
-meta-poky            = "master:723daa0e4d7d71ab5125bddccc710998bf04f8e2"
-workspace            = "<unknown>:<unknown>"
-
-Initialising tasks...NOTE: The /proc/pressure files can't be read. Continuing build without monitoring pressure
-Sstate summary: Wanted 1 Local 0 Mirrors 0 Missed 1 Current 0 (0% match, 0% complete)
-done.
-NOTE: Executing Tasks
-NOTE: Tasks Summary: Attempted 3 tasks of which 0 didn't need to be rerun and all succeeded.
-NOTE: Writing buildhistory
-NOTE: Writing buildhistory took: 0 seconds
-Adding changed files:   0% |                                   | ETA:  --:--:--
-Adding changed files:   0% |                                   | ETA:  --:--:--
-Adding changed files:   0% |                                    | ETA:  0:00:28
-Adding changed files:   0% |                                    | ETA:  0:00:20
-Adding changed files:   1% |                                    | ETA:  0:00:17
-Adding changed files:   1% |                                    | ETA:  0:00:16
-Adding changed files:   2% |                                    | ETA:  0:00:15
-Adding changed files:   2% |                                    | ETA:  0:00:15
-Adding changed files:   2% |#                                   | ETA:  0:00:14
-Adding changed files:   3% |#                                   | ETA:  0:00:14
-Adding changed files:   3% |#                                   | ETA:  0:00:14
-Adding changed files:   4% |#                                   | ETA:  0:00:13
-Adding changed files:   4% |#                                   | ETA:  0:00:13
-Adding changed files:   5% |#                                   | ETA:  0:00:13
-Adding changed files:   5% |#                                   | ETA:  0:00:13
-Adding changed files:   5% |##                                  | ETA:  0:00:13
-Adding changed files:   6% |##                                  | ETA:  0:00:12
-Adding changed files:   6% |##                                  | ETA:  0:00:12
-Adding changed files:   7% |##                                  | ETA:  0:00:12
-Adding changed files:   7% |##                                  | ETA:  0:00:12
-Adding changed files:   8% |##                                  | ETA:  0:00:12
-Adding changed files:   8% |###                                 | ETA:  0:00:12
-Adding changed files:   8% |###                                 | ETA:  0:00:12
-Adding changed files:   9% |###                                 | ETA:  0:00:12
-Adding changed files:   9% |###                                 | ETA:  0:00:12
-Adding changed files:  10% |###                                 | ETA:  0:00:12
-Adding changed files:  10% |###                                 | ETA:  0:00:11
-Adding changed files:  11% |###                                 | ETA:  0:00:11
-Adding changed files:  11% |####                                | ETA:  0:00:11
-Adding changed files:  11% |####                                | ETA:  0:00:11
-Adding changed files:  12% |####                                | ETA:  0:00:11
-Adding changed files:  12% |####                                | ETA:  0:00:11
-Adding changed files:  13% |####                                | ETA:  0:00:11
-Adding changed files:  13% |####                                | ETA:  0:00:11
-Adding changed files:  13% |#####                               | ETA:  0:00:11
-Adding changed files:  14% |#####                               | ETA:  0:00:11
-Adding changed files:  14% |#####                               | ETA:  0:00:11
-Adding changed files:  15% |#####                               | ETA:  0:00:11
-Adding changed files:  15% |#####                               | ETA:  0:00:11
-Adding changed files:  16% |#####                               | ETA:  0:00:10
-Adding changed files:  16% |#####                               | ETA:  0:00:10
-Adding changed files:  16% |######                              | ETA:  0:00:10
-Adding changed files:  17% |######                              | ETA:  0:00:10
-Adding changed files:  17% |######                              | ETA:  0:00:10
-Adding changed files:  18% |######                              | ETA:  0:00:10
-Adding changed files:  18% |######                              | ETA:  0:00:10
-Adding changed files:  19% |######                              | ETA:  0:00:10
-Adding changed files:  19% |#######                             | ETA:  0:00:10
-Adding changed files:  19% |#######                             | ETA:  0:00:10
-Adding changed files:  20% |#######                             | ETA:  0:00:10
-Adding changed files:  20% |#######                             | ETA:  0:00:10
-Adding changed files:  21% |#######                             | ETA:  0:00:10
-Adding changed files:  21% |#######                             | ETA:  0:00:10
-Adding changed files:  22% |#######                             | ETA:  0:00:09
-Adding changed files:  22% |########                            | ETA:  0:00:09
-Adding changed files:  22% |########                            | ETA:  0:00:09
-Adding changed files:  23% |########                            | ETA:  0:00:09
-Adding changed files:  23% |########                            | ETA:  0:00:09
-Adding changed files:  24% |########                            | ETA:  0:00:09
-Adding changed files:  24% |########                            | ETA:  0:00:09
-Adding changed files:  24% |########                            | ETA:  0:00:09
-Adding changed files:  25% |#########                           | ETA:  0:00:09
-Adding changed files:  25% |#########                           | ETA:  0:00:09
-Adding changed files:  26% |#########                           | ETA:  0:00:09
-Adding changed files:  26% |#########                           | ETA:  0:00:09
-Adding changed files:  27% |#########                           | ETA:  0:00:09
-Adding changed files:  27% |#########                           | ETA:  0:00:09
-Adding changed files:  27% |##########                          | ETA:  0:00:09
-Adding changed files:  28% |##########                          | ETA:  0:00:09
-Adding changed files:  28% |##########                          | ETA:  0:00:08
-Adding changed files:  29% |##########                          | ETA:  0:00:08
-Adding changed files:  29% |##########                          | ETA:  0:00:08
-Adding changed files:  30% |##########                          | ETA:  0:00:08
-Adding changed files:  30% |##########                          | ETA:  0:00:08
-Adding changed files:  30% |###########                         | ETA:  0:00:08
-Adding changed files:  31% |###########                         | ETA:  0:00:08
-Adding changed files:  31% |###########                         | ETA:  0:00:08
-Adding changed files:  32% |###########                         | ETA:  0:00:08
-Adding changed files:  32% |###########                         | ETA:  0:00:08
-Adding changed files:  33% |###########                         | ETA:  0:00:08
-Adding changed files:  33% |############                        | ETA:  0:00:08
-Adding changed files:  33% |############                        | ETA:  0:00:08
-Adding changed files:  34% |############                        | ETA:  0:00:08
-Adding changed files:  34% |############                        | ETA:  0:00:08
-Adding changed files:  35% |############                        | ETA:  0:00:08
-Adding changed files:  35% |############                        | ETA:  0:00:07
-Adding changed files:  35% |############                        | ETA:  0:00:07
-Adding changed files:  36% |#############                       | ETA:  0:00:07
-Adding changed files:  36% |#############                       | ETA:  0:00:07
-Adding changed files:  37% |#############                       | ETA:  0:00:07
-Adding changed files:  37% |#############                       | ETA:  0:00:07
-Adding changed files:  38% |#############                       | ETA:  0:00:07
-Adding changed files:  38% |#############                       | ETA:  0:00:07
-Adding changed files:  38% |##############                      | ETA:  0:00:07
-Adding changed files:  39% |##############                      | ETA:  0:00:07
-Adding changed files:  39% |##############                      | ETA:  0:00:07
-Adding changed files:  40% |##############                      | ETA:  0:00:07
-Adding changed files:  40% |##############                      | ETA:  0:00:07
-Adding changed files:  41% |##############                      | ETA:  0:00:07
-Adding changed files:  41% |##############                      | ETA:  0:00:07
-Adding changed files:  41% |###############                     | ETA:  0:00:07
-Adding changed files:  42% |###############                     | ETA:  0:00:07
-Adding changed files:  42% |###############                     | ETA:  0:00:06
-Adding changed files:  43% |###############                     | ETA:  0:00:06
-Adding changed files:  43% |###############                     | ETA:  0:00:06
-Adding changed files:  44% |###############                     | ETA:  0:00:06
-Adding changed files:  44% |################                    | ETA:  0:00:06
-Adding changed files:  44% |################                    | ETA:  0:00:06
-Adding changed files:  45% |################                    | ETA:  0:00:06
-Adding changed files:  45% |################                    | ETA:  0:00:06
-Adding changed files:  46% |################                    | ETA:  0:00:06
-Adding changed files:  46% |################                    | ETA:  0:00:06
-Adding changed files:  47% |################                    | ETA:  0:00:06
-Adding changed files:  47% |#################                   | ETA:  0:00:06
-Adding changed files:  47% |#################                   | ETA:  0:00:06
-Adding changed files:  48% |#################                   | ETA:  0:00:06
-Adding changed files:  48% |#################                   | ETA:  0:00:06
-Adding changed files:  49% |#################                   | ETA:  0:00:06
-Adding changed files:  49% |#################                   | ETA:  0:00:06
-Adding changed files:  49% |#################                   | ETA:  0:00:05
-Adding changed files:  50% |##################                  | ETA:  0:00:05
-Adding changed files:  50% |##################                  | ETA:  0:00:05
-Adding changed files:  51% |##################                  | ETA:  0:00:05
-Adding changed files:  51% |##################                  | ETA:  0:00:05
-Adding changed files:  52% |##################                  | ETA:  0:00:05
-Adding changed files:  52% |##################                  | ETA:  0:00:05
-Adding changed files:  52% |###################                 | ETA:  0:00:05
-Adding changed files:  53% |###################                 | ETA:  0:00:05
-Adding changed files:  53% |###################                 | ETA:  0:00:05
-Adding changed files:  54% |###################                 | ETA:  0:00:05
-Adding changed files:  54% |###################                 | ETA:  0:00:05
-Adding changed files:  55% |###################                 | ETA:  0:00:05
-Adding changed files:  55% |###################                 | ETA:  0:00:05
-Adding changed files:  55% |####################                | ETA:  0:00:05
-Adding changed files:  56% |####################                | ETA:  0:00:05
-Adding changed files:  56% |####################                | ETA:  0:00:05
-Adding changed files:  57% |####################                | ETA:  0:00:05
-Adding changed files:  57% |####################                | ETA:  0:00:05
-Adding changed files:  58% |####################                | ETA:  0:00:04
-Adding changed files:  58% |#####################               | ETA:  0:00:04
-Adding changed files:  58% |#####################               | ETA:  0:00:04
-Adding changed files:  59% |#####################               | ETA:  0:00:04
-Adding changed files:  59% |#####################               | ETA:  0:00:04
-Adding changed files:  60% |#####################               | ETA:  0:00:04
-Adding changed files:  60% |#####################               | ETA:  0:00:04
-Adding changed files:  60% |#####################               | ETA:  0:00:04
-Adding changed files:  61% |######################              | ETA:  0:00:04
-Adding changed files:  61% |######################              | ETA:  0:00:04
-Adding changed files:  62% |######################              | ETA:  0:00:04
-Adding changed files:  62% |######################              | ETA:  0:00:04
-Adding changed files:  63% |######################              | ETA:  0:00:04
-Adding changed files:  63% |######################              | ETA:  0:00:04
-Adding changed files:  63% |#######################             | ETA:  0:00:04
-Adding changed files:  64% |#######################             | ETA:  0:00:04
-Adding changed files:  64% |#######################             | ETA:  0:00:04
-Adding changed files:  65% |#######################             | ETA:  0:00:04
-Adding changed files:  65% |#######################             | ETA:  0:00:03
-Adding changed files:  66% |#######################             | ETA:  0:00:03
-Adding changed files:  66% |#######################             | ETA:  0:00:03
-Adding changed files:  66% |########################            | ETA:  0:00:03
-Adding changed files:  67% |########################            | ETA:  0:00:03
-Adding changed files:  67% |########################            | ETA:  0:00:03
-Adding changed files:  68% |########################            | ETA:  0:00:03
-Adding changed files:  68% |########################            | ETA:  0:00:03
-Adding changed files:  69% |########################            | ETA:  0:00:03
-Adding changed files:  69% |#########################           | ETA:  0:00:03
-Adding changed files:  69% |#########################           | ETA:  0:00:03
-Adding changed files:  70% |#########################           | ETA:  0:00:03
-Adding changed files:  70% |#########################           | ETA:  0:00:03
-Adding changed files:  71% |#########################           | ETA:  0:00:03
-Adding changed files:  71% |#########################           | ETA:  0:00:03
-Adding changed files:  71% |#########################           | ETA:  0:00:03
-Adding changed files:  72% |##########################          | ETA:  0:00:03
-Adding changed files:  72% |##########################          | ETA:  0:00:03
-Adding changed files:  73% |##########################          | ETA:  0:00:03
-Adding changed files:  73% |##########################          | ETA:  0:00:02
-Adding changed files:  74% |##########################          | ETA:  0:00:02
-Adding changed files:  74% |##########################          | ETA:  0:00:02
-Adding changed files:  74% |##########################          | ETA:  0:00:02
-Adding changed files:  75% |###########################         | ETA:  0:00:02
-Adding changed files:  75% |###########################         | ETA:  0:00:02
-Adding changed files:  76% |###########################         | ETA:  0:00:02
-Adding changed files:  76% |###########################         | ETA:  0:00:02
-Adding changed files:  77% |###########################         | ETA:  0:00:02
-Adding changed files:  77% |###########################         | ETA:  0:00:02
-Adding changed files:  77% |############################        | ETA:  0:00:02
-Adding changed files:  78% |############################        | ETA:  0:00:02
-Adding changed files:  78% |############################        | ETA:  0:00:02
-Adding changed files:  79% |############################        | ETA:  0:00:02
-Adding changed files:  79% |############################        | ETA:  0:00:02
-Adding changed files:  80% |############################        | ETA:  0:00:02
-Adding changed files:  80% |############################        | ETA:  0:00:02
-Adding changed files:  80% |#############################       | ETA:  0:00:02
-Adding changed files:  81% |#############################       | ETA:  0:00:02
-Adding changed files:  81% |#############################       | ETA:  0:00:02
-Adding changed files:  82% |#############################       | ETA:  0:00:01
-Adding changed files:  82% |#############################       | ETA:  0:00:01
-Adding changed files:  83% |#############################       | ETA:  0:00:01
-Adding changed files:  83% |##############################      | ETA:  0:00:01
-Adding changed files:  83% |##############################      | ETA:  0:00:01
-Adding changed files:  84% |##############################      | ETA:  0:00:01
-Adding changed files:  84% |##############################      | ETA:  0:00:01
-Adding changed files:  85% |##############################      | ETA:  0:00:01
-Adding changed files:  85% |##############################      | ETA:  0:00:01
-Adding changed files:  85% |##############################      | ETA:  0:00:01
-Adding changed files:  86% |###############################     | ETA:  0:00:01
-Adding changed files:  86% |###############################     | ETA:  0:00:01
-Adding changed files:  87% |###############################     | ETA:  0:00:01
-Adding changed files:  87% |###############################     | ETA:  0:00:01
-Adding changed files:  88% |###############################     | ETA:  0:00:01
-Adding changed files:  88% |###############################     | ETA:  0:00:01
-Adding changed files:  88% |################################    | ETA:  0:00:01
-Adding changed files:  89% |################################    | ETA:  0:00:01
-Adding changed files:  89% |################################    | ETA:  0:00:01
-Adding changed files:  90% |################################    | ETA:  0:00:01
-Adding changed files:  90% |################################    | ETA:  0:00:01
-Adding changed files:  91% |################################    | ETA:  0:00:00
-Adding changed files:  91% |################################    | ETA:  0:00:00
-Adding changed files:  91% |#################################   | ETA:  0:00:00
-Adding changed files:  92% |#################################   | ETA:  0:00:00
-Adding changed files:  92% |#################################   | ETA:  0:00:00
-Adding changed files:  93% |#################################   | ETA:  0:00:00
-Adding changed files:  93% |#################################   | ETA:  0:00:00
-Adding changed files:  94% |#################################   | ETA:  0:00:00
-Adding changed files:  94% |#################################   | ETA:  0:00:00
-Adding changed files:  94% |##################################  | ETA:  0:00:00
-Adding changed files:  95% |##################################  | ETA:  0:00:00
-Adding changed files:  95% |##################################  | ETA:  0:00:00
-Adding changed files:  96% |##################################  | ETA:  0:00:00
-Adding changed files:  96% |##################################  | ETA:  0:00:00
-Adding changed files:  96% |##################################  | ETA:  0:00:00
-Adding changed files:  97% |################################### | ETA:  0:00:00
-Adding changed files:  97% |################################### | ETA:  0:00:00
-Adding changed files:  98% |################################### | ETA:  0:00:00
-Adding changed files:  98% |################################### | ETA:  0:00:00
-Adding changed files:  99% |################################### | ETA:  0:00:00
-Adding changed files:  99% |################################### | ETA:  0:00:00
-Adding changed files:  99% |################################### | ETA:  0:00:00
-Adding changed files: 100% |####################################| Time: 0:00:10
-
-INFO: Extracting current version source...
-INFO: Extracting upgraded version source...
-INFO: Fetching crate://crates.io/cargo-c/0.10.29+cargo-0.102.0;name=cargo-c...
-INFO: Rebasing devtool onto 10710ec157944cae0deeba09ff1256bbf3189e66
-WARNING: Command 'git rebase 10710ec157944cae0deeba09ff1256bbf3189e66' failed:
-CONFLICT (modify/delete): bitbake/parking_lot_core-0.9.12/src/thread_parker/linux.rs deleted in HEAD and modified in e745aca3 (Use libc::SYS_futex_time64 on riscv32/musl).  Version e745aca3 (Use libc::SYS_futex_time64 on riscv32/musl) of bitbake/parking_lot_core-0.9.12/src/thread_parker/linux.rs left in tree.
-
-ERROR: Execution of 'git checkout devtool' failed with exit code 1:
-error: you need to resolve your current index first
-bitbake/parking_lot_core-0.9.12/src/thread_parker/linux.rs: needs merge
-
-
-
-Please review the attached files for further information and build/update failures.
-Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
-
-Regards,
-The Upgrade Helper
---===============9039053874680473874==--
+--===============8354420291577272640==--
