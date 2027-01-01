@@ -1,334 +1,231 @@
-Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5352.1798782560750138573
+Received: from a27-31.smtp-out.us-west-2.amazonses.com (a27-31.smtp-out.us-west-2.amazonses.com [54.240.27.31])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5354.1798782560812212972
  for <openembedded-core@lists.openembedded.org>;
  Thu, 31 Dec 2026 21:49:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=MPA0cmuW;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=x9KP/uCy;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a2cfcba6ba-861f6448-ad16-4b91-aaeb-4f2a3a1a7ae3-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=uYyk86/L;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=14uSGqdW;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.31, mailfrom: 010101a2cfcba685-6b29b839-8e3e-4030-9e7b-b7dbcd6623e5-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
 	t=1798782560;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
-	bh=BKezUw2mEpjkQ8qv1AuPOdq+gIyDDPC/rQnbvO8TpHE=;
-	b=MPA0cmuWfHwzvJ/U9PjYTMC5guKNJVl7ZqEVQGZRO/jlSx7LCUwrSZzKa3zCdj6U
-	6w4Ar7IV/oOKkVvAjLaTXi6/cqhxs6UADUKSowqm4KP+zigpUunGXUsa6F7oByYK76v
-	MnuqYdgqdEd9BsWpFwQYNcuou0QZ4DoogLDxQS6c=
+	bh=LRrl75eitThSCTM+NscQGGN+pauwA1iTCVOsN+8xTcY=;
+	b=uYyk86/L2QSx08RyiDMBTh44JcsgS553Gw09/zCczhaAP1yFRf9OoZEq9l0ZFg7T
+	aXevGzo8K7kS9cNiaxIEy2Zu3xZwGo3crAzbsO2TkXwzHd5TCnZtaPFCFsJdNAhW7eX
+	gsdBNsmNQMVPvW8PEDdeouKkGM14GmTOgSJMfSCU=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798782560;
 	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
-	bh=BKezUw2mEpjkQ8qv1AuPOdq+gIyDDPC/rQnbvO8TpHE=;
-	b=x9KP/uCyKsPGr6M8tpleFKigIhgEnpljYmvIpq31QBjvVza/1mL2XHDkwgBRzrII
-	7waavIFh1oIAa3gRKQ8Ai+4MSDPKgWZNeZcjMnXpqi2otXbX+ZlatXTTJ/gSc6+0HZg
-	9/EK6oieTioFsrjFu5/LYYW12kUhwZdbiZryz93o=
-Content-Type: multipart/mixed; boundary="===============8354420291577272640=="
+	bh=LRrl75eitThSCTM+NscQGGN+pauwA1iTCVOsN+8xTcY=;
+	b=14uSGqdWxWGvCHUlQ1o0SKEnZXPIHPxcnn7Ai0tzSNeafIcafOt5NVSlzYfQ2u5Z
+	1oBARcpe6Cfb0RQFHf4sWPNsg+Kz6Spjl426IRltkLuq/jX2rOoaZEJYGm3TBlKNlO8
+	n214LQJwhDXa68HKe3P9VcBIfqkTGA8I7jrD6Vmc=
+Content-Type: multipart/mixed; boundary="===============7678230835902948896=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: Tim Orling <tim.orling@konsulko.com>
+To: Khem Raj <raj.khem@gmail.com>
 Cc: openembedded-core@lists.openembedded.org
-Subject: [AUH] python3-attrs: upgrading to 26.2.0 SUCCEEDED
-Message-ID: <010101a2cfcba6ba-861f6448-ad16-4b91-aaeb-4f2a3a1a7ae3-000000@us-west-2.amazonses.com>
+Subject: [AUH] spirv-llvm-translator: upgrading to 23.1.5 SUCCEEDED
+Message-ID: <010101a2cfcba685-6b29b839-8e3e-4030-9e7b-b7dbcd6623e5-000000@us-west-2.amazonses.com>
 Date: Fri, 1 Jan 2027 05:49:19 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2027.01.01-54.240.27.45
+X-SES-Outgoing: 2027.01.01-54.240.27.31
 List-Id: <openembedded-core.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 05:49:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253900
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253901
 
---===============8354420291577272640==
-Content-Type: text/plain; charset="utf-8"
+--===============7678230835902948896==
+Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
 
-SGVsbG8sCgp0aGlzIGVtYWlsIGlzIGEgbm90aWZpY2F0aW9uIGZyb20gdGhlIEF1dG8gVXBncmFk
-ZSBIZWxwZXIKdGhhdCB0aGUgYXV0b21hdGljIGF0dGVtcHQgdG8gdXBncmFkZSB0aGUgcmVjaXBl
-KHMpICpweXRob24zLWF0dHJzKiB0byAqMjYuMi4wKiBoYXMgU3VjY2VlZGVkLgoKTmV4dCBzdGVw
-czoKICAgIC0gYXBwbHkgdGhlIHBhdGNoOiBnaXQgYW0gMDAwMS1weXRob24zLWF0dHJzLXVwZ3Jh
-ZGUtMjYuMS4wLTI2LjIuMC5wYXRjaAogICAgLSBjaGVjayB0aGUgY2hhbmdlcyB0byB1cHN0cmVh
-bSBwYXRjaGVzIGFuZCBzdW1tYXJpemUgdGhlbSBpbiB0aGUgY29tbWl0IG1lc3NhZ2UsCiAgICAt
-IGNvbXBpbGUgYW4gaW1hZ2UgdGhhdCBjb250YWlucyB0aGUgcGFja2FnZQogICAgLSBwZXJmb3Jt
-IHNvbWUgYmFzaWMgc2FuaXR5IHRlc3RzCiAgICAtIGFtZW5kIHRoZSBwYXRjaCBhbmQgc2lnbiBp
-dCBvZmY6IGdpdCBjb21taXQgLXMgLS1yZXNldC1hdXRob3IgLS1hbWVuZAogICAgLSBzZW5kIGl0
-IHRvIHRoZSBhcHByb3ByaWF0ZSBtYWlsaW5nIGxpc3QKCkFsdGVybmF0aXZlbHksIGlmIHlvdSBi
-ZWxpZXZlIHRoZSByZWNpcGUgc2hvdWxkIG5vdCBiZSB1cGdyYWRlZCBhdCB0aGlzIHRpbWUsCnlv
-dSBjYW4gZmlsbCBSRUNJUEVfTk9fVVBEQVRFX1JFQVNPTiBpbiByZXNwZWN0aXZlIHJlY2lwZSBm
-aWxlIHNvIHRoYXQKYXV0b21hdGljIHVwZ3JhZGVzIHdvdWxkIG5vIGxvbmdlciBiZSBhdHRlbXB0
-ZWQuCgpQbGVhc2UgcmV2aWV3IHRoZSBhdHRhY2hlZCBmaWxlcyBmb3IgZnVydGhlciBpbmZvcm1h
-dGlvbiBhbmQgYnVpbGQvdXBkYXRlIGZhaWx1cmVzLgpBbnkgcHJvYmxlbSBwbGVhc2UgZmlsZSBh
-IGJ1ZyBhdCBodHRwczovL2J1Z3ppbGxhLnlvY3RvcHJvamVjdC5vcmcvZW50ZXJfYnVnLmNnaT9w
-cm9kdWN0PUF1dG9tYXRlZCUyMFVwZGF0ZSUyMEhhbmRsZXIKClJlZ2FyZHMsClRoZSBVcGdyYWRl
-IEhlbHBlcgoKLS0gPjggLS0KRnJvbSA5NDFkNTMxYzEzNzk5ZjljODA4ODU2ODM4ZDY2NDBiODlj
-MmI1Y2Y2IE1vbiBTZXAgMTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVo
-QHlvY3RvcHJvamVjdC5vcmc+CkRhdGU6IEZyaSwgMSBKYW4gMjAyNyAwNToyODo0MCArMDAwMApT
-dWJqZWN0OiBbUEFUQ0hdIHB5dGhvbjMtYXR0cnM6IHVwZ3JhZGUgMjYuMS4wIC0+IDI2LjIuMApN
-SU1FLVZlcnNpb246IDEuMApDb250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgK
-Q29udGVudC1UcmFuc2Zlci1FbmNvZGluZzogOGJpdAoKPCEtLQpEbyAqTk9UKiBhZGQgY2hhbmdl
-bG9nIGVudHJpZXMgaGVyZSEKClRoaXMgY2hhbmdlbG9nIGlzIG1hbmFnZWQgYnkgdG93bmNyaWVy
-IGFuZCBpcyBjb21waWxlZCBhdCByZWxlYXNlIHRpbWUuCgpTZWUgaHR0cHM6Ly9naXRodWIuY29t
-L3B5dGhvbi0KYXR0cnMvYXR0cnMvYmxvYi9tYWluLy5naXRodWIvQ09OVFJJQlVUSU5HLm1kI2No
-YW5nZWxvZyBmb3IgZGV0YWlscy4KLS0+CgojIyBbMjYuMi4wXShodHRwczovL2dpdGh1Yi5jb20v
-cHl0aG9uLWF0dHJzL2F0dHJzL3RyZWUvMjYuMi4wKSAtIDIwMjYtMTItMzEKIyMjIENoYW5nZXMK
-Ci0gQ29udmVydGVycyBjYW4gbm93IGJlIHByb3ZpZGVkIGFzIGEgZGVjb3JhdG9yIHRvIHRoZSBm
-aWVsZC4KICBbIzE1NDFdKCApCi0gVGhlIGltcG9ydCB0aW1lIGZvciBgaW1wb3J0IGF0dHJgIGFu
-ZCBgaW1wb3J0IGF0dHJzYCBoYXMgYmVlbiBfc2lnbmlmaWNhbnRseV8KICBpbXByb3ZlZCBieSBt
-YWtpbmcgZXhwZW5zaXZlIGltcG9ydHMgbGF6eS4KICBbIzE1NDddKCApCi0gQWRkZWQgc3VwcG9y
-dCBmb3IgUHl0aG9uIDMuMTUuCiAgWyMxNTY0XSggKQotIEFkZGVkIG5ldyB2YWxpZGF0b3IgYGF0
-dHJzLnZhbGlkYXRvcnMubmUoKWAgKG5vdCBlcXVhbCkuCiAgWyMxNTcxXSggKQotIGBhdHRycy5m
-aWVsZChvbl9zZXRhdHRyPeKApilgIGhvb2tzIGNhbiBub3cgYmUgZ2VuZXJhdG9yIGZ1bmN0aW9u
-cyB0byBydW4gY29kZQogIGJlZm9yZSBhbmQgYWZ0ZXIgYW4gYXR0cmlidXRlIGlzIHNldCBhbmQg
-d2hvc2UgeWllbGQgdmFsdWUgaXMgdXNlZCBhcyB0aGUKICB2YWx1ZSB0byBzZXQgdGhlIGF0dHJp
-YnV0ZSB0by4KICBbIzE1OTJdKCApCi0gVW5pbXBvcnRlZCBgdHlwaW5nLkNsYXNzVmFyYCBhbm5v
-dGF0aW9ucyBjcmVhdGVkIGFzIGZvcndhcmQgcmVmZXJlbmNlcyBhcmUgbm93CiAgZGV0ZWN0ZWQg
-YXMgY2xhc3MgdmFyaWFibGVzLgogIFsjMTU5M10oICkKLSBSZW1vdmVkIHN1cHBvcnQgZm9yIFB5
-dGhvbiAzLjkuCiAgWyMxNjAzXSggKQotIFRoZSBkdW5kZXIgbWV0aG9kcyBvZiBgYXR0cnMuZXZv
-bHZlKClgIGFyZW4ndCBtYW5nbGVkIGFueW1vcmUuCiAgWyMxNjA2XSggKQotIEltcHJvdmVkIGBh
-dHRycy5hc3R1cGxlKClgIHBlcmZvcm1hbmNlIGZvciBhdG9taWMgdmFsdWVzIG5lc3RlZCBpbiBz
-ZXF1ZW5jZXMKICBieSBhdm9pZGluZyB1bm5lY2Vzc2FyeSBhdHRycy1jbGFzcyBkZXRlY3Rpb24u
-CiAgWyMxNjM2XSggKQotIEltcHJvdmUgYGF0dHJzLmFzdHVwbGUoKWAgcGVyZm9ybWFuY2UgZm9y
-IGRpY3Rpb25hcnkga2V5cyBhbmQgdmFsdWVzIG9mIGV4YWN0CiAgYXRvbWljIHR5cGVzIGJ5IGF2
-b2lkaW5nIHJlZHVuZGFudCBfYXR0cnNfLWNsYXNzIGRldGVjdGlvbi4KICBbIzE2NDZdKCApCi0g
-V2hpbGUgc3Ryb25nbHkgaW5hZHZpc2FibGUsIGBmcm9tIGF0dHIocykgaW1wb3J0ICpgIGRvZXMg
-bm90IGNyYXNoIGFueW1vcmUuCiAgWyMxNjcxXSggKQotIFR5cGUtY2hlY2tlcnMgY2FuIG5vdyBy
-ZWNvZ25pemUgYGF0dHJzLkNvbnZlcnRlcmAgaW5zdGFuY2VzIGFzIGJlaW5nIGNhbGxhYmxlLgog
-IFsjMTY3NV0oICkKLSBgYXR0cnMuYXNkaWN0KClgIG5vdyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVm
-LnByb3h5KClgIG9iamVjdHMgKGxpa2UgYGFzdHVwbGUoKWAKICBkb2VzKS4KICBbIzE2NzhdKCAp
-Ci0gSW52YWxpZCBmaWVsZCBuYW1lcyBhbmQgaW5pdGlhbGl6ZXIgcGFyYW1ldGVyIG5hbWVzIG5v
-dyByYWlzZQogIGBhdHRycy5leGNlcHRpb25zLklsbGVnYWxGaWVsZE5hbWVFcnJvcmAgaW5zdGVh
-ZCBvZiBhIGBTeW50YXhFcnJvcmAgd2hlbiB5b3UKICBkZWZpbmUgdGhlIGNsYXNzLgogIFsjMTY3
-OV0oICkKLSBgYXR0cnMuc2V0dGVycy5OT19PUGAgbm93IGhhcyBhIHJlYWRhYmxlIHJlcHIgYW5k
-IGtlZXBzIGl0cyBpZGVudGl0eSB3aGVuIGl0CiAgaXMgY29waWVkIG9yIHBpY2tsZWQuCiAgUHJl
-dmlvdXNseSwgc2V0dGluZyBhIGZpZWxkIHdpdGggYG9uX3NldGF0dHI9YXR0cnMuc2V0dGVycy5O
-T19PUGAgcmFpc2VkIGEKICBgVHlwZUVycm9yYCBpZiBhICpmaWVsZF90cmFuc2Zvcm1lciogaGFk
-IGRlZXAtY29waWVkIGl0cyBgYXR0cnMuQXR0cmlidXRlYC4KICBbIzE2ODFdKCApCi0gQWRkZWQg
-YGF0dHJzLktXX09OTFlgIHRvIG1ha2Ugc3Vic2VxdWVudCBmaWVsZHMgaW4gdGhlIHNhbWUgY2xh
-c3Mga2V5d29yZC1vbmx5CiAgYnkgZGVmYXVsdC4KICBbIzE2ODJdKCApCi0gVGhlIGdlbmVyYXRl
-ZCBgX19yZXByX18oKWAgbm93IHNob3dzIGAuLi5gIGZvciB0b28tZGVlcGx5IG5lc3RlZCBpbnN0
-YW5jZXMKICBpbnN0ZWFkIG9mIHJhaXNpbmcgYFJlY3Vyc2lvbkVycm9yYC4KCiAgVGhlIG5lY2Vz
-c2FyeSByZWZhY3RvcmluZ3MgYWxzbyBpbXByb3ZlZCBjbGFzcy1nZW5lcmF0aW9uIHBlcmZvcm1h
-bmNlIGJ5CiAgMjDigJMzMCUuCiAgWyMxNjg1XSggKQotIGBhdHRycy5hc3R1cGxlKClgIG5vdyBh
-bHNvIGFwcGxpZXMgKmZpbHRlciogdG8gX2F0dHJzXyBpbnN0YW5jZXMgdGhhdCBhcmUKICBkaWN0
-aW9uYXJ5IGtleXMgb3IgdmFsdWVzLgogIFsjMTY4OF0oICkKLSBgYXR0cnMuYXN0dXBsZSgpYCBu
-b3cgYWxzbyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVmLnByb3h5KClgIG9iamVjdHMgdGhhdCBhcmUK
-ICBkaXJlY3QgZmllbGQgdmFsdWVzLCBub3Qgb25seSBpbnRvIHRob3NlIGluIGNvbGxlY3Rpb25z
-LgogIFsjMTY5MF0oICkKLSBgYXR0cnMuYXNkaWN0KClgIGFuZCBgYXR0cnMuYXN0dXBsZSgpYCBh
-cmUgbm93IGZhc3RlciBmb3IgY29tbW9uIHVzZSBjYXNlcy4KICBbIzE2OTFdKCApCi0gYGF0dHJz
-LmNvbnZlcnRlcnMucGlwZSgpYCBub3cga2VlcHMgdGhlIHJldHVybiB0eXBlIGFubm90YXRpb24g
-aWYgdGhlIGxhc3QKICBjb252ZXJ0ZXIgaXMgYW4gYGF0dHJzLkNvbnZlcnRlcmAgb24gYWxsIFB5
-dGhvbiB2ZXJzaW9ucyAzLjExIGFuZCBsYXRlci4KICBbIzE2OTNdKCApCi0gRmllbGRzIGNhbiBu
-b3cgYmUgY2FsbGVkIG9yIGFsaWFzZWQgdG8gYGF0dHJfZGljdGAgd2l0aG91dCBicmVha2luZyB0
-aGUKICBnZW5lcmF0ZWQgYF9faW5pdF9fYC4KICBbIzE2OTRdKCApCi0gVGhlIHR5cGUgaGludCBm
-b3IgYGF0dHJzLkF0dHJpYnV0ZS5vbl9zZXRhdHRyYCBub3cgaW5jbHVkZXMgYE5vbmVgIGFuZAog
-IGBhdHRycy5zZXR0ZXJzLk5PX09QYC4KICBbIzE2OTVdKCApCi0tLQogLi4uL3B5dGhvbi97cHl0
-aG9uMy1hdHRyc18yNi4xLjAuYmIgPT4gcHl0aG9uMy1hdHRyc18yNi4yLjAuYmJ9IHwgMiArLQog
-MSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0
-YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi97cHl0aG9uMy1hdHRyc18yNi4xLjAuYmIgPT4gcHl0
-aG9uMy1hdHRyc18yNi4yLjAuYmJ9ICg4NSUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRl
-dnRvb2xzL3B5dGhvbi9weXRob24zLWF0dHJzXzI2LjEuMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0
-b29scy9weXRob24vcHl0aG9uMy1hdHRyc18yNi4yLjAuYmIKc2ltaWxhcml0eSBpbmRleCA4NSUK
-cmVuYW1lIGZyb20gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWF0dHJzXzI2
-LjEuMC5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWF0
-dHJzXzI2LjIuMC5iYgppbmRleCAxYzI4ODA5NzI4Li5lMDg0NGZlMWMwIDEwMDY0NAotLS0gYS9t
-ZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtYXR0cnNfMjYuMS4wLmJiCisrKyBi
-L21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1hdHRyc18yNi4yLjAuYmIKQEAg
-LTMsNyArMyw3IEBAIEhPTUVQQUdFID0gImh0dHA6Ly93d3cuYXR0cnMub3JnLyIKIExJQ0VOU0Ug
-PSAiTUlUIgogTElDX0ZJTEVTX0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRTttZDU9NWU1NTczMTgy
-NGNmOTIwNWNmYWJlYWI5YTA2MDA4ODciCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJkMDNjZWI4
-OWNiMzIyYThmZDcwNmQ0ZmI5MTk0MDczN2I2NjQyYWEzNjk5OGZlMTMwYTliYzk2Yzk4NWVmZjMy
-IgorU1JDX1VSSVtzaGEyNTZzdW1dID0gIjZlMTk4NzZlY2UxZDhiZDUwMjBkMGI2NjQ3OGI0MTQy
-ZTFlMjRiYTMzYTk4ZTU2MTI0ZjNmZWMxMDRiNWZjYjIiCiAKIGluaGVyaXQgcHlwaSBwdGVzdC1w
-eXRob24tcHl0ZXN0IHB5dGhvbl9oYXRjaGxpbmcKIAotLSAKMi40Ny4xCgo=
+Hello,
 
---===============8354420291577272640==
+this email is a notification from the Auto Upgrade Helper
+that the automatic attempt to upgrade the recipe(s) *spirv-llvm-translator* to *23.1.5* has Succeeded.
+
+Next steps:
+    - apply the patch: git am 0001-spirv-llvm-translator-upgrade-23.1.2-23.1.5.patch
+    - check the changes to upstream patches and summarize them in the commit message,
+    - compile an image that contains the package
+    - perform some basic sanity tests
+    - amend the patch and sign it off: git commit -s --reset-author --amend
+    - send it to the appropriate mailing list
+
+Alternatively, if you believe the recipe should not be upgraded at this time,
+you can fill RECIPE_NO_UPDATE_REASON in respective recipe file so that
+automatic upgrades would no longer be attempted.
+
+Please review the attached files for further information and build/update failures.
+Any problem please file a bug at https://bugzilla.yoctoproject.org/enter_bug.cgi?product=Automated%20Update%20Handler
+
+Regards,
+The Upgrade Helper
+
+-- >8 --
+From 10b1f6a210acb489eb374182d01ed3413824d998 Mon Sep 17 00:00:00 2001
+From: Upgrade Helper <auh@yoctoproject.org>
+Date: Fri, 1 Jan 2027 05:42:47 +0000
+Subject: [PATCH] spirv-llvm-translator: upgrade 23.1.2 -> 23.1.5
+
+[Backport to 23] Emit NonSemantic.IGCA TargetArchitecture (#4215)
+[llvm_release_23][CI] Disable Debug builds and in-tree Linux build
+[Backport to 23] Allow OpCompositeConstruct of a vector from one constituent
+with SPV_EXT_long_vector (#4194)
+[Backport to 23] Fix reverse translation of OpCompositeConstruct with vector
+constituents (#4195)
+[Backport to 23] Lower struct-returning __spirv_ builtins to sret for all source
+versions (#4213)
+[Backport to 23] Reject FPRoundingMode on SPV_INTEL_fp_conversions opcodes
+(#4031)
+[Backport to 23] Emit SPV_EXT_bfloat16_arithmetic instead of
+SPV_INTEL_bfloat16_arithmetic (#3966)
+[Backport to 23] Translate branch weight metadata to and from
+`OpBranchConditional` (#4010)
+[Backport to 23] Add support for SPV_INTEL_subgroup_bitcast_shuffle (#4022)
+[CI] Pin SPIRV-Tools to v2026.3 on llvm_release_230
+[Backport to 23] Rework translation of memset to restore better performance
+(#4062)
+[Backport to 23] Emit FPFastMathMode for Call (#3912)
+---
+ ...lvm-translator_23.1.2.bb => spirv-llvm-translator_23.1.5.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta/recipes-graphics/spir/{spirv-llvm-translator_23.1.2.bb => spirv-llvm-translator_23.1.5.bb} (94%)
+
+diff --git a/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.2.bb b/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.5.bb
+similarity index 94%
+rename from meta/recipes-graphics/spir/spirv-llvm-translator_23.1.2.bb
+rename to meta/recipes-graphics/spir/spirv-llvm-translator_23.1.5.bb
+index a428d559bf..7b49bde0be 100644
+--- a/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.2.bb
++++ b/meta/recipes-graphics/spir/spirv-llvm-translator_23.1.5.bb
+@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.TXT;md5=47e311aa9caedd1b3abf098bd7814d1d"
+ 
+ # pattern: llvm_branch_200, currently there are no minor releases, so, no llvm_branch_201
+ SPIRV_BRANCH = "llvm_release_230"
+-SRCREV = "e65dde28ce8f12ef7245914fa2850260328669e4"
++SRCREV = "0b5caf07c36ca31404344460e658a0c0be0669b6"
+ SRC_URI = " \
+     git://github.com/KhronosGroup/SPIRV-LLVM-Translator;protocol=https;branch=${SPIRV_BRANCH};tag=v${PV} \
+ "
+-- 
+2.47.1
+
+
+--===============7678230835902948896==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="spirv-llvm-translator-changelog.txt"
+
+[Backport to 23] Emit NonSemantic.IGCA TargetArchitecture (#4215)
+[llvm_release_23][CI] Disable Debug builds and in-tree Linux build
+[Backport to 23] Allow OpCompositeConstruct of a vector from one constituent
+with SPV_EXT_long_vector (#4194)
+[Backport to 23] Fix reverse translation of OpCompositeConstruct with vector
+constituents (#4195)
+[Backport to 23] Lower struct-returning __spirv_ builtins to sret for all source
+versions (#4213)
+[Backport to 23] Reject FPRoundingMode on SPV_INTEL_fp_conversions opcodes
+(#4031)
+[Backport to 23] Emit SPV_EXT_bfloat16_arithmetic instead of
+SPV_INTEL_bfloat16_arithmetic (#3966)
+[Backport to 23] Translate branch weight metadata to and from
+`OpBranchConditional` (#4010)
+[Backport to 23] Add support for SPV_INTEL_subgroup_bitcast_shuffle (#4022)
+[CI] Pin SPIRV-Tools to v2026.3 on llvm_release_230
+[Backport to 23] Rework translation of memset to restore better performance
+(#4062)
+[Backport to 23] Emit FPFastMathMode for Call (#3912)
+
+--===============7678230835902948896==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-python3-attrs-upgrade-26.1.0-26.2.0.patch"
+ filename="0001-spirv-llvm-translator-upgrade-23.1.2-23.1.5.patch"
 
-RnJvbSA5NDFkNTMxYzEzNzk5ZjljODA4ODU2ODM4ZDY2NDBiODljMmI1Y2Y2IE1vbiBTZXAgMTcg
+RnJvbSAxMGIxZjZhMjEwYWNiNDg5ZWIzNzQxODJkMDFlZDM0MTM4MjRkOTk4IE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IEZyaSwgMSBKYW4gMjAyNyAwNToyODo0MCArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
-dGhvbjMtYXR0cnM6IHVwZ3JhZGUgMjYuMS4wIC0+IDI2LjIuMApNSU1FLVZlcnNpb246IDEuMApD
-b250ZW50LVR5cGU6IHRleHQvcGxhaW47IGNoYXJzZXQ9VVRGLTgKQ29udGVudC1UcmFuc2Zlci1F
-bmNvZGluZzogOGJpdAoKPCEtLQpEbyAqTk9UKiBhZGQgY2hhbmdlbG9nIGVudHJpZXMgaGVyZSEK
-ClRoaXMgY2hhbmdlbG9nIGlzIG1hbmFnZWQgYnkgdG93bmNyaWVyIGFuZCBpcyBjb21waWxlZCBh
-dCByZWxlYXNlIHRpbWUuCgpTZWUgaHR0cHM6Ly9naXRodWIuY29tL3B5dGhvbi0KYXR0cnMvYXR0
-cnMvYmxvYi9tYWluLy5naXRodWIvQ09OVFJJQlVUSU5HLm1kI2NoYW5nZWxvZyBmb3IgZGV0YWls
-cy4KLS0+CgojIyBbMjYuMi4wXShodHRwczovL2dpdGh1Yi5jb20vcHl0aG9uLWF0dHJzL2F0dHJz
-L3RyZWUvMjYuMi4wKSAtIDIwMjYtMTItMzEKIyMjIENoYW5nZXMKCi0gQ29udmVydGVycyBjYW4g
-bm93IGJlIHByb3ZpZGVkIGFzIGEgZGVjb3JhdG9yIHRvIHRoZSBmaWVsZC4KICBbIzE1NDFdKCAp
-Ci0gVGhlIGltcG9ydCB0aW1lIGZvciBgaW1wb3J0IGF0dHJgIGFuZCBgaW1wb3J0IGF0dHJzYCBo
-YXMgYmVlbiBfc2lnbmlmaWNhbnRseV8KICBpbXByb3ZlZCBieSBtYWtpbmcgZXhwZW5zaXZlIGlt
-cG9ydHMgbGF6eS4KICBbIzE1NDddKCApCi0gQWRkZWQgc3VwcG9ydCBmb3IgUHl0aG9uIDMuMTUu
-CiAgWyMxNTY0XSggKQotIEFkZGVkIG5ldyB2YWxpZGF0b3IgYGF0dHJzLnZhbGlkYXRvcnMubmUo
-KWAgKG5vdCBlcXVhbCkuCiAgWyMxNTcxXSggKQotIGBhdHRycy5maWVsZChvbl9zZXRhdHRyPeKA
-pilgIGhvb2tzIGNhbiBub3cgYmUgZ2VuZXJhdG9yIGZ1bmN0aW9ucyB0byBydW4gY29kZQogIGJl
-Zm9yZSBhbmQgYWZ0ZXIgYW4gYXR0cmlidXRlIGlzIHNldCBhbmQgd2hvc2UgeWllbGQgdmFsdWUg
-aXMgdXNlZCBhcyB0aGUKICB2YWx1ZSB0byBzZXQgdGhlIGF0dHJpYnV0ZSB0by4KICBbIzE1OTJd
-KCApCi0gVW5pbXBvcnRlZCBgdHlwaW5nLkNsYXNzVmFyYCBhbm5vdGF0aW9ucyBjcmVhdGVkIGFz
-IGZvcndhcmQgcmVmZXJlbmNlcyBhcmUgbm93CiAgZGV0ZWN0ZWQgYXMgY2xhc3MgdmFyaWFibGVz
-LgogIFsjMTU5M10oICkKLSBSZW1vdmVkIHN1cHBvcnQgZm9yIFB5dGhvbiAzLjkuCiAgWyMxNjAz
-XSggKQotIFRoZSBkdW5kZXIgbWV0aG9kcyBvZiBgYXR0cnMuZXZvbHZlKClgIGFyZW4ndCBtYW5n
-bGVkIGFueW1vcmUuCiAgWyMxNjA2XSggKQotIEltcHJvdmVkIGBhdHRycy5hc3R1cGxlKClgIHBl
-cmZvcm1hbmNlIGZvciBhdG9taWMgdmFsdWVzIG5lc3RlZCBpbiBzZXF1ZW5jZXMKICBieSBhdm9p
-ZGluZyB1bm5lY2Vzc2FyeSBhdHRycy1jbGFzcyBkZXRlY3Rpb24uCiAgWyMxNjM2XSggKQotIElt
-cHJvdmUgYGF0dHJzLmFzdHVwbGUoKWAgcGVyZm9ybWFuY2UgZm9yIGRpY3Rpb25hcnkga2V5cyBh
-bmQgdmFsdWVzIG9mIGV4YWN0CiAgYXRvbWljIHR5cGVzIGJ5IGF2b2lkaW5nIHJlZHVuZGFudCBf
-YXR0cnNfLWNsYXNzIGRldGVjdGlvbi4KICBbIzE2NDZdKCApCi0gV2hpbGUgc3Ryb25nbHkgaW5h
-ZHZpc2FibGUsIGBmcm9tIGF0dHIocykgaW1wb3J0ICpgIGRvZXMgbm90IGNyYXNoIGFueW1vcmUu
-CiAgWyMxNjcxXSggKQotIFR5cGUtY2hlY2tlcnMgY2FuIG5vdyByZWNvZ25pemUgYGF0dHJzLkNv
-bnZlcnRlcmAgaW5zdGFuY2VzIGFzIGJlaW5nIGNhbGxhYmxlLgogIFsjMTY3NV0oICkKLSBgYXR0
-cnMuYXNkaWN0KClgIG5vdyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVmLnByb3h5KClgIG9iamVjdHMg
-KGxpa2UgYGFzdHVwbGUoKWAKICBkb2VzKS4KICBbIzE2NzhdKCApCi0gSW52YWxpZCBmaWVsZCBu
-YW1lcyBhbmQgaW5pdGlhbGl6ZXIgcGFyYW1ldGVyIG5hbWVzIG5vdyByYWlzZQogIGBhdHRycy5l
-eGNlcHRpb25zLklsbGVnYWxGaWVsZE5hbWVFcnJvcmAgaW5zdGVhZCBvZiBhIGBTeW50YXhFcnJv
-cmAgd2hlbiB5b3UKICBkZWZpbmUgdGhlIGNsYXNzLgogIFsjMTY3OV0oICkKLSBgYXR0cnMuc2V0
-dGVycy5OT19PUGAgbm93IGhhcyBhIHJlYWRhYmxlIHJlcHIgYW5kIGtlZXBzIGl0cyBpZGVudGl0
-eSB3aGVuIGl0CiAgaXMgY29waWVkIG9yIHBpY2tsZWQuCiAgUHJldmlvdXNseSwgc2V0dGluZyBh
-IGZpZWxkIHdpdGggYG9uX3NldGF0dHI9YXR0cnMuc2V0dGVycy5OT19PUGAgcmFpc2VkIGEKICBg
-VHlwZUVycm9yYCBpZiBhICpmaWVsZF90cmFuc2Zvcm1lciogaGFkIGRlZXAtY29waWVkIGl0cyBg
-YXR0cnMuQXR0cmlidXRlYC4KICBbIzE2ODFdKCApCi0gQWRkZWQgYGF0dHJzLktXX09OTFlgIHRv
-IG1ha2Ugc3Vic2VxdWVudCBmaWVsZHMgaW4gdGhlIHNhbWUgY2xhc3Mga2V5d29yZC1vbmx5CiAg
-YnkgZGVmYXVsdC4KICBbIzE2ODJdKCApCi0gVGhlIGdlbmVyYXRlZCBgX19yZXByX18oKWAgbm93
-IHNob3dzIGAuLi5gIGZvciB0b28tZGVlcGx5IG5lc3RlZCBpbnN0YW5jZXMKICBpbnN0ZWFkIG9m
-IHJhaXNpbmcgYFJlY3Vyc2lvbkVycm9yYC4KCiAgVGhlIG5lY2Vzc2FyeSByZWZhY3RvcmluZ3Mg
-YWxzbyBpbXByb3ZlZCBjbGFzcy1nZW5lcmF0aW9uIHBlcmZvcm1hbmNlIGJ5CiAgMjDigJMzMCUu
-CiAgWyMxNjg1XSggKQotIGBhdHRycy5hc3R1cGxlKClgIG5vdyBhbHNvIGFwcGxpZXMgKmZpbHRl
-ciogdG8gX2F0dHJzXyBpbnN0YW5jZXMgdGhhdCBhcmUKICBkaWN0aW9uYXJ5IGtleXMgb3IgdmFs
-dWVzLgogIFsjMTY4OF0oICkKLSBgYXR0cnMuYXN0dXBsZSgpYCBub3cgYWxzbyBkZXNjZW5kcyBp
-bnRvIGB3ZWFrcmVmLnByb3h5KClgIG9iamVjdHMgdGhhdCBhcmUKICBkaXJlY3QgZmllbGQgdmFs
-dWVzLCBub3Qgb25seSBpbnRvIHRob3NlIGluIGNvbGxlY3Rpb25zLgogIFsjMTY5MF0oICkKLSBg
-YXR0cnMuYXNkaWN0KClgIGFuZCBgYXR0cnMuYXN0dXBsZSgpYCBhcmUgbm93IGZhc3RlciBmb3Ig
-Y29tbW9uIHVzZSBjYXNlcy4KICBbIzE2OTFdKCApCi0gYGF0dHJzLmNvbnZlcnRlcnMucGlwZSgp
-YCBub3cga2VlcHMgdGhlIHJldHVybiB0eXBlIGFubm90YXRpb24gaWYgdGhlIGxhc3QKICBjb252
-ZXJ0ZXIgaXMgYW4gYGF0dHJzLkNvbnZlcnRlcmAgb24gYWxsIFB5dGhvbiB2ZXJzaW9ucyAzLjEx
-IGFuZCBsYXRlci4KICBbIzE2OTNdKCApCi0gRmllbGRzIGNhbiBub3cgYmUgY2FsbGVkIG9yIGFs
-aWFzZWQgdG8gYGF0dHJfZGljdGAgd2l0aG91dCBicmVha2luZyB0aGUKICBnZW5lcmF0ZWQgYF9f
-aW5pdF9fYC4KICBbIzE2OTRdKCApCi0gVGhlIHR5cGUgaGludCBmb3IgYGF0dHJzLkF0dHJpYnV0
-ZS5vbl9zZXRhdHRyYCBub3cgaW5jbHVkZXMgYE5vbmVgIGFuZAogIGBhdHRycy5zZXR0ZXJzLk5P
-X09QYC4KICBbIzE2OTVdKCApCi0tLQogLi4uL3B5dGhvbi97cHl0aG9uMy1hdHRyc18yNi4xLjAu
-YmIgPT4gcHl0aG9uMy1hdHRyc18yNi4yLjAuYmJ9IHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEg
-aW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWRldnRvb2xz
-L3B5dGhvbi97cHl0aG9uMy1hdHRyc18yNi4xLjAuYmIgPT4gcHl0aG9uMy1hdHRyc18yNi4yLjAu
-YmJ9ICg4NSUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRo
-b24zLWF0dHJzXzI2LjEuMC5iYiBiL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9u
-My1hdHRyc18yNi4yLjAuYmIKc2ltaWxhcml0eSBpbmRleCA4NSUKcmVuYW1lIGZyb20gbWV0YS9y
-ZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWF0dHJzXzI2LjEuMC5iYgpyZW5hbWUgdG8g
-bWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLWF0dHJzXzI2LjIuMC5iYgppbmRl
-eCAxYzI4ODA5NzI4Li5lMDg0NGZlMWMwIDEwMDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtZGV2dG9v
-bHMvcHl0aG9uL3B5dGhvbjMtYXR0cnNfMjYuMS4wLmJiCisrKyBiL21ldGEvcmVjaXBlcy1kZXZ0
-b29scy9weXRob24vcHl0aG9uMy1hdHRyc18yNi4yLjAuYmIKQEAgLTMsNyArMyw3IEBAIEhPTUVQ
-QUdFID0gImh0dHA6Ly93d3cuYXR0cnMub3JnLyIKIExJQ0VOU0UgPSAiTUlUIgogTElDX0ZJTEVT
-X0NIS1NVTSA9ICJmaWxlOi8vTElDRU5TRTttZDU9NWU1NTczMTgyNGNmOTIwNWNmYWJlYWI5YTA2
-MDA4ODciCiAKLVNSQ19VUklbc2hhMjU2c3VtXSA9ICJkMDNjZWI4OWNiMzIyYThmZDcwNmQ0ZmI5
-MTk0MDczN2I2NjQyYWEzNjk5OGZlMTMwYTliYzk2Yzk4NWVmZjMyIgorU1JDX1VSSVtzaGEyNTZz
-dW1dID0gIjZlMTk4NzZlY2UxZDhiZDUwMjBkMGI2NjQ3OGI0MTQyZTFlMjRiYTMzYTk4ZTU2MTI0
-ZjNmZWMxMDRiNWZjYjIiCiAKIGluaGVyaXQgcHlwaSBwdGVzdC1weXRob24tcHl0ZXN0IHB5dGhv
-bl9oYXRjaGxpbmcKIAotLSAKMi40Ny4xCgo=
+CkRhdGU6IEZyaSwgMSBKYW4gMjAyNyAwNTo0Mjo0NyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHNw
+aXJ2LWxsdm0tdHJhbnNsYXRvcjogdXBncmFkZSAyMy4xLjIgLT4gMjMuMS41CgpbQmFja3BvcnQg
+dG8gMjNdIEVtaXQgTm9uU2VtYW50aWMuSUdDQSBUYXJnZXRBcmNoaXRlY3R1cmUgKCM0MjE1KQpb
+bGx2bV9yZWxlYXNlXzIzXVtDSV0gRGlzYWJsZSBEZWJ1ZyBidWlsZHMgYW5kIGluLXRyZWUgTGlu
+dXggYnVpbGQKW0JhY2twb3J0IHRvIDIzXSBBbGxvdyBPcENvbXBvc2l0ZUNvbnN0cnVjdCBvZiBh
+IHZlY3RvciBmcm9tIG9uZSBjb25zdGl0dWVudAp3aXRoIFNQVl9FWFRfbG9uZ192ZWN0b3IgKCM0
+MTk0KQpbQmFja3BvcnQgdG8gMjNdIEZpeCByZXZlcnNlIHRyYW5zbGF0aW9uIG9mIE9wQ29tcG9z
+aXRlQ29uc3RydWN0IHdpdGggdmVjdG9yCmNvbnN0aXR1ZW50cyAoIzQxOTUpCltCYWNrcG9ydCB0
+byAyM10gTG93ZXIgc3RydWN0LXJldHVybmluZyBfX3NwaXJ2XyBidWlsdGlucyB0byBzcmV0IGZv
+ciBhbGwgc291cmNlCnZlcnNpb25zICgjNDIxMykKW0JhY2twb3J0IHRvIDIzXSBSZWplY3QgRlBS
+b3VuZGluZ01vZGUgb24gU1BWX0lOVEVMX2ZwX2NvbnZlcnNpb25zIG9wY29kZXMKKCM0MDMxKQpb
+QmFja3BvcnQgdG8gMjNdIEVtaXQgU1BWX0VYVF9iZmxvYXQxNl9hcml0aG1ldGljIGluc3RlYWQg
+b2YKU1BWX0lOVEVMX2JmbG9hdDE2X2FyaXRobWV0aWMgKCMzOTY2KQpbQmFja3BvcnQgdG8gMjNd
+IFRyYW5zbGF0ZSBicmFuY2ggd2VpZ2h0IG1ldGFkYXRhIHRvIGFuZCBmcm9tCmBPcEJyYW5jaENv
+bmRpdGlvbmFsYCAoIzQwMTApCltCYWNrcG9ydCB0byAyM10gQWRkIHN1cHBvcnQgZm9yIFNQVl9J
+TlRFTF9zdWJncm91cF9iaXRjYXN0X3NodWZmbGUgKCM0MDIyKQpbQ0ldIFBpbiBTUElSVi1Ub29s
+cyB0byB2MjAyNi4zIG9uIGxsdm1fcmVsZWFzZV8yMzAKW0JhY2twb3J0IHRvIDIzXSBSZXdvcmsg
+dHJhbnNsYXRpb24gb2YgbWVtc2V0IHRvIHJlc3RvcmUgYmV0dGVyIHBlcmZvcm1hbmNlCigjNDA2
+MikKW0JhY2twb3J0IHRvIDIzXSBFbWl0IEZQRmFzdE1hdGhNb2RlIGZvciBDYWxsICgjMzkxMikK
+LS0tCiAuLi5sdm0tdHJhbnNsYXRvcl8yMy4xLjIuYmIgPT4gc3BpcnYtbGx2bS10cmFuc2xhdG9y
+XzIzLjEuNS5iYn0gfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVs
+ZXRpb24oLSkKIHJlbmFtZSBtZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc3Bpci97c3BpcnYtbGx2bS10
+cmFuc2xhdG9yXzIzLjEuMi5iYiA9PiBzcGlydi1sbHZtLXRyYW5zbGF0b3JfMjMuMS41LmJifSAo
+OTQlKQoKZGlmZiAtLWdpdCBhL21ldGEvcmVjaXBlcy1ncmFwaGljcy9zcGlyL3NwaXJ2LWxsdm0t
+dHJhbnNsYXRvcl8yMy4xLjIuYmIgYi9tZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc3Bpci9zcGlydi1s
+bHZtLXRyYW5zbGF0b3JfMjMuMS41LmJiCnNpbWlsYXJpdHkgaW5kZXggOTQlCnJlbmFtZSBmcm9t
+IG1ldGEvcmVjaXBlcy1ncmFwaGljcy9zcGlyL3NwaXJ2LWxsdm0tdHJhbnNsYXRvcl8yMy4xLjIu
+YmIKcmVuYW1lIHRvIG1ldGEvcmVjaXBlcy1ncmFwaGljcy9zcGlyL3NwaXJ2LWxsdm0tdHJhbnNs
+YXRvcl8yMy4xLjUuYmIKaW5kZXggYTQyOGQ1NTliZi4uN2I0OWJkZTBiZSAxMDA2NDQKLS0tIGEv
+bWV0YS9yZWNpcGVzLWdyYXBoaWNzL3NwaXIvc3BpcnYtbGx2bS10cmFuc2xhdG9yXzIzLjEuMi5i
+YgorKysgYi9tZXRhL3JlY2lwZXMtZ3JhcGhpY3Mvc3Bpci9zcGlydi1sbHZtLXRyYW5zbGF0b3Jf
+MjMuMS41LmJiCkBAIC02LDcgKzYsNyBAQCBMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNF
+TlNFLlRYVDttZDU9NDdlMzExYWE5Y2FlZGQxYjNhYmYwOThiZDc4MTRkMWQiCiAKICMgcGF0dGVy
+bjogbGx2bV9icmFuY2hfMjAwLCBjdXJyZW50bHkgdGhlcmUgYXJlIG5vIG1pbm9yIHJlbGVhc2Vz
+LCBzbywgbm8gbGx2bV9icmFuY2hfMjAxCiBTUElSVl9CUkFOQ0ggPSAibGx2bV9yZWxlYXNlXzIz
+MCIKLVNSQ1JFViA9ICJlNjVkZGUyOGNlOGYxMmVmNzI0NTkxNGZhMjg1MDI2MDMyODY2OWU0Igor
+U1JDUkVWID0gIjBiNWNhZjA3YzM2Y2EzMTQwNDM0NDQ2MGU2NThhMGMwYmUwNjY5YjYiCiBTUkNf
+VVJJID0gIiBcCiAgICAgZ2l0Oi8vZ2l0aHViLmNvbS9LaHJvbm9zR3JvdXAvU1BJUlYtTExWTS1U
+cmFuc2xhdG9yO3Byb3RvY29sPWh0dHBzO2JyYW5jaD0ke1NQSVJWX0JSQU5DSH07dGFnPXYke1BW
+fSBcCiAiCi0tIAoyLjQ3LjEKCg==
 
---===============8354420291577272640==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="buildhistory-diff.txt"
-
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: FILELIST: directory renamed /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info -> /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info, directory renamed /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info/licenses
-Changes to packages/x86-64-v3-poky-linux/python3-attrs (sysroot):
-  /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info moved to /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info
-
---===============8354420291577272640==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="python3-attrs-changelog.txt"
-
-PCEtLQpEbyAqTk9UKiBhZGQgY2hhbmdlbG9nIGVudHJpZXMgaGVyZSEKClRoaXMgY2hhbmdlbG9n
-IGlzIG1hbmFnZWQgYnkgdG93bmNyaWVyIGFuZCBpcyBjb21waWxlZCBhdCByZWxlYXNlIHRpbWUu
-CgpTZWUgaHR0cHM6Ly9naXRodWIuY29tL3B5dGhvbi0KYXR0cnMvYXR0cnMvYmxvYi9tYWluLy5n
-aXRodWIvQ09OVFJJQlVUSU5HLm1kI2NoYW5nZWxvZyBmb3IgZGV0YWlscy4KLS0+CgojIyBbMjYu
-Mi4wXShodHRwczovL2dpdGh1Yi5jb20vcHl0aG9uLWF0dHJzL2F0dHJzL3RyZWUvMjYuMi4wKSAt
-IDIwMjYtMTItMzEKIyMjIENoYW5nZXMKCi0gQ29udmVydGVycyBjYW4gbm93IGJlIHByb3ZpZGVk
-IGFzIGEgZGVjb3JhdG9yIHRvIHRoZSBmaWVsZC4KICBbIzE1NDFdKCApCi0gVGhlIGltcG9ydCB0
-aW1lIGZvciBgaW1wb3J0IGF0dHJgIGFuZCBgaW1wb3J0IGF0dHJzYCBoYXMgYmVlbiBfc2lnbmlm
-aWNhbnRseV8KICBpbXByb3ZlZCBieSBtYWtpbmcgZXhwZW5zaXZlIGltcG9ydHMgbGF6eS4KICBb
-IzE1NDddKCApCi0gQWRkZWQgc3VwcG9ydCBmb3IgUHl0aG9uIDMuMTUuCiAgWyMxNTY0XSggKQot
-IEFkZGVkIG5ldyB2YWxpZGF0b3IgYGF0dHJzLnZhbGlkYXRvcnMubmUoKWAgKG5vdCBlcXVhbCku
-CiAgWyMxNTcxXSggKQotIGBhdHRycy5maWVsZChvbl9zZXRhdHRyPeKApilgIGhvb2tzIGNhbiBu
-b3cgYmUgZ2VuZXJhdG9yIGZ1bmN0aW9ucyB0byBydW4gY29kZQogIGJlZm9yZSBhbmQgYWZ0ZXIg
-YW4gYXR0cmlidXRlIGlzIHNldCBhbmQgd2hvc2UgeWllbGQgdmFsdWUgaXMgdXNlZCBhcyB0aGUK
-ICB2YWx1ZSB0byBzZXQgdGhlIGF0dHJpYnV0ZSB0by4KICBbIzE1OTJdKCApCi0gVW5pbXBvcnRl
-ZCBgdHlwaW5nLkNsYXNzVmFyYCBhbm5vdGF0aW9ucyBjcmVhdGVkIGFzIGZvcndhcmQgcmVmZXJl
-bmNlcyBhcmUgbm93CiAgZGV0ZWN0ZWQgYXMgY2xhc3MgdmFyaWFibGVzLgogIFsjMTU5M10oICkK
-LSBSZW1vdmVkIHN1cHBvcnQgZm9yIFB5dGhvbiAzLjkuCiAgWyMxNjAzXSggKQotIFRoZSBkdW5k
-ZXIgbWV0aG9kcyBvZiBgYXR0cnMuZXZvbHZlKClgIGFyZW4ndCBtYW5nbGVkIGFueW1vcmUuCiAg
-WyMxNjA2XSggKQotIEltcHJvdmVkIGBhdHRycy5hc3R1cGxlKClgIHBlcmZvcm1hbmNlIGZvciBh
-dG9taWMgdmFsdWVzIG5lc3RlZCBpbiBzZXF1ZW5jZXMKICBieSBhdm9pZGluZyB1bm5lY2Vzc2Fy
-eSBhdHRycy1jbGFzcyBkZXRlY3Rpb24uCiAgWyMxNjM2XSggKQotIEltcHJvdmUgYGF0dHJzLmFz
-dHVwbGUoKWAgcGVyZm9ybWFuY2UgZm9yIGRpY3Rpb25hcnkga2V5cyBhbmQgdmFsdWVzIG9mIGV4
-YWN0CiAgYXRvbWljIHR5cGVzIGJ5IGF2b2lkaW5nIHJlZHVuZGFudCBfYXR0cnNfLWNsYXNzIGRl
-dGVjdGlvbi4KICBbIzE2NDZdKCApCi0gV2hpbGUgc3Ryb25nbHkgaW5hZHZpc2FibGUsIGBmcm9t
-IGF0dHIocykgaW1wb3J0ICpgIGRvZXMgbm90IGNyYXNoIGFueW1vcmUuCiAgWyMxNjcxXSggKQot
-IFR5cGUtY2hlY2tlcnMgY2FuIG5vdyByZWNvZ25pemUgYGF0dHJzLkNvbnZlcnRlcmAgaW5zdGFu
-Y2VzIGFzIGJlaW5nIGNhbGxhYmxlLgogIFsjMTY3NV0oICkKLSBgYXR0cnMuYXNkaWN0KClgIG5v
-dyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVmLnByb3h5KClgIG9iamVjdHMgKGxpa2UgYGFzdHVwbGUo
-KWAKICBkb2VzKS4KICBbIzE2NzhdKCApCi0gSW52YWxpZCBmaWVsZCBuYW1lcyBhbmQgaW5pdGlh
-bGl6ZXIgcGFyYW1ldGVyIG5hbWVzIG5vdyByYWlzZQogIGBhdHRycy5leGNlcHRpb25zLklsbGVn
-YWxGaWVsZE5hbWVFcnJvcmAgaW5zdGVhZCBvZiBhIGBTeW50YXhFcnJvcmAgd2hlbiB5b3UKICBk
-ZWZpbmUgdGhlIGNsYXNzLgogIFsjMTY3OV0oICkKLSBgYXR0cnMuc2V0dGVycy5OT19PUGAgbm93
-IGhhcyBhIHJlYWRhYmxlIHJlcHIgYW5kIGtlZXBzIGl0cyBpZGVudGl0eSB3aGVuIGl0CiAgaXMg
-Y29waWVkIG9yIHBpY2tsZWQuCiAgUHJldmlvdXNseSwgc2V0dGluZyBhIGZpZWxkIHdpdGggYG9u
-X3NldGF0dHI9YXR0cnMuc2V0dGVycy5OT19PUGAgcmFpc2VkIGEKICBgVHlwZUVycm9yYCBpZiBh
-ICpmaWVsZF90cmFuc2Zvcm1lciogaGFkIGRlZXAtY29waWVkIGl0cyBgYXR0cnMuQXR0cmlidXRl
-YC4KICBbIzE2ODFdKCApCi0gQWRkZWQgYGF0dHJzLktXX09OTFlgIHRvIG1ha2Ugc3Vic2VxdWVu
-dCBmaWVsZHMgaW4gdGhlIHNhbWUgY2xhc3Mga2V5d29yZC1vbmx5CiAgYnkgZGVmYXVsdC4KICBb
-IzE2ODJdKCApCi0gVGhlIGdlbmVyYXRlZCBgX19yZXByX18oKWAgbm93IHNob3dzIGAuLi5gIGZv
-ciB0b28tZGVlcGx5IG5lc3RlZCBpbnN0YW5jZXMKICBpbnN0ZWFkIG9mIHJhaXNpbmcgYFJlY3Vy
-c2lvbkVycm9yYC4KCiAgVGhlIG5lY2Vzc2FyeSByZWZhY3RvcmluZ3MgYWxzbyBpbXByb3ZlZCBj
-bGFzcy1nZW5lcmF0aW9uIHBlcmZvcm1hbmNlIGJ5CiAgMjDigJMzMCUuCiAgWyMxNjg1XSggKQot
-IGBhdHRycy5hc3R1cGxlKClgIG5vdyBhbHNvIGFwcGxpZXMgKmZpbHRlciogdG8gX2F0dHJzXyBp
-bnN0YW5jZXMgdGhhdCBhcmUKICBkaWN0aW9uYXJ5IGtleXMgb3IgdmFsdWVzLgogIFsjMTY4OF0o
-ICkKLSBgYXR0cnMuYXN0dXBsZSgpYCBub3cgYWxzbyBkZXNjZW5kcyBpbnRvIGB3ZWFrcmVmLnBy
-b3h5KClgIG9iamVjdHMgdGhhdCBhcmUKICBkaXJlY3QgZmllbGQgdmFsdWVzLCBub3Qgb25seSBp
-bnRvIHRob3NlIGluIGNvbGxlY3Rpb25zLgogIFsjMTY5MF0oICkKLSBgYXR0cnMuYXNkaWN0KClg
-IGFuZCBgYXR0cnMuYXN0dXBsZSgpYCBhcmUgbm93IGZhc3RlciBmb3IgY29tbW9uIHVzZSBjYXNl
-cy4KICBbIzE2OTFdKCApCi0gYGF0dHJzLmNvbnZlcnRlcnMucGlwZSgpYCBub3cga2VlcHMgdGhl
-IHJldHVybiB0eXBlIGFubm90YXRpb24gaWYgdGhlIGxhc3QKICBjb252ZXJ0ZXIgaXMgYW4gYGF0
-dHJzLkNvbnZlcnRlcmAgb24gYWxsIFB5dGhvbiB2ZXJzaW9ucyAzLjExIGFuZCBsYXRlci4KICBb
-IzE2OTNdKCApCi0gRmllbGRzIGNhbiBub3cgYmUgY2FsbGVkIG9yIGFsaWFzZWQgdG8gYGF0dHJf
-ZGljdGAgd2l0aG91dCBicmVha2luZyB0aGUKICBnZW5lcmF0ZWQgYF9faW5pdF9fYC4KICBbIzE2
-OTRdKCApCi0gVGhlIHR5cGUgaGludCBmb3IgYGF0dHJzLkF0dHJpYnV0ZS5vbl9zZXRhdHRyYCBu
-b3cgaW5jbHVkZXMgYE5vbmVgIGFuZAogIGBhdHRycy5zZXR0ZXJzLk5PX09QYC4KICBbIzE2OTVd
-KCApCg==
-
---===============8354420291577272640==
+--===============7678230835902948896==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/python3-attrs: SRC_URI changed from "https://files.pythonhosted.org/packages/source/a/attrs/attrs-26.1.0.tar.gz" to "https://files.pythonhosted.org/packages/source/a/attrs/attrs-26.2.0.tar.gz"
-packages/x86-64-v3-poky-linux/python3-attrs: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs: PV changed from "26.1.0" to "26.2.0"
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-dbg: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-dbg: PV changed from "26.1.0" to "26.2.0"
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-dev: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-dev: PV changed from "26.1.0" to "26.2.0"
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-doc: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-doc: PV changed from "26.1.0" to "26.2.0"
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-locale: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-locale: PV changed from "26.1.0" to "26.2.0"
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-ptest: PKGSIZE changed from 380764 to 412707 (+8%)
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-ptest: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-ptest: PV changed from "26.1.0" to "26.2.0"
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-src: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-src: PV changed from "26.1.0" to "26.2.0"
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-staticdev: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs-staticdev: PV changed from "26.1.0" to "26.2.0"
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: PKGSIZE changed from 446728 to 470547 (+5%)
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: PKGV changed from 26.1.0 [default] to 26.2.0 [default]
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: FILELIST: directory renamed /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info/licenses -> /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info/licenses, directory renamed /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info -> /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info
-packages/x86-64-v3-poky-linux/python3-attrs/python3-attrs: PV changed from "26.1.0" to "26.2.0"
-Changes to packages/x86-64-v3-poky-linux/python3-attrs (sysroot):
-  /usr/lib/python3.15/site-packages/attrs-26.1.0.dist-info moved to /usr/lib/python3.15/site-packages/attrs-26.2.0.dist-info
+packages/x86-64-v3-poky-linux/spirv-llvm-translator: SRC_URI changed from "git://github.com/KhronosGroup/SPIRV-LLVM-Translator;protocol=https;branch=llvm_release_230;tag=v23.1.2" to "git://github.com/KhronosGroup/SPIRV-LLVM-Translator;protocol=https;branch=llvm_release_230;tag=v23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-bin: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-bin: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-dbg: PKGSIZE changed from 137770384 to 138925952 (+1%)
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-dbg: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-dbg: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-dev: PKGSIZE changed from 29448 to 29820 (+1%)
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-dev: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-dev: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-doc: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-doc: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-locale: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-locale: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-src: PKGSIZE changed from 2508804 to 2522954 (+1%)
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-src: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-src: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-src: FILELIST: directory renamed /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV -> /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV, directory renamed /usr/src/debug/spirv-llvm-translator/23.1.2/tools/llvm-spirv -> /usr/src/debug/spirv-llvm-translator/23.1.5/tools/llvm-spirv, directory renamed /usr/src/debug/spirv-llvm-translator/23.1.2/include -> /usr/src/debug/spirv-llvm-translator/23.1.5/include, directory renamed /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/Mangler -> /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/Mangler, removed "/usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVType.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVError.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVModule.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVFnVar.h /usr/src/debug/spirv-llvm-translator/23.1.2/li
+ b/SPIRV/libSPIRV/SPIRVStream.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVEnum.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVInstruction.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVStream.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVType.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVUtil.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVLLVMUtil.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/OpenCL.std.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVEntry.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVAsm.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVOpCodeEnumInternal.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVFunction.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVExtInst.h /usr/src/debug/spirv-llvm-t
+ ranslator/23.1.2/lib/SPIRV/libSPIRV/SPIRVFunction.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVDebug.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVMemAliasingINTEL.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVModule.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVDebug.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVValue.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/NonSemantic.AuxData.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVOpCode.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVValue.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVIsValidEnum.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVFnVar.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVEr
+ ror.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVDecorate.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVBasicBlock.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVEntry.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/spirv_internal.hpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVErrorEnum.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVBasicBlock.h /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVInstruction.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRVDecorate.cpp /usr/src/debug/spirv-llvm-translator/23.1.2/lib/SPIRV/libSPIRV/SPIRV.debug.h", added "/usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/NonSemantic.IGCA.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVType.cpp /usr/src/debug
+ /spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVError.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVModule.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVFnVar.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVStream.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVEnum.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVInstruction.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVStream.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVType.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVUtil.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVLLVMUtil.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/OpenCL.std.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVEntry.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVAsm.h /usr/src/deb
+ ug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVOpCodeEnumInternal.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVFunction.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVExtInst.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVFunction.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVDebug.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVMemAliasingINTEL.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVModule.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVDebug.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVValue.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/NonSemantic.AuxData.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVOpCode.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVValue.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/
+ SPIRV/libSPIRV/SPIRVIsValidEnum.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVOpCodeEnum.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVFnVar.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVError.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVDecorate.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVBasicBlock.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVEntry.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVNameMapEnum.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/spirv_internal.hpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVErrorEnum.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVBasicBlock.h /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVInstruction.cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRVDecorate.
+ cpp /usr/src/debug/spirv-llvm-translator/23.1.5/lib/SPIRV/libSPIRV/SPIRV.debug.h"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-staticdev: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator-staticdev: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator: PKGSIZE changed from 6131184 to 6163952 (+1%)
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator: PV changed from "23.1.2" to "23.1.5"
+packages/x86-64-v3-poky-linux/spirv-llvm-translator/spirv-llvm-translator: PKGV changed from 23.1.2 [default] to 23.1.5 [default]
 
---===============8354420291577272640==--
+--===============7678230835902948896==--
