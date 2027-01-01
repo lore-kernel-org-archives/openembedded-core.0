@@ -1,90 +1,104 @@
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1216.1798793941778179726
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1241.1798794228895669622
  for <openembedded-core@lists.openembedded.org>;
- Fri, 01 Jan 2027 00:59:03 -0800
+ Fri, 01 Jan 2027 01:03:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@bootlin.com header.s=dkim header.b=rvWyYFkd;
- spf=pass (domain: bootlin.com, ip: 185.246.85.4, mailfrom: mathieu.dubois-briand@bootlin.com)
+ dkim=pass header.i=@bootlin.com header.s=dkim header.b=vQGbxJyM;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: mathieu.dubois-briand@bootlin.com)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6BB844E40503;
-	Fri,  1 Jan 2027 08:58:59 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id B5599C63A0E;
+	Fri,  1 Jan 2027 09:03:44 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2822D608D0;
-	Fri,  1 Jan 2027 08:58:59 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8187811550051;
-	Fri, 01 Jan 2027 09:58:57 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A9758608D0;
+	Fri,  1 Jan 2027 09:03:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8E9F311550051;
+	Fri, 01 Jan 2027 10:03:44 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798793938; h=from:subject:date:message-id:to:mime-version:content-type:
+	t=1798794225; h=from:subject:date:message-id:to:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=I3MuTDZ6d3U/vPzuMhSEzrfEIlD2J6KNbMea/OEu7Z0=;
-	b=rvWyYFkdPCqY7QnVl9FPGjzqtPYRYnXB5EWont/36cYv0r7Oi41hQOiuKQUWiPAxGw47p2
-	KGO0nXGKCLiFma7I9tivc2vscbz+PEowYcGdrRpQ8mYYcutoMPpneIs3ULTksrZ28ptX8S
-	VObq7wMfl5VtlBb9A3eSTtzSiiEuLtacUb14b+MbNb9QdNDMbMSBZhGkxLreMQk0EGn4CU
-	j17KIdqrgtjOUQZ/g+sOZcVbF/ekgsCvWl4Enhg3ar3UqqB60rnwX5HDf6k3IqAyiTgc7M
-	Ypg0wcZsFLj8SmAoPAyqwuyOvlJbIssZs1e5iz7gFtY/MIvL8M4Gvz0O5EHlNA==
+	bh=hnv03gEqHwg0UijPDBiMSbOcImq7ueEx6l9JJtB9v7s=;
+	b=vQGbxJyMg23FB2YuEiFl6eqHXT8+SgXcwu0NwLVA15tQ0YSWZLz7RSOlffJOFb5IMqCQQk
+	j70IWEtyXbpv83lIN/IivdRwqdeXKyroSfE3BxU/EKWT00OOiWUhksq8dKnoW/OkPvWgw2
+	yOPbd5zpGU3tcVucaGH+GJeC/vOIGi/rWnm5nOIYNiu3edtmnq+Nu4wn7g8Z4HRs/nf21m
+	84Vpn9W7qwyHOZVnBDHiS/BLUkhvz3ZKUTWoNhZ0UZpArH2KNIloQ1lLYSFHxJbwC5X/gE
+	h2WAPefBeGT+WyLGd58gMtWNCoiEkyqUs4mVxVwhA2s6Bg99yTVMwkl8nOGggA==
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 01 Jan 2027 09:58:54 +0100
-Message-Id: <DNZN8DOGD0EW.PGEOXSQ84P48@bootlin.com>
-To: <yamane07ynct@gmail.com>, <openembedded-core@lists.openembedded.org>
-Subject: Re: [OE-core] [PATCH 2/8] classes/insane: add host-libs QA check
- for native and cross
+Date: Fri, 01 Jan 2027 10:03:42 +0100
+Message-Id: <DNZNC1REJ5HQ.1HIHEA8OVV1XV@bootlin.com>
 From: "Mathieu Dubois-Briand" <mathieu.dubois-briand@bootlin.com>
+To: <t.f.g.geelen@gmail.com>, <openembedded-core@lists.openembedded.org>
+Subject: Re: [OE-core] [PATCH] cargo-update-recipe-crates: remove
+ unnecessary space
 X-Mailer: aerc 0.21.0-0-g5549850facc2
-References: <20261228102700.758394-1-yamane07ynct@gmail.com>
- <20261228102700.758394-3-yamane07ynct@gmail.com>
-In-Reply-To: <20261228102700.758394-3-yamane07ynct@gmail.com>
+References: <20261230143611.3456785-2-t.f.g.geelen@gmail.com>
+In-Reply-To: <20261230143611.3456785-2-t.f.g.geelen@gmail.com>
 X-Last-TLS-Session-Version: TLSv1.3
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 08:59:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253907
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Fri, 01 Jan 2027 09:03:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253908
 
-On Mon Dec 28, 2026 at 11:26 AM CET, Daisuke Yamane via openembedded-core w=
-rote:
-> Native and cross recipes have no do_package_qa, so nothing noticed when a
-> configure script picked up a library from the build host. The binaries th=
-en
-> fail on another host which reuses the sstate, with errors such as "versio=
-n
-> GLIBC_2.xx not found" that do not point to the cause.
+On Wed Dec 30, 2026 at 3:36 PM CET, Tom Geelen via openembedded-core wrote:
+> This space triggers linters like oelint-adv as generally after a +=3D ass=
+ignment you don't add the space.
+> Remove it from the bbclass.
 >
-> Check the libraries that these binaries need when the sysroot is populate=
-d,
-> and warn about those which are neither in the recipe nor in its native
-> sysroot. The C library, libxcrypt and the compiler runtime are allowed, a=
-s
-> they come from uninative. A recipe which uses another library of the host
-> on purpose can add it to QA_HOST_LIBS_ALLOWED.
->
-> Limitations:
-> - A library can only be reported on a host where it is installed.
-> - Only names are compared, so a library of the host is missed if one with
->   the same name is in the sysroot.
-> - Libraries loaded with dlopen() are not checked.
->
-> [YOCTO #14986]
->
-> AI-Generated: Uses Claude Code (Claude Opus 5.6)
-> Signed-off-by: Daisuke Yamane <yamane07ynct@gmail.com>
+> Signed-off-by: Tom Geelen <t.f.g.geelen@gmail.com>
 > ---
 
-Hi Daisuke,
+Hi Tom,
 
-Thanks for your patch.
+I believe you also need to update the
+test_devtool_upgrade_recipe_upgrade_extra_tasks selftest:
 
-We can see some warnings during the build:
+2026-12-31 15:48:22,806 - oe-selftest - INFO - devtool.DevtoolUpgradeTests.=
+test_devtool_upgrade_recipe_upgrade_extra_tasks (subunit.RemotedTestCase)
+2026-12-31 15:48:22,807 - oe-selftest - INFO -  ... FAIL
+2026-12-31 15:48:22,807 - oe-selftest - INFO - 6: 35/102 168/907 (80.90s) (=
+1 failed) (devtool.DevtoolUpgradeTests.test_devtool_upgrade_recipe_upgrade_=
+extra_tasks)
+2026-12-31 15:48:22,807 - oe-selftest - INFO - testtools.testresult.real._S=
+tringException: Traceback (most recent call last):
+  File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/layers/openemb=
+edded-core/meta/lib/oeqa/selftest/cases/devtool.py", line 2662, in test_dev=
+tool_upgrade_recipe_upgrade_extra_tasks
+    self.assertEqual(desiredlines, newlines)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/buildtools/sys=
+roots/x86_64-pokysdk-linux/usr/lib/python3.13/unittest/case.py", line 907, =
+in assertEqual
+    assertion_func(first, second, msg=3Dmsg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/buildtools/sys=
+roots/x86_64-pokysdk-linux/usr/lib/python3.13/unittest/case.py", line 1113,=
+ in assertListEqual
+    self.assertSequenceEqual(list1, list2, msg, seq_type=3Dlist)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/buildtools/sys=
+roots/x86_64-pokysdk-linux/usr/lib/python3.13/unittest/case.py", line 1095,=
+ in assertSequenceEqual
+    self.fail(msg)
+    ~~~~~~~~~^^^^^
+  File "/srv/pokybuild/yocto-worker/oe-selftest-fedora/build/buildtools/sys=
+roots/x86_64-pokysdk-linux/usr/lib/python3.13/unittest/case.py", line 732, =
+in fail
+    raise self.failureException(msg)
+AssertionError: Lists differ: ["# A[108 chars] +=3D " \\\n', '    crate://c=
+rates.io/autocfg/1.[6623 chars]"\n'] !=3D ["# A[108 chars] +=3D "\\\n', '  =
+  crate://crates.io/autocfg/1.3[6622 chars]"\n']
 
-WARNING: libcxx-native-23.1.8-r0 do_populate_sysroot: QA Issue: libraries f=
-rom the build host are used, they are neither in the recipe nor in its nati=
-ve sysroot:
-  libatomic.so.1: needed by /usr/lib/libc++.so.1.0 [host-libs]
+First differing element 3:
+'SRC_URI +=3D " \\\n'
+'SRC_URI +=3D "\\\n'
 
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/59/builds/5296
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/17/builds/5113
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/3/builds/5322
+Diff is 7339 characters long. Set self.maxDiff to None to see it.
 
-Should libatomic.so.1 be added to the list of allowed dependencies?
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/48/builds/5345
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/35/builds/5543
+https://autobuilder.yoctoproject.org/valkyrie/#/builders/23/builds/5564
+
+Can you have a look at this issue?
 
 Thanks,
 Mathieu
