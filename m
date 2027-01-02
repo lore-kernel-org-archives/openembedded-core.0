@@ -1,40 +1,41 @@
-Received: from a27-45.smtp-out.us-west-2.amazonses.com (a27-45.smtp-out.us-west-2.amazonses.com [54.240.27.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5146.1798867433514061407
+Received: from a27-192.smtp-out.us-west-2.amazonses.com (a27-192.smtp-out.us-west-2.amazonses.com [54.240.27.192])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5184.1798867436338740300
  for <openembedded-core@lists.openembedded.org>;
- Fri, 01 Jan 2027 21:23:53 -0800
+ Fri, 01 Jan 2027 21:23:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=ZrMX/5IO;
- dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=gZIlIpxS;
- spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.45, mailfrom: 010101a2d4dab49d-83bc3c76-9947-45b2-819e-b84befa7b73e-000000@us-west-2.amazonses.com)
+ dkim=pass header.i=@yoctoproject.org header.s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky header.b=HKnALOVJ;
+ dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=i6yvYafn;
+ spf=pass (domain: us-west-2.amazonses.com, ip: 54.240.27.192, mailfrom: 010101a2d4dac004-aac71a09-76b7-4e87-b938-004a8e7f2b2e-000000@us-west-2.amazonses.com)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
 	s=lvjh2tk576v2ro5mi6k4dt3mc6wpqbky; d=yoctoproject.org;
-	t=1798867432;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date;
-	bh=6voWNDejLPEq71yI+HxviQjj5rAf0VPjYAfWYZIrceE=;
-	b=ZrMX/5IOpmg2dja1KVxaOceh7LlQ7CxbntVPHkdgrz7SEjhptkMyTwx2TkUIYDM7
-	NPGT0Hmm9cKAjMjSNQm3t0lF1D9N1QdrzeYfgBEF9bo6vZLIEic7ZO3yvgpgAK4Zp8B
-	ka1bXWWm4LzOdRB0EObbKjlJFrR2YKJXw1pnBvzM=
+	t=1798867435;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date;
+	bh=E4H4xiOkYDTXXu0JJlIAM92AV4OFOALS7zpr1cGhyAc=;
+	b=HKnALOVJ8IMBOPVewC6Ge2R86ovyqZgtNlEmwuUTMWt+aVwVWLRvxDKOdCadwBpN
+	gj1p6x3MuuZGvkMQ1kvRYa1qxMAuAeySAwjwcVgSPLywaXXb6QnS9wLoSjuOQVtiU/S
+	DaIXw3Q6Ff1jplZSOGtjroonpmvSHM50wELBdmhE=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798867432;
-	h=Content-Type:MIME-Version:From:To:Subject:Message-Id:Date:Feedback-ID;
-	bh=6voWNDejLPEq71yI+HxviQjj5rAf0VPjYAfWYZIrceE=;
-	b=gZIlIpxSxdZFg1FISo99CSWRQCgj9OUAq41DAboFjC6oL2BIMoFYN5Baz6zE2rAp
-	ndA1eg17B72zRURnOoCd2ExstDfmXVlS8dBw8Cuoj1YVyXm3lRhopcZHsk2yfD0o83L
-	Vke0auo0UxAzwnIfMHrYwrsoRiDs1CeGY1O8jzYk=
-Content-Type: multipart/mixed; boundary="===============1666053339136934124=="
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798867435;
+	h=Content-Type:MIME-Version:From:To:Cc:Subject:Message-Id:Date:Feedback-ID;
+	bh=E4H4xiOkYDTXXu0JJlIAM92AV4OFOALS7zpr1cGhyAc=;
+	b=i6yvYafnuCfJG/UQxldykQAS9rGKxYANh/TPMQdQE9tUyiB8m5e31hgPp4F+ljS7
+	SCf2Y87iFg5Kd/CyYvCyb5K254BaCfw8rtpZn/aftjuJMKyYn3DjnB98JiGuIRK8T/1
+	cKBdomi4FX5icp6fz9oGiwAGyA9vP7K1DupOupoE=
+Content-Type: multipart/mixed; boundary="===============1304147081212680833=="
 MIME-Version: 1.0
 From: auh@yoctoproject.org
-To: openembedded-core@lists.openembedded.org
-Subject: [AUH] libslirp: upgrading to 4.9.10 SUCCEEDED
-Message-ID: <010101a2d4dab49d-83bc3c76-9947-45b2-819e-b84befa7b73e-000000@us-west-2.amazonses.com>
-Date: Sat, 2 Jan 2027 05:23:52 +0000
+To: Tim Orling <tim.orling@konsulko.com>
+Cc: openembedded-core@lists.openembedded.org
+Subject: [AUH] python3-pycparser: upgrading to 3.13 SUCCEEDED
+Message-ID: <010101a2d4dac004-aac71a09-76b7-4e87-b938-004a8e7f2b2e-000000@us-west-2.amazonses.com>
+Date: Sat, 2 Jan 2027 05:23:55 +0000
 Feedback-ID: ::1.us-west-2.9np3MYPs3fEaOBysGKSlUD4KtcmPijcmS9Az2Hwf7iQ=:AmazonSES
-X-SES-Outgoing: 2027.01.02-54.240.27.45
+X-SES-Outgoing: 2027.01.02-54.240.27.192
 List-Id: <openembedded-core.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 02 Jan 2027 05:24:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253917
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-core@lists.openembedded.org>; Sat, 02 Jan 2027 05:24:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-core/message/253920
 
---===============1666053339136934124==
+--===============1304147081212680833==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -42,10 +43,10 @@ Content-Transfer-Encoding: 7bit
 Hello,
 
 this email is a notification from the Auto Upgrade Helper
-that the automatic attempt to upgrade the recipe(s) *libslirp* to *4.9.10* has Succeeded.
+that the automatic attempt to upgrade the recipe(s) *python3-pycparser* to *3.13* has Succeeded.
 
 Next steps:
-    - apply the patch: git am 0001-libslirp-upgrade-4.9.9-4.9.10.patch
+    - apply the patch: git am 0001-python3-pycparser-upgrade-3.12-3.13.patch
     - check the changes to upstream patches and summarize them in the commit message,
     - compile an image that contains the package
     - perform some basic sanity tests
@@ -63,128 +64,103 @@ Regards,
 The Upgrade Helper
 
 -- >8 --
-From 6b281bb6cd69d8b3a4c529b92404746a00ad0049 Mon Sep 17 00:00:00 2001
+From 929445db2d9ecdfd01b8071ef236ca950be38b30 Mon Sep 17 00:00:00 2001
 From: Upgrade Helper <auh@yoctoproject.org>
-Date: Sat, 2 Jan 2027 05:07:47 +0000
-Subject: [PATCH] libslirp: upgrade 4.9.9 -> 4.9.10
+Date: Sat, 2 Jan 2027 05:23:49 +0000
+Subject: [PATCH] python3-pycparser: upgrade 3.12 -> 3.13
 
-## [4.9.10] - 2027-01-02
-### Security
-
-  - ip_reass: Drop fragmented packets whose eventual size would overflow 16b
-  - tcp_reass, tcp_input: Make sure sbuf has room for the incoming segments
-  - tcp_input: Make sure ip_input/ip6_input properly truncated the buffer
-
-[Unreleased]:
-https://gitlab.freedesktop.org/slirp/libslirp/compare/v4.9.10...master
-[4.9.10]: https://gitlab.freedesktop.org/slirp/libslirp/compare/v4.9.9...v4.9.10
 ---
- .../slirp/{libslirp_4.9.9.bb => libslirp_4.9.10.bb}             | 2 +-
+ .../{python3-pycparser_3.12.bb => python3-pycparser_3.13.bb}    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta/recipes-connectivity/slirp/{libslirp_4.9.9.bb => libslirp_4.9.10.bb} (92%)
+ rename meta/recipes-devtools/python/{python3-pycparser_3.12.bb => python3-pycparser_3.13.bb} (83%)
 
-diff --git a/meta/recipes-connectivity/slirp/libslirp_4.9.9.bb b/meta/recipes-connectivity/slirp/libslirp_4.9.10.bb
-similarity index 92%
-rename from meta/recipes-connectivity/slirp/libslirp_4.9.9.bb
-rename to meta/recipes-connectivity/slirp/libslirp_4.9.10.bb
-index 710a66f288..a70c94f565 100644
---- a/meta/recipes-connectivity/slirp/libslirp_4.9.9.bb
-+++ b/meta/recipes-connectivity/slirp/libslirp_4.9.10.bb
-@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=f95a9bf4a7e411164fe843697ccda59e \
-                     file://LICENSE;md5=cfea6044642fd63b90ce9d79f5db64d9"
+diff --git a/meta/recipes-devtools/python/python3-pycparser_3.12.bb b/meta/recipes-devtools/python/python3-pycparser_3.13.bb
+similarity index 83%
+rename from meta/recipes-devtools/python/python3-pycparser_3.12.bb
+rename to meta/recipes-devtools/python/python3-pycparser_3.13.bb
+index a08d34ba56..c77528d2d6 100644
+--- a/meta/recipes-devtools/python/python3-pycparser_3.12.bb
++++ b/meta/recipes-devtools/python/python3-pycparser_3.13.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/eliben/pycparser"
+ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=c453675224ee9a35b46135214d26c055"
  
- SRC_URI = "git://gitlab.freedesktop.org/slirp/libslirp.git;protocol=https;branch=master;tag=v${PV}"
--SRCREV = "822342ad49160b59d73de802f2b93cb9d6ed0acc"
-+SRCREV = "c9b428d7ab4ca06a3bc93b92d24b20b9b56d5fc6"
- UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
+-SRC_URI[sha256sum] = "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6"
++SRC_URI[sha256sum] = "6a1b2214c736bc4a3b63775f12e9294dff7ce84665c25aa1110841aeba0515c3"
  
- DEPENDS = "glib-2.0"
+ inherit pypi python_setuptools_build_meta
+ 
 -- 
 2.47.1
 
 
---===============1666053339136934124==
+--===============1304147081212680833==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 Content-Disposition: attachment; filename="buildhistory-diff-full.txt"
 
-packages/x86-64-v3-poky-linux/libslirp: SRC_URI changed from "git://gitlab.freedesktop.org/slirp/libslirp.git;protocol=https;branch=master;tag=v4.9.9" to "git://gitlab.freedesktop.org/slirp/libslirp.git;protocol=https;branch=master;tag=v4.9.10"
-packages/x86-64-v3-poky-linux/libslirp: PV changed from "4.9.9" to "4.9.10"
-packages/x86-64-v3-poky-linux/libslirp: PKGV changed from 4.9.9 [default] to 4.9.10 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dbg: PKGSIZE changed from 609512 to 611736 (+0%)
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dbg: PV changed from "4.9.9" to "4.9.10"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dbg: PKGV changed from 4.9.9 [default] to 4.9.10 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dev: PKGSIZE changed from 16427 to 16430 (+0%)
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dev: PV changed from "4.9.9" to "4.9.10"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-dev: PKGV changed from 4.9.9 [default] to 4.9.10 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-doc: PV changed from "4.9.9" to "4.9.10"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-doc: PKGV changed from 4.9.9 [default] to 4.9.10 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-locale: PV changed from "4.9.9" to "4.9.10"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-locale: PKGV changed from 4.9.9 [default] to 4.9.10 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-src: FILELIST: directory renamed /usr/src/debug/libslirp/4.9.9/src -> /usr/src/debug/libslirp/4.9.10/src
-packages/x86-64-v3-poky-linux/libslirp/libslirp-src: PKGSIZE changed from 609114 to 609661 (+0%)
-packages/x86-64-v3-poky-linux/libslirp/libslirp-src: PV changed from "4.9.9" to "4.9.10"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-src: PKGV changed from 4.9.9 [default] to 4.9.10 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp-staticdev: PV changed from "4.9.9" to "4.9.10"
-packages/x86-64-v3-poky-linux/libslirp/libslirp-staticdev: PKGV changed from 4.9.9 [default] to 4.9.10 [default]
-packages/x86-64-v3-poky-linux/libslirp/libslirp: PV changed from "4.9.9" to "4.9.10"
-packages/x86-64-v3-poky-linux/libslirp/libslirp: PKGV changed from 4.9.9 [default] to 4.9.10 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser: SRC_URI changed from "https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-3.12.tar.gz" to "https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-3.13.tar.gz"
+packages/x86-64-v3-poky-linux/python3-pycparser: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-dbg: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-dbg: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-dev: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-dev: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-doc: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-doc: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-locale: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-locale: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-src: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-src: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-staticdev: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser-staticdev: PV changed from "3.12" to "3.13"
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pycparser-3.12.dist-info -> /usr/lib/python3.15/site-packages/pycparser-3.13.dist-info, directory renamed /usr/lib/python3.15/site-packages/pycparser-3.12.dist-info/licenses -> /usr/lib/python3.15/site-packages/pycparser-3.13.dist-info/licenses
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser: PKGV changed from 3.12 [default] to 3.13 [default]
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser: PKGSIZE changed from 610273 to 621735 (+2%)
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser: PV changed from "3.12" to "3.13"
+Changes to packages/x86-64-v3-poky-linux/python3-pycparser (sysroot):
+  /usr/lib/python3.15/site-packages/pycparser-3.12.dist-info moved to /usr/lib/python3.15/site-packages/pycparser-3.13.dist-info
 
---===============1666053339136934124==
+--===============1304147081212680833==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="buildhistory-diff.txt"
+
+packages/x86-64-v3-poky-linux/python3-pycparser/python3-pycparser: FILELIST: directory renamed /usr/lib/python3.15/site-packages/pycparser-3.12.dist-info -> /usr/lib/python3.15/site-packages/pycparser-3.13.dist-info, directory renamed /usr/lib/python3.15/site-packages/pycparser-3.12.dist-info/licenses -> /usr/lib/python3.15/site-packages/pycparser-3.13.dist-info/licenses
+Changes to packages/x86-64-v3-poky-linux/python3-pycparser (sysroot):
+  /usr/lib/python3.15/site-packages/pycparser-3.12.dist-info moved to /usr/lib/python3.15/site-packages/pycparser-3.13.dist-info
+
+--===============1304147081212680833==
 Content-Type: application/octet-stream
 MIME-Version: 1.0
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment;
- filename="0001-libslirp-upgrade-4.9.9-4.9.10.patch"
+ filename="0001-python3-pycparser-upgrade-3.12-3.13.patch"
 
-RnJvbSA2YjI4MWJiNmNkNjlkOGIzYTRjNTI5YjkyNDA0NzQ2YTAwYWQwMDQ5IE1vbiBTZXAgMTcg
+RnJvbSA5Mjk0NDVkYjJkOWVjZGZkMDFiODA3MWVmMjM2Y2E5NTBiZTM4YjMwIE1vbiBTZXAgMTcg
 MDA6MDA6MDAgMjAwMQpGcm9tOiBVcGdyYWRlIEhlbHBlciA8YXVoQHlvY3RvcHJvamVjdC5vcmc+
-CkRhdGU6IFNhdCwgMiBKYW4gMjAyNyAwNTowNzo0NyArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIGxp
-YnNsaXJwOiB1cGdyYWRlIDQuOS45IC0+IDQuOS4xMAoKIyMgWzQuOS4xMF0gLSAyMDI3LTAxLTAy
-CiMjIyBTZWN1cml0eQoKICAtIGlwX3JlYXNzOiBEcm9wIGZyYWdtZW50ZWQgcGFja2V0cyB3aG9z
-ZSBldmVudHVhbCBzaXplIHdvdWxkIG92ZXJmbG93IDE2YgogIC0gdGNwX3JlYXNzLCB0Y3BfaW5w
-dXQ6IE1ha2Ugc3VyZSBzYnVmIGhhcyByb29tIGZvciB0aGUgaW5jb21pbmcgc2VnbWVudHMKICAt
-IHRjcF9pbnB1dDogTWFrZSBzdXJlIGlwX2lucHV0L2lwNl9pbnB1dCBwcm9wZXJseSB0cnVuY2F0
-ZWQgdGhlIGJ1ZmZlcgoKW1VucmVsZWFzZWRdOgpodHRwczovL2dpdGxhYi5mcmVlZGVza3RvcC5v
-cmcvc2xpcnAvbGlic2xpcnAvY29tcGFyZS92NC45LjEwLi4ubWFzdGVyCls0LjkuMTBdOiBodHRw
-czovL2dpdGxhYi5mcmVlZGVza3RvcC5vcmcvc2xpcnAvbGlic2xpcnAvY29tcGFyZS92NC45Ljku
-Li52NC45LjEwCi0tLQogLi4uL3NsaXJwL3tsaWJzbGlycF80LjkuOS5iYiA9PiBsaWJzbGlycF80
-LjkuMTAuYmJ9ICAgICAgICAgICAgIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9u
-KCspLCAxIGRlbGV0aW9uKC0pCiByZW5hbWUgbWV0YS9yZWNpcGVzLWNvbm5lY3Rpdml0eS9zbGly
-cC97bGlic2xpcnBfNC45LjkuYmIgPT4gbGlic2xpcnBfNC45LjEwLmJifSAoOTIlKQoKZGlmZiAt
-LWdpdCBhL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvc2xpcnAvbGlic2xpcnBfNC45LjkuYmIg
-Yi9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L3NsaXJwL2xpYnNsaXJwXzQuOS4xMC5iYgpzaW1p
-bGFyaXR5IGluZGV4IDkyJQpyZW5hbWUgZnJvbSBtZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L3Ns
-aXJwL2xpYnNsaXJwXzQuOS45LmJiCnJlbmFtZSB0byBtZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5
-L3NsaXJwL2xpYnNsaXJwXzQuOS4xMC5iYgppbmRleCA3MTBhNjZmMjg4Li5hNzBjOTRmNTY1IDEw
-MDY0NAotLS0gYS9tZXRhL3JlY2lwZXMtY29ubmVjdGl2aXR5L3NsaXJwL2xpYnNsaXJwXzQuOS45
-LmJiCisrKyBiL21ldGEvcmVjaXBlcy1jb25uZWN0aXZpdHkvc2xpcnAvbGlic2xpcnBfNC45LjEw
-LmJiCkBAIC02LDcgKzYsNyBAQCBMSUNfRklMRVNfQ0hLU1VNID0gImZpbGU6Ly9DT1BZUklHSFQ7
-bWQ1PWY5NWE5YmY0YTdlNDExMTY0ZmU4NDM2OTdjY2RhNTllIFwKICAgICAgICAgICAgICAgICAg
-ICAgZmlsZTovL0xJQ0VOU0U7bWQ1PWNmZWE2MDQ0NjQyZmQ2M2I5MGNlOWQ3OWY1ZGI2NGQ5Igog
-CiBTUkNfVVJJID0gImdpdDovL2dpdGxhYi5mcmVlZGVza3RvcC5vcmcvc2xpcnAvbGlic2xpcnAu
-Z2l0O3Byb3RvY29sPWh0dHBzO2JyYW5jaD1tYXN0ZXI7dGFnPXYke1BWfSIKLVNSQ1JFViA9ICI4
-MjIzNDJhZDQ5MTYwYjU5ZDczZGU4MDJmMmI5M2NiOWQ2ZWQwYWNjIgorU1JDUkVWID0gImM5YjQy
-OGQ3YWI0Y2EwNmEzYmM5M2I5MmQyNGIyMGI5YjU2ZDVmYzYiCiBVUFNUUkVBTV9DSEVDS19HSVRU
-QUdSRUdFWCA9ICJ2KD9QPHB2ZXI+XGQrKFwuXGQrKSspIgogCiBERVBFTkRTID0gImdsaWItMi4w
-IgotLSAKMi40Ny4xCgo=
+CkRhdGU6IFNhdCwgMiBKYW4gMjAyNyAwNToyMzo0OSArMDAwMApTdWJqZWN0OiBbUEFUQ0hdIHB5
+dGhvbjMtcHljcGFyc2VyOiB1cGdyYWRlIDMuMTIgLT4gMy4xMwoKLS0tCiAuLi4ve3B5dGhvbjMt
+cHljcGFyc2VyXzMuMTIuYmIgPT4gcHl0aG9uMy1weWNwYXJzZXJfMy4xMy5iYn0gICAgfCAyICst
+CiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVsZXRpb24oLSkKIHJlbmFtZSBt
+ZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3tweXRob24zLXB5Y3BhcnNlcl8zLjEyLmJiID0+
+IHB5dGhvbjMtcHljcGFyc2VyXzMuMTMuYmJ9ICg4MyUpCgpkaWZmIC0tZ2l0IGEvbWV0YS9yZWNp
+cGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXB5Y3BhcnNlcl8zLjEyLmJiIGIvbWV0YS9yZWNp
+cGVzLWRldnRvb2xzL3B5dGhvbi9weXRob24zLXB5Y3BhcnNlcl8zLjEzLmJiCnNpbWlsYXJpdHkg
+aW5kZXggODMlCnJlbmFtZSBmcm9tIG1ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9u
+My1weWNwYXJzZXJfMy4xMi5iYgpyZW5hbWUgdG8gbWV0YS9yZWNpcGVzLWRldnRvb2xzL3B5dGhv
+bi9weXRob24zLXB5Y3BhcnNlcl8zLjEzLmJiCmluZGV4IGEwOGQzNGJhNTYuLmM3NzUyOGQyZDYg
+MTAwNjQ0Ci0tLSBhL21ldGEvcmVjaXBlcy1kZXZ0b29scy9weXRob24vcHl0aG9uMy1weWNwYXJz
+ZXJfMy4xMi5iYgorKysgYi9tZXRhL3JlY2lwZXMtZGV2dG9vbHMvcHl0aG9uL3B5dGhvbjMtcHlj
+cGFyc2VyXzMuMTMuYmIKQEAgLTMsNyArMyw3IEBAIEhPTUVQQUdFID0gImh0dHBzOi8vZ2l0aHVi
+LmNvbS9lbGliZW4vcHljcGFyc2VyIgogTElDRU5TRSA9ICJCU0QtMy1DbGF1c2UiCiBMSUNfRklM
+RVNfQ0hLU1VNID0gImZpbGU6Ly9MSUNFTlNFO21kNT1jNDUzNjc1MjI0ZWU5YTM1YjQ2MTM1MjE0
+ZDI2YzA1NSIKIAotU1JDX1VSSVtzaGEyNTZzdW1dID0gImYwMzM4Nzg3N2VhYjgyY2UwMWJiZGZk
+MGJhNzI1MmVlNTVhOTBiMWM3MDhkNTEyOWUyY2U5MTU0NzVjZjFkYjYiCitTUkNfVVJJW3NoYTI1
+NnN1bV0gPSAiNmExYjIyMTRjNzM2YmM0YTNiNjM3NzVmMTJlOTI5NGRmZjdjZTg0NjY1YzI1YWEx
+MTEwODQxYWViYTA1MTVjMyIKIAogaW5oZXJpdCBweXBpIHB5dGhvbl9zZXR1cHRvb2xzX2J1aWxk
+X21ldGEKIAotLSAKMi40Ny4xCgo=
 
---===============1666053339136934124==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment; filename="libslirp-changelog.txt"
-
-## [4.9.10] - 2027-01-02
-### Security
-
-  - ip_reass: Drop fragmented packets whose eventual size would overflow 16b
-  - tcp_reass, tcp_input: Make sure sbuf has room for the incoming segments
-  - tcp_input: Make sure ip_input/ip6_input properly truncated the buffer
-
-[Unreleased]:
-https://gitlab.freedesktop.org/slirp/libslirp/compare/v4.9.10...master
-[4.9.10]: https://gitlab.freedesktop.org/slirp/libslirp/compare/v4.9.9...v4.9.10
-
---===============1666053339136934124==--
+--===============1304147081212680833==--
